@@ -43,6 +43,8 @@
 
 #include "BIF_glutil.hh"
 
+#include "DNA_image_types.h" /* BFA - paint layers */
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers: is_layered */
 #include "ED_keyframes_draw.hh"
 #include "ED_keyframes_keylist.hh"
 #include "ED_node.hh"
@@ -2066,6 +2068,13 @@ int id_icon_get(const bContext *C, ID *id, const bool big)
       if (GS(id->name) == ID_MA && U.flag & USER_DISABLE_MATERIAL_ICON) {
         return ICON_MATERIAL;
       }
+      /* BFA - paint layers: a layered image shows the layers icon instead of its thumbnail in the
+       * image selector and in lists (the thumbnail stays in the big preview mode), so it can be told
+       * from a plain image. Without this hunk a layered image looks like any other. */
+      if (GS(id->name) == ID_IM && !big && ed::image_layers::is_layered(id_cast<Image *>(id))) {
+        return ICON_RENDERLAYERS;
+      }
+      /* BFA - end */
       iconid = BKE_icon_id_ensure(id);
       /* checks if not exists, or changed */
       icon_render_id(C, nullptr, id, big ? ICON_SIZE_PREVIEW : ICON_SIZE_ICON, true);

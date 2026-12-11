@@ -148,14 +148,17 @@ def gen():
 
     # ---- Back to 3D: each target on, then off (both directions are undone)
     for label, target in (("Camera", 'CAMERA'), ("Compositor", 'COMPOSITOR'), ("Planes (Geometry Nodes)", 'PLANES'),
-                          ("Depth composite", 'DEPTH')):
+                          ("Depth composite", 'DEPTH')):      # COMPOSITOR sends by depth (the default), DEPTH too
         yield from case("Send to %s" % label, toggle(target), max_steps=1)
         over(bpy.ops.bfa_paint.toggle_target, target=target, image_name=current_flat().name)    # on, kept
         yield 0.4
         undo_push("on " + label)
         yield 0.1
-        yield from case("Remove from %s" % label, toggle(target), max_steps=1)
-        over(bpy.ops.bfa_paint.toggle_target, target=target, image_name=current_flat().name)    # off again
+        # By Depth is a mode of the compositor entry: switching it again goes back to flat-over, taking the painting
+        # out of the compositor is the Compositor checkbox
+        off = 'COMPOSITOR' if target == 'DEPTH' else target
+        yield from case("Remove from %s" % label, toggle(off), max_steps=1)
+        over(bpy.ops.bfa_paint.toggle_target, target=off, image_name=current_flat().name)    # off again
         yield 0.4
         undo_push("off " + label)
         yield 0.1

@@ -2,8 +2,10 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: research spike, not shippable. Tool shelf tab "Paint Over" in the Image Editor.
-"""The only place with operator buttons (From 3D, Back to 3D). Values and toggles live in the Image Editor
-header popover (ui.py); there is no settings panel here, sliders do not fit a narrow icon shelf.
+"""Tool shelf tab "Paint Over": the operator buttons (From 3D, Back to 3D), the second place after the Image Editor
+header menu "Paint Over" (ui.py), which draws the same entries (``from_3d_entries`` / ``to_3d_entries``). Values
+and toggles live in the header popover (ui.py); there is no settings panel here, sliders do not fit a narrow icon
+shelf.
 
 Follows the Bforartists tool shelf standard (space_image_uv_toolbar_tabs.py):
 
@@ -107,6 +109,9 @@ def draw_entries(layout, context, entries):
 
 # ------------------------------------------------------------------ state
 
+# The camera icon of camera data in the Outliner (outliner_draw.cc: ID_CA -> ICON_OUTLINER_DATA_CAMERA).
+CAMERA_ICON = 'OUTLINER_DATA_CAMERA'
+
 def _pkg():
     return sys.modules[__package__]
 
@@ -125,6 +130,43 @@ def _tab_poll(context):
             and getattr(sd, "ui_mode", 'VIEW') != 'MASK')
 
 
+def from_3d_entries():
+    """The buttons that bring a picture from 3D into the Image Editor (tool shelf panel "From 3D" and the
+    "From 3D" group of the Paint Over menu). Icons: RENDER_RESULT / NODE_COMPOSITING / VIEW3D are the editors the
+    picture comes from."""
+    return [
+        OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Render", icon='RENDER_RESULT'),
+        OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Composite", icon='NODE_COMPOSITING',
+                      props={"source": 'COMPOSITE'}),
+        OperatorEntry("bfa_paint.paint_over_viewport", text="Paint Over Viewport", icon='VIEW3D'),
+        OperatorEntry("bfa_paint.refresh_render_layer", text="Refresh Render", icon='FILE_REFRESH'),
+    ]
+
+
+def to_3d_entries(context):
+    """The send / remove buttons (tool shelf panel "Back to 3D" and the "Back to 3D" group of the menu): one
+    button per target that sends, and once sent takes the painting away again (drawn pressed)."""
+    pkg = _pkg()
+    flat = _flat(context)
+    scene = context.scene
+    if flat is not None and pkg.in_camera(flat, scene):
+        cam = OperatorEntry("bfa_paint.show_in_camera_remove", text="Remove from Camera", icon=CAMERA_ICON,
+                            depress=True)
+    else:
+        cam = OperatorEntry("bfa_paint.show_in_camera", text="Send to Camera", icon=CAMERA_ICON)
+    if flat is not None and pkg.in_compositor(flat, scene):
+        comp = OperatorEntry("bfa_paint.composite_remove", text="Remove from Compositor", icon='NODE_COMPOSITING',
+                             depress=True)
+    else:
+        comp = OperatorEntry("bfa_paint.composite_over_render", text="Send to Compositor", icon='NODE_COMPOSITING')
+    if flat is not None and pkg.find_planes(flat.name):
+        planes = OperatorEntry("bfa_paint.camera_planes_remove", text="Remove Planes", icon='IMAGE_PLANE',
+                               depress=True)
+    else:
+        planes = OperatorEntry("bfa_paint.layers_to_camera_planes", text="Layers to Planes", icon='IMAGE_PLANE')
+    return [cam, comp, planes]
+
+
 class IMAGE_PT_bfa_paint_over_from3d(Panel):
     bl_label = "From 3D"
     bl_space_type = 'IMAGE_EDITOR'
@@ -137,15 +179,8 @@ class IMAGE_PT_bfa_paint_over_from3d(Panel):
         return _tab_poll(context)
 
     def draw(self, context):
-        entries = [
-            OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Render", icon='RENDER_RESULT'),
-            OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Composite", icon='NODE_COMPOSITING',
-                          props={"source": 'COMPOSITE'}),
-            OperatorEntry("bfa_paint.paint_over_viewport", text="Paint Over Viewport", icon='VIEW3D'),
-            Separator,
-            OperatorEntry("bfa_paint.refresh_render_layer", text="Refresh Render", icon='FILE_REFRESH'),
-        ]
-        draw_entries(self.layout, context, entries)
+        entries = from_3d_entries()
+        draw_entries(self.layout, context, entries[:3] + [Separator] + entries[3:])
 
 
 class IMAGE_PT_bfa_paint_over_to3d(Panel):
@@ -160,27 +195,7 @@ class IMAGE_PT_bfa_paint_over_to3d(Panel):
         return _tab_poll(context)
 
     def draw(self, context):
-        pkg = _pkg()
-        flat = _flat(context)
-        scene = context.scene
-        # One button per target: it sends, and once sent it takes the painting away again.
-        if flat is not None and pkg.in_camera(flat, scene):
-            cam = OperatorEntry("bfa_paint.show_in_camera_remove", text="Remove from Camera", icon='VIEW_CAMERA',
-                                depress=True)
-        else:
-            cam = OperatorEntry("bfa_paint.show_in_camera", text="Send to Camera", icon='VIEW_CAMERA')
-        if flat is not None and pkg.in_compositor(flat, scene):
-            comp = OperatorEntry("bfa_paint.composite_remove", text="Remove from Compositor", icon='NODE_COMPOSITING',
-                                 depress=True)
-        else:
-            comp = OperatorEntry("bfa_paint.composite_over_render", text="Send to Compositor",
-                                 icon='NODE_COMPOSITING')
-        if flat is not None and pkg.find_planes(flat.name):
-            planes = OperatorEntry("bfa_paint.camera_planes_remove", text="Remove Planes", icon='IMAGE_PLANE',
-                                   depress=True)
-        else:
-            planes = OperatorEntry("bfa_paint.layers_to_camera_planes", text="Layers to Planes",
-                                   icon='IMAGE_PLANE')
+        cam, comp, planes = to_3d_entries(context)
         draw_entries(self.layout, context, [cam, comp, Separator, planes])
 
 

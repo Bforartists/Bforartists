@@ -156,10 +156,7 @@ def gen():
     yield 0.3
 
     def slider():
-        pl_ops.sync(force=True)
-        wm = bpy.context.window_manager
-        row = next(i for i in wm.bfa_pl_items if i.stack_index == paint_row)
-        row.opacity = 0.2          # what dragging the Layers panel slider does; the commit and the refresh are lazy
+        flat.bfa_layers.layers[paint_row].opacity = 0.2          # what dragging the Layers panel slider writes
     res = yield from watch("(a) camera background, Opacity slider of the paint layer", a1, slider)
     verdict("(a) camera background, Opacity slider of the paint layer", res)
     yield 1.0
@@ -178,10 +175,7 @@ def gen():
     b1 = capture(force=True)
 
     def slider_b():
-        pl_ops.sync(force=True)
-        wm = bpy.context.window_manager
-        row = next(i for i in wm.bfa_pl_items if i.stack_index == paint_row)
-        row.opacity = 0.2
+        flat.bfa_layers.layers[paint_row].opacity = 0.2
     res = yield from watch("(b) Geometry Nodes planes, Opacity slider of the paint layer", b1, slider_b)
     verdict("(b) Geometry Nodes planes, Opacity slider of the paint layer", res)
     yield 1.0
@@ -210,7 +204,7 @@ def gen():
     c0 = capture(force=True)
     compositor_runs = []
     for method in ('EFFECT', 'SPLICE'):
-        over(bpy.ops.bfa_paint.composite_over_render, image_name=flat.name, method=method)
+        over(bpy.ops.bfa_paint.composite_over_render, image_name=flat.name, by_depth=False, method=method)
         yield 2.0
         c1 = capture(name="watch_c_compositor_%s_sent.png" % method.lower(), force=True)
         yield 0.3

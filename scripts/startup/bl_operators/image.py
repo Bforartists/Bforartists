@@ -235,13 +235,63 @@ class IMAGE_OT_open_images(Operator):
         default=True,
     )
 
+    # BFA - paint layers: a dropped file becomes a layer of the shown image, see invoke() and execute().
+    as_layer: BoolProperty(
+        name="Add as Layer",
+        description="Add the files as layers of the image shown in the editor (an image becomes layered)",
+        default=False,
+        options={'SKIP_SAVE', 'HIDDEN'},
+    )
+    # BFA - end
+
     @classmethod
     def poll(cls, context):
         return context.area and context.area.type == 'IMAGE_EDITOR'
 
+    # BFA - paint layers: dropping files on an Image Editor that shows a layered image adds them as layers.
+    # On a plain image a small menu asks: "Open Image" or "Add as Layer" (which makes the image layered first).
+    # Without this hunk a dropped file always replaces the shown image.
+    def invoke(self, context, event):
+        image = getattr(context.space_data, "image", None)
+        if image is None or self.as_layer or not hasattr(image, "bfa_layers"):
+            return self.execute(context)
+        if image.bfa_layers.is_layered:
+            self.as_layer = True
+            return self.execute(context)
+
+        directory, names, relative = self.directory, [f.name for f in self.files], self.relative_path
+
+        def draw_menu(menu, _context):
+            layout = menu.layout
+            layout.operator_context = 'EXEC_DEFAULT'
+            for text, icon, as_layer in (("Open Image", 'FILE_IMAGE', False), ("Add as Layer", 'RENDERLAYERS', True)):
+                op = layout.operator(IMAGE_OT_open_images.bl_idname, text=text, icon=icon)
+                op.directory = directory
+                op.relative_path = relative
+                for name in names:
+                    op.files.add().name = name
+                op.as_layer = as_layer
+
+        context.window_manager.popup_menu(draw_menu, title="Drop Image")
+        return {'FINISHED'}
+    # BFA - end
+
     def execute(self, context):
         if not self.directory or len(self.files) == 0:
             return {'CANCELLED'}
+        # BFA - paint layers: add the files as layers of the shown image (converted to layered first when plain).
+        # Every layer is the native image.bfa_layer_new_from_image with its own undo step. Not for sequences or
+        # UDIM groups, those are always opened as images.
+        image = getattr(context.space_data, "image", None)
+        if self.as_layer and image is not None and hasattr(image, "bfa_layers"):
+            import os
+            if not image.bfa_layers.is_layered:
+                bpy.ops.image.bfa_make_layered(image=image.name)
+            for file in self.files:
+                bpy.ops.image.bfa_layer_new_from_image(
+                    image=image.name, filepath=os.path.join(self.directory, file.name))
+            return {'FINISHED'}
+        # BFA - end
         # List of files that are not part of an image sequence or UDIM group.
         files = []
         # Groups of files that may be part of an image sequence or a UDIM group.

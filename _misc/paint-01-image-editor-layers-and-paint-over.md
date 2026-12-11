@@ -429,6 +429,52 @@ stays editable, so a live filter cannot travel in an `.ora` file as a live filte
 So the filter operators come first and are written so a live version can reuse them. Whether live
 filters are wanted at all is open decision 15.
 
+## 4.2 📝 Notes from the first hands-on, 10 December 2026
+
+From the maintainer after trying the prototype build. Decisions are in section 7, the rest is to
+keep in mind.
+
+**Words**
+
+- An image is an **image** or a **layered image**. Never "plain".
+- `Convert to Layered Image` one way, **`Flatten to Image`** the other way.
+
+**Layered images must be recognisable, without a new mode**
+
+- Layered is a property of the image, not a mode of the editor. A layered image is also a texture
+  in the 3D view and the UV editor, and the Layers panel is the same in View and Paint mode.
+- Own icon (an image with two sheets), a `Layered` checkbox in `Image > New`, OpenRaster in the
+  normal open, import and export entries. Dropping an `.ora` file loads a layered image.
+- The header comes first for finding things, the sidebar is secondary and can be closed: layers
+  reachable from the header as in Grease Pencil draw mode, Paint Over as an icon with a dropdown in
+  the overlay area plus a header menu.
+
+**Pull back what was sent**
+
+After a painting went to 3D as planes, or into the compositor, pulling the render or the composite
+back into 2D takes what the artist sees, with the sent painting in it. Pulled into the same
+painting it would show the paint twice, so in that case the result becomes a new painting, unless
+the artist asks for the current one.
+
+**Sequencer**
+
+- `Paint Over Sequencer`: the sequencer frame into a painting, like Paint Over Render.
+- `Send to Sequencer`: the painting as a strip. Image strips read files, so the painting has to be
+  written next to the `.blend` and kept up to date. To prototype.
+
+**Filter layers and masks**
+
+| | What | In OpenRaster |
+|---|---|---|
+| 🪄 **Filter on a layer** | Levels, hue and saturation, curves, blur on one layer, kept editable | Baked into that layer's pixels on export. Clean |
+| 🪄 **Adjustment layer** | A layer without pixels that changes everything below it | No place for it. On export the layers below are squashed with it, or it is left out with a warning |
+| 🎭 **Layer mask** | A greyscale picture per layer that hides parts of it, painted like a layer | Not in the standard. Baked into the layer's transparency on export, and optionally written as an extra hidden layer so it is not lost |
+| ✂️ **Clip to layer below** | The layer shows only where the layer below has paint | Supported (`svg:src-atop`), survives the round trip |
+
+Both have to give the same picture on screen and in the stored image, so each filter is written
+twice (graphics card and processor). Per-pixel filters are small. Blur and sharpen need more work.
+Order to build: masks and clipping first, filters on a layer second, adjustment layers last.
+
 ## 5. The hard parts
 
 ### 5.1 Speed while painting
@@ -508,6 +554,8 @@ From the maintainer, 27 November 2026.
 | 11 | Selection | Minimal cut (box and lasso to a new layer) in Tier 1, full selections in Tier 6. Selection here means pixels in a layer, or whole layers. There are no strokes to select, this is raster. Selecting strokes stays a Grease Pencil thing |
 | 13 | Projection onto geometry (Tier 6) | Camera UV map on the meshes in frame, filled with the shipped camera UV project asset or Project from View, then one shared node group in every material that blends the painting in as emission, with one slider for all |
 | 14 | Layer transform, selection, gizmo, shape and filter tools | Needed, as in other paint programs. Each is modelled on a tool Bforartists already has: Grease Pencil shapes and layer transform, 3D View select tools, compositor transform gizmos, sculpt and vertex paint filters (section 4.1). Selection includes magic wand and select by colour with a threshold, add, subtract and intersect, grow and shrink, and a dotted outline. 10 December 2026 |
+| 16 | A separate editor mode for layered images? | No. Layered is a property of the image. Recognition comes from the icon, the New dialog, and controls that appear only for layered images (section 4.2). Proposed 10 December 2026, to confirm |
+| 17 | Wording | "Image" and "layered image". `Convert to Layered Image`, `Flatten to Image`. 10 December 2026 |
 
 Still open:
 

@@ -185,6 +185,9 @@ static const char *const LAYER_KEYS[] = {"image",
                                          "scale",
                                          "rotation",
                                          "depth",
+                                         "group",
+                                         "level",
+                                         "expanded",
                                          nullptr};
 
 /** Deep copies of the children of \a group whose key is not in \a known. */
@@ -197,6 +200,43 @@ static void copy_unknown_keys(const IDProperty *group,
     if (!key_in(child.name, known)) {
       r_out.push_back(std::shared_ptr<IDProperty>(IDP_CopyProperty(&child),
                                                    [](IDProperty *p) { IDP_FreeProperty(p); }));
+    }
+  }
+}
+
+/* A stack whose nesting does not hold together (written by a script, a hand edited file) must
+ * still open: every entry with a level above 0 needs, after it, a group exactly one level up as
+ * the first entry with a lower level. When one does not, the whole stack reads as flat (levels 0)
+ * and the groups stay as empty slots. */
+static void sanitize_levels(Vector<Layer> &layers)
+{
+  bool ok = true;
+  for (const int64_t i : layers.index_range()) {
+    const int level = layers[i].level;
+    if (level == 0 && !layers[i].is_group) {
+      continue;
+    }
+    if (layers[i].is_group && layers[i].image != nullptr) {
+      /* A group carries no image. */
+      ok = false;
+      break;
+    }
+    if (level == 0) {
+      continue;
+    }
+    int64_t j = i + 1;
+    while (j < layers.size() && layers[j].level >= level) {
+      j++;
+    }
+    if (j >= layers.size() || !layers[j].is_group || layers[j].level != level - 1) {
+      ok = false;
+      break;
+    }
+  }
+  if (!ok) {
+    for (Layer &l : layers) {
+      l.level = 0;
+      l.is_group = false;
     }
   }
 }
@@ -228,13 +268,19 @@ bool stack_read(const Image *flat, Stack &r_stack)
     SNPRINTF(key, "L%03d", i);
     const IDProperty *lg = group_child(layers, key, IDP_GROUP);
     const IDProperty *img = group_child(lg, "image", IDP_ID);
+    /* A group needs no image pointer: Python cannot store a null ID pointer, so a group written by a
+     * script (the OpenRaster import) has none. The native writer always stores one (null), which is
+     * what keeps the group readable as an empty slot by a reader from before groups existed. */
+    const bool entry_is_group = read_int(lg, "group", 0) != 0;
     /* A null ID pointer (layer image deleted) stays in the stack as an empty slot. */
-    if (img == nullptr || (IDP_ID_get(img) != nullptr && GS(IDP_ID_get(img)->name) != ID_IM)) {
+    if ((img == nullptr && !entry_is_group) ||
+        (img != nullptr && IDP_ID_get(img) != nullptr && GS(IDP_ID_get(img)->name) != ID_IM))
+    {
       r_stack.layers.clear();
       return false;
     }
     Layer l;
-    l.image = reinterpret_cast<Image *>(IDP_ID_get(img));
+    l.image = img ? reinterpret_cast<Image *>(IDP_ID_get(img)) : nullptr;
     if (const IDProperty *nm = group_child(lg, "name", IDP_STRING)) {
       l.name = IDP_string_get(nm);
     }
@@ -248,12 +294,16 @@ bool stack_read(const Image *flat, Stack &r_stack)
     l.scale = read_float(lg, "scale", 1.0f);
     l.rotation = read_float(lg, "rotation", 0.0f);
     l.depth = read_float(lg, "depth", 0.0f);
+    l.is_group = read_int(lg, "group", 0) != 0;
+    l.level = math::max(read_int(lg, "level", 0), 0);
+    l.expanded = read_int(lg, "expanded", 1) != 0;
     if (!(l.scale > 1e-6f) || !std::isfinite(l.scale)) {
       l.scale = 1.0f;
     }
     copy_unknown_keys(lg, LAYER_KEYS, l.extra);
     r_stack.layers.append(std::move(l));
   }
+  sanitize_levels(r_stack.layers);
   r_stack.active = math::clamp(read_int(root, "active", 0), 0, count - 1);
   if (const IDProperty *sig = group_child(root, "signature", IDP_STRING)) {
     r_stack.signature = IDP_string_get(sig);
@@ -309,6 +359,14 @@ void stack_write(Image *flat, const Stack &st)
     if (en.depth != 0.0f) {
       add_num(en.depth, "depth");
     }
+    /* Group keys are written only when used, so a stack without groups stays what it was. */
+    if (en.is_group) {
+      IDP_AddToGroup(lg, IDP_NewInt(1, "group"));
+      IDP_AddToGroup(lg, IDP_NewInt(en.expanded ? 1 : 0, "expanded"));
+    }
+    if (en.level > 0) {
+      IDP_AddToGroup(lg, IDP_NewInt(en.level, "level"));
+    }
     for (const std::shared_ptr<IDProperty> &x : en.extra) {
       IDP_AddToGroup(lg, IDP_CopyProperty(x.get()));
     }
@@ -330,6 +388,184 @@ bool is_layered(const Image *image)
 {
   Stack stack;
   return stack_read(image, stack);
+}
+
+IDProperty *stack_root(const Image *flat)
+{
+  if (flat == nullptr || flat->id.properties == nullptr) {
+    return nullptr;
+  }
+  return const_cast<IDProperty *>(group_child(flat->id.properties, "bfa_paint", IDP_GROUP));
+}
+
+IDProperty *layer_group_at(const Image *flat, const int index)
+{
+  const IDProperty *root = stack_root(flat);
+  const IDProperty *layers = group_child(root, "layers", IDP_GROUP);
+  if (layers == nullptr || index < 0 || index >= 512) {
+    return nullptr;
+  }
+  char key[16];
+  SNPRINTF(key, "L%03d", index);
+  return const_cast<IDProperty *>(group_child(layers, key, IDP_GROUP));
+}
+
+int layer_index_of_group(const Image *flat, const IDProperty *group)
+{
+  const int count = read_int(stack_root(flat), "count", 0);
+  for (int i = 0; i < count; i++) {
+    if (layer_group_at(flat, i) == group) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/* Combined values of every entry, one pass from the top of the stack down: a group comes after its
+ * children in storage, so walking backwards meets the group first and its children afterwards, and
+ * the open groups sit on a small stack. */
+Vector<EffectiveParams> Stack::effective_params() const
+{
+  struct Open {
+    int level;
+    EffectiveParams params;
+  };
+  Vector<EffectiveParams> out(layers.size());
+  Vector<Open> open;
+  for (int64_t i = layers.size() - 1; i >= 0; i--) {
+    const Layer &l = layers[i];
+    while (!open.is_empty() && open.last().level >= l.level) {
+      open.remove_last();
+    }
+    EffectiveParams p;
+    p.opacity = l.opacity;
+    p.visible = l.visible;
+    p.reference = l.reference;
+    p.locked = l.locked;
+    if (!open.is_empty()) {
+      const EffectiveParams &up = open.last().params;
+      p.opacity *= up.opacity;
+      p.visible = p.visible && up.visible;
+      p.reference = p.reference || up.reference;
+      p.locked = p.locked || up.locked;
+    }
+    out[i] = p;
+    if (l.is_group) {
+      open.append({l.level, p});
+    }
+  }
+  return out;
+}
+
+Vector<Layer> Stack::effective_layers() const
+{
+  const Vector<EffectiveParams> eff = effective_params();
+  Vector<Layer> out;
+  for (const int64_t i : layers.index_range()) {
+    if (layers[i].is_group) {
+      continue;
+    }
+    Layer l = layers[i];
+    l.opacity = eff[i].opacity;
+    l.visible = eff[i].visible;
+    l.reference = eff[i].reference;
+    l.locked = eff[i].locked;
+    out.append(std::move(l));
+  }
+  return out;
+}
+
+int Stack::node_begin(const int index) const
+{
+  if (index < 0 || index >= layers.size() || !layers[index].is_group) {
+    return index;
+  }
+  int j = index - 1;
+  while (j >= 0 && layers[j].level > layers[index].level) {
+    j--;
+  }
+  return j + 1;
+}
+
+int Stack::parent_of(const int index) const
+{
+  if (index < 0 || index >= layers.size() || layers[index].level == 0) {
+    return -1;
+  }
+  int j = index + 1;
+  while (j < layers.size() && layers[j].level >= layers[index].level) {
+    j++;
+  }
+  return j < layers.size() ? j : -1;
+}
+
+bool node_move(Stack &st, const int from, const int target, const NodeDrop where)
+{
+  const int n = int(st.layers.size());
+  if (from < 0 || from >= n || target < 0 || target >= n || from == target) {
+    return false;
+  }
+  const int begin = st.node_begin(from);
+  /* Not into itself or one of its own children. */
+  if (target >= begin && target <= from) {
+    return false;
+  }
+  if (where == NodeDrop::Into && !st.layers[target].is_group) {
+    return false;
+  }
+  const int count = from - begin + 1;
+  const int tbegin = st.node_begin(target);
+  /* Insert position in the ORIGINAL storage order, and the new level of the moved node. */
+  int at;
+  int new_level;
+  switch (where) {
+    case NodeDrop::Above:
+      at = target + 1;
+      new_level = st.layers[target].level;
+      break;
+    case NodeDrop::Below:
+      at = tbegin;
+      new_level = st.layers[target].level;
+      break;
+    default:
+      at = target; /* top of the group's children, just before the group entry */
+      new_level = st.layers[target].level + 1;
+      break;
+  }
+  const int delta = new_level - st.layers[from].level;
+  /* Order of old indices after the move. */
+  Vector<int> order;
+  for (int i = 0; i < n; i++) {
+    if (i == at) {
+      for (int k = begin; k <= from; k++) {
+        order.append(k);
+      }
+    }
+    if (i < begin || i > from) {
+      order.append(i);
+    }
+  }
+  if (at >= n) {
+    for (int k = begin; k <= from; k++) {
+      order.append(k);
+    }
+  }
+  Vector<Layer> moved;
+  moved.reserve(n);
+  int new_active = st.active;
+  for (const int64_t pos : order.index_range()) {
+    Layer l = st.layers[order[pos]];
+    if (order[pos] >= begin && order[pos] <= from) {
+      l.level += delta;
+    }
+    if (order[pos] == st.active) {
+      new_active = int(pos);
+    }
+    moved.append(std::move(l));
+  }
+  st.layers = std::move(moved);
+  st.active = new_active;
+  return true;
 }
 
 /** \} */
@@ -368,19 +604,24 @@ Image *paint_target(Image *flat, const char **r_error)
     return flat;
   }
   const Layer &l = stack.layers[stack.active];
-  if (l.image == nullptr) {
+  /* Locked, hidden and reference are inherited from the groups above the layer. */
+  const EffectiveParams eff = stack.effective_params()[stack.active];
+  if (l.is_group) {
+    *r_error = "Active item is a group, pick a layer inside it";
+  }
+  else if (l.image == nullptr) {
     *r_error = "Active layer has no image";
   }
   else if (l.image == flat) {
     *r_error = "Active layer is the flat image itself";
   }
-  else if (l.locked) {
+  else if (eff.locked) {
     *r_error = "Active layer is locked";
   }
-  else if (!l.visible) {
+  else if (!eff.visible) {
     *r_error = "Active layer is hidden";
   }
-  else if (l.reference) {
+  else if (eff.reference) {
     *r_error = "Active layer is a reference layer";
   }
   else if (!layer_compatible(flat, l.image)) {
@@ -513,6 +754,11 @@ struct Hasher {
         bits(l.opacity) << 32);
     mix(bits(l.offset_x) | bits(l.offset_y) << 32);
     mix(bits(l.scale) | bits(l.rotation) << 32);
+    /* Only mixed in when used, so a stack without groups hashes as it did before groups existed
+     * (a stored signature of such a file stays valid). */
+    if (l.is_group || l.level > 0) {
+      mix(uint64_t(l.is_group) | uint64_t(l.level) << 1);
+    }
   }
 };
 
@@ -1021,7 +1267,10 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
   /* Validate every visible, non-reference layer first: the flat is left untouched on failure. */
   Vector<Src> srcs;
   int non_null_layers = 0;
-  if (!build_srcs(flat, fb, stack.layers.as_span(), srcs, non_null_layers, &err)) {
+  /* Groups are resolved first: the blend sees leaf layers with the opacity, visibility and
+   * reference state of their groups applied (pass-through groups). */
+  const Vector<Layer> leaves = stack.effective_layers();
+  if (!build_srcs(flat, fb, leaves.as_span(), srcs, non_null_layers, &err)) {
     BKE_image_release_ibuf(flat, fb, nullptr);
     return false;
   }

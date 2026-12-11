@@ -54,6 +54,9 @@ CASES = [
     ("combined: scale 0.8, rot -20 deg, offset (-12.5, 7), size 100x70", dict(scale=0.8, rotation=-0.349, offset_x=-12.5, offset_y=7), (100, 70), 0),
     ("rotation 30 deg, Multiply", dict(rotation=0.5236), (128, 128), 3),
     ("scale 0.5 offset (3.5,0), Add", dict(scale=0.5, offset_x=3.5), (128, 128), 1),
+    # layer groups (FORMAT.md v1.3): the top layer sits inside a group whose opacity is multiplied into it
+    ("in a group of opacity 0.6, rotation 30 deg", dict(group_opacity=0.6, rotation=0.5236), (128, 128), 0),
+    ("in a group of opacity 0.6, offset (5,5), Multiply", dict(group_opacity=0.6, offset_x=5, offset_y=5), (128, 128), 3),
 ]
 
 
@@ -106,11 +109,18 @@ def gen():
         set_pix(top, top_pattern(tw, th))
         if FLT:
             flat.alpha_mode = base.alpha_mode = top.alpha_mode = 'PREMUL'
+        tf = dict(tf)
+        group_opacity = tf.pop("group_opacity", None)
         g = {"image": top, "name": "top", "visible": 1, "opacity": 0.85, "blend": blend, "locked": 0, "reference": 0}
         g.update(tf)
-        flat["bfa_paint"] = {"version": 1, "active": 1, "count": 2, "layers": {
+        layers_ = {
             "L000": {"image": base, "name": "base", "visible": 1, "opacity": 1.0, "blend": 0, "locked": 0, "reference": 0},
-            "L001": g}}
+            "L001": g}
+        if group_opacity is not None:
+            g["level"] = 1            # the group follows its child; a script's group has no image key
+            layers_["L002"] = {"name": "grp", "group": 1, "level": 0, "visible": 1, "opacity": group_opacity,
+                               "blend": 0, "locked": 0, "reference": 0}
+        flat["bfa_paint"] = {"version": 1, "active": 1, "count": len(layers_), "layers": layers_}
         flat.use_fake_user = True
         op("bfa_layers_flatten", flat.name)
         copy = make_img("fc%d" % ci, W, HH)

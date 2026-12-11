@@ -10,6 +10,10 @@
 - layer (stack key):       ``depth``   0 = automatic from near / far / bias, else this distance. A native key of
                            the layer group, set with ``image.bfa_layer_set(depth=...)`` (one undo step) and
                            drawn under Blend Mode and Opacity in the Layers panel (ui.layers_panel_rows)
+- painting options:        ``Image.bfa_paint_over`` (``PaintOverOptions`` below): follow_camera, shading, visible_in_3d.
+                           A registered property group so the popover draws them as real checkboxes / an enum; an
+                           edit tags the painting, so the handler below applies it (planes, materials, camera
+                           entries) without a button.
 
 Both ways back to 3D read them: the camera planes (planes_gn / planes_drivers) and the depth composite
 (compositor Z Combine chain, below). Nothing else stores a depth.
@@ -35,11 +39,15 @@ import sys
 
 import bpy
 from bpy.app.handlers import persistent
+from bpy.props import BoolProperty, EnumProperty
+from bpy.types import PropertyGroup
 
 from . import stack_min, planes_drivers, planes_gn
 
 NEAR, FAR, BIAS = "bfa_near", "bfa_far", "bfa_bias"
 INCLUDE_REF = "bfa_planes_reference"
+SNAPSHOT = "bfa_planes_snapshot"     # camera frame the planes were frozen at (Follow Camera off), see freeze_*
+HIDDEN_COMP = "bfa_hidden_compositor"   # what the compositor held when Show in 3D went off: "EFFECT" | "SPLICE" | "DEPTH"
 ZC_PREFIX = "BFA Depth "          # node names of the depth composite chain
 
 _signatures = {}
@@ -48,6 +56,48 @@ _active = set()        # names of the paintings shown as planes or as depth comp
 
 def _pkg():
     return sys.modules[__package__]
+
+
+# ---------------------------------------------------------------- painting options (property group)
+
+def _options_changed(self, context):
+    """An edit in the popover: tag the painting so the depsgraph handler applies it (a custom property written by a
+    script tags nothing, see the docstring)."""
+    img = self.id_data
+    if img is not None:
+        img.update_tag()
+
+
+class PaintOverOptions(PropertyGroup):
+    """Live settings of a painting that were sent back to 3D. BFA - prototype: would become Image properties
+    (DNA, ``Image.paint_over``) or stay a property group of the bfa_paint_over add-on."""
+
+    visible_in_3d: BoolProperty(
+        name="Show in 3D", default=True,      # no update: only the operator bfa_paint.toggle_visible_3d changes it
+        description="Master switch of everywhere the painting is shown in 3D (camera, compositor, planes). "
+                    "Off hides it without losing its settings")
+    follow_camera: BoolProperty(
+        name="Follow Camera", default=True, update=_options_changed,
+        description="Planes move with the camera. Off keeps the planes where they are in the scene when the camera "
+                    "moves or another camera becomes the scene camera")
+    shading: EnumProperty(
+        name="Shading", default='FLAT', update=_options_changed,
+        items=(('FLAT', "Flat", "Show the painting exactly as painted, scene lights do not change it"),
+               ('LIT', "Lit", "Scene lights and shadows light the planes (limited relighting): the layer colour "
+                              "is the surface colour")))
+
+
+def options(flat):
+    """The PaintOverOptions of a painting (defaults when the add-on never wrote any)."""
+    return flat.bfa_paint_over
+
+
+def planes_follow(flat):
+    return bool(options(flat).follow_camera)
+
+
+def lit(flat):
+    return options(flat).shading == 'LIT'
 
 
 # ---------------------------------------------------------------- settings
@@ -82,7 +132,6 @@ def layer_override(L):
 
 def set_layer_depth(flat, index, depth):
     """Store a depth: ``image.bfa_layer_set(depth=...)``, one undo step."""
-    stack_min.commit_panel_edits()
     bpy.ops.image.bfa_layer_set(image=flat.name, index=index, depth=float(depth))
 
 
@@ -139,22 +188,92 @@ def signature(flat, scene):
     layers = []
     for i in range(stack_min.layer_count(flat)):
         L = stack_min.layer(flat, i)
-        layers.append((i, L["image"].name if L["image"] else "", int(L["visible"]), int(L["reference"]),
-                       round(float(L["opacity"]), 6), round(layer_override(L), 6)))
+        img = L.get("image")
+        layers.append((i, img.name if img else "", int(L.get("visible", 1)), int(L.get("reference", 0)),
+                       round(float(L.get("opacity", 1.0)), 6), round(layer_override(L), 6),
+                       int(L.get("group", 0)), int(L.get("level", 0))))
     cam = scene.camera
+    opt = options(flat)
     return (near, far, bias, flat.get(INCLUDE_REF, 0), cam.name if cam else "", tuple(layers),
-            scene.render.resolution_x, scene.render.resolution_y)
+            scene.render.resolution_x, scene.render.resolution_y, opt.follow_camera, opt.shading)
 
 
 # ---------------------------------------------------------------- the sync
 
-def _set_opacity(layers):
+def _set_opacity(layers, flat=None):
+    """Write the layer opacity and the painting's shading (Flat 0, Lit 1) into the plane materials."""
+    shade = 1.0 if (flat is not None and lit(flat)) else 0.0
     for key, L in layers:
         mat = bpy.data.materials.get("%s.Plane" % L["image"].name)
         if mat is not None and mat.node_tree is not None:
             n = mat.node_tree.nodes.get("Opacity")
             if n is not None and abs(n.outputs[0].default_value - L["opacity"]) > 1e-9:
                 n.outputs[0].default_value = float(L["opacity"])
+            n = mat.node_tree.nodes.get("Lit")
+            if flat is not None and n is not None and abs(n.outputs[0].default_value - shade) > 1e-9:
+                n.outputs[0].default_value = shade
+
+
+# ---------------------------------------------------------------- Follow Camera off: the frozen camera frame
+
+def take_snapshot(flat, scene):
+    """Remember where the camera is and what it sees, for planes that must stay where they are. Stored on the
+    painting (so it survives a save and an undo); depths stay live, only the camera is frozen."""
+    cam = scene.camera
+    if cam is None:
+        return None
+    vf = cam.data.view_frame(scene=scene)
+    xs, ys = [v.x for v in vf], [v.y for v in vf]
+    snap = {"matrix": [float(x) for row in cam.matrix_world for x in row],
+            "frame": [(max(xs) + min(xs)) / 2.0, (max(ys) + min(ys)) / 2.0, max(xs) - min(xs), max(ys) - min(ys),
+                      -vf[0].z],
+            "ortho": int(cam.data.type == 'ORTHO')}
+    flat[SNAPSHOT] = snap
+    return snap
+
+
+def snapshot(flat):
+    return flat.get(SNAPSHOT)
+
+
+def frozen_placement(snap, distance):
+    """(centre world, rotation euler, size xy) of a plane at this distance for the frozen camera. The camera's own
+    scale is ignored, like the live planes do."""
+    from mathutils import Matrix, Vector
+    m = Matrix([list(snap["matrix"][i * 4:i * 4 + 4]) for i in range(4)])
+    loc, rot, _scale = m.decompose()
+    cx, cy, w, h, z = snap["frame"]
+    k = 1.0 if snap["ortho"] else distance / z
+    centre = loc + rot @ Vector((cx * k, cy * k, -distance))
+    return tuple(centre), tuple(rot.to_euler()), (w * k, h * k)
+
+
+def apply_follow(flat, scene):
+    """Make the plane object(s) match the painting's Follow Camera option: take or drop the snapshot, write the
+    live-or-frozen switch and the frozen values (Geometry Nodes planes). Returns True when drivers planes must be
+    rebuilt (their placement is a driver or a fixed matrix, see planes_drivers)."""
+    pkg = _pkg()
+    follow = planes_follow(flat)
+    if follow:
+        if SNAPSHOT in flat:
+            del flat[SNAPSHOT]
+    elif snapshot(flat) is None:
+        take_snapshot(flat, scene)
+    method = pkg.plane_method(flat.name)
+    if method is None:
+        return False
+    if method == 'NODES':
+        ob = planes_gn.find_object(flat.name)
+        layers, ds = ordered(flat, 'NODES')
+        planes_gn.set_follow(ob, follow, None if follow else snapshot(flat), ds, frozen_placement)
+        return False
+    if method == 'DRIVERS':
+        obs = pkg.find_planes(flat.name)
+        frozen = any(o.get(planes_drivers.PLANE_FROZEN, 0) for o in obs)
+        # Frozen planes are fixed matrices: any change (depth, camera option) rebuilds them; live planes are
+        # rebuilt only when they were frozen before.
+        return (not follow) or frozen
+    return False
 
 
 def refresh(flat, scene=None):
@@ -175,8 +294,12 @@ def refresh(flat, scene=None):
                 planes_gn.set_depths(planes_gn.find_object(flat.name), ds)
             else:
                 planes_drivers.set_depths(flat.name, {k: d for (k, L), d in zip(layers, ds)})
-            _set_opacity(layers)
-            touched.append("planes updated")
+            _set_opacity(layers, flat)
+            if apply_follow(flat, scene):
+                pkg.build_planes(bpy.context, flat, method=method)   # drivers planes: live <-> frozen is a rebuild
+                touched.append("planes rebuilt (follow camera changed)")
+            else:
+                touched.append("planes updated")
     if depth_comp_shown(flat, scene):
         build_depth_comp(scene, flat)
         touched.append("depth composite updated")
@@ -215,11 +338,31 @@ def _after_undo():
     return None
 
 
+SHOW_BG_PREV = "bfa_paint_show_bg_prev"     # on the camera data: show_background_images as the user had it
+
+
+def holds_painting(cam_data):
+    """Does this camera still show any painting (layered image) as a background image?"""
+    return any(b.image is not None and stack_min.is_stack(b.image) for b in cam_data.background_images)
+
+
+def enter_camera(cam_data):
+    """Switch background images on for a painting and remember the user's setting once per camera, so the last
+    removal can give it back (the user's own background images were hidden or shown before, and stay so)."""
+    if SHOW_BG_PREV not in cam_data and not holds_painting(cam_data):
+        cam_data[SHOW_BG_PREV] = int(cam_data.show_background_images)
+    cam_data.show_background_images = True
+
+
 def remove_camera_entry(cam_data, flat):
-    """Remove the background image entries of this painting from a camera (other backgrounds stay)."""
+    """Remove the background image entries of this painting from a camera (other backgrounds stay). When the last
+    painting leaves, ``show_background_images`` goes back to what it was before the first one came."""
     for b in list(cam_data.background_images):
         if b.image == flat:
             cam_data.background_images.remove(b)
+    if SHOW_BG_PREV in cam_data and not holds_painting(cam_data):
+        cam_data.show_background_images = bool(cam_data[SHOW_BG_PREV])
+        del cam_data[SHOW_BG_PREV]
 
 
 _BG_PROPS = ("source", "display_depth", "frame_method", "alpha", "show_background_image", "show_on_foreground",
@@ -268,7 +411,7 @@ def follow_camera(scene):
         if not holders or cam.data in holders:
             continue
         src = next(b for b in holders[0].background_images if b.image == flat)
-        cam.data.show_background_images = True
+        enter_camera(cam.data)
         dst = cam.data.background_images.new()
         dst.image = flat
         for k in _BG_PROPS:

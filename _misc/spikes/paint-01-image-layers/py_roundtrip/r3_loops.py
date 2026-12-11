@@ -64,7 +64,7 @@ def loop_3d_2d_3d():
     click("Send to Camera")
     bg = s.camera.data.background_images[0]
     check("2D->3D camera: background image is the painting, in front", bg.image == flat and bg.display_depth == 'FRONT')
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name)
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)
     click("Send to Compositor")
     comp = render_file_array(s, "r3_comp")
     d = np.abs(comp[..., :3] - over(flat, file_render)).max()
@@ -87,7 +87,7 @@ def loop_3d_2d_3d():
     # again 3D: change the scene, render, refresh
     paint_before = stack_min.get_pixels(pnt["image"]).copy()
     ref_before = stack_min.get_pixels(ref["image"]).copy()
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name)
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)
     s.objects["BrightCube"].location.x = 0.5
     s.objects["Ball"].scale = (0.6, 0.6, 0.6)
     new_render = render_array(s)
@@ -132,7 +132,7 @@ def loop_3d_2d_compositor():
     click("Paint Over Render")
     flat = [i for i in bpy.data.images if stack_min.is_stack(i)][0]
     paint(flat)
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name)
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)
     click("Send to Compositor")
     final = render_file_array(s, "r3b_final")
     click("Render (F12)")
@@ -168,7 +168,7 @@ def loop_compositor_2d_compositor():
     d = np.abs(ref[..., :3] - composite_file[..., :3]).max()
     check("compositor->2D: the reference layer is the composited (inverted) picture", d < TOL, "max diff %.2e" % d)
     paint(flat)
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name)
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)
     click("Send to Compositor")
     final = render_file_array(s, "r3c_final")
     click("Render (F12)")

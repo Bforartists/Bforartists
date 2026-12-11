@@ -112,6 +112,58 @@ or rotated (they would land somewhere else than the cursor), and so is merging i
   key. A writer that changes the stack without refreshing the flat may leave the key: a mismatch is
   detected, a missing key means "refresh".
 
+## v1.3 optional keys: layer groups
+
+Per entry, all optional (absent = a plain layer at the top level). The `version` stays 1: a reader from before
+groups still opens the stack and sees a flat list of the leaf layers in the right order.
+
+```python
+"group": 1,        # int 0/1: this entry is a group (folder), not a layer
+"level": 1,        # int >= 0: nesting depth, 0 = top level
+"expanded": 1,     # int 0/1, groups only: open in the layer list (display state, never changes the picture)
+```
+
+- **Storage order.** Entries stay a flat list, bottom first. A group is stored AFTER its children: the children of
+  the group at index `g` with level `L` are the entries right before it whose level is above `L` (the block ends at
+  `g - 1` and starts at the first index `s` such that every entry in `s .. g-1` has a level above `L`). The first
+  entry after a child with a lower level must be its group, exactly one level up. A stack that breaks this (a hand
+  edited file) reads as a plain list: every level is taken as 0 and the groups as empty slots.
+- **A group has no pixels.** Its `image` is a null ID pointer (the native writer always stores the key), so a reader
+  from before groups treats it as an empty slot ("A null pointer stays as an empty slot") and skips it. The
+  layers keep their order, which is the order they are blended in. That reader does not know the group's opacity,
+  visibility or reference flag: it draws the layers of a hidden or faded group as if the group was neutral.
+  Python cannot store a null ID pointer, so a group written by a script (the OpenRaster import) has no `image` key;
+  the native reader accepts that for entries with `group` = 1, older readers do not (the stack counts as plain).
+  The first native rewrite adds the null pointer.
+- **Pass-through groups.** In this round a group is a "pass through" group: its `opacity` is multiplied into the
+  opacity of every layer in it, its `visible` = 0 hides all of them, `reference` = 1 makes all of them reference,
+  `locked` = 1 locks all of them, nested groups combine the same way (`Stack::effective_params`). The flatten and the
+  GPU drawing blend the leaf layers with these effective values. An ISOLATED group (the children blended on their
+  own, then the result blended with the group's blend mode and opacity) is not implemented: a group's `blend` is
+  stored and ignored. Group opacity therefore equals what a Photoshop pass-through group shows only for Mix layers.
+- **Operations.** New layer: above the active layer on its level, or on top inside an active group. Duplicate and
+  delete work on the whole group (children included, their images are copied or deleted). Merge down needs two
+  leaf layers next to each other at the same level. Move up and down swap with the next sibling (a layer or a whole
+  group). The drop of the layer tree and `image.bfa_layer_move_to` move a node (with its children) above, below or
+  into another node; the levels of the moved block follow, the active entry follows its node.
+- **Active entry.** `active` can point at a group. Strokes are refused with "Active item is a group".
+- **Paint target, flatten, lock** use the effective values: a layer in a hidden or locked group is hidden or locked.
+- The runtime signature and the stored `signature` mix `group` / `level` only for entries that have them, so a stack
+  without groups hashes exactly as before.
+- OpenRaster: a group is a nested `<stack>` element (`isolation="auto"`, opacity, visibility, `bfa-expanded`,
+  `bfa-locked`, `bfa-reference`), children inside it, top first like everything in `stack.xml`.
+
+## RNA access (no mirror)
+
+`Image.bfa_layers` (`BfaPaintLayers`: `is_layered`, `active_index`, `active`, `layers`) and `BfaPaintLayer` (`name`,
+`image`, `visible`, `locked`, `reference`, `opacity`, `blend_mode`, `depth`, `offset`, `scale`, `rotation`,
+`is_group`, `expanded`, `level`, `index`, `parent`) are RNA structs whose data pointer is the IDProperty group `L%03d`
+of the image (owner = the image). Reads and writes touch the very keys above, so the native operators, the Python add-on
+and the UI all see the same data. The properties are not animatable (a keyframe would address a layer by its index).
+`layers[i].path_from_id()` is `bfa_layers.layers[i]`, so Copy Data Path and drivers work. A property edit made through
+a button is one memfile undo step (the parameters are ID properties); the stored flat goes out of date by the runtime
+signature and refreshes lazily.
+
 ## The flat picture is refreshed lazily
 
 The editor draws the stack on the GPU, so the flat only has to be right when somebody else reads it.

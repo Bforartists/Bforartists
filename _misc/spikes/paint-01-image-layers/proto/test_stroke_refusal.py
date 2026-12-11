@@ -86,18 +86,16 @@ def gen():
     except RuntimeError as e:
         ok = False
     T.check("layer operators work again after the stroke", ok)
-    # the same through the panel's mirror: the edit stays pending during a stroke and is committed after
+    # RNA properties of the panel while a stroke runs: they write the ID properties at once (there is no
+    # queue any more); the stroke itself is not disturbed and ends normally.
     import bfa_paint_layers_spike as addon
-    from bfa_paint_layers_spike import ops as pops
     try:
         addon.unregister()
     except Exception:
         pass
     addon.register()
-    wm = bpy.context.window_manager
-    pops.sync(force=True)
     yield 0.4
-    row = next(r for r in wm.bfa_pl_items if r.stack_index == 0)
+    lay = flat.bfa_layers.layers[0]
     ev('MOUSEMOVE', 'NOTHING', x0, y0)
     ev('LEFTMOUSE', 'PRESS', x0, y0)
     for i in range(1, 25):
@@ -105,17 +103,14 @@ def gen():
         ev('MOUSEMOVE', 'NOTHING', x, y)
         yield 0.05
         if i == 8:
-            row.opacity = 0.2
-            row.blend = "3"
-            row.depth = 2.5
-    mid = describe(flat)["layers"][0]
+            lay.opacity = 0.2
+            lay.blend_mode = 'MULTIPLY'
+            lay.depth = 2.5
     ev('LEFTMOUSE', 'RELEASE', x, y)
     yield 1.2
     end = describe(flat)["layers"][0]
-    mid_depth = float(flat["bfa_paint"]["layers"]["L000"].get("depth", 0))
-    # (the opacity slider writes the property live, by design; blend and depth go through the operator only)
-    T.check("panel edits made during a stroke were not sent to the operator during it", mid[5] == 0 and mid_depth in (0.0, 2.5) , str(mid))
-    T.check("panel edits made during a stroke are applied after it", abs(end[4] - 0.2) < 1e-4 and end[5] == 3
+    T.check("property edits made during a stroke are in the stack at once and the stroke ends normally",
+            abs(end[4] - 0.2) < 1e-4 and end[5] == 3
             and abs(float(flat["bfa_paint"]["layers"]["L000"].get("depth", 0)) - 2.5) < 1e-5, str(end))
 
 

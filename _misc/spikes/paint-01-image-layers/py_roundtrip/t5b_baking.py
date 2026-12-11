@@ -15,7 +15,7 @@ for method in ('EFFECT', 'SPLICE'):
     P = stack_min.layer(flat, 1)["image"]
     art = np.zeros((270, 480, 4), np.float32); art[50:100, 50:150] = (1, 0, 0, 1)
     tl.paint_layer(flat, 1, art)
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method=method)
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method=method)
     bpy.ops.render.render()          # composited render now in Render Result
     R = stack_min.layer(flat, 0)["image"]
     # (a) the old route: save_render of the composited result

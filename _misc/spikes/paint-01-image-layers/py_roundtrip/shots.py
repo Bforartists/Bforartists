@@ -66,7 +66,6 @@ def gen():
     yield 1.0
     bpy.ops.image.bfa_layer_set(image=flat.name, index=2, depth=3.0)
     bpy.ops.image.bfa_layer_set(image=flat.name, index=2, make_active=True)
-    layers_addon.ops.sync(force=True)
     yield 1.0
     # the 3D area is the tall one: it shows the Image Editor for the pictures of its sidebar, tool shelf and popover
     v3.type = 'IMAGE_EDITOR'

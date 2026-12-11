@@ -1,0 +1,611 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup RNA
+ *
+ * BFA - paint layers (research prototype): RNA of the layer stack of an Image, `Image.bfa_layers`.
+ *
+ * This file is included at the end of `rna_image.cc` (see the three BFA hunks there) because
+ * makesrna reads every `rna_*.cc` as one unit and a struct can only be extended where it is
+ * defined. It has no .cc suffix so that no build list picks it up on its own.
+ *
+ * No DNA and no mirror: a layer is the ID property group `L%03d` inside `bfa_paint` of the flat
+ * image (FORMAT.md), and a `BfaPaintLayer` pointer has exactly that IDProperty as `data` and the
+ * flat image as `owner_id`. Every property reads and writes the same keys as the native operators
+ * and the Python add-on, so there is nothing to keep in sync. The parameters are ID properties,
+ * which is why a property edit in the UI is covered by the normal memfile undo of the button, one
+ * step per edit and one per slider drag. The stored (flat) picture goes out of date by the
+ * signature rule of image_bfa_layers.cc and refreshes lazily, see #layers_property_changed.
+ *
+ * Merge note: only the three hunks in rna_image.cc call into this file. If they are lost the
+ * Layers panel has no data to show and the layer tree template draws nothing.
+ *
+ * Properties are not animatable: keyframes would store a path to a layer index, which any reorder
+ * changes. Drivers and Copy Data Path work (the path is `bfa_layers.layers[i].<prop>`).
+ */
+
+#ifdef RNA_RUNTIME
+
+#  include <fmt/format.h>
+
+#  include "MEM_guardedalloc.h"
+
+#  include <cstring>
+
+#  include "BKE_context.hh"
+#  include "BKE_idprop.hh"
+#  include "BKE_lib_id.hh"
+
+#  include "DNA_ID.h"
+#  include "DNA_image_types.h"
+
+#  include "DEG_depsgraph.hh"
+
+#  include "ED_image_bfa_layers.hh"
+
+#  include "RNA_access.hh"
+#  include "RNA_prototypes.hh"
+
+namespace blender {
+
+static Image *rna_bfa_image(const PointerRNA *ptr)
+{
+  return id_cast<Image *>(ptr->owner_id);
+}
+
+static int rna_bfa_idp_int(const IDProperty *group, const char *key, const int fallback)
+{
+  const IDProperty *p = IDP_GetPropertyFromGroup_null(group, key);
+  if (p == nullptr) {
+    return fallback;
+  }
+  switch (p->type) {
+    case IDP_INT:
+      return IDP_int_get(p);
+    case IDP_BOOLEAN:
+      return IDP_bool_get(p) ? 1 : 0;
+    case IDP_DOUBLE:
+      return int(IDP_double_get(p));
+    case IDP_FLOAT:
+      return int(IDP_float_get(p));
+    default:
+      return fallback;
+  }
+}
+
+static float rna_bfa_idp_float(const IDProperty *group, const char *key, const float fallback)
+{
+  const IDProperty *p = IDP_GetPropertyFromGroup_null(group, key);
+  if (p == nullptr) {
+    return fallback;
+  }
+  switch (p->type) {
+    case IDP_DOUBLE:
+      return float(IDP_double_get(p));
+    case IDP_FLOAT:
+      return IDP_float_get(p);
+    case IDP_INT:
+      return float(IDP_int_get(p));
+    case IDP_BOOLEAN:
+      return IDP_bool_get(p) ? 1.0f : 0.0f;
+    default:
+      return fallback;
+  }
+}
+
+/* Writers keep the types the native writer uses: ints for flags, doubles for the rest. An existing
+ * property of the right type is changed in place (a slider drag writes it every mouse move). */
+static void rna_bfa_idp_set_int(IDProperty *group, const char *key, const int value)
+{
+  IDProperty *p = IDP_GetPropertyFromGroup(group, key);
+  if (p != nullptr && p->type == IDP_INT) {
+    IDP_int_set(p, value);
+    return;
+  }
+  IDP_ReplaceInGroup(group, IDP_NewInt(value, key));
+}
+
+static void rna_bfa_idp_set_double(IDProperty *group, const char *key, const float value)
+{
+  IDProperty *p = IDP_GetPropertyFromGroup(group, key);
+  if (p != nullptr && p->type == IDP_DOUBLE) {
+    IDP_double_set(p, double(value));
+    return;
+  }
+  IDPropertyTemplate val = {};
+  val.d = double(value);
+  IDP_ReplaceInGroup(group, IDP_New(IDP_DOUBLE, &val, key));
+}
+
+static IDProperty *rna_bfa_layer_idp(PointerRNA *ptr)
+{
+  return static_cast<IDProperty *>(ptr->data);
+}
+
+static int rna_bfa_editable(const PointerRNA *ptr, const char ** /*r_info*/)
+{
+  return (ptr->owner_id && !ID_IS_LINKED(ptr->owner_id) && !ID_IS_OVERRIDE_LIBRARY(ptr->owner_id)) ?
+             int(PROP_EDITABLE) :
+             0;
+}
+
+/* The stack parameters changed: refresh the stored picture lazily. */
+static void rna_BfaPaintLayer_update(const bContext *C, PointerRNA *ptr)
+{
+  ed::image_layers::layers_property_changed(const_cast<bContext *>(C), rna_bfa_image(ptr));
+}
+
+/* ---- Image.bfa_layers ---- */
+
+static PointerRNA rna_Image_bfa_layers_get(PointerRNA *ptr)
+{
+  return RNA_pointer_create_with_parent(*ptr, RNA_BfaPaintLayers, ptr->data);
+}
+
+static std::optional<std::string> rna_BfaPaintLayers_path(const PointerRNA * /*ptr*/)
+{
+  return "bfa_layers";
+}
+
+static bool rna_BfaPaintLayers_is_layered_get(PointerRNA *ptr)
+{
+  return ed::image_layers::is_layered(rna_bfa_image(ptr));
+}
+
+static int rna_BfaPaintLayers_active_index_get(PointerRNA *ptr)
+{
+  const Image *image = rna_bfa_image(ptr);
+  const IDProperty *root = ed::image_layers::stack_root(image);
+  if (root == nullptr) {
+    return 0;
+  }
+  const int count = rna_bfa_idp_int(root, "count", 0);
+  return std::clamp(rna_bfa_idp_int(root, "active", 0), 0, std::max(count - 1, 0));
+}
+
+static void rna_BfaPaintLayers_active_index_set(PointerRNA *ptr, const int value)
+{
+  IDProperty *root = ed::image_layers::stack_root(rna_bfa_image(ptr));
+  if (root == nullptr) {
+    return;
+  }
+  const int count = rna_bfa_idp_int(root, "count", 0);
+  rna_bfa_idp_set_int(root, "active", std::clamp(value, 0, std::max(count - 1, 0)));
+}
+
+static void rna_BfaPaintLayers_active_index_range(
+    PointerRNA *ptr, int *min, int *max, int * /*softmin*/, int * /*softmax*/)
+{
+  const IDProperty *root = ed::image_layers::stack_root(rna_bfa_image(ptr));
+  *min = 0;
+  *max = std::max(rna_bfa_idp_int(root, "count", 1) - 1, 0);
+}
+
+static PointerRNA rna_BfaPaintLayers_active_get(PointerRNA *ptr)
+{
+  Image *image = rna_bfa_image(ptr);
+  IDProperty *group = ed::image_layers::layer_group_at(
+      image, rna_BfaPaintLayers_active_index_get(ptr));
+  if (group == nullptr) {
+    return PointerRNA();
+  }
+  return RNA_pointer_create_with_parent(*ptr, RNA_BfaPaintLayer, group);
+}
+
+static void rna_BfaPaintLayers_layers_begin(CollectionPropertyIterator *iter, PointerRNA *ptr)
+{
+  /* Numeric key order (`L000`, `L001`, ...), whatever the storage order of the group is. */
+  Image *image = rna_bfa_image(ptr);
+  const IDProperty *root = ed::image_layers::stack_root(image);
+  const int count = ed::image_layers::is_layered(image) ? rna_bfa_idp_int(root, "count", 0) : 0;
+  IDProperty **items = static_cast<IDProperty **>(
+      MEM_new_array_zeroed(size_t(std::max(count, 1)), sizeof(IDProperty *), __func__));
+  for (int i = 0; i < count; i++) {
+    items[i] = ed::image_layers::layer_group_at(image, i);
+  }
+  rna_iterator_array_begin(iter, ptr, items, sizeof(IDProperty *), count, true, nullptr);
+}
+
+static int rna_BfaPaintLayers_layers_length(PointerRNA *ptr)
+{
+  Image *image = rna_bfa_image(ptr);
+  return ed::image_layers::is_layered(image) ?
+             rna_bfa_idp_int(ed::image_layers::stack_root(image), "count", 0) :
+             0;
+}
+
+static bool rna_BfaPaintLayers_layers_lookup_int(PointerRNA *ptr, int index, PointerRNA *r_ptr)
+{
+  Image *image = rna_bfa_image(ptr);
+  IDProperty *group = ed::image_layers::is_layered(image) ?
+                          ed::image_layers::layer_group_at(image, index) :
+                          nullptr;
+  if (group == nullptr) {
+    return false;
+  }
+  *r_ptr = RNA_pointer_create_with_parent(*ptr, RNA_BfaPaintLayer, group);
+  return true;
+}
+
+/* ---- BfaPaintLayer ---- */
+
+static std::optional<std::string> rna_BfaPaintLayer_path(const PointerRNA *ptr)
+{
+  const int index = ed::image_layers::layer_index_of_group(
+      rna_bfa_image(ptr), static_cast<const IDProperty *>(ptr->data));
+  if (index < 0) {
+    return std::nullopt;
+  }
+  return fmt::format("bfa_layers.layers[{}]", index);
+}
+
+static void rna_BfaPaintLayer_name_get(PointerRNA *ptr, char *value)
+{
+  const IDProperty *p = IDP_GetPropertyFromGroup_null(rna_bfa_layer_idp(ptr), "name");
+  const char *name = (p != nullptr && p->type == IDP_STRING) ? IDP_string_get(p) : "Layer";
+  memcpy(value, name, strlen(name) + 1);
+}
+
+static int rna_BfaPaintLayer_name_length(PointerRNA *ptr)
+{
+  const IDProperty *p = IDP_GetPropertyFromGroup_null(rna_bfa_layer_idp(ptr), "name");
+  return int(strlen((p != nullptr && p->type == IDP_STRING) ? IDP_string_get(p) : "Layer"));
+}
+
+static void rna_BfaPaintLayer_name_set(PointerRNA *ptr, const char *value)
+{
+  IDProperty *group = rna_bfa_layer_idp(ptr);
+  IDProperty *p = IDP_GetPropertyFromGroup(group, "name");
+  if (p != nullptr && p->type == IDP_STRING) {
+    IDP_AssignString(p, value);
+  }
+  else {
+    IDP_ReplaceInGroup(group, IDP_NewString(value, "name"));
+  }
+}
+
+static PointerRNA rna_BfaPaintLayer_image_get(PointerRNA *ptr)
+{
+  const IDProperty *p = IDP_GetPropertyFromGroup_null(rna_bfa_layer_idp(ptr), "image");
+  ID *id = (p != nullptr && p->type == IDP_ID) ? IDP_ID_get(p) : nullptr;
+  return id ? RNA_id_pointer_create(id) : PointerRNA();
+}
+
+#  define BFA_LAYER_BOOL(prop_name, key, fallback) \
+    static bool rna_BfaPaintLayer_##prop_name##_get(PointerRNA *ptr) \
+    { \
+      return rna_bfa_idp_int(rna_bfa_layer_idp(ptr), key, fallback) != 0; \
+    } \
+    static void rna_BfaPaintLayer_##prop_name##_set(PointerRNA *ptr, const bool value) \
+    { \
+      rna_bfa_idp_set_int(rna_bfa_layer_idp(ptr), key, value ? 1 : 0); \
+    }
+
+BFA_LAYER_BOOL(visible, "visible", 1)
+BFA_LAYER_BOOL(locked, "locked", 0)
+BFA_LAYER_BOOL(reference, "reference", 0)
+BFA_LAYER_BOOL(expanded, "expanded", 1)
+
+#  undef BFA_LAYER_BOOL
+
+#  define BFA_LAYER_FLOAT(prop_name, key, fallback) \
+    static float rna_BfaPaintLayer_##prop_name##_get(PointerRNA *ptr) \
+    { \
+      return rna_bfa_idp_float(rna_bfa_layer_idp(ptr), key, fallback); \
+    } \
+    static void rna_BfaPaintLayer_##prop_name##_set(PointerRNA *ptr, const float value) \
+    { \
+      rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), key, value); \
+    }
+
+BFA_LAYER_FLOAT(depth, "depth", 0.0f)
+BFA_LAYER_FLOAT(scale, "scale", 1.0f)
+BFA_LAYER_FLOAT(rotation, "rotation", 0.0f)
+
+#  undef BFA_LAYER_FLOAT
+
+static float rna_BfaPaintLayer_opacity_get(PointerRNA *ptr)
+{
+  return rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "opacity", 1.0f);
+}
+
+static void rna_BfaPaintLayer_opacity_set_clamped(PointerRNA *ptr, const float value)
+{
+  rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "opacity", std::clamp(value, 0.0f, 1.0f));
+}
+
+static int rna_BfaPaintLayer_blend_mode_get(PointerRNA *ptr)
+{
+  return rna_bfa_idp_int(rna_bfa_layer_idp(ptr), "blend", 0);
+}
+
+static void rna_BfaPaintLayer_blend_mode_set(PointerRNA *ptr, const int value)
+{
+  rna_bfa_idp_set_int(rna_bfa_layer_idp(ptr), "blend", value);
+}
+
+static void rna_BfaPaintLayer_offset_get(PointerRNA *ptr, float *values)
+{
+  values[0] = rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "offset_x", 0.0f);
+  values[1] = rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "offset_y", 0.0f);
+}
+
+static void rna_BfaPaintLayer_offset_set(PointerRNA *ptr, const float *values)
+{
+  rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "offset_x", values[0]);
+  rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "offset_y", values[1]);
+}
+
+/* Group structure comes from the native reader (it repairs a malformed nesting). */
+static bool rna_bfa_read_entry(PointerRNA *ptr, ed::image_layers::Stack &r_stack, int &r_index)
+{
+  Image *image = rna_bfa_image(ptr);
+  r_index = ed::image_layers::layer_index_of_group(image, rna_bfa_layer_idp(ptr));
+  return r_index >= 0 && ed::image_layers::stack_read(image, r_stack) &&
+         r_index < int(r_stack.layers.size());
+}
+
+static bool rna_BfaPaintLayer_is_group_get(PointerRNA *ptr)
+{
+  ed::image_layers::Stack stack;
+  int index;
+  return rna_bfa_read_entry(ptr, stack, index) && stack.layers[index].is_group;
+}
+
+static int rna_BfaPaintLayer_level_get(PointerRNA *ptr)
+{
+  ed::image_layers::Stack stack;
+  int index;
+  return rna_bfa_read_entry(ptr, stack, index) ? stack.layers[index].level : 0;
+}
+
+static int rna_BfaPaintLayer_index_get(PointerRNA *ptr)
+{
+  return ed::image_layers::layer_index_of_group(rna_bfa_image(ptr), rna_bfa_layer_idp(ptr));
+}
+
+static PointerRNA rna_BfaPaintLayer_parent_get(PointerRNA *ptr)
+{
+  ed::image_layers::Stack stack;
+  int index;
+  if (!rna_bfa_read_entry(ptr, stack, index)) {
+    return PointerRNA();
+  }
+  const int parent = stack.parent_of(index);
+  IDProperty *group = parent >= 0 ? ed::image_layers::layer_group_at(rna_bfa_image(ptr), parent) :
+                                    nullptr;
+  return group ? RNA_pointer_create_with_parent(*ptr, RNA_BfaPaintLayer, group) : PointerRNA();
+}
+
+}  // namespace blender
+
+#else /* RNA_RUNTIME */
+
+#  include "UI_resources.hh"
+
+namespace blender {
+
+/* Values of IMB_BlendMode that the flatten and the GPU drawing implement (image_bfa_layers.cc). */
+static const EnumPropertyItem rna_bfa_paint_layer_blend_items[] = {
+    {0, "MIX", 0, "Mix", "Normal, straight over"},
+    {1, "ADD", 0, "Add", "Add to the layers below"},
+    {2, "SUBTRACT", 0, "Subtract", "Subtract from the layers below"},
+    {3, "MULTIPLY", 0, "Multiply", "Multiply with the layers below"},
+    {4, "LIGHTEN", 0, "Lighten", "Keep the lighter of the two"},
+    {5, "DARKEN", 0, "Darken", "Keep the darker of the two"},
+    {13, "SCREEN", 0, "Screen", "Screen with the layers below"},
+    {8, "OVERLAY", 0, "Overlay", "Overlay on the layers below"},
+    {9, "HARD_LIGHT", 0, "Hard Light", "Hard light on the layers below"},
+    {18, "DIFFERENCE", 0, "Difference", "Absolute difference to the layers below"},
+    {19, "EXCLUSION", 0, "Exclusion", "Exclusion with the layers below"},
+    {0, nullptr, 0, nullptr, nullptr},
+};
+
+static void rna_def_bfa_paint_layer(BlenderRNA *brna)
+{
+  StructRNA *srna;
+  PropertyRNA *prop;
+
+  srna = RNA_def_struct(brna, "BfaPaintLayer", nullptr);
+  RNA_def_struct_ui_text(srna,
+                         "Paint Layer",
+                         "A layer or a group of the layer stack of a layered image. The values are "
+                         "the ID properties of the stack, the native operators write the same");
+  RNA_def_struct_path_func(srna, "rna_BfaPaintLayer_path");
+
+  prop = RNA_def_property(srna, "name", PROP_STRING, PROP_NONE);
+  RNA_def_property_string_funcs(
+      prop, "rna_BfaPaintLayer_name_get", "rna_BfaPaintLayer_name_length", "rna_BfaPaintLayer_name_set");
+  RNA_def_property_ui_text(prop, "Name", "Name of the layer, shown in the layer list");
+  RNA_def_struct_name_property(srna, prop);
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, nullptr);
+
+  prop = RNA_def_property(srna, "image", PROP_POINTER, PROP_NONE);
+  RNA_def_property_struct_type(prop, "Image");
+  RNA_def_property_pointer_funcs(prop, "rna_BfaPaintLayer_image_get", nullptr, nullptr, nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Image", "The pixels of the layer, empty for a group");
+
+  prop = RNA_def_property(srna, "visible", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayer_visible_get", "rna_BfaPaintLayer_visible_set");
+  /* The icon pair HIDE_ON / HIDE_OFF: shown (1) is the open eye. */
+  RNA_def_property_ui_icon(prop, ICON_HIDE_ON, 1);
+  RNA_def_property_ui_text(prop, "Visible", "Show the layer in the picture");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "locked", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayer_locked_get", "rna_BfaPaintLayer_locked_set");
+  RNA_def_property_ui_icon(prop, ICON_UNLOCKED, 1);
+  RNA_def_property_ui_text(prop, "Locked", "Protect the layer from painting");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "reference", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(
+      prop, "rna_BfaPaintLayer_reference_get", "rna_BfaPaintLayer_reference_set");
+  RNA_def_property_ui_icon(prop, ICON_IMAGE_REFERENCE, 0);
+  RNA_def_property_ui_text(
+      prop, "Reference", "Show the layer in the editor but leave it out of the flat picture");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "opacity", PROP_FLOAT, PROP_FACTOR);
+  RNA_def_property_float_funcs(
+      prop, "rna_BfaPaintLayer_opacity_get", "rna_BfaPaintLayer_opacity_set_clamped", nullptr);
+  RNA_def_property_range(prop, 0.0f, 1.0f);
+  RNA_def_property_ui_text(prop, "Opacity", "How much of the layer shows over the layers below");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "blend_mode", PROP_ENUM, PROP_NONE);
+  RNA_def_property_enum_items(prop, rna_bfa_paint_layer_blend_items);
+  RNA_def_property_enum_funcs(
+      prop, "rna_BfaPaintLayer_blend_mode_get", "rna_BfaPaintLayer_blend_mode_set", nullptr);
+  RNA_def_property_ui_text(prop, "Blend Mode", "How the layer is combined with the layers below");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "depth", PROP_FLOAT, PROP_DISTANCE);
+  RNA_def_property_float_funcs(prop, "rna_BfaPaintLayer_depth_get", "rna_BfaPaintLayer_depth_set", nullptr);
+  RNA_def_property_range(prop, -1e6f, 1e6f);
+  RNA_def_property_ui_range(prop, 0.0f, 1000.0f, 1, 3);
+  RNA_def_property_ui_text(prop,
+                           "Depth",
+                           "Distance from the camera for 3D views of the stack, 0 = automatic. "
+                           "Does not change the picture");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, nullptr);
+
+  prop = RNA_def_property(srna, "offset", PROP_FLOAT, PROP_PIXEL);
+  RNA_def_property_array(prop, 2);
+  RNA_def_property_float_funcs(prop, "rna_BfaPaintLayer_offset_get", "rna_BfaPaintLayer_offset_set", nullptr);
+  RNA_def_property_range(prop, -1e6f, 1e6f);
+  RNA_def_property_ui_text(prop, "Offset", "Position of the layer in pixels");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "scale", PROP_FLOAT, PROP_FACTOR);
+  RNA_def_property_float_funcs(prop, "rna_BfaPaintLayer_scale_get", "rna_BfaPaintLayer_scale_set", nullptr);
+  RNA_def_property_range(prop, 1e-3f, 1e3f);
+  RNA_def_property_ui_text(prop, "Scale", "Size of the layer about its centre");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "rotation", PROP_FLOAT, PROP_ANGLE);
+  RNA_def_property_float_funcs(
+      prop, "rna_BfaPaintLayer_rotation_get", "rna_BfaPaintLayer_rotation_set", nullptr);
+  RNA_def_property_ui_text(prop, "Rotation", "Rotation of the layer about its centre");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
+
+  prop = RNA_def_property(srna, "is_group", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayer_is_group_get", nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Is Group", "The entry is a group (folder) of layers");
+
+  prop = RNA_def_property(srna, "expanded", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(
+      prop, "rna_BfaPaintLayer_expanded_get", "rna_BfaPaintLayer_expanded_set");
+  RNA_def_property_ui_text(prop, "Expanded", "Show the layers of the group in the list");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, nullptr);
+
+  prop = RNA_def_property(srna, "level", PROP_INT, PROP_NONE);
+  RNA_def_property_int_funcs(prop, "rna_BfaPaintLayer_level_get", nullptr, nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Level", "How deep in groups the entry is, 0 = top level");
+
+  prop = RNA_def_property(srna, "index", PROP_INT, PROP_NONE);
+  RNA_def_property_int_funcs(prop, "rna_BfaPaintLayer_index_get", nullptr, nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Index", "Position in the stack, 0 = bottom");
+
+  prop = RNA_def_property(srna, "parent", PROP_POINTER, PROP_NONE);
+  RNA_def_property_struct_type(prop, "BfaPaintLayer");
+  RNA_def_property_pointer_funcs(prop, "rna_BfaPaintLayer_parent_get", nullptr, nullptr, nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Parent", "The group the entry is in, none at the top level");
+}
+
+void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
+{
+  StructRNA *srna;
+  PropertyRNA *prop;
+
+  rna_def_bfa_paint_layer(brna);
+
+  srna = RNA_def_struct(brna, "BfaPaintLayers", nullptr);
+  RNA_def_struct_ui_text(srna,
+                         "Paint Layers",
+                         "The layer stack of a layered image (bottom layer first)");
+  RNA_def_struct_path_func(srna, "rna_BfaPaintLayers_path");
+
+  prop = RNA_def_property(srna, "is_layered", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayers_is_layered_get", nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Layered", "The image has a layer stack");
+
+  prop = RNA_def_property(srna, "active_index", PROP_INT, PROP_UNSIGNED);
+  RNA_def_property_int_funcs(prop,
+                             "rna_BfaPaintLayers_active_index_get",
+                             "rna_BfaPaintLayers_active_index_set",
+                             "rna_BfaPaintLayers_active_index_range");
+  RNA_def_property_ui_text(prop, "Active Index", "Index of the active layer, 0 = bottom");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, nullptr);
+
+  prop = RNA_def_property(srna, "active", PROP_POINTER, PROP_NONE);
+  RNA_def_property_struct_type(prop, "BfaPaintLayer");
+  RNA_def_property_pointer_funcs(prop, "rna_BfaPaintLayers_active_get", nullptr, nullptr, nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Active Layer", "The active layer or group");
+
+  prop = RNA_def_property(srna, "layers", PROP_COLLECTION, PROP_NONE);
+  RNA_def_property_struct_type(prop, "BfaPaintLayer");
+  RNA_def_property_collection_funcs(prop,
+                                    "rna_BfaPaintLayers_layers_begin",
+                                    "rna_iterator_array_next",
+                                    "rna_iterator_array_end",
+                                    "rna_iterator_array_dereference_get",
+                                    "rna_BfaPaintLayers_layers_length",
+                                    "rna_BfaPaintLayers_layers_lookup_int",
+                                    nullptr,
+                                    nullptr);
+  RNA_def_property_ui_text(prop, "Layers", "Layers and groups, bottom first");
+
+  /* The entry point on the image itself. */
+  prop = RNA_def_property(image_srna, "bfa_layers", PROP_POINTER, PROP_NONE);
+  RNA_def_property_flag(prop, PROP_NEVER_NULL);
+  RNA_def_property_struct_type(prop, "BfaPaintLayers");
+  RNA_def_property_pointer_funcs(prop, "rna_Image_bfa_layers_get", nullptr, nullptr, nullptr);
+  RNA_def_property_clear_flag(prop, PROP_EDITABLE);
+  RNA_def_property_ui_text(prop, "Paint Layers", "The layer stack, when the image is layered");
+}
+
+}  // namespace blender
+
+#endif /* RNA_RUNTIME */

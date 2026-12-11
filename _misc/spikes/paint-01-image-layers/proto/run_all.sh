@@ -11,7 +11,7 @@ E=bfa_build_windows_Lite_x64_vc17_Release/bin/bforartists.exe
 P=D:/bfa_wt/paint-spike/src/_misc/spikes/paint-01-image-layers/proto
 mkdir -p tmp/proto tmp/gpu
 for fl in 0 1; do
-  for t in test_panel_actions_undo test_out_of_date test_flatten_vs_gpu; do
+  for t in test_panel_actions_undo test_groups test_tree_ui test_ora_drop test_out_of_date test_flatten_vs_gpu; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
   done

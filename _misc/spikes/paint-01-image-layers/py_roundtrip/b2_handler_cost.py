@@ -16,10 +16,13 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PL = os.path.dirname(HERE)
-for p in (HERE, os.path.join(PL, "py_layers"), os.path.join(PL, "proto")):
+# BFA_LAYERS_DIR: another copy of the Layers add-on folder (e.g. a git archive of HEAD while it is being rewritten)
+for p in (HERE, os.environ.get("BFA_LAYERS_DIR", os.path.join(PL, "py_layers")), os.path.join(PL, "proto")):
     if p not in sys.path:
         sys.path.insert(0, p)
 from pcommon import Test   # noqa: E402
+if os.environ.get("BFA_LAYERS_DIR"):      # pcommon put the working copy of the Layers add-on first: take the override back to the front
+    sys.path.insert(0, os.environ["BFA_LAYERS_DIR"])
 
 import bfa_paint_layers_spike as la    # noqa: E402
 import bfa_paint_roundtrip_spike as rt   # noqa: E402

@@ -2821,6 +2821,14 @@ static wmOperatorStatus image_new_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
 
+  /* BFA - paint layers: "Layered" makes the new image a layered image (a background layer
+   * generated like the image and an empty layer on top). Without this hunk the checkbox of the
+   * dialog does nothing. */
+  if (RNA_boolean_get(op->ptr, "bfa_layered")) {
+    ed::image_layers::make_new_image_layered(bmain, ima);
+  }
+  /* BFA - end */
+
   /* hook into UI */
   ImageNewData *data = image_new_init(C, op);
 
@@ -2894,6 +2902,9 @@ static void image_new_draw(bContext * /*C*/, wmOperator *op)
   col.prop(op->ptr, "alpha", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   col.prop(op->ptr, "float", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   col.prop(op->ptr, "tiled", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  /* BFA - paint layers: the checkbox that makes the image layered, see #image_new_exec. */
+  col.prop(op->ptr, "bfa_layered", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  /* BFA - end */
 }
 
 static void image_new_cancel(bContext * /*C*/, wmOperator *op)
@@ -2949,6 +2960,14 @@ void IMAGE_OT_new(wmOperatorType *ot)
   RNA_def_property_flag(prop, PROP_SKIP_SAVE | PROP_HIDDEN);
   prop = RNA_def_boolean(ot->srna, "tiled", false, "Tiled", "Create a tiled image");
   RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  /* BFA - paint layers: see #image_new_exec. Not for tiled (UDIM) images. */
+  RNA_def_boolean(ot->srna,
+                  "bfa_layered",
+                  false,
+                  "Layered",
+                  "Create a layered image: a background layer with the fill and an empty layer to "
+                  "paint on. Not for tiled images");
+  /* BFA - end */
 }
 
 #undef IMA_DEF_NAME

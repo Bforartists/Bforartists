@@ -8,31 +8,52 @@
 Needs the prototype build (native stroke redirect, GPU stack drawing, image.bfa_* layer operators). Loads both
 prototype add-ons from the source folders without installing them. Narrow area: the 3D View in camera view (a cube, a
 sphere, a floor; F12 was already pressed for you). Wide area: the Image Editor in paint mode with the demo painting
-"Matte_01" (five layers made through the native operators), the sidebar tab "Layers" and the tool shelf tab
+"Matte_01" (six layers and one group, "Landscape", made through the native operators), the sidebar tab "Layers" and the tool shelf tab
 "Paint Over" (click the tab strip at the left edge of the Image Editor once).
 
 WHAT TO CLICK
- Layers (Image Editor sidebar > Layers)
-   + / - / arrows / dropdown   new, delete, move, duplicate, merge down, add image, export OpenRaster
-   Blend Mode, Opacity         per layer. Under them a Depth row shows up once the painting is sent As Planes or By
-                               Depth (0 = automatic from Near / Far / Bias)
+ Layers (Image Editor sidebar > Layers, or the Layers button in the header)
+   The list                    like the Grease Pencil layers: click selects, double click renames, the three icons at
+                               the right are reference, visible and locked. The group "Landscape" holds Hills and Trees;
+                               its arrow opens and closes it. Drag a row to reorder, drop it on a group to move it in
+   + / - / group / arrows      new layer, delete, new group, move up and down; the dropdown has duplicate, merge down,
+                               add image, flatten to plain image, export / import OpenRaster
+   Blend Mode, Opacity         per layer or group (a group's opacity multiplies into its layers). Under them a Depth row
+                               shows up once the painting is sent As Planes or By Depth (0 = automatic)
    Paint with the brush        the active layer is the one highlighted in the list; Ctrl+Z undoes a stroke
+ Paint Over (Image Editor header)
+   Menu "Paint Over" (next to Image / Brush)           every Paint Over operator, in two groups: From 3D and Back to 3D.
+                                                       Works with the sidebar and tool shelf closed
+   Button + arrow at the right end of the header       the button shows or hides the painting everywhere it is sent
+                                                       (camera, compositor, planes); the arrow opens the popover with
+                                                       the checkboxes and live settings. On a plain image the popover
+                                                       offers Convert to Layered Image
  Loop 1, 3D -> 2D (make a painting from the scene)
    3D View header "Paint Over"                         camera view into a new painting
-   Tool shelf > Paint Over > From 3D                   Paint Over Render (the F12 render), Paint Over Composite
-                                                       (render + compositor), Paint Over Viewport (snapshot),
-                                                       Refresh Render (move the cube, F12, click: new render in the
-                                                       reference layer, your paint stays)
+   Paint Over menu / Tool shelf > Paint Over > From 3D
+                                                       Paint Over Render (the F12 render), Paint Over Composite
+                                                       (render + compositor), Paint Over Viewport (snapshot). With this
+                                                       painting open they go INTO it: same size = the reference layer
+                                                       gets the new picture, another size = a new reference layer.
+                                                       Shift+click starts a new painting instead. Refresh Render
+                                                       (move the cube, F12, click: new render in the reference layer,
+                                                       your paint stays)
  Loop 2, 2D -> 3D (send the painting back)
-   Image Editor header "Paint Over" popover            four checkboxes: In Camera, In Compositor, As Planes, By Depth.
-                                                       Opacity and Near / Far / Bias show up there when they apply, and
-                                                       a warning names layers whose blend mode is lost on the way
-   Tool shelf > Paint Over > Back to 3D                the same as buttons: Send to Camera, Send to Compositor,
-                                                       Layers to Planes (Adjust Last Operation: Near, Far, Bias,
-                                                       Geometry Nodes or Drivers)
-   Paint in the Image Editor and watch the 3D View     with In Camera or As Planes on, the stroke shows up by itself
+   Popover (header arrow)                              Show in 3D: Camera, Compositor, Planes checkboxes. Per target:
+                                                       Camera Opacity, Compositor By Depth (on by default), Depth
+                                                       Near / Far / Bias, Planes Follow Camera and Shading (Flat or
+                                                       Lit: scene lights shine on the planes), and a warning naming
+                                                       layers whose blend mode is lost on the way
+   Paint Over menu / Tool shelf > Paint Over > Back to 3D
+                                                       the same as buttons: Send to Camera, Send to Compositor,
+                                                       Layers to Planes (Adjust Last Operation: Near, Far, Bias, Follow
+                                                       Camera, Shading, Geometry Nodes or Drivers), and their Remove
+                                                       forms. "Remove All Paintings from Cameras" in the menu takes
+                                                       every painting off every camera
+   Paint in the Image Editor and watch the 3D View     with Camera or Planes on, the stroke shows up by itself
                                                        (a fraction of a second, no button)
- Every button above is exactly one undo step: Ctrl+Z / Ctrl+Shift+Z (Paint Over and Refresh Render included).
+ Every button above is one undo step: Ctrl+Z / Ctrl+Shift+Z (Paint Over and Refresh Render included), except Paint Over
+ with another size into an open painting, which needs four (the native layer operator has no reference-layer argument).
 Set BFA_SPIKE_ORA to a file path to only write the demo as OpenRaster (works headless with -b) and quit.
 
 The user's own add-ons and extensions are not part of this: the .bat starts with its own user resources folder
@@ -48,7 +69,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for sub in ("py_layers", "py_roundtrip"):
-    path = os.path.join(HERE, sub)
+    # BFA_LAYERS_DIR: another copy of the Layers add-on folder (a git archive, while the add-on is being rewritten)
+    path = os.environ.get("BFA_LAYERS_DIR", "") if sub == "py_layers" and os.environ.get("BFA_LAYERS_DIR") else os.path.join(HERE, sub)
     if path not in sys.path:
         sys.path.insert(0, path)
 
@@ -110,8 +132,8 @@ def build():
     stack.set_pixels(flat, pixels(sky))
     bpy.ops.image.bfa_make_layered(image=flat.name)
     bpy.ops.image.bfa_layer_set(image=flat.name, index=0, name="Sky")
-    for i, (name, fn, settings) in enumerate((("Hills", hills, {}), ("Sun", sun, {}), ("Glow", glow, {"blend": 1, "opacity": 0.7}),
-                                              ("Trees", tree, {}))):
+    for i, (name, fn, settings) in enumerate((("Sun", sun, {}), ("Glow", glow, {"blend": 1, "opacity": 0.7}),
+                                              ("Hills", hills, {}), ("Trees", tree, {}))):
         tmp = bpy.data.images.new(name, W, H, alpha=True)
         stack.set_pixels(tmp, pixels(fn))
         bpy.ops.image.bfa_layer_new_from_image(image=flat.name, source=tmp.name)
@@ -120,6 +142,14 @@ def build():
     # An empty layer on top to paint on (new layers start transparent and become the active layer).
     bpy.ops.image.bfa_layer_new(image=flat.name)
     bpy.ops.image.bfa_layer_set(image=flat.name, index=5, name="Paint")
+    # The group "Landscape" with Hills and Trees in it (Trees stay in front of Hills): a group is made above the active
+    # layer, then the layers are moved into it the way the drag and drop of the layer list does.
+    bpy.ops.image.bfa_layer_set(image=flat.name, index=4, make_active=True)
+    bpy.ops.image.bfa_layer_group_new(image=flat.name)                       # index 5, Paint moves to 6
+    bpy.ops.image.bfa_layer_set(image=flat.name, index=5, name="Landscape")
+    bpy.ops.image.bfa_layer_move_to(image=flat.name, index=3, target=5, location='INTO')    # Hills
+    bpy.ops.image.bfa_layer_move_to(image=flat.name, index=3, target=5, location='INTO')    # Trees
+    bpy.ops.image.bfa_layer_set(image=flat.name, index=6, make_active=True)  # Paint
     bpy.ops.image.bfa_layers_refresh()
     return flat
 
@@ -202,8 +232,7 @@ elif not bpy.app.background:
             space.show_toolshelf_tabs = True
         except AttributeError:
             pass
-        ops._state["flat"] = flat.name
-        ops.sync(force=True)
+        ops._last["flat"] = flat.name
         # The demo scene and painting were built outside undo. One undo step with everything in it, so that
         # Ctrl+Z walks back to the finished demo and no further than "Demo scene" removes nothing of it. (Undoing
         # past that step goes back to the empty startup file: Blender cannot clear its undo history from a script.)

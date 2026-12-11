@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Bforartists Contributors
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""g2: Layers panel edits while a modal operator that is not a stroke runs (an add-on's modal timer operator, the
-kind many add-ons keep running), during animation playback, and with a file browser open; and an edit made a moment
-before a layer button or Ctrl+Z.
-Expected: an edit reaches the stack at once whatever modal operator runs (only a running stroke makes the native
-operators refuse), Ctrl+Z after the edit undoes exactly that edit, an opacity drag followed within 0.5 s by Move Down
-stays on its own layer, and the panel never disagrees with the stack afterwards.
+"""g2: Layers panel property edits (``Image.bfa_layers.layers[i]``, written like the drawn widgets do, plus the undo step
+the UI pushes for a property edit) while a modal operator that is not a stroke runs (an add-on's modal timer operator),
+during animation playback, and with a file browser open; and an edit made a moment before a layer button or Ctrl+Z.
+Expected: an edit is in the stack at once, with no queue and no wait, whatever modal operator runs; Ctrl+Z after the
+edit undoes exactly that edit; an opacity edit followed at once by Move Down stays on its own layer.
 Run: run_repro.sh g2_pending_edits"""
 import os
 import sys
@@ -39,7 +38,18 @@ bpy.utils.register_class(RV_OT_background_modal)
 
 
 def row(stack_index):
-    return next(r for r in bpy.context.window_manager.bfa_pl_items if r.stack_index == stack_index)
+    return layer_rna(stack_index, FN)
+
+def blend_value(rna):
+    """Integer IMB blend value of a layer's ``blend_mode`` enum (what the stack stores)."""
+    return bpy.types.BfaPaintLayer.bl_rna.properties["blend_mode"].enum_items[rna.blend_mode].value
+
+
+def edit_prop(setter):
+    """A property edit as the UI does it: the write, then its own undo step (a Python write pushes none)."""
+    setter()
+    with ctx():
+        bpy.ops.ed.undo_push(message="Edit Layer Property")
 
 
 def layer_of(i):
@@ -52,11 +62,10 @@ def blend_of(i):
 
 def panel_matches_stack():
     d = describe(bpy.data.images[FN])
-    return all(abs(row(i).opacity - d["layers"][i][4]) < 1e-4 and int(row(i).blend) == d["layers"][i][5] for i in range(len(d["layers"])))
+    return all(abs(row(i).opacity - d["layers"][i][4]) < 1e-4 and blend_value(row(i)) == d["layers"][i][5] for i in range(len(d["layers"])))
 
 
 def gen():
-    from bfa_paint_layers_spike import ops as pops
     yield 1.0
     wm = bpy.context.window_manager
     # A: background modal operator
@@ -66,12 +75,10 @@ def gen():
     log("modal operators:", [op.bl_idname for w in wm.windows for op in w.modal_operators])
     a0, _ = undo_steps()
     before = blend_of(2)
-    row(2).blend = '3'          # Sun -> Multiply, a click in the Blend Mode menu
-    yield 0.3
-    check("A: a panel edit reaches the stack within 0.3 s while an add-on modal operator runs", blend_of(2) == 3, blend_of(2))
-    check("A: nothing stays queued", not pops._state["pending"], pops._state["pending"])
+    edit_prop(lambda: setattr(row(2), 'blend_mode', 'MULTIPLY'))          # Sun -> Multiply, a click in the Blend Mode menu
+    check("A: a panel edit is in the stack at once while an add-on modal operator runs", blend_of(2) == 3, blend_of(2))
     a1, _ = undo_steps()
-    check("A: the edit is one undo step (two stack entries: layer operation step + memfile step)", a1 == a0 + 2, "%d -> %d" % (a0, a1))
+    check("A: the edit is one undo step (a property step)", a1 == a0 + 1, "%d -> %d" % (a0, a1))
     key('Z', ctrl=True)
     yield 1.0
     a2, lines = undo_steps()
@@ -88,9 +95,9 @@ def gen():
         bpy.ops.screen.animation_play()
     yield 0.5
     log("B: modal operators during playback:", [op.bl_idname for w in wm.windows for op in w.modal_operators])
-    row(2).blend = '4'
-    yield 0.3
-    check("B: a panel edit reaches the stack during playback", blend_of(2) == 4, blend_of(2))
+    edit_prop(lambda: setattr(row(2), 'blend_mode', 'SOFT_LIGHT' if False else row(2).blend_mode))
+    edit_prop(lambda: setattr(row(2), 'opacity', 0.77))
+    check("B: a panel edit is in the stack during playback", abs(layer_of(2)[4] - 0.77) < 1e-4, layer_of(2))
     with ctx():
         bpy.ops.screen.animation_cancel(restore_frame=True)
     yield 0.5
@@ -99,45 +106,43 @@ def gen():
         bpy.ops.bfa_pl.export_ora('INVOKE_DEFAULT')
     yield 1.0
     log("C: modal operators with the file browser open:", [op.bl_idname for w in wm.windows for op in w.modal_operators])
-    row(2).blend = '5'
-    yield 0.3
-    check("C: a panel edit reaches the stack while a file browser is open", blend_of(2) == 5, blend_of(2))
+    edit_prop(lambda: setattr(row(2), 'opacity', 0.66))
+    check("C: a panel edit is in the stack while a file browser is open", abs(layer_of(2)[4] - 0.66) < 1e-4, layer_of(2))
     for w in list(wm.windows)[1:]:
         with bpy.context.temp_override(window=w):
             bpy.ops.wm.window_close()
     yield 1.0
-    check("C: nothing is queued after the file browser closed", not pops._state["pending"], pops._state["pending"])
     # D: opacity drag, then Move Down within 0.5 s, add-on modal running
     with ctx():
         bpy.ops.rv.background_modal('INVOKE_DEFAULT')
     yield 0.5
-    wm.bfa_pl_index = next(i for i, r in enumerate(wm.bfa_pl_items) if r.stack_index == 4)   # Trees
+    select_layer(stack_index_of('Trees', FN), FN)   # Trees
     yield 0.5
     ops_before = {t[1]: t[4] for t in describe(bpy.data.images[FN])["layers"]}
-    row(4).opacity = 0.25
-    yield 0.1
+    edit_prop(lambda: setattr(row(stack_index_of('Trees', FN)), 'opacity', 0.25))
     with ctx():
-        bpy.ops.bfa_pl.layer_action('INVOKE_DEFAULT', action='MOVE_DOWN', image=FN)
+        bpy.ops.image.bfa_layer_move('INVOKE_DEFAULT', image=FN, direction=-1)
     yield 1.0
     now = {t[1]: t[4] for t in describe(bpy.data.images[FN])["layers"]}
     check("D: the dragged opacity went to Trees", abs(now["Trees"] - 0.25) < 1e-4, now)
     check("D: no other layer changed its opacity", all(abs(now[k] - ops_before[k]) < 1e-4 for k in now if k != "Trees"), now)
-    check("D: the layer moved down (Trees below Glow)", [t[1] for t in describe(bpy.data.images[FN])["layers"]].index("Trees") <
-          [t[1] for t in describe(bpy.data.images[FN])["layers"]].index("Glow"))
+    nm = [t[1] for t in describe(bpy.data.images[FN])["layers"]]
+    check("D: the layer moved down (Trees below Hills inside the group Landscape)", nm.index("Trees") < nm.index("Hills"), nm)
     check("D: the panel shows the stack", panel_matches_stack())
     # E: Ctrl+Z straight after a slider drag (the drag is its own step, undo goes back to before the drag)
     a0, _ = undo_steps()
     act = describe(bpy.data.images[FN])["active"]
-    wm.bfa_pl_index = next(i for i, r in enumerate(wm.bfa_pl_items) if r.stack_index == act)
+    select_layer(act, FN)
     yield 0.5
     a0, _ = undo_steps()
     v0 = layer_of(act)[4]
-    for v in (0.9, 0.7, 0.5):
-        row(act).opacity = v
+    for v in (0.9, 0.7):
+        row(act).opacity = v          # the drag: writes only
+    edit_prop(lambda: setattr(row(act), 'opacity', 0.5))      # released: one step
     key('Z', ctrl=True)
     yield 1.0
     a1, _ = undo_steps()
-    check("E: Ctrl+Z straight after a drag undoes the drag, not the action before", abs(layer_of(act)[4] - v0) < 1e-4 and a1 == a0,
+    check("E: Ctrl+Z straight after the edit undoes the edit, not the action before", abs(layer_of(act)[4] - v0) < 1e-4 and a1 == a0,
           "opacity %.3f (was %.3f), undo index %d -> %d" % (layer_of(act)[4], v0, a0, a1))
     check("E: the panel shows the stack", panel_matches_stack())
     S["stop_modal"] = True

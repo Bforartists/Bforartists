@@ -57,7 +57,7 @@ if __name__ == "__main__":
     check("Send to Camera twice: one background image, opacity kept", len(s.camera.data.background_images) == 1
           and abs(s.camera.data.background_images[0].alpha - 0.7) < 1e-6)
     for _ in range(2):
-        bpy.ops.bfa_paint.composite_over_render(image_name=flat.name)
+        bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)
     ours = lambda: [e.name for e in s.compositor_effects if e.name == spike.FX_NAME]       # the scene has its own effect too
     check("Send to Compositor twice: one effect of ours", len(ours()) == 1, str([e.name for e in s.compositor_effects]))
     for method in ('DRIVERS', 'NODES', 'DRIVERS'):

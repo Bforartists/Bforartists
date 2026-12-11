@@ -19,17 +19,31 @@ Colour and alpha invariants (every pixel path here relies on them)
 Files
 - stack_min.py      reads the layer stack, makes a painting and refreshes the flat through the native operators
 - render_pixels.py  get the render / viewport pixels out of Blender (Render Result.pixels is empty)
-- sync.py           depth settings (one source of truth), refresh of planes and depth composite, depth composite
+- sync.py           depth settings (one source of truth), painting options (Follow Camera, Shading), refresh of
+                    planes and depth composite, depth composite
 - planes_gn.py      camera planes as one Geometry Nodes object        planes_drivers.py  as driver-placed objects
-- toolshelf.py      Image Editor tool shelf tab                       ui.py  popovers, sidebar, 3D / compositor headers
+- toolshelf.py      Image Editor tool shelf tab (the buttons)
+- ui.py             Image Editor header: Paint Over menu, overlay-area button and popover (state and live settings);
+                    3D View header button; the master "Show in 3D" and "Remove from all cameras" operators
 
 Operators send the painting to a target (camera background, compositor, planes). They are pairs (send / remove)
-so the tool shelf shows one button per target. Their options live in the operator (Adjust Last Operation);
-anything that must stay editable afterwards lives on the painting (sync.py) and is drawn by toolshelf.py / ui.py.
+so the tool shelf and the Paint Over menu show one button per target. Their options live in the operator (Adjust
+Last Operation); anything that must stay editable afterwards lives on the painting (sync.py) and is drawn by the
+header popover (ui.py). Internal arguments (the painting's name, the target) are hidden properties: only
+artist-facing options show in the operator panels.
+
+Paint Over Render / Composite / Viewport act on the painting the Image Editor shows: a layered painting gets the
+picture as its reference layer (same size: the reference layer's pixels are replaced in one undo step, like
+Refresh Render; a different size or no reference layer: a new locked reference layer, resampled to the painting's
+size), an image without layers or an empty editor gets a new painting. Shift+click or ``new_painting=True`` always makes a
+new painting; so does a picture that already contains the open painting (it is sent as planes, to the compositor for
+the composite, to the camera for the viewport snapshot: its paint would be seen twice), unless ``into_current`` is on.
+The Adjust Last Operation panel does not appear for them: they carry no UNDO flag of their own (the
+native operators they call push the undo steps).
 
 Every operator refuses (poll false, message "Finish the running stroke or tool first") while the native layer operators
 refuse, i.e. while a stroke owns the undo step. The Layers panel's queued edit is committed before an operator calls a
-native layer operator (stack_min.commit_panel_edits).
+native layer operator.
 
 Things this add-on changes outside its own datablocks are remembered and given back when the last target is removed:
 render.use_compositing and the view layer's Z pass (scene["bfa_paint_compositor_prev"]), and the compositor tree
@@ -50,11 +64,12 @@ bl_info = {
 }
 
 import math
+import os
 import warnings
 
 import bpy
 from bpy.app.handlers import persistent
-from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, PointerProperty, StringProperty
 from mathutils import Matrix, Vector
 
 from . import planes_drivers, planes_gn, render_pixels, stack_min, sync, toolshelf, ui
@@ -66,6 +81,9 @@ PLANE_LAYER = planes_drivers.PLANE_LAYER
 
 
 # ---------------------------------------------------------------- helpers
+
+# Internal arguments (the painting's name, the target): never shown in Adjust Last Operation or remembered.
+HIDDEN = {'HIDDEN', 'SKIP_SAVE'}
 
 def _flat_from(context, image_name):
     """The painting a script names (image_name) or the one open in the Image Editor; None if not a painting."""
@@ -97,6 +115,30 @@ def _flat_for_poll(context):
     return stacks[-1] if stacks else None
 
 
+def _target_flat(context, image_name):
+    """The painting an operator works on: the one named by a script, else the one of the Image Editor, else (a
+    button in another editor, the 3D View) the last one. Never None-then-silent: an operator that finds nothing
+    reports it."""
+    return _flat_from(context, image_name) or _flat_for_poll(context)
+
+
+def editor_unlayered_image(context):
+    """The image without layers (not a layered image) the Image Editor shows, else None."""
+    sd = getattr(context, "space_data", None)
+    if sd is not None and sd.type == 'IMAGE_EDITOR' and sd.image is not None and not stack_min.is_stack(sd.image):
+        return sd.image
+    return None
+
+
+def _redraw_3d(context=None):
+    """Redraw every 3D View (a camera background or plane that was added or taken away shows at once)."""
+    wm = bpy.context.window_manager
+    for win in wm.windows:
+        for area in win.screen.areas:
+            if area.type == 'VIEW_3D':
+                area.tag_redraw()
+
+
 def _native_idle(cls):
     """False (with a tooltip) while a stroke or tool owns the undo step: the native layer operators this add-on
     calls refuse then, and a half-done Paint Over would leave data behind."""
@@ -115,7 +157,10 @@ def _poll_stack(cls, context, need_camera=False):
         return False
     flat = _flat_for_poll(context)
     if flat is None:
-        cls.poll_message_set("Open a layered painting in the Image Editor first")
+        if editor_unlayered_image(context) is not None:
+            cls.poll_message_set("This image has no layers: use Convert to Layered Image first")
+        else:
+            cls.poll_message_set("Open a layered painting in the Image Editor first")
         return False
     if need_camera and context.scene.camera is None:
         cls.poll_message_set("The scene has no camera")
@@ -151,6 +196,18 @@ def _poll_render(cls, context):
     return True
 
 
+def _camera_target(context, image_name=""):
+    """The painting a Remove from Camera button acts on: the named one, the one in the Image Editor, and from
+    another editor (3D View header, a script without a name) the first painting that is in a camera."""
+    flat = _flat_from(context, image_name)
+    if flat is not None:
+        return flat
+    sd = getattr(context, "space_data", None)
+    if sd is not None and sd.type == 'IMAGE_EDITOR':
+        return None
+    return next((f for f in stack_min.all_stacks() if in_camera(f)), None) or _flat_for_poll(context)
+
+
 def camera_holders(flat):
     """Camera datablocks that show the painting as a background image. Every camera is looked at, not only the
     scene camera: after a camera switch the entry may still sit on the old camera until sync.follow_camera moved
@@ -177,9 +234,9 @@ def in_compositor(flat, scene=None):
 
 
 def _reference_index(flat):
-    """Index of the reference layer (the render copy), -1 if the painting has none."""
-    for i in range(stack_min.layer_count(flat)):
-        if stack_min.layer(flat, i)["reference"]:
+    """Index of the reference layer (the render copy), -1 if the painting has none (groups skipped)."""
+    for i, v in stack_min.leaf_views(flat):
+        if v["reference"]:
             return i
     return -1
 
@@ -213,12 +270,104 @@ def _make_paint_over(context, arr, label):
     return stack_min.new_painting(name, arr, props=_render_notes(scene))     # raises RuntimeError, nothing left behind
 
 
+def _editor_painting(context):
+    """The layered painting the Image Editor of this context shows, else None (image without layers, no image, other editor)."""
+    sd = getattr(context, "space_data", None)
+    if sd is not None and sd.type == 'IMAGE_EDITOR' and stack_min.is_stack(sd.image):
+        return sd.image
+    return None
+
+
+def _insert_picture(op, context, flat, arr, layer_name):
+    """Put a picture into a painting that is already open, as its reference layer.
+
+    Same size and the painting has a reference layer: that layer's pixels are replaced, one undo step (like
+    Refresh Render). Otherwise: a new locked reference layer named ``layer_name``, the picture resampled to the
+    painting's size by the native operator (nearest), three undo steps. The previous reference picture is lost in
+    the first case: New Painting (Shift+click) keeps it by starting another painting. Returns the report text."""
+    scene = context.scene
+    size_same = tuple(flat.size) == (arr.shape[1], arr.shape[0])
+    ri = stack_min.reference_layer_index(flat)
+    notes = _render_notes(scene)
+    for k, v in notes.items():
+        flat[k] = v
+    if ri >= 0 and size_same:
+        stack_min.replace_layer(flat, ri, arr)
+        return "Replaced the picture of reference layer '%s'" % stack_min.layer(flat, ri)["name"]
+    stack_min.add_reference_layer(flat, arr, layer_name, render_pixels.tmp_dir())
+    if size_same:
+        return "Added reference layer '%s'" % layer_name
+    return ("Added reference layer '%s': the picture is %dx%d, the painting %dx%d, so it was resampled to the "
+            "painting's size" % (layer_name, arr.shape[1], arr.shape[0], flat.size[0], flat.size[1]))
+
+
+def source_contains_painting(flat, scene, source):
+    """Does the picture that Paint Over would copy already show this painting? ``source`` is 'COMBINED' (the render
+    before the compositor), 'COMPOSITE' (after it) or 'VIEWPORT' (the camera view snapshot).
+    - planes (visible): in every one of them, they are scene geometry
+    - compositor (effect, nodes, depth chain): only in the composite
+    - camera background: only in the viewport snapshot
+    A painting hidden with Show in 3D is in none of them."""
+    if not sync.options(flat).visible_in_3d:
+        return False
+    if find_planes(flat.name):
+        return True
+    if source == 'COMPOSITE' and compositor_kind(flat, scene) is not None:
+        return True
+    if source == 'VIEWPORT' and in_camera(flat):
+        return True
+    return False
+
+
+def _into_current_prop():
+    return BoolProperty(
+        name="Into Current Painting", default=False, options={'SKIP_SAVE'},
+        description="Put the picture into the open painting even when it already shows that painting (sent as planes, "
+                    "to the compositor or to the camera): its paint would then be seen twice, once in the new "
+                    "reference layer and once in the layers above it")
+
+
+def _paint_over(op, context, arr, name_label, layer_name, source):
+    """Shared by the three Paint Over operators: insert into the open painting or make a new one. When the picture
+    already contains the open painting (see source_contains_painting) a new painting is made, with a report saying
+    why, unless ``into_current`` is on."""
+    cur = None if op.new_painting else _editor_painting(context)
+    if cur is not None and not op.into_current and source_contains_painting(cur, context.scene, source):
+        op.report({'INFO'}, "The %s already contains this painting: made a new painting" % layer_name.lower())
+        cur = None
+    if cur is not None and not cur.is_float:
+        # A render is float, a layer must have the painting's buffer type (FORMAT.md): a byte painting cannot take it
+        op.report({'INFO'}, "This painting is a byte image and the %s is float: made a new painting" % layer_name.lower())
+        cur = None
+    try:
+        if cur is not None:
+            op.report({'INFO'}, _insert_picture(op, context, cur, arr, layer_name))
+            return cur
+        flat = _make_paint_over(context, arr, name_label)
+    except RuntimeError as e:
+        op.report({'ERROR'}, str(e).strip().splitlines()[-1])
+        return None
+    _show_in_editor(context, flat)
+    op.report({'INFO'}, "Created %s" % flat.name)
+    return flat
+
+
+def _new_painting_prop():
+    return BoolProperty(
+        name="New Painting", default=False,
+        description="Start a new painting even when the Image Editor shows a layered one (otherwise the picture goes "
+                    "into the open painting as its reference layer)",
+        options={'SKIP_SAVE'})      # never remembered: one New Painting must not make the next click start another
+
+
 # ---------------------------------------------------------------- 1, 2, 3 pull
 
 class BFA_OT_paint_over_render(bpy.types.Operator):
     bl_idname = "bfa_paint.paint_over_render"
     bl_label = "Paint Over Render"
-    bl_description = "Copy the current render into a new layered image with an empty Paint layer"
+    bl_description = ("Copy the last render (F12) so you can paint over it. In the Image Editor with a layered "
+                      "painting open it becomes that painting's reference layer, otherwise a new painting opens. "
+                      "Shift+click always starts a new painting")
     bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
 
     @classmethod
@@ -226,10 +375,17 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
         return _poll_render(cls, context)
 
     source: EnumProperty(
-        name="Source", default='COMBINED',
+        name="Source", default='COMBINED', description="Which picture of the last render to copy",
+        options={'SKIP_SAVE'},      # never remembered: Paint Over Render after Paint Over Composite must copy the render
         items=(('COMBINED', "Render", "The render before the compositor (the view layer's Combined pass)"),
                ('COMPOSITE', "Composite", "The final composited picture. If this painting is already in the "
                                           "compositor its paint is in the picture too")))
+    new_painting: _new_painting_prop()
+    into_current: _into_current_prop()
+
+    def invoke(self, context, event):
+        self.new_painting = self.new_painting or event.shift
+        return self.execute(context)
 
     def execute(self, context):
         problem = _render_scene_problem(context.scene)
@@ -243,21 +399,21 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
         if self.source == 'COMBINED' and render_pixels.last_source != 'COMBINED':
             self.report({'WARNING'}, "The Combined pass could not be read (%s): the composited picture was "
                                      "used" % render_pixels.problem.get("combined", "unknown reason"))
-        try:
-            flat = _make_paint_over(context, arr, "Paint Over")
-        except RuntimeError as e:
-            self.report({'ERROR'}, str(e).strip().splitlines()[-1])
-            return {'CANCELLED'}
-        _show_in_editor(context, flat)
-        self.report({'INFO'}, "Created %s" % flat.name)
-        return {'FINISHED'}
+        flat = _paint_over(self, context, arr, "Paint Over", "Render" if self.source == 'COMBINED' else "Composite",
+                           self.source)
+        return {'FINISHED'} if flat is not None else {'CANCELLED'}
 
 
 class BFA_OT_paint_over_viewport(bpy.types.Operator):
     bl_idname = "bfa_paint.paint_over_viewport"
     bl_label = "Paint Over Viewport"
-    bl_description = "Same as Paint Over Render, from a viewport snapshot through the camera"
+    bl_description = ("Take a snapshot of the camera view as the 3D View shows it, so you can paint over it. In the "
+                      "Image Editor with a layered painting open it becomes that painting's reference layer, "
+                      "otherwise a new painting opens. Shift+click always starts a new painting")
     bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
+
+    new_painting: _new_painting_prop()
+    into_current: _into_current_prop()
 
     @classmethod
     def poll(cls, context):
@@ -268,24 +424,24 @@ class BFA_OT_paint_over_viewport(bpy.types.Operator):
             return False
         return True
 
+    def invoke(self, context, event):
+        self.new_painting = self.new_painting or event.shift
+        return self.execute(context)
+
     def execute(self, context):
         arr = render_pixels.viewport_pixels(context)
         if arr is None:
             self.report({'ERROR'}, "Viewport snapshot failed")
             return {'CANCELLED'}
-        try:
-            flat = _make_paint_over(context, arr, "Paint Over View")
-        except RuntimeError as e:
-            self.report({'ERROR'}, str(e).strip().splitlines()[-1])
-            return {'CANCELLED'}
-        _show_in_editor(context, flat)
-        return {'FINISHED'}
+        flat = _paint_over(self, context, arr, "Paint Over View", "Viewport", 'VIEWPORT')
+        return {'FINISHED'} if flat is not None else {'CANCELLED'}
 
 
 class BFA_OT_refresh_render_layer(bpy.types.Operator):
     bl_idname = "bfa_paint.refresh_render_layer"
     bl_label = "Refresh Render"
-    bl_description = "Replace the reference layer with the latest render, keep the paint"
+    bl_description = ("Put the newest render (F12) into the painting's reference layer and keep your paint: use it "
+                      "after you changed the scene and rendered again")
     bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
 
     @classmethod
@@ -302,10 +458,10 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
         scene = bpy.data.scenes.get(flat.get("bfa_scene", "")) or context.scene
         return _poll_render(cls, context) if scene == context.scene else _poll_scene(cls, scene)
 
-    image_name: StringProperty(default="", options={'SKIP_SAVE'})
+    image_name: StringProperty(default="", options=HIDDEN)
 
     def execute(self, context):
-        flat = _flat_from(context, self.image_name)
+        flat = _target_flat(context, self.image_name)
         if flat is None:
             self.report({'ERROR'}, "No layered image")
             return {'CANCELLED'}
@@ -518,30 +674,37 @@ def _fx_remove(scene):
 class BFA_OT_composite_over_render(bpy.types.Operator):
     bl_idname = "bfa_paint.composite_over_render"
     bl_label = "Send to Compositor"
-    bl_description = "Composite the painting over every render (own compositor effect, your nodes stay untouched)"
+    bl_description = ("Put the painting into the compositor so every render (F12) and the viewport compositor show it "
+                      "over the scene. By Depth puts each layer at its distance from the camera, behind nearer "
+                      "objects. Your own compositor nodes are not changed unless you pick Compositor Nodes")
     bl_options = {'REGISTER', 'UNDO'}
 
-    image_name: StringProperty(default="", options={'SKIP_SAVE'})
+    image_name: StringProperty(default="", options=HIDDEN)
     method: EnumProperty(
-        name="Method", default='EFFECT',
-        items=(('EFFECT', "Compositor Effect", "Own compositor effect, user's nodes untouched"),
-               ('SPLICE', "Splice Nodes", "Nodes spliced in front of the Group Output")))
+        name="Placed As", default='EFFECT', description="Where the painting goes when it is not placed by depth",
+        options={'SKIP_SAVE'},
+        items=(('EFFECT', "Compositor Effect", "Its own effect in Scene Properties > Compositor Effects, after the "
+                                              "effects that are already there. Your compositor nodes stay as they are"),
+               ('SPLICE', "Compositor Nodes", "Two nodes (Image, Alpha Over) in front of the Group Output of your "
+                                              "compositor node tree, visible in the Compositor editor")))
     by_depth: BoolProperty(
-        name="By Depth", default=False,
-        description="Put each layer at its depth in the scene (behind nearer objects) instead of over the whole picture")
+        name="By Depth", default=True, options={'SKIP_SAVE'},      # always starts On, not as the last click left it
+        description="Put each layer at its distance from the camera (Near, Far, Bias), behind nearer objects, "
+                    "instead of over the whole picture. Uses the Depth pass of the render")
 
     @classmethod
     def poll(cls, context):
         return _poll_stack(cls, context)
 
     def execute(self, context):
-        flat = _flat_from(context, self.image_name)
+        flat = _target_flat(context, self.image_name)
         if flat is None:
             self.report({'ERROR'}, "No layered image")
             return {'CANCELLED'}
         scene = context.scene
         stack_min.refresh()                 # the stored picture is what the compositor shows
         _comp_enter(scene)
+        _ensure_visible(flat, scene)
         if self.by_depth:
             _fx_remove(scene)
             _unsplice(scene)
@@ -550,15 +713,20 @@ class BFA_OT_composite_over_render(bpy.types.Operator):
                 self.report({'ERROR'}, err)
                 return {'CANCELLED'}
             sync._signatures[flat.name] = sync.signature(flat, scene)
+            self.report({'INFO'}, "Painting is in the compositor, each layer at its depth (Compositor editor, "
+                                  "nodes 'BFA Depth ...')")
             return {'FINISHED'}
         sync.remove_depth_comp(scene)
         if self.method == 'EFFECT':
             _fx_add(scene, flat)
+            self.report({'INFO'}, "Painting is in the compositor as the effect '%s' (Scene Properties > Compositor "
+                                  "Effects), not in the node tree" % FX_NAME)
         else:
             err = _splice(scene, flat)
             if err:
                 self.report({'ERROR'}, err)
                 return {'CANCELLED'}
+            self.report({'INFO'}, "Painting is in the compositor nodes in front of the Group Output")
         scene.render.use_compositing = True
         return {'FINISHED'}
 
@@ -566,7 +734,8 @@ class BFA_OT_composite_over_render(bpy.types.Operator):
 class BFA_OT_composite_remove(bpy.types.Operator):
     bl_idname = "bfa_paint.composite_remove"
     bl_label = "Remove from Compositor"
-    bl_description = "Remove the painting from the compositor and restore the previous links"
+    bl_description = ("Take the painting out of the compositor again and give back the links, Use Compositing and "
+                      "the Z pass the way they were before")
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
@@ -594,28 +763,31 @@ class BFA_OT_composite_remove(bpy.types.Operator):
 class BFA_OT_show_in_camera(bpy.types.Operator):
     bl_idname = "bfa_paint.show_in_camera"
     bl_label = "Send to Camera"
-    bl_description = "Show the painting in front of the scene camera view"
+    bl_description = ("Show the painting as a background image in front of the scene camera, so you see it in the "
+                      "3D View through the camera. It follows the scene camera when you switch cameras")
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
     def poll(cls, context):
         return _poll_stack(cls, context, need_camera=True)
 
-    image_name: StringProperty(default="", options={'SKIP_SAVE'})
-    opacity: FloatProperty(name="Opacity", default=1.0, min=0.0, max=1.0)
+    image_name: StringProperty(default="", options=HIDDEN)
+    opacity: FloatProperty(name="Opacity", default=1.0, min=0.0, max=1.0, subtype='FACTOR',
+                           description="How strongly the painting covers the 3D View behind it")
 
     def execute(self, context):
-        flat = _flat_from(context, self.image_name)
+        flat = _target_flat(context, self.image_name)
         cam = context.scene.camera
         if flat is None or cam is None:
             self.report({'ERROR'}, "Need a layered image and a scene camera")
             return {'CANCELLED'}
         stack_min.refresh()                 # the stored picture is what the camera shows
+        _ensure_visible(flat, context.scene)
         cd = cam.data
         for old in camera_holders(flat):
             if old != cd:                   # the entry of an earlier scene camera: one entry only, on this camera
                 sync.remove_camera_entry(old, flat)
-        cd.show_background_images = True
+        sync.enter_camera(cd)               # switches background images on, remembers the user's setting
         bg = next((b for b in cd.background_images if b.image == flat), None)
         if bg is None:
             bg = cd.background_images.new()
@@ -628,37 +800,38 @@ class BFA_OT_show_in_camera(bpy.types.Operator):
         # No flat.update() here: it replaces the flat's buffer id, which the native code reads as "somebody wrote
         # into the flat" and marks the picture out of date. The refresh above made the pixels current.
         flat.gl_free()      # drop the GPU texture so the 3D view re-uploads it
-        for win in context.window_manager.windows:
-            for area in win.screen.areas:
-                if area.type == 'VIEW_3D':
-                    area.tag_redraw()
+        _redraw_3d()
         return {'FINISHED'}
 
 
 class BFA_OT_show_in_camera_remove(bpy.types.Operator):
     bl_idname = "bfa_paint.show_in_camera_remove"
     bl_label = "Remove from Camera"
-    bl_description = "Remove this painting from the camera background images"
+    bl_description = ("Take the painting away from every camera it was sent to. Your own background images and the "
+                      "Background Images setting of the camera stay as they were")
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
     def poll(cls, context):
         if not _native_idle(cls):
             return False
-        flat = _flat_for_poll(context)
+        flat = _camera_target(context)
         if flat is None or not in_camera(flat, context.scene):
             cls.poll_message_set("The painting is not shown in the camera")
             return False
         return True
 
-    image_name: StringProperty(default="", options={'SKIP_SAVE'})
+    image_name: StringProperty(default="", options=HIDDEN)
 
     def execute(self, context):
-        flat = _flat_from(context, self.image_name)
+        flat = _camera_target(context, self.image_name)
         if flat is None:
+            self.report({'ERROR'}, "No layered image")
             return {'CANCELLED'}
         for cd in camera_holders(flat):     # every camera that has the entry, not only the scene camera
             sync.remove_camera_entry(cd, flat)
+        flat.gl_free()
+        _redraw_3d()
         return {'FINISHED'}
 
 
@@ -710,6 +883,9 @@ def _plane_mesh():
 
 
 def _plane_material(name, image):
+    """Plane material of one layer. Surface = Mix(Transparent, Mix(Emission, Diffuse, Lit), alpha * opacity):
+    the value node "Lit" is 0 for Flat shading (the colour as painted, emission) and 1 for Lit (a rough diffuse
+    surface the scene lights shine on); "Opacity" is the layer opacity. Both written by sync._set_opacity."""
     mat = bpy.data.materials.get(name)
     if mat is None:
         mat = bpy.data.materials.new(name)
@@ -721,6 +897,14 @@ def _plane_material(name, image):
         tex.interpolation = 'Closest'
         tex.extension = 'EXTEND'
         em = nt.nodes.new("ShaderNodeEmission")
+        diff = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        diff.inputs["Roughness"].default_value = 1.0
+        diff.inputs["Specular IOR Level"].default_value = 0.0
+        lit = nt.nodes.new("ShaderNodeValue")        # 0 Flat, 1 Lit, written by sync.py
+        lit.name = "Lit"
+        lit.outputs[0].default_value = 0.0
+        shade = nt.nodes.new("ShaderNodeMixShader")
+        shade.name = "Shading"
         opa = nt.nodes.new("ShaderNodeValue")        # layer opacity, written by sync.py
         opa.name = "Opacity"
         opa.outputs[0].default_value = 1.0
@@ -732,11 +916,15 @@ def _plane_material(name, image):
         mix = nt.nodes.new("ShaderNodeMixShader")
         out = nt.nodes.new("ShaderNodeOutputMaterial")
         nt.links.new(tex.outputs["Color"], em.inputs["Color"])
+        nt.links.new(tex.outputs["Color"], diff.inputs["Base Color"])
+        nt.links.new(lit.outputs[0], shade.inputs[0])
+        nt.links.new(em.outputs[0], shade.inputs[1])
+        nt.links.new(diff.outputs[0], shade.inputs[2])
         nt.links.new(mul.outputs[0], mix.inputs[0])
         nt.links.new(tr.outputs[0], mix.inputs[1])
-        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(shade.outputs[0], mix.inputs[2])
         nt.links.new(mix.outputs[0], out.inputs[0])
-        for i, n in enumerate((tex, em, tr, mix, out, opa, mul)):
+        for i, n in enumerate((tex, em, diff, lit, shade, tr, mix, out, opa, mul)):
             n.location = (i * 220, 0)
         mat.surface_render_method = 'BLENDED'
         mat.use_backface_culling = False
@@ -791,12 +979,11 @@ def plane_method(flat_name):
 
 
 def visible_layers(flat, include_reference=False):
-    """[(key, layer)] of the layers that get a plane, top layer (nearest) first."""
-    idx = [i for i in range(stack_min.layer_count(flat))
-           if stack_min.layer(flat, i)["visible"]
-           and (include_reference or not stack_min.layer(flat, i)["reference"])]
-    idx.sort(reverse=True)
-    return [("L%03d" % i, stack_min.layer(flat, i)) for i in idx]
+    """[(key, layer view)] of the layers that get a plane, top layer (nearest) first. Groups get no plane; a layer's
+    visibility, opacity and reference flag are the effective ones (stack_min.leaf_views)."""
+    views = [(i, v) for i, v in stack_min.leaf_views(flat) if v["visible"] and (include_reference or not v["reference"])]
+    views.sort(key=lambda t: t[0], reverse=True)
+    return [("L%03d" % i, v) for i, v in views]
 
 
 def plane_layer_keys(flat_name):
@@ -833,6 +1020,8 @@ def build_planes(context, flat, near=None, far=None, bias=None, include_referenc
     n = len(layers)
     if plane_method(flat.name) not in (None, method):
         remove_planes(flat.name)
+    if method == 'DRIVERS' and any(o.get(planes_drivers.PLANE_FROZEN, 0) for o in find_planes(flat.name)):
+        remove_planes(flat.name)            # frozen planes have no drivers: start from new ones
     if n == 0:
         remove_planes(flat.name)
         return []
@@ -853,7 +1042,10 @@ def build_planes(context, flat, near=None, far=None, bias=None, include_referenc
     _store_plane_objects(flat)
     _purge_plane_materials(flat.name)
     sync.activate(flat.name)
-    sync._set_opacity(layers)
+    sync._set_opacity(layers, flat)
+    if sync.apply_follow(flat, scene) and method == 'DRIVERS' and not sync.planes_follow(flat):
+        planes_drivers.freeze(flat.name, sync.snapshot(flat), {k: d for (k, L), d in zip(layers, ds)},
+                              sync.frozen_placement)
     sync._signatures[flat.name] = sync.signature(flat, scene)
     for ob in result:
         ob.update_tag()
@@ -863,35 +1055,55 @@ def build_planes(context, flat, near=None, far=None, bias=None, include_referenc
 class BFA_OT_layers_to_camera_planes(bpy.types.Operator):
     bl_idname = "bfa_paint.layers_to_camera_planes"
     bl_label = "Layers to Planes"
-    bl_description = ("Make one plane per visible layer in front of the camera, top layer nearest. "
-                      "Near, Far and Bias stay editable afterwards in the Settings panel")
+    bl_description = ("Make one plane in front of the camera for every visible layer, the top layer nearest, so the "
+                      "painting has real depth in the 3D View and in renders. Near, Far, Bias, Follow Camera and "
+                      "Shading stay editable afterwards in the Paint Over popover")
     bl_options = {'REGISTER', 'UNDO'}
 
-    image_name: StringProperty(default="", options={'SKIP_SAVE'})
-    near: FloatProperty(name="Near", default=1.0, min=0.001, soft_max=100.0, unit='LENGTH')
-    far: FloatProperty(name="Far", default=10.0, min=0.001, soft_max=1000.0, unit='LENGTH')
-    bias: FloatProperty(name="Bias", default=0.0, min=-1.0, max=1.0)
-    include_reference: BoolProperty(name="Include Reference Layers", default=False)
-    method: EnumProperty(name="Method", items=METHODS, default=DEFAULT_METHOD)
+    image_name: StringProperty(default="", options=HIDDEN)
+    near: FloatProperty(name="Near", default=1.0, min=0.001, soft_max=100.0, unit='LENGTH',
+                        description="Distance of the nearest plane from the camera")
+    far: FloatProperty(name="Far", default=10.0, min=0.001, soft_max=1000.0, unit='LENGTH',
+                       description="Distance of the farthest plane from the camera")
+    bias: FloatProperty(name="Bias", default=0.0, min=-1.0, max=1.0, subtype='FACTOR',
+                        description="Negative bunches the planes near the camera, positive near Far")
+    include_reference: BoolProperty(name="Include Reference Layers", default=False,
+                                    description="Also make planes of the reference layers (the render copies)")
+    method: EnumProperty(name="Method", items=METHODS, default=DEFAULT_METHOD,
+                         description="How the planes are built: one Geometry Nodes object, or one object per layer")
+    follow_camera: BoolProperty(name="Follow Camera", default=True,
+                                description="Planes move with the camera. Off keeps them where they are in the "
+                                            "scene when the camera moves or another camera is used")
+    shading: EnumProperty(name="Shading", default='FLAT', description="Whether scene lights change the planes",
+                          items=(('FLAT', "Flat", "The painting exactly as painted, scene lights do not change it"),
+                                 ('LIT', "Lit", "Scene lights and shadows light the planes")))
 
     @classmethod
     def poll(cls, context):
         return _poll_stack(cls, context, need_camera=True)
 
     def invoke(self, context, event):
-        flat = _flat_from(context, self.image_name)
-        if flat is not None and sync.NEAR in flat.keys():      # a re-run keeps the painting's depths
-            self.near, self.far, self.bias = sync.settings(flat)
+        flat = _target_flat(context, self.image_name)
+        if flat is not None:      # a re-run keeps the painting's depths and options
+            if sync.NEAR in flat.keys():
+                self.near, self.far, self.bias = sync.settings(flat)
+            self.follow_camera = sync.planes_follow(flat)
+            self.shading = sync.options(flat).shading
         return self.execute(context)
 
     def execute(self, context):
-        flat = _flat_from(context, self.image_name)
+        flat = _target_flat(context, self.image_name)
         if flat is None or context.scene.camera is None:
             self.report({'ERROR'}, "Need a layered image and a scene camera")
             return {'CANCELLED'}
         if self.far < self.near:
             self.report({'ERROR'}, "Far must not be smaller than Near")
             return {'CANCELLED'}
+        _ensure_visible(flat, context.scene)
+        opt = sync.options(flat)
+        opt.follow_camera, opt.shading = self.follow_camera, self.shading
+        if sync.SNAPSHOT in flat:
+            del flat[sync.SNAPSHOT]         # Follow Camera off freezes the camera as it is now, not as it was
         build_planes(context, flat, self.near, self.far, self.bias, self.include_reference, self.method)
         sync.refresh(flat, context.scene)
         return {'FINISHED'}
@@ -900,10 +1112,10 @@ class BFA_OT_layers_to_camera_planes(bpy.types.Operator):
 class BFA_OT_camera_planes_remove(bpy.types.Operator):
     bl_idname = "bfa_paint.camera_planes_remove"
     bl_label = "Remove Planes"
-    bl_description = "Delete the planes made from this layered image"
+    bl_description = "Delete the planes made from this painting (the painting itself and its layers stay)"
     bl_options = {'REGISTER', 'UNDO'}
 
-    image_name: StringProperty(default="", options={'SKIP_SAVE'})
+    image_name: StringProperty(default="", options=HIDDEN)
 
     @classmethod
     def poll(cls, context):
@@ -916,11 +1128,76 @@ class BFA_OT_camera_planes_remove(bpy.types.Operator):
         return True
 
     def execute(self, context):
-        flat = _flat_from(context, self.image_name)
+        flat = _target_flat(context, self.image_name)
         if flat is None:
+            self.report({'ERROR'}, "No layered image")
             return {'CANCELLED'}
         remove_planes(flat.name)
+        if sync.SNAPSHOT in flat:
+            del flat[sync.SNAPSHOT]
         return {'FINISHED'}
+
+
+# ---------------------------------------------------------------- master switch "Show in 3D"
+
+def compositor_kind(flat, scene):
+    """How the painting is in the compositor now: 'DEPTH', 'EFFECT', 'SPLICE', or None."""
+    if sync.depth_comp_shown(flat, scene):
+        return 'DEPTH'
+    eff = _fx_find(scene)
+    if eff is not None and eff.node_group is not None:
+        n = eff.node_group.nodes.get(NODE_IMAGE)
+        if n is not None and n.image == flat:
+            return 'EFFECT'
+    ng = scene.compositing_node_group
+    n = ng.nodes.get(NODE_IMAGE) if ng is not None else None
+    return 'SPLICE' if (n is not None and n.image == flat) else None
+
+
+def set_visible_3d(flat, scene, on):
+    """Hide or show the painting everywhere it was sent, keeping every setting. Camera entries and planes are only
+    switched (show_background_image, hide_viewport / hide_render); the compositor has no cheap switch that is
+    right for the depth chain, so it is taken out and put back from the remembered kind (sync.HIDDEN_COMP)."""
+    opt = sync.options(flat)
+    if bool(opt.visible_in_3d) == bool(on):
+        return
+    for cd in camera_holders(flat):
+        for b in cd.background_images:
+            if b.image == flat:
+                b.show_background_image = on
+    for ob in find_planes(flat.name):
+        ob.hide_viewport = ob.hide_render = not on
+    if not on:
+        kind = compositor_kind(flat, scene)
+        if kind is not None:
+            flat[sync.HIDDEN_COMP] = kind
+            sync.remove_depth_comp(scene)
+            _fx_remove(scene)
+            _unsplice(scene)
+            _comp_leave(scene)
+    else:
+        kind = flat.get(sync.HIDDEN_COMP)
+        if kind is not None:
+            del flat[sync.HIDDEN_COMP]
+            stack_min.refresh()
+            _comp_enter(scene)
+            if kind == 'DEPTH':
+                sync.build_depth_comp(scene, flat)
+                sync._signatures[flat.name] = sync.signature(flat, scene)
+            elif kind == 'EFFECT':
+                _fx_add(scene, flat)
+            else:
+                _splice(scene, flat)
+            scene.render.use_compositing = True
+    opt.visible_in_3d = bool(on)
+    flat.gl_free()
+    _redraw_3d()
+
+
+def _ensure_visible(flat, scene):
+    """Sending the painting anywhere shows it in 3D again when it was hidden with the master switch."""
+    if not sync.options(flat).visible_in_3d:
+        set_visible_3d(flat, scene, True)
 
 
 classes = (
@@ -950,6 +1227,8 @@ def register():
     registered = True
     for c in classes:
         bpy.utils.register_class(c)
+    bpy.utils.register_class(sync.PaintOverOptions)
+    bpy.types.Image.bfa_paint_over = PointerProperty(type=sync.PaintOverOptions)
     bpy.app.handlers.render_post.append(_render_post)
     bpy.app.handlers.load_post.append(_load_post)
     bpy.app.handlers.depsgraph_update_post.append(sync._depsgraph_post)
@@ -989,3 +1268,5 @@ def unregister():
             h.remove(f)
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
+    del bpy.types.Image.bfa_paint_over
+    bpy.utils.unregister_class(sync.PaintOverOptions)

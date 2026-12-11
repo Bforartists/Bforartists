@@ -15,6 +15,8 @@ Connections: __init__.py (creating a painting, Refresh Render), sync.py / planes
 Limits
 - This module never writes the group `bfa_paint`: that would skip the native undo steps. (The Layers add-on
   writes it in two places, see its ops.py.)
+- Layers are edited through the native operators and the RNA properties of ``Image.bfa_layers`` only (one undo step each);
+  there is no queued panel edit to commit any more.
 - The stored flat picture is refreshed lazily by the native code (about 0.35 s after the last change, or on
   save / render / pack). Whoever needs correct flat pixels right now calls ``refresh`` first (Send to Camera,
   Send to Compositor, exports). The toggles and sliders of the add-on never read the flat's pixels.
@@ -53,19 +55,39 @@ def all_stacks():
     return [i for i in bpy.data.images if is_stack(i)]
 
 
-def commit_panel_edits():
-    """Send an edit the Layers panel still holds (a slider just moved) to the native operator first, so it is
-    applied to its own layer and its undo step comes before the step this add-on is about to push. No-op when
-    the Layers add-on is not loaded."""
-    ops = sys.modules.get("bfa_paint_layers_spike.ops")
-    if ops is not None:
-        ops.commit_pending(force=True)
+def leaf_views(flat):
+    """[(index, view)] of every real layer (groups skipped), bottom first. ``view`` is a plain dict with the layer's
+    ``image``, ``name``, ``blend``, ``depth`` and the EFFECTIVE ``visible``, ``opacity``, ``reference``: what the
+    layer's groups make of its own values (FORMAT.md v1.3: pass-through groups multiply opacity, hide, and mark
+    reference for every layer inside, nested groups combine the same way). A group is stored after its children, so
+    the groups above a layer are the next entries with a lower level."""
+    n = layer_count(flat)
+    entries = [layer(flat, i) for i in range(n)]
+    levels = [int(e.get("level", 0)) for e in entries]
+    out = []
+    for i, e in enumerate(entries):
+        if int(e.get("group", 0)):
+            continue
+        vis, op, ref = int(e.get("visible", 1)), float(e.get("opacity", 1.0)), int(e.get("reference", 0))
+        want = levels[i]
+        for j in range(i + 1, n if want else 0):
+            if levels[j] < want:
+                want = levels[j]
+                g = entries[j]
+                if int(g.get("group", 0)):
+                    vis = vis and int(g.get("visible", 1))
+                    op *= float(g.get("opacity", 1.0))
+                    ref = ref or int(g.get("reference", 0))
+                if want == 0:
+                    break
+        out.append((i, {"image": e.get("image"), "name": e.get("name", "Layer"), "blend": int(e.get("blend", 0)),
+                        "depth": float(e.get("depth", 0.0)), "visible": vis, "opacity": op, "reference": ref}))
+    return out
 
 
 def refresh(flat=None):
     """Bring the stored flat picture up to date NOW (native image.bfa_layers_refresh). With a flat the
     refresh is forced: the stored picture is re-blended even when nothing was marked out of date."""
-    commit_panel_edits()
     if flat is None:
         bpy.ops.image.bfa_layers_refresh()
     else:
@@ -97,11 +119,60 @@ def new_painting(name, pixels, props=None, reference_name="Render"):
     return flat
 
 
+def reference_layer_index(flat):
+    """Index of the topmost reference layer (a copy of a render; a layer inside a reference group counts), -1 when
+    the painting has none."""
+    for i, v in reversed(leaf_views(flat)):
+        if v["reference"]:
+            return i
+    return -1
+
+
+def add_reference_layer(flat, pixels, name, tmp_dir):
+    """Add a picture to an existing painting as a new locked reference layer, directly above the existing topmost
+    reference layer (above the active layer when there is none), resampled to the painting's size by the native
+    operator (nearest). Up to four native steps, because ``image.bfa_layer_new_from_image`` has no reference / name
+    arguments and always inserts above the active layer: make the reference layer active, add the layer, set its
+    flags and name, make the previously active layer active again.
+    BFA - prototype: a ``reference`` / ``name`` / ``above`` argument on the native operator would make it one step.
+
+    The pixels travel through a float EXR file: the operator deletes the image it loads itself before its undo
+    step is pushed, while a temporary image of ours would be in that step and come back on redo.
+    Returns the index of the new layer."""
+    import os
+    prev_active = int(flat[PROP]["active"])
+    ref = reference_layer_index(flat)
+    path = os.path.join(tmp_dir, "bfa_reference_layer.exr")
+    h, w = pixels.shape[:2]
+    tmp = bpy.data.images.new("bfa_reference_tmp", w, h, alpha=True, float_buffer=True)
+    try:
+        tmp.alpha_mode = 'PREMUL'
+        tmp.pixels.foreach_set(np.ascontiguousarray(pixels, np.float32).reshape(-1))
+        tmp.filepath_raw = path
+        tmp.file_format = 'OPEN_EXR'
+        tmp.save()
+    finally:
+        bpy.data.images.remove(tmp)
+    try:
+        if ref >= 0 and ref != prev_active:
+            bpy.ops.image.bfa_layer_set(image=flat.name, index=ref, make_active=True)      # insert point
+        new = (ref if ref >= 0 else prev_active) + 1
+        bpy.ops.image.bfa_layer_new_from_image(image=flat.name, filepath=path)
+        bpy.ops.image.bfa_layer_set(image=flat.name, index=new, name=name, reference=True, locked=True)
+        back = prev_active + (1 if prev_active >= new else 0)
+        if back != new:
+            bpy.ops.image.bfa_layer_set(image=flat.name, index=back, make_active=True)
+    finally:
+        if os.path.exists(path):
+            os.remove(path)
+    refresh()
+    return new
+
+
 def replace_layer(flat, index, pixels):
     """Give layer ``index`` new pixels (a new render for the reference layer) without touching the others.
     Native only, so undo restores the old pixels exactly (a script writing the layer image's buffer would not
     be undoable: the memfile step regenerates generated images). One operator, one undo step."""
-    commit_panel_edits()
     w, h = flat.size
     tmp = bpy.data.images.new("bfa_replace_tmp", w, h, alpha=True, float_buffer=True)
     tmp.alpha_mode = 'PREMUL'

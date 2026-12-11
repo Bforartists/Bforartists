@@ -80,6 +80,7 @@ def planes_in_front(flat_name):
 
 def gen():
     yield 1.0
+    bpy.context.preferences.edit.undo_steps = 256      # the walk needs every step: the default of 32 drops the oldest ones
     sp = S["space"]
     setup_brush(40, (0, 1, 0))
     hist = {}
@@ -169,7 +170,8 @@ def gen():
     rec("camera back on")
     # removes through the toggles
     for t in ('PLANES', 'DEPTH', 'CAMERA'):
-        call("bfa_paint.toggle_target", target=t)
+        # By Depth is a mode of the compositor entry (the Compositor checkbox takes the painting out of it)
+        call("bfa_paint.toggle_target", target='COMPOSITOR' if t == 'DEPTH' else t)
         yield 0.8
         rec("toggle off " + t)
     log("old camera backgrounds after Remove:", [b.image.name if b.image else None for b in old_cam.data.background_images])

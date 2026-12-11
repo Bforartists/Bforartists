@@ -16,7 +16,8 @@ import bpy, numpy as np, os, sys, time, hashlib, traceback, ctypes
 OUT = r"D:\bfa_wt\paint-spike\tmp_join\g"
 os.makedirs(OUT, exist_ok=True)
 PL = r"D:\bfa_wt\paint-spike\src\_misc\spikes\paint-01-image-layers"
-for p in (PL + r"\py_layers", PL + r"\py_roundtrip", PL + r"\proto", PL + r"\py_roundtrip"):
+# BFA_LAYERS_DIR: another copy of the Layers add-on folder (e.g. a git archive of HEAD while it is being rewritten)
+for p in (os.environ.get("BFA_LAYERS_DIR", PL + r"\py_layers"), PL + r"\py_roundtrip", PL + r"\proto", PL + r"\py_roundtrip"):
     if p not in sys.path:
         sys.path.insert(0, p)
 
@@ -271,3 +272,17 @@ def run(gen_fn, wait_editor=True, quit=True):
         return None
 
     bpy.app.timers.register(tick, first_interval=2.0, persistent=True)
+
+
+# ---- native layer access (the Layers panel has no mirror any more: its widgets edit Image.bfa_layers.layers[i]) ----
+def layer_rna(stack_index, image="Matte_01"):
+    """The RNA layer the panel's widgets edit: a property write here is what dragging the drawn slider does."""
+    return bpy.data.images[image].bfa_layers.layers[stack_index]
+
+
+def stack_index_of(name, image="Matte_01"):
+    return next(i for i, L in enumerate(bpy.data.images[image].bfa_layers.layers) if L.name == name)
+
+
+def select_layer(stack_index, image="Matte_01"):
+    bpy.data.images[image].bfa_layers.active_index = stack_index

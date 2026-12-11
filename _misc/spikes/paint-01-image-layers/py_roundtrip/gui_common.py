@@ -18,7 +18,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PL = os.path.dirname(HERE)
-for p in (HERE, os.path.join(PL, "py_layers"), os.path.join(PL, "proto")):
+# BFA_LAYERS_DIR: another copy of the Layers add-on folder (e.g. a git archive of HEAD while it is being rewritten)
+for p in (HERE, os.environ.get("BFA_LAYERS_DIR", os.path.join(PL, "py_layers")), os.path.join(PL, "proto")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
@@ -27,6 +28,8 @@ import numpy as np              # noqa: E402
 
 import pcommon                  # noqa: E402
 from pcommon import S, ctx, run_gen, stroke, setup_paint_brush, undo_step_count, pix   # noqa: E402,F401
+if os.environ.get("BFA_LAYERS_DIR"):      # pcommon put the working copy of the Layers add-on first: take the override back to the front
+    sys.path.insert(0, os.environ["BFA_LAYERS_DIR"])
 
 import bfa_paint_layers_spike as layers_addon                    # noqa: E402
 import bfa_paint_roundtrip_spike as spike                        # noqa: E402
@@ -112,7 +115,10 @@ def snapshot(scene=None, pixels=True):
     st["camera"] = cam.name if cam else ""
     st["backgrounds"] = [(b.image.name if b.image else "", round(b.alpha, 4), b.display_depth)
                          for b in cam.data.background_images] if cam else []
-    st["effects"] = sorted(e.name for e in s.compositor_effects)
+    st["camera_data"] = sorted((c.name, bool(c.show_background_images), tuple(sorted(k for k in c.keys())),
+                                tuple((b.image.name if b.image else "", bool(b.show_background_image)) for b in c.background_images))
+                               for c in bpy.data.cameras)
+    st["effects"] = sorted((e.name, bool(e.enable_for_render), bool(e.enable_for_preview)) for e in s.compositor_effects)
     ng = s.compositing_node_group
     st["compositor"] = (sorted(n.name for n in ng.nodes), len(ng.links)) if ng else None
     st["use_compositing"] = bool(s.render.use_compositing)
@@ -127,6 +133,8 @@ def snapshot(scene=None, pixels=True):
                            _md5(pix(img)) if (pixels and img) else "",
                            round(float(sync.layer_override(L)), 5)))
         stacks[flat.name] = {"active": int(flat["bfa_paint"]["active"]), "layers": layers,
+                             "options": (bool(flat.bfa_paint_over.visible_in_3d), bool(flat.bfa_paint_over.follow_camera),
+                                         flat.bfa_paint_over.shading, flat.get(sync.HIDDEN_COMP)),
                              "flat": _md5(pix(flat)) if pixels else "",
                              "depth_settings": tuple(round(float(flat.get(k, -1)), 5) for k in (sync.NEAR, sync.FAR, sync.BIAS))}
     st["stacks"] = stacks
@@ -208,3 +216,60 @@ def sleep_until(pred, timeout=3.0, step=0.05):
         yield step
         t += step
     return t
+
+
+def ctx_region(area, region_type):
+    """Context override with a given region of an area (HEADER, TOOLS, UI, WINDOW): the context a button of that
+    region gives its operator."""
+    return bpy.context.temp_override(window=S["win"], area=area, region=next(r for r in area.regions if r.type == region_type))
+
+
+def undo_case(T, label, action, prep=None, max_steps=1, changes=True, settle=0.45, expect_steps=None):
+    """Generator (``yield from undo_case(...)``): prep (not measured), action, then undo until the snapshot equals the
+    one from before, redo the same number of times, undo again. Returns the number of undo steps the action took.
+    Checks: the stored flat is current without a refresh call, undo restores everything, at most ``max_steps`` steps
+    (or exactly ``expect_steps``), redo restores everything."""
+    import time
+    if prep is not None:
+        prep()
+        yield 0.3
+    undo_push("before " + label)
+    yield 0.1
+    s0 = snapshot()
+    try:
+        action()
+    except RuntimeError as e:
+        T.check(label + ": runs", False, str(e).strip().splitlines()[-1][:200])
+        return -1
+    yield settle
+    errs = yield from lazy_flat_errors()
+    T.check(label + ": stored flat is current without a refresh call", not errs, "; ".join(errs[:2]))
+    s1 = snapshot()
+    d = diff_snapshots(s1, s0)
+    if changes:
+        T.check(label + ": button changes something", bool(d), "%d differences, e.g. %s" % (len(d), d[:1]))
+    k = 0
+    leftovers = None
+    while k < 12:
+        undo()
+        k += 1
+        yield 0.15
+        leftovers = diff_snapshots(snapshot(), s0)
+        if not leftovers:
+            break
+    T.check(label + ": undo restores everything (%d Ctrl+Z)" % k, not leftovers, "; ".join(leftovers[:3]))
+    if expect_steps is not None:
+        T.check(label + ": takes exactly %d undo step(s)" % expect_steps, k == expect_steps, "needed %d" % k)
+    else:
+        T.check(label + ": needs at most %d undo step(s)" % max_steps, k <= max_steps, "needed %d" % k)
+    for _ in range(k):
+        redo()
+        yield 0.15
+    d2 = diff_snapshots(snapshot(), s1)
+    T.check(label + ": redo restores everything (%d Ctrl+Shift+Z)" % k, not d2, "; ".join(d2[:3]))
+    for _ in range(k):
+        undo()
+        yield 0.1
+    d3 = diff_snapshots(snapshot(), s0)
+    T.check(label + ": back at the start for the next case", not d3, "; ".join(d3[:2]))
+    return k

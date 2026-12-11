@@ -77,6 +77,11 @@ std::unique_ptr<AbstractDrawingMode> LayersDrawingMode::try_create(Instance &ins
   if (!is_layered(state.image, stack)) {
     return nullptr;
   }
+  /* BFA - paint layers: groups pass their opacity, visibility and reference state down to their
+   * layers (FORMAT.md v1.3); the drawing only knows leaf layers. Without this a hidden group would
+   * still be drawn in the editor but not in the flat picture. */
+  stack.layers = stack.effective_layers();
+  /* BFA - end */
   return std::make_unique<LayersDrawingMode>(instance, state.image, std::move(stack));
 }
 

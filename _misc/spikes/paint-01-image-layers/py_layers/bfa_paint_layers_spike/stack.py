@@ -53,7 +53,8 @@ BLEND_ITEMS = [
     ("19", "Exclusion", "Exclusion with the layers below"),
 ]
 DEFAULTS = {"name": "Layer", "visible": 1, "locked": 0, "opacity": 1.0, "blend": MIX,
-            "reference": 0, "offset_x": 0, "offset_y": 0, "depth": 0.0}
+            "reference": 0, "offset_x": 0, "offset_y": 0, "depth": 0.0,
+            "level": 0, "expanded": 1}
 
 
 class StackError(Exception):
@@ -88,6 +89,11 @@ class Layer:
     @property
     def image(self):
         return self.group.get("image")
+
+    @property
+    def is_group(self):
+        """FORMAT.md v1.3: a group entry has no image and is stored after its children."""
+        return bool(self.group.get("group", 0))
 
     def __getattr__(self, n):
         if n in DEFAULTS:
@@ -224,6 +230,8 @@ def _write(flat, entries, active):
     for i, e in enumerate(entries):
         d = dict(DEFAULTS)
         d.update(e)
+        if d.get("image", 0) is None:
+            del d["image"]            # a group has no image (a custom property cannot hold a null pointer)
         grp["L%03d" % i] = d
     flat[KEY] = {"version": VERSION, "active": int(min(max(active, 0), len(entries) - 1)),
                  "count": len(entries), "layers": grp}
@@ -294,7 +302,7 @@ def duplicate_layer(flat, i):
 def remove_layer(flat, i):
     _need(flat)
     if count(flat) <= 1:
-        raise StackError("cannot delete the last layer, use Make Plain")
+        raise StackError("cannot delete the last layer, use Flatten to Image")
     L = layer(flat, i)
     if L.locked:
         raise StackError("layer is locked")

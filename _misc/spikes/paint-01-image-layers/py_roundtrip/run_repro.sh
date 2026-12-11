@@ -7,7 +7,7 @@
 # Prints the PASS / FAIL / SUMMARY lines of each test.
 cd /d/bfa_wt/paint-spike
 export BLENDER_USER_RESOURCES=D:/bfa_wt/paint-spike/tmp_join/user_res      # never the folder of try_it.bat (user_res_try)
-E=bfa_build_windows_Lite_x64_vc17_Release/bin/bforartists.exe
+E=${BFA_EXE:-bfa_build_windows_Lite_x64_vc17_Release/bin/bforartists.exe}      # BFA_EXE: another exe, e.g. D:/bfa_wt/paint-spike/bin_snapshot/bforartists.exe
 PL=D:/bfa_wt/paint-spike/src/_misc/spikes/paint-01-image-layers
 mkdir -p tmp_join/logs tmp_join/g
 for t in "$@"; do

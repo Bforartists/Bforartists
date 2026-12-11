@@ -59,6 +59,14 @@ struct Layer {
   /** Optional key `depth` (FORMAT.md), 0 = automatic. Stored for clients that place layers in
    * space (the Python add-on); no native code reads it. */
   float depth = 0.0f;
+  /* Layer groups (FORMAT.md v1.3). A group entry has no image (null ID pointer, so an older
+   * reader sees an empty slot and skips it) and is stored AFTER its children, bottom first like
+   * everything else. #level is the nesting depth (0 = top level): the children of a group are the
+   * entries just before it that have a level above the group's. */
+  bool is_group = false;
+  int level = 0;
+  /** Group only: shown open in the layer tree (a display state, it never changes the picture). */
+  bool expanded = true;
   /** Keys of the layer group this code does not know. Copies, written back by #stack_write so a
    * rewrite never drops data of a newer or foreign writer. */
   std::vector<std::shared_ptr<IDProperty>> extra;
@@ -69,8 +77,16 @@ struct Layer {
   }
 };
 
+/** What a layer is drawn with once the groups above it are taken into account. */
+struct EffectiveParams {
+  float opacity = 1.0f;
+  bool visible = true;
+  bool reference = false;
+  bool locked = false;
+};
+
 struct Stack {
-  Vector<Layer> layers; /* Bottom first. */
+  Vector<Layer> layers; /* Bottom first, groups included (see Layer::is_group). */
   int active = 0;
   /** Value of the key `version`, written back unchanged. Only 1 is readable. */
   int version = 1;
@@ -80,6 +96,19 @@ struct Stack {
   std::string signature;
   /** Keys of the group `bfa_paint` this code does not know (see #Layer::extra). */
   std::vector<std::shared_ptr<IDProperty>> extra;
+
+  /** Per entry (same indices as #layers): own values combined with every group above it. A group
+   * passes its opacity down (multiplied into its children), its visibility, reference and lock
+   * state are inherited. Groups do not blend isolated in this prototype. */
+  Vector<EffectiveParams> effective_params() const;
+  /** The leaf layers only (groups dropped), each with its #effective_params applied. This is what
+   * the flatten and the GPU drawing blend. */
+  Vector<Layer> effective_layers() const;
+  /** First storage index of the node at \a index: the index itself for a layer, the first child
+   * (or the group itself when empty) for a group. */
+  int node_begin(int index) const;
+  /** Storage index of the group that contains the entry at \a index, -1 at the top level. */
+  int parent_of(int index) const;
 };
 
 /**
@@ -99,6 +128,41 @@ bool stack_read(const Image *flat, Stack &r_stack);
  * kept. The stored `signature` is dropped (the flat picture is out of date after any write).
  */
 void stack_write(Image *flat, const Stack &stack);
+
+/** Where a dragged node goes relative to a target node (display order: top of the list = top of the
+ * stack, so "above" is the later storage position). */
+enum class NodeDrop { Above, Below, Into };
+
+/**
+ * Move the node at \a from (a layer, or a group with its children) next to / into the node at
+ * \a target. Pure stack edit: levels follow, the active index follows the active node. False (stack
+ * unchanged) when the move is not allowed: onto itself, into itself or one of its children, into a
+ * layer (only groups take children).
+ */
+bool node_move(Stack &st, int from, int target, NodeDrop where);
+
+/**
+ * #node_move as a user action: edits the stack of \a flat, marks it out of date, notifies, and
+ * pushes one undo step. Used by the layer tree drop and the move operator. Reports and returns
+ * false when refused.
+ */
+bool move_node_action(bContext *C, Image *flat, int from, int target, NodeDrop where, ReportList *reports);
+
+/** Update callback of every RNA property of the layers (rna_image_bfa_layers.cc): the stack
+ * parameters changed, so the stored picture is out of date. Marks it, tags the image and requests the
+ * lazy refresh. The undo step is the normal property undo of the UI button. */
+void layers_property_changed(bContext *C, Image *flat);
+
+/** Index of the entry whose layer group \a group is (the IDProperty `L%03d` of \a flat), -1 if none. */
+int layer_index_of_group(const Image *flat, const IDProperty *group);
+/** The IDProperty group of entry \a index of the stack of \a flat, null when not layered or out of range. */
+IDProperty *layer_group_at(const Image *flat, int index);
+/** The `bfa_paint` root group of \a flat, null when it has none. */
+IDProperty *stack_root(const Image *flat);
+
+/** After Image > New with "Layered": give the new generated image a background layer generated like
+ * it and an empty layer above. No undo step of its own (the New Image step covers it). */
+bool make_new_image_layered(Main *bmain, Image *flat);
 
 /** True when layer image has the same size and byte/float type as the flat image. */
 bool layer_compatible(Image *flat, Image *layer);

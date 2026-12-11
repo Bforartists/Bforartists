@@ -36,8 +36,8 @@ def run(method):
     print("=== method", method)
     s, plain, flat, art = setup()
     print("start: effects", [(e.name, e.node_group and e.node_group.name) for e in s.compositor_effects], "cng", s.compositing_node_group)
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method=method)
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method=method)   # twice
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method=method)
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method=method)   # twice
     if method == 'EFFECT':
         fx = [e for e in s.compositor_effects if e.name == spike.FX_NAME]
         ng = fx[0].node_group
@@ -59,7 +59,7 @@ def run(method):
     if method == 'EFFECT':
         rep("EFFECT remove clean: effect and node group gone", spike._fx_find(s) is None and not any(g.name.startswith("BFA Paint Over") for g in bpy.data.node_groups),
             "effects left %s" % [e.name for e in s.compositor_effects])
-    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method=method)
+    bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method=method)
     out2 = render_file_array(s, "comp2")
     check(out2, "after change", plain2)
     dch = np.abs(out2[..., :3] - out1[..., :3])[MASK].max()
@@ -80,7 +80,7 @@ gm = ug.nodes.new("CompositorNodeExposure"); gm.inputs["Exposure"].default_value
 ug.links.new(gi.outputs[0], gm.inputs["Image"]); ug.links.new(gm.outputs[0], go.inputs[0])
 ue.node_group = ug
 gam = render_file_array(s, "userexposure")
-bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method='EFFECT')
+bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method='EFFECT')
 print("effects order:", [(e.name, e.node_group and e.node_group.name) for e in s.compositor_effects], "active:", s.compositor_effects.active.name)
 out = render_file_array(s, "userexposure_paint")
 rep("EFFECT stacks after the user's effect: paint stays pure red over user's exposure", np.abs(out[60:90, 60:140, :3] - (1, 0, 0)).max() < 1e-3)
@@ -90,7 +90,7 @@ out = render_file_array(s, "userexposure_removed")
 rep("after remove the user's effect result is back", np.abs(out - gam).max() < 1e-6 and s.compositor_effects[0].node_group == ug)
 print("user effect list after remove", [(e.name, e.is_active) for e in s.compositor_effects])
 # user adds an effect AFTER ours: ours then runs before theirs (no reorder API)
-bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method='EFFECT')
+bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method='EFFECT')
 e2 = s.compositor_effects.new("Late User Effect")
 e2.node_group = ug
 out = render_file_array(s, "late_user")
@@ -104,14 +104,14 @@ bpy.ops.bfa_paint.composite_remove()
 rep("remove gives back the compositor tree the add-on made (none existed before)", s.compositing_node_group is None)
 ng = spike._ensure_comp_tree(s)       # from here on the "user" has a compositor tree
 for l in list(ng.nodes["Group Output"].inputs[0].links): ng.links.remove(l)
-bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method='SPLICE')
+bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method='SPLICE')
 go = ng.nodes["Group Output"]
 rep("SPLICE: unlinked Group Output now fed by Alpha Over <- Render Layers", go.inputs[0].is_linked and go.inputs[0].links[0].from_node.name == "BFA Paint Over" and ng.nodes["BFA Paint Over"].inputs["Background"].links[0].from_node.bl_idname == 'CompositorNodeRLayers')
 out = render_file_array(s, "unlinked")
 rep("SPLICE: unlinked case renders the paint", np.abs(out[60:90, 60:140, :3] - (1, 0, 0)).max() < 1e-3)
 bpy.ops.bfa_paint.composite_remove()
 # user node added after ours stays connected on remove
-bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method='SPLICE')
+bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False, method='SPLICE')
 over = ng.nodes["BFA Paint Over"]
 gm = ng.nodes.new("CompositorNodeExposure")
 ng.links.new(over.outputs[0], gm.inputs["Image"]); ng.links.new(gm.outputs[0], go.inputs[0])

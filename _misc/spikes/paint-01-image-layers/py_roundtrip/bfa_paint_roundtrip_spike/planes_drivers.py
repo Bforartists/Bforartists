@@ -25,6 +25,7 @@ PLANE_PROP = "bfa_paint_plane"
 PLANE_LAYER = "bfa_paint_plane_layer"
 PLANE_METHOD = "bfa_paint_method"
 CTRL_PROP = "bfa_paint_controller"
+PLANE_FROZEN = "bfa_paint_frozen"      # 1 on a plane that was fixed in the scene (Follow Camera off)
 
 
 def _var(drv, name, id_type, idb, path):
@@ -134,6 +135,20 @@ def build(scene, flat, planes, plane_mesh, plane_material, existing):
         ob.material_slots[0].material = mat
         result.append(ob)
     return result
+
+
+def freeze(flat_name, snap, depth_by_key, placement):
+    """Follow Camera off: put each plane where it is for the frozen camera and cut it loose from the camera (no
+    parent, no drivers). The planes are rebuilt (live) when Follow Camera goes on again (sync.refresh)."""
+    from mathutils import Euler, Matrix, Vector
+    for o in [o for o in bpy.data.objects if o.get(PLANE_PROP) == flat_name and o.get(PLANE_METHOD) == 'DRIVERS']:
+        d = depth_by_key.get(o.get(PLANE_LAYER), o.get("bfa_paint_distance", 1.0))
+        c, e, sz = placement(snap, d)
+        if o.animation_data is not None:
+            o.animation_data_clear()
+        o.parent = None
+        o.matrix_world = Matrix.LocRotScale(Vector(c), Euler(e).to_quaternion(), Vector((sz[0], sz[1], 1.0)))
+        o[PLANE_FROZEN] = 1
 
 
 def remove(flat_name):

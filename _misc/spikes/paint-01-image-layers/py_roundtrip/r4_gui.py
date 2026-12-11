@@ -120,7 +120,7 @@ def steps():
     tl.paint_layer(flat, 1, a)
     with bpy.context.temp_override(window=win, area=ie, region=region_of(ie)):
         bpy.ops.bfa_paint.show_in_camera(image_name=flat.name)
-        bpy.ops.bfa_paint.composite_over_render(image_name=flat.name)
+        bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)
         bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.5, far=5.5, bias=0.0, method='NODES')
     yield 1.0
     shot(win, ie, "toolshelf_1col_sent_real_width.png")
@@ -182,9 +182,9 @@ def steps():
     # ---- no Compositor header entry any more: the composite comes in through the tool shelf button
     before = set(i.name for i in stack_min.all_stacks())
     with bpy.context.temp_override(window=win, area=ie, region=region_of(ie)):
-        r = bpy.ops.bfa_paint.paint_over_render(source='COMPOSITE')
+        r = bpy.ops.bfa_paint.paint_over_render(source='COMPOSITE', new_painting=True)     # an open painting would take it as its reference layer
     new = [i for i in stack_min.all_stacks() if i.name not in before]
-    result("tool shelf Paint Over Composite: composite taken into a new painting", len(new) == 1 and sd.image == new[0], str(r))
+    result("tool shelf Paint Over Composite (New Painting): composite taken into a new painting", len(new) == 1 and sd.image == new[0], str(r))
     result("no Compositor header entry, no 3D View popover, no depth sidebar panel",
            not hasattr(bpy.types, "NODE_EDITOR_PT_bfa_paint_over_popover") and not hasattr(bpy.types, "VIEW_3D_PT_bfa_paint_over_popover")
            and not hasattr(bpy.types, "IMAGE_PT_bfa_paint_over_depth"))

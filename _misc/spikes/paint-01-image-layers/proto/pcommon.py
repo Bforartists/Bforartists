@@ -176,11 +176,12 @@ def describe(flat):
     out = []
     for i in range(p["count"]):
         g = p["layers"]["L%03d" % i]
-        im = g["image"]
+        im = g.get("image")
         out.append((im.name if im else None, g["name"], int(g["visible"]), int(g["locked"]),
                     round(float(g["opacity"]), 6), int(g["blend"]), int(g["reference"]),
                     round(float(g.get("offset_x", 0)), 5), round(float(g.get("offset_y", 0)), 5),
-                    round(float(g.get("scale", 1.0)), 5), round(float(g.get("rotation", 0.0)), 5)))
+                    round(float(g.get("scale", 1.0)), 5), round(float(g.get("rotation", 0.0)), 5),
+                    int(g.get("group", 0)), int(g.get("level", 0)), int(g.get("expanded", 1))))
     return {"active": int(p["active"]), "layers": out}
 
 
@@ -227,7 +228,7 @@ def state(flat_name="flat", do_refresh=True):
     st["stack"] = d
     if d:
         for t in d["layers"]:
-            im = bpy.data.images.get(t[0])
+            im = bpy.data.images.get(t[0]) if t[0] else None      # a group has no image
             st["layers"].append(pix(im).copy() if im else None)
     # What the user sees (the editor draws the stack, never the stored picture) computed by the numpy
     # reference from the layer pixels and the stack alone: no native flatten, no refresh involved.
@@ -237,7 +238,7 @@ def state(flat_name="flat", do_refresh=True):
     st["ref"] = None
     st["refreshed"] = do_refresh
     if flat and d and all(t[9] == 1.0 and t[10] == 0 and t[7] == int(t[7]) and t[8] == int(t[8])
-                          and bpy.data.images.get(t[0]) is not None for t in d["layers"]):
+                          and (t[11] or bpy.data.images.get(t[0]) is not None) for t in d["layers"]):
         st["ref"] = reference_flat(flat)
     return st
 
@@ -303,6 +304,28 @@ def place(px, ox, oy, w, h):
     return out
 
 
+def effective_params(p):
+    """(visible, reference, opacity) of every entry of the stack group `p` with the groups above it applied
+    (FORMAT.md v1.3, pass-through groups): written independently of the C++ code. A group follows its children
+    in storage; walking backwards meets the group first."""
+    n = p["count"]
+    eff = [None] * n
+    open_groups = []                       # (level, vis, ref, opacity)
+    for i in range(n - 1, -1, -1):
+        g = p["layers"]["L%03d" % i]
+        level = int(g.get("level", 0))
+        while open_groups and open_groups[-1][0] >= level:
+            open_groups.pop()
+        vis, ref, opa = bool(int(g.get("visible", 1))), bool(int(g.get("reference", 0))), float(g.get("opacity", 1.0))
+        if open_groups:
+            _l, pv, pr, po = open_groups[-1]
+            vis, ref, opa = vis and pv, ref or pr, opa * po
+        eff[i] = (vis, ref, opa)
+        if int(g.get("group", 0)):
+            open_groups.append((level, vis, ref, opa))
+    return eff
+
+
 def reference_flat(flat, is_float=None):
     """Blend the stack of `flat` bottom to top in float64 (same layer sizes, no transforms).
     Returns an array in the storage convention of the flat (float premultiplied / byte straight)."""
@@ -310,13 +333,17 @@ def reference_flat(flat, is_float=None):
     p = flat["bfa_paint"]
     h, w = flat.size[1], flat.size[0]
     acc = np.zeros((h, w, 4))
+    eff = effective_params(p)
     for i in range(p["count"]):
         g = p["layers"]["L%03d" % i]
-        if not int(g["visible"]) or int(g.get("reference", 0)) or float(g["opacity"]) <= 0 or g["image"] is None:
+        e_vis, e_ref, e_op = eff[i]
+        if int(g.get("group", 0)):
+            continue
+        if not e_vis or e_ref or e_op <= 0 or g.get("image") is None:
             continue
         px = place(pix(g["image"]).astype(np.float64), int(g.get("offset_x", 0)), int(g.get("offset_y", 0)), w, h)
         a = px[..., 3:4]
-        op_ = float(g["opacity"])
+        op_ = e_op
         cs = np.where(a > 0, px[..., :3] / np.maximum(a, 1e-30), 0) if fl else px[..., :3]
         as_ = a * op_
         ps = cs * as_

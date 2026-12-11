@@ -65,12 +65,11 @@ def flatten_array(flat, include_reference=False, only_layer=None):
     """Blend visible layers (non-reference unless asked) bottom to top, Mix only, premultiplied float."""
     w, h = flat.size
     out = np.zeros((h, w, 4), np.float32)
-    for i in range(stack_min.layer_count(flat)):
-        L = stack_min.layer(flat, i)
+    for i, v in stack_min.leaf_views(flat):          # groups skipped, effective visibility / opacity / reference
         if only_layer is not None and i != only_layer:
             continue
-        if not L["visible"] or (L["reference"] and not include_reference):
+        if not v["visible"] or (v["reference"] and not include_reference):
             continue
-        top = stack_min.get_pixels(L["image"]) * np.float32(L["opacity"])
+        top = stack_min.get_pixels(v["image"]) * np.float32(v["opacity"])
         out = top + out * (1.0 - top[..., 3:4])
     return out

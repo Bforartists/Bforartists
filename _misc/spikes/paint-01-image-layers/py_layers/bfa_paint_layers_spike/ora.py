@@ -98,7 +98,24 @@ def export_ora(flat, filepath):
         root = ET.Element("image", {"version": "0.0.3", "w": str(w), "h": str(h)})
         st = ET.SubElement(root, "stack")
         datas = {}
-        for L in reversed(ls):             # top first
+        # Entries are stored bottom first with a group AFTER its children (FORMAT.md v1.3), so walking them
+        # backwards meets a group before its children: each group becomes a nested <stack> element.
+        open_groups = []                    # (level, element)
+        for L in reversed(ls):              # top first
+            while open_groups and open_groups[-1][0] >= L.level:
+                open_groups.pop()
+            parent = open_groups[-1][1] if open_groups else st
+            if L.is_group:
+                at = {"name": L.name, "opacity": "%g" % L.opacity,
+                      "visibility": "visible" if L.visible else "hidden",
+                      "isolation": "auto",          # pass-through group, see FORMAT.md v1.3
+                      "bfa-expanded": "1" if L.expanded else "0"}
+                if L.locked:
+                    at["bfa-locked"] = "1"
+                if L.reference:
+                    at["bfa-reference"] = "1"
+                open_groups.append((L.level, ET.SubElement(parent, "stack", at)))
+                continue
             src = "data/layer%d.png" % L.index
             datas[src] = _png_bytes(_to_png_px(stack.get_pixels(L.image), L.image), tmp, "layer%d" % L.index)
             at = {"name": L.name, "src": src, "x": "0", "y": "0", "opacity": "%g" % L.opacity,
@@ -109,7 +126,7 @@ def export_ora(flat, filepath):
                 at["bfa-locked"] = "1"
             if L.reference:
                 at["bfa-reference"] = "1"
-            ET.SubElement(st, "layer", at)
+            ET.SubElement(parent, "layer", at)
         # BFA - paint layers spike: the merged image is the natively refreshed flat (same result as the
         # editor shows), not a second blend in numpy.
         bpy.ops.image.bfa_layers_refresh()
@@ -141,16 +158,36 @@ def import_ora(filepath, name=None, float_buffer=False):
                 raise stack.StackError("not an OpenRaster file")
             root = ET.fromstring(z.read("stack.xml"))
             w, h = int(root.get("w")), int(root.get("h"))
+            # Document order = top first. A nested <stack> is a group: its children come first in storage
+            # (bottom first) and the group entry itself after them. Items: ("layer"|"group", element, png, level).
             items = []
-            for el in root.iter("layer"):       # document order = top first (nested groups are flattened out)
-                items.append((el, z.read(el.get("src"))))
+
+            def walk(stack_el, level):
+                for el in reversed(list(stack_el)):              # bottom first
+                    if el.tag == "layer":
+                        items.append(("layer", el, z.read(el.get("src")), level))
+                    elif el.tag == "stack":
+                        walk(el, level + 1)
+                        items.append(("group", el, None, level))
+
+            top = root.find("stack")
+            if top is not None:
+                walk(top, 0)
         name = name or os.path.splitext(os.path.basename(filepath))[0]
         flat = bpy.data.images.new(name, w, h, alpha=True, float_buffer=float_buffer)
         if float_buffer:
             flat.alpha_mode = 'PREMUL'
         flat.use_fake_user = True
         ents = []
-        for i, (el, data) in enumerate(reversed(items)):     # bottom first
+        for i, (kind, el, data, level) in enumerate(items):          # bottom first
+            if kind == "group":
+                ents.append({"image": None, "name": el.get("name") or "Group", "group": 1, "level": level,
+                             "expanded": 0 if el.get("bfa-expanded") == "0" else 1,
+                             "visible": 0 if el.get("visibility", "visible") == "hidden" else 1,
+                             "locked": 1 if el.get("bfa-locked") == "1" else 0,
+                             "reference": 1 if el.get("bfa-reference") == "1" else 0,
+                             "opacity": float(el.get("opacity", 1.0))})
+                continue
             px = _load_png(data, tmp, "in%d" % i)
             if float_buffer:                 # straight sRGB -> premultiplied linear
                 px = px.copy()
@@ -177,8 +214,9 @@ def import_ora(filepath, name=None, float_buffer=False):
                 "locked": 1 if (el.get("bfa-locked") == "1" or el.get("edit-locked") == "true") else 0,
                 "opacity": float(el.get("opacity", 1.0)),
                 "blend": OP_TO_BLEND.get(el.get("composite-op", "svg:src-over"), stack.MIX),
+                "level": level,
             })
-        stack._write(flat, ents, len(ents) - 1)
+        stack._write(flat, ents, max(i for i, e in enumerate(ents) if e.get("image") is not None))
         stack.flatten(flat)      # native flatten; also records the stack so the picture counts as up to date
         return flat
     finally:

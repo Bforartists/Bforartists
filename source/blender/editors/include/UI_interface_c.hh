@@ -3057,6 +3057,9 @@ void template_light_linking_collection(
 
 void template_bone_collection_tree(Layout *layout, bContext *C);
 void template_grease_pencil_layer_tree(Layout *layout, bContext *C);
+/* BFA - paint layers: layer tree of a layered image, interface_template_bfa_image_layer_tree.cc. */
+void template_bfa_image_layer_tree(Layout *layout, bContext *C, PointerRNA *image_ptr);
+/* BFA - end */
 
 void template_project_asset_libraries_tree(Layout *layout, bContext *C);
 

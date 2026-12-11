@@ -705,6 +705,21 @@ static void def_index_prop(wmOperatorType *ot)
 /** \name Operators
  * \{ */
 
+/** Where a new entry goes: above the active layer on its level, or on top inside an active group
+ * (the group is what the user picked as the place to work in). */
+static void new_entry_slot(const Stack &st, int &r_at, int &r_level)
+{
+  const Layer &a = st.layers[st.active];
+  if (a.is_group) {
+    r_at = st.active; /* just before the group entry = the top child of the group */
+    r_level = a.level + 1;
+  }
+  else {
+    r_at = st.active + 1;
+    r_level = a.level;
+  }
+}
+
 /** New transparent layer above the active one, which becomes active. */
 static wmOperatorStatus layer_new_exec(bContext *C, wmOperator *op)
 {
@@ -722,7 +737,9 @@ static wmOperatorStatus layer_new_exec(bContext *C, wmOperator *op)
   Layer e;
   e.image = im;
   e.name = name;
-  const int at = c.st.active + 1;
+  int at, level;
+  new_entry_slot(c.st, at, level);
+  e.level = level;
   c.st.layers.insert(at, e);
   c.st.active = at;
   return op_finish(C, op, c, true);
@@ -787,13 +804,16 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
   Layer e;
   e.image = im;
   e.name = name;
-  const int at = c.st.active + 1;
+  int at, level;
+  new_entry_slot(c.st, at, level);
+  e.level = level;
   c.st.layers.insert(at, e);
   c.st.active = at;
   return op_finish(C, op, c, true);
 }
 
-/** Copy a layer (pixels and settings) and put the copy above the original. */
+/** Copy a layer (pixels and settings), or a group with everything in it, and put the copy above
+ * the original. */
 static wmOperatorStatus layer_duplicate_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
@@ -801,29 +821,60 @@ static wmOperatorStatus layer_duplicate_exec(bContext *C, wmOperator *op)
   if (!op_begin(C, op, c, true) || !layer_index(op, c, i)) {
     return OPERATOR_CANCELLED;
   }
-  Layer src = c.st.layers[i];
-  if (src.image == nullptr) {
-    BKE_report(op->reports, RPT_ERROR, "Layer has no image");
-    return OPERATOR_CANCELLED;
-  }
-  src.name = unique_name(c.st, src.name + " copy");
-  Image *im = new_layer_image(c.bmain, c.flat, src.name);
+  const int begin = c.st.node_begin(i);
+  /* A temporary stack that sees the names of the copies made so far, so they stay unique. */
+  Stack names = c.st;
+  Vector<Layer> copies;
+  Vector<Image *> created;
   const char *err = nullptr;
-  if (im == nullptr || !copy_pixels(im, c.st.layers[i].image, false, &err)) {
-    if (im) {
+  for (int k = begin; k <= i; k++) {
+    Layer l = c.st.layers[k];
+    if (!l.is_group && l.image == nullptr) {
+      BKE_report(op->reports, RPT_ERROR, "Layer has no image");
+      err = "";
+      break;
+    }
+    if (k == i || !l.is_group) {
+      l.name = unique_name(names, l.name + " copy");
+    }
+    if (!l.is_group) {
+      Image *im = new_layer_image(c.bmain, c.flat, l.name);
+      if (im == nullptr || !copy_pixels(im, c.st.layers[k].image, false, &err)) {
+        if (im) {
+          BKE_id_delete(c.bmain, im);
+        }
+        if (err == nullptr) {
+          err = "Cannot create layer image";
+        }
+        break;
+      }
+      created.append(im);
+      l.image = im;
+    }
+    names.layers.append(l);
+    copies.append(std::move(l));
+  }
+  if (err != nullptr) {
+    for (Image *im : created) {
       BKE_id_delete(c.bmain, im);
     }
-    BKE_report(op->reports, RPT_ERROR, err ? err : "Cannot create layer image");
+    if (err[0]) {
+      BKE_report(op->reports, RPT_ERROR, err);
+    }
     return OPERATOR_CANCELLED;
   }
-  c.undo.add_created(im);
-  src.image = im;
-  c.st.layers.insert(i + 1, src);
-  c.st.active = i + 1;
+  for (Image *im : created) {
+    c.undo.add_created(im);
+  }
+  for (const int64_t k : copies.index_range()) {
+    c.st.layers.insert(i + 1 + int(k), copies[k]);
+  }
+  c.st.active = i + int(copies.size());
   return op_finish(C, op, c, true);
 }
 
-/** Delete a layer and its image. Refused for the last layer and for a locked layer. */
+/** Delete a layer and its image, or a group with all the layers in it. Refused when nothing
+ * would be left, and when the layer (or a layer in the group) is locked. */
 static wmOperatorStatus layer_delete_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
@@ -831,38 +882,61 @@ static wmOperatorStatus layer_delete_exec(bContext *C, wmOperator *op)
   if (!op_begin(C, op, c, true) || !layer_index(op, c, i)) {
     return OPERATOR_CANCELLED;
   }
-  if (c.st.layers.size() <= 1) {
+  const int begin = c.st.node_begin(i);
+  const Vector<EffectiveParams> eff = c.st.effective_params();
+  int leaves_left = 0;
+  for (const int64_t k : c.st.layers.index_range()) {
+    if (!c.st.layers[k].is_group && (k < begin || k > i)) {
+      leaves_left++;
+    }
+  }
+  if (leaves_left == 0) {
     BKE_report(op->reports, RPT_ERROR, "Cannot delete the last layer");
     return OPERATOR_CANCELLED;
   }
-  if (c.st.layers[i].locked) {
-    BKE_report(op->reports, RPT_ERROR, "Layer is locked");
-    return OPERATOR_CANCELLED;
-  }
-  Image *gone = c.st.layers[i].image;
-  /* Snapshot before the user count drops (the image is freed once the stack lets go of it). */
-  if (gone) {
-    c.undo.add_modified(gone);
-  }
-  c.st.layers.remove(i);
-  int act = c.st.active;
-  act = (act >= i && act > 0) ? act - 1 : act;
-  c.st.active = act;
-  stack_write(c.flat, c.st); /* drops the old group: user count of `gone` falls */
-  if (gone && gone->id.us == 0) {
-    Rec *r = c.undo.find(gone->id.name + 2);
-    if (r) {
-      r->want_post = false;
+  Vector<Image *> gone;
+  for (int k = begin; k <= i; k++) {
+    if (eff[k].locked) {
+      BKE_report(op->reports, RPT_ERROR, "Layer is locked");
+      return OPERATOR_CANCELLED;
     }
-    BKE_id_delete(c.bmain, gone);
+    if (c.st.layers[k].image) {
+      gone.append(c.st.layers[k].image);
+    }
   }
-  else if (gone) {
-    /* Still used elsewhere: it was not deleted, nothing to restore. */
-    c.undo.recs.erase(
-        std::remove_if(c.undo.recs.begin(),
-                       c.undo.recs.end(),
-                       [&](const Rec &r) { return r.name == gone->id.name + 2; }),
-        c.undo.recs.end());
+  /* Snapshots before the user count drops (an image is freed once the stack lets go of it). */
+  for (Image *im : gone) {
+    c.undo.add_modified(im);
+  }
+  const int count = i - begin + 1;
+  for (int k = i; k >= begin; k--) {
+    c.st.layers.remove(k);
+  }
+  int act = c.st.active;
+  if (act > i) {
+    act -= count;
+  }
+  else if (act >= begin) {
+    act = math::max(begin - 1, 0);
+  }
+  c.st.active = math::clamp(act, 0, int(c.st.layers.size()) - 1);
+  stack_write(c.flat, c.st); /* drops the old group: user counts of the images fall */
+  for (Image *im : gone) {
+    if (im->id.us == 0) {
+      Rec *r = c.undo.find(im->id.name + 2);
+      if (r) {
+        r->want_post = false;
+      }
+      BKE_id_delete(c.bmain, im);
+    }
+    else {
+      /* Still used elsewhere: it was not deleted, nothing to restore. */
+      const std::string nm = im->id.name + 2;
+      c.undo.recs.erase(std::remove_if(c.undo.recs.begin(),
+                                       c.undo.recs.end(),
+                                       [&](const Rec &r) { return r.name == nm; }),
+                        c.undo.recs.end());
+    }
   }
   return op_finish(C, op, c, true);
 }
@@ -881,6 +955,10 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
   }
   Layer &top = c.st.layers[i];
   Layer &low = c.st.layers[i - 1];
+  if (top.is_group || low.is_group || top.level != low.level) {
+    BKE_report(op->reports, RPT_ERROR, "Merge needs two layers next to each other in the same group");
+    return OPERATOR_CANCELLED;
+  }
   if (low.locked || top.locked) {
     BKE_report(op->reports, RPT_ERROR, "Layer is locked");
     return OPERATOR_CANCELLED;
@@ -950,7 +1028,27 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
   return op_finish(C, op, c, true);
 }
 
-/** Swap a layer with its neighbour above (direction 1) or below (-1). */
+/** Storage index of the sibling node above (direction 1) or below (-1) the node at \a i, -1 when
+ * it is the last one in its group. */
+static int sibling_of(const Stack &st, const int i, const int direction)
+{
+  const int level = st.layers[i].level;
+  if (direction < 0) {
+    const int j = st.node_begin(i) - 1;
+    return (j >= 0 && st.layers[j].level == level) ? j : -1;
+  }
+  for (int j = i + 1; j < int(st.layers.size()); j++) {
+    if (st.layers[j].level < level) {
+      return -1;
+    }
+    if (st.layers[j].level == level) {
+      return j;
+    }
+  }
+  return -1;
+}
+
+/** Move a layer or group one step up or down among its siblings. */
 static wmOperatorStatus layer_move_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
@@ -958,17 +1056,145 @@ static wmOperatorStatus layer_move_exec(bContext *C, wmOperator *op)
   if (!op_begin(C, op, c, true) || !layer_index(op, c, i)) {
     return OPERATOR_CANCELLED;
   }
-  const int j = i + (RNA_int_get(op->ptr, "direction") < 0 ? -1 : 1);
-  if (j < 0 || j >= int(c.st.layers.size())) {
+  const int direction = RNA_int_get(op->ptr, "direction") < 0 ? -1 : 1;
+  const int j = sibling_of(c.st, i, direction);
+  if (j < 0) {
     return OPERATOR_CANCELLED;
   }
-  std::swap(c.st.layers[i], c.st.layers[j]);
-  int act = c.st.active;
-  act = (act == i) ? j : (act == j) ? i : act;
-  c.st.active = act;
+  if (!node_move(c.st, i, j, direction > 0 ? NodeDrop::Above : NodeDrop::Below)) {
+    return OPERATOR_CANCELLED;
+  }
   /* Property-only change: a layer-op step without pixel records (the memfile step it requests is
    * the user visible one). Pushed here, not through OPTYPE_UNDO, so Python callers get it too. */
   return op_finish(C, op, c, true);
+}
+
+bool move_node_action(
+    bContext *C, Image *flat, const int from, const int target, const NodeDrop where, ReportList *reports)
+{
+  if (undo_step_running() || flat == nullptr || ID_IS_LINKED(&flat->id)) {
+    return false;
+  }
+  OpCtx c;
+  c.bmain = CTX_data_main(C);
+  c.flat = flat;
+  if (!stack_read(flat, c.st) || !node_move(c.st, from, target, where)) {
+    if (reports) {
+      BKE_report(reports, RPT_ERROR, "Cannot move the layer there");
+    }
+    return false;
+  }
+  stack_write(c.flat, c.st);
+  mark_out_of_date(c.flat);
+  DEG_id_tag_update(&c.flat->id, 0);
+  WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
+  push_step(C, "Reorder Layers", c.undo);
+  request_lazy_refresh(C);
+  return true;
+}
+
+void layers_property_changed(bContext *C, Image *flat)
+{
+  if (flat == nullptr) {
+    return;
+  }
+  /* The stack parameters are in ID properties: the stored picture no longer matches. The runtime
+   * signature sees that by itself (#is_out_of_date), so nothing is forgotten here: undoing back to
+   * the state of the last refresh needs no new flatten. The undo step is the one the button pushed
+   * for the property edit. */
+  DEG_id_tag_update(&flat->id, 0);
+  request_lazy_refresh(C);
+}
+
+/** Move a layer or group next to, or into, another node (the code of the tree's drop). */
+static wmOperatorStatus layer_move_to_exec(bContext *C, wmOperator *op)
+{
+  Main *bmain = CTX_data_main(C);
+  char name[MAX_ID_NAME];
+  RNA_string_get(op->ptr, "image", name);
+  Image *flat = name[0] ? find_image(bmain, name) : nullptr;
+  if (flat == nullptr) {
+    if (SpaceImage *sima = CTX_wm_space_image(C)) {
+      flat = ED_space_image(sima);
+    }
+  }
+  const int where = RNA_enum_get(op->ptr, "location");
+  const bool ok = move_node_action(C,
+                                   flat,
+                                   RNA_int_get(op->ptr, "index"),
+                                   RNA_int_get(op->ptr, "target"),
+                                   where == 0 ? NodeDrop::Above :
+                                   where == 1 ? NodeDrop::Below :
+                                                NodeDrop::Into,
+                                   op->reports);
+  return ok ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
+/** Add an empty group above the active layer, or inside the active group. */
+static wmOperatorStatus layer_group_new_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  if (!op_begin(C, op, c, true)) {
+    return OPERATOR_CANCELLED;
+  }
+  Layer g;
+  g.is_group = true;
+  g.name = unique_name(c.st, "Group");
+  int at, level;
+  new_entry_slot(c.st, at, level);
+  g.level = level;
+  c.st.layers.insert(at, g);
+  c.st.active = at;
+  return op_finish(C, op, c, true);
+}
+
+/** Remove the stack, keep the picture. */
+static wmOperatorStatus layers_bake_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  if (!op_begin(C, op, c, true)) {
+    return OPERATOR_CANCELLED;
+  }
+  const char *err = nullptr;
+  /* The result of the layers goes into the flat's own pixels now: after this nobody refreshes it. */
+  mark_out_of_date(c.flat);
+  if (!flatten(c.flat, nullptr, &err)) {
+    BKE_report(op->reports, RPT_ERROR, err ? err : "The layers cannot be flattened");
+    return OPERATOR_CANCELLED;
+  }
+  /* Undo gets the flat's pixels back as they are now (they are not otherwise stored: the memfile
+   * step regenerates a generated picture) and the pixels of every layer image that is deleted. */
+  c.undo.add_modified(c.flat);
+  Vector<Image *> gone;
+  for (const Layer &l : c.st.layers) {
+    if (l.image != nullptr && l.image != c.flat) {
+      c.undo.add_modified(l.image);
+      gone.append(l.image);
+    }
+  }
+  IDProperty *old = IDP_GetPropertyFromGroup(c.flat->id.properties, "bfa_paint");
+  if (old) {
+    IDP_FreeFromGroup(c.flat->id.properties, old);
+  }
+  mark_out_of_date(c.flat);
+  for (Image *im : gone) {
+    if (im->id.us == 0) {
+      Rec *r = c.undo.find(im->id.name + 2);
+      if (r) {
+        r->want_post = false;
+      }
+      BKE_id_delete(c.bmain, im);
+    }
+  }
+  /* A generated picture keeps its pixels only in memory: pack them like Blender does when a
+   * generated picture is painted on. */
+  if (c.flat->source == IMA_SRC_GENERATED && !BKE_image_has_packedfile(c.flat)) {
+    BKE_image_memorypack(c.flat);
+  }
+  DEG_id_tag_update(&c.flat->id, 0);
+  WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
+  push_step(C, op->type->name, c.undo);
+  return OPERATOR_FINISHED;
 }
 
 /** Change the properties of a layer that are set on the operator (a property left out stays). */
@@ -1083,6 +1309,61 @@ static wmOperatorStatus make_layered_exec(bContext *C, wmOperator *op)
     c.st.active = 1;
   }
   return op_finish(C, op, c, true);
+}
+
+bool make_new_image_layered(Main *bmain, Image *flat)
+{
+  Stack st;
+  if (flat == nullptr || flat->source != IMA_SRC_GENERATED || flat->gen_x <= 0 || flat->gen_y <= 0 ||
+      stack_read(flat, st))
+  {
+    return false;
+  }
+  /* The background layer is generated with the very parameters of the new image, so the memfile
+   * undo (redo of the New Image step) regenerates the same fill and no pixel snapshot is needed. */
+  const bool is_float = (int(flat->gen_flag) & IMA_GEN_FLOAT) != 0;
+  const std::string bg_name = "." + std::string(flat->id.name + 2) + ".Background";
+  Image *bg = BKE_image_add_generated(bmain,
+                                      flat->gen_x,
+                                      flat->gen_y,
+                                      bg_name.c_str(),
+                                      flat->gen_depth,
+                                      is_float,
+                                      flat->gen_type,
+                                      flat->gen_color,
+                                      false,
+                                      false,
+                                      false);
+  Image *paint = new_layer_image(bmain, flat, "Layer");
+  if (bg == nullptr || paint == nullptr) {
+    if (bg) {
+      BKE_id_delete(bmain, bg);
+    }
+    if (paint) {
+      BKE_id_delete(bmain, paint);
+    }
+    return false;
+  }
+  bg->alpha_mode = is_float ? IMA_ALPHA_PREMUL : IMA_ALPHA_STRAIGHT;
+  if (!STREQ(bg->colorspace_settings.name, flat->colorspace_settings.name)) {
+    STRNCPY(bg->colorspace_settings.name, flat->colorspace_settings.name);
+    BKE_image_signal(bmain, bg, nullptr, IMA_SIGNAL_FREE);
+  }
+  id_us_min(&bg->id); /* the stack property owns the only user */
+  id_fake_user_set(&flat->id);
+  Layer b;
+  b.image = bg;
+  b.name = "Background";
+  Layer t;
+  t.image = paint;
+  t.name = "Layer";
+  st.layers.append(b);
+  st.layers.append(t);
+  st.active = 1;
+  stack_write(flat, st);
+  mark_out_of_date(flat);
+  DEG_id_tag_update(&flat->id, 0);
+  return true;
 }
 
 /** Give a layer the pixels of another image (a new render for a reference layer), keeping its
@@ -1345,10 +1626,33 @@ BFA_LAYER_OT(OT_layer_replace_pixels,
              ed::image_layers::layer_ops_poll)
 BFA_LAYER_OT(OT_make_layered,
              "IMAGE_OT_bfa_make_layered",
-             "Make Image Layered",
+             "Convert to Layered Image",
              "Turn the image into a layered image: its picture becomes the first layer, and new "
              "strokes are painted on layers",
              ed::image_layers::make_layered_exec,
+             OPTYPE_REGISTER,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_group_new,
+             "IMAGE_OT_bfa_layer_group_new",
+             "New Layer Group",
+             "Add an empty group (folder) for layers above the active layer, or inside the active "
+             "group. Move layers into it by dragging them in the layer list",
+             ed::image_layers::layer_group_new_exec,
+             OPTYPE_REGISTER,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_move_to,
+             "IMAGE_OT_bfa_layer_move_to",
+             "Move Layer To",
+             "Move a layer or group above, below or into another layer or group of the list",
+             ed::image_layers::layer_move_to_exec,
+             OPTYPE_REGISTER,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layers_bake,
+             "IMAGE_OT_bfa_layers_bake",
+             "Flatten to Image",
+             "Merge all visible layers into the picture and remove the layers. The image stays "
+             "as it looks now and paints on itself again",
+             ed::image_layers::layers_bake_exec,
              OPTYPE_REGISTER,
              ed::image_layers::layer_ops_poll)
 BFA_LAYER_OT(OT_undo_dump,
@@ -1522,6 +1826,19 @@ void ed::image_layers::layer_ops_register()
   RNA_def_boolean(ot->srna, "as_reference", false, "As Reference", "Make the first layer a locked reference layer");
   RNA_def_boolean(ot->srna, "paint_layer", false, "Paint Layer", "Add an empty layer named Paint above the first and make it active");
   add(OT_layers_pack, "IMAGE_OT_bfa_layers_pack", false);
+  add(OT_layer_group_new, "IMAGE_OT_bfa_layer_group_new", false);
+  add(OT_layers_bake, "IMAGE_OT_bfa_layers_bake", false);
+  ot = add(OT_layer_move_to, "IMAGE_OT_bfa_layer_move_to", true);
+  RNA_def_int(ot->srna, "target", 0, 0, 511, "Target", "Layer or group the node is placed next to or into", 0, 511);
+  {
+    static const EnumPropertyItem location_items[] = {
+        {0, "ABOVE", 0, "Above", "Above the target in the list"},
+        {1, "BELOW", 0, "Below", "Below the target in the list"},
+        {2, "INTO", 0, "Into", "On top inside the target group"},
+        {0, nullptr, 0, nullptr, nullptr},
+    };
+    RNA_def_enum(ot->srna, "location", location_items, 0, "Location", "Where the node goes relative to the target");
+  }
   ot = add(OT_undo_dump, "IMAGE_OT_bfa_undo_dump", false);
   RNA_def_string(ot->srna, "tag", nullptr, 64, "Tag", "");
   RNA_def_string_file_path(ot->srna, "filepath", nullptr, FILE_MAX, "File Path", "Text file to append to, empty = standard output");

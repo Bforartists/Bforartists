@@ -23,6 +23,12 @@ Invariants and reasons
 - The modifier has no inputs on purpose: everything comes from the painting, so there is one place to edit.
 Limits: follows the *active* camera of the scene (a camera switch follows, planes are not tied to one camera);
 needs Camera Info / Active Camera nodes (Blender 5.2+, checked on 5.4).
+
+Follow Camera off (sync.apply_follow): the planes must stay where they are. The tree reads the point attribute
+``bfa_follow`` (1 live, 0 frozen) and picks, per plane, the live camera values or the frozen ones that Python wrote
+into the host mesh (``bfa_fpos`` centre in world space, ``bfa_frot`` Euler rotation, ``bfa_fsize`` width and height).
+Python computes the frozen values from the camera frame snapshot and the layer's depth, so a depth edit still moves
+the plane along the frozen camera axis; turning Follow Camera on again only flips ``bfa_follow``.
 """
 
 import bpy
@@ -30,7 +36,7 @@ import bpy
 GROUP = "BFA Paint Camera Planes"
 PLANE_PROP = "bfa_paint_plane"
 PLANE_METHOD = "bfa_paint_method"
-VERSION = 4
+VERSION = 5
 
 
 class _B:
@@ -158,13 +164,44 @@ def get_group(flat_name, materials):
     rot = b.node("FunctionNodeRotateVector")
     b.link(comb.outputs[0], rot.inputs["Vector"])
     b.link(oi.outputs["Rotation"], rot.inputs["Rotation"])
-    world = b.vmath('ADD', rot.outputs[0], oi.outputs["Location"])
+    world_live = b.vmath('ADD', rot.outputs[0], oi.outputs["Location"])
+
+    # Follow Camera: live camera values or the frozen ones stored on the host mesh points
+    nf = b.node("GeometryNodeInputNamedAttribute", data_type='FLOAT')
+    nf.inputs["Name"].default_value = "bfa_follow"
+    fol = b.node("FunctionNodeCompare", data_type='FLOAT', operation='GREATER_THAN')
+    fol.inputs["B"].default_value = 0.5
+    b.link(nf.outputs["Attribute"], fol.inputs["A"])
+
+    def named_vec(name):
+        n = b.node("GeometryNodeInputNamedAttribute", data_type='FLOAT_VECTOR')
+        n.inputs["Name"].default_value = name
+        return n.outputs["Attribute"]
+
+    def pick(kind, live, frozen):
+        sw = b.node("GeometryNodeSwitch", input_type=kind)
+        b.link(fol.outputs["Result"], sw.inputs["Switch"])
+        b.link(live, sw.inputs["True"])
+        b.link(frozen, sw.inputs["False"])
+        return sw.outputs[0]
+
+    world = pick('VECTOR', world_live, named_vec("bfa_fpos"))
+    erot = b.node("FunctionNodeEulerToRotation")
+    b.link(named_vec("bfa_frot"), erot.inputs["Euler"])
+    plane_rot = pick('ROTATION', oi.outputs["Rotation"], erot.outputs[0])
     ssep = b.node("ShaderNodeSeparateXYZ")
     b.link(sz_node.outputs[0], ssep.inputs[0])
     scomb = b.node("ShaderNodeCombineXYZ")
     b.link(ssep.outputs["X"], scomb.inputs["X"])
     b.link(ssep.outputs["Y"], scomb.inputs["Y"])
     scomb.inputs["Z"].default_value = 1.0
+    fsz = b.node("ShaderNodeSeparateXYZ")
+    b.link(named_vec("bfa_fsize"), fsz.inputs[0])
+    fcomb = b.node("ShaderNodeCombineXYZ")
+    b.link(fsz.outputs["X"], fcomb.inputs["X"])
+    b.link(fsz.outputs["Y"], fcomb.inputs["Y"])
+    fcomb.inputs["Z"].default_value = 1.0
+    plane_scale = pick('VECTOR', scomb.outputs[0], fcomb.outputs[0])
 
     # ---- geometry
     setpos = b.node("GeometryNodeSetPosition")
@@ -186,8 +223,8 @@ def get_group(flat_name, materials):
     iop = b.node("GeometryNodeInstanceOnPoints")
     b.link(store.outputs[0], iop.inputs["Points"])
     b.link(suv.outputs[0], iop.inputs["Instance"])
-    b.link(oi.outputs["Rotation"], iop.inputs["Rotation"])
-    b.link(scomb.outputs[0], iop.inputs["Scale"])
+    b.link(plane_rot, iop.inputs["Rotation"])
+    b.link(plane_scale, iop.inputs["Scale"])
     real = b.node("GeometryNodeRealizeInstances")
     b.link(iop.outputs[0], real.inputs[0])
     na = b.node("GeometryNodeInputNamedAttribute", data_type='INT')
@@ -254,8 +291,11 @@ def build(scene, flat, layers, depths, plane_material):
     n = len(layers)
     me.clear_geometry()
     me.vertices.add(n)
-    if "bfa_depth" not in me.attributes:
-        me.attributes.new("bfa_depth", 'FLOAT', 'POINT')
+    for name, kind in (("bfa_depth", 'FLOAT'), ("bfa_follow", 'FLOAT'), ("bfa_fpos", 'FLOAT_VECTOR'),
+                       ("bfa_frot", 'FLOAT_VECTOR'), ("bfa_fsize", 'FLOAT_VECTOR')):
+        if name not in me.attributes:
+            me.attributes.new(name, kind, 'POINT')
+    me.attributes["bfa_follow"].data.foreach_set("value", [1.0] * n)
     me.materials.clear()
     mats = [plane_material("%s.Plane" % L["image"].name, L["image"]) for key, L in layers]
     ob.modifiers.get("Paint Planes").node_group = get_group(flat.name, mats)
@@ -268,6 +308,29 @@ def set_depths(ob, depths):
     if len(me.vertices) != len(depths):
         return False
     me.attributes["bfa_depth"].data.foreach_set("value", [float(d) for d in depths])
+    me.update()
+    ob.update_tag()
+    return True
+
+
+def set_follow(ob, follow, snap, depths, placement):
+    """Write the live / frozen switch and, when frozen, the frozen placement of every plane. ``placement`` is
+    sync.frozen_placement (distance -> centre, euler, size). The depths are the ones of the planes, in vertex order."""
+    me = ob.data
+    n = len(me.vertices)
+    if n != len(depths):
+        return False
+    me.attributes["bfa_follow"].data.foreach_set("value", [1.0 if follow else 0.0] * n)
+    if not follow and snap is not None:
+        pos, rot, size = [], [], []
+        for d in depths:
+            c, e, sz = placement(snap, d)
+            pos.extend(c)
+            rot.extend(e)
+            size.extend((sz[0], sz[1], 0.0))
+        me.attributes["bfa_fpos"].data.foreach_set("vector", pos)
+        me.attributes["bfa_frot"].data.foreach_set("vector", rot)
+        me.attributes["bfa_fsize"].data.foreach_set("vector", size)
     me.update()
     ob.update_tag()
     return True

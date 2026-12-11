@@ -18,12 +18,13 @@ FN = "Matte_01"
 
 
 def row(stack_index):
-    return next(r for r in bpy.context.window_manager.bfa_pl_items if r.stack_index == stack_index)
+    return layer_rna(stack_index, FN)
 
 
 def select_row(stack_index):
-    wm = bpy.context.window_manager
-    wm.bfa_pl_index = next(i for i, r in enumerate(wm.bfa_pl_items) if r.stack_index == stack_index)
+    select_layer(stack_index, FN)
+    with ctx():
+        bpy.ops.ed.undo_push(message="Active Layer")       # a click in the layer list is a property edit with its own step
 
 
 def gen():
@@ -61,22 +62,22 @@ def gen():
           "%d->%d %s" % (a0, a1, diff(snapshot([FN]), hist[a0][1])))
     # 3. opacity drag on Paint, then at once a stroke
     for v in (0.9, 0.8, 0.7, 0.6, 0.5):
-        row(5).opacity = v
+        row(stack_index_of('Paint', FN)).opacity = v
         yield 0.03
     yield from stroke_gen(0.2, 0.3)
     yield 1.0
     d = describe(bpy.data.images[FN])
-    check("opacity drag then stroke: Paint opacity 0.5 in the stack", abs(d["layers"][5][4] - 0.5) < 1e-4, d["layers"][5])
+    check("opacity drag then stroke: Paint opacity 0.5 in the stack", abs(d["layers"][stack_index_of("Paint", FN)][4] - 0.5) < 1e-4, d["layers"][stack_index_of("Paint", FN)])
     rec("drag + stroke 2")
     # 4. Trees active, opacity drag, Move Down button within 0.1 s
-    select_row(4)
+    select_row(stack_index_of('Trees', FN))
     yield 0.6
     rec("Trees active")
     for v in (0.8, 0.6, 0.4, 0.3):
-        row(4).opacity = v
+        row(stack_index_of('Trees', FN)).opacity = v
         yield 0.02
     with ctx():
-        r = bpy.ops.bfa_pl.layer_action('INVOKE_DEFAULT', action='MOVE_DOWN', image=FN)    # the panel's own button
+        r = bpy.ops.image.bfa_layer_move('INVOKE_DEFAULT', image=FN, direction=-1)    # the panel's own button
     log("move down:", r)
     yield 1.0
     d = describe(bpy.data.images[FN])
@@ -90,7 +91,7 @@ def gen():
     rec("drag + move down")
     # 5. new layer (+ button), stroke on it, hide it, stroke again (refused)
     with ctx():
-        bpy.ops.bfa_pl.layer_action('INVOKE_DEFAULT', action='NEW', image=FN)
+        bpy.ops.image.bfa_layer_new('INVOKE_DEFAULT', image=FN)
     yield 0.5
     rec("new layer")
     yield from stroke_gen(0.3, 0.6)
@@ -118,10 +119,10 @@ def gen():
     yield 0.8
     rec("stroke + mode switch")
     # 7. delete Hills (select it, - button)
-    select_row(1)
+    select_row(stack_index_of('Hills', FN))
     yield 0.5
     with ctx():
-        bpy.ops.bfa_pl.layer_action('INVOKE_DEFAULT', action='DELETE', image=FN)
+        bpy.ops.image.bfa_layer_delete('INVOKE_DEFAULT', image=FN)
     yield 0.6
     rec("delete Hills")
     # 8. Ctrl+Z x3 fast, Ctrl+Shift+Z once, new stroke (truncates redo)

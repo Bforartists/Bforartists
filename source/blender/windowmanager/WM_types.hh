@@ -127,6 +127,7 @@ struct bContext;
 struct bContextStore;
 struct GreasePencil;
 struct GreasePencilLayerTreeNode;
+struct Image; /* BFA - paint layers: wmDragBfaImageLayer. */
 struct ReportList;
 struct wmDrag;
 struct wmDropBox;
@@ -1318,6 +1319,10 @@ enum eWM_DragDataType : int8_t {
   WM_DRAG_NODE_TREE_INTERFACE,
   WM_DRAG_BONE_COLLECTION,
   WM_DRAG_SHAPE_KEY,
+  /* BFA - paint layers: a layer or group of the layer tree of a layered image (wmDragBfaImageLayer).
+   * Without it the tree cannot tell its own drags from other trees' drags. */
+  WM_DRAG_BFA_IMAGE_LAYER,
+  /* BFA - end */
 };
 
 enum eWM_DragFlags {
@@ -1375,6 +1380,13 @@ struct wmDragGreasePencilLayer {
   GreasePencil *grease_pencil;
   GreasePencilLayerTreeNode *node;
 };
+
+/* BFA - paint layers: drag data of the layer tree, \a index is the entry in the stack. */
+struct wmDragBfaImageLayer {
+  Image *image;
+  int index;
+};
+/* BFA - end */
 
 using WMDropboxTooltipFunc = std::string (*)(bContext *C,
                                              wmDrag *drag,

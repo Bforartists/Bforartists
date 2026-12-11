@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Every Layers panel action, then undo and redo: layer pixels, stack and flat must come back exactly.
-Also drives the panel's mirror (the path a click in the list takes) and counts undo steps.
+Also drives the RNA properties of the panel (image.bfa_layers) and counts undo steps.
 env FLOAT=0|1."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +25,7 @@ def png_file():
 
 def gen():
     import bfa_paint_layers_spike as addon
-    from bfa_paint_layers_spike import ops as pops, stack as pstack
+    from bfa_paint_layers_spike import stack as pstack
     try:
         addon.unregister()
     except Exception:
@@ -96,42 +96,54 @@ def gen():
         e = diff_states(state(), after)
         T.check(label + ": redo restores exactly", not e, e)
         yield 0.05
-    # ---- the panel's mirror: a click in the list must be exactly one undo step through bfa_layer_set
+    # ---- the RNA properties of the panel (image.bfa_layers.layers[i]): the path a click or a slider drag takes.
+    # A Python property write pushes no undo step by itself; the UI button does it with ED_undo_push (memfile) right
+    # after the write (a slider: once, at the end of the drag), which is what `ui_push` below does.
     flat = bpy.data.images["flat"]
-    pops.sync(force=True)
-    wm = bpy.context.window_manager
-    T.check("mirror has one row per layer", len(wm.bfa_pl_items) == len(describe(flat)["layers"]),
-            "%d rows" % len(wm.bfa_pl_items))
-    for prop, val in (("visible", False), ("locked", True), ("reference", True), ("name", "ByClick"), ("blend", "13")):
+    bl = flat.bfa_layers
+    T.check("bfa_layers.is_layered", bl.is_layered)
+    T.check("one RNA layer per stack entry", len(bl.layers) == len(describe(flat)["layers"]),
+            "%d layers" % len(bl.layers))
+    T.check("active_index = stack active", bl.active_index == describe(flat)["active"], bl.active_index)
+    T.check("layer path resolves", bl.layers[1].path_from_id() == "bfa_layers.layers[1]", bl.layers[1].path_from_id())
+    T.check("path_resolve gives the layer back", flat.path_resolve("bfa_layers.layers[1].opacity") ==
+            bl.layers[1].opacity)
+    T.check("layer.image is the layer image", bl.layers[0].image is not None and bl.layers[0].image.name.startswith(".flat."))
+
+    def ui_push(label):
+        undo_push(label)
+
+    for prop, val in (("visible", False), ("locked", True), ("reference", True), ("name", "ByClick"),
+                      ("blend_mode", 'SCREEN'), ("opacity", 0.35), ("depth", 2.5), ("scale", 0.9)):
         n0 = undo_step_count()
         before = state()
-        row = wm.bfa_pl_items[0]
-        setattr(row, prop, val)
+        cur = getattr(bpy.data.images["flat"].bfa_layers.layers[0], prop)
+        if isinstance(val, bool):
+            val = not cur                       # the actions above left some flags set: always flip
+        setattr(bpy.data.images["flat"].bfa_layers.layers[0], prop, val)
+        ui_push("edit " + prop)
         n1 = undo_step_count()
         after = state()
-        T.check("panel click %s: stack changed" % prop, bool(diff_states(after, before)))
-        T.check("panel click %s: one undo step (2 stack entries: op + memfile)" % prop, n1 - n0 == 2, "%d -> %d" % (n0, n1))
+        T.check("property %s: stack changed" % prop, bool(diff_states(after, before)) or prop == "depth")
+        T.check("property %s: one undo step (the memfile push of the button)" % prop, n1 - n0 == 1, "%d -> %d" % (n0, n1))
         undo()
         e = diff_states(state(), before)
-        T.check("panel click %s: undo restores" % prop, not e, e)
+        T.check("property %s: undo restores exactly" % prop, not e, e)
         redo()
         e = diff_states(state(), after)
-        T.check("panel click %s: redo restores" % prop, not e, e)
-        pops.sync(force=True)
+        T.check("property %s: redo restores exactly" % prop, not e, e)
         yield 0.05
-    # opacity slider: many updates while dragging -> one undo step
-    pops.sync(force=True)
+    # a slider drag = many writes, ONE push at the end
     n0 = undo_step_count()
     before = state()
-    flat = bpy.data.images["flat"]
-    row = wm.bfa_pl_items[1]
+    lay = bpy.data.images["flat"].bfa_layers.layers[1]
     for v in (0.9, 0.8, 0.7, 0.6, 0.5, 0.45):
-        row.opacity = v
-    live = round(float(pstack.layer(flat, row.stack_index).opacity), 3)
-    T.check("slider drag: value is live in the stack before the commit", live == 0.45, live)
-    yield 0.6   # the debounce timer commits
+        lay.opacity = v
+    live = round(float(pstack.layer(bpy.data.images["flat"], 1).opacity), 3)
+    T.check("slider drag: the value is in the stack at once (ID property)", live == 0.45, live)
+    ui_push("opacity drag")
     n1 = undo_step_count()
-    T.check("slider drag of 6 updates: one undo step", n1 - n0 == 2, "%d -> %d" % (n0, n1))
+    T.check("slider drag of 6 writes: one undo step", n1 - n0 == 1, "%d -> %d" % (n0, n1))
     after = state()
     undo()
     e = diff_states(state(), before)
@@ -139,26 +151,28 @@ def gen():
     redo()
     e = diff_states(state(), after)
     T.check("slider drag: redo restores", not e, e)
-    # depth row of the Layers panel (native stack key `depth`): a drag is one undo step
-    pops.sync(force=True)
-    n0 = undo_step_count()
-    before = state()
-    row = wm.bfa_pl_items[1]
-    for v in (1.0, 2.0, 3.5):
-        row.depth = v
-    yield 0.6
-    n1 = undo_step_count()
-    flat = bpy.data.images["flat"]
-    gkey = flat["bfa_paint"]["layers"]["L%03d" % row.stack_index]
-    T.check("depth row drag: the native key depth is 3.5", abs(float(gkey.get("depth", 0)) - 3.5) < 1e-6, gkey.get("depth"))
-    T.check("depth row drag of 3 updates: one undo step", n1 - n0 == 2, "%d -> %d" % (n0, n1))
-    after = state()
-    undo()
-    g2 = bpy.data.images["flat"]["bfa_paint"]["layers"]["L%03d" % row.stack_index]
-    T.check("depth row: undo goes back to automatic (0)", float(g2.get("depth", 0)) == 0.0, g2.get("depth"))
-    redo()
-    g3 = bpy.data.images["flat"]["bfa_paint"]["layers"]["L%03d" % row.stack_index]
-    T.check("depth row: redo restores 3.5", abs(float(g3.get("depth", 0)) - 3.5) < 1e-6, g3.get("depth"))
+    # the stored flat picture follows lazily (no refresh call): out of date at once, refreshed by the timer
+    bpy.data.images["flat"].bfa_layers.layers[1].opacity = 0.25
+    yield 0.05
+    T.check("a property edit makes the stored picture out of date by the signature", is_stale())
+    ok = yield from wait_not_stale()
+    T.check("the lazy refresh (update callback) catches up by itself", ok)
+    # active index and name through RNA
+    bpy.data.images["flat"].bfa_layers.active_index = 0
+    T.check("active_index write is the stack's active key", int(bpy.data.images["flat"]["bfa_paint"]["active"]) == 0)
+    T.check("active layer pointer follows", bpy.data.images["flat"].bfa_layers.active.index == 0)
+    # drivers/keyframes: not animatable, a driver on a property must not crash
+    try:
+        bpy.data.images["flat"].bfa_layers.layers[0].keyframe_insert("opacity")
+        kf_ok = False
+    except Exception:
+        kf_ok = True
+    T.check("layer properties are not animatable (keyframe_insert refuses)", kf_ok)
+    # depth row of the Layers panel (native stack key `depth`)
+    lay = bpy.data.images["flat"].bfa_layers.layers[1]
+    lay.depth = 3.5
+    gkey = bpy.data.images["flat"]["bfa_paint"]["layers"]["L001"]
+    T.check("depth property writes the native key depth", abs(float(gkey.get("depth", 0)) - 3.5) < 1e-6, gkey.get("depth"))
     # native key survives a layer operation (stack rewrite keeps unknown and known keys)
     op("bfa_layer_new")
     flat = bpy.data.images["flat"]
