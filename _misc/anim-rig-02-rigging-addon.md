@@ -1,6 +1,7 @@
 # Rigging Addon: Design Proposal
 
-Draft 3, 2026-11-24. Status: proposal for discussion, nothing decided.
+Draft 4, 2026-12-10. Status: proposal for discussion. Decided so far: the engine (#7168), the rig
+description format (#7167) and the four terms of #7170.
 Read `anim-rig-01-vision-and-consolidation.md` first: it holds the vision, the principles and the roadmap.
 
 Working folder name: `bfa_rigging`.
@@ -9,7 +10,9 @@ See also `anim-rig-04-research-and-puppetry.md`: part A assesses the papers and 
 smart placement and skinning, and part B develops the asset library and character kit idea.
 
 Draft 2 folds in the maintainer's own rigging notes and the "Assets - Smart Rigging" sketch of
-9 April 2026. Where a note was unclear it is marked **(to confirm)**.
+9 April 2026. Draft 4 (10 December 2026) replaces the four notes that were marked "to confirm" with the
+definitions decided in #7170: detail levels (1.2), mocap-compatible skeletons (3.2), Bounding Bone and
+Proxy Rig Maker (3.8).
 
 ## At a glance
 
@@ -52,7 +55,7 @@ The notes turn these into requirements that every part in the library must meet.
 | **Modular** | A rig is made of parts that plug into each other through sockets. New kinds of rig come from new combinations, not new code |
 | **Performant** | Light and simple. Mostly bones and constraints. As few drivers as possible, ideally none. **No more than four levels of dependency deep.** No scripts needed at playback. Optional speed-ups such as a playback cache are allowed when the rig gives the same result without them (vision document, section 3.3) |
 | **Flexible** | A few markers move everything that depends on them. Markers can be toggled in and out at any time. Bones can still be edited by hand afterwards |
-| **Intuitive** | Clear colour coding, labels, and control shapes that look like what they do. Bone collections named and ordered the same way on every rig, in low, mid and high detail levels **(to confirm: low / mid / high as levels of control detail)** |
+| **Intuitive** | Clear colour coding, labels, and control shapes that look like what they do. Bone collections named and ordered the same way on every rig, in three detail levels. **Decided (#7170):** three show-levels on every rig, Low (main controls), Mid (FK chains, fingers, feet), High (tweaks and micro-controls), as child collections of each part collection of the rig description; a part can be built at any level and upgraded later without losing its placement. Which level an animator works at is their choice |
 
 The sketch also names three stages of work, used below to organise the tools:
 **Creation** (build a rig), **Adaptation** (fit and adjust it), **Variation** (reuse it on other characters).
@@ -161,7 +164,7 @@ Taken from the notes.
 | **Animal parts** | Bird wings, membrane wings, tails, hind legs, fore legs, tentacle |
 | **Utility parts** | Piston, two-joint, three-joint and four-joint chains, curve chain, simulated chain |
 | **Face** | Jaw, eyes, eyelids, brows, lips, tongue, whole-face presets (section 4) |
-| **Mocap-compatible skeletons** | Unreal Engine, Mixamo, Cascadeur, and one more from the notes **(to confirm: "Alliance?")** |
+| **Mocap-compatible skeletons** | **Decided (#7170):** the mesh2motion skeletons first (CC0, nine skeletons, the human one follows the Quaternius layout, see #7181). No vendor layouts (Unreal Engine, Mixamo, Cascadeur) and no other partner layouts for now: we start clean |
 
 Idea 8 (machines and creatures) falls out of this structure: nothing assumes two arms and two legs.
 A spider is eight leg parts on a body. An excavator is hinges and pistons. Symmetry is offered, never
@@ -169,8 +172,9 @@ required, and nothing depends on bone names.
 
 **Mocap-compatible skeletons** are full rigs whose deform bones match a known layout and naming, so
 motion capture and animation libraries for that layout can be applied with little or no retargeting.
-Open point: skeleton layouts published by engine and tool vendors have their own licence terms.
-Whether we may ship rigs that reproduce them needs checking before any are built.
+Skeleton layouts published by engine and tool vendors have their own licence terms, which is why the
+first batch is CC0 content only. A vendor layout is added only after its terms are checked and found
+to allow it.
 
 ### 3.3 Character assets
 
@@ -264,12 +268,13 @@ All hand correction is done with the native weight tools. The addon adds no seco
 ### 3.8 Edit Mode helpers
 
 Four small tools from the notes. Each is one operator with an icon, in the Armature menus and Tool Shelf.
+Bounding Bone has since moved to `anim-rig-09-armature-edit-tools.md`; its row stays as the record.
 
 | Tool | What it does | Status |
 |---|---|---|
-| **Bounding Bone** | On the active bone, create a bone that bounds it **(to confirm: a bone sized to enclose the active bone's chain or its mesh area, for use as a master or cage control)** | Needs a one-line definition from the maintainer |
+| **Bounding Bone** | From the selected bones, create one parent bone spanning the chain, as a master control for tails and similar chains | **Decided (#7170):** a niche tool. Moved to the family of specialized Armature Edit Mode tools in `anim-rig-09-armature-edit-tools.md`, not part of this addon's plan |
 | **Shapes Assignment** | Assign control shapes to selected bones from a shape library, with size and colour, in one step | New. Native custom shapes are set one bone at a time |
-| **Proxy Rig Maker** | Make a light stand-in for a heavy character **(to confirm: low-detail proxy mesh pieces parented to bones for fast playback, or a simplified control rig)** | Needs a one-line definition |
+| **Proxy Rig Maker** | Cut the mesh into rigid husk pieces by dominant weight and parent each piece to its bone, so only the husks of the deformed mesh are seen while animating; optionally a low-poly stand-in instead | **Decided (#7170):** a tool, low priority. For playback only, never a second control rig. The planned playback cache may make it unnecessary, and the rig itself is often the bottleneck rather than the mesh deform, so measure before promising a speed-up |
 | **Objects to Bones** | Turn selected objects into bones of an armature, keeping their positions, hierarchy and animation, with each object attached to its bone | New. Useful for mechanical models and imported rigid animation |
 
 ## 4. 🙂 Face and hand rigs (idea 7)
@@ -280,7 +285,7 @@ The promise: **drop, fit, done**, and still editable.
   Three or four fingers plus thumb. Curl, spread and fist controls come with it.
 - **Faces.** A whole-face preset is placed with a handful of landmark markers (eye corners, mouth
   corners, chin, brow), each dragged on the mesh. The preset builds jaw, eyes, lids, brows and lips.
-- **Three detail levels**, matching the low, mid and high collections: upgrading from one to another keeps the placement.
+- **Three detail levels**, matching the Low, Mid and High show-levels of section 1.2: upgrading from one to another keeps the placement.
 - **Shape-key faces.** Many characters use shape keys instead of bones. The face preset should be
   able to create on-face controls that drive existing shape keys, so both kinds of character are
   posed the same way. This is one place where a few drivers are unavoidable.
@@ -293,9 +298,12 @@ The promise: **drop, fit, done**, and still editable.
 Lip sync belongs to a later phase and is split: the mouth-shape setup here, the driving in the
 animation addon. One system, replacing the four in the submitted addons.
 
-## 5. ❓ Open question: which engine builds the bones
+## 5. ✅ Which engine builds the bones (decided)
 
-This is the biggest technical decision for this addon. The requirements in 1.2 change the picture.
+**Decided (#7168, 10 December 2026): our own light part recipes, kept as plain data.** The comparison
+below is kept as the record of why.
+
+This was the biggest technical decision for this addon. The requirements in 1.2 change the picture.
 
 | | Our own light part recipes | Build on Rigify |
 |---|---|---|
@@ -336,9 +344,10 @@ depth of dependencies and playback speed. Rigify stays fully usable beside the a
   Build and Test with Animation are viewport buttons. See `anim-rig-04`, part B.3.
 - **One Tool Shelf tool**: "Rig Parts", active while placing, drawing and adjusting, with marker gizmos.
 - **One sidebar tab**: the guide panel, options for the selected part, Build and Rebuild, validator results.
-- **Menu entries**: Add > Armature for full rigs, Armature menus for the Edit Mode helpers.
+- **Menu entries**: Add > Armature for full rigs, Armature menus for the Edit Mode helpers. The wider family of
+  specialized Armature Edit Mode tools is collected in `anim-rig-09-armature-edit-tools.md`.
 - **Consistent look on every rig**: one colour scheme (left, right, centre, IK, FK), one set of
-  control shapes, one collection layout with low, mid and high levels.
+  control shapes, one collection layout with the Low, Mid and High show-levels under each part collection.
 - Icons on every operator, plain panel titles, left-aligned checkboxes, strings in `locale/po`.
 - No private layout code, no second translation system, no changes to region sizes.
 
@@ -353,7 +362,7 @@ depth of dependencies and playback speed. Rigify stays fully usable beside the a
 - **Rebuild safety.** Rebuilding must not lose animation or hand-made changes. Needs clear rules on
   what a rebuild is allowed to touch.
 - **Library upkeep.** Eight full rigs, about twenty parts and nine character meshes are content, and content needs an owner.
-- **Licences** for mocap-compatible skeleton layouts and for any learned skinning model.
+- **Licences** for any mocap-compatible skeleton layout beyond the CC0 batch, and for any learned skinning model.
 
 ## 9. 🏁 Milestones
 
@@ -378,5 +387,5 @@ depth of dependencies and playback speed. Rigify stays fully usable beside the a
 - Map a rig from an existing model. Proportion variants.
 - Bird, lizard, fish, dinosaur, insect and arachnid rigs. Wings, tentacle.
 - Piston, four-joint, curve and simulated chains.
-- Mocap-compatible skeletons, if the licence check allows.
+- Mocap-compatible skeletons: the mesh2motion CC0 batch. Others only after a licence check.
 - Better skinning method, if the research finds one.
