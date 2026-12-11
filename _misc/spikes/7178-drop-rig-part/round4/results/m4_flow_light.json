@@ -1,0 +1,313 @@
+{
+ "subject": "light",
+ "steps": [
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "trunk",
+   "target": "BIPED Light",
+   "search_ms": 10.0,
+   "socket": null,
+   "attach": null,
+   "built": true,
+   "build_ms": 21.3,
+   "bones": 10,
+   "bind": "around the part: 200 of 666 vertices",
+   "attach_text": "new armature",
+   "joints": {
+    "pelvis": [
+     4.5,
+     -0.003,
+     0.89
+    ],
+    "spine_1": [
+     4.5,
+     0.0,
+     1.032
+    ],
+    "spine_2": [
+     4.5,
+     0.004,
+     1.193
+    ],
+    "chest": [
+     4.5,
+     0.0,
+     1.374
+    ],
+    "neck_base": [
+     4.5,
+     -0.004,
+     1.535
+    ]
+   }
+  },
+  {
+   "label": "arm.L",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "BIPED Light",
+   "search_ms": 1.5,
+   "socket": "BIPED Light Rig:SOCK-shoulder.L",
+   "attach": null,
+   "built": true,
+   "build_ms": 47.7,
+   "bones": 13,
+   "bind": "new bones only, blended",
+   "attach_text": "socket BIPED Light Rig:SOCK-shoulder.L",
+   "joints": {
+    "shoulder": [
+     4.696,
+     -0.0,
+     1.413
+    ],
+    "elbow": [
+     4.968,
+     0.006,
+     1.41
+    ],
+    "wrist": [
+     5.193,
+     -0.013,
+     1.409
+    ],
+    "hand_tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "label": "arm.R",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "BIPED Light",
+   "search_ms": 1.7,
+   "socket": "BIPED Light Rig:SOCK-shoulder.R",
+   "attach": null,
+   "built": true,
+   "build_ms": 63.3,
+   "bones": 13,
+   "bind": "new bones only, blended",
+   "attach_text": "socket BIPED Light Rig:SOCK-shoulder.R",
+   "joints": {
+    "shoulder": [
+     4.304,
+     -0.0,
+     1.413
+    ],
+    "elbow": [
+     4.032,
+     0.006,
+     1.41
+    ],
+    "wrist": [
+     3.807,
+     -0.013,
+     1.409
+    ],
+    "hand_tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "label": "leg.L",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "BIPED Light",
+   "search_ms": 1.5,
+   "socket": "BIPED Light Rig:SOCK-hip.L",
+   "attach": null,
+   "built": true,
+   "build_ms": 78.7,
+   "bones": 21,
+   "bind": "new bones only, blended",
+   "attach_text": "socket BIPED Light Rig:SOCK-hip.L",
+   "joints": {
+    "hip": [
+     4.603,
+     -0.003,
+     0.89
+    ],
+    "knee": [
+     4.592,
+     -0.007,
+     0.493
+    ],
+    "ankle": [
+     4.592,
+     -0.022,
+     0.102
+    ],
+    "toe_tip": [
+     4.599,
+     -0.196,
+     0.028
+    ]
+   }
+  },
+  {
+   "label": "leg.R",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "BIPED Light",
+   "search_ms": 1.6,
+   "socket": "BIPED Light Rig:SOCK-hip.R",
+   "attach": null,
+   "built": true,
+   "build_ms": 97.3,
+   "bones": 21,
+   "bind": "new bones only, blended",
+   "attach_text": "socket BIPED Light Rig:SOCK-hip.R",
+   "joints": {
+    "hip": [
+     4.397,
+     -0.003,
+     0.89
+    ],
+    "knee": [
+     4.408,
+     -0.007,
+     0.493
+    ],
+    "ankle": [
+     4.408,
+     -0.022,
+     0.102
+    ],
+    "toe_tip": [
+     4.401,
+     -0.196,
+     0.028
+    ]
+   }
+  }
+ ],
+ "rig_after_spine": true,
+ "sockets": {
+  "SOCK-shoulder.L": [
+   4.696,
+   -0.0,
+   1.413
+  ],
+  "SOCK-shoulder.R": [
+   4.304,
+   -0.0,
+   1.413
+  ],
+  "SOCK-neck": [
+   4.5,
+   -0.004,
+   1.535
+  ],
+  "SOCK-hip.L": [
+   4.603,
+   -0.003,
+   0.89
+  ],
+  "SOCK-hip.R": [
+   4.397,
+   -0.003,
+   0.89
+  ]
+ },
+ "armatures": [
+  "BIPED Light Rig"
+ ],
+ "validate": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R",
+   "Spine"
+  ],
+  "controls": 24
+ },
+ "bones": 78,
+ "armature_modifiers_on_mesh": [
+  [
+   "Armature",
+   "BIPED Light Rig"
+  ]
+ ],
+ "pose": [
+  {
+   "label": "ik_hand.L",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 115,
+   "near_moved_over_5mm": 114,
+   "near_max_mm": 199.5,
+   "far_vertices": 478,
+   "far_moved_over_1mm": 24,
+   "far_max_mm": 13.5
+  },
+  {
+   "label": "ik_foot.L",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 84,
+   "near_moved_over_5mm": 84,
+   "near_max_mm": 205.9,
+   "far_vertices": 383,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "ik_hand.R",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 115,
+   "near_moved_over_5mm": 114,
+   "near_max_mm": 199.5,
+   "far_vertices": 478,
+   "far_moved_over_1mm": 20,
+   "far_max_mm": 14.0
+  },
+  {
+   "label": "ik_foot.R",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 84,
+   "near_moved_over_5mm": 84,
+   "near_max_mm": 210.6,
+   "far_vertices": 383,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "spine_1 turn",
+   "legs_below_z": 0.7,
+   "legs_vertices": 218,
+   "legs_moved_over_1mm": 20,
+   "near_vertices": 52,
+   "near_moved_over_5mm": 52,
+   "near_max_mm": 197.4,
+   "far_vertices": 390,
+   "far_moved_over_1mm": 196,
+   "far_max_mm": 145.0
+  }
+ ],
+ "saved": "m4_light",
+ "text_blocks": 0
+}

@@ -1,0 +1,227 @@
+{
+ "tag": "rflow_male",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "five parts and a valid description",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Leg.L",
+    "Leg.R",
+    "Spine"
+   ],
+   "errors": []
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.50006103515625
+   ],
+   "distance": 1.2104202508926392
+  },
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.21042001247406
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "drops": [
+  {
+   "label": "01_spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "mesh_found": true,
+   "length": 0.6,
+   "seed_reason": null,
+   "sockets": [
+    [
+     "neck",
+     [
+      -2.6,
+      0.093,
+      1.45
+     ],
+     false
+    ],
+    [
+     "shoulder_L",
+     [
+      -2.397,
+      0.114,
+      1.35
+     ],
+     false
+    ],
+    [
+     "shoulder_R",
+     [
+      -2.803,
+      0.114,
+      1.35
+     ],
+     false
+    ],
+    [
+     "hip_L",
+     [
+      -2.533,
+      0.095,
+      0.861
+     ],
+     false
+    ],
+    [
+     "hip_R",
+     [
+      -2.652,
+      0.087,
+      0.861
+     ],
+     false
+    ]
+   ],
+   "built": "Spine"
+  },
+  {
+   "label": "02_armL",
+   "kind": "ok",
+   "reason": "",
+   "socket": "GEO-body_male_stylized Rig:SOCK-shoulder.L",
+   "mesh_found": true,
+   "length": 0.7,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Arm.L"
+  },
+  {
+   "label": "02_armR",
+   "kind": "ok",
+   "reason": "",
+   "socket": "GEO-body_male_stylized Rig:SOCK-shoulder.R",
+   "mesh_found": true,
+   "length": 0.69,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Arm.R"
+  },
+  {
+   "label": "02_legL",
+   "kind": "ok",
+   "reason": "",
+   "socket": "GEO-body_male_stylized Rig:SOCK-hip.L",
+   "mesh_found": true,
+   "length": 1.01,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Leg.L"
+  },
+  {
+   "label": "02_legR",
+   "kind": "ok",
+   "reason": "",
+   "socket": "GEO-body_male_stylized Rig:SOCK-hip.R",
+   "mesh_found": true,
+   "length": 1.03,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Leg.R"
+  }
+ ],
+ "sockets": {
+  "SOCK-shoulder.L": [
+   -2.397,
+   0.114,
+   1.35
+  ],
+  "SOCK-shoulder.R": [
+   -2.803,
+   0.114,
+   1.35
+  ],
+  "SOCK-neck": [
+   -2.6,
+   0.093,
+   1.45
+  ],
+  "SOCK-hip.L": [
+   -2.533,
+   0.095,
+   0.861
+  ],
+  "SOCK-hip.R": [
+   -2.652,
+   0.087,
+   0.861
+  ]
+ },
+ "validate": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R",
+   "Spine"
+  ],
+  "controls": 24,
+  "sockets": [
+   "DEF-hand.L",
+   "DEF-hand.R",
+   "SOCK-hip.L",
+   "SOCK-hip.R",
+   "SOCK-neck",
+   "SOCK-shoulder.L",
+   "SOCK-shoulder.R"
+  ],
+  "bones": 78
+ },
+ "objects": [
+  [
+   "GEO-body_male_stylized",
+   "MESH",
+   "GEO-body_male_stylized Rig",
+   [
+    "ARMATURE"
+   ]
+  ],
+  [
+   "GEO-body_male_stylized Rig",
+   "ARMATURE",
+   null,
+   []
+  ],
+  [
+   "GEO-body_male_stylized.eye.L",
+   "MESH",
+   "GEO-body_male_stylized",
+   []
+  ],
+  [
+   "GEO-body_male_stylized.eye.R",
+   "MESH",
+   "GEO-body_male_stylized",
+   []
+  ]
+ ],
+ "saved": "r_flow_male_vulkan.blend",
+ "elapsed_s": 39.8,
+ "all_ok": true
+}

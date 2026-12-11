@@ -1,0 +1,248 @@
+{
+ "tag": "rflow_heavy",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "five parts and a valid description",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Leg.L",
+    "Leg.R",
+    "Spine"
+   ],
+   "errors": []
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 1.2054712772369385
+  },
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.2054710388183594
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "drops": [
+  {
+   "label": "01_spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "mesh_found": true,
+   "length": 0.64,
+   "seed_reason": null,
+   "sockets": [
+    [
+     "neck",
+     [
+      6.5,
+      -0.002,
+      1.517
+     ],
+     false
+    ],
+    [
+     "shoulder_L",
+     [
+      6.661,
+      0.0,
+      1.409
+     ],
+     false
+    ],
+    [
+     "shoulder_R",
+     [
+      6.339,
+      0.0,
+      1.409
+     ],
+     false
+    ],
+    [
+     "hip_L",
+     [
+      6.592,
+      -0.001,
+      0.875
+     ],
+     false
+    ],
+    [
+     "hip_R",
+     [
+      6.408,
+      -0.001,
+      0.875
+     ],
+     false
+    ]
+   ],
+   "built": "Spine"
+  },
+  {
+   "label": "02_armL",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-shoulder.L",
+   "mesh_found": true,
+   "length": 0.71,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Arm.L"
+  },
+  {
+   "label": "02_armR",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-shoulder.R",
+   "mesh_found": true,
+   "length": 0.72,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Arm.R"
+  },
+  {
+   "label": "02_legL",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-hip.L",
+   "mesh_found": true,
+   "length": 1.0,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Leg.L"
+  },
+  {
+   "label": "02_legR",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-hip.R",
+   "mesh_found": true,
+   "length": 1.0,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Leg.R"
+  }
+ ],
+ "sockets": {
+  "SOCK-shoulder.L": [
+   6.661,
+   0.0,
+   1.409
+  ],
+  "SOCK-shoulder.R": [
+   6.339,
+   0.0,
+   1.409
+  ],
+  "SOCK-neck": [
+   6.5,
+   -0.002,
+   1.517
+  ],
+  "SOCK-hip.L": [
+   6.592,
+   -0.001,
+   0.875
+  ],
+  "SOCK-hip.R": [
+   6.408,
+   -0.001,
+   0.875
+  ]
+ },
+ "validate": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R",
+   "Spine"
+  ],
+  "controls": 24,
+  "sockets": [
+   "DEF-hand.L",
+   "DEF-hand.R",
+   "SOCK-hip.L",
+   "SOCK-hip.R",
+   "SOCK-neck",
+   "SOCK-shoulder.L",
+   "SOCK-shoulder.R"
+  ],
+  "bones": 78
+ },
+ "objects": [
+  [
+   "BIPED Heavy",
+   "MESH",
+   "BIPED Heavy Rig",
+   [
+    "SUBSURF",
+    "ARMATURE"
+   ]
+  ],
+  [
+   "BIPED Heavy Hair",
+   "MESH",
+   "BIPED Heavy",
+   [
+    "SOLIDIFY"
+   ]
+  ],
+  [
+   "BIPED Heavy Rig",
+   "ARMATURE",
+   null,
+   []
+  ],
+  [
+   "BIPED Heavy Shirt",
+   "MESH",
+   "BIPED Heavy",
+   [
+    "SOLIDIFY"
+   ]
+  ],
+  [
+   "BIPED Heavy Shoes",
+   "MESH",
+   "BIPED Heavy",
+   [
+    "SOLIDIFY"
+   ]
+  ],
+  [
+   "BIPED Heavy Trousers",
+   "MESH",
+   "BIPED Heavy",
+   [
+    "SOLIDIFY"
+   ]
+  ]
+ ],
+ "saved": "r_flow_heavy_opengl.blend",
+ "elapsed_s": 38.2,
+ "all_ok": true
+}

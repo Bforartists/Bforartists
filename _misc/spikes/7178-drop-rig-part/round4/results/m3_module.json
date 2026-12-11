@@ -1,0 +1,29 @@
+{
+ "wrapped_while_registered": [
+  true,
+  true,
+  true
+ ],
+ "library_registered": true,
+ "props": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "header_draw_appended": true,
+ "restored_after_unregister": [
+  true,
+  true,
+  true
+ ],
+ "props_after": [
+  false,
+  false,
+  false,
+  false
+ ],
+ "library_kept_after": true,
+ "shelf_class_gone": true,
+ "second_cycle_restored": true
+}

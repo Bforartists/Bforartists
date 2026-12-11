@@ -1,0 +1,121 @@
+{
+ "tag": "rregress",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "kit off: the object shelf",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object"
+  },
+  {
+   "name": "kit on: the rig parts shelf",
+   "ok": true,
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "socket: hot socket under the cursor",
+   "ok": true,
+   "kind": "ok"
+  },
+  {
+   "name": "socket drop built bones",
+   "ok": true,
+   "before": {
+    "Arm": 17
+   },
+   "after": {
+    "Arm": 30
+   }
+  },
+  {
+   "name": "wrist socket: a part built on it, its roots on the hand bone",
+   "ok": true,
+   "hot": "Arm:DEF-hand.R",
+   "roots": [
+    "fk_upper_arm.R.001",
+    "ik_upper_arm.R.001",
+    "ik_arm_pole.R.001",
+    "ik_hand.R.001"
+   ]
+  },
+  {
+   "name": "Ctrl+Z removes the wrist part, Ctrl+Shift+Z brings it back",
+   "ok": true,
+   "after_undo": {
+    "Arm": 30
+   },
+   "after_redo": {
+    "Arm": 43
+   }
+  },
+  {
+   "name": "wheel changes the variant",
+   "ok": true,
+   "before": "arm",
+   "after": "chain2"
+  },
+  {
+   "name": "F flips the root end",
+   "ok": true,
+   "kind": "ok"
+  },
+  {
+   "name": "Esc: nothing built, no handler, flip and variant of the next drag",
+   "ok": true,
+   "after": {
+    "Arm": 43
+   },
+   "flip": false
+  },
+  {
+   "name": "release over the shelf: nothing built",
+   "ok": true,
+   "after": {
+    "Arm": 43
+   }
+  },
+  {
+   "name": "click on the tile, click in the viewport: builds",
+   "ok": true,
+   "invoke": {
+    "type": "LEFTMOUSE",
+    "value": "RELEASE"
+   },
+   "after": {
+    "Arm": 56
+   }
+  },
+  {
+   "name": "kit off again: object shelf back",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object"
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "sockets": [
+  "Arm:spine_3"
+ ],
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "wrist_sockets": [
+  "Arm:DEF-hand.R"
+ ],
+ "elapsed_s": 28.0,
+ "all_ok": true
+}

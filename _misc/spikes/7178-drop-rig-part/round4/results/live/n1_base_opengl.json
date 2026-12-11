@@ -1,0 +1,177 @@
+{
+ "tag": "n1_base",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "drop operator invoked",
+   "ok": true
+  },
+  {
+   "name": "step 1 over A: target after 0.6 s is BIPED Light",
+   "ok": true,
+   "target": "BIPED Light"
+  },
+  {
+   "name": "step 1 over A: target immediately after the move is BIPED Light",
+   "ok": true,
+   "target": "BIPED Light"
+  },
+  {
+   "name": "step 1: the white highlight is on A (box brightness up on it, not on the other)",
+   "ok": false,
+   "gain_mine": -0.02,
+   "gain_other": -0.0
+  },
+  {
+   "name": "step 2 over B: target after 0.6 s is GEO-body_female_stylized",
+   "ok": true,
+   "target": "GEO-body_female_stylized"
+  },
+  {
+   "name": "step 2 over B: target immediately after the move is GEO-body_female_stylized",
+   "ok": true,
+   "target": "GEO-body_female_stylized"
+  },
+  {
+   "name": "step 2: the white highlight is on B (box brightness up on it, not on the other)",
+   "ok": false,
+   "gain_mine": -0.12,
+   "gain_other": -0.0
+  },
+  {
+   "name": "step 3 over A: target after 0.6 s is BIPED Light",
+   "ok": true,
+   "target": "BIPED Light"
+  },
+  {
+   "name": "step 3 over A: target immediately after the move is BIPED Light",
+   "ok": true,
+   "target": "BIPED Light"
+  },
+  {
+   "name": "step 3: the white highlight is on A (box brightness up on it, not on the other)",
+   "ok": false,
+   "gain_mine": -0.02,
+   "gain_other": -0.0
+  },
+  {
+   "name": "step 4 over B: target after 0.6 s is GEO-body_female_stylized",
+   "ok": true,
+   "target": "GEO-body_female_stylized"
+  },
+  {
+   "name": "step 4 over B: target immediately after the move is GEO-body_female_stylized",
+   "ok": true,
+   "target": "GEO-body_female_stylized"
+  },
+  {
+   "name": "step 4: the white highlight is on B (box brightness up on it, not on the other)",
+   "ok": false,
+   "gain_mine": -0.12,
+   "gain_other": -0.0
+  },
+  {
+   "name": "Esc: nothing built",
+   "ok": true,
+   "handles": 0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.5785908699035645
+  }
+ },
+ "boxes": {
+  "A": [
+   219,
+   219,
+   537,
+   539
+  ],
+  "B": [
+   689,
+   261,
+   780,
+   540
+  ]
+ },
+ "aim_px": {
+  "A": [
+   378.484130859375,
+   482.28228759765625
+  ],
+  "B": [
+   734.7696533203125,
+   450.8453063964844
+  ]
+ },
+ "ready": {
+  "A": 159,
+  "B": 0,
+  "lumA": 100.1333236694336,
+  "lumB": 114.8216323852539
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "rows": [
+  {
+   "step": 1,
+   "over": "A",
+   "expected": "BIPED Light",
+   "target_immediately": "BIPED Light",
+   "target_after_0p6s": "BIPED Light",
+   "kind": "doubtful",
+   "drawn": null,
+   "whiteA": 159,
+   "whiteB": 0,
+   "lumA": 100.11,
+   "lumB": 114.82
+  },
+  {
+   "step": 2,
+   "over": "B",
+   "expected": "GEO-body_female_stylized",
+   "target_immediately": "GEO-body_female_stylized",
+   "target_after_0p6s": "GEO-body_female_stylized",
+   "kind": "doubtful",
+   "drawn": null,
+   "whiteA": 159,
+   "whiteB": 0,
+   "lumA": 100.13,
+   "lumB": 114.7
+  },
+  {
+   "step": 3,
+   "over": "A",
+   "expected": "BIPED Light",
+   "target_immediately": "BIPED Light",
+   "target_after_0p6s": "BIPED Light",
+   "kind": "doubtful",
+   "drawn": null,
+   "whiteA": 159,
+   "whiteB": 0,
+   "lumA": 100.11,
+   "lumB": 114.82
+  },
+  {
+   "step": 4,
+   "over": "B",
+   "expected": "GEO-body_female_stylized",
+   "target_immediately": "GEO-body_female_stylized",
+   "target_after_0p6s": "GEO-body_female_stylized",
+   "kind": "doubtful",
+   "drawn": null,
+   "whiteA": 159,
+   "whiteB": 0,
+   "lumA": 100.13,
+   "lumB": 114.7
+  }
+ ],
+ "elapsed_s": 15.7,
+ "all_ok": false
+}

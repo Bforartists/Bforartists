@@ -1,0 +1,29 @@
+{
+ "female": {
+  "verts": 12502,
+  "area_local": 1.415,
+  "real_bvh_ms": 2.0,
+  "voxel": {
+   "verts": 6116,
+   "tris": 12228,
+   "build_ms": 19.3,
+   "voxel_local": 0.0177,
+   "dist_mean_mm": 0.99,
+   "dist_max_mm": 12.21,
+   "open_edges": 0,
+   "edges": 18342,
+   "fit_sample_ms": 7.0
+  },
+  "decimate": {
+   "verts": 6001,
+   "tris": 11998,
+   "build_ms": 36.9,
+   "voxel_local": null,
+   "dist_mean_mm": 0.11,
+   "dist_max_mm": 0.76,
+   "open_edges": 0,
+   "edges": 17997,
+   "fit_sample_ms": 6.1
+  }
+ }
+}

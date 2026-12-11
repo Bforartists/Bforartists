@@ -24,6 +24,10 @@ After the first hands-on the gesture was redefined (drag to a glowing target, bu
 
 Rounds 1 and 2 never reached the artist: a built-in object shelf hid the rig-parts shelf, which headless tests could not show. Round 3 is in [`round3/`](round3/README.md): the add-on prototype `bfa_rigging`, a kit switch that puts the shelf on screen, a limb finder that measures the mesh, and live proof in real windows on OpenGL and Vulkan. Start there.
 
+## 🔁 Round 4
+
+After the first working hands-on: a white target highlight, a light stand-in for dense and messy meshes, parts joining an existing rig, and Spine and Leg parts so a character is built by dropping parts, with full weights so the posed mesh holds together. In [`round4/`](round4/README.md).
+
 ## 🔧 Where to read
 
 | file | what |

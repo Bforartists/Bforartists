@@ -1,0 +1,239 @@
+{
+ "tag": "rtarget",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "fast jumps: no redraw shows the other mesh",
+   "ok": true,
+   "frames": 8,
+   "stale": 0,
+   "stale_ms": 0.0,
+   "longest_stale_ms": 0.0,
+   "wrong_mesh_frames": 0
+  },
+  {
+   "name": "jumps end on A's forearm: target BIPED Light",
+   "ok": true,
+   "label": "jumps end on A's forearm",
+   "target": "BIPED Light",
+   "kind": "ok",
+   "reason": "",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "name": "on B's chest: target GEO-body_female_stylized",
+   "ok": true,
+   "label": "on B's chest",
+   "target": "GEO-body_female_stylized",
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "name": "overlap: front mesh B over A: target GEO-body_female_stylized",
+   "ok": true,
+   "label": "overlap: front mesh B over A",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "name": "overlap: A alone: target BIPED Light",
+   "ok": true,
+   "label": "overlap: A alone",
+   "target": "BIPED Light",
+   "kind": "ok",
+   "reason": "",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "name": "overlap: back over B: target GEO-body_female_stylized",
+   "ok": true,
+   "label": "overlap: back over B",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "name": "B hidden: cursor where B stands (A behind): target BIPED Light",
+   "ok": true,
+   "label": "B hidden: cursor where B stands (A behind)",
+   "target": "BIPED Light",
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "name": "B unselectable: cursor over B: target GEO-body_female_stylized",
+   "ok": true,
+   "label": "B unselectable: cursor over B",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "name": "both selected: over B: target GEO-body_female_stylized",
+   "ok": true,
+   "label": "both selected: over B",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "name": "both selected: A alone: target BIPED Light",
+   "ok": true,
+   "label": "both selected: A alone",
+   "target": "BIPED Light",
+   "kind": "ok",
+   "reason": "",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "name": "A selected, cursor over B standing in front of A: target BIPED Light",
+   "ok": true,
+   "label": "A selected, cursor over B standing in front of A",
+   "target": "BIPED Light",
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+   "under": "GEO-body_female_stylized",
+   "expect": "BIPED Light"
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.162476062774658
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "fast_jumps": {
+  "frames": 8,
+  "stale": 0,
+  "stale_ms": 0.0,
+  "longest_stale_ms": 0.0,
+  "wrong_mesh_frames": 0
+ },
+ "points": [
+  {
+   "label": "jumps end on A's forearm",
+   "target": "BIPED Light",
+   "kind": "ok",
+   "reason": "",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "label": "on B's chest",
+   "target": "GEO-body_female_stylized",
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "label": "overlap: front mesh B over A",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "label": "overlap: A alone",
+   "target": "BIPED Light",
+   "kind": "ok",
+   "reason": "",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "label": "overlap: back over B",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "label": "B hidden: cursor where B stands (A behind)",
+   "target": "BIPED Light",
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "label": "B unselectable: cursor over B",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "label": "both selected: over B",
+   "target": "GEO-body_female_stylized",
+   "kind": "ok",
+   "reason": "",
+   "under": "GEO-body_female_stylized",
+   "expect": "GEO-body_female_stylized"
+  },
+  {
+   "label": "both selected: A alone",
+   "target": "BIPED Light",
+   "kind": "ok",
+   "reason": "",
+   "under": "BIPED Light",
+   "expect": "BIPED Light"
+  },
+  {
+   "label": "A selected, cursor over B standing in front of A",
+   "target": "BIPED Light",
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+   "under": "GEO-body_female_stylized",
+   "expect": "BIPED Light"
+  }
+ ],
+ "pov_px": [
+  368,
+  383
+ ],
+ "overlap_under": {
+  "pov": "GEO-body_female_stylized",
+  "pa_only": "BIPED Light"
+ },
+ "allowed_both": [
+  "BIPED Light",
+  "GEO-body_female_stylized"
+ ],
+ "elapsed_s": 35.2,
+ "all_ok": true
+}
