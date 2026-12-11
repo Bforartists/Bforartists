@@ -1,0 +1,36 @@
+--- ../code/solver/solve_puppet.py	2026-12-10 17:09:25.284725600 -0500
++++ code_patch_full/solver/solve_puppet.py	2026-12-10 18:18:41.186939700 -0500
+@@ -60,6 +60,7 @@
+ LIMIT_W = _tune("PUPPET_LIMIT_W", 30.0, float)  # V6 (item 1): weight (per rad^2) of the soft limit cost; map: solver.limit_w
+ SHARED_DRAG = _tune("PUPPET_SHARED_DRAG", "noshare")  # V6 (item 2): what a drag of a joint that is in a share group (the chest) does about the hold and the share rule that together allow only "no bend" (chest pulled 100 mm with the hips pinned moved 1.5 mm): "noshare" = the share rule is off while that joint is dragged, the dragged joint keeps its world orientation (an S curve: the lower spine bends forward, the chest back, the head follows the chest without being thrown); "nohold" = the CloudRig reviewer's patch: no orientation hold, the share rule stays (all joints bend alike, the chest tilts 40 deg, the head is thrown 400 mm); "off" = V5.3
+ HOLD_SKIP_SHARED = SHARED_DRAG == "nohold"  # V6 (item 2): the CloudRig review's fix (finding 4): a dragged joint of a share group keeps no world orientation hold
++PIN_SCALE = {}; ROT_SCALE = {}  # RV63 (finding 11): weight multipliers by joint index for the HELPER targets of a Ctrl / Alt skin drag (the lever child's position pin, the dragged joint's moving rotation target). Empty = nothing changes. A rotation about the view axis that a hinge or a locked parent cannot make must give way to the animator's own pins, not drag the pinned hips 80 mm (v6.3 regression; both helpers had the full pin weight 3000)
+ HOLD_DRAGGED_W = _tune("PUPPET_HOLD_DRAGGED_W", 0.0, float)  # V6 (item 2): weight of the orientation hold of a dragged trunk (share group) joint instead of none; 0 = none
+ DJ_EXEMPT = _tune("PUPPET_DJ_EXEMPT", "1") != "0"  # V6 (items 2, 3): the dragged joint itself keeps the posture prior it has in the limb-only solve (V5.3 multiplied it with its group's stiffness: with a small trunk share the dragged chest joint became 1800 times stiffer than in the solve it came from, the continuation broke)
+ TWIST_K = _tune("PUPPET_TWIST_K", 0.05, float)  # V6 (item 3): weight of the twist (turn about the bone axis) in the posture prior of the spine joints, relative to the bend (1 = isotropic as in V5.3). A point on the chest pulled sideways is reached with a few degrees of lean (lever 0.6 m from the hips) far sooner than with a twist (lever 0.12 m); a torso twists easier than it leans
+@@ -76,6 +77,7 @@
+ MID_CARRY = _tune("PUPPET_MID_CARRY", "1") != "0"  # V6 (item 4): a dragged knee / elbow keeps the springs of the joints below it, carried with it (Mixamo review finding 5)
+ STOP_REL = _tune("PUPPET_STOP_REL", 1e-3, float)  # V52: relative part of the stop rule (V51: 1e-5)  # V53
+ DCOST_TOL = _tune("PUPPET_DCOST", 1e-7, float)  # V51: a step that lowers the cost by less than this is worth under 0.06 mm at the drag weight (30 x error^2)  # V52
++# RV63 (finding 1): keep GRACEFUL off. The review tried 5 more designs on 15 pulls x 2 rigs (body position released late, wider trunk ramp, far parts held by steps along the skeleton, pelvis hold eased); none was better on every pull: the pelvis orientation hold (hold_w 300, 10x the drag) leaves only the body position to give, and schedules on the limb-only miss pop when that solve changes basin (review/REVIEW.md, item 2)
+ GRACEFUL = _tune("PUPPET_GRACEFUL", "0") == "1"  # V63 (item 2): "graceful limits": when a limb cannot follow the mouse any more (a bone stops at its limit) the body parts nearest to it give way first and the ones farther along the skeleton give way later and later; a soft zone before every ball joint stop. OFF = the V6.2 numbers, bit for bit
+ GRACE_HOLD = _tune("PUPPET_GRACE_HOLD", 20.0, float)  # V63 (item 2): how much stronger than normal the room spring of a part is at the start of the pull, per step along the skeleton away from the limited limb (a part 3 steps away: 1 + 3 x this); 0 = no ordering
+ GRACE_ON = _tune("PUPPET_GRACE_ON", 12.0, float)  # V63 (item 2): per step along the skeleton away from the limited limb: the pull (mm, for a 1.75 m character) at which that part starts to be let go
+@@ -446,7 +448,7 @@
+         or_ref = ref if self.orient_ref == "press" else Reference.rest(S)
+         pin_c = [(int(pn[2][0]), float(pn[2][1])) if len(pn) > 2 and pn[2] is not None else None for pn in pins]       # V5: along-bone pins
+         pins = [(pn[0], np.asarray(pn[1], float)) for pn in pins]  # V5
+-        tasks = [(j, p, self.w_pin) for j, p in pins]
++        tasks = [(j, p, self.w_pin * PIN_SCALE.get(int(j), 1.0)) for j, p in pins]  # RV63 (finding 11): helper pin weight
+         soft_s = {}; soft_pins = list(soft_pins or ())  # V53
+         for (j_, p_, c_, s_) in soft_pins:  # V53: pins that are fading out (before the drag task, which must stay last)
+             tasks.append((int(j_), np.asarray(p_, float), self.w_pin * float(s_))); pin_c.append((int(c_[0]), float(c_[1])) if c_ is not None else None); soft_s[int(j_)] = max(soft_s.get(int(j_), 0.0), float(s_))  # V53
+@@ -470,7 +472,7 @@
+             for j in pinned_j:
+                 if j in self.orient_joints: otasks.append((j, or_ref.W[j], self.orient_w))
+         for j in pin_rot:                      # V5: PIN rotation: the joint keeps its press world orientation at the pin weight; no position pin needed
+-            if not any(o[0] == int(j) for o in otasks): otasks.append((int(j), (pin_rot_w or {}).get(int(j), ref.W[int(j)]), self.orient_w))  # V5, V53: the orientation of a pin switched on in the middle of the drag
++            if not any(o[0] == int(j) for o in otasks): otasks.append((int(j), (pin_rot_w or {}).get(int(j), ref.W[int(j)]), self.orient_w * ROT_SCALE.get(int(j), 1.0)))  # V5, V53; RV63 (finding 11): helper rotation weight: the orientation of a pin switched on in the middle of the drag
+         for j_, (W_, s_) in (soft_rot or {}).items():  # V53: a rotation pin that is fading out
+             if not any(o[0] == int(j_) for o in otasks): otasks.append((int(j_), W_, self.orient_w * float(s_))); soft_s[int(j_)] = max(soft_s.get(int(j_), 0.0), float(s_))  # V53
+         if self.use_rules:

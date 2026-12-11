@@ -1,0 +1,7 @@
+G plain 0 c1b.py G_plain_persp
+G tentacle 0 c1b.py G_tentacle_persp
+F plain 0 c1b.py F_plain_persp PUPPET_ROT_MAP=0
+F tentacle 0 c1b.py F_tentacle_persp PUPPET_ROT_MAP=0
+E plain 0 c1b.py E_plain_persp PUPPET_ROT_MAP=0
+C plain 0 c3.py c3altC_plain P_ANGLES=30;P_MOD=alt;P_ONLY=LeftForeArm,RightLeg,LeftArm
+C rigify 0 c3.py c3altC_rigify P_ANGLES=30;P_MOD=alt;P_ONLY=farm_L,shin_R,uarm_L

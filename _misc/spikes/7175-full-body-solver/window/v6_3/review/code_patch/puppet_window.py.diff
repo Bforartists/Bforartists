@@ -1,0 +1,238 @@
+--- ../code/puppet_window.py	2026-12-10 17:06:27.949342800 -0500
++++ code_patch_full/puppet_window.py	2026-12-10 18:18:35.873985400 -0500
+@@ -55,11 +55,14 @@
+ DRAG_HINT = "Puppet drag: release = done (one undo step)   Esc / RMB = cancel   P O L J U X C over a joint also work while you hold"  # M51
+ RED = (0.93, 0.18, 0.12, 1.0); BLUE = (0.16, 0.38, 0.95, 1.0); ORANGE = (1.0, 0.55, 0.0, 1.0); YELLOW = (1.0, 0.9, 0.2, 1.0)  # W5
+ # V63 (item 4c): ONE table for the colours of the pin and lock markers. "live" = only in the session (timeless), the native colour; "recorded" = keyed (a contact: it is in the animation), clearly shifted. A later native version maps these names to theme colours
++# RV63 (finding 30): the colours the animator asked for: location pin orange -> red when recorded, rotation pin blue -> purple, the locks a third family, green -> dark green (cyan / teal would sit on the theme's pose bone colours 50c8ff / 8cffff, ORANGE vs the drag line was the old clash). CIEDE2000 live vs recorded: 26 to 34; closest marker pair 26.6 (tests: review/item34/out/colour)
+ MARK_COLORS = dict(
+-    pin_loc_live=RED,       pin_loc_recorded=(0.88, 0.10, 0.62, 1.0),    # red -> magenta
+-    pin_rot_live=RED,       pin_rot_recorded=(0.74, 0.22, 0.90, 1.0),    # red ring -> purple
+-    lock_stop_live=BLUE,    lock_stop_recorded=(0.05, 0.72, 0.72, 1.0),  # blue square -> teal
+-    lock_rot_live=BLUE,     lock_rot_recorded=(0.05, 0.72, 0.72, 1.0))   # blue outline -> teal
++    pin_loc_live=ORANGE,    pin_loc_recorded=(0.90, 0.10, 0.12, 1.0),    # orange -> red; RV63 (finding 30)
++    pin_rot_live=(0.16, 0.45, 1.0, 1.0), pin_rot_recorded=(0.55, 0.10, 0.75, 1.0),  # blue ring -> purple; RV63 (finding 30)
++    lock_stop_live=(0.30, 0.85, 0.35, 1.0), lock_stop_recorded=(0.05, 0.50, 0.15, 1.0),  # green square -> dark green; RV63 (finding 30)
++    lock_rot_live=(0.30, 0.85, 0.35, 1.0),  lock_rot_recorded=(0.05, 0.50, 0.15, 1.0))   # green outline -> dark green; RV63 (finding 30)
++DRAG_COL = (0.97, 0.97, 0.97, 1.0); HOVER_COL = (1.0, 1.0, 1.0, 1.0)  # RV63 (finding 31): the drag line / drag section and the hover highlight are neutral (they were orange and yellow: the orange is now the location pin, the yellow sat next to it); the drag line keeps its black casing
++V57.HOVER_TINT = (0.90, 0.95, 1.0); V57.DRAG_TINT = DRAG_COL[:3]; V57.PIN_TINT = MARK_COLORS["pin_loc_live"][:3]; V57.LOCK_TINT = MARK_COLORS["lock_stop_live"][:3]  # RV63 (finding 31): the tint of the skin sections follows the same colours (puppet_v57.py line 19 had yellow hover, orange drag, red pin, blue lock: it would sit on the new marker colours)
+ HOVER_FADE_S = 0.135   # V63 (item 4b): the joint highlight fades in and out over this time (ease in and out), redraws only while it fades
+ KEY_TO_WHAT = {KEYS[k]: k for k in KEYS}  # M51: key letter -> action, for the keys while the button is held
+ QUIET_S = 0.030  # M52: a timer tick (every 8 ms) settles only when this long (s) has passed since the START of the last step() / settle() / polish() call: settle() then runs about every 30 to 38 ms
+@@ -67,6 +70,7 @@
+                  ("hang", "Hang", "Hips or chest dragged: a free arm hangs from its shoulder. The shoulder goes along with the chest, the rest of the arm keeps its direction in the room"),
+                  ("room", "Room", "Hips or chest dragged: a free arm stays where it is in the room (it does not follow the body); the head still follows the chest")]  # M53: carry_mode of the kit solver, with plain-word tooltips
+ DOT_PX = 18.0  # V57 (A2): with "Drag by surface" on, only a press this near a joint dot (screen pixels at UI scale 1) is a joint drag; anywhere else on the skin it drags the section by the touched point
++HELPER_W = float(os.environ.get("PUPPET_HELPER_W", "0.0005"))  # RV63 (finding 11): weight of the HELPER targets of a Ctrl / Alt skin drag (the lever child's position pin and the moving rotation target of J) relative to a real pin (1.0). At 1.0 (v6.3) a turn about the view axis that a hinge joint or a locked parent cannot make dragged a pinned hips 80 mm; the animator's pins and locks must win. 0 or 1 = off / v6.3 behaviour
+ FLIP_GUARD = [os.environ.get("PUPPET_FLIP_GUARD", "1") != "0"]; GUARD_MIN_MM = 60.0; GUARD_K = 20.0; GUARD_LIMIT_MM = 40.0   # V61w (item 4a): the flip guard of the kit review (rate limit), switch for the tests  # RV61 (finding 9): K 12 -> 20: at 12 the guard also fired on a plain fast sideways chest drag (the arms of a 50 deg twist travel 12.2 x the mouse step: grab point 44 mm behind the mouse instead of 1 mm, 4 of 24 ordinary drags plain, 2 of 24 Rigify); at 20 it never fires on those and still stops every back-pull jump over 100 mm (27 of 27, worst 95 / 99.5 mm)
+ PICK_PX = 90.0; HOVER_PX = 45.0; KEY_PX = 70.0  # W5: how near (screen pixels) the cursor must be: to start a drag, to hover, to place a switch with a key
+ 
+@@ -176,6 +180,13 @@
+         except Exception as e: print("puppet flip guard write:", repr(e))
+         return p
+ 
++    def _helper_weights(self, on):  # RV63 (finding 11): the stop-gap's two helper targets get HELPER_W of a real pin's weight (solver module dicts, by joint index); cleared when the drag ends (Core.end_drag) or the mode is not the stop-gap
++        SPm = pp.SP; SPm.PIN_SCALE.clear(); SPm.ROT_SCALE.clear()  # RV63 (finding 11)
++        S_ = self.core.R.S; others = any((st["loc"] is not None or st["rot"] is not None) for jn_, st in self.core.pins.items() if S_.idx[jn_] != (self.surf.J if self.surf is not None else -1))  # RV63 (finding 11): only when the animator has a position or rotation pin on another joint (nothing to slip otherwise: the full weight turns the section as far as the body can)
++        if on and others and V57.SCREEN_ROT[0] and 0.0 < HELPER_W < 1.0 and self.surf is not None and self.surf.kind == "rot":  # RV63 (finding 11)
++            SPm.ROT_SCALE[int(self.surf.J)] = HELPER_W  # RV63 (finding 11)
++            if self.surf_pin is not None: SPm.PIN_SCALE[int(self.surf_pin)] = HELPER_W  # RV63 (finding 11)
++
+     def _stopgap_specs(self, specs, pos, pose, J):  # V58 (item 1): the v5.7 stop-gap configuration of a skin drag (a moving rotation target on J and a moving position pin on the lever child), for Ctrl twist and R trackball
+         S = self.core.R.S; core = self.core; Jn = S.names[J]
+         specs = [sp for sp in specs if sp["joint"] != Jn] + [dict(joint=Jn, kind="rot", along=None, id=None)]   # the dragged joint J is released from its own location pin (the old rule), its orientation is the moving target
+@@ -190,6 +201,7 @@
+         if want_sg:  # grab -> stop-gap: the held point is where the grab point is now; the stop-gap measures the mouse from there
+             Pnow = np.array(sess.dragged_world(), float); W_now = pose.W[J].copy()
+             g2 = V57.SurfaceGrab(R, pose, J, Pnow, g.view, dict(kind="rot", dj=J, lever=g.lever), eye=g.eye)  # V63 (item 1): eye
++            g2.dead = g.dead  # RV63 (finding 13): the pixel dead zone of the press carries over
+             g2.Toff = np.asarray(T, float) - Pnow; self.surf = g = g2
+             sess.grab = None; sess.pins = [q for q in sess.pins]
+             pos = sess.w5_pos
+@@ -224,6 +236,7 @@
+         if want_sg != self.sg and self.surf_res is not None: self._switch_sg(want_sg, T); g = self.surf
+         elif want_sg and mode != self.surf_mode and self.surf_mode is not None and self.surf_res is not None:  # V57 (A2): twist <-> trackball inside the stop-gap: the held point stays where the last target put it (no jump)
+             g.rebase(self.surf_res["rot"][1], self.surf_res["Rm"], T)  # RV57 (finding A2): the mouse point at the switch
++        self._helper_weights(want_sg)  # RV63 (finding 11)
+         if not want_sg:  # V58 (item 1): the kit's grab point: the mouse point is the target of the touched point (minus the offset of an earlier switch)
+             tgt = np.asarray(T, float) - g.Toff
+             res = dict(dj=g.dj, target=tgt, rot=None, angle_deg=self._grab_angle(), mode="auto", Rm=np.eye(3)); self.surf_mode = mode; self.surf_res = res; self.surf_angles.append(res["angle_deg"])
+@@ -430,9 +443,9 @@
+         if what == "CLEAR_JOINT":
+             had = self.pins.pop(jn, None); had = had or (jn in self.tracks); self.tracks.pop(jn, None); V57.write_keys(self); self.save_pins(); return "%s: cleared" % short(jn) if had else "%s: nothing to clear" % short(jn)  # V54 (save_pins)
+         if S.is_end[j] and what != "PIN_LOC": return "%s is an end point: only PIN location" % short(jn)
+-        if what in ("PIN_LOC", "PIN_ROT") and self.drag is None and not bpy.context.scene.tool_settings.use_keyframe_insert_auto:   # V62 (item 3, review finding 11): inside a contact with Auto key off the pressed "Pin location" did nothing visible (it only dropped the in-memory pin, the contact keys stayed and the hold went on): it says what to do instead
+-            f_c, cs_c = self._contacts_here(jn); cs_c = [c_ for c_ in cs_c if c_["kind"] == ("loc" if what == "PIN_LOC" else "rot")]  # V62 (item 3)
+-            if cs_c: return "%s: a contact holds this joint on frame %d (%s). To end it here turn Auto key on and press again, or use End contact here / Remove contact in the right-click menu" % (short(jn), f_c, V60.range_text(cs_c[0]))  # V62 (item 1)
++        if what in ("PIN_LOC", "PIN_ROT") and self.drag is None:   # RV63 (finding 21): P / O inside a contact do the same as the pie, with Auto key on or off (off: they did nothing and said "use Auto key"; on, the first frame said only "PIN location off"): after the first frame = End contact here, on the first frame = remove it
++            kind_c = "loc" if what == "PIN_LOC" else "rot"; f_c, cs_c = self._contacts_here(jn); cs_c = [c_ for c_ in cs_c if c_["kind"] == kind_c]  # RV63 (finding 21)
++            if cs_c: return self.end_contact(jn, kind_c) if cs_c[0]["a"] < f_c else self.remove_contact(jn, kind_c, started=True)  # RV63 (finding 21)
+         if bpy.context.scene.tool_settings.use_keyframe_insert_auto and what in V60.WHAT_KIND and self.drag is None:   # V60 (items 6, 7): Auto key on: P / O / L / J / U key the property at this frame; the state is what the keys say after the press (a pose that follows cannot turn it on again)
+             f_ = bpy.context.scene.frame_current
+             if what in ('PIN_LOC', 'PIN_ROT'):
+@@ -484,17 +497,21 @@
+         f = bpy.context.scene.frame_current
+         return f, [c for c in self.contacts.holding() if c["jn"] == jn and c["a"] <= f and (c["b"] is None or f <= c["e"])]
+ 
+-    def end_contact(self, jn):  # V61w (item 2)
+-        """the contact(s) of the joint that hold this frame end here: the off key goes on this frame (the pose seen is keyed, as with P). A contact that starts on this frame has nothing to end: use Remove. Works with Auto key off too (it writes contact keys, not a pin)"""
+-        f, cs = self._contacts_here(jn); cs = [c for c in cs if c["a"] < f]
++    def end_contact(self, jn, kind=None):  # V61w (item 2); RV63 (finding 20)
++        """the contact(s) of the joint that hold this frame (of one kind, or both) end HERE: this frame is their last one. A contact that starts on this frame has nothing to end: use Remove. Works with Auto key off too (it writes contact keys, not a pin)
++        RV63 (finding 20): the off key goes on the NEXT frame (was: on this frame, so the label said 1-4 for an End pressed on frame 5 while the pose seen on 5 was the held one): frame f is held, the label reads a-f and the foot is free from f + 1"""
++        f, cs = self._contacts_here(jn); cs = [c for c in cs if c["a"] < f and (kind is None or c["kind"] == kind)]  # RV63 (finding 20)
+         if not cs: return "%s: no contact to end on frame %d" % (short(jn), f)
++        todo = [c for c in cs if c["b"] != f + 1]  # RV63 (finding 20): an off key (or a new contact) on the next frame already ends it here: nothing to write (a key there would turn the next contact into a gap)
++        if not todo: return "%s: the contact already ends on frame %d" % (short(jn), f)  # RV63 (finding 20)
+         try: V60.key_seen_pose(self, jn, f)
+         except Exception as e: print('puppet key_seen_pose:', repr(e))
+-        for c in cs: V60.keyed_toggle(self, jn, "PIN_LOC" if c["kind"] == "loc" else "PIN_ROT", f)
++        for c in todo: V60.keyed_toggle(self, jn, "PIN_LOC" if c["kind"] == "loc" else "PIN_ROT", f + 1)  # RV63 (finding 20): the off key on f + 1
+         try: V60.apply_frame(self, f)
+         except Exception as e: print("puppet apply_frame:", repr(e))
+         self.save_pins(); self.contact_report = V60.after_action(self, f, "toggle")
+-        return "%s: contact ends at frame %d" % (short(jn), f)
++        now = [contact_numbers(c) for c in self.contacts.read() if c["jn"] == jn and c["kind"] in {t["kind"] for t in todo} and c["a"] == todo[0]["a"]]  # RV63 (finding 20)
++        return "%s: %s contact ends at frame %d (now %s)" % (short(jn), "location" if todo[0]["kind"] == "loc" else "rotation", f, now[0] if now else "?")  # RV63 (finding 20)
+ 
+     def key_contact(self, jn, kind):  # V63 (item 3)
+         """Key contact here: the contact of this kind (location or rotation) is keyed ON at this frame, whatever Auto key says (it writes contact keys, never a timeless pin). The pose seen on this frame becomes the held pose, as with P / O and Auto key on"""
+@@ -529,14 +546,15 @@
+         except Exception as e: print("puppet apply_frame:", repr(e))
+         self.save_pins(); return "removed all %d contacts of the rig (%s). Ctrl+Z puts them back" % (len(cs), txt)
+ 
+-    def remove_contact(self, jn):  # V61w (item 2)
+-        """the contact(s) of the joint that hold this frame are removed (their keys go)"""
+-        f, cs = self._contacts_here(jn)
++    def remove_contact(self, jn, kind=None, started=False):  # V61w (item 2); RV63 (finding 22)
++        """the contact(s) of the joint that hold this frame (of one kind, or both) are removed (their keys go). RV63 (finding 21, 22): the status line says which contact went, and "it started here" when P / O on its first frame did it"""
++        f, cs = self._contacts_here(jn); cs = [c for c in cs if kind is None or c["kind"] == kind]  # RV63 (finding 22)
+         if not cs: return "%s: no contact on frame %d" % (short(jn), f)
++        txt = ", ".join("%s %s" % ("location" if c["kind"] == "loc" else "rotation", contact_numbers(c)) for c in cs)  # RV63 (finding 22)
+         for c in cs: V60.delete_contact(self, c)
+         try: V60.apply_frame(self, f)
+         except Exception as e: print("puppet apply_frame:", repr(e))
+-        self.save_pins(); return "%s: contact removed" % short(jn)
++        self.save_pins(); return "%s: removed %s (%s)%s" % (short(jn), "the contact" if len(cs) == 1 else "%d contacts" % len(cs), txt, " - it started on this frame" if started else "")  # RV63 (finding 22)
+ 
+     def refresh_offers(self):  # V58 (item 3)
+         """classify (V57.classify) every joint with ranges whose cached answer is missing or was made for other ranges"""
+@@ -647,6 +665,7 @@
+ 
+     def end_drag(self):  # W5
+         self.drag = None; self.dirty = True
++        pp.SP.PIN_SCALE.clear(); pp.SP.ROT_SCALE.clear()  # RV63 (finding 11): the helper weights of a Ctrl / Alt drag end with the drag
+         if getattr(self, "holders_muted", False):  # V58 (item 12c): the holders work again; what the tool wrote is the rig as it evaluates now (the foot goes back to its plant), so the next check sees no outside edit
+             self.holders_muted = False; IKM.mute_holders(self, False); self.R.rebind(); self.R.vl.update(); self.wp = tuple(a.copy() for a in self.R.joint_world()); self.save_pins()
+ 
+@@ -759,6 +778,9 @@
+         self.plane_co = Vector(pj); self.plane_no = view_dir
+         t0 = ray_world(region, rv3d, mx, my, self.plane_co, self.plane_no)
+         self.offset = (pj - t0) if t0 is not None else np.zeros(3)
++        if self.surface and t0 is not None:  # RV63 (finding 13): the dead zone of the Ctrl / Alt rotate is ROT_DEAD_PX screen pixels (x UI scale), measured on the drag plane here; v6.3 had 0.025 character heights, which is 68 px at 4x zoom
++            t1 = ray_world(region, rv3d, mx + V57.ROT_DEAD_PX * sc, my, self.plane_co, self.plane_no)  # RV63 (finding 13)
++            if t1 is not None and V57.ROT_DEAD_PX > 0: d.surf.dead = float(np.linalg.norm(np.asarray(t1) - np.asarray(t0)))  # RV63 (finding 13)
+         self.latest = (mx, my); self.pending = False; self.last_end = 0.0; self.last_start = 0.0; self.timer = context.window_manager.event_timer_add(0.008, window=context.window); C.settling = False  # M52: the same timer (8 ms) also drives settle(): a tick settles once QUIET_S has passed since the last call, so settle() runs about every 30 ms while the mouse is still
+         context.workspace.status_text_set(DRAG_HINT if not self.surface else SURF_HINT)  # M51; V57 (A3)
+         context.window_manager.modal_handler_add(self)
+@@ -1283,7 +1305,7 @@
+     return out  # R54 (finding 8): no longer cut at 6 lines (the overlay shows the first lines, the sidebar all of them)
+ 
+ 
+-TINT_BLUE = (BLUE[0], BLUE[1], BLUE[2], 0.45); TINT_RED = (RED[0], RED[1], RED[2], 0.6)  # R55 (item 2)
++TINT_LOCK = tuple(MARK_COLORS["lock_stop_live"][:3]) + (0.45,); TINT_PIN = tuple(MARK_COLORS["pin_rot_live"][:3]) + (0.6,)  # R55 (item 2); RV63 (finding 30): the bone tints follow the marker colours (LOCK green, PIN rotation blue)
+ 
+ 
+ def tinted_segments(S, scr, pins):  # R55 (item 2)
+@@ -1298,7 +1320,7 @@
+         for c in range(S.N):
+             if S.parent[c] == j and scr[c] is not None:
+                 for k in kinds: out.append((scr[j], scr[c], k))
+-    return sorted(out, key=lambda t: t[2] != "lock")  # blue first, red on top
++    return sorted(out, key=lambda t: t[2] != "lock")  # lock (green) first, pin (blue) on top; RV63 (finding 30)
+ 
+ 
+ def _draw_overlay():  # W5
+@@ -1318,31 +1340,32 @@
+             segs = [v for j in range(S.N) if S.parent[j] >= 0 and scr[j] and scr[S.parent[j]] for v in (scr[S.parent[j]], scr[j])]
+             if segs: _lines(segs, (0.1, 0.1, 0.12, 0.55), 2.0 * s)
+         for a_, b_, kind_ in tinted_segments(S, scr, C.pins):  # R55 (item 2): the bone that starts at a LOCKed joint is blue, at a joint with PIN rotation red (thicker than the skeleton line, semi-transparent), so it is clear which bone is held
+-            _lines([a_, b_], TINT_BLUE if kind_ == "lock" else TINT_RED, (11.0 if kind_ == "lock" else 6.5) * s)
++            _lines([a_, b_], TINT_LOCK if kind_ == "lock" else TINT_PIN, (11.0 if kind_ == "lock" else 6.5) * s)  # RV63 (finding 30)
+         hj = S.idx.get(C.hover) if C.hover else None
+         if wmp.highlight_sections and C.skin.over_budget():  # V58 (item 7): heavy mesh: the section is shown as its bone segment (yellow hover, orange drag)
+             hs = (hj if hj is not None else C.hover_sec) if d is None else None; dj_ = (d.surf.J if d.surf is not None else d.jd) if d is not None else None
+-            for jj, col_ in ((hs, (YELLOW[0], YELLOW[1], YELLOW[2], 0.55)), (dj_, (ORANGE[0], ORANGE[1], ORANGE[2], 0.7))):
++            for jj, col_ in ((hs, (HOVER_COL[0], HOVER_COL[1], HOVER_COL[2], 0.45)), (dj_, (DRAG_COL[0], DRAG_COL[1], DRAG_COL[2], 0.7))):  # RV63 (finding 31): neutral hover / drag colours
+                 cc = V57.main_child(S, jj) if jj is not None else None
+                 if cc is not None and scr[jj] is not None and scr[cc] is not None: _lines([scr[jj], scr[cc]], col_, 13.0 * s)
+-        now_t = time.perf_counter(); fd = C.hover_fade; dt_ = min(now_t - fd.get("t", now_t), 0.1); fd["t"] = now_t; animating = False  # V63 (item 4b): per joint alpha 0..1: up while hovered, down otherwise, over HOVER_FADE_S; a redraw is asked only while one of them is between 0 and 1
++        now_t = time.perf_counter(); fd = C.hover_fade; fd.setdefault("a", {}); dt_ = now_t - fd.get("t", now_t); dt_ = dt_ if dt_ <= 0.1 else 0.0; fd["t"] = now_t; animating = False  # V63 (item 4b): per joint alpha 0..1: up while hovered, down otherwise, over HOVER_FADE_S; a redraw is asked only while one of them is between 0 and 1; RV63 (finding 32)
+         for j_ in list(fd.get("a", {})):
+             a_ = fd["a"][j_] + (dt_ / HOVER_FADE_S if j_ == hj else -dt_ / HOVER_FADE_S); a_ = min(max(a_, 0.0), 1.0)
+             if a_ <= 0.0 and j_ != hj: del fd["a"][j_]
+-            else: fd["a"][j_] = a_; animating = animating or 0.0 < a_ < 1.0
+-        if hj is not None and hj not in fd.setdefault("a", {}): fd["a"][hj] = min(dt_ / HOVER_FADE_S, 1.0) if dt_ > 0 else 0.0; animating = True
++            else: fd["a"][j_] = a_; animating = animating or (a_ < 1.0 if j_ == hj else a_ > 0.0)  # RV63 (finding 32): a gap over 0.1 s since the last draw (an idle view) counts as no time, so the first draw after it does not jump 74 % of the fade; a fading-out entry always asks for the next redraw
++        if hj is not None and hj not in fd["a"]: fd["a"][hj] = 0.0; animating = True  # RV63 (finding 32): "a" was only created by the first hover: a draw before it raised KeyError (no dots, no texts until the mouse had touched a joint); a new hover starts at 0 (it took the time since the last draw, up to 0.1 s: 74 % at once after an idle moment, no fade-in seen)
+         REC = {}  # V63 (item 4c): the pins and locks that are keys on this frame: (joint, kind)
+-        for c_ in C.contacts.holding(): REC.setdefault(c_["jn"], set()).add(c_["kind"])
+-        CJ = {}
+-        for c_ in C.contacts.cache_list(): CJ.setdefault(c_["jn"], []).append(c_)  # V59 (item 7): the contacts come from the keys
++        CJ = {}; fcur_ = context.scene.frame_current  # RV63 (finding 34)
++        for c_ in C.contacts.cache_list():  # V59 (item 7): the contacts come from the keys; RV63 (finding 34)
++            CJ.setdefault(c_["jn"], []).append(c_)
++            if c_["a"] <= fcur_ and (c_["b"] is None or fcur_ <= c_["e"]): REC.setdefault(c_["jn"], set()).add(c_["kind"])  # RV63 (finding 34): "recorded" = a contact key holds THIS frame, locks (stop, lrot) included (it took every contact of the rig on any frame, and holding() leaves the locks out: a lock keyed with Auto key never turned dark green; a timeless pin on a joint that has a contact elsewhere showed the recorded colour). One read of the keys instead of two
+         for j in range(S.N):
+             if scr[j] is None: continue
+             x, y = scr[j]
+             if S.names[j] in CJ and S.names[j] not in C.pins:  # V59 (item 7): a joint with a contact that does not hold this frame: a faint note with its frames
+                 tx = ", ".join(contact_numbers(r_) for r_ in CJ[S.names[j]]); blf.size(0, 11 * s); w_, h_ = blf.dimensions(0, tx); _text(x + 8 * s, y - 16 * s, tx, 11 * s, (0.8, 0.8, 0.8, 0.8))
+             ha_ = fd["a"].get(j, 0.0); ha_ = ha_ * ha_ * (3.0 - 2.0 * ha_)  # V63 (item 4b): eased fade
+-            if ha_ > 0.0: disc(x, y, 8.5 * m, (YELLOW[0], YELLOW[1], YELLOW[2], 0.26 * ha_)); ring(x, y, 8.5 * m, 1.2 * s, (0.1, 0.1, 0.1, 0.45 * ha_))   # V63 (item 4b): was disc 12 m at alpha 0.5 and a ring 2.0 s at 0.9
+-            rr_ = 3.4 + 1.1 * ha_; disc(x, y, rr_ * m, (0.05, 0.05, 0.05, 0.9)); disc(x, y, (2.3 + 1.2 * ha_) * m, tuple(0.95 + (YELLOW[k_] - 0.95) * ha_ for k_ in range(3)) + (1.0,))   # V63 (item 4b): the dot grows from 3.4 / 2.3 to 4.5 / 3.5 (was 5.5 / 4.0)
++            if ha_ > 0.0: disc(x, y, 8.5 * m, (HOVER_COL[0], HOVER_COL[1], HOVER_COL[2], 0.22 * ha_)); ring(x, y, 8.5 * m, 1.2 * s, (0.1, 0.1, 0.1, 0.45 * ha_))   # V63 (item 4b): was disc 12 m at alpha 0.5 and a ring 2.0 s at 0.9; RV63 (finding 31)
++            rr_ = 3.4 + 1.1 * ha_; disc(x, y, rr_ * m, (0.05, 0.05, 0.05, 0.9)); disc(x, y, (2.3 + 1.2 * ha_) * m, tuple(0.95 + (HOVER_COL[k_] - 0.95) * ha_ for k_ in range(3)) + (1.0,))   # V63 (item 4b): the dot grows from 3.4 / 2.3 to 4.5 / 3.5 (was 5.5 / 4.0); RV63 (finding 31)
+             st = C.pins.get(S.names[j])
+             if st:
+                 pxy = None
+@@ -1378,8 +1401,8 @@
+             else: t2 = p0 = None
+             if True:
+                 if t2 is not None and p0 is not None:
+-                    _lines([(p0.x, p0.y), (t2.x, t2.y)], (0, 0, 0, 0.8), 5.0 * s); _lines([(p0.x, p0.y), (t2.x, t2.y)], ORANGE, 3.0 * s); cross(t2.x, t2.y, 9 * s, 5.0 * s, (0, 0, 0, 1)); cross(t2.x, t2.y, 9 * s, 2.6 * s, ORANGE)
+-                    disc(p0.x, p0.y, 5 * s, (0, 0, 0, 1)); disc(p0.x, p0.y, 3.6 * s, ORANGE)
++                    _lines([(p0.x, p0.y), (t2.x, t2.y)], (0, 0, 0, 0.8), 5.0 * s); _lines([(p0.x, p0.y), (t2.x, t2.y)], DRAG_COL, 3.0 * s); cross(t2.x, t2.y, 9 * s, 5.0 * s, (0, 0, 0, 1)); cross(t2.x, t2.y, 9 * s, 2.6 * s, DRAG_COL)  # RV63 (finding 31)
++                    disc(p0.x, p0.y, 5 * s, (0, 0, 0, 1)); disc(p0.x, p0.y, 3.6 * s, DRAG_COL)  # RV63 (finding 31)
+         if animating: context.area.tag_redraw()  # V63 (item 4b): only while a highlight fades
+         if hj is not None and scr[hj]:                                                    # label of the hovered joint
+             x, y = scr[hj]; st = C.pins.get(S.names[hj]); tags = [] if not st else [t for t, on in (("PIN loc", st["loc"] is not None), ("PIN rot", st["rot"] is not None), ("LOCK stop", st["stop"]), ("LOCK rot", st["lrot"])) if on]
+@@ -1411,7 +1434,7 @@
+         lines.append(("solver: %s    auto key: %s    pins/locks: %d    %s" % (C.solver_name.lower(), "on" if context.scene.tool_settings.use_keyframe_insert_auto else "off", len(C.pins), stp), 12 * s, (1, 1, 1, 1)))
+         if d is not None and d.surf is not None and d.surf_res is not None: lines.insert(0, ("skin drag: section of %s   mode: %s   turned %.1f deg   (Ctrl = twist only, R = trackball)" % (short(S.names[d.surf.J]), {"auto": "swing + twist", "twist": "twist only (Ctrl)", "trackball": "trackball (R)", "child": "joint follows the mouse", "joint": "joint follows the mouse"}.get(d.surf_res["mode"], d.surf_res["mode"]), d.surf_res["angle_deg"]), 13 * s, (1.0, 0.7, 0.2, 1)))  # V57 (A3): the mode in the hint line
+         if C.sec_err: lines.insert(0, ("section highlight error (see console): " + str(C.sec_err)[:80], 13 * s, (1.0, 0.25, 0.2, 1)))  # V57 (A1)
+-        lines.append(("bone tint: blue = the bone that starts at a LOCKed joint, red = the bone that starts at a PIN rotation joint", 12 * s, (0.7, 0.8, 1.0, 1)))  # R55 (item 2): the one legend line for the tints
++        lines.append(("bone tint: green = the bone that starts at a LOCKed joint, blue = the bone that starts at a PIN rotation joint", 12 * s, (0.7, 0.8, 1.0, 1)))  # R55 (item 2): the one legend line for the tints; RV63 (finding 30)
+         if stp2: lines.insert(0, (stp2, 12 * s, (1, 1, 1, 1)))
+         if d is not None and C.settling: lines.insert(0, ("settling: the pose is on its way to the mouse (%d sub-steps so far, budget %.0f ms%s)" % (d.sess.n_substeps, d.sess.budget_ms, ", a pin fades out" if d.sess.fading else ""), 13 * s, (1.0, 0.85, 0.2, 1)))  # M52, M53
+         lr = C.last_result if d is None else None
+@@ -1564,8 +1587,8 @@
+         for kind, what in (("loc", "KEY_CONTACT_LOC"), ("rot", "KEY_CONTACT_ROT")):
+             held = any(c["kind"] == kind for c in here)
+             line(sw, what, "already held on frame %d" % f if held else ("only Pin location on an end point" if (end_pt and kind == "rot") else None))
+-        starts = [c for c in here if c["a"] < f]
+-        line(sw, "END_CONTACT", None if starts else ("no contact holds it on frame %d" % f if not here else "it starts on this frame: remove it"))
++        starts = [c for c in here if c["a"] < f]; open_ = [c for c in starts if c["b"] != f + 1]  # RV63 (finding 23): a contact that already ends on this frame has nothing to end
++        line(sw, "END_CONTACT", None if open_ else ("no contact holds it on frame %d" % f if not here else ("it already ends on this frame" if starts else "it starts on this frame: remove it")))  # RV63 (finding 23)
+         se = pie.box().column(align=True)
+         line(se, "REMOVE_CONTACT", None if here else "no contact on frame %d" % f)
+         line(se, "REMOVE_JOINT_CONTACTS", None if mine else "none on this joint")
+@@ -1821,7 +1844,7 @@
+     try: _give_back(overlay=True)  # R54 (finding 5): the rig bones and the other armatures come back
+     except Exception: pass
+     if bpy.app.timers.is_registered(_fade_tick): bpy.app.timers.unregister(_fade_tick)  # V58 (item 11)
+-    CORE.fade_timer = False
++    CORE.fade_timer = False; CORE.hover_fade.clear()  # RV63 (finding 33): the joint highlight state does not outlive the add-on
+     if bpy.app.timers.is_registered(_watch): bpy.app.timers.unregister(_watch)  # R54 (finding 4): the timer is removed too (it kept running after unregister())
+     for h in _handle:
+         try: bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')

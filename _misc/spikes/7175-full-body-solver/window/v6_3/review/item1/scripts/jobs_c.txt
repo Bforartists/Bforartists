@@ -1,0 +1,28 @@
+A plain 0 c3.py c3A_plain P_ANGLES=30;P_ONLY=LeftForeArm,RightLeg,LeftArm,Neck
+B plain 0 c3.py c3B_plain P_ANGLES=30;P_ONLY=LeftForeArm,RightLeg,LeftArm,Neck
+C plain 0 c3.py c3C_plain P_ANGLES=30;P_ONLY=LeftForeArm,RightLeg,LeftArm,Neck
+A rigify 0 c3.py c3A_rigify P_ANGLES=30;P_ONLY=farm_L,shin_R,uarm_L,neck
+B rigify 0 c3.py c3B_rigify P_ANGLES=30;P_ONLY=farm_L,shin_R,uarm_L,neck
+C rigify 0 c3.py c3C_rigify P_ANGLES=30;P_ONLY=farm_L,shin_R,uarm_L,neck
+A tentacle 0 c3.py c3A_tentacle P_ANGLES=30;P_ONLY=t07,t11
+B tentacle 0 c3.py c3B_tentacle P_ANGLES=30;P_ONLY=t07,t11
+C tentacle 0 c3.py c3C_tentacle P_ANGLES=30;P_ONLY=t07,t11
+A plain 0 c2.py c2A_plain
+B plain 0 c2.py c2B_plain
+C plain 0 c2.py c2C_plain
+A rigify 0 c2.py c2A_rigify
+B rigify 0 c2.py c2B_rigify
+C rigify 0 c2.py c2C_rigify
+A tentacle 0 c2.py c2A_tentacle
+B tentacle 0 c2.py c2B_tentacle
+C tentacle 0 c2.py c2C_tentacle
+B plain 0 c7.py c7B_plain
+C plain 0 c7.py c7C_plain
+B rigify 0 c7.py c7B_rigify
+C rigify 0 c7.py c7C_rigify
+B tentacle 0 c7.py c7B_tentacle
+C tentacle 0 c7.py c7C_tentacle
+B plain 0 c3.py c3altB_plain P_ANGLES=30;P_MOD=alt;P_ONLY=LeftForeArm,RightLeg,LeftArm
+C plain 0 c3.py c3altC_plain P_ANGLES=30;P_MOD=alt;P_ONLY=LeftForeArm,RightLeg,LeftArm
+B rigify 0 c3.py c3altB_rigify P_ANGLES=30;P_MOD=alt;P_ONLY=farm_L,shin_R,uarm_L
+C rigify 0 c3.py c3altC_rigify P_ANGLES=30;P_MOD=alt;P_ONLY=farm_L,shin_R,uarm_L

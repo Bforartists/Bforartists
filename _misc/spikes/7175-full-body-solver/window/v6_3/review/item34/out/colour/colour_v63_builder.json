@@ -1,0 +1,760 @@
+{
+ "rows": [
+  [
+   8.0,
+   19.2,
+   "drag ORANGE",
+   "theme object_active ffaa40"
+  ],
+  [
+   9.9,
+   11.8,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   11.1,
+   19.3,
+   "loc live RED",
+   "theme object_selected f15800"
+  ],
+  [
+   12.1,
+   19.4,
+   "theme bone_solid c8c8c8",
+   "white outline"
+  ],
+  [
+   13.3,
+   16.1,
+   "view bg 666666",
+   "view bg gradient 404040"
+  ],
+  [
+   14.2,
+   41.6,
+   "loc rec magenta",
+   "rot ring purple(rec)"
+  ],
+  [
+   14.3,
+   27.0,
+   "lock rec teal",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   15.1,
+   24.1,
+   "drag ORANGE",
+   "theme object_selected f15800"
+  ],
+  [
+   15.5,
+   78.1,
+   "lock live BLUE",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   16.5,
+   18.9,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "view bg 666666"
+  ],
+  [
+   20.3,
+   32.1,
+   "lock rec teal",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   21.0,
+   20.9,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "view bg 666666"
+  ],
+  [
+   21.0,
+   24.8,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   21.3,
+   96.4,
+   "rot ring purple(rec)",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   22.2,
+   38.4,
+   "hover YELLOW",
+   "theme object_active ffaa40"
+  ],
+  [
+   22.2,
+   38.4,
+   "theme object_selected f15800",
+   "theme object_active ffaa40"
+  ],
+  [
+   22.2,
+   42.6,
+   "rot ring purple(rec)",
+   "lock live BLUE"
+  ],
+  [
+   25.3,
+   40.8,
+   "lock rec teal",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   25.5,
+   31.6,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   25.9,
+   42.5,
+   "loc live RED",
+   "drag ORANGE"
+  ],
+  [
+   26.5,
+   104.9,
+   "rot ring purple(rec)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   26.6,
+   30.7,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "view bg gradient 404040"
+  ],
+  [
+   27.1,
+   68.4,
+   "theme object_active ffaa40",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   27.7,
+   92.7,
+   "loc rec magenta",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   29.4,
+   82.9,
+   "hover YELLOW",
+   "white outline"
+  ],
+  [
+   29.4,
+   85.3,
+   "lock live BLUE",
+   "view bg 666666"
+  ],
+  [
+   29.6,
+   83.0,
+   "hover YELLOW",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   29.7,
+   81.5,
+   "loc rec magenta",
+   "view bg 666666"
+  ],
+  [
+   30.2,
+   50.2,
+   "drag ORANGE",
+   "hover YELLOW"
+  ],
+  [
+   30.2,
+   84.7,
+   "drag ORANGE",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   30.9,
+   72.2,
+   "theme object_active ffaa40",
+   "white outline"
+  ],
+  [
+   30.9,
+   88.7,
+   "lock live BLUE",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   30.9,
+   89.3,
+   "loc live RED",
+   "view bg 666666"
+  ],
+  [
+   31.1,
+   42.5,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "white outline"
+  ],
+  [
+   31.4,
+   97.3,
+   "rot ring purple(rec)",
+   "view bg 666666"
+  ],
+  [
+   31.6,
+   76.3,
+   "loc live RED",
+   "loc rec magenta"
+  ],
+  [
+   31.8,
+   50.4,
+   "lock rec teal",
+   "white outline"
+  ],
+  [
+   32.1,
+   37.4,
+   "theme bone_solid c8c8c8",
+   "view bg 666666"
+  ],
+  [
+   32.2,
+   71.7,
+   "loc rec magenta",
+   "lock live BLUE"
+  ],
+  [
+   32.3,
+   53.7,
+   "loc live RED",
+   "theme object_active ffaa40"
+  ],
+  [
+   32.7,
+   34.9,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "view bg gradient 404040"
+  ],
+  [
+   32.9,
+   89.1,
+   "theme object_selected f15800",
+   "view bg 666666"
+  ],
+  [
+   33.0,
+   45.9,
+   "lock rec teal",
+   "view bg 666666"
+  ],
+  [
+   33.3,
+   87.4,
+   "lock live BLUE",
+   "view bg gradient 404040"
+  ],
+  [
+   34.5,
+   90.8,
+   "theme object_selected f15800",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   35.3,
+   89.3,
+   "drag ORANGE",
+   "white outline"
+  ],
+  [
+   35.4,
+   84.5,
+   "loc rec magenta",
+   "view bg gradient 404040"
+  ],
+  [
+   35.9,
+   49.3,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "white outline"
+  ],
+  [
+   36.7,
+   92.2,
+   "loc live RED",
+   "view bg gradient 404040"
+  ],
+  [
+   36.9,
+   87.4,
+   "loc rec magenta",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   36.9,
+   99.9,
+   "rot ring purple(rec)",
+   "view bg gradient 404040"
+  ],
+  [
+   37.7,
+   86.4,
+   "loc rec magenta",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   37.7,
+   93.3,
+   "loc live RED",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   37.9,
+   78.7,
+   "theme object_active ffaa40",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   38.0,
+   88.0,
+   "drag ORANGE",
+   "view bg 666666"
+  ],
+  [
+   38.8,
+   101.4,
+   "rot ring purple(rec)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   39.5,
+   94.0,
+   "drag ORANGE",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   39.8,
+   75.8,
+   "theme object_active ffaa40",
+   "view bg 666666"
+  ],
+  [
+   40.6,
+   93.1,
+   "theme object_selected f15800",
+   "view bg gradient 404040"
+  ],
+  [
+   40.7,
+   91.3,
+   "loc rec magenta",
+   "theme object_selected f15800"
+  ],
+  [
+   40.7,
+   100.8,
+   "lock live BLUE",
+   "lock rec teal"
+  ],
+  [
+   40.8,
+   91.5,
+   "hover YELLOW",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   41.0,
+   117.3,
+   "loc live RED",
+   "rot ring purple(rec)"
+  ],
+  [
+   41.1,
+   92.0,
+   "lock live BLUE",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   41.4,
+   99.2,
+   "theme object_selected f15800",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   41.8,
+   97.5,
+   "theme object_selected f15800",
+   "white outline"
+  ],
+  [
+   43.1,
+   56.8,
+   "view bg 666666",
+   "white outline"
+  ],
+  [
+   43.3,
+   99.9,
+   "lock rec teal",
+   "hover YELLOW"
+  ],
+  [
+   44.0,
+   101.1,
+   "drag ORANGE",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   44.1,
+   86.9,
+   "theme object_active ffaa40",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   44.3,
+   101.4,
+   "loc live RED",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   44.9,
+   73.8,
+   "hover YELLOW",
+   "theme object_selected f15800"
+  ],
+  [
+   45.3,
+   103.9,
+   "theme object_selected f15800",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   45.7,
+   101.0,
+   "loc live RED",
+   "white outline"
+  ],
+  [
+   45.7,
+   124.0,
+   "rot ring purple(rec)",
+   "lock rec teal"
+  ],
+  [
+   45.8,
+   96.5,
+   "lock rec teal",
+   "theme object_active ffaa40"
+  ],
+  [
+   45.9,
+   94.9,
+   "loc rec magenta",
+   "white outline"
+  ],
+  [
+   46.3,
+   56.2,
+   "lock rec teal",
+   "view bg gradient 404040"
+  ],
+  [
+   46.8,
+   108.7,
+   "rot ring purple(rec)",
+   "white outline"
+  ],
+  [
+   47.0,
+   104.0,
+   "loc live RED",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   47.8,
+   95.1,
+   "hover YELLOW",
+   "view bg 666666"
+  ],
+  [
+   47.8,
+   137.3,
+   "loc live RED",
+   "lock live BLUE"
+  ],
+  [
+   48.8,
+   131.2,
+   "rot ring purple(rec)",
+   "theme object_selected f15800"
+  ],
+  [
+   49.5,
+   113.7,
+   "lock rec teal",
+   "drag ORANGE"
+  ],
+  [
+   49.7,
+   100.8,
+   "lock live BLUE",
+   "white outline"
+  ],
+  [
+   50.8,
+   102.4,
+   "hover YELLOW",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   51.1,
+   94.1,
+   "drag ORANGE",
+   "view bg gradient 404040"
+  ],
+  [
+   51.6,
+   53.5,
+   "theme bone_solid c8c8c8",
+   "view bg gradient 404040"
+  ],
+  [
+   52.8,
+   106.5,
+   "loc rec magenta",
+   "drag ORANGE"
+  ],
+  [
+   53.0,
+   147.3,
+   "lock live BLUE",
+   "theme object_selected f15800"
+  ],
+  [
+   55.2,
+   91.1,
+   "loc live RED",
+   "hover YELLOW"
+  ],
+  [
+   55.4,
+   122.4,
+   "lock rec teal",
+   "theme object_selected f15800"
+  ],
+  [
+   55.7,
+   84.1,
+   "theme object_active ffaa40",
+   "view bg gradient 404040"
+  ],
+  [
+   56.4,
+   104.8,
+   "loc rec magenta",
+   "theme object_active ffaa40"
+  ],
+  [
+   59.0,
+   117.2,
+   "loc rec magenta",
+   "lock rec teal"
+  ],
+  [
+   59.3,
+   143.9,
+   "rot ring purple(rec)",
+   "drag ORANGE"
+  ],
+  [
+   60.7,
+   154.9,
+   "lock live BLUE",
+   "drag ORANGE"
+  ],
+  [
+   60.9,
+   126.6,
+   "loc live RED",
+   "lock rec teal"
+  ],
+  [
+   61.1,
+   72.9,
+   "view bg gradient 404040",
+   "white outline"
+  ],
+  [
+   62.4,
+   139.0,
+   "rot ring purple(rec)",
+   "theme object_active ffaa40"
+  ],
+  [
+   63.0,
+   145.7,
+   "lock live BLUE",
+   "theme object_active ffaa40"
+  ],
+  [
+   63.7,
+   104.0,
+   "hover YELLOW",
+   "view bg gradient 404040"
+  ],
+  [
+   78.2,
+   140.2,
+   "loc rec magenta",
+   "hover YELLOW"
+  ],
+  [
+   79.7,
+   171.3,
+   "lock live BLUE",
+   "hover YELLOW"
+  ],
+  [
+   83.8,
+   170.8,
+   "rot ring purple(rec)",
+   "hover YELLOW"
+  ]
+ ],
+ "live_vs_recorded": [
+  [
+   "loc live RED",
+   "loc rec magenta",
+   31.6,
+   76.3
+  ],
+  [
+   "lock live BLUE",
+   "lock rec teal",
+   40.7,
+   100.8
+  ]
+ ],
+ "marker_vs_marker_min": [
+  [
+   14.2,
+   41.6,
+   "loc rec magenta",
+   "rot ring purple(rec)"
+  ],
+  [
+   22.2,
+   42.6,
+   "rot ring purple(rec)",
+   "lock live BLUE"
+  ],
+  [
+   31.6,
+   76.3,
+   "loc live RED",
+   "loc rec magenta"
+  ],
+  [
+   32.2,
+   71.7,
+   "loc rec magenta",
+   "lock live BLUE"
+  ],
+  [
+   40.7,
+   100.8,
+   "lock live BLUE",
+   "lock rec teal"
+  ],
+  [
+   41.0,
+   117.3,
+   "loc live RED",
+   "rot ring purple(rec)"
+  ]
+ ],
+ "all_closest": [
+  [
+   8.0,
+   19.2,
+   "drag ORANGE",
+   "theme object_active ffaa40"
+  ],
+  [
+   9.9,
+   11.8,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   11.1,
+   19.3,
+   "loc live RED",
+   "theme object_selected f15800"
+  ],
+  [
+   12.1,
+   19.4,
+   "theme bone_solid c8c8c8",
+   "white outline"
+  ],
+  [
+   13.3,
+   16.1,
+   "view bg 666666",
+   "view bg gradient 404040"
+  ],
+  [
+   14.2,
+   41.6,
+   "loc rec magenta",
+   "rot ring purple(rec)"
+  ],
+  [
+   14.3,
+   27.0,
+   "lock rec teal",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   15.1,
+   24.1,
+   "drag ORANGE",
+   "theme object_selected f15800"
+  ],
+  [
+   15.5,
+   78.1,
+   "lock live BLUE",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   16.5,
+   18.9,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "view bg 666666"
+  ],
+  [
+   20.3,
+   32.1,
+   "lock rec teal",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   21.0,
+   20.9,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "view bg 666666"
+  ]
+ ]
+}

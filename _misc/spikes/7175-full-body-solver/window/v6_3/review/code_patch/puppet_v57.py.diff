@@ -1,0 +1,36 @@
+--- ../code/puppet_v57.py	2026-12-10 16:56:08.159213000 -0500
++++ code_patch_full/puppet_v57.py	2026-12-10 18:18:41.155758300 -0500
+@@ -21,6 +21,7 @@
+ MAX_ANGLE = math.radians(150.0)
+ SCREEN_ROT = [os.environ.get("PUPPET_ROT_MAP", "1") != "0"]  # V63 (item 1): Ctrl rotate and Alt twist turn the bone by what the mouse does ON THE SCREEN (the grabbed point follows the mouse around the joint's pivot; the twist follows the near side of the bone), from every camera. [False] = the V6.2 mapping (mouse travel as a trackball, twist sign by the bone's own axis), for comparing
+ ROT_DEAD = 0.025   # V63 (item 1): dead zone of the rotate around the pivot, in character heights (about 17 px on a default view): nearer than this the mouse angle about the pivot is not defined, nothing turns
++ROT_DEAD_PX = 17.0   # RV63 (finding 13): the same dead zone in SCREEN pixels (x UI scale). ROT_DEAD above is in character heights, so it grew with the zoom: 68 px at 4x zoom, 125 px on a close up of a hand, and a Ctrl drag within that radius of the joint did nothing. The window measures the pixel size on the drag plane at the press and sets SurfaceGrab.dead (scene units); ROT_DEAD stays the fallback when it is not set (headless tests)
+ 
+ 
+ # ======================================================================================================================================================
+@@ -281,6 +282,7 @@
+         self.Cpos = R.to_world(pose0.P[self.Cj]) if self.Cj is not None else None; self.last = None
+         self.Toff = np.zeros(3)  # RV57 (finding A2): mouse point minus held point at the last mode switch (zero until a switch)
+         self.eye = None if eye is None else np.asarray(eye, float); self.rs = None  # V63 (item 1): camera position; the screen sweep state (see _sweep)
++        self.dead = None  # RV63 (finding 13): dead zone radius in scene units on the drag plane (set by the window from ROT_DEAD_PX); None = ROT_DEAD x character height
+ 
+     def rebase(self, W_now, Rm, T_now=None):
+         """the mode changed during the drag: the held point is where the last target put it, the mouse start is that point (no jump)"""
+@@ -292,7 +294,7 @@
+ 
+ 
+ def _screen_basis(view):  # V63 (item 1)
+-    """two unit vectors e1, e2 in the plane across the view, e1 x e2 = -view (e1 to the right, e2 up as the viewer sees it): a counter clockwise turn on the screen is a positive turn about -view"""
++    """two unit vectors e1, e2 in the plane across the view, e1 x e2 = -view. RV63 (finding 12): the builder's text said "e1 to the right, e2 up"; the maths is e1 = world up (Z) projected into the plane (screen UP for an upright camera), e2 = -right (screen LEFT); the pair is right handed about -view, so the angle atan2(u.e2, u.e1) grows COUNTER clockwise on the screen from the vertical, and a counter clockwise turn on the screen is a positive turn about -view. The sign convention was right, only the description was wrong"""
+     v = np.asarray(view, float); n = -v / np.linalg.norm(v); a = np.array([0.0, 0.0, 1.0])
+     if abs(a @ n) > 0.98: a = np.array([0.0, 1.0, 0.0])
+     e1 = a - (a @ n) * n; e1 /= np.linalg.norm(e1); e2 = np.cross(n, e1); return e1, e2
+@@ -313,7 +315,7 @@
+     e1, e2 = _screen_basis(g.view); u = np.asarray(Tm, float) - _pivot_on_plane(g); r = float(np.linalg.norm(u)); th = math.atan2(float(u @ e2), float(u @ e1))
+     if g.rs is None: g.rs = dict(last=None, acc=0.0, T0=np.array(Tm, float))   # T0: the mouse point of the first sample: every turn is measured from there, so a press (on the dot or on the skin) without a move turns nothing
+     st = g.rs
+-    if r < ROT_DEAD * g.H: st["last"] = None; return st["acc"]
++    if r < (ROT_DEAD * g.H if g.dead is None else g.dead): st["last"] = None; return st["acc"]  # RV63 (finding 13): g.dead = ROT_DEAD_PX pixels on the drag plane
+     if st["last"] is not None:
+         d = th - st["last"]; d = (d + math.pi) % (2 * math.pi) - math.pi; st["acc"] += d
+     st["last"] = th; return st["acc"]

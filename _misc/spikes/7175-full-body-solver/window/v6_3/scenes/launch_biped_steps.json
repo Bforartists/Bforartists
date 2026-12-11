@@ -1,0 +1,7 @@
+{
+ "blend": "biped_steps.blend",
+ "map": "auto",
+ "armature": "PLAIN ARMATURE A",
+ "label": "biped steps (v6.2)",
+ "notes": "The plain biped with a short animation made by the tool: the hips move forward over 32 frames; the left foot is stuck on the ground from frame 1 to 11 (free from 12), the right hand on a wall from 5 to 17, the right foot from 10 to 21.\nThe holds are LIVE: scrub or play and the feet stay planted; nothing is generated in your keys. The sidebar says 'Live ... Not baked': plain Blender and exports will not see the holds until you press 'Bake holds to the rig'.\nPress and drag on the SKIN to pose; right-click a joint or the skin for the pie menu; double-click pins. Turn Auto key on and pose a frame inside a contact: the hold follows by itself.\nTry (v6.2): in normal mode with Auto key on, go to frame 15 (right foot stuck), rotate the right thigh or knee and let go: nothing else moves, ever (the foot moves with the leg, as in plain Blender), and the viewport line says how many mm your key moves the foot off its contact. To plant it again, pose that frame in puppet mode."
+}
