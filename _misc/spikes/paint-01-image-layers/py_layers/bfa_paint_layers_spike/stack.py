@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Bforartists Contributors
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Python access to the layer stack (data model: `_misc/spikes/paint-01-image-layers/FORMAT.md`, version 1).
+"""Python access to the layer stack (data model: `_misc/spikes/paint-01-image-layers/FORMAT.md`, version 1 and 2).
 
 The stack lives in flat["bfa_paint"] (custom properties of the flat Image). The NATIVE code
 (editors/space_image/image_bfa_layers.cc and image_bfa_layer_ops.cc) edits it through the operators image.bfa_*
@@ -233,7 +233,10 @@ def _write(flat, entries, active):
         if d.get("image", 0) is None:
             del d["image"]            # a group has no image (a custom property cannot hold a null pointer)
         grp["L%03d" % i] = d
-    flat[KEY] = {"version": VERSION, "active": int(min(max(active, 0), len(entries) - 1)),
+    # Version 2 when the stack has groups: a reader from before groups existed then refuses the image
+    # instead of editing it and damaging the nesting (FORMAT.md, Compatibility).
+    version = 2 if any(d.get("group") for d in grp.values()) else VERSION
+    flat[KEY] = {"version": version, "active": int(min(max(active, 0), len(entries) - 1)),
                  "count": len(entries), "layers": grp}
 
 

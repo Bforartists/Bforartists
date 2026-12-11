@@ -7,23 +7,34 @@
  *
  * BFA - paint layers (research prototype): RNA of the layer stack of an Image, `Image.bfa_layers`.
  *
- * This file is included at the end of `rna_image.cc` (see the three BFA hunks there) because
- * makesrna reads every `rna_*.cc` as one unit and a struct can only be extended where it is
- * defined. It has no .cc suffix so that no build list picks it up on its own.
+ * This file is included at the end of `rna_image.cc` (see the three BFA hunks there). makesrna
+ * generates one translation unit per entry of its process list (`rna_image.cc` plus the single
+ * `rna_image_api.cc` slot of that entry) and the getters and setters named by strings in a property
+ * definition must be visible in the unit that defines the property; `Image.bfa_layers` is defined
+ * on the existing Image struct, so the file is text included instead of being an entry of its own.
+ * It has no .cc suffix so that no build list compiles it a second time on its own.
  *
- * No DNA and no mirror: a layer is the ID property group `L%03d` inside `bfa_paint` of the flat
- * image (FORMAT.md), and a `BfaPaintLayer` pointer has exactly that IDProperty as `data` and the
- * flat image as `owner_id`. Every property reads and writes the same keys as the native operators
- * and the Python add-on, so there is nothing to keep in sync. The parameters are ID properties,
- * which is why a property edit in the UI is covered by the normal memfile undo of the button, one
- * step per edit and one per slider drag. The stored (flat) picture goes out of date by the
- * signature rule of image_bfa_layers.cc and refreshes lazily, see #layers_property_changed.
+ * No DNA and no mirror: a layer is the ID property group `L%03d` inside `bfa_paint` of the
+ * image (FORMAT.md), and a `BfaPaintLayer` pointer has exactly that group as `data` and the image
+ * as `owner_id`. Every property reads and writes the same keys as the native operators and the
+ * Python add-on, so there is nothing to keep in sync. A property edit in the UI is covered by the
+ * normal memfile undo of the button, one step per edit and one per slider drag. The stored picture
+ * goes out of date by the signature rule of image_bfa_layers.cc and refreshes lazily, see
+ * #layers_property_changed.
+ *
+ * Lifetime of a `BfaPaintLayer` reference: the layer operators rewrite the stack in place
+ * (#stack_write), so a reference to a layer that still exists stays valid and follows its layer
+ * through new, delete of other layers, moves and property changes, like a reference to a modifier.
+ * References do NOT survive the removal of their layer, Flatten to Image, undo, or a file load.
+ * Such a reference reads defaults and ignores writes (see #rna_bfa_layer_idp); it never touches
+ * freed memory.
  *
  * Merge note: only the three hunks in rna_image.cc call into this file. If they are lost the
  * Layers panel has no data to show and the layer tree template draws nothing.
  *
  * Properties are not animatable: keyframes would store a path to a layer index, which any reorder
- * changes. Drivers and Copy Data Path work (the path is `bfa_layers.layers[i].<prop>`).
+ * changes. Drivers do not work for the same reason, and Copy Data Path gives the current index
+ * path (`bfa_layers.layers[i].<prop>`), which is only valid until the next reorder.
  */
 
 #ifdef RNA_RUNTIME
@@ -99,6 +110,9 @@ static float rna_bfa_idp_float(const IDProperty *group, const char *key, const f
  * property of the right type is changed in place (a slider drag writes it every mouse move). */
 static void rna_bfa_idp_set_int(IDProperty *group, const char *key, const int value)
 {
+  if (group == nullptr) {
+    return;
+  }
   IDProperty *p = IDP_GetPropertyFromGroup(group, key);
   if (p != nullptr && p->type == IDP_INT) {
     IDP_int_set(p, value);
@@ -109,6 +123,9 @@ static void rna_bfa_idp_set_int(IDProperty *group, const char *key, const int va
 
 static void rna_bfa_idp_set_double(IDProperty *group, const char *key, const float value)
 {
+  if (group == nullptr) {
+    return;
+  }
   IDProperty *p = IDP_GetPropertyFromGroup(group, key);
   if (p != nullptr && p->type == IDP_DOUBLE) {
     IDP_double_set(p, double(value));
@@ -119,9 +136,15 @@ static void rna_bfa_idp_set_double(IDProperty *group, const char *key, const flo
   IDP_ReplaceInGroup(group, IDP_New(IDP_DOUBLE, &val, key));
 }
 
+/* The layer's group when \a ptr still refers to a layer of the image, else null (every getter then
+ * answers its default and every setter does nothing). A reference to a layer that was deleted, or
+ * to a stack that undo or a file load replaced, would otherwise read freed memory. The check
+ * compares pointers only, so it is safe on a dangling one; a new layer that happens to get the
+ * address of a deleted one is taken for it (documented limit, see the header). */
 static IDProperty *rna_bfa_layer_idp(PointerRNA *ptr)
 {
-  return static_cast<IDProperty *>(ptr->data);
+  IDProperty *group = static_cast<IDProperty *>(ptr->data);
+  return ed::image_layers::layer_index_of_group(rna_bfa_image(ptr), group) >= 0 ? group : nullptr;
 }
 
 static int rna_bfa_editable(const PointerRNA *ptr, const char ** /*r_info*/)
@@ -257,6 +280,9 @@ static int rna_BfaPaintLayer_name_length(PointerRNA *ptr)
 static void rna_BfaPaintLayer_name_set(PointerRNA *ptr, const char *value)
 {
   IDProperty *group = rna_bfa_layer_idp(ptr);
+  if (group == nullptr) {
+    return;
+  }
   IDProperty *p = IDP_GetPropertyFromGroup(group, "name");
   if (p != nullptr && p->type == IDP_STRING) {
     IDP_AssignString(p, value);
@@ -338,32 +364,31 @@ static void rna_BfaPaintLayer_offset_set(PointerRNA *ptr, const float *values)
   rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "offset_y", values[1]);
 }
 
-/* Group structure comes from the native reader (it repairs a malformed nesting). */
+/* Group, level and index are read from the layer's own group (no stack read, nothing allocated).
+ * The stored level is returned as it is: a malformed nesting is only repaired where the stack is
+ * read as a whole (parent below, the tree, the flatten). */
 static bool rna_bfa_read_entry(PointerRNA *ptr, ed::image_layers::Stack &r_stack, int &r_index)
 {
   Image *image = rna_bfa_image(ptr);
-  r_index = ed::image_layers::layer_index_of_group(image, rna_bfa_layer_idp(ptr));
+  r_index = ed::image_layers::layer_index_of_group(image, static_cast<IDProperty *>(ptr->data));
   return r_index >= 0 && ed::image_layers::stack_read(image, r_stack) &&
          r_index < int(r_stack.layers.size());
 }
 
 static bool rna_BfaPaintLayer_is_group_get(PointerRNA *ptr)
 {
-  ed::image_layers::Stack stack;
-  int index;
-  return rna_bfa_read_entry(ptr, stack, index) && stack.layers[index].is_group;
+  return ed::image_layers::layer_is_group(rna_bfa_layer_idp(ptr));
 }
 
 static int rna_BfaPaintLayer_level_get(PointerRNA *ptr)
 {
-  ed::image_layers::Stack stack;
-  int index;
-  return rna_bfa_read_entry(ptr, stack, index) ? stack.layers[index].level : 0;
+  return ed::image_layers::layer_level_of_group(rna_bfa_layer_idp(ptr));
 }
 
 static int rna_BfaPaintLayer_index_get(PointerRNA *ptr)
 {
-  return ed::image_layers::layer_index_of_group(rna_bfa_image(ptr), rna_bfa_layer_idp(ptr));
+  return ed::image_layers::layer_index_of_group(rna_bfa_image(ptr),
+                                                static_cast<IDProperty *>(ptr->data));
 }
 
 static PointerRNA rna_BfaPaintLayer_parent_get(PointerRNA *ptr)
@@ -411,8 +436,7 @@ static void rna_def_bfa_paint_layer(BlenderRNA *brna)
   srna = RNA_def_struct(brna, "BfaPaintLayer", nullptr);
   RNA_def_struct_ui_text(srna,
                          "Paint Layer",
-                         "A layer or a group of the layer stack of a layered image. The values are "
-                         "the ID properties of the stack, the native operators write the same");
+                         "A layer or a group of the layer stack of a layered image");
   RNA_def_struct_path_func(srna, "rna_BfaPaintLayer_path");
 
   prop = RNA_def_property(srna, "name", PROP_STRING, PROP_NONE);
@@ -454,7 +478,7 @@ static void rna_def_bfa_paint_layer(BlenderRNA *brna)
       prop, "rna_BfaPaintLayer_reference_get", "rna_BfaPaintLayer_reference_set");
   RNA_def_property_ui_icon(prop, ICON_IMAGE_REFERENCE, 0);
   RNA_def_property_ui_text(
-      prop, "Reference", "Show the layer in the editor but leave it out of the flat picture");
+      prop, "Reference", "Show the layer in the editor but leave it out of the picture");
   RNA_def_property_editable_func(prop, "rna_bfa_editable");
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);

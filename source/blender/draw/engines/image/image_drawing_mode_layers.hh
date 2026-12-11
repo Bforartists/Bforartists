@@ -10,10 +10,10 @@
  * are composited on the GPU, reference layers included. Why: the stored flat picture leaves
  * reference layers out and is only refreshed lazily, the editor must show the true stack at once.
  * Chosen in image_instance.hh (`get_drawing_mode`, one call of #try_create); layer reading and
- * placement rules are shared with the CPU flatten in `editors/space_image/image_bfa_layers.cc`, keep
- * both in step.
- * Known limits: not mip-mapped (minifying more than 2x aliases), graphics memory grows with the
- * layer count, a float layer in a byte stack and non-sRGB byte colour spaces draw wrongly.
+ * placement rules are shared with the CPU flatten in `editors/space_image/image_bfa_layers.cc`,
+ * keep both in step. Known limits: not mip-mapped (minifying more than 2x aliases), graphics
+ * memory grows with the layer count, a float layer in a byte stack and non-sRGB byte colour spaces
+ * draw wrongly.
  */
 
 #pragma once
@@ -47,8 +47,8 @@ class LayersDrawingMode : public AbstractDrawingMode {
   /** True when the image carries a readable stack with at least one layer to draw. */
   static bool is_layered(blender::Image *flat, ed::image_layers::Stack &r_stack);
 
-  /** The drawing mode for the image of \a instance, or null when it is not layered, tiled (UDIM) or
-   * drawn repeated (tile drawing): the engine then picks one of its own modes. */
+  /** The drawing mode for the image of \a instance, or null when it is not layered, tiled (UDIM)
+   * or drawn repeated (tile drawing): the engine then picks one of its own modes. */
   static std::unique_ptr<AbstractDrawingMode> try_create(Instance &instance);
 };
 

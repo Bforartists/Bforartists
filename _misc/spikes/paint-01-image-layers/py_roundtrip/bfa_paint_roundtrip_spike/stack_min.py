@@ -130,11 +130,9 @@ def reference_layer_index(flat):
 
 def add_reference_layer(flat, pixels, name, tmp_dir):
     """Add a picture to an existing painting as a new locked reference layer, directly above the existing topmost
-    reference layer (above the active layer when there is none), resampled to the painting's size by the native
-    operator (nearest). Up to four native steps, because ``image.bfa_layer_new_from_image`` has no reference / name
-    arguments and always inserts above the active layer: make the reference layer active, add the layer, set its
-    flags and name, make the previously active layer active again.
-    BFA - prototype: a ``reference`` / ``name`` / ``above`` argument on the native operator would make it one step.
+    reference layer (above the active layer when there is none), resized to the painting's size and converted to
+    its colour depth (byte or float) by the native operator. ONE native call, so one undo step: the operator takes
+    the name, the reference and locked flags and the place, and leaves the active layer where it was.
 
     The pixels travel through a float EXR file: the operator deletes the image it loads itself before its undo
     step is pushed, while a temporary image of ours would be in that step and come back on redo.
@@ -153,26 +151,22 @@ def add_reference_layer(flat, pixels, name, tmp_dir):
         tmp.save()
     finally:
         bpy.data.images.remove(tmp)
+    above = ref if ref >= 0 else prev_active
     try:
-        if ref >= 0 and ref != prev_active:
-            bpy.ops.image.bfa_layer_set(image=flat.name, index=ref, make_active=True)      # insert point
-        new = (ref if ref >= 0 else prev_active) + 1
-        bpy.ops.image.bfa_layer_new_from_image(image=flat.name, filepath=path)
-        bpy.ops.image.bfa_layer_set(image=flat.name, index=new, name=name, reference=True, locked=True)
-        back = prev_active + (1 if prev_active >= new else 0)
-        if back != new:
-            bpy.ops.image.bfa_layer_set(image=flat.name, index=back, make_active=True)
+        bpy.ops.image.bfa_layer_new_from_image(image=flat.name, filepath=path, name=name, reference=True,
+                                               locked=True, above_index=above, make_active=False)
     finally:
         if os.path.exists(path):
             os.remove(path)
     refresh()
-    return new
+    return above + 1
 
 
 def replace_layer(flat, index, pixels):
     """Give layer ``index`` new pixels (a new render for the reference layer) without touching the others.
     Native only, so undo restores the old pixels exactly (a script writing the layer image's buffer would not
-    be undoable: the memfile step regenerates generated images). One operator, one undo step."""
+    be undoable: the memfile step regenerates generated images). One operator, one undo step. A byte painting
+    gets the render converted by the operator."""
     w, h = flat.size
     tmp = bpy.data.images.new("bfa_replace_tmp", w, h, alpha=True, float_buffer=True)
     tmp.alpha_mode = 'PREMUL'

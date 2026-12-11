@@ -2,7 +2,8 @@
 
 Draft 5, 2026-12-10. Status: proposal, decisions in section 7 recorded. Sizes are estimates made
 without measuring the work. Draft 3 reorders the tiers around the goal in section 0. Draft 5 adds
-section 4.1, the layer and pixel tools modelled on tools Bforartists already has.
+section 4.1, the layer and pixel tools modelled on tools Bforartists already has, 4.2, the notes
+from the first hands-on, and 4.3, other layered file formats.
 
 This is the design note for making the Image Editor's paint mode a place where real 2D work can be
 finished: texture editing, matte painting over a render, and concept bashing from the 3D viewport.
@@ -318,6 +319,8 @@ not part of this plan.
 ### Tier 5 💾 Layer Files and Depth
 
 - Export and import of OpenRaster (section 3.4), then multilayer EXR.
+- Import of Photoshop PSD as a layered image, and later the native files of Krita and GIMP
+  (section 4.3).
 - Layer groups, clipping to the layer below, layer masks.
 - Crop tool and canvas resize that act on all layers.
 - Image selectors fold layer images under their parent (section 5.4).
@@ -475,6 +478,54 @@ Both have to give the same picture on screen and in the stored image, so each fi
 twice (graphics card and processor). Per-pixel filters are small. Blur and sharpen need more work.
 Order to build: masks and clipping first, filters on a layer second, adjustment layers last.
 
+## 4.3 📂 Other layered file formats
+
+From the maintainer, 11 December 2026. OpenRaster stays the open format for layered work and is
+the first one. The others are for moving pictures between programs, in a later tier.
+
+| Format | Program | Direction wanted | Notes |
+|---|---|---|---|
+| **OpenRaster** `.ora` | Krita, GIMP, MyPaint | Import and export | Tier 1 and 5. Built in the prototype |
+| **Multilayer EXR** | Render pipelines | Import and export | When Blender ships its multi-layer image work |
+| **Photoshop** `.psd` | Photoshop, and most other paint programs | **Import as layered image.** Part of the base feature, later tier. Export open | Blender opens PSD today as one flat picture. A technical assessment is running (libraries, licence, which features survive) |
+| **Krita** `.kra` | Krita | Export, and import if it is cheap | Later tier |
+| **GIMP** `.xcf` | GIMP | Export, and import if it is cheap | Later tier |
+
+What to keep in mind:
+
+- Krita and GIMP both open OpenRaster, so the plain case (layers, folders, opacity, blend mode) is
+  already covered. Their own files matter for what OpenRaster cannot carry: masks, filters that
+  stay editable, and how a folder blends.
+- Every format goes through the same door: the normal open, import and export entries and file
+  drop, and the result is a layered image. No separate importer panels.
+- What a format cannot hold is squashed into pixels on export, with a line in the report saying
+  what was squashed. What we cannot read is brought in as pixels where the file has them, and
+  named in the report.
+- Each format is its own small reader or writer on top of the same layer operators, so adding one
+  does not touch the layer code.
+
+**Assessment, 11 December 2026** (scripts and samples in `D:\bfa_wt\paint-spike\tmp_psd`, not in
+the repository)
+
+- **PSD import needs no new dependency.** OpenImageIO, which already opens PSD as one flat
+  picture, also hands out each layer's pixels with position. It drops visibility, opacity, blend
+  mode, folders and non-Latin names. A small reader of the layer records (about 110 lines, standard
+  Python only) recovers those. The pair lined up on 24 of 26 sample files, 8, 16 and 32 bit and PSB.
+- **Comes across:** layers in order and place, names, opacity, visibility, pass-through folders
+  (Photoshop's default, same as ours), 11 blend modes. **As pixels only:** text, shapes, smart
+  objects. **Lost, named in the report:** adjustment layers, layer styles, layer masks until we have
+  masks, CMYK and Lab documents.
+- **PSD export** needs a writer of our own and cannot be tested against Photoshop itself. Costed,
+  not planned.
+- **Krita `.kra`:** a zip with an XML description and tiled layer data. A writer is small. Worth it
+  once we have masks, because OpenRaster cannot carry them. Import is cheap too.
+- **GIMP `.xcf`:** a binary format with version quirks and no maintained writer library. GIMP's own
+  documentation recommends OpenRaster for exchange. Only on demand.
+- Order: OpenRaster, PSD import, multilayer EXR, `.kra` export after masks, PSD export if asked,
+  `.xcf` last.
+- More blend modes exist in the image code than the layer list shows (Soft Light, Color Dodge and
+  Burn, Hue, Saturation, Color, Luminosity and others). Opening them up would also serve PSD.
+
 ## 5. The hard parts
 
 ### 5.1 Speed while painting
@@ -556,6 +607,7 @@ From the maintainer, 27 November 2026.
 | 14 | Layer transform, selection, gizmo, shape and filter tools | Needed, as in other paint programs. Each is modelled on a tool Bforartists already has: Grease Pencil shapes and layer transform, 3D View select tools, compositor transform gizmos, sculpt and vertex paint filters (section 4.1). Selection includes magic wand and select by colour with a threshold, add, subtract and intersect, grow and shrink, and a dotted outline. 10 December 2026 |
 | 16 | A separate editor mode for layered images? | No. Layered is a property of the image. Recognition comes from the icon, the New dialog, and controls that appear only for layered images (section 4.2). Proposed 10 December 2026, to confirm |
 | 17 | Wording | "Image" and "layered image". `Convert to Layered Image`, `Flatten to Image`. 10 December 2026 |
+| 18 | Other layered file formats | Photoshop PSD import as a layered image is part of the base feature, in a later tier. Export to the native files of Krita (`.kra`) and GIMP (`.xcf`) also in a later tier (section 4.3). 11 December 2026 |
 
 Still open:
 

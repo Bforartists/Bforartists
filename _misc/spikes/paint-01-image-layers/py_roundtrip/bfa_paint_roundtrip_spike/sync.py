@@ -338,7 +338,10 @@ def _after_undo():
     return None
 
 
-SHOW_BG_PREV = "bfa_paint_show_bg_prev"     # on the camera data: show_background_images as the user had it
+# On the camera data: show_background_images as the user had it, -1 = not remembered. A registered (RNA)
+# property, not a custom property: Camera > Custom Properties only lists the latter to developers, so the
+# bookkeeping does not show up as something an artist could edit. See register() in __init__.py.
+SHOW_BG_PREV = "bfa_paint_show_bg_prev"
 
 
 def holds_painting(cam_data):
@@ -349,8 +352,8 @@ def holds_painting(cam_data):
 def enter_camera(cam_data):
     """Switch background images on for a painting and remember the user's setting once per camera, so the last
     removal can give it back (the user's own background images were hidden or shown before, and stay so)."""
-    if SHOW_BG_PREV not in cam_data and not holds_painting(cam_data):
-        cam_data[SHOW_BG_PREV] = int(cam_data.show_background_images)
+    if cam_data.bfa_paint_show_bg_prev < 0 and not holds_painting(cam_data):
+        cam_data.bfa_paint_show_bg_prev = int(cam_data.show_background_images)
     cam_data.show_background_images = True
 
 
@@ -360,9 +363,9 @@ def remove_camera_entry(cam_data, flat):
     for b in list(cam_data.background_images):
         if b.image == flat:
             cam_data.background_images.remove(b)
-    if SHOW_BG_PREV in cam_data and not holds_painting(cam_data):
-        cam_data.show_background_images = bool(cam_data[SHOW_BG_PREV])
-        del cam_data[SHOW_BG_PREV]
+    if cam_data.bfa_paint_show_bg_prev >= 0 and not holds_painting(cam_data):
+        cam_data.show_background_images = bool(cam_data.bfa_paint_show_bg_prev)
+        cam_data.property_unset(SHOW_BG_PREV)
 
 
 _BG_PROPS = ("source", "display_depth", "frame_method", "alpha", "show_background_image", "show_on_foreground",

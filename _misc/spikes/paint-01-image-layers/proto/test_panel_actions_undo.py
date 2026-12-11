@@ -59,8 +59,7 @@ def gen():
         ("make active", lambda: op("bfa_layer_set", index=0, make_active=True)),
         ("set transform", lambda: op("bfa_layer_set", index=1, offset_x=7.5, offset_y=-3, scale=0.8, rotation=0.3)),
     ]
-    if FLT:   # file load is a byte image: byte and float cannot be mixed, the operator refuses (documented)
-        actions = [a for a in actions if "file" not in a[0]]
+    # A file picture of the other type (the file load is a byte image) is converted to the painting's type.
     # first make_layered itself, on a fresh plain image
     plain = make_img("plain", SIZE, SIZE)
     set_pix(plain, gradient(SIZE, SIZE, 2))

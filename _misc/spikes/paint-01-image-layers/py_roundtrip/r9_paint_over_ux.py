@@ -211,9 +211,8 @@ def gen():
     small = spike.render_pixels.render_pixels(N.s, raw=True)
     T.check("B the second render really has another size", small.shape[:2] == (180, 320), str(small.shape))
     k = yield from undo_case(T, "B Paint Over Render with another size: new reference layer",
-                             lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED'), max_steps=4)
-    T.log("INFO different size: %d undo steps (make the reference layer active, new layer, its flags and name, "
-          "the paint layer active again)" % k)
+                             lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED'), max_steps=1)
+    T.log("INFO different size: %d undo step (the native operator takes name, flags and place)" % k)
     sd.image = N.flat
     yield 0.3
     over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED')
@@ -234,7 +233,7 @@ def gen():
     # Editor inserts)
     def viewport_into_open():
         return over(bpy.ops.bfa_paint.paint_over_viewport)
-    yield from undo_case(T, "B Paint Over Viewport into the open painting", viewport_into_open, max_steps=3)
+    yield from undo_case(T, "B Paint Over Viewport into the open painting", viewport_into_open, max_steps=1)
     render_here(sd)          # the viewport snapshot replaced Render Result
     yield 0.4
 

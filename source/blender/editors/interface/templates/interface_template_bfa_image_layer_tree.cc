@@ -6,22 +6,27 @@
  * \ingroup edinterface
  *
  * BFA - paint layers (research prototype): the layer tree of a layered image, drawn like the
- * Grease Pencil layer tree (interface_template_grease_pencil_layer_tree.cc, which this file follows
- * on purpose: when that one changes in a merge, look here too).
+ * Grease Pencil layer tree (interface_template_grease_pencil_layer_tree.cc, which this file
+ * follows on purpose: when that one changes in a merge, look here too).
  *
  * `template_bfa_image_layer_tree(image)` draws one row per layer or group, top of the stack first:
  *   - name (double click renames), a group has the expand arrow and the group icon,
- *   - on the right: reference, visible, locked toggles (properties of #BfaPaintLayer, so a click is
- *     one normal property undo step),
+ *   - on the right: reference, visible, locked toggles (properties of #BfaPaintLayer, so a click
+ * is one normal property undo step),
  *   - click activates, drag and drop reorders and moves into groups (one undo step per drop, done
  *     by #ed::image_layers::move_node_action), the context menu is the Python menu
  *     BFAPL_MT_layer_context_menu of the Layers add-on.
- * The data is the stack of FORMAT.md, read through #ed::image_layers::stack_read, so groups, nesting
- * and the inherited hidden/locked state match what the flatten and the GPU drawing use. The tree is
- * rebuilt at every redraw; the items keep an index into the stack and an edit re-reads the stack.
+ * #delete_item answers X / Delete over a row, but no key is bound to `ui.view_item_delete` in the
+ * Bforartists keymap yet (the Grease Pencil tree has the same unused handler); the Delete entry of
+ * the context menu is the way. Kept so the tree stays close to the Grease Pencil one.
+ * The data is the stack of FORMAT.md, read through #ed::image_layers::stack_read, so groups,
+ * nesting and the inherited hidden/locked state match what the flatten and the GPU drawing use.
+ * The tree is rebuilt at every redraw; the items keep an index into the stack and an edit re-reads
+ * the stack.
  *
- * Merge note: registered by one declaration in UI_interface_c.hh, one CMake entry and one function in
- * rna_ui_api.cc. If those are lost the Python panel fails with "no template_bfa_image_layer_tree".
+ * Merge note: registered by one declaration in UI_interface_c.hh, one CMake entry and one function
+ * in rna_ui_api.cc. If those are lost the Python panel fails with "no
+ * template_bfa_image_layer_tree".
  */
 
 #include "BKE_context.hh"
@@ -56,6 +61,8 @@ namespace il = blender::ed::image_layers;
 /** What an item needs to know about the stack at build time; edits re-read the stack. */
 struct EntryInfo {
   Image *image = nullptr;
+  /** The layer's own image, null for a group: what identifies a layer across redraws. */
+  Image *layer_image = nullptr;
   int index = 0;
   std::string name;
   bool is_group = false;
@@ -68,13 +75,8 @@ struct EntryInfo {
 
 static PointerRNA layer_pointer(Image &image, const int index)
 {
-  return RNA_pointer_create_discrete(&image.id, RNA_BfaPaintLayer, il::layer_group_at(&image, index));
-}
-
-static void set_active_quiet(Image &image, const int index)
-{
-  PointerRNA layers_ptr = RNA_pointer_create_discrete(&image.id, RNA_BfaPaintLayers, &image);
-  RNA_property_int_set(&layers_ptr, RNA_struct_find_property(&layers_ptr, "active_index"), index);
+  return RNA_pointer_create_discrete(
+      &image.id, RNA_BfaPaintLayer, il::layer_group_at(&image, index));
 }
 
 class LayerTreeView : public AbstractTreeView {
@@ -111,7 +113,8 @@ class LayerNodeDropTarget : public TreeViewItemDropTarget {
     if (data->image != &image_) {
       return false;
     }
-    /* Dry run on a copy: refuses the node itself and anything inside it (a group into its child). */
+    /* Dry run on a copy: refuses the node itself and anything inside it (a group into its child).
+     */
     il::Stack stack;
     return il::stack_read(&image_, stack) &&
            il::node_move(stack, data->index, index_, il::NodeDrop::Above);
@@ -124,7 +127,9 @@ class LayerNodeDropTarget : public TreeViewItemDropTarget {
     il::Stack stack;
     std::string drag_name = "layer";
     const char *node_type = "layer";
-    if (il::stack_read(&image_, stack) && data->index >= 0 && data->index < int(stack.layers.size())) {
+    if (il::stack_read(&image_, stack) && data->index >= 0 &&
+        data->index < int(stack.layers.size()))
+    {
       drag_name = stack.layers[data->index].name;
       node_type = stack.layers[data->index].is_group ? "group" : "layer";
     }
@@ -187,10 +192,9 @@ class LayerViewItemDragController : public AbstractViewItemDragController {
     return drag_data;
   }
 
-  void on_drag_start(bContext & /*C*/, AbstractViewItem & /*item*/) override
-  {
-    set_active_quiet(image_, index_);
-  }
+  /* No activation here: the move makes the dragged node active as part of its own undo step
+   * (move_node_action), so one Ctrl+Z undoes the whole drag and nothing is written when a drag
+   * starts and is then cancelled. */
 };
 
 /** Common part of the layer row and the group row. */
@@ -220,6 +224,19 @@ class EntryViewItem : public AbstractTreeViewItem {
     ED_undo_push(&C, "Active Paint Layer");
   }
 
+  /* Items are matched across redraws by what they are, not by their label: the layer image (a
+   * group has none, it is matched by its position) survives a rename, and two layers may share a
+   * name. This keeps the open/closed and rename state of a row. */
+  bool matches_single(const AbstractTreeViewItem &other) const override
+  {
+    const EntryViewItem *o = dynamic_cast<const EntryViewItem *>(&other);
+    if (o == nullptr || o->info_.image != info_.image || o->info_.is_group != info_.is_group) {
+      return false;
+    }
+    return info_.is_group ? o->info_.index == info_.index :
+                            o->info_.layer_image == info_.layer_image;
+  }
+
   bool supports_renaming() const override
   {
     return !ID_IS_LINKED(&info_.image->id);
@@ -242,9 +259,9 @@ class EntryViewItem : public AbstractTreeViewItem {
 
   void build_context_menu(bContext &C, Layout &layout) const override
   {
-    /* The menu acts on the active layer (like the Grease Pencil one): a right click on another
-     * row makes that row active first, without an undo step of its own. */
-    set_active_quiet(*info_.image, info_.index);
+    /* The menu acts on the active layer (like the Grease Pencil one). A right click on another
+     * row has already activated it (#on_activate, one "Active Paint Layer" undo step); nothing is
+     * written here, this runs on every redraw of the menu. */
     MenuType *mt = WM_menutype_find("BFAPL_MT_layer_context_menu", true);
     if (!mt) {
       return;
@@ -279,8 +296,9 @@ class EntryViewItem : public AbstractTreeViewItem {
       button_flag_enable(but, BUT_DISABLED);
     }
     else if (info_.effective.locked || !info_.effective.visible) {
-      button_disable(but, info_.is_group ? "Group is locked or not visible" :
-                                           "Layer is locked or not visible");
+      button_disable(but,
+                     info_.is_group ? "Group is locked or not visible" :
+                                      "Layer is locked or not visible");
     }
   }
 
@@ -392,6 +410,7 @@ void LayerTreeView::build_tree()
     EntryInfo info;
     info.image = &image_;
     info.index = i;
+    info.layer_image = l.image;
     info.name = l.name;
     info.is_group = l.is_group;
     info.effective = eff[i];
@@ -422,9 +441,7 @@ void template_bfa_image_layer_tree(Layout *layout, bContext *C, PointerRNA *imag
   Block *block = layout->block();
 
   AbstractTreeView *tree_view = block_add_view(
-      *block,
-      "Paint Layer Tree View",
-      std::make_unique<bfa_image_layers::LayerTreeView>(*image));
+      *block, "Paint Layer Tree View", std::make_unique<bfa_image_layers::LayerTreeView>(*image));
   tree_view->set_context_menu_title("Paint Layer");
   tree_view->set_default_rows(6);
 

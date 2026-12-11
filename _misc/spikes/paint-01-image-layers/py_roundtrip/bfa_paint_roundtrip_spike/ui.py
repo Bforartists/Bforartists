@@ -313,11 +313,35 @@ class IMAGE_MT_bfa_paint_over(Menu):
         layout.label(text="From 3D")
         entries(toolshelf.from_3d_entries())
         layout.separator()
+        layout.label(text="New Painting")
+        entries(toolshelf.option_entries('new_painting'))
+        layout.separator()
+        layout.label(text="Into Current Painting")
+        entries(toolshelf.option_entries('into_current'))
+        layout.separator()
         layout.label(text="Back to 3D")
         entries(toolshelf.to_3d_entries(context))
         if any(pkg.in_camera(f) for f in stack_min.all_stacks()):
             layout.separator()
             layout.operator("bfa_paint.camera_clear", icon='X')
+
+
+class IMAGE_MT_bfa_paint_over_options(Menu):
+    """The dropdown arrow next to the From 3D buttons of the tool shelf: the Paint Over buttons with their
+    options. Group titles are plain text; the entries carry icons."""
+    bl_idname = "IMAGE_MT_bfa_paint_over_options"
+    bl_label = "Paint Over Options"
+
+    def draw(self, context):
+        layout = self.layout
+        for title, option in (("New Painting", 'new_painting'), ("Into Current Painting", 'into_current')):
+            layout.label(text=title)
+            for e in toolshelf.option_entries(option):
+                op = layout.operator(e.operator, text=e.text, icon=e.icon)
+                for k, v in (e.props or {}).items():
+                    setattr(op, k, v)
+            if option == 'new_painting':
+                layout.separator()
 
 
 # ---------------------------------------------------------------- header entries
@@ -343,7 +367,7 @@ class BFA_OT_open_in_image_editor(Operator):
     bl_label = "Paint Over"
     bl_description = ("Take the camera view as it looks now into a new layered painting in the Image Editor, so you "
                       "can paint over it")
-    bl_options = {'REGISTER'}      # no UNDO: paint_over_viewport's native operators push the undo steps
+    bl_options = set()      # no UNDO and no REGISTER: paint_over_viewport's native operators push the undo steps
 
     @classmethod
     def poll(cls, context):
@@ -411,7 +435,7 @@ HEADERS = ((lambda: bpy.types.IMAGE_HT_header, _image_header),
            (lambda: bpy.types.VIEW3D_HT_header, _view3d_header))
 
 classes = (BFA_OT_toggle_target, BFA_OT_toggle_visible_3d, BFA_OT_camera_clear, BFA_OT_open_in_image_editor,
-           POPOVER, IMAGE_MT_bfa_paint_over)
+           POPOVER, IMAGE_MT_bfa_paint_over, IMAGE_MT_bfa_paint_over_options)
 
 
 def register_headers():

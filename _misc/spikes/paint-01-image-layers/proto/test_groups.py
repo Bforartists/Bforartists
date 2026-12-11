@@ -142,7 +142,15 @@ def gen():
     undo()
     flat = bpy.data.images["flat"]
     T.check("duplicate of a group with 2 children makes 3 entries", len(sv) == len(stack_view(flat)) + 3, "%d vs %d" % (len(sv), len(stack_view(flat))))
-    check_op("merge down two layers inside the group", lambda: op("bfa_layer_merge_down", index=2))
+    try:
+        r = op("bfa_layer_merge_down", index=2)
+        refused = 'FINISHED' not in r
+    except RuntimeError:
+        refused = True
+    gop = bpy.data.images["flat"].bfa_layers.layers[gi].opacity
+    T.check("merge down inside a group below full opacity is refused (pass-through opacity cannot be baked)", refused or gop >= 1.0, gop)
+    op("bfa_layer_set", index=gi, opacity=1.0)
+    check_op("merge down two layers inside the group (group at full opacity)", lambda: op("bfa_layer_merge_down", index=2))
     flat = bpy.data.images["flat"]
     try:
         r = op("bfa_layer_merge_down", index=gi)
@@ -213,8 +221,8 @@ def gen():
                 "print('VAN',repr(names),float(a.sum()),f.size[0],[bpy.data.images[n].size[0] for n in names]);")
         r = subprocess.run([VANILLA, "-b", path, "--factory-startup", "--python-expr", code], capture_output=True, text=True, timeout=300)
         line = next((l for l in r.stdout.splitlines() if l.startswith("VAN ")), "")
-        T.check("vanilla Blender opens the file with groups: flat and every layer image are there (byte: flat pixel sum equal; float: names only, the packed float picture is read back differently by vanilla)",
-                bool(line) and all(n in line for n in leaf_names) and (FLT or abs(float(line.split("]")[1].split()[0]) - flat_pix_sum) / max(flat_pix_sum, 1) < 1e-3),
+        T.check("vanilla Blender opens the file with groups: flat and every layer image are there and the flat pixel sum is equal (byte and float: a float flat is stored premultiplied with alpha mode Premultiplied, so a reload does not multiply twice)",
+                bool(line) and all(n in line for n in leaf_names) and abs(float(line.split("]")[1].split()[0]) - flat_pix_sum) / max(flat_pix_sum, 1) < 1e-3,
                 line or (r.stderr or r.stdout)[-300:])
     else:
         T.log("SKIP vanilla Blender not found at %s" % VANILLA)

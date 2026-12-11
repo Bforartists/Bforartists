@@ -45,8 +45,8 @@ class BFAPL_MT_layer_specials(Menu):
         layout.separator()
         layout.operator("bfa_pl.add_image", text="Add Image as Layer", icon='FILE_IMAGE')
         layout.separator()
-        op = layout.operator("image.bfa_layers_refresh", text="Update Flat Picture", icon='FILE_REFRESH')
-        op.force, op.image = True, flat.name
+        # The picture of a layered image refreshes itself (before saving, rendering, packing), so
+        # there is no entry to refresh it by hand.
         _op(layout, "image.bfa_layers_bake", flat, text="Flatten to Image", icon='IMAGE_RGB_ALPHA')
         layout.separator()
         layout.operator("bfa_pl.export_ora", text="Export OpenRaster", icon='EXPORT')
@@ -68,8 +68,11 @@ def draw_layers(layout, context, flat):
     """The whole panel: used by the sidebar panel and the header popover."""
     if flat is None or not stack.is_layered(flat):
         img = getattr(context.space_data, "image", None)
-        if img is not None and img.size[0] and img.source != 'TILED':
+        if img is not None and img.size[0] and img.source not in {'TILED', 'VIEWER', 'SEQUENCE', 'MOVIE'} and \
+                img.type not in {'RENDER_RESULT', 'COMPOSITING'}:
             _op(layout, "image.bfa_make_layered", img, text="Convert to Layered Image", icon='RENDERLAYERS')
+        elif img is not None:
+            layout.label(text="This image cannot get layers")
         return
     reason = stack.linked_reason(flat)
     if reason:
@@ -108,6 +111,11 @@ class IMAGE_PT_bfapl_layers(Panel):
     bl_region_type = 'UI'
     bl_category = "Layers"
     bl_label = "Layers"
+
+    @classmethod
+    def poll(cls, context):
+        # Nothing to show without an image: an empty panel would only be noise.
+        return getattr(context.space_data, "image", None) is not None
 
     def draw(self, context):
         draw_layers(self.layout, context, ops.find_flat(context))

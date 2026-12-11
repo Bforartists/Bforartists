@@ -8,10 +8,10 @@
  * BFA - paint layers (research prototype): public interface of image_bfa_layers.cc.
  *
  * A layered "flat" Image keeps its stack in the ID property group `bfa_paint` (FORMAT.md next to
- * `_misc/spikes/paint-01-image-layers/`), each layer being another Image. No DNA changes. This header
- * is included by the draw engine, the image paint code, undo code and image save/pack code and
- * by the Python API glue (rna_image_api.cc); the implementation (reader, CPU flatten, out of date
- * rule) is in `editors/space_image/image_bfa_layers.cc`, the layer operators are in
+ * `_misc/spikes/paint-01-image-layers/`), each layer being another Image. No DNA changes. This
+ * header is included by the draw engine, the image paint code, undo code and image save/pack code
+ * and by the Python API glue (rna_image_api.cc); the implementation (reader, CPU flatten, out of
+ * date rule) is in `editors/space_image/image_bfa_layers.cc`, the layer operators are in
  * `image_bfa_layer_ops.cc`.
  * Pixel convention: float premultiplied, byte straight.
  */
@@ -34,6 +34,19 @@ struct ReportList;
 struct SpaceImage;
 struct UndoType;
 struct bContext;
+struct wmOperator;
+struct wmOperatorType;
+namespace ui {
+struct Layout;
+}
+
+/** Drag data of the layer tree (drag type #WM_DRAG_BFA_IMAGE_LAYER): \a index is the entry in the
+ * stack of \a image. Lives here, not in WM_types.hh, to keep that upstream hunk to the enum value.
+ */
+struct wmDragBfaImageLayer {
+  Image *image;
+  int index;
+};
 
 namespace ed::image_layers {
 
@@ -70,6 +83,11 @@ struct Layer {
   /** Keys of the layer group this code does not know. Copies, written back by #stack_write so a
    * rewrite never drops data of a newer or foreign writer. */
   std::vector<std::shared_ptr<IDProperty>> extra;
+  /** The IDProperty group `L%03d` this entry was read from, null for an entry made since. Not
+   * owned. #stack_write reuses that very group (updates it in place) so that `BfaPaintLayer`
+   * references held by Python or the UI keep pointing at their layer through every rewrite.
+   * Copying an entry to make a NEW layer (duplicate) must null it, a group is reused only once. */
+  IDProperty *src = nullptr;
 
   bool has_transform() const
   {
@@ -88,7 +106,9 @@ struct EffectiveParams {
 struct Stack {
   Vector<Layer> layers; /* Bottom first, groups included (see Layer::is_group). */
   int active = 0;
-  /** Value of the key `version`, written back unchanged. Only 1 is readable. */
+  /** Value of the key `version` as read. #stack_write sets it itself: 2 when the stack has groups
+   * (an older reader without group support then refuses the image instead of damaging the
+   * nesting), else 1. Readable: 1 and 2. */
   int version = 1;
   /** Value of the key `signature` as read, empty when absent. #stack_write does NOT write it back:
    * any stack change makes it wrong. Only #pack_stack stores a new one (it hashes the layer names,
@@ -112,10 +132,10 @@ struct Stack {
 };
 
 /**
- * The reader of the group `bfa_paint` used by all native code (operators, CPU flatten, draw engine,
- * paint tools). Python reads it too and writes it in two places: the Layers add-on writes opacity /
- * depth while a slider is dragged, and its OpenRaster import writes a whole new group (ops.py,
- * stack.py). Returns false when the image is not layered: no group, `version` is not 1,
+ * The reader of the group `bfa_paint` used by all native code (operators, CPU flatten, draw
+ * engine, paint tools). Python reads it too and writes it in two places: the Layers add-on writes
+ * opacity / depth while a slider is dragged, and its OpenRaster import writes a whole new group
+ * (ops.py, stack.py). Returns false when the image is not layered: no group, `version` is not 1,
  * `count` outside 1..512, or the `layers` group / one `L%03d` group / its `image` pointer is
  * missing or ill-typed. A null image pointer stays as an empty slot. An ill-typed value of an
  * optional or scalar key (visible, opacity, blend, offsets, name ...) reads as its default.
@@ -123,21 +143,24 @@ struct Stack {
 bool stack_read(const Image *flat, Stack &r_stack);
 
 /**
- * The native writer: replaces the group `bfa_paint` of \a flat by \a stack. Keys the code does not
- * know (group level and per layer, see #Stack::extra, #Layer::extra) are preserved, `version` is
- * kept. The stored `signature` is dropped (the flat picture is out of date after any write).
+ * The native writer: updates the group `bfa_paint` of \a flat to \a stack IN PLACE. The
+ * `bfa_paint` and `layers` groups stay. Every entry that still has its source group (#Layer::src)
+ * keeps that group, moved to its new position and key (`L%03d`); only the groups of removed
+ * entries are freed, so `BfaPaintLayer` references to surviving layers stay valid and follow their
+ * layer through reorders. Keys the code does not know are preserved. The stored `signature` is
+ * dropped (the stored picture is out of date after any write).
  */
 void stack_write(Image *flat, const Stack &stack);
 
-/** Where a dragged node goes relative to a target node (display order: top of the list = top of the
- * stack, so "above" is the later storage position). */
+/** Where a dragged node goes relative to a target node (display order: top of the list = top of
+ * the stack, so "above" is the later storage position). */
 enum class NodeDrop { Above, Below, Into };
 
 /**
  * Move the node at \a from (a layer, or a group with its children) next to / into the node at
- * \a target. Pure stack edit: levels follow, the active index follows the active node. False (stack
- * unchanged) when the move is not allowed: onto itself, into itself or one of its children, into a
- * layer (only groups take children).
+ * \a target. Pure stack edit: levels follow, the active index follows the active node. False
+ * (stack unchanged) when the move is not allowed: onto itself, into itself or one of its children,
+ * into a layer (only groups take children).
  */
 bool node_move(Stack &st, int from, int target, NodeDrop where);
 
@@ -146,29 +169,48 @@ bool node_move(Stack &st, int from, int target, NodeDrop where);
  * pushes one undo step. Used by the layer tree drop and the move operator. Reports and returns
  * false when refused.
  */
-bool move_node_action(bContext *C, Image *flat, int from, int target, NodeDrop where, ReportList *reports);
+bool move_node_action(
+    bContext *C, Image *flat, int from, int target, NodeDrop where, ReportList *reports);
 
 /** Update callback of every RNA property of the layers (rna_image_bfa_layers.cc): the stack
- * parameters changed, so the stored picture is out of date. Marks it, tags the image and requests the
- * lazy refresh. The undo step is the normal property undo of the UI button. */
+ * parameters changed, so the stored picture is out of date. Marks it, tags the image and requests
+ * the lazy refresh. The undo step is the normal property undo of the UI button. */
 void layers_property_changed(bContext *C, Image *flat);
 
-/** Index of the entry whose layer group \a group is (the IDProperty `L%03d` of \a flat), -1 if none. */
+/** Index of the entry whose layer group \a group is (the IDProperty `L%03d` of \a flat), -1 if
+ * none. */
 int layer_index_of_group(const Image *flat, const IDProperty *group);
-/** The IDProperty group of entry \a index of the stack of \a flat, null when not layered or out of range. */
+/** The IDProperty group of entry \a index of the stack of \a flat, null when not layered or out of
+ * range. */
 IDProperty *layer_group_at(const Image *flat, int index);
 /** The `bfa_paint` root group of \a flat, null when it has none. */
 IDProperty *stack_root(const Image *flat);
 
-/** After Image > New with "Layered": give the new generated image a background layer generated like
- * it and an empty layer above. No undo step of its own (the New Image step covers it). */
+/** The three pieces of the "Layered" checkbox of Image > New (IMAGE_OT_new): define the property,
+ * draw it in the dialog, and after the image was created make it layered when it is set. They keep
+ * the hunks in image_ops.cc to one call each. */
+void new_image_define_layered(wmOperatorType *ot);
+void new_image_draw_layered(ui::Layout &layout, wmOperator *op);
+void new_image_apply_layered(Main *bmain, wmOperator *op, Image *ima);
+
+/** After Image > New with "Layered": give the new generated image a background layer generated
+ * like it and an empty layer above. No undo step of its own (the New Image step covers it). */
 bool make_new_image_layered(Main *bmain, Image *flat);
 
 /** True when layer image has the same size and byte/float type as the flat image. */
 bool layer_compatible(Image *flat, Image *layer);
 
-/** True when \a image carries a readable layer stack. */
+/** True when \a image carries a readable layer stack: `bfa_paint` with a known `version`, a
+ * `count` in range and the `layers` group holding the first and the last entry. No allocation,
+ * cheap enough for draw code (icons, Outliner). A stack with damaged entries can still fail
+ * #stack_read. */
 bool is_layered(const Image *image);
+
+/** Per layer reads straight from the layer's own IDProperty group (no stack read, no allocation),
+ * for the RNA properties. The values are the stored ones, a malformed nesting is not repaired
+ * here. */
+int layer_level_of_group(const IDProperty *group);
+bool layer_is_group(const IDProperty *group);
 
 /** Blend modes this code does not implement composite as Mix, see image_bfa_layers.cc. */
 bool composites_as_mix(int blend_mode);
@@ -209,17 +251,17 @@ void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect);
 int reflatten_all(Main *bmain, ReportList *reports = nullptr);
 
 /**
- * Before a file is written: refresh the flats, then memory-pack the flat and every layer image that
- * has no file of its own (generated) or that is packed but changed, so the file keeps the pixels.
- * Without the add-on this is the only thing that makes a saved file complete.
+ * Before a file is written: refresh the flats, then memory-pack the flat and every layer image
+ * that has no file of its own (generated) or that is packed but changed, so the file keeps the
+ * pixels. Without the add-on this is the only thing that makes a saved file complete.
  */
 void prepare_for_save(Main *bmain);
 
 /**
- * #prepare_for_save for one layered image: refresh the flat, pack it and its layer images as above,
- * then store the signature that tells a later load that the packed flat belongs to this stack and to
- * these very packed bytes. This is the only place that writes the signature; #IMAGE_OT_pack and
- * Image.pack() pack the flat without it (such a file is re-blended on load).
+ * #prepare_for_save for one layered image: refresh the flat, pack it and its layer images as
+ * above, then store the signature that tells a later load that the packed flat belongs to this
+ * stack and to these very packed bytes. This is the only place that writes the signature;
+ * #IMAGE_OT_pack and Image.pack() pack the flat without it (such a file is re-blended on load).
  */
 void pack_stack(Image *flat);
 
@@ -227,28 +269,30 @@ void pack_stack(Image *flat);
  * "Out of date" rule for the stored (flat) picture: a change to the stack parameters (opacity,
  * visibility, blend, order, layer images, transforms), a change of a layer's pixels outside a
  * stroke of the editor (a Python pixel write leaves the layer's buffer dirty and replaces its full
- * update id, see PixelToken in image_bfa_layers.cc; undo, reload; 3D painting on the layer image is
- * reported by #layer_image_edited), a write into the flat's own buffer, or a memfile undo only marks
- * the flat as out of date. The editor keeps drawing the stack on the GPU. The flat is refreshed
- * (a) before the file is saved or autosaved, (b) before a render starts and before the image is
- * packed or saved as an image file, (c) lazily, a short time after the last change, requested by
- * the layer operators, the paint tools, undo and #refresh_if_stale (immediately in background mode,
- * where no timer runs).
+ * update id, see PixelToken in image_bfa_layers.cc; undo, reload; 3D painting on the layer image
+ * is reported by #layer_image_edited), a write into the flat's own buffer, or a memfile undo only
+ * marks the flat as out of date. The editor keeps drawing the stack on the GPU. The flat is
+ * refreshed (a) before the file is saved or autosaved, (b) before a render starts and before the
+ * image is packed or saved as an image file, (c) lazily, a short time after the last change,
+ * requested by the layer operators, the paint tools, undo and #refresh_if_stale (immediately in
+ * background mode, where no timer runs).
  */
 
-/** True when \a flat is layered and its pixels no longer match its stack (parameters or buffer). */
+/** True when \a flat is layered and its pixels no longer match its stack (parameters or buffer).
+ */
 bool is_out_of_date(Image *flat);
 /** Mark \a flat as out of date (forget the stack signature of its last flatten). */
 void mark_out_of_date(Image *flat);
 /** A layer image was painted outside the redirect of a stack (opened on its own, 3D, a tool that
- * does not know stacks): the stacks that use it become out of date and a lazy refresh is requested. */
+ * does not know stacks): the stacks that use it become out of date and a lazy refresh is
+ * requested. */
 void layer_image_edited(bContext *C, Image *layer);
 /** Ask for a lazy refresh (a modal operator with a timer) a short time after the last request.
- * Without a window (background mode) the refresh happens at once. Does nothing when the file has no
- * layered image. */
+ * Without a window (background mode) the refresh happens at once. Does nothing when the file has
+ * no layered image. */
 void request_lazy_refresh(bContext *C);
-/** True when the last refresh of \a flat failed for its current stack state (reported once): asking
- * again would fail again. */
+/** True when the last refresh of \a flat failed for its current stack state (reported once):
+ * asking again would fail again. */
 bool refresh_failed(Image *flat);
 /** When any layered image is out of date, ask for a lazy refresh. Called when the Image Editor is
  * told that an image changed (a Python pixel write into a layer, a layer image deleted in the
@@ -260,7 +304,8 @@ void refresh_if_stale(bContext *C);
  * flat is re-blended at once.
  */
 void adopt_loaded_flats(Main *bmain);
-/** Forget all session state (signatures, undo notes, queued pixels): called before a file loads. */
+/** Forget all session state (signatures, undo notes, queued pixels): called before a file loads.
+ */
 void forget_session_state();
 /** Register the callbacks that refresh before saving the file, before a background render starts
  * and around file loading. */
@@ -276,7 +321,8 @@ void after_memfile_undo(bContext *C, Main *bmain);
  */
 void after_memfile_decode(bContext *C, Main *bmain);
 
-/** Undo type of the layer operation steps (pixel snapshots), registered in #ED_undosys_type_init. */
+/** Undo type of the layer operation steps (pixel snapshots), registered in #ED_undosys_type_init.
+ */
 void layer_ops_undosys_type(UndoType *ut);
 
 /**
@@ -299,16 +345,18 @@ void note_restored(Image *image, const rcti &rect);
 void flush_restored(Main *bmain);
 
 /**
- * One call for the 2D paint tools (stroke start, bucket fill, gradient): the image the tool paints into.
- * \a r_flat receives the image shown in \a sima (what #ED_space_image returns); the result is that image
- * itself unless it is layered, then the active layer image. Null (with a warning in \a reports when
- * the cause is a layer that cannot be painted) when there is nothing to paint on.
+ * One call for the 2D paint tools (stroke start, bucket fill, gradient): the image the tool paints
+ * into.
+ * \a r_flat receives the image shown in \a sima (what #ED_space_image returns); the result is that
+ * image itself unless it is layered, then the active layer image. Null (with a warning in \a
+ * reports when the cause is a layer that cannot be painted) when there is nothing to paint on.
  */
 Image *paint_target_for_editor(SpaceImage *sima, ReportList *reports, Image **r_flat);
 
 /**
- * Called by the 2D paint tools after they painted \a rect (pixels of \a layer): re-blend the rectangle
- * into \a flat, tag it, update other stacks using \a layer, and schedule the lazy refresh.
+ * Called by the 2D paint tools after they painted \a rect (pixels of \a layer): re-blend the
+ * rectangle into \a flat, tag it, update other stacks using \a layer, and schedule the lazy
+ * refresh.
  */
 void layer_region_painted(bContext *C, Image *flat, Image *layer, const rcti &rect);
 

@@ -1127,8 +1127,9 @@ static void rna_def_udim_tiles(BlenderRNA *brna, PropertyRNA *cprop)
   RNA_def_parameter_clear_flags(parm, PROP_THICK_WRAP, ParameterFlag(0));
 }
 
-/* BFA - paint layers: defined in rna_image_bfa_layers.inc, included at the end of this file. It adds
- * `Image.bfa_layers`. Without this declaration and the call below the layer panel has no data. */
+/* BFA - paint layers: defined in rna_image_bfa_layers.inc, included at the end of this file. It
+ * adds `Image.bfa_layers`. Without this declaration and the call below the layer panel has no data.
+ */
 void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna);
 /* BFA - end */
 

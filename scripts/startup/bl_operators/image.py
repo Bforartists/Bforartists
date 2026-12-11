@@ -248,23 +248,68 @@ class IMAGE_OT_open_images(Operator):
     def poll(cls, context):
         return context.area and context.area.type == 'IMAGE_EDITOR'
 
-    # BFA - paint layers: dropping files on an Image Editor that shows a layered image adds them as layers.
-    # On a plain image a small menu asks: "Open Image" or "Add as Layer" (which makes the image layered first).
-    # Without this hunk a dropped file always replaces the shown image.
+    # BFA - paint layers: dropping image files on an Image Editor that shows an image asks "Add as Layer" or
+    # "Open Image" (a plain image becomes a layered image when the first one is chosen). Sequences, UDIM
+    # groups and movies are not offered as layers, they are always opened as images. Without this hunk a
+    # dropped file always replaces the shown image.
+    def _bfa_layer_files(self):
+        """The dropped files that can become layers: single image files. Empty when any dropped file belongs
+        to an image sequence or UDIM group (detected like execute() does) or is a movie."""
+        import re
+        regex_image = re.compile(
+            "(" + "|".join([re.escape(ext) for ext in bl_file_extensions_image_movie]) + ")$",
+            re.IGNORECASE,
+        )
+        regex_movie = re.compile(r"\.(avi|mov|mp4|mkv|mpg|mpeg|webm|m4v|flv|wmv|ogv|mxf)$", re.IGNORECASE)
+        regex_sequence = re.compile("(\\d+)(\\.[\\w\\d]+)$")
+        names = [f.name for f in self.files if regex_image.search(f.name)]
+        if any(regex_movie.search(n) for n in names):
+            return []
+        if self.use_sequence_detection or self.use_udim_detection:
+            groups = {}
+            for n in names:
+                m = regex_sequence.search(n)
+                if m:
+                    groups.setdefault((n[:len(n) - len(m.group(0))], m.group(2), len(m.group(1))), []).append(n)
+            if any(len(g) > 1 for g in groups.values()):
+                return []
+        return names
+
+    def _bfa_any_float(self):
+        """True when one of the dropped files loads as a float picture (EXR, HDR, 16-bit)."""
+        import os
+        for name in self._bfa_layer_files():
+            probe = None
+            try:
+                probe = bpy.data.images.load(os.path.join(self.directory, name), check_existing=False)
+                if probe.is_float:
+                    return True
+            except RuntimeError:
+                pass
+            finally:
+                if probe is not None:
+                    bpy.data.images.remove(probe)
+        return False
+
     def invoke(self, context, event):
         image = getattr(context.space_data, "image", None)
-        if image is None or self.as_layer or not hasattr(image, "bfa_layers"):
+        if image is None or self.as_layer or not hasattr(image, "bfa_layers") or not self._bfa_layer_files():
             return self.execute(context)
-        if image.bfa_layers.is_layered:
-            self.as_layer = True
+        if image.library is not None or image.source in {'TILED', 'VIEWER', 'SEQUENCE', 'MOVIE'} or \
+                image.type in {'RENDER_RESULT', 'COMPOSITING'}:
+            self.as_layer = False       # this image cannot get layers: open the files as images
             return self.execute(context)
 
         directory, names, relative = self.directory, [f.name for f in self.files], self.relative_path
+        # A float or 16-bit picture on an 8-bit image is converted with a loss (bright values, fine gradients):
+        # the menu says so on its first entry. Scripts call execute() directly and are not asked.
+        lossy = (not image.is_float) and self._bfa_any_float()
+        add_text = "Add as 8-bit Layer" if lossy else "Add as Layer"
 
         def draw_menu(menu, _context):
             layout = menu.layout
             layout.operator_context = 'EXEC_DEFAULT'
-            for text, icon, as_layer in (("Open Image", 'FILE_IMAGE', False), ("Add as Layer", 'RENDERLAYERS', True)):
+            for text, icon, as_layer in ((add_text, 'RENDERLAYERS', True), ("Open Image", 'FILE_IMAGE', False)):
                 op = layout.operator(IMAGE_OT_open_images.bl_idname, text=text, icon=icon)
                 op.directory = directory
                 op.relative_path = relative
@@ -280,17 +325,11 @@ class IMAGE_OT_open_images(Operator):
         if not self.directory or len(self.files) == 0:
             return {'CANCELLED'}
         # BFA - paint layers: add the files as layers of the shown image (converted to layered first when plain).
-        # Every layer is the native image.bfa_layer_new_from_image with its own undo step. Not for sequences or
-        # UDIM groups, those are always opened as images.
+        # Everything is checked before anything is changed, and the whole drop is one undo step. Without this
+        # hunk "Add as Layer" of the drop menu does nothing.
         image = getattr(context.space_data, "image", None)
         if self.as_layer and image is not None and hasattr(image, "bfa_layers"):
-            import os
-            if not image.bfa_layers.is_layered:
-                bpy.ops.image.bfa_make_layered(image=image.name)
-            for file in self.files:
-                bpy.ops.image.bfa_layer_new_from_image(
-                    image=image.name, filepath=os.path.join(self.directory, file.name))
-            return {'FINISHED'}
+            return self._bfa_add_as_layers(context, image)
         # BFA - end
         # List of files that are not part of an image sequence or UDIM group.
         files = []
@@ -349,6 +388,58 @@ class IMAGE_OT_open_images(Operator):
                 context.edit_image.name = "{:s}{:s}{:s}".format(seq["prefix"], ("#" * seq["frame_size"]), seq["ext"])
 
         return {'FINISHED'}
+
+
+    # BFA - paint layers: the "Add as Layer" path of the drop, see execute().
+    def _bfa_add_as_layers(self, context, image):
+        import os
+        names = self._bfa_layer_files()
+        if not names:
+            self.report({'ERROR'}, "Image sequences, UDIM images and movies cannot be added as layers")
+            return {'CANCELLED'}
+        if image.library is not None or image.source in {'TILED', 'VIEWER', 'SEQUENCE', 'MOVIE'} or \
+                image.type in {'RENDER_RESULT', 'COMPOSITING'}:
+            self.report({'ERROR'}, "This image cannot get layers")
+            return {'CANCELLED'}
+        paths = [os.path.join(self.directory, n) for n in names]
+        # Check every file first, so nothing is half done.
+        for path in paths:
+            if not os.path.isfile(path):
+                self.report({'ERROR'}, "File not found: " + os.path.basename(path))
+                return {'CANCELLED'}
+            probe = None
+            try:
+                probe = bpy.data.images.load(path, check_existing=False)
+                if probe.source != 'FILE' or probe.size[0] == 0 or probe.size[1] == 0:
+                    raise RuntimeError("it has no pixels")
+            except RuntimeError as ex:
+                self.report({'ERROR'}, "%s cannot be added as a layer: %s" % (os.path.basename(path), str(ex).strip()))
+                return {'CANCELLED'}
+            finally:
+                if probe is not None:
+                    bpy.data.images.remove(probe)
+        bpy.ops.image.bfa_undo_group_begin()
+        failed = None
+        try:
+            if not image.bfa_layers.is_layered:
+                bpy.ops.image.bfa_make_layered(image=image.name)
+            for path in paths:
+                bpy.ops.image.bfa_layer_new_from_image(image=image.name, filepath=path)
+        except RuntimeError as ex:
+            failed = str(ex).strip().splitlines()[-1]
+        finally:
+            pushed = bpy.ops.image.bfa_undo_group_end(name="Add Image as Layer")
+        if failed is not None:
+            # Never half done: go back to the state before the drop (the conversion to layered included).
+            if 'FINISHED' in pushed:
+                try:
+                    bpy.ops.ed.undo()
+                except RuntimeError:
+                    pass
+            self.report({'ERROR'}, "%s Nothing was changed. Use Open Image to open the file as an image instead." % failed)
+            return {'CANCELLED'}
+        return {'FINISHED'}
+    # BFA - end
 
 
 class IMAGE_FH_drop_handler(FileHandler):

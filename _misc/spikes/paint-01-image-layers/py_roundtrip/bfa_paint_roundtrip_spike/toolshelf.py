@@ -143,6 +143,23 @@ def from_3d_entries():
     ]
 
 
+def option_entries(option):
+    """The Paint Over buttons with one option set, for the dropdown next to the From 3D buttons and the
+    Paint Over menu. ``option`` is 'new_painting' (always start another painting) or 'into_current' (put the
+    picture into the open painting even when it already shows that painting). The operators carry no Adjust
+    Last Operation panel (they must not carry UNDO), so these entries are where the options are chosen;
+    Shift+click on the plain button is the shortcut for new_painting."""
+    suffix = "New Painting" if option == 'new_painting' else "Into Current Painting"
+    return [
+        OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Render (%s)" % suffix, icon='RENDER_RESULT',
+                      props={option: True}),
+        OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Composite (%s)" % suffix,
+                      icon='NODE_COMPOSITING', props={"source": 'COMPOSITE', option: True}),
+        OperatorEntry("bfa_paint.paint_over_viewport", text="Paint Over Viewport (%s)" % suffix, icon='VIEW3D',
+                      props={option: True}),
+    ]
+
+
 def to_3d_entries(context):
     """The send / remove buttons (tool shelf panel "Back to 3D" and the "Back to 3D" group of the menu): one
     button per target that sends, and once sent takes the painting away again (drawn pressed)."""
@@ -181,6 +198,8 @@ class IMAGE_PT_bfa_paint_over_from3d(Panel):
     def draw(self, context):
         entries = from_3d_entries()
         draw_entries(self.layout, context, entries[:3] + [Separator] + entries[3:])
+        # The small arrow: New Painting / Into Current Painting variants (no Adjust Last Operation panel).
+        self.layout.menu("IMAGE_MT_bfa_paint_over_options", text="", icon='DOWNARROW_HLT')
 
 
 class IMAGE_PT_bfa_paint_over_to3d(Panel):

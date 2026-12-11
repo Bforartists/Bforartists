@@ -1,4 +1,4 @@
-# Spike layer stack format (version 1)
+# Spike layer stack format (versions 1 and 2)
 
 Shared by every prototype in this folder, Python and C++. It is a spike format, not a final one.
 
@@ -61,15 +61,22 @@ or committed by `image.bfa_layer_set` right after), and its OpenRaster import bu
 group (`stack.py` `_write`, which keeps no unknown keys and no signature). The native reader accepts
 what they write:
 
-- Not layered (the image counts as a plain image): no group, `version` is not 1, `count` outside
+- Not layered (the image counts as a plain image): no group, `version` is not 1 or 2, `count` outside
   1..512, `layers` or one of the `L%03d` groups missing, or a layer without an `image` ID pointer.
   A null pointer stays as an empty slot.
 - Every other value that is missing or has a non-numeric type reads as its default; ints, bools,
   floats and doubles are interchangeable for numeric keys.
 - **Unknown keys are preserved**: keys of the group or of a layer group that the writer does not
   know are copied back when the native code rewrites the stack (a newer version, the Python
-  add-on's own per-layer data). `version` is written back as read. The `signature` key is dropped
+  add-on's own per-layer data). The `signature` key is dropped
   by every rewrite (a change makes it wrong) and written again only by `pack_stack` (see v1.2).
+- **The writer works in place.** `stack_write` keeps the `bfa_paint` and `layers` groups and every `L%03d` group of a
+  layer that still exists: it moves such a group to the new position (new key), updates its keys, and frees only
+  the groups of removed layers. That is what keeps `BfaPaintLayer` references valid, see "RNA access".
+- **`version`** is written by the native writer: 2 when the stack has at least one group, else 1. A reader that
+  knows only version 1 then refuses an image with groups (it counts as a plain image) instead of editing it and
+  damaging the nesting. A stack without groups stays version 1 and stays editable by old readers. Version 1 stacks
+  that already contain groups (written before this rule) are read normally and become version 2 at their next rewrite.
 
 ## v1.1 optional keys: layer placement
 
@@ -114,8 +121,8 @@ or rotated (they would land somewhere else than the cursor), and so is merging i
 
 ## v1.3 optional keys: layer groups
 
-Per entry, all optional (absent = a plain layer at the top level). The `version` stays 1: a reader from before
-groups still opens the stack and sees a flat list of the leaf layers in the right order.
+Per entry, all optional (absent = a plain layer at the top level). A stack that contains a group has `version` 2 (see
+"Reading and writing"): a reader from before groups does not open it.
 
 ```python
 "group": 1,        # int 0/1: this entry is a group (folder), not a layer
@@ -127,14 +134,13 @@ groups still opens the stack and sees a flat list of the leaf layers in the righ
   the group at index `g` with level `L` are the entries right before it whose level is above `L` (the block ends at
   `g - 1` and starts at the first index `s` such that every entry in `s .. g-1` has a level above `L`). The first
   entry after a child with a lower level must be its group, exactly one level up. A stack that breaks this (a hand
-  edited file) reads as a plain list: every level is taken as 0 and the groups as empty slots.
-- **A group has no pixels.** Its `image` is a null ID pointer (the native writer always stores the key), so a reader
-  from before groups treats it as an empty slot ("A null pointer stays as an empty slot") and skips it. The
-  layers keep their order, which is the order they are blended in. That reader does not know the group's opacity,
-  visibility or reference flag: it draws the layers of a hidden or faded group as if the group was neutral.
-  Python cannot store a null ID pointer, so a group written by a script (the OpenRaster import) has no `image` key;
-  the native reader accepts that for entries with `group` = 1, older readers do not (the stack counts as plain).
-  The first native rewrite adds the null pointer.
+  edited file, an older build) is repaired locally on reading: walking from the top, a level is clamped to the nearest
+  valid one (0 up to one above the innermost open group), so a bad entry moves next to its place and no group is
+  turned into a layer or dropped.
+- **A group has no pixels.** Its `image` is a null ID pointer (the native writer always stores the key). Python
+  cannot store a null ID pointer, so a group written by a script has no `image` key; the native reader accepts that
+  for entries with `group` = 1 and the first native rewrite adds the null pointer. A group that carries an image
+  anyway is read as a group, the image is ignored.
 - **Pass-through groups.** In this round a group is a "pass through" group: its `opacity` is multiplied into the
   opacity of every layer in it, its `visible` = 0 hides all of them, `reference` = 1 makes all of them reference,
   `locked` = 1 locks all of them, nested groups combine the same way (`Stack::effective_params`). The flatten and the
@@ -150,8 +156,15 @@ groups still opens the stack and sees a flat list of the leaf layers in the righ
 - **Paint target, flatten, lock** use the effective values: a layer in a hidden or locked group is hidden or locked.
 - The runtime signature and the stored `signature` mix `group` / `level` only for entries that have them, so a stack
   without groups hashes exactly as before.
-- OpenRaster: a group is a nested `<stack>` element (`isolation="auto"`, opacity, visibility, `bfa-expanded`,
-  `bfa-locked`, `bfa-reference`), children inside it, top first like everything in `stack.xml`.
+- OpenRaster: a group is a nested `<stack>` element with `composite-op="svg:src-over"` and `isolation="auto"`
+  (the spec's pass-through group), opacity, visibility, `bfa-expanded`, `bfa-locked`, `bfa-reference`, children inside
+  it, top first like everything in `stack.xml`. Reference layers and reference groups are written with
+  `visibility="hidden"` (our merged picture leaves them out, other programs would show them otherwise); the extra
+  attributes restore them. The active entry has `selected="true"`. On import a group that other programs would blend
+  isolated (`isolation` absent or `isolate`) with opacity below 1 or a composite-op other than src-over is imported
+  as a pass-through group and reported ("Group 'X' is blended differently than in the file"), and `selected="true"`
+  restores the active layer. The ORA import writes its groups the way the native writer does, as far as Python can
+  (no null image pointer, see above) and with `version` 2.
 
 ## RNA access (no mirror)
 
@@ -160,9 +173,15 @@ groups still opens the stack and sees a flat list of the leaf layers in the righ
 `is_group`, `expanded`, `level`, `index`, `parent`) are RNA structs whose data pointer is the IDProperty group `L%03d`
 of the image (owner = the image). Reads and writes touch the very keys above, so the native operators, the Python add-on
 and the UI all see the same data. The properties are not animatable (a keyframe would address a layer by its index).
-`layers[i].path_from_id()` is `bfa_layers.layers[i]`, so Copy Data Path and drivers work. A property edit made through
-a button is one memfile undo step (the parameters are ID properties); the stored flat goes out of date by the runtime
-signature and refreshes lazily.
+`layers[i].path_from_id()` is `bfa_layers.layers[i]`: Copy Data Path gives that index path, which is only valid until the
+next reorder, and drivers cannot use it for the same reason (the properties are not animatable, such an edit is
+refused cleanly). A property edit made through a button is one memfile undo step (the parameters are ID properties);
+the stored flat goes out of date by the runtime signature and refreshes lazily.
+
+A `BfaPaintLayer` reference stays valid while its layer exists: new layers, deleting other layers, moves and property
+changes rewrite the stack in place, and the reference follows its layer to the new index. It does not survive the
+removal of its layer, Flatten to Image, undo, or a file load; such a reference reads defaults and ignores writes
+instead of touching freed memory (a new layer allocated at the freed address is taken for the old one).
 
 ## The flat picture is refreshed lazily
 

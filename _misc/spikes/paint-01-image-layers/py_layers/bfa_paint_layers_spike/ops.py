@@ -53,10 +53,71 @@ def redraw():
         area.tag_redraw()
 
 
+_BLEND_ENUM = {0: 'MIX', 1: 'ADD', 2: 'SUBTRACT', 3: 'MULTIPLY', 4: 'LIGHTEN', 5: 'DARKEN',
+               8: 'OVERLAY', 9: 'HARD_LIGHT', 13: 'SCREEN', 18: 'DIFFERENCE', 19: 'EXCLUSION'}
+
+
+def _add_ora_entries(shown, temp):
+    """Add the layers and groups of the imported stack `temp` on top of `shown`, keeping the groups.
+    Walks the tree top-down (a group exists before its children) and bottom-first inside each group, with
+    native operators only. Layer references (BfaPaintLayer) stay valid while other layers are added, so
+    they are what remembers where the previous sibling is."""
+    entries = list(stack.layers(temp))
+    n = len(entries)
+    # Children of every group (storage index), and the top level, each bottom first.
+    children = {None: []}
+    open_groups = []                      # (level, storage index), walking from the top down
+    for i in range(n - 1, -1, -1):
+        L = entries[i]
+        while open_groups and open_groups[-1][0] >= L.level:
+            open_groups.pop()
+        parent = open_groups[-1][1] if open_groups else None
+        children.setdefault(parent, []).insert(0, i)
+        if L.is_group:
+            children.setdefault(i, [])
+            open_groups.append((L.level, i))
+    layers = shown.bfa_layers.layers
+    top_anchor = [layers[len(layers) - 1]]           # top entry of the shown stack at the start
+
+    def place(parent_ref, prev_ref):
+        """(above_index, sibling) for the next entry of a block."""
+        if prev_ref is not None:
+            return prev_ref.index, True
+        if parent_ref is not None:
+            return parent_ref.index, False          # the first child goes inside the group
+        return top_anchor[0].index, True
+
+    def walk(idxs, parent_ref):
+        prev = None
+        for i in idxs:
+            L = entries[i]
+            above, sibling = place(parent_ref, prev)
+            if L.is_group:
+                bpy.ops.image.bfa_layer_group_new(image=shown.name, name=L.name, above_index=above, sibling=sibling)
+            else:
+                if L.image is None:
+                    continue
+                bpy.ops.image.bfa_layer_new_from_image(
+                    image=shown.name, source=L.image.name, name=L.name, above_index=above, sibling=sibling)
+            ref = shown.bfa_layers.active
+            ref.opacity, ref.visible, ref.locked, ref.reference = L.opacity, bool(L.visible), bool(L.locked), bool(L.reference)
+            if not L.is_group:
+                ref.blend_mode = _BLEND_ENUM.get(int(L.blend), 'MIX')
+            else:
+                ref.expanded = bool(L.expanded)
+                walk(children.get(i, []), ref)
+            prev = ref
+        return prev
+
+    last = walk(children[None], None)
+    if last is not None:
+        shown.bfa_layers.active_index = last.index
+
+
 class BFAPL_OT_add_image(Operator):
     bl_idname = "bfa_pl.add_image"
     bl_label = "Add Image as Layer"
-    bl_description = "Add a picture file as a new layer (image.bfa_layer_new_from_image). It is resampled to the canvas size if it differs"
+    bl_description = "Add a picture file as a new layer. It is resized to the canvas and converted to the colour depth of the image"
     bl_options = {'REGISTER'}
     filepath: StringProperty(subtype='FILE_PATH')
     filter_image: BoolProperty(default=True, options={'HIDDEN'})
@@ -76,6 +137,7 @@ class BFAPL_OT_add_image(Operator):
         try:
             r = bpy.ops.image.bfa_layer_new_from_image(image=flat.name, filepath=self.filepath)
         except RuntimeError as e:
+            # The native operator already says why in plain words; the report keeps that text.
             self.report({'ERROR'}, str(e).strip().splitlines()[-1])
             return {'CANCELLED'}
         return {'FINISHED'} if 'FINISHED' in r else {'CANCELLED'}
@@ -132,6 +194,8 @@ class BFAPL_OT_import_ora(Operator):
         except Exception as e:
             self.report({'ERROR'}, str(e))
             return {'CANCELLED'}
+        for w in ora.warnings:
+            self.report({'WARNING'}, w)
         context.space_data.image = flat
         return {'FINISHED'}
 
@@ -178,21 +242,23 @@ class BFAPL_OT_open_ora(Operator):
             except Exception as e:
                 self.report({'ERROR'}, "%s: %s" % (f.name, e))
                 return {'CANCELLED'}
+            for w in ora.warnings:
+                self.report({'WARNING'}, w)
             if not (self.as_layers and shown is not None and stack.is_layered(shown)):
                 space.image = flat
                 continue
-            # Add as Layers: every layer of the file (groups are not kept, only their layers) becomes a layer of the
-            # shown image, resampled to its size. Each one is its own undo step of the native operator.
+            # Add as Layers: the layers and groups of the file are added on top of the shown image, resampled to
+            # its size and converted to its colour depth, as ONE undo step (the native layer operators are
+            # grouped by image.bfa_undo_group_begin/end, which push a single step at the end).
             try:
-                for L in list(stack.layers(flat)):
-                    if L.is_group or L.image is None:
-                        continue
-                    bpy.ops.image.bfa_layer_new_from_image(image=shown.name, source=L.image.name)
-                    new = shown.bfa_layers.active
-                    new.name, new.opacity, new.visible = L.name, L.opacity, bool(L.visible)
-                    new.blend_mode = {0: 'MIX', 1: 'ADD', 2: 'SUBTRACT', 3: 'MULTIPLY', 4: 'LIGHTEN', 5: 'DARKEN',
-                                      8: 'OVERLAY', 9: 'HARD_LIGHT', 13: 'SCREEN', 18: 'DIFFERENCE',
-                                      19: 'EXCLUSION'}.get(int(L.blend), 'MIX')
+                bpy.ops.image.bfa_undo_group_begin()
+                try:
+                    _add_ora_entries(shown, flat)
+                finally:
+                    bpy.ops.image.bfa_undo_group_end(name="Add OpenRaster Layers")
+            except RuntimeError as e:
+                self.report({'ERROR'}, "%s: %s" % (f.name, str(e).strip().splitlines()[-1]))
+                return {'CANCELLED'}
             finally:
                 imgs = [L.image for L in stack.layers(flat) if L.image is not None]
                 del flat["bfa_paint"]

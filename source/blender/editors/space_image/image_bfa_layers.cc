@@ -11,10 +11,11 @@
  *
  * Data model (see `_misc/spikes/paint-01-image-layers/FORMAT.md`): a "flat" Image carries the
  * ID property group `bfa_paint` that lists its layers; every layer is an ordinary Image datablock.
- * The flat's own buffer is the blended RESULT of the stack, kept so that materials, the compositor,
- * renders and plain Blender (which ignores `bfa_paint`) see the picture. The editor itself draws
- * the stack on the GPU (draw/engines/image/image_drawing_mode_layers.cc), so the flat only has to
- * be right when somebody other than the editor reads it. That gives the "out of date" rule below.
+ * The flat's own buffer is the blended RESULT of the stack, kept so that materials, the
+ * compositor, renders and plain Blender (which ignores `bfa_paint`) see the picture. The editor
+ * itself draws the stack on the GPU (draw/engines/image/image_drawing_mode_layers.cc), so the flat
+ * only has to be right when somebody other than the editor reads it. That gives the "out of date"
+ * rule below.
  *
  * Alpha convention (invariant everywhere in these files): float buffers are PREMULTIPLIED, byte
  * buffers are STRAIGHT, exactly as Blender stores them. Byte sRGB stacks are blended on the stored
@@ -22,26 +23,25 @@
  *
  * Out of date rule: a whole-image #flatten records, for the flat, (1) a runtime signature of the
  * stack (layer image session ids, visibility, reference, opacity, blend, transform), (2) a pixel
- * token per layer image, (3) the full update id of the flat's own buffer, and tags that buffer with
- * #FLATTENED_FLAG. #is_out_of_date compares all of it. The pixel token is the ImBuf's full update id
- * (replaced by every whole-buffer write: Python pixel writes, undo snapshots, resize) and its dirty
- * flag. The dirty flag is what notices a Python write into a layer image: the write leaves the
- * buffer dirty, a token recorded earlier says clean. A Python write into the flat itself replaces
- * the flat's full update id. A regenerated flat buffer (colour space change, reload, undo) has no
- * #FLATTENED_FLAG.
- * Parameter changes and memfile undo never flatten, they only make the signature differ;
- * #reflatten_all (lazy timer, before save, render, image save and pack) refreshes. A partial
- * flatten (stroke end) never records anything. Strokes of the editor change a layer by regions
- * only (no full-update id), the stroke end flattens the region itself.
+ * token per layer image, (3) the full update id of the flat's own buffer, and tags that buffer
+ * with #FLATTENED_FLAG. #is_out_of_date compares all of it. The pixel token is the ImBuf's full
+ * update id (replaced by every whole-buffer write: Python pixel writes, undo snapshots, resize)
+ * and its dirty flag. The dirty flag is what notices a Python write into a layer image: the write
+ * leaves the buffer dirty, a token recorded earlier says clean. A Python write into the flat
+ * itself replaces the flat's full update id. A regenerated flat buffer (colour space change,
+ * reload, undo) has no #FLATTENED_FLAG. Parameter changes and memfile undo never flatten, they
+ * only make the signature differ; #reflatten_all (lazy timer, before save, render, image save and
+ * pack) refreshes. A partial flatten (stroke end) never records anything. Strokes of the editor
+ * change a layer by regions only (no full-update id), the stroke end flattens the region itself.
  *
- * The pointer-free `signature` string in the group (layer image names, parameters and a checksum of
- * the packed bytes of every layer image and of the flat, see #persistent_signature) is written only
- * by #pack_stack: from the save callback, from the Layers panel's pack operator and from nothing
- * else. #IMAGE_OT_pack and Image.pack() store no signature (a flat packed that way and written
- * without the save callback is re-blended on load, which is always correct). After a file load a
- * flat is trusted only when the string matches the stack as loaded and the flat's pixels were saved
- * (packed), see #adopt_loaded_flats. Pixels changed by vanilla Blender (a layer painted and packed,
- * or the flat painted) change the checksum, so such a flat is re-blended.
+ * The pointer-free `signature` string in the group (layer image names, parameters and a checksum
+ * of the packed bytes of every layer image and of the flat, see #persistent_signature) is written
+ * only by #pack_stack: from the save callback, from the Layers panel's pack operator and from
+ * nothing else. #IMAGE_OT_pack and Image.pack() store no signature (a flat packed that way and
+ * written without the save callback is re-blended on load, which is always correct). After a file
+ * load a flat is trusted only when the string matches the stack as loaded and the flat's pixels
+ * were saved (packed), see #adopt_loaded_flats. Pixels changed by vanilla Blender (a layer painted
+ * and packed, or the flat painted) change the checksum, so such a flat is re-blended.
  *
  * Callers: paint_image_2d.cc (stroke redirect, #layer_region_painted, #layer_image_edited),
  * image_undo.cc, memfile_undo.cc, image_ops.cc / rna_image_api.cc / render_internal.cc (refresh
@@ -54,8 +54,8 @@
  * 3D texture painting on that layer image itself are not noticed (paint it in the Image Editor).
  */
 
-#include "BLI_math_base.hh"
 #include "BLI_listbase.hh"
+#include "BLI_math_base.hh"
 #include "BLI_rect.hh"
 #include "BLI_string.hh"
 #include "BLI_task.hh"
@@ -64,8 +64,8 @@
 #include "BKE_idprop.hh"
 #include "BKE_image.hh"
 #include "BKE_lib_id.hh"
-#include "BKE_report.hh"
 #include "BKE_main.hh"
+#include "BKE_report.hh"
 
 #include "DNA_ID.h"
 #include "DNA_image_types.h"
@@ -92,6 +92,7 @@
 
 #include "BLI_array.hh"
 #include "BLI_map.hh"
+#include "BLI_set.hh"
 
 #include <algorithm>
 #include <cmath>
@@ -105,7 +106,8 @@ namespace blender::ed::image_layers {
 /** \name Stack reader and writer
  * \{ */
 
-/** Child \a name of \a group when it has exactly \a type, else null (also for a null or non-group \a group). */
+/** Child \a name of \a group when it has exactly \a type, else null (also for a null or non-group
+ * \a group). */
 static const IDProperty *group_child(const IDProperty *group, const char *name, char type)
 {
   if (group == nullptr || group->type != IDP_GROUP) {
@@ -140,7 +142,8 @@ static int read_int(const IDProperty *group, const char *name, const int fallbac
   }
 }
 
-/** Float key \a name of \a group; \a fallback when absent or not numeric (Python writes doubles). */
+/** Float key \a name of \a group; \a fallback when absent or not numeric (Python writes doubles).
+ */
 static float read_float(const IDProperty *group, const char *name, const float fallback)
 {
   const IDProperty *p = IDP_GetPropertyFromGroup_null(group, name);
@@ -199,44 +202,30 @@ static void copy_unknown_keys(const IDProperty *group,
   for (const IDProperty &child : group->data.group) {
     if (!key_in(child.name, known)) {
       r_out.push_back(std::shared_ptr<IDProperty>(IDP_CopyProperty(&child),
-                                                   [](IDProperty *p) { IDP_FreeProperty(p); }));
+                                                  [](IDProperty *p) { IDP_FreeProperty(p); }));
     }
   }
 }
 
-/* A stack whose nesting does not hold together (written by a script, a hand edited file) must
- * still open: every entry with a level above 0 needs, after it, a group exactly one level up as
- * the first entry with a lower level. When one does not, the whole stack reads as flat (levels 0)
- * and the groups stay as empty slots. */
+/* A stack whose nesting does not hold together (written by a script, a hand edited file, an older
+ * build that inserted a layer between the children of a group) must still open, and must keep as
+ * much of its structure as possible: the repair is local. Walking from the top of the stack down,
+ * the levels allowed for an entry are 0 up to one above the innermost group still open; a level
+ * outside that range is clamped to the nearest valid one. A group is never turned into a layer and
+ * never dropped; the image pointer of a group (a group has none) is ignored. */
 static void sanitize_levels(Vector<Layer> &layers)
 {
-  bool ok = true;
-  for (const int64_t i : layers.index_range()) {
-    const int level = layers[i].level;
-    if (level == 0 && !layers[i].is_group) {
-      continue;
+  Vector<int> open; /* levels of the groups open at the current position, outermost first */
+  for (int64_t i = layers.size() - 1; i >= 0; i--) {
+    Layer &l = layers[i];
+    const int allowed = open.is_empty() ? 0 : open.last() + 1;
+    l.level = math::min(l.level, allowed);
+    while (!open.is_empty() && open.last() >= l.level) {
+      open.remove_last();
     }
-    if (layers[i].is_group && layers[i].image != nullptr) {
-      /* A group carries no image. */
-      ok = false;
-      break;
-    }
-    if (level == 0) {
-      continue;
-    }
-    int64_t j = i + 1;
-    while (j < layers.size() && layers[j].level >= level) {
-      j++;
-    }
-    if (j >= layers.size() || !layers[j].is_group || layers[j].level != level - 1) {
-      ok = false;
-      break;
-    }
-  }
-  if (!ok) {
-    for (Layer &l : layers) {
-      l.level = 0;
-      l.is_group = false;
+    if (l.is_group) {
+      l.image = nullptr;
+      open.append(l.level);
     }
   }
 }
@@ -256,7 +245,7 @@ bool stack_read(const Image *flat, Stack &r_stack)
   }
   r_stack.version = read_int(root, "version", 0);
   const int count = read_int(root, "count", 0);
-  if (r_stack.version != 1 || count <= 0 || count > 512) {
+  if (r_stack.version < 1 || r_stack.version > 2 || count <= 0 || count > 512) {
     return false;
   }
   const IDProperty *layers = group_child(root, "layers", IDP_GROUP);
@@ -268,9 +257,9 @@ bool stack_read(const Image *flat, Stack &r_stack)
     SNPRINTF(key, "L%03d", i);
     const IDProperty *lg = group_child(layers, key, IDP_GROUP);
     const IDProperty *img = group_child(lg, "image", IDP_ID);
-    /* A group needs no image pointer: Python cannot store a null ID pointer, so a group written by a
-     * script (the OpenRaster import) has none. The native writer always stores one (null), which is
-     * what keeps the group readable as an empty slot by a reader from before groups existed. */
+    /* A group needs no image pointer: Python cannot store a null ID pointer, so a group written by
+     * a script (the OpenRaster import) has none. The native writer always stores one (null), which
+     * is what keeps the group readable as an empty slot by a reader from before groups existed. */
     const bool entry_is_group = read_int(lg, "group", 0) != 0;
     /* A null ID pointer (layer image deleted) stays in the stack as an empty slot. */
     if ((img == nullptr && !entry_is_group) ||
@@ -280,6 +269,7 @@ bool stack_read(const Image *flat, Stack &r_stack)
       return false;
     }
     Layer l;
+    l.src = const_cast<IDProperty *>(lg);
     l.image = img ? reinterpret_cast<Image *>(IDP_ID_get(img)) : nullptr;
     if (const IDProperty *nm = group_child(lg, "name", IDP_STRING)) {
       l.name = IDP_string_get(nm);
@@ -312,82 +302,209 @@ bool stack_read(const Image *flat, Stack &r_stack)
   return true;
 }
 
+/* In place setters of the writer. An existing key of the right type is changed where it is, any
+ * other state of the key is replaced; they never touch the group itself. */
+static void set_int_key(IDProperty *group, const char *key, const int value)
+{
+  IDProperty *p = IDP_GetPropertyFromGroup(group, key);
+  if (p != nullptr && p->type == IDP_INT) {
+    IDP_int_set(p, value);
+    return;
+  }
+  IDP_ReplaceInGroup(group, IDP_NewInt(value, key));
+}
+
+static void set_double_key(IDProperty *group, const char *key, const double value)
+{
+  IDProperty *p = IDP_GetPropertyFromGroup(group, key);
+  if (p != nullptr && p->type == IDP_DOUBLE) {
+    IDP_double_set(p, value);
+    return;
+  }
+  IDPropertyTemplate dv = {};
+  dv.d = value;
+  IDP_ReplaceInGroup(group, IDP_New(IDP_DOUBLE, &dv, key));
+}
+
+/** Whole numbers stay ints (as the Python side writes them), anything else is a double. */
+static void set_num_key(IDProperty *group, const char *key, const float v)
+{
+  if (v == std::round(v) && std::abs(v) < 1e9f) {
+    set_int_key(group, key, int(v));
+  }
+  else {
+    set_double_key(group, key, double(v));
+  }
+}
+
+static void remove_key(IDProperty *group, const char *key)
+{
+  if (IDProperty *p = IDP_GetPropertyFromGroup(group, key)) {
+    IDP_FreeFromGroup(group, p);
+  }
+}
+
+/** Write the values of \a en into the layer group \a lg (new or reused). The user count of the
+ * layer image only changes when the image pointer does. */
+static void write_layer_values(IDProperty *lg, const Layer &en, const bool is_new)
+{
+  ID *id = en.image ? &en.image->id : nullptr;
+  const IDProperty *old_image = IDP_GetPropertyFromGroup(lg, "image");
+  if (old_image == nullptr || old_image->type != IDP_ID || IDP_ID_get(old_image) != id) {
+    IDPropertyTemplate idv = {};
+    idv.id = id;
+    IDP_ReplaceInGroup(lg, IDP_New(IDP_ID, &idv, "image"));
+  }
+  IDProperty *nm = IDP_GetPropertyFromGroup(lg, "name");
+  if (nm != nullptr && nm->type == IDP_STRING) {
+    IDP_AssignString(nm, en.name.c_str());
+  }
+  else {
+    IDP_ReplaceInGroup(lg, IDP_NewString(en.name.c_str(), "name"));
+  }
+  set_int_key(lg, "visible", en.visible ? 1 : 0);
+  set_int_key(lg, "locked", en.locked ? 1 : 0);
+  set_double_key(lg, "opacity", double(en.opacity));
+  set_int_key(lg, "blend", en.blend);
+  set_int_key(lg, "reference", en.reference ? 1 : 0);
+  set_num_key(lg, "offset_x", en.offset_x);
+  set_num_key(lg, "offset_y", en.offset_y);
+  /* Optional keys are written only when used, so a stack without them stays what it was. */
+  auto optional_num = [&](const char *key, const float v, const float neutral) {
+    if (v != neutral) {
+      set_num_key(lg, key, v);
+    }
+    else {
+      remove_key(lg, key);
+    }
+  };
+  optional_num("scale", en.scale, 1.0f);
+  optional_num("rotation", en.rotation, 0.0f);
+  optional_num("depth", en.depth, 0.0f);
+  if (en.is_group) {
+    set_int_key(lg, "group", 1);
+    set_int_key(lg, "expanded", en.expanded ? 1 : 0);
+  }
+  else {
+    remove_key(lg, "group");
+    remove_key(lg, "expanded");
+  }
+  if (en.level > 0) {
+    set_int_key(lg, "level", en.level);
+  }
+  else {
+    remove_key(lg, "level");
+  }
+  if (is_new) {
+    /* A reused group still holds the unknown keys it was read with. */
+    for (const std::shared_ptr<IDProperty> &x : en.extra) {
+      IDP_ReplaceInGroup(lg, IDP_CopyProperty(x.get()));
+    }
+  }
+}
+
 void stack_write(Image *flat, const Stack &st)
 {
   IDProperty *props = IDP_EnsureProperties(&flat->id);
   IDPropertyTemplate val = {};
-  IDProperty *bfa = IDP_New(IDP_GROUP, &val, "bfa_paint");
-  IDP_AddToGroup(bfa, IDP_NewInt(st.version, "version"));
-  IDP_AddToGroup(bfa, IDP_NewInt(st.active, "active"));
-  IDP_AddToGroup(bfa, IDP_NewInt(int(st.layers.size()), "count"));
-  IDProperty *layers = IDP_New(IDP_GROUP, &val, "layers");
+  IDProperty *bfa = IDP_GetPropertyFromGroup(props, "bfa_paint");
+  const bool fresh_root = bfa == nullptr || bfa->type != IDP_GROUP;
+  if (fresh_root) {
+    if (bfa != nullptr) {
+      IDP_FreeFromGroup(props, bfa);
+    }
+    bfa = IDP_New(IDP_GROUP, &val, "bfa_paint");
+    IDP_AddToGroup(props, bfa);
+  }
+  bool has_groups = false;
+  for (const Layer &en : st.layers) {
+    has_groups = has_groups || en.is_group;
+  }
+  set_int_key(bfa, "version", has_groups ? 2 : 1);
+  set_int_key(bfa, "active", st.active);
+  set_int_key(bfa, "count", int(st.layers.size()));
+  remove_key(bfa, "signature");
+  if (fresh_root) {
+    for (const std::shared_ptr<IDProperty> &x : st.extra) {
+      IDP_ReplaceInGroup(bfa, IDP_CopyProperty(x.get()));
+    }
+  }
+  IDProperty *layers = IDP_GetPropertyFromGroup(bfa, "layers");
+  if (layers == nullptr || layers->type != IDP_GROUP) {
+    if (layers != nullptr) {
+      IDP_FreeFromGroup(bfa, layers);
+    }
+    layers = IDP_New(IDP_GROUP, &val, "layers");
+    IDP_AddToGroup(bfa, layers);
+  }
+
+  /* Take every entry group out of `layers` (unlinked, not freed), then link them back in the new
+   * order under their new keys. A group nobody claims is freed last: its layer image loses the
+   * user the stack held. Names are compared only after all are unlinked, so a key can move to a
+   * group that is still holding it. */
+  Vector<IDProperty *> old_groups;
+  for (IDProperty &child : layers->data.group) {
+    old_groups.append(&child);
+  }
+  for (IDProperty *g : old_groups) {
+    IDP_RemoveFromGroup(layers, g);
+  }
+  Set<IDProperty *> unclaimed;
+  for (IDProperty *g : old_groups) {
+    unclaimed.add(g);
+  }
   for (const int64_t i : st.layers.index_range()) {
     const Layer &en = st.layers[i];
-    char key[16];
-    SNPRINTF(key, "L%03d", int(i));
-    IDProperty *lg = IDP_New(IDP_GROUP, &val, key);
-    IDPropertyTemplate idv = {};
-    idv.id = en.image ? &en.image->id : nullptr;
-    IDP_AddToGroup(lg, IDP_New(IDP_ID, &idv, "image"));
-    IDP_AddToGroup(lg, IDP_NewString(en.name.c_str(), "name"));
-    IDP_AddToGroup(lg, IDP_NewInt(en.visible ? 1 : 0, "visible"));
-    IDP_AddToGroup(lg, IDP_NewInt(en.locked ? 1 : 0, "locked"));
-    IDPropertyTemplate dv = {};
-    dv.d = double(en.opacity);
-    IDP_AddToGroup(lg, IDP_New(IDP_DOUBLE, &dv, "opacity"));
-    IDP_AddToGroup(lg, IDP_NewInt(en.blend, "blend"));
-    IDP_AddToGroup(lg, IDP_NewInt(en.reference ? 1 : 0, "reference"));
-    /* Whole numbers stay ints (as the Python side writes them), anything else is a double. */
-    auto add_num = [&](float v, const char *k) {
-      if (v == std::round(v) && std::abs(v) < 1e9f) {
-        IDP_AddToGroup(lg, IDP_NewInt(int(v), k));
-      }
-      else {
-        IDPropertyTemplate nv = {};
-        nv.d = double(v);
-        IDP_AddToGroup(lg, IDP_New(IDP_DOUBLE, &nv, k));
-      }
-    };
-    add_num(en.offset_x, "offset_x");
-    add_num(en.offset_y, "offset_y");
-    if (en.scale != 1.0f) {
-      add_num(en.scale, "scale");
+    IDProperty *lg = nullptr;
+    bool is_new = true;
+    if (en.src != nullptr && unclaimed.remove(en.src)) {
+      lg = en.src;
+      is_new = false;
     }
-    if (en.rotation != 0.0f) {
-      add_num(en.rotation, "rotation");
+    else {
+      lg = IDP_New(IDP_GROUP, &val, "L000");
     }
-    if (en.depth != 0.0f) {
-      add_num(en.depth, "depth");
-    }
-    /* Group keys are written only when used, so a stack without groups stays what it was. */
-    if (en.is_group) {
-      IDP_AddToGroup(lg, IDP_NewInt(1, "group"));
-      IDP_AddToGroup(lg, IDP_NewInt(en.expanded ? 1 : 0, "expanded"));
-    }
-    if (en.level > 0) {
-      IDP_AddToGroup(lg, IDP_NewInt(en.level, "level"));
-    }
-    for (const std::shared_ptr<IDProperty> &x : en.extra) {
-      IDP_AddToGroup(lg, IDP_CopyProperty(x.get()));
-    }
+    SNPRINTF(lg->name, "L%03d", int(i));
+    write_layer_values(lg, en, is_new);
     IDP_AddToGroup(layers, lg);
   }
-  IDP_AddToGroup(bfa, layers);
-  for (const std::shared_ptr<IDProperty> &x : st.extra) {
-    IDP_AddToGroup(bfa, IDP_CopyProperty(x.get()));
+  for (IDProperty *g : unclaimed) {
+    IDP_FreeProperty(g);
   }
-  /* New group first (takes its user counts), then drop the old one. */
-  IDProperty *old = IDP_GetPropertyFromGroup(props, "bfa_paint");
-  if (old) {
-    IDP_FreeFromGroup(props, old);
-  }
-  IDP_AddToGroup(props, bfa);
 }
 
 bool is_layered(const Image *image)
 {
-  Stack stack;
-  return stack_read(image, stack);
+  const IDProperty *root = stack_root(image);
+  if (root == nullptr) {
+    return false;
+  }
+  const int version = read_int(root, "version", 0);
+  const int count = read_int(root, "count", 0);
+  if (version < 1 || version > 2 || count <= 0 || count > 512) {
+    return false;
+  }
+  const IDProperty *layers = group_child(root, "layers", IDP_GROUP);
+  if (layers == nullptr) {
+    return false;
+  }
+  char key[16];
+  SNPRINTF(key, "L%03d", 0);
+  if (group_child(layers, key, IDP_GROUP) == nullptr) {
+    return false;
+  }
+  SNPRINTF(key, "L%03d", count - 1);
+  return group_child(layers, key, IDP_GROUP) != nullptr;
+}
+
+int layer_level_of_group(const IDProperty *group)
+{
+  return math::max(read_int(group, "level", 0), 0);
+}
+
+bool layer_is_group(const IDProperty *group)
+{
+  return read_int(group, "group", 0) != 0;
 }
 
 IDProperty *stack_root(const Image *flat)
@@ -412,10 +529,15 @@ IDProperty *layer_group_at(const Image *flat, const int index)
 
 int layer_index_of_group(const Image *flat, const IDProperty *group)
 {
-  const int count = read_int(stack_root(flat), "count", 0);
-  for (int i = 0; i < count; i++) {
-    if (layer_group_at(flat, i) == group) {
-      return i;
+  const IDProperty *layers = group_child(stack_root(flat), "layers", IDP_GROUP);
+  if (layers == nullptr || group == nullptr) {
+    return -1;
+  }
+  /* Pointer comparison only: \a group may be a reference that outlived its layer (never read). */
+  for (const IDProperty &child : layers->data.group) {
+    if (&child == group) {
+      int index = 0;
+      return (child.name[0] == 'L' && sscanf(child.name + 1, "%d", &index) == 1) ? index : -1;
     }
   }
   return -1;
@@ -574,7 +696,8 @@ bool node_move(Stack &st, const int from, const int target, const NodeDrop where
 /** \name Target / compatibility
  * \{ */
 
-/* A layer can be painted (and merged) only when it matches the flat in size and byte/float type. */
+/* A layer can be painted (and merged) only when it matches the flat in size and byte/float type.
+ */
 bool layer_compatible(Image *flat, Image *layer)
 {
   if (flat == nullptr || layer == nullptr || flat == layer) {
@@ -613,7 +736,7 @@ Image *paint_target(Image *flat, const char **r_error)
     *r_error = "Active layer has no image";
   }
   else if (l.image == flat) {
-    *r_error = "Active layer is the flat image itself";
+    *r_error = "This is a layered image: paint or edit one of its layers";
   }
   else if (eff.locked) {
     *r_error = "Active layer is locked";
@@ -706,9 +829,10 @@ bool composites_as_mix(const int mode)
 }
 
 /* Bit in ImBuf::userflags set on a flat buffer by a whole-image #flatten. A regenerated buffer
- * (colour space change, reload, undo) is a new ImBuf and does not carry it, so #is_out_of_date says
- * "stale" even when the stack signature is unchanged. Defined here and not in IMB_imbuf_types.hh to
- * avoid rebuilding everything that includes it; move it there when this leaves the prototype. */
+ * (colour space change, reload, undo) is a new ImBuf and does not carry it, so #is_out_of_date
+ * says "stale" even when the stack signature is unchanged. Defined here and not in
+ * IMB_imbuf_types.hh to avoid rebuilding everything that includes it; move it there when this
+ * leaves the prototype. */
 static constexpr int FLATTENED_FLAG = 1 << 20;
 
 /** FNV-1a style mixing of 64 bit words. */
@@ -762,8 +886,9 @@ struct Hasher {
   }
 };
 
-/** Hash of the packed bytes of \a image (every view and tile), 0 when it has none. Detects pixels that
- * changed while the stack parameters did not: vanilla Blender painted a layer or the flat and packed it. */
+/** Hash of the packed bytes of \a image (every view and tile), 0 when it has none. Detects pixels
+ * that changed while the stack parameters did not: vanilla Blender painted a layer or the flat and
+ * packed it. */
 static uint64_t packed_checksum(const Image *image)
 {
   if (image == nullptr) {
@@ -780,10 +905,10 @@ static uint64_t packed_checksum(const Image *image)
   return any ? h.h : 0;
 }
 
-/** Pointer-free signature of a stack: layer image NAMES, every parameter that changes the flattened
- * result (not locked/active/display names) and the checksum of the packed bytes of the flat and of
- * each layer image. Stored in the group so a loaded file can tell whether its flat picture belongs
- * to its stack and to those very pixels. Hex string of a 64 bit hash. */
+/** Pointer-free signature of a stack: layer image NAMES, every parameter that changes the
+ * flattened result (not locked/active/display names) and the checksum of the packed bytes of the
+ * flat and of each layer image. Stored in the group so a loaded file can tell whether its flat
+ * picture belongs to its stack and to those very pixels. Hex string of a 64 bit hash. */
 static std::string persistent_signature(const Image *flat, const Stack &stack)
 {
   Hasher h;
@@ -801,8 +926,8 @@ static std::string persistent_signature(const Image *flat, const Stack &stack)
 
 /** What is known about the pixels of one layer image at the last whole flatten. #id is the unique
  * id every ImBuf gets when it is allocated (ImBuf::full_update_changeset_id) and that every whole
- * buffer write (Python pixels, undo snapshot, resize) replaces by a new one: -1 = the buffer was not
- * loaded. #dirty is the buffer's "edited since loaded or packed" flag. */
+ * buffer write (Python pixels, undo snapshot, resize) replaces by a new one: -1 = the buffer was
+ * not loaded. #dirty is the buffer's "edited since loaded or packed" flag. */
 struct PixelToken {
   int64_t id = -1;
   bool dirty = false;
@@ -853,9 +978,10 @@ static Map<uint32_t, Vector<PixelToken>> &flatten_tokens()
   return map;
 }
 
-/** True when a layer buffer was replaced or edited since the tokens were recorded. A buffer that was
- * not loaded then adopts its first loaded state, unless that already has edits (dirty). A buffer that is
- * not loaded now cannot have changed. A buffer that turned dirty is a stroke or a script write. */
+/** True when a layer buffer was replaced or edited since the tokens were recorded. A buffer that
+ * was not loaded then adopts its first loaded state, unless that already has edits (dirty). A
+ * buffer that is not loaded now cannot have changed. A buffer that turned dirty is a stroke or a
+ * script write. */
 static bool tokens_changed(const Stack &stack, Vector<PixelToken> &recorded)
 {
   const Vector<PixelToken> now = pixel_tokens(stack);
@@ -889,7 +1015,8 @@ static Map<uint32_t, int64_t> &flatten_flat_ids()
   return map;
 }
 
-/** Runtime signature of the stack at the last whole flatten of each flat image (by session uid). */
+/** Runtime signature of the stack at the last whole flatten of each flat image (by session uid).
+ */
 static Map<uint32_t, uint64_t> &flatten_signatures()
 {
   static Map<uint32_t, uint64_t> map;
@@ -948,8 +1075,8 @@ static const float *srgb_decode_table()
 
 /* Fills Src::m: the matrix from a flat pixel position to the layer pixel position, the INVERSE of
  * the placement the GPU path applies to the layer (image_drawing_mode_layers.cc builds the matrix
- * from flat uv to layer uv by the same chain: lower left corner on the flat's origin, offset in flat
- * pixels, scale and rotation about the layer centre). */
+ * from flat uv to layer uv by the same chain: lower left corner on the flat's origin, offset in
+ * flat pixels, scale and rotation about the layer centre). */
 static void src_setup_transform(Src &s, const Layer &l, const ImBuf *fb, const bool srgb_stack)
 {
   s.lw = s.ibuf->x;
@@ -1085,8 +1212,8 @@ static bool build_srcs(Image *flat,
                        const char **r_error)
 {
   const bool is_float = fb->float_data() != nullptr;
-  const bool srgb_stack = !is_float &&
-                          IMB_colormanagement_space_is_scene_linear_srgb(fb->byte_buffer.colorspace);
+  const bool srgb_stack = !is_float && IMB_colormanagement_space_is_scene_linear_srgb(
+                                           fb->byte_buffer.colorspace);
   r_non_null = 0;
   for (const Layer &l : layers) {
     if (l.image == nullptr || l.image == flat) {
@@ -1257,7 +1384,9 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
     return false;
   }
   ImBuf *fb = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
-  if (fb == nullptr || fb->channels != 4 || (fb->float_data() == nullptr && fb->byte_data() == nullptr)) {
+  if (fb == nullptr || fb->channels != 4 ||
+      (fb->float_data() == nullptr && fb->byte_data() == nullptr))
+  {
     BKE_image_release_ibuf(flat, fb, nullptr);
     err = "Image has no buffer";
     return false;
@@ -1302,9 +1431,9 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
   release_srcs(srcs);
   BKE_image_release_ibuf(flat, fb, nullptr);
 
-  /* A partial flatten (stroke end, undo of a stroke) refreshes only its rectangle. It must not turn
-   * an out of date flat into an up to date one, so the signatures are only recorded by a whole
-   * image flatten. */
+  /* A partial flatten (stroke end, undo of a stroke) refreshes only its rectangle. It must not
+   * turn an out of date flat into an up to date one, so the signatures are only recorded by a
+   * whole image flatten. */
   if (whole) {
     flatten_signatures().add_overwrite(flat->id.session_uid, runtime_signature(stack));
     flatten_tokens().add_overwrite(flat->id.session_uid, pixel_tokens(stack));
@@ -1343,7 +1472,8 @@ bool merge_layers(Image *flat, const Layer &low, const Layer &top, const char **
   return ok;
 }
 
-/* Another stack may use the same layer image: re-blend those flats too (rectangle in layer pixels). */
+/* Another stack may use the same layer image: re-blend those flats too (rectangle in layer
+ * pixels). */
 void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect)
 {
   if (bmain == nullptr || layer == nullptr) {
@@ -1370,8 +1500,9 @@ void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect)
   }
 }
 
-/* Out of date = never flattened, or the stack differs from the last whole flatten, or the buffer is
- * not the one that flatten wrote (undo/reload regenerated it). Cheap: a hash and a flag test. */
+/* Out of date = never flattened, or the stack differs from the last whole flatten, or the buffer
+ * is not the one that flatten wrote (undo/reload regenerated it). Cheap: a hash and a flag test.
+ */
 bool is_out_of_date(Image *flat)
 {
   Stack stack;
@@ -1403,8 +1534,8 @@ void mark_out_of_date(Image *flat)
   flatten_flat_ids().remove(flat->id.session_uid);
 }
 
-/* The one place that actually refreshes stale flats. Called by the lazy timer, before save, render,
- * image save and pack. */
+/* The one place that actually refreshes stale flats. Called by the lazy timer, before save,
+ * render, image save and pack. */
 int reflatten_all(Main *bmain, ReportList *reports)
 {
   if (bmain == nullptr) {
@@ -1468,11 +1599,27 @@ static void pack_for_save(Image *im)
   BKE_image_memorypack(im);
 }
 
+/* A float flat that is packed as EXR comes back through the image loader, which premultiplies a
+ * file whose alpha mode is Straight (the default of a new float image) a second time. Float
+ * buffers here are premultiplied (header), so a float flat must say Premultiplied, as its layer
+ * images do. */
+static bool float_flat_needs_premul(Image *flat)
+{
+  ImBuf *ibuf = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
+  const bool needs = ibuf != nullptr && ibuf->float_data() != nullptr &&
+                     flat->alpha_mode != IMA_ALPHA_PREMUL;
+  BKE_image_release_ibuf(flat, ibuf, nullptr);
+  return needs;
+}
+
 void pack_stack(Image *flat)
 {
   Stack stack;
   if (!stack_read(flat, stack)) {
     return;
+  }
+  if (float_flat_needs_premul(flat)) {
+    flat->alpha_mode = IMA_ALPHA_PREMUL;
   }
   if (is_out_of_date(flat)) {
     flatten(flat, nullptr);
@@ -1483,10 +1630,11 @@ void pack_stack(Image *flat)
       pack_for_save(l.image);
     }
   }
-  /* The signature says "the packed pixels of the flat belong to this stack". It is stored here, when
-   * the pixels are serialised, and not at every flatten: a flat that is flattened after it was packed
-   * and then written without a pack (no save hook, e.g. bpy.data.libraries.write) has no matching
-   * signature and is re-blended on load. A flat that could not be refreshed gets none. */
+  /* The signature says "the packed pixels of the flat belong to this stack". It is stored here,
+   * when the pixels are serialised, and not at every flatten: a flat that is flattened after it
+   * was packed and then written without a pack (no save hook, e.g. bpy.data.libraries.write) has
+   * no matching signature and is re-blended on load. A flat that could not be refreshed gets none.
+   */
   if (!is_out_of_date(flat)) {
     store_signature(flat, stack);
   }
@@ -1505,11 +1653,11 @@ void prepare_for_save(Main *bmain)
 }
 
 /* After a file load. A flat picture is trusted when the signature stored with it matches its stack
- * (so the pixels packed with it belong to this very stack) and its pixels come from the file (packed): its
- * runtime signature is recorded and its buffer tagged, without it every load would re-blend every
- * layered picture. Every other flat (no or different signature: written by a script, saved without
- * the save callback, packed pixels changed by vanilla Blender; or a generated picture, whose pixels
- * are blank after a load) is re-blended at once. */
+ * (so the pixels packed with it belong to this very stack) and its pixels come from the file
+ * (packed): its runtime signature is recorded and its buffer tagged, without it every load would
+ * re-blend every layered picture. Every other flat (no or different signature: written by a
+ * script, saved without the save callback, packed pixels changed by vanilla Blender; or a
+ * generated picture, whose pixels are blank after a load) is re-blended at once. */
 void adopt_loaded_flats(Main *bmain)
 {
   /* The maps are keyed by session uids of the previous file. */
@@ -1522,9 +1670,11 @@ void adopt_loaded_flats(Main *bmain)
     if (flat.id.properties == nullptr || !stack_read(&flat, stack)) {
       continue;
     }
+    /* A float flat saved with alpha mode Straight (an older save) came back premultiplied twice.
+     */
     const bool trusted = !stack.signature.empty() &&
                          stack.signature == persistent_signature(&flat, stack) &&
-                         BKE_image_has_packedfile(&flat);
+                         BKE_image_has_packedfile(&flat) && !float_flat_needs_premul(&flat);
     if (!trusted) {
       const char *err = nullptr;
       if (!flatten(&flat, nullptr, &err)) {
@@ -1645,7 +1795,8 @@ void layer_region_painted(bContext *C, Image *flat, Image *layer, const rcti &re
   request_lazy_refresh(C);
 }
 
-/** Test operator: re-blend the named (or the editor's) layered image, whole or only a rectangle. */
+/** Test operator: re-blend the named (or the editor's) layered image, whole or only a rectangle.
+ */
 static wmOperatorStatus bfa_layers_flatten_exec(bContext *C, wmOperator *op)
 {
   Image *flat = nullptr;
@@ -1688,13 +1839,16 @@ void IMAGE_OT_bfa_layers_flatten(wmOperatorType *ot)
   ot->name = "Flatten Paint Layers";
   ot->idname = "IMAGE_OT_bfa_layers_flatten";
   ot->description =
-      "Re-blend the layers of a layered image into its stored picture (the whole picture, or only "
-      "a rectangle). The picture refreshes itself when needed, this is a test and script aid";
+      "Re-blend the layers of a layered image into its picture (the whole picture, or only a "
+      "rectangle). Internal: the picture refreshes itself when needed, tests and scripts call "
+      "this";
   ot->exec = ed::image_layers::bfa_layers_flatten_exec;
   ot->flag = OPTYPE_INTERNAL;
-  RNA_def_string(ot->srna, "image", nullptr, MAX_ID_NAME, "Image", "Name of the flat image");
-  RNA_def_int(ot->srna, "x", 0, 0, INT_MAX, "X", "", 0, INT_MAX);
-  RNA_def_int(ot->srna, "y", 0, 0, INT_MAX, "Y", "", 0, INT_MAX);
+  RNA_def_string(ot->srna, "image", nullptr, MAX_ID_NAME, "Image", "Name of the layered image");
+  RNA_def_int(
+      ot->srna, "x", 0, 0, INT_MAX, "X", "Left edge of the rectangle in pixels", 0, INT_MAX);
+  RNA_def_int(
+      ot->srna, "y", 0, 0, INT_MAX, "Y", "Bottom edge of the rectangle in pixels", 0, INT_MAX);
   RNA_def_int(ot->srna, "width", 0, 0, INT_MAX, "Width", "0 = whole image", 0, INT_MAX);
   RNA_def_int(ot->srna, "height", 0, 0, INT_MAX, "Height", "0 = whole image", 0, INT_MAX);
 }

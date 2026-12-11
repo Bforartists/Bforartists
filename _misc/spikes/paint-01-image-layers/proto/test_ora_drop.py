@@ -41,8 +41,8 @@ def gen():
     n0 = len(target.bfa_layers.layers)
     with ctx():
         r = bpy.ops.bfa_pl.open_ora(directory=TMP, files=[{"name": "drop.ora"}], as_layers=True)
-    leaves = sum(1 for l in img.bfa_layers.layers if not l.is_group)
-    T.check("add as layers: the file's layers are appended to the stack", 'FINISHED' in r and len(target.bfa_layers.layers) == n0 + leaves, "%d -> %d (+%d expected)" % (n0, len(target.bfa_layers.layers), leaves))
+    leaves = len(img.bfa_layers.layers)      # layers and groups: the groups are kept
+    T.check("add as layers: the file's layers and groups are appended to the stack", 'FINISHED' in r and len(target.bfa_layers.layers) == n0 + leaves, "%d -> %d (+%d expected)" % (n0, len(target.bfa_layers.layers), leaves))
     T.check("no temporary images left", not any(i.name.startswith("drop") and i is not img and not i.name.startswith(".") for i in bpy.data.images if i.name.startswith("drop.") ) , [i.name for i in bpy.data.images])
 
 

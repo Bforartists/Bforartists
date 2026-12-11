@@ -320,7 +320,6 @@ wmDrag *WM_drag_data_create(bContext *C, int icon, eWM_DragDataType type, void *
       }
       break;
     case WM_DRAG_GREASE_PENCIL_LAYER:
-    case WM_DRAG_BFA_IMAGE_LAYER: /* BFA - paint layers: owned by the drag like the GP layer data */
     case WM_DRAG_ASSET:
     case WM_DRAG_ASSET_CATALOG:
       /* Move ownership of poin to wmDrag. */

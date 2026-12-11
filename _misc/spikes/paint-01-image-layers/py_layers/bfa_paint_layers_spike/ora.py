@@ -13,10 +13,17 @@ temp file (Image.save), so float layers lose range above 1.0 (the format has no 
 Notes on what is stored:
   * stack.xml lists layers top first.
   * Blend: Mix = svg:src-over, Add = svg:plus, Multiply = svg:multiply. Others are written as src-over.
-  * visibility="hidden" for hidden layers. Reference layers are written hidden with the extra
-    attribute bfa-reference="1" (other programs ignore unknown attributes) so a round trip restores them.
+  * visibility="hidden" for hidden layers. Reference layers AND reference groups are written hidden with
+    the extra attribute bfa-reference="1" (other programs ignore unknown attributes) so a round trip
+    restores them, and so other programs do not show what our merged picture leaves out.
+  * Groups are nested <stack> elements with composite-op="svg:src-over" and isolation="auto": the spec's
+    pass-through group, which is what our groups are (opacity multiplies into the layers, no isolated
+    blending). The active entry is written with selected="true".
   * locked layers get edit-locked="true" (Krita/GIMP style), bfa-locked="1" is also written.
-Import: creates a new flat image (canvas size from <image w h>), layers placed at x,y on the canvas
+Import: groups of other programs are isolated by default (isolation absent or "isolate"), ours are
+pass-through: a group with opacity below 1 or a composite-op other than src-over is imported as a
+pass-through group and listed in `warnings` ("Group 'X' is blended differently than in the file").
+selected="true" restores the active layer. Creates a new flat image (canvas size from <image w h>), layers placed at x,y on the canvas
 (layers are cropped or padded to the canvas, v1 stacks need the canvas size).
 """
 import os
@@ -36,6 +43,7 @@ OP_TO_BLEND = {"svg:src-over": stack.MIX, "svg:plus": stack.ADD, "svg:multiply":
                "svg:hard-light": 9, "svg:difference": 18, "svg:exclusion": 19}
 BLEND_TO_OP = {v: k for k, v in OP_TO_BLEND.items()}
 TMP_ROOT = None   # tests set this to keep temp files on a known drive
+warnings = []     # messages of the last import_ora call, read by the operators to report them
 
 
 def _tmpdir():
@@ -95,6 +103,7 @@ def export_ora(flat, filepath):
     tmp = _tmpdir()
     try:
         ls = list(stack.layers(flat))
+        active = stack.active_index(flat)
         root = ET.Element("image", {"version": "0.0.3", "w": str(w), "h": str(h)})
         st = ET.SubElement(root, "stack")
         datas = {}
@@ -107,13 +116,16 @@ def export_ora(flat, filepath):
             parent = open_groups[-1][1] if open_groups else st
             if L.is_group:
                 at = {"name": L.name, "opacity": "%g" % L.opacity,
-                      "visibility": "visible" if L.visible else "hidden",
+                      "visibility": "visible" if (L.visible and not L.reference) else "hidden",
+                      "composite-op": "svg:src-over",
                       "isolation": "auto",          # pass-through group, see FORMAT.md v1.3
                       "bfa-expanded": "1" if L.expanded else "0"}
                 if L.locked:
                     at["bfa-locked"] = "1"
                 if L.reference:
                     at["bfa-reference"] = "1"
+                if L.index == active:
+                    at["selected"] = "true"
                 open_groups.append((L.level, ET.SubElement(parent, "stack", at)))
                 continue
             src = "data/layer%d.png" % L.index
@@ -126,6 +138,8 @@ def export_ora(flat, filepath):
                 at["bfa-locked"] = "1"
             if L.reference:
                 at["bfa-reference"] = "1"
+            if L.index == active:
+                at["selected"] = "true"
             ET.SubElement(parent, "layer", at)
         # BFA - paint layers spike: the merged image is the natively refreshed flat (same result as the
         # editor shows), not a second blend in numpy.
@@ -152,6 +166,7 @@ def export_ora(flat, filepath):
 
 def import_ora(filepath, name=None, float_buffer=False):
     tmp = _tmpdir()
+    del warnings[:]
     try:
         with zipfile.ZipFile(filepath) as z:
             if z.read("mimetype").decode().strip() != "image/openraster":
@@ -181,9 +196,13 @@ def import_ora(filepath, name=None, float_buffer=False):
         ents = []
         for i, (kind, el, data, level) in enumerate(items):          # bottom first
             if kind == "group":
+                if el.get("isolation", "isolate") != "auto" and (
+                        float(el.get("opacity", 1.0)) < 1.0 or el.get("composite-op", "svg:src-over") != "svg:src-over"):
+                    warnings.append("Group '%s' is blended differently than in the file" % (el.get("name") or "Group"))
                 ents.append({"image": None, "name": el.get("name") or "Group", "group": 1, "level": level,
                              "expanded": 0 if el.get("bfa-expanded") == "0" else 1,
-                             "visible": 0 if el.get("visibility", "visible") == "hidden" else 1,
+                             "visible": 0 if (el.get("visibility", "visible") == "hidden" and
+                                              el.get("bfa-reference") != "1") else 1,
                              "locked": 1 if el.get("bfa-locked") == "1" else 0,
                              "reference": 1 if el.get("bfa-reference") == "1" else 0,
                              "opacity": float(el.get("opacity", 1.0))})
@@ -216,7 +235,9 @@ def import_ora(filepath, name=None, float_buffer=False):
                 "blend": OP_TO_BLEND.get(el.get("composite-op", "svg:src-over"), stack.MIX),
                 "level": level,
             })
-        stack._write(flat, ents, max(i for i, e in enumerate(ents) if e.get("image") is not None))
+        selected = [i for i, (kind, el, _d, _l) in enumerate(items) if el.get("selected") == "true"]
+        top_layer = max(i for i, e in enumerate(ents) if e.get("image") is not None)
+        stack._write(flat, ents, selected[0] if selected else top_layer)
         stack.flatten(flat)      # native flatten; also records the stack so the picture counts as up to date
         return flat
     finally:

@@ -63,13 +63,14 @@ bl_info = {
     "category": "Paint",
 }
 
+import json
 import math
 import os
 import warnings
 
 import bpy
 from bpy.app.handlers import persistent
-from bpy.props import BoolProperty, EnumProperty, FloatProperty, PointerProperty, StringProperty
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, PointerProperty, StringProperty
 from mathutils import Matrix, Vector
 
 from . import planes_drivers, planes_gn, render_pixels, stack_min, sync, toolshelf, ui
@@ -251,6 +252,28 @@ def _render_notes(scene):
 def _render_post(scene, *args):
     # Remember which scene rendered last: Render Result is shared by all scenes.
     render_pixels.last_rendered_scene = scene.name
+    # Stamp what the render contains: which paintings were shown as planes (visible) and which were in the
+    # compositor at render time. Paint Over judges "does this picture already show the painting" from the
+    # stamp, not from the scene as it is when the button is pressed (planes added or removed since the render
+    # do not change what the render holds).
+    try:
+        stamp = {"planes": [], "compositor": []}
+        for f in stack_min.all_stacks():
+            if sync.options(f).visible_in_3d and find_planes(f.name):
+                stamp["planes"].append(f.name)
+            if compositor_kind(f, scene) is not None:
+                stamp["compositor"].append(f.name)
+        scene.bfa_paint_render_stamp = json.dumps(stamp)
+    except Exception:           # the stamp is an aid: never let it break a render
+        scene.bfa_paint_render_stamp = ""
+
+
+def _render_stamp(scene):
+    """The stamp written by _render_post for the last render of `scene`, None when there is none."""
+    try:
+        return json.loads(scene.bfa_paint_render_stamp) if scene.bfa_paint_render_stamp else None
+    except ValueError:
+        return None
 
 
 def _render_scene_problem(scene):
@@ -283,7 +306,7 @@ def _insert_picture(op, context, flat, arr, layer_name):
 
     Same size and the painting has a reference layer: that layer's pixels are replaced, one undo step (like
     Refresh Render). Otherwise: a new locked reference layer named ``layer_name``, the picture resampled to the
-    painting's size by the native operator (nearest), three undo steps. The previous reference picture is lost in
+    painting's size and colour depth by the native operator (nearest), one undo step. The previous reference picture is lost in
     the first case: New Painting (Shift+click) keeps it by starting another painting. Returns the report text."""
     scene = context.scene
     size_same = tuple(flat.size) == (arr.shape[1], arr.shape[0])
@@ -308,6 +331,11 @@ def source_contains_painting(flat, scene, source):
     - compositor (effect, nodes, depth chain): only in the composite
     - camera background: only in the viewport snapshot
     A painting hidden with Show in 3D is in none of them."""
+    if source in ('COMBINED', 'COMPOSITE') and render_pixels.last_rendered_scene == scene.name:
+        stamp = _render_stamp(scene)
+        if stamp is not None:
+            # Judged from what the render held when it was made, not from the scene now.
+            return flat.name in stamp["planes"] or (source == 'COMPOSITE' and flat.name in stamp["compositor"])
     if not sync.options(flat).visible_in_3d:
         return False
     if find_planes(flat.name):
@@ -334,10 +362,6 @@ def _paint_over(op, context, arr, name_label, layer_name, source):
     cur = None if op.new_painting else _editor_painting(context)
     if cur is not None and not op.into_current and source_contains_painting(cur, context.scene, source):
         op.report({'INFO'}, "The %s already contains this painting: made a new painting" % layer_name.lower())
-        cur = None
-    if cur is not None and not cur.is_float:
-        # A render is float, a layer must have the painting's buffer type (FORMAT.md): a byte painting cannot take it
-        op.report({'INFO'}, "This painting is a byte image and the %s is float: made a new painting" % layer_name.lower())
         cur = None
     try:
         if cur is not None:
@@ -368,7 +392,9 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
     bl_description = ("Copy the last render (F12) so you can paint over it. In the Image Editor with a layered "
                       "painting open it becomes that painting's reference layer, otherwise a new painting opens. "
                       "Shift+click always starts a new painting")
-    bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
+    # No REGISTER and no UNDO: the native operators it calls push the undo steps, and Adjust Last Operation
+    # could undo one of them. The options are in the Paint Over menu and the dropdown of the tool shelf.
+    bl_options = set()
 
     @classmethod
     def poll(cls, context):
@@ -410,7 +436,9 @@ class BFA_OT_paint_over_viewport(bpy.types.Operator):
     bl_description = ("Take a snapshot of the camera view as the 3D View shows it, so you can paint over it. In the "
                       "Image Editor with a layered painting open it becomes that painting's reference layer, "
                       "otherwise a new painting opens. Shift+click always starts a new painting")
-    bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
+    # No REGISTER and no UNDO: the native operators it calls push the undo steps, and Adjust Last Operation
+    # could undo one of them. The options are in the Paint Over menu and the dropdown of the tool shelf.
+    bl_options = set()
 
     new_painting: _new_painting_prop()
     into_current: _into_current_prop()
@@ -442,7 +470,9 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
     bl_label = "Refresh Render"
     bl_description = ("Put the newest render (F12) into the painting's reference layer and keep your paint: use it "
                       "after you changed the scene and rendered again")
-    bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
+    # No REGISTER and no UNDO: the native operators it calls push the undo steps, and Adjust Last Operation
+    # could undo one of them. The options are in the Paint Over menu and the dropdown of the tool shelf.
+    bl_options = set()
 
     @classmethod
     def poll(cls, context):
@@ -1229,6 +1259,9 @@ def register():
         bpy.utils.register_class(c)
     bpy.utils.register_class(sync.PaintOverOptions)
     bpy.types.Image.bfa_paint_over = PointerProperty(type=sync.PaintOverOptions)
+    # Registered properties, not custom properties: they stay out of Scene / Camera > Custom Properties.
+    bpy.types.Scene.bfa_paint_render_stamp = StringProperty(options={'HIDDEN'})
+    bpy.types.Camera.bfa_paint_show_bg_prev = IntProperty(default=-1, options={'HIDDEN'})
     bpy.app.handlers.render_post.append(_render_post)
     bpy.app.handlers.load_post.append(_load_post)
     bpy.app.handlers.depsgraph_update_post.append(sync._depsgraph_post)
@@ -1266,6 +1299,8 @@ def unregister():
                  (bpy.app.handlers.undo_post, sync._undo_post), (bpy.app.handlers.redo_post, sync._undo_post)):
         if f in h:
             h.remove(f)
+    del bpy.types.Scene.bfa_paint_render_stamp
+    del bpy.types.Camera.bfa_paint_show_bg_prev
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
     del bpy.types.Image.bfa_paint_over
