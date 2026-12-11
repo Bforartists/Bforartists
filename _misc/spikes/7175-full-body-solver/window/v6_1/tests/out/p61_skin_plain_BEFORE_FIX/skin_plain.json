@@ -1,0 +1,128 @@
+{
+ "kind": "plain",
+ "autokey": false,
+ "n": 8,
+ "posed": 0,
+ "rows": [
+  {
+   "px": [
+    472,
+    608
+   ],
+   "hit_joint": "RightArm",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  },
+  {
+   "px": [
+    471,
+    608
+   ],
+   "hit_joint": "RightArm",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  },
+  {
+   "px": [
+    552,
+    212
+   ],
+   "hit_joint": "RightLeg",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  },
+  {
+   "px": [
+    629,
+    730
+   ],
+   "hit_joint": "Head",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  },
+  {
+   "px": [
+    472,
+    621
+   ],
+   "hit_joint": "RightArm",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  },
+  {
+   "px": [
+    635,
+    352
+   ],
+   "hit_joint": "LeftUpLeg",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  },
+  {
+   "px": [
+    577,
+    173
+   ],
+   "hit_joint": "RightLeg",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  },
+  {
+   "px": [
+    728,
+    621
+   ],
+   "hit_joint": "LeftArm",
+   "hover_sec": null,
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "CANCELLED"
+   ],
+   "surface": false,
+   "finish": null,
+   "max_joint_move_mm": 0.0
+  }
+ ]
+}

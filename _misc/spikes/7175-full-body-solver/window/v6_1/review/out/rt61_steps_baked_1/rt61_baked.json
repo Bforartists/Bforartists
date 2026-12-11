@@ -1,0 +1,143 @@
+{
+ "kind": "steps",
+ "scenario": "baked",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 6,
+   "joint": "mixamorig:LeftUpLeg",
+   "s": 0.12,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "bake",
+   "s": 4.16,
+   "state": "baked",
+   "layer": {
+    "track": true,
+    "mute": false,
+    "strip": "Puppet Contacts",
+    "action": "PLAIN ARMATURE A Puppet Contacts",
+    "keys": 3172,
+    "blend": "COMBINE",
+    "tracks": [
+     "Puppet Contacts"
+    ],
+    "puppet_actions": [
+     [
+      "PLAIN ARMATURE A Puppet Contacts",
+      2,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "baked",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {},
+   "hold_worst": 0.0,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "baked"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 10,
+   "ctrl": "mixamorig:LeftUpLeg",
+   "deg": 8,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 128.074,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 120.934,
+   "second_tick_vs_first": 0.0,
+   "state": "stale",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "after key under bake",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.234,
+    "RightHand 5-17": 0.015,
+    "RightFoot 10-21": 0.018
+   },
+   "hold_worst": 0.234,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "stale"
+  }
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   21
+  ]
+ ],
+ "ctrl": "mixamorig:LeftUpLeg",
+ "keyed_under_bake_shown_now_vs_rotated_mm": 120.934,
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 0.234,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 120.934
+}

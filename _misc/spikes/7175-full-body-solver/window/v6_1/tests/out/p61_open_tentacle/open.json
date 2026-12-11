@@ -1,0 +1,25 @@
+{
+ "results": [
+  {
+   "test": "baked_saved.blend: the add-on is not registered in this session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "baked_saved.blend: the baked layer is on the rig and not muted",
+   "ok": true,
+   "info": "[('Puppet Contacts', False)]"
+  },
+  {
+   "test": "live_saved.blend: the add-on is not registered in this session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "live_saved.blend: no layer in the file",
+   "ok": true,
+   "info": "[]"
+  }
+ ],
+ "failed": []
+}

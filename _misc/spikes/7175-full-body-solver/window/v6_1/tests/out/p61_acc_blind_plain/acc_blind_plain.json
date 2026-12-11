@@ -1,0 +1,120 @@
+{
+ "scene": "blind_plain",
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   14,
+   13
+  ],
+  [
+   "mixamorig:RightFoot",
+   8,
+   22,
+   21
+  ]
+ ],
+ "raw_err": {
+  "LeftFoot 1-13": {
+   "whole_max_mm": 1.8071,
+   "quarter_max_mm": 1.8071
+  },
+  "RightFoot 8-21": {
+   "whole_max_mm": 2.4445,
+   "quarter_max_mm": 2.6664
+  }
+ },
+ "live_collect_s": 1.25,
+ "live_err": {
+  "LeftFoot 1-13": {
+   "whole_max_mm": 0.0391,
+   "quarter_max_mm": 0.0391
+  },
+  "RightFoot 8-21": {
+   "whole_max_mm": 0.0439,
+   "quarter_max_mm": 0.0812
+  }
+ },
+ "scrub_order_max_diff_mm": 0.0,
+ "scrub_backwards_max_diff_mm": 0.0,
+ "playback": {
+  "frames": 80,
+  "live_off_ms_mean": 0.12,
+  "live_on_ms_mean": 7.48,
+  "live_on_ms_max": 22.34,
+  "solved_frames": 30,
+  "ms_per_solved_frame": 19.62,
+  "fps_off": 8259.3,
+  "fps_on": 133.7
+ },
+ "bake": {
+  "ok": true,
+  "seconds": 1.29,
+  "slices": 5,
+  "pct": 100,
+  "state": "baked",
+  "layer_keys": 1280,
+  "msg": ""
+ },
+ "live_idle_while_baked_solves": 0,
+ "baked_err": {
+  "LeftFoot 1-13": {
+   "whole_max_mm": 0.1666,
+   "quarter_max_mm": 0.1974
+  },
+  "RightFoot 8-21": {
+   "whole_max_mm": 0.4716,
+   "quarter_max_mm": 0.7745
+  }
+ },
+ "live_vs_baked_pose_max_mm": 3.9129,
+ "live_vs_baked_in_release_strips_max_mm": 2.2778,
+ "live_vs_baked_hold_joint_max_mm": 0.7745,
+ "live_vs_baked_whole_frames_pose_max_mm": 3.913,
+ "live_vs_baked_worst_t": [
+  [
+   11.0,
+   3.912891851132833
+  ],
+  [
+   10.75,
+   3.649264753768341
+  ],
+  [
+   11.25,
+   2.3594225212468207
+  ],
+  [
+   13.25,
+   2.2778327431610874
+  ],
+  [
+   17.0,
+   1.7021076273237237
+  ]
+ ],
+ "live_vs_baked_by_frame": {
+  "1.0": 0.0,
+  "2.0": 0.06,
+  "3.0": 0.05,
+  "4.0": 0.08,
+  "5.0": 0.03,
+  "6.0": 0.4,
+  "7.0": 0.27,
+  "8.0": 0.03,
+  "9.0": 0.1,
+  "10.0": 0.1,
+  "11.0": 3.91,
+  "12.0": 0.13,
+  "13.0": 0.15,
+  "14.0": 0.26,
+  "15.0": 0.12,
+  "16.0": 0.12,
+  "17.0": 1.7,
+  "18.0": 0.11,
+  "19.0": 0.12,
+  "20.0": 0.09,
+  "21.0": 0.09
+ },
+ "playback_baked_ms_mean": 0.2
+}

@@ -1,6 +1,6 @@
 # Puppet posing, rounds 4 to 6.1: index and summary (tracker task #7175)
 
-This file is the index of the later puppet work: the puppet kit versions 4 to 6.1, the window tool versions 5 to 6.0, the plain-chain study, the pins and locks study and the rig variety round. The earlier rounds (kit versions 1 to 3 and the first engine runs) are in [`puppet-round/`](puppet-round/README.md). Every number below names the file it comes from; nothing here was measured again.
+This file is the index of the later puppet work: the puppet kit versions 4 to 6.1, the window tool versions 5 to 6.1, the plain-chain study, the pins and locks study and the rig variety round. The earlier rounds (kit versions 1 to 3 and the first engine runs) are in [`puppet-round/`](puppet-round/README.md). Every number below names the file it comes from; nothing here was measured again.
 
 Three levels: [1. Overview](#1-overview), [2. For artists](#2-for-artists), [3. Technical details](#3-technical-details).
 
@@ -54,7 +54,7 @@ Sources: [`variety/*/review/REVIEW.md`](variety/README.md), "Verdict" of each.
 - ⚠️ Far out of reach the pose still depends on the route of the mouse ([`kit/v5_3/review/REVIEW.md`](kit/v5_3/review/REVIEW.md), "Verdict").
 - ⚠️ Contacts: the in-betweens bend the animation next to the contact (up to 14 mm before and 23 mm after on the tentacle) and one frame takes 70 to 170 ms to solve on a Rigify or Mixamo biped ([`window/v5_9/TRY_ME.md`](window/v5_9/TRY_ME.md), "Known rough edges").
 - ❌ A limb of a Rigify rig in FK is not switched to IK by the tool for a contact, and a contact that follows a moving object is not built (same file).
-- ❓ From window 5.7 on, the automated tests used stand-ins for drawing, sidebar layout, mouse events and timers; these parts were only seen in the animator's hands-on tries (5.7 and 5.9).
+- ❓ From window 5.7 on, the automated tests used stand-ins for drawing, sidebar layout, mouse events and timers; these parts were only seen in the animator's hands-on tries (5.7, 5.9, 6.0 and a first one with 6.1; the 6.0 and 6.1 tries are summarised in [`window/v6_1/README.md`](window/v6_1/README.md)).
 
 ## 3. Technical details
 
@@ -83,7 +83,8 @@ Sources: [`variety/*/review/REVIEW.md`](variety/README.md), "Verdict" of each.
 | [5.7](window/v5_7/FIX_REPORT_V5_7.md) | kit 5.3 | mesh sections, drag by the skin, frame ranges for pins, how to hold animated pins (rig IK, holders, bake) | not ready as delivered (five faults, e.g. Ctrl or R mid-drag throws the body 770 mm); ready with warnings with the patch ([`window/v5_7/review/REVIEW.md`](window/v5_7/review/REVIEW.md)) |
 | [5.8](window/v5_8/FIX_REPORT_V5_8.md) | kit 6 plus the review patch | grab point, automap, holds with blend, plant follows edits, heavy meshes, modifier scheme | no window review on disk; builder: items PASS except the range-end pop in the hard scene |
 | [5.9](window/v5_9/FIX_REPORT_V5_9.md) | kit 6 plus the review patch | contacts: one track, derived plant, automatic in-betweens, method chosen by the tool | no window review on disk; builder: tip holds to 0.165 mm on the tentacle wall, not met: cache bends the neighbouring animation, 70 to 170 ms per frame on bipeds |
-| [6.0](window/v6_0/README.md) | kit 6.1 | contacts over time as keys on the bone, held on a hidden NLA layer; one-way rule, re-entry, mouse first | not ready as delivered (the layer left the animation 328 to 332 mm from the animator's keys on frames with no contact; a first contact on a rig with NLA tracks moved it by up to 398 mm); ready with warnings with the review patch ([`window/v6_0/review/REVIEW.md`](window/v6_0/review/REVIEW.md)); no hands-on result is recorded yet |
+| [6.0](window/v6_0/README.md) | kit 6.1 | contacts over time as keys on the bone, held on a hidden NLA layer; one-way rule, re-entry, mouse first | not ready as delivered (the layer left the animation 328 to 332 mm from the animator's keys on frames with no contact; a first contact on a rig with NLA tracks moved it by up to 398 mm); ready with warnings with the review patch ([`window/v6_0/review/REVIEW.md`](window/v6_0/review/REVIEW.md)); a hands-on with 6.0 is summarised in the [6.1 README](window/v6_1/README.md#what-the-hands-on-with-v60-had-shown-and-why-v61-changes-the-design) |
+| [6.1](window/v6_1/README.md) | kit 6.1 | skin drag restored, right-click pie menu instead of hover badges, contacts held live (no layer, no generated keys), bake only on request, flip guard | not ready as delivered (a key made in normal mode on a held limb inside a contact springs back 68 to 226 mm; 0.16 to 0.33 s per held frame on an existing animation; the same frame 0.08 to 1.24 mm different from visit to visit; phantom pins after Ctrl+Z); ready with warnings with the review patch, except the rule for keys made in normal mode inside a contact ([`window/v6_1/review/REVIEW.md`](window/v6_1/review/REVIEW.md)); a first hands-on is summarised in its README |
 
 ### 3.3 Rig variety round (folder [`variety/`](variety/README.md))
 
@@ -147,7 +148,7 @@ Collected from the "what the rig description must carry" sections of the six var
 | Contacts: cache bends neighbouring animation (14 to 23 mm on the tentacle), 70 to 170 ms per frame on bipeds, drift 1 to 3 mm between whole frames, rig IK from an FK start and object-following contacts not built | [`window/v5_9/FIX_REPORT_V5_9.md`](window/v5_9/FIX_REPORT_V5_9.md) overview |
 | Range-end pop in the hard scene (v5.8 hold) | [`window/v5_8/FIX_REPORT_V5_8.md`](window/v5_8/FIX_REPORT_V5_8.md) overview, "Not met" |
 | Rig Creator: one hips-and-head-pinned twist breaks the following drags; Rigify dog drift through a Copy Transforms the map cannot express | [`variety/rigcreator/review/REVIEW.md`](variety/rigcreator/review/REVIEW.md), [`variety/quadruped/review/REVIEW.md`](variety/quadruped/review/REVIEW.md) |
-| Not tried in a real window: window 5.7 to 6.0 | the fix reports' "not tested" sections; for 6.0 also [`window/v6_0/review/REVIEW.md`](window/v6_0/review/REVIEW.md), "Not tested" |
+| Window 5.7 to 6.1: drawing, sidebar layout, mouse events and timers tested with stand-ins only; seen in a real window only in the animator's hands-on tries (5.7, 5.9, 6.0, a first one with 6.1) | the fix reports' "not tested" sections; for 6.0 also [`window/v6_0/review/REVIEW.md`](window/v6_0/review/REVIEW.md), "Not tested"; for 6.1 [`window/v6_1/README.md`](window/v6_1/README.md), section 3.10 |
 
 ### 3.8 Not archived
 
@@ -163,7 +164,7 @@ These reports were never written to disk. They are listed as not archived and ar
 | Folder | Content |
 |---|---|
 | [`kit/`](kit/README.md) | kit versions 4, 4.1 (with four engine runs), 5, 5.1, 5.2, 5.3, 6, 6.1: code, reports, reviews, result tables |
-| [`window/`](window/README.md) | window tool versions 5 to 6.0: window code, `TRY_ME.md`, fix reports, reviews, tests, launchers |
+| [`window/`](window/README.md) | window tool versions 5 to 6.1: window code, `TRY_ME.md`, fix reports, reviews, tests, launchers |
 | [`variety/`](variety/README.md) | rig variety round: `BRIEF.md`, `REVIEWER.md`, six subjects |
 | [`plain-chains/`](plain-chains/README.md) | plain-chain study |
 | [`pins/`](pins/README.md) | pins and locks study |

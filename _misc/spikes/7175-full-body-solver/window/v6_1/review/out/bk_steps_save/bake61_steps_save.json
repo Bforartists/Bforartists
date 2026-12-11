@@ -1,0 +1,14 @@
+{
+ "kind": "steps",
+ "case": "save",
+ "baked_hold_here_mm": 0.792,
+ "files": [
+  "<work>/window/v6_1/review/out/bk_steps_save\\saved_live.blend",
+  "<work>/window/v6_1/review/out/bk_steps_save\\saved_baked.blend"
+ ],
+ "joint": "mixamorig:LeftFoot",
+ "frames": [
+  1,
+  11
+ ]
+}

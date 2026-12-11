@@ -1,0 +1,931 @@
+{
+ "kind": "steps",
+ "tag": "v61",
+ "code": "<work>/window/v6_1/code",
+ "scales": {
+  "1.0": {
+   "counts": {
+    "dot": 648,
+    "skin": 515,
+    "near_joint_no_skin": 3315,
+    "nothing": 2642
+   },
+   "share_on_character": {
+    "dot": 0.557,
+    "skin": 0.443
+   },
+   "samples": {
+    "dot": [
+     {
+      "px": [
+       547,
+       311
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 610.2
+     },
+     {
+      "px": [
+       709,
+       515
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 272.0
+     },
+     {
+      "px": [
+       601,
+       527
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 385.6
+     },
+     {
+      "px": [
+       523,
+       197
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.4
+     },
+     {
+      "px": [
+       565,
+       161
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 406.3
+     },
+     {
+      "px": [
+       721,
+       521
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 272.0
+     }
+    ],
+    "skin": [
+     {
+      "px": [
+       625,
+       521
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 529.4
+     },
+     {
+      "px": [
+       523,
+       491
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 1012.5
+     },
+     {
+      "px": [
+       469,
+       533
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 604.9
+     },
+     {
+      "px": [
+       595,
+       503
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 613.9
+     },
+     {
+      "px": [
+       559,
+       599
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 254.1
+     },
+     {
+      "px": [
+       547,
+       467
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 203.8
+     }
+    ],
+    "near_joint_no_skin": [
+     {
+      "px": [
+       463,
+       197
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.5
+     },
+     {
+      "px": [
+       709,
+       455
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 272.0
+     },
+     {
+      "px": [
+       601,
+       581
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 215.8
+     },
+     {
+      "px": [
+       625,
+       269
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 374.2
+     },
+     {
+      "px": [
+       625,
+       485
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 385.6
+     },
+     {
+      "px": [
+       607,
+       197
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.4
+     }
+    ]
+   }
+  },
+  "1.5": {
+   "counts": {
+    "dot": 1199,
+    "skin": 275,
+    "near_joint_no_skin": 3004,
+    "nothing": 2642
+   },
+   "share_on_character": {
+    "dot": 0.813,
+    "skin": 0.187
+   },
+   "samples": {
+    "dot": [
+     {
+      "px": [
+       547,
+       179
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.4
+     },
+     {
+      "px": [
+       703,
+       515
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 272.0
+     },
+     {
+      "px": [
+       517,
+       413
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 556.8
+     },
+     {
+      "px": [
+       571,
+       305
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 374.3
+     },
+     {
+      "px": [
+       595,
+       395
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 34.0
+     },
+     {
+      "px": [
+       751,
+       545
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 272.2
+     }
+    ],
+    "skin": [
+     {
+      "px": [
+       529,
+       227
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 374.3
+     },
+     {
+      "px": [
+       517,
+       347
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 1239.9
+     },
+     {
+      "px": [
+       589,
+       449
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 679.1
+     },
+     {
+      "px": [
+       553,
+       365
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 1136.1
+     },
+     {
+      "px": [
+       547,
+       335
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 882.2
+     },
+     {
+      "px": [
+       541,
+       335
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 919.4
+     }
+    ],
+    "near_joint_no_skin": [
+     {
+      "px": [
+       781,
+       491
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 272.2
+     },
+     {
+      "px": [
+       619,
+       467
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 203.8
+     },
+     {
+      "px": [
+       643,
+       203
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.4
+     },
+     {
+      "px": [
+       643,
+       419
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 34.0
+     },
+     {
+      "px": [
+       619,
+       659
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 214.8
+     },
+     {
+      "px": [
+       595,
+       485
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 203.8
+     }
+    ]
+   }
+  },
+  "2.0": {
+   "counts": {
+    "dot": 1747,
+    "skin": 140,
+    "near_joint_no_skin": 2591,
+    "nothing": 2642
+   },
+   "share_on_character": {
+    "dot": 0.926,
+    "skin": 0.074
+   },
+   "samples": {
+    "dot": [
+     {
+      "px": [
+       523,
+       407
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 556.8
+     },
+     {
+      "px": [
+       583,
+       323
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 374.2
+     },
+     {
+      "px": [
+       577,
+       143
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 406.3
+     },
+     {
+      "px": [
+       487,
+       137
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.5
+     },
+     {
+      "px": [
+       547,
+       269
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 610.2
+     },
+     {
+      "px": [
+       583,
+       497
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 203.8
+     }
+    ],
+    "skin": [
+     {
+      "px": [
+       589,
+       233
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 327.5
+     },
+     {
+      "px": [
+       523,
+       497
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 860.1
+     },
+     {
+      "px": [
+       517,
+       365
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 1463.7
+     },
+     {
+      "px": [
+       589,
+       227
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 321.1
+     },
+     {
+      "px": [
+       547,
+       365
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 1188.9
+     },
+     {
+      "px": [
+       547,
+       257
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": true,
+      "moved_mm": 491.2
+     }
+    ],
+    "near_joint_no_skin": [
+     {
+      "px": [
+       469,
+       635
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 214.1
+     },
+     {
+      "px": [
+       643,
+       497
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 345.9
+     },
+     {
+      "px": [
+       685,
+       569
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 345.9
+     },
+     {
+      "px": [
+       697,
+       479
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 272.0
+     },
+     {
+      "px": [
+       649,
+       167
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.4
+     },
+     {
+      "px": [
+       625,
+       149
+      ],
+      "tried": [
+       [
+        "puppet.drag",
+        [
+         "RUNNING_MODAL"
+        ]
+       ]
+      ],
+      "surface": false,
+      "moved_mm": 277.4
+     }
+    ]
+   }
+  }
+ }
+}

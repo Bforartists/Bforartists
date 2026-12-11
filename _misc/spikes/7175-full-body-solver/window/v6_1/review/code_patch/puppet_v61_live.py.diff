@@ -1,0 +1,71 @@
+--- code/puppet_v61_live.py	2026-12-10 13:07:56.002516800 -0500
++++ review/code_patch/puppet_v61_live.py	2026-12-10 14:13:41.169367000 -0500
+@@ -78,6 +78,9 @@
+     """(text, colour) of the one short line in the viewport"""
+     st, _ = state_text(c); b = S["bake"]
+     if b and b.get("running"): return "Baking holds to the rig: %d %%   (Esc cancels)" % b["pct"], (1.0, 0.85, 0.2, 1)
++    m_ = S.get("miss")  # RV61 (finding 8): a hold the solve cannot meet was silent in Live (tentacle, a second contact on the tip: 57 mm off on frames 6.75-8.75, nothing said)
++    if st == "live" and m_ and abs(m_[0] - (bpy.context.scene.frame_current + bpy.context.scene.frame_subframe)) < 1e-6 and m_[1] > 1.0:  # RV61 (finding 8)
++        return "%s   -   the hold misses by %.0f mm on this frame (out of reach)" % (SHORT[st], m_[1]), (1.0, 0.45, 0.3, 1)  # RV61 (finding 8)
+     return SHORT[st], {"live": (1.0, 0.75, 0.3, 1), "baked": (0.6, 1.0, 0.6, 1), "stale": (1.0, 0.55, 0.3, 1), "none": (0.8, 0.8, 0.8, 1)}[st]
+ 
+ 
+@@ -110,7 +113,7 @@
+         if S["state"] != "baked":
+             clean(c)   # the plants are read from the animator's own pose: the channels the live solve wrote over (no f-curve) are put back first (a plant read from them was up to 35 mm off)
+             if S["hold"]: E.compute_plants(S["hold"], force=True, raw=True)
+-    S["dirty"] = False; S["refreshes"] += 1
++    S["dirty"] = False; S["refreshes"] += 1; CACHE.clear()  # RV61 (finding 4): keys, contacts or plants may have changed: no stale solve is reused
+ 
+ 
+ # ======================================================================================================================================================
+@@ -204,12 +207,40 @@
+     if not cons: return None
+     if any(k.key() not in E.plants for k in S["hold"]): E.compute_plants(S["hold"], force=False, raw=True)
+     if holds_already(c, cons): return None   # the animator's pose already holds every contact of this frame (a pose keyed as shown, a frame the animator posed on the plant): nothing to correct, so nothing moves and re-evaluating never creeps
++    key = _cache_key(c, f, cons)  # RV61 (finding 4): the solve of a frame depends only on (frame, the animator's pose there, the plants and locks): a frame seen again (playback loop, scrubbing back) is not solved again
++    hit = CACHE.get(key) if key is not None else None  # RV61 (finding 4)
++    if hit is not None: R.restore(hit["snap"]); note_written(c); _own_write(c); S["hits"] = S.get("hits", 0) + 1; S["miss"] = (float(f), float(hit.get("miss") or 0.0)); return hit  # RV61 (finding 4, 8)
+     ctx = B.make_ctx(c, int(math.floor(f + 1e-9)), S["hold"], [], S["locks"])
+     r = B.solve_at(ctx, float(f), here=True)
+-    if r is not None: R.restore(r["snap"]); note_written(c)
++    if r is not None: R.restore(r["snap"]); note_written(c); _own_write(c); S["miss"] = (float(f), float(r.get("miss") or 0.0))  # RV61 (finding 5, 8): the solve's own miss of this frame (mm), for the viewport line
++    if r is not None and key is not None:  # RV61 (finding 4)
++        if len(CACHE) > 20000: CACHE.clear()  # RV61 (finding 4): a bound on memory (a few kB per frame)
++        CACHE[key] = dict(snap=r["snap"], miss=r.get("miss"))  # RV61 (finding 4)
+     return r
+ 
+ 
++def _own_write(c):  # RV61 (finding 5): what the live solve wrote is the tool's own write: the window's pin check must not report it as "the rig changed outside the tool" and re-plant the timeless pins (it did on every solved frame the timer looked at)
++    try: P_, D_ = c.R.joint_world(); c.wp = (P_.copy(), D_.copy()); c.wp_frame = bpy.context.scene.frame_current  # RV61 (finding 5)
++    except Exception: pass  # RV61 (finding 5)
++
++
++CACHE = {}  # RV61 (finding 4): (frame, mode, contacts + plants, locks, the animator's pose of the frame) -> the solved controls; emptied whenever the keys are read again (refresh)
++
++
++def _cache_key(c, f, cons):  # RV61 (finding 4)
++    try:  # RV61 (finding 4)
++        def q(v):  # RV61 (finding 4): nested tuples of floats (a snapshot entry is 5 tuples of different lengths) -> one flat tuple
++            if isinstance(v, (int, float)): return (round(float(v), 9),)  # RV61 (finding 4)
++            if hasattr(v, "__len__") and not isinstance(v, str): return tuple(x for e in v for x in q(e))  # RV61 (finding 4)
++            return (round(float(v), 9),)  # RV61 (finding 4)
++        raw = c.R.snapshot(S["controls"])  # RV61 (finding 4): the animator's pose at this frame (animated channels as evaluated, the others given back by clean())
++        rk = tuple(sorted((str(k), q(v)) for k, v in raw.items()))  # RV61 (finding 4)
++        pk = tuple((k.key(), q(c.contacts.plants[k.key()]["loc"]), q(c.contacts.plants[k.key()]["rot"])) for k in cons)  # RV61 (finding 4)
++        lk = tuple((k["jn"], k["kind"]) for k in S["locks"] if k["a"] <= f <= k["e"] + 1e-9)  # RV61 (finding 4)
++        return (round(float(f), 4), c.mode, pk, lk, rk)  # RV61 (finding 4)
++    except Exception: return None  # RV61 (finding 4)
++
++
+ SKIP_MM = 0.1; SKIP_DEG = 0.02
+ 
+ 
+@@ -243,6 +274,7 @@
+ @persistent
+ def depsgraph_handler(scene, depsgraph=None):
+     """a key was inserted, moved, deleted: the contacts, the plants and the bake state are read again (at the next solve or the next timer tick)"""
++    if S["busy"]: return  # RV61 (finding 4): the live solve's own writes (kit write_step -> view layer update) report the Action as updated on about half of the solved frames: the next frame then re-read every key, re-computed the plants (frame_set to each contact's first frame) and threw the solves away (12 of 60 frames on the tentacle, 10 of 32 on biped steps)
+     try:
+         if depsgraph is not None and depsgraph.id_type_updated('ACTION'): S["dirty"] = True
+     except Exception: pass

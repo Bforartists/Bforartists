@@ -1,0 +1,108 @@
+leaves: ref 1155 new 1155; boolean/string leaves that differ: 0; missing in new 0, only in new 0; numbers differing: 213 (timing-like 106, other 107)
+NUMBER    /2b_pin_placed_after_drag_held_mm: 0.0030287137069493534 -> 0.0030764312507066583
+NUMBER    /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/all_joints_max_jump_mm: 9.883176306038632 -> 9.885017957812536
+NUMBER    /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/toggled_joint_jump_mm: 9.727257825986879 -> 9.729102678665331
+NUMBER    /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/toggled_joint_turn_deg: 0.1362850868213593 -> 0.13627966178334122
+NUMBER    /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/hand_miss_mm: 2.97672634197308 -> 2.97672953820889
+NUMBER    /8_switches_while_dragging/hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)/all_joints_max_jump_mm: 10.197528149561156 -> 10.199552652812093
+NUMBER    /8_switches_while_dragging/hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)/toggled_joint_jump_mm: 9.733181399915225 -> 9.735183063108858
+NUMBER    /8_switches_while_dragging/hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)/hand_miss_mm: 2.9767935294352634 -> 2.97672634197308
+NUMBER    /11_flick_tick_by_tick/hips 600 mm free/dist_series[0]: 118.0 -> 80.9
+NUMBER    /11_flick_tick_by_tick/hips 600 mm free/jump_series[0]: 482.0 -> 519.1
+NUMBER    /11_flick_tick_by_tick/hips 600 mm free/jump_series[1]: 118.0 -> 80.9
+NUMBER    /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[1]: 304.5 -> 267.9
+NUMBER    /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[2]: 160.1 -> 126.0
+NUMBER    /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[3]: 69.7 -> 55.4
+NUMBER    /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[1]: 147.4 -> 184.0
+NUMBER    /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[2]: 144.6 -> 142.4
+NUMBER    /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[3]: 108.4 -> 93.3
+NUMBER    /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[4]: 29.5 -> 4.3
+NUMBER    /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]: 721.0 -> 684.6
+NUMBER    /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]: 539.9 -> 503.9
+NUMBER    /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[2]: 146.5 -> 182.9
+NUMBER    /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3]: 181.1 -> 180.7
+NUMBER    /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4]: 179.1 -> 143.1
+NUMBER    /12_far_target_release/hand_R 1.0 heights/substeps: 35 -> 36
+NUMBER    /12_far_target_release/hand_R 2.5 heights/substeps: 35 -> 36
+NUMBER    /12_far_target_release/hand_R 5.0 heights/substeps: 35 -> 36
+NUMBER    /15_carry_modes/modes/rigid/hand_R_rel_hips[0]: -0.14502355456352234 -> -0.1450212299823761
+NUMBER    /15_carry_modes/modes/rigid/hand_R_rel_hips[1]: -0.05368507280945778 -> -0.053697189316153526
+NUMBER    /15_carry_modes/modes/rigid/hand_R_rise_mm: 448.4924077987671 -> 448.4928846359253
+NUMBER    /15_carry_modes/modes/rigid/hand_R_moved_mm: 529.9763612255791 -> 529.9788391975983
+NUMBER    /15_carry_modes/modes/rigid/pinned_hand_L_drift_mm: 0.26336522511983995 -> 0.26309701724029216
+NUMBER    /15_carry_modes/rise_mm/rigid: 448.4924077987671 -> 448.4928846359253
+NUMBER    /15_carry_modes/differs_mm/rigid_hang: 397.55467464285744 -> 397.5570870333519
+NUMBER    /15_carry_modes/differs_mm/rigid_room: 484.2903361921907 -> 484.2926008445373
+NUMBER    /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, default cap/release/substeps: 13 -> 14
+NUMBER    /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, default cap/miss_before_mm: 544.6248789855681 -> 555.7154098391966
+NUMBER    /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, default cap/largest_joint_move_at_release_mm: 172.39541281575129 -> 192.95216414691936
+NUMBER    /16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/miss_after_mm: 32.49487200901506 -> 32.50789004611268
+NUMBER    /16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/largest_joint_move_at_release_mm: 1023.1384556226559 -> 1023.1245727277529
+NUMBER    /17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag (hand drag)/calls_until_faded: 110 -> 87
+NUMBER    /17_pin_off_mid_drag_fades/cases/foot_L pin OFF mid-drag/hand_miss_mm: 2.975047893012967 -> 2.975096530573931
+NUMBER    /17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag, feet also pinned/calls_until_faded: 113 -> 112
+NUMBER    /17_pin_off_mid_drag_fades/cases/hand_L pin OFF mid-drag/hand_miss_mm: 2.975047893012967 -> 2.975096530573931
+NUMBER    /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag (hand drag): 110 -> 87
+NUMBER    /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag, feet also pinned: 113 -> 112
+NUMBER    /20_v54_pins_through_undo_redo/B both feet pinned, hips dragged, undo, then drag the right hand/watch_moved_by_first_drag_mm: 0.01725804017318513 -> 0.01733829117439499
+NUMBER    /20_v54_pins_through_undo_redo/B both feet pinned, hips dragged, undo, then drag the right hand/watch_after_next_drag_vs_after_first_drag_mm: 0.022929766722619874 -> 0.022991475272409537
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/slip_from_pin_after_chest_drag_mm/head: 2.0273981864796387 -> 2.0272575209426162
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/slip_from_pin_after_chest_drag_mm/hand_L: 0.005981457934714009 -> 0.005606719077004531
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/slip_from_pin_after_chest_drag_mm/hand_R: 0.005983944602167798 -> 0.005609851813299164
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/moved_on_screen_by_chest_drag_mm/head: 2.0273981864796387 -> 2.0272575209426162
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/moved_on_screen_by_chest_drag_mm/hand_L: 0.005981457934714009 -> 0.005606719077004531
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/moved_on_screen_by_chest_drag_mm/hand_R: 0.005983944602167798 -> 0.005609851813299164
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/slip_from_pin_after_chest_drag_mm/hips: 1.2721348310476228 -> 1.2718926351629534
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/slip_from_pin_after_chest_drag_mm/head: 0.9343721843938747 -> 0.9353267251672139
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/slip_from_pin_after_chest_drag_mm/hand_L: 0.10168173994077745 -> 0.10923512700148362
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/slip_from_pin_after_chest_drag_mm/hand_R: 0.011344942095735198 -> 0.006428607732611943
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/slip_from_pin_after_chest_drag_mm/foot_L: 0.014578229506897536 -> 0.003987063188230665
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/slip_from_pin_after_chest_drag_mm/foot_R: 0.014646660909613035 -> 0.006011325860894639
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/moved_on_screen_by_chest_drag_mm/hips: 1.2721348310476228 -> 1.2718926351629534
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/moved_on_screen_by_chest_drag_mm/head: 0.9343721843938747 -> 0.9353267251672139
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/moved_on_screen_by_chest_drag_mm/hand_L: 0.10168173994077745 -> 0.10923512700148362
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/moved_on_screen_by_chest_drag_mm/hand_R: 0.011344942095735198 -> 0.006428607732611943
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/moved_on_screen_by_chest_drag_mm/foot_L: 0.014578229506897536 -> 0.003987063188230665
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_L to right knee, feet pinned/moved_on_screen_by_chest_drag_mm/foot_R: 0.014646660909613035 -> 0.006011325860894639
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/slip_from_pin_after_chest_drag_mm/hips: 1.9183903772155706 -> 1.918330191018986
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/slip_from_pin_after_chest_drag_mm/head: 1.722377747930878 -> 1.7226013188798976
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/slip_from_pin_after_chest_drag_mm/hand_L: 0.017617733565882504 -> 0.015663555705091068
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/slip_from_pin_after_chest_drag_mm/hand_R: 0.011170266653627943 -> 0.013636834119513715
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/slip_from_pin_after_chest_drag_mm/foot_L: 0.20606099420224383 -> 0.20602501580097152
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/slip_from_pin_after_chest_drag_mm/foot_R: 0.006052142264250642 -> 0.008525587296945658
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/moved_on_screen_by_chest_drag_mm/hips: 1.9183903772155706 -> 1.918330191018986
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/moved_on_screen_by_chest_drag_mm/head: 1.722377747930878 -> 1.7226013188798976
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/moved_on_screen_by_chest_drag_mm/hand_L: 0.017617733565882504 -> 0.015663555705091068
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/moved_on_screen_by_chest_drag_mm/hand_R: 0.011170266653627943 -> 0.013636834119513715
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/moved_on_screen_by_chest_drag_mm/foot_L: 0.20606099420224383 -> 0.20602501580097152
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hand_R up/fwd/moved_on_screen_by_chest_drag_mm/foot_R: 0.006052142264250642 -> 0.008525587296945658
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/slip_from_pin_after_chest_drag_mm/head: 2.0285682892976884 -> 2.0274484443234315
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/slip_from_pin_after_chest_drag_mm/hand_L: 0.003927532171789648 -> 0.008770091120516849
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/slip_from_pin_after_chest_drag_mm/hand_R: 0.007190204644737969 -> 0.0014317164265662962
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/slip_from_pin_after_chest_drag_mm/foot_L: 0.000164757254626572 -> 0.005576877779478784
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/slip_from_pin_after_chest_drag_mm/foot_R: 0.001656979643779009 -> 0.007384258364035959
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/head: 2.0285682892976884 -> 2.0274484443234315
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/hand_L: 0.003927532171789648 -> 0.008770091120516849
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/hand_R: 0.007190204644737969 -> 0.0014317164265662962
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/foot_L: 0.000164757254626572 -> 0.005576877779478784
+NUMBER    /21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/foot_R: 0.001656979643779009 -> 0.007384258364035959
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/head: 2.03288496849562 -> 2.0323487503859767
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/hand_L: 0.0036202083806586008 -> 0.003332300803903497
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/hand_R: 0.003238814316826848 -> 0.007803001701793462
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/foot_R: 0.02067593873619822 -> 0.019685080511780185
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/head: 2.03288496849562 -> 2.0323487503859767
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/hand_L: 0.0036202083806586008 -> 0.003332300803903497
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/hand_R: 0.003238814316826848 -> 0.007803001701793462
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/foot_R: 0.02067593873619822 -> 0.019685080511780185
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/hips: 2.348511797289955 -> 2.348336880626392
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/head: 2.0327661652660276 -> 2.034036840197363
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/hand_L: 0.0027821631469847567 -> 0.019520256567227473
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/hand_R: 0.0028658686125225615 -> 0.013614957115669669
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/foot_L: 0.017747561750882015 -> 0.022044517398603008
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/foot_R: 0.0068358660798663925 -> 0.008196627492205651
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/hips: 2.348511797289955 -> 2.348336880626392
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/head: 2.0327661652660276 -> 2.034036840197363
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/hand_L: 0.0027821631469847567 -> 0.019520256567227473
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/hand_R: 0.0028658686125225615 -> 0.013614957115669669
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/foot_L: 0.017747561750882015 -> 0.022044517398603008
+NUMBER    /21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/foot_R: 0.0068358660798663925 -> 0.008196627492205651

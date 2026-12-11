@@ -1,0 +1,10 @@
+{
+ "label": "tent_live",
+ "hold_max_mm": 87.993,
+ "tracks": [],
+ "blend": "COMBINE",
+ "props": [
+  "_puppet_pins_v57"
+ ],
+ "handlers": 1
+}

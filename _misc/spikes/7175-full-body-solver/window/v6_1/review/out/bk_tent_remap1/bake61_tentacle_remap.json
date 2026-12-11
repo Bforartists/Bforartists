@@ -1,0 +1,31 @@
+{
+ "kind": "tentacle",
+ "case": "remap",
+ "state_before": [
+  "baked"
+ ],
+ "bake": {
+  "state_after": "stale",
+  "key_vs_shown_deg": 2.111464616337055,
+  "shown_after_tick_vs_rotated_mm": 22.134,
+  "revisit_vs_tick_mm": 0.0,
+  "layer": {
+   "track": true,
+   "mute": true,
+   "strip": "Puppet Contacts",
+   "action": "PLAIN ARMATURE T12 Puppet Contacts",
+   "keys": 3060,
+   "blend": "COMBINE",
+   "tracks": [
+    "Puppet Contacts"
+   ],
+   "puppet_actions": [
+    [
+     "PLAIN ARMATURE T12 Puppet Contacts",
+     2,
+     true
+    ]
+   ]
+  }
+ }
+}

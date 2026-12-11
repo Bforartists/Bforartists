@@ -1,0 +1,472 @@
+{
+ "kind": "rigify",
+ "rows": [
+  {
+   "label": "skin0 shin_R",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 368.8,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 shin_R",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 269.7,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 shin_R",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 293.6,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_R: PIN location ON"
+  },
+  {
+   "label": "skin0 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R"
+   ],
+   "contacts_added": 1,
+   "msg": "shin_R: PIN location ON"
+  },
+  {
+   "label": "skin1 thigh_L",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 1100.0,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_R: PIN location ON"
+  },
+  {
+   "label": "skin1 thigh_L",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 517.4,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_R: PIN location ON"
+  },
+  {
+   "label": "skin1 thigh_L",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 150.2,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_R: PIN location ON"
+  },
+  {
+   "label": "skin1 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "thigh_L: PIN location ON"
+  },
+  {
+   "label": "skin1 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 1,
+   "msg": "thigh_L: PIN location ON"
+  },
+  {
+   "label": "skin2 shin_L",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 309.4,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "thigh_L: PIN location ON"
+  },
+  {
+   "label": "skin2 shin_L",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 412.5,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "thigh_L: PIN location ON"
+  },
+  {
+   "label": "skin2 shin_L",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 421.4,
+   "pins_before": [],
+   "pins_after": [
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "thigh_L: PIN location ON"
+  },
+  {
+   "label": "skin2 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "shin_L",
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_L: PIN location ON"
+  },
+  {
+   "label": "skin2 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "shin_L",
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 1,
+   "msg": "shin_L: PIN location ON"
+  },
+  {
+   "label": "dot",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": false,
+   "moved_mm": 441.4,
+   "pins_before": [],
+   "pins_after": [
+    "shin_L",
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_L: PIN location ON"
+  },
+  {
+   "label": "dot",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 696.9,
+   "pins_before": [],
+   "pins_after": [
+    "shin_L",
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_L: PIN location ON"
+  },
+  {
+   "label": "dot",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 354.4,
+   "pins_before": [],
+   "pins_after": [
+    "shin_L",
+    "shin_R",
+    "thigh_L"
+   ],
+   "contacts_added": 0,
+   "msg": "shin_L: PIN location ON"
+  },
+  {
+   "label": "empty",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "CANCELLED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "shin_L: PIN location ON"
+  },
+  {
+   "label": "empty dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "CANCELLED"
+     ]
+    ],
+    [
+     "puppet.drag",
+     [
+      "CANCELLED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "no joint near the cursor"
+  }
+ ]
+}

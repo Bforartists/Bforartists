@@ -1,0 +1,211 @@
+{
+ "rows": [
+  {
+   "joint": "uarm_L",
+   "mod": "plain",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": false,
+   "mode": null,
+   "moved_mm": 262.1,
+   "turned_deg": 11.88
+  },
+  {
+   "joint": "uarm_L",
+   "mod": "ctrl",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": true,
+   "mode": "rot",
+   "moved_mm": 45.6,
+   "turned_deg": 33.55
+  },
+  {
+   "joint": "uarm_L",
+   "mod": "alt",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": true,
+   "mode": "rot",
+   "moved_mm": 1.4,
+   "turned_deg": 2.8
+  },
+  {
+   "joint": "thigh_R",
+   "mod": "plain",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": false,
+   "mode": null,
+   "moved_mm": 189.5,
+   "turned_deg": 12.26
+  },
+  {
+   "joint": "thigh_R",
+   "mod": "ctrl",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": true,
+   "mode": "rot",
+   "moved_mm": 1221.2,
+   "turned_deg": 91.41
+  },
+  {
+   "joint": "thigh_R",
+   "mod": "alt",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": true,
+   "mode": "rot",
+   "moved_mm": 175.6,
+   "turned_deg": 53.69
+  },
+  {
+   "joint": "spine2",
+   "mod": "plain",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": false,
+   "mode": null,
+   "moved_mm": 177.3,
+   "turned_deg": 11.39
+  },
+  {
+   "joint": "spine2",
+   "mod": "ctrl",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": false,
+   "mode": null,
+   "moved_mm": 177.3,
+   "turned_deg": 11.39
+  },
+  {
+   "joint": "spine2",
+   "mod": "alt",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": true,
+   "mode": "rot",
+   "moved_mm": 195.8,
+   "turned_deg": 14.32
+  },
+  {
+   "joint": "hand_L",
+   "mod": "plain",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": false,
+   "mode": null,
+   "moved_mm": 179.2,
+   "turned_deg": 16.54
+  },
+  {
+   "joint": "hand_L",
+   "mod": "ctrl",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": true,
+   "mode": "rot",
+   "moved_mm": 51.1,
+   "turned_deg": 48.01
+  },
+  {
+   "joint": "hand_L",
+   "mod": "alt",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "surface": true,
+   "mode": "rot",
+   "moved_mm": 9.6,
+   "turned_deg": 80.94
+  }
+ ],
+ "results": [
+  {
+   "test": "uarm_L: press on the dot, no modifier = joint drag (not a surface drag), poses",
+   "ok": true,
+   "info": "{'joint': 'uarm_L', 'mod': 'plain', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': False, 'mode': None, 'moved_mm': 262.1, 'turned_deg': 11.88}"
+  },
+  {
+   "test": "uarm_L: ctrl on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'uarm_L', 'mod': 'ctrl', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': True, 'mode': 'rot', 'moved_mm': 45.6, 'turned_deg': 33.55}"
+  },
+  {
+   "test": "uarm_L: alt on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'uarm_L', 'mod': 'alt', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': True, 'mode': 'rot', 'moved_mm': 1.4, 'turned_deg': 2.8}"
+  },
+  {
+   "test": "thigh_R: press on the dot, no modifier = joint drag (not a surface drag), poses",
+   "ok": true,
+   "info": "{'joint': 'thigh_R', 'mod': 'plain', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': False, 'mode': None, 'moved_mm': 189.5, 'turned_deg': 12.26}"
+  },
+  {
+   "test": "thigh_R: ctrl on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'thigh_R', 'mod': 'ctrl', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': True, 'mode': 'rot', 'moved_mm': 1221.2, 'turned_deg': 91.41}"
+  },
+  {
+   "test": "thigh_R: alt on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'thigh_R', 'mod': 'alt', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': True, 'mode': 'rot', 'moved_mm': 175.6, 'turned_deg': 53.69}"
+  },
+  {
+   "test": "spine2: press on the dot, no modifier = joint drag (not a surface drag), poses",
+   "ok": true,
+   "info": "{'joint': 'spine2', 'mod': 'plain', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': False, 'mode': None, 'moved_mm': 177.3, 'turned_deg': 11.39}"
+  },
+  {
+   "test": "spine2: ctrl on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'spine2', 'mod': 'ctrl', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': False, 'mode': None, 'moved_mm': 177.3, 'turned_deg': 11.39}"
+  },
+  {
+   "test": "spine2: alt on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'spine2', 'mod': 'alt', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': True, 'mode': 'rot', 'moved_mm': 195.8, 'turned_deg': 14.32}"
+  },
+  {
+   "test": "hand_L: press on the dot, no modifier = joint drag (not a surface drag), poses",
+   "ok": true,
+   "info": "{'joint': 'hand_L', 'mod': 'plain', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': False, 'mode': None, 'moved_mm': 179.2, 'turned_deg': 16.54}"
+  },
+  {
+   "test": "hand_L: ctrl on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'hand_L', 'mod': 'ctrl', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': True, 'mode': 'rot', 'moved_mm': 51.1, 'turned_deg': 48.01}"
+  },
+  {
+   "test": "hand_L: alt on the dot starts a drag that poses",
+   "ok": true,
+   "info": "{'joint': 'hand_L', 'mod': 'alt', 'key_goes_to': 'puppet.drag', 'invoke': ['RUNNING_MODAL'], 'surface': True, 'mode': 'rot', 'moved_mm': 9.6, 'turned_deg': 80.94}"
+  }
+ ],
+ "failed": []
+}

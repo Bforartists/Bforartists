@@ -1,0 +1,14 @@
+{
+ "kind": "tentacle",
+ "case": "save",
+ "baked_hold_here_mm": 0.252,
+ "files": [
+  "<work>/window/v6_1/review/out/bk_tent_save\\saved_live.blend",
+  "<work>/window/v6_1/review/out/bk_tent_save\\saved_baked.blend"
+ ],
+ "joint": "t12.tip",
+ "frames": [
+  15,
+  39
+ ]
+}

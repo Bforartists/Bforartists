@@ -1,0 +1,38 @@
+--- code/puppet_v60_build.py	2026-12-10 12:55:49.345324800 -0500
++++ review/code_patch/puppet_v60_build.py	2026-12-10 14:16:46.121052900 -0500
+@@ -8,6 +8,8 @@
+ from puppet_v60 import SLOTS, RE_CH, TOL_V, ik, rec_key
+ 
+ DENSE_ONLY = [False]          # tests: M3 writes a key on every whole and half frame (the dense reference)
++import os as _os_  # RV61 (finding 3)
++EXACT = [_os_.environ.get("PUPPET_RV61_EXACT", "1") != "0"]  # RV61 (finding 3): held frames are solved without the kit's time budget (deterministic); PUPPET_RV61_EXACT=0 gives the v6.1 behaviour
+ MAX_ITER = 40
+ 
+ 
+@@ -74,12 +76,15 @@
+     if not pins: return None
+     held = core.pins; mem0 = core.mem; wp0 = core.wp; wpf = core.wp_frame; core.pins = pins; core.mem = None; core.dirty = True; root = R.S.names[0]
+     held_j = [(jn, st["loc"]) for jn, st in pins.items() if st["loc"] is not None and jn != root]
++    cap0 = core.release_cap_ms; core.release_cap_ms = 1e9 if EXACT[0] else cap0  # RV61 (finding 3): no time cap on the tight solve of a held frame
++    core.save_pins = lambda *a_, **k_: None  # RV61 (finding 5): Drag.finish stores core.pins in the object (undo / file) - here that is the solver's pin set of this frame (every contact's plant + the ROOT): after Ctrl+Z or a reload they came back as timeless pins (the root pinned: the body no longer moved by a drag)
+ 
+     def attempt(pins_use):
+         core.pins = pins_use; prev = 1e9; worst = 0.0
+         for n_ in range(1, V60.REFINE + 2):
+             core.mem = None; pose, its, ctrls, key, fm = core.get_pose(); jd = V57.pick_bake_joint(core)
+             d = PW.Drag(core, jd, pose, its, ctrls, key, fm); core.drag = d; d.sess.w57_vec = np.array([0.0, 0.0, 1.0]); d.sess._dirty = True
++            if EXACT[0]: d.sess.budget_ms = None  # RV61 (finding 3): the kit's per-call time budget cut the solve at a point that depends on the machine's speed: the same frame showed poses up to 1.24 mm apart from visit to visit and run to run. Unbudgeted, a held frame is a function of its inputs only
+             d.move(R.to_world(d.pose0.P[jd])); V57.settle_all(d); d.finish(False, c.frame); core.end_drag(); R.pending_key_filter = None
+             R.rebind(); R.vl.update(); P2_, _ = R.joint_world()
+             worst = max([float(np.linalg.norm(R.to_world(P2_[R.S.idx[jn]]) - R.to_world(loc)) * 1e3) for jn, loc in [(j, pins_use[j]["loc"]) for j, _ in held_j]] or [0.0])
+@@ -93,7 +98,9 @@
+             worst2 = attempt(pins2); R.rebind(); R.vl.update(); P3, _ = R.joint_world(); rootd = float(np.linalg.norm(R.to_world(P3[0]) - R.to_world(P[0])) * 1e3)
+             if worst2 < 0.5 * worst and rootd <= V60.ROOT_GIVE_FRAC * R.height_world * 1e3: c.rep.setdefault("root_gave", {})[t] = rootd; worst = worst2
+             else: R.restore(snap1); R.vl.update()
+-    finally: core.pins = held; core.mem = mem0; core.drag = None; core.wp = wp0; core.wp_frame = wpf
++    finally:  # RV61 (finding 3, 5)
++        core.pins = held; core.mem = mem0; core.drag = None; core.wp = wp0; core.wp_frame = wpf; core.release_cap_ms = cap0  # RV61 (finding 3)
++        core.__dict__.pop("save_pins", None)  # RV61 (finding 5): the class method again
+     R.rebind(); R.vl.update(); P2, D2 = R.joint_world(); snap = R.snapshot(c.controls)
+     return dict(snap=snap, P=np.array(P2), D=np.array(D2), base=base, Pbase=np.array(P), miss=worst, pins=pins)
+ 

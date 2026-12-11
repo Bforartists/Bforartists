@@ -1,0 +1,86 @@
+{
+ "kind": "plain",
+ "scene": "sparse",
+ "contacts_made": [
+  [
+   "lfoot loc",
+   5,
+   14,
+   "legs without f-curve"
+  ],
+  [
+   "chest loc",
+   20,
+   28,
+   "root-near joint"
+  ]
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   5,
+   14,
+   15
+  ],
+  [
+   "mixamorig:Spine2",
+   "loc",
+   20,
+   28,
+   29
+  ]
+ ],
+ "raw_err": {
+  "LeftFoot loc 5-14": {
+   "whole": 58.644,
+   "quarter": 58.644,
+   "unit": "mm"
+  },
+  "Spine2 loc 20-28": {
+   "whole": 63.97,
+   "quarter": 63.97,
+   "unit": "mm"
+  }
+ },
+ "live_collect_s": 3.82,
+ "live_err": {
+  "LeftFoot loc 5-14": {
+   "whole": 0.008,
+   "quarter": 0.008,
+   "unit": "mm"
+  },
+  "Spine2 loc 20-28": {
+   "whole": 0.875,
+   "quarter": 0.943,
+   "unit": "mm"
+  }
+ },
+ "scrub_random_vs_fwd_mm": 0.2052,
+ "scrub_back_vs_fwd_mm": 0.2052,
+ "scrub_jumps_vs_fwd_mm": 0.2052,
+ "frame_set_back_whole_vs_fwd_mm": 0.2052,
+ "slow_clock_vs_normal_mm": 0.2052,
+ "slow_clock_err": {
+  "LeftFoot loc 5-14": {
+   "whole": 0.008,
+   "quarter": 0.008,
+   "unit": "mm"
+  },
+  "Spine2 loc 20-28": {
+   "whole": 0.875,
+   "quarter": 0.943,
+   "unit": "mm"
+  }
+ },
+ "cost": {
+  "off_ms": 0.06,
+  "on_ms_mean": 24.54,
+  "on_ms_max": 177.3,
+  "solved": 34,
+  "frames": 80,
+  "per_solved_ms": 57.6,
+  "second_loop_ms_mean": 24.78
+ },
+ "action_rows_changed": 0
+}

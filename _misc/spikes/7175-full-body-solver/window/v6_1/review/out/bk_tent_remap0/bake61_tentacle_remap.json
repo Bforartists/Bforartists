@@ -1,0 +1,23 @@
+{
+ "kind": "tentacle",
+ "case": "remap",
+ "state_before": [
+  "live"
+ ],
+ "nobake": {
+  "state_after": "live",
+  "key_vs_shown_deg": 0.0,
+  "shown_after_tick_vs_rotated_mm": 22.032,
+  "revisit_vs_tick_mm": 0.0,
+  "layer": {
+   "track": false,
+   "mute": null,
+   "strip": null,
+   "action": null,
+   "keys": 0,
+   "blend": "COMBINE",
+   "tracks": [],
+   "puppet_actions": []
+  }
+ }
+}

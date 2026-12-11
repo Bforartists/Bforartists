@@ -1,0 +1,188 @@
+{
+ "contacts": [
+  [
+   "t12.tip",
+   3,
+   11
+  ],
+  [
+   "t12.tip",
+   15,
+   39
+  ]
+ ],
+ "worst": [
+  8.0,
+  57.23,
+  "Live: not baked   -   the hold misses by 57 mm on this frame (out of reach)"
+ ],
+ "said_where_over_1mm": 9,
+ "frames_over_1mm": 9,
+ "rows": [
+  [
+   3.0,
+   0.0,
+   "Live: not baked"
+  ],
+  [
+   3.25,
+   0.16,
+   "Live: not baked"
+  ],
+  [
+   3.5,
+   0.05,
+   "Live: not baked"
+  ],
+  [
+   3.75,
+   0.08,
+   "Live: not baked"
+  ],
+  [
+   4.0,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   4.25,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   4.5,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   4.75,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   5.0,
+   0.02,
+   "Live: not baked"
+  ],
+  [
+   5.25,
+   0.02,
+   "Live: not baked"
+  ],
+  [
+   5.5,
+   0.0,
+   "Live: not baked"
+  ],
+  [
+   5.75,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   6.0,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   6.25,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   6.5,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   6.75,
+   25.75,
+   "Live: not baked   -   the hold misses by 26 mm on this frame (out of reach)"
+  ],
+  [
+   7.0,
+   26.92,
+   "Live: not baked   -   the hold misses by 27 mm on this frame (out of reach)"
+  ],
+  [
+   7.25,
+   27.94,
+   "Live: not baked   -   the hold misses by 28 mm on this frame (out of reach)"
+  ],
+  [
+   7.5,
+   28.67,
+   "Live: not baked   -   the hold misses by 29 mm on this frame (out of reach)"
+  ],
+  [
+   7.75,
+   56.95,
+   "Live: not baked   -   the hold misses by 57 mm on this frame (out of reach)"
+  ],
+  [
+   8.0,
+   57.23,
+   "Live: not baked   -   the hold misses by 57 mm on this frame (out of reach)"
+  ],
+  [
+   8.25,
+   28.99,
+   "Live: not baked   -   the hold misses by 29 mm on this frame (out of reach)"
+  ],
+  [
+   8.5,
+   28.04,
+   "Live: not baked   -   the hold misses by 28 mm on this frame (out of reach)"
+  ],
+  [
+   8.75,
+   55.33,
+   "Live: not baked   -   the hold misses by 55 mm on this frame (out of reach)"
+  ],
+  [
+   9.0,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   9.25,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   9.5,
+   0.01,
+   "Live: not baked"
+  ],
+  [
+   9.75,
+   0.0,
+   "Live: not baked"
+  ],
+  [
+   10.0,
+   0.0,
+   "Live: not baked"
+  ],
+  [
+   10.25,
+   0.0,
+   "Live: not baked"
+  ],
+  [
+   10.5,
+   0.0,
+   "Live: not baked"
+  ],
+  [
+   10.75,
+   0.02,
+   "Live: not baked"
+  ],
+  [
+   11.0,
+   0.01,
+   "Live: not baked"
+  ]
+ ]
+}

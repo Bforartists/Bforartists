@@ -1,0 +1,78 @@
+{
+ "results": [
+  {
+   "test": "leaving with the checkbox OFF: no bake starts, no layer",
+   "ok": true,
+   "info": "None"
+  },
+  {
+   "test": "leaving with the checkbox ON and the state not baked: the bake starts (progress meter 0 %)",
+   "ok": true,
+   "info": "(True, 'leave')"
+  },
+  {
+   "test": "posing is never interrupted: the bake started only after the leave (the state was 'live' until then)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "the slices ran from the timer function, progress rises to 100 and the state is baked",
+   "ok": true,
+   "info": "('baked', [70, 80, 80], [80, 99, 100], 5)"
+  },
+  {
+   "test": "the progress never goes down",
+   "ok": true,
+   "info": "[70, 80, 80, 99, 100]"
+  },
+  {
+   "test": "leaving again when baked up to date: no new bake",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Esc: the bake stops, the progress meter is closed, the (partial) layer is off, Live holds",
+   "ok": true,
+   "info": "('stale', [50, 50, 50])"
+  },
+  {
+   "test": "after the cancel the hold is the live one (<= 0.3 mm, no doubling with the partial layer)",
+   "ok": false,
+   "info": "38.9729"
+  },
+  {
+   "test": "with another NLA track the bake is refused with a clear message",
+   "ok": true,
+   "info": "Bake refused: the rig already has NLA tracks (Animator base): the Layer method would change how your action blends with them. The Live holds still work"
+  },
+  {
+   "test": "... and Live still holds on such a rig (<= 0.3 mm)",
+   "ok": true,
+   "info": "0.2867"
+  },
+  {
+   "test": "undo: the pose after Ctrl+Z and a re-evaluation equals the pose before the edit (< 0.01 mm)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "undo: the channels without f-curve are what they were",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "frame 1 (no contact): every channel without f-curve is what it was at the start (0 differ)",
+   "ok": false,
+   "info": "['mixamorig:Spine', 'mixamorig:LeftUpLeg', 'mixamorig:LeftLeg', 'mixamorig:LeftToeBase']"
+  },
+  {
+   "test": "channels without f-curve were written over by the live solve (the case this test is for)",
+   "ok": true,
+   "info": "9"
+  }
+ ],
+ "failed": [
+  "after the cancel the hold is the live one (<= 0.3 mm, no doubling with the partial layer)",
+  "frame 1 (no contact): every channel without f-curve is what it was at the start (0 differ)"
+ ]
+}
