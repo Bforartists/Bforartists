@@ -232,13 +232,11 @@ def state(flat_name="flat", do_refresh=True):
             st["layers"].append(pix(im).copy() if im else None)
     # What the user sees (the editor draws the stack, never the stored picture) computed by the numpy
     # reference from the layer pixels and the stack alone: no native flatten, no refresh involved.
-    # The reference places layers by whole pixel offsets only (scale 1, rotation 0, any layer size);
-    # a stack with a scaled, rotated or fractionally moved layer has no numpy reference here (the GPU
-    # drawing against the flatten covers those: test_flatten_vs_gpu.py).
+    # The reference places layers like FORMAT.md says (offset, scale, rotation about the layer centre,
+    # bilinear on premultiplied pixels): see place_transformed.
     st["ref"] = None
     st["refreshed"] = do_refresh
-    if flat and d and all(t[9] == 1.0 and t[10] == 0 and t[7] == int(t[7]) and t[8] == int(t[8])
-                          and (t[11] or bpy.data.images.get(t[0]) is not None) for t in d["layers"]):
+    if flat and d and all((t[11] or bpy.data.images.get(t[0]) is not None) for t in d["layers"]):
         st["ref"] = reference_flat(flat)
     return st
 
@@ -288,6 +286,58 @@ def _blend(mode, cb, cs):
     if mode == 9: return np.where(cs <= 0.5, 2 * cb * cs, cb + (2 * cs - 1) - cb * (2 * cs - 1))
     if mode == 19: return cb + cs - 2 * cb * cs
     return cs
+
+
+def _srgb_to_lin(c):
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def _lin_to_srgb(c):
+    c = np.maximum(c, 0)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
+
+
+def place_transformed(px, ox, oy, s, rot, w, h, fl):
+    """Layer pixels `px` (h', w', 4; byte straight / float premultiplied) placed on a (h, w) canvas with offset, scale
+    and rotation about the layer CENTRE (the layer's lower left corner on the canvas origin before that), written
+    from the definition in FORMAT.md and independent of the C++: bilinear filtering of the premultiplied pixels
+    (byte layers in linear light, edge clamped), a pixel the layer does not cover is transparent. Integer offsets
+    without scale and rotation are copied pixel for pixel. Same storage convention out as in."""
+    lh, lw = px.shape[:2]
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float64)
+    pxc, pyc = xs + 0.5, ys + 0.5
+    pcx, pcy = lw / 2 + ox, lh / 2 + oy
+    c, sn = np.cos(rot), np.sin(rot)
+    lx = (c * (pxc - pcx) + sn * (pyc - pcy)) / s + lw / 2
+    ly = (-sn * (pxc - pcx) + c * (pyc - pcy)) / s + lh / 2
+    inside = (lx >= 0) & (ly >= 0) & (lx < lw) & (ly < lh)
+    t = px.astype(np.float64)
+    if s == 1 and rot == 0 and ox == round(ox) and oy == round(oy):
+        ix = np.clip(np.floor(lx).astype(int), 0, lw - 1)
+        iy = np.clip(np.floor(ly).astype(int), 0, lh - 1)
+        smp = t[iy, ix]
+        return np.where((inside & (smp[..., 3] > 0))[..., None], smp, 0.0)
+    if fl:
+        pm = t
+    else:
+        a = t[..., 3:4]
+        pm = np.concatenate([_srgb_to_lin(t[..., :3]) * a, a], -1)
+    qx, qy = lx - 0.5, ly - 0.5
+    x0, y0 = np.floor(qx).astype(int), np.floor(qy).astype(int)
+    fx, fy = (qx - x0)[..., None], (qy - y0)[..., None]
+
+    def tap(xx, yy):
+        return pm[np.clip(yy, 0, lh - 1), np.clip(xx, 0, lw - 1)]
+    t00, t10, t01, t11 = tap(x0, y0), tap(x0 + 1, y0), tap(x0, y0 + 1), tap(x0 + 1, y0 + 1)
+    a_ = t00 + (t10 - t00) * fx
+    b_ = t01 + (t11 - t01) * fx
+    tt = a_ + (b_ - a_) * fy
+    al = tt[..., 3:4]
+    ok = inside[..., None] & (al > 0)
+    if fl:
+        return np.where(ok, tt, 0.0)
+    straight = _lin_to_srgb(np.where(al > 0, tt[..., :3] / np.maximum(al, 1e-30), 0))
+    return np.where(ok, np.concatenate([straight, al], -1), 0.0)
 
 
 def place(px, ox, oy, w, h):
@@ -341,7 +391,8 @@ def reference_flat(flat, is_float=None):
             continue
         if not e_vis or e_ref or e_op <= 0 or g.get("image") is None:
             continue
-        px = place(pix(g["image"]).astype(np.float64), int(g.get("offset_x", 0)), int(g.get("offset_y", 0)), w, h)
+        px = place_transformed(pix(g["image"]).astype(np.float64), float(g.get("offset_x", 0)), float(g.get("offset_y", 0)),
+                               float(g.get("scale", 1.0)), float(g.get("rotation", 0.0)), w, h, fl)
         a = px[..., 3:4]
         op_ = e_op
         cs = np.where(a > 0, px[..., :3] / np.maximum(a, 1e-30), 0) if fl else px[..., :3]

@@ -8,7 +8,7 @@
 Needs the prototype build (native stroke redirect, GPU stack drawing, image.bfa_* layer operators). Loads both
 prototype add-ons from the source folders without installing them. Narrow area: the 3D View in camera view (a cube, a
 sphere, a floor; F12 was already pressed for you). Wide area: the Image Editor in paint mode with the demo painting
-"Matte_01" (six layers and one group, "Landscape", made through the native operators), the sidebar tab "Layers" and the tool shelf tab
+"Matte_01" (seven layers and one group, "Landscape", made through the native operators; "Badge" is a small turned layer for the Transform Layer tool), the sidebar tab "Layers" and the tool shelf tab
 "Paint Over" (click the tab strip at the left edge of the Image Editor once).
 
 WHAT TO CLICK
@@ -21,6 +21,10 @@ WHAT TO CLICK
    Blend Mode, Opacity         per layer or group (a group's opacity multiplies into its layers). Under them a Depth row
                                shows up once the painting is sent As Planes or By Depth (0 = automatic)
    Paint with the brush        the active layer is the one highlighted in the list; Ctrl+Z undoes a stroke
+   Transform Layer tool        tool bar > "Transform Layer" (View or Paint mode), click the layer "Badge" in the list: a cage
+                               shows. Drag the centre handle to move, a corner to scale, the dot above it to rotate; Esc
+                               cancels a drag, one Ctrl+Z undoes a whole drag. Apply Transform (tool settings, Layers menu,
+                               sidebar Layers > Transform) bakes it so you can paint on the layer; Clear Transform undoes it
  Paint Over (Image Editor header)
    Menu "Paint Over" (next to Image / Brush)           every Paint Over operator, in two groups: From 3D and Back to 3D.
                                                        Works with the sidebar and tool shelf closed
@@ -55,6 +59,7 @@ WHAT TO CLICK
  Every button above is one undo step: Ctrl+Z / Ctrl+Shift+Z (Paint Over and Refresh Render included), except Paint Over
  with another size into an open painting, which needs four (the native layer operator has no reference-layer argument).
 Set BFA_SPIKE_ORA to a file path to only write the demo as OpenRaster (works headless with -b) and quit.
+Set BFA_DEMO_BADGE=0 to leave the small turned layer "Badge" out.
 
 The user's own add-ons and extensions are not part of this: the .bat starts with its own user resources folder
 (BLENDER_USER_RESOURCES), so nothing of the user's config is loaded, changed or deleted.
@@ -119,6 +124,13 @@ def tree(a):
     a[crown] = (0.05, 0.3, 0.1, 1)
 
 
+def disc(a):
+    r = np.sqrt((xx - W / 2) ** 2 + (yy - H / 2) ** 2)
+    a[r < H * 0.45] = (0.9, 0.15, 0.1, 1)
+    a[(r > H * 0.36) & (r < H * 0.4)] = (1, 1, 1, 1)
+    a[(abs(xx - W / 2) < 14) & (r < H * 0.45)] = (1, 1, 1, 1)   # a stripe, so rotation and flips show
+
+
 def pixels(fn):
     a = np.zeros((H, W, 4), np.float32)
     fn(a)
@@ -150,6 +162,18 @@ def build():
     bpy.ops.image.bfa_layer_move_to(image=flat.name, index=3, target=5, location='INTO')    # Hills
     bpy.ops.image.bfa_layer_move_to(image=flat.name, index=3, target=5, location='INTO')    # Trees
     bpy.ops.image.bfa_layer_set(image=flat.name, index=6, make_active=True)  # Paint
+    # A smaller, moved and turned layer for the Transform Layer tool to grab: "Badge" is a full canvas image of
+    # a red disc with a white ring, shown at 35 % and turned. It is above Paint and not active (Paint stays the
+    # layer you paint on); paint on it after Apply Transform.
+    # BFA_DEMO_BADGE=0 leaves it out. The end to end tests (run_repro.sh) run with it: the numpy reference
+    # of pcommon.py places scaled and turned layers.
+    if os.environ.get("BFA_DEMO_BADGE", "1") != "0":
+        badge = bpy.data.images.new("Badge", W, H, alpha=True)
+        stack.set_pixels(badge, pixels(disc))
+        bpy.ops.image.bfa_layer_new_from_image(image=flat.name, source=badge.name, name="Badge", make_active=False)
+        bpy.data.images.remove(badge)
+        bpy.ops.image.bfa_layer_set(image=flat.name, index=7, offset_x=-420.0, offset_y=-150.0, scale=0.35,
+                                    rotation=0.35)
     bpy.ops.image.bfa_layers_refresh()
     return flat
 

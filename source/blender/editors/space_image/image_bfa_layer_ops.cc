@@ -7,8 +7,10 @@
  *
  * BFA - paint layers: the layer operators of the Layers panel (`image.bfa_make_layered`,
  * `bfa_layer_new`, `_new_from_image`, `_duplicate`, `_delete`, `_merge_down`, `_move`, `_set`,
- * `bfa_layers_pack`), their undo step type, and the refresh machinery (refresh/lazy refresh
- * operators, save/render/load callbacks).
+ * `bfa_layers_pack`), the layer transform operators (`bfa_layer_transform_apply`, `_clear`,
+ * `bfa_layer_fit`, `bfa_layer_flip`, section "Layer transform operators"; the cage gizmo that edits
+ * the same values is in image_bfa_layer_gizmo.cc), their undo step type, and the refresh machinery
+ * (refresh/lazy refresh operators, save/render/load callbacks).
  *
  * Data model: FORMAT.md in `_misc/spikes/paint-01-image-layers/`; the stack is read and written
  * through #stack_read / #stack_write (image_bfa_layers.cc), the native reader and writer. Python
@@ -517,7 +519,27 @@ bool poll_not_layered(bContext *C, const Image *image)
 /** Poll of every layer operator. */
 static bool layer_ops_poll(bContext *C)
 {
+  /* BFA - paint layers: not while the layer cage is being dragged (the drag addresses its layer by
+   * identity, a delete or reorder in between would still be survivable, but one drag is one step). */
+  if (layer_gizmo_tweaking()) {
+    CTX_wm_operator_poll_msg_set(C, "Finish the transform drag first");
+    return false;
+  }
   return !undo_step_busy(C);
+}
+
+void push_property_step(bContext *C, const char *name)
+{
+  Impl none;
+  push_step(C, name, none);
+}
+
+/* Time of the last click-activation of a tree row (#note_row_activation), see move_node_action. */
+static double g_last_row_activation = -1.0;
+
+void note_row_activation()
+{
+  g_last_row_activation = BLI_time_now_seconds();
 }
 
 /** Start of every layer operator: finds the flat image (property `image`, else the editor's) and
@@ -527,6 +549,10 @@ static bool op_begin(bContext *C, wmOperator *op, OpCtx &c, const bool need_laye
   if (undo_step_running()) {
     /* Same rule as the poll, for callers that skip it. */
     BKE_report(op->reports, RPT_ERROR, "Finish the running stroke or tool first");
+    return false;
+  }
+  if (layer_gizmo_tweaking()) {
+    BKE_report(op->reports, RPT_ERROR, "Finish the transform drag first");
     return false;
   }
   c.bmain = CTX_data_main(C);
@@ -594,14 +620,18 @@ static std::string unique_name(const Stack &st, const std::string &base)
 }
 
 /** Create a transparent layer image with the flat's size and buffer type. */
-static Image *new_layer_image(Main *bmain, const Image *flat, const std::string &layer_name)
+static Image *new_layer_image(Main *bmain,
+                              const Image *flat,
+                              const std::string &layer_name,
+                              const int size_x = 0,
+                              const int size_y = 0)
 {
   int w = 0, h = 0;
   bool is_float = false;
   ImBuf *fb = BKE_image_acquire_ibuf(const_cast<Image *>(flat), nullptr, nullptr);
   if (fb) {
-    w = fb->x;
-    h = fb->y;
+    w = size_x > 0 ? size_x : fb->x; /* BFA - paint layers: Flip copies a layer of its own size */
+    h = size_y > 0 ? size_y : fb->y;
     is_float = fb->float_data() != nullptr;
   }
   BKE_image_release_ibuf(const_cast<Image *>(flat), fb, nullptr);
@@ -1170,7 +1200,8 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
   if (low.has_transform() || top.has_transform()) {
     BKE_report(op->reports,
                RPT_ERROR,
-               "Layer is moved, scaled or rotated: merge would lose the placement");
+               "Layer is moved, scaled or rotated: use Apply Transform first, merge would lose the "
+               "placement");
     return OPERATOR_CANCELLED;
   }
   if (low.image == top.image || low.image == c.flat || top.image == c.flat) {
@@ -1190,7 +1221,9 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
     }
   }
   if (!layer_compatible(c.flat, low.image) || !layer_compatible(c.flat, top.image)) {
-    BKE_report(op->reports, RPT_ERROR, "Layers differ in size or type from the image");
+    BKE_report(op->reports,
+               RPT_ERROR,
+               "Layers differ in size or type from the image (Apply Transform fixes the size)");
     return OPERATOR_CANCELLED;
   }
   c.undo.add_modified(low.image);
@@ -1285,7 +1318,9 @@ bool move_node_action(bContext *C,
   c.bmain = CTX_data_main(C);
   c.flat = flat;
   /* The dragged node becomes active as part of this step (one Ctrl+Z undoes the whole drag). */
+  int active_before = -1;
   if (stack_read(flat, c.st) && from >= 0 && from < int(c.st.layers.size())) {
+    active_before = c.st.active;
     c.st.active = from;
   }
   if (c.st.layers.is_empty() || !node_move(c.st, from, target, where)) {
@@ -1298,6 +1333,20 @@ bool move_node_action(bContext *C,
   mark_out_of_date(c.flat);
   DEG_id_tag_update(&c.flat->id, 0);
   WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
+  /* BFA - paint layers: the press that starts a drag of a row that is not active has already
+   * activated it with its own undo step ("Active Paint Layer", tree template on_activate). The
+   * drop makes the node active inside its own step, so that step is dropped: one Ctrl+Z undoes
+   * the whole drag. The undo state is the same (the activation is part of the move's state); only
+   * the extra stack entry goes. */
+  if (UndoStack *ustack = ED_undo_stack_get()) {
+    UndoStep *us = ustack->step_active;
+    if (us != nullptr && active_before == from && BLI_time_now_seconds() - g_last_row_activation < 3.0 &&
+        STREQ(us->name, "Active Paint Layer") && us->type == BKE_UNDOSYS_TYPE_MEMFILE)
+    {
+      BKE_undosys_stack_clear_active(ustack);
+    }
+  }
+  g_last_row_activation = -1.0;
   push_step(C, "Reorder Layers", c.undo);
   request_lazy_refresh(C);
   return true;
@@ -1645,6 +1694,315 @@ static wmOperatorStatus layer_replace_pixels_exec(bContext *C, wmOperator *op)
   return op_finish(C, op, c, true);
 }
 
+/* -------------------------------------------------------------------- */
+/** \name Layer transform operators
+ *
+ * Apply / Clear / Fit / Flip. They work on the active (or `index`) LAYER and refuse a group, a
+ * locked layer (the same lock that hides the transform gizmo) and a plain image. Each is one undo
+ * step through #op_finish. Apply Transform writes pixels (so it records snapshots, like the other
+ * pixel changing operators); Clear and Fit only change the stored parameters.
+ * \{ */
+
+/** Size and buffer type of an image, false when it has no readable pixels. */
+static bool image_size_type(Image *image, int &r_w, int &r_h, bool &r_float)
+{
+  ImBuf *ibuf = BKE_image_acquire_ibuf(image, nullptr, nullptr);
+  const bool ok = ibuf != nullptr && ibuf->x > 0 && ibuf->y > 0 && ibuf->channels == 4 &&
+                  (ibuf->float_data() != nullptr || ibuf->byte_data() != nullptr);
+  if (ok) {
+    r_w = ibuf->x;
+    r_h = ibuf->y;
+    r_float = ibuf->float_data() != nullptr;
+  }
+  BKE_image_release_ibuf(image, ibuf, nullptr);
+  return ok;
+}
+
+/** True when the image of layer \a index is used by another entry of this stack or by any other
+ * layered image (Image.copy() shares the layer images). */
+static bool layer_image_shared(const OpCtx &c, const int index)
+{
+  Image *im = c.st.layers[index].image;
+  for (const int64_t k : c.st.layers.index_range()) {
+    if (int(k) != index && c.st.layers[k].image == im) {
+      return true;
+    }
+  }
+  for (Image &other : c.bmain->images) {
+    if (&other == c.flat || other.id.properties == nullptr) {
+      continue;
+    }
+    Stack st;
+    if (!stack_read(&other, st)) {
+      continue;
+    }
+    for (const Layer &l : st.layers) {
+      if (l.image == im) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/** Common refusals of the transform operators: the entry has to be an unlocked layer with an
+ * image. Reports and returns false otherwise. */
+static bool transform_target_ok(wmOperator *op, const OpCtx &c, const int i)
+{
+  const Layer &e = c.st.layers[i];
+  if (e.is_group) {
+    BKE_report(op->reports, RPT_ERROR, "Select a layer: groups cannot be transformed yet");
+    return false;
+  }
+  if (e.image == nullptr || e.image == c.flat) {
+    BKE_report(op->reports, RPT_ERROR, "Layer has no image");
+    return false;
+  }
+  /* Locked is inherited from the groups above, as for Delete. */
+  if (c.st.effective_params()[i].locked) {
+    BKE_report(op->reports, RPT_ERROR, "Layer is locked");
+    return false;
+  }
+  return true;
+}
+
+/** Replace the placement of the layer by its pixels: the layer image gets the size of the picture
+ * and holds what the picture shows of the layer, offset, scale and rotation go back to identity. */
+static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  Layer &e = c.st.layers[i];
+  int fw, fh, lw, lh;
+  bool f_float, l_float;
+  if (!image_size_type(c.flat, fw, fh, f_float) || !image_size_type(e.image, lw, lh, l_float)) {
+    BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
+    return OPERATOR_CANCELLED;
+  }
+  if (f_float != l_float) {
+    BKE_report(op->reports,
+               RPT_ERROR,
+               "The layer is 8-bit and the image is float (or the other way round): it cannot be "
+               "resampled");
+    return OPERATOR_CANCELLED;
+  }
+  /* A layer image that another layer or another painting uses (Image.copy() shares them) is never
+   * written in place: the other user would change silently and be transformed twice. This stack
+   * gets a new image instead, the shared one stays as it is (copy on write). */
+  const bool shared = layer_image_shared(c, i);
+  const bool resize = (lw != fw || lh != fh) || shared;
+  if (!resize && !e.has_transform()) {
+    BKE_report(op->reports, RPT_INFO, "The layer has no transform to apply");
+    return OPERATOR_CANCELLED;
+  }
+  const char *err = nullptr;
+  if (!resize) {
+    /* Same size: the pixels of the layer image are replaced in place. */
+    Image *im = e.image;
+    c.undo.add_modified(im);
+    if (!resample_layer_to_canvas(c.flat, e, im, &err)) {
+      BKE_report(op->reports, RPT_ERROR, err ? err : "Cannot apply the transform");
+      return OPERATOR_CANCELLED;
+    }
+  }
+  else {
+    /* Another size: the layer gets a new image of the size of the picture (an image cannot change
+     * its size in place) and the old one goes, like Delete does. */
+    Image *old = e.image;
+    Image *fresh = new_layer_image(c.bmain, c.flat, e.name);
+    if (fresh == nullptr) {
+      BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
+      return OPERATOR_CANCELLED;
+    }
+    if (!resample_layer_to_canvas(c.flat, e, fresh, &err)) {
+      BKE_id_delete(c.bmain, fresh);
+      BKE_report(op->reports, RPT_ERROR, err ? err : "Cannot apply the transform");
+      return OPERATOR_CANCELLED;
+    }
+    const std::string old_name = old->id.name + 2;
+    c.undo.add_modified(old); /* its pixels go to the undo step before it is freed */
+    e.image = fresh;
+    e.offset_x = e.offset_y = 0.0f;
+    e.scale = 1.0f;
+    e.rotation = 0.0f;
+    stack_write(c.flat, c.st); /* the old image loses its user */
+    if (old->id.us == 0) {
+      if (Rec *r = c.undo.find(old->id.name + 2)) {
+        r->want_post = false;
+      }
+      BKE_id_delete(c.bmain, old);
+      /* The new image takes the name of the old one (no ".001" drift). The undo records are keyed
+       * by name: the "before" record of the old image was made above, the "after" record of the
+       * new one is made now, under the final name. */
+      BKE_libblock_rename(*c.bmain, fresh->id, old_name);
+    }
+    else {
+      /* Still used by another stack: it was not deleted, nothing to restore. */
+      const std::string nm = old->id.name + 2;
+      c.undo.recs.erase(std::remove_if(c.undo.recs.begin(),
+                                       c.undo.recs.end(),
+                                       [&](const Rec &r) { return r.name == nm; }),
+                        c.undo.recs.end());
+    }
+    c.undo.add_created(fresh);
+    return op_finish(C, op, c, true);
+  }
+  e.offset_x = e.offset_y = 0.0f;
+  e.scale = 1.0f;
+  e.rotation = 0.0f;
+  return op_finish(C, op, c, true);
+}
+
+/** Back to the default placement, nothing is resampled. */
+static wmOperatorStatus layer_transform_clear_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  Layer &e = c.st.layers[i];
+  if (!e.has_transform()) {
+    BKE_report(op->reports, RPT_INFO, "The layer has no transform to clear");
+    return OPERATOR_CANCELLED;
+  }
+  e.offset_x = e.offset_y = 0.0f;
+  e.scale = 1.0f;
+  e.rotation = 0.0f;
+  return op_finish(C, op, c, true);
+}
+
+enum {
+  LAYER_FIT_FIT = 0,
+  LAYER_FIT_FILL = 1,
+  LAYER_FIT_CENTER = 2,
+};
+
+/** Place the layer on the canvas by offset and scale only (no resample). The rotation is kept. */
+static wmOperatorStatus layer_fit_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  Layer &e = c.st.layers[i];
+  int fw, fh, lw, lh;
+  bool f_float, l_float;
+  if (!image_size_type(c.flat, fw, fh, f_float) || !image_size_type(e.image, lw, lh, l_float)) {
+    BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
+    return OPERATOR_CANCELLED;
+  }
+  /* The layer keeps its rotation. Fit and Fill use the bounding box of the rotated layer, so a
+   * turned layer still lies inside (Fit) or covers (Fill) the canvas; Center keeps scale and
+   * rotation and only moves the layer. */
+  const float cs = std::abs(std::cos(e.rotation)), sn = std::abs(std::sin(e.rotation));
+  const float bw = float(lw) * cs + float(lh) * sn, bh = float(lw) * sn + float(lh) * cs;
+  const float sx = float(fw) / bw, sy = float(fh) / bh;
+  float scale = e.scale;
+  switch (RNA_enum_get(op->ptr, "mode")) {
+    case LAYER_FIT_FIT:
+      scale = std::min(sx, sy);
+      break;
+    case LAYER_FIT_FILL:
+      scale = std::max(sx, sy);
+      break;
+    default:
+      break;
+  }
+  /* The layer's lower left corner sits on the origin by default and it turns about its centre, so
+   * the centre of the layer moves onto the centre of the canvas by this offset. */
+  e.offset_x = 0.5f * float(fw - lw);
+  e.offset_y = 0.5f * float(fh - lh);
+  e.scale = math::clamp(scale, 1e-3f, 1e3f);
+  return op_finish(C, op, c, true);
+}
+
+/** Mirror the pixels of the layer image about the vertical or horizontal axis through its centre.
+ * The picture shows a flip on the canvas axes: a rotated layer turns the other way. */
+static wmOperatorStatus layer_flip_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  Layer &e = c.st.layers[i];
+  const bool horizontal = RNA_enum_get(op->ptr, "direction") == 0;
+  /* Copy on write: a layer image another layer or painting uses is not flipped in place, this
+   * stack gets a flipped copy (see layer_transform_apply_exec). */
+  Image *target = e.image;
+  if (layer_image_shared(c, i)) {
+    int lw, lh;
+    bool l_float;
+    const char *err = nullptr;
+    Image *fresh = image_size_type(e.image, lw, lh, l_float) ?
+                       new_layer_image(c.bmain, c.flat, e.name, lw, lh) :
+                       nullptr;
+    if (fresh == nullptr || !copy_pixels(fresh, e.image, false, &err)) {
+      if (fresh) {
+        BKE_id_delete(c.bmain, fresh);
+      }
+      BKE_report(op->reports, RPT_ERROR, err ? err : "Cannot copy the layer");
+      return OPERATOR_CANCELLED;
+    }
+    c.undo.add_created(fresh);
+    e.image = fresh;
+    target = fresh;
+  }
+  else {
+    c.undo.add_modified(e.image);
+  }
+  ImBuf *ibuf = BKE_image_acquire_ibuf(target, nullptr, nullptr);
+  if (ibuf == nullptr || ibuf->channels != 4 || ibuf->x < 1 || ibuf->y < 1 ||
+      (ibuf->float_data() == nullptr && ibuf->byte_data() == nullptr))
+  {
+    BKE_image_release_ibuf(target, ibuf, nullptr);
+    BKE_report(op->reports, RPT_ERROR, "The layer has no pixels");
+    return OPERATOR_CANCELLED;
+  }
+  const bool is_float = ibuf->float_data() != nullptr;
+  const size_t bpp = is_float ? 16 : 4;
+  uint8_t *data = is_float ? reinterpret_cast<uint8_t *>(ibuf->float_data_for_write()) :
+                             ibuf->byte_data_for_write();
+  const int w = ibuf->x, h = ibuf->y;
+  if (horizontal) {
+    threading::parallel_for(IndexRange(h), 16, [&](IndexRange rows) {
+      std::vector<uint8_t> tmp(bpp);
+      for (const int y : rows) {
+        uint8_t *row = data + size_t(y) * w * bpp;
+        for (int x = 0; x < w / 2; x++) {
+          uint8_t *a = row + size_t(x) * bpp;
+          uint8_t *b = row + size_t(w - 1 - x) * bpp;
+          memcpy(tmp.data(), a, bpp);
+          memcpy(a, b, bpp);
+          memcpy(b, tmp.data(), bpp);
+        }
+      }
+    });
+  }
+  else {
+    std::vector<uint8_t> tmp(size_t(w) * bpp);
+    for (int y = 0; y < h / 2; y++) {
+      uint8_t *a = data + size_t(y) * w * bpp;
+      uint8_t *b = data + size_t(h - 1 - y) * w * bpp;
+      memcpy(tmp.data(), a, tmp.size());
+      memcpy(a, b, tmp.size());
+      memcpy(b, tmp.data(), tmp.size());
+    }
+  }
+  IMB_partial_update_mark_full(ibuf);
+  IMB_mark_dirty(ibuf);
+  BKE_image_release_ibuf(target, ibuf, nullptr);
+  e.rotation = -e.rotation;
+  return op_finish(C, op, c, true);
+}
+
+/** \} */
+
 /** Pack every layer image and the flat so a saved file keeps generated pixels (not undoable).
  * Saving the file does this by itself (#prepare_for_save), this is for the Layers panel button. */
 static wmOperatorStatus layers_pack_exec(bContext *C, wmOperator *op)
@@ -1874,6 +2232,39 @@ BFA_LAYER_OT(OT_layer_replace_pixels,
              "Replace Paint Layer Pixels",
              "Give the layer the pixels of another image of the same size, keeping its settings",
              ed::image_layers::layer_replace_pixels_exec,
+             0,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_transform_apply,
+             "IMAGE_OT_bfa_layer_transform_apply",
+             "Apply Transform",
+             "Resample the layer through its position, scale and rotation into the size of the "
+             "image and reset the transform, so the layer can be painted on. Content outside the "
+             "canvas is cropped and cannot be brought back, except by undo",
+             ed::image_layers::layer_transform_apply_exec,
+             0,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_transform_clear,
+             "IMAGE_OT_bfa_layer_transform_clear",
+             "Clear Transform",
+             "Put the layer back to its place: no offset, scale 1, no rotation. Nothing is "
+             "resampled",
+             ed::image_layers::layer_transform_clear_exec,
+             0,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_fit,
+             "IMAGE_OT_bfa_layer_fit",
+             "Fit to Canvas",
+             "Place the layer in the middle of the canvas and scale it to fit inside it, to fill "
+             "it, or keep its size and rotation. Fit and Fill keep the rotation and count the "
+             "turned layer's bounding box. Nothing is resampled",
+             ed::image_layers::layer_fit_exec,
+             0,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_flip,
+             "IMAGE_OT_bfa_layer_flip",
+             "Flip Layer",
+             "Mirror the pixels of the layer about its centre, horizontally or vertically",
+             ed::image_layers::layer_flip_exec,
              0,
              ed::image_layers::layer_ops_poll)
 BFA_LAYER_OT(OT_make_layered,
@@ -2110,6 +2501,39 @@ void ed::image_layers::layer_ops_register()
       false,
       "Sibling",
       "When Above is a group: put the layer right above it on its own level instead of inside it");
+  add(OT_layer_transform_apply, "IMAGE_OT_bfa_layer_transform_apply", true);
+  add(OT_layer_transform_clear, "IMAGE_OT_bfa_layer_transform_clear", true);
+  ot = add(OT_layer_fit, "IMAGE_OT_bfa_layer_fit", true);
+  {
+    static const EnumPropertyItem fit_items[] = {
+        {ed::image_layers::LAYER_FIT_FIT,
+         "FIT",
+         0,
+         "Fit",
+         "Scale the layer so that all of it is inside the canvas"},
+        {ed::image_layers::LAYER_FIT_FILL,
+         "FILL",
+         0,
+         "Fill",
+         "Scale the layer so that it covers the whole canvas"},
+        {ed::image_layers::LAYER_FIT_CENTER,
+         "CENTER",
+         0,
+         "Center",
+         "Move the layer to the middle of the canvas, keep its size and rotation"},
+        {0, nullptr, 0, nullptr, nullptr},
+    };
+    RNA_def_enum(ot->srna, "mode", fit_items, ed::image_layers::LAYER_FIT_FIT, "Mode", "How to place the layer");
+  }
+  ot = add(OT_layer_flip, "IMAGE_OT_bfa_layer_flip", true);
+  {
+    static const EnumPropertyItem flip_items[] = {
+        {0, "HORIZONTAL", 0, "Horizontal", "Mirror left and right"},
+        {1, "VERTICAL", 0, "Vertical", "Mirror top and bottom"},
+        {0, nullptr, 0, nullptr, nullptr},
+    };
+    RNA_def_enum(ot->srna, "direction", flip_items, 0, "Direction", "Which way to mirror");
+  }
   add(OT_layer_duplicate, "IMAGE_OT_bfa_layer_duplicate", true);
   add(OT_layer_delete, "IMAGE_OT_bfa_layer_delete", true);
   add(OT_layer_merge_down, "IMAGE_OT_bfa_layer_merge_down", true);

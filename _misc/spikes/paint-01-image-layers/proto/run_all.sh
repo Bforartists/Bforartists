@@ -15,10 +15,12 @@ for fl in 0 1; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
   done
-  for t in test_stroke_refusal test_refuse_edits test_render_refresh test_pixel_tokens; do
+  for t in test_stroke_refusal test_refuse_edits test_render_refresh test_pixel_tokens test_layer_transform test_layer_gizmo test_layer_transform_ui; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
   done
+  # a Python error in a draw function of the layer UI only shows in the console log
+  grep -a "Traceback" tmp/proto/test_layer_transform_ui.$fl.log > /dev/null && echo "RESULT FAIL test_layer_transform_ui: Traceback in the console log" || echo "RESULT PASS test_layer_transform_ui: no Traceback in the console log"
   for t in test_save_no_addon test_merge_down test_vanilla_roundtrip; do
     FLOAT=$fl timeout 600 $E -b --factory-startup --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log

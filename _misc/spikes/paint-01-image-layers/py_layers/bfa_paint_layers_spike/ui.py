@@ -32,6 +32,20 @@ def _op(layout, idname, image, text="", icon='NONE'):
     return op
 
 
+def transform_entries(layout, flat):
+    """The layer transform operators (native, image_bfa_layer_ops.cc), used by the layer menu, the sidebar
+    sub-panel and the tool shelf. Icons are stand-ins from the existing set, see FINDINGS.md."""
+    _op(layout, "image.bfa_layer_transform_apply", flat, text="Apply Transform", icon='CHECKMARK')
+    _op(layout, "image.bfa_layer_transform_clear", flat, text="Clear Transform", icon='CLEAR')
+    layout.separator()
+    _op(layout, "image.bfa_layer_fit", flat, text="Fit to Canvas", icon='ZOOM_ALL').mode = 'FIT'
+    _op(layout, "image.bfa_layer_fit", flat, text="Fill Canvas", icon='FULLSCREEN_ENTER').mode = 'FILL'
+    _op(layout, "image.bfa_layer_fit", flat, text="Center on Canvas", icon='ALIGN_CENTER').mode = 'CENTER'
+    layout.separator()
+    _op(layout, "image.bfa_layer_flip", flat, text="Flip Horizontal", icon='FLIP_X').direction = 'HORIZONTAL'
+    _op(layout, "image.bfa_layer_flip", flat, text="Flip Vertical", icon='FLIP_Y').direction = 'VERTICAL'
+
+
 class BFAPL_MT_layer_specials(Menu):
     bl_label = "Layer Specials"
 
@@ -42,6 +56,8 @@ class BFAPL_MT_layer_specials(Menu):
             return
         _op(layout, "image.bfa_layer_duplicate", flat, text="Duplicate Layer", icon='DUPLICATE')
         _op(layout, "image.bfa_layer_merge_down", flat, text="Merge Down", icon='MERGE')
+        layout.separator()
+        transform_entries(layout, flat)
         layout.separator()
         layout.operator("bfa_pl.add_image", text="Add Image as Layer", icon='FILE_IMAGE')
         layout.separator()
@@ -121,6 +137,39 @@ class IMAGE_PT_bfapl_layers(Panel):
         draw_layers(self.layout, context, ops.find_flat(context))
 
 
+class IMAGE_PT_bfapl_layers_transform(Panel):
+    """Sub-section "Transform" of the sidebar Layers panel: the placement of the active layer (the same four
+    values as the Transform Layer tool settings) and the transform operators. Title plain, operators with icons."""
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'UI'
+    bl_category = "Layers"
+    bl_label = "Transform"
+    bl_parent_id = "IMAGE_PT_bfapl_layers"
+    bl_options = {'DEFAULT_CLOSED'}
+
+    @classmethod
+    def poll(cls, context):
+        flat = ops.find_flat(context)
+        if flat is None or not stack.is_layered(flat):
+            return False
+        act = flat.bfa_layers.active
+        return act is not None and not act.is_group
+
+    def draw(self, context):
+        layout = self.layout
+        flat = ops.find_flat(context)
+        act = flat.bfa_layers.active
+        layout.use_property_split = True
+        layout.use_property_decorate = False
+        col = layout.column(align=True)
+        col.prop(act, "offset", index=0, text="Offset X")
+        col.prop(act, "offset", index=1, text="Y")
+        layout.prop(act, "scale", text="Scale")
+        layout.prop(act, "rotation", text="Rotation")
+        col = layout.column(align=True)
+        transform_entries(col, flat)
+
+
 class IMAGE_PT_bfapl_layers_popover(Panel):
     """Same content as the sidebar panel, opened from the header."""
     bl_space_type = 'IMAGE_EDITOR'
@@ -149,7 +198,7 @@ def _image_menu_import(self, context):
 
 
 classes = (BFAPL_MT_layer_specials, BFAPL_MT_layer_context_menu, IMAGE_PT_bfapl_layers,
-           IMAGE_PT_bfapl_layers_popover)
+           IMAGE_PT_bfapl_layers_transform, IMAGE_PT_bfapl_layers_popover)
 
 
 def register():

@@ -17,6 +17,7 @@ set(INC_SYS
 set(SRC
   image_bfa_layers.cc # BFA - paint layers: stack reader, flatten, out of date rule
   image_bfa_layer_ops.cc # BFA - paint layers: layer operators, undo type, refresh callbacks
+  image_bfa_layer_gizmo.cc # BFA - paint layers: cage gizmo of the Transform Layer tool
   image_bfa_layer_ops.hh # BFA - paint layers
   image_buttons.cc
   image_draw.cc

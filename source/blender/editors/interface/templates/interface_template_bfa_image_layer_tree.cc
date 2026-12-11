@@ -221,6 +221,7 @@ class EntryViewItem : public AbstractTreeViewItem {
     PropertyRNA *prop = RNA_struct_find_property(&layers_ptr, "active_index");
     RNA_property_int_set(&layers_ptr, prop, info_.index);
     RNA_property_update(&C, &layers_ptr, prop);
+    il::note_row_activation(); /* BFA - a drag that follows takes this step back, see move_node_action */
     ED_undo_push(&C, "Active Paint Layer");
   }
 

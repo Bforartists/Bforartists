@@ -712,6 +712,12 @@ static void image_widgets()
 
   /* BFA - gizmo to move, rotate and scale the paint brush stencil texture (#7164). */
   WM_gizmogrouptype_append_and_link(gzmap_type, IMAGE_GGT_paint_stencil);
+
+  /* BFA - paint layers: the cage of the "Transform Layer" tool. Only registered here: the tool
+   * (`widget=` in space_toolsystem_toolbar.py) links it. If this line is lost the tool shows no
+   * cage and prints a missing gizmo group warning. */
+  WM_gizmogrouptype_append(IMAGE_GGT_bfa_layer_transform);
+  /* BFA - end */
 }
 
 /************************** main region ***************************/

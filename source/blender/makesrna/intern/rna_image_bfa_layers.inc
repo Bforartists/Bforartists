@@ -327,10 +327,34 @@ BFA_LAYER_BOOL(expanded, "expanded", 1)
     }
 
 BFA_LAYER_FLOAT(depth, "depth", 0.0f)
-BFA_LAYER_FLOAT(scale, "scale", 1.0f)
-BFA_LAYER_FLOAT(rotation, "rotation", 0.0f)
 
 #  undef BFA_LAYER_FLOAT
+
+/* BFA - paint layers: scale, rotation and offset read what the native reader (#stack_read) reads
+ * after its repair, so the cage, the fields and the drawing agree: a stored scale <= 1e-6 or a
+ * non-finite value reads as 1 (scale) or 0. Without this the fields showed the raw stored 0. */
+static float rna_BfaPaintLayer_scale_get(PointerRNA *ptr)
+{
+  const float v = rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "scale", 1.0f);
+  return (v > 1e-6f && std::isfinite(v)) ? v : 1.0f;
+}
+
+static void rna_BfaPaintLayer_scale_set(PointerRNA *ptr, const float value)
+{
+  rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "scale", value);
+}
+
+static float rna_BfaPaintLayer_rotation_get(PointerRNA *ptr)
+{
+  const float v = rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "rotation", 0.0f);
+  return std::isfinite(v) ? v : 0.0f;
+}
+
+static void rna_BfaPaintLayer_rotation_set(PointerRNA *ptr, const float value)
+{
+  rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "rotation", value);
+}
+/* BFA - end */
 
 static float rna_BfaPaintLayer_opacity_get(PointerRNA *ptr)
 {
@@ -356,6 +380,11 @@ static void rna_BfaPaintLayer_offset_get(PointerRNA *ptr, float *values)
 {
   values[0] = rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "offset_x", 0.0f);
   values[1] = rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "offset_y", 0.0f);
+  for (int i = 0; i < 2; i++) {
+    if (!std::isfinite(values[i])) { /* BFA - paint layers: as #stack_read */
+      values[i] = 0.0f;
+    }
+  }
 }
 
 static void rna_BfaPaintLayer_offset_set(PointerRNA *ptr, const float *values)

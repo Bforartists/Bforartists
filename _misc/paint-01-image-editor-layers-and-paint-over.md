@@ -389,6 +389,14 @@ when a tool arrives. This section says what it has to feel like.
 | 🎛️ **Transform gizmo overlay** | Compositor transform gizmos (Transform, Crop, Corner Pin) | The selection, or the whole layer when nothing is selected, gets a gizmo overlay in the editor: handles for move, rotate, scale and the four corners | 1 |
 | 🪄 **Filters** | Sculpt mode Mesh Filter and Color Filter, the Vertex Paint colour operators | Global operators on the layer or the selection: blur, sharpen, levels, hue and saturation, brightness and contrast, invert, and so on. Strength by dragging, as the sculpt filters do | 1 basic, 6 full |
 
+**Prototype status of this table (11 December 2026, branch `paint-2027-spike-prototype`)**
+
+| Tool | In the prototype |
+|---|---|
+| ✋ Layer transform | **Exists for a whole layer.** Tool "Transform Layer" in the tool bar (View and Paint mode), numbers in the tool settings and in the sidebar (Layers > Transform), Apply Transform / Clear Transform / Fit, Fill, Center on Canvas / Flip Horizontal, Vertical in the layer menu, the sidebar and the tool shelf. A layer that is moved, scaled, rotated or of another size is made paintable by Apply Transform (resampled to the canvas, undo is one step). Not there: transforming part of a layer (needs a selection), groups (a whole folder), non-uniform scale |
+| 🎛️ Transform gizmo overlay | **Exists for a whole layer**: the compositor Transform node cage (same gizmo type, handles and colours): move by the centre handle, uniform scale by the corner handles, rotate by the handle above. Not there: the four free corners (corner pin), a gizmo for a selection |
+| ✏️ Shape drawing, ⭕ Select pixels, 🪄 Filters | Not started |
+
 **How they fit together**
 
 - One rule for scope: a tool acts on the **selection** when there is one, and on the **whole active

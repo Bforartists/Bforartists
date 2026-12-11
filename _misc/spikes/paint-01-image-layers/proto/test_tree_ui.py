@@ -167,6 +167,36 @@ def gen():
     e = diff_states(state(), after)
     T.check("redo of the reorder restores exactly", not e, e)
 
+    # ---- drag a row that is NOT the active one (the second row from the top, a group) above the top row ----------------------
+    # The top row is the active one (made active above). The press on another row activates it (the tree's click handler
+    # pushes "Active Paint Layer"); the drop takes that step back and makes the node active inside its own step, so the
+    # whole drag is ONE user visible undo step (a layer step that is skipped + the memfile step = 2 stack entries).
+    flat = bpy.data.images["flat"]
+    sv = names()
+    top_name, second_name = sv[-1][0], sv[-2][0]
+    flat.bfa_layers.active_index = len(sv) - 1
+    undo_push("top active")
+    yield 0.8
+    T.check("a non-active row is dragged: the top row is active, the dragged one is not",
+            flat.bfa_layers.active.name == top_name and second_name != top_name, (flat.bfa_layers.active.name, second_name))
+    before = state()
+    n0 = undo_step_count()
+    yield from drag(xname, row_y(1), xname, row_y(0) + h * 0.35)
+    sv2 = names()
+    T.check("dragging a NON-active row above the top row puts it on top (order %s -> %s)" % ([n[0] for n in sv], [n[0] for n in sv2]),
+            sv2[-1][0] == second_name, sv2)
+    T.check("the drag of a non-active row is ONE user visible undo step: 2 stack entries (%d -> %d)" % (n0, undo_step_count()),
+            undo_step_count() - n0 == 2, undo_step_count() - n0)
+    T.check("the dragged row is the active one afterwards", bpy.data.images["flat"].bfa_layers.active.name == second_name,
+            bpy.data.images["flat"].bfa_layers.active.name)
+    after = state()
+    undo()
+    e = diff_states(state(), before)
+    T.check("ONE undo of the non-active drag restores order and active layer exactly", not e, e)
+    redo()
+    e = diff_states(state(), after)
+    T.check("redo restores the drag exactly", not e, e)
+
     # ---- real slider drag on the opacity field ------------------------------------------------------------------
     flat = bpy.data.images["flat"]
     leaf = next(i for i, l in enumerate(flat.bfa_layers.layers) if not l.is_group)

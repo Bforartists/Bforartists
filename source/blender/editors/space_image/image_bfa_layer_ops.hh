@@ -15,10 +15,15 @@
 
 namespace blender {
 
+struct wmGizmoGroupType;
 struct wmOperatorType;
 
 /** Operator that re-blends a layered image into its stored picture (image_bfa_layers.cc). */
 void IMAGE_OT_bfa_layers_flatten(wmOperatorType *ot);
+
+/** Gizmo group of the "Transform Layer" tool (image_bfa_layer_gizmo.cc): a 2D cage on the active
+ * layer, registered (not linked: the tool links it) by one line in space_image.cc. */
+void IMAGE_GGT_bfa_layer_transform(wmGizmoGroupType *gzgt);
 
 namespace ed::image_layers {
 

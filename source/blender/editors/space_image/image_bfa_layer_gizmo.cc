@@ -1,0 +1,525 @@
+﻿/* SPDX-FileCopyrightText: 2026 Bforartists Contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup spimage
+ *
+ * BFA - paint layers: the gizmo of the "Transform Layer" tool of the Image Editor (View and Paint
+ * mode). This whole file is Bforartists code.
+ *
+ * What it is: one #GIZMO_GT_cage_2d around the active layer of a layered image, drawn and used
+ * like the cage of the compositor Transform node (compositor_gizmos.cc: same gizmo type, same
+ * `transform` flags with uniform scale, same `draw_options` (centre handle and corner handles),
+ * theme colours and handle size are the gizmo defaults, matrix bound through custom property
+ * callbacks). Nothing is drawn by hand. Move: the centre handle. Scale: the corner and edge
+ * handles (uniform, scale is one float in the data model). Rotate: the handle above the cage.
+ *
+ * Invariants (a merger or a later change must keep them):
+ * - The target is the active entry of the stack of the image shown, a visible, unlocked LEAF
+ *   layer with an image (#layer_target_get). Groups, hidden or locked layers, plain images, UV
+ *   edit and Mask mode: no gizmo.
+ * - The cage "dimensions" are the pixel size of the layer image, the `matrix` property is the
+ *   layer's placement in flat (canvas) pixels: location = placed layer centre
+ *   (size / 2 + offset), rotation about Z = layer rotation, scale = layer scale. This is the very
+ *   placement the GPU drawing and the CPU flatten use (image_drawing_mode_layers.cc,
+ *   image_bfa_layers.cc #src_setup_transform): lower left corner of the layer on the canvas
+ *   origin, scale and rotation about the layer CENTRE. If one of the three changes its pivot, this
+ *   file has to follow.
+ * - `matrix_space` maps canvas pixels to region pixels exactly like the image drawing does
+ *   (image_instance.hh #compute_screen_space_to_sampler_space_transformation, sima zoom, pan,
+ *   aspect). It is recomputed at every draw, so zoom and pan need no message.
+ * - The values are written through the RNA properties of #BfaPaintLayer (offset, scale,
+ *   rotation) while dragging, plus #layers_property_changed (marks the stored picture stale, the
+ *   editor draws the stack on the GPU). No undo step is pushed while dragging. When the drag has
+ *   ended (the cage is no longer modal, noticed in #layer_draw_prepare) and the values differ from
+ *   those at the start, ONE step is pushed with #push_property_step (a layer step without pixel
+ *   records plus the memfile step, the way `bfa_layer_set` does it). The gizmo flag
+ *   #WM_GIZMO_NEEDS_UNDO is NOT used: it calls #ED_undo_push, which picks the undo type from the
+ *   context, and in Edit Mode that is the edit mesh type, which does not store the layer
+ *   properties. A cancel (Esc, right click) writes the start values back through the same callback,
+ *   so nothing differs from the start and nothing is pushed.
+ * - The target is PINNED when a drag starts (#layer_invoke_prepare): the image (pointer and
+ *   session uid), the layer's IDProperty group (its identity: the native writer keeps the group of
+ *   a surviving layer through reorders) and the values at the start. The setter writes to that
+ *   layer only, and does nothing when it is gone (deleted, image removed), so a stack change in the
+ *   middle of a drag (a script, a timer) can not make the drag or the Esc restore write another
+ *   layer. While the cage is modal #layer_update_state does not run, and the layer operators
+ *   refuse (#layer_gizmo_tweaking in their poll), so the stack normally does not change at all
+ *   during a drag.
+ * - Pixel aspect other than 1: the cage space is stretched vertically, and the cage rotates in that
+ *   stretched space, which shears the matrix. During a rotate drag the scale is therefore kept and
+ *   the angle is taken from the first axis of the matrix (#layer_matrix_set).
+ *
+ * Connection: registered (not linked) in space_image.cc by one line; the tool "Transform Layer"
+ * (`builtin.layer_transform`, space_toolsystem_toolbar.py) names it as its `widget`, and the tool
+ * system links it while the tool is active. #ED_gizmo_poll_or_unlink_delayed_from_tool in the poll
+ * keeps the group away while another tool is active.
+ *
+ * Known differences to the compositor cage: it is bound to the layer, not to a node, so the
+ * pivot of scale and rotation is the layer centre, and the group is tool bound (linked by the
+ * tool, flags of IMAGE_GGT_gizmo2d) instead of always linked and polled like the compositor ones.
+ * `matrix_space` is the exact formula of the image drawing; the compositor gizmo spaces use a
+ * simpler form (integer half width, a 0.5 zoom offset), which can differ from the drawing by a
+ * fraction of a screen pixel. The pixel aspect of the image is taken into account for the vertical
+ * scale of the space only. Move is the centre handle only (CENTER_HANDLE draw option, as the
+ * compositor cage): dropping that draw option would make the whole inside of the cage move the
+ * layer, the one change to make if drag-inside is wanted.
+ */
+
+#include "MEM_guardedalloc.h"
+
+#include "BLI_listbase_iterator.hh"
+#include "BLI_math_base.hh"
+#include "BLI_math_constants.hh"
+#include "BLI_math_matrix_c.hh"
+#include "BLI_math_rotation_c.hh"
+#include "BLI_math_vector_c.hh"
+#include "BLI_utildefines.hh"
+
+#include "BKE_context.hh"
+#include "BKE_global.hh"
+#include "BKE_image.hh"
+#include "BKE_main.hh"
+
+#include "DNA_ID.h"
+#include "DNA_image_types.h"
+#include "DNA_screen_types.h"
+#include "DNA_space_types.h"
+#include "DNA_userdef_types.h"
+#include "DNA_windowmanager_types.h"
+
+#include "ED_gizmo_library.hh"
+#include "ED_gizmo_utils.hh"
+#include "ED_image.hh"
+#include "ED_image_bfa_layers.hh"
+#include "ED_screen.hh"
+
+#include "IMB_imbuf.hh"
+#include "IMB_imbuf_types.hh"
+
+#include "RNA_access.hh"
+#include "RNA_prototypes.hh"
+
+#include "WM_api.hh"
+#include "WM_types.hh"
+
+#include "image_bfa_layer_ops.hh"
+
+namespace blender {
+
+namespace {
+
+namespace layers = ed::image_layers;
+
+/** Smallest and largest scale of the RNA property `BfaPaintLayer.scale`. */
+constexpr float LAYER_SCALE_MIN = 1e-3f;
+constexpr float LAYER_SCALE_MAX = 1e3f;
+
+struct LayerGizmoGroup {
+  wmGizmo *cage = nullptr;
+  /* Refreshed by every callback that gets a context (never owned). The property callbacks of the
+   * gizmo system get no context but need one for the notifier and the lazy refresh. */
+  bContext *C = nullptr;
+  ARegion *region = nullptr;
+  Image *flat = nullptr;
+  uint flat_uid = 0;
+  /** The layer's own group in the ID properties of #flat: the identity of the layer (the index
+   * changes with every reorder, the group does not). Only compared, dereferenced after #flat was
+   * found again in Main. */
+  IDProperty *layer_idp = nullptr;
+  /** Pixel size of the layer image. */
+  float layer_size[2] = {1.0f, 1.0f};
+  float aspect_y = 1.0f;
+  /** A drag wrote values and no undo step was pushed for it yet. */
+  bool changed = false;
+  /** Offset x, y, scale, rotation when the drag started. */
+  float start[4] = {0.0f, 0.0f, 1.0f, 0.0f};
+};
+
+/** The group that is linked now (one per region type of the editor), for #layer_gizmo_tweaking. */
+LayerGizmoGroup *g_group = nullptr;
+
+/** The image and layer the gizmo works on. False when there should be no gizmo. Reads the stack,
+ * so it is cheap but not free: the poll runs on every event of the region. */
+bool layer_target_get(const bContext *C, Image **r_flat, int *r_index, Image **r_layer_image)
+{
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr || !ELEM(sima->mode, SI_MODE_VIEW, SI_MODE_PAINT)) {
+    /* UV edit and Mask mode have their own gizmos (IMAGE_GGT_gizmo2d*). */
+    return false;
+  }
+  if (sima->gizmo_flag & SI_GIZMO_HIDE) {
+    return false;
+  }
+  Image *flat = ED_space_image(sima);
+  if (flat == nullptr || ID_IS_LINKED(&flat->id) || !layers::is_layered(flat)) {
+    return false;
+  }
+  /* The compositor Transform node has its own cage on the Viewer image in this editor. A viewer or
+   * render result is never layered through the UI (make layered refuses them), but a script can
+   * write the stack into one: never show two cages there. */
+  if (flat->source == IMA_SRC_VIEWER || ELEM(flat->type, IMA_TYPE_R_RESULT, IMA_TYPE_COMPOSITE)) {
+    return false;
+  }
+  layers::Stack stack;
+  if (!layers::stack_read(flat, stack) || stack.active < 0 ||
+      stack.active >= int(stack.layers.size()))
+  {
+    return false;
+  }
+  const layers::Layer &layer = stack.layers[stack.active];
+  if (layer.is_group || layer.image == nullptr || layer.image == flat) {
+    return false;
+  }
+  /* Hidden and locked are inherited from the groups above the layer. */
+  const layers::EffectiveParams eff = stack.effective_params()[stack.active];
+  if (eff.locked || !eff.visible) {
+    return false;
+  }
+  *r_flat = flat;
+  *r_index = stack.active;
+  *r_layer_image = layer.image;
+  return true;
+}
+
+bool layer_poll(const bContext *C, wmGizmoGroupType *gzgt)
+{
+  if (!ED_gizmo_poll_or_unlink_delayed_from_tool(C, gzgt)) {
+    return false;
+  }
+  if ((U.gizmo_flag & USER_GIZMO_DRAW) == 0 || G.moving) {
+    return false;
+  }
+  Image *flat, *layer_image;
+  int index;
+  return layer_target_get(C, &flat, &index, &layer_image);
+}
+
+/** True when the pinned image is still in Main (same pointer and session uid). */
+bool pinned_image_alive(const LayerGizmoGroup *group)
+{
+  if (group->flat == nullptr || group->C == nullptr) {
+    return false;
+  }
+  Main *bmain = CTX_data_main(group->C);
+  for (Image &im : bmain->images) {
+    if (&im == group->flat) {
+      return im.id.session_uid == group->flat_uid;
+    }
+  }
+  return false;
+}
+
+/** Pointer to the RNA struct of the layer the gizmo works on, false when it is gone. The layer is
+ * found by its identity (its IDProperty group), not by a stored index. */
+bool layer_pointer_get(const LayerGizmoGroup *group, PointerRNA *r_ptr)
+{
+  if (group->layer_idp == nullptr || !pinned_image_alive(group)) {
+    return false;
+  }
+  if (layers::layer_index_of_group(group->flat, group->layer_idp) < 0) {
+    return false;
+  }
+  *r_ptr = RNA_pointer_create_discrete(&group->flat->id, RNA_BfaPaintLayer, group->layer_idp);
+  return true;
+}
+
+void layer_values_get(const LayerGizmoGroup *group,
+                      float r_offset[2],
+                      float *r_scale,
+                      float *r_rotation)
+{
+  r_offset[0] = r_offset[1] = 0.0f;
+  *r_scale = 1.0f;
+  *r_rotation = 0.0f;
+  PointerRNA ptr;
+  if (!layer_pointer_get(group, &ptr)) {
+    return;
+  }
+  RNA_float_get_array(&ptr, "offset", r_offset);
+  *r_scale = RNA_float_get(&ptr, "scale");
+  *r_rotation = RNA_float_get(&ptr, "rotation");
+}
+
+/* -------------------------------------------------------------------- */
+/** \name Matrix Property Callbacks
+ * \{ */
+
+void layer_matrix_get(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, void *value_p)
+{
+  float (*matrix)[4] = static_cast<float (*)[4]>(value_p);
+  const LayerGizmoGroup *group = static_cast<const LayerGizmoGroup *>(
+      gz->parent_gzgroup->customdata);
+  unit_m4(matrix);
+  float offset[2], scale, rotation;
+  layer_values_get(group, offset, &scale, &rotation);
+  /* The placed centre of the layer in canvas pixels. */
+  const float loc[3] = {
+      group->layer_size[0] * 0.5f + offset[0], group->layer_size[1] * 0.5f + offset[1], 0.0f};
+  float rot[3][3];
+  axis_angle_to_mat3_single(rot, 'Z', rotation);
+  const float size[3] = {scale, scale, 1.0f};
+  loc_rot_size_to_mat4(matrix, loc, rot, size);
+}
+
+void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const void *value_p)
+{
+  const float (*matrix)[4] = static_cast<const float (*)[4]>(value_p);
+  const LayerGizmoGroup *group = static_cast<const LayerGizmoGroup *>(
+      gz->parent_gzgroup->customdata);
+  PointerRNA ptr;
+  if (group->C == nullptr || !layer_pointer_get(group, &ptr)) {
+    return;
+  }
+
+  float loc[3], rot[3][3], size[3];
+  mat4_to_loc_rot_size(loc, rot, size, matrix);
+
+  float offset_old[2], scale_old, rotation_old;
+  layer_values_get(group, offset_old, &scale_old, &rotation_old);
+
+  /* Rotation can't be extracted from the matrix when the cage width or height is zero. Take the
+   * angle closest to the current one, like the compositor Transform node gizmo does. */
+  float rotation = rotation_old;
+  float scale = math::clamp(size[0], LAYER_SCALE_MIN, LAYER_SCALE_MAX);
+  const bool rotating = gz->highlight_part == ED_GIZMO_CAGE2D_PART_ROTATE;
+  if (rotating && group->aspect_y != 1.0f) {
+    /* The cage rotated in the vertically stretched space of the editor: the matrix is sheared and
+     * its scale is not the layer's. Keep the scale, take the angle of the first axis (a direction
+     * of the canvas, which is the layer's rotation). */
+    scale = scale_old;
+    if (len_v2(matrix[0]) > 1e-6f) {
+      float angle = atan2f(matrix[0][1], matrix[0][0]);
+      const float two_pi = float(2.0 * M_PI);
+      while (angle - rotation_old > float(M_PI)) {
+        angle -= two_pi;
+      }
+      while (angle - rotation_old < -float(M_PI)) {
+        angle += two_pi;
+      }
+      rotation = angle;
+    }
+  }
+  else if (size[0] != 0.0f && size[1] != 0.0f) {
+    float eul[3];
+    const float oldrot[3] = {0.0f, 0.0f, rotation_old};
+    mat4_to_compatible_eulO(eul, oldrot, EULER_ORDER_XYZ, matrix);
+    rotation = eul[2];
+  }
+  const float offset[2] = {loc[0] - group->layer_size[0] * 0.5f,
+                           loc[1] - group->layer_size[1] * 0.5f};
+
+  if (offset[0] == offset_old[0] && offset[1] == offset_old[1] && scale == scale_old &&
+      rotation == rotation_old)
+  {
+    return;
+  }
+  RNA_float_set_array(&ptr, "offset", offset);
+  RNA_float_set(&ptr, "scale", scale);
+  RNA_float_set(&ptr, "rotation", rotation);
+  const_cast<LayerGizmoGroup *>(group)->changed = true;
+
+  /* What the property update of the Layers panel does: the stored picture is stale (refreshed
+   * lazily), the editor and the panel redraw. */
+  layers::layers_property_changed(group->C, group->flat);
+  WM_event_add_notifier(group->C, NC_IMAGE | ND_DISPLAY, group->flat);
+  if (group->region) {
+    ED_region_tag_redraw(group->region);
+  }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Gizmo Group Callbacks
+ * \{ */
+
+void layer_setup(const bContext * /*C*/, wmGizmoGroup *gzgroup)
+{
+  LayerGizmoGroup *group = MEM_new<LayerGizmoGroup>(__func__);
+  group->cage = WM_gizmo_new("GIZMO_GT_cage_2d", gzgroup, nullptr);
+
+  /* The same flags as the compositor Transform node gizmo. */
+  RNA_enum_set(group->cage->ptr,
+               "transform",
+               ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_ROTATE |
+                   ED_GIZMO_CAGE_XFORM_FLAG_SCALE_UNIFORM);
+  RNA_enum_set(group->cage->ptr,
+               "draw_options",
+               ED_GIZMO_CAGE_DRAW_FLAG_XFORM_CENTER_HANDLE |
+                   ED_GIZMO_CAGE_DRAW_FLAG_CORNER_HANDLES);
+
+  /* No WM_GIZMO_NEEDS_UNDO: the drag pushes its own step, see the file header. */
+  g_group = group;
+  gzgroup->customdata = group;
+  gzgroup->customdata_free = [](void *customdata) {
+    LayerGizmoGroup *g = static_cast<LayerGizmoGroup *>(customdata);
+    if (g_group == g) {
+      g_group = nullptr;
+    }
+    MEM_delete(g);
+  };
+}
+
+/** Pick up the layer, its size and the context. Hides the cage when there is nothing to show. */
+void layer_update_state(const bContext *C, wmGizmoGroup *gzgroup)
+{
+  LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
+  group->C = const_cast<bContext *>(C);
+  group->region = CTX_wm_region(C);
+  if (group->cage->state & WM_GIZMO_STATE_MODAL) {
+    /* The target is pinned for the whole drag. */
+    return;
+  }
+
+  Image *flat = nullptr;
+  Image *layer_image = nullptr;
+  int index = -1;
+  if (!layer_target_get(C, &flat, &index, &layer_image)) {
+    group->flat = nullptr;
+    group->layer_idp = nullptr;
+    WM_gizmo_set_flag(group->cage, WM_GIZMO_HIDDEN, true);
+    return;
+  }
+  group->flat = flat;
+  group->flat_uid = flat->id.session_uid;
+  group->layer_idp = layers::layer_group_at(flat, index);
+  {
+    float aspx = 1.0f, aspy = 1.0f;
+    ED_space_image_get_aspect(CTX_wm_space_image(C), &aspx, &aspy);
+    group->aspect_y = aspy;
+  }
+
+  /* The layer image can have any size, also another one than the canvas. */
+  float size[2] = {1.0f, 1.0f};
+  if (layer_image) {
+    ImBuf *ibuf = BKE_image_acquire_ibuf(layer_image, nullptr, nullptr);
+    if (ibuf && ibuf->x > 0 && ibuf->y > 0) {
+      size[0] = float(ibuf->x);
+      size[1] = float(ibuf->y);
+    }
+    BKE_image_release_ibuf(layer_image, ibuf, nullptr);
+  }
+  copy_v2_v2(group->layer_size, size);
+  RNA_float_set_array(group->cage->ptr, "dimensions", size);
+  WM_gizmo_set_flag(group->cage, WM_GIZMO_HIDDEN, false);
+}
+
+void layer_refresh(const bContext *C, wmGizmoGroup *gzgroup)
+{
+  LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
+  layer_update_state(C, gzgroup);
+
+  wmGizmoPropertyFnParams params{};
+  params.value_get_fn = layer_matrix_get;
+  params.value_set_fn = layer_matrix_set;
+  params.range_get_fn = nullptr;
+  params.user_data = group;
+  WM_gizmo_target_property_def_func(group->cage, "matrix", &params);
+}
+
+/** Space of the cage: canvas pixels (origin in the lower left corner of the image) to region
+ * pixels, with the very formula of the image drawing (#compute_screen_space_to_sampler_space_
+ * transformation: zoom, pan = -offset * zoom, half pixel offsets, pixel aspect on y). */
+void layer_matrix_space_set(const SpaceImage *sima,
+                            const ARegion *region,
+                            const float canvas_size[2],
+                            float r_matrix[4][4])
+{
+  float aspx = 1.0f, aspy = 1.0f;
+  ED_space_image_get_aspect(const_cast<SpaceImage *>(sima), &aspx, &aspy);
+  const float zoom = sima->zoom;
+  unit_m4(r_matrix);
+  r_matrix[0][0] = zoom;
+  r_matrix[1][1] = zoom * aspy;
+  r_matrix[3][0] = 0.5f * float(region->winx) + 0.5f - sima->xof * zoom -
+                   zoom * (0.5f + 0.5f * canvas_size[0]);
+  r_matrix[3][1] = 0.5f * float(region->winy) + 0.5f - sima->yof * zoom -
+                   zoom * aspy * (0.5f + 0.5f * canvas_size[1]);
+}
+
+void layer_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
+{
+  LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
+  wmGizmo *gz = group->cage;
+  /* The drag is over (the cage is not modal any more): push its ONE undo step, unless it ended
+   * where it started (a cancel, or a click without a move). */
+  if (group->changed && (gz->state & WM_GIZMO_STATE_MODAL) == 0) {
+    group->changed = false;
+    float offset[2], scale, rotation;
+    layer_values_get(group, offset, &scale, &rotation);
+    if (offset[0] != group->start[0] || offset[1] != group->start[1] ||
+        scale != group->start[2] || rotation != group->start[3])
+    {
+      layers::push_property_step(const_cast<bContext *>(C), "Transform Layer");
+    }
+  }
+  layer_update_state(C, gzgroup);
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  const ARegion *region = CTX_wm_region(C);
+  if (group->flat == nullptr || sima == nullptr || region == nullptr) {
+    return;
+  }
+  int w = 1, h = 1;
+  ED_space_image_get_size(const_cast<SpaceImage *>(sima), &w, &h);
+  const float canvas_size[2] = {float(w), float(h)};
+  layer_matrix_space_set(sima, region, canvas_size, gz->matrix_space);
+
+  /* Read the placement back on every draw: the sidebar fields, Clear / Fit / Apply and undo change
+   * the layer without a gizmo refresh. */
+  wmGizmoProperty *gz_prop = WM_gizmo_target_property_find(gz, "matrix");
+  if (WM_gizmo_target_property_is_valid(gz_prop)) {
+    WM_gizmo_target_property_float_get_array(gz, gz_prop, &gz->matrix_offset[0][0]);
+  }
+}
+
+void layer_invoke_prepare(const bContext *C,
+                          wmGizmoGroup *gzgroup,
+                          wmGizmo * /*gz*/,
+                          const wmEvent * /*event*/)
+{
+  /* The layer, the size and the context have to be current when a drag starts: pin them. */
+  layer_update_state(C, gzgroup);
+  LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
+  group->changed = false;
+  float offset[2], scale, rotation;
+  layer_values_get(group, offset, &scale, &rotation);
+  group->start[0] = offset[0];
+  group->start[1] = offset[1];
+  group->start[2] = scale;
+  group->start[3] = rotation;
+}
+
+/** \} */
+
+}  // namespace
+
+bool ed::image_layers::layer_gizmo_tweaking()
+{
+  return g_group != nullptr && g_group->cage != nullptr &&
+         (g_group->cage->state & WM_GIZMO_STATE_MODAL) != 0;
+}
+
+void IMAGE_GGT_bfa_layer_transform(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Transform Layer";
+  gzgt->idname = "IMAGE_GGT_bfa_layer_transform";
+
+  /* Flags of the other tool gizmo groups of this editor (IMAGE_GGT_gizmo2d): the group follows
+   * the tool, draws in the 2D tools pass, and its refresh waits until a drag is over. */
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK | WM_GIZMOGROUPTYPE_2D_TOOL);
+
+  gzgt->gzmap_params.spaceid = SPACE_IMAGE;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+
+  gzgt->poll = layer_poll;
+  gzgt->setup = layer_setup;
+  gzgt->setup_keymap = WM_gizmogroup_setup_keymap_generic_maybe_drag;
+  gzgt->draw_prepare = layer_draw_prepare;
+  gzgt->refresh = layer_refresh;
+  gzgt->invoke_prepare = layer_invoke_prepare;
+}
+
+}  // namespace blender

@@ -168,14 +168,12 @@ def diff_snapshots(got, exp):
 def lazy_flat_errors(timeout=3.0):
     """Generator (`errs = yield from lazy_flat_errors()`): the check that does NOT call refresh. Waits for the
     native lazy refresh (poll `check_only`), then compares the stored picture of every layered image with the
-    independent numpy blend of its layers (pcommon.reference_flat; layers placed by whole pixel offsets only,
-    other stacks are skipped). Returns a list of problems, empty = the flat caught up by itself and is right."""
+    independent numpy blend of its layers (pcommon.reference_flat, which places offset, scaled and rotated layers). Returns a list of problems, empty = the flat caught up by itself and is right."""
     ok = yield from pcommon.wait_not_stale(timeout)
     errs = [] if ok else ["a flat was still out of date after %.0f s: the lazy refresh did not run" % timeout]
     for flat in stack_min.all_stacks():
         d = pcommon.describe(flat)
-        if any(t[9] != 1.0 or t[10] != 0 or t[7] != int(t[7]) or t[8] != int(t[8]) or bpy.data.images.get(t[0]) is None
-               for t in d["layers"]):
+        if any((not t[11]) and bpy.data.images.get(t[0]) is None for t in d["layers"]):
             continue
         ref = pcommon.reference_flat(flat, is_float=flat.is_float)
         tol = 2e-4 if flat.is_float else 1.5 / 255

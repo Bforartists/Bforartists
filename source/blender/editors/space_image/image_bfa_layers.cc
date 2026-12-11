@@ -290,6 +290,19 @@ bool stack_read(const Image *flat, Stack &r_stack)
     if (!(l.scale > 1e-6f) || !std::isfinite(l.scale)) {
       l.scale = 1.0f;
     }
+    /* BFA - paint layers: a script can store NaN / inf; every user of the placement (flatten, GPU
+     * drawing, Apply Transform, the cage) would otherwise place the layer nowhere and Apply
+     * Transform would wipe it. The RNA getters apply the same repair (rna_image_bfa_layers.inc). */
+    if (!std::isfinite(l.offset_x)) {
+      l.offset_x = 0.0f;
+    }
+    if (!std::isfinite(l.offset_y)) {
+      l.offset_y = 0.0f;
+    }
+    if (!std::isfinite(l.rotation)) {
+      l.rotation = 0.0f;
+    }
+    /* BFA - end */
     copy_unknown_keys(lg, LAYER_KEYS, l.extra);
     r_stack.layers.append(std::move(l));
   }
@@ -717,6 +730,24 @@ bool layer_compatible(Image *flat, Image *layer)
   return ok;
 }
 
+/* BFA - paint layers: true when both images hold the same kind of buffer (byte or float, four
+ * channels), whatever their size. Used to tell "Apply Transform can fix this" from "it cannot". */
+bool layer_same_type(Image *flat, Image *layer)
+{
+  if (flat == nullptr || layer == nullptr || flat == layer) {
+    return false;
+  }
+  ImBuf *fb = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
+  ImBuf *lb = BKE_image_acquire_ibuf(layer, nullptr, nullptr);
+  const bool ok = fb && lb && fb->channels == 4 && lb->channels == 4 &&
+                  (fb->float_data() != nullptr) == (lb->float_data() != nullptr) &&
+                  (lb->float_data() != nullptr || lb->byte_data() != nullptr);
+  BKE_image_release_ibuf(flat, fb, nullptr);
+  BKE_image_release_ibuf(layer, lb, nullptr);
+  return ok;
+}
+/* BFA - end */
+
 /* Where a stroke or fill must go. The flat of a layered image is never a target (the next flatten
  * would erase the stroke), a plain image paints itself. */
 Image *paint_target(Image *flat, const char **r_error)
@@ -748,12 +779,17 @@ Image *paint_target(Image *flat, const char **r_error)
     *r_error = "Active layer is a reference layer";
   }
   else if (!layer_compatible(flat, l.image)) {
-    *r_error = "Active layer differs in size or type from the image";
+    /* The way forward is named in the message: Apply Transform resamples the layer to the size of
+     * the image (layer_transform_apply), so the artist is never stuck. Only a byte/float mismatch
+     * has no such way. */
+    *r_error = layer_same_type(flat, l.image) ?
+                   "Active layer differs in size from the image: use Apply Transform first" :
+                   "Active layer differs in size or type from the image";
   }
   else if (l.has_transform()) {
     /* Strokes land in the layer's own pixels, the editor shows the layer moved/scaled/rotated:
      * painting would put the stroke somewhere else than the cursor. */
-    *r_error = "Active layer is moved, scaled or rotated";
+    *r_error = "Active layer is moved, scaled or rotated: use Apply Transform first";
   }
   return *r_error ? nullptr : l.image;
 }
@@ -1468,6 +1504,69 @@ bool merge_layers(Image *flat, const Layer &low, const Layer &top, const char **
     }
   }
   BKE_image_release_ibuf(low.image, dst, nullptr);
+  BKE_image_release_ibuf(flat, fb, nullptr);
+  return ok;
+}
+
+bool resample_layer_to_canvas(Image *flat,
+                              const Layer &layer,
+                              Image *target,
+                              const char **r_error)
+{
+  *r_error = nullptr;
+  ImBuf *fb = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
+  ImBuf *tb = BKE_image_acquire_ibuf(target, nullptr, nullptr);
+  bool ok = false;
+  if (fb == nullptr || tb == nullptr || fb->channels != 4 || tb->channels != 4 ||
+      (fb->float_data() == nullptr && fb->byte_data() == nullptr))
+  {
+    *r_error = "No pixels";
+  }
+  else if (fb->x != tb->x || fb->y != tb->y) {
+    *r_error = "The target is not the size of the image";
+  }
+  else if ((fb->float_data() != nullptr) != (tb->float_data() != nullptr)) {
+    *r_error = "Byte and float images cannot be mixed";
+  }
+  else {
+    const bool is_float = fb->float_data() != nullptr;
+    /* The layer alone, at full opacity, Mix: the blend code then stores exactly the layer's
+     * sample (premultiplied for float, straight for byte) and a pixel the layer does not cover
+     * becomes transparent. Same sampling as the flatten and the GPU drawing by construction. */
+    Layer one = layer;
+    one.visible = true;
+    one.reference = false;
+    one.opacity = 1.0f;
+    one.blend = 0;
+    Vector<Src> srcs;
+    int non_null = 0;
+    if (build_srcs(flat, fb, Span<Layer>(&one, 1), srcs, non_null, r_error)) {
+      /* Rendered into a scratch copy: the target may be the very image the layer is read from. */
+      ImBuf *scratch = IMB_dupImBuf(tb);
+      if (scratch == nullptr) {
+        release_srcs(srcs);
+        *r_error = "Not enough memory";
+      }
+      else {
+        rcti rect;
+        BLI_rcti_init(&rect, 0, tb->x, 0, tb->y);
+        blend_srcs(scratch, srcs, rect, is_float);
+        release_srcs(srcs);
+        const size_t bytes = size_t(tb->x) * tb->y * (is_float ? 16 : 4);
+        if (is_float) {
+          memcpy(tb->float_data_for_write(), scratch->float_data(), bytes);
+        }
+        else {
+          memcpy(tb->byte_data_for_write(), scratch->byte_data(), bytes);
+        }
+        IMB_freeImBuf(scratch);
+        IMB_partial_update_mark_full(tb);
+        IMB_mark_dirty(tb);
+        ok = true;
+      }
+    }
+  }
+  BKE_image_release_ibuf(target, tb, nullptr);
   BKE_image_release_ibuf(flat, fb, nullptr);
   return ok;
 }

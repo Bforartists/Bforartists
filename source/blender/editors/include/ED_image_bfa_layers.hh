@@ -200,6 +200,23 @@ bool make_new_image_layered(Main *bmain, Image *flat);
 /** True when layer image has the same size and byte/float type as the flat image. */
 bool layer_compatible(Image *flat, Image *layer);
 
+/** True when both images hold the same kind of buffer (byte or float), whatever their size: the
+ * condition under which #resample_layer_to_canvas can make a layer paintable. */
+bool layer_same_type(Image *flat, Image *layer);
+
+/**
+ * Resample \a layer (its image placed by its offset, scale and rotation, exactly like the flatten
+ * and the GPU drawing place it) into the pixels of \a target, which must have the size and the
+ * byte/float type of \a flat. A pixel the layer does not cover becomes transparent, content
+ * outside the canvas is cropped. Opacity, blend mode and visibility of \a layer are not applied.
+ * \a target may be the image of \a layer. Returns false with \a r_error and leaves \a target
+ * untouched when it cannot be done.
+ */
+bool resample_layer_to_canvas(Image *flat,
+                              const Layer &layer,
+                              Image *target,
+                              const char **r_error);
+
 /** True when \a image carries a readable layer stack: `bfa_paint` with a known `version`, a
  * `count` in range and the `layers` group holding the first and the last entry. No allocation,
  * cheap enough for draw code (icons, Outliner). A stack with damaged entries can still fail
@@ -320,6 +337,18 @@ void after_memfile_undo(bContext *C, Main *bmain);
  * #after_memfile_undo.
  */
 void after_memfile_decode(bContext *C, Main *bmain);
+
+/** True while the cage gizmo of the Transform Layer tool is being dragged (image_bfa_layer_gizmo.cc):
+ * the layer operators refuse then. */
+bool layer_gizmo_tweaking();
+
+/** Push one undo step for a property change made without an operator (the cage drag): a layer
+ * step without pixel records plus the memfile step, like `bfa_layer_set`. Independent of the
+ * object mode (Edit Mode picks another undo type for a plain ED_undo_push). */
+void push_property_step(bContext *C, const char *name);
+
+/** Remember that a tree row was just activated by a click or a press (see #move_node_action). */
+void note_row_activation();
 
 /** Undo type of the layer operation steps (pixel snapshots), registered in #ED_undosys_type_init.
  */

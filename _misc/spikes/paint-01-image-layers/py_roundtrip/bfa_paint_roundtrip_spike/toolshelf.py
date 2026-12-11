@@ -218,9 +218,47 @@ class IMAGE_PT_bfa_paint_over_to3d(Panel):
         draw_entries(self.layout, context, [cam, comp, Separator, planes])
 
 
+def layer_transform_entries():
+    """The native layer transform operators (image_bfa_layer_ops.cc) on the active layer: the third place after
+    the layer menu and the sidebar Layers panel. No ``image`` property: the operators take the image of the
+    editor. Icons are stand-ins from the existing set (listed in FINDINGS.md)."""
+    return [
+        OperatorEntry("image.bfa_layer_transform_apply", text="Apply Transform", icon='CHECKMARK'),
+        OperatorEntry("image.bfa_layer_transform_clear", text="Clear Transform", icon='CLEAR'),
+        Separator,
+        OperatorEntry("image.bfa_layer_fit", text="Fit to Canvas", icon='ZOOM_ALL', props={"mode": 'FIT'}),
+        OperatorEntry("image.bfa_layer_fit", text="Fill Canvas", icon='FULLSCREEN_ENTER', props={"mode": 'FILL'}),
+        OperatorEntry("image.bfa_layer_fit", text="Center on Canvas", icon='ALIGN_CENTER', props={"mode": 'CENTER'}),
+        Separator,
+        OperatorEntry("image.bfa_layer_flip", text="Flip Horizontal", icon='FLIP_X', props={"direction": 'HORIZONTAL'}),
+        OperatorEntry("image.bfa_layer_flip", text="Flip Vertical", icon='FLIP_Y', props={"direction": 'VERTICAL'}),
+    ]
+
+
+class IMAGE_PT_bfa_layer_transform_shelf(Panel):
+    bl_label = "Layer Transform"
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_category = "Paint Over"
+    bl_options = {'HIDE_BG'}
+
+    @classmethod
+    def poll(cls, context):
+        # Hidden for a group row (the operators refuse it), like the sidebar sub-panel.
+        flat = _flat(context)
+        if not _tab_poll(context) or flat is None:
+            return False
+        act = flat.bfa_layers.active
+        return act is not None and not act.is_group
+
+    def draw(self, context):
+        draw_entries(self.layout, context, layer_transform_entries())
+
+
 classes = (
     IMAGE_PT_bfa_paint_over_from3d,
     IMAGE_PT_bfa_paint_over_to3d,
+    IMAGE_PT_bfa_layer_transform_shelf,
 )
 
 # Vanilla Blender has no HIDE_BG panel option (the Bforartists tool shelf tabs): fall back to the sidebar

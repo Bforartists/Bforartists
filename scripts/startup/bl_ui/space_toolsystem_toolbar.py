@@ -2844,6 +2844,45 @@ class _defs_image_generic:
         )
 
 
+# BFA - paint layers: the "Transform Layer" tool of the Image Editor (View and Paint mode). It only enables
+# the cage gizmo IMAGE_GGT_bfa_layer_transform (image_bfa_layer_gizmo.cc) and shows the placement of the
+# active layer in the tool settings. If this class is lost the layer cage has no way to be switched on.
+class _defs_image_layer_transform:
+
+    @ToolDef.from_fn
+    def transform_layer():
+        def draw_settings(context, layout, _tool):
+            image = getattr(context.space_data, "image", None)
+            layers = getattr(image, "bfa_layers", None)
+            act = layers.active if (layers is not None and layers.is_layered) else None
+            if act is None or act.is_group:
+                layout.label(text="Select a layer of a layered image")
+                return
+            layout.prop(act, "offset", index=0, text="Offset X")
+            layout.prop(act, "offset", index=1, text="Offset Y")
+            layout.prop(act, "scale", text="Scale")
+            layout.prop(act, "rotation", text="Rotation")
+            # Operators carry icons (stand-ins, see FINDINGS.md); the same operators are in the Layers
+            # panel, the layer menu and the tool shelf.
+            layout.separator()
+            layout.operator("image.bfa_layer_transform_apply", icon='CHECKMARK')
+            layout.operator("image.bfa_layer_transform_clear", icon='CLEAR')
+
+        return dict(
+            idname="builtin.layer_transform",
+            label="Transform Layer",
+            description=(
+                "Move, rotate and scale the active layer of a layered image with a cage. "
+                "Apply Transform makes the layer paintable again"
+            ),
+            icon="ops.transform.transform",  # stand-in, needs its own icon
+            widget="IMAGE_GGT_bfa_layer_transform",
+            # No keymap default action, only for the gizmo!
+            draw_settings=draw_settings,
+        )
+# BFA - end
+
+
 class _defs_image_mask_transform:
 
     @ToolDef.from_fn
@@ -3848,6 +3887,9 @@ class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
         ],
         'VIEW': [
             _defs_image_generic.sample,
+            # BFA - paint layers: layer cage tool, see _defs_image_layer_transform
+            _defs_image_layer_transform.transform_layer,
+            # BFA - end
             *_tools_annotate,
         ],
         'UV': [
@@ -3883,6 +3925,10 @@ class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
             _defs_texture_paint.fill,
             _defs_texture_paint.mask,
             None,
+            # BFA - paint layers: layer cage tool, see _defs_image_layer_transform
+            _defs_image_layer_transform.transform_layer,
+            None,
+            # BFA - end
             *_tools_annotate,
         ],
     }
