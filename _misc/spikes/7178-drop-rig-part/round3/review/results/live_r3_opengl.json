@@ -1,0 +1,166 @@
+{
+ "tag": "r3",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "no bones built by the rate test",
+   "ok": true,
+   "bones": 17
+  }
+ ],
+ "notes": {
+  "rates": {
+   "pause": "13 of 14 started",
+   "hand": "14 of 14 started"
+  },
+  "tries": {
+   "pause": [
+    {
+     "i": 0,
+     "started": false,
+     "click_invokes": 0
+    },
+    {
+     "i": 1,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 2,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 3,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 4,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 5,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 6,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 7,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 8,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 9,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 10,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 11,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 12,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 13,
+     "started": true,
+     "click_invokes": 0
+    }
+   ],
+   "hand": [
+    {
+     "i": 0,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 1,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 2,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 3,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 4,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 5,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 6,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 7,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 8,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 9,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 10,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 11,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 12,
+     "started": true,
+     "click_invokes": 0
+    },
+    {
+     "i": 13,
+     "started": true,
+     "click_invokes": 0
+    }
+   ]
+  }
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 72.0,
+ "all_ok": true
+}

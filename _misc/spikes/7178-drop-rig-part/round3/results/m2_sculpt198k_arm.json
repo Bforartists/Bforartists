@@ -1,0 +1,16 @@
+{
+ "case": "sculpt198k",
+ "variant": "arm",
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "release_ms": 1998.2,
+ "state": {
+  "kind": "doubtful",
+  "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+  "search_ms": 1787.1,
+  "patch": 0
+ },
+ "new_objects": [],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

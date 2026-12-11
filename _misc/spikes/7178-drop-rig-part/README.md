@@ -20,6 +20,10 @@ The rigging kit stands on one gesture: drag a part from the asset shelf onto the
 
 After the first hands-on the gesture was redefined (drag to a glowing target, build on release, no markers). Round 2 is in [`round2/`](round2/README.md): a limb finder under the cursor, a live ghost of the bones, variants on the wheel, a build on release into the socket's armature. It works end to end on the torso stand with a socket; on A-posed bodies the finder is not usable yet. Its review and numbers are in `round2/FINDINGS.md` and `round2/review/REVIEW.md`.
 
+## 🔁 Round 3
+
+Rounds 1 and 2 never reached the artist: a built-in object shelf hid the rig-parts shelf, which headless tests could not show. Round 3 is in [`round3/`](round3/README.md): the add-on prototype `bfa_rigging`, a kit switch that puts the shelf on screen, a limb finder that measures the mesh, and live proof in real windows on OpenGL and Vulkan. Start there.
+
 ## 🔧 Where to read
 
 | file | what |

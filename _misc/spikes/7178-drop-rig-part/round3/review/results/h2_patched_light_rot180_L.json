@@ -1,0 +1,74 @@
+{
+ "case": "light_rot180",
+ "side": "L",
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": null,
+  "hinted": true
+ },
+ "build_ms": 35.5,
+ "report_bind": {
+  "mode": "around the part: 137 of 666 vertices",
+  "ms": 10.408000000097672,
+  "vertices_without_heat_weights_fixed": 0,
+  "vertices_unweighted_beyond_mask": 529
+ },
+ "joint_err_mm": {
+  "shoulder": 52.2,
+  "elbow": 35.0,
+  "wrist": 23.2
+ },
+ "user_group": {
+  "vertices": 666,
+  "kept_at_1": 666,
+  "changed": 0,
+  "removed": 0
+ },
+ "weights": {
+  "vertices": 666,
+  "with_new_weight": 137,
+  "full": 34
+ },
+ "ik_bend": {
+  "elbow_moved_mm": 204.8,
+  "backward_share": 0.926,
+  "down_share": -0.001
+ },
+ "far_vertices": {
+  "far": 463,
+  "moved_over_1mm": 0,
+  "max_mm": 0.0
+ },
+ "arm_vertices_moved_mm_median": 64.9,
+ "description": {
+  "version": 1,
+  "ids": 10,
+  "duplicate_ids": [],
+  "unresolved": [],
+  "parts": [
+   "Arm.L"
+  ]
+ },
+ "ops_7179": {
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.0,
+    0.0
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.017,
+    7.911
+   ]
+  }
+ },
+ "saved": "h2_light_rot180_L.blend"
+}

@@ -1,0 +1,88 @@
+{
+ "case": "socket",
+ "variant": "chain2",
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "release_ms": 21.2,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "Arm:spine_3",
+  "finder": "limb",
+  "search_ms": 5.4,
+  "joints": [
+   [
+    "root",
+    [
+     4.305,
+     8.0,
+     1.415
+    ]
+   ],
+   [
+    "e1",
+    [
+     4.1389,
+     8.0052,
+     1.4104
+    ]
+   ],
+   [
+    "e2",
+    [
+     3.9726,
+     8.0049,
+     1.4101
+    ]
+   ],
+   [
+    "wrist",
+    [
+     3.8075,
+     7.9869,
+     1.4086
+    ]
+   ],
+   [
+    "hand_tip",
+    [
+     3.6201,
+     7.997,
+     1.4049
+    ]
+   ]
+  ]
+ },
+ "report": {
+  "part": "chain2",
+  "variant": "chain2",
+  "suffix": ".R",
+  "new_armature": false,
+  "fits": [],
+  "deform_bones": [
+   "seg1.R",
+   "seg2.R",
+   "seg3.R",
+   "hand.R"
+  ],
+  "sockets_out": [
+   "hand.R"
+  ],
+  "part_collection": "Chain2.R",
+  "bind": {
+   "mode": "new bones only, blended",
+   "vertices_changed": 128,
+   "vertices": 666,
+   "ms": 11.033299999326118
+  },
+  "ms": 13.345200000912882,
+  "armature": "Arm"
+ },
+ "bones_added": 4,
+ "old_group_weight_changes_over_1e-5": 128,
+ "validate": [],
+ "new_objects": [],
+ "part_asset_in_data": [],
+ "text_blocks": 0,
+ "saved": "m2_socket_chain2"
+}

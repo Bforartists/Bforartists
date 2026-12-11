@@ -1,0 +1,260 @@
+{
+ "Mirrored skin modifier mesh.001__0.001": {
+  "verts": 198122,
+  "cache_ms": 184.1,
+  "rows": [
+   {
+    "f": 0.1,
+    "ok": false,
+    "reason": "too short for the part (75 cm): an end piece such as a hand; the arm above it is not reached",
+    "ms": 1876.7,
+    "casts": 194472,
+    "patch": 57524,
+    "length": 0.0,
+    "visited": 58794
+   },
+   {
+    "f": 0.17,
+    "ok": true,
+    "reason": "",
+    "ms": 1027.1,
+    "casts": 74903,
+    "patch": 73582,
+    "length": 1.013,
+    "visited": 74903
+   },
+   {
+    "f": 0.25,
+    "ok": true,
+    "reason": "",
+    "ms": 1048.0,
+    "casts": 76186,
+    "patch": 74821,
+    "length": 1.028,
+    "visited": 76186
+   },
+   {
+    "f": 0.32,
+    "ok": true,
+    "reason": "",
+    "ms": 1060.3,
+    "casts": 76186,
+    "patch": 74821,
+    "length": 1.028,
+    "visited": 76186
+   },
+   {
+    "f": 0.39,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1672.8,
+    "casts": 195075,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195075
+   },
+   {
+    "f": 0.46,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1661.9,
+    "casts": 195076,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195076
+   },
+   {
+    "f": 0.54,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1634.0,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.61,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1647.9,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.68,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1644.7,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.75,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1659.7,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.83,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1623.1,
+    "casts": 195074,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195074
+   },
+   {
+    "f": 0.9,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)",
+    "ms": 1612.4,
+    "casts": 195074,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195074
+   }
+  ],
+  "found": 3,
+  "ms_med": 1639.35,
+  "ms_max": 1876.7
+ },
+ "Mirrored skin modifier mesh__0.001": {
+  "verts": 2990,
+  "cache_ms": 3.5,
+  "rows": [
+   {
+    "f": 0.1,
+    "ok": true,
+    "reason": "",
+    "ms": 5.9,
+    "casts": 556,
+    "patch": 530,
+    "length": 1.379,
+    "visited": 556
+   },
+   {
+    "f": 0.17,
+    "ok": true,
+    "reason": "",
+    "ms": 5.8,
+    "casts": 556,
+    "patch": 530,
+    "length": 1.379,
+    "visited": 556
+   },
+   {
+    "f": 0.25,
+    "ok": true,
+    "reason": "",
+    "ms": 6.0,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.32,
+    "ok": true,
+    "reason": "",
+    "ms": 5.8,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.39,
+    "ok": true,
+    "reason": "",
+    "ms": 5.7,
+    "casts": 560,
+    "patch": 535,
+    "length": 1.383,
+    "visited": 560
+   },
+   {
+    "f": 0.46,
+    "ok": true,
+    "reason": "",
+    "ms": 5.8,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.54,
+    "ok": true,
+    "reason": "",
+    "ms": 5.7,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.61,
+    "ok": true,
+    "reason": "",
+    "ms": 5.7,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.68,
+    "ok": false,
+    "reason": "too short for the part (37 cm): an end piece such as a hand; the arm above it is not reached",
+    "ms": 4.7,
+    "casts": 386,
+    "patch": 353,
+    "length": 0.0,
+    "visited": 386
+   },
+   {
+    "f": 0.75,
+    "ok": false,
+    "reason": "too short for the part (37 cm): an end piece such as a hand; the arm above it is not reached",
+    "ms": 4.6,
+    "casts": 386,
+    "patch": 353,
+    "length": 0.0,
+    "visited": 386
+   },
+   {
+    "f": 0.83,
+    "ok": false,
+    "reason": "too short for the part (37 cm): an end piece such as a hand; the arm above it is not reached",
+    "ms": 4.6,
+    "casts": 386,
+    "patch": 353,
+    "length": 0.0,
+    "visited": 386
+   },
+   {
+    "f": 0.9,
+    "ok": false,
+    "reason": "too short for the part (33 cm): an end piece such as a hand; the arm above it is not reached",
+    "ms": 4.4,
+    "casts": 386,
+    "patch": 386,
+    "length": 0.0,
+    "visited": 386
+   }
+  ],
+  "found": 8,
+  "ms_med": 5.7,
+  "ms_max": 6.0
+ }
+}

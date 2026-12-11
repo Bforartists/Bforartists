@@ -1,0 +1,184 @@
+{
+ "steps": [
+  {
+   "active_shelf": "VIEW3D_AST_object",
+   "regions": {
+    "HEADER": [
+     2,
+     719,
+     1080,
+     26
+    ],
+    "TOOL_HEADER": [
+     2,
+     693,
+     1080,
+     26
+    ],
+    "ASSET_SHELF": [
+     2,
+     52,
+     1080,
+     75
+    ],
+    "ASSET_SHELF_HEADER": [
+     2,
+     127,
+     1080,
+     24
+    ],
+    "TOOLS": [
+     2,
+     151,
+     132,
+     542
+    ],
+    "UI": [
+     862,
+     151,
+     220,
+     542
+    ],
+    "HUD": [
+     134,
+     151,
+     1,
+     1
+    ],
+    "WINDOW": [
+     2,
+     52,
+     1080,
+     693
+    ]
+   },
+   "mode": "OBJECT"
+  },
+  {
+   "active_shelf": "VIEW3D_AST_object",
+   "regions": {
+    "HEADER": [
+     2,
+     719,
+     1080,
+     26
+    ],
+    "TOOL_HEADER": [
+     2,
+     693,
+     1080,
+     26
+    ],
+    "ASSET_SHELF": [
+     2,
+     52,
+     1080,
+     75
+    ],
+    "ASSET_SHELF_HEADER": [
+     2,
+     127,
+     1080,
+     24
+    ],
+    "TOOLS": [
+     2,
+     151,
+     132,
+     542
+    ],
+    "UI": [
+     862,
+     151,
+     220,
+     542
+    ],
+    "HUD": [
+     134,
+     151,
+     1,
+     1
+    ],
+    "WINDOW": [
+     2,
+     52,
+     1080,
+     693
+    ]
+   },
+   "mode": "OBJECT"
+  },
+  {
+   "active_shelf": "VIEW3D_AST_bfa_rig_parts",
+   "regions": {
+    "HEADER": [
+     2,
+     719,
+     1080,
+     26
+    ],
+    "TOOL_HEADER": [
+     2,
+     693,
+     1080,
+     26
+    ],
+    "ASSET_SHELF": [
+     2,
+     52,
+     1080,
+     75
+    ],
+    "ASSET_SHELF_HEADER": [
+     2,
+     127,
+     1080,
+     24
+    ],
+    "TOOLS": [
+     2,
+     151,
+     132,
+     542
+    ],
+    "UI": [
+     862,
+     151,
+     220,
+     542
+    ],
+    "HUD": [
+     134,
+     151,
+     1,
+     1
+    ],
+    "WINDOW": [
+     2,
+     52,
+     1080,
+     693
+    ]
+   },
+   "mode": "OBJECT"
+  }
+ ],
+ "types": [
+  "VIEW3D_AST_brush_sculpt",
+  "VIEW3D_AST_brush_sculpt_curves",
+  "VIEW3D_AST_brush_vertex_paint",
+  "VIEW3D_AST_brush_weight_paint",
+  "VIEW3D_AST_brush_texture_paint",
+  "VIEW3D_AST_brush_gpencil_paint",
+  "VIEW3D_AST_brush_gpencil_sculpt",
+  "VIEW3D_AST_brush_gpencil_vertex",
+  "VIEW3D_AST_brush_gpencil_weight",
+  "VIEW3D_AST_object",
+  "IMAGE_AST_brush_paint",
+  "NODE_AST_geometry_node_groups",
+  "NODE_AST_shader_node_groups",
+  "NODE_AST_compositor",
+  "VIEW3D_AST_pose_library",
+  "VIEW3D_AST_bfa_rig_parts"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "part": "spine",
+ "format": 2,
+ "doc": "3 FK spine joints, deform directly.",
+ "landmarks": [
+  "p0",
+  "p1",
+  "p2",
+  "p3"
+ ],
+ "sockets": {
+  "base": "parent of the first spine bone"
+ },
+ "derive": {
+  "wx": "V(1,0,0)"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "shared": true,
+   "head": "ground(p0)",
+   "tail": "ground(p0) + V(0,0.1,0)",
+   "parent": null,
+   "x": "wx",
+   "coll": "Controls"
+  },
+  {
+   "name": "spine_1",
+   "head": "p0",
+   "tail": "p1",
+   "parent": "@base",
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "spine_2",
+   "head": "p1",
+   "tail": "p2",
+   "parent": "spine_1",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "spine_3",
+   "head": "p2",
+   "tail": "p3",
+   "parent": "spine_2",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  }
+ ],
+ "constraints": [],
+ "checks": {
+  "deform_rest": true
+ },
+ "description": {
+  "doc": "7179: spine of three FK bones. Each bone is its own deform bone.",
+  "kind": "spine",
+  "side": "C",
+  "collection": "Spine",
+  "controls": [
+   {
+    "bone": "spine_1",
+    "joint": "spine1",
+    "deform": "spine_1",
+    "index": 0,
+    "takes": "rot",
+    "role": "joint"
+   },
+   {
+    "bone": "spine_2",
+    "joint": "spine2",
+    "deform": "spine_2",
+    "index": 1,
+    "takes": "rot",
+    "role": "joint"
+   },
+   {
+    "bone": "spine_3",
+    "joint": "spine3",
+    "deform": "spine_3",
+    "index": 2,
+    "takes": "rot",
+    "role": "joint"
+   }
+  ]
+ }
+}

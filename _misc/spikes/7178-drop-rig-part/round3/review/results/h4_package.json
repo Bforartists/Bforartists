@@ -1,0 +1,100 @@
+{
+ "gpu_modules_imported_by_the_package": [],
+ "pose_library_enabled_at_start": [
+  true,
+  true
+ ],
+ "original": {
+  "obj_poll": "VIEW3D_AST_object.poll",
+  "obj_asset_poll": "VIEW3D_AST_object.asset_poll",
+  "pose_poll": "VIEW3D_AST_pose_library.poll"
+ },
+ "direct_cycles": [
+  {
+   "registered": {
+    "obj_poll": "_make_poll.<locals>.poll",
+    "obj_asset_poll": "_make_asset_poll.<locals>.asset_poll",
+    "pose_poll": "_make_poll.<locals>.poll",
+    "object_shelf_accepts_part": false,
+    "object_shelf_accepts_plain_object": true,
+    "object_poll_kit_on": false,
+    "object_poll_kit_off": true,
+    "libraries": [
+     "User Library",
+     "Rig Kit Parts"
+    ]
+   },
+   "unregistered": {
+    "obj_poll": "VIEW3D_AST_object.poll",
+    "obj_asset_poll": "VIEW3D_AST_object.asset_poll",
+    "pose_poll": "VIEW3D_AST_pose_library.poll",
+    "libraries": [
+     "User Library"
+    ],
+    "kit_prop_left": false
+   }
+  },
+  {
+   "registered": {
+    "obj_poll": "_make_poll.<locals>.poll",
+    "obj_asset_poll": "_make_asset_poll.<locals>.asset_poll",
+    "pose_poll": "_make_poll.<locals>.poll",
+    "object_shelf_accepts_part": false,
+    "object_shelf_accepts_plain_object": true,
+    "object_poll_kit_on": false,
+    "object_poll_kit_off": true,
+    "libraries": [
+     "User Library",
+     "Rig Kit Parts"
+    ]
+   },
+   "unregistered": {
+    "obj_poll": "VIEW3D_AST_object.poll",
+    "obj_asset_poll": "VIEW3D_AST_object.asset_poll",
+    "pose_poll": "VIEW3D_AST_pose_library.poll",
+    "libraries": [
+     "User Library"
+    ],
+    "kit_prop_left": false
+   }
+  }
+ ],
+ "addon_utils_cycles": [
+  {
+   "enabled": true,
+   "wrapped": {
+    "obj_poll": "_make_poll.<locals>.poll",
+    "obj_asset_poll": "_make_asset_poll.<locals>.asset_poll",
+    "pose_poll": "_make_poll.<locals>.poll"
+   },
+   "after_disable": {
+    "obj_poll": "VIEW3D_AST_object.poll",
+    "obj_asset_poll": "VIEW3D_AST_object.asset_poll",
+    "pose_poll": "VIEW3D_AST_pose_library.poll"
+   }
+  },
+  {
+   "enabled": true,
+   "wrapped": {
+    "obj_poll": "_make_poll.<locals>.poll",
+    "obj_asset_poll": "_make_asset_poll.<locals>.asset_poll",
+    "pose_poll": "_make_poll.<locals>.poll"
+   },
+   "after_disable": {
+    "obj_poll": "VIEW3D_AST_object.poll",
+    "obj_asset_poll": "VIEW3D_AST_object.asset_poll",
+    "pose_poll": "VIEW3D_AST_pose_library.poll"
+   }
+  }
+ ],
+ "pose_library_enabled_after_ours": {
+  "obj_poll": "_make_poll.<locals>.poll",
+  "obj_asset_poll": "_make_asset_poll.<locals>.asset_poll",
+  "pose_poll": "VIEW3D_AST_pose_library.poll"
+ },
+ "after_both_off": {
+  "obj_poll": "VIEW3D_AST_object.poll",
+  "obj_asset_poll": "VIEW3D_AST_object.asset_poll",
+  "pose_poll": null
+ }
+}

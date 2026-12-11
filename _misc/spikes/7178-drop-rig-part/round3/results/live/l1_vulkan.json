@@ -1,0 +1,87 @@
+{
+ "tag": "l1",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "start: object shelf active",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object"
+  },
+  {
+   "name": "kit on: our shelf active",
+   "ok": true,
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "our part tile is drawn in the shelf (the preview's three dot colours)",
+   "ok": true,
+   "dots_kit_on": [
+    34,
+    73,
+    39
+   ],
+   "dots_kit_off": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "kit off again: object shelf back",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object"
+  }
+ ],
+ "regions": {
+  "HEADER": [
+   2,
+   719,
+   1080,
+   26
+  ],
+  "TOOL_HEADER": [
+   2,
+   693,
+   1080,
+   26
+  ],
+  "ASSET_SHELF": [
+   2,
+   52,
+   1080,
+   75
+  ],
+  "ASSET_SHELF_HEADER": [
+   2,
+   127,
+   1080,
+   24
+  ],
+  "TOOLS": [
+   2,
+   151,
+   132,
+   542
+  ],
+  "UI": [
+   862,
+   151,
+   220,
+   542
+  ],
+  "HUD": [
+   134,
+   151,
+   1,
+   1
+  ],
+  "WINDOW": [
+   2,
+   52,
+   1080,
+   693
+  ]
+ },
+ "elapsed_s": 6.7,
+ "all_ok": true
+}
