@@ -1,0 +1,33 @@
+{
+ "A_error_mm_direct": 0.00011920928955078125,
+ "A_frames_changed_in_cache": [
+  20,
+  30,
+  11
+ ],
+ "latency_LOC_budget12ms": {
+  "per_move_ms_mean": 2.7854133314879923,
+  "per_move_ms_max": 3.427999996347353,
+  "write_ms_mean": 0.16520666686119512,
+  "refill_ms_mean": 2.6191266651342935,
+  "span_frames": 13,
+  "frames_still_pending_after_last_move": 0,
+  "budget_ms": 12.0
+ },
+ "latency_LOC_full_span": {
+  "per_move_ms_mean": 3.09052333177533,
+  "per_move_ms_max": 4.516599990893155,
+  "write_ms_mean": 0.17606333422008902,
+  "refill_ms_mean": 2.9130833335026787,
+  "span_frames": 13,
+  "frames_still_pending_after_last_move": 0,
+  "budget_ms": 1000.0
+ },
+ "B_tip_residual_to_target_mm": 19.358009338378906,
+ "C_error_mm": 6.664002285106108e-05,
+ "C_unreachable_tip_distance_from_shoulder_vs_chain_length": [
+  0.5905577540397644,
+  0.5906577110290527
+ ],
+ "D_error_mm": 0.0
+}

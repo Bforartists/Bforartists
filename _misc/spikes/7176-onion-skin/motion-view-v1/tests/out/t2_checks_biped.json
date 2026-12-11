@@ -1,0 +1,253 @@
+{
+ "title": "T2 invalidation: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "value edit: dirty frames == span from the key diff (13..31)",
+   "ok": true,
+   "value": [
+    13,
+    31,
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: dirty bones == keyed bone + dependents (2)",
+   "ok": true,
+   "value": [
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: meshes dirty on the same frames",
+   "ok": true,
+   "value": [
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: frames outside the span untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "value edit: only the dirty frames are pending",
+   "ok": true,
+   "value": 19,
+   "note": ""
+  },
+  {
+   "name": "value edit: every bone whose result truly changed is in the dependent set (2 moved, 2 dependents)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "value edit: every frame whose result truly changed was dirty (no stale frame)",
+   "ok": true,
+   "value": [
+    11,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: dirty frames == span from the key diff (19..37)",
+   "ok": true,
+   "value": [
+    19,
+    37,
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: dirty bones == keyed bone + dependents (2)",
+   "ok": true,
+   "value": [
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: meshes dirty on the same frames",
+   "ok": true,
+   "value": [
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: frames outside the span untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: only the dirty frames are pending",
+   "ok": true,
+   "value": 19,
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: every bone whose result truly changed is in the dependent set (2 moved, 2 dependents)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: every frame whose result truly changed was dirty (no stale frame)",
+   "ok": true,
+   "value": [
+    5,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 28: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: dirty frames == span from the key diff (19..37)",
+   "ok": true,
+   "value": [
+    19,
+    37,
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: dirty bones == keyed bone + dependents (2)",
+   "ok": true,
+   "value": [
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand"
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: meshes dirty on the same frames",
+   "ok": true,
+   "value": [
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: frames outside the span untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "key delete: only the dirty frames are pending",
+   "ok": true,
+   "value": 19,
+   "note": ""
+  },
+  {
+   "name": "key delete: every bone whose result truly changed is in the dependent set (2 moved, 2 dependents)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "key delete: every frame whose result truly changed was dirty (no stale frame)",
+   "ok": true,
+   "value": [
+    5,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "static (hand-set) channel change is seen: all frames dirty for that bone and its dependents",
+   "ok": true,
+   "value": [
+    48,
+    [
+     [
+      "PLAIN ARMATURE A",
+      "mixamorig:Hips",
+      "static",
+      "static"
+     ]
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "static edit: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "static edit undone: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "depsgraph_update_post handler flags the key edit",
+   "ok": true,
+   "value": {
+    "handler_calls": 2,
+    "handler_work": 1,
+    "timer_calls": 1,
+    "timer_work": 1,
+    "scans": 0
+   },
+   "note": ""
+  },
+  {
+   "name": "while playing back the handler does no work",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

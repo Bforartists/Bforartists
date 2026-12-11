@@ -1,0 +1,268 @@
+{
+ "title": "T4 path manipulation: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "A mode of a free-location bone head = LOC",
+   "ok": true,
+   "value": "LOC",
+   "note": ""
+  },
+  {
+   "name": "A the path passes through the target at the key: direct evaluation (mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "A the cache agrees (mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "A only that bone's channels changed (['hand_ik.L'])",
+   "ok": true,
+   "value": [
+    "hand_ik.L"
+   ],
+   "note": ""
+  },
+  {
+   "name": "A only location channels written",
+   "ok": true,
+   "value": [
+    "location"
+   ],
+   "note": ""
+  },
+  {
+   "name": "A key count unchanged (key edited, not inserted)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "A cancel: every f-curve key (co and handles) identical to before (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "A cancel: the cache is back to the pre-drag matrices (exact)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "A latency per mouse move (full span refilled), ms mean",
+   "ok": true,
+   "value": 7.88294333324302,
+   "note": ""
+  },
+  {
+   "name": "B tip path of an FK bone = AIM (rotate about the head)",
+   "ok": true,
+   "value": "AIM",
+   "note": ""
+  },
+  {
+   "name": "B the tip lies on the ray head->target (distance to the aimed point, mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B the head did not move (mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B only that bone's rotation channels changed",
+   "ok": true,
+   "value": [
+    [
+     "torso"
+    ],
+    [
+     "rotation_quaternion"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "B cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "C 2-bone mode selected",
+   "ok": true,
+   "value": "TWO",
+   "note": ""
+  },
+  {
+   "name": "C the end of the chain reaches the target (reachable), mm",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "C only the two bones above changed (['MCH-hand_fk.L', 'forearm_fk.L'])",
+   "ok": true,
+   "value": [
+    "MCH-hand_fk.L",
+    "forearm_fk.L"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C bend direction kept (normals agree in sign)",
+   "ok": true,
+   "value": 1.629891812626738e-05,
+   "note": ""
+  },
+  {
+   "name": "C cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "C unreachable: the chain is fully stretched toward the target (distance from shoulder == chain length, mm)",
+   "ok": true,
+   "value": -0.10040402412414551,
+   "note": ""
+  },
+  {
+   "name": "C unreachable target: arm stretches toward it, finite numbers",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "D non-key frame point: a key was inserted",
+   "ok": true,
+   "value": [
+    false,
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "D new keys are of type BREAKDOWN on every location channel",
+   "ok": true,
+   "value": [
+    true,
+    true,
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "D the path passes through the target at the new key (mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "D only that bone changed",
+   "ok": true,
+   "value": [
+    "hand_ik.L"
+   ],
+   "note": ""
+  },
+  {
+   "name": "D cancel exact (the inserted keys are gone)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "E retime: the key moved from 25 to 27 on every channel of the bone",
+   "ok": true,
+   "value": [
+    3,
+    0
+   ],
+   "note": ""
+  },
+  {
+   "name": "E retime: only that bone",
+   "ok": true,
+   "value": [
+    "torso"
+   ],
+   "note": ""
+  },
+  {
+   "name": "E retime: values of the key kept (sorted values identical)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "E retime again from the original: moved to 29",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "E cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "E cache == direct evaluation after cancel",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "G head of a connected bone is reported as not movable (shin_fk.L)",
+   "ok": true,
+   "value": "NONE",
+   "note": ""
+  },
+  {
+   "name": "U path_set (one call = one undo step) changed the bone",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U one undo step restores every key exactly",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "U redo gives the edit back exactly",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U and a second undo is exact too",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U after the undo a fresh cache == direct evaluation at the edited frames",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "no hidden scene left",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

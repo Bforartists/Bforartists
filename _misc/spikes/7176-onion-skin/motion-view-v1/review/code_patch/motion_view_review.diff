@@ -1,0 +1,599 @@
+diff -ru --strip-trailing-cr '--exclude=__pycache__' code/motion_view/mv_cache.py review/code_patch/v1/code/motion_view/mv_cache.py
+--- code/motion_view/mv_cache.py	2026-12-10 09:15:25.065200600 -0500
++++ review/code_patch/v1/code/motion_view/mv_cache.py	2026-12-10 09:36:45.381840400 -0500
+@@ -80,10 +80,46 @@
+     a = np.empty(n * 2, np.float64)
+     l = np.empty(n * 2, np.float64)
+     r = np.empty(n * 2, np.float64)
++    ie = np.zeros((n, 2), np.int32)
+     if n:
+         kp = fc.keyframe_points
+         kp.foreach_get("co", a); kp.foreach_get("handle_left", l); kp.foreach_get("handle_right", r)
+-    return np.concatenate([a.reshape(-1, 2), l.reshape(-1, 2), r.reshape(-1, 2)], 1)  # [n,6]
++        # REVIEW: interpolation and easing are part of the key: a Constant -> Bezier switch (blocking to spline) must dirty the span
++        it = np.empty(n, np.int32); ea = np.empty(n, np.int32)
++        kp.foreach_get("interpolation", it); kp.foreach_get("easing", ea)
++        ie[:, 0], ie[:, 1] = it, ea
++    return np.concatenate([a.reshape(-1, 2), l.reshape(-1, 2), r.reshape(-1, 2), ie.astype(np.float64)], 1)  # [n,8]
++
++
++def fcurve_extra(fc):
++    """REVIEW: what changes a curve outside its keys: extrapolation and f-curve modifiers (Cycles repeats a key everywhere)"""
++    sig = [fc.extrapolation]
++    for m in fc.modifiers:
++        sig.append((m.type, m.mute, m.active, m.use_influence, round(m.influence, 6), m.use_restricted_range, m.frame_start, m.frame_end,
++                    tuple(round(float(getattr(m, p)), 6) for p in ("scale", "strength", "phase", "offset", "depth", "cycles_before", "cycles_after")
++                          if hasattr(m, p)), getattr(m, "mode_before", ""), getattr(m, "mode_after", "")))
++    return tuple(sig)
++
++
++def nla_signature(idb):
++    """REVIEW: NLA strips are not in the active action: any strip change dirties the whole object (the safe fall-back)"""
++    ad = getattr(idb, "animation_data", None)
++    if ad is None:
++        return ()
++    out = [(ad.use_nla, ad.use_tweak_mode, ad.action_blend_type, round(ad.action_influence, 6))]
++    for tr in ad.nla_tracks:
++        out.append(("T", tr.name, tr.mute, tr.is_solo))
++        for st in tr.strips:
++            out.append((st.name, st.action.name if st.action else None, round(st.frame_start, 4), round(st.frame_end, 4),
++                        round(st.action_frame_start, 4), round(st.action_frame_end, 4), round(st.scale, 6), round(st.repeat, 6),
++                        st.blend_type, st.extrapolation, st.mute, round(st.influence, 6), round(st.blend_in, 4), round(st.blend_out, 4)))
++            if st.action:                                 # keys inside a strip's action (edited outside tweak mode too)
++                for layer in getattr(st.action, "layers", ()):
++                    for s2 in layer.strips:
++                        for cb in getattr(s2, "channelbags", ()):
++                            for fc in cb.fcurves:
++                                out.append((fc.data_path, fc.array_index, hash(fcurve_arrays(fc).tobytes()), fcurve_extra(fc), fc.mute))
++    return tuple(out)
+ 
+ 
+ def bone_of_path(path):
+@@ -104,6 +140,11 @@
+             out[(tag, fc.data_path, fc.array_index)] = fcurve_arrays(fc)
+             if fc.mute:
+                 out[(tag, fc.data_path, fc.array_index, "mute")] = np.zeros(1)
++            ex = fcurve_extra(fc)
++            if ex != ('CONSTANT',):                       # REVIEW: extrapolation / modifiers: a change dirties the whole range of that channel
++                out[(tag, fc.data_path, fc.array_index, "extra")] = np.frombuffer(repr(ex).encode(), np.uint8).astype(np.float64)
++        if ad.nla_tracks:                                 # REVIEW: NLA strips: whole object dirty on any change (see diff_scans)
++            out[(tag, "__nla__", 0, "nla")] = np.frombuffer(repr(nla_signature(idb)).encode(), np.uint8).astype(np.float64)
+     return out, tuple(sig)
+ 
+ 
+@@ -133,6 +174,42 @@
+     return out
+ 
+ 
++def dependency_objects(ob, depth=0, seen=None):
++    """REVIEW: objects other than `ob` whose change can move it: parent chain, constraint targets (object and bone level), driver targets"""
++    seen = {ob.name} if seen is None else seen
++    out = []
++
++    def add(o):
++        if isinstance(o, bpy.types.Object) and o.name not in seen:
++            seen.add(o.name)
++            out.append(o)
++            if depth < 3:
++                out.extend(dependency_objects(o, depth + 1, seen))
++    add(ob.parent)
++    cons = list(ob.constraints)
++    if ob.type == 'ARMATURE' and ob.pose:
++        for pb in ob.pose.bones:
++            cons += list(pb.constraints)
++    for c in cons:
++        add(getattr(c, "target", None))
++        add(getattr(c, "pole_target", None))
++        for t in getattr(c, "targets", ()):
++            add(getattr(t, "target", None))
++    ad = ob.animation_data
++    if ad:
++        for d in ad.drivers:
++            for v in d.driver.variables:
++                for t in v.targets:
++                    add(t.id)
++    return out
++
++
++def dep_signature(o):
++    scan, sig = scan_object(o)
++    st = static_snapshot(o, scan, o.type == 'ARMATURE')
++    return (sig, tuple(sorted((k, hash(v.tobytes())) for k, v in scan.items())), tuple(sorted(st.items())))
++
++
+ def diff_scans(old, new):
+     """-> list of (tag, path, index, frame_lo, frame_hi): the span of frames whose value may have changed"""
+     res = []
+@@ -158,6 +235,8 @@
+                     lo2 = prev.max() if len(prev) else -1e9      # first key changed: the extrapolation before it changes too
+                     hi2 = nxt.min() if len(nxt) else 1e9
+                     lo, hi = min(lo, lo2), max(hi, hi2)
++        if (tag, path, idx, "extra") in old or (tag, path, idx, "extra") in new:
++            lo, hi = -1e9, 1e9                                # REVIEW: Cycles / extrapolation: a key edit changes frames outside its span
+         res.append((tag, path, idx, lo, hi))
+     return res
+ 
+@@ -273,12 +352,39 @@
+         self.tris = None
+         self.edges = None
+         self.weights = None  # {group name: (idx int32, w float32)}
++        self.skip = set()    # REVIEW: frames whose evaluated vertex count differs from the others (Build, Weld, geometry nodes): no ghost there
++        self.base_n = -1     # REVIEW: vertex count of the original mesh: a change means the user edited the mesh
+ 
+     def nbytes(self):
+         return sum(p.nbytes for p in self.pos.values())
+ 
+ 
+ # ----------------------------------------------------------------------------------------------------------------------
++_MUTED = ("frame_change_pre", "frame_change_post", "depsgraph_update_pre", "depsgraph_update_post")
++
++
++def mute_handlers():
++    """REVIEW: other add-ons' frame/depsgraph handlers must not see the hidden scene: a frame handler that writes shared data (an object,
++    a property) would write the hidden frame's value into the user's file. Measured before: 2 frame_change and 52 depsgraph_update calls
++    with the hidden scene per 48-frame fill, and a handler-written value left at frame 19 while the user was on frame 25."""
++    H = bpy.app.handlers
++    saved = {}
++    for n in _MUTED:
++        lst = getattr(H, n)
++        saved[n] = list(lst)
++        lst.clear()
++    return saved
++
++
++def unmute_handlers(saved):
++    H = bpy.app.handlers
++    for n, fns in saved.items():
++        lst = getattr(H, n)
++        added = [f for f in lst if f not in fns]          # anything registered meanwhile is kept, after the original ones
++        lst.clear()
++        lst.extend(fns + added)
++
++
+ class Evaluator:
+     """frame -> depsgraph, without moving the user's playhead"""
+ 
+@@ -473,7 +579,7 @@
+         out = set()
+         for mc in self.meshes.values():
+             for f in self.want_mesh:
+-                if not mc.valid.get(f, False):
++                if not mc.valid.get(f, False) and f not in mc.skip:
+                     out.add(f)
+         return out
+ 
+@@ -516,6 +622,7 @@
+             for f in list(mc.valid):
+                 if lo <= f <= hi:
+                     mc.valid[f] = False
++            mc.skip = {f for f in mc.skip if not (lo <= f <= hi)}
+ 
+     def invalidate_all(self, why=""):
+         for a in self.arms.values():
+@@ -543,9 +650,36 @@
+             if ob is None:
+                 continue
+             events += self._scan_one(o, ob, False)
++        events += self._scan_dependencies()
+         self.stats["dirty_events"] += len(events)
+         return events
+ 
++    def _scan_dependencies(self):
++        """REVIEW: the safe fall-back for what the per-key diff cannot see: objects a tracked item depends on (parents, constraint and
++        driver targets, another armature, the armature a prop hangs on). If any of them changed, the dependent item is dirtied whole."""
++        ev = []
++        for is_arm, items in ((True, self.arms), (False, self.objs)):
++            for name, c in list(items.items()):
++                ob = bpy.data.objects.get(name)
++                if ob is None:
++                    continue
++                snap = {d.name: dep_signature(d) for d in dependency_objects(ob)}
++                old = getattr(c, "depsnap", None)
++                c.depsnap = snap
++                if old is None or old == snap:
++                    continue
++                changed = sorted(k for k in set(old) | set(snap) if old.get(k) != snap.get(k))
++                if is_arm:
++                    self._dirty_arm(c, -1e9, 1e9, None)
++                    self._dirty_mesh(c.name, -1e9, 1e9)
++                else:
++                    c.rev += 1
++                    for f in c.valid:
++                        c.valid[f] = False
++                        c.ver[f] = next(_counter)
++                ev.append((c.name, "dependency", tuple(changed)))
++        return ev
++
+     def _scan_one(self, c, ob, is_arm):
+         new, sig = scan_object(ob)
+         ev = []
+@@ -559,6 +693,8 @@
+                     c.valid[f] = False
+             return [("action_changed", c.name)]
+         d = diff_scans(c.scan, new)
++        if any(len(k) == 4 and k[3] == "nla" for k in new):   # REVIEW: with NLA strips, key times are strip-local: dirty everything changed
++            d = [(t, p, i, -1e9, 1e9) for t, p, i, lo, hi in d]
+         c.scan = new
+         st = static_snapshot(ob, new, is_arm)
+         for key in set(st) | set(c.static):
+@@ -634,6 +770,7 @@
+         t0 = time.perf_counter()
+         self.filling = True
+         done = 0
++        muted = mute_handlers() if self.ev.method == 'HIDDEN' else None
+         try:
+             self.ev.begin(self.tracked_objects())
+             for f in order:
+@@ -643,6 +780,8 @@
+                     break
+         finally:
+             self.filling = False
++            if muted is not None:
++                unmute_handlers(muted)
+         left = len(order) - done
+         if left == 0 and only_frames is None and not self.pending():
+             self.ev.end(start_frame)
+@@ -701,9 +840,18 @@
+         me.vertices.foreach_get("co", co)
+         W = np.array(eo.matrix_world, np.float32)
+         pos = co.reshape(-1, 3) @ W[:3, :3].T + W[:3, 3]
++        base_n = len(ob.data.vertices)
++        if mc.nverts > 0 and n != mc.nverts and base_n == mc.base_n:
++            # REVIEW: the evaluated vertex count changes with the frame (topology-changing modifier). Clearing every frame here made the
++            # ghosts refill forever (fill/evict loop). Keep the frames we have, skip this one.
++            mc.skip.add(f)
++            mc.valid.pop(f, None); mc.pos.pop(f, None)
++            return
++        mc.base_n = base_n
++        mc.skip.discard(f)
+         if mc.nverts != n or mc.tris is None:
+             if mc.nverts != n:
+-                mc.pos.clear(); mc.valid.clear(); mc.ver.clear(); mc.weights = None
++                mc.pos.clear(); mc.valid.clear(); mc.ver.clear(); mc.weights = None; mc.skip.clear()
+             mc.nverts = n
+             nt = len(me.loop_triangles)
+             tri = np.empty(nt * 3, np.int32)
+diff -ru --strip-trailing-cr '--exclude=__pycache__' code/motion_view/mv_draw.py review/code_patch/v1/code/motion_view/mv_draw.py
+--- code/motion_view/mv_draw.py	2026-12-10 09:07:11.406895900 -0500
++++ review/code_patch/v1/code/motion_view/mv_draw.py	2026-12-10 09:35:14.536824200 -0500
+@@ -175,6 +175,7 @@
+             if not fr:
+                 continue
+             fr = sorted(fr, key=lambda t: -abs(t[0] - scene.frame_current))      # farthest in time first
++            self.bias = view_bias(a, scene.frame_current)    # REVIEW: depth bias of ~1 cm at the character, not a fixed clip-space 0.0006 (metres at clip start 0.01)
+             gpu.state.blend_set('ALPHA')
+             gpu.state.depth_test_set('LESS_EQUAL')
+             for f, side, rank, n in fr:
+@@ -251,7 +252,7 @@
+         sh.bind()
+         sh.uniform_float("mvp", mvp_matrix())
+         sh.uniform_float("tint", col)
+-        sh.uniform_float("bias", 0.0006)
++        sh.uniform_float("bias", getattr(self, "bias", 0.0006))     # REVIEW: per-view bias, see view_bias()
+         gpu.state.color_mask_set(False, False, False, False)      # pass 1: depth only, so one ghost never blends with itself
+         gpu.state.depth_mask_set(True)
+         b.draw(sh)
+@@ -261,6 +262,24 @@
+         gpu.state.depth_mask_set(True)
+ 
+ 
++def view_bias(a, frame, metres=0.01):
++    """REVIEW: clip-space depth offset equal to about `metres` at the character's distance. A fixed clip-space bias is not linear in
++    depth: 0.0006 hid ghosts up to 0.8 m (5 m away) and >3 m (10 m away) in front of a floor or wall at the default clip start 0.01."""
++    try:
++        m = a.mats.get(frame)
++        if m is None:
++            m = next(iter(a.mats.values()))
++        c = m[:, :3, 3].mean(0)
++        pm = gpu.matrix.get_projection_matrix()
++        if abs(pm[3][3]) > 0.5:                                  # orthographic: depth is linear
++            return metres * abs(pm[2][2])
++        vc = gpu.matrix.get_model_view_matrix() @ __import__("mathutils").Vector((float(c[0]), float(c[1]), float(c[2]), 1.0))
++        d = max(abs(vc[2]), 1e-3)
++        return metres * abs(pm[2][3]) / (d * d)
++    except Exception:
++        return 0.0006
++
++
+ def _fmt_pos():
+     f = gpu.types.GPUVertFormat()
+     f.attr_add(id="pos", comp_type='F32', len=3, fetch_mode='FLOAT')
+@@ -403,6 +422,8 @@
+             sc = bpy.context.scene
+             if not rt.active or (bpy.context.region_data is None and not _force):
+                 return
++            if not _force and not _overlays_on():                       # REVIEW: Overlays off hides ghosts and paths like Blender's own
++                return
+             STATS["redraws"] += 1
+             vp = gpu.state.viewport_get()
+             if cfg.ghost_on and rt.cache.arms:
+@@ -441,6 +462,8 @@
+             c = (first["pd"].bbox[0] + first["pd"].bbox[1]) * 0.5
+             vc = mv @ __import__("mathutils").Vector((c[0], c[1], c[2], 1.0))
+             dist = abs(vc[2])
++            if abs(proj[3][3]) > 0.5:                                           # REVIEW: ortho has no depth scaling (ticks were 10-200 px long)
++                return float(5.0 * 2.0 / (proj[1][1] * max(1, vp[3])))
+             return float(5.0 * 2.0 * dist / (proj[1][1] * max(1, vp[3])))        # about 5 px
+         except Exception:
+             return 0.02
+@@ -458,6 +481,8 @@
+                 blf.draw(0, "Motion View error (see the system console)")
+                 return
+             cfg = rt.cfg
++            if not _overlays_on():                                      # REVIEW: no frame numbers with Overlays off
++                return
+             reg = bpy.context.region
+             rv3d = bpy.context.region_data
+             if cfg.paths_on and cfg.show_numbers and rv3d is not None and reg is not None:
+@@ -480,6 +505,13 @@
+             ERR["count"] += 1
+ 
+ 
++def _overlays_on():
++    """REVIEW: False only when the 3D view being drawn has its Overlays switched off (no space: headless/offscreen, draw)"""
++    sd = getattr(bpy.context, "space_data", None)
++    ov = getattr(sd, "overlay", None) if sd is not None else None
++    return True if ov is None else bool(ov.show_overlays)
++
++
+ def project_to_region(rv3d, region_w, region_h, p):
+     pm = np.array(rv3d.perspective_matrix, np.float32)
+     q = np.concatenate([p, np.ones((len(p), 1), np.float32)], 1) @ pm.T
+diff -ru --strip-trailing-cr '--exclude=__pycache__' code/motion_view/mv_manip.py review/code_patch/v1/code/motion_view/mv_manip.py
+--- code/motion_view/mv_manip.py	2026-12-10 08:59:07.361361600 -0500
++++ review/code_patch/v1/code/motion_view/mv_manip.py	2026-12-10 09:37:36.644882800 -0500
+@@ -7,6 +7,13 @@
+ from . import mv_cache as C
+ 
+ LOC = "location"
++# REVIEW: constraints that cannot override the channel being written (a Track To camera can still be moved; a Copy Location bone can still aim)
++_ROT_ONLY = {'TRACK_TO', 'DAMPED_TRACK', 'LOCKED_TRACK', 'COPY_ROTATION', 'LIMIT_ROTATION', 'COPY_SCALE', 'LIMIT_SCALE', 'MAINTAIN_VOLUME'}
++_LOC_ONLY = {'COPY_LOCATION', 'LIMIT_LOCATION', 'LIMIT_DISTANCE', 'COPY_SCALE', 'LIMIT_SCALE', 'MAINTAIN_VOLUME'}
++
++
++def _active_con(c):
++    return getattr(c, "enabled", not getattr(c, "mute", False)) and c.influence > 0.0
+ 
+ 
+ def _M(a):
+@@ -219,6 +226,25 @@
+     return out
+ 
+ 
++def _basis_at(ob, frame):
++    """REVIEW: the object's matrix_basis at `frame` from its own f-curves (deltas included), current values for channels without one"""
++    def ch(prop, n):
++        cur = getattr(ob, prop)
++        return [(lambda fc: fc.evaluate(frame) if fc else cur[i])(_find_fc(ob, prop, i)) for i in range(n)]
++    loc = Vector(ch("location", 3)) + ob.delta_location
++    rm = ob.rotation_mode
++    if rm == 'QUATERNION':
++        R = Quaternion(ch("rotation_quaternion", 4)).normalized().to_matrix()
++    elif rm == 'AXIS_ANGLE':
++        aa = ch("rotation_axis_angle", 4)
++        R = Quaternion(Vector(aa[1:]).normalized() if Vector(aa[1:]).length > 1e-9 else Vector((0, 1, 0)), aa[0]).to_matrix()
++    else:
++        R = Euler(ch("rotation_euler", 3), rm).to_matrix()
++    R = ob.delta_rotation_euler.to_matrix() @ R if rm not in ('QUATERNION', 'AXIS_ANGLE') else ob.delta_rotation_quaternion.to_matrix() @ R
++    sc = [a * b for a, b in zip(ch("scale", 3), ob.delta_scale)]
++    return Matrix.LocRotScale(loc, R, Vector(sc))
++
++
+ def _eval(ob, bone, prop, idx, frame, default):
+     fc = _find_fc(ob, 'pose.bones["%s"].%s' % (bone, prop), idx)
+     return fc.evaluate(frame) if fc else default
+@@ -281,6 +307,53 @@
+     def movable(self):
+         return self.choose_mode() != 'NONE'
+ 
++    # REVIEW: refuse before any write when the keys could not move the point (locks, constraints, IK, drivers, bone/vertex parents);
++    # the drag wrote silent dead keys there (0 mm moved under IK / Copy Rotation, locked channels written, objects off by metres).
++    def refusal(self, two_bone=False):
++        """-> None, or a short reason why this point cannot be dragged"""
++        mode = self.choose_mode(two_bone)
++        ob = self.ob
++        drivers = {d.data_path for d in (ob.animation_data.drivers if ob.animation_data else ())}
++        if self.spec.kind == 'OBJ':
++            if ob.parent and ob.parent_type not in ('OBJECT', 'ARMATURE'):
++                return "%s hangs on a %s: drag its parent instead" % (ob.name, ob.parent_type.lower())
++            for c in ob.constraints:
++                if _active_con(c) and c.type not in _ROT_ONLY:
++                    return "%s has the constraint '%s': the key would be overridden" % (ob.name, c.name)
++            if "location" in drivers:
++                return "%s location is driven" % ob.name
++            return None
++        if mode == 'NONE':
++            return None
++        names = [self.spec.bone] if mode != 'TWO' else [self.ob.data.bones[self.spec.bone].parent.name, self.ob.data.bones[self.spec.bone].parent.parent.name]
++        which = 'LOC' if mode == 'LOC' else 'ROT'
++        ik_chain = set()
++        for p in ob.pose.bones:
++            for c in p.constraints:
++                if c.type == 'IK' and _active_con(c):
++                    b, k = p.bone, 0
++                    while b is not None and (c.chain_count == 0 or k < c.chain_count):
++                        ik_chain.add(b.name); b = b.parent; k += 1
++        for n in names:
++            pb = ob.pose.bones[n]
++            if n in ik_chain:
++                return "%s is moved by IK: drag the IK control instead" % n
++            for c in pb.constraints:
++                if _active_con(c) and c.type not in (_ROT_ONLY if which == 'LOC' else _LOC_ONLY):
++                    return "%s has the constraint '%s': the key would be overridden" % (n, c.name)
++            if which == 'LOC':
++                if any(pb.lock_location):
++                    return "%s has locked location channels" % n
++                prop = "location"
++            else:
++                rm = pb.rotation_mode
++                prop = "rotation_quaternion" if rm == 'QUATERNION' else ("rotation_axis_angle" if rm == 'AXIS_ANGLE' else "rotation_euler")
++                if any(pb.lock_rotation) or (rm in ('QUATERNION', 'AXIS_ANGLE') and pb.lock_rotations_4d and pb.lock_rotation_w):
++                    return "%s has locked rotation channels" % n
++            if 'pose.bones["%s"].%s' % (n, prop) in drivers:
++                return "%s %s is driven" % (n, prop.replace("_", " "))
++        return None
++
+     # -- apply
+     def update(self, target_world, two_bone=False, budget=0.012, fill=True):
+         """move the path point (at self.frame) to target_world (3 floats): edit the keys, dirty the span, refill nearest frames within budget"""
+@@ -377,11 +450,19 @@
+ 
+     def _write_object(self, M_world):
+         ob = self.ob
+-        P = (ob.parent.matrix_world @ ob.matrix_parent_inverse) if ob.parent else Matrix.Identity(4)
+-        local = P.inverted() @ _M(M_world)
++        if not hasattr(self, "_P_eff"):
++            # REVIEW: the parent as it is at the KEY frame, not at the playhead (an animated parent put the key metres off):
++            # P_eff = cached world(f) @ basis(f)^-1, basis from the object's own f-curves at f (current values where unanimated).
++            self._P_eff = (_M(self.M0) @ _basis_at(ob, self.frame).inverted()) if ob.parent else Matrix.Identity(4)
++            if ob.parent and any(_active_con(c) for c in ob.constraints) and self.cache.ev.method == 'HIDDEN':
++                # a rotation-only constraint (Track To camera) changes the cached rotation: read the parent itself at f instead
++                self.cache.ev.begin(self.cache.tracked_objects())
++                dg = self.cache.ev.depsgraph_at(self.frame)
++                self._P_eff = ob.parent.evaluated_get(dg).matrix_world @ ob.matrix_parent_inverse
++        local = self._P_eff.inverted() @ _M(M_world)
+         if not self.is_key and not self.cfg_breakdown():
+             return
+-        for i, v in enumerate(local.to_translation()):
++        for i, v in enumerate(local.to_translation() - (ob.delta_location if ob.parent else Vector())):
+             fc = _find_fc(ob, "location", i)
+             if fc is None:
+                 if ob.animation_data is None:
+diff -ru --strip-trailing-cr '--exclude=__pycache__' code/motion_view/mv_ops.py review/code_patch/v1/code/motion_view/mv_ops.py
+--- code/motion_view/mv_ops.py	2026-12-10 09:11:18.762041600 -0500
++++ review/code_patch/v1/code/motion_view/mv_ops.py	2026-12-10 09:38:36.520379100 -0500
+@@ -135,7 +135,7 @@
+     """Drag a point of a Motion View path: the pose at that key follows the mouse"""
+     bl_idname = "motion_view.path_drag"
+     bl_label = "Drag path point"
+-    bl_options = {'REGISTER', 'UNDO', 'BLOCKING', 'GRAB_CURSOR'}
++    bl_options = {'REGISTER', 'UNDO', 'BLOCKING'}      # REVIEW: no GRAB_CURSOR: the drag reads absolute coordinates, a wrapped cursor made the point jump
+ 
+     def invoke(self, context, event):
+         if not (RT.active and RT.cfg.paths_on) or context.region is None or context.region_data is None:
+@@ -157,6 +157,14 @@
+         if not self.s.movable():
+             self.report({'INFO'}, "This is the head of a connected bone: it follows its parent. Drag the tip path, or the parent's.")
+             return {'PASS_THROUGH'}
++        self.tb_ok = self.s.refusal(True) is None                           # REVIEW: refuse before any write (2-bone falls back to aim)
++        self.aim_why = self.s.refusal(False)
++        why = None if self.retime or (self.tb_ok and (cfg.two_bone or event.alt)) else self.aim_why
++        if why:
++            self.report({'INFO'}, "Motion View: cannot drag this point: " + why)
++            return {'CANCELLED'}
++        self.press = (event.mouse_region_x, event.mouse_region_y)           # REVIEW: drag threshold: nothing is written before a real drag
++        self.threshold = max(1, context.preferences.inputs.drag_threshold_mouse)
+         rv3d = context.region_data
+         self.vdir = np.array(rv3d.view_rotation @ Vector((0, 0, -1)), np.float32)
+         self.p0 = self.s.p0.copy()
+@@ -208,6 +216,8 @@
+             self._end(context)
+             return {'CANCELLED'}
+         if event.type == 'MOUSEMOVE':
++            if not self.moved and ((event.mouse_region_x - self.press[0]) ** 2 + (event.mouse_region_y - self.press[1]) ** 2) ** 0.5 <= self.threshold:
++                return {'RUNNING_MODAL'}                                    # REVIEW: a click with jitter inserts nothing
+             reg, rv3d = self.region, self.rv3d
+             co = (event.mouse_region_x, event.mouse_region_y)
+             ro = np.array(view3d_utils.region_2d_to_origin_3d(reg, rv3d, co))
+@@ -217,13 +227,18 @@
+             if self.retime:
+                 self._retime(context, event)
+             else:
+-                self.s.update(T, two_bone=bool(cfg.two_bone or event.alt))
++                tb = bool(cfg.two_bone or event.alt) and self.tb_ok           # REVIEW: Alt on a refused 2-bone chain stays a plain aim
++                if tb or not self.aim_why:                                    # REVIEW: Alt released on a refused aim: hold the 2-bone pose
++                    self.s.update(T, two_bone=tb)
+             self.moved = True
+             RT.drag_ms.append((time.perf_counter() - t0) * 1e3)
+             RT.drawer.paths.items.pop(self.s.spec.key, None)          # rebuilt at the next redraw from the refilled cache
+             RT.redraw()
+             self._tag_view(context)
+         elif event.type == 'LEFTMOUSE' and event.value == 'RELEASE':
++            if not self.moved:                                              # REVIEW: a click: no keys, no undo step
++                self._end(context)
++                return {'CANCELLED'}
+             self._finish(context)
+             return {'FINISHED'}
+         return {'RUNNING_MODAL'}
+diff -ru --strip-trailing-cr '--exclude=__pycache__' code/motion_view/mv_paths.py review/code_patch/v1/code/motion_view/mv_paths.py
+--- code/motion_view/mv_paths.py	2026-12-10 09:09:08.844356800 -0500
++++ review/code_patch/v1/code/motion_view/mv_paths.py	2026-12-10 09:36:32.637142700 -0500
+@@ -325,6 +325,11 @@
+     """write our paths into Blender's own motion paths with its operator, same range and heads/tails. Returns a report dict."""
+     rep = dict(bones={}, objects=[], calls=0)
+     ctx = context
++    # REVIEW: remember active object, its mode and the object selection: the bake left the user in Object Mode with another active object
++    vl = context.view_layer
++    keep_active = vl.objects.active
++    keep_mode = keep_active.mode if keep_active else 'OBJECT'
++    keep_sel = [(o, o.select_get()) for o in vl.objects]
+     by_arm = {}
+     for sp in specs:
+         if sp.kind == 'BONE':
+@@ -373,4 +378,14 @@
+             v.type, v.frame_start, v.frame_end, v.frame_step = olds[o.name]
+         for o, s in prev:
+             o.select_set(s)
++    # REVIEW: give back the active object, its mode and the selection
++    cur = vl.objects.active
++    if cur is not None and cur != keep_active and cur.mode != 'OBJECT':
++        bpy.ops.object.mode_set(mode='OBJECT')
++    if keep_active is not None:
++        vl.objects.active = keep_active
++        if keep_active.mode != keep_mode:
++            bpy.ops.object.mode_set(mode=keep_mode)
++    for o, s in keep_sel:
++        o.select_set(s)
+     return rep
+diff -ru --strip-trailing-cr '--exclude=__pycache__' code/motion_view/mv_runtime.py review/code_patch/v1/code/motion_view/mv_runtime.py
+--- code/motion_view/mv_runtime.py	2026-12-10 09:15:25.065200600 -0500
++++ review/code_patch/v1/code/motion_view/mv_runtime.py	2026-12-10 09:36:55.169453700 -0500
+@@ -62,7 +62,11 @@
+         if self.active:
+             return
+         context = context or bpy.context
+-        if self.cache is None or self.cache.scene != context.scene:
++        try:
++            same = self.cache is not None and self.cache.scene == context.scene
++        except ReferenceError:                                # REVIEW: the stored scene can be freed by undo or file load
++            same = False
++        if not same:
+             self.cache = C.PoseCache(context.scene)
+             self.drawer.clear()
+         self.cache.ev.sweep()
+@@ -217,6 +221,8 @@
+             return 0.25
+         now = time.time()
+         worked = False
++        if self.dirty_flag and now - self.last_update < 0.12:
++            return 0.05                                       # REVIEW: updates are still arriving (a modal transform): do not fill now
+         if self.dirty_flag and now - self.last_update >= 0.12:
+             self.dirty_flag = False
+             ev = self.cache.scan_changes()
+@@ -275,6 +281,11 @@
+ def on_undo(*a):
+     RT.counters["handler_calls"] += 1
+     if RT.active:
++        # REVIEW: memfile undo frees and re-reads a changed Scene: the stored reference dies (ReferenceError in every later fill,
++        # measured: scrub, key, Ctrl+Z -> "Motion View error" and a stale cache for good). Point the cache at the current scene again.
++        sc = bpy.context.scene
++        RT.cache.scene = sc
++        RT.cache.ev.scene = sc
+         RT.cache.ev.sweep()
+         RT.dirty_flag = True
+         RT.last_update = 0.0
+@@ -310,6 +321,14 @@
+         pg = wm.motion_view
+         RT.setup(CfgView(pg, RT), bpy.context.scene)
+         RT.pins = []
++        if pg.enabled:                                        # REVIEW: on_load_pre switched the runtime off but the toggle stayed on
++            try:
++                RT.enable(bpy.context)
++                if pg.take_over:
++                    P.TakeOver.apply()
++            except Exception as e:
++                print("Motion View: could not switch back on after loading:", repr(e))
++                pg.enabled = False
+ 
+ 
+ def install_file_handlers():

@@ -1,0 +1,92 @@
+[
+ {
+  "key": "dep: scan after each frame change",
+  "value": [
+   {
+    "frame": 13,
+    "events": [
+     [
+      "ArmA",
+      "nlab"
+     ],
+     [
+      "ArmA",
+      "drv"
+     ],
+     [
+      "ArmA",
+      "drv2"
+     ]
+    ],
+    "dirty_bone_frames": 120,
+    "dirty_mesh_frames": 2,
+    "refilled": 40,
+    "refill_ms": 6.367399997543544
+   },
+   {
+    "frame": 14,
+    "events": [
+     [
+      "ArmA",
+      "nlab"
+     ],
+     [
+      "ArmA",
+      "drv"
+     ],
+     [
+      "ArmA",
+      "drv2"
+     ]
+    ],
+    "dirty_bone_frames": 120,
+    "dirty_mesh_frames": 2,
+    "refilled": 40,
+    "refill_ms": 5.681099995854311
+   },
+   {
+    "frame": 15,
+    "events": [
+     [
+      "ArmA",
+      "nlab"
+     ],
+     [
+      "ArmA",
+      "drv"
+     ],
+     [
+      "ArmA",
+      "drv2"
+     ]
+    ],
+    "dirty_bone_frames": 120,
+    "dirty_mesh_frames": 2,
+    "refilled": 40,
+    "refill_ms": 5.7806999975582585
+   },
+   {
+    "frame": 20,
+    "events": [
+     [
+      "ArmA",
+      "nlab"
+     ],
+     [
+      "ArmA",
+      "drv"
+     ],
+     [
+      "ArmA",
+      "drv2"
+     ]
+    ],
+    "dirty_bone_frames": 120,
+    "dirty_mesh_frames": 2,
+    "refilled": 40,
+    "refill_ms": 5.527800007257611
+   }
+  ],
+  "note": ""
+ }
+]

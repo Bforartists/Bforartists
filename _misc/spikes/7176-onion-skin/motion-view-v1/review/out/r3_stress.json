@@ -1,0 +1,184 @@
+[
+ {
+  "key": "S1 Build modifier (vertex count changes per frame), ghosts every 4, 3/3, budget 256",
+  "value": {
+   "window": [
+    1,
+    250
+   ],
+   "frames_in_window": 250,
+   "frames_filled": 2201,
+   "evicted": 0,
+   "trimmed": 0,
+   "mesh_clears_by_vertex_count_change": 0,
+   "pending_first_zero_tick": 3,
+   "pending_last": 5,
+   "pending_max": 171,
+   "want_mesh": 6,
+   "mesh_frames_held": 1,
+   "cache_mb": 0.04,
+   "budget_mb": 256.0,
+   "tick_ms_median": 3.52,
+   "tick_ms_max": 25.8,
+   "ticks": 400,
+   "hidden_scene_alive_at_end": true
+  },
+  "note": ""
+ },
+ {
+  "key": "S1b control: same mesh without Build",
+  "value": {
+   "window": [
+    1,
+    250
+   ],
+   "frames_in_window": 250,
+   "frames_filled": 256,
+   "evicted": 0,
+   "trimmed": 0,
+   "mesh_clears_by_vertex_count_change": 0,
+   "pending_first_zero_tick": 0,
+   "pending_last": 0,
+   "pending_max": 0,
+   "want_mesh": 6,
+   "mesh_frames_held": 6,
+   "cache_mb": 0.17,
+   "budget_mb": 256.0,
+   "tick_ms_median": 0.02,
+   "tick_ms_max": 15.8,
+   "ticks": 400,
+   "hidden_scene_alive_at_end": false
+  },
+  "note": ""
+ },
+ {
+  "key": "S2 50k verts, budget 0.5 MB, around 1000 (2000 cap), every frame 12/12",
+  "value": {
+   "window": [
+    250,
+    2250
+   ],
+   "frames_in_window": 2001,
+   "frames_filled": 2025,
+   "evicted": 23,
+   "trimmed": 644,
+   "mesh_clears_by_vertex_count_change": 0,
+   "pending_first_zero_tick": 24,
+   "pending_last": 0,
+   "pending_max": 1921,
+   "want_mesh": 1,
+   "mesh_frames_held": 1,
+   "cache_mb": 0.82,
+   "budget_mb": 0.5,
+   "tick_ms_median": 0.22,
+   "tick_ms_max": 28.4,
+   "ticks": 300,
+   "hidden_scene_alive_at_end": false
+  },
+  "note": ""
+ },
+ {
+  "key": "S3 50k verts, budget 8 MB, every frame 12/12, no scrub",
+  "value": {
+   "window": [
+    1,
+    250
+   ],
+   "frames_in_window": 250,
+   "frames_filled": 274,
+   "evicted": 0,
+   "trimmed": 308,
+   "mesh_clears_by_vertex_count_change": 0,
+   "pending_first_zero_tick": 2,
+   "pending_last": 0,
+   "pending_max": 154,
+   "want_mesh": 13,
+   "mesh_frames_held": 24,
+   "cache_mb": 13.76,
+   "budget_mb": 8.0,
+   "tick_ms_median": 0.03,
+   "tick_ms_max": 26.8,
+   "ticks": 300,
+   "hidden_scene_alive_at_end": false
+  },
+  "note": ""
+ },
+ {
+  "key": "S3b same, scrubbing +1 frame every 5 ticks",
+  "value": {
+   "window": [
+    1,
+    250
+   ],
+   "frames_in_window": 250,
+   "frames_filled": 356,
+   "evicted": 93,
+   "trimmed": 308,
+   "mesh_clears_by_vertex_count_change": 0,
+   "pending_first_zero_tick": null,
+   "pending_last": 0,
+   "pending_max": 152,
+   "want_mesh": 13,
+   "mesh_frames_held": 13,
+   "cache_mb": 7.47,
+   "budget_mb": 8.0,
+   "tick_ms_median": 0.03,
+   "tick_ms_max": 26.7,
+   "ticks": 300,
+   "hidden_scene_alive_at_end": false
+  },
+  "note": ""
+ },
+ {
+  "key": "S4 armature matrices alone above the budget (2000 frames, 0.1 MB)",
+  "value": {
+   "window": [
+    1,
+    2000
+   ],
+   "frames_in_window": 2000,
+   "frames_filled": 2006,
+   "evicted": 0,
+   "trimmed": 90,
+   "mesh_clears_by_vertex_count_change": 0,
+   "pending_first_zero_tick": 4,
+   "pending_last": 0,
+   "pending_max": 1580,
+   "want_mesh": 1,
+   "mesh_frames_held": 6,
+   "cache_mb": 0.38,
+   "budget_mb": 0.1,
+   "tick_ms_median": 0.21,
+   "tick_ms_max": 26.3,
+   "ticks": 200,
+   "hidden_scene_alive_at_end": false
+  },
+  "note": ""
+ },
+ {
+  "key": "S5 Build modifier, ghost style Bone lines (meshes not wanted)",
+  "value": {
+   "window": [
+    1,
+    250
+   ],
+   "frames_in_window": 250,
+   "frames_filled": 250,
+   "evicted": 0,
+   "trimmed": 0,
+   "mesh_clears_by_vertex_count_change": 0,
+   "pending_first_zero_tick": 2,
+   "pending_last": 0,
+   "pending_max": 166,
+   "want_mesh": 0,
+   "mesh_frames_held": 0,
+   "cache_mb": 0.03,
+   "budget_mb": 256.0,
+   "tick_ms_median": 0.76,
+   "tick_ms_max": 26.4,
+   "ticks": 400,
+   "hidden_scene_alive_at_end": false
+  },
+  "note": ""
+ }
+]

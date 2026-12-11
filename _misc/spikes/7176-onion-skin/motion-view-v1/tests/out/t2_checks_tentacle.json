@@ -1,0 +1,234 @@
+{
+ "title": "T2 invalidation: tentacle",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "value edit: dirty frames == span from the key diff (22..34)",
+   "ok": true,
+   "value": [
+    22,
+    34,
+    13,
+    13
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: dirty bones == keyed bone + dependents (8)",
+   "ok": true,
+   "value": [
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09"
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: meshes dirty on the same frames",
+   "ok": true,
+   "value": [
+    13,
+    13
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: frames outside the span untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "value edit: only the dirty frames are pending",
+   "ok": true,
+   "value": 13,
+   "note": ""
+  },
+  {
+   "name": "value edit: every bone whose result truly changed is in the dependent set (0 moved, 8 dependents)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "value edit: every frame whose result truly changed was dirty (no stale frame)",
+   "ok": true,
+   "value": [
+    0,
+    13
+   ],
+   "note": ""
+  },
+  {
+   "name": "value edit: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: dirty frames == span from the key diff (22..40)",
+   "ok": true,
+   "value": [
+    22,
+    40,
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: dirty bones == keyed bone + dependents (8)",
+   "ok": true,
+   "value": [
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09"
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: meshes dirty on the same frames",
+   "ok": true,
+   "value": [
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: frames outside the span untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: only the dirty frames are pending",
+   "ok": true,
+   "value": 19,
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: every bone whose result truly changed is in the dependent set (0 moved, 8 dependents)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: every frame whose result truly changed was dirty (no stale frame)",
+   "ok": true,
+   "value": [
+    0,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key insert at 31: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: dirty frames == span from the key diff (22..40)",
+   "ok": true,
+   "value": [
+    22,
+    40,
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: dirty bones == keyed bone + dependents (8)",
+   "ok": true,
+   "value": [
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09"
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: meshes dirty on the same frames",
+   "ok": true,
+   "value": [
+    19,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: frames outside the span untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "key delete: only the dirty frames are pending",
+   "ok": true,
+   "value": 19,
+   "note": ""
+  },
+  {
+   "name": "key delete: every bone whose result truly changed is in the dependent set (0 moved, 8 dependents)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "key delete: every frame whose result truly changed was dirty (no stale frame)",
+   "ok": true,
+   "value": [
+    0,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "name": "key delete: after refill, cache == direct evaluation (bones, mesh max abs)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "static edit: skipped, every bone has an animated scale in this scene",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "depsgraph_update_post handler flags the key edit",
+   "ok": true,
+   "value": {
+    "handler_calls": 2,
+    "handler_work": 1,
+    "timer_calls": 1,
+    "timer_work": 1,
+    "scans": 0
+   },
+   "note": ""
+  },
+  {
+   "name": "while playing back the handler does no work",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

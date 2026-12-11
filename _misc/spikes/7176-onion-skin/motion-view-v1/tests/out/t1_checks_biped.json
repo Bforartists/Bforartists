@@ -1,0 +1,115 @@
+{
+ "title": "T1 pose cache: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "fill count",
+   "ok": true,
+   "value": 48,
+   "note": ""
+  },
+  {
+   "name": "playhead unchanged by HIDDEN fill",
+   "ok": true,
+   "value": 4,
+   "note": ""
+  },
+  {
+   "name": "unkeyed pose edit survives HIDDEN fill",
+   "ok": true,
+   "value": 0.012299999594688416,
+   "note": ""
+  },
+  {
+   "name": "unkeyed pose edit survives a plain update of the user's scene after the fill",
+   "ok": true,
+   "value": 0.012299999594688416,
+   "note": ""
+  },
+  {
+   "name": "frame_change handler calls per fill burst (hidden method)",
+   "ok": true,
+   "value": {
+    "fc": 0,
+    "dp": 0
+   },
+   "note": ""
+  },
+  {
+   "name": "hidden scene removed afterwards",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "objects not left in a second scene",
+   "ok": true,
+   "value": [
+    1
+   ],
+   "note": ""
+  },
+  {
+   "name": "bone world matrices == direct evaluation at every frame (max abs)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "mesh vertices == direct evaluation at every frame (max abs)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "playhead method: matches (sanity)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "budget eviction: everything not wanted is evicted; wanted frames are kept (the want list is capped separately)",
+   "ok": true,
+   "value": 0.4390869140625,
+   "note": ""
+  },
+  {
+   "name": "trim_wanted caps the ghost frames to what the budget holds, nearest the playhead first",
+   "ok": true,
+   "value": [
+    1,
+    47
+   ],
+   "note": ""
+  },
+  {
+   "name": "with a capped want list filling terminates (no evict/refill churn)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "eviction keeps the 26 frames nearest the playhead (4)",
+   "ok": true,
+   "value": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     24,
+     25,
+     26
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "drop_all leaves no hidden scene",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

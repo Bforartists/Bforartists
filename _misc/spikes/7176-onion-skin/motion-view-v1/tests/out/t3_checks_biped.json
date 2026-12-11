@@ -1,0 +1,283 @@
+{
+ "title": "T3 paths and fall-back: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "live paths exist for pinned bones, head and tip",
+   "ok": true,
+   "value": 6,
+   "note": ""
+  },
+  {
+   "name": "bake used Blender's operators (2 call(s))",
+   "ok": true,
+   "value": {
+    "bones": {
+     "mixamorig:LeftHand": "TIP",
+     "mixamorig:RightHand": "TIP",
+     "mixamorig:Hips": "TIP"
+    },
+    "objects": [],
+    "calls": 2
+   },
+   "note": ""
+  },
+  {
+   "name": "our PLAIN ARMATURE A:mixamorig:LeftHand.tip path == Blender motion path (max distance per frame, m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "our PLAIN ARMATURE A:mixamorig:RightHand.tip path == Blender motion path (max distance per frame, m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "our PLAIN ARMATURE A:mixamorig:Hips.tip path == Blender motion path (max distance per frame, m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "bake HEAD: mixamorig:LeftHand == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "bake HEAD: mixamorig:RightHand == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "bake HEAD: mixamorig:Hips == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "bake TIP: mixamorig:LeftHand == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "bake TIP: mixamorig:RightHand == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "bake TIP: mixamorig:Hips == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "object path Ball == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "object path Camera == Blender path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "(i) our range reads Blender's range / step",
+   "ok": true,
+   "value": [
+    5,
+    31,
+    2
+   ],
+   "note": ""
+  },
+  {
+   "name": "(i) our point reads Blender's heads/tails",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "(i) 'around frame' honoured like Blender",
+   "ok": true,
+   "value": [
+    13,
+    29,
+    2
+   ],
+   "note": ""
+  },
+  {
+   "name": "(i) written back: Blender's panel now shows our settings",
+   "ok": true,
+   "value": [
+    "RANGE",
+    3,
+    40,
+    3,
+    "HEADS"
+   ],
+   "note": ""
+  },
+  {
+   "name": "(i) read back: our panel follows Blender's",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "(ii) existing Blender motion paths are found and listed",
+   "ok": true,
+   "value": 5,
+   "note": ""
+  },
+  {
+   "name": "(ii) take over hides Blender's overlay (stand-in space; the real overlay flag was NOT exercised in a window)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "(ii) release gives it back exactly as it was",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "(ii) taking over never deletes Blender's data",
+   "ok": true,
+   "value": {
+    "mixamorig:LeftHand": 48,
+    "mixamorig:RightHand": 48,
+    "mixamorig:Hips": 48
+   },
+   "note": ""
+  },
+  {
+   "name": "speed values: fast part ~ 0.111 m/frame, slow part ~ 0.0056",
+   "ok": true,
+   "value": [
+    0.111111119389534,
+    0.005555570125579834
+   ],
+   "note": ""
+  },
+  {
+   "name": "speed colour: slow = cool (blue-ish), fast = warm (red-ish)",
+   "ok": true,
+   "value": [
+    [
+     0.1849999576807022,
+     0.4250001907348633,
+     0.9925000071525574
+    ],
+    [
+     1.0,
+     0.25,
+     0.10000000149011612
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "jitter: the pop at frame 10 is the maximum and red; smooth parts green",
+   "ok": true,
+   "value": [
+    10,
+    [
+     1.0,
+     0.10000000149011612,
+     0.10000000149011612
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "path speed == hand-computed distance per frame (interior)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "a hidden scene exists right now (worst case for the save test)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "save_pre swept the hidden scene from the live session too",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "(iv) reopening the saved file WITHOUT the add-on: no errors printed",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "(iv) no hidden scene in the file",
+   "ok": true,
+   "value": [
+    "Scene"
+   ],
+   "note": ""
+  },
+  {
+   "name": "(iv) no property of ours left in the window manager of the file",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "(iv) same objects as the session",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "(iv) the baked Blender motion paths are in the file (3 bones, 2 objects)",
+   "ok": true,
+   "value": {
+    "mixamorig:Hips": 48,
+    "mixamorig:LeftHand": 48,
+    "mixamorig:RightHand": 48
+   },
+   "note": ""
+  },
+  {
+   "name": "(iv) no script / text block / add-on entry added by us",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "info: window-manager keys in a file saved with the handlers removed (shows what the stash/restore avoids)",
+   "ok": true,
+   "value": [
+    "RAWKEYS []"
+   ],
+   "note": ""
+  },
+  {
+   "name": "unregister: no handler / timer / draw handle left",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "unregister: window-manager property gone",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

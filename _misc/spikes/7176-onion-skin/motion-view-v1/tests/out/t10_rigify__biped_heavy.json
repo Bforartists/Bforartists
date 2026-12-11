@@ -1,0 +1,14 @@
+{
+ "label": "rigify__biped_heavy",
+ "armature": "RIG BIPED Heavy",
+ "bones": 410,
+ "meshes": 5,
+ "verts": 8310,
+ "frames": 24,
+ "ms_per_frame_with_meshes": 1.467308333303663,
+ "bytes_per_frame": 125960.0,
+ "mb_per_100_frames": 12.012481689453125,
+ "ms_per_frame_bones_only": 1.2980208333222738,
+ "bytes_per_frame_bones_only": 26240.0,
+ "max_diff_vs_direct": 0.0
+}

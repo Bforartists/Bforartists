@@ -1,0 +1,67 @@
+[
+ {
+  "key": "dense path: px between frame dots (median, min)",
+  "value": [
+   0.2728271782398224,
+   0.2725830376148224
+  ],
+  "note": "drawn dot 4 px, key 9 px"
+ },
+ {
+  "key": "dense path: mouse exactly on frame N -> picked (bone, frame, is_key)",
+  "value": {
+   "40": [
+    "b",
+    40,
+    false
+   ],
+   "95": [
+    "b",
+    100,
+    true
+   ],
+   "98": [
+    "b",
+    100,
+    true
+   ],
+   "100": [
+    "b",
+    100,
+    true
+   ],
+   "103": [
+    "b",
+    100,
+    true
+   ],
+   "160": [
+    "b",
+    160,
+    false
+   ]
+  },
+  "note": "keys at 1,100,250"
+ },
+ {
+  "key": "pendulum: mouse on frame 50 (frame 200 overlaps) -> picked frame, by playhead",
+  "value": {
+   "1": [
+    "p",
+    50,
+    false
+   ],
+   "60": [
+    "p",
+    50,
+    false
+   ],
+   "200": [
+    "p",
+    201,
+    false
+   ]
+  },
+  "note": ""
+ }
+]

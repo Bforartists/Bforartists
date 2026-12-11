@@ -1,0 +1,40 @@
+[
+ {
+  "key": "rigify: scan after each frame change",
+  "value": [
+   {
+    "frame": 13,
+    "events": [],
+    "dirty_bone_frames": 0,
+    "dirty_mesh_frames": 0,
+    "refilled": 0,
+    "refill_ms": 0.10429999383632094
+   },
+   {
+    "frame": 14,
+    "events": [],
+    "dirty_bone_frames": 0,
+    "dirty_mesh_frames": 0,
+    "refilled": 0,
+    "refill_ms": 0.10579999070614576
+   },
+   {
+    "frame": 15,
+    "events": [],
+    "dirty_bone_frames": 0,
+    "dirty_mesh_frames": 0,
+    "refilled": 0,
+    "refill_ms": 0.10340000153519213
+   },
+   {
+    "frame": 20,
+    "events": [],
+    "dirty_bone_frames": 0,
+    "dirty_mesh_frames": 0,
+    "refilled": 0,
+    "refill_ms": 0.1053000014508143
+   }
+  ],
+  "note": ""
+ }
+]

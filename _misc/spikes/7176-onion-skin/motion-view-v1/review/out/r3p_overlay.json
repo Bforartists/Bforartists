@@ -1,0 +1,12 @@
+[
+ {
+  "key": "overlay guard",
+  "value": {
+   "overlays on: view_cb drew": true,
+   "overlays off: view_cb drew": false,
+   "no space (headless), _force: drew": true,
+   "draw error": null
+  },
+  "note": ""
+ }
+]

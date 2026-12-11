@@ -1,0 +1,215 @@
+[
+ {
+  "key": "enabled: RT.active, inventory",
+  "value": {
+   "active": true,
+   "inv": [
+    [
+     "depsgraph_update_post",
+     "on_depsgraph"
+    ],
+    [
+     "frame_change_post",
+     "on_frame"
+    ],
+    [
+     "undo_post",
+     "on_undo"
+    ],
+    [
+     "redo_post",
+     "on_undo"
+    ],
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ],
+    [
+     "timer",
+     "timer_tick"
+    ],
+    [
+     "draw",
+     "handle"
+    ],
+    [
+     "draw",
+     "handle"
+    ]
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "take over applied: show_motion_paths per 3D view space (file-wide)",
+  "value": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true
+  ],
+  "note": ""
+ },
+ {
+  "key": "after one tick: hidden scene alive? pending",
+  "value": {
+   "scenes": [
+    "Scene"
+   ],
+   "pending": 0
+  },
+  "note": ""
+ },
+ {
+  "key": "fill in flight: scenes",
+  "value": [
+   "Scene"
+  ],
+  "note": ""
+ },
+ {
+  "key": "after bake: mode, scenes",
+  "value": {
+   "mode": "OBJECT",
+   "scenes": [
+    "Scene"
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "after save: scenes in session, take over re-applied",
+  "value": {
+   "scenes": [
+    "Scene"
+   ],
+   "show": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "active": true
+  },
+  "note": ""
+ },
+ {
+  "key": "reload with the add-on: property enabled / RT.active / inventory / scenes",
+  "value": {
+   "enabled": true,
+   "take_over": true,
+   "rt_active": false,
+   "rt_cache": true,
+   "inv": [
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ]
+   ],
+   "scenes": [
+    "Scene"
+   ],
+   "same_wm": true
+  },
+  "note": ""
+ },
+ {
+  "key": "toggle off/on after reload",
+  "value": {
+   "active": true,
+   "specs": [
+    "Cam"
+   ],
+   "inv": [
+    [
+     "depsgraph_update_post",
+     "on_depsgraph"
+    ],
+    [
+     "frame_change_post",
+     "on_frame"
+    ],
+    [
+     "undo_post",
+     "on_undo"
+    ],
+    [
+     "redo_post",
+     "on_undo"
+    ],
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ],
+    [
+     "timer",
+     "timer_tick"
+    ],
+    [
+     "draw",
+     "handle"
+    ],
+    [
+     "draw",
+     "handle"
+    ]
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "after unregister: inventory, scenes, wm attr",
+  "value": {
+   "inv": [],
+   "scenes": [
+    "Scene"
+   ],
+   "has_attr": false
+  },
+  "note": ""
+ }
+]

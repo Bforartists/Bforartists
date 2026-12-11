@@ -1,0 +1,65 @@
+{
+ "kind": "rigify",
+ "frames": 48,
+ "bones": 222,
+ "mesh_verts": {
+  "RGF BIPED Light": 666
+ },
+ "fill_total_ms": 29.337100000702776,
+ "fill_ms_per_frame": 0.6111895833479745,
+ "bytes_per_frame_arm": 14208.0,
+ "bytes_per_frame_mesh": 7992.0,
+ "total_mb": 1.0162353515625,
+ "max_diff_bones": 0.0,
+ "max_diff_mesh": 0.0,
+ "playhead_method": {
+  "fill_ms_per_frame": 0.5360291667481457,
+  "frame_change_post_calls": 100,
+  "depsgraph_update_post_calls": 0,
+  "unkeyed_edit_survived": false,
+  "playhead_restored": true,
+  "max_diff_vs_hidden": 0.0
+ },
+ "hidden_method": {
+  "fill_ms_per_frame": 0.6111895833479745,
+  "frame_change_post_calls": 0,
+  "depsgraph_update_post_calls": 0,
+  "note": "hidden scene: depsgraph_update_post calls come from the hidden scene's own graph and the relation rebuild of the user's scene; the add-on's handler ignores them"
+ },
+ "arm_only": {
+  "fill_ms_per_frame": 0.5284291664793273,
+  "bytes_per_frame": 14208.0
+ },
+ "eviction": {
+  "budget_mb": 0.05,
+  "before_mb": 1.0162353515625,
+  "after_mb": 1.0162353515625,
+  "evicted": 0,
+  "kept_frames_sorted": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "trim_wanted": {
+  "kept": 1,
+  "cut": 47
+ },
+ "eviction_nearest": {
+  "playhead": 4,
+  "kept": 26,
+  "evicted": 22,
+  "mb_after": 0.8485565185546875,
+  "budget_mb": 0.851605224609375
+ },
+ "fill_speed_incremental_one_frame_ms": null
+}

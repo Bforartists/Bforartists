@@ -1,0 +1,29 @@
+--- code/motion_view/mv_paths.py	2026-12-10 09:09:08.844356800 -0500
++++ review/code_patch/v1/code/motion_view/mv_paths.py	2026-12-10 09:36:32.637142700 -0500
+@@ -325,6 +325,11 @@
+     """write our paths into Blender's own motion paths with its operator, same range and heads/tails. Returns a report dict."""
+     rep = dict(bones={}, objects=[], calls=0)
+     ctx = context
++    # REVIEW: remember active object, its mode and the object selection: the bake left the user in Object Mode with another active object
++    vl = context.view_layer
++    keep_active = vl.objects.active
++    keep_mode = keep_active.mode if keep_active else 'OBJECT'
++    keep_sel = [(o, o.select_get()) for o in vl.objects]
+     by_arm = {}
+     for sp in specs:
+         if sp.kind == 'BONE':
+@@ -373,4 +378,14 @@
+             v.type, v.frame_start, v.frame_end, v.frame_step = olds[o.name]
+         for o, s in prev:
+             o.select_set(s)
++    # REVIEW: give back the active object, its mode and the selection
++    cur = vl.objects.active
++    if cur is not None and cur != keep_active and cur.mode != 'OBJECT':
++        bpy.ops.object.mode_set(mode='OBJECT')
++    if keep_active is not None:
++        vl.objects.active = keep_active
++        if keep_active.mode != keep_mode:
++            bpy.ops.object.mode_set(mode=keep_mode)
++    for o, s in keep_sel:
++        o.select_set(s)
+     return rep
