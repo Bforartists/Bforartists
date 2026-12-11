@@ -1,0 +1,37 @@
+{
+ "name": "modal_steps_nokey",
+ "results": [
+  {
+   "test": "during the drag the control is exactly what the mouse made at every step (no fight, 24 steps with the 0.2 s timer firing)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "during the drag the tool read nothing and solved nothing (refreshes / frame handler calls / solves unchanged)",
+   "ok": true,
+   "info": "((1, 1, 1), (1, 1, 1))"
+  },
+  {
+   "test": "the pose shown is the dragged pose",
+   "ok": true,
+   "info": "318.2004"
+  },
+  {
+   "test": "no key: after the drag the pose stays as dragged (no spring-back, 0.0 mm)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "no key: the action is untouched",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "no key: on the next frame change the pose returns to the evaluated animation (as Blender does for an unkeyed pose)",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

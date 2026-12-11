@@ -1,0 +1,15 @@
+{
+ "kind": "tentacle",
+ "case": "copy_save",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "state_after_bake": [
+  "baked",
+  "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+ ],
+ "state_after_copy": [
+  "baked",
+  "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+ ],
+ "session_file": "<work>/window/v6_2\\review\\tmp\\s2_patch_tentacle_copy_save\\rig.blend",
+ "session_file_holds_bake": "the session file itself was not written"
+}

@@ -1,0 +1,16 @@
+11_flick_tick_by_tick               65 leaves differ, largest 108.2
+12_far_target_release                9 leaves differ, largest 4
+13_old_solver_step                   1 leaves differ, largest 0.3575
+14_erratic_300                      21 leaves differ, largest 26.14
+14_step_ms_all                       3 leaves differ, largest 0.9396
+15_budget_setting                    7 leaves differ, largest 5.592
+15_carry_modes                      16 leaves differ, largest 0.02595
+16_release_stopped_early            23 leaves differ, largest 20.56
+17_pin_off_mid_drag_fades           12 leaves differ, largest 6
+18_rotation_pin_mid_drag             2 leaves differ, largest 0.002389
+20_v54_pins_through_undo_redo        3 leaves differ, largest 8.025e-05
+21_v54_pin_vs_marker_vs_rig         65 leaves differ, largest 0.01308
+3b_cancel_while_pending              3 leaves differ, largest 72.91
+7_step_ms_headless_pin_hips_hand_drag   2 leaves differ, largest 1.221
+8_switches_while_dragging            6 leaves differ, largest 0.0004304
+8_worst_any_joint_jump_mm            1 leaves differ, largest 1.966e-05

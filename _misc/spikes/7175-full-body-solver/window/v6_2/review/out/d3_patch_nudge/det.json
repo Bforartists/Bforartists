@@ -1,0 +1,12 @@
+{
+ "case": "nudge",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "rule": "b",
+ "explicit": [
+  "RightUpLeg@15"
+ ],
+ "thigh_vs_key_15": 0.0,
+ "pose_change_at_15_mm": 0.0904,
+ "contact_err_15": 217.0744,
+ "tool_changed_rows_after": 0
+}

@@ -1,0 +1,42 @@
+{
+ "name": "modal_steps_key",
+ "results": [
+  {
+   "test": "during the drag the control is exactly what the mouse made at every step (no fight, 24 steps with the 0.2 s timer firing)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "during the drag the tool read nothing and solved nothing (refreshes / frame handler calls / solves unchanged)",
+   "ok": true,
+   "info": "((1, 1, 1), (1, 1, 1))"
+  },
+  {
+   "test": "the pose shown is the dragged pose",
+   "ok": true,
+   "info": "318.2004"
+  },
+  {
+   "test": "key: the control stays exactly as dragged and keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "key: explicit edit recorded",
+   "ok": true,
+   "info": "[('mixamorig:RightUpLeg', 15.0)]"
+  },
+  {
+   "test": "key: contact held or break said",
+   "ok": true,
+   "info": "(0.2114, {})"
+  },
+  {
+   "test": "key: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

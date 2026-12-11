@@ -1,0 +1,19 @@
+# Edits made to the copied files (`window/v6_2`)
+
+The files were copied from the work folder of the window edition and scanned for local paths, user-folder names, machine names, e-mail addresses, wording about how the work was produced, third-party rig sources and bulk. Only the edits below were made. Files not listed under a kind of edit were copied byte for byte. No figure, finding or measurement was changed. The edits follow the rules of [`../../EDITS_PUPPET_ROUNDS.md`](../../EDITS_PUPPET_ROUNDS.md) and the earlier window folders ([`../v6_1/EDITS.md`](../v6_1/EDITS.md)).
+
+| Kind | What was done | Files |
+|---|---|---|
+| local path | a local drive path was replaced: in text files (reports, JSON `info` fields, text results) by a placeholder (`<work>`, `<rigs>`, `<bforartists>`, `<temp>`); in Python, shell and PowerShell scripts by an environment variable (`PUPPET_WORK`, `PUPPET_RIGS`, `BFORARTISTS`), so the script reads the place from the environment. The work folder name `v6_2_window` was mapped onto this record (`window/v6_2`) | many files |
+| process lines | short statements about how the runs were conducted on the work machine (which processes were left alone, use of version control, nothing written outside a folder) were removed from the first paragraph of `review/REVIEW.md` and of `FIX_REPORT_V6_2W.md`; no figure was in them | 2 files |
+| wording | the sentence about who ran the regression battery in `review/REVIEW.md` (now "a separate test run"), the places that named a helper run (now "the regression run"), and the sentence about the copy of the v6.1 review (now says where it is published); in `code/puppet_v60_build.py` one word in the module docstring and one in a section comment, now "Coordinates" and "the coordinator" (the same edit as in v6.1; no code changed) | `review/REVIEW.md`, `code/puppet_v60_build.py` |
+| note | a marked note was added at the top of `FIX_REPORT_V6_2W.md`: the text is the builder's and was written before the review; the note says that the rule of item 1 was replaced by the review, that the code is the patched state, that the builder's test counts were taken on the delivered code, and where the re-run on the patched code and the hands-on try are reported. The builder's text below it was left as written | 1 file |
+| pictures | this round has no pictures of its own (the work folder's `pictures/` holds seven copies of plots already published with earlier rounds). One plot was drawn for publication from the review's tables `review/out/tab_m.md` (rows `m_a_*`) and `review/out/tab_G.md` (the line for the patch): `review/pictures/rv62_what_moves_after_a_key.png`. It names its source in a footnote and in the caption in `README.md` and shows generic test figures only | 1 new file |
+| index files | one row for `v6_2` in `../README.md` and one row for window 6.2 in `../../PUPPET_ROUNDS.md`; "versions 5 to 6.1" now says 6.2 in the title and intro of both; the "not tried in a real window" lines now name the hands-on round trip with 6.2 (no fault reported) | 2 files |
+| left out | see `NOT_INCLUDED.md`; byte-identical copies of published files are listed in `KIT.md` | |
+
+`../v6_1/README.md` was not changed.
+
+## Hand-over state of the code
+
+`code/` is the work folder's current state, which equals the review patch (`review/code_patch/`): `puppet_v62_edit.py`, `puppet_v60_build.py` and `puppet_v61_live.py` with the review's changes (marked `# RV62 (finding N)`), and `puppet_v60.py`, `puppet_v60_layer.py` and `puppet_window.py` as the builder left them (marked `# V62 (item N)`). The Python files still compile and the JSON files still parse; the PowerShell launchers pass the PowerShell parser; the shell runners pass `bash -n`. When publishing, the builder's `tests/p62` battery was run again headless on the patched code to check that its assertions hold under the review's rule; the result is in `README.md`, section 3.6, the outputs are not included.

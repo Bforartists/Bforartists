@@ -1,0 +1,41 @@
+--- ../../code/puppet_v60_build.py	2026-12-10 15:01:07.517874900 -0500
++++ puppet_v60_build.py	2026-12-10 16:26:15.542010200 -0500
+@@ -11,6 +11,7 @@
+ import os as _os_  # RV61 (finding 3)
+ EXACT = [_os_.environ.get("PUPPET_RV61_EXACT", "1") != "0"]  # RV61 (finding 3): held frames are solved without the kit's time budget (deterministic); PUPPET_RV61_EXACT=0 gives the v6.1 behaviour
+ MAX_ITER = 40
++RULE = [_os_.environ.get("PUPPET_RV62_RULE", "b")]  # RV62 (finding 1): b (default) = the animator's key wins on its frame and NOTHING else moves (the contact is reported as broken by N mm); a = v6.2 as delivered (the body was re-solved around the key, up to 429 mm of other joints 0.2 s after the key)
+ 
+ 
+ # ======================================================================================================================================================
+@@ -88,6 +89,22 @@
+     return tg, pins, start, no_root  # V62 (item 1)
+ 
+ 
++def _rv62_edit(c, t, xs, base):  # RV62 (finding 1)
++    """rule b of an explicit edit: the free solve (the hold) starts from the animator's pose WITHOUT the edit (on the keyed frame: exactly the pose shown before the key), then the animator's change is added to the edited channels, weighted by the fade (on the keyed frame the control is exactly as keyed). Nothing else moves; what the key costs the contact is measured and said"""  # RV62 (finding 1)
++    import puppet_v62_edit as EDIT  # RV62 (finding 1)
++    R = c.R  # RV62 (finding 1)
++    bp = EDIT.without_edit(base, xs); R.restore(bp); R.vl.update()  # RV62 (finding 1)
++    import puppet_v61_live as LIVE_  # RV62 (finding 1)
++    cons_t = [k for k in c.cons if k["kind"] in ("loc", "rot") and k["a"] <= t <= k["e"] + 1e-9]  # RV62 (finding 1)
++    if cons_t and LIVE_.holds_already(c.core, cons_t): r0 = None  # RV62 (finding 1): the pose without the edit already holds (a frame the puppet posed): it was shown as it is, so it is used as it is (solving it again moved a toe 2.8 mm)
++    else: r0 = solve_at(c, t, pins=None, here=True, _noedit=True)  # RV62 (finding 1)
++    free = r0["snap"] if r0 is not None else R.snapshot(c.controls)  # RV62 (finding 1)
++    out = EDIT.with_edit(free, base, xs); R.restore(out); R.rebind(); R.vl.update(); P2, D2 = R.joint_world()  # RV62 (finding 1)
++    pins_m = pins_at(c, t, P2, D2); root = R.S.names[0]  # RV62 (finding 1)
++    worst = max([float(np.linalg.norm(R.to_world(P2[R.S.idx[jn]]) - R.to_world(st["loc"])) * 1e3) for jn, st in pins_m.items() if st["loc"] is not None and jn != root] or [0.0])  # RV62 (finding 1)
++    return dict(snap=R.snapshot(c.controls), P=np.array(P2), D=np.array(D2), base=base, Pbase=np.array(P2), miss=worst, pins=pins_m, explicit=sorted({x[0] for x in xs}))  # RV62 (finding 1)
++
++
+ def solve_at(c, t, pins=None, here=False, _noedit=False):  # V62 (item 1)
+     """the puppet solved at time t with the pins and locks of t, from the animation as it is (with this job's owned keys already taken out). Returns dict(snap, P, miss) or None when nothing is held at t"""
+     import puppet_window as PW
+@@ -102,6 +119,7 @@
+     if not pins: return None
+     tg = {}; start = base; no_root = False  # V62 (item 1)
+     xs = [] if _noedit else EDIT.at(core, t)  # V62 (item 1): explicit edits of the animator that act here
++    if xs and RULE[0] != "a": return _rv62_edit(c, t, xs, base)  # RV62 (finding 1)
+     if xs:  # V62 (item 1)
+         tg, pins, start, no_root = _prepare_edit(c, t, xs, pins, base)  # V62 (item 1)
+     held = core.pins; mem0 = core.mem; wp0 = core.wp; wpf = core.wp_frame; core.pins = pins; core.mem = None; core.dirty = True; root = R.S.names[0]

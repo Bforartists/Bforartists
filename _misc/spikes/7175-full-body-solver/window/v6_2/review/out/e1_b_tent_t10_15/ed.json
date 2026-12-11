@@ -1,0 +1,193 @@
+{
+ "kind": "tentacle",
+ "ctrl": "t10",
+ "frame": 27,
+ "deg": 15.0,
+ "axis": "x",
+ "how": "autokey",
+ "rule": "b",
+ "code": "<work>/window/v6_2/review/proto",
+ "joint": "t10",
+ "n_distal": 3,
+ "distal": [
+  "t11",
+  "t12",
+  "t12.tip"
+ ],
+ "contacts": [
+  [
+   "t12.tip",
+   15,
+   39
+  ]
+ ],
+ "inside": true,
+ "after_key": {
+  "key_changes_display_mm": 0.0,
+  "first_tick_ms": 19.6,
+  "moved_after_key": {
+   "all": 0.0,
+   "body": 0.0,
+   "body_top": [
+    [
+     0.0,
+     "t10"
+    ],
+    [
+     0.0,
+     "t09"
+    ],
+    [
+     0.0,
+     "t08"
+    ],
+    [
+     0.0,
+     "t07"
+    ]
+   ],
+   "body_n_over_1mm": 0,
+   "distal": 0.0,
+   "distal_top": [
+    [
+     0.0,
+     "t12.tip"
+    ],
+    [
+     0.0,
+     "t12"
+    ]
+   ],
+   "root": 0.0
+  },
+  "moved_vs_seen_before_edit": {
+   "all": 70.67,
+   "body": 0.0,
+   "body_top": [
+    [
+     0.0,
+     "t10"
+    ],
+    [
+     0.0,
+     "t09"
+    ],
+    [
+     0.0,
+     "t08"
+    ],
+    [
+     0.0,
+     "t07"
+    ]
+   ],
+   "body_n_over_1mm": 0,
+   "distal": 70.67,
+   "distal_top": [
+    [
+     70.67,
+     "t12.tip"
+    ],
+    [
+     52.25,
+     "t12"
+    ]
+   ],
+   "root": 0.0
+  },
+  "second_tick_extra_mm": 0.0,
+  "ctrl_value_diff": 0.0,
+  "contact_err_seen": 0.0011,
+  "contact_err_at_release": 70.6658,
+  "contact_err_after": 70.6656,
+  "explicit": [
+   [
+    "t10",
+    "27.0"
+   ]
+  ],
+  "breaks": {
+   "27": 70.66564544735186
+  },
+  "line": "Live: not baked   -   your key at frame 27 breaks the contact by 71 mm"
+ },
+ "repeat_mm": 0.0,
+ "pops": {
+  "whole": {
+   "jerk_before": 8.82,
+   "jerk_after": 50.641,
+   "max_step_before": 26.4029,
+   "max_step_after": [
+    36.6388,
+    27.0
+   ],
+   "worst_step_increase": [
+    15.93,
+    27.0
+   ]
+  },
+  "half": {
+   "jerk_before": 2.654,
+   "jerk_after": 20.086,
+   "max_step_before": 13.2278,
+   "max_step_after": [
+    23.3743,
+    27.5
+   ],
+   "worst_step_increase": [
+    13.47,
+    27.5
+   ]
+  },
+  "quarter": {
+   "jerk_before": 1.022,
+   "jerk_after": 7.316,
+   "max_step_before": 6.6174,
+   "max_step_after": [
+    12.0507,
+    27.5
+   ],
+   "worst_step_increase": [
+    6.97,
+    27.5
+   ]
+  }
+ },
+ "changed_vs_before_by_time": {
+  "23.0": 2.83,
+  "23.5": 3.39,
+  "24.0": 8.86,
+  "24.5": 17.74,
+  "25.0": 29.68,
+  "25.5": 43.37,
+  "26.0": 56.61,
+  "26.5": 66.65,
+  "27.0": 70.67,
+  "27.5": 58.05,
+  "28.0": 35.05,
+  "28.5": 17.3,
+  "29.0": 9.1,
+  "29.5": 2.66,
+  "30.0": 0.11,
+  "30.5": 0.1,
+  "31.0": 0.18
+ },
+ "contact_err_after_by_frame": {
+  "23.0": 0.8184,
+  "24.0": 8.8622,
+  "25.0": 29.6756,
+  "26.0": 56.6131,
+  "27.0": 70.6656,
+  "28.0": 35.0191,
+  "29.0": 4.3604,
+  "30.0": 0.0006,
+  "31.0": 0.001
+ },
+ "animator_rows_changed": 0,
+ "rows_added": 0,
+ "cost_ms": {
+  "first_mean": 16.3,
+  "first_max": 19.1,
+  "second_mean": 0.87
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "test": "baked_saved.blend: the add-on is not registered in this session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "baked_saved.blend: the baked layer is on the rig and not muted",
+   "ok": true,
+   "info": "[('Puppet Contacts', False)]"
+  },
+  {
+   "test": "baked_saved.blend: joint over the contact frames moves <= 1 mm (holds, no add-on)",
+   "ok": true,
+   "info": "0.266 mm"
+  },
+  {
+   "test": "baked_saved.blend: channels without f-curve (not animated by the layer) are the animator's own values (not live values), max diff 0.00e+00",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "baked_saved.blend: the object's property keeps the animator's value of every channel the layer animates without f-curve (10 channels), max diff 0.00e+00",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "live_saved.blend: the add-on is not registered in this session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "live_saved.blend: no layer in the file",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "live_saved.blend: joint over the contact frames moves (raw animation, no hold)",
+   "ok": true,
+   "info": "48.168 mm"
+  },
+  {
+   "test": "info: raw drift of the joint in a file saved live (no bake): mm",
+   "ok": true,
+   "info": "48.168"
+  },
+  {
+   "test": "live_saved.blend: channels without f-curve (not animated by the layer) are the animator's own values (not live values), max diff 0.00e+00",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": []
+}

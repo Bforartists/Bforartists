@@ -1,0 +1,11 @@
+{
+ "case": "stale_break",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "rule": "b",
+ "breaks_after_key": {
+  "15": 588.2415972624198
+ },
+ "breaks_after_delete_seen_from_frame_5": {},
+ "explicit": [],
+ "tool_changed_rows_after": 0
+}

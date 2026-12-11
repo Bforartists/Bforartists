@@ -1,0 +1,102 @@
+{
+ "name": "rigify_edit_blind_rigify",
+ "results": [
+  {
+   "test": "contact / chain controls",
+   "ok": true,
+   "info": "('foot_L', 3, 8, ['thigh_fk.L', 'shin_fk.L', 'foot_fk.L'])"
+  },
+  {
+   "test": "edit thigh_fk.L",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 134.723, 'all_joints_vs_rotated_mm': 290.5096, 'contact_err_mm': 4.9474, 'explicit_active': True, 'breaks': {5: 4.947397870699752}, 'line': 'Live: not baked   -   your key at frame 5 breaks the contact by 5 mm'}"
+  },
+  {
+   "test": "thigh_fk.L: control exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "thigh_fk.L: recorded as the animator's edit",
+   "ok": true,
+   "info": "[('thigh_fk.L', 5.0)]"
+  },
+  {
+   "test": "thigh_fk.L: hold met, or the break is said",
+   "ok": true,
+   "info": "(4.9474, {5: 4.947397870699752})"
+  },
+  {
+   "test": "thigh_fk.L: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "thigh_fk.L: 0 animator values changed by the tool (no rows removed or changed)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "edit shin_fk.L",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 144.455, 'all_joints_vs_rotated_mm': 144.4548, 'contact_err_mm': 0.0063, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "shin_fk.L: control exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "shin_fk.L: recorded as the animator's edit",
+   "ok": true,
+   "info": "[('shin_fk.L', 5.0)]"
+  },
+  {
+   "test": "shin_fk.L: hold met, or the break is said",
+   "ok": true,
+   "info": "(0.0063, {})"
+  },
+  {
+   "test": "shin_fk.L: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "shin_fk.L: 0 animator values changed by the tool (no rows removed or changed)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "edit foot_fk.L",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 0.025, 'all_joints_vs_rotated_mm': 0.0686, 'contact_err_mm': 0.0, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "foot_fk.L: control exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "foot_fk.L: recorded as the animator's edit",
+   "ok": true,
+   "info": "[('foot_fk.L', 5.0)]"
+  },
+  {
+   "test": "foot_fk.L: hold met, or the break is said",
+   "ok": true,
+   "info": "(0.0, {})"
+  },
+  {
+   "test": "foot_fk.L: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "foot_fk.L: 0 animator values changed by the tool (no rows removed or changed)",
+   "ok": true,
+   "info": "[]"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

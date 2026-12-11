@@ -1,0 +1,109 @@
+{
+ "name": "steps_RightLeg_15_15_whole_base",
+ "results": [
+  {
+   "test": "the frame is inside a contact",
+   "ok": true,
+   "info": "[('mixamorig:LeftFoot', 1, 11), ('mixamorig:RightHand', 5, 17), ('mixamorig:RightFoot', 10, 21)]"
+  },
+  {
+   "test": "after the key (two ticks)",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 108.574, 'all_joints_vs_rotated_mm': 108.7465, 'contact_err_mm': 0.4509, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed (value difference 0)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "explicit controls of the whole-pose key (those the animator really changed)",
+   "ok": true,
+   "info": "['mixamorig:RightLeg']"
+  },
+  {
+   "test": "the hold is met, or the break is said",
+   "ok": true,
+   "info": "(0.4509, {}, 'Live: not baked')"
+  },
+  {
+   "test": "the same frame shows the same pose on every visit (forward / backward / random, puppet and normal mode)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "0 values of the animator's action changed by the tool after the key (scrubs, ticks)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "rows added after the key (must be 0)",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "pops around the edit (largest step, largest second difference, mm): live after the edit / live before the edit / the animator's keys alone",
+   "ok": true,
+   "info": "{'whole': {'jerk_live': 50.059, 'jerk_raw': 59.232, 'max_step_live': 45.1435, 'max_step_raw': 60.3939, 'jerk_before_edit': 11.871, 'max_step_before_edit': 44.4343}, 'half': {'jerk_live': 26.66, 'jerk_raw': 16.654, 'max_step_live': 22.7273, 'max_step_raw': 31.9853, 'jerk_before_edit': 26.871, 'max_step_before_edit': 22.3477}, 'quarter': {'jerk_live': 20.494, 'jerk_raw': 4.711, 'max_step_live': 17.1"
+  },
+  {
+   "test": "no pop next to the edited frame on whole frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 50.059, 'jerk_raw': 59.232, 'max_step_live': 45.1435, 'max_step_raw': 60.3939, 'jerk_before_edit': 11.871, 'max_step_before_edit': 44.4343}"
+  },
+  {
+   "test": "no pop next to the edited frame on half frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 26.66, 'jerk_raw': 16.654, 'max_step_live': 22.7273, 'max_step_raw': 31.9853, 'jerk_before_edit': 26.871, 'max_step_before_edit': 22.3477}"
+  },
+  {
+   "test": "quarter frames (reported, not a pass criterion: a free arm can take another solution on one quarter frame)",
+   "ok": true,
+   "info": "{'jerk_live': 20.494, 'jerk_raw': 4.711, 'max_step_live': 17.1326, 'max_step_raw': 16.0475, 'jerk_before_edit': 21.895, 'max_step_before_edit': 17.8694}"
+  },
+  {
+   "test": "frames next to the edit: contact error (mm)",
+   "ok": true,
+   "info": "{14: 0.2849, 14.5: 0.2849, 15: 0.2849, 15.5: 0.2849, 16: 0.2849}"
+  }
+ ],
+ "failed": [],
+ "extra": {
+  "base": {
+   "ctrl_value_diff": 0.0,
+   "tail_springback_mm": 108.574,
+   "all_joints_vs_rotated_mm": 108.7465,
+   "contact_err_mm": 0.4509,
+   "explicit_active": true,
+   "breaks": {},
+   "line": "Live: not baked"
+  },
+  "pop": {
+   "whole": {
+    "jerk_live": 50.059,
+    "jerk_raw": 59.232,
+    "max_step_live": 45.1435,
+    "max_step_raw": 60.3939,
+    "jerk_before_edit": 11.871,
+    "max_step_before_edit": 44.4343
+   },
+   "half": {
+    "jerk_live": 26.66,
+    "jerk_raw": 16.654,
+    "max_step_live": 22.7273,
+    "max_step_raw": 31.9853,
+    "jerk_before_edit": 26.871,
+    "max_step_before_edit": 22.3477
+   },
+   "quarter": {
+    "jerk_live": 20.494,
+    "jerk_raw": 4.711,
+    "max_step_live": 17.1326,
+    "max_step_raw": 16.0475,
+    "jerk_before_edit": 21.895,
+    "max_step_before_edit": 17.8694
+   }
+  },
+  "repeat": 0.0
+ }
+}

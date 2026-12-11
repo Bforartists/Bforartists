@@ -1,0 +1,291 @@
+{
+ "kind": "tentacle",
+ "scenario": "multi",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 19,
+   "joint": "t07",
+   "s": 0.07,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "P0",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.078
+   },
+   "hold_worst": 0.078,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 24,
+   "ctrl": "t12",
+   "deg": 1.9482216803039805,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 2.667,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.025,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.025,
+   "explicit_active": true,
+   "contact_err_mm": 2.667,
+   "breaks": {
+    "24": 2.666898608487817
+   },
+   "line": "Live: not baked   -   your key at frame 24 breaks the contact by 3 mm (puppet mode plants it again)",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "N0",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 2.667
+   },
+   "hold_worst": 2.667,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "puppet drag",
+   "frame": 19,
+   "joint": "t07",
+   "s": 0.1,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "P1",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 2.717
+   },
+   "hold_worst": 2.717,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 54,
+   "ctrl": "t12",
+   "deg": 6.0867570721312205,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 8.328,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": false,
+   "contact_err_mm": 0.0,
+   "breaks": {
+    "24": 2.7169877127161537
+   },
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "N1",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 2.717
+   },
+   "hold_worst": 2.717,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "puppet drag",
+   "frame": 21,
+   "joint": "t07",
+   "s": 0.06,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "P2",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 2.636
+   },
+   "hold_worst": 2.636,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 55,
+   "ctrl": "t10",
+   "deg": -9.307184153678573,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 45.962,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 2e-09,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": false,
+   "contact_err_mm": 0.0,
+   "breaks": {
+    "24": 2.5644448910348077
+   },
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "N2",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 2.636
+   },
+   "hold_worst": 2.636,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  }
+ ],
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   39
+  ]
+ ],
+ "ctrl": "t10",
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 2.717,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 0.025,
+ "worst_ctrl_value_diff": 2e-09,
+ "worst_bone_tail_springback_mm": 0.025
+}

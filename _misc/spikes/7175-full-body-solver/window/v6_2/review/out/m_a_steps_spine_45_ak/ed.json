@@ -1,0 +1,227 @@
+{
+ "kind": "steps",
+ "ctrl": "mixamorig:Spine1",
+ "frame": 15,
+ "deg": 45.0,
+ "axis": "x",
+ "how": "autokey",
+ "rule": "a",
+ "code": "<work>/window/v6_2/code",
+ "joint": "mixamorig:Spine1",
+ "n_distal": 15,
+ "distal": [
+  "mixamorig:Spine2",
+  "mixamorig:Neck",
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightArm",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:HeadTop_End.tip",
+  "mixamorig:LeftHand.tip",
+  "mixamorig:RightHand.tip"
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   5,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   10,
+   21
+  ]
+ ],
+ "inside": true,
+ "after_key": {
+  "key_changes_display_mm": 0.0,
+  "first_tick_ms": 80.9,
+  "moved_after_key": {
+   "all": 372.11,
+   "body": 22.87,
+   "body_top": [
+    [
+     22.87,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.04,
+     "mixamorig:RightToe_End.tip"
+    ],
+    [
+     0.03,
+     "mixamorig:RightToe_End"
+    ],
+    [
+     0.02,
+     "mixamorig:RightToeBase"
+    ]
+   ],
+   "body_n_over_1mm": 1,
+   "distal": 372.11,
+   "distal_top": [
+    [
+     372.11,
+     "mixamorig:RightHand.tip"
+    ],
+    [
+     337.11,
+     "mixamorig:RightHand"
+    ]
+   ],
+   "root": 0.0
+  },
+  "moved_vs_seen_before_edit": {
+   "all": 393.17,
+   "body": 22.87,
+   "body_top": [
+    [
+     22.87,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.04,
+     "mixamorig:RightToe_End.tip"
+    ],
+    [
+     0.03,
+     "mixamorig:RightToe_End"
+    ],
+    [
+     0.02,
+     "mixamorig:RightToeBase"
+    ]
+   ],
+   "body_n_over_1mm": 1,
+   "distal": 393.17,
+   "distal_top": [
+    [
+     393.17,
+     "mixamorig:HeadTop_End.tip"
+    ],
+    [
+     371.53,
+     "mixamorig:LeftHand.tip"
+    ]
+   ],
+   "root": 0.0
+  },
+  "second_tick_extra_mm": 0.0,
+  "ctrl_value_diff": 0.0,
+  "contact_err_seen": 0.0005,
+  "contact_err_at_release": 337.1218,
+  "contact_err_after": 0.0207,
+  "explicit": [
+   [
+    "mixamorig:Spine1",
+    "15.0"
+   ]
+  ],
+  "breaks": {},
+  "line": "Live: not baked"
+ },
+ "ctrl_key_frames": [
+  1.0,
+  5.0,
+  10.0,
+  12.0,
+  15.0,
+  18.0,
+  22.0,
+  32.0
+ ],
+ "pre": null,
+ "repeat_mm": 0.0,
+ "pops": {
+  "whole": {
+   "jerk_raw_after_edit": 268.794,
+   "jerk_before": 54.614,
+   "jerk_after": 202.634,
+   "max_step_before": 59.4547,
+   "max_step_after": [
+    219.1198,
+    13.0
+   ],
+   "worst_step_increase": [
+    174.69,
+    13.0
+   ]
+  },
+  "half": {
+   "jerk_raw_after_edit": 75.944,
+   "jerk_before": 26.871,
+   "jerk_after": 65.99,
+   "max_step_before": 38.9445,
+   "max_step_after": [
+    111.7903,
+    13.0
+   ],
+   "worst_step_increase": [
+    89.7,
+    13.0
+   ]
+  },
+  "quarter": {
+   "jerk_raw_after_edit": 20.084,
+   "jerk_before": 21.895,
+   "jerk_after": 95.813,
+   "max_step_before": 21.1698,
+   "max_step_after": [
+    62.9961,
+    17.0
+   ],
+   "worst_step_increase": [
+    46.07,
+    13.25
+   ]
+  }
+ },
+ "changed_vs_before_by_time": {
+  "11.0": 1.18,
+  "11.5": 1.35,
+  "12.0": 0.0,
+  "12.5": 33.51,
+  "13.0": 112.74,
+  "13.5": 212.91,
+  "14.0": 306.81,
+  "14.5": 371.69,
+  "15.0": 393.17,
+  "15.5": 364.17,
+  "16.0": 294.99,
+  "16.5": 201.45,
+  "17.0": 104.74,
+  "17.5": 38.23,
+  "18.0": 0.0,
+  "18.5": 2.37,
+  "19.0": 3.49
+ },
+ "contact_err_after_by_frame": {
+  "11.0": 0.0079,
+  "12.0": 0.0147,
+  "13.0": 0.0006,
+  "14.0": 0.0015,
+  "15.0": 0.0207,
+  "16.0": 0.0014,
+  "17.0": 0.0004,
+  "18.0": 0.0002,
+  "19.0": 0.0014
+ },
+ "animator_rows_changed": 0,
+ "rows_added": 0,
+ "cost_ms": {
+  "first_mean": 45.0,
+  "first_max": 74.3,
+  "second_mean": 1.54
+ }
+}

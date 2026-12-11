@@ -1,0 +1,18 @@
+{
+ "kind": "tentacle",
+ "case": "noise",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "state0": "baked",
+ "states_over_20_ticks": [
+  "stale"
+ ],
+ "refreshes_in_20_ticks": 1,
+ "playback_2_loops": {
+  "refreshes": 0,
+  "hits": 22,
+  "solves": 44,
+  "frames": 50
+ },
+ "refreshes_idle_10_ticks_after": 0,
+ "state_after_removing": "baked"
+}

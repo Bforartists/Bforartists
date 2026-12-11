@@ -1,0 +1,10 @@
+{
+ "case": "nudge",
+ "code": "<work>/window/v6_2/code",
+ "rule": "a",
+ "explicit": [],
+ "thigh_vs_key_15": 0.130196,
+ "pose_change_at_15_mm": 131.0815,
+ "contact_err_15": 0.013,
+ "tool_changed_rows_after": 0
+}

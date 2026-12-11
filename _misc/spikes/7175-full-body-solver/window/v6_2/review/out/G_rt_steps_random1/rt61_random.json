@@ -1,0 +1,309 @@
+{
+ "kind": "steps",
+ "scenario": "random",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 5,
+   "joint": "mixamorig:LeftUpLeg",
+   "s": 0.11,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R0",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.052,
+    "RightHand 5-17": 0.014,
+    "RightFoot 10-21": 0.004
+   },
+   "hold_worst": 0.052,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 13,
+   "ctrl": "mixamorig:RightHand",
+   "deg": -0.36179730653438114,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 0.537,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": true,
+   "contact_err_mm": 0.0,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R1",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.052,
+    "RightHand 5-17": 0.014,
+    "RightFoot 10-21": 0.004
+   },
+   "hold_worst": 0.052,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 25,
+   "ctrl": "mixamorig:RightHand",
+   "deg": 0.0985768139004577,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 0.146,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": false,
+   "contact_err_mm": 0.0,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R2",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.052,
+    "RightHand 5-17": 0.014,
+    "RightFoot 10-21": 0.004
+   },
+   "hold_worst": 0.052,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "puppet drag",
+   "frame": 5,
+   "joint": "mixamorig:LeftUpLeg",
+   "s": 0.12,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R3",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.306,
+    "RightHand 5-17": 0.016,
+    "RightFoot 10-21": 0.004
+   },
+   "hold_worst": 0.306,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "puppet drag",
+   "frame": 18,
+   "joint": "mixamorig:LeftUpLeg",
+   "s": 0.12,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R4",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.306,
+    "RightHand 5-17": 0.016,
+    "RightFoot 10-21": 0.206
+   },
+   "hold_worst": 0.306,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 11,
+   "ctrl": "mixamorig:RightHand",
+   "deg": -0.22057728410365485,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 0.327,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": true,
+   "contact_err_mm": 0.01,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R5",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.306,
+    "RightHand 5-17": 0.016,
+    "RightFoot 10-21": 0.206
+   },
+   "hold_worst": 0.306,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  }
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   21
+  ]
+ ],
+ "ctrl": "mixamorig:LeftUpLeg",
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 0.306,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 0.0,
+ "worst_ctrl_value_diff": 0.0,
+ "worst_bone_tail_springback_mm": 0.0
+}

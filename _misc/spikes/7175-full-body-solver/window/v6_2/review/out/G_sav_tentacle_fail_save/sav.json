@@ -1,0 +1,25 @@
+{
+ "kind": "tentacle",
+ "case": "fail_save",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "state_after_bake": [
+  "baked",
+  "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+ ],
+ "save_raised": "RuntimeError('Error: Cannot open file <work>/window/v6_2\\\\review\\\\out\\\\G_sav_tentacle_fail_save\\\\no_such_folder\\\\x\\\\fail.blend@ for writing: No such file or director",
+ "seen": {
+  "pre": [
+   false
+  ]
+ },
+ "saving_flag_before_tick": false,
+ "layer_muted_before_tick": true,
+ "pose_before_tick_vs_before_mm": 0.0,
+ "layer_muted_after_tick": true,
+ "pose_after_tick_vs_before_mm": 0.0,
+ "pose_after_frame_change_vs_before_mm": 0.0,
+ "state": [
+  "baked",
+  "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+ ]
+}

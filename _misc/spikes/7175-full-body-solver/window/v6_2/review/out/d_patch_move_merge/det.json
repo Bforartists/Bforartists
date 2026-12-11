@@ -1,0 +1,14 @@
+{
+ "case": "move_merge",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "rule": "b",
+ "explicit_after_key": [
+  "RightUpLeg@15"
+ ],
+ "explicit_after_move": [
+  "RightUpLeg@18"
+ ],
+ "thigh_vs_key_18": 0.0,
+ "contact_err_18": 329.5163,
+ "tool_changed_rows_after": 0
+}

@@ -1,0 +1,37 @@
+{
+ "name": "leave_tentacle",
+ "results": [
+  {
+   "test": "leaving the tool with the option on starts the bake",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "the bake finished: up to date",
+   "ok": true,
+   "info": "baked"
+  },
+  {
+   "test": "the layer is muted at the end (Live drives the display)",
+   "ok": true,
+   "info": "True"
+  },
+  {
+   "test": "slices",
+   "ok": true,
+   "info": "7"
+  },
+  {
+   "test": "the layer was muted between every slice",
+   "ok": true,
+   "info": "[True, True, True, True, True, True, True]"
+  },
+  {
+   "test": "the hold after the leave-bake <= 0.3 mm",
+   "ok": true,
+   "info": "0.078"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

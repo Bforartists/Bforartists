@@ -1,0 +1,27 @@
+{
+ "name": "modifier_steps",
+ "results": [
+  {
+   "test": "baked, up to date",
+   "ok": true,
+   "info": "baked"
+  },
+  {
+   "test": "an F-curve modifier added under an up-to-date bake: the state turns out of date (the slow timer sees it)",
+   "ok": true,
+   "info": "stale"
+  },
+  {
+   "test": "text",
+   "ok": true,
+   "info": "Baked: out of date (keys changed since the bake). The file will not hold the contacts for plain Blender: bake again"
+  },
+  {
+   "test": "the modifier removed: the bake is not up to date either (it was kept stale until baked again) or equal again",
+   "ok": true,
+   "info": "baked"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

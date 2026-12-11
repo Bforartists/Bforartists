@@ -1,0 +1,19 @@
+{
+ "name": "cost_tentacle",
+ "results": [
+  {
+   "test": "cost per frame (ms)",
+   "ok": true,
+   "info": "{'near_before_first_ms': 14.4, 'near_after_first_ms': 30.7, 'near_after_second_ms': 0.91, 'near_after_first_max_ms': 38.1, 'far_first_before_ms': 0.2, 'far_first_after_ms': 0.1}"
+  }
+ ],
+ "failed": [],
+ "extra": {
+  "near_before_first_ms": 14.4,
+  "near_after_first_ms": 30.7,
+  "near_after_second_ms": 0.91,
+  "near_after_first_max_ms": 38.1,
+  "far_first_before_ms": 0.2,
+  "far_first_after_ms": 0.1
+ }
+}

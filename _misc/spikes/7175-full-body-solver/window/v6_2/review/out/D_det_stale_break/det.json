@@ -1,0 +1,9 @@
+{
+ "case": "stale_break",
+ "code": "<work>/window/v6_2/code",
+ "rule": "a",
+ "breaks_after_key": {},
+ "breaks_after_delete_seen_from_frame_5": {},
+ "explicit": [],
+ "tool_changed_rows_after": 0
+}

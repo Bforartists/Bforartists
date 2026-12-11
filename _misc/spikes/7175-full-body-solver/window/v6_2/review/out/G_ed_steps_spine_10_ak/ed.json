@@ -1,0 +1,234 @@
+{
+ "kind": "steps",
+ "ctrl": "mixamorig:Spine1",
+ "frame": 15,
+ "deg": 10.0,
+ "axis": "x",
+ "how": "autokey",
+ "rule": "b",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "joint": "mixamorig:Spine1",
+ "n_distal": 15,
+ "distal": [
+  "mixamorig:Spine2",
+  "mixamorig:Neck",
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightArm",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:HeadTop_End.tip",
+  "mixamorig:LeftHand.tip",
+  "mixamorig:RightHand.tip"
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   5,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   10,
+   21
+  ]
+ ],
+ "inside": true,
+ "after_key": {
+  "key_changes_display_mm": 0.0,
+  "first_tick_ms": 41.2,
+  "moved_after_key": {
+   "all": 0.0,
+   "body": 0.0,
+   "body_top": [
+    [
+     0.0,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine"
+    ],
+    [
+     0.0,
+     "mixamorig:RightUpLeg"
+    ],
+    [
+     0.0,
+     "mixamorig:RightToe_End.tip"
+    ]
+   ],
+   "body_n_over_1mm": 0,
+   "distal": 0.0,
+   "distal_top": [
+    [
+     0.0,
+     "mixamorig:Spine2"
+    ],
+    [
+     0.0,
+     "mixamorig:RightShoulder"
+    ]
+   ],
+   "root": 0.0
+  },
+  "moved_vs_seen_before_edit": {
+   "all": 116.09,
+   "body": 0.0,
+   "body_top": [
+    [
+     0.0,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine"
+    ],
+    [
+     0.0,
+     "mixamorig:RightUpLeg"
+    ],
+    [
+     0.0,
+     "mixamorig:RightToe_End.tip"
+    ]
+   ],
+   "body_n_over_1mm": 0,
+   "distal": 116.09,
+   "distal_top": [
+    [
+     116.09,
+     "mixamorig:HeadTop_End.tip"
+    ],
+    [
+     104.59,
+     "mixamorig:HeadTop_End"
+    ]
+   ],
+   "root": 0.0
+  },
+  "second_tick_extra_mm": 0.0,
+  "ctrl_value_diff": 0.0,
+  "contact_err_seen": 0.0005,
+  "contact_err_at_release": 76.779,
+  "contact_err_after": 76.7791,
+  "explicit": [
+   [
+    "mixamorig:Spine1",
+    "15.0"
+   ]
+  ],
+  "breaks": {
+   "15": 76.77905392330595
+  },
+  "line": "Live: not baked   -   your key at frame 15 breaks the contact by 77 mm (puppet mode plants it again)"
+ },
+ "ctrl_key_frames": [
+  1.0,
+  5.0,
+  10.0,
+  12.0,
+  15.0,
+  18.0,
+  22.0,
+  32.0
+ ],
+ "pre": {
+  "(1, 2)": -0.008373096585273743,
+  "(1, 1)": -0.004215844441205263,
+  "(1, 3)": -0.029082607477903366,
+  "(1, 0)": 0.9995096921920776
+ },
+ "repeat_mm": 0.0,
+ "pops": {
+  "whole": {
+   "jerk_raw_after_edit": 68.365,
+   "jerk_before": 54.614,
+   "jerk_after": 62.597,
+   "max_step_before": 59.4547,
+   "max_step_after": [
+    73.8843,
+    13.0
+   ],
+   "worst_step_increase": [
+    29.45,
+    13.0
+   ]
+  },
+  "half": {
+   "jerk_raw_after_edit": 26.228,
+   "jerk_before": 26.871,
+   "jerk_after": 29.078,
+   "max_step_before": 38.9445,
+   "max_step_after": [
+    38.9732,
+    11.0
+   ],
+   "worst_step_increase": [
+    14.89,
+    13.0
+   ]
+  },
+  "quarter": {
+   "jerk_raw_after_edit": 9.535,
+   "jerk_before": 21.895,
+   "jerk_after": 21.941,
+   "max_step_before": 21.1698,
+   "max_step_after": [
+    21.1708,
+    11.0
+   ],
+   "worst_step_increase": [
+    7.77,
+    13.25
+   ]
+  }
+ },
+ "changed_vs_before_by_time": {
+  "11.0": 1.18,
+  "11.5": 1.35,
+  "12.0": 0.0,
+  "12.5": 10.1,
+  "13.0": 31.77,
+  "13.5": 58.99,
+  "14.0": 85.99,
+  "14.5": 106.96,
+  "15.0": 116.09,
+  "15.5": 108.38,
+  "16.0": 87.16,
+  "16.5": 59.03,
+  "17.0": 30.64,
+  "17.5": 8.82,
+  "18.0": 0.0,
+  "18.5": 0.16,
+  "19.0": 0.24
+ },
+ "contact_err_after_by_frame": {
+  "11.0": 0.0079,
+  "12.0": 0.0147,
+  "13.0": 18.8086,
+  "14.0": 54.9912,
+  "15.0": 76.7791,
+  "16.0": 58.9242,
+  "17.0": 21.1195,
+  "18.0": 0.0002,
+  "19.0": 0.0014
+ },
+ "animator_rows_changed": 0,
+ "rows_added": 0,
+ "cost_ms": {
+  "first_mean": 26.3,
+  "first_max": 37.0,
+  "second_mean": 1.58
+ }
+}

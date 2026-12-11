@@ -1,0 +1,19 @@
+{
+ "name": "cost_steps",
+ "results": [
+  {
+   "test": "cost per frame (ms)",
+   "ok": true,
+   "info": "{'near_before_first_ms': 26.0, 'near_after_first_ms': 88.8, 'near_after_second_ms': 1.65, 'near_after_first_max_ms': 152.5, 'far_first_before_ms': 4.8, 'far_first_after_ms': 5.0}"
+  }
+ ],
+ "failed": [],
+ "extra": {
+  "near_before_first_ms": 26.0,
+  "near_after_first_ms": 88.8,
+  "near_after_second_ms": 1.65,
+  "near_after_first_max_ms": 152.5,
+  "far_first_before_ms": 4.8,
+  "far_first_after_ms": 5.0
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "kind": "tentacle",
+ "scenario": "first",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 27,
+   "joint": "t07",
+   "s": 0.07,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 15,
+   "ctrl": "t10",
+   "deg": 10,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 47.867,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 44.293,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 30.544,
+   "explicit_active": true,
+   "contact_err_mm": 44.293,
+   "breaks": {
+    "15": 44.293066751167075
+   },
+   "line": "Live: not baked   -   your key at frame 15 breaks the contact by 44 mm (puppet mode plants it again)",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "A",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 47.522
+   },
+   "hold_worst": 47.522,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  }
+ ],
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   39
+  ]
+ ],
+ "ctrl": "t10",
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 47.522,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 44.293,
+ "worst_ctrl_value_diff": 0.0,
+ "worst_bone_tail_springback_mm": 30.544
+}

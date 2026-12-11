@@ -1,0 +1,17 @@
+{
+ "label": "deliv_tentacle",
+ "hold_max_mm": 0.252,
+ "tracks": [
+  [
+   "Puppet Contacts",
+   false
+  ]
+ ],
+ "blend": "COMBINE",
+ "props": [
+  "_puppet_pins_v57",
+  "_puppet_v60",
+  "_puppet_live"
+ ],
+ "handlers": 1
+}

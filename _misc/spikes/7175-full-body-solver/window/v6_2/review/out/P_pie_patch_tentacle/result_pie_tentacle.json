@@ -1,0 +1,37 @@
+{
+ "name": "pie_tentacle",
+ "results": [
+  {
+   "test": "text shown for PIN_LOC inside a contact, Auto key off",
+   "ok": true,
+   "info": "t12.tip: a contact holds this joint on frame 27 (15-39). To end it here turn Auto key on and press again, or use End contact here / Remove contact in the right-click menu"
+  },
+  {
+   "test": "it says what is going on (a contact holds this joint, how to end it)",
+   "ok": true,
+   "info": "t12.tip: a contact holds this joint on frame 27 (15-39). To end it here turn Auto key on and press again, or use End contact here / Remove contact in the right-click menu"
+  },
+  {
+   "test": "it changed nothing: no key, no pin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "outside the contact it still pins as before (a plain pin, Auto key off)",
+   "ok": true,
+   "info": "t12.tip: PIN location ON"
+  },
+  {
+   "test": "Auto key on, inside the contact (as before: the contact ends here)",
+   "ok": true,
+   "info": "t12.tip: PIN location off"
+  },
+  {
+   "test": "Auto key on: pressing ends the contact at this frame (unchanged behaviour)",
+   "ok": true,
+   "info": "[(15, 27)]"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}
