@@ -1,0 +1,153 @@
+{
+ "initial": [
+  [
+   34,
+   42
+  ]
+ ],
+ "pin_matrix_contact_34_42": {
+  "before(30)": {
+   "text": "t12.tip: PIN location ON",
+   "after_press": [
+    [
+     30,
+     42
+    ]
+   ],
+   "after_a_pose": [
+    [
+     30,
+     42
+    ]
+   ],
+   "stays": true
+  },
+  "first(34)": {
+   "text": "t12.tip: PIN location off",
+   "after_press": [],
+   "after_a_pose": [],
+   "stays": true
+  },
+  "middle(38)": {
+   "text": "t12.tip: PIN location off",
+   "after_press": [
+    [
+     34,
+     38
+    ]
+   ],
+   "after_a_pose": [
+    [
+     34,
+     38
+    ]
+   ],
+   "stays": true
+  },
+  "last held frame(41)": {
+   "text": "t12.tip: PIN location off",
+   "after_press": [
+    [
+     34,
+     41
+    ]
+   ],
+   "after_a_pose": [
+    [
+     34,
+     41
+    ]
+   ],
+   "stays": true
+  },
+  "off frame(42)": {
+   "text": "t12.tip: PIN location ON",
+   "after_press": [
+    [
+     34,
+     null
+    ]
+   ],
+   "after_a_pose": [
+    [
+     34,
+     null
+    ]
+   ],
+   "stays": true
+  },
+  "after(45)": {
+   "text": "t12.tip: PIN location ON",
+   "after_press": [
+    [
+     34,
+     42
+    ],
+    [
+     45,
+     null
+    ]
+   ],
+   "after_a_pose": [
+    [
+     34,
+     42
+    ],
+    [
+     45,
+     null
+    ]
+   ],
+   "stays": true
+  }
+ },
+ "case_42_toggle_then_pose": [
+  [
+   [
+    34,
+    null
+   ]
+  ],
+  [
+   [
+    34,
+    null
+   ]
+  ]
+ ],
+ "two_in_a_row": [
+  [
+   34,
+   40
+  ],
+  [
+   41,
+   48
+  ]
+ ],
+ "two_in_a_row_methods": [
+  "HOLDER_LONG",
+  "HOLDER_LONG"
+ ],
+ "lock_stop_ranges": [],
+ "lock_stop_active_at": {
+  "10": false,
+  "25": false,
+  "35": false
+ },
+ "lock_writes_nothing_generated_keys": 0,
+ "lock_joint_ranges": {
+  "stop": [
+   [
+    20,
+    30
+   ]
+  ],
+  "lrot": [
+   [
+    20,
+    30
+   ]
+  ]
+ }
+}

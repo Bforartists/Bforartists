@@ -1,0 +1,249 @@
+{
+ "scene": "steps",
+ "mode": "main",
+ "file_layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 6534,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "file_counts": {
+  "KEYFRAME": 230,
+  "EXTREME": 1340,
+  "contact-prop KEYFRAME": 6
+ },
+ "entry_s": 0.069,
+ "entry_changed_animator_values": 0,
+ "entry_changed_layer_values": 0,
+ "entry_rebuild_report": null,
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   12,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   18,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   22,
+   21
+  ]
+ ],
+ "loose_on_entry": {},
+ "holds_file": {
+  "LeftFoot 1-12": {
+   "whole": 0.331,
+   "at": 5,
+   "quarter": 0.822,
+   "qat": 1.5
+  },
+  "RightHand 5-18": {
+   "whole": 0.422,
+   "at": 12,
+   "quarter": 0.422,
+   "qat": 12
+  },
+  "RightFoot 10-22": {
+   "whole": 0.176,
+   "at": 18,
+   "quarter": 0.244,
+   "qat": 16.25
+  }
+ },
+ "pops_file": {
+  "LeftFoot 1-12": {
+   "pop_in_vs_anim": 0.45,
+   "pop_out_vs_anim": 167.05,
+   "joint_step_into_off_frame": 0.09
+  },
+  "RightHand 5-18": {
+   "pop_in_vs_anim": 11.19,
+   "pop_out_vs_anim": 219.7,
+   "joint_step_into_off_frame": 0.06
+  },
+  "RightFoot 10-22": {
+   "pop_in_vs_anim": 68.91,
+   "pop_out_vs_anim": 329.54,
+   "joint_step_into_off_frame": 0.01
+  }
+ },
+ "rebuild1_s": 3.51,
+ "rebuild2_s": 0.09,
+ "rebuild1_vs_file": {
+  "animator": 0,
+  "layer": 702
+ },
+ "rebuild2_vs_rebuild1": {
+  "animator": 0,
+  "layer": 0
+ },
+ "holds_after_rebuild": {
+  "LeftFoot 1-12": {
+   "whole": 0.359,
+   "at": 5,
+   "quarter": 0.822,
+   "qat": 1.5
+  },
+  "RightHand 5-18": {
+   "whole": 0.476,
+   "at": 16,
+   "quarter": 0.501,
+   "qat": 8.25
+  },
+  "RightFoot 10-22": {
+   "whole": 0.176,
+   "at": 18,
+   "quarter": 0.244,
+   "qat": 16.25
+  }
+ },
+ "animator_key_frames": [
+  1.0,
+  5.0,
+  10.0,
+  12.0,
+  18.0,
+  22.0,
+  32.0
+ ],
+ "pose_inside": {
+  "frame": 8,
+  "joint": "mixamorig:Spine1",
+  "finish_incl_writedown_s": 3.67,
+  "report_ms": 3652.0,
+  "scope": [
+   [
+    "mixamorig:LeftFoot",
+    "loc",
+    1,
+    12
+   ],
+   [
+    "mixamorig:RightHand",
+    "loc",
+    5,
+    18
+   ],
+   [
+    "mixamorig:RightFoot",
+    "loc",
+    10,
+    22
+   ]
+  ],
+  "other_key_poses_changed_mm": {},
+  "worst_other_key_pose_mm": 0.07
+ },
+ "holds_after_pose_inside": {
+  "LeftFoot 1-12": {
+   "whole": 0.386,
+   "at": 5,
+   "quarter": 0.907,
+   "qat": 1.75
+  },
+  "RightHand 5-18": {
+   "whole": 0.51,
+   "at": 12,
+   "quarter": 0.51,
+   "qat": 12
+  },
+  "RightFoot 10-22": {
+   "whole": 0.176,
+   "at": 18,
+   "quarter": 0.36,
+   "qat": 20.25
+  }
+ },
+ "pose_outside": {
+  "frame": 27,
+  "joint": "mixamorig:LeftHand",
+  "finish_incl_writedown_s": 3.92,
+  "scope": [
+   [
+    "mixamorig:LeftFoot",
+    "loc",
+    1,
+    12
+   ],
+   [
+    "mixamorig:RightHand",
+    "loc",
+    5,
+    18
+   ],
+   [
+    "mixamorig:RightFoot",
+    "loc",
+    10,
+    22
+   ]
+  ],
+  "worst_other_key_pose_mm": 0.07
+ },
+ "counts_after_session": {
+  "KEYFRAME": 230,
+  "EXTREME": 1700,
+  "contact-prop KEYFRAME": 6
+ },
+ "generated_in_animator_action": 0,
+ "removal_s": 6.27,
+ "layer_after_removal": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "removal_animator_rows": {
+  "n": 6,
+  "non_contact": []
+ },
+ "after_removal_vs_file": {
+  "n": 453,
+  "by_kind": {
+   "ADDED": 360,
+   "REMOVED": 6,
+   "VALUE": 0,
+   "HANDLE": 87
+  }
+ },
+ "key_poses_after_removal_vs_seen_mm": {
+  "1.0": 0.0,
+  "5.0": 0.9,
+  "8.0": 122.5,
+  "10.0": 255.7,
+  "12.0": 325.6,
+  "18.0": 325.0,
+  "22.0": 328.1,
+  "27.0": 330.4,
+  "32.0": 332.3
+ },
+ "saved_actions": [
+  "PLAIN ARMATURE AAction"
+ ]
+}

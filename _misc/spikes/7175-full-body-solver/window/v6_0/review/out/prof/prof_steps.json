@@ -1,0 +1,40 @@
+{
+ "case": "steps",
+ "total_s": 2.52,
+ "finish_s": 2.35,
+ "solve_at_calls": 63,
+ "solve_at_s": 1.86,
+ "per_solve_ms": 29.5,
+ "scope": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   12
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   18
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   22
+  ]
+ ],
+ "samples": 63,
+ "solved_samples": 63,
+ "protected": [
+  1,
+  5,
+  8,
+  10,
+  12,
+  18,
+  22
+ ],
+ "layer_keys": 4608
+}

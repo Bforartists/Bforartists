@@ -1,0 +1,212 @@
+--- ../code/puppet_v60.py	2026-12-10 09:39:21.075805100 -0500
++++ code_patch/puppet_v60.py	2026-12-10 11:10:38.823667400 -0500
+@@ -139,9 +139,11 @@
+             if fc.array_index != 0: continue
+             jn = joint_for(R, bone, prop)
+             if jn is None: continue
+-            kind = kind_of(prop); co = sorted((k.co.x, k.co.y) for k in fc.keyframe_points); cur = None
++            kind = kind_of(prop); co = sorted((k.co.x, k.co.y) for k in fc.keyframe_points); cur = None; cur_v = None  # RV60 (finding 8)
+             for f, v in co:
+-                if v > 0.5 and cur is None: cur = int(round(f))
++                if v > 0.5 and cur is not None and abs(v - cur_v) > 0.25 and int(round(f)) > cur:  # RV60 (finding 8): another ON value (1 -> 2 -> 1) on the frame where a contact ends: that contact ends there and a new one starts (two contacts with no free frame between them)
++                    out.append(Contact(jn=jn, kind=kind, bone=bone, prop=prop, a=cur, b=int(round(f)), e=int(round(f)) - 1, dp=dp)); cur = int(round(f)); cur_v = v; continue  # RV60 (finding 8)
++                if v > 0.5 and cur is None: cur = int(round(f)); cur_v = v  # RV60 (finding 8)
+                 elif v <= 0.5 and cur is not None:
+                     b = int(round(f))
+                     if b > cur: out.append(Contact(jn=jn, kind=kind, bone=bone, prop=prop, a=cur, b=b, e=b - 1, dp=dp))
+@@ -202,7 +204,15 @@
+         import puppet_v60_ik as IKM
+         if c["kind"] not in ("loc", "rot"): return "NONE"
+         if FORCE_METHOD[0] in METHODS: return FORCE_METHOD[0]
+-        if MECHANISM[0] == "LAYER": return "LAYER"
++        if MECHANISM[0] == "LAYER":  # RV60 (finding 2)
++            try:  # RV60 (finding 2)
++                import puppet_v60_layer as LAY  # RV60 (finding 2)
++                why = LAY.blocked(self.core)  # RV60 (finding 2)
++            except Exception: why = None  # RV60 (finding 2)
++            if why:  # RV60 (finding 2): held with in-between keys instead, and said once
++                if why not in self.notes: self.notes.append(why); self.core.say("Layer not used: " + why + " (in-between keys instead)")  # RV60 (finding 2)
++                return "KEYS"  # RV60 (finding 2)
++            return "LAYER"  # RV60 (finding 2)
+         if c["kind"] == "rot": return "KEYS"
+         try: return IKM.choose(self, c)
+         except Exception as e: print("puppet choose_method:", repr(e)); return "KEYS"
+@@ -213,7 +223,7 @@
+ 
+ 
+ def _playing():
+-    try: return bool(bpy.context.screen.is_animation_playing)
++    try: return any(w.screen.is_animation_playing for w in bpy.context.window_manager.windows)  # RV60 (finding 12): from an app timer bpy.context.screen can be None (then "not playing" was answered and the timer could rebuild during playback)
+     except Exception: return False
+ 
+ 
+@@ -291,13 +301,13 @@
+ # ======================================================================================================================================================
+ # keys of the contact properties and the P / O / L / J / U matrix
+ # ======================================================================================================================================================
+-def key_prop(core, jn, kind, f, on):
++def key_prop(core, jn, kind, f, on, value=None):  # RV60 (finding 8): value = the ON value (1 or 2)
+     """key the property at frame f (constant interpolation; a key already on f is replaced). Returns the data path"""
+-    R = core.R; dp, bone, prop, where = dp_for(R, jn, kind); ob = R.ob
+-    if where == "bone": owner = R.pb[bone]; owner[prop] = 1.0 if on else 0.0; path = '["%s"]' % prop
+-    else: owner = ob; owner["%s__%s" % (prop, bone)] = 1.0 if on else 0.0; path = '["%s__%s"]' % (prop, bone)
++    R = core.R; dp, bone, prop, where = dp_for(R, jn, kind); ob = R.ob; val = (float(value) if value else 1.0) if on else 0.0  # RV60 (finding 8)
++    if where == "bone": owner = R.pb[bone]; owner[prop] = val; path = '["%s"]' % prop  # RV60 (finding 8)
++    else: owner = ob; owner["%s__%s" % (prop, bone)] = val; path = '["%s__%s"]' % (prop, bone)  # RV60 (finding 8)
+     try:
+-        ui = owner.id_properties_ui(path.strip('[]"')); ui.update(min=0.0, max=1.0, description="Puppet: 1 = on (stuck / locked) from this frame, 0 = off")
++        ui = owner.id_properties_ui(path.strip('[]"')); ui.update(min=0.0, max=2.0, description="Puppet: 1 or 2 = on (stuck / locked) from this frame (a change 1 <-> 2 starts a new contact), 0 = off")  # RV60 (finding 8)
+     except Exception: pass
+     owner.keyframe_insert(data_path=path, frame=f, group=bone, keytype='KEYFRAME')
+     for fc, ow in V57.all_fcurves(ob):
+@@ -349,24 +359,56 @@
+     for kind in kinds:
+         act, ended = state_at(E, jn, kind, f); want_on = (act is None) if target_on is None else target_on
+         if want_on:
+-            if act is None: key_prop(core, jn, kind, f, True); txt.append("%s keyed on at frame %d" % (kind, f))
++            if act is None and ended is not None:  # RV60 (finding 8): pressed on the off-key frame of a contact: a NEW contact from here, at the place the joint has now (was: the off key turned into on, the old contact ran on to the end and pulled the joint back to its old place: 130 mm)
++                key_prop(core, jn, kind, f, True, value=_on_value(core, jn, kind, ended["a"]) % 2 + 1); txt.append("%s: a new contact from frame %d" % (kind, f))  # RV60 (finding 8)
++            elif act is None: key_prop(core, jn, kind, f, True); txt.append("%s keyed on at frame %d" % (kind, f))  # RV60 (finding 8)
+         else:
+             if act is None: continue
+             if act["a"] == f:
+                 # the contact starts here: remove it (its on key; and its off key, unless another contact follows that needs the off key as a separate state)
++                prev = [c for c in E.read() if c["jn"] == jn and c["kind"] == kind and c["b"] == f and c["a"] < f]  # RV60 (finding 8): a contact that ends right here
+                 remove_prop_key(core, jn, kind, f)
++                if prev: key_prop(core, jn, kind, f, False)  # RV60 (finding 8): the earlier contact keeps its end
+                 if act["b"] is not None:
+                     nxt = [c for c in E.read() if c["jn"] == jn and c["kind"] == kind and c["a"] > f]
+                     if not nxt or nxt[0]["a"] != act["b"]: remove_prop_key(core, jn, kind, act["b"])   # a lone off key is meaningless
+                 txt.append("%s removed" % kind)
+             else:
+                 # off at f: every key after f up to the old off key is dropped (the old off key was the end of THIS contact; it becomes meaningless)
+-                if act["b"] is not None and act["b"] > f: remove_prop_key(core, jn, kind, act["b"])
++                if act["b"] is not None and act["b"] > f and not _on_key_between(core, jn, kind, f, act["b"] + 0.5): remove_prop_key(core, jn, kind, act["b"])   # RV60 (finding 5): an ON key between f and the old off key starts a later contact that needs that off key (was: always removed: a later contact became open to the end)
+                 key_prop(core, jn, kind, f, False); txt.append("%s keyed off at frame %d" % (kind, f))
+         a_, _e = state_at(E, jn, kind, f); now.append(a_ is not None)
+     return "; ".join(txt), kinds, now
+ 
+ 
++def _on_value(core, jn, kind, f):  # RV60 (finding 8): the ON value keyed at frame f (1 or 2)
++    dp = dp_for(core.R, jn, kind)[0]  # RV60 (finding 8)
++    for fc, ow in V57.all_fcurves(core.R.ob):  # RV60 (finding 8)
++        if fc.data_path == dp and fc.array_index == 0:  # RV60 (finding 8)
++            for k in fc.keyframe_points:  # RV60 (finding 8)
++                if abs(k.co.x - f) < 1e-3: return int(round(k.co.y)) if k.co.y > 0.5 else 1  # RV60 (finding 8)
++    return 1  # RV60 (finding 8)
++
++
++def _on_key_between(core, jn, kind, f0, f1):  # RV60 (finding 5)
++    dp = dp_for(core.R, jn, kind)[0]  # RV60 (finding 5)
++    for fc, ow in V57.all_fcurves(core.R.ob):  # RV60 (finding 5)
++        if fc.data_path == dp and fc.array_index == 0 and any(f0 + 1e-3 < k.co.x < f1 - 1e-3 and k.co.y > 0.5 for k in fc.keyframe_points): return True  # RV60 (finding 5)
++    return False  # RV60 (finding 5)
++
++
++def chain_controls(core, jn, items):  # RV60 (finding 4): the controls that move the joint's own chain, from the puppet skeleton and the plan (works on control rigs: the bone walk of IKM.chain_bones finds ORG / DEF bones that are not controls, and key_seen_pose then keyed EVERY control: 27 bones on Rigify)
++    S = core.R.S; j = S.idx[jn]; kids = {}  # RV60 (finding 4)
++    for k in range(S.N): kids[int(S.parent[k])] = kids.get(int(S.parent[k]), 0) + 1  # RV60 (finding 4)
++    js = set(); k = j  # RV60 (finding 4)
++    while k >= 0 and len(js) < 7:  # RV60 (finding 4): up to the joint below a branch (hips, chest): the limb or the tail end of a chain
++        js.add(S.names[k]); p = int(S.parent[k])  # RV60 (finding 4)
++        if p < 0 or kids.get(p, 0) > 1: break  # RV60 (finding 4)
++        k = p  # RV60 (finding 4)
++    limbs = {ln for ln, lm in core.R.limbs.items() if js & set(lm["joints"])}  # RV60 (finding 4)
++    return [it[0] for it in items if it[2] in js or (it[1] == "pole" and it[2] in limbs)]  # RV60 (finding 4)
++
++
+ def key_seen_pose(core, jn, f):
+     """# V60b (decision 'what you see is what is keyed'): when a contact is switched ON at frame f or OFF at frame f, the pose the animator looks at on that frame is written as a key pose (EXTREME) on the bones of the joint's chain,
+     so the animation continues from the plant and the animator's next pose decides how it leaves. OFF: the held pose (the puppet solve with the pins of that frame; the IK constraints muted while solving); ON: the pose as it is. Returns the bones keyed"""
+@@ -378,13 +420,20 @@
+     try:
+         tip, chain = IKM.chain_bones(E, c0 if c0 else Contact(jn=jn, kind="loc", a=f, e=f, b=None), [c for c in cons if c["jn"] != jn]) if jn in R.S.idx else (None, [])
+     except Exception: chain = []
+-    bones = [b for b in chain if b in ctx.controls] or list(ctx.controls)
++    bones = [b for b in chain if b in ctx.controls] or chain_controls(core, jn, ctx.items) or list(ctx.controls)   # RV60 (finding 4)
+     try:
+         IKM.mute_all(ctx, True); R.restore(ctx.static); B.set_time(ctx, float(f)); R.vl.update()
++        seen_ = R.snapshot(ctx.controls)  # RV60 (finding 1): the pose on screen before the switch
+         if act is not None:
+             r = B.solve_at(ctx, float(f))
+             if r is not None: R.restore(r["snap"]); R.vl.update()
+-        R.pending_key_filter = None; R.key_controls(bones, f, key_type=KEY_TYPE_POSE, switch_props=False); set_pose_key_types(core, set(bones), f)
++        import puppet_v60_layer as LAY  # RV60 (finding 1)
++        R.pending_key_filter = None  # RV60 (finding 1)
++        now_ = R.snapshot(ctx.controls); seen_.update({b_: now_[b_] for b_ in bones if b_ in now_}); core.seen_snap = (int(f), seen_)  # RV60 (finding 1): what the animator sees on this frame after the switch: the chain as held, the rest as it was
++        R.restore(seen_); R.vl.update()  # RV60 (finding 7)
++        allc = list(ctx.controls)  # RV60 (finding 7): the WHOLE pose seen is keyed (was: the chain only; the body above it stayed interpolated, so a later pose elsewhere moved the foot on the switch frame: the plant drifted from the cached one, the start frame was solved again, pops into the contact 31-74 mm, and re-entry re-read another place)
++        with LAY.raw_keying(core): R.key_controls(allc, f, key_type=KEY_TYPE_POSE, switch_props=False)   # RV60 (finding 1, 7): the seen pose itself is keyed (not "seen pose minus the layer")
++        set_pose_key_types(core, set(allc), f); bones = allc  # RV60 (finding 7)
+     finally:
+         IKM.mute_all(ctx, False); sc.frame_set(f); R.rebind(); R.vl.update()
+     return bones
+@@ -397,15 +446,17 @@
+ def delete_contact(core, c):
+     """the delete button of the list: the contact's keys go, and what the tool built for it (generated keys, IK holder) goes with them. A puppet action"""
+     E = core.contacts; R = core.R; n = 0
++    prev_ends = any(o["jn"] == c["jn"] and o["kind"] == c["kind"] and o["b"] == c["a"] and o["a"] < c["a"] for o in E.read())  # RV60 (finding 8)
+     for fc, ow in V57.all_fcurves(R.ob):
+         if fc.data_path == c["dp"] and fc.array_index == 0:
+-            n += remove_points(fc, lambda q: c["a"] - 1e-3 <= q.co.x <= (c["b"] if c["b"] is not None else 10 ** 9) + 1e-3); fc.update()
++            n += remove_points(fc, lambda q: c["a"] - 1e-3 <= q.co.x <= (c["b"] if c["b"] is not None else 10 ** 9) + 1e-3 and not (c["b"] is not None and abs(q.co.x - c["b"]) < 1e-3 and q.co.y > 0.5)); fc.update()  # RV60 (finding 8): an ON key on the end frame starts the next contact: it stays
+             if len(fc.keyframe_points) == 0:
+                 ow.remove(fc)
+                 try:
+                     owner = R.pb[c["bone"]] if c["dp"].startswith("pose.bones") else R.ob; nm = c["prop"] if c["dp"].startswith("pose.bones") else "%s__%s" % (c["prop"], c["bone"])
+                     if nm in owner.keys(): del owner[nm]
+                 except Exception: pass
++    if prev_ends: key_prop(core, c["jn"], c["kind"], c["a"], False)  # RV60 (finding 8): the contact before it keeps its end
+     if c["kind"] in ("loc", "rot"): after_action(core, bpy.context.scene.frame_current, "delete", touched={c.key()} if hasattr(c, "key") else set())
+     return n
+ 
+@@ -419,6 +470,11 @@
+     import puppet_v60_build as B
+     E = core.contacts
+     if not E.enabled or E.in_build: return None
++    try:  # RV60 (finding 2)
++        import puppet_v60_layer as LAY  # RV60 (finding 2)
++        why = LAY.foreign(core)  # RV60 (finding 2)
++    except Exception: why = None  # RV60 (finding 2)
++    if why: core.say("Puppet contacts: " + why + " (nothing written)"); return None  # RV60 (finding 2)
+     return B.write_down(core, frame, what, set(touched), tuple(controls), all_)
+ 
+ 
+@@ -482,6 +538,29 @@
+     try: c.R.rebind()
+     except Exception: pass
+     e.plants = {}; e.loose = {}; e.methods = {}
++    e.__dict__.pop("_rv_cache", None); e._rv_pending = False  # RV60 (finding 3): the cache of solves belongs to the state before the undo
++    import puppet_v60_layer as LAY_  # RV60 (finding 10)
++    if LAY_.SETTING[0] == "ALWAYS" or getattr(e, "_rv_sliced", False) or LAY_.BUDGET_S[0] > 0:  # RV60 (finding 10)
++        e._all_dirty = True; e._rv_sliced = False  # RV60 (finding 10)
++        if LAY_.BUDGET_S[0] > 0 and LAY_.layer_parts(c)[0] is not None:  # RV60 (finding 3, 10): the layer of this undo step may be part-way through its slices: they go on
++            e._rv_pending = True  # RV60 (finding 3, 10)
++            try:  # RV60 (finding 3, 10)
++                if not bpy.app.timers.is_registered(_rv_continue): bpy.app.timers.register(_rv_continue, first_interval=0.2)  # RV60 (finding 3, 10)
++            except Exception: pass  # RV60 (finding 3, 10)
++    # RV60 (finding 10): a layer the "also after edits" timer wrote after the last undo step is NOT taken back by Blender's undo (the action did not change between the two steps, so it is kept as it is): every contact is rebuilt at the next chance
++
++
++def _rv_continue():  # RV60 (finding 3): one slice of the frames a write-down left over (layer only), nearest first; again until none is left
++    c = _CORE[0]; E = getattr(c, "contacts", None) if c is not None else None  # RV60 (finding 3)
++    if E is None or not getattr(E, "_rv_pending", False): return None  # RV60 (finding 3)
++    if E.in_build or c.drag is not None or _playing(): return 0.1  # RV60 (finding 3)
++    try:  # RV60 (finding 3)
++        for w in bpy.context.window_manager.windows:  # RV60 (finding 3)
++            if len(w.modal_operators) > 0: return 0.1  # RV60 (finding 3): a transform or a drag is running: later
++    except Exception: pass  # RV60 (finding 3)
++    try: after_action(c, -10 ** 6, "continue", all_=True); E._rv_sliced = True  # RV60 (finding 3): unchanged groups are skipped by their hashes, solved frames come from the cache; RV60 (finding 10): written outside an undo step
++    except Exception as ex: print("puppet continue:", repr(ex)); E._rv_pending = False  # RV60 (finding 3)
++    return 0.05 if getattr(E, "_rv_pending", False) else None  # RV60 (finding 3)
+ 
+ 
+ def register(core):
+@@ -539,6 +618,7 @@
+         if not dirty: _ALWAYS["last"] = None; return 0.3
+         if _ALWAYS["last"] != sig: _ALWAYS["last"] = sig; return 0.3      # debounce: the keys are still changing (one more tick of quiet)
+         _ALWAYS["last"] = None
++        E.compute_plants(dirty, force=True, raw=True)  # RV60 (finding 9): the place is read again from the edited animation, as on entry (was: the cached place; entry then re-read another one: "loose by 97 mm" right after the timer had held it)
+         after_action(c, -10 ** 6, "auto", touched={dirty[0].key()})        # one contact (and what overlaps it) per tick: sliced; only the layer is written
+     except Exception as ex: print("puppet always-rebuild:", repr(ex))
+     return 0.05

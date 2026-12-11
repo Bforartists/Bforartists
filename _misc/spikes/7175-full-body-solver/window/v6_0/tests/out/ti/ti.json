@@ -1,0 +1,52 @@
+{
+ "ticks": 33,
+ "tick_ms_max": 49.0,
+ "tick_ms_median": 17.2,
+ "first_ticks": [
+  [
+   0,
+   17.1,
+   "waiting for the edit to end",
+   false
+  ],
+  [
+   1,
+   39.1,
+   "updating contacts 1/30",
+   true
+  ],
+  [
+   2,
+   17.8,
+   "updating contacts 2/30",
+   true
+  ],
+  [
+   3,
+   17.3,
+   "updating contacts 3/30",
+   true
+  ],
+  [
+   4,
+   16.3,
+   "updating contacts 4/30",
+   true
+  ],
+  [
+   5,
+   17.2,
+   "updating contacts 5/30",
+   true
+  ]
+ ],
+ "status_texts": [
+  "updating contacts 1/30",
+  "updating contacts 11/30",
+  "updating contacts 13/30",
+  "updating contacts 15/30"
+ ],
+ "status_last": "up to date",
+ "hold_after_ticks_mm": 0.028,
+ "tick_during_tool_drag_returns": 0.25
+}

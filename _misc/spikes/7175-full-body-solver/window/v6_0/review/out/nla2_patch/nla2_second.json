@@ -1,0 +1,68 @@
+{
+ "case": "second",
+ "code": "<work>/window/v6_0/review/code_patch",
+ "hold_before": [
+  0.216,
+  6.5
+ ],
+ "layer_before": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 224,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "second_rig": {
+  "action": "Second action",
+  "tracks": [],
+  "blend": "COMBINE"
+ },
+ "pose_s": 0.41,
+ "msg": "",
+ "report_methods": [
+  "LAYER"
+ ],
+ "layer_after_pose": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 300,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "hold_after_pose": [
+  0.3,
+  5.25
+ ],
+ "counts_after_pose": {
+  "EXTREME": 930,
+  "KEYFRAME": 250,
+  "contact-prop KEYFRAME": 2
+ },
+ "second_rig_after": {
+  "action": "Second action",
+  "tracks": [],
+  "blend": "COMBINE"
+ }
+}

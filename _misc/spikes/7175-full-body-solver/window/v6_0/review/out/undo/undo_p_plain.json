@@ -1,0 +1,347 @@
+{
+ "summary": {
+  "kind": "plain",
+  "code": "<work>/window/v6_0/review/code_patch",
+  "policy": "ENTER",
+  "sequences": 3,
+  "undo_redo_checks": 13,
+  "mismatches": 5,
+  "kinds": {
+   "pins": 5
+  }
+ },
+ "runs": [
+  {
+   "seq": 0,
+   "n_undo": 4,
+   "bad": [
+    {
+     "n": 9,
+     "op": "undo",
+     "to": "P LeftFoot@21: LeftFoot: PIN location off",
+     "diff": [
+      [
+       "pins",
+       "()",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    },
+    {
+     "n": 11,
+     "op": "undo",
+     "to": "P LeftFoot@21: LeftFoot: PIN location off",
+     "diff": [
+      [
+       "pins",
+       "()",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    }
+   ],
+   "log": [
+    {
+     "op": "normal-mode key Spine@14"
+    },
+    {
+     "op": "P RightFoot@10: RightFoot: PIN location ON"
+    },
+    {
+     "op": "delete contact RightFoot 10"
+    },
+    {
+     "op": "drag Head@4"
+    },
+    {
+     "op": "normal-mode key RightUpLeg@5"
+    },
+    {
+     "op": "undo",
+     "to": "drag Head@4",
+     "diff": []
+    },
+    {
+     "op": "P LeftFoot@18: LeftFoot: PIN location ON"
+    },
+    {
+     "op": "P LeftFoot@21: LeftFoot: PIN location off"
+    },
+    {
+     "op": "P RightFoot@17: RightFoot: PIN location ON"
+    },
+    {
+     "op": "undo",
+     "to": "P LeftFoot@21: LeftFoot: PIN location off",
+     "diff": [
+      [
+       "pins",
+       "()",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "undo",
+     "to": "P LeftFoot@21: LeftFoot: PIN location off",
+     "diff": [
+      [
+       "pins",
+       "()",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    },
+    {
+     "op": "normal-mode key Spine@22"
+    },
+    {
+     "op": "P RightFoot@24: RightFoot: PIN location ON"
+    },
+    {
+     "op": "drag Spine2@19"
+    },
+    {
+     "op": "drag Head@11"
+    },
+    {
+     "op": "drag Head@11"
+    },
+    {
+     "op": "drag LeftHand@13"
+    },
+    {
+     "op": "undo",
+     "to": "drag Head@11",
+     "diff": []
+    },
+    {
+     "op": "normal-mode key Spine@16"
+    },
+    {
+     "op": "delete contact LeftFoot 18"
+    },
+    {
+     "op": "delete contact RightFoot 24"
+    }
+   ]
+  },
+  {
+   "seq": 1,
+   "n_undo": 5,
+   "bad": [
+    {
+     "n": 17,
+     "op": "undo",
+     "to": "rebuild all",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips',)",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    },
+    {
+     "n": 18,
+     "op": "redo",
+     "to": "rebuild all",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips',)",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    }
+   ],
+   "log": [
+    {
+     "op": "drag RightHand@16"
+    },
+    {
+     "op": "normal-mode key Spine1@1"
+    },
+    {
+     "op": "P RightFoot@4: RightFoot: PIN location ON"
+    },
+    {
+     "op": "undo",
+     "to": "normal-mode key Spine1@1",
+     "diff": []
+    },
+    {
+     "op": "undo",
+     "to": "drag RightHand@16",
+     "diff": []
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "drag Hips@14"
+    },
+    {
+     "op": "P LeftFoot@22: LeftFoot: PIN location ON"
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "P LeftHand@18: LeftHand: PIN location ON"
+    },
+    {
+     "op": "undo",
+     "to": "rebuild all",
+     "diff": []
+    },
+    {
+     "op": "normal-mode key Spine@10"
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "undo",
+     "to": "rebuild all",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips',)",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    },
+    {
+     "op": "redo",
+     "to": "rebuild all",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips',)",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')"
+      ]
+     ]
+    },
+    {
+     "op": "P RightFoot@17: RightFoot: PIN location ON"
+    },
+    {
+     "op": "drag RightHand@8"
+    },
+    {
+     "op": "normal-mode key Spine@12"
+    }
+   ]
+  },
+  {
+   "seq": 2,
+   "n_undo": 4,
+   "bad": [
+    {
+     "n": 4,
+     "op": "undo",
+     "to": "rebuild all",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')",
+       "('mixamorig:Hips',)"
+      ]
+     ]
+    }
+   ],
+   "log": [
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "undo",
+     "to": "start",
+     "diff": []
+    },
+    {
+     "op": "redo",
+     "to": "rebuild all",
+     "diff": []
+    },
+    {
+     "op": "normal-mode key RightUpLeg@22"
+    },
+    {
+     "op": "undo",
+     "to": "rebuild all",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot')",
+       "('mixamorig:Hips',)"
+      ]
+     ]
+    },
+    {
+     "op": "undo",
+     "to": "start",
+     "diff": []
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "delete contact LeftFoot 22"
+    },
+    {
+     "op": "P LeftFoot@9: LeftFoot: PIN location ON"
+    },
+    {
+     "op": "P RightFoot@11: RightFoot: PIN location ON"
+    },
+    {
+     "op": "delete contact LeftFoot 9"
+    },
+    {
+     "op": "drag Spine2@1"
+    },
+    {
+     "op": "normal-mode key Spine1@6"
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "normal-mode key RightUpLeg@12"
+    },
+    {
+     "op": "drag RightHand@13"
+    },
+    {
+     "op": "P LeftHand@12: LeftHand: PIN location ON"
+    },
+    {
+     "op": "delete contact LeftHand 12"
+    },
+    {
+     "op": "normal-mode key Spine1@18"
+    },
+    {
+     "op": "P LeftFoot@23: LeftFoot: PIN location ON"
+    },
+    {
+     "op": "normal-mode key RightUpLeg@16"
+    },
+    {
+     "op": "delete contact LeftFoot 23"
+    }
+   ]
+  }
+ ]
+}

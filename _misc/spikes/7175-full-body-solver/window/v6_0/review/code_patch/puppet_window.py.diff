@@ -1,0 +1,24 @@
+--- ../code/puppet_window.py	2026-12-10 09:39:09.549670700 -0500
++++ code_patch/puppet_window.py	2026-12-10 11:10:38.831268600 -0500
+@@ -261,7 +261,10 @@
+     def finish(self, autokey, frame):  # W5
+         core = self.core; R = core.R; t0 = time.perf_counter(); fr = self.sess.release(max_ms=core.release_cap_ms); t1 = time.perf_counter(); keyed = 0
+         self.pose = self.sess.pose  # R53 (review of v5.3, finding 2): release() may still solve; remember and capture pins from the pose it wrote, not the pose before
+-        if autokey: keyed = R.key_controls(self.controls, frame, key_type=V60.KEY_TYPE_POSE, switch_props='changed', changed_switches=self.flipped)  # V60 (item 5): the keys the animator makes by posing in the puppet are EXTREME (the tool's own keys are GENERATED, Blender's own KEYFRAME)
++        if autokey:  # RV60 (finding 1)
++            import puppet_v60_layer as LAY_  # RV60 (finding 1)
++            with LAY_.raw_keying(core): keyed = R.key_controls(self.controls, frame, key_type=V60.KEY_TYPE_POSE, switch_props='changed', changed_switches=self.flipped)  # RV60 (finding 1): the pose made is keyed as it is (Blender would key "pose minus the layer")
++            core.seen_snap = (int(frame), R.snapshot(self.controls)) if keyed else None  # RV60 (finding 1): the pose the animator sees at the release: the write-down keeps it on this frame  # V60 (item 5): the keys the animator makes by posing in the puppet are EXTREME (the tool's own keys are GENERATED, Blender's own KEYFRAME)
+         if autokey and keyed:
+             self.keyed_names = V60.select_keyed(core, self.controls, self.snap); V60.set_pose_key_types(core, set(self.controls), frame)  # V60 (item 5): an existing Generated key on this frame keeps its type when keyed again: set it  # V59 (item 7): the pose bones the tool keyed are selected, so a Dope Sheet with Only Show Selected shows them (setting, on by default; the tool picks by screen distance, not by selection)
+         core.mem = (self.pose.copy(), self.sess.key_end)
+@@ -592,6 +595,9 @@
+ 
+     def invoke(self, context, event):
+         C = CORE; Pw = context.window_manager.puppet_w5; sc = max(0.8, context.preferences.system.ui_scale); mx, my = event.mouse_region_x, event.mouse_region_y; region, rv3d = context.region, context.region_data
++        if Pw.show_badges and C.hover in C.R.S.idx:  # RV60 (finding 11): the mouse on the way to (or on) the badge row of the hovered joint keeps that joint hovered (in_grace was written but never used: the hover moved to the skin or another joint and the row vanished; at most 1 of 5 badges could be clicked at UI scale 1, none at 1.5)
++            p2_ = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(C.joint_positions()[C.R.S.idx[C.hover]]))  # RV60 (finding 11)
++            if p2_ is not None and in_grace(mx, my, p2_.x, p2_.y, sc): return {'PASS_THROUGH'}  # RV60 (finding 11)
+         j = C.pick(region, rv3d, mx, my, DOT_PX * sc if Pw.surface_drag else HOVER_PX)  # V57 (A2): with "Drag by surface" only the dot itself counts as "on the joint", the rest of the skin is a section
+         sec = None
+         if j is None and (Pw.highlight_sections or Pw.surface_drag):  # V57 (A1): the skin under the mouse: which joint's section is it

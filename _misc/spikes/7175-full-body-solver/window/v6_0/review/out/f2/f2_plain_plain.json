@@ -1,0 +1,235 @@
+{
+ "kind": "plain",
+ "variant": "plain",
+ "props": [
+  [
+   "mixamorig:LeftArm",
+   "ik_fk"
+  ],
+  [
+   "mixamorig:RightUpLeg",
+   "stretch"
+  ],
+  [
+   "mixamorig:Spine1",
+   "follow"
+  ]
+ ],
+ "blend0": "COMBINE",
+ "counts0": {
+  "KEYFRAME": 759
+ },
+ "after_ensure_layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "pure_flip_vs_before": {
+  "loc_mm": 0.0037,
+  "rot_deg": 0.028,
+  "prop": 0.0,
+  "worst": [
+   "mixamorig:RightToeBase",
+   12.75,
+   "loc"
+  ],
+  "worst_prop": [
+   "mixamorig:RightUpLeg|stretch",
+   1.0
+  ]
+ },
+ "after_cleanup": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "pure_flip_removed_vs_before": {
+  "loc_mm": 0.0,
+  "rot_deg": 0.0396,
+  "prop": 0.0,
+  "worst": [
+   "mixamorig:Neck",
+   20.75,
+   "rot"
+  ],
+  "worst_prop": null
+ },
+ "foot": "mixamorig:RightToe_End.tip",
+ "on": [
+  "RightToe_End.tip: PIN location ON",
+  1.7900607000046875
+ ],
+ "off": [
+  "RightToe_End.tip: PIN location off",
+  0.16936169999826234
+ ],
+ "contacts": [
+  [
+   "mixamorig:RightToe_End.tip",
+   5,
+   9,
+   8,
+   "LAYER"
+  ]
+ ],
+ "layer_with_contact": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 576,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "anim_rows_with_contact": {
+  "n": 115,
+  "kinds": [
+   [
+    "ADDED",
+    5.0,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    5.0,
+    "KEYFRAME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    "KEYFRAME"
+   ],
+   [
+    "HANDLE",
+    12.0,
+    "KEYFRAME"
+   ]
+  ]
+ },
+ "keyed_bones_by_switch": [
+  "mixamorig:RightFoot",
+  "mixamorig:RightLeg",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "mixamorig:RightUpLeg"
+ ],
+ "contact_vs_before_outside_4_10_unkeyed_bones": {
+  "loc_mm": 0.0041,
+  "rot_deg": 0.028,
+  "prop": 0.0,
+  "worst": [
+   "mixamorig:LeftUpLeg",
+   14.5,
+   "rot"
+  ],
+  "worst_prop": [
+   "mixamorig:RightUpLeg|stretch",
+   1.0
+  ]
+ },
+ "contact_vs_before_outside_4_10_all_bones": {
+  "loc_mm": 31.9876,
+  "rot_deg": 5.5392,
+  "prop": 0.0,
+  "worst": [
+   "mixamorig:RightToe_End",
+   11.0,
+   "loc"
+  ],
+  "worst_prop": [
+   "mixamorig:RightUpLeg|stretch",
+   1.0
+  ]
+ },
+ "layer_after_removal": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "anim_rows_after_removal": {
+  "n": 113,
+  "by": [
+   [
+    "ADDED",
+    5.0,
+    null,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    null,
+    "EXTREME"
+   ],
+   [
+    "HANDLE",
+    12.0,
+    "KEYFRAME",
+    "KEYFRAME"
+   ]
+  ]
+ },
+ "removed_vs_before_all": {
+  "loc_mm": 9.7702,
+  "rot_deg": 0.8909,
+  "prop": 0.0,
+  "worst": [
+   "mixamorig:RightToe_End",
+   16.0,
+   "loc"
+  ],
+  "worst_prop": null
+ },
+ "anim_rows_after_removing_added_keys": {
+  "n": 0,
+  "rows": []
+ },
+ "removed_and_added_keys_out_vs_before": {
+  "loc_mm": 0.0,
+  "rot_deg": 0.0396,
+  "prop": 0.0,
+  "worst": [
+   "mixamorig:Neck",
+   20.75,
+   "rot"
+  ],
+  "worst_prop": null
+ }
+}

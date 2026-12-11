@@ -1,0 +1,39 @@
+{
+ "method": "AUTO",
+ "start": "ik",
+ "build_s": 0.9,
+ "contact": [
+  1,
+  12,
+  11,
+  "RIG_IK"
+ ],
+ "hold_whole_max_mm": 0.005,
+ "hold_sub_max_mm": 0.005,
+ "counts": {
+  "user": 671,
+  "generated": 3,
+  "contact": 2,
+  "extreme": 484,
+  "layer": 0
+ },
+ "limb_mode_found": {
+  "arm_L": "ik",
+  "arm_R": "ik",
+  "leg_L": "ik",
+  "leg_R": "ik"
+ },
+ "last_report": {
+  "RIG_IK": {
+   "failed": [],
+   "hold_mm": {
+    "foot_L": [
+     0.005009649835233164,
+     10.0
+    ]
+   }
+  }
+ },
+ "held_vs_raw_max_mm": 0.0,
+ "playback_identical_mm": 0.0
+}

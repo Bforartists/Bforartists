@@ -1,0 +1,94 @@
+{
+ "case": 38,
+ "start": [
+  [
+   34,
+   42
+  ]
+ ],
+ "press": "LeftFoot: PIN location off",
+ "press_s": 0.15,
+ "after_press": [
+  [
+   34,
+   38
+  ]
+ ],
+ "foot_moved_by_press_mm": {
+  "39": 1.0,
+  "40": 2.5,
+  "41": 2.8
+ },
+ "after_pose": [
+  [
+   34,
+   38
+  ]
+ ],
+ "foot_moved_by_pose_mm": {
+  "38": 103.0,
+  "39": 79.5,
+  "40": 37.3,
+  "41": 8.8,
+  "43": 1.4,
+  "44": 2.0,
+  "45": 2.1,
+  "46": 1.7,
+  "47": 1.2,
+  "48": 0.8,
+  "49": 0.7
+ },
+ "holds": {
+  "34-38": [
+   0.14,
+   36.75
+  ]
+ },
+ "loose": {},
+ "dbg_rep_scope": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   34,
+   38
+  ]
+ ],
+ "dbg_prot": [
+  34,
+  38
+ ],
+ "dbg_plants_before_after": [
+  {
+   "('mixamorig:LeftFoot', 'loc', 34)": [
+    0.092,
+    -0.0338,
+    0.085
+   ]
+  },
+  {
+   "('mixamorig:LeftFoot', 'loc', 34)": [
+    0.092,
+    -0.0338,
+    0.085
+   ]
+  }
+ ],
+ "dbg_rep_frames_mm": {},
+ "dbg_wd_report": {
+  "protected": [
+   34,
+   38
+  ],
+  "skipped_groups": 1,
+  "hold_max_mm": 0.0
+ },
+ "repeat_visible_mm": 0.0,
+ "repeat_layer_values": 0,
+ "scrub_spread_mm": 0.0,
+ "list": [
+  [
+   34,
+   38
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "tube",
+ "joints": 13,
+ "bones": 12,
+ "constraints": 0,
+ "frame_set_ms_no_layer": 0.08,
+ "rebuild_all_ms_19_frames_whole_and_half": 2377.7,
+ "layer_keys": 117,
+ "frames_in_contact": 19,
+ "layer_keys_per_100_contact_frames": 616,
+ "frame_set_ms_with_layer": 0.1,
+ "frame_set_ms_layer_muted": 0.076,
+ "solve_at_ms_per_frame": 62.58,
+ "frame_set_plus_vl_update_ms": 0.105,
+ "write_back_one_rig_evaluation_ms": 0.056,
+ "write_20_keys_and_remove_ms": 0.125,
+ "curves_total_after_dummy": 2121,
+ "frame_set_ms_with_layer_and_2000_dummy_curves": 0.326,
+ "rebuild_all_ms_with_2000_dummy_curves": 3424.7,
+ "dirty_scan_ms_with_2000_dummy_curves": 3.6,
+ "file_bytes_with_layer_and_dummy": 138736
+}

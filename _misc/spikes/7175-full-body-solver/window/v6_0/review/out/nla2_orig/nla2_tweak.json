@@ -1,0 +1,42 @@
+{
+ "case": "tweak",
+ "code": "<work>/window/v6_0/code",
+ "hold_before": [
+  0.209,
+  7.75
+ ],
+ "layer_before": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 380,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "tweak": true,
+ "pose_s": 0.09,
+ "msg": "",
+ "report_methods": [],
+ "layer_after_pose": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "hold_after_pose": null,
+ "counts_after_pose": {}
+}

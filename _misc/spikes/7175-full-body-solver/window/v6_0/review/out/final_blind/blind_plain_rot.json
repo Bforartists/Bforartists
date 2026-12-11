@@ -1,0 +1,189 @@
+{
+ "kind": "plain",
+ "scenario": "rot",
+ "code": "<work>/window/v6_0/review/code_patch",
+ "mech": "LAYER",
+ "joints": {
+  "hips": "mixamorig:Hips",
+  "chest": "mixamorig:Spine2",
+  "head": "mixamorig:Head",
+  "lhand": "mixamorig:LeftHand",
+  "rhand": "mixamorig:RightHand",
+  "lfoot": "mixamorig:LeftFoot",
+  "rfoot": "mixamorig:RightFoot"
+ },
+ "log": [
+  {
+   "label": "PIN_ROT LeftHand",
+   "frame": 6,
+   "s": 0.95,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 1.0,
+   "scope": [
+    [
+     "mixamorig:LeftHand",
+     "rot",
+     6,
+     null
+    ],
+    [
+     "mixamorig:LeftHand",
+     "rot",
+     6,
+     null
+    ]
+   ],
+   "out": "LeftHand: PIN rotation ON"
+  },
+  {
+   "label": "pose Spine2",
+   "frame": 9,
+   "s": 0.8,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 1.0,
+   "scope": [
+    [
+     "mixamorig:LeftHand",
+     "rot",
+     6,
+     null
+    ]
+   ],
+   "out": "0.7135941000015009"
+  },
+  {
+   "label": "pose Hips",
+   "frame": 13,
+   "s": 0.8,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 1.0,
+   "scope": [
+    [
+     "mixamorig:LeftHand",
+     "rot",
+     6,
+     null
+    ]
+   ],
+   "out": "0.7368360999971628"
+  },
+  {
+   "label": "PIN_ROT LeftHand",
+   "frame": 16,
+   "s": 0.11,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 1.0,
+   "scope": [
+    [
+     "mixamorig:LeftHand",
+     "rot",
+     6,
+     16
+    ]
+   ],
+   "out": "LeftHand: PIN rotation off"
+  },
+  {
+   "label": "pose Spine2",
+   "frame": 20,
+   "s": 0.26,
+   "other_key_poses_worst_mm": 0.76,
+   "at": 13.0,
+   "scope": [
+    [
+     "mixamorig:LeftHand",
+     "rot",
+     6,
+     16
+    ]
+   ],
+   "out": "0.18158599999151193"
+  }
+ ],
+ "contacts": [
+  [
+   "LeftHand",
+   "rot",
+   6,
+   16,
+   15
+  ]
+ ],
+ "holds": {
+  "LeftHand rot 6-16": {
+   "deg": 0.0
+  }
+ },
+ "pops": {
+  "LeftHand rot in@6": {
+   "step": 0.0,
+   "median_around": 9.4
+  },
+  "LeftHand rot out@16": {
+   "step": 4.2,
+   "median_around": 12.6
+  }
+ },
+ "layer_effect_outside_contacts_mm": 1.2,
+ "layer_effect_at_key_frames_mm": {
+  "1.0": 0.0,
+  "6.0": 0.0,
+  "9.0": 0.1,
+  "13.0": 0.1,
+  "16.0": 0.1,
+  "20.0": 0.8,
+  "40.0": 0.0
+ },
+ "counts": {
+  "KEYFRAME": 500,
+  "EXTREME": 730,
+  "contact-prop KEYFRAME": 2
+ },
+ "layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 144,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "rebuild_s": 0.03,
+ "repeat_changes": {
+  "animator": 0,
+  "layer": 0
+ },
+ "repeat_visible_change_mm": 0.0,
+ "removal": {
+  "layer": {
+   "track": false,
+   "mute": null,
+   "strip": null,
+   "action": null,
+   "keys": 0,
+   "blend": "COMBINE",
+   "tracks": [],
+   "puppet_actions": []
+  },
+  "animator_rows": 2,
+  "non_contact_rows": [],
+  "key_poses_vs_seen_mm": {
+   "1.0": 0.0,
+   "6.0": 0.0,
+   "9.0": 0.1,
+   "13.0": 0.1,
+   "16.0": 0.1,
+   "20.0": 0.8,
+   "40.0": 0.0
+  }
+ }
+}

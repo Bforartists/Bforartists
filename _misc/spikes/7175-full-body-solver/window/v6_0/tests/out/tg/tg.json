@@ -1,0 +1,32 @@
+{
+ "start_hold": 0.099,
+ "hold_off_tip_drift_mm": 87.996,
+ "hold_on_again": 0.099,
+ "after_breakdown_before_tick": 87.845,
+ "tick_returns": [
+  0.3,
+  0.05,
+  0.3,
+  0.3,
+  0.3,
+  0.3
+ ],
+ "after_ticks_hold": 0.064,
+ "animator_curves_changed_by_ticks": 0,
+ "merge": {
+  "n_frames": 49,
+  "iterations": 40,
+  "keys": 2346,
+  "dense_keys_whole": 1275,
+  "merged": 1
+ },
+ "after_merge_hold": 0.064,
+ "layer_left": false,
+ "counts": {
+  "user": 1080,
+  "generated": 2346,
+  "contact": 2,
+  "extreme": 960,
+  "layer": 0
+ }
+}

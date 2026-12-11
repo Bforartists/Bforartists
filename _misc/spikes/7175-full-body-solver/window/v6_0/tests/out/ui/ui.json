@@ -1,0 +1,42 @@
+{
+ "labels": [
+  "Research prototype",
+  "Pick Puppet Pose in the toolbar",
+  "Pins and locks (0)",
+  "Joint: none (hover a joint)",
+  "PIN location",
+  "PIN rotation",
+  "LOCK stop",
+  "LOCK rotation",
+  "LOCK joint",
+  "Clear this joint",
+  "Clear all",
+  "Auto key",
+  "Contacts",
+  "t12 tip  15-40",
+  "   up to date    in-between keys",
+  "Rebuild all",
+  "In the Dope Sheet:",
+  "  diamond = your key",
+  "  small diamond = contact in-between (automatic)",
+  "  contact row = stuck on / off",
+  "Skin drag and highlight",
+  "Drag: pull   Ctrl: rotate   Alt: twist",
+  "Solver",
+  "Free arm when hips move",
+  "Step budget (ms)",
+  "Release cap (ms)",
+  "Hide rig bones",
+  "last step 3 ms"
+ ],
+ "operators": [
+  "puppet.contact_delete",
+  "puppet.contacts_rebuild",
+  "puppet.reset_pose",
+  "puppet.toggle"
+ ],
+ "has_offer_buttons": false,
+ "contacts_rows": [
+  "t12 tip  15-40"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "scene": "tentacle",
+ "mode": "playback",
+ "file_layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE T12 Puppet Contacts",
+  "keys": 3060,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE T12 Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "file_counts": {
+  "KEYFRAME": 120,
+  "EXTREME": 960,
+  "contact-prop KEYFRAME": 2
+ },
+ "entry_s": 0.018,
+ "entry_changed_animator_values": 0,
+ "entry_changed_layer_values": 0,
+ "entry_rebuild_report": null,
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   40,
+   39
+  ]
+ ],
+ "loose_on_entry": {},
+ "playback_without_addon_max_mm": 0.0
+}

@@ -1,0 +1,54 @@
+{
+ "scene": "tentacle",
+ "op": "handle",
+ "policy": "ENTER",
+ "code": "<work>/window/v6_0/review/code_patch",
+ "contacts_before": [
+  [
+   "t12.tip",
+   15,
+   40
+  ]
+ ],
+ "edit_frame": 22.0,
+ "animator_values_changed_by_the_edit": 1,
+ "layer_values_changed_by_the_edit": 0,
+ "normal_mode_ticks": 0,
+ "normal_mode_s": 0.0,
+ "animator_values_changed_in_normal_mode_by_tool": 0,
+ "holds_before_entry": {
+  "t12.tip 15-40": [
+   4.065,
+   23.75
+  ]
+ },
+ "entry_s": 1.06,
+ "animator_values_changed_by_entry": 0,
+ "contacts_after": [
+  [
+   "t12.tip",
+   15,
+   40
+  ]
+ ],
+ "loose": {},
+ "holds_after_entry": {
+  "t12.tip 15-40": [
+   0.245,
+   38.25
+  ]
+ },
+ "marker_vs_joint_first_frame_mm": [
+  0.005
+ ],
+ "key_poses_vs_seen_before_edit_mm": {
+  "1.0": 0.0,
+  "8.0": 0.0,
+  "15.0": 0.0,
+  "28.0": 0.0,
+  "34.0": 0.0,
+  "40.0": 0.0,
+  "48.0": 0.0,
+  "55.0": 0.0
+ }
+}

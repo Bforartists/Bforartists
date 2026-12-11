@@ -1,0 +1,241 @@
+{
+ "scene": "steps",
+ "mode": "main",
+ "file_layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 2880,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "file_counts": {
+  "EXTREME": 1750,
+  "contact-prop KEYFRAME": 6
+ },
+ "entry_s": 0.049,
+ "entry_changed_animator_values": 0,
+ "entry_changed_layer_values": 0,
+ "entry_rebuild_report": null,
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   12,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   18,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   22,
+   21
+  ]
+ ],
+ "loose_on_entry": {},
+ "holds_file": {
+  "LeftFoot 1-12": {
+   "whole": 0.159,
+   "at": 2,
+   "quarter": 0.79,
+   "qat": 1.5
+  },
+  "RightHand 5-18": {
+   "whole": 0.062,
+   "at": 10,
+   "quarter": 0.214,
+   "qat": 5.75
+  },
+  "RightFoot 10-22": {
+   "whole": 0.178,
+   "at": 18,
+   "quarter": 0.213,
+   "qat": 18.25
+  }
+ },
+ "pops_file": {
+  "LeftFoot 1-12": {
+   "pop_in_vs_anim": 0.63,
+   "pop_out_vs_anim": 14.24,
+   "joint_step_into_off_frame": 0.03
+  },
+  "RightHand 5-18": {
+   "pop_in_vs_anim": 31.44,
+   "pop_out_vs_anim": 10.99,
+   "joint_step_into_off_frame": 0.03
+  },
+  "RightFoot 10-22": {
+   "pop_in_vs_anim": 25.52,
+   "pop_out_vs_anim": 7.53,
+   "joint_step_into_off_frame": 0.01
+  }
+ },
+ "rebuild1_s": 1.64,
+ "rebuild2_s": 0.1,
+ "rebuild1_vs_file": {
+  "animator": 0,
+  "layer": 634
+ },
+ "rebuild2_vs_rebuild1": {
+  "animator": 0,
+  "layer": 0
+ },
+ "holds_after_rebuild": {
+  "LeftFoot 1-12": {
+   "whole": 0.159,
+   "at": 2,
+   "quarter": 0.79,
+   "qat": 1.5
+  },
+  "RightHand 5-18": {
+   "whole": 0.062,
+   "at": 10,
+   "quarter": 0.224,
+   "qat": 5.75
+  },
+  "RightFoot 10-22": {
+   "whole": 0.178,
+   "at": 18,
+   "quarter": 0.212,
+   "qat": 18.25
+  }
+ },
+ "animator_key_frames": [
+  1.0,
+  5.0,
+  10.0,
+  12.0,
+  18.0,
+  22.0,
+  32.0
+ ],
+ "pose_inside": {
+  "frame": 8,
+  "joint": "mixamorig:Spine1",
+  "finish_incl_writedown_s": 1.59,
+  "report_ms": 1580.0,
+  "scope": [
+   [
+    "mixamorig:LeftFoot",
+    "loc",
+    1,
+    12
+   ],
+   [
+    "mixamorig:RightHand",
+    "loc",
+    5,
+    18
+   ],
+   [
+    "mixamorig:RightFoot",
+    "loc",
+    10,
+    22
+   ]
+  ],
+  "other_key_poses_changed_mm": {},
+  "worst_other_key_pose_mm": 0.0
+ },
+ "holds_after_pose_inside": {
+  "LeftFoot 1-12": {
+   "whole": 0.174,
+   "at": 2,
+   "quarter": 0.873,
+   "qat": 1.75
+  },
+  "RightHand 5-18": {
+   "whole": 0.062,
+   "at": 10,
+   "quarter": 0.198,
+   "qat": 14.25
+  },
+  "RightFoot 10-22": {
+   "whole": 0.178,
+   "at": 18,
+   "quarter": 0.218,
+   "qat": 14.25
+  }
+ },
+ "pose_outside": {
+  "frame": 27,
+  "joint": "mixamorig:LeftHand",
+  "finish_incl_writedown_s": 1.36,
+  "scope": [
+   [
+    "mixamorig:RightHand",
+    "loc",
+    5,
+    18
+   ],
+   [
+    "mixamorig:RightFoot",
+    "loc",
+    10,
+    22
+   ]
+  ],
+  "worst_other_key_pose_mm": 0.0
+ },
+ "counts_after_session": {
+  "EXTREME": 1940,
+  "contact-prop KEYFRAME": 6
+ },
+ "generated_in_animator_action": 0,
+ "removal_s": 2.08,
+ "layer_after_removal": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "removal_animator_rows": {
+  "n": 6,
+  "non_contact": []
+ },
+ "after_removal_vs_file": {
+  "n": 257,
+  "by_kind": {
+   "ADDED": 190,
+   "REMOVED": 6,
+   "VALUE": 0,
+   "HANDLE": 61
+  }
+ },
+ "key_poses_after_removal_vs_seen_mm": {
+  "1.0": 0.0,
+  "5.0": 0.0,
+  "8.0": 0.1,
+  "10.0": 0.2,
+  "12.0": 0.0,
+  "18.0": 0.0,
+  "22.0": 0.0,
+  "27.0": 0.0,
+  "32.0": 0.5
+ },
+ "saved_actions": [
+  "PLAIN ARMATURE AAction"
+ ]
+}

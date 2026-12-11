@@ -1,0 +1,282 @@
+{
+ "kind": "rigify",
+ "variant": "nla",
+ "props": [
+  [
+   "thigh_parent.L",
+   "IK_FK"
+  ],
+  [
+   "thigh_parent.L",
+   "pole_vector"
+  ],
+  [
+   "thigh_parent.R",
+   "IK_FK"
+  ],
+  [
+   "thigh_parent.R",
+   "pole_vector"
+  ],
+  [
+   "upper_arm_parent.L",
+   "IK_FK"
+  ],
+  [
+   "upper_arm_parent.L",
+   "pole_vector"
+  ],
+  [
+   "upper_arm_parent.R",
+   "IK_FK"
+  ],
+  [
+   "upper_arm_parent.R",
+   "pole_vector"
+  ],
+  [
+   "torso",
+   "neck_follow"
+  ],
+  [
+   "torso",
+   "head_follow"
+  ]
+ ],
+ "blend0": "COMBINE",
+ "counts0": {
+  "KEYFRAME": 711
+ },
+ "after_ensure_layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "RIG BIPED Light Puppet Contacts",
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [
+   "Animator base",
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "RIG BIPED Light Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "pure_flip_vs_before": {
+  "loc_mm": 0.0,
+  "rot_deg": 0.0396,
+  "prop": 0.0,
+  "worst": [
+   "upper_arm_ik_target.R",
+   1.0,
+   "rot"
+  ],
+  "worst_prop": null
+ },
+ "after_cleanup": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [
+   "Animator base"
+  ],
+  "puppet_actions": []
+ },
+ "pure_flip_removed_vs_before": {
+  "loc_mm": 0.0,
+  "rot_deg": 0.0396,
+  "prop": 0.0,
+  "worst": [
+   "upper_arm_ik_target.R",
+   1.0,
+   "rot"
+  ],
+  "worst_prop": null
+ },
+ "foot": "toe_end_L",
+ "on": [
+  "toe_end_L: PIN location ON",
+  9.657900199992582
+ ],
+ "off": [
+  "toe_end_L: PIN location off",
+  0.24372269999003038
+ ],
+ "contacts": [
+  [
+   "toe_end_L",
+   5,
+   9,
+   8,
+   "LAYER"
+  ]
+ ],
+ "layer_with_contact": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "RIG BIPED Light Puppet Contacts",
+  "keys": 18,
+  "blend": "COMBINE",
+  "tracks": [
+   "Animator base",
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "RIG BIPED Light Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "anim_rows_with_contact": {
+  "n": 454,
+  "kinds": [
+   [
+    "ADDED",
+    5.0,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    5.0,
+    "KEYFRAME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    "KEYFRAME"
+   ],
+   [
+    "HANDLE",
+    12.0,
+    "KEYFRAME"
+   ]
+  ]
+ },
+ "keyed_bones_by_switch": [
+  "DEF-toe.L",
+  "foot_fk.R",
+  "foot_ik.L",
+  "forearm_fk.L",
+  "forearm_fk.R",
+  "hand_fk.L",
+  "hand_fk.R",
+  "hand_ik.L",
+  "hand_ik.R",
+  "head",
+  "neck",
+  "shin_fk.R",
+  "shoulder.L",
+  "shoulder.R",
+  "spine_fk",
+  "spine_fk.001",
+  "spine_fk.002",
+  "spine_fk.003",
+  "thigh_fk.R",
+  "thigh_ik_target.L",
+  "toe_fk.R",
+  "toe_ik.L",
+  "torso",
+  "upper_arm_fk.L",
+  "upper_arm_fk.R",
+  "upper_arm_ik_target.L",
+  "upper_arm_ik_target.R"
+ ],
+ "contact_vs_before_outside_4_10_unkeyed_bones": {
+  "loc_mm": 204597.5469,
+  "rot_deg": 45.0629,
+  "prop": 0.0,
+  "worst": [
+   "thigh_ik_target.R",
+   24.0,
+   "loc"
+  ],
+  "worst_prop": null
+ },
+ "contact_vs_before_outside_4_10_all_bones": {
+  "loc_mm": 204597.5469,
+  "rot_deg": 45.0629,
+  "prop": 0.0,
+  "worst": [
+   "thigh_ik_target.R",
+   24.0,
+   "loc"
+  ],
+  "worst_prop": null
+ },
+ "layer_after_removal": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [
+   "Animator base"
+  ],
+  "puppet_actions": []
+ },
+ "anim_rows_after_removal": {
+  "n": 452,
+  "by": [
+   [
+    "ADDED",
+    5.0,
+    null,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    null,
+    "EXTREME"
+   ],
+   [
+    "HANDLE",
+    12.0,
+    "KEYFRAME",
+    "KEYFRAME"
+   ]
+  ]
+ },
+ "removed_vs_before_all": {
+  "loc_mm": 204602.7656,
+  "rot_deg": 47.2207,
+  "prop": 0.0,
+  "worst": [
+   "thigh_ik_target.R",
+   24.0,
+   "loc"
+  ],
+  "worst_prop": null
+ },
+ "anim_rows_after_removing_added_keys": {
+  "n": 0,
+  "rows": []
+ },
+ "removed_and_added_keys_out_vs_before": {
+  "loc_mm": 204602.7656,
+  "rot_deg": 47.2234,
+  "prop": 0.0,
+  "worst": [
+   "thigh_ik_target.R",
+   24.0,
+   "loc"
+  ],
+  "worst_prop": null
+ }
+}

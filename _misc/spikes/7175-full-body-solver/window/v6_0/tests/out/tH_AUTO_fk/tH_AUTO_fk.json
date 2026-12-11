@@ -1,0 +1,40 @@
+{
+ "method": "AUTO",
+ "start": "fk",
+ "build_s": 9.5,
+ "contact": [
+  1,
+  12,
+  11,
+  "KEYS"
+ ],
+ "hold_whole_max_mm": 0.733,
+ "hold_sub_max_mm": 0.84,
+ "counts": {
+  "user": 781,
+  "generated": 240,
+  "contact": 2,
+  "extreme": 554,
+  "layer": 0
+ },
+ "limb_mode_found": {
+  "arm_L": "fk",
+  "arm_R": "fk",
+  "leg_L": "fk",
+  "leg_R": "fk"
+ },
+ "last_report": {
+  "RIG_IK": {
+   "failed": [
+    [
+     "foot_L",
+     1,
+     "RuntimeError('the limb is in FK on frame 1: the automatic FK -> IK switch is not built')"
+    ]
+   ],
+   "hold_mm": {}
+  }
+ },
+ "held_vs_raw_max_mm": 19.4,
+ "playback_identical_mm": 0.0
+}

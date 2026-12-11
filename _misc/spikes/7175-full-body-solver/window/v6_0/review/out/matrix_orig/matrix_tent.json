@@ -1,0 +1,38 @@
+{
+ "case": "tent",
+ "before": [
+  [
+   15,
+   40
+  ]
+ ],
+ "after": [
+  [
+   3,
+   12
+  ],
+  [
+   15,
+   null
+  ]
+ ],
+ "texts": [
+  "t12.tip: PIN location ON",
+  "t12.tip: PIN location off"
+ ],
+ "seconds": [
+  8.25,
+  5.66
+ ],
+ "holds": {
+  "3-12": [
+   91.297,
+   10.75
+  ],
+  "15-None": [
+   0.25,
+   27.25
+  ]
+ },
+ "loose": {}
+}

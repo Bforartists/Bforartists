@@ -1,0 +1,83 @@
+{
+ "scenario": "tent",
+ "patched": true,
+ "opt": {
+  "budget": "0.5",
+  "fast": "1",
+  "tag": "b05"
+ },
+ "actions": [
+  {
+   "label": "pose t08",
+   "frame": 28,
+   "return_s": 0.66,
+   "near_hold_mm": 0.37,
+   "cache": {
+    "hit": 0,
+    "solved": 33,
+    "deferred": 20,
+    "_d0": 20
+   },
+   "pending": true,
+   "slices": 4,
+   "slice_max_s": 0.265,
+   "slices_total_s": 1.01,
+   "final_hold_mm": 0.24
+  },
+  {
+   "label": "pose t08 again",
+   "frame": 28,
+   "return_s": 0.7,
+   "near_hold_mm": 0.72,
+   "cache": {
+    "hit": 4,
+    "solved": 30,
+    "deferred": 29,
+    "_d0": 29
+   },
+   "pending": true,
+   "slices": 4,
+   "slice_max_s": 0.289,
+   "slices_total_s": 0.97,
+   "final_hold_mm": 0.25
+  },
+  {
+   "label": "pose t05",
+   "frame": 20,
+   "return_s": 0.69,
+   "near_hold_mm": 0.36,
+   "cache": {
+    "hit": 5,
+    "solved": 31,
+    "deferred": 28,
+    "_d0": 28
+   },
+   "pending": true,
+   "slices": 4,
+   "slice_max_s": 0.296,
+   "slices_total_s": 1.02,
+   "final_hold_mm": 0.25
+  },
+  {
+   "label": "pose t10",
+   "frame": 35,
+   "return_s": 0.72,
+   "near_hold_mm": 0.93,
+   "cache": {
+    "hit": 6,
+    "solved": 31,
+    "deferred": 27,
+    "_d0": 27
+   },
+   "pending": true,
+   "slices": 4,
+   "slice_max_s": 0.281,
+   "slices_total_s": 0.94,
+   "final_hold_mm": 0.25
+  }
+ ],
+ "full_rebuild_s": 1.01,
+ "vs_full_rebuild_visible_max_mm": 0.0,
+ "vs_full_rebuild_layer_values": 0,
+ "holds_after_full": 0.25
+}

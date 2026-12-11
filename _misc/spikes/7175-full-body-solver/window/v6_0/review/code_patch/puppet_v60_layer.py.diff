@@ -1,0 +1,192 @@
+--- ../code/puppet_v60_layer.py	2026-12-10 09:36:41.503098500 -0500
++++ code_patch/puppet_v60_layer.py	2026-12-10 11:10:38.829942400 -0500
+@@ -17,6 +17,10 @@
+ STEP = [0.5]                    # V60b (item P1): key spacing of the layer in frames (0.5 = whole and half frames)
+ HALF = [True]                   # keys on the half frames too (the sub-frame hold)
+ QORDER = ["LU"]                 # final = U * layer (measured: see FIX_REPORT)
++FAST = [True]                   # RV60 (finding 3): reuse the solve of every frame whose inputs (the animator's pose there, pins, locks, protection) did not change; nearest frames first
++import os as _os  # RV60 (finding 3)
++BUDGET_S = [float(_os.environ.get("PUPPET_RV_BUDGET", "0.5"))]   # RV60 (finding 3): seconds of solving per write-down (0 = all at once); frames left over are finished by a timer in slices (TICK_S each), nearest to the acted frame first
++TICK_S = [0.15]                 # RV60 (finding 3)
+ SETTING = ["ENTER"]             # "ENTER" rebuild after puppet actions and on entering the tool, "ALWAYS" also after normal-mode edits, "MANUAL" only after puppet actions that touch a contact
+ 
+ 
+@@ -32,6 +36,42 @@
+     return tr, st, (st.action if st else None)
+ 
+ 
++class raw_keying:  # RV60 (finding 1): the animator's keys are written WITHOUT Blender's NLA keyframe remapping (the layer track is muted while keying), so a key holds the pose the animator made, not "pose minus the layer"
++    """with LAY.raw_keying(core): R.key_controls(...)"""  # RV60 (finding 1)
++    def __init__(self, core): self.core = core; self.tr = None  # RV60 (finding 1)
++
++    def __enter__(self):  # RV60 (finding 1)
++        try: tr = layer_parts(self.core)[0]  # RV60 (finding 1)
++        except Exception: tr = None  # RV60 (finding 1)
++        if tr is not None and not tr.mute: tr.mute = True; self.tr = tr  # RV60 (finding 1): no depsgraph update in between: keyframe_insert reads the pose bone properties as the tool wrote them
++        return self  # RV60 (finding 1)
++
++    def __exit__(self, *a):  # RV60 (finding 1)
++        if self.tr is not None: self.tr.mute = False  # RV60 (finding 1)
++        return False  # RV60 (finding 1)
++
++
++def blocked(core):  # RV60 (finding 2): the Layer method flips the active action to Combine and puts a Replace strip under it: with other NLA tracks below (or no active action) that changes the animator's animation (measured 398 mm / 204 mm): refuse it there
++    ad = core.R.ob.animation_data  # RV60 (finding 2)
++    if ad is None: return None  # RV60 (finding 2)
++    if ad.action is None and any(t.name == TRACK for t in ad.nla_tracks): return "the rig has no active action (pushed down or switched?)"  # RV60 (finding 2)
++    others = [t.name for t in ad.nla_tracks if t.name != TRACK and not t.mute and len(t.strips)]  # RV60 (finding 2)
++    if others and not any(t.name == TRACK for t in ad.nla_tracks): return "the rig already has NLA tracks (%s): the Layer method would change how your action blends with them" % ", ".join(others[:3])  # RV60 (finding 2)
++    if others: return "NLA tracks were added under your action (%s): the layer is not rebuilt" % ", ".join(others[:3])  # RV60 (finding 2)
++    return None  # RV60 (finding 2)
++
++
++def foreign(core):  # RV60 (finding 2): the write-down must not run (it would delete the layer and the hold: the contacts are read from the active action only)
++    ad = core.R.ob.animation_data  # RV60 (finding 2)
++    if ad is None: return None  # RV60 (finding 2)
++    if ad.use_tweak_mode: return "NLA tweak mode is on: leave it first"  # RV60 (finding 2): was: the tool read the tweaked strip, found no contacts and removed its own layer
++    if not any(t.name == TRACK for t in ad.nla_tracks): return None  # RV60 (finding 2)
++    fa = core.contacts.load().get("layer", {}).get("for_action")  # RV60 (finding 2)
++    if ad.action is None: return "your action is not the active action (pushed down?): switch it back"  # RV60 (finding 2): was: the next pose made a new action, the layer was deleted, the contacts were lost from view
++    if fa and ad.action.name != fa: return "the active action is not %s, the one the contacts were made in" % fa  # RV60 (finding 2)
++    return None  # RV60 (finding 2)
++
++
+ def cb_of(core, create=False):
+     tr, st, act = layer_parts(core)
+     if act is None: return None
+@@ -62,6 +102,7 @@
+         act.use_frame_range = True; act.frame_start = fs; act.frame_end = fe
+         strip = tr.strips.new("Puppet Contacts", fs, act); strip.action_slot = slot
+         strip.blend_type = 'REPLACE'; strip.extrapolation = 'NOTHING'
++    if ad.action is not None: ls["for_action"] = ad.action.name  # RV60 (finding 2)
+     if ls["prev_blend"] is None and ad.action is not None:
+         ls["prev_blend"] = ad.action_blend_type; ad.action_blend_type = 'COMBINE'
+     try: tr.lock = True
+@@ -145,18 +186,25 @@
+         if RE_CH(fc.data_path):
+             for q in fc.keyframe_points: keyframes.add(round(q.co.x, 3))
+     prot = {}
+-    ctx.R.vl.update()
++    def _holds(P):  # RV60 (finding 1)
++        for k in ctx.cons:  # RV60 (finding 1)
++            if k["kind"] == "loc" and k["a"] <= f <= k["e"]:  # RV60 (finding 1)
++                pl = E.plants.get(k.key())  # RV60 (finding 1)
++                if pl is not None and float(np.linalg.norm(R.to_world(P[R.S.idx[k["jn"]]]) - R.to_world(pl["loc"])) * 1e3) > E.hold_tol: return False  # RV60 (finding 1)
++        return True  # RV60 (finding 1)
+     for (a, e, ks) in groups:
+         for f in sorted({ctx.frame} | {int(x) for x in keyframes if abs(x - round(x)) < 1e-6}):
+             if not (a - 1 <= f <= e + 1): continue
+-            B.set_time(ctx, float(f)); R.vl.update(); P, D = R.joint_world(); ok = True
+-            for k in ctx.cons:
+-                if k["kind"] == "loc" and k["a"] <= f <= k["e"]:
+-                    pl = E.plants.get(k.key())
+-                    if pl is None: continue
+-                    d = float(np.linalg.norm(R.to_world(P[R.S.idx[k["jn"]]]) - R.to_world(pl["loc"])) * 1e3)
+-                    if d > E.hold_tol and f != ctx.frame: ok = False
+-            if ok or f == ctx.frame: prot[f] = dict(snap=R.snapshot(ctx.controls), P=np.array(P).copy(), D=np.array(D).copy())
++            # RV60 (finding 1): a key frame keeps the pose the animator made: first their OWN keys (the layer off: raw, then the layer is neutral there; the acted frame always, it was keyed raw), else the pose as seen (a key Blender keyed through the layer in normal mode), else it is solved (the contact wins)
++            ss = getattr(ctx.core, "seen_snap", None)  # RV60 (finding 1): the acted frame keeps exactly the pose the animator saw at the release / switch (the window stores it right after keying)
++            if f == ctx.frame and ss is not None and ss[0] == f and all(c_ in ss[1] for c_ in ctx.controls):  # RV60 (finding 1)
++                tr.mute = True; R.ob.update_tag(); B.set_time(ctx, float(f)); R.restore(ss[1]); R.vl.update(); P, D = R.joint_world()  # RV60 (finding 1)
++                prot[f] = dict(snap=R.snapshot(ctx.controls), P=np.array(P).copy(), D=np.array(D).copy()); continue  # RV60 (finding 1)
++            tr.mute = True; R.ob.update_tag(); B.set_time(ctx, float(f)); R.vl.update(); P, D = R.joint_world()  # RV60 (finding 1)
++            if _holds(P): prot[f] = dict(snap=R.snapshot(ctx.controls), P=np.array(P).copy(), D=np.array(D).copy()); continue  # RV60 (finding 1): the current frame of "Rebuild all" / entry is not an acted frame (no seen pose): it follows the same rule
++            tr.mute = False; R.ob.update_tag(); B.set_time(ctx, float(f)); R.vl.update(); P, D = R.joint_world()  # RV60 (finding 1)
++            if _holds(P): prot[f] = dict(snap=R.snapshot(ctx.controls), P=np.array(P).copy(), D=np.array(D).copy())  # RV60 (finding 1)
++    tr.mute = False; R.ob.update_tag(); R.vl.update()   # RV60 (finding 1)
+     was_muted = False
+     def dense_fn(c_, t):
+         isp = abs(t - round(t)) < 1e-9 and int(round(t)) in prot
+@@ -167,6 +215,10 @@
+         if isp:   # the protected frame: target = the pose as seen
+             p = prot[int(round(t))]; r["snap"] = p["snap"]; r["P"] = p["P"]; r["D"] = p["D"]; r["miss"] = 0.0
+         return r
++    import time as _t  # RV60 (finding 3)
++    T0 = _t.perf_counter(); CACHE = E.__dict__.setdefault("_rv_cache", {})  # RV60 (finding 3): {t: (input hash, solve result)}, in memory only (cleared on undo / file load)
++    if CACHE.get("_controls") != tuple(ctx.controls): CACHE.clear(); CACHE["_controls"] = tuple(ctx.controls)  # RV60 (finding 3)
++    budget = BUDGET_S[0] if getattr(ctx, "what", "") != "continue" else TICK_S[0]; E._rv_pending = False; cst = dict(hit=0, solved=0, deferred=0)  # RV60 (finding 3)
+     allk = {}   # (ctrl, slot, i) -> {frame: value}
+     stats = dict(groups=len(groups), keys=0, protected=sorted(prot), maxoff=0.0)
+     cb = cb_of(core, create=True); fcs = {(fc.data_path, fc.array_index): fc for fc in cb.fcurves}
+@@ -187,7 +239,7 @@
+             if t in prot: row.append("protected")   # the protected pose itself is our own output: only the fact that the frame is protected is an input
+             hs[str(ik(t))] = hashlib.md5(json.dumps(row).encode()).hexdigest()[:12]
+         gk = "%d|%d" % (a, e); old_h = ls.setdefault("fh", {}).get(gk); r_old_any = any(getattr(ctx, "old_rec", {}).get(rec_key(k), {}).get("method") == "LAYER" and getattr(ctx, "old_rec", {}).get(rec_key(k), {}).get("e") == k["e"] and getattr(ctx, "old_rec", {}).get(rec_key(k), {}).get("a") == k["a"] and getattr(ctx, "old_rec", {}).get(rec_key(k), {}).get("old_a") is None for k in ks)
+-        if old_h == hs and r_old_any and n_keys(core) > 0:
++        if old_h == hs and r_old_any and n_keys(core) > 0 and not getattr(E, "_all_dirty", False):  # RV60 (finding 10): after an undo nothing is skipped
+             stats["skipped_groups"] = stats.get("skipped_groups", 0) + 1
+             for k in ks: st["rec"][rec_key(k)] = dict(jn=k["jn"], kind=k["kind"], a=k["a"], b=k["b"], e=k["e"], method="LAYER"); ls["sig"][rec_key(k)] = signature(core, k)
+             continue
+@@ -201,11 +253,25 @@
+             r_old = getattr(ctx, "old_rec", {}).get(rec_key(k))
+             if r_old and r_old.get("method") == "LAYER": clear_range(ctx, min(r_old["a"], r_old.get("old_a", r_old["a"])) - 1, max(r_old.get("e", e), r_old.get("old_e", 0)) + EASE[0] + 1)
+         dense = {}
++        def kh(t):  # RV60 (finding 3): the input hash of a sample (a half / quarter frame: of the two whole frames around it)
++            f0_, f1_ = int(math.floor(t)), int(math.ceil(t))  # RV60 (finding 3)
++            return (hs.get(str(ik(f0_))), hs.get(str(ik(f1_))))  # RV60 (finding 3)
+         def solve_set(ts):
++            todo = []  # RV60 (finding 3)
+             for t in ts:
+                 if t in dense: continue
+-                r = dense_fn(ctx, float(t))
++                ce = CACHE.get(t) if FAST[0] else None  # RV60 (finding 3)
++                if ce is not None and ce[0] == kh(t) and None not in ce[0]: dense[t] = ce[1]; cst["hit"] += 1; continue  # RV60 (finding 3): same inputs, same answer (the solve is history-free)
++                todo.append(t)  # RV60 (finding 3)
++            todo.sort(key=lambda t: (abs(t - ctx.frame) if ctx.frame > -10 ** 5 else 0, t))  # RV60 (finding 3): nearest to the acted frame first
++            for t in todo:  # RV60 (finding 3)
++                if budget > 0 and _t.perf_counter() - T0 > budget:  # RV60 (finding 3): over budget: the previous solve of this frame stands in until a later slice
++                    ce = CACHE.get(t); E._rv_pending = True; cst["deferred"] += 1  # RV60 (finding 3)
++                    if ce is not None: dense[t] = ce[1]  # RV60 (finding 3)
++                    continue  # RV60 (finding 3)
++                r = dense_fn(ctx, float(t)); cst["solved"] += 1  # RV60 (finding 3)
+                 if r is not None: dense[t] = r
++                CACHE[t] = (kh(t), r)  # RV60 (finding 3)
+         def write_group():
+             if partial:
+                 for t in changed: clear_range(ctx, t - 0.5, t + 0.5)
+@@ -235,7 +301,7 @@
+                         v = _offset(slot, r["snap"][ctrl][slot], U)
+                     if slot == 1 and v[0] < 0: v = -v   # V60b: one hemisphere (w >= 0): an offset is small, so no sign flips between neighbouring keys, whatever was keyed before
+                     rows[t] = v
+-                if not partial: rows.setdefault(lo, neutral); rows.setdefault(hi, neutral)
++                if not partial: rows[lo] = neutral.copy(); rows[hi] = neutral.copy()   # RV60 (finding 1): the layer is neutral one frame before and on the first free frame, always (was setdefault: a protected off frame kept its offset and the constant extrapolation carried it to the end of the strip: up to 330 mm on every later frame)
+                 for i in range(n):
+                     if i >= 0 and (dp, i) not in fcs and partial:
+                         for t0_ in (lo, hi): pass
+@@ -248,6 +314,10 @@
+                         kp = fc.keyframe_points.insert(float(t), float(v[i]), options={'FAST'}, keyframe_type='GENERATED'); kp.interpolation = INTERP[0]
+                     fc.update()
+                 stats["maxoff"] = max(stats["maxoff"], max(float(np.abs(v - neutral).max()) for v in rows.values()))
++        if FAST[0]:  # RV60 (finding 3): half / quarter frames solved before with the same inputs are used again (the probe below only adds new ones)
++            for t_ in [x for x in CACHE if isinstance(x, float) and a <= x < e and abs(x - round(x)) > 1e-9]:  # RV60 (finding 3)
++                ce = CACHE[t_]  # RV60 (finding 3)
++                if ce[0] == kh(t_) and None not in ce[0] and ce[1] is not None: dense[t_] = ce[1]; cst["hit"] += 1  # RV60 (finding 3)
+         solve_set(changed if partial else samples); dense_all.update(dense)
+         if not dense: continue
+         write_group(); tr.mute = False; R.ob.update_tag(); R.vl.update()
+@@ -270,6 +340,8 @@
+                 tr.mute = True; R.vl.update(); solve_set(bad); dense_all.update(dense); write_group(); tr.mute = False; R.ob.update_tag(); R.vl.update()
+         for k in ks:
+             st["rec"][rec_key(k)] = dict(jn=k["jn"], kind=k["kind"], a=k["a"], b=k["b"], e=k["e"], method="LAYER"); ls["sig"][rec_key(k)] = signature(core, k)
++        if cst["deferred"] > cst.get("_d0", 0): ls["fh"].pop(gk, None)  # RV60 (finding 3): a group with frames left over is not "up to date": the next slice must not skip it
++        cst["_d0"] = cst["deferred"]  # RV60 (finding 3)
+         stats["solved_samples"] = stats.get("solved_samples", 0) + len(dense)
+     # the layer is on again (unless the animator had it off: we keep what they chose)
+     tr.mute = False; R.ob.update_tag(); R.vl.update()
+@@ -281,7 +353,7 @@
+         worst_mm = max(worst_mm, e_)
+         for jn, p in r["pins"].items():
+             if p["loc"] is not None and jn != R.S.names[0]: worst_hold = max(worst_hold, float(np.linalg.norm(R.to_world(P[R.S.idx[jn]]) - R.to_world(p["loc"])) * 1e3))
+-    stats.update(worst_samples=sorted(errs, reverse=True)[:6], visible_vs_solve_max_mm=worst_mm, hold_max_mm=worst_hold, samples=len(dense_all), layer_keys=n_keys(core))
++    stats.update(worst_samples=sorted(errs, reverse=True)[:6], visible_vs_solve_max_mm=worst_mm, hold_max_mm=worst_hold, samples=len(dense_all), layer_keys=n_keys(core), cache=cst, pending=bool(getattr(E, "_rv_pending", False)))  # RV60 (finding 3)
+     rep.update(stats); return rep
+ 
+ 
+@@ -330,6 +402,7 @@
+ def dirty_contacts(core):
+     """contacts whose signature differs from the one stored at the last build (or that have no layer keys yet)"""
+     E = core.contacts; st = E.load(); sig = st.get("layer", {}).get("sig", {}); out = []
++    if getattr(E, "_all_dirty", False) and layer_parts(core)[0] is not None: return list(E.holding())  # RV60 (finding 10)
+     for c in E.holding():
+         if sig.get(rec_key(c)) != signature(core, c): out.append(c)
+     return out

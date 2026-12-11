@@ -1,0 +1,335 @@
+{
+ "kind": "rigify",
+ "scenario": "overlap",
+ "code": "<work>/window/v6_0/code",
+ "mech": "LAYER",
+ "joints": {
+  "hips": "hips",
+  "chest": "spine2",
+  "head": "head",
+  "lhand": "hand_L",
+  "rhand": "hand_R",
+  "lfoot": "foot_L",
+  "rfoot": "foot_R"
+ },
+ "log": [
+  {
+   "label": "PIN_LOC foot_L",
+   "frame": 1,
+   "s": 1.63,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 40.0,
+   "scope": [
+    [
+     "foot_L",
+     "loc",
+     1,
+     null
+    ],
+    [
+     "foot_L",
+     "loc",
+     1,
+     null
+    ]
+   ],
+   "out": "foot_L: PIN location ON"
+  },
+  {
+   "label": "pose hips",
+   "frame": 5,
+   "s": 1.94,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 1.0,
+   "scope": [
+    [
+     "foot_L",
+     "loc",
+     1,
+     null
+    ]
+   ],
+   "out": "1.7925173999974504"
+  },
+  {
+   "label": "PIN_LOC foot_R",
+   "frame": 8,
+   "s": 8.67,
+   "other_key_poses_worst_mm": 75.05,
+   "at": 40.0,
+   "scope": [
+    [
+     "foot_L",
+     "loc",
+     1,
+     null
+    ],
+    [
+     "foot_R",
+     "loc",
+     8,
+     null
+    ],
+    [
+     "foot_R",
+     "loc",
+     8,
+     null
+    ]
+   ],
+   "out": "foot_R: PIN location ON"
+  },
+  {
+   "label": "pose hips",
+   "frame": 11,
+   "s": 6.43,
+   "other_key_poses_worst_mm": 0.05,
+   "at": 5.0,
+   "scope": [
+    [
+     "foot_L",
+     "loc",
+     1,
+     null
+    ],
+    [
+     "foot_R",
+     "loc",
+     8,
+     null
+    ]
+   ],
+   "out": "6.24215930000355"
+  },
+  {
+   "label": "PIN_LOC foot_L",
+   "frame": 14,
+   "s": 6.13,
+   "other_key_poses_worst_mm": 0.05,
+   "at": 5.0,
+   "scope": [
+    [
+     "foot_L",
+     "loc",
+     1,
+     14
+    ],
+    [
+     "foot_R",
+     "loc",
+     8,
+     null
+    ]
+   ],
+   "out": "foot_L: PIN location off"
+  },
+  {
+   "label": "pose foot_L",
+   "frame": 17,
+   "s": 6.13,
+   "other_key_poses_worst_mm": 0.05,
+   "at": 5.0,
+   "scope": [
+    [
+     "foot_R",
+     "loc",
+     8,
+     null
+    ],
+    [
+     "foot_L",
+     "loc",
+     1,
+     14
+    ]
+   ],
+   "out": "6.001194500000565"
+  },
+  {
+   "label": "pose hips",
+   "frame": 19,
+   "s": 4.5,
+   "other_key_poses_worst_mm": 43.19,
+   "at": 17.0,
+   "scope": [
+    [
+     "foot_R",
+     "loc",
+     8,
+     null
+    ],
+    [
+     "foot_L",
+     "loc",
+     1,
+     14
+    ]
+   ],
+   "out": "4.374843700003112"
+  },
+  {
+   "label": "PIN_LOC foot_R",
+   "frame": 22,
+   "s": 1.5,
+   "other_key_poses_worst_mm": 56.59,
+   "at": 40.0,
+   "scope": [
+    [
+     "foot_R",
+     "loc",
+     8,
+     22
+    ],
+    [
+     "foot_L",
+     "loc",
+     1,
+     14
+    ]
+   ],
+   "out": "foot_R: PIN location off"
+  },
+  {
+   "label": "pose spine2",
+   "frame": 26,
+   "s": 1.59,
+   "other_key_poses_worst_mm": 1.24,
+   "at": 19.0,
+   "scope": [
+    [
+     "foot_L",
+     "loc",
+     1,
+     14
+    ],
+    [
+     "foot_R",
+     "loc",
+     8,
+     22
+    ]
+   ],
+   "out": "1.4192363000038313"
+  }
+ ],
+ "contacts": [
+  [
+   "foot_L",
+   "loc",
+   1,
+   14,
+   13
+  ],
+  [
+   "foot_R",
+   "loc",
+   8,
+   22,
+   21
+  ]
+ ],
+ "holds": {
+  "foot_L loc 1-14": {
+   "whole": [
+    0.144,
+    11
+   ],
+   "quarter": [
+    0.168,
+    12.5
+   ]
+  },
+  "foot_R loc 8-22": {
+   "whole": [
+    0.983,
+    17
+   ],
+   "quarter": [
+    0.983,
+    17
+   ]
+  }
+ },
+ "pops": {
+  "foot_L loc out@14": {
+   "step": 1.4,
+   "median_around": 36.0
+  },
+  "foot_R loc in@8": {
+   "step": 0.4,
+   "median_around": 14.1
+  },
+  "foot_R loc out@22": {
+   "step": 11.0,
+   "median_around": 10.7
+  }
+ },
+ "layer_effect_outside_contacts_mm": 19.3,
+ "layer_effect_at_key_frames_mm": {
+  "1.0": 0.0,
+  "5.0": 0.4,
+  "8.0": 0.5,
+  "11.0": 4.8,
+  "14.0": 8.0,
+  "17.0": 11.6,
+  "19.0": 16.4,
+  "22.0": 19.3,
+  "26.0": 19.2,
+  "40.0": 19.3
+ },
+ "counts": {
+  "EXTREME": 1277,
+  "KEYFRAME": 227,
+  "contact-prop KEYFRAME": 4
+ },
+ "layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "RIG BIPED Light Puppet Contacts",
+  "keys": 1088,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "RIG BIPED Light Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "rebuild_s": 0.08,
+ "repeat_changes": {
+  "animator": 0,
+  "layer": 0
+ },
+ "repeat_visible_change_mm": 0.0,
+ "removal": {
+  "layer": {
+   "track": false,
+   "mute": null,
+   "strip": null,
+   "action": null,
+   "keys": 0,
+   "blend": "COMBINE",
+   "tracks": [],
+   "puppet_actions": []
+  },
+  "animator_rows": 4,
+  "non_contact_rows": [],
+  "key_poses_vs_seen_mm": {
+   "1.0": 0.0,
+   "5.0": 0.4,
+   "8.0": 0.5,
+   "11.0": 4.8,
+   "14.0": 8.0,
+   "17.0": 11.6,
+   "19.0": 16.4,
+   "22.0": 19.3,
+   "26.0": 19.2,
+   "40.0": 19.3
+  }
+ }
+}

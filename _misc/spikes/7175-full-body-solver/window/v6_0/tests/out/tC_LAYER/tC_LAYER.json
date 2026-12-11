@@ -1,0 +1,44 @@
+{
+ "method": "LAYER",
+ "start": {
+  "contact": [
+   15,
+   40
+  ],
+  "hold_mm": 0.099,
+  "counts": {
+   "user": 1030,
+   "generated": 0,
+   "contact": 2,
+   "extreme": 910,
+   "layer": 2601
+  }
+ },
+ "retime_keys_moved": 552,
+ "after_retime_contact": [
+  21,
+  46,
+  45
+ ],
+ "retime_hold_vs_old_plant_new_frames_mm_before_reentry": 144.42,
+ "reentry_msgs": [],
+ "plant_moved_mm": 0.0,
+ "after_reentry_hold_mm_vs_reread_plant": 0.115,
+ "after_reentry_hold_by_frame": {},
+ "marker_vs_joint_at_first_frame_mm": 0.0052,
+ "loose_note": {},
+ "enter_rebuild": true,
+ "after_reentry_counts": {
+  "user": 1030,
+  "generated": 0,
+  "contact": 2,
+  "extreme": 910,
+  "layer": 2601
+ },
+ "after_next_puppet_action_hold_mm": 0.066,
+ "breakdown_hold_mm": 119.389,
+ "breakdown_joint_change_max_mm": 135.7,
+ "breakdown_loose_after_reentry": {},
+ "keys_per_bone_t06": 90,
+ "keys_per_bone_t12_generated": 0
+}

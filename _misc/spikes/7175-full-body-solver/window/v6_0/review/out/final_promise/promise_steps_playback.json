@@ -1,0 +1,55 @@
+{
+ "scene": "steps",
+ "mode": "playback",
+ "file_layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 2832,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "file_counts": {
+  "EXTREME": 1750,
+  "contact-prop KEYFRAME": 6
+ },
+ "entry_s": 0.047,
+ "entry_changed_animator_values": 0,
+ "entry_changed_layer_values": 0,
+ "entry_rebuild_report": null,
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   12,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   18,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   22,
+   21
+  ]
+ ],
+ "loose_on_entry": {},
+ "playback_without_addon_max_mm": 0.0
+}

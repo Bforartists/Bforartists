@@ -1,0 +1,14 @@
+{
+ "kind": "plain",
+ "generated_keys_left": 0,
+ "frame_set_ms_off": 0.12,
+ "hold_off_max_mm": 99.03,
+ "frame_set_ms_live": 17.25,
+ "live_solve_ms_per_solved_frame": 33.53,
+ "hold_live_max_mm": 0.013,
+ "scrub_order_max_diff_mm": 0.0,
+ "tip_raw_vs_live_at_12_mm": 44.93,
+ "keyed_value_is_live_not_raw": false,
+ "render": "ran, frames seen by render_pre: [(10, 0.2613), (11, 0.264), (12, 0.2624)]",
+ "plain_blender_hold_max_mm": 99.03
+}

@@ -1,0 +1,260 @@
+{
+ "kind": "plain",
+ "scenario": "row",
+ "code": "<work>/window/v6_0/code",
+ "mech": "KEYS",
+ "joints": {
+  "hips": "mixamorig:Hips",
+  "chest": "mixamorig:Spine2",
+  "head": "mixamorig:Head",
+  "lhand": "mixamorig:LeftHand",
+  "rhand": "mixamorig:RightHand",
+  "lfoot": "mixamorig:LeftFoot",
+  "rfoot": "mixamorig:RightFoot"
+ },
+ "log": [
+  {
+   "label": "pose Hips",
+   "frame": 1,
+   "s": 0.06,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 40.0,
+   "scope": [],
+   "out": "0.009881099991616793"
+  },
+  {
+   "label": "PIN_LOC LeftFoot",
+   "frame": 3,
+   "s": 33.0,
+   "other_key_poses_worst_mm": 92.12,
+   "at": 40.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     3,
+     null
+    ]
+   ],
+   "out": "LeftFoot: PIN location ON"
+  },
+  {
+   "label": "pose Hips",
+   "frame": 6,
+   "s": 1.83,
+   "other_key_poses_worst_mm": 299.46,
+   "at": 22.5,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     3,
+     null
+    ]
+   ],
+   "out": "1.7421518999908585"
+  },
+  {
+   "label": "PIN_LOC LeftFoot",
+   "frame": 9,
+   "s": 0.25,
+   "other_key_poses_worst_mm": 11.47,
+   "at": 2.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     3,
+     9
+    ]
+   ],
+   "out": "LeftFoot: PIN location off"
+  },
+  {
+   "label": "pose LeftFoot",
+   "frame": 10,
+   "s": 0.07,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 1.0,
+   "scope": [],
+   "out": "0.014538100003846921"
+  },
+  {
+   "label": "PIN_LOC LeftFoot",
+   "frame": 12,
+   "s": 2.08,
+   "other_key_poses_worst_mm": 183.23,
+   "at": 40.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     12,
+     null
+    ]
+   ],
+   "out": "LeftFoot: PIN location ON"
+  },
+  {
+   "label": "pose Hips",
+   "frame": 15,
+   "s": 1.43,
+   "other_key_poses_worst_mm": 183.25,
+   "at": 43.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     12,
+     null
+    ]
+   ],
+   "out": "1.3620011000020895"
+  },
+  {
+   "label": "PIN_LOC LeftFoot",
+   "frame": 18,
+   "s": 0.24,
+   "other_key_poses_worst_mm": 52.5,
+   "at": 11.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     12,
+     18
+    ]
+   ],
+   "out": "LeftFoot: PIN location off"
+  },
+  {
+   "label": "pose Spine2",
+   "frame": 22,
+   "s": 0.1,
+   "other_key_poses_worst_mm": 59.55,
+   "at": 23.0,
+   "scope": [],
+   "out": "0.023570400007884018"
+  }
+ ],
+ "contacts": [
+  [
+   "LeftFoot",
+   "loc",
+   3,
+   9,
+   8
+  ],
+  [
+   "LeftFoot",
+   "loc",
+   12,
+   18,
+   17
+  ]
+ ],
+ "holds": {
+  "LeftFoot loc 3-9": {
+   "whole": [
+    42.827,
+    8
+   ],
+   "quarter": [
+    42.827,
+    8
+   ]
+  },
+  "LeftFoot loc 12-18": {
+   "whole": [
+    1.613,
+    17
+   ],
+   "quarter": [
+    1.613,
+    17
+   ]
+  }
+ },
+ "pops": {
+  "LeftFoot loc in@3": {
+   "step": 16.6,
+   "median_around": 22.0
+  },
+  "LeftFoot loc out@9": {
+   "step": 14.4,
+   "median_around": 30.3
+  },
+  "LeftFoot loc in@12": {
+   "step": 44.9,
+   "median_around": 10.3
+  },
+  "LeftFoot loc out@18": {
+   "step": 3.2,
+   "median_around": 3.0
+  }
+ },
+ "counts": {
+  "EXTREME": 590,
+  "KEYFRAME": 250,
+  "GENERATED": 212,
+  "contact-prop KEYFRAME": 4
+ },
+ "layer": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "rebuild_s": 0.71,
+ "repeat_changes": {
+  "animator": 716,
+  "layer": 0
+ },
+ "repeat_visible_change_mm": 83.52,
+ "removal": {
+  "layer": {
+   "track": false,
+   "mute": null,
+   "strip": null,
+   "action": null,
+   "keys": 0,
+   "blend": "COMBINE",
+   "tracks": [],
+   "puppet_actions": []
+  },
+  "animator_rows": 4,
+  "non_contact_rows": [],
+  "key_poses_vs_seen_mm": {
+   "1.0": 0.0,
+   "2.0": 0.0,
+   "3.0": 0.0,
+   "3.5": 0.0,
+   "4.5": 0.0,
+   "5.5": 0.0,
+   "6.0": 0.0,
+   "6.5": 0.0,
+   "7.0": 0.0,
+   "8.0": 0.0,
+   "9.0": 0.0,
+   "10.0": 0.0,
+   "11.0": 0.0,
+   "12.0": 0.0,
+   "12.5": 0.0,
+   "13.0": 0.0,
+   "15.0": 0.0,
+   "17.0": 0.0,
+   "18.0": 0.0,
+   "18.5": 0.0,
+   "22.0": 0.0,
+   "23.0": 0.0,
+   "29.0": 0.0,
+   "40.0": 0.0,
+   "43.0": 0.0,
+   "44.0": 0.0
+  }
+ }
+}

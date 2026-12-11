@@ -1,0 +1,105 @@
+{
+ "method": "HOLDER",
+ "kind": "plain",
+ "build_s": 4.2,
+ "contacts": [
+  [
+   "LeftFoot",
+   1,
+   12,
+   11,
+   "HOLDER"
+  ],
+  [
+   "RightHand",
+   5,
+   18,
+   17,
+   "HOLDER"
+  ],
+  [
+   "RightFoot",
+   10,
+   22,
+   21,
+   "HOLDER"
+  ]
+ ],
+ "counts": {
+  "user": 1550,
+  "generated": 44,
+  "contact": 6,
+  "extreme": 1300,
+  "layer": 0
+ },
+ "hold": {
+  "LeftFoot": {
+   "whole_max": 0.002,
+   "sub_max": 0.002
+  },
+  "RightHand": {
+   "whole_max": 0.0,
+   "sub_max": 0.001
+  },
+  "RightFoot": {
+   "whole_max": 0.002,
+   "sub_max": 0.002
+  }
+ },
+ "pops": {
+  "LeftFoot": {
+   "pop_in": 0.67,
+   "pop_out": 11.28
+  },
+  "RightHand": {
+   "pop_in": 12.77,
+   "pop_out": 9.78
+  },
+  "RightFoot": {
+   "pop_in": 7.83,
+   "pop_out": 5.25
+  }
+ },
+ "held_vs_raw_in_contact_max_mm": 20.4,
+ "jitter_max_deg": 7.355,
+ "keypose_change_by_write_down_mm": {
+  "1": 0.0,
+  "1_at": null,
+  "1_self": 0.0029,
+  "5": 0.0,
+  "5_at": 1,
+  "5_self": 0.0003,
+  "10": 0.0,
+  "10_at": 1,
+  "10_self": 0.0036,
+  "12": 0.0,
+  "12_at": 1,
+  "12_self": 1.2029,
+  "18": 0.0,
+  "18_at": 1,
+  "18_self": 0.0197,
+  "22": 0.0,
+  "22_at": 1,
+  "22_self": 2.6361,
+  "32": 0.0,
+  "32_at": 1,
+  "32_self": 0.0
+ },
+ "idempotent_curve_values_differ": 0,
+ "playback_identical_mm": 0.0,
+ "objects": [
+  "PuppetContact_mixamorig_LeftFoot_1",
+  "PuppetContact_mixamorig_RightFoot_10",
+  "PuppetContact_mixamorig_RightHand_5"
+ ],
+ "counts_final": {
+  "user": 1550,
+  "generated": 80,
+  "contact": 6,
+  "extreme": 1300,
+  "layer": 0
+ },
+ "item1_other_curve_values_differ": 0,
+ "item1_layer_values_differ": 0,
+ "item1_left_foot_drift_mm": 0.0
+}

@@ -1,0 +1,95 @@
+{
+ "scene": "steps",
+ "op": "rotkey",
+ "policy": "MANUAL",
+ "code": "<work>/window/v6_0/code",
+ "contacts_before": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   12
+  ],
+  [
+   "mixamorig:RightHand",
+   5,
+   18
+  ],
+  [
+   "mixamorig:RightFoot",
+   10,
+   22
+  ]
+ ],
+ "edit_frame": 5.0,
+ "animator_values_changed_by_the_edit": 7,
+ "layer_values_changed_by_the_edit": 0,
+ "normal_mode_ticks": 0,
+ "normal_mode_s": 0.0,
+ "animator_values_changed_in_normal_mode_by_tool": 0,
+ "holds_before_entry": {
+  "LeftFoot 1-12": [
+   0.822,
+   1.5
+  ],
+  "RightHand 5-18": [
+   96.989,
+   13.75
+  ],
+  "RightFoot 10-22": [
+   0.244,
+   16.25
+  ]
+ },
+ "entry_s": 0.03,
+ "animator_values_changed_by_entry": 0,
+ "contacts_after": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   12
+  ],
+  [
+   "mixamorig:RightHand",
+   5,
+   18
+  ],
+  [
+   "mixamorig:RightFoot",
+   10,
+   22
+  ]
+ ],
+ "loose": {
+  "('mixamorig:RightHand', 'loc', 5)": [
+   97.3,
+   10
+  ]
+ },
+ "holds_after_entry": {
+  "LeftFoot 1-12": [
+   0.822,
+   1.5
+  ],
+  "RightHand 5-18": [
+   96.989,
+   13.75
+  ],
+  "RightFoot 10-22": [
+   0.244,
+   16.25
+  ]
+ },
+ "marker_vs_joint_first_frame_mm": [
+  0.0,
+  0.421,
+  0.0
+ ],
+ "key_poses_vs_seen_before_edit_mm": {
+  "1.0": 0.0,
+  "10.0": 0.0,
+  "12.0": 0.0,
+  "18.0": 0.0,
+  "22.0": 0.0,
+  "32.0": 0.0
+ }
+}

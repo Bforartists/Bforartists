@@ -1,0 +1,149 @@
+{
+ "kind": "plain",
+ "method": "LAYER",
+ "start": "fk",
+ "steps": {
+  "1_pin_left_foot": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     40
+    ],
+    "whole": 0.337,
+    "method": "LAYER"
+   }
+  },
+  "2_hips_moving": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     40
+    ],
+    "whole": 0.529,
+    "method": "LAYER"
+   }
+  },
+  "3_swap_feet": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     11
+    ],
+    "whole": 0.528,
+    "method": "LAYER"
+   },
+   "RightFoot@12": {
+    "frames": [
+     12,
+     21
+    ],
+    "whole": 0.149,
+    "method": "LAYER"
+   }
+  },
+  "4_leave_tool_edits": {
+   "curve_values_differ_vs_before": 259,
+   "layer_keys_unchanged": true
+  },
+  "4b_hold_after_edits_before_entry": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     15
+    ],
+    "whole": 19.919,
+    "method": "LAYER"
+   },
+   "RightFoot@16": {
+    "frames": [
+     16,
+     25
+    ],
+    "whole": 173.87,
+    "method": null
+   }
+  },
+  "5_reentry": {
+   "contacts": [
+    [
+     "LeftFoot",
+     1,
+     16,
+     15
+    ],
+    [
+     "RightFoot",
+     16,
+     26,
+     25
+    ]
+   ],
+   "animator_curve_values_changed_by_entering": 0,
+   "holds_after_entry": {
+    "LeftFoot@1": {
+     "frames": [
+      1,
+      15
+     ],
+     "whole": 0.301,
+     "method": "LAYER"
+    },
+    "RightFoot@16": {
+     "frames": [
+      16,
+      25
+     ],
+     "whole": 0.417,
+     "method": "LAYER"
+    }
+   },
+   "loose": {},
+   "marker_vs_joint_mm": 0.0328
+  },
+  "6_two_more_poses": {
+   "earlier_key_pose_change_mm": {
+    "1": 0.029,
+    "6": 0.0,
+    "12": 8.92,
+    "18": 13.557,
+    "26": 0.075
+   },
+   "holds": {
+    "LeftFoot@1": {
+     "frames": [
+      1,
+      15
+     ],
+     "whole": 0.862,
+     "method": "LAYER"
+    },
+    "RightFoot@16": {
+     "frames": [
+      16,
+      25
+     ],
+     "whole": 0.417,
+     "method": "LAYER"
+    },
+    "LeftFoot@30": {
+     "frames": [
+      30,
+      33
+     ],
+     "whole": 0.546,
+     "method": "LAYER"
+    }
+   },
+   "generated_and_layer_keys_after_repeat_rebuild": [
+    0,
+    4015,
+    0,
+    4015,
+    0,
+    4015
+   ]
+  }
+ },
+ "build_s_steps_1_to_3": 44.1,
+ "playback_identical_mm": 0.0
+}

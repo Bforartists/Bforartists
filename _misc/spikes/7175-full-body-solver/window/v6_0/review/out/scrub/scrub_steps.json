@@ -1,0 +1,18 @@
+{
+ "scene": "steps",
+ "tick_ms_median_max": [
+  0.8,
+  1.09
+ ],
+ "read_ms_median_max": [
+  0.24,
+  0.33
+ ],
+ "pins_same_both_orders": true,
+ "frames_with_contact_pins": 21,
+ "markers_mm": [
+  0.0,
+  0.416,
+  0.0
+ ]
+}

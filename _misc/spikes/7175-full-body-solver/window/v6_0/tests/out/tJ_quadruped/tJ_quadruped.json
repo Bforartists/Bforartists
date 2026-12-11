@@ -1,0 +1,20 @@
+{
+ "tag": "quadruped",
+ "prepare_s": 0.03,
+ "joints": 36,
+ "joint_drag": "ok (DEF-front_foot.R)",
+ "skin_drag": "not run: needs a region and a mouse ray (window)",
+ "contact": [
+  [
+   3,
+   12,
+   11,
+   "LAYER"
+  ]
+ ],
+ "hold_max_mm": 0.734,
+ "layer_keys": 1700,
+ "after_removal_layer_track_present": false,
+ "animator_curve_values_differ_after_removal_vs_before_contact": 90,
+ "blend_type_restored": "COMBINE"
+}

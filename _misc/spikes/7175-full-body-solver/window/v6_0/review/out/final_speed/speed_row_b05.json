@@ -1,0 +1,129 @@
+{
+ "scenario": "row",
+ "patched": true,
+ "opt": {
+  "budget": "0.5",
+  "fast": "1",
+  "tag": "b05"
+ },
+ "actions": [
+  {
+   "label": "pose hips",
+   "frame": 1,
+   "return_s": 0.06,
+   "near_hold_mm": 0.0,
+   "cache": null,
+   "pending": null,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0
+  },
+  {
+   "label": "P foot on",
+   "frame": 3,
+   "return_s": 0.64,
+   "near_hold_mm": 0.14,
+   "cache": {
+    "hit": 0,
+    "solved": 9,
+    "deferred": 58,
+    "_d0": 58
+   },
+   "pending": true,
+   "slices": 39,
+   "slice_max_s": 1.223,
+   "slices_total_s": 31.38,
+   "final_hold_mm": 0.72
+  },
+  {
+   "label": "pose hips",
+   "frame": 6,
+   "return_s": 0.82,
+   "near_hold_mm": 0.63,
+   "cache": {
+    "hit": 2,
+    "solved": 10,
+    "deferred": 62,
+    "_d0": 62
+   },
+   "pending": true,
+   "slices": 49,
+   "slice_max_s": 1.355,
+   "slices_total_s": 40.93,
+   "final_hold_mm": 0.96
+  },
+  {
+   "label": "pose hips",
+   "frame": 7,
+   "return_s": 0.84,
+   "near_hold_mm": 0.26,
+   "cache": {
+    "hit": 3,
+    "solved": 11,
+    "deferred": 67,
+    "_d0": 67
+   },
+   "pending": true,
+   "slices": 55,
+   "slice_max_s": 1.381,
+   "slices_total_s": 38.84,
+   "final_hold_mm": 0.96
+  },
+  {
+   "label": "pose chest",
+   "frame": 12,
+   "return_s": 0.86,
+   "near_hold_mm": 10.68,
+   "cache": {
+    "hit": 2,
+    "solved": 11,
+    "deferred": 82,
+    "_d0": 82
+   },
+   "pending": true,
+   "slices": 63,
+   "slice_max_s": 1.448,
+   "slices_total_s": 47.23,
+   "final_hold_mm": 0.94
+  },
+  {
+   "label": "P foot off",
+   "frame": 9,
+   "return_s": 0.29,
+   "near_hold_mm": 0.24,
+   "cache": {
+    "hit": 1,
+    "solved": 9,
+    "deferred": 0,
+    "_d0": 0
+   },
+   "pending": false,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0.41
+  },
+  {
+   "label": "pose foot",
+   "frame": 10,
+   "return_s": 0.19,
+   "near_hold_mm": 0.11,
+   "cache": {
+    "hit": 6,
+    "solved": 4,
+    "deferred": 0,
+    "_d0": 0
+   },
+   "pending": false,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0.4
+  }
+ ],
+ "full_rebuild_s": 0.26,
+ "vs_full_rebuild_visible_max_mm": 0.1464,
+ "vs_full_rebuild_layer_values": 10,
+ "holds_after_full": 0.4
+}
