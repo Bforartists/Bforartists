@@ -1,0 +1,451 @@
+{
+ "title": "T11 tangent handles: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "paths exist: ['PLAIN ARMATURE A:mixamorig:Hips.head', 'PLAIN ARMATURE A:mixamorig:LeftForeArm.tip', 'Ball']",
+   "ok": true,
+   "value": 3,
+   "note": ""
+  },
+  {
+   "name": "A PLAIN ARMATURE A:mixamorig:Hips.head key 7: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.006091038165237117,
+   "note": ""
+  },
+  {
+   "name": "A PLAIN ARMATURE A:mixamorig:Hips.head key 7: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.006091038165237117,
+   "note": ""
+  },
+  {
+   "name": "A PLAIN ARMATURE A:mixamorig:Hips.head key 13: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.007837049297422318,
+   "note": ""
+  },
+  {
+   "name": "A PLAIN ARMATURE A:mixamorig:Hips.head key 13: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.007901360661976348,
+   "note": ""
+  },
+  {
+   "name": "A PLAIN ARMATURE A:mixamorig:Hips.head key 19: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.007364214729672896,
+   "note": ""
+  },
+  {
+   "name": "A PLAIN ARMATURE A:mixamorig:Hips.head key 19: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0072973334171702,
+   "note": ""
+  },
+  {
+   "name": "A PLAIN ARMATURE A:mixamorig:Hips.head: tested 3 keys",
+   "ok": true,
+   "value": 3,
+   "note": ""
+  },
+  {
+   "name": "A Ball key 3: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0026023803634160833,
+   "note": ""
+  },
+  {
+   "name": "A Ball key 3: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0026023803634160833,
+   "note": ""
+  },
+  {
+   "name": "A Ball key 5: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0004868486542195569,
+   "note": ""
+  },
+  {
+   "name": "A Ball key 5: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0004868486542195569,
+   "note": ""
+  },
+  {
+   "name": "A Ball key 7: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "A Ball key 7: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "A Ball: tested 3 keys",
+   "ok": true,
+   "value": 3,
+   "note": ""
+  },
+  {
+   "name": "A forward model at the key values == cached key point (mm)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "A forward model (convert_local_to_pose) vs the cached pose (mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: only driving channels changed (3)",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     1
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: key times and key values bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: all handle TIMES bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: every other channel (and bone) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: AUTO / AUTO_CLAMPED -> both handles ALIGNED (was ('AUTO_CLAMPED', 'AUTO_CLAMPED'))",
+   "ok": true,
+   "value": [
+    "ALIGNED",
+    "ALIGNED"
+   ],
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: the handle dot lands on the target (mm)",
+   "ok": true,
+   "value": 8.194514214971348e-05,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: the path still passes through the key (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: the path moved near the key (arc edit works) (max m)",
+   "ok": true,
+   "value": 0.03899991292691164,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: ALIGNED mirror keeps the slopes equal (per channel)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: cancel exact (all f-curves)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:Hips.head: cancel: cache back to the original path",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B Ball: only driving channels changed (3)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ],
+    [
+     "location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "B Ball: key times and key values bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B Ball: all handle TIMES bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B Ball: every other channel (and bone) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B Ball: AUTO / AUTO_CLAMPED -> both handles ALIGNED (was ('AUTO_CLAMPED', 'AUTO_CLAMPED'))",
+   "ok": true,
+   "value": [
+    "ALIGNED",
+    "ALIGNED"
+   ],
+   "note": ""
+  },
+  {
+   "name": "B Ball: the handle dot lands on the target (mm)",
+   "ok": true,
+   "value": 6.12747634697318e-05,
+   "note": ""
+  },
+  {
+   "name": "B Ball: the path still passes through the key (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B Ball: the path moved near the key (arc edit works) (max m)",
+   "ok": true,
+   "value": 0.03290615299683698,
+   "note": ""
+  },
+  {
+   "name": "B Ball: ALIGNED mirror keeps the slopes equal (per channel)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B Ball: cancel exact (all f-curves)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "B Ball: cancel: cache back to the original path",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: only driving channels changed (4)",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion",
+     0
+    ],
+    [
+     "pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion",
+     1
+    ],
+    [
+     "pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion",
+     2
+    ],
+    [
+     "pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion",
+     3
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: key times and key values bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: all handle TIMES bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: every other channel (and bone) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: AUTO / AUTO_CLAMPED -> both handles ALIGNED (was ('AUTO_CLAMPED', 'AUTO_CLAMPED'))",
+   "ok": true,
+   "value": [
+    "ALIGNED",
+    "ALIGNED"
+   ],
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip (AIM): the handle tip points at the mouse target (deg)",
+   "ok": true,
+   "value": 4.7536104815230715e-06,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip (AIM): the tip tangent moved toward the target (19.41 -> 0.00 deg)",
+   "ok": true,
+   "value": [
+    19.40643528847629,
+    4.7536104815230715e-06
+   ],
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: the path still passes through the key (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: the path moved near the key (arc edit works) (max m)",
+   "ok": true,
+   "value": 0.034653843422513576,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: ALIGNED mirror keeps the slopes equal (per channel)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: cancel exact (all f-curves)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "B PLAIN ARMATURE A:mixamorig:LeftForeArm.tip: cancel: cache back to the original path",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "C set_handle_type(FREE) changed 3 key(s) on the driving channels",
+   "ok": true,
+   "value": [
+    "FREE",
+    "FREE"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C FREE: the left handle did not move (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "C FREE: types after the drag ('FREE', 'FREE')",
+   "ok": true,
+   "value": [
+    "FREE",
+    "FREE"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C FREE: cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "C set_handle_type(VECTOR) changed 3 key(s) on the driving channels",
+   "ok": true,
+   "value": [
+    "VECTOR",
+    "VECTOR"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C VECTOR: the left handle did not move (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "C VECTOR: types after the drag ('VECTOR', 'FREE')",
+   "ok": true,
+   "value": [
+    "VECTOR",
+    "FREE"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C VECTOR: cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "D path_edit operator changed only handle values",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "D one undo restores every key exactly",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "D redo gives the edit back exactly",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "no hidden scene left",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

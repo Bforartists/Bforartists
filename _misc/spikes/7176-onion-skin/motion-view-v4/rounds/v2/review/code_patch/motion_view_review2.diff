@@ -1,0 +1,714 @@
+--- code/motion_view/__init__.py
++++ review/code_patch/motion_view/__init__.py
+@@ -86,7 +86,7 @@
+ 
+ class MV_Settings(bpy.types.PropertyGroup):
+     enabled: BoolProperty(name="Motion View", description="The runtime switch behind Onion Skin and Motion Paths. Off means nothing runs: no handler, no timer, no drawing", default=False, update=_enabled_update)
+-    range_mode: EnumProperty(name="Cache range", items=[('SCENE', "Scene / preview range", "Cache the whole playback range"), ('AROUND', "Around the playhead", "Cache only a window around the current frame")], default=DF['range_mode'], update=_touch)
++    range_mode: EnumProperty(name="Cache Range", items=[('SCENE', "Scene / Preview Range", "Cache the whole playback range"), ('AROUND', "Around the Playhead", "Cache only a window around the current frame")], default=DF['range_mode'], update=_touch)   # REVIEW2: Title Case (shown in the sidebar)
+     around: IntProperty(name="Frames each side", default=DF['around'], min=2, max=500, update=_touch)
+     budget_mb: FloatProperty(name="Memory budget (MB)", description="Ghost shapes farthest from the playhead are dropped first when the cache is above this", default=DF['budget_mb'], min=8.0, max=8192.0, update=_touch)
+     eval_method: EnumProperty(name="Filling method", items=[('HIDDEN', "Hidden scene (default)", "Evaluates other frames in a short-lived hidden scene: the playhead never moves and no frame-change handler fires"), ('PLAYHEAD', "Move the playhead", "Sets the real frame and restores it (tests only: fires handlers, may flicker)")], default='HIDDEN', update=_touch)
+@@ -96,7 +96,7 @@
+     ghost_before: IntProperty(name="Before", default=DF['ghost_before'], min=0, max=12, update=_touch)
+     ghost_after: IntProperty(name="After", default=DF['ghost_after'], min=0, max=12, update=_touch)
+     ghost_step: IntProperty(name="Frame Step", default=DF['ghost_step'], min=1, max=60, update=_touch)
+-    ghost_keys_of: EnumProperty(name="Keys of", items=[('ALL', "Whole character", ""), ('SELECTED', "Selected bones", "")], default=DF['ghost_keys_of'], update=_touch)
++    ghost_keys_of: EnumProperty(name="Keys of", items=[('ALL', "Whole Character", "Ghosts at the keys of any bone"), ('SELECTED', "Selected Bones", "Ghosts at the keys of the selected bones only")], default=DF['ghost_keys_of'], update=_touch)   # REVIEW2: Title Case, tooltips
+     ghost_key_type: EnumProperty(name="Filter by Type", description="Show ghosts only for keys of this type", items=[
+         ('ALL', "All", "All keys"), ('KEYFRAME', "Keyframe", "Normal keys"), ('BREAKDOWN', "Breakdown", "Breakdown keys"),
+         ('MOVING_HOLD', "Moving Hold", "Moving hold keys"), ('EXTREME', "Extreme", "Extreme keys"), ('JITTER', "Jitter", "Jitter keys")], default='ALL', update=_touch)
+@@ -132,7 +132,7 @@
+     key_size: FloatProperty(name="Key size", default=DF['key_size'], min=2, max=30)
+     line_width: FloatProperty(name="Line width", default=DF['line_width'], min=1, max=10)
+     take_over: BoolProperty(name="Take Over Blender's Drawing", description="While Motion View is on, hide Blender's own motion path drawing in the 3D views (its data is kept). Given back when Motion View is off or the file is saved", default=False, update=_takeover_update)
+-    two_bone: BoolProperty(name="2-bone aim for tip paths", description="Dragging a tip path key solves the two bones above it (keeps the bend plane) instead of rotating one bone. Alt does the same for one drag", default=False)
++    two_bone: BoolProperty(name="2-Bone Aim for Tip Paths", description="Dragging a tip path key solves the two bones above it (keeps the bend plane) instead of rotating one bone. Holding Alt during a drag does the same for that drag. Refused chains (locked, IK, constraints) stay a plain aim", default=False)   # REVIEW2: Title Case; Alt reaches the gizmo only once the drag runs
+     breakdown_insert: BoolProperty(name="Insert on drag (v1)", description="Not used in v2: a plain drag of a frame dot slips the spacing. Ctrl-click a frame dot inserts a key", default=False)
+     # v2: path editing
+     path_edit: BoolProperty(name="Path Handles", description="Key points, tangent handles and frame dots of the paths can be edited. Keys are written even with Auto Key off", default=DF['path_edit'], update=_edit_touch)
+--- code/motion_view/mv_cache.py
++++ review/code_patch/motion_view/mv_cache.py
+@@ -546,7 +546,9 @@
+ 
+     def set_window(self, f0, f1, cap=2000):
+         f1 = min(f1, f0 + cap)
+-        self.window = (int(f0), int(f1))
++        if (int(f0), int(f1)) == self.window:            # REVIEW2: unchanged: nothing to drop and no revision bump. refresh_targets calls this
++            return                                       # every 0.25 s and the bump rebuilt EVERY path at the next redraw (r4: 151 ms per
++        self.window = (int(f0), int(f1))                 # rebuild with Rigify's 222 bones selected, a hitch 4 times a second)
+         for a in self.arms.values():                    # drop what left the window
+             for d in (a.mats, a.bvalid, a.ver, a.wmat):
+                 for f in [f for f in d if f < f0 or f > f1]:
+--- code/motion_view/mv_draw.py
++++ review/code_patch/motion_view/mv_draw.py
+@@ -574,7 +574,7 @@
+         gpu.state.depth_test_set('NONE')
+         cur = scene.frame_current
+         sc = TH.scale()
+-        edit_on = bool(getattr(cfg, "path_edit", False))
++        edit_on = bool(getattr(cfg, "path_edit", False)) and _handles_live(cfg)      # REVIEW2: no tangent handles where they cannot be grabbed
+         for sp in self.last_specs:
+             it = self.items.get(sp.key)
+             if it is None:
+@@ -809,6 +809,15 @@
+     return True if ov is None else bool(ov.show_overlays)
+ 
+ 
++def _handles_live(cfg):
++    """REVIEW2: the gizmo route follows the header's Gizmos toggle (see mv_gizmo.view_allows): with Gizmos off the tangent handles are
++    not drawn either, so nothing on screen looks grabbable that is not"""
++    if getattr(cfg, "handles_mode", 'GIZMO') != 'GIZMO':
++        return True
++    sd = getattr(bpy.context, "space_data", None)
++    return True if sd is None else bool(getattr(sd, "show_gizmo", True))
++
++
+ def project_to_region(rv3d, region_w, region_h, p):
+     pm = np.array(rv3d.perspective_matrix, np.float32)
+     q = np.concatenate([p, np.ones((len(p), 1), np.float32)], 1) @ pm.T
+--- code/motion_view/mv_edit.py
++++ review/code_patch/motion_view/mv_edit.py
+@@ -420,6 +420,59 @@
+                     k.select_control_point = on
+ 
+ 
++SYNC_PER_TICK = 48           # REVIEW2: about 1 ms per timer tick at most
++
++
++def sync_selection_from_fcurves(rt):
++    """REVIEW2: the other direction of the mirror. When the key selection of a shown path's driving channels changes outside Motion View
++    (Graph Editor, Dope Sheet, Ctrl+Z, a new key from I), the path selection follows, so tangent handles show on those keys. Before, a key
++    selected in the Graph Editor never showed handles, and after Ctrl+Z of a slip the path selection pointed at a frame with no key (r6).
++    A path seen for the first time keeps the selection it has (a file with every key selected must not show every handle at once)."""
++    sigs = getattr(rt, "_selsig", None)
++    if sigs is None:
++        sigs = rt._selsig = {}
++    seen = set()
++    specs = list(rt.specs)
++    if len(specs) > SYNC_PER_TICK:                         # many paths (Select All on a Rigify rig: 444): a slice per tick, round robin
++        k = getattr(rt, "_selrr", 0) % len(specs)
++        rt._selrr = k + SYNC_PER_TICK
++        specs = (specs[k:] + specs[:k])[:SYNC_PER_TICK]
++        seen = {sp.key for sp in rt.specs}                 # keep the signatures of the paths not looked at this time
++    for sp in specs:
++        ob = bpy.data.objects.get(sp.owner)
++        if ob is None or not path_editable(rt, sp):
++            continue
++        try:
++            chans = driving_channels(ob, sp)
++        except Exception:
++            continue
++        frames, parts = set(), []
++        for ch in chans:
++            kp = ch.fc.keyframe_points
++            n = len(kp)
++            if not n:
++                continue
++            sel = np.zeros(n, bool)
++            co = np.empty(n * 2, np.float64)
++            kp.foreach_get("select_control_point", sel)
++            kp.foreach_get("co", co)
++            t = co[0::2]
++            parts.append(np.concatenate([t[sel], [-1e9]]))
++            r = np.round(t[sel])
++            frames.update(int(f) for f, x in zip(r, t[sel]) if abs(x - f) < 1e-3)
++        sig = np.concatenate(parts).tobytes() if parts else b""
++        seen.add(sp.key)
++        old = sigs.get(sp.key)
++        sigs[sp.key] = sig
++        if old is not None and old != sig:
++            if frames:
++                rt.sel[sp.key] = frames
++            else:
++                rt.sel.pop(sp.key, None)
++    for k in [k for k in sigs if k not in seen]:
++        del sigs[k]
++
++
+ def set_selection(rt, new):
+     rt.sel = {k: set(v) for k, v in new.items() if v}
+     mirror_selection(rt)
+@@ -530,6 +583,59 @@
+     return out
+ 
+ 
++def path_editable(rt, spec):
++    """REVIEW2: False for the head path of a connected bone (it is the parent's tip; the bone's own channels never move it).
++    Such a path is still drawn, but it takes no click: slip / slide / spacing on it wrote the child's channels."""
++    if spec.kind != 'BONE':
++        return True
++    ent = rt.refmemo.get(("editable",) + tuple(spec.key)) if rt is not None else None
++    if ent is None:
++        ob = bpy.data.objects.get(spec.owner)
++        try:
++            ok = ob is not None and point_mode(spec, ob) is not None
++        except Exception:
++            ok = False
++        ent = (ok,)
++        if rt is not None:
++            rt.refmemo[("editable",) + tuple(spec.key)] = ent
++    return ent[0]
++
++
++BONE_YIELD_PX = 6.0          # REVIEW2: a frame dot gives way to a bone that close to the mouse (beyond the dot's own drawn size)
++
++
++def _bone_segments_px(rt, rv3d, w, h, cur):
++    """REVIEW2: screen segments of the visible bones of the tracked armatures at the playhead (from the cache), for the bone-yield rule"""
++    A, B = [], []
++    for a in rt.cache.arms.values():
++        mats = a.mats.get(int(cur))
++        if mats is None or len(mats) != len(a.length):
++            continue
++        vis = ~a.hidden
++        if not vis.any():
++            continue
++        m = mats[vis]
++        head = m[:, :3, 3].astype(np.float64)
++        tip = head + m[:, :3, 1] * a.length[vis][:, None]
++        pa, fa = project_to_region(rv3d, w, h, head)
++        pb, fb = project_to_region(rv3d, w, h, tip)
++        ok = fa & fb
++        A.append(pa[ok]); B.append(pb[ok])
++    if not A:
++        return None
++    return np.concatenate(A), np.concatenate(B)
++
++
++def _near_bone(segs, m, px):
++    if segs is None or not len(segs[0]):
++        return False
++    A, B = segs
++    AB = B - A
++    den = np.maximum((AB * AB).sum(1), 1e-12)
++    t = np.clip(((m[None] - A) * AB).sum(1) / den, 0.0, 1.0)
++    return bool(np.linalg.norm(A + AB * t[:, None] - m[None], axis=1).min() < px)
++
++
+ def pick(rt, region, rv3d, mxy, cur_frame=None, now=None):
+     """the one hit test: key points, tangent handle dots (of the visible keys) and plain frame dots -> Hit or None.
+     Keys beat handles beat frame dots only when genuinely closer (key bonus 2 px, handle 1 px); equal -> the frame nearest the playhead."""
+@@ -539,7 +645,17 @@
+     m = np.array(mxy, np.float64)
+     cur = rt.cur_frame() if cur_frame is None else cur_frame
+     best, bs = None, 1e18
++    # REVIEW2: radii never smaller than what is drawn (a theme vertex size of 20 drew keys bigger than their 14 px hit radius)
++    sc = TH.scale()
++    key_r = max(KEY_RADIUS * s, TH.key_dot(False)[1] * sc * 0.5 + 3.0 * sc)
++    handle_r = max(HANDLE_RADIUS * s, TH.handle_dot(False)[1] * sc * 0.5 + 3.0 * sc)
++    # REVIEW2: a plain frame dot takes the click only on its drawn dot when a bone is under the mouse: with the gizmo taking every press,
++    # the hips path swallowed 53 % of the clicks on each hand in the launcher's own side view (r2_routes)
++    tight_r = (TH.frame_dot_size() * 0.5 + 2.0) * sc
++    segs = []
+     for sp in rt.specs:
++        if not path_editable(rt, sp):                          # REVIEW2: drawn, but not a click target
++            continue
+         it = rt.drawer.paths.items.get(sp.key)
+         if it is None:
+             continue
+@@ -547,9 +663,16 @@
+         xy, front = project_to_region(rv3d, region.width, region.height, np.nan_to_num(pd.pos))
+         d = np.linalg.norm(xy - m[None], axis=1)
+         d[~(pd.have & front)] = 1e18
+-        rad = np.where(pd.iskey, KEY_RADIUS * s, FRAME_RADIUS * s)
++        rad = np.where(pd.iskey, key_r, FRAME_RADIUS * s)
+         ok = np.nonzero(d < rad)[0]
+         if len(ok):
++            far = ~pd.iskey[ok] & (d[ok] > tight_r)            # REVIEW2: the bone-yield rule (computed only when needed)
++            if far.any():
++                if not segs:
++                    segs.append(_bone_segments_px(rt, rv3d, region.width, region.height, cur))
++                if _near_bone(segs[0], m, BONE_YIELD_PX * sc):
++                    ok = ok[~far]
++        if len(ok):
+             score = d[ok] - np.where(pd.iskey[ok], KEY_BONUS * s, 0.0) + 0.05 * np.abs(pd.frames[ok] - cur)
+             j = int(np.argmin(score))
+             if score[j] < bs:
+@@ -566,7 +689,7 @@
+         xy, front = project_to_region(rv3d, region.width, region.height, pts)
+         d = np.linalg.norm(xy - m[None], axis=1)
+         for j, side in enumerate(('L', 'R')):
+-            if front[j] and d[j] < HANDLE_RADIUS * s:
++            if front[j] and d[j] < handle_r:                    # REVIEW2: handle_r (not below the drawn dot)
+                 score = d[j] - HANDLE_BONUS * s + 0.05 * abs(f - cur)
+                 if score < bs:
+                     bs = float(score)
+@@ -620,6 +743,42 @@
+             self._init_spacing()
+         if kind == KEY_SLIDE_PATH:
+             self._init_slide()
++        self.timing_note = self._timing_risk() if kind in (KEY_SLIP_TIME, SPACING_SLIP) else ""     # REVIEW2
++
++    # ---- REVIEW2: when can a timing edit NOT keep the world path?
++    def _timing_risk(self):
++        """A timing edit warps the time of this bone's (or object's) own curves only. The world path stays exactly where it is when every
++        channel the point depends on shares the same key frames and handle time lengths, and nothing above it moves. Measured otherwise:
++        2.6-5 mm on the walk's arm and leg tips (the hips move), 2.5 mm with per-channel Free handles, 71-76 mm with location keyed at
++        1/13/25 and rotation at 1/7/13/19/25. Returns a short note for the status text, or ''."""
++        try:
++            ob = self.ob
++            lo, hi = self.prev_key - 1e-3, self.next_key + 1e-3
++            fcs = M.bone_fcurves(ob, self.spec.bone) if self.spec.kind == 'BONE' else list(C.iter_fcurves(ob))
++            sets = set()
++            for fc in fcs:
++                if len(fc.keyframe_points) < 2:
++                    continue
++                sets.add(tuple(round(k.co[0], 3) for k in fc.keyframe_points if lo <= k.co[0] <= hi))
++            if len(sets) > 1:
++                return "channels keyed on different frames: the path may shift"
++            if self.kind == SPACING_SLIP and getattr(self, "_seg", None):
++                ab = np.array([(s_["a0"], s_["b0"]) for s_ in self._seg])
++                if len(ab) > 1 and float(np.ptp(ab, axis=0).max()) > 1e-3:
++                    return "handles of different lengths per channel: the path may shift"
++            if self.spec.kind == 'BONE':
++                b = ob.data.bones[self.spec.bone].parent
++                while b is not None:
++                    if any(len(fc.keyframe_points) > 1 for fc in M.bone_fcurves(ob, b.name)):
++                        return "%s moves too: the path may shift a little" % b.name
++                    b = b.parent
++            if any('"' not in fc.data_path and len(fc.keyframe_points) > 1 for fc in C.iter_fcurves(ob)) and self.spec.kind == 'BONE':
++                return "the armature object moves too: the path may shift a little"
++            if self.spec.kind == 'OBJ' and ob.parent is not None:
++                return "the parent may move: the path may shift a little"
++        except Exception:
++            return ""
++        return ""
+ 
+     # ---- the original path between the neighbouring keys (positions from the cache at the start)
+     def _arc(self):
+@@ -644,6 +803,9 @@
+     # ---- refusal
+     def refusal(self, two_bone=None):
+         tb = self.two_bone if two_bone is None else two_bone
++        why = M.data_refusal(self.ob)                      # REVIEW2: linked / not editable action, NLA tweak mode: for every kind
++        if why:
++            return why
+         if self.kind == KEY_SLIP_TIME:
+             return None
+         if self.kind == SPACING_SLIP:
+@@ -838,6 +1000,61 @@
+             k.handle_right[1] += d
+         for fc, i, snap in self.slide_chans:
+             M.safe_update(fc)
++        self.slide_err = self._slide_onto_arc(f)                                  # REVIEW2
++
++    # ---- REVIEW2: the key must land ON the old world path
++    def _arc_point(self, f):
++        """the original world path at a fractional frame: Catmull-Rom through the cached frames of the arc (taken at the start)"""
++        fr, P, hv = self.arc_frames, self.arc_pos, self.arc_have
++        if fr is None or not len(fr):
++            return None
++        i = int(math.floor(f)) - int(fr[0])
++        t = f - math.floor(f)
++        n = len(fr)
++        if i < 0 or i >= n:
++            return None
++        idx = [min(max(i + k, 0), n - 1) for k in (-1, 0, 1, 2)]
++        if not all(hv[j] for j in idx):
++            return None
++        p0, p1, p2, p3 = (P[j].astype(np.float64) for j in idx)
++        return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t)
++
++    def _slide_onto_arc(self, f):
++        """Sampling the bone's own curves at the fractional frame puts the key on the old path only when nothing else moves with time.
++        Measured before this fix: 31-76 mm off the walk's arm and leg tips (the hips move), 3.9 mm on Rigify's FK arm, 251 mm for a
++        rotation key with the location keyed on other frames. Here the point is then aimed (tip) or moved (head) onto the old world path,
++        with the parents at the key frame, writing only keys that exist at this frame. Returns the remaining error in metres (or None)."""
++        if self.spec.kind != 'BONE':
++            return None                                   # objects: exact without a parent (the common case); left as it was otherwise
++        T = self._arc_point(f)
++        mode = self.choose_mode()
++        if T is None or mode not in ('LOC', 'AIM'):
++            return None
++        ob, bone = self.ob, self.spec.bone
++        pb = ob.pose.bones[bone]
++        fm = fc_map(ob, bone)
++
++        def point_now():
++            Mw_ = pose_world(ob, self.a, bone, self.frame, basis_from_values(pb, pose_values(pb, fm, self.frame)), self.M_orig)
++            h_ = np.array(Mw_.translation, np.float64)
++            y_ = np.array([Mw_[0][1], Mw_[1][1], Mw_[2][1]], np.float64)
++            return Mw_, h_, (h_ if self.spec.point == 'HEAD' else h_ + y_ * float(self.a.length[self.bi]))
++        Mw, head, p1 = point_now()
++        err = float(np.linalg.norm(p1 - T))
++        if err < 1e-4:
++            return err
++        which = 'LOC' if mode == 'LOC' else 'ROT'
++        props = [("location", 3)] if which == 'LOC' else [rot_prop(pb)]
++        need = [(p, i) for p, n in props for i in range(n)]
++        if not all((p, i) in fm and key_index(fm[(p, i)], self.frame) is not None for p, i in need):
++            return err                                    # a channel without a key here: do not insert one, leave the error (status says it)
++        if which == 'LOC':
++            Mn = Matrix(Mw)
++            Mn.translation = Vector(head + (T - p1))
++        else:
++            Mn = M.aim_rotation(np.array(Mw, np.float32), p1 - head, T - head)
++        self._write_bone(bone, np.array(Mn, np.float32), which)
++        return float(np.linalg.norm(point_now()[2] - T))  # what is left: an aimed tip cannot leave its sphere around the head
+ 
+     # ---- the one update
+     def update(self, arg=None, two_bone=None, budget=0.012, fill=True):
+@@ -867,17 +1084,23 @@
+             self.cur_frame = nf
+             self.edit_frame = nf
+             self.moved = nf != self.frame
+-            self.status = "frame %d → %d" % (self.frame, nf)
++            self.status = "frame %d → %d" % (self.frame, nf) + ("  (%s)" % self.timing_note if self.timing_note else "")     # REVIEW2
+         elif kind == KEY_SLIDE_PATH:
+             self._update_slide(arg)
+             self.moved = True
+             self.status = "slide: frame %d at %.2f" % (self.frame, self.slide_at)
++            if getattr(self, "slide_err", None) is not None and self.slide_err > 1e-3:          # REVIEW2: say when the key could not reach the path
++                self.status += "  (%.0f mm off the path: the parents move, or a channel has no key here)" % (self.slide_err * 1e3)
+         elif kind == SPACING_SLIP:
+             if not self._seg:
+                 return None
+             self._update_spacing(arg)
+             self.moved = True
+             self.status = "slip spacing: frame %d at %.2f%s" % (self.frame, arg, " (limit)" if any(r["clamped"] for r in self.spacing_report) else "")
++            if self.timing_note:                                                  # REVIEW2
++                self.status += "  (%s)" % self.timing_note
++            if self.notes:                                                        # REVIEW2: TRY_ME promised "the status says so" for a
++                self.status += "  (%s)" % "; ".join(self.notes)                   # Linear segment turned Bezier; the note was never shown
+         t1 = time.perf_counter()
+         self._after_write()
+         if fill:
+--- code/motion_view/mv_gesture.py
++++ review/code_patch/motion_view/mv_gesture.py
+@@ -50,6 +50,10 @@
+     # ---- begin
+     def start(self):
+         rt, hit = self.rt, self.hit
++        if not E.path_editable(rt, hit.spec):                    # REVIEW2: the head of a connected bone: slip / slide / spacing wrote the CHILD's
++            self.ok = False                                      # channels (measured on the tentacle), which never moves the path shown
++            self.message = "This is the head of a connected bone: it follows its parent. Drag the tip path, or the parent's."
++            return False
+         if hit.kind == E.KEY:
+             self.kind = E.KEY_SLIP_TIME if self.shift else (E.KEY_SLIDE_PATH if self.ctrl else E.KEY_MOVE)
+             if not self.shift and (hit.spec.key, hit.frame) not in [(k, f) for k, v in rt.sel.items() for f in v]:
+@@ -58,12 +62,13 @@
+             self.kind = E.HANDLE_MOVE
+         else:
+             self.kind = E.SPACING_SLIP
++        tb_want = self.alt or bool(getattr(rt.cfg, "two_bone", False))     # REVIEW2: the tool header checkbox did nothing in v2
+         try:
+             others = ()
+             if self.kind == E.KEY_MOVE:
+                 others = [f for f in rt.sel.get(hit.spec.key, ()) if f != hit.frame]
+             self.session = E.EditSession(rt.cache, hit.spec, hit.frame, self.kind, rt.cfg, side=hit.side,
+-                                         two_bone=self.alt and self.kind == E.KEY_MOVE, others=others, rt=rt)
++                                         two_bone=tb_want and self.kind == E.KEY_MOVE, others=others, rt=rt)   # REVIEW2
+         except Exception as e:
+             self.ok = False
+             self.message = "Cannot start: %r" % (e,)
+@@ -73,9 +78,13 @@
+             self.message = "This is the head of a connected bone: it follows its parent. Drag the tip path, or the parent's."
+             return False
+         why = self.session.refusal()
+-        if self.kind == E.KEY_MOVE and self.alt and why:
++        if self.kind == E.KEY_MOVE and tb_want and why:          # REVIEW2: tb_want (Alt or the checkbox)
+             self.session.two_bone = False                        # 2-bone refused: fall back to a plain aim
+             why = self.session.refusal()
++        # REVIEW2: decided once: may the 2-bone chain be written at all? Alt held during the drag (the gizmo's modal gets it too) wrote the
++        # REFUSED parents (Rigify: MCH-upper_arm_parent.L with locked rotation and upper_arm_fk.L): the v1 review fix #3 was lost in v2.
++        self.tb_ok = bool(not why and self.kind == E.KEY_MOVE and self.session.choose_mode(True) == 'TWO'
++                          and self.session.refusal(True) is None)
+         if why:
+             self.session = None
+             if hit.kind == E.FRAME and self.ctrl:
+@@ -105,7 +114,8 @@
+             if (dx * dx + dy * dy) ** 0.5 <= self.threshold:
+                 return False                                     # nothing is written before a real drag
+         t0 = time.perf_counter()
+-        self.session.update_mouse(self.region, self.rv3d, (float(mxy[0]), float(mxy[1])), alt)
++        tb = (bool(alt) or bool(getattr(self.rt.cfg, "two_bone", False))) and getattr(self, "tb_ok", False)    # REVIEW2: never a refused chain
++        self.session.update_mouse(self.region, self.rv3d, (float(mxy[0]), float(mxy[1])), tb)
+         self.moved = True
+         self.rt.drag_ms.append((time.perf_counter() - t0) * 1e3)
+         self.rt.edit_text = self.session.status if self.kind in (E.KEY_SLIP_TIME, E.KEY_SLIDE_PATH, E.SPACING_SLIP) else ""
+--- code/motion_view/mv_gizmo.py
++++ review/code_patch/motion_view/mv_gizmo.py
+@@ -48,9 +48,24 @@
+     return (float(event.mouse_region_x), float(event.mouse_region_y))
+ 
+ 
++def view_allows(context, need_gizmos=True):
++    """REVIEW2: the 3D view shows the paths (Overlays on) and, for the gizmo, its header Gizmos toggle is on. Before, a hidden path still
++    took every press on its points (measured: test_select hit with Overlays off and with Gizmos off), like a transform gizmo would not."""
++    sd = getattr(context, "space_data", None)
++    if sd is None or getattr(sd, "type", 'VIEW_3D') != 'VIEW_3D':
++        return True
++    ov = getattr(sd, "overlay", None)
++    if ov is not None and not getattr(ov, "show_overlays", True):
++        return False
++    if need_gizmos and not getattr(sd, "show_gizmo", True):
++        return False
++    return True
++
++
+ def active_for(context):
+     cfg = RT.cfg
+-    return bool(RT.active and cfg is not None and cfg.paths_on and cfg.path_edit and not RT.gizmo_failed)
++    return bool(RT.active and cfg is not None and cfg.paths_on and cfg.path_edit and not RT.gizmo_failed
++                and view_allows(context))                  # REVIEW2
+ 
+ 
+ class MV_GT_path(bpy.types.Gizmo):
+@@ -76,6 +91,9 @@
+     if RT.edit is not None:
+         return 0
+     if not active_for(context):
++        if RT.hover is not None:                           # REVIEW2: no stale highlight / edit ghost once the view hides the paths
++            RT.hover = None
++            RT.redraw()
+         return -1
+     hit = G.update_hover(RT, context.region, context.region_data, location)
+     return 0 if hit is not None else -1
+@@ -146,7 +164,8 @@
+     @classmethod
+     def poll(cls, context):
+         cfg = RT.cfg
+-        return bool(RT.active and cfg is not None and cfg.paths_on and cfg.path_edit and cfg.handles_mode == 'GIZMO' and not RT.gizmo_failed)
++        return bool(RT.active and cfg is not None and cfg.paths_on and cfg.path_edit and cfg.handles_mode == 'GIZMO' and not RT.gizmo_failed
++                    and view_allows(context))              # REVIEW2: Overlays off / header Gizmos off: no handles
+ 
+     def setup(self, context):
+         try:
+--- code/motion_view/mv_manip.py
++++ review/code_patch/motion_view/mv_manip.py
+@@ -16,6 +16,24 @@
+     return getattr(c, "enabled", not getattr(c, "mute", False)) and c.influence > 0.0
+ 
+ 
++def data_refusal(ob):
++    """REVIEW2: keys that cannot be kept or are read at other times.
++    - a linked rig (or a library override whose action is still linked): Python wrote the keys of the linked action in memory, the path
++      followed, and the edit is lost at the next save / reload (measured: action.is_editable False, 3 channels changed, no error)
++    - NLA tweak mode: the action's keys are strip-local; the key points were drawn 10 frames off and a drag landed 100 mm away (r1)"""
++    if ob is None:
++        return "the object is gone"
++    if getattr(ob, "library", None) is not None:
++        return "%s is linked from a library: make it local or a library override first" % ob.name
++    ad = ob.animation_data
++    act = ad.action if ad else None
++    if act is not None and (getattr(act, "library", None) is not None or not getattr(act, "is_editable", True)):
++        return "the action %s is linked from a library: its keys cannot be saved here" % act.name
++    if ad is not None and getattr(ad, "use_tweak_mode", False):
++        return "%s is in NLA tweak mode (key times are strip times there): leave tweak mode to edit on the path" % ob.name
++    return None
++
++
+ def _M(a):
+     return Matrix([list(map(float, r)) for r in np.asarray(a)])
+ 
+@@ -363,6 +381,9 @@
+         """-> None, or a short reason why this point cannot be dragged"""
+         mode = self.choose_mode(two_bone)
+         ob = self.ob
++        why = data_refusal(ob)                               # REVIEW2: linked action / NLA tweak mode
++        if why:
++            return why
+         drivers = {d.data_path for d in (ob.animation_data.drivers if ob.animation_data else ())}
+         if self.spec.kind == 'OBJ':
+             if ob.parent and ob.parent_type not in ('OBJECT', 'ARMATURE'):
+--- code/motion_view/mv_ops.py
++++ review/code_patch/motion_view/mv_ops.py
+@@ -20,7 +20,7 @@
+ 
+ class MV_OT_refresh(bpy.types.Operator):
+     bl_idname = "motion_view.refresh"
+-    bl_label = "Refresh now"
++    bl_label = "Refresh Now"                                                     # REVIEW2: Title Case (a sidebar button)
+     bl_description = "Throw the cache away and fill it again (use after a change the add-on cannot see: a driver, a modifier, a custom property)"
+ 
+     def execute(self, context):
+@@ -154,6 +154,8 @@
+     def invoke(self, context, event):
+         if not (RT.active and RT.cfg.paths_on and RT.cfg.path_edit) or context.region is None or context.region_data is None:
+             return {'PASS_THROUGH'}
++        if not _view_shows_paths(context):                  # REVIEW2: Overlays off: the paths are hidden, so are their handles
++            return {'PASS_THROUGH'}
+         mxy = (event.mouse_region_x, event.mouse_region_y)
+         hit = G.update_hover(RT, context.region, context.region_data, mxy)
+         if hit is None:
+@@ -161,7 +163,7 @@
+         self.g = G.PathGesture(RT, context.region, context.region_data, hit, mxy, event.shift, event.ctrl, event.alt)
+         if not self.g.start():
+             self.report({'INFO'}, self.g.message)
+-            return {'CANCELLED'}
++            return {'CANCELLED', 'PASS_THROUGH'}             # REVIEW2: a refused point lets the click select (as the gizmo route does)
+         context.window_manager.modal_handler_add(self)
+         context.workspace.status_text_set(self.g.status_text())
+         return {'RUNNING_MODAL'}
+@@ -198,13 +200,20 @@
+ 
+     @classmethod
+     def poll(cls, context):
+-        return bool(RT.active and RT.cfg is not None and RT.cfg.paths_on and RT.cfg.path_edit and RT.edit is None and context.region_data is not None)
++        return bool(RT.active and RT.cfg is not None and RT.cfg.paths_on and RT.cfg.path_edit and RT.edit is None and context.region_data is not None
++                    and _view_shows_paths(context))         # REVIEW2
+ 
+     def invoke(self, context, event):
+         G.update_hover(RT, context.region, context.region_data, (event.mouse_region_x, event.mouse_region_y))
+         return {'PASS_THROUGH'}
+ 
+ 
++def _view_shows_paths(context):
++    """REVIEW2: False when the 3D view under the mouse has its Overlays switched off (the paths are not drawn there)"""
++    from .mv_gizmo import view_allows
++    return view_allows(context, need_gizmos=False)
++
++
+ class MV_OT_path_edit(bpy.types.Operator):
+     """The same edits as the gestures, as one undoable call (scripting / tests)"""
+     bl_idname = "motion_view.path_edit"
+@@ -354,7 +363,7 @@
+             l.operator("motion_view.handle_type", text=name, icon=icon).type = ident
+         l.separator()
+         l.operator("motion_view.pin_bones", text="Pin Path", icon='PINNED')
+-        l.operator("motion_view.pin_bones", text="Unpin Path").remove = True
++        l.operator("motion_view.pin_bones", text="Unpin Path", icon='UNPINNED').remove = True     # REVIEW2: an icon like its neighbours
+         l.separator()
+         l.operator("motion_view.insert_key", icon='KEYFRAME_HLT')
+         l.operator("motion_view.delete_key", icon='KEYFRAME')
+@@ -370,7 +379,8 @@
+ 
+     @classmethod
+     def poll(cls, context):
+-        return bool(RT.active and RT.cfg is not None and RT.cfg.paths_on and RT.cfg.path_edit and RT.hover is not None)
++        return bool(RT.active and RT.cfg is not None and RT.cfg.paths_on and RT.cfg.path_edit and RT.hover is not None
++                    and _view_shows_paths(context))         # REVIEW2: a stale hover must not open the menu in a view without paths
+ 
+     def invoke(self, context, event):
+         hit = G.update_hover(RT, context.region, context.region_data, (event.mouse_region_x, event.mouse_region_y)) if context.region_data else RT.hover
+@@ -416,7 +426,7 @@
+     row.label(text="Handle Type")
+     for ident, name, _d, icon, _n in _HTYPES:
+         row.operator("motion_view.handle_type", text="", icon=icon).type = ident
+-    layout.prop(pg, "two_bone")
++    layout.prop(pg, "two_bone", text="2-Bone Aim for Tip Paths")      # REVIEW2: Title Case
+     layout.label(text="Keys are written even with Auto Key off")
+ 
+ 
+@@ -430,6 +440,9 @@
+     bl_icon = "ops.transform.translate"
+     bl_widget = None
+     bl_keymap = _KM
++    bl_options = {'KEYMAP_FALLBACK'}      # REVIEW2: without it a click on a bone selected nothing while the tool was active (the tool's
++    #                                       keymap only has the path gestures; wm_event_get_keymap_from_toolsystem_ex adds the select-box
++    #                                       fallback keymap only with TOOLREF_FLAG_FALLBACK_KEYMAP)
+ 
+     def draw_settings(context, layout, tool):
+         draw_tool_settings(context, layout, tool)
+@@ -444,6 +457,9 @@
+     bl_icon = "ops.transform.translate"
+     bl_widget = None
+     bl_keymap = _KM
++    bl_options = {'KEYMAP_FALLBACK'}      # REVIEW2: without it a click on a bone selected nothing while the tool was active (the tool's
++    #                                       keymap only has the path gestures; wm_event_get_keymap_from_toolsystem_ex adds the select-box
++    #                                       fallback keymap only with TOOLREF_FLAG_FALLBACK_KEYMAP)
+ 
+     def draw_settings(context, layout, tool):
+         draw_tool_settings(context, layout, tool)
+--- code/motion_view/mv_runtime.py
++++ review/code_patch/motion_view/mv_runtime.py
+@@ -190,6 +190,12 @@
+             cache.need_bones[n] = need
+         cache.want_mesh = set()
+         self.refmemo.clear()
++        if self.edit is None:                                  # REVIEW2: the path selection follows the Graph Editor / Dope Sheet / undo
++            try:
++                from . import mv_edit as E
++                E.sync_selection_from_fcurves(self)
++            except Exception:
++                pass
+         self.edit_ghost_frames = self.edit_ghost_wanted()
+         if cfg.ghost_on and cfg.ghost_style != 'BONES':
+             for n in cache.arms:
+--- code/motion_view/mv_ui.py
++++ review/code_patch/motion_view/mv_ui.py
+@@ -202,7 +202,7 @@
+     layout.separator()
+     layout.prop(pg, "paths_on", text="Live Motion Paths")
+     layout.operator("motion_view.pin_bones", text="Pin Path", icon='PINNED')
+-    layout.operator("motion_view.pin_bones", text="Unpin Path").remove = True
++    layout.operator("motion_view.pin_bones", text="Unpin Path", icon='UNPINNED').remove = True     # REVIEW2: an icon like its neighbours
+     layout.operator("motion_view.bake_blender", text="Bake Live Paths", icon='MOTIONPATHS_CALCULATE')
+ 
+ 
+--- TRY_ME.md
++++ review/code_patch/TRY_ME.md
+@@ -9,13 +9,14 @@
+ .\launch_motion_view.ps1 -Scene walk -Handles tool    # handles only with the Motion Path tool (see "Gizmo or tool")
+ .\launch_motion_view.ps1 -Scene tentacle              # 12 connected bones
+ .\launch_motion_view.ps1 -Scene rigify                # Rigify biped, arms and feet swing
+-.\launch_motion_view.ps1 -Blend <path to your file>.blend      # your own file (a copy is opened)
++.\launch_motion_view.ps1 -Blend <path to your file>.blend      # your own file (a copy is opened; no bone is selected at the start, and linked libraries or textures with relative paths are not found from the copy)
+ ```
+ A separate Bforartists window opens with its own settings. Close it yourself when done.
+ At the start the walk scene is in Pose Mode with the **hips selected**. Its path shows, with the key nearest the playhead selected, so its tangent handles are visible at once. Nothing is pinned. The Motion Path tool is **not** needed.
++<!-- REVIEW2: Bone Point -->The walk starts with **Bone Point: Head** (right for the hips). For arms and legs pick **Tip** (Properties > Armature > Motion Paths > Live Paths): their head barely moves, and dragging a head key of these bones writes *location* keys, which pulls the limb out of its joint.
+ 
+ ## ✨ What is new (five lines)
+-1. **Arc and timing are separate edits.** Bending the arc writes values only. Slipping timing writes times only and the path stays where it is.
++1. **Arc and timing are separate edits.** Bending the arc writes values only. Slipping timing writes times only and the path stays where it is <!-- REVIEW2 -->for a point that only its own channels move (the hips, the Ball). For a hand or a foot the body above keeps its timing, so the path can shift a few millimetres; the text at the cursor says so.
+ 2. **Tangent handles** on the paths, drawn like curve handles in your theme colours, with the same handle types.
+ 3. **Gestures, no modifiers for the main ones:** drag a key, drag a handle, drag a frame dot to slip the spacing. Shift, Ctrl and Alt are for the timing variants.
+ 4. **Edit ghost:** while you are on a handle, the part of the rig that belongs to the path is shown at that frame.
+@@ -24,8 +25,8 @@
+ ## 👀 What you see
+ - A path shows for the **selected** bones (Pose Mode) or objects. Select a bone to see its path. **Pin Path** keeps it when you select something else (a ring at the playhead shows a pinned path).
+ - To see the Ball's exact curve handles: Object Mode, select the Ball.
+-- Small dots = frames, bigger dot with a light outline = key, ring = now. Ticks across the path: their spacing is your timing.
+-- Handles show on **selected keys** and on the key under the mouse (they stay for a second while you move to them).
++- Small dots = frames, bigger dot with a light outline = key, a white dot (a white ring around a key) = now. Ticks across the path: their spacing is your timing. <!-- REVIEW2 -->
++- Handles show on **selected keys** and on the key under the mouse (they stay for a second while you move to them). <!-- REVIEW2 -->Keys you select in the Graph Editor or Dope Sheet count too.
+ - Onion skin colours are the Grease Pencil defaults unless you tick Custom Colors.
+ 
+ ## 🖱️ Gestures
+@@ -33,34 +34,35 @@
+ | On | Gesture | What happens |
+ |---|---|---|
+ | Key point | Click | Selects it (also in the Dope Sheet and Graph Editor). Shift-click adds or removes. |
+-| Key point | Drag | Moves the pose at that key. Several selected keys of one path move together. Alt: 2-bone aim for tip paths. |
++| Key point | Drag | Moves the pose at that key. Several selected keys of one path move together. Alt: 2-bone aim for tip paths <!-- REVIEW2 -->(press Alt once the drag has started: a press with Alt already held goes to the active tool, as with every gizmo). |
+ | Key point | Shift-drag | **Slips the key in time.** Frame changes, values stay, the path shape stays. Text near the cursor: `frame 12 -> 15`. |
+-| Key point | Ctrl-drag | **Slides along the path.** Frame stays, the pose moves on the existing arc. |
++| Key point | Ctrl-drag | **Slides along the path.** Frame stays, the pose moves on the existing arc. <!-- REVIEW2 -->A tip under a moving body may not reach the arc exactly: the text says how far off it is. |
+ | Handle dot | Drag | Bends the arc (writes handle values only). Auto handles turn Aligned, Vector turns Free, Free moves alone. |
+-| Frame dot | Drag | **Slips the spacing** between the two keys: the dots slide along the same curve. |
++| Frame dot | Drag | **Slips the spacing** between the two keys: the dots slide along the same curve. <!-- REVIEW2 -->Over a bone, only the drawn dot itself takes the click; next to it the click selects the bone. |
+ | Frame dot | Ctrl-click | Inserts a key there. A plain drag no longer inserts one. |
+ | A path point | Right-click | Menu: handle type, Pin Path, Unpin Path, Insert Key Here, Delete Key, Select All / None. |
+ | Any gesture | Esc or right mouse | Cancels exactly. One Ctrl+Z undoes a whole gesture. |
+ 
+-Keys are written **even with Auto Key off**, because you are editing a key on purpose. Some points are refused with a message (locked channels, IK, drivers, constraints, head of a connected bone).
++Keys are written **even with Auto Key off**, because you are editing a key on purpose. Some points are refused with a message (locked channels, IK, drivers, constraints, head of a connected bone, <!-- REVIEW2 -->a linked rig or action, NLA tweak mode). A refused point lets the click through, so it selects as usual.
+ 
+ ## 🎛️ Where the settings live
+ - **Viewport Overlays popover > Motion:** Onion Skin (and how many before and after), Motion Paths, Path Handles, Edit Ghost (Off / While Editing / On Selected Keys), the five handle-type buttons.
+ - **Properties > Armature data > Onion Skinning:** laid out like the Grease Pencil panel. Mode (Frames, Keyframes, Selected), Opacity, Filter by Type, Keyframes Before / After, Custom Colors, Display (Fade, Selected Part Only, Style).
+-- **Properties > Object or Armature data > Motion Paths:** a **Live Paths** block under the Blender settings: Live Update, Bone Point, Color By, Spacing Ticks, Path Handles, Edit Ghost, Pin Path / Unpin, the list of pinned paths, and Bake to Blender Motion Paths. The range fields above it drive the live paths.
++- **Properties > Object or Armature data > Motion Paths:** a **Live Paths** block under the Blender settings: Live Update, Bone Point, Color By, Spacing Ticks, Path Handles, Edit Ghost, Pin Path / Unpin, the list of pinned paths, and Bake to Blender Motion Paths. <!-- REVIEW2 -->In these sessions the live paths cover the scene range; the Blender range fields above it only drive Blender's own (baked) paths.
+ - **Pose > Motion Paths menu:** Live Motion Paths, Pin Path, Unpin Path, Bake Live Paths.
+ - **Sidebar > Motion:** only housekeeping (cache numbers, Refresh, Handles: Gizmo or Tool, an Experimental box with Take Over).
+ 
+ ## 🔀 Gizmo or tool
+-- **Gizmo (default):** the handles work with any active tool, with hover highlight, like a transform gizmo.
+-- **Tool:** only while the Motion Path tool is active. Use it if the gizmo misbehaves (it switches itself off after an error and says so in the sidebar).
++- **Gizmo (default):** the handles work with any active tool, with hover highlight, like a transform gizmo. <!-- REVIEW2 -->Like any gizmo they are off when the header's Gizmos toggle or the Overlays are off.
++- **Tool:** only while the Motion Path tool is active. Use it if the gizmo misbehaves (it switches itself off after an error and says so in the sidebar). <!-- REVIEW2 -->A click away from the paths selects, a drag box-selects, as with the Select Box tool.
+ 
+ ## ⚠️ Known rough edges (be honest: nothing was run in a window)
+-- The builder ran **only headless tests**. The gizmo, the hover highlight, the right-click menu, the tool header, the panels in their real place and the look of the drawing in a real viewport were never seen in a window. The gizmo's hit test may not be called for a 3D group in this build: if hovering does nothing, switch Handles to Tool and tell us.
++- The builder ran **only headless tests**. The gizmo, the hover highlight, the right-click menu, the tool header, the panels in their real place and the look of the drawing in a real viewport were never seen in a window. <!-- REVIEW2 -->The source of this build calls the hit test of a 3D gizmo that has one (and no select drawing), so hovering should work; if it does nothing, switch Handles to Tool and tell us.
+ - A pendulum path swings out and back over itself. Clicking then picks the point closest in time to the playhead.
+ - A handle drag leaves the pose at its own key unchanged, so the edit ghost at that frame does not move. It shows which part is being edited.
+ - Slipping a key in time, slipping spacing and changing a handle type turn the affected handles to Free or Aligned so the shape is kept. The auto behaviour of those keys is gone until you set Automatic again.
+-- Slip spacing refuses a held (Constant) segment. A Linear segment is converted to Bezier first (the status says so).
++- Slip spacing refuses a held (Constant) segment. A Linear segment is converted to Bezier first (the status says so). <!-- REVIEW2 -->So is an eased one (Sine, Back, Elastic...): a Back or Elastic overshoot is lost.
++- <!-- REVIEW2 -->After a slip or a handle drag, setting those keys to Automatic, or a Graph Editor action that recalculates handles, reshapes the curve: the edit is not protected.
+ - Changes the add-on cannot see (drivers, modifier settings, custom properties): press Refresh in the sidebar.
+ - Tip paths are edited by aiming one bone. 2-bone handles are not built.
+ - The ghost of an object path is the object's own mesh without modifiers.

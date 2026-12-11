@@ -1,0 +1,241 @@
+{
+ "title": "T22 edit ghost v3: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "sweep over 40 dots at 30 ms each: no ghost was created",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "... and no mesh frame was requested for any hovered dot (edit ghost wants nothing: [])",
+   "ok": true,
+   "value": "set()",
+   "note": ""
+  },
+  {
+   "name": "0.9 of the dwell: still nothing",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "after the dwell exactly one ghost exists and starts fading in",
+   "ok": true,
+   "value": 1,
+   "note": ""
+  },
+  {
+   "name": "only the settled frame 6 is wanted from the cache",
+   "ok": true,
+   "value": "{6}",
+   "note": ""
+  },
+  {
+   "name": "it is fully on after the fade-in",
+   "ok": true,
+   "value": [
+    [
+     [
+      "BONE",
+      "PLAIN ARMATURE A",
+      "mixamorig:Hips",
+      "HEAD"
+     ],
+     6,
+     1.0
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "six settled points in a row: at most 2 ghosts alive (one full + one fading), peak 2",
+   "ok": true,
+   "value": [
+    2,
+    1
+   ],
+   "note": ""
+  },
+  {
+   "name": "mouse left: after the grace and the fade-out no ghost remains",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "gesture start: the hover ghost slots are gone, the drag owns the ghost",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "slip in time: the ghost is ONE entity at the gesture's current frame, alpha 1 at every step (frames [14, 15, 16, 15, 14, 15])",
+   "ok": true,
+   "value": [
+    14,
+    15,
+    16,
+    15,
+    14,
+    15
+   ],
+   "note": ""
+  },
+  {
+   "name": "slip in time: no ghost fade was ever started during the drag (the old flicker source)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "slip in time: the mesh of the ghost's frame was valid at every step (filled in the same update, no flicker to bone lines)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "after the gesture ends the ghost is handed back as a normal one",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Follows Edit with nothing hovered: the playhead (frame 1)",
+   "ok": true,
+   "value": [
+    [
+     1,
+     1.0
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "settled hover: the onion skins crossfade toward the edited frame (weights add up to 1): [(1, 0.49999999999982947), (13, 0.5000000000001705)]",
+   "ok": true,
+   "value": [
+    [
+     1,
+     0.49999999999982947
+    ],
+    [
+     13,
+     0.5000000000001705
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "after the crossfade the centre IS the edited frame",
+   "ok": true,
+   "value": [
+    [
+     13,
+     1.0
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "ghost frames are counted from the edited frame (before < centre < after): [7, 1, 19, 25, 31]",
+   "ok": true,
+   "value": [
+    7,
+    1,
+    19,
+    25,
+    31
+   ],
+   "note": ""
+  },
+  {
+   "name": "the cache wants the mesh frames of THAT centre's onion skins and the settled ghost frame",
+   "ok": true,
+   "value": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    25,
+    31
+   ],
+   "note": ""
+  },
+  {
+   "name": "hover ended: the onion skins return to the playhead",
+   "ok": true,
+   "value": [
+    [
+     1,
+     1.0
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Follows Edit off: the onion skins stay on the playhead even with a settled ghost",
+   "ok": true,
+   "value": [
+    [
+     1,
+     1.0
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Reduce Motion: no fade-in, the element is fully on at once",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Reduce Motion: no fade-out either",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the preference exists in this build: preferences.view.use_reduce_motion",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the edit ghost code draws SOLID only (no wire overlay)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the picture draw (settled edit ghost + onion skins centred on frame 19) ran without an error",
+   "ok": true,
+   "value": [
+    null,
+    [
+     [
+      19,
+      1.0
+     ]
+    ]
+   ],
+   "note": ""
+  }
+ ]
+}

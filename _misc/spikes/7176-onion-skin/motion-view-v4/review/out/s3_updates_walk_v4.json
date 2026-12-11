@@ -1,0 +1,130 @@
+{
+ "title": "s3_updates walk [v4]",
+ "rows": [
+  {
+   "name": "pose bone selection change (pb.select): 1 handler calls, updates [[('PLAIN ARMATURE A', 'Object', False, True), ('PLAIN ARMATURE A', 'Armature', False, False)]]; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "a pose bone selection is NOT taken for a transform",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "pose: bpy.ops.pose.select_all(DESELECT): 1 handler calls, updates [[('PLAIN ARMATURE A', 'Object', False, True), ('PLAIN ARMATURE A', 'Armature', True, True), ('PLAIN MESH A', 'Object', False, True)]]; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "pose select_all is NOT taken for a transform",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "object selection change (select_set): 1 handler calls, updates [[('Scene', 'Scene', False, False)]]; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "an object selection change is NOT taken for a transform",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "object: bpy.ops.object.select_all(SELECT): 1 handler calls, updates [[('Scene', 'Scene', False, False)]]; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "object select_all is NOT taken for a transform",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "frame change (frame_set): 0 handler calls, updates []; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "frame change back: 0 handler calls, updates []; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Ball rotation (an unkeyed channel of a keyed object) written: 1 handler calls, updates [[('Ball', 'Object', True, False)]]; v3.1 marks moving ['Ball']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "another object (CamTarget) moved: 1 handler calls, updates [[('Camera', 'Object', True, False), ('CamTarget', 'Object', True, False)]]; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "moving an unrelated object does not mark the Ball",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "keyframe_insert on the Ball at the current frame (unchanged value): 1 handler calls, updates [[('BallAction', 'Action', False, False)]]; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "a key insert with the value unchanged: Ball marked moving? []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "material colour change of the Ball's material (if any) / object colour: 1 handler calls, updates [[('Ball', 'Object', False, False)]]; v3.1 marks moving []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "an object colour change marks the Ball moving (it is no transform) []",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Ball: rotate an UNKEYED channel 15 times: before ['Ball']; subject drawn during the 15 updates ...............; drawn again and filled 0.112 s after the end; error vs direct 0.0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Ball: move the KEYED location without Auto Key (the keyed ghosts stay right): before ['Ball']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.014 s after the end; error vs direct 0.0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Ball with Auto Key: move the keyed location, then the key insert Auto Key does at the end: before ['Ball']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.014 s after the end; error vs direct 0.30000007152557373",
+   "ok": false,
+   "value": null
+  },
+  {
+   "name": "Pose: G on the KEYED hips (no Auto Key): the neighbour keys' ghosts are not stale: before ['PLAIN ARMATURE A']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.013 s after the end; error vs direct 0.0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Pose: S on the hips scale (keyed: False): before ['PLAIN ARMATURE A']; subject drawn during the 15 updates ...............; drawn again and filled 0.107 s after the end; error vs direct 0.0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "unrelated CamTarget updated every 30 ms (the Ball is the subject): before ['Ball']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.014 s after the end; error vs direct None",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Ball rotation written every 30 ms for 2 s: before ['Ball']; subject drawn during the 66 updates ..................................................................; drawn again and filled 0.127 s after the end; error vs direct None",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "runtime switched off and on right after a transform: Ball ghosts back after 0.25 s",
+   "ok": true,
+   "value": 0.2501729000000523
+  }
+ ]
+}

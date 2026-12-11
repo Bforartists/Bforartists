@@ -1,0 +1,583 @@
+{
+ "title": "T17 interface: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "register, unregister, register (and register again) without an error",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "our draw functions are appended to the Motion Paths panels and the Pose menu (once each)",
+   "ok": true,
+   "value": {
+    "OBJECT_PT_motion_paths": 1,
+    "DATA_PT_motion_paths": 1,
+    "VIEW3D_MT_pose_motion": 1,
+    "VIEW3D_HT_header": 1
+   },
+   "note": ""
+  },
+  {
+   "name": "the Animation popover is a panel of its own (v3.1), NOT a child of the Overlays popover",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the Onion Skinning panels are registered for the Armature data and Object tabs, ours Motion Paths panels for both",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo group and gizmo are registered",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "defaults: Onion Skin and Motion Paths off, Path Handles on, Edit Ghost While Editing, handles via the gizmo",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "onion modes are named as in Grease Pencil (Frames / Keyframes / Selected)",
+   "ok": true,
+   "value": [
+    "Keyframes",
+    "Frames",
+    "Selected"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Filter by Type has All, Keyframe, Breakdown, Moving Hold, Extreme, Jitter",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_overlay_animation draws (off, 9 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_overlay_animation draws (on, 91 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_onion_skinning draws (off, 34 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_onion_skinning draws (on, 34 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_onion_skinning_object draws (off, 34 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_onion_skinning_object draws (on, 34 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_sidebar draws (off, 91 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_sidebar draws (on, 91 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_housekeeping draws (off, 6 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_housekeeping draws (on, 6 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_experimental draws (off, 7 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_experimental draws (on, 7 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_numbers draws (off, 3 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_numbers draws (on, 3 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_display_object draws (off, 20 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_display_object draws (on, 20 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_handles_object draws (off, 12 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_handles_object draws (on, 12 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_spin_object draws (off, 4 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_spin_object draws (on, 4 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_display_data draws (off, 20 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_display_data draws (on, 20 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_handles_data draws (off, 12 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_handles_data draws (on, 12 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_spin_data draws (off, 4 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "MV_PT_props_spin_data draws (on, 4 layout calls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Onion Skinning (KEYS): labels follow Grease Pencil",
+   "ok": true,
+   "value": [
+    "Opacity",
+    "Show On",
+    "Mode",
+    "Keyframes Before",
+    "Keyframes After",
+    "Filter by Type",
+    "Keys of",
+    "Style",
+    "Fade",
+    "Follows Edit",
+    "Selected Part Only",
+    "Custom Colors",
+    "Before",
+    "After"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Onion Skinning (EVERY): labels follow Grease Pencil",
+   "ok": true,
+   "value": [
+    "Opacity",
+    "Show On",
+    "Mode",
+    "Frames Before",
+    "Frames After",
+    "Frame Step",
+    "Filter by Type",
+    "Style",
+    "Fade",
+    "Follows Edit",
+    "Selected Part Only",
+    "Custom Colors",
+    "Before",
+    "After"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Onion Skinning (PINNED): labels follow Grease Pencil",
+   "ok": true,
+   "value": [
+    "Opacity",
+    "Show On",
+    "Mode",
+    "Filter by Type",
+    "Style",
+    "Fade",
+    "Follows Edit",
+    "Selected Part Only",
+    "Custom Colors",
+    "Before",
+    "After"
+   ],
+   "note": ""
+  },
+  {
+   "name": "MV_MT_path draws (14 entries)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "tool header: five handle type buttons and the Auto Key note",
+   "ok": true,
+   "value": [
+    "Handle Type",
+    "2-Bone Aim for Tip Paths",
+    "Keys are written even with Auto Key off"
+   ],
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.refresh exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.pin_ghost exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.pin_bones exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.sync_settings exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.bake_blender exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.clear_blender exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.path_drag exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.path_hover exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.path_edit exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.path_set exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.handle_type exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.insert_key exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.delete_key exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.select_all exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.path_menu exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "operator motion_view.stats exists and its poll runs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "execute motion_view.refresh {} -> {'FINISHED'}",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "execute motion_view.pin_ghost {} -> {'FINISHED'}",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "execute motion_view.pin_bones {} -> {'FINISHED'}",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "execute motion_view.pin_bones {'clear': True} -> {'FINISHED'}",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "execute motion_view.sync_settings {'to_blender': False} -> {'FINISHED'}",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "execute motion_view.stats {} -> {'FINISHED'}",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "bake_blender with the runtime off: the operator is disabled with a reason (poll message), not an error in the UI",
+   "ok": true,
+   "value": "RuntimeError('Operator bpy.ops.motion_view.bake_blender.poll() Switch Motion Paths on first')",
+   "note": ""
+  },
+  {
+   "name": "both checkboxes off: only the file handlers (save / load), nothing running",
+   "ok": true,
+   "value": [
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Onion Skin on: the runtime starts (depsgraph, frame, undo handlers, timer, draw handles)",
+   "ok": true,
+   "value": [
+    [
+     "depsgraph_update_post",
+     "on_depsgraph"
+    ],
+    [
+     "frame_change_post",
+     "on_frame"
+    ],
+    [
+     "undo_post",
+     "on_undo"
+    ],
+    [
+     "redo_post",
+     "on_undo"
+    ],
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ],
+    [
+     "timer",
+     "timer_tick"
+    ],
+    [
+     "draw",
+     "handle"
+    ],
+    [
+     "draw",
+     "handle"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Motion Paths on as well: still on",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Onion Skin off, Motion Paths still on: the runtime keeps running",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "both off: handler inventory empty again (no handler, timer, or draw handle of ours)",
+   "ok": true,
+   "value": [
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "setting enabled directly (sidebar / launcher) brings both checkboxes along",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and off again",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "unregister: every appended draw function is gone",
+   "ok": true,
+   "value": {
+    "OBJECT_PT_motion_paths": 0,
+    "DATA_PT_motion_paths": 0,
+    "VIEW3D_MT_pose_motion": 0,
+    "VIEW3D_HT_header": 0
+   },
+   "note": ""
+  },
+  {
+   "name": "unregister: the property group, panels, operators and gizmo classes are gone",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "unregister: no handler, timer or draw handle left",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "a second register / unregister cycle after all of it is clean",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

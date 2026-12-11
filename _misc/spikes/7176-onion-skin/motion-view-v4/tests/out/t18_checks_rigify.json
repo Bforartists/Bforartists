@@ -1,0 +1,243 @@
+{
+ "title": "T18 edit ghost, onion filter, drawing: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "edit ghost OFF: no mesh frame is asked for or cached (nothing extra)",
+   "ok": true,
+   "value": [
+    "set()",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "name": "edit ghost ACTIVE, mouse just arrived: no ghost yet, only the prefetch window (+-8 frames around 25, v4) is requested",
+   "ok": true,
+   "value": [
+    [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ],
+    0
+   ],
+   "note": ""
+  },
+  {
+   "name": "edit ghost ACTIVE: the hovered frame 25 and its prefetch window are wanted and filled",
+   "ok": true,
+   "value": [
+    [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ],
+    [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "part mask of the hand_ik.L path: 127 of 666 vertices (19.1%), not the whole mesh",
+   "ok": true,
+   "value": [
+    127,
+    666
+   ],
+   "note": ""
+  },
+  {
+   "name": "Rigify: the mask contains every vertex of the left hand's DEF groups (1 groups) and the arm the IK control drives, not the whole body (it is wider than the biped's, by design: dependents of the control)",
+   "ok": true,
+   "value": [
+    0,
+    1
+   ],
+   "note": ""
+  },
+  {
+   "name": "the masked vertices lie near the hand bone at that frame (max 0.52 m)",
+   "ok": true,
+   "value": 0.5214091591248645,
+   "note": ""
+  },
+  {
+   "name": "while a gesture runs the edit ghost frame is the dragged frame",
+   "ok": true,
+   "value": "{25}",
+   "note": ""
+  },
+  {
+   "name": "after the update the ghost frame's mesh is valid again within the drag budget (14.8 ms)",
+   "ok": true,
+   "value": true,
+   "note": ""
+  },
+  {
+   "name": "the ghost mesh at the dragged frame == direct evaluation of the edited curves (max abs m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "it follows the next mouse move too (the ghost changed)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "after cancel the ghost is back to the original pose (max abs m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "Filter by Type Breakdown: the ghosts are only at breakdown keys (none in this scene)",
+   "ok": true,
+   "value": [
+    3,
+    0
+   ],
+   "note": ""
+  },
+  {
+   "name": "... after one key is made a Breakdown it is the only ghost (frame 7)",
+   "ok": true,
+   "value": [
+    7
+   ],
+   "note": ""
+  },
+  {
+   "name": "Filter by Type Keyframe (keys of the selected bone): the other keys, not the breakdown",
+   "ok": true,
+   "value": [
+    13,
+    19,
+    25,
+    31,
+    37,
+    43,
+    49
+   ],
+   "note": ""
+  },
+  {
+   "name": "keys every frame: the ghosts thin to every 3th key (>= 3 frames apart)",
+   "ok": true,
+   "value": 3,
+   "note": ""
+  },
+  {
+   "name": "keys every 6 frames (the walk): no thinning",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "ghost colours are Grease Pencil's onion defaults (before) unless Custom Colors is on",
+   "ok": true,
+   "value": [
+    0.1450980007648468,
+    0.4196079969406128,
+    0.137254998087883
+   ],
+   "note": ""
+  },
+  {
+   "name": "Custom Colors on: our own colours",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Fade off: every ghost equally strong",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Fade on: the farther ghost is weaker",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "one draw of ghosts, edit ghost, paths, keys and handles ran without a draw error",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pixels at the right handle dot and at the key point are drawn (not background)",
+   "ok": true,
+   "value": [
+    [
+     255,
+     133,
+     0,
+     255
+    ],
+    [
+     240,
+     144,
+     160,
+     255
+    ],
+    [
+     59,
+     59,
+     64,
+     255
+    ]
+   ],
+   "note": ""
+  }
+ ]
+}

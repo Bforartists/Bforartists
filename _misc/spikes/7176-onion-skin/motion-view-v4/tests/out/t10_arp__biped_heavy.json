@@ -1,0 +1,14 @@
+{
+ "label": "arp__biped_heavy",
+ "armature": "ARP RIG BIPED Heavy",
+ "bones": 338,
+ "meshes": 5,
+ "verts": 8310,
+ "frames": 24,
+ "ms_per_frame_with_meshes": 1.0401749999952397,
+ "bytes_per_frame": 121352.0,
+ "mb_per_100_frames": 11.573028564453125,
+ "ms_per_frame_bones_only": 0.3641166666739082,
+ "bytes_per_frame_bones_only": 21632.0,
+ "max_diff_vs_direct": 0.0
+}

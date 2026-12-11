@@ -1,0 +1,62 @@
+== T1 pose cache: biped: 15 checks, 0 failed
+== T1 pose cache: rigify: 15 checks, 0 failed
+== T1 pose cache: tentacle: 15 checks, 0 failed
+== T2 invalidation: biped: 29 checks, 0 failed
+== T2 invalidation: rigify: 29 checks, 0 failed
+== T2 invalidation: tentacle: 27 checks, 0 failed
+== T3 paths and fall-back: biped: 37 checks, 0 failed
+== T3 paths and fall-back: rigify: 35 checks, 0 failed
+== T4 path manipulation: biped: 44 checks, 0 failed
+== T4 path manipulation: rigify: 39 checks, 0 failed
+== T5 zero cost when off: biped: 9 checks, 0 failed
+== T5 zero cost when off: rigify: 9 checks, 0 failed
+Traceback (most recent call last):
+== T6 drawing (offscreen, headless): biped: 12 checks, 0 failed
+Traceback (most recent call last):
+== T6 drawing (offscreen, headless): rigify: 12 checks, 0 failed
+Traceback (most recent call last):
+== T6 drawing (offscreen, headless): tentacle: 11 checks, 0 failed
+== T7 launch flow (headless stand-in for the window): biped: 9 checks, 0 failed
+== T7 launch flow (headless stand-in for the window): rigify: 9 checks, 0 failed
+== T7 launch flow (headless stand-in for the window): tentacle: 9 checks, 0 failed
+== T11 tangent handles: biped: 63 checks, 0 failed
+== T11 tangent handles: rigify: 45 checks, 0 failed
+== T12 spacing slip: biped: 51 checks, 0 failed
+== T12 spacing slip: rigify: 51 checks, 0 failed
+== T13/T14 slip in time, slide along the path: biped: 42 checks, 0 failed
+== T13/T14 slip in time, slide along the path: rigify: 33 checks, 0 failed
+== T15 selection, pins, key operations: biped: 37 checks, 0 failed
+== T15 selection, pins, key operations: rigify: 33 checks, 0 failed
+== T16 pick and routes: biped: 75 checks, 0 failed
+== T16 pick and routes: rigify: 75 checks, 0 failed
+== T17 interface: biped: 73 checks, 0 failed
+== T17 interface: rigify: 73 checks, 0 failed
+== T18 edit ghost, onion filter, drawing: biped: 23 checks, 0 failed
+== T18 edit ghost, onion filter, drawing: rigify: 22 checks, 0 failed
+== T19 cost per mouse move: biped: 9 checks, 0 failed
+== T19 cost per mouse move: rigify: 9 checks, 0 failed
+== T21 fade, automatic bone point, pick cache: biped: 36 checks, 0 failed
+== T21 fade, automatic bone point, pick cache: rigify: 36 checks, 0 failed
+== T22 edit ghost v3: biped: 25 checks, 0 failed
+== T22 edit ghost v3: rigify: 25 checks, 0 failed
+== T23 cube first key, onion skins on objects: 52 checks, 0 failed
+== T24 modes and the Edit Ghost switch regression: biped: 24 checks, 0 failed
+== T24 modes and the Edit Ghost switch regression: rigify: 19 checks, 0 failed
+== T25 v3 interface and settings: biped: 50 checks, 0 failed
+== T25 v3 interface and settings: rigify: 46 checks, 0 failed
+== T26 animated armature object: biped: 7 checks, 0 failed
+== T26 animated armature object: rigify: 7 checks, 0 failed
+== T27 onion skin subjects: biped: 19 checks, 0 failed
+== T27 onion skin subjects: rigify: 19 checks, 0 failed
+== T28 static subjects and stale ghosts: cube: 7 checks, 0 failed
+== T28 static subjects and stale ghosts: biped: 6 checks, 0 failed
+== T29 v4 settings layout: biped: 28 checks, 0 failed
+== T29 v4 settings layout: rigify: 28 checks, 0 failed
+== T30 spin trails: cube: 8 checks, 0 failed
+== T30 spin trails: biped: 6 checks, 0 failed
+== T30 spin trails: rigify: 2 checks, 0 failed
+== T31 hover ghost v4: cube: 4 checks, 0 failed
+== T31 hover ghost v4: biped: 16 checks, 0 failed
+== T31 hover ghost v4: rigify: 16 checks, 0 failed
+--- totals
+TOTAL checks: 1565  failed: 0

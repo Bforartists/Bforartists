@@ -1,0 +1,40 @@
+{
+ "title": "p_objects walk [v4]",
+ "rows": [
+  {
+   "name": "Onion Skin off: the selected deforming cube has its path ['Deformer']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Onion Skin on: the selected deforming cube still has its path ['Deformer'] (ghost objects ['Deformer'])",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "a static Geometry Nodes modifier: path ['Deformer'], treated as deforming: True",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "mesh frames: character ghosts want [7, 13, 19, 31, 37, 43], Deformer ghosts want [4, 16, 28, 40]; character meshes filled at 0 frames nobody of theirs asked for [], Deformer at 0 [] (bytes {'PLAIN MESH A': 47952, 'Deformer': 384})",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "a non-animated child of the bouncing Ball: path ['Child'], onion ghost frames [] (it moves, but it has no keys of its own)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Pose Mode, the pinned Ball is display only (editable: False); Delete Key enabled: False; Ball keys 25 -> 25",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Pose Mode, nothing selected, only the pinned Ball shown: Insert Key Here enabled: False; Ball keys 25 -> 25",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

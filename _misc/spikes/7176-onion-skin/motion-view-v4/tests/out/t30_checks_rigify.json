@@ -1,0 +1,27 @@
+{
+ "title": "T30 spin trails: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "Rigify hand control: axis tips equal direct evaluation (1.1e-07 m)",
+   "ok": true,
+   "value": 1.1416708645128892e-07,
+   "note": ""
+  },
+  {
+   "name": "Rigify cost with 6 paths, Whole Path: Axes build 1.33 ms, Box 1.83 ms; spin marks of one path 0.53 ms",
+   "ok": true,
+   "value": {
+    "AXES": {
+     "build_ms_all_paths": 1.3267833334490813,
+     "marks_ms": 0.47099999983402085
+    },
+    "BOX": {
+     "build_ms_all_paths": 1.8285833331598649,
+     "marks_ms": 0.5337999996299914
+    }
+   },
+   "note": ""
+  }
+ ]
+}

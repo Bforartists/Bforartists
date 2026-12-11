@@ -1,0 +1,56 @@
+{
+ "RIG BIPED Light:hand_ik.L.head (+0.2 of the segment)": {
+  "max_dist_to_original_m": 4.782208304932978e-07,
+  "landing_error_m": 0.0,
+  "frame": 4,
+  "f_star": 5.2,
+  "a": 0.9376878725106169,
+  "b": 4.26581180930727,
+  "clamped": false
+ },
+ "RIG BIPED Light:hand_ik.L.head (-0.2 of the segment)": {
+  "max_dist_to_original_m": 2.5985845296213387e-07,
+  "landing_error_m": 0.0,
+  "frame": 4,
+  "f_star": 2.8,
+  "a": 4.265811809307273,
+  "b": 0.9376878725106165,
+  "clamped": false
+ },
+ "RIG BIPED Light:torso.head (+0.2 of the segment)": {
+  "max_dist_to_original_m": 0.0,
+  "landing_error_m": 0.0,
+  "frame": 4,
+  "f_star": 5.2,
+  "a": 0.9376878725106169,
+  "b": 4.26581180930727,
+  "clamped": false
+ },
+ "RIG BIPED Light:torso.head (-0.2 of the segment)": {
+  "max_dist_to_original_m": 0.0,
+  "landing_error_m": 0.0,
+  "frame": 4,
+  "f_star": 2.8,
+  "a": 4.265811809307273,
+  "b": 0.9376878725106165,
+  "clamped": false
+ },
+ "RIG BIPED Light:hand_ik.L.head (near the end: clamps)": {
+  "max_dist_to_original_m": 5.009074180364356e-07,
+  "landing_error_m": 0.05781568955910072,
+  "frame": 4,
+  "f_star": 6.9399999999999995,
+  "a": 0.7657857719501091,
+  "b": 5.223392946847019,
+  "clamped": true
+ },
+ "RIG BIPED Light:torso.head (LINEAR segment)": {
+  "max_dist_to_original_m": 0.0,
+  "landing_error_m": 0.0,
+  "frame": 4,
+  "f_star": 4.9,
+  "a": 1.124451131028719,
+  "b": 3.5572910992944147,
+  "clamped": false
+ }
+}

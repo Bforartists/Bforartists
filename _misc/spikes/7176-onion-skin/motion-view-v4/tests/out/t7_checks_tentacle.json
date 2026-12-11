@@ -1,0 +1,70 @@
+{
+ "title": "T7 launch flow (headless stand-in for the window): tentacle",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "step 1 returned a delay for step 2",
+   "ok": true,
+   "value": 1.0,
+   "note": ""
+  },
+  {
+   "name": "add-on active after the launch script",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "v2 default: nothing pinned, one selected bone shows its path (['PLAIN ARMATURE T12:t12.tip'])",
+   "ok": true,
+   "value": [
+    [],
+    1
+   ],
+   "note": ""
+  },
+  {
+   "name": "defaults: ghosts on keys, speed colouring",
+   "ok": true,
+   "value": [
+    "KEYS",
+    "SPEED"
+   ],
+   "note": ""
+  },
+  {
+   "name": "cache filled for the defaults",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "a key of that path is selected so its tangent handles show at once",
+   "ok": true,
+   "value": {
+    "('BONE', 'PLAIN ARMATURE T12', 't12', 'TIP')": [
+     20
+    ]
+   },
+   "note": ""
+  },
+  {
+   "name": "handles via the gizmo by default, edit ghost while editing",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "ready file written",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "the Motion Path tool is not required: no tool call was made in the gizmo mode",
+   "ok": true,
+   "value": [],
+   "note": ""
+  }
+ ]
+}

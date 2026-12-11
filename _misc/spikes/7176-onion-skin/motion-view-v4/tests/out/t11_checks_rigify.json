@@ -1,0 +1,327 @@
+{
+ "title": "T11 tangent handles: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "paths exist: ['RIG BIPED Light:hand_ik.L.head', 'RIG BIPED Light:upper_arm_fk.L.tip']",
+   "ok": true,
+   "value": 2,
+   "note": ""
+  },
+  {
+   "name": "A RIG BIPED Light:hand_ik.L.head key 7: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.033917802676855895,
+   "note": ""
+  },
+  {
+   "name": "A RIG BIPED Light:hand_ik.L.head key 7: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.033850260886095426,
+   "note": ""
+  },
+  {
+   "name": "A RIG BIPED Light:hand_ik.L.head key 19: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.012409187058747,
+   "note": ""
+  },
+  {
+   "name": "A RIG BIPED Light:hand_ik.L.head key 19: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.012529829027559785,
+   "note": ""
+  },
+  {
+   "name": "A RIG BIPED Light:hand_ik.L.head key 25: right handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "A RIG BIPED Light:hand_ik.L.head key 25: left handle direction == path tangent (deg)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "A RIG BIPED Light:hand_ik.L.head: tested 3 keys",
+   "ok": true,
+   "value": 3,
+   "note": ""
+  },
+  {
+   "name": "A forward model at the key values == cached key point (mm)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "A forward model (convert_local_to_pose) vs the cached pose (mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: only driving channels changed (3)",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     1
+    ],
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: key times and key values bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: all handle TIMES bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: every other channel (and bone) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: AUTO / AUTO_CLAMPED -> both handles ALIGNED (was ('AUTO_CLAMPED', 'AUTO_CLAMPED'))",
+   "ok": true,
+   "value": [
+    "ALIGNED",
+    "ALIGNED"
+   ],
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: the handle dot lands on the target (mm)",
+   "ok": true,
+   "value": 8.368458100576977e-05,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: the path still passes through the key (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: the path moved near the key (arc edit works) (max m)",
+   "ok": true,
+   "value": 0.03899985434115867,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: ALIGNED mirror keeps the slopes equal (per channel)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: cancel exact (all f-curves)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:hand_ik.L.head: cancel: cache back to the original path",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: only driving channels changed (4)",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"upper_arm_fk.L\"].rotation_quaternion",
+     0
+    ],
+    [
+     "pose.bones[\"upper_arm_fk.L\"].rotation_quaternion",
+     1
+    ],
+    [
+     "pose.bones[\"upper_arm_fk.L\"].rotation_quaternion",
+     2
+    ],
+    [
+     "pose.bones[\"upper_arm_fk.L\"].rotation_quaternion",
+     3
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: key times and key values bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: all handle TIMES bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: every other channel (and bone) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: AUTO / AUTO_CLAMPED -> both handles ALIGNED (was ('AUTO_CLAMPED', 'AUTO_CLAMPED'))",
+   "ok": true,
+   "value": [
+    "ALIGNED",
+    "ALIGNED"
+   ],
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip (AIM): the handle tip points at the mouse target (deg)",
+   "ok": true,
+   "value": 4.317259055939736e-05,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip (AIM): the tip tangent moved toward the target (6.98 -> 0.00 deg)",
+   "ok": true,
+   "value": [
+    6.980010545521464,
+    4.317259055939736e-05
+   ],
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: the path still passes through the key (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: the path moved near the key (arc edit works) (max m)",
+   "ok": true,
+   "value": 0.014657746588590974,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: ALIGNED mirror keeps the slopes equal (per channel)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: cancel exact (all f-curves)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "B RIG BIPED Light:upper_arm_fk.L.tip: cancel: cache back to the original path",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "C set_handle_type(FREE) changed 3 key(s) on the driving channels",
+   "ok": true,
+   "value": [
+    "FREE",
+    "FREE"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C FREE: the left handle did not move (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "C FREE: types after the drag ('FREE', 'FREE')",
+   "ok": true,
+   "value": [
+    "FREE",
+    "FREE"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C FREE: cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "C set_handle_type(VECTOR) changed 3 key(s) on the driving channels",
+   "ok": true,
+   "value": [
+    "VECTOR",
+    "VECTOR"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C VECTOR: the left handle did not move (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "C VECTOR: types after the drag ('VECTOR', 'FREE')",
+   "ok": true,
+   "value": [
+    "VECTOR",
+    "FREE"
+   ],
+   "note": ""
+  },
+  {
+   "name": "C VECTOR: cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "D path_edit operator changed only handle values",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "D one undo restores every key exactly",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "D redo gives the edit back exactly",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "no hidden scene left",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

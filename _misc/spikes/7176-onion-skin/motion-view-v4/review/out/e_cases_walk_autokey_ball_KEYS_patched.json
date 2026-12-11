@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk autokey_ball KEYS [patched]",
+ "rows": [
+  {
+   "name": "Auto Key, Ball: G on the keyed location, key at release [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y",
+   "ok": true,
+   "value": {
+    "during": "YYYYYYYYYYYYYYY",
+    "after": "YYYYYYYYYYYYYYYYYYYY",
+    "worst": 0.0
+   }
+  }
+ ]
+}

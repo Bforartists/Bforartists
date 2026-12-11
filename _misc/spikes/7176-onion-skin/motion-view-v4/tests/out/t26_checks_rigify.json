@@ -1,0 +1,51 @@
+{
+ "title": "T26 animated armature object: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "the armature object has its own location keys",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "bone matrices in the cache == direct evaluation at 3 frames with the object moving (max abs 0)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "path RIG BIPED Light:hand_ik.L.head: the position at frame 10 equals direct evaluation (0 m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "path RIG BIPED Light:upper_arm_fk.L.tip: the position at frame 10 equals direct evaluation (0 m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "the cached object matrix follows the object keys (x 4.50 -> 6.00)",
+   "ok": true,
+   "value": [
+    4.5,
+    6.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "ghost meshes (frames [1, 13]) equal direct evaluation with the object moving (max abs 0)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "dragging a key of a bone under a moving armature object lands on the target (0.000 mm)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  }
+ ]
+}

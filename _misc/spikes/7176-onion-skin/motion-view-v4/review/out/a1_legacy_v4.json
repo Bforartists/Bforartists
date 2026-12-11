@@ -1,0 +1,85 @@
+{
+ "title": "a1_legacy [v4]",
+ "rows": [
+  {
+   "name": "before: {'OBJECT_PT_motion_paths': (\"'<missing>'\", 'Motion Paths', True), 'OBJECT_PT_motion_paths_display': (\"'OBJECT_PT_motion_paths'\", 'Display', True), 'DATA_PT_motion_paths': (\"'<missing>'\", 'Motion Paths', True), 'DATA_PT_motion_paths_display': (\"'DATA_PT_motion_paths'\", 'Display', True)}",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "registered: path reparented; parents ['MV_PT_props_motion_object', 'OBJECT_PT_motion_paths', 'MV_PT_props_motion_data', 'DATA_PT_motion_paths']; labels ['Legacy Motion Paths', 'Legacy Display', 'Legacy Motion Paths', 'Legacy Display']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "unregister restores every attribute and registration exactly (diff [])",
+   "ok": true,
+   "value": {}
+  },
+  {
+   "name": "register twice: path reparented, parent MV_PT_props_motion_object",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "register, register, unregister: exact (diff [])",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "half-failed re-parenting -> path fallback, every panel registered True, parents ['<missing>', 'OBJECT_PT_motion_paths', '<missing>', 'DATA_PT_motion_paths']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "fall-back: bake appended to the fork's own panels [('VIEW3D_PT_pose_tab_motion_paths', 'draw_pose_tab_motion'), ('OBJECT_PT_motion_paths', 'draw_legacy_extras'), ('DATA_PT_motion_paths', 'draw_legacy_extras')]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "after the half-failure, unregister: exact (diff [])",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "forced fall-back: path fallback",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "forced fall-back, unregister: exact (diff [])",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "foreign child registered before: still registered True (re-linked by Motion View: None)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "foreign child: Motion View off, exact for the fork's panels (diff []), child registered True",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "File > New: still re-parented MV_PT_props_motion_object, our panel registered True",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Load Factory Settings: re-parented MV_PT_props_motion_object, our panel registered True",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Reload Scripts: the fork's class is a NEW object True, top level again True, our header button / bake still appended False",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "unregister after Reload Scripts: the registered class is the reloaded one (not the stale pre-reload class) False; registered True",
+   "ok": false,
+   "value": null
+  }
+ ]
+}

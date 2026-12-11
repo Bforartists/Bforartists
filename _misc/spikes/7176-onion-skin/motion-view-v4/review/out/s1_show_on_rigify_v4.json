@@ -1,0 +1,359 @@
+{
+ "title": "s1_show_on rigify [v4]",
+ "rows": [
+  {
+   "name": "Active: armature active, Pose Mode: drawn ['RIG BIPED Light'], paths ['RIG BIPED Light:torso.head'] ",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "Active: armature active, Object Mode: drawn ['RIG BIPED Light'], paths [] ",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "Active: the character mesh active (Object Mode): drawn ['RIG BIPED Light'], paths [] ",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "Active: Ball active + selected: drawn ['Ball'], paths ['Ball'] ",
+   "ok": true,
+   "value": [
+    "Ball"
+   ]
+  },
+  {
+   "name": "cache with the Ball active: arms [], meshes [] (valid frames {}), tracked in the hidden scene ['Ball'], 0.003 MB (armature active: arms ['RIG BIPED Light'], 0.688 MB)",
+   "ok": true,
+   "value": {
+    "arms": [],
+    "objs": [
+     "Ball"
+    ],
+    "meshes": [],
+    "mesh_valid": {},
+    "mb": 0.003,
+    "tracked": [
+     "Ball"
+    ],
+    "want": [],
+    "filled": 97,
+    "fill_s": 0.051
+   }
+  },
+  {
+   "name": "Active: Ball active, NOT selected: drawn [], paths [] ",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: armature selected but not active (Ball active+selected): drawn ['Ball'], paths ['Ball'] ",
+   "ok": true,
+   "value": [
+    "Ball"
+   ]
+  },
+  {
+   "name": "Active: armature selected, nothing active: drawn [], paths [] ",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: nothing selected, nothing active: drawn [], paths [] ",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: armature active but hidden (hide_set) with its mesh: drawn [] (a hidden character still gets onion skins?)",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: Ball active in a collection hidden in the view layer: drawn []",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: Ball active + a pinned bone of the character: drawn ['Ball', 'RIG BIPED Light'], paths ['Ball', 'RIG BIPED Light:torso.head'] ",
+   "ok": true,
+   "value": [
+    "Ball",
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "Active: two armatures, the first active (Pose Mode): drawn ['RIG BIPED Light'], paths ['RIG BIPED Light:torso.head'] ",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "Active: two armatures, the second active (Pose Mode): drawn ['ARM2'], paths ['ARM2:torso.head'] ",
+   "ok": true,
+   "value": [
+    "ARM2"
+   ]
+  },
+  {
+   "name": "two armatures, the second active: cache arms ['ARM2'] meshes ['MESH2'] valid {'MESH2': 5}, hidden scene links ['ARM2', 'MESH2']",
+   "ok": true,
+   "value": {
+    "arms": [
+     "ARM2"
+    ],
+    "objs": [],
+    "meshes": [
+     "MESH2"
+    ],
+    "mesh_valid": {
+     "MESH2": 5
+    },
+    "mb": 0.702,
+    "tracked": [
+     "ARM2",
+     "MESH2"
+    ],
+    "want": [
+     1,
+     7,
+     19,
+     25,
+     31
+    ],
+    "filled": 291,
+    "fill_s": 0.16
+   }
+  },
+  {
+   "name": "Selected: armature + Ball selected, Ball active: drawn ['Ball', 'RIG BIPED Light'], paths ['Ball'] ",
+   "ok": true,
+   "value": [
+    "Ball",
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "Selected: both armatures selected, second active, Object Mode: drawn ['ARM2', 'RIG BIPED Light'], paths [] ",
+   "ok": true,
+   "value": [
+    "ARM2",
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "Selected: first armature active in Pose Mode, Ball selected but Ball cannot be in pose mode: drawn ['RIG BIPED Light'], paths ['RIG BIPED Light:torso.head'] ",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "the second character (armature + mesh) deleted while the first is active: pending frames afterwards [], meshes in the cache ['RGF BIPED Light'], frames evaluated in 1 s of idle 0",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Ball active: paths ['Ball'] (Ball path expected), onion ['Ball']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "round trip: 135 location keys moved while the Ball was active; first ghost of the armature after it became active again 0.275 s; max error of the drawn character mesh frames vs direct evaluation [(1, 0.0), (7, 0.0), (19, 0.0), (25, 0.0), (31, 0.0)]",
+   "ok": true,
+   "value": [
+    [
+     1,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     19,
+     0.0
+    ],
+    [
+     25,
+     0.0
+    ],
+    [
+     31,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "blank: first armature ghost 0.199 s after it became active again (drawn now {'Ball': [1, 25, 37], 'RIG BIPED Light': [1, 7, 19, 25, 31]})",
+   "ok": true,
+   "value": 0.1991450000000441
+  },
+  {
+   "name": "all pending frames filled 0.015 s later",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "refill after invalidate_all with the Ball active: 48 frames, 1.9 ms fill, tracked in the hidden scene ['Ball'], 0.003 MB",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "... idle ticks afterwards (frames evaluated, pending, dirty, window, scans): [(0, 0, False, (1, 48), 14), (0, 0, False, (1, 48), 14), (0, 0, False, (1, 48), 14), (0, 0, False, (1, 48), 14), (0, 0, False, (1, 48), 14), (0, 0, False, (1, 48), 14)]",
+   "ok": true,
+   "value": [
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      48
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      48
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      48
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      48
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      48
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      48
+     ],
+     14
+    ]
+   ]
+  },
+  {
+   "name": "refill after invalidate_all with the armature active: 49 frames, 27.4 ms fill, tracked in the hidden scene ['RGF BIPED Light', 'RIG BIPED Light'], 0.702 MB",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "... idle ticks afterwards (frames evaluated, pending, dirty, window, scans): [(0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14)]",
+   "ok": true,
+   "value": [
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ]
+   ]
+  },
+  {
+   "name": "switch during a fade: mid-fade {'RIG BIPED Light': 1.0}, after switching back mid-fade {'RIG BIPED Light': 1.0}, settled ['RIG BIPED Light']",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light"
+   ]
+  },
+  {
+   "name": "selection changed to the Ball DURING playback (the timer does not retarget while playing): drawn during playback ['RIG BIPED Light'], after ['Ball']",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

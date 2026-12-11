@@ -1,0 +1,10 @@
+{
+ "title": "sig_cost rigify [patched]",
+ "rows": [
+  {
+   "name": "motion_sig of RIG BIPED Light (222 bones): 0.017 ms per call",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

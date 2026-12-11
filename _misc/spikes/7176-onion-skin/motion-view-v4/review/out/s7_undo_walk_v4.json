@@ -1,0 +1,10 @@
+{
+ "title": "s7_undo walk [v4]",
+ "rows": [
+  {
+   "name": "undo of a selection change ({'FINISHED'}): active before undo PLAIN ARMATURE A drawn ['PLAIN ARMATURE A']; after undo active Ball, drawn ['Ball'], errors None",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

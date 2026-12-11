@@ -1,0 +1,364 @@
+{
+ "title": "s1_show_on walk [patched]",
+ "rows": [
+  {
+   "name": "Active: armature active, Pose Mode: drawn ['PLAIN ARMATURE A'], paths ['PLAIN ARMATURE A:mixamorig:Hips.head'] ",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "Active: armature active, Object Mode: drawn ['PLAIN ARMATURE A'], paths [] ",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "Active: the character mesh active (Object Mode): drawn ['PLAIN ARMATURE A'], paths [] ",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "Active: Ball active + selected: drawn ['Ball'], paths ['Ball'] ",
+   "ok": true,
+   "value": [
+    "Ball"
+   ]
+  },
+  {
+   "name": "cache with the Ball active: arms [], meshes [] (valid frames {}), tracked in the hidden scene ['Ball'], 0.003 MB (armature active: arms ['PLAIN ARMATURE A'], 0.119 MB)",
+   "ok": true,
+   "value": {
+    "arms": [],
+    "objs": [
+     "Ball"
+    ],
+    "meshes": [],
+    "mesh_valid": {},
+    "mb": 0.003,
+    "tracked": [
+     "Ball"
+    ],
+    "want": [],
+    "filled": 98,
+    "fill_s": 0.016
+   }
+  },
+  {
+   "name": "Active: Ball active, NOT selected: drawn [], paths [] ",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: armature selected but not active (Ball active+selected): drawn ['Ball'], paths ['Ball'] ",
+   "ok": true,
+   "value": [
+    "Ball"
+   ]
+  },
+  {
+   "name": "Active: armature selected, nothing active: drawn [], paths [] ",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: nothing selected, nothing active: drawn [], paths [] ",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: armature active but hidden (hide_set) with its mesh: drawn [] (a hidden character still gets onion skins?)",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: Ball active in a collection hidden in the view layer: drawn []",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Active: Ball active + a pinned bone of the character: drawn ['Ball', 'PLAIN ARMATURE A'], paths ['Ball', 'PLAIN ARMATURE A:mixamorig:Hips.head'] ",
+   "ok": true,
+   "value": [
+    "Ball",
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "Active: two armatures, the first active (Pose Mode): drawn ['PLAIN ARMATURE A'], paths ['PLAIN ARMATURE A:mixamorig:Hips.head'] ",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "Active: two armatures, the second active (Pose Mode): drawn ['ARM2'], paths ['ARM2:mixamorig:Hips.head'] ",
+   "ok": true,
+   "value": [
+    "ARM2"
+   ]
+  },
+  {
+   "name": "two armatures, the second active: cache arms ['ARM2'] meshes ['MESH2'] valid {'MESH2': 6}, hidden scene links ['ARM2', 'MESH2']",
+   "ok": true,
+   "value": {
+    "arms": [
+     "ARM2"
+    ],
+    "objs": [],
+    "meshes": [
+     "MESH2"
+    ],
+    "mesh_valid": {
+     "MESH2": 6
+    },
+    "mb": 0.12,
+    "tracked": [
+     "ARM2",
+     "MESH2"
+    ],
+    "want": [
+     7,
+     13,
+     19,
+     31,
+     37,
+     43
+    ],
+    "filled": 293,
+    "fill_s": 0.049
+   }
+  },
+  {
+   "name": "Selected: armature + Ball selected, Ball active: drawn ['Ball', 'PLAIN ARMATURE A'], paths ['Ball'] ",
+   "ok": true,
+   "value": [
+    "Ball",
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "Selected: both armatures selected, second active, Object Mode: drawn ['ARM2', 'PLAIN ARMATURE A'], paths [] ",
+   "ok": true,
+   "value": [
+    "ARM2",
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "Selected: first armature active in Pose Mode, Ball selected but Ball cannot be in pose mode: drawn ['PLAIN ARMATURE A'], paths ['PLAIN ARMATURE A:mixamorig:Hips.head'] ",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "the second character (armature + mesh) deleted while the first is active: pending frames afterwards [], meshes in the cache ['PLAIN MESH A'], frames evaluated in 1 s of idle 0",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "Ball active: paths ['Ball'] (Ball path expected), onion ['Ball']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "round trip: 27 location keys moved while the Ball was active; first ghost of the armature after it became active again 0.036 s; max error of the drawn character mesh frames vs direct evaluation [(7, 0.0), (13, 0.0), (19, 0.0), (31, 0.0), (37, 0.0), (43, 0.0)]",
+   "ok": true,
+   "value": [
+    [
+     7,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     19,
+     0.0
+    ],
+    [
+     31,
+     0.0
+    ],
+    [
+     37,
+     0.0
+    ],
+    [
+     43,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "blank: first armature ghost 0.201 s after it became active again (drawn now {'Ball': [15, 19, 23, 27, 31, 35], 'PLAIN ARMATURE A': [7, 13, 19, 31, 37, 43]})",
+   "ok": true,
+   "value": 0.2008888999998817
+  },
+  {
+   "name": "all pending frames filled 0.013 s later",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "refill after invalidate_all with the Ball active: 49 frames, 1.0 ms fill, tracked in the hidden scene ['Ball'], 0.003 MB",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "... idle ticks afterwards (frames evaluated, pending, dirty, window, scans): [(0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14), (0, 0, False, (1, 49), 14)]",
+   "ok": true,
+   "value": [
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     14
+    ]
+   ]
+  },
+  {
+   "name": "refill after invalidate_all with the armature active: 49 frames, 6.3 ms fill, tracked in the hidden scene ['PLAIN ARMATURE A', 'PLAIN MESH A'], 0.120 MB",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "... idle ticks afterwards (frames evaluated, pending, dirty, window, scans): [(0, 0, False, (1, 49), 15), (0, 0, False, (1, 49), 15), (0, 0, False, (1, 49), 15), (0, 0, False, (1, 49), 15), (0, 0, False, (1, 49), 15), (0, 0, False, (1, 49), 15)]",
+   "ok": true,
+   "value": [
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     15
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     15
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     15
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     15
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     15
+    ],
+    [
+     0,
+     0,
+     false,
+     [
+      1,
+      49
+     ],
+     15
+    ]
+   ]
+  },
+  {
+   "name": "switch during a fade: mid-fade {'PLAIN ARMATURE A': 1.0}, after switching back mid-fade {'PLAIN ARMATURE A': 1.0}, settled ['PLAIN ARMATURE A']",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ]
+  },
+  {
+   "name": "selection changed to the Ball DURING playback (the timer does not retarget while playing): drawn during playback ['PLAIN ARMATURE A'], after ['Ball']",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

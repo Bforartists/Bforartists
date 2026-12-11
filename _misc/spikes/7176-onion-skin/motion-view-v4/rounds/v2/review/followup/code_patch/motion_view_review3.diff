@@ -1,0 +1,141 @@
+--- code/motion_view/mv_gizmo.py	2026-12-10 14:01:40.663468600 -0500
++++ review/followup/code_patch/motion_view/mv_gizmo.py	2026-12-10 14:18:38.627777700 -0500
+@@ -23,7 +23,24 @@
+ # the group options asked for in the design. If a real window shows that test_select is not called for a 3D group without a draw_select,
+ # try the 2D variant: GROUP_OPTIONS = {'PERSISTENT', 'SHOW_MODAL_ALL'}.
+ GROUP_OPTIONS = {'3D', 'PERSISTENT', 'SHOW_MODAL_ALL'}
+-_STATE = {"gesture": None, "printed": False}
++_STATE = {"gesture": None, "printed": False, "hover_region": None}
++
++
++def _region_id(context):
++    """REVIEW3: the region being polled / drawn / hit-tested (as_pointer), or None for a stand-in context (tests)"""
++    r = getattr(context, "region", None) if context is not None else None
++    try:
++        return r.as_pointer() if r is not None else None
++    except Exception:   # a stand-in region without as_pointer: treat as "this region"
++        return None
++
++
++def _hover_region_is(context):
++    """REVIEW3: True when `context` is the region whose test_select set the hover (or when either side is unknown). Every 3D view region,
++    quad view included, has its own gizmo map and its own instance of this gizmo, and RT.redraw() redraws all of them: the gizmo of a
++    region the mouse is NOT in is never highlighted, so without this check its draw cleared the hover the other region had just set."""
++    rid, hid = _region_id(context), _STATE["hover_region"]
++    return rid is None or hid is None or rid == hid
+ 
+ 
+ def _fail(where):
+@@ -90,9 +107,10 @@
+ 
+     def draw(self, context):
+         # PROTOTYPE ONLY: Blender tells a Python gizmo nothing when the mouse leaves the region (test_select is simply not called again).
+-        # The highlight state is readable here, and a redraw follows the change, so the stale hover is cleared (it then fades out).
+-        # A native gizmo gets the highlight change as an event.
+-        if RT.hover is not None and RT.edit is None and not getattr(self, "is_highlight", True):
++        # The highlight state is readable here, and a redraw follows the change (ED_screen_set_active_region clears the highlight of the
++        # region left and tags it for redraw), so the stale hover is cleared (it then fades out). REVIEW3: only in the region that set the
++        # hover (see _hover_region_is). A native gizmo keeps no separate hover: it draws from its own highlight state, nothing goes stale.
++        if RT.hover is not None and RT.edit is None and not getattr(self, "is_highlight", True) and _hover_region_is(context):
+             run(None, RT.set_hover, None)
+         pass                                               # the add-on's draw handler draws the handles, keys and highlights
+ 
+@@ -115,6 +133,7 @@
+         if RT.hover is not None:                           # REVIEW2: no stale highlight / edit ghost once the view hides the paths
+             RT.set_hover(None)                             # (fades out, see mv_fade)
+         return -1
++    _STATE["hover_region"] = _region_id(context)           # REVIEW3: the hover belongs to this region (see _hover_region_is)
+     hit = G.update_hover(RT, context.region, context.region_data, location)
+     return 0 if hit is not None else -1
+ 
+@@ -189,10 +208,15 @@
+     @classmethod
+     def poll(cls, context):
+         cfg = RT.cfg
+-        ok = bool(RT.active and cfg is not None and cfg.paths_on and cfg.path_edit and cfg.handles_mode == 'GIZMO' and not RT.gizmo_failed
+-                  and view_allows(context))                # REVIEW2: Overlays off / header Gizmos off: no handles
++        live = bool(RT.active and cfg is not None and cfg.paths_on and cfg.path_edit and not RT.gizmo_failed)
++        ok = bool(live and cfg.handles_mode == 'GIZMO' and view_allows(context))   # REVIEW2: Overlays off / header Gizmos off: no handles
++        # REVIEW3: clear a stale hover only when it is ours to clear. This poll runs on EVERY redraw of EVERY 3D view region, in Tool mode
++        # too: there it is always False, and clearing here wiped the tool route's hover right after each mouse move (highlight gone at
++        # once, handles of a hovered key gone 0.45 s later, right-click menu never opening). A view whose Overlays / Gizmos are off clears
++        # only the hover it set itself, not the one of the view under the mouse.
+         if not ok and RT.hover is not None and RT.edit is None:
+-            RT.set_hover(None)                             # the group stops being polled: the hover fades out instead of staying set
++            if not live or (cfg.handles_mode == 'GIZMO' and _hover_region_is(context)):
++                RT.set_hover(None)                         # the group stops being polled: the hover fades out instead of staying set
+         return ok
+ 
+     def setup(self, context):
+--- code/motion_view/mv_paths.py	2026-12-10 14:01:55.359310500 -0500
++++ review/followup/code_patch/motion_view/mv_paths.py	2026-12-10 14:18:51.423447100 -0500
+@@ -179,7 +179,12 @@
+         return 'HEAD'
+     loc = getattr(a, "_loc_bones", None)
+     if loc is None or loc[0] is not a.scan:                 # remembered until the animation scan changes
+-        loc = (a.scan, {C.bone_of_path(k[1]) for k in a.scan if len(k) == 3 and k[0] == "ob" and k[1].endswith(".location")})
++        # REVIEW3: only location curves that MOVE the bone count (key or handle values differ). The Whole Character keying set keys
++        # location on every unconnected bone with unlocked location, and FBX / mocap imports key it on every bone: with "has a location
++        # curve" every limb of such a file got HEAD (its path at the joint, drags writing location keys). Measured on the walk: keying
++        # constant location on Spine1 flipped it from TIP to HEAD.
++        loc = (a.scan, {C.bone_of_path(k[1]) for k, arr in a.scan.items() if len(k) == 3 and k[0] == "ob" and k[1].endswith(".location")
++                        and len(arr) and float(np.ptp(np.asarray(arr)[:, [1, 3, 5]])) > 1e-6})
+         a._loc_bones = loc
+     return 'HEAD' if (bone in loc[1] and not ob.data.bones[bone].use_connect) else 'TIP'
+ 
+--- code/motion_view/mv_fade.py	2026-12-10 14:01:13.322197000 -0500
++++ review/followup/code_patch/motion_view/mv_fade.py	2026-12-10 14:19:09.188981700 -0500
+@@ -8,8 +8,11 @@
+ redraw by itself: the runtime asks `active()` and redraws only while a fade is in progress, so nothing costs anything when idle.
+ The clock is injectable (`clock`) so the tests can drive the state machine with a fake clock.
+ 
+-Native mapping: a C++ version would animate these with the region's `WM_event_timer` / UI animation helpers (the same mechanism that
+-fades button hover states), or draw with an alpha from the overlay engine's per-element state. Nothing of this file survives.
++Native mapping: a C++ version would animate these with a `WM_event_timer_add` timer that steps the alpha and tags the region for redraw,
++removing itself when the target is reached, and honour Preferences > Interface > Reduce Motion (USER_REDUCE_MOTION: no fade). This is
++exactly what the fork's Tear-Off row does (tear_off_row_fade_sync / tear_off_row_fade_tick in interface_region_popup.cc, same 0.1 s in,
++0.2 s out, same smoothstep); ordinary button hover states do not fade. Nothing of this file survives.
++REVIEW3: corrected; it said "the same mechanism that fades button hover states", which does not exist.
+ """
+ import time
+ from . import mv_theme as TH
+@@ -23,7 +26,7 @@
+ 
+ class Fades:
+     """{key: state}. state = target (1 on, 0 off), v0 (alpha when the current ramp began), start (when it begins, later than 'now' for
+-    a grace), t_set. The alpha is v0 + (target - v0) * ease(progress)."""
++    a grace). The alpha is v0 + (target - v0) * ease(progress). REVIEW3: there is no t_set field."""
+ 
+     def __init__(self, clock=time.perf_counter):
+         self.clock = clock
+@@ -64,7 +67,8 @@
+         return st is not None and (st["target"] == 1 or self.alpha(key, now) > 0.02 or self._now(now) <= st["start"])
+ 
+     def active(self, now=None):
+-        """True while at least one fade is in progress (ramping, or waiting out its grace). Settled fades are dropped here."""
++        """True while at least one fade is in progress (ramping, or waiting out its grace). Settled fade-OUTS are dropped here; settled
++        fade-ins stay (they are what the current hover shows) until set_target(off) and its fade-out. REVIEW3: said "settled fades"."""
+         now = self._now(now)
+         busy = False
+         for k in list(self.s):
+--- TRY_ME.md	2026-12-10 14:02:19.362357700 -0500
++++ review/followup/code_patch/TRY_ME.md	2026-12-10 14:19:16.834986500 -0500
+@@ -13,7 +13,7 @@
+ ```
+ A separate Bforartists window opens with its own settings. Close it yourself when done.
+ At the start the walk scene is in Pose Mode with the **hips selected**. Its path shows, with the key nearest the playhead selected, so its tangent handles are visible at once. Nothing is pinned. The Motion Path tool is **not** needed.
+-Bone Point is **Automatic**: the head for roots and controls (the hips, IK hands and feet), the tip for limbs, so a limb path does not start at its joint and dragging a limb key aims the bone instead of writing location keys. Force Head, Tip or Both under Properties > Armature > Motion Paths > Live Paths.
++Bone Point is **Automatic**: the head for roots and controls (the hips, IK hands and feet: bones whose location keys actually move them <!-- REVIEW3 -->), the tip for limbs, so a limb path does not start at its joint and dragging a limb key aims the bone instead of writing location keys. Force Head, Tip or Both under Properties > Armature > Motion Paths > Live Paths.
+ 
+ ## ✨ What is new (five lines)
+ 1. **Arc and timing are separate edits.** Bending the arc writes values only. Slipping timing writes times only and the path stays where it is for a point that only its own channels move (the hips, the Ball). For a hand or a foot the body above keeps its timing, so the path can shift a few millimetres; the text at the cursor says so.
+@@ -25,7 +25,8 @@
+ ## 👀 What you see
+ - A path shows for the **selected** bones (Pose Mode) or objects. Select a bone to see its path. **Pin Path** keeps it when you select something else (a ring at the playhead shows a pinned path).
+ - To see the Ball's exact curve handles: Object Mode, select the Ball.
+-- Small dots = frames, bigger dot with a light outline = key, a white dot (a white ring around a key) = now. Ticks across the path: their spacing is your timing. - Handles show on **selected keys** and on the key under the mouse (they stay for a quarter of a second after the mouse leaves, so you can move to them). Keys you select in the Graph Editor or Dope Sheet count too.
++- Small dots = frames, bigger dot with a light outline = key, a white dot (a white ring around a key) = now. Ticks across the path: their spacing is your timing. <!-- REVIEW3: own bullet again -->
++- Handles show on **selected keys** and on the key under the mouse (they stay for a quarter of a second after the mouse leaves, so you can move to them). Keys you select in the Graph Editor or Dope Sheet count too.
+ - Onion skin colours are the Grease Pencil defaults unless you tick Custom Colors.
+ - Nothing on hover pops: the highlight, the handles of a hovered key and the edit ghost fade in (0.1 s) and out (0.2 s).
+ 

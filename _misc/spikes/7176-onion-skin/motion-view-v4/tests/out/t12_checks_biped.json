@@ -1,0 +1,392 @@
+{
+ "title": "T12 spacing slip: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): only driving channels changed",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     1
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): key times and ALL values (keys, handles) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): only the two segment handles' times changed (out of K0, in of K1)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): handle times stay inside the segment (and do not cross)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): every new frame sample lies on the original path (max m, limit 1e-4)",
+   "ok": true,
+   "value": 5.433525432915679e-08,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): the dragged frame 4 lands on the target point at 5.20 (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment): cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): only driving channels changed",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     1
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): key times and ALL values (keys, handles) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): only the two segment handles' times changed (out of K0, in of K1)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): handle times stay inside the segment (and do not cross)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): every new frame sample lies on the original path (max m, limit 1e-4)",
+   "ok": true,
+   "value": 4.8793300205944006e-08,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): the dragged frame 4 lands on the target point at 2.80 (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment): cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): only driving channels changed",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ],
+    [
+     "location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): key times and ALL values (keys, handles) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): only the two segment handles' times changed (out of K0, in of K1)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): handle times stay inside the segment (and do not cross)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): every new frame sample lies on the original path (max m, limit 1e-4)",
+   "ok": true,
+   "value": 2.5483531485223146e-09,
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): the dragged frame 2 lands on the target point at 2.40 (m)",
+   "ok": true,
+   "value": 3.0719530773294423e-08,
+   "note": ""
+  },
+  {
+   "name": "Ball (+0.2 of the segment): cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): only driving channels changed",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ],
+    [
+     "location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): key times and ALL values (keys, handles) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): only the two segment handles' times changed (out of K0, in of K1)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): handle times stay inside the segment (and do not cross)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): every new frame sample lies on the original path (max m, limit 1e-4)",
+   "ok": true,
+   "value": 4.5489083126408215e-09,
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): the dragged frame 2 lands on the target point at 1.60 (m)",
+   "ok": true,
+   "value": 1.4901161193847656e-08,
+   "note": ""
+  },
+  {
+   "name": "Ball (-0.2 of the segment): cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): only driving channels changed",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     1
+    ],
+    [
+     "pose.bones[\"mixamorig:Hips\"].location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): key times and ALL values (keys, handles) bit-identical",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): only the two segment handles' times changed (out of K0, in of K1)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): handle times stay inside the segment (and do not cross)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): every new frame sample lies on the original path (max m, limit 1e-4)",
+   "ok": true,
+   "value": 6.481390635481648e-08,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): the target is beyond what one slip can reach: the slip stops at the limit (clamped flag; landing error 0.056 m)",
+   "ok": true,
+   "value": 0.05559926268111222,
+   "note": ""
+  },
+  {
+   "name": "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps): cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Ball (LINEAR segment): no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (LINEAR segment): only driving channels changed",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ],
+    [
+     "location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Ball (LINEAR segment): converted to Bezier (['segment was Linear: converted to Bezier'])",
+   "ok": true,
+   "value": [
+    "segment was Linear: converted to Bezier"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Ball (LINEAR segment): handle times stay inside the segment (and do not cross)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Ball (LINEAR segment): every new frame sample lies on the original path (max m, limit 1e-4)",
+   "ok": true,
+   "value": 2.5040391074407792e-09,
+   "note": ""
+  },
+  {
+   "name": "Ball (LINEAR segment): the dragged frame 2 lands on the target point at 2.30 (m)",
+   "ok": true,
+   "value": 3.0719530773294423e-08,
+   "note": ""
+  },
+  {
+   "name": "Ball (LINEAR segment): cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "U path_edit changed only handle times",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U one undo restores every key exactly",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "U redo gives the slip back exactly",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "no hidden scene left",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

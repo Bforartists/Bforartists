@@ -1,0 +1,517 @@
+{
+ "title": "T25 v3 interface and settings: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "overlay block, everything on: all 20 properties are drawn",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Onion Skin off: its children (mode, before, after, opacity, style, fade, follows edit) are NOT drawn",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Lines off: Thickness is not drawn, the other path options still are",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Path Handles off: Handle Size and Edit Ghost are not drawn",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Motion Paths off: lines, dots, ticks, keyframes, numbers, colour, opacity and the handles block are not drawn",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "collapse pattern: split rows with the checkbox left; a slider or a disclosure triangle on the right (DOWN for Path Handles: 1)",
+   "ok": true,
+   "value": [
+    "DISCLOSURE_TRI_RIGHT",
+    "DISCLOSURE_TRI_DOWN"
+   ],
+   "note": ""
+  },
+  {
+   "name": "... and RIGHT for a closed one",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Properties > Onion Skinning with the header checkbox off: nothing below the header",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "overlay block, KEYS mode: rows 'Keyframes Before' and 'Keyframes After'",
+   "ok": true,
+   "value": [
+    "Onion Skin",
+    "",
+    "Show On",
+    "Mode",
+    "Keyframes Before",
+    "Keyframes After",
+    "Filter by Type",
+    "Keys of",
+    "Display",
+    "Style",
+    "Fade",
+    "Follows Edit",
+    "Selected Part Only",
+    "Custom Colors",
+    null,
+    "Motion Paths",
+    "Bone Point",
+    "Paths follow the selection. Pin Path keeps one.",
+    "Pinned: 1",
+    "Display",
+    "Lines",
+    "",
+    "Frame Dots",
+    "Spacing Ticks",
+    "Keyframes",
+    "Frame Numbers",
+    "Color By",
+    "Opacity",
+    "Handles",
+    "Path Handles",
+    null,
+    "Handle Size",
+    "Edit Ghost",
+    "Spin Trails",
+    "Mode"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Properties panel, KEYS mode: the same labels",
+   "ok": true,
+   "value": [
+    "Opacity",
+    "Show On",
+    "Mode",
+    "Keyframes Before",
+    "Keyframes After",
+    "Filter by Type",
+    "Keys of",
+    "Style",
+    "Fade",
+    "Follows Edit",
+    "Selected Part Only",
+    "Custom Colors"
+   ],
+   "note": ""
+  },
+  {
+   "name": "overlay block, EVERY mode: rows 'Frames Before' and 'Frames After'",
+   "ok": true,
+   "value": [
+    "Onion Skin",
+    "",
+    "Show On",
+    "Mode",
+    "Frames Before",
+    "Frames After",
+    "Frame Step",
+    "Filter by Type",
+    "Display",
+    "Style",
+    "Fade",
+    "Follows Edit",
+    "Selected Part Only",
+    "Custom Colors",
+    null,
+    "Motion Paths",
+    "Bone Point",
+    "Paths follow the selection. Pin Path keeps one.",
+    "Pinned: 1",
+    "Display",
+    "Lines",
+    "",
+    "Frame Dots",
+    "Spacing Ticks",
+    "Keyframes",
+    "Frame Numbers",
+    "Color By",
+    "Opacity",
+    "Handles",
+    "Path Handles",
+    null,
+    "Handle Size",
+    "Edit Ghost",
+    "Spin Trails",
+    "Mode"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Properties panel, EVERY mode: the same labels",
+   "ok": true,
+   "value": [
+    "Opacity",
+    "Show On",
+    "Mode",
+    "Frames Before",
+    "Frames After",
+    "Frame Step",
+    "Filter by Type",
+    "Style",
+    "Fade",
+    "Follows Edit",
+    "Selected Part Only",
+    "Custom Colors"
+   ],
+   "note": ""
+  },
+  {
+   "name": "switch show_lines off: the drawing loses pixels (797 -> 770) and is not empty",
+   "ok": true,
+   "value": [
+    797,
+    770
+   ],
+   "note": ""
+  },
+  {
+   "name": "switch show_frame_dots off: the drawing loses pixels (797 -> 796) and is not empty",
+   "ok": true,
+   "value": [
+    797,
+    796
+   ],
+   "note": ""
+  },
+  {
+   "name": "switch show_ticks off: the drawing loses pixels (797 -> 513) and is not empty",
+   "ok": true,
+   "value": [
+    797,
+    513
+   ],
+   "note": ""
+  },
+  {
+   "name": "switch show_keys off: the drawing loses pixels (797 -> 751) and is not empty",
+   "ok": true,
+   "value": [
+    797,
+    751
+   ],
+   "note": ""
+  },
+  {
+   "name": "Opacity 0.3 fades the whole path (pixel brightness sum falls)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Thickness: 5.0 draws more pixels than 1.7 (850 vs 797)",
+   "ok": true,
+   "value": [
+    797,
+    850
+   ],
+   "note": ""
+  },
+  {
+   "name": "Handle Size scales the points: 2.0 draws more pixels than 0.5 (1169 vs 723)",
+   "ok": true,
+   "value": [
+    723,
+    1169
+   ],
+   "note": ""
+  },
+  {
+   "name": "target tests: this rig's path is a pendulum (every key overlaps other points on screen from all tried views), tested on the biped (None 28)",
+   "ok": true,
+   "value": [
+    null,
+    28
+   ],
+   "note": ""
+  },
+  {
+   "name": "defaults are slimmer than v2: line 1.7 (v2 2.5), points x0.7",
+   "ok": true,
+   "value": [
+    1.7000000476837158,
+    0.7
+   ],
+   "note": ""
+  },
+  {
+   "name": "menu 'Live Motion Paths': pin, insert, delete, select, bake operators, the live toggle and the Set Handle Type sub-menu",
+   "ok": true,
+   "value": [
+    "{'motion_view.bake_blender', 'motion_view.select_all', 'motion_view.delete_key', 'motion_view.pin_bones', 'motion_view.insert_key', 'motion_view.pin_ghost'}",
+    [
+     [
+      "MV_MT_handle_type",
+      {
+       "text": "Set Handle Type"
+      }
+     ]
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "menu: the sub-menu entry has no icon; pin / unpin / insert / delete / select / bake have icons",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "menu entries: Pin Path, Unpin Path, Clear Pins, Insert Key Here, Delete Key, Select All, Select None, Bake",
+   "ok": true,
+   "value": [
+    "Pin Path",
+    "Unpin Path",
+    "Clear Pins",
+    null,
+    null,
+    "Select All",
+    "Select None",
+    "Pin Onion Skin Frame",
+    "Clear Onion Skin Pins",
+    "Bake to Legacy Motion Paths"
+   ],
+   "note": ""
+  },
+  {
+   "name": "sub-menu: the five handle types",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Pose > Motion Paths and Object > Animation have our entries appended",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Object > Animation: a sub-menu entry 'Live Motion Paths' (no icon)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "tool shelf: the Pose tab panel has our entries appended",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "tool shelf helpers (OperatorEntry, draw_entries, Separator) import from the Bforartists tabs",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "tool shelf entries: pin / insert / delete / select / bake / toggle and all five handle types",
+   "ok": true,
+   "value": [
+    "{'motion_view.bake_blender', 'motion_view.select_all', 'motion_view.handle_type', 'motion_view.delete_key', 'motion_view.pin_bones', 'motion_view.insert_key', 'motion_view.pin_ghost', 'motion_view.toggle_live_paths'}",
+    "{'ALIGNED', 'AUTO', 'VECTOR', 'AUTO_CLAMPED', 'FREE'}"
+   ],
+   "note": ""
+  },
+  {
+   "name": "every icon used exists in this build: []",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "the Object tab 'Motion Paths' panel is registered and has a poll",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "sidebar Animation tab: the Motion View panel draws the settings and carries NO operator",
+   "ok": true,
+   "value": "set()",
+   "note": ""
+  },
+  {
+   "name": "sidebar: the 'Motion' tab is gone (category is Animation, the fork's own tab)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the housekeeping sub-panel is closed by default and holds Refresh and the Handles route",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "handle type / delete key with no key selected: poll is False with the reason 'Select a key on a motion path first'",
+   "ok": true,
+   "value": {
+    "MV_OT_handle_type": "Select a key on a motion path first",
+    "MV_OT_delete_key": "Select a key on a motion path first",
+    "MV_OT_insert_key": "Switch Motion Paths on first",
+    "MV_OT_select_all": "Switch Motion Paths on first",
+    "MV_OT_pin_bones": "Switch Motion Paths on first",
+    "MV_OT_bake": "Switch Motion Paths on first"
+   },
+   "note": ""
+  },
+  {
+   "name": "with the runtime off: every other operator says 'Switch Motion Paths on first'",
+   "ok": true,
+   "value": {
+    "MV_OT_handle_type": "Select a key on a motion path first",
+    "MV_OT_delete_key": "Select a key on a motion path first",
+    "MV_OT_insert_key": "Switch Motion Paths on first",
+    "MV_OT_select_all": "Switch Motion Paths on first",
+    "MV_OT_pin_bones": "Switch Motion Paths on first",
+    "MV_OT_bake": "Switch Motion Paths on first"
+   },
+   "note": ""
+  },
+  {
+   "name": "event log off by default: nothing is written",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "event log: one JSON line per event, flushed (19 lines: ['exception', 'gesture_end', 'gesture_start', 'hover', 'log_start', 'paths_changed', 'press', 'refusal', 'select', 'selection_from_fcurves', 'setting'])",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "event log: a press that hit (kind, frame, path) and a press on nothing",
+   "ok": true,
+   "value": [
+    {
+     "route": "gizmo",
+     "hit_kind": "KEY",
+     "frame": 13,
+     "path": "RIG BIPED Light:hand_ik.L.head",
+     "side": null,
+     "kind": "press",
+     "t": 0.015
+    },
+    {
+     "route": "gizmo",
+     "hit_kind": null,
+     "kind": "press",
+     "t": 0.017
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "event log: gesture start and end with the kind",
+   "ok": true,
+   "value": [
+    "log_start",
+    "hover",
+    "press",
+    "gesture_start",
+    "gesture_end",
+    "select",
+    "hover",
+    "press",
+    "setting",
+    "setting",
+    "selection_from_fcurves",
+    "setting",
+    "setting",
+    "paths_changed",
+    "paths_changed",
+    "hover",
+    "press",
+    "refusal",
+    "exception"
+   ],
+   "note": ""
+  },
+  {
+   "name": "event log: a refusal with its reason",
+   "ok": true,
+   "value": [
+    {
+     "reason": "Motion View: cannot edit this point: hand_ik.L has locked location channels",
+     "hit_kind": "KEY",
+     "frame": 13,
+     "path": "RIG BIPED Light:hand_ik.L.head",
+     "side": null,
+     "kind": "refusal",
+     "t": 0.037
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "event log: settings changes by name (edit_ghost, handle_size)",
+   "ok": true,
+   "value": [
+    "handle_size",
+    "edit_ghost",
+    "handle_size",
+    "edit_ghost"
+   ],
+   "note": ""
+  },
+  {
+   "name": "event log: selection changes that add / remove paths",
+   "ok": true,
+   "value": [
+    {
+     "added": [
+      "('RIG BIPED Light', 'upper_arm_fk.L', 'HEAD')",
+      "('RIG BIPED Light', 'upper_arm_fk.L', 'TIP')"
+     ],
+     "removed": [],
+     "mode": "POSE",
+     "kind": "paths_changed",
+     "t": 0.031
+    },
+    {
+     "added": [],
+     "removed": [
+      "('RIG BIPED Light', 'upper_arm_fk.L', 'HEAD')",
+      "('RIG BIPED Light', 'upper_arm_fk.L', 'TIP')"
+     ],
+     "mode": "POSE",
+     "kind": "paths_changed",
+     "t": 0.036
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "event log: a caught exception",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "event log stopped: no more lines",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

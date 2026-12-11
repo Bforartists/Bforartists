@@ -1,0 +1,28 @@
+OK   path ('PLAIN ARMATURE A', 'mixamorig:Hips', 'HEAD'): 49 dots on screen 
+OK    5 dots/s, 8 dots in 1.65 s: peak edit ghosts full 1, drawn 2; a full ghost after 8 of 8 dots; cache filled 14 frames in 10 ms, 0.12 -> 0.23 MB 
+OK   20 dots/s, 30 dots in 1.78 s: peak edit ghosts full 1, drawn 2; a full ghost after 14 of 30 dots; cache filled 21 frames in 15 ms, 0.23 -> 0.39 MB 
+OK   60 dots/s, 49 dots in 1.13 s: peak edit ghosts full 1, drawn 2; a full ghost after 10 of 49 dots; cache filled 8 frames in 4 ms, 0.39 -> 0.45 MB 
+OK   after leaving: prefetch centre None, mesh frames still wanted 6, pending 0 
+OK   prefetch centre while hovering 25, after a retarget during playback 25 (the hover is dropped by tick during playback) 
+OK   frame 5 never fills, the last good frame was 1: drawn frames over time [(0.0, [1]), (0.12, [1]), (0.24, [1]), (0.36, [1]), (0.48, [1]), (0.61, [5]), (0.73, [5]), (0.85, [5]), (0.97, [5])] [(0.0, [1]), (0.12, [1]), (0.24, [1]), (0.36, [1]), (0.48, [1]), (0.61, [5]), (0.73, [5]), (0.85, [5]), (0.97, [5])]
+OK   leave, then hover the same path at the unfilled frame again: drawn [5] (the old frame 1 must not come back) 
+== d2_sweep walk [patched]: 8 rows, 0 bad
+OK   path key clicks (selection only): marked moving / drawn [(1, [], True), (7, [], True), (13, [], True), (19, [], True)] 
+== e2_keysel walk [patched]: 1 rows, 0 bad
+OK   path ('RIG BIPED Light', 'torso', 'HEAD'): 49 dots on screen 
+OK    5 dots/s, 8 dots in 1.70 s: peak edit ghosts full 1, drawn 2; a full ghost after 7 of 8 dots; cache filled 13 frames in 65 ms, 0.70 -> 0.80 MB 
+OK   20 dots/s, 30 dots in 1.85 s: peak edit ghosts full 1, drawn 2; a full ghost after 25 of 30 dots; cache filled 5 frames in 25 ms, 0.80 -> 0.84 MB 
+OK   60 dots/s, 49 dots in 1.32 s: peak edit ghosts full 1, drawn 2; a full ghost after 29 of 49 dots; cache filled 0 frames in 0 ms, 0.84 -> 0.84 MB 
+OK   after leaving: prefetch centre None, mesh frames still wanted 5, pending 0 
+OK   prefetch centre while hovering 1, after a retarget during playback 1 (the hover is dropped by tick during playback) 
+OK   frame 5 never fills, the last good frame was 1: drawn frames over time [(0.0, [1]), (0.12, [1]), (0.25, [1]), (0.38, [1]), (0.5, [5]), (0.62, [5]), (0.75, [5]), (0.87, [5]), (1.0, [5])] [(0.0, [1]), (0.12, [1]), (0.25, [1]), (0.38, [1]), (0.5, [5]), (0.62, [5]), (0.75, [5]), (0.87, [5]), (1.0, [5])]
+OK   leave, then hover the same path at the unfilled frame again: drawn [5] (the old frame 1 must not come back) 
+== d2_sweep rigify [patched]: 8 rows, 0 bad
+OK   path key clicks (selection only): marked moving / drawn [(1, [], True), (7, [], True), (13, [], True), (19, [], True)] 
+== e2_keysel rigify [patched]: 1 rows, 0 bad
+OK   edit ghost at frame 7 over a nearer occluder: 10186 pixels changed by the ghost 
+OK   depth outside the ghost after the callback: min 0.3000 max 0.9946 (occluder 0.3: kept = 0.3, cleared = 1.0) {'kept': 0.9998238561471966}
+OK   colour over the occluder, patched vs v4: 0 pixels differ, max 0 
+OK   colour with no occluder, patched vs v4: 0 pixels differ, max 0 
+== d1_depth walk [patched]: 4 rows, 0 bad
+INFO gpu backend VULKAN the test GPU

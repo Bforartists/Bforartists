@@ -1,0 +1,27 @@
+{
+ "title": "d1_depth walk [v4]",
+ "rows": [
+  {
+   "name": "edit ghost at frame 7 over a nearer occluder: 10186 pixels changed by the ghost",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "depth outside the ghost after the callback: min 0.9945 max 1.0000 (occluder 0.3: kept = 0.3, cleared = 1.0)",
+   "ok": true,
+   "value": {
+    "kept": 0.0
+   }
+  },
+  {
+   "name": "colour over the occluder, v4 vs patched: 0 pixels differ, max 0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "colour with no occluder, v4 vs patched: 0 pixels differ, max 0",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

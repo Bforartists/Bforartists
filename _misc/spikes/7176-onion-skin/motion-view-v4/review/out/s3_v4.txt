@@ -1,0 +1,26 @@
+OK   pose bone selection change (pb.select): 1 handler calls, updates [[('PLAIN ARMATURE A', 'Object', False, True), ('PLAIN ARMATURE A', 'Armature', False, False)]]; v3.1 marks moving [] 
+OK   a pose bone selection is NOT taken for a transform []
+OK   pose: bpy.ops.pose.select_all(DESELECT): 1 handler calls, updates [[('PLAIN ARMATURE A', 'Object', False, True), ('PLAIN ARMATURE A', 'Armature', True, True), ('PLAIN MESH A', 'Object', False, True)]]; v3.1 marks moving [] 
+OK   pose select_all is NOT taken for a transform []
+OK   object selection change (select_set): 1 handler calls, updates [[('Scene', 'Scene', False, False)]]; v3.1 marks moving [] 
+OK   an object selection change is NOT taken for a transform []
+OK   object: bpy.ops.object.select_all(SELECT): 1 handler calls, updates [[('Scene', 'Scene', False, False)]]; v3.1 marks moving [] 
+OK   object select_all is NOT taken for a transform []
+OK   frame change (frame_set): 0 handler calls, updates []; v3.1 marks moving [] 
+OK   frame change back: 0 handler calls, updates []; v3.1 marks moving [] 
+OK   Ball rotation (an unkeyed channel of a keyed object) written: 1 handler calls, updates [[('Ball', 'Object', True, False)]]; v3.1 marks moving ['Ball'] 
+OK   another object (CamTarget) moved: 1 handler calls, updates [[('Camera', 'Object', True, False), ('CamTarget', 'Object', True, False)]]; v3.1 marks moving [] 
+OK   moving an unrelated object does not mark the Ball []
+OK   keyframe_insert on the Ball at the current frame (unchanged value): 1 handler calls, updates [[('BallAction', 'Action', False, False)]]; v3.1 marks moving [] 
+OK   a key insert with the value unchanged: Ball marked moving? [] 
+OK   material colour change of the Ball's material (if any) / object colour: 1 handler calls, updates [[('Ball', 'Object', False, False)]]; v3.1 marks moving [] 
+OK   an object colour change marks the Ball moving (it is no transform) [] []
+OK   Ball: rotate an UNKEYED channel 15 times: before ['Ball']; subject drawn during the 15 updates ...............; drawn again and filled 0.144 s after the end; error vs direct 0.0 
+OK   Ball: move the KEYED location without Auto Key (the keyed ghosts stay right): before ['Ball']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.014 s after the end; error vs direct 0.0 
+BAD  Ball with Auto Key: move the keyed location, then the key insert Auto Key does at the end: before ['Ball']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.014 s after the end; error vs direct 0.30000007152557373 
+OK   Pose: G on the KEYED hips (no Auto Key): the neighbour keys' ghosts are not stale: before ['PLAIN ARMATURE A']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.013 s after the end; error vs direct 0.0 
+OK   Pose: S on the hips scale (keyed: False): before ['PLAIN ARMATURE A']; subject drawn during the 15 updates ...............; drawn again and filled 0.151 s after the end; error vs direct 0.0 
+OK   unrelated CamTarget updated every 30 ms (the Ball is the subject): before ['Ball']; subject drawn during the 15 updates YYYYYYYYYYYYYYY; drawn again and filled 0.014 s after the end; error vs direct None 
+OK   Ball rotation written every 30 ms for 2 s: before ['Ball']; subject drawn during the 66 updates ..................................................................; drawn again and filled 0.122 s after the end; error vs direct None 
+OK   runtime switched off and on right after a transform: Ball ghosts back after 0.257 s 0.25730600001406856
+== s3_updates walk [v4]: 25 rows, 1 bad

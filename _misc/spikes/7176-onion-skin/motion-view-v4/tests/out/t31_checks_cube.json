@@ -1,0 +1,34 @@
+{
+ "title": "T31 hover ghost v4: cube",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "baseline: the keyed cube has onion skins (['Cube'])",
+   "ok": true,
+   "value": [
+    "Cube"
+   ],
+   "note": ""
+  },
+  {
+   "name": "G on a keyed object, no key inserted: its onion skins stay drawn during the transform (['Cube'])",
+   "ok": true,
+   "value": [
+    "Cube"
+   ],
+   "note": ""
+  },
+  {
+   "name": "scale (not keyed) changed: the skins are hidden during the transform ([])",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "a dependency (constraint target) moved: the cube's skins are hidden ([])",
+   "ok": true,
+   "value": [],
+   "note": ""
+  }
+ ]
+}

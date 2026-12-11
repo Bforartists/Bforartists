@@ -1,0 +1,135 @@
+{
+ "title": "c2_ops walk [patched]",
+ "rows": [
+  {
+   "name": "== POSE mode, specs [('PLAIN ARMATURE A', 'mixamorig:Hips', 'HEAD')]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Insert Key (at_mouse False)        poll True -> {'CANCELLED'}; keys 495 -> 495, pins 0 -> 0, selection {\"('PLAIN ARMATURE A', 'mixamorig:Hips', 'HEAD')\": [25]} | Insert a key with the pose that is there: on the frame dot under the mouse (right-click menu), otherwise at th",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Delete Key                         poll True -> {'FINISHED'}; keys 495 -> 492, pins 0 -> 0, selection {} | Delete the selected path keys (every channel of that bone or object at that frame)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Select All                         poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Select or deselect all keys of the shown paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Select None                        poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Select or deselect all keys of the shown paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Handle Type Vector                 poll False -> None; keys 492 -> 492, pins 0 -> 0, selection {} | Set the handle type of the selected path keys",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Pin Path                           poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 1, selection {} | Keep the path of the selected bones (Pose Mode) or selected objects even when they are not selected any more. ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Unpin Path                         poll True -> {'FINISHED'}; keys 492 -> 492, pins 1 -> 0, selection {} | Keep the path of the selected bones (Pose Mode) or selected objects even when they are not selected any more. ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Clear Pins                         poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Keep the path of the selected bones (Pose Mode) or selected objects even when they are not selected any more. ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Pin Ghost at This Frame            poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Keep a ghost of the character at the current frame (mode: Selected frames)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Bake to Legacy Motion Paths        poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Write the live paths into the legacy motion paths (same range, same heads/tails), so the file shows them witho",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Live Motion Paths toggle           poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Switch the live motion paths on or off",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Live Motion Paths toggle back      poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Switch the live motion paths on or off",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "== OBJECT mode, specs [('Ball', None, 'HEAD')]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Insert Key (at_mouse False)        poll True -> {'CANCELLED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Insert a key with the pose that is there: on the frame dot under the mouse (right-click menu), otherwise at th",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Delete Key                         poll False -> None; keys 492 -> 492, pins 0 -> 0, selection {} | Delete the selected path keys (every channel of that bone or object at that frame)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Select All                         poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Select or deselect all keys of the shown paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Select None                        poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Select or deselect all keys of the shown paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Handle Type Vector                 poll False -> None; keys 492 -> 492, pins 0 -> 0, selection {} | Set the handle type of the selected path keys",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Pin Path                           poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 1, selection {} | Keep the path of the selected bones (Pose Mode) or selected objects even when they are not selected any more. ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Unpin Path                         poll True -> {'FINISHED'}; keys 492 -> 492, pins 1 -> 0, selection {} | Keep the path of the selected bones (Pose Mode) or selected objects even when they are not selected any more. ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Clear Pins                         poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Keep the path of the selected bones (Pose Mode) or selected objects even when they are not selected any more. ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Pin Ghost at This Frame            poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Keep a ghost of the character at the current frame (mode: Selected frames)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Bake to Legacy Motion Paths        poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Write the live paths into the legacy motion paths (same range, same heads/tails), so the file shows them witho",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Live Motion Paths toggle           poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Switch the live motion paths on or off",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Live Motion Paths toggle back      poll True -> {'FINISHED'}; keys 492 -> 492, pins 0 -> 0, selection {} | Switch the live motion paths on or off",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "PLAIN ARMATURE A:mixamorig:Hips.head (+0.2 of the segment)": {
+  "max_dist_to_original_m": 5.433525432915679e-08,
+  "landing_error_m": 0.0,
+  "frame": 4,
+  "f_star": 5.2,
+  "a": 0.9376878725106169,
+  "b": 4.26581180930727,
+  "clamped": false
+ },
+ "PLAIN ARMATURE A:mixamorig:Hips.head (-0.2 of the segment)": {
+  "max_dist_to_original_m": 4.8793300205944006e-08,
+  "landing_error_m": 0.0,
+  "frame": 4,
+  "f_star": 2.8,
+  "a": 4.265811809307273,
+  "b": 0.9376878725106165,
+  "clamped": false
+ },
+ "Ball (+0.2 of the segment)": {
+  "max_dist_to_original_m": 2.5483531485223146e-09,
+  "landing_error_m": 3.0719530773294423e-08,
+  "frame": 2,
+  "f_star": 2.4,
+  "a": 0.31256268082944894,
+  "b": 1.4219373510261664,
+  "clamped": false
+ },
+ "Ball (-0.2 of the segment)": {
+  "max_dist_to_original_m": 4.5489083126408215e-09,
+  "landing_error_m": 1.4901161193847656e-08,
+  "frame": 2,
+  "f_star": 1.6,
+  "a": 1.4219373510261668,
+  "b": 0.3125626808294488,
+  "clamped": false
+ },
+ "PLAIN ARMATURE A:mixamorig:Hips.head (near the end: clamps)": {
+  "max_dist_to_original_m": 6.481390635481648e-08,
+  "landing_error_m": 0.05559926268111222,
+  "frame": 4,
+  "f_star": 6.9399999999999995,
+  "a": 0.7657857719501091,
+  "b": 5.223392946847019,
+  "clamped": true
+ },
+ "Ball (LINEAR segment)": {
+  "max_dist_to_original_m": 2.5040391074407792e-09,
+  "landing_error_m": 3.0719530773294423e-08,
+  "frame": 2,
+  "f_star": 2.3,
+  "a": 0.3748170436762399,
+  "b": 1.185763699764804,
+  "clamped": false
+ }
+}

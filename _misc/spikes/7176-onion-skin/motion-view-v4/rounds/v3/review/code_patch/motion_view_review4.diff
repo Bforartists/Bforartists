@@ -1,0 +1,866 @@
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/__init__.py review/code_patch/motion_view/__init__.py
+--- code/motion_view/__init__.py	2026-12-10 16:03:41.025318800 -0500
++++ review/code_patch/motion_view/__init__.py	2026-12-10 16:42:57.016333800 -0500
+@@ -287,3 +287,4 @@
+     RT.cfg = None
+     RT.cache = None
+     RT.gizmo_failed = False
++    mv_log.stop()                                                # REVIEW4: the event log file is closed with the add-on
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_cache.py review/code_patch/motion_view/mv_cache.py
+--- code/motion_view/mv_cache.py	2026-12-10 15:54:55.607509600 -0500
++++ review/code_patch/motion_view/mv_cache.py	2026-12-10 16:42:57.035983200 -0500
+@@ -542,6 +542,11 @@
+         self.window = (1, 1)
+         self.need_bones = {}       # arm name -> set of bone idx the drawings need
+         self.want_mesh = set()     # frames the ghosts want
++        # REVIEW4: v3 puts the MeshCaches of deforming ghost OBJECTS next to the character meshes, and every wanted frame filled every mesh:
++        # the character's full meshes at the object's key frames and the object at the character's (measured on the walk: 4 + 6 frames
++        # nobody draws). want_mesh_of limits an object mesh to its own frames; obj_only_frames keeps the character meshes off them.
++        self.want_mesh_of = {}     # object mesh name -> frames its onion skin wants
++        self.obj_only_frames = set()
+         self.mesh_arms = {}        # arm name -> [mesh names]
+         self.ev = Evaluator(scene)
+         self.stats = dict(frames_filled=0, fill_time=0.0, evicted=0, dirty_events=0, scans=0, fill_ms=[])
+@@ -631,7 +636,7 @@
+         out = set()
+         for mc in self.meshes.values():
+             for f in self.want_mesh:
+-                if not mc.valid.get(f, False) and f not in mc.skip:
++                if not mc.valid.get(f, False) and f not in mc.skip and self.mesh_wants(mc, f):     # REVIEW4
+                     out.add(f)
+         return out
+ 
+@@ -887,7 +892,7 @@
+                     o.rev += 1
+         if f in self.want_mesh:
+             for mc in self.meshes.values():
+-                if not mc.valid.get(f, False):
++                if not mc.valid.get(f, False) and self.mesh_wants(mc, f):     # REVIEW4: only the meshes that want this frame
+                     ob = bpy.data.objects.get(mc.name)
+                     if ob is not None:
+                         self._fill_mesh(mc, ob, dg, f)
+@@ -927,6 +932,16 @@
+         mc.valid[f] = True
+         mc.ver[f] = next(_counter)
+ 
++    def mesh_wants(self, mc, f):
++        """REVIEW4: does this mesh need frame f? An object mesh: only its own onion frames; a character mesh: every wanted frame except the
++        frames only an object asked for."""
++        if f not in self.want_mesh:
++            return False
++        w = self.want_mesh_of.get(mc.name)
++        if w is not None:
++            return f in w
++        return f not in self.obj_only_frames
++
+     def trim_wanted(self):
+         """the ghosts may only ask for as many mesh frames as the budget holds (nearest the playhead first), so filling never thrashes"""
+         per = sum(mc.nverts * 12 for mc in self.meshes.values() if mc.nverts > 0)
+@@ -949,7 +964,7 @@
+         if self.bytes() <= cap:
+             return 0
+         ph = self.scene.frame_current
+-        items = sorted(((abs(f - ph), mc.name, f) for mc in self.meshes.values() for f in mc.pos if f not in self.want_mesh), reverse=True)
++        items = sorted(((abs(f - ph), mc.name, f) for mc in self.meshes.values() for f in mc.pos if not self.mesh_wants(mc, f)), reverse=True)   # REVIEW4
+         n = 0
+         for _, name, f in items:
+             if self.bytes() <= cap:
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_draw.py review/code_patch/motion_view/mv_draw.py
+--- code/motion_view/mv_draw.py	2026-12-10 16:04:52.988588400 -0500
++++ review/code_patch/motion_view/mv_draw.py	2026-12-10 16:42:57.056520100 -0500
+@@ -187,7 +187,9 @@
+ def obj_deforms(ob):
+     """True when the object's mesh can change shape over time (a time-varying modifier, or animated shape keys): its ghosts then need per-frame
+     vertices from the cache. Otherwise the mesh is evaluated once and only the world matrix of each frame differs: much cheaper.
+-    PROTOTYPE ONLY: a native overlay asks the evaluated object's geometry-changed-over-time flag instead of guessing from modifier types."""
++    PROTOTYPE ONLY: natively BKE_modifier_depends_ontime (ModifierTypeInfo::depends_on_time) per modifier plus the animated / driven
++    modifier and shape key properties decide this; there is no single "geometry changes over time" flag (REVIEW4: corrected). The type list
++    here also counts static modifiers (a Geometry Nodes, Displace or Simple Deform modifier that does not change) as deforming."""
+     try:
+         if any(m.type in _TIME_VARYING_MODS and m.show_viewport for m in ob.modifiers):
+             return True
+@@ -399,7 +401,8 @@
+         if mode == 'OFF' or not cfg.paths_on or not getattr(cfg, "path_edit", False):
+             return []
+         out = []
+-        for sk, f, al in rt.eg.items(drag_point=rt.drag_point()):
++        playing = rt.edit is None and rt.playing()              # REVIEW4: no hover ghost during playback (see Runtime.tick); On Selected Keys stays
++        for sk, f, al in ([] if playing else rt.eg.items(drag_point=rt.drag_point())):
+             sp = E.spec_of_key(rt, sk)
+             if sp is not None:
+                 out.append((sp, f, al))
+@@ -410,8 +413,9 @@
+         return out
+ 
+     def draw_edit_ghost(self, rt, scene, cfg):
+-        """The edit ghost: SOLID only (v3: no wire overlay), in front of the onion skins and the character: drawn after them with its own depth
+-        pre-pass and a depth bias toward the viewer (about 4 cm at the character), so it reads as one clean shape instead of z-fighting."""
++        """The edit ghost: SOLID only (v3: no wire overlay), drawn after the onion skins with its own depth pre-pass and a depth bias toward the
++        viewer of EDIT_GHOST_BIAS_M (4 cm in world units, whatever the rig's size), so it reads as one clean shape instead of z-fighting.
++        REVIEW4: it is not always in front: the onion skins write depth in their first pass, so one more than 4 cm nearer covers it."""
+         items = self.edit_items(rt, cfg)
+         if not items:
+             return
+@@ -516,8 +520,8 @@
+         return ent
+ 
+     def _edit_part_object(self, rt, sp, f, rgba, cfg):
+-        """Object path: the object's own mesh (original mesh, no modifiers; rigid, so only its matrix changes with the frame), or a small axis cross
+-        for non-mesh objects."""
++        """Object path: the object's own mesh (REVIEW4: the EVALUATED mesh of the current frame since v3, modifiers included, built once;
++        only its matrix changes with the frame, so a deforming object shows its current shape), or a small axis cross for non-mesh objects."""
+         o = rt.cache.objs.get(sp.owner)
+         ob = bpy.data.objects.get(sp.owner)
+         if o is None or ob is None or f not in o.mats:
+@@ -599,6 +603,23 @@
+     def clear(self):
+         self.items.clear()
+ 
++    TICK_DIRS = 6              # REVIEW4: tick batches kept per path (one per view direction: quad view needs four)
++
++    def _ticks_for(self, it, view_dir, tick_len, vkey):
++        """REVIEW4: the tick batch of this path for this view direction, built once per direction; it["ticks"] is the one to draw now"""
++        tb = it.setdefault("ticks_by", {})
++        if vkey not in tb:
++            tk = P.tick_segments(it["pd"], view_dir, tick_len)
++            tb[vkey] = batch_for_shader(shader('line'), 'LINES', {"pos": tk, "color": P.tick_colors(it["pd"])}) if len(tk) else None
++            STATS["tick_built"] = STATS.get("tick_built", 0) + 1
++            while len(tb) > self.TICK_DIRS:
++                tb.pop(next(iter(tb)))
++        b = tb[vkey]
++        if b is None:
++            it.pop("ticks", None)
++        else:
++            it["ticks"] = b
++
+     def _rev(self, rt, spec):
+         c = rt.cache
+         if spec.kind == 'BONE':
+@@ -606,10 +627,14 @@
+         return c.objs[spec.owner].rev if spec.owner in c.objs else -1
+ 
+     def refresh(self, rt, scene, cfg, specs, view_dir, tick_len):
+-        """rebuild the data and batches of the paths whose cache part changed"""
++        """rebuild the data and batches of the paths whose cache part changed. REVIEW4: the spacing ticks are kept per view direction
++        (TICK_DIRS buckets of about 3 degrees) and are the only thing rebuilt for a new direction. Before, a turn of more than 3 degrees
++        rebuilt the WHOLE path, and two 3D views looking from different sides (the Animation workspace, quad view) took turns: every
++        redraw of either rebuilt every path and invalidated the pick cache (measured: Rigify, 222 paths, 96.9 ms per redraw instead of
++        11.2 ms; the walk, 25 paths, 15.5 ms instead of 3.8 ms)."""
+         t0 = time.perf_counter()
+         live = set()
+-        vd_changed = float(np.dot(view_dir, self.view_dir)) < 0.9986              # more than about 3 degrees: ticks turn with the view
++        vkey = tuple(int(x) for x in np.round(np.asarray(view_dir, np.float64) * 20.0))
+         for sp in specs:
+             live.add(sp.key)
+             ob = bpy.data.objects.get(sp.owner)
+@@ -618,7 +643,9 @@
+             f0, f1, st = P.path_range_for(rt.cache, cfg, scene, sp, ob)
+             sig = (self._rev(rt, sp), f0, f1, st, cfg.color_mode, round(cfg.speed_scale, 5), cfg.show_ticks, round(getattr(cfg, "path_opacity", 1.0), 3))
+             it = self.items.get(sp.key)
+-            if it is not None and it["sig"] == sig and not (cfg.show_ticks and vd_changed):
++            if it is not None and it["sig"] == sig:
++                if cfg.show_ticks:
++                    self._ticks_for(it, view_dir, tick_len, vkey)
+                 continue
+             pd = P.build_path(rt.cache, sp, f0, f1, st, cfg, scene)
+             if pd is None:
+@@ -627,7 +654,7 @@
+             if op < 0.999:
+                 pd.colors = pd.colors.copy()
+                 pd.colors[:, 3] *= op
+-            new = dict(sig=sig, pd=pd)
++            new = dict(sig=sig, pd=pd, ticks_by={})
+             ln, lc = P.line_segments(pd)
+             if len(ln):
+                 new["line"] = batch_for_shader(shader('line'), 'LINES', {"pos": ln, "color": lc})
+@@ -638,14 +665,11 @@
+                 new["keys"] = batch_for_shader(shader('point'), 'POINTS', {"pos": pa["keys"][0], "color": pa["keys"][1]})
+             new["key_frames"] = pa["key_frames"]
+             if cfg.show_ticks:
+-                tk = P.tick_segments(pd, view_dir, tick_len)
+-                if len(tk):
+-                    new["ticks"] = batch_for_shader(shader('line'), 'LINES', {"pos": tk, "color": P.tick_colors(pd)})
++                self._ticks_for(new, view_dir, tick_len, vkey)
+             new["nbytes"] = ln.nbytes + lc.nbytes + pa["plain"][0].nbytes * 2 + pa["keys"][0].nbytes * 2
+             self.items[sp.key] = new
+             STATS["path_built"] += 1
+-        if vd_changed:
+-            self.view_dir = view_dir.copy()
++        self.view_dir = np.asarray(view_dir, np.float32).copy()
+         for k in [k for k in self.items if k not in live]:
+             del self.items[k]
+         self.last_specs = specs
+@@ -725,7 +749,12 @@
+                 sel = np.array([int(pd.frames[k]) in ksel for k in ki], bool)
+                 osz = TH.key_dot(False)[1]
+                 oc = TH.OUTLINE
+-                self._dots(pd.pos[ki], np.tile([oc[0], oc[1], oc[2], op], (len(ki), 1)), (osz + 2.0) * sc)      # 1 px light outline: the unselected colour is black
++                # REVIEW4: a display-only path (a pin outside its mode, the head of a connected bone) drew its keys exactly like an editable
++                # one, so a click on them "did nothing": keys of such a path are drawn without the light outline and at half strength
++                if not E.path_editable(rt, sp):
++                    op = op * 0.5
++                else:
++                    self._dots(pd.pos[ki], np.tile([oc[0], oc[1], oc[2], op], (len(ki), 1)), (osz + 2.0) * sc)      # 1 px light outline: the unselected colour is black
+                 for state in (False, True):
+                     m = sel == state
+                     if m.any():
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_edit.py review/code_patch/motion_view/mv_edit.py
+--- code/motion_view/mv_edit.py	2026-12-10 15:55:00.320126800 -0500
++++ review/code_patch/motion_view/mv_edit.py	2026-12-10 16:42:57.078761300 -0500
+@@ -27,6 +27,7 @@
+ from . import mv_manip as M
+ from . import mv_paths as P
+ from . import mv_theme as TH
++from . import mv_log as LOG                                   # REVIEW4: selection changes go to the event log
+ 
+ KEY_MOVE, KEY_SLIP_TIME, KEY_SLIDE_PATH, HANDLE_MOVE, SPACING_SLIP = 'KEY_MOVE', 'KEY_SLIP_TIME', 'KEY_SLIDE_PATH', 'HANDLE_MOVE', 'SPACING_SLIP'
+ KEY, HANDLE_L, HANDLE_R, FRAME = 'KEY', 'HANDLE_L', 'HANDLE_R', 'FRAME'
+@@ -488,6 +489,7 @@
+                 rt.sel[sp.key] = frames
+             else:
+                 rt.sel.pop(sp.key, None)
++            LOG.log("selection_from_fcurves", path=sp.label, frames=sorted(frames))     # REVIEW4: a selection the click did not make shows here
+     for k in [k for k in sigs if k not in seen]:
+         del sigs[k]
+ 
+@@ -515,6 +517,7 @@
+     set_selection(rt, new)
+     if f in rt.sel.get(k, ()):
+         rt.last_selected = (k, f)                                 # the one ghost of "On Selected Keys"
++    LOG.log("select", path=hit.spec.label, frame=f, extend=bool(extend), now=sorted(rt.sel.get(k, ())))   # REVIEW4
+     return rt.sel
+ 
+ 
+@@ -524,7 +527,7 @@
+     if action == 'TOGGLE':
+         action = 'DESELECT' if any(rt.sel.values()) else 'SELECT'
+     if action == 'SELECT':
+-        for sp in rt.specs:
++        for sp in editable_specs(rt):                          # REVIEW4: not the keys of display-only paths (see selected_specs_frames)
+             it = rt.drawer.paths.items.get(sp.key) if rt.drawer else None
+             if it is None:
+                 continue
+@@ -734,8 +737,9 @@
+ def pick(rt, region, rv3d, mxy, cur_frame=None, now=None):
+     """the one hit test: key points, tangent handle dots (of the visible keys) and plain frame dots -> Hit or None.
+     Priority: a score = distance minus a bonus (key 2 px, handle 1 px, frame dot 0) plus a small penalty for the distance in frames from the
+-    playhead, lowest wins. So a key beats a frame dot only when it is genuinely closer, and on a path that swings out and back over itself
+-    the point nearest in time to the playhead is taken.
++    playhead, lowest wins among points of one kind. A key beats a frame dot unless the dot is more than the key bonus closer (REVIEW4: the
++    time penalty does not count across kinds), and on a path that swings out and back over itself the key (or dot) nearest in time to the
++    playhead is taken.
+     The bone-yield rule (REVIEW2): with the gizmo taking every press, a frame dot would swallow clicks meant for the bone under it, so a
+     frame dot farther than its drawn size from the mouse gives way when a bone is within BONE_YIELD_PX of it.
+     The projection of all points is cached (see _pick_cache): a mouse move without a view or data change projects nothing."""
+@@ -765,8 +769,22 @@
+                 if _near_bone(segs, m, BONE_YIELD_PX * sc):
+                     ok = ok[~far]
+         if len(ok):
+-            score = d[ok] - np.where(pc["iskey"][ok], KEY_BONUS * s, 0.0) + 0.05 * np.abs(pc["frames"][ok] - cur)
++            isk = pc["iskey"][ok]
++            score = d[ok] - np.where(isk, KEY_BONUS * s, 0.0) + 0.05 * np.abs(pc["frames"][ok] - cur)
+             j = int(np.argmin(score))
++            # REVIEW4: the time penalty only orders points of the SAME kind. Across kinds it let frame dots that sit on a key's pixel
++            # win once they were 40 frames nearer the playhead than the key: a single key (the first one an animator sets) with the
++            # playhead past frame 41, or a hold after the first key (location unchanged until the next key), where the later dots
++            # cover the first key for every playhead after the hold. Now a key beats a frame dot whenever it is no more than
++            # KEY_BONUS farther from the mouse, as the docstring says; the nearest-in-time rule still decides between keys and between dots.
++            # The margin is at least the key's drawn radius (key, outline): a key is drawn over the frame dots, so a press anywhere on the
++            # drawn key takes the key (measured on the keyed cube at the default size: 3 of 49 pixels of the first key's dot went to the
++            # frame dot 0.7 px from its centre).
++            if isk.any() and (~isk).any():
++                kj, fj = np.nonzero(isk)[0], np.nonzero(~isk)[0]
++                bk, bf = int(kj[np.argmin(score[kj])]), int(fj[np.argmin(score[fj])])
++                margin = max(KEY_BONUS * s, (TH.key_dot(False)[1] + 2.0) * sc * 0.5)
++                j = bk if d[ok][bk] - margin <= d[ok][bf] else bf
+             g = int(ok[j])
+             bs = float(score[j])
+             si = int(pc["spec_idx"][g])
+@@ -1223,6 +1241,7 @@
+         if fill:
+             if self.rt is not None and getattr(self.rt.cfg, "edit_ghost", 'OFF') != 'OFF':
+                 self.cache.want_mesh.add(int(self.edit_frame))      # v3: the ghost's frame follows the gesture (slip in time): its mesh is filled in THIS update,
++                self.cache.obj_only_frames.discard(int(self.edit_frame))    # REVIEW4: the character meshes want it (PoseCache.mesh_wants)
+                                                                     # so the ghost never waits for the 0.25 s refresh (that wait was the Shift-drag flicker)
+             self.cache.fill_slice(budget, playhead=self.cur_frame, only_frames=self._span_frames())
+         self.times.append((t1 - t0, time.perf_counter() - t1))
+@@ -1269,11 +1288,26 @@
+ 
+ # ---------------------------------------------------------------------------------------------------------------------
+ # key operations used by the menu and by the tests
++def editable_specs(rt):
++    """REVIEW4: the shown paths that can be edited here (mode rules, connected heads) and whose data may be written (not linked, not in NLA
++    tweak mode). The menu, tool shelf and sidebar operators act on these only: a pinned path shown outside its mode is display only."""
++    return [sp for sp in rt.specs if _spec_writable(rt, sp)]
++
++
++def _spec_writable(rt, sp):
++    ob = bpy.data.objects.get(sp.owner)
++    return ob is not None and path_editable(rt, sp) and not M.data_refusal(ob)
++
++
+ def selected_specs_frames(rt):
++    """(spec, frame) of the selected keys of the editable paths. REVIEW4: before, Delete Key and Set Handle Type also acted on the selected
++    keys of display-only paths (measured: Delete Key in Pose Mode removed a key of the pinned Ball, whose path is display only there).
++    Only paths with a selection are tested, so the operator polls stay cheap with hundreds of paths."""
+     out = []
+     for sp in rt.specs:
+-        for f in sorted(rt.sel.get(sp.key, ())):
+-            out.append((sp, f))
++        fs = rt.sel.get(sp.key)
++        if fs and _spec_writable(rt, sp):
++            out.extend((sp, f) for f in sorted(fs))
+     return out
+ 
+ 
+Only in code/motion_view: mv_editghost.py
+Only in code/motion_view: mv_fade.py
+Only in code/motion_view: mv_gesture.py
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_gizmo.py review/code_patch/motion_view/mv_gizmo.py
+--- code/motion_view/mv_gizmo.py	2026-12-10 15:55:19.042746200 -0500
++++ review/code_patch/motion_view/mv_gizmo.py	2026-12-10 16:42:57.101374800 -0500
+@@ -24,7 +24,7 @@
+ # the group options asked for in the design. If a real window shows that test_select is not called for a 3D group without a draw_select,
+ # try the 2D variant: GROUP_OPTIONS = {'PERSISTENT', 'SHOW_MODAL_ALL'}.
+ GROUP_OPTIONS = {'3D', 'PERSISTENT', 'SHOW_MODAL_ALL'}
+-_STATE = {"gesture": None, "printed": False, "hover_region": None}
++_STATE = {"gesture": None, "printed": False, "hover_region": None, "poll": {}}
+ 
+ 
+ def _region_id(context):
+@@ -200,6 +200,38 @@
+     return None
+ 
+ 
++def _log_poll(context, ok, cfg):
++    """REVIEW4: one log line whenever the group's poll changes in a region, with the reason. A press on a key that does not select it while
++    the poll is false never reaches the add-on (Blender sends it to the active tool), so without this line the log showed nothing at all
++    for the most likely causes of "I could not select any key": Path Handles unticked, the header Gizmos or Overlays toggle off, Tool mode."""
++    try:
++        rid = _region_id(context)
++        seen = _STATE["poll"]
++        if seen.get(rid) == ok:
++            return
++        n = seen.setdefault("_n", {}).setdefault(rid, len(seen["_n"]) + 1)
++        seen[rid] = ok
++        if ok:
++            why = ""
++        elif not RT.active or cfg is None:
++            why = "Motion View is off"
++        elif not cfg.paths_on:
++            why = "Motion Paths off"
++        elif not cfg.path_edit:
++            why = "Path Handles off"
++        elif RT.gizmo_failed:
++            why = "the gizmo failed (see the exception line)"
++        elif cfg.handles_mode != 'GIZMO':
++            why = "handles only with the Motion Path tool"
++        else:
++            sd = getattr(context, "space_data", None)
++            ov = getattr(sd, "overlay", None)
++            why = "the view's Overlays are off" if ov is not None and not ov.show_overlays else "the view's Gizmos toggle is off"
++        LOG.log("gizmo_poll", ok=bool(ok), why=why, view=n)
++    except Exception:   # the log must never break the poll
++        pass
++
++
+ class MV_GGT_path(bpy.types.GizmoGroup):
+     """Persistent 3D gizmo group holding the one gizmo. poll reads only the runtime, never bpy data (it may clear a stale hover, which requests one redraw) and false whenever handles cannot be
+     grabbed (off, tool mode, failed, view hides them): then no key is taken from other tools."""
+@@ -221,6 +253,8 @@
+         if not ok and RT.hover is not None and RT.edit is None:
+             if not live or (cfg.handles_mode == 'GIZMO' and _hover_region_is(context)):
+                 RT.set_hover(None)                         # the group stops being polled: the hover fades out instead of staying set
++        if LOG.enabled():
++            _log_poll(context, ok, cfg)
+         return ok
+ 
+     def setup(self, context):
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_log.py review/code_patch/motion_view/mv_log.py
+--- code/motion_view/mv_log.py	2026-12-10 15:55:18.988363300 -0500
++++ review/code_patch/motion_view/mv_log.py	2026-12-10 16:42:57.123489200 -0500
+@@ -1,19 +1,23 @@
+ """Motion View v3: the session event log, so the next hands-on can be diagnosed.
+ 
+ What: one JSON line per event appended to `events_<stamp>.jsonl` in the launcher's log folder, flushed on every line. Events: every press that
+-reached the hit test (hit or none, kind, frame, path), gesture start / end / cancel with its kind, every refusal with its reason, mode and
+-selection changes that add or remove paths, changes of the Motion View settings, and any caught exception.
++reached the add-on (with what it hit; REVIEW4: in the gizmo route a press that hit nothing never reaches the add-on, Blender gives it to the
++active tool, so it is not in the log: the 'hover' and 'gizmo_poll' lines show what the hit test saw and why the gizmo was not there),
++gesture start / end / cancel with its kind, every refusal with its reason, key selections (by a click, or read back from the f-curves),
++mode and selection changes that add or remove paths, changes of the Motion View settings, and any caught exception.
+ Why: the animator reported two things without a traceback ("could not select any keyframes", "could not grab the first frame"); a log of
+ what the tool saw and decided shows whether a press reached the add-on, what the hit test returned and why a gesture was refused.
+ Off unless the launcher starts it (`start(folder)`): then `log()` is one boolean test and nothing else, and nothing is written anywhere.
+ 
+ PROTOTYPE ONLY: a research aid. Native code would use the operator reports and the info log; there is no separate event file.
+ """
++import atexit
+ import json
+ import os
+ import time
+ 
+ _STATE = {"f": None, "path": None, "t0": 0.0, "n": 0}
++_HOME = os.path.expanduser("~") if os.path.expanduser("~") not in ("~", "/", "") else ""
+ 
+ 
+ def start(folder):
+@@ -23,7 +27,10 @@
+     stamp = time.strftime("%Y%m%d_%H%M%S")
+     p = os.path.join(folder, "events_%s.jsonl" % stamp)
+     _STATE.update(f=open(p, "a", encoding="utf-8"), path=p, t0=time.time(), n=0)
+-    log("log_start", path=p)
++    log("log_start", file=os.path.basename(p))       # REVIEW4: the file name only, not the user's absolute folder
++    if not _STATE.get("atexit"):                     # REVIEW4: closed when Bforartists quits (and by the add-on's unregister)
++        atexit.register(stop)
++        _STATE["atexit"] = True
+     return p
+ 
+ 
+@@ -49,6 +56,9 @@
+     try:
+         data["kind"] = kind
+         data["t"] = round(time.time() - _STATE["t0"], 3)
++        for k, v in data.items():                    # REVIEW4: tracebacks carry absolute paths: the user's home folder becomes "~"
++            if isinstance(v, str) and _HOME and _HOME in v:
++                data[k] = v.replace(_HOME, "~")
+         f.write(json.dumps(data, default=str) + "\n")
+         f.flush()
+         _STATE["n"] += 1
+Only in code/motion_view: mv_manip.py
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_ops.py review/code_patch/motion_view/mv_ops.py
+--- code/motion_view/mv_ops.py	2026-12-10 15:57:29.741342600 -0500
++++ review/code_patch/motion_view/mv_ops.py	2026-12-10 16:42:57.145162400 -0500
+@@ -337,6 +337,8 @@
+             return _poll_msg(cls, "Switch Motion Paths on first")
+         if not any(RT.sel.values()):
+             return _poll_msg(cls, "Select a key on a motion path first")
++        if not E.selected_specs_frames(RT):                       # REVIEW4: only keys of paths that can be edited here
++            return _poll_msg(cls, "The selected keys are on a path that is display only in this mode")
+         return True
+ 
+     def execute(self, context):
+@@ -350,10 +352,15 @@
+ 
+ 
+ class MV_OT_insert_key(bpy.types.Operator):
+-    """Insert a key on the path under the mouse (or at the current frame of the selected path) with the pose it has there"""
++    """Insert a key with the pose that is there: on the frame dot under the mouse (right-click menu), otherwise at the current frame of the
++    path with selected keys, or of the first editable path (menus, tool shelf, sidebar: there is no point under the mouse there)"""
+     bl_idname = "motion_view.insert_key"
+     bl_label = "Insert Key Here"
+     bl_options = {'REGISTER', 'UNDO'}
++    # REVIEW4: the tooltip above says what it acts on from a menu; the menu, tool shelf and sidebar entries pass at_mouse=False (a stale
++    # hover of the Tool route, which is not cleared when the mouse leaves the view, made the sidebar entry insert at a frame dot hovered
++    # long before); the right-click menu keeps the default
++    at_mouse: BoolProperty(default=True, options={'HIDDEN', 'SKIP_SAVE'})
+ 
+     @classmethod
+     def poll(cls, context):
+@@ -361,14 +368,17 @@
+             return _poll_msg(cls, "Switch Motion Paths on first")
+         if not RT.specs:
+             return _poll_msg(cls, "No motion path is shown: select a bone (Pose Mode) or an object, or pin a path")
++        if not E.editable_specs(RT):                              # REVIEW4: the shown paths are display only here (pins outside their mode)
++            return _poll_msg(cls, "The shown paths cannot be edited in this mode (bone paths in Pose Mode, object paths in Object Mode)")
+         return True
+ 
+     def execute(self, context):
+         h = RT.hover
+-        if h is not None and h.kind == E.FRAME:
++        ed = E.editable_specs(RT)                                 # REVIEW4: never a display-only path (a pin outside its mode)
++        if self.at_mouse and h is not None and h.kind == E.FRAME and any(x.key == h.spec.key for x in ed):
+             sp, f = h.spec, h.frame
+         else:
+-            sp = next((s for s in RT.specs if RT.sel.get(s.key)), RT.specs[0] if RT.specs else None)
++            sp = next((x for x in ed if RT.sel.get(x.key)), ed[0] if ed else None)
+             f = context.scene.frame_current
+         s = E.insert_key(RT, sp, f) if sp else None
+         if s is None:
+@@ -392,6 +402,8 @@
+             return _poll_msg(cls, "Switch Motion Paths on first")
+         if not any(RT.sel.values()):
+             return _poll_msg(cls, "Select a key on a motion path first")
++        if not E.selected_specs_frames(RT):                       # REVIEW4: only keys of paths that can be edited here
++            return _poll_msg(cls, "The selected keys are on a path that is display only in this mode")
+         return True
+ 
+     def execute(self, context):
+@@ -435,7 +447,7 @@
+         l.operator("motion_view.pin_bones", text="Pin Path", icon='PINNED')
+         l.operator("motion_view.pin_bones", text="Unpin Path", icon='UNPINNED').remove = True     # REVIEW2: an icon like its neighbours
+         l.separator()
+-        l.operator("motion_view.insert_key", icon='KEYFRAME_HLT')
++        l.operator("motion_view.insert_key", icon='KEYFRAME_HLT')        # REVIEW4: at_mouse stays True here: the hovered frame dot is meant
+         l.operator("motion_view.delete_key", icon='KEYFRAME')
+         l.separator()
+         l.operator("motion_view.select_all", text="Select All", icon='SELECT_SET').action = 'SELECT'
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_paths.py review/code_patch/motion_view/mv_paths.py
+--- code/motion_view/mv_paths.py	2026-12-10 15:54:11.214945100 -0500
++++ review/code_patch/motion_view/mv_paths.py	2026-12-10 16:42:57.166269100 -0500
+@@ -52,7 +52,8 @@
+ def path_range_for(cache, cfg, scene, spec, ob):
+     """path_range widened to the keys of the path (v3, found with the animator's cube): Blender's range defaults to 1..250, so a key before
+     the start (frame 0, negative frames) or after the end was neither drawn nor grabbable, which looked like "the first key cannot be
+-    grabbed". Only for a RANGE path; an "around the frame" path is a window by design. Capped so a stray key at 100000 cannot make a huge cache."""
++    grabbed". Only for a RANGE path; an "around the frame" path is a window by design. Capped so a stray key at 100000 cannot make a huge cache
++    (REVIEW4: at most KEY_REACH frames beyond each end of the range; the cache window itself is still capped at 2000 frames by set_window)."""
+     f0, f1, st = path_range(cfg, scene, ob, spec.kind == 'BONE')
+     v = viz_for(ob, spec.kind == 'BONE') if cfg.use_blender_settings and ob is not None else None
+     is_range = (v.type == 'RANGE') if v is not None else (cfg.path_type == 'RANGE')
+@@ -63,9 +64,14 @@
+     except KeyError:
+         keys = []
+     if keys:
+-        f0 = min(f0, int(np.floor(min(keys))))
+-        f1 = max(f1, int(np.ceil(max(keys))))
+-    return f0, min(f1, f0 + 2000), st
++        # REVIEW4: the cap is per side, around the range. min(f1, f0 + 2000) kept the START: one stray key at frame -5000 made the path
++        # -5000..-3000 and every key of the shot vanished; a range longer than 2000 frames was cut at f0 + 2000 even without stray keys
++        f0 = max(min(f0, int(np.floor(min(keys)))), f0 - KEY_REACH)
++        f1 = min(max(f1, int(np.ceil(max(keys)))), f1 + KEY_REACH)
++    return f0, f1, st
++
++
++KEY_REACH = 1000           # REVIEW4: how far beyond the range a path grows to reach its keys (each side)
+ 
+ 
+ def point_of_blender(ob):
+@@ -168,8 +174,12 @@
+         for p in pts:
+             add(PathSpec('BONE', an, bn, p))
+     if cfg.path_objects and context.mode == 'OBJECT':          # v3 (mode rules): selected object paths only in Object Mode; pins are always shown
++        # REVIEW4: "a character's own mesh" means a mesh listed under an armature, not any MeshCache: v3 gives a deforming ghost object a
++        # MeshCache too (key '__obj__<name>'), and its path vanished as soon as Onion Skin was on (measured: a selected cube with a
++        # keyed Simple Deform, or with any Geometry Nodes modifier)
++        char_meshes = {n for k, v in cache.mesh_arms.items() if not k.startswith("__obj__") for n in v}
+         for ob in context.selected_objects:
+-            if ob.type != 'ARMATURE' and ob.type != 'MESH' or (ob.type == 'MESH' and ob.name not in cache.meshes):
++            if ob.type != 'ARMATURE' and ob.type != 'MESH' or (ob.type == 'MESH' and ob.name not in char_meshes):
+                 add(PathSpec('OBJ', ob.name))
+     if cfg.path_camera and context.scene.camera and context.scene.camera.name in cache.objs:
+         add(PathSpec('OBJ', context.scene.camera.name))
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_runtime.py review/code_patch/motion_view/mv_runtime.py
+--- code/motion_view/mv_runtime.py	2026-12-10 15:55:32.338730300 -0500
++++ review/code_patch/motion_view/mv_runtime.py	2026-12-10 16:42:57.189035900 -0500
+@@ -72,9 +72,8 @@
+         # v2: editing state
+         self.sel = {}               # path key -> {frames}: the selected keys of the paths (mirrored to the f-curve keys)
+         self.hover = None           # mv_edit.Hit under the mouse (set by the gizmo's test_select or the tool's hover operator)
+-        self.fades = Fades()
++        self.fades = Fades()        # hover fades (mv_fade): ('hl', path key, kind, frame, side), ('handles', path key, frame), ('ghost', slot id), ('onion', 'edit')   # REVIEW4: v3 keys
+         self.eg = EditGhost(self.fades)   # v3: the edit ghost as one entity (settle delay, crossfade, gesture-bound) and the Follows Edit centre
+-              # hover fades (mv_fade): ('hl', path key, kind, frame, side), ('handles', path key, frame), ('ghost', path key, frame)
+         self.ghost_objs = []        # v3: names of the animated objects that get onion skins (selected / pinned meshes)
+         self.last_selected = None   # v3: (spec key, frame) of the most recently selected key: the one ghost of "On Selected Keys"
+         self.pickcache = None       # projected candidate points for pick() (mv_edit._pick_cache)
+@@ -166,8 +165,9 @@
+             return self.cache.scene.frame_current if self.cache else 0
+ 
+     def set_hover(self, hit):
+-        """the one place that sets a new hover (disable() and the gizmo's failure path only reset it): starts the fade-in of what the hit shows (highlight, handles of the key, edit ghost) and the
+-        fade-out of what it replaced. Handles and ghost wait HOVER_GRACE before fading out so the mouse can travel from a key to its handle dot."""
++        """the one place that sets a new hover (disable() and the gizmo's failure path only reset it): starts the fade-in of what the hit shows
++        (highlight, handles of the key) and the fade-out of what it replaced. Handles wait HOVER_GRACE before fading out so the mouse can travel
++        from a key to its handle dot. REVIEW4: the edit ghost is not started here since v3, only its dwell (EditGhost.hover)."""
+         prev = self.hover
+         self.hover = hit
+         want = set()
+@@ -188,6 +188,8 @@
+         if changed:
+             self.wake()
+             self.redraw()
++            if LOG.enabled():                                  # REVIEW4: what the hit test saw (a click logs nothing when nothing was hit)
++                LOG.log("hover", **(LOG.hit_info(hit) or dict(hit_kind=None)))
+ 
+     def wake(self):
+         """PROTOTYPE ONLY: a Python timer cannot change its interval from outside, so restart it to get ~60 Hz ticks while a fade runs.
+@@ -280,14 +282,22 @@
+             except Exception:   # not imported yet at the very first tick
+                 pass
+         self.edit_ghost_frames = self.edit_ghost_wanted()
++        obj_want, char_want = {}, set()                                # REVIEW4: who wants which mesh frame (see PoseCache.mesh_wants)
+         if cfg.ghost_on and cfg.ghost_style != 'BONES':
+             centres = [c for c, w in self.follow_centre(sc)]            # v3: both centres while Follows Edit crossfades
+             for n in list(cache.arms) + [n for n in self.ghost_objs if n not in cache.arms]:
+                 if n not in cache.arms and not D.obj_deforms(bpy.data.objects[n]):
+                     continue                                          # a rigid object needs no mesh frames
++                fs = set()
+                 for c in centres:
+                     for f, side, rank, cnt in D.ghost_frames(cfg, cache, sc, n, self.sel_bones.get(n, ()), self, c):
+                         cache.want_mesh.add(f)
++                        fs.add(f)
++                if n in cache.arms:
++                    char_want |= fs
++                else:
++                    for mn in cache.mesh_arms.get("__obj__" + n, []):
++                        obj_want.setdefault(mn, set()).update(fs)
+         elif not getattr(cfg, "ghost_on", False) or cfg.ghost_style == 'BONES':
+             for mc in cache.meshes.values():
+                 if not self._edit_ghost_needs_mesh():
+@@ -295,6 +305,8 @@
+         # v2: the edit ghost needs the character's mesh at the handle's frame (nothing extra when it is off)
+         for f in self.edit_ghost_frames:
+             cache.want_mesh.add(f)
++        cache.want_mesh_of = obj_want
++        cache.obj_only_frames = (set().union(*obj_want.values()) - char_want - self.edit_ghost_frames) if obj_want else set()
+         # window
+         f0, f1 = self._base_window(sc)
+         for sp in self.specs:
+@@ -311,7 +323,8 @@
+         self.last_targets = time.time()
+ 
+     def edit_ghost_wanted(self):
+-        """frames at which the edit ghost may be drawn: the hovered / dragged handle, and with 'On selected keys' the selected keys too"""
++        """frames at which the edit ghost may be drawn (REVIEW4, v3 rules): the settled-hovered or dragged point, and with 'On Selected Keys'
++        the most recently selected key (one frame, not every selected key)"""
+         cfg = self.cfg
+         mode = getattr(cfg, "edit_ghost", 'OFF')
+         if mode == 'OFF' or not getattr(cfg, "paths_on", False) or not getattr(cfg, "path_edit", False):
+@@ -350,8 +363,11 @@
+         """[(centre frame, weight)] for the onion skins: the playhead and, while Follows Edit is on and a point is settled-hovered or
+         dragged, the edited frame; the two are crossfaded (weights add up to 1)."""
+         on = bool(getattr(self.cfg, "ghost_follow_edit", False)) and bool(getattr(self.cfg, "paths_on", False))
+-        fr, w = self.eg.follow(on, self.drag_point())
+         cur = scene.frame_current
++        if self.edit is None and self.playing():                # REVIEW4: playback always shows the onion skins around the playhead
++            self.eg.follow(False, None)                          # (and lets the follow fade go, so nothing jumps when playback stops)
++            return [(cur, 1.0)]
++        fr, w = self.eg.follow(on, self.drag_point())
+         if fr is None or w <= 0.001:
+             return [(cur, 1.0)]
+         if w >= 0.999:
+@@ -391,6 +407,11 @@
+         if not self.active:
+             return None
+         if self.playing():
++            # REVIEW4: during playback Blender neither draws nor hit-tests 3D gizmos (WM_gizmo_context_check_drawstep), so nothing else
++            # ends a hover the mouse left resting on a dot when Play was pressed: its edit ghost stayed up and Follows Edit kept the onion
++            # skins on the hovered frame for the whole playback (measured on the walk: centred on 13 at frame 33)
++            if self.hover is not None and self.edit is None:
++                self.set_hover(None)
+             return 0.25
+         now = time.time()
+         worked = False
+Only in code/motion_view: mv_theme.py
+diff -ru --strip-trailing-cr -x __pycache__ code/motion_view/mv_ui.py review/code_patch/motion_view/mv_ui.py
+--- code/motion_view/mv_ui.py	2026-12-10 15:57:13.372506400 -0500
++++ review/code_patch/motion_view/mv_ui.py	2026-12-10 16:42:57.213308200 -0500
+@@ -2,8 +2,9 @@
+   Viewport Overlays popover   sub-panel "Motion": Onion Skin, Motion Paths, Path Handles, Edit Ghost
+   Properties > Armature data  "Onion Skinning", modelled on the Grease Pencil panel (same labels and order)
+   Motion Paths panels         "Live Paths" block appended to the object and armature panels
+-  Pose > Motion Paths menu    Live Motion Paths, Pin Path, Bake Live Paths
+-  Sidebar > Motion            housekeeping only
++  Pose > Motion Paths menu    the "Live Motion Paths" entries inline; Object > Animation: the same as a sub-menu
++  Tool shelf                  Pose tab > Motion Paths (appended), Object tab > Motion Paths (own panel)
++  Sidebar > Motion            Motion Paths, Keys, Onion Skin, and a closed Housekeeping (REVIEW4: this list said "housekeeping only")
+ Why: the aim of the prototype is that the controls sit where the native feature would, so the hands-on tells us if that placement is right.
+ Conventions of the fork: checkboxes sit left of their label, panel and section titles are plain text, sub-menu entries have no icon.
+ Settings stay on WindowManager.motion_view (nothing is saved in the .blend). Everything appended to an existing panel or menu is remembered
+@@ -48,10 +49,13 @@
+     return on
+ 
+ 
+-def child_row(layout, split=False):
+-    """a row indented one step (row.separator()); split=True gives property-split value rows (the label shows)"""
++def child_row(layout, split=False, depth=1):
++    """a row indented `depth` steps (row.separator() each); split=True gives property-split value rows (the label shows).
++    REVIEW4: `layout` must be a column: a child row made inside another child ROW is laid out beside its siblings, not below them
++    (Path Handles put Handle Size / Edit Ghost and the five handle-type buttons side by side in one row)."""
+     row = layout.row()
+-    row.separator()
++    for _ in range(depth):
++        row.separator()
+     if split:
+         col = row.column()
+         col.use_property_split = True
+@@ -99,7 +103,7 @@
+ def draw_path_children(layout, pg):
+     """Everything under the Motion Paths checkbox: Lines (with Thickness), Frame Dots, Spacing Ticks, Keyframes, Frame Numbers, Color By, Opacity"""
+     if toggle_block(child_row(layout), pg, "show_lines", "Lines"):
+-        c = child_row(child_row(layout), True)
++        c = child_row(layout, True, depth=2)                    # REVIEW4: two steps from the column, not a row in a row
+         c.prop(pg, "line_width", text="Thickness")
+     for prop, text in (("show_frame_dots", "Frame Dots"), ("show_ticks", "Spacing Ticks"), ("show_keys", "Keyframes"), ("show_numbers", "Frame Numbers")):
+         r = child_row(layout)
+@@ -110,12 +114,13 @@
+     c.prop(pg, "path_opacity", text="Opacity", slider=True)
+ 
+ 
+-def draw_handle_children(layout, pg):
+-    """Everything under the Path Handles checkbox: Handle Size, Edit Ghost, the handle type buttons"""
+-    c = child_row(layout, True)
++def draw_handle_children(layout, pg, depth=1):
++    """Everything under the Path Handles checkbox: Handle Size, Edit Ghost, the handle type buttons. `layout` is the column the block is
++    in; `depth` the indent (REVIEW4: the callers passed a child ROW, so the two parts were drawn side by side)."""
++    c = child_row(layout, True, depth)
+     c.prop(pg, "handle_size", text="Handle Size")
+     c.prop(pg, "edit_ghost", text="Edit Ghost")
+-    handle_type_row(child_row(layout))
++    handle_type_row(child_row(layout, depth=depth))
+ 
+ 
+ # ---------------------------------------------------------------------------------------------------------------------
+@@ -132,7 +137,8 @@
+ 
+ 
+ def draw_overlay_block(layout, context):
+-    """The Motion block of the Overlays popover (also used by the fallback that appends to the popover and by the sidebar's Onion Skin):
++    """The Motion block of the Overlays popover (also used by the fallback that appends to the popover; REVIEW4: not by the sidebar, whose
++    Onion Skin panel draws toggle_block + draw_onion_children itself):
+     [x] Onion Skin, [x] Motion Paths, [x] Path Handles, each with its children below when on."""
+     pg = _pg(context)
+     layout.use_property_split = False
+@@ -142,7 +148,7 @@
+     if toggle_block(col, pg, "paths_on", "Motion Paths"):
+         draw_path_children(col, pg)
+         if toggle_block(child_row(col), pg, "path_edit", "Path Handles"):
+-            draw_handle_children(child_row(col), pg)
++            draw_handle_children(col, pg, depth=2)              # REVIEW4: below Path Handles, not beside
+ 
+ 
+ # ---------------------------------------------------------------------------------------------------------------------
+@@ -254,7 +260,7 @@
+             child_row(layout, True).prop(pg, "path_bone_point", text="Bone Point")
+         draw_path_children(layout, pg)
+         if toggle_block(child_row(layout), pg, "path_edit", "Path Handles"):
+-            draw_handle_children(child_row(layout), pg)
++            draw_handle_children(layout, pg, depth=2)           # REVIEW4: below Path Handles, not beside
+     draw_pins(layout)
+     layout.operator("motion_view.bake_blender", text="Bake to Blender Motion Paths", icon='MOTIONPATHS_CALCULATE')
+ 
+@@ -304,7 +310,7 @@
+     layout.operator("motion_view.pin_bones", text="Unpin Path", icon='UNPINNED').remove = True
+     layout.operator("motion_view.pin_bones", text="Clear Pins", icon='X').clear = True
+     layout.separator()
+-    layout.operator("motion_view.insert_key", icon='KEYFRAME_HLT')
++    layout.operator("motion_view.insert_key", icon='KEYFRAME_HLT').at_mouse = False      # REVIEW4: a menu has no point under the mouse
+     layout.operator("motion_view.delete_key", icon='KEYFRAME')
+     layout.operator("motion_view.select_all", text="Select All", icon='SELECT_ALL').action = 'SELECT'
+     layout.operator("motion_view.select_all", text="Select None", icon='SELECT_NONE').action = 'DESELECT'
+@@ -353,11 +359,12 @@
+            E("motion_view.pin_bones", text="Pin Path", icon='PINNED'),
+            E("motion_view.pin_bones", text="Unpin Path", icon='UNPINNED', props={"remove": True}),
+            E("motion_view.pin_bones", text="Clear Pins", icon='X', props={"clear": True}), Separator,
+-           E("motion_view.insert_key", icon='KEYFRAME_HLT'), E("motion_view.delete_key", icon='KEYFRAME'),
++           E("motion_view.insert_key", icon='KEYFRAME_HLT', props={"at_mouse": False}), E("motion_view.delete_key", icon='KEYFRAME'),   # REVIEW4
+            E("motion_view.select_all", text="Select All", icon='SELECT_ALL', props={"action": 'SELECT'}),
+            E("motion_view.select_all", text="Select None", icon='SELECT_NONE', props={"action": 'DESELECT'}), Separator]
+-    for ident, icon in HANDLE_ICONS:
+-        out.append(E("motion_view.handle_type", text=ident.replace("_", " ").title(), icon=icon, props={"type": ident}))
++    from .mv_ops import _HTYPES
++    for ident, name, _d, icon, _n in _HTYPES:                  # REVIEW4: the same names as the menus ("Automatic", not "Auto")
++        out.append(E("motion_view.handle_type", text=name, icon=icon, props={"type": ident}))
+     out += [Separator, E("motion_view.bake_blender", text="Bake to Blender Motion Paths", icon='MOTIONPATHS_CALCULATE')]
+     return out
+ 
+@@ -464,7 +471,7 @@
+         layout.label(text="Handle Type")
+         handle_type_row(layout)
+         row = layout.row(align=True)
+-        row.operator("motion_view.insert_key", icon='KEYFRAME_HLT')
++        row.operator("motion_view.insert_key", icon='KEYFRAME_HLT').at_mouse = False         # REVIEW4: the sidebar has no point under the mouse
+         row.operator("motion_view.delete_key", icon='KEYFRAME')
+         row = layout.row(align=True)
+         row.operator("motion_view.select_all", text="Select All", icon='SELECT_ALL').action = 'SELECT'
+--- TRY_ME.md	2026-12-10 16:05:32.872572600 -0500
++++ review/code_patch/TRY_ME.md	2026-12-10 16:36:44.911185100 -0500
+@@ -11,24 +11,24 @@
+ .\launch_motion_view.ps1 -Scene rigify                # Rigify biped, arms and feet swing
+ .\launch_motion_view.ps1 -Blend <path to your file>.blend      # your own file (a copy is opened; no bone is selected at the start)
+ ```
+-A separate Bforartists window opens with its own settings. Close it yourself when done. The walk starts in Pose Mode with the **hips selected** and the key nearest the playhead selected. Nothing is pinned. Select a bone to see its path; **Pin Path** keeps it. To see the Ball's exact curve handles: Object Mode, select the Ball.
++A separate Bforartists window opens with its own settings. Close it yourself when done. The walk starts in Pose Mode with the **hips selected** and the key nearest the playhead selected. Nothing is pinned. Select a bone to see its path; **Pin Path** keeps it. To see the Ball's exact curve handles: Object Mode, select the Ball. On the Rigify start the torso only bobs in place, so its keys sit on top of each other in pairs: select the IK hand to try the handles.
+ 
+-A small **event log** is written to `logs\events_<time>.jsonl` (every press, gesture, refusal, setting change, path change, caught error). If something does not work, send that file with a sentence about what you did.
++A small **event log** is written to `logs\events_<time>.jsonl` (every press that reaches Motion View, gesture, refusal, key selection, setting change, path change, what the mouse is over, when and why the path handles stop taking clicks, caught errors). If something does not work, send that file with a sentence about what you did.
+ 
+ ## 🆕 What changed since v2 (keyed to your notes)
+ 
+ | Your note | What v3 does |
+ |---|---|
+-| 1, 2, 12: wireframe on the ghost, flicker in Shift-drag, a tonne of yellow ghosts | The edit ghost is solid only. One ghost at a time (plus one fading out). It appears when the mouse rests on a point for 0.15 s. While you drag it is bound to the drag and follows the key's frame. The flicker was the ghost waiting for its mesh at every new frame; it is filled in the same update now. It has its own depth pass and sits in front of the onion skins. |
+-| 12: onion skins "do the rest" | **Onion Skin Follows Edit** (on by default): while a point is hovered (settled) or dragged, the onion skins are centred on that frame. They crossfade back to the playhead afterwards. |
++| 1, 2, 12: wireframe on the ghost, flicker in Shift-drag, a tonne of yellow ghosts | The edit ghost is solid only. One ghost at a time (plus one fading out). It appears when the mouse rests on a point for 0.15 s. While you drag it is bound to the drag and follows the key's frame. The flicker was the ghost waiting for its mesh at every new frame; it is filled in the same update now. It is drawn after the onion skins with a small depth offset (4 cm) toward you, so it does not z-fight with the body; an onion skin more than 4 cm nearer to you still covers it. |
++| 12: onion skins "do the rest" | **Onion Skin Follows Edit** (on by default): while a point is hovered (settled) or dragged, the onion skins are centred on that frame. They crossfade back to the playhead afterwards, and during playback they always stay on the playhead. |
+ | 3: Before / After unclear | Own rows, full labels: "Keyframes Before", "Keyframes After" ("Frames ..." in Frames mode). |
+-| 4: onion skin on objects | Animated mesh objects get onion skins (selected or pinned). An animated armature object (object-level keys on the rig) is covered too. |
++| 4: onion skin on objects | Animated mesh objects get onion skins (selected in Object Mode, or pinned). An animated armature object (object-level keys on the rig) is covered too. The object needs keys of its own: a child that only moves with its parent gets no onion skin. |
+ | 5, 6: more switches, too thick | Overlays > Motion has switches for lines (with Thickness), frame dots, spacing ticks, keyframes, frame numbers, opacity, Handle Size. Defaults are about two thirds as thick. |
+ | 7: settings that are off should collapse | Every checkbox with children collapses with the disclosure triangle the fork already uses. |
+ | 8, 10: only in the right-click menu | A "Live Motion Paths" menu: Pose > Motion Paths, Object > Animation, the left tool shelf (Pose tab and Object tab), and a working sidebar tab. Entries that cannot work are greyed with a reason. |
+-| 9: paths in the wrong mode | Bone paths only in Pose Mode, object paths in Object Mode. A pinned path always shows, but only takes clicks where it can be edited. |
+-| 9: could not select keys after switching Edit Ghost | **Not reproduced headless** (see rough edges). The log will show it next time. |
+-| 11: first key of the cube not grabbable | One real cause found and fixed: Blender's motion path range is 1 to 250, so a key before frame 1 (frame 0, negative) or after 250 was neither shown nor grabbable. The path now grows to include its keys. A key at the playhead sits on the object's origin: see rough edges. |
++| 9: paths in the wrong mode | Bone paths only in Pose Mode, object paths in Object Mode. A pinned path always shows, but only takes clicks where it can be edited; there its keys are drawn at half strength without their light outline, and the menu, tool shelf and sidebar entries leave it alone. |
++| 9: could not select keys after switching Edit Ghost | **Not reproduced**, also not in a review stand-in for a real window (real-time redraws, the gizmo's poll, draw and highlight as Blender runs them, the setting changed with the mouse outside the view, v2 and v3 code). Two one-click slips near that control give exactly this symptom: **Path Handles** unticked (the checkbox right above Edit Ghost in v2) or the view's **Gizmos** toggle off. In both cases the keys stay drawn but the press goes to the active tool. If it happens again, the log shows a `gizmo_poll` line with the reason. |
++| 11: first key of the cube not grabbable | Two causes found and fixed. (1) Blender's motion path range is 1 to 250, so a key before frame 1 (frame 0, negative) or after 250 was neither shown nor grabbable: the path now grows to include its keys (up to 1000 frames each side). (2) Frame dots that sit on a key's pixel won the press once they were about 40 frames nearer the playhead: the first key while it is the only key (playhead at 42 or later), or a first key followed by a hold. A key now always wins over frame dots on its spot. |
+ 
+ ## 🖱️ Gestures (unchanged)
+ 
+@@ -49,20 +49,22 @@
+ ## 🎛️ Where things are now
+ - **Viewport Overlays > Motion:** all display options. Onion Skin (Mode, Keyframes Before / After, Opacity, Style, Fade, Follows Edit), Motion Paths (Lines with Thickness, Frame Dots, Spacing Ticks, Keyframes, Frame Numbers, Color By, Opacity), Path Handles (Handle Size, Edit Ghost, handle types).
+ - **Properties > Armature data > Onion Skinning** and **Motion Paths panels:** the same properties.
+-- **Menu "Live Motion Paths":** Pose > Motion Paths (inline), Object > Animation (sub-menu). It holds the live toggle, Pin / Unpin / Clear Pins, Insert Key Here, Delete Key, Select All / None, Set Handle Type, Bake.
+-- **Left tool shelf:** Pose tab > Motion Paths, and Object tab > Motion Paths (needs the shelf tabs switched on in the View menu).
++- **Menu "Live Motion Paths":** Pose > Motion Paths (inline), Object > Animation (sub-menu). It holds the live toggle, Pin / Unpin / Clear Pins, Insert Key Here, Delete Key, Select All / None, Set Handle Type, Bake. From a menu, the tool shelf or the sidebar, **Insert Key Here** keys the current frame (of the path with selected keys, else the first editable path); only the right-click menu keys the frame dot under the mouse.
++- **Left tool shelf:** Pose tab > Motion Paths, and Object tab > Motion Paths (needs the shelf tabs switched on in the View menu). In the icon-only column modes, Live Motion Paths and Bake show the same icon as Blender's own Calculate.
+ - **Right sidebar > Motion:** Motion Paths, Keys, Onion Skin, and a closed Housekeeping (cache numbers, Refresh, Handles: Gizmo or Tool, Experimental).
+ - **Bone Point** is Automatic: the head for bones whose location keys really move them (roots, IK controls), the tip for limbs.
+ 
+ ## ⚠️ Known rough edges (nothing was run in a window)
+ - Everything was tested **headless**. The gizmo, hover, fades, the menus in their real place, the tool shelf panels and the real look are unseen.
+-- **Selecting keys after the Edit Ghost switch** could not be reproduced (4 start states, the real property updates, gizmo stand-ins, biped and Rigify). If it happens again, `logs\events_*.jsonl` shows whether the press reached the add-on and what it hit.
+-- **A key at the playhead sits on the object's origin**, where the Move / Rotate gizmo of the active tool lives. The tool's gizmo may take that click before ours; this cannot be tested headless. Try the key with another frame under the playhead, or the Select Box tool.
++- **Selecting keys after the Edit Ghost switch** could not be reproduced (see the table). The log now says when and why the path handles stop taking clicks.
++- **A key under another gizmo.** Blender asks the gizmos that existed before Motion View started first: the Object Gizmos of the Viewport Gizmos popover, and the gizmo of the tool that was active at the start, take a press on a key under them (at the object's origin, i.e. a key under the playhead). With the default Select tool nothing is there; a tool picked later does not take it.
++- Two keys on one spot (a hold): the one nearest the playhead is taken. Put the playhead near the other to grab it.
+ - A pendulum path (arm swing) overlaps itself on screen; clicking picks the point closest in time to the playhead.
+ - A handle drag leaves the pose at its key unchanged, so the edit ghost does not move during it.
+ - Slipping a key, slipping spacing and changing handle types turn the affected handles to Free or Aligned; Automatic is gone until you set it again.
+ - Slip spacing refuses a held (Constant) segment; Linear and eased segments are converted to Bezier.
+-- The onion skin of an object ignores nothing but modifiers that vary with time (those need per-frame vertices and cost more).
++- An object counts as deforming when it has a modifier of a type that can change over time (also when it does not, e.g. a static Geometry Nodes, Displace or Simple Deform modifier) or animated shape keys: its onion skin then takes per-frame vertices and costs more. Only mesh objects get onion skins.
++- The edit ghost's depth offset is a fixed 4 cm: on a very small rig it shows through things in front of it, on a very large one it can flicker against the body.
+ - The "Reduce Motion" preference turns the fades off; this was only tested by switching the preference in code.
+ 
+ ## ❓ Tell us after trying
+@@ -72,7 +74,7 @@
+ 4. The collapsed settings: do they read well, and is the Overlays popover now the place you reach for?
+ 5. Menu, tool shelf and sidebar: which of the three do you actually use, and is anything still hard to find?
+ 6. Did any key fail to be grabbed or selected? Send the event log.
+-7. Selected-only paths plus Pin Path, and the mode rules: does a pinned path that is display-only outside its mode make sense?
++7. Selected-only paths plus Pin Path, and the mode rules: does a pinned path that is display-only outside its mode make sense, and do you see that it is display only?
+ 8. Gizmo or tool, and Select All on a rig with many paths: does hovering feel laggy?
+ 9. Did anything flicker, lag, change a pose you did not touch, or look stale after Ctrl+Z or a Graph Editor edit?
+ 10. Do the timing warnings and the slide residual in the text near the cursor match what you see on arms and legs?
+--- UX_PROPOSAL.md	2026-12-10 16:05:10.685780500 -0500
++++ review/code_patch/UX_PROPOSAL.md	2026-12-10 16:43:26.964922600 -0500
+@@ -116,15 +116,15 @@
+ | Pinned bone path | shown, editable | shown, display only | shown, display only |
+ | Pinned object path | shown, display only | shown, editable | shown, display only |
+ 
+-A display-only path never takes a click: it is not a hit target, so it cannot swallow a click meant for something else.
++A display-only path never takes a click: it is not a hit target, so it cannot swallow a click meant for something else. Its keys are drawn at half strength without their light outline, and the menu, tool shelf and sidebar entries (Delete Key, Set Handle Type, Insert Key Here, Select All) leave it alone.
+ 
+ ### 👻 The edit ghost, calmly
+ 
+-- One yellow ghost at a time, solid, in front of the character and the onion skins (no wire, no clipping).
++- One yellow ghost at a time, solid (no wire). It is drawn after the onion skins with a 4 cm depth offset toward the viewer, so it does not z-fight with the body; a body part or onion skin more than 4 cm nearer still covers it (a native version should scale the offset with the rig).
+ - It appears when the mouse has rested on a point for 0.15 s. Sweeping across a dense path shows no ghost at all; the dot highlight stays immediate.
+ - Moving to another point crossfades: one ghost fades in while the old one fades out.
+ - While you drag, the ghost is bound to the drag and shows the frame you are on (slipping in time follows the key); it does not flicker or duplicate.
+-- **Onion Skin Follows Edit** (on by default): while a point is settled-hovered or dragged, the onion skins are centred on that frame instead of the playhead, so the yellow ghost shows the edited frame and the onion skins show forward and back. The change is crossfaded.
++- **Onion Skin Follows Edit** (on by default): while a point is settled-hovered or dragged, the onion skins are centred on that frame instead of the playhead, so the yellow ghost shows the edited frame and the onion skins show forward and back. The change is crossfaded. During playback the onion skins stay on the playhead and the hover ghost is off.
+ - Reduce Motion (Preferences > Interface) turns all fades off; things switch.
+ 
+ ## 3. Technical notes
+@@ -133,5 +133,5 @@
+ - **Tangent handle position.** It is the path point computed with the channels at their handle values. For a location-driven point (object, root, IK control) this is the exact Bezier control polygon of the path. For a rotation-driven bone tip it is a close visual stand-in.
+ - **Native mapping.** Handles become a gizmo group in the overlay engine's motion path drawing. Selection shares the key selection flags. Drags run through the transform system, so proportional editing, snapping and axis locks come for free. Settings: the overlay switches go in `View3DOverlay`; the onion skin settings mirror the Grease Pencil onion settings on the armature; the live path settings extend `bAnimVizSettings`. Those last two are saved in the file, so they need a compatibility check with Blender before any native work.
+ - **Decided.** Shift-drag on a key slips it in time. Paths show for the selection only and rebuild live as the selection changes; "Pin Path" on a bone or object is the opt-in way to keep one.
+-- **v3 additions.** Onion skins also work for animated mesh objects (selected or pinned): a rigid object is evaluated once and only its world matrix changes per frame; an object with time-varying modifiers or animated shape keys gets per-frame vertices. A path's range grows to include its keys, so a key before the scene start or after Blender's range end can be grabbed.
++- **v3 additions.** Onion skins also work for animated mesh objects (selected or pinned): a rigid object is evaluated once and only its world matrix changes per frame; an object with time-varying modifiers or animated shape keys gets per-frame vertices. A path's range grows to include its keys (up to 1000 frames beyond each end), so a key before the scene start or after Blender's range end can be grabbed. A key wins over frame dots drawn under it, whatever their distance in time from the playhead.
+ - **Open questions for the hands-on.** Whether frame dots are too small to grab on dense paths. Whether the edit ghost should be the part or the whole character. Whether gizmo-style handles ever get in the way of selecting bones.

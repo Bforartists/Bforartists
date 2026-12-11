@@ -1,0 +1,65 @@
+{
+ "title": "b11 cube first key [v4]",
+ "rows": [
+  {
+   "name": "playhead 1, key 1: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.7, 2.7, 5.8] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 1, key 20: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [1.1, 1.1, 4.1] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 1, key 40: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.0, 0.0, 0.0] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 20, key 1: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.7, 2.7, 5.8] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 20, key 20: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [1.1, 1.1, 4.1] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 20, key 40: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.0, 0.0, 0.0] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 40, key 1: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.7, 2.7, 5.8] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 40, key 20: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [1.1, 1.1, 4.1] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 40, key 40: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.0, 0.0, 0.0] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 10, key 1: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.7, 2.7, 5.8] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 10, key 20: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [1.1, 1.1, 4.1] px)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playhead 10, key 40: of 49 pixels in the drawn dot, 49 take the key, 0 a frame dot, 0 nothing (nearest other dots [0.0, 0.0, 0.0] px)",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

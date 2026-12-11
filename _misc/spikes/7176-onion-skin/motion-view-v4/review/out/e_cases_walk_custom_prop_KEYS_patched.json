@@ -1,0 +1,19 @@
+{
+ "title": "e_cases walk custom_prop KEYS [patched]",
+ "rows": [
+  {
+   "name": "unkeyed custom property 'lift' (drives Spine2 location) changed by hand [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y",
+   "ok": true,
+   "value": {
+    "during": "YYYYYYYYYYYYYYY",
+    "after": "YYYYYYYYYYYYYYYYYYY",
+    "worst": 0.0
+   }
+  },
+  {
+   "name": "custom property: 1 s later the drawn ghosts are Y (error 0.0)",
+   "ok": true,
+   "value": 0.0
+  }
+ ]
+}

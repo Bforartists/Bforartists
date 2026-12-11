@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk prop_keyed KEYS [v4]",
+ "rows": [
+  {
+   "name": "prop on the KEYED RightHand, hand rotated (no key) [KEYS]: before .; during ...............; after-end ........................................; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends .",
+   "ok": true,
+   "value": {
+    "during": "...............",
+    "after": "........................................",
+    "worst": 0.0
+   }
+  }
+ ]
+}

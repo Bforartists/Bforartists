@@ -1,0 +1,26 @@
+{
+ "title": "e_cases walk dep_blink KEYS [patched]",
+ "rows": [
+  {
+   "name": "bone clicks after a frame change, armature with an animated dependency (Damped Track to CamTarget): marked moving / drawn [('mixamorig:Neck', []), 'Y', ('mixamorig:Spine1', []), 'Y', ('mixamorig:Spine', []), 'Y']",
+   "ok": true,
+   "value": [
+    [
+     "mixamorig:Neck",
+     []
+    ],
+    "Y",
+    [
+     "mixamorig:Spine1",
+     []
+    ],
+    "Y",
+    [
+     "mixamorig:Spine",
+     []
+    ],
+    "Y"
+   ]
+  }
+ ]
+}

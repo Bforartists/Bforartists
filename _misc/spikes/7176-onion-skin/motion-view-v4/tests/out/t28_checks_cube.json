@@ -1,0 +1,76 @@
+{
+ "title": "T28 static subjects and stale ghosts: cube",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "an unanimated cube, selected, Onion Skin on: no ghost drawn ([])",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "... zero ghost objects, zero wanted mesh frames, no path, nothing tracked for it",
+   "ok": true,
+   "value": [
+    [],
+    "set()",
+    []
+   ],
+   "note": ""
+  },
+  {
+   "name": "move it (G): still no ghost and no path",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "after keying the location the cube gets onion skins and a path (['Cube'])",
+   "ok": true,
+   "value": [
+    [
+     "Cube"
+    ],
+    [
+     "<motion_view.mv_paths.PathSpec object at 0x0000019ED65F9940>"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "ghost matrices equal direct evaluation before the edit (0)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "during the modal (updates arriving): the cube's ghosts are NOT drawn (no stale ghost at the old scale)",
+   "ok": true,
+   "value": [
+    [
+     "Cube",
+     1.0,
+     [
+      5,
+      10,
+      20,
+      25
+     ]
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "after the transform ends the ghost matrices carry the new unkeyed scale: equal to direct evaluation (0), drawn again (['Cube'])",
+   "ok": true,
+   "value": [
+    0.0,
+    [
+     "Cube"
+    ],
+    2.0
+   ],
+   "note": ""
+  }
+ ]
+}

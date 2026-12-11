@@ -1,0 +1,59 @@
+{
+ "title": "T30 spin trails: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "bone path (hips head): axis tips equal direct evaluation M[:3,3] + M[:3,axis]*L at 5 frames (5.7e-08 m)",
+   "ok": true,
+   "value": 5.71647023051014e-08,
+   "note": ""
+  },
+  {
+   "name": "Around Edit, focus between two keys: only the section 19..25",
+   "ok": true,
+   "value": [
+    19.0,
+    25.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "Around Edit, focus on a key: the sections on both sides (13..25)",
+   "ok": true,
+   "value": [
+    13.0,
+    25.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "Whole Path: every frame of the path (49 of 49)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Step 4 samples every 4th frame",
+   "ok": true,
+   "value": 13,
+   "note": ""
+  },
+  {
+   "name": "cost with 6 paths, Whole Path: Axes build 1.33 ms, Box build 1.76 ms for all paths (rebuilt only with the path); the per-redraw spin marks of one path 0.53 / 0.60 ms",
+   "ok": true,
+   "value": {
+    "AXES": {
+     "build_ms_6_paths": 1.333233333222476,
+     "marks_ms_last_path": 0.5348833333300718,
+     "redraw_total_ms": 1.9622100000106002
+    },
+    "BOX": {
+     "build_ms_6_paths": 1.7615999996299554,
+     "marks_ms_last_path": 0.5975833332740876,
+     "redraw_total_ms": 1.8263199999182689
+    }
+   },
+   "note": ""
+  }
+ ]
+}

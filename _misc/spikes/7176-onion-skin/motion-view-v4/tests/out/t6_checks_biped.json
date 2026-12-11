@@ -1,0 +1,85 @@
+{
+ "title": "T6 drawing (offscreen, headless): biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "gpu backend",
+   "ok": true,
+   "value": "VULKAN / the test GPU",
+   "note": ""
+  },
+  {
+   "name": "ghost batches are built once: 40 further redraws built nothing",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "redraw without cache changes rebuilds no batch",
+   "ok": true,
+   "value": [
+    13,
+    13
+   ],
+   "note": ""
+  },
+  {
+   "name": "one cache entry refilled -> exactly one batch rebuilt (per mesh)",
+   "ok": true,
+   "value": 1,
+   "note": ""
+  },
+  {
+   "name": "style SOLID draws something (non-background pixel share)",
+   "ok": true,
+   "value": 0.05682400173611111,
+   "note": ""
+  },
+  {
+   "name": "style WIRE draws something (non-background pixel share)",
+   "ok": true,
+   "value": 0.04165147569444445,
+   "note": ""
+  },
+  {
+   "name": "style BONES draws something (non-background pixel share)",
+   "ok": true,
+   "value": 0.0228515625,
+   "note": ""
+  },
+  {
+   "name": "selected part: only the weighted section (share of vertices 0.19; subdivided meshes fall back to the whole mesh)",
+   "ok": true,
+   "value": 0.1906906906906907,
+   "note": ""
+  },
+  {
+   "name": "guard: the draw callback caught the exception and kept one traceback",
+   "ok": true,
+   "value": 1,
+   "note": ""
+  },
+  {
+   "name": "guard: GPU state restored after the error (blend NONE, depth test NONE, depth mask on)",
+   "ok": true,
+   "value": [
+    "NONE",
+    "NONE",
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "the full view_cb (ghosts + paths) ran without an error",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the ghost shader compiled (custom shading, not the flat fallback)",
+   "ok": true,
+   "value": "<GPUShader object at 0x00000140C642C050>",
+   "note": ""
+  }
+ ]
+}

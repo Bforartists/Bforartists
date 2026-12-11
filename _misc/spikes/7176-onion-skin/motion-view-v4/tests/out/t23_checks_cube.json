@@ -1,0 +1,477 @@
+{
+ "title": "T23 cube first key, onion skins on objects",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "keys 1/20/40 [gizmo]: pick finds the first key (frame 1)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 1 )",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: dragging the first key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {1}}",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: pick finds the last key (frame 40)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 40 )",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: dragging the last key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {40}}",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: pick finds the middle key (frame 20)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 20 )",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: dragging the middle key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [gizmo]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {20}}",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: pick finds the first key (frame 1)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 1 )",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: dragging the first key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {1}}",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: pick finds the last key (frame 40)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 40 )",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: dragging the last key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {40}}",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: pick finds the middle key (frame 20)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 20 )",
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: dragging the middle key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "keys 1/20/40 [operator]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {20}}",
+   "note": ""
+  },
+  {
+   "name": "first key at frame 0 (before the scene start) [gizmo]: pick finds the first key (frame 0)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 0 )",
+   "note": ""
+  },
+  {
+   "name": "first key at frame 0 (before the scene start) [gizmo]: dragging the first key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "first key at frame 0 (before the scene start) [gizmo]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {0, 40, 20}}",
+   "note": ""
+  },
+  {
+   "name": "first key at frame -5 [gizmo]: pick finds the first key (frame -5)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame -5 )",
+   "note": ""
+  },
+  {
+   "name": "first key at frame -5 [gizmo]: dragging the first key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "first key at frame -5 [gizmo]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {40, -5, 20}}",
+   "note": ""
+  },
+  {
+   "name": "last key at frame 300 (after Blender's range end) [gizmo]: pick finds the last key (frame 300)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 300 )",
+   "note": ""
+  },
+  {
+   "name": "last key at frame 300 (after Blender's range end) [gizmo]: dragging the last key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "last key at frame 300 (after Blender's range end) [gizmo]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {1, 20, 300}}",
+   "note": ""
+  },
+  {
+   "name": "first key at frame 0 (before the scene start) [operator]: pick finds the first key (frame 0)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 0 )",
+   "note": ""
+  },
+  {
+   "name": "first key at frame 0 (before the scene start) [operator]: dragging the first key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "first key at frame 0 (before the scene start) [operator]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {0, 40, 20}}",
+   "note": ""
+  },
+  {
+   "name": "first key at frame -5 [operator]: pick finds the first key (frame -5)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame -5 )",
+   "note": ""
+  },
+  {
+   "name": "first key at frame -5 [operator]: dragging the first key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "first key at frame -5 [operator]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {40, -5, 20}}",
+   "note": ""
+  },
+  {
+   "name": "last key at frame 300 (after Blender's range end) [operator]: pick finds the last key (frame 300)",
+   "ok": true,
+   "value": "Hit(Cube KEY frame 300 )",
+   "note": ""
+  },
+  {
+   "name": "last key at frame 300 (after Blender's range end) [operator]: dragging the last key moves it (location keys changed, key times unchanged)",
+   "ok": true,
+   "value": [
+    [
+     "location",
+     0
+    ],
+    [
+     "location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "last key at frame 300 (after Blender's range end) [operator]: the key is selected afterwards",
+   "ok": true,
+   "value": "{('OBJ', 'Cube', None, 'HEAD'): {1, 20, 300}}",
+   "note": ""
+  },
+  {
+   "name": "an ONLY key [gizmo]: found and draggable",
+   "ok": true,
+   "value": [
+    "Hit(Cube KEY frame 1 )",
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "an ONLY key [operator]: found and draggable",
+   "ok": true,
+   "value": [
+    "Hit(Cube KEY frame 1 )",
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "LocRotScale keys: first and last keys draggable through both routes",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "path_range_for widens a RANGE path to its keys",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "a selected animated object is a ghost object (follow-selection rule, Object Mode)",
+   "ok": true,
+   "value": [
+    "Cube"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Keyframes mode uses the object's own keys: one before (20), one after (40): [(20, -1), (40, 1)]",
+   "ok": true,
+   "value": [
+    [
+     20,
+     -1,
+     0,
+     1
+    ],
+    [
+     40,
+     1,
+     0,
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "ghost positions equal direct evaluation at the key frames (rigid cube: matrices only, max abs 0)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "a rigid object asks for no mesh frames (cheap)",
+   "ok": true,
+   "value": "set()",
+   "note": ""
+  },
+  {
+   "name": "Filter by Type Keyframe leaves out the breakdown key at 40: [1, 20, 60]",
+   "ok": true,
+   "value": [
+    [
+     20,
+     -1,
+     0,
+     2
+    ],
+    [
+     1,
+     -1,
+     1,
+     2
+    ],
+    [
+     60,
+     1,
+     0,
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "the ghost-object draw ran without an error",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pixels were drawn for the ghosts and the path (not all background)",
+   "ok": true,
+   "value": 63974,
+   "note": ""
+  },
+  {
+   "name": "a time-varying modifier makes the object 'deforming'",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "a deforming object gets a MeshCache and its ghost frames are filled",
+   "ok": true,
+   "value": [
+    20,
+    40,
+    60
+   ],
+   "note": ""
+  },
+  {
+   "name": "deforming ghost vertices equal direct evaluation (max abs 0)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "deselected: no object onion skin",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "pinned: the object keeps its onion skin and its path",
+   "ok": true,
+   "value": [
+    [
+     "Cube"
+    ],
+    [
+     "Cube"
+    ]
+   ],
+   "note": ""
+  }
+ ]
+}

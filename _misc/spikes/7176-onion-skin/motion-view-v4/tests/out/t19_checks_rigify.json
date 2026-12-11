@@ -1,0 +1,60 @@
+{
+ "title": "T19 cost per mouse move: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "key move (location): 8.37 ms per move (max 12.55, span 13 frames)",
+   "ok": true,
+   "value": 8.367763333293018,
+   "note": ""
+  },
+  {
+   "name": "key move (tip aim): 9.30 ms per move (max 10.38, span 15 frames)",
+   "ok": true,
+   "value": 9.300409999968906,
+   "note": ""
+  },
+  {
+   "name": "handle move (location): 8.69 ms per move (max 9.86, span 13 frames)",
+   "ok": true,
+   "value": 8.687776666723343,
+   "note": ""
+  },
+  {
+   "name": "handle move (tip aim): 9.51 ms per move (max 10.52, span 15 frames)",
+   "ok": true,
+   "value": 9.507159999960399,
+   "note": ""
+  },
+  {
+   "name": "slip key in time: 9.54 ms per move (max 14.34, span 13 frames)",
+   "ok": true,
+   "value": 9.543783333310785,
+   "note": ""
+  },
+  {
+   "name": "slide along the path: 9.06 ms per move (max 14.45, span 13 frames)",
+   "ok": true,
+   "value": 9.061456666692417,
+   "note": ""
+  },
+  {
+   "name": "slip spacing: 5.44 ms per move (max 6.03, span 7 frames)",
+   "ok": true,
+   "value": 5.435003333301817,
+   "note": ""
+  },
+  {
+   "name": "pick() with 5 selected keys: 0.139 ms per mouse move",
+   "ok": true,
+   "value": 0.1385494999999537,
+   "note": ""
+  },
+  {
+   "name": "handle model (uncached): 0.17 ms per key",
+   "ok": true,
+   "value": 0.16860000005181064,
+   "note": ""
+  }
+ ]
+}

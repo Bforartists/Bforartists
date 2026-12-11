@@ -1,0 +1,31 @@
+{
+ "cold_ms": 46.12939999969967,
+ "prefetched_ms": [
+  43.27370000009978,
+  47.00300000013158,
+  45.67880000013247,
+  45.3469999997651,
+  43.64140000006955
+ ],
+ "sweep": {
+  "created_per_s": 19.4513011631819,
+  "shown_per_s": 13.615910814227329,
+  "peak_total": 2,
+  "peak_full": 1
+ },
+ "ghost_on_top": {
+  "on_top": 0.9964986505215552,
+  "depth": {
+   "scene with onion skins": {
+    "silhouette_px": 19012,
+    "outside_equal": 0.999995995098,
+    "inside_depth_changed": 13321
+   },
+   "nearer occluder": {
+    "silhouette_px": 19012,
+    "outside_equal": 0.999995995098,
+    "inside_depth_changed": 13328
+   }
+  }
+ }
+}

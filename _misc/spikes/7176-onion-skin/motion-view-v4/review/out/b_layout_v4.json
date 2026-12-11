@@ -1,0 +1,105 @@
+{
+ "title": "b_layout [v4]",
+ "rows": [
+  {
+   "name": "popover == sidebar property sequence in all 576 branches (differences: [])",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Onion Skin: popover sequence == Properties Onion Skinning sequence (groups open) mismatches 0 []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Motion Paths: popover sequence == Properties Motion Paths (+ sub-panels) mismatches 0 []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "each property at most once per place: duplicates []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "one drop-down per row: rows with two or more drop-downs []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Title Case of every text: []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "no icon on a labelled label (section titles): []",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "operators per place {'properties-data': ['motion_view.bake_blender'], 'properties-object': ['motion_view.bake_blender'], 'popover': ['motion_view.pin_ghost']}",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "collapse rule: Onion Skin off hides its children (0 bad), Motion Paths off (0), Path Handles off (0), Spin Mode Off (0), Custom Colors off (0)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Properties Onion Skinning: header checkbox off draws nothing below (0 bad)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Mode KEYS: Before / After rows [('ghost_before', 'Keyframes Before', True), ('ghost_after', 'Keyframes After', True)] (own labelled rows, property split)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Mode EVERY: Before / After rows [('ghost_before', 'Frames Before', True), ('ghost_after', 'Frames After', True)] (own labelled rows, property split)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Mode PINNED: Before / After rows [] (own labelled rows, property split)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "popover rows: everything on and every group open 34, groups closed 14; Grease Pencil popover 4; widths ours 14, GP 13",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Housekeeping (closed sub-panel) props ['range_mode', 'budget_mb', 'handles_mode', 'take_over'], operators ['motion_view.refresh', 'motion_view.clear_blender', 'motion_view.sync_settings', 'motion_view.sync_settings']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "enum item names / property names in Title Case: [('around', 'name: Frames each side'), ('budget_mb', 'name: Memory budget (MB)'), ('eval_method', 'Hidden scene (default)'), ('eval_method', 'Move the playhead'), ('eval_method', 'name: Filling method'), ('ghost_pins_str', 'name: Pinned frames'), ('path_follow_selection', 'name: Follow selection'), ('path_objects', 'name: Selected objects'), ('use_blender_settings', \"name: Use Blender's range\"), ('path_type', 'Around frame'), ('path_type', 'In range'), ('number_step', 'name: Number every'), ('point_size', 'name: Point size'), ('key_size', 'name: Key size'), ('breakdown_insert', 'name: Insert on drag (v1)')]",
+   "ok": false,
+   "value": null
+  },
+  {
+   "name": "settings that exist but are drawn in no place: ['around', 'breakdown_insert', 'enabled', 'eval_method', 'frame_after', 'frame_before', 'frame_end', 'frame_start', 'frame_step', 'ghost_falloff', 'ghost_pins_str', 'key_size', 'number_step', 'path_camera', 'path_follow_selection', 'path_objects', 'path_type', 'point_size', 'speed_scale', 'two_bone']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Overlays popover: functions of ours [], children []; VIEW_3D panels of ours (region, category) [('MV_PT_animation_tab_motion_paths', 'TOOLS', 'Animation'), ('MV_PT_experimental', 'UI', 'Animation'), ('MV_PT_housekeeping', 'UI', 'Animation'), ('MV_PT_numbers', 'UI', 'Animation'), ('MV_PT_object_tab_motion_paths', 'TOOLS', 'Object'), ('MV_PT_overlay_animation', 'HEADER', None), ('MV_PT_sidebar', 'UI', 'Animation')]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "sidebar panel poll per mode {'OBJECT': True, 'POSE': True, 'EDIT_ARMATURE': False, 'EDIT_MESH': False, 'SCULPT': False, 'PAINT_WEIGHT': False} (the Animation tab's own panels have no poll: shown in every mode)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "sidebar panel poll in Object Mode with no active object / a mesh {'no object': True, 'Ball': True}",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

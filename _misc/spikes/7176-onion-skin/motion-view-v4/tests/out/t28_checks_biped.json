@@ -1,0 +1,52 @@
+{
+ "title": "T28 static subjects and stale ghosts: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "walk, armature active in Pose Mode: the character's ghosts (['PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ],
+   "note": ""
+  },
+  {
+   "name": "before the edit the cached ghost mesh equals direct evaluation (0)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "during the modal: the character's ghosts are hidden, not drawn at the pre-rotation pose",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "after the rotation ends every ghost frame equals direct evaluation of the NEW pose (0), and the character is drawn again (['PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    0.0,
+    [
+     "PLAIN ARMATURE A"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "an armature with no animation active (Pose Mode): no ghosts, no path for its bone ([] [])",
+   "ok": true,
+   "value": [
+    [],
+    []
+   ],
+   "note": ""
+  },
+  {
+   "name": "rotate its bone: still no ghost and no path",
+   "ok": true,
+   "value": [],
+   "note": ""
+  }
+ ]
+}

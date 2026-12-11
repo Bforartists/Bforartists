@@ -1,0 +1,221 @@
+{
+ "title": "T29 v4 settings layout: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "header popover and sidebar panel list the same properties in the same order (34)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "... and the Properties editor panels (Onion Skinning, Motion Paths, Display, Handles, Spin Trails) list them identically too",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "each property appears exactly ONCE per place",
+   "ok": true,
+   "value": {},
+   "note": ""
+  },
+  {
+   "name": "the block has every option the animator asked for (33 properties)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "one drop-down per row would need one layout each: Show On / Mode / Style are drawn on property-split columns, never side by side ({1, 2, 4})",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the paths Display group: Lines + Thickness, Frame Dots, Spacing Ticks, Keyframes, Frame Numbers, Color By, Opacity and nothing else",
+   "ok": true,
+   "value": [
+    "show_lines",
+    "line_width",
+    "show_frame_dots",
+    "show_ticks",
+    "show_keys",
+    "show_numbers",
+    "color_mode",
+    "path_opacity"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Spin Trails off: only the mode row",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "no operator of ours in the sidebar panel or in the Properties editor panels (Motion Paths, Display, Handles, Spin Trails, Onion Skinning)",
+   "ok": true,
+   "value": "set()",
+   "note": ""
+  },
+  {
+   "name": "the ONE operator that stays in the Properties editor: 'Bake to Legacy Motion Paths' (in the Legacy panel) + the 'Live Paths Use This Range' checkbox",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the header popover has the one Pin This Frame button only in Selected mode (pins are operators): none in Keyframes mode",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and in Selected mode the popover has Pin This Frame, the sidebar none",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pinned paths: a read-only line 'Pinned: N', no list with X buttons",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the Animation popover button and panel are not offered for a Grease Pencil object",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and the header draws no button for it",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "path taken: reparented",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the fork's panels are now 'Legacy Motion Paths' (parent: ours) and 'Legacy Display'",
+   "ok": true,
+   "value": {
+    "OBJECT_PT_motion_paths": [
+     "Legacy Motion Paths",
+     "MV_PT_props_motion_object"
+    ],
+    "OBJECT_PT_motion_paths_display": [
+     "Legacy Display",
+     "OBJECT_PT_motion_paths"
+    ],
+    "DATA_PT_motion_paths": [
+     "Legacy Motion Paths",
+     "MV_PT_props_motion_data"
+    ],
+    "DATA_PT_motion_paths_display": [
+     "Legacy Display",
+     "DATA_PT_motion_paths"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "name": "our panels are the parents: header checkbox = live paths, Display / Handles / Spin Trails sub-panels",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "unregister gives the fork's panels back exactly (attributes as before, label 'Motion Paths' / 'Display', no parent on the main ones)",
+   "ok": true,
+   "value": {
+    "OBJECT_PT_motion_paths": {
+     "bl_label": "<absent>",
+     "bl_parent_id": "<absent>",
+     "bl_options": "{'DEFAULT_CLOSED'}"
+    },
+    "OBJECT_PT_motion_paths_display": {
+     "bl_label": "<absent>",
+     "bl_parent_id": "OBJECT_PT_motion_paths",
+     "bl_options": "{'DEFAULT_CLOSED'}"
+    },
+    "DATA_PT_motion_paths": {
+     "bl_label": "<absent>",
+     "bl_parent_id": "<absent>",
+     "bl_options": "{'DEFAULT_CLOSED'}"
+    },
+    "DATA_PT_motion_paths_display": {
+     "bl_label": "<absent>",
+     "bl_parent_id": "DATA_PT_motion_paths",
+     "bl_options": "{'DEFAULT_CLOSED'}"
+    }
+   },
+   "note": ""
+  },
+  {
+   "name": "register / unregister / register: re-parented again and restored again",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "forced failure of the re-parenting: the fall-back path is taken (fallback) and the fork's panels are untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and the bake button is still appended to the fork's panel",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "tool shelf: an Animation tab panel 'Motion Paths' for Object and Pose Mode, besides the Pose and Object tab panels",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Animation tab panel poll in OBJECT mode: True",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Animation tab panel poll in POSE mode: True",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Animation tab panel poll in EDIT mode: False",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Live Motion Paths and Bake have distinct existing icons (ONIONSKIN_ON, MOTIONPATHS_UPDATE) and the bake says 'Legacy'",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the tool shelf has one Clear Pins (path pins, Clear Pins) and one Clear Onion Skin Pins (Clear Onion Skin Pins), nothing else clears",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Object > Animation (which the Pose menu shows too) has the 'Live Motion Paths' sub-menu",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

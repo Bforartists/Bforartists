@@ -1,0 +1,195 @@
+{
+ "title": "s4_static [v4]",
+ "rows": [
+  {
+   "name": "a. a cube with no animation: really moves False, animated_hint False, is_static False, onion skin False, paths [], ghost_objs [] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": false,
+    "hint": false,
+    "static": false,
+    "ghost": false
+   }
+  },
+  {
+   "name": "b. a child with no keys of an animated parent: really moves True, animated_hint True, is_static False, onion skin True, paths ['Child'], ghost_objs ['Child'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "c1. Child Of an animated empty: really moves True, animated_hint True, is_static False, onion skin True, paths ['ChildOf'], ghost_objs ['ChildOf'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "c2. Copy Transforms of an animated empty: really moves True, animated_hint True, is_static False, onion skin True, paths ['CopyTr'], ghost_objs ['CopyTr'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "c3. Follow Path on a curve whose eval_time is keyed (animation on the CURVE data): really moves True, animated_hint True, is_static False, onion skin True, paths ['FollowPath'], ghost_objs ['FollowPath'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "c4. a static Limit Location constraint (animated_hint false positive): really moves False, animated_hint True, is_static True, onion skin False, paths ['LimitLoc'], ghost_objs ['LimitLoc'] ghost_arms []",
+   "ok": false,
+   "value": {
+    "moves": false,
+    "hint": true,
+    "static": true,
+    "ghost": false
+   }
+  },
+  {
+   "name": "d. location driven by an animated empty: really moves True, animated_hint True, is_static False, onion skin True, paths ['Driven'], ghost_objs ['Driven'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "e. NLA strip only, no active action: really moves True, animated_hint True, is_static False, onion skin True, paths ['NLAOnly'], ghost_objs ['NLAOnly'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "f. animated shape key only (the mesh changes, the object does not move): really moves True, animated_hint True, is_static False, onion skin True, paths ['ShapeKeys'], ghost_objs ['ShapeKeys'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "g. a keyed Simple Deform angle only: really moves True, animated_hint True, is_static False, onion skin True, paths ['ModAnim'], ghost_objs ['ModAnim'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "h. a shape key driven by an animated empty: really moves True, animated_hint True, is_static False, onion skin True, paths ['DrivenSK'], ghost_objs ['DrivenSK'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "i. Geometry Nodes moved by Scene Time, no keys: really moves True, animated_hint False, is_static False, onion skin False, paths [], ghost_objs [] ghost_arms []",
+   "ok": false,
+   "value": {
+    "moves": true,
+    "hint": false,
+    "static": false,
+    "ghost": false
+   }
+  },
+  {
+   "name": "j. action assigned, slot not assigned (slot cleared; it does not move): really moves False, animated_hint True, is_static True, onion skin False, paths ['NoSlot'], ghost_objs ['NoSlot'] ghost_arms []",
+   "ok": false,
+   "value": {
+    "moves": false,
+    "hint": true,
+    "static": true,
+    "ghost": false
+   }
+  },
+  {
+   "name": "k1. in a hold (frames 10-40), Around the Playhead +-4, Frames mode: really moves True, animated_hint True, is_static True, onion skin False, paths [], ghost_objs ['Hold'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": true,
+    "ghost": false
+   }
+  },
+  {
+   "name": "k2. scrubbed to frame 8 (moving): ghosts again (memo invalidated by the window): really moves True, animated_hint True, is_static False, onion skin True, paths [], ghost_objs ['Hold'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "k3. back in the hold, then a key at 30 makes it move inside the window: ghosts (memo invalidated by the edit): really moves True, animated_hint True, is_static False, onion skin True, paths [], ghost_objs ['Hold'] ghost_arms []",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "l. armature with object-level keys only, bones unkeyed: really moves True, animated_hint True, is_static False, onion skin True, paths [], ghost_objs [] ghost_arms ['ObjAnimArm']",
+   "ok": true,
+   "value": {
+    "moves": true,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "m. armature: root bone static, child bone keyed: really moves False, animated_hint True, is_static False, onion skin True, paths [], ghost_objs [] ghost_arms ['ObjAnimArm']",
+   "ok": true,
+   "value": {
+    "moves": false,
+    "hint": true,
+    "static": false,
+    "ghost": true
+   }
+  },
+  {
+   "name": "n. keyed scene camera with 'Camera' on, nothing selected: paths ['Camera']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "n2. the same camera without keys: paths [] (a static camera gets none)",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

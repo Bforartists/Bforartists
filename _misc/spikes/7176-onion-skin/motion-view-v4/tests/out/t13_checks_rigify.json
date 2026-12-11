@@ -1,0 +1,204 @@
+{
+ "title": "T13/T14 slip in time, slide along the path: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: key values and handle values bit-identical on every channel",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: only the bone's own channels changed (3)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: the key moved to the new frame on every changed channel",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: keys stay in order and the neighbours bound the slip",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: every handle stays on its own side of its key",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: spatial path unchanged: every new sample lies on the original path (max m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: the key point itself did not move (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: dragging past the next key is held one frame before it",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:torso.head key 25 -> 26: cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:upper_arm_fk.L.tip key 22 -> 23: key values and handle values bit-identical on every channel",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:upper_arm_fk.L.tip key 22 -> 23: only the bone's own channels changed (4)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:upper_arm_fk.L.tip key 22 -> 23: the key moved to the new frame on every changed channel",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:upper_arm_fk.L.tip key 22 -> 23: keys stay in order and the neighbours bound the slip",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:upper_arm_fk.L.tip key 22 -> 23: every handle stays on its own side of its key",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:upper_arm_fk.L.tip key 22 -> 23: dragging past the next key is held one frame before it",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T13 RIG BIPED Light:upper_arm_fk.L.tip key 22 -> 23: cancel exact",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "T14 the pure-python evaluator of the original curves == Blender's evaluate (max)",
+   "ok": true,
+   "value": 1.9248422994389003e-10,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 13 -> 15.40: no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 13 -> 15.40: the key lands on the OLD path at that fractional frame (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 13 -> 15.40: the frame of the key is unchanged (all times of the key's channels)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 13 -> 15.40: cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T14 the pure-python evaluator of the original curves == Blender's evaluate (max)",
+   "ok": true,
+   "value": 2.5145197521392326e-09,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 19 -> 16.90: no refusal",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 19 -> 16.90: the key lands on the OLD path at that fractional frame (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 19 -> 16.90: the frame of the key is unchanged (all times of the key's channels)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "T14 RIG BIPED Light:torso.head key 19 -> 16.90: cancel exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U KEY_SLIP_TIME: operator changed the keys",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U KEY_SLIP_TIME: one undo restores every key exactly",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U KEY_SLIP_TIME: redo exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U KEY_SLIDE_PATH: operator changed the keys",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U KEY_SLIDE_PATH: one undo restores every key exactly",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "U KEY_SLIDE_PATH: redo exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "no hidden scene left",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "label": "cloudrig__biped_heavy",
+ "armature": "CLOUD RIG BIPED Heavy",
+ "bones": 452,
+ "meshes": 5,
+ "verts": 8310,
+ "frames": 24,
+ "ms_per_frame_with_meshes": 1.4865416666793863,
+ "bytes_per_frame": 128648.0,
+ "mb_per_100_frames": 12.268829345703125,
+ "ms_per_frame_bones_only": 0.8474958333408722,
+ "bytes_per_frame_bones_only": 28928.0,
+ "max_diff_vs_direct": 0.0
+}

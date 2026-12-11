@@ -1,0 +1,160 @@
+{
+ "title": "T24 modes and the Edit Ghost switch regression: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "Pose Mode, bone selected: its path shows and is editable (mode POSE)",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A:mixamorig:Hips.head"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Object Mode: the unpinned bone path is gone",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "pin the bone path in Pose Mode",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Object Mode: the PINNED bone path is still shown",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A:mixamorig:Hips.head"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Object Mode: ... but it is display-only (not editable)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Object Mode: pick on a point of the pinned path finds nothing (it never swallows clicks)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Object Mode: the gizmo's test_select says -1 there",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "armature Edit Mode: the PINNED bone path is still shown",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A:mixamorig:Hips.head"
+   ],
+   "note": ""
+  },
+  {
+   "name": "armature Edit Mode: ... but it is display-only (not editable)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "armature Edit Mode: pick on a point of the pinned path finds nothing (it never swallows clicks)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "armature Edit Mode: the gizmo's test_select says -1 there",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "back in Pose Mode: the pinned path is editable again",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Object Mode: the selected Ball shows a path and is editable",
+   "ok": true,
+   "value": [
+    "Ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Pose Mode: the PINNED Ball path is shown",
+   "ok": true,
+   "value": [
+    "Ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Pose Mode: ... as display only (not a click target)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Object Mode: the pinned Ball path is editable",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "nothing selected, nothing pinned: no path",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Edit Ghost On Selected Keys -> While Editing (fresh): keys can still be selected through the gizmo (True True True True)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Edit Ghost On Selected Keys -> While Editing (key preselected): keys can still be selected through the gizmo (True True True True)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Edit Ghost On Selected Keys -> While Editing (select all first): keys can still be selected through the gizmo (True True True True)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Edit Ghost On Selected Keys -> While Editing (hover resting): keys can still be selected through the gizmo (True True True True)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "a stale hover during a property switch does not block the next click",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the pick cache and the path items survive the switch (pick works at once, before any redraw)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "RT.edit is not left set by any of it",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}
