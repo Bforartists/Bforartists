@@ -1,0 +1,30 @@
+{
+ "kind": "biped",
+ "bone": "mixamorig:LeftForeArm",
+ "results": {
+  "value_edit": {
+   "true_changed": 11,
+   "dirty": 19,
+   "refill_frames": 19,
+   "refill_ms": 3.9149999997789564,
+   "bones_dirty": 2,
+   "events": 1
+  },
+  "key_insert": {
+   "true_changed": 5,
+   "dirty": 19,
+   "refill_frames": 19,
+   "refill_ms": 4.126599999835889,
+   "bones_dirty": 2,
+   "events": 1
+  },
+  "key_delete": {
+   "true_changed": 5,
+   "dirty": 19,
+   "refill_frames": 19,
+   "refill_ms": 3.7691000002268993,
+   "bones_dirty": 2,
+   "events": 1
+  }
+ }
+}

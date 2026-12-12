@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk partly_rot KEYS [v31]",
+ "rows": [
+  {
+   "name": "R on the hips (location keyed, rotation NOT) [KEYS]: before Y; during ...............; after-end ....YYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y",
+   "ok": true,
+   "value": {
+    "during": "...............",
+    "after": "....YYYYYYYYYYYYYY",
+    "worst": 0.0
+   }
+  }
+ ]
+}

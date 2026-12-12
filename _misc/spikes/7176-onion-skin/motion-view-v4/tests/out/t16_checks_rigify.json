@@ -1,0 +1,499 @@
+{
+ "title": "T16 pick and routes: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "a clearly separated key and plain dot exist for the test",
+   "ok": true,
+   "value": [
+    7,
+    9
+   ],
+   "note": ""
+  },
+  {
+   "name": "pick: a key point (1 px off) -> KEY at the right frame",
+   "ok": true,
+   "value": "Hit(RIG BIPED Light:hand_ik.L.head KEY frame 7 )",
+   "note": ""
+  },
+  {
+   "name": "pick: a plain frame dot -> FRAME",
+   "ok": true,
+   "value": "Hit(RIG BIPED Light:hand_ik.L.head FRAME frame 9 )",
+   "note": ""
+  },
+  {
+   "name": "pick: far from every path -> None",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pick: the frame dot is 1 px closer (dots 14.0 px apart): the key still wins (bonus 2 px)",
+   "ok": true,
+   "value": "Hit(RIG BIPED Light:hand_ik.L.head KEY frame 7 )",
+   "note": ""
+  },
+  {
+   "name": "pick: the frame dot is 5 px closer: the frame dot wins (v1 gave the key 4 px)",
+   "ok": true,
+   "value": "Hit(RIG BIPED Light:hand_ik.L.head FRAME frame 18 )",
+   "note": ""
+  },
+  {
+   "name": "hit radius follows the UI scale: 12 px off hits at scale 1, not at 0.5; 25 px off hits the key at scale 2",
+   "ok": true,
+   "value": [
+    "Hit(RIG BIPED Light:hand_ik.L.head KEY frame 7 )",
+    null,
+    "Hit(RIG BIPED Light:hand_ik.L.head KEY frame 7 )"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pick: the left handle dot of a selected key -> HANDLE_L",
+   "ok": true,
+   "value": "Hit(RIG BIPED Light:hand_ik.L.head HANDLE_L frame 7 L)",
+   "note": ""
+  },
+  {
+   "name": "pick: the right handle dot of a selected key -> HANDLE_R",
+   "ok": true,
+   "value": "Hit(RIG BIPED Light:hand_ik.L.head HANDLE_R frame 7 R)",
+   "note": ""
+  },
+  {
+   "name": "pick: handles of the hovered key can be hit during the grace after the mouse left it (travel to the dot)",
+   "ok": true,
+   "value": "Hit(RIG BIPED Light:hand_ik.L.head HANDLE_R frame 7 R)",
+   "note": ""
+  },
+  {
+   "name": "pick: after the grace and the fade-out the handles are gone",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key): core run changed the f-curves",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key): reset to the start is exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via gizmo: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via gizmo: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via gizmo: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via gizmo: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via operator: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via operator: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via operator: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_MOVE (plain drag of a key) via operator: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on): core run changed the f-curves",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on): reset to the start is exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via gizmo: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via gizmo: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via gizmo: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via gizmo: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via operator: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via operator: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via operator: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIP_TIME (Shift-drag of a key, 2 frames on) via operator: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key): core run changed the f-curves",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     1
+    ],
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     2
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key): reset to the start is exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via gizmo: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via gizmo: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via gizmo: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via gizmo: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via operator: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via operator: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via operator: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "KEY_SLIDE_PATH (Ctrl-drag of a key) via operator: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot): core run changed the f-curves",
+   "ok": true,
+   "value": [
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     0
+    ],
+    [
+     "pose.bones[\"hand_ik.L\"].location",
+     1
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot): reset to the start is exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via gizmo: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via gizmo: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via gizmo: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via gizmo: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via operator: gesture started",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via operator: ends with the same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via operator: nothing left running (no edit, no hidden scene)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "SPACING_SLIP (drag of a frame dot) via operator: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "HANDLE_MOVE via gizmo: same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "HANDLE_MOVE via gizmo: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "HANDLE_MOVE via operator: same f-curves as the edit core (exact)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "HANDLE_MOVE via operator: reset exact",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "click on a key via gizmo: nothing written (inside the drag threshold), the key is selected",
+   "ok": true,
+   "value": "{('BONE', 'RIG BIPED Light', 'hand_ik.L', 'HEAD'): {7}}",
+   "note": ""
+  },
+  {
+   "name": "click on a key via operator: nothing written (inside the drag threshold), the key is selected",
+   "ok": true,
+   "value": "{('BONE', 'RIG BIPED Light', 'hand_ik.L', 'HEAD'): {7}}",
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "Ctrl-click on a frame dot via the gizmo inserts a key",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and Delete Key takes it out again (keys back to the original)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo test_select at the press point returns 0 (hit)",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "a plain drag of a frame dot inserts no key (v1 did)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "before the error the gesture had written keys",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "after a forced exception RT.gizmo_failed is set",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... the f-curves are exactly as before the gesture (nothing half written)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "... no edit left, no hidden scene",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... test_select now returns -1 and the group stops polling",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and the tool route still works after the gizmo failed",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "unregister resets the failed flag",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

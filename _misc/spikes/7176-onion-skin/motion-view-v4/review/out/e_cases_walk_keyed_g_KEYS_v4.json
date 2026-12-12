@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk keyed_g KEYS [v4]",
+ "rows": [
+  {
+   "name": "G on the KEYED hips location (no Auto Key) [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y",
+   "ok": true,
+   "value": {
+    "during": "YYYYYYYYYYYYYYY",
+    "after": "YYYYYYYYYYYYYYYYYYY",
+    "worst": 0.0
+   }
+  }
+ ]
+}

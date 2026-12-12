@@ -1,0 +1,282 @@
+{
+ "title": "T21 fade, automatic bone point, pick cache: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "an unknown key has alpha 0",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "fade-in: halfway through 0.10 s the eased alpha is 0.5 (0.500)",
+   "ok": true,
+   "value": 0.5000000000000107,
+   "note": ""
+  },
+  {
+   "name": "fade-in done after 0.10 s: alpha 1, nothing in progress",
+   "ok": true,
+   "value": 1.0,
+   "note": ""
+  },
+  {
+   "name": "setting 'on' again does not restart a finished fade",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "grace: 0.20 s after 'off' the alpha is still 1 and the fade counts as in progress",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "fade-out: 0.10 s into the 0.20 s fade the eased alpha is 0.5 (0.500)",
+   "ok": true,
+   "value": 0.5000000000000027,
+   "note": ""
+  },
+  {
+   "name": "fade-out done: alpha 0, forgotten, nothing in progress",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "reversing a fade-in half way continues from the current alpha (no jump): 0.216 then 0.194",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "instant (a dragged element): fully on at once",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the fade-in is monotonic and eased (slow start, no overshoot)",
+   "ok": true,
+   "value": [
+    0.0,
+    0.028,
+    0.104,
+    0.216,
+    0.352,
+    0.5,
+    0.648,
+    0.784,
+    0.896,
+    0.972,
+    1.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "idle: 200 ticks with nothing fading made 0 redraw requests",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "hover on a key starts two fades at once: highlight and handles (the edit ghost waits for the dwell, v3)",
+   "ok": true,
+   "value": [
+    [
+     "subj",
+     "RIG BIPED Light"
+    ],
+    [
+     "hl",
+     [
+      "BONE",
+      "RIG BIPED Light",
+      "hand_ik.L",
+      "HEAD"
+     ],
+     "KEY",
+     19,
+     null
+    ],
+    [
+     "handles",
+     [
+      "BONE",
+      "RIG BIPED Light",
+      "hand_ik.L",
+      "HEAD"
+     ],
+     19
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "while a fade runs the tick requests redraws (3)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "hovered key's handles are partly visible mid-fade (0.50), not popped",
+   "ok": true,
+   "value": 0.5000000000000107,
+   "note": ""
+  },
+  {
+   "name": "after the fade-in the handles are fully on",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "mouse left: the handles are still fully visible during the grace",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and gone after grace + fade-out; the tick stopped asking for redraws",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "back to idle: 100 ticks, 0 redraw requests",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "a selected key's handles are simply there (alpha 1, no fade state)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "a gesture starts with the dragged key's handles fully on (instant) and the ghost bound to the gesture",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo draw while highlighted: hover stays",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "gizmo draw once the highlight is gone (mouse left the view): hover is cleared and fades out",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "group poll false (handles off): False and the stale hover is cleared",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "the default of Bone Point is Automatic",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Automatic: every bone with location keys that is not connected gets HEAD (['foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R'])",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Automatic: every connected bone and every bone without location keys gets TIP",
+   "ok": true,
+   "value": {
+    "root": "TIP",
+    "VIS_upper_arm_ik_pole.L": "TIP",
+    "VIS_upper_arm_ik_pole.R": "TIP",
+    "VIS_thigh_ik_pole.L": "TIP",
+    "VIS_thigh_ik_pole.R": "TIP",
+    "torso": "HEAD"
+   },
+   "note": ""
+  },
+  {
+   "name": "Automatic on a selection of ['hand_ik.L', 'upper_arm_fk.L']: one path per bone, {'upper_arm_fk.L': 'TIP', 'hand_ik.L': 'HEAD'}",
+   "ok": true,
+   "value": {
+    "upper_arm_fk.L": "TIP",
+    "hand_ik.L": "HEAD"
+   },
+   "note": ""
+  },
+  {
+   "name": "Both still gives head and tip for each bone",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "one-pass pick == the per-path loop on 10 key points of 115 paths",
+   "ok": true,
+   "value": [
+    10,
+    10
+   ],
+   "note": ""
+  },
+  {
+   "name": "pick cache: 50 mouse moves without a view or data change project nothing (builds 0, hits 50)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pick cache: a view change rebuilds it once",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... and the next move uses it again",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pick cache: a region resize rebuilds it",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pick cache: a rebuilt path (data change) rebuilds the cache",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "pick with 115 paths: per-path loop 3.57 ms, cached mouse move 0.28 ms, rebuild after a view change 1.33 ms",
+   "ok": true,
+   "value": {
+    "paths": 115,
+    "per_path_loop": 3.571828999997706,
+    "cached_move": 0.2824000000009619,
+    "rebuild": 1.332509999974718
+   },
+   "note": ""
+  },
+  {
+   "name": "tick length follows the UI scale (scale 2 = twice scale 1: 0.2506 vs 0.1253)",
+   "ok": true,
+   "value": {
+    "1.0": 0.12532152229848043,
+    "2.0": 0.25064304459696085
+   },
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk autokey EVERY [v4]",
+ "rows": [
+  {
+   "name": "Auto Key: G on the keyed hips, the key inserted at release [EVERY]: before Y; during YYYYYYYYYYYYYYY; after-end SSSSSSSSYYYYYYYYYYY; stale steps during 0, stale shown until 0.151 s after the end, worst error 0.1111; ends Y",
+   "ok": false,
+   "value": {
+    "during": "YYYYYYYYYYYYYYY",
+    "after": "SSSSSSSSYYYYYYYYYYY",
+    "worst": 0.11111122369766235
+   }
+  }
+ ]
+}

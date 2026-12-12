@@ -1,0 +1,73 @@
+{
+ "title": "T30 spin trails: cube",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "object rotating about Z: the X and Y axis tips trace a circle of radius L=1.000 (min 1.0000 max 1.0000)",
+   "ok": true,
+   "value": [
+    0.9999999999999999,
+    1.0
+   ],
+   "note": ""
+  },
+  {
+   "name": "... and the twist (Z) axis tip is a point (spread 0 m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "axis tips equal direct evaluation M[:3,3] + M[:3,axis]*L at frames 1, 8, 15, 22, 30 (2.9e-08 m)",
+   "ok": true,
+   "value": 2.927489550774709e-08,
+   "note": ""
+  },
+  {
+   "name": "object scaling 1 -> 3: the box grows with it (extent 1.000 at frame 1 -> 3.000 at frame 30, ratio 3.000)",
+   "ok": true,
+   "value": 3.000000524536631,
+   "note": ""
+  },
+  {
+   "name": "the trails use the theme's axis colours (axis_x set to 0.11 / 0.22 / 0.33 shows up in the batch)",
+   "ok": true,
+   "value": [
+    [
+     498,
+     4
+    ],
+    [
+     248,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "Off: zero batches, zero build ms, zero draw ms, no spin data on the path",
+   "ok": true,
+   "value": {
+    "batches": 0,
+    "ms": 0.0
+   },
+   "note": ""
+  },
+  {
+   "name": "picture AXES drawn without an error (3.5 ms)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "picture BOX drawn without an error (3.9 ms)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

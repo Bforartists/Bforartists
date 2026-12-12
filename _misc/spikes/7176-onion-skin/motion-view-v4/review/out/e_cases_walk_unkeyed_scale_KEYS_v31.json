@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk unkeyed_scale KEYS [v31]",
+ "rows": [
+  {
+   "name": "S on the UNKEYED hips scale [KEYS]: before Y; during ...............; after-end .......YYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y",
+   "ok": true,
+   "value": {
+    "during": "...............",
+    "after": ".......YYYYYYYYYYYY",
+    "worst": 0.0
+   }
+  }
+ ]
+}

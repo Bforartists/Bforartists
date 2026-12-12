@@ -1,0 +1,75 @@
+{
+ "title": "f_cost walk [v4]",
+ "rows": [
+  {
+   "name": "OFF   WHOLE Fade False 25 paths: first build+draw 15.5 ms (spin build 0.0 ms), steady redraw 3.45 ms (Off 3.45; marks 0.00 ms of it), frame change + redraw 3.9 ms (Off 3.9), trail batches 0.00 MB (0 verts)",
+   "ok": true,
+   "value": {
+    "full": 15.508799988310784,
+    "steady": 3.4505400006310083,
+    "marks": 0.0,
+    "frame": 3.9380400005029514,
+    "mb": 0.0
+   }
+  },
+  {
+   "name": "AXES  WHOLE Fade False 25 paths: first build+draw 26.5 ms (spin build 7.4 ms), steady redraw 7.06 ms (Off 3.45; marks 1.56 ms of it), frame change + redraw 7.2 ms (Off 3.9), trail batches 0.19 MB (7134 verts)",
+   "ok": true,
+   "value": {
+    "full": 26.470800003153272,
+    "steady": 7.056680000096094,
+    "marks": 1.5583699976559728,
+    "frame": 7.183140001143329,
+    "mb": 0.19049835205078125
+   }
+  },
+  {
+   "name": "BOX   WHOLE Fade False 25 paths: first build+draw 27.9 ms (spin build 9.2 ms), steady redraw 6.62 ms (Off 3.45; marks 1.53 ms of it), frame change + redraw 7.4 ms (Off 3.9), trail batches 0.51 MB (19024 verts)",
+   "ok": true,
+   "value": {
+    "full": 27.943900000536814,
+    "steady": 6.62400000001071,
+    "marks": 1.5325199914514087,
+    "frame": 7.4389200017321855,
+    "mb": 0.50799560546875
+   }
+  },
+  {
+   "name": "AXES  EDIT  Fade True  25 paths: first build+draw 24.4 ms (spin build 35.2 ms), steady redraw 6.58 ms (Off 3.45; marks 1.46 ms of it), frame change + redraw 24.2 ms (Off 3.9), trail batches 0.27 MB (10080 verts)",
+   "ok": true,
+   "value": {
+    "full": 24.393500003498048,
+    "steady": 6.578269999590702,
+    "marks": 1.4592400009860285,
+    "frame": 24.235919999773614,
+    "mb": 0.2691650390625
+   }
+  },
+  {
+   "name": "BOX   EDIT  Fade True  25 paths: first build+draw 26.8 ms (spin build 48.0 ms), steady redraw 6.70 ms (Off 3.45; marks 1.61 ms of it), frame change + redraw 26.2 ms (Off 3.9), trail batches 0.72 MB (26880 verts)",
+   "ok": true,
+   "value": {
+    "full": 26.809499991941266,
+    "steady": 6.697840000560973,
+    "marks": 1.6069999925093725,
+    "frame": 26.22540000011213,
+    "mb": 0.7177734375
+   }
+  },
+  {
+   "name": "UI scale 1.0 (TH.scale() 1.00): line widths drawn [0.85, 1.19, 1.2, 1.7]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "UI scale 2.0 (TH.scale() 1.00): line widths drawn [0.85, 1.19, 1.2, 1.7]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "theme axis colours read from user_interface.axis_x/y/z: [(1.0, 0.2, 0.322), (0.0, 1.0, 0.0), (0.0, 0.502, 0.863)] (TH.axis_colors [(1.0, 0.2, 0.322), (0.0, 1.0, 0.0), (0.0, 0.502, 0.863)])",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

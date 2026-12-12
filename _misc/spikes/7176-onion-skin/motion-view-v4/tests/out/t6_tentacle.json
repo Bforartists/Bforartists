@@ -1,0 +1,57 @@
+{
+ "ghosts_2": {
+  "ghosts": 2,
+  "batches": 2,
+  "verts_total": 1756,
+  "tris_total": 3504,
+  "bytes_total": 70144,
+  "kb_per_ghost": 34.25,
+  "build_ms_total_first_draw": 0.7423000006383518,
+  "build_ms_per_ghost": 0.3711500003191759,
+  "fill_ms_for_these_frames": 11.418999999932566,
+  "redraw_ms_cpu_median": 0.03069999979743443,
+  "redraw_ms_with_gpu_median": 0.13209999997343402,
+  "offscreen_px": "1280x720"
+ },
+ "ghosts_6": {
+  "ghosts": 6,
+  "batches": 6,
+  "verts_total": 5268,
+  "tris_total": 10512,
+  "bytes_total": 210432,
+  "kb_per_ghost": 34.25,
+  "build_ms_total_first_draw": 1.2471000000005006,
+  "build_ms_per_ghost": 0.20785000000008344,
+  "fill_ms_for_these_frames": 2.048800000011397,
+  "redraw_ms_cpu_median": 0.057499999911669875,
+  "redraw_ms_with_gpu_median": 0.17075000005206675,
+  "offscreen_px": "1280x720"
+ },
+ "ghosts_12": {
+  "ghosts": 12,
+  "batches": 12,
+  "verts_total": 10536,
+  "tris_total": 21024,
+  "bytes_total": 420864,
+  "kb_per_ghost": 34.25,
+  "build_ms_total_first_draw": 2.4630000002616725,
+  "build_ms_per_ghost": 0.20525000002180604,
+  "fill_ms_for_these_frames": 3.0068999999457446,
+  "redraw_ms_cpu_median": 0.09675000023889879,
+  "redraw_ms_with_gpu_median": 0.24840000014592079,
+  "offscreen_px": "1280x720"
+ },
+ "style_pixel_share": {
+  "SOLID": 0.008646918402777778,
+  "WIRE": 0.009341362847222222,
+  "BONES": 0.005733506944444445
+ },
+ "paths": {
+  "paths": 6,
+  "points": 360,
+  "bytes": 28464,
+  "redraw_ms_with_gpu_median": 1.2889999998151325,
+  "build_ms_first": 26.351799999702052,
+  "rebuild_all_paths_ms": 3.8085000001046865
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk ik_empty KEYS [v4]",
+ "rows": [
+  {
+   "name": "unkeyed Empty IK target moved [KEYS]: before Y; during S..............; after-end .......YYYYYYYYYYYY; stale steps during 1, stale shown until 0.000 s after the end, worst error 0.0302; ends Y",
+   "ok": false,
+   "value": {
+    "during": "S..............",
+    "after": ".......YYYYYYYYYYYY",
+    "worst": 0.030213117599487305
+   }
+  }
+ ]
+}

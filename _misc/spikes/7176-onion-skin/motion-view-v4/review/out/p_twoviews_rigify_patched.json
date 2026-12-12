@@ -1,0 +1,15 @@
+{
+ "title": "p_twoviews rigify [patched]",
+ "rows": [
+  {
+   "name": "Spacing Ticks on, 222 paths, 10 redraws of each view: 0 path rebuilds, 24.9 ms per redraw; pick cache builds 1 of 10 moves",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Spacing Ticks off, 222 paths, 10 redraws of each view: 0 path rebuilds, 21.9 ms per redraw; pick cache builds 1 of 10 moves",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

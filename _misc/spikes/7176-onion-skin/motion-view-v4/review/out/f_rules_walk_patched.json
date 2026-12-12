@@ -1,0 +1,68 @@
+{
+ "title": "f_rules walk [patched]",
+ "rows": [
+  {
+   "name": "pick() over 2160 mouse positions: identical with Bounding Box trails (size 2) on: True (7 hits)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Opacity 0.4 x path Opacity 0.5, Fade off: trail alphas [0.2, 0.5, 1.0] (expected 0.2; marks min(1, 3x0.4) x 0.5 = 0.5)",
+   "ok": true,
+   "value": [
+    0.2,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "name": "Fade on, Around Edit: trail alpha range [(1.0, 1.0), (1.0, 1.0), (1.0, 1.0)] (1.0 x 0.4 at the focus down to 0.15 x 0.4 = 0.06 at the ends)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Step 1, section 19..31 (focus 25): sampled frames [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]; reaches both keys True, passes through the focus True",
+   "ok": true,
+   "value": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "name": "Step 4, section 19..31 (focus 25): sampled frames [19, 23, 27, 31]; reaches both keys True, passes through the focus False",
+   "ok": true,
+   "value": [
+    19,
+    23,
+    27,
+    31
+   ]
+  },
+  {
+   "name": "Step 5, section 19..31 (focus 25): sampled frames [19, 24, 29, 31]; reaches both keys True, passes through the focus False",
+   "ok": true,
+   "value": [
+    19,
+    24,
+    29,
+    31
+   ]
+  },
+  {
+   "name": "Off (after being on): spin_geometry / build_spin calls over 11 redraws and a frame change: 0",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

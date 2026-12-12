@@ -1,0 +1,59 @@
+{
+ "title": "p_ghost rigify [patched]",
+ "rows": [
+  {
+   "name": "resting 2 s on a settled key: 8 timer ticks (idle is 0.25 s: about 8)",
+   "ok": true,
+   "value": {
+    "during_settle": 8
+   }
+  },
+  {
+   "name": "one edit ghost up after the settle: [(37, 1.0)]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Follows Edit ON, 6 settled hovers: 15 frames filled, longest timer slice 45.8 ms over 81 ticks, 0 evicted; centre now [(37, 1.0)]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Follows Edit OFF, 6 settled hovers: 0 frames filled, longest timer slice 19.2 ms over 80 ticks, 0 evicted",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "mouse off the path: the onion skins are back on the playhead [(13, 1.0)]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "playback (frame 21) with a settled hover: onion skins centred on [(21, 1.0)] (want the playhead), edit ghost items [] (want none)",
+   "ok": true,
+   "value": {
+    "before": [
+     [
+      [
+       37,
+       1.0
+      ]
+     ],
+     [
+      37
+     ]
+    ]
+   }
+  },
+  {
+   "name": "random sequence of 60 actions: at most 1 edit ghosts drawn, 1 slots",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "no gizmo failure, no draw error",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

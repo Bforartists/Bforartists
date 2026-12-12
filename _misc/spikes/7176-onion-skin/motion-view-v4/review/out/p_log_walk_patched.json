@@ -1,0 +1,25 @@
+{
+ "title": "p_log walk [patched]",
+ "rows": [
+  {
+   "name": "(1) a normal click: the log shows the press and the selection: ['gesture_end', 'gesture_start', 'hover', 'press', 'select', 'selection_from_fcurves']",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "(2) Path Handles unticked: the click goes to the tool (TOOL); the log tells why: [('gizmo_poll', None, 'Path Handles off'), ('setting', 'path_edit', None)]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "(3) the view's Gizmos toggle off (not a Motion View setting): the click goes to the tool (TOOL); the log tells why: [('gizmo_poll', \"the view's Gizmos toggle is off\")]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "(4) no absolute folder in the log (log_start: [{'file': 'events_20261211_083157.jsonl', 'kind': 'log_start', 't': 0.0}])",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

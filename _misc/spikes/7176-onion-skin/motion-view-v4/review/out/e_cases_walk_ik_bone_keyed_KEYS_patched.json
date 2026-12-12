@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk ik_bone_keyed KEYS [patched]",
+ "rows": [
+  {
+   "name": "IK control bone (keyed) moved [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y",
+   "ok": true,
+   "value": {
+    "during": "YYYYYYYYYYYYYYY",
+    "after": "YYYYYYYYYYYYYYYYYY",
+    "worst": 0.0
+   }
+  }
+ ]
+}

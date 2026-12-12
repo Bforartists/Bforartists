@@ -1,0 +1,25 @@
+{
+ "title": "p_range [patched]",
+ "rows": [
+  {
+   "name": "no stray key: path range 1..250 (the keys 1 / 20 / 40 inside: True, the whole range 1..250 inside: True)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "a stray key at -5000: path range -999..250 (the keys 1 / 20 / 40 inside: True, the whole range 1..250 inside: True)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "a stray key at 100000: path range 1..1250 (the keys 1 / 20 / 40 inside: True, the whole range 1..250 inside: True)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "a 3000-frame range (Use Blender's range off): path range 1..3000 (the keys 1 / 20 / 40 inside: True, the whole range 1..3000 inside: True)",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

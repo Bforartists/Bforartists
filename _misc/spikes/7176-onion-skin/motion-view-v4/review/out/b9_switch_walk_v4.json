@@ -1,0 +1,148 @@
+{
+ "title": "b9 Edit Ghost switch, window stand-in: walk [v4]",
+ "rows": [
+  {
+   "name": "start (While Editing): click key 7 -> route GIZMO, selection [7]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 7 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "start (While Editing): click key 13 -> route GIZMO, selection [13]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 13 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "popover, On Selected Keys: click key 19 -> route GIZMO, selection [19]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 19 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "popover, On Selected Keys: click key 1 -> route GIZMO, selection [1]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 1 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "popover, On Selected Keys: click key 7 -> route GIZMO, selection [7]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 7 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "popover, back to While Editing: click key 13 -> route GIZMO, selection [13]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 13 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "popover, back to While Editing: click key 1 -> route GIZMO, selection [1]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 1 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "popover, back to While Editing: click key 19 -> route GIZMO, selection [19]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 19 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "popover, back to While Editing: click key 7 -> route GIZMO, selection [7]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 7 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "resting, On Selected Keys: click key 19 -> route GIZMO, selection [19]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 19 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "resting, On Selected Keys: click key 1 -> route GIZMO, selection [1]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 1 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "resting, On Selected Keys: click key 7 -> route GIZMO, selection [7]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 7 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "resting, back to While Editing: click key 13 -> route GIZMO, selection [13]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 13 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "resting, back to While Editing: click key 1 -> route GIZMO, selection [1]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 1 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "resting, back to While Editing: click key 19 -> route GIZMO, selection [19]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 19 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "resting, back to While Editing: click key 7 -> route GIZMO, selection [7]",
+   "ok": true,
+   "value": {
+    "hover": "Hit(PLAIN ARMATURE A:mixamorig:Hips.head KEY frame 7 )",
+    "edit": null
+   }
+  },
+  {
+   "name": "fast clicks end with the last key selected [19]",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "no gizmo failure",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "no draw error",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

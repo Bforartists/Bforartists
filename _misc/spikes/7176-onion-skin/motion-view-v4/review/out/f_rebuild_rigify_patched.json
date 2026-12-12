@@ -1,0 +1,430 @@
+{
+ "title": "f_rebuild rigify [patched]",
+ "rows": [
+  {
+   "name": "== Spin OFF, EDIT, Fade True: 5 paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "  idle: 20 redraws                                         {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  11.1 ms total, 0.56 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 11.12209999996594,
+    "n": 20
+   }
+  },
+  {
+   "name": "  hover along the path, 20 dots (move + redraw)            {'built': 0, 'spin': 0, 'pick': 1, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  629.8 ms total, 31.49 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 1,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 629.810300000031,
+    "n": 20
+   }
+  },
+  {
+   "name": "  drag a key 10 steps (move + redraw)                      {'built': 50, 'spin': 0, 'pick': 1, 'build_path': 50, 'build_spin': 0, 'spin_geometry': 0}  1118.3 ms total, 111.83 ms per step (10 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 50,
+     "spin": 0,
+     "pick": 1,
+     "build_path": 50,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 1118.2575999999926,
+    "n": 10
+   }
+  },
+  {
+   "name": "  two 3D views, 10 redraws each                            {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  14.3 ms total, 0.72 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 14.312000000018088,
+    "n": 20
+   }
+  },
+  {
+   "name": "  20 frame changes (playback / scrub), one redraw each     {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  710.8 ms total, 35.54 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 710.8444000000418,
+    "n": 20
+   }
+  },
+  {
+   "name": "== Spin AXES, EDIT, Fade True: 5 paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "  idle: 20 redraws                                         {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  13.7 ms total, 0.68 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 13.654800000040268,
+    "n": 20
+   }
+  },
+  {
+   "name": "  hover along the path, 20 dots (move + redraw)            {'built': 0, 'spin': 14, 'pick': 1, 'build_path': 0, 'build_spin': 14, 'spin_geometry': 28}  648.9 ms total, 32.45 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 14,
+     "pick": 1,
+     "build_path": 0,
+     "build_spin": 14,
+     "spin_geometry": 28
+    },
+    "ms": 648.9048999999341,
+    "n": 20
+   }
+  },
+  {
+   "name": "  drag a key 10 steps (move + redraw)                      {'built': 50, 'spin': 52, 'pick': 1, 'build_path': 50, 'build_spin': 52, 'spin_geometry': 104}  1151.4 ms total, 115.14 ms per step (10 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 50,
+     "spin": 52,
+     "pick": 1,
+     "build_path": 50,
+     "build_spin": 52,
+     "spin_geometry": 104
+    },
+    "ms": 1151.4018999999962,
+    "n": 10
+   }
+  },
+  {
+   "name": "  two 3D views, 10 redraws each                            {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  17.0 ms total, 0.85 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 16.997699999933502,
+    "n": 20
+   }
+  },
+  {
+   "name": "  20 frame changes (playback / scrub), one redraw each     {'built': 0, 'spin': 80, 'pick': 0, 'build_path': 0, 'build_spin': 80, 'spin_geometry': 180}  711.9 ms total, 35.60 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 80,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 80,
+     "spin_geometry": 180
+    },
+    "ms": 711.9142999999895,
+    "n": 20
+   }
+  },
+  {
+   "name": "== Spin AXES, EDIT, Fade False: 5 paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "  idle: 20 redraws                                         {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  13.3 ms total, 0.67 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 13.314100000002327,
+    "n": 20
+   }
+  },
+  {
+   "name": "  hover along the path, 20 dots (move + redraw)            {'built': 0, 'spin': 11, 'pick': 1, 'build_path': 0, 'build_spin': 11, 'spin_geometry': 27}  679.8 ms total, 33.99 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 11,
+     "pick": 1,
+     "build_path": 0,
+     "build_spin": 11,
+     "spin_geometry": 27
+    },
+    "ms": 679.8243999999158,
+    "n": 20
+   }
+  },
+  {
+   "name": "  drag a key 10 steps (move + redraw)                      {'built': 50, 'spin': 52, 'pick': 1, 'build_path': 50, 'build_spin': 52, 'spin_geometry': 104}  1137.5 ms total, 113.75 ms per step (10 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 50,
+     "spin": 52,
+     "pick": 1,
+     "build_path": 50,
+     "build_spin": 52,
+     "spin_geometry": 104
+    },
+    "ms": 1137.4554999999873,
+    "n": 10
+   }
+  },
+  {
+   "name": "  two 3D views, 10 redraws each                            {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  19.8 ms total, 0.99 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 19.804099999987557,
+    "n": 20
+   }
+  },
+  {
+   "name": "  20 frame changes (playback / scrub), one redraw each     {'built': 0, 'spin': 80, 'pick': 0, 'build_path': 0, 'build_spin': 80, 'spin_geometry': 180}  713.4 ms total, 35.67 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 80,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 80,
+     "spin_geometry": 180
+    },
+    "ms": 713.3999000000131,
+    "n": 20
+   }
+  },
+  {
+   "name": "== Spin AXES, WHOLE, Fade True: 5 paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "  idle: 20 redraws                                         {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  15.1 ms total, 0.75 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 15.064100000017788,
+    "n": 20
+   }
+  },
+  {
+   "name": "  hover along the path, 20 dots (move + redraw)            {'built': 0, 'spin': 16, 'pick': 1, 'build_path': 0, 'build_spin': 16, 'spin_geometry': 32}  655.0 ms total, 32.75 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 16,
+     "pick": 1,
+     "build_path": 0,
+     "build_spin": 16,
+     "spin_geometry": 32
+    },
+    "ms": 654.9722000000884,
+    "n": 20
+   }
+  },
+  {
+   "name": "  drag a key 10 steps (move + redraw)                      {'built': 50, 'spin': 52, 'pick': 1, 'build_path': 50, 'build_spin': 52, 'spin_geometry': 104}  1184.5 ms total, 118.45 ms per step (10 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 50,
+     "spin": 52,
+     "pick": 1,
+     "build_path": 50,
+     "build_spin": 52,
+     "spin_geometry": 104
+    },
+    "ms": 1184.5455999999785,
+    "n": 10
+   }
+  },
+  {
+   "name": "  two 3D views, 10 redraws each                            {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  16.8 ms total, 0.84 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 16.75199999999677,
+    "n": 20
+   }
+  },
+  {
+   "name": "  20 frame changes (playback / scrub), one redraw each     {'built': 0, 'spin': 80, 'pick': 0, 'build_path': 0, 'build_spin': 80, 'spin_geometry': 180}  725.3 ms total, 36.26 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 80,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 80,
+     "spin_geometry": 180
+    },
+    "ms": 725.2509999999575,
+    "n": 20
+   }
+  },
+  {
+   "name": "== Spin AXES, WHOLE, Fade False: 5 paths",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "  idle: 20 redraws                                         {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  15.2 ms total, 0.76 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 15.208000000029642,
+    "n": 20
+   }
+  },
+  {
+   "name": "  hover along the path, 20 dots (move + redraw)            {'built': 0, 'spin': 0, 'pick': 1, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 16}  655.6 ms total, 32.78 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 1,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 16
+    },
+    "ms": 655.5508999999802,
+    "n": 20
+   }
+  },
+  {
+   "name": "  drag a key 10 steps (move + redraw)                      {'built': 50, 'spin': 50, 'pick': 1, 'build_path': 50, 'build_spin': 50, 'spin_geometry': 102}  1166.1 ms total, 116.61 ms per step (10 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 50,
+     "spin": 50,
+     "pick": 1,
+     "build_path": 50,
+     "build_spin": 50,
+     "spin_geometry": 102
+    },
+    "ms": 1166.0573999999997,
+    "n": 10
+   }
+  },
+  {
+   "name": "  two 3D views, 10 redraws each                            {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 0}  16.6 ms total, 0.83 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 0
+    },
+    "ms": 16.593699999930323,
+    "n": 20
+   }
+  },
+  {
+   "name": "  20 frame changes (playback / scrub), one redraw each     {'built': 0, 'spin': 0, 'pick': 0, 'build_path': 0, 'build_spin': 0, 'spin_geometry': 100}  704.2 ms total, 35.21 ms per step (20 steps)",
+   "ok": true,
+   "value": {
+    "d": {
+     "built": 0,
+     "spin": 0,
+     "pick": 0,
+     "build_path": 0,
+     "build_spin": 0,
+     "spin_geometry": 100
+    },
+    "ms": 704.1783000000805,
+    "n": 20
+   }
+  }
+ ]
+}

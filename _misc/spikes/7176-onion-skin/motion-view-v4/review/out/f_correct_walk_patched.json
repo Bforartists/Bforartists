@@ -1,0 +1,90 @@
+{
+ "title": "f_correct walk [patched]",
+ "rows": [
+  {
+   "name": "Automatic bone point, bones ['mixamorig:Hips', 'mixamorig:Head', 'mixamorig:HeadTop_End', 'mixamorig:LeftForeArm', 'mixamorig:LeftHand']: 35 bone samples (points ['HEAD', 'TIP']); max |P - direct head/tail| 3e-08 m, axis direction error 1.3e-07, |Y tip| - Size x world bone length 5.9e-08 m, box 6e-08 m",
+   "ok": true,
+   "value": {
+    "P": 2.9802322387695312e-08,
+    "dir": 1.2820237316191196e-07,
+    "len": 5.926602322792185e-08,
+    "box": 5.960464477539063e-08
+   }
+  },
+  {
+   "name": "Both (head and tip): 70 bone samples (points ['HEAD', 'TIP']); max |P - direct head/tail| 1.2e-07 m, axis direction error 1.3e-07, |Y tip| - Size x world bone length 1.2e-07 m, box 6e-08 m",
+   "ok": true,
+   "value": {
+    "P": 1.1920928955078125e-07,
+    "dir": 1.2820237316191196e-07,
+    "len": 1.1582946267407745e-07,
+    "box": 5.960464477539063e-08
+   }
+  },
+  {
+   "name": "armature object scale (1.5, 1.5, 1.5): 70 bone samples (points ['HEAD', 'TIP']); max |P - direct head/tail| 2.4e-07 m, axis direction error 1.6e-07, |Y tip| - Size x world bone length 1.1e-07 m, box 1.2e-07 m",
+   "ok": true,
+   "value": {
+    "P": 2.384185791015625e-07,
+    "dir": 1.564621925354004e-07,
+    "len": 1.0682799568562107e-07,
+    "box": 1.1920928955078125e-07
+   }
+  },
+  {
+   "name": "armature object scale (1.0, 1.8, 0.6): 70 bone samples (points ['HEAD', 'TIP']); max |P - direct head/tail| 2.4e-07 m, axis direction error 1.4e-07, |Y tip| - Size x world bone length 1.5e-07 m, box 1.2e-07 m",
+   "ok": true,
+   "value": {
+    "P": 2.384185791015625e-07,
+    "dir": 1.4237593859434128e-07,
+    "len": 1.4915714106888966e-07,
+    "box": 1.228781230931777e-07
+   }
+  },
+  {
+   "name": "draw error after the object rebuild: None; items [('OBJ', 'Ball', None, 'HEAD'), ('OBJ', 'SpinChild', None, 'HEAD')] specs [('OBJ', 'Ball', None, 'HEAD'), ('OBJ', 'SpinChild', None, 'HEAD')]; ERR count 0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "AXES Ball: max |P - direct| 0, axis direction error 0, |axis| - 0.5 x max(dimensions) 5.5e-09, box corners 0 (dimensions 0.240; world box diagonal 0.416, parent scale None)",
+   "ok": true,
+   "value": {
+    "eP": 0.0,
+    "eA": 0.0,
+    "eL": 5.532056063239921e-09,
+    "eB": 0.0
+   }
+  },
+  {
+   "name": "AXES SpinChild: max |P - direct| 0, axis direction error 1.2e-07, |axis| - 0.5 x max(dimensions) 0.11, box corners 0 (dimensions 1.122; world box diagonal 1.312, parent scale (1.0, 2.0, 0.5))",
+   "ok": true,
+   "value": {
+    "eP": 0.0,
+    "eA": 1.2293457984924316e-07,
+    "eL": 0.11096647625625977,
+    "eB": 0.0
+   }
+  },
+  {
+   "name": "BOX Ball: max |P - direct| 0, axis direction error 0, |axis| - 0.5 x max(dimensions) 5.5e-09, box corners 0 (dimensions 0.240; world box diagonal 0.416, parent scale None)",
+   "ok": true,
+   "value": {
+    "eP": 0.0,
+    "eA": 0.0,
+    "eL": 5.532056063239921e-09,
+    "eB": 0.0
+   }
+  },
+  {
+   "name": "BOX SpinChild: max |P - direct| 0, axis direction error 1.2e-07, |axis| - 0.5 x max(dimensions) 0.11, box corners 0 (dimensions 1.122; world box diagonal 1.312, parent scale (1.0, 2.0, 0.5))",
+   "ok": true,
+   "value": {
+    "eP": 0.0,
+    "eA": 1.2293457984924316e-07,
+    "eL": 0.11096647625625977,
+    "eB": 0.0
+   }
+  }
+ ]
+}

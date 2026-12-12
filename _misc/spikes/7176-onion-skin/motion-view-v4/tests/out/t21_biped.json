@@ -1,0 +1,12 @@
+{
+ "auto_counts": {
+  "head": 1,
+  "tip": 24
+ },
+ "pick_ms": {
+  "paths": 25,
+  "per_path_loop": 0.7852649999995265,
+  "cached_move": 0.0775999999996202,
+  "rebuild": 0.3297800000382267
+ }
+}

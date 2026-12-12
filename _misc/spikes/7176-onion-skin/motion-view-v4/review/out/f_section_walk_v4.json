@@ -1,0 +1,149 @@
+{
+ "title": "f_section walk [v4]",
+ "rows": [
+  {
+   "name": "path PLAIN ARMATURE A:mixamorig:Hips.head keys [1, 7, 13, 19, 25, 31, 37, 43, 49], current frame 25",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "nothing hovered, nothing selected (playhead 25): focus 25, trail frames (19, 31) (drawn item sig section (19, 31))",
+   "ok": true,
+   "value": {
+    "focus": 25,
+    "rng": [
+     19,
+     31
+    ]
+   }
+  },
+  {
+   "name": "hover on the frame dot 10 (keys 7..13): focus 10, trail frames (7, 13) (drawn item sig section (7, 13))",
+   "ok": true,
+   "value": {
+    "focus": 10,
+    "rng": [
+     7,
+     13
+    ]
+   }
+  },
+  {
+   "name": "hovered dot: the section is the one the dot is in ((7, 13))",
+   "ok": true,
+   "value": [
+    10,
+    [
+     7,
+     13
+    ]
+   ]
+  },
+  {
+   "name": "hover on the key 13: focus 13, trail frames (7, 19) (drawn item sig section (7, 19))",
+   "ok": true,
+   "value": {
+    "focus": 13,
+    "rng": [
+     7,
+     19
+    ]
+   }
+  },
+  {
+   "name": "hovered key: both sections 7..19",
+   "ok": true,
+   "value": [
+    7,
+    19
+   ]
+  },
+  {
+   "name": "dragging the key 13 (RT.edit True): focus 13, trail frames (7, 19) (drawn item sig section (7, 19))",
+   "ok": true,
+   "value": {
+    "focus": 13,
+    "rng": [
+     7,
+     19
+    ]
+   }
+  },
+  {
+   "name": "drag: focus is the dragged key (13), trails around it",
+   "ok": true,
+   "value": [
+    "GIZMO",
+    13,
+    [
+     7,
+     19
+    ]
+   ]
+  },
+  {
+   "name": "keys 7 and 19 selected, 19 selected last: focus 7, trail frames (1, 13) (drawn item sig section (1, 13))",
+   "ok": true,
+   "value": {
+    "focus": 7,
+    "rng": [
+     1,
+     13
+    ]
+   }
+  },
+  {
+   "name": "several selected keys: the focus is the most recently selected key (19) [code takes sorted(sel)[0] = 7]",
+   "ok": false,
+   "value": 7
+  },
+  {
+   "name": "the first key 1 selected: focus 1, trail frames (1, 7) (drawn item sig section (1, 7))",
+   "ok": true,
+   "value": {
+    "focus": 1,
+    "rng": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "name": "first key: one section 1..7",
+   "ok": true,
+   "value": [
+    1,
+    7
+   ]
+  },
+  {
+   "name": "the last key 49 selected: focus 49, trail frames (43, 49) (drawn item sig section (43, 49))",
+   "ok": true,
+   "value": {
+    "focus": 49,
+    "rng": [
+     43,
+     49
+    ]
+   }
+  },
+  {
+   "name": "last key: one section 43..49 (path ends 49)",
+   "ok": true,
+   "value": [
+    43,
+    49
+   ]
+  },
+  {
+   "name": "an unkeyed bone in the walk: mixamorig:Spine",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "no keys: trails (19, 31) around the playhead 25 (+-6)",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+--- ../code/motion_view/mv_runtime.py	2026-12-10 19:06:14.905139300 -0500
++++ code_patch/motion_view/mv_runtime.py	2026-12-10 19:37:02.296876000 -0500
+@@ -77,6 +77,7 @@
+         self.moving = {}            # v3.1: subject name -> time of its last non-frame update (a transform in progress): its ghosts are hidden until the scan
+         self._last_frame_seen = None
+         self._static_memo = {}
++        self._msig = {}             # REVIEW5: subject name -> its pose / world matrix at the last update (see moved())
+         self.ghost_arms = []        # v3.1: names of the armatures (characters) that get onion skins (see mv_paths.ghost_subjects)
+         self.ghost_leaving = []     # subjects fading out
+         self.subject_names = set()
+@@ -246,6 +247,16 @@
+             if cache.check_topology(ob):
+                 cache.mesh_arms.pop(n, None)
+                 cache.track_meshes(ob)
++        # REVIEW5: the character MeshCaches of an armature dropped above stayed in cache.meshes with their frames marked valid. Nothing scans an
++        # armature that is not tracked, so a key edit made meanwhile (Dope Sheet / Graph Editor with the Ball active) left them stale: measured
++        # 0.415 m (walk) / 0.400 m (Rigify) between the drawn ghost and the real pose after the armature became active again. They also stayed
++        # linked into the hidden scene and were filled at other subjects' frames, and a renamed / deleted mesh whose frames were dirtied could
++        # never be refilled (pending forever: 6 frames evaluated on every timer tick). Keep only the meshes a tracked armature lists now.
++        listed = {mn for k, v in cache.mesh_arms.items() if not k.startswith("__obj__") for mn in v}
++        for mn in [mn for mn, mc in cache.meshes.items() if mc.arm and (mn not in listed or bpy.data.objects.get(mn) is None)]:
++            del cache.meshes[mn]
++        for k in [k for k in cache.mesh_arms if not k.startswith("__obj__")]:   # a deleted mesh of a fading-out armature: no KeyError in the draw
++            cache.mesh_arms[k] = [mn for mn in cache.mesh_arms[k] if mn in cache.meshes]
+         # selected bones
+         self.sel_bones = {}
+         for n in cache.arms:
+@@ -275,6 +286,8 @@
+             if k not in now_subj:
+                 self.fades.set_target(k, False)
+         self.subject_names = {k[1] for k in now_subj}
++        for n in self.subject_names:                             # REVIEW5: the pose / matrix the next update is compared with (see moved())
++            self._msig[n] = motion_sig(n)
+         self.ghost_arms = [a_.name for a_ in sub_arms]
+         self.ghost_leaving = [k[1] for k in self.fades.keys("subj") if k not in now_subj and self.fades.alive(k)]
+         # an object whose mesh deforms over time needs per-frame vertices (a MeshCache); a rigid one only needs its matrices
+@@ -415,6 +428,21 @@
+         if len(frames) >= 2 and len(frames) == w[1] - w[0] + 1:
+             m0 = o.mats[frames[0]]
+             res = all(float(np.abs(o.mats[f] - m0).max()) < 1e-6 for f in frames[1:])
++        ob = bpy.data.objects.get(name)
++        if res and ob is not None and D.obj_deforms(ob):
++            # REVIEW5: equal matrices say nothing about a mesh that deforms (keyed shape keys, a keyed Simple Deform): those objects lost
++            # their onion skins (v3 had them). Static only if the vertices of the ghost frames are equal too; unknown (not filled) = not static.
++            mc = c.meshes.get(name)
++            wf = sorted(f for f in c.want_mesh_of.get(name, ()) if mc is None or f not in mc.skip)
++            key = key + (tuple((f, mc.ver.get(f)) for f in wf) if mc is not None else None,)
++            ent = self._static_memo.get(name)
++            if ent is not None and ent[0] == key:
++                return ent[1]
++            if mc is None or len(wf) < 2 or not all(mc.valid.get(f, False) and f in mc.pos for f in wf):
++                res = False
++            else:
++                p0 = mc.pos[wf[0]]
++                res = all(mc.pos[f].shape == p0.shape and float(np.abs(mc.pos[f] - p0).max()) < 1e-6 for f in wf[1:])
+         self._static_memo[name] = (key, res)
+         return res
+ 
+@@ -424,6 +452,22 @@
+         t = self.moving.get(name)
+         return t is not None and self.edit is None and self.dirty_flag and time.time() - t < 1.0
+ 
++    def moved(self, name, update):
++        """REVIEW5: did this subject really move since the last update? is_updated_geometry is also true for an Object whose DATA got any
++        recalc (rna_depsgraph.cc, rna_DepsgraphUpdate_is_updated_geometry_get), and a bone selection tags the armature data
++        (ID_RECALC_SELECT): every bone click hid the character's onion skins for ~0.13 s (measured on the walk; v3 did not blink). So the
++        pose / world matrix is compared with the one seen at the last update (or the last retarget); a deforming mesh object keeps the flag
++        rule because its shape can change with no matrix changing (a modifier value set by hand)."""
++        sig = motion_sig(name)
++        prev = self._msig.get(name)
++        self._msig[name] = sig
++        if sig is None or prev is None or prev.shape != sig.shape:
++            return True
++        if float(np.abs(prev - sig).max()) > 1e-6:
++            return True
++        ob = bpy.data.objects.get(name)
++        return bool(getattr(update, "is_updated_geometry", False)) and ob is not None and ob.type == 'MESH' and D.obj_deforms(ob)
++
+     def drag_point(self):
+         """(spec key, frame) of the running gesture, or None; the frame follows the session (a slip in time moves it)"""
+         e = self.edit
+@@ -504,6 +548,8 @@
+         if self.dirty_flag and now - self.last_update >= 0.12:
+             self.dirty_flag = False
+             ev = self.cache.scan_changes()
++            self.moving.clear()                                # REVIEW5: the scan has seen these moves (a later update that moves nothing,
++            #                                                    e.g. a bone click 0.6 s after a key edit, re-hid the ghosts for the rest of 1 s)
+             self.counters["scans"] += 1
+             worked = True
+             self.log.append(("scan", len(ev)))
+@@ -518,6 +564,20 @@
+         return 0.016 if (fading or waiting) else (0.02 if self.cache.pending() or self.dirty_flag else 0.25)
+ 
+ 
++def motion_sig(name):
++    """REVIEW5: what can move a subject, as one array: the world matrix and, for an armature, every pose bone matrix (foreach_get, measured
++    0.015 ms for Rigify's 222 bones). None when the object is gone."""
++    ob = bpy.data.objects.get(name)
++    if ob is None:
++        return None
++    w = np.array(ob.matrix_world, np.float32).ravel()
++    if ob.type == 'ARMATURE' and ob.pose is not None:
++        buf = np.empty(len(ob.pose.bones) * 16, np.float32)
++        ob.pose.bones.foreach_get("matrix", buf)
++        return np.concatenate([w, buf])
++    return w
++
++
+ RT = Runtime()
+ 
+ 
+@@ -540,7 +600,10 @@
+     if RT.playing():
+         return
+     tracked = RT.cache
+-    same_frame = RT._last_frame_seen == scene.frame_current            # v3.1: a frame change updates every animated id: that is no transform
++    # REVIEW5: a frame change does not call this handler at all (BKE_scene_graph_update_for_newframe_ex runs only frame_change_post; measured:
++    # 0 calls for frame_set). The guard only keeps the first update after a frame change (whose matrices the baseline below does not know yet)
++    # from counting as a transform. The old comment said "a frame change updates every animated id".
++    same_frame = RT._last_frame_seen == scene.frame_current
+     RT._last_frame_seen = scene.frame_current
+     hit = False
+     for i, u in enumerate(depsgraph.updates):
+@@ -550,10 +613,15 @@
+         nm = getattr(idb, "name", "")
+         if idb.__class__.__name__ in ("Action", "Armature", "Mesh", "Camera") or nm in tracked.arms or nm in tracked.objs or nm in tracked.meshes:
+             hit = True
+-            if same_frame and (getattr(u, "is_updated_transform", True) or getattr(u, "is_updated_geometry", True)):    # a selection change is no transform
+-                # note WHO moved: that subject's ghosts hide until the scan has run
+-                owner = tracked.meshes[nm].arm if nm in tracked.meshes and tracked.meshes[nm].arm else nm
+-                RT.moving[owner] = time.time()
++            owner = tracked.meshes[nm].arm if nm in tracked.meshes and tracked.meshes[nm].arm else nm
++            if same_frame and (getattr(u, "is_updated_transform", True) or getattr(u, "is_updated_geometry", True)):
++                # note WHO moved: that subject's ghosts hide until the scan has run. REVIEW5: only if its pose / matrix really changed (a bone
++                # selection sets is_updated_geometry on the armature object too)
++                # (data ids are not owners: the armature data of a pose select_all reports is_updated_transform; the object follows anyway)
++                if idb.__class__.__name__ == 'Object' and (owner not in RT.subject_names or RT.moved(owner, u)):
++                    RT.moving[owner] = time.time()
++            elif idb.__class__.__name__ == 'Object' and owner in RT.subject_names:
++                RT._msig[owner] = motion_sig(owner)                      # REVIEW5: the new frame's pose is the baseline
+     if hit:
+         RT.dirty_flag = True
+         RT.last_update = time.time()
+--- ../code/motion_view/mv_paths.py	2026-12-10 19:06:58.906253200 -0500
++++ code_patch/motion_view/mv_paths.py	2026-12-10 19:29:36.828387200 -0500
+@@ -239,8 +239,8 @@
+             return True
+         if o.type == 'MESH':
+             sk = o.data.shape_keys
+-            if sk is not None and sk.animation_data is not None and sk.animation_data.action is not None:
+-                return True
++            if sk is not None and sk.animation_data is not None and (sk.animation_data.action is not None or len(sk.animation_data.drivers)):
++                return True                                       # REVIEW5: driven shape keys too (they had no onion skin and no path)
+         return False
+     if own(ob):
+         return True
+@@ -250,6 +250,14 @@
+     return ob.parent is not None and animated_hint(ob.parent, _depth + 1)
+ 
+ 
++def _visible(ob):
++    """REVIEW5: shown in the viewport of the current view layer (not hidden with H, not in a hidden or excluded collection)"""
++    try:
++        return bool(ob.visible_get())
++    except Exception:   # not in the current view layer
++        return False
++
++
+ def arm_of_mesh(ob):
+     """the armature that deforms this mesh (its character), or None"""
+     for m in ob.modifiers:
+@@ -269,11 +277,15 @@
+     arms, objs = [], []
+ 
+     def add_arm(a):
+-        if a is not None and a.type == 'ARMATURE' and a not in arms and animated_hint(a):     # v3.1: an unanimated subject gets none
+-            arms.append(a)
++        if a is not None and a.type == 'ARMATURE' and a not in arms:
++            meshes = C.find_character_meshes(a)
++            # REVIEW5: a character whose only animation is on its meshes (keyed / driven shape keys) is animated too; a character hidden in
++            # the viewport (rig and meshes: H, or a hidden collection) gets no onion skin (it did: measured on walk and Rigify)
++            if (animated_hint(a) or any(animated_hint(m) for m in meshes)) and (_visible(a) or any(_visible(m) for m in meshes)):
++                arms.append(a)
+ 
+     def add_obj(o):
+-        if o is not None and o.type == 'MESH' and o not in objs and arm_of_mesh(o) is None and animated_hint(o):
++        if o is not None and o.type == 'MESH' and o not in objs and arm_of_mesh(o) is None and animated_hint(o) and _visible(o):
+             objs.append(o)
+     obj_mode = context.mode == 'OBJECT'
+     act = context.view_layer.objects.active
+--- ../code/motion_view/mv_ui.py	2026-12-10 19:07:46.757940300 -0500
++++ code_patch/motion_view/mv_ui.py	2026-12-10 19:30:02.413758100 -0500
+@@ -190,6 +190,10 @@
+             c.prop(pg, "ghost_after", text=la)
+         if pg.ghost_mode == 'EVERY':
+             child_row(col, True).prop(pg, "ghost_step", text="Frame Step")
++        if pg.ghost_mode == 'PINNED':                        # REVIEW5: Mode "Selected" had no control here (v3's Overlays block had these)
++            r = child_row(col)
++            r.operator("motion_view.pin_ghost", text="Pin This Frame", icon='PINNED')
++            r.operator("motion_view.pin_ghost", text="", icon='X').clear = True
+         row = col.row(align=True)
+         row.separator()
+         row.prop(pg, "ghost_style", text="Style")
+@@ -560,7 +564,8 @@
+ 
+ 
+ class MV_PT_side_onion(MVPanel, bpy.types.Panel):
+-    """The same properties as the Overlays block, here with a Filter by Type row."""
++    """The onion skin settings of the Animation popover, here with Filter by Type and, in Selected mode, the pin buttons. REVIEW5: said
++    "the same properties as the Overlays block" (v3)."""
+     bl_label = "Onion Skin"
+     bl_parent_id = "MV_PT_main"
+ 
+--- ../code/motion_view/__init__.py	2026-12-10 19:07:46.709102900 -0500
++++ code_patch/motion_view/__init__.py	2026-12-10 19:29:54.589080200 -0500
+@@ -31,7 +31,7 @@
+     "author": "Bforartists research",
+     "version": (0, 3, 1),
+     "blender": (5, 4, 0),
+-    "location": "3D View > Overlays > Motion; Properties > Armature Data > Onion Skinning; Motion Paths",
++    "location": "3D View header > Animation popover; Properties > Armature Data > Onion Skinning; Motion Paths",   # REVIEW5: was "3D View > Overlays > Motion" (v3)
+     "description": "Onion skin and live, editable motion paths with curve-like handles from an automatic pose cache",
+     "category": "Animation",
+ }
+@@ -260,7 +260,7 @@
+     for c in reversed(CLASSES + mv_ops.CLASSES + mv_gizmo.CLASSES + mv_ui.CLASSES):
+         try:
+             bpy.utils.unregister_class(c)
+-        except Exception:   # the class may not have been registered (see the fall-back above)
++        except Exception:   # the class may not have been registered (a half-registered state)   # REVIEW5: v3.1 has no fall-back any more
+             pass
+     if hasattr(bpy.types.WindowManager, "motion_view"):
+         del bpy.types.WindowManager.motion_view

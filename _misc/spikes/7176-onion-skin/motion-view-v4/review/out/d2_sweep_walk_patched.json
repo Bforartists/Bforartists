@@ -1,0 +1,100 @@
+{
+ "title": "d2_sweep walk [patched]",
+ "rows": [
+  {
+   "name": "path ('PLAIN ARMATURE A', 'mixamorig:Hips', 'HEAD'): 49 dots on screen",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": " 5 dots/s, 8 dots in 1.65 s: peak edit ghosts full 1, drawn 2; a full ghost after 8 of 8 dots; cache filled 14 frames in 10 ms, 0.12 -> 0.23 MB",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "20 dots/s, 30 dots in 1.78 s: peak edit ghosts full 1, drawn 2; a full ghost after 14 of 30 dots; cache filled 21 frames in 15 ms, 0.23 -> 0.39 MB",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "60 dots/s, 49 dots in 1.13 s: peak edit ghosts full 1, drawn 2; a full ghost after 10 of 49 dots; cache filled 8 frames in 4 ms, 0.39 -> 0.45 MB",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "after leaving: prefetch centre None, mesh frames still wanted 6, pending 0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "prefetch centre while hovering 25, after a retarget during playback 25 (the hover is dropped by tick during playback)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "frame 5 never fills, the last good frame was 1: drawn frames over time [(0.0, [1]), (0.12, [1]), (0.24, [1]), (0.36, [1]), (0.48, [1]), (0.61, [5]), (0.73, [5]), (0.85, [5]), (0.97, [5])]",
+   "ok": true,
+   "value": [
+    [
+     0.0,
+     [
+      1
+     ]
+    ],
+    [
+     0.12,
+     [
+      1
+     ]
+    ],
+    [
+     0.24,
+     [
+      1
+     ]
+    ],
+    [
+     0.36,
+     [
+      1
+     ]
+    ],
+    [
+     0.48,
+     [
+      1
+     ]
+    ],
+    [
+     0.61,
+     [
+      5
+     ]
+    ],
+    [
+     0.73,
+     [
+      5
+     ]
+    ],
+    [
+     0.85,
+     [
+      5
+     ]
+    ],
+    [
+     0.97,
+     [
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "leave, then hover the same path at the unfilled frame again: drawn [5] (the old frame 1 must not come back)",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

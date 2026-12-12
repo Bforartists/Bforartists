@@ -1,0 +1,31 @@
+{
+ "PLAIN ARMATURE A:mixamorig:LeftHand.tip": {
+  "frames": 48,
+  "max_dist_m": 0.0,
+  "blender_point": "TIP"
+ },
+ "PLAIN ARMATURE A:mixamorig:RightHand.tip": {
+  "frames": 48,
+  "max_dist_m": 0.0,
+  "blender_point": "TIP"
+ },
+ "PLAIN ARMATURE A:mixamorig:Hips.tip": {
+  "frames": 48,
+  "max_dist_m": 0.0,
+  "blender_point": "TIP"
+ },
+ "max_dist_overall_m": 0.0,
+ "per_point": {
+  "mixamorig:LeftHand/HEAD": 0.0,
+  "mixamorig:RightHand/HEAD": 0.0,
+  "mixamorig:Hips/HEAD": 0.0,
+  "mixamorig:LeftHand/TIP": 0.0,
+  "mixamorig:RightHand/TIP": 0.0,
+  "mixamorig:Hips/TIP": 0.0
+ },
+ "obj_Ball": 0.0,
+ "obj_Camera": 0.0,
+ "raw_save_wm_keys_without_hack": [
+  "RAWKEYS []"
+ ]
+}

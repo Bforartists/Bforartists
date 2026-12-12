@@ -1,0 +1,39 @@
+{
+ "key move (location)": {
+  "mean_ms": 8.367763333293018,
+  "max_ms": 12.551299999813637,
+  "span_frames": 13
+ },
+ "key move (tip aim)": {
+  "mean_ms": 9.300409999968906,
+  "max_ms": 10.376000000178465,
+  "span_frames": 15
+ },
+ "handle move (location)": {
+  "mean_ms": 8.687776666723343,
+  "max_ms": 9.855999999672349,
+  "span_frames": 13
+ },
+ "handle move (tip aim)": {
+  "mean_ms": 9.507159999960399,
+  "max_ms": 10.521499999867956,
+  "span_frames": 15
+ },
+ "slip key in time": {
+  "mean_ms": 9.543783333310785,
+  "max_ms": 14.338999999836233,
+  "span_frames": 13
+ },
+ "slide along the path": {
+  "mean_ms": 9.061456666692417,
+  "max_ms": 14.452600000367966,
+  "span_frames": 13
+ },
+ "slip spacing": {
+  "mean_ms": 5.435003333301817,
+  "max_ms": 6.027500000072905,
+  "span_frames": 7
+ },
+ "pick_ms": 0.1385494999999537,
+ "handle_model_ms_each": 0.16860000005181064
+}

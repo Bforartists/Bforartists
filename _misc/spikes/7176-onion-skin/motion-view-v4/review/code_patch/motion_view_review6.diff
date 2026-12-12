@@ -1,0 +1,1090 @@
+diff -ru '--exclude=__pycache__' code/motion_view/__init__.py review/code_patch/motion_view/__init__.py
+--- code/motion_view/__init__.py	2026-12-10 19:43:48.687708100 -0500
++++ review/code_patch/motion_view/__init__.py	2026-12-11 08:09:23.114081500 -0500
+@@ -1,4 +1,4 @@
+-"""Motion View (research prototype v3): onion-skin ghosts and editable motion paths drawn from one pose cache.
++"""Motion View (research prototype v4): onion-skin ghosts and editable motion paths drawn from one pose cache.
+ 
+ What: a plain-Python add-on (bpy, gpu, numpy). Onion skin ghosts of a character at its keys, live motion paths of the selected (or pinned)
+ bones and objects, and curve-like editing of those paths: key points, tangent handles and frame dots, with arc and timing as separate edits.
+@@ -164,7 +164,7 @@
+     ghost_target: EnumProperty(name="Show On", description="Which objects get onion skins",
+                                items=[('ACTIVE', "Active", "Only the active object or the active armature's character (and pinned ones)"),
+                                       ('SELECTED', "Selected", "Every selected object and armature character (and pinned ones)")], default=DF['ghost_target'], update=_touch)
+-    spin_mode: EnumProperty(name="Mode", description="Display-only trails that show how things spin and scale over time (not editable)",
++    spin_mode: EnumProperty(name="Mode", description="Display-only trails that show how things spin and scale over time (not editable). Drawn on at most 24 paths, the one you work on first",   # REVIEW6: the cap (mv_draw SPIN_MAX_PATHS)
+                             items=[('OFF', "Off", "No spin trails"), ('AXES', "Axes", "The tips of the local X, Y and Z axes (red, green, blue) trace three lines over time"),
+                                    ('BOX', "Bounding Box", "The eight corners of the bounding box trace lines over time: rotation and scale")], default=DF['spin_mode'], update=_touch)
+     spin_size: FloatProperty(name="Size", description="Axis length as a factor of the bone length or object size (Axes), or a scale of the box (Bounding Box)", default=DF['spin_size'], min=0.05, max=4.0, update=_touch)
+diff -ru '--exclude=__pycache__' code/motion_view/mv_draw.py review/code_patch/motion_view/mv_draw.py
+--- code/motion_view/mv_draw.py	2026-12-10 19:51:49.139542000 -0500
++++ review/code_patch/motion_view/mv_draw.py	2026-12-11 08:19:55.646240800 -0500
+@@ -279,6 +279,7 @@
+                     continue                                              # v3.1: nothing stale (a transform in progress) and nothing static
+                 a = cache.arms.get(name)
+                 fr = ghost_frames(cfg, cache, scene, name, rt.sel_bones.get(name, ()), rt, centre)
++                fr = [t for t in fr if not rt.in_stale_span(name, t[0])]   # REVIEW6: frames a key edit made stale wait for the scan
+                 if not fr:
+                     continue
+                 fr = sorted(fr, key=lambda t: -abs(t[0] - centre))      # farthest in time first
+@@ -361,6 +362,9 @@
+ 
+     def _draw_one(self, ent, cfg, col, style=None):
+         """Two passes per ghost: depth only, then colour where the ghost's own depth is nearest, so one ghost never blends with itself."""
++        if getattr(self, "_reset_pass", False):                   # REVIEW6: pass 1 of the edit ghost (see draw_edit_ghost)
++            self._far_depth(ent)
++            return
+         b = ent["batch"]
+         if (style or cfg.ghost_style) == 'WIRE':
+             sh = shader('flat')
+@@ -417,28 +421,66 @@
+         return out
+ 
+     def draw_edit_ghost(self, rt, scene, cfg):
+-        """The edit ghost: SOLID only, drawn last and ON TOP of the character and every onion skin. v4: the depth buffer is cleared once before it, so it
+-        only occludes itself (the animator wanted the ghost always readable; the v3 fixed 4 cm bias let an onion skin more than 4 cm nearer cover it).
+-        When the mesh of the wanted frame is not filled yet the previous ghost frame stays drawn (no blank, no flash to bone lines)."""
++        """The edit ghost: SOLID only, drawn last and ON TOP of the character and every onion skin, so it only occludes itself (the animator
++        wanted the ghost always readable; the v3 fixed 4 cm bias let an onion skin more than 4 cm nearer cover it). REVIEW6: done with a depth
++        reset under its own silhouette (pass 1), not by clearing the whole depth buffer as v4 did. When the mesh of the wanted frame is not
++        filled yet the previous ghost frame stays drawn for at most HOLD_MAX_S (no blank, no flash to bone lines)."""
+         items = self.edit_items(rt, cfg)
++        last = self.__dict__.setdefault("_ghost_last", {})        # spec key -> (last drawn frame, time its successor was first missing)
+         if not items:
++            last.clear()                                          # REVIEW6: leaving the path drops the held ghost (it was kept for good, see below)
+             return
+         col = TH.gizmo('gizmo_primary')
+         gpu.state.blend_set('ALPHA')
+         gpu.state.depth_test_set('LESS_EQUAL')
+-        try:                                                      # v4: the yellow ghost is ON TOP of the scene, the character and every onion skin: the
+-            gpu.state.active_framebuffer_get().clear(depth=1.0)   # depth buffer is cleared once, so the ghost only occludes itself (its own pre-pass).
+-        except Exception:   # PROTOTYPE ONLY: natively a separate overlay pass with its own depth; no fixed bias, no clearing of shared depth
+-            pass
+-        last = self.__dict__.setdefault("_ghost_last", {})
++        # REVIEW6: which frame each part shows. A bone part whose mesh frame is not filled yet shows the previous frame, but only for
++        # HOLD_MAX_S: v4 held it for good, so a frame that never fills (a topology-changing modifier, a refused fill) showed the ghost of
++        # another frame at the hovered dot for as long as the mouse stayed, and an old frame came back when the same path was hovered later.
++        now = time.perf_counter()
++        plan = []
+         for sp, f, al in items:
++            ff = f
++            if sp.kind == 'BONE':
++                if self._bone_part_ready(rt, sp, f):
++                    last[sp.key] = (f, None)
++                else:
++                    ent = last.get(sp.key)
++                    ff = None
++                    if ent is not None:
++                        if ent[1] is None:
++                            ent = last[sp.key] = (ent[0], now)
++                        if now - ent[1] < self.HOLD_MAX_S:
++                            ff = ent[0]
++                    if ff is None:
++                        ff = f                                    # nothing to hold: draw what the frame has (bone lines without a mesh, else nothing)
++            plan.append((sp, ff, al))
++        # REVIEW6: "on top" without clearing the shared depth buffer. v4 cleared the WHOLE depth buffer of the viewport inside this POST_VIEW
++        # callback (gpu.state.active_framebuffer_get().clear(depth=1.0)); everything drawn after it in the same redraw lost the scene's
++        # depth: the 3D gizmos of groups with WM_GIZMOGROUPTYPE_DEPTH_3D (draw_context.cc drw_callbacks_post_scene_view3d -> DRW_draw_gizmo_3d,
++        # wm_gizmo_map.cc gizmos_draw_list), other add-ons' POST_VIEW handlers that depth-test, and the 3D gizmo hit test and NDOF orbit,
++        # which read the viewport depth texture of the last redraw (wm_gizmo_map.cc gizmo_find_intersected_3d, view3d_navigate_view_ndof.cc).
++        # Instead, pass 1 pushes the depth to the far plane under the ghost's own silhouette only (depth test ALWAYS, colour off, a projection
++        # that puts every vertex at the far plane); pass 2 is the old pre-pass + colour. The ghost shows exactly as with the clear (it only
++        # occludes itself) and the scene's depth outside the ghost is untouched (both proven offscreen: review d1_depth.py).
++        self._reset_pass = True
++        try:
++            for sp, f, al in plan:
++                try:
++                    if sp.kind == 'BONE':
++                        self._edit_part_bone(rt, sp, f, None, cfg)
++                    else:
++                        self._edit_part_object(rt, sp, f, None, cfg)
++                except Exception:   # one failing edit-ghost part must not stop the other drawings; kept for the error text
++                    ERR["part"] = traceback.format_exc()
++        finally:
++            self._reset_pass = False
++            gpu.state.color_mask_set(True, True, True, True)
++            gpu.state.depth_test_set('LESS_EQUAL')
++        for sp, f, al in plan:
+             rgba = (col[0], col[1], col[2], 0.6 * al)             # the fade only scales the alpha
+             try:
+                 if sp.kind == 'BONE':
+-                    if self._edit_part_bone(rt, sp, f, rgba, cfg):
+-                        last[sp.key] = f
+-                    elif sp.key in last:
+-                        self._edit_part_bone(rt, sp, last[sp.key], rgba, cfg)       # its mesh is not ready yet: keep the previous frame (no flash, no blank)
++                    self._edit_part_bone(rt, sp, f, rgba, cfg)
+                 else:
+                     self._edit_part_object(rt, sp, f, rgba, cfg)
+             except Exception:   # one failing edit-ghost part must not stop the other drawings; kept for the error text
+@@ -447,6 +489,45 @@
+         gpu.state.depth_test_set('NONE')
+         gpu.state.depth_mask_set(True)
+ 
++    HOLD_MAX_S = 0.5            # REVIEW6: the longest the previous edit ghost stands in for a frame whose mesh is not filled yet
++
++    def _bone_part_ready(self, rt, sp, f):
++        """REVIEW6: True when _edit_part_bone can draw frame f (a mesh of the character is filled there, or the character has no mesh)"""
++        cache = rt.cache
++        a = cache.arms.get(sp.owner)
++        if a is None or f not in a.mats:
++            return False
++        meshes = cache.mesh_arms.get(sp.owner, [])
++        return not meshes or any(f in cache.meshes[mn].pos and cache.meshes[mn].valid.get(f, False) for mn in meshes)
++
++    def _far_depth(self, ent):
++        """REVIEW6: pass 1 of the edit ghost: write a depth at the far plane where this batch covers the view (colour off, test ALWAYS), so
++        the ghost's own pre-pass is not hidden by the scene there and nothing outside the silhouette changes"""
++        from mathutils import Matrix
++        far = Matrix(((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 0.999999), (0, 0, 0, 1)))   # clip z = 0.999999 w: depth just in front of the far plane
++        gpu.state.color_mask_set(False, False, False, False)
++        gpu.state.depth_mask_set(True)
++        gpu.state.depth_test_set('ALWAYS')
++        sh = shader('ghost')
++        if sh == "FLAT":
++            sh = shader('flat')
++            gpu.matrix.push_projection()
++            try:
++                gpu.matrix.load_projection_matrix(far @ gpu.matrix.get_projection_matrix())
++                sh.bind()
++                sh.uniform_float("color", (0.0, 0.0, 0.0, 0.0))
++                ent["batch"].draw(sh)
++            finally:
++                gpu.matrix.pop_projection()
++        else:
++            sh.bind()
++            sh.uniform_float("mvp", far @ mvp_matrix())
++            sh.uniform_float("tint", (0.0, 0.0, 0.0, 0.0))
++            sh.uniform_float("bias", 0.0)
++            ent["batch"].draw(sh)
++        gpu.state.color_mask_set(True, True, True, True)
++        gpu.state.depth_test_set('LESS_EQUAL')
++
+     def _edit_part_bone(self, rt, sp, f, rgba, cfg):
+         """Bone path: the mesh weighted to this bone and its dependents (part mask), solid. Falls back to the bone lines of the sub-chain only
+         when the character has no mesh at all; when the mesh of this frame is merely not filled yet nothing is drawn (the ghost holds, it does not
+@@ -471,10 +552,10 @@
+                 ent["ver"] = mc.ver.get(f)
+                 self.batches[key] = ent
+             self.used.add(key)
+-            self.bias = 0.0                                       # v4: no bias: the depth buffer was cleared for the edit ghost
++            self.bias = 0.0                                       # v4: no bias: the depth under the edit ghost was reset in pass 1 (REVIEW6)
+             self._draw_one(ent, cfg, rgba, 'SOLID')
+             drew = True
+-        if not meshes:                                            # no mesh at all: the bones of the sub-chain as lines
++        if not meshes and not getattr(self, "_reset_pass", False):   # no mesh at all: the bones of the sub-chain as lines (REVIEW6: not in pass 1)
+             idx = a.closure(a.bidx[sp.bone])
+             m = a.mats[f][idx]
+             head = m[:, :3, 3]
+@@ -552,7 +633,7 @@
+                 self._draw_one(ent, cfg, rgba, 'SOLID')
+             finally:
+                 gpu.matrix.pop()
+-        else:                                                      # not a mesh: a small axis cross at the object
++        elif not getattr(self, "_reset_pass", False):              # not a mesh: a small axis cross at the object (REVIEW6: not in pass 1)
+             r = 0.15 * float(max(ob.empty_display_size if ob.type == 'EMPTY' else 1.0, 0.2))
+             c = Mf[:3, 3]
+             ax = Mf[:3, :3]
+@@ -648,23 +729,25 @@
+         t0 = time.perf_counter()
+         live = set()
+         vkey = tuple(int(x) for x in np.round(np.asarray(view_dir, np.float64) * 20.0))
++        spin_on = getattr(cfg, "spin_mode", 'OFF') != 'OFF'              # v4: Spin Trails: nothing at all is built or hashed while Off
++        spin_keys = self._spin_paths(rt, specs) if spin_on else set()
++        playing = spin_on and rt.playing()
+         for sp in specs:
+             live.add(sp.key)
+             ob = bpy.data.objects.get(sp.owner)
+             if ob is None:
+                 continue
+             f0, f1, st = P.path_range_for(rt.cache, cfg, scene, sp, ob)
+-            spin_sig = None
+-            if getattr(cfg, "spin_mode", 'OFF') != 'OFF':                # v4: Spin Trails: nothing at all is built or hashed while Off
+-                focus = rt.spin_focus(sp, scene)
+-                keys = C.key_frames_of_bone(rt.cache.arms[sp.owner], sp.bone) if sp.kind == 'BONE' else C.key_frames_of_object(rt.cache.objs[sp.owner])
+-                sect = P.spin_section(keys, focus) if cfg.spin_range == 'EDIT' else None
+-                spin_sig = (cfg.spin_mode, round(cfg.spin_size, 3), cfg.spin_range, cfg.spin_step, cfg.spin_fade, round(cfg.spin_opacity, 3), sect, focus if cfg.spin_fade else None)
+-            sig = (self._rev(rt, sp), f0, f1, st, cfg.color_mode, round(cfg.speed_scale, 5), cfg.show_ticks, round(getattr(cfg, "path_opacity", 1.0), 3), spin_sig)
++            # REVIEW6: the spin trails are no longer part of the path's sig. v4 put the focus (the current frame when nothing is hovered or
++            # selected) into it, so with Fade or Around Edit every frame change rebuilt EVERY path (line, dots, ticks) and its trails:
++            # measured on Rigify, 222 paths, a frame change + redraw took 164 ms (Axes) / 184 ms (Box) instead of 12 ms (review f_cost), and a
++            # hover along a path rebuilt that whole path at every dot. Now only the trail batch is rebuilt (spin_sig below).
++            sig = (self._rev(rt, sp), f0, f1, st, cfg.color_mode, round(cfg.speed_scale, 5), cfg.show_ticks, round(getattr(cfg, "path_opacity", 1.0), 3))
+             it = self.items.get(sp.key)
+             if it is not None and it["sig"] == sig:
+                 if cfg.show_ticks:
+                     self._ticks_for(it, view_dir, tick_len, vkey)
++                self._refresh_spin(rt, sp, scene, cfg, ob, it, sp.key in spin_keys, playing)
+                 continue
+             pd = P.build_path(rt.cache, sp, f0, f1, st, cfg, scene)
+             if pd is None:
+@@ -685,13 +768,10 @@
+             new["key_frames"] = pa["key_frames"]
+             if cfg.show_ticks:
+                 self._ticks_for(new, view_dir, tick_len, vkey)
+-            if spin_sig is not None:
+-                t_s = time.perf_counter()
+-                new["spin"] = self._build_spin(rt, sp, pd, cfg, ob, focus, keys)
+-                STATS["spin_build_ms"] = STATS.get("spin_build_ms", 0.0) + (time.perf_counter() - t_s) * 1e3
+             new["nbytes"] = ln.nbytes + lc.nbytes + pa["plain"][0].nbytes * 2 + pa["keys"][0].nbytes * 2
+             self.items[sp.key] = new
+             STATS["path_built"] += 1
++            self._refresh_spin(rt, sp, scene, cfg, ob, new, sp.key in spin_keys, False)
+         self.view_dir = np.asarray(view_dir, np.float32).copy()
+         for k in [k for k in self.items if k not in live]:
+             del self.items[k]
+@@ -700,9 +780,49 @@
+         STATS["path_points"] = sum(int(it["pd"].have.sum()) for it in self.items.values())
+         STATS["path_bytes"] = sum(it["nbytes"] for it in self.items.values())
+ 
++    SPIN_MAX_PATHS = 24         # REVIEW6: trails on at most this many paths (the dragged / hovered path first, then the order of the paths)
++
++    def _spin_paths(self, rt, specs):
++        """REVIEW6: the keys of the paths that get Spin Trails. v4 drew them on every path: Rigify with every bone selected, Whole Path, was
++        29 ms per redraw instead of 11 and 1.7 / 4.5 MB of lines (Axes / Box), a faint tangle nobody can read. The dragged and the hovered path
++        come first so the one you work on always has them."""
++        first = [k for k in (getattr(rt.edit, "spec", None), getattr(rt.hover, "spec", None)) if k is not None]
++        order = [s.key for s in first] + [s.key for s in specs]
++        out = []
++        for k in order:
++            if k not in out:
++                out.append(k)
++            if len(out) >= self.SPIN_MAX_PATHS:
++                break
++        return set(out)
++
++    def _refresh_spin(self, rt, sp, scene, cfg, ob, it, wanted, playing):
++        """REVIEW6: (re)build the trail batch of one path only when its own sig changed: the path's sig, the spin settings, the Around Edit section
++        and, with Fade, the focus frame. During playback a built trail is kept as it is (the focus would change every frame); it follows the
++        playhead again when playback stops."""
++        if not wanted:
++            it.pop("spin", None)
++            it.pop("spin_sig", None)
++            it.pop("marks", None)
++            return
++        if playing and "spin_sig" in it and it["spin_sig"][0] == it["sig"]:
++            return
++        focus = rt.spin_focus(sp, scene)
++        keys = C.key_frames_of_bone(rt.cache.arms[sp.owner], sp.bone) if sp.kind == 'BONE' else C.key_frames_of_object(rt.cache.objs[sp.owner])
++        sect = P.spin_section(keys, focus) if cfg.spin_range == 'EDIT' else None
++        ssig = (it["sig"], cfg.spin_mode, round(cfg.spin_size, 3), cfg.spin_range, cfg.spin_step, cfg.spin_fade, round(cfg.spin_opacity, 3), sect,
++                focus if cfg.spin_fade else None)
++        if it.get("spin_sig") == ssig:
++            return
++        t_s = time.perf_counter()
++        it["spin"] = self._build_spin(rt, sp, it["pd"], cfg, ob, focus, keys)
++        it["spin_sig"] = ssig
++        STATS["spin_build_ms"] = STATS.get("spin_build_ms", 0.0) + (time.perf_counter() - t_s) * 1e3
++
+     def _build_spin(self, rt, sp, pd, cfg, ob, focus, keys):
+         """the trail polylines of one path as ONE batch (per-vertex colour with alpha): three axis lines (theme axis colours) or eight box corner lines
+-        (the path's colour at that frame). Built only when the path itself is rebuilt or the focus section changes (see the sig in refresh)."""
++        (the path's colour at that frame). Built by _refresh_spin when its spin_sig changes (REVIEW6: v4 said "only when the path is
++        rebuilt or the section changes", but the focus frame was in the path sig: every frame change rebuilt every path)."""
+         d = P.build_spin(rt.cache, sp, pd, cfg, ob, focus, keys)
+         if d is None:
+             return None
+@@ -736,7 +856,15 @@
+         frames = [f for f in dict.fromkeys([cur, focus]) if (f in cache.arms[sp.owner].mats if sp.kind == 'BONE' else f in cache.objs[sp.owner].mats)]
+         if not frames or ob is None:
+             return
+-        Pp, A, Bx = P.spin_geometry(cache, sp, ob, frames, cfg)
++        # REVIEW6: the marks are kept until the frame, the focus, the path or a setting changes. v4 recomputed spin_geometry for every path at
++        # every redraw (Rigify, 222 paths: 13 ms of each redraw while nothing moved, review f_cost).
++        mkey = (it["sig"], tuple(frames), cfg.spin_mode, round(cfg.spin_size, 3), round(cfg.spin_opacity, 3), round(float(getattr(cfg, "path_opacity", 1.0)), 3))
++        mk = it.get("marks")
++        if mk is not None and mk[0] == mkey:
++            if mk[1] is not None:
++                self._poly(mk[1], vp, 1.0 * cfg.line_width * 0.5 * sc * 1.4)
++            return
++        Pp, A, Bx = P.spin_geometry(cache, sp, ob, frames, cfg)     # may raise while a frame is filling: then nothing is kept, retried next redraw
+         op = min(1.0, float(cfg.spin_opacity) * 3.0) * float(getattr(cfg, "path_opacity", 1.0))
+         pos, col = [], []
+         if cfg.spin_mode == 'AXES':
+@@ -751,7 +879,10 @@
+                     col += [(0.9, 0.9, 0.95, op)] * 2
+         if pos:
+             b = batch_for_shader(shader('line'), 'LINES', {"pos": np.array(pos, np.float32), "color": np.array(col, np.float32)})
++            it["marks"] = (mkey, b)
+             self._poly(b, vp, 1.0 * cfg.line_width * 0.5 * sc * 1.4)
++        else:
++            it["marks"] = (mkey, None)
+ 
+     def _dots(self, pos, rgba, size):
+         if len(pos) == 0:
+@@ -772,11 +903,12 @@
+         cur = scene.frame_current
+         sc = TH.scale()
+         edit_on = bool(getattr(cfg, "path_edit", False)) and _handles_live(cfg)      # REVIEW2: no tangent handles where they cannot be grabbed
++        spin_ms = 0.0
+         for sp in self.last_specs:
+             it = self.items.get(sp.key)
+             if it is None:
+                 continue
+-            if getattr(cfg, "spin_mode", 'OFF') != 'OFF':                  # v4: under the path line and the handles; never clickable, no hit target
++            if getattr(cfg, "spin_mode", 'OFF') != 'OFF' and "spin_sig" in it:   # v4: under the path line and the handles; never clickable, no hit target
+                 t_d = time.perf_counter()
+                 if it.get("spin") is not None:
+                     self._poly(it["spin"], vp, max(0.5, cfg.line_width * 0.5) * sc)
+@@ -784,7 +916,7 @@
+                     self._spin_marks(rt, sp, scene, cfg, it, sc, vp)
+                 except Exception:   # a frame that is not cached yet (while filling): the marks come with the next redraw
+                     pass
+-                STATS["spin_draw_ms"] = (time.perf_counter() - t_d) * 1e3
++                STATS["spin_draw_ms"] = spin_ms = spin_ms + (time.perf_counter() - t_d) * 1e3   # REVIEW6: summed over the paths (v4 kept the last path's)
+             if "ticks" in it and cfg.show_ticks:
+                 self._poly(it["ticks"], vp, 1.2 * sc)
+             if "line" in it and getattr(cfg, "show_lines", True):          # v3: Lines off keeps the dots
+diff -ru '--exclude=__pycache__' code/motion_view/mv_editghost.py review/code_patch/motion_view/mv_editghost.py
+--- code/motion_view/mv_editghost.py	2026-12-10 19:40:11.990544800 -0500
++++ review/code_patch/motion_view/mv_editghost.py	2026-12-11 08:11:14.670285900 -0500
+@@ -78,7 +78,15 @@
+         if self.cur is not None:                           # the crossfade: the current slot becomes the one fading out, any older one is dropped
+             for sid in [s for s in self.slots if s != self.cur]:
+                 self._drop(sid)
+-            self.f.set_target(('ghost', self.cur), False, grace=0.0, now=now)
++            k = ('ghost', self.cur)
++            st = self.f.s.get(k)
++            if st is not None and st["target"] == 0:
++                # REVIEW6: the old ghost is usually waiting out its leave grace (HOVER_GRACE 0.25 s, set by hover()), and set_target() leaves a
++                # running fade-out alone, so "grace=0.0" did nothing: with v4's dwell 0.04 s and fade-in 0.05 s the new ghost was full while the
++                # old one still was, two full yellow ghosts for ~0.16 s at every step of a sweep (review d2_sweep; v3.1's 0.15 s dwell hid it).
++                self.f.s[k] = dict(target=0, v0=self.f.alpha(k, now), start=now)
++            else:
++                self.f.set_target(k, False, grace=0.0, now=now)
+         sid = self.next
+         self.next += 1
+         self.slots[sid] = point
+diff -ru '--exclude=__pycache__' code/motion_view/mv_gesture.py review/code_patch/motion_view/mv_gesture.py
+--- code/motion_view/mv_gesture.py	2026-12-10 19:40:11.990544800 -0500
++++ review/code_patch/motion_view/mv_gesture.py	2026-12-11 08:27:14.131739900 -0500
+@@ -203,6 +203,16 @@
+         rt = self.rt
+         if rt.edit is not None:                                   # hand the ghost back as a normal one at the gesture's last frame
+             rt.eg.end_drag((rt.edit.spec.key, int(rt.edit.edit_frame)), hovered=rt.hover is not None and rt.hover.spec.key == rt.edit.spec.key)
++            # REVIEW6: the keys this gesture wrote are the new baseline of the key-edit rule (mv_runtime.on_depsgraph): the gesture kept its own
++            # frames current, so the Action update that arrives after the release must not hide them (measured: every onion skin hidden
++            # 0.13 s after each path drag release without this, review s6_drag)
++            try:
++                from . import mv_cache as C_
++                so = bpy.data.objects.get(rt.edit.spec.owner)
++                if so is not None and hasattr(rt, "_kscan"):
++                    rt._kscan[so.name] = C_.scan_object(so)[0]
++            except Exception:   # the baseline is a courtesy: at worst the in-between onion skins wait for the scan
++                pass
+         rt.edit = None
+         rt.edit_kind = None
+         rt.edit_text = ""
+diff -ru '--exclude=__pycache__' code/motion_view/mv_ops.py review/code_patch/motion_view/mv_ops.py
+--- code/motion_view/mv_ops.py	2026-12-10 19:43:48.687708100 -0500
++++ review/code_patch/motion_view/mv_ops.py	2026-12-11 08:09:18.501153800 -0500
+@@ -57,7 +57,7 @@
+ class MV_OT_pin_ghost(bpy.types.Operator):
+     """Pin the current frame as a ghost frame (mode Selected)."""
+     bl_idname = "motion_view.pin_ghost"
+-    bl_label = "Pin ghost at this frame"
++    bl_label = "Pin Ghost at This Frame"                                         # REVIEW6: Title Case (F3 search, tooltips)
+     bl_description = "Keep a ghost of the character at the current frame (mode: Selected frames)"
+     frame: IntProperty(default=-99999)
+     remove: BoolProperty(default=False)
+@@ -133,8 +133,8 @@
+ class MV_OT_sync(bpy.types.Operator):
+     """Copy our own range and point settings into Blender's Motion Paths panel or back (see mv_paths)."""
+     bl_idname = "motion_view.sync_settings"
+-    bl_label = "Sync with Blender settings"
+-    bl_description = "Copy our own range and point settings into Blender's Motion Paths panel, or the other way round"
++    bl_label = "Sync with Legacy Settings"                                       # REVIEW6: Title Case, the v4 name of Blender's panel
++    bl_description = "Copy our own range and point settings into the Legacy Motion Paths panel, or the other way round"
+     to_blender: BoolProperty(default=True)
+ 
+     def execute(self, context):
+@@ -180,8 +180,8 @@
+ class MV_OT_clear_blender(bpy.types.Operator):
+     """Remove the motion paths Blender stored (ours are live and never stored)."""
+     bl_idname = "motion_view.clear_blender"
+-    bl_label = "Clear Blender motion paths"
+-    bl_description = "Remove the motion paths Blender stored (ours are live and never stored)"
++    bl_label = "Clear Legacy Motion Paths"                                      # REVIEW6: Title Case, the v4 name
++    bl_description = "Remove the legacy motion paths stored in the file (live paths are never stored)"
+     bl_options = {'REGISTER', 'UNDO'}
+ 
+     def execute(self, context):
+@@ -298,7 +298,7 @@
+ class MV_OT_path_set(bpy.types.Operator):
+     """The same edit as a path drag, as one undoable call (scripting / tests): move the path point at `frame` to `target`"""
+     bl_idname = "motion_view.path_set"
+-    bl_label = "Set path point"
++    bl_label = "Set Path Point"                                                 # REVIEW6: Title Case
+     bl_options = {'REGISTER', 'UNDO'}
+     owner: StringProperty()
+     bone: StringProperty()
+@@ -476,7 +476,7 @@
+ 
+ class MV_OT_dump_stats(bpy.types.Operator):
+     bl_idname = "motion_view.stats"
+-    bl_label = "Print numbers"
++    bl_label = "Print Numbers"                                                  # REVIEW6: Title Case
+     bl_description = "Print cache memory, fill speed and the last drawing costs to the system console"
+ 
+     def execute(self, context):
+diff -ru '--exclude=__pycache__' code/motion_view/mv_paths.py review/code_patch/motion_view/mv_paths.py
+--- code/motion_view/mv_paths.py	2026-12-10 19:44:57.056825700 -0500
++++ review/code_patch/motion_view/mv_paths.py	2026-12-11 08:10:01.734925500 -0500
+@@ -656,7 +656,8 @@
+             lo, hi = int(focus) - 6, int(focus) + 6
+         fr = fr[(fr >= lo) & (fr <= hi)]
+     step = max(1, int(cfg.spin_step))
+-    fr = fr[::step]
++    if step > 1 and len(fr):                     # REVIEW6: keep the section's last frame (a key): fr[::step] alone stopped short of it (Step 5 over
++        fr = np.unique(np.concatenate([fr[::step], fr[-1:]]))   # 19..31 drew 19, 24, 29: the trail ended 2 frames before the key, review f_rules)
+     fr = np.array([f for f in fr if (spec.kind == 'BONE' and int(f) in cache.arms[spec.owner].mats) or (spec.kind == 'OBJ' and int(f) in cache.objs[spec.owner].mats)])
+     if len(fr) < 2:
+         return None
+diff -ru '--exclude=__pycache__' code/motion_view/mv_runtime.py review/code_patch/motion_view/mv_runtime.py
+--- code/motion_view/mv_runtime.py	2026-12-10 19:46:38.785835300 -0500
++++ review/code_patch/motion_view/mv_runtime.py	2026-12-11 08:27:39.333820800 -0500
+@@ -78,6 +78,8 @@
+         self._last_frame_seen = None
+         self._static_memo = {}
+         self._msig = {}             # REVIEW5: subject name -> its pose / world matrix at the last update (see moved())
++        self._kscan = {}            # REVIEW6: subject name -> its f-curve snapshot (mv_cache.scan_object) at the last look, see on_depsgraph
++        self.stale_spans = {}       # REVIEW6: subject name -> [(lo, hi)]: frames a key edit made stale; their onion skins wait for the scan
+         self.ghost_arms = []        # v3.1: names of the armatures (characters) that get onion skins (see mv_paths.ghost_subjects)
+         self.ghost_leaving = []     # subjects fading out
+         self.subject_names = set()
+@@ -292,6 +294,11 @@
+         self.subject_names = {k[1] for k in now_subj}
+         for n in self.subject_names:                             # REVIEW5: the pose / matrix the next update is compared with (see moved())
+             self._msig[n] = motion_sig(n)
++            self.seed_dependencies(n, refresh=False)               # REVIEW6: and the baseline of what it depends on (see seed_dependencies)
++            if n not in self._kscan:                               # REVIEW6: the keys the next Action update is compared with (see on_depsgraph)
++                ob_ = bpy.data.objects.get(n)
++                if ob_ is not None:
++                    self._kscan[n] = C.scan_object(ob_)[0]
+         self.ghost_arms = [a_.name for a_ in sub_arms]
+         self.ghost_leaving = [k[1] for k in self.fades.keys("subj") if k not in now_subj and self.fades.alive(k)]
+         # an object whose mesh deforms over time needs per-frame vertices (a MeshCache); a rigid one only needs its matrices
+@@ -493,6 +500,27 @@
+             stale = True
+         return stale
+ 
++    def seed_dependencies(self, name, refresh=True):
++        """REVIEW6: store the pose / matrix of every object `name` depends on as the baseline of moved(). v4 stored a dependency's signature only
++        inside moved(), so the FIRST update after it was tracked compared with nothing and counted as "not moved": an unkeyed IK target Empty,
++        a parent Empty or a constraint target moved showed the subject's stale onion skins for one update (measured: 2-3 cm off, review
++        e_cases). And a frame change refreshed only the subject's own baseline, so after it an animated dependency counted as moved on the
++        next bone click: the skins blinked (the REVIEW5 blink, back for characters with an animated parent or target). refresh=False only
++        fills the missing ones (refresh_targets runs every 0.25 s)."""
++        ob = bpy.data.objects.get(name)
++        if ob is None:
++            return
++        for dep in C.dependency_objects(ob):
++            if refresh or dep.name not in self._msig:
++                self._msig[dep.name] = motion_sig(dep.name)
++
++    def in_stale_span(self, name, f):
++        """REVIEW6: frame f of this subject's onion skins was made stale by a key edit the scan has not seen yet (see on_depsgraph)"""
++        sp = self.stale_spans.get(name)
++        # the span ends are the unchanged neighbouring keys (a curve passes through its keys): their skins stay (review s6_drag); a key that
++        # changed itself lies inside the span of its own neighbours
++        return bool(sp) and self.dirty_flag and any((lo < f < hi) if lo < hi else (f == lo) for lo, hi in sp)
++
+     def spin_focus(self, spec, scene):
+         """the frame Spin Trails (Around Edit) and their fade are centred on: the dragged key, else the hovered point of this path, else its
+         selected key, else the current frame"""
+@@ -504,6 +532,9 @@
+             return int(h.frame)
+         sel = self.sel.get(spec.key)
+         if sel:
++            ls = self.last_selected                       # REVIEW6: the most recently selected key, as the tooltip says (v4 took the first in time)
++            if ls is not None and ls[0] == spec.key and int(ls[1]) in sel:
++                return int(ls[1])
+             return int(sorted(sel)[0])
+         return int(scene.frame_current)
+ 
+@@ -587,6 +618,7 @@
+         if self.dirty_flag and now - self.last_update >= 0.12:
+             self.dirty_flag = False
+             ev = self.cache.scan_changes()
++            self.stale_spans.clear()                           # REVIEW6: the scan has dirtied exactly these spans itself
+             self.moving.clear()                                # REVIEW5: the scan has seen these moves (a later update that moves nothing,
+             #                                                    e.g. a bone click 0.6 s after a key edit, re-hid the ghosts for the rest of 1 s)
+             self.counters["scans"] += 1
+@@ -662,6 +694,26 @@
+                     RT.moving[owner] = time.time()
+             elif idb.__class__.__name__ == 'Object' and owner in RT.subject_names:
+                 RT._msig[owner] = motion_sig(owner)                      # REVIEW5: the new frame's pose is the baseline
++            if idb.__class__.__name__ == 'Action':
++                # REVIEW6: a key edit (Auto Key inserting at the release of a transform, a key moved in the Graph Editor) changes what the cache
++                # holds between the neighbouring keys, but moved() never sees it: the update names only the Action (measured: s3_updates,
++                # e_cases). v4 then drew those onion skins from the old cache until the scan, 0.12-0.17 s (Frames mode, 11 cm off on the walk).
++                # The frames between the neighbours of each changed key (the spans the scan will dirty, mv_cache.diff_scans) are left out until
++                # the scan has run; every other onion skin stays. A key SELECTION also reports the Action and changes no span (no blink), and
++                # our own gesture keeps its frames current itself (it only moves the baseline on).
++                for sn in RT.subject_names:
++                    so = bpy.data.objects.get(sn)
++                    if so is None or not any(getattr(getattr(getattr(idd, "animation_data", None), "action", None), "name", None) == nm
++                                             for idd in (so, getattr(so, "data", None))):   # by name: the update's id is not the same Python object
++                        continue
++                    new = C.scan_object(so)[0]
++                    old = RT._kscan.get(sn)
++                    RT._kscan[sn] = new
++                    if old is None or RT.edit is not None:
++                        continue
++                    spans = [(lo, hi) for _t, _p, _i, lo, hi in C.diff_scans(old, new)]
++                    if spans:
++                        RT.stale_spans.setdefault(sn, []).extend(spans)
+     if hit:
+         RT.dirty_flag = True
+         RT.last_update = time.time()
+@@ -672,6 +724,11 @@
+     RT.counters["handler_calls"] += 1
+     if RT.active:
+         RT.targets_flag = True
++        # REVIEW6: the new frame's pose of what the subjects depend on is the baseline of moved() (see seed_dependencies). Done here, where
++        # only the frame changed, not on the first depsgraph update after it: that update can already be a transform of an unkeyed
++        # dependency, which a refresh there would swallow (the builder's T31 "constraint target moved" case).
++        for n in list(RT.subject_names):
++            RT.seed_dependencies(n)
+ 
+ 
+ def on_undo(*a):
+diff -ru '--exclude=__pycache__' code/motion_view/mv_ui.py review/code_patch/motion_view/mv_ui.py
+--- code/motion_view/mv_ui.py	2026-12-10 19:43:48.686700200 -0500
++++ review/code_patch/motion_view/mv_ui.py	2026-12-11 08:13:18.097554400 -0500
+@@ -418,10 +418,35 @@
+         disp.bl_label = "Legacy Display"
+         bpy.utils.register_class(main)
+         bpy.utils.register_class(disp)
++        _relink_children(main, skip=(disp,))
+     _LEGACY["path"] = "reparented"
+     return "reparented"
+ 
+ 
++def _relink_children(parent, skip=()):
++    """REVIEW6: re-register every other registered panel class whose bl_parent_id names `parent`. Unregistering a panel type only sets its
++    children's parent pointer to NULL (rna_ui.cc rna_Panel_unregister), registering it again does not look for them (rna_Panel_register sets
++    the parent of the panel being registered only), and a child with no parent is drawn as a top-level panel (area.cc panel_add_check). So
++    an add-on's sub-panel of the fork's Motion Paths panel became a stray top-level panel while Motion View was on, and stayed one after it
++    was switched off. None of the bundled scripts has one (searched: only the two display panels), but any add-on can."""
++    idn = getattr(parent, "bl_idname", parent.__name__)
++    found = []
++
++    def walk(c):
++        for s in c.__subclasses__():
++            walk(s)
++            if s not in skip and s not in found and getattr(s, "is_registered", False) and getattr(s, "bl_parent_id", "") == idn:
++                found.append(s)
++    walk(bpy.types.Panel)
++    for s in found:
++        try:
++            bpy.utils.unregister_class(s)
++            bpy.utils.register_class(s)
++        except Exception as e:   # a foreign class that refuses: report it, the panel stays as it was
++            print("Motion View: could not re-link the sub-panel %s (%r)" % (s.__name__, e))
++    return found
++
++
+ def restore_legacy():
+     """put every re-parented fork panel back exactly (attributes and registration), also after a half-failed register"""
+     state, _LEGACY["state"] = _LEGACY["state"], []
+@@ -442,10 +467,18 @@
+             else:
+                 setattr(cls, k, v)
+     for cls in sorted(classes, key=lambda c: 0 if getattr(c, "bl_parent_id", "") == "" else 1):   # parents first
++        cur = getattr(bpy.types, cls.__name__, None)
++        if cur is not None and cur is not cls:
++            # REVIEW6: Reload Scripts re-created the fork's panel classes (bl_ui reloaded) while ours, started by the launcher, stayed: the
++            # reloaded class is the registered one now. v4 registered the stale pre-reload class over it (measured: review a1_legacy).
++            continue
+         try:
+             bpy.utils.register_class(cls)
+         except Exception:   # already registered (a half-way failure)
+             pass
++    for cls in classes:
++        if getattr(cls, "bl_parent_id", "") == "" and cls.is_registered:
++            _relink_children(cls, skip=tuple(classes))           # REVIEW6: an add-on's sub-panel of it is a child again (see _relink_children)
+     _LEGACY["path"] = None
+ 
+ 
+@@ -486,6 +519,11 @@
+     layout.operator("motion_view.select_all", text="Select None", icon='SELECT_NONE').action = 'DESELECT'
+     layout.menu("MV_MT_handle_type", text="Set Handle Type")
+     layout.separator()
++    # REVIEW6: the onion skin pins (Mode "Selected") were only in the header popover since v4 moved every operator out of the sidebar and
++    # the Properties editor (the REVIEW5 fix "Mode Selected had no control here" was lost with them): now with the other operators
++    layout.operator("motion_view.pin_ghost", text="Pin Onion Skin Frame", icon='PINNED')
++    layout.operator("motion_view.pin_ghost", text="Clear Onion Skin Pins", icon='X').clear = True
++    layout.separator()
+     layout.operator("motion_view.bake_blender", text="Bake to Legacy Motion Paths", icon='MOTIONPATHS_UPDATE')
+ 
+ 
+@@ -535,7 +573,9 @@
+     from .mv_ops import _HTYPES
+     for ident, name, _d, icon, _n in _HTYPES:                  # REVIEW4: the same names as the menus ("Automatic", not "Auto")
+         out.append(E("motion_view.handle_type", text=name, icon=icon, props={"type": ident}))
+-    out += [Separator, E("motion_view.bake_blender", text="Bake to Legacy Motion Paths", icon='MOTIONPATHS_UPDATE')]
++    out += [Separator, E("motion_view.pin_ghost", text="Pin Onion Skin Frame", icon='PINNED'),          # REVIEW6: see draw_motion_entries
++            E("motion_view.pin_ghost", text="Clear Onion Skin Pins", icon='X', props={"clear": True}),
++            Separator, E("motion_view.bake_blender", text="Bake to Legacy Motion Paths", icon='MOTIONPATHS_UPDATE')]
+     return out
+ 
+ 
+@@ -671,11 +711,11 @@
+         box = l.box()
+         box.label(text="Not tried in a real window yet")
+         box.prop(pg, "take_over", text="Take Over Blender's Drawing")
+-        l.operator("motion_view.clear_blender", text="Clear Blender Motion Paths", icon='TRASH')
++        l.operator("motion_view.clear_blender", text="Clear Legacy Motion Paths", icon='TRASH')   # REVIEW6: the v4 name
+         r = l.row(align=True)
+-        o = r.operator("motion_view.sync_settings", text="Ours to Blender")
++        o = r.operator("motion_view.sync_settings", text="Live to Legacy")     # REVIEW6: the v4 names
+         o.to_blender = True
+-        o = r.operator("motion_view.sync_settings", text="Blender to Ours")
++        o = r.operator("motion_view.sync_settings", text="Legacy to Live")
+         o.to_blender = False
+ 
+ 
+@@ -715,7 +755,12 @@
+ def register_appends():
+     """Append our draw functions to the existing panels and menus (and remember them: unregister removes exactly these), then re-parent the
+     fork's Motion Paths panels. A failure of the re-parenting is undone and reported through _LEGACY["path"] = "fallback": then the bake button is
+-    appended to the fork's panel as it stands (our Motion Paths panel stays above it)."""
++    appended to the fork's panel as it stands. REVIEW6: v4 said "our Motion Paths panel stays above it": it does not. A Python panel registered
++    after startup goes to the end of the tab (rna_ui.cc rna_Panel_register inserts after the last type of the same bl_order), so in the
++    fall-back the tab shows the fork's "Motion Paths" at its usual place and ours, also titled "Motion Paths", near the bottom.
++    The same rule is the one thing an unregister cannot give back exactly: the fork's panel, registered again, is now last in the region's
++    type list, so a Properties editor that never showed it before (a new editor or workspace in the same session) lists it near the bottom
++    until Bforartists restarts. Editors that already showed it keep their stored order (their Panel instances are found by name)."""
+     unregister_appends()
+     for cname, fn in (("VIEW3D_MT_pose_motion", draw_pose_motion), ("VIEW3D_HT_header", draw_header_animation), ("VIEW3D_MT_object_animation", draw_object_animation),
+                       ("VIEW3D_PT_pose_tab_motion_paths", draw_pose_tab_motion)):
+--- TRY_ME.md	2026-12-10 19:54:02.689102600 -0500
++++ review/code_patch/TRY_ME.md	2026-12-11 08:20:45.763510200 -0500
+@@ -1,85 +1,85 @@
+-# Motion View v4: try it
+-
+-Onion-skin ghosts and editable motion paths for the 3D View, with handles that work like curve handles. A research prototype: it may be rough. It never touches your original files. v4 answers your v3.1 hands-on: one settings layout in every place, the operators in the tool shelf and menus, a yellow ghost that is always on top and appears fast, and a new display-only helper, **Spin Trails**.
+-
+-## 🚀 Start (PowerShell, in this folder)
+-
+-```
+-.\launch_motion_view.ps1 -Scene walk                  # biped walk, bouncing Ball, moving camera (48 frames)
+-.\launch_motion_view.ps1 -Scene walk -Handles tool    # handles only with the Motion Path tool
+-.\launch_motion_view.ps1 -Scene tentacle              # 12 connected bones
+-.\launch_motion_view.ps1 -Scene rigify                # Rigify biped, arms and feet swing
+-.\launch_motion_view.ps1 -Blend <path to your file>.blend      # your own file (a copy is opened; no bone is selected at the start)
+-```
+-A separate Bforartists window opens with its own settings. Close it yourself when done. The walk starts in Pose Mode with the **hips selected** and the key nearest the playhead selected. Nothing is pinned. Select a bone to see its path; **Pin Path** keeps it. To see the Ball's exact curve handles: Object Mode, select the Ball. On the Rigify start the torso only bobs in place, so its keys sit on top of each other in pairs: select the IK hand to try the handles.
+-
+-A small **event log** is written to `logs\events_<time>.jsonl` (every press that reaches Motion View, gesture, refusal, key selection, setting change, path change, what the mouse is over, when and why the path handles stop taking clicks, caught errors). If something does not work, send that file with a sentence about what you did.
+-
+-## 🆕 What changed since v3.1 (keyed to your notes)
+-
+-| Your note | What v4 does |
+-|---|---|
+-| Options feel not consistent, lump them together | **One layout function** draws the settings in all three places (header Animation popover, sidebar, Properties editor). Each property appears once per place, one drop-down per row, a collapsible **Display** group for the cosmetic options. The Onion Skin block is the same everywhere, the Motion Paths block is the same everywhere. |
+-| Too many places | The Animation popover is **the** settings place. The sidebar has no "Motion" tab any more: one panel **Motion View** in the sidebar **Animation** tab (settings only, no buttons, a closed Housekeeping at the bottom). |
+-| Operators belong in the tool shelf and menus | Pin / Unpin / Clear Pins, Insert / Delete Key, Select All / None, the five handle types, the Live toggle and Bake are in the **left tool shelf** (Pose tab, Object tab, and a new **Animation** tab) and the menus (Pose > Motion Paths, Object > Animation). The popover only shows "Pinned: N". |
+-| Properties editor: Motion Paths | The **Motion Paths** panel is ours now (checkbox = live paths, Bone Point, Display / Handles / Spin Trails sub-panels). Blender's own bake settings moved into a sub-panel **Legacy Motion Paths** with **Bake to Legacy Motion Paths** (the only button there). **Onion Skinning** on Armature data and on mesh objects uses the same layout. |
+-| Edit ghost should be on top | The yellow ghost is drawn **over the onion skins and the character** (it clears the depth first). Measured offscreen: 99-100 percent of its silhouette is yellow with onion skins in front; without the change 73-79 percent. |
+-| Ghost too slow to appear | Dwell **0.15 s -> 0.04 s**, fade in 0.05 s, fade out 0.08 s. The frames **8 each side** of the hovered point are prefetched (nearest first), the previous ghost stays until the new mesh is ready. |
+-| Onion skins vanish when I pose a keyed bone | They hide during a transform **only** when an unkeyed channel or something the subject depends on changed. Moving a keyed bone or object without a new key leaves them up, so you can pose against them. |
+-| (new) Spin Trails | Shows how an object or bone **turns** along its path. See below. |
+-
+-## 🌀 Spin Trails in five lines
+-1. **Spin Mode**: Off (default), **Axes** (three faint lines that the tips of the local X, Y, Z axes draw, in your theme's axis colours) or **Bounding Box** (the eight corners of the object's box, or of a bone's box, in the path colour).
+-2. **Size** (0.5 for axes, 1.0 for the box), **Opacity** 0.35, **Fade** (fainter away from the point you work on), **Step** (every N-th frame).
+-3. **Range**: **Around Edit** (the sections around the hovered, dragged or selected key; default) or **Whole Path**.
+-4. An axis cross or box wire is drawn at the current frame and at the hovered / dragged frame. Trails sit under the path and handles, are thin, never take a click, follow pins, modes and live edits, and cost nothing while Off.
+-5. Display only: nothing is written to your file. Cost measured on six paths, Whole Path: about 1.3 ms (Axes) and 1.8 ms (Box) to build, 0.1 ms per redraw.
+-
+-## 🖱️ Gestures (unchanged)
+-
+-| On | Gesture | What happens |
+-|---|---|---|
+-| Key point | Click / Shift-click | Selects (also in the Dope Sheet and Graph Editor) / adds or removes |
+-| Key point | Drag | Moves the pose at that key. Several selected keys move together. |
+-| Key point | Shift-drag | **Slips the key in time**, the path shape stays. |
+-| Key point | Ctrl-drag | **Slides along the path**, the frame stays. |
+-| Handle dot | Drag | Bends the arc (handle values only). |
+-| Frame dot | Drag | **Slips the spacing**: the dots slide along the same curve. |
+-| Frame dot | Ctrl-click | Inserts a key. |
+-| A path point | Right-click | The menu, with everything below. |
+-| Any gesture | Esc / right mouse | Cancels exactly. One Ctrl+Z per gesture. |
+-
+-Keys are written **even with Auto Key off**. Some points are refused with a message (locked channels, IK, drivers, constraints, connected head, linked rig, NLA tweak mode).
+-
+-## 🎛️ Where things are now
+-- **Header, Animation popover** (the onion skin button; in this prototype it sits at the **far right of the 3D View header, after the shading buttons**, because an add-on cannot insert into the middle; natively it is one more button right after Overlays): all settings. Shown in Object and Pose Mode, hidden for Grease Pencil objects.
+-- **Sidebar > Animation tab > Motion View**: the same settings. A closed **Housekeeping** panel holds Refresh, Handles: Gizmo or Tool, the cache numbers and Experimental.
+-- **Left tool shelf**: Pose tab > Motion Paths, Object tab > Motion Paths, and the **Animation** tab > Motion Paths (needs the shelf tabs switched on in the View menu). Entries that cannot work are greyed with a reason.
+-- **Menus**: Pose > Motion Paths, Object > Animation > Live Motion Paths, and the right-click menu on a path point (unchanged).
+-- **Properties editor**: Object / Bone > **Motion Paths** (ours), with **Legacy Motion Paths** and **Legacy Display** inside; Armature data and mesh Object > **Onion Skinning**.
+-- **Bone Point** is Automatic: the head for bones whose location keys really move them (roots, IK controls), the tip for limbs.
+-
+-## ⚠️ Known rough edges (nothing was run in a window)
+-- Everything was tested **headless**. The gizmo, hover, fades, the menus in their real place, the tool shelf panels and the real look are unseen.
+-- **Selecting keys after the Edit Ghost switch** could not be reproduced (see the table). The log now says when and why the path handles stop taking clicks.
+-- **A key under another gizmo.** Blender asks the gizmos that existed before Motion View started first: the Object Gizmos of the Viewport Gizmos popover, and the gizmo of the tool that was active at the start, take a press on a key under them (at the object's origin, i.e. a key under the playhead). With the default Select tool nothing is there; a tool picked later does not take it.
+-- Two keys on one spot (a hold): the one nearest the playhead is taken. Put the playhead near the other to grab it.
+-- A pendulum path (arm swing) overlaps itself on screen; clicking picks the point closest in time to the playhead.
+-- A handle drag leaves the pose at its key unchanged, so the edit ghost does not move during it.
+-- Slipping a key, slipping spacing and changing handle types turn the affected handles to Free or Aligned; Automatic is gone until you set it again.
+-- Slip spacing refuses a held (Constant) segment; Linear and eased segments are converted to Bezier.
+-- An object counts as deforming when it has a modifier of a type that can change over time (also when it does not, e.g. a static Geometry Nodes, Displace or Simple Deform modifier) or animated shape keys: its onion skin then takes per-frame vertices and costs more. Only mesh objects get onion skins.
+-- The edit ghost on top works by clearing the depth buffer before it is drawn. Anything drawn after it that depends on the scene's depth (other overlays) would see an empty depth buffer; not seen in a window.
+-- The re-parented Legacy panels in the Properties editor were checked headless only (registration order, exact restore on switching off). If a Blender build refuses it, the add-on falls back to its own panel above Blender's.
+-- Spin Trails: the Axes of a bone use the half bone length as their size at Size 0.5; very long chains of tiny bones look noisy in Whole Path.
+-- The "Reduce Motion" preference turns the fades off; this was only tested by switching the preference in code.
+-
+-## ❓ Tell us after trying
+-1. Hover speed: the ghost now appears after 0.04 s. Right, too eager, still slow? Does sweeping over a dense path feel calm, or does it flicker?
+-2. Ghost on top: is the yellow ghost always readable now? Does it ever hide something you need?
+-3. Consistency: are the three places (popover, sidebar, Properties) now the same to you? Is anything still in the wrong place or twice?
+-4. Operators: do you find Pin, Insert Key, the handle types and Bake where you look for them (tool shelf, menus)? Which of the three do you use?
+-5. The name **Legacy Motion Paths** for Blender's baked paths and its panel: clear, or would you name it differently?
+-6. Spin Trails: Axes or Bounding Box, which one tells you more? Too noisy, too faint, wrong default range or size?
+-7. Onion Follows Edit and Show On: any change after the transform rule (skins stay while you pose a keyed bone)?
+-8. Did any key fail to be grabbed, did anything flicker, lag or look stale after Ctrl+Z? Send the event log.
++# Motion View v4: try it
++
++Onion-skin ghosts and editable motion paths for the 3D View, with handles that work like curve handles. A research prototype: it may be rough. It never touches your original files. v4 answers your v3.1 hands-on: one settings layout in every place, the operators in the tool shelf and menus, a yellow ghost that is always on top and appears fast, and a new display-only helper, **Spin Trails**.
++
++## 🚀 Start (PowerShell, in this folder)
++
++```
++.\launch_motion_view.ps1 -Scene walk                  # biped walk, bouncing Ball, moving camera (48 frames)
++.\launch_motion_view.ps1 -Scene walk -Handles tool    # handles only with the Motion Path tool
++.\launch_motion_view.ps1 -Scene tentacle              # 12 connected bones
++.\launch_motion_view.ps1 -Scene rigify                # Rigify biped, arms and feet swing
++.\launch_motion_view.ps1 -Blend <path to your file>.blend      # your own file (a copy is opened; no bone is selected at the start)
++```
++A separate Bforartists window opens with its own settings. Close it yourself when done. The walk starts in Pose Mode with the **hips selected** and the key nearest the playhead selected. Nothing is pinned. Select a bone to see its path; **Pin Path** keeps it. To see the Ball's exact curve handles: Object Mode, select the Ball. On the Rigify start the torso only bobs in place, so its keys sit on top of each other in pairs: select the IK hand to try the handles.
++
++A small **event log** is written to `logs\events_<time>.jsonl` (every press that reaches Motion View, gesture, refusal, key selection, setting change, path change, what the mouse is over, when and why the path handles stop taking clicks, caught errors). If something does not work, send that file with a sentence about what you did.
++
++## 🆕 What changed since v3.1 (keyed to your notes)
++
++| Your note | What v4 does |
++|---|---|
++| Options feel not consistent, lump them together | **One layout function** draws the settings in all three places (header Animation popover, sidebar, Properties editor). Each property appears once per place, one drop-down per row, a collapsible **Display** group for the cosmetic options. The Onion Skin block is the same everywhere, the Motion Paths block is the same everywhere. |
++| Too many places | The Animation popover is **the** settings place. The sidebar has no "Motion" tab any more: one panel **Motion View** in the sidebar **Animation** tab (settings only, no buttons, a closed Housekeeping at the bottom). |
++| Operators belong in the tool shelf and menus | Pin / Unpin / Clear Pins, Insert / Delete Key, Select All / None, the five handle types, the Live toggle and Bake are in the **left tool shelf** (Pose tab, Object tab, and a new **Animation** tab) and the menus (Pose > Motion Paths, Object > Animation). The settings places keep only "Pinned: N" (how many paths are pinned); the popover also has **Pin This Frame** for onion skins in Selected mode. |
++| Properties editor: Motion Paths | The **Motion Paths** panel is ours now (checkbox = live paths, Bone Point, Display / Handles / Spin Trails sub-panels). Blender's own bake settings moved into a sub-panel **Legacy Motion Paths** with **Bake to Legacy Motion Paths** (our only button there; Blender's own Calculate / Update / Clear stay in it). In this prototype our Motion Paths panel sits near the bottom of the tab (an add-on panel cannot be placed in the middle); natively it takes the old panel's place. **Onion Skinning** on Armature data and on mesh objects uses the same layout. |
++| Edit ghost should be on top | The yellow ghost is drawn **over the onion skins and the character** (it resets the depth under its own shape first; the rest of the scene's depth is kept, so gizmos and other overlays drawn after it are not affected). Measured offscreen: 99-100 percent of its silhouette is yellow with onion skins in front; without the change 73-79 percent. |
++| Ghost too slow to appear | Dwell **0.15 s -> 0.04 s**, fade in 0.05 s, fade out 0.08 s. The frames **8 each side** of the hovered point are prefetched (nearest first), the previous ghost stays until the new mesh is ready (at most half a second, and never after the mouse left the path). Only one ghost is fully drawn at a time, also while you sweep. |
++| Onion skins vanish when I pose a keyed bone | They hide during a transform **only** when an unkeyed channel or something the subject depends on changed. Moving a keyed bone or object without a new key leaves them up, so you can pose against them. When a key is written (Auto Key at the end of a move, a key edited in the Graph Editor) the onion skins between its neighbouring keys hide for a moment until the new in-betweens are cached, instead of showing the old ones; the others stay. |
++| (new) Spin Trails | Shows how an object or bone **turns** along its path. See below. |
++
++## 🌀 Spin Trails in five lines
++1. **Spin Mode**: Off (default), **Axes** (three faint lines that the tips of the local X, Y, Z axes draw, in your theme's axis colours) or **Bounding Box** (the eight corners of the object's box, or of a bone's box, in the path colour).
++2. **Size** (0.5 for axes, 1.0 for the box), **Opacity** 0.35, **Fade** (fainter away from the point you work on), **Step** (every N-th frame).
++3. **Range**: **Around Edit** (the sections around the hovered, dragged or most recently selected key; default) or **Whole Path**.
++4. An axis cross or box wire is drawn at the current frame and at the hovered / dragged frame. Trails sit under the path and handles, are thin, never take a click, follow pins, modes and live edits, and cost nothing while Off. They are drawn on at most 24 paths (the one you hover or drag first); during playback they hold still and follow again when you stop.
++5. Display only: nothing is written to your file. Cost measured on six paths, Whole Path: about 1.3 ms (Axes) and 1.8 ms (Box) to build, 0.1 ms per redraw. Rigify with every bone selected (222 paths, 24 with trails): a frame change with Fade costs about 22 ms instead of 12 ms with trails Off.
++
++## 🖱️ Gestures (unchanged)
++
++| On | Gesture | What happens |
++|---|---|---|
++| Key point | Click / Shift-click | Selects (also in the Dope Sheet and Graph Editor) / adds or removes |
++| Key point | Drag | Moves the pose at that key. Several selected keys move together. |
++| Key point | Shift-drag | **Slips the key in time**, the path shape stays. |
++| Key point | Ctrl-drag | **Slides along the path**, the frame stays. |
++| Handle dot | Drag | Bends the arc (handle values only). |
++| Frame dot | Drag | **Slips the spacing**: the dots slide along the same curve. |
++| Frame dot | Ctrl-click | Inserts a key. |
++| A path point | Right-click | The menu, with everything below. |
++| Any gesture | Esc / right mouse | Cancels exactly. One Ctrl+Z per gesture. |
++
++Keys are written **even with Auto Key off**. Some points are refused with a message (locked channels, IK, drivers, constraints, connected head, linked rig, NLA tweak mode).
++
++## 🎛️ Where things are now
++- **Header, Animation popover** (the onion skin button; in this prototype it sits at the **far right of the 3D View header, after the shading buttons**, because an add-on cannot insert into the middle; natively it is one more button right after Overlays): all settings. Shown in Object and Pose Mode, hidden for Grease Pencil objects.
++- **Sidebar > Animation tab > Motion View**: the same settings. A closed **Housekeeping** panel holds Refresh, Handles: Gizmo or Tool, the cache numbers and Experimental.
++- **Left tool shelf**: Pose tab > Motion Paths, Object tab > Motion Paths, and the **Animation** tab > Motion Paths (needs the shelf tabs switched on in the View menu). Entries that cannot work are greyed with a reason.
++- **Menus**: Pose > Motion Paths, Object > Animation > Live Motion Paths, and the right-click menu on a path point (unchanged).
++- **Properties editor**: Object / Bone > **Motion Paths** (ours), with **Legacy Motion Paths** and **Legacy Display** inside; Armature data and mesh Object > **Onion Skinning**.
++- **Bone Point** is Automatic: the head for bones whose location keys really move them (roots, IK controls), the tip for limbs.
++
++## ⚠️ Known rough edges (nothing was run in a window)
++- Everything was tested **headless**. The gizmo, hover, fades, the menus in their real place, the tool shelf panels and the real look are unseen.
++- **Selecting keys after the Edit Ghost switch** could not be reproduced (see the table). The log now says when and why the path handles stop taking clicks.
++- **A key under another gizmo.** Blender asks the gizmos that existed before Motion View started first: the Object Gizmos of the Viewport Gizmos popover, and the gizmo of the tool that was active at the start, take a press on a key under them (at the object's origin, i.e. a key under the playhead). With the default Select tool nothing is there; a tool picked later does not take it.
++- Two keys on one spot (a hold): the one nearest the playhead is taken. Put the playhead near the other to grab it.
++- A pendulum path (arm swing) overlaps itself on screen; clicking picks the point closest in time to the playhead.
++- A handle drag leaves the pose at its key unchanged, so the edit ghost does not move during it.
++- Slipping a key, slipping spacing and changing handle types turn the affected handles to Free or Aligned; Automatic is gone until you set it again.
++- Slip spacing refuses a held (Constant) segment; Linear and eased segments are converted to Bezier.
++- An object counts as deforming when it has a modifier of a type that can change over time (also when it does not, e.g. a static Geometry Nodes, Displace or Simple Deform modifier) or animated shape keys: its onion skin then takes per-frame vertices and costs more. Only mesh objects get onion skins.
++- The edit ghost on top resets the depth only under its own shape. Gizmos drawn later in the same spot treat the ghost as solid (as any object); not seen in a window.
++- The re-parented Legacy panels in the Properties editor were checked headless only (attributes and registration restored exactly on switching off, also after a half-failed start, File > New, Load Factory Settings and Reload Scripts). If a Blender build refuses the re-parenting, the add-on falls back: Blender's own "Motion Paths" stays where it was (with the Bake button added) and ours, also called "Motion Paths", sits near the bottom of the tab. After switching Motion View off in a running session, a Properties editor opened later lists Blender's Motion Paths panel near the bottom until Bforartists restarts. "Reload Scripts" in the prototype window removes the header button and the menu entries (restart the prototype).
++- Spin Trails: the Axes of a bone use the half bone length as their size at Size 0.5; very long chains of tiny bones look noisy in Whole Path.
++- The "Reduce Motion" preference turns the fades off; this was only tested by switching the preference in code.
++
++## ❓ Tell us after trying
++1. Hover speed: the ghost now appears after 0.04 s. Right, too eager, still slow? Does sweeping over a dense path feel calm, or does it flicker?
++2. Ghost on top: is the yellow ghost always readable now? Does it ever hide something you need?
++3. Consistency: are the three places (popover, sidebar, Properties) now the same to you? Is anything still in the wrong place or twice?
++4. Operators: do you find Pin, Insert Key, the handle types and Bake where you look for them (tool shelf, menus)? Which of the three do you use?
++5. The name **Legacy Motion Paths** for Blender's baked paths and its panel: clear, or would you name it differently?
++6. Spin Trails: Axes or Bounding Box, which one tells you more? Too noisy, too faint, wrong default range or size?
++7. Onion Follows Edit and Show On: any change after the transform rule (skins stay while you pose a keyed bone)?
++8. Did any key fail to be grabbed, did anything flicker, lag or look stale after Ctrl+Z? Send the event log.
+--- UX_PROPOSAL.md	2026-12-10 19:54:22.831961800 -0500
++++ review/code_patch/UX_PROPOSAL.md	2026-12-11 08:12:29.194454500 -0500
+@@ -1,127 +1,127 @@
+-# 🧭 Motion View: UX proposal for the native feature
+-
+-## 1. Overview
+-
+-Motion paths become something you edit like a curve, and onion skins become something you switch on like Grease Pencil's. The idea behind every gesture is one rule: **the arc and the timing are two separate things**. Arc gestures bend the path and never change a frame number. Timing gestures slide the frame dots along the path and never bend it. The settings sit where animators already look: an Animation popover next to Overlays, the Motion Paths panel and an Onion Skinning panel that mirrors the Grease Pencil one. The v3 prototype tests these ideas by hand before anything is built natively.
+-
+-## 2. For the animator
+-
+-### 🎯 Why
+-
+-- Today a motion path is a picture. You look at it, then go to the Graph Editor to fix what you saw.
+-- An arc problem and a timing problem look alike in curves. On the path they are easy to tell apart: the line is the arc, the dot spacing is the timing.
+-- So the path should be the place where you fix both, with the mouse, in the viewport.
+-
+-### ✋ What you can grab
+-
+-```
+-        handle                      handle
+-          o─────────────■─────────────o          ■  key point
+-                       ╱ ╲                       o  tangent handle
+-            ·  ·  · ·╱     ╲· ·  ·  ·            ·  frame dot (one per frame)
+-          ·        ╱         ╲        ·
+-        ■                               ■
+-```
+-
+-| You grab | Gesture | What changes | What stays |
+-|---|---|---|---|
+-| ■ Key point | Drag | 🏹 The pose at that key (the arc passes through the mouse) | All frame numbers |
+-| ■ Key point | Shift-drag | ⏱️ The key's frame (the pose happens earlier or later) | The path |
+-| ■ Key point | Ctrl-drag | 🏹 The pose slides along the existing arc | The key's frame |
+-| o Tangent handle | Drag | 🏹 How the arc enters and leaves the key | All frame numbers |
+-| · Frame dot | Drag along the path | ⏱️ The spacing: ease in, ease out, favour one key | The path |
+-| · Frame dot | Ctrl-click | A new breakdown key | The path |
+-
+-- 🏹 = arc edit, ⏱️ = timing edit.
+-- The handles work with any tool active, like the move gizmo. No mode to enter.
+-- 📌 A path shows for what you have selected and follows the selection. "Pin Path" keeps a path on a bone or object after you select something else.
+-- 👻 While you hover or drag a handle, a ghost of that body part appears at that frame. You see which hand, at which moment, you are moving.
+-
+-### 🎨 How it looks
+-
+-It borrows what Bforartists already draws, so nothing new has to be learnt:
+-
+-| Element | Looks like | Theme colour used |
+-|---|---|---|
+-| Key point | Curve control point | 3D View vertex / selected vertex |
+-| Tangent handle | Curve handle, coloured by its type | Free, Auto, Vector, Aligned, Auto Clamped |
+-| Under the mouse | Gizmo highlight | Gizmo Highlight |
+-| Being dragged | Active gizmo | Gizmo Primary |
+-| Spacing slip | Secondary gizmo | Gizmo Secondary |
+-| Onion skins | Grease Pencil onion skins | Same before / after colours |
+-
+-A key selected on the path is the same key selected in the Dope Sheet and Graph Editor. The tangent handle on the path is the Graph Editor handle, seen in 3D.
+-
+-### 🗂️ Where the settings live (v4: one layout, three places)
+-
+-One function draws each block, so the three places cannot drift apart: `draw_onion_settings` and `draw_paths_settings`. Every property is in each place **once**, one drop-down per row, children indented under their checkbox, the cosmetic options in a collapsed **Display** group.
+-
+-```
+- Onion Skin   [x] Onion Skin          Opacity [ 0.45 ]
+-                Show On [Active v]   Mode [Keyframes v]
+-                Keyframes Before [3]   Keyframes After [3]   Frame Step ...   Filter by Type ...
+-                > Display: Style, Fade, Follows Edit, Selected Part Only, Custom Colors
+- Motion Paths [x] Motion Paths        Bone Point [Auto v]
+-                > Display: Lines + Thickness, Frame Dots, Spacing Ticks, Keyframes, Frame Numbers, Color By, Opacity
+-                > Handles: Path Handles, Handle Size, Edit Ghost
+-                > Spin Trails: Mode, Size, Opacity, Fade, Range, Step
+-```
+-
+-| Place | What it holds | Operators |
+-|---|---|---|
+-| **Header "Animation" popover** (next to Overlays; Object and Pose Mode; hidden for Grease Pencil objects) | both blocks; the one place for settings; a read-only "Pinned: N" | none |
+-| **Sidebar > Animation tab > "Motion View"** (the old Motion tab is gone) | both blocks; a closed **Housekeeping** sub-panel (Refresh, Handles: Gizmo or Tool, cache numbers) | none (Refresh lives in Housekeeping) |
+-| **Properties > Object / Bone > Motion Paths** | header checkbox = live paths, Bone Point, a read-only hint, the sub-panels Display, Handles, Spin Trails; Blender's panels re-parented below as **Legacy Motion Paths** / **Legacy Display** holding "Live Paths Use This Range" and **Bake to Legacy Motion Paths** | only the bake |
+-| **Properties > Armature data and mesh Object > Onion Skinning** | the Onion Skin block | none |
+-
+-**Operators live where operators live** (the layout is the same list everywhere): the left tool shelf (Pose tab, Object tab, and an Animation tab panel for Object / Pose Mode) and the menus (Pose > Motion Paths inline, Object > Animation sub-menu, the right-click menu on a path point):
+-
+-```
+-   [x] Live Motion Paths   (toggle)
+-   Pin Path / Unpin Path / Clear Pins
+-   Insert Key Here / Delete Key
+-   Select All / Select None
+-   Automatic, Auto Clamped, Vector, Aligned, Free      (Set Handle Type)
+-   Bake to Legacy Motion Paths
+-```
+-
+-An entry that cannot work stays visible and disabled, and the tooltip says why ("Select a key on a motion path first", "Switch Motion Paths on first"). The Live toggle and the Bake use different icons.
+-
+-#### Legacy Motion Paths
+-
+-Blender's own motion paths are baked: they are calculated once, stored on the object and go stale. Ours are live. To keep both without two competing panels, Blender's panels become a **Legacy Motion Paths** sub-panel under ours, with its Display options under **Legacy Display**, and one operator, **Bake to Legacy Motion Paths** (the old Calculate). "Live Paths Use This Range" lets the live path follow Blender's start/end frames.
+-
+-#### Spin Trails (display only)
+-
+-A path says where a point goes, not how the object turns on the way. Spin Trails add that: **Axes** draws the paths of the tips of the local X, Y and Z axes (theme axis colours), **Bounding Box** the paths of the eight corners of the object's box (a bone's box: length by width) in the path colour. Off by default; Size, Opacity, Fade, Step, and a Range of Around Edit (the sections next to the hovered, dragged or selected key) or Whole Path. Thin, under the path and handles, never clickable, honouring the path Opacity and the Overlays and Gizmos switches. They cost nothing while Off.
+-
+-### 🧭 Mode rules
+-
+-| What | Pose Mode | Object Mode | Armature Edit Mode |
+-|---|---|---|---|
+-| Path of a selected bone | shown, editable | gone | gone |
+-| Path of a selected object | not shown | shown, editable | not shown |
+-| Pinned bone path | shown, editable | shown, display only | shown, display only |
+-| Pinned object path | shown, display only | shown, editable | shown, display only |
+-
+-A display-only path never takes a click: it is not a hit target, so it cannot swallow a click meant for something else. Its keys are drawn at half strength without their light outline, and the menu, tool shelf and sidebar entries (Delete Key, Set Handle Type, Insert Key Here, Select All) leave it alone.
+-
+-### 👻 The edit ghost, calmly
+-
+-- One yellow ghost at a time, solid (no wire), drawn **on top of** the character and the onion skins, so it is always readable.
+-- It appears when the mouse has rested on a point for 0.04 s and fades in over 0.05 s (out over 0.08 s). Sweeping across a dense path at 20 dots a second shows a ghost per dot, never more than one full and one fading. The frames 8 each side of the hovered point are prepared ahead, so the next dot's ghost is ready, and the previous ghost stays until the new one is.
+-- Moving to another point crossfades: one ghost fades in while the old one fades out.
+-- While you drag, the ghost is bound to the drag and shows the frame you are on (slipping in time follows the key); it does not flicker or duplicate.
+-- **Onion Skin Follows Edit** (on by default): while a point is settled-hovered or dragged, the onion skins are centred on that frame instead of the playhead. The change is a crossfade.
+-- Onion skins are hidden during a transform only when they would be wrong: an unkeyed channel of the subject or something it depends on changed. Posing a keyed bone or object without a new key leaves them up.
+-- Reduce Motion (Preferences > Interface) turns all fades off; things switch.
+-
+-## 3. Technical notes
+-
+-- **Why arc and timing separate cleanly.** Between two keys, each channel is a Bezier with four value control points and four time control points. The path in space depends only on the values. The frame at which each spot is reached depends only on the times. Arc gestures write values. Timing gestures write times. The handles a timing gesture touches become Free, so they are not recomputed.
+-- **Tangent handle position.** It is the path point computed with the channels at their handle values. For a location-driven point (object, root, IK control) this is the exact Bezier control polygon of the path. For a rotation-driven bone tip it is a close visual stand-in.
+-- **Native mapping (v4).** The settings blocks are two functions in `properties_animviz.py` (`draw_onion_settings`, `draw_paths_settings`), called by the viewport Animation popover, the sidebar panel and the Properties panels; the Legacy panels are the existing motion path panels with a new parent (no re-parenting hack: just `bl_parent_id`). Spin Trails are one more line batch per path in the motion path overlay, built from the cached matrices (object `bound_box`, bone length and width), under the path and handle drawing; the ghost on top is its own overlay pass with its own depth, not a clearing of shared depth (the prototype clears the depth buffer).
+-- **Native mapping.** Handles become a gizmo group in the overlay engine's motion path drawing. Selection shares the key selection flags. Drags run through the transform system, so proportional editing, snapping and axis locks come for free. Settings: the overlay switches go in `View3DOverlay`; the onion skin settings mirror the Grease Pencil onion settings on the armature; the live path settings extend `bAnimVizSettings`. Those last two are saved in the file, so they need a compatibility check with Blender before any native work.
+-- **Decided.** Shift-drag on a key slips it in time. Paths show for the selection only and rebuild live as the selection changes; "Pin Path" on a bone or object is the opt-in way to keep one.
+-- **v3 additions.** Onion skins also work for animated mesh objects (selected or pinned): a rigid object is evaluated once and only its world matrix changes per frame; an object with time-varying modifiers or animated shape keys gets per-frame vertices. A path's range grows to include its keys (up to 1000 frames beyond each end), so a key before the scene start or after Blender's range end can be grabbed. A key wins over frame dots drawn under it, whatever their distance in time from the playhead.
+-- **Open questions for the hands-on.** Whether frame dots are too small to grab on dense paths. Whether the edit ghost should be the part or the whole character. Whether gizmo-style handles ever get in the way of selecting bones.
++# 🧭 Motion View: UX proposal for the native feature
++
++## 1. Overview
++
++Motion paths become something you edit like a curve, and onion skins become something you switch on like Grease Pencil's. The idea behind every gesture is one rule: **the arc and the timing are two separate things**. Arc gestures bend the path and never change a frame number. Timing gestures slide the frame dots along the path and never bend it. The settings sit where animators already look: an Animation popover next to Overlays, the Motion Paths panel and an Onion Skinning panel that mirrors the Grease Pencil one. The v3 prototype tests these ideas by hand before anything is built natively.
++
++## 2. For the animator
++
++### 🎯 Why
++
++- Today a motion path is a picture. You look at it, then go to the Graph Editor to fix what you saw.
++- An arc problem and a timing problem look alike in curves. On the path they are easy to tell apart: the line is the arc, the dot spacing is the timing.
++- So the path should be the place where you fix both, with the mouse, in the viewport.
++
++### ✋ What you can grab
++
++```
++        handle                      handle
++          o─────────────■─────────────o          ■  key point
++                       ╱ ╲                       o  tangent handle
++            ·  ·  · ·╱     ╲· ·  ·  ·            ·  frame dot (one per frame)
++          ·        ╱         ╲        ·
++        ■                               ■
++```
++
++| You grab | Gesture | What changes | What stays |
++|---|---|---|---|
++| ■ Key point | Drag | 🏹 The pose at that key (the arc passes through the mouse) | All frame numbers |
++| ■ Key point | Shift-drag | ⏱️ The key's frame (the pose happens earlier or later) | The path |
++| ■ Key point | Ctrl-drag | 🏹 The pose slides along the existing arc | The key's frame |
++| o Tangent handle | Drag | 🏹 How the arc enters and leaves the key | All frame numbers |
++| · Frame dot | Drag along the path | ⏱️ The spacing: ease in, ease out, favour one key | The path |
++| · Frame dot | Ctrl-click | A new breakdown key | The path |
++
++- 🏹 = arc edit, ⏱️ = timing edit.
++- The handles work with any tool active, like the move gizmo. No mode to enter.
++- 📌 A path shows for what you have selected and follows the selection. "Pin Path" keeps a path on a bone or object after you select something else.
++- 👻 While you hover or drag a handle, a ghost of that body part appears at that frame. You see which hand, at which moment, you are moving.
++
++### 🎨 How it looks
++
++It borrows what Bforartists already draws, so nothing new has to be learnt:
++
++| Element | Looks like | Theme colour used |
++|---|---|---|
++| Key point | Curve control point | 3D View vertex / selected vertex |
++| Tangent handle | Curve handle, coloured by its type | Free, Auto, Vector, Aligned, Auto Clamped |
++| Under the mouse | Gizmo highlight | Gizmo Highlight |
++| Being dragged | Active gizmo | Gizmo Primary |
++| Spacing slip | Secondary gizmo | Gizmo Secondary |
++| Onion skins | Grease Pencil onion skins | Same before / after colours |
++
++A key selected on the path is the same key selected in the Dope Sheet and Graph Editor. The tangent handle on the path is the Graph Editor handle, seen in 3D.
++
++### 🗂️ Where the settings live (v4: one layout, three places)
++
++One function draws each block, so the three places cannot drift apart: `draw_onion_settings` and `draw_paths_settings`. Every property is in each place **once**, one drop-down per row, children indented under their checkbox, the cosmetic options in a collapsed **Display** group.
++
++```
++ Onion Skin   [x] Onion Skin          Opacity [ 0.45 ]
++                Show On [Active v]   Mode [Keyframes v]
++                Keyframes Before [3]   Keyframes After [3]   Frame Step ...   Filter by Type ...
++                > Display: Style, Fade, Follows Edit, Selected Part Only, Custom Colors
++ Motion Paths [x] Motion Paths        Bone Point [Auto v]
++                > Display: Lines + Thickness, Frame Dots, Spacing Ticks, Keyframes, Frame Numbers, Color By, Opacity
++                > Handles: Path Handles, Handle Size, Edit Ghost
++                > Spin Trails: Mode, Size, Opacity, Fade, Range, Step
++```
++
++| Place | What it holds | Operators |
++|---|---|---|
++| **Header "Animation" popover** (next to Overlays; Object and Pose Mode; hidden for Grease Pencil objects) | both blocks; the one place for settings; a read-only "Pinned: N" | none |
++| **Sidebar > Animation tab > "Motion View"** (the old Motion tab is gone) | both blocks; a closed **Housekeeping** sub-panel (Refresh, Handles: Gizmo or Tool, cache numbers) | none (Refresh lives in Housekeeping) |
++| **Properties > Object / Bone > Motion Paths** | header checkbox = live paths, Bone Point, a read-only hint, the sub-panels Display, Handles, Spin Trails; Blender's panels re-parented below as **Legacy Motion Paths** / **Legacy Display** holding "Live Paths Use This Range" and **Bake to Legacy Motion Paths** | only the bake |
++| **Properties > Armature data and mesh Object > Onion Skinning** | the Onion Skin block | none |
++
++**Operators live where operators live** (the layout is the same list everywhere): the left tool shelf (Pose tab, Object tab, and an Animation tab panel for Object / Pose Mode) and the menus (Pose > Motion Paths inline, Object > Animation sub-menu, the right-click menu on a path point):
++
++```
++   [x] Live Motion Paths   (toggle)
++   Pin Path / Unpin Path / Clear Pins
++   Insert Key Here / Delete Key
++   Select All / Select None
++   Automatic, Auto Clamped, Vector, Aligned, Free      (Set Handle Type)
++   Bake to Legacy Motion Paths
++```
++
++An entry that cannot work stays visible and disabled, and the tooltip says why ("Select a key on a motion path first", "Switch Motion Paths on first"). The Live toggle and the Bake use different icons.
++
++#### Legacy Motion Paths
++
++Blender's own motion paths are baked: they are calculated once, stored on the object and go stale. Ours are live. To keep both without two competing panels, Blender's panels become a **Legacy Motion Paths** sub-panel under ours, with its Display options under **Legacy Display**, and one operator of ours, **Bake to Legacy Motion Paths** (writes the live paths into the legacy ones; Blender's own Calculate / Update / Clear stay in the panel). "Live Paths Use This Range" lets the live path follow Blender's start/end frames.
++
++#### Spin Trails (display only)
++
++A path says where a point goes, not how the object turns on the way. Spin Trails add that: **Axes** draws the paths of the tips of the local X, Y and Z axes (theme axis colours), **Bounding Box** the paths of the eight corners of the object's box (a bone's box: length by width) in the path colour. Off by default; Size, Opacity, Fade, Step, and a Range of Around Edit (the sections next to the hovered, dragged or most recently selected key) or Whole Path. At most 24 paths get trails, the hovered or dragged one first; during playback they hold still. Thin, under the path and handles, never clickable, honouring the path Opacity and the Overlays and Gizmos switches. They cost nothing while Off.
++
++### 🧭 Mode rules
++
++| What | Pose Mode | Object Mode | Armature Edit Mode |
++|---|---|---|---|
++| Path of a selected bone | shown, editable | gone | gone |
++| Path of a selected object | not shown | shown, editable | not shown |
++| Pinned bone path | shown, editable | shown, display only | shown, display only |
++| Pinned object path | shown, display only | shown, editable | shown, display only |
++
++A display-only path never takes a click: it is not a hit target, so it cannot swallow a click meant for something else. Its keys are drawn at half strength without their light outline, and the menu, tool shelf and sidebar entries (Delete Key, Set Handle Type, Insert Key Here, Select All) leave it alone.
++
++### 👻 The edit ghost, calmly
++
++- One yellow ghost at a time, solid (no wire), drawn **on top of** the character and the onion skins, so it is always readable.
++- It appears when the mouse has rested on a point for 0.04 s and fades in over 0.05 s (out over 0.08 s). Sweeping across a dense path at 20 dots a second shows a ghost per dot, never more than one full and one fading. The frames 8 each side of the hovered point are prepared ahead, so the next dot's ghost is ready, and the previous ghost stays until the new one is.
++- Moving to another point crossfades: one ghost fades in while the old one fades out.
++- While you drag, the ghost is bound to the drag and shows the frame you are on (slipping in time follows the key); it does not flicker or duplicate.
++- **Onion Skin Follows Edit** (on by default): while a point is settled-hovered or dragged, the onion skins are centred on that frame instead of the playhead. The change is a crossfade.
++- Onion skins are hidden during a transform only when they would be wrong: an unkeyed channel of the subject or something it depends on changed. Posing a keyed bone or object without a new key leaves them up.
++- Reduce Motion (Preferences > Interface) turns all fades off; things switch.
++
++## 3. Technical notes
++
++- **Why arc and timing separate cleanly.** Between two keys, each channel is a Bezier with four value control points and four time control points. The path in space depends only on the values. The frame at which each spot is reached depends only on the times. Arc gestures write values. Timing gestures write times. The handles a timing gesture touches become Free, so they are not recomputed.
++- **Tangent handle position.** It is the path point computed with the channels at their handle values. For a location-driven point (object, root, IK control) this is the exact Bezier control polygon of the path. For a rotation-driven bone tip it is a close visual stand-in.
++- **Native mapping (v4).** The settings blocks are two functions in `properties_animviz.py` (`draw_onion_settings`, `draw_paths_settings`), called by the viewport Animation popover, the sidebar panel and the Properties panels; the Legacy panels are the existing motion path panels with a new parent (no re-parenting hack: just `bl_parent_id`). Spin Trails are one more line batch per path in the motion path overlay, built from the cached matrices (object `bound_box`, bone length and width), under the path and handle drawing; the ghost on top is its own overlay pass with its own depth, not a clearing of shared depth (the prototype resets the depth under the ghost's own silhouette; v4 cleared the whole depth buffer).
++- **Native mapping.** Handles become a gizmo group in the overlay engine's motion path drawing. Selection shares the key selection flags. Drags run through the transform system, so proportional editing, snapping and axis locks come for free. Settings: the overlay switches go in `View3DOverlay`; the onion skin settings mirror the Grease Pencil onion settings on the armature; the live path settings extend `bAnimVizSettings`. Those last two are saved in the file, so they need a compatibility check with Blender before any native work.
++- **Decided.** Shift-drag on a key slips it in time. Paths show for the selection only and rebuild live as the selection changes; "Pin Path" on a bone or object is the opt-in way to keep one.
++- **v3 additions.** Onion skins also work for animated mesh objects (selected or pinned): a rigid object is evaluated once and only its world matrix changes per frame; an object with time-varying modifiers or animated shape keys gets per-frame vertices. A path's range grows to include its keys (up to 1000 frames beyond each end), so a key before the scene start or after Blender's range end can be grabbed. A key wins over frame dots drawn under it, whatever their distance in time from the playhead.
++- **Open questions for the hands-on.** Whether frame dots are too small to grab on dense paths. Whether the edit ghost should be the part or the whole character. Whether gizmo-style handles ever get in the way of selecting bones.

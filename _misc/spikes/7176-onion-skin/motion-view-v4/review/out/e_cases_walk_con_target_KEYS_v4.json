@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk con_target KEYS [v4]",
+ "rows": [
+  {
+   "name": "unkeyed Copy Rotation target of the Ball rotated [KEYS]: before Y; during S..............; after-end ......YYYYYYYYYYYYYY; stale steps during 1, stale shown until 0.000 s after the end, worst error 0.0300; ends Y",
+   "ok": false,
+   "value": {
+    "during": "S..............",
+    "after": "......YYYYYYYYYYYYYY",
+    "worst": 0.029995499178767204
+   }
+  }
+ ]
+}

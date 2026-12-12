@@ -1,0 +1,80 @@
+{
+ "title": "b11 cases [patched]",
+ "rows": [
+  {
+   "name": "A only key, playhead 1: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "A only key, playhead 20: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "A only key, playhead 41: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "A only key, playhead 60: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "A only key, playhead 120: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "B hold after the first key, playhead 1: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "B hold after the first key, playhead 20: on the first key's centre pick -> Hit(Cube KEY frame 20 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "B hold after the first key, playhead 41: on the first key's centre pick -> Hit(Cube KEY frame 20 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "B hold after the first key, playhead 60: on the first key's centre pick -> Hit(Cube KEY frame 20 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "B hold after the first key, playhead 120: on the first key's centre pick -> Hit(Cube KEY frame 20 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "C moved at every key, playhead 1: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "C moved at every key, playhead 20: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "C moved at every key, playhead 41: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "C moved at every key, playhead 60: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "C moved at every key, playhead 120: on the first key's centre pick -> Hit(Cube KEY frame 1 ); a press starts KEY_MOVE ",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

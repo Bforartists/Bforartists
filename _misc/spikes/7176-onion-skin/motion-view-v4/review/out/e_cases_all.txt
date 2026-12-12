@@ -1,0 +1,74 @@
+## v4 keyed_g KEYS
+OK   G on the KEYED hips location (no Auto Key) [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'YYYYYYYYYYYYYYYYYYY', 'worst': 0.0}
+## v4 unkeyed_scale KEYS
+OK   S on the UNKEYED hips scale [KEYS]: before Y; during ...............; after-end ......YYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '......YYYYYYYYYYYYY', 'worst': 0.0}
+## v4 partly_rot KEYS
+OK   R on the hips (location keyed, rotation NOT) [KEYS]: before Y; during ...............; after-end ......YYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '......YYYYYYYYYYYYY', 'worst': 0.0}
+## v4 autokey KEYS
+OK   Auto Key: G on the keyed hips, the key inserted at release [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'YYYYYYYYYYYYYYYYYYY', 'worst': 0.0}
+## v4 autokey EVERY
+BAD  Auto Key: G on the keyed hips, the key inserted at release [EVERY]: before Y; during YYYYYYYYYYYYYYY; after-end SSSSSSSSYYYYYYYYYYY; stale steps during 0, stale shown until 0.151 s after the end, worst error 0.1111; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'SSSSSSSSYYYYYYYYYYY', 'worst': 0.11111122369766235}
+## v4 autokey_ball KEYS
+OK   Auto Key, Ball: G on the keyed location, key at release [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'YYYYYYYYYYYYYYYYYYY', 'worst': 0.0}
+## v4 autokey_ball EVERY
+OK   Auto Key, Ball: G on the keyed location, key at release [EVERY]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'YYYYYYYYYYYYYYYYYYY', 'worst': 0.0}
+## v4 ik_bone_keyed KEYS
+OK   IK control bone (keyed) moved [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'YYYYYYYYYYYYYYYYYY', 'worst': 0.0}
+## v4 ik_bone_unkeyed KEYS
+OK   IK control bone (unkeyed) moved [KEYS]: before Y; during ...............; after-end .....YYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '.....YYYYYYYYYYYYY', 'worst': 0.0}
+## v4 ik_empty KEYS
+BAD  unkeyed Empty IK target moved [KEYS]: before Y; during S..............; after-end .......YYYYYYYYYYYY; stale steps during 1, stale shown until 0.000 s after the end, worst error 0.0302; ends Y {'during': 'S..............', 'after': '.......YYYYYYYYYYYY', 'worst': 0.030213117599487305}
+## v4 parent_empty KEYS
+BAD  unkeyed parent Empty of the armature moved [KEYS]: before Y; during S..............; after-end ......YYYYYYYYYYYYY; stale steps during 1, stale shown until 0.000 s after the end, worst error 0.0200; ends Y {'during': 'S..............', 'after': '......YYYYYYYYYYYYY', 'worst': 0.02000001072883606}
+## v4 con_target KEYS
+BAD  unkeyed Copy Rotation target of the Ball rotated [KEYS]: before Y; during S..............; after-end ......YYYYYYYYYYYYYY; stale steps during 1, stale shown until 0.000 s after the end, worst error 0.0300; ends Y {'during': 'S..............', 'after': '......YYYYYYYYYYYYYY', 'worst': 0.029995499178767204}
+## v4 prop_keyed KEYS
+NOTE prop subjects: ['PLAIN ARMATURE A'] []
+OK   prop on the KEYED RightHand, hand rotated (no key) [KEYS]: before .; during ...............; after-end ........................................; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends . {'during': '...............', 'after': '........................................', 'worst': 0.0}
+## v4 prop_unkeyed KEYS
+NOTE prop subjects: ['PLAIN ARMATURE A'] []
+OK   prop on the RightHand, hips scaled (unkeyed) [KEYS]: before .; during ...............; after-end .......................................; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends . {'during': '...............', 'after': '.......................................', 'worst': 0.0}
+## v4 dep_blink KEYS
+BAD  bone clicks after a frame change, armature with an animated dependency (Damped Track to CamTarget): marked moving / drawn [('mixamorig:Neck', []), 'Y', ('mixamorig:Spine1', ['PLAIN ARMATURE A']), '.', ('mixamorig:Spine', []), 'Y'] [('mixamorig:Neck', []), 'Y', ('mixamorig:Spine1', ['PLAIN ARMATURE A']), '.', ('mixamorig:Spine', []), 'Y']
+## v4 custom_prop KEYS
+OK   unkeyed custom property 'lift' (drives Spine2 location) changed by hand [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'YYYYYYYYYYYYYYYYYYY', 'worst': 0.0}
+OK   custom property: 1 s later the drawn ghosts are Y (error 0.0) 0.0
+## v4 undo KEYS
+OK   undo in background: {'FINISHED'} 
+## v31 keyed_g KEYS
+OK   G on the KEYED hips location (no Auto Key) [KEYS]: before Y; during ...............; after-end ......YYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '......YYYYYYYYYYYYY', 'worst': 0.0}
+## v31 unkeyed_scale KEYS
+OK   S on the UNKEYED hips scale [KEYS]: before Y; during ...............; after-end .......YYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '.......YYYYYYYYYYYY', 'worst': 0.0}
+## v31 partly_rot KEYS
+OK   R on the hips (location keyed, rotation NOT) [KEYS]: before Y; during ...............; after-end ....YYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '....YYYYYYYYYYYYYY', 'worst': 0.0}
+## v31 autokey KEYS
+OK   Auto Key: G on the keyed hips, the key inserted at release [KEYS]: before Y; during ...............; after-end ....YYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '....YYYYYYYYYYYY', 'worst': 0.0}
+## v31 autokey EVERY
+OK   Auto Key: G on the keyed hips, the key inserted at release [EVERY]: before Y; during ...............; after-end ......YYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '......YYYYYYYYYYYYY', 'worst': 0.0}
+## v31 autokey_ball KEYS
+OK   Auto Key, Ball: G on the keyed location, key at release [KEYS]: before Y; during ...............; after-end ........YYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '........YYYYYYYYYYYY', 'worst': 0.0}
+## v31 autokey_ball EVERY
+OK   Auto Key, Ball: G on the keyed location, key at release [EVERY]: before Y; during ...............; after-end .......YYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '.......YYYYYYYYYYYY', 'worst': 0.0}
+## v31 ik_bone_keyed KEYS
+OK   IK control bone (keyed) moved [KEYS]: before Y; during ...............; after-end ....YYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '....YYYYYYYYYYYYYYY', 'worst': 0.0}
+## v31 ik_bone_unkeyed KEYS
+OK   IK control bone (unkeyed) moved [KEYS]: before Y; during ...............; after-end ......YYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '......YYYYYYYYYYYY', 'worst': 0.0}
+## v31 ik_empty KEYS
+OK   unkeyed Empty IK target moved [KEYS]: before Y; during ...............; after-end .....YYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '.....YYYYYYYYYYYYY', 'worst': 0.0}
+## v31 parent_empty KEYS
+OK   unkeyed parent Empty of the armature moved [KEYS]: before Y; during ...............; after-end ....YYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '....YYYYYYYYYYYYYY', 'worst': 0.0}
+## v31 con_target KEYS
+OK   unkeyed Copy Rotation target of the Ball rotated [KEYS]: before Y; during ...............; after-end .....YYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': '...............', 'after': '.....YYYYYYYYYYYYYY', 'worst': 0.0}
+## v31 prop_keyed KEYS
+NOTE prop subjects: ['PLAIN ARMATURE A'] []
+OK   prop on the KEYED RightHand, hand rotated (no key) [KEYS]: before .; during ...............; after-end ......................................; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends . {'during': '...............', 'after': '......................................', 'worst': 0.0}
+## v31 prop_unkeyed KEYS
+NOTE prop subjects: ['PLAIN ARMATURE A'] []
+OK   prop on the RightHand, hips scaled (unkeyed) [KEYS]: before .; during ...............; after-end ......................................; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends . {'during': '...............', 'after': '......................................', 'worst': 0.0}
+## v31 dep_blink KEYS
+OK   bone clicks after a frame change, armature with an animated dependency (Damped Track to CamTarget): marked moving / drawn [('mixamorig:Neck', []), 'Y', ('mixamorig:Spine1', []), 'Y', ('mixamorig:Spine', []), 'Y'] [('mixamorig:Neck', []), 'Y', ('mixamorig:Spine1', []), 'Y', ('mixamorig:Spine', []), 'Y']
+## v31 custom_prop KEYS
+OK   unkeyed custom property 'lift' (drives Spine2 location) changed by hand [KEYS]: before Y; during YYYYYYYYYYYYYYY; after-end YYYYYYYYYYYYYYYYYY; stale steps during 0, stale shown until 0.000 s after the end, worst error 0.0000; ends Y {'during': 'YYYYYYYYYYYYYYY', 'after': 'YYYYYYYYYYYYYYYYYY', 'worst': 0.0}
+OK   custom property: 1 s later the drawn ghosts are Y (error 0.0) 0.0
+## v31 undo KEYS
+OK   undo in background: {'FINISHED'} 

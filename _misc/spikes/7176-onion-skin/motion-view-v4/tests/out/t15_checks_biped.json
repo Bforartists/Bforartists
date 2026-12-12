@@ -1,0 +1,269 @@
+{
+ "title": "T15 selection, pins, key operations: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "defaults: follow selection on, nothing pinned, camera path off, Blender's range used",
+   "ok": true,
+   "value": [
+    true,
+    [],
+    false
+   ],
+   "note": ""
+  },
+  {
+   "name": "defaults: nothing selected -> no path at all",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "defaults: handles on, edit ghost while editing, gizmo route, onion skin and paths off in a fresh property group",
+   "ok": true,
+   "value": [
+    true,
+    "ACTIVE",
+    "GIZMO"
+   ],
+   "note": ""
+  },
+  {
+   "name": "select a bone: its path appears (['PLAIN ARMATURE A:mixamorig:Hips.head'])",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A:mixamorig:Hips.head"
+   ],
+   "note": ""
+  },
+  {
+   "name": "deselect: the path goes away",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Pin Path stores the selected bone",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "pinned: the path stays after the bone is deselected",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A:mixamorig:Hips.head"
+   ],
+   "note": ""
+  },
+  {
+   "name": "pinned: is_pinned says so",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Unpin: the path goes away with the selection",
+   "ok": true,
+   "value": [
+    [],
+    0
+   ],
+   "note": ""
+  },
+  {
+   "name": "two pins",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "unpin one by its X button",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Clear Pins",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Object Mode: selecting the Ball shows its path",
+   "ok": true,
+   "value": [
+    "Ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "object pin stored (no bone)",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "pinned object path stays after the Ball is deselected",
+   "ok": true,
+   "value": [
+    "Ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "object unpin removes it",
+   "ok": true,
+   "value": [
+    [],
+    0
+   ],
+   "note": ""
+  },
+  {
+   "name": "click selects the key in the runtime and in the f-curves",
+   "ok": true,
+   "value": "({('BONE', 'PLAIN ARMATURE A', 'mixamorig:Hips', 'HEAD'): {7}}, {7})",
+   "note": ""
+  },
+  {
+   "name": "shift-click adds a second key",
+   "ok": true,
+   "value": "{13, 7}",
+   "note": ""
+  },
+  {
+   "name": "shift-click on a selected key toggles it off",
+   "ok": true,
+   "value": "{7}",
+   "note": ""
+  },
+  {
+   "name": "plain click replaces the selection",
+   "ok": true,
+   "value": "{19}",
+   "note": ""
+  },
+  {
+   "name": "select all: every key of the path that is inside the shown range",
+   "ok": true,
+   "value": [
+    9,
+    9,
+    9
+   ],
+   "note": ""
+  },
+  {
+   "name": "select none (operator)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "handle_type poll is false with nothing selected",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "handle_type FREE on the two selected keys, all driving channels",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "handle_type: the other keys keep their type",
+   "ok": true,
+   "value": "{('location', 0): ('AUTO_CLAMPED', 'AUTO_CLAMPED'), ('location', 1): ('AUTO_CLAMPED', 'AUTO_CLAMPED'), ('location', 2): ('AUTO_CLAMPED', 'AUTO_CLAMPED')}",
+   "note": ""
+  },
+  {
+   "name": "handle_type FREE moved no handle",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "handle_type ALIGNED",
+   "ok": true,
+   "value": "{('location', 0): ('ALIGNED', 'ALIGNED'), ('location', 1): ('ALIGNED', 'ALIGNED'), ('location', 2): ('ALIGNED', 'ALIGNED')}",
+   "note": ""
+  },
+  {
+   "name": "handle_type AUTO_CLAMPED",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Insert Key Here: a key on every location channel at frame 16",
+   "ok": true,
+   "value": [
+    true,
+    true,
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "the inserted key is a plain KEYFRAME",
+   "ok": true,
+   "value": "{'KEYFRAME'}",
+   "note": ""
+  },
+  {
+   "name": "the path did not move where the key was inserted (m)",
+   "ok": true,
+   "value": 0.0,
+   "note": ""
+  },
+  {
+   "name": "the key is in the key list of the path",
+   "ok": true,
+   "value": [
+    1,
+    7,
+    13,
+    16,
+    19,
+    25,
+    31,
+    37,
+    43,
+    49
+   ],
+   "note": ""
+  },
+  {
+   "name": "Delete Key: the key is gone on every channel",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "Delete Key: the other keys are untouched",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "path_menu poll is false when the mouse is not on a path point",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "path_menu poll is true on a path point",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "no hidden scene left",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

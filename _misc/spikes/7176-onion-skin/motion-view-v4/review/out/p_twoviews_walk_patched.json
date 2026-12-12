@@ -1,0 +1,15 @@
+{
+ "title": "p_twoviews walk [patched]",
+ "rows": [
+  {
+   "name": "Spacing Ticks on, 25 paths, 10 redraws of each view: 0 path rebuilds, 5.5 ms per redraw; pick cache builds 1 of 10 moves",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "Spacing Ticks off, 25 paths, 10 redraws of each view: 0 path rebuilds, 5.3 ms per redraw; pick cache builds 1 of 10 moves",
+   "ok": true,
+   "value": null
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "kind": "tentacle",
+ "frames": 60,
+ "bones": 12,
+ "mesh_verts": {
+  "PLAIN MESH T12": 878
+ },
+ "fill_total_ms": 13.38839999971242,
+ "fill_ms_per_frame": 0.22313999999520698,
+ "bytes_per_frame_arm": 768.0,
+ "bytes_per_frame_mesh": 10536.0,
+ "total_mb": 0.646820068359375,
+ "max_diff_bones": 0.0,
+ "max_diff_mesh": 0.0,
+ "playhead_method": {
+  "fill_ms_per_frame": 0.22358333333158953,
+  "frame_change_post_calls": 124,
+  "depsgraph_update_post_calls": 0,
+  "unkeyed_edit_survived": false,
+  "playhead_restored": true,
+  "max_diff_vs_hidden": 0.0
+ },
+ "hidden_method": {
+  "fill_ms_per_frame": 0.22313999999520698,
+  "frame_change_post_calls": 0,
+  "depsgraph_update_post_calls": 0,
+  "note": "hidden scene: depsgraph_update_post calls come from the hidden scene's own graph and the relation rebuild of the user's scene; the add-on's handler ignores them"
+ },
+ "arm_only": {
+  "fill_ms_per_frame": 0.08487166666479122,
+  "bytes_per_frame": 768.0
+ },
+ "eviction": {
+  "budget_mb": 0.02,
+  "before_mb": 0.646820068359375,
+  "after_mb": 0.646820068359375,
+  "evicted": 0,
+  "kept_frames_sorted": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "trim_wanted": {
+  "kept": 1,
+  "cut": 59
+ },
+ "eviction_nearest": {
+  "playhead": 4,
+  "kept": 33,
+  "evicted": 27,
+  "mb_after": 0.37552642822265625,
+  "budget_mb": 0.37552642822265625
+ },
+ "fill_speed_incremental_one_frame_ms": null
+}

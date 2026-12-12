@@ -1,0 +1,14 @@
+{
+ "cost": {
+  "AXES": {
+   "build_ms_6_paths": 1.333233333222476,
+   "marks_ms_last_path": 0.5348833333300718,
+   "redraw_total_ms": 1.9622100000106002
+  },
+  "BOX": {
+   "build_ms_6_paths": 1.7615999996299554,
+   "marks_ms_last_path": 0.5975833332740876,
+   "redraw_total_ms": 1.8263199999182689
+  }
+ }
+}

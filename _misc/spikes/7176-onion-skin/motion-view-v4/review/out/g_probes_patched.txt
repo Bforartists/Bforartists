@@ -1,0 +1,21 @@
+== b9 Edit Ghost switch, window stand-in: walk [patched]: 19 rows, 0 bad
+== b11 cube first key [patched]: 12 rows, 0 bad
+== b11 cases [patched]: 15 rows, 0 bad
+== p_ghost walk [patched]: 8 rows, 0 bad
+== p_ghost rigify [patched]: 8 rows, 0 bad
+== p_objects walk [patched]: 7 rows, 0 bad
+Traceback (most recent call last):
+== p_log walk [patched]: 4 rows, 0 bad
+== p_twoviews walk [patched]: 2 rows, 0 bad
+== p_twoviews rigify [patched]: 2 rows, 0 bad
+== p_range [patched]: 4 rows, 0 bad
+== s1_show_on walk [patched]: 29 rows, 0 bad
+== s1_show_on rigify [patched]: 29 rows, 0 bad
+== s2_refill walk [patched]: 3 rows, 0 bad
+== s3_updates walk [patched]: 25 rows, 1 bad
+== s4_static [patched]: 20 rows, 3 bad
+Traceback (most recent call last):
+== s6_drag walk [patched]: 5 rows, 0 bad
+== s6_drag rigify [patched]: 5 rows, 0 bad
+== s7_undo walk [patched]: 1 rows, 0 bad
+== sig_cost rigify [patched]: 1 rows, 0 bad

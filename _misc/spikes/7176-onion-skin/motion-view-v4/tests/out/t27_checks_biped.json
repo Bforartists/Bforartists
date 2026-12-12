@@ -1,0 +1,215 @@
+{
+ "title": "T27 onion skin subjects: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "Show On = Active, armature active in Pose Mode: the character's ghosts only (['PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Ball active in Object Mode: the Ball's ghosts only, none on the character (['Ball'])",
+   "ok": true,
+   "value": [
+    "Ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "... and zero mesh frames are wanted for the character (a rigid Ball needs none): want_mesh []",
+   "ok": true,
+   "value": "set()",
+   "note": ""
+  },
+  {
+   "name": "Ball ghosts sit on the Ball's keys, not the character's: [[19, 23, 27, 31]]",
+   "ok": true,
+   "value": [
+    [
+     "Ball",
+     1.0,
+     [
+      19,
+      23,
+      27,
+      31
+     ]
+    ],
+    [
+     "PLAIN ARMATURE A",
+     1.0,
+     [
+      13,
+      19,
+      31,
+      37
+     ]
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "the character's own mesh active: the character's ghosts (['PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    "PLAIN ARMATURE A"
+   ],
+   "note": ""
+  },
+  {
+   "name": "nothing active or selected: no onion skins ([]) and zero mesh frames wanted (0)",
+   "ok": true,
+   "value": [
+    [],
+    0
+   ],
+   "note": ""
+  },
+  {
+   "name": "Ball active but not selected: no onion skins",
+   "ok": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "name": "Show On = Selected, armature and Ball selected: both (['Ball', 'PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    "Ball",
+    "PLAIN ARMATURE A"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Selected, only the Ball selected: the Ball only",
+   "ok": true,
+   "value": [
+    "Ball"
+   ],
+   "note": ""
+  },
+  {
+   "name": "a pinned bone while the Ball is active: both (the bone's armature keeps its character) (['Ball', 'PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    "Ball",
+    "PLAIN ARMATURE A"
+   ],
+   "note": ""
+  },
+  {
+   "name": "a pinned Ball while the armature is active: both (['Ball', 'PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    "Ball",
+    "PLAIN ARMATURE A"
+   ],
+   "note": ""
+  },
+  {
+   "name": "the character's ghost frames are the character's keys ([[13, 19, 31, 37]])",
+   "ok": true,
+   "value": [
+    [
+     13,
+     19,
+     31,
+     37
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "switching from the armature to the Ball crossfades: mid-fade both are drawn with partial weights {'PLAIN ARMATURE A': 0.84, 'Ball': 0.5}",
+   "ok": true,
+   "value": {
+    "PLAIN ARMATURE A": 0.84,
+    "Ball": 0.5
+   },
+   "note": ""
+  },
+  {
+   "name": "... and the subject that left wants no mesh frames (want_mesh [])",
+   "ok": true,
+   "value": "set()",
+   "note": ""
+  },
+  {
+   "name": "after the fade only the Ball is drawn",
+   "ok": true,
+   "value": [
+    [
+     "Ball",
+     1.0,
+     [
+      19,
+      23,
+      27,
+      31
+     ]
+    ],
+    [
+     "PLAIN ARMATURE A",
+     1.0,
+     [
+      13,
+      19,
+      31,
+      37
+     ]
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "a hover on a pinned path of a non-active subject can start the edit ghost (explicit hover): its frame is wanted",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "... the edit ghost frame 13 is wanted",
+   "ok": true,
+   "value": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    31,
+    37
+   ],
+   "note": ""
+  },
+  {
+   "name": "... but the character's onion skins are shown only because of the pin, not because of the hover (pin present: ['Ball', 'PLAIN ARMATURE A'])",
+   "ok": true,
+   "value": [
+    "Ball",
+    "PLAIN ARMATURE A"
+   ],
+   "note": ""
+  },
+  {
+   "name": "the picture draw (Ball active, only the Ball's onion skins) ran without an error",
+   "ok": true,
+   "value": null,
+   "note": ""
+  }
+ ]
+}

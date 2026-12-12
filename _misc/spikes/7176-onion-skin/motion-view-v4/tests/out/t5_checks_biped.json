@@ -1,0 +1,155 @@
+{
+ "title": "T5 zero cost when off: biped",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "registered, overlay off: only file-event handlers (save/load), no timer, no draw handle, no depsgraph/frame handler",
+   "ok": true,
+   "value": [
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "with the overlay off the handlers received no call during 600 frame changes",
+   "ok": true,
+   "value": [
+    {
+     "handler_calls": 0,
+     "handler_work": 0,
+     "timer_calls": 0,
+     "timer_work": 0,
+     "scans": 0
+    },
+    {
+     "handler_calls": 600,
+     "handler_work": 0,
+     "timer_calls": 252,
+     "timer_work": 1,
+     "scans": 0,
+     "fade_redraws": 252
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "no hidden scene ever created while off",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "overlay on: the handlers, timer and 2 draw handles are installed",
+   "ok": true,
+   "value": [
+    [
+     "depsgraph_update_post",
+     "on_depsgraph"
+    ],
+    [
+     "frame_change_post",
+     "on_frame"
+    ],
+    [
+     "undo_post",
+     "on_undo"
+    ],
+    [
+     "redo_post",
+     "on_undo"
+    ],
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ],
+    [
+     "timer",
+     "timer_tick"
+    ],
+    [
+     "draw",
+     "handle"
+    ],
+    [
+     "draw",
+     "handle"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "idle timer slice (nothing to do) costs little (microseconds)",
+   "ok": true,
+   "value": 7.831999998870743,
+   "note": ""
+  },
+  {
+   "name": "idle: the timer did no fill/scan work",
+   "ok": true,
+   "value": 0,
+   "note": ""
+  },
+  {
+   "name": "switched off again: back to only the file-event handlers",
+   "ok": true,
+   "value": [
+    [
+     "save_pre",
+     "on_save_pre"
+    ],
+    [
+     "save_post",
+     "on_save_post"
+    ],
+    [
+     "load_pre",
+     "on_load_pre"
+    ],
+    [
+     "load_post",
+     "on_load_post"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "name": "switched off: no hidden scene, cache dropped",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "unregistered: no handler of ours anywhere",
+   "ok": true,
+   "value": [],
+   "note": ""
+  }
+ ]
+}

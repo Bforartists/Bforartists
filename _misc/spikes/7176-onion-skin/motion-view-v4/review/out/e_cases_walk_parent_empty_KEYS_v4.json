@@ -1,0 +1,14 @@
+{
+ "title": "e_cases walk parent_empty KEYS [v4]",
+ "rows": [
+  {
+   "name": "unkeyed parent Empty of the armature moved [KEYS]: before Y; during S..............; after-end ......YYYYYYYYYYYYY; stale steps during 1, stale shown until 0.000 s after the end, worst error 0.0200; ends Y",
+   "ok": false,
+   "value": {
+    "during": "S..............",
+    "after": "......YYYYYYYYYYYYY",
+    "worst": 0.02000001072883606
+   }
+  }
+ ]
+}

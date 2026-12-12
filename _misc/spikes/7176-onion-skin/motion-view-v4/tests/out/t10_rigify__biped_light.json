@@ -1,0 +1,14 @@
+{
+ "label": "rigify__biped_light",
+ "armature": "RIG BIPED Light",
+ "bones": 222,
+ "meshes": 1,
+ "verts": 666,
+ "frames": 24,
+ "ms_per_frame_with_meshes": 0.4500125000011697,
+ "bytes_per_frame": 22200.0,
+ "mb_per_100_frames": 2.117156982421875,
+ "ms_per_frame_bones_only": 0.3369416666600955,
+ "bytes_per_frame_bones_only": 14208.0,
+ "max_diff_vs_direct": 0.0
+}
