@@ -1,0 +1,340 @@
+--- <step1>/src/puppet_native.cpp	2026-12-10 14:58:19.064992200 -0500
++++ <step1>/review/patch/src/puppet_native.cpp	2026-12-10 15:52:02.078722000 -0500
+@@ -17,6 +17,7 @@
+ 
+ #include <atomic>
+ #include <cmath>
++#include <cstdint>  // RVS1 (finding 5)
+ #include <cstring>
+ #include <memory>
+ #include <string>
+@@ -86,36 +87,66 @@
+   return r != 0;
+ }
+ 
+-double read_elem(const char *p, char f, const char *name) {
++// RVS1 (finding 5): an element is read with the size the buffer reports (itemsize), never more. The old reader took the size from the format letter only: an exporter whose itemsize is smaller
++// read past the end of its buffer, and 'l' / 'L' were a fixed 4 bytes (8 on Linux / macOS). A size that does not fit the letter is refused.
++bool elem_size_ok(char f, Py_ssize_t sz) {
++  switch (f) {
++    case 'd': return sz == 8;
++    case 'f': return sz == 4;
++    case 'q': case 'Q': case 'l': case 'L': case 'i': case 'I': case 'h': case 'H': case 'b': case 'B': return sz == 1 || sz == 2 || sz == 4 || sz == 8;
++    case '?': return sz == 1;
++    default: return false;
++  }
++}
++
++double read_elem(const char *p, char f, Py_ssize_t sz) {  // RVS1 (finding 5): sz checked by elem_size_ok before the first read
++  const bool is_signed = f == 'q' || f == 'l' || f == 'i' || f == 'h' || f == 'b';
+   switch (f) {
+     case 'd': { double v; memcpy(&v, p, 8); return v; }
+     case 'f': { float v; memcpy(&v, p, 4); return v; }
+-    case 'q': { long long v; memcpy(&v, p, 8); return (double)v; }
+-    case 'Q': { unsigned long long v; memcpy(&v, p, 8); return (double)v; }
+-    case 'l': { int v; memcpy(&v, p, 4); return (double)v; }  // C long = 32 bit on Windows; numpy int32 shows as 'l' there
+-    case 'L': { unsigned int v; memcpy(&v, p, 4); return (double)v; }
+-    case 'i': { int v; memcpy(&v, p, 4); return (double)v; }
+-    case 'I': { unsigned int v; memcpy(&v, p, 4); return (double)v; }
+-    case 'h': { short v; memcpy(&v, p, 2); return (double)v; }
+-    case 'H': { unsigned short v; memcpy(&v, p, 2); return (double)v; }
+-    case 'b': { signed char v; memcpy(&v, p, 1); return (double)v; }
+-    case 'B': { unsigned char v; memcpy(&v, p, 1); return (double)v; }
+     case '?': { unsigned char v; memcpy(&v, p, 1); return v ? 1.0 : 0.0; }
+-    default: bad(std::string(name) + ": unsupported array element type '" + f + "'");
++    default: break;
++  }
++  switch (sz) {
++    case 1: if (is_signed) { int8_t v; memcpy(&v, p, 1); return (double)v; } else { uint8_t v; memcpy(&v, p, 1); return (double)v; }
++    case 2: if (is_signed) { int16_t v; memcpy(&v, p, 2); return (double)v; } else { uint16_t v; memcpy(&v, p, 2); return (double)v; }
++    case 4: if (is_signed) { int32_t v; memcpy(&v, p, 4); return (double)v; } else { uint32_t v; memcpy(&v, p, 4); return (double)v; }
++    default: if (is_signed) { int64_t v; memcpy(&v, p, 8); return (double)v; } else { uint64_t v; memcpy(&v, p, 8); return (double)v; }
+   }
+ }
+ 
++// RVS1 (finding 1): every sequence handed in is read from an immutable SNAPSHOT (a new tuple that owns references to its items). PySequence_Fast returned a list itself; reading an item can run Python
++// code (__float__ / __index__) that empties or shrinks that list, and the stale size / borrowed items then read freed memory (access violation, proven in review/scripts/boundary_poc.py).
++struct Ref {  // RVS1 (finding 1): owned reference, released on every path (also when a C++ exception unwinds)
++  PyObject *o;
++  explicit Ref(PyObject *p) : o(p) {}
++  ~Ref() { Py_XDECREF(o); }
++  Ref(const Ref &) = delete;
++  Ref &operator=(const Ref &) = delete;
++};
++
++PyObject *snapshot(PyObject *o, const std::string &msg) {  // RVS1 (finding 1): new reference to a tuple holding the items of o, or throws
++  PyObject *t = PySequence_Tuple(o);
++  if (!t) {
++    if (PyErr_ExceptionMatches(PyExc_TypeError)) { PyErr_Clear(); fail(PyExc_TypeError, msg); }
++    throw PyFail();
++  }
++  return t;
++}
++
++PyObject *dict_items(PyObject *d) {  // RVS1 (finding 1): new reference to a private list of (key, value) tuples. PyDict_Next handed out a borrowed key / value that a key's __index__ could free by deleting the entry
++  PyObject *l = PyDict_Items(d);
++  if (!l) throw PyFail();
++  return l;
++}
++
+ void flatten(PyObject *o, std::vector<double> &out, const char *name, int depth) {
+   if (depth > 4) bad(std::string(name) + ": nesting too deep");
+   if (PyUnicode_Check(o) || PyBytes_Check(o) || PyByteArray_Check(o)) fail(PyExc_TypeError, std::string(name) + ": expected numbers");
+   if (PyFloat_Check(o) || PyLong_Check(o) || (PyNumber_Check(o) && !PySequence_Check(o))) { out.push_back(to_double(o, name)); return; }
+-  PyObject *seq = PySequence_Fast(o, (std::string(name) + ": expected a number or a sequence of numbers").c_str());
+-  if (!seq) throw PyFail();
+-  Py_ssize_t n = PySequence_Fast_GET_SIZE(seq);
+-  try {
+-    for (Py_ssize_t i = 0; i < n; i++) flatten(PySequence_Fast_GET_ITEM(seq, i), out, name, depth + 1);
+-  } catch (...) { Py_DECREF(seq); throw; }
+-  Py_DECREF(seq);
++  Ref seq(snapshot(o, std::string(name) + ": expected a number or a sequence of numbers"));  // RVS1 (finding 1): immutable snapshot
++  const Py_ssize_t n = PyTuple_GET_SIZE(seq.o);
++  for (Py_ssize_t i = 0; i < n; i++) flatten(PyTuple_GET_ITEM(seq.o, i), out, name, depth + 1);  // RVS1 (finding 1): the tuple owns its items, user code cannot change it
+ }
+ 
+ std::string shape_str(const std::vector<Py_ssize_t> &d) {
+@@ -144,15 +175,19 @@
+         f = v.format[1];
+       }
+       if (v.itemsize <= 0) bad(std::string(name) + ": bad item size");
++      if (!elem_size_ok(f, v.itemsize)) bad(std::string(name) + ": unsupported array element type '" + std::string(v.format ? v.format : "?") + "' (item size " + std::to_string((long long)v.itemsize) + ")");  // RVS1 (finding 5)
+       size_t total = 1;
+-      for (int i = 0; i < v.ndim; i++) total *= (size_t)v.shape[i];
+-      if (total > (size_t)1 << 26) bad(std::string(name) + ": array too large");
++      for (int i = 0; i < v.ndim; i++) {  // RVS1 (finding 5): checked before each product (no wrap around)
++        if (v.shape[i] < 0) bad(std::string(name) + ": bad shape");
++        if (v.shape[i] > 0 && total > ((size_t)1 << 26) / (size_t)v.shape[i]) bad(std::string(name) + ": array too large");
++        total *= (size_t)v.shape[i];
++      }
+       out.reserve(total);
+       std::vector<Py_ssize_t> idx(v.ndim, 0);
+       for (size_t k = 0; k < total; k++) {
+         const char *p = (const char *)v.buf;
+         for (int i = 0; i < v.ndim; i++) p += idx[i] * v.strides[i];
+-        out.push_back(read_elem(p, f, name));
++        out.push_back(read_elem(p, f, v.itemsize));  // RVS1 (finding 5)
+         for (int i = v.ndim - 1; i >= 0; i--) { if (++idx[i] < v.shape[i]) break; idx[i] = 0; }
+       }
+       done = true;
+@@ -242,6 +277,7 @@
+     S.kind_ball[i] = k == 0; S.is_hinge[i] = k == 1; S.is_end[i] = k == 3; S.dof_mask[i] = (k == 0 || k == 1);
+     if (S.dof_mask[i]) S.dof_joints.push_back(i);
+   }
++  if (S.dof_joints.empty()) bad("the skeleton has no ball or hinge joint (Python's solve fails on it too)");  // RVS1 (finding 3): such a skeleton reached an empty maxCoeff (read past the end)
+   // ancestors: strict ancestors from the parent array, checked against the given matrix
+   std::vector<int> depth(N, 0);
+   int maxd = 0;
+@@ -312,11 +348,15 @@
+   // ---- globals
+   puppet::Globals<D> g;
+   auto gf = [&](const char *k) { return finite_double(dget(glob, k), k); };
+-  g.NPASS = (int)gf("NPASS");
+-  if (g.NPASS < 1 || g.NPASS > 16) bad("NPASS: need 1..16");
++  auto gi = [&](const char *k, double lo, double hi) {  // RVS1 (finding 4): an integer switch is range checked BEFORE the cast (a double outside int range cast to int is undefined behaviour)
++    double x = gf(k);
++    if (x != std::floor(x) || x < lo || x > hi) bad(std::string(k) + ": need an integer in [" + std::to_string((long long)lo) + ", " + std::to_string((long long)hi) + "]");
++    return (int)x;
++  };
++  g.NPASS = gi("NPASS", 1, 16);  // RVS1 (finding 4)
+   g.STOP_KEEP = to_bool(dget(glob, "STOP_KEEP"), "STOP_KEEP"); g.STOP_ABS = gf("STOP_ABS"); g.EXPAND = to_bool(dget(glob, "EXPAND"), "EXPAND"); g.STOP_ROW_W = gf("STOP_ROW_W");
+-  g.HOLD_SKIP_SHARED = to_bool(dget(glob, "HOLD_SKIP_SHARED"), "HOLD_SKIP_SHARED"); g.HOLD_DRAGGED_W = gf("HOLD_DRAGGED_W"); g.SHARED_DRAG = (int)gf("SHARED_DRAG"); g.CHEST_HOLD_W = gf("CHEST_HOLD_W");
+-  g.CHEST_SHARE = to_bool(dget(glob, "CHEST_SHARE"), "CHEST_SHARE"); g.STOP_REL = gf("STOP_REL"); g.DCOST_TOL = gf("DCOST_TOL"); g.SW_SKIP_PINNED = (int)gf("SW_SKIP_PINNED");
++  g.HOLD_SKIP_SHARED = to_bool(dget(glob, "HOLD_SKIP_SHARED"), "HOLD_SKIP_SHARED"); g.HOLD_DRAGGED_W = gf("HOLD_DRAGGED_W"); g.SHARED_DRAG = gi("SHARED_DRAG", 0, 2); g.CHEST_HOLD_W = gf("CHEST_HOLD_W");  // RVS1 (finding 4)
++  g.CHEST_SHARE = to_bool(dget(glob, "CHEST_SHARE"), "CHEST_SHARE"); g.STOP_REL = gf("STOP_REL"); g.DCOST_TOL = gf("DCOST_TOL"); g.SW_SKIP_PINNED = gi("SW_SKIP_PINNED", -1000000, 1000000);  // RVS1 (finding 4)
+   if (PyObject *te = dget(glob, "TIE_EPS", false)) {   // optional (not in the recorded instances): see Globals::TIE_EPS
+     g.TIE_EPS = finite_double(te, "TIE_EPS");
+     if (g.TIE_EPS < 0 || g.TIE_EPS > 1e-6) bad("TIE_EPS: need 0 <= TIE_EPS <= 1e-6");
+@@ -356,6 +396,7 @@
+   catch (Unsupported &e) { im->n_errors++; PyErr_SetString(PyExc_NotImplementedError, e.what()); return nullptr; }
+   catch (std::bad_alloc &) { im->n_errors++; return PyErr_NoMemory(); }
+   catch (std::exception &e) { im->n_errors++; PyErr_SetString(PyExc_ValueError, e.what()); return nullptr; }
++  catch (...) { im->n_errors++; PyErr_SetString(PyExc_RuntimeError, "unknown C++ exception"); return nullptr; }  // RVS1 (finding 2): nothing may cross the C boundary
+   Py_BEGIN_ALLOW_THREADS
+   try {
+     res = im->sv->solve(cl);
+@@ -410,21 +451,17 @@
+   get_array(o_refP, "ref_P", {N, 3}, t); for (int i = 0; i < N; i++) cl.ref.P[i] = v3_of(t, i);
+   // pins: [(joint, xyz) | (joint, xyz, (child, t) | None)]
+   if (pins && pins != Py_None) {
+-    PyObject *seq = PySequence_Fast(pins, "pins: expected a sequence of (joint, xyz[, (child, t)])");
+-    if (!seq) throw PyFail();
+-    struct G { PyObject *s; ~G() { Py_DECREF(s); } } guard{seq};
+-    for (Py_ssize_t i = 0; i < PySequence_Fast_GET_SIZE(seq); i++) {
+-      PyObject *p = PySequence_Fast(PySequence_Fast_GET_ITEM(seq, i), "pins: each pin is a tuple (joint, xyz[, (child, t)])");
+-      if (!p) throw PyFail();
+-      G g2{p};
+-      Py_ssize_t n = PySequence_Fast_GET_SIZE(p);
++    Ref seq(snapshot(pins, "pins: expected a sequence of (joint, xyz[, (child, t)])"));  // RVS1 (finding 1): snapshots (was PySequence_Fast: the list itself)
++    for (Py_ssize_t i = 0; i < PyTuple_GET_SIZE(seq.o); i++) {
++      Ref p(snapshot(PyTuple_GET_ITEM(seq.o, i), "pins: each pin is a tuple (joint, xyz[, (child, t)])"));  // RVS1 (finding 1)
++      Py_ssize_t n = PyTuple_GET_SIZE(p.o);
+       if (n < 2 || n > 3) bad("pins: each pin needs 2 or 3 entries");
+       puppet::Call<D>::Pin pn;
+-      pn.j = to_index(PySequence_Fast_GET_ITEM(p, 0), "pin joint", 0, N);
+-      get_array(PySequence_Fast_GET_ITEM(p, 1), "pin xyz", {3}, t); pn.xyz = v3_of(t);
++      pn.j = to_index(PyTuple_GET_ITEM(p.o, 0), "pin joint", 0, N);
++      get_array(PyTuple_GET_ITEM(p.o, 1), "pin xyz", {3}, t); pn.xyz = v3_of(t);
+       pn.hasc = false; pn.c = pn.j; pn.t = 0;
+-      if (n == 3 && PySequence_Fast_GET_ITEM(p, 2) != Py_None) {
+-        get_array(PySequence_Fast_GET_ITEM(p, 2), "pin along", {2}, t);
++      if (n == 3 && PyTuple_GET_ITEM(p.o, 2) != Py_None) {
++        get_array(PyTuple_GET_ITEM(p.o, 2), "pin along", {2}, t);
+         double cc = t[0];
+         if (cc != std::floor(cc) || cc < 0 || cc >= N) bad("pin along: child joint out of range");
+         pn.hasc = true; pn.c = (int)cc; pn.t = t[1];
+@@ -434,25 +471,24 @@
+   }
+   // drag: (joint, xyz) | (joint, xyz, grab | None)
+   if (drag && drag != Py_None) {
+-    PyObject *p = PySequence_Fast(drag, "drag: expected (joint, xyz[, grab])");
+-    if (!p) throw PyFail();
+-    struct G { PyObject *s; ~G() { Py_DECREF(s); } } g2{p};
+-    Py_ssize_t n = PySequence_Fast_GET_SIZE(p);
++    Ref p(snapshot(drag, "drag: expected (joint, xyz[, grab])"));  // RVS1 (finding 1): snapshot
++    Py_ssize_t n = PyTuple_GET_SIZE(p.o);
+     if (n < 2 || n > 3) bad("drag: needs 2 or 3 entries");
+     cl.has_drag = true;
+-    cl.drag_j = to_index(PySequence_Fast_GET_ITEM(p, 0), "drag joint", 0, N);
+-    get_array(PySequence_Fast_GET_ITEM(p, 1), "drag xyz", {3}, t); cl.drag_xyz = v3_of(t);
+-    if (n == 3 && PySequence_Fast_GET_ITEM(p, 2) != Py_None) { get_array(PySequence_Fast_GET_ITEM(p, 2), "drag grab", {3}, t); cl.has_grab = true; cl.grab = v3_of(t); }
++    cl.drag_j = to_index(PyTuple_GET_ITEM(p.o, 0), "drag joint", 0, N);
++    get_array(PyTuple_GET_ITEM(p.o, 1), "drag xyz", {3}, t); cl.drag_xyz = v3_of(t);
++    if (n == 3 && PyTuple_GET_ITEM(p.o, 2) != Py_None) { get_array(PyTuple_GET_ITEM(p.o, 2), "drag grab", {3}, t); cl.has_grab = true; cl.grab = v3_of(t); }
+   }
+   std::vector<int> iv;
+   if (K(PIN_ROT)) { get_ints(K(PIN_ROT), "pin_rot", {-1}, iv, 0, N); cl.pin_rot = iv; }
+   if (K(PIN_ROT_W)) {
+     PyObject *d = K(PIN_ROT_W);
+     if (!PyDict_Check(d)) fail(PyExc_TypeError, "pin_rot_w: expected a dict {joint: 3x3 matrix}");
+-    PyObject *key, *val; Py_ssize_t pos = 0;
+-    while (PyDict_Next(d, &pos, &key, &val)) {
+-      cl.prw_j.push_back(to_index(key, "pin_rot_w joint", 0, N));
+-      get_array(val, "pin_rot_w matrix", {3, 3}, t); cl.prw_W.push_back(m3_of(t));
++    Ref items(dict_items(d));  // RVS1 (finding 1): private (key, value) list instead of PyDict_Next's borrowed references
++    for (Py_ssize_t i = 0; i < PyList_GET_SIZE(items.o); i++) {
++      PyObject *kv = PyList_GET_ITEM(items.o, i);
++      cl.prw_j.push_back(to_index(PyTuple_GET_ITEM(kv, 0), "pin_rot_w joint", 0, N));
++      get_array(PyTuple_GET_ITEM(kv, 1), "pin_rot_w matrix", {3, 3}, t); cl.prw_W.push_back(m3_of(t));
+     }
+   }
+   if (K(FROZEN)) { get_ints(K(FROZEN), "frozen", {-1}, iv, 0, N); cl.frozen = iv; }
+@@ -477,8 +513,11 @@
+   if (K(FRAME_CARRY)) {
+     PyObject *d = K(FRAME_CARRY);
+     if (!PyDict_Check(d)) fail(PyExc_TypeError, "frame_carry: expected a dict {joint: carrier joint}");
+-    PyObject *key, *val; Py_ssize_t pos = 0;
+-    while (PyDict_Next(d, &pos, &key, &val)) { cl.fc_j.push_back(to_index(key, "frame_carry joint", 0, N)); cl.fc_c.push_back(to_index(val, "frame_carry carrier", 0, N)); }
++    Ref items(dict_items(d));  // RVS1 (finding 1): private (key, value) list (a key's __index__ freed the borrowed value: access violation)
++    for (Py_ssize_t i = 0; i < PyList_GET_SIZE(items.o); i++) {
++      PyObject *kv = PyList_GET_ITEM(items.o, i);
++      cl.fc_j.push_back(to_index(PyTuple_GET_ITEM(kv, 0), "frame_carry joint", 0, N)); cl.fc_c.push_back(to_index(PyTuple_GET_ITEM(kv, 1), "frame_carry carrier", 0, N));
++    }
+   }
+   if (K(CARRY_MODE)) {
+     PyObject *s = K(CARRY_MODE);
+@@ -489,41 +528,36 @@
+   }
+   if (K(ARM_ROOTS)) { get_ints(K(ARM_ROOTS), "arm_roots", {-1}, iv, 0, N); cl.arm_roots = iv; }
+   if (K(SOFT_PINS)) {
+-    PyObject *seq = PySequence_Fast(K(SOFT_PINS), "soft_pins: expected a sequence of (joint, point, along | None, scale)");
+-    if (!seq) throw PyFail();
+-    struct G { PyObject *s; ~G() { Py_DECREF(s); } } guard{seq};
+-    for (Py_ssize_t i = 0; i < PySequence_Fast_GET_SIZE(seq); i++) {
+-      PyObject *p = PySequence_Fast(PySequence_Fast_GET_ITEM(seq, i), "soft_pins: each entry is (joint, point, along | None, scale)");
+-      if (!p) throw PyFail();
+-      G g2{p};
+-      if (PySequence_Fast_GET_SIZE(p) != 4) bad("soft_pins: each entry needs 4 items");
++    Ref seq(snapshot(K(SOFT_PINS), "soft_pins: expected a sequence of (joint, point, along | None, scale)"));  // RVS1 (finding 1): snapshots
++    for (Py_ssize_t i = 0; i < PyTuple_GET_SIZE(seq.o); i++) {
++      Ref p(snapshot(PyTuple_GET_ITEM(seq.o, i), "soft_pins: each entry is (joint, point, along | None, scale)"));  // RVS1 (finding 1)
++      if (PyTuple_GET_SIZE(p.o) != 4) bad("soft_pins: each entry needs 4 items");
+       puppet::Call<D>::SPin sp;
+-      sp.j = to_index(PySequence_Fast_GET_ITEM(p, 0), "soft pin joint", 0, N);
+-      get_array(PySequence_Fast_GET_ITEM(p, 1), "soft pin point", {3}, t); sp.pt = v3_of(t);
++      sp.j = to_index(PyTuple_GET_ITEM(p.o, 0), "soft pin joint", 0, N);
++      get_array(PyTuple_GET_ITEM(p.o, 1), "soft pin point", {3}, t); sp.pt = v3_of(t);
+       sp.hasc = false; sp.c = sp.j; sp.t = 0;
+-      if (PySequence_Fast_GET_ITEM(p, 2) != Py_None) {
+-        get_array(PySequence_Fast_GET_ITEM(p, 2), "soft pin along", {2}, t);
++      if (PyTuple_GET_ITEM(p.o, 2) != Py_None) {
++        get_array(PyTuple_GET_ITEM(p.o, 2), "soft pin along", {2}, t);
+         double cc = t[0];
+         if (cc != std::floor(cc) || cc < 0 || cc >= N) bad("soft pin along: child joint out of range");
+         sp.hasc = true; sp.c = (int)cc; sp.t = t[1];
+       }
+-      sp.s = finite_double(PySequence_Fast_GET_ITEM(p, 3), "soft pin scale");
++      sp.s = finite_double(PyTuple_GET_ITEM(p.o, 3), "soft pin scale");
+       cl.soft_pins.push_back(sp);
+     }
+   }
+   if (K(SOFT_ROT)) {
+     PyObject *d = K(SOFT_ROT);
+     if (!PyDict_Check(d)) fail(PyExc_TypeError, "soft_rot: expected a dict {joint: (3x3 matrix, scale)}");
+-    PyObject *key, *val; Py_ssize_t pos = 0;
+-    while (PyDict_Next(d, &pos, &key, &val)) {
+-      PyObject *p = PySequence_Fast(val, "soft_rot: each value is (matrix, scale)");
+-      if (!p) throw PyFail();
+-      struct G { PyObject *s; ~G() { Py_DECREF(s); } } g2{p};
+-      if (PySequence_Fast_GET_SIZE(p) != 2) bad("soft_rot: each value needs (matrix, scale)");
++    Ref items(dict_items(d));  // RVS1 (finding 1): private (key, value) list
++    for (Py_ssize_t i = 0; i < PyList_GET_SIZE(items.o); i++) {
++      PyObject *kv = PyList_GET_ITEM(items.o, i);
++      Ref p(snapshot(PyTuple_GET_ITEM(kv, 1), "soft_rot: each value is (matrix, scale)"));  // RVS1 (finding 1)
++      if (PyTuple_GET_SIZE(p.o) != 2) bad("soft_rot: each value needs (matrix, scale)");
+       puppet::Call<D>::SRot sr;
+-      sr.j = to_index(key, "soft_rot joint", 0, N);
+-      get_array(PySequence_Fast_GET_ITEM(p, 0), "soft_rot matrix", {3, 3}, t); sr.W = m3_of(t);
+-      sr.s = finite_double(PySequence_Fast_GET_ITEM(p, 1), "soft_rot scale");
++      sr.j = to_index(PyTuple_GET_ITEM(kv, 0), "soft_rot joint", 0, N);
++      get_array(PyTuple_GET_ITEM(p.o, 0), "soft_rot matrix", {3, 3}, t); sr.W = m3_of(t);
++      sr.s = finite_double(PyTuple_GET_ITEM(p.o, 1), "soft_rot scale");
+       cl.soft_rot.push_back(sr);
+     }
+   }
+@@ -541,6 +575,11 @@
+   static const char *kwlist[] = {"skeleton", "settings", "globals", nullptr};
+   PyObject *skel, *set, *glob;
+   if (!PyArg_ParseTupleAndKeywords(args, kwds, "OOO", (char **)kwlist, &skel, &set, &glob)) return -1;
++  // RVS1 (finding 2): __init__ on an object that is solving (another thread with the GIL released, or Python code run while solve() parses its arguments) deleted the Impl under the running call:
++  // use after free (access violation in review/scripts/boundary_poc.py). The object is claimed for the whole rebuild; a busy object refuses.
++  Impl *old = self->impl;
++  if (old && old->busy.test_and_set()) { PyErr_SetString(PyExc_RuntimeError, "this NativePuppetSolver is running a solve: it cannot be re-initialised now"); return -1; }
++  struct Release { Impl *im; ~Release() { if (im) im->busy.clear(); } } release{old};  // RVS1 (finding 2)
+   std::unique_ptr<Impl> im(new Impl());
+   im->busy.clear();
+   try {
+@@ -549,8 +588,11 @@
+   catch (Unsupported &e) { PyErr_SetString(PyExc_NotImplementedError, e.what()); return -1; }
+   catch (std::bad_alloc &) { PyErr_NoMemory(); return -1; }
+   catch (std::exception &e) { PyErr_SetString(PyExc_ValueError, e.what()); return -1; }
+-  delete self->impl;
++  catch (...) { PyErr_SetString(PyExc_RuntimeError, "unknown C++ exception"); return -1; }  // RVS1 (finding 2): nothing may cross the C boundary
++  if (self->impl != old) { PyErr_SetString(PyExc_RuntimeError, "NativePuppetSolver was re-initialised during its own __init__"); return -1; }  // RVS1 (finding 2): build() ran Python code
++  release.im = nullptr;  // RVS1 (finding 2): old is deleted now, never touched again
+   self->impl = im.release();
++  delete old;
+   return 0;
+ }
+ 
+@@ -581,6 +623,7 @@
+     im->sv->set_geometry(off, u);
+   } catch (PyFail &) { return nullptr; }
+   catch (std::exception &e) { PyErr_SetString(PyExc_ValueError, e.what()); return nullptr; }
++  catch (...) { PyErr_SetString(PyExc_RuntimeError, "unknown C++ exception"); return nullptr; }  // RVS1 (finding 2)
+   Py_RETURN_NONE;
+ }
+ 
+@@ -588,8 +631,11 @@
+   SolverObject *self = (SolverObject *)self_;
+   if (!self->impl || !self->impl->sv) { PyErr_SetString(PyExc_RuntimeError, "solver is not initialised"); return nullptr; }
+   Impl *im = self->impl;
++  // RVS1 (finding 2): the workspaces are resized by a running solve (another thread, GIL released): reading their sizes then is a data race. Only an idle object reports them (-1 while busy).
++  Py_ssize_t ws = -1;
++  if (!im->busy.test_and_set()) { ws = (Py_ssize_t)im->sv->workspace_bytes(); im->busy.clear(); }
+   return Py_BuildValue("{s:i,s:i,s:L,s:L,s:L,s:L,s:n}", "N", im->N, "ndof", im->sv->ndof(), "calls", im->n_calls, "iterations", im->n_iters, "errors", im->n_errors, "budget_cuts", im->n_budget_cut,
+-                       "workspace_bytes", (Py_ssize_t)im->sv->workspace_bytes());
++                       "workspace_bytes", ws);
+ }
+ 
+ PyMethodDef solver_methods[] = {

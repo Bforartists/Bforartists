@@ -1,0 +1,46 @@
+--- <step1>/shim/native_shim.py	2026-12-10 15:21:57.473914100 -0500
++++ <step1>/review/patch/shim/native_shim.py	2026-12-10 16:02:04.368226200 -0500
+@@ -10,6 +10,7 @@
+     PUPPET_NATIVE_LOG  shadow log file (default: <temp>/puppet_native_shadow.log); a summary (count, max, p99, calls over 0.01 mm, fallbacks, median times) is appended at exit and written to <log>.summary.json
+     PUPPET_NATIVE_TIE_EPS  tie rule of the first solver iteration (0 = literal port; 1e-12 = Python's rounding ties are reproduced, see REPORT)
+     PUPPET_NATIVE_LOG_CALLS  1 (default) one log line per call in shadow mode, 0 = summary only
++    PUPPET_NATIVE_BUDGET  none (default: the deadline is ignored, every native call runs to its max_iter, the result depends on its inputs only) | clock (iteration budget from the remaining time)   # RVS1 (finding 6)
+ 
+ What is patched: solve_puppet.PuppetStaged.__init__ (its make_inner factory: every inner PuppetSolver it makes is switched to a subclass whose solve() calls the native module) and puppet.Rig._make_v5_solver
+ (the "press_e+" preset returns a bare PuppetSolver: switched as well). A call the native side does not support (NotImplementedError: tol=None, prior_to, soft reach, ... ; or a ValueError / FloatingPointError for
+@@ -174,15 +175,19 @@
+ 
+ 
+ def _budget(sol, deadline):
+-    """the wall clock deadline of the Python loop turned into an iteration budget (the native code never reads the clock): remaining seconds / measured native seconds per iteration, at least 1 (Python also always does one iteration)"""
+-    if deadline is None: return None
++    """the wall clock deadline of the Python loop turned into an iteration budget (the native code never reads the clock): remaining seconds / measured native seconds per iteration, at least 1 (Python also always does one iteration)
++    RVS1 (finding 6): with PUPPET_NATIVE_BUDGET=none (the default) the deadline is ignored and the call runs to its own max_iter (40 in the staged solver: at most about 2 ms native). A budget taken from the clock
++    made the native result depend on machine load again (a call that starts late gets 1 iteration); the staged solver is bounded by max_iter anyway. PUPPET_NATIVE_BUDGET=clock = the builder's rule."""
++    if deadline is None or _ST.get("budget_mode", "none") != "clock": return None   # RVS1 (finding 6)
+     rem = deadline - time.perf_counter(); per = _ITER_S.get(sol.S.N, 1e-4)
+     return max(1, int(rem / per)) if rem > 0 else 1
+ 
+ 
+ def _fallback(reason):
+     _TOTAL["fallback"] += 1; _FALLBACK[reason] += 1
+-    if reason not in _FIRST_ERR: _FIRST_ERR[reason] = _TOTAL["calls"]
++    if reason not in _FIRST_ERR:
++        _FIRST_ERR[reason] = _TOTAL["calls"]
++        print("native_shim: Python answers a solve (first time for this reason, counted from now on): %s" % reason, flush=True)   # RVS1 (finding 7): a silent fallback (e.g. a new keyword in the window: EVERY call in Python) was only in the exit summary
+ 
+ 
+ # --------------------------------------------------------------------------------------------------------------------------------------- shadow bookkeeping
+@@ -307,8 +312,11 @@
+ def _init():
+     v = os.environ.get("PUPPET_NATIVE", "0").strip().lower()
+     if v not in ("0", "1", "shadow", "", "off", "on"): print("native_shim: unknown PUPPET_NATIVE=%r (use 0, 1 or shadow), staying at 0" % v); v = "0"
++    bm = os.environ.get("PUPPET_NATIVE_BUDGET", "none").strip().lower()   # RVS1 (finding 6)
++    if bm not in ("none", "clock"): print("native_shim: unknown PUPPET_NATIVE_BUDGET=%r (use none or clock), using none" % bm); bm = "none"
++    _ST["budget_mode"] = bm
+     m = set_mode(v or "0")
+-    if m: print("native_shim: mode %s (native %s)" % ({1: "1", 2: "shadow"}[m], getattr(_ST["native"], "BUILD", "?")), flush=True)
++    if m: print("native_shim: mode %s (native %s %s, budget %s)" % ({1: "1", 2: "shadow"}[m], getattr(_ST["native"], "BUILD", "?"), getattr(_ST["native"], "__version__", "?"), bm), flush=True)   # RVS1 (finding 6)
+     atexit.register(lambda: (write_summary() if _ST["mode"] else None))
+ 
+ 

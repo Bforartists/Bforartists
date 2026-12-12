@@ -1,0 +1,1137 @@
+[
+ {
+  "case": "baseline solve works",
+  "ok": true,
+  "info": "iters 4"
+ },
+ {
+  "case": "bad argument: root shape (4,)",
+  "ok": true,
+  "info": "ValueError: root: expected shape (3,), got (4,)"
+ },
+ {
+  "case": "bad argument: root shape (3,1)",
+  "ok": true,
+  "info": "ValueError: root: expected 1 dimension(s) (3,), got 2"
+ },
+ {
+  "case": "bad argument: rv shape (N+1,3)",
+  "ok": true,
+  "info": "ValueError: rv: expected shape (30, 3), got (31, 3)"
+ },
+ {
+  "case": "bad argument: rv transposed (3,N)",
+  "ok": true,
+  "info": "ValueError: rv: expected shape (30, 3), got (3, 30)"
+ },
+ {
+  "case": "bad argument: rv flat",
+  "ok": true,
+  "info": "ValueError: rv: expected 2 dimension(s) (30, 3), got 1"
+ },
+ {
+  "case": "bad argument: ref_rv wrong",
+  "ok": true,
+  "info": "ValueError: ref_rv: expected shape (30, 3), got (30, 2)"
+ },
+ {
+  "case": "bad argument: ref_W (N,3)",
+  "ok": true,
+  "info": "ValueError: ref_W: expected 3 dimension(s) (30, 3, 3), got 2"
+ },
+ {
+  "case": "bad argument: ref_W (N,3,3,1)",
+  "ok": true,
+  "info": "ValueError: ref_W: expected 3 dimension(s) (30, 3, 3), got 4"
+ },
+ {
+  "case": "bad argument: ref_P (N-1,3)",
+  "ok": true,
+  "info": "ValueError: ref_P: expected shape (30, 3), got (29, 3)"
+ },
+ {
+  "case": "bad argument: rv string",
+  "ok": true,
+  "info": "TypeError: rv: expected numbers"
+ },
+ {
+  "case": "bad argument: rv None",
+  "ok": true,
+  "info": "TypeError: rv: expected a number or a sequence of numbers"
+ },
+ {
+  "case": "bad argument: rv dict",
+  "ok": true,
+  "info": "ValueError: rv: expected 90 numbers for shape (30, 3), got 0"
+ },
+ {
+  "case": "bad argument: root list of strings",
+  "ok": true,
+  "info": "TypeError: root: expected numbers"
+ },
+ {
+  "case": "bad argument: rv object array",
+  "ok": true,
+  "info": "ValueError: rv: unsupported array element type 'O'"
+ },
+ {
+  "case": "bad argument: pins not a sequence",
+  "ok": true,
+  "info": "TypeError: pins: expected a sequence of (joint, xyz[, (child, t)])"
+ },
+ {
+  "case": "bad argument: pin with 1 entry",
+  "ok": true,
+  "info": "ValueError: pins: each pin needs 2 or 3 entries"
+ },
+ {
+  "case": "bad argument: pin joint N",
+  "ok": true,
+  "info": "ValueError: pin joint: index 30 out of range [0, 30)"
+ },
+ {
+  "case": "bad argument: pin joint -1",
+  "ok": true,
+  "info": "ValueError: pin joint: index -1 out of range [0, 30)"
+ },
+ {
+  "case": "bad argument: pin joint float",
+  "ok": true,
+  "info": "TypeError: pin joint: expected an integer"
+ },
+ {
+  "case": "bad argument: pin xyz (2,)",
+  "ok": true,
+  "info": "ValueError: pin xyz: expected shape (3,), got (2,)"
+ },
+ {
+  "case": "bad argument: pin xyz nan",
+  "ok": true,
+  "info": "ValueError: pin xyz: contains NaN or inf"
+ },
+ {
+  "case": "bad argument: pin along child N",
+  "ok": true,
+  "info": "ValueError: pin along: child joint out of range"
+ },
+ {
+  "case": "bad argument: pin along inf t",
+  "ok": true,
+  "info": "ValueError: pin along: contains NaN or inf"
+ },
+ {
+  "case": "bad argument: drag joint N",
+  "ok": true,
+  "info": "ValueError: drag joint: index 30 out of range [0, 30)"
+ },
+ {
+  "case": "bad argument: drag 4 entries",
+  "ok": true,
+  "info": "ValueError: drag: needs 2 or 3 entries"
+ },
+ {
+  "case": "bad argument: drag xyz inf",
+  "ok": true,
+  "info": "ValueError: drag xyz: contains NaN or inf"
+ },
+ {
+  "case": "bad argument: drag grab (2,)",
+  "ok": true,
+  "info": "ValueError: drag grab: expected shape (3,), got (2,)"
+ },
+ {
+  "case": "bad argument: drag not a tuple",
+  "ok": true,
+  "info": "TypeError: drag: expected (joint, xyz[, grab])"
+ },
+ {
+  "case": "bad keyword: pin_rot='[30]'",
+  "ok": true,
+  "info": "ValueError: pin_rot: index 30.000000 out of range [0, 30) or not an integer"
+ },
+ {
+  "case": "bad keyword: pin_rot_w='{30: array([[1., 0., 0.],\\n    '",
+  "ok": true,
+  "info": "ValueError: pin_rot_w joint: index 30 out of range [0, 30)"
+ },
+ {
+  "case": "bad keyword: frozen='[-1]'",
+  "ok": true,
+  "info": "ValueError: frozen: index -1.000000 out of range [0, 30) or not an integer"
+ },
+ {
+  "case": "bad keyword: carry_mode='foo'",
+  "ok": true,
+  "info": "ValueError: carry_mode: expected 'rigid', 'hang' or 'room'"
+ },
+ {
+  "case": "bad keyword: tol='x'",
+  "ok": true,
+  "info": "TypeError: tol: expected a number"
+ },
+ {
+  "case": "bad keyword: lam0='nan'",
+  "ok": true,
+  "info": "ValueError: lam0: not finite"
+ },
+ {
+  "case": "bad keyword: max_iter='1000000000'",
+  "ok": true,
+  "info": "ValueError: max_iter: need 0 <= max_iter <= 100000"
+ },
+ {
+  "case": "bad keyword: max_iter='-1'",
+  "ok": true,
+  "info": "ValueError: max_iter: need 0 <= max_iter <= 100000"
+ },
+ {
+  "case": "bad keyword: stop_rel='inf'",
+  "ok": true,
+  "info": "ValueError: stop_rel: not finite"
+ },
+ {
+  "case": "bad keyword: dcost='nan'",
+  "ok": true,
+  "info": "ValueError: dcost: not finite"
+ },
+ {
+  "case": "bad keyword: kscale='[1. 1. 1. 1. 1. 1. 1. 1. 1. 1.'",
+  "ok": true,
+  "info": "ValueError: kscale: expected shape (30,), got (31,)"
+ },
+ {
+  "case": "bad keyword: root_k='nan'",
+  "ok": true,
+  "info": "ValueError: root_k: not finite"
+ },
+ {
+  "case": "bad keyword: frame_carry='{30: 0}'",
+  "ok": true,
+  "info": "ValueError: frame_carry joint: index 30 out of range [0, 30)"
+ },
+ {
+  "case": "bad keyword: arm_roots='[35]'",
+  "ok": true,
+  "info": "ValueError: arm_roots: index 35.000000 out of range [0, 30) or not an integer"
+ },
+ {
+  "case": "bad keyword: soft_pins='[(0, array([0., 0., 0.]), None'",
+  "ok": true,
+  "info": "ValueError: soft_pins: each entry needs 4 items"
+ },
+ {
+  "case": "bad keyword: soft_rot='{0: (array([[1., 0.],\\n       ['",
+  "ok": true,
+  "info": "ValueError: soft_rot matrix: expected shape (3, 3), got (2, 2)"
+ },
+ {
+  "case": "bad keyword: bend_k='[[1. 1. 1.]\\n [1. 1. 1.]\\n [1. 1'",
+  "ok": true,
+  "info": "ValueError: bend_k: expected 1 dimension(s) (30,), got 2"
+ },
+ {
+  "case": "bad keyword: budget='-3'",
+  "ok": true,
+  "info": "ValueError: budget: need 0 <= budget <= 100000"
+ },
+ {
+  "case": "bad keyword: budget='1000000000'",
+  "ok": true,
+  "info": "ValueError: budget: need 0 <= budget <= 100000"
+ },
+ {
+  "case": "bad keyword: bogus_kw='1'",
+  "ok": true,
+  "info": "TypeError: this function got an unexpected keyword argument 'bogus_kw'"
+ },
+ {
+  "case": "unsupported call: prior_to given",
+  "ok": true,
+  "info": "NotImplementedError: prior_to (the polish after a blend) is not ported"
+ },
+ {
+  "case": "unsupported call: tol None",
+  "ok": true,
+  "info": "NotImplementedError: tol=None (the v3 stop rules)"
+ },
+ {
+  "case": "unsupported call: soft_reach > 0",
+  "ok": true,
+  "info": "NotImplementedError: soft_reach is not ported"
+ },
+ {
+  "case": "unsupported call: straight_k > 0",
+  "ok": true,
+  "info": "NotImplementedError: straight_k is not ported"
+ },
+ {
+  "case": "unsupported call: deadline given",
+  "ok": true,
+  "info": "ValueError: deadline: the native solver never reads the clock, pass an iteration budget (budget=)"
+ },
+ {
+  "case": "calls with no arguments / too few",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "solve() without arguments",
+  "ok": true,
+  "info": "TypeError: function missing required argument 'root' (pos 1)"
+ },
+ {
+  "case": "solve with 4 positionals",
+  "ok": true,
+  "info": "TypeError: function missing required argument 'ref_P' (pos 5)"
+ },
+ {
+  "case": "root contains nan",
+  "ok": true,
+  "info": "ValueError: root: contains NaN or inf"
+ },
+ {
+  "case": "root contains inf",
+  "ok": true,
+  "info": "ValueError: root: contains NaN or inf"
+ },
+ {
+  "case": "root contains -inf",
+  "ok": true,
+  "info": "ValueError: root: contains NaN or inf"
+ },
+ {
+  "case": "rv contains nan",
+  "ok": true,
+  "info": "ValueError: rv: contains NaN or inf"
+ },
+ {
+  "case": "rv contains inf",
+  "ok": true,
+  "info": "ValueError: rv: contains NaN or inf"
+ },
+ {
+  "case": "rv contains -inf",
+  "ok": true,
+  "info": "ValueError: rv: contains NaN or inf"
+ },
+ {
+  "case": "ref_rv contains nan",
+  "ok": true,
+  "info": "ValueError: ref_rv: contains NaN or inf"
+ },
+ {
+  "case": "ref_rv contains inf",
+  "ok": true,
+  "info": "ValueError: ref_rv: contains NaN or inf"
+ },
+ {
+  "case": "ref_rv contains -inf",
+  "ok": true,
+  "info": "ValueError: ref_rv: contains NaN or inf"
+ },
+ {
+  "case": "ref_W contains nan",
+  "ok": true,
+  "info": "ValueError: ref_W: contains NaN or inf"
+ },
+ {
+  "case": "ref_W contains inf",
+  "ok": true,
+  "info": "ValueError: ref_W: contains NaN or inf"
+ },
+ {
+  "case": "ref_W contains -inf",
+  "ok": true,
+  "info": "ValueError: ref_W: contains NaN or inf"
+ },
+ {
+  "case": "ref_P contains nan",
+  "ok": true,
+  "info": "ValueError: ref_P: contains NaN or inf"
+ },
+ {
+  "case": "ref_P contains inf",
+  "ok": true,
+  "info": "ValueError: ref_P: contains NaN or inf"
+ },
+ {
+  "case": "ref_P contains -inf",
+  "ok": true,
+  "info": "ValueError: ref_P: contains NaN or inf"
+ },
+ {
+  "case": "accepted form: lists of lists",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "accepted form: non contiguous (Fortran order)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "accepted form: read only",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "accepted form: memoryview",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "accepted form: strided view",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "accepted form: int64 array for a float input",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "constructor: skeleton entry 'N' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'N'"
+ },
+ {
+  "case": "constructor: skeleton entry 'parent' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'parent'"
+ },
+ {
+  "case": "constructor: skeleton entry 'P0' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'P0'"
+ },
+ {
+  "case": "constructor: skeleton entry 'Q' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'Q'"
+ },
+ {
+  "case": "constructor: skeleton entry 'kind' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'kind'"
+ },
+ {
+  "case": "constructor: skeleton entry 'hinge_axis_loc' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hinge_axis_loc'"
+ },
+ {
+  "case": "constructor: skeleton entry 'lo' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'lo'"
+ },
+ {
+  "case": "constructor: skeleton entry 'hi' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hi'"
+ },
+ {
+  "case": "constructor: skeleton entry 'hlo' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hlo'"
+ },
+ {
+  "case": "constructor: skeleton entry 'hhi' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hhi'"
+ },
+ {
+  "case": "constructor: skeleton entry 'anc' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'anc'"
+ },
+ {
+  "case": "constructor: skeleton entry 'rules_j' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'rules_j'"
+ },
+ {
+  "case": "constructor: skeleton entry 'rules_A' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'rules_A'"
+ },
+ {
+  "case": "constructor: skeleton entry 'rules_lo' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'rules_lo'"
+ },
+ {
+  "case": "constructor: skeleton entry 'rules_hi' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'rules_hi'"
+ },
+ {
+  "case": "constructor: skeleton entry 'rules_act' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'rules_act'"
+ },
+ {
+  "case": "constructor: skeleton entry 'off' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'off'"
+ },
+ {
+  "case": "constructor: skeleton entry 'rest_len' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'rest_len'"
+ },
+ {
+  "case": "constructor: settings entry 'prior_press' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'prior_press'"
+ },
+ {
+  "case": "constructor: settings entry 'orient_ref_press' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'orient_ref_press'"
+ },
+ {
+  "case": "constructor: settings entry 'w_pin' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'w_pin'"
+ },
+ {
+  "case": "constructor: settings entry 'w_drag' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'w_drag'"
+ },
+ {
+  "case": "constructor: settings entry 'orient_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'orient_w'"
+ },
+ {
+  "case": "constructor: settings entry 'mu' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'mu'"
+ },
+ {
+  "case": "constructor: settings entry 'lam_min' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'lam_min'"
+ },
+ {
+  "case": "constructor: settings entry 'lam_max' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'lam_max'"
+ },
+ {
+  "case": "constructor: settings entry 'max_iter' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'max_iter'"
+ },
+ {
+  "case": "constructor: settings entry 'drag_clamp' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'drag_clamp'"
+ },
+ {
+  "case": "constructor: settings entry 'hold_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hold_w'"
+ },
+ {
+  "case": "constructor: settings entry 'share_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'share_w'"
+ },
+ {
+  "case": "constructor: settings entry 'swivel_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'swivel_w'"
+ },
+ {
+  "case": "constructor: settings entry 'limit_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'limit_w'"
+ },
+ {
+  "case": "constructor: settings entry 'limit_w_hinge' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'limit_w_hinge'"
+ },
+ {
+  "case": "constructor: settings entry 'root_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'root_w'"
+ },
+ {
+  "case": "constructor: settings entry 'ori_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'ori_w'"
+ },
+ {
+  "case": "constructor: settings entry 'hpos_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hpos_w'"
+ },
+ {
+  "case": "constructor: settings entry 'dir_w' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'dir_w'"
+ },
+ {
+  "case": "constructor: settings entry 'reach_margin' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'reach_margin'"
+ },
+ {
+  "case": "constructor: settings entry 'hinge_prior' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hinge_prior'"
+ },
+ {
+  "case": "constructor: settings entry 'use_rules' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'use_rules'"
+ },
+ {
+  "case": "constructor: settings entry 'use_stiff' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'use_stiff'"
+ },
+ {
+  "case": "constructor: settings entry 'hold_dragged' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hold_dragged'"
+ },
+ {
+  "case": "constructor: settings entry 'hold_when_dragged' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hold_when_dragged'"
+ },
+ {
+  "case": "constructor: settings entry 'hold_when_pinned' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hold_when_pinned'"
+ },
+ {
+  "case": "constructor: settings entry 'use_share' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'use_share'"
+ },
+ {
+  "case": "constructor: settings entry 'use_swivel' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'use_swivel'"
+ },
+ {
+  "case": "constructor: settings entry 'swivel_constrained_only' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'swivel_constrained_only'"
+ },
+ {
+  "case": "constructor: settings entry 'soft' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'soft'"
+ },
+ {
+  "case": "constructor: settings entry 'lim_mode' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'lim_mode'"
+ },
+ {
+  "case": "constructor: settings entry 'has_pos_spring' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'has_pos_spring'"
+ },
+ {
+  "case": "constructor: settings entry 'pos_spring' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'pos_spring'"
+ },
+ {
+  "case": "constructor: settings entry 'k_all' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'k_all'"
+ },
+ {
+  "case": "constructor: settings entry 'kcol' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'kcol'"
+ },
+ {
+  "case": "constructor: settings entry 'twist_k' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'twist_k'"
+ },
+ {
+  "case": "constructor: settings entry 'orient_joints' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'orient_joints'"
+ },
+ {
+  "case": "constructor: settings entry 'hold_joints' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'hold_joints'"
+ },
+ {
+  "case": "constructor: settings entry 'tw_joints' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'tw_joints'"
+ },
+ {
+  "case": "constructor: settings entry 'share_groups_flat' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'share_groups_flat'"
+ },
+ {
+  "case": "constructor: settings entry 'share_groups_off' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'share_groups_off'"
+ },
+ {
+  "case": "constructor: settings entry 'swivel_chains' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'swivel_chains'"
+ },
+ {
+  "case": "constructor: settings entry 'cost_clamped' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'cost_clamped'"
+ },
+ {
+  "case": "constructor: globals entry 'NPASS' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'NPASS'"
+ },
+ {
+  "case": "constructor: globals entry 'STOP_KEEP' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'STOP_KEEP'"
+ },
+ {
+  "case": "constructor: globals entry 'STOP_ABS' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'STOP_ABS'"
+ },
+ {
+  "case": "constructor: globals entry 'EXPAND' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'EXPAND'"
+ },
+ {
+  "case": "constructor: globals entry 'STOP_ROW_W' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'STOP_ROW_W'"
+ },
+ {
+  "case": "constructor: globals entry 'HOLD_SKIP_SHARED' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'HOLD_SKIP_SHARED'"
+ },
+ {
+  "case": "constructor: globals entry 'HOLD_DRAGGED_W' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'HOLD_DRAGGED_W'"
+ },
+ {
+  "case": "constructor: globals entry 'SHARED_DRAG' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'SHARED_DRAG'"
+ },
+ {
+  "case": "constructor: globals entry 'CHEST_HOLD_W' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'CHEST_HOLD_W'"
+ },
+ {
+  "case": "constructor: globals entry 'CHEST_SHARE' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'CHEST_SHARE'"
+ },
+ {
+  "case": "constructor: globals entry 'STOP_REL' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'STOP_REL'"
+ },
+ {
+  "case": "constructor: globals entry 'DCOST_TOL' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'DCOST_TOL'"
+ },
+ {
+  "case": "constructor: globals entry 'SW_SKIP_PINNED' missing",
+  "ok": true,
+  "info": "ValueError: missing entry 'SW_SKIP_PINNED'"
+ },
+ {
+  "case": "constructor: N = 0",
+  "ok": true,
+  "info": "ValueError: N: need 1 <= N <= 4096"
+ },
+ {
+  "case": "constructor: N too large",
+  "ok": true,
+  "info": "ValueError: N: need 1 <= N <= 4096"
+ },
+ {
+  "case": "constructor: N does not match arrays",
+  "ok": true,
+  "info": "ValueError: parent: expected shape (29,), got (30,)"
+ },
+ {
+  "case": "constructor: parent[0] != -1",
+  "ok": true,
+  "info": "ValueError: parent[0] must be -1 (joint 0 is the root)"
+ },
+ {
+  "case": "constructor: parent after child",
+  "ok": true,
+  "info": "ValueError: parent[2] must be a joint with a smaller index (parents before children)"
+ },
+ {
+  "case": "constructor: parent out of range",
+  "ok": true,
+  "info": "ValueError: parent: index 33.000000 out of range [-1, 30) or not an integer"
+ },
+ {
+  "case": "constructor: kind 9",
+  "ok": true,
+  "info": "ValueError: kind: index 9.000000 out of range [0, 4) or not an integer"
+ },
+ {
+  "case": "constructor: anc not the ancestor matrix",
+  "ok": true,
+  "info": "ValueError: anc is not the ancestor matrix of parent (anc[t, p] = p is a strict ancestor of t)"
+ },
+ {
+  "case": "constructor: anc wrong shape",
+  "ok": true,
+  "info": "ValueError: anc: expected shape (30, 30), got (30, 29)"
+ },
+ {
+  "case": "constructor: Q NaN",
+  "ok": true,
+  "info": "ValueError: Q: contains NaN or inf"
+ },
+ {
+  "case": "constructor: P0 shape",
+  "ok": true,
+  "info": "ValueError: P0: expected shape (30, 3), got (30, 2)"
+ },
+ {
+  "case": "constructor: rules_j out of range",
+  "ok": true,
+  "info": "ValueError: rules_j: index 31.000000 out of range [0, 30) or not an integer"
+ },
+ {
+  "case": "constructor: rules arrays disagree",
+  "ok": true,
+  "info": "ValueError: rules_A: expected shape (0, 3, 3), got (7, 3, 3)"
+ },
+ {
+  "case": "constructor: limit mode 'stopsc'",
+  "ok": true,
+  "info": "NotImplementedError: limit mode other than 'stops' (v53 / stopsc / stopsr / hinge / soft)"
+ },
+ {
+  "case": "constructor: limit mode 'soft'",
+  "ok": true,
+  "info": "NotImplementedError: limit mode other than 'stops' (v53 / stopsc / stopsr / hinge / soft)"
+ },
+ {
+  "case": "constructor: soft limits off",
+  "ok": true,
+  "info": "NotImplementedError: soft_limits off (the V5.3 hard clamp)"
+ },
+ {
+  "case": "constructor: dir_w > 0",
+  "ok": true,
+  "info": "NotImplementedError: dir / ori / held position priors and the reach rule are not ported"
+ },
+ {
+  "case": "constructor: ori_w > 0",
+  "ok": true,
+  "info": "NotImplementedError: dir / ori / held position priors and the reach rule are not ported"
+ },
+ {
+  "case": "constructor: hpos_w > 0",
+  "ok": true,
+  "info": "NotImplementedError: dir / ori / held position priors and the reach rule are not ported"
+ },
+ {
+  "case": "constructor: reach_margin > 0",
+  "ok": true,
+  "info": "NotImplementedError: dir / ori / held position priors and the reach rule are not ported"
+ },
+ {
+  "case": "constructor: max_iter < 0",
+  "ok": true,
+  "info": "ValueError: max_iter: need an integer in [0, 100000]"
+ },
+ {
+  "case": "constructor: lam_min 0",
+  "ok": true,
+  "info": "ValueError: need 0 < lam_min <= lam_max"
+ },
+ {
+  "case": "constructor: mu NaN",
+  "ok": true,
+  "info": "ValueError: mu: not finite"
+ },
+ {
+  "case": "constructor: kcol wrong length",
+  "ok": true,
+  "info": "ValueError: kcol: expected shape (63,), got (3,)"
+ },
+ {
+  "case": "constructor: twist_k wrong length",
+  "ok": true,
+  "info": "ValueError: twist_k: expected shape (30,), got (32,)"
+ },
+ {
+  "case": "constructor: share group with a hinge joint",
+  "ok": true,
+  "info": "ValueError: share_groups: joint 9 is not a ball joint"
+ },
+ {
+  "case": "constructor: share group offsets do not fit",
+  "ok": true,
+  "info": "ValueError: share_groups: offsets do not fit the flat list"
+ },
+ {
+  "case": "constructor: tw_joints with a hinge",
+  "ok": true,
+  "info": "ValueError: tw_joints: joint 9 is not a ball joint"
+ },
+ {
+  "case": "constructor: swivel chain out of range",
+  "ok": true,
+  "info": "ValueError: swivel_chains: index 30.000000 out of range [0, 30) or not an integer"
+ },
+ {
+  "case": "constructor: hold_joints out of range",
+  "ok": true,
+  "info": "ValueError: hold_joints: index -2.000000 out of range [0, 30) or not an integer"
+ },
+ {
+  "case": "constructor: swivel_chains wrong shape",
+  "ok": true,
+  "info": "ValueError: swivel_chains: expected shape (n, 3), got (2, 4)"
+ },
+ {
+  "case": "constructor: EXPAND on",
+  "ok": true,
+  "info": "NotImplementedError: EXPAND (step expansion) is not ported"
+ },
+ {
+  "case": "constructor: NPASS 0",
+  "ok": true,
+  "info": "ValueError: NPASS: need 1..16"
+ },
+ {
+  "case": "constructor: not dicts",
+  "ok": true,
+  "info": "TypeError: skeleton, settings and globals must be dicts"
+ },
+ {
+  "case": "constructor: no arguments",
+  "ok": true,
+  "info": "TypeError: function missing required argument 'skeleton' (pos 1)"
+ },
+ {
+  "case": "a failed constructor leaves an object that refuses to solve",
+  "ok": true,
+  "info": "RuntimeError: solver is not initialised"
+ },
+ {
+  "case": "set_geometry wrong shape",
+  "ok": true,
+  "info": "ValueError: off: expected shape (30, 3), got (30, 2)"
+ },
+ {
+  "case": "set_geometry NaN",
+  "ok": true,
+  "info": "ValueError: off: contains NaN or inf"
+ },
+ {
+  "case": "all bones zero length (off = 0, rest_len = 0)",
+  "ok": true,
+  "info": "finite result, iters 2"
+ },
+ {
+  "case": "one bone of zero length",
+  "ok": true,
+  "info": "finite result, iters 3"
+ },
+ {
+  "case": "bones 1e12 times too long",
+  "ok": true,
+  "info": "finite result, iters 8"
+ },
+ {
+  "case": "bones 1e-12 times as long",
+  "ok": true,
+  "info": "finite result, iters 2"
+ },
+ {
+  "case": "after the degenerate geometries the original geometry gives the original result again",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "ref_W all zero",
+  "ok": true,
+  "info": "finite result, iters 4"
+ },
+ {
+  "case": "rv of 1e6 rad",
+  "ok": true,
+  "info": "finite result, iters 6"
+ },
+ {
+  "case": "drag target 1e300",
+  "ok": true,
+  "info": "exception FloatingPointError: the solve produced a non finite result (degenerate input)"
+ },
+ {
+  "case": "drag target 1e30",
+  "ok": true,
+  "info": "finite result, iters 4"
+ },
+ {
+  "case": "call with max_iter 0",
+  "ok": true,
+  "info": "finite result, iters 0"
+ },
+ {
+  "case": "call with max_iter 1",
+  "ok": true,
+  "info": "finite result, iters 1"
+ },
+ {
+  "case": "call with budget 0",
+  "ok": true,
+  "info": "finite result, iters 1"
+ },
+ {
+  "case": "call with budget 1",
+  "ok": true,
+  "info": "finite result, iters 1"
+ },
+ {
+  "case": "call with tol 0",
+  "ok": true,
+  "info": "finite result, iters 4"
+ },
+ {
+  "case": "call with tol 1e300",
+  "ok": true,
+  "info": "finite result, iters 2"
+ },
+ {
+  "case": "call with no drag no pins",
+  "ok": true,
+  "info": "finite result, iters 8"
+ },
+ {
+  "case": "max_iter=0 returns the start pose with 0 iterations",
+  "ok": true,
+  "info": "(0, 0, 0, True)"
+ },
+ {
+  "case": "budget cut: iters <= budget and deadline_hit set when cut",
+  "ok": true,
+  "info": "(3, 0, 0, False, True)"
+ },
+ {
+  "case": "skeleton with 1 joint(s): solves, finite, drag target reached",
+  "ok": true,
+  "info": "iters 2, miss 5.55e-09"
+ },
+ {
+  "case": "skeleton with 2 joint(s): solves, finite, drag target reached",
+  "ok": true,
+  "info": "iters 2, miss 2.24e-08"
+ },
+ {
+  "case": "skeleton with 3 joint(s): solves, finite, drag target reached",
+  "ok": true,
+  "info": "iters 2, miss 9.73e-08"
+ },
+ {
+  "case": "2000 solves in a row: memory steady",
+  "ok": true,
+  "info": "private bytes 87.45 MB -> 87.56 MB (+106 KB), workspace 210008 bytes constant, 275.3 us per call, series MB [87.45, 87.49, 87.49, 87.49, 87.49, 87.49, 87.49, 87.49, 87.56, 87.56]"
+ },
+ {
+  "case": "stats counters",
+  "ok": true,
+  "info": "{'N': 30, 'ndof': 66, 'calls': 2500, 'iterations': 10000, 'errors': 0, 'budget_cuts': 0, 'workspace_bytes': 210008}"
+ },
+ {
+  "case": "3000 failing calls: memory steady",
+  "ok": true,
+  "info": "+0 KB"
+ },
+ {
+  "case": "results are independent buffers (writing one does not touch the next)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "two solver objects (N=30 and N=27) interleaved give the same bytes as run apart",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "repeated identical calls give identical bytes (workspaces carry no state)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "124 + 124 recorded calls (plain / Rigify) alternated between two objects == each alone (bytes)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "import twice returns the same module",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "importlib.reload works",
+  "ok": true,
+  "info": "same module object: True, same type: True"
+ },
+ {
+  "case": "after reload: an object made before and an object made after solve identically",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "module removed from sys.modules and imported again: new module works, the old object still works",
+  "ok": true,
+  "info": "new module object: True"
+ },
+ {
+  "case": "20 reloads in a row",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "4 threads, 4 objects: wall time of 4x the work vs 1x (GIL released: well under 4x)",
+  "ok": true,
+  "info": "one thread 0.104 s, four threads each 0.112 s, wall 0.113 s -> 1.08x for 4x the work"
+ },
+ {
+  "case": "results computed in 4 threads are identical to the single thread result",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "case": "one object used by 4 threads at once: every answer is right, a concurrent call is refused with RuntimeError",
+  "ok": true,
+  "info": "{'ok': 400, 'busy': 1200, 'other': 0, 'bad': 0}"
+ },
+ {
+  "case": "a Python thread keeps running while another thread solves (GIL released)",
+  "ok": true,
+  "info": "2957187 ticks of the second thread in 0.84 s of solving"
+ }
+]

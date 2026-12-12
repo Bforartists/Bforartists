@@ -1,0 +1,15 @@
+{
+ "mode": "1",
+ "solve_calls_seen": 10939,
+ "native_answered": 10939,
+ "shadow_compared": 0,
+ "fallbacks": 0,
+ "fallback_reasons": {},
+ "native_build": [
+  "default",
+  "LDLT, symmetric product"
+ ],
+ "native_budget_cuts": 0,
+ "mean_shim_wall_us_per_native_call": 242.98865521212448,
+ "mean_c_call_us": 232.18763138859347
+}

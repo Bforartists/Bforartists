@@ -1,0 +1,20 @@
+{
+ "env": "1",
+ "mode": 0,
+ "patched": false,
+ "native_err": "ModuleNotFoundError: No module named 'puppet_native' (looked in <step1>/review/work/no_such_dir)",
+ "staged_init_is_original": true,
+ "staged_class": "PuppetStaged",
+ "inner_class": "PuppetSolver",
+ "inner2_class": "PuppetSolver",
+ "bare_class": "PuppetSolver",
+ "shim_stats": {
+  "mode": "0",
+  "solve_calls_seen": 0,
+  "native_answered": 0,
+  "shadow_compared": 0,
+  "fallbacks": 0,
+  "fallback_reasons": {},
+  "native_build": null
+ }
+}

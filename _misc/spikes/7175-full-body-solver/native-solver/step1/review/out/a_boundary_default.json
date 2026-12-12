@@ -1,0 +1,92 @@
+{
+ "control": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "ok iters 5",
+  "secs": 0.1
+ },
+ "flatten_list_cleared_by_float": {
+  "exit": 3221225477,
+  "exit_hex": "0xc0000005",
+  "out": "",
+  "secs": 0.1
+ },
+ "pin_list_cleared_by_index": {
+  "exit": 3221225477,
+  "exit_hex": "0xc0000005",
+  "out": "",
+  "secs": 0.1
+ },
+ "drag_list_cleared_by_index": {
+  "exit": 3221225477,
+  "exit_hex": "0xc0000005",
+  "out": "",
+  "secs": 0.1
+ },
+ "frame_carry_dict_entry_deleted": {
+  "exit": 3221225477,
+  "exit_hex": "0xc0000005",
+  "out": "",
+  "secs": 0.1
+ },
+ "soft_rot_dict_entry_deleted": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "returned (no crash)",
+  "secs": 0.1
+ },
+ "reinit_during_parse": {
+  "exit": 1,
+  "exit_hex": "0x1",
+  "out": "Traceback (most recent call last):\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 161, in <module>\n    if sys.argv[2] == \"--case\": case(sys.argv[3]); sys.exit(0)\n                                ~~~~^^^^^^^^^^^^^\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 85, in case\n    sv.solve([EvilF(), 0.0, 0.0], rv, rrv, rW, rP, [], (N - 1, tgt), tol=1e-4); print(\"returned (no crash)\"); return\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: vector too long",
+  "secs": 0.1
+ },
+ "reinit_from_other_thread": {
+  "exit": 3221225477,
+  "exit_hex": "0xc0000005",
+  "out": "",
+  "secs": 0.4
+ },
+ "no_rotating_joint": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "returned (2, 0, 0, False, False, 9.996001088444724e-18, 0.001)",
+  "secs": 0.1
+ },
+ "globals_huge_int": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "accepted SHARED_DRAG=1e300, SW_SKIP_PINNED=-1e300 without an error",
+  "secs": 0.1
+ },
+ "two_threads_one_object": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "['RuntimeError: this NativePuppetSolver is already running a solve in another thread', 'RuntimeError: this NativePuppetSolver is already running a solve in another thread', 'RuntimeError: this NativePuppetSolver is already running a solve in another thread', 38]",
+  "secs": 0.1
+ },
+ "parallel_objects_equal_serial": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "parallel == serial: [True, True, True, True]",
+  "secs": 0.1
+ },
+ "input_mutated_by_other_thread": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "serial repeat equal 30 / 30; with writer: results are one of the two inputs' answers (no torn read inside the solve): 1 distinct",
+  "secs": 0.7
+ },
+ "error_paths_no_leak": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "errors 12000 refcounts equal: True {'pins': 4, 'drag': 4, 'soft': 4, 'sr': 4, 'fc': 4} {'pins': 4, 'drag': 4, 'soft': 4, 'sr': 4, 'fc': 4}",
+  "secs": 0.2
+ },
+ "shutdown_with_live_solve": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "exiting with a live solve",
+  "secs": 0.3
+ }
+}

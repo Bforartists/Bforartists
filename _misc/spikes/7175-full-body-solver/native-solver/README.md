@@ -234,7 +234,7 @@ The builder's list of nine points is not in the spike folder, so the reviewer co
 
 The reviewer's recommendation is yes, start a native solver branch for the drag path, scoped to the solve path (inner solve, grab point, staged logic, session), and in parallel fix how the Live frame is built, in Python. Three build steps, in order:
 
-1. **Stand-alone Python extension module** (pybind11, nanobind or the C API, built against Bforartists' Python 3.13 and numpy 2.3) with the inner solve **including the grab point**. A drop-in for `PuppetSolver.solve` in the prototype window behind a switch, with a shadow mode that runs both and logs any difference. Proves: the same poses in real sessions, including skin drags and paths no recording covers; the real end-to-end gain (plain drag 7.7 to 2.5 ms) without rebuilding Bforartists; the call overhead.
+1. *(Done as a research record: see `step1/README.md`.)* **Stand-alone Python extension module** (pybind11, nanobind or the C API, built against Bforartists' Python 3.13 and numpy 2.3) with the inner solve **including the grab point**. A drop-in for `PuppetSolver.solve` in the prototype window behind a switch, with a shadow mode that runs both and logs any difference. Proves: the same poses in real sessions, including skin drags and paths no recording covers; the real end-to-end gain (plain drag 7.7 to 2.5 ms) without rebuilding Bforartists; the call overhead.
 2. **Port `PuppetStaged.solve` and the `DragSession` step / settle / polish / release logic** into the same module. Replace the wall-clock deadline inside the inner loop with an iteration budget decided between solves. Proves: a drag of about 1 to 2 ms; deterministic, replayable sessions (record a whole drag, replay it bit for bit); the session API the in-tree code will need.
 3. **In-tree module** under `source/blender/animrig` (Eigen, no DNA change), gtests built on a curated subset of the recorded instances (a few MB through Git LFS, tolerance 1e-6 mm, iteration count not compared), plus a bpy binding for the prototype window. Proves: it builds on all three CI platforms; it is the foundation for native rig read and write and, later, an evaluation-time hook for Live display.
 
@@ -283,6 +283,7 @@ The reviewer's low / likely / high table (median ms per step or frame; (1) nativ
 | `review/cpp/` | the review's raw-result driver `dump.cpp`, the grab-point variant (`puppet_solver_grab.hpp`, `replay_grab.cpp`, `dump_grab.cpp`), the tuned linear solve variants (`puppet_solver_fast.hpp`, `puppet_solver_fastg.hpp`, `replay_fast.cpp`, `dump_fast.cpp`) |
 | `review/scripts/` | the reviewer's scripts |
 | `review/out/` | the reviewer's result tables |
+| `step1/` | **build step 1** (the reviewed state): the stand-alone C++ module `puppet_native` (`src/`), the shim `native_shim.py` that lets the prototype window use it (modes 0 / 1 / shadow), the launcher, the review of the module with its patches and result tables; start with `step1/README.md` |
 | `NOT_INCLUDED.md` | what was left out and how to regenerate it |
 | `EDITS.md` | the edits made to the copied files |
 

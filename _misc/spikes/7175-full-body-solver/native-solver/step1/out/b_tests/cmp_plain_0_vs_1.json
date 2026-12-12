@@ -1,0 +1,207 @@
+{
+ "entries_a": 1155,
+ "entries_b": 1107,
+ "equal": 827,
+ "only_in_one": 48,
+ "only_in_one_examples": [
+  "/11_flick_tick_by_tick/foot_R 600 mm free/dist_series[1]",
+  "/11_flick_tick_by_tick/foot_R 600 mm free/jump_series[1]",
+  "/11_flick_tick_by_tick/foot_R 600 mm free/tick_ms_series[1]",
+  "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1]",
+  "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]",
+  "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]",
+  "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]",
+  "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]"
+ ],
+ "bool_or_string_diffs_non_timing": [],
+ "bool_or_string_diffs_timing_flags": [
+  [
+   "/3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_at_cancel",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_after_first_step",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_after_first_step",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_at_cancel",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_after_first_step",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_at_cancel",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_after_first_step",
+   true,
+   false
+  ],
+  [
+   "/3b_cancel_while_pending/all_were_pending",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/release/stopped_early",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/pending_before_release",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, default cap/pending_before_release",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hips 600 mm one event, feet pinned, cap 1 ms (forced)/pending_before_release",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hips 600 mm one event, feet pinned, default cap/pending_before_release",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/release/stopped_early",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/pending_before_release",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 100 mm, 3 events, cap 1 ms (forced)/release/stopped_early",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/forced_flag_true",
+   true,
+   false
+  ],
+  [
+   "/16_release_stopped_early/default_flags/hand_R 1200 mm one event, default cap",
+   true,
+   false
+  ],
+  [
+   "/17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag (hand drag)/pending_after_fade",
+   false,
+   true
+  ],
+  [
+   "/17_pin_off_mid_drag_fades/cases/foot_L pin OFF mid-drag/pending_after_fade",
+   false,
+   true
+  ],
+  [
+   "/17_pin_off_mid_drag_fades/all_pending_until_faded",
+   true,
+   false
+  ]
+ ],
+ "numeric_diffs": 258,
+ "numeric_top": [
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[0]",
+   148.1,
+   1171.2
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[0]",
+   1051.9,
+   32.5
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/miss_before_mm",
+   1051.851697965345,
+   32.532529474759826
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/largest_joint_move_at_release_mm",
+   1023.1327060842392,
+   14.8300114441191
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm",
+   184.4,
+   1171.2
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm",
+   184.4,
+   1171.2
+  ],
+  [
+   "/3b_cancel_while_pending/rows/hand_R free, 0 ticks/moved_before_cancel_mm",
+   148.14900726352988,
+   594.5492252666976
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 600 mm free/jump_series[0]",
+   148.1,
+   594.5
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 600 mm free/dist_series[0]",
+   451.9,
+   7.7
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, default cap/miss_before_mm",
+   451.85178545067316,
+   7.669395646150938
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/miss_before_mm",
+   451.85178545067316,
+   7.669395646150938
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, default cap/largest_joint_move_at_release_mm",
+   446.4117766780128,
+   2.7683938406808517
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 600 mm free/worst_joint_jump_any_event_mm",
+   152.0,
+   594.5
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 600 mm free/worst_dragged_jump_mm",
+   152.0,
+   594.5
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 600 mm hips pinned/worst_joint_jump_any_event_mm",
+   148.1,
+   560.7
+  ]
+ ]
+}

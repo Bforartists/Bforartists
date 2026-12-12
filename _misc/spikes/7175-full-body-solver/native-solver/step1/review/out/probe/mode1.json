@@ -1,0 +1,23 @@
+{
+ "env": "1",
+ "mode": 1,
+ "patched": true,
+ "native_err": null,
+ "staged_init_is_original": false,
+ "staged_class": "PuppetStaged",
+ "inner_class": "NativePuppetSolver",
+ "inner2_class": "NativePuppetSolver",
+ "bare_class": "NativePuppetSolver",
+ "shim_stats": {
+  "mode": "1",
+  "solve_calls_seen": 0,
+  "native_answered": 0,
+  "shadow_compared": 0,
+  "fallbacks": 0,
+  "fallback_reasons": {},
+  "native_build": [
+   "rvs_default",
+   "LDLT, symmetric product"
+  ]
+ }
+}
