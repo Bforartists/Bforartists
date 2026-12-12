@@ -1,0 +1,245 @@
+{
+ "kind": "tentacle",
+ "results": [
+  {
+   "test": "right-click on a joint dot goes to puppet.pie_open",
+   "ok": true,
+   "info": "puppet.pie_open"
+  },
+  {
+   "test": "it opens the pie",
+   "ok": true,
+   "info": "(['PUPPET_MT_pie'], {'FINISHED'})"
+  },
+  {
+   "test": "the joint is stored",
+   "ok": true,
+   "info": "t12.tip"
+  },
+  {
+   "test": "right-click on skin opens the pie for the section's joint",
+   "ok": true,
+   "info": "((380, 285, 't04'), 't04')"
+  },
+  {
+   "test": "right-click on empty space passes through",
+   "ok": true,
+   "info": "{'PASS_THROUGH'}"
+  },
+  {
+   "test": "double-click still goes to puppet.toggle (pin location)",
+   "ok": true,
+   "info": "('puppet.toggle', {'properties': [('what', 'PIN_LOC'), ('at_cursor', True)]})"
+  },
+  {
+   "test": "letter key P still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "letter key O still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "letter key L still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "letter key J still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "letter key U still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "letter key X still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "letter key C still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "pie has the 7 entries without a contact",
+   "ok": false,
+   "info": "['Pin location', 'Pin rotation', 'Clear this joint', 'Clear all', 'Lock joint', 'Lock stop (bend limit)', 'Lock rotation', 'Key contact here (location)', 'Key contact here (rotation)', 'End contact here  (no contact holds it on frame 1)', 'Remove contact  (no contact on frame 1)', 'Remove all contacts on this joint  (none on this joint)', 'Remove all contacts (1)']"
+  },
+  {
+   "test": "every entry has an icon",
+   "ok": true,
+   "info": "[('Pin location', 'PINNED'), ('Pin rotation', 'CON_ROTLIKE'), ('Clear this joint', 'X'), ('Clear all', 'TRASH'), ('Lock joint', 'DECORATE_LOCKED'), ('Lock stop (bend limit)', 'CON_ROTLIMIT'), ('Lock rotation', 'LOCKED'), ('Key contact here (location)', 'KEY_HLT'), ('Key contact here (rotation)', 'KEY_HLT'), ('End contact here  (no contact holds it on frame 1)', 'PAUSE'), ('Remove contact  (no contact on frame 1)', 'CANCEL'), ('Remove all contacts on this joint  (none on this joint)', 'X'), ('Remove all contacts (1)', 'TRASH')]"
+  },
+  {
+   "test": "Clear all is smaller and inside the box under 'Clear this joint', not a slot of its own",
+   "ok": true,
+   "info": "[('Pin location', 'pie'), ('Pin rotation', 'pie'), ('Clear this joint', 'pie/box/col'), ('Clear all', 'pie/box/col/col'), ('Lock joint', 'pie'), ('Lock stop (bend limit)', 'pie'), ('Lock rotation', 'pie'), ('Key contact here (location)', 'pie/box/col/col'), ('Key contact here (rotation)', 'pie/box/col/col'), ('End contact here  (no contact holds it on frame 1)', 'pie/box/col/col'), ('Remove contact  (no contact on frame 1)', 'pie/box/col/col'), ('Remove all contacts on this joint  (none on this joint)', 'pie/box/col/col'), ('Remove all contacts (1)', 'pie/box/col/col')]"
+  },
+  {
+   "test": "no label / icon on the pie title (the menu has none of its own)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "all entries carry the stored joint",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "nothing pressed at first",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "PIN_LOC on the stored joint (hover was on another joint)",
+   "ok": true,
+   "info": "{'loc': array([1.11408198, 0.        , 1.        ]), 'rot': None, 'stop': False, 'lrot': False}"
+  },
+  {
+   "test": "PIN_LOC shows pressed",
+   "ok": true,
+   "info": "[True]"
+  },
+  {
+   "test": "PIN_LOC again switches it off",
+   "ok": true,
+   "info": "None"
+  },
+  {
+   "test": "PIN_ROT on the stored joint (hover was on another joint)",
+   "ok": true,
+   "info": "{'loc': None, 'rot': array([[1., 0., 0.],\n       [0., 1., 0.],\n       [0., 0., 1.]]), 'stop': False, 'lrot': False}"
+  },
+  {
+   "test": "PIN_ROT shows pressed",
+   "ok": true,
+   "info": "[True]"
+  },
+  {
+   "test": "PIN_ROT again switches it off",
+   "ok": true,
+   "info": "None"
+  },
+  {
+   "test": "LOCK_STOP on the stored joint (hover was on another joint)",
+   "ok": true,
+   "info": "{'loc': None, 'rot': None, 'stop': True, 'lrot': False}"
+  },
+  {
+   "test": "LOCK_STOP shows pressed",
+   "ok": true,
+   "info": "[True]"
+  },
+  {
+   "test": "LOCK_STOP again switches it off",
+   "ok": true,
+   "info": "None"
+  },
+  {
+   "test": "LOCK_ROT on the stored joint (hover was on another joint)",
+   "ok": true,
+   "info": "{'loc': None, 'rot': None, 'stop': False, 'lrot': True}"
+  },
+  {
+   "test": "LOCK_ROT shows pressed",
+   "ok": true,
+   "info": "[True]"
+  },
+  {
+   "test": "LOCK_ROT again switches it off",
+   "ok": true,
+   "info": "None"
+  },
+  {
+   "test": "Auto key off: no key was written by the pie entries",
+   "ok": true,
+   "info": "({('pose.bones[\"t01\"].location', 0): 9, ('pose.bones[\"t01\"].location', 1): 9, ('pose.bones[\"t01\"].location', 2): 9, ('pose.bones[\"t01\"].rotation_quaternion', 0): 9, ('pose.bones[\"t01\"].rotation_quaternion', 1): 9, ('pose.bones[\"t01\"].rotation_quaternion', 2): 9, ('pose.bones[\"t01\"].rotation_quaternion', 3): 9, ('pose.bones[\"t01\"].scale', 0): 9, ('pose.bones[\"t01\"].scale', 1): 9, ('pose.bones[\"t01\"].scale', 2): 9, ('pose.bones[\"t02\"].location', 0): 9, ('pose.bones[\"t02\"].location', 1): 9, ('pose.bones[\"t02\"].location', 2): 9, ('pose.bones[\"t02\"].rotation_quaternion', 0): 9, ('pose.bones[\"t02\"].rotation_quaternion', 1): 9, ('pose.bones[\"t02\"].rotation_quaternion', 2): 9, ('pose.bones[\"t02\"].rotation_quaternion', 3): 9, ('pose.bones[\"t02\"].scale', 0): 9, ('pose.bones[\"t02\"].scale', 1): 9, ('pose.bones[\"t02\"].scale', 2): 9, ('pose.bones[\"t03\"].location', 0): 9, ('pose.bones[\"t03\"].location', 1): 9, ('pose.bones[\"t03\"].location', 2): 9, ('pose.bones[\"t03\"].rotation_quaternion', 0): 9, ('pose.bones[\"t03\"].rotation_quaternion', 1): 9, ('pose.bones[\"t03\"].rotation_quaternion', 2): 9, ('pose.bones[\"t03\"].rotation_quaternion', 3): 9, ('pose.bones[\"t03\"].scale', 0): 9, ('pose.bones[\"t03\"].scale', 1): 9, ('pose.bones[\"t03\"].scale', 2): 9, ('pose.bones[\"t04\"].location', 0): 9, ('pose.bones[\"t04\"].location', 1): 9, ('pose.bones[\"t04\"].location', 2): 9, ('pose.bones[\"t04\"].rotation_quaternion', 0): 9, ('pose.bones[\"t04\"].rotation_quaternion', 1): 9, ('pose.bones[\"t04\"].rotation_quaternion', 2): 9, ('pose.bones[\"t04\"].rotation_quaternion', 3): 9, ('pose.bones[\"t04\"].scale', 0): 9, ('pose.bones[\"t04\"].scale', 1): 9, ('pose.bones[\"t04\"].scale', 2): 9, ('pose.bones[\"t05\"].location', 0): 9, ('pose.bones[\"t05\"].location', 1): 9, ('pose.bones[\"t05\"].location', 2): 9, ('pose.bones[\"t05\"].rotation_quaternion', 0): 9, ('pose.bones[\"t05\"].rotation_quaternion', 1): 9, ('pose.bones[\"t05\"].rotation_quaternion', 2): 9, ('pose.bones[\"t05\"].rotation_quaternion', 3): 9, ('pose.bones[\"t05\"].scale', 0): 9, ('pose.bones[\"t05\"].scale', 1): 9, ('pose.bones[\"t05\"].scale', 2): 9, ('pose.bones[\"t06\"].location', 0): 9, ('pose.bones[\"t06\"].location', 1): 9, ('pose.bones[\"t06\"].location', 2): 9, ('pose.bones[\"t06\"].rotation_quaternion', 0): 9, ('pose.bones[\"t06\"].rotation_quaternion', 1): 9, ('pose.bones[\"t06\"].rotation_quaternion', 2): 9, ('pose.bones[\"t06\"].rotation_quaternion', 3): 9, ('pose.bones[\"t06\"].scale', 0): 9, ('pose.bones[\"t06\"].scale', 1): 9, ('pose.bones[\"t06\"].scale', 2): 9, ('pose.bones[\"t07\"].location', 0): 9, ('pose.bones[\"t07\"].location', 1): 9, ('pose.bones[\"t07\"].location', 2): 9, ('pose.bones[\"t07\"].rotation_quaternion', 0): 9, ('pose.bones[\"t07\"].rotation_quaternion', 1): 9, ('pose.bones[\"t07\"].rotation_quaternion', 2): 9, ('pose.bones[\"t07\"].rotation_quaternion', 3): 9, ('pose.bones[\"t07\"].scale', 0): 9, ('pose.bones[\"t07\"].scale', 1): 9, ('pose.bones[\"t07\"].scale', 2): 9, ('pose.bones[\"t08\"].location', 0): 9, ('pose.bones[\"t08\"].location', 1): 9, ('pose.bones[\"t08\"].location', 2): 9, ('pose.bones[\"t08\"].rotation_quaternion', 0): 9, ('pose.bones[\"t08\"].rotation_quaternion', 1): 9, ('pose.bones[\"t08\"].rotation_quaternion', 2): 9, ('pose.bones[\"t08\"].rotation_quaternion', 3): 9, ('pose.bones[\"t08\"].scale', 0): 9, ('pose.bones[\"t08\"].scale', 1): 9, ('pose.bones[\"t08\"].scale', 2): 9, ('pose.bones[\"t09\"].location', 0): 9, ('pose.bones[\"t09\"].location', 1): 9, ('pose.bones[\"t09\"].location', 2): 9, ('pose.bones[\"t09\"].rotation_quaternion', 0): 9, ('pose.bones[\"t09\"].rotation_quaternion', 1): 9, ('pose.bones[\"t09\"].rotation_quaternion', 2): 9, ('pose.bones[\"t09\"].rotation_quaternion', 3): 9, ('pose.bones[\"t09\"].scale', 0): 9, ('pose.bones[\"t09\"].scale', 1): 9, ('pose.bones[\"t09\"].scale', 2): 9, ('pose.bones[\"t10\"].location', 0): 9, ('pose.bones[\"t10\"].location', 1): 9, ('pose.bones[\"t10\"].location', 2): 9, ('pose.bones[\"t10\"].rotation_quaternion', 0): 9, ('pose.bones[\"t10\"].rotation_quaternion', 1): 9, ('pose.bones[\"t10\"].rotation_quaternion', 2): 9, ('pose.bones[\"t10\"].rotation_quaternion', 3): 9, ('pose.bones[\"t10\"].scale', 0): 9, ('pose.bones[\"t10\"].scale', 1): 9, ('pose.bones[\"t10\"].scale', 2): 9, ('pose.bones[\"t11\"].location', 0): 9, ('pose.bones[\"t11\"].location', 1): 9, ('pose.bones[\"t11\"].location', 2): 9, ('pose.bones[\"t11\"].rotation_quaternion', 0): 9, ('pose.bones[\"t11\"].rotation_quaternion', 1): 9, ('pose.bones[\"t11\"].rotation_quaternion', 2): 9, ('pose.bones[\"t11\"].rotation_quaternion', 3): 9, ('pose.bones[\"t11\"].scale', 0): 9, ('pose.bones[\"t11\"].scale', 1): 9, ('pose.bones[\"t11\"].scale', 2): 9, ('pose.bones[\"t12\"].location', 0): 9, ('pose.bones[\"t12\"].location', 1): 9, ('pose.bones[\"t12\"].location', 2): 9, ('pose.bones[\"t12\"].rotation_quaternion', 0): 9, ('pose.bones[\"t12\"].rotation_quaternion', 1): 9, ('pose.bones[\"t12\"].rotation_quaternion', 2): 9, ('pose.bones[\"t12\"].rotation_quaternion', 3): 9, ('pose.bones[\"t12\"].scale', 0): 9, ('pose.bones[\"t12\"].scale', 1): 9, ('pose.bones[\"t12\"].scale', 2): 9, ('pose.bones[\"t12\"][\"contact\"]', 0): 2}, {('pose.bones[\"t01\"].location', 0): 9, ('pose.bones[\"t01\"].location', 1): 9, ('pose.bones[\"t01\"].location', 2): 9, ('pose.bones[\"t01\"].rotation_quaternion', 0): 9, ('pose.bones[\"t01\"].rotation_quaternion', 1): 9, ('pose.bones[\"t01\"].rotation_quaternion', 2): 9, ('pose.bones[\"t01\"].rotation_quaternion', 3): 9, ('pose.bones[\"t01\"].scale', 0): 9, ('pose.bones[\"t01\"].scale', 1): 9, ('pose.bones[\"t01\"].scale', 2): 9, ('pose.bones[\"t02\"].location', 0): 9, ('pose.bones[\"t02\"].location', 1): 9, ('pose.bones[\"t02\"].location', 2): 9, ('pose.bones[\"t02\"].rotation_quaternion', 0): 9, ('pose.bones[\"t02\"].rotation_quaternion', 1): 9, ('pose.bones[\"t02\"].rotation_quaternion', 2): 9, ('pose.bones[\"t02\"].rotation_quaternion', 3): 9, ('pose.bones[\"t02\"].scale', 0): 9, ('pose.bones[\"t02\"].scale', 1): 9, ('pose.bones[\"t02\"].scale', 2): 9, ('pose.bones[\"t03\"].location', 0): 9, ('pose.bones[\"t03\"].location', 1): 9, ('pose.bones[\"t03\"].location', 2): 9, ('pose.bones[\"t03\"].rotation_quaternion', 0): 9, ('pose.bones[\"t03\"].rotation_quaternion', 1): 9, ('pose.bones[\"t03\"].rotation_quaternion', 2): 9, ('pose.bones[\"t03\"].rotation_quaternion', 3): 9, ('pose.bones[\"t03\"].scale', 0): 9, ('pose.bones[\"t03\"].scale', 1): 9, ('pose.bones[\"t03\"].scale', 2): 9, ('pose.bones[\"t04\"].location', 0): 9, ('pose.bones[\"t04\"].location', 1): 9, ('pose.bones[\"t04\"].location', 2): 9, ('pose.bones[\"t04\"].rotation_quaternion', 0): 9, ('pose.bones[\"t04\"].rotation_quaternion', 1): 9, ('pose.bones[\"t04\"].rotation_quaternion', 2): 9, ('pose.bones[\"t04\"].rotation_quaternion', 3): 9, ('pose.bones[\"t04\"].scale', 0): 9, ('pose.bones[\"t04\"].scale', 1): 9, ('pose.bones[\"t04\"].scale', 2): 9, ('pose.bones[\"t05\"].location', 0): 9, ('pose.bones[\"t05\"].location', 1): 9, ('pose.bones[\"t05\"].location', 2): 9, ('pose.bones[\"t05\"].rotation_quaternion', 0): 9, ('pose.bones[\"t05\"].rotation_quaternion', 1): 9, ('pose.bones[\"t05\"].rotation_quaternion', 2): 9, ('pose.bones[\"t05\"].rotation_quaternion', 3): 9, ('pose.bones[\"t05\"].scale', 0): 9, ('pose.bones[\"t05\"].scale', 1): 9, ('pose.bones[\"t05\"].scale', 2): 9, ('pose.bones[\"t06\"].location', 0): 9, ('pose.bones[\"t06\"].location', 1): 9, ('pose.bones[\"t06\"].location', 2): 9, ('pose.bones[\"t06\"].rotation_quaternion', 0): 9, ('pose.bones[\"t06\"].rotation_quaternion', 1): 9, ('pose.bones[\"t06\"].rotation_quaternion', 2): 9, ('pose.bones[\"t06\"].rotation_quaternion', 3): 9, ('pose.bones[\"t06\"].scale', 0): 9, ('pose.bones[\"t06\"].scale', 1): 9, ('pose.bones[\"t06\"].scale', 2): 9, ('pose.bones[\"t07\"].location', 0): 9, ('pose.bones[\"t07\"].location', 1): 9, ('pose.bones[\"t07\"].location', 2): 9, ('pose.bones[\"t07\"].rotation_quaternion', 0): 9, ('pose.bones[\"t07\"].rotation_quaternion', 1): 9, ('pose.bones[\"t07\"].rotation_quaternion', 2): 9, ('pose.bones[\"t07\"].rotation_quaternion', 3): 9, ('pose.bones[\"t07\"].scale', 0): 9, ('pose.bones[\"t07\"].scale', 1): 9, ('pose.bones[\"t07\"].scale', 2): 9, ('pose.bones[\"t08\"].location', 0): 9, ('pose.bones[\"t08\"].location', 1): 9, ('pose.bones[\"t08\"].location', 2): 9, ('pose.bones[\"t08\"].rotation_quaternion', 0): 9, ('pose.bones[\"t08\"].rotation_quaternion', 1): 9, ('pose.bones[\"t08\"].rotation_quaternion', 2): 9, ('pose.bones[\"t08\"].rotation_quaternion', 3): 9, ('pose.bones[\"t08\"].scale', 0): 9, ('pose.bones[\"t08\"].scale', 1): 9, ('pose.bones[\"t08\"].scale', 2): 9, ('pose.bones[\"t09\"].location', 0): 9, ('pose.bones[\"t09\"].location', 1): 9, ('pose.bones[\"t09\"].location', 2): 9, ('pose.bones[\"t09\"].rotation_quaternion', 0): 9, ('pose.bones[\"t09\"].rotation_quaternion', 1): 9, ('pose.bones[\"t09\"].rotation_quaternion', 2): 9, ('pose.bones[\"t09\"].rotation_quaternion', 3): 9, ('pose.bones[\"t09\"].scale', 0): 9, ('pose.bones[\"t09\"].scale', 1): 9, ('pose.bones[\"t09\"].scale', 2): 9, ('pose.bones[\"t10\"].location', 0): 9, ('pose.bones[\"t10\"].location', 1): 9, ('pose.bones[\"t10\"].location', 2): 9, ('pose.bones[\"t10\"].rotation_quaternion', 0): 9, ('pose.bones[\"t10\"].rotation_quaternion', 1): 9, ('pose.bones[\"t10\"].rotation_quaternion', 2): 9, ('pose.bones[\"t10\"].rotation_quaternion', 3): 9, ('pose.bones[\"t10\"].scale', 0): 9, ('pose.bones[\"t10\"].scale', 1): 9, ('pose.bones[\"t10\"].scale', 2): 9, ('pose.bones[\"t11\"].location', 0): 9, ('pose.bones[\"t11\"].location', 1): 9, ('pose.bones[\"t11\"].location', 2): 9, ('pose.bones[\"t11\"].rotation_quaternion', 0): 9, ('pose.bones[\"t11\"].rotation_quaternion', 1): 9, ('pose.bones[\"t11\"].rotation_quaternion', 2): 9, ('pose.bones[\"t11\"].rotation_quaternion', 3): 9, ('pose.bones[\"t11\"].scale', 0): 9, ('pose.bones[\"t11\"].scale', 1): 9, ('pose.bones[\"t11\"].scale', 2): 9, ('pose.bones[\"t12\"].location', 0): 9, ('pose.bones[\"t12\"].location', 1): 9, ('pose.bones[\"t12\"].location', 2): 9, ('pose.bones[\"t12\"].rotation_quaternion', 0): 9, ('pose.bones[\"t12\"].rotation_quaternion', 1): 9, ('pose.bones[\"t12\"].rotation_quaternion', 2): 9, ('pose.bones[\"t12\"].rotation_quaternion', 3): 9, ('pose.bones[\"t12\"].scale', 0): 9, ('pose.bones[\"t12\"].scale', 1): 9, ('pose.bones[\"t12\"].scale', 2): 9, ('pose.bones[\"t12\"][\"contact\"]', 0): 2})"
+  },
+  {
+   "test": "LOCK_JOINT: stop and rotation both on",
+   "ok": true,
+   "info": "{'loc': None, 'rot': None, 'stop': True, 'lrot': True}"
+  },
+  {
+   "test": "Lock joint shows pressed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "CLEAR_JOINT removes the joint's pins and locks",
+   "ok": true,
+   "info": "None"
+  },
+  {
+   "test": "two pins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "CLEAR_ALL removes every pin and lock",
+   "ok": true,
+   "info": "{}"
+  },
+  {
+   "test": "PIN_LOC with Auto key keys a contact from this frame (open)",
+   "ok": true,
+   "info": "[(45, None)]"
+  },
+  {
+   "test": "on its first frame: Remove contact once, no End contact here",
+   "ok": true,
+   "info": "['Pin location', 'Pin rotation', 'Clear this joint', 'Clear all', 'Lock joint', 'Lock stop (bend limit)', 'Lock rotation', 'Key contact here (location)  (already held on frame 45)', 'Key contact here (rotation)  (only Pin location on an end point)', 'End contact here  (it starts on this frame: remove it)', 'Remove contact', 'Remove all contacts on this joint', 'Remove all contacts (2)']"
+  },
+  {
+   "test": "Pin location shows pressed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "later frame inside it: End contact here and Remove contact, each once",
+   "ok": true,
+   "info": "['Pin location', 'Pin rotation', 'Clear this joint', 'Clear all', 'Lock joint', 'Lock stop (bend limit)', 'Lock rotation', 'Key contact here (location)  (already held on frame 50)', 'Key contact here (rotation)  (only Pin location on an end point)', 'End contact here', 'Remove contact', 'Remove all contacts on this joint', 'Remove all contacts (2)']"
+  },
+  {
+   "test": "End contact here (Auto key OFF) ends the contact at this frame",
+   "ok": false,
+   "info": "[(45, 51, 50)]"
+  },
+  {
+   "test": "... and does not toggle a timeless pin",
+   "ok": true,
+   "info": "({'loc': array([1.42532527, 0.25175339, 1.2882874 ]), 'rot': None, 'stop': False, 'lrot': False}, {'t12.tip'})"
+  },
+  {
+   "test": "after the end frame no contact entries",
+   "ok": false,
+   "info": "['Pin location', 'Pin rotation', 'Clear this joint', 'Clear all', 'Lock joint', 'Lock stop (bend limit)', 'Lock rotation', 'Key contact here (location)  (already held on frame 50)', 'Key contact here (rotation)  (only Pin location on an end point)', 'End contact here  (it already ends on this frame)', 'Remove contact', 'Remove all contacts on this joint', 'Remove all contacts (2)']"
+  },
+  {
+   "test": "Remove contact removes the contact and its keys",
+   "ok": true,
+   "info": "([], [])"
+  },
+  {
+   "test": "LOCK_STOP with Auto key keys a lock from this frame",
+   "ok": true,
+   "info": "[(43, None)]"
+  },
+  {
+   "test": "Lock stop shows pressed",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "failed": [
+  "pie has the 7 entries without a contact",
+  "End contact here (Auto key OFF) ends the contact at this frame",
+  "after the end frame no contact entries"
+ ]
+}

@@ -1,0 +1,2 @@
+exit 0 (fin_plain)
+exit 0 (fin_rigify)

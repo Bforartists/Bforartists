@@ -1,0 +1,182 @@
+== plain v6.3 final -> v6.4+RV64  bool/str leaves 186, differ 1; one side only 6; numeric 972, differ 250
+  DIFF /10_detail/foot_R flick/pending_at_end False -> True
+  ONLY B /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[8]
+  ONLY B /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[8]
+  ONLY B /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[8]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[4]
+  KEY /10_worst_return_error_mm 0.006678372554058809 -> 0.006678372554058809
+  KEY /8_worst_rig_moved_by_the_switch_itself_mm 0.0 -> 0.0
+== rigify v6.3 final -> v6.4+RV64 run A  bool/str leaves 210, differ 0; one side only 12; numeric 997, differ 318
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[3]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[3]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[3]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[5]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[5]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series[5]
+  ONLY B /11_flick_tick_by_tick/hips 600 mm free/dist_series[1]
+  ONLY B /11_flick_tick_by_tick/hips 600 mm free/jump_series[1]
+  ONLY B /11_flick_tick_by_tick/hips 600 mm free/tick_ms_series[1]
+  KEY /10_worst_return_error_mm 0.2013806872433899 -> 0.2013806872433899
+  KEY /8_worst_rig_moved_by_the_switch_itself_mm 0.0 -> 0.0
+== rigify v6.3 final -> v6.4+RV64 run B  bool/str leaves 210, differ 1; one side only 12; numeric 997, differ 312
+  DIFF /10_detail/head flick/pending_at_end True -> False
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[3]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[3]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[3]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series[4]
+  ONLY B /11_flick_tick_by_tick/hips 600 mm free/dist_series[1]
+  ONLY B /11_flick_tick_by_tick/hips 600 mm free/jump_series[1]
+  ONLY B /11_flick_tick_by_tick/hips 600 mm free/tick_ms_series[1]
+  KEY /10_worst_return_error_mm 0.2013806872433899 -> 0.2013806872433899
+  KEY /8_worst_rig_moved_by_the_switch_itself_mm 0.0 -> 0.0
+== rigify run A vs run B (same code: noise)  bool/str leaves 210, differ 1; one side only 6; numeric 1006, differ 324
+  DIFF /10_detail/head flick/pending_at_end True -> False
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[4]
+  ONLY B /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series[5]
+  KEY /10_worst_return_error_mm 0.2013806872433899 -> 0.2013806872433899
+  KEY /8_worst_rig_moved_by_the_switch_itself_mm 0.0 -> 0.0
+== plain Python vs native=1  bool/str leaves 186, differ 21; one side only 57; numeric 921, differ 280
+  DIFF /10_detail/foot_R flick/pending_at_end True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 100 mm, 3 events, cap 1 ms (forced)/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 600 mm one event, default cap/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, cap 1 ms (forced)/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, cap 1 ms (forced)/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, default cap/pending_before_release True -> False
+  DIFF /16_release_stopped_early/default_flags/hand_R 1200 mm one event, default cap True -> False
+  DIFF /16_release_stopped_early/forced_flag_true True -> False
+  DIFF /3b_cancel_while_pending/all_were_pending True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_at_cancel True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_at_cancel True -> False
+  DIFF /3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_at_cancel True -> False
+  ONLY A /11_flick_tick_by_tick/foot_R 600 mm free/dist_series[1]
+  ONLY A /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[1]
+  ONLY A /11_flick_tick_by_tick/foot_R 600 mm free/tick_ms_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[7]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[8]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[6]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[7]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[8]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[6]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[7]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[8]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[1]
+  ... 17 more one-side leaves
+  KEY /10_worst_return_error_mm 0.006678372554058809 -> 0.006678372554058809
+  KEY /8_worst_rig_moved_by_the_switch_itself_mm 0.0 -> 0.0
+== rigify Python vs native=1  bool/str leaves 210, differ 22; one side only 48; numeric 961, differ 339
+  DIFF /10_detail/foot_R flick/pending_at_end True -> False
+  DIFF /10_detail/head flick/pending_at_end True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 100 mm, 3 events, cap 1 ms (forced)/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hand_R 600 mm one event, default cap/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, cap 1 ms (forced)/pending_before_release True -> False
+  DIFF /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, cap 1 ms (forced)/release/stopped_early True -> False
+  DIFF /16_release_stopped_early/cases/hips 600 mm one event, feet pinned, default cap/pending_before_release True -> False
+  DIFF /16_release_stopped_early/default_flags/hand_R 1200 mm one event, default cap True -> False
+  DIFF /16_release_stopped_early/forced_flag_true True -> False
+  DIFF /3b_cancel_while_pending/all_were_pending True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_at_cancel True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_at_cancel True -> False
+  DIFF /3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_after_first_step True -> False
+  DIFF /3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_at_cancel True -> False
+  ONLY A /11_flick_tick_by_tick/foot_R 600 mm free/dist_series[1]
+  ONLY A /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[1]
+  ONLY A /11_flick_tick_by_tick/foot_R 600 mm free/tick_ms_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[6]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[6]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[5]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[1]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[2]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[3]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[4]
+  ONLY A /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[5]
+  ... 8 more one-side leaves
+  KEY /10_worst_return_error_mm 0.2013806872433899 -> 0.2013806872433899
+  KEY /8_worst_rig_moved_by_the_switch_itself_mm 0.0 -> 0.0

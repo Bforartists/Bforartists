@@ -1,0 +1,5 @@
+plain: 183 boolean/string results in both runs, 0 differ; 3 leaves exist on one side only
+rigify: 209 boolean/string results in both runs, 3 differ; 3 leaves exist on one side only
+   /10_detail/head flick/pending_at_end   v6.3 patched final run: True   v6.4 patched final run: False
+   /3b_cancel_while_pending/all_were_pending   v6.3 patched final run: True   v6.4 patched final run: False
+   /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel   v6.3 patched final run: True   v6.4 patched final run: False

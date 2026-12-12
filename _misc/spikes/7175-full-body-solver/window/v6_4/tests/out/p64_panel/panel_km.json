@@ -1,0 +1,136 @@
+{
+ "default": "MENU",
+ "items": [
+  [
+   "MENU",
+   "Context Menu"
+  ],
+  [
+   "PIE",
+   "Pie Menu"
+  ]
+ ],
+ "panel_has_right_click_prop": true,
+ "panel_label_before": [
+  "label",
+  "root",
+  "Right-click",
+  "NONE"
+ ],
+ "registered": {
+  "PUPPET_OT_context_open": true,
+  "PUPPET_OT_pie_open": true,
+  "PUPPET_OT_pie_action": true,
+  "PUPPET_MT_pie": true
+ },
+ "operators_exist": {
+  "context_open": true,
+  "pie_open": true,
+  "pie_action": true
+ },
+ "real_tool_keymaps_with_RMB_items": {
+  "Blender": {
+   "3D View Tool: Pose, Puppet Pose": []
+  },
+  "Blender addon": {
+   "3D View Tool: Pose, Puppet Pose": [
+    [
+     "puppet.context_open",
+     "RIGHTMOUSE",
+     "CLICK"
+    ],
+    [
+     "puppet.pie_open",
+     "RIGHTMOUSE",
+     "PRESS"
+    ]
+   ]
+  }
+ },
+ "keyconfig_names": [
+  "Blender",
+  "Blender addon",
+  "Blender user"
+ ],
+ "active_name": "Blender",
+ "n_keymaps_active": 109,
+ "bforartists_keymaps_RMB": {
+  "Pose": [],
+  "3D View": [],
+  "3D View Generic": [],
+  "Object Mode": [],
+  "Window": [],
+  "Screen": []
+ },
+ "ops_poll_context_open_in_background": false,
+ "menu_rows": [
+  [
+   "label",
+   "LeftFoot"
+  ],
+  [
+   "operator",
+   "Pin location"
+  ],
+  [
+   "operator",
+   "Pin rotation"
+  ],
+  [
+   "operator",
+   "Lock stop (bend limit)"
+  ],
+  [
+   "operator",
+   "Lock rotation"
+  ],
+  [
+   "operator",
+   "Lock joint"
+  ],
+  [
+   "separator",
+   ""
+  ],
+  [
+   "operator",
+   "Key contact here (location)  (already held on frame 4)"
+  ],
+  [
+   "operator",
+   "Key contact here (rotation)"
+  ],
+  [
+   "operator",
+   "End contact here"
+  ],
+  [
+   "separator",
+   ""
+  ],
+  [
+   "operator",
+   "Remove contact"
+  ],
+  [
+   "operator",
+   "Remove all contacts on this joint"
+  ],
+  [
+   "operator",
+   "Remove all contacts (3)"
+  ],
+  [
+   "separator",
+   ""
+  ],
+  [
+   "operator",
+   "Clear this joint"
+  ],
+  [
+   "operator",
+   "Clear all"
+  ]
+ ]
+}

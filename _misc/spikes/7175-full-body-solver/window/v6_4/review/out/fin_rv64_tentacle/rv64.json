@@ -1,0 +1,2850 @@
+{
+ "kind": "tentacle",
+ "code": "<work>/window/v6_4/review/run_code",
+ "checks": [
+  {
+   "test": "K0 the tool keymap exists in the key configuration with the two RMB items",
+   "ok": true,
+   "info": "[('puppet.toggle', 'C', 'PRESS', 0, 0, 0), ('puppet.toggle', 'X', 'PRESS', 0, 0, 0), ('puppet.toggle', 'U', 'PRESS', 0, 0, 0), ('puppet.toggle', 'J', 'PRESS', 0, 0, 0), ('puppet.toggle', 'L', 'PRESS', 0, 0, 0), ('puppet.toggle', 'O', 'PRESS', 0, 0, 0), ('puppet.toggle', 'P', 'PRESS', 0, 0, 0), ('puppet.hover', 'MOUSEMOVE', 'ANY', 0, 0, 0), ('puppet.drag', 'LEFTMOUSE', 'PRESS', 0, 0, 1), ('puppet.drag', 'LEFTMOUSE', 'PRESS', 0, 1, 0), ('puppet.drag', 'LEFTMOUSE', 'PRESS', 0, 0, 0), ('puppet.pie_open', 'RIGHTMOUSE', 'PRESS', 0, 0, 0), ('puppet.context_open', 'RIGHTMOUSE', 'CLICK', 0, 0, 0), ('puppet.toggle', 'LEFTMOUSE', 'DOUBLE_CLICK', 0, 0, 0)]"
+  },
+  {
+   "test": "K1 MENU dot move (0, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (2, -2)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (3, 3)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (4, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (0, -40)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (40, 25)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (0, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (2, -2)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (3, 3)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (4, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (0, -40)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (40, 25)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (0, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (2, -2)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (3, 3)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (4, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (0, -40)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (40, 25)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 PIE dot move (0, 0)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE dot move (2, -2)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE dot move (3, 3)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE dot move (4, 0)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE dot move (0, -40)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE dot move (40, 25)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE skin move (0, 0)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE skin move (2, -2)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE skin move (3, 3)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE skin move (4, 0)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE skin move (0, -40)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE skin move (40, 25)",
+   "ok": true,
+   "info": "{'press': ('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', ['FINISHED']), 'click': None, 'drag': None, 'popups': [], 'pies': ['PUPPET_MT_pie'], 'pj': 't04', 'passed': []}"
+  },
+  {
+   "test": "K1 PIE empty move (0, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'PASS_THROUGH')]}"
+  },
+  {
+   "test": "K1 PIE empty move (2, -2)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'PASS_THROUGH')]}"
+  },
+  {
+   "test": "K1 PIE empty move (3, 3)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'PASS_THROUGH')]}"
+  },
+  {
+   "test": "K1 PIE empty move (4, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'PASS_THROUGH')]}"
+  },
+  {
+   "test": "K1 PIE empty move (0, -40)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'PASS_THROUGH')]}"
+  },
+  {
+   "test": "K1 PIE empty move (40, 25)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'PASS_THROUGH')]}"
+  },
+  {
+   "test": "K1 MENU dot move (0, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (2, -2)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (3, 3)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (4, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (0, -40)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU dot move (40, 25)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (0, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (2, -2)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (3, 3)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('3D View Tool: Pose, Puppet Pose', 'puppet.context_open', ['FINISHED']), 'drag': None, 'popups': [('t04', 'NONE')], 'pies': [], 'pj': 't04', 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (4, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (0, -40)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU skin move (40, 25)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (0, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (2, -2)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (3, 3)",
+   "ok": true,
+   "info": "{'press': None, 'click': ('Pose', 'wm.call_menu', 'VIEW3D_MT_pose_context_menu'), 'drag': None, 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (4, 0)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (0, -40)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "K1 MENU empty move (40, 25)",
+   "ok": true,
+   "info": "{'press': None, 'click': None, 'drag': ('3D View', 'view3d.rotate', ''), 'popups': [], 'pies': [], 'pj': None, 'passed': [('3D View Tool: Pose, Puppet Pose', 'puppet.pie_open', 'poll false')]}"
+  },
+  {
+   "test": "M1 popup title is the joint name, no icon",
+   "ok": true,
+   "info": "('t04', 'NONE')"
+  },
+  {
+   "test": "M2 the draw adds no second title label (Blender draws title= as the first row)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "M3 13 entries, 3 separators, all puppet.pie_action with the stored joint",
+   "ok": true,
+   "info": "(13, 3)"
+  },
+  {
+   "test": "M4 no sub-menu (no layout.menu rows)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "H1 switching Right-click clears the written status hint so the next hover writes the new one",
+   "ok": true,
+   "info": "(False, False)"
+  },
+  {
+   "test": "H2 hint texts",
+   "ok": true,
+   "info": "Drag: pull  -  Ctrl-drag: rotate  -  Alt-drag: twist  -  Double-click: pin  -  Right-click: context menu"
+  },
+  {
+   "test": "H3 operator tooltip/label no longer say pie",
+   "ok": true,
+   "info": "('Puppet joint menu entry', 'Act on the joint the right-click menu was opened on')"
+  },
+  {
+   "test": "S1 an entry whose stored joint is no longer in the rig does not raise",
+   "ok": true,
+   "info": "{'FINISHED'}"
+  },
+  {
+   "test": "S2 entries carry the clicked joint, not the hover",
+   "ok": true,
+   "info": "('t04', 't07')"
+  },
+  {
+   "test": "U1 after unregister: no puppet keymap item in the default and add-on key configurations (where register_tool writes)",
+   "ok": true,
+   "info": "[('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'C', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'X', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'U', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'J', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'L', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'O', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'P', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.hover', 'MOUSEMOVE', 'ANY'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.drag', 'LEFTMOUSE', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.drag', 'LEFTMOUSE', 'PRESS'), ('user', '3D View Tool"
+  },
+  {
+   "test": "U3 register again after unregister: the tool keymap is not doubled (user copy 14 items, add-on 14)",
+   "ok": true,
+   "info": "(14, 14, 28)"
+  },
+  {
+   "test": "U2 after unregister: no app handlers, timers, draw handles, classes, property",
+   "ok": true,
+   "info": "{'items': [('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'C', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'X', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'U', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'J', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'L', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'O', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.toggle', 'P', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.hover', 'MOUSEMOVE', 'ANY'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.drag', 'LEFTMOUSE', 'PRESS'), ('user', '3D View Tool: Pose, Puppet Pose', 'puppet.drag', 'LEFTMOUSE', 'PRESS'), ('user', '3D"
+  }
+ ],
+ "info": {
+  "keyconfig": {
+   "active": "Bforartists",
+   "pref": "Bforartists",
+   "drag_threshold_mouse": 3,
+   "ui_scale": 0.0
+  },
+  "tool_keymap_source": "user",
+  "tool_keymap_items": [
+   [
+    "puppet.toggle",
+    "C",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.toggle",
+    "X",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.toggle",
+    "U",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.toggle",
+    "J",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.toggle",
+    "L",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.toggle",
+    "O",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.toggle",
+    "P",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.hover",
+    "MOUSEMOVE",
+    "ANY",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.drag",
+    "LEFTMOUSE",
+    "PRESS",
+    0,
+    0,
+    1
+   ],
+   [
+    "puppet.drag",
+    "LEFTMOUSE",
+    "PRESS",
+    0,
+    1,
+    0
+   ],
+   [
+    "puppet.drag",
+    "LEFTMOUSE",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.pie_open",
+    "RIGHTMOUSE",
+    "PRESS",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.context_open",
+    "RIGHTMOUSE",
+    "CLICK",
+    0,
+    0,
+    0
+   ],
+   [
+    "puppet.toggle",
+    "LEFTMOUSE",
+    "DOUBLE_CLICK",
+    0,
+    0,
+    0
+   ]
+  ],
+  "rmb_items_in_chain": {
+   "3D View Tool: Pose, Puppet Pose": [
+    [
+     "puppet.pie_open",
+     "PRESS",
+     0,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "puppet.context_open",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     ""
+    ]
+   ],
+   "Paint Vertex Selection (Weight, Vertex)": [
+    [
+     "view3d.select_lasso",
+     "CLICK_DRAG",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "view3d.select_lasso",
+     "CLICK_DRAG",
+     1,
+     1,
+     0,
+     false,
+     ""
+    ]
+   ],
+   "Paint Curve": [
+    [
+     "paintcurve.slide",
+     "PRESS",
+     0,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "paintcurve.slide",
+     "PRESS",
+     1,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "paintcurve.cursor",
+     "PRESS",
+     0,
+     0,
+     0,
+     false,
+     ""
+    ]
+   ],
+   "Weight Paint": [
+    [
+     "paint.weight_sample",
+     "PRESS",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "paint.weight_sample_group",
+     "PRESS",
+     1,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_paint_weight_context_menu"
+    ]
+   ],
+   "Vertex Paint": [
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     0,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     1,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     0,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     1,
+     1,
+     false,
+     ""
+    ],
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_paint_vertex_context_menu"
+    ]
+   ],
+   "Grease Pencil Weight Paint": [
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_greasepencil_weight_context_menu"
+    ]
+   ],
+   "Pose": [
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_pose_context_menu"
+    ]
+   ],
+   "Object Mode": [
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_object_context_menu"
+    ]
+   ],
+   "Curve": [
+    [
+     "curve.vertex_add",
+     "CLICK",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_edit_curve_context_menu"
+    ]
+   ],
+   "Curves": [
+    [
+     "wm.call_menu",
+     "PRESS",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_edit_curves_context_menu"
+    ]
+   ],
+   "Image Paint": [
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     0,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     1,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     0,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     1,
+     1,
+     false,
+     ""
+    ],
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_paint_texture_context_menu"
+    ],
+    [
+     "paint.grab_clone",
+     "PRESS",
+     0,
+     0,
+     0,
+     false,
+     ""
+    ]
+   ],
+   "Sculpt": [
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     0,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     1,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     1,
+     0,
+     1,
+     false,
+     ""
+    ],
+    [
+     "brush.stencil_control",
+     "PRESS",
+     0,
+     1,
+     1,
+     false,
+     ""
+    ],
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_sculpt_context_menu"
+    ]
+   ],
+   "Mesh": [
+    [
+     "mesh.dupli_extrude_cursor",
+     "CLICK",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "mesh.dupli_extrude_cursor",
+     "CLICK",
+     1,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_edit_mesh_context_menu"
+    ]
+   ],
+   "Armature": [
+    [
+     "armature.click_extrude",
+     "CLICK",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_armature_context_menu"
+    ]
+   ],
+   "Metaball": [
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_edit_metaball_context_menu"
+    ]
+   ],
+   "Lattice": [
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_edit_lattice_context_menu"
+    ]
+   ],
+   "Grease Pencil Edit Mode": [
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_greasepencil_edit_context_menu"
+    ]
+   ],
+   "Grease Pencil Sculpt Mode": [
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_greasepencil_sculpt_context_menu"
+    ]
+   ],
+   "Grease Pencil Vertex Paint": [
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_greasepencil_vertex_paint_context_menu"
+    ]
+   ],
+   "Grease Pencil Brush Stroke": [
+    [
+     "wm.call_panel",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_PT_greasepencil_draw_context_menu"
+    ]
+   ],
+   "Font": [
+    [
+     "wm.call_menu",
+     "CLICK",
+     0,
+     0,
+     0,
+     false,
+     "VIEW3D_MT_edit_font_context_menu"
+    ]
+   ],
+   "3D View": [
+    [
+     "view3d.cursor3d",
+     "PRESS",
+     0,
+     0,
+     1,
+     false,
+     ""
+    ],
+    [
+     "view3d.rotate",
+     "CLICK_DRAG",
+     0,
+     0,
+     0,
+     false,
+     ""
+    ],
+    [
+     "view3d.select_lasso",
+     "CLICK_DRAG",
+     0,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "view3d.select_lasso",
+     "CLICK_DRAG",
+     1,
+     1,
+     0,
+     false,
+     ""
+    ],
+    [
+     "transform.translate",
+     "CLICK_DRAG",
+     0,
+     0,
+     1,
+     false,
+     ""
+    ]
+   ]
+  },
+  "targets": {
+   "joint": "t04",
+   "dot": [
+    321,
+    289
+   ],
+   "skin": [
+    377,
+    288,
+    "t04"
+   ],
+   "threshold_px": 3.0
+  },
+  "menu_rows": [
+   "('operator', 'puppet.pie_action', 'Pin location', 'PINNED', False, True)",
+   "('operator', 'puppet.pie_action', 'Pin rotation', 'CON_ROTLIKE', False, True)",
+   "('operator', 'puppet.pie_action', 'Lock stop (bend limit)', 'CON_ROTLIMIT', False, True)",
+   "('operator', 'puppet.pie_action', 'Lock rotation', 'LOCKED', False, True)",
+   "('operator', 'puppet.pie_action', 'Lock joint', 'DECORATE_LOCKED', False, True)",
+   "('separator',)",
+   "('operator', 'puppet.pie_action', 'Key contact here (location)', 'KEY_HLT', False, True)",
+   "('operator', 'puppet.pie_action', 'Key contact here (rotation)', 'KEY_HLT', False, True)",
+   "('operator', 'puppet.pie_action', 'End contact here  (no contact holds it on frame 1)', 'PAUSE', False, False)",
+   "('separator',)",
+   "('operator', 'puppet.pie_action', 'Remove contact  (no contact on frame 1)', 'CANCEL', False, False)",
+   "('operator', 'puppet.pie_action', 'Remove all contacts on this joint  (none on this joint)', 'X', False, False)",
+   "('operator', 'puppet.pie_action', 'Remove all contacts (1)', 'TRASH', False, True)",
+   "('separator',)",
+   "('operator', 'puppet.pie_action', 'Clear this joint', 'X', False, True)",
+   "('operator', 'puppet.pie_action', 'Clear all', 'TRASH', False, True)"
+  ],
+  "stale": "{'FINISHED'}",
+  "unregister": {
+   "before": {
+    "items": [
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.context_open",
+      "RIGHTMOUSE",
+      "CLICK"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.pie_open",
+      "RIGHTMOUSE",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.hover",
+      "MOUSEMOVE",
+      "ANY"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "P",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "O",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "L",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "J",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "U",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "X",
+      "PRESS"
+     ],
+     [
+      "addon",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "C",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "C",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "X",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "U",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "J",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "L",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "O",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "P",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.hover",
+      "MOUSEMOVE",
+      "ANY"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.pie_open",
+      "RIGHTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.context_open",
+      "RIGHTMOUSE",
+      "CLICK"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK"
+     ]
+    ],
+    "handlers": [
+     [
+      "depsgraph_update_post",
+      "_depsgraph"
+     ],
+     [
+      "depsgraph_update_post",
+      "depsgraph_handler"
+     ],
+     [
+      "frame_change_post",
+      "_frame_change"
+     ],
+     [
+      "frame_change_post",
+      "frame_handler"
+     ],
+     [
+      "load_post",
+      "_load_post"
+     ],
+     [
+      "load_post",
+      "load_post"
+     ],
+     [
+      "redo_post",
+      "_after_undo"
+     ],
+     [
+      "redo_post",
+      "on_undo"
+     ],
+     [
+      "save_post",
+      "_save_post"
+     ],
+     [
+      "save_post",
+      "save_post"
+     ],
+     [
+      "save_post_fail",
+      "save_post_fail"
+     ],
+     [
+      "save_pre",
+      "_save_pre"
+     ],
+     [
+      "save_pre",
+      "save_pre"
+     ],
+     [
+      "undo_post",
+      "_after_undo"
+     ],
+     [
+      "undo_post",
+      "on_undo"
+     ]
+    ],
+    "timers": [
+     "_watch"
+    ],
+    "classes": [
+     "PUPPET_MT_pie",
+     "PUPPET_OT_pie_action",
+     "PUPPET_OT_pie_open",
+     "PUPPET_OT_context_open",
+     "PUPPET_OT_hover",
+     "PUPPET_OT_drag",
+     "PUPPET_OT_toggle",
+     "PUPPET_OT_reset_pose",
+     "PUPPET_OT_hold",
+     "PUPPET_OT_hold_remove",
+     "PUPPET_OT_range",
+     "PUPPET_OT_contact_delete",
+     "PUPPET_OT_bake",
+     "PUPPET_OT_bake_remove",
+     "PUPPET_OT_contacts_merge",
+     "VIEW3D_PT_puppet_w5"
+    ],
+    "draw_handles": 2,
+    "wm_prop": true
+   },
+   "after": {
+    "items": [
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "C",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "X",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "U",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "J",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "L",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "O",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "P",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.hover",
+      "MOUSEMOVE",
+      "ANY"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.drag",
+      "LEFTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.pie_open",
+      "RIGHTMOUSE",
+      "PRESS"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.context_open",
+      "RIGHTMOUSE",
+      "CLICK"
+     ],
+     [
+      "user",
+      "3D View Tool: Pose, Puppet Pose",
+      "puppet.toggle",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK"
+     ]
+    ],
+    "handlers": [],
+    "timers": [],
+    "classes": [],
+    "draw_handles": 0,
+    "wm_prop": false
+   }
+  },
+  "unregister_user_leftover": [
+   [
+    "user",
+    "3D View Tool: Pose, Puppet Pose"
+   ]
+  ]
+ },
+ "scenarios": [
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "dot",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "dot",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "dot",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "dot",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "dot",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "dot",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "skin",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "skin",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "skin",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "skin",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "skin",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.pie_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "press_passed": [],
+   "drag": null,
+   "click": null,
+   "popups": [],
+   "pies": [
+    "PUPPET_MT_pie"
+   ],
+   "mode": "PIE",
+   "where": "skin",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "PASS_THROUGH"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "PIE",
+   "where": "empty",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "PASS_THROUGH"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "PIE",
+   "where": "empty",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "PASS_THROUGH"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "PIE",
+   "where": "empty",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "PASS_THROUGH"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "PIE",
+   "where": "empty",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "PASS_THROUGH"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "PIE",
+   "where": "empty",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "PASS_THROUGH"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "PIE",
+   "where": "empty",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "dot",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "3D View Tool: Pose, Puppet Pose",
+    "puppet.context_open",
+    [
+     "FINISHED"
+    ]
+   ],
+   "popups": [
+    [
+     "t04",
+     "NONE"
+    ]
+   ],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": "t04"
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "skin",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    0,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    2,
+    -2
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": null,
+   "click": [
+    "Pose",
+    "wm.call_menu",
+    "VIEW3D_MT_pose_context_menu"
+   ],
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    3,
+    3
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    4,
+    0
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    0,
+    -40
+   ],
+   "pie_joint": null
+  },
+  {
+   "press": null,
+   "press_passed": [
+    [
+     "3D View Tool: Pose, Puppet Pose",
+     "puppet.pie_open",
+     "poll false"
+    ]
+   ],
+   "drag": [
+    "3D View",
+    "view3d.rotate",
+    ""
+   ],
+   "click": null,
+   "popups": [],
+   "pies": [],
+   "mode": "MENU",
+   "where": "empty",
+   "move": [
+    40,
+    25
+   ],
+   "pie_joint": null
+  }
+ ],
+ "failed": []
+}

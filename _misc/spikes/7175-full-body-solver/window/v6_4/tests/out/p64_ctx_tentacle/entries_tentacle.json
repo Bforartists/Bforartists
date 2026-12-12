@@ -1,0 +1,1041 @@
+[
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313235282898, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "PIN_LOC",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: location contact ends at frame 18 (now 15-18)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "PIN_ROT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "LOCK_STOP",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "LOCK_ROT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "LOCK_JOINT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313235282898, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "KEY_CONTACT_ROT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: rotation contact keyed ON at frame 18 (now 18-)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 1,
+  "contacts_before": 1,
+  "contacts_after": 2
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313235282898, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "END_CONTACT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: location contact ends at frame 18 (now 15-18)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 15.0, 1.0, None, 'KEYFRAME', None)",
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 40.0, 0.0, None, 'KEYFRAME', None)"
+  ],
+  "undo_error": null,
+  "what": "REMOVE_CONTACT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: removed the contact (location 15-39)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 0
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 15.0, 1.0, None, 'KEYFRAME', None)",
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 40.0, 0.0, None, 'KEYFRAME', None)"
+  ],
+  "undo_error": null,
+  "what": "REMOVE_JOINT_CONTACTS",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: removed 1 contact (location 15-39)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 0
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 15.0, 1.0, None, 'KEYFRAME', None)",
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 40.0, 0.0, None, 'KEYFRAME', None)"
+  ],
+  "undo_error": null,
+  "what": "REMOVE_ALL_CONTACTS",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "removed all 1 contacts of the rig (t12.tip 15-39). Ctrl+Z puts them back",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 0
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 40.0, -0.01741308718919754, -0.01741308718919754, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 45.0, None, -0.013142410665750504, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 48.0, -0.01296851597726345, -0.010898186825215816, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 45.0, None, 0.32162225246429443, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 48.0, 0.31848257780075073, 0.3100822865962982, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 45.0, None, 0.003247602144256234, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 48.0, 0.0034835790283977985, -0.0005124981980770826, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 45.0, None, 0.9991486072540283, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "KEY_CONTACT_LOC",
+  "frame": 45,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: location contact keyed ON at frame 45 (now 45-)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 1,
+  "contacts_before": 1,
+  "contacts_after": 2
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "CLEAR_JOINT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: cleared",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "CLEAR_ALL",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "cleared everything (1 joints)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "PIN_LOC",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: PIN location ON",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "PIN_ROT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: PIN rotation ON",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "LOCK_JOINT",
+  "frame": 18,
+  "autokey": false,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: LOCK joint ON",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313235282898, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "PIN_LOC",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: location contact ends at frame 18 (now 15-18)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "PIN_ROT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": false,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "LOCK_STOP",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": false,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "LOCK_ROT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": false,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "LOCK_JOINT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip is an end point: only PIN location",
+  "changed": false,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313235282898, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "KEY_CONTACT_ROT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: rotation contact keyed ON at frame 18 (now 18-)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 1,
+  "contacts_before": 1,
+  "contacts_after": 2
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313235282898, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "END_CONTACT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: location contact ends at frame 18 (now 15-18)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 15.0, 1.0, None, 'KEYFRAME', None)",
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 40.0, 0.0, None, 'KEYFRAME', None)"
+  ],
+  "undo_error": null,
+  "what": "REMOVE_CONTACT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: removed the contact (location 15-39)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 0
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 15.0, 1.0, None, 'KEYFRAME', None)",
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 40.0, 0.0, None, 'KEYFRAME', None)"
+  ],
+  "undo_error": null,
+  "what": "REMOVE_JOINT_CONTACTS",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: removed 1 contact (location 15-39)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 0
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 15.0, 1.0, None, 'KEYFRAME', None)",
+   "('REMOVED', 'pose.bones[\"t12\"][\"contact\"]', 0, 40.0, 0.0, None, 'KEYFRAME', None)"
+  ],
+  "undo_error": null,
+  "what": "REMOVE_ALL_CONTACTS",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "removed all 1 contacts of the rig (t12.tip 15-39). Ctrl+Z puts them back",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 2,
+  "contacts_before": 1,
+  "contacts_after": 0
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 40.0, -0.01741308718919754, -0.01741308718919754, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 45.0, None, -0.013142410665750504, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 48.0, -0.01296851597726345, -0.010898186825215816, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 45.0, None, 0.32162225246429443, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 48.0, 0.31848257780075073, 0.3100822865962982, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 45.0, None, 0.003247602144256234, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 48.0, 0.0034835790283977985, -0.0005124981980770826, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 45.0, None, 0.9991486072540283, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "KEY_CONTACT_LOC",
+  "frame": 45,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t12.tip: location contact keyed ON at frame 45 (now 45-)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 1,
+  "contacts_before": 1,
+  "contacts_after": 2
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "CLEAR_JOINT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: cleared",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [],
+  "undo_error": null,
+  "what": "CLEAR_ALL",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "cleared everything (1 joints)",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 0,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 1
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313473701477, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "PIN_LOC",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: PIN location ON   Note: no end yet: it holds your 6 later key poses too (to frame 55). Press again where it lets go",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 1,
+  "contacts_before": 1,
+  "contacts_after": 2
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 15.0, -0.01572948880493641, -0.01572948880493641, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 0, 18.0, None, -0.01589609496295452, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 0, 22.0, -0.015900300815701485, -0.016250478103756905, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 1, 18.0, None, -0.050306856632232666, None, 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 1, 22.0, -0.0050823502242565155, 0.01996796578168869, 'EXTREME', 'EXTREME')",
+   "('HANDLE', 'pose.bones[\"t01\"].location', 2, 15.0, 0.007419912610203028, 0.00741991214454174, 'EXTREME', 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].location', 2, 18.0, None, 0.008327200077474117, None, 'EXTREME')",
+   "('ADDED', 'pose.bones[\"t01\"].rotation_quaternion', 0, 18.0, None, 0.999313473701477, None, 'EXTREME')"
+  ],
+  "undo_error": null,
+  "what": "PIN_ROT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: PIN rotation ON   Note: no end yet: it holds your 6 later key poses too (to frame 55). Press again where it lets go",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 120,
+  "contact_keys_changed": 1,
+  "contacts_before": 1,
+  "contacts_after": 2
+ },
+ {
+  "contacts_list_before": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40,
+    39
+   ]
+  ],
+  "own_undo_pushes": 0,
+  "undo_diff": {},
+  "key_changes": [
+   "('ADDED', 'pose.bones[\"t02\"][\"lock_rot\"]', 0, 18.0, None, 1.0, None, 'KEYFRAME')",
+   "('ADDED', 'pose.bones[\"t02\"][\"lock_stop\"]', 0, 18.0, None, 1.0, None, 'KEYFRAME')"
+  ],
+  "undo_error": null,
+  "what": "LOCK_JOINT",
+  "frame": 18,
+  "autokey": true,
+  "result": [
+   "FINISHED"
+  ],
+  "msg": "t02: LOCK joint ON",
+  "changed": true,
+  "restored_by_ONE_undo": true,
+  "animator_keys_changed": false,
+  "tool_keys_added": 2,
+  "contact_keys_changed": 0,
+  "contacts_before": 1,
+  "contacts_after": 3
+ }
+]

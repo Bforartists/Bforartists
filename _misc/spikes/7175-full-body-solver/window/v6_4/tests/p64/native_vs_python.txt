@@ -1,0 +1,39 @@
+plain v6.4 python vs native=1: bool/str/missing leaves 234 different 70 of which wall-clock series/pending 64
+NON-CLOCK ('/16_release_stopped_early/cases/hand_R 100 mm, 3 events, cap 1 ms (forced)/release/stopped_early', True, False)
+NON-CLOCK ('/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/release/stopped_early', True, False)
+NON-CLOCK ('/16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/release/stopped_early', True, False)
+NON-CLOCK ('/16_release_stopped_early/cases/hips 600 mm one event, feet pinned, cap 1 ms (forced)/release/stopped_early', True, False)
+NON-CLOCK ('/16_release_stopped_early/default_flags/hand_R 1200 mm one event, default cap', True, False)
+NON-CLOCK ('/16_release_stopped_early/forced_flag_true', True, False)
+--- the wall-clock ones, grouped:
+/11_flick_tick_by_tick/foot_R 600 mm free/dist_series[] 1
+/11_flick_tick_by_tick/foot_R 600 mm free/jump_series[] 1
+/11_flick_tick_by_tick/foot_R 600 mm free/tick_ms_series[] 1
+/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[] 7
+/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[] 7
+/11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[] 7
+/11_flick_tick_by_tick/hand_R 600 mm free/dist_series[] 3
+/11_flick_tick_by_tick/hand_R 600 mm free/jump_series[] 3
+/11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series[] 3
+/11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[] 4
+/11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[] 4
+/11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series[] 4
+/11_flick_tick_by_tick/hips 600 mm free/dist_series[] 1
+/11_flick_tick_by_tick/hips 600 mm free/jump_series[] 1
+/11_flick_tick_by_tick/hips 600 mm free/tick_ms_series[] 1
+/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/pending_before_release 1
+/16_release_stopped_early/cases/hand_R 600 mm one event, cap 1 ms (forced)/pending_before_release 1
+/16_release_stopped_early/cases/hand_R 600 mm one event, default cap/pending_before_release 1
+/16_release_stopped_early/cases/hips 600 mm one event, feet pinned, cap 1 ms (forced)/pending_before_release 1
+/16_release_stopped_early/cases/hips 600 mm one event, feet pinned, default cap/pending_before_release 1
+/17_pin_off_mid_drag_fades/all_pending_until_faded 1
+/17_pin_off_mid_drag_fades/cases/foot_L pin OFF mid-drag/pending_after_fade 1
+/3b_cancel_while_pending/all_were_pending 1
+/3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_after_first_step 1
+/3b_cancel_while_pending/rows/hand_R free, 0 ticks/pending_at_cancel 1
+/3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_after_first_step 1
+/3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel 1
+/3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_after_first_step 1
+/3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/pending_at_cancel 1
+/3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_after_first_step 1
+/3b_cancel_while_pending/rows/hips feet pinned, 1 tick/pending_at_cancel 1

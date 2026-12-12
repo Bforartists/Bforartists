@@ -1,0 +1,293 @@
+{
+ "kind": "tentacle",
+ "joint": "t12.tip",
+ "frames": {
+  "a": 15,
+  "e": 39,
+  "inside": 18,
+  "outside": 45
+ },
+ "results": [
+  {
+   "test": "default Right-click setting is Context Menu (PUPPET_RMB unset)",
+   "ok": true,
+   "info": "('MENU', 'MENU', None)"
+  },
+  {
+   "test": "A1 right button PRESS on a joint dot is taken by nobody (no pie, no menu on press)",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': ('puppet.context_open', {'FINISHED'}), 'drag': None}"
+  },
+  {
+   "test": "A1 the CLICK (press and release, no drag) on a joint dot goes to puppet.context_open and opens the menu",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': ('puppet.context_open', {'FINISHED'}), 'drag': None}"
+  },
+  {
+   "test": "A1 the menu title is the joint name, and the joint is stored",
+   "ok": true,
+   "info": "('t12 tip', 't12.tip')"
+  },
+  {
+   "test": "A1 the popup title carries no icon",
+   "ok": true,
+   "info": "NONE"
+  },
+  {
+   "test": "A2 click on the SKIN opens the menu for the section's joint",
+   "ok": true,
+   "info": "((387, 268, 't04'), 't04', {'press': (None, None), 'click': ('puppet.context_open', {'FINISHED'}), 'drag': None})"
+  },
+  {
+   "test": "A3 click on empty space: not taken (PASS_THROUGH, no menu): Bforartists' own right-click answers",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': ('puppet.context_open', {'PASS_THROUGH'}), 'drag': None}"
+  },
+  {
+   "test": "A4 right press-and-drag from dot by (40,0): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from dot by (0,-25): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from dot by (6,6): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from dot by (-300,90): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from skin by (40,0): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from skin by (0,-25): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from skin by (6,6): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from skin by (-300,90): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from empty by (40,0): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from empty by (0,-25): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from empty by (6,6): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 right press-and-drag from empty by (-300,90): no operator, no menu, no CLICK; the drag event finds no tool item",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': None, 'drag': (None,)}"
+  },
+  {
+   "test": "A4 after twelve right drags nothing changed (pins, contacts, joint, animator keys)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A5 a 2 px wobble is still a click (below the drag threshold)",
+   "ok": true,
+   "info": "{'press': (None, None), 'click': ('puppet.context_open', {'FINISHED'}), 'drag': None}"
+  },
+  {
+   "test": "A6 no RMB item in the tool keymap except PRESS (pie, gated) and CLICK (menu); none for CLICK_DRAG",
+   "ok": true,
+   "info": "[('puppet.context_open', 'CLICK'), ('puppet.pie_open', 'PRESS')]"
+  },
+  {
+   "test": "A7 letter key P still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A7 letter key O still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A7 letter key L still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A7 letter key J still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A7 letter key U still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A7 letter key X still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A7 letter key C still bound",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "A7 double-click still goes to puppet.toggle (pin location)",
+   "ok": true,
+   "info": "('puppet.toggle', {'properties': [('what', 'PIN_LOC'), ('at_cursor', True)]})"
+  },
+  {
+   "test": "B1 setting Pie Menu: the PRESS on a dot opens the pie (v6.3), no popup menu, no click follows",
+   "ok": true,
+   "info": "({'press': ('puppet.pie_open', {'FINISHED'}), 'click': None, 'drag': None}, ['PUPPET_MT_pie'])"
+  },
+  {
+   "test": "B1 Pie Menu on the skin",
+   "ok": true,
+   "info": "({'press': ('puppet.pie_open', {'FINISHED'}), 'click': None, 'drag': None}, ['PUPPET_MT_pie'])"
+  },
+  {
+   "test": "B1 Pie Menu on empty space: PRESS passes through, the CLICK is nobody's (Bforartists' own answers), no menu",
+   "ok": true,
+   "info": "{'press': ('puppet.pie_open', {'PASS_THROUGH'}), 'click': (None, None), 'drag': None}"
+  },
+  {
+   "test": "B2 the hint line follows the setting",
+   "ok": true,
+   "info": "Drag: pull  -  Ctrl-drag: rotate  -  Alt-drag: twist  -  Double-click: pin  -  Right-click: context menu"
+  },
+  {
+   "test": "B2 hint with Pie Menu is the v6.3 text",
+   "ok": true,
+   "info": "Drag: pull  -  Ctrl-drag: rotate  -  Alt-drag: twist  -  Double-click: pin  -  Right-click: pie menu"
+  },
+  {
+   "test": "C1 title: ONE plain label with the joint name, no icon; nothing else is a label",
+   "ok": true,
+   "info": "[('label', 't12 tip', 'NONE', True)]"
+  },
+  {
+   "test": "C1 order: pins and locks | key / end contact | remove | clear, three separators",
+   "ok": true,
+   "info": "['Pin location', 'Pin rotation', 'Lock stop (bend limit)', 'Lock rotation', 'Lock joint', '|', 'Key contact here (location)', 'Key contact here (rotation)', 'End contact here', '|', 'Remove contact', 'Remove all contacts on this joint', 'Remove all contacts', '|', 'Clear this joint', 'Clear all']"
+  },
+  {
+   "test": "C1 every entry has an icon (a built-in one); the label has none",
+   "ok": true,
+   "info": "[('Pin location', 'PINNED'), ('Pin rotation', 'CON_ROTLIKE'), ('Lock stop (bend limit)', 'CON_ROTLIMIT'), ('Lock rotation', 'LOCKED'), ('Lock joint', 'DECORATE_LOCKED'), ('Key contact here (location)  (already held on frame 18)', 'KEY_HLT'), ('Key contact here (rotation)  (only Pin location on an end point)', 'KEY_HLT'), ('End contact here', 'PAUSE'), ('Remove contact', 'CANCEL'), ('Remove all contacts on this joint', 'X'), ('Remove all contacts (1)', 'TRASH'), ('Clear this joint', 'X'), ('Clear all', 'TRASH')]"
+  },
+  {
+   "test": "C1 all entries are puppet.pie_action with the stored joint",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "C2 the menu and the v6.3 pie show the same entries (text, icon, pressed, greyed, operator values) at 6 frames x 3 joints x Auto key on / off",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "C3 reasons before the contact: End contact / Remove contact greyed with the frame in brackets, Key contact (location) usable",
+   "ok": true,
+   "info": "((False, 'End contact here  (no contact holds it on frame 12)'), (False, 'Remove contact  (no contact on frame 12)'), (True, 'Key contact here (location)'))"
+  },
+  {
+   "test": "C3 first frame: End contact greyed 'it starts on this frame: remove it', Key location greyed 'already held on frame', Remove contact usable",
+   "ok": true,
+   "info": "((False, 'End contact here  (it starts on this frame: remove it)'), (False, 'Key contact here (location)  (already held on frame 15)'))"
+  },
+  {
+   "test": "C3 inside: End contact, Remove contact, Remove on this joint, Remove all (n) usable; Key location greyed",
+   "ok": true,
+   "info": "[(True, 'End contact here'), (True, 'Remove contact'), (True, 'Remove all contacts on this joint'), (True, 'Remove all contacts (1)'), (False, 'Key contact here (location)  (already held on frame 18)')]"
+  },
+  {
+   "test": "C3 after the contact: End greyed, Remove contact greyed, Remove on this joint usable",
+   "ok": true,
+   "info": "((False, 'End contact here  (no contact holds it on frame 42)'), (False, 'Remove contact  (no contact on frame 42)'))"
+  },
+  {
+   "test": "C3 a joint without contact: 'none on this joint'",
+   "ok": true,
+   "info": "(False, 'Remove all contacts on this joint  (none on this joint)')"
+  },
+  {
+   "test": "C3 end point: Pin rotation and the locks greyed, Pin location usable, Key contact (rotation) says 'only Pin location on an end point'",
+   "ok": true,
+   "info": "[(False, 'Pin rotation'), (True, 'Pin location'), (False, 'Key contact here (rotation)  (only Pin location on an end point)')]"
+  },
+  {
+   "test": "C3 the 'Remove all contacts' label carries the count",
+   "ok": true,
+   "info": "(True, 'Remove all contacts (1)')"
+  },
+  {
+   "test": "D1 every entry (16 cases x Auto key on / off) is ONE real undo step: one ed.undo restores contacts, pins and every key",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "D1b no entry pushes an undo step of its own (so the operator's single UNDO step is the only one)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "D2 every entry returns FINISHED",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "D3 the entries that should act changed something (pins / contacts / keys), Auto key on and off",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "D4 no existing key of the animator (pose.bones channels other than the tool's contact channels) is changed or removed by any entry (new Extreme keys of the seen pose are listed per entry)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "D5 the status line says what happened for every entry",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "D6b joint='' (as a menu entry without an explicit joint would) acts on the STORED joint, not the hover",
+   "ok": true,
+   "info": "{\"pins\": {\"t12.tip\": {\"loc\": [1.5015403032302856, 0.15071287751197815, 1.1003624200820923], \"rot\": null, \"stop\": false, \"lrot\": false}}, \"wp\": {\"P\": [[-0.050306857, 0.015896095, 1.008327246], [0.20391"
+  },
+  {
+   "test": "E1 round trip puppet -> normal -> puppet after menu entries: worst joint difference <= 0.001 mm",
+   "ok": true,
+   "info": "{'END_CONTACT autokey=False': 0.0, 'KEY_CONTACT_LOC autokey=True': 0.0, 'REMOVE_CONTACT autokey=False': 0.0, 'PIN_LOC autokey=True': 0.0}"
+  },
+  {
+   "test": "E1 numbers (mm)",
+   "ok": true,
+   "info": "{\"END_CONTACT autokey=False\": 0.0, \"KEY_CONTACT_LOC autokey=True\": 0.0, \"REMOVE_CONTACT autokey=False\": 0.0, \"PIN_LOC autokey=True\": 0.0}"
+  }
+ ],
+ "failed": []
+}

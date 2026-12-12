@@ -1,0 +1,17 @@
+{
+ "mode": "1",
+ "solve_calls_seen": 12646,
+ "native_answered": 12634,
+ "shadow_compared": 0,
+ "fallbacks": 12,
+ "fallback_reasons": {
+  "unsupported: tol=None (the v3 stop rules)": 12
+ },
+ "native_build": [
+  "rvs_patched",
+  "LDLT, symmetric product"
+ ],
+ "native_budget_cuts": 0,
+ "mean_shim_wall_us_per_native_call": 238.64974671460948,
+ "mean_c_call_us": 227.76268007013192
+}

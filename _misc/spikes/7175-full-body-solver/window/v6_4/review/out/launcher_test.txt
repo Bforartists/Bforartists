@@ -1,0 +1,152 @@
+﻿=== DRYRUN -Native 0 -Rig plain
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\plain_20261211_083406.blend --python <work>/window/v6_4\code\launch_user.py -- plain <work>/window/v6_4\tmp <work>/window/v6_4\logs
+OUT working copy: <work>/window/v6_4\session\plain_20261211_083406.blend
+OUT launch json: 
+OUT native: 0 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script False, boot before window script False
+=== DRYRUN -Native 0 -Rig rigify
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\rigify_20261211_083407.blend --python <work>/window/v6_4\code\launch_user.py -- rigify <work>/window/v6_4\tmp <work>/window/v6_4\logs
+OUT working copy: <work>/window/v6_4\session\rigify_20261211_083407.blend
+OUT launch json: 
+OUT native: 0 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script False, boot before window script False
+=== DRYRUN -Native 0 -Launch <work>/window/v6_4\scenes\launch_biped_steps.json
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\custom_biped_steps_20261211_083408.blend --python <work>/window/v6_4\code\launch_user.py -- custom <work>/window/v6_4\tmp <work>/window/v6_4\logs <work>/window/v6_4\session\launch_biped_steps_20261211_083408.json
+OUT working copy: <work>/window/v6_4\session\custom_biped_steps_20261211_083408.blend
+OUT launch json: <work>/window/v6_4\session\launch_biped_steps_20261211_083408.json
+OUT native: 0 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script False, boot before window script False
+=== DRYRUN -Native 0 -Launch <work>/window/v6_4\scenes\launch_tentacle_wall.json
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\custom_tentacle_wall_20261211_083409.blend --python <work>/window/v6_4\code\launch_user.py -- custom <work>/window/v6_4\tmp <work>/window/v6_4\logs <work>/window/v6_4\session\launch_tentacle_wall_20261211_083409.json
+OUT working copy: <work>/window/v6_4\session\custom_tentacle_wall_20261211_083409.blend
+OUT launch json: <work>/window/v6_4\session\launch_tentacle_wall_20261211_083409.json
+OUT native: 0 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script False, boot before window script False
+=== DRYRUN -Native 1 -Rig plain
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\plain_20261211_083409.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- plain <work>/window/v6_4\tmp <work>/window/v6_4\logs
+OUT working copy: <work>/window/v6_4\session\plain_20261211_083409.blend
+OUT launch json: 
+OUT native: 1 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+=== DRYRUN -Native 1 -Rig rigify
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\rigify_20261211_083410.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- rigify <work>/window/v6_4\tmp <work>/window/v6_4\logs
+OUT working copy: <work>/window/v6_4\session\rigify_20261211_083410.blend
+OUT launch json: 
+OUT native: 1 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+=== DRYRUN -Native 1 -Launch <work>/window/v6_4\scenes\launch_biped_steps.json
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\custom_biped_steps_20261211_083410.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- custom <work>/window/v6_4\tmp <work>/window/v6_4\logs <work>/window/v6_4\session\launch_biped_steps_20261211_083410.json
+OUT working copy: <work>/window/v6_4\session\custom_biped_steps_20261211_083410.blend
+OUT launch json: <work>/window/v6_4\session\launch_biped_steps_20261211_083410.json
+OUT native: 1 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+=== DRYRUN -Native 1 -Launch <work>/window/v6_4\scenes\launch_tentacle_wall.json
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\custom_tentacle_wall_20261211_083411.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- custom <work>/window/v6_4\tmp <work>/window/v6_4\logs <work>/window/v6_4\session\launch_tentacle_wall_20261211_083411.json
+OUT working copy: <work>/window/v6_4\session\custom_tentacle_wall_20261211_083411.blend
+OUT launch json: <work>/window/v6_4\session\launch_tentacle_wall_20261211_083411.json
+OUT native: 1 (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+=== DRYRUN -Native shadow -Rig plain
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\plain_20261211_083412.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- plain <work>/window/v6_4\tmp <work>/window/v6_4\logs
+OUT working copy: <work>/window/v6_4\session\plain_20261211_083412.blend
+OUT launch json: 
+OUT native: shadow (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+=== DRYRUN -Native shadow -Rig rigify
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\rigify_20261211_083412.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- rigify <work>/window/v6_4\tmp <work>/window/v6_4\logs
+OUT working copy: <work>/window/v6_4\session\rigify_20261211_083412.blend
+OUT launch json: 
+OUT native: shadow (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+=== DRYRUN -Native shadow -Launch <work>/window/v6_4\scenes\launch_biped_steps.json
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\custom_biped_steps_20261211_083413.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- custom <work>/window/v6_4\tmp <work>/window/v6_4\logs <work>/window/v6_4\session\launch_biped_steps_20261211_083413.json
+OUT working copy: <work>/window/v6_4\session\custom_biped_steps_20261211_083413.blend
+OUT launch json: <work>/window/v6_4\session\launch_biped_steps_20261211_083413.json
+OUT native: shadow (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+=== DRYRUN -Native shadow -Launch <work>/window/v6_4\scenes\launch_tentacle_wall.json
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_4\session\custom_tentacle_wall_20261211_083414.blend --python <native-solver review>\patch\launcher\native_boot.py --python <work>/window/v6_4\code\launch_user.py -- custom <work>/window/v6_4\tmp <work>/window/v6_4\logs <work>/window/v6_4\session\launch_tentacle_wall_20261211_083414.json
+OUT working copy: <work>/window/v6_4\session\custom_tentacle_wall_20261211_083414.blend
+OUT launch json: <work>/window/v6_4\session\launch_tentacle_wall_20261211_083414.json
+OUT native: shadow (<native-solver review>\build\patched)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=
+  files before/after 92/92, env identical True, boot script True, boot before window script True
+
+=== PART 2: -Native 0 command vs v6.3 launcher
+  -Rig plain: identical after normalising = True
+  -Rig rigify: identical after normalising = True
+  -Launch <work>/window/v6_4\scenes\launch_biped_steps.json: identical after normalising = True
+  -Launch <work>/window/v6_4\scenes\launch_tentacle_wall.json: identical after normalising = True
+
+=== PART 3: real path of a copy with PUPPET_BFA_EXE = whoami.exe (no Bforartists)
+--- -Native 0
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=$env:SystemRoot\System32\whoami.exe
+ERROR: Invalid argument/option - '-b'.
+Type "WHOAMI /?" for usage.
+OUT Puppet Pose research prototype: started PID 50984, working copy <work>/window/v6_4\review\launch_copy\session\plain_20261211_083419.blend
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=$env:SystemRoot\System32\whoami.exe
+  env identical after the start: True
+--- -Native 1
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=$env:SystemRoot\System32\whoami.exe
+ERROR: Invalid argument/option - '-b'.
+Type "WHOAMI /?" for usage.
+OUT Puppet Pose research prototype: started PID 2328, working copy <work>/window/v6_4\review\launch_copy\session\plain_20261211_083419.blend (native solver: 1, log <work>/window/v6_4\review\launch_copy\logs\native_plain_20261211_083419.log)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=$env:SystemRoot\System32\whoami.exe
+  env identical after the start: True
+--- -Native shadow
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=$env:SystemRoot\System32\whoami.exe
+ERROR: Invalid argument/option - '-b'.
+Type "WHOAMI /?" for usage.
+OUT Puppet Pose research prototype: started PID 14536, working copy <work>/window/v6_4\review\launch_copy\session\plain_20261211_083420.blend (native solver: shadow, log <work>/window/v6_4\review\launch_copy\logs\native_plain_20261211_083420.log)
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<sentinel temp folder> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST= | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL= | PUPPET_NATIVE=sentinel_native | PUPPET_NATIVE_DIR= | PUPPET_NATIVE_LOG= | PUPPET_NATIVE_CODE= | PUPPET_SHIM= | PUPPET_NATIVE_BUDGET= | PUPPET_RMB=sentinel_rmb | PUPPET_BFA_EXE=$env:SystemRoot\System32\whoami.exe
+  env identical after the start: True
+
+SUMMARY
+
+native            case                      printed written envsame  boot boot_first
+------            ----                      ------- ------- -------  ---- ----------
+0                 plain                        True   False    True False      False
+0                 rigify                       True   False    True False      False
+0                 launch_biped_steps.json      True   False    True False      False
+0                 launch_tentacle_wall.json    True   False    True False      False
+1                 plain                        True   False    True  True       True
+1                 rigify                       True   False    True  True       True
+1                 launch_biped_steps.json      True   False    True  True       True
+1                 launch_tentacle_wall.json    True   False    True  True       True
+shadow            plain                        True   False    True  True       True
+shadow            rigify                       True   False    True  True       True
+shadow            launch_biped_steps.json      True   False    True  True       True
+shadow            launch_tentacle_wall.json    True   False    True  True       True
+0 vs v6.3         plain                        True   False    True False      False
+0 vs v6.3         rigify                       True   False    True False      False
+0 vs v6.3         launch_biped_steps.json      True   False    True False      False
+0 vs v6.3         launch_tentacle_wall.json    True   False    True False      False
+0 real(copy)      plain                        True    True    True False      False
+1 real(copy)      plain                        True    True    True False      False
+shadow real(copy) plain                        True    True    True False      False
+
+
+
