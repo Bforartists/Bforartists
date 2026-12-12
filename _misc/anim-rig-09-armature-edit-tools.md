@@ -113,9 +113,9 @@ turns a stroke into a part, this tool turns it into plain bones.
 
 | Tool | What the artist does | What appears | What exists in Blender today | What the tool adds | Cost |
 |---|---|---|---|---|---|
-| **Bone for Selected Objects** | Selects several objects, presses the button | One bone, with all selected objects parented to it, keeping their positions. Moving the bone moves them all | Set Parent To (Ctrl+P) > Bone parents objects to an existing bone, with the armature in Pose Mode and the bone active. Making the bone is a separate step | One click for both: the bone, placed at the centre or active object, and the parenting. Good for quick animation of groups | Low |
+| **Bone for Selected Objects** | Selects a group of objects, loose or parented as a tree with empties as pivots, presses the button | One root bone, then one bone per object at its origin, parented in the same tree as the objects. Each object is parented to its bone and keeps its position. Moving a bone moves that object and everything under it, moving the root moves all | Set Parent To (Ctrl+P) > Bone parents objects to an existing bone, with the armature in Pose Mode and the bone active. Making the bones and their tree is by hand | The root bone, the bone per object, the bone tree copied from the object tree and the parenting in one step. Turns a mechanical model, a prop set or an import into an armature at once | Low to medium |
 | **Quick Prop Attachment** | Selects a prop and a hand or socket bone, presses the button | The prop follows the bone through a Child Of constraint with keyed influence. Optionally a second target for swapping hands | Child Of exists and sets its inverse when added. Switching parents mid-shot without a jump still needs Set Inverse and keys by hand | Constraint, inverse and influence key set in one step, plus a swap that does not jump | Medium |
-| **Objects to Bones** | See `anim-rig-02-rigging-addon.md`, section 3.8 | | | Already planned there. Not repeated here | |
+| **Objects to Bones** | See `anim-rig-02-rigging-addon.md`, section 3.8 | | | Already planned there. Not repeated here. Open: Bone for Selected Objects now converts a whole object tree, which overlaps with it. Whether one absorbs the other is a maintainer decision | |
 
 ### 2.3 🏃 Motion helpers
 
@@ -250,7 +250,7 @@ Checkboxes in the redo panel float left. Panel titles stay plain text.
 
 | Tool | Value for animators | Cost | First batch | Where it starts |
 |---|---|---|---|---|
-| Bone for Selected Objects | High: fast animation of groups, props, mechanical parts | Low | Yes | C++ straight away |
+| Bone for Selected Objects | High: a mechanical model, prop set or import becomes an armature at once | Low to medium | Yes | C++ straight away |
 | Quick Prop Attachment | High: props change hands often | Medium | Yes | Add-on prototype first, for the constraint and jump logic |
 | Quick Bendy Bone | High: tails, tentacles, rubber-hose limbs | Medium | Yes | Prototype exists (Smart Bendy Bone); port its recipe to C++ |
 | Bounding Bone | Medium: niche, tails and chains | Low | No | C++ straight away |
