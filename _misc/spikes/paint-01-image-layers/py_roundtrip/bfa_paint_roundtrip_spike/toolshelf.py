@@ -74,10 +74,10 @@ def to_3d_entries(context):
     else:
         comp = OperatorEntry("bfa_paint.composite_over_render", text="Send to Compositor", icon='NODE_COMPOSITING')
     if flat is not None and pkg.find_planes(flat.name):
-        planes = OperatorEntry("bfa_paint.camera_planes_remove", text="Remove Planes", icon='IMAGE_PLANE',
+        planes = OperatorEntry("bfa_paint.camera_planes_remove", text="Remove Planes", icon='IMAGE_LAYER_PLANES_REMOVE',
                                depress=True)
     else:
-        planes = OperatorEntry("bfa_paint.layers_to_camera_planes", text="Layers to Planes", icon='IMAGE_PLANE')
+        planes = OperatorEntry("bfa_paint.layers_to_camera_planes", text="Layers to Planes", icon='IMAGE_LAYER_PLANES')
     return [cam, comp, planes]
 
 

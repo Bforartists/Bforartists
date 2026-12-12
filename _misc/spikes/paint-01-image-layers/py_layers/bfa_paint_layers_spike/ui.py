@@ -46,7 +46,8 @@ layer_menu_extra = []
 
 # BFA - prototype: stand-in icons (an icons round follows). Wanted: layered image = a double image stack, Paint Over =
 # that plus a brush, "to planes" and "remove planes" also carry the layer symbol.
-LAYERED_ICON = 'OUTLINER_DATA_GP_LAYER'
+LAYERED_ICON = 'IMAGE_LAYERED'      # BFA - paint layers icon set: the double image stack
+CONVERT_ICON = 'IMAGE_LAYER_CONVERT'  # BFA - single image with an arrow to the stack (Convert to Layered Image)
 
 
 def _op(layout, idname, image, text="", icon='NONE'):
@@ -90,13 +91,13 @@ def layer_entries():
 
 def transform_entries():
     return [
-        OperatorEntry("image.bfa_layer_transform_apply", text="Apply Transform", icon='CHECKMARK'),
-        OperatorEntry("image.bfa_layer_transform_clear", text="Clear Transform", icon='CLEAR'),
+        OperatorEntry("image.bfa_layer_transform_apply", text="Apply Transform", icon='APPLYALL'),
+        OperatorEntry("image.bfa_layer_transform_clear", text="Clear Transform", icon='NODE_TRANSFORM_CLEAR'),
         Separator,
-        OperatorEntry("image.bfa_layer_fit", text="Fit to Canvas", icon='ZOOM_ALL', props={"mode": 'FIT'}),
-        OperatorEntry("image.bfa_layer_fit", text="Fill Canvas", icon='FULLSCREEN_ENTER', props={"mode": 'FILL'}),
-        OperatorEntry("image.bfa_layer_fit", text="Stretch to Canvas", icon='FULLSCREEN_EXIT', props={"mode": 'STRETCH'}),
-        OperatorEntry("image.bfa_layer_fit", text="Center on Canvas", icon='ALIGN_CENTER', props={"mode": 'CENTER'}),
+        OperatorEntry("image.bfa_layer_fit", text="Fit to Canvas", icon='IMAGE_LAYER_FIT', props={"mode": 'FIT'}),
+        OperatorEntry("image.bfa_layer_fit", text="Fill Canvas", icon='IMAGE_LAYER_FILL', props={"mode": 'FILL'}),
+        OperatorEntry("image.bfa_layer_fit", text="Stretch to Canvas", icon='IMAGE_LAYER_STRETCH', props={"mode": 'STRETCH'}),
+        OperatorEntry("image.bfa_layer_fit", text="Center on Canvas", icon='IMAGE_LAYER_CENTER', props={"mode": 'CENTER'}),
         Separator,
         OperatorEntry("image.bfa_layer_flip", text="Flip Horizontal", icon='FLIP_X', props={"direction": 'HORIZONTAL'}),
         OperatorEntry("image.bfa_layer_flip", text="Flip Vertical", icon='FLIP_Y', props={"direction": 'VERTICAL'}),
@@ -157,7 +158,7 @@ class IMAGE_MT_bfa_layer(Menu):
         if flat is None:
             img = convertible_image(context)
             if img is not None:
-                op = layout.operator("image.bfa_make_layered", text="Convert to Layered Image", icon=LAYERED_ICON)
+                op = layout.operator("image.bfa_make_layered", text="Convert to Layered Image", icon=CONVERT_ICON)
                 op.image = img.name
             else:
                 layout.label(text="Open or create a layered image to use layers")
@@ -209,7 +210,7 @@ def draw_layers(layout, context, flat):
         img = convertible_image(context)
         shown = _shown_image(context)
         if img is not None:
-            _op(layout, "image.bfa_make_layered", img, text="Convert to Layered Image", icon=LAYERED_ICON)
+            _op(layout, "image.bfa_make_layered", img, text="Convert to Layered Image", icon=CONVERT_ICON)
         elif shown is not None:
             layout.label(text="This image cannot get layers")
         return
@@ -335,7 +336,7 @@ class IMAGE_PT_bfa_layer_shelf(Panel):
             img = convertible_image(context)
             if img is not None:
                 draw_entries(self.layout, context, [OperatorEntry("image.bfa_make_layered", text="Convert to Layered Image",
-                                                                  icon=LAYERED_ICON, props={"image": img.name})])
+                                                                  icon=CONVERT_ICON, props={"image": img.name})])
             else:
                 self.layout.label(text="No layered image")
             return
@@ -431,11 +432,11 @@ def _slot_image_edit(layout, context):
     flat = ops.find_flat(context)
     img = _shown_image(context)
     if flat is not None and img is not None and stack.is_layered(img):
-        _op(layout, "image.bfa_layers_bake", flat, text="Flatten to Image", icon='IMAGE_RGB_ALPHA')
+        _op(layout, "image.bfa_layers_bake", flat, text="Flatten to Image", icon='IMAGE_LAYER_FLATTEN')
     else:
         conv = convertible_image(context)
         if conv is not None:
-            _op(layout, "image.bfa_make_layered", conv, text="Convert to Layered Image", icon=LAYERED_ICON)
+            _op(layout, "image.bfa_make_layered", conv, text="Convert to Layered Image", icon=CONVERT_ICON)
 
 
 SLOT_FUNCTIONS = (("editor_menus", _slot_editor_menus), ("header_centre", _slot_header_centre),

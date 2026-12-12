@@ -892,6 +892,16 @@ if(WITH_BLENDER)
       image_coordinates
       image_data
       image_info
+      image_layer_center
+      image_layer_convert
+      image_layer_fill
+      image_layer_fit
+      image_layer_flatten
+      image_layer_planes
+      image_layer_planes_remove
+      image_layer_stretch
+      image_layered
+      image_layered_paint
       image_reference
       image_rgb
       image_rgb_alpha

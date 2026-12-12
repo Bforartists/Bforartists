@@ -276,7 +276,7 @@ fit/stretch, add from image, duplicate, snap operators), `image_bfa_layer_gizmo.
   caused by this round.
 
 ### Stand-in icons
-`PIVOT_CURSOR` (Layer to Cursor), `CURSOR` (Cursor to Layer), `FULLSCREEN_EXIT` (Stretch to Canvas). No drawn icons.
+`PIVOT_CURSOR` (Layer to Cursor), `CURSOR` (Cursor to Layer), `FULLSCREEN_EXIT` (Stretch to Canvas). No drawn icons (Stretch has one now, see "Icons" below; the cursor ones remain).
 
 ### Not tested
 - Dragging the "Transform" (gizmo2d cage) tool's handles (the tool is in the list and draws; only arrows, ring and scale boxes of Move / Rotate / Scale and the cage tool were dragged). Paint mode with the new tools (only View mode was run). Local orientation.
@@ -389,11 +389,16 @@ unchanged, the labels lost the prefix). No New Painting / Into Current Painting 
 - After Ctrl+Z the Render Result loses its passes: the next Pull Render falls back to the composited picture with a warning (existing behaviour, tests render
   again).
 
-### Stand-in icons (an icons round follows)
-Layered image (header dropdown, New Layered, Convert to Layered Image): `OUTLINER_DATA_GP_LAYER` (wanted: double image stack). Paint Over toggle and the 3D header
-button: `RENDERLAYERS` (wanted: the stack plus a brush). Layers to Planes / Remove Planes: `IMAGE_PLANE` (wanted: plane plus the layer symbol, same for
-Remove). Also stand-ins from earlier rounds: `CHECKMARK`, `CLEAR`, `ZOOM_ALL`, `FULLSCREEN_ENTER`, `FULLSCREEN_EXIT`, `ALIGN_CENTER`, `PIVOT_CURSOR`, `CURSOR`,
-`CURSORTOCENTER`, `ORIGIN_TO_CURSOR`, `FILE_IMAGE` (Add Image as Layer), `IMAGE_RGB_ALPHA` (Flatten), `TRIA_UP_BAR` / `TRIA_DOWN_BAR` (Move to Top / Bottom).
+### Icons (icons round of 12 December 2026)
+New drawn icons (`release/datafiles/icons_svg/`, registered in `UI_icons.hh` and the CMake list): `image_layered` (double image stack: layered image header
+dropdown, New Layered, Open as Layered Image), `image_layered_paint` (stack plus a brush badge: Paint Over toggle and 3D header button),
+`image_layer_convert` (single image, arrow, stack: Convert to Layered Image), `image_layer_flatten` (stack, arrow, single image: Flatten to Image),
+`image_layer_planes` / `image_layer_planes_remove` (stack plus a plane badge, with the red X: Layers to Planes / Remove Planes), `image_layer_fit`,
+`image_layer_fill`, `image_layer_stretch`, `image_layer_center` (frame with the orange layer: Fit / Fill / Stretch / Center on Canvas).
+Existing icons reused: `APPLYALL` (Apply Transform), `NODE_TRANSFORM_CLEAR` (Clear Transform), `RENDER_RESULT` / `NODE_COMPOSITING` / `VIEW3D` (Pull Render /
+Composite / Viewport; drawn combined icons did not read at 16 px), `IMAGE_REFERENCE` (Reference toggle). By Depth stays a checkbox row (no icon).
+Stand-ins that remain: the Transform tool icon (`ops.transform.transform`), `PIVOT_CURSOR` (Layer to Cursor), `CURSOR` (Cursor to Layer), `CURSORTOCENTER`,
+`ORIGIN_TO_CURSOR`, `FILE_IMAGE` (Add Image as Layer), `TRIA_UP_BAR` / `TRIA_DOWN_BAR` (Move to Top / Bottom). Not built or looked at in the UI yet.
 
 ### New and changed UI strings (none is in `locale/po` yet)
 Menu / panels: `Layer` (was Paint Over), `New Layer`, `New Group` (native name was "New Layer Group"), `Duplicate Layer` (was "Duplicate Paint Layer"), `Delete Layer` (was

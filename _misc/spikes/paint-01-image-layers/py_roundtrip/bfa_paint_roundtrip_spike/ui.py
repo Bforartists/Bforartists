@@ -47,7 +47,7 @@ TARGETS = (('CAMERA', "Camera", "Show the painting in the camera view"),
 
 # BFA - prototype: icon of the Paint Over header button and menu. The wanted icon is the View Layer icon with a paint
 # brush; until it is drawn the View Layer icon stands in.
-PAINT_OVER_ICON = 'RENDERLAYERS'
+PAINT_OVER_ICON = 'IMAGE_LAYERED_PAINT'   # BFA - paint layers icon set: the double image stack plus a brush
 
 
 def _pkg():
@@ -293,7 +293,7 @@ def draw_popover_body(layout, context):
             layout.label(text="No image open")
             return
         layout.label(text="This image has no layers.")
-        op = layout.operator("image.bfa_make_layered", text="Convert to Layered Image", icon='OUTLINER_DATA_GP_LAYER')
+        op = layout.operator("image.bfa_make_layered", text="Convert to Layered Image", icon='IMAGE_LAYER_CONVERT')
         op.image = unlayered.name
         return
     draw_send_buttons(layout, context)

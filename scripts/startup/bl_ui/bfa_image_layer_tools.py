@@ -122,11 +122,12 @@ class _defs_image_layer_transform:
             layout.prop(act, "scale", text="Scale")
             layout.prop(act, "rotation", text="Rotation")
             _layer_auto_apply_row(context, layout)
-            # Operators carry icons (stand-ins, see FINDINGS.md); the same operators are in the Layers
-            # panel, the layer menu and the tool shelf.
+            # Operators carry icons; the same operators are in the Layers panel, the layer menu and the tool shelf.
+            # BFA - Apply: the existing "Apply All" transform icon, Clear: the "Clear User Transforms" icon, both fit
+            # a layer transform better than the stand-ins CHECKMARK / CLEAR, so no new icon is drawn.
             layout.separator()
-            layout.operator("image.bfa_layer_transform_apply", icon='CHECKMARK')
-            layout.operator("image.bfa_layer_transform_clear", icon='CLEAR')
+            layout.operator("image.bfa_layer_transform_apply", icon='APPLYALL')
+            layout.operator("image.bfa_layer_transform_clear", icon='NODE_TRANSFORM_CLEAR')
 
         return dict(
             idname="builtin.layer_transform",

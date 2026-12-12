@@ -223,7 +223,7 @@ class BFAPL_OT_open_ora(Operator):
 
         def draw_menu(menu, _context):
             menu.layout.operator_context = 'EXEC_DEFAULT'
-            for text, icon, as_layers in (("Open as Layered Image", 'RENDERLAYERS', False), ("Add as Layers", 'ADD', True)):
+            for text, icon, as_layers in (("Open as Layered Image", 'IMAGE_LAYERED', False), ("Add as Layers", 'ADD', True)):
                 op = menu.layout.operator(BFAPL_OT_open_ora.bl_idname, text=text, icon=icon)
                 op.directory, op.as_layers = directory, as_layers
                 for n in names:
