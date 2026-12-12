@@ -113,7 +113,7 @@ def gen():
         undo_push(label)
 
     for prop, val in (("visible", False), ("locked", True), ("reference", True), ("name", "ByClick"),
-                      ("blend_mode", 'SCREEN'), ("opacity", 0.35), ("depth", 2.5), ("scale", 0.9)):
+                      ("blend_mode", 'SCREEN'), ("opacity", 0.35), ("depth", 2.5), ("scale", (0.9, 0.7))):
         n0 = undo_step_count()
         before = state()
         cur = getattr(bpy.data.images["flat"].bfa_layers.layers[0], prop)

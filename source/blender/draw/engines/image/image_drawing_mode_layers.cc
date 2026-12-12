@@ -173,9 +173,9 @@ void LayersDrawingMode::draw_viewport() const
       const float2 centre = layer_size / 2.0f;
       const float2 placed_centre = centre + float2(l.offset_x, l.offset_y);
       m = math::from_scale<float3x3, 2>(float2(1.0f) / layer_size) *
-          math::from_location<float3x3>(centre) * rotation_matrix(-l.rotation) *
-          math::from_scale<float3x3, 2>(float2(1.0f / l.scale)) *
-          math::from_location<float3x3>(-placed_centre) * flat_uv_to_px;
+          math::from_location<float3x3>(centre) *
+          math::from_scale<float3x3, 2>(float2(1.0f / l.scale, 1.0f / l.scale_y)) *
+          rotation_matrix(-l.rotation) * math::from_location<float3x3>(-placed_centre) * flat_uv_to_px;
     }
 
     const bool use_dst = l.blend != IMB_BLEND_MIX;
@@ -190,7 +190,10 @@ void LayersDrawingMode::draw_viewport() const
       flags |= LAYER_FLAG_USE_DST;
     }
     /* Pixel aligned placements (integer offset, no scale or rotation) use plain point sampling. */
-    const bool pixel_aligned = l.scale == 1.0f && l.rotation == 0.0f &&
+    /* BFA - paint layers: scale is in the layer's own axes (scale, rotate, offset): the inverse
+     * rotates back first and divides per axis, same as src_setup_transform on the CPU. Swapping
+     * these two matrices makes non-uniform rotated layers shear. */
+    const bool pixel_aligned = l.scale == 1.0f && l.scale_y == 1.0f && l.rotation == 0.0f &&
                                l.offset_x == std::round(l.offset_x) &&
                                l.offset_y == std::round(l.offset_y);
     if (transformed && !pixel_aligned) {

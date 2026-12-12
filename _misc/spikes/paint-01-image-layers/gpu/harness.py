@@ -30,6 +30,7 @@ def setup_editor(mode='VIEW'):
     area.type = 'IMAGE_EDITOR'
     sp = area.spaces.active
     sp.mode = mode
+    sp.cursor_location = (-5000.0, -5000.0)   # round 2: View mode of a layered image draws the 2D cursor; park it off screen
     region = next(r for r in area.regions if r.type == 'WINDOW')
     S.update(win=win, area=area, space=sp, region=region)
     sp.show_region_toolbar = False

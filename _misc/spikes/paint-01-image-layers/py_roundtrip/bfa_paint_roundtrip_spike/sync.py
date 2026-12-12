@@ -191,7 +191,11 @@ def signature(flat, scene):
         img = L.get("image")
         layers.append((i, img.name if img else "", int(L.get("visible", 1)), int(L.get("reference", 0)),
                        round(float(L.get("opacity", 1.0)), 6), round(layer_override(L), 6),
-                       int(L.get("group", 0)), int(L.get("level", 0))))
+                       int(L.get("group", 0)), int(L.get("level", 0)),
+                       # the placement of the layer: planes and the depth composite follow a move before Apply
+                       round(float(L.get("offset_x", 0.0)), 4), round(float(L.get("offset_y", 0.0)), 4),
+                       round(float(L.get("scale", 1.0)), 6), round(float(L.get("scale_y", L.get("scale", 1.0))), 6),
+                       round(float(L.get("rotation", 0.0)), 6)))
     cam = scene.camera
     opt = options(flat)
     return (near, far, bias, flat.get(INCLUDE_REF, 0), cam.name if cam else "", tuple(layers),
@@ -199,6 +203,71 @@ def signature(flat, scene):
 
 
 # ---------------------------------------------------------------- the sync
+
+MAP_PREFIX = "BFA Place "     # node names of the placement chain in a plane material
+
+
+def has_placement(L, canvas, img):
+    """Does the layer need a mapping at all: moved, scaled, rotated or another size than the canvas."""
+    return (L["offset_x"] != 0.0 or L["offset_y"] != 0.0 or L["scale"] != 1.0 or L["scale_y"] != 1.0
+            or L["rotation"] != 0.0 or tuple(img.size) != tuple(canvas))
+
+
+def set_layer_mapping(mat, L, canvas):
+    """Place the layer's image on its plane through the UV mapping of the material (the plane stays where it is, so
+    the depth stays). Three Mapping nodes after the UV Map node, written from FORMAT.md v1.1 / v1.4 (scale in the
+    layer's own axes, then rotation, then offset, all about the layer centre; canvas pixel p, layer size L, canvas C):
+        1. uv * C - (L / 2 + offset)            canvas pixels, relative to the placed centre
+        2. rotate by -rotation about Z          back into the layer's axes
+        3. (q / (sx, sy)) / L + 0.5             layer uv (Mapping scale is per axis, location 0.5)
+    Outside the layer the texture is clipped (transparent). Identity placement removes the chain and gives back the
+    original settings (Closest, Extend)."""
+    nt = mat.node_tree
+    tex = nt.nodes.get("Image")
+    if tex is None:
+        return
+    img = tex.image
+    names = [MAP_PREFIX + s for s in ("UV", "1", "2", "3")]
+    if img is None or not has_placement(L, canvas, img):
+        for n in names:
+            if n in nt.nodes:
+                nt.nodes.remove(nt.nodes[n])
+        if tex.extension != 'EXTEND':
+            tex.extension = 'EXTEND'
+        if tex.interpolation != 'Closest':
+            tex.interpolation = 'Closest'
+        return
+    lw, lh = img.size
+    cw, ch = canvas
+    nodes = nt.nodes
+    uvn = nodes.get(names[0]) or nodes.new("ShaderNodeUVMap")
+    m = [nodes.get(n) or nodes.new("ShaderNodeMapping") for n in names[1:]]
+    for n, nm in zip([uvn] + m, names):
+        n.name = nm
+        n.label = "Layer placement"
+    for n in m:
+        n.vector_type = 'POINT'
+    uvn.location = (-900, 0)
+    for i, n in enumerate(m):
+        n.location = (-700 + 200 * i, 0)
+    m[0].inputs["Location"].default_value = (-(lw / 2.0 + L["offset_x"]), -(lh / 2.0 + L["offset_y"]), 0.0)
+    m[0].inputs["Rotation"].default_value = (0.0, 0.0, 0.0)
+    m[0].inputs["Scale"].default_value = (cw, ch, 1.0)
+    m[1].inputs["Location"].default_value = (0.0, 0.0, 0.0)
+    m[1].inputs["Rotation"].default_value = (0.0, 0.0, -L["rotation"])
+    m[1].inputs["Scale"].default_value = (1.0, 1.0, 1.0)
+    m[2].inputs["Location"].default_value = (0.5, 0.5, 0.0)
+    m[2].inputs["Rotation"].default_value = (0.0, 0.0, 0.0)
+    m[2].inputs["Scale"].default_value = (1.0 / (L["scale"] * lw), 1.0 / (L["scale_y"] * lh), 1.0)
+    for a, b in ((uvn.outputs[0], m[0].inputs["Vector"]), (m[0].outputs[0], m[1].inputs["Vector"]),
+                 (m[1].outputs[0], m[2].inputs["Vector"]), (m[2].outputs[0], tex.inputs["Vector"])):
+        if not (b.is_linked and b.links[0].from_socket == a):
+            nt.links.new(a, b)
+    tex.extension = 'CLIP'
+    aligned = (L["scale"] == 1.0 and L["scale_y"] == 1.0 and L["rotation"] == 0.0 and
+               L["offset_x"] == round(L["offset_x"]) and L["offset_y"] == round(L["offset_y"]))
+    tex.interpolation = 'Closest' if aligned else 'Linear'
+
 
 def _set_opacity(layers, flat=None):
     """Write the layer opacity and the painting's shading (Flat 0, Lit 1) into the plane materials."""
@@ -209,6 +278,8 @@ def _set_opacity(layers, flat=None):
             n = mat.node_tree.nodes.get("Opacity")
             if n is not None and abs(n.outputs[0].default_value - L["opacity"]) > 1e-9:
                 n.outputs[0].default_value = float(L["opacity"])
+            if flat is not None:
+                set_layer_mapping(mat, L, tuple(flat.size))
             n = mat.node_tree.nodes.get("Lit")
             if flat is not None and n is not None and abs(n.outputs[0].default_value - shade) > 1e-9:
                 n.outputs[0].default_value = shade
@@ -495,6 +566,31 @@ def _rlayers(ng):
     return next((n for n in ng.nodes if n.bl_idname == 'CompositorNodeRLayers'), None)
 
 
+def _baked_placement(flat, key, L):
+    """Temp image (canvas size) holding layer `key` as the editor shows it, for placements the compositor nodes cannot
+    express without shifting the scene (any scale: the Scale node changes the domain). Made with the numpy placement of the Layers add-on
+    (stack.place_on_canvas); None when that add-on is not loaded (the layer then shows unplaced scale)."""
+    try:
+        from bfa_paint_layers_spike import stack
+    except ImportError:
+        return None
+    w, h = flat.size
+    name = ".%s.placed.%s" % (flat.name, key)
+    img = bpy.data.images.get(name)
+    src = L["image"]
+    if img is None or tuple(img.size) != (w, h) or img.is_float != src.is_float:
+        if img is not None:
+            bpy.data.images.remove(img)
+        img = bpy.data.images.new(name, w, h, alpha=True, float_buffer=src.is_float)
+        if src.is_float:
+            img.alpha_mode = 'PREMUL'
+    px = stack.place_on_canvas(flat, stack.layer(flat, int(key[1:])))
+    img.pixels.foreach_set(px.ravel())
+    img.update()
+    img.use_fake_user = False
+    return img
+
+
 def build_depth_comp(scene, flat):
     """Z Combine chain in front of the Group Output: scene image + its Depth pass, then each layer
     as an image with a constant depth. The nearest wins per pixel, the layer's alpha blends it."""
@@ -556,7 +652,30 @@ def build_depth_comp(scene, flat):
         pk.name = ZC_PREFIX + "Straight %d" % rank
         pk.inputs["Type"].default_value = "To Straight"
         pk.location = (x + 60, out.location.y - 300 - 200 * rank)
-        ng.links.new(im.outputs["Image"], pk.inputs["Image"])
+        # The layer's own placement (before Apply): Scale (per axis, about the layer centre), then Transform
+        # (rotation about the centre, then the move of the centre onto its place on the canvas). The same order
+        # as FORMAT.md v1.4. Nodes only exist for a layer that has a placement.
+        img_out = im.outputs["Image"]
+        if has_placement(L, tuple(flat.size), L["image"]):
+            lw, lh = L["image"].size
+            cw, ch = flat.size
+            baked = _baked_placement(flat, key, L) if (L["scale"] != 1.0 or L["scale_y"] != 1.0) else None
+            if baked is not None:
+                # Scaled layer (any scale other than 1): the compositor Scale node changes the size (domain) of its image and the Z Combine
+                # takes its output size from it, which shifts the whole scene picture (measured, x1_transform_3d.py).
+                # So this layer is shown as a baked canvas size picture (a temp image, rebuilt with every change).
+                im.image = baked
+            else:
+                tr = ng.nodes.new("CompositorNodeTransform")
+                tr.name = ZC_PREFIX + "Place %d" % rank
+                tr.inputs["X"].default_value = float(L["offset_x"] + lw / 2.0 - cw / 2.0)
+                tr.inputs["Y"].default_value = float(L["offset_y"] + lh / 2.0 - ch / 2.0)
+                tr.inputs["Angle"].default_value = float(L["rotation"])
+                tr.inputs["Scale"].default_value = 1.0
+                tr.location = (x + 30, out.location.y - 380 - 200 * rank)
+                ng.links.new(img_out, tr.inputs["Image"])
+                img_out = tr.outputs[0]
+        ng.links.new(img_out, pk.inputs["Image"])
         src_in = pk.outputs[0]
         if abs(L["opacity"] - 1.0) > 1e-6:
             sa = ng.nodes.new("CompositorNodeSetAlpha")

@@ -933,8 +933,21 @@ static const char *source_refusal(const Image *src)
   return nullptr;
 }
 
-/** New layer holding the pixels of an image (or image file), resampled to the canvas size and
- * converted to the type of the painting (byte or float). Name, reference, locked, position and
+static bool image_size_type_early(Image *image, int &r_w, int &r_h, bool &r_float)
+{
+  ImBuf *ibuf = BKE_image_acquire_ibuf(image, nullptr, nullptr);
+  const bool ok = ibuf != nullptr && ibuf->x > 0 && ibuf->y > 0;
+  if (ok) {
+    r_w = ibuf->x;
+    r_h = ibuf->y;
+    r_float = ibuf->float_data() != nullptr;
+  }
+  BKE_image_release_ibuf(image, ibuf, nullptr);
+  return ok;
+}
+
+/** New layer holding the pixels of an image (or image file), kept at its own size (a layer
+ * transform fits it to the canvas, see the BFA hunk) and converted to the type of the painting (byte or float). Name, reference, locked, position and
  * activation are arguments so a caller needs one undo step, not one per setting. */
 static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
 {
@@ -983,7 +996,20 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
   /* A name given by the caller is used as it is (an imported file keeps its layer names), only the
    * default name is made unique. */
   const std::string name = given[0] ? std::string(given) : unique_name(c.st, base_name);
-  Image *im = new_layer_image(c.bmain, c.flat, name);
+  /* BFA - paint layers: the layer image keeps the pixel size of the source (round 2, was resampled
+   * to the canvas with nearest neighbour, which stretched a picture of another aspect). The fit to
+   * the canvas is the layer transform below. Lost if reverted: dropped images get distorted. */
+  int src_w = 0, src_h = 0;
+  {
+    ImBuf *sb = BKE_image_acquire_ibuf(src, nullptr, nullptr);
+    if (sb) {
+      src_w = sb->x;
+      src_h = sb->y;
+    }
+    BKE_image_release_ibuf(src, sb, nullptr);
+  }
+  Image *im = new_layer_image(c.bmain, c.flat, name, src_w, src_h);
+  /* BFA - end */
   if (im == nullptr) {
     if (tmp_loaded) {
       BKE_id_delete(c.bmain, tmp_loaded);
@@ -994,7 +1020,7 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
   const char *err = nullptr;
   const bool src_float = image_is_float(src);
   const bool dst_float = image_is_float(c.flat);
-  const bool copied = copy_pixels(im, src, true, &err, true);
+  const bool copied = copy_pixels(im, src, false, &err, true);
   if (tmp_loaded) {
     BKE_id_delete(c.bmain, tmp_loaded);
   }
@@ -1018,6 +1044,21 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
   e.name = name;
   e.reference = RNA_boolean_get(op->ptr, "reference");
   e.locked = RNA_boolean_get(op->ptr, "locked");
+  {
+    /* BFA - paint layers: a picture of another size is centred on the canvas and, only when it
+     * is larger than the canvas on an axis, scaled down uniformly to fit inside (aspect kept). A
+     * smaller one stays 1:1. No resampling: offset and scale of the layer transform. */
+    int fw = 0, fh = 0;
+    bool f_float;
+    if (image_size_type_early(c.flat, fw, fh, f_float) && (src_w != fw || src_h != fh)) {
+      e.offset_x = 0.5f * float(fw - src_w);
+      e.offset_y = 0.5f * float(fh - src_h);
+      if (src_w > fw || src_h > fh) {
+        e.scale = e.scale_y = math::clamp(
+            std::min(float(fw) / float(src_w), float(fh) / float(src_h)), 1e-3f, 1e3f);
+      }
+    }
+  }
   insert_new_entry(c.st,
                    e,
                    RNA_int_get(op->ptr, "above_index"),
@@ -1053,7 +1094,13 @@ static wmOperatorStatus layer_duplicate_exec(bContext *C, wmOperator *op)
       l.name = unique_name(names, l.name + " copy");
     }
     if (!l.is_group) {
-      Image *im = new_layer_image(c.bmain, c.flat, l.name);
+      /* BFA - paint layers: the copy has the size of the layer it copies (layers keep their own
+       * size since round 2, a dropped picture is not resampled to the canvas). */
+      int dw = 0, dh = 0;
+      bool d_float;
+      image_size_type_early(c.st.layers[k].image, dw, dh, d_float);
+      Image *im = new_layer_image(c.bmain, c.flat, l.name, dw, dh);
+      /* BFA - end */
       if (im == nullptr || !copy_pixels(im, c.st.layers[k].image, false, &err)) {
         if (im) {
           BKE_id_delete(c.bmain, im);
@@ -1492,7 +1539,12 @@ static wmOperatorStatus layer_set_exec(bContext *C, wmOperator *op)
     e.offset_y = RNA_float_get(op->ptr, "offset_y");
   }
   if (RNA_struct_property_is_set(op->ptr, "scale")) {
+    /* Setting only `scale` makes the layer uniform again; `scale_y` below overrides Y. */
     e.scale = RNA_float_get(op->ptr, "scale");
+    e.scale_y = e.scale;
+  }
+  if (RNA_struct_property_is_set(op->ptr, "scale_y")) {
+    e.scale_y = RNA_float_get(op->ptr, "scale_y");
   }
   if (RNA_struct_property_is_set(op->ptr, "rotation")) {
     e.rotation = RNA_float_get(op->ptr, "rotation");
@@ -1826,7 +1878,7 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
     c.undo.add_modified(old); /* its pixels go to the undo step before it is freed */
     e.image = fresh;
     e.offset_x = e.offset_y = 0.0f;
-    e.scale = 1.0f;
+    e.scale = e.scale_y = 1.0f;
     e.rotation = 0.0f;
     stack_write(c.flat, c.st); /* the old image loses its user */
     if (old->id.us == 0) {
@@ -1851,7 +1903,7 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
     return op_finish(C, op, c, true);
   }
   e.offset_x = e.offset_y = 0.0f;
-  e.scale = 1.0f;
+  e.scale = e.scale_y = 1.0f;
   e.rotation = 0.0f;
   return op_finish(C, op, c, true);
 }
@@ -1870,7 +1922,7 @@ static wmOperatorStatus layer_transform_clear_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
   e.offset_x = e.offset_y = 0.0f;
-  e.scale = 1.0f;
+  e.scale = e.scale_y = 1.0f;
   e.rotation = 0.0f;
   return op_finish(C, op, c, true);
 }
@@ -1879,6 +1931,8 @@ enum {
   LAYER_FIT_FIT = 0,
   LAYER_FIT_FILL = 1,
   LAYER_FIT_CENTER = 2,
+  /** Both axes fill the canvas independently (aspect not kept). */
+  LAYER_FIT_STRETCH = 3,
 };
 
 /** Place the layer on the canvas by offset and scale only (no resample). The rotation is kept. */
@@ -1903,12 +1957,20 @@ static wmOperatorStatus layer_fit_exec(bContext *C, wmOperator *op)
   const float bw = float(lw) * cs + float(lh) * sn, bh = float(lw) * sn + float(lh) * cs;
   const float sx = float(fw) / bw, sy = float(fh) / bh;
   float scale = e.scale;
+  float scale_y = e.scale_y;
   switch (RNA_enum_get(op->ptr, "mode")) {
     case LAYER_FIT_FIT:
-      scale = std::min(sx, sy);
+      /* Fit and Fill keep the aspect ratio of the layer pixels: they make the layer uniform. */
+      scale = scale_y = std::min(sx, sy);
       break;
     case LAYER_FIT_FILL:
-      scale = std::max(sx, sy);
+      scale = scale_y = std::max(sx, sy);
+      break;
+    case LAYER_FIT_STRETCH:
+      /* Exact for an unrotated layer. A rotated one is stretched by the bounding box of the
+       * unscaled layer (the scale is in the layer's own axes), so it is not pixel-exact. */
+      scale = sx;
+      scale_y = sy;
       break;
     default:
       break;
@@ -1918,7 +1980,61 @@ static wmOperatorStatus layer_fit_exec(bContext *C, wmOperator *op)
   e.offset_x = 0.5f * float(fw - lw);
   e.offset_y = 0.5f * float(fh - lh);
   e.scale = math::clamp(scale, 1e-3f, 1e3f);
+  e.scale_y = math::clamp(scale_y, 1e-3f, 1e3f);
   return op_finish(C, op, c, true);
+}
+
+/** Layer to Cursor: the centre of the layer goes onto the 2D cursor of the Image Editor (the
+ * cursor is stored as a fraction of the canvas, like in UV editing). Only the offset changes. */
+static wmOperatorStatus layer_to_cursor_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr) {
+    BKE_report(op->reports, RPT_ERROR, "The 2D cursor belongs to an Image Editor");
+    return OPERATOR_CANCELLED;
+  }
+  Layer &e = c.st.layers[i];
+  int fw, fh, lw, lh;
+  bool f_float, l_float;
+  if (!image_size_type(c.flat, fw, fh, f_float) || !image_size_type(e.image, lw, lh, l_float)) {
+    BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
+    return OPERATOR_CANCELLED;
+  }
+  e.offset_x = sima->cursor[0] * float(fw) - 0.5f * float(lw);
+  e.offset_y = sima->cursor[1] * float(fh) - 0.5f * float(lh);
+  return op_finish(C, op, c, true);
+}
+
+/** Cursor to Layer: the 2D cursor goes onto the placed centre of the layer. Changes the editor
+ * only, so no undo step (the cursor of UV editing is not undone either). */
+static wmOperatorStatus layer_cursor_to_layer_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr) {
+    BKE_report(op->reports, RPT_ERROR, "The 2D cursor belongs to an Image Editor");
+    return OPERATOR_CANCELLED;
+  }
+  const Layer &e = c.st.layers[i];
+  int fw, fh, lw, lh;
+  bool f_float, l_float;
+  if (!image_size_type(c.flat, fw, fh, f_float) || !image_size_type(e.image, lw, lh, l_float)) {
+    BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
+    return OPERATOR_CANCELLED;
+  }
+  sima->cursor[0] = (0.5f * float(lw) + e.offset_x) / float(fw);
+  sima->cursor[1] = (0.5f * float(lh) + e.offset_y) / float(fh);
+  ED_area_tag_redraw(CTX_wm_area(C));
+  return OPERATOR_FINISHED;
 }
 
 /** Mirror the pixels of the layer image about the vertical or horizontal axis through its centre.
@@ -2260,6 +2376,20 @@ BFA_LAYER_OT(OT_layer_fit,
              ed::image_layers::layer_fit_exec,
              0,
              ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_to_cursor,
+             "IMAGE_OT_bfa_layer_to_cursor",
+             "Layer to Cursor",
+             "Move the layer so that its centre is on the 2D cursor",
+             ed::image_layers::layer_to_cursor_exec,
+             0,
+             ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(OT_layer_cursor_to_layer,
+             "IMAGE_OT_bfa_layer_cursor_to_layer",
+             "Cursor to Layer",
+             "Move the 2D cursor to the centre of the layer",
+             ed::image_layers::layer_cursor_to_layer_exec,
+             0,
+             ed::image_layers::layer_ops_poll)
 BFA_LAYER_OT(OT_layer_flip,
              "IMAGE_OT_bfa_layer_flip",
              "Flip Layer",
@@ -2521,10 +2651,18 @@ void ed::image_layers::layer_ops_register()
          0,
          "Center",
          "Move the layer to the middle of the canvas, keep its size and rotation"},
+        {ed::image_layers::LAYER_FIT_STRETCH,
+         "STRETCH",
+         0,
+         "Stretch",
+         "Scale the layer on both axes so that it fills the canvas exactly, the aspect ratio of the "
+         "layer is not kept"},
         {0, nullptr, 0, nullptr, nullptr},
     };
     RNA_def_enum(ot->srna, "mode", fit_items, ed::image_layers::LAYER_FIT_FIT, "Mode", "How to place the layer");
   }
+  add(OT_layer_to_cursor, "IMAGE_OT_bfa_layer_to_cursor", true);
+  add(OT_layer_cursor_to_layer, "IMAGE_OT_bfa_layer_cursor_to_layer", true);
   ot = add(OT_layer_flip, "IMAGE_OT_bfa_layer_flip", true);
   {
     static const EnumPropertyItem flip_items[] = {
@@ -2581,6 +2719,15 @@ void ed::image_layers::layer_ops_register()
   RNA_def_float(ot->srna, "offset_y", 0.0f, -1e6f, 1e6f, "Offset Y", "Pixels", -1e4f, 1e4f);
   RNA_def_float(
       ot->srna, "scale", 1.0f, 1e-3f, 1e3f, "Scale", "About the layer centre", 0.01f, 10.0f);
+  RNA_def_float(ot->srna,
+                "scale_y",
+                1.0f,
+                1e-3f,
+                1e3f,
+                "Scale Y",
+                "Vertical scale in the layer's own axes, when not set the layer is scaled uniformly",
+                0.01f,
+                10.0f);
   RNA_def_float(ot->srna,
                 "rotation",
                 0.0f,

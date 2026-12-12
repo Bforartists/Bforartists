@@ -81,7 +81,12 @@ def leaf_views(flat):
                 if want == 0:
                     break
         out.append((i, {"image": e.get("image"), "name": e.get("name", "Layer"), "blend": int(e.get("blend", 0)),
-                        "depth": float(e.get("depth", 0.0)), "visible": vis, "opacity": op, "reference": ref}))
+                        "depth": float(e.get("depth", 0.0)), "visible": vis, "opacity": op, "reference": ref,
+                        # the layer's own placement (FORMAT.md v1.1 / v1.4), canvas pixels, scale in the layer's axes
+                        "offset_x": float(e.get("offset_x", 0.0)), "offset_y": float(e.get("offset_y", 0.0)),
+                        "scale": float(e.get("scale", 1.0)),
+                        "scale_y": float(e.get("scale_y", e.get("scale", 1.0))),
+                        "rotation": float(e.get("rotation", 0.0))}))
     return out
 
 

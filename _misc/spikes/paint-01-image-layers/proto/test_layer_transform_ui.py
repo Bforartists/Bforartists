@@ -100,12 +100,12 @@ def gen():
         S["win"].event_simulate(type='LEFTMOUSE', value='RELEASE', x=int(x), y=int(y))
         yield 0.6
         v = bpy.data.images["ui_flat"].bfa_layers.layers[1]
-        T.check("the click on Apply Transform baked the layer (identity)", abs(v.scale - 1) < 1e-6 and abs(v.rotation) < 1e-6 and abs(v.offset[0]) < 1e-6, (v.scale, v.rotation, tuple(v.offset)))
+        T.check("the click on Apply Transform baked the layer (identity)", abs(v.scale[0] - 1) < 1e-6 and abs(v.scale[1] - 1) < 1e-6 and abs(v.rotation) < 1e-6 and abs(v.offset[0]) < 1e-6, (tuple(v.scale), v.rotation, tuple(v.offset)))
         d = undo_pos_active() - n0
         T.check("the click is one user visible undo step (a layer step that is skipped + the memfile step)", d == 2, d)
         undo()
         yield 0.4
-        T.check("undo brings the transform back", abs(bpy.data.images["ui_flat"].bfa_layers.layers[1].scale - 0.6) < 1e-6)
+        T.check("undo brings the transform back", abs(bpy.data.images["ui_flat"].bfa_layers.layers[1].scale[0] - 0.6) < 1e-6)
     shot_window("ui_4_tool_shelf_and_tools")
 
 

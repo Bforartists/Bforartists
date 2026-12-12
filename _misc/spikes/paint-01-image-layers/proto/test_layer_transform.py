@@ -40,20 +40,21 @@ def lin_to_srgb(c):
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
 
 
-def place_ref(top, fw, fh, offset_x=0.0, offset_y=0.0, scale=1.0, rotation=0.0):
+def place_ref(top, fw, fh, offset_x=0.0, offset_y=0.0, scale=1.0, rotation=0.0, scale_y=None):
     """The layer `top` (h, w, 4) placed on a (fh, fw) canvas, in the storage convention (byte straight,
     float premultiplied). Written from the definition in FORMAT.md, not from the C++."""
     ox, oy, s, rot = offset_x, offset_y, scale, rotation
+    sy = s if scale_y is None else scale_y   # scale is in the layer's own axes (scale, rotate, move)
     lh, lw = top.shape[:2]
     ys, xs = np.mgrid[0:fh, 0:fw].astype(np.float64)
     px, py = xs + 0.5, ys + 0.5
     pcx, pcy = lw / 2 + ox, lh / 2 + oy
     c, sn = np.cos(rot), np.sin(rot)
     lx = (c * (px - pcx) + sn * (py - pcy)) / s + lw / 2
-    ly = (-sn * (px - pcx) + c * (py - pcy)) / s + lh / 2
+    ly = (-sn * (px - pcx) + c * (py - pcy)) / sy + lh / 2
     inside = (lx >= 0) & (ly >= 0) & (lx < lw) & (ly < lh)
     t = top.astype(np.float64)
-    aligned = (s == 1 and rot == 0 and ox == round(ox) and oy == round(oy))
+    aligned = (s == 1 and sy == 1 and rot == 0 and ox == round(ox) and oy == round(oy))
     if aligned:
         ix = np.clip(np.floor(lx).astype(int), 0, lw - 1)
         iy = np.clip(np.floor(ly).astype(int), 0, lh - 1)
@@ -155,7 +156,7 @@ def layer_img(flat, i):
 
 def tf_of(flat, i=1):
     t = describe(flat)["layers"][i]
-    return dict(offset_x=t[7], offset_y=t[8], scale=t[9], rotation=t[10])
+    return dict(offset_x=t[7], offset_y=t[8], scale=t[9], rotation=t[10], scale_y=t[14])   # scale = X
 
 
 def win_xy(u, v):
@@ -202,6 +203,11 @@ CASES = [
     ("other size 48x32, no transform", dict(), (48, 32)),
     ("other size 150x40, wider than the canvas, offset (-20,0)", dict(offset_x=-20), (150, 40)),
     ("other size 64x48 with scale 1.3, rot 20 deg, offset (5,-4)", dict(scale=1.3, rotation=0.35, offset_x=5, offset_y=-4), (64, 48)),
+    ("non-uniform scale (1.5, 0.6)", dict(scale=1.5, scale_y=0.6), (FW, FH)),
+    ("non-uniform scale (0.7, 1.6), scale_y larger", dict(scale=0.7, scale_y=1.6, offset_x=4.5), (FW, FH)),
+    ("non-uniform (1.4, 0.7) + rotation 30 deg + offset (6,-4)", dict(scale=1.4, scale_y=0.7, rotation=0.5236, offset_x=6, offset_y=-4), (FW, FH)),
+    ("non-uniform (0.9, 1.3) + rotation 90 deg", dict(scale=0.9, scale_y=1.3, rotation=1.5708), (FW, FH)),
+    ("other size 64x48, non-uniform (1.2, 0.8), rot -25 deg", dict(scale=1.2, scale_y=0.8, rotation=-0.436, offset_x=5, offset_y=-4), (64, 48)),
     ("opacity 0.6 layer, rotation 30 deg (opacity stays on the layer)", dict(rotation=0.5236, opacity=0.6), (FW, FH)),
 ]
 
@@ -236,7 +242,7 @@ def gen():
         T.check("%s: Apply Transform runs" % label, 'FINISHED' in r, r)
         img = layer_img(flat, 1)
         T.check("%s: layer image has the canvas size" % label, tuple(img.size) == (FW, FH), tuple(img.size))
-        T.check("%s: transform is back to identity" % label, tf_of(flat) == dict(offset_x=0, offset_y=0, scale=1.0, rotation=0.0), tf_of(flat))
+        T.check("%s: transform is back to identity" % label, tf_of(flat) == dict(offset_x=0, offset_y=0, scale=1.0, rotation=0.0, scale_y=1.0), tf_of(flat))
         n, m = cmp_px(pix(img), place_ref(tpx, FW, FH, **tf), TOL_REF)
         T.check("%s: layer pixels = numpy placement" % label, n == 0, "%d px off, max %.5f" % (n, m))
         refresh()
@@ -291,7 +297,7 @@ def gen():
     px_before_clear = pix(layer_img(flat, 1)).copy()
     one_step("misc", "Clear Transform", lambda: op("bfa_layer_transform_clear", _flat="misc", index=1))
     flat = bpy.data.images["misc"]
-    T.check("Clear Transform: identity", tf_of(flat) == dict(offset_x=0, offset_y=0, scale=1.0, rotation=0.0), tf_of(flat))
+    T.check("Clear Transform: identity", tf_of(flat) == dict(offset_x=0, offset_y=0, scale=1.0, rotation=0.0, scale_y=1.0), tf_of(flat))
     T.check("Clear Transform: layer pixels untouched (nothing resampled)", np.array_equal(pix(layer_img(flat, 1)), px_before_clear))
     n0 = undo_step_count()
     r = str(op("bfa_layer_transform_clear", _flat="misc", index=1))
@@ -303,18 +309,21 @@ def gen():
     fit_scales = {}
     for mode, (lw, lh), rot in (("FIT", (64, 32), 0.0), ("FILL", (64, 32), 0.0), ("CENTER", (64, 32), 0.0),
                                 ("FIT", (40, 48), 0.0), ("FILL", (40, 48), 0.0),
-                                ("FIT", (64, 32), 0.4), ("FILL", (64, 32), 0.4), ("CENTER", (64, 32), 0.4)):
+                                ("FIT", (64, 32), 0.4), ("FILL", (64, 32), 0.4), ("CENTER", (64, 32), 0.4),
+                                ("STRETCH", (64, 32), 0.0), ("STRETCH", (40, 48), 0.0)):
         f2, _b, t2 = make_hand_stack("fit_%s_%d_%d" % (mode, lw, int(rot * 10)), lw, lh)
         tag = f2.name
         sp.image = f2
-        op("bfa_layer_set", _flat=tag, index=1, rotation=rot, offset_x=3, scale=0.8)
+        op("bfa_layer_set", _flat=tag, index=1, rotation=rot, offset_x=3, scale=0.8, scale_y=0.5)   # starts non-uniform
         op("bfa_layer_fit", _flat=tag, index=1, mode=mode)
         got = tf_of(f2)
         cs, sn = abs(math.cos(rot)), abs(math.sin(rot))
         bw, bh = lw * cs + lh * sn, lw * sn + lh * cs
         sx, sy = FW / bw, FH / bh
-        want_s = {"FIT": min(sx, sy), "FILL": max(sx, sy), "CENTER": 0.8}[mode]
-        want = dict(offset_x=(FW - lw) / 2, offset_y=(FH - lh) / 2, scale=want_s, rotation=rot)
+        want_s = {"FIT": min(sx, sy), "FILL": max(sx, sy), "CENTER": 0.8, "STRETCH": sx}[mode]
+        # Fit and Fill make the layer uniform again, Center keeps the Y scale it had, Stretch scales each axis
+        want_sy = {"FIT": want_s, "FILL": want_s, "CENTER": 0.5, "STRETCH": sy}[mode]
+        want = dict(offset_x=(FW - lw) / 2, offset_y=(FH - lh) / 2, scale=want_s, rotation=rot, scale_y=want_sy)
         fit_scales[(mode, lw, rot)] = got["scale"]
         T.check("Fit %s %dx%d rot %.1f: offset, scale, rotation (rotation kept; scale %.4f)" % (mode, lw, lh, rot, want_s),
                 all(abs(got[k] - want[k]) < 1e-4 for k in want), "%s want %s" % (got, want))
@@ -331,6 +340,52 @@ def gen():
     T.check("FIT and FILL differ for a layer that has another aspect than the canvas (%.3f vs %.3f; %.3f vs %.3f)" % (
         fit_scales[("FIT", 64, 0.0)], fit_scales[("FILL", 64, 0.0)], fit_scales[("FIT", 40, 0.0)], fit_scales[("FILL", 40, 0.0)]),
         fit_scales[("FIT", 64, 0.0)] < fit_scales[("FILL", 64, 0.0)] - 0.05 and fit_scales[("FIT", 40, 0.0)] < fit_scales[("FILL", 40, 0.0)] - 0.05)
+    # ---- E: a picture of another aspect is added without resampling: own size, centred, uniformly scaled down only when larger
+    for (sw, sh) in ((64, 32), (200, 50), (30, 90)):
+        ef, _b, _t = make_hand_stack("aspect%d" % sw, 64, 48)
+        sp.image = ef
+        src = make_img("asrc%d" % sw, sw, sh)
+        spx = top_pattern(sw, sh)
+        set_pix(src, spx)
+        spx = pix(src).copy()     # what the source image really holds (8-bit quantised for a byte image)
+        op("bfa_layer_new_from_image", _flat=ef.name, source=src.name)
+        n = len(describe(ef)["layers"])
+        t = describe(ef)["layers"][n - 1]
+        li = layer_img(ef, n - 1)
+        T.check("add %dx%d image: the layer image keeps its own size %s" % (sw, sh, (sw, sh)), tuple(li.size) == (sw, sh), tuple(li.size))
+        T.check("add %dx%d image: pixels are exactly the source (no resample)" % (sw, sh), np.array_equal(pix(li), spx))
+        want_s = min(FW / sw, FH / sh) if (sw > FW or sh > FH) else 1.0
+        got = (t[7], t[8], t[9], t[14])
+        want = ((FW - sw) / 2, (FH - sh) / 2, want_s, want_s)
+        T.check("add %dx%d: centred offset, uniform scale only if larger than the canvas (%s want %s)" % (sw, sh, tuple(round(v, 4) for v in got), tuple(round(v, 4) for v in want)),
+                all(abs(a_ - b_) < 1e-4 for a_, b_ in zip(got, want)))
+        yield 0.2
+        ok = yield from wait_not_stale()
+        below = over_ref(place_ref(pix(layer_img(ef, 1)), FW, FH), pix(layer_img(ef, 0)), 1.0)   # base + the hand made top layer
+        ref = over_ref(place_ref(spx, FW, FH, offset_x=want[0], offset_y=want[1], scale=want_s), below, 1.0)
+        n_, m_ = cmp_px(pix(ef), ref, TOL_REF)
+        T.check("add %dx%d: the picture equals the numpy placement of the unresampled image" % (sw, sh), ok and n_ == 0, "%d px off, max %.5f" % (n_, m_))
+    # ---- format / compatibility of scale_y (FORMAT.md v1.4)
+    fc, _b, _t = make_hand_stack("compat", 64, 48, dict(scale=0.9))          # an old file: no scale_y key
+    sp.image = fc
+    rl = fc.bfa_layers.layers[1]
+    T.check("old stack without scale_y: RNA scale is (0.9, 0.9)", tuple(round(v, 5) for v in rl.scale) == (0.9, 0.9), tuple(rl.scale))
+    op("bfa_layer_set", _flat="compat", index=1, name="x")                  # a native rewrite of a uniform stack
+    g1 = fc["bfa_paint"]["layers"]["L001"]
+    T.check("rewrite of a uniform stack writes no scale_y and keeps version 1", "scale_y" not in g1 and fc["bfa_paint"]["version"] == 1,
+            (list(g1.keys()), fc["bfa_paint"]["version"]))
+    op("bfa_layer_set", _flat="compat", index=1, scale=0.9, scale_y=0.5)
+    g1 = fc["bfa_paint"]["layers"]["L001"]
+    T.check("non-uniform scale stores scale_y and the stack becomes version 3", abs(g1["scale_y"] - 0.5) < 1e-6 and fc["bfa_paint"]["version"] == 3,
+            (g1.get("scale_y"), fc["bfa_paint"]["version"]))
+    T.check("RNA reads (0.9, 0.5)", tuple(round(v, 5) for v in fc.bfa_layers.layers[1].scale) == (0.9, 0.5), tuple(fc.bfa_layers.layers[1].scale))
+    fc.bfa_layers.layers[1].scale = (0.7, 0.7)
+    T.check("RNA write of equal values removes scale_y", "scale_y" not in fc["bfa_paint"]["layers"]["L001"])
+    op("bfa_layer_set", _flat="compat", index=1, scale=0.8)
+    T.check("operator scale alone makes the layer uniform again and the stack returns to version 1",
+            "scale_y" not in fc["bfa_paint"]["layers"]["L001"] and fc["bfa_paint"]["version"] == 1, fc["bfa_paint"]["version"])
+    fc["bfa_paint"]["layers"]["L001"]["scale_y"] = 0.0                       # bad value written by a script
+    T.check("a stored scale_y of 0 reads as the X scale", abs(fc.bfa_layers.layers[1].scale[1] - 0.8) < 1e-6, tuple(fc.bfa_layers.layers[1].scale))
     sp.image = flat
     yield 0.2
     one_step("misc", "Fit to Canvas", lambda: op("bfa_layer_fit", _flat="misc", index=1, mode='FILL'))
@@ -441,11 +496,11 @@ def gen():
         T.check("%s: Apply does not wipe the layer (alpha sum %.0f -> %.0f; non-finite values read as 0, so the placement is the default one)" % (label, before, after),
                 after > 0.9 * float(ref[..., 3].sum()), r)
         rl = nf.bfa_layers.layers[1]
-        rna = dict(offset_x=rl.offset[0], offset_y=rl.offset[1], scale=rl.scale, rotation=rl.rotation)
+        rna = dict(offset_x=rl.offset[0], offset_y=rl.offset[1], scale=rl.scale[0], rotation=rl.rotation, scale_y=rl.scale[1])
         T.check("%s: the RNA properties read it as unplaced (the stored raw value is repaired on read; Apply says there is nothing to apply)" % label,
-                rna == dict(offset_x=0, offset_y=0, scale=1.0, rotation=0.0), rna)
+                rna == dict(offset_x=0, offset_y=0, scale=1.0, rotation=0.0, scale_y=1.0), rna)
     sc0, _b, _t = make_hand_stack("sc0", 48, 32, dict(scale=0.0))
-    T.check("a stored scale of 0 reads as 1.0 in RNA, like the native reader and the drawing", abs(sc0.bfa_layers.layers[1].scale - 1.0) < 1e-6, sc0.bfa_layers.layers[1].scale)
+    T.check("a stored scale of 0 reads as 1.0 in RNA, like the native reader and the drawing", abs(sc0.bfa_layers.layers[1].scale[0] - 1.0) < 1e-6, tuple(sc0.bfa_layers.layers[1].scale))
 
     # ------------------------------------------------------------------ refusals
     f3, _b, _t = make_hand_stack("refuse", 48, 32)

@@ -13,7 +13,9 @@
  * `transform` flags with uniform scale, same `draw_options` (centre handle and corner handles),
  * theme colours and handle size are the gizmo defaults, matrix bound through custom property
  * callbacks). Nothing is drawn by hand. Move: the centre handle. Scale: the corner and edge
- * handles (uniform, scale is one float in the data model). Rotate: the handle above the cage.
+ * handles: corners scale both axes, edges one axis, Shift makes it uniform for the drag (the flag
+ * is SCALE, like the mask / stencil cages, not SCALE_UNIFORM like the compositor Transform node
+ * cage; the data model has `scale` + optional `scale_y`, FORMAT.md v1.4). Rotate: the handle above the cage.
  *
  * Invariants (a merger or a later change must keep them):
  * - The target is the active entry of the stack of the image shown, a visible, unlocked LEAF
@@ -133,8 +135,8 @@ struct LayerGizmoGroup {
   float aspect_y = 1.0f;
   /** A drag wrote values and no undo step was pushed for it yet. */
   bool changed = false;
-  /** Offset x, y, scale, rotation when the drag started. */
-  float start[4] = {0.0f, 0.0f, 1.0f, 0.0f};
+  /** Offset x, y, scale x, rotation, scale y when the drag started. */
+  float start[5] = {0.0f, 0.0f, 1.0f, 0.0f, 1.0f};
 };
 
 /** The group that is linked now (one per region type of the editor), for #layer_gizmo_tweaking. */
@@ -227,18 +229,18 @@ bool layer_pointer_get(const LayerGizmoGroup *group, PointerRNA *r_ptr)
 
 void layer_values_get(const LayerGizmoGroup *group,
                       float r_offset[2],
-                      float *r_scale,
+                      float r_scale[2],
                       float *r_rotation)
 {
   r_offset[0] = r_offset[1] = 0.0f;
-  *r_scale = 1.0f;
+  r_scale[0] = r_scale[1] = 1.0f;
   *r_rotation = 0.0f;
   PointerRNA ptr;
   if (!layer_pointer_get(group, &ptr)) {
     return;
   }
   RNA_float_get_array(&ptr, "offset", r_offset);
-  *r_scale = RNA_float_get(&ptr, "scale");
+  RNA_float_get_array(&ptr, "scale", r_scale);
   *r_rotation = RNA_float_get(&ptr, "rotation");
 }
 
@@ -252,14 +254,15 @@ void layer_matrix_get(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, void *va
   const LayerGizmoGroup *group = static_cast<const LayerGizmoGroup *>(
       gz->parent_gzgroup->customdata);
   unit_m4(matrix);
-  float offset[2], scale, rotation;
-  layer_values_get(group, offset, &scale, &rotation);
+  float offset[2], scale[2], rotation;
+  layer_values_get(group, offset, scale, &rotation);
   /* The placed centre of the layer in canvas pixels. */
   const float loc[3] = {
       group->layer_size[0] * 0.5f + offset[0], group->layer_size[1] * 0.5f + offset[1], 0.0f};
   float rot[3][3];
   axis_angle_to_mat3_single(rot, 'Z', rotation);
-  const float size[3] = {scale, scale, 1.0f};
+  /* Scale first, then rotate: the cage matrix is R * S, the layer's own axes are scaled. */
+  const float size[3] = {scale[0], scale[1], 1.0f};
   loc_rot_size_to_mat4(matrix, loc, rot, size);
 }
 
@@ -276,19 +279,21 @@ void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const vo
   float loc[3], rot[3][3], size[3];
   mat4_to_loc_rot_size(loc, rot, size, matrix);
 
-  float offset_old[2], scale_old, rotation_old;
-  layer_values_get(group, offset_old, &scale_old, &rotation_old);
+  float offset_old[2], scale_old[2], rotation_old;
+  layer_values_get(group, offset_old, scale_old, &rotation_old);
 
   /* Rotation can't be extracted from the matrix when the cage width or height is zero. Take the
    * angle closest to the current one, like the compositor Transform node gizmo does. */
   float rotation = rotation_old;
-  float scale = math::clamp(size[0], LAYER_SCALE_MIN, LAYER_SCALE_MAX);
+  float scale[2] = {math::clamp(size[0], LAYER_SCALE_MIN, LAYER_SCALE_MAX),
+                    math::clamp(size[1], LAYER_SCALE_MIN, LAYER_SCALE_MAX)};
   const bool rotating = gz->highlight_part == ED_GIZMO_CAGE2D_PART_ROTATE;
   if (rotating && group->aspect_y != 1.0f) {
     /* The cage rotated in the vertically stretched space of the editor: the matrix is sheared and
      * its scale is not the layer's. Keep the scale, take the angle of the first axis (a direction
      * of the canvas, which is the layer's rotation). */
-    scale = scale_old;
+    scale[0] = scale_old[0];
+    scale[1] = scale_old[1];
     if (len_v2(matrix[0]) > 1e-6f) {
       float angle = atan2f(matrix[0][1], matrix[0][0]);
       const float two_pi = float(2.0 * M_PI);
@@ -310,13 +315,14 @@ void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const vo
   const float offset[2] = {loc[0] - group->layer_size[0] * 0.5f,
                            loc[1] - group->layer_size[1] * 0.5f};
 
-  if (offset[0] == offset_old[0] && offset[1] == offset_old[1] && scale == scale_old &&
+  if (offset[0] == offset_old[0] && offset[1] == offset_old[1] && scale[0] == scale_old[0] &&
+      scale[1] == scale_old[1] &&
       rotation == rotation_old)
   {
     return;
   }
   RNA_float_set_array(&ptr, "offset", offset);
-  RNA_float_set(&ptr, "scale", scale);
+  RNA_float_set_array(&ptr, "scale", scale);
   RNA_float_set(&ptr, "rotation", rotation);
   const_cast<LayerGizmoGroup *>(group)->changed = true;
 
@@ -344,7 +350,7 @@ void layer_setup(const bContext * /*C*/, wmGizmoGroup *gzgroup)
   RNA_enum_set(group->cage->ptr,
                "transform",
                ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_ROTATE |
-                   ED_GIZMO_CAGE_XFORM_FLAG_SCALE_UNIFORM);
+                   ED_GIZMO_CAGE_XFORM_FLAG_SCALE);
   RNA_enum_set(group->cage->ptr,
                "draw_options",
                ED_GIZMO_CAGE_DRAW_FLAG_XFORM_CENTER_HANDLE |
@@ -447,10 +453,10 @@ void layer_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
    * where it started (a cancel, or a click without a move). */
   if (group->changed && (gz->state & WM_GIZMO_STATE_MODAL) == 0) {
     group->changed = false;
-    float offset[2], scale, rotation;
-    layer_values_get(group, offset, &scale, &rotation);
+    float offset[2], scale[2], rotation;
+    layer_values_get(group, offset, scale, &rotation);
     if (offset[0] != group->start[0] || offset[1] != group->start[1] ||
-        scale != group->start[2] || rotation != group->start[3])
+        scale[0] != group->start[2] || rotation != group->start[3] || scale[1] != group->start[4])
     {
       layers::push_property_step(const_cast<bContext *>(C), "Transform Layer");
     }
@@ -483,12 +489,13 @@ void layer_invoke_prepare(const bContext *C,
   layer_update_state(C, gzgroup);
   LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
   group->changed = false;
-  float offset[2], scale, rotation;
-  layer_values_get(group, offset, &scale, &rotation);
+  float offset[2], scale[2], rotation;
+  layer_values_get(group, offset, scale, &rotation);
   group->start[0] = offset[0];
   group->start[1] = offset[1];
-  group->start[2] = scale;
+  group->start[2] = scale[0];
   group->start[3] = rotation;
+  group->start[4] = scale[1];
 }
 
 /** \} */

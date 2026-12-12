@@ -68,6 +68,8 @@ struct Layer {
   float offset_x = 0.0f;
   float offset_y = 0.0f;
   float scale = 1.0f;
+  /** Y scale (key `scale_y`, optional, absent = #scale). Scale is in the layer's own axes. */
+  float scale_y = 1.0f;
   float rotation = 0.0f;
   /** Optional key `depth` (FORMAT.md), 0 = automatic. Stored for clients that place layers in
    * space (the Python add-on); no native code reads it. */
@@ -91,7 +93,7 @@ struct Layer {
 
   bool has_transform() const
   {
-    return offset_x != 0.0f || offset_y != 0.0f || scale != 1.0f || rotation != 0.0f;
+    return offset_x != 0.0f || offset_y != 0.0f || scale != 1.0f || scale_y != 1.0f || rotation != 0.0f;
   }
 };
 

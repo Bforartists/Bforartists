@@ -186,6 +186,7 @@ static const char *const LAYER_KEYS[] = {"image",
                                          "offset_x",
                                          "offset_y",
                                          "scale",
+                                         "scale_y",
                                          "rotation",
                                          "depth",
                                          "group",
@@ -245,7 +246,7 @@ bool stack_read(const Image *flat, Stack &r_stack)
   }
   r_stack.version = read_int(root, "version", 0);
   const int count = read_int(root, "count", 0);
-  if (r_stack.version < 1 || r_stack.version > 2 || count <= 0 || count > 512) {
+  if (r_stack.version < 1 || r_stack.version > 3 || count <= 0 || count > 512) {
     return false;
   }
   const IDProperty *layers = group_child(root, "layers", IDP_GROUP);
@@ -282,6 +283,10 @@ bool stack_read(const Image *flat, Stack &r_stack)
     l.offset_x = read_float(lg, "offset_x", 0.0f);
     l.offset_y = read_float(lg, "offset_y", 0.0f);
     l.scale = read_float(lg, "scale", 1.0f);
+    /* BFA - paint layers: non-uniform scale. `scale_y` is optional, absent = same as `scale`, so a
+     * file without it (every uniform layer) reads and writes exactly as before. */
+    l.scale_y = read_float(lg, "scale_y", l.scale);
+    /* BFA - end */
     l.rotation = read_float(lg, "rotation", 0.0f);
     l.depth = read_float(lg, "depth", 0.0f);
     l.is_group = read_int(lg, "group", 0) != 0;
@@ -289,6 +294,10 @@ bool stack_read(const Image *flat, Stack &r_stack)
     l.expanded = read_int(lg, "expanded", 1) != 0;
     if (!(l.scale > 1e-6f) || !std::isfinite(l.scale)) {
       l.scale = 1.0f;
+    }
+    if (!(l.scale_y > 1e-6f) || !std::isfinite(l.scale_y)) {
+      /* A bad `scale_y` falls back to the repaired X scale (uniform), not to 1. */
+      l.scale_y = l.scale;
     }
     /* BFA - paint layers: a script can store NaN / inf; every user of the placement (flatten, GPU
      * drawing, Apply Transform, the cage) would otherwise place the layer nowhere and Apply
@@ -392,6 +401,13 @@ static void write_layer_values(IDProperty *lg, const Layer &en, const bool is_ne
     }
   };
   optional_num("scale", en.scale, 1.0f);
+  /* `scale_y` is only stored when it differs from `scale` (non-uniform), see FORMAT.md v1.4. */
+  if (en.scale_y != en.scale) {
+    set_num_key(lg, "scale_y", en.scale_y);
+  }
+  else {
+    remove_key(lg, "scale_y");
+  }
   optional_num("rotation", en.rotation, 0.0f);
   optional_num("depth", en.depth, 0.0f);
   if (en.is_group) {
@@ -433,7 +449,15 @@ void stack_write(Image *flat, const Stack &st)
   for (const Layer &en : st.layers) {
     has_groups = has_groups || en.is_group;
   }
-  set_int_key(bfa, "version", has_groups ? 2 : 1);
+  /* BFA - paint layers: version 3 when a layer is scaled non-uniformly (`scale_y` != `scale`).
+   * A build that does not know `scale_y` reads only versions 1 and 2, so it counts the image as a
+   * plain one instead of editing it and flattening the Y scale. Uniform stacks stay 1 / 2. */
+  bool non_uniform = false;
+  for (const Layer &en : st.layers) {
+    non_uniform = non_uniform || en.scale_y != en.scale;
+  }
+  set_int_key(bfa, "version", non_uniform ? 3 : (has_groups ? 2 : 1));
+  /* BFA - end */
   set_int_key(bfa, "active", st.active);
   set_int_key(bfa, "count", int(st.layers.size()));
   remove_key(bfa, "signature");
@@ -494,7 +518,7 @@ bool is_layered(const Image *image)
   }
   const int version = read_int(root, "version", 0);
   const int count = read_int(root, "count", 0);
-  if (version < 1 || version > 2 || count <= 0 || count > 512) {
+  if (version < 1 || version > 3 || count <= 0 || count > 512) {
     return false;
   }
   const IDProperty *layers = group_child(root, "layers", IDP_GROUP);
@@ -914,6 +938,10 @@ struct Hasher {
         bits(l.opacity) << 32);
     mix(bits(l.offset_x) | bits(l.offset_y) << 32);
     mix(bits(l.scale) | bits(l.rotation) << 32);
+    /* Only mixed in when non-uniform, so a uniform stack hashes as before scale_y existed. */
+    if (l.scale_y != l.scale) {
+      mix(bits(l.scale_y) | uint64_t(1) << 63);
+    }
     /* Only mixed in when used, so a stack without groups hashes as it did before groups existed
      * (a stored signature of such a file stays valid). */
     if (l.is_group || l.level > 0) {
@@ -1124,16 +1152,19 @@ static void src_setup_transform(Src &s, const Layer &l, const ImBuf *fb, const b
   const double cx = s.lw * 0.5, cy = s.lh * 0.5;
   const double pcx = cx + l.offset_x, pcy = cy + l.offset_y;
   const double c = std::cos(double(l.rotation)), sn = std::sin(double(l.rotation));
+  /* Scale in the layer's own axes (scale, then rotate, then offset): the inverse divides the
+   * rotated-back position per axis, row 0 by the X scale, row 1 by the Y scale. */
   const double inv = 1.0 / double(l.scale);
+  const double inv_y = 1.0 / double(l.scale_y);
   s.m[0][0] = inv * c;
   s.m[0][1] = inv * sn;
   s.m[0][2] = cx - inv * (c * pcx + sn * pcy);
-  s.m[1][0] = -inv * sn;
-  s.m[1][1] = inv * c;
-  s.m[1][2] = cy - inv * (-sn * pcx + c * pcy);
+  s.m[1][0] = -inv_y * sn;
+  s.m[1][1] = inv_y * c;
+  s.m[1][2] = cy - inv_y * (-sn * pcx + c * pcy);
   /* Pixel aligned placements (integer offset, no scale or rotation) use plain point sampling. */
-  const bool pixel_aligned = l.scale == 1.0f && l.rotation == 0.0f &&
-                             l.offset_x == std::round(l.offset_x) &&
+  const bool pixel_aligned = l.scale == 1.0f && l.scale_y == 1.0f &&
+                             l.rotation == 0.0f && l.offset_x == std::round(l.offset_x) &&
                              l.offset_y == std::round(l.offset_y);
   s.bilinear = !pixel_aligned;
   s.decode_srgb = s.bilinear && srgb_stack && s.ibuf->float_data() == nullptr &&

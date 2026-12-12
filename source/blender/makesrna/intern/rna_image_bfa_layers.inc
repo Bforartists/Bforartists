@@ -333,15 +333,34 @@ BFA_LAYER_FLOAT(depth, "depth", 0.0f)
 /* BFA - paint layers: scale, rotation and offset read what the native reader (#stack_read) reads
  * after its repair, so the cage, the fields and the drawing agree: a stored scale <= 1e-6 or a
  * non-finite value reads as 1 (scale) or 0. Without this the fields showed the raw stored 0. */
-static float rna_BfaPaintLayer_scale_get(PointerRNA *ptr)
+static float rna_bfa_scale_read(IDProperty *g, const char *key, const float fallback)
 {
-  const float v = rna_bfa_idp_float(rna_bfa_layer_idp(ptr), "scale", 1.0f);
-  return (v > 1e-6f && std::isfinite(v)) ? v : 1.0f;
+  const float v = rna_bfa_idp_float(g, key, fallback);
+  return (v > 1e-6f && std::isfinite(v)) ? v : fallback;
 }
 
-static void rna_BfaPaintLayer_scale_set(PointerRNA *ptr, const float value)
+/* BFA - paint layers: `scale` is a 2 float vector (X, Y). Key `scale` holds X, optional key
+ * `scale_y` holds Y and is only stored when it differs from X (FORMAT.md v1.4), so uniform layers
+ * stay what they were. The native reader (#stack_read) applies the same repair. */
+static void rna_BfaPaintLayer_scale_get(PointerRNA *ptr, float *values)
 {
-  rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "scale", value);
+  IDProperty *g = rna_bfa_layer_idp(ptr);
+  values[0] = rna_bfa_scale_read(g, "scale", 1.0f);
+  values[1] = rna_bfa_scale_read(g, "scale_y", values[0]);
+}
+
+static void rna_BfaPaintLayer_scale_set(PointerRNA *ptr, const float *values)
+{
+  IDProperty *g = rna_bfa_layer_idp(ptr);
+  rna_bfa_idp_set_double(g, "scale", values[0]);
+  if (values[1] != values[0]) {
+    rna_bfa_idp_set_double(g, "scale_y", values[1]);
+  }
+  else if (g) {
+    if (IDProperty *p = IDP_GetPropertyFromGroup(g, "scale_y")) {
+      IDP_FreeFromGroup(g, p);
+    }
+  }
 }
 
 static float rna_BfaPaintLayer_rotation_get(PointerRNA *ptr)
@@ -555,10 +574,13 @@ static void rna_def_bfa_paint_layer(BlenderRNA *brna)
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
   RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
 
-  prop = RNA_def_property(srna, "scale", PROP_FLOAT, PROP_FACTOR);
-  RNA_def_property_float_funcs(prop, "rna_BfaPaintLayer_scale_get", "rna_BfaPaintLayer_scale_set", nullptr);
+  prop = RNA_def_property(srna, "scale", PROP_FLOAT, PROP_XYZ);
+  RNA_def_property_array(prop, 2);
+  RNA_def_property_float_funcs(
+      prop, "rna_BfaPaintLayer_scale_get", "rna_BfaPaintLayer_scale_set", nullptr);
   RNA_def_property_range(prop, 1e-3f, 1e3f);
-  RNA_def_property_ui_text(prop, "Scale", "Size of the layer about its centre");
+  RNA_def_property_ui_text(
+      prop, "Scale", "Size of the layer about its centre, X and Y in the layer's own axes");
   RNA_def_property_editable_func(prop, "rna_bfa_editable");
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);

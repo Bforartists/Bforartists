@@ -25,6 +25,15 @@ WHAT TO CLICK
                                shows. Drag the centre handle to move, a corner to scale, the dot above it to rotate; Esc
                                cancels a drag, one Ctrl+Z undoes a whole drag. Apply Transform (tool settings, Layers menu,
                                sidebar Layers > Transform) bakes it so you can paint on the layer; Clear Transform undoes it
+                               ROUND 2 (needs the round 2 build): the cage now scales non-uniformly: an edge handle scales one
+                               axis, a corner both (Shift = keep the aspect). Fit to Canvas has a Stretch mode. Select "Badge",
+                               drag its top edge and Send it As Planes: the plane's picture follows the move and the scale
+                               at once, Apply is not needed (also By Depth in the compositor; Send to Camera and the plain
+                               compositor effect follow through the picture). Add Image as Layer (or drop a picture of another
+                               shape) keeps the picture's own aspect, centred, scaled down only when larger than the canvas.
+                               The 2D cursor shows in View mode of a layered image; Layers menu > Layer to Cursor / Cursor to
+                               Layer snap the layer to it. NOT in this round: G / R / S and the Move / Rotate / Scale tools
+                               (see FINDINGS.md, round 2)
  Paint Over (Image Editor header)
    Menu "Paint Over" (next to Image / Brush)           every Paint Over operator, in two groups: From 3D and Back to 3D.
                                                        Works with the sidebar and tool shelf closed

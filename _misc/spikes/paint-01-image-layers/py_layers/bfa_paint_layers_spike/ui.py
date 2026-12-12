@@ -41,6 +41,10 @@ def transform_entries(layout, flat):
     _op(layout, "image.bfa_layer_fit", flat, text="Fit to Canvas", icon='ZOOM_ALL').mode = 'FIT'
     _op(layout, "image.bfa_layer_fit", flat, text="Fill Canvas", icon='FULLSCREEN_ENTER').mode = 'FILL'
     _op(layout, "image.bfa_layer_fit", flat, text="Center on Canvas", icon='ALIGN_CENTER').mode = 'CENTER'
+    _op(layout, "image.bfa_layer_fit", flat, text="Stretch to Canvas", icon='FULLSCREEN_EXIT').mode = 'STRETCH'
+    layout.separator()
+    _op(layout, "image.bfa_layer_to_cursor", flat, text="Layer to Cursor", icon='PIVOT_CURSOR')
+    _op(layout, "image.bfa_layer_cursor_to_layer", flat, text="Cursor to Layer", icon='CURSOR')
     layout.separator()
     _op(layout, "image.bfa_layer_flip", flat, text="Flip Horizontal", icon='FLIP_X').direction = 'HORIZONTAL'
     _op(layout, "image.bfa_layer_flip", flat, text="Flip Vertical", icon='FLIP_Y').direction = 'VERTICAL'

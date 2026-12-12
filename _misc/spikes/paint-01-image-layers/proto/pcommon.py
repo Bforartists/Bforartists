@@ -64,6 +64,7 @@ def setup_editor(mode='VIEW', ui=False):
     area.type = 'IMAGE_EDITOR'
     sp = area.spaces.active
     sp.mode = mode
+    sp.cursor_location = (-5000.0, -5000.0)   # round 2: View mode of a layered image draws the 2D cursor; park it off screen
     sp.show_region_ui = ui
     S.update(win=win, area=area, space=sp, region=next(r for r in area.regions if r.type == 'WINDOW'))
     return sp
@@ -181,7 +182,8 @@ def describe(flat):
                     round(float(g["opacity"]), 6), int(g["blend"]), int(g["reference"]),
                     round(float(g.get("offset_x", 0)), 5), round(float(g.get("offset_y", 0)), 5),
                     round(float(g.get("scale", 1.0)), 5), round(float(g.get("rotation", 0.0)), 5),
-                    int(g.get("group", 0)), int(g.get("level", 0)), int(g.get("expanded", 1))))
+                    int(g.get("group", 0)), int(g.get("level", 0)), int(g.get("expanded", 1)),
+                    round(float(g.get("scale_y", g.get("scale", 1.0))), 5)))   # index 14: scale_y (absent = scale)
     return {"active": int(p["active"]), "layers": out}
 
 
@@ -297,22 +299,24 @@ def _lin_to_srgb(c):
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
 
 
-def place_transformed(px, ox, oy, s, rot, w, h, fl):
+def place_transformed(px, ox, oy, s, rot, w, h, fl, sy=None):
     """Layer pixels `px` (h', w', 4; byte straight / float premultiplied) placed on a (h, w) canvas with offset, scale
     and rotation about the layer CENTRE (the layer's lower left corner on the canvas origin before that), written
     from the definition in FORMAT.md and independent of the C++: bilinear filtering of the premultiplied pixels
     (byte layers in linear light, edge clamped), a pixel the layer does not cover is transparent. Integer offsets
-    without scale and rotation are copied pixel for pixel. Same storage convention out as in."""
+    without scale and rotation are copied pixel for pixel. Same storage convention out as in. `s` is the X scale, `sy`
+    the Y scale (None = same): scale is in the layer's own axes, the layer is scaled first, then rotated, then moved."""
+    sy = s if sy is None else sy
     lh, lw = px.shape[:2]
     ys, xs = np.mgrid[0:h, 0:w].astype(np.float64)
     pxc, pyc = xs + 0.5, ys + 0.5
     pcx, pcy = lw / 2 + ox, lh / 2 + oy
     c, sn = np.cos(rot), np.sin(rot)
     lx = (c * (pxc - pcx) + sn * (pyc - pcy)) / s + lw / 2
-    ly = (-sn * (pxc - pcx) + c * (pyc - pcy)) / s + lh / 2
+    ly = (-sn * (pxc - pcx) + c * (pyc - pcy)) / sy + lh / 2
     inside = (lx >= 0) & (ly >= 0) & (lx < lw) & (ly < lh)
     t = px.astype(np.float64)
-    if s == 1 and rot == 0 and ox == round(ox) and oy == round(oy):
+    if s == 1 and sy == 1 and rot == 0 and ox == round(ox) and oy == round(oy):
         ix = np.clip(np.floor(lx).astype(int), 0, lw - 1)
         iy = np.clip(np.floor(ly).astype(int), 0, lh - 1)
         smp = t[iy, ix]
@@ -392,7 +396,8 @@ def reference_flat(flat, is_float=None):
         if not e_vis or e_ref or e_op <= 0 or g.get("image") is None:
             continue
         px = place_transformed(pix(g["image"]).astype(np.float64), float(g.get("offset_x", 0)), float(g.get("offset_y", 0)),
-                               float(g.get("scale", 1.0)), float(g.get("rotation", 0.0)), w, h, fl)
+                               float(g.get("scale", 1.0)), float(g.get("rotation", 0.0)), w, h, fl,
+                               sy=float(g.get("scale_y", g.get("scale", 1.0))))
         a = px[..., 3:4]
         op_ = e_op
         cs = np.where(a > 0, px[..., :3] / np.maximum(a, 1e-30), 0) if fl else px[..., :3]

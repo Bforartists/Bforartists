@@ -129,7 +129,13 @@ def export_ora(flat, filepath):
                 open_groups.append((L.level, ET.SubElement(parent, "stack", at)))
                 continue
             src = "data/layer%d.png" % L.index
-            datas[src] = _png_bytes(_to_png_px(stack.get_pixels(L.image), L.image), tmp, "layer%d" % L.index)
+            # A layer that is moved, scaled, rotated or has another size than the canvas is written baked onto the
+            # canvas (ORA only knows x / y): the file shows what the editor shows. The scene data is not changed.
+            if stack.is_placed(flat, L):
+                layer_px = stack.place_on_canvas(flat, L)
+            else:
+                layer_px = stack.get_pixels(L.image)
+            datas[src] = _png_bytes(_to_png_px(layer_px, L.image), tmp, "layer%d" % L.index)
             at = {"name": L.name, "src": src, "x": "0", "y": "0", "opacity": "%g" % L.opacity,
                   "visibility": "visible" if (L.visible and not L.reference) else "hidden",
                   "composite-op": BLEND_TO_OP.get(L.blend, "svg:src-over")}

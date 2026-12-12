@@ -14,6 +14,7 @@
 #include "DNA_screen_types.h"
 #include "DNA_space_types.h"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers: is_layered */
 #include "ED_view3d.hh"
 #include "UI_view2d.hh"
 
@@ -194,8 +195,11 @@ class Cursor : Overlay {
     SpaceImage *sima = reinterpret_cast<SpaceImage *>(space_link);
     switch (sima->mode) {
       case SI_MODE_VIEW:
-        return false;
-        break;
+        /* BFA - paint layers: the 2D cursor is the pivot and snap target of layer transforms
+         * (Layer to Cursor / Cursor to Layer), so a layered image shows it in View mode. Paint mode
+         * stays without (it fights the brush cursor). Lost: no visible cursor to snap to. */
+        return sima->image != nullptr && ed::image_layers::is_layered(sima->image);
+        /* BFA - end */
       case SI_MODE_PAINT:
         return false;
         break;

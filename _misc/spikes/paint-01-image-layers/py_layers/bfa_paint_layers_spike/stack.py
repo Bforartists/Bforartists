@@ -106,6 +106,66 @@ class Layer:
             g[k] = v
 
 
+def placement(L):
+    """(offset_x, offset_y, scale, scale_y, rotation) of a layer entry, FORMAT.md v1.1 and v1.4 (scale_y absent =
+    scale)."""
+    g = L.group
+    sx = float(g.get("scale", 1.0))
+    return (float(g.get("offset_x", 0.0)), float(g.get("offset_y", 0.0)), sx, float(g.get("scale_y", sx)),
+            float(g.get("rotation", 0.0)))
+
+
+def is_placed(flat, L):
+    """True when the layer shows differently than its own pixels at the canvas origin: moved, scaled, rotated
+    or another size than the canvas."""
+    ox, oy, sx, sy, rot = placement(L)
+    return (ox != 0 or oy != 0 or sx != 1 or sy != 1 or rot != 0 or tuple(L.image.size) != tuple(flat.size))
+
+
+def place_on_canvas(flat, L):
+    """The pixels of layer L as the editor shows it on the canvas: (h, w, 4) in the storage convention of the layer
+    image (byte straight, float premultiplied). Scale (per axis) first, then rotation, then the offset, all about
+    the layer centre; bilinear on premultiplied pixels (byte layers in linear light), edge clamped, pixels the layer
+    does not cover are transparent. Pixel aligned layers (integer offset, no scale or rotation) are copied without
+    filtering. Used to bake a transform that a file format cannot hold (ORA export), it changes no data."""
+    px = get_pixels(L.image).astype(np.float64)
+    ox, oy, sx, sy, rot = placement(L)
+    w, h = flat.size
+    lw, lh = L.image.size
+    fl = bool(L.image.is_float)
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float64)
+    pxc, pyc = xs + 0.5, ys + 0.5
+    pcx, pcy = lw / 2 + ox, lh / 2 + oy
+    c, sn = np.cos(rot), np.sin(rot)
+    lx = (c * (pxc - pcx) + sn * (pyc - pcy)) / sx + lw / 2
+    ly = (-sn * (pxc - pcx) + c * (pyc - pcy)) / sy + lh / 2
+    inside = (lx >= 0) & (ly >= 0) & (lx < lw) & (ly < lh)
+    if sx == 1 and sy == 1 and rot == 0 and ox == round(ox) and oy == round(oy):
+        smp = px[np.clip(np.floor(ly).astype(int), 0, lh - 1), np.clip(np.floor(lx).astype(int), 0, lw - 1)]
+        return np.where((inside & (smp[..., 3] > 0))[..., None], smp, 0.0).astype(np.float32)
+    if fl:
+        pm = px
+    else:
+        a = px[..., 3:4]
+        pm = np.concatenate([blend_np.srgb_to_linear(px[..., :3]) * a, a], -1)
+    qx, qy = lx - 0.5, ly - 0.5
+    x0, y0 = np.floor(qx).astype(int), np.floor(qy).astype(int)
+    fx, fy = (qx - x0)[..., None], (qy - y0)[..., None]
+
+    def tap(xx, yy):
+        return pm[np.clip(yy, 0, lh - 1), np.clip(xx, 0, lw - 1)]
+    t00, t10, t01, t11 = tap(x0, y0), tap(x0 + 1, y0), tap(x0, y0 + 1), tap(x0 + 1, y0 + 1)
+    a_ = t00 + (t10 - t00) * fx
+    b_ = t01 + (t11 - t01) * fx
+    tt = a_ + (b_ - a_) * fy
+    al = tt[..., 3:4]
+    ok = inside[..., None] & (al > 0)
+    if fl:
+        return np.where(ok, tt, 0.0).astype(np.float32)
+    straight = blend_np.linear_to_srgb(np.where(al > 0, tt[..., :3] / np.maximum(al, 1e-30), 0))
+    return np.where(ok, np.concatenate([straight, al], -1), 0.0).astype(np.float32)
+
+
 def layers(flat):
     """Iterate Layer views, bottom first."""
     if not is_layered(flat):
@@ -236,6 +296,9 @@ def _write(flat, entries, active):
     # Version 2 when the stack has groups: a reader from before groups existed then refuses the image
     # instead of editing it and damaging the nesting (FORMAT.md, Compatibility).
     version = 2 if any(d.get("group") for d in grp.values()) else VERSION
+    # Version 3 for a layer scaled non-uniformly (`scale_y` != `scale`), same refusal rule (FORMAT.md v1.4).
+    if any(abs(float(d.get("scale_y", d.get("scale", 1.0))) - float(d.get("scale", 1.0))) > 0 for d in grp.values()):
+        version = 3
     flat[KEY] = {"version": version, "active": int(min(max(active, 0), len(entries) - 1)),
                  "count": len(entries), "layers": grp}
 

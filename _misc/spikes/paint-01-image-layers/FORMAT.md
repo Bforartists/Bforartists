@@ -1,4 +1,4 @@
-# Spike layer stack format (versions 1 and 2)
+# Spike layer stack format (versions 1, 2 and 3)
 
 Shared by every prototype in this folder, Python and C++. It is a spike format, not a final one.
 
@@ -87,7 +87,7 @@ layers like the editor does):
 ```python
 "offset_x": 0,       # pixels in flat image space, int or float. Default placement: the layer's lower left
 "offset_y": 0,       #   corner on the flat's origin; the offset moves the layer from there
-"scale": 1.0,        # float > 0, about the layer centre
+"scale": 1.0,        # float > 0, about the layer centre (X scale, see v1.4 for "scale_y")
 "rotation": 0.0,     # radians, counter-clockwise on screen (y up), about the layer centre
 ```
 
@@ -165,6 +165,36 @@ Per entry, all optional (absent = a plain layer at the top level). A stack that 
   as a pass-through group and reported ("Group 'X' is blended differently than in the file"), and `selected="true"`
   restores the active layer. The ORA import writes its groups the way the native writer does, as far as Python can
   (no null image pointer, see above) and with `version` 2.
+
+## v1.4 optional key: non-uniform scale (`scale_y`), version 3
+
+```python
+"scale": 1.2,        # X scale (float > 0), as in v1.1
+"scale_y": 0.8,      # optional, Y scale; absent = same as "scale" (uniform)
+```
+
+- Scale is in the LAYER's own axes: the layer is scaled first (X by `scale`, Y by `scale_y`, about its centre), then
+  rotated by `rotation`, then moved by the offset. A rotated layer with `scale` != `scale_y` is therefore sheared on
+  screen, never skewed in its own pixels. Every reader (GPU drawing, CPU flatten, Apply Transform, the cage) uses this
+  one order; the sampling matrix is the inverse, `layer_px = S^-1 * R(-rotation) * (flat_px - placed_centre) + centre`.
+- A uniform layer never carries the key (the native writer removes it when `scale_y == scale`), so existing files,
+  scripts and tests are unchanged. A bad `scale_y` (<= 1e-6, NaN, inf) reads as the X scale.
+- **Version 3.** The native writer writes `version` 3 when at least one layer has `scale_y` != `scale` (3 wins over 2
+  when the stack also has groups, the rule of v1.3 still holds for readers that know groups). A reader that knows only
+  versions 1 and 2 (every build from before this key) counts such an image as a plain one and refuses to edit it instead
+  of silently dropping the Y scale (it would write `scale` back and flatten the layer). A stack without a non-uniform
+  layer stays at 1 or 2. Readers of this version accept 1 to 3. A Python writer that stores `scale_y` should store
+  `version` 3 as well (the native reader does not require it, an old reader would not refuse it).
+- `scale_y` is part of the runtime signature and of the stored one only when it differs from `scale` (a uniform stack
+  hashes as before).
+- RNA: `BfaPaintLayer.scale` is a 2 float vector `(x, y)`. Writing equal values removes `scale_y`. The operator
+  `image.bfa_layer_set(scale=..., scale_y=...)`: `scale` alone makes the layer uniform, `scale_y` overrides Y.
+- Fit and Fill keep the aspect of the layer pixels (they make the layer uniform). **Stretch** (`mode='STRETCH'`)
+  scales both axes independently to cover the canvas exactly (exact for an unrotated layer; a rotated layer is
+  stretched by the bounding box of the unscaled layer, which is not pixel exact).
+- Adding an image of another size (drop, "Add Image as Layer", `image.bfa_layer_new_from_image`) keeps the image's own
+  pixel size: the layer image is not resampled. It is centred on the canvas by `offset_x/y`, and scaled uniformly
+  (`scale` = `scale_y`) down to fit inside when it is larger than the canvas on an axis; a smaller one stays 1:1.
 
 ## RNA access (no mirror)
 
