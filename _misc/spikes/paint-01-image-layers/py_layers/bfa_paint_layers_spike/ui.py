@@ -45,6 +45,8 @@ def transform_entries(layout, flat):
     layout.separator()
     _op(layout, "image.bfa_layer_to_cursor", flat, text="Layer to Cursor", icon='PIVOT_CURSOR')
     _op(layout, "image.bfa_layer_cursor_to_layer", flat, text="Cursor to Layer", icon='CURSOR')
+    layout.operator("image.bfa_cursor_to_canvas", text="Cursor to Canvas Center", icon='CURSORTOCENTER').target = 'CENTER'
+    layout.operator("image.bfa_cursor_to_canvas", text="Cursor to Origin", icon='ORIGIN_TO_CURSOR').target = 'ORIGIN'
     layout.separator()
     _op(layout, "image.bfa_layer_flip", flat, text="Flip Horizontal", icon='FLIP_X').direction = 'HORIZONTAL'
     _op(layout, "image.bfa_layer_flip", flat, text="Flip Vertical", icon='FLIP_Y').direction = 'VERTICAL'

@@ -566,29 +566,77 @@ def _rlayers(ng):
     return next((n for n in ng.nodes if n.bl_idname == 'CompositorNodeRLayers'), None)
 
 
+BAKE_SETTLE = 0.6          # seconds without another change before a scaled layer is baked again (a drag does not re-bake per step)
+_last_bake = {}            # baked image name -> time of its last bake
+_bake_timer = set()        # flat names with a re-bake waiting
+
+
+def _bake_prefix(flat):
+    return ".%s.placed." % flat.name
+
+
+def _bake_sig(flat, L):
+    return repr((tuple(flat.size), tuple(L["image"].size), round(L["offset_x"], 4), round(L["offset_y"], 4), round(L["scale"], 6),
+                 round(L["scale_y"], 6), round(L["rotation"], 6)))
+
+
+def _rebake(flat_name):
+    _bake_timer.discard(flat_name)
+    flat = bpy.data.images.get(flat_name)
+    if flat is not None and stack_min.is_stack(flat):
+        scene = bpy.context.scene
+        if depth_comp_shown(flat, scene):
+            refresh(flat, scene)
+    return None
+
+
 def _baked_placement(flat, key, L):
-    """Temp image (canvas size) holding layer `key` as the editor shows it, for placements the compositor nodes cannot
-    express without shifting the scene (any scale: the Scale node changes the domain). Made with the numpy placement of the Layers add-on
-    (stack.place_on_canvas); None when that add-on is not loaded (the layer then shows unplaced scale)."""
+    """Temp image (canvas size) holding the layer as the editor shows it, for placements the compositor nodes cannot
+    express without shifting the scene (any scale: the Scale node changes the domain). Made with the numpy placement
+    of the Layers add-on (stack.place_on_canvas, 1 to 5 s at 4K); None when that add-on is not loaded.
+    Named after the layer's IMAGE (the identity of the layer, not its index). A change within BAKE_SETTLE seconds
+    of the last bake keeps showing the previous bake and schedules one bake when it has settled, so a drag does not
+    bake per step. Images no layer uses any more are removed by build_depth_comp / remove_depth_comp."""
+    import time
     try:
         from bfa_paint_layers_spike import stack
     except ImportError:
         return None
     w, h = flat.size
-    name = ".%s.placed.%s" % (flat.name, key)
-    img = bpy.data.images.get(name)
     src = L["image"]
+    name = _bake_prefix(flat) + src.name
+    sig = _bake_sig(flat, L)
+    img = bpy.data.images.get(name)
+    if img is not None and img.get("bfa_sig") == sig and tuple(img.size) == (w, h):
+        return img
+    now = time.time()
+    if img is not None and now - _last_bake.get(name, 0.0) < BAKE_SETTLE:
+        if flat.name not in _bake_timer:
+            _bake_timer.add(flat.name)
+            bpy.app.timers.register(lambda n=flat.name: _rebake(n), first_interval=BAKE_SETTLE)
+        return img
     if img is None or tuple(img.size) != (w, h) or img.is_float != src.is_float:
         if img is not None:
             bpy.data.images.remove(img)
         img = bpy.data.images.new(name, w, h, alpha=True, float_buffer=src.is_float)
         if src.is_float:
             img.alpha_mode = 'PREMUL'
-    px = stack.place_on_canvas(flat, stack.layer(flat, int(key[1:])))
+    layer = next(v for v in stack.layers(flat) if v.image == src)
+    px = stack.place_on_canvas(flat, layer)
     img.pixels.foreach_set(px.ravel())
     img.update()
     img.use_fake_user = False
+    img["bfa_sig"] = sig
+    _last_bake[name] = time.time()
     return img
+
+
+def remove_baked(flat, keep=()):
+    """Remove the baked placements of this painting except those named in `keep`."""
+    prefix = _bake_prefix(flat)
+    for im in [i for i in bpy.data.images if i.name.startswith(prefix) and i.name not in keep]:
+        _last_bake.pop(im.name, None)
+        bpy.data.images.remove(im)
 
 
 def build_depth_comp(scene, flat):
@@ -623,6 +671,7 @@ def build_depth_comp(scene, flat):
         return "The Render Layers node has no Depth output (enable the Z pass)"
     layers = depth_layers(flat)
     ds = depths(flat, layers)
+    used_baked = set()
     order = sorted(range(len(layers)), key=lambda i: -ds[i])       # far to near, near ones win ties
     cur_img, cur_z = src_sock, depth_out
     x = out.location.x - 300 * (len(layers) + 1)
@@ -665,6 +714,7 @@ def build_depth_comp(scene, flat):
                 # takes its output size from it, which shifts the whole scene picture (measured, x1_transform_3d.py).
                 # So this layer is shown as a baked canvas size picture (a temp image, rebuilt with every change).
                 im.image = baked
+                used_baked.add(baked.name)
             else:
                 tr = ng.nodes.new("CompositorNodeTransform")
                 tr.name = ZC_PREFIX + "Place %d" % rank
@@ -691,6 +741,7 @@ def build_depth_comp(scene, flat):
         ng.links.new(cur_z, zc.inputs["Depth B"])
         cur_img, cur_z = zc.outputs["Result"], zc.outputs["Depth"]
         x += 300
+    remove_baked(flat, keep=used_baked)
     marker = ng.nodes.new("NodeReroute")
     marker.name = ZC_PREFIX + "Out"
     marker["flat"] = flat.name
@@ -720,5 +771,9 @@ def remove_depth_comp(scene):
     if src is not None:
         for t in targets:
             ng.links.new(src.outputs[src_idx], t)
+    if flat_name:
+        gone = bpy.data.images.get(flat_name)
+        if gone is not None:
+            remove_baked(gone)
     if flat_name and not _pkg().find_planes(flat_name):
         _active.discard(flat_name)

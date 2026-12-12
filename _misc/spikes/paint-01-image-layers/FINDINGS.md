@@ -173,82 +173,96 @@ Built on the same branch. Format: FORMAT.md v1.4. The second part (B, rest of C,
   canvas. Side effect: a smaller or larger picture is a placed layer, so painting on it needs Apply Transform first. Also fixed: Duplicate of a
   layer of another size failed ("The sizes differ", exposed by this change).
 
-### B, Move / Rotate / Scale / Transform through the real transform system (built, second part of round 2)
-Design (chosen because it is the one in the brief and it worked): a `TransConvertTypeInfo` `TransConvertType_BfaImageLayer` in the new file
-`source/blender/editors/transform/transform_convert_bfa_image_layer.cc`, modelled on the Sequencer preview one. Each transform has three points
-(layer centre, two control points one unit along the layer's own axes), moved by the transform system; the result is read back (translation from the
-centre point, scale from the lengths of the control vectors, rotation from the transform value). That gives, with no own code: `transform.translate / rotate /
-resize` on the active layer, X / Y constraints, typed values (in UV units, as in UV editing: 0.1 = a tenth of the canvas width), Shift precision, Ctrl snapping,
-Esc / right click, pivots (bounding box centre, **2D cursor**: `calculateCenterCursor2D` already multiplies the cursor by the aspect), and the gizmo2d groups
-(arrows, ring, scale boxes, cage) through `transform_gizmo_2d.cc` with a layer branch for poll, pivot and bounds. Transform space is the UV space (canvas
-pixels / canvas size times `t->aspect`).
-- In View / Paint mode of a layered image the layer type is chosen BEFORE the UV type (`convert_type_get`), so a transform there never moves UVs, also not with
-  a mesh in Edit Mode (tested: UVs unchanged for a hidden / locked / group / plain image).
-- Refusals (hidden, locked, group row, plain image, linked image): a warning, no data, the transform cancels.
-- Undo: the transform conversion STARTS a layer undo step (`layer_transform_undo_begin`, a `step_init` of the layer type) and the generic undo push of the
-  finished operator completes it, so the step is of the layer type also in Edit Mode (the generic push would pick the edit mesh type). Measured: one transform = the
-  same two active undo steps as one layer operator, in Object Mode and in Edit Mode, one Ctrl+Z restores exactly. Cancel pushes nothing. While a transform runs the
-  layer operators refuse ("Finish the transform first"). Limit: if an operator that starts a layer step is finished without the generic push (a nested script call),
-  the started step stays open: not seen, not guarded.
-- Tools: Move, Rotate, Scale and Transform (the gizmo2d cage) in View and Paint mode with the same icons and gizmo groups as UV editing; the round 1 cage tool
-  "Transform Layer" stays (its cage is the layer's own rotated rectangle, the gizmo2d cage of "Transform" is the axis aligned box around it: the user can keep both).
-  Hotkeys: W / E / R were already W / E / R in the UV Editor keymap; the same three `wm.tool_set_by_id` entries are added to the "Image" keymap (Bforartists.py and
-  -macOS.py). No plain W, E or R exists in the Image, Image Generic or Image Paint keymaps (checked by reading, and W / E / R switch the tool in the test), so there is
-  no collision. The keys also switch tools on a plain image (the tools then refuse).
-- Behaviour on a rotated layer: a constrained scale (X or Y) acts on the canvas axes through the two control vectors (the same approximation as the sequencer preview):
-  scale X 1.5 on a layer rotated 0.35 gives (1.1601, 0.5355) from (0.8, 0.5), exactly what the formula predicts, measured; it is not a shear. A real constrained scale
-  along the layer's own axes needs "Local" orientation; not tried.
-- The sign: a positive typed rotation turns the layer clockwise (the transform system's 2D sign); a counter-clockwise mouse drag on the ring turns it
-  counter-clockwise (tested).
+### B, Move / Rotate / Scale / Transform through the real transform system (second part of round 2, corrected after the review)
+Design: a `TransConvertTypeInfo` `TransConvertType_BfaImageLayer` in the new BFA-only file `transform_convert_bfa_image_layer.cc`, modelled on the Sequencer
+preview one. Three control points per layer (centre, two points one unit along the layer's own axes); the result is read back: translation from the centre
+point, scale from the lengths of the control vectors, rotation from the transform value (sign flipped: the 2D transform value is positive clockwise). That gives
+`transform.translate / rotate / resize`, X / Y constraints, typed values (UV units: 0.1 = a tenth of the canvas width), Esc / right click, pivots and the gizmo2d
+groups with no own code. Transform space is UV space (canvas pixels / canvas size times `t->aspect`).
+- **Chosen only when it is meant**: `layer_transform_context` is true in View or Paint mode of a layered image, but not in UV or mask mode, not for a plain image
+  and not with a paint curve brush (a curve brush edits its own curve with the same operators). `convert_type_get` also skips it when `CTX_MASK` /
+  `CTX_PAINT_CURVE` is set. A transform in View / Paint mode never moves UVs (tested with a mesh in Edit Mode). Found while testing: with a paint curve brush and NO paint
+  curve, upstream `createTransPaintCurveVerts` dereferences a null curve and crashes on any image (`transform.translate` from a script); the layer code used to hide
+  that by pre-empting it. Upstream bug, not touched.
+- **Modes**: only translate, rotate and resize act on a layer. Mirror, shear, push / pull, to sphere, align ... are refused with a warning (tested: CANCELLED, layer
+  unchanged). A zero or negative resize factor (drag through the pivot, typed -1) does not move the layer: it keeps its last valid size and says so (a mirror is
+  Flip). Chosen over "map -1 to Flip" because it is predictable and needs no extra state.
+- **Constrained scale on a rotated layer acts on the CANVAS axes** through the two control vectors and changes BOTH stored scales: scale X 1.5 on a layer rotated 0.35 gives
+  (1.1601, 0.5355) from (0.8, 0.5). It is not a shear and not a scale in the layer's own axes. The test for this value is self-consistency with the formula
+  (there is no independent reference for the approximation).
+- **Undo**, two paths. Object Mode: the transform starts a layer undo step (`layer_transform_undo_begin`, a `step_init`) that the generic undo push of the finished operator
+  completes, followed by the memfile step as for every layer operation. It starts the step only when that push will happen (`wm->op_undo_depth`: an exec runs at 1, a modal
+  finish at 0, a script call with `undo=False` or a nested call is above); otherwise nothing is pushed. A safety net pushes a step that is still open at the next layer
+  poll. Edit Mode (any non-object mode): the memfile step cannot be used (landing on it by undo or redo drops the object out of Edit Mode, review finding), so the layer step
+  keeps the stack description (the `bfa_paint` group) before and after plus its pixel records, restores them itself, is marked `skip`, and is followed by a step of the undo type
+  the context picks (the edit mesh step), which keeps the edit mesh undo chain intact. Only for operations that rewrite existing images in place; an operation that creates or
+  frees image datablocks (new layer, delete, duplicate, Apply with a size change, Auto Apply of a picture of another size ...) still needs the memfile and still drops
+  the mode in Edit Mode. Tested with a mesh operation interleaved, undo AND redo, mode asserted (tests `layer_transform_fixes` case 6 and the reviewer's `e2` / `e3`).
+- Version rule: the RNA `scale` setter now keeps `version` in step (3 non-uniform, 2 groups, 1), through `sync_stack_version`; the transform write goes through the setter.
+- Tools: Move, Rotate, Scale and Transform live in the BFA-only module `bl_ui/bfa_image_layer_tools.py`; `space_toolsystem_toolbar.py` imports it with one marked line and lists it in 'VIEW' and 'PAINT'.
+  The list item is a function of the context, so the tools are offered only for a layered image (not with a curve brush). There is ONE Transform tool with ONE cage now (the compositor style cage
+  of `image_bfa_layer_gizmo.cc`); the gizmo2d "Transform" tool and the separate "Transform Layer" are gone. Keys W / E / R and Alt+RMB go through BFA operators with a poll
+  (`image.bfa_layer_tool_set`, `image.bfa_cursor_set`) that fails everywhere else, so on a plain image, in UV or mask editing and with a curve brush the keys are not used by them (reviewer's `keys.py`, `keys2.py`).
 
-### C, 2D cursor (second part)
-Pivot "2D Cursor" works for Rotate and Scale (tested: the layer centre turns 90 degrees about the cursor, scale 2 about the cursor, to 0.00 px). The cursor is placed
-with Alt+RMB (`uv.cursor_set`, the UV Editor's way; there is no cursor tool in the Image Editor): its poll now allows View mode of a layered image (Paint mode
-keeps Alt+RMB for the brush stencil). Tested with a real Alt+RMB event: (100.02, 50.15) for a click at (100, 50).
+### Orientation Local / Global (round 2d)
+Stored per image as the key `orientation` of the `bfa_paint` group (RNA `Image.bfa_layers.orientation`, Local default = key absent; no DNA). A dropdown with the orientation icons is the first item of the tool header row of all four tools.
+- Local (default): the cage follows the layer and its handles scale along the layer's own axes (true stretch of `scale` / `scale_y`, the opposite edge stays); Move arrows and Scale boxes are drawn along the layer's axes (the
+  gizmo2d groups already supported a rotation for the sequencer: one call each into a BFA helper); a constrained modal transform follows it, and a constrained scale changes ONLY that one stored scale.
+- Global: the cage is the axis aligned box around the layer; its handles apply an affine map of the canvas to the layer as it was at the start of the drag (centre through the map, the two axes through its linear part,
+  the lengths scale the two stored scales). Scaling a rotated layer along the canvas axes therefore changes BOTH stored scales (control vector approximation, not a shear); this is the only place that limit remains.
+- Mechanism: the default orientation of a layer transform is the image's setting (`orient_type_scene`, 3 lines in `initTransInfo`); `transform_orientation_matrix_get` returns the layer rotation for Local (1 hunk); X / Y keys cycle the
+  orientation like the sequencer preview does (1 condition in `transform.cc`): first press = the image's orientation, second press = the other, third = none.
+- Tested with real events (View mode, layer rotated 0.35 rad, scale (0.8, 0.5)): arrows point at 0.351 / -0.001 rad; arrow drags move exactly along the axis (across 0.000 px, along = mouse travel 10.28 / 10.15 px); Local scale box
+  changes only X (0.8000 -> 1.0760, factor 1.345, mouse ratio 1.353, Y 0.5000, centre fixed 0.000); Global scale box changes both (formula 1.0546 / 0.5240, measured 1.0493 / 0.5234); typed S X 2 gives (1.6000, 0.5000) in Local and
+  (1.5278, 0.5815) in Global; Local cage top edge: only Y changes (48.00 -> 54.16 px, expected 54.64 from the mouse), bottom edge moved 0.000 px; Global cage: centre (94.00, 71.19) vs expected (94.00, 71.34), bottom of the box
+  moved 1.43 px of 83.7 (the sheared parallelogram is approximated by a rectangle); every drag is one user undo step. Screenshots `tmp_xform2\shots\orient_cage_local.png`, `orient_cage_global.png`,
+  `tools_orient_{move,scale}_{local,global}_b_*.png`.
+
+### C, 2D cursor
+Why the user did not see it in the first build: View mode drew it, Paint mode (the demo's state) did not, and nothing in the UI showed it was there (no panel, no menu). Now: for a layered image the cursor is drawn in View AND Paint mode whenever the
+Image Editor's Overlays toggle is on (the rule UV mode uses: there is no separate cursor overlay setting in the UV popover, the master Overlays toggle decides). The sidebar "2D Cursor" panel (View tab, location X / Y) is the existing
+`IMAGE_PT_uv_cursor` with its poll widened for a layered image in View / Paint mode (6 lines); the header pivot menu is shown there too. Cursor menu entries: Layers menu and tool shelf: Layer to Cursor, Cursor to Layer, Cursor to
+Canvas Center, Cursor to Origin (`image.bfa_cursor_to_canvas`); the UV snap menu `IMAGE_MT_uvs_snap` is UV only and was not widened. The cursor is placed with Alt+RMB (`image.bfa_cursor_set`, View mode only; Paint mode keeps Alt+RMB for the brush
+stencil, use the panel there). Pivot "2D Cursor" works for Rotate and Scale (tested: 90 degrees about the cursor and scale 2 about it, to 0.00 px; typed location in the panel moves the drawn cursor: 121 changed pixels centred at
+(1019.6, 514.4), expected (1019.5, 514.0); the pivot then uses it). The panel poll is True for a layered image in View mode and False for a plain image outside UV mode (the panel was not rendered in a screenshot, only its poll
+and the Tool tab were). Pixel aspect other than 1: the transform space is the display-isotropic UV space, so a rotation about the cursor is rigid on screen but not in pixel space (distance 44.05 -> 69.43 px for aspect 2:1,
+reviewer's `e4`); documented limit.
 
 ### Gizmo visibility follows the header
-The Image Editor header's gizmo toggle (`show_gizmo`) and a new "Active Tools" entry (`show_gizmo_tool`, new flag bit `SI_GIZMO_HIDE_TOOL`, as the Sequencer has it) hide
-the cage group and the gizmo2d groups; the polls return false, so hidden gizmos are also not hit. Tested: off = no gizmo pixels and the diagonal drag on the arrow's place
-moves X and Y (no handle hit; with the gizmo on only X moves), the cage's centre handle cannot be dragged; on = back. The gizmo2d branch is not restricted to layers:
-the UV and mask gizmos obey the toggles too (they were hit while hidden before).
+The cage group and the layer gizmo2d groups obey the header's existing `show_gizmo` toggle only (no DNA or RNA entry was added: the first version's `SI_GIZMO_HIDE_TOOL` is gone).
+The check is applied only to the layer case; the UV and mask gizmo2d groups are unchanged. For an upstream report: the UV gizmo2d groups ignore `show_gizmo` in the poll (they are only not
+drawn, an invisible handle can still be hit). Tested: off = no gizmo pixels, a diagonal drag on the arrow's place moves X and Y (no handle hit), the cage tool is selected once and its centre handle
+cannot be dragged with the toggle off and can again with it on (no tool re-selected).
 
 ### Auto Apply (cage and transform tools)
-A checkbox "Auto Apply" (left of its label) in the tool settings of Move, Rotate, Scale, Transform and Transform Layer, default off. On: a finished transform
-runs the code of Apply Transform (`apply_core`, shared with the operator, so copy on write for a shared layer image) and the apply is recorded in the SAME undo
-step. The cage pushes it itself, the modal transform completes the started step (see Undo). Cancel applies nothing. Storage: a Scene property
-`bfa_layer_auto_apply` registered by the Layers add-on (`bpy.props`, stored in the scene's system properties, no DNA, survives save and load), read by the C++
-as an ID property; Blender stores comparable tool options as operator properties of the tool, but the cage tool has no operator and the option is shared by five
-tools, so a scene property is the smaller change. A real implementation should register it natively (RNA) or in `bl_ui`. Tested (cage and modal Move,
-byte and float): off = still a transform; on = identity transform, canvas size layer image, the picture equal to the picture of the same drag without Auto Apply
-(max 0.0000, tolerance 2/255), one undo step, one Ctrl+Z restores values AND layer pixels and size exactly; Esc applies nothing and pushes nothing; a layer image
-shared with an `Image.copy()` keeps its image, pixels and values in the copy.
+Checkbox "Auto Apply" (left of its label) in the tool settings of Move, Rotate, Scale, Transform and Transform Layer, default off. Stored per image as the key `auto_apply` of the `bfa_paint`
+group (native RNA `Image.bfa_layers.auto_apply`, no DNA, no add-on, survives save and load and the native rewrite, absent = off). A finished transform runs `apply_core` (the code of Apply Transform,
+copy on write for a shared layer image) and records it in the same undo step. A refused apply (a byte layer in a float painting) keeps the transform and shows a warning; converting the layer as Add
+Layer does was not done. An added picture of another size is applied at once when it is on (Add Image as Layer / drop); with it off the placement stays and painting is refused until Apply
+Transform. Merge Down applies placed layers first (same undo step). Tested (cage and modal, byte and float): off unchanged; on = identity transform, canvas size layer, picture equal to the picture of
+the same drag without it (0.0000, tolerance 2/255), one Ctrl+Z restores values and pixels, Esc applies nothing, shared layer image untouched in the copy.
 
-### Cage Shift
-Shift = uniform scale is the behaviour of the cage code of the mask / stencil cages (`SCALE` flag, `use_temp_uniform`). The 8 % wobble of the first
-round 2 test was an event simulation artefact: a modifier flag on the mouse events alone does not reach the cage's modal. With the Shift KEY event sent first (as a
-real keyboard does) every step of the drag has equal factors (1.119, 1.119 at the end; 1.0, 1.011, 1.027 ... at each move) and the test now demands 1e-3.
+### Review fixes (round 2c): before -> after
+1. open undo step after a script `transform.translate` (`undo=False`): layer operators refused ("Finish the transform first"), next unrelated push became "Move Layer" -> no step is started, layer operators
+   work, the next push is its own step (`layer_transform_fixes` 1, reviewer `e1` S1).
+2. RNA scale setter left `version` 1 with `scale_y` -> 3 / 1 follows (case 2).
+3. layer transform pre-empted paint curve editing, rotate about the cursor flung the layer to (89312, 213509) -> never chosen with a curve brush or in mask / UV mode (case 4); the Alt+RMB cursor side effect
+   is gone (own operator, upstream `uv.cursor_set` poll restored).
+4. Edit Mode: undo / redo onto a layer step dropped the mesh to Object Mode -> mode stays EDIT (case 6, `e2` EW walk 0 bad, `e3`).
+5. Auto Apply needed the add-on and acted when the add-on was off -> native image property, off unless set; refusal reported (case 5).
+6. other transform modes and a negative resize -> refused / no jump (case 3, `e2` M).
+7. cursor pivot offered in Paint mode -> falls back to the bounding box centre (case 7).
+8. By Depth bake: re-baked per drag step, images never removed -> at most one bake per settle (0.6 s), baked images keyed by the layer's image, removed on remove / unscale / delete (x1). The cost of one bake is NOT
+   reduced: 1 to 5.5 s at 2K / 4K (`p1_place_cost.py`), only no longer per step.
+9. pixel aspect: documented (see C).
+10. Merge Down with a placed layer applies it first; Auto Apply on add; stale texts fixed (ops.py, stack.py).
 
-### Other changes found by the full run
-- `image.bfa_layer_new_from_image` has a property `resample` (default off). Paint Over reference layers (`stack_min.add_reference_layer`) pass `resample=True`: their
-  picture must have the size of the painting. (The E change had broken Paint Over into an open painting: `r9_paint_over_ux` failed with "The sizes differ".)
-- r4_gui / r8_blend_warning: r8 is a HEADLESS test (it ran windowed in my first report and died in `make_scene`); r4 prints PASS / FAIL lines without the word RESULT,
-  so `run_gui.sh` printed nothing for it; r6 printed no summary because the script cut the output at 150 lines (`LINES_MAX`). None of this was a regression.
-
-### Merge-conflict table (upstream files touched in round 2; every other file is BFA only)
-| File | Hunks | Size | If a conflict is resolved wrongly |
-|---|---|---|---|
-| `source/blender/draw/engines/image/image_drawing_mode_layers.cc` | 2 | matrix line (reordered, 4 lines) + pixel aligned test | non-uniform or rotated layers shear / draw wrong; uniform layers unaffected |
-| `source/blender/draw/engines/overlay/overlay_cursor.hh` | 1 + include | 6 lines | no 2D cursor in View mode |
-| `source/blender/editors/transform/transform_convert.cc` | include + 2 | 8 + 4 lines | Move / Rotate / Scale do nothing in View / Paint mode of a layered image, or move UVs |
-| `source/blender/editors/transform/transform_convert.hh` | 1 | 4 lines | link error (extern of the layer conversion) |
-| `source/blender/editors/transform/CMakeLists.txt` | 1 | 1 line | link error (new file not built) |
-| `source/blender/editors/transform/transform_gizmo_2d.cc` | include + 4 | poll 6, hidden toggle 6, pivot 17, bounds 20 lines | no 2D gizmos for layers; UV gizmos hit while hidden |
-| `source/blender/editors/space_image/image_edit.cc` | include + 1 | 5 lines | Alt+RMB cannot place the 2D cursor in View mode |
-| `source/blender/makesdna/DNA_space_enums.h` | 1 | 4 lines (new flag bit in an existing flag byte, no struct change) | no "Active Tools" gizmo toggle (the cage and gizmo2d polls then do not compile) |
-| `source/blender/makesrna/intern/rna_space.cc` | 1 | 7 lines | `show_gizmo_tool` missing (popover entry errors) |
-| `scripts/startup/bl_ui/space_toolsystem_toolbar.py` | 3 | layer tool defs block ~75 lines (BFA block), two list hunks | no layer tools |
-| `scripts/startup/bl_ui/space_image.py` | 2 | 1 line (popover entry) + 6 lines (pivot menu for layered images) | no "Active Tools" entry; no pivot menu for layer transforms |
-| `scripts/presets/keyconfig/Bforartists.py`, `Bforartists-macOS.py` | 1 each | 9 lines | no W / E / R tool keys and no Alt+RMB cursor for layers |
+### Footprint (upstream files, what a merger sees)
+No DNA, enum or RNA change remains outside the BFA files (the image_edit.cc poll hunk, the `SI_GIZMO_HIDE_TOOL` bit and `show_gizmo_tool` of the first version are gone). Upstream files touched in round 2 (all hunks marked):
+`image_drawing_mode_layers.cc` 2 hunks (about 12 lines), `overlay_cursor.hh` 2 hunks (8 + 6 lines), `transform_convert.cc` include + 2 hunks (8 + 4 lines), `transform_convert.hh` 4 lines, `transform/CMakeLists.txt` 1 line,
+`transform_gizmo_2d.cc` include + 7 hunks (7 + 5 + 5 + 5 + 9 + 4 + 4 lines: poll, orientation, rotation, refresh, arrow draw, pivot, bounds; each a call into a BFA helper), `transform_generics.cc` include + 1 hunk (9 lines),
+`transform_orientations.cc` include + 1 hunk (7 lines), `transform.cc` 1 hunk (4 lines), `space_toolsystem_toolbar.py` 3 hunks (3 + 3 + 3 lines: the import and the two list entries), `space_image.py` 2 hunks (6 + 6 lines: the pivot menu and the
+cursor panel poll), `scripts/presets/keyconfig/Bforartists.py` and `-macOS.py` 1 hunk each (10 lines), `bl_operators/image.py` 1 BFA block (31 lines, the W / E / R operator).
 
 BFA-only files changed: `image_bfa_layers.cc` (reader, writer, signature, sampling matrix, version 3), `image_bfa_layer_ops.cc` (set, apply, clear,
 fit/stretch, add from image, duplicate, snap operators), `image_bfa_layer_gizmo.cc`, `ED_image_bfa_layers.hh`, `rna_image_bfa_layers.inc`.

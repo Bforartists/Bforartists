@@ -95,6 +95,16 @@ cmp("flat picture (shown by Send to Camera and the compositor effect) = numpy pl
 fl_alpha = np.abs(fl[..., 3] - ref[..., 3]).max()
 rep("flat alpha = numpy placement alpha", fl_alpha < 2e-3, "max %.4f" % fl_alpha)
 
+# ---- the compositor effect (Send to Compositor, not by depth) shows the transformed layer: rendered for real, compared with
+# "the flat over the scene render" (the flat is checked against the numpy placement above)
+bg = render_file_array(s, "x1_bg")
+bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)
+fx = render_file_array(s, "x1_effect")
+bpy.ops.bfa_paint.composite_remove()
+exp = fl[..., :3] + bg[..., :3] * (1 - fl[..., 3:4])
+cmp("compositor effect render with a transformed layer = flat over the scene render", fx, np.concatenate([exp, bg[..., 3:4]], -1), 2e-3, 1e-4)
+# (the camera background shows the same flat; it is not rendered here: final renders do not draw camera backgrounds)
+
 # ---- planes, both methods: transformed layer BEFORE Apply == picture after Apply; and != unplaced
 results = {}
 for method in ('NODES', 'DRIVERS'):
@@ -117,8 +127,7 @@ for method in ('NODES', 'DRIVERS'):
     spike.sync.refresh(flat)
     after = render_file_array(s, "x1_%s_after" % method)
     results[method] = (before, after)
-    cmp("%s: planes before Apply == planes after Apply (material mapping vs native resample)" % method, before, after, 0.06, 2e-3)
-    bpy.ops.ed.undo() if False else None
+    cmp("%s: planes before Apply == planes after Apply (material mapping vs native resample)" % method, before, after, 0.015, 1e-4)
     bpy.ops.bfa_paint.camera_planes_remove(image_name=flat.name)
     # restore the transformed, unapplied layer for the next method: Apply baked it, rebuild from the numpy reference
     tl.set_pixels(stack_min.layer(flat, 1)["image"], patch)
@@ -130,18 +139,17 @@ for tag, tfx in (("By Depth, scaled (non-uniform)", TF),
                  ("By Depth, rotation + offset only", dict(offset_x=30.0, offset_y=-14.0, scale=1.0, scale_y=1.0, rotation=0.45))):
     bpy.ops.image.bfa_layer_set(image=flat.name, index=1, **tfx)
     tl.flatten(flat)
-    for old in [i for i in bpy.data.images if ".placed." in i.name]:
-        bpy.data.images.remove(old)
+    spike.sync.remove_baked(flat)
     ref = place_ref(patch, w, h, **tfx)
     bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=True)
     before = render_file_array(s, "x1_zc_before")
     nodes = [n.name for n in s.compositing_node_group.nodes]
     if tfx["scale"] != 1.0:
         rep("%s: shown as a baked canvas size image (the Scale node would shift the scene)" % tag,
-            bpy.data.images.get(".%s.placed.L001" % flat.name) is not None and not any("Place" in n for n in nodes))
+            any(i.name.startswith(spike.sync._bake_prefix(flat)) for i in bpy.data.images) and not any("Place" in n for n in nodes))
     else:
         rep("%s: a Transform node places it, no baked image" % tag, any("Place" in n for n in nodes) and
-            bpy.data.images.get(".%s.placed.L001" % flat.name) is None, str([n for n in nodes if "Depth" in n][:12]))
+            not any(i.name.startswith(spike.sync._bake_prefix(flat)) for i in bpy.data.images), str([n for n in nodes if "Depth" in n][:12]))
     bpy.ops.bfa_paint.composite_remove()
     bpy.ops.image.bfa_layer_transform_apply(image=flat.name, index=1)
     bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=True)
@@ -154,8 +162,8 @@ for tag, tfx in (("By Depth, scaled (non-uniform)", TF),
     # The Transform node and the native Apply both resample once, but pixels on the outline of a shape can differ by a
     # coverage step (up to the brightness of the scene behind it): the strict comparison is made away from every colour
     # edge (3 px band), the outline pixels are reported.
-    rep("%s: before Apply == after Apply away from edges (compositor vs native resample)" % tag, d[~edge].max() < 0.06,
-        "max %.4f over %d px (tol 0.06); outline band %d px, mean diff there %.4f, whole picture mean %.5f" % (
+    rep("%s: before Apply == after Apply away from edges (compositor vs native resample)" % tag, d[~edge].max() < 0.015,
+        "max %.4f over %d px (tol 0.015); outline band %d px, mean diff there %.4f, whole picture mean %.5f" % (
             d[~edge].max(), int((~edge).sum()), int(edge.sum()), d[edge].mean(), d.mean()))
     bpy.ops.bfa_paint.composite_remove()
     tl.set_pixels(stack_min.layer(flat, 1)["image"], patch)
@@ -163,6 +171,35 @@ for tag, tfx in (("By Depth, scaled (non-uniform)", TF),
     tl.flatten(flat)
 
 ref = place_ref(patch, w, h, **TF)
+# ---- the baked placements: cleaned up, and not re-baked per step of a drag
+import time
+from bfa_paint_layers_spike import stack as _stack
+bpy.ops.image.bfa_layer_set(image=flat.name, index=1, **TF)
+tl.flatten(flat)
+bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=True)
+calls = []
+_orig = _stack.place_on_canvas
+_stack.place_on_canvas = lambda *a, **k: (calls.append(time.time()), _orig(*a, **k))[1]
+for k in range(5):                                           # five quick changes, like a drag
+    bpy.ops.image.bfa_layer_set(image=flat.name, index=1, offset_x=30.0 + 3 * k)
+    spike.sync.refresh(flat)
+n_drag = len(calls)
+rep("a drag (5 quick changes) bakes %d time(s), not 5" % n_drag, n_drag <= 1)
+time.sleep(spike.sync.BAKE_SETTLE + 0.1)
+spike.sync.refresh(flat)
+Lv = dict(stack_min.leaf_views(flat))[1]
+bimg = bpy.data.images.get(spike.sync._bake_prefix(flat) + Lv["image"].name)
+rep("one more bake after the changes settled (%d bakes in total) and the baked image carries the LAST transform" % len(calls),
+    len(calls) == n_drag + 1 and bimg is not None and bimg.get("bfa_sig") == spike.sync._bake_sig(flat, Lv))
+_stack.place_on_canvas = _orig
+bpy.ops.image.bfa_layer_set(image=flat.name, index=1, scale=1.0, scale_y=1.0)      # back to no scale: the baked image goes away
+spike.sync.refresh(flat)
+rep("scale back to 1: no baked image is left", not any(i.name.startswith(spike.sync._bake_prefix(flat)) for i in bpy.data.images))
+bpy.ops.image.bfa_layer_set(image=flat.name, index=1, **TF)
+tl.flatten(flat)
+spike.sync.refresh(flat)
+bpy.ops.bfa_paint.composite_remove()
+rep("Remove from Compositor removes the baked images", not any(i.name.startswith(spike.sync._bake_prefix(flat)) for i in bpy.data.images))
 # ---- ORA export bakes the placement
 import bfa_paint_layers_spike as addon                                    # noqa: E402
 try:

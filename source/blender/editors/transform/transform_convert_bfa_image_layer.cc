@@ -68,9 +68,11 @@ namespace layers = ed::image_layers;
 
 struct TransDataLayer {
   layers::TransformTarget target;
-  /** Control point distance in transform space (any value, the result is a ratio). */
-  float orig_origin[2];
+  /** Fixed when the transform starts (the mode does not change while it runs). */
   const char *undo_name;
+  /** The last valid scale (see #recalcData_bfa_image_layer: a non-positive factor does not move the layer). */
+  float last_scale[2];
+  bool warned_negative = false;
 };
 
 }  // namespace
@@ -123,6 +125,13 @@ static void createTransBfaImageLayer(bContext *C, TransInfo *t)
   TransDataContainer *tc = TRANS_DATA_CONTAINER_FIRST_SINGLE(t);
   layers::TransformTarget target;
   const char *reason = nullptr;
+  /* Only these three modes have a meaning for a layer; mirror, shear, push / pull, to sphere, align ... are
+   * refused instead of writing nonsense. */
+  if (!ELEM(t->mode, TFM_TRANSLATION, TFM_ROTATION, TFM_RESIZE)) {
+    BKE_report(t->reports, RPT_WARNING, "This transform is not available for a layer");
+    tc->data_len = 0;
+    return;
+  }
   if (!layers::layer_transform_target(C, target, &reason)) {
     BKE_report(t->reports, RPT_WARNING, reason ? reason : "The layer cannot be transformed");
     tc->data_len = 0;
@@ -138,8 +147,8 @@ static void createTransBfaImageLayer(bContext *C, TransInfo *t)
   }
   TransDataLayer *tdl = MEM_new<TransDataLayer>("TransLayer TransDataLayer");
   tdl->target = target;
-  tdl->orig_origin[0] = td2d->loc[0];
-  tdl->orig_origin[1] = td2d->loc[1];
+  tdl->last_scale[0] = target.scale[0];
+  tdl->last_scale[1] = target.scale[1];
   tdl->undo_name = t->mode == TFM_ROTATION ? "Rotate Layer" :
                    t->mode == TFM_RESIZE   ? "Scale Layer" :
                                              "Move Layer";
@@ -168,6 +177,16 @@ static void recalcData_bfa_image_layer(TransInfo *t)
   float scale[2] = {tg.scale[0], tg.scale[1]};
   float rotation = tg.rotation;
   if (t->mode == TFM_RESIZE) {
+    /* A zero or negative factor (a drag through the pivot, typed -1, a mirror) would put the layer on the
+     * other side of the pivot with a positive size: it jumps. The layer keeps its last valid state instead
+     * (a mirror is Flip Horizontal / Vertical). */
+    if (t->values_final[0] <= 0.0f || t->values_final[1] <= 0.0f) {
+      if (!tdl->warned_negative) {
+        tdl->warned_negative = true;
+        BKE_report(t->reports, RPT_WARNING, "A negative or zero scale is not supported: the layer keeps its size (use Flip)");
+      }
+      return;
+    }
     scale[0] = math::clamp(tg.scale[0] * math::length(hx), 1e-3f, 1e3f);
     scale[1] = math::clamp(tg.scale[1] * math::length(hy), 1e-3f, 1e3f);
   }
@@ -191,7 +210,7 @@ static void special_aftertrans_update__bfa_image_layer(bContext *C, TransInfo *t
     layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation);
   }
   else {
-    layers::layer_transform_undo_begin(C, tdl->undo_name);
+    layers::layer_transform_undo_begin(C, tdl->undo_name, tg);
   }
   layers::layer_transform_running_set(false);
 }

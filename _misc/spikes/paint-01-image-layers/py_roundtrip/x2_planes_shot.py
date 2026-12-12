@@ -152,7 +152,6 @@ def gen():
     patch[h // 5:h // 2, w // 10:w // 3] = (1.0, 0.1, 0.1, 1.0)
     patch[h // 2:h // 2 + 40, w // 2:w // 2 + 90] = (0.1, 0.9, 0.1, 1.0)
     paint_row = stack_min.layer_count(flat) - 1
-    layers_addon.stack.set_pixels(stack_min.layer(flat, paint_row)["image"], patch) if False else None
     from layer_test_util import set_pixels
     set_pixels(stack_min.layer(flat, paint_row)["image"], patch)
     stack_min.refresh(flat)

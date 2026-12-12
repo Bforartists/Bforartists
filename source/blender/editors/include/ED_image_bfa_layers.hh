@@ -188,6 +188,19 @@ IDProperty *layer_group_at(const Image *flat, int index);
 /** The `bfa_paint` root group of \a flat, null when it has none. */
 IDProperty *stack_root(const Image *flat);
 
+/** Set the stack `version` from what the stack contains (3 non-uniform scale, 2 groups, else 1). Call after
+ * writing `scale_y` or removing it outside #stack_write (RNA setter, transform write). */
+void sync_stack_version(Image *flat);
+
+/** The "Auto Apply" option of the layer transform tools, stored per image as the key `auto_apply` of the
+ * `bfa_paint` group (unknown keys survive the native writer; absent = off). */
+/** Orientation of the layer transform tools: false = Local (the layer's own axes, default), true = Global (canvas axes). */
+bool orientation_global_get(const Image *flat);
+void orientation_global_set(Image *flat, bool global);
+
+bool auto_apply_get(const Image *flat);
+void auto_apply_set(Image *flat, bool value);
+
 /** The three pieces of the "Layered" checkbox of Image > New (IMAGE_OT_new): define the property,
  * draw it in the dialog, and after the image was created make it layered when it is set. They keep
  * the hunks in image_ops.cc to one call each. */
@@ -355,6 +368,9 @@ void push_property_step(bContext *C, const char *name);
  * the RNA properties of #BfaPaintLayer read (offset in canvas pixels, scale X / Y, rotation in
  * radians), \a idp the layer's own IDProperty group (its identity, see #layer_index_of_group).
  */
+/** Opaque: the stack description kept by the Edit Mode undo (image_bfa_layer_ops.cc). */
+struct LayerDesc;
+
 struct TransformTarget {
   Image *flat = nullptr;
   int index = -1;
@@ -364,6 +380,9 @@ struct TransformTarget {
   float offset[2] = {0.0f, 0.0f};
   float scale[2] = {1.0f, 1.0f};
   float rotation = 0.0f;
+  /** The stack description (`bfa_paint` group) of the flat when the target was read: the "before" of the
+   * Edit Mode undo (see #layer_transform_undo_begin). */
+  std::shared_ptr<LayerDesc> desc_before;
 };
 
 /** Is the Image Editor of \a C in View or Paint mode with a layered image: the transform system
@@ -373,6 +392,16 @@ bool layer_transform_context(const bContext *C);
 /** View mode (not Paint: Alt+RMB belongs to the brush stencil there) of a layered image: the 2D
  * cursor may be placed (`uv.cursor_set`) to be the pivot and the target of the snap operators. */
 bool layer_cursor_context(const bContext *C);
+
+/** The 2D gizmo groups (transform_gizmo_2d.cc) for the active layer: poll (also obeys the header's gizmo
+ * toggle), pivot and bounds in UV units (fractions of the canvas). */
+bool layer_gizmo2d_poll(const bContext *C);
+bool layer_gizmo2d_pivot(const bContext *C, float r_pivot[2]);
+bool layer_gizmo2d_bounds(const bContext *C, float r_min[2], float r_max[2]);
+/** True when the layer tools use the layer's own axes (the image's orientation is Local) in the Image Editor of \a C. */
+bool layer_orientation_local(const bContext *C);
+/** Rotation of the active layer in radians when the orientation is Local (the 2D gizmos follow it), else 0. */
+float layer_gizmo2d_rotation(const bContext *C);
 
 /** The layer a transform would move. False (with \a r_reason) when it must not be transformed:
  * a group, a locked or hidden layer (also through its groups), no image. */
@@ -398,14 +427,14 @@ void layer_transform_running_set(bool running);
  * recorded in that step). Needed because that push picks its undo
  * type from the context, and in Edit Mode that is the edit mesh type, which does not store layer
  * properties. Call only when the operator is about to finish and push (never on cancel). */
-void layer_transform_undo_begin(bContext *C, const char *name);
+void layer_transform_undo_begin(bContext *C, const char *name, const TransformTarget &target);
 
-/** The "Auto Apply" option of the transform tools (scene ID property `bfa_layer_auto_apply`). */
+/** The "Auto Apply" option for the image shown in the Image Editor of \a C (see #auto_apply_get). */
 bool layer_auto_apply_enabled(const bContext *C);
 
 /** End of a transform that wrote its values without an operator (the cage drag): applies the
  * transform when Auto Apply is on, and pushes the ONE undo step (pixels and values). */
-void layer_transform_finish(bContext *C, const char *name);
+void layer_transform_finish(bContext *C, const char *name, const TransformTarget &target);
 
 /** Remember that a tree row was just activated by a click or a press (see #move_node_action). */
 void note_row_activation();

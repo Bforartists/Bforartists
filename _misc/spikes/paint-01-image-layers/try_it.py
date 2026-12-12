@@ -37,7 +37,11 @@ WHAT TO CLICK
                                values (0.1 = a tenth of the canvas), Esc, one Ctrl+Z per transform; the header's pivot menu has "2D Cursor"
                                (place it with Alt+RMB in View mode, or Layers menu > Cursor to Layer). The tool settings show "Auto Apply":
                                when on, a finished transform is applied at once (resamples the pixels, crops what leaves the canvas, one
-                               Ctrl+Z undoes it). The header's gizmo toggle and "Active Tools" entry hide all these gizmos.
+                               Ctrl+Z undoes it). The header's gizmo toggle hides the layer gizmos. The tools only exist while a layered image is shown.
+                               The tool header row has the orientation dropdown: Local (default, the layer's own axes) or Global (the canvas axes);
+                               it changes the Transform cage (rotated cage / box around the layer), the Move arrows, the Scale boxes and what X / Y
+                               constrain to. The 2D cursor is drawn for a layered image (View and Paint mode) while Overlays are on; the sidebar View tab
+                               has the 2D Cursor panel, Alt+RMB places it in View mode, the Layers menu has Layer to Cursor, Cursor to Layer, Cursor to Canvas Center.
  Paint Over (Image Editor header)
    Menu "Paint Over" (next to Image / Brush)           every Paint Over operator, in two groups: From 3D and Back to 3D.
                                                        Works with the sidebar and tool shelf closed

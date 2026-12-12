@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Bforartists Contributors
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Python access to the layer stack (data model: `_misc/spikes/paint-01-image-layers/FORMAT.md`, version 1 and 2).
+"""Python access to the layer stack (data model: `_misc/spikes/paint-01-image-layers/FORMAT.md`, versions 1 to 3).
 
 The stack lives in flat["bfa_paint"] (custom properties of the flat Image). The NATIVE code
 (editors/space_image/image_bfa_layers.cc and image_bfa_layer_ops.cc) edits it through the operators image.bfa_*

@@ -137,7 +137,33 @@ struct LayerGizmoGroup {
   bool changed = false;
   /** Offset x, y, scale x, rotation, scale y when the drag started. */
   float start[5] = {0.0f, 0.0f, 1.0f, 0.0f, 1.0f};
+  /** The target as read when the drag started (its stack description is the "before" of the undo step). */
+  layers::TransformTarget start_target;
+  /** Orientation Global (the cage is the axis aligned box around the layer) and, for the drag, the box and the
+   * layer values at its start. Local is the layer's own cage. */
+  bool global = false;
+  bool start_global = false;
+  float start_box[4] = {0.0f, 0.0f, 1.0f, 1.0f}; /* centre x, y, size x, y in canvas pixels */
 };
+
+/** Axis aligned box (centre and size, canvas pixels) around the placed layer. */
+void layer_box_get(const LayerGizmoGroup *group,
+                   const float offset[2],
+                   const float scale[2],
+                   const float rotation,
+                   float r_box[4])
+{
+  const float cx = group->layer_size[0] * 0.5f + offset[0];
+  const float cy = group->layer_size[1] * 0.5f + offset[1];
+  const float c = std::cos(rotation), s = std::sin(rotation);
+  const float hw = group->layer_size[0] * 0.5f * scale[0], hh = group->layer_size[1] * 0.5f * scale[1];
+  const float ex = std::abs(c) * hw + std::abs(s) * hh;
+  const float ey = std::abs(s) * hw + std::abs(c) * hh;
+  r_box[0] = cx;
+  r_box[1] = cy;
+  r_box[2] = std::max(2.0f * ex, 1e-3f);
+  r_box[3] = std::max(2.0f * ey, 1e-3f);
+}
 
 /** The group that is linked now (one per region type of the editor), for #layer_gizmo_tweaking. */
 LayerGizmoGroup *g_group = nullptr;
@@ -151,9 +177,8 @@ bool layer_target_get(const bContext *C, Image **r_flat, int *r_index, Image **r
     /* UV edit and Mask mode have their own gizmos (IMAGE_GGT_gizmo2d*). */
     return false;
   }
-  /* The header's gizmo toggle (all gizmos) and its "Active Tools" entry (tool gizmos): without the
-   * poll an invisible cage would still be hit. */
-  if (sima->gizmo_flag & (SI_GIZMO_HIDE | SI_GIZMO_HIDE_TOOL)) {
+  /* The header's gizmo toggle: without the poll an invisible cage would still be hit. */
+  if (sima->gizmo_flag & SI_GIZMO_HIDE) {
     return false;
   }
   Image *flat = ED_space_image(sima);
@@ -258,6 +283,17 @@ void layer_matrix_get(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, void *va
   unit_m4(matrix);
   float offset[2], scale[2], rotation;
   layer_values_get(group, offset, scale, &rotation);
+  if (group->global) {
+    /* Global: the box around the layer, no rotation (the cage dimensions are 1 x 1, the matrix carries the size). */
+    float box[4];
+    layer_box_get(group, offset, scale, rotation, box);
+    const float bloc[3] = {box[0], box[1], 0.0f};
+    const float bsize[3] = {box[2], box[3], 1.0f};
+    float brot[3][3];
+    unit_m3(brot);
+    loc_rot_size_to_mat4(matrix, bloc, brot, bsize);
+    return;
+  }
   /* The placed centre of the layer in canvas pixels. */
   const float loc[3] = {
       group->layer_size[0] * 0.5f + offset[0], group->layer_size[1] * 0.5f + offset[1], 0.0f};
@@ -283,6 +319,54 @@ void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const vo
 
   float offset_old[2], scale_old[2], rotation_old;
   layer_values_get(group, offset_old, scale_old, &rotation_old);
+
+  if (group->global) {
+    /* Global: the matrix is the box around the layer, scaled / turned / moved by the handles. The change since the start of
+     * the drag (an affine map A of the canvas) is applied to the layer as it was at the start: its centre goes through A, its
+     * two axes go through the linear part of A (their lengths scale the two stored scales, the layer keeps its angle, plus the
+     * rotation of the cage). A scale along the canvas axes of a rotated layer therefore changes both stored scales. */
+    const float *st = group->start;
+    const float start_offset[2] = {st[0], st[1]};
+    const float start_scale[2] = {st[2], st[4]};
+    const float start_rot = st[3];
+    float m0[4][4], m0_inv[4][4], a[4][4];
+    float brot[3][3];
+    unit_m3(brot);
+    const float b_loc[3] = {group->start_box[0], group->start_box[1], 0.0f};
+    const float b_size[3] = {group->start_box[2], group->start_box[3], 1.0f};
+    loc_rot_size_to_mat4(m0, b_loc, brot, b_size);
+    invert_m4_m4(m0_inv, m0);
+    mul_m4_m4m4(a, matrix, m0_inv);
+    float c0[3] = {group->layer_size[0] * 0.5f + start_offset[0], group->layer_size[1] * 0.5f + start_offset[1], 0.0f};
+    float c1[3];
+    mul_v3_m4v3(c1, a, c0);
+    float hx[3] = {std::cos(start_rot), std::sin(start_rot), 0.0f};
+    float hy[3] = {-std::sin(start_rot), std::cos(start_rot), 0.0f};
+    mul_mat3_m4_v3(a, hx);
+    mul_mat3_m4_v3(a, hy);
+    float eul[3];
+    const float zero_rot[3] = {0.0f, 0.0f, 0.0f};
+    mat4_to_compatible_eulO(eul, zero_rot, EULER_ORDER_XYZ, matrix);
+    const float g_scale[2] = {math::clamp(start_scale[0] * len_v2(hx), LAYER_SCALE_MIN, LAYER_SCALE_MAX),
+                              math::clamp(start_scale[1] * len_v2(hy), LAYER_SCALE_MIN, LAYER_SCALE_MAX)};
+    const float g_rotation = start_rot + eul[2];
+    const float g_offset[2] = {c1[0] - group->layer_size[0] * 0.5f, c1[1] - group->layer_size[1] * 0.5f};
+    if (g_offset[0] == offset_old[0] && g_offset[1] == offset_old[1] && g_scale[0] == scale_old[0] &&
+        g_scale[1] == scale_old[1] && g_rotation == rotation_old)
+    {
+      return;
+    }
+    RNA_float_set_array(&ptr, "offset", g_offset);
+    RNA_float_set_array(&ptr, "scale", g_scale);
+    RNA_float_set(&ptr, "rotation", g_rotation);
+    const_cast<LayerGizmoGroup *>(group)->changed = true;
+    layers::layers_property_changed(group->C, group->flat);
+    WM_event_add_notifier(group->C, NC_IMAGE | ND_DISPLAY, group->flat);
+    if (group->region) {
+      ED_region_tag_redraw(group->region);
+    }
+    return;
+  }
 
   /* Rotation can't be extracted from the matrix when the cage width or height is zero. Take the
    * angle closest to the current one, like the compositor Transform node gizmo does. */
@@ -410,7 +494,9 @@ void layer_update_state(const bContext *C, wmGizmoGroup *gzgroup)
     BKE_image_release_ibuf(layer_image, ibuf, nullptr);
   }
   copy_v2_v2(group->layer_size, size);
-  RNA_float_set_array(group->cage->ptr, "dimensions", size);
+  group->global = layers::orientation_global_get(flat);
+  const float dims_global[2] = {1.0f, 1.0f};
+  RNA_float_set_array(group->cage->ptr, "dimensions", group->global ? dims_global : size);
   WM_gizmo_set_flag(group->cage, WM_GIZMO_HIDDEN, false);
 }
 
@@ -460,7 +546,7 @@ void layer_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
     if (offset[0] != group->start[0] || offset[1] != group->start[1] ||
         scale[0] != group->start[2] || rotation != group->start[3] || scale[1] != group->start[4])
     {
-      layers::layer_transform_finish(const_cast<bContext *>(C), "Transform Layer");
+      layers::layer_transform_finish(const_cast<bContext *>(C), "Transform Layer", group->start_target);
     }
   }
   layer_update_state(C, gzgroup);
@@ -491,6 +577,11 @@ void layer_invoke_prepare(const bContext *C,
   layer_update_state(C, gzgroup);
   LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
   group->changed = false;
+  {
+    const char *reason = nullptr;
+    group->start_target = layers::TransformTarget();
+    layers::layer_transform_target(C, group->start_target, &reason);
+  }
   float offset[2], scale[2], rotation;
   layer_values_get(group, offset, scale, &rotation);
   group->start[0] = offset[0];
@@ -498,6 +589,8 @@ void layer_invoke_prepare(const bContext *C,
   group->start[2] = scale[0];
   group->start[3] = rotation;
   group->start[4] = scale[1];
+  group->start_global = group->global;
+  layer_box_get(group, offset, scale, rotation, group->start_box);
 }
 
 /** \} */

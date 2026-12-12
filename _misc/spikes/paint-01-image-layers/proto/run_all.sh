@@ -15,7 +15,7 @@ for fl in 0 1; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
   done
-  for t in test_stroke_refusal test_refuse_edits test_render_refresh test_pixel_tokens test_layer_transform test_layer_gizmo test_layer_transform_tools test_layer_transform_ui; do
+  for t in test_stroke_refusal test_refuse_edits test_render_refresh test_pixel_tokens test_layer_transform test_layer_gizmo test_layer_transform_tools test_layer_transform_fixes test_layer_transform_ui; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
   done

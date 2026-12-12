@@ -42,6 +42,7 @@
 
 #include "BLT_translation.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_armature.hh"
 
 #include "ANIM_armature.hh"
@@ -791,6 +792,16 @@ short transform_orientation_matrix_get(bContext *C,
       return orient_index;
     }
   }
+
+  /* BFA - paint layers: Local = the axes of the active layer (the Image Editor's layer transform, see
+   * transform_convert_bfa_image_layer.cc). Lost: X / Y constraints of a layer ignore its rotation. */
+  if (t->spacetype == SPACE_IMAGE && orient_index == V3D_ORIENT_LOCAL &&
+      ed::image_layers::layer_transform_context(C))
+  {
+    axis_angle_to_mat3_single(r_spacemtx, 'Z', ed::image_layers::layer_gizmo2d_rotation(C));
+    return orient_index;
+  }
+  /* BFA - end */
 
   Object *ob = CTX_data_active_object(C);
   Object *obedit = CTX_data_edit_object(C);

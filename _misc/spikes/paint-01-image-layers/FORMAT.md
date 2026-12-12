@@ -196,6 +196,12 @@ Per entry, all optional (absent = a plain layer at the top level). A stack that 
   pixel size: the layer image is not resampled. It is centred on the canvas by `offset_x/y`, and scaled uniformly
   (`scale` = `scale_y`) down to fit inside when it is larger than the canvas on an axis; a smaller one stays 1:1.
 
+## v1.5 tool settings kept in the stack group (no version change)
+
+Two optional keys of the `bfa_paint` group (not of a layer), written only when not default and kept by every native rewrite (unknown root keys survive):
+`"auto_apply": 1` (the transform tools apply a finished transform at once) and `"orientation": 1` (the transform tools use the canvas axes, absent = the layer's own axes). RNA: `Image.bfa_layers.auto_apply`,
+`Image.bfa_layers.orientation` (`'LOCAL'` / `'GLOBAL'`). An older reader ignores both.
+
 ## RNA access (no mirror)
 
 `Image.bfa_layers` (`BfaPaintLayers`: `is_layered`, `active_index`, `active`, `layers`) and `BfaPaintLayer` (`name`,

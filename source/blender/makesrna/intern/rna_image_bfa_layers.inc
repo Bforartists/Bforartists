@@ -172,6 +172,26 @@ static std::optional<std::string> rna_BfaPaintLayers_path(const PointerRNA * /*p
   return "bfa_layers";
 }
 
+static bool rna_BfaPaintLayers_auto_apply_get(PointerRNA *ptr)
+{
+  return ed::image_layers::auto_apply_get(rna_bfa_image(ptr));
+}
+
+static void rna_BfaPaintLayers_auto_apply_set(PointerRNA *ptr, const bool value)
+{
+  ed::image_layers::auto_apply_set(rna_bfa_image(ptr), value);
+}
+
+static int rna_BfaPaintLayers_orientation_get(PointerRNA *ptr)
+{
+  return ed::image_layers::orientation_global_get(rna_bfa_image(ptr)) ? 1 : 0;
+}
+
+static void rna_BfaPaintLayers_orientation_set(PointerRNA *ptr, const int value)
+{
+  ed::image_layers::orientation_global_set(rna_bfa_image(ptr), value == 1);
+}
+
 static bool rna_BfaPaintLayers_is_layered_get(PointerRNA *ptr)
 {
   return ed::image_layers::is_layered(rna_bfa_image(ptr));
@@ -361,6 +381,8 @@ static void rna_BfaPaintLayer_scale_set(PointerRNA *ptr, const float *values)
       IDP_FreeFromGroup(g, p);
     }
   }
+  /* BFA - paint layers: the version rule (FORMAT.md v1.4) holds for every writer of `scale_y`. */
+  ed::image_layers::sync_stack_version(rna_bfa_image(ptr));
 }
 
 static float rna_BfaPaintLayer_rotation_get(PointerRNA *ptr)
@@ -642,6 +664,30 @@ void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
   RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayers_is_layered_get", nullptr);
   RNA_def_property_clear_flag(prop, PROP_EDITABLE);
   RNA_def_property_ui_text(prop, "Layered", "The image has a layer stack");
+
+  {
+    static const EnumPropertyItem orientation_items[] = {
+        {0, "LOCAL", ICON_ORIENTATION_LOCAL, "Local", "The axes of the layer: handles and constraints follow its rotation"},
+        {1, "GLOBAL", ICON_ORIENTATION_GLOBAL, "Global", "The axes of the canvas: the cage is the box around the layer"},
+        {0, nullptr, 0, nullptr, nullptr},
+    };
+    prop = RNA_def_property(srna, "orientation", PROP_ENUM, PROP_NONE);
+    RNA_def_property_enum_items(prop, orientation_items);
+    RNA_def_property_enum_funcs(
+        prop, "rna_BfaPaintLayers_orientation_get", "rna_BfaPaintLayers_orientation_set", nullptr);
+    RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+    RNA_def_property_ui_text(prop, "Orientation", "Axes of the layer transform tools");
+  }
+
+  prop = RNA_def_property(srna, "auto_apply", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(
+      prop, "rna_BfaPaintLayers_auto_apply_get", "rna_BfaPaintLayers_auto_apply_set");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_ui_text(prop,
+                           "Auto Apply",
+                           "Apply the transform to the layer's pixels as soon as a transform is finished, so the "
+                           "layer can be painted on at once. This resamples the pixels and crops what leaves the "
+                           "canvas, one Ctrl+Z undoes it");
 
   prop = RNA_def_property(srna, "active_index", PROP_INT, PROP_UNSIGNED);
   RNA_def_property_int_funcs(prop,

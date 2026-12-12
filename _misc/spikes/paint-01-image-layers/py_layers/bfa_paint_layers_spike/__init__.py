@@ -21,21 +21,10 @@ if "bpy" in locals():
 
 
 def register():
-    import bpy
-    # Auto Apply of the layer transform tools (cage, Move, Rotate, Scale, Transform): read by the native code as the ID
-    # property "bfa_layer_auto_apply" of the scene, so it needs no DNA and survives save and load. A real implementation would
-    # register it in bl_ui or as native RNA.
-    bpy.types.Scene.bfa_layer_auto_apply = bpy.props.BoolProperty(
-        name="Auto Apply", default=False,
-        description="Apply the transform to the layer's pixels as soon as a transform is finished, so the layer can be painted "
-                    "on at once. This resamples the pixels and crops what leaves the canvas; one Ctrl+Z undoes it")
     ops.register()
     ui.register()
 
 
 def unregister():
-    import bpy
     ui.unregister()
     ops.unregister()
-    if hasattr(bpy.types.Scene, "bfa_layer_auto_apply"):
-        del bpy.types.Scene.bfa_layer_auto_apply

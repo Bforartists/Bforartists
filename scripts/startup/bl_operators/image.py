@@ -458,7 +458,38 @@ class IMAGE_FH_drop_handler(FileHandler):
         )
 
 
+# BFA - paint layers: W / E / R pick Move / Rotate / Scale for the active layer of a LAYERED image in View and Paint mode.
+# An operator of its own with a poll, so on a plain image, in UV editing, mask editing and with a paint curve brush the key
+# is not used by this (the poll fails and the key goes on). Lost: no tool keys for layers.
+class IMAGE_OT_bfa_layer_tool_set(Operator):
+    """Select the Move, Rotate or Scale tool for the active layer"""
+    bl_idname = "image.bfa_layer_tool_set"
+    bl_label = "Select Layer Tool"
+    bl_options = {'INTERNAL'}
+
+    name: StringProperty(name="Name", default="")
+
+    @classmethod
+    def poll(cls, context):
+        sima = context.space_data
+        if sima is None or sima.type != 'IMAGE_EDITOR' or sima.mode not in {'VIEW', 'PAINT'}:
+            return False
+        layers = getattr(sima.image, "bfa_layers", None)
+        if layers is None or not layers.is_layered:
+            return False
+        if sima.mode == 'PAINT':
+            brush = context.tool_settings.image_paint.brush
+            if brush is not None and brush.stroke_method == 'CURVE':
+                return False
+        return True
+
+    def execute(self, context):
+        return bpy.ops.wm.tool_set_by_id(name=self.name)
+# BFA - end
+
+
 classes = (
+    IMAGE_OT_bfa_layer_tool_set,
     EditExternally,
     ProjectApply,
     IMAGE_OT_open_images,

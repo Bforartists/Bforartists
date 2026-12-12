@@ -117,7 +117,7 @@ def _add_ora_entries(shown, temp):
 class BFAPL_OT_add_image(Operator):
     bl_idname = "bfa_pl.add_image"
     bl_label = "Add Image as Layer"
-    bl_description = "Add a picture file as a new layer. It is resized to the canvas and converted to the colour depth of the image"
+    bl_description = "Add a picture file as a new layer. It keeps its own size and aspect (centred, scaled down to fit when larger than the canvas; painting on it needs Apply Transform) and is converted to the colour depth of the image"
     bl_options = {'REGISTER'}
     filepath: StringProperty(subtype='FILE_PATH')
     filter_image: BoolProperty(default=True, options={'HIDDEN'})

@@ -233,6 +233,8 @@ def layer_transform_entries():
         Separator,
         OperatorEntry("image.bfa_layer_to_cursor", text="Layer to Cursor", icon='PIVOT_CURSOR'),
         OperatorEntry("image.bfa_layer_cursor_to_layer", text="Cursor to Layer", icon='CURSOR'),
+        OperatorEntry("image.bfa_cursor_to_canvas", text="Cursor to Canvas Center", icon='CURSORTOCENTER', props={"target": 'CENTER'}),
+        OperatorEntry("image.bfa_cursor_to_canvas", text="Cursor to Origin", icon='ORIGIN_TO_CURSOR', props={"target": 'ORIGIN'}),
         Separator,
         OperatorEntry("image.bfa_layer_flip", text="Flip Horizontal", icon='FLIP_X', props={"direction": 'HORIZONTAL'}),
         OperatorEntry("image.bfa_layer_flip", text="Flip Vertical", icon='FLIP_Y', props={"direction": 'VERTICAL'}),

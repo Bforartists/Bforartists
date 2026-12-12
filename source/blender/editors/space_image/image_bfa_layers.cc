@@ -544,6 +544,75 @@ bool layer_is_group(const IDProperty *group)
   return read_int(group, "group", 0) != 0;
 }
 
+/* BFA - paint layers: the version of the stack follows what it contains (FORMAT.md v1.3 / v1.4):
+ * 3 when a layer has `scale_y` != `scale`, else 2 with a group, else 1. One function for every writer that
+ * does not go through #stack_write (the RNA scale setter, the transform write). */
+void sync_stack_version(Image *flat)
+{
+  IDProperty *root = stack_root(flat);
+  if (root == nullptr) {
+    return;
+  }
+  const IDProperty *layers = group_child(root, "layers", IDP_GROUP);
+  bool groups = false, non_uniform = false;
+  if (layers != nullptr) {
+    for (const IDProperty &child : layers->data.group) {
+      const IDProperty *lg = &child;
+      if (lg->type != IDP_GROUP) {
+        continue;
+      }
+      groups = groups || read_int(lg, "group", 0) != 0;
+      const float sx = read_float(lg, "scale", 1.0f);
+      non_uniform = non_uniform || (IDP_GetPropertyFromGroup_null(lg, "scale_y") != nullptr &&
+                                    read_float(lg, "scale_y", sx) != sx);
+    }
+  }
+  set_int_key(root, "version", non_uniform ? 3 : (groups ? 2 : 1));
+}
+
+/* Orientation of the layer transform tools (Local = the layer's own axes, the default, Global = the canvas axes), stored per
+ * image as the key `orientation` of the `bfa_paint` group: 1 = Global, absent = Local. */
+bool orientation_global_get(const Image *flat)
+{
+  const IDProperty *root = stack_root(flat);
+  return root != nullptr && read_int(root, "orientation", 0) == 1;
+}
+
+void orientation_global_set(Image *flat, const bool global)
+{
+  IDProperty *root = stack_root(flat);
+  if (root == nullptr) {
+    return;
+  }
+  if (global) {
+    set_int_key(root, "orientation", 1);
+  }
+  else {
+    remove_key(root, "orientation");
+  }
+}
+
+bool auto_apply_get(const Image *flat)
+{
+  const IDProperty *root = stack_root(flat);
+  return root != nullptr && read_int(root, "auto_apply", 0) != 0;
+}
+
+void auto_apply_set(Image *flat, const bool value)
+{
+  IDProperty *root = stack_root(flat);
+  if (root == nullptr) {
+    return;
+  }
+  if (value) {
+    set_int_key(root, "auto_apply", 1);
+  }
+  else {
+    remove_key(root, "auto_apply");
+  }
+}
+/* BFA - end */
+
 IDProperty *stack_root(const Image *flat)
 {
   if (flat == nullptr || flat->id.properties == nullptr) {

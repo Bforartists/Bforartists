@@ -84,17 +84,9 @@ static bool gizmo2d_generic_poll(const bContext *C, wmGizmoGroupType *gzgt)
     case SPACE_IMAGE: {
       const SpaceImage *sima = area->spacedata.first_as<SpaceImage>();
       Object *obedit = CTX_data_edit_object(C);
-      /* BFA - paint layers: the header's gizmo toggle and its "Active Tools" entry hide the tool gizmos of
-       * the Image Editor. Without it the hidden gizmos (not drawn) can still be hit. */
-      if (sima->gizmo_flag & (SI_GIZMO_HIDE | SI_GIZMO_HIDE_TOOL)) {
-        return false;
-      }
-      /* BFA - end */
-      /* BFA - paint layers: View / Paint mode of a layered image shows these gizmos for the active
-       * layer (see transform_convert_bfa_image_layer.cc). Lost: no 2D gizmos in the Image Editor
-       * outside UV and mask editing. */
+      /* BFA - paint layers: View / Paint mode of a layered image shows these gizmos for the active layer. */
       if (!(ED_space_image_show_uvedit(sima, obedit) || ED_space_image_show_mask(sima) ||
-            ed::image_layers::layer_transform_context(C)))
+            ed::image_layers::layer_gizmo2d_poll(C)))
       {
         return false;
       }
@@ -297,25 +289,11 @@ static bool gizmo2d_calc_bounds(const bContext *C, float *r_center, float *r_min
         }
         break;
       }
-      /* BFA - paint layers: bounds of the placed active layer in UV units (the box around the
-       * corners, the 2D gizmos are not rotated in the Image Editor). */
+      /* BFA - paint layers: bounds of the active layer */
       case SI_MODE_VIEW:
-      case SI_MODE_PAINT: {
-        ed::image_layers::TransformTarget target;
-        const char *reason = nullptr;
-        if (ed::image_layers::layer_transform_target(C, target, &reason)) {
-          float corners[4][2];
-          ed::image_layers::layer_transform_corners(target, corners);
-          INIT_MINMAX2(r_min, r_max);
-          for (int i = 0; i < 4; i++) {
-            const float uv[2] = {corners[i][0] / target.canvas_size[0],
-                                 corners[i][1] / target.canvas_size[1]};
-            minmax_v2v2_v2(r_min, r_max, uv);
-          }
-          has_select = true;
-        }
+      case SI_MODE_PAINT:
+        has_select = ed::image_layers::layer_gizmo2d_bounds(C, r_min, r_max);
         break;
-      }
       /* BFA - end */
       default:
         break;
@@ -378,6 +356,11 @@ static bool gizmo2d_calc_bounds(const bContext *C, float *r_center, float *r_min
 static int gizmo2d_calc_transform_orientation(const bContext *C)
 {
   ScrArea *area = CTX_wm_area(C);
+  /* BFA - paint layers: Local follows the active layer (the image's orientation setting) */
+  if (area->spacetype == SPACE_IMAGE && ed::image_layers::layer_gizmo2d_poll(C)) {
+    return ed::image_layers::layer_orientation_local(C) ? V3D_ORIENT_LOCAL : V3D_ORIENT_GLOBAL;
+  }
+  /* BFA - end */
   if (area->spacetype != SPACE_SEQ) {
     return V3D_ORIENT_GLOBAL;
   }
@@ -400,6 +383,11 @@ static int gizmo2d_calc_transform_orientation(const bContext *C)
 static float gizmo2d_calc_rotation(const bContext *C)
 {
   ScrArea *area = CTX_wm_area(C);
+  /* BFA - paint layers: the rotation of the active layer when the orientation is Local */
+  if (area->spacetype == SPACE_IMAGE) {
+    return ed::image_layers::layer_gizmo2d_rotation(C);
+  }
+  /* BFA - end */
   if (area->spacetype != SPACE_SEQ) {
     return 0.0f;
   }
@@ -443,24 +431,11 @@ static bool gizmo2d_calc_transform_pivot(const bContext *C,
         ED_mask_center_from_pivot_ex(
             C, area, sima->around, handles_as_knot_selected_only, r_pivot, &has_select);
         break;
-      /* BFA - paint layers: pivot of the active layer in UV units (fraction of the canvas): the
-       * 2D cursor with that pivot setting, else the centre of the layer. */
+      /* BFA - paint layers: pivot of the active layer */
       case SI_MODE_VIEW:
-      case SI_MODE_PAINT: {
-        ed::image_layers::TransformTarget target;
-        const char *reason = nullptr;
-        if (ed::image_layers::layer_transform_target(C, target, &reason)) {
-          has_select = true;
-          if (sima->around == V3D_AROUND_CURSOR) {
-            copy_v2_v2(r_pivot, sima->cursor);
-          }
-          else {
-            r_pivot[0] = (0.5f * target.layer_size[0] + target.offset[0]) / target.canvas_size[0];
-            r_pivot[1] = (0.5f * target.layer_size[1] + target.offset[1]) / target.canvas_size[1];
-          }
-        }
+      case SI_MODE_PAINT:
+        has_select = ed::image_layers::layer_gizmo2d_pivot(C, r_pivot);
         break;
-      }
       /* BFA - end */
       default:
         break;
@@ -658,6 +633,11 @@ static void gizmo2d_xform_refresh(const bContext *C, wmGizmoGroup *gzgroup)
   bool has_select;
   if (ggd->no_cage) {
     has_select = gizmo2d_calc_transform_pivot(C, false, ggd->origin);
+    /* BFA - paint layers: Local arrows of a layer */
+    if (CTX_wm_area(C)->spacetype == SPACE_IMAGE) {
+      ggd->rotation = gizmo2d_calc_rotation(C);
+    }
+    /* BFA - end */
   }
   else {
     has_select = gizmo2d_calc_bounds(C, ggd->origin, ggd->min, ggd->max);
@@ -702,6 +682,14 @@ static void gizmo2d_xform_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
   for (int i = 0; i < ARRAY_SIZE(ggd->translate_xy); i++) {
     wmGizmo *gz = ggd->translate_xy[i];
     WM_gizmo_set_matrix_location(gz, origin);
+    /* BFA - paint layers: the arrows follow the layer in Local orientation */
+    if (i < 2 && ggd->no_cage && CTX_wm_area(C)->spacetype == SPACE_IMAGE) {
+      float axis[3] = {0.0f}, rotated_axis[3];
+      axis[i] = 1.0f;
+      rotate_v3_v3v3fl(rotated_axis, axis, float3{0, 0, 1}, ggd->rotation);
+      WM_gizmo_set_matrix_rotation_from_z_axis(gz, rotated_axis);
+    }
+    /* BFA - end */
   }
 
   ui::view2d_view_to_region_m4(&region->v2d, ggd->cage->matrix_space);

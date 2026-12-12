@@ -48,6 +48,7 @@
 #include "BLI_array.hh"
 #include "BLI_listbase.hh"
 #include "BLI_math_base.hh"
+#include "BLI_math_vector_c.hh"
 #include "BLI_rect.hh"
 #include "BLI_string.hh"
 #include "BLI_task.hh"
@@ -63,6 +64,7 @@
 #include "BKE_image.hh"
 #include "BKE_lib_id.hh"
 #include "BKE_main.hh"
+#include "BKE_paint.hh"
 #include "BKE_report.hh"
 #include "BKE_undo_system.hh"
 #include "BLI_path_utils.hh"
@@ -70,6 +72,7 @@
 
 #include "DNA_ID.h"
 #include "DNA_image_types.h"
+#include "DNA_brush_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_space_types.h"
 #include "DNA_windowmanager_types.h"
@@ -94,6 +97,7 @@
 #include "ED_screen.hh"
 
 #include "UI_interface_layout.hh"
+#include "UI_view2d.hh"
 #include "UI_resources.hh"
 
 #include "image_bfa_layer_ops.hh"
@@ -266,9 +270,40 @@ struct Rec {
   bool want_post = true;
 };
 
+/** The stack description of a flat image for the Edit Mode undo: the parsed stack plus the NAMES of the layer images
+ * (an undo that goes through a memfile step gives every datablock a new address, so pointers are not kept; the images are
+ * found again by name when the description is restored). Holds no user of any image. */
+struct LayerDesc {
+  Stack stack;
+  std::vector<std::string> image_names;
+};
+
+static std::shared_ptr<LayerDesc> desc_copy(const Image *flat)
+{
+  auto d = std::make_shared<LayerDesc>();
+  if (!stack_read(flat, d->stack)) {
+    return nullptr;
+  }
+  for (Layer &l : d->stack.layers) {
+    d->image_names.push_back(l.image ? std::string(l.image->id.name + 2) : std::string());
+    l.src = nullptr;
+    l.image = nullptr;
+  }
+  return d;
+}
+
 struct Impl {
   std::vector<Rec> recs;
   size_t bytes = 0;
+  /* BFA - paint layers: description mode. While an object is in Edit Mode (or another non-object mode) the
+   * step cannot rely on the memfile step that follows it: landing on a memfile step by undo or redo drops
+   * the object out of Edit Mode. The step then keeps the stack description (the `bfa_paint` group) of the
+   * flat before and after, and restores it itself. Only for operations that rewrite existing images in
+   * place (no image created or freed: that needs the memfile). */
+  std::string desc_flat;
+  std::shared_ptr<LayerDesc> desc_before, desc_after;
+  bool desc_mode = false;
+  /* BFA - end */
 
   Rec *find(const std::string &name)
   {
@@ -319,6 +354,8 @@ struct LayerOpStep {
 static const UndoType *g_layer_undo_type = nullptr;
 /** True while a Move / Rotate / Scale of the active layer runs (see layer_transform_running_set). */
 static bool g_transform_running = false;
+/** A layer step was started by #layer_transform_undo_begin and not pushed yet (see there). */
+static bool g_open_step = false;
 
 struct Pending {
   std::string name;
@@ -366,6 +403,20 @@ static bool step_encode(bContext * /*C*/, Main *bmain, UndoStep *us_p)
   }
   impl.bytes = bytes;
   us->step.data_size = bytes;
+  if (impl.desc_mode) {
+    Image *flat = reinterpret_cast<Image *>(
+        BKE_libblock_find_name(bmain, ID_IM, impl.desc_flat.c_str()));
+    impl.desc_after = flat ? desc_copy(flat) : nullptr;
+    if (impl.desc_before && impl.desc_after) {
+      /* No memfile step: this step restores the description and the pixels itself (see #step_decode). */
+      us->step.use_memfile_step = false;
+      us->step.is_applied = true;
+      g_open_step = false;
+      return true;
+    }
+    impl.desc_mode = false;
+  }
+  g_open_step = false;
   /* The visible undo state is a memfile step pushed right after this one (datablocks + stack
    * description). This step is marked `skip` by the undo system. */
   us->step.use_memfile_step = true;
@@ -373,10 +424,43 @@ static bool step_encode(bContext * /*C*/, Main *bmain, UndoStep *us_p)
   return true;
 }
 
+static void layer_ops_after_memfile_decode(Main *bmain);
+
 static void step_decode(
-    bContext * /*C*/, Main * /*bmain*/, UndoStep *us_p, const eUndoStepDir dir, bool /*is_final*/)
+    bContext *C, Main *bmain, UndoStep *us_p, const eUndoStepDir dir, bool /*is_final*/)
 {
   LayerOpStep *us = reinterpret_cast<LayerOpStep *>(us_p);
+  if (us->impl->desc_mode) {
+    /* Description mode: put the stack description of the target state back, then the pixels. */
+    Image *flat = reinterpret_cast<Image *>(
+        BKE_libblock_find_name(bmain, ID_IM, us->impl->desc_flat.c_str()));
+    const std::shared_ptr<LayerDesc> &desc = (dir == STEP_UNDO) ? us->impl->desc_before :
+                                                                  us->impl->desc_after;
+    if (flat && desc) {
+      Stack st = desc->stack;
+      for (size_t i = 0; i < st.layers.size() && i < desc->image_names.size(); i++) {
+        st.layers[i].image = desc->image_names[i].empty() ?
+                                 nullptr :
+                                 reinterpret_cast<Image *>(BKE_libblock_find_name(
+                                     bmain, ID_IM, desc->image_names[i].c_str()));
+        st.layers[i].src = nullptr;
+      }
+      stack_write(flat, st);
+    }
+    for (const Rec &r : us->impl->recs) {
+      const std::shared_ptr<Snap> &sn = (dir == STEP_UNDO) ? r.pre : r.post;
+      if (sn) {
+        g_pending.push_back({r.name, sn, dir == STEP_UNDO});
+      }
+    }
+    layer_ops_after_memfile_decode(bmain);
+    if (flat) {
+      mark_out_of_date(flat);
+      DEG_id_tag_update(&flat->id, 0);
+      WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, flat);
+    }
+    return;
+  }
   /* Only queue: the datablocks of this state are put in place by the memfile step decoded next. */
   for (const Rec &r : us->impl->recs) {
     const std::shared_ptr<Snap> &s = (dir == STEP_UNDO) ? r.pre : r.post;
@@ -405,21 +489,67 @@ void layer_ops_undosys_type(UndoType *ut)
   g_layer_undo_type = ut;
 }
 
-/** Push the layer-op step (+ the memfile step it requests). Returns the step's data size. */
-static size_t push_step(bContext *C, const char *name, Impl &impl)
+/** An object is in Edit Mode (or another non-object mode): see #Impl::desc_mode. */
+static bool non_object_mode(const bContext *C)
+{
+  const Object *ob = CTX_data_active_object(C);
+  return ob != nullptr && ob->mode != OB_MODE_OBJECT;
+}
+
+/** Operations that only rewrite images in place can be undone without the memfile step. */
+static void impl_pick_desc_mode(const bContext *C, Impl &impl)
+{
+  impl.desc_mode = false;
+  if (!impl.desc_before || impl.desc_flat.empty() || !non_object_mode(C)) {
+    return;
+  }
+  for (const Rec &r : impl.recs) {
+    if (!r.pre || !r.want_post) {
+      return;
+    }
+  }
+  impl.desc_mode = true;
+}
+
+/** Push the layer step. In description mode (Edit Mode, see #Impl::desc_mode) the step has no memfile step:
+ * it is marked `skip` (a user never lands on it) and, with \a follow_with_context_step, followed by a step of
+ * the undo type the context picks (the edit mesh step), which is the visible state. A step of the layer type
+ * between two edit mesh steps would otherwise break the chain the edit mesh undo relies on. Without it the
+ * caller is an operator whose generic undo push comes next and makes that step. */
+static size_t push_step_ex(bContext *C, const char *name, Impl &impl, const bool follow_with_context_step)
 {
   UndoStack *ustack = ED_undo_stack_get();
   if (ustack == nullptr || g_layer_undo_type == nullptr || ustack->step_init != nullptr) {
     return 0;
   }
+  impl_pick_desc_mode(C, impl);
   UndoStep *us = BKE_undosys_step_push_init_with_type(ustack, C, name, g_layer_undo_type);
   LayerOpStep *ls = reinterpret_cast<LayerOpStep *>(us);
   *ls->impl = std::move(impl);
   BKE_undosys_step_push(ustack, C, name, UndoEncodeHints::None);
+  UndoStep *ours = ustack->step_active;
+  if (ours && ours->type == g_layer_undo_type && !ours->use_memfile_step &&
+      reinterpret_cast<LayerOpStep *>(ours)->impl->desc_mode)
+  {
+    ours->skip = true;
+    if (follow_with_context_step) {
+      BKE_undosys_step_push_with_type(
+          ustack, C, name, UndoEncodeHints::None, BKE_undosys_type_from_context(C));
+    }
+    BKE_undosys_stack_limit_steps_and_memory_defaults(ustack);
+    WM_file_tag_modified();
+    return ours->data_size;
+  }
   BKE_undosys_stack_limit_steps_and_memory_defaults(ustack);
   WM_file_tag_modified();
   UndoStep *prev = ustack->step_active ? ustack->step_active->prev : nullptr;
   return (prev && prev->type == g_layer_undo_type) ? prev->data_size : 0;
+}
+
+/** Push the layer-op step (+ the memfile step it requests, or in Edit Mode the context step). Returns the step's data size. */
+static size_t push_step(bContext *C, const char *name, Impl &impl)
+{
+  return push_step_ex(C, name, impl, true);
 }
 
 /* Applies the queued pixels of the layer operation step that this memfile step belongs to, then
@@ -490,6 +620,8 @@ struct OpCtx {
   Impl undo;
 };
 
+static bool apply_core(ReportList *reports, OpCtx &c, const int i);
+
 static Image *find_image(Main *bmain, const char *name)
 {
   return reinterpret_cast<Image *>(BKE_libblock_find_name(bmain, ID_IM, name));
@@ -520,9 +652,12 @@ bool poll_not_layered(bContext *C, const Image *image)
   return true;
 }
 
+static void close_open_step(bContext *C);
+
 /** Poll of every layer operator. */
 static bool layer_ops_poll(bContext *C)
 {
+  close_open_step(C);
   /* BFA - paint layers: not while the layer cage is being dragged (the drag addresses its layer by
    * identity, a delete or reorder in between would still be survivable, but one drag is one step). */
   if (layer_gizmo_tweaking() || g_transform_running) {
@@ -567,7 +702,77 @@ bool layer_transform_context(const bContext *C)
     return false;
   }
   const Image *flat = ED_space_image(sima);
-  return flat != nullptr && is_layered(flat);
+  if (flat == nullptr || !is_layered(flat)) {
+    return false;
+  }
+  /* A paint curve brush edits its curve with the same transform tools (CTX_PAINT_CURVE): never the layer. */
+  if (sima->mode == SI_MODE_PAINT) {
+    const Scene *scene = CTX_data_scene(C);
+    Paint *paint = scene ? &scene->toolsettings->imapaint.paint : nullptr;
+    const Brush *brush = paint ? BKE_paint_brush(paint) : nullptr;
+    if (brush && brush->stroke_method == BRUSH_STROKE_CURVE) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool layer_gizmo2d_poll(const bContext *C)
+{
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  return layer_transform_context(C) && !(sima->gizmo_flag & SI_GIZMO_HIDE);
+}
+
+bool layer_orientation_local(const bContext *C)
+{
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  const Image *flat = sima ? ED_space_image(sima) : nullptr;
+  return flat != nullptr && is_layered(flat) && !orientation_global_get(flat);
+}
+
+float layer_gizmo2d_rotation(const bContext *C)
+{
+  if (!layer_orientation_local(C)) {
+    return 0.0f;
+  }
+  TransformTarget target;
+  const char *reason = nullptr;
+  return layer_transform_target(C, target, &reason) ? target.rotation : 0.0f;
+}
+
+bool layer_gizmo2d_pivot(const bContext *C, float r_pivot[2])
+{
+  TransformTarget target;
+  const char *reason = nullptr;
+  if (!layer_transform_target(C, target, &reason)) {
+    return false;
+  }
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima->around == V3D_AROUND_CURSOR) {
+    copy_v2_v2(r_pivot, sima->cursor);
+  }
+  else {
+    r_pivot[0] = (0.5f * target.layer_size[0] + target.offset[0]) / target.canvas_size[0];
+    r_pivot[1] = (0.5f * target.layer_size[1] + target.offset[1]) / target.canvas_size[1];
+  }
+  return true;
+}
+
+bool layer_gizmo2d_bounds(const bContext *C, float r_min[2], float r_max[2])
+{
+  TransformTarget target;
+  const char *reason = nullptr;
+  if (!layer_transform_target(C, target, &reason)) {
+    return false;
+  }
+  float corners[4][2];
+  layer_transform_corners(target, corners);
+  INIT_MINMAX2(r_min, r_max);
+  for (int i = 0; i < 4; i++) {
+    const float uv[2] = {corners[i][0] / target.canvas_size[0], corners[i][1] / target.canvas_size[1]};
+    minmax_v2v2_v2(r_min, r_max, uv);
+  }
+  return true;
 }
 
 bool layer_cursor_context(const bContext *C)
@@ -634,6 +839,7 @@ bool layer_transform_target(const bContext *C, TransformTarget &r_target, const 
   r_target.scale[0] = l.scale;
   r_target.scale[1] = l.scale_y;
   r_target.rotation = l.rotation;
+  r_target.desc_before = desc_copy(flat);
   return r_target.idp != nullptr;
 }
 
@@ -718,6 +924,11 @@ static bool op_begin(bContext *C, wmOperator *op, OpCtx &c, const bool need_laye
     return false;
   }
   const bool layered = stack_read(c.flat, c.st);
+  if (layered) {
+    /* the description before the operation, for the Edit Mode undo (Impl::desc_mode) */
+    c.undo.desc_flat = c.flat->id.name + 2;
+    c.undo.desc_before = desc_copy(c.flat);
+  }
   if (need_layered && !layered) {
     BKE_report(op->reports, RPT_ERROR, "Image is not layered");
     return false;
@@ -1213,6 +1424,17 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
                    RNA_int_get(op->ptr, "above_index"),
                    RNA_boolean_get(op->ptr, "make_active"),
                    RNA_boolean_get(op->ptr, "sibling"));
+  /* BFA - paint layers: with Auto Apply on, a picture of another size is placed AND applied at once, so the new
+   * layer can be painted on. With it off the placement stays (painting is refused until Apply Transform). */
+  if (!resample && auto_apply_get(c.flat) && e.has_transform()) {
+    for (int k = 0; k < int(c.st.layers.size()); k++) {
+      if (c.st.layers[k].image == im) {
+        apply_core(op->reports, c, k);
+        break;
+      }
+    }
+  }
+  /* BFA - end */
   return op_finish(C, op, c, true);
 }
 
@@ -1393,13 +1615,6 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
                "to full opacity first");
     return OPERATOR_CANCELLED;
   }
-  if (low.has_transform() || top.has_transform()) {
-    BKE_report(op->reports,
-               RPT_ERROR,
-               "Layer is moved, scaled or rotated: use Apply Transform first, merge would lose the "
-               "placement");
-    return OPERATOR_CANCELLED;
-  }
   if (low.image == top.image || low.image == c.flat || top.image == c.flat) {
     BKE_report(op->reports, RPT_ERROR, "Layers share an image");
     return OPERATOR_CANCELLED;
@@ -1416,6 +1631,16 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
       }
     }
   }
+  /* BFA - paint layers: a placed layer is applied first (Apply Transform, recorded in this very undo step), so the
+   * merged layer has what the picture shows. Lost: Merge Down refuses a moved, scaled or rotated layer. */
+  for (const int k : {i - 1, i}) {
+    if ((c.st.layers[k].has_transform() || !layer_compatible(c.flat, c.st.layers[k].image)) &&
+        !apply_core(op->reports, c, k))
+    {
+      return OPERATOR_CANCELLED;
+    }
+  }
+  /* BFA - end */
   if (!layer_compatible(c.flat, low.image) || !layer_compatible(c.flat, top.image)) {
     BKE_report(op->reports,
                RPT_ERROR,
@@ -2068,25 +2293,22 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
 /* -------------------------------------------------------------------- */
 /** \name Auto Apply of the transform tools
  *
- * Option of the Move / Rotate / Scale and cage tools: a finished transform is applied at once (the
- * code of Apply Transform), as part of the same undo step. Stored as the ID property
- * `bfa_layer_auto_apply` of the scene (registered as `Scene.bfa_layer_auto_apply` by the Layers
- * add-on), so it survives save and load without a DNA change.
+ * Option of the Move / Rotate / Scale / Transform and cage tools: a finished transform is applied at
+ * once (the code of Apply Transform), as part of the same undo step. Stored per image as the key
+ * `auto_apply` of the `bfa_paint` group (RNA `Image.bfa_layers.auto_apply`), so it survives save and
+ * load without a DNA change and without an add-on; absent = off.
  * \{ */
 
 bool layer_auto_apply_enabled(const bContext *C)
 {
-  const Scene *scene = CTX_data_scene(C);
-  if (scene == nullptr || scene->id.system_properties == nullptr) {
-    return false;
-  }
-  const IDProperty *p = IDP_GetPropertyFromGroup_null(scene->id.system_properties, "bfa_layer_auto_apply");
-  return p != nullptr && ELEM(p->type, IDP_INT, IDP_BOOLEAN) && IDP_int_or_bool_get(p) != 0;
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  const Image *flat = sima ? ED_space_image(sima) : nullptr;
+  return flat != nullptr && is_layered(flat) && auto_apply_get(flat);
 }
 
-/** Applies the transform of the active layer of the Image Editor, records the pixels in \a r_undo.
- * False (reported, nothing changed) when there is nothing to apply or it cannot be applied. */
-static bool auto_apply_active(bContext *C, OpCtx &c)
+/** Applies the transform of the active layer of the Image Editor and records the pixels in \a c.undo.
+ * False when there is nothing to apply, or when it was refused (then reported and nothing changed). */
+static bool auto_apply_active(bContext *C, OpCtx &c, const std::shared_ptr<LayerDesc> &before)
 {
   SpaceImage *sima = CTX_wm_space_image(C);
   if (sima == nullptr) {
@@ -2102,7 +2324,9 @@ static bool auto_apply_active(bContext *C, OpCtx &c)
   if (!c.st.layers[c.st.active].has_transform()) {
     return false;
   }
-  if (!apply_core(CTX_wm_reports(C), c, c.st.active)) {
+  ReportList *reports = CTX_wm_reports(C);
+  if (!apply_core(reports, c, c.st.active)) {
+    BKE_report(reports, RPT_WARNING, "Auto Apply: the transform was kept as it is, it could not be applied");
     return false;
   }
   stack_write(c.flat, c.st);
@@ -2110,31 +2334,73 @@ static bool auto_apply_active(bContext *C, OpCtx &c)
   DEG_id_tag_update(&c.flat->id, 0);
   WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
   request_lazy_refresh(C);
+  c.undo.desc_flat = c.flat->id.name + 2;
+  c.undo.desc_before = before;
   return true;
 }
 
-void layer_transform_undo_begin(bContext *C, const char *name)
+/** A step started by #layer_transform_undo_begin that nobody completed (the operator did not push) is
+ * pushed as it is, so it can never swallow the next unrelated push or block the layer operators. */
+static void close_open_step(bContext *C)
+{
+  if (!g_open_step) {
+    return;
+  }
+  g_open_step = false;
+  UndoStack *ustack = ED_undo_stack_get();
+  if (ustack && ustack->step_init && ustack->step_init->type == g_layer_undo_type) {
+    BKE_undosys_step_push(ustack, C, ustack->step_init->name, UndoEncodeHints::None);
+  }
+}
+
+void layer_transform_undo_begin(bContext *C, const char *name, const TransformTarget &target)
 {
   UndoStack *ustack = ED_undo_stack_get();
-  if (ustack == nullptr || g_layer_undo_type == nullptr || ustack->step_init != nullptr) {
+  wmWindowManager *wm = CTX_wm_manager(C);
+  /* The generic push after the operator only happens when no other operator pushes for it: from a script
+   * with `undo=False`, or inside another operator, the depth is above 1 (an exec runs at depth 1 itself).
+   * Starting a step then would leave it open. */
+  if (ustack == nullptr || g_layer_undo_type == nullptr || ustack->step_init != nullptr ||
+      wm == nullptr || wm->op_undo_depth > 1)
+  {
+    if (layer_auto_apply_enabled(C) && wm && wm->op_undo_depth > 1) {
+      /* not undoable here, still apply: the caller asked for it (no step) */
+      OpCtx c;
+      auto_apply_active(C, c, target.desc_before);
+    }
     return;
   }
   OpCtx c;
-  const bool applied = layer_auto_apply_enabled(C) && auto_apply_active(C, c);
+  const bool applied = layer_auto_apply_enabled(C) && auto_apply_active(C, c, target.desc_before);
+  Impl impl = applied ? std::move(c.undo) : Impl();
+  if (!applied) {
+    impl.desc_flat = target.flat ? target.flat->id.name + 2 : "";
+    impl.desc_before = target.desc_before;
+  }
+  impl_pick_desc_mode(C, impl);
+  if (impl.desc_mode) {
+    /* Edit Mode: the layer step is pushed complete and `skip` right now; the generic push of the finished
+     * operator that follows (same depth rule as above) makes the visible edit mesh step after it. */
+    push_step_ex(C, name, impl, false);
+    return;
+  }
   UndoStep *us = BKE_undosys_step_push_init_with_type(ustack, C, name, g_layer_undo_type);
   LayerOpStep *ls = reinterpret_cast<LayerOpStep *>(us);
-  *ls->impl = applied ? std::move(c.undo) : Impl();
+  *ls->impl = std::move(impl);
+  g_open_step = true;
 }
 
-void layer_transform_finish(bContext *C, const char *name)
+void layer_transform_finish(bContext *C, const char *name, const TransformTarget &target)
 {
   OpCtx c;
-  if (layer_auto_apply_enabled(C) && auto_apply_active(C, c)) {
+  if (layer_auto_apply_enabled(C) && auto_apply_active(C, c, target.desc_before)) {
     push_step(C, name, c.undo);
+    return;
   }
-  else {
-    push_property_step(C, name);
-  }
+  Impl impl;
+  impl.desc_flat = target.flat ? target.flat->id.name + 2 : "";
+  impl.desc_before = target.desc_before;
+  push_step(C, name, impl);
 }
 
 /** \} */
@@ -2213,6 +2479,46 @@ static wmOperatorStatus layer_fit_exec(bContext *C, wmOperator *op)
   e.scale = math::clamp(scale, 1e-3f, 1e3f);
   e.scale_y = math::clamp(scale_y, 1e-3f, 1e3f);
   return op_finish(C, op, c, true);
+}
+
+/** Place the 2D cursor with the mouse (Alt+RMB) in View mode of a layered image. A BFA operator of its own,
+ * so `uv.cursor_set` and its poll (paint curves, masks, UV editing) stay as they are. */
+static wmOperatorStatus bfa_cursor_set_invoke(bContext *C, wmOperator * /*op*/, const wmEvent *event)
+{
+  ARegion *region = CTX_wm_region(C);
+  SpaceImage *sima = CTX_wm_space_image(C);
+  if (region == nullptr || sima == nullptr || region->regiontype != RGN_TYPE_WINDOW) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  float location[2];
+  ui::view2d_region_to_view(&region->v2d, event->mval[0], event->mval[1], &location[0], &location[1]);
+  copy_v2_v2(sima->cursor, location);
+  WM_event_add_notifier(C, NC_SPACE | ND_SPACE_IMAGE, nullptr);
+  return OPERATOR_FINISHED;
+}
+
+/** Cursor to Canvas: the 2D cursor to the centre of the canvas or to its origin (lower left corner). */
+static wmOperatorStatus bfa_cursor_to_canvas_exec(bContext *C, wmOperator *op)
+{
+  SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr) {
+    return OPERATOR_CANCELLED;
+  }
+  const bool origin = RNA_enum_get(op->ptr, "target") == 1;
+  sima->cursor[0] = origin ? 0.0f : 0.5f;
+  sima->cursor[1] = origin ? 0.0f : 0.5f;
+  WM_event_add_notifier(C, NC_SPACE | ND_SPACE_IMAGE, nullptr);
+  return OPERATOR_FINISHED;
+}
+
+static bool bfa_cursor_poll(bContext *C)
+{
+  return layer_transform_context(C);
+}
+
+static bool bfa_cursor_set_poll(bContext *C)
+{
+  return layer_cursor_context(C);
 }
 
 /** Layer to Cursor: the centre of the layer goes onto the 2D cursor of the Image Editor (the
@@ -2897,6 +3203,29 @@ void ed::image_layers::layer_ops_register()
         {0, nullptr, 0, nullptr, nullptr},
     };
     RNA_def_enum(ot->srna, "mode", fit_items, ed::image_layers::LAYER_FIT_FIT, "Mode", "How to place the layer");
+  }
+  WM_operatortype_append([](wmOperatorType *ot) {
+    ot->name = "Set 2D Cursor";
+    ot->idname = "IMAGE_OT_bfa_cursor_set";
+    ot->description = "Set the 2D cursor of a layered image (View mode) to the mouse position";
+    ot->invoke = ed::image_layers::bfa_cursor_set_invoke;
+    ot->poll = ed::image_layers::bfa_cursor_set_poll;
+    ot->flag = OPTYPE_INTERNAL;
+  });
+  {
+    WM_operatortype_append([](wmOperatorType *ot) {
+      static const EnumPropertyItem items[] = {
+          {0, "CENTER", 0, "Cursor to Canvas Center", ""},
+          {1, "ORIGIN", 0, "Cursor to Origin", "Lower left corner of the canvas"},
+          {0, nullptr, 0, nullptr, nullptr},
+      };
+      ot->name = "Cursor to Canvas";
+      ot->idname = "IMAGE_OT_bfa_cursor_to_canvas";
+      ot->description = "Move the 2D cursor to the centre or the origin of the canvas";
+      ot->exec = ed::image_layers::bfa_cursor_to_canvas_exec;
+      ot->poll = ed::image_layers::bfa_cursor_poll;
+      RNA_def_enum(ot->srna, "target", items, 0, "Target", "");
+    });
   }
   add(OT_layer_to_cursor, "IMAGE_OT_bfa_layer_to_cursor", true);
   add(OT_layer_cursor_to_layer, "IMAGE_OT_bfa_layer_cursor_to_layer", true);
