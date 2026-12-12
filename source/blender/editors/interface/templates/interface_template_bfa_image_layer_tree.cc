@@ -48,6 +48,8 @@
 #include "ED_image_bfa_layers.hh"
 #include "ED_undo.hh"
 
+#include "interface_intern.hh"
+
 #include "WM_api.hh"
 #include "WM_types.hh"
 
@@ -294,7 +296,10 @@ class EntryViewItem : public AbstractTreeViewItem {
   {
     PointerRNA props = WM_operator_properties_create("IMAGE_OT_bfa_layer_delete");
     RNA_string_set(&props, "image", info_.image->id.name + 2);
-    RNA_int_set(&props, "index", info_.index);
+    /* BFA - paint layers (round 10): Delete over a selected row deletes the whole selection (index -1), over another row
+     * that row only. Lost: the key deletes the row under the mouse only. */
+    RNA_int_set(&props, "index", this->should_be_selected().value_or(false) ? -1 : info_.index);
+    /* BFA - end */
     WM_operator_name_call(
         C, "IMAGE_OT_bfa_layer_delete", wm::OpCallContext::ExecDefault, &props, nullptr);
     WM_operator_properties_free(&props);
@@ -336,11 +341,30 @@ class EntryViewItem : public AbstractTreeViewItem {
     sub = &row.row(true);
     sub->active_set(info_.inherited.visible);
     sub->prop(&ptr, "visible", ITEM_R_ICON_ONLY, std::nullopt, ICON_NONE);
+    this->share_with_selection(*sub, false);
 
     sub = &row.row(true);
     sub->active_set(!info_.inherited.locked);
     sub->prop(&ptr, "locked", ITEM_R_ICON_ONLY, std::nullopt, ICON_NONE);
+    this->share_with_selection(*sub, true);
   }
+
+  /* BFA - paint layers (round 10): the eye or the lock of a SELECTED row sets the same state on every selected row, in the
+   * undo step of the click (the function runs after the property was set and before the button's undo push). A click on a
+   * row that is not selected changes that row only. Lost: the toggles change one row, whatever is selected. */
+  void share_with_selection(Layout &sub, const bool lock)
+  {
+    Button *but = sub.block()->last_but();
+    if (but == nullptr) {
+      return;
+    }
+    Image *image = info_.image;
+    const int index = info_.index;
+    button_func_set(but, [image, index, lock](bContext &C) {
+      il::selection_share_toggle(&C, image, index, lock);
+    });
+  }
+  /* BFA - end */
 };
 
 class LayerViewItem : public EntryViewItem {

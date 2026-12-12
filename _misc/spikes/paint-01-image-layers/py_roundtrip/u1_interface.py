@@ -75,6 +75,7 @@ def gen():
             % (n_active, flat.bfa_layers.active_index), flat.bfa_layers.active_index == 0 and n_active == 1)
     yield from key('ESC')
     flat.bfa_layers.active_index = 1
+    flat.bfa_layers.layers[0].select = False      # round 10: the click on the popover row selected it; Duplicate now acts on the whole selection
     yield 0.4
 
     # ---- 16: header menu Layer -> Duplicate Layer

@@ -274,6 +274,30 @@ def gen():
     def act_stroke():
         return str(stroke(0.5, (rnd.random(), rnd.random(), 0.2)))
 
+    def pick_sel(count):
+        """Select `count` - 1 random entries besides the active one (RNA, the key `selected`, no undo step of its own). The active
+        layer is NOT changed here: `active` is part of the compared state, and a write without an undo step would be restored
+        by the operator's undo (the layer step stores the description from the moment the operator ran). `selected` is not part
+        of the compared state (the selection tests are in test_layer_selection_ops.py)."""
+        im = bpy.data.images[TAG]
+        L = im.bfa_layers.layers
+        act = im.bfa_layers.active_index
+        others = [i for i in range(len(L)) if i != act]
+        idx = set(rnd.sample(others, min(count - 1, len(others))))
+        for i, l in enumerate(L):
+            l.select = i in idx
+        return sorted(idx | {act})
+
+    def sel_op(fn, count=2, leaves_only=False):
+        """Round 10: an operator on a selection (no explicit index), the selection made right before it."""
+        def run():
+            L = bpy.data.images[TAG].bfa_layers.layers
+            if leaves_only and sum(1 for l in L if not l.is_group) < 3:
+                return "SKIP"
+            pick_sel(count)
+            return fn()
+        return run
+
     ACTS = [("set", act_set),
             ("flip", lambda: X(bpy.ops.image.bfa_layer_flip, image=TAG, index=min(1, nlayers() - 1))),
             ("apply", lambda: X(bpy.ops.image.bfa_layer_transform_apply, image=TAG, index=min(1, nlayers() - 1))),
@@ -282,6 +306,12 @@ def gen():
             ("delete", lambda: X(bpy.ops.image.bfa_layer_delete, image=TAG) if nlayers() > 2 else "SKIP"),
             ("group", lambda: X(bpy.ops.image.bfa_layer_group_new, image=TAG)),
             ("merge", lambda: X(bpy.ops.image.bfa_layer_merge_down, image=TAG) if nlayers() > 2 else "SKIP"),
+            # round 10: operators on a selection of layers
+            ("multi_delete", sel_op(lambda: X(bpy.ops.image.bfa_layer_delete, image=TAG) if nlayers() > 3 else "SKIP", 2)),
+            ("multi_dup", sel_op(lambda: X(bpy.ops.image.bfa_layer_duplicate, image=TAG), 2)),
+            ("group_sel", sel_op(lambda: X(bpy.ops.image.bfa_layer_group_new, image=TAG), 2)),
+            ("merge_sel", sel_op(lambda: X(bpy.ops.image.bfa_layer_merge_selected, image=TAG), 2, True)),
+            ("multi_move", sel_op(lambda: X(bpy.ops.image.bfa_layer_move, image=TAG, direction=rnd.choice((-1, 1))), 2)),
             ("translate", act_translate(False)),
             ("translate_auto", act_translate(True)),
             ("redo_panel", act_redo_panel),
@@ -394,7 +424,8 @@ def gen():
             for label, expect, call in cases:
                 tag = "%s / %s" % (label, follow)
                 auto(False) if "Auto" not in label else None
-                bpy.data.images[TAG].bfa_layers.active_index = 1
+                # a layer, never a group (round 10: the walk makes groups more often, and a group cannot be transformed)
+                bpy.data.images[TAG].bfa_layers.active_index = next(i for i, l in enumerate(bpy.data.images[TAG].bfa_layers.layers) if not l.is_group)
                 undo_push("before " + label)
                 yield 0.3
                 s0 = snap()

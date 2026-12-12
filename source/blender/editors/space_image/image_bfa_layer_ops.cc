@@ -12,6 +12,12 @@
  * the same values is in image_bfa_layer_gizmo.cc), their undo step type, and the refresh machinery
  * (refresh/lazy refresh operators, save/render/load callbacks).
  *
+ * Round 10: Delete, Duplicate, Move, New Group act on the SELECTED set (#in_selection, #selection_roots: the key `selected`
+ * plus the active layer; a selected group acts once with its children) when they get no explicit `index`; Merge Selected
+ * (`bfa_layer_merge_selected`) and the key operator `bfa_layer_key` (Ctrl+G / Ctrl+J / Shift+D / Delete / A / Alt+A, poll =
+ * transform context) are new; #selection_share_toggle gives the eye / lock of a selected row to the whole selection. Every
+ * one records its ONE layer step through #op_finish like the single-layer operators, so the undo design below holds unchanged.
+ *
  * Data model: FORMAT.md in `_misc/spikes/paint-01-image-layers/`; the stack is read and written
  * through #stack_read / #stack_write (image_bfa_layers.cc), the native reader and writer. Python
  * writes the group in two places (the Layers add-on while an opacity slider is dragged, and its
@@ -1423,6 +1429,67 @@ static bool layer_index(wmOperator *op, const OpCtx &c, int &r_index)
   return true;
 }
 
+/* BFA - paint layers (round 10): the selected set. A layer is in it when its key `selected` is set or when it is the active
+ * layer (the active layer always counts as selected, see Layer::selected). An operator that gets no explicit `index`
+ * acts on the whole set; with an `index` it acts on that entry only (what the old callers and the tree's delete key
+ * pass). A selected group is one node with all its children: the entries inside it never act a second time (they are
+ * not "roots"). Lost: every layer operator acts on the active layer only. */
+static bool in_selection(const Stack &st, const int i)
+{
+  return i == st.active || st.layers[i].selected;
+}
+
+/** Storage indices (ascending) of the nodes the selection acts on: selected entries without a selected group above. */
+static Vector<int> selection_roots(const Stack &st)
+{
+  Vector<int> roots;
+  for (const int64_t i : st.layers.index_range()) {
+    if (!in_selection(st, int(i))) {
+      continue;
+    }
+    bool covered = false;
+    for (int p = st.parent_of(int(i)); p >= 0; p = st.parent_of(p)) {
+      if (in_selection(st, p)) {
+        covered = true;
+        break;
+      }
+    }
+    if (!covered) {
+      roots.append(int(i));
+    }
+  }
+  return roots;
+}
+
+/** The nodes an operator acts on: the entry of the `index` property, else the selected set. */
+static bool target_roots(wmOperator *op, const OpCtx &c, Vector<int> &r_roots)
+{
+  const int idx = RNA_struct_find_property(op->ptr, "index") ? RNA_int_get(op->ptr, "index") : -1;
+  if (idx >= 0) {
+    if (idx >= int(c.st.layers.size())) {
+      BKE_report(op->reports, RPT_ERROR, "Layer index out of range");
+      return false;
+    }
+    r_roots.append(idx);
+    return true;
+  }
+  if (c.st.active < 0 || c.st.active >= int(c.st.layers.size())) {
+    BKE_report(op->reports, RPT_ERROR, "Layer index out of range");
+    return false;
+  }
+  r_roots = selection_roots(c.st);
+  return !r_roots.is_empty();
+}
+
+/** Clear the selection keys (a new selection, or a structure change that makes the old one meaningless). */
+static void selection_clear(Stack &st)
+{
+  for (Layer &l : st.layers) {
+    l.selected = false;
+  }
+}
+/* BFA - end */
+
 static std::string unique_name(const Stack &st, const std::string &base)
 {
   auto used = [&](const std::string &n) {
@@ -1943,49 +2010,59 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
 static wmOperatorStatus layer_duplicate_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i)) {
+  Vector<int> roots;
+  if (!op_begin(C, op, c, true) || !target_roots(op, c, roots)) {
     return OPERATOR_CANCELLED;
   }
-  const int begin = c.st.node_begin(i);
+  /* BFA - paint layers (round 10): every selected node is copied; the copy of a node sits right above its own source (not
+   * stacked on top of the whole selection: each copy stays next to what it was made from), so the relative order of the copies is the order of the
+   * sources, and the copies become the selection. Lost: Duplicate copies the active node only. */
   /* A temporary stack that sees the names of the copies made so far, so they stay unique. */
   Stack names = c.st;
-  Vector<Layer> copies;
+  Vector<Vector<Layer>> copies_of(roots.size());
   Vector<Image *> created;
   const char *err = nullptr;
-  for (int k = begin; k <= i; k++) {
-    Layer l = c.st.layers[k];
-    l.src = nullptr; /* a copy is a new layer: it gets its own stored group */
-    if (!l.is_group && l.image == nullptr) {
-      BKE_report(op->reports, RPT_ERROR, "Layer has no image");
-      err = "";
-      break;
-    }
-    if (k == i || !l.is_group) {
-      l.name = unique_name(names, l.name + " copy");
-    }
-    if (!l.is_group) {
-      /* BFA - paint layers: the copy has the size of the layer it copies (layers keep their own
-       * size since round 2, a dropped picture is not resampled to the canvas). */
-      int dw = 0, dh = 0;
-      bool d_float;
-      image_size_type_early(c.st.layers[k].image, dw, dh, d_float);
-      Image *im = new_layer_image(c.bmain, c.flat, l.name, dw, dh);
-      /* BFA - end */
-      if (im == nullptr || !copy_pixels(im, c.st.layers[k].image, false, &err)) {
-        if (im) {
-          BKE_id_delete(c.bmain, im);
-        }
-        if (err == nullptr) {
-          err = "Cannot create layer image";
-        }
+  for (const int64_t r : roots.index_range()) {
+    const int i = roots[r];
+    const int begin = c.st.node_begin(i);
+    for (int k = begin; k <= i && err == nullptr; k++) {
+      Layer l = c.st.layers[k];
+      l.src = nullptr; /* a copy is a new layer: it gets its own stored group */
+      l.selected = false;
+      if (!l.is_group && l.image == nullptr) {
+        BKE_report(op->reports, RPT_ERROR, "Layer has no image");
+        err = "";
         break;
       }
-      created.append(im);
-      l.image = im;
+      if (k == i || !l.is_group) {
+        l.name = unique_name(names, l.name + " copy");
+      }
+      if (!l.is_group) {
+        /* BFA - paint layers: the copy has the size of the layer it copies (layers keep their own
+         * size since round 2, a dropped picture is not resampled to the canvas). */
+        int dw = 0, dh = 0;
+        bool d_float;
+        image_size_type_early(c.st.layers[k].image, dw, dh, d_float);
+        Image *im = new_layer_image(c.bmain, c.flat, l.name, dw, dh);
+        /* BFA - end */
+        if (im == nullptr || !copy_pixels(im, c.st.layers[k].image, false, &err)) {
+          if (im) {
+            BKE_id_delete(c.bmain, im);
+          }
+          if (err == nullptr) {
+            err = "Cannot create layer image";
+          }
+          break;
+        }
+        created.append(im);
+        l.image = im;
+      }
+      names.layers.append(l);
+      copies_of[r].append(std::move(l));
     }
-    names.layers.append(l);
-    copies.append(std::move(l));
+    if (err != nullptr) {
+      break;
+    }
   }
   if (err != nullptr) {
     for (Image *im : created) {
@@ -1999,27 +2076,59 @@ static wmOperatorStatus layer_duplicate_exec(bContext *C, wmOperator *op)
   for (Image *im : created) {
     c.undo.add_created(im);
   }
-  for (const int64_t k : copies.index_range()) {
-    c.st.layers.insert(i + 1 + int(k), copies[k]);
+  /* Insert from the top down so the indices of the sources below stay valid; the new active entry is the copy of the
+   * old one (same place in the copied block), counted with the copies inserted below it. */
+  const int old_active = c.st.active;
+  int new_active = old_active;
+  Vector<int> copy_roots; /* storage index of the copy of each root, in the stack as it is after all inserts */
+  int offset = 0;
+  for (const int64_t r : roots.index_range()) {
+    const int i = roots[r];
+    const int begin = c.st.node_begin(i);
+    const int count = int(copies_of[r].size());
+    if (old_active >= begin && old_active <= i) {
+      new_active = i + offset + 1 + (old_active - begin);
+    }
+    copy_roots.append(i + offset + count);
+    offset += count;
   }
-  c.st.active = i + int(copies.size());
+  selection_clear(c.st);
+  for (int64_t r = roots.size() - 1; r >= 0; r--) {
+    for (const int64_t k : copies_of[r].index_range()) {
+      c.st.layers.insert(roots[r] + 1 + int(k), copies_of[r][k]);
+    }
+  }
+  if (roots.size() > 1) {
+    for (const int ci : copy_roots) {
+      c.st.layers[ci].selected = true;
+    }
+  }
+  c.st.active = new_active;
+  /* BFA - end */
   return op_finish(C, op, c, true);
 }
 
-/** Delete a layer and its image, or a group with all the layers in it. Refused when nothing
- * would be left, and when the layer (or a layer in the group) is locked. */
+/** Delete a layer and its image, or a group with all the layers in it; the whole selection when there is one. Refused
+ * when nothing would be left, and when one of the layers (or a layer in a group) is locked. */
 static wmOperatorStatus layer_delete_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i)) {
+  Vector<int> roots;
+  if (!op_begin(C, op, c, true) || !target_roots(op, c, roots)) {
     return OPERATOR_CANCELLED;
   }
-  const int begin = c.st.node_begin(i);
   const Vector<EffectiveParams> eff = c.st.effective_params();
+  /* BFA - paint layers (round 10): the entries of every selected node, a group with its children once. Lost: Delete
+   * removes the active node only. */
+  std::vector<char> doomed(c.st.layers.size(), 0);
+  for (const int i : roots) {
+    for (int k = c.st.node_begin(i); k <= i; k++) {
+      doomed[k] = 1;
+    }
+  }
   int leaves_left = 0;
   for (const int64_t k : c.st.layers.index_range()) {
-    if (!c.st.layers[k].is_group && (k < begin || k > i)) {
+    if (!c.st.layers[k].is_group && !doomed[k]) {
       leaves_left++;
     }
   }
@@ -2028,9 +2137,14 @@ static wmOperatorStatus layer_delete_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
   Vector<Image *> gone;
-  for (int k = begin; k <= i; k++) {
+  for (const int64_t k : c.st.layers.index_range()) {
+    if (!doomed[k]) {
+      continue;
+    }
     if (eff[k].locked) {
-      BKE_report(op->reports, RPT_ERROR, "Layer is locked");
+      BKE_report(op->reports,
+                 RPT_ERROR,
+                 ("Layer '" + c.st.layers[k].name + "' is locked").c_str());
       return OPERATOR_CANCELLED;
     }
     if (c.st.layers[k].image) {
@@ -2041,18 +2155,34 @@ static wmOperatorStatus layer_delete_exec(bContext *C, wmOperator *op)
   for (Image *im : gone) {
     c.undo.add_modified(im);
   }
-  const int count = i - begin + 1;
-  for (int k = i; k >= begin; k--) {
-    c.st.layers.remove(k);
-  }
+  /* The new active entry: the same entry when it stays (shifted by the removed ones below it), else the one below the
+   * run of removed entries it was in (the single layer rule: the entry below the deleted node). */
   int act = c.st.active;
-  if (act > i) {
-    act -= count;
+  int removed_below = 0;
+  for (int k = 0; k < act; k++) {
+    removed_below += doomed[k];
   }
-  else if (act >= begin) {
-    act = math::max(begin - 1, 0);
+  if (!doomed[act]) {
+    act -= removed_below;
+  }
+  else {
+    int b = act;
+    while (b > 0 && doomed[b - 1]) {
+      b--;
+    }
+    int before_b = 0;
+    for (int k = 0; k < b; k++) {
+      before_b += doomed[k];
+    }
+    act = math::max(b - before_b - 1, 0);
+  }
+  for (int k = int(c.st.layers.size()) - 1; k >= 0; k--) {
+    if (doomed[k]) {
+      c.st.layers.remove(k);
+    }
   }
   c.st.active = math::clamp(act, 0, int(c.st.layers.size()) - 1);
+  /* BFA - end */
   stack_write(c.flat, c.st); /* drops the old group: user counts of the images fall */
   for (Image *im : gone) {
     if (im->id.us == 0) {
@@ -2184,6 +2314,270 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
   return op_finish(C, op, c, true);
 }
 
+/** Storage indices (ascending) of the layers (no groups) in the selected set. */
+static Vector<int> selected_leaves(const Stack &st)
+{
+  Vector<int> out;
+  for (const int64_t i : st.layers.index_range()) {
+    if (!st.layers[i].is_group && in_selection(st, int(i))) {
+      out.append(int(i));
+    }
+  }
+  return out;
+}
+
+/** BFA - paint layers (round 10): Merge Selected. The selected layers (groups in the selection are ignored, their children
+ * count only when selected themselves) are blended in stack order, each with its blend mode and opacity (#merge_layers,
+ * the code of the flatten and of Merge Down), into the LOWEST of them, which keeps its name, position and group. The
+ * result is a Mix layer at opacity 1 (what Merge Down does: a blend mode that is not Mix would apply a second time over
+ * the layers below). Rules are those of Merge Down for every layer: visible, not a reference, not in a partly
+ * transparent group, not locked (refused with the layer named), a placed layer is applied first (same undo step). Layers
+ * that are not selected and sit between the merged ones stay where they are: the picture changes where they overlap an
+ * upper merged layer (the merged layers all sit at the place of the lowest). Lost: only two neighbours can be merged. */
+static wmOperatorStatus layer_merge_selected_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  if (!op_begin(C, op, c, true)) {
+    return OPERATOR_CANCELLED;
+  }
+  const Vector<int> sel = selected_leaves(c.st);
+  if (sel.size() < 2) {
+    BKE_report(op->reports, RPT_ERROR, "Select at least two layers to merge");
+    return OPERATOR_CANCELLED;
+  }
+  const Vector<EffectiveParams> eff = c.st.effective_params();
+  auto named = [&](const int k, const char *what) {
+    return "Layer '" + c.st.layers[k].name + "' " + what;
+  };
+  for (const int k : sel) {
+    if (eff[k].locked) {
+      BKE_report(op->reports, RPT_ERROR, named(k, "is locked").c_str());
+      return OPERATOR_CANCELLED;
+    }
+  }
+  bool any_not_mix = false;
+  for (const int k : sel) {
+    const Layer &l = c.st.layers[k];
+    if (!eff[k].visible || eff[k].reference || l.image == nullptr) {
+      BKE_report(op->reports,
+                 RPT_ERROR,
+                 named(k, "is hidden or a reference layer: merging needs visible, non-reference layers")
+                     .c_str());
+      return OPERATOR_CANCELLED;
+    }
+    if (eff[k].opacity != l.opacity) {
+      BKE_report(op->reports,
+                 RPT_ERROR,
+                 named(k, "is in a partly transparent group: merging would change the picture. Set the group "
+                          "to full opacity first")
+                     .c_str());
+      return OPERATOR_CANCELLED;
+    }
+    if (l.image == c.flat) {
+      BKE_report(op->reports, RPT_ERROR, named(k, "shares an image").c_str());
+      return OPERATOR_CANCELLED;
+    }
+    for (const int m : sel) {
+      if (m < k && c.st.layers[m].image == l.image) {
+        BKE_report(op->reports, RPT_ERROR, named(k, "shares an image").c_str());
+        return OPERATOR_CANCELLED;
+      }
+    }
+    any_not_mix = any_not_mix || !composites_as_mix(l.blend);
+  }
+  const int low_index = sel[0];
+  if (any_not_mix) {
+    for (int k = 0; k < low_index; k++) {
+      if (eff[k].visible && !eff[k].reference && !c.st.layers[k].is_group && c.st.layers[k].image) {
+        BKE_report(op->reports,
+                   RPT_ERROR,
+                   "Blend mode is not Mix and visible layers exist below: merging would change the picture");
+        return OPERATOR_CANCELLED;
+      }
+    }
+  }
+  /* A placed layer (or one of another size) is applied first, recorded in this very undo step. */
+  for (const int k : sel) {
+    if ((c.st.layers[k].has_transform() || !layer_compatible(c.flat, c.st.layers[k].image)) &&
+        !apply_core(op->reports, c, k))
+    {
+      return OPERATOR_CANCELLED;
+    }
+  }
+  for (const int k : sel) {
+    if (!layer_compatible(c.flat, c.st.layers[k].image)) {
+      BKE_report(op->reports,
+                 RPT_ERROR,
+                 named(k, "differs in size or type from the image (Apply Transform fixes the size)").c_str());
+      return OPERATOR_CANCELLED;
+    }
+  }
+  Image *low_image = c.st.layers[low_index].image;
+  c.undo.add_modified(low_image);
+  /* The first call bakes the lowest layer's own opacity and blend, the later ones add on top of a plain layer. */
+  Layer acc = c.st.layers[low_index];
+  Vector<Image *> gone;
+  for (const int64_t n : sel.index_range()) {
+    if (n == 0) {
+      continue;
+    }
+    const Layer &top = c.st.layers[sel[n]];
+    const char *merge_err = nullptr;
+    if (!merge_layers(c.flat, acc, top, &merge_err)) {
+      BKE_report(op->reports, RPT_ERROR, merge_err ? merge_err : "Merge failed");
+      return OPERATOR_CANCELLED;
+    }
+    acc.opacity = 1.0f;
+    acc.blend = 0;
+    gone.append(top.image);
+  }
+  ImBuf *lb = BKE_image_acquire_ibuf(low_image, nullptr, nullptr);
+  if (lb) {
+    IMB_partial_update_mark_full(lb);
+    IMB_mark_dirty(lb);
+  }
+  BKE_image_release_ibuf(low_image, lb, nullptr);
+  c.st.layers[low_index].opacity = 1.0f;
+  c.st.layers[low_index].blend = 0;
+  for (Image *im : gone) {
+    c.undo.add_modified(im); /* its pixels go to the undo step before it is freed */
+  }
+  for (int64_t n = sel.size() - 1; n >= 1; n--) {
+    c.st.layers.remove(sel[n]);
+  }
+  selection_clear(c.st);
+  c.st.active = low_index;
+  stack_write(c.flat, c.st);
+  for (Image *im : gone) {
+    if (im->id.us == 0) {
+      Rec *r = c.undo.find(im->id.name + 2);
+      if (r) {
+        r->post_exists = false;
+      }
+      BKE_id_delete(c.bmain, im);
+    }
+    else {
+      const std::string nm = im->id.name + 2;
+      c.undo.recs.erase(std::remove_if(c.undo.recs.begin(),
+                                       c.undo.recs.end(),
+                                       [&](const Rec &r) { return r.name == nm; }),
+                        c.undo.recs.end());
+    }
+  }
+  return op_finish(C, op, c, true);
+}
+
+/** Poll of Merge Selected: the layer operators' poll, and two layers selected in the image of the editor. */
+static bool layer_merge_selected_poll(bContext *C)
+{
+  if (!layer_ops_poll(C)) {
+    return false;
+  }
+  SpaceImage *sima = CTX_wm_space_image(C);
+  Image *flat = sima ? ED_space_image(sima) : nullptr;
+  Stack st;
+  if (flat == nullptr || !stack_read(flat, st)) {
+    return false;
+  }
+  if (selected_leaves(st).size() < 2) {
+    CTX_wm_operator_poll_msg_set(C, "Select at least two layers");
+    return false;
+  }
+  return true;
+}
+
+void selection_share_toggle(bContext *C, Image *flat, const int index, const bool lock)
+{
+  Stack st;
+  if (flat == nullptr || ID_IS_LINKED(&flat->id) || !stack_read(flat, st) || index < 0 ||
+      index >= int(st.layers.size()) || !in_selection(st, index))
+  {
+    return;
+  }
+  const bool value = lock ? st.layers[index].locked : st.layers[index].visible;
+  bool changed = false;
+  for (const int64_t i : st.layers.index_range()) {
+    if (int(i) == index || !in_selection(st, int(i))) {
+      continue;
+    }
+    bool &state = lock ? st.layers[i].locked : st.layers[i].visible;
+    changed = changed || state != value;
+    state = value;
+  }
+  if (changed) {
+    stack_write(flat, st);
+    layers_property_changed(C, flat);
+  }
+}
+
+/* BFA - paint layers (round 10): the keys of the layer list (Ctrl+G, Ctrl+J, Shift+D, Delete, A, Alt+A in the Image Editor).
+ * One operator, `image.bfa_layer_key`, with the action as a property: its poll is the transform context (View or Paint mode of
+ * a LAYERED image, no paint curve brush), so on a plain image, in UV or Mask mode and with a paint curve brush the key is not
+ * handled here and passes through to what is bound there. The layer operators themselves keep their own polls (the panel
+ * buttons and scripts do not depend on the mode of the editor). Each action calls the real operator (one undo step of its
+ * own, with its own reports); select all / none only write the `selected` keys (no undo step, like clicking a row). Lost:
+ * no layer keys. */
+enum eLayerKey {
+  LAYER_KEY_DELETE = 0,
+  LAYER_KEY_DUPLICATE = 1,
+  LAYER_KEY_GROUP = 2,
+  LAYER_KEY_MERGE_SELECTED = 3,
+  LAYER_KEY_SELECT_ALL = 4,
+  LAYER_KEY_DESELECT_ALL = 5,
+};
+
+static bool layer_key_poll(bContext *C)
+{
+  if (!layer_transform_context(C)) {
+    return false;
+  }
+  return layer_ops_poll(C);
+}
+
+static wmOperatorStatus layer_key_exec(bContext *C, wmOperator *op)
+{
+  const int action = RNA_enum_get(op->ptr, "action");
+  const char *idname = nullptr;
+  switch (action) {
+    case LAYER_KEY_DELETE:
+      idname = "IMAGE_OT_bfa_layer_delete";
+      break;
+    case LAYER_KEY_DUPLICATE:
+      idname = "IMAGE_OT_bfa_layer_duplicate";
+      break;
+    case LAYER_KEY_GROUP:
+      idname = "IMAGE_OT_bfa_layer_group_new";
+      break;
+    case LAYER_KEY_MERGE_SELECTED:
+      idname = "IMAGE_OT_bfa_layer_merge_selected";
+      break;
+    default:
+      break;
+  }
+  if (idname != nullptr) {
+    const wmOperatorStatus status = WM_operator_name_call(
+        C, idname, wm::OpCallContext::ExecDefault, nullptr, nullptr);
+    return (status & OPERATOR_FINISHED) ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+  }
+  SpaceImage *sima = CTX_wm_space_image(C);
+  Image *flat = sima ? ED_space_image(sima) : nullptr;
+  if (flat == nullptr || ID_IS_LINKED(&flat->id) || !is_layered(flat)) {
+    return OPERATOR_CANCELLED;
+  }
+  const bool value = action == LAYER_KEY_SELECT_ALL;
+  Stack st;
+  if (!stack_read(flat, st)) {
+    return OPERATOR_CANCELLED;
+  }
+  for (const int64_t i : st.layers.index_range()) {
+    PointerRNA ptr = RNA_pointer_create_discrete(&flat->id, RNA_BfaPaintLayer, layer_group_at(flat, int(i)));
+    RNA_boolean_set(&ptr, "select", value);
+  }
+  WM_event_add_notifier(C, NC_IMAGE | ND_DISPLAY, flat);
+  return OPERATOR_FINISHED;
+}
+/* BFA - end */
+
 /** Storage index of the sibling node above (direction 1) or below (-1) the node at \a i, -1 when
  * it is the last one in its group. */
 static int sibling_of(const Stack &st, const int i, const int direction)
@@ -2204,22 +2598,47 @@ static int sibling_of(const Stack &st, const int i, const int direction)
   return -1;
 }
 
-/** Move a layer or group one step up or down among its siblings. */
+/** Move the layer or group one step up or down among its siblings; the whole selected set when there is one. */
 static wmOperatorStatus layer_move_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i)) {
+  Vector<int> roots;
+  if (!op_begin(C, op, c, true) || !target_roots(op, c, roots)) {
     return OPERATOR_CANCELLED;
   }
   const int direction = RNA_int_get(op->ptr, "direction") < 0 ? -1 : 1;
-  const int j = sibling_of(c.st, i, direction);
-  if (j < 0) {
+  /* BFA - paint layers (round 10): the selected nodes move together, each one step past its next sibling, the node that
+   * leads in the direction of travel first. A node that has no sibling in that direction (the end of its group), or whose
+   * next sibling is a selected node, stays: the selected set keeps its relative order and stops at the ends. Nodes are
+   * followed by the identity of their stored group (#Layer::src), the indices change with every move. Lost: Move acts on
+   * the active node only. */
+  Vector<IDProperty *> ids;
+  for (const int i : roots) {
+    ids.append(c.st.layers[i].src);
+  }
+  auto is_selected_id = [&](const IDProperty *id) { return id != nullptr && ids.contains(const_cast<IDProperty *>(id)); };
+  bool moved = false;
+  for (int64_t n = 0; n < ids.size(); n++) {
+    IDProperty *id = direction > 0 ? ids[ids.size() - 1 - n] : ids[n];
+    int i = -1;
+    for (const int64_t k : c.st.layers.index_range()) {
+      if (c.st.layers[k].src == id) {
+        i = int(k);
+        break;
+      }
+    }
+    const int j = i >= 0 ? sibling_of(c.st, i, direction) : -1;
+    if (j < 0 || is_selected_id(c.st.layers[j].src)) {
+      continue;
+    }
+    if (node_move(c.st, i, j, direction > 0 ? NodeDrop::Above : NodeDrop::Below)) {
+      moved = true;
+    }
+  }
+  if (!moved) {
     return OPERATOR_CANCELLED;
   }
-  if (!node_move(c.st, i, j, direction > 0 ? NodeDrop::Above : NodeDrop::Below)) {
-    return OPERATOR_CANCELLED;
-  }
+  /* BFA - end */
   /* Property-only change: a layer-op step without pixel records (the memfile step it requests is
    * the user visible one). Pushed here, not through OPTYPE_UNDO, so Python callers get it too. */
   return op_finish(C, op, c, true);
@@ -2310,7 +2729,8 @@ static wmOperatorStatus layer_move_to_exec(bContext *C, wmOperator *op)
   return ok ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
 }
 
-/** Add an empty group above the active layer, or inside the active group. */
+/** Add an empty group above the active layer, or inside the active group. With several nodes selected (and no explicit
+ * position) the group takes them instead, see #group_from_selection. */
 static wmOperatorStatus layer_group_new_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
@@ -2322,6 +2742,49 @@ static wmOperatorStatus layer_group_new_exec(bContext *C, wmOperator *op)
   char given[64];
   RNA_string_get(op->ptr, "name", given);
   g.name = given[0] ? std::string(given) : unique_name(c.st, "Group");
+  /* BFA - paint layers (round 10): two or more selected nodes (the active layer counts) move into the new group, which
+   * takes the place of the topmost of them (on its level, inside its group). One selected node, or an explicit
+   * `above_index`, keeps the old behaviour: an empty group next to the active layer (it would be a surprise if the
+   * button wrapped the layer you only clicked). Their order, their own groups and the levels inside are kept; a node
+   * from another group leaves that group. Lost: the New Group button never groups. */
+  if (RNA_int_get(op->ptr, "above_index") < 0) {
+    const Vector<int> roots = selection_roots(c.st);
+    if (roots.size() >= 2) {
+      std::vector<char> in(c.st.layers.size(), 0);
+      for (const int r : roots) {
+        for (int k = c.st.node_begin(r); k <= r; k++) {
+          in[k] = 1;
+        }
+      }
+      const int top = roots.last();
+      g.level = c.st.layers[top].level;
+      Vector<Layer> out;
+      for (const int64_t i : c.st.layers.index_range()) {
+        if (!in[i]) {
+          out.append(c.st.layers[i]);
+        }
+        if (int(i) == top) {
+          for (const int r : roots) {
+            for (int k = c.st.node_begin(r); k <= r; k++) {
+              Layer l = c.st.layers[k];
+              l.level += (g.level + 1) - c.st.layers[r].level;
+              out.append(std::move(l));
+            }
+          }
+          out.append(g);
+        }
+      }
+      for (const int64_t i : out.index_range()) {
+        if (out[i].is_group && out[i].src == nullptr) {
+          c.st.active = int(i);
+        }
+      }
+      c.st.layers = std::move(out);
+      selection_clear(c.st);
+      return op_finish(C, op, c, true);
+    }
+  }
+  /* BFA - end */
   insert_new_entry(
       c.st, g, RNA_int_get(op->ptr, "above_index"), true, RNA_boolean_get(op->ptr, "sibling"));
   return op_finish(C, op, c, true);
@@ -3341,6 +3804,55 @@ BFA_LAYER_OT(
     ed::image_layers::layer_merge_down_exec,
     0,
     ed::image_layers::layer_ops_poll)
+BFA_LAYER_OT(
+    OT_layer_merge_selected,
+    "IMAGE_OT_bfa_layer_merge_selected",
+    "Merge Selected Layers",
+    "Merge the selected layers into the lowest of them, blending them in stack order with their "
+    "blend modes and opacity. The merged layer keeps the name and the place of the lowest. Not "
+    "possible when one of them is locked",
+    ed::image_layers::layer_merge_selected_exec,
+    0,
+    ed::image_layers::layer_merge_selected_poll)
+static void OT_layer_key(wmOperatorType *ot)
+{
+  static const EnumPropertyItem items[] = {
+      {ed::image_layers::LAYER_KEY_DELETE, "DELETE", 0, "Delete", "Delete the selected layers"},
+      {ed::image_layers::LAYER_KEY_DUPLICATE, "DUPLICATE", 0, "Duplicate", "Duplicate the selected layers"},
+      {ed::image_layers::LAYER_KEY_GROUP, "GROUP", 0, "Group", "Group the selected layers"},
+      {ed::image_layers::LAYER_KEY_MERGE_SELECTED, "MERGE_SELECTED", 0, "Merge Selected", "Merge the selected layers"},
+      {ed::image_layers::LAYER_KEY_SELECT_ALL, "SELECT_ALL", 0, "Select All", "Select every layer"},
+      {ed::image_layers::LAYER_KEY_DESELECT_ALL, "DESELECT_ALL", 0, "Select None", "Deselect every layer"},
+      {0, nullptr, 0, nullptr, nullptr},
+  };
+  ot->name = "Layer Key";
+  ot->idname = "IMAGE_OT_bfa_layer_key";
+  ot->description = "Layer list actions for the keyboard: only active in View and Paint mode of a layered image";
+  ot->exec = ed::image_layers::layer_key_exec;
+  ot->poll = ed::image_layers::layer_key_poll;
+  ot->flag = OPTYPE_INTERNAL;
+  RNA_def_enum(ot->srna, "action", items, 0, "Action", "");
+  /* One name per action, so the keymap preferences list what the key does. */
+  ot->get_name = [](wmOperatorType *ot, PointerRNA *ptr) -> std::string {
+    if (ptr && RNA_struct_find_property(ptr, "action")) {
+      switch (RNA_enum_get(ptr, "action")) {
+        case ed::image_layers::LAYER_KEY_DELETE:
+          return "Delete Layers";
+        case ed::image_layers::LAYER_KEY_DUPLICATE:
+          return "Duplicate Layers";
+        case ed::image_layers::LAYER_KEY_GROUP:
+          return "Group Layers";
+        case ed::image_layers::LAYER_KEY_MERGE_SELECTED:
+          return "Merge Selected Layers";
+        case ed::image_layers::LAYER_KEY_SELECT_ALL:
+          return "Select All Layers";
+        default:
+          return "Deselect All Layers";
+      }
+    }
+    return ot->name;
+  };
+}
 BFA_LAYER_OT(OT_layer_move,
              "IMAGE_OT_bfa_layer_move",
              "Move Paint Layer",
@@ -3758,6 +4270,8 @@ void ed::image_layers::layer_ops_register()
   add(OT_layer_duplicate, "IMAGE_OT_bfa_layer_duplicate", true);
   add(OT_layer_delete, "IMAGE_OT_bfa_layer_delete", true);
   add(OT_layer_merge_down, "IMAGE_OT_bfa_layer_merge_down", true);
+  add(OT_layer_merge_selected, "IMAGE_OT_bfa_layer_merge_selected", false);
+  add(OT_layer_key, "IMAGE_OT_bfa_layer_key", false);
   ot = add(OT_layer_move, "IMAGE_OT_bfa_layer_move", true);
   RNA_def_int(ot->srna, "direction", 1, -1, 1, "Direction", "-1 down, 1 up", -1, 1);
   ot = add(OT_layer_set, "IMAGE_OT_bfa_layer_set", true);

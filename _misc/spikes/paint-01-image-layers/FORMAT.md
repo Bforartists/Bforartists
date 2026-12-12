@@ -214,8 +214,12 @@ Plain ID properties of the FLAT image (not of the `bfa_paint` group), none of th
 
 ## v1.7 optional layer key `selected` (round 9)
 
+Round 10 note: the operators on the selection (Delete, Duplicate, Move, New Group, Merge Selected) write the key too: Duplicate sets it on the copies (when
+more than one node was copied) and clears it on the sources, New Group and Merge Selected clear it on every entry, Delete leaves it on the survivors. The
+description an undo step stores is the whole group, so Ctrl+Z restores the keys with the rest. Nothing else about the key changed.
+
 `selected` (int 1, per layer or group entry, absent = not selected): the layer is selected in the layer list. The active layer counts as selected whatever the key says. A display state like `expanded`: it is not part of the signature, never
-marks the flat stale and has no undo step of its own (RNA `BfaPaintLayer.select`). Rewrites keep it; Duplicate copies it.
+marks the flat stale and has no undo step of its own (RNA `BfaPaintLayer.select`). Rewrites keep it; the copies made by Duplicate do not inherit it (round 10: they get it only as the new selection).
 
 ## RNA access (no mirror)
 

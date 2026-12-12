@@ -180,6 +180,11 @@ bool node_move(Stack &st, int from, int target, NodeDrop where);
 bool move_node_action(
     bContext *C, Image *flat, int from, int target, NodeDrop where, ReportList *reports);
 
+/** BFA - paint layers (round 10): the eye (\a lock false) or the lock (true) of the entry \a index was just changed by its
+ * button: when that entry is selected, copy its new state to every other selected entry (the layer tree calls this from
+ * the button, so the click stays one undo step). Does nothing for an entry that is not selected. */
+void selection_share_toggle(bContext *C, Image *flat, int index, bool lock);
+
 /** Update callback of every RNA property of the layers (rna_image_bfa_layers.cc): the stack
  * parameters changed, so the stored picture is out of date. Marks it, tags the image and requests
  * the lazy refresh. The undo step is the normal property undo of the UI button. */

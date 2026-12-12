@@ -95,6 +95,8 @@ def layer_entries():
         OperatorEntry("image.bfa_layer_duplicate", text="Duplicate Layer", icon='DUPLICATE'),
         OperatorEntry("image.bfa_layer_delete", text="Delete Layer", icon='DELETE'),
         OperatorEntry("image.bfa_layer_merge_down", text="Merge Down", icon='MERGE'),
+        # BFA - paint layers (round 10): merges the selected layers into the lowest of them (greyed below two selected).
+        OperatorEntry("image.bfa_layer_merge_selected", text="Merge Selected", icon='MERGE_AT_FIRST'),
     ]
 
 
@@ -198,6 +200,7 @@ class BFAPL_MT_layer_specials(Menu):
         layout.separator()
         _op(layout, "image.bfa_layer_duplicate", flat, text="Duplicate Layer", icon='DUPLICATE')
         _op(layout, "image.bfa_layer_merge_down", flat, text="Merge Down", icon='MERGE')
+        _op(layout, "image.bfa_layer_merge_selected", flat, text="Merge Selected", icon='MERGE_AT_FIRST')  # BFA - round 10
 
 
 class BFAPL_MT_layer_context_menu(Menu):
@@ -208,6 +211,7 @@ class BFAPL_MT_layer_context_menu(Menu):
         layout = self.layout
         layout.operator("image.bfa_layer_duplicate", text="Duplicate Layer", icon='DUPLICATE')
         layout.operator("image.bfa_layer_merge_down", text="Merge Down", icon='MERGE')
+        layout.operator("image.bfa_layer_merge_selected", text="Merge Selected", icon='MERGE_AT_FIRST')  # BFA - round 10
         layout.operator("image.bfa_layer_delete", text="Delete Layer", icon='DELETE')
 
 
@@ -247,6 +251,7 @@ def draw_layers(layout, context, flat):
     sub = col.column(align=True)
     _op(sub, "image.bfa_layer_duplicate", flat, icon='DUPLICATE')
     _op(sub, "image.bfa_layer_merge_down", flat, icon='MERGE')
+    _op(sub, "image.bfa_layer_merge_selected", flat, icon='MERGE_AT_FIRST')  # BFA - round 10 (see FINDINGS: fits at 8 rows)
 
     act = layers.active
     if act is None:
