@@ -159,7 +159,8 @@ def add_reference_layer(flat, pixels, name, tmp_dir):
     above = ref if ref >= 0 else prev_active
     try:
         bpy.ops.image.bfa_layer_new_from_image(image=flat.name, filepath=path, name=name, reference=True,
-                                               locked=True, above_index=above, make_active=False)
+                                               locked=True, above_index=above, make_active=False,
+                                               resample=True)   # Paint Over reference layers have the painting's size
     finally:
         if os.path.exists(path):
             os.remove(path)

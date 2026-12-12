@@ -466,6 +466,10 @@ bool seq_transform_check_overlap(Span<Strip *> transformed_strips);
 
 extern TransConvertTypeInfo TransConvertType_SequencerImage;
 
+/* BFA - paint layers: `transform_convert_bfa_image_layer.cc` (active layer of a layered image). */
+extern TransConvertTypeInfo TransConvertType_BfaImageLayer;
+/* BFA - end */
+
 /* `transform_convert_sequencer_retiming.cc` */
 
 extern TransConvertTypeInfo TransConvertType_SequencerRetiming;

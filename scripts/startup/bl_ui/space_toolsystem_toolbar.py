@@ -2847,7 +2847,78 @@ class _defs_image_generic:
 # BFA - paint layers: the "Transform Layer" tool of the Image Editor (View and Paint mode). It only enables
 # the cage gizmo IMAGE_GGT_bfa_layer_transform (image_bfa_layer_gizmo.cc) and shows the placement of the
 # active layer in the tool settings. If this class is lost the layer cage has no way to be switched on.
+def _layer_auto_apply_row(context, layout):
+    """The Auto Apply option of the layer transform tools: a checkbox left of its label (scene property of the Layers
+    add-on, stored as an ID property). Drawn only when the property is registered."""
+    scene = context.scene
+    if hasattr(scene, "bfa_layer_auto_apply"):
+        layout.use_property_split = False
+        layout.prop(scene, "bfa_layer_auto_apply", text="Auto Apply")
+
+
+def _layer_tool_settings(context, layout, _tool):
+    """Tool settings of Move, Rotate, Scale and Transform on a layer: placement fields, Auto Apply, Apply / Clear."""
+    image = getattr(context.space_data, "image", None)
+    layers = getattr(image, "bfa_layers", None)
+    act = layers.active if (layers is not None and layers.is_layered) else None
+    if act is None:
+        return
+    if act.is_group:
+        layout.label(text="Select a layer of a layered image")
+        return
+    _layer_auto_apply_row(context, layout)
+
+
 class _defs_image_layer_transform:
+
+    @ToolDef.from_fn
+    def translate_layer():
+        return dict(
+            idname="builtin.move",
+            label="Move",
+            icon="ops.transform.translate",
+            widget="IMAGE_GGT_gizmo2d_translate",
+            operator="transform.translate",
+            keymap="Image Editor Tool: Uv, Move",
+            draw_settings=_layer_tool_settings,
+        )
+
+    @ToolDef.from_fn
+    def rotate_layer():
+        return dict(
+            idname="builtin.rotate",
+            label="Rotate",
+            icon="ops.transform.rotate",
+            widget="IMAGE_GGT_gizmo2d_rotate",
+            operator="transform.rotate",
+            keymap="Image Editor Tool: Uv, Rotate",
+            draw_settings=_layer_tool_settings,
+        )
+
+    @ToolDef.from_fn
+    def scale_layer():
+        return dict(
+            idname="builtin.scale",
+            label="Scale",
+            icon="ops.transform.resize",
+            widget="IMAGE_GGT_gizmo2d_resize",
+            operator="transform.resize",
+            keymap="Image Editor Tool: Uv, Scale",
+            draw_settings=_layer_tool_settings,
+        )
+
+    @ToolDef.from_fn
+    def transform_all():
+        return dict(
+            idname="builtin.transform",
+            label="Transform",
+            description=(
+                "Supports any combination of grab, rotate, and scale at once"
+            ),
+            icon="ops.transform.transform",
+            widget="IMAGE_GGT_gizmo2d",
+            draw_settings=_layer_tool_settings,
+        )
 
     @ToolDef.from_fn
     def transform_layer():
@@ -2862,6 +2933,7 @@ class _defs_image_layer_transform:
             layout.prop(act, "offset", index=1, text="Offset Y")
             layout.prop(act, "scale", text="Scale")
             layout.prop(act, "rotation", text="Rotation")
+            _layer_auto_apply_row(context, layout)
             # Operators carry icons (stand-ins, see FINDINGS.md); the same operators are in the Layers
             # panel, the layer menu and the tool shelf.
             layout.separator()
@@ -3887,6 +3959,14 @@ class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
         ],
         'VIEW': [
             _defs_image_generic.sample,
+            # BFA - paint layers: Move / Rotate / Scale / Transform of the active layer of a layered image
+            # (the real transform system, C++: transform_convert_bfa_image_layer.cc) and the layer cage tool.
+            # On a plain image these four tools do nothing (the transform refuses).
+            _defs_image_layer_transform.translate_layer,
+            _defs_image_layer_transform.rotate_layer,
+            _defs_image_layer_transform.scale_layer,
+            _defs_image_layer_transform.transform_all,
+            # BFA - end
             # BFA - paint layers: layer cage tool, see _defs_image_layer_transform
             _defs_image_layer_transform.transform_layer,
             # BFA - end
@@ -3925,7 +4005,11 @@ class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
             _defs_texture_paint.fill,
             _defs_texture_paint.mask,
             None,
-            # BFA - paint layers: layer cage tool, see _defs_image_layer_transform
+            # BFA - paint layers: Move / Rotate / Scale / Transform of the active layer (see 'VIEW') and the cage tool
+            _defs_image_layer_transform.translate_layer,
+            _defs_image_layer_transform.rotate_layer,
+            _defs_image_layer_transform.scale_layer,
+            _defs_image_layer_transform.transform_all,
             _defs_image_layer_transform.transform_layer,
             None,
             # BFA - end

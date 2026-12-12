@@ -365,6 +365,15 @@ def gen():
         ref = over_ref(place_ref(spx, FW, FH, offset_x=want[0], offset_y=want[1], scale=want_s), below, 1.0)
         n_, m_ = cmp_px(pix(ef), ref, TOL_REF)
         T.check("add %dx%d: the picture equals the numpy placement of the unresampled image" % (sw, sh), ok and n_ == 0, "%d px off, max %.5f" % (n_, m_))
+    # resample=True (Paint Over reference layers) keeps the old behaviour: canvas size, no placement
+    rf, _b, _t = make_hand_stack("resamp", 64, 48)
+    sp.image = rf
+    rsrc = make_img("rsrc", 30, 90)
+    set_pix(rsrc, top_pattern(30, 90))
+    op("bfa_layer_new_from_image", _flat=rf.name, source=rsrc.name, resample=True)
+    rt = describe(rf)["layers"][-1]
+    T.check("resample=True: layer image has the canvas size and no placement", tuple(layer_img(rf, len(describe(rf)["layers"]) - 1).size) == (FW, FH) and
+            rt[7] == 0 and rt[8] == 0 and rt[9] == 1.0 and rt[14] == 1.0, (rt[7], rt[8], rt[9], rt[14]))
     # ---- format / compatibility of scale_y (FORMAT.md v1.4)
     fc, _b, _t = make_hand_stack("compat", 64, 48, dict(scale=0.9))          # an old file: no scale_y key
     sp.image = fc

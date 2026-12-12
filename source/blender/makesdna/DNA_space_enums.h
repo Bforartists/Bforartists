@@ -869,6 +869,10 @@ enum eSpaceImage_Gizmo_Flag : char {
   SI_GIZMO_HIDE = (1 << 0),
   SI_GIZMO_HIDE_NAVIGATE = (1 << 1),
   SI_GIZMO_HIDE_ACTIVE_NODE = (1 << 2),
+  /* BFA - paint layers: tool gizmos only, like #SEQ_GIZMO_HIDE_TOOL (a new bit of the existing flag
+   * byte, no struct change). */
+  SI_GIZMO_HIDE_TOOL = (1 << 3),
+  /* BFA - end */
 };
 ENUM_OPERATORS(eSpaceImage_Gizmo_Flag)
 

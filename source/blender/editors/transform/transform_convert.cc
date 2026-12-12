@@ -33,6 +33,7 @@
 #include "BKE_object_types.hh"
 #include "BKE_scene.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_particle.hh"
 #include "ED_screen.hh"
 #include "ED_screen_types.hh"
@@ -932,6 +933,13 @@ static TransConvertTypeInfo *convert_type_get(const TransInfo *t, Object **r_obj
     return nullptr;
   }
   if (t->spacetype == SPACE_IMAGE) {
+    /* BFA - paint layers: View / Paint mode of a layered image transforms the active layer. Chosen
+     * before the UV type so that a transform there never moves UVs (a mesh may be in Edit Mode).
+     * Lost: Move / Rotate / Scale do nothing in View / Paint mode, or move UVs. */
+    if (ed::image_layers::layer_transform_context(t->context)) {
+      return &TransConvertType_BfaImageLayer;
+    }
+    /* BFA - end */
     if (t->options & CTX_MASK) {
       return &TransConvertType_Mask;
     }
@@ -1111,6 +1119,11 @@ void create_trans_data(bContext *C, TransInfo *t)
     else if (t->data_type == &TransConvertType_SequencerImage) {
       t->obedit_type = -1;
     }
+    /* BFA - paint layers: no edit mode data (the mesh may be in Edit Mode behind the image). */
+    else if (t->data_type == &TransConvertType_BfaImageLayer) {
+      t->obedit_type = -1;
+    }
+    /* BFA - end */
     else if (t->data_type == &TransConvertType_NLA) {
       t->obedit_type = -1;
     }

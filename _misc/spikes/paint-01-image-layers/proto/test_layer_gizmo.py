@@ -140,6 +140,11 @@ def drag(points, release=True, hold_between=0.05, **mod):
     """Generator: mouse move to points[0], press, move through the rest, release. Real events. `mod` = modifier
     keywords of event_simulate (shift=True ...), sent with every event of the drag."""
     x, y = points[0]
+    if mod.get("shift"):
+        # The Shift KEY event first, as a real keyboard sends it: modifier flags on the mouse events alone do not reach the
+        # cage's modal (measured: the corner scaled non-uniformly although every event carried Shift).
+        ev('LEFT_SHIFT', 'PRESS', x, y, **mod)
+        yield 0.2
     ev('MOUSEMOVE', 'NOTHING', x, y, **mod)
     yield 0.25
     ev('MOUSEMOVE', 'NOTHING', x + 0.0, y + 0.0, **mod)
@@ -151,6 +156,9 @@ def drag(points, release=True, hold_between=0.05, **mod):
         yield hold_between
     if release:
         ev('LEFTMOUSE', 'RELEASE', x, y, **mod)
+        if mod.get("shift"):
+            yield 0.15
+            ev('LEFT_SHIFT', 'RELEASE', x, y)
         yield 0.3
 
 
@@ -398,10 +406,7 @@ def gen():
     v1 = values()
     pivot = to_window(*bl_canvas)
     expect = v0["s"] * math.hypot(p_end[0] - pivot[0], p_end[1] - pivot[1]) / math.hypot(path[k][0] - pivot[0], path[k][1] - pivot[1])
-    T.check("scale (corner handle, Shift): both scales nearly equal (bound 8 pct, see comment) (%.4f, %.4f)" % (v1["s"], v1["sy"]), abs(v1["s"] / v0["s"] - v1["sy"] / v0["sy"]) < 0.08)
-    # NOT proven exact: the cage makes both factors equal while Shift is down, the simulated Shift of event_simulate does not seem to
-    # reach every modal event (measured 0.923 / 0.961 from 0.8, factors 1.154 vs 1.201, 4.6 % apart). The 8 % bound only says the drag
-    # is nearly uniform; a pure corner drag without Shift (next test) changes one factor by 29 % and the other by 3 %.
+    T.check("scale (corner handle, Shift): both scales scaled by the same factor (%.4f, %.4f)" % (v1["s"], v1["sy"]), abs(v1["s"] / v0["s"] - v1["sy"] / v0["sy"]) < 1e-3)
     T.check("scale (corner handle): scale %.3f -> %.3f, expected %.3f (distance to the opposite corner, from the drag start point)" % (v0["s"], v1["s"], expect),
             abs(v1["s"] - expect) / expect < 0.04)
     T.check("scale: rotation unchanged", abs(v1["r"] - v0["r"]) < 1e-4)
@@ -644,7 +649,7 @@ def gen():
                      ("bfa_layer_new", {}), ("bfa_layer_transform_clear", dict(index=3))):
         refused[name] = err_of2(lambda: op(name, "g_three", **kw))
     T.check("layer operators are refused while the cage is dragged: %s" % {k: (v or "RAN")[:60] for k, v in refused.items()},
-            all(v is not None and "transform drag" in v for v in refused.values()))
+            all(v is not None and "Finish the transform" in v for v in refused.values()))
     ev('ESC', 'PRESS', x, y)
     yield 0.1
     ev('ESC', 'RELEASE', x, y)

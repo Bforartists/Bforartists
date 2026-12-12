@@ -29,6 +29,7 @@
 #include "IMB_imbuf_types.hh"
 
 #include "ED_image.hh" /* own include */
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_mesh.hh"
 #include "ED_screen.hh"
 #include "ED_uvedit.hh"
@@ -575,8 +576,11 @@ bool ED_space_image_maskedit_mask_visible_splines_poll(bContext *C)
 
 bool ED_space_image_cursor_poll(bContext *C)
 {
+  /* BFA - paint layers: the 2D cursor can be placed in View mode of a layered image (pivot and snap
+   * target of layer transforms). Lost: `uv.cursor_set` refuses there. */
   return ED_operator_uvedit_space_image(C) || ED_space_image_maskedit_poll(C) ||
-         ED_space_image_paint_curve(C);
+         ED_space_image_paint_curve(C) || ed::image_layers::layer_cursor_context(C);
+  /* BFA - end */
 }
 
 bool ED_space_image_region_cursor_poll(bContext *C)

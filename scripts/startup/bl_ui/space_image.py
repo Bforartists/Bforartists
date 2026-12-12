@@ -1139,7 +1139,12 @@ class IMAGE_HT_header(Header):
         sima = context.space_data
         show_uvedit = sima.show_uvedit
 
-        if show_uvedit:
+        # BFA - paint layers: the pivot menu (bounding box centre / 2D cursor) also for the transform tools of a
+        # layered image in View and Paint mode. Lost: no way to pick the 2D cursor as the pivot of a layer transform.
+        layers = getattr(sima.image, "bfa_layers", None)
+        show_layer_pivot = (sima.mode in {'VIEW', 'PAINT'} and layers is not None and layers.is_layered)
+        # BFA - end
+        if show_uvedit or show_layer_pivot:
             layout.prop(sima, "pivot_point", icon_only=True)
 
         if show_uvedit:
@@ -2028,6 +2033,7 @@ class IMAGE_PT_gizmo_display(Panel):
         col.active = view.show_gizmo
         colsub = col.column()
         colsub.prop(view, "show_gizmo_navigate", text="Navigate")
+        colsub.prop(view, "show_gizmo_tool", text="Active Tools")  # BFA - paint layers, as in the Sequencer popover
 
         image = view.image
         # BFA - read `mode`, `ui_mode` has no UV item and warns when read in the UV Editor.

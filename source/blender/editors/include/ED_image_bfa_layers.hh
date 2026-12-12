@@ -349,6 +349,64 @@ bool layer_gizmo_tweaking();
  * object mode (Edit Mode picks another undo type for a plain ED_undo_push). */
 void push_property_step(bContext *C, const char *name);
 
+/**
+ * The active layer of the Image Editor seen by the real transform system (Move / Rotate / Scale,
+ * `transform.translate / rotate / resize`) and by the 2D gizmo groups. Placement values are what
+ * the RNA properties of #BfaPaintLayer read (offset in canvas pixels, scale X / Y, rotation in
+ * radians), \a idp the layer's own IDProperty group (its identity, see #layer_index_of_group).
+ */
+struct TransformTarget {
+  Image *flat = nullptr;
+  int index = -1;
+  IDProperty *idp = nullptr;
+  float layer_size[2] = {1.0f, 1.0f};
+  float canvas_size[2] = {1.0f, 1.0f};
+  float offset[2] = {0.0f, 0.0f};
+  float scale[2] = {1.0f, 1.0f};
+  float rotation = 0.0f;
+};
+
+/** Is the Image Editor of \a C in View or Paint mode with a layered image: the transform system
+ * then works on the layer, never on UVs. False in UV and Mask mode and for plain images. */
+bool layer_transform_context(const bContext *C);
+
+/** View mode (not Paint: Alt+RMB belongs to the brush stencil there) of a layered image: the 2D
+ * cursor may be placed (`uv.cursor_set`) to be the pivot and the target of the snap operators. */
+bool layer_cursor_context(const bContext *C);
+
+/** The layer a transform would move. False (with \a r_reason) when it must not be transformed:
+ * a group, a locked or hidden layer (also through its groups), no image. */
+bool layer_transform_target(const bContext *C, TransformTarget &r_target, const char **r_reason);
+
+/** Corners of the placed layer in canvas pixels (lower left first, counter clockwise). */
+void layer_transform_corners(const TransformTarget &target, float r_corners[4][2]);
+
+/** Write placement values to the target layer (RNA, found again by identity) and tag the stored
+ * picture out of date. Does nothing when the layer is gone. No undo step. */
+void layer_transform_write(bContext *C,
+                           const TransformTarget &target,
+                           const float offset[2],
+                           const float scale[2],
+                           float rotation);
+
+/** While true the layer operators refuse ("Finish the transform first"): set by the transform
+ * conversion for the whole length of a Move / Rotate / Scale. */
+void layer_transform_running_set(bool running);
+
+/** Prepare the ONE undo step of a finished transform: starts a layer undo step that the
+ * generic undo push of the finished operator completes (with Auto Apply the apply is done here and
+ * recorded in that step). Needed because that push picks its undo
+ * type from the context, and in Edit Mode that is the edit mesh type, which does not store layer
+ * properties. Call only when the operator is about to finish and push (never on cancel). */
+void layer_transform_undo_begin(bContext *C, const char *name);
+
+/** The "Auto Apply" option of the transform tools (scene ID property `bfa_layer_auto_apply`). */
+bool layer_auto_apply_enabled(const bContext *C);
+
+/** End of a transform that wrote its values without an operator (the cage drag): applies the
+ * transform when Auto Apply is on, and pushes the ONE undo step (pixels and values). */
+void layer_transform_finish(bContext *C, const char *name);
+
 /** Remember that a tree row was just activated by a click or a press (see #move_node_action). */
 void note_row_activation();
 

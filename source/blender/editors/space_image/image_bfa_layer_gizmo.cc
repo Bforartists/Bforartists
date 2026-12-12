@@ -151,7 +151,9 @@ bool layer_target_get(const bContext *C, Image **r_flat, int *r_index, Image **r
     /* UV edit and Mask mode have their own gizmos (IMAGE_GGT_gizmo2d*). */
     return false;
   }
-  if (sima->gizmo_flag & SI_GIZMO_HIDE) {
+  /* The header's gizmo toggle (all gizmos) and its "Active Tools" entry (tool gizmos): without the
+   * poll an invisible cage would still be hit. */
+  if (sima->gizmo_flag & (SI_GIZMO_HIDE | SI_GIZMO_HIDE_TOOL)) {
     return false;
   }
   Image *flat = ED_space_image(sima);
@@ -458,7 +460,7 @@ void layer_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
     if (offset[0] != group->start[0] || offset[1] != group->start[1] ||
         scale[0] != group->start[2] || rotation != group->start[3] || scale[1] != group->start[4])
     {
-      layers::push_property_step(const_cast<bContext *>(C), "Transform Layer");
+      layers::layer_transform_finish(const_cast<bContext *>(C), "Transform Layer");
     }
   }
   layer_update_state(C, gzgroup);

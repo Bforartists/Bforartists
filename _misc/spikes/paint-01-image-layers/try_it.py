@@ -32,8 +32,12 @@ WHAT TO CLICK
                                compositor effect follow through the picture). Add Image as Layer (or drop a picture of another
                                shape) keeps the picture's own aspect, centred, scaled down only when larger than the canvas.
                                The 2D cursor shows in View mode of a layered image; Layers menu > Layer to Cursor / Cursor to
-                               Layer snap the layer to it. NOT in this round: G / R / S and the Move / Rotate / Scale tools
-                               (see FINDINGS.md, round 2)
+                               Layer snap the layer to it. Tool bar > Move / Rotate / Scale / Transform (keys W / E / R)
+                               work on the active layer like in the UV Editor: arrows, ring, scale boxes, X / Y constraint keys, typed
+                               values (0.1 = a tenth of the canvas), Esc, one Ctrl+Z per transform; the header's pivot menu has "2D Cursor"
+                               (place it with Alt+RMB in View mode, or Layers menu > Cursor to Layer). The tool settings show "Auto Apply":
+                               when on, a finished transform is applied at once (resamples the pixels, crops what leaves the canvas, one
+                               Ctrl+Z undoes it). The header's gizmo toggle and "Active Tools" entry hide all these gizmos.
  Paint Over (Image Editor header)
    Menu "Paint Over" (next to Image / Brush)           every Paint Over operator, in two groups: From 3D and Back to 3D.
                                                        Works with the sidebar and tool shelf closed

@@ -4369,7 +4369,17 @@ keyconfig_data = \
  ("Image",
   {"space_type": 'IMAGE_EDITOR', "region_type": 'WINDOW'},
   {"items":
-   [("image.view_all", {"type": 'HOME', "value": 'PRESS'}, None),
+   [
+   # BFA - paint layers: W / E / R pick Move / Rotate / Scale for the active layer of a layered image in View and
+   # Paint mode, the same keys as in the UV Editor keymap (same tools, so no conflict there). No key of the
+   # Image, Image Generic or Image Paint keymaps uses a plain W, E or R. Lost: no tool keys for layers.
+   ("wm.tool_set_by_id", {"type": 'W', "value": 'PRESS'}, {"properties": [("name", 'builtin.move')]}),
+   ("wm.tool_set_by_id", {"type": 'E', "value": 'PRESS'}, {"properties": [("name", 'builtin.rotate')]}),
+   ("wm.tool_set_by_id", {"type": 'R', "value": 'PRESS'}, {"properties": [("name", 'builtin.scale')]}),
+   # Alt+RMB places the 2D cursor like in the UV Editor (the poll allows it in View mode of a layered image only)
+   ("uv.cursor_set", {"type": 'RIGHTMOUSE', "value": 'PRESS', "alt": True}, None),
+   # BFA - end
+    ("image.view_all", {"type": 'HOME', "value": 'PRESS'}, None),
     ("image.view_all",
      {"type": 'HOME', "value": 'PRESS', "shift": True},
      {"properties":

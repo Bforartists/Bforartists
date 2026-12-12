@@ -70,6 +70,7 @@
 
 #include "DNA_ID.h"
 #include "DNA_image_types.h"
+#include "DNA_scene_types.h"
 #include "DNA_space_types.h"
 #include "DNA_windowmanager_types.h"
 
@@ -85,6 +86,7 @@
 
 #include "RNA_access.hh"
 #include "RNA_define.hh"
+#include "RNA_prototypes.hh"
 
 #include "WM_api.hh"
 #include "WM_types.hh"
@@ -315,6 +317,8 @@ struct LayerOpStep {
 };
 
 static const UndoType *g_layer_undo_type = nullptr;
+/** True while a Move / Rotate / Scale of the active layer runs (see layer_transform_running_set). */
+static bool g_transform_running = false;
 
 struct Pending {
   std::string name;
@@ -521,8 +525,8 @@ static bool layer_ops_poll(bContext *C)
 {
   /* BFA - paint layers: not while the layer cage is being dragged (the drag addresses its layer by
    * identity, a delete or reorder in between would still be survivable, but one drag is one step). */
-  if (layer_gizmo_tweaking()) {
-    CTX_wm_operator_poll_msg_set(C, "Finish the transform drag first");
+  if (layer_gizmo_tweaking() || g_transform_running) {
+    CTX_wm_operator_poll_msg_set(C, "Finish the transform first");
     return false;
   }
   return !undo_step_busy(C);
@@ -533,6 +537,147 @@ void push_property_step(bContext *C, const char *name)
   Impl none;
   push_step(C, name, none);
 }
+
+/* -------------------------------------------------------------------- */
+/** \name Layer transform (real transform system)
+ * \{ */
+
+static bool px_size_of(Image *image, int &r_w, int &r_h, bool &r_float)
+{
+  ImBuf *ibuf = BKE_image_acquire_ibuf(image, nullptr, nullptr);
+  const bool ok = ibuf != nullptr && ibuf->x > 0 && ibuf->y > 0;
+  if (ok) {
+    r_w = ibuf->x;
+    r_h = ibuf->y;
+    r_float = ibuf->float_data() != nullptr;
+  }
+  BKE_image_release_ibuf(image, ibuf, nullptr);
+  return ok;
+}
+
+void layer_transform_running_set(const bool running)
+{
+  g_transform_running = running;
+}
+
+bool layer_transform_context(const bContext *C)
+{
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr || !ELEM(sima->mode, SI_MODE_VIEW, SI_MODE_PAINT)) {
+    return false;
+  }
+  const Image *flat = ED_space_image(sima);
+  return flat != nullptr && is_layered(flat);
+}
+
+bool layer_cursor_context(const bContext *C)
+{
+  const SpaceImage *sima = CTX_wm_space_image(C);
+  return sima != nullptr && sima->mode == SI_MODE_VIEW && layer_transform_context(C);
+}
+
+bool layer_transform_target(const bContext *C, TransformTarget &r_target, const char **r_reason)
+{
+  *r_reason = nullptr;
+  if (!layer_transform_context(C)) {
+    *r_reason = "Not a layered image";
+    return false;
+  }
+  SpaceImage *sima = CTX_wm_space_image(C);
+  Image *flat = ED_space_image(sima);
+  if (ID_IS_LINKED(&flat->id)) {
+    *r_reason = "The image is linked";
+    return false;
+  }
+  if (flat->source == IMA_SRC_VIEWER || ELEM(flat->type, IMA_TYPE_R_RESULT, IMA_TYPE_COMPOSITE)) {
+    *r_reason = "Render results and viewers have no layers";
+    return false;
+  }
+  Stack st;
+  if (!stack_read(flat, st) || st.active < 0 || st.active >= int(st.layers.size())) {
+    *r_reason = "Not a layered image";
+    return false;
+  }
+  const Layer &l = st.layers[st.active];
+  if (l.is_group) {
+    *r_reason = "Select a layer: groups cannot be transformed yet";
+    return false;
+  }
+  if (l.image == nullptr || l.image == flat) {
+    *r_reason = "The layer has no image";
+    return false;
+  }
+  const EffectiveParams eff = st.effective_params()[st.active];
+  if (eff.locked) {
+    *r_reason = "The layer is locked";
+    return false;
+  }
+  if (!eff.visible) {
+    *r_reason = "The layer is hidden";
+    return false;
+  }
+  int fw, fh, lw, lh;
+  bool f_float, l_float;
+  if (!px_size_of(flat, fw, fh, f_float) || !px_size_of(l.image, lw, lh, l_float)) {
+    *r_reason = "The image has no pixels";
+    return false;
+  }
+  r_target.flat = flat;
+  r_target.index = st.active;
+  r_target.idp = layer_group_at(flat, st.active);
+  r_target.layer_size[0] = float(lw);
+  r_target.layer_size[1] = float(lh);
+  r_target.canvas_size[0] = float(fw);
+  r_target.canvas_size[1] = float(fh);
+  r_target.offset[0] = l.offset_x;
+  r_target.offset[1] = l.offset_y;
+  r_target.scale[0] = l.scale;
+  r_target.scale[1] = l.scale_y;
+  r_target.rotation = l.rotation;
+  return r_target.idp != nullptr;
+}
+
+void layer_transform_corners(const TransformTarget &t, float r_corners[4][2])
+{
+  const float cx = 0.5f * t.layer_size[0] + t.offset[0];
+  const float cy = 0.5f * t.layer_size[1] + t.offset[1];
+  const float c = std::cos(t.rotation), s = std::sin(t.rotation);
+  const float sx[4] = {-1.0f, 1.0f, 1.0f, -1.0f};
+  const float sy[4] = {-1.0f, -1.0f, 1.0f, 1.0f};
+  for (int i = 0; i < 4; i++) {
+    const float lx = sx[i] * 0.5f * t.layer_size[0] * t.scale[0];
+    const float ly = sy[i] * 0.5f * t.layer_size[1] * t.scale[1];
+    r_corners[i][0] = cx + c * lx - s * ly;
+    r_corners[i][1] = cy + s * lx + c * ly;
+  }
+}
+
+void layer_transform_write(bContext *C,
+                           const TransformTarget &target,
+                           const float offset[2],
+                           const float scale[2],
+                           const float rotation)
+{
+  if (target.flat == nullptr || target.idp == nullptr) {
+    return;
+  }
+  Main *bmain = CTX_data_main(C);
+  bool alive = false;
+  for (Image &im : bmain->images) {
+    alive = alive || &im == target.flat;
+  }
+  if (!alive || layer_index_of_group(target.flat, target.idp) < 0) {
+    return;
+  }
+  PointerRNA ptr = RNA_pointer_create_discrete(&target.flat->id, RNA_BfaPaintLayer, target.idp);
+  RNA_float_set_array(&ptr, "offset", offset);
+  RNA_float_set_array(&ptr, "scale", scale);
+  RNA_float_set(&ptr, "rotation", rotation);
+  layers_property_changed(C, target.flat);
+  WM_event_add_notifier(C, NC_IMAGE | ND_DISPLAY, target.flat);
+}
+
+/** \} */
 
 /* Time of the last click-activation of a tree row (#note_row_activation), see move_node_action. */
 static double g_last_row_activation = -1.0;
@@ -551,8 +696,8 @@ static bool op_begin(bContext *C, wmOperator *op, OpCtx &c, const bool need_laye
     BKE_report(op->reports, RPT_ERROR, "Finish the running stroke or tool first");
     return false;
   }
-  if (layer_gizmo_tweaking()) {
-    BKE_report(op->reports, RPT_ERROR, "Finish the transform drag first");
+  if (layer_gizmo_tweaking() || g_transform_running) {
+    BKE_report(op->reports, RPT_ERROR, "Finish the transform first");
     return false;
   }
   c.bmain = CTX_data_main(C);
@@ -1008,7 +1153,11 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
     }
     BKE_image_release_ibuf(src, sb, nullptr);
   }
-  Image *im = new_layer_image(c.bmain, c.flat, name, src_w, src_h);
+  /* `resample` (Paint Over reference layers: the picture must have the size of the painting) keeps the
+   * old behaviour, nearest neighbour to the canvas size. */
+  const bool resample = RNA_boolean_get(op->ptr, "resample");
+  Image *im = resample ? new_layer_image(c.bmain, c.flat, name) :
+                         new_layer_image(c.bmain, c.flat, name, src_w, src_h);
   /* BFA - end */
   if (im == nullptr) {
     if (tmp_loaded) {
@@ -1020,7 +1169,7 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
   const char *err = nullptr;
   const bool src_float = image_is_float(src);
   const bool dst_float = image_is_float(c.flat);
-  const bool copied = copy_pixels(im, src, false, &err, true);
+  const bool copied = copy_pixels(im, src, resample, &err, true);
   if (tmp_loaded) {
     BKE_id_delete(c.bmain, tmp_loaded);
   }
@@ -1050,7 +1199,7 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
      * smaller one stays 1:1. No resampling: offset and scale of the layer transform. */
     int fw = 0, fh = 0;
     bool f_float;
-    if (image_size_type_early(c.flat, fw, fh, f_float) && (src_w != fw || src_h != fh)) {
+    if (!resample && image_size_type_early(c.flat, fw, fh, f_float) && (src_w != fw || src_h != fh)) {
       e.offset_x = 0.5f * float(fw - src_w);
       e.offset_y = 0.5f * float(fh - src_h);
       if (src_w > fw || src_h > fh) {
@@ -1820,26 +1969,21 @@ static bool transform_target_ok(wmOperator *op, const OpCtx &c, const int i)
 
 /** Replace the placement of the layer by its pixels: the layer image gets the size of the picture
  * and holds what the picture shows of the layer, offset, scale and rotation go back to identity. */
-static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
+static bool apply_core(ReportList *reports, OpCtx &c, const int i)
 {
-  OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
-    return OPERATOR_CANCELLED;
-  }
   Layer &e = c.st.layers[i];
   int fw, fh, lw, lh;
   bool f_float, l_float;
   if (!image_size_type(c.flat, fw, fh, f_float) || !image_size_type(e.image, lw, lh, l_float)) {
-    BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
-    return OPERATOR_CANCELLED;
+    BKE_report(reports, RPT_ERROR, "The image has no pixels");
+    return false;
   }
   if (f_float != l_float) {
-    BKE_report(op->reports,
+    BKE_report(reports,
                RPT_ERROR,
                "The layer is 8-bit and the image is float (or the other way round): it cannot be "
                "resampled");
-    return OPERATOR_CANCELLED;
+    return false;
   }
   /* A layer image that another layer or another painting uses (Image.copy() shares them) is never
    * written in place: the other user would change silently and be transformed twice. This stack
@@ -1847,8 +1991,8 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
   const bool shared = layer_image_shared(c, i);
   const bool resize = (lw != fw || lh != fh) || shared;
   if (!resize && !e.has_transform()) {
-    BKE_report(op->reports, RPT_INFO, "The layer has no transform to apply");
-    return OPERATOR_CANCELLED;
+    BKE_report(reports, RPT_INFO, "The layer has no transform to apply");
+    return false;
   }
   const char *err = nullptr;
   if (!resize) {
@@ -1856,8 +2000,8 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
     Image *im = e.image;
     c.undo.add_modified(im);
     if (!resample_layer_to_canvas(c.flat, e, im, &err)) {
-      BKE_report(op->reports, RPT_ERROR, err ? err : "Cannot apply the transform");
-      return OPERATOR_CANCELLED;
+      BKE_report(reports, RPT_ERROR, err ? err : "Cannot apply the transform");
+      return false;
     }
   }
   else {
@@ -1866,13 +2010,13 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
     Image *old = e.image;
     Image *fresh = new_layer_image(c.bmain, c.flat, e.name);
     if (fresh == nullptr) {
-      BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
-      return OPERATOR_CANCELLED;
+      BKE_report(reports, RPT_ERROR, "The image has no pixels");
+      return false;
     }
     if (!resample_layer_to_canvas(c.flat, e, fresh, &err)) {
       BKE_id_delete(c.bmain, fresh);
-      BKE_report(op->reports, RPT_ERROR, err ? err : "Cannot apply the transform");
-      return OPERATOR_CANCELLED;
+      BKE_report(reports, RPT_ERROR, err ? err : "Cannot apply the transform");
+      return false;
     }
     const std::string old_name = old->id.name + 2;
     c.undo.add_modified(old); /* its pixels go to the undo step before it is freed */
@@ -1900,13 +2044,100 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
                         c.undo.recs.end());
     }
     c.undo.add_created(fresh);
-    return op_finish(C, op, c, true);
+    return true;
   }
   e.offset_x = e.offset_y = 0.0f;
   e.scale = e.scale_y = 1.0f;
   e.rotation = 0.0f;
+  return true;
+}
+
+static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  if (!apply_core(op->reports, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
   return op_finish(C, op, c, true);
 }
+
+/* -------------------------------------------------------------------- */
+/** \name Auto Apply of the transform tools
+ *
+ * Option of the Move / Rotate / Scale and cage tools: a finished transform is applied at once (the
+ * code of Apply Transform), as part of the same undo step. Stored as the ID property
+ * `bfa_layer_auto_apply` of the scene (registered as `Scene.bfa_layer_auto_apply` by the Layers
+ * add-on), so it survives save and load without a DNA change.
+ * \{ */
+
+bool layer_auto_apply_enabled(const bContext *C)
+{
+  const Scene *scene = CTX_data_scene(C);
+  if (scene == nullptr || scene->id.system_properties == nullptr) {
+    return false;
+  }
+  const IDProperty *p = IDP_GetPropertyFromGroup_null(scene->id.system_properties, "bfa_layer_auto_apply");
+  return p != nullptr && ELEM(p->type, IDP_INT, IDP_BOOLEAN) && IDP_int_or_bool_get(p) != 0;
+}
+
+/** Applies the transform of the active layer of the Image Editor, records the pixels in \a r_undo.
+ * False (reported, nothing changed) when there is nothing to apply or it cannot be applied. */
+static bool auto_apply_active(bContext *C, OpCtx &c)
+{
+  SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr) {
+    return false;
+  }
+  c.bmain = CTX_data_main(C);
+  c.flat = ED_space_image(sima);
+  if (c.flat == nullptr || !stack_read(c.flat, c.st) || c.st.active < 0 ||
+      c.st.active >= int(c.st.layers.size()))
+  {
+    return false;
+  }
+  if (!c.st.layers[c.st.active].has_transform()) {
+    return false;
+  }
+  if (!apply_core(CTX_wm_reports(C), c, c.st.active)) {
+    return false;
+  }
+  stack_write(c.flat, c.st);
+  mark_out_of_date(c.flat);
+  DEG_id_tag_update(&c.flat->id, 0);
+  WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
+  request_lazy_refresh(C);
+  return true;
+}
+
+void layer_transform_undo_begin(bContext *C, const char *name)
+{
+  UndoStack *ustack = ED_undo_stack_get();
+  if (ustack == nullptr || g_layer_undo_type == nullptr || ustack->step_init != nullptr) {
+    return;
+  }
+  OpCtx c;
+  const bool applied = layer_auto_apply_enabled(C) && auto_apply_active(C, c);
+  UndoStep *us = BKE_undosys_step_push_init_with_type(ustack, C, name, g_layer_undo_type);
+  LayerOpStep *ls = reinterpret_cast<LayerOpStep *>(us);
+  *ls->impl = applied ? std::move(c.undo) : Impl();
+}
+
+void layer_transform_finish(bContext *C, const char *name)
+{
+  OpCtx c;
+  if (layer_auto_apply_enabled(C) && auto_apply_active(C, c)) {
+    push_step(C, name, c.undo);
+  }
+  else {
+    push_property_step(C, name);
+  }
+}
+
+/** \} */
 
 /** Back to the default placement, nothing is resampled. */
 static wmOperatorStatus layer_transform_clear_exec(bContext *C, wmOperator *op)
@@ -2593,6 +2824,12 @@ void ed::image_layers::layer_ops_register()
   add(OT_layer_new, "IMAGE_OT_bfa_layer_new", false);
   ot = add(OT_layer_new_from_image, "IMAGE_OT_bfa_layer_new_from_image", false);
   RNA_def_string(ot->srna, "source", nullptr, MAX_ID_NAME, "Source", "Name of the image to copy");
+  RNA_def_boolean(ot->srna,
+                  "resample",
+                  false,
+                  "Resample",
+                  "Resample the picture to the size of the image (nearest neighbour) instead of keeping "
+                  "its own size and placing it by the layer transform");
   RNA_def_string_file_path(ot->srna,
                            "filepath",
                            nullptr,
