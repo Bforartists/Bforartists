@@ -9,21 +9,24 @@ Needs the prototype build (native stroke redirect, GPU stack drawing, image.bfa_
 prototype add-ons from the source folders without installing them. Narrow area: the 3D View in camera view (a cube, a
 sphere, a floor; F12 was already pressed for you). Wide area: the Image Editor in paint mode with the demo painting
 "Matte_01" (seven layers and one group, "Landscape", made through the native operators; "Badge" is a small turned layer for the Transform Layer tool), the sidebar tab "Layers" and the tool shelf tab
-"Paint Over" (click the tab strip at the left edge of the Image Editor once).
+"Layer" (click the tab strip at the left edge of the Image Editor once).
 
 WHAT TO CLICK
- Layers (Image Editor sidebar > Layers, or the Layers button in the header)
+ Layers (Image Editor sidebar > Layers, or the layer dropdown in the middle of the header)
    The list                    like the Grease Pencil layers: click selects, double click renames, the three icons at
                                the right are reference, visible and locked. The group "Landscape" holds Hills and Trees;
                                its arrow opens and closes it. Drag a row to reorder, drop it on a group to move it in
-   + / - / group / arrows      new layer, delete, new group, move up and down; the dropdown has duplicate, merge down,
-                               add image, flatten to plain image, export / import OpenRaster
+   + / - / group / arrows      new layer, delete, new group, move up and down; under them Duplicate and Merge Down; the
+                               small dropdown has Move to Top / Bottom, Duplicate and Merge Down (like the Grease Pencil one).
+                               Everything else (Transform, Snap, Add Image as Layer, the Paint Over operators) is in the header
+                               menu "Layer" and the tool shelf tab "Layer"; Flatten to Image, Convert to Layered Image, Import /
+                               Export OpenRaster and New Layered are in the Image menu
    Blend Mode, Opacity         per layer or group (a group's opacity multiplies into its layers). Under them a Depth row
                                shows up once the painting is sent As Planes or By Depth (0 = automatic)
    Paint with the brush        the active layer is the one highlighted in the list; Ctrl+Z undoes a stroke
    Transform Layer tool        tool bar > "Transform Layer" (View or Paint mode), click the layer "Badge" in the list: a cage
                                shows. Drag the centre handle to move, a corner to scale, the dot above it to rotate; Esc
-                               cancels a drag, one Ctrl+Z undoes a whole drag. Apply Transform (tool settings, Layers menu,
+                               cancels a drag, one Ctrl+Z undoes a whole drag. Apply Transform (tool settings, Layer menu > Transform,
                                sidebar Layers > Transform) bakes it so you can paint on the layer; Clear Transform undoes it
                                ROUND 2 (needs the round 2 build): the cage now scales non-uniformly: an edge handle scales one
                                axis, a corner both (Shift = keep the aspect). Fit to Canvas has a Stretch mode. Select "Badge",
@@ -31,50 +34,45 @@ WHAT TO CLICK
                                at once, Apply is not needed (also By Depth in the compositor; Send to Camera and the plain
                                compositor effect follow through the picture). Add Image as Layer (or drop a picture of another
                                shape) keeps the picture's own aspect, centred, scaled down only when larger than the canvas.
-                               The 2D cursor shows in View mode of a layered image; Layers menu > Layer to Cursor / Cursor to
+                               The 2D cursor shows in View mode of a layered image; Layer menu > Snap > Layer to Cursor / Cursor to
                                Layer snap the layer to it. Tool bar > Move / Rotate / Scale / Transform (keys W / E / R)
                                work on the active layer like in the UV Editor: arrows, ring, scale boxes, X / Y constraint keys, typed
                                values (0.1 = a tenth of the canvas), Esc, one Ctrl+Z per transform; the header's pivot menu has "2D Cursor"
-                               (place it with Alt+RMB in View mode, or Layers menu > Cursor to Layer). The tool settings show "Auto Apply":
+                               (place it with Alt+RMB in View mode, or Layer menu > Snap > Cursor to Layer). The tool settings show "Auto Apply":
                                when on, a finished transform is applied at once (resamples the pixels, crops what leaves the canvas, one
                                Ctrl+Z undoes it). The header's gizmo toggle hides the layer gizmos. The tools only exist while a layered image is shown.
                                The tool header row has the orientation dropdown: Local (default, the layer's own axes) or Global (the canvas axes);
                                it changes the Transform cage (rotated cage / box around the layer), the Move arrows, the Scale boxes and what X / Y
                                constrain to. The 2D cursor is drawn for a layered image (View and Paint mode) while Overlays are on; the sidebar View tab
-                               has the 2D Cursor panel, Alt+RMB places it in View mode, the Layers menu has Layer to Cursor, Cursor to Layer, Cursor to Canvas Center.
- Paint Over (Image Editor header)
-   Menu "Paint Over" (next to Image / Brush)           every Paint Over operator, in two groups: From 3D and Back to 3D.
-                                                       Works with the sidebar and tool shelf closed
-   Button + arrow at the right end of the header       the button shows or hides the painting everywhere it is sent
-                                                       (camera, compositor, planes); the arrow opens the popover with
-                                                       the checkboxes and live settings. On a plain image the popover
-                                                       offers Convert to Layered Image
- Loop 1, 3D -> 2D (make a painting from the scene)
-   3D View header "Paint Over"                         camera view into a new painting
-   Paint Over menu / Tool shelf > Paint Over > From 3D
-                                                       Paint Over Render (the F12 render), Paint Over Composite
-                                                       (render + compositor), Paint Over Viewport (snapshot). With this
-                                                       painting open they go INTO it: same size = the reference layer
-                                                       gets the new picture, another size = a new reference layer.
-                                                       Shift+click starts a new painting instead. Refresh Render
-                                                       (move the cube, F12, click: new render in the reference layer,
-                                                       your paint stays)
- Loop 2, 2D -> 3D (send the painting back)
-   Popover (header arrow)                              Show in 3D: Camera, Compositor, Planes checkboxes. Per target:
-                                                       Camera Opacity, Compositor By Depth (on by default), Depth
-                                                       Near / Far / Bias, Planes Follow Camera and Shading (Flat or
-                                                       Lit: scene lights shine on the planes), and a warning naming
-                                                       layers whose blend mode is lost on the way
-   Paint Over menu / Tool shelf > Paint Over > Back to 3D
-                                                       the same as buttons: Send to Camera, Send to Compositor,
-                                                       Layers to Planes (Adjust Last Operation: Near, Far, Bias, Follow
-                                                       Camera, Shading, Geometry Nodes or Drivers), and their Remove
-                                                       forms. "Remove All Paintings from Cameras" in the menu takes
-                                                       every painting off every camera
+                               has the 2D Cursor panel, Alt+RMB places it in View mode, the Layer menu > Snap has Layer to Cursor, Cursor to Layer, Cursor to Canvas Center.
+ Layer menu and Paint Over (Image Editor header)
+   Menu "Layer" (next to Image / Brush)                every layer operator and every Paint Over operator, in groups: New Layer,
+                                                       New Group, Duplicate, Delete, Merge Down / Transform > / Snap > / Add
+                                                       Image as Layer / From 3D / Back to 3D. Works with the sidebar and tool
+                                                       shelf closed. The tool shelf tab "Layer" has the same groups as icon buttons
+   Toggle + arrow next to the overlay controls         the toggle shows or hides the painting everywhere it is sent to 3D; with
+                                                       nothing sent yet it sends Layers to Planes first (try it in camera view).
+                                                       The arrow opens the popover: Back to 3D icon buttons (Camera, Compositor,
+                                                       Planes: pressed = sent, click again = remove) and the settings of what is
+                                                       sent. The sidebar tab Layers > Paint Over shows the same settings, always.
+                                                       The Options dropdown stays the far right item of the header
+ Loop 1, 3D -> 2D (pull)
+   3D View header "Paint Over"                         the 3D View through the camera as a layer of the shown painting
+   Layer menu / tool shelf Layer > From 3D             Pull Render (the F12 render), Pull Composite (render + compositor), Pull
+                                                       Viewport (what the 3D View shows: its shading mode and settings, through the
+                                                       camera). With a layered image shown the picture becomes a new locked layer on
+                                                       top plus an empty Paint layer above it (one undo step); with any other image or
+                                                       none a new layered image is made. Refresh Render (move the cube, F12, click:
+                                                       new render in the topmost reference layer, your paint stays)
+ Loop 2, 2D -> 3D (push)
+   Header popover / Layer menu / tool shelf > Back to 3D  Send to Camera, Send to Compositor, Layers to Planes (Adjust Last
+                                                       Operation: Near, Far, Bias, Follow Camera, Shading, Geometry Nodes or
+                                                       Drivers), and their Remove forms (the pressed button). "Remove All Paintings
+                                                       from Cameras" in the menu takes every painting off every camera. Solid 3D Views
+                                                       switch to Color: Texture while planes exist, or the planes would show as grey
    Paint in the Image Editor and watch the 3D View     with Camera or Planes on, the stroke shows up by itself
                                                        (a fraction of a second, no button)
- Every button above is one undo step: Ctrl+Z / Ctrl+Shift+Z (Paint Over and Refresh Render included), except Paint Over
- with another size into an open painting, which needs four (the native layer operator has no reference-layer argument).
+ Every button above is one undo step: Ctrl+Z / Ctrl+Shift+Z (the pulls and Refresh Render included).
 Set BFA_SPIKE_ORA to a file path to only write the demo as OpenRaster (works headless with -b) and quit.
 Set BFA_DEMO_BADGE=0 to leave the small turned layer "Badge" out.
 
@@ -204,7 +202,7 @@ if ora_path:
     bpy.ops.wm.quit_blender()
 elif not bpy.app.background:
     def scene():
-        """A simple 3D scene with a camera at the demo's size, rendered once so Paint Over Render works."""
+        """A simple 3D scene with a camera at the demo's size, rendered once so Pull Render works."""
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o)
         sc = bpy.context.scene

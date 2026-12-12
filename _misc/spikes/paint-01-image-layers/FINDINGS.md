@@ -292,3 +292,158 @@ fit/stretch, add from image, duplicate, snap operators), `image_bfa_layer_gizmo.
   screenshot of the UV editor gizmo comparison.
 - Compositor By Depth in the realtime viewport compositor (F12 path only). Cycles. Baking cost of a scaled layer in By Depth at 4K (numpy, not measured).
 - Non-uniform scale with pixel aspect other than 1.
+
+## Interface round (12 December 2026): the layer controls where the user looks for them, one pull flow
+
+The maintainer's hands-on list (points 5 to 16) was built on top of the transform round. Nothing in the data format or DNA changed. Everything
+is Python in the two prototype add-ons, three small BFA-only built-in Python files, one 34-line hunk set in `space_image.py` and three
+small additions to the BFA-only native file `image_bfa_layer_ops.cc`.
+
+### What moved where (before -> after)
+
+| Operator | Before | After |
+|---|---|---|
+| New Layer, Delete, New Group, Move up / down | sidebar Layers panel and header popover, button column | unchanged, and New Layer / Delete / New Group / Duplicate / Delete / Merge Down also in the header menu **Layer** and the tool shelf tab **Layer** |
+| Duplicate Layer, Merge Down | only in the specials dropdown (small arrow) | **buttons** in the column next to the list (sidebar and header popover), still also in the dropdown, in the Layer menu and the shelf |
+| Specials dropdown (small arrow) | Duplicate, Merge Down, all transform and snap operators, Add Image as Layer, Flatten, Export / Import OpenRaster | only what the Grease Pencil layer dropdown keeps that this stack has: Move to Top, Move to Bottom, Duplicate Layer, Merge Down |
+| Apply / Clear Transform, Fit, Fill, Stretch, Center, Flip H / V | specials dropdown, sidebar sub-panel Transform, tool shelf panel "Layer Transform" in the tab "Paint Over" | Layer menu > **Transform** sub-menu, tool shelf tab **Layer** panel Transform, and the same panel in the **Tools** tab below the Move / Rotate / Scale tools (point 6); the sidebar sub-panel Transform keeps only the four values |
+| Layer to Cursor, Cursor to Layer, Cursor to Canvas Center / Origin | specials dropdown, shelf "Layer Transform" | Layer menu > **Snap** sub-menu, shelf tab Layer panel Snap |
+| Add Image as Layer | specials dropdown | Layer menu, shelf panel Layer |
+| Flatten to Image | specials dropdown | **Image** menu (after Transform) |
+| Convert to Layered Image | sidebar / popover button | Image menu, Layer menu and shelf panel Layer (for an image without layers), sidebar / popover button as before |
+| Export OpenRaster / Import OpenRaster | specials dropdown (Import also at the end of the Image menu) | Image menu: Import right below Open, Export right below Save a Copy |
+| Open of an `.ora` file | not possible from Open (drag and drop only) | Image > Open is `bfa_pl.open_image`: image files as before and `.ora` files, opened as a layered image |
+| New Layered | not there (checkbox in the New Image dialog) | Image menu, directly above New: opens the New Image dialog with Layered on |
+| Layers dropdown (layer tree, blend, opacity) | after Options, far right | header **centre**, like the Grease Pencil layer dropdown of the 3D View (View and Paint mode) |
+| Paint Over menu | header menu "Paint Over": From 3D, New Painting, Into Current Painting, Back to 3D | header menu **Layer** (renamed), the Paint Over groups From 3D and Back to 3D are its last two groups; the two Painting variant groups are gone |
+| Paint Over tool shelf tab | tab "Paint Over": From 3D (+ dropdown with the variants), Back to 3D, Layer Transform | tab **Layer**: Layer, Transform, Snap, From 3D, Back to 3D (the order and grouping of the Layer menu); no "Paint Over" tab |
+| Show in 3D toggle + popover | after Options (far right), checkboxes | next to the overlay controls, **Options stays the last item** (point 5); the popover has the three send **icon buttons** (pressed = sent, click again = remove) and below them, per target that is on, a plain label with indented property rows |
+| Paint Over settings (properties) | only in the popover | popover (shorthand) and the sidebar tab Layers > panel **Paint Over**: the properties only, always shown, greyed while their target is off |
+| Toggle with nothing sent | greyed, no-op | sends Layers to Planes first (planes appear in the 3D View), then shows / hides |
+
+Wording table (menu = shelf = popover = tooltip): From 3D: **Pull Render, Pull Composite, Pull Viewport, Refresh Render**. Back to 3D: **Send to Camera /
+Remove from Camera, Send to Compositor / Remove from Compositor, Layers to Planes / Remove Planes** (the pressed form of the same button). Layer
+group: **New Layer, New Group, Duplicate Layer, Delete Layer, Merge Down**. Transform: Apply Transform, Clear Transform, Fit to Canvas, Fill Canvas,
+Stretch to Canvas, Center on Canvas, Flip Horizontal, Flip Vertical. Snap: Layer to Cursor, Cursor to Layer, Cursor to Canvas Center, Cursor to Origin.
+The native operators carry the same names now (the icon-only shelf buttons show their operator name as the tooltip): `get_name` callbacks give Fit /
+Fill / Stretch / Center, Flip H / V and the two cursor snaps one tooltip each.
+
+### Hook slots (how the add-on code reaches positions that `append` cannot)
+
+BFA-only file `scripts/startup/bl_ui/bfa_image_layers_hooks.py`: named draw slots, empty by default, filled by the add-ons in `register()`, emptied in
+`unregister()`. Each is one marked line in `space_image.py`:
+
+| Slot | Built-in place | Filled with |
+|---|---|---|
+| `editor_menus` | end of `IMAGE_MT_editor_menus.draw` | menu Layer |
+| `header_centre` | `IMAGE_HT_header.draw`, before the existing spacer | layer dropdown (draws its own spacer first) |
+| `header_overlay` | `IMAGE_HT_header.draw`, after the overlay popover, before Options | Paint Over toggle + popover |
+| `image_new` | `IMAGE_MT_image.draw`, above New | New Layered |
+| `image_open` (claims) | replaces Open: `if not draw("image_open"): layout.operator("image.open"...)` | Open (`.ora` too) |
+| `image_open_end` | below Open | Import OpenRaster |
+| `image_save_end` | below Save a Copy | Export OpenRaster |
+| `image_edit` | after the Transform sub-menu | Convert to Layered Image or Flatten to Image |
+
+A failing slot function prints its traceback once and is skipped, it cannot break the header. Test: with both add-ons off, `hooks.is_empty()` is true and
+the header (View, Paint, no image), the opened Image menu and the shelf are **pixel identical** (max difference 0.000000, 7 pictures) to the same
+screens drawn by `bin_snapshot` (the build before this round) (`u3_off_compare.py`, `compare_off.py`).
+`bl_ui/bfa_image_layers_shelf.py` (BFA-only) holds the shelf button helpers both add-ons share (copy of the toolsystem helpers plus `depress` and the
+test hook `FORCE_COLUMNS`).
+
+### The two bugs of the Paint Over flow, with pixels
+
+**11a Pull Viewport ignored the viewport.** The operator asked `render.opengl(view_context=True)` only when the context area was a 3D View. A button in
+the Image Editor never is, so the snapshot always used the scene's own default solid shading. Measured against `render.opengl` run inside the 3D View
+(mean colour of the picture): Solid with Flat light and a red single colour 0.576 0.058 0.056 (old pull: 0.220 0.223 0.248, the world colour), Material
+Preview 1.33 0.83 0.54 (old: 0.220 ...), Rendered 1.17 0.66 0.35 (old: 0.220 ...): the three modes gave **one** picture, max difference to the truth
+up to 4.9. Now `render_pixels.pick_view3d` finds the 3D View and the pull runs in its context: pixel equal (max diff 0.00004 to 0.00013, the float EXR
+round trip). Rule for several 3D Views: look in the window of the button first, then other windows; a view in camera view wins, else the largest. A view
+that is not in camera view is switched to the camera for the snapshot and put back (the pull is always the camera's framing, it is what the planes and the
+compositor use); with no 3D View at all the old scene-settings path is used. Overlays are off (what `render.opengl` does).
+
+**11b planes in Solid mode.** Layers to Planes then Pull Viewport in a Solid view (Color: Material, the default) drew every plane as an opaque grey
+rectangle (Solid ignores the alpha of a material): outside the paint the picture changed by 0.26 (the whole scene was covered). Material Preview,
+Rendered and F12 were right. Color: Texture draws the picture with its alpha. So Layers to Planes switches every Solid 3D View to Color: Texture,
+remembers the old type on the painting (`bfa_solid_prev`) and Remove Planes gives it back. The info report says so. Limits: a Solid view that is
+created or switched to Solid later is not switched; Workbench as the render engine was not tested.
+
+| Combination | Result | Evidence (block of paint; outside = scene) |
+|---|---|---|
+| planes x Render (EEVEE, F12) | works | block 0.2 0.0 0.8 = painted, `r10`: equals flat-over-render, measured max error 0.0005 (limit 0.003) |
+| planes x Composite | works | `r10`: equals flat-over-render, measured max error 0.0005 (limit 0.003) |
+| planes x Viewport, Material Preview | works | block 0.211 0.011 0.783, outside diff 0.000 |
+| planes x Viewport, Rendered | works | block 0.211 0.011 0.783, outside diff 0.000 |
+| planes x Viewport, Solid (Color: Material, the default) | **fixed** (was a grey wall) | block 0.208 0.007 0.784 after the switch to Color: Texture, outside diff 0.000 |
+| compositor (flat: effect, nodes) x Composite | works | `r10`: equals flat-over-render, measured max error 0.0005 (limit 0.003) |
+| compositor By Depth x Composite | works | block 0.2 0.0 0.8; equals the composited F12 (max error 0.00008, limit 0.003) |
+| compositor (all) x Render (Combined pass) | works | the Combined pass is before the compositor: no paint in it, by design |
+| camera background x Viewport | works | red block of the background image is in the snapshot |
+| Cycles, Workbench render engine, Material Preview with a lit plane | not tested | Lite build has no Cycles |
+
+### The redesigned pull (point 11)
+
+One set of operators: **Pull Render, Pull Composite, Pull Viewport** (`bfa_paint.paint_over_render` with `source`, `bfa_paint.paint_over_viewport`; the ids are
+unchanged, the labels lost the prefix). No New Painting / Into Current Painting variants, no Shift+click, no dropdown.
+- With a layered image shown: the picture is added as a locked **reference layer** on top of the whole stack and an empty **Paint** layer above it that becomes
+  active, **one** native call (`image.bfa_layer_new_from_image` got a `paint_layer` option) = **one undo step** (tested: `u2`, `r6`, `r9`, `r10`).
+- With a plain image, no image, or another editor (3D header button without an Image Editor showing a layered image): a new layered image is made from the
+  picture and shown, one undo step.
+- Why no feedback: reference layers are not part of the flat, the planes or the compositor result. `r10` checks for every combination that after the pull the
+  paint layer, the stored flat and the plane keys are exactly what they were. The old "does this picture contain the painting, then start a new painting" rule is
+  gone; `source_contains_painting` now only adds a note to the report ("covers the layers below it and is not sent back"). Limit: in the editor an opaque pulled
+  render hides the layers under it; where a film-transparent render is transparent the paint below shows through a second time.
+- The 3D View header "Paint Over" button now pulls into the layered image the Image Editor shows (a new layer), or starts a new layered image.
+- After Ctrl+Z the Render Result loses its passes: the next Pull Render falls back to the composited picture with a warning (existing behaviour, tests render
+  again).
+
+### Stand-in icons (an icons round follows)
+Layered image (header dropdown, New Layered, Convert to Layered Image): `OUTLINER_DATA_GP_LAYER` (wanted: double image stack). Paint Over toggle and the 3D header
+button: `RENDERLAYERS` (wanted: the stack plus a brush). Layers to Planes / Remove Planes: `IMAGE_PLANE` (wanted: plane plus the layer symbol, same for
+Remove). Also stand-ins from earlier rounds: `CHECKMARK`, `CLEAR`, `ZOOM_ALL`, `FULLSCREEN_ENTER`, `FULLSCREEN_EXIT`, `ALIGN_CENTER`, `PIVOT_CURSOR`, `CURSOR`,
+`CURSORTOCENTER`, `ORIGIN_TO_CURSOR`, `FILE_IMAGE` (Add Image as Layer), `IMAGE_RGB_ALPHA` (Flatten), `TRIA_UP_BAR` / `TRIA_DOWN_BAR` (Move to Top / Bottom).
+
+### New and changed UI strings (none is in `locale/po` yet)
+Menu / panels: `Layer` (was Paint Over), `New Layer`, `New Group` (native name was "New Layer Group"), `Duplicate Layer` (was "Duplicate Paint Layer"), `Delete Layer` (was
+"Delete Paint Layer"), `Merge Down`, `Transform`, `Snap`, `Add Image as Layer`, `From 3D`, `Back to 3D`, `Pull Render`, `Pull Composite`, `Pull Viewport`, `Refresh Render`,
+`Send to Camera`, `Remove from Camera`, `Send to Compositor`, `Remove from Compositor`, `Layers to Planes`, `Remove Planes`, `Remove All Paintings from Cameras`, `Apply Transform`,
+`Clear Transform`, `Fit to Canvas`, `Fill Canvas`, `Stretch to Canvas`, `Center on Canvas`, `Flip Horizontal`, `Flip Vertical`, `Layer to Cursor`, `Cursor to Layer`, `Cursor to Canvas Center`,
+`Cursor to Origin`, `Move to Top`, `Move to Bottom`, `Layer Specials`, `Paint Over` (sidebar panel title and 3D header button), `Camera`, `Compositor`, `Depth`, `Planes`, `Not sent`, `By Depth`,
+`Opacity`, `Near`, `Far`, `Bias`, `Follow Camera`, `Shading`, `Blend mode is ignored for:`, `Show Painting in 3D`, `New Layered`, `Open`, `Import OpenRaster`, `Export OpenRaster`,
+`Convert to Layered Image`, `Flatten to Image`, `Open or create a layered image to use layers`, `No layered image`, `This image cannot get layers`.
+Tooltips: `Pull Render`, `Pull Viewport`, `Show Painting in 3D`, `Paint Over` (3D header), `Open` (`bfa_pl.open_image`), `Move Layer to Top or Bottom`, property `Paint Layer` of
+`image.bfa_layer_new_from_image`. Reports: `Added '%s' as a reference layer with an empty Paint layer above it`, `... the picture is %dx%d, the painting %dx%d, so it was resampled
+to the painting's size`, `The %s already shows this painting (sent to 3D): it covers the layers below and is not sent back`, `Created the layered image %s`, `Solid 3D Views now use Color:
+Texture so the planes show their picture`, `The scene has no camera to place the planes in front of`.
+
+### Upstream files touched, and what a merger needs
+| File | This round | Conflict risk |
+|---|---|---|
+| `scripts/startup/bl_ui/space_image.py` | 8 marked hunks, 34 lines added, 1 line re-indented (`image.open` moved into an `if`): import (+4), New Layered slot (+3), Open (+6), Export slot (+3), `image_edit` slot (+3), header centre (+4), header overlay (+4), editor menus (+3) | medium: `IMAGE_MT_image` and `IMAGE_HT_header` are edited by Blender regularly; if a hunk is lost the add-on silently has no entry at that place, nothing breaks |
+| `source/blender/editors/space_image/image_bfa_layer_ops.cc` | BFA-only file: `paint_layer` option (+27), names, `get_name` callbacks (+40) | none (BFA-only) |
+| `scripts/startup/bl_ui/bfa_image_layers_hooks.py`, `bfa_image_layers_shelf.py` | new BFA-only files | none |
+Earlier rounds' hunks in `space_image.py`, `space_toolsystem_toolbar.py`, `bl_operators/image.py` are untouched.
+
+### Tests of this round (run on the build of this worktree)
+- `u1_interface.py` (windowed, **real clicks**): header centre popover opens and a click on a row changes the active layer; Layer menu > Duplicate Layer, one Ctrl+Z; Image > New Layered opens the dialog
+  with Layered on and its New Image button creates a layered image; the top-right toggle with nothing sent creates the planes object and the 3D View changes; second click hides, third shows; the popover icon buttons Send to
+  Camera and Layers to Planes (on, click again = off); the sidebar Duplicate and Merge Down buttons; the shelf tab Layer. **Operator call, not a click:** `bfa_pl.open_image` on an `.ora` path (the file browser is not clicked).
+- `u2_pull_flow.py` (windowed, real 3D View): the viewport pixel equality in three shadings, a view in perspective, two 3D Views, the combination table, one undo step per pull, plain image / no image / layered image.
+- `r4_gui`, `r9_paint_over_ux`, `r10_pull_back` rewritten for the new pull (adds a layer pair instead of replacing the reference layer, never feeds back), `test_layer_transform_ui` uses the Layer menu.
+- Pictures: `D:\bfa_wt\paint-spike\tmp_ui\shots\` (`h_paint`, `h_view`, `layer_menu`, `image_menu`, `layer_popover`, `paint_over_popover_*`, `shelf_layer_1col` .. `4col`, `sidebar_layers`, `before_toggle_3d`, `after_toggle_3d`, `h3d_gp_draw`, `h3d_texture_paint`).
+
+### Printed summaries of this round's run (all on the build of this worktree, `bfa_build_windows_Lite_x64_vc17_Release`, built 01:45)
+`py_roundtrip/run_all.sh` (headless): r1 0 failed (79 pass), r2 0 failed (5), r3 0 failed (18), r5 0 failed (19), r8 0 failed (6), t1 (12 pass), t4 (30), t5 (5), t5b (8), t6 (67), t7 (6),
+t8 0 failed (24), t9 0 failed (24), t11 0 failed (11), no fail line in any.
+`run_gui.sh`: `r4: 0 failed []` (5 PASS lines, it prints no RESULT line), `r6_undo_buttons_byte: 138 pass, 0 fail`, `r7_watch_3d_byte: 5 pass, 0 fail`, `r9_paint_over_ux_byte: 200 pass, 0 fail`,
+`r10_pull_back_byte: 45 pass, 0 fail`, `u1_interface_byte: 23 pass, 0 fail`, `u2_pull_flow_byte: 37 pass, 0 fail`.
+`run_repro.sh`: g1 55 pass, g2 13, g3 37, g4 17, g5 8, g6 7, all 0 fail.
+`u3_off_compare.py` + `compare_off.py` (add-ons off, new build against `bin_snapshot`): `RESULT SUMMARY off_compare: 0 failed` (7 pictures, max pixel difference 0.000000).
+`proto/run_all.sh`: 40 `RESULT SUMMARY` lines (byte and float), all `0 fail` (e.g. `panel_actions_undo_byte: 108 pass, 0 fail`, `flatten_vs_gpu_byte: 169 pass, 0 fail`, `layer_transform_byte: 300 pass, 0 fail`, `layer_gizmo_byte: 80 pass, 0 fail`, `layer_transform_ui_byte: 5 pass, 0 fail`), `test_layer_transform_ui: no Traceback in the console log` twice, and `0 mismatching checks` for the six undo walks (walk / history / save, byte and float).
+
+### Not tested
+- The file browser of Image > Open and Import (does the Open dialog list `.ora` files next to the images? `filter_glob="*.ora"` together with `filter_image`: only the operator with a path was called).
+- The `template_ID` open button in the header (still `image.open`, so it does not open `.ora`).
+- A Solid view that is switched to Solid after the planes were sent; Workbench / Cycles renders; Material Preview with Lit planes.
+- Several windows / a second Image Editor on the same image; the header at other window sizes (click positions of `u1` are for 2560 x 1009).
+- The shelf tab at 1 / 2 / 3 / 4 columns by pictures only (`shelf_layer_*col.png`), not clicked per button.
+- Keymap: none added. Translations: not touched.

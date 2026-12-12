@@ -6,11 +6,10 @@
 
   A  operator panels: every internal property is hidden, every artist-facing property has a name and a tooltip,
      every operator has a description
-  B  item 2: Paint Over Render / Composite / Viewport with a layered painting open: same size = reference layer
-     replaced in one undo step, different size = a new reference layer, ``new_painting`` / an image without layers = a
-     new painting
-  C  item 13: an image without layers in the editor: Back to 3D polls false with the "Convert" message, the From 3D operators
-     still make a painting, Convert to Layered Image works
+  B  Pull Render / Composite / Viewport with a layered painting open: a locked reference layer plus an empty Paint
+     layer on top (same size or resampled), one undo step; an image without layers = a new layered image
+  C  item 13: an image without layers in the editor: Back to 3D polls false with the "Convert" message, the Pull operators
+     still make a layered image, Convert to Layered Image works
   D  item 8: Send to Camera / Remove from every entry point (Image Editor, tool shelf region, popover region, 3D View
      context), undo / redo of both, two paintings, scene camera switch, user background images
   E  master switch "Show in 3D": hides camera, planes and compositor and brings them back, one undo step each way
@@ -148,7 +147,7 @@ def gen():
     # ------------------------------------------------------------------ A: operator panels
     names = [n for n in dir(bpy.ops.bfa_paint) if not n.startswith("_")]
     T.check("A the add-on's operators are registered", len(names) >= 12, str(names))
-    allowed_visible = {"source", "new_painting", "into_current", "into_current", "method", "by_depth", "opacity", "near", "far", "bias",
+    allowed_visible = {"source", "method", "by_depth", "opacity", "near", "far", "bias",
                        "include_reference", "follow_camera", "shading"}
     for n in names:
         rna = getattr(bpy.ops.bfa_paint, n).get_rna_type()
@@ -181,48 +180,49 @@ def gen():
     render_here(sd)
     yield 0.4
     new_arr = spike.render_pixels.render_pixels(N.s, raw=True)
-    yield from undo_case(T, "B Paint Over Render into the open painting (same size)",
-                         lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED'), max_steps=1)
+    n_layers = stack_min.layer_count(N.flat)
+    yield from undo_case(T, "B Pull Render into the open painting (same size)",
+                         lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED'), expect_steps=1)
     over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED')
     yield 0.4
-    ref = stack_min.get_pixels(stack_min.layer(N.flat, 0)["image"])
+    ri = stack_min.reference_layer_index(N.flat)
+    ref = stack_min.get_pixels(stack_min.layer(N.flat, ri)["image"])
+    top = stack_min.layer_count(N.flat) - 1
     T.check("B same size: no second painting was made", len(stack_min.all_stacks()) == n_before)
-    T.check("B same size: the reference layer holds the new render, the paint layer is untouched",
-            np.abs(ref - new_arr).max() < 1e-5 and stack_min.layer_count(N.flat) == 2,
+    T.check("B same size: two layers were added on top, a locked reference layer holding the new render and an empty Paint layer above it",
+            stack_min.layer_count(N.flat) == n_layers + 2 and ri == top - 1 and int(stack_min.layer(N.flat, ri)["locked"])
+            and np.abs(ref - new_arr).max() < 2e-4 and not stack_min.get_pixels(stack_min.layer(N.flat, top)["image"])[..., 3].any(),
             "max diff %.2g" % float(np.abs(ref - new_arr).max()))
+    T.check("B same size: the Paint layer is the active one and the paint below is untouched",
+            int(N.flat["bfa_paint"]["active"]) == top and stack_min.get_pixels(stack_min.layer(N.flat, 1)["image"])[60, 100, 0] == 1.0)
     T.check("B same size: the editor still shows the same painting", sd.image == N.flat)
-    undo_push("replaced")
+    undo_push("pulled")
     yield 0.2
 
-    yield from undo_case(T, "B Paint Over Composite into the open painting (same size)",
-                         lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMPOSITE'), max_steps=1,
-                         changes=False)       # no compositor in the scene: the composite is the render, same pixels
+    yield from undo_case(T, "B Pull Composite into the open painting (same size)",
+                         lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMPOSITE'), expect_steps=1)
 
-    # New Painting: forced
-    yield from undo_case(T, "B Paint Over Render with New Painting (explicit option)",
-                         lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED', new_painting=True), max_steps=1)
-    sd.image = N.flat            # the new painting took the editor, the undo left it dangling: show the open one again
-    yield 0.3
-
-    # different size: new reference layer
+    # different size: the picture is resampled to the painting
     N.s.render.resolution_x, N.s.render.resolution_y = 320, 180
     render_here(sd)
     yield 0.5
     small = spike.render_pixels.render_pixels(N.s, raw=True)
     T.check("B the second render really has another size", small.shape[:2] == (180, 320), str(small.shape))
-    k = yield from undo_case(T, "B Paint Over Render with another size: new reference layer",
-                             lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED'), max_steps=1)
-    T.log("INFO different size: %d undo step (the native operator takes name, flags and place)" % k)
+    k = yield from undo_case(T, "B Pull Render with another size", lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED'),
+                             expect_steps=1)
     sd.image = N.flat
     yield 0.3
+    n_layers = stack_min.layer_count(N.flat)
     over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED')
     yield 0.5
-    T.check("B other size: the painting got one more layer, a locked reference layer named Render",
-            stack_min.layer_count(N.flat) == 3 and stack_min.layer(N.flat, 1)["reference"] and stack_min.layer(N.flat, 1)["locked"]
-            and stack_min.layer(N.flat, 1)["name"] == "Render" and not stack_min.layer(N.flat, 2)["reference"], str(pcommon.describe(N.flat)))
-    T.check("B other size: the painting keeps its size and its active layer (the paint layer)",
-            tuple(N.flat.size) == (480, 270) and int(N.flat["bfa_paint"]["active"]) == 2, "%s active %s" % (tuple(N.flat.size), N.flat["bfa_paint"]["active"]))
-    T.check("B other size: the paint is still where it was", stack_min.get_pixels(stack_min.layer(N.flat, 2)["image"])[60, 100, 0] == 1.0)
+    ri = stack_min.reference_layer_index(N.flat)
+    T.check("B other size: two layers added, the reference layer is locked and has the painting's size",
+            stack_min.layer_count(N.flat) == n_layers + 2 and stack_min.layer(N.flat, ri)["reference"] and stack_min.layer(N.flat, ri)["locked"]
+            and tuple(stack_min.layer(N.flat, ri)["image"].size) == (480, 270), str(pcommon.describe(N.flat)))
+    T.check("B other size: the painting keeps its size and the new Paint layer is active",
+            tuple(N.flat.size) == (480, 270) and int(N.flat["bfa_paint"]["active"]) == stack_min.layer_count(N.flat) - 1,
+            "%s active %s" % (tuple(N.flat.size), N.flat["bfa_paint"]["active"]))
+    T.check("B other size: the paint is still where it was", stack_min.get_pixels(stack_min.layer(N.flat, 1)["image"])[60, 100, 0] == 1.0)
     undo_push("other size added")
     yield 0.2
     N.s.render.resolution_x, N.s.render.resolution_y = 480, 270
@@ -233,7 +233,7 @@ def gen():
     # Editor inserts)
     def viewport_into_open():
         return over(bpy.ops.bfa_paint.paint_over_viewport)
-    yield from undo_case(T, "B Paint Over Viewport into the open painting", viewport_into_open, max_steps=1)
+    yield from undo_case(T, "B Pull Viewport into the open painting", viewport_into_open, expect_steps=1)
     render_here(sd)          # the viewport snapshot replaced Render Result
     yield 0.4
 
@@ -247,11 +247,11 @@ def gen():
         FakeOp.msg = None
         ok = spike._poll_stack(FakeOp, bpy.context)
         T.check("C image without layers: the poll message tells to convert", ok is False and "Convert to Layered Image" in (FakeOp.msg or ""), str(FakeOp.msg))
-        T.check("C image without layers: Paint Over Render is still available", bpy.ops.bfa_paint.paint_over_render.poll())
+        T.check("C image without layers: Pull Render is still available", bpy.ops.bfa_paint.paint_over_render.poll())
     n0 = len(stack_min.all_stacks())
     over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED')
     yield 0.4
-    T.check("C image without layers: Paint Over Render makes a new painting and shows it", len(stack_min.all_stacks()) == n0 + 1
+    T.check("C image without layers: Pull Render makes a new layered image and shows it", len(stack_min.all_stacks()) == n0 + 1
             and stack_min.is_stack(sd.image) and sd.image != N.flat)
     sd.image = plain
     yield 0.3

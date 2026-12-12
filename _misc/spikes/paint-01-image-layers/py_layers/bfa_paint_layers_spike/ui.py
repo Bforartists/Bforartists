@@ -1,29 +1,52 @@
 # SPDX-FileCopyrightText: 2026 Bforartists Contributors
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Image Editor sidebar tab "Layers" and the layers popover of the header, laid out like the Grease Pencil
-Layers panel (properties_data_grease_pencil.py, DATA_PT_grease_pencil_layers):
-    [ layer tree (native template, name left, toggles right) | column: add, remove, add group / menu / up, down ]
-    Blend Mode
-    Opacity
-The panel has no mode poll, so it is identical in View and Paint mode. An image that is not layered shows one button, "Convert to Layered Image".
-Panel title and labels are plain text. Operators and menu entries carry icons, sub-menu entries none.
+"""The layer controls of the Image Editor, laid out like the Grease Pencil ones.
+
+Where things are (every operator is reachable from the header menu "Layer"; the tool shelf tab "Layer" and the
+sidebar mirror it):
+- Sidebar tab "Layers": the Layers panel, laid out like the Grease Pencil Layers panel
+  (properties_data_grease_pencil.py, DATA_PT_grease_pencil_layers):
+      [ layer tree (native template, name left, toggles right) | column: new, delete / group / specials menu / up, down /
+        duplicate, merge down ]
+      Blend Mode, Opacity (+ rows of other add-ons: ``extra_rows``)
+  and the sub-panel "Transform". The panel has no mode poll, so it is identical in View and Paint mode. An image that is
+  not layered shows one button, "Convert to Layered Image".
+- Header centre: the active layer dropdown (the same panel as a popover), placed like the 3D View's Grease Pencil
+  layer dropdown, through the hook slot ``header_centre`` (bl_ui/bfa_image_layers_hooks.py). View and Paint mode.
+- Header menu "Layer" (slot ``editor_menus``): New Layer / New Group / Duplicate / Delete / Merge Down, Transform,
+  Snap, Add Image as Layer, then what other add-ons add (``layer_menu_extra``: the Paint Over groups).
+- Tool shelf tab "Layer": panels Layer, Transform, Snap (+ the Paint Over panels), in the order of the menu. The
+  Transform panel is also in the Tools tab, next to the transform tools. Shelf buttons are icon grids of 1, 2, 3
+  per row, or text buttons when the shelf is wide (bl_ui/bfa_image_layers_shelf.py).
+- Image menu (slots ``image_new``, ``image_open``, ``image_open_end``, ``image_save_end``, ``image_edit``): New
+  Layered above New, Open (also for .ora), Import / Export OpenRaster, Convert to Layered Image, Flatten to Image.
+
+Panel titles and labels are plain text. Operators and menu entries carry icons, sub-menu entries none.
 
 The layer tree is the native template_bfa_image_layer_tree (interface_template_bfa_image_layer_tree.cc). The buttons
 are the native image.bfa_* operators and the values are properties of image.bfa_layers (rna_image_bfa_layers.inc), so
-nothing here keeps state.
+nothing here keeps state. The hook slots are filled in register() and emptied in unregister().
 
 Other add-ons add rows under Opacity through ``extra_rows``: callables ``f(layout, context, flat, layer_image)``
-called for the active layer (the Paint Over round trip adds the layer's depth this way). Use
-``flat.bfa_layers.active`` for the properties of the active layer.
+called for the active layer (the Paint Over round trip adds the layer's depth this way), and menu entries through
+``layer_menu_extra`` (``f(layout, context)``). Use ``flat.bfa_layers.active`` for the properties of the active layer.
 """
 import bpy
-from bpy.types import Menu, Panel
+from bpy.types import Menu, Operator, Panel
+
+from bl_ui import bfa_image_layers_hooks as hooks
+from bl_ui.bfa_image_layers_shelf import OperatorEntry, Separator, draw_entries, tab_category_fix, tab_poll
 
 from . import stack, ops
 
 
 extra_rows = []
+layer_menu_extra = []
+
+# BFA - prototype: stand-in icons (an icons round follows). Wanted: layered image = a double image stack, Paint Over =
+# that plus a brush, "to planes" and "remove planes" also carry the layer symbol.
+LAYERED_ICON = 'OUTLINER_DATA_GP_LAYER'
 
 
 def _op(layout, idname, image, text="", icon='NONE'):
@@ -32,27 +55,127 @@ def _op(layout, idname, image, text="", icon='NONE'):
     return op
 
 
-def transform_entries(layout, flat):
-    """The layer transform operators (native, image_bfa_layer_ops.cc), used by the layer menu, the sidebar
-    sub-panel and the tool shelf. Icons are stand-ins from the existing set, see FINDINGS.md."""
-    _op(layout, "image.bfa_layer_transform_apply", flat, text="Apply Transform", icon='CHECKMARK')
-    _op(layout, "image.bfa_layer_transform_clear", flat, text="Clear Transform", icon='CLEAR')
-    layout.separator()
-    _op(layout, "image.bfa_layer_fit", flat, text="Fit to Canvas", icon='ZOOM_ALL').mode = 'FIT'
-    _op(layout, "image.bfa_layer_fit", flat, text="Fill Canvas", icon='FULLSCREEN_ENTER').mode = 'FILL'
-    _op(layout, "image.bfa_layer_fit", flat, text="Center on Canvas", icon='ALIGN_CENTER').mode = 'CENTER'
-    _op(layout, "image.bfa_layer_fit", flat, text="Stretch to Canvas", icon='FULLSCREEN_EXIT').mode = 'STRETCH'
-    layout.separator()
-    _op(layout, "image.bfa_layer_to_cursor", flat, text="Layer to Cursor", icon='PIVOT_CURSOR')
-    _op(layout, "image.bfa_layer_cursor_to_layer", flat, text="Cursor to Layer", icon='CURSOR')
-    layout.operator("image.bfa_cursor_to_canvas", text="Cursor to Canvas Center", icon='CURSORTOCENTER').target = 'CENTER'
-    layout.operator("image.bfa_cursor_to_canvas", text="Cursor to Origin", icon='ORIGIN_TO_CURSOR').target = 'ORIGIN'
-    layout.separator()
-    _op(layout, "image.bfa_layer_flip", flat, text="Flip Horizontal", icon='FLIP_X').direction = 'HORIZONTAL'
-    _op(layout, "image.bfa_layer_flip", flat, text="Flip Vertical", icon='FLIP_Y').direction = 'VERTICAL'
+def _shown_image(context):
+    return getattr(getattr(context, "space_data", None), "image", None)
+
+
+def convertible_image(context):
+    """The shown image that Convert to Layered Image works on: not layered, has pixels, not a render result or movie."""
+    img = _shown_image(context)
+    if img is not None and not stack.is_layered(img) and img.size[0] and \
+            img.source not in {'TILED', 'VIEWER', 'SEQUENCE', 'MOVIE'} and \
+            img.type not in {'RENDER_RESULT', 'COMPOSITING'}:
+        return img
+    return None
+
+
+def _is_paint_mode(context):
+    sd = context.space_data
+    return sd is not None and sd.type == 'IMAGE_EDITOR' and sd.mode != 'UV' and getattr(sd, "ui_mode", 'VIEW') != 'MASK'
+
+
+# ---------------------------------------------------------------- the operators, as data
+# One list per group, used by the Layer menu, the tool shelf panels and the sidebar, so the three always agree
+# (same wording, same icons, same order). Icons are stand-ins from the existing set (FINDINGS.md).
+
+def layer_entries():
+    return [
+        OperatorEntry("image.bfa_layer_new", text="New Layer", icon='ADD'),
+        OperatorEntry("image.bfa_layer_group_new", text="New Group", icon='COLLECTION_NEW'),
+        OperatorEntry("image.bfa_layer_duplicate", text="Duplicate Layer", icon='DUPLICATE'),
+        OperatorEntry("image.bfa_layer_delete", text="Delete Layer", icon='DELETE'),
+        OperatorEntry("image.bfa_layer_merge_down", text="Merge Down", icon='MERGE'),
+    ]
+
+
+def transform_entries():
+    return [
+        OperatorEntry("image.bfa_layer_transform_apply", text="Apply Transform", icon='CHECKMARK'),
+        OperatorEntry("image.bfa_layer_transform_clear", text="Clear Transform", icon='CLEAR'),
+        Separator,
+        OperatorEntry("image.bfa_layer_fit", text="Fit to Canvas", icon='ZOOM_ALL', props={"mode": 'FIT'}),
+        OperatorEntry("image.bfa_layer_fit", text="Fill Canvas", icon='FULLSCREEN_ENTER', props={"mode": 'FILL'}),
+        OperatorEntry("image.bfa_layer_fit", text="Stretch to Canvas", icon='FULLSCREEN_EXIT', props={"mode": 'STRETCH'}),
+        OperatorEntry("image.bfa_layer_fit", text="Center on Canvas", icon='ALIGN_CENTER', props={"mode": 'CENTER'}),
+        Separator,
+        OperatorEntry("image.bfa_layer_flip", text="Flip Horizontal", icon='FLIP_X', props={"direction": 'HORIZONTAL'}),
+        OperatorEntry("image.bfa_layer_flip", text="Flip Vertical", icon='FLIP_Y', props={"direction": 'VERTICAL'}),
+    ]
+
+
+def snap_entries():
+    return [
+        OperatorEntry("image.bfa_layer_to_cursor", text="Layer to Cursor", icon='PIVOT_CURSOR'),
+        OperatorEntry("image.bfa_layer_cursor_to_layer", text="Cursor to Layer", icon='CURSOR'),
+        OperatorEntry("image.bfa_cursor_to_canvas", text="Cursor to Canvas Center", icon='CURSORTOCENTER',
+                      props={"target": 'CENTER'}),
+        OperatorEntry("image.bfa_cursor_to_canvas", text="Cursor to Origin", icon='ORIGIN_TO_CURSOR',
+                      props={"target": 'ORIGIN'}),
+    ]
+
+
+def add_image_entry():
+    return OperatorEntry("bfa_pl.add_image", text="Add Image as Layer", icon='FILE_IMAGE')
+
+
+def draw_menu_entries(layout, entries):
+    """Entries as menu items (text + icon); a Separator becomes a line."""
+    for e in entries:
+        if e is Separator:
+            layout.separator()
+        else:
+            e.draw(layout, as_icon=False)
+
+
+# ---------------------------------------------------------------- menus
+
+class IMAGE_MT_bfa_layer_transform(Menu):
+    bl_label = "Transform"
+    bl_idname = "IMAGE_MT_bfa_layer_transform"
+
+    def draw(self, context):
+        draw_menu_entries(self.layout, transform_entries())
+
+
+class IMAGE_MT_bfa_layer_snap(Menu):
+    bl_label = "Snap"
+    bl_idname = "IMAGE_MT_bfa_layer_snap"
+
+    def draw(self, context):
+        draw_menu_entries(self.layout, snap_entries())
+
+
+class IMAGE_MT_bfa_layer(Menu):
+    """Header menu "Layer": every layer operation, in groups, then the entries other add-ons add (the Paint Over
+    groups). Sub-menu entries have no icon, operator entries have one."""
+    bl_label = "Layer"
+    bl_idname = "IMAGE_MT_bfa_layer"
+
+    def draw(self, context):
+        layout = self.layout
+        flat = ops.find_flat(context)
+        if flat is None:
+            img = convertible_image(context)
+            if img is not None:
+                op = layout.operator("image.bfa_make_layered", text="Convert to Layered Image", icon=LAYERED_ICON)
+                op.image = img.name
+            else:
+                layout.label(text="Open or create a layered image to use layers")
+        else:
+            draw_menu_entries(layout, layer_entries())
+            layout.separator()
+            layout.menu("IMAGE_MT_bfa_layer_transform")
+            layout.menu("IMAGE_MT_bfa_layer_snap")
+            layout.separator()
+            add_image_entry().draw(layout, as_icon=False)
+        for fn in list(layer_menu_extra):
+            layout.separator()
+            fn(layout, context)
 
 
 class BFAPL_MT_layer_specials(Menu):
+    """The small dropdown next to the layer list: what the Grease Pencil layer dropdown keeps that this stack has
+    (Move to Top / Bottom, Duplicate, Merge Down). Everything else is in the header menu "Layer"."""
     bl_label = "Layer Specials"
 
     def draw(self, context):
@@ -60,19 +183,11 @@ class BFAPL_MT_layer_specials(Menu):
         flat = ops.find_flat(context)
         if flat is None:
             return
+        layout.operator("bfa_pl.layer_move_extreme", text="Move to Top", icon='TRIA_UP_BAR').where = 'TOP'
+        layout.operator("bfa_pl.layer_move_extreme", text="Move to Bottom", icon='TRIA_DOWN_BAR').where = 'BOTTOM'
+        layout.separator()
         _op(layout, "image.bfa_layer_duplicate", flat, text="Duplicate Layer", icon='DUPLICATE')
         _op(layout, "image.bfa_layer_merge_down", flat, text="Merge Down", icon='MERGE')
-        layout.separator()
-        transform_entries(layout, flat)
-        layout.separator()
-        layout.operator("bfa_pl.add_image", text="Add Image as Layer", icon='FILE_IMAGE')
-        layout.separator()
-        # The picture of a layered image refreshes itself (before saving, rendering, packing), so
-        # there is no entry to refresh it by hand.
-        _op(layout, "image.bfa_layers_bake", flat, text="Flatten to Image", icon='IMAGE_RGB_ALPHA')
-        layout.separator()
-        layout.operator("bfa_pl.export_ora", text="Export OpenRaster", icon='EXPORT')
-        layout.operator("bfa_pl.import_ora", text="Import OpenRaster", icon='IMPORT')
 
 
 class BFAPL_MT_layer_context_menu(Menu):
@@ -81,19 +196,21 @@ class BFAPL_MT_layer_context_menu(Menu):
 
     def draw(self, context):
         layout = self.layout
-        layout.operator("image.bfa_layer_duplicate", text="Duplicate", icon='DUPLICATE')
+        layout.operator("image.bfa_layer_duplicate", text="Duplicate Layer", icon='DUPLICATE')
         layout.operator("image.bfa_layer_merge_down", text="Merge Down", icon='MERGE')
-        layout.operator("image.bfa_layer_delete", text="Delete", icon='DELETE')
+        layout.operator("image.bfa_layer_delete", text="Delete Layer", icon='DELETE')
 
+
+# ---------------------------------------------------------------- the Layers panel (sidebar, header popover)
 
 def draw_layers(layout, context, flat):
     """The whole panel: used by the sidebar panel and the header popover."""
     if flat is None or not stack.is_layered(flat):
-        img = getattr(context.space_data, "image", None)
-        if img is not None and img.size[0] and img.source not in {'TILED', 'VIEWER', 'SEQUENCE', 'MOVIE'} and \
-                img.type not in {'RENDER_RESULT', 'COMPOSITING'}:
-            _op(layout, "image.bfa_make_layered", img, text="Convert to Layered Image", icon='RENDERLAYERS')
-        elif img is not None:
+        img = convertible_image(context)
+        shown = _shown_image(context)
+        if img is not None:
+            _op(layout, "image.bfa_make_layered", img, text="Convert to Layered Image", icon=LAYERED_ICON)
+        elif shown is not None:
             layout.label(text="This image cannot get layers")
         return
     reason = stack.linked_reason(flat)
@@ -104,6 +221,8 @@ def draw_layers(layout, context, flat):
     row = layout.row()
     row.template_bfa_image_layer_tree(flat)
 
+    # The button column, like the Grease Pencil one: add / remove, group, specials, up / down, then Duplicate and
+    # Merge Down on the top level too (the user asked for them next to the list).
     col = row.column()
     sub = col.column(align=True)
     _op(sub, "image.bfa_layer_new", flat, icon='ADD')
@@ -114,6 +233,10 @@ def draw_layers(layout, context, flat):
     sub = col.column(align=True)
     _op(sub, "image.bfa_layer_move", flat, icon='TRIA_UP').direction = 1
     _op(sub, "image.bfa_layer_move", flat, icon='TRIA_DOWN').direction = -1
+    col.separator()
+    sub = col.column(align=True)
+    _op(sub, "image.bfa_layer_duplicate", flat, icon='DUPLICATE')
+    _op(sub, "image.bfa_layer_merge_down", flat, icon='MERGE')
 
     act = layers.active
     if act is None:
@@ -145,7 +268,7 @@ class IMAGE_PT_bfapl_layers(Panel):
 
 class IMAGE_PT_bfapl_layers_transform(Panel):
     """Sub-section "Transform" of the sidebar Layers panel: the placement of the active layer (the same four
-    values as the Transform Layer tool settings) and the transform operators. Title plain, operators with icons."""
+    values as the Transform Layer tool settings). The operators are in the header menu and the tool shelf."""
     bl_space_type = 'IMAGE_EDITOR'
     bl_region_type = 'UI'
     bl_category = "Layers"
@@ -172,8 +295,6 @@ class IMAGE_PT_bfapl_layers_transform(Panel):
         col.prop(act, "offset", index=1, text="Y")
         layout.prop(act, "scale", text="Scale")
         layout.prop(act, "rotation", text="Rotation")
-        col = layout.column(align=True)
-        transform_entries(col, flat)
 
 
 class IMAGE_PT_bfapl_layers_popover(Panel):
@@ -187,35 +308,164 @@ class IMAGE_PT_bfapl_layers_popover(Panel):
         draw_layers(self.layout, context, ops.find_flat(context))
 
 
-# BFA - prototype: becomes header code in space_image.py (IMAGE_HT_header). The Grease Pencil draw mode has its
-# layer selector in the middle of the header; this one is appended at the end of the header for now.
-def _header_layers(self, context):
-    sima = context.space_data
-    img = getattr(sima, "image", None)
-    if sima is None or sima.type != 'IMAGE_EDITOR' or img is None or not stack.is_layered(img):
+# ---------------------------------------------------------------- tool shelf tab "Layer"
+
+def _active_is_layer(context):
+    flat = ops.find_flat(context)
+    if flat is None or not stack.is_layered(flat):
+        return False
+    act = flat.bfa_layers.active
+    return act is not None and not act.is_group
+
+
+class IMAGE_PT_bfa_layer_shelf(Panel):
+    bl_label = "Layer"
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_category = "Layer"
+    bl_options = {'HIDE_BG'}
+
+    @classmethod
+    def poll(cls, context):
+        return tab_poll(context)
+
+    def draw(self, context):
+        flat = ops.find_flat(context)
+        if flat is None or not stack.is_layered(flat):
+            img = convertible_image(context)
+            if img is not None:
+                draw_entries(self.layout, context, [OperatorEntry("image.bfa_make_layered", text="Convert to Layered Image",
+                                                                  icon=LAYERED_ICON, props={"image": img.name})])
+            else:
+                self.layout.label(text="No layered image")
+            return
+        draw_entries(self.layout, context, layer_entries() + [Separator, add_image_entry()])
+
+
+class IMAGE_PT_bfa_layer_shelf_transform(Panel):
+    bl_label = "Transform"
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_category = "Layer"
+    bl_options = {'HIDE_BG'}
+
+    @classmethod
+    def poll(cls, context):
+        return tab_poll(context) and _active_is_layer(context)
+
+    def draw(self, context):
+        draw_entries(self.layout, context, transform_entries())
+
+
+class IMAGE_PT_bfa_layer_shelf_snap(Panel):
+    bl_label = "Snap"
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_category = "Layer"
+    bl_options = {'HIDE_BG'}
+
+    @classmethod
+    def poll(cls, context):
+        return tab_poll(context) and _active_is_layer(context)
+
+    def draw(self, context):
+        draw_entries(self.layout, context, snap_entries())
+
+
+class IMAGE_PT_bfa_layer_tools_transform(Panel):
+    """The Transform buttons also sit in the Tools tab, below the Move / Rotate / Scale / Transform tools they go with
+    (the user wanted them on the tab where the transform tools live)."""
+    bl_label = "Transform"
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_category = "Tools"
+    bl_options = {'HIDE_BG'}
+
+    @classmethod
+    def poll(cls, context):
+        return tab_poll(context) and _active_is_layer(context)
+
+    def draw(self, context):
+        draw_entries(self.layout, context, transform_entries())
+
+
+# ---------------------------------------------------------------- hook slot functions
+
+def _slot_editor_menus(layout, context):
+    if _is_paint_mode(context):
+        layout.menu("IMAGE_MT_bfa_layer")
+
+
+def _slot_header_centre(layout, context):
+    """The active layer dropdown, in the middle of the header like the Grease Pencil layer dropdown of the 3D View
+    (draw_topbar_grease_pencil_layer_panel): a popover whose button shows the active layer's name, long names clamped."""
+    if not _is_paint_mode(context):
+        return
+    img = _shown_image(context)
+    if img is None or not stack.is_layered(img):
         return
     act = img.bfa_layers.active
-    self.layout.popover(panel="IMAGE_PT_bfapl_layers_popover", text=act.name if act else "Layers",
-                        icon='RENDERLAYERS')
+    name = act.name if act else None
+    if name and len(name) > 25:
+        name = name[:20] + ".." + name[-3:]
+    layout.separator_spacer()
+    layout.row().popover(panel="IMAGE_PT_bfapl_layers_popover", text=name or "Layers", icon=LAYERED_ICON)
 
 
-def _image_menu_import(self, context):
-    self.layout.operator("bfa_pl.import_ora", text="Import OpenRaster", icon='IMPORT')
+def _slot_image_new(layout, context):
+    op = layout.operator("image.new", text="New Layered", icon=LAYERED_ICON, text_ctxt=bpy.app.translations.contexts.id_image)
+    op.bfa_layered = True
 
 
-classes = (BFAPL_MT_layer_specials, BFAPL_MT_layer_context_menu, IMAGE_PT_bfapl_layers,
-           IMAGE_PT_bfapl_layers_transform, IMAGE_PT_bfapl_layers_popover)
+def _slot_image_open(layout, context):
+    layout.operator("bfa_pl.open_image", text="Open", icon='FILE_FOLDER')
+    return True
+
+
+def _slot_image_open_end(layout, context):
+    layout.operator("bfa_pl.import_ora", text="Import OpenRaster", icon='IMPORT')
+
+
+def _slot_image_save_end(layout, context):
+    flat = ops.find_flat(context)
+    if flat is not None and stack.is_layered(_shown_image(context)):
+        layout.operator("bfa_pl.export_ora", text="Export OpenRaster", icon='EXPORT')
+
+
+def _slot_image_edit(layout, context):
+    flat = ops.find_flat(context)
+    img = _shown_image(context)
+    if flat is not None and img is not None and stack.is_layered(img):
+        _op(layout, "image.bfa_layers_bake", flat, text="Flatten to Image", icon='IMAGE_RGB_ALPHA')
+    else:
+        conv = convertible_image(context)
+        if conv is not None:
+            _op(layout, "image.bfa_make_layered", conv, text="Convert to Layered Image", icon=LAYERED_ICON)
+
+
+SLOT_FUNCTIONS = (("editor_menus", _slot_editor_menus), ("header_centre", _slot_header_centre),
+                  ("image_new", _slot_image_new), ("image_open", _slot_image_open),
+                  ("image_open_end", _slot_image_open_end), ("image_save_end", _slot_image_save_end),
+                  ("image_edit", _slot_image_edit))
+
+SHELF_PANELS = (IMAGE_PT_bfa_layer_shelf, IMAGE_PT_bfa_layer_shelf_transform, IMAGE_PT_bfa_layer_shelf_snap,
+                IMAGE_PT_bfa_layer_tools_transform)
+tab_category_fix(SHELF_PANELS)
+
+classes = (IMAGE_MT_bfa_layer_transform, IMAGE_MT_bfa_layer_snap, IMAGE_MT_bfa_layer, BFAPL_MT_layer_specials,
+           BFAPL_MT_layer_context_menu, IMAGE_PT_bfapl_layers, IMAGE_PT_bfapl_layers_transform,
+           IMAGE_PT_bfapl_layers_popover) + SHELF_PANELS
 
 
 def register():
     for c in classes:
         bpy.utils.register_class(c)
-    bpy.types.IMAGE_HT_header.append(_header_layers)
-    bpy.types.IMAGE_MT_image.append(_image_menu_import)
+    for slot, fn in SLOT_FUNCTIONS:
+        hooks.add(slot, fn)
 
 
 def unregister():
-    bpy.types.IMAGE_MT_image.remove(_image_menu_import)
-    bpy.types.IMAGE_HT_header.remove(_header_layers)
+    for slot, fn in reversed(SLOT_FUNCTIONS):
+        hooks.remove(slot, fn)
     for c in reversed(classes):
         bpy.utils.unregister_class(c)

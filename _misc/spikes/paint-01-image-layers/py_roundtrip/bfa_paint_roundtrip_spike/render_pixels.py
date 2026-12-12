@@ -209,14 +209,67 @@ def render_pixels(scene, tmp_name="bfa_spike_render", raw=True, strict=False):
     return composited_pixels(scene, tmp_name)
 
 
+def pick_view3d(context):
+    """The 3D View a viewport pull copies: (window, area, region, space) or None.
+
+    Rule: look in the window of the context first, then the other windows. In a window the 3D View that is in camera
+    view wins (it is what the user compares with the render); with several, or none, in camera view the one with the
+    largest area wins. A view that is not in camera view is still used, see ``viewport_pixels``: it is looked through
+    the camera for the snapshot, so the picture has the render's framing."""
+    wm = context.window_manager
+    wins = ([context.window] if context.window else []) + [w for w in wm.windows if w != context.window]
+    for win in wins:
+        cands = []
+        for area in win.screen.areas:
+            if area.type != 'VIEW_3D':
+                continue
+            region = next((r for r in area.regions if r.type == 'WINDOW'), None)
+            space = area.spaces.active
+            if region is None or space is None or space.region_3d is None:
+                continue
+            in_cam = space.region_3d.view_perspective == 'CAMERA'
+            cands.append((in_cam, area.width * area.height, win, area, region, space))
+        if cands:
+            best = max(cands, key=lambda c: (c[0], c[1]))
+            return best[2:]
+    return None
+
+
+# What the last viewport_pixels() call used: "VIEW3D" (a 3D View's own shading) or "SCENE" (no 3D View: the scene's
+# own viewport shading). Tests and the report text read it.
+last_view_source = None
+
+
 def viewport_pixels(context, tmp_name="bfa_spike_view"):
-    """Viewport snapshot through the camera: bpy.ops.render.opengl, then the same path."""
+    """Viewport snapshot through the camera, the way the user sees the 3D View: its shading mode (Solid, Material
+    Preview, Rendered) and shading settings, overlays off (what Render > Viewport Render does).
+
+    BFA - paint layers: the first version called ``render.opengl(view_context=False)`` whenever the button was
+    pressed outside a 3D View, which is always the case from the Image Editor. That draws with the scene's default
+    solid shading, so the snapshot ignored the shading mode of the viewport (pixel test: Material Preview and Rendered
+    gave the same grey picture as Solid). Now the 3D View is looked up (``pick_view3d``) and the operator runs in its
+    context. If the view is not in camera view it is switched to the camera for the snapshot and put back; the
+    view's own camera lock settings stay as they are. Without any 3D View the old scene-settings path is used."""
+    global last_view_source
     scene = context.scene
-    in_view3d = context.area is not None and context.area.type == 'VIEW_3D'
+    picked = pick_view3d(context)
     try:
-        # view_context=True draws what the 3D view shows (needs a VIEW_3D area and a GPU context);
-        # False draws the scene camera with the scene's own viewport shading settings.
-        bpy.ops.render.opengl(write_still=False, view_context=in_view3d)
+        if picked is None:
+            last_view_source = "SCENE"
+            bpy.ops.render.opengl(write_still=False, view_context=False)
+        else:
+            win, area, region, space = picked
+            rv3d = space.region_3d
+            was = rv3d.view_perspective
+            last_view_source = "VIEW3D"
+            try:
+                if was != 'CAMERA':
+                    rv3d.view_perspective = 'CAMERA'
+                with context.temp_override(window=win, area=area, region=region, space_data=space):
+                    bpy.ops.render.opengl(write_still=False, view_context=True)
+            finally:
+                if rv3d.view_perspective != was:
+                    rv3d.view_perspective = was
     except RuntimeError as e:        # background mode: "no opengl context"
         print("viewport snapshot failed:", e)
         return None

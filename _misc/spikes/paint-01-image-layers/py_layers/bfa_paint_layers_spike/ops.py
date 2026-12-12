@@ -14,7 +14,7 @@ Left here: finding the layered image the UI shows, and the dialogs that read or 
 layer, OpenRaster export and import; the format work is in ora.py).
 """
 import bpy
-from bpy.props import BoolProperty, StringProperty
+from bpy.props import BoolProperty, EnumProperty, StringProperty
 from bpy.types import FileHandler, Operator, OperatorFileListElement
 from bpy.props import CollectionProperty
 
@@ -269,6 +269,87 @@ class BFAPL_OT_open_ora(Operator):
         return {'FINISHED'}
 
 
+class BFAPL_OT_open_image(Operator):
+    """Image > Open when the layers add-on is on: image files as the built-in Open does, and OpenRaster (.ora) files,
+    which open as a layered image."""
+    bl_idname = "bfa_pl.open_image"
+    bl_label = "Open"
+    bl_description = ("Open an image from a file. An OpenRaster (.ora) file opens as a layered image, with its "
+                      "layers and groups")
+    bl_options = {'REGISTER'}
+    directory: StringProperty(subtype='DIR_PATH', options={'SKIP_SAVE', 'HIDDEN'})
+    files: CollectionProperty(type=OperatorFileListElement, options={'SKIP_SAVE', 'HIDDEN'})
+    filepath: StringProperty(subtype='FILE_PATH', options={'SKIP_SAVE', 'HIDDEN'})
+    filter_image: BoolProperty(default=True, options={'HIDDEN'})
+    filter_movie: BoolProperty(default=True, options={'HIDDEN'})
+    filter_folder: BoolProperty(default=True, options={'HIDDEN'})
+    filter_glob: StringProperty(default="*.ora", options={'HIDDEN'})     # lists .ora next to the image files
+
+    @classmethod
+    def poll(cls, context):
+        s = getattr(context, "space_data", None)
+        return s is not None and s.type == 'IMAGE_EDITOR'
+
+    def invoke(self, context, event):
+        context.window_manager.fileselect_add(self)
+        return {'RUNNING_MODAL'}
+
+    def execute(self, context):
+        import os
+        names = [f.name for f in self.files] or ([os.path.basename(self.filepath)] if self.filepath else [])
+        directory = self.directory or os.path.dirname(self.filepath)
+        if not names:
+            return {'CANCELLED'}
+        for n in names:
+            path = os.path.join(directory, n)
+            if n.lower().endswith(".ora"):
+                try:
+                    flat = ora.import_ora(path)
+                except Exception as e:
+                    self.report({'ERROR'}, "%s: %s" % (n, e))
+                    return {'CANCELLED'}
+                for w in ora.warnings:
+                    self.report({'WARNING'}, w)
+                context.space_data.image = flat
+            else:
+                r = bpy.ops.image.open(filepath=path, directory=directory, files=[{"name": n}])
+                if 'FINISHED' not in r:
+                    return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class BFAPL_OT_layer_move_extreme(Operator):
+    bl_idname = "bfa_pl.layer_move_extreme"
+    bl_label = "Move Layer to Top or Bottom"
+    bl_description = "Move the active layer or group above or below all the others"
+    bl_options = set()          # the native move-to operator pushes the undo step
+
+    where: EnumProperty(items=(('TOP', "Top", ""), ('BOTTOM', "Bottom", "")), options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def poll(cls, context):
+        f = find_flat(context)
+        return f is not None and stack.is_layered(f) and bpy.ops.image.bfa_layer_move_to.poll()
+
+    def execute(self, context):
+        flat = find_flat(context)
+        layers = flat.bfa_layers.layers
+        idx = flat.bfa_layers.active_index
+        roots = [L.index for L in layers if L.level == 0]
+        if not roots:
+            return {'CANCELLED'}
+        target = roots[-1] if self.where == 'TOP' else roots[0]
+        if idx == target:
+            return {'CANCELLED'}
+        try:
+            bpy.ops.image.bfa_layer_move_to(image=flat.name, index=idx, target=target,
+                                            location='ABOVE' if self.where == 'TOP' else 'BELOW')
+        except RuntimeError as e:
+            self.report({'ERROR'}, str(e).strip().splitlines()[-1])
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
 class BFAPL_FH_ora_drop(FileHandler):
     bl_idname = "BFAPL_FH_ora_drop"
     bl_label = "Open OpenRaster"
@@ -281,7 +362,8 @@ class BFAPL_FH_ora_drop(FileHandler):
                 context.region is not None and context.region.type == 'WINDOW')
 
 
-classes = (BFAPL_OT_add_image, BFAPL_OT_export_ora, BFAPL_OT_import_ora, BFAPL_OT_open_ora, BFAPL_FH_ora_drop)
+classes = (BFAPL_OT_add_image, BFAPL_OT_export_ora, BFAPL_OT_import_ora, BFAPL_OT_open_ora, BFAPL_OT_open_image,
+           BFAPL_OT_layer_move_extreme, BFAPL_FH_ora_drop)
 
 
 def register():

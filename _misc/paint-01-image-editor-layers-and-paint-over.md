@@ -241,12 +241,12 @@ The heart of the plan. One release, because none of these is useful without the 
 
 **Pull from the render**
 
-- **`Paint Over Render`** button in the Image Editor header when a Render Result or Viewer image
-  is shown, and in the Render menu. It:
+- **`Pull Render`** (called `Paint Over Render` in the first prototype) in the Layer menu and the tool
+  shelf, see 4.2 for what it does with a layered image shown. For a new image it:
   1. copies the shown picture into a new layered image as a locked **reference layer** "Render",
   2. adds an empty layer "Paint" above it and makes it active,
   3. switches the editor to that image in paint mode with a brush ready.
-- **`Paint Over Viewport`** in the 3D view does the same from a viewport snapshot. The code for
+- **`Pull Viewport`** (and the 3D View header button Paint Over) does the same from a viewport snapshot. The code for
   the snapshot exists in `Image from View`.
 - The image remembers scene, camera and frame. **`Refresh Render Layer`** replaces only the
   reference layer after a new render. The paint stays.
@@ -463,9 +463,36 @@ keep in mind.
 **Pull back what was sent**
 
 After a painting went to 3D as planes, or into the compositor, pulling the render or the composite
-back into 2D takes what the artist sees, with the sent painting in it. Pulled into the same
-painting it would show the paint twice, so in that case the result becomes a new painting, unless
-the artist asks for the current one.
+back into 2D takes what the artist sees, with the sent painting in it. Since the interface round
+(12 December 2026) there is one set of pull operators, **Pull Render, Pull Composite, Pull
+Viewport**: with a layered image shown, the picture becomes a new locked reference layer on top of
+the stack and an empty Paint layer above it that is active, in one undo step; with any other image,
+or none, a new layered image is made from it. Reference layers are never part of the flat, the
+planes or the compositor result, so what is pulled is never sent back: the paint cannot be doubled
+in 3D, whatever the picture contained. The old rule (a picture that contains the painting starts a
+new painting unless asked) and its "New Painting" / "Into Current Painting" variants are gone; the
+tooltip says what happens. Limit: in the editor a pulled picture that contains the painting covers
+the layers below it (it is opaque), and where the picture is transparent (film transparent) the
+paint below shows through a second time.
+
+**Pull Viewport is the 3D View's own picture.** The snapshot is `render.opengl` run in the 3D View
+that is in camera view (several: the largest; none in camera view: the largest, looked through the
+camera for the snapshot and put back): so its shading mode (Solid, Material Preview, Rendered) and
+shading settings are used, overlays are off, and the framing is the camera's. A Solid view with
+Color = Material draws the plane materials as grey rectangles (Solid ignores their alpha), so
+sending planes switches Solid views to Color = Texture and gives the old colour back when the
+planes are removed.
+
+**Where the controls are (interface round, 12 December 2026)**
+
+| Where | What |
+|---|---|
+| Header centre | active layer dropdown for a layered image (View and Paint mode), placed like the Grease Pencil layer dropdown of the 3D View |
+| Header menu **Layer** | New Layer, New Group, Duplicate, Delete, Merge Down / Transform > / Snap > / Add Image as Layer / From 3D (Pull Render, Pull Composite, Pull Viewport, Refresh Render) / Back to 3D (Send to Camera, Send to Compositor, Layers to Planes, their Remove forms) |
+| Header, next to Overlays | the Paint Over toggle (shows or hides the painting in 3D; with nothing sent it sends Layers to Planes first) and its popover (icon buttons for the three sends, then the settings of what is sent as a label with indented rows). Options is the far right item |
+| Image menu | New Layered above New, Open (also `.ora`), Import OpenRaster, Export OpenRaster, Convert to Layered Image, Flatten to Image |
+| Tool shelf tab **Layer** | panels Layer, Transform, Snap, From 3D, Back to 3D, in the order of the menu; the Transform panel is also in the Tools tab |
+| Sidebar tab Layers | the Layers panel (list, + - group, specials, up / down, Duplicate, Merge Down, Blend Mode, Opacity, Depth) and the panel Paint Over: the settings only, always shown |
 
 **Sequencer**
 

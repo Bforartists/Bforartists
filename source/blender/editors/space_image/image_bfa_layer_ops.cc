@@ -1424,6 +1424,31 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
                    RNA_int_get(op->ptr, "above_index"),
                    RNA_boolean_get(op->ptr, "make_active"),
                    RNA_boolean_get(op->ptr, "sibling"));
+  /* BFA - paint layers: Pull Render / Composite / Viewport add the picture as a locked reference layer and, in
+   * this same undo step, an empty layer above it that becomes the active one, so the user can paint at once.
+   * Lost if reverted: a pull would need two undo steps and the new reference layer would be the active one
+   * (locked, nothing to paint on). */
+  if (RNA_boolean_get(op->ptr, "paint_layer")) {
+    int ref_index = -1;
+    for (int k = 0; k < int(c.st.layers.size()); k++) {
+      if (c.st.layers[k].image == im) {
+        ref_index = k;
+        break;
+      }
+    }
+    const std::string paint_name = unique_name(c.st, "Paint");
+    Image *paint_im = new_layer_image(c.bmain, c.flat, paint_name);
+    if (paint_im == nullptr || ref_index < 0) {
+      BKE_report(op->reports, RPT_ERROR, "Cannot create layer image");
+      return OPERATOR_CANCELLED;
+    }
+    c.undo.add_created(paint_im);
+    Layer p;
+    p.image = paint_im;
+    p.name = paint_name;
+    insert_new_entry(c.st, p, ref_index, true, true);
+  }
+  /* BFA - end */
   /* BFA - paint layers: with Auto Apply on, a picture of another size is placed AND applied at once, so the new
    * layer can be painted on. With it off the placement stays (painting is refused until Apply Transform). */
   if (!resample && auto_apply_get(c.flat) && e.has_transform()) {
@@ -2828,7 +2853,7 @@ namespace blender {
 
 BFA_LAYER_OT(OT_layer_new,
              "IMAGE_OT_bfa_layer_new",
-             "New Paint Layer",
+             "New Layer",
              "Add a new, empty layer above the active layer",
              ed::image_layers::layer_new_exec,
              0,
@@ -2843,14 +2868,14 @@ BFA_LAYER_OT(OT_layer_new_from_image,
              ed::image_layers::layer_ops_poll)
 BFA_LAYER_OT(OT_layer_duplicate,
              "IMAGE_OT_bfa_layer_duplicate",
-             "Duplicate Paint Layer",
+             "Duplicate Layer",
              "Make a copy of the layer, with its pixels and settings, above the original",
              ed::image_layers::layer_duplicate_exec,
              0,
              ed::image_layers::layer_ops_poll)
 BFA_LAYER_OT(OT_layer_delete,
              "IMAGE_OT_bfa_layer_delete",
-             "Delete Paint Layer",
+             "Delete Layer",
              "Delete the layer and everything painted on it. The last layer and locked layers "
              "cannot be deleted",
              ed::image_layers::layer_delete_exec,
@@ -2944,7 +2969,7 @@ BFA_LAYER_OT(OT_make_layered,
              ed::image_layers::layer_ops_poll)
 BFA_LAYER_OT(OT_layer_group_new,
              "IMAGE_OT_bfa_layer_group_new",
-             "New Layer Group",
+             "New Group",
              "Add an empty group (folder) for layers above the active layer, or inside the active "
              "group. Move layers into it by dragging them in the layer list",
              ed::image_layers::layer_group_new_exec,
@@ -3174,6 +3199,11 @@ void ed::image_layers::layer_ops_register()
       false,
       "Sibling",
       "When Above is a group: put the layer right above it on its own level instead of inside it");
+  RNA_def_boolean(ot->srna,
+                  "paint_layer",
+                  false,
+                  "Paint Layer",
+                  "Also add an empty layer named Paint above the new one and make it active (one undo step)");
   add(OT_layer_transform_apply, "IMAGE_OT_bfa_layer_transform_apply", true);
   add(OT_layer_transform_clear, "IMAGE_OT_bfa_layer_transform_clear", true);
   ot = add(OT_layer_fit, "IMAGE_OT_bfa_layer_fit", true);
@@ -3203,6 +3233,24 @@ void ed::image_layers::layer_ops_register()
         {0, nullptr, 0, nullptr, nullptr},
     };
     RNA_def_enum(ot->srna, "mode", fit_items, ed::image_layers::LAYER_FIT_FIT, "Mode", "How to place the layer");
+    /* BFA - paint layers: one name and tooltip per mode, so the icon-only buttons of the tool shelf (Fit, Fill,
+     * Stretch, Center share this operator) do not all say "Fit to Canvas". Lost if reverted: four icons, one tooltip. */
+    ot->get_name = [](wmOperatorType *ot, PointerRNA *ptr) -> std::string {
+      if (ptr && RNA_struct_find_property(ptr, "mode")) {
+        switch (RNA_enum_get(ptr, "mode")) {
+          case ed::image_layers::LAYER_FIT_FILL:
+            return "Fill Canvas";
+          case ed::image_layers::LAYER_FIT_CENTER:
+            return "Center on Canvas";
+          case ed::image_layers::LAYER_FIT_STRETCH:
+            return "Stretch to Canvas";
+          default:
+            break;
+        }
+      }
+      return ot->name;
+    };
+    /* BFA - end */
   }
   WM_operatortype_append([](wmOperatorType *ot) {
     ot->name = "Set 2D Cursor";
@@ -3225,6 +3273,14 @@ void ed::image_layers::layer_ops_register()
       ot->exec = ed::image_layers::bfa_cursor_to_canvas_exec;
       ot->poll = ed::image_layers::bfa_cursor_poll;
       RNA_def_enum(ot->srna, "target", items, 0, "Target", "");
+      /* BFA - paint layers: one name per target for the icon-only buttons of the tool shelf. */
+      ot->get_name = [](wmOperatorType *ot, PointerRNA *ptr) -> std::string {
+        if (ptr && RNA_struct_find_property(ptr, "target")) {
+          return RNA_enum_get(ptr, "target") == 1 ? "Cursor to Origin" : "Cursor to Canvas Center";
+        }
+        return ot->name;
+      };
+      /* BFA - end */
     });
   }
   add(OT_layer_to_cursor, "IMAGE_OT_bfa_layer_to_cursor", true);
@@ -3237,6 +3293,14 @@ void ed::image_layers::layer_ops_register()
         {0, nullptr, 0, nullptr, nullptr},
     };
     RNA_def_enum(ot->srna, "direction", flip_items, 0, "Direction", "Which way to mirror");
+    /* BFA - paint layers: one name per direction for the icon-only buttons (see the Fit operator). */
+    ot->get_name = [](wmOperatorType *ot, PointerRNA *ptr) -> std::string {
+      if (ptr && RNA_struct_find_property(ptr, "direction")) {
+        return RNA_enum_get(ptr, "direction") == 1 ? "Flip Vertical" : "Flip Horizontal";
+      }
+      return ot->name;
+    };
+    /* BFA - end */
   }
   add(OT_layer_duplicate, "IMAGE_OT_bfa_layer_duplicate", true);
   add(OT_layer_delete, "IMAGE_OT_bfa_layer_delete", true);

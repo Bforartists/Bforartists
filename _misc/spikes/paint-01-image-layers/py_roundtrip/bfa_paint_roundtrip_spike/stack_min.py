@@ -168,6 +168,42 @@ def add_reference_layer(flat, pixels, name, tmp_dir):
     return above + 1
 
 
+def add_pull_layer(flat, pixels, name, tmp_dir):
+    """Pull a picture into an existing painting: a new locked reference layer on top of the whole stack and an empty
+    "Paint" layer above it that becomes the active one, in ONE native call (image.bfa_layer_new_from_image with
+    ``paint_layer``), so one undo step. Resized to the painting's size and colour depth by the operator.
+
+    The pixels travel through a float EXR file (see add_reference_layer for why). Returns the index of the new
+    reference layer."""
+    import os
+    top = layer_count(flat) - 1
+    taken = {layer(flat, i)["name"] for i in range(top + 1)}
+    base, n = name, 1
+    while name in taken:        # the operator uses a given name as it is: make it unique here (Render, Render 2, ...)
+        n += 1
+        name = "%s %d" % (base, n)
+    path = os.path.join(tmp_dir, "bfa_pull_layer.exr")
+    h, w = pixels.shape[:2]
+    tmp = bpy.data.images.new("bfa_reference_tmp", w, h, alpha=True, float_buffer=True)
+    try:
+        tmp.alpha_mode = 'PREMUL'
+        tmp.pixels.foreach_set(np.ascontiguousarray(pixels, np.float32).reshape(-1))
+        tmp.filepath_raw = path
+        tmp.file_format = 'OPEN_EXR'
+        tmp.save()
+    finally:
+        bpy.data.images.remove(tmp)
+    try:
+        bpy.ops.image.bfa_layer_new_from_image(image=flat.name, filepath=path, name=name, reference=True,
+                                               locked=True, above_index=top, sibling=True, make_active=False,
+                                               resample=True, paint_layer=True)
+    finally:
+        if os.path.exists(path):
+            os.remove(path)
+    refresh()
+    return top + 1
+
+
 def replace_layer(flat, index, pixels):
     """Give layer ``index`` new pixels (a new render for the reference layer) without touching the others.
     Native only, so undo restores the old pixels exactly (a script writing the layer image's buffer would not

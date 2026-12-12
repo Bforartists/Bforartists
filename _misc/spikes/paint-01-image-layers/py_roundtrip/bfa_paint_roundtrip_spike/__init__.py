@@ -22,9 +22,10 @@ Files
 - sync.py           depth settings (one source of truth), painting options (Follow Camera, Shading), refresh of
                     planes and depth composite, depth composite
 - planes_gn.py      camera planes as one Geometry Nodes object        planes_drivers.py  as driver-placed objects
-- toolshelf.py      Image Editor tool shelf tab (the buttons)
-- ui.py             Image Editor header: Paint Over menu, overlay-area button and popover (state and live settings);
-                    3D View header button; the master "Show in 3D" and "Remove from all cameras" operators
+- toolshelf.py      Image Editor tool shelf panels From 3D / Back to 3D (tab "Layer") and the entry lists
+- ui.py             Image Editor: Paint Over entries of the "Layer" menu, the overlay-area toggle and popover (icon
+                    buttons, state and live settings) and the sidebar panel (settings); 3D View header button; the
+                    master "Show in 3D" and "Remove from all cameras" operators
 
 Operators send the painting to a target (camera background, compositor, planes). They are pairs (send / remove)
 so the tool shelf and the Paint Over menu show one button per target. Their options live in the operator (Adjust
@@ -32,12 +33,12 @@ Last Operation); anything that must stay editable afterwards lives on the painti
 header popover (ui.py). Internal arguments (the painting's name, the target) are hidden properties: only
 artist-facing options show in the operator panels.
 
-Paint Over Render / Composite / Viewport act on the painting the Image Editor shows: a layered painting gets the
-picture as its reference layer (same size: the reference layer's pixels are replaced in one undo step, like
-Refresh Render; a different size or no reference layer: a new locked reference layer, resampled to the painting's
-size), an image without layers or an empty editor gets a new painting. Shift+click or ``new_painting=True`` always makes a
-new painting; so does a picture that already contains the open painting (it is sent as planes, to the compositor for
-the composite, to the camera for the viewport snapshot: its paint would be seen twice), unless ``into_current`` is on.
+Pull Render / Pull Composite / Pull Viewport (bfa_paint.paint_over_render / paint_over_viewport) act on what the Image
+Editor shows: a layered image gets the picture as a new locked reference layer on top plus an empty Paint layer above
+it (one native call, one undo step); any other image, or none, gets a new layered image made from the picture. They
+never replace existing pixels (Refresh Render does that, for the topmost reference layer). Reference layers are not part
+of the flat, planes or compositor result, so a pulled picture that already contains the painting is never sent back
+and cannot double it. Pull Viewport copies the shading of the 3D View (render_pixels.pick_view3d).
 The Adjust Last Operation panel does not appear for them: they carry no UNDO flag of their own (the
 native operators they call push the undo steps).
 
@@ -302,26 +303,21 @@ def _editor_painting(context):
 
 
 def _insert_picture(op, context, flat, arr, layer_name):
-    """Put a picture into a painting that is already open, as its reference layer.
-
-    Same size and the painting has a reference layer: that layer's pixels are replaced, one undo step (like
-    Refresh Render). Otherwise: a new locked reference layer named ``layer_name``, the picture resampled to the
-    painting's size and colour depth by the native operator (nearest), one undo step. The previous reference picture is lost in
-    the first case: New Painting (Shift+click) keeps it by starting another painting. Returns the report text."""
+    """Pull a picture into the open painting: a new locked reference layer named ``layer_name`` on top of the stack,
+    and an empty "Paint" layer above it that becomes active, ONE native call = ONE undo step. The picture is resampled
+    to the painting's size and colour depth by the native operator (nearest). Reference layers are never part of the
+    flat, the planes or the compositor result, so the picture is never sent back to 3D: pulling a render that
+    already shows the painting cannot double it. Returns the report text."""
     scene = context.scene
-    size_same = tuple(flat.size) == (arr.shape[1], arr.shape[0])
-    ri = stack_min.reference_layer_index(flat)
-    notes = _render_notes(scene)
-    for k, v in notes.items():
+    for k, v in _render_notes(scene).items():
         flat[k] = v
-    if ri >= 0 and size_same:
-        stack_min.replace_layer(flat, ri, arr)
-        return "Replaced the picture of reference layer '%s'" % stack_min.layer(flat, ri)["name"]
-    stack_min.add_reference_layer(flat, arr, layer_name, render_pixels.tmp_dir())
-    if size_same:
-        return "Added reference layer '%s'" % layer_name
-    return ("Added reference layer '%s': the picture is %dx%d, the painting %dx%d, so it was resampled to the "
-            "painting's size" % (layer_name, arr.shape[1], arr.shape[0], flat.size[0], flat.size[1]))
+    stack_min.add_pull_layer(flat, arr, layer_name, render_pixels.tmp_dir())
+    size_same = tuple(flat.size) == (arr.shape[1], arr.shape[0])
+    text = "Added '%s' as a reference layer with an empty Paint layer above it" % layer_name
+    if not size_same:
+        text += (": the picture is %dx%d, the painting %dx%d, so it was resampled to the painting's size"
+                 % (arr.shape[1], arr.shape[0], flat.size[0], flat.size[1]))
+    return text
 
 
 def source_contains_painting(flat, scene, source):
@@ -347,53 +343,42 @@ def source_contains_painting(flat, scene, source):
     return False
 
 
-def _into_current_prop():
-    return BoolProperty(
-        name="Into Current Painting", default=False, options={'SKIP_SAVE'},
-        description="Put the picture into the open painting even when it already shows that painting (sent as planes, "
-                    "to the compositor or to the camera): its paint would then be seen twice, once in the new "
-                    "reference layer and once in the layers above it")
-
-
 def _paint_over(op, context, arr, name_label, layer_name, source):
-    """Shared by the three Paint Over operators: insert into the open painting or make a new one. When the picture
-    already contains the open painting (see source_contains_painting) a new painting is made, with a report saying
-    why, unless ``into_current`` is on."""
-    cur = None if op.new_painting else _editor_painting(context)
-    if cur is not None and not op.into_current and source_contains_painting(cur, context.scene, source):
-        op.report({'INFO'}, "The %s already contains this painting: made a new painting" % layer_name.lower())
-        cur = None
+    """Shared by the pull operators (Render, Composite, Viewport): the picture goes into the layered image the Image
+    Editor shows as a new layer on top (one undo step), or, when the editor shows no layered image (a plain image, no
+    image, another editor), a new layered image is made from it and shown (one undo step).
+    When the picture already shows the open painting (planes, compositor, camera background, see
+    ``source_contains_painting``) a note says so: the layers below are covered by the opaque picture and the new
+    reference layer is not sent back."""
+    cur = _editor_painting(context)
     try:
         if cur is not None:
+            contained = source_contains_painting(cur, context.scene, source)
             op.report({'INFO'}, _insert_picture(op, context, cur, arr, layer_name))
+            if contained:
+                op.report({'INFO'}, "The %s already shows this painting (sent to 3D): it covers the layers below and "
+                                    "is not sent back" % layer_name.lower())
             return cur
         flat = _make_paint_over(context, arr, name_label)
     except RuntimeError as e:
         op.report({'ERROR'}, str(e).strip().splitlines()[-1])
         return None
     _show_in_editor(context, flat)
-    op.report({'INFO'}, "Created %s" % flat.name)
+    op.report({'INFO'}, "Created the layered image %s" % flat.name)
     return flat
-
-
-def _new_painting_prop():
-    return BoolProperty(
-        name="New Painting", default=False,
-        description="Start a new painting even when the Image Editor shows a layered one (otherwise the picture goes "
-                    "into the open painting as its reference layer)",
-        options={'SKIP_SAVE'})      # never remembered: one New Painting must not make the next click start another
 
 
 # ---------------------------------------------------------------- 1, 2, 3 pull
 
 class BFA_OT_paint_over_render(bpy.types.Operator):
     bl_idname = "bfa_paint.paint_over_render"
-    bl_label = "Paint Over Render"
-    bl_description = ("Copy the last render (F12) so you can paint over it. In the Image Editor with a layered "
-                      "painting open it becomes that painting's reference layer, otherwise a new painting opens. "
-                      "Shift+click always starts a new painting")
+    bl_label = "Pull Render"
+    bl_description = ("Copy the last render (F12), or its composited picture, into the Image Editor to paint over it. "
+                      "With a layered image shown the picture becomes a new locked layer on top, with an empty layer "
+                      "above it to paint on. With any other image (or none) a new layered image is made from it. "
+                      "One undo step")
     # No REGISTER and no UNDO: the native operators it calls push the undo steps, and Adjust Last Operation
-    # could undo one of them. The options are in the Paint Over menu and the dropdown of the tool shelf.
+    # could undo one of them.
     bl_options = set()
 
     @classmethod
@@ -406,12 +391,6 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
         items=(('COMBINED', "Render", "The render before the compositor (the view layer's Combined pass)"),
                ('COMPOSITE', "Composite", "The final composited picture. If this painting is already in the "
                                           "compositor its paint is in the picture too")))
-    new_painting: _new_painting_prop()
-    into_current: _into_current_prop()
-
-    def invoke(self, context, event):
-        self.new_painting = self.new_painting or event.shift
-        return self.execute(context)
 
     def execute(self, context):
         problem = _render_scene_problem(context.scene)
@@ -432,16 +411,15 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
 
 class BFA_OT_paint_over_viewport(bpy.types.Operator):
     bl_idname = "bfa_paint.paint_over_viewport"
-    bl_label = "Paint Over Viewport"
-    bl_description = ("Take a snapshot of the camera view as the 3D View shows it, so you can paint over it. In the "
-                      "Image Editor with a layered painting open it becomes that painting's reference layer, "
-                      "otherwise a new painting opens. Shift+click always starts a new painting")
+    bl_label = "Pull Viewport"
+    bl_description = ("Take a snapshot of the 3D View through the camera, with its shading (Solid, Material Preview, "
+                      "Rendered) and settings and no overlays, to paint over it. The 3D View in camera view is used, "
+                      "else the largest. With a layered image shown the picture becomes a new locked layer on top, "
+                      "with an empty layer above it to paint on. With any other image (or none) a new layered image "
+                      "is made from it. One undo step")
     # No REGISTER and no UNDO: the native operators it calls push the undo steps, and Adjust Last Operation
-    # could undo one of them. The options are in the Paint Over menu and the dropdown of the tool shelf.
+    # could undo one of them.
     bl_options = set()
-
-    new_painting: _new_painting_prop()
-    into_current: _into_current_prop()
 
     @classmethod
     def poll(cls, context):
@@ -451,10 +429,6 @@ class BFA_OT_paint_over_viewport(bpy.types.Operator):
             cls.poll_message_set("The scene has no camera")
             return False
         return True
-
-    def invoke(self, context, event):
-        self.new_painting = self.new_painting or event.shift
-        return self.execute(context)
 
     def execute(self, context):
         arr = render_pixels.viewport_pixels(context)
@@ -1026,11 +1000,55 @@ def plane_layer_keys(flat_name):
     return sorted(out, reverse=True)       # drivers: nearest (top layer) first
 
 
+SOLID_PREV = "bfa_solid_prev"       # on the painting: {"<screen>|<area index>": colour type the Solid view had before}
+
+
+def _view3d_shadings():
+    """[(key, shading)] of every 3D View of every window; key = screen name | area index."""
+    out = []
+    for win in bpy.context.window_manager.windows:
+        for i, area in enumerate(win.screen.areas):
+            if area.type == 'VIEW_3D':
+                out.append(("%s|%d" % (win.screen.name, i), area.spaces.active.shading))
+    return out
+
+
+def solid_views_show_planes(flat):
+    """BFA - paint layers: a 3D View in Solid mode with Color = Material (the default) draws the plane materials as flat
+    grey rectangles (Solid ignores the alpha of the material, pixel test in FINDINGS.md): the planes hide the 3D
+    scene and the viewport pull shows a grey wall. Color = Texture draws the picture with its alpha. So sending the
+    painting as planes switches every Solid view to Texture colour and remembers the old colour type on the painting;
+    ``solid_views_restore`` gives it back when the planes are removed. Material Preview and Rendered need nothing.
+    Returns the number of views switched."""
+    prev = dict(flat.get(SOLID_PREV, {}))
+    n = 0
+    for key, sh in _view3d_shadings():
+        if sh.type == 'SOLID' and sh.color_type != 'TEXTURE':
+            prev.setdefault(key, sh.color_type)
+            sh.color_type = 'TEXTURE'
+            n += 1
+    if prev:
+        flat[SOLID_PREV] = prev
+    return n
+
+
+def solid_views_restore(flat):
+    prev = flat.get(SOLID_PREV)
+    if not prev:
+        return
+    for key, sh in _view3d_shadings():
+        old = prev.get(key)
+        if old is not None and sh.color_type == 'TEXTURE':
+            sh.color_type = old
+    del flat[SOLID_PREV]
+
+
 def remove_planes(flat_name):
     planes_drivers.remove(flat_name)
     planes_gn.remove(flat_name)
     flat = bpy.data.images.get(flat_name)
     if flat is not None:
+        solid_views_restore(flat)
         _store_plane_objects(flat)
         if not sync.depth_comp_shown(flat, bpy.context.scene):
             sync.activate(flat_name, False)
@@ -1136,6 +1154,8 @@ class BFA_OT_layers_to_camera_planes(bpy.types.Operator):
             del flat[sync.SNAPSHOT]         # Follow Camera off freezes the camera as it is now, not as it was
         build_planes(context, flat, self.near, self.far, self.bias, self.include_reference, self.method)
         sync.refresh(flat, context.scene)
+        if solid_views_show_planes(flat):
+            self.report({'INFO'}, "Solid 3D Views now use Color: Texture so the planes show their picture")
         return {'FINISHED'}
 
 

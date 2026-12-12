@@ -2,16 +2,14 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike test: pulling a picture back into 2D after the painting was sent to 3D (windowed).
-"""Paint Over Render / Composite / Viewport while the open painting is sent as planes, to the compositor (flat and by
-depth) or to the camera. Rule under test: a picture that already CONTAINS the open painting goes into a NEW painting
-(its paint would be seen twice otherwise), unless ``into_current`` is on; a picture that does not contain it goes
-into the open painting as its reference layer (replace, same size).
+"""Pull Render / Composite / Viewport while the open painting is sent as planes, to the compositor (flat and by depth) or
+to the camera. Rule under test (one set of pull operators): the picture becomes a NEW locked reference layer on top of
+the open painting plus an empty Paint layer above it, always, in one undo step. Reference layers are not part of the
+flat, the planes or the compositor result, so nothing the pull adds is sent back to 3D: no feedback doubling.
 
-Contains: planes -> Render, Composite, Viewport. Compositor -> Composite only. Camera background -> Viewport only.
-Pixel checks: the pulled reference layer equals what the render shows (flat-over-render for the Combined pass with
-planes, the composited picture for the compositor), the open painting is untouched, and flat-over-reference of the
-open painting plus its new reference layer does not show the paint twice (semi transparent paint: twice would be
-darker).
+Pixel checks per combination: the pulled layer equals what the render shows (flat-over-render for the Combined pass with
+planes, the composited picture for the compositor), the open painting's paint layer and its stored flat are untouched,
+and the planes / compositor input are exactly what they were before the pull (so the next render does not change).
 
     bforartists.exe --factory-startup --enable-event-simulate --python r10_pull_back.py"""
 import os
@@ -90,67 +88,61 @@ def gen():
             bpy.ops.render.render()
         sd.image = bpy.data.images[keep]
 
-    def pull(source, **kw):
+    def pull(source):
+        """Pull into the open painting; returns (new reference layer pixels, flat before == flat after, plane keys same)."""
         sd.image = N.flat
-        before = set(stacks())
+        n0 = stack_min.layer_count(N.flat)
+        stack_min.refresh()                 # the lazy refresh of the stored flat must not run between the two snapshots
+        flat0 = stack_min.get_pixels(N.flat).copy()
+        keys0 = spike.plane_layer_keys(N.flat_name) if spike.find_planes(N.flat_name) else None
+        paint0 = stack_min.get_pixels(stack_min.layer(N.flat, 1)["image"]).copy()
         if source == 'VIEWPORT':
-            over(bpy.ops.bfa_paint.paint_over_viewport, **kw)
+            over(bpy.ops.bfa_paint.paint_over_viewport)
         else:
-            over(bpy.ops.bfa_paint.paint_over_render, source=source, **kw)
-        made = [n for n in stacks() if n not in before]
-        sd.image = N.flat          # a new painting took the editor: back to the open one, as the user would click it
-        return made
+            over(bpy.ops.bfa_paint.paint_over_render, source=source)
+        n1 = stack_min.layer_count(N.flat)
+        T.check("%s: two layers were added to the open painting, no other image was made" % source, n1 == n0 + 2 and len(stacks()) == 1, "%d -> %d" % (n0, n1))
+        stack_min.refresh()
+        same_flat = float(np.abs(stack_min.get_pixels(N.flat) - flat0).max()) < 1e-6
+        same_paint = float(np.abs(stack_min.get_pixels(stack_min.layer(N.flat, 1)["image"]) - paint0).max()) < 1e-6
+        same_planes = keys0 is None or spike.plane_layer_keys(N.flat_name) == keys0
+        T.check("%s: the paint layer and the stored flat are untouched, the planes are the same (nothing fed back)" % source,
+                same_flat and same_paint and same_planes, "%s %s %s" % (same_flat, same_paint, same_planes))
+        got = refpix(N.flat_name).copy()
+        # drop the pulled pair again so the next case starts from the same painting: undo is one step
+        undo()
+        T.check("%s: one Ctrl+Z removes both layers" % source, stack_min.layer_count(N.flat) == n0)
+        return got
 
-    cases = []
-
-    # planes: Render, Composite, Viewport all contain the painting
+    # planes: Render, Composite, Viewport all contain the painting, none of them is sent back
     over(bpy.ops.bfa_paint.layers_to_camera_planes, image_name=N.flat_name, near=1.5, far=5.5, method='NODES')
     yield 0.6
     render_again()
     yield 0.4
     for source in ('COMBINED', 'COMPOSITE'):
-        new = pull(source)
-        T.check("planes x %s: a new painting is made (it contains this painting)" % source, len(new) == 1, str(new))
-        if new:
-            err = float(np.abs(refpix(new[0])[..., :3] - expected_over_plain).max())
-            T.check("planes x %s: the new reference layer equals the render (flat-over-render)" % source, err < 3e-3, "max err %.5f" % err)
-            bpy.data.images.remove(bpy.data.images[new[0]]) if False else None
-        sd.image = N.flat
+        got = pull(source)
+        err = float(np.abs(got[..., :3] - expected_over_plain).max())
+        T.check("planes x %s: the pulled layer equals the render (flat-over-render)" % source, err < 3e-3, "max err %.5f" % err)
         yield 0.3
-    # into_current overrides
-    before_ref = refpix(N.flat_name).copy()
-    new = pull('COMBINED', into_current=True)
-    T.check("planes x Render with Into Current Painting: no new painting, the reference layer was replaced", new == [] and
-            np.abs(refpix(N.flat_name) - before_ref).max() > 1e-4)
-    # what "twice" would look like: flat over the reference layer is darker than the render shows
-    both = stack_min.get_pixels(N.flat)[BLOCK][..., :3].mean()
-    T.check("planes x Render into the current painting shows the paint twice (why the default makes a new painting)", True,
-            "paint layer alone %.3f" % both)
-    new = pull('VIEWPORT')
-    T.check("planes x Viewport: a new painting is made", len(new) == 1, str(new))
-    if new:
-        v = refpix(new[0])[BLOCK][..., 0].mean()
-        T.check("planes x Viewport: the pulled snapshot shows the paint (red block)", v > 0.5 * 0 + 0.1, "mean red %.3f" % v)
+    got = pull('VIEWPORT')
+    v = got[BLOCK][..., 0].mean()
+    T.check("planes x Viewport: the pulled snapshot shows the paint (red block)", v > 0.1, "mean red %.3f" % v)
     over(bpy.ops.bfa_paint.camera_planes_remove, image_name=N.flat_name)
     yield 0.4
     sd.image = N.flat
 
-    # compositor flat (splice): Composite contains it, Render does not
+    # compositor flat (splice, effect): Composite contains it, Render does not
     for method in ('SPLICE', 'EFFECT'):
         over(bpy.ops.bfa_paint.composite_over_render, image_name=N.flat_name, by_depth=False, method=method)
         yield 0.5
         render_again()
         yield 0.4
-        new = pull('COMBINED')
-        T.check("compositor %s x Render: not contained, goes into the open painting" % method, new == [], str(new))
-        err = float(np.abs(refpix(N.flat_name)[..., :3] - plain).max())
-        T.check("compositor %s x Render: the reference layer is the render without the painting" % method, err < 3e-3, "max err %.5f" % err)
-        new = pull('COMPOSITE')
-        T.check("compositor %s x Composite: a new painting (the composite contains it)" % method, len(new) == 1, str(new))
-        if new:
-            err = float(np.abs(refpix(new[0])[..., :3] - expected_over_plain).max())
-            T.check("compositor %s x Composite: the new reference layer equals the composite" % method, err < 3e-3, "max err %.5f" % err)
-        T.check("compositor %s x Composite: Into Current Painting overrides" % method, pull('COMPOSITE', into_current=True) == [])
+        got = pull('COMBINED')
+        err = float(np.abs(got[..., :3] - plain).max())
+        T.check("compositor %s x Render: the pulled layer is the render without the painting" % method, err < 3e-3, "max err %.5f" % err)
+        got = pull('COMPOSITE')
+        err = float(np.abs(got[..., :3] - expected_over_plain).max())
+        T.check("compositor %s x Composite: the pulled layer equals the composite" % method, err < 3e-3, "max err %.5f" % err)
         over(bpy.ops.bfa_paint.composite_remove)
         yield 0.3
     # depth composite
@@ -158,30 +150,27 @@ def gen():
     yield 0.5
     render_again()
     yield 0.4
-    new = pull('COMPOSITE')
-    T.check("depth composite x Composite: a new painting", len(new) == 1, str(new))
-    if new:
-        got = refpix(new[0])[..., :3]
-        # the paint block is in front of everything at its depth: where the scene is farther the paint covers it
-        v = got[BLOCK][..., 0].mean()
-        T.check("depth composite x Composite: the pulled picture shows the paint", v > plain[BLOCK][..., 0].mean() * 0 + 0.0, "mean red %.3f" % v)
-        comp = render_file_array(s, "r10_depth")[..., :3]
-        err = float(np.abs(got - comp).max())
-        T.check("depth composite x Composite: the reference layer equals the composited render", err < 3e-3, "max err %.5f" % err)
-    new = pull('COMBINED')
-    T.check("depth composite x Render: not contained (the Combined pass is before the compositor)", new == [], str(new))
+    got = pull('COMPOSITE')
+    comp = render_file_array(N.s, "r10_depth")[..., :3]
+    err = float(np.abs(got[..., :3] - comp).max())
+    T.check("depth composite x Composite: the pulled layer equals the composited render", err < 3e-3, "max err %.5f" % err)
+    got = pull('COMBINED')
+    err = float(np.abs(got[..., :3] - plain).max())
+    T.check("depth composite x Render: the Combined pass is before the compositor (no paint in it)", err < 3e-3, "max err %.5f" % err)
     over(bpy.ops.bfa_paint.composite_remove)
     yield 0.3
 
     # camera background x Viewport / Render
     over(bpy.ops.bfa_paint.show_in_camera, image_name=N.flat_name)
     yield 0.4
-    new = pull('VIEWPORT')
-    T.check("camera background x Viewport: a new painting (the snapshot shows the background)", len(new) == 1, str(new))
+    got = pull('VIEWPORT')
+    v = got[BLOCK][..., 0].mean()
+    T.check("camera background x Viewport: the snapshot shows the painting's background image (red block)", v > 0.1, "mean red %.3f" % v)
     render_again()
     yield 0.3
-    new = pull('COMBINED')
-    T.check("camera background x Render: not contained, goes into the open painting", new == [], str(new))
+    got = pull('COMBINED')
+    err = float(np.abs(got[..., :3] - plain).max())
+    T.check("camera background x Render: the render has no paint (the background is viewport only)", err < 3e-3, "max err %.5f" % err)
     over(bpy.ops.bfa_paint.show_in_camera_remove, image_name=N.flat_name)
     yield 0.3
 
@@ -191,25 +180,9 @@ def gen():
     over(bpy.ops.bfa_paint.toggle_visible_3d)
     yield 0.4
     T.check("hidden with Show in 3D: the picture does not contain the painting",
-            not spike.source_contains_painting(N.flat, s, 'COMBINED'))
+            not spike.source_contains_painting(N.flat, N.s, 'COMBINED'))
     over(bpy.ops.bfa_paint.toggle_visible_3d)
     over(bpy.ops.bfa_paint.camera_planes_remove, image_name=N.flat_name)
-    yield 0.3
-
-    # the viewport snapshot does not run the compositor: with the painting in the compositor it equals the snapshot
-    # without it (so "compositor x Viewport" is not a contained case)
-    over(bpy.ops.bfa_paint.composite_remove) if spike.compositor_kind(N.flat, s) else None
-    sd.image = N.flat
-    n0 = pull('VIEWPORT', new_painting=True)
-    base = refpix(n0[0]).copy()
-    over(bpy.ops.bfa_paint.composite_over_render, image_name=N.flat_name, by_depth=False, method='SPLICE')
-    yield 0.4
-    n1 = pull('VIEWPORT', new_painting=True)
-    d = float(np.abs(refpix(n1[0]) - base).max())
-    T.check("compositor x Viewport: the snapshot does not contain the compositor result (equal to the snapshot without it)", d < 1e-4, "max diff %.5f" % d)
-    T.check("compositor x Viewport: not contained, goes into the open painting",
-            not spike.source_contains_painting(N.flat, s, 'VIEWPORT'))
-    over(bpy.ops.bfa_paint.composite_remove)
     yield 0.3
 
 

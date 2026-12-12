@@ -5,6 +5,11 @@
 import bpy
 import math
 
+# BFA - paint layers: named draw slots for the layered image controls (header centre, Image menu, Layer menu). Empty
+# unless the paint layers code is loaded, so with it off every slot call below draws nothing.
+from bl_ui import bfa_image_layers_hooks as _bfa_layer_hooks
+# BFA - end
+
 # BFA - Added icons and floated properties left
 
 from bpy.types import (
@@ -373,8 +378,16 @@ class IMAGE_MT_image(Menu):
         ima = sima.image
         show_render = sima.show_render
 
+        # BFA - paint layers: "New Layered" directly above "New". Lost: no way to start a layered image from the menu.
+        _bfa_layer_hooks.draw("image_new", layout, context)
+        # BFA - end
         layout.operator("image.new", text="New", icon="IMAGE_DATA", text_ctxt=i18n_contexts.id_image)
-        layout.operator("image.open", text="Open", icon="FILE_FOLDER")
+        # BFA - paint layers: Open that also takes OpenRaster (.ora) files and opens them as a layered image; the slot
+        # claims the entry when the paint layers code is loaded. Lost: .ora files are not listed by Open.
+        if not _bfa_layer_hooks.draw("image_open", layout, context):
+            layout.operator("image.open", text="Open", icon="FILE_FOLDER")
+        _bfa_layer_hooks.draw("image_open_end", layout, context)       # Import OpenRaster
+        # BFA - end
 
         layout.operator("image.read_viewlayers", icon="RENDERLAYERS")
 
@@ -433,6 +446,9 @@ class IMAGE_MT_image(Menu):
             layout.operator("image.save", icon="FILE_TICK")
             layout.operator("image.save_as", icon="SAVE_AS")
             layout.operator("image.save_as", text="Save a Copy", icon="SAVE_COPY").copy = True
+            # BFA - paint layers: Export OpenRaster next to the Save entries.
+            _bfa_layer_hooks.draw("image_save_end", layout, context)
+            # BFA - end
 
         if ima and ima.source == "SEQUENCE":
             layout.operator("image.save_sequence", icon="SAVE_All")
@@ -447,6 +463,9 @@ class IMAGE_MT_image(Menu):
                 layout.menu("IMAGE_MT_image_invert")
                 layout.operator("image.resize", text="Resize", icon="MAN_SCALE")
                 layout.menu("IMAGE_MT_image_transform")
+                # BFA - paint layers: Convert to Layered Image / Flatten to Image.
+                _bfa_layer_hooks.draw("image_edit", layout, context)
+                # BFA - end
 
                 if not show_render:
                     if ima.packed_file:
@@ -1281,6 +1300,11 @@ class IMAGE_HT_header(Header):
         if not show_render:
             layout.prop(sima, "use_image_pin", text="", emboss=False)
 
+        # BFA - paint layers: the active layer dropdown of a layered image in the header centre, placed like the Grease
+        # Pencil layer dropdown of the 3D View header (the slot draws its own spacer first). Lost: no layer dropdown.
+        _bfa_layer_hooks.draw("header_centre", layout, context)
+        # BFA - end
+
         layout.separator_spacer()
 
         # Gizmo toggle & popover.
@@ -1296,6 +1320,11 @@ class IMAGE_HT_header(Header):
         sub = row.row(align=True)
         sub.active = overlay.show_overlays
         sub.popover(panel="IMAGE_PT_overlay", text="")
+
+        # BFA - paint layers: the Paint Over toggle and popover (what is shown in 3D) next to the overlay controls, so
+        # the Options dropdown stays the last, far right, item. Lost: no Paint Over toggle / popover.
+        _bfa_layer_hooks.draw("header_overlay", layout, context)
+        # BFA - end
 
         # BFA - moved Search above to be consistent
         if ima:
@@ -1355,6 +1384,10 @@ class IMAGE_MT_editor_menus(Menu):
         if show_maskedit:
             layout.menu("MASK_MT_add")
             layout.menu("MASK_MT_mask")
+
+        # BFA - paint layers: the "Layer" menu (layer, transform, snap, Paint Over operators), after Image and Brush.
+        _bfa_layer_hooks.draw("editor_menus", layout, context)
+        # BFA - end
 
 
 class IMAGE_MT_mask_context_menu(Menu):

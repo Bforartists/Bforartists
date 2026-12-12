@@ -9,7 +9,8 @@ import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rcommon import *      # noqa: E402,F401,F403
-from bfa_paint_roundtrip_spike import toolshelf, ui       # noqa: E402
+from bfa_paint_roundtrip_spike import ui       # noqa: E402
+from bl_ui import bfa_image_layers_shelf as shelf      # noqa: E402
 
 PICS = os.path.join(HERE, "pictures")
 LOG = os.path.join(TMP, "r4.log")
@@ -91,7 +92,7 @@ def steps():
     sd.show_region_toolbar = True
     sd.show_region_ui = True
     try:
-        tr.active_panel_category = "Paint Over"
+        tr.active_panel_category = "Layer"
     except Exception as e:
         log("active_panel_category not settable:", e)
     with bpy.context.temp_override(window=win, area=ie, region=region_of(ie)):
@@ -140,7 +141,7 @@ def steps():
         yield 0.8
         log("shelf width after drag to", target, "->", region_of(ie, 'TOOLS').width)
         shot(win, ie, name)
-    toolshelf.FORCE_COLUMNS = None
+    shelf.FORCE_COLUMNS = None
     # popover in the Image Editor header
     ie.tag_redraw()
     yield 0.5
@@ -171,25 +172,30 @@ def steps():
     yield 1.0
     shot(win, v3, "camera_planes_3d_view_camera_lens24.png")
     result("lens change keeps planes on the frame", corner_dev(flat, s)[0] < 1e-4)
-    # ---- 3D view header button: camera view -> new painting in the Image Editor
+    # ---- 3D view header button: camera view -> a new layer on the painting the Image Editor shows
     n0 = len(stack_min.all_stacks())
+    shown0 = sd.image
+    nl0 = stack_min.layer_count(shown0)
     with bpy.context.temp_override(window=win, area=v3, region=region_of(v3)):
         r = bpy.ops.bfa_paint.paint_over_here()
-    flat2 = sd.image
-    result("3D View header Paint Over: new painting opened in the Image Editor (paint mode)", len(stack_min.all_stacks()) == n0 + 1 and sd.image == flat2 and sd.ui_mode == 'PAINT',
-           "%s, stacks %d -> %d, editor shows %s" % (r, n0, len(stack_min.all_stacks()), sd.image.name if sd.image else None))
+    result("3D View header Paint Over: the camera view is added as a layer to the painting shown in the Image Editor (paint mode)",
+           len(stack_min.all_stacks()) == n0 and sd.image == shown0 and sd.ui_mode == 'PAINT' and stack_min.layer_count(shown0) == nl0 + 2,
+           "%s, stacks %d -> %d, layers %d -> %d" % (r, n0, len(stack_min.all_stacks()), nl0, stack_min.layer_count(shown0)))
     yield 0.5
     # ---- no Compositor header entry any more: the composite comes in through the tool shelf button
     before = set(i.name for i in stack_min.all_stacks())
+    shown = sd.image
+    n_layers = stack_min.layer_count(shown)
     with bpy.context.temp_override(window=win, area=ie, region=region_of(ie)):
-        r = bpy.ops.bfa_paint.paint_over_render(source='COMPOSITE', new_painting=True)     # an open painting would take it as its reference layer
+        r = bpy.ops.bfa_paint.paint_over_render(source='COMPOSITE')
     new = [i for i in stack_min.all_stacks() if i.name not in before]
-    result("tool shelf Paint Over Composite (New Painting): composite taken into a new painting", len(new) == 1 and sd.image == new[0], str(r))
+    result("tool shelf Pull Composite: a new reference layer and an empty Paint layer are added to the open painting (no new image)",
+           len(new) == 0 and sd.image == shown and stack_min.layer_count(shown) == n_layers + 2, str(r))
     result("no Compositor header entry, no 3D View popover, no depth sidebar panel",
            not hasattr(bpy.types, "NODE_EDITOR_PT_bfa_paint_over_popover") and not hasattr(bpy.types, "VIEW_3D_PT_bfa_paint_over_popover")
            and not hasattr(bpy.types, "IMAGE_PT_bfa_paint_over_depth"))
     # the watch-3D loop (camera background, planes, viewport compositor) is r7_watch_3d.py, undo and redo r6_undo_buttons.py
-    toolshelf.FORCE_COLUMNS = None
+    shelf.FORCE_COLUMNS = None
     log("done")
     finish("r4")
 

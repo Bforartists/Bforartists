@@ -2,8 +2,8 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Where the layer transform operators live in the UI, drawn for real: the tool settings header of the Transform Layer
-tool, the sidebar Layers panel with its Transform sub-panel, the layer menu (Layer Specials) and the tool shelf panel
-"Layer Transform". Every one is drawn in the window (a Python error in a draw function ends in the console log:
+tool, the sidebar Layers panel with its Transform sub-panel, the header menu "Layer" and the tool shelf panel
+"Transform" (Tools tab). Every one is drawn in the window (a Python error in a draw function ends in the console log:
 run_all.sh greps the log of this test for "Traceback" and prints a FAIL line), screenshots go to
 D:\\bfa_wt\\paint-spike\\tmp_xform\\shots\\ui_*.png.
 Real mouse events: the Apply Transform button of the TOOL SETTINGS HEADER is found in a screenshot (its green check
@@ -55,7 +55,7 @@ def gen():
         pass
     reregister(bpy.types.IMAGE_PT_bfapl_layers, "Tool")
     reregister(bpy.types.IMAGE_PT_bfapl_layers_transform, "Tool")
-    reregister(bpy.types.IMAGE_PT_bfa_layer_transform_shelf, "Tools")
+    reregister(bpy.types.IMAGE_PT_bfa_layer_tools_transform, "Tools")
     flat = build_painting("ui_flat", 256, 3)
     sp.image = flat
     op("bfa_layer_set", _flat="ui_flat", index=1, offset_x=20, offset_y=-10, scale=0.6, rotation=0.4)
@@ -74,7 +74,7 @@ def gen():
     T.check("the Transform sub-panel poll is true for a layer", poll_ok)
     # ---- the layer menu with the transform entries (Layer Specials), as a popup
     with ctx():
-        bpy.ops.wm.call_menu(name="BFAPL_MT_layer_specials")
+        bpy.ops.wm.call_menu(name="IMAGE_MT_bfa_layer")
     yield 0.6
     shot_window("ui_2_layer_menu")
     S["win"].event_simulate(type='ESC', value='PRESS', x=5, y=5)
