@@ -1,0 +1,74 @@
+{
+ "tag": "n2",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the drag started with the selection as the filter",
+   "ok": true,
+   "allowed": [
+    "BIPED Light"
+   ]
+  },
+  {
+   "name": "A selected, cursor over B: no target",
+   "ok": true,
+   "target": null,
+   "kind": "doubtful",
+   "reason": "target: selected meshes only (the mesh under the cursor is not selected)"
+  },
+  {
+   "name": "the reason names the filter",
+   "ok": true,
+   "reason": "target: selected meshes only (the mesh under the cursor is not selected)"
+  },
+  {
+   "name": "B is not highlighted",
+   "ok": true,
+   "gain": 0.0
+  },
+  {
+   "name": "A selected, cursor over A: target is A",
+   "ok": true,
+   "target": "BIPED Light"
+  },
+  {
+   "name": "A is highlighted",
+   "ok": true,
+   "gain": 5.98
+  },
+  {
+   "name": "nothing selected: no filter",
+   "ok": true,
+   "allowed": []
+  },
+  {
+   "name": "nothing selected, cursor over B: target is B",
+   "ok": true,
+   "target": "GEO-body_female_stylized"
+  },
+  {
+   "name": "B is highlighted",
+   "ok": true,
+   "gain": 29.53
+  },
+  {
+   "name": "nothing built, no handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.5785908699035645
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "elapsed_s": 15.9,
+ "all_ok": true
+}

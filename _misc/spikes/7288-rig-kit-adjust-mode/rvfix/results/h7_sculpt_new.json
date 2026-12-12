@@ -1,0 +1,90 @@
+{
+ "which": "new",
+ "verts": 198122,
+ "drops": [
+  {
+   "frac": 0.1,
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": true,
+   "first_ms": 357.4,
+   "second_ms": 0.5,
+   "root": [
+    0.659,
+    -1.862,
+    -0.055
+   ]
+  },
+  {
+   "frac": 0.25,
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "first_ms": 6.9,
+   "second_ms": 0.3,
+   "root": [
+    0.608,
+    -1.659,
+    -0.004
+   ]
+  },
+  {
+   "frac": 0.4,
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "first_ms": 0.3,
+   "second_ms": 0.2,
+   "root": [
+    0.608,
+    -1.659,
+    -0.004
+   ]
+  },
+  {
+   "frac": 0.55,
+   "kind": "ok",
+   "reason": "",
+   "guess": "shape",
+   "needs_adjust": true,
+   "first_ms": 20.2,
+   "second_ms": 0.3,
+   "root": [
+    0.167,
+    -0.956,
+    0.792
+   ]
+  },
+  {
+   "frac": 0.7,
+   "kind": "ok",
+   "reason": "",
+   "guess": "shape",
+   "needs_adjust": true,
+   "first_ms": 0.2,
+   "second_ms": 0.1,
+   "root": [
+    0.167,
+    -0.956,
+    0.792
+   ]
+  },
+  {
+   "frac": 0.85,
+   "kind": "ok",
+   "reason": "",
+   "guess": "shape",
+   "needs_adjust": true,
+   "first_ms": 0.2,
+   "second_ms": 0.1,
+   "root": [
+    0.167,
+    -0.956,
+    0.792
+   ]
+  }
+ ]
+}

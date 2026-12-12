@@ -1,0 +1,48 @@
+{
+ "case": "mirror_subsurf",
+ "optin": false,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "shape",
+  "text": "guessed from the shape: please check",
+  "needs_adjust": true,
+  "skin": null
+ },
+ "path": "adjust",
+ "session_defaults": {
+  "parent": false,
+  "skin": false,
+  "skin_info": {
+   "offered": true,
+   "default": false,
+   "warning": null,
+   "reasons": [
+    "the limb was not measured on this mesh",
+    "the joints were guessed from the shape: please check"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "apply_text": "Built Arm.L: 14 bones, bones only",
+ "diff": {},
+ "untouched": true,
+ "groups_after": [],
+ "mods_after": [
+  [
+   "Subdivision",
+   "SUBSURF"
+  ],
+  [
+   "Mirror",
+   "MIRROR"
+  ],
+  [
+   "Subdivision.001",
+   "SUBSURF"
+  ]
+ ]
+}

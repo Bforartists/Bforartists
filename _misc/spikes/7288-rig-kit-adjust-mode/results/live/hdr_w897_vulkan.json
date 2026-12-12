@@ -1,0 +1,42 @@
+{
+ "tag": "hdr_w897",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "adjust still on",
+   "ok": true,
+   "kind": "rig"
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    450.5,
+    398.4999694824219
+   ],
+   "distance": 2.6211752891540527
+  }
+ },
+ "header_widths": {
+  "1.0": [
+   [
+    2,
+    897
+   ]
+  ],
+  "1.25": [
+   [
+    2,
+    897
+   ]
+  ],
+  "0.8": [
+   [
+    1,
+    899
+   ]
+  ]
+ },
+ "elapsed_s": 8.2,
+ "all_ok": true
+}

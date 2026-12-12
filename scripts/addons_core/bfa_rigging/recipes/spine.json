@@ -1,0 +1,258 @@
+{
+ "part": "spine",
+ "format": 2,
+ "doc": "Spine v3 (round 4 of #7178): hips, two spine bones and a chest, all FK and deforming directly, plus five socket bones (shoulders, hips, neck) in the collection Sockets. The socket bones carry bfa_rig_socket (kind), bfa_rig_socket_side and bfa_rig_socket_dir: other parts plug into them.",
+ "landmarks": [
+  "pelvis",
+  "spine_1",
+  "spine_2",
+  "chest",
+  "neck_base",
+  "sock_shoulder_L",
+  "sock_shoulder_R",
+  "sock_hip_L",
+  "sock_hip_R",
+  "sock_neck"
+ ],
+ "sockets": {
+  "base": "parent of the hips bone (the shared root bone when there is no socket)"
+ },
+ "derive": {
+  "wx": "V(1,0,0)"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "shared": true,
+   "head": "ground(pelvis)",
+   "tail": "ground(pelvis) + V(0,0.1,0)",
+   "parent": null,
+   "x": "wx",
+   "coll": "Controls"
+  },
+  {
+   "name": "spine_hips{s}",
+   "head": "pelvis",
+   "tail": "spine_1",
+   "parent": "@base",
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "spine_1{s}",
+   "head": "spine_1",
+   "tail": "spine_2",
+   "parent": "spine_hips{s}",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "spine_2{s}",
+   "head": "spine_2",
+   "tail": "chest",
+   "parent": "spine_1{s}",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "spine_chest{s}",
+   "head": "chest",
+   "tail": "neck_base",
+   "parent": "spine_2{s}",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "SOCK-shoulder.L{s}",
+   "head": "sock_shoulder_L",
+   "tail": "sock_shoulder_L + V(0.03,0,0)",
+   "parent": "spine_chest{s}",
+   "x": "wx",
+   "coll": "Sockets"
+  },
+  {
+   "name": "SOCK-shoulder.R{s}",
+   "head": "sock_shoulder_R",
+   "tail": "sock_shoulder_R + V(-0.03,0,0)",
+   "parent": "spine_chest{s}",
+   "x": "wx",
+   "coll": "Sockets"
+  },
+  {
+   "name": "SOCK-hip.L{s}",
+   "head": "sock_hip_L",
+   "tail": "sock_hip_L + V(0,0,-0.03)",
+   "parent": "spine_hips{s}",
+   "x": "wx",
+   "coll": "Sockets"
+  },
+  {
+   "name": "SOCK-hip.R{s}",
+   "head": "sock_hip_R",
+   "tail": "sock_hip_R + V(0,0,-0.03)",
+   "parent": "spine_hips{s}",
+   "x": "wx",
+   "coll": "Sockets"
+  },
+  {
+   "name": "SOCK-neck{s}",
+   "head": "sock_neck",
+   "tail": "sock_neck + V(0,0,0.03)",
+   "parent": "spine_chest{s}",
+   "x": "wx",
+   "coll": "Sockets"
+  }
+ ],
+ "constraints": [],
+ "checks": {
+  "deform_rest": true
+ },
+ "description": {
+  "doc": "Spine: hips, two spine bones and a chest. Each bone is its own deform bone.",
+  "kind": "spine",
+  "side": "C",
+  "collection": "Spine",
+  "body": "spine_hips{s}",
+  "controls": [
+   {
+    "bone": "spine_hips{s}",
+    "joint": "hips",
+    "deform": "spine_hips{s}",
+    "index": 0,
+    "takes": "rot",
+    "role": "joint"
+   },
+   {
+    "bone": "spine_1{s}",
+    "joint": "spine1",
+    "deform": "spine_1{s}",
+    "index": 1,
+    "takes": "rot",
+    "role": "joint"
+   },
+   {
+    "bone": "spine_2{s}",
+    "joint": "spine2",
+    "deform": "spine_2{s}",
+    "index": 2,
+    "takes": "rot",
+    "role": "joint"
+   },
+   {
+    "bone": "spine_chest{s}",
+    "joint": "chest",
+    "deform": "spine_chest{s}",
+    "index": 3,
+    "takes": "rot",
+    "role": "joint"
+   }
+  ]
+ },
+ "sockets_out": [
+  {
+   "bone": "SOCK-shoulder.L{s}",
+   "kind": "limb_root",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "side": "L",
+   "dir": [
+    1,
+    0,
+    0
+   ],
+   "doc": "a limb_root socket of the spine"
+  },
+  {
+   "bone": "SOCK-shoulder.R{s}",
+   "kind": "limb_root",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "side": "R",
+   "dir": [
+    -1,
+    0,
+    0
+   ],
+   "doc": "a limb_root socket of the spine"
+  },
+  {
+   "bone": "SOCK-hip.L{s}",
+   "kind": "leg_root",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "side": "L",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "doc": "a leg_root socket of the spine"
+  },
+  {
+   "bone": "SOCK-hip.R{s}",
+   "kind": "leg_root",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "side": "R",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "doc": "a leg_root socket of the spine"
+  },
+  {
+   "bone": "SOCK-neck{s}",
+   "kind": "head_root",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "side": "C",
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "doc": "a head_root socket of the spine"
+  }
+ ],
+ "finder": {
+  "kind": "trunk",
+  "radius_min": 0.05,
+  "radius_max": 0.3,
+  "length_expected": 0.55,
+  "jump": 2.4,
+  "jump_down": 1.3,
+  "step_limit": 1.6,
+  "min_frac": 0.55,
+  "max_frac": 1.6,
+  "bend_hint": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "side": "C",
+  "max_patch_fraction": 0.95
+ }
+}

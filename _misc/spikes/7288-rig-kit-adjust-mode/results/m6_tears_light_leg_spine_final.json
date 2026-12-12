@@ -1,0 +1,88 @@
+{
+ "subject": "light",
+ "order": "leg_spine",
+ "steps": [
+  {
+   "label": "leg.L",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "new armature",
+   "bones": 22
+  },
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "parented to bone root of BIPED Light Rig (the rig's shared root bone; parts built before it are moved to its sockets); 3 bones of earlier parts now hang from the new sockets",
+   "bones": 9
+  }
+ ],
+ "armatures": [
+  "BIPED Light Rig"
+ ],
+ "weights": {
+  "vertices": 666,
+  "no_weight": 0,
+  "sum_min": 0.999,
+  "sum_max": 1.0,
+  "partial_under_0p98": 0
+ },
+ "poses": [
+  {
+   "pose": "foot L forward",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "max_stretch_outside_joint": 1.0,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "spine_1 turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "max_stretch_outside_joint": 1.1,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "chest turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "max_stretch_outside_joint": 1.1,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "hips turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "max_stretch_outside_joint": 1.1,
+   "bands_pct_height": []
+  }
+ ],
+ "follow": {
+  "spine_hips": {
+   "DEF-thigh.L": 39.6,
+   "DEF-foot.L": 26.4
+  }
+ },
+ "parents": {
+  "ik_foot.L": "root",
+  "fk_thigh.L": "SOCK-hip.L",
+  "DEF-thigh.L": "SOCK-hip.L"
+ },
+ "worst": {
+  "over_2x_outside_joint": 0,
+  "over_4x": 0,
+  "max_stretch": 1.1
+ }
+}

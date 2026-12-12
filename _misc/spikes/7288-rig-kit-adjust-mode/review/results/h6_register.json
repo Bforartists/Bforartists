@@ -1,0 +1,524 @@
+{
+ "steps": [
+  {
+   "label": "start (module imported, not registered)",
+   "header_is_original": true,
+   "header_func": "VIEW3D_HT_header.draw_xform_template",
+   "handlers": {
+    "undo_post": [],
+    "redo_post": [],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [],
+   "menu_entries": {
+    "VIEW3D_MT_object": 0,
+    "VIEW3D_MT_pose": 0,
+    "VIEW3D_MT_edit_armature": 0
+   },
+   "wm_props": [],
+   "classes": [],
+   "offer_timer": false,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "register 1",
+   "header_is_original": false,
+   "header_func": "_xform_wrapper",
+   "handlers": {
+    "undo_post": [
+     "_alive_handler"
+    ],
+    "redo_post": [
+     "_alive_handler"
+    ],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post",
+     "_alive_handler"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [
+    [
+     "3D View",
+     "bfa_rig.adjust_toggle_object",
+     "LEFTMOUSE"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_cancel",
+     "ESC"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_apply",
+     "RET"
+    ]
+   ],
+   "menu_entries": {
+    "VIEW3D_MT_object": 1,
+    "VIEW3D_MT_pose": 1,
+    "VIEW3D_MT_edit_armature": 1
+   },
+   "wm_props": [
+    "bfa_rig_adj_parent",
+    "bfa_rig_adj_skin",
+    "bfa_rig_adj_snap",
+    "bfa_rig_kit"
+   ],
+   "classes": [
+    "BFA_RIG_OT_adjust_apply",
+    "VIEW3D_PT_bfa_rig_adjust",
+    "BFA_RIG_OT_drop_part"
+   ],
+   "offer_timer": false,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "offer shown",
+   "header_is_original": false,
+   "header_func": "_xform_wrapper",
+   "handlers": {
+    "undo_post": [
+     "_alive_handler"
+    ],
+    "redo_post": [
+     "_alive_handler"
+    ],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post",
+     "_alive_handler"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [
+    [
+     "3D View",
+     "bfa_rig.adjust_toggle_object",
+     "LEFTMOUSE"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_cancel",
+     "ESC"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_apply",
+     "RET"
+    ]
+   ],
+   "menu_entries": {
+    "VIEW3D_MT_object": 1,
+    "VIEW3D_MT_pose": 1,
+    "VIEW3D_MT_edit_armature": 1
+   },
+   "wm_props": [
+    "bfa_rig_adj_parent",
+    "bfa_rig_adj_skin",
+    "bfa_rig_adj_snap",
+    "bfa_rig_kit"
+   ],
+   "classes": [
+    "BFA_RIG_OT_adjust_apply",
+    "VIEW3D_PT_bfa_rig_adjust",
+    "BFA_RIG_OT_drop_part"
+   ],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": true
+  },
+  {
+   "label": "unregister 1",
+   "header_is_original": true,
+   "header_func": "VIEW3D_HT_header.draw_xform_template",
+   "handlers": {
+    "undo_post": [],
+    "redo_post": [],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [],
+   "menu_entries": {
+    "VIEW3D_MT_object": 0,
+    "VIEW3D_MT_pose": 0,
+    "VIEW3D_MT_edit_armature": 0
+   },
+   "wm_props": [],
+   "classes": [],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "register 2",
+   "header_is_original": false,
+   "header_func": "_xform_wrapper",
+   "handlers": {
+    "undo_post": [
+     "_alive_handler"
+    ],
+    "redo_post": [
+     "_alive_handler"
+    ],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post",
+     "_alive_handler"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [
+    [
+     "3D View",
+     "bfa_rig.adjust_toggle_object",
+     "LEFTMOUSE"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_cancel",
+     "ESC"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_apply",
+     "RET"
+    ]
+   ],
+   "menu_entries": {
+    "VIEW3D_MT_object": 1,
+    "VIEW3D_MT_pose": 1,
+    "VIEW3D_MT_edit_armature": 1
+   },
+   "wm_props": [
+    "bfa_rig_adj_parent",
+    "bfa_rig_adj_skin",
+    "bfa_rig_adj_snap",
+    "bfa_rig_kit"
+   ],
+   "classes": [
+    "BFA_RIG_OT_adjust_apply",
+    "VIEW3D_PT_bfa_rig_adjust",
+    "BFA_RIG_OT_drop_part"
+   ],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "unregister 2",
+   "header_is_original": true,
+   "header_func": "VIEW3D_HT_header.draw_xform_template",
+   "handlers": {
+    "undo_post": [],
+    "redo_post": [],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [],
+   "menu_entries": {
+    "VIEW3D_MT_object": 0,
+    "VIEW3D_MT_pose": 0,
+    "VIEW3D_MT_edit_armature": 0
+   },
+   "wm_props": [],
+   "classes": [],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "addon_utils enable 1 (module bfa_rigging)",
+   "header_is_original": false,
+   "header_func": "_xform_wrapper",
+   "handlers": {
+    "undo_post": [
+     "_alive_handler"
+    ],
+    "redo_post": [
+     "_alive_handler"
+    ],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post",
+     "_alive_handler"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [
+    [
+     "3D View",
+     "bfa_rig.adjust_toggle_object",
+     "LEFTMOUSE"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_cancel",
+     "ESC"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_apply",
+     "RET"
+    ]
+   ],
+   "menu_entries": {
+    "VIEW3D_MT_object": 1,
+    "VIEW3D_MT_pose": 1,
+    "VIEW3D_MT_edit_armature": 1
+   },
+   "wm_props": [
+    "bfa_rig_adj_parent",
+    "bfa_rig_adj_skin",
+    "bfa_rig_adj_snap",
+    "bfa_rig_kit"
+   ],
+   "classes": [
+    "BFA_RIG_OT_adjust_apply",
+    "VIEW3D_PT_bfa_rig_adjust",
+    "BFA_RIG_OT_drop_part"
+   ],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "addon_utils disable 1",
+   "header_is_original": true,
+   "header_func": "VIEW3D_HT_header.draw_xform_template",
+   "handlers": {
+    "undo_post": [],
+    "redo_post": [],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [],
+   "menu_entries": {
+    "VIEW3D_MT_object": 0,
+    "VIEW3D_MT_pose": 0,
+    "VIEW3D_MT_edit_armature": 0
+   },
+   "wm_props": [],
+   "classes": [],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "addon_utils enable 2 (module bfa_rigging)",
+   "header_is_original": false,
+   "header_func": "_xform_wrapper",
+   "handlers": {
+    "undo_post": [
+     "_alive_handler"
+    ],
+    "redo_post": [
+     "_alive_handler"
+    ],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post",
+     "_alive_handler"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [
+    [
+     "3D View",
+     "bfa_rig.adjust_toggle_object",
+     "LEFTMOUSE"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_cancel",
+     "ESC"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_apply",
+     "RET"
+    ]
+   ],
+   "menu_entries": {
+    "VIEW3D_MT_object": 1,
+    "VIEW3D_MT_pose": 1,
+    "VIEW3D_MT_edit_armature": 1
+   },
+   "wm_props": [
+    "bfa_rig_adj_parent",
+    "bfa_rig_adj_skin",
+    "bfa_rig_adj_snap",
+    "bfa_rig_kit"
+   ],
+   "classes": [
+    "BFA_RIG_OT_adjust_apply",
+    "VIEW3D_PT_bfa_rig_adjust",
+    "BFA_RIG_OT_drop_part"
+   ],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "addon_utils disable 2",
+   "header_is_original": true,
+   "header_func": "VIEW3D_HT_header.draw_xform_template",
+   "handlers": {
+    "undo_post": [],
+    "redo_post": [],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [],
+   "menu_entries": {
+    "VIEW3D_MT_object": 0,
+    "VIEW3D_MT_pose": 0,
+    "VIEW3D_MT_edit_armature": 0
+   },
+   "wm_props": [],
+   "classes": [],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "adjust_ui reloaded while registered (no unregister)",
+   "header_is_original": false,
+   "header_func": "_xform_wrapper",
+   "handlers": {
+    "undo_post": [
+     "_alive_handler"
+    ],
+    "redo_post": [
+     "_alive_handler"
+    ],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post",
+     "_alive_handler"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [
+    [
+     "3D View",
+     "bfa_rig.adjust_toggle_object",
+     "LEFTMOUSE"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_cancel",
+     "ESC"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_apply",
+     "RET"
+    ]
+   ],
+   "menu_entries": {
+    "VIEW3D_MT_object": 1,
+    "VIEW3D_MT_pose": 1,
+    "VIEW3D_MT_edit_armature": 1
+   },
+   "wm_props": [
+    "bfa_rig_adj_parent",
+    "bfa_rig_adj_skin",
+    "bfa_rig_adj_snap",
+    "bfa_rig_kit"
+   ],
+   "classes": [
+    "BFA_RIG_OT_adjust_apply",
+    "VIEW3D_PT_bfa_rig_adjust",
+    "BFA_RIG_OT_drop_part"
+   ],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  },
+  {
+   "label": "after unregister of the reloaded module",
+   "header_is_original": false,
+   "header_func": "_xform_wrapper",
+   "handlers": {
+    "undo_post": [
+     "_alive_handler"
+    ],
+    "redo_post": [
+     "_alive_handler"
+    ],
+    "load_post": [
+     "_on_blendfile_load_post",
+     "_on_blendfile_load_post",
+     "_alive_handler"
+    ],
+    "depsgraph_update_post": [],
+    "save_pre": []
+   },
+   "keymap_items": [
+    [
+     "3D View",
+     "bfa_rig.adjust_toggle_object",
+     "LEFTMOUSE"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_cancel",
+     "ESC"
+    ],
+    [
+     "3D View",
+     "bfa_rig.adjust_apply",
+     "RET"
+    ]
+   ],
+   "menu_entries": {
+    "VIEW3D_MT_object": 1,
+    "VIEW3D_MT_pose": 1,
+    "VIEW3D_MT_edit_armature": 1
+   },
+   "wm_props": [
+    "bfa_rig_kit"
+   ],
+   "classes": [
+    "BFA_RIG_OT_adjust_apply",
+    "VIEW3D_PT_bfa_rig_adjust",
+    "BFA_RIG_OT_drop_part"
+   ],
+   "offer_timer": true,
+   "adj_active": false,
+   "offer": false
+  }
+ ],
+ "header_restored_at_end": false
+}

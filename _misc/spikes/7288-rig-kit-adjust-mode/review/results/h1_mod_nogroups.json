@@ -1,0 +1,58 @@
+{
+ "case": "mod_nogroups",
+ "optin": false,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "mesh",
+  "text": "measured on the mesh: please check (an Armature modifier from Other Rig)",
+  "needs_adjust": true,
+  "skin": {
+   "offered": true,
+   "default": false,
+   "warning": "this mesh already has weights from Other Rig: skinning would only add the new bones' groups",
+   "reasons": [
+    "an Armature modifier from Other Rig"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [
+    "Other Rig"
+   ],
+   "kit_rigs": []
+  }
+ },
+ "path": "adjust",
+ "session_defaults": {
+  "parent": false,
+  "skin": false,
+  "skin_info": {
+   "offered": true,
+   "default": false,
+   "warning": "this mesh already has weights from Other Rig: skinning would only add the new bones' groups",
+   "reasons": [
+    "an Armature modifier from Other Rig"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [
+    "Other Rig"
+   ],
+   "kit_rigs": []
+  }
+ },
+ "apply_text": "Built Arm.L: 14 bones, bones only",
+ "diff": {},
+ "untouched": true,
+ "groups_after": [],
+ "mods_after": [
+  [
+   "Subdivision",
+   "SUBSURF"
+  ],
+  [
+   "Armature",
+   "ARMATURE"
+  ]
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "subject": "heavy",
+ "method": "heat",
+ "envelopes": {
+  "DEF-upper_arm.L": [
+   0.0713,
+   0.0465
+  ],
+  "DEF-upper_arm.twist.L": [
+   0.0465,
+   0.0384
+  ],
+  "DEF-forearm.L": [
+   0.0384,
+   0.0324
+  ],
+  "DEF-forearm.twist.L": [
+   0.0324,
+   0.0221
+  ],
+  "DEF-hand.L": [
+   0.0221,
+   0.0061
+  ]
+ },
+ "over2x": 38,
+ "over4x": 34,
+ "max_stretch": 36.3,
+ "edges": 8928,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "edges_over_2x": 10,
+   "edges_over_4x": 8,
+   "max_stretch": 31.8,
+   "edges": 8928
+  },
+  {
+   "pose": "wrist 0.9",
+   "edges_over_2x": 8,
+   "edges_over_4x": 8,
+   "max_stretch": 10.4,
+   "edges": 8928
+  },
+  {
+   "pose": "shoulder 0.5",
+   "edges_over_2x": 10,
+   "edges_over_4x": 10,
+   "max_stretch": 36.3,
+   "edges": 8928
+  },
+  {
+   "pose": "elbow+wrist",
+   "edges_over_2x": 10,
+   "edges_over_4x": 8,
+   "max_stretch": 22.5,
+   "edges": 8928
+  }
+ ]
+}

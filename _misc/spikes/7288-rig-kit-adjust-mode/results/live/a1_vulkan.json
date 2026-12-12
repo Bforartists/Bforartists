@@ -1,0 +1,281 @@
+{
+ "tag": "a1",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "mid-drag: the guess is 'from the object tree' and all 28 pieces are the target",
+   "ok": true,
+   "kind": "ok",
+   "guess": "tree",
+   "text": "guessed from the object tree (joint names)",
+   "targets": 28,
+   "needs_adjust": true
+  },
+  {
+   "name": "release opened the adjust mode and built nothing",
+   "ok": true,
+   "active": true,
+   "kind": "drop",
+   "title": "Adjust: Arm.R"
+  },
+  {
+   "name": "the header says how the guess was made",
+   "ok": true,
+   "text": "guessed from the object tree (joint names)"
+  },
+  {
+   "name": "anchors sit where the pieces meet: shoulder at the disc/upper-arm seam, elbow on the hinge, wrist at the forearm/hand seam (mm; the review had 84, 0 and 221)",
+   "ok": true,
+   "shoulder_to_seam": 8.9,
+   "elbow_to_hinge_centre": 0.0,
+   "wrist_to_hand_seam": 30.8,
+   "shoulder_to_disc_centre": 87.7,
+   "wrist_to_wrist_piece_centre": 244.2
+  },
+  {
+   "name": "orbit (right-mouse drag) and numpad 1 work during adjust",
+   "ok": true,
+   "orbit": 35.9,
+   "numpad": 35.9
+  },
+  {
+   "name": "the elbow handle highlights under the mouse",
+   "ok": true,
+   "hot": 1
+  },
+  {
+   "name": "the elbow handle moved (and is marked moved)",
+   "ok": true,
+   "before": [
+    -4.973,
+    -1.013,
+    0.148
+   ],
+   "after": [
+    -4.936,
+    -1.034,
+    0.118
+   ],
+   "moved_mm": 52.0,
+   "last": {
+    "anchor": "elbow",
+    "pos": [
+     -4.935506820678711,
+     -1.0337388515472412,
+     0.11828017234802246
+    ],
+    "snapped": true,
+    "alt": false,
+    "ctrl": false,
+    "shift": false
+   }
+  },
+  {
+   "name": "a click on a piece took it out of the parenting set",
+   "ok": true,
+   "toggled": [
+    "Hand_Prosthetic_Mat_0",
+    false
+   ],
+   "hit": "Hand_Prosthetic_Mat_0"
+  },
+  {
+   "name": "a second click put it back",
+   "ok": true,
+   "toggled": [
+    "Hand_Prosthetic_Mat_0",
+    true
+   ]
+  },
+  {
+   "name": "Build made the bones",
+   "ok": true,
+   "armatures": [
+    "Cybernetic_Arm Rig"
+   ],
+   "adjusting": false
+  },
+  {
+   "name": "28 pieces hang from the bones (through 6 sub-tree tops) and none moved when parented",
+   "ok": true,
+   "pieces_following_the_rig": 28,
+   "subtree_tops": [
+    [
+     "Bicep",
+     "DEF-upper_arm.R"
+    ],
+    [
+     "Elbow_Joint",
+     "DEF-forearm.R"
+    ],
+    [
+     "Hand",
+     "DEF-hand.R"
+    ],
+    [
+     "Rotator",
+     "DEF-forearm.R"
+    ],
+    [
+     "Shoulder_Joint",
+     "DEF-upper_arm.R"
+    ],
+    [
+     "Wrist",
+     "DEF-forearm.twist.R"
+    ]
+   ],
+   "world_matrix_max_abs": 9.5367431640625e-07
+  },
+  {
+   "name": "posed elbow and wrist: every piece moves rigidly with one deform bone (max deviation mm) and no piece's own vertex data changed",
+   "ok": true,
+   "pieces_moved": 25,
+   "pieces_static": 3,
+   "rigid_with_a_deform_bone_max_mm": 0.00191,
+   "unexplained": [],
+   "vertex_data_changed": 0
+  },
+  {
+   "name": "one undo restores every piece's old parent and no armature is left",
+   "ok": true,
+   "parents_differ": [],
+   "armatures": []
+  }
+ ],
+ "pieces": 28,
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.1018242835998535
+  }
+ },
+ "drop_px": [
+  493.4342956542969,
+  370.7216796875
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "tree",
+  "text": "guessed from the object tree (joint names)",
+  "targets": 28,
+  "needs_adjust": true,
+  "notes": {
+   "positions_from": "pieces",
+   "pivots_distinct": false,
+   "matched": {
+    "shoulder": "Shoulder_Joint",
+    "elbow": "Elbow_Joint",
+    "wrist": "Wrist"
+   },
+   "fallback_words": [],
+   "tree_root": "Cybernetic_Arm",
+   "nodes": 86,
+   "meshes": 28,
+   "root_seam_mm_from_node": 87.7,
+   "last_seam_mm_from_node": 244.2,
+   "tip_from": "Hand"
+  }
+ },
+ "anchors": {
+  "shoulder": [
+   -4.498,
+   -0.998,
+   0.565
+  ],
+  "elbow": [
+   -4.973,
+   -1.013,
+   0.148
+  ],
+  "wrist": [
+   -5.308,
+   -1.374,
+   -0.106
+  ],
+  "hand_tip": [
+   -5.37,
+   -1.701,
+   -0.392
+  ]
+ },
+ "anchor_to_joint_pieces_mm": {
+  "shoulder_to_seam": 8.9,
+  "elbow_to_hinge_centre": 0.0,
+  "wrist_to_hand_seam": 30.8,
+  "shoulder_to_disc_centre": 87.7,
+  "wrist_to_wrist_piece_centre": 244.2
+ },
+ "orbit_deg": 35.9,
+ "numpad1_deg": 35.9,
+ "elbow_move": {
+  "before": [
+   -4.973,
+   -1.013,
+   0.148
+  ],
+  "after": [
+   -4.936,
+   -1.034,
+   0.118
+  ],
+  "moved_mm": 52.0,
+  "last": {
+   "anchor": "elbow",
+   "pos": [
+    -4.935506820678711,
+    -1.0337388515472412,
+    0.11828017234802246
+   ],
+   "snapped": true,
+   "alt": false,
+   "ctrl": false,
+   "shift": false
+  }
+ },
+ "parenting": {
+  "pieces_following_the_rig": 28,
+  "subtree_tops": [
+   [
+    "Bicep",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Elbow_Joint",
+    "DEF-forearm.R"
+   ],
+   [
+    "Hand",
+    "DEF-hand.R"
+   ],
+   [
+    "Rotator",
+    "DEF-forearm.R"
+   ],
+   [
+    "Shoulder_Joint",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Wrist",
+    "DEF-forearm.twist.R"
+   ]
+  ],
+  "world_matrix_max_abs": 9.5367431640625e-07
+ },
+ "pose": {
+  "pieces_moved": 25,
+  "pieces_static": 3,
+  "rigid_with_a_deform_bone_max_mm": 0.00191,
+  "unexplained": [],
+  "vertex_data_changed": 0
+ },
+ "elapsed_s": 20.0,
+ "all_ok": true
+}

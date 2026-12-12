@@ -1,0 +1,276 @@
+{
+ "robot_ms": 43.9,
+ "robot": {
+  "kind": "tree",
+  "text": "guessed from the object tree (joint names)",
+  "confidence": 0.9,
+  "joints": {
+   "shoulder": [
+    -4.498,
+    -0.998,
+    0.565
+   ],
+   "elbow": [
+    -4.973,
+    -1.013,
+    0.148
+   ],
+   "wrist": [
+    -5.308,
+    -1.374,
+    -0.106
+   ],
+   "hand_tip": [
+    -5.37,
+    -1.701,
+    -0.392
+   ]
+  },
+  "length": 1.625,
+  "targets": 28,
+  "notes": {
+   "positions_from": "pieces",
+   "pivots_distinct": false,
+   "matched": {
+    "shoulder": "Shoulder_Joint",
+    "elbow": "Elbow_Joint",
+    "wrist": "Wrist"
+   },
+   "fallback_words": [],
+   "tree_root": "Cybernetic_Arm",
+   "nodes": 86,
+   "meshes": 28,
+   "root_seam_mm_from_node": 87.7,
+   "last_seam_mm_from_node": 244.2,
+   "tip_from": "Hand"
+  },
+  "hinted": false
+ },
+ "robot_dist_to_joint_piece_m": {
+  "shoulder": 0.0877,
+  "elbow": 0.0,
+  "wrist": 0.2182
+ },
+ "robot_pivots": [
+  [
+   -4.0,
+   -1.0,
+   -3.0
+  ]
+ ],
+ "alien_ms": 267.8,
+ "alien": {
+  "kind": "group",
+  "text": "guessed from the group of 2 meshes (a fused copy measured)",
+  "confidence": 0.6,
+  "joints": {
+   "shoulder": [
+    -2.648,
+    -0.957,
+    1.305
+   ],
+   "elbow": [
+    -3.002,
+    -1.024,
+    0.126
+   ],
+   "wrist": [
+    -2.988,
+    -2.556,
+    -0.006
+   ],
+   "hand_tip": [
+    -3.206,
+    -3.385,
+    -0.476
+   ]
+  },
+  "length": 4.049,
+  "targets": 2,
+  "notes": {
+   "meshes": [
+    "Volume173_Volume172_0",
+    "Volume173_Volume81_copy000_0"
+   ],
+   "proxy": {
+    "verts": 5590,
+    "voxel": 0.02560111431551757
+   },
+   "radius_limit": 0.6,
+   "tried": [
+    [
+     0.12,
+     false,
+     "no limb here: the patch grew over the whole mesh (more than 70 % of it)"
+    ],
+    [
+     0.3,
+     false,
+     "too long for this part (373 cm): another part, the torso or a body"
+    ],
+    [
+     0.6,
+     true,
+     ""
+    ]
+   ],
+   "extent": 2.5996996760368347
+  },
+  "hinted": false
+ },
+ "alien_extent": [
+  0.817,
+  2.61,
+  2.015
+ ],
+ "alien_shape": {
+  "kind": "shape",
+  "text": "guessed from the shape: please check",
+  "confidence": 0.4,
+  "joints": {
+   "shoulder": [
+    -2.609,
+    -0.861,
+    1.296
+   ],
+   "elbow": [
+    -2.997,
+    -0.949,
+    0.162
+   ],
+   "wrist": [
+    -2.98,
+    -2.472,
+    0.022
+   ],
+   "hand_tip": [
+    -2.991,
+    -3.333,
+    -0.474
+   ]
+  },
+  "length": 4.038,
+  "targets": 2,
+  "notes": {
+   "middle_joint": "bend kept (9 % of root-to-wrist from the proportion)",
+   "axis": [
+    0.089,
+    0.889,
+    0.449
+   ],
+   "length": 3.103,
+   "root": "the end nearest to the drop point is the root",
+   "bends": [
+    {
+     "s": 1.318786193213036,
+     "angle_deg": 51.72618713176005
+    }
+   ],
+   "objects": [
+    "Volume173_Volume172_0",
+    "Volume173_Volume81_copy000_0"
+   ],
+   "extent": [
+    0.817,
+    2.61,
+    2.015
+   ]
+  },
+  "hinted": false
+ },
+ "bones_shape_ms": 6.7,
+ "bones_shape": {
+  "kind": "shape",
+  "text": "guessed from the shape: please check",
+  "confidence": 0.4,
+  "joints": {
+   "shoulder": [
+    -7.805,
+    0.285,
+    1.153
+   ],
+   "elbow": [
+    -7.265,
+    0.646,
+    -0.182
+   ],
+   "wrist": [
+    -6.973,
+    0.752,
+    -0.904
+   ],
+   "hand_tip": [
+    -6.687,
+    0.931,
+    -1.784
+   ]
+  },
+  "length": 3.729,
+  "targets": 1,
+  "notes": {
+   "middle_joint": "bend at 0.83 m dropped (0.63 m from the proportion); thick run (radius 1.80 of the window's median) nearest the proportion",
+   "axis": [
+    -0.299,
+    -0.217,
+    0.929
+   ],
+   "length": 3.298,
+   "root": "the thicker end is the root",
+   "bends": [
+    {
+     "s": 0.8343556593221604,
+     "angle_deg": 91.59661386448201
+    }
+   ],
+   "objects": [
+    "Object_4"
+   ],
+   "extent": [
+    1.515,
+    1.071,
+    3.14
+   ]
+  },
+  "hinted": true
+ },
+ "bones_extent": [
+  1.515,
+  1.071,
+  3.14
+ ],
+ "tree_applicable_0.008": false,
+ "tree_applicable_0.001": false,
+ "default": {
+  "kind": "default",
+  "text": "nothing found under the cursor: the part's default shape, please place it",
+  "confidence": 0.1,
+  "joints": {
+   "shoulder": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "elbow": [
+    0.275,
+    0.0,
+    1.013
+   ],
+   "wrist": [
+    0.505,
+    0.0,
+    1.0
+   ],
+   "hand_tip": [
+    0.7,
+    0.0,
+    1.0
+   ]
+  },
+  "length": 0.7,
+  "targets": 0,
+  "notes": {
+   "length": 0.7
+  },
+  "hinted": true
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "mode": "twice",
+ "first": {
+  "text": "Built Arm.R: 14 bones, bones only, 28 objects parented in 6 sub-trees",
+  "rig": "Cybernetic_Arm Rig",
+  "units": [
+   [
+    "Shoulder_Joint",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Bicep",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Hand",
+    "DEF-hand.R"
+   ],
+   [
+    "Wrist",
+    "DEF-forearm.twist.R"
+   ],
+   [
+    "Elbow_Joint",
+    "DEF-upper_arm.twist.R"
+   ],
+   [
+    "Rotator",
+    "DEF-forearm.R"
+   ]
+  ]
+ },
+ "second_state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "tree",
+  "text": "guessed from the object tree (shape of its pieces: please check)",
+  "targets": 21,
+  "needs_adjust": true,
+  "joints": {
+   "shoulder": [
+    -5.373,
+    -1.67,
+    -0.398
+   ],
+   "elbow": [
+    -5.437,
+    -1.523,
+    -0.264
+   ],
+   "wrist": [
+    -5.398,
+    -1.481,
+    -0.208
+   ],
+   "hand_tip": [
+    -5.372,
+    -1.394,
+    -0.073
+   ]
+  }
+ },
+ "second": {
+  "text": "Built Arm.R: 14 bones, bones only",
+  "rig": "Hand Rig",
+  "units": null
+ },
+ "pieces_taken_from_first_rig": [],
+ "remove1": "removed",
+ "remove2": "nothing to remove",
+ "after_removes_parents": [
+  "Cybernetic_Arm Rig",
+  "Forearm"
+ ]
+}

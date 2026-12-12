@@ -1,0 +1,106 @@
+{
+ "tag": "l3_light_hand",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "aim inside the viewport",
+   "ok": true,
+   "px": [
+    676.4534912109375,
+    540.0835266113281
+   ]
+  },
+  {
+   "name": "drop operator invoked",
+   "ok": true,
+   "invokes": [
+    {
+     "type": "LEFTMOUSE",
+     "value": "PRESS",
+     "context_asset": false,
+     "library_type": "CUSTOM",
+     "library_id": "Rig Kit Parts",
+     "relative_id": "parts.blend\\Object\\Part Arm",
+     "mouse": [
+      48,
+      99
+     ],
+     "allowed": [
+      "BIPED Light"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mid-drag screenshot shows the patch highlight and ghost (green pixels)",
+   "ok": true,
+   "green_ready": 240,
+   "green_mid": 1190
+  },
+  {
+   "name": "part asset object not in scene",
+   "ok": true,
+   "new": [
+    "BIPED Light Rig"
+   ]
+  },
+  {
+   "name": "an armature was built",
+   "ok": true,
+   "new": [
+    "BIPED Light Rig"
+   ]
+  },
+  {
+   "name": "the built armature is drawn in front and is the active selected object",
+   "ok": true,
+   "show_in_front": true
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true,
+   "handles": 0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "aim_px": [
+  676.4534912109375,
+  540.0835266113281
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "state_mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "ms": 2.1072999988973606,
+  "patch": 128,
+  "length": 0.739859860610383,
+  "root": "body"
+ },
+ "adjust_opened_on_release": {
+  "title": "Adjust: Arm.L",
+  "guess": "measured on the mesh: please check (the root is far from where you dropped)"
+ },
+ "new_objects": [
+  "BIPED Light Rig"
+ ],
+ "joint_err_mm": {
+  ".L": {
+   "shoulder": 52.2,
+   "elbow": 36.5,
+   "wrist": 25.3
+  }
+ },
+ "bones": 15,
+ "elapsed_s": 11.5,
+ "all_ok": true
+}

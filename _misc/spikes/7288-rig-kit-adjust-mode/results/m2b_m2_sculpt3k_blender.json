@@ -1,0 +1,36 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "m2_sculpt3k.blend",
+ "texts": 0,
+ "objects": [
+  "Camera",
+  "Mirrored skin modifier mesh.001__0.001",
+  "Mirrored skin modifier mesh__0.001",
+  "Mirrored skin modifier mesh__0.001 Rig"
+ ],
+ "armatures": [
+  {
+   "name": "Mirrored skin modifier mesh__0.001 Rig",
+   "version": 1,
+   "parts": [
+    [
+     "Arm.L",
+     "arm"
+    ]
+   ],
+   "bones": 15,
+   "ids": 9,
+   "ids_unique": true,
+   "controls": 5,
+   "controls_with_known_part": 5,
+   "sockets": [
+    [
+     "DEF-hand.L",
+     "digit_root"
+    ]
+   ],
+   "constraints": 10,
+   "drivers": 3
+  }
+ ]
+}

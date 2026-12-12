@@ -1,0 +1,197 @@
+{
+ "tag": "a6",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "spine found under the cursor",
+   "ok": true,
+   "reason": ""
+  },
+  {
+   "name": "spine built",
+   "ok": true
+  },
+  {
+   "name": "five parts built",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Leg.L",
+    "Leg.R",
+    "Spine"
+   ]
+  },
+  {
+   "name": "every part stored its anchors and the armature is tagged as a kit rig",
+   "ok": true
+  },
+  {
+   "name": "Adjust Rig (sidebar button) opened the adjust mode with every part",
+   "ok": true,
+   "kind": "rig",
+   "parts": [
+    "Spine",
+    "Arm.L",
+    "Arm.R",
+    "Leg.L",
+    "Leg.R"
+   ],
+   "anchors": 26,
+   "links": 4
+  },
+  {
+   "name": "handle sock_shoulder_L highlights",
+   "ok": true,
+   "hot": 5
+  },
+  {
+   "name": "dragging the shared shoulder socket moved the spine's socket and the arm's shoulder",
+   "ok": true,
+   "moved": {
+    "Spine": [
+     "sock_shoulder_L"
+    ],
+    "Arm.L": [
+     "shoulder"
+    ]
+   }
+  },
+  {
+   "name": "handle knee highlights",
+   "ok": true,
+   "hot": 19
+  },
+  {
+   "name": "the knee handle was dragged",
+   "ok": true,
+   "moved": {
+    "Spine": [
+     "sock_shoulder_L"
+    ],
+    "Arm.L": [
+     "shoulder"
+    ],
+    "Leg.L": [
+     "knee"
+    ]
+   }
+  },
+  {
+   "name": "Apply ended the adjust mode",
+   "ok": true,
+   "adjusting": false
+  },
+  {
+   "name": "only the changed parts were rebuilt (Arm.R and Leg.R untouched), same bone names and ids",
+   "ok": true,
+   "by_part": {
+    "Leg.L": 6,
+    "Arm.L": 5,
+    "Spine": 1
+   },
+   "changed": [
+    "Arm.L",
+    "Leg.L",
+    "Spine"
+   ]
+  },
+  {
+   "name": "the keyed pose still resolves and plays",
+   "ok": true,
+   "fcurves": 3,
+   "frame10": 0.63
+  },
+  {
+   "name": "Edit Mode on a kit rig: the header block offers Adjust Rig (adjust is not forced)",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "Adjust Rig from the Edit Mode header opened the adjust mode (still in Armature Edit Mode)",
+   "ok": true,
+   "kind": "rig",
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "handle elbow highlights",
+   "ok": true,
+   "hot": 15
+  },
+  {
+   "name": "an anchor was dragged in Edit Mode",
+   "ok": true,
+   "moved": [
+    "elbow"
+   ]
+  },
+  {
+   "name": "Apply from Edit Mode rebuilt Arm.R in place and Edit Mode is still on",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "moved": [
+    "DEF-forearm.R",
+    "DEF-forearm.twist.R",
+    "DEF-upper_arm.twist.R",
+    "fk_forearm.R",
+    "ik_arm_pole.R",
+    "ik_forearm.R"
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "after_shared_drag": {
+  "Spine": [
+   "sock_shoulder_L"
+  ],
+  "Arm.L": [
+   "shoulder"
+  ]
+ },
+ "after_knee_drag": {
+  "Spine": [
+   "sock_shoulder_L"
+  ],
+  "Arm.L": [
+   "shoulder"
+  ],
+  "Leg.L": [
+   "knee"
+  ]
+ },
+ "changed_parts": [
+  "Arm.L",
+  "Leg.L",
+  "Spine"
+ ],
+ "bones_moved_by_part": {
+  "Leg.L": 6,
+  "Arm.L": 5,
+  "Spine": 1
+ },
+ "edit_mode_bones_moved": [
+  "DEF-forearm.R",
+  "DEF-forearm.twist.R",
+  "DEF-upper_arm.twist.R",
+  "fk_forearm.R",
+  "ik_arm_pole.R",
+  "ik_forearm.R"
+ ],
+ "elapsed_s": 46.9,
+ "all_ok": true
+}

@@ -1,0 +1,170 @@
+{
+ "mode": "drops",
+ "drops": {
+  "finger tip": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "tree",
+   "text": "guessed from the object tree (joint names)",
+   "needs_adjust": true,
+   "targets": 28,
+   "targets_outside_selection": 0,
+   "joints": {
+    "shoulder": [
+     -4.498,
+     -0.998,
+     0.565
+    ],
+    "elbow": [
+     -4.973,
+     -1.013,
+     0.148
+    ],
+    "wrist": [
+     -5.308,
+     -1.374,
+     -0.106
+    ],
+    "hand_tip": [
+     -5.37,
+     -1.701,
+     -0.392
+    ]
+   }
+  },
+  "upper arm": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "tree",
+   "text": "guessed from the object tree (joint names)",
+   "needs_adjust": true,
+   "targets": 28,
+   "targets_outside_selection": 0,
+   "joints": {
+    "shoulder": [
+     -4.498,
+     -0.998,
+     0.565
+    ],
+    "elbow": [
+     -4.973,
+     -1.013,
+     0.148
+    ],
+    "wrist": [
+     -5.308,
+     -1.374,
+     -0.106
+    ],
+    "hand_tip": [
+     -5.37,
+     -1.701,
+     -0.392
+    ]
+   }
+  },
+  "shoulder disc": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "tree",
+   "text": "guessed from the object tree (joint names)",
+   "needs_adjust": true,
+   "targets": 28,
+   "targets_outside_selection": 0,
+   "joints": {
+    "shoulder": [
+     -4.498,
+     -0.998,
+     0.565
+    ],
+    "elbow": [
+     -4.973,
+     -1.013,
+     0.148
+    ],
+    "wrist": [
+     -5.308,
+     -1.374,
+     -0.106
+    ],
+    "hand_tip": [
+     -5.37,
+     -1.701,
+     -0.392
+    ]
+   }
+  },
+  "hand plate": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "tree",
+   "text": "guessed from the object tree (joint names)",
+   "needs_adjust": true,
+   "targets": 28,
+   "targets_outside_selection": 0,
+   "joints": {
+    "shoulder": [
+     -4.498,
+     -0.998,
+     0.565
+    ],
+    "elbow": [
+     -4.973,
+     -1.013,
+     0.148
+    ],
+    "wrist": [
+     -5.308,
+     -1.374,
+     -0.106
+    ],
+    "hand_tip": [
+     -5.37,
+     -1.701,
+     -0.392
+    ]
+   }
+  },
+  "upper arm, only the hand pieces selected": {
+   "kind": "doubtful",
+   "reason": "target: selected meshes only (the mesh under the cursor is not selected)",
+   "guess": null,
+   "text": null,
+   "needs_adjust": false,
+   "targets": 0,
+   "targets_outside_selection": 0,
+   "joints": {}
+  },
+  "hand, only the hand pieces selected": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "tree",
+   "text": "guessed from the object tree (joint names)",
+   "needs_adjust": true,
+   "targets": 2,
+   "targets_outside_selection": 0,
+   "joints": {
+    "shoulder": [
+     -4.498,
+     -0.998,
+     0.565
+    ],
+    "elbow": [
+     -4.973,
+     -1.013,
+     0.148
+    ],
+    "wrist": [
+     -5.308,
+     -1.374,
+     -0.106
+    ],
+    "hand_tip": [
+     -5.37,
+     -1.701,
+     -0.392
+    ]
+   }
+  }
+ }
+}

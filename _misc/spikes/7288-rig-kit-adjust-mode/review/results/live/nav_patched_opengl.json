@@ -1,0 +1,211 @@
+{
+ "tag": "nav_patched",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the drop on the robot opened the adjust mode, nothing built",
+   "ok": true,
+   "title": "Adjust: Arm.R",
+   "guess": "tree"
+  },
+  {
+   "name": "right-mouse drag changes the view, handles stay in world space",
+   "ok": true,
+   "view_changed": true
+  },
+  {
+   "name": "after right-mouse orbit: the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 118.7,
+   "hot": 1
+  },
+  {
+   "name": "middle-mouse drag changes the view, handles stay",
+   "ok": true
+  },
+  {
+   "name": "after middle-mouse pan: the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 166.4,
+   "hot": 1
+  },
+  {
+   "name": "wheel zoom changes the view, handles stay",
+   "ok": true,
+   "distance": [
+    2.14752,
+    1.24278
+   ]
+  },
+  {
+   "name": "after wheel zoom: the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 181.4,
+   "hot": 1
+  },
+  {
+   "name": "NUMPAD_3 changes the view, handles stay",
+   "ok": true
+  },
+  {
+   "name": "NUMPAD_7 changes the view, handles stay",
+   "ok": true
+  },
+  {
+   "name": "after numpad 7 (top view): the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 268.7,
+   "hot": 1
+  },
+  {
+   "name": "NUMPAD_1 changes the view, handles stay",
+   "ok": true
+  },
+  {
+   "name": "after framing again: the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 46.5,
+   "hot": 1
+  },
+  {
+   "name": "a click on the navigation gizmo's Z ball changes the view while adjusting",
+   "ok": true,
+   "view": [
+    [
+     -4.98705,
+     -1.23965,
+     0.14359
+    ],
+    [
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    2.14752,
+    "ORTHO"
+   ]
+  },
+  {
+   "name": "after navigation gizmo click: the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 270.9,
+   "hot": 1
+  },
+  {
+   "name": "a drag on the navigation gizmo orbits while adjusting",
+   "ok": true
+  },
+  {
+   "name": "after navigation gizmo drag: the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 271.5,
+   "hot": 1
+  },
+  {
+   "name": "Esc in an open View menu closes the menu and leaves the adjust mode on",
+   "ok": true,
+   "adjusting": true
+  },
+  {
+   "name": "View menu > Frame All changes the view while adjusting, handles stay",
+   "ok": true
+  },
+  {
+   "name": "after Frame All: the elbow handle highlights and can be grabbed",
+   "ok": true,
+   "invoked": 1,
+   "moved_mm": 46.5,
+   "hot": 1
+  },
+  {
+   "name": "RIGHTMOUSE drag that starts ON a handle still navigates and does not move the handle",
+   "ok": true,
+   "view_changed": true,
+   "handle_invoked": 0
+  },
+  {
+   "name": "MIDDLEMOUSE drag that starts ON a handle still navigates and does not move the handle",
+   "ok": true,
+   "view_changed": true,
+   "handle_invoked": 0
+  },
+  {
+   "name": "wheel over a handle zooms",
+   "ok": true
+  },
+  {
+   "name": "Esc during a handle drag puts the handle back and keeps the adjust mode on",
+   "ok": true,
+   "adjusting": true,
+   "moved_mid_drag_mm": 141.8,
+   "after_mm": 0.0
+  },
+  {
+   "name": "a handle released outside the window: no error, the mode is still on",
+   "ok": true,
+   "moved_m": 1.286,
+   "now": [
+    -6.711,
+    -1.695,
+    -0.365
+   ]
+  },
+  {
+   "name": "Ctrl+Z inside the adjust mode (drop): the mode stays on and the moved handle stays",
+   "ok": true,
+   "adjusting": true,
+   "census": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": true,
+    "offer": false
+   }
+  },
+  {
+   "name": "the header Build button built the bones and parented the pieces",
+   "ok": true,
+   "rigs": [
+    "Cybernetic_Arm Rig"
+   ],
+   "parents": {
+    "Shoulder_Joint": "Cybernetic_Arm Rig",
+    "Bicep": "Cybernetic_Arm Rig",
+    "Elbow_Joint": "Cybernetic_Arm Rig",
+    "Rotator": "Cybernetic_Arm Rig",
+    "Arm.001": "Cybernetic_Arm Rig"
+   }
+  },
+  {
+   "name": "one Ctrl+Z after Build: no rig, every piece has its old parent",
+   "ok": true,
+   "rigs": [],
+   "census": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   }
+  }
+ ],
+ "notes": {
+  "drag_start_wiggles_1": 1
+ },
+ "elapsed_s": 65.0,
+ "all_ok": true
+}

@@ -1,0 +1,26 @@
+{
+ "case": "light",
+ "mode": "proxy",
+ "kind": "ok",
+ "reason": "",
+ "state_ms": 9.3,
+ "release_ms": 161.0,
+ "bind": {
+  "heat_groups": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "proxy_vertices_without_heat_weights": 6114,
+  "mode": "from proxy (6114 vertices): 137 of 666 real vertices weighted",
+  "vertices_changed": 137,
+  "vertices": 666,
+  "heat_ms": 55.93130000124802,
+  "ms": 73.11199999821838
+ },
+ "build_ms": 102.1,
+ "vertices": 666,
+ "weighted_vertices": 158
+}

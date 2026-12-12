@@ -1,0 +1,153 @@
+{
+ "tag": "offer_patched",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "confident drop: built at once, the offer is up",
+   "ok": true,
+   "offer": {
+    "rig": "BIPED Light Rig",
+    "coll": "Arm.L",
+    "label": "Arm.L",
+    "until": 25289.1030477,
+    "armed": 25283.7030481,
+    "sig": [
+     "BIPED Light Rig",
+     "OBJECT",
+     [
+      "BIPED Light Rig"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Ctrl+Z during the offer: the offer is gone or still points at an existing rig",
+   "ok": true,
+   "rigs": [],
+   "offer_active": false
+  },
+  {
+   "name": "redo brings the rig back and does not bring the offer back",
+   "ok": true,
+   "rigs": [
+    "BIPED Light Rig"
+   ],
+   "offer": false
+  },
+  {
+   "name": "a key during the offer does its normal job (numpad 1 changed the view)",
+   "ok": true,
+   "offer_still": true
+  },
+  {
+   "name": "a click in empty space during the offer does its normal job (deselect) and ends the offer",
+   "ok": true,
+   "before": [
+    "BIPED Light Rig"
+   ],
+   "after": [],
+   "offer": false
+  },
+  {
+   "name": "another drop during the offer: the new part's offer replaces it",
+   "ok": true,
+   "offer": {
+    "rig": "BIPED Light Rig",
+    "coll": "Arm.R",
+    "label": "Arm.R",
+    "until": 25300.2148493,
+    "armed": 25294.8148497,
+    "sig": [
+     "BIPED Light Rig",
+     "OBJECT",
+     [
+      "BIPED Light Rig"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a click on the offer opens Adjust Part",
+   "ok": true,
+   "adjusting": true,
+   "kind": "part"
+  },
+  {
+   "name": "Ctrl+Z inside Adjust Part (after one handle move) keeps the built part and the session",
+   "ok": false,
+   "adjusting": false,
+   "parts_before": [
+    "Arm.L",
+    "Arm.R"
+   ],
+   "parts_after": [
+    "Arm.L"
+   ]
+  },
+  {
+   "name": "a file load during the adjust mode ends it and leaves nothing drawn",
+   "ok": true,
+   "before": true,
+   "after": false,
+   "census": {
+    "objects": 1,
+    "meshes": 1,
+    "armatures": 0,
+    "collections": 1,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   }
+  },
+  {
+   "name": "a new file during the offer: no offer for a rig that does not exist",
+   "ok": false,
+   "offer_active": true
+  },
+  {
+   "name": "add-on disabled during adjust: session ended, header method is Blender's again",
+   "ok": true,
+   "header": "VIEW3D_HT_header.draw_xform_template"
+  }
+ ],
+ "notes": {
+  "drag_start_wiggles_1": 1,
+  "after_undo_in_offer": {
+   "rigs": [],
+   "offer_active": false,
+   "offer": {}
+  },
+  "after_redo": {
+   "rigs": [
+    "BIPED Light Rig"
+   ],
+   "offer_active": false
+  },
+  "drag_start_wiggles_2": 1,
+  "ctrl_z_in_part_session": {
+   "adjusting": false,
+   "parts_before": [
+    "Arm.L",
+    "Arm.R"
+   ],
+   "parts_after": [
+    "Arm.L"
+   ],
+   "moved": null
+  },
+  "after_new_file_in_offer": {
+   "offer_active": true,
+   "offer": {
+    "rig": "BIPED Light Rig",
+    "coll": "Arm.L",
+    "label": "Arm.L",
+    "until": 25307.5178596,
+    "armed": 25302.1178601,
+    "sig": null
+   }
+  }
+ },
+ "elapsed_s": 36.6,
+ "all_ok": false
+}

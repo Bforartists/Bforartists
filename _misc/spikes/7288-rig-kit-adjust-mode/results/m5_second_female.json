@@ -1,0 +1,60 @@
+{
+ "subject": "female",
+ "first": {
+  "side": "L",
+  "kind": "ok",
+  "reason": "",
+  "attach": null,
+  "target": "GEO-body_female_stylized",
+  "bones": 14,
+  "suffix": ".L",
+  "attach_text": "new armature",
+  "new_armature": true,
+  "bind": "around the part: 1741 of 12502 vertices"
+ },
+ "second": {
+  "side": "R",
+  "kind": "ok",
+  "reason": "",
+  "attach": {
+   "kind": "bone",
+   "rig": "GEO-body_female_stylized Rig",
+   "bone": "root",
+   "dist": 1.2957249218381321,
+   "why": "the rig's root bone (it has no spine)"
+  },
+  "target": "GEO-body_female_stylized",
+  "bones": 13,
+  "suffix": ".R",
+  "attach_text": "parented to bone root of GEO-body_female_stylized Rig (the rig's root bone (it has no spine), 1296 mm from the part's root)",
+  "new_armature": false,
+  "bind": "new bones only, blended"
+ },
+ "armatures": [
+  "GEO-body_female_stylized Rig"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R"
+ ],
+ "errors": [
+  "armature: bfa_rig_body missing (required in the note)"
+ ],
+ "first_arm_weight_change_outside_0.30m": {
+  "values": 30895,
+  "max": 0.0,
+  "changed": 0
+ },
+ "pose_L": {
+  "near": 1647,
+  "near_moved_over_5mm": 1644,
+  "far": 6182,
+  "far_moved_over_1mm": 0
+ },
+ "pose_R": {
+  "near": 1647,
+  "near_moved_over_5mm": 1643,
+  "far": 6182,
+  "far_moved_over_1mm": 0
+ }
+}

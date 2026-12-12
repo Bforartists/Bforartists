@@ -1,0 +1,34 @@
+{
+ "mode": "animated",
+ "text": "Built Arm.R: 14 bones, bones only, 28 objects parented in 5 sub-trees",
+ "units": [
+  [
+   "Shoulder_Joint",
+   "DEF-upper_arm.R"
+  ],
+  [
+   "Bicep",
+   "DEF-upper_arm.R"
+  ],
+  [
+   "Arm.001",
+   "DEF-hand.R"
+  ],
+  [
+   "Elbow_Joint",
+   "DEF-upper_arm.twist.R"
+  ],
+  [
+   "Rotator",
+   "DEF-forearm.R"
+  ]
+ ],
+ "at_build_moved_mm": 0.001,
+ "after_frame_change_f1_moved_mm": 0.0,
+ "after_frame_change_f10_vs_before_mm": 0.0,
+ "rotator_empty_parent": [
+  "Cybernetic_Arm Rig",
+  "BONE",
+  "DEF-forearm.R"
+ ]
+}

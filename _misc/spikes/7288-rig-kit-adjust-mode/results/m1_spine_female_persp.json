@@ -1,0 +1,248 @@
+{
+ "subject": "female",
+ "mode": "persp",
+ "is_proxy": false,
+ "drops": [
+  {
+   "view": "front",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 21.9,
+   "patch": 2056,
+   "length": 0.445,
+   "err": {
+    "pelvis": 79.0,
+    "neck": 22.2,
+    "shoulder_L": 18.5,
+    "shoulder_R": 18.5,
+    "hip_L": 35.9,
+    "hip_R": 35.3
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "front",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 7.9,
+   "patch": 2046,
+   "length": 0.445,
+   "err": {
+    "pelvis": 79.0,
+    "neck": 22.2,
+    "shoulder_L": 18.5,
+    "shoulder_R": 18.5,
+    "hip_L": 35.9,
+    "hip_R": 35.3
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "back",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 7.8,
+   "patch": 2024,
+   "length": 0.443,
+   "err": {
+    "pelvis": 79.0,
+    "neck": 24.8,
+    "shoulder_L": 17.5,
+    "shoulder_R": 15.4,
+    "hip_L": 36.0,
+    "hip_R": 35.5
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "back",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 8.1,
+   "patch": 2052,
+   "length": 0.445,
+   "err": {
+    "pelvis": 79.0,
+    "neck": 22.2,
+    "shoulder_L": 15.9,
+    "shoulder_R": 16.1,
+    "hip_L": 36.0,
+    "hip_R": 35.5
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_fl",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 7.8,
+   "patch": 2007,
+   "length": 0.445,
+   "err": {
+    "pelvis": 78.9,
+    "neck": 22.3,
+    "shoulder_L": 18.5,
+    "shoulder_R": 14.7,
+    "hip_L": 35.3,
+    "hip_R": 36.0
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_fl",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 7.8,
+   "patch": 2038,
+   "length": 0.444,
+   "err": {
+    "pelvis": 80.0,
+    "neck": 22.2,
+    "shoulder_L": 18.5,
+    "shoulder_R": 18.5,
+    "hip_L": 36.2,
+    "hip_R": 36.4
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_fr",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 7.8,
+   "patch": 2007,
+   "length": 0.445,
+   "err": {
+    "pelvis": 78.9,
+    "neck": 22.3,
+    "shoulder_L": 14.7,
+    "shoulder_R": 18.5,
+    "hip_L": 36.0,
+    "hip_R": 35.3
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_fr",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 8.0,
+   "patch": 2038,
+   "length": 0.444,
+   "err": {
+    "pelvis": 80.0,
+    "neck": 22.2,
+    "shoulder_L": 18.5,
+    "shoulder_R": 18.5,
+    "hip_L": 36.9,
+    "hip_R": 36.2
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_bl",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 8.2,
+   "patch": 2028,
+   "length": 0.442,
+   "err": {
+    "pelvis": 78.9,
+    "neck": 24.9,
+    "shoulder_L": 15.4,
+    "shoulder_R": 17.7,
+    "hip_L": 35.5,
+    "hip_R": 35.5
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_bl",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 9.2,
+   "patch": 2045,
+   "length": 0.445,
+   "err": {
+    "pelvis": 79.0,
+    "neck": 22.2,
+    "shoulder_L": 16.1,
+    "shoulder_R": 15.3,
+    "hip_L": 36.0,
+    "hip_R": 35.5
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "low_front_up",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 8.7,
+   "patch": 2047,
+   "length": 0.443,
+   "err": {
+    "pelvis": 79.0,
+    "neck": 24.8,
+    "shoulder_L": 18.5,
+    "shoulder_R": 18.5,
+    "hip_L": 35.9,
+    "hip_R": 35.3
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "low_front_up",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 8.3,
+   "patch": 2044,
+   "length": 0.445,
+   "err": {
+    "pelvis": 79.0,
+    "neck": 22.2,
+    "shoulder_L": 18.5,
+    "shoulder_R": 18.5,
+    "hip_L": 35.9,
+    "hip_R": 35.3
+   },
+   "estimated": [],
+   "crotch": true
+  }
+ ],
+ "found": 12,
+ "n": 12,
+ "median_err_mm": {
+  "pelvis": 79.0,
+  "neck": 22.2,
+  "shoulder_L": 18.5,
+  "shoulder_R": 18.5,
+  "hip_L": 35.95,
+  "hip_R": 35.5
+ },
+ "ms_med": 8.05,
+ "estimated_counts": {},
+ "refusals": {}
+}
