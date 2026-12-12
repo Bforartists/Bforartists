@@ -33,7 +33,8 @@ struct AssetWeakReference;
 /* `wm_toolsystem.cc` */
 
 #define WM_TOOLSYSTEM_SPACE_MASK \
-  ((1 << SPACE_IMAGE) | (1 << SPACE_NODE) | (1 << SPACE_VIEW3D) | (1 << SPACE_SEQ))
+  ((1 << SPACE_IMAGE) | (1 << SPACE_NODE) | (1 << SPACE_VIEW3D) | (1 << SPACE_SEQ) | \
+   (1 << SPACE_GRAPH) | (1 << SPACE_ACTION))
 /**
  * Space-types that define their own "mode" (as returned by #WM_toolsystem_mode_from_spacetype).
  */
