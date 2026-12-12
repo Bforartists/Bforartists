@@ -235,6 +235,54 @@ def pick_view3d(context):
     return None
 
 
+# The 3D View looked through the camera for a snapshot: everything the switch changes in the user's view is saved and
+# put back in a `finally`. Going to camera view drops the axis view (Top / Front ... orthographic) and keeps the rest
+# only partly, so the axis is re-entered through `view3d.view_axis` and the rest is written back. Lost: Pull Viewport
+# leaves the user's 3D View in camera view or a free view instead of the Top / Front view they were in.
+_AXIS_QUATS = {'TOP': (1, 0, 0, 0), 'BOTTOM': (0, 1, 0, 0), 'FRONT': (0.7071068, 0.7071068, 0, 0),
+               'BACK': (0, 0, 0.7071068, 0.7071068), 'RIGHT': (0.5, 0.5, 0.5, 0.5), 'LEFT': (0.5, 0.5, -0.5, -0.5)}
+
+
+def _view_axis_of(rv3d):
+    if not rv3d.is_orthographic_side_view:
+        return None
+    q = rv3d.view_rotation
+    best, name = 0.0, None
+    for n, v in _AXIS_QUATS.items():
+        d = abs(q[0] * v[0] + q[1] * v[1] + q[2] * v[2] + q[3] * v[3])
+        if d > best:
+            best, name = d, n
+    return name
+
+
+def _view_state_save(space):
+    rv3d = space.region_3d
+    return {"persp": rv3d.view_perspective, "loc": rv3d.view_location.copy(), "rot": rv3d.view_rotation.copy(),
+            "dist": rv3d.view_distance, "zoom": rv3d.view_camera_zoom, "offset": tuple(rv3d.view_camera_offset),
+            "axis": _view_axis_of(rv3d), "lock_camera": space.lock_camera, "lock_object": space.lock_object,
+            "lock_cursor": space.lock_cursor}
+
+
+def _view_state_restore(context, win, area, region, space, st):
+    rv3d = space.region_3d
+    try:
+        if st["axis"] is not None:
+            with context.temp_override(window=win, area=area, region=region, space_data=space):
+                bpy.ops.view3d.view_axis(type=st["axis"])
+        rv3d.view_perspective = st["persp"]
+        rv3d.view_location = st["loc"]
+        if st["axis"] is None:     # an axis view has its exact rotation from view_axis, writing it back normalises the last bits
+            rv3d.view_rotation = st["rot"]
+        rv3d.view_distance = st["dist"]
+        rv3d.view_camera_zoom = st["zoom"]
+        rv3d.view_camera_offset = st["offset"]
+        space.lock_camera = st["lock_camera"]
+        space.lock_object = st["lock_object"]
+        space.lock_cursor = st["lock_cursor"]
+    except Exception as e:   # the view is restored as far as it goes, the pull itself is not failed by it
+        print("viewport restore:", e)
+
+
 # What the last viewport_pixels() call used: "VIEW3D" (a 3D View's own shading) or "SCENE" (no 3D View: the scene's
 # own viewport shading). Tests and the report text read it.
 last_view_source = None
@@ -260,16 +308,16 @@ def viewport_pixels(context, tmp_name="bfa_spike_view"):
         else:
             win, area, region, space = picked
             rv3d = space.region_3d
-            was = rv3d.view_perspective
+            saved = _view_state_save(space)
             last_view_source = "VIEW3D"
             try:
-                if was != 'CAMERA':
+                if rv3d.view_perspective != 'CAMERA':
                     rv3d.view_perspective = 'CAMERA'
                 with context.temp_override(window=win, area=area, region=region, space_data=space):
                     bpy.ops.render.opengl(write_still=False, view_context=True)
             finally:
-                if rv3d.view_perspective != was:
-                    rv3d.view_perspective = was
+                # Always, also when the render fails: the user's 3D View is exactly as it was.
+                _view_state_restore(context, win, area, region, space, saved)
     except RuntimeError as e:        # background mode: "no opengl context"
         print("viewport snapshot failed:", e)
         return None

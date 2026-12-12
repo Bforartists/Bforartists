@@ -33,14 +33,12 @@
  *   aspect). It is recomputed at every draw, so zoom and pan need no message.
  * - The values are written through the RNA properties of #BfaPaintLayer (offset, scale,
  *   rotation) while dragging, plus #layers_property_changed (marks the stored picture stale, the
- *   editor draws the stack on the GPU). No undo step is pushed while dragging. When the drag has
- *   ended (the cage is no longer modal, noticed in #layer_draw_prepare) and the values differ from
- *   those at the start, ONE step is pushed with #push_property_step (a layer step without pixel
- *   records plus the memfile step, the way `bfa_layer_set` does it). The gizmo flag
- *   #WM_GIZMO_NEEDS_UNDO is NOT used: it calls #ED_undo_push, which picks the undo type from the
- *   context, and in Edit Mode that is the edit mesh type, which does not store the layer
- *   properties. A cancel (Esc, right click) writes the start values back through the same callback,
- *   so nothing differs from the start and nothing is pushed.
+ *   editor draws the stack on the GPU). No undo step is pushed while dragging. When the drag ends the window manager
+ *   calls #layer_gizmo_tweak_finished (BFA hook in wm_gizmo_group.cc, not draw code): if it was confirmed and the
+ *   values differ from those at the start, ONE complete layer step is pushed (#layer_gizmo_complete: description
+ *   before / after, the pixels of an Auto Apply, its visible follower). The gizmo flag #WM_GIZMO_NEEDS_UNDO is NOT
+ *   used: it would push a generic step of the context's undo type. A cancel (Esc, right click) writes the start
+ *   values back through the same callback and pushes nothing.
  * - The target is PINNED when a drag starts (#layer_invoke_prepare): the image (pointer and
  *   session uid), the layer's IDProperty group (its identity: the native writer keeps the group of
  *   a surviving layer through reorders) and the values at the start. The setter writes to that
@@ -142,7 +140,6 @@ struct LayerGizmoGroup {
   /** Orientation Global (the cage is the axis aligned box around the layer) and, for the drag, the box and the
    * layer values at its start. Local is the layer's own cage. */
   bool global = false;
-  bool start_global = false;
   float start_box[4] = {0.0f, 0.0f, 1.0f, 1.0f}; /* centre x, y, size x, y in canvas pixels */
 };
 
@@ -537,18 +534,6 @@ void layer_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
 {
   LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
   wmGizmo *gz = group->cage;
-  /* The drag is over (the cage is not modal any more): push its ONE undo step, unless it ended
-   * where it started (a cancel, or a click without a move). */
-  if (group->changed && (gz->state & WM_GIZMO_STATE_MODAL) == 0) {
-    group->changed = false;
-    float offset[2], scale[2], rotation;
-    layer_values_get(group, offset, scale, &rotation);
-    if (offset[0] != group->start[0] || offset[1] != group->start[1] ||
-        scale[0] != group->start[2] || rotation != group->start[3] || scale[1] != group->start[4])
-    {
-      layers::layer_transform_finish(const_cast<bContext *>(C), "Transform Layer", group->start_target);
-    }
-  }
   layer_update_state(C, gzgroup);
   const SpaceImage *sima = CTX_wm_space_image(C);
   const ARegion *region = CTX_wm_region(C);
@@ -580,7 +565,7 @@ void layer_invoke_prepare(const bContext *C,
   {
     const char *reason = nullptr;
     group->start_target = layers::TransformTarget();
-    layers::layer_transform_target(C, group->start_target, &reason);
+    layers::layer_transform_target(C, group->start_target, &reason, true);
   }
   float offset[2], scale[2], rotation;
   layer_values_get(group, offset, scale, &rotation);
@@ -589,13 +574,35 @@ void layer_invoke_prepare(const bContext *C,
   group->start[2] = scale[0];
   group->start[3] = rotation;
   group->start[4] = scale[1];
-  group->start_global = group->global;
   layer_box_get(group, offset, scale, rotation, group->start_box);
 }
 
 /** \} */
 
 }  // namespace
+
+void ed::image_layers::layer_gizmo_tweak_finished(bContext *C, wmGizmoGroup *gzgroup, const bool cancel)
+{
+  if (gzgroup == nullptr || gzgroup->type == nullptr ||
+      !STREQ(gzgroup->type->idname, "IMAGE_GGT_bfa_layer_transform") || gzgroup->customdata == nullptr)
+  {
+    return;
+  }
+  LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
+  const bool changed = group->changed;
+  group->changed = false;
+  if (cancel || !changed) {
+    return;
+  }
+  /* Unless it ended where it started (a click without a move). */
+  float offset[2], scale[2], rotation;
+  layer_values_get(group, offset, scale, &rotation);
+  if (offset[0] != group->start[0] || offset[1] != group->start[1] || scale[0] != group->start[2] ||
+      rotation != group->start[3] || scale[1] != group->start[4])
+  {
+    layers::layer_gizmo_complete(C, "Transform Layer", group->start_target);
+  }
+}
 
 bool ed::image_layers::layer_gizmo_tweaking()
 {

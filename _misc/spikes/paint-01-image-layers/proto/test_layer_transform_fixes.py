@@ -133,7 +133,11 @@ def gen():
     X(bpy.ops.screen.repeat_last, 'EXEC_DEFAULT', True)
     yield 0.3
     r3 = X(bpy.ops.image.bfa_layer_set, image="s1b", index=1, name="after repeat")
-    T.check("1: after repeat last the layer operators still work (%s), no step left open (%s)" % (r3, names()[-3:]), "FINISHED" in r3 and not any(n.endswith("*") and False for n in names()))
+    n_before = len(names())
+    undo_push("s1b unrelated")
+    nm2 = names()
+    T.check("1: after repeat last the layer operators still work (%s) and no step is left open: an unrelated push is its own step (%s)" % (r3, nm2[-3:]),
+            "FINISHED" in r3 and len(nm2) == n_before + 1 and nm2[-1] == "s1b unrelated*")
     undo(); yield 0.2
     undo(); yield 0.2
     undo(); yield 0.2

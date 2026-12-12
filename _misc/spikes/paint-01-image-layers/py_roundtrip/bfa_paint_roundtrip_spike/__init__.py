@@ -1000,47 +1000,62 @@ def plane_layer_keys(flat_name):
     return sorted(out, reverse=True)       # drivers: nearest (top layer) first
 
 
-SOLID_PREV = "bfa_solid_prev"       # on the painting: {"<screen>|<area index>": colour type the Solid view had before}
+# The colour type each Solid 3D View had before the planes switched it to Texture. Keyed by the space pointer: it is
+# valid for the session, and a file load clears it (then a view that already shows Texture stays as saved).
+_solid_prev = {}
 
 
 def _view3d_shadings():
-    """[(key, shading)] of every 3D View of every window; key = screen name | area index."""
+    """[(key, shading)] of every 3D View of every window and every screen (also the ones not shown now)."""
     out = []
-    for win in bpy.context.window_manager.windows:
-        for i, area in enumerate(win.screen.areas):
-            if area.type == 'VIEW_3D':
-                out.append(("%s|%d" % (win.screen.name, i), area.spaces.active.shading))
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            if area.type != 'VIEW_3D':
+                continue
+            for space in area.spaces:
+                if space.type == 'VIEW_3D':
+                    out.append((space.as_pointer(), space.shading))
     return out
 
 
-def solid_views_show_planes(flat):
+def planes_exist():
+    """Any plane object of any painting (drivers planes, or the Geometry Nodes object) is in the file."""
+    return any(o.get(PLANE_LAYER) is not None or o.get("bfa_paint_keys") is not None for o in bpy.data.objects)
+
+
+def solid_views_sync():
     """BFA - paint layers: a 3D View in Solid mode with Color = Material (the default) draws the plane materials as flat
-    grey rectangles (Solid ignores the alpha of the material, pixel test in FINDINGS.md): the planes hide the 3D
-    scene and the viewport pull shows a grey wall. Color = Texture draws the picture with its alpha. So sending the
-    painting as planes switches every Solid view to Texture colour and remembers the old colour type on the painting;
-    ``solid_views_restore`` gives it back when the planes are removed. Material Preview and Rendered need nothing.
-    Returns the number of views switched."""
-    prev = dict(flat.get(SOLID_PREV, {}))
+    grey rectangles (Solid ignores the alpha of the material, pixel test in FINDINGS.md): the planes hide the 3D scene
+    and the viewport pull shows a grey wall. Color = Texture draws the picture with its alpha. It cannot be made right
+    from the object or material side (Solid takes the colour from the material's viewport display colour, one flat
+    colour), so the Solid views are switched, by ONE rule: any plane exists -> every Solid view of every screen shows
+    Texture (the old colour type is remembered per view); no plane -> the remembered colour types come back. It runs
+    after building / removing planes, after undo and redo, and after a file load, so the views always follow the planes
+    that exist, whatever undo did. Material Preview and Rendered need nothing. Returns the number of views switched
+    to Texture now."""
     n = 0
-    for key, sh in _view3d_shadings():
-        if sh.type == 'SOLID' and sh.color_type != 'TEXTURE':
-            prev.setdefault(key, sh.color_type)
-            sh.color_type = 'TEXTURE'
-            n += 1
-    if prev:
-        flat[SOLID_PREV] = prev
+    if planes_exist():
+        for key, sh in _view3d_shadings():
+            if sh.type == 'SOLID' and sh.color_type != 'TEXTURE':
+                _solid_prev.setdefault(key, sh.color_type)
+                sh.color_type = 'TEXTURE'
+                n += 1
+    else:
+        live = dict(_view3d_shadings())
+        for key, old in list(_solid_prev.items()):
+            sh = live.get(key)
+            if sh is not None and sh.color_type == 'TEXTURE':
+                sh.color_type = old
+            del _solid_prev[key]
     return n
 
 
-def solid_views_restore(flat):
-    prev = flat.get(SOLID_PREV)
-    if not prev:
-        return
-    for key, sh in _view3d_shadings():
-        old = prev.get(key)
-        if old is not None and sh.color_type == 'TEXTURE':
-            sh.color_type = old
-    del flat[SOLID_PREV]
+def solid_views_show_planes(flat=None):
+    return solid_views_sync()
+
+
+def solid_views_restore(flat=None):
+    solid_views_sync()
 
 
 def remove_planes(flat_name):
@@ -1264,9 +1279,11 @@ registered = False
 @persistent
 def _load_post(*args):
     render_pixels.last_rendered_scene = None      # Render Result is gone after a file load
+    _solid_prev.clear()
     sync._signatures.clear()
     sync._seen_camera.clear()
     sync.rescan()                                 # which paintings are shown as planes or depth composite
+    solid_views_sync()
 
 
 def register():

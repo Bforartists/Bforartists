@@ -19,7 +19,7 @@ sidebar mirror it):
 - Tool shelf tab "Layer": panels Layer, Transform, Snap (+ the Paint Over panels), in the order of the menu. The
   Transform panel is also in the Tools tab, next to the transform tools. Shelf buttons are icon grids of 1, 2, 3
   per row, or text buttons when the shelf is wide (bl_ui/bfa_image_layers_shelf.py).
-- Image menu (slots ``image_new``, ``image_open``, ``image_open_end``, ``image_save_end``, ``image_edit``): New
+- Image menu (slots ``image_new``, ``image_open_end``, ``image_save_end``, ``image_edit``): New
   Layered above New, Open (also for .ora), Import / Export OpenRaster, Convert to Layered Image, Flatten to Image.
 
 Panel titles and labels are plain text. Operators and menu entries carry icons, sub-menu entries none.
@@ -417,11 +417,6 @@ def _slot_image_new(layout, context):
     op.bfa_layered = True
 
 
-def _slot_image_open(layout, context):
-    layout.operator("bfa_pl.open_image", text="Open", icon='FILE_FOLDER')
-    return True
-
-
 def _slot_image_open_end(layout, context):
     layout.operator("bfa_pl.import_ora", text="Import OpenRaster", icon='IMPORT')
 
@@ -444,7 +439,7 @@ def _slot_image_edit(layout, context):
 
 
 SLOT_FUNCTIONS = (("editor_menus", _slot_editor_menus), ("header_centre", _slot_header_centre),
-                  ("image_new", _slot_image_new), ("image_open", _slot_image_open),
+                  ("image_new", _slot_image_new),
                   ("image_open_end", _slot_image_open_end), ("image_save_end", _slot_image_save_end),
                   ("image_edit", _slot_image_edit))
 

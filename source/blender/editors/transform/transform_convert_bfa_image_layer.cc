@@ -30,11 +30,11 @@
  *   scale. Constrained scale (X or Y) acts on the canvas axes: for a rotated layer the lengths of
  *   the two control vectors are used, which is the same approximation as in the sequencer
  *   preview (a real shear is not representable).
- * - One user undo step per finished transform: the layer undo step is STARTED here
- *   (#layer_transform_undo_begin) and completed by the generic undo push of the finished operator,
- *   which then uses the layer undo type instead of the edit mesh type (Edit Mode). A cancel
- *   restores the start values and pushes nothing. While a transform runs the layer operators
- *   refuse (#layer_transform_running_set).
+ * - One user undo step per finished transform: the target (with the stack description before) is read when
+ *   the transform starts, the complete layer step is pushed from #special_aftertrans_update__bfa_image_layer
+ *   (#layer_transform_complete: description before / after, the pixels of an Auto Apply, its follower), with no
+ *   help from the operator. A cancel restores the start values and pushes nothing. While a transform runs the layer
+ *   operators refuse (#layer_transform_running_set).
  *
  * Connection: `TransConvertType_BfaImageLayer` is chosen in `convert_type_get`
  * (transform_convert.cc), declared in transform_convert.hh, the file is listed in the CMake file
@@ -70,8 +70,8 @@ struct TransDataLayer {
   layers::TransformTarget target;
   /** Fixed when the transform starts (the mode does not change while it runs). */
   const char *undo_name;
-  /** The last valid scale (see #recalcData_bfa_image_layer: a non-positive factor does not move the layer). */
-  float last_scale[2];
+  /** Name of the operator that runs the transform: its generic undo push is dropped, see #layer_transform_complete. */
+  const char *op_name;
   bool warned_negative = false;
 };
 
@@ -132,7 +132,7 @@ static void createTransBfaImageLayer(bContext *C, TransInfo *t)
     tc->data_len = 0;
     return;
   }
-  if (!layers::layer_transform_target(C, target, &reason)) {
+  if (!layers::layer_transform_target(C, target, &reason, true)) {
     BKE_report(t->reports, RPT_WARNING, reason ? reason : "The layer cannot be transformed");
     tc->data_len = 0;
     return;
@@ -147,11 +147,10 @@ static void createTransBfaImageLayer(bContext *C, TransInfo *t)
   }
   TransDataLayer *tdl = MEM_new<TransDataLayer>("TransLayer TransDataLayer");
   tdl->target = target;
-  tdl->last_scale[0] = target.scale[0];
-  tdl->last_scale[1] = target.scale[1];
   tdl->undo_name = t->mode == TFM_ROTATION ? "Rotate Layer" :
                    t->mode == TFM_RESIZE   ? "Scale Layer" :
                                              "Move Layer";
+  tdl->op_name = t->mode == TFM_ROTATION ? "Rotate" : t->mode == TFM_RESIZE ? "Resize" : "Move";
   td->extra = tdl;
   layers::layer_transform_running_set(true);
 }
@@ -177,18 +176,21 @@ static void recalcData_bfa_image_layer(TransInfo *t)
   float scale[2] = {tg.scale[0], tg.scale[1]};
   float rotation = tg.rotation;
   if (t->mode == TFM_RESIZE) {
-    /* A zero or negative factor (a drag through the pivot, typed -1, a mirror) would put the layer on the
-     * other side of the pivot with a positive size: it jumps. The layer keeps its last valid state instead
-     * (a mirror is Flip Horizontal / Vertical). */
-    if (t->values_final[0] <= 0.0f || t->values_final[1] <= 0.0f) {
+    /* A zero or negative factor (a drag through the pivot, typed -1, a mirror), or one that would end at the clamp,
+     * would put the layer on the other side of the pivot or leave it at the 1e-3 floor: the layer goes back to its
+     * state before the transform (not "the last valid state", which could be the clamp) and the user is told (a
+     * mirror is Flip Horizontal / Vertical). */
+    const float sx = tg.scale[0] * math::length(hx), sy = tg.scale[1] * math::length(hy);
+    if (t->values_final[0] <= 0.0f || t->values_final[1] <= 0.0f || sx < 1e-3f || sy < 1e-3f) {
       if (!tdl->warned_negative) {
         tdl->warned_negative = true;
-        BKE_report(t->reports, RPT_WARNING, "A negative or zero scale is not supported: the layer keeps its size (use Flip)");
+        BKE_report(t->reports, RPT_WARNING, "A negative, zero or tiny scale is not supported: the layer keeps its size (use Flip)");
       }
+      layers::layer_transform_write(t->context, tg, tg.offset, tg.scale, tg.rotation);
       return;
     }
-    scale[0] = math::clamp(tg.scale[0] * math::length(hx), 1e-3f, 1e3f);
-    scale[1] = math::clamp(tg.scale[1] * math::length(hy), 1e-3f, 1e3f);
+    scale[0] = math::clamp(sx, 1e-3f, 1e3f);
+    scale[1] = math::clamp(sy, 1e-3f, 1e3f);
   }
   else if (t->mode == TFM_ROTATION) {
     /* The 2D transform value is positive clockwise on screen (measured: a counter-clockwise ring drag
@@ -210,7 +212,7 @@ static void special_aftertrans_update__bfa_image_layer(bContext *C, TransInfo *t
     layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation);
   }
   else {
-    layers::layer_transform_undo_begin(C, tdl->undo_name, tg);
+    layers::layer_transform_complete(C, tdl->undo_name, tdl->op_name, tg);
   }
   layers::layer_transform_running_set(false);
 }

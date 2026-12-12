@@ -311,6 +311,9 @@ static void image_refresh(const bContext *C, ScrArea *area)
    * such a change leaves the stored flat picture out of date until a save, a render or the next
    * layer operation. */
   ed::image_layers::refresh_if_stale(const_cast<bContext *>(C));
+  /* BFA - paint layers: a layer tool must not stay active on a plain image (UV gizmo and keymap of a mesh image, a
+   * left drag ran a cancelled translate). Lost: the tool stays after the image changes. */
+  ed::image_layers::tool_fallback_if_not_layered(C, area);
   /* BFA - end */
 }
 

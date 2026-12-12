@@ -801,7 +801,13 @@ def gen():
     undo_push("orient start")
     yield 0.3
     sec = build("x_second")
-    T.check("orientation of a layered image that never set it is Local (%s)" % sec.bfa_layers.orientation, sec.bfa_layers.orientation == 'LOCAL')
+    # Orientation is TOOL STATE now (window manager property, one setting for every image), never content of a stack:
+    # the earlier sections set it to Global, a reset to Local shows in every image and no stack holds a key for it.
+    bpy.context.window_manager.bfa_layer_orientation = 'LOCAL'
+    T.check("orientation is tool state: Local after the reset, for every image (%s)" % sec.bfa_layers.orientation,
+            sec.bfa_layers.orientation == 'LOCAL' and bpy.data.images["x_flat"].bfa_layers.orientation == 'LOCAL')
+    T.check("no stack holds an orientation or auto_apply key (the options are not content)",
+            all("orientation" not in i["bfa_paint"] and "auto_apply" not in i["bfa_paint"] for i in bpy.data.images if "bfa_paint" in i))
     sp.image = bpy.data.images["x_flat"]
     yield 0.3
     set_orient('LOCAL')

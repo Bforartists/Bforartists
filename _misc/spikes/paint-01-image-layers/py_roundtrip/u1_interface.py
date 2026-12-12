@@ -176,8 +176,78 @@ def gen():
             and all(c.bl_category != "Paint Over" for c in bpy.types.Panel.__subclasses__() if hasattr(c, "bl_category")
                     and getattr(c, "bl_space_type", "") == 'IMAGE_EDITOR' and getattr(c, "bl_region_type", "") == 'TOOLS'))
     from bfa_paint_roundtrip_spike import toolshelf
-    T.check("From 3D / Back to 3D: one entry list for menu, shelf and popover (wording table)",
+    T.check("From 3D / Back to 3D: the wording table lists Pull Render, Pull Composite, Pull Viewport, Refresh Render",
             [e.text for e in toolshelf.from_3d_entries()] == ["Pull Render", "Pull Composite", "Pull Viewport", "Refresh Render"])
+
+    # The three REAL surfaces draw into a recording layout; the operators they draw for "From 3D" are compared.
+    class _Any:
+        def __getattr__(self, name):
+            return _Any()
+
+        def __setattr__(self, name, value):
+            pass
+
+        def __call__(self, *a, **k):
+            return _Any()
+
+    class RecLayout:
+        tear_off_width = 0.0
+
+        def __init__(self):
+            self.ops = []
+
+        def operator(self, idname, text="", icon='NONE', **kw):
+            self.ops.append((idname, text))
+            return _Any()
+
+        def column(self, **kw):
+            return self
+
+        def row(self, **kw):
+            return self
+
+        def __setattr__(self, name, value):
+            if name == "ops":
+                object.__setattr__(self, name, value)
+
+        def __getattr__(self, name):
+            return lambda *a, **k: self
+
+    pkg = __import__("bfa_paint_roundtrip_spike")
+    from bfa_paint_roundtrip_spike import ui as pui
+    from bfa_paint_layers_spike import ui as lui
+    ids = [e.idname for e in toolshelf.from_3d_entries()] if hasattr(toolshelf.from_3d_entries()[0], "idname") else None
+    menu_l = RecLayout()
+    with ctx():
+        pui.layer_menu_paint_over(menu_l, bpy.context)
+    shelf_l = RecLayout()
+
+    class _FakeSelf:
+        layout = shelf_l
+    with ctx():
+        bpy.types.IMAGE_PT_bfa_paint_over_from3d.draw(_FakeSelf, bpy.context)
+    pop_l = RecLayout()
+    with ctx():
+        pui.draw_popover_body(pop_l, bpy.context)
+    n = len(toolshelf.from_3d_entries())
+    menu_ids = [o[0] for o in menu_l.ops][:n]
+    shelf_ids = [o[0] for o in shelf_l.ops][:n]
+    T.check("From 3D: menu and tool shelf draw the same operators in the same order (recorded from the real draw functions; the popover has no From 3D group)",
+            len(menu_ids) == n and menu_ids == shelf_ids, "%s | %s" % (menu_ids, shelf_ids))
+    with ctx():
+        to3d = [e for e in toolshelf.to_3d_entries(bpy.context)]
+    m = len(to3d)
+    shelf2 = RecLayout()
+
+    class _FakeSelf2:
+        layout = shelf2
+    with ctx():
+        bpy.types.IMAGE_PT_bfa_paint_over_to3d.draw(_FakeSelf2, bpy.context)
+    menu_to = [o[0] for o in menu_l.ops][n:n + m]
+    shelf_to = [o[0] for o in shelf2.ops][:m]
+    pop_to = [o[0] for o in pop_l.ops][:m]
+    T.check("Back to 3D: menu, tool shelf and popover draw the same operators in the same order",
+            m > 0 and menu_to == shelf_to == pop_to, "%s | %s | %s" % (menu_to, shelf_to, pop_to))
 
     # ---- Image > Open of an .ora (operator call with a file path: the file browser is not clicked)
     from bfa_paint_layers_spike import ora
@@ -185,10 +255,10 @@ def gen():
     ora.export_ora(flat, path)
     before = set(i.name for i in bpy.data.images)
     with ctx():
-        bpy.ops.bfa_pl.open_image('EXEC_DEFAULT', filepath=path)
+        bpy.ops.bfa_pl.open_ora('EXEC_DEFAULT', directory=os.path.dirname(path) + os.sep, files=[{"name": os.path.basename(path)}])
     yield 0.5
     new = [i for i in bpy.data.images if i.name not in before and stack_min.is_stack(i)]
-    T.check("OPERATOR CALL bfa_pl.open_image on an .ora file: opens it as a layered image and shows it", len(new) == 1 and sd.image == new[0],
+    T.check("OPERATOR CALL bfa_pl.open_ora on an .ora file: opens it as a layered image and shows it", len(new) == 1 and sd.image == new[0],
             str([i.name for i in new]))
     # ---- add-ons off: the slots are empty again
     layers_addon.unregister()

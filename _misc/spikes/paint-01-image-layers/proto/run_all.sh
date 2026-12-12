@@ -31,4 +31,10 @@ for fl in 0 1; do
     MODE=$m FLOAT=$fl TAG=${m}_$fl OUTDIR='D:\bfa_wt\paint-spike\tmp\proto' timeout 1800 $E --factory-startup --enable-event-simulate --python $P/test_undo_walk_mixed.py > tmp/proto/undo_$m.$fl.log 2>&1
     grep -a "undo walk, strokes" tmp/proto/undo_${m}_$fl.txt
   done
+  # undo matrix: seeded random walks of layer actions, full state compared after every undo / redo (one seed each here, the
+  # whole matrix is test_undo_matrix.py with WALK=OBJECT|EDIT|SCULPT|POSE|WEIGHT_PAINT|TEXTURE_PAINT|IMGPAINT, GLOBALOFF=0|1)
+  for w in OBJECT EDIT SCULPT POSE; do
+    WALK=$w FLOAT=$fl SEED=21 timeout 900 $E --factory-startup --enable-event-simulate --python $P/test_undo_matrix.py > tmp/proto/undo_matrix_$w.$fl.log 2>&1
+    grep -a "RESULT SUMMARY\|RESULT FAIL\|RESULT MISMATCH" tmp/proto/undo_matrix_$w.$fl.log | head -8
+  done
 done

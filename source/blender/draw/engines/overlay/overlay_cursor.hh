@@ -196,16 +196,20 @@ class Cursor : Overlay {
     switch (sima->mode) {
       case SI_MODE_VIEW:
         /* BFA - paint layers: the 2D cursor is the pivot and snap target of layer transforms
-         * (Layer to Cursor / Cursor to Layer), so a layered image shows it in View mode (with the
-         * Overlays toggle, as UV mode does). Paint mode stays without (it fights the brush cursor). */
+         * (Layer to Cursor / Cursor to Layer), so a layered image shows it in View mode, as UV mode does (the
+         * Overlays toggle decides). Lost: no visible cursor to snap to. */
         if (sima->image == nullptr || !ed::image_layers::is_layered(sima->image)) {
           return false;
         }
-        break; /* the Overlays toggle decides, as in UV mode */
+        break;
         /* BFA - end */
       case SI_MODE_PAINT:
-        /* BFA - paint layers: a layered image shows it in Paint mode too (the Overlays toggle decides) */
-        if (sima->image != nullptr && ed::image_layers::is_layered(sima->image)) {
+        /* BFA - paint layers: in Paint mode the cursor sits at the canvas origin over the painting and fights the
+         * brush cursor, so a layered image shows it only when it is the pivot of the transform tools (pivot "2D
+         * Cursor"). Lost: the cursor is drawn over the painting all the time, or cannot be seen when it is the pivot. */
+        if (sima->image != nullptr && ed::image_layers::is_layered(sima->image) &&
+            sima->around == V3D_AROUND_CURSOR)
+        {
           break;
         }
         /* BFA - end */

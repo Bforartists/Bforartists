@@ -16,20 +16,19 @@
 #   Bforartists master / upstream Blender (tests assert ``is_empty()``).
 # - A slot function never raises into the header: a failing function is reported once on the console and skipped,
 #   so a bug in the add-on cannot break the editor header.
-# - ``claims`` slots (``image_open``) return True when the add-on drew its own entry; the built-in code then skips its
-#   own. A slot function that is not registered never claims.
+# - Image > Open is never replaced: it stays the upstream ``image.open`` entry (a slot there changed what three numbered
+#   PNGs open as and lost the sidebar options).
 #
 # Slots (where the call sits, in ``bl_ui/space_image.py``)
 #   editor_menus     end of IMAGE_MT_editor_menus.draw             the "Layer" menu next to Image / Brush
 #   header_centre    IMAGE_HT_header.draw, before the spacer       layer dropdown, centred like the Grease Pencil one
 #   header_overlay   IMAGE_HT_header.draw, after the overlay      Paint Over toggle + popover; Options stays far right
 #   image_new        IMAGE_MT_image.draw, above "New"             New Layered
-#   image_open       IMAGE_MT_image.draw, replaces "Open"         Open that also opens .ora files (claims)
 #   image_open_end   IMAGE_MT_image.draw, below "Open"            Import OpenRaster
 #   image_save_end   IMAGE_MT_image.draw, below "Save a Copy"     Export OpenRaster
 #   image_edit       IMAGE_MT_image.draw, after the transform     Convert to Layered Image, Flatten to Image
 
-SLOTS = ("editor_menus", "header_centre", "header_overlay", "image_new", "image_open", "image_open_end",
+SLOTS = ("editor_menus", "header_centre", "header_overlay", "image_new", "image_open_end",
          "image_save_end", "image_edit")
 
 _slots = {name: [] for name in SLOTS}

@@ -179,9 +179,9 @@ def add_pull_layer(flat, pixels, name, tmp_dir):
     top = layer_count(flat) - 1
     taken = {layer(flat, i)["name"] for i in range(top + 1)}
     base, n = name, 1
-    while name in taken:        # the operator uses a given name as it is: make it unique here (Render, Render 2, ...)
+    while name in taken:        # the operator uses a given name as it is: make it unique here (Render, Render 1, ...),
+        name = "%s %d" % (base, n)      # numbered like the native Paint layer next to it (Paint, Paint 1, ...): a pair has one number
         n += 1
-        name = "%s %d" % (base, n)
     path = os.path.join(tmp_dir, "bfa_pull_layer.exr")
     h, w = pixels.shape[:2]
     tmp = bpy.data.images.new("bfa_reference_tmp", w, h, alpha=True, float_buffer=True)

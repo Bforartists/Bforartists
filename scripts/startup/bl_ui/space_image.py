@@ -382,11 +382,10 @@ class IMAGE_MT_image(Menu):
         _bfa_layer_hooks.draw("image_new", layout, context)
         # BFA - end
         layout.operator("image.new", text="New", icon="IMAGE_DATA", text_ctxt=i18n_contexts.id_image)
-        # BFA - paint layers: Open that also takes OpenRaster (.ora) files and opens them as a layered image; the slot
-        # claims the entry when the paint layers code is loaded. Lost: .ora files are not listed by Open.
-        if not _bfa_layer_hooks.draw("image_open", layout, context):
-            layout.operator("image.open", text="Open", icon="FILE_FOLDER")
-        _bfa_layer_hooks.draw("image_open_end", layout, context)       # Import OpenRaster
+        layout.operator("image.open", text="Open", icon="FILE_FOLDER")
+        # BFA - paint layers: Import OpenRaster right below the untouched Open entry (.ora files open through it, by
+        # drag and drop, or Image > Open of a layered image is not changed). Lost: no menu entry for .ora files.
+        _bfa_layer_hooks.draw("image_open_end", layout, context)
         # BFA - end
 
         layout.operator("image.read_viewlayers", icon="RENDERLAYERS")

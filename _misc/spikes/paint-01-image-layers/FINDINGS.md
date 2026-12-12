@@ -180,8 +180,8 @@ point, scale from the lengths of the control vectors, rotation from the transfor
 `transform.translate / rotate / resize`, X / Y constraints, typed values (UV units: 0.1 = a tenth of the canvas width), Esc / right click, pivots and the gizmo2d
 groups with no own code. Transform space is UV space (canvas pixels / canvas size times `t->aspect`).
 - **Chosen only when it is meant**: `layer_transform_context` is true in View or Paint mode of a layered image, but not in UV or mask mode, not for a plain image
-  and not with a paint curve brush (a curve brush edits its own curve with the same operators). `convert_type_get` also skips it when `CTX_MASK` /
-  `CTX_PAINT_CURVE` is set. A transform in View / Paint mode never moves UVs (tested with a mesh in Edit Mode). Found while testing: with a paint curve brush and NO paint
+  and not with a paint curve brush (a curve brush edits its own curve with the same operators). `convert_type_get` only asks `layer_transform_context`, which is true only in View / Paint mode, so Mask and UV mode never reach it (`CTX_MASK`) and a curve
+  brush (`CTX_PAINT_CURVE`) is excluded inside that function. (Corrected: the text said the converter also checks the two flags, the code never did.) A transform in View / Paint mode never moves UVs (tested with a mesh in Edit Mode). Found while testing: with a paint curve brush and NO paint
   curve, upstream `createTransPaintCurveVerts` dereferences a null curve and crashes on any image (`transform.translate` from a script); the layer code used to hide
   that by pre-empting it. Upstream bug, not touched.
 - **Modes**: only translate, rotate and resize act on a layer. Mirror, shear, push / pull, to sphere, align ... are refused with a warning (tested: CANCELLED, layer
@@ -190,14 +190,8 @@ groups with no own code. Transform space is UV space (canvas pixels / canvas siz
 - **Constrained scale on a rotated layer acts on the CANVAS axes** through the two control vectors and changes BOTH stored scales: scale X 1.5 on a layer rotated 0.35 gives
   (1.1601, 0.5355) from (0.8, 0.5). It is not a shear and not a scale in the layer's own axes. The test for this value is self-consistency with the formula
   (there is no independent reference for the approximation).
-- **Undo**, two paths. Object Mode: the transform starts a layer undo step (`layer_transform_undo_begin`, a `step_init`) that the generic undo push of the finished operator
-  completes, followed by the memfile step as for every layer operation. It starts the step only when that push will happen (`wm->op_undo_depth`: an exec runs at 1, a modal
-  finish at 0, a script call with `undo=False` or a nested call is above); otherwise nothing is pushed. A safety net pushes a step that is still open at the next layer
-  poll. Edit Mode (any non-object mode): the memfile step cannot be used (landing on it by undo or redo drops the object out of Edit Mode, review finding), so the layer step
-  keeps the stack description (the `bfa_paint` group) before and after plus its pixel records, restores them itself, is marked `skip`, and is followed by a step of the undo type
-  the context picks (the edit mesh step), which keeps the edit mesh undo chain intact. Only for operations that rewrite existing images in place; an operation that creates or
-  frees image datablocks (new layer, delete, duplicate, Apply with a size change, Auto Apply of a picture of another size ...) still needs the memfile and still drops
-  the mode in Edit Mode. Tested with a mesh operation interleaved, undo AND redo, mode asserted (tests `layer_transform_fixes` case 6 and the reviewer's `e2` / `e3`).
+- **Undo** (replaced in the fix round of 12 December, see "Undo redesign" below): the transform pushes ONE complete layer step when it ends, from the convert type's
+  after-transform callback (`layer_transform_complete`); no step is started at the beginning and left open, no safety net, no "description mode".
 - Version rule: the RNA `scale` setter now keeps `version` in step (3 non-uniform, 2 groups, 1), through `sync_stack_version`; the transform write goes through the setter.
 - Tools: Move, Rotate, Scale and Transform live in the BFA-only module `bl_ui/bfa_image_layer_tools.py`; `space_toolsystem_toolbar.py` imports it with one marked line and lists it in 'VIEW' and 'PAINT'.
   The list item is a function of the context, so the tools are offered only for a layered image (not with a curve brush). There is ONE Transform tool with ONE cage now (the compositor style cage
@@ -235,8 +229,7 @@ drawn, an invisible handle can still be hit). Tested: off = no gizmo pixels, a d
 cannot be dragged with the toggle off and can again with it on (no tool re-selected).
 
 ### Auto Apply (cage and transform tools)
-Checkbox "Auto Apply" (left of its label) in the tool settings of Move, Rotate, Scale, Transform and Transform Layer, default off. Stored per image as the key `auto_apply` of the `bfa_paint`
-group (native RNA `Image.bfa_layers.auto_apply`, no DNA, no add-on, survives save and load and the native rewrite, absent = off). A finished transform runs `apply_core` (the code of Apply Transform,
+Checkbox "Auto Apply" (left of its label) in the tool settings of Move, Rotate, Scale, Transform and Transform Layer, default off. Stored as TOOL STATE since the fix round (window manager property `bfa_layer_auto_apply`, no DNA, one setting for all images; `Image.bfa_layers.auto_apply` is an alias for scripts), see "Orientation and Auto Apply are tool state" below. Before: a key of the `bfa_paint` group. A finished transform runs `apply_core` (the code of Apply Transform,
 copy on write for a shared layer image) and records it in the same undo step. A refused apply (a byte layer in a float painting) keeps the transform and shows a warning; converting the layer as Add
 Layer does was not done. An added picture of another size is applied at once when it is on (Add Image as Layer / drop); with it off the placement stays and painting is refused until Apply
 Transform. Merge Down applies placed layers first (same undo step). Tested (cage and modal, byte and float): off unchanged; on = identity transform, canvas size layer, picture equal to the picture of
@@ -312,7 +305,7 @@ small additions to the BFA-only native file `image_bfa_layer_ops.cc`.
 | Flatten to Image | specials dropdown | **Image** menu (after Transform) |
 | Convert to Layered Image | sidebar / popover button | Image menu, Layer menu and shelf panel Layer (for an image without layers), sidebar / popover button as before |
 | Export OpenRaster / Import OpenRaster | specials dropdown (Import also at the end of the Image menu) | Image menu: Import right below Open, Export right below Save a Copy |
-| Open of an `.ora` file | not possible from Open (drag and drop only) | Image > Open is `bfa_pl.open_image`: image files as before and `.ora` files, opened as a layered image |
+| Open of an `.ora` file | not possible from Open (drag and drop only) | Image > Open stays the upstream `image.open` entry (the replacement operator `bfa_pl.open_image` was removed in the fix round: it turned numbered PNGs into 3 images, had no undo step and lost the sidebar options); `.ora` opens through Import OpenRaster and by drag and drop |
 | New Layered | not there (checkbox in the New Image dialog) | Image menu, directly above New: opens the New Image dialog with Layered on |
 | Layers dropdown (layer tree, blend, opacity) | after Options, far right | header **centre**, like the Grease Pencil layer dropdown of the 3D View (View and Paint mode) |
 | Paint Over menu | header menu "Paint Over": From 3D, New Painting, Into Current Painting, Back to 3D | header menu **Layer** (renamed), the Paint Over groups From 3D and Back to 3D are its last two groups; the two Painting variant groups are gone |
@@ -410,7 +403,7 @@ Menu / panels: `Layer` (was Paint Over), `New Layer`, `New Group` (native name w
 `Cursor to Origin`, `Move to Top`, `Move to Bottom`, `Layer Specials`, `Paint Over` (sidebar panel title and 3D header button), `Camera`, `Compositor`, `Depth`, `Planes`, `Not sent`, `By Depth`,
 `Opacity`, `Near`, `Far`, `Bias`, `Follow Camera`, `Shading`, `Blend mode is ignored for:`, `Show Painting in 3D`, `New Layered`, `Open`, `Import OpenRaster`, `Export OpenRaster`,
 `Convert to Layered Image`, `Flatten to Image`, `Open or create a layered image to use layers`, `No layered image`, `This image cannot get layers`.
-Tooltips: `Pull Render`, `Pull Viewport`, `Show Painting in 3D`, `Paint Over` (3D header), `Open` (`bfa_pl.open_image`), `Move Layer to Top or Bottom`, property `Paint Layer` of
+Tooltips: `Pull Render`, `Pull Viewport`, `Show Painting in 3D`, `Paint Over` (3D header), `Move Layer to Top or Bottom`, property `Paint Layer` of
 `image.bfa_layer_new_from_image`. Reports: `Added '%s' as a reference layer with an empty Paint layer above it`, `... the picture is %dx%d, the painting %dx%d, so it was resampled
 to the painting's size`, `The %s already shows this painting (sent to 3D): it covers the layers below and is not sent back`, `Created the layered image %s`, `Solid 3D Views now use Color:
 Texture so the planes show their picture`, `The scene has no camera to place the planes in front of`.
@@ -426,7 +419,7 @@ Earlier rounds' hunks in `space_image.py`, `space_toolsystem_toolbar.py`, `bl_op
 ### Tests of this round (run on the build of this worktree)
 - `u1_interface.py` (windowed, **real clicks**): header centre popover opens and a click on a row changes the active layer; Layer menu > Duplicate Layer, one Ctrl+Z; Image > New Layered opens the dialog
   with Layered on and its New Image button creates a layered image; the top-right toggle with nothing sent creates the planes object and the 3D View changes; second click hides, third shows; the popover icon buttons Send to
-  Camera and Layers to Planes (on, click again = off); the sidebar Duplicate and Merge Down buttons; the shelf tab Layer. **Operator call, not a click:** `bfa_pl.open_image` on an `.ora` path (the file browser is not clicked).
+  Camera and Layers to Planes (on, click again = off); the sidebar Duplicate and Merge Down buttons; the shelf tab Layer. **Operator call, not a click:** `bfa_pl.open_ora` on an `.ora` directory + file (the file browser is not clicked).
 - `u2_pull_flow.py` (windowed, real 3D View): the viewport pixel equality in three shadings, a view in perspective, two 3D Views, the combination table, one undo step per pull, plain image / no image / layered image.
 - `r4_gui`, `r9_paint_over_ux`, `r10_pull_back` rewritten for the new pull (adds a layer pair instead of replacing the reference layer, never feeds back), `test_layer_transform_ui` uses the Layer menu.
 - Pictures: `D:\bfa_wt\paint-spike\tmp_ui\shots\` (`h_paint`, `h_view`, `layer_menu`, `image_menu`, `layer_popover`, `paint_over_popover_*`, `shelf_layer_1col` .. `4col`, `sidebar_layers`, `before_toggle_3d`, `after_toggle_3d`, `h3d_gp_draw`, `h3d_texture_paint`).
@@ -447,3 +440,80 @@ t8 0 failed (24), t9 0 failed (24), t11 0 failed (11), no fail line in any.
 - Several windows / a second Image Editor on the same image; the header at other window sizes (click positions of `u1` are for 2560 x 1009).
 - The shelf tab at 1 / 2 / 3 / 4 columns by pictures only (`shelf_layer_*col.png`), not clicked per button.
 - Keymap: none added. Translations: not touched.
+
+## Fix round 6 (12 December 2026): undo redesign and the reviewer's findings
+
+### Undo redesign (design written BEFORE the code, kept in the header of `image_bfa_layer_ops.cc`)
+Rule: every layer change is ONE complete, self-contained layer step.
+1. The step (`BFA_LAYER_OP`) stores the stack description of the flat before and after (the parsed stack plus the layer image NAMES: order, groups, active, version, every parameter, extra keys) and, for
+   every layer image it changed, created or freed, sparse 256x256 tile snapshots before / after plus what is needed to make the image again (size, float, alpha mode, colour space).
+2. Decode puts that state back by itself, absolute, not relative: images that must exist are made (recreated BY NAME from the record, not kept alive: a memfile read gives every datablock a new
+   address, the name is the only identity that survives, and a kept-alive datablock outside `Main` cannot survive the memfile read), then the description, then the images that must not exist are freed, then the pixels.
+   An image that an Apply or Fit replaced by one of another size under the same name is recognised by its size and made again.
+3. Pushed complete by `push_step`; no `step_init` is kept across operators, nothing is pushed from a poll, from drawing or from a "safety net" (all removed, together with `push_property_step`, "description
+   mode" and `close_open_step`). Visible follower = the step of the undo type the context picks: memfile in Object Mode (layer step marked `skip`), the edit mesh / sculpt / pose ... step in those modes
+   (layer step `skip`), none without such a type (Global Undo off in Object Mode: the layer step is visible itself, with `UNDOTYPE_FLAG_DECODE_ACTIVE_STEP`; an empty "Original" layer step is pushed first
+   when the stack is empty, else the first step could not be undone). Before: a null type crashed `push_step_ex` (R6-1).
+4. Why the pending queue stays: a memfile step decoded after a layer step re-reads the changed datablocks with blank buffers. Decode applies the pixels at once AND notes them in `g_pending`
+   (latest per image); `after_memfile_decode` applies them again after the memfile read; a hook at the start of every undo / redo (`undo_begin`, ed_undo.cc) empties it.
+5. A second hook (`undo_end`, ed_undo.cc, end of undo / redo) repairs what the undo system does when it decodes a MODE step: it first loads the previous memfile "so its datablocks resolve", which rolls
+   the `bfa_paint` properties back to that older state and drops layer images made since (this was the real cause of R6-2: a long Edit Mode walk). The repair puts back, per flat, the description after the nearest
+   layer step at or before the active step (before the first one after it when there is none) and makes missing or wrongly sized images again. Surviving images keep their pixels. Not done when the active step is a memfile step.
+6. Transforms: the target with the description before is read when the transform starts; at confirm, in the convert type's after-transform callback, `layer_transform_complete` pushes the complete step (an
+   Auto Apply is part of it, its pixels are recorded before the resample); cancel pushes nothing. The operator's own generic push that follows (`ED_undo_push_op`, hook `consume_generic_undo_push`) is
+   dropped when it comes from the operator that just finished while our follower is still the active step (top level, `wm->op_undo_depth <= 1`); nested inside another operator with undo the follower
+   is marked `skip` instead, so the outer push is the one visible step. One Ctrl+Z per transform either way. The cage drag pushes from `gizmo_tweak_finish` (hook `layer_gizmo_tweak_finished` in wm_gizmo_group.cc,
+   confirm only) instead of from `draw_prepare` (drawing code).
+7. Cost of a step: tiles of 256x256, all-zero tiles omitted, unchanged tiles shared with the "before" snapshot; a property change (move, rotate, opacity) stores no pixels; a stroke stores the touched tiles of one layer
+   image twice (before, after); Apply / Auto Apply / Flip / Merge store the whole layer twice (a 4096 x 4096 byte layer is 64 MB per snapshot, float 256 MB; not capped, `Preferences > Undo Memory Limit` drops old steps).
+Known limit: switching Global Undo off in a running session keeps the "Original" memfile step in the stack, so the first layer steps after it go back to that file state (a mixed state by design of Blender).
+
+### The other findings of the review (before -> after)
+- **6 Pull Viewport and the 3D View.** Before: only `view_perspective` was put back, a Top orthographic view became a free view. After: `render_pixels._view_state_save / _restore` (in a `finally`) keep and restore perspective, location, rotation,
+  distance, camera zoom / offset, the lock flags and the axis view (re-entered through `view3d.view_axis`; the rotation of an axis view is not written back, the last bits would change). Not done: rendering through the camera without
+  touching the user's region (`GPUOffScreen.draw_view3d`): the shading and the colour management of `render.opengl` would not be identical. Test `u4_view_restore.py`: user perspective, Top orthographic, camera view, local view, and a
+  failing render (Front axis view) are bit-identical after the pull.
+- **7 Solid "Color: Texture".** Not possible from the object / material side (Solid takes one flat colour from the material's viewport display colour), so ONE rule drives it: `solid_views_sync()`, any plane exists -> every Solid view of
+  every screen shows Texture (old colour type remembered per view, keyed by the space pointer, not by "screen name | area index"), none exists -> the remembered colour types come back. It runs after build / remove, after undo and redo
+  (`sync._after_undo`) and after a file load. A file saved with planes and loaded keeps Texture (the old colour type is not stored in the file). `u2_pull_flow.py` adapted (the memory is `spike._solid_prev`, no longer a key on the painting).
+- **8 Image > Open.** Before: `bfa_pl.open_image` replaced it (3 numbered PNGs opened as 3 images, no undo step, no sidebar options). After: the entry is the upstream `image.open` line again, the slot `image_open` and the operator are gone;
+  `.ora` opens through Import OpenRaster (slot `image_open_end`), the drop handler (`BFAPL_FH_ora_drop`, existing) and `bfa_pl.open_ora`. Not tested: the file browser of Import OpenRaster by hand.
+- **9 Tool after switching to a plain image.** Before: `builtin.move` stayed active (UV gizmo, cancelled translate). After: the refresh of the Image Editor (an image change asks for one, not drawing) calls
+  `tool_fallback_if_not_layered`: the tools Move / Rotate / Scale / Transform / Transform Layer fall back to Sample (View) or Brush (Paint). Reviewer's `m4` (c): tool `builtin.sample` after the switch.
+- **10** A resize through zero or to the 1e-3 floor writes the values from before the transform and reports (was: kept the last written state). `last_scale` and `start_global` removed. `layer_transform_target` reads the stack
+  description only at the start of a transform / drag (`with_desc`), the gizmo groups no longer parse it three times per redraw. The comment of `overlay_cursor.hh` was rewritten (View: shown for a layered image, Paint: only when
+  the pivot is the 2D Cursor). `convert_type_get` text corrected. Pull layer names: a pair is `Render 1` / `Paint 1`, `Render 2` / `Paint 2` ... (the pull layer is numbered from 1 like the native Paint layer).
+- **11 Orientation and Auto Apply are tool state.** Chosen: window manager properties `bfa_layer_orientation` / `bfa_layer_auto_apply`, registered in `bl_ui/bfa_image_layer_tools.py` (`register_props`), stored as the ID SYSTEM
+  properties of the window manager (where bpy.props values live since 5.x, no DNA), read by the native code (`orientation_global_get`, `auto_apply_get`). Why: the options are neither content of the painting nor of a tool
+  ref; the window manager takes no undo and no dirty flag, one setting for every image like the tool settings of other editors. `Image.bfa_layers.orientation` / `.auto_apply` stay as aliases for scripts. The tool header draws the
+  window manager properties. Migration: none; a key that an older file holds in a stack stays in the stack's `extra` untouched and is no longer read (tools start at Local / off). Neither option changes signature, version or stale
+  state any more (no image is written), the test `layer_transform_tools` asserts that no stack holds the keys.
+- **Part 3.** `transform_gizmo_2d.cc` hunks, `overlay_cursor.hh` hunk 2 and the `space_image.py` slot lines carry the why / what breaks if lost. The upstream hunks in `transform_generics.cc`, `transform_orientations.cc`, `transform.cc`
+  were NOT folded (they are 3, 1 and 1 hunks of 3 / 5 / 1 lines, folding would hide the reason of each).
+- **`u3_hunks_noop.py` replaces the pixel comparison of `u3_off_compare.py`** (that one compared two builds of this prototype, not a BFA master reference; there is no master build on D:). New proof by construction: the same
+  `space_image.py` with every `# BFA - paint layers` block cut out is loaded as a second module and both draw the Image menu, the editor menus, the header and the tool header's transform template into a recording layout for no image, a plain
+  image (View / Paint / UV edit / Mask) and a layered image with the add-ons off. Plain images: identical. Layered image: identical apart from the pivot menu (native). The menu is drawn, not clicked.
+- **`u1_interface.py` "one entry list"**: now records what the real draw functions of the menu, the shelf panel and the popover draw. Result: From 3D is drawn by menu and shelf only (the popover has no From 3D group); Back to 3D by all three,
+  same operators in the same order.
+- **r9 tolerance 1e-5 -> 2e-4**: measured max difference 3.9e-5; the pull writes its pixels through an EXR from `Image.save()` (16 bit half float by default), 2^-11 x 0.08 = 3.9e-5. Kept at 2e-4 with the cause in a comment, not proven by a 32 bit run.
+- **`test_layer_transform_fixes.py:136`** (`and False`, always true) now checks that an unrelated `ed.undo_push` after Repeat Last is its own step.
+- Found on the way: with a paint curve brush and no curve, `createTransPaintCurveVerts` dereferences null on any image (upstream, not fixed, to report).
+
+### Tests of fix round 6 (printed summaries, build of this worktree, logs in `D:\bfa_wt\paint-spike\tmp_xform2\f2_*.txt`, `mx_*.txt`)
+- proto (byte and float, every line `0 fail`): panel_actions_undo 108, groups 53, tree_ui 23, ora_drop 4, review3 33, out_of_date 25, flatten_vs_gpu 169, stroke_refusal 14, refuse_edits 10, render_refresh 7, pixel_tokens 11,
+  layer_transform 300, layer_gizmo 80, layer_transform_tools 100, layer_transform_fixes 45, layer_transform_ui 5, save_no_addon 22, merge_down 24, vanilla_roundtrip 20, verify_saved 17, undo walk mixed (walk / history / save) 0 mismatching checks.
+- NEW `proto/test_undo_matrix.py` (run_all.sh runs OBJECT / EDIT / SCULPT / POSE, seed 21, byte and float: 16 / 1 / 1 / 1 pass). The whole matrix (WALK = OBJECT, EDIT, SCULPT, POSE, WEIGHT_PAINT, TEXTURE_PAINT, IMGPAINT x GLOBALOFF 0 / 1 x byte / float,
+  22 seeded actions each, then undo all, redo all, 40 random moves, the full state compared at every step, mode never changes) was run on the final build with seeds 31 (Global Undo off, all 7 modes), 32 and 33: all 11 runs `1 pass, 0 fail`
+  (OBJECT with Global Undo on runs 16 checks: also script call with `undo=False`, macro, nested operator, nested + Auto Apply, repeat last, each followed by an unrelated `ed.undo_push` that is its own step, Ctrl+Z x2 restores values AND pixels, redo).
+  Earlier runs on earlier builds found, and the final design fixed: Global Undo off crash (null undo type), Edit Mode walk off by one (memfile load of a mode step), SCULPT + Global Undo off out of phase (a sculpt follower chained with real sculpt steps), the
+  first layer step after the file load undoing to the "Original" memfile.
+- py_roundtrip headless: r1 79, r2 5, r3 18, t1 12, t4 30, t5 5, t5b 8, t6 67, t7 6, t8 24, t9 24, t11 11, x1_transform_3d 24, r8 6 pass lines, 0 fail lines. Windowed: r4_gui 5, r6 138, r7 5, r9 200, r10 45, x2 2, u1_interface 25, u2_pull_flow 37,
+  NEW u3_hunks_noop 35, NEW u4_view_restore 6, all 0 fail. Repro: g1 55, g2 13, g3 37, g4 17, g5 8, g6 7, 0 fail.
+- Reviewer scripts: m1 EDIT / SCULPT / POSE / TEXTURE_PAINT `0 bad`; m2 (a) values and pixels restored, redo equal: 2 pass; m3 and m3 GLOBALOFF=1: no crash, a macro leaves ONE pair of steps (`Move Layer` skip + memfile), nothing is pushed by drawing;
+  m5 5 pass (Solid colour after Ctrl+Z of Layers to Planes, two paintings as planes, pull viewport restores the view); m4 (c) tool `builtin.sample` after the switch to a plain image, (b) the orientation write changes no key, no signature,
+  no version and pushes no step (`is_dirty True` is printed there, but the test had edited the file before, so the dirty flag was not isolated: only "no step, no key" is established); m4 (a) FAILS BY DESIGN (it calls the removed `bfa_pl.open_image`). `tmp_review5` e3: mode EDIT throughout; e1_nocurve / e2 were written
+  for the Scene property `bfa_layer_auto_apply` of an older design, patched to the window manager property: they still stop at script errors of their own (`ed.undo_redo` "context is incorrect", `SpaceImageEditor.show_gizmo_tool`),
+  not run to the end.
+- Not tested: cancel after a typed value and F9 / Adjust Last Operation by real events (`ed.undo_redo` is not drivable from a script), the modal transform inside the random walks (the walks use EXEC calls of the transform operators, the
+  modal path is covered by `layer_transform_tools` / `layer_transform_fixes` with real events), the cage drag in the walks (`layer_gizmo` covers it), a user changing Global Undo in a running session, memory of very large layers.
+

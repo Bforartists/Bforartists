@@ -31,9 +31,11 @@ struct IDProperty;
 struct Image;
 struct Main;
 struct ReportList;
+struct ScrArea;
 struct SpaceImage;
 struct UndoType;
 struct bContext;
+struct wmGizmoGroup;
 struct wmOperator;
 struct wmOperatorType;
 namespace ui {
@@ -357,10 +359,9 @@ void after_memfile_decode(bContext *C, Main *bmain);
  * the layer operators refuse then. */
 bool layer_gizmo_tweaking();
 
-/** Push one undo step for a property change made without an operator (the cage drag): a layer
- * step without pixel records plus the memfile step, like `bfa_layer_set`. Independent of the
- * object mode (Edit Mode picks another undo type for a plain ED_undo_push). */
-void push_property_step(bContext *C, const char *name);
+/** A gizmo tweak ended (wm_gizmo_group.cc, for every gizmo group): when it was the layer cage, pushes the drag's ONE
+ * undo step (confirmed and the values changed), see #layer_gizmo_complete. */
+void layer_gizmo_tweak_finished(bContext *C, wmGizmoGroup *gzgroup, bool cancel);
 
 /**
  * The active layer of the Image Editor seen by the real transform system (Move / Rotate / Scale,
@@ -381,7 +382,7 @@ struct TransformTarget {
   float scale[2] = {1.0f, 1.0f};
   float rotation = 0.0f;
   /** The stack description (`bfa_paint` group) of the flat when the target was read: the "before" of the
-   * Edit Mode undo (see #layer_transform_undo_begin). */
+   * layer undo step (see #layer_transform_complete). */
   std::shared_ptr<LayerDesc> desc_before;
 };
 
@@ -404,8 +405,12 @@ bool layer_orientation_local(const bContext *C);
 float layer_gizmo2d_rotation(const bContext *C);
 
 /** The layer a transform would move. False (with \a r_reason) when it must not be transformed:
- * a group, a locked or hidden layer (also through its groups), no image. */
-bool layer_transform_target(const bContext *C, TransformTarget &r_target, const char **r_reason);
+ * a group, a locked or hidden layer (also through its groups), no image. \a with_desc also reads the stack description
+ * (#TransformTarget::desc_before), needed only when a transform or a cage drag starts. */
+bool layer_transform_target(const bContext *C,
+                            TransformTarget &r_target,
+                            const char **r_reason,
+                            bool with_desc = false);
 
 /** Corners of the placed layer in canvas pixels (lower left first, counter clockwise). */
 void layer_transform_corners(const TransformTarget &target, float r_corners[4][2]);
@@ -422,19 +427,28 @@ void layer_transform_write(bContext *C,
  * conversion for the whole length of a Move / Rotate / Scale. */
 void layer_transform_running_set(bool running);
 
-/** Prepare the ONE undo step of a finished transform: starts a layer undo step that the
- * generic undo push of the finished operator completes (with Auto Apply the apply is done here and
- * recorded in that step). Needed because that push picks its undo
- * type from the context, and in Edit Mode that is the edit mesh type, which does not store layer
- * properties. Call only when the operator is about to finish and push (never on cancel). */
-void layer_transform_undo_begin(bContext *C, const char *name, const TransformTarget &target);
+/** Image Editor refresh: a layer tool stays active after the editor switched to a plain image: back to the default tool. */
+void tool_fallback_if_not_layered(const bContext *C, ScrArea *area);
+
+/** A transform of the active layer is confirmed: pushes ONE complete layer undo step (description before / after,
+ * pixels when Auto Apply resampled) with its visible follower. Called by the convert type when the transform ends;
+ * the generic undo push of \a op_name that follows is dropped by #consume_generic_undo_push. Never on cancel. */
+void layer_transform_complete(bContext *C, const char *name, const char *op_name, const TransformTarget &target);
 
 /** The "Auto Apply" option for the image shown in the Image Editor of \a C (see #auto_apply_get). */
 bool layer_auto_apply_enabled(const bContext *C);
 
-/** End of a transform that wrote its values without an operator (the cage drag): applies the
- * transform when Auto Apply is on, and pushes the ONE undo step (pixels and values). */
-void layer_transform_finish(bContext *C, const char *name, const TransformTarget &target);
+/** End of a cage drag (no operator): the same complete step as #layer_transform_complete, nothing generic follows. */
+void layer_gizmo_complete(bContext *C, const char *name, const TransformTarget &target);
+
+/** Hooks of the undo system (ed_undo.cc): #undo_begin at the start of every undo / redo, #consume_generic_undo_push
+ * at the generic push of a finishing operator (true = drop it, the layer step is already complete),
+ * #undo_push_seen when any other undo push happens. See the design in image_bfa_layer_ops.cc. */
+void undo_begin();
+/** End of an undo / redo, see the design in image_bfa_layer_ops.cc (#undo_end repairs what a memfile load rolled back). */
+void undo_end(bContext *C);
+bool consume_generic_undo_push(bContext *C, const char *op_name);
+void undo_push_seen();
 
 /** Remember that a tree row was just activated by a click or a press (see #move_node_action). */
 void note_row_activation();

@@ -61,6 +61,7 @@
 #include "BLI_task.hh"
 
 #include "BKE_context.hh"
+#include "BKE_global.hh"
 #include "BKE_idprop.hh"
 #include "BKE_image.hh"
 #include "BKE_lib_id.hh"
@@ -71,6 +72,7 @@
 #include "DNA_image_types.h"
 #include "DNA_packedFile_types.h"
 #include "DNA_space_types.h"
+#include "DNA_windowmanager_types.h"
 
 #include "IMB_colormanagement.hh"
 #include "IMB_imbuf.hh"
@@ -572,44 +574,70 @@ void sync_stack_version(Image *flat)
 
 /* Orientation of the layer transform tools (Local = the layer's own axes, the default, Global = the canvas axes), stored per
  * image as the key `orientation` of the `bfa_paint` group: 1 = Global, absent = Local. */
-bool orientation_global_get(const Image *flat)
+/* The two options of the layer transform tools (orientation, Auto Apply) are TOOL STATE, not content of the painting:
+ * they live in two properties of the window manager (`WindowManager.bfa_layer_orientation` / `bfa_layer_auto_apply`,
+ * registered by bl_ui/bfa_image_layer_tools.py, stored as the ID SYSTEM properties where bpy.props values are kept, no DNA). Changing them touches no image, so
+ * the stack signature, version and stale state stay, the file is not made dirty and no undo step is pushed (the
+ * window manager takes no undo). The \a flat arguments stay for the callers, they are not used: one setting for every
+ * image, like the tool settings of other editors. An older file that has the keys inside a stack is not migrated (the
+ * keys stay in the stack's `extra` and are written back untouched); the tools start at Local / Auto Apply off. */
+static IDProperty *tool_state_prop(const char *key, const bool create_group)
 {
-  const IDProperty *root = stack_root(flat);
-  return root != nullptr && read_int(root, "orientation", 0) == 1;
+  wmWindowManager *wm = G_MAIN ? G_MAIN->wm.first() : nullptr;
+  if (wm == nullptr) {
+    return nullptr;
+  }
+  IDProperty *props = create_group ? IDP_ID_system_properties_ensure(&wm->id) : IDP_ID_system_properties_get(&wm->id);
+  return props ? IDP_GetPropertyFromGroup(props, key) : nullptr;
 }
 
-void orientation_global_set(Image *flat, const bool global)
+static void tool_state_set(const char *key, const bool is_bool, const int value)
 {
-  IDProperty *root = stack_root(flat);
-  if (root == nullptr) {
+  wmWindowManager *wm = G_MAIN ? G_MAIN->wm.first() : nullptr;
+  if (wm == nullptr) {
     return;
   }
-  if (global) {
-    set_int_key(root, "orientation", 1);
+  IDProperty *props = IDP_ID_system_properties_ensure(&wm->id);
+  IDProperty *p = IDP_GetPropertyFromGroup(props, key);
+  if (p != nullptr && p->type == IDP_BOOLEAN) {
+    IDP_bool_set(p, value != 0);
+  }
+  else if (p != nullptr && p->type == IDP_INT) {
+    IDP_int_set(p, value);
   }
   else {
-    remove_key(root, "orientation");
+    IDP_ReplaceInGroup(props,
+                       is_bool ? bke::idprop::create_bool(key, value != 0).release() : IDP_NewInt(value, key));
   }
 }
 
-bool auto_apply_get(const Image *flat)
+static int tool_state_get(const char *key)
 {
-  const IDProperty *root = stack_root(flat);
-  return root != nullptr && read_int(root, "auto_apply", 0) != 0;
+  const IDProperty *p = tool_state_prop(key, false);
+  if (p == nullptr) {
+    return 0;
+  }
+  return p->type == IDP_BOOLEAN ? (IDP_bool_get(p) ? 1 : 0) : (p->type == IDP_INT ? IDP_int_get(p) : 0);
 }
 
-void auto_apply_set(Image *flat, const bool value)
+bool orientation_global_get(const Image * /*flat*/)
 {
-  IDProperty *root = stack_root(flat);
-  if (root == nullptr) {
-    return;
-  }
-  if (value) {
-    set_int_key(root, "auto_apply", 1);
-  }
-  else {
-    remove_key(root, "auto_apply");
-  }
+  return tool_state_get("bfa_layer_orientation") == 1;
+}
+
+void orientation_global_set(Image * /*flat*/, const bool global)
+{
+  tool_state_set("bfa_layer_orientation", false, global ? 1 : 0);
+}
+
+bool auto_apply_get(const Image * /*flat*/)
+{
+  return tool_state_get("bfa_layer_auto_apply") != 0;
+}
+
+void auto_apply_set(Image * /*flat*/, const bool value)
+{
+  tool_state_set("bfa_layer_auto_apply", true, value ? 1 : 0);
 }
 /* BFA - end */
 

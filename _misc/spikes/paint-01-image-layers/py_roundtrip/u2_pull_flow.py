@@ -198,7 +198,7 @@ def gen():
     over(bpy.ops.bfa_paint.layers_to_camera_planes, image_name=flat.name, near=1.5, far=5.5, method='NODES')
     yield 1.0
     T.check("sending planes switched the Solid view from Color: Material to Texture (the old colour is remembered on the painting)",
-            sp3.shading.color_type == 'TEXTURE' and bool(flat.get(spike.SOLID_PREV)), "%s %s" % (sp3.shading.color_type, flat.get(spike.SOLID_PREV)))
+            sp3.shading.color_type == 'TEXTURE' and bool(spike._solid_prev), "%s %s" % (sp3.shading.color_type, spike._solid_prev))
     blue = np.array([0.2, 0.0, 0.8])
     for mode in ('SOLID', 'MATERIAL', 'RENDERED'):
         sp3.shading.type = mode
@@ -227,7 +227,7 @@ def gen():
     T.check("planes x Render: the pulled render contains the painted block (%s ~ %s)" % (blk, blue), ok)
     over(bpy.ops.bfa_paint.camera_planes_remove, image_name=flat.name)
     yield 0.5
-    T.check("removing the planes gives the Solid view its Color: Material back", sp3.shading.color_type == 'MATERIAL' and not flat.get(spike.SOLID_PREV),
+    T.check("removing the planes gives the Solid view its Color: Material back", sp3.shading.color_type == 'MATERIAL' and not spike._solid_prev,
             sp3.shading.color_type)
     # compositor flat and by depth
     for label, kw in (("compositor flat", dict(by_depth=False, method='SPLICE')), ("compositor By Depth", dict(by_depth=True))):
