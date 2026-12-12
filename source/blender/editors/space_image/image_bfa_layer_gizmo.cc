@@ -141,7 +141,60 @@ struct LayerGizmoGroup {
    * layer values at its start. Local is the layer's own cage. */
   bool global = false;
   float start_box[4] = {0.0f, 0.0f, 1.0f, 1.0f}; /* centre x, y, size x, y in canvas pixels */
+  /** BFA - paint layers (round 11, step 3c): several layers are selected. The cage is then the axis aligned box around ALL of
+   * them (the `global` matrix path), corner handles scale uniformly, the rotate handle turns them about the box centre, the
+   * side handles do nothing. #targets are the layers (their values as they were when the drag started once it runs). */
+  bool multi = false;
+  Vector<layers::TransformTarget> targets;
+  /** The layers with their values (and the stack description) as they were when the drag started: #targets is refreshed from
+   * the live values by every update, which can run between the end of the drag and #layer_gizmo_tweak_finished. */
+  Vector<layers::TransformTarget> drag_targets;
 };
+
+bool pinned_image_alive_ptr(const LayerGizmoGroup *group, const Image *flat);
+
+/** Live values of one target layer (read through RNA by the layer's identity). */
+bool target_values_get(const LayerGizmoGroup *group,
+                       const layers::TransformTarget &tg,
+                       float r_offset[2],
+                       float r_scale[2],
+                       float *r_rotation)
+{
+  if (!pinned_image_alive_ptr(group, tg.flat) || layers::layer_index_of_group(tg.flat, tg.idp) < 0) {
+    return false;
+  }
+  PointerRNA ptr = RNA_pointer_create_discrete(&tg.flat->id, RNA_BfaPaintLayer, tg.idp);
+  RNA_float_get_array(&ptr, "offset", r_offset);
+  RNA_float_get_array(&ptr, "scale", r_scale);
+  *r_rotation = RNA_float_get(&ptr, "rotation");
+  return true;
+}
+
+/** The box (centre x, y, size x, y) around the live placements of all targets. */
+void multi_box_live(const LayerGizmoGroup *group, float r_box[4])
+{
+  float lo[2] = {1e30f, 1e30f}, hi[2] = {-1e30f, -1e30f};
+  for (const layers::TransformTarget &tg : group->targets) {
+    layers::TransformTarget live = tg;
+    float rot;
+    if (!target_values_get(group, tg, live.offset, live.scale, &rot)) {
+      continue;
+    }
+    live.rotation = rot;
+    float p[4][2];
+    layers::layer_transform_corners(live, p);
+    for (int j = 0; j < 4; j++) {
+      for (int a = 0; a < 2; a++) {
+        lo[a] = std::min(lo[a], p[j][a]);
+        hi[a] = std::max(hi[a], p[j][a]);
+      }
+    }
+  }
+  r_box[0] = 0.5f * (lo[0] + hi[0]);
+  r_box[1] = 0.5f * (lo[1] + hi[1]);
+  r_box[2] = std::max(hi[0] - lo[0], 1e-3f);
+  r_box[3] = std::max(hi[1] - lo[1], 1e-3f);
+}
 
 /** Axis aligned box (centre and size, canvas pixels) around the placed layer. */
 void layer_box_get(const LayerGizmoGroup *group,
@@ -169,6 +222,21 @@ LayerGizmoGroup *g_group = nullptr;
  * so it is cheap but not free: the poll runs on every event of the region. */
 bool layer_target_get(const bContext *C, Image **r_flat, int *r_index, Image **r_layer_image)
 {
+  /* BFA - paint layers (round 11): several selected layers get the cage around all of them (see #LayerGizmoGroup::multi). */
+  {
+    const SpaceImage *s = CTX_wm_space_image(C);
+    Vector<layers::TransformTarget> many;
+    const char *why = nullptr;
+    if (s && ELEM(s->mode, SI_MODE_VIEW, SI_MODE_PAINT) && !(s->gizmo_flag & SI_GIZMO_HIDE) &&
+        layers::layer_transform_targets(C, many, &why) && many.size() > 1)
+    {
+      *r_flat = many[0].flat;
+      *r_index = many[0].index;
+      *r_layer_image = nullptr;
+      return true;
+    }
+  }
+  /* BFA - end */
   const SpaceImage *sima = CTX_wm_space_image(C);
   if (sima == nullptr || !ELEM(sima->mode, SI_MODE_VIEW, SI_MODE_PAINT)) {
     /* UV edit and Mask mode have their own gizmos (IMAGE_GGT_gizmo2d*). */
@@ -220,6 +288,21 @@ bool layer_poll(const bContext *C, wmGizmoGroupType *gzgt)
   Image *flat, *layer_image;
   int index;
   return layer_target_get(C, &flat, &index, &layer_image);
+}
+
+/** The same for an image given (a target's flat). */
+bool pinned_image_alive_ptr(const LayerGizmoGroup *group, const Image *flat)
+{
+  if (flat == nullptr || group->C == nullptr) {
+    return false;
+  }
+  Main *bmain = CTX_data_main(group->C);
+  for (Image &im : bmain->images) {
+    if (&im == flat) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** True when the pinned image is still in Main (same pointer and session uid). */
@@ -278,6 +361,16 @@ void layer_matrix_get(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, void *va
   const LayerGizmoGroup *group = static_cast<const LayerGizmoGroup *>(
       gz->parent_gzgroup->customdata);
   unit_m4(matrix);
+  if (group->multi) {
+    float box[4];
+    multi_box_live(group, box);
+    const float bloc[3] = {box[0], box[1], 0.0f};
+    const float bsize[3] = {box[2], box[3], 1.0f};
+    float brot[3][3];
+    unit_m3(brot);
+    loc_rot_size_to_mat4(matrix, bloc, brot, bsize);
+    return;
+  }
   float offset[2], scale[2], rotation;
   layer_values_get(group, offset, scale, &rotation);
   if (group->global) {
@@ -301,11 +394,75 @@ void layer_matrix_get(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, void *va
   loc_rot_size_to_mat4(matrix, loc, rot, size);
 }
 
+/** Several layers: the change of the box since the drag started (an affine map A of the canvas: the cage was scaled uniformly,
+ * turned or moved) is applied to every layer as it was at the start, exactly like the Global path of one layer: the centre goes
+ * through A, the two axes through its linear part (their length scales the two stored scales, the rotation of the cage is added
+ * to the layer's own). A is a similarity here (uniform corner handles, rotate handle, move), so this is exact. The side handles
+ * do nothing. */
+void multi_matrix_set(const wmGizmo *gz, const LayerGizmoGroup *group, const float (*matrix)[4])
+{
+  if (group->C == nullptr) {
+    return;
+  }
+  const int part = gz->highlight_part;
+  if (ELEM(part,
+           ED_GIZMO_CAGE2D_PART_SCALE_MIN_X,
+           ED_GIZMO_CAGE2D_PART_SCALE_MAX_X,
+           ED_GIZMO_CAGE2D_PART_SCALE_MIN_Y,
+           ED_GIZMO_CAGE2D_PART_SCALE_MAX_Y))
+  {
+    return;
+  }
+  float m0[4][4], m0_inv[4][4], a[4][4], brot[3][3];
+  unit_m3(brot);
+  const float b_loc[3] = {group->start_box[0], group->start_box[1], 0.0f};
+  const float b_size[3] = {group->start_box[2], group->start_box[3], 1.0f};
+  loc_rot_size_to_mat4(m0, b_loc, brot, b_size);
+  invert_m4_m4(m0_inv, m0);
+  mul_m4_m4m4(a, matrix, m0_inv);
+  float eul[3];
+  const float zero_rot[3] = {0.0f, 0.0f, 0.0f};
+  mat4_to_compatible_eulO(eul, zero_rot, EULER_ORDER_XYZ, matrix);
+  bool any = false;
+  for (const layers::TransformTarget &tg : group->drag_targets) {
+    if (!pinned_image_alive_ptr(group, tg.flat) || layers::layer_index_of_group(tg.flat, tg.idp) < 0) {
+      continue;
+    }
+    float c0[3] = {tg.layer_size[0] * 0.5f + tg.offset[0], tg.layer_size[1] * 0.5f + tg.offset[1], 0.0f};
+    float c1[3];
+    mul_v3_m4v3(c1, a, c0);
+    float hx[3] = {std::cos(tg.rotation), std::sin(tg.rotation), 0.0f};
+    float hy[3] = {-std::sin(tg.rotation), std::cos(tg.rotation), 0.0f};
+    mul_mat3_m4_v3(a, hx);
+    mul_mat3_m4_v3(a, hy);
+    const float scale[2] = {math::clamp(tg.scale[0] * len_v2(hx), LAYER_SCALE_MIN, LAYER_SCALE_MAX),
+                            math::clamp(tg.scale[1] * len_v2(hy), LAYER_SCALE_MIN, LAYER_SCALE_MAX)};
+    const float offset[2] = {c1[0] - tg.layer_size[0] * 0.5f, c1[1] - tg.layer_size[1] * 0.5f};
+    PointerRNA ptr = RNA_pointer_create_discrete(&tg.flat->id, RNA_BfaPaintLayer, tg.idp);
+    RNA_float_set_array(&ptr, "offset", offset);
+    RNA_float_set_array(&ptr, "scale", scale);
+    RNA_float_set(&ptr, "rotation", tg.rotation + eul[2]);
+    any = true;
+  }
+  if (any) {
+    const_cast<LayerGizmoGroup *>(group)->changed = true;
+    layers::layers_property_changed(group->C, group->drag_targets[0].flat);
+    WM_event_add_notifier(group->C, NC_IMAGE | ND_DISPLAY, group->drag_targets[0].flat);
+    if (group->region) {
+      ED_region_tag_redraw(group->region);
+    }
+  }
+}
+
 void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const void *value_p)
 {
   const float (*matrix)[4] = static_cast<const float (*)[4]>(value_p);
   const LayerGizmoGroup *group = static_cast<const LayerGizmoGroup *>(
       gz->parent_gzgroup->customdata);
+  if (group->multi) {
+    multi_matrix_set(gz, group, matrix);
+    return;
+  }
   PointerRNA ptr;
   if (group->C == nullptr || !layer_pointer_get(group, &ptr)) {
     return;
@@ -474,6 +631,34 @@ void layer_update_state(const bContext *C, wmGizmoGroup *gzgroup)
   group->flat = flat;
   group->flat_uid = flat->id.session_uid;
   group->layer_idp = layers::layer_group_at(flat, index);
+  /* BFA - paint layers (round 11): several layers: one cage around all of them, uniform corners, no side handles. */
+  {
+    Vector<layers::TransformTarget> many;
+    const char *why = nullptr;
+    group->multi = layers::layer_transform_targets(C, many, &why) && many.size() > 1;
+
+    if (group->multi) {
+      group->targets = many;
+      group->global = true;
+      float aspx = 1.0f, aspy = 1.0f;
+      ED_space_image_get_aspect(CTX_wm_space_image(C), &aspx, &aspy);
+      group->aspect_y = aspy;
+      const float dims_one[2] = {1.0f, 1.0f};
+      RNA_enum_set(group->cage->ptr,
+                   "transform",
+                   ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_ROTATE |
+                       ED_GIZMO_CAGE_XFORM_FLAG_SCALE_UNIFORM);
+      RNA_float_set_array(group->cage->ptr, "dimensions", dims_one);
+      WM_gizmo_set_flag(group->cage, WM_GIZMO_HIDDEN, false);
+      return;
+    }
+    group->targets.clear();
+    RNA_enum_set(group->cage->ptr,
+                 "transform",
+                 ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_ROTATE |
+                     ED_GIZMO_CAGE_XFORM_FLAG_SCALE);
+  }
+  /* BFA - end */
   {
     float aspx = 1.0f, aspy = 1.0f;
     ED_space_image_get_aspect(CTX_wm_space_image(C), &aspx, &aspy);
@@ -567,6 +752,14 @@ void layer_invoke_prepare(const bContext *C,
   layer_update_state(C, gzgroup);
   LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
   group->changed = false;
+  if (group->multi) {
+    /* the layers as they are now (with the stack description for the undo step), and the box they make */
+    const char *why = nullptr;
+    group->drag_targets.clear();
+    layers::layer_transform_targets(C, group->drag_targets, &why, true);
+    multi_box_live(group, group->start_box);
+    return;
+  }
   {
     const char *reason = nullptr;
     group->start_target = layers::TransformTarget();
@@ -597,6 +790,20 @@ void ed::image_layers::layer_gizmo_tweak_finished(bContext *C, wmGizmoGroup *gzg
   const bool changed = group->changed;
   group->changed = false;
   if (cancel || !changed) {
+    return;
+  }
+  if (group->multi) {
+    bool moved = false;
+    for (const layers::TransformTarget &tg : group->drag_targets) {
+      float o[2], s[2], r;
+      if (target_values_get(group, tg, o, s, &r)) {
+        moved = moved || o[0] != tg.offset[0] || o[1] != tg.offset[1] || s[0] != tg.scale[0] ||
+                s[1] != tg.scale[1] || r != tg.rotation;
+      }
+    }
+    if (moved) {
+      layers::layer_gizmo_complete_multi(C, "Transform Layers", group->drag_targets);
+    }
     return;
   }
   /* Unless it ended where it started (a click without a move). */

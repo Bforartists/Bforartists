@@ -312,6 +312,13 @@ def gen():
             ("group_sel", sel_op(lambda: X(bpy.ops.image.bfa_layer_group_new, image=TAG), 2)),
             ("merge_sel", sel_op(lambda: X(bpy.ops.image.bfa_layer_merge_selected, image=TAG), 2, True)),
             ("multi_move", sel_op(lambda: X(bpy.ops.image.bfa_layer_move, image=TAG, direction=rnd.choice((-1, 1))), 2)),
+            # round 11: transforms and placement operators on a selection of layers
+            ("multi_translate", sel_op(lambda: (auto(False), X(bpy.ops.transform.translate, 'EXEC_DEFAULT', True, value=(rnd.random() * 0.1, 0.02, 0.0)))[1], 3)),
+            ("multi_rotate", sel_op(lambda: (auto(False), X(bpy.ops.transform.rotate, 'EXEC_DEFAULT', True, value=0.1 + rnd.random() * 0.3, orient_axis='Z'))[1], 3)),
+            ("multi_scale", sel_op(lambda: (auto(False), X(bpy.ops.transform.resize, 'EXEC_DEFAULT', True, value=(1.2, 1.2, 1.2)))[1], 3)),
+            ("multi_apply", sel_op(lambda: X(bpy.ops.image.bfa_layer_transform_apply, image=TAG), 3)),
+            ("multi_fit", sel_op(lambda: X(bpy.ops.image.bfa_layer_fit, image=TAG, mode='FILL'), 3)),
+            ("multi_flip", sel_op(lambda: X(bpy.ops.image.bfa_layer_flip, image=TAG), 2)),
             ("translate", act_translate(False)),
             ("translate_auto", act_translate(True)),
             ("redo_panel", act_redo_panel),

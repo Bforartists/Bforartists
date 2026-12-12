@@ -36,6 +36,17 @@
  *   undo push of the finishing operator ("Move", "Transform" ...) is its visible follower. A cancel restores the start values and pushes nothing. While a transform runs the layer
  *   operators refuse (#layer_transform_running_set).
  *
+ * Several layers (round 11, step 3b): when more than one layer is selected (#layer_transform_targets) every one of them
+ * gets its own group of 7 points: the three control points above and four corner points (they only define the pivot:
+ * the bounding box centre is the centre of the box of all corners, the median the mean of the layer centres; the control
+ * points carry TD_NOCENTER). One layer keeps the 3 point layout, bit for bit. Move and Rotate read the control points of
+ * each layer back (exact for any selection: each layer centre moves or turns about the common pivot, the rotation is
+ * added to each layer's own). Scale: with layers of different rotations only a UNIFORM scale is representable (a
+ * non-uniform one along the canvas axes is a shear), so the result is computed from the scale factor alone (centres
+ * scale about the pivot, every scale is multiplied by the factor), a constraint is ignored with one report; with the
+ * same rotation on every layer the control points are read as for one layer (own axes, constraints work). Never an
+ * approximation. Undo: one step for all (#layer_transform_complete_multi), Esc restores all.
+ *
  * Connection: `TransConvertType_BfaImageLayer` is chosen in `convert_type_get`
  * (transform_convert.cc), declared in transform_convert.hh, the file is listed in the CMake file
  * of this module. The 2D gizmo groups find the layer through transform_gizmo_2d.cc.
@@ -73,6 +84,18 @@ struct TransDataLayer {
   bool warned_negative = false;
 };
 
+/** BFA - paint layers (round 11): the several-layer transform, kept in `tc->data[0].extra` instead of #TransDataLayer
+ * (`tc->data_len` is 7 per layer, never 3, which tells the two apart). */
+constexpr int POINTS_PER_LAYER = 7;
+struct TransDataLayers {
+  Vector<layers::TransformTarget> targets;
+  const char *undo_name;
+  bool warned_negative = false;
+  bool warned_uniform = false;
+  /** Rotations differ: only a uniform scale is representable. */
+  bool uniform_only = false;
+};
+
 }  // namespace
 
 static void layer_transform_free(TransInfo * /*t*/,
@@ -80,7 +103,12 @@ static void layer_transform_free(TransInfo * /*t*/,
                                  TransCustomData * /*custom_data*/)
 {
   if (tc->data != nullptr && tc->data_len > 0) {
-    MEM_delete(static_cast<TransDataLayer *>(tc->data[0].extra));
+    if (tc->data_len == 3) {
+      MEM_delete(static_cast<TransDataLayer *>(tc->data[0].extra));
+    }
+    else {
+      MEM_delete(static_cast<TransDataLayers *>(tc->data[0].extra));
+    }
   }
   layers::layer_transform_running_set(false);
 }
@@ -118,6 +146,36 @@ static void layer_to_transdata(const TransInfo *t,
   td->dist = 0.0f;
 }
 
+/** The 7 points of layer \a k of \a targets (see the header comment): 3 control points, 4 corners. */
+static void layers_to_transdata(const TransInfo *t,
+                                const layers::TransformTarget &target,
+                                TransData *td,
+                                TransData2D *td2d)
+{
+  for (int i = 0; i < 3; i++) {
+    layer_to_transdata(t, target, td + i, td2d + i, i);
+    td[i].flag |= TD_NOCENTER; /* only the corners define the pivot of several layers */
+  }
+  float corners[4][2];
+  layers::layer_transform_corners(target, corners);
+  for (int j = 0; j < 4; j++) {
+    TransData *tj = td + 3 + j;
+    TransData2D *t2 = td2d + 3 + j;
+    t2->loc[0] = corners[j][0] / target.canvas_size[0] * t->aspect[0];
+    t2->loc[1] = corners[j][1] / target.canvas_size[1] * t->aspect[1];
+    t2->loc[2] = 0.0f;
+    t2->loc2d = nullptr;
+    tj->loc = t2->loc;
+    copy_v3_v3(tj->iloc, tj->loc);
+    copy_v3_v3(tj->center, tj->loc);
+    unit_m3(tj->mtx);
+    unit_m3(tj->smtx);
+    unit_m3(tj->axismtx);
+    tj->flag |= TD_SELECTED;
+    tj->dist = 0.0f;
+  }
+}
+
 static void createTransBfaImageLayer(bContext *C, TransInfo *t)
 {
   TransDataContainer *tc = TRANS_DATA_CONTAINER_FIRST_SINGLE(t);
@@ -130,11 +188,37 @@ static void createTransBfaImageLayer(bContext *C, TransInfo *t)
     tc->data_len = 0;
     return;
   }
-  if (!layers::layer_transform_target(C, target, &reason, true)) {
+  /* BFA - paint layers (round 11): one layer (the usual case) takes the old path unchanged, several the 7 point layout. */
+  Vector<layers::TransformTarget> targets;
+  if (!layers::layer_transform_targets(C, targets, &reason, true)) {
     BKE_report(t->reports, RPT_WARNING, reason ? reason : "The layer cannot be transformed");
     tc->data_len = 0;
     return;
   }
+  if (targets.size() > 1) {
+    const int n = int(targets.size());
+    tc->custom.type.free_cb = layer_transform_free;
+    tc->data_len = n * POINTS_PER_LAYER;
+    TransData *td = tc->data = MEM_new_array_zeroed<TransData>(tc->data_len, "TransLayers TransData");
+    TransData2D *td2d = tc->data_2d = MEM_new_array_zeroed<TransData2D>(tc->data_len, "TransLayers TransData2D");
+    for (int k = 0; k < n; k++) {
+      layers_to_transdata(t, targets[k], td + k * POINTS_PER_LAYER, td2d + k * POINTS_PER_LAYER);
+    }
+    TransDataLayers *set = MEM_new<TransDataLayers>("TransLayers TransDataLayers");
+    set->targets = targets;
+    set->undo_name = t->mode == TFM_ROTATION ? "Rotate Layers" :
+                     t->mode == TFM_RESIZE   ? "Scale Layers" :
+                                               "Move Layers";
+    for (int k = 1; k < n; k++) {
+      /* exact comparison on purpose: "the same rotation" must be the same stored value */
+      set->uniform_only = set->uniform_only || targets[k].rotation != targets[0].rotation;
+    }
+    td->extra = set;
+    layers::layer_transform_running_set(true);
+    return;
+  }
+  target = targets[0];
+  /* BFA - end */
   tc->custom.type.free_cb = layer_transform_free;
   tc->data_len = 3;
   TransData *td = tc->data = MEM_new_array_zeroed<TransData>(3, "TransLayer TransData");
@@ -152,9 +236,95 @@ static void createTransBfaImageLayer(bContext *C, TransInfo *t)
   layers::layer_transform_running_set(true);
 }
 
+/** Several layers: write the result of the running transform into every layer (see the header comment). */
+static void recalc_layers(TransInfo *t, TransDataContainer *tc)
+{
+  TransDataLayers *set = static_cast<TransDataLayers *>(tc->data[0].extra);
+  const bool resize = t->mode == TFM_RESIZE;
+  /* the factor of a uniform scale: the value of the constrained axis when a constraint is on, else the (uniform) value */
+  float factor = t->values_final[0];
+  /* A constraint shows in the values: applyResize sets the unconstrained components to 1 (the axis bits of `con.mode` are not
+   * reliable here, measured: all three stay set), a free scale has three equal values. The factor of a constrained scale is
+   * the component that differs from 1 most. */
+  const bool constrained = (t->con.mode & CON_APPLY) != 0 &&
+                           !(t->values_final[0] == t->values_final[1] && t->values_final[1] == t->values_final[2]);
+  if (resize && constrained) {
+    for (int a = 0; a < 3; a++) {
+      if (std::abs(t->values_final[a] - 1.0f) > std::abs(factor - 1.0f)) {
+        factor = t->values_final[a];
+      }
+    }
+  }
+  const bool analytic = resize && set->uniform_only;
+  if (analytic && constrained && !set->warned_uniform) {
+    set->warned_uniform = true;
+    BKE_report(t->reports, RPT_WARNING, "Several layers: uniform scale only");
+  }
+  if (resize) {
+    /* A zero, negative or tiny scale puts a layer on the wrong side of the pivot or at the clamp: every layer keeps its
+     * state before the transform and the user is told (as for one layer). */
+    bool bad = factor <= 0.0f;
+    for (const layers::TransformTarget &tg : set->targets) {
+      bad = bad || tg.scale[0] * factor < 1e-3f || tg.scale[1] * factor < 1e-3f;
+    }
+    if (!analytic) {
+      for (int k = 0; k < int(set->targets.size()); k++) {
+        const TransData2D *p = tc->data_2d + k * POINTS_PER_LAYER;
+        const float2 o = float2(p[0].loc);
+        const layers::TransformTarget &tg = set->targets[k];
+        const float sx = tg.scale[0] * math::length(float2(p[1].loc) - o);
+        const float sy = tg.scale[1] * math::length(float2(p[2].loc) - o);
+        bad = bad || t->values_final[0] <= 0.0f || t->values_final[1] <= 0.0f || sx < 1e-3f || sy < 1e-3f;
+      }
+    }
+    if (bad) {
+      if (!set->warned_negative) {
+        set->warned_negative = true;
+        BKE_report(t->reports, RPT_WARNING, "A negative, zero or tiny scale is not supported: the layers keep their size (use Flip)");
+      }
+      for (const layers::TransformTarget &tg : set->targets) {
+        layers::layer_transform_write(t->context, tg, tg.offset, tg.scale, tg.rotation);
+      }
+      return;
+    }
+  }
+  const bool individual = t->around == V3D_AROUND_LOCAL_ORIGINS;
+  for (int k = 0; k < int(set->targets.size()); k++) {
+    const layers::TransformTarget &tg = set->targets[k];
+    const TransData2D *p = tc->data_2d + k * POINTS_PER_LAYER;
+    float2 origin = float2(p[0].loc);
+    float scale[2] = {tg.scale[0], tg.scale[1]};
+    float rotation = tg.rotation;
+    if (analytic) {
+      const float2 start = float2((0.5f * tg.layer_size[0] + tg.offset[0]) / tg.canvas_size[0] * t->aspect[0],
+                                  (0.5f * tg.layer_size[1] + tg.offset[1]) / tg.canvas_size[1] * t->aspect[1]);
+      const float2 pivot = individual ? start : float2(t->center_global);
+      origin = pivot + (start - pivot) * factor;
+      scale[0] = tg.scale[0] * factor;
+      scale[1] = tg.scale[1] * factor;
+    }
+    else if (resize) {
+      const float2 o = float2(p[0].loc);
+      scale[0] = math::clamp(tg.scale[0] * math::length(float2(p[1].loc) - o), 1e-3f, 1e3f);
+      scale[1] = math::clamp(tg.scale[1] * math::length(float2(p[2].loc) - o), 1e-3f, 1e3f);
+    }
+    else if (t->mode == TFM_ROTATION) {
+      rotation = tg.rotation - t->values_final[0];
+    }
+    const float cx = origin.x / t->aspect[0] * tg.canvas_size[0];
+    const float cy = origin.y / t->aspect[1] * tg.canvas_size[1];
+    const float offset[2] = {cx - 0.5f * tg.layer_size[0], cy - 0.5f * tg.layer_size[1]};
+    layers::layer_transform_write(t->context, tg, offset, scale, rotation);
+  }
+}
+
 static void recalcData_bfa_image_layer(TransInfo *t)
 {
   TransDataContainer *tc = TRANS_DATA_CONTAINER_FIRST_SINGLE(t);
+  if (tc->data_len > 3) {
+    recalc_layers(t, tc);
+    return;
+  }
   if (tc->data_len != 3) {
     return;
   }
@@ -200,6 +370,21 @@ static void recalcData_bfa_image_layer(TransInfo *t)
 static void special_aftertrans_update__bfa_image_layer(bContext *C, TransInfo *t)
 {
   TransDataContainer *tc = TRANS_DATA_CONTAINER_FIRST_SINGLE(t);
+  if (tc->data_len > 3) {
+    /* BFA - paint layers (round 11): several layers, one step; a cancel restores all of them. */
+    TransDataLayers *set = static_cast<TransDataLayers *>(tc->data[0].extra);
+    if (t->state == TRANS_CANCEL) {
+      for (const layers::TransformTarget &tg : set->targets) {
+        layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation);
+      }
+    }
+    else {
+      layers::layer_transform_complete_multi(C, set->undo_name, set->targets);
+    }
+    layers::layer_transform_running_set(false);
+    return;
+    /* BFA - end */
+  }
   if (tc->data_len != 3) {
     return;
   }

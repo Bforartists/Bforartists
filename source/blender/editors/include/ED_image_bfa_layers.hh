@@ -424,6 +424,25 @@ bool layer_transform_target(const bContext *C,
                             const char **r_reason,
                             bool with_desc = false);
 
+/** BFA - paint layers (round 11, step 3b): the layers a transform moves together. With one entry in the selected set (the active
+ * layer alone, not a group) this is #layer_transform_target, bit for bit. With several: every visible, unlocked layer of the
+ * selected set (a selected group gives its layers), all sharing one stack description for the undo step. False (with
+ * \a r_reason) when there is none. */
+bool layer_transform_targets(const bContext *C,
+                             Vector<TransformTarget> &r_targets,
+                             const char **r_reason,
+                             bool with_desc = false);
+
+/** The several-layer form of #layer_transform_complete: ONE step for all \a targets (Auto Apply applies every one of them
+ * that has a transform, in the same step). */
+void layer_transform_complete_multi(bContext *C, const char *name, const Vector<TransformTarget> &targets);
+
+/** The cage drag of several layers ended (confirm): the same one step as #layer_gizmo_complete, for all \a targets. */
+void layer_gizmo_complete_multi(bContext *C, const char *name, const Vector<TransformTarget> &targets);
+
+/** Centre of the bounding box of the placed layers and the box itself (canvas pixels), for the gizmos. */
+bool layer_targets_bounds(const Vector<TransformTarget> &targets, float r_min[2], float r_max[2]);
+
 /** Corners of the placed layer in canvas pixels (lower left first, counter clockwise). */
 void layer_transform_corners(const TransformTarget &target, float r_corners[4][2]);
 

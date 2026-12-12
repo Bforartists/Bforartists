@@ -1198,33 +1198,61 @@ bool layer_orientation_local(const bContext *C)
   return flat != nullptr && is_layered(flat) && !orientation_global_get(flat);
 }
 
+/* BFA - paint layers (round 11): with several layers the "own" rotation is the one all of them share, 0 when they differ (a
+ * common frame does not exist then, and a scale is uniform only). One layer: its own rotation, as before. */
+float layer_own_rotation(const bContext *C)
+{
+  Vector<TransformTarget> targets;
+  const char *reason = nullptr;
+  if (!layer_transform_targets(C, targets, &reason)) {
+    return 0.0f;
+  }
+  for (const TransformTarget &t : targets) {
+    if (t.rotation != targets[0].rotation) {
+      return 0.0f;
+    }
+  }
+  return targets[0].rotation;
+}
+/* BFA - end */
+
 float layer_gizmo2d_rotation(const bContext *C)
 {
   if (!layer_orientation_local(C)) {
     return 0.0f;
   }
-  TransformTarget target;
-  const char *reason = nullptr;
-  return layer_transform_target(C, target, &reason) ? target.rotation : 0.0f;
-}
-
-float layer_own_rotation(const bContext *C)
-{
-  TransformTarget target;
-  const char *reason = nullptr;
-  return layer_transform_target(C, target, &reason) ? target.rotation : 0.0f;
+  return layer_own_rotation(C);
 }
 
 bool layer_gizmo2d_pivot(const bContext *C, float r_pivot[2])
 {
-  TransformTarget target;
+  Vector<TransformTarget> targets;
   const char *reason = nullptr;
-  if (!layer_transform_target(C, target, &reason)) {
+  if (!layer_transform_targets(C, targets, &reason)) {
     return false;
   }
+  const TransformTarget &target = targets[0];
   const SpaceImage *sima = CTX_wm_space_image(C);
   if (sima->around == V3D_AROUND_CURSOR) {
     copy_v2_v2(r_pivot, sima->cursor);
+  }
+  else if (targets.size() > 1) {
+    /* BFA - paint layers (round 11): the centre of the box of all the layers (the pivot the transform uses; the mean of the
+     * layer centres for the median point). */
+    float lo[2], hi[2];
+    layer_targets_bounds(targets, lo, hi);
+    r_pivot[0] = 0.5f * (lo[0] + hi[0]) / target.canvas_size[0];
+    r_pivot[1] = 0.5f * (lo[1] + hi[1]) / target.canvas_size[1];
+    if (sima->around == V3D_AROUND_CENTER_MEDIAN) {
+      float sum[2] = {0.0f, 0.0f};
+      for (const TransformTarget &t : targets) {
+        sum[0] += 0.5f * t.layer_size[0] + t.offset[0];
+        sum[1] += 0.5f * t.layer_size[1] + t.offset[1];
+      }
+      r_pivot[0] = sum[0] / float(targets.size()) / target.canvas_size[0];
+      r_pivot[1] = sum[1] / float(targets.size()) / target.canvas_size[1];
+    }
+    /* BFA - end */
   }
   else {
     r_pivot[0] = (0.5f * target.layer_size[0] + target.offset[0]) / target.canvas_size[0];
@@ -1237,6 +1265,19 @@ bool layer_gizmo2d_bounds(const bContext *C, float r_min[2], float r_max[2])
 {
   TransformTarget target;
   const char *reason = nullptr;
+  /* BFA - paint layers (round 11): several layers: the axis aligned box of all of them (UV units). */
+  Vector<TransformTarget> targets;
+  if (layer_transform_targets(C, targets, &reason) && targets.size() > 1) {
+    float lo[2], hi[2];
+    layer_targets_bounds(targets, lo, hi);
+    r_min[0] = lo[0] / targets[0].canvas_size[0];
+    r_min[1] = lo[1] / targets[0].canvas_size[1];
+    r_max[0] = hi[0] / targets[0].canvas_size[0];
+    r_max[1] = hi[1] / targets[0].canvas_size[1];
+    return true;
+  }
+  reason = nullptr;
+  /* BFA - end */
   if (!layer_transform_target(C, target, &reason)) {
     return false;
   }
@@ -1487,6 +1528,107 @@ static void selection_clear(Stack &st)
   for (Layer &l : st.layers) {
     l.selected = false;
   }
+}
+/* BFA - end */
+
+/* BFA - paint layers (round 11, step 3b): see ED_image_bfa_layers.hh. Placed after #in_selection. */
+bool layer_transform_targets(const bContext *C,
+                             Vector<TransformTarget> &r_targets,
+                             const char **r_reason,
+                             const bool with_desc)
+{
+  *r_reason = nullptr;
+  SpaceImage *sima = CTX_wm_space_image(C);
+  Image *flat = sima ? ED_space_image(sima) : nullptr;
+  Stack st;
+  if (!layer_transform_context(C) || flat == nullptr || !stack_read(flat, st) || st.active < 0 ||
+      st.active >= int(st.layers.size()))
+  {
+    TransformTarget one;
+    if (!layer_transform_target(C, one, r_reason, with_desc)) {
+      return false;
+    }
+    r_targets.append(one);
+    return true;
+  }
+  int in_sel = 0;
+  for (const int64_t i : st.layers.index_range()) {
+    in_sel += in_selection(st, int(i)) ? 1 : 0;
+  }
+  if (in_sel <= 1 && !st.layers[st.active].is_group) {
+    TransformTarget one;
+    if (!layer_transform_target(C, one, r_reason, with_desc)) {
+      return false;
+    }
+    r_targets.append(one);
+    return true;
+  }
+  if (ID_IS_LINKED(&flat->id)) {
+    *r_reason = "The image is linked";
+    return false;
+  }
+  const Vector<EffectiveParams> eff = st.effective_params();
+  int fw, fh;
+  bool f_float;
+  if (!px_size_of(flat, fw, fh, f_float)) {
+    *r_reason = "The image has no pixels";
+    return false;
+  }
+  std::shared_ptr<LayerDesc> desc = with_desc ? desc_copy(flat) : nullptr;
+  for (const int r : selection_roots(st)) {
+    for (int k = st.node_begin(r); k <= r; k++) {
+      const Layer &l = st.layers[k];
+      int lw, lh;
+      bool l_float;
+      if (l.is_group || l.image == nullptr || l.image == flat || eff[k].locked || !eff[k].visible ||
+          !px_size_of(l.image, lw, lh, l_float))
+      {
+        continue;
+      }
+      TransformTarget t;
+      t.flat = flat;
+      t.index = k;
+      t.idp = layer_group_at(flat, k);
+      t.layer_size[0] = float(lw);
+      t.layer_size[1] = float(lh);
+      t.canvas_size[0] = float(fw);
+      t.canvas_size[1] = float(fh);
+      t.offset[0] = l.offset_x;
+      t.offset[1] = l.offset_y;
+      t.scale[0] = l.scale;
+      t.scale[1] = l.scale_y;
+      t.rotation = l.rotation;
+      t.desc_before = desc;
+      if (t.idp != nullptr) {
+        r_targets.append(t);
+      }
+    }
+  }
+  if (r_targets.is_empty()) {
+    *r_reason = "No visible, unlocked layer in the selection";
+    return false;
+  }
+  return true;
+}
+
+bool layer_targets_bounds(const Vector<TransformTarget> &targets, float r_min[2], float r_max[2])
+{
+  if (targets.is_empty()) {
+    return false;
+  }
+  r_min[0] = r_min[1] = 1e30f;
+  r_max[0] = r_max[1] = -1e30f;
+  for (const TransformTarget &t : targets) {
+    float p[4][2];
+    layer_transform_corners(t, p);
+    for (int j = 0; j < 4; j++) {
+      for (int a = 0; a < 2; a++) {
+        r_min[a] = std::min(r_min[a], p[j][a]);
+        r_max[a] = std::max(r_max[a], p[j][a]);
+      }
+    }
+  }
+  return true;
 }
 /* BFA - end */
 
@@ -3240,16 +3382,150 @@ static bool apply_core(ReportList *reports, OpCtx &c, const int i)
   return true;
 }
 
+/* BFA - paint layers (round 11, step 3a): the layers the transform operators act on. With an explicit `index`, or when the
+ * selected set is one entry (the active layer alone: every single-layer behaviour, report and test stays as it was), that
+ * entry. With several selected entries: every unlocked layer of the selected set, a selected group giving all its layers
+ * (nested groups included), locked layers (themselves or through a group) and layers without an image left out without a
+ * report. Ascending storage order, no duplicates. Lost: the transform operators act on the active layer only. */
+static bool transform_targets(wmOperator *op, const OpCtx &c, Vector<int> &r_targets)
+{
+  const int idx = RNA_struct_find_property(op->ptr, "index") ? RNA_int_get(op->ptr, "index") : -1;
+  int in_sel = 0;
+  for (const int64_t i : c.st.layers.index_range()) {
+    in_sel += in_selection(c.st, int(i)) ? 1 : 0;
+  }
+  int single = idx;
+  /* the active layer alone is the single-layer case, unless it is a group (a group gives its layers) */
+  if (single < 0 && in_sel <= 1 && !c.st.layers[c.st.active].is_group) {
+    single = c.st.active;
+  }
+  if (single >= 0) {
+    if (single >= int(c.st.layers.size())) {
+      BKE_report(op->reports, RPT_ERROR, "Layer index out of range");
+      return false;
+    }
+    if (!transform_target_ok(op, c, single)) {
+      return false;
+    }
+    r_targets.append(single);
+    return true;
+  }
+  const Vector<EffectiveParams> eff = c.st.effective_params();
+  std::vector<char> take(c.st.layers.size(), 0);
+  for (const int r : selection_roots(c.st)) {
+    for (int k = c.st.node_begin(r); k <= r; k++) {
+      const Layer &l = c.st.layers[k];
+      if (!l.is_group && l.image != nullptr && l.image != c.flat && !eff[k].locked) {
+        take[k] = 1;
+      }
+    }
+  }
+  for (const int64_t k : c.st.layers.index_range()) {
+    if (take[k]) {
+      r_targets.append(int(k));
+    }
+  }
+  if (r_targets.is_empty()) {
+    BKE_report(op->reports, RPT_ERROR, "No unlocked layer in the selection");
+    return false;
+  }
+  return true;
+}
+
+/** The four corners of the layer as placed on the canvas (canvas pixels): the layer's own rectangle, scaled about its centre
+ * by scale / scale_y in its own axes, turned by its rotation, moved by its offset. False when the layer has no pixels. */
+static bool layer_placed_corners(const OpCtx &c, const Layer &e, float r_corners[4][2])
+{
+  int lw, lh;
+  bool l_float;
+  if (!image_size_type(e.image, lw, lh, l_float)) {
+    return false;
+  }
+  const float cx = 0.5f * float(lw) + e.offset_x, cy = 0.5f * float(lh) + e.offset_y;
+  const float hw = 0.5f * float(lw) * e.scale, hh = 0.5f * float(lh) * e.scale_y;
+  const float co = std::cos(e.rotation), si = std::sin(e.rotation);
+  const float sx[4] = {-1.0f, 1.0f, 1.0f, -1.0f}, sy[4] = {-1.0f, -1.0f, 1.0f, 1.0f};
+  for (int k = 0; k < 4; k++) {
+    const float x = sx[k] * hw, y = sy[k] * hh;
+    r_corners[k][0] = cx + co * x - si * y;
+    r_corners[k][1] = cy + si * x + co * y;
+  }
+  UNUSED_VARS(c);
+  return true;
+}
+
+/** Centre of the axis-aligned bounding box of the placed layers \a targets (canvas pixels). For one layer this is its own
+ * centre (the rectangle is symmetric). False when a layer has no pixels. */
+static bool targets_bbox_center(const OpCtx &c, const Vector<int> &targets, float r_center[2])
+{
+  float lo[2] = {1e30f, 1e30f}, hi[2] = {-1e30f, -1e30f};
+  for (const int k : targets) {
+    float p[4][2];
+    if (!layer_placed_corners(c, c.st.layers[k], p)) {
+      return false;
+    }
+    for (int j = 0; j < 4; j++) {
+      for (int a = 0; a < 2; a++) {
+        lo[a] = std::min(lo[a], p[j][a]);
+        hi[a] = std::max(hi[a], p[j][a]);
+      }
+    }
+  }
+  r_center[0] = 0.5f * (lo[0] + hi[0]);
+  r_center[1] = 0.5f * (lo[1] + hi[1]);
+  return true;
+}
+
+/** Whether #apply_core can and must run on layer \a k: it has a transform, another size or a shared image, and both images
+ * are of the same kind (byte / float). Several layers are checked first so a refusal changes nothing. */
+static bool apply_needed(const OpCtx &c, const int k, bool &r_possible)
+{
+  const Layer &e = c.st.layers[k];
+  int fw, fh, lw, lh;
+  bool f_float, l_float;
+  r_possible = image_size_type(c.flat, fw, fh, f_float) && image_size_type(e.image, lw, lh, l_float) &&
+               f_float == l_float;
+  return e.has_transform() || lw != fw || lh != fh || layer_image_shared(c, k);
+}
+/* BFA - end */
+
 static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+  Vector<int> targets;
+  if (!op_begin(C, op, c, true) || !transform_targets(op, c, targets)) {
     return OPERATOR_CANCELLED;
   }
-  if (!apply_core(op->reports, c, i)) {
+  if (targets.size() == 1) {
+    if (!apply_core(op->reports, c, targets[0])) {
+      return OPERATOR_CANCELLED;
+    }
+    return op_finish(C, op, c, true);
+  }
+  /* BFA - paint layers (round 11): every selected unlocked layer in one step; layers with nothing to apply are skipped. */
+  Vector<int> todo;
+  for (const int k : targets) {
+    bool possible;
+    if (apply_needed(c, k, possible)) {
+      if (!possible) {
+        BKE_report(op->reports,
+                   RPT_ERROR,
+                   ("Layer '" + c.st.layers[k].name + "' cannot be resampled (8-bit layer in a float image or the other way round)").c_str());
+        return OPERATOR_CANCELLED;
+      }
+      todo.append(k);
+    }
+  }
+  if (todo.is_empty()) {
+    BKE_report(op->reports, RPT_INFO, "None of the selected layers has a transform to apply");
     return OPERATOR_CANCELLED;
   }
+  for (const int k : todo) {
+    if (!apply_core(op->reports, c, k)) {
+      return OPERATOR_CANCELLED;
+    }
+  }
+  /* BFA - end */
   return op_finish(C, op, c, true);
 }
 
@@ -3303,6 +3579,50 @@ static bool auto_apply_active(bContext *C, OpCtx &c, const std::shared_ptr<Layer
   return true;
 }
 
+/** BFA - paint layers (round 11): Auto Apply of every transformed layer of \a idps (several layers of one flat), recorded in
+ * \a c.undo. Same contract as #auto_apply_active: false when nothing was applied. */
+static bool auto_apply_layers(bContext *C,
+                              OpCtx &c,
+                              const std::shared_ptr<LayerDesc> &before,
+                              const Vector<TransformTarget> &targets)
+{
+  SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr) {
+    return false;
+  }
+  c.bmain = CTX_data_main(C);
+  c.flat = ED_space_image(sima);
+  if (c.flat == nullptr || !stack_read(c.flat, c.st)) {
+    return false;
+  }
+  ReportList *reports = CTX_wm_reports(C);
+  bool any = false;
+  for (const TransformTarget &t : targets) {
+    const int k = layer_index_of_group(c.flat, t.idp);
+    if (k < 0 || k >= int(c.st.layers.size()) || !c.st.layers[k].has_transform()) {
+      continue;
+    }
+    if (!apply_core(reports, c, k)) {
+      BKE_report(reports, RPT_WARNING, "Auto Apply: a transform was kept as it is, it could not be applied");
+      continue;
+    }
+    any = true;
+  }
+  if (!any) {
+    return false;
+  }
+  stack_write(c.flat, c.st);
+  mark_out_of_date(c.flat);
+  DEG_id_tag_update(&c.flat->id, 0);
+  WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
+  request_lazy_refresh(C);
+  c.undo.desc_flat = c.flat->id.name + 2;
+  c.undo.flat_uid = c.flat->id.session_uid;
+  c.undo.desc_before = before;
+  return true;
+}
+/* BFA - end */
+
 /** Whether the transform operator that runs now will make a generic undo push when it ends (see
  * #layer_transform_operator_note). */
 static bool g_transform_op_pushes = false;
@@ -3343,6 +3663,55 @@ void layer_transform_complete(bContext *C, const char *name, const TransformTarg
   push_step(C, name, impl, caller_pushes);
 }
 
+/* BFA - paint layers (round 11): the several-layer form of #layer_transform_complete (same push rules, one step). */
+void layer_transform_complete_multi(bContext *C, const char *name, const Vector<TransformTarget> &targets)
+{
+  if (targets.is_empty()) {
+    return;
+  }
+  UndoStack *ustack = ED_undo_stack_get();
+  const wmWindowManager *wm = CTX_wm_manager(C);
+  const bool caller_pushes = g_transform_op_pushes && wm != nullptr && wm->op_undo_depth <= 1;
+  g_transform_op_pushes = false;
+  OpCtx c;
+  const TransformTarget &first = targets[0];
+  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, first.desc_before, targets);
+  if (ustack == nullptr || ustack->step_init != nullptr) {
+    return;
+  }
+  Impl impl = applied ? std::move(c.undo) : Impl();
+  if (!applied) {
+    impl.desc_flat = first.flat ? first.flat->id.name + 2 : "";
+    impl.flat_uid = first.flat ? first.flat->id.session_uid : 0;
+    impl.desc_before = first.desc_before;
+  }
+  push_step(C, name, impl, caller_pushes);
+}
+/* BFA - end */
+
+/* BFA - paint layers (round 11): the cage drag of several layers ended (confirm): one step, its own visible follower. */
+void layer_gizmo_complete_multi(bContext *C, const char *name, const Vector<TransformTarget> &targets)
+{
+  if (targets.is_empty()) {
+    return;
+  }
+  UndoStack *ustack = ED_undo_stack_get();
+  OpCtx c;
+  const TransformTarget &first = targets[0];
+  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, first.desc_before, targets);
+  if (ustack == nullptr || ustack->step_init != nullptr) {
+    return;
+  }
+  Impl impl = applied ? std::move(c.undo) : Impl();
+  if (!applied) {
+    impl.desc_flat = first.flat ? first.flat->id.name + 2 : "";
+    impl.flat_uid = first.flat ? first.flat->id.session_uid : 0;
+    impl.desc_before = first.desc_before;
+  }
+  push_step(C, name, impl, false);
+}
+/* BFA - end */
+
 /** The cage drag ended (confirm): the same step, with its own visible follower (no operator pushes one). */
 void layer_gizmo_complete(bContext *C, const char *name, const TransformTarget &target)
 {
@@ -3367,18 +3736,30 @@ void layer_gizmo_complete(bContext *C, const char *name, const TransformTarget &
 static wmOperatorStatus layer_transform_clear_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+  Vector<int> targets;
+  if (!op_begin(C, op, c, true) || !transform_targets(op, c, targets)) {
     return OPERATOR_CANCELLED;
   }
-  Layer &e = c.st.layers[i];
-  if (!e.has_transform()) {
-    BKE_report(op->reports, RPT_INFO, "The layer has no transform to clear");
+  /* BFA - paint layers (round 11): every selected unlocked layer that has a transform. */
+  bool any = false;
+  for (const int i : targets) {
+    Layer &e = c.st.layers[i];
+    if (!e.has_transform()) {
+      continue;
+    }
+    any = true;
+    e.offset_x = e.offset_y = 0.0f;
+    e.scale = e.scale_y = 1.0f;
+    e.rotation = 0.0f;
+  }
+  if (!any) {
+    BKE_report(op->reports,
+               RPT_INFO,
+               targets.size() == 1 ? "The layer has no transform to clear" :
+                                     "None of the selected layers has a transform to clear");
     return OPERATOR_CANCELLED;
   }
-  e.offset_x = e.offset_y = 0.0f;
-  e.scale = e.scale_y = 1.0f;
-  e.rotation = 0.0f;
+  /* BFA - end */
   return op_finish(C, op, c, true);
 }
 
@@ -3390,20 +3771,35 @@ enum {
   LAYER_FIT_STRETCH = 3,
 };
 
+static bool fit_one_layer(wmOperator *op, OpCtx &c, int i);
+
 /** Place the layer on the canvas by offset and scale only (no resample). The rotation is kept. */
 static wmOperatorStatus layer_fit_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+  Vector<int> targets;
+  if (!op_begin(C, op, c, true) || !transform_targets(op, c, targets)) {
     return OPERATOR_CANCELLED;
   }
+  /* BFA - paint layers (round 11): each selected unlocked layer is fitted against the canvas on its own. */
+  for (const int i : targets) {
+    if (!fit_one_layer(op, c, i)) {
+      return OPERATOR_CANCELLED;
+    }
+  }
+  /* BFA - end */
+  return op_finish(C, op, c, true);
+}
+
+/** Fit / Fill / Stretch / Center of one layer (the body of the single-layer operator). */
+static bool fit_one_layer(wmOperator *op, OpCtx &c, const int i)
+{
   Layer &e = c.st.layers[i];
   int fw, fh, lw, lh;
   bool f_float, l_float;
   if (!image_size_type(c.flat, fw, fh, f_float) || !image_size_type(e.image, lw, lh, l_float)) {
     BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
-    return OPERATOR_CANCELLED;
+    return false;
   }
   /* The layer keeps its rotation. Fit and Fill use the bounding box of the rotated layer, so a
    * turned layer still lies inside (Fit) or covers (Fill) the canvas; Center keeps scale and
@@ -3436,7 +3832,7 @@ static wmOperatorStatus layer_fit_exec(bContext *C, wmOperator *op)
   e.offset_y = 0.5f * float(fh - lh);
   e.scale = math::clamp(scale, 1e-3f, 1e3f);
   e.scale_y = math::clamp(scale_y, 1e-3f, 1e3f);
-  return op_finish(C, op, c, true);
+  return true;
 }
 
 /** Place the 2D cursor with the mouse (Alt+RMB) in View mode of a layered image. A BFA operator of its own,
@@ -3484,8 +3880,8 @@ static bool bfa_cursor_set_poll(bContext *C)
 static wmOperatorStatus layer_to_cursor_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+  Vector<int> targets;
+  if (!op_begin(C, op, c, true) || !transform_targets(op, c, targets)) {
     return OPERATOR_CANCELLED;
   }
   const SpaceImage *sima = CTX_wm_space_image(C);
@@ -3493,6 +3889,26 @@ static wmOperatorStatus layer_to_cursor_exec(bContext *C, wmOperator *op)
     BKE_report(op->reports, RPT_ERROR, "The 2D cursor belongs to an Image Editor");
     return OPERATOR_CANCELLED;
   }
+  /* BFA - paint layers (round 11): with several layers the CENTRE OF THEIR BOUNDING BOX goes onto the cursor, the layers
+   * keep their places relative to each other (a layer on its own: its own centre, as before). Lost: one layer only. */
+  if (targets.size() > 1) {
+    int fw, fh;
+    bool f_float;
+    float center[2];
+    if (!image_size_type(c.flat, fw, fh, f_float) || !targets_bbox_center(c, targets, center)) {
+      BKE_report(op->reports, RPT_ERROR, "The image has no pixels");
+      return OPERATOR_CANCELLED;
+    }
+    const float dx = sima->cursor[0] * float(fw) - center[0];
+    const float dy = sima->cursor[1] * float(fh) - center[1];
+    for (const int k : targets) {
+      c.st.layers[k].offset_x += dx;
+      c.st.layers[k].offset_y += dy;
+    }
+    return op_finish(C, op, c, true);
+  }
+  const int i = targets[0];
+  /* BFA - end */
   Layer &e = c.st.layers[i];
   int fw, fh, lw, lh;
   bool f_float, l_float;
@@ -3534,15 +3950,30 @@ static wmOperatorStatus layer_cursor_to_layer_exec(bContext *C, wmOperator *op)
 
 /** Mirror the pixels of the layer image about the vertical or horizontal axis through its centre.
  * The picture shows a flip on the canvas axes: a rotated layer turns the other way. */
+static bool flip_one_layer(wmOperator *op, OpCtx &c, int i, bool horizontal);
+
 static wmOperatorStatus layer_flip_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
-  int i;
-  if (!op_begin(C, op, c, true) || !layer_index(op, c, i) || !transform_target_ok(op, c, i)) {
+  Vector<int> targets;
+  if (!op_begin(C, op, c, true) || !transform_targets(op, c, targets)) {
     return OPERATOR_CANCELLED;
   }
-  Layer &e = c.st.layers[i];
   const bool horizontal = RNA_enum_get(op->ptr, "direction") == 0;
+  /* BFA - paint layers (round 11): every selected unlocked layer is flipped about its own centre, in one step. */
+  for (const int i : targets) {
+    if (!flip_one_layer(op, c, i, horizontal)) {
+      return OPERATOR_CANCELLED;
+    }
+  }
+  /* BFA - end */
+  return op_finish(C, op, c, true);
+}
+
+/** Flip of one layer (the body of the single-layer operator). */
+static bool flip_one_layer(wmOperator *op, OpCtx &c, const int i, const bool horizontal)
+{
+  Layer &e = c.st.layers[i];
   /* Copy on write: a layer image another layer or painting uses is not flipped in place, this
    * stack gets a flipped copy (see layer_transform_apply_exec). */
   Image *target = e.image;
@@ -3558,7 +3989,7 @@ static wmOperatorStatus layer_flip_exec(bContext *C, wmOperator *op)
         BKE_id_delete(c.bmain, fresh);
       }
       BKE_report(op->reports, RPT_ERROR, err ? err : "Cannot copy the layer");
-      return OPERATOR_CANCELLED;
+      return false;
     }
     c.undo.add_created(fresh);
     e.image = fresh;
@@ -3572,10 +4003,10 @@ static wmOperatorStatus layer_flip_exec(bContext *C, wmOperator *op)
   }
   if (!flip_pixels(target, horizontal)) {
     BKE_report(op->reports, RPT_ERROR, "The layer has no pixels");
-    return OPERATOR_CANCELLED;
+    return false;
   }
   e.rotation = -e.rotation;
-  return op_finish(C, op, c, true);
+  return true;
 }
 
 /** \} */
