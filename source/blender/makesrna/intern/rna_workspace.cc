@@ -158,7 +158,7 @@ static bToolRef *rna_WorkSpace_tools_from_space_sequencer(WorkSpace *workspace,
   key.mode = mode;
   return rna_WorkSpace_tools_from_tkey(workspace, &key, create);
 }
-
+/* bfa added tool editors */
 static bToolRef *rna_WorkSpace_tools_from_space_graph(WorkSpace *workspace, bool create)
 {
   bToolKey key{};
@@ -449,7 +449,7 @@ static void rna_def_workspace_tools(BlenderRNA *brna, PropertyRNA *cprop)
   /* return type */
   parm = RNA_def_pointer(func, "result", "WorkSpaceTool", "", "");
   RNA_def_function_return(func, parm);
-
+  /* bfa added tool editors */
   func = RNA_def_function(srna, "from_space_graph", "rna_WorkSpace_tools_from_space_graph");
   RNA_def_function_ui_description(func, "");
   RNA_def_boolean(func, "create", false, "Create", "");

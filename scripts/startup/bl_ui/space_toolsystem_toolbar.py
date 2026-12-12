@@ -3745,6 +3745,7 @@ class _defs_sequencer_select:
             draw_cursor=draw_cursor,
         )
 
+# bfa added tool editors - graph editor
 class _defs_anim_select:
     @staticmethod
     def _mode_row(layout, props):
@@ -3827,53 +3828,6 @@ class _defs_graph_transform:
             # No keymap default action, only for gizmo!
         )
 
-class GRAPH_PT_tools_active(ToolSelectPanelHelper, Panel):
-    bl_space_type = 'GRAPH_EDITOR'
-    bl_region_type = 'TOOLS'
-    bl_label = "Tools"  # not visible
-    bl_category = "Tools"
-    bl_options = {'HIDE_BG'}
-
-    # Satisfy the `ToolSelectPanelHelper` API.
-    keymap_prefix = "Graph Editor Tool:"
-
-    # Default group to use as a fallback.
-    tool_fallback_id = "builtin.select"
-
-    @classmethod
-    def tools_from_context(cls, context, mode=None):
-        for item in cls._tools[None]:
-            if not (type(item) is ToolDef) and callable(item):
-                yield from item(context)
-            else:
-                yield item
-
-    @classmethod
-    def tools_all(cls):
-        yield from cls._tools.items()
-
-    _tools_transform = (
-        _defs_graph_transform.translate,
-        _defs_graph_transform.rotate,
-        _defs_graph_transform.scale,
-        _defs_graph_transform.transform,
-    )
-
-    _tools_select = (
-        (
-            _defs_anim_select.select(),
-            _defs_anim_select.box("graph.select_box"),
-        ),
-    )
-
-    # Graph Editor doesn't use modes to pick tools, so the key is always None.
-    _tools = {
-        None: [
-            *_tools_select,
-            None,
-            # *_tools_transform,
-        ],
-    }
 # ------------------------------------------------- Image editor  -------------------------------------------------------
 
 class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
@@ -4639,13 +4593,60 @@ class SEQUENCER_PT_tools_active(ToolSelectPanelHelper, Panel):
         ],
     }
 
+class GRAPH_PT_tools_active(ToolSelectPanelHelper, Panel):
+    bl_space_type = 'GRAPH_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_label = "Tools"  # not visible
+    bl_category = "Tools"
+    bl_options = {'HIDE_BG'}
+
+    # Satisfy the `ToolSelectPanelHelper` API.
+    keymap_prefix = "Graph Editor Tool:"
+
+    # Default group to use as a fallback.
+    tool_fallback_id = "builtin.select"
+
+    @classmethod
+    def tools_from_context(cls, context, mode=None):
+        for item in cls._tools[None]:
+            if not (type(item) is ToolDef) and callable(item):
+                yield from item(context)
+            else:
+                yield item
+
+    @classmethod
+    def tools_all(cls):
+        yield from cls._tools.items()
+
+    _tools_transform = (
+        _defs_graph_transform.translate,
+        _defs_graph_transform.rotate,
+        _defs_graph_transform.scale,
+        _defs_graph_transform.transform,
+    )
+
+    _tools_select = (
+        (
+            _defs_anim_select.select(),
+            _defs_anim_select.box("graph.select_box"),
+        ),
+    )
+
+    # Graph Editor doesn't use modes to pick tools, so the key is always None.
+    _tools = {
+        None: [
+            *_tools_select,
+            None,
+            # *_tools_transform,
+        ],
+    }
 
 classes = (
     IMAGE_PT_tools_active,
     NODE_PT_tools_active,
     VIEW3D_PT_tools_active,
     SEQUENCER_PT_tools_active,
-    GRAPH_PT_tools_active,
+    GRAPH_PT_tools_active, # bfa added tool editors
 )
 
 if __name__ == "__main__":  # only for live edit.

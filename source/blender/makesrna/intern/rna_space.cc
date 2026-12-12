@@ -8017,12 +8017,12 @@ static void rna_def_space_graph(BlenderRNA *brna)
   srna = RNA_def_struct(brna, "SpaceGraphEditor", "Space");
   RNA_def_struct_sdna(srna, "SpaceGraph");
   RNA_def_struct_ui_text(srna, "Space Graph Editor", "Graph Editor space data");
-
+  
   rna_def_space_generic_show_region_toggles(srna,
                                             (1 << RGN_TYPE_FOOTER) | (1 << RGN_TYPE_UI) |
-                                                (1 << RGN_TYPE_TOOLS) | (1 << RGN_TYPE_HUD) |
-                                                (1 << RGN_TYPE_CHANNELS));
-  /* mode */
+                                                (1 << RGN_TYPE_HUD) | (1 << RGN_TYPE_CHANNELS)
+                                                | (1 << RGN_TYPE_TOOLS)); /* bfa added tool editors */
+  /* mode */ 
   prop = RNA_def_property(srna, "mode", PROP_ENUM, PROP_NONE);
   RNA_def_property_enum_sdna(prop, nullptr, "mode");
   RNA_def_property_enum_items(prop, rna_enum_space_graph_mode_items);

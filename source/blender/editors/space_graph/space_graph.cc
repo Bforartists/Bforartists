@@ -99,7 +99,7 @@ static SpaceLink *graph_create(const ScrArea * /*area*/, const Scene *scene)
   region->alignment = (U.uiflag & USER_HEADER_BOTTOM) ? RGN_ALIGN_TOP : RGN_ALIGN_BOTTOM;
   region->flag = RGN_FLAG_HIDDEN;
 
-  /* bfa tools */
+  /* bfa added tool editors */
   region = BKE_area_region_new();
   BLI_addtail(&sipo->regionbase, region);
   region->regiontype = RGN_TYPE_TOOLS;
@@ -198,7 +198,7 @@ static SpaceLink *graph_duplicate(SpaceLink *sl)
 
   return reinterpret_cast<SpaceLink *>(dupli_ge);
 }
-
+/* bfa added tool editors */
 static void graph_tools_region_init(wmWindowManager *wm, ARegion *region)
 {
   ED_region_panels_init(wm, region);
@@ -1174,13 +1174,13 @@ void ED_spacetype_ipo()
 
   BLI_addhead(&st->regiontypes, art);
 
-  /* regions: tools */
+  /* bfa added tool editors - regions: tools */
   art = MEM_new_zeroed<ARegionType>("spacetype graphedit tools region");
   art->regionid = RGN_TYPE_TOOLS;
   art->prefsizex = int(UI_TOOLBAR_WIDTH);
   art->prefsizey = 50;
   art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES | ED_KEYMAP_HEADER;
-  art->listener = graph_region_listener; /* ⚠ use the listener your Graph UI region uses */
+  art->listener = graph_region_listener;
   art->message_subscribe = ED_region_generic_tools_region_message_subscribe;
   art->snap_size = ED_region_generic_tools_region_snap_size;
   art->init = graph_tools_region_init;
