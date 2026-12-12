@@ -1,0 +1,7 @@
+# RK1 hands-on set: sha256 of the files to copy, and of the v6.5 originals they replace
+278e1b59048f117a0c1db85ee7bf671857a775a09c470657ac5fb9e7f7185693 *code/solver/solve_puppet.py
+96f74632907048b758256cdf1b864be09d9e14d694688a70459bbefaa769bcbc *code/solver/solve_priority.py
+db35c389cca8c52e3d80d014df6430de36849c079d95ad0f2dcdac755d2e04a4 *launch_user_window.ps1
+# originals (v6_5_window = v6_4_window solver, same hash):
+92848a77357d1059c2e514ebdb31b8395f76ac76705a00643d6c254d6d49453f *window/v6_5/code/solver/solve_puppet.py
+39a2102eed349593977ce24733a4836d6648078440e0e14aecf44f3c6395fcea *window/v6_5/launch_user_window.ps1

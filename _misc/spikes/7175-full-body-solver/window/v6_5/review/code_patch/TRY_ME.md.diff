@@ -1,0 +1,33 @@
+--- TRY_ME.md	2026-12-11 08:59:39.897714700 -0500
++++ review/code_patch/TRY_ME.md	2026-12-11 09:21:30.311862100 -0500
+@@ -22,14 +22,18 @@
+ 
+ Drawing and settings only: the solver, the pins and the contacts behave exactly as in v6.4. <!-- V65 -->
+ 
+-1. **Sizes.** The pin dot and the lock square are the same size now (about 11 px across at UI scale 1). The outer rotation ring and the outer lock outline are about 16 % smaller, with the same line weight. Everything scales with the UI scale (and the pixel size).
+-2. **Colours.** Pins (the dot AND the rotation ring): **orange** while only live, **ochre red** once recorded. Locks (the square AND the outline): **blue** while live, a **slightly purpler blue** once recorded. Only the shape tells location from rotation. The bone tints follow: blue = bone from a locked joint, orange = bone from a joint with a rotation pin.
+-3. **Hover and drag use your theme.** Pre-highlight (joint and skin section) = the theme's *selected* colour; the part you drag (line, dragged joint, dragged section) = the theme's *active* colour. Change the theme and the next redraw follows.
++1. **Sizes.** The pin dot and the lock square are the same size now (about 11 px across at UI scale 1). The outer rotation ring and the outer lock outline are about 16 % smaller, with the same line weight. Everything scales with the UI scale, which already contains your screen's pixel size (on a HiDPI screen the marks were twice too large before the review patch). <!-- RV65 (finding 3) -->
++2. **Colours.** Pins (the dot AND the rotation ring): **orange** while only live, **ochre red** once recorded. Locks (the square AND the outline): **blue** while live, a **slightly purpler, darker blue** once recorded (darker like the recorded pin, so the two stay apart also for colour-blind eyes). <!-- RV65 (finding 4) --> Only the shape tells location from rotation. The bone tints follow: blue = bone from a locked joint, orange = bone from a joint with a rotation pin.
++3. **Hover and drag use your theme.** Pre-highlight (joint and skin section) = the theme's *selected* colour; the part you drag (line, dragged joint, dragged section) = the theme's *active* colour. Change the theme and the next redraw follows. The colour shows as a soft glow around the joint; the joint dot itself stays white, so **a filled orange dot is always a pin** and an orange ring always a rotation pin. <!-- RV65 (finding 4) -->
+ 4. **Smooth edges.** Dots, rings and squares are drawn with a 1 px soft edge (no more jagged large marks).
+ 5. **Softer hover.** The joint and the skin section fade in (150 ms) and out (220 ms) together, with a lower peak. A 16 ms timer runs only while a fade moves; nothing redraws when idle.
+ 6. **Overlays > Puppet.** Pose Mode, the *Armature Overlays* popover (the pose icon next to Overlays), section **Puppet**: *Show gizmos* (master; the rest folds away when off), *Gizmo opacity*, *Show puppet skeleton*, *Highlight sections*, *Tint strength*, *Fade in*, *Fade out*, *Show contact labels*. The sidebar keeps the tool settings and one line: "Display settings: Overlays > Puppet".
++   * The section shows only on the puppet's armature, in Pose Mode, with the Puppet Pose tool. *Tint strength* greys out while *Highlight sections* is off. <!-- RV65 (finding 8) -->
++   * Blender's own **Overlays** switch (the main one in the header) now hides the puppet gizmos too, like the rig bones. <!-- RV65 (finding 6) -->
++   * *Show gizmos* off (or *Gizmo opacity* 0): nothing is drawn, but the tool still drags and pins. The status bar then ends with "(puppet gizmos hidden: Overlays > Puppet)", and the sidebar's Joint line still follows the mouse. <!-- RV65 (finding 9) -->
++   * These settings last for the session (all 3D views share them) and are back to their defaults at the next start; they are not saved in the file. <!-- RV65 (finding 11) -->
+ 
+-Please look at: do the dot and square read as one size? Is the hover now calm (try Fade in / out 0 and 400)? Is the orange hover too close to the orange pin (the theme's selected orange is close to the pin orange)? Does the Puppet section sit well in the Armature Overlays popover?
++Please look at: is the pin dot clearly **orange** (not yellow) and the lock square clearly **blue** (not sky blue)? Before the review patch a real viewport would have shown them much lighter (the pictures could not show it). <!-- RV65 (finding 1) --> Do the dot and square read as one size? Is the hover now calm (try Fade in / out 0 and 400)? Can you tell the hover glow from a pin at a glance? Is the recorded lock still blue enough for you? Does the Puppet section sit well in the Armature Overlays popover?
+ 
+ ## What changed since v6.3 (v6.4)
+ 
+@@ -78,6 +82,7 @@
+ * The edit rule only applies to keys you made inside a contact. A contact added later over old keys still overrides them (the status line tells you).
+ * The list of your edits lives in memory and in the rig object, so it is also in the autosave and in Save a copy. <!-- RV62 (finding 5) -->
+ * On a rig that already has other NLA tracks, Live works but the bake is refused with a message.
++* The joint hover only fades out while the mouse is over the 3D view. Move straight from a joint to the sidebar, the header or another editor, or switch tool or mode, and that joint stays highlighted until the mouse is back over the view (as in v6.4). <!-- RV65 (finding 12) -->
+ * The window shadows these keys while the tool is on: LMB double-click, Ctrl+LMB, Alt+LMB, P, O, L, J, U, X, C, and the right-button CLICK (Context Menu setting) or right-button PRESS (Pie Menu setting). <!-- V64 (item 1) -->
+ 
+ ## What to tell us

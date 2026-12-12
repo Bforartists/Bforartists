@@ -1,0 +1,13 @@
+{
+ "hover_halo_green_px_default_theme": 0,
+ "hover_halo_green_px_green_theme": 358,
+ "hover_core_pixel": [
+  0,
+  255,
+  0
+ ],
+ "drag_green_px_whole_image": 671,
+ "drag_green_px_at_dragged_joint": 389,
+ "drag_green_px_at_cross": 210,
+ "pass": true
+}

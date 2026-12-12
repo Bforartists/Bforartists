@@ -1,0 +1,4 @@
+exit 0 (rv65_plain_A)
+exit 0 (rv65_plain_B)
+exit 0 (rv65_rigify_B)
+exit 0 (rv65_rigify_A)

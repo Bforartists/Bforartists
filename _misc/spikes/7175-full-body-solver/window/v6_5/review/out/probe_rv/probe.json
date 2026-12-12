@@ -1,0 +1,34 @@
+{
+ "blend_before_text": "ALPHA",
+ "blend_after_blf_draw": "NONE",
+ "rgba8": {
+  "builtin_fill": [
+   255,
+   140,
+   0,
+   255
+  ],
+  "sdf_square": [
+   255,
+   140,
+   0,
+   255
+  ],
+  "sdf_ok": true
+ },
+ "srgb8_a8": {
+  "builtin_fill": [
+   255,
+   140,
+   0,
+   255
+  ],
+  "sdf_square": [
+   255,
+   140,
+   0,
+   255
+  ],
+  "sdf_ok": true
+ }
+}

@@ -1,0 +1,4 @@
+exit 0 (v65d_rigify_alt1)
+exit 0 (v64_rigify_alt1)
+exit 0 (v65d_rigify_alt2)
+exit 0 (v64_rigify_alt2)

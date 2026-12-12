@@ -1,0 +1,167 @@
+--- code/puppet_window.py	2026-12-11 08:55:19.920772800 -0500
++++ review/code_patch/puppet_window.py	2026-12-11 09:28:22.726695800 -0500
+@@ -75,7 +75,7 @@
+ # V63 (item 4c): ONE table for the colours of the pin and lock markers. "live" = only in the session (timeless), the native colour; "recorded" = keyed (a contact: it is in the animation), clearly shifted. A later native version maps these names to theme colours
+ # RV63 (finding 30): the colours the animator asked for: location pin orange -> red when recorded, rotation pin blue -> purple, the locks a third family, green -> dark green (cyan / teal would sit on the theme's pose bone colours 50c8ff / 8cffff, ORANGE vs the drag line was the old clash). CIEDE2000 live vs recorded: 26 to 34; closest marker pair 26.6 (tests: review/item34/out/colour)
+ # V65 (notes 2, 6, 7): TWO families, still ONE table. Pins (location dot AND rotation ring) share one pair: orange live -> ochre red recorded (earthy, less saturated than v6.3's 0.90,0.10,0.12). Locks (stop square AND rotation outline) share one pair: the v5 "stable" blue live -> a slightly purpler blue recorded (hue 223 -> 267 deg, still clearly blue). The SHAPE alone tells location from rotation and pin from lock. CIEDE2000 live vs recorded: pins 28, locks 16 (tests\p65\colour65.py)
+-_PIN_PAIR = (ORANGE, (0.76, 0.23, 0.10, 1.0)); _LOCK_PAIR = ((0.16, 0.38, 0.95, 1.0), (0.38, 0.20, 0.80, 1.0))  # V65 (notes 2, 6, 7): hue 223 -> 258 deg, CIEDE2000 15.0 from the live blue (a first try at hue 267 read as purple)
++_PIN_PAIR = (ORANGE, (0.76, 0.23, 0.10, 1.0)); _LOCK_PAIR = ((0.16, 0.38, 0.95, 1.0), (0.33, 0.17, 0.70, 1.0))  # V65 (notes 2, 6, 7): hue 223 -> 258 deg (a first try at hue 267 read as purple); RV65 (finding 4): recorded 0.38,0.20,0.80 -> 0.33,0.17,0.70: same hue, darker like the recorded pin. CIEDE2000 from the live blue 15.0 -> 17.8, deuteranopia 7.6 -> 12.1, protanopia 11.4 -> 16.1 (review/out/colour)
+ MARK_COLORS = dict(
+     pin_loc_live=_PIN_PAIR[0], pin_loc_recorded=_PIN_PAIR[1], pin_rot_live=_PIN_PAIR[0], pin_rot_recorded=_PIN_PAIR[1],           # V65 (note 2): the rotation ring is no longer blue / purple: same pair as the location dot
+     lock_stop_live=_LOCK_PAIR[0], lock_stop_recorded=_LOCK_PAIR[1], lock_rot_live=_LOCK_PAIR[0], lock_rot_recorded=_LOCK_PAIR[1])  # V65 (note 6): blue, not green
+@@ -84,6 +84,7 @@
+ V57.PIN_TINT = MARK_COLORS["pin_loc_live"][:3]; V57.LOCK_TINT = MARK_COLORS["lock_stop_live"][:3]  # RV63 (finding 31): the tint of the skin sections follows the same colours; V65: the hover and drag tints are set at every draw from the theme (theme_hover_drag), no constant here any more
+ V57.HOVER_ALPHA = 0.55   # V65 (note 8): peak alpha of the section hover tint 0.75 -> 0.55 (lower peak contrast: "too flashy")
+ HOVER_DISC_A = 0.16; HOVER_RING_A = 0.30; HOVER_DOT_GROW = 0.7   # V65 (note 8): peak of the joint hover: halo alpha 0.22 -> 0.16, thin ring 0.45 -> 0.30, the dot grows by 0.7 (was 1.2 radius units) instead of jumping
++HOVER_DISC_A = 0.28   # RV65 (finding 4): the joint core no longer turns orange (a filled orange dot = a pin), so the soft halo carries the theme colour alone: 0.16 read as brown; still below v6.4's peak contrast (review/out/g_*: hover)
+ FADE_STEPS = 16   # V65 (note 3 / 8): section alphas are quantised to 1/16 for the cached colour arrays (were 1/8: visible steps in a 150 ms fade)
+ _OP = [1.0]   # V65 (note 9): the "Gizmo opacity" of the current draw; every _fill / _lines / _sdf / _text multiplies its alpha by it (set at the start of each draw handler)
+ 
+@@ -777,8 +778,11 @@
+             if jn: C.active = jn
+             elif sec is not None: C.active = C.R.S.names[sec]  # V57 (A1): the sidebar shows the section's joint
+             if gizmos_visible(Pw): context.area.tag_redraw()  # V65 (note 9): master off / opacity 0: no redraw request (the sidebar's "Joint:" line still follows at its own redraw)
++            else:
++                for r_ in context.area.regions:
++                    if r_.type == 'UI': r_.tag_redraw()  # RV65 (finding 9): hidden gizmos: the 3D view stays quiet, but the sidebar's "Joint:" line keeps following the mouse (it froze)
+         if not C.status_set:
+-            context.workspace.status_text_set(TITLE + ":  " + hint_text(context)); C.status_set = True  # V64 (item 1): hint follows the Right-click setting
++            context.workspace.status_text_set(TITLE + ":  " + hint_text(context) + ("" if gizmos_visible(Pw) else "   (puppet gizmos hidden: Overlays > Puppet)")); C.status_set = True  # V64 (item 1): hint follows the Right-click setting; RV65 (finding 9): with hidden gizmos the tool still works, so the status bar says why nothing shows
+         return {'PASS_THROUGH'}
+ 
+ 
+@@ -1156,8 +1160,8 @@
+     contact_method: bpy.props.EnumProperty(name="Contact method (test)", items=[("AUTO", "Automatic", ""), ("KEYS", "In-between keys", ""), ("HOLDER", "IK holder", ""), ("RIG_IK", "Rig IK", "")], default="AUTO", options={'HIDDEN'}, update=lambda self, c: V60.set_force(self.contact_method))  # V59 (item 8): hidden, for the tests: the method is chosen by the tool, never by the animator
+     right_click: bpy.props.EnumProperty(name="Right-click", items=[("MENU", "Context Menu", "Right-click (press and release, no drag) on a joint or on the skin opens a drop-down menu at the mouse. A right press-and-drag is left to Bforartists (orbit)"),
+                                                                  ("PIE", "Pie Menu", "Right-click on a joint or on the skin opens the pie menu (as in v6.3). Right-drag is taken by the tool's press, so it does not orbit over a joint or the skin")], default=RMB_DEFAULT, update=_rmb_changed)  # RV64 (finding 4): update refreshes the status-line hint;  V64 (item 1): the animator's setting; a native version would put it in Preferences > Keymap (the tool's right-click entry) or in the tool's settings
+-    show_overlay: bpy.props.BoolProperty(name="Show gizmos", description="Show or hide every puppet gizmo: dots, marks, rings, labels, skin tints and highlights. Off: nothing is drawn and no redraw is requested", default=True)  # V65 (note 9): the old "Show overlay" is the master checkbox (same property, so the value is kept); shown in Overlays > Puppet
+-    gizmo_opacity: bpy.props.FloatProperty(name="Gizmo opacity", description="Opacity of every puppet gizmo: marks, labels, tints and highlights (1 = as designed, 0 = invisible)", default=1.0, min=0.0, max=1.0, subtype='FACTOR')  # V65 (note 9): multiplies the alpha of EVERY mark
++    show_overlay: bpy.props.BoolProperty(name="Show gizmos", description="Show or hide every puppet gizmo: dots, marks, rings, labels, skin tints and highlights. Off: nothing is drawn and no redraw is requested; the tool still drags and pins (the status bar says the gizmos are hidden)", default=True, update=_rmb_changed)  # V65 (note 9); RV65 (finding 9): update = the status bar hint is rewritten at the next mouse move: the old "Show overlay" is the master checkbox (same property, so the value is kept); shown in Overlays > Puppet
++    gizmo_opacity: bpy.props.FloatProperty(name="Gizmo opacity", description="Opacity of every puppet gizmo: marks, labels, tints and highlights (1 = as designed, 0 = invisible)", default=1.0, min=0.0, max=1.0, subtype='FACTOR', update=_rmb_changed)  # V65 (note 9): multiplies the alpha of EVERY mark; RV65 (finding 9): 0 = hidden, the status hint says so
+     show_contact_labels: bpy.props.BoolProperty(name="Show contact labels", description="Write the frame numbers (for example 12-30) next to joints that have a contact", default=True)  # V65 (note 9)
+     show_skeleton: bpy.props.BoolProperty(name="Show puppet skeleton", default=True)  # V65 (note 9): shown in Overlays > Puppet
+     hide_bones: bpy.props.BoolProperty(name="Hide rig bones while the tool is active", description="While the Puppet Pose tool is the active tool, hide the rig's own bones (and the other armatures) in the 3D view so only the puppet skeleton shows. Another tool gives them back, so the normal controls can be selected and posed. Only acts when Show puppet skeleton is on", default=True)  # V54
+@@ -1175,16 +1179,20 @@
+     bl_space_type = 'VIEW_3D'; bl_region_type = 'HEADER'; bl_parent_id = "VIEW3D_PT_overlay_bones"; bl_label = "Puppet"; bl_idname = "VIEW3D_PT_puppet_overlay"
+ 
+     @classmethod
+-    def poll(cls, context): return CORE.ready and context.mode == 'POSE'
++    def poll(cls, context):  # RV65 (finding 8): was Pose Mode of ANY armature with any tool: the section showed where the gizmos never draw. Now only where they draw: the puppet's armature in Pose Mode with the Puppet Pose tool
++        ob = getattr(context, "object", None)
++        return CORE.ready and context.mode == 'POSE' and ob is not None and ob.name == CORE.R.map["armature"] and tool_active(context)
+ 
+     def draw(self, context):
+         L = self.layout; P = context.window_manager.puppet_w5; ov = context.space_data.overlay if getattr(context.space_data, "overlay", None) else None
+         on = (ov.show_overlays if ov is not None else True)   # the overlays master of the popover greys the section as it greys its neighbours
+         col = L.column(); col.active = on
+-        row = col.row(); row.prop(P, "show_overlay")   # V65 (note 9): checkbox before its label (Bforartists layout), the master
++        sp_ = col.split(); sp_.row().prop(P, "show_overlay")   # V65 (note 9): checkbox before its label (Bforartists layout), the master
++        sp_.row(align=True).label(icon="DISCLOSURE_TRI_DOWN" if P.show_overlay else "DISCLOSURE_TRI_RIGHT")   # RV65 (finding 8): the Bforartists collapse pattern of the same popovers (space_view3d.py "Active Object", X-Ray): the triangle says the children are folded, not gone
+         if not P.show_overlay: return   # V65 (note 9): children collapse while the master is off (the disclosure pattern of the other BFA sections)
+         for nm in ("gizmo_opacity", "show_skeleton", "highlight_sections", "tint_strength", "fade_in_ms", "fade_out_ms", "show_contact_labels"):
+             row = col.row(); row.separator()   # V65 (note 9): the same one-step indent as "Show Bone X-Ray" under "Armature Overlays"
++            if nm == "tint_strength": row.active = bool(P.highlight_sections)   # RV65 (finding 8): a child greys under its OFF parent (house rule); the fades also drive the joint hover, so they stay active
+             if nm in ("gizmo_opacity", "tint_strength"): row.prop(P, nm, slider=True)
+             else: row.prop(P, nm)
+ 
+@@ -1304,7 +1312,7 @@
+     return _sh[name]
+ 
+ 
+-def _alpha_blend():  # V65 (note 9): blf text leaves the premultiplied blend mode on, so a panel drawn after a text with a lowered alpha came out LIGHT (render at opacity 0.5). Every fill and line sets the plain alpha blend first. Visible side effect at opacity 1: panels behind texts are a little darker than in v6.4 (their alpha 0.6 now means 0.6)
++def _alpha_blend():  # V65 (note 9): every fill and line sets the plain alpha blend first. RV65 (finding 2): blf.draw leaves blend NONE (blf_font.cc:361), not a premultiplied mode, so in v6.4 everything after the first text overwrote instead of blending; the "lighter / darker panels" were the alpha channel of the saved PNGs. In a 3D view the panels look as in v6.4 (out/blend: composite test)
+     try: gpu.state.blend_set('ALPHA')
+     except Exception: pass
+ 
+@@ -1331,7 +1339,9 @@
+     else if (u_kind < 2.5) sd = max(abs(q.x), abs(q.y)) - u_shape.z;                       // 2 square: half side z
+     else sd = abs(max(abs(q.x), abs(q.y)) - u_shape.z) - 0.5 * u_shape.w;                  // 3 square outline: half side z (line centre), width w
+     float cov = smoothstep(0.0, 1.0, 0.5 - sd);                                            // 1 px smooth edge
+-    FragColor = vec4(u_color.rgb, u_color.a * cov);
++    vec4 c = vec4(u_color.rgb, u_color.a * cov); vec3 s = max(c.rgb, vec3(0.0));
++    if (srgbTarget) c.rgb = mix(s / 12.92, pow((s + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), s));  // RV65 (finding 1): the 3D view's overlay buffer is sRGB (SRGBA_8_8_8_8): the colour must go out linear, as built-in shaders do (gpu_shader_python_colorspace_lib.glsl), or ff8c00 shows as ffc400. Blender sets srgbTarget at bind; false (no-op) on an RGBA8 target
++    FragColor = c;
+ }"""
+ _sdf = {"sh": None, "batch": None, "ok": None, "n": 0}
+ 
+@@ -1341,7 +1351,7 @@
+     if _sdf["ok"] is None:
+         try:
+             info = gpu.types.GPUShaderCreateInfo(); iface = gpu.types.GPUStageInterfaceInfo("puppet_sdf_iface"); iface.smooth('VEC2', "v_p")
+-            info.push_constant('MAT4', "u_mvp"); info.push_constant('VEC4', "u_color"); info.push_constant('VEC4', "u_shape"); info.push_constant('FLOAT', "u_kind"); info.push_constant('FLOAT', "u_ext")
++            info.push_constant('MAT4', "u_mvp"); info.push_constant('VEC4', "u_color"); info.push_constant('VEC4', "u_shape"); info.push_constant('FLOAT', "u_kind"); info.push_constant('FLOAT', "u_ext"); info.push_constant('BOOL', "srgbTarget")  # RV65 (finding 1): the built-in name, filled by Blender at bind (gpu_shader.cc:779); the colorspace library is not included for Python shaders in this build
+             info.vertex_in(0, 'VEC2', "pos"); info.vertex_out(iface); info.fragment_out(0, 'VEC4', "FragColor"); info.vertex_source(_SDF_SRC_V); info.fragment_source(_SDF_SRC_F)
+             _sdf["sh"] = gpu.shader.create_from_info(info); _sdf["batch"] = batch_for_shader(_sdf["sh"], 'TRI_FAN', {"pos": [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)]}); _sdf["ok"] = True
+         except Exception as e:
+@@ -1350,7 +1360,7 @@
+     sh = _sdf["sh"]; ext = (a + (b * 0.5 if kind in (1, 3) else 0.0)) * (1.4143 if kind in (2, 3) else 1.0) + 2.0   # half size of the quad: the shape, half its line width, the corner diagonal, and 2 px for the soft edge
+     try: prev_blend = gpu.state.blend_get()
+     except Exception: prev_blend = None
+-    gpu.state.blend_set('ALPHA')  # V65 (note 3): blf text leaves Blender's premultiplied-alpha blend mode on; the transparent corners of the quad (alpha 0, colour white) would then ADD white. Found in the render: white squares around every dot (restored after the draw, so panels and texts keep the look they had)
++    gpu.state.blend_set('ALPHA')  # V65 (note 3): the transparent corners of the quad must blend, not overwrite (white squares in the render). RV65 (finding 2): the state left by blf is NONE (blf_font.cc:361), not premultiplied; the fix is right, the cause in the comment was not
+     sh.bind(); sh.uniform_float("u_mvp", gpu.matrix.get_projection_matrix() @ gpu.matrix.get_model_view_matrix()); sh.uniform_float("u_color", _a(col)); sh.uniform_float("u_shape", (x, y, a, b)); sh.uniform_float("u_kind", float(kind)); sh.uniform_float("u_ext", ext)
+     _sdf["batch"].draw(sh); _sdf["n"] += 1
+     if prev_blend is not None: gpu.state.blend_set(prev_blend)
+@@ -1446,7 +1456,9 @@
+         region, rv3d = context.region, context.region_data
+         if region is None or rv3d is None: return
+         _OP[0] = float(wmp.gizmo_opacity); HOV_RGB, DRG_RGB = theme_hover_drag(context)  # V65 (notes 4, 9): the opacity of this draw, the theme colours read now
+-        s = max(0.8, context.preferences.system.ui_scale); m = s * 1.35 * max(1.0, float(getattr(context.preferences.system, "pixel_size", 1.0))); R = C.R; S = R.S; P = C.joint_positions(); d = C.drag  # V65 (note 1): the marks also scale with the pixel size (HiDPI), not only the UI scale
++        s = max(0.8, context.preferences.system.ui_scale); m = s * 1.35; R = C.R; S = R.S; P = C.joint_positions(); d = C.drag  # RV65 (finding 3): system.ui_scale is U.scale_factor, which already contains the DPI and the pixel size (wm_window.cc:764-775); the V65 x pixel_size drew the marks twice too large on HiDPI (pixel size 2) while labels and lines stayed
++        ov_ = getattr(getattr(context, "space_data", None), "overlay", None)
++        if ov_ is not None and not ov_.show_overlays: return  # RV65 (finding 6): Python draw handlers run even with the view's Overlays off (draw_context.cc:1665), but the Puppet section greys under that switch: the puppet gizmos now hide with Blender's own Overlays, like the rig bones
+         scr = []
+         for j in range(S.N):
+             p2 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(P[j])); scr.append(None if p2 is None else (p2.x, p2.y))
+@@ -1477,8 +1489,8 @@
+             ha_ = jfa.get(j, 0.0)   # V65 (note 8): eased alpha of the joint hover (0..1)
+             if drag_j == j: ha_ = 1.0; hc_ = DRG_RGB   # V65 (note 4): the joint being dragged: theme "active"
+             else: hc_ = HOV_RGB                          # V65 (note 4): the pre-highlight: theme "selected"
+-            if ha_ > 0.0: disc(x, y, 8.5 * m, hc_ + (HOVER_DISC_A * ha_,)); ring(x, y, 8.5 * m, 1.2 * s, (0.1, 0.1, 0.1, HOVER_RING_A * ha_))   # V63 (item 4b); V65 (notes 4, 8): theme colour, lower peak (0.22 -> 0.16 halo, 0.45 -> 0.30 ring); the thin dark ring stays: it keeps the orange halo readable on light skins
+-            rr_ = 3.4 + HOVER_DOT_GROW * ha_; disc(x, y, rr_ * m, (0.05, 0.05, 0.05, 0.9)); disc(x, y, (2.3 + HOVER_DOT_GROW * ha_) * m, tuple(0.95 + (hc_[k_] - 0.95) * ha_ for k_ in range(3)) + (1.0,))   # V63 (item 4b); V65 (note 8): the dot grows by 0.7 units instead of 1.2 and turns to the theme colour with the same alpha ramp
++            if ha_ > 0.0: disc(x, y, 8.5 * m, hc_ + (HOVER_DISC_A * ha_,)); ring(x, y, 8.5 * m, 1.2 * s, (0.1, 0.1, 0.1, HOVER_RING_A * ha_))   # V63 (item 4b); V65 (notes 4, 8): theme colour, lower peak (0.22 -> 0.16 halo, 0.45 -> 0.30 ring); the thin dark ring stays: it keeps the orange halo readable on light skins. RV65 (finding 4): the theme colour lives in the soft halo only (HOVER_DISC_A 0.28)
++            rr_ = 3.4 + HOVER_DOT_GROW * ha_; disc(x, y, rr_ * m, (0.05, 0.05, 0.05, 0.9)); disc(x, y, (2.3 + HOVER_DOT_GROW * ha_) * m, (0.95, 0.95, 0.95, 1.0))   # V63 (item 4b); V65 (note 8): the dot grows by 0.7 units; RV65 (finding 4): its core stays light (v6.4): the filled theme-orange core (ffaa40 drag, f15800 hover) read as a live pin (ff8c00, CIEDE2000 8 / 15); a coloured ring would read as a rotation pin. Soft orange glow = hover / drag
+             st = C.pins.get(S.names[j])
+             if st:
+                 pxy = None
+@@ -1587,7 +1599,7 @@
+     for F, tg in ((C.jfade, hj), (C.fade, sj if (wmp.highlight_sections and not C.skin.over_budget()) else None)):
+         F.t_in = ti; F.t_out = to
+         if C.drag is not None: F.alpha = {}; F.t_last = None; F.target = None; continue
+-        if F.t_last is not None and now - F.t_last > 0.1: F.t_last = now
++        if F.t_last is not None and now - F.t_last > 0.1 and not F.active(): F.t_last = now  # RV65 (finding 5): the "idle gap counts as no time" rule only for a settled fade. While a fade runs, frames slower than 0.1 s froze it (dt = 0 at every tick) and the 16 ms timer redrew for ever
+         F.update(tg, now)
+ 
+ 
+@@ -1609,12 +1621,12 @@
+ 
+ def _fade_timer_start_later():  # V58 (item 11): the hover target changed: make sure a timer runs for the fade (the draw callback restarts it too)
+     C = CORE
+-    if not C.fade_timer: C.fade_timer = True; bpy.app.timers.register(_fade_tick, first_interval=0.016)
++    if not bpy.app.timers.is_registered(_fade_tick): C.fade_timer = True; bpy.app.timers.register(_fade_tick, first_interval=0.016)  # RV65 (finding 7): a file load removes non-persistent timers (BLI_timer.cc:144) but left C.fade_timer True: no fade timer ever again
+ 
+ 
+ def _fade_timer_start():  # V58 (item 11)
+     C = CORE
+-    if not C.fade_timer and (C.fade.active() or C.jfade.active()):  # V65 (note 8): also for the joint fade
++    if not bpy.app.timers.is_registered(_fade_tick) and (C.fade.active() or C.jfade.active()):  # V65 (note 8): also for the joint fade; RV65 (finding 7): ask the timer list, not the flag (a file load drops the timer, the flag stayed True)
+         C.fade_timer = True; bpy.app.timers.register(_fade_tick, first_interval=0.016)
+ 
+ 
+@@ -1625,6 +1637,8 @@
+         if not usable(context) or not tool_active(context): return
+         wmp = context.window_manager.puppet_w5
+         if not wmp.highlight_sections or not C.ready or not gizmos_visible(wmp): return  # V65 (note 9): master off / opacity 0: no tint
++        ov_ = getattr(getattr(context, "space_data", None), "overlay", None)
++        if ov_ is not None and not ov_.show_overlays: return  # RV65 (finding 6): the tint hides with the view's Overlays, as the marks do
+         _OP[0] = float(wmp.gizmo_opacity); V57.HOVER_TINT, V57.DRAG_TINT = theme_hover_drag(context)  # V65 (notes 4, 9): the theme "selected" / "active" colours of this draw
+         C.skin.budget = int(wmp.vertex_budget)
+         if C.skin.over_budget(): return  # V58 (item 7): a mesh above the vertex budget gets the bone segment of the section instead of the tint (drawn in _draw_overlay)
+@@ -2028,6 +2042,7 @@
+     except Exception: pass
+     if bpy.app.timers.is_registered(_fade_tick): bpy.app.timers.unregister(_fade_tick)  # V58 (item 11)
+     CORE.fade_timer = False; CORE.hover_fade.clear(); CORE.jfade.alpha = {}; CORE.jfade.t_last = None; CORE.fade.alpha = {}; CORE.fade.t_last = None  # V65 (note 8): both fades are cleared;  RV63 (finding 33): the joint highlight state does not outlive the add-on
++    _sdf.update(sh=None, batch=None, ok=None)  # RV65 (finding 10): the SDF shader and its quad are released with the add-on (a new register builds them again)
+     if bpy.app.timers.is_registered(_watch): bpy.app.timers.unregister(_watch)  # R54 (finding 4): the timer is removed too (it kept running after unregister())
+     for h in _handle:
+         try: bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')

@@ -1,0 +1,180 @@
+{
+ "launch": "<work>/window/v6_5/scenes/launch_biped_steps.json",
+ "code": "<work>/window/v6_5/review/run_code",
+ "steps": {
+  "b_joint_drag_50mm": {
+   "joint": "mixamorig:LeftUpLeg",
+   "moved_mm": 2.95,
+   "finish_s": 0.005,
+   "res": "{'fit_ms': 3.503499999169435, 'keyed_channels': 0, 'updates': 2, 'settled': True, 'n_moves': 10, 'changes_besides_contro"
+  },
+  "c_skin_drag": {
+   "hit": true,
+   "aim": [
+    "mixamorig:LeftUpLeg",
+    "fwd"
+   ],
+   "hit_joint": "mixamorig:LeftUpLeg",
+   "plan_kind": "rot",
+   "drag_joint": "mixamorig:LeftUpLeg",
+   "max_joint_move_mm": 20.89
+  },
+  "d_pie_pin": {
+   "joint": "mixamorig:LeftFoot",
+   "pin_set": true,
+   "cleared": true
+  },
+  "e_live_contact": {
+   "joint": "mixamorig:LeftFoot",
+   "toggle_on": "LeftFoot: the contact already ends on frame 3",
+   "toggle_off": "LeftFoot: PIN location ON   Note: no end yet: it holds your 3 later key poses to",
+   "contacts": [
+    [
+     "loc",
+     1,
+     3,
+     4
+    ],
+    [
+     "loc",
+     12,
+     32,
+     null
+    ]
+   ],
+   "state": "live",
+   "per_frame": [
+    [
+     1,
+     0.0
+    ],
+    [
+     1.25,
+     0.038
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.75,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     2.25,
+     0.0
+    ],
+    [
+     2.5,
+     0.0
+    ],
+    [
+     2.75,
+     0.0
+    ],
+    [
+     3,
+     0.001
+    ]
+   ],
+   "frames": 9,
+   "hold_err_mm": 0.038,
+   "worst_frame": 1.25,
+   "solved": 6,
+   "calls": 10,
+   "ms_per_frame_mean": 13.5,
+   "ms_per_frame_max": 20.6
+  },
+  "f_bake": {
+   "status": "up to date",
+   "bake_info": {
+    "done": true,
+    "cancelled": false,
+    "pct": 100,
+    "slices": 74,
+    "total": 31,
+    "seconds": 35.353607199999715
+   },
+   "ok": "True",
+   "seconds": 35.4,
+   "state": "baked",
+   "state_text": [
+    "baked",
+    "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+   ],
+   "nothing_needed": false,
+   "layer": {
+    "track": true,
+    "mute": true,
+    "strip": "Puppet Contacts",
+    "action": "PLAIN ARMATURE A Puppet Contacts",
+    "keys": 6972,
+    "blend": "COMBINE",
+    "tracks": [
+     "Puppet Contacts"
+    ],
+    "puppet_actions": [
+     [
+      "PLAIN ARMATURE A Puppet Contacts",
+      2,
+      true
+     ]
+    ]
+   },
+   "hold_err_baked_mm": 0.038,
+   "worst_frame": 1.25
+  },
+  "g_remove_bake": {
+   "msg": "bake removed",
+   "layer_track_gone": true,
+   "tracks": [],
+   "blend_before": "COMBINE",
+   "blend_after": "COMBINE",
+   "blend_same": true,
+   "adiff_rows": 0,
+   "rows": [],
+   "state": "live",
+   "puppet_actions": []
+  }
+ },
+ "errors": [],
+ "prepare_s": 0.05,
+ "joints": 30,
+ "frame_start": 1,
+ "pre_existing_contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   11,
+   12
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   17,
+   18
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   21,
+   22
+  ]
+ ],
+ "picked": {
+  "hips": "mixamorig:Hips",
+  "foot_or_tip": "mixamorig:LeftFoot",
+  "mid": "mixamorig:LeftUpLeg",
+  "frames": [
+   3,
+   12
+  ]
+ }
+}

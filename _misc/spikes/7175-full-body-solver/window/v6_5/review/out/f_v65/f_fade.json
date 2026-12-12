@@ -1,0 +1,79 @@
+{
+ "S1_fade_in_with_slow_frames": {
+  "frame_0.016_s": {
+   "ticks_to_settle": 6,
+   "seconds": 0.19,
+   "alpha_joint": 1.0
+  },
+  "frame_0.050_s": {
+   "ticks_to_settle": 4,
+   "seconds": 0.26,
+   "alpha_joint": 1.0
+  },
+  "frame_0.080_s": {
+   "ticks_to_settle": 3,
+   "seconds": 0.29,
+   "alpha_joint": 1.0
+  },
+  "frame_0.090_s": {
+   "ticks_to_settle": 3,
+   "seconds": 0.32,
+   "alpha_joint": 1.0
+  },
+  "frame_0.120_s": {
+   "ticks_to_settle": 10,
+   "seconds": 1.36,
+   "alpha_joint": 1.0
+  },
+  "frame_0.200_s": {
+   "ticks_to_settle": 10,
+   "seconds": 2.16,
+   "alpha_joint": 1.0
+  },
+  "frame_0.500_s": {
+   "ticks_to_settle": 10,
+   "seconds": 5.16,
+   "alpha_joint": 1.0
+  }
+ },
+ "S2_file_load": {
+  "before": {
+   "registered": true,
+   "flag": true
+  },
+  "after_load": {
+   "registered": false,
+   "flag": true,
+   "ready": true
+  },
+  "timer_after_hover_change": false,
+  "timer_after_draw_start": false
+ },
+ "S3_mode_switch": {
+  "ticks_until_timer_stops": 10,
+  "hover_left_set": "mixamorig:LeftForeArm",
+  "joint_alpha_left": 1.0
+ },
+ "S4_master_off_tick": {
+  "returned": null,
+  "flag": false
+ },
+ "S4_hover_operator": {
+  "gizmos_shown": {
+   "area_tag_redraw": 1,
+   "ui_region_tag_redraw": 0,
+   "window_region_tag": 0,
+   "status": "g: twist  -  Double-click: pin  -  Right-click: context menu",
+   "timer": true,
+   "active": "mixamorig:LeftForeArm"
+  },
+  "gizmos_hidden": {
+   "area_tag_redraw": 0,
+   "ui_region_tag_redraw": 0,
+   "window_region_tag": 0,
+   "status": "g: twist  -  Double-click: pin  -  Right-click: context menu",
+   "timer": false,
+   "active": "mixamorig:LeftForeArm"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+builder K1 (run before the level-solve counter existed: every changed drag is listed as "inherited"; 100 of 168 drags changed):
+drags: {'K1': 0, 'inherited': 100, 'identical': 68}
+  K1        better / worse per flag: {'pops': (0, 0), 'slip_max_mm': (0, 0), 'miss_release_mm': (0, 0), 'lim_max_deg': (0, 0), 'stretch_max_mm': (0, 0), 'pop_max_mm': (0, 0)}
+  inherited better / worse per flag: {'pops': (24, 38), 'slip_max_mm': (15, 7), 'miss_release_mm': (24, 6), 'lim_max_deg': (1, 5), 'stretch_max_mm': (0, 0), 'pop_max_mm': (18, 24)}
+
+review RK1:
+drags: {'K1': 13, 'inherited': 5, 'identical': 150}
+  K1        better / worse per flag: {'pops': (4, 4), 'slip_max_mm': (5, 0), 'miss_release_mm': (1, 0), 'lim_max_deg': (0, 0), 'stretch_max_mm': (0, 0), 'pop_max_mm': (6, 4)}
+  inherited better / worse per flag: {'pops': (0, 1), 'slip_max_mm': (0, 0), 'miss_release_mm': (0, 0), 'lim_max_deg': (0, 0), 'stretch_max_mm': (0, 0), 'pop_max_mm': (0, 0)}
+plain T02 A drag 2 [K1, 40 level-solve calls]: no flag worse
+plain T09 A drag 3 [K1, 49 level-solve calls]: no flag worse
+plain T09 B drag 1 [K1, 45 level-solve calls]: no flag worse
+plain T09 B drag 2 [inherited, 0 level-solve calls]: pops 6.0>0.0
+plain T09 B drag 3 [K1, 57 level-solve calls]: pop_max_mm 21.2>9.3
+plain T17 A drag 0 [inherited, 0 level-solve calls]: no flag worse
+rigify T05 A drag 1 [K1, 15 level-solve calls]: pops 1.0>0.0; pop_max_mm 46.8>0.0
+rigify T05 A drag 2 [inherited, 0 level-solve calls]: no flag worse
+rigify T09 A drag 0 [K1, 33 level-solve calls]: pops 1.0>0.0; pop_max_mm 12.7>0.0
+rigify T09 A drag 1 [K1, 48 level-solve calls]: no flag worse
+rigify T09 A drag 2 [K1, 62 level-solve calls]: pops 3.0>2.0
+rigify T09 A drag 3 [K1, 55 level-solve calls]: no flag worse
+rigify T09 B drag 0 [K1, 27 level-solve calls]: no flag worse
+rigify T09 B drag 1 [K1, 50 level-solve calls]: no flag worse
+rigify T09 B drag 2 [K1, 61 level-solve calls]: no flag worse
+rigify T09 B drag 3 [K1, 113 level-solve calls]: pops 5.0>2.0; pop_max_mm 46.2>30.7
+rigify T17 A drag 0 [inherited, 0 level-solve calls]: no flag worse
+rigify T17 B drag 0 [inherited, 0 level-solve calls]: no flag worse
+
+bat_orig vs bat_off: 4536 of 4536 arrays identical
+bat_off vs bat_rkoff: 4536 of 4536 arrays identical

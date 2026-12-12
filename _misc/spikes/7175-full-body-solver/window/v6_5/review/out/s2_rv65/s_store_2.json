@@ -1,0 +1,13 @@
+{
+ "new_process_after_open_and_register": {
+  "show_overlay": true,
+  "gizmo_opacity": 1.0,
+  "show_skeleton": true,
+  "highlight_sections": true,
+  "tint_strength": 0.6,
+  "fade_in_ms": 150,
+  "fade_out_ms": 220,
+  "show_contact_labels": true
+ },
+ "wm_idprops_in_file": []
+}

@@ -1,0 +1,212 @@
+{
+ "label": "v64",
+ "code": "<work>/window/v6_4/code",
+ "sizes": {
+  "ui1.0_px1": {
+   "m": 1.35,
+   "label_text_height_px": 9.0,
+   "pin_loc": {
+    "outer_px": 12,
+    "core_px": 10,
+    "area_alpha": 115.5
+   },
+   "pin_rot": {
+    "outer_px": 38,
+    "core_px": 38,
+    "area_alpha": 418.3,
+    "line_centre_px": 35.0,
+    "line_core_width_px": 3
+   },
+   "lock_stop": {
+    "outer_px": 16,
+    "core_px": 14,
+    "area_alpha": 249.9
+   },
+   "lock_rot": {
+    "outer_px": 28,
+    "core_px": 26,
+    "area_alpha": 408.0,
+    "line_centre_px": 24.0,
+    "line_core_width_px": 2
+   },
+   "dot_diameter_over_label_height": 1.11
+  },
+  "ui1.5_px1": {
+   "m": 2.0250000000000004,
+   "label_text_height_px": 15.0,
+   "pin_loc": {
+    "outer_px": 18,
+    "core_px": 14,
+    "area_alpha": 264.6
+   },
+   "pin_rot": {
+    "outer_px": 58,
+    "core_px": 56,
+    "area_alpha": 949.3,
+    "line_centre_px": 52.0,
+    "line_core_width_px": 4
+   },
+   "lock_stop": {
+    "outer_px": 24,
+    "core_px": 20,
+    "area_alpha": 558.1
+   },
+   "lock_rot": {
+    "outer_px": 44,
+    "core_px": 40,
+    "area_alpha": 917.7,
+    "line_centre_px": 36.0,
+    "line_core_width_px": 4
+   },
+   "dot_diameter_over_label_height": 0.93
+  },
+  "ui2.0_px2": {
+   "m": 2.7,
+   "label_text_height_px": 19.0,
+   "pin_loc": {
+    "outer_px": 24,
+    "core_px": 20,
+    "area_alpha": 449.2
+   },
+   "pin_rot": {
+    "outer_px": 78,
+    "core_px": 76,
+    "area_alpha": 1689.0,
+    "line_centre_px": 71.0,
+    "line_core_width_px": 5
+   },
+   "lock_stop": {
+    "outer_px": 32,
+    "core_px": 27,
+    "area_alpha": 993.9
+   },
+   "lock_rot": {
+    "outer_px": 58,
+    "core_px": 54,
+    "area_alpha": 1630.7,
+    "line_centre_px": 49.0,
+    "line_core_width_px": 5
+   },
+   "dot_diameter_over_label_height": 1.05
+  }
+ },
+ "blend_consistency": {
+  "marks": {
+   "max_level_diff": 102,
+   "pixels_over_3_levels": 61615,
+   "touched": 75016
+  },
+  "hover": {
+   "max_level_diff": 102,
+   "pixels_over_3_levels": 62991,
+   "touched": 76618
+  },
+  "drag": {
+   "max_level_diff": 242,
+   "pixels_over_3_levels": 93484,
+   "touched": 92164
+  }
+ },
+ "shown_colours_window_faithful": {
+  "pin live": "#f2f2f2",
+  "pin recorded": "#e61a1f",
+  "lock live (square, 3 px off the centre)": "#4cd959",
+  "lock recorded (square, 3 px off the centre)": "#0d8026",
+  "pin rotation ring live": "#2973ff",
+  "hovered joint centre": "#ffffff",
+  "dragged joint centre": "#f2f2f2"
+ },
+ "hover": {
+  "mean_dL_per_frame": [
+   1.54,
+   1.65,
+   1.91,
+   2.23,
+   2.57,
+   2.96,
+   3.25,
+   3.45,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   3.53,
+   1.95,
+   1.78,
+   1.56,
+   1.17,
+   0.85,
+   0.52,
+   0.17,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "peak_mean_dL": 3.53,
+  "peak_max_dL": 90.7,
+  "largest_frame_step_mean_dL": 1.67,
+  "frames_to_90pct_in": 7,
+  "frames_to_10pct_out": 7
+ },
+ "draw_cost": {
+  "marks_on_screen": 61,
+  "joints": 30,
+  "ms_per_draw": [
+   3.315,
+   3.307,
+   3.268
+  ]
+ },
+ "gpu_state": {
+  "before": {
+   "blend": "MULTIPLY",
+   "depth": "GREATER",
+   "mask": false,
+   "lw": 3.0
+  },
+  "after": {
+   "blend": "NONE",
+   "depth": "LESS_EQUAL",
+   "mask": false,
+   "lw": 3.0
+  }
+ },
+ "view_overlays_off_touched_pixels": 104618
+}

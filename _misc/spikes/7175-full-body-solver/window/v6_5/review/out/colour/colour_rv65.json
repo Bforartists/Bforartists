@@ -1,0 +1,139 @@
+{
+ "sharma": [
+  [
+   2.0425,
+   2.0425
+  ],
+  [
+   2.8615,
+   2.8615
+  ],
+  [
+   3.4412,
+   3.4412
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   2.3669,
+   2.3669
+  ],
+  [
+   0.9082,
+   0.9082
+  ],
+  [
+   1.263,
+   1.263
+  ]
+ ],
+ "sharma_ok": true,
+ "hex": {
+  "pin live": "#ff8c00",
+  "pin recorded": "#c23b1a",
+  "lock live": "#2961f2",
+  "lock recorded": "#6133cc",
+  "hover = theme selected f15800": "#f15800",
+  "drag = theme active ffaa40": "#ffaa40",
+  "joint dot white": "#f2f2f2",
+  "bone_pose 50c8ff": "#50c8ff",
+  "v6.4 pin rec red": "#e61a1f",
+  "v6.4 lock blue ring": "#2973ff"
+ },
+ "hue_deg": {
+  "pin live": 64.1,
+  "pin recorded": 42.8,
+  "lock live": 294.4,
+  "lock recorded": 307.8,
+  "hover = theme selected f15800": 50.3,
+  "drag = theme active ffaa40": 70.6,
+  "joint dot white": 158.2,
+  "bone_pose 50c8ff": 245.8,
+  "v6.4 pin rec red": 36.0,
+  "v6.4 lock blue ring": 290.8
+ },
+ "de2000": {
+  "normal": {
+   "pin live | pin recorded": 27.9,
+   "lock live | lock recorded": 15.0,
+   "pin live | lock live": 60.7,
+   "pin recorded | lock recorded": 45.0,
+   "pin recorded | lock live": 47.1,
+   "pin live | lock recorded": 65.6,
+   "pin live | hover = theme selected f15800": 15.1,
+   "pin live | drag = theme active ffaa40": 8.1,
+   "pin recorded | hover = theme selected f15800": 14.3,
+   "hover = theme selected f15800 | drag = theme active ffaa40": 22.2,
+   "lock live | bone_pose 50c8ff": 32.7,
+   "lock recorded | bone_pose 50c8ff": 47.9
+  },
+  "deuteranopia": {
+   "pin live | pin recorded": 21.4,
+   "lock live | lock recorded": 7.6,
+   "pin live | lock live": 72.6,
+   "pin recorded | lock recorded": 61.9,
+   "pin recorded | lock live": 62.7,
+   "pin live | lock recorded": 74.4,
+   "pin live | hover = theme selected f15800": 8.7,
+   "pin live | drag = theme active ffaa40": 4.9,
+   "pin recorded | hover = theme selected f15800": 12.9,
+   "hover = theme selected f15800 | drag = theme active ffaa40": 12.7,
+   "lock live | bone_pose 50c8ff": 25.2,
+   "lock recorded | bone_pose 50c8ff": 33.6
+  },
+  "protanopia": {
+   "pin live | pin recorded": 27.6,
+   "lock live | lock recorded": 11.4,
+   "pin live | lock live": 64.8,
+   "pin recorded | lock recorded": 56.1,
+   "pin recorded | lock live": 57.4,
+   "pin live | lock recorded": 68.2,
+   "pin live | hover = theme selected f15800": 13.7,
+   "pin live | drag = theme active ffaa40": 6.8,
+   "pin recorded | hover = theme selected f15800": 12.2,
+   "hover = theme selected f15800 | drag = theme active ffaa40": 20.0,
+   "lock live | bone_pose 50c8ff": 24.5,
+   "lock recorded | bone_pose 50c8ff": 35.1
+  },
+  "tritanopia": {
+   "pin live | pin recorded": 20.0,
+   "lock live | lock recorded": 17.3,
+   "pin live | lock live": 60.6,
+   "pin recorded | lock recorded": 44.1,
+   "pin recorded | lock live": 64.1,
+   "pin live | lock recorded": 48.5,
+   "pin live | hover = theme selected f15800": 10.7,
+   "pin live | drag = theme active ffaa40": 7.7,
+   "pin recorded | hover = theme selected f15800": 10.6,
+   "hover = theme selected f15800 | drag = theme active ffaa40": 18.1,
+   "lock live | bone_pose 50c8ff": 24.7,
+   "lock recorded | bone_pose 50c8ff": 41.6
+  }
+ },
+ "shown_by_v65_sdf_in_a_3d_view": {
+  "pin live": "#ffc400",
+  "pin recorded": "#e28459",
+  "lock live": "#6fa6f9",
+  "lock recorded": "#a67ce7",
+  "hover = theme selected f15800": "#f99f00",
+  "drag = theme active ffaa40": "#ffd589"
+ },
+ "de2000_designed_vs_shown_by_v65": {
+  "pin live": 19.5,
+  "pin recorded": 19.8,
+  "lock live": 21.7,
+  "lock recorded": 24.2,
+  "hover = theme selected f15800": 22.0,
+  "drag = theme active ffaa40": 13.1
+ },
+ "de2000_shown_pairs_v65": {
+  "pin live | pin recorded": 28.8,
+  "lock live | lock recorded": 21.1,
+  "pin live | lock live": 56.6,
+  "pin recorded | lock recorded": 41.1,
+  "pin recorded | lock live": 43.6,
+  "pin live | lock recorded": 65.7
+ }
+}

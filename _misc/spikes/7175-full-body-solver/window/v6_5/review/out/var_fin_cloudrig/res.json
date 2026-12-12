@@ -1,0 +1,256 @@
+{
+ "launch": "<work>/variety/cloudrig/launch.json",
+ "code": "<work>/window/v6_5/review/run_code",
+ "steps": {
+  "b_joint_drag_50mm": {
+   "joint": "foot_L",
+   "moved_mm": 49.37,
+   "finish_s": 0.009,
+   "res": "{'fit_ms': 4.7817999993640115, 'keyed_channels': 0, 'updates': 2, 'settled': True, 'n_moves': 10, 'changes_besides_contr"
+  },
+  "c_skin_drag": {
+   "hit": true,
+   "aim": [
+    "foot_L",
+    "fwd"
+   ],
+   "hit_joint": "foot_L",
+   "plan_kind": "rot",
+   "drag_joint": "foot_L",
+   "max_joint_move_mm": 110.78
+  },
+  "d_pie_pin": {
+   "joint": "foot_L",
+   "pin_set": true,
+   "cleared": true
+  },
+  "e_live_contact": {
+   "joint": "foot_L",
+   "toggle_on": "foot_L: PIN location ON",
+   "toggle_off": "foot_L: location contact ends at frame 12 (now 3-12)",
+   "contacts": [
+    [
+     "loc",
+     3,
+     12,
+     13
+    ]
+   ],
+   "state": "live",
+   "per_frame": [
+    [
+     3,
+     0.0
+    ],
+    [
+     3.25,
+     0.0
+    ],
+    [
+     3.5,
+     0.002
+    ],
+    [
+     3.75,
+     0.004
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     4.25,
+     0.002
+    ],
+    [
+     4.5,
+     0.002
+    ],
+    [
+     4.75,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     5.25,
+     0.0
+    ],
+    [
+     5.5,
+     0.0
+    ],
+    [
+     5.75,
+     0.002
+    ],
+    [
+     6,
+     0.002
+    ],
+    [
+     6.25,
+     0.0
+    ],
+    [
+     6.5,
+     0.0
+    ],
+    [
+     6.75,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     7.25,
+     0.0
+    ],
+    [
+     7.5,
+     0.0
+    ],
+    [
+     7.75,
+     0.002
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     8.25,
+     0.0
+    ],
+    [
+     8.5,
+     0.0
+    ],
+    [
+     8.75,
+     0.002
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     9.25,
+     0.0
+    ],
+    [
+     9.5,
+     0.004
+    ],
+    [
+     9.75,
+     0.002
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     10.25,
+     0.0
+    ],
+    [
+     10.5,
+     0.002
+    ],
+    [
+     10.75,
+     0.001
+    ],
+    [
+     11,
+     0.001
+    ],
+    [
+     11.25,
+     0.002
+    ],
+    [
+     11.5,
+     0.0
+    ],
+    [
+     11.75,
+     0.002
+    ],
+    [
+     12,
+     0.002
+    ]
+   ],
+   "frames": 37,
+   "hold_err_mm": 0.004,
+   "worst_frame": 9.5,
+   "solved": 0,
+   "calls": 38,
+   "ms_per_frame_mean": 1.9,
+   "ms_per_frame_max": 3.1
+  },
+  "f_bake": {
+   "status": "up to date",
+   "bake_info": {
+    "done": true,
+    "cancelled": false,
+    "pct": 100,
+    "slices": 3,
+    "total": 10,
+    "seconds": 0.7222919999994701
+   },
+   "ok": "True",
+   "seconds": 0.73,
+   "state": "baked",
+   "state_text": [
+    "baked",
+    "Baked: nothing was needed, your keys already hold the contacts, so plain Blender sees the holds too"
+   ],
+   "nothing_needed": true,
+   "layer": {
+    "track": false,
+    "mute": null,
+    "strip": null,
+    "action": null,
+    "keys": 0,
+    "blend": "COMBINE",
+    "tracks": [],
+    "puppet_actions": []
+   },
+   "hold_err_baked_mm": 0.004,
+   "worst_frame": 9.5
+  },
+  "g_remove_bake": {
+   "msg": "There is no bake",
+   "layer_track_gone": true,
+   "tracks": [],
+   "blend_before": "COMBINE",
+   "blend_after": "COMBINE",
+   "blend_same": true,
+   "adiff_rows": 0,
+   "rows": [],
+   "state": "baked",
+   "puppet_actions": []
+  }
+ },
+ "errors": [],
+ "prepare_s": 0.04,
+ "joints": 26,
+ "frame_start": 1,
+ "pre_existing_contacts": [],
+ "picked": {
+  "hips": "hips",
+  "foot_or_tip": "foot_L",
+  "mid": "foot_L",
+  "frames": [
+   3,
+   12
+  ]
+ }
+}
