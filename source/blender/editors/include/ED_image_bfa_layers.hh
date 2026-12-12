@@ -404,6 +404,9 @@ bool layer_gizmo2d_bounds(const bContext *C, float r_min[2], float r_max[2]);
 bool layer_orientation_local(const bContext *C);
 /** Rotation of the active layer in radians when the orientation is Local (the 2D gizmos follow it), else 0. */
 float layer_gizmo2d_rotation(const bContext *C);
+/** BFA - paint layers (round 8): the rotation of the target layer whatever the orientation setting says. Scaling always
+ * acts along the layer's own axes, so the scale handles and the X / Y scale constraints use this. */
+float layer_own_rotation(const bContext *C);
 
 /** The layer a transform would move. False (with \a r_reason) when it must not be transformed:
  * a group, a locked or hidden layer (also through its groups), no image. \a with_desc also reads the stack description

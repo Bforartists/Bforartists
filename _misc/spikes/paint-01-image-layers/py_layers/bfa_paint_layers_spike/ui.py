@@ -70,6 +70,15 @@ def convertible_image(context):
     return None
 
 
+def _layered_shown(context):
+    """BFA - paint layers (round 8): True when the Image Editor shows a layered image. Every layer-only control (Layers
+    tab and panels, shelf tab "Layer", header menu "Layer", layer dropdown, Flatten, Save Layered) polls on this, so a plain
+    image or no image shows none of them: no empty tab, no empty header, no greyed leftovers. What starts layering
+    (New Layered, Convert, Import OpenRaster, the Paint Over popover, Image > From 3D) does not poll on it."""
+    img = _shown_image(context)
+    return img is not None and stack.is_layered(img)
+
+
 def _is_paint_mode(context):
     sd = context.space_data
     return sd is not None and sd.type == 'IMAGE_EDITOR' and sd.mode != 'UV' and getattr(sd, "ui_mode", 'VIEW') != 'MASK'
@@ -260,8 +269,8 @@ class IMAGE_PT_bfapl_layers(Panel):
 
     @classmethod
     def poll(cls, context):
-        # Nothing to show without an image: an empty panel would only be noise.
-        return getattr(context.space_data, "image", None) is not None
+        # BFA - paint layers (round 8): layered images only, so the tab "Layers" is gone for a plain image or none.
+        return _layered_shown(context)
 
     def draw(self, context):
         draw_layers(self.layout, context, ops.find_flat(context))
@@ -312,6 +321,8 @@ class IMAGE_PT_bfapl_layers_popover(Panel):
 # ---------------------------------------------------------------- tool shelf tab "Layer"
 
 def _active_is_layer(context):
+    if not _layered_shown(context):      # BFA - paint layers (round 8): find_flat falls back to another painting, the shown image decides
+        return False
     flat = ops.find_flat(context)
     if flat is None or not stack.is_layered(flat):
         return False
@@ -328,17 +339,11 @@ class IMAGE_PT_bfa_layer_shelf(Panel):
 
     @classmethod
     def poll(cls, context):
-        return tab_poll(context)
+        return tab_poll(context) and _layered_shown(context)     # BFA - paint layers (round 8): no tab on a plain image
 
     def draw(self, context):
         flat = ops.find_flat(context)
         if flat is None or not stack.is_layered(flat):
-            img = convertible_image(context)
-            if img is not None:
-                draw_entries(self.layout, context, [OperatorEntry("image.bfa_make_layered", text="Convert to Layered Image",
-                                                                  icon=CONVERT_ICON, props={"image": img.name})])
-            else:
-                self.layout.label(text="No layered image")
             return
         draw_entries(self.layout, context, layer_entries() + [Separator, add_image_entry()])
 
@@ -393,7 +398,7 @@ class IMAGE_PT_bfa_layer_tools_transform(Panel):
 # ---------------------------------------------------------------- hook slot functions
 
 def _slot_editor_menus(layout, context):
-    if _is_paint_mode(context):
+    if _is_paint_mode(context) and _layered_shown(context):     # BFA - paint layers (round 8): no "Layer" menu on a plain image
         layout.menu("IMAGE_MT_bfa_layer")
 
 
@@ -423,9 +428,12 @@ def _slot_image_open_end(layout, context):
 
 
 def _slot_image_save_end(layout, context):
-    flat = ops.find_flat(context)
-    if flat is not None and stack.is_layered(_shown_image(context)):
-        layout.operator("bfa_pl.export_ora", text="Export OpenRaster", icon='EXPORT')
+    # BFA - paint layers (round 8): Save Layered Image / Save Layered Image As... directly under Save / Save As, for a
+    # layered image only. They replace the entry "Export OpenRaster" (the operator stays for scripts). The ordinary
+    # Save / Save As keep saving the flat picture.
+    if _layered_shown(context):
+        layout.operator("bfa_pl.save_layered", text="Save Layered Image", icon='FILE_TICK')
+        layout.operator("bfa_pl.save_layered_as", text="Save Layered Image As...", icon='SAVE_AS')
 
 
 def _slot_image_edit(layout, context):

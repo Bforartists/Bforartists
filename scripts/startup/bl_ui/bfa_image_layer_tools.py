@@ -4,7 +4,7 @@
 
 # BFA - paint layers: the tools of the Image Editor for the active layer of a LAYERED image (View and Paint mode):
 # Move, Rotate, Scale (the 2D gizmo groups and the transform operators of the UV Editor, working on the
-# layer through transform_convert_bfa_image_layer.cc) and the layer cage tool "Transform" (one cage, Local or Global)
+# layer through transform_convert_bfa_image_layer.cc) and the layer cage tool "Transform" (one cage, the layer's own rectangle)
 # (image_bfa_layer_gizmo.cc). This whole file is Bforartists code; space_toolsystem_toolbar.py imports `layer_tools`
 # and lists it in the tool lists of 'VIEW' and 'PAINT'. The tools are offered only when the shown image is layered
 # (a tool list item may be a function of the context), so a plain image, UV editing and mask editing see no change.
@@ -28,11 +28,15 @@ def register_props():
     )
     bpy.types.Scene.bfa_layer_orientation = EnumProperty(
         name="Orientation",
-        description="Axes of the layer transform tools",
+        # BFA - paint layers (round 8): the cage is always the layer's own rectangle and a scale always acts along the layer's
+        # own axes (a non-uniform scale along the canvas axes of a rotated layer would be a shear, which the format cannot
+        # store), so the dropdown only changes the Move axes and arrows. Lost if reverted: the tooltip promises a Global
+        # scale that does not exist.
+        description="Axes of the Move tool and its arrows. Scale and the cage always follow the layer's own axes",
         items=[
-            ('LOCAL', "Local", "The axes of the layer: handles and constraints follow its rotation",
+            ('LOCAL', "Local", "Move along the axes of the layer: the arrows and the X / Y constraints follow its rotation",
              'ORIENTATION_LOCAL', 0),
-            ('GLOBAL', "Global", "The axes of the canvas: the cage is the box around the layer",
+            ('GLOBAL', "Global", "Move along the axes of the canvas. Scaling still acts along the layer's own axes",
              'ORIENTATION_GLOBAL', 1),
         ],
     )

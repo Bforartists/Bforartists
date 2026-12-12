@@ -288,13 +288,17 @@ def draw_popover_body(layout, context):
     pkg = _pkg()
     flat = pkg._flat_for_poll(context)
     if flat is None:
+        # BFA - paint layers (round 8): the home of the pulls for a plain image or no image (the tool shelf tab and the
+        # Layer menu are hidden then): a pull makes a new layered image from the picture. Lost: no way to start a
+        # painting from a render without first making a layered image.
+        layout.label(text="Pull a picture from 3D")
+        draw_entries(layout, context, toolshelf.from_3d_entries()[:3])
         unlayered = pkg.editor_unlayered_image(context)
-        if unlayered is None:
-            layout.label(text="No image open")
-            return
-        layout.label(text="This image has no layers.")
-        op = layout.operator("image.bfa_make_layered", text="Convert to Layered Image", icon='IMAGE_LAYER_CONVERT')
-        op.image = unlayered.name
+        if unlayered is not None:
+            layout.separator()
+            layout.label(text="This image has no layers.")
+            op = layout.operator("image.bfa_make_layered", text="Convert to Layered Image", icon='IMAGE_LAYER_CONVERT')
+            op.image = unlayered.name
         return
     draw_send_buttons(layout, context)
     layout.separator()
@@ -451,7 +455,25 @@ def _layers_ui():
         return None
 
 
+class IMAGE_MT_bfa_from_3d(Menu):
+    """Image > From 3D: the pulls, for every image. With a layered image shown the picture becomes a new layer; with a
+    plain image or none a new layered image is made (round 8: the plain image has no Layer menu or tab any more)."""
+    bl_label = "From 3D"
+    bl_idname = "IMAGE_MT_bfa_from_3d"
+
+    def draw(self, context):
+        _menu_entries(self.layout, toolshelf.from_3d_entries()[:3])
+        if stack_min.is_stack(getattr(context.space_data, "image", None)):
+            _menu_entries(self.layout, toolshelf.from_3d_entries()[3:])
+
+
+def _slot_image_from_3d(layout, context):
+    layout.menu("IMAGE_MT_bfa_from_3d")
+
+
 def register_headers():
+    bpy.utils.register_class(IMAGE_MT_bfa_from_3d)
+    hooks.add("image_open_end", _slot_image_from_3d)
     hooks.add("header_overlay", _slot_header_overlay)
     lu = _layers_ui()
     if lu is not None and layer_menu_paint_over not in lu.layer_menu_extra:
@@ -463,6 +485,8 @@ def register_headers():
 
 
 def unregister_headers():
+    hooks.remove("image_open_end", _slot_image_from_3d)
+    bpy.utils.unregister_class(IMAGE_MT_bfa_from_3d)
     hooks.remove("header_overlay", _slot_header_overlay)
     lu = _layers_ui()
     if lu is not None and layer_menu_paint_over in lu.layer_menu_extra:

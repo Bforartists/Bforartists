@@ -491,7 +491,12 @@ void layer_update_state(const bContext *C, wmGizmoGroup *gzgroup)
     BKE_image_release_ibuf(layer_image, ibuf, nullptr);
   }
   copy_v2_v2(group->layer_size, size);
-  group->global = layers::orientation_global_get(flat);
+  /* BFA - paint layers (round 8): ONE cage, always the layer's own rectangle. The old Global mode drew the axis aligned
+   * box around a rotated layer and scaled along the canvas axes, which cannot be stored (the format has no shear), so a
+   * rotated layer got a skewed, unpredictable result. Scaling acts along the layer's own axes in both orientations; Global
+   * matters for Move only. Lost if reverted: a Global scale of a rotated layer is skewed again. */
+  group->global = false;
+  /* BFA - end */
   const float dims_global[2] = {1.0f, 1.0f};
   RNA_float_set_array(group->cage->ptr, "dimensions", group->global ? dims_global : size);
   WM_gizmo_set_flag(group->cage, WM_GIZMO_HIDDEN, false);

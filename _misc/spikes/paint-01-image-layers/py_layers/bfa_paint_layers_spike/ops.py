@@ -169,6 +169,55 @@ class BFAPL_OT_export_ora(Operator):
         return {'FINISHED'}
 
 
+class _SaveLayered:
+    """Shared body of the two save operators (a plain mixin: a registered operator must not subclass another one)."""
+    filepath: StringProperty(subtype='FILE_PATH')
+    filter_glob: StringProperty(default="*.ora", options={'HIDDEN'})
+    always_ask = True
+
+    @classmethod
+    def poll(cls, context):
+        img = getattr(getattr(context, "space_data", None), "image", None)
+        return img is not None and stack.is_layered(img)
+
+    def invoke(self, context, event):
+        flat = context.space_data.image
+        known = ora.remembered_path(flat)
+        if known and not self.always_ask:
+            self.filepath = known
+            return self.execute(context)
+        self.filepath = known or (flat.name + ".ora")
+        context.window_manager.fileselect_add(self)
+        return {'RUNNING_MODAL'}
+
+    def execute(self, context):
+        flat = context.space_data.image
+        path = bpy.path.ensure_ext(self.filepath, ".ora")
+        try:
+            ora.export_ora(flat, path)
+        except (stack.StackError, OSError) as e:
+            self.report({'ERROR'}, str(e))
+            return {'CANCELLED'}
+        self.report({'INFO'}, "Saved layered image: %s" % bpy.path.abspath(path))
+        return {'FINISHED'}
+
+
+class BFAPL_OT_save_layered_as(_SaveLayered, Operator):
+    bl_idname = "bfa_pl.save_layered_as"
+    bl_label = "Save Layered Image As"
+    bl_description = ("Save all layers as an OpenRaster (.ora) file for Krita, GIMP and MyPaint, in a file of your "
+                      "choice. The painting remembers the file for Save Layered Image. Groups become nested stacks")
+    always_ask = True
+
+
+class BFAPL_OT_save_layered(_SaveLayered, Operator):
+    bl_idname = "bfa_pl.save_layered"
+    bl_label = "Save Layered Image"
+    bl_description = ("Save all layers to the OpenRaster (.ora) file of this painting without asking (the file it was "
+                      "opened from or last saved to); the first time it asks for a file")
+    always_ask = False
+
+
 class BFAPL_OT_import_ora(Operator):
     bl_idname = "bfa_pl.import_ora"
     bl_label = "Import OpenRaster"
@@ -313,7 +362,7 @@ class BFAPL_FH_ora_drop(FileHandler):
                 context.region is not None and context.region.type == 'WINDOW')
 
 
-classes = (BFAPL_OT_add_image, BFAPL_OT_export_ora, BFAPL_OT_import_ora, BFAPL_OT_open_ora,
+classes = (BFAPL_OT_add_image, BFAPL_OT_export_ora, BFAPL_OT_save_layered_as, BFAPL_OT_save_layered, BFAPL_OT_import_ora, BFAPL_OT_open_ora,
            BFAPL_OT_layer_move_extreme, BFAPL_FH_ora_drop)
 
 

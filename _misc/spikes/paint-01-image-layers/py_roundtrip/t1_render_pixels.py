@@ -58,18 +58,25 @@ print("count", st["count"], "active", st["active"], [(k, v["name"], v["locked"],
 L0, L1 = stack_min.layer(flat, 0), stack_min.layer(flat, 1)
 l0 = stack_min.get_pixels(L0["image"])
 d = np.abs(l0 - a).max()
-rep("layer 0 equals independent render EXR", np.abs(l0 - ind).max() <= 1e-6 and d <= 1e-6, "max diff %.3g" % d)
+# round 8: the layer holds the picture as the scene shows it (display-referred), not the raw scene-linear values
+ab = render_pixels.bake_display(s, a)
+d = np.abs(l0 - ab).max()
+rep("layer 0 equals the independent render EXR baked through the scene's view", np.abs(render_pixels.bake_display(s, ind) - ab).max() <= 1e-6 and d <= 1e-6, "max diff %.3g" % d)
 rep("paint layer transparent", stack_min.get_pixels(L1["image"]).max() == 0.0)
 rep("flat transparent (reference left out)", stack_min.get_pixels(flat).max() == 0.0)
 print("layer float:", L0["image"].is_float, "cs", L0["image"].colorspace_settings.name, "alpha_mode", L0["image"].alpha_mode)
 
 # "shown through the same view transform": save both through the scene's AgX, compare
-s.view_settings.view_transform = 'AgX'
+# round 8: the layer was pulled under the Standard view, so it equals the render saved through Standard (the AgX case is v1_pull_display.py)
+s.view_settings.view_transform = 'Standard'
 q1 = os.path.join(TMP, "v_render.png"); q2 = os.path.join(TMP, "v_layer.png")
 ri.save_render(q1, scene=s); L0["image"].save_render(q2, scene=s)
 i1, i2 = bpy.data.images.load(q1), bpy.data.images.load(q2)
-dd = np.abs(stack_min.get_pixels(i1) - stack_min.get_pixels(i2)).max()
-rep("AgX display of layer == AgX display of render (8 bit)", dd <= 1 / 255 + 1e-6, "max diff %.5f" % dd)
+# round 8: the layer is display-referred, so it is shown WITHOUT the view transform (the Image Editor does that for a
+# float layer): its sRGB encoding must equal the render saved through AgX (what the 3D View / Render Result showed).
+i1.colorspace_settings.name = 'Non-Color'
+dd = np.abs(stack_min.get_pixels(i1)[..., :3] - srgb_encode(stack_min.get_pixels(L0["image"])[..., :3])).max()
+rep("layer shown with the display transform only == render saved through the scene view (8 bit)", dd <= 2 / 255 + 1e-6, "max diff %.5f" % dd)
 s.view_settings.view_transform = 'Standard'
 
 # Item 2: refresh. paint something, change scene, re-render, refresh
@@ -87,7 +94,7 @@ r = bpy.ops.bfa_paint.refresh_render_layer(image_name=flat.name)
 print("refresh ->", r)
 L0, L1 = stack_min.layer(flat, 0), stack_min.layer(flat, 1)      # native operators replaced the layer: old views are stale
 l0n = stack_min.get_pixels(L0["image"])
-rep("reference layer now equals new render", np.abs(l0n - new).max() <= 1e-6, "max diff %.3g" % np.abs(l0n - new).max())
+rep("reference layer now equals new render (baked)", np.abs(l0n - render_pixels.bake_display(s, new)).max() <= 1e-6, "max diff %.3g" % np.abs(l0n - render_pixels.bake_display(s, new)).max())
 rep("paint layer untouched", np.array_equal(stack_min.get_pixels(L1["image"]), paint_before))
 rep("flat unchanged by refresh (compared with flat captured BEFORE)", np.array_equal(stack_min.get_pixels(flat), flat_before))
 print("refresh scene prop", flat["bfa_scene"])

@@ -202,6 +202,18 @@ Orientation and Auto Apply of the layer transform tools were optional root keys 
 (`Scene.bfa_layer_auto_apply`, `.bfa_layer_orientation`, ID system properties of the scene, saved with the file, one setting per scene for every image), so changing them never writes the image. A file that still has the two keys in a
 stack keeps them (unknown root keys survive every native rewrite) and nothing reads them. `Image.bfa_layers.auto_apply` / `.orientation` are aliases of the Scene properties for scripts.
 
+## v1.6 optional keys on the flat image (round 8, 12 December 2026)
+
+Plain ID properties of the FLAT image (not of the `bfa_paint` group), none of them is part of the stack signature, so writing them never makes the flat stale and no native rewrite touches them:
+
+- `bfa_ora_path` (string): the OpenRaster file the painting was opened from (Import / Open OpenRaster) or last saved to (Save Layered Image / Save Layered Image As). `//relative` to the .blend when the .blend is saved and the file lies on the same drive, else
+  the absolute path. Save Layered Image writes there without a dialog. Absent = the first Save Layered Image asks for a file.
+- `bfa_baked_view` (string, written by Pull Render / Composite / Viewport and Refresh Render): the colour management the pulled picture was baked with, `"<display device> | <view transform> | <look> | exposure E gamma G[ | curves]"`. The pulled reference layer holds
+  DISPLAY-REFERRED pixels (what the Render Result / 3D View showed, "Save As Render" semantics), not scene-linear ones. Only information for the way back to 3D: with a Standard view and an sRGB display the baked picture goes back exactly (sRGB decode, then the same
+  view again); with AgX, a look, exposure or curves the painting is transformed a second time on its way through the scene view (see FINDINGS round 8, point 3).
+
+Not in the format and not stored (decided, point 5, still open): the layer key `selected` (optional, absent = not selected) is reserved for the multi-selection of layers; nothing writes it yet.
+
 ## RNA access (no mirror)
 
 `Image.bfa_layers` (`BfaPaintLayers`: `is_layered`, `active_index`, `active`, `layers`) and `BfaPaintLayer` (`name`,

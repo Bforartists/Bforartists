@@ -26,6 +26,8 @@ from bpy.types import Panel
 from bl_ui import bfa_image_layers_shelf as shelf
 from bl_ui.bfa_image_layers_shelf import OperatorEntry, Separator, draw_entries, tab_category_fix, tab_poll
 
+from . import stack_min
+
 # ------------------------------------------------------------------ state
 
 # The camera icon of camera data in the Outliner (outliner_draw.cc: ID_CA -> ICON_OUTLINER_DATA_CAMERA).
@@ -41,7 +43,10 @@ def _flat(context):
     return img if _pkg().stack_min.is_stack(img) else None
 
 
-_tab_poll = tab_poll
+def _tab_poll(context):
+    """BFA - paint layers (round 8): the From 3D / Back to 3D panels of the tab "Layer" show for a layered image only, so
+    the tab disappears on a plain image. The pulls of a plain image are in the Paint Over popover and Image > From 3D."""
+    return tab_poll(context) and stack_min.is_stack(getattr(context.space_data, "image", None))
 
 
 def from_3d_entries():

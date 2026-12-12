@@ -96,6 +96,30 @@ def _load_png(data, tmpdir, name):
         bpy.data.images.remove(img)
 
 
+# BFA - paint layers (round 8): the painting remembers the .ora file it was opened from or saved to, so "Save Layered
+# Image" writes there without a dialog. Optional ID property ``bfa_ora_path`` on the flat (a string, no pointer; relative
+# to the .blend ("//...") when the .blend is saved and the file lies under it, else absolute). It is not part of the
+# stack signature, so it never makes the flat stale. Lost if reverted: Save Layered Image would ask for a file each time.
+ORA_PATH_KEY = "bfa_ora_path"
+
+
+def remember_path(flat, filepath):
+    import os
+    path = os.path.normpath(bpy.path.abspath(filepath))
+    if bpy.data.filepath:
+        try:
+            path = bpy.path.relpath(path)      # "//..." when on the same drive, the absolute path otherwise
+        except ValueError:
+            pass
+    flat[ORA_PATH_KEY] = path
+
+
+def remembered_path(flat):
+    """Absolute path of the .ora file of the painting, "" when it has none."""
+    p = flat.get(ORA_PATH_KEY, "")
+    return bpy.path.abspath(p) if p else ""
+
+
 def export_ora(flat, filepath):
     if not stack.is_layered(flat):
         raise stack.StackError("image is not layered")
@@ -167,6 +191,7 @@ def export_ora(flat, filepath):
             z.writestr("Thumbnails/thumbnail.png", thumb_png, compress_type=zipfile.ZIP_STORED)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    remember_path(flat, filepath)
     return filepath
 
 
@@ -245,6 +270,7 @@ def import_ora(filepath, name=None, float_buffer=False):
         top_layer = max(i for i, e in enumerate(ents) if e.get("image") is not None)
         stack._write(flat, ents, selected[0] if selected else top_layer)
         stack.flatten(flat)      # native flatten; also records the stack so the picture counts as up to date
+        remember_path(flat, filepath)
         return flat
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

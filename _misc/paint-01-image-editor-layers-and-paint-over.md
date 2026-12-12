@@ -650,3 +650,17 @@ Still open:
 |---|---|---|
 | 12 | Hotkeys for the new image paint tools: the same as their Grease Pencil twins? | Yes where the key is free in the Image Editor. Not part of decision 9 |
 | 15 | Filters that stay live on a layer, although OpenRaster cannot store them? | Operators first. Live filters later, baked into the pixels on OpenRaster export (section 4.1) |
+
+## 4.4 Round 8 decisions (12 December 2026)
+
+- **Pull = render, then copy.** Pull Render / Pull Composite render the current frame first (modal render with progress, Esc cancels and pulls nothing); `use_existing` copies the Render Result as it is. Refresh Render keeps using the newest render.
+- **Pulled pictures are display-referred.** What the 3D View / Render Result shows (view transform, look, exposure, gamma, curves of the scene) is what the layer holds ("Save As Render" semantics, 16-bit PNG decode). The painting records the baked view (`bfa_baked_view`);
+  sending it back to 3D is exact with a Standard view and a second transform with AgX and others, which the Send buttons say in a warning. Nothing is converted silently.
+- **Scaling always acts along the layer's own axes**, in Local and Global orientation, with one cage (the layer's own rectangle). Orientation Global changes the Move axes and arrows only. A true global non-uniform scale needs a shear term in the format (cost in FINDINGS, round 8, point 1), not built.
+- **Layer-only interface only for layered images** (poll): Layers tab, Layer shelf tab, Layer menu, layer dropdown, Flatten, Save Layered. What starts layering stays everywhere: New Layered, Convert, Import OpenRaster, Paint Over popover (with the pulls) and Image > From 3D.
+- **Save Layered Image / Save Layered Image As...** (OpenRaster) under Save / Save As; the painting remembers its `.ora` file (`bfa_ora_path`). No unsaved-layers state exists.
+- Open: multi-selection of layers (point 5), the Image sidebar colour settings of a layered image (greyed because the flat counts as dirty).
+
+New UI strings of round 8: "Save Layered Image", "Save Layered Image As...", "From 3D" (Image sub-menu, existing group label reused), "Pull a picture from 3D" (Paint Over popover label), "Use Existing Render" and its tooltip "Copy the Render Result as it is, without rendering the current frame first",
+the new Pull Render / Pull Composite tooltip ("Render the current frame, then copy the picture, as the scene shows it, ..."), the two tooltips of Save Layered Image (As), the Orientation tooltips ("Axes of the Move tool and its arrows. Scale and the cage always follow the layer's own axes", "Move along the axes of the layer: ...", "Move along the axes of the canvas. Scaling still acts along the layer's own axes"),
+the error "The scene has no camera to render with", the warning of `_baked_view_note`, the report "Saved layered image: <path>".

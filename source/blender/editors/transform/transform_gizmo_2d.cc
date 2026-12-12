@@ -361,7 +361,9 @@ static int gizmo2d_calc_transform_orientation(const bContext *C)
   /* BFA - paint layers: the gizmo orientation is Local (the layer's own axes) or Global, as the tool setting says.
    * Lost: the handles ignore the Orientation dropdown of the layer tools. */
   if (area->spacetype == SPACE_IMAGE && ed::image_layers::layer_gizmo2d_poll(C)) {
-    return ed::image_layers::layer_orientation_local(C) ? V3D_ORIENT_LOCAL : V3D_ORIENT_GLOBAL;
+    /* Round 8: the scale handles always act along the layer's own axes (see transform_orientations.cc), whatever the
+     * Orientation setting says; Global matters for the Move arrows only. */
+    return V3D_ORIENT_LOCAL;
   }
   /* BFA - end */
   if (area->spacetype != SPACE_SEQ) {
@@ -383,13 +385,15 @@ static int gizmo2d_calc_transform_orientation(const bContext *C)
   return V3D_ORIENT_GLOBAL;
 }
 
-static float gizmo2d_calc_rotation(const bContext *C)
+static float gizmo2d_calc_rotation(const bContext *C, const bool scale_handles = false)
 {
   ScrArea *area = CTX_wm_area(C);
   /* BFA - paint layers: the rotation of the active layer when the orientation is Local, so the box and the arrows turn
    * with the layer. Lost: the handles stay axis aligned while the layer is rotated and Local is chosen. */
   if (area->spacetype == SPACE_IMAGE) {
-    return ed::image_layers::layer_gizmo2d_rotation(C);
+    /* Round 8: the scale handles turn with the layer in both orientations (scale acts along its own axes). */
+    return scale_handles ? ed::image_layers::layer_own_rotation(C) :
+                           ed::image_layers::layer_gizmo2d_rotation(C);
   }
   /* BFA - end */
   if (area->spacetype != SPACE_SEQ) {
@@ -901,7 +905,7 @@ static void gizmo2d_resize_refresh(const bContext *C, wmGizmoGroup *gzgroup)
       ggd->gizmo_xy[i]->flag &= ~WM_GIZMO_HIDDEN;
     }
     copy_v2_v2(ggd->origin, origin);
-    ggd->rotation = gizmo2d_calc_rotation(C);
+    ggd->rotation = gizmo2d_calc_rotation(C, true);
   }
 }
 

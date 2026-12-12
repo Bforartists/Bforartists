@@ -46,8 +46,9 @@ def loop_3d_2d_3d():
     flat = [i for i in bpy.data.images if stack_min.is_stack(i)][0]
     ref = stack_min.layer(flat, 0)
     pnt = stack_min.layer(flat, 1)
-    d = np.abs(stack_min.get_pixels(ref["image"])[..., :3] - file_render[..., :3]).max()
-    check("3D->2D reference layer equals the render pixels", d < TOL, "max diff %.2e" % d)
+    # round 8: the pulled layer holds the picture as the scene shows it (display-referred), see render_pixels.bake_display
+    d = np.abs(stack_min.get_pixels(ref["image"])[..., :3] - render_pixels.bake_display(s, file_render)[..., :3]).max()
+    check("3D->2D reference layer equals the render pixels (baked through the scene's view)", d < TOL, "max diff %.2e" % d)
     check("3D->2D size is the render size", tuple(flat.size) == (s.render.resolution_x, s.render.resolution_y) == tuple(ref["image"].size), str(tuple(flat.size)))
     check("3D->2D colour space: float, linear, premultiplied", flat.is_float and ref["image"].is_float
           and flat.colorspace_settings.name == ref["image"].colorspace_settings.name and flat.alpha_mode == 'PREMUL' and ref["image"].alpha_mode == 'PREMUL',
@@ -165,7 +166,7 @@ def loop_compositor_2d_compositor():
     click("Paint Over Render (Composite)")
     flat = [i for i in bpy.data.images if stack_min.is_stack(i)][0]
     ref = stack_min.get_pixels(stack_min.layer(flat, 0)["image"])
-    d = np.abs(ref[..., :3] - composite_file[..., :3]).max()
+    d = np.abs(ref[..., :3] - render_pixels.bake_display(s, composite_file)[..., :3]).max()
     check("compositor->2D: the reference layer is the composited (inverted) picture", d < TOL, "max diff %.2e" % d)
     paint(flat)
     bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, by_depth=False)

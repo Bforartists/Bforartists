@@ -7,6 +7,7 @@ to the camera. Rule under test (one set of pull operators): the picture becomes 
 the open painting plus an empty Paint layer above it, always, in one undo step. Reference layers are not part of the
 flat, the planes or the compositor result, so nothing the pull adds is sent back to 3D: no feedback doubling.
 
+Round 8: the pulled layer holds the picture as the scene shows it (Standard view here: the linear render clipped to 0..1).
 Pixel checks per combination: the pulled layer equals what the render shows (flat-over-render for the Combined pass with
 planes, the composited picture for the compositor), the open painting's paint layer and its stored flat are untouched,
 and the planes / compositor input are exactly what they were before the pull (so the next render does not change).
@@ -121,7 +122,7 @@ def gen():
     yield 0.4
     for source in ('COMBINED', 'COMPOSITE'):
         got = pull(source)
-        err = float(np.abs(got[..., :3] - expected_over_plain).max())
+        err = float(np.abs(got[..., :3] - np.clip(expected_over_plain, 0.0, 1.0)).max())
         T.check("planes x %s: the pulled layer equals the render (flat-over-render)" % source, err < 3e-3, "max err %.5f" % err)
         yield 0.3
     got = pull('VIEWPORT')
@@ -138,10 +139,10 @@ def gen():
         render_again()
         yield 0.4
         got = pull('COMBINED')
-        err = float(np.abs(got[..., :3] - plain).max())
+        err = float(np.abs(got[..., :3] - np.clip(plain, 0.0, 1.0)).max())
         T.check("compositor %s x Render: the pulled layer is the render without the painting" % method, err < 3e-3, "max err %.5f" % err)
         got = pull('COMPOSITE')
-        err = float(np.abs(got[..., :3] - expected_over_plain).max())
+        err = float(np.abs(got[..., :3] - np.clip(expected_over_plain, 0.0, 1.0)).max())
         T.check("compositor %s x Composite: the pulled layer equals the composite" % method, err < 3e-3, "max err %.5f" % err)
         over(bpy.ops.bfa_paint.composite_remove)
         yield 0.3
@@ -152,10 +153,10 @@ def gen():
     yield 0.4
     got = pull('COMPOSITE')
     comp = render_file_array(N.s, "r10_depth")[..., :3]
-    err = float(np.abs(got[..., :3] - comp).max())
+    err = float(np.abs(got[..., :3] - np.clip(comp, 0.0, 1.0)).max())
     T.check("depth composite x Composite: the pulled layer equals the composited render", err < 3e-3, "max err %.5f" % err)
     got = pull('COMBINED')
-    err = float(np.abs(got[..., :3] - plain).max())
+    err = float(np.abs(got[..., :3] - np.clip(plain, 0.0, 1.0)).max())
     T.check("depth composite x Render: the Combined pass is before the compositor (no paint in it)", err < 3e-3, "max err %.5f" % err)
     over(bpy.ops.bfa_paint.composite_remove)
     yield 0.3
@@ -169,7 +170,7 @@ def gen():
     render_again()
     yield 0.3
     got = pull('COMBINED')
-    err = float(np.abs(got[..., :3] - plain).max())
+    err = float(np.abs(got[..., :3] - np.clip(plain, 0.0, 1.0)).max())
     T.check("camera background x Render: the render has no paint (the background is viewport only)", err < 3e-3, "max err %.5f" % err)
     over(bpy.ops.bfa_paint.show_in_camera_remove, image_name=N.flat_name)
     yield 0.3

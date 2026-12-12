@@ -39,7 +39,8 @@ def truth_from_view(v3, v3region):
     """What the 3D View itself would render through its camera (the reference of the viewport pull)."""
     with bpy.context.temp_override(window=S["win"], area=v3, region=v3region, space_data=v3.spaces.active):
         bpy.ops.render.opengl(write_still=False, view_context=True)
-    return rp.composited_pixels(bpy.context.scene, "u2_truth")
+    # round 8: the pulled layer holds the picture as the scene shows it (display-referred), so the truth is baked the same way
+    return rp.bake_display(bpy.context.scene, rp.composited_pixels(bpy.context.scene, "u2_truth"))
 
 
 def pulled_pixels(flat):

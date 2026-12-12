@@ -35,11 +35,12 @@ for method in ('EFFECT', 'SPLICE'):
     r = bpy.ops.bfa_paint.refresh_render_layer(image_name=flat.name)
     R = stack_min.layer(flat, 0)["image"]      # the native operators replaced the layer image
     got = stack_min.get_pixels(R)
-    d = np.abs(got - plain).max()
+    plain_b = render_pixels.bake_display(s, plain)      # round 8: layers hold the picture as the scene shows it
+    d = np.abs(got - plain_b).max()
     rep("Refresh Render Layer (Combined pass route) does not bake the paint", d < 1e-6, "max diff to plain render %.3g" % d)
     rep("paint layer still holds the red", np.abs(stack_min.get_pixels(P) - art).max() == 0)
     bpy.ops.bfa_paint.paint_over_render()
     flat2 = [i for i in bpy.data.images if stack_min.is_stack(i) and i != flat][0]
-    d2 = np.abs(stack_min.get_pixels(stack_min.layer(flat2, 0)["image"]) - plain).max()
+    d2 = np.abs(stack_min.get_pixels(stack_min.layer(flat2, 0)["image"]) - plain_b).max()
     rep("second Paint Over Render with composite active: Render layer is clean", d2 < 1e-6, "max diff %.3g" % d2)
     print("flat1 name", flat.name, "flat2 name", flat2.name)

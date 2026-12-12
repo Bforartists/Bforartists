@@ -185,6 +185,66 @@ def combined_pixels(scene, tmp_name="bfa_spike_combined", view_layer=None):
         os.remove(path)
 
 
+def srgb_decode(x):
+    x = np.clip(x, 0.0, 1.0)
+    return np.where(x <= 0.04045, x / 12.92, np.power((x + 0.055) / 1.055, 2.4))
+
+
+def view_description(scene):
+    """What the scene's colour management does to a picture on its way to the screen, as one line (stored on the
+    painting as ``bfa_baked_view`` so the way back to 3D can tell how the picture was made)."""
+    vs, ds = scene.view_settings, scene.display_settings
+    out = "%s | %s | %s" % (ds.display_device, vs.view_transform, vs.look)
+    out += " | exposure %.3g gamma %.3g" % (vs.exposure, vs.gamma)
+    if vs.use_curve_mapping:
+        out += " | curves"
+    return out
+
+
+def view_is_neutral(scene):
+    """True when the scene's view is Standard with no look, exposure, gamma or curves (an sRGB display): then the
+    baked picture is exactly what a linear render becomes again on its way back through the same scene."""
+    vs = scene.view_settings
+    return (scene.display_settings.display_device == 'sRGB' and vs.view_transform == 'Standard' and
+            vs.look in ('None', '') and abs(vs.exposure) < 1e-6 and abs(vs.gamma - 1.0) < 1e-6 and
+            not vs.use_curve_mapping)
+
+
+def bake_display(scene, linear, tmp_name="bfa_spike_bake"):
+    """BFA - paint layers: the picture as the scene shows it (``Save As Render``): view transform, look, exposure,
+    gamma and curves of the scene applied, through the 16-bit PNG that Image.save_render writes with the scene's
+    colour management. Returned in the form the layer pipeline takes (float32 (h, w, 4), premultiplied, scene-linear
+    values) but display-referred in meaning: the sRGB decode of the displayed picture, so a layer stored as 8-bit sRGB
+    holds exactly the displayed bytes, and the Image Editor (display transform only, no view transform) shows what the
+    3D View / Render Result showed. Lost if reverted: a pulled AgX render looks washed out or too contrasty, because the
+    raw linear values got only the sRGB curve. The display device is assumed to be sRGB."""
+    h, w = linear.shape[:2]
+    tmp = bpy.data.images.new(tmp_name + "_src", w, h, alpha=True, float_buffer=True)
+    path = os.path.join(tmp_dir(), tmp_name + ".png")
+    rd = scene.render.image_settings
+    keep = (rd.media_type, rd.file_format, rd.color_depth, rd.color_mode, rd.color_management)
+    try:
+        tmp.alpha_mode = 'PREMUL'
+        tmp.pixels.foreach_set(np.ascontiguousarray(linear, np.float32).reshape(-1))
+        rd.media_type = 'IMAGE'
+        rd.file_format, rd.color_depth, rd.color_mode, rd.color_management = 'PNG', '16', 'RGBA', 'FOLLOW_SCENE'
+        tmp.save_render(path, scene=scene)
+    finally:
+        rd.media_type = keep[0]
+        rd.file_format, rd.color_depth, rd.color_mode, rd.color_management = keep[1:]
+        bpy.data.images.remove(tmp)
+    png = bpy.data.images.load(path)
+    try:
+        png.colorspace_settings.name = 'Non-Color'      # raw encoded values, no decode by Blender
+        png.alpha_mode = 'STRAIGHT'
+        enc = stack_min.get_pixels(png).copy()
+    finally:
+        bpy.data.images.remove(png)
+        os.remove(path)
+    out = srgb_decode(enc[..., :3]) * enc[..., 3:4]
+    return np.concatenate([out, enc[..., 3:4]], axis=2).astype(np.float32)
+
+
 # What the last render_pixels() call returned: "COMBINED" or "COMPOSITE", and why the Combined pass was not used.
 last_source = None
 problem = {}

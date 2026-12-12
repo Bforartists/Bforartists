@@ -443,11 +443,9 @@ def gen():
     r_, f = v0["r"], 1.5
     yield from typed("resize", ['X', 'ONE', 'PERIOD', 'FIVE', 'RET'])
     v1 = vals()
-    c_, s_ = math.cos(r_), math.sin(r_)
-    exp_x, exp_y = v0["sx"] * math.hypot(f * c_, s_), v0["sy"] * math.hypot(f * s_, c_)
-    # SELF-CONSISTENCY only: the expectation is the control vector formula of the implementation (a constrained scale on a rotated layer
-    # acts on the CANVAS axes and changes both stored scales); there is no independent reference for this approximation.
-    T.check("Scale X 1.5 typed on a layer rotated %.2f rad: scale (%.4f, %.4f) equals the control vector formula (%.4f, %.4f) (self-consistency, documented behaviour)" % (r_, v1["sx"], v1["sy"], exp_x, exp_y),
+    # round 8: a scale always acts along the layer's own axes (no approximation, no shear): X 1.5 multiplies ONLY the X scale
+    exp_x, exp_y = v0["sx"] * f, v0["sy"]
+    T.check("Scale X 1.5 typed on a layer rotated %.2f rad: scale (%.4f, %.4f) is exactly (%.4f, %.4f), the layer's own X axis" % (r_, v1["sx"], v1["sy"], exp_x, exp_y),
             abs(v1["sx"] - exp_x) < 2e-3 and abs(v1["sy"] - exp_y) < 2e-3)
     undo()
     yield 0.3
@@ -870,7 +868,7 @@ def gen():
         b, m = yield from gizmo_pixels("orient_scale_" + orient.lower(), "builtin.scale")
         c0 = to_window(*centre())
         allp = [from_screenshot_rc(r_, c_) for r_, c_ in zip(*np.nonzero(m))]
-        want = r0_ if orient == 'LOCAL' else 0.0
+        want = r0_      # round 8: the scale handles follow the layer in Global too
         ux, uy = math.cos(want), math.sin(want)
         band = [p for p in allp if 12 < (p[0] - c0[0]) * ux + (p[1] - c0[1]) * uy < 100 and abs(-(p[0] - c0[0]) * uy + (p[1] - c0[1]) * ux) < 3]
         T.check("%s: the X scale axis is found along %.2f rad (%d gizmo pixels)" % (orient, want, len(band)), len(band) > 20)
@@ -886,7 +884,7 @@ def gen():
             d0 = math.hypot(path[k][0] - c0[0], path[k][1] - c0[1])
             d1 = math.hypot(path[-1][0] - c0[0], path[-1][1] - c0[1])
             f = d1 / d0
-            if orient == 'LOCAL':
+            if True:
                 T.check("LOCAL: Scale box drag changes ONLY the X stored scale (%.4f -> %.4f, factor %.3f, mouse ratio %.3f), Y %.4f -> %.4f, rotation unchanged, centre fixed (%.3f, %.3f)" % (
                     v0["sx"], v1["sx"], v1["sx"] / v0["sx"], f, v0["sy"], v1["sy"], v1["ox"] - v0["ox"], v1["oy"] - v0["oy"]),
                     abs(v1["sx"] / v0["sx"] - f) < 0.05 * f and abs(v1["sy"] - v0["sy"]) < 1e-5 and abs(v1["r"] - v0["r"]) < 1e-5 and abs(v1["ox"] - v0["ox"]) < 0.05 and abs(v1["oy"] - v0["oy"]) < 0.05)
@@ -904,7 +902,7 @@ def gen():
         v0 = vals()
         yield from typed("resize", ['X', 'TWO', 'RET'])
         v1 = vals()
-        if orient == 'LOCAL':
+        if True:
             T.check("LOCAL: typed S X 2 doubles ONLY the X stored scale (%.4f -> %.4f, Y %.4f -> %.4f)" % (v0["sx"], v1["sx"], v0["sy"], v1["sy"]),
                     abs(v1["sx"] - 2 * v0["sx"]) < 1e-3 and abs(v1["sy"] - v0["sy"]) < 1e-4)
         else:
@@ -919,7 +917,7 @@ def gen():
         v0 = vals()
         (bx0, by0), (bx1, by1) = box_of(v0)
         cxx, cyy = centre(v0)
-        if orient == 'LOCAL':
+        if True:
             vx_, vy_ = -math.sin(r0_), math.cos(r0_)
             top = to_window(cxx + vx_ * LH / 2 * v0["sy"], cyy + vy_ * LH / 2 * v0["sy"])
             bot_c = (cxx - vx_ * LH / 2 * v0["sy"], cyy - vy_ * LH / 2 * v0["sy"])
@@ -937,7 +935,7 @@ def gen():
         v1 = vals()
         z = zoom_of()
         grow = ((path[-1][0] - path[k][0]) * direction[0] + (path[-1][1] - path[k][1]) * direction[1]) / z
-        if orient == 'LOCAL':
+        if True:
             exp_h = LH * v0["sy"] + grow
             T.check("LOCAL cage, top edge dragged along the layer's Y: ONLY the Y stored scale changes (%.4f -> %.4f, height %.2f -> %.2f px, expected %.2f), X scale and rotation unchanged" % (
                 v0["sy"], v1["sy"], LH * v0["sy"], LH * v1["sy"], exp_h), abs(LH * v1["sy"] - exp_h) < 0.04 * exp_h and abs(v1["sx"] - v0["sx"]) < 1e-5 and abs(v1["r"] - v0["r"]) < 1e-5)

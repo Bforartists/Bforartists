@@ -794,12 +794,16 @@ short transform_orientation_matrix_get(bContext *C,
   }
 
   /* BFA - paint layers: Local = the axes of the active layer (the Image Editor's layer transform, see
-   * transform_convert_bfa_image_layer.cc). Lost: X / Y constraints of a layer ignore its rotation. */
-  if (t->spacetype == SPACE_IMAGE && orient_index == V3D_ORIENT_LOCAL &&
-      ed::image_layers::layer_transform_context(C))
+   * transform_convert_bfa_image_layer.cc). Lost: X / Y constraints of a layer ignore its rotation.
+   * Round 8: a SCALE always acts along the layer's own axes, also with the Global orientation (a non-uniform scale along
+   * the canvas axes of a rotated layer is a shear, which the format cannot store). The constraint line that is drawn
+   * comes from this same matrix, so what is drawn is what happens. Lost if reverted: Global S X on a rotated layer is
+   * skewed again. */
+  if (t->spacetype == SPACE_IMAGE && ed::image_layers::layer_transform_context(C) &&
+      (orient_index == V3D_ORIENT_LOCAL || t->mode == TFM_RESIZE))
   {
-    axis_angle_to_mat3_single(r_spacemtx, 'Z', ed::image_layers::layer_gizmo2d_rotation(C));
-    return orient_index;
+    axis_angle_to_mat3_single(r_spacemtx, 'Z', ed::image_layers::layer_own_rotation(C));
+    return t->mode == TFM_RESIZE ? short(V3D_ORIENT_LOCAL) : orient_index;
   }
   /* BFA - end */
 

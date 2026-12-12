@@ -246,7 +246,7 @@ def _reference_index(flat):
 def _render_notes(scene):
     """Remember where the reference layer came from, so Refresh Render can render the same scene again."""
     return {"bfa_scene": scene.name, "bfa_camera": scene.camera.name if scene.camera else "",
-            "bfa_frame": scene.frame_current}
+            "bfa_frame": scene.frame_current, "bfa_baked_view": render_pixels.view_description(scene)}
 
 
 @persistent
@@ -267,6 +267,18 @@ def _render_post(scene, *args):
         scene.bfa_paint_render_stamp = json.dumps(stamp)
     except Exception:           # the stamp is an aid: never let it break a render
         scene.bfa_paint_render_stamp = ""
+
+
+def _baked_view_note(op, flat, scene):
+    """BFA - paint layers (round 8): a pulled picture is display-referred (the view transform of the scene is baked in, see
+    render_pixels.bake_display). Sending the painting back to 3D / the compositor runs it through the scene's view again:
+    exact with a Standard view, a second transform with AgX, a look, exposure or curves. Said once per send, with the view
+    that was baked in (``bfa_baked_view`` on the painting). Lost: the double transform happens silently."""
+    baked = flat.get("bfa_baked_view", "")
+    if baked and not render_pixels.view_is_neutral(scene):
+        op.report({'WARNING'}, "This painting was made from a picture with the view '%s' baked in. The scene's view "
+                               "('%s') is applied to it again when it is shown in 3D: set the view transform to Standard "
+                               "for an exact result" % (baked, render_pixels.view_description(scene)))
 
 
 def _render_stamp(scene):
@@ -370,29 +382,116 @@ def _paint_over(op, context, arr, name_label, layer_name, source):
 
 # ---------------------------------------------------------------- 1, 2, 3 pull
 
+# BFA - paint layers (round 8): Pull Render and Pull Composite render the current frame first. A pull that works
+# on an old Render Result gave the picture of an earlier state of the scene (or "Render the scene first"). The render
+# is the normal modal render (progress, Esc cancels); the pull happens when it completes, through the render_complete
+# handler below. State of that wait: which pull, where it was pressed. Cancel or a failed render leaves nothing.
+_pending_pull = {}
+
+
+def _pull_target_context(p):
+    """Window / area / region the pending pull ``p`` was pressed in (the Image Editor), None when gone."""
+    wm = bpy.context.window_manager
+    for win in wm.windows:
+        if win.as_pointer() != p.get("window"):
+            continue
+        for area in win.screen.areas:
+            if area.as_pointer() == p.get("area"):
+                region = next((r for r in area.regions if r.type == 'WINDOW'), None)
+                return win, area, region
+    return None
+
+
+def _pull_after_render():
+    """Timer callback (main loop, no render job running any more): the real pull, EXEC with use_existing."""
+    p = dict(_pending_pull)
+    _pending_pull.clear()
+    if not p:
+        return None
+    try:
+        tgt = _pull_target_context(p)
+        if tgt is not None:
+            win, area, region = tgt
+            with bpy.context.temp_override(window=win, area=area, region=region, scene=bpy.data.scenes.get(p["scene"])):
+                bpy.ops.bfa_paint.paint_over_render('EXEC_DEFAULT', source=p["source"], use_existing=True)
+        else:
+            bpy.ops.bfa_paint.paint_over_render('EXEC_DEFAULT', source=p["source"], use_existing=True)
+    except Exception as e:
+        print("Pull after render failed:", e)
+    return None
+
+
+@persistent
+def _render_complete_pull(*args):
+    if _pending_pull:
+        bpy.app.timers.register(_pull_after_render, first_interval=0.0)
+
+
+@persistent
+def _render_cancel_pull(*args):
+    _pending_pull.clear()       # Esc: nothing pulled, nothing created, the Render Result stays as the user left it
+
+
 class BFA_OT_paint_over_render(bpy.types.Operator):
     bl_idname = "bfa_paint.paint_over_render"
     bl_label = "Pull Render"
-    bl_description = ("Copy the last render (F12), or its composited picture, into the Image Editor to paint over it. "
-                      "With a layered image shown the picture becomes a new locked layer on top, with an empty layer "
-                      "above it to paint on. With any other image (or none) a new layered image is made from it. "
-                      "One undo step")
+    bl_description = ("Render the current frame, then copy the picture, as the scene shows it, into the Image Editor "
+                      "to paint over it. Esc cancels the render and pulls nothing. With a layered image shown the "
+                      "picture becomes a new locked layer on top, with an empty layer above it to paint on. With any "
+                      "other image (or none) a new layered image is made from it. One undo step")
     # No REGISTER and no UNDO: the native operators it calls push the undo steps, and Adjust Last Operation
     # could undo one of them.
     bl_options = set()
 
     @classmethod
     def poll(cls, context):
-        return _poll_render(cls, context)
+        if not _native_idle(cls):
+            return False
+        if context.scene.camera is None and render_pixels.render_image(context.scene) is None:
+            cls.poll_message_set("The scene has no camera")
+            return False
+        return True
 
     source: EnumProperty(
-        name="Source", default='COMBINED', description="Which picture of the last render to copy",
+        name="Source", default='COMBINED', description="Which picture of the render to copy",
         options={'SKIP_SAVE'},      # never remembered: Paint Over Render after Paint Over Composite must copy the render
         items=(('COMBINED', "Render", "The render before the compositor (the view layer's Combined pass)"),
                ('COMPOSITE', "Composite", "The final composited picture. If this painting is already in the "
                                           "compositor its paint is in the picture too")))
+    use_existing: BoolProperty(
+        name="Use Existing Render", default=False, options={'SKIP_SAVE'},
+        description="Copy the Render Result as it is, without rendering the current frame first")
+
+    def invoke(self, context, event):
+        if self.use_existing or bpy.app.background:
+            return self.execute(context)
+        if context.scene.camera is None:
+            self.report({'ERROR'}, "The scene has no camera to render with")
+            return {'CANCELLED'}
+        win, area = context.window, context.area
+        _pending_pull.clear()
+        _pending_pull.update(source=self.source, scene=context.scene.name,
+                             window=win.as_pointer() if win else 0, area=area.as_pointer() if area else 0)
+        # The pull is started by the render_complete handler. A render that cannot start leaves no pending pull.
+        try:
+            res = bpy.ops.render.render('INVOKE_DEFAULT')
+        except RuntimeError as e:
+            _pending_pull.clear()
+            self.report({'ERROR'}, str(e).strip().splitlines()[-1])
+            return {'CANCELLED'}
+        if 'RUNNING_MODAL' not in res and 'FINISHED' not in res:
+            _pending_pull.clear()
+            return {'CANCELLED'}
+        return {'FINISHED'}
 
     def execute(self, context):
+        if not self.use_existing:
+            # EXEC (scripts, background mode): the render blocks until done.
+            try:
+                bpy.ops.render.render()
+            except RuntimeError as e:
+                self.report({'ERROR'}, str(e).strip().splitlines()[-1])
+                return {'CANCELLED'}
         problem = _render_scene_problem(context.scene)
         if problem:
             self.report({'ERROR'}, problem)
@@ -404,6 +503,7 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
         if self.source == 'COMBINED' and render_pixels.last_source != 'COMBINED':
             self.report({'WARNING'}, "The Combined pass could not be read (%s): the composited picture was "
                                      "used" % render_pixels.problem.get("combined", "unknown reason"))
+        arr = render_pixels.bake_display(context.scene, arr)
         flat = _paint_over(self, context, arr, "Paint Over", "Render" if self.source == 'COMBINED' else "Composite",
                            self.source)
         return {'FINISHED'} if flat is not None else {'CANCELLED'}
@@ -435,6 +535,7 @@ class BFA_OT_paint_over_viewport(bpy.types.Operator):
         if arr is None:
             self.report({'ERROR'}, "Viewport snapshot failed")
             return {'CANCELLED'}
+        arr = render_pixels.bake_display(context.scene, arr)
         flat = _paint_over(self, context, arr, "Paint Over View", "Viewport", 'VIEWPORT')
         return {'FINISHED'} if flat is not None else {'CANCELLED'}
 
@@ -488,6 +589,7 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
         if render_pixels.last_source != 'COMBINED':
             self.report({'WARNING'}, "The Combined pass could not be read (%s): the composited picture was "
                                      "used" % render_pixels.problem.get("combined", "unknown reason"))
+        arr = render_pixels.bake_display(scene, arr)
         L = stack_min.layer(flat, ri)
         if tuple(L["image"].size) != (arr.shape[1], arr.shape[0]):
             # BFA spike: v1 format wants same-size layers, resizing is out of scope
@@ -706,6 +808,7 @@ class BFA_OT_composite_over_render(bpy.types.Operator):
             self.report({'ERROR'}, "No layered image")
             return {'CANCELLED'}
         scene = context.scene
+        _baked_view_note(self, flat, scene)
         stack_min.refresh()                 # the stored picture is what the compositor shows
         _comp_enter(scene)
         _ensure_visible(flat, scene)
@@ -786,6 +889,7 @@ class BFA_OT_show_in_camera(bpy.types.Operator):
             self.report({'ERROR'}, "Need a layered image and a scene camera")
             return {'CANCELLED'}
         stack_min.refresh()                 # the stored picture is what the camera shows
+        _baked_view_note(self, flat, context.scene)
         _ensure_visible(flat, context.scene)
         cd = cam.data
         for old in camera_holders(flat):
@@ -1161,6 +1265,7 @@ class BFA_OT_layers_to_camera_planes(bpy.types.Operator):
         if self.far < self.near:
             self.report({'ERROR'}, "Far must not be smaller than Near")
             return {'CANCELLED'}
+        _baked_view_note(self, flat, context.scene)
         _ensure_visible(flat, context.scene)
         opt = sync.options(flat)
         opt.follow_camera, opt.shading = self.follow_camera, self.shading
@@ -1278,6 +1383,7 @@ registered = False
 @persistent
 def _load_post(*args):
     render_pixels.last_rendered_scene = None      # Render Result is gone after a file load
+    _pending_pull.clear()
     _solid_prev.clear()
     sync._signatures.clear()
     sync._seen_camera.clear()
@@ -1298,6 +1404,8 @@ def register():
     bpy.types.Scene.bfa_paint_render_stamp = StringProperty(options={'HIDDEN'})
     bpy.types.Camera.bfa_paint_show_bg_prev = IntProperty(default=-1, options={'HIDDEN'})
     bpy.app.handlers.render_post.append(_render_post)
+    bpy.app.handlers.render_complete.append(_render_complete_pull)
+    bpy.app.handlers.render_cancel.append(_render_cancel_pull)
     bpy.app.handlers.load_post.append(_load_post)
     bpy.app.handlers.depsgraph_update_post.append(sync._depsgraph_post)
     for lst in (bpy.app.handlers.undo_pre, bpy.app.handlers.redo_pre):
@@ -1328,6 +1436,8 @@ def unregister():
         pass
     ui.unregister_headers()
     for h, f in ((bpy.app.handlers.render_post, _render_post),
+                 (bpy.app.handlers.render_complete, _render_complete_pull),
+                 (bpy.app.handlers.render_cancel, _render_cancel_pull),
                  (bpy.app.handlers.load_post, _load_post),
                  (bpy.app.handlers.depsgraph_update_post, sync._depsgraph_post),
                  (bpy.app.handlers.undo_pre, sync._undo_pre), (bpy.app.handlers.redo_pre, sync._undo_pre),

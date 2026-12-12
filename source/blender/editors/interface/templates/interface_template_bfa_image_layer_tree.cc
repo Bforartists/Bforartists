@@ -444,7 +444,10 @@ void template_bfa_image_layer_tree(Layout *layout, bContext *C, PointerRNA *imag
   AbstractTreeView *tree_view = block_add_view(
       *block, "Paint Layer Tree View", std::make_unique<bfa_image_layers::LayerTreeView>(*image));
   tree_view->set_context_menu_title("Paint Layer");
-  tree_view->set_default_rows(6);
+  /* BFA - paint layers (round 8): two rows more than before (was 6), so the side button column (add, group, duplicate,
+   * delete, merge, move up / down) fits without clipping at UI scale 1.0 and 1.5. Lost: the buttons are cut off. */
+  tree_view->set_default_rows(8);
+  /* BFA - end */
 
   TreeViewBuilder::build_tree_view(*C, *tree_view, *layout);
 }

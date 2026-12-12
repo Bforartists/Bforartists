@@ -34,6 +34,8 @@ for fl in 0 1; do
   # undo matrix: seeded random walks of layer actions, full state compared after every undo / redo (one seed each here, the
   # whole matrix is test_undo_matrix.py with WALK=OBJECT|EDIT|SCULPT|POSE|WEIGHT_PAINT|TEXTURE_PAINT|IMGPAINT, GLOBALOFF=0|1)
   FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/test_layer_redo_panel.py > tmp/proto/layer_redo_panel.$fl.log 2>&1
+  FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/test_scale_exactness.py > tmp/proto/scale_exactness.$fl.log 2>&1
+  grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/scale_exactness.$fl.log
   grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/layer_redo_panel.$fl.log
   for w in OBJECT EDIT SCULPT POSE; do
     WALK=$w FLOAT=$fl SEED=21 timeout 900 $E --factory-startup --enable-event-simulate --python $P/test_undo_matrix.py > tmp/proto/undo_matrix_$w.$fl.log 2>&1

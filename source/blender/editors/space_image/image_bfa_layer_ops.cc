@@ -1202,6 +1202,13 @@ float layer_gizmo2d_rotation(const bContext *C)
   return layer_transform_target(C, target, &reason) ? target.rotation : 0.0f;
 }
 
+float layer_own_rotation(const bContext *C)
+{
+  TransformTarget target;
+  const char *reason = nullptr;
+  return layer_transform_target(C, target, &reason) ? target.rotation : 0.0f;
+}
+
 bool layer_gizmo2d_pivot(const bContext *C, float r_pivot[2])
 {
   TransformTarget target;
