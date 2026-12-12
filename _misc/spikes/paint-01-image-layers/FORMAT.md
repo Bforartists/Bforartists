@@ -198,9 +198,9 @@ Per entry, all optional (absent = a plain layer at the top level). A stack that 
 
 ## v1.5 tool settings: NOT part of the format any more (12 December 2026)
 
-Orientation and Auto Apply of the layer transform tools were optional root keys `auto_apply` / `orientation` of the `bfa_paint` group in v1.5 of this document. They are TOOL STATE now: window manager properties
-(`WindowManager.bfa_layer_auto_apply`, `.bfa_layer_orientation`, ID system properties of the window manager, one setting for every image), so changing them never writes the image. A file that still has the two keys in a
-stack keeps them (unknown root keys survive every native rewrite) and nothing reads them. `Image.bfa_layers.auto_apply` / `.orientation` are aliases of the window manager properties for scripts.
+Orientation and Auto Apply of the layer transform tools were optional root keys `auto_apply` / `orientation` of the `bfa_paint` group in v1.5 of this document. They are TOOL STATE now: Scene properties
+(`Scene.bfa_layer_auto_apply`, `.bfa_layer_orientation`, ID system properties of the scene, saved with the file, one setting per scene for every image), so changing them never writes the image. A file that still has the two keys in a
+stack keeps them (unknown root keys survive every native rewrite) and nothing reads them. `Image.bfa_layers.auto_apply` / `.orientation` are aliases of the Scene properties for scripts.
 
 ## RNA access (no mirror)
 

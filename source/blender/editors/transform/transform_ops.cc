@@ -38,6 +38,7 @@
 #include "UI_interface_layout.hh"
 #include "UI_resources.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_screen.hh"
 /** For #USE_LOOPSLIDE_HACK only. */
 #include "ED_mesh.hh"
@@ -394,6 +395,11 @@ static int transformops_data(bContext *C, wmOperator *op, const wmEvent *event)
     TransInfo *t = MEM_new_zeroed<TransInfo>("TransInfo data2");
 
     t->undo_name = op->type->name;
+    /* BFA - paint layers: a layer transform pushes its undo step as the skipped part of the generic push this operator
+     * makes when it ends; it needs to know whether such a push will come (an operator with undo that is not part of a
+     * macro). Lost: the layer step is either left without its visible step, or gets a second one. */
+    ed::image_layers::layer_transform_operator_note(op);
+    /* BFA - end */
 
     int mode = transformops_mode(op);
     retval = initTransform(C, t, op, event, mode);

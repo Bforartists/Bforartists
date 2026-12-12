@@ -71,6 +71,7 @@
 #include "DNA_ID.h"
 #include "DNA_image_types.h"
 #include "DNA_packedFile_types.h"
+#include "DNA_scene_types.h"
 #include "DNA_space_types.h"
 #include "DNA_windowmanager_types.h"
 
@@ -572,32 +573,45 @@ void sync_stack_version(Image *flat)
   set_int_key(root, "version", non_uniform ? 3 : (groups ? 2 : 1));
 }
 
-/* Orientation of the layer transform tools (Local = the layer's own axes, the default, Global = the canvas axes), stored per
- * image as the key `orientation` of the `bfa_paint` group: 1 = Global, absent = Local. */
-/* The two options of the layer transform tools (orientation, Auto Apply) are TOOL STATE, not content of the painting:
- * they live in two properties of the window manager (`WindowManager.bfa_layer_orientation` / `bfa_layer_auto_apply`,
- * registered by bl_ui/bfa_image_layer_tools.py, stored as the ID SYSTEM properties where bpy.props values are kept, no DNA). Changing them touches no image, so
- * the stack signature, version and stale state stay, the file is not made dirty and no undo step is pushed (the
- * window manager takes no undo). The \a flat arguments stay for the callers, they are not used: one setting for every
- * image, like the tool settings of other editors. An older file that has the keys inside a stack is not migrated (the
- * keys stay in the stack's `extra` and are written back untouched); the tools start at Local / Auto Apply off. */
-static IDProperty *tool_state_prop(const char *key, const bool create_group)
+/* The two options of the layer transform tools (orientation: Local = the layer's own axes, the default, Global = the canvas
+ * axes; Auto Apply) are TOOL STATE, not content of the painting: they live in two properties of the SCENE
+ * (`Scene.bfa_layer_orientation` / `bfa_layer_auto_apply`, registered by bl_ui/bfa_image_layer_tools.py, kept as the ID
+ * system properties where bpy.props values are stored, no DNA), the way Blender keeps its tool settings in the scene:
+ * saved with the file, undone with the scene, and a new file starts at the defaults (Local / off). Changing them touches
+ * no image, so the stack signature, version and stale state stay. The \a flat arguments stay for the callers, they are
+ * not used: one setting per scene (the one of the first window), for every image. An older file that has the keys inside a
+ * stack is not migrated (the keys stay in the stack's `extra` and are written back untouched). */
+static Scene *tool_state_scene()
 {
-  wmWindowManager *wm = G_MAIN ? G_MAIN->wm.first() : nullptr;
-  if (wm == nullptr) {
+  Main *bmain = G_MAIN;
+  if (bmain == nullptr) {
     return nullptr;
   }
-  IDProperty *props = create_group ? IDP_ID_system_properties_ensure(&wm->id) : IDP_ID_system_properties_get(&wm->id);
+  wmWindowManager *wm = bmain->wm.first();
+  if (wm != nullptr && wm->windows.first() != nullptr) {
+    return WM_window_get_active_scene(wm->windows.first());
+  }
+  return bmain->scenes.first();
+}
+
+static IDProperty *tool_state_prop(const char *key, const bool create_group)
+{
+  Scene *scene = tool_state_scene();
+  if (scene == nullptr) {
+    return nullptr;
+  }
+  IDProperty *props = create_group ? IDP_ID_system_properties_ensure(&scene->id) :
+                                     IDP_ID_system_properties_get(&scene->id);
   return props ? IDP_GetPropertyFromGroup(props, key) : nullptr;
 }
 
 static void tool_state_set(const char *key, const bool is_bool, const int value)
 {
-  wmWindowManager *wm = G_MAIN ? G_MAIN->wm.first() : nullptr;
-  if (wm == nullptr) {
+  Scene *scene = tool_state_scene();
+  if (scene == nullptr) {
     return;
   }
-  IDProperty *props = IDP_ID_system_properties_ensure(&wm->id);
+  IDProperty *props = IDP_ID_system_properties_ensure(&scene->id);
   IDProperty *p = IDP_GetPropertyFromGroup(props, key);
   if (p != nullptr && p->type == IDP_BOOLEAN) {
     IDP_bool_set(p, value != 0);

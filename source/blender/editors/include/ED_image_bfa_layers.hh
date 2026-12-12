@@ -33,6 +33,7 @@ struct Main;
 struct ReportList;
 struct ScrArea;
 struct SpaceImage;
+struct UndoStep;
 struct UndoType;
 struct bContext;
 struct wmGizmoGroup;
@@ -353,7 +354,7 @@ void after_memfile_undo(bContext *C, Main *bmain);
  * datablocks with blank buffers), then marks the layered flats that are out of date, see
  * #after_memfile_undo.
  */
-void after_memfile_decode(bContext *C, Main *bmain);
+void after_memfile_decode(bContext *C, Main *bmain, const UndoStep *memfile_step);
 
 /** True while the cage gizmo of the Transform Layer tool is being dragged (image_bfa_layer_gizmo.cc):
  * the layer operators refuse then. */
@@ -430,10 +431,16 @@ void layer_transform_running_set(bool running);
 /** Image Editor refresh: a layer tool stays active after the editor switched to a plain image: back to the default tool. */
 void tool_fallback_if_not_layered(const bContext *C, ScrArea *area);
 
-/** A transform of the active layer is confirmed: pushes ONE complete layer undo step (description before / after,
- * pixels when Auto Apply resampled) with its visible follower. Called by the convert type when the transform ends;
- * the generic undo push of \a op_name that follows is dropped by #consume_generic_undo_push. Never on cancel. */
-void layer_transform_complete(bContext *C, const char *name, const char *op_name, const TransformTarget &target);
+/** Called when a transform operator starts (transform_ops.cc): remembers whether this operator will make a generic undo
+ * push when it ends (it has OPTYPE_UNDO and is no part of a macro), see #layer_transform_complete. */
+void layer_transform_operator_note(const wmOperator *op);
+
+/** A transform of the active layer is confirmed: pushes ONE complete layer step (description before / after, pixels
+ * when Auto Apply resampled). When the finishing operator will make its own generic undo push (top level, has undo,
+ * no macro: `wm->op_undo_depth <= 1`) the layer step is marked `skip` and has no follower, that push, named like the
+ * operator, is the visible step. Otherwise (`undo=False`, nested, macro) the layer step gets its own visible follower
+ * ("Move Layer"): a skipped step at the top of the stack is invalid in the main loop. Never on cancel. */
+void layer_transform_complete(bContext *C, const char *name, const TransformTarget &target);
 
 /** The "Auto Apply" option for the image shown in the Image Editor of \a C (see #auto_apply_get). */
 bool layer_auto_apply_enabled(const bContext *C);
@@ -441,14 +448,10 @@ bool layer_auto_apply_enabled(const bContext *C);
 /** End of a cage drag (no operator): the same complete step as #layer_transform_complete, nothing generic follows. */
 void layer_gizmo_complete(bContext *C, const char *name, const TransformTarget &target);
 
-/** Hooks of the undo system (ed_undo.cc): #undo_begin at the start of every undo / redo, #consume_generic_undo_push
- * at the generic push of a finishing operator (true = drop it, the layer step is already complete),
- * #undo_push_seen when any other undo push happens. See the design in image_bfa_layer_ops.cc. */
+/** Hooks of the undo system (ed_undo.cc): #undo_begin at the start of every undo / redo, #undo_end at its end. See
+ * the design in image_bfa_layer_ops.cc. */
 void undo_begin();
-/** End of an undo / redo, see the design in image_bfa_layer_ops.cc (#undo_end repairs what a memfile load rolled back). */
 void undo_end(bContext *C);
-bool consume_generic_undo_push(bContext *C, const char *op_name);
-void undo_push_seen();
 
 /** Remember that a tree row was just activated by a click or a press (see #move_node_action). */
 void note_row_activation();

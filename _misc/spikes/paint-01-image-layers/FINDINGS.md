@@ -464,11 +464,9 @@ Rule: every layer change is ONE complete, self-contained layer step.
 5. A second hook (`undo_end`, ed_undo.cc, end of undo / redo) repairs what the undo system does when it decodes a MODE step: it first loads the previous memfile "so its datablocks resolve", which rolls
    the `bfa_paint` properties back to that older state and drops layer images made since (this was the real cause of R6-2: a long Edit Mode walk). The repair puts back, per flat, the description after the nearest
    layer step at or before the active step (before the first one after it when there is none) and makes missing or wrongly sized images again. Surviving images keep their pixels. Not done when the active step is a memfile step.
-6. Transforms: the target with the description before is read when the transform starts; at confirm, in the convert type's after-transform callback, `layer_transform_complete` pushes the complete step (an
-   Auto Apply is part of it, its pixels are recorded before the resample); cancel pushes nothing. The operator's own generic push that follows (`ED_undo_push_op`, hook `consume_generic_undo_push`) is
-   dropped when it comes from the operator that just finished while our follower is still the active step (top level, `wm->op_undo_depth <= 1`); nested inside another operator with undo the follower
-   is marked `skip` instead, so the outer push is the one visible step. One Ctrl+Z per transform either way. The cage drag pushes from `gizmo_tweak_finish` (hook `layer_gizmo_tweak_finished` in wm_gizmo_group.cc,
-   confirm only) instead of from `draw_prepare` (drawing code).
+6. Transforms: (round 6 dropped the operator's generic push through a hook; REPLACED in round 7, see "Fix round 7": the layer step is
+   `skip` and the operator's own generic push, named like the operator, is its visible follower; the cage drag pushes from
+   `gizmo_tweak_finish`, confirm only.)
 7. Cost of a step: tiles of 256x256, all-zero tiles omitted, unchanged tiles shared with the "before" snapshot; a property change (move, rotate, opacity) stores no pixels; a stroke stores the touched tiles of one layer
    image twice (before, after); Apply / Auto Apply / Flip / Merge store the whole layer twice (a 4096 x 4096 byte layer is 64 MB per snapshot, float 256 MB; not capped, `Preferences > Undo Memory Limit` drops old steps).
 Known limit: switching Global Undo off in a running session keeps the "Original" memfile step in the stack, so the first layer steps after it go back to that file state (a mixed state by design of Blender).
@@ -488,8 +486,8 @@ Known limit: switching Global Undo off in a running session keeps the "Original"
 - **10** A resize through zero or to the 1e-3 floor writes the values from before the transform and reports (was: kept the last written state). `last_scale` and `start_global` removed. `layer_transform_target` reads the stack
   description only at the start of a transform / drag (`with_desc`), the gizmo groups no longer parse it three times per redraw. The comment of `overlay_cursor.hh` was rewritten (View: shown for a layered image, Paint: only when
   the pivot is the 2D Cursor). `convert_type_get` text corrected. Pull layer names: a pair is `Render 1` / `Paint 1`, `Render 2` / `Paint 2` ... (the pull layer is numbered from 1 like the native Paint layer).
-- **11 Orientation and Auto Apply are tool state.** Chosen: window manager properties `bfa_layer_orientation` / `bfa_layer_auto_apply`, registered in `bl_ui/bfa_image_layer_tools.py` (`register_props`), stored as the ID SYSTEM
-  properties of the window manager (where bpy.props values live since 5.x, no DNA), read by the native code (`orientation_global_get`, `auto_apply_get`). Why: the options are neither content of the painting nor of a tool
+- **11 Orientation and Auto Apply are tool state.** Chosen: properties `bfa_layer_orientation` / `bfa_layer_auto_apply` (round 6: of the window manager, round 7: of the SCENE), registered in `bl_ui/bfa_image_layer_tools.py` (`register_props`), stored as the ID SYSTEM
+  properties (where bpy.props values live since 5.x, no DNA), read by the native code (`orientation_global_get`, `auto_apply_get`). Why: the options are neither content of the painting nor of a tool
   ref; the window manager takes no undo and no dirty flag, one setting for every image like the tool settings of other editors. `Image.bfa_layers.orientation` / `.auto_apply` stay as aliases for scripts. The tool header draws the
   window manager properties. Migration: none; a key that an older file holds in a stack stays in the stack's `extra` untouched and is no longer read (tools start at Local / off). Neither option changes signature, version or stale
   state any more (no image is written), the test `layer_transform_tools` asserts that no stack holds the keys.
@@ -522,3 +520,134 @@ Known limit: switching Global Undo off in a running session keeps the "Original"
 - Not tested: cancel after a typed value and F9 / Adjust Last Operation by real events (`ed.undo_redo` is not drivable from a script), the modal transform inside the random walks (the walks use EXEC calls of the transform operators, the
   modal path is covered by `layer_transform_tools` / `layer_transform_fixes` with real events), the cage drag in the walks (`layer_gizmo` covers it), a user changing Global Undo in a running session, memory of very large layers.
 
+## Fix round 7 (12 December 2026): the seventh review's 11 findings
+
+Reviewer scripts: `tmp_review7\` (logs in `out\`). Before -> after per finding, the log line proving it on the final build.
+
+### Undo: the operator's own generic push is the follower (findings 1, 5, 10)
+Round 6 dropped the generic push of a finishing layer transform through two hooks in `ed_undo.cc` (`consume_generic_undo_push`, `undo_push_seen`),
+matching by operator NAME. That dropped or merged unrelated steps (a cube Move after a script translate, a deselect after a nested move),
+hid the redo panel's step (`ed.undo_redo` found no step named "Move": poll failed, or it destroyed older history) and gave two steps for `transform.transform`
+because the name was hard coded. Both hooks and the name matching are GONE (`ed_undo.cc` has only `undo_begin` / `undo_end` left).
+New rule (`layer_transform_complete`, design item 5 in `image_bfa_layer_ops.cc`):
+- the operator that runs the transform tells the layer code when it starts (`layer_transform_operator_note`, 6 lines in `transform_ops.cc`) whether it will
+  make a generic undo push when it ends: it has OPTYPE_UNDO and is no part of a macro (`op->opm == nullptr`). At the end the push happens when also
+  `wm->op_undo_depth <= 1` (an exec runs at 1, a modal finish at 0, a Python call with `undo=False` adds 1, a call nested in an operator with undo is 3).
+- generic push comes: the layer step is pushed `skip` WITHOUT a follower, the operator's own push, named like the operator ("Move", "Transform" ...), is the
+  visible step. Redo panel / Adjust Last Operation, `screen.repeat_last` and F9 find "their" step by the operator name as for any operator.
+- no generic push comes (`undo=False` script, nested, macro, no undo type): the layer step gets its own visible follower named "Move Layer" (a step marked
+  `skip` that is the ACTIVE step when the main loop runs is invalid: `ED_undo_is_state_valid` asserts, tried first and crashed the run). **This differs from
+  the direction "skip step without follower that merges with the next step"**: that merge is impossible in the main loop, so an `undo=False` layer transform stays
+  an undo step of its own, and a layer transform nested in an operator with undo makes TWO steps (its own and the outer operator's, same state).
+- Real-event proof (`test_layer_redo_panel.py`): modal Move, typed 0.1, Enter -> one visible step "Move*"; `ed.undo_redo` (with undo=True, like the panel's
+  button) with the same value reproduces the modal result, with 0.2 gives start + 0.2 (not applied twice), a second adjustment works, Ctrl+Z x3 walks back
+  through the layer step, the marker and the cube Move. The saved value of a modal run is in the units of the operator (typed 0.1 = 0.1 of the canvas width = 12.8 px, saved as 0.1333), the reviewer's `l_redo.py`
+  expected 0.1 x 128 for an exec value, which is 0.1 x 96 (the canvas height, the isotropic transform space): script corrected, the first move 0.05 gave +4.8.
+- `ed.undo_redo` called from a script without undo=True adds one more `op_undo_depth`: the repeated operator then counts as nested and gets its own follower
+  "Move Layer" (history and values are right, a second adjustment would fail the poll); the redo panel's button calls it at depth 1.
+
+### Finding 2: Global Undo off, one Ctrl+Z too many
+Before (`f_goff`): undo 3 went to the file-load memfile step, `cube False, flat False`, redo could not bring it back. After: when the baseline layer step
+("Original", pushed because below the first layer step there is nothing or only the file-load memfile step) is pushed, the memfile step below it is marked
+`skip`: Ctrl+Z at the bottom finds no step and does nothing, like plain Blender (log: `undo 3, 4, 5: {'cube': True, 'flat': True, 'layers': 2}`,
+redo brings the 3 layers back). No new upstream hunk. Sculpt with Global Undo off uses the same visible-alone layer steps (its own follower chained with the
+real sculpt steps and walked them out of phase). Edit Mode with Global Undo off keeps its own undo type, below its first step plain Blender goes to the memfile of the file load.
+
+### Finding 3: `undo_end` replays other paintings' stale descriptions
+Before (`b_slider`, 3 bad): the repair replayed EVERY layer step of the stack. After: only the layer steps between the active step and the nearest memfile step
+below it (the memfile the undo system loaded), so older steps, other paintings and edits a script made before that memfile are untouched, and the cost is the
+length of that window. Result `b_slider`: 6 x ok, `b_delete` see below. `b2_editslider` (an RNA slider edit in Edit Mode, then undo of the steps made after it)
+still prints `[0.3, 0.3, 0.9]` and fails ITS expectation `[0.3, 0.3, 0.3]`: **plain Blender loses it too**, measured with a Scene property (`dbg_plain.py`:
+`resolution_x` 1111 is back at 1920 after the second undo, steps: Subdivide, Subdivide made after the edit). The layer repair keeps 0.3 for two undos and goes back to
+the value after the last layer step (0.9), never further. Persisting it needs a layer operator (`bfa_layer_set`, an own step), not a bare property write in Edit Mode.
+
+### Finding 4: tool fallback for every editor
+Before (`d_two`): the plain editor's refresh reset the tool of the whole workspace. After: the tool goes back only when NO Image Editor of that workspace in
+that mode shows a layered image (`tool_fallback_if_not_layered`); in the plain editor the layer tools then do nothing harmful (no gizmo: its poll needs a layered
+image; a transform finds no layer and cancels). `d_two`: 2 pass (`builtin.move` stays in the layered editor).
+
+### Finding 6: identity by `session_uid`
+Records (`Rec`, `LayerDesc`, `Impl`) hold name AND `session_uid`; lookup by uid first, name second (a memfile read keeps or renews uids, names survive). Refreshed whenever an image is found.
+When the painting of a step is not found nothing is created, freed or written and a warning is reported (`BKE_report` + stderr) - except when a memfile
+step follows (Object Mode): then the pixels are queued by name for it (the undo of "Pull Render into no image" removes the painting, its redo needs them: this
+case failed `r6_undo_buttons` 3 x until fixed). `c_flat_goff` 2 pass, `c_layer_goff` 2 pass, `c_flat_edit` 2 pass (the scripts' `redo()` after the last redo step was made tolerant: with Global Undo off there are fewer steps).
+
+### Finding 7: statics reset
+Every static of `image_bfa_layer_ops.cc` and how it is reset is listed in the header comment (`g_layer_undo_type` set once; `g_transform_running`, `g_transform_op_pushes`,
+`g_pending`, `g_memfile_decoded`, `g_group`, `g_lazy`: `reset_session_state()`; `g_last_row_activation` a time stamp). `reset_session_state` runs on `BKE_CB_EVT_LOAD_PRE`
+(file load, new file) and on `BKE_CB_EVT_EXIT_PRE` (before the guarded allocator shuts down): no new upstream hook. `g_follow` no longer exists. `g_load`: 2 pass,
+no "Not freed memory" line (round 6: one unfreed block and an access violation at quit after an open undo group).
+
+### Finding 8: Solid colour
+Layers to Planes switches ONLY the Solid 3D Views of the screen where the operator ran (remembered per space), once; nothing forces it afterwards. Remove Planes, or an undo that removes the
+last plane, gives the colour back to the views it switched (a view the user already changed by hand is left alone). Other workspaces are never touched. `k_part2`: planes changed 1 view
+(`Main/...`, round 6: every 3D View of every screen), a hand-set Material colour survives an unrelated Ctrl+Z.
+
+### Finding 9: memory (u 2048 x 2048, byte / float, the layer step = what `data_size` publishes)
+| operation | round 6 byte | round 7 byte | round 7 float | what is stored |
+| --- | --- | --- | --- | --- |
+| property (offset, opacity ...) | 0 | 0 | 0 | descriptions only |
+| Apply | 32 MB (2 x one layer) | 32 MB | 128 MB | before + after of the layer |
+| Flip | 32 MB (2 x) | **16 MB (1 x)** | **64 MB (1 x)** | the "before" snapshot only, "after" = that snapshot flipped (a parameter-only record, 0 MB, was tried and FAILED the matrix: an image the memfile read re-creates has nothing to be rebuilt from) |
+| Merge Down | 48 MB (3 x) | 48 MB (3 x) | 192 MB | lower layer before + after, upper layer before |
+Merge Down: all three snapshots are needed (undo restores the lower layer and the freed upper one, redo without a recompute needs the merged lower layer); a redo by recomputing the merge was not done.
+No cap (the Undo Memory Limit drops old steps); open: a tile cache or a delta against the flat for dense layers.
+
+### Finding 11: tool options are Scene properties
+`Scene.bfa_layer_orientation` / `Scene.bfa_layer_auto_apply` (registered `bpy.props`, kept as the Scene's ID system properties, no DNA, saved with the file); the native code reads them from
+the scene of the first window; `Image.bfa_layers.orientation` / `.auto_apply` stay as aliases. Round 6 stored them in the window manager and lost them on every File > New and file load
+(`m_wmprops`). Now: File > New gives the defaults, File > Open of the saved file brings `('GLOBAL', True)` back. Setting them writes no image (no signature, version or stale change).
+
+### Part 3 (test honesty)
+`test_undo_matrix.py` was rewritten: no `or s1 == s0` clause (the call must have changed the state), exactly one visible step per recorded action and the number of steps of every special case is
+asserted (script / macro 1, nested 2, repeat last 2, the "following" step counted by the active position, the undo limit raised so the count cannot saturate), each special case is followed by an `ed.undo_push`
+AND by a cube Move in the 3D View (a real operator in another editor), the state covers a second painting, every object and the mode, a redo-panel repeat is an action of the walk, the
+Object Mode walk moves the cube through the 3D View, Global Undo off walks undo one step past the bottom and require an unchanged state (not in Edit Mode, which has its own type), the dead `and False`
+is gone. Plain Blender loses a property edit of ANOTHER datablock in Edit / Sculpt / Pose ... Mode on undo (see finding 3), so the in-walk slider on the second painting is only in the Object and
+image paint walks; in the others it is made once in the set-up, before the mode is entered. With Global Undo off nothing in Object Mode is undoable in plain Blender, so that walk has no object operator and no slider.
+`u3_hunks_noop.py` asserts that every replacement of its reference really happened and says in its docstring that it does not prove the C++ hunks, the toolbar list entries and `bl_ui/__init__.py`.
+
+### Found by the stricter matrix (not in the review): pixels of images a memfile read re-created
+Two walks: (1) Sculpt Mode, `SEQ=set,mode_op,apply`: an Apply that changes the layer size, a sculpt step, undo, undo: the second undo is a sculpt step undone onto the memfile below the Apply, no layer step is in that
+path, the memfile read re-created `.w.top` (our recreated copy has another uid than the one in the file) and the image came back as a generated blank. (2) Image Paint with Global Undo off, `SEQ=translate_auto,new,new,set,stroke,translate`: the same
+blank after the redo of a stroke (its "MemFile Internal (pre)" step re-creates the images, the stroke restores only its tiles).
+`pixel_repair`, called from `after_memfile_decode` right after every memfile read (the BFA hunk in `memfile_undo.cc` passes the memfile step now: one more argument): the layer images WITHOUT a cached buffer are noted right after the read, before anything acquires a
+buffer (`BKE_image_acquire_ibuf_gpu(..., cached_only)`; `BKE_image_has_ibuf` would create the buffer); the ones a layer step of that undo already restored (`g_pending`) are left, the others get their pixels from the records
+at that memfile step (the "after" of the newest layer step at or below it that touched the image, else the "before" of the first one above), immediately, so the steps that follow in the path (a stroke's tiles) write on top.
+Two earlier versions failed: keyed on a changed `session_uid` and run at the end of the undo it overwrote intact images and strokes (`test_undo_walk_mixed` history: 49 mismatches).
+
+### Upstream hunks after round 7 (the BFA hunks outside BFA-only files; `git diff HEAD`, round 7 changes in bold)
+| file | hunks | size | what |
+| --- | --- | --- | --- |
+| `editors/undo/ed_undo.cc` | 2 (round 6: 4) | `undo_begin` in `ed_undo_step_pre`, `undo_end` in `ed_undo_step_post` | the two swallow hooks (`ED_undo_push`, `ED_undo_push_op`) are **gone** |
+| `editors/undo/memfile_undo.cc` | 1 | one call, now with the memfile step as **second argument** | pending pixels + `pixel_repair` after a memfile read |
+| `editors/transform/transform_ops.cc` | **1 (new)** | 6 lines | `layer_transform_operator_note(op)`: whether the operator makes a generic undo push |
+| `windowmanager/gizmo/intern/wm_gizmo_group.cc` | 1 | 5 lines | the cage drag pushes from `gizmo_tweak_finish` |
+| `editors/space_image/space_image.cc` | 1 | 3 lines | tool fallback in the refresh |
+| `editors/transform/transform_convert.cc`, `transform_generics.cc`, `transform_orientations.cc`, `transform.cc`, `transform_gizmo_2d.cc` | unchanged | | |
+| `scripts/startup/bl_ui/__init__.py` | 1 | 6 lines | registers the Scene properties |
+No hook on file load or exit was added: `BKE_CB_EVT_LOAD_PRE` / `BKE_CB_EVT_EXIT_PRE` callbacks are registered from BFA code.
+
+### Open / limits
+- An `undo=False` script or a nested call of a layer transform is an undo step of its own (`Move Layer`), nested in an operator with undo it is two steps; the direction "skip step that merges with the next" cannot work (a skipped active step is invalid in the main loop).
+- A property edit of another datablock in Edit / Sculpt / Pose Mode is lost by undo, as in plain Blender (finding 3); only layer operators persist it.
+- `h_limits.py` (undo steps limited to 3, memory limit): 14 of 16 reachable undos differ from the recorded state, in Object and Edit Mode, also in the reviewer's own first run (11 of 16 with a memory limit); the limit is not enforced for steps pushed through the BKE API (a step count of 16 stayed reachable) and the script maps visible steps to recorded states one to one. Not investigated, not one of the 11 findings.
+- `e1_nocurve` S3: the script calls `undo()` after a CANCELLED operator and goes below the start of its stack (KeyError), `e2` GZ: `SpaceImageEditor.show_gizmo_tool` does not exist; both are script errors.
+- Memory: no cap, Merge Down 3 x, Apply 2 x; see the table.
+- With Global Undo off the first layer step after a file load pushes an "Original" layer step and marks the file-load memfile step `skip`: re-enabling Global Undo in the session leaves that step unreachable.
+- Not tested: the redo panel by a mouse click on its widgets (`ed.undo_redo` with undo=True, the call the widget makes, is tested), F9 popup, cancel after typed value by Esc.
+
+### Printed summaries of the final build (`tmp_xform2\f3_*.txt`, `mx_*.txt`, `tmp_review7\out`)
+- proto, byte and float, all `0 fail`: panel_actions_undo 108, groups 53, tree_ui 23, ora_drop 4, review3 33, out_of_date 25, flatten_vs_gpu 169, stroke_refusal 14, refuse_edits 10, render_refresh 7, pixel_tokens 11, layer_transform 300,
+  layer_gizmo 80, layer_transform_tools 100, layer_transform_fixes 45, layer_transform_ui 5, save_no_addon 22, merge_down 24, vanilla_roundtrip 20, verify_saved 17, NEW layer_redo_panel 11, undo walk (walk / history / save) 0 mismatching checks,
+  undo_matrix (seed 21) OBJECT 72, EDIT 2, SCULPT 2, POSE 2.
+- py_roundtrip headless: r1 79, r2 5, r3 18, t1 12, t4 30, t5 5, t5b 8, t6 67, t7 6, t8 24, t9 24, t11 11, x1 24, r8 6 pass lines, 0 fail lines. Windowed: r4 5, r6 138, r7 5, r9 200, r10 45, x2 2, u1 25, u2 37, u3 35, u4 6, u5 (screenshots) 9-10, all 0 fail.
+  Repro: g1 55, g2 13, g3 37, g4 17, g5 8, g6 7.
+- Matrix (seeds 41 - 57): OBJECT 72, EDIT 2, SCULPT 2, POSE 2, WEIGHT_PAINT 2, TEXTURE_PAINT 2, IMGPAINT 2 (Global Undo on); OBJECT / EDIT / SCULPT / POSE / WEIGHT_PAINT / TEXTURE_PAINT / IMGPAINT Global Undo off 3 each; float OBJECT 72, EDIT 2, OBJECT Global Undo off 3; all 0 fail.
+- Reviewer scripts: review6 m1 EDIT / SCULPT / POSE / TEXTURE_PAINT 0 bad, m2 3 pass (the nested case now needs two Ctrl+Z, the script was changed to say so), m3 / m3 GLOBALOFF no crash, m5 5 pass, m4 (a) fails by design (removed `bfa_pl.open_image`).
+  review7: l_redo cube 2 / nocube 2, a2_swallow 3, a_swallow 4, n_modes 7 (the `transform.transform ROTATION` call replaced by `transform.rotate`: stock code leaves an all-axes constraint's rotation axis uninitialised, assert in `axis_angle_normalized_to_mat3_ex`),
+  f_goff 1, c_rename flat_edit 2 / flat_goff 2 / layer_goff 2, b_repair slider 1 / delete 1, d_two 2, g_load 2, k_part2 3, m_wmprops (Scene: New = defaults, Open = saved values), e_memory see the table, i_history OBJECT / EDIT / SCULPT / OBJECT goff 1 each;
+  FAIL: b2_editslider (plain Blender does the same), h_limits (not investigated, see Open).
+- Icons: no `enum "IMAGE_LAYERED" not found` (or any icon error) and no Traceback in the console log of u1, u2, tree_ui, layer_transform_ui, u5 (grep of `tmp\proto` and `tmp_join\logs`; the `not found` lines there are `Tool 'builtin.layer_transform' not found for space` in the gizmo
+  test of UV mode and `property not found: Image.["bfa_near"]` of the Paint Over rows of an unsent painting, both older). Screenshots (UI scale 1.0) in `D:\bfa_wt\paint-spike\tmp_icons\shots\`: `01_header.png`, `02_layer_menu_open.png`, `03_image_menu_layered.png`, `04_image_menu_plain.png`,
+  `05_tool_shelf_layer_tab.png`, `06_sidebar_layers.png`, `08_3d_view_header.png`, `09_window.png`. The Paint Over popover shot (`07`) is missing: the window of the last runs was 1920 px wide and the header hides those icons, an earlier 2560 px run clicked the overlay popover.

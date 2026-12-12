@@ -211,7 +211,7 @@ static void memfile_undosys_step_decode(
    * step this memfile step belongs to and marks stale flats out of date (refreshed lazily, so an
    * ordinary undo stays cheap). Lost in a merge: undoing a layer operation leaves blank or wrong
    * layers. */
-  ed::image_layers::after_memfile_decode(C, bmain);
+  ed::image_layers::after_memfile_decode(C, bmain, us_p);
   /* BFA - end */
 
   /* Cancelled preview jobs set this on the old bmain, carry it over to

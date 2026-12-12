@@ -45,15 +45,26 @@
  *     changed and gives them blank buffers. Decode therefore applies the pixels at once and also notes them in
  *     #g_pending, #after_memfile_decode applies them again after the memfile read; #undo_begin (a hook at the start of
  *     every undo / redo) empties it, so it cannot outlive one.
- *  5. Transforms (Move / Rotate / Scale, cage drag): the target with the description before is read when the
+ *  5. Transforms (Move / Rotate / Scale / Transform): the target with the description before is read when the
  *     transform starts; at confirm, in the convert type's after-transform callback, #layer_transform_complete pushes
- *     the complete step (an Auto Apply is part of it: the resampled pixels are recorded in the same step). Cancel
- *     pushes nothing. The operator's own generic push that follows would add a second visible step; the hook in
- *     ED_undo_push_op drops it when it comes from the operator that just finished while our follower is still the
- *     active step (#consume_generic_undo_push); nested inside another operator with undo the follower is marked skip
- *     instead, so the outer push is the one visible step. Either way: one Ctrl+Z per transform.
- *  6. Cost of a step: sparse 256x256 tiles, all-zero tiles omitted, unchanged tiles shared with the "before"
- *     snapshot. A stroke-free property change (move, rotate, opacity) stores no pixels at all.
+ *     the complete step marked `skip` and NO follower (an Auto Apply is part of it: the resampled pixels are recorded
+ *     in the same step). Cancel pushes nothing. The generic undo push of the finishing operator, named like it
+ *     ("Move", "Transform" ...), is the visible follower: one Ctrl+Z per transform, and the redo panel / Adjust Last
+ *     Operation find their step by the operator's own name. When no such push comes (`undo=False`, nested, a macro
+ *     without UNDO) the layer step waits and merges with the next step, as Blender does for `undo=False`. The cage
+ *     drag pushes its own follower from the gizmo tweak end.
+ *  6. Identity: images and the painting are found by `session_uid` first, by name second (a rename between a step and
+ *     its undo, Global Undo off, must not lose them; a memfile read changes the uids, the names survive it). When the
+ *     painting of a step cannot be found the step is not applied and a warning is reported, nothing is deleted.
+ *  7. Cost of a step: sparse 256x256 tiles, all-zero tiles omitted, unchanged tiles shared with the "before"
+ *     snapshot. A property change (move, rotate, opacity) stores no pixels; Flip stores the "before" snapshot only (the "after" state is that snapshot flipped).
+ *
+ * Session state (every static of this file, how it is reset): #g_layer_undo_type (set once at registration, no
+ * state), #g_transform_running (reset by the transform end and by #reset_session_state), #g_pending and
+ * #g_memfile_decoded (#undo_begin, and #reset_session_state), #g_group (the open undo group, #reset_session_state),
+ * #g_last_row_activation (a time stamp, harmless), #g_lazy (#reset_session_state), the callback stores (static
+ * registrations). #reset_session_state runs before a file load (BKE_CB_EVT_LOAD_PRE) and before the guarded allocator
+ * is shut down (BKE_CB_EVT_EXIT_PRE), so no static holds guarded memory at exit.
  */
 
 #include "BLI_array.hh"
@@ -288,7 +299,15 @@ struct ImageInfo {
 };
 
 struct Rec {
-  std::string name;
+  /** The datablock name at the time of the last look; the identity is #uid first (a rename by the user or a script
+   * between the step and its undo must not lose the image), the name second (a memfile read gives every datablock a
+   * new `session_uid`, the names survive it). Both are refreshed whenever the image is found. */
+  mutable std::string name;
+  mutable uint32_t uid = 0;
+  /** Flip Horizontal (1) / Vertical (2): only the "before" snapshot is stored, the "after" state is that snapshot flipped
+   * (a flip is its own inverse and exact), half the memory of a Flip. A parameter-only record (no snapshot at all) was
+   * tried first and failed a long mixed walk: a memfile read that re-creates the image leaves nothing to rebuild it from. */
+  short flip = 0;
   std::shared_ptr<Snap> pre, post;
   /** The image exists before / after the operation (a created image has no "before", a deleted one no "after"). */
   bool pre_exists = true;
@@ -302,6 +321,8 @@ struct Rec {
 struct LayerDesc {
   Stack stack;
   std::vector<std::string> image_names;
+  /** Parallel to #image_names: the `session_uid` of the layer images (0 = none), see #Rec::uid. */
+  std::vector<uint32_t> image_uids;
 };
 
 static std::shared_ptr<LayerDesc> desc_copy(const Image *flat)
@@ -312,6 +333,7 @@ static std::shared_ptr<LayerDesc> desc_copy(const Image *flat)
   }
   for (Layer &l : d->stack.layers) {
     d->image_names.push_back(l.image ? std::string(l.image->id.name + 2) : std::string());
+    d->image_uids.push_back(l.image ? l.image->id.session_uid : 0);
     l.src = nullptr;
     l.image = nullptr;
   }
@@ -339,7 +361,8 @@ struct Impl {
   size_t bytes = 0;
   /** The flat image of the operation and its stack description before / after (null before: it was not layered). The
    * step restores them itself, see the design at the top of this section. */
-  std::string desc_flat;
+  mutable std::string desc_flat;
+  mutable uint32_t flat_uid = 0;
   std::shared_ptr<LayerDesc> desc_before, desc_after;
   /** The step pushed a memfile step (Object Mode) as its visible follower. */
   bool follower_memfile = false;
@@ -362,6 +385,7 @@ struct Impl {
     }
     Rec r;
     r.name = name;
+    r.uid = im->id.session_uid;
     r.info = image_info_of(im);
     ImBuf *ibuf = BKE_image_acquire_ibuf(im, nullptr, nullptr);
     if (ibuf) {
@@ -369,6 +393,12 @@ struct Impl {
     }
     BKE_image_release_ibuf(im, ibuf, nullptr);
     recs.push_back(std::move(r));
+  }
+  /** Image the operation flips in place: the "before" pixels are kept, "after" is derived (see #Rec::flip). */
+  void add_flip(Image *im, const bool horizontal)
+  {
+    add_modified(im);
+    find(std::string(im->id.name + 2))->flip = horizontal ? 1 : 2;
   }
   /** Image the operation is going to free: only the "before" state is kept. */
   void add_deleted(Image *im)
@@ -383,10 +413,12 @@ struct Impl {
       /* A freed image of that name was replaced by a new one (apply with another size, replace pixels): one record,
        * the image exists before and after, with another size after. */
       have->post_exists = true;
+      have->uid = im->id.session_uid;
       return;
     }
     Rec r;
     r.name = im->id.name + 2;
+    r.uid = im->id.session_uid;
     r.pre_exists = false;
     recs.push_back(std::move(r));
   }
@@ -404,27 +436,91 @@ static bool g_transform_running = false;
 struct Pending {
   std::string name;
   std::shared_ptr<const Snap> snap;
+  /** The snapshot is the state BEFORE a flip and the wanted state is the flipped one (1 horizontal, 2 vertical, 0 none). */
+  short flip = 0;
 };
 /** The pixels the layer images must have after the memfile step that is decoded next, see the design. Cleared at
  * the start of every undo / redo (#undo_begin) so it can never outlive one. */
 static std::vector<Pending> g_pending;
 /** A memfile step was decoded during the undo / redo that is running (see #undo_end). */
 static bool g_memfile_decoded = false;
-
-static void pending_set(const std::string &name, const std::shared_ptr<const Snap> &snap)
+/** Names of the layer images that had no pixel buffer right after a memfile read (the read re-created them, they start
+ * blank) and of those #g_pending restored. Both emptied by #undo_begin. See #pixel_repair. */
+static std::set<std::string> g_reread, g_restored;
+static void pending_set(const std::string &name, const std::shared_ptr<const Snap> &snap, const short flip = 0)
 {
   for (Pending &p : g_pending) {
     if (p.name == name) {
       p.snap = snap;
+      p.flip = flip;
       return;
     }
   }
-  g_pending.push_back({name, snap});
+  g_pending.push_back({name, snap, flip});
 }
 
 static Image *find_image(Main *bmain, const char *name)
 {
   return reinterpret_cast<Image *>(BKE_libblock_find_name(bmain, ID_IM, name));
+}
+
+/** The image of a record: by `session_uid` first, then by name (see #Rec::uid). */
+static Image *find_image_ref(Main *bmain, const uint32_t uid, const std::string &name)
+{
+  if (uid != 0) {
+    for (Image &im : bmain->images) {
+      if (im.id.session_uid == uid) {
+        return &im;
+      }
+    }
+  }
+  return find_image(bmain, name.c_str());
+}
+
+/** Mirrors the pixels of \a im about the vertical (horizontal flip) or horizontal axis through its centre. */
+static bool flip_pixels(Image *im, const bool horizontal)
+{
+  ImBuf *ibuf = BKE_image_acquire_ibuf(im, nullptr, nullptr);
+  if (ibuf == nullptr || ibuf->channels != 4 || ibuf->x < 1 || ibuf->y < 1 ||
+      (ibuf->float_data() == nullptr && ibuf->byte_data() == nullptr))
+  {
+    BKE_image_release_ibuf(im, ibuf, nullptr);
+    return false;
+  }
+  const bool is_float = ibuf->float_data() != nullptr;
+  const size_t bpp = is_float ? 16 : 4;
+  uint8_t *data = is_float ? reinterpret_cast<uint8_t *>(ibuf->float_data_for_write()) :
+                             ibuf->byte_data_for_write();
+  const int w = ibuf->x, h = ibuf->y;
+  if (horizontal) {
+    threading::parallel_for(IndexRange(h), 16, [&](IndexRange rows) {
+      std::vector<uint8_t> tmp(bpp);
+      for (const int y : rows) {
+        uint8_t *row = data + size_t(y) * w * bpp;
+        for (int x = 0; x < w / 2; x++) {
+          uint8_t *a = row + size_t(x) * bpp;
+          uint8_t *b = row + size_t(w - 1 - x) * bpp;
+          memcpy(tmp.data(), a, bpp);
+          memcpy(a, b, bpp);
+          memcpy(b, tmp.data(), bpp);
+        }
+      }
+    });
+  }
+  else {
+    std::vector<uint8_t> tmp(size_t(w) * bpp);
+    for (int y = 0; y < h / 2; y++) {
+      uint8_t *a = data + size_t(y) * w * bpp;
+      uint8_t *b = data + size_t(h - 1 - y) * w * bpp;
+      memcpy(tmp.data(), a, tmp.size());
+      memcpy(a, b, tmp.size());
+      memcpy(b, tmp.data(), tmp.size());
+    }
+  }
+  IMB_partial_update_mark_full(ibuf);
+  IMB_mark_dirty(ibuf);
+  BKE_image_release_ibuf(im, ibuf, nullptr);
+  return true;
 }
 
 /** A layer image made again from its record (same rules as #new_layer_image). Pixels are applied by the caller. */
@@ -455,13 +551,15 @@ static Image *image_recreate(Main *bmain, const Rec &r)
   }
   /* The stack property owns the only user. */
   id_us_min(&im->id);
+  r.uid = im->id.session_uid;
+  r.name = im->id.name + 2;
   return im;
 }
 
 /** Puts the layer stack of the flat and the images the step touched into the state before or after the operation.
  * Order matters: images that must exist are made first (the description names them), then the description, then the
  * images that must not exist are freed (nothing refers to them any more), then the pixels. Idempotent. */
-/** Repair after an undo (see #undo_end): the names and flats that an newer step already settled, and what the
+/** Repair after an undo (see #undo_end): the names and flats that a newer step already settled, and what the
  * repair has to leave alone (the images that survived are right, only missing ones are made again). */
 struct Repair {
   std::set<std::string> names, flats;
@@ -470,14 +568,40 @@ struct Repair {
 static void impl_apply(
     bContext *C, Main *bmain, const Impl &impl, const bool to_after, Repair *repair = nullptr)
 {
+  /* The painting first: when it cannot be found (deleted, or renamed beyond a name fallback) nothing is created,
+   * freed or written, an image of a painting that was not found must never be deleted. */
+  Image *flat = impl.desc_flat.empty() ? nullptr : find_image_ref(bmain, impl.flat_uid, impl.desc_flat);
+  if (!impl.desc_flat.empty() && flat == nullptr) {
+    /* Nothing is created, freed or written. The pixels of the images are still queued by name for the memfile step that
+     * follows (Object Mode): that step brings the painting back (the undo of "Pull Render into no image" removed it, the
+     * redo has to make it again) and its images start blank. Without such a step the painting is simply gone (deleted
+     * since): reported, not applied. */
+    if (repair == nullptr) {
+      for (const Rec &r : impl.recs) {
+        const std::shared_ptr<Snap> &sn = (to_after && r.flip == 0) ? r.post : r.pre;
+        if (sn && (to_after ? r.post_exists : r.pre_exists)) {
+          pending_set(r.name, sn, (to_after && r.flip != 0) ? r.flip : 0);
+        }
+      }
+      if (!impl.follower_memfile) {
+        fprintf(stderr, "BFA layer undo: the painting '%s' was not found, this step is not applied\n", impl.desc_flat.c_str());
+        BKE_report(CTX_wm_reports(C), RPT_WARNING, "Layer undo: the painting of this step was not found, it is left as it is");
+      }
+    }
+    return;
+  }
+  if (flat) {
+    impl.desc_flat = flat->id.name + 2;
+    impl.flat_uid = flat->id.session_uid;
+  }
   std::set<std::string> remade;
   for (const Rec &r : impl.recs) {
     if (!(to_after ? r.post_exists : r.pre_exists) || (repair && repair->names.count(r.name))) {
       continue;
     }
     const std::shared_ptr<Snap> &sn = to_after ? r.post : r.pre;
-    Image *cur = find_image(bmain, r.name.c_str());
-    if (cur && sn && repair == nullptr) {
+    Image *cur = find_image_ref(bmain, r.uid, r.name);
+    if (cur && sn) {
       /* An operation that resamples a layer (apply, fit) leaves an image of another size or type under the same
        * name: it is made again with the size of the target state (the description is written below). */
       const ImageInfo have = image_info_of(cur);
@@ -486,15 +610,7 @@ static void impl_apply(
         cur = nullptr;
       }
     }
-    if (cur && sn && repair) {
-      const ImageInfo have = image_info_of(cur);
-      if (!have.valid || have.w != sn->w || have.h != sn->h || have.is_float != sn->is_float) {
-        BKE_id_delete(bmain, cur);
-        cur = nullptr;
-      }
-    }
     if (cur == nullptr) {
-      remade.insert(r.name);
       Rec made = r;
       if (sn) {
         made.info.w = sn->w;
@@ -502,10 +618,17 @@ static void impl_apply(
         made.info.is_float = sn->is_float;
         made.info.valid = true;
       }
-      image_recreate(bmain, made);
+      if (image_recreate(bmain, made)) {
+        r.uid = made.uid;
+        r.name = made.name;
+        remade.insert(r.name);
+      }
+    }
+    else {
+      r.uid = cur->id.session_uid;
+      r.name = cur->id.name + 2;
     }
   }
-  Image *flat = impl.desc_flat.empty() ? nullptr : find_image(bmain, impl.desc_flat.c_str());
   const std::shared_ptr<LayerDesc> &desc = to_after ? impl.desc_after : impl.desc_before;
   if (flat && !(repair && repair->flats.count(impl.desc_flat))) {
     if (desc) {
@@ -513,7 +636,9 @@ static void impl_apply(
       for (size_t i = 0; i < st.layers.size() && i < desc->image_names.size(); i++) {
         st.layers[i].image = desc->image_names[i].empty() ?
                                  nullptr :
-                                 find_image(bmain, desc->image_names[i].c_str());
+                                 find_image_ref(bmain,
+                                                i < desc->image_uids.size() ? desc->image_uids[i] : 0,
+                                                desc->image_names[i]);
         st.layers[i].src = nullptr;
       }
       stack_write(flat, st);
@@ -524,21 +649,23 @@ static void impl_apply(
   }
   for (const Rec &r : impl.recs) {
     if (!(to_after ? r.post_exists : r.pre_exists) && !(repair && repair->names.count(r.name))) {
-      if (Image *im = find_image(bmain, r.name.c_str())) {
+      if (Image *im = find_image_ref(bmain, r.uid, r.name)) {
         BKE_id_delete(bmain, im);
       }
     }
   }
   for (const Rec &r : impl.recs) {
-    const std::shared_ptr<Snap> &sn = to_after ? r.post : r.pre;
+    /* a Flip record has only the "before" snapshot: the "after" state is that snapshot, flipped */
+    const std::shared_ptr<Snap> &sn = (to_after && r.flip == 0) ? r.post : r.pre;
     if (!(to_after ? r.post_exists : r.pre_exists) || !sn || (repair && !remade.count(r.name))) {
       continue;
     }
-    if (Image *im = find_image(bmain, r.name.c_str())) {
-      if (!image_apply_snap(im, *sn)) {
+    const short flip = (to_after && r.flip != 0) ? r.flip : 0;
+    if (Image *im = find_image_ref(bmain, r.uid, r.name)) {
+      if (!image_apply_snap(im, *sn) || (flip != 0 && !flip_pixels(im, flip == 1))) {
         fprintf(stderr, "BFA layer undo: could not apply snapshot to '%s'\n", r.name.c_str());
       }
-      pending_set(r.name, sn);
+      pending_set(r.name, sn, flip);
     }
   }
   if (repair) {
@@ -568,10 +695,15 @@ static bool step_encode(bContext * /*C*/, Main *bmain, UndoStep *us_p)
   LayerOpStep *us = reinterpret_cast<LayerOpStep *>(us_p);
   Impl &impl = *us->impl;
   for (Rec &r : impl.recs) {
-    Image *im = find_image(bmain, r.name.c_str());
+    Image *im = find_image_ref(bmain, r.uid, r.name);
     if (im == nullptr) {
       r.post_exists = false;
       continue;
+    }
+    r.name = im->id.name + 2;
+    r.uid = im->id.session_uid;
+    if (r.flip != 0) {
+      continue; /* the "after" state is derived from the "before" snapshot */
     }
     if (!r.post_exists) {
       continue; /* freed by the operation, nothing to keep (an image of that name made later is not ours) */
@@ -591,7 +723,11 @@ static bool step_encode(bContext * /*C*/, Main *bmain, UndoStep *us_p)
   }
   impl.bytes = bytes;
   us->step.data_size = bytes;
-  Image *flat = impl.desc_flat.empty() ? nullptr : find_image(bmain, impl.desc_flat.c_str());
+  Image *flat = impl.desc_flat.empty() ? nullptr : find_image_ref(bmain, impl.flat_uid, impl.desc_flat);
+  if (flat) {
+    impl.desc_flat = flat->id.name + 2;
+    impl.flat_uid = flat->id.session_uid;
+  }
   impl.desc_after = flat ? desc_copy(flat) : nullptr;
   /* In Object Mode the visible follower is a memfile step: the undo system pushes it right after this one and
    * marks this one `skip`. The step itself is complete either way. */
@@ -632,28 +768,23 @@ void layer_ops_undosys_type(UndoType *ut)
   g_layer_undo_type = ut;
 }
 
-/** What follows our own push of a complete step: the generic push of the operator that is finishing (see
- * #consume_generic_undo_push). */
-struct Follow {
-  UndoStep *visible = nullptr;
-  std::string op_name;
-  /** Top level operator: its generic push repeats the follower and is dropped. Nested in another operator with
-   * undo: the outer push becomes the visible step and our follower is skipped. */
-  bool swallow = true;
-};
-static Follow g_follow;
-
-/** Push the layer step, complete: description + pixels of what it changed, created or freed. Its visible follower
- * is the step of the undo type the context picks (memfile in Object Mode, the edit mesh step in Edit Mode, ...), which
- * restores everything the layer step does not know; without such a type (Global Undo off in Object Mode) the layer
- * step is visible itself. Returns the step's data size. */
-static size_t push_step(bContext *C, const char *name, Impl &impl)
+/** Push the layer step, complete: description + pixels of what it changed, created or freed.
+ *
+ * The visible follower is the step of the undo type the context picks (memfile in Object Mode, the edit mesh step in
+ * Edit Mode, ...), which restores everything the layer step does not know. Without such a type (Global Undo off in
+ * Object Mode) the layer step is visible itself.
+ *
+ * \a follower_by_caller: the caller is an operator that ends right after this and makes its own generic undo push (a
+ * Move / Rotate / Scale / Transform of a layer): only the layer step is pushed, marked `skip`, and that generic push,
+ * named like the operator, is its visible follower. Blender's own rule for an operator that runs without its own push
+ * (`undo=False`, nested, a macro without UNDO) then applies: the layer step waits and merges with the next step.
+ * Returns the step's data size. */
+static size_t push_step(bContext *C, const char *name, Impl &impl, const bool follower_by_caller = false)
 {
   UndoStack *ustack = ED_undo_stack_get();
   if (ustack == nullptr || g_layer_undo_type == nullptr || ustack->step_init != nullptr) {
     return 0;
   }
-  g_follow = Follow();
   const UndoType *follow = BKE_undosys_type_from_context(C);
   if (follow == BKE_UNDOSYS_TYPE_SCULPT && !(U.uiflag & USER_GLOBALUNDO)) {
     /* Global Undo off in Sculpt Mode: a follower of the sculpt type pushed without any sculpt data chains with the
@@ -666,9 +797,17 @@ static size_t push_step(bContext *C, const char *name, Impl &impl)
   {
     /* Global Undo off: below the first layer step is nothing, or only the "Original" memfile step of the file load,
      * and an undo from the first layer step would load THAT: everything made since (the painting itself) would
-     * vanish. An empty layer step (same description before and after) is the state the first operation starts from. */
+     * vanish. An empty layer step (same description before and after) is the state the first operation starts from.
+     * The file-load memfile step below it is marked `skip`: Ctrl+Z at the bottom then finds no step to go to and does
+     * nothing, like plain Blender, and the session cannot be undone away. */
+    if (ustack->step_active && ustack->step_active->type == BKE_UNDOSYS_TYPE_MEMFILE &&
+        ustack->step_active->prev == nullptr)
+    {
+      ustack->step_active->skip = true;
+    }
     Impl base;
     base.desc_flat = impl.desc_flat;
+    base.flat_uid = impl.flat_uid;
     base.desc_before = impl.desc_before;
     UndoStep *bs = BKE_undosys_step_push_init_with_type(ustack, C, "Original", g_layer_undo_type);
     *reinterpret_cast<LayerOpStep *>(bs)->impl = std::move(base);
@@ -676,7 +815,7 @@ static size_t push_step(bContext *C, const char *name, Impl &impl)
     /* its "after" is the state the operation started from, not what the encode just read */
     reinterpret_cast<LayerOpStep *>(bs)->impl->desc_after = reinterpret_cast<LayerOpStep *>(bs)->impl->desc_before;
   }
-  impl.follower_memfile = follow != nullptr && follow == BKE_UNDOSYS_TYPE_MEMFILE;
+  impl.follower_memfile = follow != nullptr && follow == BKE_UNDOSYS_TYPE_MEMFILE && !follower_by_caller;
   UndoStep *us = BKE_undosys_step_push_init_with_type(ustack, C, name, g_layer_undo_type);
   LayerOpStep *ls = reinterpret_cast<LayerOpStep *>(us);
   *ls->impl = std::move(impl);
@@ -685,52 +824,108 @@ static size_t push_step(bContext *C, const char *name, Impl &impl)
   const size_t size = ours->data_size;
   if (follow != nullptr && !ls->impl->follower_memfile) {
     ours->skip = true;
-    BKE_undosys_step_push_with_type(ustack, C, name, UndoEncodeHints::None, follow);
+    if (!follower_by_caller) {
+      BKE_undosys_step_push_with_type(ustack, C, name, UndoEncodeHints::None, follow);
+    }
   }
-  g_follow.visible = ustack->step_active;
   BKE_undosys_stack_limit_steps_and_memory_defaults(ustack);
   WM_file_tag_modified();
   return size;
 }
 
+/** After an undo / redo that decoded a memfile step: a layer image the memfile read re-created (it has no pixel buffer right
+ * after the read, see #g_reread) starts blank, its pixels live in no memfile. The layer steps in the path restore the
+ * images they decoded (#g_pending), but an undo whose path holds no layer step, such as a sculpt step undone onto the memfile
+ * below an Apply, gets the images blank (found by the matrix walk: Apply, a sculpt step, undo, undo). The state of an
+ * image at the active step is known from the records: the "after" of the newest layer step at or below the active step
+ * that touched it, else the "before" of the first one above it. Only those images are written, and not the ones a layer step of
+ * this undo restored, so an ordinary undo costs a look at the records. */
+static void pixel_repair(bContext *C, Main *bmain, const UndoStep *at)
+{
+  std::vector<LayerOpStep *> below, above;
+  for (const UndoStep *us = at; us; us = us->prev) {
+    if (us->type == g_layer_undo_type) {
+      below.push_back(const_cast<LayerOpStep *>(reinterpret_cast<const LayerOpStep *>(us)));
+    }
+  }
+  for (const UndoStep *us = at->next; us; us = us->next) {
+    if (us->type == g_layer_undo_type) {
+      above.push_back(const_cast<LayerOpStep *>(reinterpret_cast<const LayerOpStep *>(us)));
+    }
+  }
+  std::set<std::string> done;
+  bool wrote = false;
+  auto visit = [&](LayerOpStep *ls, const bool after) {
+    for (const Rec &r : ls->impl->recs) {
+      if (done.count(r.name) || !(after ? r.post_exists : r.pre_exists)) {
+        continue;
+      }
+      done.insert(r.name);
+      if (!g_reread.count(r.name) || g_restored.count(r.name)) {
+        continue; /* the image kept its buffer (or a layer step of this undo already restored it) */
+      }
+      Image *im = find_image(bmain, r.name.c_str());
+      const std::shared_ptr<Snap> &sn = (after && r.flip == 0) ? r.post : r.pre;
+      if (im == nullptr || !sn) {
+        continue;
+      }
+      const short flip = (after && r.flip != 0) ? r.flip : 0;
+      if (image_apply_snap(im, *sn) && (flip == 0 || flip_pixels(im, flip == 1))) {
+        wrote = true;
+      }
+      /* every record of this image follows its new uid */
+      for (std::vector<LayerOpStep *> *list : {&below, &above}) {
+        for (LayerOpStep *other : *list) {
+          for (const Rec &o : other->impl->recs) {
+            if (o.name == r.name) {
+              o.uid = im->id.session_uid;
+            }
+          }
+        }
+      }
+    }
+  };
+  for (LayerOpStep *ls : below) {
+    visit(ls, true);
+  }
+  for (LayerOpStep *ls : above) { /* nearest first: the first step above the active one that touched the image */
+    visit(ls, false);
+  }
+  if (wrote) {
+    for (Image &flat : bmain->images) {
+      if (flat.id.properties != nullptr && is_layered(&flat)) {
+        mark_out_of_date(&flat);
+        DEG_id_tag_update(&flat.id, 0);
+      }
+    }
+    request_lazy_refresh(C);
+  }
+}
+
 /** After an undo / redo that ended on a step that is not a memfile step (Edit Mode, sculpt ...): decoding a mode
  * step makes the undo system load the previous memfile first (so its datablocks resolve), which rolls the
- * `bfa_paint` properties back to that older state and drops layer images made since. The layer steps before the
- * active step are not decoded again, so the state they describe is put back here: per flat the description after the
- * nearest layer step at or before the active step (before the first one after it when there is none), and the
- * images that are missing or have the wrong size. Surviving images are right as they are (the memfile read keeps
- * them), so no pixel is copied for them. Lost: undo in Edit Mode shows stale or missing layers (the reviewer's walk). */
+ * `bfa_paint` properties back to the state of THAT memfile step and drops layer images made since. The layer steps
+ * between that memfile step and the active step are not decoded again, so exactly those are replayed here, newest
+ * first: per flat the description after its newest layer step in that window, and the images that are missing or have
+ * the wrong size. The window ends at the nearest memfile step below the active step, which is the one the undo
+ * system loaded, so older steps, other paintings and changes a script made before that memfile step are never
+ * touched, and the cost is the length of the window, not of the history. Surviving images are right as they are (the
+ * memfile read keeps them), so no pixel is copied for them. Lost: undo in Edit Mode shows stale or missing layers. */
 void undo_end(bContext *C)
 {
   UndoStack *ustack = ED_undo_stack_get();
   Main *bmain = CTX_data_main(C);
-  if (ustack == nullptr || ustack->step_active == nullptr || g_layer_undo_type == nullptr ||
-      ustack->step_active->type == BKE_UNDOSYS_TYPE_MEMFILE || !g_memfile_decoded)
-  {
-    /* Only an undo that loaded a memfile (and ended on a mode step) rolled the stacks back; another one must not
-     * overwrite what was changed without a layer step (a slider drag by a script). */
+  if (ustack == nullptr || ustack->step_active == nullptr || g_layer_undo_type == nullptr || !g_memfile_decoded) {
+    /* Only an undo that loaded a memfile rolled the stacks back. */
     return;
   }
-  /* A memfile step NEWER than every layer step below the active one holds the current stacks (a script's slider drag
-   * is in the "MemFile Internal (pre)" step that a stroke pushes first): nothing was rolled back. Only a layer step
-   * between the loaded memfile and the active step has changes the memfile does not know. */
-  for (UndoStep *us = ustack->step_active; us; us = us->prev) {
-    if (us->type == BKE_UNDOSYS_TYPE_MEMFILE) {
-      return;
-    }
-    if (us->type == g_layer_undo_type) {
-      break;
-    }
+  if (ustack->step_active->type == BKE_UNDOSYS_TYPE_MEMFILE) {
+    return;
   }
   Repair repair;
-  for (UndoStep *us = ustack->step_active; us; us = us->prev) {
+  for (UndoStep *us = ustack->step_active; us && us->type != BKE_UNDOSYS_TYPE_MEMFILE; us = us->prev) {
     if (us->type == g_layer_undo_type) {
       impl_apply(C, bmain, *reinterpret_cast<LayerOpStep *>(us)->impl, true, &repair);
-    }
-  }
-  for (UndoStep *us = ustack->step_active->next; us; us = us->next) {
-    if (us->type == g_layer_undo_type) {
-      impl_apply(C, bmain, *reinterpret_cast<LayerOpStep *>(us)->impl, false, &repair);
     }
   }
 }
@@ -738,28 +933,9 @@ void undo_end(bContext *C)
 void undo_begin()
 {
   g_memfile_decoded = false;
+  g_reread.clear();
+  g_restored.clear();
   g_pending.clear();
-  g_follow = Follow();
-}
-
-bool consume_generic_undo_push(bContext *C, const char *op_name)
-{
-  const Follow f = g_follow;
-  g_follow = Follow();
-  UndoStack *ustack = ED_undo_stack_get();
-  if (f.visible == nullptr || ustack == nullptr || ustack->step_active != f.visible) {
-    return false;
-  }
-  if (f.swallow) {
-    return op_name != nullptr && f.op_name == op_name;
-  }
-  f.visible->skip = true;
-  return false;
-}
-
-void undo_push_seen()
-{
-  g_follow = Follow();
 }
 
 /* Applies the pixels the layer steps decoded in this undo / redo left in #g_pending, after a memfile step was
@@ -767,20 +943,46 @@ void undo_push_seen()
  * pixels were put back (the stack signature cannot tell). Changed parameters or a regenerated buffer are found by
  * #is_out_of_date in #after_memfile_undo.
  */
-static void layer_ops_after_memfile_decode(Main *bmain)
+static void layer_ops_after_memfile_decode(bContext *C, Main *bmain, const UndoStep *memfile_step)
 {
   if (bmain == nullptr) {
     return;
   }
   g_memfile_decoded = true;
+  /* before anything acquires a buffer: an image the read re-created has none yet */
+  for (Image &flat : bmain->images) {
+    Stack st;
+    if (flat.id.properties == nullptr || !stack_read(&flat, st)) {
+      continue;
+    }
+    for (const Layer &e : st.layers) {
+      if (e.image) {
+        /* cached only: looking must not create the buffer (BKE_image_has_ibuf would) */
+        void *lock = nullptr;
+        ImBuf *cached = BKE_image_acquire_ibuf_gpu(e.image, nullptr, &lock, nullptr, true);
+        BKE_image_release_ibuf(e.image, cached, lock);
+        if (cached == nullptr) {
+          g_reread.insert(e.image->id.name + 2);
+        }
+      }
+    }
+  }
+  for (const Pending &p : g_pending) {
+    g_restored.insert(p.name);
+  }
   const bool applied_pixels = !g_pending.empty();
   for (const Pending &p : g_pending) {
     Image *im = find_image(bmain, p.name.c_str());
-    if (im && p.snap && !image_apply_snap(im, *p.snap)) {
+    if (im && p.snap && (!image_apply_snap(im, *p.snap) || (p.flip != 0 && !flip_pixels(im, p.flip == 1)))) {
       fprintf(stderr, "BFA layer undo: could not apply snapshot to '%s'\n", p.name.c_str());
     }
   }
   g_pending.clear();
+  /* the images this read re-created and no layer step of this undo restored: their pixels from the records, NOW, before
+   * the steps that follow in the path (a stroke's tiles) write on top of them */
+  if (memfile_step != nullptr && !g_reread.empty()) {
+    pixel_repair(C, bmain, memfile_step);
+  }
   /* An Image the memfile read created gets `recalc = ID_RECALC_ALL`, and only an evaluated
    * depsgraph clears it. Layer images are in no depsgraph, so the SOURCE bit would stay and make
    * the NEXT memfile read drop the pixel buffer (blo_cache_storage_entry_restore_in_new). Clear
@@ -896,6 +1098,32 @@ void tool_fallback_if_not_layered(const bContext *C, ScrArea *area)
   WorkSpace *workspace = CTX_wm_workspace(C);
   if (workspace == nullptr) {
     return;
+  }
+  /* The active tool belongs to the workspace and mode, not to this editor: another Image Editor of the workspace that
+   * shows a layered image in the same mode keeps its tool. Only when none does, the tool goes back. In an editor with a
+   * plain image the layer tools then do nothing: no gizmo (its poll needs a layered image), a transform finds no layer
+   * and cancels. */
+  const wmWindowManager *wm = CTX_wm_manager(C);
+  if (wm != nullptr) {
+    for (const wmWindow &win : wm->windows) {
+      if (WM_window_get_active_workspace(&win) != workspace) {
+        continue;
+      }
+      const bScreen *screen = WM_window_get_active_screen(&win);
+      for (const ScrArea &other : screen->areabase) {
+        if (other.spacetype != SPACE_IMAGE) {
+          continue;
+        }
+        const SpaceImage *osima = other.spacedata.first_as<SpaceImage>();
+        if (osima == nullptr || osima->mode != sima->mode) {
+          continue;
+        }
+        const Image *oima = ED_space_image(osima);
+        if (oima != nullptr && is_layered(oima)) {
+          return;
+        }
+      }
+    }
   }
   bToolKey tkey;
   if (!WM_toolsystem_key_from_context(*CTX_data_main(C),
@@ -1161,6 +1389,7 @@ static bool op_begin(bContext *C, wmOperator *op, OpCtx &c, const bool need_laye
   const bool layered = stack_read(c.flat, c.st);
   /* the stack description before the operation (null: not layered), restored by the undo step itself */
   c.undo.desc_flat = c.flat->id.name + 2;
+  c.undo.flat_uid = c.flat->id.session_uid;
   c.undo.desc_before = layered ? desc_copy(c.flat) : nullptr;
   if (need_layered && !layered) {
     BKE_report(op->reports, RPT_ERROR, "Image is not layered");
@@ -1360,6 +1589,7 @@ static void group_absorb(Impl &from)
   if (!g_group.touched) {
     /* the description before the FIRST operation of the group (a group spans one flat in practice) */
     g_group.impl.desc_flat = from.desc_flat;
+    g_group.impl.flat_uid = from.flat_uid;
     g_group.impl.desc_before = from.desc_before;
   }
   g_group.touched = true;
@@ -2598,20 +2828,37 @@ static bool auto_apply_active(bContext *C, OpCtx &c, const std::shared_ptr<Layer
   WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
   request_lazy_refresh(C);
   c.undo.desc_flat = c.flat->id.name + 2;
+  c.undo.flat_uid = c.flat->id.session_uid;
   c.undo.desc_before = before;
   return true;
 }
 
-/** The transform of the active layer is finished and confirmed: records ONE complete layer step (stack
- * description before / after, plus the pixels when Auto Apply resampled the layer) and pushes it with its visible
- * follower. Called from the convert type's after-transform callback, so it needs nothing from the operator that
- * runs the transform. The generic undo push that operator makes right after is dropped
- * (#consume_generic_undo_push), or, nested in another operator with undo, the follower is skipped so the outer
- * push is the one visible step. */
-void layer_transform_complete(bContext *C, const char *name, const char *op_name, const TransformTarget &target)
+/** Whether the transform operator that runs now will make a generic undo push when it ends (see
+ * #layer_transform_operator_note). */
+static bool g_transform_op_pushes = false;
+
+void layer_transform_operator_note(const wmOperator *op)
+{
+  g_transform_op_pushes = (op->type->flag & OPTYPE_UNDO) != 0 && op->opm == nullptr;
+}
+
+/** The transform of the active layer is confirmed: records ONE complete layer step (stack description before / after,
+ * plus the pixels when Auto Apply resampled the layer). Called from the convert type's after-transform callback, so it
+ * needs nothing else from the operator that runs the transform.
+ *
+ * When that operator makes its own generic undo push right after (top level: `wm->op_undo_depth <= 1`, has undo, no
+ * macro) the layer step is pushed `skip` WITHOUT a follower and the generic push, named like the operator ("Move",
+ * "Transform" ...), is the visible step, so the redo panel and Adjust Last Operation find "their" step by name and
+ * nothing is swallowed or merged by name. Otherwise (`undo=False` script, nested in another operator, a macro) no
+ * generic push of this operator comes, and a `skip` step must never be the active one when the main loop runs (an
+ * invalid state), so the layer step gets its own visible follower like any layer operator. With no undo type (Global
+ * Undo off in Object Mode) the layer step is visible itself. */
+void layer_transform_complete(bContext *C, const char *name, const TransformTarget &target)
 {
   UndoStack *ustack = ED_undo_stack_get();
-  wmWindowManager *wm = CTX_wm_manager(C);
+  const wmWindowManager *wm = CTX_wm_manager(C);
+  const bool caller_pushes = g_transform_op_pushes && wm != nullptr && wm->op_undo_depth <= 1;
+  g_transform_op_pushes = false;
   OpCtx c;
   const bool applied = layer_auto_apply_enabled(C) && auto_apply_active(C, c, target.desc_before);
   if (ustack == nullptr || ustack->step_init != nullptr) {
@@ -2620,20 +2867,28 @@ void layer_transform_complete(bContext *C, const char *name, const char *op_name
   Impl impl = applied ? std::move(c.undo) : Impl();
   if (!applied) {
     impl.desc_flat = target.flat ? target.flat->id.name + 2 : "";
+    impl.flat_uid = target.flat ? target.flat->id.session_uid : 0;
     impl.desc_before = target.desc_before;
   }
-  push_step(C, name, impl);
-  g_follow.op_name = op_name ? op_name : "";
-  /* An exec runs one level deep (the wm counts operators with undo); more means another operator with undo is
-   * running us. */
-  g_follow.swallow = wm == nullptr || wm->op_undo_depth <= 1;
+  push_step(C, name, impl, caller_pushes);
 }
 
-/** The cage drag ended (confirm): same step as a transform, no generic push follows. */
+/** The cage drag ended (confirm): the same step, with its own visible follower (no operator pushes one). */
 void layer_gizmo_complete(bContext *C, const char *name, const TransformTarget &target)
 {
-  layer_transform_complete(C, name, "", target);
-  g_follow = Follow();
+  UndoStack *ustack = ED_undo_stack_get();
+  OpCtx c;
+  const bool applied = layer_auto_apply_enabled(C) && auto_apply_active(C, c, target.desc_before);
+  if (ustack == nullptr || ustack->step_init != nullptr) {
+    return;
+  }
+  Impl impl = applied ? std::move(c.undo) : Impl();
+  if (!applied) {
+    impl.desc_flat = target.flat ? target.flat->id.name + 2 : "";
+    impl.flat_uid = target.flat ? target.flat->id.session_uid : 0;
+    impl.desc_before = target.desc_before;
+  }
+  push_step(C, name, impl, false);
 }
 
 /** \} */
@@ -2839,50 +3094,16 @@ static wmOperatorStatus layer_flip_exec(bContext *C, wmOperator *op)
     e.image = fresh;
     target = fresh;
   }
-  else {
-    c.undo.add_modified(e.image);
+  else if (g_group.active) {
+    c.undo.add_modified(e.image); /* a group merges records by name: pixels, not a parameter */
   }
-  ImBuf *ibuf = BKE_image_acquire_ibuf(target, nullptr, nullptr);
-  if (ibuf == nullptr || ibuf->channels != 4 || ibuf->x < 1 || ibuf->y < 1 ||
-      (ibuf->float_data() == nullptr && ibuf->byte_data() == nullptr))
-  {
-    BKE_image_release_ibuf(target, ibuf, nullptr);
+  else {
+    c.undo.add_flip(e.image, horizontal);
+  }
+  if (!flip_pixels(target, horizontal)) {
     BKE_report(op->reports, RPT_ERROR, "The layer has no pixels");
     return OPERATOR_CANCELLED;
   }
-  const bool is_float = ibuf->float_data() != nullptr;
-  const size_t bpp = is_float ? 16 : 4;
-  uint8_t *data = is_float ? reinterpret_cast<uint8_t *>(ibuf->float_data_for_write()) :
-                             ibuf->byte_data_for_write();
-  const int w = ibuf->x, h = ibuf->y;
-  if (horizontal) {
-    threading::parallel_for(IndexRange(h), 16, [&](IndexRange rows) {
-      std::vector<uint8_t> tmp(bpp);
-      for (const int y : rows) {
-        uint8_t *row = data + size_t(y) * w * bpp;
-        for (int x = 0; x < w / 2; x++) {
-          uint8_t *a = row + size_t(x) * bpp;
-          uint8_t *b = row + size_t(w - 1 - x) * bpp;
-          memcpy(tmp.data(), a, bpp);
-          memcpy(a, b, bpp);
-          memcpy(b, tmp.data(), bpp);
-        }
-      }
-    });
-  }
-  else {
-    std::vector<uint8_t> tmp(size_t(w) * bpp);
-    for (int y = 0; y < h / 2; y++) {
-      uint8_t *a = data + size_t(y) * w * bpp;
-      uint8_t *b = data + size_t(h - 1 - y) * w * bpp;
-      memcpy(tmp.data(), a, tmp.size());
-      memcpy(a, b, tmp.size());
-      memcpy(b, tmp.data(), tmp.size());
-    }
-  }
-  IMB_partial_update_mark_full(ibuf);
-  IMB_mark_dirty(ibuf);
-  BKE_image_release_ibuf(target, ibuf, nullptr);
   e.rotation = -e.rotation;
   return op_finish(C, op, c, true);
 }
@@ -2948,6 +3169,21 @@ struct LazyState {
   bool running = false;
 };
 static LazyState g_lazy;
+
+/** Every static of this file back to its initial state (see the list in the header comment). */
+static void reset_session_state()
+{
+  g_pending.clear();
+  g_pending.shrink_to_fit();
+  g_reread.clear();
+  g_restored.clear();
+  g_memfile_decoded = false;
+  g_transform_running = false;
+  g_transform_op_pushes = false;
+  g_group = UndoGroup();
+  g_lazy.running = false; /* its modal operator and timer go away with the old windows */
+  forget_session_state();
+}
 
 /** Start the lazy refresh: a timer that ticks while the modal operator runs. */
 static wmOperatorStatus lazy_refresh_invoke(bContext *C, wmOperator *op, const wmEvent * /*event*/)
@@ -3266,9 +3502,9 @@ void ed::image_layers::after_memfile_undo(bContext *C, Main *bmain)
   refresh_if_stale(C);
 }
 
-void ed::image_layers::after_memfile_decode(bContext *C, Main *bmain)
+void ed::image_layers::after_memfile_decode(bContext *C, Main *bmain, const UndoStep *memfile_step)
 {
-  layer_ops_after_memfile_decode(bmain);
+  layer_ops_after_memfile_decode(C, bmain, memfile_step);
   after_memfile_undo(C, bmain);
 }
 
@@ -3276,6 +3512,8 @@ static bCallbackFuncStore g_cb_save_pre = {};
 static bCallbackFuncStore g_cb_render_init = {};
 static bCallbackFuncStore g_cb_load_pre = {};
 static bCallbackFuncStore g_cb_load_post = {};
+static bCallbackFuncStore g_cb_exit_pre = {};
+
 
 void ed::image_layers::register_refresh_callbacks()
 {
@@ -3292,16 +3530,16 @@ void ed::image_layers::register_refresh_callbacks()
   };
   /* Nothing of the session survives a file load: queued pixels and signatures are keyed by
    * datablocks of the old file. */
-  g_cb_load_pre.func = [](Main *, PointerRNA **, int, void *) {
-    g_pending.clear();
-    g_lazy.running = false; /* its modal operator and timer go away with the old windows */
-    forget_session_state();
-  };
+  g_cb_load_pre.func = [](Main *, PointerRNA **, int, void *) { ed::image_layers::reset_session_state(); };
+  /* Before the guarded allocator shuts down: statics that own guarded memory (an open undo group holds parsed stacks
+   * with their IDProperties) must be empty by then, or the quit reports a leak and can crash. */
+  g_cb_exit_pre.func = [](Main *, PointerRNA **, int, void *) { ed::image_layers::reset_session_state(); };
   g_cb_load_post.func = [](Main *bmain, PointerRNA **, int, void *) { adopt_loaded_flats(bmain); };
   BKE_callback_add(&g_cb_save_pre, BKE_CB_EVT_SAVE_PRE);
   BKE_callback_add(&g_cb_render_init, BKE_CB_EVT_RENDER_INIT);
   BKE_callback_add(&g_cb_load_pre, BKE_CB_EVT_LOAD_PRE);
   BKE_callback_add(&g_cb_load_post, BKE_CB_EVT_LOAD_POST);
+  BKE_callback_add(&g_cb_exit_pre, BKE_CB_EVT_EXIT_PRE);
 }
 
 void ed::image_layers::layer_ops_register()

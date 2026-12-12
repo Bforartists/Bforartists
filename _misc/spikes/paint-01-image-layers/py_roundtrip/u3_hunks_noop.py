@@ -11,6 +11,10 @@ arguments are recorded) for: no image, a plain image in View / Paint mode, a pla
 layered image with the add-ons OFF (slots empty). The recordings must be equal, except where the hunk is meant to act: a
 LAYERED image shows the pivot menu and the 2D Cursor panel in View / Paint mode (native feature, no add-on needed).
 
+WHAT THIS DOES NOT PROVE: the C++ hunks (transform, gizmo, overlay, undo, window manager), the tool list items of
+space_toolsystem_toolbar.py (two entries that `layer_tools(context)` leaves empty for a plain image, not drawn here), and
+`bl_ui/__init__.py` (registers the Scene properties: no drawing). Only the drawing of `bl_ui/space_image.py`.
+
     bforartists.exe --factory-startup --enable-event-simulate --python u3_hunks_noop.py"""
 import importlib.util, os, re, sys, types
 sys.path.insert(0, r"D:\bfa_wt\paint-spike\src\_misc\spikes\paint-01-image-layers\proto")
@@ -25,9 +29,11 @@ def strip_hunks(text):
     """The file without its paint layers hunks (a hunk = the line with `BFA - paint layers` up to `BFA - end`)."""
     lines = text.split("\n")
     out, skip = [], False
+    n_hunks = 0
     for ln in lines:
         if "BFA - paint layers" in ln and "# BFA - end" not in ln and not skip:
             skip = True
+            n_hunks += 1
             continue
         if skip:
             if "# BFA - end" in ln:
@@ -35,8 +41,15 @@ def strip_hunks(text):
             continue
         out.append(ln)
     s = "\n".join(out)
-    s = s.replace("if show_uvedit or show_layer_pivot:", "if show_uvedit:")
-    s = s.replace("sima.show_uvedit or sima.show_maskedit or show_layer_cursor", "sima.show_uvedit or sima.show_maskedit")
+    # the two conditions a hunk widens are put back to the upstream text; each replacement must really happen once,
+    # or the reference would silently still contain a hunk
+    for a, b in (("if show_uvedit or show_layer_pivot:", "if show_uvedit:"),
+                 ("sima.show_uvedit or sima.show_maskedit or show_layer_cursor", "sima.show_uvedit or sima.show_maskedit")):
+        assert s.count(a) == 1, "strip_hunks: %r found %d times" % (a, s.count(a))
+        s = s.replace(a, b)
+    assert not skip and n_hunks >= 6, "strip_hunks: %d hunks found, an open hunk %s" % (n_hunks, skip)
+    assert "show_layer_pivot" not in s and "show_layer_cursor" not in s and "_bfa_layer_hooks.draw" not in s, \
+        "strip_hunks: the reference still contains a hunk"
     return s
 
 

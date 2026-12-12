@@ -15,18 +15,18 @@ from bl_ui.space_toolsystem_common import ToolDef
 
 
 def register_props():
-    """The two options of the layer transform tools, TOOL STATE and not content of the painting: window manager
-    properties (ID properties, no DNA), read by the native code (`auto_apply_get`, `orientation_global_get`). Changing
-    them touches no image: no signature / version / stale change, the file is not made dirty, no undo step (the window
-    manager takes no undo). One setting for every image. `Image.bfa_layers.auto_apply` / `.orientation` stay as
-    aliases for scripts."""
+    """The two options of the layer transform tools, TOOL STATE and not content of the painting: Scene properties
+    (ID system properties, no DNA, saved with the file like Blender's own tool settings), read by the native code
+    (`auto_apply_get`, `orientation_global_get`). Changing them writes no image: no signature, version or stale
+    change. One setting per scene, for every image. `Image.bfa_layers.auto_apply` / `.orientation` stay as aliases for
+    scripts."""
     from bpy.props import BoolProperty, EnumProperty
-    bpy.types.WindowManager.bfa_layer_auto_apply = BoolProperty(
+    bpy.types.Scene.bfa_layer_auto_apply = BoolProperty(
         name="Auto Apply",
         description="Apply the transform to the layer's pixels as soon as a transform is finished, so the layer can "
         "be painted on at once. This resamples the pixels and crops what leaves the canvas, one Ctrl+Z undoes it",
     )
-    bpy.types.WindowManager.bfa_layer_orientation = EnumProperty(
+    bpy.types.Scene.bfa_layer_orientation = EnumProperty(
         name="Orientation",
         description="Axes of the layer transform tools",
         items=[
@@ -44,7 +44,7 @@ def _layer_auto_apply_row(context, layout):
     layers = getattr(getattr(context.space_data, "image", None), "bfa_layers", None)
     if layers is not None and layers.is_layered:
         layout.use_property_split = False
-        layout.prop(context.window_manager, "bfa_layer_auto_apply", text="Auto Apply")
+        layout.prop(context.scene, "bfa_layer_auto_apply", text="Auto Apply")
 
 
 def _layer_orientation_row(context, layout):
@@ -52,7 +52,7 @@ def _layer_orientation_row(context, layout):
     3D View and the UV tools show it: Local (the layer's axes, default) or Global (the canvas axes)."""
     layers = getattr(getattr(context.space_data, "image", None), "bfa_layers", None)
     if layers is not None and layers.is_layered:
-        layout.prop(context.window_manager, "bfa_layer_orientation", text="")
+        layout.prop(context.scene, "bfa_layer_orientation", text="")
 
 
 def _layer_tool_settings(context, layout, _tool):

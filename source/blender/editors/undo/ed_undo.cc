@@ -103,10 +103,6 @@ void ED_undo_group_end(bContext *C)
 
 void ED_undo_push(bContext *C, const char *str, UndoEncodeHints hints)
 {
-  /* BFA - paint layers: any other push ends the "a generic push of the finishing operator follows" expectation of the
-   * layer undo step (see image_bfa_layer_ops.cc). Lost: an unrelated push could be taken for it and dropped. */
-  blender::ed::image_layers::undo_push_seen();
-  /* BFA - end */
   CLOG_INFO(&LOG, "Push '%s'", str);
   WM_file_tag_modified();
 
@@ -567,12 +563,6 @@ static UndoEncodeHints undo_encode_hints_from_context(bContext *C, const char *s
 
 void ED_undo_push_op(bContext *C, wmOperator *op)
 {
-  /* BFA - paint layers: a layer transform pushed its own complete undo step when it ended, this generic push of the
-   * finishing operator would add a second visible step (two Ctrl+Z per transform). Lost: it does. */
-  if (blender::ed::image_layers::consume_generic_undo_push(C, op->type->name)) {
-    return;
-  }
-  /* BFA - end */
   UndoEncodeHints hints = undo_encode_hints_from_context(C, op->type->name);
 
   /* in future, get undo string info? */

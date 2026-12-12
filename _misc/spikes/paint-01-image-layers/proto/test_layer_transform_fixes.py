@@ -124,7 +124,7 @@ def gen():
     X(bpy.ops.transform.translate, 'EXEC_DEFAULT', True, value=(0.1, 0.0, 0.0))
     yield 0.3
     nm = names()
-    T.check("1: with undo=True it is ONE 'Move Layer' step on top (%s)" % nm[-2:], nm[-1] == "Move Layer*" and nm[-2] == "s1b start")
+    T.check("1: with undo=True it is ONE visible step on top, the operator's own 'Move' (the layer step is its skipped part) (%s)" % nm[-2:], nm[-1] == "Move*" and nm[-2] == "s1b start")
     undo(); yield 0.3
     T.check("1: Ctrl+Z restores", vals("s1b") == v0)
     # repeat last

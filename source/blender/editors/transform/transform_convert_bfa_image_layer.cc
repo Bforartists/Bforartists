@@ -32,8 +32,8 @@
  *   preview (a real shear is not representable).
  * - One user undo step per finished transform: the target (with the stack description before) is read when
  *   the transform starts, the complete layer step is pushed from #special_aftertrans_update__bfa_image_layer
- *   (#layer_transform_complete: description before / after, the pixels of an Auto Apply, its follower), with no
- *   help from the operator. A cancel restores the start values and pushes nothing. While a transform runs the layer
+ *   (#layer_transform_complete: description before / after, the pixels of an Auto Apply) marked `skip`; the generic
+ *   undo push of the finishing operator ("Move", "Transform" ...) is its visible follower. A cancel restores the start values and pushes nothing. While a transform runs the layer
  *   operators refuse (#layer_transform_running_set).
  *
  * Connection: `TransConvertType_BfaImageLayer` is chosen in `convert_type_get`
@@ -70,8 +70,6 @@ struct TransDataLayer {
   layers::TransformTarget target;
   /** Fixed when the transform starts (the mode does not change while it runs). */
   const char *undo_name;
-  /** Name of the operator that runs the transform: its generic undo push is dropped, see #layer_transform_complete. */
-  const char *op_name;
   bool warned_negative = false;
 };
 
@@ -150,7 +148,6 @@ static void createTransBfaImageLayer(bContext *C, TransInfo *t)
   tdl->undo_name = t->mode == TFM_ROTATION ? "Rotate Layer" :
                    t->mode == TFM_RESIZE   ? "Scale Layer" :
                                              "Move Layer";
-  tdl->op_name = t->mode == TFM_ROTATION ? "Rotate" : t->mode == TFM_RESIZE ? "Resize" : "Move";
   td->extra = tdl;
   layers::layer_transform_running_set(true);
 }
@@ -212,7 +209,7 @@ static void special_aftertrans_update__bfa_image_layer(bContext *C, TransInfo *t
     layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation);
   }
   else {
-    layers::layer_transform_complete(C, tdl->undo_name, tdl->op_name, tg);
+    layers::layer_transform_complete(C, tdl->undo_name, tg);
   }
   layers::layer_transform_running_set(false);
 }

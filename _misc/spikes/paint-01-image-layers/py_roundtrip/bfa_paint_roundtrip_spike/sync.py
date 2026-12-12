@@ -403,7 +403,7 @@ def _after_undo():
         note_camera(bpy.context.scene)
         rescan(bpy.context.scene)
         import importlib
-        importlib.import_module(__package__).solid_views_sync()    # the Solid views follow the planes undo left
+        importlib.import_module(__package__).solid_views_restore()    # the last plane gone by undo: the Solid views come back
         for name in list(_active):
             refresh(bpy.data.images[name], bpy.context.scene)
     except Exception as e:      # a timer must never raise
