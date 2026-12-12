@@ -1,0 +1,188 @@
+{
+ "defaults": {
+  "show_overlay": true,
+  "gizmo_opacity": 1.0,
+  "show_skeleton": true,
+  "highlight_sections": true,
+  "tint_strength": 0.6,
+  "fade_in_ms": 150,
+  "fade_out_ms": 220,
+  "show_contact_labels": true
+ },
+ "panel_poll": {
+  "puppet armature, pose, tool": true,
+  "puppet armature, pose, other tool": false,
+  "other armature, pose, tool": false,
+  "object mode": false,
+  "weight paint": false
+ },
+ "panel_draw_master_on": [
+  [
+   "column"
+  ],
+  [
+   "split"
+  ],
+  [
+   "row"
+  ],
+  [
+   "prop",
+   "show_overlay",
+   null,
+   false,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "label",
+   "",
+   "DISCLOSURE_TRI_DOWN"
+  ],
+  [
+   "row"
+  ],
+  [
+   "sep"
+  ],
+  [
+   "prop",
+   "gizmo_opacity",
+   null,
+   true,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "sep"
+  ],
+  [
+   "prop",
+   "show_skeleton",
+   null,
+   false,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "sep"
+  ],
+  [
+   "prop",
+   "highlight_sections",
+   null,
+   false,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "sep"
+  ],
+  [
+   "prop",
+   "tint_strength",
+   null,
+   true,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "sep"
+  ],
+  [
+   "prop",
+   "fade_in_ms",
+   null,
+   false,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "sep"
+  ],
+  [
+   "prop",
+   "fade_out_ms",
+   null,
+   false,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "sep"
+  ],
+  [
+   "prop",
+   "show_contact_labels",
+   null,
+   false,
+   null
+  ]
+ ],
+ "panel_draw_master_off": [
+  [
+   "column"
+  ],
+  [
+   "split"
+  ],
+  [
+   "row"
+  ],
+  [
+   "prop",
+   "show_overlay",
+   null,
+   false,
+   null
+  ],
+  [
+   "row"
+  ],
+  [
+   "label",
+   "",
+   "DISCLOSURE_TRI_RIGHT"
+  ]
+ ],
+ "panel_label_icon": {
+  "bl_label": "Puppet",
+  "has_bl_icon": false,
+  "parent": "VIEW3D_PT_overlay_bones",
+  "registered": true
+ },
+ "set": {
+  "show_overlay": false,
+  "gizmo_opacity": 0.3,
+  "show_skeleton": false,
+  "highlight_sections": false,
+  "tint_strength": 0.2,
+  "fade_in_ms": 77,
+  "fade_out_ms": 99,
+  "show_contact_labels": false
+ },
+ "after_open_same_session": {
+  "show_overlay": false,
+  "gizmo_opacity": 0.9,
+  "show_skeleton": false,
+  "highlight_sections": false,
+  "tint_strength": 0.2,
+  "fade_in_ms": 77,
+  "fade_out_ms": 99,
+  "show_contact_labels": false
+ }
+}

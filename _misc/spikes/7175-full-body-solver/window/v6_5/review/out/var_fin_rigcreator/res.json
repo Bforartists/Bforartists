@@ -1,0 +1,264 @@
+{
+ "launch": "<work>/variety/rigcreator/launch.json",
+ "code": "<work>/window/v6_5/review/run_code",
+ "steps": {
+  "b_joint_drag_50mm": {
+   "joint": "shin_L",
+   "moved_mm": 47.43,
+   "finish_s": 0.027,
+   "res": "{'fit_ms': 11.471100000562728, 'keyed_channels': 0, 'updates': 2, 'settled': True, 'n_moves': 10, 'changes_besides_contr"
+  },
+  "c_skin_drag": {
+   "hit": true,
+   "aim": [
+    "shin_L",
+    "fwd"
+   ],
+   "hit_joint": "thigh_L",
+   "plan_kind": "child",
+   "drag_joint": "shin_L",
+   "max_joint_move_mm": 47.52
+  },
+  "d_pie_pin": {
+   "joint": "foot_L",
+   "pin_set": true,
+   "cleared": true
+  },
+  "e_live_contact": {
+   "joint": "foot_L",
+   "toggle_on": "foot_L: PIN location ON",
+   "toggle_off": "foot_L: location contact ends at frame 12 (now 3-12)",
+   "contacts": [
+    [
+     "loc",
+     3,
+     12,
+     13
+    ]
+   ],
+   "state": "live",
+   "per_frame": [
+    [
+     3,
+     0.0
+    ],
+    [
+     3.25,
+     0.001
+    ],
+    [
+     3.5,
+     0.005
+    ],
+    [
+     3.75,
+     0.011
+    ],
+    [
+     4,
+     0.018
+    ],
+    [
+     4.25,
+     0.028
+    ],
+    [
+     4.5,
+     0.038
+    ],
+    [
+     4.75,
+     0.049
+    ],
+    [
+     5,
+     0.061
+    ],
+    [
+     5.25,
+     0.073
+    ],
+    [
+     5.5,
+     0.085
+    ],
+    [
+     5.75,
+     0.096
+    ],
+    [
+     6,
+     0.001
+    ],
+    [
+     6.25,
+     0.001
+    ],
+    [
+     6.5,
+     0.001
+    ],
+    [
+     6.75,
+     0.001
+    ],
+    [
+     7,
+     0.001
+    ],
+    [
+     7.25,
+     0.001
+    ],
+    [
+     7.5,
+     0.001
+    ],
+    [
+     7.75,
+     0.001
+    ],
+    [
+     8,
+     0.001
+    ],
+    [
+     8.25,
+     0.001
+    ],
+    [
+     8.5,
+     0.001
+    ],
+    [
+     8.75,
+     0.001
+    ],
+    [
+     9,
+     0.001
+    ],
+    [
+     9.25,
+     0.096
+    ],
+    [
+     9.5,
+     0.085
+    ],
+    [
+     9.75,
+     0.073
+    ],
+    [
+     10,
+     0.061
+    ],
+    [
+     10.25,
+     0.049
+    ],
+    [
+     10.5,
+     0.038
+    ],
+    [
+     10.75,
+     0.027
+    ],
+    [
+     11,
+     0.018
+    ],
+    [
+     11.25,
+     0.011
+    ],
+    [
+     11.5,
+     0.005
+    ],
+    [
+     11.75,
+     0.001
+    ],
+    [
+     12,
+     0.0
+    ]
+   ],
+   "frames": 37,
+   "hold_err_mm": 0.096,
+   "worst_frame": 5.75,
+   "solved": 13,
+   "calls": 38,
+   "ms_per_frame_mean": 32.2,
+   "ms_per_frame_max": 87.4
+  },
+  "f_bake": {
+   "status": "up to date",
+   "bake_info": {
+    "done": true,
+    "cancelled": false,
+    "pct": 100,
+    "slices": 7,
+    "total": 10,
+    "seconds": 3.0907311999999365
+   },
+   "ok": "True",
+   "seconds": 3.12,
+   "state": "baked",
+   "state_text": [
+    "baked",
+    "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+   ],
+   "nothing_needed": false,
+   "layer": {
+    "track": true,
+    "mute": true,
+    "strip": "Puppet Contacts",
+    "action": "RC RIG BIPED Light Puppet Contacts",
+    "keys": 208,
+    "blend": "COMBINE",
+    "tracks": [
+     "Puppet Contacts"
+    ],
+    "puppet_actions": [
+     [
+      "RC RIG BIPED Light Puppet Contacts",
+      2,
+      true
+     ]
+    ]
+   },
+   "hold_err_baked_mm": 0.096,
+   "worst_frame": 5.75
+  },
+  "g_remove_bake": {
+   "msg": "bake removed",
+   "layer_track_gone": true,
+   "tracks": [],
+   "blend_before": "REPLACE",
+   "blend_after": "REPLACE",
+   "blend_same": true,
+   "adiff_rows": 0,
+   "rows": [],
+   "state": "live",
+   "puppet_actions": []
+  }
+ },
+ "errors": [],
+ "prepare_s": 0.04,
+ "joints": 27,
+ "frame_start": 1,
+ "pre_existing_contacts": [],
+ "picked": {
+  "hips": "hips",
+  "foot_or_tip": "foot_L",
+  "mid": "shin_L",
+  "frames": [
+   3,
+   12
+  ]
+ }
+}

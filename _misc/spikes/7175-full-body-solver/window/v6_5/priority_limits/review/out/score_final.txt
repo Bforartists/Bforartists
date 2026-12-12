@@ -1,0 +1,14 @@
+on_f         slip 4/3 lim 0/0 pops 12/10 head 18/6 hand 18/4 early 16/0 same 14/1 order 0/4 strict 2/1 miss 12/1 | largest pop 306 mm (OFF worst 319) | slip worse by <= 5.14 mm | limit worse by <= 0.0 deg
+   p.uarm_back pops 4>3 (max 17 mm); p.uarm_fwd pops 3>2 (max 16 mm); p.elbow_up pops 8>7 (max 40 mm); p.elbow_back pops 7>2 (max 306 mm); r.thigh_out_free pops 9>5 (max 145 mm); r.thigh_out slip 5.75>0.62; r.thigh_out pops 4>2 (max 148 mm); r.thigh_fwd pops 1>0 (max 153 mm); r.thigh_back pops 1>0 (max 11 mm); r.shin_back slip 3.39>0.64; r.uarm_back slip 4.71>0.26; r.elbow_up pops 6>1 (max 20 mm); r.elbow_back pops 4>3 (max 32 mm)
+fin_f        slip 5/0 lim 0/0 pops 18/2 head 16/6 hand 17/3 early 11/1 same 13/1 order 0/5 strict 1/1 miss 12/0 | largest pop 145 mm (OFF worst 319) | slip worse by <= 0.06 mm | limit worse by <= 0.0 deg
+   r.thigh_out pops 3>2 (max 145 mm); r.elbow_up pops 3>1 (max 22 mm)
+
+on_f       per 10 mm of mouse: head 17/5 hand 19/3 head20 18/0 hand20 19/0 | largest head/hand per 10 mm 125
+fin_f      per 10 mm of mouse: head 17/4 hand 19/3 head20 19/0 hand20 17/1 | largest head/hand per 10 mm 30
+
+on_f   same 14/1 ord 0/4 stric 2/1 head 18/6 hand 18/4 foot 0/1 pops 12/10 miss_ 12/1 slip 6/3 early 16/0 smoot 17/6 maxstep 125 (off 117) SCORE 51
+   plain  same 6/0 ord 0/3 stric 1/1 head 12/0 hand 12/0 foot 0/0 pops 7/4 miss_ 5/0 slip 4/0 early 8/0 smoot 12/0 maxstep 12
+   rigify same 8/1 ord 0/1 stric 1/0 head 6/6 hand 6/4 foot 0/1 pops 5/6 miss_ 7/1 slip 2/3 early 8/0 smoot 5/6 maxstep 125
+fin_f  same 13/1 ord 0/5 stric 1/1 head 16/6 hand 17/3 foot 0/1 pops 18/2 miss_ 12/0 slip 10/0 early 11/1 smoot 16/3 maxstep 60 (off 117) SCORE 88
+   plain  same 6/0 ord 0/3 stric 0/0 head 11/0 hand 12/0 foot 0/0 pops 11/0 miss_ 5/0 slip 4/0 early 7/0 smoot 11/0 maxstep 31
+   rigify same 7/1 ord 0/2 stric 1/1 head 5/6 hand 5/3 foot 0/1 pops 7/2 miss_ 7/0 slip 6/0 early 4/1 smoot 5/3 maxstep 60

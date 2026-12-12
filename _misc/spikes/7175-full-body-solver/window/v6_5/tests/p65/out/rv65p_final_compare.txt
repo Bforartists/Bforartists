@@ -1,0 +1,5 @@
+plain v6.4 final -> v6.5 final         S bool/str       both 183, A only 0, B only 0, differ 0
+plain v6.4 final -> v6.5 final         R bool/str/None  both 186, A only 0, B only 0, differ 0
+rigify v6.4 final -> v6.5 final        S bool/str       both 209, A only 0, B only 0, differ 1
+      /10_detail/foot_R flick/pending_at_end True -> False
+rigify v6.4 final -> v6.5 final        R bool/str/None  both 210, A only 0, B only 0, differ 1

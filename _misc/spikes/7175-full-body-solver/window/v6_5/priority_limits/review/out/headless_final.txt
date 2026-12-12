@@ -1,0 +1,237 @@
+### plain pristine v6.5 copy vs rv65p_final
+boolean / string differences: 0 (+ 0 in clock fields)
+numeric differences: 163 outside clock fields (+ 97 clock)
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[3]: 79.1 -> 152.0
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[2]: 84.7 -> 157.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]: 396.8 -> 468.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]: 254.5 -> 325.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6]: 113.2 -> 183.7
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_distance_increase_mm: -77.0 -> -146.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm: -80.7 -> -12.100000000000001
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[7]: 83.6 -> 141.4
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[1]: 267.4 -> 304.2
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[1]: 184.4 -> 147.6
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]: 575.9 -> 612.1
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[2]: 182.9 -> 146.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3]: 181.6 -> 145.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4]: 179.3 -> 144.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm: 181.6 -> 148.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm: 181.6 -> 148.1
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_dragged_jump_mm: 184.4 -> 152.0
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_joint_jump_any_event_mm: 184.4 -> 152.0
+   /14_erratic_300/hips feet pinned/worst_jump_mm: 101.680550643178 -> 126.51470940483358
+   /14_erratic_300/foot_L/worst_jump_mm: 78.73189392722027 -> 93.98923958160655
+   /17_pin_off_mid_drag_fades/calls_until_faded/hand_L pin OFF mid-drag: 114 -> 100
+   /17_pin_off_mid_drag_fades/cases/hand_L pin OFF mid-drag/calls_until_faded: 114 -> 100
+   /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag (hand drag): 116 -> 103
+   /17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag (hand drag)/calls_until_faded: 116 -> 103
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[7]: 32.5 -> 44.6
+keys / lengths on one side only: 3
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series (list length 8 vs 9)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series (list length 8 vs 9)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series (list length 8 vs 9)
+### plain RK1 files, setting unset vs rv65p_final
+boolean / string differences: 0 (+ 0 in clock fields)
+numeric differences: 156 outside clock fields (+ 97 clock)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6]: 113.2 -> 219.0
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[2]: 84.7 -> 157.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_distance_increase_mm: -77.0 -> -5.499999999999999
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]: 396.8 -> 468.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]: 254.5 -> 325.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[3]: 79.1 -> 145.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[7]: 83.6 -> 141.3
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[7]: 32.5 -> 78.7
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[1]: 267.4 -> 304.2
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[1]: 184.4 -> 147.6
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_dragged_jump_mm: 184.4 -> 148.1
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_joint_jump_any_event_mm: 184.4 -> 148.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]: 575.9 -> 612.1
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[2]: 182.9 -> 146.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3]: 181.6 -> 145.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4]: 179.3 -> 144.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[6]: 141.8 -> 106.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm: -80.7 -> -46.2
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm: 181.6 -> 148.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm: 181.6 -> 148.1
+   /17_pin_off_mid_drag_fades/calls_until_faded/hand_L pin OFF mid-drag: 114 -> 99
+   /17_pin_off_mid_drag_fades/cases/hand_L pin OFF mid-drag/calls_until_faded: 114 -> 99
+   /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag, feet also pinned: 116 -> 103
+   /17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag, feet also pinned/calls_until_faded: 116 -> 103
+   /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag (hand drag): 116 -> 104
+keys / lengths on one side only: 6
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series (list length 8 vs 9)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series (list length 8 vs 9)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series (list length 8 vs 9)
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series (list length 4 vs 5)
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series (list length 4 vs 5)
+   /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series (list length 4 vs 5)
+### plain RK1 files, setting ON vs unset
+boolean / string differences: 0 (+ 0 in clock fields)
+numeric differences: 133 outside clock fields (+ 97 clock)
+   /14_erratic_300/hand_R hips pinned/worst_jump_mm: 268.56693342179994 -> 88.4417082756851
+   /14_erratic_300/hand_R/worst_jump_mm: 200.01078787199756 -> 79.58511328431244
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[6]: 106.7 -> 142.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6]: 219.0 -> 183.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[7]: 78.7 -> 44.6
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm: -46.2 -> -12.100000000000001
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[8]: 48.6 -> 16.5
+   /14_erratic_300/hips feet pinned/worst_jump_mm: 109.76186177857349 -> 117.01180798899658
+   /17_pin_off_mid_drag_fades/calls_until_faded/hand_L pin OFF mid-drag: 99 -> 105
+   /17_pin_off_mid_drag_fades/cases/hand_L pin OFF mid-drag/calls_until_faded: 99 -> 105
+   /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag, feet also pinned: 103 -> 108
+   /17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag, feet also pinned/calls_until_faded: 103 -> 108
+   /14_erratic_300/hand_R/settle_ticks_at_end: 0 -> 3
+   /14_erratic_300/hand_R hips pinned/settle_ticks_at_end: 0 -> 3
+   /12_far_target_release/hand_R 5.0 heights/substeps: 35 -> 33
+   /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag (hand drag): 104 -> 106
+   /17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag (hand drag)/calls_until_faded: 104 -> 106
+   /2_pins_across_three_drags/rows[2]/hand_moved_mm: 449.02776006864303 -> 447.82474469860864
+   /12_far_target_release/hand_R 2.5 heights/substeps: 33 -> 34
+   /14_erratic_300/hand_R/substeps_max: 3 -> 2
+   /14_erratic_300/hand_R hips pinned/substeps_max: 3 -> 2
+   /17_pin_off_mid_drag_fades/calls_until_faded/foot_L pin OFF mid-drag: 121 -> 122
+   /17_pin_off_mid_drag_fades/cases/foot_L pin OFF mid-drag/calls_until_faded: 121 -> 122
+   /4_undo_rereads/stale_memory_vs_rig_mm: 298.9912907766665 -> 299.95155322409283
+   /4_undo_rereads/state_after_undo_vs_after_drag2_mm: 299.0148275021964 -> 299.9515586552938
+keys / lengths on one side only: 0
+### rigify pristine v6.5 copy vs rv65p_final
+boolean / string differences: 0 (+ 3 in clock fields)
+   [clock] /10_detail/foot_R flick/pending_at_end: False -> True
+   [clock] /3b_cancel_while_pending/all_were_pending: False -> True
+   [clock] /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel: False -> True
+numeric differences: 216 outside clock fields (+ 92 clock)
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_distance_increase_mm: -163.2 -> -24.599999999999998
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]: 360.2 -> 462.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]: 155.5 -> 257.2
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm: -117.7 -> -17.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5]: 121.2 -> 204.2
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1]: 774.0 -> 844.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]: 600.3 -> 669.5
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_dragged_jump_mm: 536.1 -> 500.3
+   /11_flick_tick_by_tick/foot_R 600 mm free/dist_series[0]: 63.9 -> 99.7
+   /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[1]: 63.6 -> 99.4
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_distance_increase_mm: -63.1 -> -98.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[0]: 985.9 -> 1021.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[0]: 385.9 -> 421.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[0]: 214.1 -> 178.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[0]: 214.1 -> 178.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[1]: 174.0 -> 209.0
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[1]: 211.9 -> 177.4
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3]: 240.3 -> 206.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm: 240.3 -> 206.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm: 240.3 -> 206.9
+   /10_detail/foot_R flick/immediate_joint_mm: 2.60770320892334e-05 -> 29.545466767324367
+   /10_immediate_joint_mm/foot_R flick: 2.60770320892334e-05 -> 29.545466767324367
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[2]: 10.8 -> 35.4
+   /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[0]: 555.3 -> 532.9
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_joint_jump_any_event_mm: 555.3 -> 532.9
+keys / lengths on one side only: 6
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series (list length 6 vs 7)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series (list length 6 vs 7)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series (list length 6 vs 7)
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series (list length 3 vs 4)
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series (list length 3 vs 4)
+   /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series (list length 3 vs 4)
+### rigify RK1 files, setting unset vs rv65p_final
+boolean / string differences: 0 (+ 2 in clock fields)
+   [clock] /3b_cancel_while_pending/all_were_pending: False -> True
+   [clock] /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel: False -> True
+numeric differences: 208 outside clock fields (+ 89 clock)
+   /11_flick_tick_by_tick/hand_R 600 mm free/worst_distance_increase_mm: -163.2 -> -24.599999999999998
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]: 360.2 -> 462.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]: 155.5 -> 257.2
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm: -117.7 -> -17.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5]: 121.2 -> 204.2
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_dragged_jump_mm: 536.1 -> 464.5
+   /11_flick_tick_by_tick/foot_R 600 mm free/dist_series[0]: 63.9 -> 135.5
+   /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[1]: 63.6 -> 135.2
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_distance_increase_mm: -63.1 -> -134.7
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1]: 774.0 -> 844.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]: 600.3 -> 669.5
+   /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[0]: 555.3 -> 509.2
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_joint_jump_any_event_mm: 555.3 -> 509.2
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[0]: 985.9 -> 1021.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[0]: 385.9 -> 421.5
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[0]: 214.1 -> 178.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[0]: 214.1 -> 178.5
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[1]: 174.0 -> 209.0
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[1]: 211.9 -> 177.4
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3]: 240.3 -> 206.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm: 240.3 -> 206.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm: 240.3 -> 206.9
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[2]: 10.8 -> 35.4
+   /14_erratic_300/hand_R hips pinned/worst_jump_mm: 441.57129671639905 -> 465.29645054060217
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]: 37.8 -> 55.3
+keys / lengths on one side only: 6
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series (list length 6 vs 7)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series (list length 6 vs 7)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series (list length 6 vs 7)
+   /11_flick_tick_by_tick/hand_R 600 mm free/dist_series (list length 3 vs 4)
+   /11_flick_tick_by_tick/hand_R 600 mm free/jump_series (list length 3 vs 4)
+   /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_series (list length 3 vs 4)
+### rigify RK1 files, setting ON vs unset
+boolean / string differences: 0 (+ 2 in clock fields)
+   [clock] /3b_cancel_while_pending/all_were_pending: True -> False
+   [clock] /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel: True -> False
+numeric differences: 176 outside clock fields (+ 99 clock)
+   /14_erratic_300/hand_R/worst_jump_mm: 526.0301084012336 -> 70.28110200334896
+   /14_erratic_300/hand_R hips pinned/worst_jump_mm: 465.29645054060217 -> 83.75778408666943
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1]: 844.1 -> 774.0
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]: 669.5 -> 600.3
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]: 462.7 -> 394.3
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_dragged_jump_mm: 464.5 -> 500.3
+   /11_flick_tick_by_tick/foot_R 600 mm free/dist_series[0]: 135.5 -> 99.7
+   /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[1]: 135.2 -> 99.4
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_distance_increase_mm: -134.7 -> -98.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[0]: 1021.5 -> 985.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[0]: 178.5 -> 214.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[1]: 177.4 -> 211.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4]: 205.8 -> 171.4
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]: 257.2 -> 223.2
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5]: 204.2 -> 170.2
+   /14_erratic_300/hips feet pinned/worst_jump_mm: 297.8050245544407 -> 273.93481133319705
+   /11_flick_tick_by_tick/foot_R 600 mm free/jump_series[0]: 509.2 -> 532.9
+   /11_flick_tick_by_tick/foot_R 600 mm free/worst_joint_jump_any_event_mm: 509.2 -> 532.9
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm: 206.9 -> 214.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm: 206.9 -> 214.1
+   /2_pins_across_three_drags/rows[2]/hand_target_miss_mm: 4.678263887680126 -> 0.45412467955400526
+   /14_erratic_300/hand_R hips pinned/settle_ticks_at_end: 0 -> 4
+   /14_erratic_300/hand_R/settle_ticks_at_end: 0 -> 3
+   /17_pin_off_mid_drag_fades/calls_until_faded/hand_L pin OFF mid-drag: 53 -> 56
+   /17_pin_off_mid_drag_fades/cases/hand_L pin OFF mid-drag/calls_until_faded: 53 -> 56
+keys / lengths on one side only: 0
+### rigify PUPPET_TUNING=1 alone vs unset
+boolean / string differences: 0 (+ 0 in clock fields)
+numeric differences: 172 outside clock fields (+ 89 clock)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm: -17.5 -> -151.60000000000002
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1]: 844.1 -> 774.0
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2]: 669.5 -> 600.3
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3]: 462.7 -> 394.3
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4]: 257.2 -> 189.4
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5]: 204.2 -> 155.3
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[0]: 1021.5 -> 985.9
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[0]: 421.6 -> 386.0
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[0]: 178.5 -> 214.1
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[0]: 178.4 -> 214.0
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/worst_dragged_jump_mm: 178.4 -> 214.0
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/worst_joint_jump_any_event_mm: 178.4 -> 214.0
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[1]: 177.4 -> 211.9
+   /14_erratic_300/hips feet pinned/worst_jump_mm: 297.8050245544407 -> 270.9196303185147
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[1]: 286.6 -> 263.0
+   /14_erratic_300/hand_R hips pinned/worst_jump_mm: 465.29645054060217 -> 441.71793023430115
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]: 55.3 -> 37.8
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/worst_distance_increase_mm: -1.0 -> -11.800000000000011
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[2]: 212.1 -> 201.9
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[1]: 135.8 -> 127.1
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[3]: 67.6 -> 59.2
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm: 206.9 -> 214.1
+   /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm: 206.9 -> 214.1
+   /17_pin_off_mid_drag_fades/calls_until_faded/hips pin OFF mid-drag, feet also pinned: 75 -> 70
+   /17_pin_off_mid_drag_fades/cases/hips pin OFF mid-drag, feet also pinned/calls_until_faded: 75 -> 70
+keys / lengths on one side only: 6
+   /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series (list length 7 vs 6)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series (list length 7 vs 6)
+   /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series (list length 7 vs 6)
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series (list length 5 vs 4)
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series (list length 5 vs 4)
+   /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series (list length 5 vs 4)

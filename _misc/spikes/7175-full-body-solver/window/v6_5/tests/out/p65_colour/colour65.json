@@ -1,0 +1,141 @@
+{
+ "sharma_check": [
+  [
+   2.0425,
+   2.0425
+  ],
+  [
+   2.8615,
+   2.8615
+  ],
+  [
+   4.3065,
+   4.3065
+  ],
+  [
+   1.2644,
+   1.2644
+  ]
+ ],
+ "marks": {
+  "pin_loc_live": [
+   1.0,
+   0.55,
+   0.0
+  ],
+  "pin_loc_recorded": [
+   0.76,
+   0.23,
+   0.1
+  ],
+  "pin_rot_live": [
+   1.0,
+   0.55,
+   0.0
+  ],
+  "pin_rot_recorded": [
+   0.76,
+   0.23,
+   0.1
+  ],
+  "lock_stop_live": [
+   0.16,
+   0.38,
+   0.95
+  ],
+  "lock_stop_recorded": [
+   0.38,
+   0.2,
+   0.8
+  ],
+  "lock_rot_live": [
+   0.16,
+   0.38,
+   0.95
+  ],
+  "lock_rot_recorded": [
+   0.38,
+   0.2,
+   0.8
+  ]
+ },
+ "theme": {
+  "object_selected": [
+   0.9451,
+   0.3451,
+   0.0
+  ],
+  "object_active": [
+   1.0,
+   0.6667,
+   0.251
+  ],
+  "bone_pose": [
+   0.3137,
+   0.7843,
+   1.0
+  ],
+  "bone_pose_active": [
+   0.549,
+   1.0,
+   1.0
+  ],
+  "bone_locked_weight": [
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "pin_live_vs_recorded": 27.874640219477364,
+ "lock_live_vs_recorded": 15.031693066004253,
+ "pin_vs_lock": {
+  "live": 60.73623903514571,
+  "recorded": 45.03734661287782,
+  "pin_live_vs_lock_recorded": 65.6047735130589,
+  "pin_recorded_vs_lock_live": 47.11479967709333
+ },
+ "vs_theme": {
+  "object_selected": {
+   "pin_loc_live": 15.1,
+   "pin_loc_recorded": 14.3,
+   "lock_stop_live": 53.0,
+   "lock_stop_recorded": 54.1
+  },
+  "object_active": {
+   "pin_loc_live": 8.0,
+   "pin_loc_recorded": 33.9,
+   "lock_stop_live": 63.0,
+   "lock_stop_recorded": 69.0
+  },
+  "bone_pose": {
+   "pin_loc_live": 52.8,
+   "pin_loc_recorded": 61.1,
+   "lock_stop_live": 32.7,
+   "lock_stop_recorded": 47.9
+  },
+  "bone_pose_active": {
+   "pin_loc_live": 50.8,
+   "pin_loc_recorded": 65.1,
+   "lock_stop_live": 50.1,
+   "lock_stop_recorded": 59.9
+  },
+  "bone_locked_weight": {
+   "pin_loc_live": 25.1,
+   "pin_loc_recorded": 10.8,
+   "lock_stop_live": 49.9,
+   "lock_stop_recorded": 48.7
+  }
+ },
+ "rotation_equals_location_colours": true,
+ "old_v64": {
+  "pin_live_vs_rec": 29.151503909640244,
+  "rot_live_vs_rec": 26.56643988377943,
+  "lock_live_vs_rec": 26.819286055857425
+ },
+ "hue_deg": {
+  "lock_stop_live": 223,
+  "lock_stop_recorded": 258,
+  "pin_loc_live": 33,
+  "pin_loc_recorded": 12
+ }
+}
