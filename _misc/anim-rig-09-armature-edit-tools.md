@@ -16,7 +16,7 @@ Companion documents:
 
 | | Group | Tools | Cost range |
 |---|---|---|---|
-| 🦴 | **Chains and shapes** | Draw Bone Chain, Bounding Bone, Quick Bendy Bone, Curve to Bones, Shapes Assignment | Low to medium |
+| 🦴 | **Chains and shapes** | Draw Bone Chain, Bounding Bone, Quick Bendy Bone, Curve to Bones, Control Shape from Vertex Group, Shapes Assignment | Low to medium |
 | 🧲 | **Attaching things** | Bone for Selected Objects, Quick Prop Attachment, Objects to Bones | Low to medium |
 | 🏃 | **Motion helpers** | Foot Placement on Path, Quick Jiggle, Quick Bone Cloth, physics from Geometry Nodes as an open question | Medium to high |
 | 🧹 | **Clean-up** | Remove Rig, Reset Stretch | Low |
@@ -83,7 +83,8 @@ several rigs, **high** needs research or a solver. These are rough guesses, not 
 | **Quick Bendy Bone** | Selects a chain, or an active bone to grow from, presses the button | One or a few bendy bones, each with a head control and a tail control as tangent handles, a sensible segment count for the length, and the tail pulling the bendy bone with a Stretch To | B-Bone segments and handle settings exist per bone. Armature > Fill Between Joints and Subdivide exist. A maintainer prototype exists, see below | Chain in, bendy bones out, with handle type, segments and ease set in one pass. Handle controls in the High level | Medium |
 | **Draw Bone Chain** | Picks the tool in the Tool Shelf, draws a stroke in the viewport. While the stroke is live, the mouse wheel or an on-screen gizmo adds or removes bones along it. If a bone is active, the new chain is parented to it | A chain of bones along the stroke, growing or shrinking in bone count as the wheel turns, then placed on release. With a mesh under the stroke, the chain can sit at the centre of the mesh | Click-extrude (Ctrl+click) adds one bone at a time. Extrude and Subdivide exist. There is no draw tool for bones *(to check for community add-ons)* | Tails, tentacles, spines and odd limbs drawn in one gesture. Bone count changed while drawing, not afterwards. Parent chosen by what is active when drawing starts. Same stroke code as "draw it" in `anim-rig-02` section 3.4 and the centre of thickness in 3.5, so the gesture feels the same with and without the kit | Medium |
 | **Curve to Bones** | Selects a curve, presses the button | A chain of bones along the curve, with a chosen bone count. Optionally a Spline IK setup | Spline IK and Follow Path constraints exist. A curve-to-armature conversion in the menus is *to check* | Bones placed evenly along the curve, with Spline IK set up when asked. Links to "draw a stroke on the model" in `anim-rig-02` section 3.4 | Medium |
-| **Shapes Assignment** | See `anim-rig-02-rigging-addon.md`, section 3.8 | | | Already planned there. Not repeated here | |
+| **Control Shape from Vertex Group** | Selects a control bone in Pose Mode, the IK hand for example, presses the button, picks a vertex group of the mesh, wire or solid, and an inflate distance | The bone's custom shape becomes the outline of that part of the mesh, sitting on the body part in rest pose. A hand control shaped like the hand, a chest control shaped like the chest, so neighbouring controls stop crossing each other | Custom shapes take any object, with a per-bone wire display and wire width. Making a shape from the mesh is by hand: duplicate the part, separate, place, assign, fix the offset, hide | Shape built from the vertex group in bone space, solid from the region's faces or wire from its boundary edges or convex hull, decimated, placed in the rig's shape collection and assigned in one step. Open: a control often drives several groups, the IK hand drives the hand and the fingers | Low to medium |
+| **Shapes Assignment** | See `anim-rig-02-rigging-addon.md`, section 3.8 | | | Already planned there. Not repeated here. Control Shape from Vertex Group could become one entry of its library, "from the mesh" | |
 
 Bounding Bone moves out of the rigging add-on plan into this document as one entry.
 
@@ -224,6 +225,8 @@ The tools sit in the native menus, grouped by what they do. Names are suggestion
 | Pose (Pose Mode)                            |
 |   Attach                                    |
 |     [icon] Quick Prop Attachment            |
+|   Shapes                                    |
+|     [icon] Control Shape from Vertex Group  |
 |   Motion                                    |
 |     [icon] Foot Placement on Path           |
 |     [icon] Quick Jiggle                     |
@@ -256,6 +259,7 @@ Checkboxes in the redo panel float left. Panel titles stay plain text.
 | Bounding Bone | Medium: niche, tails and chains | Low | No | C++ straight away |
 | Draw Bone Chain | High: the fastest way to make a tail or tentacle | Medium | No, right after it | C++ as a Tool Shelf tool with a gizmo, sharing the stroke code with the rigging kit |
 | Curve to Bones | Medium | Medium | No | Add-on prototype first |
+| Control Shape from Vertex Group | High: rig-shaped controls stop crossing each other, on every rig | Low to medium | No, right after the first batch | C++ straight away, on existing hull, boundary and decimate code |
 | Quick Jiggle | High, but needs a stable method | High | No | Add-on prototype, after the method is chosen |
 | Quick Bone Cloth | Medium | High | No | Add-on prototype |
 | Foot Placement on Path | Medium | High | No | Add-on prototype |
