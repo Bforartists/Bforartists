@@ -1,0 +1,125 @@
+{
+ "mode": "sockets",
+ "sockets_found": [
+  "SOCK-hip.L",
+  "SOCK-hip.R",
+  "SOCK-neck",
+  "SOCK-shoulder.L",
+  "SOCK-shoulder.R"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R",
+  "Spine"
+ ],
+ "anchors": {
+  "Spine": [
+   "pelvis",
+   "spine_1",
+   "spine_2",
+   "chest",
+   "neck_base",
+   "sock_shoulder_L",
+   "sock_shoulder_R",
+   "sock_hip_L",
+   "sock_hip_R",
+   "sock_neck"
+  ],
+  "Arm.L": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "hand_tip"
+  ],
+  "Arm.R": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "hand_tip"
+  ],
+  "Leg.L": [
+   "hip",
+   "knee",
+   "ankle",
+   "toe_tip"
+  ],
+  "Leg.R": [
+   "hip",
+   "knee",
+   "ankle",
+   "toe_tip"
+  ]
+ },
+ "links": [
+  [
+   [
+    "Spine",
+    "sock_shoulder_L"
+   ],
+   [
+    "Arm.L",
+    "shoulder"
+   ]
+  ],
+  [
+   [
+    "Spine",
+    "sock_shoulder_R"
+   ],
+   [
+    "Arm.R",
+    "shoulder"
+   ]
+  ],
+  [
+   [
+    "Spine",
+    "sock_hip_L"
+   ],
+   [
+    "Leg.L",
+    "hip"
+   ]
+  ],
+  [
+   [
+    "Spine",
+    "sock_hip_R"
+   ],
+   [
+    "Leg.R",
+    "hip"
+   ]
+  ]
+ ],
+ "moved_sockets": [
+  "sock_hip_L",
+  "sock_neck"
+ ],
+ "changed_parts": [
+  "Spine",
+  "Leg.L"
+ ],
+ "text": "Applied: Spine: 10 bones moved; Leg.L: 21 bones moved",
+ "moved_bones": [
+  "DEF-thigh.L",
+  "DEF-thigh.twist.L",
+  "SOCK-hip.L",
+  "SOCK-neck",
+  "fk_thigh.L",
+  "ik_leg_pole.L",
+  "ik_thigh.L"
+ ],
+ "gap_hip_socket_to_thigh_mm": {
+  "before": 0.0,
+  "after": 0.0
+ },
+ "leg_L_bones_moved": [
+  "DEF-thigh.L",
+  "DEF-thigh.twist.L",
+  "fk_thigh.L",
+  "ik_thigh.L"
+ ]
+}

@@ -1,0 +1,100 @@
+# Not included
+
+Left out of the published record, and why.
+
+- brief or backup: 2 item(s)
+  - `BRIEF_7288.md`
+  - `review/REVIEW_BRIEF.md`
+- dir __pycache__: 3 item(s)
+  - `review/tests/__pycache__`
+  - `rvfix/tests/__pycache__`
+  - `tests/__pycache__`
+- dir blend: 3 item(s)
+  - `blend`
+  - `review/blend`
+  - `rvfix/blend`
+- dir logs: 3 item(s)
+  - `logs`
+  - `review/logs`
+  - `rvfix/logs`
+- dir session: 1 item(s)
+  - `session`
+- dir tmp: 3 item(s)
+  - `tmp`
+  - `review/tmp`
+  - `rvfix/tmp`
+- dir userres_head: 3 item(s)
+  - `userres_head`
+  - `review/userres_head`
+  - `rvfix/userres_head`
+- dir userres_live: 3 item(s)
+  - `userres_live`
+  - `review/userres_live`
+  - `rvfix/userres_live`
+- dir userres_user_opengl: 1 item(s)
+  - `userres_user_opengl`
+- dir userres_user_vulkan: 1 item(s)
+  - `userres_user_vulkan`
+- ext .blend: 2 item(s)
+  - `bfa_rigging/parts.blend`
+  - `review/code_patched/bfa_rigging/parts.blend`
+- ext .png: 666 item(s)
+  - `bfa_rigging/part_arm_preview.png`
+  - `bfa_rigging/part_leg_preview.png`
+  - `bfa_rigging/part_spine_preview.png`
+  - `review/code_patched/bfa_rigging/part_arm_preview.png`
+  - `review/code_patched/bfa_rigging/part_leg_preview.png`
+  - `review/code_patched/bfa_rigging/part_spine_preview.png`
+  - `review/screens/guess_opengl_alien_01_mid_drag.png`
+  - `review/screens/guess_opengl_alien_02_front.png`
+  - `review/screens/guess_opengl_alien_03_side.png`
+  - `review/screens/guess_opengl_robot_01_mid_drag.png`
+  - `review/screens/guess_opengl_robot_02_front.png`
+  - `review/screens/guess_opengl_robot_03_side.png`
+  - `review/screens/guess_opengl_skeleton_01_mid_drag.png`
+  - `review/screens/guess_opengl_skeleton_02_front.png`
+  - `review/screens/guess_opengl_skeleton_03_side.png`
+  - `review/screens/guess_vulkan_alien_01_mid_drag.png`
+  - `review/screens/guess_vulkan_alien_02_front.png`
+  - `review/screens/guess_vulkan_alien_03_side.png`
+  - `review/screens/guess_vulkan_robot_01_mid_drag.png`
+  - `review/screens/guess_vulkan_robot_02_front.png`
+  - `review/screens/guess_vulkan_robot_03_side.png`
+  - `review/screens/guess_vulkan_skeleton_01_mid_drag.png`
+  - `review/screens/guess_vulkan_skeleton_02_front.png`
+  - `review/screens/guess_vulkan_skeleton_03_side.png`
+  - `review/screens/header_opengl_00_adjust_rig_scale1.png`
+  - `review/screens/header_opengl_01_scale_0_8.png`
+  - `review/screens/header_opengl_01_scale_1_25.png`
+  - `review/screens/header_opengl_02_header_bottom.png`
+  - `review/screens/header_opengl_03_tool_header_off.png`
+  - `review/screens/header_opengl_04_two_views.png`
+  - `review/screens/header_opengl_05_three_views_narrow.png`
+  - `review/screens/header_opengl_06_after_cancel.png`
+  - `review/screens/header_opengl_07_edit_mode_kit_rig.png`
+  - `review/screens/header_opengl_08_edit_mode_plain_armature.png`
+  - `review/screens/header_patched_opengl_00_adjust_rig_scale1.png`
+  - `review/screens/header_patched_opengl_01_scale_0_8.png`
+  - `review/screens/header_patched_opengl_01_scale_1_25.png`
+  - `review/screens/header_patched_opengl_02_header_bottom.png`
+  - `review/screens/header_patched_opengl_03_tool_header_off.png`
+  - `review/screens/header_patched_opengl_04_two_views.png`
+- json over 60 KB: 16 item(s)
+  - `results/m1_female_ortho.json`
+  - `results/m1_female_persp.json`
+  - `results/m1_female_persp_always.json`
+  - `results/m1_female_persp_never.json`
+  - `results/m1_heavy_ortho.json`
+  - `results/m1_heavy_persp.json`
+  - `results/m1_heavy_persp_always.json`
+  - `results/m1_heavy_persp_never.json`
+  - `results/m1_light_ortho.json`
+  - `results/m1_light_persp.json`
+  - `results/m1_light_persp_always.json`
+  - `results/m1_light_persp_never.json`
+  - `results/m1_male_ortho.json`
+  - `results/m1_male_persp.json`
+  - `results/m1_male_persp_always.json`
+  - `results/m1_male_persp_never.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB, no builder briefs. The built `.blend` files are reproduced by the scripts.

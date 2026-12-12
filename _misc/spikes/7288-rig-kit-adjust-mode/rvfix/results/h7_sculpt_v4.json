@@ -1,0 +1,78 @@
+{
+ "which": "v4",
+ "verts": 198122,
+ "drops": [
+  {
+   "frac": 0.1,
+   "kind": "ok",
+   "reason": "",
+   "guess": null,
+   "needs_adjust": null,
+   "first_ms": 277.9,
+   "second_ms": 0.4,
+   "root": [
+    0.659,
+    -1.862,
+    -0.055
+   ]
+  },
+  {
+   "frac": 0.25,
+   "kind": "ok",
+   "reason": "",
+   "guess": null,
+   "needs_adjust": null,
+   "first_ms": 6.7,
+   "second_ms": 0.3,
+   "root": [
+    0.608,
+    -1.659,
+    -0.004
+   ]
+  },
+  {
+   "frac": 0.4,
+   "kind": "ok",
+   "reason": "",
+   "guess": null,
+   "needs_adjust": null,
+   "first_ms": 0.3,
+   "second_ms": 0.2,
+   "root": [
+    0.608,
+    -1.659,
+    -0.004
+   ]
+  },
+  {
+   "frac": 0.55,
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "guess": null,
+   "needs_adjust": null,
+   "first_ms": 0.1,
+   "second_ms": 0.1,
+   "root": null
+  },
+  {
+   "frac": 0.7,
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "guess": null,
+   "needs_adjust": null,
+   "first_ms": 0.1,
+   "second_ms": 0.1,
+   "root": null
+  },
+  {
+   "frac": 0.85,
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "guess": null,
+   "needs_adjust": null,
+   "first_ms": 0.1,
+   "second_ms": 0.1,
+   "root": null
+  }
+ ]
+}

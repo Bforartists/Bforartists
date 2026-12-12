@@ -1,0 +1,60 @@
+{
+ "subject": "female",
+ "method": "heat",
+ "envelopes": {
+  "DEF-upper_arm.L": [
+   0.0533,
+   0.0374
+  ],
+  "DEF-upper_arm.twist.L": [
+   0.0374,
+   0.033
+  ],
+  "DEF-forearm.L": [
+   0.033,
+   0.028
+  ],
+  "DEF-forearm.twist.L": [
+   0.028,
+   0.021
+  ],
+  "DEF-hand.L": [
+   0.021,
+   0.0082
+  ]
+ },
+ "over2x": 20,
+ "over4x": 10,
+ "max_stretch": 6.8,
+ "edges": 25000,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "edges_over_2x": 7,
+   "edges_over_4x": 3,
+   "max_stretch": 6.7,
+   "edges": 25000
+  },
+  {
+   "pose": "wrist 0.9",
+   "edges_over_2x": 1,
+   "edges_over_4x": 0,
+   "max_stretch": 2.7,
+   "edges": 25000
+  },
+  {
+   "pose": "shoulder 0.5",
+   "edges_over_2x": 6,
+   "edges_over_4x": 4,
+   "max_stretch": 6.8,
+   "edges": 25000
+  },
+  {
+   "pose": "elbow+wrist",
+   "edges_over_2x": 6,
+   "edges_over_4x": 3,
+   "max_stretch": 5.6,
+   "edges": 25000
+  }
+ ]
+}

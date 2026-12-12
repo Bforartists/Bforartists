@@ -1,0 +1,234 @@
+{
+ "case": "mod_nogroups",
+ "optin": true,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "mesh",
+  "text": "measured on the mesh: please check (an Armature modifier from Other Rig)",
+  "needs_adjust": true,
+  "skin": {
+   "offered": true,
+   "default": false,
+   "warning": "this mesh already has weights from Other Rig: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)",
+   "reasons": [
+    "an Armature modifier from Other Rig"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [
+    "Other Rig"
+   ],
+   "kit_rigs": []
+  }
+ },
+ "path": "adjust",
+ "session_defaults": {
+  "parent": false,
+  "skin": false,
+  "skin_info": {
+   "offered": true,
+   "default": false,
+   "warning": "this mesh already has weights from Other Rig: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)",
+   "reasons": [
+    "an Armature modifier from Other Rig"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [
+    "Other Rig"
+   ],
+   "kit_rigs": []
+  }
+ },
+ "apply_text": "Built Arm.L: 14 bones, skinned",
+ "diff": {
+  "groups": {
+   "before": [],
+   "after": [
+    [
+     "DEF-upper_arm.L",
+     0,
+     false
+    ],
+    [
+     "DEF-upper_arm.twist.L",
+     1,
+     false
+    ],
+    [
+     "DEF-forearm.L",
+     2,
+     false
+    ],
+    [
+     "DEF-forearm.twist.L",
+     3,
+     false
+    ],
+    [
+     "DEF-hand.L",
+     4,
+     false
+    ],
+    [
+     "DEF-hold",
+     5,
+     false
+    ]
+   ]
+  },
+  "weights": 666,
+  "mods": {
+   "before": [
+    [
+     "Subdivision",
+     "SUBSURF",
+     null,
+     false,
+     false,
+     1,
+     null
+    ],
+    [
+     "Armature",
+     "ARMATURE",
+     "Other Rig",
+     true,
+     true,
+     null,
+     true
+    ]
+   ],
+   "after": [
+    [
+     "Subdivision",
+     "SUBSURF",
+     null,
+     false,
+     false,
+     1,
+     null
+    ],
+    [
+     "Armature",
+     "ARMATURE",
+     "Other Rig",
+     true,
+     true,
+     null,
+     true
+    ],
+    [
+     "Armature.001",
+     "ARMATURE",
+     "BIPED Light Rig",
+     true,
+     true,
+     null,
+     true
+    ]
+   ]
+  },
+  "parent": {
+   "before": [
+    null,
+    "OBJECT",
+    ""
+   ],
+   "after": [
+    "BIPED Light Rig",
+    "OBJECT",
+    ""
+   ]
+  },
+  "parent_inverse": {
+   "before": [
+    [
+     "1.0",
+     "0.0",
+     "0.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "1.0",
+     "0.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "0.0",
+     "1.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "0.0",
+     "0.0",
+     "1.0"
+    ]
+   ],
+   "after": [
+    [
+     "1.0",
+     "-0.0",
+     "0.0",
+     "-4.5"
+    ],
+    [
+     "-0.0",
+     "1.0",
+     "-0.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "-0.0",
+     "1.0",
+     "-0.0"
+    ],
+    [
+     "-0.0",
+     "0.0",
+     "-0.0",
+     "1.0"
+    ]
+   ]
+  },
+  "vgroup_names_on_mesh": {
+   "before": [],
+   "after": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L",
+    "DEF-hold"
+   ]
+  }
+ },
+ "untouched": false,
+ "groups_after": [
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-hand.L",
+  "DEF-hold"
+ ],
+ "mods_after": [
+  [
+   "Subdivision",
+   "SUBSURF"
+  ],
+  [
+   "Armature",
+   "ARMATURE"
+  ],
+  [
+   "Armature.001",
+   "ARMATURE"
+  ]
+ ]
+}

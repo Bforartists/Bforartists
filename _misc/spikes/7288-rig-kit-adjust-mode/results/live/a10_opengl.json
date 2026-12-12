@@ -1,0 +1,56 @@
+{
+ "tag": "a10",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "first drop opened the adjust mode",
+   "ok": true,
+   "rigged": 0
+  },
+  {
+   "name": "the first build parented the pieces to the first rig",
+   "ok": true,
+   "rigs": 1,
+   "pieces": 28
+  },
+  {
+   "name": "second drop opened the adjust mode",
+   "ok": true,
+   "title": "Adjust: Arm.R"
+  },
+  {
+   "name": "the pieces already rigged are left out by default and counted",
+   "ok": true,
+   "rigged": 21,
+   "taken": 0
+  },
+  {
+   "name": "Build made bones and took no piece from the first rig",
+   "ok": true,
+   "rigs": 2,
+   "taken": []
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.1018242835998535
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "second_state": {
+  "kind": "ok",
+  "guess": "tree",
+  "targets": 21,
+  "text": "guessed from the object tree (shape of its pieces: please check)"
+ },
+ "rigged": 21,
+ "elapsed_s": 16.4,
+ "all_ok": true
+}

@@ -1,0 +1,35 @@
+{
+ "tag": "a4b",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the offer is up after the confident drop",
+   "ok": true,
+   "offer": true
+  },
+  {
+   "name": "the offer went away at the next action (a click in the viewport), well before the six seconds",
+   "ok": true,
+   "seconds": 0.48
+  },
+  {
+   "name": "ignoring the offer changed nothing: the rig is as built",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "offer_dropped_after_s": 0.48,
+ "elapsed_s": 10.8,
+ "all_ok": true
+}

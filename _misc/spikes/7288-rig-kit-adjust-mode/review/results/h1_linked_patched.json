@@ -1,0 +1,52 @@
+{
+ "case": "linked",
+ "optin": false,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "mesh",
+  "text": "measured on the mesh: please check (the mesh data is shared by 2 objects)",
+  "needs_adjust": true,
+  "skin": {
+   "offered": true,
+   "default": false,
+   "warning": "the mesh data is shared by 2 objects: their vertex groups would change too",
+   "reasons": [
+    "the mesh data is shared by 2 objects"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "path": "adjust",
+ "session_defaults": {
+  "parent": false,
+  "skin": false,
+  "skin_info": {
+   "offered": true,
+   "default": false,
+   "warning": "the mesh data is shared by 2 objects: their vertex groups would change too",
+   "reasons": [
+    "the mesh data is shared by 2 objects"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "apply_text": "Built Arm.L: 14 bones, bones only",
+ "diff": {},
+ "untouched": true,
+ "twin_diff": {},
+ "twin_untouched": true,
+ "groups_after": [],
+ "mods_after": [
+  [
+   "Subdivision",
+   "SUBSURF"
+  ]
+ ]
+}

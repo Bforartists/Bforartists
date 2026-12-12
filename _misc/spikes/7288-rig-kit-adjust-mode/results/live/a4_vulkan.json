@@ -1,0 +1,410 @@
+{
+ "tag": "a4",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "mid-drag: a confident mesh guess (no adjust needed)",
+   "ok": true,
+   "kind": "ok",
+   "guess": "mesh",
+   "text": "measured on the mesh",
+   "confident": true,
+   "needs_adjust": false
+  },
+  {
+   "name": "the confident drop built at once",
+   "ok": true,
+   "rig": true,
+   "adjusting": false
+  },
+  {
+   "name": "the offer is up",
+   "ok": true,
+   "offer": {
+    "rig": "BIPED Light Rig",
+    "coll": "Arm.L",
+    "label": "Arm.L",
+    "until": 29680.8092137,
+    "armed": 29675.409214199997,
+    "sig": [
+     "BIPED Light Rig",
+     "OBJECT",
+     [
+      "BIPED Light Rig"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "the offer went away by itself (about 6 s)",
+   "ok": true,
+   "seconds": 5.2
+  },
+  {
+   "name": "run 2: built and the offer is up",
+   "ok": true,
+   "offer": true
+  },
+  {
+   "name": "the click on the header offer opened the adjust mode",
+   "ok": true,
+   "active": true,
+   "kind": "part",
+   "title": "Adjust: Arm.R"
+  },
+  {
+   "name": "middle-mouse drag moves the view (pan in this keymap) while adjusting",
+   "ok": true,
+   "pan_m": 0.565,
+   "adjusting": true
+  },
+  {
+   "name": "right-mouse drag orbits the view (rotate in this keymap) while adjusting",
+   "ok": true,
+   "degrees": 45.8,
+   "adjusting": true
+  },
+  {
+   "name": "numpad 3 and 1 change the view while adjusting",
+   "ok": true,
+   "degrees": [
+    166.0,
+    90.0
+   ]
+  },
+  {
+   "name": "the handle highlights under the mouse",
+   "ok": true,
+   "hot": 1
+  },
+  {
+   "name": "dragging the elbow handle snapped it to the middle of the arm under the mouse (it started 80 mm off in depth)",
+   "ok": true,
+   "moved": [
+    "elbow"
+   ],
+   "e0": [
+    4.066,
+    0.088,
+    1.409
+   ],
+   "e1": [
+    3.961,
+    0.006,
+    1.41
+   ],
+   "mouse_ray_centre": [
+    3.965,
+    0.006,
+    1.413
+   ],
+   "dist_to_centre_mm": 5.41,
+   "last": {
+    "anchor": "elbow",
+    "pos": [
+     3.9613895416259766,
+     0.005507085472345352,
+     1.4096487760543823
+    ],
+    "snapped": true,
+    "alt": false,
+    "ctrl": false,
+    "shift": false
+   }
+  },
+  {
+   "name": "Ctrl moves the handle freely in the view plane (depth kept); Alt+click does not reach the handle in this keymap",
+   "ok": true,
+   "alt": [
+    0.0,
+    0.0,
+    0
+   ],
+   "ctrl": [
+    134.5,
+    0.0,
+    1
+   ],
+   "shift": [
+    126.3,
+    1.9,
+    1
+   ]
+  },
+  {
+   "name": "Shift moves the handle along the limb (depth kept)",
+   "ok": true,
+   "shift": {
+    "before": [
+     4.088,
+     0.245,
+     1.456
+    ],
+    "after": [
+     4.214,
+     0.247,
+     1.456
+    ],
+    "invoked": 1,
+    "moved_mm": 126.3,
+    "depth_change_mm": 1.9,
+    "last": {
+     "anchor": "elbow",
+     "pos": [
+      4.21392297744751,
+      0.2473873347043991,
+      1.4560900926589966
+     ],
+     "snapped": false,
+     "alt": false,
+     "ctrl": false,
+     "shift": true
+    }
+   }
+  },
+  {
+   "name": "the click on Apply ended the adjust mode",
+   "ok": true,
+   "adjusting": false
+  },
+  {
+   "name": "Apply rebuilt in place: the elbow bone is at the handle, same bone names and ids",
+   "ok": true,
+   "elbow_moved_mm": 214.1,
+   "elbow_to_anchor_mm": 0.0,
+   "same_names": true,
+   "same_ids": true
+  },
+  {
+   "name": "the keyed pose still resolves after Apply and plays (value at frame 10 between the keys)",
+   "ok": true,
+   "fcurves": 3,
+   "resolve": [
+    true,
+    true,
+    true
+   ],
+   "frame10": 0.684
+  },
+  {
+   "name": "one undo restores the elbow bone",
+   "ok": true,
+   "back_mm": 0.0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "regions": {
+  "HEADER": [
+   2,
+   719,
+   1080,
+   26
+  ],
+  "TOOL_HEADER": [
+   2,
+   693,
+   1080,
+   26
+  ],
+  "ASSET_SHELF": [
+   2,
+   52,
+   1080,
+   75
+  ],
+  "ASSET_SHELF_HEADER": [
+   2,
+   127,
+   1080,
+   24
+  ],
+  "TOOLS": [
+   2,
+   151,
+   132,
+   542
+  ],
+  "UI": [
+   862,
+   151,
+   220,
+   542
+  ],
+  "HUD": [
+   134,
+   151,
+   1,
+   1
+  ],
+  "WINDOW": [
+   2,
+   52,
+   1080,
+   693
+  ]
+ },
+ "forearm_px": [
+  639.02392578125,
+  540.08349609375
+ ],
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "mesh",
+  "text": "measured on the mesh",
+  "confident": true,
+  "needs_adjust": false
+ },
+ "offer_seconds": 5.2,
+ "arms": [
+  "Arm.L",
+  "Arm.R"
+ ],
+ "middle_mouse_pan_m": 0.565,
+ "right_mouse_orbit_deg": 45.8,
+ "alt_middle_orbit_deg": 50.8,
+ "numpad_deg": [
+  166.0,
+  90.0
+ ],
+ "elbow_start_depth_off_mm": 80,
+ "elbow_px": [
+  516.9144897460938,
+  479.9010009765625
+ ],
+ "drag": {
+  "moved": [
+   "elbow"
+  ],
+  "e0": [
+   4.066,
+   0.088,
+   1.409
+  ],
+  "e1": [
+   3.961,
+   0.006,
+   1.41
+  ],
+  "mouse_ray_centre": [
+   3.965,
+   0.006,
+   1.413
+  ],
+  "dist_to_centre_mm": 5.41,
+  "last": {
+   "anchor": "elbow",
+   "pos": [
+    3.9613895416259766,
+    0.005507085472345352,
+    1.4096487760543823
+   ],
+   "snapped": true,
+   "alt": false,
+   "ctrl": false,
+   "shift": false
+  }
+ },
+ "modifier_drags": {
+  "alt": {
+   "before": [
+    3.961,
+    0.086,
+    1.41
+   ],
+   "after": [
+    3.961,
+    0.086,
+    1.41
+   ],
+   "invoked": 0,
+   "moved_mm": 0.0,
+   "depth_change_mm": 0.0,
+   "last": {
+    "anchor": "elbow",
+    "pos": [
+     3.9613895416259766,
+     0.005507085472345352,
+     1.4096487760543823
+    ],
+    "snapped": true,
+    "alt": false,
+    "ctrl": false,
+    "shift": false
+   }
+  },
+  "ctrl": {
+   "before": [
+    3.961,
+    0.166,
+    1.41
+   ],
+   "after": [
+    4.088,
+    0.165,
+    1.456
+   ],
+   "invoked": 1,
+   "moved_mm": 134.5,
+   "depth_change_mm": 0.0,
+   "last": {
+    "anchor": "elbow",
+    "pos": [
+     4.087626934051514,
+     0.165496826171875,
+     1.455928087234497
+    ],
+    "snapped": false,
+    "alt": false,
+    "ctrl": true,
+    "shift": false
+   }
+  },
+  "shift": {
+   "before": [
+    4.088,
+    0.245,
+    1.456
+   ],
+   "after": [
+    4.214,
+    0.247,
+    1.456
+   ],
+   "invoked": 1,
+   "moved_mm": 126.3,
+   "depth_change_mm": 1.9,
+   "last": {
+    "anchor": "elbow",
+    "pos": [
+     4.21392297744751,
+     0.2473873347043991,
+     1.4560900926589966
+    ],
+    "snapped": false,
+    "alt": false,
+    "ctrl": false,
+    "shift": true
+   }
+  }
+ },
+ "apply": {
+  "elbow_moved_mm": 214.1,
+  "elbow_to_anchor_mm": 0.0,
+  "same_names": true,
+  "same_ids": true
+ },
+ "elapsed_s": 39.3,
+ "all_ok": true
+}

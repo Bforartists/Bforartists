@@ -1,0 +1,103 @@
+{
+ "part": "leg",
+ "format": 2,
+ "doc": "Leg v2. FK chain, separate 2-bone IK chain, foot roll with 3 pivots, IK/FK blend on the deform bones, one twist bone per segment. {s} = side suffix. Positions are expressions over landmarks and derived vectors.",
+ "landmarks": ["hip", "knee", "ankle", "ball", "toe_tip", "heel"],
+ "sockets": {"hip": "limb root: parent of the FK chain, the IK chain and the upper deform bone"},
+ "derive": {
+  "wx": "V(1,0,0)",
+  "axis": "norm(ankle - hip)",
+  "bend": "norm((knee - hip) - axis * dot(knee - hip, axis))",
+  "hinge": "norm(cross(bend, axis))",
+  "L": "length(knee - hip) + length(ankle - knee)",
+  "pole": "knee + bend * 0.55 * L",
+  "heel_g": "ground(heel)",
+  "ball_g": "ground(ball)",
+  "tip_g": "ground(toe_tip)",
+  "foot_dir": "norm(ball - ankle)",
+  "back": "V(0,0.03,0)"
+ },
+ "bones": [
+  {"name": "root", "shared": true, "head": "ground(ankle)", "tail": "ground(ankle) + V(0,0.1,0)", "parent": null, "x": "wx", "coll": "Controls"},
+
+  {"name": "fk_thigh{s}", "head": "hip", "tail": "knee", "parent": "@hip", "coll": "FK"},
+  {"name": "fk_shin{s}", "head": "knee", "tail": "ankle", "parent": "fk_thigh{s}", "connect": true, "coll": "FK"},
+  {"name": "fk_foot{s}", "head": "ankle", "tail": "ball", "parent": "fk_shin{s}", "connect": true, "coll": "FK"},
+  {"name": "fk_toe{s}", "head": "ball", "tail": "toe_tip", "parent": "fk_foot{s}", "connect": true, "coll": "FK"},
+
+  {"name": "ik_thigh{s}", "head": "hip", "tail": "knee", "parent": "@hip", "coll": "Mechanism"},
+  {"name": "ik_shin{s}", "head": "knee", "tail": "ankle", "parent": "ik_thigh{s}", "connect": true, "coll": "Mechanism"},
+  {"name": "ik_foot_m{s}", "head": "ankle", "tail": "ball", "parent": "ik_shin{s}", "connect": true, "coll": "Mechanism", "set": {"inherit_scale": "NONE"}},
+  {"name": "ik_leg_pole{s}", "head": "pole", "tail": "pole + V(0,0,0.05)", "parent": "root", "x": "wx", "coll": "IK"},
+
+  {"name": "ik_foot{s}", "head": "heel_g", "tail": "ball_g", "parent": "root", "coll": "IK"},
+  {"name": "foot_roll{s}", "head": "heel_g + V(0,0.06,0.06)", "tail": "heel_g + V(0,0.06,0.11)", "parent": "ik_foot{s}", "coll": "IK"},
+  {"name": "mch_tip{s}", "head": "tip_g", "tail": "tip_g - back", "parent": "ik_foot{s}", "coll": "Mechanism"},
+  {"name": "mch_heel{s}", "head": "heel_g", "tail": "heel_g - back", "parent": "mch_tip{s}", "coll": "Mechanism"},
+  {"name": "mch_ball{s}", "head": "ball_g", "tail": "ball_g - back", "parent": "mch_heel{s}", "coll": "Mechanism"},
+  {"name": "ik_ankle{s}", "head": "ankle", "tail": "ankle + foot_dir * 0.08", "parent": "mch_ball{s}", "coll": "Mechanism", "roll_from": "fk_foot{s}"},
+  {"name": "ik_toe{s}", "head": "ball", "tail": "toe_tip", "parent": "mch_heel{s}", "coll": "IK", "roll_from": "fk_toe{s}"},
+
+  {"name": "DEF-thigh{s}", "head": "hip", "tail": "mid(hip, knee)", "parent": "@hip", "deform": true, "coll": "Deform"},
+  {"name": "DEF-thigh.twist{s}", "head": "mid(hip, knee)", "tail": "knee", "parent": "DEF-thigh{s}", "deform": true, "coll": "Deform"},
+  {"name": "DEF-shin{s}", "head": "knee", "tail": "mid(knee, ankle)", "parent": "DEF-thigh{s}", "deform": true, "coll": "Deform"},
+  {"name": "DEF-shin.twist{s}", "head": "mid(knee, ankle)", "tail": "ankle", "parent": "DEF-shin{s}", "deform": true, "coll": "Deform"},
+  {"name": "DEF-foot{s}", "head": "ankle", "tail": "ball", "parent": "DEF-shin{s}", "deform": true, "coll": "Deform"},
+  {"name": "DEF-toe{s}", "head": "ball", "tail": "toe_tip", "parent": "DEF-foot{s}", "deform": true, "coll": "Deform"}
+ ],
+ "pose": {
+  "ik_shin{s}": {"lock_ik_y": true, "lock_ik_z": true, "use_ik_limit_x": true, "ik_min_x": {"deg": 0}, "ik_max_x": {"deg": 160}, "ik_stretch": 0.1},
+  "ik_thigh{s}": {"ik_stretch": 0.1}
+ },
+ "constraints": [
+  {"bone": "ik_shin{s}", "type": "IK", "name": "IK", "subtarget": "ik_ankle{s}", "pole_subtarget": "ik_leg_pole{s}",
+   "set": {"chain_count": 2, "use_tail": true, "use_stretch": false, "use_rotation": false, "iterations": 500}},
+  {"bone": "ik_foot_m{s}", "type": "COPY_ROTATION", "name": "foot_follows_target", "subtarget": "ik_ankle{s}",
+   "set": {"target_space": "WORLD", "owner_space": "WORLD"}},
+
+  {"bone": "mch_tip{s}", "type": "TRANSFORM", "name": "roll", "subtarget": "foot_roll{s}",
+   "set": {"target_space": "LOCAL", "owner_space": "LOCAL", "map_from": "ROTATION", "map_to": "ROTATION", "map_to_x_from": "X",
+           "from_min_x_rot": {"deg": 60}, "from_max_x_rot": {"deg": 180}, "to_min_x_rot": {"deg": 0}, "to_max_x_rot": {"deg": 120}, "mix_mode_rot": "ADD"}},
+  {"bone": "mch_heel{s}", "type": "TRANSFORM", "name": "roll", "subtarget": "foot_roll{s}",
+   "set": {"target_space": "LOCAL", "owner_space": "LOCAL", "map_from": "ROTATION", "map_to": "ROTATION", "map_to_x_from": "X",
+           "from_min_x_rot": {"deg": -90}, "from_max_x_rot": {"deg": 0}, "to_min_x_rot": {"deg": -90}, "to_max_x_rot": {"deg": 0}, "mix_mode_rot": "ADD"}},
+  {"bone": "mch_ball{s}", "type": "TRANSFORM", "name": "roll", "subtarget": "foot_roll{s}",
+   "set": {"target_space": "LOCAL", "owner_space": "LOCAL", "map_from": "ROTATION", "map_to": "ROTATION", "map_to_x_from": "X",
+           "from_min_x_rot": {"deg": 0}, "from_max_x_rot": {"deg": 60}, "to_min_x_rot": {"deg": 0}, "to_max_x_rot": {"deg": 60}, "mix_mode_rot": "ADD"}},
+
+  {"bone": "DEF-thigh{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_thigh{s}"},
+  {"bone": "DEF-thigh{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_thigh{s}", "switch": true},
+  {"bone": "DEF-shin{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_shin{s}"},
+  {"bone": "DEF-shin{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_shin{s}", "switch": true},
+  {"bone": "DEF-foot{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_foot{s}"},
+  {"bone": "DEF-foot{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_foot_m{s}", "switch": true},
+  {"bone": "DEF-toe{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_toe{s}"},
+  {"bone": "DEF-toe{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_toe{s}", "switch": true},
+
+  {"bone": "DEF-thigh.twist{s}", "type": "COPY_ROTATION", "name": "twist", "subtarget": "DEF-shin{s}",
+   "set": {"use_x": false, "use_z": false, "use_y": true, "target_space": "LOCAL", "owner_space": "LOCAL", "mix_mode": "ADD", "influence": 0.5}},
+  {"bone": "DEF-shin.twist{s}", "type": "TRANSFORM", "name": "twist", "subtarget": "DEF-foot{s}",
+   "set": {"target_space": "LOCAL", "owner_space": "LOCAL", "map_from": "ROTATION", "map_to": "ROTATION", "map_to_y_from": "Z",
+           "from_min_z_rot": {"deg": -180}, "from_max_z_rot": {"deg": 180}, "to_min_y_rot": {"deg": -90}, "to_max_y_rot": {"deg": 90}, "mix_mode_rot": "ADD"}}
+ ],
+ "props": [
+  {"bone": "ik_foot{s}", "name": "ik", "value": 1.0, "min": 0.0, "max": 1.0, "doc": "IK/FK slider, 1 = IK, 0 = FK", "only": "driver"}
+ ],
+ "drivers": [
+  {"bone": "DEF-thigh{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"},
+  {"bone": "DEF-shin{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"},
+  {"bone": "DEF-foot{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"},
+  {"bone": "DEF-toe{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"}
+ ],
+ "fit": [
+  {"kind": "pole_angle", "bone": "ik_shin{s}", "constraint": "IK",
+   "match": [["ik_shin{s}", "head", "knee"], ["ik_foot_m{s}", "head", "ankle"]]}
+ ],
+ "snap": {
+  "doc": "what an operator needs to match FK to IK and IK to FK, no other knowledge",
+  "ik_to_fk": [["fk_thigh{s}", "DEF-thigh{s}"], ["fk_shin{s}", "DEF-shin{s}"], ["fk_foot{s}", "DEF-foot{s}"], ["fk_toe{s}", "DEF-toe{s}"]],
+  "fk_to_ik": {"matrix": [["ik_foot{s}", "fk_foot{s}", "ik_ankle{s}"], ["ik_toe{s}", "fk_toe{s}", null]], "zero": ["foot_roll{s}"],
+               "pole": {"control": "ik_leg_pole{s}", "knee": "fk_shin{s}", "hip": "fk_thigh{s}", "ankle": "fk_foot{s}"}}
+ },
+ "checks": {"deform_rest": true}
+}

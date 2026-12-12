@@ -1,0 +1,89 @@
+{
+ "tag": "regress_light",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the kit switch puts the kit's shelf in the 3D View",
+   "ok": true,
+   "before": "VIEW3D_AST_object",
+   "after": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "a bare arm builds at once and binds the mesh",
+   "ok": true,
+   "rigs": [
+    "BIPED Light Rig"
+   ]
+  },
+  {
+   "name": "the second arm joins the same rig",
+   "ok": true,
+   "rigs": [
+    "BIPED Light Rig"
+   ],
+   "parts": [
+    "Arm.L",
+    "Arm.R"
+   ]
+  },
+  {
+   "name": "a hand-end drop opens the adjust mode (round 4 built at once)",
+   "ok": true,
+   "adjusting": true,
+   "guess": "measured on the mesh: please check (the root is far from where you dropped)"
+  },
+  {
+   "name": "Cancel leaves the scene as it was",
+   "ok": true,
+   "census": {
+    "objects": 2,
+    "meshes": 1,
+    "armatures": 1,
+    "collections": 1,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   },
+   "bones": [
+    28,
+    28
+   ]
+  },
+  {
+   "name": "a spine drop builds the spine into the rig",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Spine"
+   ],
+   "adjusting": false
+  },
+  {
+   "name": "a leg on the hip ring joins the rig",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Leg.L",
+    "Spine"
+   ]
+  },
+  {
+   "name": "posed forearm: the left hand follows, the right half of the body stays",
+   "ok": true,
+   "hand_min_mm": 223.7,
+   "right_half_max_mm": 0.0
+  }
+ ],
+ "notes": {
+  "drag_start_wiggles_1": 1,
+  "drag_start_wiggles_2": 1,
+  "drag_start_wiggles_3": 1,
+  "drag_start_wiggles_4": 1,
+  "drag_start_wiggles_5": 1
+ },
+ "elapsed_s": 23.0,
+ "all_ok": true
+}

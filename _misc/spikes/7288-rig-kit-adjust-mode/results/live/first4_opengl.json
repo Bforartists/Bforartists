@@ -1,0 +1,37 @@
+{
+ "tag": "first4",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the first drag started without any click before it",
+   "ok": true,
+   "wiggles": [
+    1
+   ]
+  },
+  {
+   "name": "the trunk is found under the cursor",
+   "ok": true,
+   "kind": "ok",
+   "reason": ""
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "shelf": "VIEW3D_AST_bfa_rig_parts",
+ "drag_wiggles": [
+  1
+ ],
+ "wiggles": [
+  1
+ ],
+ "elapsed_s": 9.2,
+ "all_ok": true
+}

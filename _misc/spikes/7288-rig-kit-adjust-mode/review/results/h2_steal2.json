@@ -1,0 +1,35 @@
+{
+ "mode": "steal2",
+ "sockets_found": [
+  "SOCK-hip.L",
+  "SOCK-hip.R",
+  "SOCK-neck",
+  "SOCK-shoulder.L",
+  "SOCK-shoulder.R"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R",
+  "Spine"
+ ],
+ "before": {
+  "Prop hand L": "DEF-hand.L",
+  "Prop hand R": "DEF-hand.R",
+  "Prop B on L forearm by choice": "DEF-forearm.L"
+ },
+ "session_parent_default": true,
+ "session_skin_default": false,
+ "text": "Applied: Arm.L: 13 bones moved",
+ "after": {
+  "Prop hand L": "DEF-forearm.twist.L",
+  "Prop hand R": "DEF-upper_arm.L",
+  "Prop B on L forearm by choice": "DEF-hand.L"
+ },
+ "world_moved_mm": {
+  "Prop hand L": 0.0,
+  "Prop hand R": 0.0,
+  "Prop B on L forearm by choice": 0.0
+ }
+}

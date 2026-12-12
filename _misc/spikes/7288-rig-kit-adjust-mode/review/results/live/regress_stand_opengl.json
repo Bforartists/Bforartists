@@ -1,0 +1,37 @@
+{
+ "tag": "regress_stand",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the kit switch puts the kit's shelf in the 3D View",
+   "ok": true,
+   "before": "VIEW3D_AST_object",
+   "after": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "the stand has a socket",
+   "ok": true,
+   "sockets": [
+    "spine_3"
+   ]
+  },
+  {
+   "name": "an arm dropped on the socket builds on it at once",
+   "ok": true,
+   "built": [
+    "Arm.R"
+   ],
+   "adjusting": false
+  }
+ ],
+ "notes": {
+  "drag_start_wiggles_1": 1,
+  "mid_drag": {
+   "kind": "ok",
+   "socket": 0,
+   "guess": "socket"
+  }
+ },
+ "elapsed_s": 8.7,
+ "all_ok": true
+}

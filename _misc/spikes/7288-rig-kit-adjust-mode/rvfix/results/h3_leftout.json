@@ -1,0 +1,69 @@
+{
+ "mode": "leftout",
+ "text": "Built Arm.R: 14 bones, bones only, 27 objects parented in 6 sub-trees",
+ "units": [
+  [
+   "Shoulder_Joint",
+   "DEF-upper_arm.R"
+  ],
+  [
+   "Bicep",
+   "DEF-upper_arm.R"
+  ],
+  [
+   "Hand",
+   "DEF-hand.R"
+  ],
+  [
+   "Bracers",
+   "DEF-forearm.twist.R"
+  ],
+  [
+   "Elbow_Joint",
+   "DEF-upper_arm.twist.R"
+  ],
+  [
+   "Rotator",
+   "DEF-forearm.R"
+  ]
+ ],
+ "left_out_in_assigned": false,
+ "left_out_parent_chain": [
+  [
+   "Wrist.001",
+   "OBJECT",
+   ""
+  ],
+  [
+   "Wrist",
+   "OBJECT",
+   ""
+  ],
+  [
+   "Arm.001",
+   "OBJECT",
+   ""
+  ],
+  [
+   "Forearm",
+   "OBJECT",
+   ""
+  ],
+  [
+   "Upper_Arm",
+   "OBJECT",
+   ""
+  ],
+  [
+   "Cybernetic_Arm",
+   "OBJECT",
+   ""
+  ]
+ ],
+ "left_out_moved_at_build_mm": 0.0,
+ "posed_forearm_moves_mm": {
+  "Wrist_Prosthetic_Mat_0": 0.0,
+  "Rotator_Prosthetic_Mat_0": 948.0,
+  "Hand_Prosthetic_Mat_0": 948.0
+ }
+}

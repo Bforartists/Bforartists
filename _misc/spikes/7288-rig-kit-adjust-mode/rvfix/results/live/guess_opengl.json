@@ -1,0 +1,214 @@
+{
+ "tag": "guess",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "alien: the release opened the adjust mode",
+   "ok": true,
+   "guess": "guessed from the group of 2 meshes (a fused copy measured)",
+   "skin": {
+    "offered": true,
+    "default": false,
+    "warning": "several objects: each is skinned on its own, weights are not shared across them",
+    "reasons": [
+     "several objects"
+    ]
+   }
+  },
+  {
+   "name": "alien: Cancel leaves nothing behind (objects, meshes, orphans, temporary names)",
+   "ok": true,
+   "before": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   },
+   "after": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   }
+  },
+  {
+   "name": "skeleton: the release opened the adjust mode",
+   "ok": true,
+   "guess": "guessed from the shape: please check",
+   "skin": {
+    "offered": true,
+    "default": false,
+    "warning": "this mesh is not a closed skin: automatic weights would be messy",
+    "reasons": [
+     "2 % open edges (not a closed skin)",
+     "the limb was not measured on this mesh",
+     "the joints were guessed from the shape: please check"
+    ],
+    "open_edges": 0.0207,
+    "weighted": false,
+    "armature_modifiers": [],
+    "kit_rigs": []
+   }
+  },
+  {
+   "name": "skeleton: Cancel leaves nothing behind (objects, meshes, orphans, temporary names)",
+   "ok": true,
+   "before": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   },
+   "after": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   }
+  },
+  {
+   "name": "robot: the release opened the adjust mode",
+   "ok": true,
+   "guess": "guessed from the object tree (joint names)",
+   "skin": {
+    "offered": false,
+    "default": false,
+    "warning": "skinning is not offered for a pile of pieces: they are parented rigidly instead",
+    "reasons": [
+     "several objects"
+    ]
+   }
+  },
+  {
+   "name": "robot: Cancel leaves nothing behind (objects, meshes, orphans, temporary names)",
+   "ok": true,
+   "before": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   },
+   "after": {
+    "objects": 94,
+    "meshes": 33,
+    "armatures": 0,
+    "collections": 8,
+    "orphan_meshes": 0,
+    "tmp": [],
+    "adjust": false,
+    "offer": false
+   }
+  }
+ ],
+ "notes": {
+  "drag_start_wiggles_1": 1,
+  "alien_mid_drag": {
+   "kind": "ok",
+   "guess": "group",
+   "text": "guessed from the group of 2 meshes (a fused copy measured)",
+   "targets": 2
+  },
+  "alien_anchors": {
+   "shoulder": [
+    -2.648,
+    -0.957,
+    1.305
+   ],
+   "elbow": [
+    -3.002,
+    -1.024,
+    0.126
+   ],
+   "wrist": [
+    -2.988,
+    -2.556,
+    -0.006
+   ],
+   "hand_tip": [
+    -3.206,
+    -3.385,
+    -0.476
+   ]
+  },
+  "drag_start_wiggles_2": 1,
+  "skeleton_mid_drag": {
+   "kind": "ok",
+   "guess": "shape",
+   "text": "guessed from the shape: please check",
+   "targets": 1
+  },
+  "skeleton_anchors": {
+   "shoulder": [
+    -7.805,
+    0.285,
+    1.153
+   ],
+   "elbow": [
+    -7.265,
+    0.646,
+    -0.182
+   ],
+   "wrist": [
+    -6.973,
+    0.752,
+    -0.904
+   ],
+   "hand_tip": [
+    -6.687,
+    0.931,
+    -1.784
+   ]
+  },
+  "drag_start_wiggles_3": 1,
+  "robot_mid_drag": {
+   "kind": "ok",
+   "guess": "tree",
+   "text": "guessed from the object tree (joint names)",
+   "targets": 28
+  },
+  "robot_anchors": {
+   "shoulder": [
+    -4.498,
+    -0.998,
+    0.565
+   ],
+   "elbow": [
+    -4.973,
+    -1.013,
+    0.148
+   ],
+   "wrist": [
+    -5.308,
+    -1.374,
+    -0.106
+   ],
+   "hand_tip": [
+    -5.37,
+    -1.701,
+    -0.392
+   ]
+  }
+ },
+ "elapsed_s": 24.1,
+ "all_ok": true
+}

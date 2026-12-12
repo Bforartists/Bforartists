@@ -1,0 +1,37 @@
+{
+ "mode": "freeedit",
+ "sockets_found": [
+  "SOCK-hip.L",
+  "SOCK-hip.R",
+  "SOCK-neck",
+  "SOCK-shoulder.L",
+  "SOCK-shoulder.R"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R",
+  "Spine"
+ ],
+ "free_edit_mm": {
+  "DEF-forearm.L": 40.0,
+  "fk_forearm.L": 40.0,
+  "ik_forearm.L": 40.0
+ },
+ "arm_elbow_handle_vs_bone_mm": 40.0,
+ "text_knee": "Applied: Leg.L: 21 bones moved",
+ "free_edit_after_knee_apply_mm": {
+  "DEF-forearm.L": 0.0,
+  "fk_forearm.L": 0.0,
+  "ik_forearm.L": 0.0
+ },
+ "text_hand": "Applied: Arm.L: 13 bones moved",
+ "free_edit_after_arm_apply_mm": {
+  "DEF-forearm.L": 40.0,
+  "fk_forearm.L": 40.0,
+  "ik_forearm.L": 40.0
+ },
+ "elbow_back_at_stored_anchor_mm": 4500.0,
+ "any_warning": "no warning in the code path: apply_session reports only the moved bone counts"
+}

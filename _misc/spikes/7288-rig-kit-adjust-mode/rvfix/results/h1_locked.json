@@ -1,0 +1,69 @@
+{
+ "case": "locked",
+ "optin": false,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "mesh",
+  "text": "measured on the mesh: please check (vertex groups with weights)",
+  "needs_adjust": true,
+  "skin": {
+   "offered": true,
+   "default": false,
+   "warning": "this mesh already has weights: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)",
+   "reasons": [
+    "vertex groups with weights"
+   ],
+   "open_edges": 0.0,
+   "weighted": true,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "path": "adjust",
+ "session_defaults": {
+  "parent": false,
+  "skin": false,
+  "skin_info": {
+   "offered": true,
+   "default": false,
+   "warning": "this mesh already has weights: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)",
+   "reasons": [
+    "vertex groups with weights"
+   ],
+   "open_edges": 0.0,
+   "weighted": true,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "apply_text": "Built Arm.L: 14 bones, bones only",
+ "diff": {},
+ "untouched": true,
+ "groups_after": [
+  "Other_upper",
+  "Other_fore",
+  "Other_body"
+ ],
+ "mods_after": [
+  [
+   "Subdivision",
+   "SUBSURF"
+  ]
+ ],
+ "old_group_entries_changed": 0,
+ "locks_after": [
+  [
+   "Other_upper",
+   true
+  ],
+  [
+   "Other_fore",
+   true
+  ],
+  [
+   "Other_body",
+   true
+  ]
+ ]
+}
