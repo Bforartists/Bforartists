@@ -85,6 +85,9 @@ struct Layer {
   int level = 0;
   /** Group only: shown open in the layer tree (a display state, it never changes the picture). */
   bool expanded = true;
+  /** BFA - paint layers (round 9): selected in the layer list (key `selected`, absent = false). The active layer counts as
+   * selected whatever this says. A display state: not in the signature, no undo step of its own. */
+  bool selected = false;
   /** Keys of the layer group this code does not know. Copies, written back by #stack_write so a
    * rewrite never drops data of a newer or foreign writer. */
   std::vector<std::shared_ptr<IDProperty>> extra;

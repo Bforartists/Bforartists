@@ -195,6 +195,7 @@ static const char *const LAYER_KEYS[] = {"image",
                                          "group",
                                          "level",
                                          "expanded",
+                                         "selected",
                                          nullptr};
 
 /** Deep copies of the children of \a group whose key is not in \a known. */
@@ -295,6 +296,10 @@ bool stack_read(const Image *flat, Stack &r_stack)
     l.is_group = read_int(lg, "group", 0) != 0;
     l.level = math::max(read_int(lg, "level", 0), 0);
     l.expanded = read_int(lg, "expanded", 1) != 0;
+    /* BFA - paint layers (round 9): optional key `selected` (FORMAT.md v1.7), a display state like `expanded`: not in the
+     * signature, never marks the flat stale. Lost if reverted: the multi-selection of layers is dropped by every rewrite. */
+    l.selected = read_int(lg, "selected", 0) != 0;
+    /* BFA - end */
     if (!(l.scale > 1e-6f) || !std::isfinite(l.scale)) {
       l.scale = 1.0f;
     }
@@ -420,6 +425,12 @@ static void write_layer_values(IDProperty *lg, const Layer &en, const bool is_ne
   else {
     remove_key(lg, "group");
     remove_key(lg, "expanded");
+  }
+  if (en.selected) {
+    set_int_key(lg, "selected", 1); /* BFA - paint layers (round 9) */
+  }
+  else {
+    remove_key(lg, "selected");
   }
   if (en.level > 0) {
     set_int_key(lg, "level", en.level);

@@ -212,7 +212,10 @@ Plain ID properties of the FLAT image (not of the `bfa_paint` group), none of th
   DISPLAY-REFERRED pixels (what the Render Result / 3D View showed, "Save As Render" semantics), not scene-linear ones. Only information for the way back to 3D: with a Standard view and an sRGB display the baked picture goes back exactly (sRGB decode, then the same
   view again); with AgX, a look, exposure or curves the painting is transformed a second time on its way through the scene view (see FINDINGS round 8, point 3).
 
-Not in the format and not stored (decided, point 5, still open): the layer key `selected` (optional, absent = not selected) is reserved for the multi-selection of layers; nothing writes it yet.
+## v1.7 optional layer key `selected` (round 9)
+
+`selected` (int 1, per layer or group entry, absent = not selected): the layer is selected in the layer list. The active layer counts as selected whatever the key says. A display state like `expanded`: it is not part of the signature, never
+marks the flat stale and has no undo step of its own (RNA `BfaPaintLayer.select`). Rewrites keep it; Duplicate copies it.
 
 ## RNA access (no mirror)
 

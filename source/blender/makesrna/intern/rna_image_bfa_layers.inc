@@ -333,6 +333,7 @@ BFA_LAYER_BOOL(visible, "visible", 1)
 BFA_LAYER_BOOL(locked, "locked", 0)
 BFA_LAYER_BOOL(reference, "reference", 0)
 BFA_LAYER_BOOL(expanded, "expanded", 1)
+BFA_LAYER_BOOL(select, "selected", 0) /* BFA - paint layers (round 9): list selection, a display state */
 
 #  undef BFA_LAYER_BOOL
 
@@ -626,6 +627,14 @@ static void rna_def_bfa_paint_layer(BlenderRNA *brna)
   RNA_def_property_boolean_funcs(
       prop, "rna_BfaPaintLayer_expanded_get", "rna_BfaPaintLayer_expanded_set");
   RNA_def_property_ui_text(prop, "Expanded", "Show the layers of the group in the list");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, nullptr);
+
+  prop = RNA_def_property(srna, "select", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(
+      prop, "rna_BfaPaintLayer_select_get", "rna_BfaPaintLayer_select_set");
+  RNA_def_property_ui_text(prop, "Selected", "The layer is selected in the layer list (the active layer always is)");
   RNA_def_property_editable_func(prop, "rna_bfa_editable");
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
   RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, nullptr);

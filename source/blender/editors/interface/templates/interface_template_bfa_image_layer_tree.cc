@@ -203,6 +203,26 @@ class EntryViewItem : public AbstractTreeViewItem {
   EntryViewItem(const EntryInfo &info) : info_(info)
   {
     this->label_ = info.name;
+    /* BFA - paint layers (round 9): Ctrl+click toggles, Shift+click selects a range, like the node interface and shape key
+     * trees (UI_OT_view_item_select, `allow_multiselect_items`). Lost: one layer can be selected at a time. */
+    this->select_on_click_set();
+  }
+
+  /** The selection of the list is the optional layer key `selected` (no undo step, no stale flat); the active layer
+   * counts as selected. */
+  std::optional<bool> should_be_selected() const override
+  {
+    PointerRNA ptr = layer_pointer(*info_.image, info_.index);
+    return RNA_boolean_get(&ptr, "select") || this->is_active();
+  }
+
+  void set_selected(const bContext &C, const bool select) override
+  {
+    AbstractViewItem::set_selected(C, select);
+    PointerRNA ptr = layer_pointer(*info_.image, info_.index);
+    if (RNA_boolean_get(&ptr, "select") != select) {
+      RNA_boolean_set(&ptr, "select", select);
+    }
   }
 
   std::optional<bool> should_be_active() const override
@@ -444,6 +464,7 @@ void template_bfa_image_layer_tree(Layout *layout, bContext *C, PointerRNA *imag
   AbstractTreeView *tree_view = block_add_view(
       *block, "Paint Layer Tree View", std::make_unique<bfa_image_layers::LayerTreeView>(*image));
   tree_view->set_context_menu_title("Paint Layer");
+  tree_view->allow_multiselect_items(); /* BFA - paint layers (round 9) */
   /* BFA - paint layers (round 8): two rows more than before (was 6), so the side button column (add, group, duplicate,
    * delete, merge, move up / down) fits without clipping at UI scale 1.0 and 1.5. Lost: the buttons are cut off. */
   tree_view->set_default_rows(8);

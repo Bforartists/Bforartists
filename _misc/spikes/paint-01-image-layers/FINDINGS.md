@@ -731,3 +731,13 @@ The `t1` check "AgX display of layer == AgX display of render" became "layer sho
 - Reviewer scripts: review6 m1 EDIT / SCULPT / POSE / TEXTURE_PAINT 0 bad, m2 3 pass, m5 5 pass, m4 (a) fails by design (removed operator); review7 l_redo 2 + 2, a2_swallow 3, a_swallow 4, n_modes 7, f_goff 1, c_rename 2 + 2 + 2, b_repair 1 + 1, d_two 2, g_load 2, k_part2 3, i_history 1 each;
   FAIL as in round 7: b2_editslider (plain Blender does the same), h_limits (not investigated); review5 e2 GZ exception (script error, older).
 - Screenshots: `tmp_icons\shots\07_paint_over_popover.png` (layered, crop), full window `tmp_ui\shots\v6_popover_layered.png`, `v6_popover_plain.png`, `v6_popover_none.png` (script `py_roundtrip/v6_popover_shot.py`).
+
+## Round 9 (12 December 2026): partial. Only A1 (selection of layers) is done
+
+- Precedent looked up: the abstract view of THIS version has multi-select support. `AbstractView::allow_multiselect_items()`, `AbstractViewItem::should_be_selected()` / `set_selected()` / `select_on_click_set()` and the operator `UI_OT_view_item_select` (keymap "User Interface": click, Ctrl+click = `extend`, Shift+click = `range_select`).
+  Used by `interface_template_node_tree_interface.cc` and `object/interface_template_shape_key_tree.cc`. The layer tree now follows the node interface tree (`interface_template_bfa_image_layer_tree.cc`), so my round 8 statement "the API has no multi-select" was wrong.
+- Done: key `selected` (stack read / write, `Layer::selected`, RNA `BfaPaintLayer.select`, FORMAT.md v1.7), `should_be_selected` / `set_selected` on the row items, multi-select enabled on the view. The key is a display state: the signature is unchanged, the flat is not stale, no undo step of its own.
+- Test `py_roundtrip/w1_selection.py`, 10 pass, real mouse events with Ctrl / Shift on the rows (row positions found by clicking down the panel): click = only + active, Ctrl+click adds, Shift+click range from the active, plain click clears, key stored, signature unchanged, not stale.
+  Re-run after the change: proto tree_ui 23, groups 53, panel_actions_undo 108, layer_transform 300, all 0 fail.
+- Deviation: Ctrl+click on an already selected row does NOT toggle it off. The shared `view_item_click_select` has no toggle, the same as the node interface and shape key trees; a toggle would be a change in `interface_ops.cc` (upstream code), not made.
+- NOT done in round 9: A2 (operators on the selection), A3 (multi-layer transform), A4 (keys), A5 (list height screenshots), B (colour settings), C (all untested items), the full suite re-run. Nothing of them was started.
