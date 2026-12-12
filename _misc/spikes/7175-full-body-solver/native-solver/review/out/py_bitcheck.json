@@ -1,0 +1,68 @@
+{
+ "plain_drag.nsd": {
+  "sampled": 249,
+  "bit_identical": 249,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "plain_hold.nsd": {
+  "sampled": 18,
+  "bit_identical": 18,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "plain_hold_fine.nsd": {
+  "sampled": 69,
+  "bit_identical": 69,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "plain_extra.nsd": {
+  "sampled": 137,
+  "bit_identical": 137,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "rigify_drag.nsd": {
+  "sampled": 250,
+  "bit_identical": 250,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "rigify_hold.nsd": {
+  "sampled": 26,
+  "bit_identical": 26,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "rigify_hold_fine.nsd": {
+  "sampled": 52,
+  "bit_identical": 52,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "rigify_extra.nsd": {
+  "sampled": 136,
+  "bit_identical": 136,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "tentacle_drag.nsd": {
+  "sampled": 226,
+  "bit_identical": 226,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "tentacle_hold.nsd": {
+  "sampled": 54,
+  "bit_identical": 54,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ },
+ "tentacle_extra.nsd": {
+  "sampled": 51,
+  "bit_identical": 51,
+  "max_abs_P_diff": 0.0,
+  "iter_differs": 0
+ }
+}

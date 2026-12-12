@@ -1,0 +1,14 @@
+{
+ "kind": "tentacle",
+ "scenarios": [
+  "pins t03 + tip, drag t08",
+  "lock stop t05, drag tip",
+  "lock rot t08, drag tip side",
+  "pin loc+rot tip, drag t10",
+  "lock joint t06, drag t09",
+  "mid-drag pin t04 on/off",
+  "flick tip",
+  "grab t06 off axis, pull side",
+  "grab t10 off axis, pull up"
+ ]
+}
