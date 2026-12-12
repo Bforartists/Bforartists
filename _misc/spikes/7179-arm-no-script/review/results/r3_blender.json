@@ -1,0 +1,1116 @@
+{
+ "program": "5.4.0 Alpha",
+ "code": "code",
+ "groups": {
+  "A_snap_ik_to_fk": {
+   "above head": {
+    "mm": 0.00013,
+    "deg": 0.0,
+    "verts_mm": 0.00096,
+    "mm_1m_lever": 0.0004,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00031,
+     0.0
+    ]
+   },
+   "behind back, pole sideways": {
+    "mm": 0.00053,
+    "deg": 0.0,
+    "verts_mm": 0.00102,
+    "mm_1m_lever": 0.00108,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00041,
+     0.0
+    ]
+   },
+   "far reach (arm straight)": {
+    "mm": 0.00048,
+    "deg": 0.0,
+    "verts_mm": 0.00102,
+    "mm_1m_lever": 0.00064,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00047,
+     0.0
+    ]
+   },
+   "torso + root moved, hand on Chest": {
+    "mm": 0.00098,
+    "deg": 0.0,
+    "verts_mm": 0.00135,
+    "mm_1m_lever": 0.00128,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00066,
+     0.0
+    ]
+   }
+  },
+  "B_snap_fk_to_ik": {
+   "bend only 30/40/20": {
+    "mm": 0.01143,
+    "deg": 0.0,
+    "verts_mm": 0.01221,
+    "mm_1m_lever": 0.04738,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.0004,
+     0.0
+    ]
+   },
+   "upper arm twist only (Y 35)": {
+    "mm": 0.0108,
+    "deg": 0.0,
+    "verts_mm": 0.01123,
+    "mm_1m_lever": 0.0451,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00027,
+     0.0
+    ]
+   },
+   "forearm twist only (Y 25)": {
+    "mm": 0.0103,
+    "deg": 22.2715,
+    "verts_mm": 21.91022,
+    "mm_1m_lever": 0.04376,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 22.272,
+     "DEF-upper_arm.twist.L": 9.771,
+     "DEF-forearm.L": 3.719,
+     "DEF-forearm.twist.L": 1.863
+    },
+    "operator_reported": [
+     0.00049,
+     0.0
+    ]
+   },
+   "hand twist only (Y 50)": {
+    "mm": 0.01143,
+    "deg": 0.0,
+    "verts_mm": 0.01204,
+    "mm_1m_lever": 0.04732,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00044,
+     0.0
+    ]
+   },
+   "all three twists (builder's case)": {
+    "mm": 0.00974,
+    "deg": 22.2715,
+    "verts_mm": 21.91023,
+    "mm_1m_lever": 0.04066,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 22.272,
+     "DEF-upper_arm.twist.L": 9.772,
+     "DEF-forearm.L": 3.719,
+     "DEF-forearm.twist.L": 1.863
+    },
+    "operator_reported": [
+     0.00021,
+     0.0
+    ]
+   },
+   "forearm side bend (Z 20)": {
+    "mm": 0.01681,
+    "deg": 26.406,
+    "verts_mm": 20.34932,
+    "mm_1m_lever": 0.07113,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 20.045,
+     "DEF-upper_arm.twist.L": 20.045,
+     "DEF-forearm.L": 26.406,
+     "DEF-forearm.twist.L": 13.236
+    },
+    "operator_reported": [
+     0.00037,
+     0.0
+    ]
+   },
+   "elbow straight": {
+    "mm": 13.8269,
+    "deg": 3.4379,
+    "verts_mm": 13.88269,
+    "mm_1m_lever": 57.13572,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 2.878,
+     "DEF-upper_arm.twist.L": 2.878,
+     "DEF-forearm.L": 3.438,
+     "DEF-forearm.twist.L": 3.438
+    },
+    "operator_reported": [
+     0.00019,
+     0.0
+    ]
+   },
+   "elbow bent 0.5 deg": {
+    "mm": 12.7321,
+    "deg": 3.166,
+    "verts_mm": 12.77974,
+    "mm_1m_lever": 52.61259,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 2.65,
+     "DEF-upper_arm.twist.L": 2.65,
+     "DEF-forearm.L": 3.166,
+     "DEF-forearm.twist.L": 3.166
+    },
+    "operator_reported": [
+     8e-05,
+     0.0
+    ]
+   },
+   "elbow bent 3 deg": {
+    "mm": 7.25944,
+    "deg": 1.8044,
+    "verts_mm": 7.27432,
+    "mm_1m_lever": 29.99679,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 1.511,
+     "DEF-upper_arm.twist.L": 1.511,
+     "DEF-forearm.L": 1.804,
+     "DEF-forearm.twist.L": 1.804
+    },
+    "operator_reported": [
+     0.00041,
+     0.0
+    ]
+   },
+   "torso + root moved, hand on Hips, twist": {
+    "mm": 0.01035,
+    "deg": 22.2717,
+    "verts_mm": 21.9109,
+    "mm_1m_lever": 0.04258,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 22.272,
+     "DEF-upper_arm.twist.L": 9.772,
+     "DEF-forearm.L": 3.719,
+     "DEF-forearm.twist.L": 1.863
+    },
+    "operator_reported": [
+     0.0003,
+     0.0
+    ]
+   }
+  },
+  "C_pole_sweep": {
+   "all three twists": {
+    "operator": {
+     "mm": 0.00974,
+     "deg": 22.2715,
+     "per_bone_deg": {
+      "DEF-upper_arm.L": 22.272,
+      "DEF-upper_arm.twist.L": 9.772,
+      "DEF-forearm.L": 3.719,
+      "DEF-forearm.twist.L": 1.863
+     }
+    },
+    "best_pole_turn_deg": -10,
+    "best": {
+     "mm": 17.00234,
+     "deg": 13.4615,
+     "per_bone_deg": {
+      "DEF-upper_arm.L": 13.391,
+      "DEF-upper_arm.twist.L": 3.563,
+      "DEF-forearm.L": 13.462,
+      "DEF-forearm.twist.L": 7.563
+     }
+    }
+   },
+   "upper arm twist only": {
+    "operator": {
+     "mm": 0.0108,
+     "deg": 0.0,
+     "per_bone_deg": {}
+    },
+    "best_pole_turn_deg": 0,
+    "best": {
+     "mm": 0.0108,
+     "deg": 0.0,
+     "per_bone_deg": {}
+    }
+   },
+   "forearm twist only": {
+    "operator": {
+     "mm": 0.0103,
+     "deg": 22.2715,
+     "per_bone_deg": {
+      "DEF-upper_arm.L": 22.272,
+      "DEF-upper_arm.twist.L": 9.771,
+      "DEF-forearm.L": 3.719,
+      "DEF-forearm.twist.L": 1.863
+     }
+    },
+    "best_pole_turn_deg": -10,
+    "best": {
+     "mm": 17.0024,
+     "deg": 13.4616,
+     "per_bone_deg": {
+      "DEF-upper_arm.L": 13.391,
+      "DEF-upper_arm.twist.L": 3.563,
+      "DEF-forearm.L": 13.462,
+      "DEF-forearm.twist.L": 7.563
+     }
+    }
+   }
+  },
+  "D_parent_switch": {
+   "WORLD->CHEST ik=1.0": {
+    "hand_mm": 0.00053,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00095,
+    "value_after": 1
+   },
+   "WORLD->HIPS ik=1.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00054,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00107,
+    "value_after": 2
+   },
+   "CHEST->WORLD ik=1.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00049,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00135,
+    "value_after": 0
+   },
+   "CHEST->HIPS ik=1.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00115,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00137,
+    "value_after": 2
+   },
+   "HIPS->WORLD ik=1.0": {
+    "hand_mm": 0.0,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00095,
+    "value_after": 0
+   },
+   "HIPS->CHEST ik=1.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00062,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00107,
+    "value_after": 1
+   },
+   "WORLD->CHEST ik=0.5": {
+    "hand_mm": 0.00053,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00107,
+    "value_after": 1
+   },
+   "WORLD->HIPS ik=0.5": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00055,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00107,
+    "value_after": 2
+   },
+   "CHEST->WORLD ik=0.5": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00048,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00107,
+    "value_after": 0
+   },
+   "CHEST->HIPS ik=0.5": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00104,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00109,
+    "value_after": 2
+   },
+   "HIPS->WORLD ik=0.5": {
+    "hand_mm": 0.0,
+    "hand_deg": 0.0,
+    "deform_mm": 7e-05,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00095,
+    "value_after": 0
+   },
+   "HIPS->CHEST ik=0.5": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.00024,
+    "deform_deg": 0.0,
+    "verts_mm": 0.00107,
+    "value_after": 1
+   },
+   "WORLD->CHEST ik=0.0": {
+    "hand_mm": 0.00053,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.0,
+    "value_after": 1
+   },
+   "WORLD->HIPS ik=0.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.0,
+    "value_after": 2
+   },
+   "CHEST->WORLD ik=0.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.0,
+    "value_after": 0
+   },
+   "CHEST->HIPS ik=0.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.0,
+    "value_after": 2
+   },
+   "HIPS->WORLD ik=0.0": {
+    "hand_mm": 0.0,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.0,
+    "value_after": 0
+   },
+   "HIPS->CHEST ik=0.0": {
+    "hand_mm": 0.00107,
+    "hand_deg": 0.0,
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "verts_mm": 0.0,
+    "value_after": 1
+   }
+  },
+  "E_switch_and_snap": {
+   "IK pose above head -> FK": {
+    "mm": 0.00013,
+    "deg": 0.0,
+    "verts_mm": 0.00096,
+    "mm_1m_lever": 0.0004,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00031,
+     0.0
+    ]
+   },
+   "FK twisted pose -> IK": {
+    "mm": 0.01457,
+    "deg": 32.3234,
+    "verts_mm": 31.61201,
+    "mm_1m_lever": 0.06248,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 32.323,
+     "DEF-upper_arm.twist.L": 14.823,
+     "DEF-forearm.L": 4.404,
+     "DEF-forearm.twist.L": 2.457
+    },
+    "operator_reported": [
+     9e-05,
+     0.0
+    ]
+   },
+   "half blend (ik 0.5) -> FK": {
+    "mm": 44.9327,
+    "deg": 0.0,
+    "verts_mm": 44.93295,
+    "mm_1m_lever": 44.93276,
+    "per_bone_deg": {},
+    "operator_reported": [
+     44.93257,
+     0.0
+    ]
+   },
+   "half blend (ik 0.5) -> IK": {
+    "mm": 243.51072,
+    "deg": 39.8704,
+    "verts_mm": 317.03717,
+    "mm_1m_lever": 850.48039,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 25.775,
+     "DEF-upper_arm.twist.L": 25.819,
+     "DEF-forearm.L": 26.752,
+     "DEF-forearm.twist.L": 26.981,
+     "DEF-hand.L": 39.87
+    },
+    "operator_reported": [
+     0.0004,
+     0.0
+    ]
+   },
+   "already IK -> IK (pose from IK)": {
+    "mm": 437.04907,
+    "deg": 60.0,
+    "verts_mm": 471.50544,
+    "mm_1m_lever": 1224.56984,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 59.284,
+     "DEF-upper_arm.twist.L": 59.284,
+     "DEF-forearm.L": 59.284,
+     "DEF-forearm.twist.L": 52.873,
+     "DEF-hand.L": 60.0
+    },
+    "operator_reported": [
+     0.00043,
+     0.0
+    ]
+   }
+  },
+  "F_autokey_in_animation": {
+   "IK pose, Switch to FK at frame 10": {
+    "keyed_by_operator": [
+     "pose.bones[\"fk_upper_arm.L\"].rotation_euler",
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     "pose.bones[\"fk_hand.L\"].rotation_euler",
+     "pose.bones[\"ik_hand.L\"][\"ik\"]"
+    ],
+    "switch_frame_residual": 0.00049,
+    "frame_deform_mm": {
+     "1": 0.0,
+     "2": 11.13996,
+     "3": 37.25577,
+     "4": 65.29881,
+     "5": 83.31607,
+     "6": 84.02944,
+     "7": 66.92255,
+     "8": 38.68966,
+     "9": 11.67285,
+     "10": 0.00013,
+     "11": 0.00013,
+     "12": 0.00013,
+     "13": 0.00013,
+     "14": 0.00013,
+     "15": 0.00013,
+     "16": 0.00013,
+     "17": 0.00013,
+     "18": 0.00013,
+     "19": 0.00013,
+     "20": 0.00013
+    },
+    "frame_verts_mm": {
+     "1": 0.0,
+     "2": 12.12555,
+     "3": 40.57778,
+     "4": 71.25306,
+     "5": 91.24343,
+     "6": 92.51588,
+     "7": 74.13999,
+     "8": 43.11534,
+     "9": 13.06458,
+     "10": 0.00098,
+     "11": 0.00098,
+     "12": 0.00098,
+     "13": 0.00098,
+     "14": 0.00098,
+     "15": 0.00098,
+     "16": 0.00098,
+     "17": 0.00098,
+     "18": 0.00098,
+     "19": 0.00098,
+     "20": 0.00098
+    },
+    "worst_frame": 6,
+    "worst_verts_mm": 92.51588,
+    "fcurves": 56,
+    "data_paths_all_pose_bones": true,
+    "armature_data_animated": false,
+    "mesh_animated": false,
+    "actions": [
+     "ArmAction"
+    ],
+    "interp_of_switch_props": {
+     "pose.bones[\"ik_hand.L\"][\"ik\"]": [
+      "BEZIER",
+      "BEZIER"
+     ],
+     "pose.bones[\"ik_hand.L\"][\"parent\"]": [
+      "CONSTANT"
+     ]
+    }
+   },
+   "torso posed, parent World->Chest at frame 10": {
+    "keyed_by_operator": [
+     "pose.bones[\"ik_hand.L\"][\"parent\"]",
+     "pose.bones[\"ik_hand.L\"].location",
+     "pose.bones[\"ik_hand.L\"].rotation_euler"
+    ],
+    "switch_frame_residual": 0.00086,
+    "frame_deform_mm": {
+     "1": 0.0,
+     "2": 10.80657,
+     "3": 39.31791,
+     "4": 79.24391,
+     "5": 124.1934,
+     "6": 168.41066,
+     "7": 207.37492,
+     "8": 237.91097,
+     "9": 257.77628,
+     "10": 0.00086,
+     "11": 0.00086,
+     "12": 0.00086,
+     "13": 0.00086,
+     "14": 0.00086,
+     "15": 0.00086,
+     "16": 0.00086,
+     "17": 0.00086,
+     "18": 0.00086,
+     "19": 0.00086,
+     "20": 0.00086
+    },
+    "frame_verts_mm": {
+     "1": 0.0,
+     "2": 13.11308,
+     "3": 47.80857,
+     "4": 96.66719,
+     "5": 152.11477,
+     "6": 207.18469,
+     "7": 256.19544,
+     "8": 294.94161,
+     "9": 320.31012,
+     "10": 0.00153,
+     "11": 0.00153,
+     "12": 0.00153,
+     "13": 0.00153,
+     "14": 0.00153,
+     "15": 0.00153,
+     "16": 0.00153,
+     "17": 0.00153,
+     "18": 0.00153,
+     "19": 0.00153,
+     "20": 0.00153
+    },
+    "worst_frame": 9,
+    "worst_verts_mm": 320.31012,
+    "fcurves": 56,
+    "data_paths_all_pose_bones": true,
+    "armature_data_animated": false,
+    "mesh_animated": false,
+    "actions": [
+     "ArmAction",
+     "ArmAction.001"
+    ],
+    "interp_of_switch_props": {
+     "pose.bones[\"ik_hand.L\"][\"ik\"]": [
+      "BEZIER"
+     ],
+     "pose.bones[\"ik_hand.L\"][\"parent\"]": [
+      "CONSTANT",
+      "CONSTANT"
+     ]
+    }
+   }
+  },
+  "G_active_bone": {
+   "ik_hand.L": {
+    "polls": {
+     "snap_ik_to_fk": true,
+     "snap_fk_to_ik": true,
+     "switch_ikfk": true,
+     "switch_parent": true
+    },
+    "space_items": [
+     [
+      "WORLD",
+      "World",
+      0
+     ],
+     [
+      "CHEST",
+      "Chest",
+      1
+     ],
+     [
+      "HIPS",
+      "Hips",
+      2
+     ]
+    ],
+    "panel": [
+     [
+      "prop",
+      "[\"ik\"]",
+      "IK (1) / FK (0)"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_ik_to_fk",
+      null,
+      "BONE_DATA"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_fk_to_ik",
+      null,
+      "CON_KINEMATIC"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to FK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to IK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "menu",
+      "bfa_rig.switch_parent",
+      "Parent: Chest",
+      "CON_ARMATURE"
+     ]
+    ],
+    "switch_parent_HIPS": "{'FINISHED'}",
+    "after_switch_parent": {
+     "parent": 2,
+     "hand_mm": 0.0007
+    },
+    "switch_ikfk_FK": "{'FINISHED'}"
+   },
+   "fk_forearm.L": {
+    "polls": {
+     "snap_ik_to_fk": true,
+     "snap_fk_to_ik": true,
+     "switch_ikfk": true,
+     "switch_parent": true
+    },
+    "space_items": [
+     [
+      "0",
+      "0",
+      0
+     ]
+    ],
+    "panel": [
+     [
+      "prop",
+      "[\"ik\"]",
+      "IK (1) / FK (0)"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_ik_to_fk",
+      null,
+      "BONE_DATA"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_fk_to_ik",
+      null,
+      "CON_KINEMATIC"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to FK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to IK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "menu",
+      "bfa_rig.switch_parent",
+      "Parent: ?",
+      "CON_ARMATURE"
+     ]
+    ],
+    "switch_parent_HIPS": "error: TypeError('Converting py args to operator properties: enum \"HIPS\" not found in (\\'0\\')')",
+    "after_switch_parent": {
+     "parent": 1,
+     "hand_mm": 0.0
+    },
+    "switch_ikfk_FK": "{'FINISHED'}"
+   },
+   "ik_arm_pole.L": {
+    "polls": {
+     "snap_ik_to_fk": true,
+     "snap_fk_to_ik": true,
+     "switch_ikfk": true,
+     "switch_parent": true
+    },
+    "space_items": [
+     [
+      "0",
+      "0",
+      0
+     ]
+    ],
+    "panel": [
+     [
+      "prop",
+      "[\"ik\"]",
+      "IK (1) / FK (0)"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_ik_to_fk",
+      null,
+      "BONE_DATA"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_fk_to_ik",
+      null,
+      "CON_KINEMATIC"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to FK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to IK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "menu",
+      "bfa_rig.switch_parent",
+      "Parent: ?",
+      "CON_ARMATURE"
+     ]
+    ],
+    "switch_parent_HIPS": "error: TypeError('Converting py args to operator properties: enum \"HIPS\" not found in (\\'0\\')')",
+    "after_switch_parent": {
+     "parent": 1,
+     "hand_mm": 0.0
+    },
+    "switch_ikfk_FK": "{'FINISHED'}"
+   },
+   "root": {
+    "polls": {
+     "snap_ik_to_fk": true,
+     "snap_fk_to_ik": true,
+     "switch_ikfk": true,
+     "switch_parent": true
+    },
+    "space_items": [
+     [
+      "0",
+      "0",
+      0
+     ]
+    ],
+    "panel": [
+     [
+      "prop",
+      "[\"ik\"]",
+      "IK (1) / FK (0)"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_ik_to_fk",
+      null,
+      "BONE_DATA"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_fk_to_ik",
+      null,
+      "CON_KINEMATIC"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to FK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to IK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "menu",
+      "bfa_rig.switch_parent",
+      "Parent: ?",
+      "CON_ARMATURE"
+     ]
+    ],
+    "switch_parent_HIPS": "error: TypeError('Converting py args to operator properties: enum \"HIPS\" not found in (\\'0\\')')",
+    "after_switch_parent": {
+     "parent": 1,
+     "hand_mm": 0.0
+    },
+    "switch_ikfk_FK": "{'FINISHED'}"
+   },
+   "spine_2": {
+    "polls": {
+     "snap_ik_to_fk": true,
+     "snap_fk_to_ik": true,
+     "switch_ikfk": true,
+     "switch_parent": false
+    },
+    "space_items": [
+     [
+      "0",
+      "0",
+      0
+     ]
+    ],
+    "panel": [],
+    "switch_parent_HIPS": "error: RuntimeError('Operator bpy.ops.bfa_rig.switch_parent.poll() failed, context is incorrect')",
+    "after_switch_parent": {
+     "parent": 1,
+     "hand_mm": 0.0
+    },
+    "switch_ikfk_FK": "error: RuntimeError('Error: Python: Traceback (most recent call last):\\n  File \"<work>/7179_arm_noscript/code\\\\bfa_rig_ops.py\", line 266, in execute\\n    pb, path, fk_val,"
+   },
+   "DEF-hand.L": {
+    "polls": {
+     "snap_ik_to_fk": true,
+     "snap_fk_to_ik": true,
+     "switch_ikfk": true,
+     "switch_parent": true
+    },
+    "space_items": [
+     [
+      "0",
+      "0",
+      0
+     ]
+    ],
+    "panel": [
+     [
+      "prop",
+      "[\"ik\"]",
+      "IK (1) / FK (0)"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_ik_to_fk",
+      null,
+      "BONE_DATA"
+     ],
+     [
+      "operator",
+      "bfa_rig.snap_fk_to_ik",
+      null,
+      "CON_KINEMATIC"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to FK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "operator",
+      "bfa_rig.switch_ikfk",
+      "Switch to IK (keep pose)",
+      "SNAP_ON"
+     ],
+     [
+      "menu",
+      "bfa_rig.switch_parent",
+      "Parent: ?",
+      "CON_ARMATURE"
+     ]
+    ],
+    "switch_parent_HIPS": "error: TypeError('Converting py args to operator properties: enum \"HIPS\" not found in (\\'0\\')')",
+    "after_switch_parent": {
+     "parent": 1,
+     "hand_mm": 0.0
+    },
+    "switch_ikfk_FK": "{'FINISHED'}"
+   }
+  },
+  "J_object_transform": {
+   "object turned 90 deg Z, scale 1.5: FK->IK bend": {
+    "mm": 0.01105,
+    "deg": 0.0,
+    "verts_mm": 0.01736,
+    "mm_1m_lever": 0.04603,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00025,
+     0.0
+    ]
+   },
+   "object turned 90 deg Z, scale 1.5: FK->IK elbow straight": {
+    "mm": 13.82695,
+    "deg": 77.1178,
+    "verts_mm": 110.59333,
+    "mm_1m_lever": 57.13707,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 77.098,
+     "DEF-upper_arm.twist.L": 77.098,
+     "DEF-forearm.L": 77.118,
+     "DEF-forearm.twist.L": 38.668
+    },
+    "operator_reported": [
+     0.0002,
+     0.0
+    ]
+   },
+   "object turned 90 deg Z, scale 1.5: FK->IK elbow 0.5 deg": {
+    "mm": 12.73235,
+    "deg": 3.1658,
+    "verts_mm": 19.16959,
+    "mm_1m_lever": 52.61382,
+    "per_bone_deg": {
+     "DEF-upper_arm.L": 2.65,
+     "DEF-upper_arm.twist.L": 2.65,
+     "DEF-forearm.L": 3.166,
+     "DEF-forearm.twist.L": 3.166
+    },
+    "operator_reported": [
+     0.00021,
+     0.0
+    ]
+   },
+   "object turned 90 deg Z, scale 1.5: IK->FK above head": {
+    "mm": 0.00039,
+    "deg": 0.0,
+    "verts_mm": 0.00197,
+    "mm_1m_lever": 0.0008,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00036,
+     0.0
+    ]
+   }
+  },
+  "H_renamed": {
+   "drivers_after_rename": [
+    {
+     "path": "pose.bones[\"x471325\"].constraints[\"IKFK\"].influence",
+     "resolves": true,
+     "valid": true,
+     "var": "pose.bones[\"x098418\"][\"ik\"]"
+    },
+    {
+     "path": "pose.bones[\"x683244\"].constraints[\"IKFK\"].influence",
+     "resolves": true,
+     "valid": true,
+     "var": "pose.bones[\"x098418\"][\"ik\"]"
+    },
+    {
+     "path": "pose.bones[\"x827036\"].constraints[\"IKFK\"].influence",
+     "resolves": true,
+     "valid": true,
+     "var": "pose.bones[\"x098418\"][\"ik\"]"
+    },
+    {
+     "path": "pose.bones[\"x098418\"].constraints[\"parent_switch\"].targets[0].weight",
+     "resolves": true,
+     "valid": true,
+     "var": "pose.bones[\"x098418\"][\"parent\"]"
+    },
+    {
+     "path": "pose.bones[\"x098418\"].constraints[\"parent_switch\"].targets[1].weight",
+     "resolves": true,
+     "valid": true,
+     "var": "pose.bones[\"x098418\"][\"parent\"]"
+    },
+    {
+     "path": "pose.bones[\"x098418\"].constraints[\"parent_switch\"].targets[2].weight",
+     "resolves": true,
+     "valid": true,
+     "var": "pose.bones[\"x098418\"][\"parent\"]"
+    }
+   ],
+   "FK->IK bend": {
+    "mm": 0.01143,
+    "deg": 0.0,
+    "verts_mm": 0.01221,
+    "mm_1m_lever": 0.04738,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.0004,
+     0.0
+    ]
+   },
+   "IK->FK above head": {
+    "mm": 0.00013,
+    "deg": 0.0,
+    "verts_mm": 0.00096,
+    "mm_1m_lever": 0.0004,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00031,
+     0.0
+    ]
+   },
+   "switch to FK": {
+    "mm": 0.00013,
+    "deg": 0.0,
+    "verts_mm": 0.00096,
+    "mm_1m_lever": 0.0004,
+    "per_bone_deg": {},
+    "operator_reported": [
+     0.00031,
+     0.0
+    ]
+   },
+   "parent World->Chest": {
+    "hand_mm": 0.00053,
+    "deform": {
+     "mm": 0.0,
+     "deg": 0.0,
+     "verts_mm": 0.00095,
+     "mm_1m_lever": 0.00017,
+     "per_bone_deg": {}
+    },
+    "value": 1,
+    "weights": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "I_zero_file": {
+   "description_switch_present": false,
+   "ik_hand_props": [],
+   "snap_ik_to_fk": "({'FINISHED'}, {'op': 'snap_ik_to_fk', 'residual_mm': 0.0004576045675385161, 'residual_deg': 0.0, 'keyed': []})",
+   "snap_fk_to_ik": "({'FINISHED'}, {'op': 'snap_fk_to_ik', 'residual_mm': 4.190951585769653e-06, 'residual_deg': 0.0, 'keyed': []})",
+   "switch_ikfk": "error: RuntimeError('Error: Python: Traceback (most recent call last):\\n  File \"<work>/7179_arm_noscript/code\\\\bfa_rig_ops.py\", line 266, in execute\\n    pb, path, fk_val,",
+   "switch_parent": "error: RuntimeError('Operator bpy.ops.bfa_rig.switch_parent.poll() failed, context is incorrect')"
+  },
+  "K_register": {
+   "after_unregister": {
+    "ops": [],
+    "panel": false
+   },
+   "after_register_again": {
+    "ops": [
+     "snap_fk_to_ik",
+     "snap_ik_to_fk",
+     "switch_ikfk",
+     "switch_parent"
+    ],
+    "panel": true
+   }
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "armature": "Arm",
+ "bones": 17,
+ "deform": 8,
+ "constraints": 10,
+ "parents_free": {
+  "max": 3,
+  "median": 2.0,
+  "over4": 0,
+  "deform_count": 8,
+  "worst_bone": "DEF-upper_arm.twist.L",
+  "worst_path": "DEF-upper_arm.twist.L -COPY_ROTATION:twist(1)-> DEF-forearm.L -parent(0)-> DEF-upper_arm.L -COPY_TRANSFORMS:IKFK(1)-> ik_upper_arm.L -IK:IK(chain)(1)-> ik_hand.L",
+  "any_bone_max": [
+   3,
+   "DEF-upper_arm.twist.L"
+  ],
+  "per_deform": {
+   "spine_1": 0,
+   "spine_2": 0,
+   "spine_3": 0,
+   "DEF-upper_arm.L": 2,
+   "DEF-upper_arm.twist.L": 3,
+   "DEF-forearm.L": 2,
+   "DEF-forearm.twist.L": 3,
+   "DEF-hand.L": 2
+  },
+  "cycles": []
+ },
+ "drivers": 3,
+ "parents_free_bbone_handles_count": {
+  "max": 3,
+  "median": 2.0,
+  "over4": 0,
+  "deform_count": 8,
+  "worst_bone": "DEF-upper_arm.twist.L",
+  "worst_path": "DEF-upper_arm.twist.L -COPY_ROTATION:twist(1)-> DEF-forearm.L -parent(0)-> DEF-upper_arm.L -COPY_TRANSFORMS:IKFK(1)-> ik_upper_arm.L -IK:IK(chain)(1)-> ik_hand.L",
+  "any_bone_max": [
+   3,
+   "DEF-upper_arm.twist.L"
+  ],
+  "per_deform": {
+   "spine_1": 0,
+   "spine_2": 0,
+   "spine_3": 0,
+   "DEF-upper_arm.L": 2,
+   "DEF-upper_arm.twist.L": 3,
+   "DEF-forearm.L": 2,
+   "DEF-forearm.twist.L": 3,
+   "DEF-hand.L": 2
+  },
+  "cycles": []
+ }
+}

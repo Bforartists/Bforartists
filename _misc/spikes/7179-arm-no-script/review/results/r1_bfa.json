@@ -1,0 +1,379 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "arm_noscript.blend",
+ "autoexec_fail": false,
+ "autoexec_fail_message": "",
+ "pref_auto_run": false,
+ "texts": 0,
+ "actions": 0,
+ "objects": [
+  "Arm",
+  "Arm mesh"
+ ],
+ "custom_shapes": 0,
+ "drivers": [
+  {
+   "owner": "Arm",
+   "path": "pose.bones[\"DEF-upper_arm.L\"].constraints[\"IKFK\"].influence",
+   "type": "SUM",
+   "expression": "1.0",
+   "is_valid": true,
+   "is_simple_expression": false,
+   "variables": [
+    [
+     "v",
+     "SINGLE_PROP",
+     "pose.bones[\"ik_hand.L\"][\"ik\"]",
+     true
+    ]
+   ],
+   "vars_have_target": true,
+   "path_resolves": true
+  },
+  {
+   "owner": "Arm",
+   "path": "pose.bones[\"DEF-forearm.L\"].constraints[\"IKFK\"].influence",
+   "type": "SUM",
+   "expression": "1.0",
+   "is_valid": true,
+   "is_simple_expression": false,
+   "variables": [
+    [
+     "v",
+     "SINGLE_PROP",
+     "pose.bones[\"ik_hand.L\"][\"ik\"]",
+     true
+    ]
+   ],
+   "vars_have_target": true,
+   "path_resolves": true
+  },
+  {
+   "owner": "Arm",
+   "path": "pose.bones[\"DEF-hand.L\"].constraints[\"IKFK\"].influence",
+   "type": "SUM",
+   "expression": "1.0",
+   "is_valid": true,
+   "is_simple_expression": false,
+   "variables": [
+    [
+     "v",
+     "SINGLE_PROP",
+     "pose.bones[\"ik_hand.L\"][\"ik\"]",
+     true
+    ]
+   ],
+   "vars_have_target": true,
+   "path_resolves": true
+  },
+  {
+   "owner": "Arm",
+   "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[0].weight",
+   "type": "SCRIPTED",
+   "expression": "clamp(1 - abs(v - 0))",
+   "is_valid": true,
+   "is_simple_expression": true,
+   "variables": [
+    [
+     "v",
+     "SINGLE_PROP",
+     "pose.bones[\"ik_hand.L\"][\"parent\"]",
+     true
+    ]
+   ],
+   "vars_have_target": true,
+   "path_resolves": true
+  },
+  {
+   "owner": "Arm",
+   "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[1].weight",
+   "type": "SCRIPTED",
+   "expression": "clamp(1 - abs(v - 1))",
+   "is_valid": true,
+   "is_simple_expression": true,
+   "variables": [
+    [
+     "v",
+     "SINGLE_PROP",
+     "pose.bones[\"ik_hand.L\"][\"parent\"]",
+     true
+    ]
+   ],
+   "vars_have_target": true,
+   "path_resolves": true
+  },
+  {
+   "owner": "Arm",
+   "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[2].weight",
+   "type": "SCRIPTED",
+   "expression": "clamp(1 - abs(v - 2))",
+   "is_valid": true,
+   "is_simple_expression": true,
+   "variables": [
+    [
+     "v",
+     "SINGLE_PROP",
+     "pose.bones[\"ik_hand.L\"][\"parent\"]",
+     true
+    ]
+   ],
+   "vars_have_target": true,
+   "path_resolves": true
+  }
+ ],
+ "drivers_all_valid": true,
+ "scripted_all_simple": true,
+ "parent_ui": {
+  "subtype": "NONE",
+  "description": "IK hand space: World, Chest or Hips",
+  "min": 0,
+  "max": 2,
+  "soft_min": 0,
+  "soft_max": 2,
+  "step": 1,
+  "default": 0,
+  "items": [
+   [
+    "WORLD",
+    "World",
+    "",
+    0,
+    0
+   ],
+   [
+    "CHEST",
+    "Chest",
+    "",
+    0,
+    1
+   ],
+   [
+    "HIPS",
+    "Hips",
+    "",
+    0,
+    2
+   ]
+  ]
+ },
+ "ik_ui": {
+  "subtype": "NONE",
+  "description": "IK/FK slider, 1 = IK, 0 = FK",
+  "min": 0.0,
+  "max": 1.0,
+  "soft_min": 0.0,
+  "soft_max": 1.0,
+  "step": 1.0,
+  "precision": 3,
+  "default": 0.0
+ },
+ "parent_rna_value": "WORLD",
+ "ik_rna_value": 1.0,
+ "custom_props_panel_pose_mode": [
+  [
+   "operator",
+   "wm.properties_add",
+   "New",
+   "ADD"
+  ],
+  [
+   "label",
+   "ik",
+   null
+  ],
+  [
+   "prop",
+   "[\"ik\"]",
+   "",
+   null
+  ],
+  [
+   "operator",
+   "wm.properties_edit",
+   "",
+   "PREFERENCES"
+  ],
+  [
+   "operator",
+   "wm.properties_remove",
+   "",
+   "X"
+  ],
+  [
+   "label",
+   "parent",
+   null
+  ],
+  [
+   "prop",
+   "[\"parent\"]",
+   "",
+   null
+  ],
+  [
+   "operator",
+   "wm.properties_edit",
+   "",
+   "PREFERENCES"
+  ],
+  [
+   "operator",
+   "wm.properties_remove",
+   "",
+   "X"
+  ]
+ ],
+ "custom_props_panel_object_mode_bone": [
+  [
+   "label",
+   "bfa_rig_deform",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_deform\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_follow_bone",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_follow_bone\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_follow_path",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_follow_path\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_id",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_id\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_id_name",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_id_name\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_ik_target",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_ik_target\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_index",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_index\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_joint",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_joint\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_mode",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_mode\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_part",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_part\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_prov",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_prov\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_role",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_role\"]",
+   "",
+   null
+  ],
+  [
+   "label",
+   "bfa_rig_takes",
+   null
+  ],
+  [
+   "prop",
+   "[\"bfa_rig_takes\"]",
+   "",
+   null
+  ]
+ ],
+ "description": {
+  "ids": 15,
+  "bone_ids": 13,
+  "part_ids": 2,
+  "duplicates": [],
+  "refs": 21,
+  "unresolved": []
+ }
+}

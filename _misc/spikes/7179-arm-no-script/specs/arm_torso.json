@@ -1,0 +1,41 @@
+{
+ "subject": "arm_torso",
+ "armature_name": "Arm",
+ "source": {"rig_prefix": "RIG ", "mesh_prefix": "RGF"},
+ "doc": "Left arm of the light biped on a torso stand: spine (3 FK bones) + arm_L. Landmarks from the deform bones of the Rigify split file.",
+ "parts": [
+  {
+   "id": "spine",
+   "recipe": "recipes/spine.json",
+   "landmarks": {
+    "p0": "head('DEF-spine')",
+    "p1": "tail('DEF-spine.001')",
+    "p2": "tail('DEF-spine.002')",
+    "p3": "tail('DEF-spine.003')"
+   },
+   "sockets": {"base": "root"}
+  },
+  {
+   "id": "arm_L",
+   "recipe": "recipes/arm.json",
+   "suffix": ".L",
+   "S": "L",
+   "landmarks": {
+    "shoulder": "head('DEF-upper_arm.L')",
+    "elbow": "head('DEF-forearm.L')",
+    "wrist": "head('DEF-hand.L')",
+    "hand_tip": "tail('DEF-hand.L')"
+   },
+   "sockets": {"shoulder": "spine_3"}
+  }
+ ],
+ "mesh": {
+  "mode": "cut",
+  "threshold": 0.5,
+  "groups": [
+   "DEF-spine", "DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-spine.004", "DEF-spine.005", "DEF-spine.006",
+   "DEF-shoulder.L", "DEF-upper_arm.L", "DEF-upper_arm.L.001", "DEF-forearm.L", "DEF-forearm.L.001", "DEF-hand.L"
+  ]
+ },
+ "description": {"body": "root"}
+}
