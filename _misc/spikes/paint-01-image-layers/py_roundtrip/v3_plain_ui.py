@@ -53,12 +53,13 @@ def gen():
     flat = layered
     yield 0.5
     kinds = {"none": None, "plain": plain, "layered": flat}
-    for ui_mode, mode in (('VIEW', 'VIEW'), ('PAINT', 'PAINT'), ('VIEW', 'UV'), ('MASK', 'MASK')):
-        try:
-            if mode in ('VIEW', 'PAINT', 'UV', 'MASK'):
-                sd.ui_mode = mode if mode in ('VIEW', 'PAINT', 'MASK', 'UV') else 'VIEW'
-        except (TypeError, AttributeError):
-            pass
+    for mode in ('VIEW', 'PAINT', 'UV', 'MASK'):
+        ui_mode = mode
+        # Fix round 8 (item 16): the real way to reach the UV editor mode is `SpaceImageEditor.mode` (the enum of the editor
+        # itself: VIEW, PAINT, MASK, UV), not `ui_mode` (which has no 'UV' item and raised a TypeError that was swallowed, so the
+        # UV row of the matrix was never tested). The mode is asserted, an error is not hidden.
+        sd.mode = mode
+        T.check("the editor is in mode %s" % mode, sd.mode == mode, sd.mode)
         for kind, img in kinds.items():
             sd.image = img
             yield 0.2
@@ -77,7 +78,7 @@ def gen():
             if kind == "layered" and mode in ('VIEW', 'PAINT'):
                 T.check("mode %s / layered: Layers and Layer tab panels show (%s)" % (mode, on), len(on) >= 3)
     # screenshots: same editor layered -> plain -> layered; the sidebar active tab falls back
-    sd.ui_mode = 'PAINT'
+    sd.mode = 'PAINT'
     sd.show_region_ui = True
     sd.image = flat
     yield 0.6

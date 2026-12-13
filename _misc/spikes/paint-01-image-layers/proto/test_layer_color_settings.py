@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Bforartists Contributors
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Round 12: Color Space, Alpha and View as Render of a layered image (`image.bfa_layers.colorspace / alpha_mode /
-view_as_render`), applied to the flat AND every layer image, one layer undo step, pixel values never touched.
+"""Round 12 (fix round 8 item 8: Alpha removed): Color Space and View as Render of a layered image (`image.bfa_layers.colorspace /
+view_as_render`; there is no `alpha_mode` property any more, the Alpha setting did nothing in the layered picture), applied to the flat AND every layer image, one layer undo step, pixel values never touched.
 
  * the enum lists are the Image's own (identical identifiers)
  * setting each property changes the flat and every layer image; the pixel values of the flat and of every layer are exactly
@@ -10,7 +10,7 @@ view_as_render`), applied to the flat AND every layer image, one layer undo step
  * a non-sRGB Color Space changes what the flat DISPLAYS (Image.save_render with the Standard view transform, compared with
    the expected sRGB encoding) and the displayed result returns exactly when the space is set back
  * new layers inherit (New Layer, Duplicate, Add Image as Layer, the Paint Over reference + paint pair)
- * float paintings: Alpha is not editable (always Premultiplied), Color Space and View as Render work
+ * float paintings: Color Space and View as Render work; new layers inherit the Image's alpha mode
 
 Run (windowed, the undo steps need a window):
     bforartists.exe --factory-startup --enable-event-simulate --python test_layer_color_settings.py   (env FLOAT=0|1)"""
@@ -96,10 +96,8 @@ def gen():
     # ---- the lists are the Image's own
     img_cs = [i.identifier for i in flat.colorspace_settings.bl_rna.properties["name"].enum_items]
     my_cs = [i.identifier for i in layers.bl_rna.properties["colorspace"].enum_items]
-    img_al = [i.identifier for i in flat.bl_rna.properties["alpha_mode"].enum_items]
-    my_al = [i.identifier for i in layers.bl_rna.properties["alpha_mode"].enum_items]
     T.check("Color Space list = the Image's own (%d entries)" % len(img_cs), img_cs == my_cs and len(my_cs) > 3, "%s vs %s" % (img_cs[:4], my_cs[:4]))
-    T.check("Alpha list = the Image's own %s" % my_al, img_al == my_al and len(my_al) == 4)
+    T.check("there is no Alpha property on Image.bfa_layers (the control was removed, item 8)", "alpha_mode" not in layers.bl_rna.properties.keys())
 
     ims = all_images(flat)
     T.check("3 layers + the flat = 4 images", len(ims) == 4, [i.name for i in ims])
@@ -155,36 +153,9 @@ def gen():
     T.check("set back: every image has %s again, displayed result exactly the start one" % default_cs,
             all(i.colorspace_settings.name == default_cs for i in all_images(flat)) and bool((displayed(flat, "back") == shown0).all()))
 
-    # ---- Alpha
-    if FLT:
-        try:
-            layers.alpha_mode = 'STRAIGHT'
-            raised = False
-        except Exception:
-            raised = True
-        T.check("float painting: Alpha is not editable (always Premultiplied)", raised and all(i.alpha_mode == 'PREMUL' for i in all_images(flat)), flat.alpha_mode)
-        alpha_target = 'PREMUL'
-    else:
-        alpha_target = 'PREMUL'
-        n0 = len(names())
-        layers.alpha_mode = alpha_target
-        yield 0.4
-        T.check("Alpha = Premultiplied on the flat and every layer image", layers.alpha_mode == alpha_target and all(i.alpha_mode == alpha_target for i in all_images(flat)),
-                [i.alpha_mode for i in all_images(flat)])
-        T.check("Alpha: colour space and View as Render untouched", all(i.colorspace_settings.name == default_cs and not i.use_view_as_render for i in all_images(flat)))
-        refresh()
-        T.check("Alpha: pixel values exactly unchanged", same_pixels(pixels_of(flat), px0))
-        T.check("Alpha: one visible undo step", len(names()) == n0 + 1, "%d -> %d" % (n0, len(names())))
-        undo()
-        yield 0.4
-        flat = bpy.data.images["col"]      # an undo step reloads the datablocks
-        layers = flat.bfa_layers
-        T.check("Alpha undo: every image Straight again, pixels exact", all(i.alpha_mode == 'STRAIGHT' for i in all_images(flat)) and same_pixels(pixels_of(flat), px0))
-        redo()
-        yield 0.4
-        flat = bpy.data.images["col"]      # an undo step reloads the datablocks
-        layers = flat.bfa_layers
-        T.check("Alpha redo: every image Premultiplied again, pixels exact", all(i.alpha_mode == 'PREMUL' for i in all_images(flat)) and same_pixels(pixels_of(flat), px0))
+    # ---- Alpha: no control; the alpha mode of the images is untouched by colour changes
+    alpha_target = flat.alpha_mode
+    T.check("Alpha: every image keeps its alpha mode (%s) through the colour space changes" % alpha_target, all(i.alpha_mode == alpha_target for i in all_images(flat)), [i.alpha_mode for i in all_images(flat)])
 
     # ---- View as Render
     n0 = len(names())

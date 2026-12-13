@@ -220,6 +220,20 @@ class EntryViewItem : public AbstractTreeViewItem {
 
   void set_selected(const bContext &C, const bool select) override
   {
+    /* BFA - paint layers (fix round 8, range select): a Shift+click range visits every row of the tree, also the rows of a
+     * COLLAPSED group, which the user cannot see. Selecting those would make "Merge Selected" (and every other action on
+     * the selection) take hidden rows one by one. A collapsed group inside a range counts as the group: the group row is
+     * selected (it is visible) and acts once, with all its layers (#selection_roots lets a selected group cover its
+     * children). So a row with a collapsed ancestor is never SELECTED by the range or by a click; clearing still reaches it.
+     * Lost if reverted: Merge Selected after a range over a collapsed group merges the hidden layers too. */
+    if (select) {
+      for (AbstractTreeViewItem *p = const_cast<EntryViewItem *>(this)->get_parent(); p != nullptr; p = p->get_parent()) {
+        if (p->is_collapsed()) {
+          return;
+        }
+      }
+    }
+    /* BFA - end */
     AbstractViewItem::set_selected(C, select);
     PointerRNA ptr = layer_pointer(*info_.image, info_.index);
     if (RNA_boolean_get(&ptr, "select") != select) {

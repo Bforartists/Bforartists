@@ -9,7 +9,7 @@ import bpy
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TMP = r"D:\bfa_wt\paint-spike\tmp_roundtrip"
+TMP = os.environ.get("BFA_TEST_OUT", r"D:\bfa_wt\paint-spike\tmp_roundtrip")
 os.makedirs(TMP, exist_ok=True)
 os.environ["BFA_SPIKE_TMP"] = TMP
 sys.path.insert(0, HERE)

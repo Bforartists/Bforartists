@@ -17,6 +17,11 @@ def sel(flat):
     return [i for i, l in enumerate(flat.bfa_layers.layers) if l.select]
 
 
+def eff(flat):
+    """What the operators act on: the selected rows plus the active one (the active layer counts as selected)."""
+    return set(sel(flat)) | {flat.bfa_layers.active_index}
+
+
 def mclick(x, y, ctrl=False, shift=False):
     win = S["win"]
     win.event_simulate(type='MOUSEMOVE', value='NOTHING', x=x, y=y + 1)
@@ -67,18 +72,21 @@ def gen():
         yield from mclick(x, yy)
         print('DBG click', yy, 'active', flat.bfa_layers.active_index, 'sel', sel(flat))
     yield from mclick(x, ys[1])
-    T.check("click: only layer 1 selected and active (%s, active %d)" % (sel(flat), flat.bfa_layers.active_index), sel(flat) in ([1], []) and flat.bfa_layers.active_index == 1)
+    T.check("click: only layer 1 selected and active (%s, active %d)" % (sel(flat), flat.bfa_layers.active_index),
+            flat.bfa_layers.active_index == 1 and eff(flat) == {1})
     yield from mclick(x, ys[3], ctrl=True)
     s = sel(flat)
-    T.check("Ctrl+click layer 3 adds it (%s)" % s, 3 in s and (1 in s or flat.bfa_layers.active_index == 1 or True))
+    # Fix round 8 (item 16): was `3 in s and (... or True)`, which could not fail. Layer 1 stays (active or selected), 3 is added.
+    T.check("Ctrl+click layer 3 adds it, layer 1 stays (%s, active %d)" % (s, flat.bfa_layers.active_index), eff(flat) >= {1, 3}, eff(flat))
     # Ctrl+click follows the node interface / shape key trees (UI_OT_view_item_select): it ADDS, it does not toggle off
     yield from mclick(x, ys[4], ctrl=True)
     T.check("Ctrl+click layer 4 adds it too (%s)" % sel(flat), {1, 3, 4} <= set(sel(flat)))
     yield from mclick(x, ys[0])
     yield from mclick(x, ys[3], shift=True)
-    T.check("Shift+click from active 0 to 3 selects the range 0..3 (%s)" % sel(flat), set(range(4)) <= set(sel(flat)) or set([0, 1, 2, 3]) <= set(sel(flat)) | {flat.bfa_layers.active_index})
+    # Fix round 8 (item 16): the old check accepted a range that also took layer 4. Exactly 0..3, nothing else.
+    T.check("Shift+click from active 0 to 3 selects exactly the range 0..3 (%s, active %d)" % (sel(flat), flat.bfa_layers.active_index), eff(flat) == {0, 1, 2, 3}, eff(flat))
     yield from mclick(x, ys[2])
-    T.check("plain click clears the others (%s)" % sel(flat), set(sel(flat)) <= {2})
+    T.check("plain click clears the others (%s)" % sel(flat), eff(flat) == {2}, eff(flat))
     # key present in the stored data, signature unchanged, not stale
     flat.bfa_layers.layers[1].select = True
     T.check("`selected` key stored on the layer", flat["bfa_paint"]["layers"]["L001"].get("selected") == 1)

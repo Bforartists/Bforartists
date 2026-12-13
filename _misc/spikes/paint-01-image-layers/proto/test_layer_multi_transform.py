@@ -116,6 +116,10 @@ def call(fn, **kw):
 def case(label, do, expect_error=None, expect_cancel=False):
     """Generator: do() -> (result, message). FINISHED + changed + ONE visible undo step + exact undo / redo; or the refusal
     with nothing changed. Returns (state_before, state_after)."""
+    # Fix round 8 (item 3): this marker makes the selection part of the memfile of the step BEFORE the operator, which is why an
+    # undo that lost the selection stayed unnoticed here. The selection <-> undo behaviour is tested WITHOUT such a marker in
+    # test_fix8_selection_undo.py (script-set selection, A, Alt+A, Delete; Object / Edit Mode, Global Undo on / off) and, with real
+    # Shift+click events, in py_roundtrip/w5_range_collapsed.py. The marker stays here for the other things these cases check.
     undo_push("set-up of " + label)
     yield 0.3
     s0 = full()

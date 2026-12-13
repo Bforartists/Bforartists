@@ -56,9 +56,16 @@
  *     the complete step marked `skip` and NO follower (an Auto Apply is part of it: the resampled pixels are recorded
  *     in the same step). Cancel pushes nothing. The generic undo push of the finishing operator, named like it
  *     ("Move", "Transform" ...), is the visible follower: one Ctrl+Z per transform, and the redo panel / Adjust Last
- *     Operation find their step by the operator's own name. When no such push comes (`undo=False`, nested, a macro
- *     without UNDO) the layer step waits and merges with the next step, as Blender does for `undo=False`. The cage
- *     drag pushes its own follower from the gizmo tweak end.
+ *     Operation find their step by the operator's own name. When no such push comes (`undo=False`, nested in another
+ *     operator, a macro without UNDO) the layer step gets its OWN visible follower, like any layer operator (a `skip`
+ *     step must never be the active one when the main loop runs, so "wait and merge with the next step" does not work).
+ *     Consequence (checked by test_multi_undo_walk): an operator with UNDO that calls N layer transforms makes N + 1
+ *     undo steps (one per transform plus its own), the intermediate ones being real states between the calls. The cage
+ *     drag pushes its own follower from the gizmo tweak end. (Fix round 8: the earlier text here said "merges".)
+ *  5b. Selection (fix round 8 item 3): the description before / after holds the `selected` flags, so the step knows the
+ *     selection its operation acted on. A memfile read overwrites it afterwards, so decode records the wanted
+ *     selection (#g_pending_selection) and #layer_ops_after_memfile_decode / #undo_end put it back. No step is pushed
+ *     for a selection change itself. Colour Settings steps (item 4) keep the settings only, no pixel copy.
  *  6. Identity: images and the painting are found by `session_uid` first, by name second (a rename between a step and
  *     its undo, Global Undo off, must not lose them; a memfile read changes the uids, the names survive it). When the
  *     painting of a step cannot be found the step is not applied and a warning is reported, nothing is deleted.
@@ -336,6 +343,9 @@ struct Rec {
    * stay as they are (only their interpretation changes). */
   bool color = false;
   ColorState color_pre, color_post;
+  /** BFA - paint layers (fix round 8 item 4): the record of a Color Settings step has settings only, no pixel snapshot (see
+   * #Impl::add_color). Everything that walks the records for pixels skips it (it says nothing about the pixels). */
+  bool color_only = false;
 };
 
 /** The stack description of a flat image: the parsed stack plus the NAMES of the layer images (a memfile undo gives
@@ -472,10 +482,24 @@ struct Impl {
   /** Round 12: image whose colour settings the operation changes (the pixels do not change). */
   void add_color(Image *im)
   {
-    add_modified(im);
-    Rec *r = find(std::string(im->id.name + 2));
-    r->color = true;
-    r->color_pre = color_state_of(im);
+    /* BFA - paint layers (fix round 8 item 4): a record of colour settings holds NO pixel copy, only the settings before
+     * (here) and after (#color_settings_commit's callers set #Rec::color_post). It used to go through #add_modified, which
+     * copied every tile of every layer (5 MB for a 512 x 512 byte painting of 4 layers, 21 MB as float) for a change that
+     * does not touch a pixel. The pixels of such an image come from the records of the OTHER steps (#pixel_repair and
+     * #impl_apply skip a colour-only record). Lost if reverted: a Color Settings step costs as much as a full copy. */
+    if (Rec *have = find(std::string(im->id.name + 2))) {
+      have->color = true;
+      have->color_pre = color_state_of(im);
+      return;
+    }
+    Rec r;
+    r.name = im->id.name + 2;
+    r.uid = im->id.session_uid;
+    r.info = image_info_of(im);
+    r.color = true;
+    r.color_only = true;
+    r.color_pre = color_state_of(im);
+    recs.push_back(std::move(r));
   }
   /** Image the operation flips in place: the "before" pixels are kept, "after" is derived (see #Rec::flip). */
   void add_flip(Image *im, const bool horizontal)
@@ -541,6 +565,68 @@ static void pending_set(const std::string &name, const std::shared_ptr<const Sna
   }
   g_pending.push_back({name, snap, flip});
 }
+
+/* BFA - paint layers (fix round 8 item 3): selection and undo.
+ *
+ * Design chosen: the layer step already stores the stack description before / after, and that description carries the
+ * `selected` flags, so the step knows the selection the operation acted on. What was missing is the memfile case (Global
+ * Undo on, Object Mode and Edit Mode): the layer step is decoded first and writes the selection, then the memfile read of the
+ * target state overwrites every ID property of the painting with the selection of THAT memfile step, which was taken before
+ * the user clicked or pressed A (a selection change makes no step). So the decode only RECORDS the selection it wants (the
+ * last decoded step wins: for an undo the oldest undone step's "before", for a redo the newest redone step's "after") and the
+ * hooks after the memfile read (#layer_ops_after_memfile_decode, #undo_end) put it on the painting. The structure of the
+ * stack is already the right one then (the same hooks restored it), so the flags are matched by index and only when the
+ * number of entries is equal. Not chosen: a step per selection change (an undo step for every Shift+click, A and Alt+A, and a
+ * script that sets `selected` through RNA could never push one) or a selection stored in the memfile only (the Move
+ * would come back with the selection of the click before it, not the one it acted on). No step is pushed, so the undo stack
+ * stays as valid as before (an active step is never a skip step). Session state, emptied by #undo_begin. */
+static Image *find_image(Main *bmain, const char *name);
+
+struct PendingSelection {
+  std::string flat;
+  std::shared_ptr<LayerDesc> desc;
+};
+static std::vector<PendingSelection> g_pending_selection;
+
+static void pending_selection_set(const std::string &flat, const std::shared_ptr<LayerDesc> &desc)
+{
+  if (!desc) {
+    return;
+  }
+  for (PendingSelection &p : g_pending_selection) {
+    if (p.flat == flat) {
+      p.desc = desc;
+      return;
+    }
+  }
+  g_pending_selection.push_back({flat, desc});
+}
+
+/** Puts the recorded selections on the paintings (see above). Idempotent, a painting that is gone or has another number of
+ * entries is left alone. */
+static void pending_selection_apply(Main *bmain)
+{
+  for (const PendingSelection &p : g_pending_selection) {
+    Image *flat = find_image(bmain, p.flat.c_str());
+    Stack st;
+    if (flat == nullptr || !stack_read(flat, st) || st.layers.size() != p.desc->stack.layers.size()) {
+      continue;
+    }
+    /* The active layer counts as selected, so it is part of "the selection the operation acted on" (a memfile read also
+     * rolls `active` back to the value of the older step). */
+    bool differs = st.active != p.desc->stack.active;
+    st.active = p.desc->stack.active;
+    for (size_t i = 0; i < st.layers.size(); i++) {
+      differs = differs || st.layers[i].selected != p.desc->stack.layers[i].selected;
+      st.layers[i].selected = p.desc->stack.layers[i].selected;
+    }
+    if (differs) {
+      stack_write(flat, st);
+      DEG_id_tag_update(&flat->id, 0);
+    }
+  }
+}
+/* BFA - end */
 
 static Image *find_image(Main *bmain, const char *name)
 {
@@ -629,10 +715,18 @@ static Image *image_recreate(Main *bmain, const Rec &r)
   }
   im->alpha_mode = eImageAlphaMode(r.info.alpha_mode);
   SET_FLAG_FROM_TEST(im->flag, r.info.view_as_render, IMA_VIEW_AS_RENDER); /* BFA - round 12 */
+  /* BFA - paint layers (fix round 8 item 2): ROOT CAUSE of "a layer image made again by undo / redo comes back in the default
+   * colour space". #ColorManagedColorspaceSettings holds TWO fields, `name` and `interop_id`, and the colour management code
+   * resolves the space from the interop id first when a datablock is read back (memfile undo / redo, also behind the mode steps
+   * of Edit Mode). Copying only the name left the interop id of the default space (sRGB), so the image came back as sRGB although
+   * its name said Non-Color; images that went through the RNA setter (which sets both) survived, which hid it. The one setter
+   * #IMB_colormanagement_colorspace_settings_set writes both. Lost if reverted: the layers of a painting that is not in the
+   * default colour space change colour space on undo / redo. */
   if (!r.info.colorspace.empty() && !STREQ(im->colorspace_settings.name, r.info.colorspace.c_str())) {
-    STRNCPY(im->colorspace_settings.name, r.info.colorspace.c_str());
+    IMB_colormanagement_colorspace_settings_set(&im->colorspace_settings, r.info.colorspace.c_str());
     BKE_image_signal(bmain, im, nullptr, IMA_SIGNAL_FREE);
   }
+  /* BFA - end */
   /* The stack property owns the only user. */
   id_us_min(&im->id);
   r.uid = im->id.session_uid;
@@ -680,7 +774,7 @@ static void impl_apply(
   }
   std::set<std::string> remade;
   for (const Rec &r : impl.recs) {
-    if (!(to_after ? r.post_exists : r.pre_exists) || (repair && repair->names.count(r.name))) {
+    if (r.color_only || !(to_after ? r.post_exists : r.pre_exists) || (repair && repair->names.count(r.name))) {
       continue;
     }
     const std::shared_ptr<Snap> &sn = to_after ? r.post : r.pre;
@@ -726,6 +820,9 @@ static void impl_apply(
         st.layers[i].src = nullptr;
       }
       stack_write(flat, st);
+      if (!repair) {
+        pending_selection_set(impl.desc_flat, desc); /* item 3: put on the painting after a memfile read */
+      }
     }
     else if (IDProperty *bfa = IDP_GetPropertyFromGroup(flat->id.properties, "bfa_paint")) {
       IDP_FreeFromGroup(flat->id.properties, bfa);
@@ -755,7 +852,9 @@ static void impl_apply(
   /* Round 12: the colour settings of an image of a Color Settings step (the pixels are right already, only their
    * meaning is put back). Skipped for an image the repair already settled. */
   for (const Rec &r : impl.recs) {
-    if (r.color && (to_after ? r.post_exists : r.pre_exists) && !(repair && repair->names.count(r.name))) {
+    if (r.color && (to_after ? r.post_exists : r.pre_exists) &&
+        (r.color_only || !(repair && repair->names.count(r.name))))
+    {
       if (Image *im = find_image_ref(bmain, r.uid, r.name)) {
         image_apply_color(im, to_after ? r.color_post : r.color_pre);
       }
@@ -763,7 +862,9 @@ static void impl_apply(
   }
   if (repair) {
     for (const Rec &r : impl.recs) {
-      repair->names.insert(r.name);
+      if (!r.color_only) {
+        repair->names.insert(r.name);
+      }
     }
     repair->flats.insert(impl.desc_flat);
   }
@@ -797,6 +898,9 @@ static bool step_encode(bContext * /*C*/, Main *bmain, UndoStep *us_p)
     r.uid = im->id.session_uid;
     if (r.color) {
       r.color_post = color_state_of(im);
+    }
+    if (r.color_only) {
+      continue; /* settings only, no pixels (item 4) */
     }
     if (r.flip != 0) {
       continue; /* the "after" state is derived from the "before" snapshot */
@@ -872,8 +976,9 @@ void layer_ops_undosys_type(UndoType *ut)
  *
  * \a follower_by_caller: the caller is an operator that ends right after this and makes its own generic undo push (a
  * Move / Rotate / Scale / Transform of a layer): only the layer step is pushed, marked `skip`, and that generic push,
- * named like the operator, is its visible follower. Blender's own rule for an operator that runs without its own push
- * (`undo=False`, nested, a macro without UNDO) then applies: the layer step waits and merges with the next step.
+ * named like the operator, is its visible follower. Without such a generic push (`undo=False`, nested in another
+ * operator, a macro without UNDO) the caller passes false and the layer step gets its own visible follower: a `skip` step
+ * that waits for the next step is impossible (the main loop needs a valid, not-skipped active step), see design item 5.
  * Returns the step's data size. */
 static size_t push_step(bContext *C, const char *name, Impl &impl, const bool follower_by_caller = false)
 {
@@ -953,8 +1058,8 @@ static void pixel_repair(bContext *C, Main *bmain, const UndoStep *at)
   bool wrote = false;
   auto visit = [&](LayerOpStep *ls, const bool after) {
     for (const Rec &r : ls->impl->recs) {
-      if (done.count(r.name) || !(after ? r.post_exists : r.pre_exists)) {
-        continue;
+      if (r.color_only || done.count(r.name) || !(after ? r.post_exists : r.pre_exists)) {
+        continue; /* a colour-only record says nothing about the pixels: the next older record of the image does */
       }
       done.insert(r.name);
       if (!g_reread.count(r.name) || g_restored.count(r.name)) {
@@ -1011,6 +1116,15 @@ void undo_end(bContext *C)
 {
   UndoStack *ustack = ED_undo_stack_get();
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers (fix round 8 item 3): also after the Edit Mode repair below, which replays older steps. */
+  struct SelectionGuard {
+    Main *bmain;
+    ~SelectionGuard()
+    {
+      pending_selection_apply(bmain);
+    }
+  } selection_guard{bmain};
+  /* BFA - end */
   if (ustack == nullptr || ustack->step_active == nullptr || g_layer_undo_type == nullptr || !g_memfile_decoded) {
     /* Only an undo that loaded a memfile rolled the stacks back. */
     return;
@@ -1024,6 +1138,31 @@ void undo_end(bContext *C)
       impl_apply(C, bmain, *reinterpret_cast<LayerOpStep *>(us)->impl, true, &repair);
     }
   }
+  /* BFA - paint layers (fix round 8 items 2 + 4): a colour-only record is replayed while the steps are walked newest first,
+   * but the image it names can be made by an OLDER step of the same walk (its New Layer), after the colour record was
+   * visited. So the colour settings are put on the images again, oldest step first, where they differ. */
+  std::vector<LayerOpStep *> window;
+  for (UndoStep *us = ustack->step_active; us && us->type != BKE_UNDOSYS_TYPE_MEMFILE; us = us->prev) {
+    if (us->type == g_layer_undo_type) {
+      window.push_back(reinterpret_cast<LayerOpStep *>(us));
+    }
+  }
+  for (auto it = window.rbegin(); it != window.rend(); ++it) {
+    for (const Rec &r : (*it)->impl->recs) {
+      if (!r.color || !r.post_exists) {
+        continue;
+      }
+      if (Image *im = find_image_ref(bmain, r.uid, r.name)) {
+        const ColorState have = color_state_of(im);
+        if (have.colorspace != r.color_post.colorspace || have.alpha_mode != r.color_post.alpha_mode ||
+            have.view_as_render != r.color_post.view_as_render)
+        {
+          image_apply_color(im, r.color_post);
+        }
+      }
+    }
+  }
+  /* BFA - end */
 }
 
 void undo_begin()
@@ -1032,6 +1171,7 @@ void undo_begin()
   g_reread.clear();
   g_restored.clear();
   g_pending.clear();
+  g_pending_selection.clear(); /* BFA - fix round 8 item 3 */
 }
 
 /* Applies the pixels the layer steps decoded in this undo / redo left in #g_pending, after a memfile step was
@@ -1045,6 +1185,7 @@ static void layer_ops_after_memfile_decode(bContext *C, Main *bmain, const UndoS
     return;
   }
   g_memfile_decoded = true;
+  pending_selection_apply(bmain); /* BFA - fix round 8 item 3: the memfile read just overwrote the selection */
   /* before anything acquires a buffer: an image the read re-created has none yet */
   for (Image &flat : bmain->images) {
     Stack st;
@@ -1355,15 +1496,24 @@ bool layer_gizmo2d_bounds(const bContext *C, float r_min[2], float r_max[2])
 {
   TransformTarget target;
   const char *reason = nullptr;
-  /* BFA - paint layers (round 11): several layers: the axis aligned box of all of them (UV units). */
+  /* BFA - paint layers (round 11, fix round 8 item 10): the axis aligned box of ALL the targets of #layer_transform_targets
+   * (UV units), also when that is one layer that is not the active one (same list as the cage, the pivot and the tool). One
+   * target in the single-layer case gives the same box as the corners of #layer_transform_target did. */
   Vector<TransformTarget> targets;
-  if (layer_transform_targets(C, targets, &reason) && targets.size() > 1) {
-    float lo[2], hi[2];
-    layer_targets_bounds(targets, lo, hi);
-    r_min[0] = lo[0] / targets[0].canvas_size[0];
-    r_min[1] = lo[1] / targets[0].canvas_size[1];
-    r_max[0] = hi[0] / targets[0].canvas_size[0];
-    r_max[1] = hi[1] / targets[0].canvas_size[1];
+  if (layer_transform_targets(C, targets, &reason) && !targets.is_empty()) {
+    float lo[2] = {1e30f, 1e30f}, hi[2] = {-1e30f, -1e30f};
+    for (const TransformTarget &t : targets) {
+      float p[4][2];
+      layer_transform_corners(t, p);
+      for (int j = 0; j < 4; j++) {
+        lo[0] = std::min(lo[0], p[j][0] / t.canvas_size[0]);
+        lo[1] = std::min(lo[1], p[j][1] / t.canvas_size[1]);
+        hi[0] = std::max(hi[0], p[j][0] / t.canvas_size[0]);
+        hi[1] = std::max(hi[1], p[j][1] / t.canvas_size[1]);
+      }
+    }
+    copy_v2_v2(r_min, lo);
+    copy_v2_v2(r_max, hi);
     return true;
   }
   reason = nullptr;
@@ -1789,10 +1939,12 @@ static Image *new_layer_image(Main *bmain,
   im->alpha_mode = is_float ? IMA_ALPHA_PREMUL : eImageAlphaMode(flat->alpha_mode);
   SET_FLAG_FROM_TEST(im->flag, (flat->flag & IMA_VIEW_AS_RENDER) != 0, IMA_VIEW_AS_RENDER);
   /* BFA - end */
+  /* BFA - paint layers (fix round 8 item 2): the setter that writes the name AND the interop id, see #image_recreate. */
   if (!STREQ(im->colorspace_settings.name, flat->colorspace_settings.name)) {
-    STRNCPY(im->colorspace_settings.name, flat->colorspace_settings.name);
+    IMB_colormanagement_colorspace_settings_set(&im->colorspace_settings, flat->colorspace_settings.name);
     BKE_image_signal(bmain, im, nullptr, IMA_SIGNAL_FREE);
   }
+  /* BFA - end */
   /* The stack property owns the only user, like `bpy.data.images.new` plus a property pointer. */
   id_us_min(&im->id);
   return im;
@@ -2945,16 +3097,48 @@ struct ColorPending {
 };
 static ColorPending g_color;
 
-static void color_images(Image *flat, Vector<Image *> &r_images)
+/** The images a colour change of \a flat touches: the painting itself, its layer images and (fix round 8 item 5) every OTHER
+ * painting that shares a layer image with them, with that painting's own layer images, transitively. `Image.copy()` of a
+ * layered painting makes a second flat that shares the SAME layer images (FORMAT.md; Apply / Flip already copy on write for
+ * them), so a colour setting that reached the shared layer images but not the copy's flat would leave the copy with a flat
+ * and layers of different colour spaces. Both paintings change together instead; the changed paintings are in \a r_flats.
+ * Not copy on write for colours (that would be a layer image per painting, the limit of copies stays documented in FINDINGS).
+ * Lost if reverted: a copied painting looks wrong after the colour space of the original is changed. */
+static void color_images(Image *flat, Vector<Image *> &r_images, Vector<Image *> *r_flats = nullptr)
 {
-  r_images.append(flat);
-  Stack st;
-  if (stack_read(flat, st)) {
-    for (const Layer &l : st.layers) {
-      if (l.image && l.image != flat && !r_images.contains(l.image)) {
-        r_images.append(l.image);
+  Vector<Image *> flats;
+  flats.append(flat);
+  for (size_t f = 0; f < flats.size(); f++) {
+    Image *cur = flats[f];
+    if (!r_images.contains(cur)) {
+      r_images.append(cur);
+    }
+    Stack st;
+    if (stack_read(cur, st)) {
+      for (const Layer &l : st.layers) {
+        if (l.image && l.image != cur && !r_images.contains(l.image)) {
+          r_images.append(l.image);
+        }
       }
     }
+    for (Image &other : G_MAIN->images) {
+      if (flats.contains(&other) || other.id.properties == nullptr || ID_IS_LINKED(&other.id)) {
+        continue;
+      }
+      Stack ost;
+      if (!stack_read(&other, ost)) {
+        continue;
+      }
+      for (const Layer &l : ost.layers) {
+        if (l.image && l.image != &other && r_images.contains(l.image)) {
+          flats.append(&other);
+          break;
+        }
+      }
+    }
+  }
+  if (r_flats) {
+    *r_flats = flats;
   }
 }
 
@@ -2987,8 +3171,8 @@ bool color_settings_set(Image *flat, const ColorSetting which, const char *color
   {
     return false;
   }
-  Vector<Image *> images;
-  color_images(flat, images);
+  Vector<Image *> images, flats;
+  color_images(flat, images, &flats);
   /* The target state: the flat's own settings with the one value changed, for every image. */
   ColorState target = color_state_of(flat);
   switch (which) {
@@ -3055,7 +3239,10 @@ bool color_settings_set(Image *flat, const ColorSetting which, const char *color
     }
     image_apply_color(im, want);
   }
-  mark_out_of_date(flat);
+  for (Image *f : flats) {
+    mark_out_of_date(f); /* item 5: a painting that shares layer images with this one is stale too */
+    DEG_id_tag_update(&f->id, 0);
+  }
   return true;
 }
 
@@ -3397,7 +3584,8 @@ bool make_new_image_layered(Main *bmain, Image *flat)
     flat->alpha_mode = IMA_ALPHA_PREMUL; /* see make_layered_exec */
   }
   if (!STREQ(bg->colorspace_settings.name, flat->colorspace_settings.name)) {
-    STRNCPY(bg->colorspace_settings.name, flat->colorspace_settings.name);
+    /* BFA - fix round 8 item 2: name AND interop id, see #image_recreate */
+    IMB_colormanagement_colorspace_settings_set(&bg->colorspace_settings, flat->colorspace_settings.name);
     BKE_image_signal(bmain, bg, nullptr, IMA_SIGNAL_FREE);
   }
   id_us_min(&bg->id); /* the stack property owns the only user */
@@ -3551,6 +3739,19 @@ static bool transform_target_ok(wmOperator *op, const OpCtx &c, const int i)
 static bool apply_core(ReportList *reports, OpCtx &c, const int i)
 {
   Layer &e = c.st.layers[i];
+  /* BFA - paint layers (fix round 8 item 1): the guard lives in the one function that resamples, so no caller (Apply, Auto
+   * Apply, a script) can resample a locked or hidden layer or a group: an Auto Apply that chose its layers wrongly then
+   * reports and changes nothing, instead of destroying the pixels of a locked layer. Locked is inherited from the groups
+   * above. (Hidden layers are not refused here: an explicit Apply on a hidden layer is allowed, Auto Apply never gets one.) Lost if removed: a layer the user locked is resampled. */
+  if (e.is_group || e.image == nullptr || e.image == c.flat) {
+    BKE_report(reports, RPT_ERROR, "Layer has no image");
+    return false;
+  }
+  if (c.st.effective_params()[i].locked) {
+    BKE_report(reports, RPT_ERROR, "Layer is locked");
+    return false;
+  }
+  /* BFA - end */
   int fw, fh, lw, lh;
   bool f_float, l_float;
   if (!image_size_type(c.flat, fw, fh, f_float) || !image_size_type(e.image, lw, lh, l_float)) {
@@ -3769,10 +3970,20 @@ static wmOperatorStatus layer_transform_apply_exec(bContext *C, wmOperator *op)
     BKE_report(op->reports, RPT_INFO, "None of the selected layers has a transform to apply");
     return OPERATOR_CANCELLED;
   }
+  /* BFA - paint layers (fix round 8 item 12): apply_core can still fail for one layer after others were changed (no pixels,
+   * a resample error). Cancelling then would leave those layers changed WITHOUT an undo step, so the step is pushed for what
+   * was done (and the failure reported); only when nothing was done is the operator cancelled. Lost if reverted: a partly
+   * applied selection that Ctrl+Z cannot take back. */
+  int done = 0;
   for (const int k : todo) {
     if (!apply_core(op->reports, c, k)) {
-      return OPERATOR_CANCELLED;
+      if (done == 0) {
+        return OPERATOR_CANCELLED;
+      }
+      BKE_report(op->reports, RPT_WARNING, "Apply Transform stopped at a layer that could not be applied, the layers before it were applied");
+      break;
     }
+    done++;
   }
   /* BFA - end */
   return op_finish(C, op, c, true);
@@ -3794,42 +4005,10 @@ bool layer_auto_apply_enabled(const bContext *C)
   return flat != nullptr && is_layered(flat) && auto_apply_get(flat);
 }
 
-/** Applies the transform of the active layer of the Image Editor and records the pixels in \a c.undo.
- * False when there is nothing to apply, or when it was refused (then reported and nothing changed). */
-static bool auto_apply_active(bContext *C, OpCtx &c, const std::shared_ptr<LayerDesc> &before)
-{
-  SpaceImage *sima = CTX_wm_space_image(C);
-  if (sima == nullptr) {
-    return false;
-  }
-  c.bmain = CTX_data_main(C);
-  c.flat = ED_space_image(sima);
-  if (c.flat == nullptr || !stack_read(c.flat, c.st) || c.st.active < 0 ||
-      c.st.active >= int(c.st.layers.size()))
-  {
-    return false;
-  }
-  if (!c.st.layers[c.st.active].has_transform()) {
-    return false;
-  }
-  ReportList *reports = CTX_wm_reports(C);
-  if (!apply_core(reports, c, c.st.active)) {
-    BKE_report(reports, RPT_WARNING, "Auto Apply: the transform was kept as it is, it could not be applied");
-    return false;
-  }
-  stack_write(c.flat, c.st);
-  mark_out_of_date(c.flat);
-  DEG_id_tag_update(&c.flat->id, 0);
-  WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
-  request_lazy_refresh(C);
-  c.undo.desc_flat = c.flat->id.name + 2;
-  c.undo.flat_uid = c.flat->id.session_uid;
-  c.undo.desc_before = before;
-  return true;
-}
-
-/** BFA - paint layers (round 11): Auto Apply of every transformed layer of \a idps (several layers of one flat), recorded in
- * \a c.undo. Same contract as #auto_apply_active: false when nothing was applied. */
+/** BFA - paint layers (round 11, fix round 8 item 1): Auto Apply of the layers that were TRANSFORMED (\a targets: one layer or
+ * several, of one flat), never of `st.active` when that was not a target (the active layer can be locked, hidden or a group
+ * while another selected layer was moved). Layers the transform did not change are skipped, apply_core refuses locked / hidden
+ * ones. Recorded in \a c.undo. False when nothing was applied. */
 static bool auto_apply_layers(bContext *C,
                               OpCtx &c,
                               const std::shared_ptr<LayerDesc> &before,
@@ -3848,8 +4027,10 @@ static bool auto_apply_layers(bContext *C,
   bool any = false;
   for (const TransformTarget &t : targets) {
     const int k = layer_index_of_group(c.flat, t.idp);
-    if (k < 0 || k >= int(c.st.layers.size()) || !c.st.layers[k].has_transform()) {
-      continue;
+    if (k < 0 || k >= int(c.st.layers.size()) || !c.st.layers[k].has_transform() ||
+        !c.st.effective_params()[k].visible || c.st.effective_params()[k].locked)
+    {
+      continue; /* never resample a hidden or locked layer (the targets exclude them already, belt and braces) */
     }
     if (!apply_core(reports, c, k)) {
       BKE_report(reports, RPT_WARNING, "Auto Apply: a transform was kept as it is, it could not be applied");
@@ -3899,7 +4080,7 @@ void layer_transform_complete(bContext *C, const char *name, const TransformTarg
   const bool caller_pushes = g_transform_op_pushes && wm != nullptr && wm->op_undo_depth <= 1;
   g_transform_op_pushes = false;
   OpCtx c;
-  const bool applied = layer_auto_apply_enabled(C) && auto_apply_active(C, c, target.desc_before);
+  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, target.desc_before, Vector<TransformTarget>{target});
   if (ustack == nullptr || ustack->step_init != nullptr) {
     return;
   }
@@ -3966,7 +4147,7 @@ void layer_gizmo_complete(bContext *C, const char *name, const TransformTarget &
 {
   UndoStack *ustack = ED_undo_stack_get();
   OpCtx c;
-  const bool applied = layer_auto_apply_enabled(C) && auto_apply_active(C, c, target.desc_before);
+  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, target.desc_before, Vector<TransformTarget>{target});
   if (ustack == nullptr || ustack->step_init != nullptr) {
     return;
   }
@@ -4326,6 +4507,11 @@ static void reset_session_state()
   g_color = ColorPending(); /* round 12 */
   g_pending.clear();
   g_pending.shrink_to_fit();
+  /* BFA - fix round 8 item 3: the recorded selections hold stack descriptions (guarded IDProperty copies): freed here, before
+   * the guarded allocator is checked at exit. Without it "Not freed memory blocks" and a crash at quit. */
+  g_pending_selection.clear();
+  g_pending_selection.shrink_to_fit();
+  /* BFA - end */
   g_reread.clear();
   g_restored.clear();
   g_memfile_decoded = false;
@@ -4420,6 +4606,40 @@ static wmOperatorStatus undo_dump_exec(bContext * /*C*/, wmOperator *op)
             us.data_size,
             us.name);
   }
+  if (f != stdout) {
+    fclose(f);
+  }
+  return OPERATOR_FINISHED;
+}
+
+/** Test aid (fix round 8 item 10): write what the transform tools, the pivot, the box and the cage gizmo work on to the file
+ * `filepath` (overwritten): the target layers (storage indices), the bounds of the 2D box (UV units), the pivot and the layer
+ * the cage is on. The tests compare them, one list must feed all of them. */
+static wmOperatorStatus layer_info_exec(bContext *C, wmOperator *op)
+{
+  char path[FILE_MAX];
+  RNA_string_get(op->ptr, "filepath", path);
+  FILE *f = path[0] ? fopen(path, "w") : stdout;
+  if (f == nullptr) {
+    return OPERATOR_CANCELLED;
+  }
+  Vector<TransformTarget> targets;
+  const char *reason = nullptr;
+  const bool ok = layer_transform_targets(C, targets, &reason);
+  fprintf(f, "targets_ok=%d targets=", int(ok));
+  for (const TransformTarget &t : targets) {
+    fprintf(f, "%d,", t.index);
+  }
+  fprintf(f, "\n");
+  float lo[2] = {0, 0}, hi[2] = {0, 0}, pv[2] = {0, 0};
+  const bool has_bounds = layer_gizmo2d_bounds(C, lo, hi);
+  const bool has_pivot = layer_gizmo2d_pivot(C, pv);
+  fprintf(f, "bounds=%d %.6f %.6f %.6f %.6f\n", int(has_bounds), lo[0], lo[1], hi[0], hi[1]);
+  fprintf(f, "pivot=%d %.6f %.6f\n", int(has_pivot), pv[0], pv[1]);
+  int gi;
+  bool multi, hidden;
+  const bool linked = layer_gizmo_debug(gi, multi, hidden);
+  fprintf(f, "cage=%d index=%d multi=%d hidden=%d\n", int(linked), gi, int(multi), int(hidden));
   if (f != stdout) {
     fclose(f);
   }
@@ -4707,6 +4927,13 @@ BFA_LAYER_OT(OT_ui_rects,
              "Dump Button Rectangles",
              "Write the rectangles of the buttons of the region to a text file (internal, used by the tests)",
              ui_rects_exec,
+             OPTYPE_INTERNAL,
+             nullptr)
+BFA_LAYER_OT(OT_layer_info,
+             "IMAGE_OT_bfa_layer_info",
+             "Dump Layer Targets",
+             "Write the layers the transform, the pivot, the box and the cage work on to a text file (internal, used by the tests)",
+             ed::image_layers::layer_info_exec,
              OPTYPE_INTERNAL,
              nullptr)
 BFA_LAYER_OT(OT_undo_dump,
@@ -5159,6 +5386,8 @@ void ed::image_layers::layer_ops_register()
                  "Where the node goes relative to the target");
   }
   ot = add(OT_ui_rects, "IMAGE_OT_bfa_ui_rects", false);
+  RNA_def_string_file_path(ot->srna, "filepath", nullptr, FILE_MAX, "File Path", "Text file to write");
+  ot = add(OT_layer_info, "IMAGE_OT_bfa_layer_info", false);
   RNA_def_string_file_path(ot->srna, "filepath", nullptr, FILE_MAX, "File Path", "Text file to write");
   ot = add(OT_undo_dump, "IMAGE_OT_bfa_undo_dump", false);
   RNA_def_string(ot->srna, "tag", nullptr, 64, "Tag", "Text written before the dump");

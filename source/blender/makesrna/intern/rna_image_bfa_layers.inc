@@ -196,7 +196,7 @@ static void rna_BfaPaintLayers_orientation_set(PointerRNA *ptr, const int value)
   ed::image_layers::orientation_global_set(rna_bfa_image(ptr), value == 1);
 }
 
-/* ---- Round 12: colour settings of the painting (Color Space, Alpha, View as Render) ----
+/* ---- Round 12: colour settings of the painting (Color Space, View as Render; Alpha was removed in fix round 8) ----
  * Applied to the flat AND every layer image, one layer undo step (ed::image_layers::color_settings_set / _commit). The
  * enum lists are the Image's own (itemf below), the numbers are the same ones as `Image.colorspace_settings.name` and
  * `Image.alpha_mode` use. */
@@ -230,12 +230,6 @@ static const EnumPropertyItem *rna_BfaPaintLayers_colorspace_itemf(
   return rna_BfaPaintLayers_image_enum_itemf(C, "colorspace", r_free);
 }
 
-static const EnumPropertyItem *rna_BfaPaintLayers_alpha_mode_itemf(
-    bContext *C, PointerRNA * /*ptr*/, PropertyRNA * /*prop*/, bool *r_free)
-{
-  return rna_BfaPaintLayers_image_enum_itemf(C, "alpha_mode", r_free);
-}
-
 static int rna_BfaPaintLayers_colorspace_get(PointerRNA *ptr)
 {
   char name[64];
@@ -257,41 +251,12 @@ static void rna_BfaPaintLayers_colorspace_set(PointerRNA *ptr, const int value)
   }
 }
 
-static int rna_BfaPaintLayers_alpha_mode_get(PointerRNA *ptr)
-{
-  char unused[64];
-  int value = 0;
-  ed::image_layers::color_settings_get(
-      rna_bfa_image(ptr), ed::image_layers::ColorSetting::AlphaMode, unused, value);
-  return value;
-}
-
-static void rna_BfaPaintLayers_alpha_mode_set(PointerRNA *ptr, const int value)
-{
-  ed::image_layers::color_settings_set(
-      rna_bfa_image(ptr), ed::image_layers::ColorSetting::AlphaMode, nullptr, value);
-}
-
-/* A float painting is stored premultiplied (a float flat is made Premultiplied again when it is packed, see
- * image_bfa_layers.cc float_flat_needs_premul), so its alpha mode is not offered: a changed value would silently come back on
- * the next save. */
-static int rna_BfaPaintLayers_alpha_mode_editable(const PointerRNA *ptr, const char **r_info)
-{
-  Image *image = rna_bfa_image(ptr);
-  if (image == nullptr || ID_IS_LINKED(&image->id) || ID_IS_OVERRIDE_LIBRARY(&image->id)) {
-    return 0;
-  }
-  ImBuf *ibuf = BKE_image_acquire_ibuf(image, nullptr, nullptr);
-  const bool is_float = ibuf != nullptr && ibuf->float_data() != nullptr;
-  BKE_image_release_ibuf(image, ibuf, nullptr);
-  if (is_float) {
-    if (r_info) {
-      *r_info = "A 32-bit float painting is always Premultiplied";
-    }
-    return 0;
-  }
-  return PROP_EDITABLE;
-}
+/* BFA - paint layers (fix round 8 item 8): there is NO `alpha_mode` property here. The Alpha setting of the painting did
+ * nothing in the layered picture: neither the flatten (image_bfa_layers.cc, always straight over) nor the GPU drawing of the
+ * layers read the alpha mode of the images, and a float painting is always stored premultiplied. Honouring Premultiplied /
+ * Channel Packed / None would need the same change in the CPU flatten and in the GPU shader of the layers and a pixel test of
+ * both, so the control was removed instead of left as one that does nothing. New layer images still INHERIT the alpha mode
+ * of the Image (see new_layer_image), the Image tab shows it. Lost if reverted: a drop-down that has no effect. */
 
 static bool rna_BfaPaintLayers_view_as_render_get(PointerRNA *ptr)
 {
@@ -831,22 +796,6 @@ void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
                            "meaning of the values of a float painting. The pixel values do not change, "
                            "for all layers together");
   RNA_def_property_editable_func(prop, "rna_bfa_editable");
-  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
-  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
-  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayers_color_update");
-
-  prop = RNA_def_property(srna, "alpha_mode", PROP_ENUM, PROP_NONE);
-  RNA_def_property_flag(prop, PROP_ENUM_NO_CONTEXT);
-  RNA_def_property_enum_items(prop, rna_enum_dummy_NULL_items);
-  RNA_def_property_enum_funcs(prop,
-                              "rna_BfaPaintLayers_alpha_mode_get",
-                              "rna_BfaPaintLayers_alpha_mode_set",
-                              "rna_BfaPaintLayers_alpha_mode_itemf");
-  RNA_def_property_ui_text(prop,
-                           "Alpha",
-                           "How the alpha of the painting is read: straight or premultiplied. The pixel values do not "
-                           "change, for all layers together");
-  RNA_def_property_editable_func(prop, "rna_BfaPaintLayers_alpha_mode_editable");
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
   RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayers_color_update");

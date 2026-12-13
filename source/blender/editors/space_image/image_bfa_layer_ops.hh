@@ -35,5 +35,10 @@ namespace ed::image_layers {
  */
 void layer_ops_register();
 
+/** Test aid (fix round 8 item 10): what the cage gizmo works on now. True when a gizmo group is linked; \a r_index = storage
+ * index of its (first) layer or -1, \a r_multi = it works on several layers, \a r_hidden = the cage is not drawn. Read by
+ * `image.bfa_layer_info`, the tests compare it with the targets the transform uses. */
+bool layer_gizmo_debug(int &r_index, bool &r_multi, bool &r_hidden);
+
 }  // namespace ed::image_layers
 }  // namespace blender

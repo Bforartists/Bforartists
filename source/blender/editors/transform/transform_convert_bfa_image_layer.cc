@@ -310,6 +310,14 @@ static void recalc_layers(TransInfo *t, TransDataContainer *tc)
     }
     else if (t->mode == TFM_ROTATION) {
       rotation = tg.rotation - t->values_final[0];
+      if (individual) {
+        /* BFA - paint layers (fix round 8 item 7): Individual Origins: every layer turns about ITS OWN centre, so the centre
+         * stays where it was. The control point of the layer is not reliable for that here: the transform system rotates the
+         * points about the single pivot of the whole set (the layers orbited the common centre). Same rule as the analytic
+         * scale above. Lost if reverted: Rotate with Individual Origins moves the layers around each other. */
+        origin = float2((0.5f * tg.layer_size[0] + tg.offset[0]) / tg.canvas_size[0] * t->aspect[0],
+                        (0.5f * tg.layer_size[1] + tg.offset[1]) / tg.canvas_size[1] * t->aspect[1]);
+      }
     }
     const float cx = origin.x / t->aspect[0] * tg.canvas_size[0];
     const float cy = origin.y / t->aspect[1] * tg.canvas_size[1];

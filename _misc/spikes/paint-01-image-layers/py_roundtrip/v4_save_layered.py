@@ -71,9 +71,17 @@ def gen():
     # relative path under a saved .blend
     bl = os.path.join(D, "x.blend")
     bpy.ops.wm.save_as_mainfile(filepath=bl, copy=True)       # a copy: the session keeps its (unsaved) state
+    with ctx():
+        bpy.ops.image.bfa_layers_refresh()                        # up to date first
+    sig_before = flat["bfa_paint"].get("signature")
     ora.remember_path(flat, p1)
     T.check("an unsaved .blend stores the absolute path", os.path.isabs(flat["bfa_ora_path"]), flat["bfa_ora_path"])
-    T.check("the stack signature is unaffected by the key (flat not stale)", not stack_min.refresh() or True)
+    # Fix round 8 (item 16): this was `not stack_min.refresh() or True`, which can never fail. Now the signature is compared and
+    # the stale check of the native operator is asked (FINISHED = some painting is out of date).
+    with ctx():
+        stale = 'FINISHED' in bpy.ops.image.bfa_layers_refresh(check_only=True)
+    T.check("the stack signature is unaffected by the key and the flat is not stale",
+            flat["bfa_paint"].get("signature") == sig_before and not stale, (sig_before, flat["bfa_paint"].get("signature"), stale))
     # menu: Image menu entries for a layered image and a plain one
     import bl_ui.space_image as si
     yield 0.2

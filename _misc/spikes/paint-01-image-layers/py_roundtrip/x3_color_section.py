@@ -57,10 +57,10 @@ def gen():
             break
     T.check("a click on the header of the Color section opens it (Color Space button found)", opened)
     cs = find_rect(rects, prop="colorspace")
-    al = find_rect(rects, prop="alpha_mode")
+    al = find_rect(rects, prop="alpha_mode")        # item 8: there is no Alpha row any more
     vr = find_rect(rects, prop="view_as_render")
-    T.check("the section has Color Space, Alpha and View as Render buttons, in this order", cs and al and vr and cs.cy > al.cy > vr.cy, "%s %s %s" % (cs, al, vr))
-    T.check("Alpha and Color Space are drop-downs of the same width, View as Render is a checkbox row", cs.x0 == al.x0 and cs.x1 == al.x1 and vr.x0 < cs.x0, "%s %s %s" % (cs, al, vr))
+    T.check("the section has Color Space and View as Render buttons, in this order, and NO Alpha button (item 8)", cs and vr and al is None and cs.cy > vr.cy, "%s %s %s" % (cs, al, vr))
+    T.check("View as Render is a checkbox row left of the Color Space drop-down", vr.x0 < cs.x0, "%s %s" % (cs, vr))
     shot("color_section.png", box=(ui_r.x - 10, ie.y, ie.x + ie.width, ie.y + ie.height))
     st0 = visible_steps()
     yield from click(vr.x0 + 8, vr.cy)

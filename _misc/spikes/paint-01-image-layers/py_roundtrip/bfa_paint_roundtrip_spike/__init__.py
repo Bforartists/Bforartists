@@ -409,6 +409,9 @@ def _pull_after_render():
     if not p:
         return None
     try:
+        # BFA - paint layers (fix round 8 item 9): the scene of the press may be gone (deleted, file loaded): nothing to pull.
+        if bpy.data.scenes.get(p["scene"]) is None:
+            return None
         tgt = _pull_target_context(p)
         if tgt is not None:
             win, area, region = tgt
@@ -425,6 +428,12 @@ def _pull_after_render():
 def _render_complete_pull(*args):
     if _pending_pull:
         bpy.app.timers.register(_pull_after_render, first_interval=0.0)
+
+
+@persistent
+def _load_pre_pull(*args):
+    """A file load ends the render job: the waiting pull goes with it (the slot is emptied, the timer then finds nothing)."""
+    _pending_pull.clear()
 
 
 @persistent
@@ -469,6 +478,14 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
             self.report({'ERROR'}, "The scene has no camera to render with")
             return {'CANCELLED'}
         win, area = context.window, context.area
+        # BFA - paint layers (fix round 8 item 9): ONE pending slot, so a second press while a pull waits for its render is
+        # REFUSED, it never touches the slot. Before, the second press cleared the slot, `render.render` refused to start a
+        # second render (a job runs) and the failure branch below cleared the slot again: the first render completed and
+        # pulled nothing. A slot with no render job behind it is stale (the render ended without a handler call) and is
+        # replaced. Lost if reverted: a double click on Pull Render loses the pull.
+        if _pending_pull and bpy.app.is_job_running('RENDER'):
+            self.report({'INFO'}, "A render is already running for a pull, it will be pulled when it is done")
+            return {'CANCELLED'}
         _pending_pull.clear()
         _pending_pull.update(source=self.source, scene=context.scene.name,
                              window=win.as_pointer() if win else 0, area=area.as_pointer() if area else 0)
@@ -1406,6 +1423,7 @@ def register():
     bpy.app.handlers.render_post.append(_render_post)
     bpy.app.handlers.render_complete.append(_render_complete_pull)
     bpy.app.handlers.render_cancel.append(_render_cancel_pull)
+    bpy.app.handlers.load_pre.append(_load_pre_pull)
     bpy.app.handlers.load_post.append(_load_post)
     bpy.app.handlers.depsgraph_update_post.append(sync._depsgraph_post)
     for lst in (bpy.app.handlers.undo_pre, bpy.app.handlers.redo_pre):
@@ -1438,6 +1456,7 @@ def unregister():
     for h, f in ((bpy.app.handlers.render_post, _render_post),
                  (bpy.app.handlers.render_complete, _render_complete_pull),
                  (bpy.app.handlers.render_cancel, _render_cancel_pull),
+                 (bpy.app.handlers.load_pre, _load_pre_pull),
                  (bpy.app.handlers.load_post, _load_post),
                  (bpy.app.handlers.depsgraph_update_post, sync._depsgraph_post),
                  (bpy.app.handlers.undo_pre, sync._undo_pre), (bpy.app.handlers.redo_pre, sync._undo_pre),

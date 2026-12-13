@@ -222,18 +222,30 @@ LayerGizmoGroup *g_group = nullptr;
  * so it is cheap but not free: the poll runs on every event of the region. */
 bool layer_target_get(const bContext *C, Image **r_flat, int *r_index, Image **r_layer_image)
 {
-  /* BFA - paint layers (round 11): several selected layers get the cage around all of them (see #LayerGizmoGroup::multi). */
+  /* BFA - paint layers (round 11, fix round 8 item 10): the target list is resolved ONCE, by #layer_transform_targets, the
+   * same function the transform operators, the pivot and the bounds use. Several layers get the cage around all of them (see
+   * #LayerGizmoGroup::multi); ONE target that is not the active layer (the active one is locked, hidden or a group and
+   * another layer is selected) is that layer, not the active one, so the cage, the pivot and the tool agree. */
   {
     const SpaceImage *s = CTX_wm_space_image(C);
     Vector<layers::TransformTarget> many;
     const char *why = nullptr;
     if (s && ELEM(s->mode, SI_MODE_VIEW, SI_MODE_PAINT) && !(s->gizmo_flag & SI_GIZMO_HIDE) &&
-        layers::layer_transform_targets(C, many, &why) && many.size() > 1)
+        layers::layer_transform_targets(C, many, &why) && !many.is_empty())
     {
-      *r_flat = many[0].flat;
-      *r_index = many[0].index;
-      *r_layer_image = nullptr;
-      return true;
+      layers::Stack st;
+      if (many.size() == 1 && layers::stack_read(many[0].flat, st) && many[0].index < int(st.layers.size())) {
+        *r_flat = many[0].flat;
+        *r_index = many[0].index;
+        *r_layer_image = st.layers[many[0].index].image;
+        return true;
+      }
+      if (many.size() > 1) {
+        *r_flat = many[0].flat;
+        *r_index = many[0].index;
+        *r_layer_image = nullptr;
+        return true;
+      }
     }
   }
   /* BFA - end */
@@ -763,7 +775,12 @@ void layer_invoke_prepare(const bContext *C,
   {
     const char *reason = nullptr;
     group->start_target = layers::TransformTarget();
-    layers::layer_transform_target(C, group->start_target, &reason, true);
+    /* BFA - paint layers (fix round 8 item 10): the one target of the resolver, not always the active layer. */
+    Vector<layers::TransformTarget> one;
+    if (layers::layer_transform_targets(C, one, &reason, true) && one.size() == 1) {
+      group->start_target = one[0];
+    }
+    /* BFA - end */
   }
   float offset[2], scale[2], rotation;
   layer_values_get(group, offset, scale, &rotation);
@@ -820,6 +837,22 @@ bool ed::image_layers::layer_gizmo_tweaking()
 {
   return g_group != nullptr && g_group->cage != nullptr &&
          (g_group->cage->state & WM_GIZMO_STATE_MODAL) != 0;
+}
+
+bool ed::image_layers::layer_gizmo_debug(int &r_index, bool &r_multi, bool &r_hidden)
+{
+  r_index = -1;
+  r_multi = false;
+  r_hidden = true;
+  if (g_group == nullptr || g_group->cage == nullptr) {
+    return false;
+  }
+  r_multi = g_group->multi;
+  r_hidden = (g_group->cage->flag & WM_GIZMO_HIDDEN) != 0;
+  if (g_group->flat != nullptr && g_group->layer_idp != nullptr) {
+    r_index = layers::layer_index_of_group(g_group->flat, g_group->layer_idp);
+  }
+  return true;
 }
 
 void IMAGE_GGT_bfa_layer_transform(wmGizmoGroupType *gzgt)

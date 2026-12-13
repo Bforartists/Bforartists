@@ -11,7 +11,7 @@ Every check prints a line "PASS <label> | <numbers>" or "FAIL <label> | <numbers
 import bpy, numpy as np, os, sys, time, traceback
 
 PL = r"D:\bfa_wt\paint-spike\src\_misc\spikes\paint-01-image-layers"
-TMP = r"D:\bfa_wt\paint-spike\tmp\proto"
+TMP = os.environ.get("BFA_TEST_OUT", r"D:\bfa_wt\paint-spike\tmp\proto")      # BFA_TEST_OUT: where the tests write (fix round 8: tmp_fix8\out)
 os.makedirs(TMP, exist_ok=True)
 for p in (PL + r"\py_layers", PL + r"\gpu"):
     if p not in sys.path:

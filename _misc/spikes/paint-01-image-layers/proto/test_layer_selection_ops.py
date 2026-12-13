@@ -100,6 +100,10 @@ def case(label, flat, do, expect_error=None, expect_cancel=False):
     """Generator. do() -> (result, message). With expect_error: the call must fail with that text in its message and change
     nothing (state, selection, undo depth). Else: FINISHED, state changed, ONE visible undo step, undo and redo exact.
     Returns the state after (or None)."""
+    # Fix round 8 (item 3): this marker makes the selection part of the memfile of the step BEFORE the operator, which is why an
+    # undo that lost the selection stayed unnoticed here. The selection <-> undo behaviour is tested WITHOUT such a marker in
+    # test_fix8_selection_undo.py (script-set selection, A, Alt+A, Delete; Object / Edit Mode, Global Undo on / off) and, with real
+    # Shift+click events, in py_roundtrip/w5_range_collapsed.py. The marker stays here for the other things these cases check.
     undo_push("set-up of " + label)   # the RNA writes of the set-up (names, selection, active layer) belong to a step of their own
     yield 0.3
     s0 = full(flat)

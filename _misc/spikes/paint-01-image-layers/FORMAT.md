@@ -256,7 +256,7 @@ painting on a layer image itself are not noticed.
 
 Not covered: `bpy.data.libraries.write` (no hook before it), and `Image.copy()` of a layered flat
 creates a second flat that shares the same layer images (strip `bfa_paint` from the copy if that
-matters).
+matters). Placement lives in each painting's own stack, Apply and Flip are copy on write for a shared layer image, and (fix round 8) a colour setting changed on one painting is applied to every painting that shares a layer image with it; pixel edits (strokes) still show in both.
 
 Image menu operators that change the pixels of the stored picture (Invert, Flip, Rotate, Resize,
 Reload) are refused on a layered image, and so is projection painting in 3D.

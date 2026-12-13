@@ -538,7 +538,7 @@ New rule (`layer_transform_complete`, design item 5 in `image_bfa_layer_ops.cc`)
 - no generic push comes (`undo=False` script, nested, macro, no undo type): the layer step gets its own visible follower named "Move Layer" (a step marked
   `skip` that is the ACTIVE step when the main loop runs is invalid: `ED_undo_is_state_valid` asserts, tried first and crashed the run). **This differs from
   the direction "skip step without follower that merges with the next step"**: that merge is impossible in the main loop, so an `undo=False` layer transform stays
-  an undo step of its own, and a layer transform nested in an operator with undo makes TWO steps (its own and the outer operator's, same state).
+  an undo step of its own, and a layer transform nested in an operator with undo makes TWO steps (its own and the outer operator's, same state). **Corrected in fix round 8 (item 17): N layer transforms called by one operator with UNDO make N visible steps, one per transform with a real state in between, the outer operator adds none.**
 - Real-event proof (`test_layer_redo_panel.py`): modal Move, typed 0.1, Enter -> one visible step "Move*"; `ed.undo_redo` (with undo=True, like the panel's
   button) with the same value reproduces the modal result, with 0.2 gives start + 0.2 (not applied twice), a second adjustment works, Ctrl+Z x3 walks back
   through the layer step, the marker and the cube Move. The saved value of a modal run is in the units of the operator (typed 0.1 = 0.1 of the canvas width = 12.8 px, saved as 0.1333), the reviewer's `l_redo.py`
@@ -629,7 +629,7 @@ Two earlier versions failed: keyed on a changed `session_uid` and run at the end
 No hook on file load or exit was added: `BKE_CB_EVT_LOAD_PRE` / `BKE_CB_EVT_EXIT_PRE` callbacks are registered from BFA code.
 
 ### Open / limits
-- An `undo=False` script or a nested call of a layer transform is an undo step of its own (`Move Layer`), nested in an operator with undo it is two steps; the direction "skip step that merges with the next" cannot work (a skipped active step is invalid in the main loop).
+- An `undo=False` script or a nested call of a layer transform is an undo step of its own (`Move Layer`), nested in an operator with undo it is two steps (corrected in fix round 8, item 17: one step per nested transform, see there); the direction "skip step that merges with the next" cannot work (a skipped active step is invalid in the main loop).
 - A property edit of another datablock in Edit / Sculpt / Pose Mode is lost by undo, as in plain Blender (finding 3); only layer operators persist it.
 - `h_limits.py` (undo steps limited to 3, memory limit): 14 of 16 reachable undos differ from the recorded state, in Object and Edit Mode, also in the reviewer's own first run (11 of 16 with a memory limit); the limit is not enforced for steps pushed through the BKE API (a step count of 16 stayed reachable) and the script maps visible steps to recorded states one to one. Not investigated, not one of the 11 findings.
 - `e1_nocurve` S3: the script calls `undo()` after a CANCELLED operator and goes below the start of its stack (KeyError), `e2` GZ: `SpaceImageEditor.show_gizmo_tool` does not exist; both are script errors.
@@ -849,3 +849,158 @@ Colour space / alpha changes on a painting whose transformed layers are resample
 
 ### Final run (build of 12 December 2026, after the last edit)
 `tmp_col\run_everything5.sh`: proto `run_all.sh` byte + float (72 summary lines, all 0 fail, incl. test_layer_color_settings 34 / 29, test_layer_scale_mouse 8 / 8, scale_exactness 12 / 12, the undo walks and the redo panel test); py_roundtrip headless (16 scripts, 0 fail lines, v1_pull_display 9 pass); windowed v2 14, v3 18, v4 9, r6 138, r7 5, r9 200, r10 45, x2 2, u1 24 (1920 px), u2 37, u3 35, u4 6, u5 9, v6 3, w1 10, w2 16, w3 26, w4 2, x3 9, x4 9, x5 10, y1 2, y2 15 + 15 (r4_gui prints no summary, as before); repro g1 55, g2 13, g3 37, g4 17, g5 8, g6 7, all 0 fail; review6 m1 x4, m2 3, m5 5 pass, m3 prints no check, m4 (a) fails by design (removed operator); review7 l_redo x2, a2, a, n_modes, f_goff, c_rename x3, b_repair x2, d_two, g_load, k_part2, i_history x4 pass, b2_editslider fails as before (plain Blender does the same), m_wm and e_memory print no summary as before, h_limits 3 / 3 (re-run on the same binary after the script fix, see C7); undo matrix 17 runs (OBJECT, EDIT, SCULPT, POSE, WEIGHT_PAINT, TEXTURE_PAINT, IMGPAINT, Global Undo on and off, byte and float): all 0 fail; review5 e1 / e2 fail with their old script errors as in round 11. Logs `tmp_col\f5_*.txt`.
+
+## Fix round 8 (12 December 2026): the eighth review's findings (17 items and the range select)
+
+Every finding had a reproduction from the reviewer (`tmp_review8\s*.py`, logs in `tmp_review8\out`) that failed on build `ec0ff81113f` (red) and now has a permanent test that fails there and passes now (green). The reviewer's own failing logs are the "before" evidence; the new tests were not run against an old build (no second build was kept), except where said. New tests live in `proto/` and `py_roundtrip/`; helper `proto/rv8.py` (the reviewer's `r8.py`, output folder in `BFA_TEST_OUT`) and the internal test operator `image.bfa_layer_info` (item 10). `FORMAT.md`: no stored data changed, version not bumped (one sentence added about `Image.copy()`).
+
+### 1. Auto Apply applied the wrong layer (`s1_autoapply.py`)
+- **Wrong**: `layer_transform_complete` / `layer_gizmo_complete` called `auto_apply_active`, which resampled `st.active`. With a selection that resolves to ONE layer that is not the active one (active locked, hidden or a group) the moved layer C stayed unapplied and the locked active layer B was resampled (its rotation 0.5 and its pixels destroyed).
+- **Changed**: `auto_apply_active` is gone; the single-layer form calls `auto_apply_layers` with the transform's own target (the same function as the several-layer form): only layers that were TRANSFORMED are applied, hidden or locked ones are skipped. `apply_core` got a guard (group, no image, locked through the groups above: report, change nothing), so no caller (Apply, Auto Apply, a script) can resample a locked layer. Hidden layers are not refused in `apply_core` (an explicit Apply on a hidden layer stays allowed), Auto Apply never gets one.
+- **Test**: `proto/test_fix8_targets.py`: cases 1 to 4 (locked active + moved C: B keeps placement and pixels, C applied; hidden active; active group with one child; undo of the non-active single target) and "Apply on a locked layer is refused, nothing changes".
+
+### 2. Layer images made again by undo / redo came back in the default colour space (`s2d_recreate.py`, `s4_multi_undo.py`)
+- **Root cause (found by measuring, not by reading)**: `ColorManagedColorspaceSettings` holds two fields, `name` AND `interop_id`. `new_layer_image`, `image_recreate` and `make_new_image_layered` copied only the name (`STRNCPY`); the interop id stayed that of the default space (sRGB), and the colour management resolves the space from it when a datablock is read back (memfile undo / redo, also behind the mode steps of Edit Mode). Images that went through the RNA setter (it sets both) survived, which hid it (the reviewer's plain-image control kept its space). Two earlier guesses were measured and dropped: the colour record of the step (`ImageInfo`) was right (debug print: `Non-Color` right after the re-creation), and tagging the image for the memfile (`recalc_after_undo_push`) changed nothing. Debug prints were removed.
+- **Changed**: the three places use `IMB_colormanagement_colorspace_settings_set` (name and interop id). Alpha mode and View as Render were never affected.
+- **Test**: `proto/test_fix8_color.py` (d): New Layer, undo, redo; Delete, undo; Apply with resize, undo, redo; each in Object Mode and in Edit Mode, Non-Color painting, byte and float, Global Undo on and off; (d2) a painting set to Non-Color BEFORE it was made layered: undo + redo of New Layer must not change any of its images (this failed too, on images the layer step never touched). `s2d_recreate.py` with GOFF. `s4_multi_undo.py` became `test_multi_undo_walk.py` (item 17).
+
+### 3. Selection and undo (`s10_sel_undo.py`)
+- **Wrong**: the selection (`selected` keys) is a display state without an undo step. With Global Undo on, Ctrl+Z of a Move of three selected layers brought the layers back, but the memfile read gave the selection of the older step: nothing selected, and a repeated Move hit one layer. With Global Undo off (the layer step is visible itself) it was right.
+- **Design chosen**: the layer step already stores the stack description before / after, which holds the `selected` flags and `active`. Decode records the wanted description of the painting (`g_pending_selection`; the last decoded step wins: for an undo the oldest undone step's "before", for a redo the newest redone step's "after") and the hooks that run after the memfile read (`layer_ops_after_memfile_decode`; `undo_end` for the Edit Mode repair, which replays older steps) put flags and active layer on the painting. Why: it pushes NO step, so the undo stack stays valid (the active step is never a skip step, asserted in every case); a step per selection change would add an undo step for every Shift+click, A and Alt+A, and a script that sets `layer.select` through RNA can never push one; storing the selection in the memfile alone would give the Move the selection of the click before it, not the one it acted on. The recorded descriptions hold guarded IDProperty copies: `reset_session_state` frees them (without it: "Not freed memory blocks" and a crash at quit, found by the first run).
+- **Test**: `proto/test_fix8_selection_undo.py` (NO masking marker between selection and operator): script-set {B,C,D}, `bfa_layer_key` SELECT_ALL (A) and DESELECT_ALL (Alt+A) and {A,C}, then Move, Ctrl+Z (layers back, selection = the one the Move acted on, active step valid), repeated Move (same layers), undo + redo; Delete of {B,D} and its repeat; Object and Edit Mode, Global Undo on and off. Real Shift+click events: `py_roundtrip/w5_range_collapsed.py` part 2. The `case()` helpers of `test_layer_selection_ops.py` and `test_layer_multi_transform.py` keep their marker (they check other things) with a comment pointing to the marker-less cases.
+
+### 4. Color Settings step stored every pixel (`s2_color.py`)
+- **Wrong**: `Impl::add_color` went through `add_modified`: 5242880 bytes for a byte 512 x 512 painting of 4 layers, 20971520 as float, for a change that touches no pixel.
+- **Changed**: a colour record holds the settings only (`Rec::color_only`), no snapshot. `pixel_repair`, `impl_apply` and `step_encode` skip it for pixels (the next older record of the image provides them); `undo_end` puts the colour settings on again, oldest step first, for images an older step of the same replay made.
+- **Test**: `test_fix8_color.py` (a): the step `Color Settings` has `bytes == 0`; pixels of every layer identical after undo / redo of colour steps around it.
+
+### 5. `Image.copy()` shares the layer images (`s2` part e)
+- **Found**: the prototype already treats a copied painting as sharing layers. Apply and Flip are copy on write for a shared layer image (`layer_image_shared`); Delete frees an image only at `id.us == 0`; placement (offset, scale, rotation) lives in the IDProperty group of each painting (copied), so it is independent. Pixel edits (a stroke) write the shared image and show in both paintings (known limit, FORMAT.md).
+- **Chosen**: colour settings are consistent: `color_images` collects every OTHER painting sharing a layer image with the changed one (transitively) with its layers, so both flats and all shared layers change together in one undo step. No copy on write was built.
+- **Test**: `test_fix8_color.py` (e): `flat2 = flat.copy()` shares the layer images; colour space of `flat` set to Non-Color: `flat2` and every layer image are Non-Color; one Ctrl+Z puts both back. The reviewer's `s2_color.py` check (e) ("flat2 stays alone") reports the changed value by design.
+
+### 6. ORA export of a float painting in sRGB (`s2` part f)
+- **Wrong**: `stack.is_linear` was `img.is_float or name.startswith("Linear")`; a float painting whose colour space is sRGB holds the shown values but went through linear -> sRGB again (0.5 became 0.737).
+- **Changed**: `is_linear` looks at the colour space only (`Linear*`, `ACEScg`, `scene_linear` are linear; sRGB, Non-Color and display spaces are shown as stored), float or byte. Import checked: a new float painting is made in the default linear space; the conversion asks `is_linear(flat)` and gives the same result.
+- **Test**: `test_fix8_color.py` (f): PNG of the layer holds 0.5 / 0.25 / 0.1 for the sRGB float painting, 0.737 for the Linear Rec.709 one; export + import returns 0.5.
+
+### 7. Individual Origins pivot for Rotate (`s9_individual.py`)
+- **Wrong**: only the scale used the layer's own centre; rotation read the control points, which the transform system had turned about the common pivot (centres moved by about 3 px).
+- **Changed**: `recalc_layers` in `transform_convert_bfa_image_layer.cc`: with Individual Origins each layer keeps its own centre while it rotates.
+- **Test**: `proto/test_fix8_individual_origins.py`: rotate 0.4 and -0.9: every centre stays (1e-3) and the rotation changes by the value; scale x1.5 still right; median-point scale; control: with the bounding box pivot the layers orbit.
+
+### 8. Alpha setting did nothing in the layered picture (`s3_alpha_gpu.py`)
+- **Decision by cost**: honouring Premultiplied / Channel Packed / None needs the same change in the CPU flatten (`image_bfa_layers.cc`) and in the GPU shader of the layers plus a pixel test of both. Neither reads the alpha mode today (the reviewer's s3: all five settings draw the same). Not small, so the control was REMOVED: the Alpha row of the Color section (`ui.py`), the RNA property `Image.bfa_layers.alpha_mode` and its callbacks (`rna_image_bfa_layers.inc`). New layer images still inherit the Image's alpha mode, the Image tab shows it. The Color section has Color Space and View as Render.
+- **Test**: `test_fix8_color.py` (g): no `alpha_mode` property on `bfa_layers`, a new layer inherits the Image's alpha mode; `test_layer_color_settings.py` and `x3_color_section.py` updated (no Alpha list, no Alpha row, "NO Alpha button"). `s3_alpha_gpu.py` sets the removed property and cannot run any more.
+
+### 9. Pull Render / Pull Composite pressed twice (`s7_pull_twice.py`)
+- **Wrong**: the second press cleared the one pending slot, `render.render` refused to start a second render and the failure branch cleared the slot again: the first render completed and pulled nothing ("0 -> 0 after 40 s").
+- **Changed** (`py_roundtrip/bfa_paint_roundtrip_spike/__init__.py`): a press while a pull waits AND a render job runs is refused (INFO report) and never touches the slot; a slot with no render job behind it is stale and replaced; the pull checks that the scene of the press still exists; a `load_pre` handler empties the slot (the `load_post` one stays).
+- **Test**: `py_roundtrip/v7_pull_twice.py` (windowed, real render): second press CANCELLED with the slot unchanged, the first render pulled (0 -> 1), slot empty afterwards, handler registered once, stale slot replaced, pull then F12 = one painting, painting deleted while a pull waits (slot empty, no job, Blender answers), file load while a pull waits (a persistent `load_post` handler asserts the slot is empty).
+
+### 10. Cage, box, pivot and tool use one target list
+- **Wrong**: `layer_transform_targets` returned the right list (C), but the cage (`layer_target_get`), the cage's start target and the 2D box (`layer_gizmo2d_bounds`) used the active layer unless two or more layers were targets.
+- **Changed**: one resolver: `layer_target_get` and the gizmo's start target take the list from `layer_transform_targets` (one target = that layer, several = the multi cage); `layer_gizmo2d_bounds` takes the box of the whole list. New internal test operator `image.bfa_layer_info` (writes targets, box, pivot and the layer the cage is on) and `ed::image_layers::layer_gizmo_debug`.
+- **Test**: `test_fix8_targets.py` "item 10": active B locked, C selected: targets [C]; cage linked, shown and on C; box = the box of C computed from its properties (1e-4 UV); pivot = centre of C; the Move changes C and not B; with two targets: one multi cage.
+
+### 11. "Tool 'builtin.layer_transform' not found for space 'IMAGE_EDITOR'" (`s6_tool_msg.py TWO=1`)
+- **Cause**: the tool belongs to workspace and mode, not to the editor. A plain second Image Editor that changes its mode re-initialises the tool of that mode (`toolsystem_reinit_with_toolref`); the Python activation looks in the tool list of THAT editor (the layer tools poll false there) and reports the warning.
+- **Changed**: a hunk with a BFA comment in `wm_toolsystem.cc`: when the context is an Image Editor that is not showing a layered image the layer tool is not activated again (the reference stays; `tool_fallback_if_not_layered` still returns the default tool when no editor shows a layered image). With no Image Editor in the context (file load) the old path runs.
+- **Test**: `py_roundtrip/v8_tool_msg.py` (the reviewer's s6, TWO=1 as default): a wrapper on `activate_by_id` finds no failed activation during the ordinary actions, and the layered editor keeps `builtin.layer_transform`.
+
+### 12. Multi-layer Apply failing partway
+- **Changed**: `layer_transform_apply_exec`: layers that cannot be resampled (byte layer in a float painting) are refused BEFORE anything changes (the existing check). If `apply_core` still fails for a later layer after earlier ones were applied, the step is pushed for what was done and a warning says so (before: CANCELLED, layers changed, no undo step).
+- **Test**: the good path (three layers, one step, one Ctrl+Z gives all three back) is in `test_fix8_targets.py`. **The partial-failure path is NOT tested**: after the validation it is reachable only by a resample error (no image buffer, out of memory), which no script can provoke.
+
+### 13. Stale design comments
+The header of `image_bfa_layer_ops.cc` (design item 5) and the `push_step` doc said the layer step "waits and merges with the next step"; the code (and rounds 6 / 7 here) give it its own visible follower. Both texts now say what the code does; new items 5b (selection) and the consequence of item 17 are written there.
+
+### 14. Upstream hunks
+- `transform_gizmo_2d.cc`: BFA markers with the reason on the `scale_handles` parameter of `gizmo2d_calc_rotation` and on the `gizmo2d_calc_rotation(C, true)` call.
+- `space_image.py`: "Save a Copy" is back in the upstream order (Save, Save As, Save a Copy); the hook lines `image_save_end` come after those three (the hook's own text already said "below Save a Copy").
+- Table of every upstream file touched by the prototype, below (hunks counted with `git diff -U0` against the merge base `daac4b00d94`).
+
+### 15. macOS keymap
+`Bforartists-macOS.py`: Group and Merge Selected are Cmd+G / Cmd+J (`oskey`) like that keymap's `node.group_make` and `object.join`; Shift+D, Delete, A and Alt+A are the same keys as its `object.duplicate_move`, `object.delete` / `node.delete`, `object.select_all`. Test `proto/test_keymap_macos.py` (headless, reads both preset files as text; the file before had `ctrl` on both keys).
+
+### 16. Test honesty
+- `v4_save_layered.py`: `not stack_min.refresh() or True` became a signature comparison plus the native stale check (`bfa_layers_refresh(check_only=True)`).
+- `w1_selection.py`: the Ctrl+click and range checks had `or True` and an accepting `or`; now the effective selection (selected rows plus the active one) must be exactly {1,3} / {0,1,2,3}. Run with the tight checks: 10 pass.
+- `v3_plain_ui.py`: the UV row was never tested (`ui_mode = 'UV'` raises a TypeError that was swallowed). `SpaceImageEditor.mode` is the real property (VIEW, PAINT, MASK, UV); the mode is asserted, nothing is swallowed.
+- Alpha checks: removed with the property (item 8), replaced by "no property" checks.
+- Own mistakes found while writing the new tests: the reviewer's `s2` (c) ran `bpy.ops.mesh.subdivide` in the Image Editor context where it makes no undo step (so its "undo of subdivide" undid the colour step); my first click helper for `w5` hit empty panel space for the last row (a plain click on an already active row "passed"). Both fixed in the permanent versions.
+
+### 17. An UNDO operator that calls two layer transforms
+- **Measured** (`test_multi_undo_walk.py`): a Python operator with the UNDO flag that calls `transform.translate` and `transform.rotate` on the layers makes TWO visible steps (`Move Layers`, `Rotate Layers`), one per transform, and the outer operator's own push adds none; the state between the two exists and Ctrl+Z reaches it. Rounds 6 / 7 said a nested transform makes "two steps, its own and the outer operator's, same state": wrong for the count (N transforms give N steps).
+- **Chosen: the doc is corrected** (the two sentences in rounds 6 / 7 are marked, design item 5 in `image_bfa_layer_ops.cc`); the code stays. Merging the steps would need the layer step to know whether an outer operator will push, which it cannot (an `undo=False` script or a macro without UNDO would then leave a `skip` step active).
+- **Test**: `test_multi_undo_walk.py` records the state between the two transforms and walks exactly one undo per recorded state (every undo lands on the previous recorded state; the active step is never a skip step; every redo lands on the next state): OBJECT, EDIT, SCULPT, Global Undo on and off. The reviewer's s4 counted `n + 2` undos (the extra ones leave the recorded range: its "FAIL every undo lands on a recorded state") and did not know the state between the transforms; nothing in the product failed there.
+
+### Shift+click range over a collapsed group
+- **Wrong**: `view_item_click_select` (shared upstream code) visits every row of the tree, also the children of a collapsed group; a range selected hidden rows one by one and Merge Selected took them.
+- **Behaviour chosen**: a collapsed group inside a range counts as the group: the group row is selected (it is visible) and acts once with all its layers (`selection_roots` lets a selected group cover its children); a row with a collapsed ancestor is never selected by a range or click. Implemented in BFA code (`EntryViewItem::set_selected`, `interface_template_bfa_image_layer_tree.cc`), the shared function is untouched.
+- **Test**: `py_roundtrip/w5_range_collapsed.py` (real clicks on the rows): control without a group (A to C selects A, B, C); group of B and C collapsed, plain click D, Shift+click A: selected D, G, A and NOT B, C; transform targets A, B, C, D; group expanded: Shift+click A to B selects exactly A and B, Move changes exactly them, Ctrl+Z gives back layers and selection, a repeated Move hits the same layers. Not shown red: the version without the guard was not run.
+
+### Not tested / limits
+- Item 12 partial failure (see there); the "red before" run of the new tests against the old build was not repeated (the reviewer's failing logs are the evidence); the hunk in `wm_toolsystem.cc` is tested only for the plain second editor (not for a file load with a layer tool, only by `v5_blend_reload` / `x4_ora_relative` still passing); Alpha is gone, so Premultiplied / Channel Packed / None remain unsupported in the layered picture (documented, not implemented); copy on write for pixels of copied paintings was not built.
+
+
+### Final run (Lite Release build of 12 December 2026, after the last source edit)
+Run by `tmp_fix8\final_run.sh` (own profile `tmp_join\user_res_fix8`, Global Undo off runs `user_res_fix8_goff` without `--factory-startup`, the preference asserted by the tests). Logs `tmp_fix8\out\final`.
+- **proto `run_all.sh`, byte and float**: 84 summary lines, all 0 fail. New: `test_fix8_targets` 17 / 17, `test_fix8_color` 32 / 32, `test_fix8_selection_undo` (OBJECT) 41 / 41, `test_fix8_individual_origins` 9 / 9, `test_multi_undo_walk` 13 / 13, `test_keymap_macos` 11 / 11. Changed: `test_layer_color_settings` 29 / 29 (was 34 / 29: the five Alpha checks went with the property). Unchanged: layer_transform 300, gizmo 80, transform_tools 100, transform_fixes 45, selection_ops 128, multi_transform 271, scale_mouse 8, scale_exactness 12, redo_panel 11, flatten_vs_gpu 169, panel_actions_undo 108, undo matrix OBJECT 72 and EDIT / SCULPT / POSE 2 each.
+- **Extra runs of the new tests**: selection undo EDIT, goff OBJECT, goff EDIT, float, goff float: 41 / 41 each; colour goff byte and float: 31 / 31; undo walk EDIT, SCULPT, float, goff OBJECT / EDIT / SCULPT: 13 / 13 each; targets goff 17 / 17.
+- **py_roundtrip headless** (15 scripts): 0 fail lines (v1 9, r1 79, r2 5, r3 18, t1 12, t4 30, t5 5, t5b 8, t6 67, t7 6, t8 24, t9 24, t11 11, x1 24, r8 6; `v5_blend_reload` prints no check and, windowed, ends at the 1200 s timeout as before).
+- **windowed**: v2 14, v3 22 (was 18: the UV row is real now), v4 9, r6 138, r7 5, r9 200, r10 45, x2 2, u1 24, u2 37, u3 35, u4 6, u5 9, v6 3, w1 10, w2 16, w3 26, w4 2, x3 9, x4 9, x5 10, y1 2, y2 15 + 15, new: v7 10, v8 2, w5 15; all 0 fail. Repro g1 55, g2 13, g3 37, g4 17, g5 8, g6 7, 0 fail.
+- **undo matrix** (17 seeds, byte / float, Global Undo on / off, 7 modes): all 0 fail.
+- **review7**: as in round 12 (l_redo x2, a2, a, n_modes, f_goff, c_rename x3, b_repair x2, d_two, g_load, k_part2, h_limits x2 (3 pass), i_history x4 pass; `b2_editslider` fails as before (plain Blender does the same); `m_wm`, `e_memory` print no check).
+- **review5**: e1 / e2 / e3 identical to round 12 (exploratory scripts, e1 1 fail, e2 1 pass 1 fail (the `GZ` attribute error), e3 no check).
+- **review6**: m2 3 pass, m5 5 pass, m3 prints no check, m4 (a) fails by design (removed operator) as before. **m1 (EDIT, SCULPT, POSE, TEXTURE_PAINT) now fails, 0 pass 1 fail each, a consequence of item 3 and NOT fixed**: `translate_auto()` of that script writes `active_index = 1` by RNA (no undo step) right before an operator and the walk expects the undo to bring back the older active layer (2). With item 3 the step restores the selection INCLUDING the active layer the operator acted on (1), so a repeat hits the same layers; both cannot hold. Only `active_index` differs (`got (3, 1, ...)`, `want (3, 2, ...)`), 3 states in EDIT / SCULPT, 1 in POSE and TEXTURE_PAINT. With the UI the two coincide (clicking a layer is its own step, "Set Paint Layer"); only a script that writes the active layer without a step sees the change. Left as it is, reported.
+- **reviewer's `s1`..`s11`** (copies in `tmp_fix8\rev8`, own output folder): s1 6 pass 2 fail (the 2 failing checks compare the placement before and after an Auto Apply, which is identical by definition: a flaw of that script, the permanent test compares pixel hashes; case 1, the finding, passes), s2 byte 10 / 4 and float 11 / 3 (the (c) Edit Mode checks run `mesh.subdivide` in the Image Editor context, which makes no undo step; (e) now reports the changed copy, by design; (a), (b), (d), (f) pass), s2d 4 pass 0 fail with Global Undo on and off, s3 not runnable (sets the removed Alpha property), s4 all six variants 11 pass 1 fail (only "every undo lands on a recorded state": the script counts `n + 2` undos and does not know the state between the two nested transforms; `test_multi_undo_walk.py` is the corrected form and passes), s6 pass, s7 3 pass, s8 5 pass, s9 7 pass, s10 5 / 5 and goff 5 / 5, s11 prints no check (the UV panels line is information).
+- `Not freed memory blocks: 1` at exit in `test_flatten_vs_gpu` (0.00006 MB) is the same as before this round (it is in the reviewer's old log too). Every run leaves Blender's own `quit.blend` in the user's temp folder (a default of the program, not a file of the tests).
+
+### Upstream files touched (against merge base `daac4b00d94`)
+The files that are new (BFA-only: icons, `bfa_image_layer*.py`, the `image_bfa_layer*` sources, `ED_image_bfa_layers.hh`, the tree template, `transform_convert_bfa_image_layer.cc`, `rna_image_bfa_layers.inc`, the image engine layer drawing mode and its shaders) are not listed. Fix round 8 touched `transform_gizmo_2d.cc` (comments only), `space_image.py` (order), `wm_toolsystem.cc` (new hunk, 2 hunks incl. the include) and `Bforartists-macOS.py` (the two keys).
+
+| File | Hunks | Lines |
+|---|---|---|
+| `scripts/presets/keyconfig/Bforartists-macOS.py` | 1 | +24 / -1 |
+| `scripts/presets/keyconfig/Bforartists.py` | 1 | +20 / -1 |
+| `scripts/startup/bl_operators/image.py` | 6 | +172 / -0 |
+| `scripts/startup/bl_ui/__init__.py` | 1 | +6 / -0 |
+| `scripts/startup/bl_ui/space_image.py` | 10 | +45 / -2 |
+| `scripts/startup/bl_ui/space_toolsystem_toolbar.py` | 3 | +11 / -0 |
+| `source/blender/draw/CMakeLists.txt` | 3 | +7 / -0 |
+| `source/blender/draw/engines/image/image_instance.hh` | 2 | +9 / -0 |
+| `source/blender/draw/engines/image/image_shader.hh` | 1 | +7 / -0 |
+| `source/blender/draw/engines/image/shaders/infos/engine_image_infos.hh` | 1 | +33 / -0 |
+| `source/blender/draw/engines/overlay/overlay_cursor.hh` | 4 | +17 / -1 |
+| `source/blender/editors/datafiles/CMakeLists.txt` | 1 | +10 / -0 |
+| `source/blender/editors/include/UI_icons.hh` | 1 | +10 / -0 |
+| `source/blender/editors/include/UI_interface_c.hh` | 1 | +3 / -0 |
+| `source/blender/editors/interface/CMakeLists.txt` | 1 | +1 / -0 |
+| `source/blender/editors/interface/interface_icons.cc` | 2 | +9 / -0 |
+| `source/blender/editors/render/render_internal.cc` | 3 | +15 / -0 |
+| `source/blender/editors/sculpt_paint/mesh/paint_image_2d.cc` | 9 | +68 / -3 |
+| `source/blender/editors/sculpt_paint/mesh/paint_image_proj.cc` | 2 | +15 / -0 |
+| `source/blender/editors/space_image/CMakeLists.txt` | 1 | +4 / -0 |
+| `source/blender/editors/space_image/image_ops.cc` | 13 | +57 / -0 |
+| `source/blender/editors/space_image/image_undo.cc` | 3 | +13 / -0 |
+| `source/blender/editors/space_image/space_image.cc` | 7 | +36 / -0 |
+| `source/blender/editors/space_outliner/outliner_draw.cc` | 2 | +11 / -0 |
+| `source/blender/editors/transform/CMakeLists.txt` | 1 | +1 / -0 |
+| `source/blender/editors/transform/transform.cc` | 1 | +4 / -1 |
+| `source/blender/editors/transform/transform_convert.cc` | 3 | +13 / -0 |
+| `source/blender/editors/transform/transform_convert.hh` | 1 | +4 / -0 |
+| `source/blender/editors/transform/transform_generics.cc` | 2 | +10 / -0 |
+| `source/blender/editors/transform/transform_gizmo_2d.cc` | 11 | +61 / -3 |
+| `source/blender/editors/transform/transform_ops.cc` | 2 | +6 / -0 |
+| `source/blender/editors/transform/transform_orientations.cc` | 2 | +15 / -0 |
+| `source/blender/editors/undo/ed_undo.cc` | 3 | +11 / -0 |
+| `source/blender/editors/undo/memfile_undo.cc` | 2 | +9 / -0 |
+| `source/blender/editors/undo/undo_system_types.cc` | 2 | +8 / -0 |
+| `source/blender/makesrna/intern/rna_image.cc` | 3 | +14 / -0 |
+| `source/blender/makesrna/intern/rna_image_api.cc` | 4 | +16 / -0 |
+| `source/blender/makesrna/intern/rna_ui_api.cc` | 1 | +10 / -0 |
+| `source/blender/windowmanager/WM_types.hh` | 1 | +6 / -0 |
+| `source/blender/windowmanager/gizmo/intern/wm_gizmo_group.cc` | 2 | +5 / -0 |
+| `source/blender/windowmanager/intern/wm_toolsystem.cc` | 2 | +16 / -0 |
+| **41 upstream files** | **122** | |

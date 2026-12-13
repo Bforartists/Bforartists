@@ -36,7 +36,7 @@ import bfa_paint_roundtrip_spike as spike                        # noqa: E402
 from bfa_paint_roundtrip_spike import stack_min, sync, ui, planes_gn   # noqa: E402,F401
 import layer_test_util as tl                                     # noqa: E402,F401
 
-TMP = r"D:\bfa_wt\paint-spike\tmp_join"
+TMP = os.environ.get("BFA_TEST_OUT", r"D:\bfa_wt\paint-spike\tmp_join")
 os.makedirs(TMP, exist_ok=True)
 
 

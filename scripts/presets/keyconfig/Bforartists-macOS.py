@@ -4380,8 +4380,12 @@ keyconfig_data = \
    # transform context (View / Paint mode of a LAYERED image, no paint curve brush): on a plain image, in UV or Mask mode and
    # with a paint curve brush they pass through. Not bound (collision): X (Image Paint: wm.radial_control; UV Editor:
    # mesh.select_mode). Lost: no keys for the layer list.
-   ("image.bfa_layer_key", {"type": 'G', "value": 'PRESS', "ctrl": True}, {"properties": [("action", 'GROUP')]}),
-   ("image.bfa_layer_key", {"type": 'J', "value": 'PRESS', "ctrl": True}, {"properties": [("action", 'MERGE_SELECTED')]}),
+   # BFA - paint layers (fix round 8 item 15): Group and Merge use Cmd (`oskey`) on macOS, as this keymap's `node.group_make`
+   # (Cmd+G) and `object.join` (Cmd+J); Ctrl is not the command modifier here. Shift+D, Delete, A and Alt+A are the same
+   # keys as this keymap's `object.duplicate_move`, `object.delete` / `node.delete`, `object.select_all`. Lost if reverted:
+   # the macOS keys of Group and Merge do not match the rest of the keymap.
+   ("image.bfa_layer_key", {"type": 'G', "value": 'PRESS', "oskey": True}, {"properties": [("action", 'GROUP')]}),
+   ("image.bfa_layer_key", {"type": 'J', "value": 'PRESS', "oskey": True}, {"properties": [("action", 'MERGE_SELECTED')]}),
    ("image.bfa_layer_key", {"type": 'D', "value": 'PRESS', "shift": True}, {"properties": [("action", 'DUPLICATE')]}),
    ("image.bfa_layer_key", {"type": 'DEL', "value": 'PRESS'}, {"properties": [("action", 'DELETE')]}),
    ("image.bfa_layer_key", {"type": 'A', "value": 'PRESS'}, {"properties": [("action", 'SELECT_ALL')]}),

@@ -385,6 +385,10 @@ static int gizmo2d_calc_transform_orientation(const bContext *C)
   return V3D_ORIENT_GLOBAL;
 }
 
+/* BFA - paint layers (fix round 8 item 14): the extra `scale_handles` argument (default false = the upstream call and result)
+ * lets the scale handles of a layer ask for the layer's OWN rotation in both orientations, while the arrows and the cage use
+ * the Orientation setting (see the BFA hunk in the body). Lost if reverted: the scale handles of a rotated layer do not turn
+ * with it when the orientation is Global. */
 static float gizmo2d_calc_rotation(const bContext *C, const bool scale_handles = false)
 {
   ScrArea *area = CTX_wm_area(C);
@@ -905,7 +909,10 @@ static void gizmo2d_resize_refresh(const bContext *C, wmGizmoGroup *gzgroup)
       ggd->gizmo_xy[i]->flag &= ~WM_GIZMO_HIDDEN;
     }
     copy_v2_v2(ggd->origin, origin);
+    /* BFA - paint layers (fix round 8 item 14): `true` = the scale handles; for a layer they turn with the layer whatever the
+     * Orientation says (scale acts along its own axes). Identical to upstream for every other editor. */
     ggd->rotation = gizmo2d_calc_rotation(C, true);
+    /* BFA - end */
   }
 }
 

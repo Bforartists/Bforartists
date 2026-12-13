@@ -230,8 +230,16 @@ def checksum(img):
 
 
 def is_linear(img):
-    """Float buffers hold scene-linear values; byte buffers hold what their colour space says."""
-    return img.is_float or img.colorspace_settings.name.startswith("Linear")
+    """True when the stored numbers are linear light, False when they are encoded as they are shown (sRGB).
+
+    Fix round 8 (item 6): this looked only at `is_float`, so a float painting whose colour space was set to sRGB (its
+    numbers are then the shown sRGB values, no transfer function applies) was exported to ORA with a second linear ->
+    sRGB conversion (0.5 became 0.737). The colour space decides, float or byte alike: the scene-linear spaces
+    (Linear ..., ACEScg) are linear, every other one (sRGB, Non-Color, Filmic / AgX display spaces) is shown as stored.
+    A float image in the default colour space (Linear Rec.709) is unchanged. Lost if reverted: ORA export of a float
+    painting in sRGB is too bright."""
+    name = img.colorspace_settings.name
+    return name.startswith("Linear") or name.startswith("ACEScg") or name == "scene_linear"
 
 
 def convert_pixels(px, src, dst):

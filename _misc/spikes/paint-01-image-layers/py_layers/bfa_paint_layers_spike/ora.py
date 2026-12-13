@@ -239,9 +239,10 @@ def import_ora(filepath, name=None, float_buffer=False):
                              "opacity": float(el.get("opacity", 1.0))})
                 continue
             px = _load_png(data, tmp, "in%d" % i)
-            if float_buffer:                 # straight sRGB -> premultiplied linear
+            if float_buffer:                 # straight sRGB -> premultiplied, linear when the new image's colour space is (item 6)
                 px = px.copy()
-                px[..., :3] = blend_np.srgb_to_linear(px[..., :3])
+                if stack.is_linear(flat):
+                    px[..., :3] = blend_np.srgb_to_linear(px[..., :3])
                 px = blend_np.premultiply(px)
             canvas = np.zeros((h, w, 4), np.float32)
             x, y = int(float(el.get("x", 0))), int(float(el.get("y", 0)))

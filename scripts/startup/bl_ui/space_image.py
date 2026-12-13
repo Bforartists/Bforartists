@@ -444,10 +444,12 @@ class IMAGE_MT_image(Menu):
         if ima:
             layout.operator("image.save", icon="FILE_TICK")
             layout.operator("image.save_as", icon="SAVE_AS")
-            # BFA - paint layers: Save Layered Image / Save Layered Image As... (OpenRaster) directly under Save As.
+            layout.operator("image.save_as", text="Save a Copy", icon="SAVE_COPY").copy = True
+            # BFA - paint layers (fix round 8 item 14): Save Layered Image / Save Layered Image As... (OpenRaster) after the
+            # three upstream save entries, which keep their order (Save, Save As, Save a Copy); the hook lines are the only
+            # insertion. Lost: no menu entry to save a layered image as .ora.
             _bfa_layer_hooks.draw("image_save_end", layout, context)
             # BFA - end
-            layout.operator("image.save_as", text="Save a Copy", icon="SAVE_COPY").copy = True
 
         if ima and ima.source == "SEQUENCE":
             layout.operator("image.save_sequence", icon="SAVE_All")
