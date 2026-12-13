@@ -312,6 +312,34 @@ class IMAGE_PT_bfapl_layers_transform(Panel):
         layout.prop(act, "rotation", text="Rotation")
 
 
+class IMAGE_PT_bfapl_layers_color(Panel):
+    """Sub-section "Color" of the sidebar Layers panel (round 12): Color Space, Alpha and View as Render of the PAINTING,
+    applied to the flat and to every layer image together, one undo step. The Image tab shows the same three for the
+    flat only and greys them out (Blender disables that block while the image is dirty, and the flat of a layered image
+    always is), so this is where a layered image is set. Only the interpretation of the pixels changes, not their values."""
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'UI'
+    bl_category = "Layers"
+    bl_label = "Color"
+    bl_parent_id = "IMAGE_PT_bfapl_layers"
+    bl_options = {'DEFAULT_CLOSED'}
+
+    @classmethod
+    def poll(cls, context):
+        flat = ops.find_flat(context)
+        return flat is not None and stack.is_layered(flat)
+
+    def draw(self, context):
+        layout = self.layout
+        layers = ops.find_flat(context).bfa_layers
+        layout.use_property_split = True
+        layout.use_property_decorate = False
+        layout.prop(layers, "colorspace", text="Color Space")
+        layout.prop(layers, "alpha_mode", text="Alpha")
+        layout.use_property_split = False
+        layout.prop(layers, "view_as_render", text="View as Render")  # BFA - checkbox floats left of its label
+
+
 class IMAGE_PT_bfapl_layers_popover(Panel):
     """Same content as the sidebar panel, opened from the header."""
     bl_space_type = 'IMAGE_EDITOR'
@@ -462,7 +490,7 @@ SHELF_PANELS = (IMAGE_PT_bfa_layer_shelf, IMAGE_PT_bfa_layer_shelf_transform, IM
 tab_category_fix(SHELF_PANELS)
 
 classes = (IMAGE_MT_bfa_layer_transform, IMAGE_MT_bfa_layer_snap, IMAGE_MT_bfa_layer, BFAPL_MT_layer_specials,
-           BFAPL_MT_layer_context_menu, IMAGE_PT_bfapl_layers, IMAGE_PT_bfapl_layers_transform,
+           BFAPL_MT_layer_context_menu, IMAGE_PT_bfapl_layers, IMAGE_PT_bfapl_layers_transform, IMAGE_PT_bfapl_layers_color,
            IMAGE_PT_bfapl_layers_popover) + SHELF_PANELS
 
 

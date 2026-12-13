@@ -90,6 +90,7 @@
 #include "BKE_global.hh"
 #include "BKE_idprop.hh"
 #include "BKE_image.hh"
+#include "BKE_image_gpu.hh"
 #include "BKE_lib_id.hh"
 #include "BKE_main.hh"
 #include "BKE_paint.hh"
@@ -107,6 +108,7 @@
 #include "DNA_windowmanager_types.h"
 #include "DNA_workspace_types.h"
 
+#include "IMB_colormanagement.hh"
 #include "IMB_imbuf.hh"
 #include "IMB_imbuf_types.hh"
 #include "IMB_partial_update.hh"
@@ -127,6 +129,7 @@
 
 #include "ED_screen.hh"
 
+#include "UI_interface_c.hh"
 #include "UI_interface_layout.hh"
 #include "UI_view2d.hh"
 #include "UI_resources.hh"
@@ -302,6 +305,16 @@ struct ImageInfo {
   bool is_float = false;
   short alpha_mode = IMA_ALPHA_STRAIGHT;
   std::string colorspace;
+  /* BFA - paint layers (round 12): View as Render, part of the colour settings of the painting (see #ColorState). */
+  bool view_as_render = false;
+};
+
+/** BFA - paint layers (round 12): the three colour settings of an image (Color Space, Alpha, View as Render), what the
+ * Color section of the Layers tab edits for the flat and every layer image together. Lost: a colour step could not be undone. */
+struct ColorState {
+  std::string colorspace;
+  short alpha_mode = IMA_ALPHA_STRAIGHT;
+  bool view_as_render = false;
 };
 
 struct Rec {
@@ -319,6 +332,10 @@ struct Rec {
   bool pre_exists = true;
   bool post_exists = true;
   ImageInfo info;
+  /** Round 12: a Color Settings record also restores the colour settings of the image (before / after), the pixels
+   * stay as they are (only their interpretation changes). */
+  bool color = false;
+  ColorState color_pre, color_post;
 };
 
 /** The stack description of a flat image: the parsed stack plus the NAMES of the layer images (a memfile undo gives
@@ -357,9 +374,61 @@ static ImageInfo image_info_of(Image *im)
     info.is_float = ibuf->float_data() != nullptr;
     info.alpha_mode = im->alpha_mode;
     info.colorspace = im->colorspace_settings.name;
+    info.view_as_render = (im->flag & IMA_VIEW_AS_RENDER) != 0;
   }
   BKE_image_release_ibuf(im, ibuf, nullptr);
   return info;
+}
+
+static ColorState color_state_of(const Image *im)
+{
+  ColorState c;
+  c.colorspace = im->colorspace_settings.name;
+  c.alpha_mode = im->alpha_mode;
+  c.view_as_render = (im->flag & IMA_VIEW_AS_RENDER) != 0;
+  return c;
+}
+
+/** BFA - paint layers (round 12): put the colour settings \a c on \a im WITHOUT freeing its buffers (the RNA update of
+ * the Image does, which would blank a generated layer image: its pixels exist only in memory). Only the interpretation
+ * changes: the name, the alpha mode, the flag, the colour space tag and alpha flags of the buffer, and the GPU texture
+ * (the editor makes it again with the new colour space). Float buffers keep their values: for them the colour space says
+ * what the numbers mean (scene linear by default), for 8-bit buffers it is the encoding of the bytes (sRGB by default).
+ * Lost: Color Space / Alpha of a painting could not be changed without erasing the layers. */
+static void image_apply_color(Image *im, const ColorState &c)
+{
+  if (!c.colorspace.empty()) {
+    IMB_colormanagement_colorspace_settings_set(&im->colorspace_settings, c.colorspace.c_str());
+  }
+  im->alpha_mode = eImageAlphaMode(c.alpha_mode);
+  SET_FLAG_FROM_TEST(im->flag, c.view_as_render, IMA_VIEW_AS_RENDER);
+  ImBuf *ibuf = BKE_image_acquire_ibuf(im, nullptr, nullptr);
+  if (ibuf) {
+    if (ibuf->float_data()) {
+      IMB_colormanagement_assign_float_colorspace(ibuf, im->colorspace_settings.name);
+    }
+    else {
+      IMB_colormanagement_assign_byte_colorspace(ibuf, im->colorspace_settings.name);
+    }
+    ibuf->flags &= ~(ImBufFlags::AlphaPremul | ImBufFlags::AlphaChannelPacked | ImBufFlags::AlphaIgnore);
+    switch (im->alpha_mode) {
+      case IMA_ALPHA_PREMUL:
+        ibuf->flags |= ImBufFlags::AlphaPremul;
+        break;
+      case IMA_ALPHA_CHANNEL_PACKED:
+        ibuf->flags |= ImBufFlags::AlphaChannelPacked;
+        break;
+      case IMA_ALPHA_IGNORE:
+        ibuf->flags |= ImBufFlags::AlphaIgnore;
+        break;
+      default:
+        break;
+    }
+    IMB_partial_update_mark_full(ibuf);
+  }
+  BKE_image_release_ibuf(im, ibuf, nullptr);
+  BKE_image_free_gpu_texture_caches(im);
+  DEG_id_tag_update(&im->id, ID_RECALC_EDITORS);
 }
 
 struct Impl {
@@ -399,6 +468,14 @@ struct Impl {
     }
     BKE_image_release_ibuf(im, ibuf, nullptr);
     recs.push_back(std::move(r));
+  }
+  /** Round 12: image whose colour settings the operation changes (the pixels do not change). */
+  void add_color(Image *im)
+  {
+    add_modified(im);
+    Rec *r = find(std::string(im->id.name + 2));
+    r->color = true;
+    r->color_pre = color_state_of(im);
   }
   /** Image the operation flips in place: the "before" pixels are kept, "after" is derived (see #Rec::flip). */
   void add_flip(Image *im, const bool horizontal)
@@ -551,6 +628,7 @@ static Image *image_recreate(Main *bmain, const Rec &r)
     return nullptr;
   }
   im->alpha_mode = eImageAlphaMode(r.info.alpha_mode);
+  SET_FLAG_FROM_TEST(im->flag, r.info.view_as_render, IMA_VIEW_AS_RENDER); /* BFA - round 12 */
   if (!r.info.colorspace.empty() && !STREQ(im->colorspace_settings.name, r.info.colorspace.c_str())) {
     STRNCPY(im->colorspace_settings.name, r.info.colorspace.c_str());
     BKE_image_signal(bmain, im, nullptr, IMA_SIGNAL_FREE);
@@ -674,6 +752,15 @@ static void impl_apply(
       pending_set(r.name, sn, flip);
     }
   }
+  /* Round 12: the colour settings of an image of a Color Settings step (the pixels are right already, only their
+   * meaning is put back). Skipped for an image the repair already settled. */
+  for (const Rec &r : impl.recs) {
+    if (r.color && (to_after ? r.post_exists : r.pre_exists) && !(repair && repair->names.count(r.name))) {
+      if (Image *im = find_image_ref(bmain, r.uid, r.name)) {
+        image_apply_color(im, to_after ? r.color_post : r.color_pre);
+      }
+    }
+  }
   if (repair) {
     for (const Rec &r : impl.recs) {
       repair->names.insert(r.name);
@@ -708,6 +795,9 @@ static bool step_encode(bContext * /*C*/, Main *bmain, UndoStep *us_p)
     }
     r.name = im->id.name + 2;
     r.uid = im->id.session_uid;
+    if (r.color) {
+      r.color_post = color_state_of(im);
+    }
     if (r.flip != 0) {
       continue; /* the "after" state is derived from the "before" snapshot */
     }
@@ -1692,8 +1782,13 @@ static Image *new_layer_image(Main *bmain,
   if (im == nullptr) {
     return nullptr;
   }
-  /* Same rules as the Python prototype: float buffers are premultiplied. */
-  im->alpha_mode = is_float ? IMA_ALPHA_PREMUL : IMA_ALPHA_STRAIGHT;
+  /* Same rules as the Python prototype: float buffers are premultiplied.
+   * BFA - paint layers (round 12): a byte layer takes the alpha mode of the painting and every layer takes its View as
+   * Render flag (the colour space is copied below), so a new layer shows like the others. Lost: a layer added to a
+   * painting with a changed Alpha or View as Render would show differently from the rest. */
+  im->alpha_mode = is_float ? IMA_ALPHA_PREMUL : eImageAlphaMode(flat->alpha_mode);
+  SET_FLAG_FROM_TEST(im->flag, (flat->flag & IMA_VIEW_AS_RENDER) != 0, IMA_VIEW_AS_RENDER);
+  /* BFA - end */
   if (!STREQ(im->colorspace_settings.name, flat->colorspace_settings.name)) {
     STRNCPY(im->colorspace_settings.name, flat->colorspace_settings.name);
     BKE_image_signal(bmain, im, nullptr, IMA_SIGNAL_FREE);
@@ -2834,6 +2929,157 @@ bool move_node_action(bContext *C,
   return true;
 }
 
+/* -------------------------------------------------------------------- */
+/** \name Colour settings of the painting (round 12)
+ * \{ */
+
+/** The change in progress: the RNA setters (`image.bfa_layers.colorspace`, `alpha_mode`, `view_as_render`) apply their
+ * value at once and record the images in this pending step, the RNA update callback of the property pushes it (#color_settings_commit).
+ * It is one layer step with the colour settings of the flat and of every layer image before and after, so one Ctrl+Z
+ * puts all of them back, exactly like the other layer operators (the visible follower is the generic push of the UI
+ * button). Session state: emptied by #reset_session_state. */
+struct ColorPending {
+  bool active = false;
+  Impl impl;
+  uint32_t flat_uid = 0;
+};
+static ColorPending g_color;
+
+static void color_images(Image *flat, Vector<Image *> &r_images)
+{
+  r_images.append(flat);
+  Stack st;
+  if (stack_read(flat, st)) {
+    for (const Layer &l : st.layers) {
+      if (l.image && l.image != flat && !r_images.contains(l.image)) {
+        r_images.append(l.image);
+      }
+    }
+  }
+}
+
+bool color_settings_get(Image *flat, ColorSetting which, char r_colorspace[64], int &r_value)
+{
+  Stack st;
+  if (flat == nullptr || !stack_read(flat, st)) {
+    return false;
+  }
+  r_colorspace[0] = '\0';
+  switch (which) {
+    case ColorSetting::ColorSpace:
+      BLI_strncpy(r_colorspace, flat->colorspace_settings.name, 64);
+      break;
+    case ColorSetting::AlphaMode:
+      r_value = flat->alpha_mode;
+      break;
+    case ColorSetting::ViewAsRender:
+      r_value = (flat->flag & IMA_VIEW_AS_RENDER) ? 1 : 0;
+      break;
+  }
+  return true;
+}
+
+bool color_settings_set(Image *flat, const ColorSetting which, const char *colorspace, const int value)
+{
+  Stack st;
+  if (flat == nullptr || ID_IS_LINKED(&flat->id) || !stack_read(flat, st) || undo_step_running() ||
+      layer_gizmo_tweaking() || g_transform_running)
+  {
+    return false;
+  }
+  Vector<Image *> images;
+  color_images(flat, images);
+  /* The target state: the flat's own settings with the one value changed, for every image. */
+  ColorState target = color_state_of(flat);
+  switch (which) {
+    case ColorSetting::ColorSpace:
+      if (colorspace == nullptr || colorspace[0] == '\0') {
+        return false;
+      }
+      target.colorspace = colorspace;
+      break;
+    case ColorSetting::AlphaMode:
+      target.alpha_mode = short(value);
+      break;
+    case ColorSetting::ViewAsRender:
+      target.view_as_render = value != 0;
+      break;
+  }
+  bool changed = false;
+  for (Image *im : images) {
+    const ColorState have = color_state_of(im);
+    ColorState want = have;
+    switch (which) {
+      case ColorSetting::ColorSpace:
+        want.colorspace = target.colorspace;
+        break;
+      case ColorSetting::AlphaMode:
+        want.alpha_mode = target.alpha_mode;
+        break;
+      case ColorSetting::ViewAsRender:
+        want.view_as_render = target.view_as_render;
+        break;
+    }
+    if (want.colorspace != have.colorspace || want.alpha_mode != have.alpha_mode ||
+        want.view_as_render != have.view_as_render)
+    {
+      changed = true;
+    }
+  }
+  if (!changed) {
+    return true;
+  }
+  if (!g_color.active || g_color.flat_uid != flat->id.session_uid) {
+    g_color = ColorPending();
+    g_color.active = true;
+    g_color.flat_uid = flat->id.session_uid;
+    g_color.impl.desc_flat = flat->id.name + 2;
+    g_color.impl.flat_uid = flat->id.session_uid;
+    g_color.impl.desc_before = desc_copy(flat);
+  }
+  for (Image *im : images) {
+    if (g_color.impl.find(std::string(im->id.name + 2)) == nullptr) {
+      g_color.impl.add_color(im);
+    }
+    ColorState want = color_state_of(im);
+    switch (which) {
+      case ColorSetting::ColorSpace:
+        want.colorspace = target.colorspace;
+        break;
+      case ColorSetting::AlphaMode:
+        want.alpha_mode = target.alpha_mode;
+        break;
+      case ColorSetting::ViewAsRender:
+        want.view_as_render = target.view_as_render;
+        break;
+    }
+    image_apply_color(im, want);
+  }
+  mark_out_of_date(flat);
+  return true;
+}
+
+void color_settings_commit(bContext *C, Image *flat)
+{
+  if (!g_color.active) {
+    return;
+  }
+  Impl impl = std::move(g_color.impl);
+  g_color = ColorPending();
+  if (flat) {
+    DEG_id_tag_update(&flat->id, 0);
+    WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, flat);
+    request_lazy_refresh(C);
+  }
+  /* The step brings its own visible follower (memfile, edit mesh, ...), like the layer operators: a hidden step that waits
+   * for the generic push of the UI button is not safe here, a toggle button pushes at the RELEASE of the mouse and the undo
+   * stack is invalid until then. The properties carry no button undo of their own (see rna_def_bfa_paint_layers), so a
+   * click is one step. */
+  push_step(C, "Color Settings", impl);
+}
+
+/** \} */
+
 void layers_property_changed(bContext *C, Image *flat)
 {
   if (flat == nullptr) {
@@ -3143,7 +3389,10 @@ bool make_new_image_layered(Main *bmain, Image *flat)
     }
     return false;
   }
-  bg->alpha_mode = is_float ? IMA_ALPHA_PREMUL : IMA_ALPHA_STRAIGHT;
+  /* BFA - paint layers (round 12): the colour settings of the new painting, like #new_layer_image. */
+  bg->alpha_mode = is_float ? IMA_ALPHA_PREMUL : eImageAlphaMode(flat->alpha_mode);
+  SET_FLAG_FROM_TEST(bg->flag, (flat->flag & IMA_VIEW_AS_RENDER) != 0, IMA_VIEW_AS_RENDER);
+  /* BFA - end */
   if (is_float) {
     flat->alpha_mode = IMA_ALPHA_PREMUL; /* see make_layered_exec */
   }
@@ -4074,6 +4323,7 @@ static LazyState g_lazy;
 /** Every static of this file back to its initial state (see the list in the header comment). */
 static void reset_session_state()
 {
+  g_color = ColorPending(); /* round 12 */
   g_pending.clear();
   g_pending.shrink_to_fit();
   g_reread.clear();
@@ -4384,6 +4634,81 @@ BFA_LAYER_OT(OT_layers_bake,
              ed::image_layers::layers_bake_exec,
              0,
              ed::image_layers::layer_ops_poll)
+/** BFA - paint layers (round 12): test support for the tests that click with real events. Finds the rectangle (window pixels) of every
+ * interactive button of the REGION it runs in (a 2 px grid of #ui::region_but_find_rect_over, the same hit test the mouse uses) and
+ * writes one line per button: `x0 y0 x1 y1 <TAB> label <TAB> property identifier <TAB> tooltip label`. The tests find
+ * their click targets here instead of using positions measured on one window size. Lost: the tests would need constants. */
+static wmOperatorStatus ui_rects_exec(bContext *C, wmOperator *op)
+{
+  ARegion *region = CTX_wm_region(C);
+  if (region == nullptr) {
+    BKE_report(op->reports, RPT_ERROR, "No region");
+    return OPERATOR_CANCELLED;
+  }
+  struct Hit {
+    ui::Button *but;
+    int x0, y0, x1, y1;
+  };
+  std::vector<Hit> hits;
+  const rcti &win = region->winrct;
+  for (int y = win.ymin; y <= win.ymax; y += 2) {
+    for (int x = win.xmin; x <= win.xmax; x += 2) {
+      rcti r;
+      r.xmin = r.xmax = x;
+      r.ymin = r.ymax = y;
+      ui::Button *b = ui::region_but_find_rect_over(region, &r);
+      if (b == nullptr) {
+        continue;
+      }
+      Hit *h = nullptr;
+      for (Hit &k : hits) {
+        if (k.but == b) {
+          h = &k;
+          break;
+        }
+      }
+      if (h == nullptr) {
+        hits.push_back({b, x, y, x, y});
+      }
+      else {
+        h->x0 = std::min(h->x0, x);
+        h->y0 = std::min(h->y0, y);
+        h->x1 = std::max(h->x1, x);
+        h->y1 = std::max(h->y1, y);
+      }
+    }
+  }
+  char path[FILE_MAX];
+  RNA_string_get(op->ptr, "filepath", path);
+  FILE *f = path[0] ? fopen(path, "w") : stdout;
+  if (f == nullptr) {
+    BKE_report(op->reports, RPT_ERROR, "Cannot write the file");
+    return OPERATOR_CANCELLED;
+  }
+  for (const Hit &h : hits) {
+    fprintf(f,
+            "%d %d %d %d\t%s\t%s\t%s\n",
+            h.x0,
+            h.y0,
+            h.x1,
+            h.y1,
+            ui::button_string_get_label(*h.but).c_str(),
+            ui::button_string_get_rna_property_identifier(*h.but).c_str(),
+            ui::button_string_get_tooltip_label(*h.but).c_str());
+  }
+  if (f != stdout) {
+    fclose(f);
+  }
+  return OPERATOR_FINISHED;
+}
+
+BFA_LAYER_OT(OT_ui_rects,
+             "IMAGE_OT_bfa_ui_rects",
+             "Dump Button Rectangles",
+             "Write the rectangles of the buttons of the region to a text file (internal, used by the tests)",
+             ui_rects_exec,
+             OPTYPE_INTERNAL,
+             nullptr)
 BFA_LAYER_OT(OT_undo_dump,
              "IMAGE_OT_bfa_undo_dump",
              "Dump Undo Stack",
@@ -4833,6 +5158,8 @@ void ed::image_layers::layer_ops_register()
                  "Location",
                  "Where the node goes relative to the target");
   }
+  ot = add(OT_ui_rects, "IMAGE_OT_bfa_ui_rects", false);
+  RNA_def_string_file_path(ot->srna, "filepath", nullptr, FILE_MAX, "File Path", "Text file to write");
   ot = add(OT_undo_dump, "IMAGE_OT_bfa_undo_dump", false);
   RNA_def_string(ot->srna, "tag", nullptr, 64, "Tag", "Text written before the dump");
   RNA_def_string_file_path(ot->srna,

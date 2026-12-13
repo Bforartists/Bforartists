@@ -190,6 +190,18 @@ void selection_share_toggle(bContext *C, Image *flat, int index, bool lock);
  * the lazy refresh. The undo step is the normal property undo of the UI button. */
 void layers_property_changed(bContext *C, Image *flat);
 
+/** BFA - paint layers (round 12): the colour settings of the painting, applied to the flat AND every layer image together
+ * (the Image's own block is greyed out for a layered image, whose flat is always dirty). Only the interpretation of the
+ * pixels changes, never their values, and the buffers are not freed. */
+enum class ColorSetting { ColorSpace, AlphaMode, ViewAsRender };
+/** Read the value of the flat: the colour space name in \a r_colorspace, the alpha mode (IMA_ALPHA_*) or View as Render (0 / 1)
+ * in \a r_value. False when \a flat is not layered. */
+bool color_settings_get(Image *flat, ColorSetting which, char r_colorspace[64], int &r_value);
+/** Set one of them on the flat and every layer image at once (RNA setter). The change is recorded in a pending layer
+ * step; #color_settings_commit pushes it (RNA update callback). False when it cannot be done now. */
+bool color_settings_set(Image *flat, ColorSetting which, const char *colorspace, int value);
+void color_settings_commit(bContext *C, Image *flat);
+
 /** Index of the entry whose layer group \a group is (the IDProperty `L%03d` of \a flat), -1 if
  * none. */
 int layer_index_of_group(const Image *flat, const IDProperty *group);

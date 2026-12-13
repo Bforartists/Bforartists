@@ -47,6 +47,7 @@
 
 #  include "BKE_context.hh"
 #  include "BKE_idprop.hh"
+#  include "BKE_image.hh"
 #  include "BKE_lib_id.hh"
 
 #  include "DNA_ID.h"
@@ -55,6 +56,9 @@
 #  include "DEG_depsgraph.hh"
 
 #  include "ED_image_bfa_layers.hh"
+
+#  include "IMB_colormanagement.hh"
+#  include "IMB_imbuf_types.hh"
 
 #  include "RNA_access.hh"
 #  include "RNA_prototypes.hh"
@@ -190,6 +194,124 @@ static int rna_BfaPaintLayers_orientation_get(PointerRNA *ptr)
 static void rna_BfaPaintLayers_orientation_set(PointerRNA *ptr, const int value)
 {
   ed::image_layers::orientation_global_set(rna_bfa_image(ptr), value == 1);
+}
+
+/* ---- Round 12: colour settings of the painting (Color Space, Alpha, View as Render) ----
+ * Applied to the flat AND every layer image, one layer undo step (ed::image_layers::color_settings_set / _commit). The
+ * enum lists are the Image's own (itemf below), the numbers are the same ones as `Image.colorspace_settings.name` and
+ * `Image.alpha_mode` use. */
+static const EnumPropertyItem *rna_BfaPaintLayers_image_enum_itemf(
+    bContext *C, const char *identifier, bool *r_free)
+{
+  /* Neither list depends on the image (the colour spaces of the config, the fixed alpha modes), so no image is needed:
+   * the property of the Image's own RNA is asked, which keeps both lists identical to the Image tab's, and a call without
+   * an image (the type's own enum_items, Python's bl_rna) works. */
+  PropertyRNA *src = nullptr;
+  PointerRNA owner;
+  if (STREQ(identifier, "colorspace")) {
+    owner = RNA_pointer_create_discrete(nullptr, RNA_ColorManagedInputColorspaceSettings, nullptr);
+    src = RNA_struct_type_find_property(RNA_ColorManagedInputColorspaceSettings, "name");
+  }
+  else {
+    owner = RNA_pointer_create_discrete(nullptr, RNA_Image, nullptr);
+    src = RNA_struct_type_find_property(RNA_Image, identifier);
+  }
+  const EnumPropertyItem *items = nullptr;
+  int totitem = 0;
+  bool free_items = false;
+  RNA_property_enum_items(C, &owner, src, &items, &totitem, &free_items);
+  *r_free = free_items;
+  return items;
+}
+
+static const EnumPropertyItem *rna_BfaPaintLayers_colorspace_itemf(
+    bContext *C, PointerRNA * /*ptr*/, PropertyRNA * /*prop*/, bool *r_free)
+{
+  return rna_BfaPaintLayers_image_enum_itemf(C, "colorspace", r_free);
+}
+
+static const EnumPropertyItem *rna_BfaPaintLayers_alpha_mode_itemf(
+    bContext *C, PointerRNA * /*ptr*/, PropertyRNA * /*prop*/, bool *r_free)
+{
+  return rna_BfaPaintLayers_image_enum_itemf(C, "alpha_mode", r_free);
+}
+
+static int rna_BfaPaintLayers_colorspace_get(PointerRNA *ptr)
+{
+  char name[64];
+  int unused = 0;
+  if (!ed::image_layers::color_settings_get(
+          rna_bfa_image(ptr), ed::image_layers::ColorSetting::ColorSpace, name, unused))
+  {
+    return 0;
+  }
+  return IMB_colormanagement_colorspace_get_named_index(name);
+}
+
+static void rna_BfaPaintLayers_colorspace_set(PointerRNA *ptr, const int value)
+{
+  const char *name = IMB_colormanagement_colorspace_get_indexed_name(value);
+  if (name && name[0]) {
+    ed::image_layers::color_settings_set(
+        rna_bfa_image(ptr), ed::image_layers::ColorSetting::ColorSpace, name, 0);
+  }
+}
+
+static int rna_BfaPaintLayers_alpha_mode_get(PointerRNA *ptr)
+{
+  char unused[64];
+  int value = 0;
+  ed::image_layers::color_settings_get(
+      rna_bfa_image(ptr), ed::image_layers::ColorSetting::AlphaMode, unused, value);
+  return value;
+}
+
+static void rna_BfaPaintLayers_alpha_mode_set(PointerRNA *ptr, const int value)
+{
+  ed::image_layers::color_settings_set(
+      rna_bfa_image(ptr), ed::image_layers::ColorSetting::AlphaMode, nullptr, value);
+}
+
+/* A float painting is stored premultiplied (a float flat is made Premultiplied again when it is packed, see
+ * image_bfa_layers.cc float_flat_needs_premul), so its alpha mode is not offered: a changed value would silently come back on
+ * the next save. */
+static int rna_BfaPaintLayers_alpha_mode_editable(const PointerRNA *ptr, const char **r_info)
+{
+  Image *image = rna_bfa_image(ptr);
+  if (image == nullptr || ID_IS_LINKED(&image->id) || ID_IS_OVERRIDE_LIBRARY(&image->id)) {
+    return 0;
+  }
+  ImBuf *ibuf = BKE_image_acquire_ibuf(image, nullptr, nullptr);
+  const bool is_float = ibuf != nullptr && ibuf->float_data() != nullptr;
+  BKE_image_release_ibuf(image, ibuf, nullptr);
+  if (is_float) {
+    if (r_info) {
+      *r_info = "A 32-bit float painting is always Premultiplied";
+    }
+    return 0;
+  }
+  return PROP_EDITABLE;
+}
+
+static bool rna_BfaPaintLayers_view_as_render_get(PointerRNA *ptr)
+{
+  char unused[64];
+  int value = 0;
+  ed::image_layers::color_settings_get(
+      rna_bfa_image(ptr), ed::image_layers::ColorSetting::ViewAsRender, unused, value);
+  return value != 0;
+}
+
+static void rna_BfaPaintLayers_view_as_render_set(PointerRNA *ptr, const bool value)
+{
+  ed::image_layers::color_settings_set(
+      rna_bfa_image(ptr), ed::image_layers::ColorSetting::ViewAsRender, nullptr, value ? 1 : 0);
+}
+
+/* The colour setting changed on every image: push the one layer step that the setter recorded. */
+static void rna_BfaPaintLayers_color_update(const bContext *C, PointerRNA *ptr)
+{
+  ed::image_layers::color_settings_commit(const_cast<bContext *>(C), rna_bfa_image(ptr));
 }
 
 static bool rna_BfaPaintLayers_is_layered_get(PointerRNA *ptr)
@@ -668,6 +790,10 @@ void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
                          "Paint Layers",
                          "The layer stack of a layered image (bottom layer first)");
   RNA_def_struct_path_func(srna, "rna_BfaPaintLayers_path");
+  /* Round 12: the colour settings push their own layer undo step when they change (one step for the flat and every layer
+   * image, see color_settings_commit), so the button must not push a second one: no struct-wide button undo. The other
+   * properties of the struct keep it with #PROP_FORCE_UNDO below. */
+  RNA_def_struct_clear_flag(srna, STRUCT_UNDO);
 
   prop = RNA_def_property(srna, "is_layered", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayers_is_layered_get", nullptr);
@@ -681,6 +807,7 @@ void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
         {0, nullptr, 0, nullptr, nullptr},
     };
     prop = RNA_def_property(srna, "orientation", PROP_ENUM, PROP_NONE);
+  RNA_def_property_flag(prop, PROP_FORCE_UNDO);
     RNA_def_property_enum_items(prop, orientation_items);
     RNA_def_property_enum_funcs(
         prop, "rna_BfaPaintLayers_orientation_get", "rna_BfaPaintLayers_orientation_set", nullptr);
@@ -688,7 +815,56 @@ void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
     RNA_def_property_ui_text(prop, "Orientation", "Axes of the layer transform tools");
   }
 
+  /* Round 12: colour settings of the painting. The Image's own block of these is greyed out for a layered image (its flat
+   * is always dirty), so the Layers tab edits them here, for the flat and every layer image together. */
+  prop = RNA_def_property(srna, "colorspace", PROP_ENUM, PROP_NONE);
+  RNA_def_property_flag(prop, PROP_ENUM_NO_CONTEXT); /* the item function needs no context (lists the config's spaces) */
+  RNA_def_property_enum_items(prop, rna_enum_dummy_NULL_items);
+  RNA_def_property_enum_funcs(prop,
+                              "rna_BfaPaintLayers_colorspace_get",
+                              "rna_BfaPaintLayers_colorspace_set",
+                              "rna_BfaPaintLayers_colorspace_itemf");
+  RNA_def_property_translation_context(prop, BLT_I18NCONTEXT_COLOR_MANAGEMENT);
+  RNA_def_property_ui_text(prop,
+                           "Color Space",
+                           "How the numbers of the painting are read: the encoding of the bytes of an 8-bit painting, the "
+                           "meaning of the values of a float painting. The pixel values do not change, "
+                           "for all layers together");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayers_color_update");
+
+  prop = RNA_def_property(srna, "alpha_mode", PROP_ENUM, PROP_NONE);
+  RNA_def_property_flag(prop, PROP_ENUM_NO_CONTEXT);
+  RNA_def_property_enum_items(prop, rna_enum_dummy_NULL_items);
+  RNA_def_property_enum_funcs(prop,
+                              "rna_BfaPaintLayers_alpha_mode_get",
+                              "rna_BfaPaintLayers_alpha_mode_set",
+                              "rna_BfaPaintLayers_alpha_mode_itemf");
+  RNA_def_property_ui_text(prop,
+                           "Alpha",
+                           "How the alpha of the painting is read: straight or premultiplied. The pixel values do not "
+                           "change, for all layers together");
+  RNA_def_property_editable_func(prop, "rna_BfaPaintLayers_alpha_mode_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayers_color_update");
+
+  prop = RNA_def_property(srna, "view_as_render", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_boolean_funcs(
+      prop, "rna_BfaPaintLayers_view_as_render_get", "rna_BfaPaintLayers_view_as_render_set");
+  RNA_def_property_ui_text(prop,
+                           "View as Render",
+                           "Apply the render part of the display transformation when displaying the painting, for all "
+                           "layers together");
+  RNA_def_property_editable_func(prop, "rna_bfa_editable");
+  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
+  RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
+  RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayers_color_update");
+
   prop = RNA_def_property(srna, "auto_apply", PROP_BOOLEAN, PROP_NONE);
+  RNA_def_property_flag(prop, PROP_FORCE_UNDO);
   RNA_def_property_boolean_funcs(
       prop, "rna_BfaPaintLayers_auto_apply_get", "rna_BfaPaintLayers_auto_apply_set");
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
@@ -699,6 +875,7 @@ void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
                            "canvas, one Ctrl+Z undoes it");
 
   prop = RNA_def_property(srna, "active_index", PROP_INT, PROP_UNSIGNED);
+  RNA_def_property_flag(prop, PROP_FORCE_UNDO);
   RNA_def_property_int_funcs(prop,
                              "rna_BfaPaintLayers_active_index_get",
                              "rna_BfaPaintLayers_active_index_set",

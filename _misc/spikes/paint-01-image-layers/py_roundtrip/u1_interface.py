@@ -3,7 +3,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike test: the Image Editor interface of the paint layers prototype, driven by real clicks (windowed).
 """Real ``event_simulate`` mouse clicks on the new placements (the click positions were read from the screenshots of
-shots3.py for the window size of the dev machine, 2560 x 1009, Image Editor on the left):
+shots3.py for the window size of the dev machine, 2560 x 1009, Image Editor on the left). Round 12: the click positions now come from
+the rectangles of the buttons (`image.bfa_ui_rects`, found by label / property / tooltip) and, for the entries of a popup menu that has no
+region of an area, from fixed offsets to the button that opened it (the popup opens at the button); the test passes at 1920 px:
 
 - header centre: the layer popover opens and a click on a row changes the active layer
 - header menu "Layer": opens, a click on Duplicate Layer makes a copy (one undo step), Merge Down is in it
@@ -32,12 +34,30 @@ def top(ie):
     return ie.y + ie.height
 
 
+def hb(ie, region='HEADER', label=None, prop=None, tip=None, nth=0, contains=None):
+    """Centre (x, y) of a button of a region, found by its rectangle. `contains`: substring of the tooltip label."""
+    rects = button_rects(ie, region)
+    if isinstance(label, tuple):
+        hits = [r for r in rects if r.label in label]
+        r = hits[nth] if len(hits) > nth else None
+    elif contains is not None:
+        hits = [r for r in rects if contains in r.tip or contains in r.label]
+        r = hits[nth] if len(hits) > nth else None
+    else:
+        r = find_rect(rects, label=label, prop=prop, tip=tip, nth=nth)
+    if r is None:
+        T.check("button found by rectangle in the %s region: label=%r prop=%r tip=%r contains=%r" % (region, label, prop, tip, contains), False,
+                [str(x) for x in rects][:40])
+        raise RuntimeError("button not found")
+    return r.cx, r.cy
+
+
 def layer_names(flat):
     return [L.name for L in flat.bfa_layers.layers]
 
 
 def gen():
-    win, ie, v3 = yield from setup_ui_window()
+    win, ie, v3 = yield from setup_ui_window(factor=0.8)
     build_scene()
     s = bpy.context.scene
     sd = S["space"]
@@ -47,8 +67,7 @@ def gen():
         bpy.ops.render.render()
     yield 0.5
     hy = top(ie) - 15
-    T.check("window geometry is the one the click positions were measured for (2560 x 1009)", (win.width, win.height) == (2560, 1009),
-            "%d x %d" % (win.width, win.height))
+    T.log("INFO window %d x %d, Image Editor %d x %d (click positions come from button rectangles)" % (win.width, win.height, ie.width, ie.height))
 
     # ---- the slots are filled while the add-ons are registered
     T.check("hook slots are filled by the add-ons", not hooks.is_empty())
@@ -66,10 +85,11 @@ def gen():
     yield 0.8
 
     # ---- 12: layer popover in the header centre
-    yield from click(ie.x + 703, hy)
+    px, py = hb(ie, label='Paint', nth=1)       # the layer popover (second 'Paint': the first is the mode selector)
+    yield from click(px, py)
     yield 0.3
     n_active = flat.bfa_layers.active_index
-    yield from click(ie.x + 630, top(ie) - 95)       # the "Render" row of the popover list
+    yield from click(px - 73, py - 80)       # the "Render" row of the popover list (the popover opens at its button)
     yield 0.4
     T.check("click on the header centre popover opened it and a click on the 'Render' row changed the active layer (%d -> %d)"
             % (n_active, flat.bfa_layers.active_index), flat.bfa_layers.active_index == 0 and n_active == 1)
@@ -80,9 +100,10 @@ def gen():
 
     # ---- 16: header menu Layer -> Duplicate Layer
     n = len(flat.bfa_layers.layers)
-    yield from click(ie.x + 327, hy)
+    mx, my = hb(ie, label='Layer')
+    yield from click(mx, my)
     yield 0.3
-    yield from click(ie.x + 380, top(ie) - 86)       # Duplicate Layer
+    yield from click(mx + 53, my - 71)       # Duplicate Layer (a menu opens at its button)
     yield 0.6
     T.check("Layer menu > Duplicate Layer (clicked): one layer more (%d -> %d)" % (n, len(flat.bfa_layers.layers)),
             len(flat.bfa_layers.layers) == n + 1)
@@ -95,12 +116,14 @@ def gen():
     # ---- 7: Image menu, New Layered above New; click opens the dialog, Enter creates a layered image
     from bfa_paint_layers_spike import ui as lui
     before = set(i.name for i in bpy.data.images)
-    yield from click(ie.x + 232, hy)
+    mx, my = hb(ie, label=('Image', '* Image'))
+    yield from click(mx, my)
     yield 0.3
-    yield from click(ie.x + 264, top(ie) - 46)       # New Layered
+    nx, ny = mx + 32, my - 31
+    yield from click(nx, ny)       # New Layered
     yield 0.6
     shot("u1_new_layered_dialog.png", box=(ie.x, ie.y, ie.x + 900, top(ie)))
-    yield from click(ie.x + 221, top(ie) - 211)      # the "New Image" button of the dialog
+    yield from click(nx - 43, ny - 165)      # the "New Image" button of the dialog (it opens at the mouse)
     yield 0.8
     new = [i for i in bpy.data.images if i.name not in before and not i.name.startswith(".")]
     T.check("Image > New Layered (clicked, dialog confirmed with its button): a new layered image exists and is shown",
@@ -111,7 +134,8 @@ def gen():
     # ---- 13: the top-right toggle initialises the planes
     shot_before = window_pixels()[v3.y:v3.y + v3.height, v3.x:v3.x + v3.width].copy()
     T.check("no planes before the toggle", not spike.find_planes(flat.name))
-    yield from click(ie.x + 1167, hy)
+    tx, ty = hb(ie, label='Show Painting in 3D')
+    yield from click(tx, ty)
     yield 1.2
     planes = spike.find_planes(flat.name)
     T.check("top-right toggle (clicked) with nothing sent: the planes object exists", len(planes) == 1 and not planes[0].hide_viewport,
@@ -120,45 +144,53 @@ def gen():
     changed = float((np.abs(shot_after[..., :3] - shot_before[..., :3]).max(axis=2) > 0.05).mean())
     shot("u1_3d_after_toggle.png", area=v3)
     T.check("the 3D View in camera view changed after the toggle (%.1f%% of its pixels)" % (100 * changed), changed > 0.005)
-    yield from click(ie.x + 1167, hy)
+    yield from click(tx, ty)
     yield 0.8
     T.check("second click hides the planes (hide_viewport), they are still there",
             all(o.hide_viewport for o in spike.find_planes(flat.name)) and not flat.bfa_paint_over.visible_in_3d)
-    yield from click(ie.x + 1167, hy)
+    yield from click(tx, ty)
     yield 0.8
     T.check("third click shows them again", all(not o.hide_viewport for o in spike.find_planes(flat.name)) and flat.bfa_paint_over.visible_in_3d)
 
     # ---- 14: popover icon buttons: Send to Camera on / off. The popover stays open after a click on an icon.
     T.check("not in the camera yet", not spike.in_camera(flat))
-    yield from click(ie.x + 1185, hy)        # open the Paint Over popover
+    ox_, oy_ = hb(ie, label='Paint Over')
+    yield from click(ox_, oy_)        # open the Paint Over popover
     yield 0.3
-    yield from click(ie.x + 700 + 385, top(ie) - 102)
+    yield from click(ox_ - 100, oy_ - 87)
     yield 0.6
     T.check("popover icon button Send to Camera (clicked): the painting is a camera background", spike.in_camera(flat))
-    shot("u1_popover_camera_on.png", box=(ie.x + 700, ie.y + 300, ie.x + ie.width, top(ie)))
-    yield from click(ie.x + 700 + 385, top(ie) - 102)
+    shot("u1_popover_camera_on.png", box=(ox_ - 500, oy_ - 700, ox_ + 300, oy_ + 20))
+    yield from click(ox_ - 100, oy_ - 87)
     yield 0.6
     T.check("clicking the pressed icon removes it again", not spike.in_camera(flat))
-    yield from click(ie.x + 700 + 465, top(ie) - 102)      # planes icon: pressed -> removes the planes
+    yield from click(ox_ - 20, oy_ - 87)      # planes icon: pressed -> removes the planes
     yield 0.6
     T.check("popover icon button Layers to Planes (pressed, clicked): the planes are removed", not spike.find_planes(flat.name))
-    yield from click(ie.x + 700 + 465, top(ie) - 102)
+    yield from click(ox_ - 20, oy_ - 87)
     yield 0.8
     T.check("clicked again: the planes are back", len(spike.find_planes(flat.name)) == 1)
     yield from key('ESC')
 
     # ---- Duplicate / Merge buttons next to the list (sidebar)
-    yield from click(ie.x + 1308, top(ie) - 200)     # sidebar tab "Layers"
+    sx, sy = hb(ie, 'UI', label='Layers', prop='active_panel_category')
+    yield from click(sx, sy)     # sidebar tab "Layers"
     yield 0.6
     flat.bfa_layers.active_index = [L.name for L in flat.bfa_layers.layers].index("Paint")      # a paintable layer (not the locked Render)
     yield 0.4
+    for L in flat.bfa_layers.layers:
+        L.select = False        # round 10: Duplicate acts on the selection; the earlier clicks may have left rows selected
+    flat.bfa_layers.active_index = flat.bfa_layers.active_index
+    yield 0.3
     n = len(flat.bfa_layers.layers)
-    shot("u1_sidebar.png", box=(ie.x + 1000, ie.y, ie.x + ie.width, top(ie)))
-    yield from click(ie.x + 1275, top(ie) - 211)     # Duplicate button
+    shot("u1_sidebar.png", box=(ie.x + ie.width - 600, ie.y, ie.x + ie.width, top(ie)))
+    dx_, dy_ = hb(ie, 'UI', contains='Duplicate')
+    yield from click(dx_, dy_)     # Duplicate button
     yield 0.6
     T.check("sidebar Duplicate button (clicked): one layer more (%d -> %d)" % (n, len(flat.bfa_layers.layers)), len(flat.bfa_layers.layers) == n + 1)
-    shot("u1_sidebar_after_duplicate.png", box=(ie.x + 1000, ie.y, ie.x + ie.width, top(ie)))
-    yield from click(ie.x + 1275, top(ie) - 230)     # Merge Down button: the copy (active) goes into the original
+    shot("u1_sidebar_after_duplicate.png", box=(ie.x + ie.width - 600, ie.y, ie.x + ie.width, top(ie)))
+    mx_, my_ = hb(ie, 'UI', contains='Merge Paint Layer Down')
+    yield from click(mx_, my_)     # Merge Down button: the copy (active) goes into the original
     yield 0.6
     T.check("sidebar Merge Down button (clicked): the copy is merged, back to %d layers (now %d)" % (n, len(flat.bfa_layers.layers)),
             len(flat.bfa_layers.layers) == n)
@@ -169,7 +201,8 @@ def gen():
     yield 0.4
 
     # ---- 16: tool shelf tab "Layer": opens by a click, and shelf / menu show the same operators
-    yield from click(ie.x + 11, top(ie) - 138)
+    lx, ly = hb(ie, 'TOOLS', label='Layer', prop='active_panel_category')
+    yield from click(lx, ly)
     yield 0.6
     shot("u1_shelf_layer_tab.png", box=(ie.x, ie.y, ie.x + 500, top(ie)))
     tr = next(r for r in ie.regions if r.type == 'TOOLS')

@@ -76,7 +76,7 @@ def key(k, settle=0.1):
     yield settle
 
 
-def setup_ui_window(register=True):
+def setup_ui_window(register=True, factor=0.62):
     """The Layout workspace with its 3D View split in half: the left half becomes an Image Editor in paint mode (sidebar
     and shelf tabs open), the right half stays the 3D View. Sets S like find_areas().
     Generator: ``win, ie, v3 = yield from setup_ui_window()``."""
@@ -89,7 +89,7 @@ def setup_ui_window(register=True):
     v3 = max((a for a in win.screen.areas if a.type == 'VIEW_3D'), key=lambda a: a.width * a.height)
     before = set(a.as_pointer() for a in win.screen.areas)
     with bpy.context.temp_override(window=win, area=v3, region=next(r for r in v3.regions if r.type == 'WINDOW')):
-        bpy.ops.screen.area_split(direction='VERTICAL', factor=0.62)
+        bpy.ops.screen.area_split(direction='VERTICAL', factor=factor)
     yield 0.5
     new = [a for a in win.screen.areas if a.as_pointer() not in before]
     left = min((v3, new[0]), key=lambda a: a.x)
@@ -105,3 +105,47 @@ def setup_ui_window(register=True):
              v3region=next(r for r in v3.regions if r.type == 'WINDOW'))
     yield 0.5
     return win, ie, v3
+
+
+# ---- button rectangles (round 12) ----------------------------------------------------------------------------------------
+# `image.bfa_ui_rects` (internal operator of the layers code) hit-tests the region with the same function the mouse uses and
+# writes the rectangle of every interactive button, in WINDOW pixels. Tests click the centre of what they find: no position is
+# measured on a certain window size.
+class Rect:
+    def __init__(self, x0, y0, x1, y1, label, prop, tip):
+        self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
+        self.label, self.prop, self.tip = label, prop, tip
+
+    @property
+    def cx(self):
+        return (self.x0 + self.x1) // 2
+
+    @property
+    def cy(self):
+        return (self.y0 + self.y1) // 2
+
+    def __repr__(self):
+        return "Rect(%d,%d..%d,%d %r %r)" % (self.x0, self.y0, self.x1, self.y1, self.label, self.prop)
+
+
+def button_rects(area=None, region_type='WINDOW'):
+    """All buttons of a region of `area` (default: the Image Editor of S): list of Rect, top to bottom, left to right."""
+    area = area or S["area"]
+    region = next(r for r in area.regions if r.type == region_type)
+    path = os.path.join(TMP, "ui_rects.txt")
+    with bpy.context.temp_override(window=S["win"], area=area, region=region):
+        bpy.ops.image.bfa_ui_rects(filepath=path)
+    out = []
+    for line in open(path, encoding="utf-8").read().splitlines():
+        parts = line.split("\t")
+        c = [int(v) for v in parts[0].split()]
+        out.append(Rect(c[0], c[1], c[2], c[3], parts[1] if len(parts) > 1 else "", parts[2] if len(parts) > 2 else "",
+                        parts[3] if len(parts) > 3 else ""))
+    out.sort(key=lambda r: (-r.cy, r.x0))
+    return out
+
+
+def find_rect(rects, label=None, prop=None, tip=None, nth=0):
+    """The nth Rect whose label / property identifier / tooltip label equals the given text (None = any), else None."""
+    hits = [r for r in rects if (label is None or r.label == label) and (prop is None or r.prop == prop) and (tip is None or r.tip == tip)]
+    return hits[nth] if len(hits) > nth else None
