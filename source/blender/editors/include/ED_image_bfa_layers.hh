@@ -411,8 +411,9 @@ struct TransformTarget {
  * then works on the layer, never on UVs. False in UV and Mask mode and for plain images. */
 bool layer_transform_context(const bContext *C);
 
-/** View mode (not Paint: Alt+RMB belongs to the brush stencil there) of a layered image: the 2D
- * cursor may be placed (`uv.cursor_set`) to be the pivot and the target of the snap operators. */
+/** View or Paint mode of a layered image: the 2D cursor may be placed (Alt+RMB, `image.bfa_cursor_set`) to be the
+ * pivot and the target of the snap operators. In Paint mode the Image Paint keymap comes first, so a stencil brush
+ * keeps its Alt+RMB and the cursor is then placed through the 2D Cursor panel or the Layer menu. */
 bool layer_cursor_context(const bContext *C);
 
 /** The 2D gizmo groups (transform_gizmo_2d.cc) for the active layer: poll (also obeys the header's gizmo

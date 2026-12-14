@@ -1004,3 +1004,36 @@ The files that are new (BFA-only: icons, `bfa_image_layer*.py`, the `image_bfa_l
 | `source/blender/windowmanager/gizmo/intern/wm_gizmo_group.cc` | 2 | +5 / -0 |
 | `source/blender/windowmanager/intern/wm_toolsystem.cc` | 2 | +16 / -0 |
 | **41 upstream files** | **122** | |
+
+## Round 13 (14 December 2026): hands-on notes (Image tab of a layered image, 2D cursor in Paint mode, Depth rows)
+
+**Image tab (`image_buttons.cc`, new upstream file, 3 marked hunks).** The flat of a layered image counts as modified
+after every layer action until the .blend is saved, so `uiTemplateImage` showed Save / Discard and greyed the whole tab.
+For a layered image now:
+- no Save / Discard row (the layers hold the paint; Discard would reload the flat out of step with its layers);
+- Source, size, Float Buffer and the generated type stay greyed at all times (changing them would resize or blank the
+  flat under its layers);
+- the colour block is enabled and shows the PAINTING's settings (`image.bfa_layers.colorspace`, `.view_as_render`, the
+  same as the Color section of the Layers tab), not the flat's own: a first version that only enabled the upstream
+  fields was measured to change the flat alone (flat Linear Rec.709, layers sRGB). Alpha and Half Float are left out.
+- Not changed: the "* Image" star in the header and the modified-images question on quit.
+- Known limit, script only: `Image.colorspace_settings` set on the flat directly still changes the flat alone.
+
+**2D cursor (`overlay_cursor.hh`, same hunk rewritten; `layer_cursor_context`).** Until now Paint mode drew the cursor
+of a layered image only while the pivot was "2D Cursor", although the 2D Cursor panel, Layer to Cursor and Cursor to
+Layer worked there. Now View and Paint mode are the same: drawn whenever Overlays are on, `image.bfa_cursor_set`
+(Alt+RMB) allowed in both. The Image Editor has no cursor checkbox of its own in Overlays (none in DNA), so the main
+Overlays switch decides. Plain images are as upstream (no cursor in View / Paint mode).
+
+**Depth rows (`py_roundtrip/.../ui.py`).** The Paint Over panel drew `["bfa_near"]`, `["bfa_far"]`, `["bfa_bias"]`
+before `sync.set_settings` had created them (painting never sent to planes): "property not found" on every redraw.
+The rows are drawn only when the three keys exist, else "Not sent".
+
+**Test.** `proto/test_round13_cursor_imagetab.py` (in `run_all.sh`), 13 checks: cursor drawn in View and in Paint mode
+(screenshot against a parked cursor), hidden with Overlays off, `bfa_cursor_set` poll in both modes, plain image
+unchanged, layer pixels survive a script-set colour space of the flat, Color section puts all images back. The Image
+tab itself was checked by eye on a screenshot, not by a pixel test.
+
+**Not tested.** Alt+RMB in Paint mode with a stencil brush (the Image Paint keymap should take it first); the Depth
+rows fix has no test of its own (the log of `x3_color_section`, which opens the sidebar on a never-sent painting, had 123 "property not found" lines before and none after); the Image tab of a
+saved (clean) layered image.

@@ -263,9 +263,14 @@ def draw_settings(layout, context, flat, always=False):
         col = _indented(layout, "Depth", on)
         col.use_property_split = True
         col.use_property_decorate = False
-        col.prop(flat, '["bfa_near"]', text="Near")
-        col.prop(flat, '["bfa_far"]', text="Far")
-        col.prop(flat, '["bfa_bias"]', text="Bias", slider=True)
+        # The depth values are custom properties that only exist once the painting was sent (sync.set_settings):
+        # before that there is nothing to draw, and UILayout.prop would report "property not found" on every redraw.
+        if all(k in flat.keys() for k in (sync.NEAR, sync.FAR, sync.BIAS)):
+            col.prop(flat, '["bfa_near"]', text="Near")
+            col.prop(flat, '["bfa_far"]', text="Far")
+            col.prop(flat, '["bfa_bias"]', text="Bias", slider=True)
+        else:
+            col.label(text="Not sent")
     if in_planes or always:
         col = _indented(layout, "Planes", in_planes)
         col.use_property_split = False

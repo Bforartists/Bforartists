@@ -204,12 +204,11 @@ class Cursor : Overlay {
         break;
         /* BFA - end */
       case SI_MODE_PAINT:
-        /* BFA - paint layers: in Paint mode the cursor sits at the canvas origin over the painting and fights the
-         * brush cursor, so a layered image shows it only when it is the pivot of the transform tools (pivot "2D
-         * Cursor"). Lost: the cursor is drawn over the painting all the time, or cannot be seen when it is the pivot. */
-        if (sima->image != nullptr && ed::image_layers::is_layered(sima->image) &&
-            sima->around == V3D_AROUND_CURSOR)
-        {
+        /* BFA - paint layers: a layered image shows the 2D cursor in Paint mode exactly as in View mode (the Overlays
+         * toggle decides): the 2D Cursor panel of the sidebar, Layer to Cursor / Cursor to Layer and the pivot "2D
+         * Cursor" all work in both modes, so the cursor they act on has to be visible in both. Lost: the cursor can be
+         * moved and used in Paint mode without being seen. */
+        if (sima->image != nullptr && ed::image_layers::is_layered(sima->image)) {
           break;
         }
         /* BFA - end */

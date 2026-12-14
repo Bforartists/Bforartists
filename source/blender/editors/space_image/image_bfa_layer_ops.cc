@@ -1534,7 +1534,9 @@ bool layer_gizmo2d_bounds(const bContext *C, float r_min[2], float r_max[2])
 bool layer_cursor_context(const bContext *C)
 {
   const SpaceImage *sima = CTX_wm_space_image(C);
-  return sima != nullptr && sima->mode == SI_MODE_VIEW && layer_transform_context(C);
+  /* View and Paint mode alike: the cursor is drawn (overlay_cursor.hh) and has its sidebar panel in both, so it can be
+   * set in both. */
+  return sima != nullptr && ELEM(sima->mode, SI_MODE_VIEW, SI_MODE_PAINT) && layer_transform_context(C);
 }
 
 bool layer_transform_target(const bContext *C, TransformTarget &r_target, const char **r_reason, const bool with_desc)
