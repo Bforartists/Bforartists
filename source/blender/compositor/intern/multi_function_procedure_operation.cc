@@ -87,14 +87,17 @@ void MultiFunctionProcedureOperation::execute()
       }
     }
     else {
-      Result &output = get_result(parameter_identifiers_[i]);
+      const std::string output_identifier = parameter_identifiers_[i];
+      Result &output = this->get_result(output_identifier);
       if (is_single_value_) {
         output.allocate_single_value();
         parameter_builder.add_uninitialized_single_output(
             GMutableSpan(output.get_cpp_type(), output.single_value().get(), 1));
       }
       else {
-        output.allocate_texture(domain);
+        const bNodeSocket *output_socket = output_identifiers_to_output_sockets_map_.lookup(
+            output_identifier);
+        output.allocate_texture(node_domains_.lookup(&output_socket->owner_node()));
         parameter_builder.add_uninitialized_single_output(output.cpu_data_for_write());
       }
     }
@@ -125,6 +128,8 @@ void MultiFunctionProcedureOperation::build_procedure()
     /* Assign the output variables to the node's respective outputs, creating outputs for the
      * operation/procedure if needed. */
     this->assign_output_variables(*node, output_variables);
+
+    this->compute_node_domain(*node);
   }
 
   /* Add destructor calls for the variables. */
@@ -347,15 +352,6 @@ mf::Variable *MultiFunctionProcedureOperation::get_implicit_input_variable(
   /* An input was already declared for that implicit input, so no need to declare it again and we
    * just return its variable. */
   if (implicit_input_to_variable_map_.contains(implicit_input)) {
-    /* But first we update the domain priority of the input descriptor to be the higher priority of
-     * the existing descriptor and the descriptor of the new input socket. That's because the same
-     * implicit input might be used in inputs inside the multi-function procedure operation which
-     * have different priorities. */
-    InputDescriptor &existing_input_descriptor = this->get_input_descriptor(
-        implicit_inputs_to_input_identifiers_map_.lookup(implicit_input));
-    existing_input_descriptor.domain_priority = math::min(
-        existing_input_descriptor.domain_priority, input_descriptor.domain_priority);
-
     return implicit_input_to_variable_map_.lookup(implicit_input);
   }
 
@@ -396,17 +392,8 @@ mf::Variable *MultiFunctionProcedureOperation::get_multi_function_input_variable
   /* An input was already declared for that same output socket, so no need to declare it again and
    * we just return its variable. */
   if (output_to_variable_map_.contains(&output_socket)) {
-    /* But first we update the domain priority of the input descriptor to be the higher priority of
-     * the existing descriptor and the descriptor of the new input socket. That's because the same
-     * output might be connected to multiple inputs inside the multi-function procedure operation
-     * which have different priorities. */
+    /* But first we increment the input's reference count. */
     const std::string input_identifier = outputs_to_declared_inputs_map_.lookup(&output_socket);
-    InputDescriptor &input_descriptor = this->get_input_descriptor(input_identifier);
-    input_descriptor.domain_priority = math::min(
-        input_descriptor.domain_priority,
-        input_descriptor_from_input_socket(&input_socket).domain_priority);
-
-    /* Increment the input's reference count. */
     inputs_to_reference_counts_map_.lookup(input_identifier)++;
 
     return output_to_variable_map_.lookup(&output_socket);
@@ -502,6 +489,7 @@ void MultiFunctionProcedureOperation::populate_operation_result(const bNodeSocke
 
   /* Map the output socket to the identifier of the newly populated result. */
   output_sockets_to_output_identifiers_map_.add_new(&output_socket, output_identifier);
+  output_identifiers_to_output_sockets_map_.add_new(output_identifier, &output_socket);
 
   /* Implicitly convert the variable type to the expected result type if needed. */
   const mf::DataType expected_type = mf::DataType::ForSingle(Result::cpp_type(result_type));

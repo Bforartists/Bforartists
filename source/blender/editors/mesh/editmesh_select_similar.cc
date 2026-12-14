@@ -10,7 +10,7 @@
 
 #include "MEM_guardedalloc.h"
 
-#include "BLI_bitmap.hh"
+#include "BLI_bit_vector.hh"
 #include "BLI_kdtree_new.hh"
 #include "BLI_listbase.hh"
 #include "BLI_math_geom_c.hh"
@@ -36,6 +36,7 @@
 #include "WM_types.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "ED_mesh.hh"
@@ -57,7 +58,6 @@ static const EnumPropertyItem prop_similar_compare_types[] = {
     {SIM_CMP_EQ, "EQUAL", 0, "Equal", ""},
     {SIM_CMP_GT, "GREATER", 0, "Greater", ""},
     {SIM_CMP_LT, "LESS", 0, "Less", ""},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static const EnumPropertyItem prop_similar_types[] = {
@@ -90,8 +90,6 @@ static const EnumPropertyItem prop_similar_types[] = {
 #ifdef WITH_FREESTYLE
     {SIMFACE_FREESTYLE, "FACE_FREESTYLE", ICON_FACE_FREESTYLE, "Freestyle Face Marks", ""}, /* BFA - neutral icon, the Mark icon now carries an "add" badge, #5913 */
 #endif
-
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static int mesh_select_similar_compare_int(const int delta, const int compare)
@@ -989,7 +987,7 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
     BMesh *bm = BKE_editmesh_bmesh_ensure(ob);
     int cd_dvert_offset = -1;
     int cd_crease_offset = -1;
-    BLI_bitmap *defbase_selected = nullptr;
+    BitVector<> defbase_selected;
     int defbase_len = 0;
 
     invert_m4_m4(ob->runtime->world_to_object.ptr(), ob->object_to_world().ptr());
@@ -1007,7 +1005,7 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
       if (defbase_len == 0) {
         continue;
       }
-      defbase_selected = BLI_BITMAP_NEW(defbase_len, __func__);
+      defbase_selected.resize(defbase_len);
     }
     else if (type == SIMVERT_CREASE) {
       if (!CustomData_has_layer_named(&bm->vdata, CD_PROP_FLOAT, "crease_vert")) {
@@ -1046,7 +1044,7 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
             for (int i = 0; i < dvert->totweight; i++, dw++) {
               if (dw->weight > 0.0f) {
                 if (dw->def_nr < defbase_len) [[likely]] {
-                  BLI_BITMAP_ENABLE(defbase_selected, dw->def_nr);
+                  defbase_selected[dw->def_nr].set();
                 }
               }
             }
@@ -1069,12 +1067,11 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
 
       int i = 0;
       for (bDeformGroup &dg : *defbase) {
-        if (BLI_BITMAP_TEST(defbase_selected, i)) {
+        if (defbase_selected[i]) {
           selected_vertex_groups.add_as(dg.name);
         }
         i += 1;
       }
-      MEM_delete(defbase_selected);
     }
   }
 
@@ -1109,7 +1106,7 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
     bool has_crease_layer = false;
     int cd_dvert_offset = -1;
     int cd_crease_offset = -1;
-    BLI_bitmap *defbase_selected = nullptr;
+    BitVector<> defbase_selected;
     int defbase_len = 0;
 
     if (type == SIMVERT_VGROUP) {
@@ -1126,17 +1123,16 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
       /* We map back the names of the vertex groups to their corresponding indices
        * for this object. This is fast, and keep the logic for each vertex very simple. */
 
-      defbase_selected = BLI_BITMAP_NEW(defbase_len, __func__);
+      defbase_selected.resize(defbase_len);
       bool found_any = false;
       for (const StringRef name : selected_vertex_groups) {
         int vgroup_id = BKE_defgroup_name_index(defbase, name);
         if (vgroup_id != -1) {
-          BLI_BITMAP_ENABLE(defbase_selected, vgroup_id);
+          defbase_selected[vgroup_id].set();
           found_any = true;
         }
       }
       if (found_any == false) {
-        MEM_delete(defbase_selected);
         continue;
       }
     }
@@ -1206,7 +1202,7 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
             for (int i = 0; i < dvert->totweight; i++, dw++) {
               if (dw->weight > 0.0f) {
                 if (dw->def_nr < defbase_len) [[likely]] {
-                  if (BLI_BITMAP_TEST(defbase_selected, dw->def_nr)) {
+                  if (defbase_selected[dw->def_nr]) {
                     select = true;
                     break;
                   }
@@ -1235,10 +1231,6 @@ static wmOperatorStatus similar_vert_select_exec(bContext *C, wmOperator *op)
           changed = true;
         }
       }
-    }
-
-    if (type == SIMVERT_VGROUP) {
-      MEM_delete(defbase_selected);
     }
 
     if (changed) {
@@ -1284,10 +1276,10 @@ static wmOperatorStatus edbm_select_similar_exec(bContext *C, wmOperator *op)
   return similar_face_select_exec(C, op);
 }
 
-static const EnumPropertyItem *select_similar_type_itemf(bContext *C,
-                                                         PointerRNA * /*ptr*/,
-                                                         PropertyRNA * /*prop*/,
-                                                         bool *r_free)
+static Span<EnumPropertyItem> select_similar_type_itemf(bContext *C,
+                                                        PointerRNA * /*ptr*/,
+                                                        PropertyRNA * /*prop*/,
+                                                        Vector<EnumPropertyItem> &r_items)
 {
   Object *obedit;
 
@@ -1298,18 +1290,17 @@ static const EnumPropertyItem *select_similar_type_itemf(bContext *C,
   obedit = CTX_data_edit_object(C);
 
   if (obedit && obedit->type == OB_MESH) {
-    EnumPropertyItem *item = nullptr;
-    int a, totitem = 0;
+    int a;
     EditMesh *em = BKE_editmesh_from_object(obedit);
 
     if (em->selectmode & SCE_SELECT_VERTEX) {
       for (a = SIMVERT_NORMAL; a < SIMEDGE_LENGTH; a++) {
-        RNA_enum_items_add_value(&item, &totitem, prop_similar_types, a);
+        RNA_enum_items_add_value(r_items, prop_similar_types, a);
       }
     }
     else if (em->selectmode & SCE_SELECT_EDGE) {
       for (a = SIMEDGE_LENGTH; a < SIMFACE_MATERIAL; a++) {
-        RNA_enum_items_add_value(&item, &totitem, prop_similar_types, a);
+        RNA_enum_items_add_value(r_items, prop_similar_types, a);
       }
     }
     else if (em->selectmode & SCE_SELECT_FACE) {
@@ -1319,14 +1310,11 @@ static const EnumPropertyItem *select_similar_type_itemf(bContext *C,
       const int a_end = SIMFACE_SMOOTH;
 #endif
       for (a = SIMFACE_MATERIAL; a <= a_end; a++) {
-        RNA_enum_items_add_value(&item, &totitem, prop_similar_types, a);
+        RNA_enum_items_add_value(r_items, prop_similar_types, a);
       }
     }
-    RNA_enum_item_end(&item, &totitem);
 
-    *r_free = true;
-
-    return item;
+    return r_items;
   }
 
   return prop_similar_types;
@@ -1368,8 +1356,6 @@ static bool edbm_select_similar_poll_property(const bContext * /*C*/,
 
 void MESH_OT_select_similar(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   /* identifiers */
   ot->name = "Select Similar";
   ot->idname = "MESH_OT_select_similar";
@@ -1385,15 +1371,26 @@ void MESH_OT_select_similar(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  prop = ot->prop = RNA_def_enum(ot->srna, "type", prop_similar_types, SIMVERT_NORMAL, "Type", "");
-  RNA_def_property_translation_context(prop, BLT_I18NCONTEXT_ID_MESH);
-  RNA_def_enum_funcs(prop, select_similar_type_itemf);
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_enum("type")
+                 .label("Type")
+                 .items(prop_similar_types)
+                 .default_value(SIMVERT_NORMAL)
+                 .translation_context(BLT_I18NCONTEXT_ID_MESH)
+                 .items_func(select_similar_type_itemf);
 
-  RNA_def_enum(ot->srna, "compare", prop_similar_compare_types, SIM_CMP_EQ, "Compare", "");
+  srna.add_enum("compare")
+      .label("Compare")
+      .items(prop_similar_compare_types)
+      .default_value(SIM_CMP_EQ);
 
-  prop = RNA_def_float(ot->srna, "threshold", 0.0f, 0.0f, 100000.0f, "Threshold", "", 0.0f, 1.0f);
-  /* Very small values are needed sometimes, similar area of small faces for e.g: see #87823 */
-  RNA_def_property_ui_range(prop, 0.0, 1.0, 0.01, 5);
+  srna.add_float("threshold")
+      .label("Threshold")
+      .range(0.0f, 100000.0f)
+      .soft_range(0.0f, 1.0f)
+      /* Very small values are needed sometimes, similar area of small faces for e.g: see #87823 */
+      .step(0.01)
+      .precision(5);
 }
 
 /** \} */

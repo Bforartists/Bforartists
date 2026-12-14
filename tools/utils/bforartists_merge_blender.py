@@ -12,11 +12,11 @@ merges Blender main into the new branch, pauses for conflict resolution,
 then performs LFS checkout with BFA bias.
 
 Usage:
-    python tools/utils/bforartists_merge_blender.py --week-number 49                     # Standard run
-    python tools/utils/bforartists_merge_blender.py --week-number 49 --force              # Force skip confirmation
-    python tools/utils/bforartists_merge_blender.py --week-number 49 --dry-run            # Simulate run
-    python tools/utils/bforartists_merge_blender.py --week-number 49 --skip-master-update # Skip master update
-    python tools/utils/bforartists_merge_blender.py --week-number 49 --resume             # Resume from conflicts
+    python tools/utils/bforartists_merge_blender.py --week-number 50                     # Standard run
+    python tools/utils/bforartists_merge_blender.py --week-number 50 --force              # Force skip confirmation
+    python tools/utils/bforartists_merge_blender.py --week-number 50 --dry-run            # Simulate run
+    python tools/utils/bforartists_merge_blender.py --week-number 50 --skip-master-update # Skip master update
+    python tools/utils/bforartists_merge_blender.py --week-number 50 --resume             # Resume from conflicts
 
 Help:
     python tools/utils/bforartists_merge_blender.py --help
@@ -629,17 +629,17 @@ def parse_arguments():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python tools/utils/bforartists_merge_blender.py --week-number 30
-  python tools/utils/bforartists_merge_blender.py --week-number 30 --force
-  python tools/utils/bforartists_merge_blender.py --week-number 30 --dry-run
-  python tools/utils/bforartists_merge_blender.py --week-number 30 --skip-master-update
+  python tools/utils/bforartists_merge_blender.py --week-number 50
+  python tools/utils/bforartists_merge_blender.py --week-number 50 --force
+  python tools/utils/bforartists_merge_blender.py --week-number 50 --dry-run
+  python tools/utils/bforartists_merge_blender.py --week-number 50 --skip-master-update
         """,
     )
     parser.add_argument(
         "--week-number", "-w",
         type=int,
         required=True,
-        help="Week number for the merge branch name (e.g., 30 → merge-week30)",
+        help="Week number for the merge branch name (e.g., 50 → merge-week50)",
     )
     parser.add_argument(
         "--blender-remote",

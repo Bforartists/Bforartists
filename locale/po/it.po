@@ -33801,8 +33801,9 @@ msgid "View Documentation"
 msgstr "Visualizza Documentazione"
 
 
-msgid "Load online manual"
-msgstr "Visualizza la guida online"
+# BFA - machine translated, please review
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
+msgstr "Carica il manuale online\nNota: questo link porta al manuale online di Blender. Non fa ufficialmente parte di Bforartists"
 
 
 msgctxt "Operator"
@@ -85320,3 +85321,521 @@ msgstr "Mostra le mappe tasti che non sono in nessun'altra voce dell'albero"
 # BFA - machine translated, please review
 msgid "Not used by any tool"
 msgstr "Non usato da nessuno strumento"
+
+# BFA - machine translated, please review
+msgid "Add a new panel toggle to the currently selected panel"
+msgstr "Aggiunge un interruttore di pannello al pannello attualmente selezionato"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "New Panel Checkbox"
+msgstr "Nuova Casella di Pannello"
+
+# BFA - machine translated, please review
+msgid "Move the selected items in the specified direction\nYou can also alternatively drag and drop the selected items to reorder"
+msgstr "Muove gli elementi selezionati nella direzione specificata\nPuoi anche trascinare e rilasciare gli elementi selezionati per riordinarli"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "Muovi Elementi Selezionati"
+
+# BFA - machine translated, please review
+msgid "Specifies which direction the selected items are moved towards"
+msgstr "Specifica in quale direzione vengono mossi gli elementi selezionati"
+
+# BFA - machine translated, please review
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "Usa gli oggetti selezionati come emettitori di fumo\nPer il render è necessario salvare la scena e precalcolare la simulazione\nIl pulsante Precalcolo si trova in Proprietà Fisica - Pannello Fumo - Sottoscheda Cache"
+
+# BFA - machine translated, please review
+msgid "Move the active layer to the specified direction\nYou can also alternatively drag and drop the active layer or group to reorder and change hierarchy"
+msgstr "Muove il livello attivo nella direzione specificata\nPuoi anche trascinare e rilasciare il livello o il gruppo attivo per riordinarlo e cambiare la gerarchia"
+
+# BFA - machine translated, please review
+msgid "Show Frame Range"
+msgstr "Mostra Intervallo Fotogrammi"
+
+# BFA - machine translated, please review
+msgid "Zoom {:g}% ({:d}:{:d})"
+msgstr "Zoom {:g}% ({:d}:{:d})"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Selezione al Cursore (Offset),"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "Griglia Dinamica"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Shape"
+msgstr "Cancella Forma"
+
+# BFA - machine translated, please review
+msgid "Preview During Transform"
+msgstr "Anteprima Durante la Trasformazione"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap"
+msgstr "Rimuovi Spazio"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap (All)"
+msgstr "Rimuovi Spazio (Tutti)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Gap"
+msgstr "Inserisci Spazio"
+
+# BFA - machine translated, please review
+msgid "Hold Split"
+msgstr "Dividi e Mantieni"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hold Split"
+msgstr "Dividi e Mantieni"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Retiming Key"
+msgstr "Cancella Chiave di Retiming"
+
+# BFA - machine translated, please review
+msgid "Select a movie or sound strip."
+msgstr "Seleziona uno spezzone video o audio."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mesh Edit"
+msgstr "Modifica Mesh"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Global"
+msgstr "X Globale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y Globale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z Globale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Local"
+msgstr "X Locale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Local"
+msgstr "Y Locale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Local"
+msgstr "Z Locale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "Facce/Spigoli da Vertici"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Invert Visible Face Sets"
+msgstr "Inverti Set di Facce Visibili"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "Tonalità Saturazione Valore"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Dissolve Unselected"
+msgstr "Dissolvi Non Selezionati"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Fixed)"
+msgstr "Semplifica (Fisso)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Adaptive)"
+msgstr "Semplifica (Adattivo)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Sample)"
+msgstr "Semplifica (Campione)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Merge)"
+msgstr "Semplifica (Unisci)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adaptative"
+msgstr "Adattivo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add New Vertex Group"
+msgstr "Aggiungi Nuovo Gruppo di Vertici"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Round"
+msgstr "Angolo Arrotondato"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Flat"
+msgstr "Angolo Piatto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Sharp"
+msgstr "Angolo Netto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes"
+msgstr "Tratti di Confine"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes all Frames"
+msgstr "Tratti di Confine su Tutti i Fotogrammi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Loose Points"
+msgstr "Cancella Punti Isolati"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Duplicated Frames"
+msgstr "Cancella Fotogrammi Duplicati"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Recalculate Geometry"
+msgstr "Ricalcola Geometria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "Con Gruppi Vuoti"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "Con Pesi Automatici"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Bone Layers"
+msgstr "Cambia Livelli delle Ossa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Polygon Curve"
+msgstr "Curva Poligonale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Join"
+msgstr "Geometria Visiva e Unisci"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Boolean"
+msgstr "Geometria Visiva e Booleano"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Remesh"
+msgstr "Geometria Visiva e Remesh"
+
+# BFA - machine translated, please review
+msgid "Tear-Off Menus and Panels"
+msgstr "Menu e Pannelli Staccabili"
+
+# BFA - machine translated, please review
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Appunta\nI canali sono visibili nell'Editor Grafi per la modifica"
+
+# BFA - machine translated, please review
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "Aggiunge una nuova raccolta di ossa\nPer creare una raccolta figlia, clicca e trascina una raccolta esistente su una raccolta genitore"
+
+# BFA - machine translated, please review
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "Campiona la profondità dalla vista 3D\nStrumento solo con scorciatoia, dal design folle! Questo pulsante non è cliccabile!\nDevi tenere il mouse sopra il cursore Distanza focale\nPoi premere la scorciatoia"
+
+# BFA - machine translated, please review
+msgid "Shift Left Mouse Drag"
+msgstr "Shift + Trascinamento Tasto Sinistro"
+
+# BFA - machine translated, please review
+msgid "Not available"
+msgstr "Non disponibile"
+
+# BFA - machine translated, please review
+msgid "Open Node Editor"
+msgstr "Apri Editor Nodi"
+
+# BFA - machine translated, please review
+msgid "Draw Fill Guides"
+msgstr "Disegna Guide di Riempimento"
+
+# BFA - machine translated, please review
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "Taglia gli elementi selezionati con un angolo per creare una smussatura o uno smusso\nSmussatura Vertici è uno strumento separato, ma ha la stessa funzione\nAttiva lo strumento, poi trascina il mouse finché la geometria cambia\nRegolazioni più precise si possono fare poi nel pannello Ultimo operatore"
+
+# BFA - machine translated, please review
+msgid "Select face loop under the cursor and add it to the current selection\nMouse Operator, please use the mouse"
+msgstr "Seleziona il loop di facce sotto il cursore e lo aggiunge alla selezione corrente\nOperatore del mouse, usa il mouse"
+
+# BFA - machine translated, please review
+msgid "Remove the face loop under the cursor from the selection\nMouse Operator, please use the mouse"
+msgstr "Rimuove dalla selezione il loop di facce sotto il cursore\nOperatore del mouse, usa il mouse"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Copy)"
+msgstr "Separa (Copia)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Move)"
+msgstr "Separa (Muovi)"
+
+# BFA - machine translated, please review
+msgid "Scale image so fits in preview"
+msgstr "Scala l'immagine per adattarla all'anteprima"
+
+# BFA - machine translated, please review
+msgid "Scale image so it fills preview completely"
+msgstr "Scala l'immagine in modo che riempia completamente l'anteprima"
+
+# BFA - machine translated, please review
+msgid "Stretch image so it fills preview"
+msgstr "Stira l'immagine in modo che riempia l'anteprima"
+
+# BFA - machine translated, please review
+msgid "Move the active asset library up or down"
+msgstr "Muove la libreria di assets attiva in su o in giù"
+
+# BFA - machine translated, please review
+msgid "Which way to move the active library"
+msgstr "In che direzione muovere la libreria attiva"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap Selection to Cursor(Keep Offset)"
+msgstr "Aggancia Selezione al Cursore (Mantieni Offset)"
+
+# BFA - machine translated, please review
+msgid "{} to constrain to plane"
+msgstr "{} per vincolare al piano"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate"
+msgstr "{} per duplicare"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate linked"
+msgstr "{} per duplicare collegato"
+
+# BFA - machine translated, please review
+msgid "{} to extrude"
+msgstr "{} per estrudere"
+
+# BFA - machine translated, please review
+msgid "{} to use precision"
+msgstr "{} per usare la precisione"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Local"
+msgstr "Specchia X Y Z Locale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Global"
+msgstr "Specchia X Y Z Globale"
+
+# BFA - machine translated, please review
+msgid "Make panel background fully transparent"
+msgstr "Rende lo sfondo del pannello completamente trasparente"
+
+# BFA - machine translated, please review
+msgid "Run the gizmo's primary operator (transform)"
+msgstr "Esegue l'operatore primario del gizmo (trasformazione)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "File New"
+msgstr "Nuovo file"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Menu"
+msgstr "Stacca Menu"
+
+# BFA - machine translated, please review
+msgid "Tear-Off menu to a persistent floating window"
+msgstr "Stacca il menu in una finestra mobile persistente"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Menu"
+msgstr "Chiudi Menu"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off menu"
+msgstr "Chiude il menu staccato"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Menu"
+msgstr "Comprimi Menu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Enum Menu"
+msgstr "Stacca Menu Enum"
+
+# BFA - machine translated, please review
+msgid "Tear-Off this list to a persistent floating window"
+msgstr "Stacca questa lista in una finestra mobile persistente"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Panel"
+msgstr "Stacca Pannello"
+
+# BFA - machine translated, please review
+msgid "Tear-Off panel to a persistent floating window"
+msgstr "Stacca il pannello in una finestra mobile persistente"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Panel"
+msgstr "Comprimi Pannello"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Panel"
+msgstr "Chiudi Pannello"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off panel"
+msgstr "Chiude il pannello staccato"
+
+# BFA - reworded, Blender: "Remove the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given rule from the given Dynamic Override data"
+msgstr "Rimuove la regola data dal blocco dati di override dinamico dato"
+
+# BFA - reworded, Blender: "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "Rimuove la proprietà data (o tutte le proprietà che corrispondono al percorso RNA parziale dato) dalla regola data del blocco dati di override dinamico dato"
+
+# BFA - reworded, Blender: "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "Silenzia o riattiva la proprietà data (o tutte le proprietà che corrispondono al percorso RNA parziale dato) della regola data del blocco dati di override dinamico dato"
+
+# BFA - reworded, Blender: "Dynamic override of: '{}' data-block, {}"
+# BFA - machine translated, please review
+msgid "Dynamic override of: '{}' data, {}"
+msgstr "Override dinamico di: blocco dati '{}', {}"
+
+# BFA - reworded, Blender: "Indirect library data-block, click to make local if unused by other linked data-blocks, Shift + Click to create a library override hierarchy"
+# BFA - machine translated, please review
+msgid "Indirect library data, click to make local if unused by other linked data, Shift + Click to create a library override hierarchy"
+msgstr "Blocco dati di libreria indiretto, clicca per renderlo locale se non usato da altri blocchi dati collegati, Shift + clic per creare una gerarchia di override di libreria"
+
+# BFA - reworded, Blender: "Show Dynamic Override data-blocks"
+# BFA - machine translated, please review
+msgid "Show Dynamic Override data"
+msgstr "Mostra i blocchi dati di override dinamico"
+
+# BFA - reworded, Blender: "Dynamic Overrides data-blocks"
+# BFA - machine translated, please review
+msgid "Dynamic Overrides data"
+msgstr "Blocchi dati di override dinamici"
+
+# BFA - reworded, Blender: "Dynamic override rule does not exist in this dynamic override data-block"
+# BFA - machine translated, please review
+msgid "Dynamic override rule does not exist in this dynamic override data"
+msgstr "La regola di override dinamico non esiste in questo blocco dati di override dinamico"
+
+# BFA - reworded, Blender: "Type of data-block that can be used as target by this rule"
+# BFA - machine translated, please review
+msgid "Type of data that can be used as target by this rule"
+msgstr "Tipo di blocco dati utilizzabile come bersaglio da questa regola"
+
+# BFA - reworded, Blender: "Target Data-Block"
+# BFA - machine translated, please review
+msgid "Target Data"
+msgstr "Blocco Dati Bersaglio"
+
+# BFA - reworded, Blender: "Data-block affected by this rule"
+# BFA - machine translated, please review
+msgid "Data affected by this rule"
+msgstr "Blocco dati interessato da questa regola"
+
+# BFA - reworded, Blender: "Dynamic override rule for a given data-block properties"
+# BFA - machine translated, please review
+msgid "Dynamic override rule for the properties of given data"
+msgstr "Regola di override dinamico per le proprietà di un dato blocco dati"
+
+# BFA - reworded, Blender: "Data-block affected by the rule"
+# BFA - machine translated, please review
+msgid "Data affected by the rule"
+msgstr "Blocco dati interessato dalla regola"
+
+# BFA - reworded, Blender: "New name for the data-block"
+# BFA - machine translated, please review
+msgid "New name for the data"
+msgstr "Nuovo nome per il blocco dati"
+
+# BFA - reworded, Blender: "New dynamic override data-block"
+# BFA - machine translated, please review
+msgid "New dynamic override data"
+msgstr "Nuovo blocco dati di override dinamico"
+
+# BFA - reworded, Blender: "Decrement user counter of all data-blocks used by this dynamic override data"
+# BFA - machine translated, please review
+msgid "Decrement user counter of all data used by this dynamic override data"
+msgstr "Decrementa il contatore degli utenti di tutti i blocchi dati usati da questo blocco dati di override dinamico"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stash"
+msgstr "Accantona"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Tipo Dati"

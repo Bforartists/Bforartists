@@ -26,6 +26,7 @@
 
 #include "WM_api.hh"
 
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "UI_view2d.hh"
@@ -451,7 +452,6 @@ static const EnumPropertyItem move_type_items[] = {
     {NEXT_WORD, "NEXT_WORD", ICON_CARET_NEXT_CHAR, "Next Word", ""},
     {PREV_LINE, "PREVIOUS_LINE", ICON_CARET_NEXT_CHAR, "Previous Line", ""},
     {NEXT_LINE, "NEXT_LINE", ICON_CARET_NEXT_CHAR, "Next Line", ""},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static int2 cursor_move_by_character(int2 cursor_position,
@@ -638,16 +638,17 @@ void SEQUENCER_OT_text_cursor_move(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  RNA_def_enum(ot->srna,
-               "type",
-               move_type_items,
-               LINE_BEGIN,
-               "Type",
-               "Where to move cursor to, to make a selection");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("type")
+      .label("Type")
+      .description("Where to move cursor to, to make a selection")
+      .items(move_type_items)
+      .default_value(LINE_BEGIN);
 
-  PropertyRNA *prop = RNA_def_boolean(
-      ot->srna, "select_text", false, "Select Text", "Select text while moving cursor");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("select_text")
+      .label("Select Text")
+      .description("Select text while moving cursor")
+      .skip_save();
 }
 
 /** \} */
@@ -660,7 +661,6 @@ enum { DEL_NEXT_SEL, DEL_PREV_SEL };
 static const EnumPropertyItem delete_type_items[] = {
     {DEL_NEXT_SEL, "NEXT_OR_SELECTION", 0, "Next or Selection", ""},
     {DEL_PREV_SEL, "PREVIOUS_OR_SELECTION", 0, "Previous or Selection", ""},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static void delete_character(const seq::CharInfo character, TextVars *data)
@@ -730,12 +730,12 @@ void SEQUENCER_OT_text_delete(wmOperatorType *ot)
   ot->flag = OPTYPE_UNDO;
 
   /* properties */
-  RNA_def_enum(ot->srna,
-               "type",
-               delete_type_items,
-               DEL_NEXT_SEL,
-               "Type",
-               "Which part of the text to delete");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("type")
+      .label("Type")
+      .description("Which part of the text to delete")
+      .items(delete_type_items)
+      .default_value(DEL_NEXT_SEL);
 }
 
 /** \} */
@@ -826,8 +826,11 @@ void SEQUENCER_OT_text_insert(wmOperatorType *ot)
   ot->flag = OPTYPE_UNDO;
 
   /* properties */
-  RNA_def_string(
-      ot->srna, "string", nullptr, 512, "String", "String to be inserted at cursor position");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_string("string")
+      .label("String")
+      .description("String to be inserted at cursor position")
+      .maxlength(512);
 }
 
 /** \} */
@@ -993,9 +996,11 @@ void SEQUENCER_OT_text_cursor_set(wmOperatorType *ot)
 
   /* properties */
 
-  PropertyRNA *prop = RNA_def_boolean(
-      ot->srna, "select_text", false, "Select Text", "Select text while moving cursor");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("select_text")
+      .label("Select Text")
+      .description("Select text while moving cursor")
+      .skip_save();
 }
 
 /** \} */

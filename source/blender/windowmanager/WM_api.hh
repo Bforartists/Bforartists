@@ -388,10 +388,21 @@ bool WM_window_is_maximized(const wmWindow *win);
 void WM_window_IME_begin(wmWindow *win, int x, int y, int w, int h, bke::wmIMEOwnerType owner);
 /**
  * Move the candidate window, keeping the session, its owner and any composition.
- * Callers must only use this on a session they know exists.
+ * Callers must only use this on a session they know exists (see #bke::WindowRuntime::ime_owner).
  */
 void WM_window_IME_reposition(wmWindow *win, int x, int y, int w, int h);
+/**
+ * End the session, canceling any composition.
+ * Callers must only use this on a session they know exists (see #bke::WindowRuntime::ime_owner).
+ */
 void WM_window_IME_end(wmWindow *win);
+/**
+ * End the session when one exists, for callers which need IME disabled
+ * without knowing if a session was begun.
+ *
+ * \return True when a session was ended.
+ */
+bool WM_window_IME_end_if_needed(wmWindow *win);
 
 /**
  * Re-evaluate the IME status for regions with IME positioning (a `cursor_ime` callback).
@@ -399,16 +410,16 @@ void WM_window_IME_end(wmWindow *win);
  * - IME is enabled for regions that accept it.
  * - IME is disabled if the region no longer accepts it.
  *
- * \param keep_composing: Reposition instead of restarting the session, as restarting cancels
- * the composition. Only true for the draw-time refresh of the region which owns it,
- * elsewhere canceling is intended, e.g. when the active region changes.
+ * \param keep_session: Reposition instead of restarting the session, as restarting resets
+ * the IME (canceling any composition). Only true for the draw-time refresh of the region
+ * which owns it, elsewhere restarting is intended, e.g. when the active region changes.
  * \return The cursor evaluated here when a position was reported,
  * so a caller which needs it too doesn't run `cursor_ime` twice.
  */
 std::optional<ARegionIMECursor> WM_window_IME_region_refresh(wmWindow *win,
                                                              const ScrArea *area,
                                                              const ARegion *region,
-                                                             bool keep_composing = false);
+                                                             bool keep_session);
 
 /**
  * Return the IME data `region` should preview, null when there is nothing to draw:
@@ -1605,10 +1616,10 @@ void WM_operatortype_props_advanced_begin(wmOperatorType *ot);
  */
 void WM_operatortype_props_advanced_end(wmOperatorType *ot);
 
-#define WM_operatortype_prop_tag(property, tags) \
+#define WM_operatortype_prop_tag(property, prop_tags) \
   { \
-    CHECK_TYPE(tags, eOperatorPropTags); \
-    RNA_def_property_tags(prop, tags); \
+    CHECK_TYPE(prop_tags, eOperatorPropTags); \
+    rna::PropertyBuilder(property).tags(prop_tags); \
   } \
   (void)0
 

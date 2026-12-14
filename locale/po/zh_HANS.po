@@ -58691,8 +58691,10 @@ msgid "View Documentation"
 msgstr "查看文档"
 
 
-msgid "Load online manual"
-msgstr "加载在线手册"
+# BFA - reworded, Blender: "Load online manual"
+# BFA - machine translated, please review
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
+msgstr "加载在线手册\n请注意，此链接指向 Blender 在线手册，它并非 Bforartists 的官方组成部分"
 
 
 msgctxt "Operator"
@@ -184521,3 +184523,526 @@ msgstr "显示不在树中任何其他条目里的键位映射"
 # BFA - machine translated, please review
 msgid "Not used by any tool"
 msgstr "没有任何工具使用"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adaptative"
+msgstr "自适应"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add New Vertex Group"
+msgstr "添加新顶点组"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+# BFA - machine translated, please review
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "添加一个新的骨骼集合\n要创建子集合，请将现有集合点击并拖到父集合上"
+
+# BFA - machine translated, please review
+msgid "Add a new panel toggle to the currently selected panel"
+msgstr "向当前选中的面板添加新的面板开关"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes"
+msgstr "边界笔画"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes all Frames"
+msgstr "所有帧的边界笔画"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Bone Layers"
+msgstr "更改骨骼层"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Shape"
+msgstr "清除形状"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Menu"
+msgstr "关闭菜单"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Panel"
+msgstr "关闭面板"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off menu"
+msgstr "关闭分离出的菜单"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off panel"
+msgstr "关闭分离出的面板"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Menu"
+msgstr "折叠菜单"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Panel"
+msgstr "折叠面板"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Flat"
+msgstr "平直拐角"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Round"
+msgstr "圆形拐角"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Sharp"
+msgstr "锐利拐角"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+# BFA - machine translated, please review
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "在选定的物体上以一定的角度切割，形成倒角或斜切面\n顶点倒角是一个独立的工具，但功能相同\n激活该工具，然后拖动鼠标直到几何数据发生变化\n之后可在“上一次操作”面板中进行更精细的调整"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Duplicated Frames"
+msgstr "删除重复帧"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Loose Points"
+msgstr "删除松散点"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Retiming Key"
+msgstr "删除重定时关键帧"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Dissolve Unselected"
+msgstr "融并未选中项"
+
+# BFA - machine translated, please review
+msgid "Draw Fill Guides"
+msgstr "绘制填充引导"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "动态栅格"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "沿顶点拆分面和边"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "File New"
+msgstr "新建文件"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hold Split"
+msgstr "保持拆分"
+
+# BFA - machine translated, please review
+msgid "Hold Split"
+msgstr "保持拆分"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "色相/饱和度/明度"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Gap"
+msgstr "插入间隙"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Invert Visible Face Sets"
+msgstr "反转可见面组"
+
+# BFA - machine translated, please review
+msgid "Make panel background fully transparent"
+msgstr "使面板背景完全透明"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mesh Edit"
+msgstr "网格编辑"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Global"
+msgstr "镜像 X Y Z 全局"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Local"
+msgstr "镜像 X Y Z 局部"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "移动选中元素"
+
+# BFA - machine translated, please review
+msgid "Move the active asset library up or down"
+msgstr "向上或向下移动活动资产库"
+
+# BFA - machine translated, please review
+msgid "Move the active layer to the specified direction\nYou can also alternatively drag and drop the active layer or group to reorder and change hierarchy"
+msgstr "将活动层移动到指定方向\n也可以拖放活动层或组来重新排序并更改层级"
+
+# BFA - machine translated, please review
+msgid "Move the selected items in the specified direction\nYou can also alternatively drag and drop the selected items to reorder"
+msgstr "将选中项移动到指定方向\n也可以拖放选中项来重新排序"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "New Panel Checkbox"
+msgstr "新建面板复选框"
+
+# BFA - machine translated, please review
+msgid "Not available"
+msgstr "不可用"
+
+# BFA - machine translated, please review
+msgid "Open Node Editor"
+msgstr "打开节点编辑器"
+
+# BFA - reworded, Blender: "Pin"
+# BFA - machine translated, please review
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "钉固\n通道在曲线编辑器中可见，可供编辑"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Polygon Curve"
+msgstr "多边形曲线"
+
+# BFA - machine translated, please review
+msgid "Preview During Transform"
+msgstr "变换期间预览"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Recalculate Geometry"
+msgstr "重新计算几何数据"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap"
+msgstr "移除间隙"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap (All)"
+msgstr "移除间隙 (全部)"
+
+# BFA - machine translated, please review
+msgid "Remove the face loop under the cursor from the selection\nMouse Operator, please use the mouse"
+msgstr "从选区中移除游标下的循环面\n鼠标操作项，请使用鼠标"
+
+# BFA - machine translated, please review
+msgid "Run the gizmo's primary operator (transform)"
+msgstr "运行操控器的主要操作项 (变换)"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+# BFA - machine translated, please review
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "从 3D 视图中的采样深度\n仅限快捷键的工具，设计很奇特！此按钮不可点击！\n需要将鼠标悬停在焦点距离滑块上\n然后按下快捷键"
+
+# BFA - machine translated, please review
+msgid "Scale image so fits in preview"
+msgstr "缩放图像以适合预览"
+
+# BFA - machine translated, please review
+msgid "Scale image so it fills preview completely"
+msgstr "缩放图像以完全填满预览"
+
+# BFA - machine translated, please review
+msgid "Select a movie or sound strip."
+msgstr "选择一个视频或声音片段。"
+
+# BFA - machine translated, please review
+msgid "Select face loop under the cursor and add it to the current selection\nMouse Operator, please use the mouse"
+msgstr "选择游标下的循环面并将其添加到当前选区\n鼠标操作项，请使用鼠标"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "选中项 -> 游标 (偏移),"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Copy)"
+msgstr "分离 (复制)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Move)"
+msgstr "分离 (移动)"
+
+# BFA - machine translated, please review
+msgid "Shift Left Mouse Drag"
+msgstr "Shift 鼠标左键拖拽"
+
+# BFA - machine translated, please review
+msgid "Show Frame Range"
+msgstr "显示帧范围"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Adaptive)"
+msgstr "简化 (自适应)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Fixed)"
+msgstr "简化 (固定)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Merge)"
+msgstr "简化 (合并)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Sample)"
+msgstr "简化 (采样)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap Selection to Cursor(Keep Offset)"
+msgstr "将选中项吸附到游标 (保持偏移)"
+
+# BFA - machine translated, please review
+msgid "Specifies which direction the selected items are moved towards"
+msgstr "指定选中项移动的方向"
+
+# BFA - machine translated, please review
+msgid "Stretch image so it fills preview"
+msgstr "拉伸图像以填满预览"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Enum Menu"
+msgstr "分离枚举菜单"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Menu"
+msgstr "分离菜单"
+
+# BFA - machine translated, please review
+msgid "Tear-Off Menus and Panels"
+msgstr "可分离的菜单和面板"
+
+# BFA - reused translation of "Tear Off Panel"
+msgctxt "Operator"
+msgid "Tear-Off Panel"
+msgstr "分离面板"
+
+# BFA - machine translated, please review
+msgid "Tear-Off menu to a persistent floating window"
+msgstr "将菜单分离到持久的浮动窗口"
+
+# BFA - machine translated, please review
+msgid "Tear-Off panel to a persistent floating window"
+msgstr "将面板分离到持久的浮动窗口"
+
+# BFA - machine translated, please review
+msgid "Tear-Off this list to a persistent floating window"
+msgstr "将此列表分离到持久的浮动窗口"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+# BFA - machine translated, please review
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "使用选中物体为烟雾发射源\n渲染前需要保存场景并烘焙模拟\n烘焙按钮位于物理属性 - 烟雾面板 - 缓存子标签页"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Boolean"
+msgstr "视觉几何数据并布尔"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Join"
+msgstr "视觉几何数据并合并"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Remesh"
+msgstr "视觉几何数据并重构网格"
+
+# BFA - machine translated, please review
+msgid "Which way to move the active library"
+msgstr "移动活动库的方向"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "附带自动权重"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "附带空顶点组"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "X-全局"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Local"
+msgstr "X 局部"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y-全局"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Local"
+msgstr "Y 局部"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z-全局"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Local"
+msgstr "Z 局部"
+
+# BFA - machine translated, please review
+msgid "Zoom {:g}% ({:d}:{:d})"
+msgstr "缩放 {:g}% ({:d}:{:d})"
+
+# BFA - machine translated, please review
+msgid "{} to constrain to plane"
+msgstr "{} 约束到平面"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate"
+msgstr "{} 复制"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate linked"
+msgstr "{} 关联复制"
+
+# BFA - machine translated, please review
+msgid "{} to extrude"
+msgstr "{} 挤出"
+
+# BFA - machine translated, please review
+msgid "{} to use precision"
+msgstr "{} 使用精度"
+
+# BFA - reworded, Blender: "Remove the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given rule from the given Dynamic Override data"
+msgstr "从给定的动态重写数据块中移除给定的规则"
+
+# BFA - reworded, Blender: "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "从给定的动态重写数据块的给定规则中移除给定的属性（或所有与给定的部分 RNA 路径匹配的属性）"
+
+# BFA - reworded, Blender: "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "将给定的动态重写数据块的给定规则中的给定属性（或所有与给定的部分 RNA 路径匹配的属性）静音或取消静音"
+
+# BFA - reworded, Blender: "Dynamic override of: '{}' data-block, {}"
+# BFA - machine translated, please review
+msgid "Dynamic override of: '{}' data, {}"
+msgstr "动态重写：“{}”数据块，{}"
+
+# BFA - reworded, Blender: "Indirect library data-block, click to make local if unused by other linked data-blocks, Shift + Click to create a library override hierarchy"
+# BFA - machine translated, please review
+msgid "Indirect library data, click to make local if unused by other linked data, Shift + Click to create a library override hierarchy"
+msgstr "间接库数据块，如果未被其他关联数据块使用，则单击可将其设为本地；Shift + 单击可创建库重写层级"
+
+# BFA - reworded, Blender: "Show Dynamic Override data-blocks"
+# BFA - machine translated, please review
+msgid "Show Dynamic Override data"
+msgstr "显示动态重写数据块"
+
+# BFA - reworded, Blender: "Dynamic Overrides data-blocks"
+# BFA - machine translated, please review
+msgid "Dynamic Overrides data"
+msgstr "动态重写数据块"
+
+# BFA - reworded, Blender: "Dynamic override rule does not exist in this dynamic override data-block"
+# BFA - machine translated, please review
+msgid "Dynamic override rule does not exist in this dynamic override data"
+msgstr "此动态重写数据块中不存在该动态重写规则"
+
+# BFA - reworded, Blender: "Type of data-block that can be used as target by this rule"
+# BFA - machine translated, please review
+msgid "Type of data that can be used as target by this rule"
+msgstr "可被此规则用作目标的数据块类型"
+
+# BFA - reworded, Blender: "Target Data-Block"
+# BFA - machine translated, please review
+msgid "Target Data"
+msgstr "目标数据块"
+
+# BFA - reworded, Blender: "Data-block affected by this rule"
+# BFA - machine translated, please review
+msgid "Data affected by this rule"
+msgstr "受此规则影响的数据块"
+
+# BFA - reworded, Blender: "Dynamic override rule for a given data-block properties"
+# BFA - machine translated, please review
+msgid "Dynamic override rule for the properties of given data"
+msgstr "针对给定数据块属性的动态重写规则"
+
+# BFA - reworded, Blender: "Data-block affected by the rule"
+# BFA - machine translated, please review
+msgid "Data affected by the rule"
+msgstr "受该规则影响的数据块"
+
+# BFA - reworded, Blender: "New name for the data-block"
+# BFA - machine translated, please review
+msgid "New name for the data"
+msgstr "数据块的新名称"
+
+# BFA - reworded, Blender: "New dynamic override data-block"
+# BFA - machine translated, please review
+msgid "New dynamic override data"
+msgstr "新建动态重写数据块"
+
+# BFA - reworded, Blender: "Decrement user counter of all data-blocks used by this dynamic override data"
+# BFA - machine translated, please review
+msgid "Decrement user counter of all data used by this dynamic override data"
+msgstr "减少此动态重写数据块所使用的所有数据块的用户计数"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stash"
+msgstr "存放"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "数据类型"

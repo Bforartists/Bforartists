@@ -58688,7 +58688,8 @@ msgid "View Documentation"
 msgstr "Consultar documentació"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "Carrega el manual en línia"
 
 
@@ -169732,3 +169733,79 @@ msgstr "[Refine Tangential]: Refina els coeficients tangencials del model de dis
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Netejar"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "[Move]: Mou els elements seleccionats"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "[Quick Smoke]: Usa els objectes seleccionats com a emissors de fum"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Seleccionat(s) a cursor (desplaçat),"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "Graella dinàmica"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "Global X"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Global Y"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Global Z"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "Cares i arestes per vèrtexs"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "To/saturació/valor"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "Amb grups buits"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "amb pesos automàtics"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Fixar"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "[Add Bone Collection]: Afegeix una nova col·lecció d'ossos"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "Recull profunditat des de la vista 3D"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "[Bevel Vertices/Edges]: Secciona els elements seleccionats fent un angle perquè surti un bisell o xamfrà"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Tipus de dades"

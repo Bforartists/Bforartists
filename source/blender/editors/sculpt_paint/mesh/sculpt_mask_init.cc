@@ -26,6 +26,7 @@
 #include "WM_types.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "../paint_intern.hh"
@@ -201,7 +202,7 @@ static wmOperatorStatus sculpt_mask_init_exec(bContext *C, wmOperator *op)
           const bke::AttributeAccessor attributes = mesh.attributes();
           const VArraySpan face_sets = *attributes.lookup_or_default<int>(
               ".sculpt_face_set", bke::AttrDomain::Face, 1);
-          const Span<int> grid_to_face = subdiv_ccg.grid_to_face_map;
+          const RankedBitSpan grid_to_face = subdiv_ccg.grid_to_face_map;
           init_mask_grids(
               bmain,
               scene,
@@ -211,7 +212,7 @@ static wmOperatorStatus sculpt_mask_init_exec(bContext *C, wmOperator *op)
               [&](const BitGroupVector<> &grid_hidden,
                   const int grid_index,
                   MutableSpan<float> grid_masks) {
-                const int face_set = face_sets[grid_to_face[grid_index]];
+                const int face_set = face_sets[grid_to_face.rank(grid_index)];
                 const float value = BLI_hash_int_01(face_set + seed);
                 BKE_subdiv_ccg_foreach_visible_grid_vert(
                     key, grid_hidden, grid_index, [&](const int i) { grid_masks[i] = value; });
@@ -292,13 +293,13 @@ void SCULPT_OT_mask_init(wmOperatorType *ot)
 
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
-  static EnumPropertyItem modes[] = {
+  static const EnumPropertyItem modes[] = {
       {int(InitMode::Random), "RANDOM_PER_VERTEX", 0, "Random per Vertex", ""},
       {int(InitMode::FaceSet), "RANDOM_PER_FACE_SET", 0, "Random per Face Set", ""},
       {int(InitMode::Island), "RANDOM_PER_LOOSE_PART", 0, "Random per Loose Part", ""},
-      {0, nullptr, 0, nullptr, nullptr},
   };
-  RNA_def_enum(ot->srna, "mode", modes, int(InitMode::Random), "Mode", "");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("mode").label("Mode").items(modes).default_value(int(InitMode::Random));
 }
 
 }  // namespace blender::ed::sculpt_paint::mask

@@ -94,7 +94,7 @@ static void wm_xr_session_create_cb()
 static void wm_xr_session_controller_data_free(wmXrSessionState *state)
 {
   ListBaseT<wmXrController> *lb = &state->controllers;
-  while (wmXrController *c = static_cast<wmXrController *>(BLI_pophead(lb))) {
+  while (wmXrController *c = BLI_pophead(lb)) {
     if (c->model) {
       GPU_batch_discard(c->model);
     }
@@ -970,7 +970,7 @@ void WM_xr_session_state_vignette_activate(wmXrData *xr)
     constexpr float min_aperture = M_SQRT1_2; /* Intensity at 0%, aperture out of view square. */
     constexpr float max_aperture = 0.0f;      /* Intensity at 100%, aperture fully closed. */
 
-    const float initial_aperture = interpf(max_aperture, min_aperture, intensity_pref);
+    const float initial_aperture = math::interpolate(min_aperture, max_aperture, intensity_pref);
 
     wmXrSessionState *state = &xr->runtime->session_state;
     state->vignette_aperture = min_ff(state->vignette_aperture, initial_aperture);
@@ -1850,7 +1850,7 @@ static void wm_xr_session_surface_free_data(wmSurface *surface)
   wmXrSurfaceData *data = static_cast<wmXrSurfaceData *>(surface->customdata);
   ListBaseT<wmXrViewportPair> *lb = &data->viewports;
 
-  while (wmXrViewportPair *vp = static_cast<wmXrViewportPair *>(BLI_pophead(lb))) {
+  while (wmXrViewportPair *vp = BLI_pophead(lb)) {
     if (vp->viewport) {
       GPU_viewport_free(vp->viewport);
     }

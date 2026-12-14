@@ -23,6 +23,7 @@
 #include "GPU_matrix.hh" /* BFA - Tear-Off Menu/Panel: the collapsed pin. */
 
 #include "BLI_listbase.hh"
+#include "BLI_math_base.hh"
 #include "BLI_math_base_c.hh"
 #include "BLI_math_vector_c.hh"
 #include "BLI_rect.hh"
@@ -875,9 +876,10 @@ static void tear_off_pin_widget_draw(const bContext *C, ARegion *region, Block *
   /* Eased, as a straight line starts and stops with a visible step. */
   const float fade = handle->tear_off_pin_fade;
   const float eased = fade * fade * (3.0f - 2.0f * fade);
-  region->runtime->tear_off_alpha = interpf(1.0f, TEAR_OFF_PIN_REST_ALPHA, eased);
+  /* BFA - math::interpolate(origin, target, t), upstream 065ea123d7e replaced interpf(target, origin, t). */
+  region->runtime->tear_off_alpha = math::interpolate(TEAR_OFF_PIN_REST_ALPHA, 1.0f, eased);
   draw_tear_off_pin_back(
-      block, &rect_px, interpf(1.0f, TEAR_OFF_PIN_REST_BACK_ALPHA, eased), eased);
+      block, &rect_px, math::interpolate(TEAR_OFF_PIN_REST_BACK_ALPHA, 1.0f, eased), eased);
 
   BLF_batch_draw_begin();
   widgetbase_draw_cache_begin();
@@ -1475,7 +1477,7 @@ Block *popup_block_refresh(bContext *C, PopupBlockHandle *handle, ARegion *butre
   wmWindow *window = CTX_wm_window(C);
   ARegion *region = handle->region;
 
-  const PopupBlockCreateFunc create_func = handle->popup_create_vars.create_func;
+  const BlockCreateFunc create_func = handle->popup_create_vars.create_func;
   const BlockHandleCreateFunc handle_create_func = handle->popup_create_vars.handle_create_func;
   void *arg = handle->popup_create_vars.arg;
 
@@ -1824,7 +1826,7 @@ Block *popup_block_refresh(bContext *C, PopupBlockHandle *handle, ARegion *butre
 PopupBlockHandle *popup_block_create(bContext *C,
                                      ARegion *butregion,
                                      Button *but,
-                                     PopupBlockCreateFunc create_func,
+                                     BlockCreateFunc create_func,
                                      BlockHandleCreateFunc handle_create_func,
                                      void *arg,
                                      FreeArgFunc arg_free,
@@ -2125,7 +2127,7 @@ void popup_block_free(bContext *C, PopupBlockHandle *handle)
   MEM_delete(handle);
 
 #ifdef WITH_INPUT_IME
-  WM_window_IME_region_refresh(CTX_wm_window(C), CTX_wm_area(C), CTX_wm_region(C));
+  WM_window_IME_region_refresh(CTX_wm_window(C), CTX_wm_area(C), CTX_wm_region(C), false);
 #endif
 }
 

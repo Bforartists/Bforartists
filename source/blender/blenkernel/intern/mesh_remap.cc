@@ -1002,7 +1002,7 @@ static void mesh_island_to_astar_graph_edge_process(MeshIslandStore *islands,
                                                     const OffsetIndices<int> faces,
                                                     const Span<int> corner_verts,
                                                     const int edge_idx,
-                                                    BLI_bitmap *done_edges,
+                                                    MutableBitSpan done_edges,
                                                     const GroupedSpan<int> edge_to_face_map,
                                                     const bool is_edge_innercut,
                                                     const int *face_island_index_map,
@@ -1051,7 +1051,7 @@ static void mesh_island_to_astar_graph_edge_process(MeshIslandStore *islands,
     face_island_indices[i] = pidx_isld;
   }
 
-  BLI_BITMAP_ENABLE(done_edges, edge_idx);
+  done_edges[edge_idx].set();
 }
 
 static void mesh_island_to_astar_graph(MeshIslandStore *islands,
@@ -1068,7 +1068,7 @@ static void mesh_island_to_astar_graph(MeshIslandStore *islands,
   MeshElemMap *island_einnercut_map = islands ? islands->innercuts[island_index] : nullptr;
 
   int *face_island_index_map = nullptr;
-  BLI_bitmap *done_edges = BLI_BITMAP_NEW(numedges, __func__);
+  BitVector<> done_edges(numedges);
 
   const int node_num = islands ? island_face_map->count : int(faces.size());
   uchar *face_status = MEM_new_array_zeroed<uchar>(size_t(node_num), __func__);
@@ -1117,7 +1117,7 @@ static void mesh_island_to_astar_graph(MeshIslandStore *islands,
     }
 
     for (const int edge : corner_edges.slice(faces[pidx])) {
-      if (BLI_BITMAP_TEST(done_edges, edge)) {
+      if (done_edges[edge]) {
         continue;
       }
 
@@ -1138,7 +1138,6 @@ static void mesh_island_to_astar_graph(MeshIslandStore *islands,
     face_status[pidx_isld] = POLY_COMPLETE;
   }
 
-  MEM_delete(done_edges);
   MEM_delete(face_status);
 }
 
@@ -1223,7 +1222,7 @@ void BKE_mesh_remap_calc_loops_from_mesh(const int mode,
     bool use_islands = false;
 
     BLI_AStarGraph *as_graphdata = nullptr;
-    BLI_AStarSolution as_solution = {0};
+    BLI_AStarSolution as_solution{};
     const int isld_steps_src = (islands_precision_src ?
                                     max_ii(int(ASTAR_STEPS_MAX * islands_precision_src + 0.499f),
                                            1) :
@@ -1248,7 +1247,7 @@ void BKE_mesh_remap_calc_loops_from_mesh(const int mode,
     int *face_to_corner_tri_map_src_buff = nullptr;
 
     /* Unlike above, those are one-to-one mappings, simpler! */
-    Span<int> loop_to_face_map_src;
+    RankedBitSpan loop_to_face_map_src;
 
     const Span<float3> positions_src = me_src->vert_positions();
     const int num_verts_src = me_src->verts_num;
@@ -1495,7 +1494,7 @@ void BKE_mesh_remap_calc_loops_from_mesh(const int mode,
                 const float dot = dot_v3v3(nors_src[index_src], *nor_dst);
 
                 pidx_src = ((mode == MREMAP_MODE_LOOP_NEAREST_LOOPNOR) ?
-                                loop_to_face_map_src[index_src] :
+                                loop_to_face_map_src.rank(index_src) :
                                 index_src);
                 /* WARNING! This is not the *real* lidx_src in case of POLYNOR, we only use it
                  *          to check we stay on current island (all loops from a given face are
@@ -1704,7 +1703,7 @@ void BKE_mesh_remap_calc_loops_from_mesh(const int mode,
             /* Indices stored in islands_res are those of loops, one per dest loop. */
             lidx_src = isld_res->index_src;
             if (lidx_src >= 0) {
-              pidx_src = loop_to_face_map_src[lidx_src];
+              pidx_src = loop_to_face_map_src.rank(lidx_src);
               /* If prev and curr face are the same, no need to do anything more!!! */
               if (!ELEM(pidx_src_prev, -1, pidx_src) && isld_steps_src) {
                 int pidx_isld_src, pidx_isld_src_prev;

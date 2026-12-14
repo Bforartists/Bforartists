@@ -58,11 +58,6 @@ template<
     typename Allocator = GuardedAllocator>
 class BitVector {
  private:
-  static constexpr int64_t required_ints_for_bits(const int64_t number_of_bits)
-  {
-    return (number_of_bits + BitsPerInt - 1) / BitsPerInt;
-  }
-
   static constexpr int64_t IntsInInlineBuffer = required_ints_for_bits(InlineBufferCapacity);
   static constexpr int64_t BitsInInlineBuffer = IntsInInlineBuffer * BitsPerInt;
   static constexpr int64_t AllocationAlignment = alignof(BitInt);
@@ -309,7 +304,7 @@ class BitVector {
    * Make sure that the capacity of the vector is large enough to hold the given amount of bits.
    * The actual size is not changed.
    */
-  void reserve(const int new_capacity_in_bits)
+  void reserve(const int64_t new_capacity_in_bits)
   {
     this->realloc_to_at_least(new_capacity_in_bits);
   }
@@ -351,10 +346,10 @@ class BitVector {
       return;
     }
 
-    const int64_t min_capacity_in_ints = this->required_ints_for_bits(min_capacity_in_bits);
+    const int64_t min_capacity_in_ints = required_ints_for_bits(min_capacity_in_bits);
 
     /* At least double the size of the previous allocation. */
-    const int64_t min_new_capacity_in_ints = 2 * this->required_ints_for_bits(capacity_in_bits_);
+    const int64_t min_new_capacity_in_ints = 2 * required_ints_for_bits(capacity_in_bits_);
 
     const int64_t new_capacity_in_ints = std::max(min_capacity_in_ints, min_new_capacity_in_ints);
     const int64_t ints_to_copy = this->used_ints_amount();
@@ -383,7 +378,7 @@ class BitVector {
 
   int64_t used_ints_amount() const
   {
-    return this->required_ints_for_bits(size_in_bits_);
+    return required_ints_for_bits(size_in_bits_);
   }
 };
 

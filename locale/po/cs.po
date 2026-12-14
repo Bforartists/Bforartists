@@ -18361,7 +18361,8 @@ msgid "View Documentation"
 msgstr "Zobrazit Dokumentaci"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "Načíst online manuál"
 
 
@@ -42935,3 +42936,36 @@ msgstr "Počet dělení plošek v 3D pohledu"
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Vyčistit"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "Přesunout vybrané objekty"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "Použít vybrané objekty jako emitory kouře"
+
+# BFA - reused translation of "Hue, Saturation, Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "Odstín, Sytost, Hodnota"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "s prázdnými skupinami"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Kreslit"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "Vyříznout do vybraných položek pod úhlem a vytvořit úkos nebo zkosení"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Typ Dat"

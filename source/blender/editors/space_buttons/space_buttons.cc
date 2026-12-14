@@ -15,7 +15,6 @@
 #include "DNA_space_types.h"
 #include "DNA_view2d_types.h"
 
-#include "BLI_bitmap.hh"
 #include "BLI_listbase.hh"
 #include "BLI_span.hh"
 #include "BLI_string.hh"
@@ -70,7 +69,7 @@ static SpaceLink *buttons_create(const ScrArea * /*area*/, const Scene * /*scene
 
   sbuts->runtime = MEM_new<SpaceProperties_Runtime>(__func__);
   sbuts->runtime->search_string[0] = '\0';
-  sbuts->runtime->tab_search_results = BLI_BITMAP_NEW(BCONTEXT_TOT, __func__);
+  sbuts->runtime->tab_search_results.resize(BCONTEXT_TOT * 2);
 
   sbuts->spacetype = SPACE_PROPERTIES;
   sbuts->mainb = sbuts->mainbuser = BCONTEXT_OBJECT;
@@ -125,7 +124,6 @@ static void buttons_free(SpaceLink *sl)
     MEM_delete(ct);
   }
 
-  MEM_SAFE_DELETE(sbuts->runtime->tab_search_results);
   MEM_delete(sbuts->runtime);
 }
 
@@ -142,7 +140,7 @@ static SpaceLink *buttons_duplicate(SpaceLink *sl)
   sbutsn->texuser = nullptr;
   sbutsn->runtime = MEM_new<SpaceProperties_Runtime>(__func__, *sfile_old->runtime);
   sbutsn->runtime->search_string[0] = '\0';
-  sbutsn->runtime->tab_search_results = BLI_BITMAP_NEW(BCONTEXT_TOT, __func__);
+  sbutsn->runtime->tab_search_results.fill(false);
 
   return reinterpret_cast<SpaceLink *>(sbutsn);
 }
@@ -382,7 +380,7 @@ void ED_buttons_search_string_set(SpaceProperties *sbuts, const char *value)
 
 bool ED_buttons_tab_has_search_result(SpaceProperties *sbuts, const int index)
 {
-  return BLI_BITMAP_TEST(sbuts->runtime->tab_search_results, index);
+  return sbuts->runtime->tab_search_results[index];
 }
 
 /** \} */
@@ -422,7 +420,7 @@ static void property_search_move_to_next_tab_with_results(
 
   /* Try the tabs after the current tab. */
   for (int i = current_tab_index; i < context_tabs_array.size(); i++) {
-    if (BLI_BITMAP_TEST(sbuts->runtime->tab_search_results, i)) {
+    if (sbuts->runtime->tab_search_results[i]) {
       sbuts->mainbuser = context_tabs_array[i];
       return;
     }
@@ -430,7 +428,7 @@ static void property_search_move_to_next_tab_with_results(
 
   /* Try the tabs before the current tab. */
   for (int i = 0; i < current_tab_index; i++) {
-    if (BLI_BITMAP_TEST(sbuts->runtime->tab_search_results, i)) {
+    if (sbuts->runtime->tab_search_results[i]) {
       sbuts->mainbuser = context_tabs_array[i];
       return;
     }
@@ -457,7 +455,7 @@ static void property_search_all_tabs(const bContext *C,
   sbuts_copy.path = nullptr;
   sbuts_copy.texuser = nullptr;
   sbuts_copy.runtime = MEM_new<SpaceProperties_Runtime>(__func__, *sbuts->runtime);
-  sbuts_copy.runtime->tab_search_results = nullptr;
+  sbuts_copy.runtime->tab_search_results.clear();
   area_copy.spacedata.clear_no_delete();
   BLI_addtail(&area_copy.spacedata, &sbuts_copy);
 
@@ -476,9 +474,8 @@ static void property_search_all_tabs(const bContext *C,
     sbuts_copy.mainb = sbuts_copy.mainbo = sbuts_copy.mainbuser = context_tabs_array[i];
 
     /* Actually do the search and store the result in the bitmap. */
-    BLI_BITMAP_SET(sbuts->runtime->tab_search_results,
-                   i,
-                   property_search_for_context(C, region_copy, &sbuts_copy));
+    sbuts->runtime->tab_search_results[i].set(
+        property_search_for_context(C, region_copy, &sbuts_copy));
 
     ui::blocklist_free(C, region_copy);
   }
@@ -522,8 +519,7 @@ static void buttons_main_region_property_search(const bContext *C,
   BLI_assert(current_tab_index != -1);
 
   /* Update the tab search match flag for the current tab. */
-  BLI_BITMAP_SET(
-      sbuts->runtime->tab_search_results, current_tab_index, current_tab_has_search_match);
+  sbuts->runtime->tab_search_results[current_tab_index].set(current_tab_has_search_match);
 
   /* Move to the next tab with a result */
   if (!current_tab_has_search_match) {
@@ -967,9 +963,16 @@ static void buttons_area_listener(const wmSpaceTypeListenerParams *params)
       break;
     /* Listener for preview render, when doing an global undo. */
     case NC_WM:
-      if (wmn->data == ND_UNDO) {
-        ED_area_tag_redraw(area);
-        sbuts->preview = 1;
+      switch (wmn->data) {
+        case ND_DYN_OVERRIDE_CHANGED: {
+          ED_area_tag_redraw(area);
+          break;
+        }
+        case ND_UNDO: {
+          ED_area_tag_redraw(area);
+          sbuts->preview = 1;
+          break;
+        }
       }
       break;
     case NC_SCREEN:
@@ -1090,7 +1093,7 @@ static void buttons_space_blend_read_data(BlendDataReader * /*reader*/, SpaceLin
   SpaceProperties *sbuts = reinterpret_cast<SpaceProperties *>(sl);
   sbuts->runtime = MEM_new<SpaceProperties_Runtime>(__func__);
   sbuts->runtime->search_string[0] = '\0';
-  sbuts->runtime->tab_search_results = BLI_BITMAP_NEW(BCONTEXT_TOT * 2, __func__);
+  sbuts->runtime->tab_search_results.resize(BCONTEXT_TOT * 2);
 
   sbuts->path = nullptr;
   sbuts->texuser = nullptr;

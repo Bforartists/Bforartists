@@ -46,6 +46,7 @@
 #include "DRW_engine.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 #include "RNA_prototypes.hh"
 
@@ -919,7 +920,7 @@ static void node_socket_template_properties_update(bke::bNodeType *ntype,
   PropertyRNA *prop = RNA_struct_type_find_property(srna, stemp->identifier);
 
   if (prop) {
-    RNA_def_property_update_runtime(prop, node_property_update_default);
+    rna::PropertyBuilder(prop).update(node_property_update_default);
   }
 }
 
@@ -1163,7 +1164,7 @@ static bool socket_needs_volume_grid_search(const bNode &node, const bNodeSocket
 static bool socket_needs_bundle_type_search(const bNode &node, const bNodeSocket &socket)
 {
   if (node.type_legacy == NODE_COMBINE_BUNDLE) {
-    return socket.name == nodes::Bundle::type_item_name.ustr();
+    return socket.name == nodes::Bundle::type_item_name().ustr();
   }
   if (node.is_type("NodeGetNestedBundlePaths"_ustr)) {
     return socket.name == StringRef("Bundle Type");

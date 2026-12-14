@@ -36970,3 +36970,28 @@ msgstr "ﺓﺎﺷﺮﻔﻟﺍ ﺓﻮﻗ"
 # BFA - reworded, Blender: "Number of subdivisions between grid lines"
 msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
 msgstr "ﺔﻜﺒﺸﻟﺍ ﻁﻮﻄﺧ ﻦﻴﺑ ﺕﺎﻤﻴﺴﻘﺘﻟﺍ ﺩﺪﻋ"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "(ﺔﺣﺍﺯﺇ) ﺮﺷﺆﻤﻟﺍ ﻰﻟﺇ ﺭﺎﺘﺨﻤﻟﺍ,"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "ﺔﻏﺭﺎﻓ ﺕﺎﻋﻮﻤﺠﻤﺑ"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "ﺔﻴﺋﺎﻘﻠﺗ ﻥﺍﺯﻭﺄﺑ"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "ﺖﺒّﺛ"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "ﺕﺎﻨﻴﺒﻟﺍ ﻉﻮﻧ"

@@ -564,7 +564,8 @@ void ForwardPipeline::transparent_add(const Object *ob,
 
   /* Must match the `use_forward_lighting && use_transparency` condition on previous_layer_hiz /
    * previous_layer_radiance. */
-  const bool bind_previous_layer = GPU_material_flag_get(gpumat, GPU_MATFLAG_TRANSPARENT);
+  const bool bind_previous_layer = GPU_material_flag_get(gpumat, GPU_MATFLAG_TRANSPARENT) ||
+                                   to_material_geometry(ob) == MAT_GEOM_GSPLAT;
 
   /* Transparent needs to use one sub pass per object to support reordering.
    * NOTE: Pre-pass needs to be created first in order to be sorted first. */
@@ -1012,6 +1013,10 @@ void DeferredLayer::end_sync(bool is_first_pass,
                                "render_pass_specular_light_enabled",
                                (rbuf_data.specular_light_id != -1) ||
                                    (rbuf_data.specular_color_id != -1));
+      pass.specialize_constant(sh,
+                               "render_pass_transmission_light_enabled",
+                               (rbuf_data.transmission_light_id != -1) ||
+                                   (rbuf_data.transmission_color_id != -1));
       pass.specialize_constant(sh, "use_split_radiance", use_split_radiance_);
       pass.specialize_constant(
           sh, "use_radiance_feedback", use_feedback_output_ && do_modify_radiance(inst_));

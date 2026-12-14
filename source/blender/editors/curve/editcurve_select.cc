@@ -13,14 +13,14 @@
 
 #include "MEM_guardedalloc.h"
 
-#include "BLI_bitmap.hh"
+#include "BLI_bit_vector.hh"
 #include "BLI_ghash.hh"
 #include "BLI_heap_simple.hh"
 #include "BLI_kdtree_new.hh"
 #include "BLI_listbase.hh"
 #include "BLI_math_matrix_c.hh"
 #include "BLI_math_vector_c.hh"
-#include "BLI_rand_c.hh"
+#include "BLI_rand.hh"
 
 #include "BKE_context.hh"
 #include "BKE_curve.hh"
@@ -40,6 +40,7 @@
 #include "curve_intern.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "DEG_depsgraph.hh"
@@ -779,11 +780,10 @@ void CURVE_OT_select_linked_pick(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  RNA_def_boolean(ot->srna,
-                  "deselect",
-                  false,
-                  "Deselect",
-                  "Deselect linked control points rather than selecting them");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("deselect")
+      .label("Deselect")
+      .description("Deselect linked control points rather than selecting them");
 }
 
 /** \} */
@@ -953,12 +953,11 @@ static void curve_select_more(Object *obedit)
    * may not be optimal always (example: end of NURBS sphere). */
   if (obedit->type == OB_SURF) {
     for (Nurb &nu : *editnurb) {
-      BLI_bitmap *selbpoints;
       a = nu.pntsu * nu.pntsv;
       bp = nu.bp;
-      selbpoints = BLI_BITMAP_NEW(a + 1, "selectlist");
+      BitVector<> selbpoints(a + 1);
       while (a > 0) {
-        if (!BLI_BITMAP_TEST(selbpoints, a) && (bp->hide == 0) && (bp->f1 & SELECT)) {
+        if (!selbpoints[a] && (bp->hide == 0) && (bp->f1 & SELECT)) {
           /* upper control point */
           if (a % nu.pntsu != 0) {
             tempbp = bp - 1;
@@ -976,7 +975,7 @@ static void curve_select_more(Object *obedit)
             }
             /* make sure selected bpoint is discarded */
             if (sel == 1) {
-              BLI_BITMAP_ENABLE(selbpoints, a - nu.pntsu);
+              selbpoints[a - nu.pntsu].set();
             }
           }
 
@@ -1005,8 +1004,6 @@ static void curve_select_more(Object *obedit)
         bp++;
         a--;
       }
-
-      MEM_delete(selbpoints);
     }
   }
   else {
@@ -1063,10 +1060,9 @@ static void curve_select_less(Object *obedit)
 
   if (obedit->type == OB_SURF) {
     for (Nurb &nu : *editnurb) {
-      BLI_bitmap *selbpoints;
       a = nu.pntsu * nu.pntsv;
       bp = nu.bp;
-      selbpoints = BLI_BITMAP_NEW(a, "selectlist");
+      BitVector<> selbpoints(a);
       while (a--) {
         if ((bp->hide == 0) && (bp->f1 & SELECT)) {
           sel = 0;
@@ -1078,7 +1074,7 @@ static void curve_select_less(Object *obedit)
           }
           else {
             bp--;
-            if (BLI_BITMAP_TEST(selbpoints, a + 1) || ((bp->hide == 0) && (bp->f1 & SELECT))) {
+            if (selbpoints[a + 1] || ((bp->hide == 0) && (bp->f1 & SELECT))) {
               sel++;
             }
             bp++;
@@ -1100,9 +1096,7 @@ static void curve_select_less(Object *obedit)
           }
           else {
             bp -= nu.pntsu;
-            if (BLI_BITMAP_TEST(selbpoints, a + nu.pntsu) ||
-                ((bp->hide == 0) && (bp->f1 & SELECT)))
-            {
+            if (selbpoints[a + nu.pntsu] || ((bp->hide == 0) && (bp->f1 & SELECT))) {
               sel++;
             }
             bp += nu.pntsu;
@@ -1121,7 +1115,7 @@ static void curve_select_less(Object *obedit)
 
           if (sel != 4) {
             select_bpoint(bp, false, BEZT_FLAG_SELECT, VISIBLE);
-            BLI_BITMAP_ENABLE(selbpoints, a);
+            selbpoints[a].set();
           }
         }
         else {
@@ -1130,8 +1124,6 @@ static void curve_select_less(Object *obedit)
 
         bp++;
       }
-
-      MEM_delete(selbpoints);
     }
   }
   else {
@@ -1315,12 +1307,24 @@ static wmOperatorStatus curve_select_random_exec(bContext *C, wmOperator *op)
       }
     }
 
-    BLI_bitmap *verts_selection_mask = BLI_BITMAP_NEW(totvert, __func__);
+    BitVector<> verts_selection_mask(totvert);
     const int count_select = totvert * randfac;
     for (int i = 0; i < count_select; i++) {
-      BLI_BITMAP_SET(verts_selection_mask, i, true);
+      verts_selection_mask[i].set();
     }
-    BLI_bitmap_randomize(verts_selection_mask, totvert, seed_iter);
+    if (totvert > 1) {
+      RandomNumberGenerator rng(seed_iter);
+      uint i = totvert;
+      while (i--) {
+        const uint j = rng.get_uint32() % totvert;
+        if (i != j) {
+          const bool i_bit = verts_selection_mask[i];
+          const bool j_bit = verts_selection_mask[j];
+          verts_selection_mask[i].set(j_bit);
+          verts_selection_mask[j].set(i_bit);
+        }
+      }
+    }
 
     int bit_index = 0;
     for (Nurb &nu : *editnurb) {
@@ -1330,7 +1334,7 @@ static wmOperatorStatus curve_select_random_exec(bContext *C, wmOperator *op)
 
         while (a--) {
           if (!bezt->hide) {
-            if (BLI_BITMAP_TEST(verts_selection_mask, bit_index)) {
+            if (verts_selection_mask[bit_index]) {
               select_beztriple(bezt, select, BEZT_FLAG_SELECT, VISIBLE);
             }
             bit_index++;
@@ -1344,7 +1348,7 @@ static wmOperatorStatus curve_select_random_exec(bContext *C, wmOperator *op)
 
         while (a--) {
           if (!bp->hide) {
-            if (BLI_BITMAP_TEST(verts_selection_mask, bit_index)) {
+            if (verts_selection_mask[bit_index]) {
               select_bpoint(bp, select, BEZT_FLAG_SELECT, VISIBLE);
             }
             bit_index++;
@@ -1354,7 +1358,6 @@ static wmOperatorStatus curve_select_random_exec(bContext *C, wmOperator *op)
       }
     }
 
-    MEM_delete(verts_selection_mask);
     BKE_curve_nurb_vert_active_validate(id_cast<Curve *>(obedit->data));
     DEG_id_tag_update(obedit->data, ID_RECALC_SELECT);
     WM_event_add_notifier(C, NC_GEOM | ND_SELECT, obedit->data);
@@ -1521,8 +1524,6 @@ static const EnumPropertyItem curve_prop_similar_compare_types[] = {
     {SIM_CMP_EQ, "EQUAL", 0, "Equal", ""},
     {SIM_CMP_GT, "GREATER", 0, "Greater", ""},
     {SIM_CMP_LT, "LESS", 0, "Less", ""},
-
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 enum {
@@ -1537,7 +1538,6 @@ static const EnumPropertyItem curve_prop_similar_types[] = {
     {SIMCURHAND_RADIUS, "RADIUS", 0, "Radius", ""},
     {SIMCURHAND_WEIGHT, "WEIGHT", 0, "Weight", ""},
     {SIMCURHAND_DIRECTION, "DIRECTION", 0, "Direction", ""},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static void nurb_bezt_direction_worldspace_get(Object *ob,
@@ -1882,10 +1882,21 @@ void CURVE_OT_select_similar(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  ot->prop = RNA_def_enum(
-      ot->srna, "type", curve_prop_similar_types, SIMCURHAND_WEIGHT, "Type", "");
-  RNA_def_enum(ot->srna, "compare", curve_prop_similar_compare_types, SIM_CMP_EQ, "Compare", "");
-  RNA_def_float(ot->srna, "threshold", 0.1, 0.0, FLT_MAX, "Threshold", "", 0.0, 100.0);
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_enum("type")
+                 .label("Type")
+                 .items(curve_prop_similar_types)
+                 .default_value(SIMCURHAND_WEIGHT);
+  srna.add_enum("compare")
+      .label("Compare")
+      .items(curve_prop_similar_compare_types)
+      .default_value(SIM_CMP_EQ);
+  srna.add_float("threshold")
+      .label("Threshold")
+      .default_value(0.1)
+      .range(0.0, FLT_MAX)
+      .soft_range(0.0, 100.0)
+      .step(1);
 }
 
 /** \} */

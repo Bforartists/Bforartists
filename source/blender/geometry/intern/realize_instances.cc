@@ -6,6 +6,8 @@
  * \ingroup geo
  */
 
+#include <algorithm>
+
 #include "GEO_join_geometries.hh"
 #include "GEO_realize_instances.hh"
 
@@ -1864,8 +1866,32 @@ static int get_mapped_material_index(const MeshRealizeInfo &info, const int inde
 }
 
 /**
- * If the max material index can be easily fetched from the inputs from the inputs without much
- * work, return the common maximum.
+ * Find the largest result material index from the largest source material index, without
+ * looking at the source mesh's material indices. Returns none when that isn't possible.
+ */
+static std::optional<int> get_mapped_material_index_max(const MeshRealizeInfo &info, const int max)
+{
+  if (info.mesh->totcol == 0) {
+    /* All faces get the same result index. */
+    return info.material_index_map.first();
+  }
+  if (max >= info.mesh->totcol) {
+    /* Out of range indices fall back to the first slot, so other indices may still map higher. */
+    return std::nullopt;
+  }
+  const Span<int> map = info.material_index_map.as_span().take_front(max + 1);
+  if (!std::ranges::is_sorted(map)) {
+    /* A smaller source index can map to a larger result index. For example the map [2, 0] turns
+     * source max 1 into 0, while index 0 maps to 2. */
+    return std::nullopt;
+  }
+  /* The map preserves order, so the largest source index also has the largest result index. */
+  return map.last();
+}
+
+/**
+ * If the max material index can be easily fetched from the inputs without much work, return the
+ * common maximum.
  */
 static std::optional<int> calc_material_index_max_hint(const Span<MeshRealizeInfo> infos)
 {
@@ -1873,7 +1899,11 @@ static std::optional<int> calc_material_index_max_hint(const Span<MeshRealizeInf
   for (const MeshRealizeInfo &info : infos) {
     if (info.mesh->runtime->max_material_index.is_cached()) {
       if (const std::optional<int> max = info.mesh->runtime->max_material_index.data()) {
-        final_max = std::max(final_max, get_mapped_material_index(info, *max));
+        const std::optional<int> mapped_max = get_mapped_material_index_max(info, *max);
+        if (!mapped_max) {
+          return std::nullopt;
+        }
+        final_max = std::max(final_max, *mapped_max);
       }
       continue;
     }
@@ -1921,21 +1951,10 @@ static std::optional<int> calc_single_value_material_index(const AllMeshesInfo &
   return first;
 }
 
-static void join_mesh_material_indices(const AllMeshesInfo &all_meshes_info,
-                                       const Span<RealizeMeshTask> tasks,
-                                       Mesh &dst_mesh)
+static void write_mesh_material_indices(const AllMeshesInfo &all_meshes_info,
+                                        const Span<RealizeMeshTask> tasks,
+                                        Mesh &dst_mesh)
 {
-  if (all_meshes_info.materials.size() <= 1) {
-    dst_mesh.runtime->max_material_index.ensure([&](std::optional<int> &data) { data = 0; });
-    return;
-  }
-  if (const std::optional<int> max = calc_material_index_max_hint(all_meshes_info.realize_info)) {
-    dst_mesh.runtime->max_material_index.ensure([&](std::optional<int> &data) { data = max; });
-    if (max == 0) {
-      return;
-    }
-  }
-
   bke::MutableAttributeAccessor dst_attributes = dst_mesh.attributes_for_write();
   if (const std::optional<int> single = calc_single_value_material_index(all_meshes_info)) {
     dst_attributes.add<int>(
@@ -1987,6 +2006,28 @@ static void join_mesh_material_indices(const AllMeshesInfo &all_meshes_info,
       }));
 
   dst_attr.finish();
+}
+
+static void join_mesh_material_indices(const AllMeshesInfo &all_meshes_info,
+                                       const Span<RealizeMeshTask> tasks,
+                                       Mesh &dst_mesh)
+{
+  /* Without faces, the largest material index is not defined. */
+  const bool set_max = dst_mesh.faces_num > 0;
+  if (all_meshes_info.materials.size() <= 1) {
+    if (set_max) {
+      dst_mesh.material_index_max_set_eager(0);
+    }
+    return;
+  }
+  const std::optional<int> max = calc_material_index_max_hint(all_meshes_info.realize_info);
+  if (max != 0) {
+    write_mesh_material_indices(all_meshes_info, tasks, dst_mesh);
+  }
+  /* Writing the attribute tags the cached value as changed, so it has to be set afterwards. */
+  if (max && set_max) {
+    dst_mesh.material_index_max_set_eager(*max);
+  }
 }
 
 static void execute_realize_mesh_tasks(const RealizeInstancesOptions &options,

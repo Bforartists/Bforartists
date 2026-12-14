@@ -2666,3 +2666,9 @@ msgstr "Τύπος"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Εμφάνιση ή απόκρυψη των περιοχών του επεξεργαστή (γραμμή εργαλείων, πλαϊνή γραμμή, κανάλια)"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Τύπος Δεδομένων"

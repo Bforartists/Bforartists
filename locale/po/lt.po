@@ -4815,3 +4815,9 @@ msgstr "Rodyti arba slėpti redaktoriaus sritis (įrankių juosta, šoninė juos
 # BFA - reworded, Blender: "The node group is used as a geometry modifier"
 msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
 msgstr "Mazgų grupė yra naudojama kaip geometrijos keitiklis"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Duomenų tipas"
