@@ -185047,3 +185047,11 @@ msgstr "Разместить"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Тип данных"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Базовое вращение кончика кисти вокруг его центра\nГорячая клавиша в стандартной раскладке: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Вращение текстуры трафарета\nГорячая клавиша в стандартной раскладке: Ctrl + перетаскивание правой кнопкой мыши\nГорячая клавиша текстуры маски в стандартной раскладке: Ctrl + Alt + перетаскивание правой кнопкой мыши"

@@ -1234,10 +1234,7 @@ static void rna_def_brush_texture_slot(BlenderRNA *brna)
       .sdna("rot_legacy")
       .range(0, M_PI * 2)
       .label("Angle")
-      /* BFA - hotkey hints */
-      .description(
-          "Brush texture rotation\nTexture angle Hotkey in the default keymap: C\nTexture Mask "
-          "angle Hotkey in the default keymap: V")
+      .description("Brush texture rotation")
       .context_update()
       .update("rna_TextureSlot_update")
       .deprecated("Deprecated, use brush.tip_settings.angle", 504, 600);
@@ -1246,7 +1243,10 @@ static void rna_def_brush_texture_slot(BlenderRNA *brna)
       .sdna("stencil_angle")
       .range(0, M_PI * 2)
       .label("Stencil Rotation")
-      .description("Rotation of the stencil texture")
+      /* BFA - hotkey hint, the stencil rotation is driven by brush.stencil_control */
+      .description(
+          "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask "
+          "texture hotkey in the default keymap: Ctrl Alt RMB drag")
       .context_update()
       .update("rna_TextureSlot_update");
 
@@ -1315,7 +1315,9 @@ static void rna_def_brush_tip_settings(BlenderRNA *brna)
       .sdna("angle")
       .range(0, M_PI * 2)
       .label("Angle")
-      .description("Base rotation of the brush tip around its center")
+      /* BFA - hotkey hint, wm.radial_control in the paint keymaps drives this angle */
+      .description(
+          "Base rotation of the brush tip around its center\nHotkey in the default keymap: V")
       .update("rna_BrushTipSettings_angle_update");
 
   srna.add_bool("use_rake")

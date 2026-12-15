@@ -85839,3 +85839,11 @@ msgstr "Accantona"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Tipo Dati"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Rotazione di base della punta del pennello attorno al suo centro\nScorciatoia nella mappa dei tasti predefinita: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Rotazione della texture stencil\nScorciatoia nella mappa dei tasti predefinita: Ctrl + trascina con il tasto destro\nScorciatoia della texture maschera nella mappa dei tasti predefinita: Ctrl + Alt + trascina con il tasto destro"

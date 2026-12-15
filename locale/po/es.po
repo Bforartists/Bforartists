@@ -184946,3 +184946,11 @@ msgstr "Disminuir el contador de usuarios de todos los bloques de datos usados p
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Tipo de dato"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Rotación base de la punta del pincel alrededor de su centro\nAtajo de teclado en el mapa de teclado predefinido: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Rotación de la textura de plantilla\nAtajo de teclado en el mapa de teclado predefinido: Ctrl + arrastrar con el botón derecho\nAtajo de teclado de la textura de máscara en el mapa de teclado predefinido: Ctrl + Alt + arrastrar con el botón derecho"

@@ -74851,3 +74851,11 @@ msgstr "Benutzerzähler aller von diesem Datenblock der dynamischen Überschreib
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Datentyp"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Grunddrehung der Pinselspitze um ihren Mittelpunkt\nTastenkürzel in der Standard-Tastenbelegung: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Drehung der Schablonentextur\nTastenkürzel in der Standard-Tastenbelegung: Strg + Ziehen mit rechter Maustaste\nTastenkürzel für die Maskentextur in der Standard-Tastenbelegung: Strg + Alt + Ziehen mit rechter Maustaste"

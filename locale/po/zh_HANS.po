@@ -185046,3 +185046,11 @@ msgstr "存放"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "数据类型"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "笔刷笔尖绕其中心的基础旋转\n默认键位映射中的快捷键: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "模板纹理的旋转\n默认键位映射中的快捷键: Ctrl + 鼠标右键拖动\n遮罩纹理在默认键位映射中的快捷键: Ctrl + Alt + 鼠标右键拖动"

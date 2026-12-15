@@ -3215,7 +3215,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.gpencil_sculpt_paint.brush.size'),
        ("data_path_secondary", 'tool_settings.gpencil_sculpt_paint.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.gpencil_sculpt_paint.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.gpencil_sculpt_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.gpencil_sculpt_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.gpencil_sculpt_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3233,7 +3233,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.gpencil_sculpt_paint.brush.strength'),
        ("data_path_secondary", 'tool_settings.gpencil_sculpt_paint.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.gpencil_sculpt_paint.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.gpencil_sculpt_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.gpencil_sculpt_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.gpencil_sculpt_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3332,7 +3332,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.gpencil_vertex_paint.brush.size'),
        ("data_path_secondary", 'tool_settings.gpencil_vertex_paint.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.gpencil_vertex_paint.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.gpencil_vertex_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.gpencil_vertex_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.gpencil_vertex_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3350,7 +3350,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.gpencil_vertex_paint.brush.strength'),
        ("data_path_secondary", 'tool_settings.gpencil_vertex_paint.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.gpencil_vertex_paint.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.gpencil_vertex_paint.gpencil_vertex_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.gpencil_vertex_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle; doubled path segment fixed
        ("color_path", 'tool_settings.gpencil_vertex_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3417,7 +3417,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.gpencil_weight_paint.brush.size'),
        ("data_path_secondary", 'tool_settings.gpencil_weight_paint.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.gpencil_weight_paint.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.gpencil_weight_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.gpencil_weight_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.gpencil_weight_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3435,7 +3435,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.gpencil_weight_paint.brush.strength'),
        ("data_path_secondary", 'tool_settings.gpencil_weight_paint.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.gpencil_weight_paint.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.gpencil_weight_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.gpencil_weight_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.gpencil_weight_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3453,7 +3453,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.gpencil_weight_paint.brush.weight'),
        ("data_path_secondary", 'tool_settings.gpencil_weight_paint.unified_paint_settings.weight'),
        ("use_secondary", 'tool_settings.gpencil_weight_paint.unified_paint_settings.use_unified_weight'),
-       ("rotation_path", 'tool_settings.gpencil_weight_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.gpencil_weight_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.gpencil_weight_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3704,7 +3704,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.uv_sculpt.brush.size'),
        ("data_path_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.uv_sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.uv_sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.uv_sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3722,7 +3722,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.uv_sculpt.brush.strength'),
        ("data_path_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.uv_sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.uv_sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.uv_sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -3846,7 +3846,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.image_paint.brush.size'),
        ("data_path_secondary", 'tool_settings.image_paint.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.image_paint.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.image_paint.brush.mask_texture_slot.angle'),
+       ("rotation_path", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.image_paint.brush.cursor_color_add'),
        ("fill_color_path", 'tool_settings.image_paint.brush.color'),
        ("fill_color_override_path", 'tool_settings.image_paint.unified_paint_settings.color'),
@@ -3864,7 +3864,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.image_paint.brush.strength'),
        ("data_path_secondary", 'tool_settings.image_paint.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.image_paint.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.image_paint.brush.mask_texture_slot.angle'),
+       ("rotation_path", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.image_paint.brush.cursor_color_add'),
        ("fill_color_path", 'tool_settings.image_paint.brush.color'),
        ("fill_color_override_path", 'tool_settings.image_paint.unified_paint_settings.color'),
@@ -3879,10 +3879,10 @@ keyconfig_data = \
     ("wm.radial_control",
      {"type": 'V', "value": 'PRESS'},
      {"properties":
-      [("data_path_primary", 'tool_settings.image_paint.brush.texture_slot.angle'),
+      [("data_path_primary", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("data_path_secondary", ''),
        ("use_secondary", ''),
-       ("rotation_path", 'tool_settings.image_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.image_paint.brush.cursor_color_add'),
        ("fill_color_path", 'tool_settings.image_paint.brush.color'),
        ("fill_color_override_path", 'tool_settings.image_paint.unified_paint_settings.color'),
@@ -3897,10 +3897,10 @@ keyconfig_data = \
     ("wm.radial_control",
      {"type": 'V', "value": 'PRESS', "ctrl": True},
      {"properties":
-      [("data_path_primary", 'tool_settings.image_paint.brush.mask_texture_slot.angle'),
+      [("data_path_primary", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("data_path_secondary", ''),
        ("use_secondary", ''),
-       ("rotation_path", 'tool_settings.image_paint.brush.mask_texture_slot.angle'),
+       ("rotation_path", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.image_paint.brush.cursor_color_add'),
        ("fill_color_path", 'tool_settings.image_paint.brush.color'),
        ("fill_color_override_path", 'tool_settings.image_paint.unified_paint_settings.color'),
@@ -7044,7 +7044,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.sculpt.brush.size'),
        ("data_path_secondary", 'tool_settings.sculpt.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.sculpt.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -7062,7 +7062,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.sculpt.brush.strength'),
        ("data_path_secondary", 'tool_settings.sculpt.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.sculpt.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -7077,10 +7077,10 @@ keyconfig_data = \
     ("wm.radial_control",
      {"type": 'V', "value": 'PRESS'},
      {"properties":
-      [("data_path_primary", 'tool_settings.sculpt.brush.texture_slot.angle'),
+      [("data_path_primary", 'tool_settings.sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("data_path_secondary", ''),
        ("use_secondary", ''),
-       ("rotation_path", 'tool_settings.sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -7216,7 +7216,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.curves_sculpt.brush.size'),
        ("data_path_secondary", 'tool_settings.curves_sculpt.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.curves_sculpt.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.curves_sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.curves_sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.curves_sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -7234,7 +7234,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.curves_sculpt.brush.strength'),
        ("data_path_secondary", 'tool_settings.curves_sculpt.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.curves_sculpt.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.curves_sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.curves_sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.curves_sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -8374,7 +8374,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.uv_sculpt.brush.size'),
        ("data_path_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.uv_sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.uv_sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.uv_sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -8391,7 +8391,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.uv_sculpt.brush.strength'),
        ("data_path_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.uv_sculpt.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.uv_sculpt.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.uv_sculpt.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.uv_sculpt.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -8470,7 +8470,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.vertex_paint.brush.size'),
        ("data_path_secondary", 'tool_settings.vertex_paint.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.vertex_paint.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.vertex_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.vertex_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.vertex_paint.brush.cursor_color_add'),
        ("fill_color_path", 'tool_settings.vertex_paint.brush.color'),
        ("fill_color_override_path", 'tool_settings.vertex_paint.unified_paint_settings.color'),
@@ -8488,7 +8488,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.vertex_paint.brush.strength'),
        ("data_path_secondary", 'tool_settings.vertex_paint.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.vertex_paint.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.vertex_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.vertex_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.vertex_paint.brush.cursor_color_add'),
        ("fill_color_path", 'tool_settings.vertex_paint.brush.color'),
        ("fill_color_override_path", 'tool_settings.vertex_paint.unified_paint_settings.color'),
@@ -8503,10 +8503,10 @@ keyconfig_data = \
     ("wm.radial_control",
      {"type": 'V', "value": 'PRESS'},
      {"properties":
-      [("data_path_primary", 'tool_settings.vertex_paint.brush.texture_slot.angle'),
+      [("data_path_primary", 'tool_settings.vertex_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("data_path_secondary", ''),
        ("use_secondary", ''),
-       ("rotation_path", 'tool_settings.vertex_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.vertex_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.vertex_paint.brush.cursor_color_add'),
        ("fill_color_path", 'tool_settings.vertex_paint.brush.color'),
        ("fill_color_override_path", 'tool_settings.vertex_paint.unified_paint_settings.color'),
@@ -8660,7 +8660,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.weight_paint.brush.size'),
        ("data_path_secondary", 'tool_settings.weight_paint.unified_paint_settings.size'),
        ("use_secondary", 'tool_settings.weight_paint.unified_paint_settings.use_unified_size'),
-       ("rotation_path", 'tool_settings.weight_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.weight_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.weight_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -8678,7 +8678,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.weight_paint.brush.strength'),
        ("data_path_secondary", 'tool_settings.weight_paint.unified_paint_settings.strength'),
        ("use_secondary", 'tool_settings.weight_paint.unified_paint_settings.use_unified_strength'),
-       ("rotation_path", 'tool_settings.weight_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.weight_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.weight_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
@@ -8696,7 +8696,7 @@ keyconfig_data = \
       [("data_path_primary", 'tool_settings.weight_paint.brush.weight'),
        ("data_path_secondary", 'tool_settings.weight_paint.unified_paint_settings.weight'),
        ("use_secondary", 'tool_settings.weight_paint.unified_paint_settings.use_unified_weight'),
-       ("rotation_path", 'tool_settings.weight_paint.brush.texture_slot.angle'),
+       ("rotation_path", 'tool_settings.weight_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
        ("color_path", 'tool_settings.weight_paint.brush.cursor_color_add'),
        ("fill_color_path", ''),
        ("fill_color_override_path", ''),
