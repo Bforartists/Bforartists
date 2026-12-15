@@ -1,0 +1,8 @@
+--- handover/bfa_quick_rig/ui.py
++++ review/code_patched/bfa_quick_rig/ui.py
+@@ -1,5 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+-# SPDX-License-Identifier: GPL-2.0-or-later
+ """ui.py - menu entries and a small sidebar section for Quick Rig from Mesh (#7301).
+ 
+ Purpose

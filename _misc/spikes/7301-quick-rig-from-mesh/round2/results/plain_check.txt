@@ -1,0 +1,6 @@
+PLAIN 5.4.0 Alpha RESULT tentacle bones 6 verts 2322 max diff m 0.000e+00 ok(1e-5) True addon loaded in plain: False custom props on armature: [] on meshes: [[]]
+PLAIN 5.4.0 Alpha RESULT duck_rubber bones 10 verts 4002 max diff m 0.000e+00 ok(1e-5) True addon loaded in plain: False custom props on armature: [] on meshes: [[]]
+PLAIN 5.4.0 Alpha RESULT teddy_biped bones 20 verts 6002 max diff m 0.000e+00 ok(1e-5) True addon loaded in plain: False custom props on armature: [] on meshes: [[]]
+PLAIN 5.4.0 Alpha RESULT lamp_desk bones 8 verts 1288 max diff m 0.000e+00 ok(1e-5) True addon loaded in plain: False custom props on armature: [] on meshes: [[], [], [], [], [], [], []]
+PLAIN 5.4.0 Alpha RESULT tree_bare_shells bones 99 verts 11045 max diff m 0.000e+00 ok(1e-5) True addon loaded in plain: False custom props on armature: [] on meshes: [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
+PLAIN 5.4.0 Alpha RESULT chair bones 6 verts 204 max diff m 0.000e+00 ok(1e-5) True addon loaded in plain: False custom props on armature: [] on meshes: [[], [], [], [], [], []]

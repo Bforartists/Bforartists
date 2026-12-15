@@ -1,0 +1,194 @@
+{
+ "tag": "pieces_lamp_desk",
+ "scenario": "pieces",
+ "code": "code_patched",
+ "steps": [
+  "select every part: a real click on the biggest part, then the key A (Select All in the Bforartists keymap)",
+  "Object > Parent > Quick Rig from Mesh (real clicks)"
+ ],
+ "checks": [
+  {
+   "name": "a click and the key A select every part",
+   "ok": true,
+   "selected": [
+    "lamp_base",
+    "lamp_hinge_base",
+    "lamp_hinge_mid",
+    "lamp_hinge_head",
+    "lamp_arm_lower",
+    "lamp_arm_upper",
+    "lamp_head"
+   ],
+   "parts": [
+    "lamp_arm_lower",
+    "lamp_arm_upper",
+    "lamp_base",
+    "lamp_head",
+    "lamp_hinge_base",
+    "lamp_hinge_head",
+    "lamp_hinge_mid"
+   ]
+  },
+  {
+   "name": "one armature",
+   "ok": true,
+   "s1": {
+    "arms": [
+     "lamp_base Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "mode": "OBJECT",
+    "active": "lamp_base Rig",
+    "selected": [
+     "lamp_base Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "every vertex follows exactly one bone with weight 1 (rigid pieces)",
+   "ok": true,
+   "bones": 8
+  },
+  {
+   "name": "Shift+2 enters Pose Mode",
+   "ok": true,
+   "st": {
+    "arms": [
+     "lamp_base Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ],
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "mode": "POSE",
+    "active": "lamp_base Rig",
+    "selected": [
+     "lamp_base Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "a click selects the part bone",
+   "ok": false,
+   "active": "lamp_arm_lower",
+   "wanted": "lamp_hinge_base"
+  },
+  {
+   "name": "the posed part and the parts below it move, the others stay",
+   "ok": false,
+   "moves": {
+    "lamp_arm_lower": 0.12733,
+    "lamp_arm_upper": 0.24026,
+    "lamp_base": 0.0,
+    "lamp_head": 0.24463,
+    "lamp_hinge_base": 0.0,
+    "lamp_hinge_head": 0.25009,
+    "lamp_hinge_mid": 0.13693
+   },
+   "carried": [
+    "lamp_arm_lower",
+    "lamp_arm_upper",
+    "lamp_head",
+    "lamp_hinge_base",
+    "lamp_hinge_head",
+    "lamp_hinge_mid"
+   ]
+  }
+ ],
+ "notes": [],
+ "addons": [
+  "review\\code_patched\\bfa_quick_rig\\__init__.py",
+  "review\\rr\\code_ref\\bfa_quick_bendy\\__init__.py"
+ ],
+ "bones": [
+  "lamp_base",
+  "lamp_hinge_base",
+  "lamp_arm_lower",
+  "lamp_arm_upper",
+  "lamp_head.001",
+  "lamp_head.002",
+  "lamp_hinge_head",
+  "lamp_hinge_mid"
+ ],
+ "moves": {
+  "lamp_arm_lower": 0.12733,
+  "lamp_arm_upper": 0.24026,
+  "lamp_base": 0.0,
+  "lamp_head": 0.24463,
+  "lamp_hinge_base": 0.0,
+  "lamp_hinge_head": 0.25009,
+  "lamp_hinge_mid": 0.13693
+ },
+ "survived": true,
+ "elapsed_s": 13.7,
+ "all_ok": false
+}

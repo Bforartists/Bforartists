@@ -1,0 +1,42 @@
+--- handover/bfa_quick_rig/graph.py
++++ review/code_patched/bfa_quick_rig/graph.py
+@@ -594,6 +594,7 @@
+ 
+ MIRROR_TWIN_RATIO = 0.7  # two children on opposite sides of the mirror plane whose volumes differ by less than this share are twins
+ STRAIGHT_BONUS = 0.25    # a straighter child wins only when volumes are within this share of each other (round 2; round 1 used thickness x (1 + cos))
++FOLD_BACK_DEG = 120.0    # review patch: a child that turns back by more than this against the way in does not continue the chain (see through_child)
+ 
+ 
+ def through_child(T, j):
+@@ -637,11 +638,21 @@
+         prev, back = back, T.parent[back]
+     din = _unit(g.P[j] - g.P[back])
+     best, bs = ch[0], -1.0
++    douts, side = {}, {}
+     for c in ch:
+         line = _walk_forward_plain(T, c, 3.0 * rj)
+         far = line[-1] if len(line) > 1 else c
+-        dout = _unit(g.P[far] - g.P[j])
+-        sc = vol[c] * (1.0 + STRAIGHT_BONUS * max(0.0, float(din @ dout)))
++        douts[c] = _unit(g.P[far] - g.P[j])
++        side[c] = T.mirror is not None and abs(float(g.P[far][0]) - T.mirror) > rj      # a side limb of a mirror symmetric shape (not on the mirror plane)
++    # Review patch (round 2 review): a chain never folds back on itself. On a standing human figure (a held-out shape) place_junctions re-hung one leg
++    # higher up the torso line; at that junction the leg (going down) carried more volume than the upper torso (going up), so the main chain turned
++    # at the chest and ran down the leg: legs not paired, no hip, Puppet Pose found 2 limbs instead of 4. A child that turns back by more than
++    # FOLD_BACK_DEG against the way in is only taken when every child does (side limbs of a mirror symmetric shape only, see below).
++    # Only on the final tree (after place_junctions): applied while limbs were being re-hung it changed the parent lines and re-hung the giraffe's body on its neck.
++    # Only side limbs of a symmetric shape are held back (a leg); a midline child may turn back (the giraffe's tree turns at the chest and runs back along the body).
++    ok = ([c for c in ch if not (side[c] and float(din @ douts[c]) <= math.cos(math.radians(FOLD_BACK_DEG)))] or ch) if getattr(T, 'final', False) else ch
++    for c in ok:
++        sc = vol[c] * (1.0 + STRAIGHT_BONUS * max(0.0, float(din @ douts[c])))
+         if sc > bs:
+             best, bs = c, sc
+     T.through[j] = best
+@@ -821,6 +832,7 @@
+     for i in range(len(T.through)):
+         T.through[i] = -1
+     T.stops.clear()
++    T.final = True      # review patch: from here on through_child decides the chains of the rig (the fold-back rule applies only to these, not to the re-hanging above)
+     T.placed = placed          # round 2: nodes where a child chain leaves its parent's volume (chains.py starts the limb there)
+     return moved
+ 

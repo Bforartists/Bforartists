@@ -1,0 +1,40 @@
+--- handover/bfa_quick_rig/chains.py
++++ review/code_patched/bfa_quick_rig/chains.py
+@@ -226,6 +226,8 @@
+ THIN_ASPECT = 0.0          # the floor applies to chains longer than this many mean radii (0 = every chain; 25 and 30 were tried: no better, see FINDINGS_R2.md)
+ STRAIGHT_CAP = 1.5          # ... but never more than this many local radii (a coiled hose or snake must keep its coils: floor alone put its bones 2.4 radii off the tube)
+ STRAIGHT_LEN_FLOOR = 0.02   # round 2: straightening tolerance is at least this share of the chain length (see simplify_chain)
++LIMB_KEEP = 0.5             # review patch: an OFFSET limb keeps at least this share of its centre-line length beyond its first joint (see simplify_chain)
++LIMB_KEEP_ASPECT = 3.0      # review patch: ... when the limb is at least this many of its own radii long (duck wing 5.3; balloon dog chest bump 2.6, glove palm stub 2.4)
+ THICK_BONE = 2.0         # no bone shorter than this many mean radii of its chain from the count rule (fat lobes: 1 or 2 bones)
+ MAX_CHAIN_BONES = 16     # count rule ceiling per chain (bends can still add joints)
+ 
+@@ -269,10 +271,28 @@
+     #   CENTRE     round 1: first bone from the parent's line to wherever the straightening puts the next joint (the teddy's legs started in the belly)
+     mode = link if (ch.parent >= 0 and ch.exit_ok and len(ch.nodes) >= 3 and link in ('OFFSET', 'CONNECTOR')) else 'CENTRE'
+     ch.link_mode = mode
++    first_pt = None
+     if mode == 'OFFSET':
++        # Review patch (round 2 review): a limb that hugs its parent (the duck's wings, the balloon dog's front legs) leaves the parent's volume close to its tip:
++        # starting it at the exit point left a 12 mm stub of 2 bones at the tip of a 46 mm duck wing, which no longer lifts the wing. When less than LIMB_KEEP of
++        # the limb's centre-line length lies beyond the exit point, the limb starts LIMB_KEEP of its length before its tip instead (on the line from the attach
++        # point to the exit point), so at least that share of the limb is posable. Limbs that leave the body early (teddy, T-rex, giraffe) are not changed.
++        Pf = np.array([g.P[n] for n in nodes])
++        segf = np.linalg.norm(np.diff(Pf, axis=0), axis=1)
++        Lf, Lb = float(segf.sum()), float(segf[1:].sum())
++        r_limb = float(np.mean([max(g.Rin[n], 1e-9) for n in nodes[1:]]))
++        # only for a real limb (at least LIMB_KEEP_ASPECT of its own radii long): a short lump at a junction (the balloon dog's chest bump, 2.6 radii) stays a stub
++        if Lf > 0 and Lb < LIMB_KEEP * Lf and segf[0] > 1e-12 and Lf >= LIMB_KEEP_ASPECT * r_limb:
++            u = min(1.0, (1.0 - LIMB_KEEP) * Lf / float(segf[0]))      # < 1: the first segment is longer than (1 - LIMB_KEEP) x Lf here
++            first_pt = Pf[0] + (Pf[1] - Pf[0]) * u
+         nodes = nodes[1:]
+     P = np.array([g.P[n] for n in nodes])
+     Rn = np.array([max(g.Rin[n], 1e-9) for n in nodes])
++    if first_pt is not None:
++        # the new first joint has no graph node (-1, as a joint made by subdivision); its radius is the limb's own at the exit (not the parent's thick one)
++        P = np.vstack([first_pt[None, :], P])
++        Rn = np.concatenate([[Rn[0]], Rn])
++        nodes = [-1] + list(nodes)
+     anchors = {0, len(nodes) - 1}
+     if mode == 'CONNECTOR':
+         anchors.add(1)

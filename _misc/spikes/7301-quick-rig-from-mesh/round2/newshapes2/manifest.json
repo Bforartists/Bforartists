@@ -1,0 +1,78 @@
+{
+ "hand_long": {
+  "objects": [
+   "hand_long"
+  ],
+  "vertices": 7002,
+  "triangles": 14000,
+  "size_m": [
+   0.1867,
+   0.0541,
+   0.3639
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 138,
+  "truth_chains": 6,
+  "intended_use": "Round 2: a hand with long fingers.",
+  "what_makes_it_hard": "Fingers twice as long as the palm is wide.",
+  "built_with": "ellipsoid + tubes, voxel union"
+ },
+ "centipede": {
+  "objects": [
+   "centipede"
+  ],
+  "vertices": 10002,
+  "triangles": 20000,
+  "size_m": [
+   0.3059,
+   0.9984,
+   0.0936
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 325,
+  "truth_chains": 17,
+  "intended_use": "Round 2: a long body with many thin side legs.",
+  "what_makes_it_hard": "Eighteen thin legs along a body (a long chain with many side chains).",
+  "built_with": "ellipsoids + tubes, voxel union"
+ },
+ "coral": {
+  "objects": [
+   "coral"
+  ],
+  "vertices": 9002,
+  "triangles": 18000,
+  "size_m": [
+   0.4822,
+   0.4421,
+   0.5153
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 220,
+  "truth_chains": 11,
+  "intended_use": "Round 2: a fat branching coral.",
+  "what_makes_it_hard": "Three levels of fat branches, no thin twigs.",
+  "built_with": "tubes, voxel union"
+ },
+ "spider": {
+  "objects": [
+   "spider"
+  ],
+  "vertices": 10002,
+  "triangles": 20000,
+  "size_m": [
+   0.448,
+   0.5874,
+   0.2149
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 373,
+  "truth_chains": 9,
+  "intended_use": "Round 2: a spider with eight long thin legs.",
+  "what_makes_it_hard": "Eight thin three-segment legs from a fat body.",
+  "built_with": "ellipsoids + tubes, voxel union"
+ }
+}

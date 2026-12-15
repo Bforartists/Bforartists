@@ -1,0 +1,221 @@
+{
+ "tag": "recog_teddy",
+ "scenario": "recog",
+ "code": "code_patched",
+ "steps": [
+  "click the mesh, Object > Parent > Quick Rig from Mesh",
+  "Pose Mode, click the bone, F2, type a new name, Enter",
+  "Object Mode (1), F2 on the armature object, type a new name",
+  "click the mesh, Object > Parent > Quick Rig from Mesh again: must refuse",
+  "Quick Bendy Bone on a chain: click a bone, key 2 (Edit Mode), click and Shift+click the chain, Armature menu > Quick Bendy Bone",
+  "Object Mode (1), click the mesh, Object > Parent > Remove Quick Rig"
+ ],
+ "checks": [
+  {
+   "name": "F2 renamed the bone",
+   "ok": true,
+   "old": "leg.001.R",
+   "names": [
+    "root",
+    "spine.001",
+    "spine.002",
+    "head",
+    "limb.C.001",
+    "limb.C.002",
+    "limb.D.001",
+    "limb.D.002",
+    "limb.E.001",
+    "limb.E.002",
+    "arm.001.L",
+    "arm.002.L",
+    "arm.003.L",
+    "arm.001.R",
+    "arm.002.R",
+    "arm.003.R",
+    "mythigh",
+    "leg.002.R",
+    "leg.001.L",
+    "leg.002.L"
+   ]
+  },
+  {
+   "name": "the vertex group was renamed with it",
+   "ok": true,
+   "groups": [
+    "root",
+    "spine.001",
+    "spine.002",
+    "head",
+    "limb.C.001",
+    "limb.C.002",
+    "limb.D.001",
+    "limb.D.002",
+    "limb.E.001",
+    "limb.E.002",
+    "arm.001.L",
+    "arm.002.L",
+    "arm.003.L",
+    "arm.001.R",
+    "arm.002.R",
+    "arm.003.R",
+    "mythigh",
+    "leg.002.R",
+    "leg.001.L",
+    "leg.002.L"
+   ]
+  },
+  {
+   "name": "F2 renamed the armature object",
+   "ok": true,
+   "objects": [
+    "myrig",
+    "teddy_biped"
+   ]
+  },
+  {
+   "name": "the second run is refused after the renames (no new armature, nothing changed)",
+   "ok": true,
+   "st2": {
+    "arms": [
+     "myrig"
+    ],
+    "nbones": [
+     20
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     20
+    ],
+    "mode": "OBJECT",
+    "active": "myrig",
+    "selected": [
+     "myrig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "key 2 enters Edit Mode on the armature",
+   "ok": true,
+   "st": {
+    "arms": [
+     "myrig"
+    ],
+    "nbones": [
+     20
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     20
+    ],
+    "mode": "EDIT",
+    "active": "myrig",
+    "selected": [
+     "myrig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "Quick Bendy Bone made a bendy bone",
+   "ok": true,
+   "st": {
+    "arms": [
+     "myrig"
+    ],
+    "nbones": [
+     21
+    ],
+    "mods": [
+     [],
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     0,
+     19
+    ],
+    "mode": "POSE",
+    "active": "myrig",
+    "selected": [
+     "myrig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 1
+   }
+  },
+  {
+   "name": "Remove after renames and Quick Bendy Bone: no armature, no modifier, no groups",
+   "ok": true,
+   "st": {
+    "arms": [],
+    "nbones": [],
+    "mods": [
+     []
+    ],
+    "groups": [
+     0
+    ],
+    "mode": null,
+    "active": null,
+    "selected": [],
+    "mesh_move": 0.0
+   }
+  },
+  {
+   "name": "no leftover data (objects, meshes, armatures, curves, collections, actions as at the start)",
+   "ok": true,
+   "start": {
+    "objects": 1,
+    "meshes": 1,
+    "armatures": 0,
+    "collections": 1,
+    "curves": 0,
+    "actions": 0,
+    "object_names": [
+     "teddy_biped"
+    ]
+   },
+   "end": {
+    "objects": 1,
+    "meshes": 1,
+    "armatures": 0,
+    "collections": 1,
+    "curves": 0,
+    "actions": 0,
+    "object_names": [
+     "teddy_biped"
+    ]
+   }
+  },
+  {
+   "name": "the mesh is back where it was (world matrix) and has no parent",
+   "ok": true,
+   "parents": [
+    [
+     "teddy_biped",
+     null
+    ]
+   ]
+  }
+ ],
+ "notes": [],
+ "addons": [
+  "review\\code_patched\\bfa_quick_rig\\__init__.py",
+  "review\\rr\\code_ref\\bfa_quick_bendy\\__init__.py"
+ ],
+ "survived": true,
+ "elapsed_s": 35.2,
+ "all_ok": true
+}

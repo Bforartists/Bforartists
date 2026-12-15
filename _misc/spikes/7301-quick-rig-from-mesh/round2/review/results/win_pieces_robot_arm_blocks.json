@@ -1,0 +1,114 @@
+{
+ "tag": "pieces_robot_arm_blocks",
+ "scenario": "pieces",
+ "code": "code_patched",
+ "steps": [
+  "select every part: a real click on the biggest part, then the key A (Select All in the Bforartists keymap)",
+  "Object > Parent > Quick Rig from Mesh (real clicks); when the sub-menu opened elsewhere (it depends on the selection), the sidebar button (real click)"
+ ],
+ "checks": [
+  {
+   "name": "a click and the key A select every part",
+   "ok": true,
+   "selected": [
+    "robot_arm_blocks"
+   ],
+   "parts": [
+    "robot_arm_blocks"
+   ]
+  },
+  {
+   "name": "one armature",
+   "ok": true,
+   "s1": {
+    "arms": [
+     "robot_arm_blocks Rig"
+    ],
+    "nbones": [
+     3
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     3
+    ],
+    "mode": "OBJECT",
+    "active": "robot_arm_blocks Rig",
+    "selected": [
+     "robot_arm_blocks Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "every vertex follows exactly one bone with weight 1 (rigid pieces)",
+   "ok": true,
+   "bones": 3
+  },
+  {
+   "name": "Shift+2 enters Pose Mode",
+   "ok": true,
+   "st": {
+    "arms": [
+     "robot_arm_blocks Rig"
+    ],
+    "nbones": [
+     3
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     3
+    ],
+    "mode": "POSE",
+    "active": "robot_arm_blocks Rig",
+    "selected": [
+     "robot_arm_blocks Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "a click selects the part bone",
+   "ok": true,
+   "active": "robot_arm_blocks.002",
+   "wanted": "robot_arm_blocks.002"
+  },
+  {
+   "name": "the posed part and the parts below it move, the others stay",
+   "ok": true,
+   "moves": {
+    "robot_arm_blocks": 0.1498
+   },
+   "carried": [
+    "robot_arm_blocks"
+   ]
+  }
+ ],
+ "notes": [
+  "menu position missed: the sidebar button was clicked"
+ ],
+ "addons": [
+  "review\\code_patched\\bfa_quick_rig\\__init__.py",
+  "review\\rr\\code_ref\\bfa_quick_bendy\\__init__.py"
+ ],
+ "bones": [
+  "robot_arm_blocks.001",
+  "robot_arm_blocks.002",
+  "robot_arm_blocks.003"
+ ],
+ "moves": {
+  "robot_arm_blocks": 0.1498
+ },
+ "survived": true,
+ "elapsed_s": 17.8,
+ "all_ok": true
+}
