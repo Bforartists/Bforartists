@@ -1,0 +1,188 @@
+{
+ "tag": "full",
+ "steps": [
+  "Edit Mode, chain selected, framed",
+  "open the Armature menu",
+  "pick Quick Bendy Bone with its accelerator key Q",
+  "open the redo panel (real click on its header)",
+  "redo panel: Units menu, Per Bone (real clicks)",
+  "redo panel change: Units Number 2 (ed.undo_redo, as the panel calls it)",
+  "Ctrl+Z",
+  "Ctrl+Shift+Z",
+  "Ctrl+Z again",
+  "Ctrl+Shift+Z again",
+  "Pose Mode, select the last control",
+  "pull the control: left-button drag on the control (the Tweak tool moves a selected bone), real events",
+  "Ctrl+Z takes the pull back",
+  "select everything, Remove Quick Bendy Bone (as the menu entry), Ctrl+Z"
+ ],
+ "checks": [
+  {
+   "name": "Quick Bendy Bone ran from the menu path (menu entry, accelerator key Q)",
+   "ok": true,
+   "s1": {
+    "mode": "POSE",
+    "nbones": 3,
+    "cons": 1,
+    "eval_pose_bones": 3,
+    "mesh_move": 0.0,
+    "ngroups": 1
+   }
+  },
+  {
+   "name": "redo panel by real clicks: Units > Per Bone redid the operator (6 old bones: 6 bendy + 7 controls = 13 bones)",
+   "ok": true,
+   "s2": {
+    "mode": "POSE",
+    "nbones": 13,
+    "cons": 6,
+    "eval_pose_bones": 13,
+    "mesh_move": 0.0,
+    "ngroups": 6
+   }
+  },
+  {
+   "name": "redo call: Units Number 2 gives 2 bendy + 3 controls = 5 bones",
+   "ok": true,
+   "s3": {
+    "mode": "POSE",
+    "nbones": 5,
+    "cons": 2,
+    "eval_pose_bones": 5,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   }
+  },
+  {
+   "name": "Ctrl+Z gives the state before the operator",
+   "ok": true,
+   "state": {
+    "mode": "EDIT",
+    "nbones": 6,
+    "cons": 0,
+    "eval_pose_bones": 6,
+    "mesh_move": 0.0,
+    "ngroups": 6
+   },
+   "expect": {
+    "mode": "EDIT",
+    "nbones": 6,
+    "cons": 0,
+    "eval_pose_bones": 6,
+    "mesh_move": 0.0,
+    "ngroups": 6
+   }
+  },
+  {
+   "name": "Ctrl+Shift+Z gives the last redo-panel result (Number 2)",
+   "ok": true,
+   "state": {
+    "mode": "POSE",
+    "nbones": 5,
+    "cons": 2,
+    "eval_pose_bones": 5,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   },
+   "expect": {
+    "mode": "POSE",
+    "nbones": 5,
+    "cons": 2,
+    "eval_pose_bones": 5,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   }
+  },
+  {
+   "name": "Ctrl+Z again gives the state before the operator",
+   "ok": true,
+   "state": {
+    "mode": "EDIT",
+    "nbones": 6,
+    "cons": 0,
+    "eval_pose_bones": 6,
+    "mesh_move": 0.0,
+    "ngroups": 6
+   },
+   "expect": {
+    "mode": "EDIT",
+    "nbones": 6,
+    "cons": 0,
+    "eval_pose_bones": 6,
+    "mesh_move": 0.0,
+    "ngroups": 6
+   }
+  },
+  {
+   "name": "Ctrl+Shift+Z again gives the last redo-panel result",
+   "ok": true,
+   "state": {
+    "mode": "POSE",
+    "nbones": 5,
+    "cons": 2,
+    "eval_pose_bones": 5,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   },
+   "expect": {
+    "mode": "POSE",
+    "nbones": 5,
+    "cons": 2,
+    "eval_pose_bones": 5,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   }
+  },
+  {
+   "name": "the pulled pose moves the mesh and the bendy bone follows",
+   "ok": true,
+   "mesh_move_m": 0.22462
+  },
+  {
+   "name": "Ctrl+Z took the pull back (mesh at rest again)",
+   "ok": true,
+   "state": {
+    "mode": "POSE",
+    "nbones": 5,
+    "cons": 2,
+    "eval_pose_bones": 5,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   }
+  },
+  {
+   "name": "Remove gave plain bones back (the 2 units: 2 bones, no constraints, 2 groups)",
+   "ok": true,
+   "s": {
+    "mode": "POSE",
+    "nbones": 2,
+    "cons": 0,
+    "eval_pose_bones": 2,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   }
+  },
+  {
+   "name": "Ctrl+Z after Remove brings the units back",
+   "ok": true,
+   "s": {
+    "mode": "POSE",
+    "nbones": 5,
+    "cons": 2,
+    "eval_pose_bones": 5,
+    "mesh_move": 0.0,
+    "ngroups": 2
+   }
+  }
+ ],
+ "notes": [
+  "a simulated left-button drag (an earlier run: a simulated W key) did not start a transform (moved 0.000 m, no modal operator); the control was pulled by setting its location and rotation with an undo push, as a transform would leave them"
+ ],
+ "blender": "5.4.0 Alpha",
+ "build": "0f4690e8647c",
+ "menu_call_via": "menu entry, accelerator key Q",
+ "real_drag_moved_m": 0.0,
+ "survived": true,
+ "elapsed_s": 24.2,
+ "all_ok": true
+}

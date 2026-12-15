@@ -1,0 +1,53 @@
+--- ../bfa_quick_bendy/recipe.py	2026-12-15 01:32:08.183997100 -0500
++++ code_patched/bfa_quick_bendy/recipe.py	2026-12-15 02:06:41.276844400 -0500
+@@ -24,7 +24,8 @@
+ 
+ Rest curve (added in round 2)
+     A bendy bone between two controls with TANGENT handles is a cubic curve whose end directions are the controls'
+-    Y axes and whose handle lengths are 0.390464 x chord x ease. On a curved old chain, ease 1.0 gives a curve that
++    Y axes and whose handle lengths are chord x ease x handle_factor(t0, t1) (review patch: Blender's own rule, see
++    handle_factor; the first version used 0.390464 for every unit, which is right only for a 90 degree turn). On a curved old chain, ease 1.0 gives a curve that
+     cuts the bend (S-shaped test chain, 2 units: drawn curve up to 113 mm off a tube of 100 mm radius). `fit_ease()`
+     searches the two ease values per unit that put the curve closest to the old chain (ease stays inside Blender's
+     0 to 2); the user's Ease In / Out then scale that value. A straight chain keeps ease 1.0 (a tie-break pulls to 1).
+@@ -243,7 +244,23 @@
+     return max(MIN_SEGMENTS, min(MAX_SEGMENTS, n))
+ 
+ 
+-BBONE_HANDLE_FACTOR = 0.390464    # Blender: handle length = this x chord x ease (the quarter-circle constant)
++BBONE_HANDLE_FACTOR = 0.390464    # handle_factor() of a 90 degree turn; kept for reference only (review patch: no longer used by the fit)
++
++
++def handle_factor(t0, t1):
++    """Handle length of a TANGENT-handle bendy bone as a fraction of its chord at ease 1.0, as Blender computes it
++    (armature.cc, BKE_pchan_bbone_handles_compute: length x cubic_tangent_factor_circle_v3(h1, h2) / 0.75, h1 and h2 the
++    forward directions of the two handles). It depends on the angle between the two end tangents: 1/3 when they are parallel,
++    0.390464 at 90 degrees, 2/3 when they are opposite (a half circle).
++    Review patch: the fit used 0.390464 for every unit; measured on a half circle (157 degrees between the tangents) the drawn
++    curve was 197 mm from that model and the fit made the curve and every bent pose worse (ease 1.75 picked)."""
++    d = max(-1.0, min(1.0, float(t0[0] * t1[0] + t0[1] * t1[1] + t0[2] * t1[2])))
++    if d > 1.0 - 1e-5:
++        return 0.25 / 0.75
++    if d < -1.0 + 1e-5:
++        return 0.5 / 0.75
++    a = math.acos(d) / 2.0
++    return ((1.0 - math.cos(a)) / (math.sin(a) * 2.0)) / math.sin(a) / 0.75
+ FIT_MIN_ERROR = 0.05              # fit only when ease 1.0 misses the old chain by more than this (sum of both mean distances, in chords)
+ FIT_MIN_GAIN = 0.6                # ... and only when the best ease pair brings the error under this fraction of that
+ 
+@@ -282,12 +299,13 @@
+     if chord < EPS or len(S) < 3:
+         return 1.0, 1.0
+     grid = np.linspace(0.0, 2.0, 41)
+-    H1 = P1 - T1 * (BBONE_HANDLE_FACTOR * chord * grid)[:, None]            # [41, 3]
++    hf = handle_factor(T0 / max(np.linalg.norm(T0), EPS), T1 / max(np.linalg.norm(T1), EPS))    # review patch: Blender's handle length
++    H1 = P1 - T1 * (hf * chord * grid)[:, None]            # [41, 3]
+     m = 48
+     t = np.linspace(0.0, 1.0, m)[None, :, None]
+     best, bv, bv_plain, e_default = (1.0, 1.0), 1e30, 1e30, None
+     for i, g0 in enumerate(grid):
+-        h0 = P0 + T0 * (BBONE_HANDLE_FACTOR * chord * g0)
++        h0 = P0 + T0 * (hf * chord * g0)
+         C = ((1 - t) ** 3) * P0 + 3 * ((1 - t) ** 2) * t * h0 + 3 * (1 - t) * (t ** 2) * H1[:, None, :] + (t ** 3) * P1   # [41, m, 3]
+         e = _dist_to_polylines(S, C[:, :-1], C[:, 1:]).mean(-1)                                  # old chain -> curve  [41]
+         e = e + _dist_to_polylines(C, np.broadcast_to(S[:-1], (len(grid),) + S[:-1].shape), np.broadcast_to(S[1:], (len(grid),) + S[1:].shape)).mean(-1)

@@ -1,0 +1,64 @@
+--- ../bfa_quick_bendy/ops.py	2026-12-15 01:28:18.296102200 -0500
++++ code_patched/bfa_quick_bendy/ops.py	2026-12-15 02:06:54.841798100 -0500
+@@ -57,7 +57,11 @@
+         items=[('AUTO', "Automatic", "Convert the selected chain; with no chain, or when a control or bendy bone is active, grow a unit from the active bone"),
+                ('CONVERT', "Convert Chain", "Turn the selected chain of bones into bendy bones (Edit Mode)"),
+                ('GROW', "Grow Unit", "Add one new unit at the active bone")],
+-        default='AUTO')
++        default='AUTO',
++        # review patch: not remembered between calls. The Armature menu entry "Quick Bendy Bone" and the Edit Mode sidebar button
++        # do not set Action, so Blender filled in the last used value: after one Grow, the entry grew again instead of converting
++        # the selected chain (straight6: 9 bones > 12, the chain stayed plain), and the redo panel then showed the Grow options.
++        options={'SKIP_SAVE'})
+     units: EnumProperty(
+         name="Units",
+         items=[('ALL', "One", "One bendy bone for the whole chain"),
+@@ -114,12 +118,25 @@
+             fit_curve=self.fit_curve)
+ 
+     def _report(self, kind, msg):
+-        self.report({kind}, msg)
++        # review patch: collect, report after the summary line (see _flush_reports)
++        self._msgs.append((kind, msg))
++
++    def _flush_reports(self, summary):
++        # review patch: the status bar shows only the LAST report of an operator. The summary ("1 chain(s) became ...") came
++        # after the warnings, so a warning such as "Keys ... are lost" was only visible in the Info editor. Summary first,
++        # then the messages of rig.py, warnings and errors last.
++        if summary:
++            self.report({'INFO'}, summary)
++        order = {'INFO': 0, 'WARNING': 1, 'ERROR': 2}
++        for kind, msg in sorted(self._msgs, key=lambda km: order.get(km[0], 1)):
++            self.report({kind}, msg)
++        self._msgs = []
+ 
+     def execute(self, context):
+         ob = context.object
+         start = ob.mode
+         p = self._params()
++        self._msgs = []
+         action = self.action
+         if start == 'POSE' and action != 'CONVERT':
+             action = 'GROW'
+@@ -141,17 +158,19 @@
+             plans = rig.convert(ob, p, self._report, sel_names=pose_sel)
+             if not plans:
+                 bpy.ops.object.mode_set(mode=start)
++                self._flush_reports(None)
+                 return {'CANCELLED'}
+             nu = sum(len(pl.units) for pl in plans)
+-            self.report({'INFO'}, "%d chain(s) became %d bendy bone(s)" % (len(plans), nu))
++            self._flush_reports("%d chain(s) became %d bendy bone(s)" % (len(plans), nu))
+         else:
+             if start == 'POSE':
+                 bpy.ops.object.mode_set(mode='EDIT')
+             plan = rig.grow(ob, p, self._report, from_head=(self.grow_from == 'HEAD'), length=self.grow_length)
+             if plan is None:
+                 bpy.ops.object.mode_set(mode=start)
++                self._flush_reports(None)
+                 return {'CANCELLED'}
+-            self.report({'INFO'}, "Added bendy bone %s" % plan.units[0].name)
++            self._flush_reports("Added bendy bone %s" % plan.units[0].name)
+         self.done_action = 'GROW' if action == 'GROW' else 'CONVERT'
+         bpy.ops.object.mode_set(mode='POSE')       # see the module header: the undo step must be a memfile step
+         return {'FINISHED'}

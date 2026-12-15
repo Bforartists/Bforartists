@@ -1,0 +1,332 @@
+{
+ "edit settings (sidebar sliders), EDIT": {
+  "selected": [
+   "Snake.bendy",
+   "Snake.bendy.001",
+   "Snake.bendy.002"
+  ],
+  "changed": [
+   "Snake.bendy",
+   "Snake.bendy.001",
+   "Snake.bendy.002"
+  ],
+  "only_selected_changed": true
+ },
+ "edit settings (sidebar sliders), POSE": {
+  "selected": [
+   "Snake.bendy",
+   "Snake.bendy.001",
+   "Snake.bendy.002"
+  ],
+  "changed": [
+   "Snake.bendy",
+   "Snake.bendy.001",
+   "Snake.bendy.002"
+  ],
+  "only_selected_changed": true
+ },
+ "edit operator": {
+  "result": "{'FINISHED'}",
+  "segs": [
+   3,
+   3,
+   3
+  ]
+ },
+ "grow, start in EDIT": {
+  "result": [
+   "{'FINISHED'}",
+   "{'FINISHED'}",
+   "{'FINISHED'}"
+  ],
+  "new_after_1": [
+   "Tail.bendy",
+   "Tail.ctrl.001",
+   "Tail.ctrl.002"
+  ],
+  "new_after_3": [
+   "Tail.bendy",
+   "Tail.bendy.001",
+   "Tail.bendy.002",
+   "Tail.ctrl.001",
+   "Tail.ctrl.002",
+   "Tail.ctrl.003",
+   "Tail.ctrl.004"
+  ],
+  "n_ctrls": 4,
+  "n_bendy": 3,
+  "first_ctrl_parent": "Tail.006",
+  "first_ctrl_connected": false,
+  "first_ctrl_head": [
+   0.0,
+   0.0,
+   3.0
+  ],
+  "parent_tail": [
+   0.0,
+   0.0,
+   3.0
+  ],
+  "bendy_chain": [
+   [
+    "Tail.bendy",
+    [
+     0.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "Tail.ctrl.001",
+    [
+     "Tail.ctrl.001",
+     "Tail.ctrl.002"
+    ]
+   ],
+   [
+    "Tail.bendy.001",
+    [
+     0.0,
+     0.0,
+     3.5
+    ],
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "Tail.ctrl.002",
+    [
+     "Tail.ctrl.002",
+     "Tail.ctrl.003"
+    ]
+   ],
+   [
+    "Tail.bendy.002",
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     4.5
+    ],
+    "Tail.ctrl.003",
+    [
+     "Tail.ctrl.003",
+     "Tail.ctrl.004"
+    ]
+   ]
+  ],
+  "ctrl_parents": [
+   [
+    "Tail.ctrl.001",
+    "Tail.006"
+   ],
+   [
+    "Tail.ctrl.002",
+    "Tail.ctrl.001"
+   ],
+   [
+    "Tail.ctrl.003",
+    "Tail.ctrl.002"
+   ],
+   [
+    "Tail.ctrl.004",
+    "Tail.ctrl.003"
+   ]
+  ],
+  "constraints": [
+   [
+    "Tail.bendy.002",
+    [
+     [
+      "Bendy Stretch",
+      "Tail.ctrl.004"
+     ]
+    ]
+   ],
+   [
+    "Tail.bendy.001",
+    [
+     [
+      "Bendy Stretch",
+      "Tail.ctrl.003"
+     ]
+    ]
+   ],
+   [
+    "Tail.bendy",
+    [
+     [
+      "Bendy Stretch",
+      "Tail.ctrl.002"
+     ]
+    ]
+   ]
+  ]
+ },
+ "grow, start in POSE": {
+  "result": [
+   "{'FINISHED'}",
+   "{'FINISHED'}",
+   "{'FINISHED'}"
+  ],
+  "new_after_1": [
+   "Tail.bendy",
+   "Tail.ctrl.001",
+   "Tail.ctrl.002"
+  ],
+  "new_after_3": [
+   "Tail.bendy",
+   "Tail.bendy.001",
+   "Tail.bendy.002",
+   "Tail.ctrl.001",
+   "Tail.ctrl.002",
+   "Tail.ctrl.003",
+   "Tail.ctrl.004"
+  ],
+  "n_ctrls": 4,
+  "n_bendy": 3,
+  "first_ctrl_parent": "Tail.006",
+  "first_ctrl_connected": false,
+  "first_ctrl_head": [
+   0.0,
+   0.0,
+   3.0
+  ],
+  "parent_tail": [
+   0.0,
+   0.0,
+   3.0
+  ],
+  "bendy_chain": [
+   [
+    "Tail.bendy",
+    [
+     0.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "Tail.ctrl.001",
+    [
+     "Tail.ctrl.001",
+     "Tail.ctrl.002"
+    ]
+   ],
+   [
+    "Tail.bendy.001",
+    [
+     0.0,
+     0.0,
+     3.5
+    ],
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "Tail.ctrl.002",
+    [
+     "Tail.ctrl.002",
+     "Tail.ctrl.003"
+    ]
+   ],
+   [
+    "Tail.bendy.002",
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     4.5
+    ],
+    "Tail.ctrl.003",
+    [
+     "Tail.ctrl.003",
+     "Tail.ctrl.004"
+    ]
+   ]
+  ],
+  "ctrl_parents": [
+   [
+    "Tail.ctrl.001",
+    "Tail.006"
+   ],
+   [
+    "Tail.ctrl.002",
+    "Tail.ctrl.001"
+   ],
+   [
+    "Tail.ctrl.003",
+    "Tail.ctrl.002"
+   ],
+   [
+    "Tail.ctrl.004",
+    "Tail.ctrl.003"
+   ]
+  ],
+  "constraints": [
+   [
+    "Tail.bendy.002",
+    [
+     [
+      "Bendy Stretch",
+      "Tail.ctrl.004"
+     ]
+    ]
+   ],
+   [
+    "Tail.bendy.001",
+    [
+     [
+      "Bendy Stretch",
+      "Tail.ctrl.003"
+     ]
+    ]
+   ],
+   [
+    "Tail.bendy",
+    [
+     [
+      "Bendy Stretch",
+      "Tail.ctrl.002"
+     ]
+    ]
+   ]
+  ]
+ },
+ "handle types, 3 units, 60 degree bend": {
+  "TANGENT": {
+   "max_section_angle_deg": 1.487993119531194,
+   "plain_max_deg": 4.543430935129473,
+   "centre_dev_mean_m": 0.005064185172313478,
+   "centre_dev_max_m": 0.011191832053169152
+  },
+  "ABSOLUTE": {
+   "max_section_angle_deg": 5.24745260763586,
+   "plain_max_deg": 4.543430935129473,
+   "centre_dev_mean_m": 0.01148497974078463,
+   "centre_dev_max_m": 0.03255927254867079
+  },
+  "AUTOMATIC": {
+   "max_section_angle_deg": 9.142325143609414,
+   "plain_max_deg": 4.543430935129473,
+   "centre_dev_mean_m": 0.021534000299233292,
+   "centre_dev_max_m": 0.04324294130374733
+  }
+ }
+}

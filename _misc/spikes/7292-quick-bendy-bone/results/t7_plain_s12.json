@@ -1,0 +1,12 @@
+{
+ "name": "s12",
+ "binary": "blender-5.4.0-alpha+daily.4fbd8b2332fd",
+ "branch": "b'main'",
+ "addon_modules": [],
+ "plain_blender": "5.4.0 Alpha",
+ "operator_present": false,
+ "shape_loaded": true,
+ "verts": 960,
+ "max_abs_diff_m": 0.0,
+ "same_count": true
+}

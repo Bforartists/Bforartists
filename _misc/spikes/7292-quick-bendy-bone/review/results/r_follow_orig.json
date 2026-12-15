@@ -1,0 +1,20 @@
+{
+ "rest": {
+  "ring_centre_to_bbone_curve_mean_mm": 58.80912124957693,
+  "max_mm": 113.1884687925463,
+  "tube_radius_mm": 100.0,
+  "curve_points": 32
+ },
+ "twist -25 deg, pull 0.25": {
+  "ring_centre_to_bbone_curve_mean_mm": 58.875563839286585,
+  "max_mm": 113.39647601991435,
+  "tube_radius_mm": 100.0,
+  "curve_points": 32
+ },
+ "bend 30 deg about X, pull 0.25": {
+  "ring_centre_to_bbone_curve_mean_mm": 58.65098584794537,
+  "max_mm": 112.61539665388696,
+  "tube_radius_mm": 100.0,
+  "curve_points": 32
+ }
+}

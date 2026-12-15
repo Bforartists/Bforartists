@@ -1,0 +1,20 @@
+{
+ "s12": {
+  "verts": 960,
+  "max_abs_move_from_rest_m": 1.776634581387043,
+  "bones": 7,
+  "constraints": 3
+ },
+ "arms": {
+  "verts": 640,
+  "max_abs_move_from_rest_m": 0.5423955619335175,
+  "bones": 15,
+  "constraints": 6
+ },
+ "branch": {
+  "verts": 720,
+  "max_abs_move_from_rest_m": 0.7993167266249657,
+  "bones": 6,
+  "constraints": 2
+ }
+}

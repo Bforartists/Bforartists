@@ -1,0 +1,1144 @@
+[
+ {
+  "rig": "straight6",
+  "config": "1 unit",
+  "follow_chain_curve": false,
+  "units": 1,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 1.2954103879047585e-16,
+  "rest_curve_to_old_bones_max_mm": 6.938893903907228e-15,
+  "rest_curve_to_tube_centre_mean_mm": 1.7660801499970712e-15,
+  "rest_curve_to_tube_centre_max_mm": 3.878959614448864e-15,
+  "bent_vs_plain_mean_mm": 37.02526959442958,
+  "bent_vs_plain_max_mm": 65.63169502213172,
+  "bent_max_frac_of_length": 0.021877231674043904,
+  "tail_pulled_max_section_angle_deg": 0.4695276393931242,
+  "rest_section_angle_deg": 0.0
+ },
+ {
+  "rig": "straight6",
+  "config": "1 unit",
+  "follow_chain_curve": true,
+  "units": 1,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 1.2954103879047585e-16,
+  "rest_curve_to_old_bones_max_mm": 6.938893903907228e-15,
+  "rest_curve_to_tube_centre_mean_mm": 1.7660801499970712e-15,
+  "rest_curve_to_tube_centre_max_mm": 3.878959614448864e-15,
+  "bent_vs_plain_mean_mm": 37.02526959442958,
+  "bent_vs_plain_max_mm": 65.63169502213172,
+  "bent_max_frac_of_length": 0.021877231674043904,
+  "tail_pulled_max_section_angle_deg": 0.4695276393931242,
+  "rest_section_angle_deg": 0.0
+ },
+ {
+  "rig": "straight6",
+  "config": "3 units",
+  "follow_chain_curve": false,
+  "units": 3,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 1.3798936740724602e-16,
+  "rest_curve_to_old_bones_max_mm": 3.469446951953614e-15,
+  "rest_curve_to_tube_centre_mean_mm": 1.7996641676495173e-15,
+  "rest_curve_to_tube_centre_max_mm": 3.878959614448864e-15,
+  "bent_vs_plain_mean_mm": 5.58511025085565,
+  "bent_vs_plain_max_mm": 12.51018980793758,
+  "bent_max_frac_of_length": 0.004170063269312527,
+  "tail_pulled_max_section_angle_deg": 4.071530403996252,
+  "rest_section_angle_deg": 0.0
+ },
+ {
+  "rig": "straight6",
+  "config": "3 units",
+  "follow_chain_curve": true,
+  "units": 3,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 1.3798936740724602e-16,
+  "rest_curve_to_old_bones_max_mm": 3.469446951953614e-15,
+  "rest_curve_to_tube_centre_mean_mm": 1.7996641676495173e-15,
+  "rest_curve_to_tube_centre_max_mm": 3.878959614448864e-15,
+  "bent_vs_plain_mean_mm": 5.58511025085565,
+  "bent_vs_plain_max_mm": 12.51018980793758,
+  "bent_max_frac_of_length": 0.004170063269312527,
+  "tail_pulled_max_section_angle_deg": 4.071530403996252,
+  "rest_section_angle_deg": 0.0
+ },
+ {
+  "rig": "straight6",
+  "config": "per bone",
+  "follow_chain_curve": false,
+  "units": 6,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 2.3655320126956457e-16,
+  "rest_curve_to_old_bones_max_mm": 3.469446951953614e-15,
+  "rest_curve_to_tube_centre_mean_mm": 1.8311817072720393e-15,
+  "rest_curve_to_tube_centre_max_mm": 3.878959614448864e-15,
+  "bent_vs_plain_mean_mm": 6.067055029269808,
+  "bent_vs_plain_max_mm": 10.903122035708899,
+  "bent_max_frac_of_length": 0.003634374011902966,
+  "tail_pulled_max_section_angle_deg": 15.075429810201486,
+  "rest_section_angle_deg": 0.0
+ },
+ {
+  "rig": "straight6",
+  "config": "per bone",
+  "follow_chain_curve": true,
+  "units": 6,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 2.3655320126956457e-16,
+  "rest_curve_to_old_bones_max_mm": 3.469446951953614e-15,
+  "rest_curve_to_tube_centre_mean_mm": 1.8311817072720393e-15,
+  "rest_curve_to_tube_centre_max_mm": 3.878959614448864e-15,
+  "bent_vs_plain_mean_mm": 6.067055029269808,
+  "bent_vs_plain_max_mm": 10.903122035708899,
+  "bent_max_frac_of_length": 0.003634374011902966,
+  "tail_pulled_max_section_angle_deg": 15.075429810201486,
+  "rest_section_angle_deg": 0.0
+ },
+ {
+  "rig": "s12",
+  "config": "1 unit",
+  "follow_chain_curve": false,
+  "units": 1,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 102.73767620599915,
+  "rest_curve_to_old_bones_max_mm": 191.579364632198,
+  "rest_curve_to_tube_centre_mean_mm": 106.41503056790067,
+  "rest_curve_to_tube_centre_max_mm": 195.3175979611134,
+  "bent_vs_plain_mean_mm": 78.607741983599,
+  "bent_vs_plain_max_mm": 147.9711682119033,
+  "bent_max_frac_of_length": 0.04403066478260936,
+  "tail_pulled_max_section_angle_deg": 2.3524922791922958,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "1 unit",
+  "follow_chain_curve": true,
+  "units": 1,
+  "ease": [
+   [
+    1.65,
+    1.65
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 36.080685299611865,
+  "rest_curve_to_old_bones_max_mm": 75.65143412252934,
+  "rest_curve_to_tube_centre_mean_mm": 40.55997762271806,
+  "rest_curve_to_tube_centre_max_mm": 77.05314456020999,
+  "bent_vs_plain_mean_mm": 22.3251763260738,
+  "bent_vs_plain_max_mm": 66.13951737614028,
+  "bent_max_frac_of_length": 0.019680637475957535,
+  "tail_pulled_max_section_angle_deg": 2.2939167118759842,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "2 units",
+  "follow_chain_curve": false,
+  "units": 2,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 51.021685785458104,
+  "rest_curve_to_old_bones_max_mm": 112.18172311789216,
+  "rest_curve_to_tube_centre_mean_mm": 55.210871724197396,
+  "rest_curve_to_tube_centre_max_mm": 112.215188837325,
+  "bent_vs_plain_mean_mm": 8.11435790461033,
+  "bent_vs_plain_max_mm": 15.635922499015898,
+  "bent_max_frac_of_length": 0.004652663558992209,
+  "tail_pulled_max_section_angle_deg": 2.475694731062481,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "2 units",
+  "follow_chain_curve": true,
+  "units": 2,
+  "ease": [
+   [
+    1.25,
+    1.45
+   ],
+   [
+    1.25,
+    1.45
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 10.98497218979365,
+  "rest_curve_to_old_bones_max_mm": 28.56623917697365,
+  "rest_curve_to_tube_centre_mean_mm": 15.692122425604994,
+  "rest_curve_to_tube_centre_max_mm": 29.41711491031941,
+  "bent_vs_plain_mean_mm": 8.556665837717741,
+  "bent_vs_plain_max_mm": 23.588395212280812,
+  "bent_max_frac_of_length": 0.00701902090050604,
+  "tail_pulled_max_section_angle_deg": 2.4822210184353253,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "3 units",
+  "follow_chain_curve": false,
+  "units": 3,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 7.705635970628904,
+  "rest_curve_to_old_bones_max_mm": 22.883075890350156,
+  "rest_curve_to_tube_centre_mean_mm": 9.506492653788577,
+  "rest_curve_to_tube_centre_max_mm": 24.029457258992704,
+  "bent_vs_plain_mean_mm": 3.3642974329183746,
+  "bent_vs_plain_max_mm": 8.957918829164466,
+  "bent_max_frac_of_length": 0.0026655403608892812,
+  "tail_pulled_max_section_angle_deg": 4.266025190023207,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "3 units",
+  "follow_chain_curve": true,
+  "units": 3,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 7.705635970628904,
+  "rest_curve_to_old_bones_max_mm": 22.883075890350156,
+  "rest_curve_to_tube_centre_mean_mm": 9.506492653788577,
+  "rest_curve_to_tube_centre_max_mm": 24.029457258992704,
+  "bent_vs_plain_mean_mm": 3.3642974329183746,
+  "bent_vs_plain_max_mm": 8.957918829164466,
+  "bent_max_frac_of_length": 0.0026655403608892812,
+  "tail_pulled_max_section_angle_deg": 4.266025190023207,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "4 units",
+  "follow_chain_curve": false,
+  "units": 4,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.155148255397144,
+  "rest_curve_to_old_bones_max_mm": 13.229643546025676,
+  "rest_curve_to_tube_centre_mean_mm": 0.8229465705005066,
+  "rest_curve_to_tube_centre_max_mm": 1.6387690480775543,
+  "bent_vs_plain_mean_mm": 2.1918693728511425,
+  "bent_vs_plain_max_mm": 6.52057182409983,
+  "bent_max_frac_of_length": 0.0019402773908408705,
+  "tail_pulled_max_section_angle_deg": 5.621535728837472,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "4 units",
+  "follow_chain_curve": true,
+  "units": 4,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.155148255397144,
+  "rest_curve_to_old_bones_max_mm": 13.229643546025676,
+  "rest_curve_to_tube_centre_mean_mm": 0.8229465705005066,
+  "rest_curve_to_tube_centre_max_mm": 1.6387690480775543,
+  "bent_vs_plain_mean_mm": 2.1918693728511425,
+  "bent_vs_plain_max_mm": 6.52057182409983,
+  "bent_max_frac_of_length": 0.0019402773908408705,
+  "tail_pulled_max_section_angle_deg": 5.621535728837472,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "per bone",
+  "follow_chain_curve": false,
+  "units": 12,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.666250075373865,
+  "rest_curve_to_old_bones_max_mm": 12.191456644935872,
+  "rest_curve_to_tube_centre_mean_mm": 0.5447204974005718,
+  "rest_curve_to_tube_centre_max_mm": 1.4257748743034635,
+  "bent_vs_plain_mean_mm": 1.6410692360309795,
+  "bent_vs_plain_max_mm": 2.9270869408664923,
+  "bent_max_frac_of_length": 0.000870991189974794,
+  "tail_pulled_max_section_angle_deg": 24.929912108761435,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "s12",
+  "config": "per bone",
+  "follow_chain_curve": true,
+  "units": 12,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.666250075373865,
+  "rest_curve_to_old_bones_max_mm": 12.191456644935872,
+  "rest_curve_to_tube_centre_mean_mm": 0.5447204974005718,
+  "rest_curve_to_tube_centre_max_mm": 1.4257748743034635,
+  "bent_vs_plain_mean_mm": 1.6410692360309795,
+  "bent_vs_plain_max_mm": 2.9270869408664923,
+  "bent_max_frac_of_length": 0.000870991189974794,
+  "tail_pulled_max_section_angle_deg": 24.929912108761435,
+  "rest_section_angle_deg": 2.4757838050509373
+ },
+ {
+  "rig": "tentacle",
+  "config": "1 unit",
+  "follow_chain_curve": false,
+  "units": 1,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 47.838660698598105,
+  "rest_curve_to_old_bones_max_mm": 89.61271094678843,
+  "bent_vs_plain_mean_mm": 38.1716886460562,
+  "bent_vs_plain_max_mm": 74.93361303819292,
+  "bent_max_frac_of_length": 0.050766100513139886
+ },
+ {
+  "rig": "tentacle",
+  "config": "1 unit",
+  "follow_chain_curve": true,
+  "units": 1,
+  "ease": [
+   [
+    1.7,
+    1.7
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 16.83697946161709,
+  "rest_curve_to_old_bones_max_mm": 37.91287493236822,
+  "bent_vs_plain_mean_mm": 8.51946764247505,
+  "bent_vs_plain_max_mm": 23.826015466741495,
+  "bent_max_frac_of_length": 0.016141673235424092
+ },
+ {
+  "rig": "tentacle",
+  "config": "2 units",
+  "follow_chain_curve": false,
+  "units": 2,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 25.0379019229016,
+  "rest_curve_to_old_bones_max_mm": 52.82654944762759,
+  "bent_vs_plain_mean_mm": 4.6093022070542915,
+  "bent_vs_plain_max_mm": 12.00380288859501,
+  "bent_max_frac_of_length": 0.008132348611987188
+ },
+ {
+  "rig": "tentacle",
+  "config": "2 units",
+  "follow_chain_curve": true,
+  "units": 2,
+  "ease": [
+   [
+    0.95,
+    1.75
+   ],
+   [
+    1.0,
+    1.7
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 6.758740502943227,
+  "rest_curve_to_old_bones_max_mm": 27.837546271402374,
+  "bent_vs_plain_mean_mm": 4.1877093047881075,
+  "bent_vs_plain_max_mm": 14.104193203010174,
+  "bent_max_frac_of_length": 0.009555323182345594
+ },
+ {
+  "rig": "tentacle",
+  "config": "3 units",
+  "follow_chain_curve": false,
+  "units": 3,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 7.636577971791975,
+  "rest_curve_to_old_bones_max_mm": 20.953122797008263,
+  "bent_vs_plain_mean_mm": 2.789841854995584,
+  "bent_vs_plain_max_mm": 7.3314883815037115,
+  "bent_max_frac_of_length": 0.004966944218966629
+ },
+ {
+  "rig": "tentacle",
+  "config": "3 units",
+  "follow_chain_curve": true,
+  "units": 3,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 7.636577971791975,
+  "rest_curve_to_old_bones_max_mm": 20.953122797008263,
+  "bent_vs_plain_mean_mm": 2.789841854995584,
+  "bent_vs_plain_max_mm": 7.3314883815037115,
+  "bent_max_frac_of_length": 0.004966944218966629
+ },
+ {
+  "rig": "tentacle",
+  "config": "per bone",
+  "follow_chain_curve": false,
+  "units": 6,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 8.002539400980917,
+  "rest_curve_to_old_bones_max_mm": 18.520415996083884,
+  "bent_vs_plain_mean_mm": 2.754387550539617,
+  "bent_vs_plain_max_mm": 5.469825028147246,
+  "bent_max_frac_of_length": 0.003705702633432071
+ },
+ {
+  "rig": "tentacle",
+  "config": "per bone",
+  "follow_chain_curve": true,
+  "units": 6,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 8.002539400980917,
+  "rest_curve_to_old_bones_max_mm": 18.520415996083884,
+  "bent_vs_plain_mean_mm": 2.754387550539617,
+  "bent_vs_plain_max_mm": 5.469825028147246,
+  "bent_max_frac_of_length": 0.003705702633432071
+ },
+ {
+  "rig": "tail",
+  "config": "1 unit",
+  "follow_chain_curve": false,
+  "units": 1,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 26.782928550276196,
+  "rest_curve_to_old_bones_max_mm": 54.881236408300154,
+  "bent_vs_plain_mean_mm": 10.329283923424306,
+  "bent_vs_plain_max_mm": 31.30541934062781,
+  "bent_max_frac_of_length": 0.04188797867264986
+ },
+ {
+  "rig": "tail",
+  "config": "1 unit",
+  "follow_chain_curve": true,
+  "units": 1,
+  "ease": [
+   [
+    1.15,
+    1.65
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 5.241303016434609,
+  "rest_curve_to_old_bones_max_mm": 16.220610281214498,
+  "bent_vs_plain_mean_mm": 9.364798530040918,
+  "bent_vs_plain_max_mm": 30.50934634848247,
+  "bent_max_frac_of_length": 0.04082279924943157
+ },
+ {
+  "rig": "tail",
+  "config": "2 units",
+  "follow_chain_curve": false,
+  "units": 2,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.550417069787901,
+  "rest_curve_to_old_bones_max_mm": 17.260018896408702,
+  "bent_vs_plain_mean_mm": 34.3232804022693,
+  "bent_vs_plain_max_mm": 76.45431820366323,
+  "bent_max_frac_of_length": 0.10229912001820216
+ },
+ {
+  "rig": "tail",
+  "config": "2 units",
+  "follow_chain_curve": true,
+  "units": 2,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.550417069787901,
+  "rest_curve_to_old_bones_max_mm": 17.260018896408702,
+  "bent_vs_plain_mean_mm": 34.3232804022693,
+  "bent_vs_plain_max_mm": 76.45431820366323,
+  "bent_max_frac_of_length": 0.10229912001820216
+ },
+ {
+  "rig": "tail",
+  "config": "per bone",
+  "follow_chain_curve": false,
+  "units": 5,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.275711732369489,
+  "rest_curve_to_old_bones_max_mm": 9.995068440730575,
+  "bent_vs_plain_mean_mm": 1.2921617496335176,
+  "bent_vs_plain_max_mm": 3.3108647694060216,
+  "bent_max_frac_of_length": 0.004430077468054321
+ },
+ {
+  "rig": "tail",
+  "config": "per bone",
+  "follow_chain_curve": true,
+  "units": 5,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 4.275711732369489,
+  "rest_curve_to_old_bones_max_mm": 9.995068440730575,
+  "bent_vs_plain_mean_mm": 1.2921617496335176,
+  "bent_vs_plain_max_mm": 3.3108647694060216,
+  "bent_max_frac_of_length": 0.004430077468054321
+ },
+ {
+  "rig": "snake",
+  "config": "1 unit",
+  "follow_chain_curve": false,
+  "units": 1,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 143.32738679440482,
+  "rest_curve_to_old_bones_max_mm": 326.3831832449218,
+  "bent_vs_plain_mean_mm": 65.0322819533378,
+  "bent_vs_plain_max_mm": 241.43599227086148,
+  "bent_max_frac_of_length": 0.08408109530006799
+ },
+ {
+  "rig": "snake",
+  "config": "1 unit",
+  "follow_chain_curve": true,
+  "units": 1,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 143.32738679440482,
+  "rest_curve_to_old_bones_max_mm": 326.3831832449218,
+  "bent_vs_plain_mean_mm": 65.0322819533378,
+  "bent_vs_plain_max_mm": 241.43599227086148,
+  "bent_max_frac_of_length": 0.08408109530006799
+ },
+ {
+  "rig": "snake",
+  "config": "2 units",
+  "follow_chain_curve": false,
+  "units": 2,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 108.24156329734863,
+  "rest_curve_to_old_bones_max_mm": 312.07615526033993,
+  "bent_vs_plain_mean_mm": 59.55027825716466,
+  "bent_vs_plain_max_mm": 150.1240106934867,
+  "bent_max_frac_of_length": 0.0522813153549471
+ },
+ {
+  "rig": "snake",
+  "config": "2 units",
+  "follow_chain_curve": true,
+  "units": 2,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 108.24156329734863,
+  "rest_curve_to_old_bones_max_mm": 312.07615526033993,
+  "bent_vs_plain_mean_mm": 59.55027825716466,
+  "bent_vs_plain_max_mm": 150.1240106934867,
+  "bent_max_frac_of_length": 0.0522813153549471
+ },
+ {
+  "rig": "snake",
+  "config": "4 units",
+  "follow_chain_curve": false,
+  "units": 4,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 29.892551433195624,
+  "rest_curve_to_old_bones_max_mm": 95.91924263044608,
+  "bent_vs_plain_mean_mm": 78.04688045809003,
+  "bent_vs_plain_max_mm": 151.8333828931121,
+  "bent_max_frac_of_length": 0.05287661138131068
+ },
+ {
+  "rig": "snake",
+  "config": "4 units",
+  "follow_chain_curve": true,
+  "units": 4,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 29.892551433195624,
+  "rest_curve_to_old_bones_max_mm": 95.91924263044608,
+  "bent_vs_plain_mean_mm": 78.04688045809003,
+  "bent_vs_plain_max_mm": 151.8333828931121,
+  "bent_max_frac_of_length": 0.05287661138131068
+ },
+ {
+  "rig": "snake",
+  "config": "per bone",
+  "follow_chain_curve": false,
+  "units": 14,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 15.887628657884491,
+  "rest_curve_to_old_bones_max_mm": 39.27621789157157,
+  "bent_vs_plain_mean_mm": 0.8001218972737026,
+  "bent_vs_plain_max_mm": 2.0473972107712375,
+  "bent_max_frac_of_length": 0.0007130146519447755
+ },
+ {
+  "rig": "snake",
+  "config": "per bone",
+  "follow_chain_curve": true,
+  "units": 14,
+  "ease": [
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ],
+  "rest_curve_to_old_bones_mean_mm": 15.887628657884491,
+  "rest_curve_to_old_bones_max_mm": 39.27621789157157,
+  "bent_vs_plain_mean_mm": 0.8001218972737026,
+  "bent_vs_plain_max_mm": 2.0473972107712375,
+  "bent_max_frac_of_length": 0.0007130146519447755
+ }
+]

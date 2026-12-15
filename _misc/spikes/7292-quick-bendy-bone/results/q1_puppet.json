@@ -1,0 +1,704 @@
+{
+ "plain biped (as the prototype expects)": {
+  "keys": [
+   "armature",
+   "engine",
+   "fk",
+   "format",
+   "frame",
+   "joints",
+   "limbs",
+   "mesh_follow",
+   "meshes",
+   "note",
+   "pins",
+   "roles",
+   "scenarios",
+   "size",
+   "solver",
+   "subject",
+   "translate"
+  ],
+  "joints": 30,
+  "guesses": [
+   [
+    "root",
+    "mixamorig:Hips (biggest of 1 deform roots)",
+    true
+   ],
+   [
+    "twist halves",
+    "0 merged: []",
+    false
+   ],
+   [
+    "chest",
+    "mixamorig:Spine2 (limb branches along the path: {'mixamorig:Hips': 2, 'mixamorig:Spine2': 2})",
+    false
+   ],
+   [
+    "hind carrier",
+    "mixamorig:Hips",
+    false
+   ],
+   [
+    "marker bones folded",
+    "{}",
+    false
+   ],
+   [
+    "branches",
+    "['mixamorig:Hips -> mixamorig:LeftUpLeg (limb, 5 segments)', 'mixamorig:Hips -> mixamorig:RightUpLeg (limb, 5 segments)', 'mixamorig:Spine2 ",
+    false
+   ],
+   [
+    "joint classes",
+    "{'end': ['mixamorig:LeftFoot', 'mixamorig:LeftHand', 'mixamorig:LeftToe_End', 'mixamorig:RightFoot', 'mixamorig:RightHand', 'mixamorig:Right",
+    false
+   ],
+   [
+    "pins",
+    "ground plane z=0 band 0.056 m, lowest vertex 0.000 m (on the ground); default pins ['foot:mixamorig:LeftToe_End', 'foot:mixamorig:RightToe_E",
+    false
+   ],
+   [
+    "size",
+    "longest dimension 1.854 m, height 1.854 m -> K 1.000, scale_m 1.298",
+    false
+   ]
+  ],
+  "error": null,
+  "map_json_size": 11564,
+  "raw_keys_sample": {
+   "format": 2,
+   "engine": 5,
+   "subject": 1,
+   "note": 57,
+   "armature": 16,
+   "meshes": 1,
+   "joints": 30,
+   "frame": 2,
+   "size": 5,
+   "mesh_follow": 25,
+   "fk": 24,
+   "limbs": 0,
+   "pins": 3,
+   "solver": 1,
+   "scenarios": 0,
+   "roles": 2,
+   "translate": 3
+  },
+  "joint_names": [
+   "mixamorig:Head",
+   "mixamorig:HeadTop_End",
+   "mixamorig:HeadTop_End.tip",
+   "mixamorig:Hips",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftForeArm",
+   "mixamorig:LeftHand",
+   "mixamorig:LeftHand.tip",
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftToeBase",
+   "mixamorig:LeftToe_End",
+   "mixamorig:LeftToe_End.tip",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:Neck",
+   "mixamorig:RightArm",
+   "mixamorig:RightFoot",
+   "mixamorig:RightForeArm",
+   "mixamorig:RightHand",
+   "mixamorig:RightHand.tip",
+   "mixamorig:RightLeg",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightToeBase",
+   "mixamorig:RightToe_End",
+   "mixamorig:RightToe_End.tip",
+   "mixamorig:RightUpLeg",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2"
+  ],
+  "limb_branches": [
+   [
+    "branches",
+    "['mixamorig:Hips -> mixamorig:LeftUpLeg (limb, 5 segments)', 'mixamorig:Hips -> mixamorig:RightUpLeg (limb, 5 segments)', 'mixamorig:Spine2 ",
+    false
+   ]
+  ],
+  "same_joint_names_as_plain": true,
+  "joints_only_here": [],
+  "joints_missing_here": []
+ },
+ "converted, one unit per bone (rig facts)": {
+  "result": "{'FINISHED'}",
+  "bones": 55,
+  "deform": 25,
+  "controls": 30
+ },
+ "converted, one unit per bone: automap on the deform bones as it reads them": {
+  "keys": [
+   "armature",
+   "engine",
+   "fk",
+   "format",
+   "frame",
+   "joints",
+   "limbs",
+   "mesh_follow",
+   "meshes",
+   "note",
+   "pins",
+   "roles",
+   "scenarios",
+   "size",
+   "solver",
+   "subject",
+   "translate"
+  ],
+  "joints": 49,
+  "guesses": [
+   [
+    "root",
+    "mixamorig:Spine2.bendy (biggest of 17 deform roots)",
+    false
+   ],
+   [
+    "twist halves",
+    "0 merged: []",
+    false
+   ],
+   [
+    "chest",
+    "none (no path joint with 2 limb branches): stages left to the kit",
+    false
+   ],
+   [
+    "hind carrier",
+    "None",
+    false
+   ],
+   [
+    "marker bones folded",
+    "{}",
+    false
+   ],
+   [
+    "branches",
+    "[]",
+    false
+   ],
+   [
+    "joint classes",
+    "{}",
+    false
+   ],
+   [
+    "pins",
+    "ground plane z=0 band 0.056 m, lowest vertex 0.000 m (on the ground); default pins []",
+    false
+   ],
+   [
+    "size",
+    "longest dimension 1.854 m, height 1.854 m -> K 1.000, scale_m 1.298",
+    false
+   ]
+  ],
+  "error": null,
+  "map_json_size": 10728,
+  "raw_keys_sample": {
+   "format": 2,
+   "engine": 5,
+   "subject": 1,
+   "note": 57,
+   "armature": 16,
+   "meshes": 1,
+   "joints": 49,
+   "frame": 2,
+   "size": 5,
+   "mesh_follow": 25,
+   "fk": 24,
+   "limbs": 0,
+   "pins": 3,
+   "solver": 0,
+   "scenarios": 0,
+   "roles": 0,
+   "translate": 3
+  },
+  "joint_names": [
+   "mixamorig:Head",
+   "mixamorig:Head.tip",
+   "mixamorig:HeadTop_End",
+   "mixamorig:HeadTop_End.tip",
+   "mixamorig:Hips",
+   "mixamorig:Hips.tip",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftArm.tip",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftFoot.tip",
+   "mixamorig:LeftForeArm",
+   "mixamorig:LeftForeArm.tip",
+   "mixamorig:LeftHand",
+   "mixamorig:LeftHand.tip",
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftLeg.tip",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftShoulder.tip",
+   "mixamorig:LeftToeBase",
+   "mixamorig:LeftToeBase.tip",
+   "mixamorig:LeftToe_End",
+   "mixamorig:LeftToe_End.tip",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:LeftUpLeg.tip",
+   "mixamorig:Neck",
+   "mixamorig:Neck.tip",
+   "mixamorig:RightArm",
+   "mixamorig:RightArm.tip",
+   "mixamorig:RightFoot",
+   "mixamorig:RightFoot.tip",
+   "mixamorig:RightForeArm",
+   "mixamorig:RightForeArm.tip",
+   "mixamorig:RightHand",
+   "mixamorig:RightHand.tip",
+   "mixamorig:RightLeg",
+   "mixamorig:RightLeg.tip",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightShoulder.tip",
+   "mixamorig:RightToeBase",
+   "mixamorig:RightToeBase.tip",
+   "mixamorig:RightToe_End",
+   "mixamorig:RightToe_End.tip",
+   "mixamorig:RightUpLeg",
+   "mixamorig:RightUpLeg.tip",
+   "mixamorig:Spine",
+   "mixamorig:Spine.tip",
+   "mixamorig:Spine1",
+   "mixamorig:Spine1.tip",
+   "mixamorig:Spine2"
+  ],
+  "limb_branches": [
+   [
+    "branches",
+    "[]",
+    false
+   ]
+  ],
+  "same_joint_names_as_plain": false,
+  "joints_only_here": [
+   "mixamorig:Head.tip",
+   "mixamorig:Hips.tip",
+   "mixamorig:LeftArm.tip",
+   "mixamorig:LeftFoot.tip",
+   "mixamorig:LeftForeArm.tip",
+   "mixamorig:LeftLeg.tip",
+   "mixamorig:LeftShoulder.tip",
+   "mixamorig:LeftToeBase.tip"
+  ],
+  "joints_missing_here": []
+ },
+ "converted, one unit per bone: deform-only hierarchy": {
+  "deform_roots": 17,
+  "max_children": 8
+ },
+ "converted, one unit per bone (proxy facts)": {
+  "proxy_bones": 25,
+  "proxy_roots": 1
+ },
+ "converted, one unit per bone: automap on a proxy made from the controls (units only: ordinary bones such as the root are not in it)": {
+  "keys": [
+   "armature",
+   "engine",
+   "fk",
+   "format",
+   "frame",
+   "joints",
+   "limbs",
+   "mesh_follow",
+   "meshes",
+   "note",
+   "pins",
+   "roles",
+   "scenarios",
+   "size",
+   "solver",
+   "subject",
+   "translate"
+  ],
+  "joints": 30,
+  "guesses": [
+   [
+    "root",
+    "mixamorig:Hips.bendy (biggest of 1 deform roots)",
+    true
+   ],
+   [
+    "twist halves",
+    "0 merged: []",
+    false
+   ],
+   [
+    "chest",
+    "mixamorig:Spine2.bendy (limb branches along the path: {'mixamorig:Hips.bendy': 2, 'mixamorig:Spine2.bendy': 2})",
+    false
+   ],
+   [
+    "hind carrier",
+    "mixamorig:Hips.bendy",
+    false
+   ],
+   [
+    "marker bones folded",
+    "{}",
+    false
+   ],
+   [
+    "branches",
+    "['mixamorig:Hips.bendy -> mixamorig:LeftUpLeg.bendy (limb, 5 segments)', 'mixamorig:Hips.bendy -> mixamorig:RightUpLeg.bendy (limb, 5 segmen",
+    false
+   ],
+   [
+    "joint classes",
+    "{'end': ['mixamorig:LeftFoot.bendy', 'mixamorig:LeftHand.bendy', 'mixamorig:LeftToe_End.bendy', 'mixamorig:RightFoot.bendy', 'mixamorig:Righ",
+    false
+   ],
+   [
+    "pins",
+    "ground plane z=0 band 0.056 m, lowest vertex 0.000 m (on the ground); default pins ['foot:mixamorig:LeftToe_End.bendy', 'foot:mixamorig:Righ",
+    false
+   ],
+   [
+    "size",
+    "longest dimension 1.854 m, height 1.854 m -> K 1.000, scale_m 1.298",
+    false
+   ]
+  ],
+  "error": null,
+  "map_json_size": 13029,
+  "raw_keys_sample": {
+   "format": 2,
+   "engine": 5,
+   "subject": 1,
+   "note": 57,
+   "armature": 5,
+   "meshes": 1,
+   "joints": 30,
+   "frame": 2,
+   "size": 5,
+   "mesh_follow": 25,
+   "fk": 24,
+   "limbs": 0,
+   "pins": 3,
+   "solver": 1,
+   "scenarios": 0,
+   "roles": 2,
+   "translate": 3
+  },
+  "joint_names": [
+   "mixamorig:Head",
+   "mixamorig:HeadTop_End",
+   "mixamorig:HeadTop_End.tip",
+   "mixamorig:Hips",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftForeArm",
+   "mixamorig:LeftHand",
+   "mixamorig:LeftHand.tip",
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftToeBase",
+   "mixamorig:LeftToe_End",
+   "mixamorig:LeftToe_End.tip",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:Neck",
+   "mixamorig:RightArm",
+   "mixamorig:RightFoot",
+   "mixamorig:RightForeArm",
+   "mixamorig:RightHand",
+   "mixamorig:RightHand.tip",
+   "mixamorig:RightLeg",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightToeBase",
+   "mixamorig:RightToe_End",
+   "mixamorig:RightToe_End.tip",
+   "mixamorig:RightUpLeg",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2"
+  ],
+  "limb_branches": [
+   [
+    "branches",
+    "['mixamorig:Hips.bendy -> mixamorig:LeftUpLeg.bendy (limb, 5 segments)', 'mixamorig:Hips.bendy -> mixamorig:RightUpLeg.bendy (limb, 5 segmen",
+    false
+   ]
+  ],
+  "same_joint_names_as_plain": true,
+  "joints_only_here": [],
+  "joints_missing_here": []
+ },
+ "converted, one unit per chain (rig facts)": {
+  "result": "{'FINISHED'}",
+  "bones": 15,
+  "deform": 5,
+  "controls": 10
+ },
+ "converted, one unit per chain: automap on the deform bones as it reads them": {
+  "keys": [
+   "armature",
+   "engine",
+   "fk",
+   "format",
+   "frame",
+   "joints",
+   "limbs",
+   "mesh_follow",
+   "meshes",
+   "note",
+   "pins",
+   "roles",
+   "scenarios",
+   "size",
+   "solver",
+   "subject",
+   "translate"
+  ],
+  "joints": 9,
+  "guesses": [
+   [
+    "root",
+    "mixamorig:Hips.bendy (biggest of 3 deform roots)",
+    false
+   ],
+   [
+    "twist halves",
+    "0 merged: []",
+    false
+   ],
+   [
+    "chest",
+    "none (no path joint with 2 limb branches): stages left to the kit",
+    false
+   ],
+   [
+    "hind carrier",
+    "None",
+    false
+   ],
+   [
+    "marker bones folded",
+    "{}",
+    false
+   ],
+   [
+    "branches",
+    "[]",
+    false
+   ],
+   [
+    "joint classes",
+    "{}",
+    false
+   ],
+   [
+    "pins",
+    "ground plane z=0 band 0.056 m, lowest vertex 0.000 m (on the ground); default pins []",
+    false
+   ],
+   [
+    "size",
+    "longest dimension 1.854 m, height 1.854 m -> K 1.000, scale_m 1.298",
+    false
+   ]
+  ],
+  "error": null,
+  "map_json_size": 2763,
+  "raw_keys_sample": {
+   "format": 2,
+   "engine": 5,
+   "subject": 1,
+   "note": 57,
+   "armature": 16,
+   "meshes": 1,
+   "joints": 9,
+   "frame": 2,
+   "size": 5,
+   "mesh_follow": 5,
+   "fk": 4,
+   "limbs": 0,
+   "pins": 3,
+   "solver": 0,
+   "scenarios": 0,
+   "roles": 0,
+   "translate": 3
+  },
+  "joint_names": [
+   "mixamorig:Hips",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftShoulder.tip",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:LeftUpLeg.tip",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightShoulder.tip",
+   "mixamorig:RightUpLeg",
+   "mixamorig:RightUpLeg.tip"
+  ],
+  "limb_branches": [
+   [
+    "branches",
+    "[]",
+    false
+   ]
+  ],
+  "same_joint_names_as_plain": false,
+  "joints_only_here": [
+   "mixamorig:LeftShoulder.tip",
+   "mixamorig:LeftUpLeg.tip",
+   "mixamorig:RightShoulder.tip",
+   "mixamorig:RightUpLeg.tip"
+  ],
+  "joints_missing_here": [
+   "mixamorig:Head",
+   "mixamorig:HeadTop_End",
+   "mixamorig:HeadTop_End.tip",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftForeArm",
+   "mixamorig:LeftHand",
+   "mixamorig:LeftHand.tip"
+  ]
+ },
+ "converted, one unit per chain: deform-only hierarchy": {
+  "deform_roots": 3,
+  "max_children": 2
+ },
+ "converted, one unit per chain (proxy facts)": {
+  "proxy_bones": 5,
+  "proxy_roots": 1
+ },
+ "converted, one unit per chain: automap on a proxy made from the controls (units only: ordinary bones such as the root are not in it)": {
+  "keys": [
+   "armature",
+   "engine",
+   "fk",
+   "format",
+   "frame",
+   "joints",
+   "limbs",
+   "mesh_follow",
+   "meshes",
+   "note",
+   "pins",
+   "roles",
+   "scenarios",
+   "size",
+   "solver",
+   "subject",
+   "translate"
+  ],
+  "joints": 9,
+  "guesses": [
+   [
+    "root",
+    "mixamorig:Hips.bendy (biggest of 1 deform roots)",
+    true
+   ],
+   [
+    "twist halves",
+    "0 merged: []",
+    false
+   ],
+   [
+    "chest",
+    "none (no path joint with 2 limb branches): stages left to the kit",
+    false
+   ],
+   [
+    "hind carrier",
+    "None",
+    false
+   ],
+   [
+    "marker bones folded",
+    "{}",
+    false
+   ],
+   [
+    "branches",
+    "[]",
+    false
+   ],
+   [
+    "joint classes",
+    "{}",
+    false
+   ],
+   [
+    "pins",
+    "ground plane z=0 band 0.056 m, lowest vertex 0.000 m (on the ground); default pins []",
+    false
+   ],
+   [
+    "size",
+    "longest dimension 1.854 m, height 1.854 m -> K 1.000, scale_m 1.298",
+    false
+   ]
+  ],
+  "error": null,
+  "map_json_size": 2788,
+  "raw_keys_sample": {
+   "format": 2,
+   "engine": 5,
+   "subject": 1,
+   "note": 57,
+   "armature": 5,
+   "meshes": 1,
+   "joints": 9,
+   "frame": 2,
+   "size": 5,
+   "mesh_follow": 5,
+   "fk": 4,
+   "limbs": 0,
+   "pins": 3,
+   "solver": 0,
+   "scenarios": 0,
+   "roles": 0,
+   "translate": 3
+  },
+  "joint_names": [
+   "mixamorig:Hips",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftShoulder.tip",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:LeftUpLeg.tip",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightShoulder.tip",
+   "mixamorig:RightUpLeg",
+   "mixamorig:RightUpLeg.tip"
+  ],
+  "limb_branches": [
+   [
+    "branches",
+    "[]",
+    false
+   ]
+  ],
+  "same_joint_names_as_plain": false,
+  "joints_only_here": [
+   "mixamorig:LeftShoulder.tip",
+   "mixamorig:LeftUpLeg.tip",
+   "mixamorig:RightShoulder.tip",
+   "mixamorig:RightUpLeg.tip"
+  ],
+  "joints_missing_here": [
+   "mixamorig:Head",
+   "mixamorig:HeadTop_End",
+   "mixamorig:HeadTop_End.tip",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftForeArm",
+   "mixamorig:LeftHand",
+   "mixamorig:LeftHand.tip"
+  ]
+ }
+}

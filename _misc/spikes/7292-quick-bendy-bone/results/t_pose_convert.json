@@ -1,0 +1,88 @@
+{
+ "a_pose_selection": {
+  "edit_flags_selected_before": 2,
+  "stale_joint_flags_on_unselected_bones": [
+   "Tail.001"
+  ],
+  "pose_selected_before": [
+   "Tail.005",
+   "Tail.006"
+  ],
+  "result": "{'FINISHED'}",
+  "bones_after": [
+   "Tail.001",
+   "Tail.002",
+   "Tail.003",
+   "Tail.004",
+   "Tail.bendy",
+   "Tail.bendy.001",
+   "Tail.ctrl.001",
+   "Tail.ctrl.002",
+   "Tail.ctrl.003"
+  ],
+  "plain_bones_left": [
+   "Tail.001",
+   "Tail.002",
+   "Tail.003",
+   "Tail.004"
+  ],
+  "bendy": [
+   "Tail.bendy",
+   "Tail.bendy.001"
+  ],
+  "controls": [
+   "Tail.ctrl.001",
+   "Tail.ctrl.002",
+   "Tail.ctrl.003"
+  ],
+  "ok": true,
+  "bendy_heads_z": [
+   2.0,
+   2.5
+  ]
+ },
+ "b_pose_mirror": {
+  "result": "{'FINISHED'}",
+  "bendy": [
+   "forearm.bendy.L",
+   "forearm.bendy.R",
+   "hand.bendy.L",
+   "hand.bendy.R",
+   "upper_arm.bendy.L",
+   "upper_arm.bendy.R"
+  ],
+  "plain_left": [],
+  "ok": true
+ },
+ "b2_pose_no_mirror": {
+  "result": "{'FINISHED'}",
+  "bendy": [
+   "forearm.bendy.L",
+   "hand.bendy.L",
+   "upper_arm.bendy.L"
+  ],
+  "right_arm_untouched": true,
+  "ok": true
+ },
+ "c_edit_two_joints": {
+  "result": "{'FINISHED'}",
+  "plain_left": [
+   "Tail.001",
+   "Tail.005",
+   "Tail.006"
+  ],
+  "bendy": [
+   "Tail.bendy",
+   "Tail.bendy.001",
+   "Tail.bendy.002"
+  ],
+  "note": "Tail.002 has both joints selected but not the bone flag: it is converted too (Blender's own selection rule), Tail.001 stays",
+  "ok": true
+ },
+ "d_pose_nothing_selected": {
+  "result": "RuntimeError: Error: Select the bones of a chain first",
+  "unchanged": true,
+  "ok": true
+ },
+ "all_ok": true
+}

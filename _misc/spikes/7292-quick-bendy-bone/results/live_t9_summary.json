@@ -1,0 +1,51 @@
+{
+ "runs": [
+  {
+   "run": 1,
+   "result": "crashed",
+   "note": "Python-called Undo right after the operator ended in Edit Mode: access violation in pose evaluation (BKE_pose_eval_bone)"
+  },
+  {
+   "run": 2,
+   "result": "test script error (selection property name), window closed itself",
+   "note": "no product fault"
+  },
+  {
+   "run": 3,
+   "result": "crashed",
+   "note": "real Ctrl+Z key press, operator ended in Edit Mode: access violation in the dependency graph (bone_get_indexed)"
+  },
+  {
+   "run": 4,
+   "result": "crashed",
+   "note": "real Ctrl+Z key press, operator ended in Pose Mode: same crash"
+  }
+ ],
+ "checks_last_run": [
+  {
+   "ok": true,
+   "name": "operator ran from the window"
+  },
+  {
+   "ok": true,
+   "name": "3 units: 4 controls + 3 bendy bones, 3 Stretch To, groups merged"
+  },
+  {
+   "ok": true,
+   "name": "the mesh bends in Pose Mode with the controls moved"
+  },
+  {
+   "ok": true,
+   "name": "sidebar slider sets the selected bendy bone's segments"
+  }
+ ],
+ "screens": [
+  "t9_01_edit_chain_selected.png",
+  "t9_02_armature_menu.png",
+  "t9_03_converted_edit_mode_redo_panel.png",
+  "t9_04_pose_mode_controls_moved_sidebar.png",
+  "t9_05_pose_menu.png"
+ ],
+ "undo_in_window": "crashed three times (runs 1, 3, 4)",
+ "undo_headless": "passes (results/t5_undo.json)"
+}

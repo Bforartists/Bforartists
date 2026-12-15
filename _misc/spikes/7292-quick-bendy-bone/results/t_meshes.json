@@ -1,0 +1,155 @@
+[
+ {
+  "mesh": "tentacle",
+  "config": "1 unit",
+  "bones_plain": 6,
+  "units": 1,
+  "length_m": 1.4760561138391495,
+  "rest_disp_max_m": 2.682209014892578e-06,
+  "bent_vs_plain_mean_m": 0.00851946764247505,
+  "bent_vs_plain_p95_m": 0.0211794457599513,
+  "bent_vs_plain_max_m": 0.023826015466741495,
+  "max_frac_of_length": 0.016141673235424092,
+  "finite": true,
+  "segments": [
+   32
+  ]
+ },
+ {
+  "mesh": "tentacle",
+  "config": "3 units",
+  "bones_plain": 6,
+  "units": 3,
+  "length_m": 1.4760561138391495,
+  "rest_disp_max_m": 7.152557373046875e-07,
+  "bent_vs_plain_mean_m": 0.0028022239365669216,
+  "bent_vs_plain_p95_m": 0.005725230162063879,
+  "bent_vs_plain_max_m": 0.007303997133544706,
+  "max_frac_of_length": 0.004948319420287734,
+  "finite": true,
+  "segments": [
+   15,
+   15,
+   16
+  ]
+ },
+ {
+  "mesh": "tentacle",
+  "config": "per bone",
+  "bones_plain": 6,
+  "units": 6,
+  "length_m": 1.4760561138391495,
+  "rest_disp_max_m": 3.5762786865234375e-07,
+  "bent_vs_plain_mean_m": 0.0027884975648260557,
+  "bent_vs_plain_p95_m": 0.005422137065715281,
+  "bent_vs_plain_max_m": 0.005491996455645379,
+  "max_frac_of_length": 0.003720723354724615,
+  "finite": true,
+  "segments": [
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "mesh": "tail",
+  "config": "1 unit",
+  "bones_plain": 5,
+  "units": 1,
+  "length_m": 0.7473604679107666,
+  "rest_disp_max_m": 2.086162567138672e-07,
+  "bent_vs_plain_mean_m": 0.009240951152422771,
+  "bent_vs_plain_p95_m": 0.025343711498623217,
+  "bent_vs_plain_max_m": 0.03040704195443452,
+  "max_frac_of_length": 0.0406859116316881,
+  "finite": true,
+  "segments": [
+   12
+  ]
+ },
+ {
+  "mesh": "tail",
+  "config": "per bone",
+  "bones_plain": 5,
+  "units": 5,
+  "length_m": 0.7473604679107666,
+  "rest_disp_max_m": 2.086162567138672e-07,
+  "bent_vs_plain_mean_m": 0.0013441175123618983,
+  "bent_vs_plain_p95_m": 0.002949039652554589,
+  "bent_vs_plain_max_m": 0.003627086151268495,
+  "max_frac_of_length": 0.004853195087248798,
+  "finite": true,
+  "segments": [
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ {
+  "mesh": "snake",
+  "config": "1 unit",
+  "bones_plain": 14,
+  "units": 1,
+  "length_m": 2.8714658319950104,
+  "rest_disp_max_m": 1.7881393432617188e-07,
+  "bent_vs_plain_mean_m": 0.06501730351048034,
+  "bent_vs_plain_p95_m": 0.21128410890011928,
+  "bent_vs_plain_max_m": 0.2414359922708615,
+  "max_frac_of_length": 0.08408109530006799,
+  "finite": true,
+  "segments": [
+   15
+  ]
+ },
+ {
+  "mesh": "snake",
+  "config": "2 units",
+  "bones_plain": 14,
+  "units": 2,
+  "length_m": 2.8714658319950104,
+  "rest_disp_max_m": 8.754432201385498e-07,
+  "bent_vs_plain_mean_m": 0.055872018830551984,
+  "bent_vs_plain_p95_m": 0.1316373187019803,
+  "bent_vs_plain_max_m": 0.14968233404342016,
+  "max_frac_of_length": 0.05212749961207975,
+  "finite": true,
+  "segments": [
+   10,
+   13
+  ]
+ },
+ {
+  "mesh": "snake",
+  "config": "per bone",
+  "bones_plain": 14,
+  "units": 14,
+  "length_m": 2.8714658319950104,
+  "rest_disp_max_m": 1.1920928955078125e-07,
+  "bent_vs_plain_mean_m": 0.0008083392085613094,
+  "bent_vs_plain_p95_m": 0.0016466075956050965,
+  "bent_vs_plain_max_m": 0.0020707554633316977,
+  "max_frac_of_length": 0.0007211492612095605,
+  "finite": true,
+  "segments": [
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ]
+ }
+]

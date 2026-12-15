@@ -1,0 +1,128 @@
+[
+ {
+  "radius": 0.1,
+  "segments": 2,
+  "max_section_angle_deg": 0.4770482665949988,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.03767332350140316,
+  "min_section_radius_ratio": 0.9623171328681501,
+  "unit_over_radius": 10.0
+ },
+ {
+  "radius": 0.1,
+  "segments": 4,
+  "max_section_angle_deg": 0.45865866916234077,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.00982661243469336,
+  "min_section_radius_ratio": 0.9903965761775663,
+  "unit_over_radius": 10.0
+ },
+ {
+  "radius": 0.1,
+  "segments": 8,
+  "max_section_angle_deg": 0.4570719623179835,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.0026326191457425375,
+  "min_section_radius_ratio": 0.9975597424157606,
+  "unit_over_radius": 10.0
+ },
+ {
+  "radius": 0.1,
+  "segments": 10,
+  "max_section_angle_deg": 0.4561702154836941,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.0017438832701571457,
+  "min_section_radius_ratio": 0.9984394120317548,
+  "unit_over_radius": 10.0
+ },
+ {
+  "radius": 0.1,
+  "segments": 16,
+  "max_section_angle_deg": 0.45606013748274116,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.0007880448004399058,
+  "min_section_radius_ratio": 0.9993892470191557,
+  "unit_over_radius": 10.0
+ },
+ {
+  "radius": 0.1,
+  "segments": 25,
+  "max_section_angle_deg": 0.45617359239709915,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.00042612405542340507,
+  "min_section_radius_ratio": 0.9997494062309736,
+  "unit_over_radius": 10.0
+ },
+ {
+  "radius": 0.1,
+  "segments": 32,
+  "max_section_angle_deg": 0.4559733379347645,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.0003241644099340077,
+  "min_section_radius_ratio": 0.9998473826538419,
+  "unit_over_radius": 10.0
+ },
+ {
+  "radius": 0.04,
+  "segments": 2,
+  "max_section_angle_deg": 0.4770382144628778,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.03767332672136991,
+  "min_section_radius_ratio": 0.9623169952666993,
+  "unit_over_radius": 25.0
+ },
+ {
+  "radius": 0.04,
+  "segments": 4,
+  "max_section_angle_deg": 0.4586519328589813,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.009826611703714912,
+  "min_section_radius_ratio": 0.9903965587127589,
+  "unit_over_radius": 25.0
+ },
+ {
+  "radius": 0.04,
+  "segments": 8,
+  "max_section_angle_deg": 0.45707423358769134,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.0026326198805215807,
+  "min_section_radius_ratio": 0.9975598095966215,
+  "unit_over_radius": 25.0
+ },
+ {
+  "radius": 0.04,
+  "segments": 10,
+  "max_section_angle_deg": 0.45615411792799365,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.0017438819491853946,
+  "min_section_radius_ratio": 0.9984393830748015,
+  "unit_over_radius": 25.0
+ },
+ {
+  "radius": 0.04,
+  "segments": 16,
+  "max_section_angle_deg": 0.45606749176175554,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.0007880471303349524,
+  "min_section_radius_ratio": 0.9993892673751152,
+  "unit_over_radius": 25.0
+ },
+ {
+  "radius": 0.04,
+  "segments": 25,
+  "max_section_angle_deg": 0.4561675309080158,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.00042612728357506365,
+  "min_section_radius_ratio": 0.9997495760434011,
+  "unit_over_radius": 25.0
+ },
+ {
+  "radius": 0.04,
+  "segments": 32,
+  "max_section_angle_deg": 0.4559828711797779,
+  "ideal_deg": 0.45226130653266333,
+  "centre_dev_max_m": 0.00032416425905009864,
+  "min_section_radius_ratio": 0.9998471750588628,
+  "unit_over_radius": 25.0
+ }
+]

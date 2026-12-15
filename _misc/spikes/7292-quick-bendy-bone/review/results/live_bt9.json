@@ -1,0 +1,139 @@
+{
+ "tag": "bt9",
+ "checks": [
+  {
+   "name": "operator ran from the window",
+   "ok": true,
+   "result": "{'FINISHED'}",
+   "before": {
+    "bones": 12,
+    "cons": 0,
+    "groups": [
+     "Snake.001",
+     "Snake.002",
+     "Snake.003",
+     "Snake.004",
+     "Snake.005",
+     "Snake.006",
+     "Snake.007",
+     "Snake.008",
+     "Snake.009",
+     "Snake.010",
+     "Snake.011",
+     "Snake.012"
+    ]
+   },
+   "after": {
+    "bones": 7,
+    "cons": 3,
+    "groups": [
+     "Snake.bendy.001",
+     "Snake.bendy.002",
+     "Snake.bendy.003"
+    ]
+   }
+  },
+  {
+   "name": "3 units: 4 controls + 3 bendy bones, 3 Stretch To, groups merged",
+   "ok": true,
+   "bones": 7,
+   "cons": 3,
+   "groups": [
+    "Snake.bendy.001",
+    "Snake.bendy.002",
+    "Snake.bendy.003"
+   ]
+  },
+  {
+   "name": "the mesh bends in Pose Mode with the controls moved",
+   "ok": true,
+   "max_move_m": 0.7100519761443138
+  },
+  {
+   "name": "sidebar slider sets the selected bendy bone's segments",
+   "ok": true,
+   "seg": 6
+  },
+  {
+   "name": "Ctrl+Z (real key presses) brings back the 12 plain bones, no constraints and the 12 vertex groups",
+   "ok": false,
+   "presses": 5,
+   "final": {
+    "bones": 7,
+    "cons": 3,
+    "groups": [
+     "Snake.bendy.001",
+     "Snake.bendy.002",
+     "Snake.bendy.003"
+    ],
+    "mode": "POSE"
+   }
+  }
+ ],
+ "backend": "VULKAN",
+ "blender": "5.4.0 Alpha",
+ "undo_presses": [
+  {
+   "bones": 7,
+   "cons": 3,
+   "groups": [
+    "Snake.bendy.001",
+    "Snake.bendy.002",
+    "Snake.bendy.003"
+   ],
+   "mode": "POSE"
+  },
+  {
+   "bones": 7,
+   "cons": 3,
+   "groups": [
+    "Snake.bendy.001",
+    "Snake.bendy.002",
+    "Snake.bendy.003"
+   ],
+   "mode": "POSE"
+  },
+  {
+   "bones": 7,
+   "cons": 3,
+   "groups": [
+    "Snake.bendy.001",
+    "Snake.bendy.002",
+    "Snake.bendy.003"
+   ],
+   "mode": "POSE"
+  },
+  {
+   "bones": 7,
+   "cons": 3,
+   "groups": [
+    "Snake.bendy.001",
+    "Snake.bendy.002",
+    "Snake.bendy.003"
+   ],
+   "mode": "POSE"
+  },
+  {
+   "bones": 7,
+   "cons": 3,
+   "groups": [
+    "Snake.bendy.001",
+    "Snake.bendy.002",
+    "Snake.bendy.003"
+   ],
+   "mode": "POSE"
+  }
+ ],
+ "redo_press": {
+  "bones": 7,
+  "cons": 3,
+  "groups": [
+   "Snake.bendy.001",
+   "Snake.bendy.002",
+   "Snake.bendy.003"
+  ],
+  "mode": "POSE"
+ },
+ "elapsed_s": 17.8,
+ "all_ok": false
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "test": "T1",
+  "what": "rest: mesh stays where it was (160 option runs, 8 mesh runs, 6 remove runs)",
+  "ok": true,
+  "number": "max 2.7e-06 m"
+ },
+ {
+  "test": "T2",
+  "what": "bend: no kink at unit borders (section angle at borders <= plain chain; control position gap)",
+  "ok": true,
+  "number": "gap max 1.9e-07 m; 0 of 22 cases above plain at borders"
+ },
+ {
+  "test": "T3",
+  "what": "stretch: tip follows the pulled control (off: it does not)",
+  "ok": true,
+  "number": "on 2.5e-07 m, off 0.640 m"
+ },
+ {
+  "test": "T4",
+  "what": "options: every combination runs, counts as documented",
+  "ok": true,
+  "number": "160 runs, 0 fails"
+ },
+ {
+  "test": "T5",
+  "what": "undo / redo: one step restores everything (full dump)",
+  "ok": true,
+  "number": "7 scenarios, differences after undo: none"
+ },
+ {
+  "test": "T6",
+  "what": "remove: plain chain back, rest unchanged, nothing left over",
+  "ok": true,
+  "number": "rest max 9.5e-07 m"
+ },
+ {
+  "test": "T7",
+  "what": "plain Blender reads a converted file, add-on absent",
+  "ok": true,
+  "number": "max diff 0.0e+00 m on 3 files"
+ },
+ {
+  "test": "T8",
+  "what": "register / unregister twice, nothing left",
+  "ok": true,
+  "number": "clean"
+ },
+ {
+  "test": "Keys",
+  "what": "Per Bone moves the F-curves: nothing left on old names, old joints stay on a bone head, mesh at keyed frames",
+  "ok": true,
+  "number": "10 runs; joints max 0.0010 mm; mesh after vs before max 38.2 mm (keys not moved: up to 1526 mm)"
+ },
+ {
+  "test": "Keys",
+  "what": "merged units warn and name the bones",
+  "ok": true,
+  "number": "Units One / Number 3 warn, Per Bone reports the move"
+ },
+ {
+  "test": "Pose",
+  "what": "Convert in Pose Mode uses the pose selection; pose mirror; refuses without selection",
+  "ok": true,
+  "number": "4 cases"
+ },
+ {
+  "test": "Remove",
+  "what": "unit goes when its bendy bone or both its controls are selected; one control removes nothing",
+  "ok": true,
+  "number": "18 cases, Edit and Pose Mode"
+ },
+ {
+  "test": "Edit",
+  "what": "sidebar rows + Copy to Selected (one undo step), Grow from bone / control",
+  "ok": true,
+  "number": "Edit and Pose Mode"
+ },
+ {
+  "test": "Curve",
+  "what": "Follow Chain Curve: s12 2 units drawn curve to the old chain (mean mm, off to on)",
+  "ok": true,
+  "number": "51.0 to 11.0 mm; max 112.2 to 28.6"
+ },
+ {
+  "test": "Curve",
+  "what": "a straight chain is not changed by the fit",
+  "ok": true,
+  "number": "identical bent results on 3 configs"
+ },
+ {
+  "test": "Curve",
+  "what": "the fit never makes the drawn curve worse (mean to old chain, tolerance 0.5 mm)",
+  "ok": true,
+  "number": "worse in: none"
+ }
+]
