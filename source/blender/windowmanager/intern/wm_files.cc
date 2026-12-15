@@ -5755,8 +5755,9 @@ void WM_OT_drop_blend_file(wmOperatorType *ot)
       .default_value(true)
       .skip_save();
 
-  /* Keep for API compatibility with the old Python operator. */
-  wm_open_mainfile_def_property_use_scripts(ot);
+  /* BFA - use_scripts is never read here, it only keeps the API of the old Python operator.
+   * It is defined once, above (skip_save, default true): Blender's shared
+   * wm_open_mainfile_def_property_use_scripts() would define it a second time. */
 }
 
 /** \} */
