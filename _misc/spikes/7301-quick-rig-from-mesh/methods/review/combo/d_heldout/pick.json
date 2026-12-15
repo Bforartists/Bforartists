@@ -1,0 +1,42 @@
+{
+ "giraffe": {
+  "method": "m1",
+  "why": "ends m1 6, m3 6, limit 16",
+  "time_s_excluding_classifier": 1.221676799992565
+ },
+ "gingerbread": {
+  "method": "m3",
+  "why": "ends m1 98, m3 4, limit 12",
+  "time_s_excluding_classifier": 0.5690551000079722
+ },
+ "palm_tree": {
+  "method": "m3",
+  "why": "ends m1 591, m3 8, limit 20",
+  "time_s_excluding_classifier": 2.384246499997971
+ },
+ "squid": {
+  "method": "m3",
+  "why": "ends m1 58, m3 11, limit 26",
+  "time_s_excluding_classifier": 2.1687069999970845
+ },
+ "bicycle_frame": {
+  "method": "m3",
+  "why": "ends m1 21, m3 5, limit 14",
+  "time_s_excluding_classifier": 1.209580900002038
+ },
+ "wrench": {
+  "method": "m1",
+  "why": "ends m1 2, m3 2, limit 8",
+  "time_s_excluding_classifier": 0.5735572000048705
+ },
+ "dragon": {
+  "method": "m3",
+  "why": "ends m1 1867, m3 11, limit 26",
+  "time_s_excluding_classifier": 10.574373099996592
+ },
+ "boot_open": {
+  "method": "m1",
+  "why": "ends m1 2, m3 2, limit 8",
+  "time_s_excluding_classifier": 0.47050940000190167
+ }
+}

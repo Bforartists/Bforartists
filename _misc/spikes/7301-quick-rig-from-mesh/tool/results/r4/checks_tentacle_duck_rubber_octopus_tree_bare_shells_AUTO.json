@@ -1,0 +1,67 @@
+{
+ "register_twice": true,
+ "tentacle": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 0.48650269999779994,
+  "changed_by_run": true,
+  "second_run": "refused: Error: tentacle already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ },
+ "duck_rubber": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 0.6860273999991477,
+  "changed_by_run": true,
+  "second_run": "refused: Error: duck_rubber already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ },
+ "octopus": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 1.5458988999962457,
+  "changed_by_run": true,
+  "second_run": "refused: Error: octopus already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ },
+ "tree_bare_shells": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 2.6528648999956204,
+  "changed_by_run": true,
+  "second_run": "refused: Error: tree_bare_shells_trunk already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ }
+}

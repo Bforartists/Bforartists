@@ -1,0 +1,39 @@
+{
+ "file": "tree_bare_rig",
+ "chain": "limb.D",
+ "bones_in_chain": 10,
+ "chain_length_m": 1.5266963243484497,
+ "tip_vertices": 177,
+ "plain_tip_follow": 0.5480225988700564,
+ "plain_tip_mean_move_m": 0.07259024327416609,
+ "plain_pose_reset_ok": true,
+ "convert": [
+  "FINISHED"
+ ],
+ "mode_after": "POSE",
+ "rest_max_move_m": 9.5367431640625e-07,
+ "rest_max_move_pct_chain": 6.24665364811991e-05,
+ "bones_after": [
+  [
+   "limb.D.ctrl.001",
+   1
+  ],
+  [
+   "limb.D.ctrl.002",
+   1
+  ],
+  [
+   "limb.D.bendy",
+   32
+  ]
+ ],
+ "controls": [
+  "limb.D.ctrl.001",
+  "limb.D.ctrl.002"
+ ],
+ "tip_control": "limb.D.ctrl.002",
+ "bendy_tip_follow": 1.0,
+ "bendy_tip_mean_move_m": 0.22571022051623194,
+ "offset_m": 0.22900444865226743,
+ "far_vertices_moved": 0
+}

@@ -1,0 +1,49 @@
+{
+ "times": [
+  0.2030014000047231
+ ],
+ "median_s": 0.2030014000047231,
+ "node_counts": [
+  71
+ ],
+ "steps": [
+  {
+   "build": 0.007037900002615061,
+   "contract": 0.01056090000201948,
+   "extract": 0.17902440000034403,
+   "prune_join": 0.0034440999952494167,
+   "total": 0.200067300000228
+  }
+ ],
+ "peak_mb_process": 259.743744,
+ "params": {
+  "max_iter": 1
+ },
+ "info": {
+  "vertices": 7002,
+  "triangles": 14000,
+  "contract_steps": 1,
+  "cg_total": 4,
+  "nodes_after_faces": 71,
+  "nodes_before_prune": 71,
+  "removed_by_prune": 0,
+  "joins": 0,
+  "spur_ratios": [
+   6.62,
+   6.67,
+   6.77,
+   6.8,
+   6.83,
+   6.89,
+   6.97,
+   7.01,
+   7.02
+  ],
+  "area_log": [
+   0,
+   0.9978088450901732,
+   4
+  ],
+  "nodes_final": 71
+ }
+}

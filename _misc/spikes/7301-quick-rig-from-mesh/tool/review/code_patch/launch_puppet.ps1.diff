@@ -1,0 +1,19 @@
+--- a/launch_puppet.ps1
++++ b/launch_puppet.ps1
+@@ -4,7 +4,8 @@
+ #   add -DryRun to only print what would start.
+ # It is a thin wrapper: the Puppet Pose launcher (v6.5, read-only, in wp_d_puppet) does the work: fresh working copy, own settings folder,
+ # `-Map auto` (the automatic map from the bones and the mesh), `-Priority` (the graceful-limits level solve). Nothing of yours is changed and no other process is touched.
+-param([ValidateSet("", "duck", "tree", "teddy", "octopus", "tentacle")][string]$Rig = "", [string]$Blend = "", [string]$Armature = "", [switch]$DryRun)
++#   Review patch: -SelfTestSeconds N is passed to the Puppet Pose launcher (its own test flag: the window takes a screenshot and quits after N seconds).
++param([ValidateSet("", "duck", "tree", "teddy", "octopus", "tentacle")][string]$Rig = "", [string]$Blend = "", [string]$Armature = "", [switch]$DryRun, [double]$SelfTestSeconds = 0)
+ $ErrorActionPreference = "Stop"
+ $Work = $PSScriptRoot
+ $Puppet = if ($env:QR_PUPPET_LAUNCHER) { $env:QR_PUPPET_LAUNCHER } else { "<work>\wp_d_puppet\v6_5p_window\launch_user_window.ps1" }
+@@ -25,5 +26,6 @@
+ $p2 = @{ Blend = $Blend; Map = "auto"; Priority = $true; Label = $Label }
+ if ($Armature -ne "") { $p2["Armature"] = $Armature }
+ if ($DryRun) { $p2["DryRun"] = $true }
++if ($SelfTestSeconds -gt 0) { $p2["SelfTestSeconds"] = $SelfTestSeconds }
+ "calling: $Puppet " + (($p2.GetEnumerator() | ForEach-Object { "-" + $_.Key + " " + $_.Value }) -join " ")
+ & $Puppet @p2

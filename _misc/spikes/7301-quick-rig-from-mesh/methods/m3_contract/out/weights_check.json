@@ -1,0 +1,38 @@
+{
+ "tentacle": {
+  "same_chain": 1.0,
+  "mapped_is_nearest_node": 0.9939707149009475,
+  "vertices": 2322,
+  "nodes": 65
+ },
+ "glove_hand": {
+  "same_chain": 0.5781687325069972,
+  "mapped_is_nearest_node": 0.5873650539784087,
+  "vertices": 5002,
+  "nodes": 32
+ },
+ "teddy_biped": {
+  "same_chain": 0.5858047317560813,
+  "mapped_is_nearest_node": 0.6057980673108964,
+  "vertices": 6002,
+  "nodes": 24
+ },
+ "octopus": {
+  "same_chain": 0.7769208797486432,
+  "mapped_is_nearest_node": 0.6331048271922308,
+  "vertices": 7002,
+  "nodes": 137
+ },
+ "duck_rubber": {
+  "same_chain": 0.4260369815092454,
+  "mapped_is_nearest_node": 0.7053973013493253,
+  "vertices": 4002,
+  "nodes": 12
+ },
+ "balloon_dog": {
+  "same_chain": 0.8576188360728565,
+  "mapped_is_nearest_node": 0.6710350955131053,
+  "vertices": 4502,
+  "nodes": 74
+ }
+}

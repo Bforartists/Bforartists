@@ -1,0 +1,309 @@
+# Review: three centre-line methods compared (Quick Rig from Mesh, #7301, stage 1)
+
+Independent review of `m1_voxel` (voxel thinning), `m2_spheres` (inside spheres) and `m3_contract` (mesh contraction).
+Everything below was re-run from copies of the code in `code/`, headless in Bforartists, scored with a copy of the shared
+scorer. Numbers are measured unless marked "inferred" or "estimate".
+
+## 1. Verdict and recommendation
+
+**Recommendation for the next stage: build Quick Rig from Mesh on mesh contraction (m3), and add voxel thinning (m1) as a
+second path for fat, blob-like shapes, chosen per mesh. Drop the sphere method (m2).**
+In plain words: contraction is the only method that gives a clean line through flat things (a scarf, starfish arms,
+palm fronds, flower leaves), through trees made of separate tubes, through a desk lamp made of seven objects and
+through open meshes, and it makes the fewest, tidiest chains. It was good or usable after a small clean-up on 25 of
+the 28 test shapes. Its weak spot is fat side lobes on blobs: the rubber duck loses both wings at every Detail
+setting, the gingerbread man its head, and on thick shapes the joints drift (the cactus arms join the trunk 15 cm too
+high, the teddy's ears start at the neck). Voxel thinning is the
+opposite: it finds the duck's wings and the teddy's limbs where they belong, but it fills every flat part with hundreds
+of stray branches (scarf 1100 end points for 2, palm tree 591 for 8). Running both and keeping the voxel result only
+when it is not much bushier than the contraction result ("d" below) gave 20 good, 7 usable after clean-up and 1
+unusable of 28 shapes; the cleaner, cheaper version that decides from a thickness test before running anything ("a")
+gave 18 / 7 / 3. Neither handles a dragon's wing membranes, and both pick rules were tuned on few blob meshes.
+The sphere method lost on almost every class (16 of 28 unusable) and is the slowest. Remeshing first ("b") is not worth
+it: it breaks open meshes and spends 12 s decimating the tree.
+
+Status: **ready with warnings** for the next stage (graph to chains, Python prototype). Warnings: (1) contraction's
+joints on thick parts drift (cactus arms 1.5 to 1.8 trunk radii too high, glove thumb at the wrist, teddy ears at the
+neck), which the shared scorer does not see; (2) contraction
+joins unrelated objects into one graph; (3) its vertex-to-node map is not a usable skin (section 9); (4) the voxel
+path's duck result flips with a small triangulation change; (5) all defaults, both pick rules and my verdict rule were
+set with these meshes in view, and the eight new shapes are the only outside test.
+
+Verdict counts (a rigger's view: good = usable as it is; clean-up = usable after a few deletes, one joint moved or one short end bone added;
+unusable = a main part missing, joints badly wrong, or many deletes). Details and rule in section 4.
+
+| set | m1 voxel | m2 spheres | m3 contraction | b remesh + m3 | a classifier pick | d cross-check pick |
+|---|---|---|---|---|---|---|
+| 20 test meshes | 12 / 3 / 5 | 8 / 2 / 10 | 12 / 6 / 2 | 12 / 5 / 3 | 15 / 4 / 1 | 15 / 5 / 0 |
+| 8 held-out shapes | 3 / 0 / 5 | 2 / 0 / 6 | 3 / 4 / 1 | 5 / 1 / 2 | 3 / 3 / 2 | 5 / 2 / 1 |
+| all 28 | 15 / 3 / 10 | 10 / 2 / 16 | 15 / 10 / 3 | 17 / 6 / 5 | 18 / 7 / 3 | 20 / 7 / 1 |
+
+(good / clean-up / unusable. "d" was written after the held-out results of m1 and m3 had been seen, so its held-out
+row is not a clean test; "a" took its threshold from the 20 meshes only.)
+
+### Failure classes (holds or fails, with the number; ends = found / truth end points)
+
+| class | m1 voxel | m2 spheres | m3 contraction | b remesh + m3 |
+|---|---|---|---|---|
+| Blobs (duck, duck low poly, teddy, balloon dog) | holds: duck 4/4, low poly 4/4, teddy 5/7 (one ear), balloon 9/8. Fragile: duck wings lost in 1 of 3 re-triangulations | fails: duck 13/4 with one wing missing, low poly 28/4 | fails: duck and low poly 2/4 (no wings); teddy 7/7 with ears and head starting at the neck hub (clean-up); balloon holds 8/8 | fails as m3 on the duck (2/4); teddy 5/7 (ears missing) |
+| Flat sheets (starfish, scarf, flower leaves, glove palm; held-out gingerbread, palm, squid fins, dragon) | fails: starfish 78/5, scarf 1100/2, flower 4866/7, gingerbread 98/5, palm 591/8; glove palm holds 7/6 | fails: 121/5, 495/2, 427/7, 275/5, 711/8; glove 54/6 | holds: 5/5, 2/2, 8/7, palm 8/8, gingerbread 4/5 (head short), glove 6/6 (palm hub); fails: dragon membranes (coverage 0.70) | holds as m3 (6/5, 4/2, 8/7, 9/8); dragon fails |
+| Intersecting loose shells (tree_bare_shells, 28 shells) | topology holds (1 piece, coverage 1.00) but 74/29 ends: 45 stubs on the trunk | fails: 6 pieces, 167/29 | holds: 1 piece, 32/29, coverage 0.99 | holds: 29/29, coverage 0.94 |
+| Several rigid objects (lamp 7 objects, robot arm 3 blocks) | robot holds 3/2; lamp fails 164/2 (base disc and shade are sheets) | fails: lamp 116/2 in 5 pieces, robot 168/2 | holds: robot 2/2; lamp 9/2 (short stubs across hinges), coverage 0.98 | lamp 9/2, robot 4/2 |
+| Open meshes (tentacle_open, held-out boot_open) | holds: 4/2 (short fork at the open base), boot 2/2 | holds: 2/2, boot 3/2 | holds: 2/2; boot line runs up the back wall | **fails**: 163/2 and 72/2 (the remesh turns the open surface into a hollow wall) |
+| Dense (tree_bare_dense, 241k triangles) | holds: 38/29, 13.4 s, 1.2 GB | 40/29 but 6 pieces, 4.7 s | holds: 29/29, 25.3 s | 29/29, coverage 0.88, 15.3 s |
+| Re-triangulated (a third of the flat edges rotated, 7 meshes) | tubes hold; duck 4/4 -> 2/4; tree 43 -> 50 ends | tree 2 -> 7 pieces; others hold | tree coverage 0.88 -> 0.82, teddy 7/7 -> 5/7; tubes hold | holds: tree 29/29 and 0.94 both times |
+| Cycles (hose loop; held-out bicycle frame, wrench ring) | holds all three (bicycle: plus a clutter of stubs on the saddle) | hose holds; bicycle loops kept but saddle clutter, wrench fails | hose and bicycle hold; wrench ring collapses into lines inside the hole | holds all three |
+| Unrelated objects (duck and tentacle 0.3 m and 1 m apart, one call) | holds: 2 pieces | holds: 2 pieces | **joins them** into 1 piece | joins them |
+
+## 2. What was done
+
+1. Re-ran all three at their defaults on the 20 meshes, one Bforartists process per mesh and method, in sequence,
+   3 runs each (median time). Graphs are identical in all 3 runs. Scored with the shared scorer.
+2. Built 8 held-out shapes with ground truth (`heldout/build_heldout.py`: the mesh builder's helpers copied unchanged,
+   new shapes at the end): giraffe, gingerbread man (14 mm thick), palm tree with 7 fat fronds, squid (mantle, 2 thin
+   fins, 8 arms, 2 long tentacles), bicycle frame (2 closed loops), combination wrench (flat, ring end = a loop, open
+   jaw), dragon (body, 4 legs, 2 wings with 6 mm membranes on finger tubes), boot with an open top. All single shells;
+   the builder's checks: truth inside the mesh for 1391 of 1392 checked nodes, radius within 25 % on 702 of 714 checked nodes (5 more are end effects).
+   Pictures: `heldout/pics/`.
+3. Verdict per mesh and method from the pictures plus a fixed rule (section 4).
+4. Combinations, all with real runs: (b) contraction on a voxel-remeshed union; (a) a thickness classifier that picks
+   m1 or m3 per mesh; (d) a cross-check that runs m1 and m3 and picks by bushiness.
+5. Graph to chains on tree, duck, octopus, teddy.
+6. Claims: re-triangulation, two unrelated objects, m3 one-step ablation, m3 vertex-to-node map against simple
+   baselines, m1 memory, m2 snake and shells.
+
+Machine: 16 cores, shared: at the start 27 % CPU load from other programs (another review's short test windows ran
+during these runs). The 3 runs of each mesh differ by at most about 10 %.
+
+## 3. Holds: the records' numbers, re-run
+
+All scorer numbers of all three records reproduce exactly: 60 of 60 mesh-method pairs, largest difference in coverage,
+mean distance, ends, branches and pieces = 0. My times are lower than every record (the records were measured on a
+busier machine). Columns: coverage, ends found/truth, pieces; time in seconds, record / review median of 3.
+
+{{t1_rerun}}
+
+Held on the claims checked (record -> review):
+
+- m1 "one connected graph": 1 piece on all 20 meshes and all 8 held-out shapes; two unrelated objects 0.3 m and 1 m
+  apart stay 2 pieces (bridging is limited to 4 x the sum of the end radii). Memory: record 1.0 to 1.1 GB peak for
+  5.6 M voxels; review 1.11 GB (tree, 5.6 M voxels), 1.20 GB (dense tree, 5.4 M), 1.20 GB (flower, 6.0 M): about 10 %
+  higher than written, same order.
+- m2 "snake does not merge": ends 2/2, coverage 1.00, found-to-truth mean 0.00 and max 0.15 radius, so no link
+  crosses between passes. Shells: +5 pieces and +138 ends, exactly as written.
+- m3 ablation (one contraction step instead of 40): tree 0.99 (record 0.99), cactus 1.00 (1.00), teddy 0.64 (0.64),
+  flower 0.86 (0.86), balloon 0.83 (0.83), glove 0.80 (0.80), low poly duck 0.61 (0.61). Table in section 9.
+- m3 vertex-to-node "same chain" shares: tentacle 1.00, balloon 0.86, octopus 0.78, glove 0.58, teddy 0.59, duck 0.43
+  (record 1.00 / 0.86 / 0.78 / 0.58 / 0.58 / 0.43). The numbers hold; what they mean does not (section 9).
+- m3 "not stable under a change of triangulation": confirmed with a different re-triangulation (tree coverage 0.82,
+  teddy 5/7 ends).
+
+## 4. Per-mesh verdicts (what a rigger gets)
+
+Rule (`chains_verdict.py`, `verdicts.py`; the first version counted only far-away chains and was written before the
+numbers were read; after the first table the end-count term and the half-the-chains allowance for trees were added,
+because sheet fill lies inside a sheet's truth radius and was not counted): extra = the larger of
+(found chains that lie mostly more than one truth radius from the truth) and (found ends minus truth ends);
+misses = truth chains covered below 0.5. Good: no miss, extra at most 2, right number of pieces. Clean-up: no main
+part missing (minor parts: chains named ear, fin or head, i.e. ears, fins and the short head chain beyond the neck,
+such as the duck's beak or the cookie's head), extra at most 8 or half the truth chains, pieces off by at most 2.
+Unusable: anything else. I then looked at every picture (`compare/<mesh>.png`); where the picture disagreed with the
+rule I changed the verdict, marked with *, reasons below the tables. A pick column (a, d) takes the verdict of the
+method it picked.
+
+20 test meshes:
+
+{{t3_verdict_orig}}
+
+8 held-out shapes:
+
+{{t3_verdict_heldout}}
+
+Changed after looking at the picture:
+
+{{t3_overrides}}
+
+Measured on the held-out shapes (coverage, ends found/truth, pieces, median time in s):
+
+{{t2_heldout}}
+
+## 5. Changes: claims that do not hold or are overstated
+
+1. **m3, "the vertex-to-node map gives weights for free ... a good first skin on tubes and a poor one in fat parts".**
+   The map is worse than the simplest rule that needs no map: bind each vertex to the nearest node of the same graph.
+   Same-chain share, map / nearest node / nearest point on an edge: octopus 0.78 / 0.94 / 0.96, balloon dog
+   0.86 / 0.94 / 0.96, glove 0.58 / 0.79 / 0.87, teddy 0.59 / 0.75 / 0.88, duck 0.43 / 0.52 / 0.56; tentacle 1.00 for
+   all. So the map adds nothing a later skinning step would use. (Measure: nearest truth chain of the vertex against the
+   nearest truth chain of its node; crude at joints, the same for all columns.)
+2. **m3, joints on thick parts.** The record says the teddy gets all limbs (coverage 1.00, ends 7/7) and lists the
+   glove as "all 5 finger tips and the wrist end". Both hold as counts, but joints drift where the shape is thick:
+   cactus arm junctions at 0.66 and 0.89 m against the true 0.52 and 0.72 m (1.5 to 1.8 trunk radii); glove thumb
+   junction 3 cm below its true place (1.5 palm radii, at the wrist); teddy head and ears start at the neck hub (legs
+   and arms are right: legs at 0.138 m against 0.14). The shared scorer does not see joint placement; the record
+   mentions the straight lines in thick parts but not the junction offsets.
+3. **m3, "contraction only earns its time on blobs".** Holds for the numbers listed, but it also earns on the flower (a
+   tube-and-sheet mesh, not a blob: 0.86 -> 0.96) and costs on two meshes: one step is better on the lamp (6/2 ends
+   instead of 9/2) and the starfish (found-to-truth 0.09 instead of 0.29 radius).
+4. **m1, duck result.** The record's stability table shows the duck stable under re-triangulation (4/4 and 5/4). With
+   a different re-triangulation (edges rotated only where the surface is flat, seeds 5, 6, 7) the duck lost both wings
+   in 1 of 3 (seed 5: voxel 4.09 -> 3.78 mm, ends 2/4, coverage 0.73). The duck is the one blob where m1 beats m3, and
+   it sits near a threshold.
+5. **m1, "always one connected graph"**: holds at the default only. The record's own resolution test leaves the tree
+   in 8 pieces at a 750k-voxel budget and 2 at 1.5M (`m1_voxel/res/`).
+6. **m2, shells.** The record treats the extra pieces as a shells problem. The single-shell dense tree also falls into
+   6 pieces (record table +5, not discussed in the text) and the re-triangulated tree into 7: bridging fails on thin
+   twigs in general (cause inferred: the 40000-sample cap on 241k triangles; not checked).
+7. **m3 joins unrelated objects** ("not checked" in the record): duck and tentacle 1 m apart become one graph.
+8. **Scorer blind spots** (affect all records): coverage and end counts miss joint placement (point 2), and "spurious
+   length" misses sheet fill when the truth radius is the in-plane half width (m1 scarf: spurious 0.00 with 1100 ends).
+
+## 6. Defects the builders' tests did not show
+
+- Combination b on open meshes: voxel remesh of an open surface makes a closed hollow wall, and contraction of a wall
+  gives a net (tentacle_open 163/2 ends, boot_open 72/2). Any remesh-first design needs closed input or hole capping.
+- m3 on an open boot: the shaft line climbs the back wall to the open rim instead of running down the middle.
+- m3 on the wrench: the closed ring is replaced by four lines inside the hole (outside the mesh). Remeshing first (b)
+  fixes this one.
+- All methods fail on the dragon: membranes are sheets that m1 and m2 fill and that pull m3's wing lines into stars
+  across the membrane (coverage 0.70, 3 truth chains missed).
+- m2 time grows on re-triangulated input (duck 0.95 s median -> 4.5 s in one run; cause inferred: refinement samples on long triangles).
+
+## 7. Combination results (step 5)
+
+- **b, contraction on a voxel-remeshed union** (`code/combo_b/skeletonize.py`; voxel = thinnest thickness / 3, clamped
+  to diag / 3000 .. diag / 100, decimate to 24000 triangles, then m3 unchanged). What it fixes: triangulation
+  dependence (tree 29/29 and coverage 0.94 both plain and re-triangulated), the shell tree (29/29), the wrench ring.
+  What it does not fix: duck wings, the dragon. What it breaks: open meshes. Cost: the decimation of the
+  remeshed tree (986k quads at 2.4 mm) takes 12.3 s, the remesh itself 0.46 s (both already C++ in Blender, so a port
+  does not make them faster); flower 34 s and 3.6 GB at 0.21 mm. Counts 17 / 6 / 5 of 28. Not recommended.
+- **a, thickness classifier** (`classify_sheet.py`, `combo_pick.py`): 4000 surface samples, inward ray to the far wall
+  (thickness t), then 12 rays in the tangent plane from the middle of the wall; a sample is sheet-like when the shortest
+  of them is longer than t. Share of sheet-like samples above 0.03 -> m3, else m1. The threshold is the middle of the
+  gap between glove (0.020, m1 right) and starfish (0.043, m3 right) on the 20 meshes; it is thin. It picks the worse of the
+  two on the shell tree and the dense tree (m1 chosen, m3 better) and, held-out, on the bicycle (0.026 -> m1, saddle
+  clutter) and the wrench (0.123 -> m3, ring lost). Counts 18 / 7 / 3 of 28. Cost: about 52k ray casts (Python not timed separately; inferred well under
+  a second).
+- **d, cross-check**: run m1 and m3; take m3 when m1 has more than 2 x (m3 ends) + 4 ends, else m1. It picks the better of the two on
+  27 of 28 by verdict (dense tree: m1 picked, m3 was better; dragon: both fail), 20 / 7 / 1, but written after the held-out results had been seen. Margins on
+  the 20 are small: duck 4 against a limit of 8, shell tree 74 against 68. Cost: both methods always run.
+
+Which method each pick chose, with its reason:
+
+{{t9_picks}}
+
+Timing of combination b:
+
+{{t8_combo_b_time}}
+
+## 8. From graph to chains (step 6)
+
+Builder: split the graph at every node that is not a plain chain node (degree other than 2), simplify each piece with
+Douglas-Peucker to a tolerance of a fraction of the mean radius (0.25, 0.5, 1.0); one bone per segment left. The same
+builder on the truth graph gives the reference. "tiny" = pieces shorter than 2 mean radii (stubs a rigger deletes);
+jitter = median turn angle at plain chain nodes (on sparse graphs such as m3 and b this is mostly real bends between
+few nodes, not noise); junction error = truth branch point to nearest found branch point,
+in truth radii.
+
+{{t4_chains}}
+
+Reading it:
+- **m3 gives the fewest and tidiest chains**: on the tree the same 55 pieces as the truth graph, no stubs, 127 bones at
+  0.5 radius (truth graph 164); octopus 9 pieces (truth 9); teddy 8 (truth 9). Weak points: joints (tree median 3.3,
+  max 10 truth radii off, small in metres on thin twigs; the teddy's ears at the neck; the cactus arms 1.5 to 1.8 trunk
+  radii too high) and radius 12 to 17 % high (49 % of
+  tree nodes within 25 %). Its nodes are spaced 1.0 to 2.2 radii, close to a usable bone length already.
+- **m1 needs a cleaning pass before chains**: 22 stubs on the tree, nodes every 0.5 radius with about 10 degrees of
+  jitter, so 343 bones at 0.5 radius (twice the truth graph). Joints within about 1 radius, radius 0.92 (87 % within
+  25 %) because it is measured to the real surface.
+- **m2 is best on clean tubes** (tree: radius 0.98, all within 25 %, 192 bones, 1 stub) but clusters on blobs (duck:
+  23 pieces, 16 stubs) and has one tree joint 37 radii off.
+- Splitting at every branch point makes twice as many chains as an artist wants (tree truth graph 55 pieces against 28
+  artist chains, 164 against 80 bones): the next stage must run a chain through a junction (continue along the thicker
+  or straighter child) instead of cutting there. That holds for every method.
+
+## 9. Claim tables
+
+m3 one-step ablation (coverage, ends found/truth):
+
+{{t6_ablation}}
+
+m3 vertex-to-node map against baselines (share of vertices whose node lies on the vertex's own truth chain):
+
+{{t7_weights}}
+
+Re-triangulation (coverage, ends found/truth, pieces; plain -> re-triangulated):
+
+{{t5_retri}}
+
+## 10. Code reading
+
+- All three use only `bpy`, `bmesh`, `mathutils` and `numpy`; every `skeletonize.py` starts with a header (purpose,
+  connections, limits) and comments the non-obvious steps, as the track rules ask. No UI in these spikes, so the UI
+  conventions do not apply.
+- The records contain no local paths and no words about how the work was made. Two m3 run scripts hard-code an
+  absolute path to the meshes (code, not record; minor).
+- m1 limits bridging by distance (4 x sum of end radii), m3 joins every piece to the main piece whatever the distance:
+  for the tool, m3's join needs the same kind of limit (two selected unrelated objects should give two rigs).
+- m3 welds vertices closer than 1e-6 of the box diagonal before contraction, so UV-seam splits are welded; pieces that
+  only touch are joined by distance after contraction.
+- The m1 thinning (8 parity classes so the parallel removal equals a sequential one) was read, not proven; the graph
+  is one piece on all 28 shapes, which is consistent with it.
+- No patch was made: the defects found are design questions (join limit, joint placement, pick rule), not small bugs.
+
+## 11. Port cost of the recommendation (m3, plus m1 for blobs, plus a pick rule)
+
+What Blender already has in C++ (looked up in the source tree): BVH ray cast and nearest point (`BLI_kdopbvh.hh`,
+`BKE_bvhutils.hh`), KD tree (`BLI_kdtree_new.hh`), disjoint sets (`BLI_disjoint_set.hh`), heaps (`BLI_heap.hh`,
+`BLI_inplace_priority_queue.hh`), the cotangent weight used by the Laplacian Deform modifier
+(`cotangent_tri_weight_v3`, `MOD_laplaciandeform.cc`), a sparse solver wrapper over Eigen SparseLU
+(`intern/eigen`, `EIG_linear_solver_*`), voxel remesh and mesh-to-volume on OpenVDB (`BKE_mesh_remesh_voxel.hh`,
+`GEO_mesh_to_volume.hh`), collapse decimation (`bmesh_decimate_collapse.cc`).
+
+What must be written:
+- m3: per-step cotangent Laplacian with the hold weights and a matrix-free conjugate gradient (the system changes every
+  step, so a direct factorisation would be redone 40 times; the prototype needs 491 to 624 iterations in total), the
+  face-driven edge collapse with union-find, re-centring on the original vertices, radius, prune, join with a distance
+  limit (new). Roughly 600 to 800 lines (estimate).
+- m1: inside test (own ray parity as now, or OpenVDB mesh-to-volume: whether it handles open and overlapping shells like
+  the prototype's capping and union is to check), sparse tile grid, distance layers, simple-point thinning with a
+  26-neighbour lookup (precomputed 2^26-bit table, 8 MB, or the prototype's on-demand cache), graph, prune, bridge.
+  Roughly 1000 to 1300 lines (estimate).
+- Pick rule and chain builder: small.
+
+Speed (estimates, not measured; the Python numbers are measured):
+- m3: Python 0.03 to 2.1 s up to 30k triangles, 25.3 s on 241k (15.2 s contraction, 9.2 s edge collapse). In C++:
+  one sparse product on 120k vertices is about a million multiply-adds (about 1 ms), 624 of them plus 40 weight rebuilds
+  and a heap collapse: about 0.5 to 1.5 s for 241k triangles and about 0.1 to 0.3 s for the 30k tree.
+- m1: Python 12.4 s on the tree (5.6M voxels), 32 s on the flower. Time follows the voxel count, not the triangles; the
+  builder's estimate of 0.5 to 1.5 s single-threaded for 5.6M voxels is plausible (the thinning is parallel by class),
+  under 50 ms for duck-sized shapes.
+- With the cross-check (d) both run: about 1 to 3 s on the tree, inside "a few seconds" for 250k triangles, above the
+  1 s target for 30k when the shape is a fine tree. The classifier (a) runs one method only (tens of milliseconds for
+  the rays) but chose the worse method on 2 of the 8 new shapes and 2 of the 20.
+
+## 12. Not checked
+
+- Detail settings other than the defaults; rotation and scale stability (the records cover them).
+- A per-part classifier, an adaptive voxel size (idea c), m2's medial radius used to clean another graph (idea d's
+  other form); hole capping before the remesh of combination b.
+- Real production meshes (non-manifold, flipped normals, UV-seam splits, very large scenes); Blender (non-Bforartists).
+- C++ timings and memory (all port numbers are estimates); m1's thinning correctness beyond the results.
+- Whether a rigger agrees with my verdicts; the truth chains and the held-out truth were not reviewed by a rigger.
+- The cause of m2's pieces on the dense tree; licence or patent status of the published ideas.
+
+## 13. Files (relative to this folder)
+
+- `REVIEW.md` (this file), `review_text.txt` + `build_review.py` (assemble it), `make_tables.py`, `tables/`.
+- Re-run: `rerun.py` (harness: one method, N repetitions, median time, peak memory), `rerun_all.sh`, `run_bfa.sh`,
+  `run_phase2.sh`, `score.py` (copy of the shared scorer), `score_review.py`, `compare_builders.py`;
+  results `rerun/<m1|m2|m3>/<mesh>.skel.json` + `.time.json` + `scores.json`, `rerun/compare_builders.json`.
+- Code copies: `code/m1`, `code/m2`, `code/m3` (unchanged), `code/combo_b/skeletonize.py` (combination b).
+- Held-out: `heldout/build_heldout.py`, `heldout/meshlib.py` (copy), `heldout/out/` (8 `.blend`, truth `.skel.json`,
+  `manifest.json`, `checks.json`), `heldout/dump/`, `heldout/pics/`, `heldout/res/<m1|m2|m3>/`.
+- Combinations: `classify_sheet.py`, `combo_pick.py`, `combo/sheet_*.json`, `combo/{a,b,d}_{orig,heldout}/`.
+- Verdicts and chains: `chains_verdict.py`, `verdicts.py`, `overrides.json`, `verdicts.json`, `verdicts.md`,
+  `chains_measure.py`, `chains/chains_measure.json`.
+- Claims: `claim_two_objects.py`, `retri_test.py`, `claims_weights.py`, `claims/` (two objects, re-triangulation,
+  ablation, weights, `scripts/`).
+- Pictures: `draw_compare.py`, `montage.py`, `compare/<mesh>.png` (28 sheets: truth, m1, m2, m3, b, d; front, side,
+  top).

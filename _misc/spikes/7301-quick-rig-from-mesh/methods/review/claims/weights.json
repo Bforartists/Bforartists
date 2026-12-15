@@ -1,0 +1,98 @@
+{
+ "tentacle": {
+  "m1": {
+   "nearest_node": 1.0,
+   "nearest_edge_point": 1.0
+  },
+  "m2": {
+   "nearest_node": 1.0,
+   "nearest_edge_point": 1.0
+  },
+  "m3": {
+   "map": 1.0,
+   "map_is_nearest_node": 0.9939707149009475,
+   "nearest_node": 1.0,
+   "nearest_edge_point": 1.0
+  }
+ },
+ "balloon_dog": {
+  "m1": {
+   "nearest_node": 0.928031985784096,
+   "nearest_edge_point": 0.9655708573967126
+  },
+  "m2": {
+   "nearest_node": 0.9524655708573967,
+   "nearest_edge_point": 0.950244335850733
+  },
+  "m3": {
+   "map": 0.8576188360728565,
+   "map_is_nearest_node": 0.6710350955131053,
+   "nearest_node": 0.9375832963127498,
+   "nearest_edge_point": 0.9600177698800533
+  }
+ },
+ "octopus": {
+  "m1": {
+   "nearest_node": 0.9860039988574693,
+   "nearest_edge_point": 0.9880034275921166
+  },
+  "m2": {
+   "nearest_node": 0.9938588974578692,
+   "nearest_edge_point": 0.9932876321051128
+  },
+  "m3": {
+   "map": 0.7769208797486432,
+   "map_is_nearest_node": 0.6331048271922308,
+   "nearest_node": 0.9360182804912882,
+   "nearest_edge_point": 0.9550128534704371
+  }
+ },
+ "glove_hand": {
+  "m1": {
+   "nearest_node": 0.9602159136345462,
+   "nearest_edge_point": 0.9614154338264694
+  },
+  "m2": {
+   "nearest_node": 0.9722111155537785,
+   "nearest_edge_point": 0.9744102359056377
+  },
+  "m3": {
+   "map": 0.5781687325069972,
+   "map_is_nearest_node": 0.5873650539784087,
+   "nearest_node": 0.7906837265093962,
+   "nearest_edge_point": 0.8746501399440224
+  }
+ },
+ "teddy_biped": {
+  "m1": {
+   "nearest_node": 0.83188937020993,
+   "nearest_edge_point": 0.8417194268577141
+  },
+  "m2": {
+   "nearest_node": 0.7837387537487505,
+   "nearest_edge_point": 0.7947350883038987
+  },
+  "m3": {
+   "map": 0.5858047317560813,
+   "map_is_nearest_node": 0.6057980673108964,
+   "nearest_node": 0.7544151949350216,
+   "nearest_edge_point": 0.8773742085971343
+  }
+ },
+ "duck_rubber": {
+  "m1": {
+   "nearest_node": 0.8478260869565217,
+   "nearest_edge_point": 0.8628185907046477
+  },
+  "m2": {
+   "nearest_node": 0.6744127936031984,
+   "nearest_edge_point": 0.7138930534732634
+  },
+  "m3": {
+   "map": 0.4260369815092454,
+   "map_is_nearest_node": 0.7053973013493253,
+   "nearest_node": 0.5209895052473763,
+   "nearest_edge_point": 0.55872063968016
+  }
+ }
+}

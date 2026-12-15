@@ -1,0 +1,29 @@
+mushroom
+   blob voxel 0.0040 -> 8000 tris
+built mushroom               tris    8000  verts    4002  bbox [0.259, 0.259, 0.22]
+   t=0s
+trex
+   blob voxel 0.0060 -> 16000 tris
+built trex                   tris   16000  verts    8002  bbox [0.464, 2.058, 0.989]
+   t=1s
+bananas
+   blob voxel 0.0025 -> 12000 tris
+built bananas                tris   12000  verts    6002  bbox [0.221, 0.181, 0.208]
+   t=2s
+jellyfish
+   blob voxel 0.0024 -> 15998 tris
+built jellyfish              tris   15998  verts    8001  bbox [0.32, 0.32, 0.554]
+   t=3s
+chair
+built chair                  tris     384  verts     204  bbox [0.44, 0.46, 0.951]
+   t=3s
+trousers
+   blob voxel 0.0060 -> 12000 tris
+built trousers               tris   11372  verts    5768  bbox [0.358, 0.35, 0.994]
+   t=4s
+check mushroom               tris    8000 shells   1 wt True inside_fail 1/22 radius_fail 0/13 median 0.988
+check trex                   tris   16000 shells   1 wt True inside_fail 1/223 radius_fail 15/208 median 0.963
+check bananas                tris   12000 shells   1 wt True inside_fail 1/149 radius_fail 0/135 median 0.966
+check jellyfish              tris   15998 shells   1 wt True inside_fail 0/472 radius_fail 54/393 median 0.916
+check chair                  tris     384 shells   6 wt True inside_fail 12/177 radius_fail 36/159 median 0.916
+check trousers               tris   11372 shells   1 wt False inside_fail 0/85 radius_fail 0/77 median 0.991

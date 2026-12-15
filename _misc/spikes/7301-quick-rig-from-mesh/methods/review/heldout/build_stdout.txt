@@ -1,0 +1,53 @@
+giraffe
+   blob voxel 0.0048 -> 14000 tris
+built giraffe                tris   14000  verts    7002  bbox [0.23, 1.009, 1.524]
+   t=2s
+gingerbread
+   blob voxel 0.0018 -> 8000 tris
+built gingerbread            tris    8000  verts    4002  bbox [0.264, 0.014, 0.255]
+   t=2s
+palm_tree
+   blob voxel 0.0090 -> 20000 tris
+built palm_tree              tris   20000  verts   10002  bbox [2.672, 2.628, 2.938]
+   t=5s
+squid
+   blob voxel 0.0016 -> 14000 tris
+built squid                  tris   14000  verts    7002  bbox [0.289, 0.218, 0.922]
+   t=9s
+bicycle_frame
+   blob voxel 0.0040 -> 16000 tris
+built bicycle_frame          tris   16000  verts    7998  bbox [0.463, 1.042, 0.717]
+   t=9s
+wrench
+   blob voxel 0.0012 -> 5998 tris
+built wrench                 tris    5998  verts    2999  bbox [0.295, 0.07, 0.009]
+   t=10s
+dragon
+   dropped 2 tiny shells
+   blob voxel 0.0022 -> 29996 tris
+built dragon                 tris   29996  verts   14980  bbox [1.57, 1.398, 0.727]
+   t=32s
+boot_open
+   blob voxel 0.0030 -> 8000 tris
+built boot_open              tris    7511  verts    3808  bbox [0.1, 0.319, 0.294]
+   t=33s
+check giraffe                tris   14000 shells   1 wt True inside_fail 1/172 radius_fail 3/161 median 0.979
+check gingerbread            tris    8000 shells   1 wt True inside_fail 0/73 radius_fail 0/0 median None
+check palm_tree              tris   20000 shells   1 wt True inside_fail 0/354 radius_fail 0/50 median 0.986
+check squid                  tris   14000 shells   1 wt True inside_fail 0/288 radius_fail 4/231 median 0.952
+check bicycle_frame          tris   16000 shells   1 wt True inside_fail 0/132 radius_fail 0/132 median 0.966
+check wrench                 tris    5998 shells   1 wt True inside_fail 0/61 radius_fail 0/0 median None
+check dragon                 tris   29996 shells   1 wt True inside_fail 0/281 radius_fail 5/111 median 0.969
+check boot_open              tris    7511 shells   1 wt False inside_fail 0/31 radius_fail 0/29 median 0.931
+Info: Saved as "giraffe.blend"
+Info: Saved as "gingerbread.blend"
+Info: Saved as "palm_tree.blend"
+Info: Saved as "squid.blend"
+Info: Saved as "bicycle_frame.blend"
+Info: Saved as "wrench.blend"
+Info: Saved as "dragon.blend"
+Info: Saved as "boot_open.blend"
+done in 33s
+Blender 5.4.0 Alpha (hash 0f4690e8647c built 2026-12-14 21:17:53)
+
+Bforartists quit

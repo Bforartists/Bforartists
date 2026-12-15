@@ -1,0 +1,615 @@
+{
+ "duck_rubber": {
+  "objects": [
+   "duck_rubber"
+  ],
+  "vertices": 4002,
+  "triangles": 8000,
+  "bbox_min": [
+   -0.0431,
+   -0.0743,
+   0.0
+  ],
+  "bbox_max": [
+   0.0431,
+   0.0743,
+   0.1025
+  ],
+  "size_m": [
+   0.0862,
+   0.1486,
+   0.1025
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 39,
+  "truth_chains": 6,
+  "intended_use": "Blob test: centre-line methods that over-branch; a rig with body, neck, head, tail and two wings.",
+  "what_makes_it_hard": "It is a blob: no tube shapes; the head, body and wings are all fat and merge.",
+  "built_with": "six ellipsoids + two tubes, voxel remesh 2.2 mm, smoothed, decimated"
+ },
+ "tree_bare": {
+  "objects": [
+   "tree_bare"
+  ],
+  "vertices": 15249,
+  "triangles": 30494,
+  "bbox_min": [
+   -1.1474,
+   -1.4774,
+   0.0
+  ],
+  "bbox_max": [
+   1.1474,
+   1.4774,
+   4.1796
+  ],
+  "size_m": [
+   2.2948,
+   2.9548,
+   4.1796
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 804,
+  "truth_chains": 28,
+  "intended_use": "Branching test: leafless tree, 3 levels of branching, thin twigs. Compare centre-line graphs.",
+  "what_makes_it_hard": "Thin twigs (5 mm) next to a thick trunk; many branch points; slight bends.",
+  "built_with": "one swept tube per branch (16 sides, 3 cm rings), exact boolean union into one shell"
+ },
+ "tree_bare_shells": {
+  "objects": [
+   "tree_bare_shells_trunk",
+   "tree_bare_shells_limb_0",
+   "tree_bare_shells_limb_0_b0",
+   "tree_bare_shells_limb_0_b0_t0",
+   "tree_bare_shells_limb_0_b0_t1",
+   "tree_bare_shells_limb_0_b1",
+   "tree_bare_shells_limb_0_b1_t0",
+   "tree_bare_shells_limb_1",
+   "tree_bare_shells_limb_1_b0",
+   "tree_bare_shells_limb_1_b0_t0",
+   "tree_bare_shells_limb_1_b1",
+   "tree_bare_shells_limb_1_b1_t0",
+   "tree_bare_shells_limb_2",
+   "tree_bare_shells_limb_2_b0",
+   "tree_bare_shells_limb_2_b0_t0",
+   "tree_bare_shells_limb_2_b1",
+   "tree_bare_shells_limb_2_b1_t0",
+   "tree_bare_shells_limb_3",
+   "tree_bare_shells_limb_3_b0",
+   "tree_bare_shells_limb_3_b0_t0",
+   "tree_bare_shells_limb_3_b1",
+   "tree_bare_shells_limb_3_b1_t0",
+   "tree_bare_shells_limb_4",
+   "tree_bare_shells_limb_4_b0",
+   "tree_bare_shells_limb_4_b0_t0",
+   "tree_bare_shells_limb_4_b0_t1",
+   "tree_bare_shells_limb_4_b1",
+   "tree_bare_shells_limb_4_b1_t0"
+  ],
+  "vertices": 11045,
+  "triangles": 21708,
+  "bbox_min": [
+   -1.1474,
+   -1.4774,
+   0.0
+  ],
+  "bbox_max": [
+   1.1474,
+   1.4774,
+   4.1796
+  ],
+  "size_m": [
+   2.2949,
+   2.9548,
+   4.1796
+  ],
+  "watertight": false,
+  "shells": 28,
+  "truth_nodes": 804,
+  "truth_chains": 28,
+  "intended_use": "The same tree the way tree assets usually come: one tube per branch, not joined, intersecting.",
+  "what_makes_it_hard": "Many shells; open ends inside the parent; no watertight volume as a whole.",
+  "built_with": "one swept tube per chain (12 sides), branch base ends open, trunk base and all tips capped (round)"
+ },
+ "tree_bare_dense": {
+  "objects": [
+   "tree_bare_dense"
+  ],
+  "vertices": 120543,
+  "triangles": 241082,
+  "bbox_min": [
+   -1.1476,
+   -1.4794,
+   0.0
+  ],
+  "bbox_max": [
+   1.1476,
+   1.4794,
+   4.1959
+  ],
+  "size_m": [
+   2.2951,
+   2.9588,
+   4.1959
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 2677,
+  "truth_chains": 28,
+  "intended_use": "Speed test: the same tree at about 250k triangles.",
+  "what_makes_it_hard": "Size: slow methods that sample every vertex get 8 times the work.",
+  "built_with": "as tree_bare with 44 sides and 9 mm rings, exact boolean union"
+ },
+ "tentacle": {
+  "objects": [
+   "tentacle"
+  ],
+  "vertices": 2322,
+  "triangles": 4640,
+  "bbox_min": [
+   -0.199,
+   -0.0601,
+   0.0
+  ],
+  "bbox_max": [
+   0.199,
+   0.0601,
+   1.3588
+  ],
+  "size_m": [
+   0.3979,
+   0.1203,
+   1.3588
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 108,
+  "truth_chains": 1,
+  "intended_use": "Single chain: bendy bones along a curved tube; the base for Quick Bendy Bone.",
+  "what_makes_it_hard": "Strong taper (11 to 1 mm radius); S bend.",
+  "built_with": "one swept tube, 20 sides, round caps"
+ },
+ "snake_coiled": {
+  "objects": [
+   "snake_coiled"
+  ],
+  "vertices": 3614,
+  "triangles": 7224,
+  "bbox_min": [
+   -0.2802,
+   -0.3017,
+   0.0
+  ],
+  "bbox_max": [
+   0.2802,
+   0.3017,
+   0.1144
+  ],
+  "size_m": [
+   0.5605,
+   0.6033,
+   0.1144
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 252,
+  "truth_chains": 1,
+  "intended_use": "Long chain that coils: needs many bones along one path; passes must not merge.",
+  "what_makes_it_hard": "Neighbouring passes lie about one diameter apart (surface gap about 4 cm) and a method that smooths or thins by distance may bridge them.",
+  "built_with": "one swept tube along a spiral, 14 sides"
+ },
+ "tail_fluffy": {
+  "objects": [
+   "tail_fluffy"
+  ],
+  "vertices": 2942,
+  "triangles": 5880,
+  "bbox_min": [
+   -0.0749,
+   -0.2709,
+   0.0
+  ],
+  "bbox_max": [
+   0.0749,
+   0.2709,
+   0.4694
+  ],
+  "size_m": [
+   0.1497,
+   0.5417,
+   0.4694
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 95,
+  "truth_chains": 1,
+  "intended_use": "Chain with a fat middle and thin ends; Bendy Bone width and envelope test.",
+  "what_makes_it_hard": "Radius changes by a factor of 20 along the chain; cross-section is slightly oval.",
+  "built_with": "one swept tube with an oval section (width radius = truth radius, thickness 88 %)"
+ },
+ "hose_loop": {
+  "objects": [
+   "hose_loop"
+  ],
+  "vertices": 2672,
+  "triangles": 5344,
+  "bbox_min": [
+   -0.3279,
+   -0.314,
+   0.0
+  ],
+  "bbox_max": [
+   0.3279,
+   0.314,
+   0.1371
+  ],
+  "size_m": [
+   0.6559,
+   0.628,
+   0.1371
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 167,
+  "truth_chains": 1,
+  "intended_use": "A closed loop: a cycle has no ends, so end-based logic fails; a rig needs a break point.",
+  "what_makes_it_hard": "Zero end points and zero branch points; the graph is one cycle.",
+  "built_with": "one closed swept tube (torus-like, wavy in Z)"
+ },
+ "octopus": {
+  "objects": [
+   "octopus"
+  ],
+  "vertices": 7002,
+  "triangles": 14000,
+  "bbox_min": [
+   -0.2634,
+   -0.2634,
+   0.0
+  ],
+  "bbox_max": [
+   0.2634,
+   0.2634,
+   0.2203
+  ],
+  "size_m": [
+   0.5267,
+   0.5268,
+   0.2203
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 207,
+  "truth_chains": 9,
+  "intended_use": "Radial branching: eight arms leave one head; test of a many-way branch point.",
+  "what_makes_it_hard": "Eight branches meet at the head; arms curl and nearly touch the ground; thin tips.",
+  "built_with": "ellipsoid head + eight swept tubes, voxel remesh 1.6 mm, smoothed, decimated"
+ },
+ "starfish": {
+  "objects": [
+   "starfish"
+  ],
+  "vertices": 4502,
+  "triangles": 9000,
+  "bbox_min": [
+   -0.1459,
+   -0.1409,
+   0.0
+  ],
+  "bbox_max": [
+   0.1459,
+   0.1409,
+   0.0341
+  ],
+  "size_m": [
+   0.2919,
+   0.2818,
+   0.0341
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 76,
+  "truth_chains": 5,
+  "intended_use": "Flat radial shape: five arms in a plane, thin in Z; thickness is not the width.",
+  "what_makes_it_hard": "Thin sheet: surface distance measures half thickness, not half width; truth radius is the in-plane width.",
+  "built_with": "central lens + five flattened tubes, voxel remesh 1.6 mm, smoothed, decimated"
+ },
+ "glove_hand": {
+  "objects": [
+   "glove_hand"
+  ],
+  "vertices": 5002,
+  "triangles": 10000,
+  "bbox_min": [
+   -0.0761,
+   -0.0219,
+   0.0
+  ],
+  "bbox_max": [
+   0.0761,
+   0.0219,
+   0.1938
+  ],
+  "size_m": [
+   0.1521,
+   0.0438,
+   0.1938
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 74,
+  "truth_chains": 6,
+  "intended_use": "Flat palm with five fingers: finger chains joined to a flat palm; the palm has no tube centre line.",
+  "what_makes_it_hard": "The palm is a flat slab (thickness 3.6 cm, width 9 cm); fingers are thin and touch at the base.",
+  "built_with": "flattened ellipsoid palm + cuff + five tubes, voxel remesh 1.8 mm, smoothed, decimated"
+ },
+ "cactus": {
+  "objects": [
+   "cactus"
+  ],
+  "vertices": 8002,
+  "triangles": 16000,
+  "bbox_min": [
+   -0.3371,
+   -0.0953,
+   0.0
+  ],
+  "bbox_max": [
+   0.3371,
+   0.0953,
+   1.2495
+  ],
+  "size_m": [
+   0.6742,
+   0.1905,
+   1.2495
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 69,
+  "truth_chains": 3,
+  "intended_use": "Thick trunk with two thick arms that bend up: thick limbs with few branches.",
+  "what_makes_it_hard": "Thick tubes: a method that thins to a skeleton by erosion sees a fat blob; ribbed surface.",
+  "built_with": "one trunk tube + two arm tubes with 8/6 ribs, voxel remesh 4 mm, smoothed, decimated"
+ },
+ "teddy_biped": {
+  "objects": [
+   "teddy_biped"
+  ],
+  "vertices": 6002,
+  "triangles": 12000,
+  "bbox_min": [
+   -0.2018,
+   -0.0849,
+   0.0
+  ],
+  "bbox_max": [
+   0.2018,
+   0.0849,
+   0.4224
+  ],
+  "size_m": [
+   0.4036,
+   0.1698,
+   0.4224
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 95,
+  "truth_chains": 8,
+  "intended_use": "A biped for the Puppet Pose pairing: body, head, two ears, two arms, two legs; A-pose.",
+  "what_makes_it_hard": "Fat limbs that touch the body; ears and head close together; the arms hang close to the torso.",
+  "built_with": "ellipsoids + four swept tubes, voxel remesh 3.2 mm, smoothed, decimated"
+ },
+ "balloon_dog": {
+  "objects": [
+   "balloon_dog"
+  ],
+  "vertices": 4502,
+  "triangles": 9000,
+  "bbox_min": [
+   -0.0567,
+   -0.2046,
+   0.0
+  ],
+  "bbox_max": [
+   0.0567,
+   0.2046,
+   0.2881
+  ],
+  "size_m": [
+   0.1133,
+   0.4092,
+   0.2881
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 126,
+  "truth_chains": 10,
+  "intended_use": "Quadruped made of tube segments with pinched joints; the radius changes at the pinches.",
+  "what_makes_it_hard": "Pinched twists are thin necks where a distance-based method may cut the chain; four legs close together.",
+  "built_with": "prolate ellipsoid lobes (pinched where they overlap) + tail tube, voxel remesh 3 mm, smoothed, decimated"
+ },
+ "flower_stalk": {
+  "objects": [
+   "flower_stalk"
+  ],
+  "vertices": 14999,
+  "triangles": 29998,
+  "bbox_min": [
+   -0.1431,
+   -0.0787,
+   0.0
+  ],
+  "bbox_max": [
+   0.1431,
+   0.0787,
+   0.5426
+  ],
+  "size_m": [
+   0.2863,
+   0.1575,
+   0.5426
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 100,
+  "truth_chains": 7,
+  "intended_use": "Thin tubes plus flat sheets: stem and side stems are tubes, leaves and head are thin sheets (3 mm).",
+  "what_makes_it_hard": "Mixed: 5 mm tubes and 3 mm sheets in one shell; sheets have no tube centre line.",
+  "built_with": "tubes + flattened ellipsoids + a petal disc, voxel remesh 1.1 mm, smoothed, decimated"
+ },
+ "lamp_desk": {
+  "objects": [
+   "lamp_base",
+   "lamp_hinge_base",
+   "lamp_hinge_mid",
+   "lamp_hinge_head",
+   "lamp_arm_lower",
+   "lamp_arm_upper",
+   "lamp_head"
+  ],
+  "vertices": 1288,
+  "triangles": 2544,
+  "bbox_min": [
+   -0.09,
+   -0.1573,
+   0.0
+  ],
+  "bbox_max": [
+   0.09,
+   0.1573,
+   0.494
+  ],
+  "size_m": [
+   0.18,
+   0.3147,
+   0.494
+  ],
+  "watertight": true,
+  "shells": 8,
+  "truth_nodes": 59,
+  "truth_chains": 4,
+  "intended_use": "Rigid parts: the rig is a hinge chain, each part moves rigidly; skinning by object.",
+  "what_makes_it_hard": "Several objects (7), overlapping at the hinges; parts are not one surface.",
+  "built_with": "tubes (discs, rods, hinge cylinders, shade) as separate objects; the head object has two shells"
+ },
+ "scarf_ribbon": {
+  "objects": [
+   "scarf_ribbon"
+  ],
+  "vertices": 4994,
+  "triangles": 9984,
+  "bbox_min": [
+   -0.7852,
+   -0.1691,
+   0.0
+  ],
+  "bbox_max": [
+   0.7852,
+   0.1691,
+   0.0869
+  ],
+  "size_m": [
+   1.5703,
+   0.3382,
+   0.0869
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 154,
+  "truth_chains": 1,
+  "intended_use": "A sheet, not a tube: long flat ribbon, 10 cm wide and 5 mm thick; chain along the middle.",
+  "what_makes_it_hard": "The thickness is 5 mm: distance to the surface measures 2.5 mm, not the 5 cm half-width.",
+  "built_with": "one swept rounded-box section (10 cm x 5 mm, exponent 8) along a wavy path"
+ },
+ "duck_rubber_lowpoly": {
+  "objects": [
+   "duck_rubber_lowpoly"
+  ],
+  "vertices": 202,
+  "triangles": 400,
+  "bbox_min": [
+   -0.0429,
+   -0.0742,
+   0.0
+  ],
+  "bbox_max": [
+   0.0429,
+   0.0742,
+   0.1025
+  ],
+  "size_m": [
+   0.0859,
+   0.1484,
+   0.1025
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 39,
+  "truth_chains": 6,
+  "intended_use": "The same duck at about 400 triangles: does the method still find the shape on a coarse mesh?",
+  "what_makes_it_hard": "Coarse faces, so the surface distance is noisy and features such as the beak are a few triangles.",
+  "built_with": "the duck decimated (collapse) to 400 triangles"
+ },
+ "tentacle_open": {
+  "objects": [
+   "tentacle_open"
+  ],
+  "vertices": 2233,
+  "triangles": 4403,
+  "bbox_min": [
+   -0.199,
+   -0.0601,
+   0.0
+  ],
+  "bbox_max": [
+   0.199,
+   0.0601,
+   1.3363
+  ],
+  "size_m": [
+   0.3979,
+   0.1203,
+   1.3363
+  ],
+  "watertight": false,
+  "shells": 1,
+  "truth_nodes": 108,
+  "truth_chains": 1,
+  "intended_use": "The tentacle with the base cap removed and four holes: methods that need a watertight mesh.",
+  "what_makes_it_hard": "Not watertight: inside/outside tests and volume methods break; surface methods still work.",
+  "built_with": "the tentacle with base cap and four face patches deleted"
+ },
+ "robot_arm_blocks": {
+  "objects": [
+   "robot_arm_blocks"
+  ],
+  "vertices": 246,
+  "triangles": 480,
+  "bbox_min": [
+   -0.04,
+   -0.1818,
+   0.0
+  ],
+  "bbox_max": [
+   0.04,
+   0.1818,
+   0.4116
+  ],
+  "size_m": [
+   0.08,
+   0.3636,
+   0.4116
+  ],
+  "watertight": true,
+  "shells": 3,
+  "truth_nodes": 30,
+  "truth_chains": 3,
+  "intended_use": "An arm of three boxes with gaps: one object, three shells; the rig must bridge the gaps.",
+  "what_makes_it_hard": "Three disconnected shells (gaps of 3 cm) in one object; a method that follows the surface finds three components while the artist wants one chain.",
+  "built_with": "three rounded boxes (exponent 8) in one object; the truth graph is connected across the gaps"
+ }
+}

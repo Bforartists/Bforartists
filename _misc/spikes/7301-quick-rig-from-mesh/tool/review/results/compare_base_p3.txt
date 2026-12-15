@@ -1,0 +1,31 @@
+mesh                  truth | base                   | p3                    
+balloon_dog              17 |   35 b  12 c dev  0.62/0.39 |   30 b  12 c dev  0.74/0.40
+bicycle_frame            11 |   73 b   9 c dev  0.94/0.57 |   27 b   9 c dev  0.94/0.70
+boot_open                 4 |    5 b   2 c dev  0.83/0.79 |    5 b   1 c dev  0.32/0.29
+cactus                   10 |   13 b   3 c dev  0.70/0.52 |   11 b   3 c dev  0.52/0.42
+dragon                   40 |   90 b  22 c dev  1.66/0.65 |   58 b  22 c dev  1.66/0.76
+duck_rubber               8 |    7 b   4 c dev  0.22/0.20 |   10 b   4 c dev  0.15/0.14
+duck_rubber_lowpoly       8 |    8 b   4 c dev  0.86/0.57 |   11 b   4 c dev  0.76/0.51
+flower_stalk             12 |   62 b   8 c dev  2.32/1.27 |   27 b   8 c dev  2.32/1.24
+gingerbread              11 |   10 b   4 c dev  0.36/0.34 |   11 b   4 c dev  0.35/0.26
+giraffe                  23 |   50 b   6 c dev  1.11/0.64 |   20 b   6 c dev  1.11/0.82
+glove_hand               21 |   22 b   6 c dev  0.77/0.67 |   20 b   6 c dev  0.77/0.65
+hose_loop                 9 |   33 b   2 c dev  1.28/0.61 |   14 b   1 c dev  1.15/0.78
+lamp_desk                 4 |   24 b  10 c dev  0.49/0.34 |   21 b  10 c dev  0.65/0.43
+octopus                  33 |   69 b   8 c dev  0.99/0.60 |   35 b   8 c dev  0.99/0.84
+palm_tree                34 |   55 b   8 c dev  0.48/0.37 |   27 b   8 c dev  0.92/0.67
+robot_arm_blocks          5 |    9 b   2 c dev  0.71/0.63 |    6 b   2 c dev  0.71/0.63
+scarf_ribbon             10 |   24 b   2 c dev  0.48/0.44 |   11 b   1 c dev  0.86/0.80
+snake_coiled             14 |   61 b   2 c dev  1.03/0.40 |   26 b   1 c dev  0.92/0.70
+squid                    37 |   92 b  11 c dev  0.89/0.45 |   32 b  11 c dev  0.97/0.62
+starfish                 15 |   26 b   5 c dev  0.49/0.41 |   17 b   5 c dev  0.58/0.47
+tail_fluffy               5 |    6 b   1 c dev  0.39/0.33 |    5 b   1 c dev  0.42/0.32
+teddy_biped              17 |   21 b   7 c dev  1.18/0.53 |   22 b   7 c dev  0.71/0.55
+tentacle                  6 |   19 b   1 c dev  0.43/0.27 |    7 b   1 c dev  0.67/0.61
+tentacle_open             6 |   27 b   4 c dev  0.43/0.32 |   12 b   4 c dev  0.80/0.64
+tree_bare                80 |  142 b  29 c dev  3.97/1.58 |   99 b  29 c dev  4.59/1.66
+tree_bare_dense          80 |  142 b  29 c dev  5.17/2.59 |  101 b  29 c dev  4.51/2.99
+tree_bare_shells         80 |  151 b  33 c dev  5.77/2.31 |  113 b  33 c dev  4.76/2.02
+wrench                    9 |   34 b   4 c dev  0.97/0.79 |   14 b   4 c dev  0.97/0.79
+base         total bones 1310, sum |bones - truth|  705, ratio to truth median 1.97, within 0.67..1.5x of truth: 8 of 28, dev max median 0.85, >1.5 r: 5
+p3           total bones  792, sum |bones - truth|  215, ratio to truth median 1.25, within 0.67..1.5x of truth: 20 of 28, dev max median 0.83, >1.5 r: 5

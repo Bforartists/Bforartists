@@ -1,0 +1,102 @@
+{
+ "file": "duck_rubber_rig",
+ "bones": 7,
+ "deform_bones": 7,
+ "map_joints": 11,
+ "chest": null,
+ "hind_carrier": null,
+ "path_len": 3,
+ "neck": [],
+ "head": null,
+ "branches": [],
+ "branch_classes": {
+  "limb": 0,
+  "tail": 0,
+  "free": 0
+ },
+ "classes": {},
+ "default_pins": [],
+ "guesses": [
+  [
+   "root",
+   "root (biggest of 1 deform roots)"
+  ],
+  [
+   "twist halves",
+   "0 merged: []"
+  ],
+  [
+   "chest",
+   "none (no path joint with 2 limb branches): stages left to the kit"
+  ],
+  [
+   "hind carrier",
+   "None"
+  ],
+  [
+   "marker bones folded",
+   "{}"
+  ],
+  [
+   "branches",
+   "[]"
+  ],
+  [
+   "joint classes",
+   "{}"
+  ],
+  [
+   "pins",
+   "ground plane z=0 band 0.003 m, lowest vertex 0.000 m (on the ground); default pins []"
+  ],
+  [
+   "size",
+   "longest dimension 0.098 m, height 0.072 m -> K 17.837, scale_m 0.069"
+  ]
+ ],
+ "solver_joints": 11,
+ "core_ready": true,
+ "size_m": 0.20006988267004153,
+ "drags": [
+  {
+   "tip": "spine.002.tip",
+   "miss_mm": 56.459368543126615,
+   "miss_pct_size": 28.219823888356206,
+   "joints_moved": 11,
+   "edge_stretch_max": 1.2819660123038845,
+   "edge_stretch_p999": 1.259799297156519,
+   "seconds": 0.2538665000029141,
+   "mesh_moved_max_pct_size": 8.93362276964272
+  },
+  {
+   "tip": "limb.A.002.tip",
+   "miss_mm": 11.572265768751702,
+   "miss_pct_size": 5.784111838480393,
+   "joints_moved": 9,
+   "edge_stretch_max": 2.1652843886953854,
+   "edge_stretch_p999": 1.9846664710550865,
+   "seconds": 0.5879682000013418,
+   "mesh_moved_max_pct_size": 33.99661785852083
+  },
+  {
+   "tip": "limb.B.001.R.tip",
+   "miss_mm": 22.1329306762854,
+   "miss_pct_size": 11.06259991804333,
+   "joints_moved": 9,
+   "edge_stretch_max": 3.413925177623359,
+   "edge_stretch_p999": 2.936366794896728,
+   "seconds": 0.38480279999930644,
+   "mesh_moved_max_pct_size": 30.914280430062703
+  },
+  {
+   "tip": "limb.B.001.L.tip",
+   "miss_mm": 22.125250409777923,
+   "miss_pct_size": 11.058761126114739,
+   "joints_moved": 9,
+   "edge_stretch_max": 3.3059309108109747,
+   "edge_stretch_p999": 2.728755784911685,
+   "seconds": 0.38382679999631364,
+   "mesh_moved_max_pct_size": 30.92101926183628
+  }
+ ]
+}

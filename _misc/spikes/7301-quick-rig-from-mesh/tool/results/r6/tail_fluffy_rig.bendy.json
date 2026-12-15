@@ -1,0 +1,39 @@
+{
+ "file": "tail_fluffy_rig",
+ "chain": "all",
+ "bones_in_chain": 6,
+ "chain_length_m": 0.7281758785247803,
+ "tip_vertices": 503,
+ "plain_tip_follow": 0.5228628230616302,
+ "plain_tip_mean_move_m": 0.0351012291790702,
+ "plain_pose_reset_ok": true,
+ "convert": [
+  "FINISHED"
+ ],
+ "mode_after": "POSE",
+ "rest_max_move_m": 2.086162567138672e-07,
+ "rest_max_move_pct_chain": 2.864915782935645e-05,
+ "bones_after": [
+  [
+   "root.ctrl.001",
+   1
+  ],
+  [
+   "root.ctrl.002",
+   1
+  ],
+  [
+   "root.bendy",
+   12
+  ]
+ ],
+ "controls": [
+  "root.ctrl.001",
+  "root.ctrl.002"
+ ],
+ "tip_control": "root.ctrl.002",
+ "bendy_tip_follow": 1.0,
+ "bendy_tip_mean_move_m": 0.10812267366766447,
+ "offset_m": 0.10922638177871703,
+ "far_vertices_moved": 0
+}

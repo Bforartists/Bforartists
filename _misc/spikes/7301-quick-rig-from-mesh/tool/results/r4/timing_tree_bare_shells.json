@@ -1,0 +1,26 @@
+{
+ "mesh": "tree_bare_shells",
+ "triangles": 21708,
+ "method": "LIMBS",
+ "bones": 151,
+ "analyse_wall": 2.1528548000060255,
+ "steps": {
+  "gather": 0.02082420000078855,
+  "centre_line": 1.0623101999954088,
+  "inside_radii": 0.003528000001097098,
+  "join": 0.46472389999689767,
+  "refine": 0.4589877999969758,
+  "root_tree": 0.03996219999680761,
+  "junctions": 0.07054359999892768,
+  "chains": 0.0063847000055829994,
+  "symmetry": 0.016985300004307646,
+  "total": 2.144249899996794
+ },
+ "centre_line_detail": {
+  "contract": 0.85591050000221
+ },
+ "armature": 0.004382400002214126,
+ "weights": 0.07250299997394904,
+ "groups_parent_modifier": 0.06205080002837349,
+ "total": 2.291791000010562
+}

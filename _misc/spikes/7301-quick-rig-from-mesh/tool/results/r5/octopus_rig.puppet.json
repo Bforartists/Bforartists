@@ -1,0 +1,158 @@
+{
+ "file": "octopus_rig",
+ "bones": 69,
+ "deform_bones": 69,
+ "map_joints": 67,
+ "chest": "spine.002",
+ "hind_carrier": "root",
+ "path_len": 11,
+ "neck": [
+  "limb.F.001",
+  "limb.F.002",
+  "limb.F.003",
+  "limb.F.004",
+  "limb.F.005",
+  "limb.F.006",
+  "limb.F.007"
+ ],
+ "head": "limb.F.008",
+ "branches": [
+  [
+   "root",
+   "limb.A.001",
+   7,
+   "free"
+  ],
+  [
+   "root",
+   "limb.B.001",
+   8,
+   "free"
+  ],
+  [
+   "spine.001",
+   "limb.C.001",
+   6,
+   "free"
+  ],
+  [
+   "spine.001",
+   "limb.D.001",
+   6,
+   "free"
+  ],
+  [
+   "spine.002",
+   "spine.003",
+   7,
+   "free"
+  ],
+  [
+   "spine.002",
+   "limb.E.001",
+   7,
+   "free"
+  ],
+  [
+   "limb.F.001",
+   "limb.G.001",
+   7,
+   "free"
+  ]
+ ],
+ "branch_classes": {
+  "limb": 0,
+  "tail": 0,
+  "free": 7
+ },
+ "classes": {
+  "spine": 2,
+  "head": 1,
+  "root": 1,
+  "neck": 7
+ },
+ "default_pins": [],
+ "guesses": [
+  [
+   "root",
+   "root (biggest of 1 deform roots)"
+  ],
+  [
+   "twist halves",
+   "10 merged: ['spine.005 into spine.004 (bend 0.00 deg, lengths 0.057/0.057, joint before 28.5 deg, after 27.5 deg)', 'spine.008 into spine.007 (bend 0.02 deg, le"
+  ],
+  [
+   "chest",
+   "spine.002 (limb branches along the path: {'root': 2, 'spine.001': 2, 'spine.002': 2, 'limb.F.001': 1})"
+  ],
+  [
+   "hind carrier",
+   "root"
+  ],
+  [
+   "marker bones folded",
+   "{}"
+  ],
+  [
+   "branches",
+   "['root -> limb.A.001 (free, 7 segments)', 'root -> limb.B.001 (free, 8 segments)', 'spine.001 -> limb.C.001 (free, 6 segments)', 'spine.001 -> limb.D.001 (free,"
+  ],
+  [
+   "joint classes",
+   "{'head': ['limb.F.008'], 'neck': ['limb.F.001', 'limb.F.002', 'limb.F.003', 'limb.F.004', 'limb.F.005', 'limb.F.006', 'limb.F.007'], 'root': ['root'], 'spine': "
+  ],
+  [
+   "pins",
+   "ground plane z=0 band 0.016 m, lowest vertex 0.000 m (on the ground); default pins []"
+  ],
+  [
+   "size",
+   "longest dimension 0.517 m, height 0.120 m -> K 1.000, scale_m 0.362"
+  ]
+ ],
+ "solver_joints": 67,
+ "core_ready": true,
+ "size_m": 0.7768413593777278,
+ "drags": [
+  {
+   "tip": "limb.G.008.tip",
+   "miss_mm": 2.024419511305665,
+   "miss_pct_size": 0.2605962577645561,
+   "joints_moved": 67,
+   "edge_stretch_max": 5.063172409208807,
+   "edge_stretch_p999": 3.0160694203882388,
+   "seconds": 1.6322462999960408,
+   "mesh_moved_max_pct_size": 35.63993941059364
+  },
+  {
+   "tip": "limb.D.008.tip",
+   "miss_mm": 0.7032622999937989,
+   "miss_pct_size": 0.09052843177108028,
+   "joints_moved": 48,
+   "edge_stretch_max": 3.9825637915371574,
+   "edge_stretch_p999": 2.73198141932975,
+   "seconds": 1.5079971999948611,
+   "mesh_moved_max_pct_size": 37.13185856417707
+  },
+  {
+   "tip": "limb.A.008.tip",
+   "miss_mm": 0.3970470545361091,
+   "miss_pct_size": 0.05111044227281555,
+   "joints_moved": 7,
+   "edge_stretch_max": 4.460880421104412,
+   "edge_stretch_p999": 2.9939616237219635,
+   "seconds": 1.2806493999960367,
+   "mesh_moved_max_pct_size": 36.49746711772247
+  },
+  {
+   "tip": "limb.B.009.tip",
+   "miss_mm": 1.6092213592914066,
+   "miss_pct_size": 0.20714928986021536,
+   "joints_moved": 67,
+   "edge_stretch_max": 6.145187411099492,
+   "edge_stretch_p999": 4.107460793985929,
+   "seconds": 1.2783855000016047,
+   "mesh_moved_max_pct_size": 35.43964087544853
+  }
+ ]
+}

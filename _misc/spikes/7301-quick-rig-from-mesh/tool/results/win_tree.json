@@ -1,0 +1,173 @@
+{
+ "tag": "tree",
+ "scenario": "run",
+ "blender": "5.4.0 Alpha",
+ "build": "0f4690e8647c",
+ "steps": [
+  "Shift+A, type \"quick rig\", Enter (real key events)",
+  "Ctrl+Z, then INVOKE_DEFAULT run",
+  "real clicks: Last panel, Shape > Limbs and Sheets",
+  "real clicks: Last panel, Detail typed 0.2",
+  "real clicks: Last panel, Shape > Blob",
+  "Ctrl+Z",
+  "Ctrl+Shift+Z",
+  "Pose Mode, rotate a limb",
+  "back to Object Mode, Remove Quick Rig through the Object menu operator (undo pushed)"
+ ],
+ "checks": [
+  {
+   "name": "operator ran from the Add menu search (an armature exists, the mesh has an Armature modifier and vertex groups)",
+   "ok": true,
+   "s1": {
+    "arms": [
+     "tree_bare Rig"
+    ],
+    "nbones": [
+     142
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     142
+    ],
+    "mode": "OBJECT",
+    "active": "tree_bare Rig",
+    "mesh_move": 0.0
+   }
+  },
+  {
+   "name": "after the real clicks one armature and one modifier",
+   "ok": true,
+   "st": {
+    "arms": [
+     "tree_bare Rig"
+    ],
+    "nbones": [
+     148
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     148
+    ],
+    "mode": "OBJECT",
+    "active": "tree_bare Rig",
+    "mesh_move": 0.0
+   }
+  },
+  {
+   "name": "the real redo-panel clicks change the rig (bone counts differ)",
+   "ok": true,
+   "bones": [
+    142,
+    142,
+    148
+   ],
+   "first": 142
+  },
+  {
+   "name": "Ctrl+Z (after three redo-panel changes) takes the rig away completely",
+   "ok": true,
+   "u1": {
+    "arms": [],
+    "nbones": [],
+    "mods": [
+     []
+    ],
+    "groups": [
+     0
+    ],
+    "mode": "OBJECT",
+    "active": "tree_bare",
+    "mesh_move": 0.0
+   },
+   "s0": {
+    "arms": [],
+    "nbones": [],
+    "mods": [
+     []
+    ],
+    "groups": [
+     0
+    ],
+    "mode": "OBJECT",
+    "active": "tree_bare",
+    "mesh_move": 0.0
+   }
+  },
+  {
+   "name": "Ctrl+Shift+Z brings back the last result",
+   "ok": true,
+   "r1": {
+    "arms": [
+     "tree_bare Rig"
+    ],
+    "nbones": [
+     148
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     148
+    ],
+    "mode": "OBJECT",
+    "active": "tree_bare Rig",
+    "mesh_move": 0.0
+   },
+   "last": {
+    "arms": [
+     "tree_bare Rig"
+    ],
+    "nbones": [
+     148
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     148
+    ],
+    "mode": "OBJECT",
+    "active": "tree_bare Rig",
+    "mesh_move": 0.0
+   }
+  },
+  {
+   "name": "a rotated limb moves the mesh",
+   "ok": true,
+   "mesh_move": 1.02163,
+   "bone": "limb.C.001"
+  },
+  {
+   "name": "Remove takes armature, modifier and groups away",
+   "ok": true,
+   "s": {
+    "arms": [],
+    "nbones": [],
+    "mods": [
+     []
+    ],
+    "groups": [
+     0
+    ],
+    "mode": "OBJECT",
+    "active": "tree_bare",
+    "mesh_move": 0.0
+   }
+  }
+ ],
+ "survived": true,
+ "elapsed_s": 54.3,
+ "all_ok": true
+}

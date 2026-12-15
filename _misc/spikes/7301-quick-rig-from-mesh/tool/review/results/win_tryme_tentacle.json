@@ -1,0 +1,483 @@
+{
+ "tag": "tryme_tentacle",
+ "scenario": "tryme",
+ "code": "code_patched",
+ "steps": [
+  "1. click the mesh",
+  "1. Object menu > Quick Rig from Mesh (real clicks)",
+  "2. redo panel: Shape > Blob",
+  "2. redo panel: Shape > Limbs and Sheets",
+  "2. redo panel: Shape > Auto",
+  "2. redo panel: Detail 0.2",
+  "2. redo panel: Detail 0.9",
+  "3. redo panel: untick Auto Bone Length (click the checkbox)",
+  "3. redo panel: Bone Length 4",
+  "3. redo panel: Bone Length 16",
+  "4. redo panel: Weights > Smooth",
+  "1. Ctrl+Z",
+  "1. Ctrl+Shift+Z",
+  "4. click a bone of the rig (selects the armature), Shift+2 = Pose Mode",
+  "4. TRY_ME says \"R twice on a bone\": press R twice and Esc",
+  "4. Ctrl+E (rotate in the Bforartists keymap), type 30, Enter",
+  "8. Edit Mode (key 2), select the limb chain by clicks (Shift+click every bone of the chain), Armature menu > Quick Bendy Bone",
+  "7. Object Mode (1), click the mesh, Object menu > Remove Quick Rig"
+ ],
+ "checks": [
+  {
+   "name": "a real click selects the mesh",
+   "ok": true,
+   "st": {
+    "arms": [],
+    "nbones": [],
+    "mods": [
+     []
+    ],
+    "groups": [
+     0
+    ],
+    "mode": "OBJECT",
+    "active": "tentacle",
+    "selected": [
+     "tentacle"
+    ],
+    "mesh_move": 0.0
+   }
+  },
+  {
+   "name": "Object menu entry ran the operator: one armature, Armature modifier, vertex groups",
+   "ok": true,
+   "s1": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     7
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     7
+    ],
+    "mode": "OBJECT",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   },
+   "last": {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.6000000238418579,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO"
+   }
+  },
+  {
+   "name": "Ctrl+Z takes the rig away",
+   "ok": true,
+   "u": {
+    "arms": [],
+    "nbones": [],
+    "mods": [
+     []
+    ],
+    "groups": [
+     0
+    ],
+    "mode": "OBJECT",
+    "active": "tentacle",
+    "selected": [
+     "tentacle"
+    ],
+    "mesh_move": 0.0
+   }
+  },
+  {
+   "name": "Ctrl+Shift+Z brings the last result back",
+   "ok": true,
+   "r": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     8
+    ],
+    "mode": "OBJECT",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   },
+   "last": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     8
+    ],
+    "mode": "OBJECT",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "a click on a bone selects the armature (bones are drawn in front)",
+   "ok": true,
+   "st": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     8
+    ],
+    "mode": "OBJECT",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "Shift+2 enters Pose Mode",
+   "ok": true,
+   "st": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     8
+    ],
+    "mode": "POSE",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "a click selects the bone",
+   "ok": false,
+   "active": "spine.001",
+   "wanted": "limb.A.001"
+  },
+  {
+   "name": "Ctrl+E 30 Enter rotates the limb and the mesh follows",
+   "ok": true,
+   "mesh_move": 0.49931,
+   "bone": "limb.A.001"
+  },
+  {
+   "name": "key 2 enters Edit Mode on the armature",
+   "ok": true,
+   "st": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     8
+    ],
+    "mode": "EDIT",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "the chain is selected by clicks",
+   "ok": true,
+   "selected": [
+    "limb.A.001"
+   ],
+   "chain": [
+    "limb.A.001"
+   ]
+  },
+  {
+   "name": "Quick Bendy Bone from the Armature menu made a bendy bone",
+   "ok": true,
+   "st": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     10
+    ],
+    "mods": [
+     [],
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     0,
+     8
+    ],
+    "mode": "POSE",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.49931,
+    "bbones": 1
+   },
+   "last": {
+    "op": "ARMATURE_OT_bfa_quick_bendy_bone"
+   }
+  },
+  {
+   "name": "Remove Quick Rig takes armature, modifier and groups away",
+   "ok": false,
+   "st": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     10
+    ],
+    "mods": [
+     [],
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     0,
+     8
+    ],
+    "mode": "OBJECT",
+    "active": "tentacle Rig",
+    "selected": [],
+    "mesh_move": 0.49931,
+    "bbones": 1
+   }
+  }
+ ],
+ "notes": [
+  {
+   "after_R_twice": {
+    "arms": [
+     "tentacle Rig"
+    ],
+    "nbones": [
+     8
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     8
+    ],
+    "mode": "POSE",
+    "active": "tentacle Rig",
+    "selected": [
+     "tentacle Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   },
+   "tool": "builtin.scale"
+  }
+ ],
+ "addons": [
+  "review\\code_patched\\bfa_quick_rig\\__init__.py",
+  "..\\7292_bendy\\bfa_quick_bendy\\__init__.py"
+ ],
+ "bones_first": [
+  7
+ ],
+ "redo": [
+  [
+   "shape BLOB",
+   [
+    7
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "BLOB",
+    "detail": 0.6000000238418579,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "shape LIMBS",
+   [
+    6
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "LIMBS",
+    "detail": 0.6000000238418579,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "shape AUTO",
+   [
+    7
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.6000000238418579,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "detail 0.2",
+   [
+    7
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.20000000298023224,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "detail 0.9",
+   [
+    8
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.8999999761581421,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "bone length auto off",
+   [
+    8
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.8999999761581421,
+    "bone_length_auto": false,
+    "bone_length": 12.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "bone length 4",
+   [
+    16
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.8999999761581421,
+    "bone_length_auto": false,
+    "bone_length": 4.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "bone length 16",
+   [
+    8
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.8999999761581421,
+    "bone_length_auto": false,
+    "bone_length": 16.0,
+    "weights": "AUTO"
+   }
+  ],
+  [
+   "weights SMOOTH",
+   [
+    8
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.8999999761581421,
+    "bone_length_auto": false,
+    "bone_length": 16.0,
+    "weights": "SMOOTH"
+   }
+  ]
+ ],
+ "chain": [
+  "limb.A.001"
+ ],
+ "survived": true,
+ "elapsed_s": 76.8,
+ "all_ok": false
+}

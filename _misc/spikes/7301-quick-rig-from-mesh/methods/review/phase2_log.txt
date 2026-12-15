@@ -1,0 +1,102 @@
+RESULT m1       giraffe                median 0.28s  times ['0.30', '0.28', '0.28']  nodes [222, 222, 222]  peakMB 251
+RESULT m1       gingerbread            median 0.19s  times ['0.21', '0.19', '0.19']  nodes [514, 514, 514]  peakMB 242
+RESULT m1       palm_tree              median 1.30s  times ['1.33', '1.26', '1.30']  nodes [3016, 3016, 3016]  peakMB 326
+RESULT m1       squid                  median 1.38s  times ['1.39', '1.38', '1.34']  nodes [1212, 1212, 1212]  peakMB 362
+RESULT m1       bicycle_frame          median 0.16s  times ['0.18', '0.16', '0.16']  nodes [269, 269, 269]  peakMB 243
+RESULT m1       wrench                 median 0.08s  times ['0.09', '0.08', '0.08']  nodes [61, 61, 61]  peakMB 228
+RESULT m1       dragon                 median 8.63s  times ['8.52', '8.63', '8.65']  nodes [13990, 13990, 13990]  peakMB 650
+RESULT m1       boot_open              median 0.08s  times ['0.09', '0.08', '0.08']  nodes [10, 10, 10]  peakMB 229
+RESULT m2       giraffe                median 1.89s  times ['1.90', '1.89', '1.87']  nodes [270, 270, 270]  peakMB 249
+RESULT m2       gingerbread            median 1.60s  times ['1.63', '1.60', '1.60']  nodes [2267, 2267, 2267]  peakMB 241
+RESULT m2       palm_tree              median 5.19s  times ['5.25', '5.19', '5.18']  nodes [4851, 4851, 4851]  peakMB 284
+RESULT m2       squid                  median 4.89s  times ['4.89', '4.87', '4.93']  nodes [1537, 1537, 1537]  peakMB 273
+RESULT m2       bicycle_frame          median 2.34s  times ['2.36', '2.34', '2.29']  nodes [739, 739, 739]  peakMB 255
+RESULT m2       wrench                 median 1.35s  times ['1.37', '1.35', '1.35']  nodes [627, 627, 627]  peakMB 237
+RESULT m2       dragon                 median 6.26s  times ['6.35', '6.24', '6.26']  nodes [2715, 2715, 2715]  peakMB 286
+RESULT m2       boot_open              median 0.57s  times ['0.59', '0.57', '0.57']  nodes [30, 30, 30]  peakMB 228
+RESULT m3       giraffe                median 0.94s  times ['0.92', '0.94', '0.95']  nodes [68, 68, 68]  peakMB 274
+RESULT m3       gingerbread            median 0.37s  times ['0.37', '0.38', '0.37']  nodes [7, 7, 7]  peakMB 242
+RESULT m3       palm_tree              median 1.08s  times ['1.08', '1.05', '1.12']  nodes [66, 66, 66]  peakMB 289
+RESULT m3       squid                  median 0.79s  times ['0.76', '0.79', '0.83']  nodes [161, 161, 161]  peakMB 286
+RESULT m3       bicycle_frame          median 1.05s  times ['1.05', '1.02', '1.08']  nodes [128, 128, 128]  peakMB 288
+RESULT m3       wrench                 median 0.49s  times ['0.50', '0.49', '0.48']  nodes [14, 14, 14]  peakMB 238
+RESULT m3       dragon                 median 1.94s  times ['1.90', '1.96', '1.94']  nodes [179, 179, 179]  peakMB 341
+RESULT m3       boot_open              median 0.39s  times ['0.40', '0.39', '0.39']  nodes [12, 12, 12]  peakMB 244
+ALLDONE
+RESULT eletonize.py duck_rubber            median 1.83s  times ['1.77', '1.88', '1.83']  nodes [12, 12, 12]  peakMB 405
+RESULT eletonize.py tree_bare              median 15.47s  times ['15.48', '14.93', '15.47']  nodes [494, 494, 494]  peakMB 1841
+RESULT eletonize.py tree_bare_shells       median 15.86s  times ['15.79', '15.86', '16.77']  nodes [573, 573, 573]  peakMB 1895
+RESULT eletonize.py tree_bare_dense        median 15.26s  times ['15.00', '15.87', '15.26']  nodes [392, 392, 392]  peakMB 1873
+RESULT eletonize.py tentacle               median 1.35s  times ['1.37', '1.35', '1.26']  nodes [96, 96, 96]  peakMB 442
+RESULT eletonize.py snake_coiled           median 1.46s  times ['1.46', '1.58', '1.40']  nodes [197, 197, 197]  peakMB 458
+RESULT eletonize.py tail_fluffy            median 0.79s  times ['0.79', '0.79', '0.81']  nodes [27, 27, 27]  peakMB 354
+RESULT eletonize.py hose_loop              median 0.50s  times ['0.50', '0.49', '0.54']  nodes [126, 126, 126]  peakMB 367
+RESULT eletonize.py octopus                median 1.42s  times ['1.41', '1.43', '1.42']  nodes [216, 216, 216]  peakMB 479
+RESULT eletonize.py starfish               median 1.50s  times ['1.50', '1.52', '1.49']  nodes [41, 41, 41]  peakMB 422
+RESULT eletonize.py glove_hand             median 1.18s  times ['1.18', '1.20', '1.17']  nodes [46, 46, 46]  peakMB 413
+RESULT eletonize.py cactus                 median 1.10s  times ['1.10', '1.10', '1.03']  nodes [52, 52, 52]  peakMB 396
+RESULT eletonize.py teddy_biped            median 1.82s  times ['1.75', '1.84', '1.82']  nodes [20, 20, 20]  peakMB 398
+RESULT eletonize.py balloon_dog            median 1.26s  times ['1.21', '1.42', '1.26']  nodes [85, 85, 85]  peakMB 396
+RESULT eletonize.py flower_stalk           median 34.20s  times ['34.57', '34.20', '32.56']  nodes [158, 158, 158]  peakMB 3630
+RESULT eletonize.py lamp_desk              median 3.28s  times ['3.17', '3.28', '3.86']  nodes [90, 90, 90]  peakMB 694
+RESULT eletonize.py scarf_ribbon           median 4.25s  times ['4.39', '4.21', '4.25']  nodes [17, 17, 17]  peakMB 712
+RESULT eletonize.py duck_rubber_lowpoly    median 1.56s  times ['1.50', '1.60', '1.56']  nodes [11, 11, 11]  peakMB 374
+RESULT eletonize.py tentacle_open          median 1.46s  times ['1.46', '1.42', '1.53']  nodes [1076, 1076, 1076]  peakMB 497
+RESULT eletonize.py robot_arm_blocks       median 0.72s  times ['0.72', '0.72', '0.75']  nodes [25, 25, 25]  peakMB 370
+RESULT eletonize.py giraffe                median 1.95s  times ['1.67', '1.95', '2.03']  nodes [110, 110, 110]  peakMB 447
+RESULT eletonize.py gingerbread            median 1.56s  times ['1.53', '1.58', '1.56']  nodes [11, 11, 11]  peakMB 411
+RESULT eletonize.py palm_tree              median 3.34s  times ['3.18', '3.35', '3.34']  nodes [73, 73, 73]  peakMB 632
+RESULT eletonize.py squid                  median 2.90s  times ['2.90', '2.90', '2.92']  nodes [231, 231, 231]  peakMB 606
+RESULT eletonize.py bicycle_frame          median 1.34s  times ['1.47', '1.32', '1.34']  nodes [287, 287, 287]  peakMB 452
+RESULT eletonize.py wrench                 median 0.34s  times ['0.36', '0.34', '0.34']  nodes [30, 30, 30]  peakMB 379
+RESULT eletonize.py dragon                 median 16.03s  times ['16.69', '16.03', '15.85']  nodes [213, 213, 213]  peakMB 1815
+RESULT eletonize.py boot_open              median 1.14s  times ['1.14', '1.20', '1.11']  nodes [618, 618, 618]  peakMB 493
+RESULT m3       duck_rubber            median 0.10s  times ['0.10']  nodes [4]  peakMB 235
+RESULT m3       tree_bare              median 0.46s  times ['0.46']  nodes [584]  peakMB 370
+RESULT m3       tree_bare_shells       median 0.42s  times ['0.42']  nodes [663]  peakMB 312
+RESULT m3       tree_bare_dense        median 6.92s  times ['6.92']  nodes [718]  peakMB 1188
+RESULT m3       tentacle               median 0.05s  times ['0.05']  nodes [41]  peakMB 230
+RESULT m3       snake_coiled           median 0.08s  times ['0.08']  nodes [80]  peakMB 240
+RESULT m3       tail_fluffy            median 0.06s  times ['0.06']  nodes [9]  peakMB 230
+RESULT m3       hose_loop              median 0.06s  times ['0.06']  nodes [43]  peakMB 232
+RESULT m3       octopus                median 0.20s  times ['0.20']  nodes [71]  peakMB 260
+RESULT m3       starfish               median 0.10s  times ['0.10']  nodes [16]  peakMB 238
+RESULT m3       glove_hand             median 0.13s  times ['0.13']  nodes [14]  peakMB 240
+RESULT m3       cactus                 median 0.22s  times ['0.22']  nodes [17]  peakMB 252
+RESULT m3       teddy_biped            median 0.14s  times ['0.14']  nodes [6]  peakMB 243
+RESULT m3       balloon_dog            median 0.11s  times ['0.11']  nodes [22]  peakMB 239
+RESULT m3       flower_stalk           median 0.59s  times ['0.59']  nodes [94]  peakMB 314
+RESULT m3       lamp_desk              median 0.03s  times ['0.03']  nodes [17]  peakMB 224
+RESULT m3       scarf_ribbon           median 0.11s  times ['0.11']  nodes [13]  peakMB 241
+RESULT m3       duck_rubber_lowpoly    median 0.01s  times ['0.01']  nodes [3]  peakMB 221
+RESULT m3       tentacle_open          median 0.05s  times ['0.05']  nodes [37]  peakMB 230
+RESULT m3       robot_arm_blocks       median 0.01s  times ['0.01']  nodes [6]  peakMB 220
+SHEET duck_rubber          {'samples': 3956, 'median': 0.8196840686913862, 'gt2': 0.0025278058645096056, 'gt3': 0.0, 'gt4': 0.0}
+SHEET tree_bare            {'samples': 3984, 'median': 0.9009472434886722, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET tree_bare_shells     {'samples': 3987, 'median': 0.8443077528854812, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET tree_bare_dense      {'samples': 3988, 'median': 0.968474862283, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET tentacle             {'samples': 3998, 'median': 0.926821404297949, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET snake_coiled         {'samples': 3998, 'median': 0.9188989526495717, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET tail_fluffy          {'samples': 3994, 'median': 0.8791512847797999, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET hose_loop            {'samples': 4000, 'median': 0.9110910411974318, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET octopus              {'samples': 3958, 'median': 0.9236207942885473, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET starfish             {'samples': 3992, 'median': 1.1788450374086665, 'gt2': 0.042585170340681364, 'gt3': 0.0, 'gt4': 0.0}
+SHEET glove_hand           {'samples': 3790, 'median': 0.8998323758288416, 'gt2': 0.020052770448548814, 'gt3': 0.0, 'gt4': 0.0}
+SHEET cactus               {'samples': 3980, 'median': 0.790582615989049, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET teddy_biped          {'samples': 3952, 'median': 0.9104951949260017, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET balloon_dog          {'samples': 3989, 'median': 0.9226806627024199, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET flower_stalk         {'samples': 3971, 'median': 4.72192411383662, 'gt2': 0.6572651725006295, 'gt3': 0.5978342986653236, 'gt4': 0.5454545454545454}
+SHEET lamp_desk            {'samples': 3999, 'median': 0.7573478152778068, 'gt2': 0.23080770192548136, 'gt3': 0.1692923230807702, 'gt4': 0.11277819454863716}
+SHEET scarf_ribbon         {'samples': 3878, 'median': 9.500362707756057, 'gt2': 0.9002062919030428, 'gt3': 0.8437338834450748, 'gt4': 0.7862300154718928}
+SHEET duck_rubber_lowpoly  {'samples': 3924, 'median': 0.760396952968723, 'gt2': 0.0007645259938837921, 'gt3': 0.0, 'gt4': 0.0}
+SHEET tentacle_open        {'samples': 3927, 'median': 0.9327837376713881, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET robot_arm_blocks     {'samples': 4000, 'median': 0.47421100739609834, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET giraffe              {'samples': 3978, 'median': 0.9403254911096277, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+SHEET gingerbread          {'samples': 3966, 'median': 1.8043812617291006, 'gt2': 0.4442763489662128, 'gt3': 0.23802319717599596, 'gt4': 0.15708522440746345}
+SHEET palm_tree            {'samples': 3941, 'median': 2.2028395929631728, 'gt2': 0.5280385688911444, 'gt3': 0.4042121289012941, 'gt4': 0.28444557218979954}
+SHEET squid                {'samples': 3971, 'median': 0.9358084649169746, 'gt2': 0.10904054394359103, 'gt3': 0.08436162175774364, 'gt4': 0.0627046084109796}
+SHEET bicycle_frame        {'samples': 3986, 'median': 0.9479894372739888, 'gt2': 0.025589563472152535, 'gt3': 0.0, 'gt4': 0.0}
+SHEET wrench               {'samples': 3978, 'median': 0.8944255061662105, 'gt2': 0.12342885872297638, 'gt3': 0.0005027652086475615, 'gt4': 0.0}
+SHEET dragon               {'samples': 3970, 'median': 5.8631052667481045, 'gt2': 0.570528967254408, 'gt3': 0.5604534005037783, 'gt4': 0.5408060453400504}
+SHEET boot_open            {'samples': 3922, 'median': 0.9577604346427837, 'gt2': 0.0, 'gt3': 0.0, 'gt4': 0.0}
+PHASE2DONE

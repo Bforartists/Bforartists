@@ -1,0 +1,89 @@
+duck_rubber
+   blob voxel 0.0022 -> 8000 tris
+built duck_rubber            tris    8000  verts    4002  bbox [0.086, 0.149, 0.102]
+   lowpoly 400 tris
+built duck_rubber_lowpoly    tris     400  verts     202  bbox [0.086, 0.148, 0.103]
+   t=0s
+tentacle
+   path length 1.497 m
+built tentacle               tris    4640  verts    2322  bbox [0.398, 0.12, 1.359]
+tentacle_open
+built tentacle_open          tris    4403  verts    2233  bbox [0.398, 0.12, 1.336]
+   t=0s
+snake_coiled
+   length 3.017 m
+built snake_coiled           tris    7224  verts    3614  bbox [0.56, 0.603, 0.114]
+   t=0s
+tail_fluffy
+built tail_fluffy            tris    5880  verts    2942  bbox [0.15, 0.542, 0.469]
+   t=0s
+hose_loop
+built hose_loop              tris    5344  verts    2672  bbox [0.656, 0.628, 0.137]
+   t=0s
+octopus
+   blob voxel 0.0016 -> 14000 tris
+built octopus                tris   14000  verts    7002  bbox [0.527, 0.527, 0.22]
+   t=3s
+starfish
+   blob voxel 0.0016 -> 9000 tris
+built starfish               tris    9000  verts    4502  bbox [0.292, 0.282, 0.034]
+   t=4s
+glove_hand
+   blob voxel 0.0018 -> 10000 tris
+built glove_hand             tris   10000  verts    5002  bbox [0.152, 0.044, 0.194]
+   t=4s
+cactus
+   blob voxel 0.0040 -> 16000 tris
+built cactus                 tris   16000  verts    8002  bbox [0.674, 0.191, 1.25]
+   t=6s
+teddy_biped
+   blob voxel 0.0032 -> 12000 tris
+built teddy_biped            tris   12000  verts    6002  bbox [0.404, 0.17, 0.422]
+   t=6s
+balloon_dog
+   blob voxel 0.0030 -> 9000 tris
+built balloon_dog            tris    9000  verts    4502  bbox [0.113, 0.409, 0.288]
+   t=7s
+flower_stalk
+   dropped 1 tiny shells
+   blob voxel 0.0011 -> 29998 tris
+built flower_stalk           tris   29998  verts   14999  bbox [0.286, 0.157, 0.543]
+   t=8s
+lamp_desk
+built lamp_desk              tris    2544  verts    1288  bbox [0.18, 0.315, 0.494]
+   t=8s
+scarf_ribbon
+built scarf_ribbon           tris    9984  verts    4994  bbox [1.57, 0.338, 0.087]
+   t=8s
+robot_arm_blocks
+built robot_arm_blocks       tris     480  verts     246  bbox [0.08, 0.364, 0.412]
+   t=8s
+tree_bare
+   tips (incl. root end): 29 chains 28 nodes 804
+   boolean union 2s -> 30494 tris
+built tree_bare              tris   30494  verts   15249  bbox [2.295, 2.955, 4.18]
+built tree_bare_shells       tris   21708  verts   11045  bbox [2.295, 2.955, 4.18]
+tree_bare_dense
+   boolean union 12s -> 241082 tris
+built tree_bare_dense        tris  241082  verts  120543  bbox [2.295, 2.959, 4.196]
+   t=22s
+check duck_rubber            tris    8000 shells   1 wt True inside_fail 0/39 radius_fail 0/25 median 0.926
+check tree_bare              tris   30494 shells   1 wt True inside_fail 0/804 radius_fail 3/804 median 0.98
+check tree_bare_shells       tris   21708 shells  28 wt False inside_fail 0/804 radius_fail 3/804 median 0.965
+check tree_bare_dense        tris  241082 shells   1 wt True inside_fail 4/2677 radius_fail 20/2673 median 0.997
+check tentacle               tris    4640 shells   1 wt True inside_fail 0/108 radius_fail 0/108 median 0.987
+check snake_coiled           tris    7224 shells   1 wt True inside_fail 0/252 radius_fail 0/252 median 0.974
+check tail_fluffy            tris    5880 shells   1 wt True inside_fail 0/95 radius_fail 0/95 median 0.866
+check hose_loop              tris    5344 shells   1 wt True inside_fail 0/167 radius_fail 0/167 median 0.98
+check octopus                tris   14000 shells   1 wt True inside_fail 0/207 radius_fail 0/207 median 0.964
+check starfish               tris    9000 shells   1 wt True inside_fail 0/76 radius_fail 0/0 median None
+check glove_hand             tris   10000 shells   1 wt True inside_fail 0/74 radius_fail 0/53 median 0.833
+check cactus                 tris   16000 shells   1 wt True inside_fail 0/69 radius_fail 2/69 median 0.952
+check teddy_biped            tris   12000 shells   1 wt True inside_fail 0/95 radius_fail 0/94 median 0.977
+check balloon_dog            tris    9000 shells   1 wt True inside_fail 2/126 radius_fail 2/122 median 0.989
+check flower_stalk           tris   29998 shells   1 wt True inside_fail 0/100 radius_fail 0/64 median 0.935
+check lamp_desk              tris    2544 shells   8 wt True inside_fail 0/59 radius_fail 0/48 median 0.981
+check scarf_ribbon           tris    9984 shells   1 wt True inside_fail 0/154 radius_fail 0/0 median None
+check duck_rubber_lowpoly    tris     400 shells   1 wt True inside_fail 0/39 radius_fail 0/25 median 0.89
+check tentacle_open          tris    4403 shells   1 wt False inside_fail 0/108 radius_fail 0/108 median 0.987
+check robot_arm_blocks       tris     480 shells   3 wt True inside_fail 0/28 radius_fail 1/18 median 1.0

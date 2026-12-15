@@ -1,0 +1,42 @@
+{
+ "orig/teddy_biped/m3": [
+  "usable",
+  "legs leave the pelvis and arms the neck as they should, but the head and both ears also start at the neck hub and the head line points to the snout"
+ ],
+ "orig/teddy_biped/b": [
+  "usable",
+  "both ears missing (minor); arms leave the spine 5 cm below the shoulders"
+ ],
+ "orig/tree_bare/m3": [
+  "usable",
+  "all 29 tips and 27 branch points present; twig lines sit up to a few twig radii off the centre, which the per-chain coverage counts as a miss"
+ ],
+ "orig/glove_hand/m3": [
+  "usable",
+  "fingers meet one palm hub; the thumb line starts at the wrist, not at the palm side"
+ ],
+ "orig/glove_hand/b": [
+  "usable",
+  "fingers meet one palm hub (star)"
+ ],
+ "orig/cactus/m3": [
+  "usable",
+  "both arm junctions sit 14 to 17 cm (1.5 to 1.8 trunk radii) above the real arm bases"
+ ],
+ "orig/cactus/b": [
+  "usable",
+  "arm junctions placed off the real arm bases (diagonal joins)"
+ ],
+ "heldout/gingerbread/b": [
+  "usable",
+  "the head is not reached (spine stops at the neck), as m3"
+ ],
+ "heldout/wrench/m3": [
+  "usable",
+  "four lines inside the ring hole must be deleted; handle and jaws are right (rigid tool)"
+ ],
+ "heldout/boot_open/m3": [
+  "usable",
+  "the shaft line runs up the back wall to the open rim instead of the middle"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "register_twice": true,
+ "tentacle": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 0.5575554000024567,
+  "changed_by_run": true,
+  "second_run": "refused: Error: tentacle already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ },
+ "duck_rubber": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 0.9171225000027334,
+  "changed_by_run": true,
+  "second_run": "refused: Error: duck_rubber already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ }
+}

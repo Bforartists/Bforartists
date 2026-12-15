@@ -1,0 +1,68 @@
+--- a/bfa_quick_rig/graph.py
++++ b/bfa_quick_rig/graph.py
+@@ -364,6 +364,14 @@
+     S = [i for i, z in zip(cs, Z) if z <= band]
+     if len(S) == 1:
+         return S[0]
++    # Review patch: a piece without junctions that lies on the ground (a snake, a scarf, a hose ring) has many ground nodes, and the node
++    # "nearest to all of them" is its middle: the run was split into two chains rooted in the middle. A run is rooted at its LOWER END
++    # (the snake's tail tip, as the truth chains do); a ring at its lowest node, where make_tree cuts it (one chain around the ring).
++    deg = [len(g.adj[i]) for i in cs]
++    if max(deg) <= 2:
++        ends = [i for i, d in zip(cs, deg) if d == 1]
++        pool = ends if len(ends) == 2 else cs
++        return min(pool, key=lambda i: g.P[i][2] - g.Rin[i])
+     if len(S) > 40:                       # keep the work small: the 40 lowest ground nodes are enough to find the centre
+         S = sorted(S, key=lambda i: g.P[i][2] - g.Rin[i])[:40]
+     D = [_dist_from(g, l, cs) for l in S]
+@@ -421,6 +429,19 @@
+     """shortest-path tree from root over the piece of root; edges not in the tree (cycles) are dropped from the
+     graph. Returns the Tree."""
+     T = Tree(g, root)
++    # Review patch: a pure ring (every node has two neighbours) is cut AT the root, so the ring is one chain that starts at the root
++    # and runs all the way round, instead of two chains from the root that meet on the far side.
++    ring, seen, stack = True, {root}, [root]
++    while stack and ring:
++        u = stack.pop()
++        if len(g.adj[u]) != 2:
++            ring = False
++        for v in g.adj[u]:
++            if v not in seen:
++                seen.add(v)
++                stack.append(v)
++    if ring and len(seen) > 2:
++        g.unlink(root, max(g.adj[root], key=lambda v: g.P[v][2]))
+     dist = {root: 0.0}
+     par = {root: -1}
+     h = [(0.0, root)]
+@@ -701,6 +722,9 @@
+     return SC._gather(objects)
+ 
+ 
++AUTO_PICK_DETAIL = 0.6   # review patch: Auto decides the method at this Detail (the operator's default)
++
++
+ def centre_line(objects, shape='AUTO', detail=0.6, voxel_budget=6_000_000, voxel_max_ends=12):
+     """raw centre-line graph. shape: 'AUTO', 'LIMBS' (contraction), 'BLOB' (voxel thinning). Returns (nodes, edges, info).
+     AUTO (stage 2 version of the review's cross-check "d"):
+@@ -711,7 +735,19 @@
+          but not many more: E_c <= E_v <= E_c + max(3, 0.25 E_c). More ends = contraction lost a fat side lobe (rubber duck: 2 against 4);
+          many more = voxel clutter on flat parts; fewer = contraction found everything and is the cleaner, cheaper graph (teddy 7 against 5).
+          (Stage 1 rule "d": E_v <= 2 E_c + 4. It tied on the shell tree 74 against 74 and took the worse graph there.)
+-    The ends are counted on the graphs after join_pieces, so both are seen as the tool sees them."""
++    The ends are counted on the graphs after join_pieces, so both are seen as the tool sees them.
++    Review patch: the pick is made at the default Detail (AUTO_PICK_DETAIL) and the picked method then runs at the Detail asked for.
++    Before, Detail changed the pick itself: the octopus lost all eight arms at Detail 0.2 (contraction pruned them, voxel thinning had
++    "too many" ends) and the duck lost its wings at 0.9 (voxel thinning kept stubs, so contraction was taken). Cost: one more
++    centre-line run when Detail is not the default."""
++    if shape == 'AUTO' and abs(detail - AUTO_PICK_DETAIL) > 1e-6:
++        t0 = time.perf_counter()
++        _n, _e, pinfo = centre_line(objects, 'AUTO', AUTO_PICK_DETAIL, voxel_budget, voxel_max_ends)
++        pick = pinfo['method']
++        nodes, edges, info = centre_line(objects, pick, detail, voxel_budget, voxel_max_ends)
++        info['auto'] = dict(pinfo.get('auto', {}), picked=pick, picked_at_detail=AUTO_PICK_DETAIL)
++        info['timing']['auto_pick'] = time.perf_counter() - t0
++        return nodes, edges, info
+     info = {'timing': {}}
+     res = {}
+     if shape in ('AUTO', 'LIMBS'):

@@ -1,0 +1,376 @@
+{
+ "duck_rubber": {
+  "diag_m": 0.1982362048748655,
+  "step_m": 0.001982362048748655,
+  "truth_length_m": 0.29269304690609543,
+  "found_length_m": 0.18783420383910648,
+  "found_to_truth": {
+   "mean_rel": 0.2066340418950963,
+   "max_rel": 0.7940816190880564,
+   "mean_m": 0.0033764938697384713,
+   "max_m": 0.007639942297796188,
+   "samples": 103
+  },
+  "truth_to_found": {
+   "mean_rel": 1.0804130722828045,
+   "max_rel": 5.317255507558012,
+   "mean_m": 0.012404291856226352,
+   "max_m": 0.037490732676406326,
+   "samples": 203
+  },
+  "ends": {
+   "truth": 4,
+   "found": 2,
+   "diff": -2
+  },
+  "branches": {
+   "truth": 1,
+   "found": 0,
+   "diff": -1
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.7339901477832512,
+   "per_chain": {
+    "body": 1.0,
+    "neck": 1.0,
+    "head": 1.0,
+    "tail": 1.0,
+    "wing_L": 0.35714285714285715,
+    "wing_R": 0.35714285714285715
+   },
+   "length_m": 0.402419495895977
+  },
+  "spurious": {
+   "length_m": 0.0,
+   "fraction": 0.0
+  }
+ },
+ "tree_bare": {
+  "diag_m": 5.60979015318519,
+  "step_m": 0.0560979015318519,
+  "truth_length_m": 24.078256919484467,
+  "found_length_m": 23.029605572974766,
+  "found_to_truth": {
+   "mean_rel": 0.4163429973609436,
+   "max_rel": 7.712189735893255,
+   "mean_m": 0.006721949742779275,
+   "max_m": 0.15999999520469915,
+   "samples": 850
+  },
+  "truth_to_found": {
+   "mean_rel": 0.6574782428454362,
+   "max_rel": 17.267903306379328,
+   "mean_m": 0.008182955077360839,
+   "max_m": 0.08633951653189664,
+   "samples": 1606
+  },
+  "ends": {
+   "truth": 29,
+   "found": 30,
+   "diff": 1
+  },
+  "branches": {
+   "truth": 27,
+   "found": 26,
+   "diff": -1
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.815068493150685,
+   "per_chain": {
+    "trunk": 1.0,
+    "limb_0": 1.0,
+    "limb_0_b0": 0.58,
+    "limb_0_b0_t0": 0.5833333333333334,
+    "limb_0_b0_t1": 0.5769230769230769,
+    "limb_0_b1": 0.7857142857142857,
+    "limb_0_b1_t0": 0.6538461538461539,
+    "limb_1": 0.9591836734693877,
+    "limb_1_b0": 0.8333333333333334,
+    "limb_1_b0_t0": 0.625,
+    "limb_1_b1": 0.5925925925925926,
+    "limb_1_b1_t0": 0.3076923076923077,
+    "limb_2": 1.0,
+    "limb_2_b0": 0.8620689655172413,
+    "limb_2_b0_t0": 0.8,
+    "limb_2_b1": 0.8269230769230769,
+    "limb_2_b1_t0": 0.7857142857142857,
+    "limb_3": 0.9777777777777777,
+    "limb_3_b0": 0.8148148148148148,
+    "limb_3_b0_t0": 0.5454545454545454,
+    "limb_3_b1": 0.7931034482758621,
+    "limb_3_b1_t0": 0.7333333333333333,
+    "limb_4": 0.8478260869565217,
+    "limb_4_b0": 0.5833333333333334,
+    "limb_4_b0_t0": 0.25,
+    "limb_4_b0_t1": 0.7857142857142857,
+    "limb_4_b1": 0.5833333333333334,
+    "limb_4_b1_t0": 0.3076923076923077
+   },
+   "length_m": 90.09322986015415
+  },
+  "spurious": {
+   "length_m": 4.768321630207412,
+   "fraction": 0.1
+  }
+ },
+ "tentacle": {
+  "diag_m": 1.421188989896435,
+  "step_m": 0.01421188989896435,
+  "truth_length_m": 1.496634860046584,
+  "found_length_m": 1.5899555919544843,
+  "found_to_truth": {
+   "mean_rel": 0.11889424212516281,
+   "max_rel": 0.998926937259956,
+   "mean_m": 0.00397370768495796,
+   "max_m": 0.05494098154929758,
+   "samples": 182
+  },
+  "truth_to_found": {
+   "mean_rel": 0.08618160595949219,
+   "max_rel": 0.471675618842934,
+   "mean_m": 0.0024516851468415575,
+   "max_m": 0.010447161636060433,
+   "samples": 214
+  },
+  "ends": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "branches": {
+   "truth": 0,
+   "found": 0,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 1.0,
+   "per_chain": {
+    "tentacle": 1.0
+   },
+   "length_m": 3.0413444383783705
+  },
+  "spurious": {
+   "length_m": 0.0,
+   "fraction": 0.0
+  }
+ },
+ "snake_coiled": {
+  "diag_m": 0.831898320077112,
+  "step_m": 0.00831898320077112,
+  "truth_length_m": 3.016452488783892,
+  "found_length_m": 3.080379512903347,
+  "found_to_truth": {
+   "mean_rel": 0.09765127064543831,
+   "max_rel": 1.0000000862755902,
+   "mean_m": 0.0018213511289499641,
+   "max_m": 0.016000001380409443,
+   "samples": 551
+  },
+  "truth_to_found": {
+   "mean_rel": 0.08146231171391675,
+   "max_rel": 0.30071017075758866,
+   "mean_m": 0.0015414736564500445,
+   "max_m": 0.006223090112026233,
+   "samples": 753
+  },
+  "ends": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "branches": {
+   "truth": 0,
+   "found": 0,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 1.0,
+   "per_chain": {
+    "snake": 1.0
+   },
+   "length_m": 6.264194350180654
+  },
+  "spurious": {
+   "length_m": 0.00831898320077112,
+   "fraction": 0.0018148820326678765
+  }
+ },
+ "octopus": {
+  "diag_m": 0.782470202908391,
+  "step_m": 0.00782470202908391,
+  "truth_length_m": 2.515148804788284,
+  "found_length_m": 2.590504022777385,
+  "found_to_truth": {
+   "mean_rel": 0.1956218679904985,
+   "max_rel": 1.0071610437916665,
+   "mean_m": 0.0036653018319191895,
+   "max_m": 0.053154984468815544,
+   "samples": 502
+  },
+  "truth_to_found": {
+   "mean_rel": 0.19477438383064297,
+   "max_rel": 0.6802448803072858,
+   "mean_m": 0.003706243699069797,
+   "max_m": 0.01595266749323414,
+   "samples": 618
+  },
+  "ends": {
+   "truth": 9,
+   "found": 9,
+   "diff": 0
+  },
+  "branches": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 1.0,
+   "per_chain": {
+    "head": 1.0,
+    "arm_0": 1.0,
+    "arm_1": 1.0,
+    "arm_2": 1.0,
+    "arm_3": 1.0,
+    "arm_4": 1.0,
+    "arm_5": 1.0,
+    "arm_6": 1.0,
+    "arm_7": 1.0
+   },
+   "length_m": 4.835665853973857
+  },
+  "spurious": {
+   "length_m": 0.00782470202908391,
+   "fraction": 0.00199203187250996
+  }
+ },
+ "glove_hand": {
+  "diag_m": 0.25841085228559174,
+  "step_m": 0.0025841085228559173,
+  "truth_length_m": 0.5900421330841358,
+  "found_length_m": 0.6614113986135679,
+  "found_to_truth": {
+   "mean_rel": 0.40077500958756035,
+   "max_rel": 1.811202154984635,
+   "mean_m": 0.005212109214124101,
+   "max_m": 0.0362240430996927,
+   "samples": 306
+  },
+  "truth_to_found": {
+   "mean_rel": 0.5164496285826106,
+   "max_rel": 2.8364160610338525,
+   "mean_m": 0.005903993953537387,
+   "max_m": 0.026664068343695682,
+   "samples": 349
+  },
+  "ends": {
+   "truth": 6,
+   "found": 7,
+   "diff": 1
+  },
+  "branches": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.836676217765043,
+   "per_chain": {
+    "palm": 1.0,
+    "pinky": 0.6440677966101694,
+    "ring": 1.0,
+    "middle": 0.875,
+    "index": 0.5882352941176471,
+    "thumb": 1.0
+   },
+   "length_m": 0.9018538744767152
+  },
+  "spurious": {
+   "length_m": 0.05685038750283018,
+   "fraction": 0.0718954248366013
+  }
+ },
+ "teddy_biped": {
+  "diag_m": 0.6007501859709105,
+  "step_m": 0.006007501859709104,
+  "truth_length_m": 1.1143553773397081,
+  "found_length_m": 1.2142368463256479,
+  "found_to_truth": {
+   "mean_rel": 0.35900563836509336,
+   "max_rel": 1.465014323899342,
+   "mean_m": 0.013152483496873832,
+   "max_m": 0.058600572955973686,
+   "samples": 227
+  },
+  "truth_to_found": {
+   "mean_rel": 0.3973439696357601,
+   "max_rel": 5.307479353894563,
+   "mean_m": 0.014510620554135071,
+   "max_m": 0.09553462837010213,
+   "samples": 292
+  },
+  "ends": {
+   "truth": 7,
+   "found": 5,
+   "diff": -2
+  },
+  "branches": {
+   "truth": 3,
+   "found": 2,
+   "diff": -1
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.952054794520548,
+   "per_chain": {
+    "spine": 1.0,
+    "head": 1.0,
+    "ear_L": 1.0,
+    "arm_L": 1.0,
+    "leg_L": 1.0,
+    "ear_R": 0.4166666666666667,
+    "arm_R": 1.0,
+    "leg_R": 1.0
+   },
+   "length_m": 1.7541905430350584
+  },
+  "spurious": {
+   "length_m": 0.12615753905389118,
+   "fraction": 0.09251101321585903
+  }
+ }
+}

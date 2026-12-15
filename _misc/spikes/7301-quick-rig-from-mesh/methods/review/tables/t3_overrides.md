@@ -1,0 +1,10 @@
+- tree_bare, m3: clean-up (rule said unusable): all 29 tips and 27 branch points present; twig lines sit up to a few twig radii off the centre, which the per-chain coverage counts as a miss.
+- glove_hand, m3: clean-up (rule said good): fingers meet one palm hub; the thumb line starts at the wrist, not at the palm side.
+- glove_hand, b: clean-up (rule said good): fingers meet one palm hub (star).
+- cactus, m3: clean-up (rule said good): both arm junctions sit 14 to 17 cm (1.5 to 1.8 trunk radii) above the real arm bases.
+- cactus, b: clean-up (rule said good): arm junctions placed off the real arm bases (diagonal joins).
+- teddy_biped, m3: clean-up (rule said good): legs leave the pelvis and arms the neck as they should, but the head and both ears also start at the neck hub and the head line points to the snout.
+- teddy_biped, b: clean-up (rule said good): both ears missing (minor); arms leave the spine 5 cm below the shoulders.
+- gingerbread, b: clean-up (rule said good): the head is not reached (spine stops at the neck), as m3.
+- wrench, m3: clean-up (rule said unusable): four lines inside the ring hole must be deleted; handle and jaws are right (rigid tool).
+- boot_open, m3: clean-up (rule said good): the shaft line runs up the back wall to the open rim instead of the middle.
