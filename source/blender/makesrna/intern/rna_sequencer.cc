@@ -104,25 +104,26 @@ static const EnumPropertyItem rna_enum_strip_color_items_data[] = {
 
 const Span<EnumPropertyItem> rna_enum_strip_color_items = rna_enum_strip_color_items_data;
 
+/* BFA - icons for the fit methods, so menus and the Fit Method buttons show them. */
 static const EnumPropertyItem rna_enum_strip_scale_method_items_data[] = {
     {SEQ_SCALE_TO_FIT,
      "FIT",
-     0,
+     ICON_VIEW_FIT,
      "Scale to Fit",
      "Fits the image bounds inside the canvas, avoiding crops while maintaining aspect ratio"},
     {SEQ_SCALE_TO_FILL,
      "FILL",
-     0,
+     ICON_VIEW_FILL,
      "Scale to Fill",
      "Fills the canvas edge-to-edge, cropping if needed, while maintaining aspect ratio"},
     {SEQ_STRETCH_TO_FILL,
      "STRETCH",
-     0,
+     ICON_VIEW_STRETCH,
      "Stretch to Fill",
      "Stretches image bounds to the canvas without preserving aspect ratio"},
     {SEQ_USE_ORIGINAL_SIZE,
      "ORIGINAL",
-     0,
+     ICON_VIEW_ORIGINAL_SIZE,
      "Use Original Size",
      "Display image at its original size"},
 };

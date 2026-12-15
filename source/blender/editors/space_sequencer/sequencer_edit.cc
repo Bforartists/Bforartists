@@ -5037,20 +5037,6 @@ void SEQUENCER_OT_strip_transform_clear(wmOperatorType *ot)
 /* -------------------------------------------------------------------- */
 /** \name Transform Set Fit Operator
  * \{ */
-/*BFA - added icons*/
-static const EnumPropertyItem scale_fit_methods[] = {
-    {SEQ_SCALE_TO_FIT, "FIT", ICON_VIEW_FIT, "Scale to Fit", "Scale image so fits in preview"},
-    {SEQ_SCALE_TO_FILL,
-     "FILL",
-     ICON_VIEW_FILL,
-     "Scale to Fill",
-     "Scale image so it fills preview completely"},
-    {SEQ_STRETCH_TO_FILL,
-     "STRETCH",
-     ICON_VIEW_STRETCH,
-     "Stretch to Fill",
-     "Stretch image so it fills preview"},
-};
 
 static wmOperatorStatus sequencer_strip_transform_fit_exec(bContext *C, wmOperator *op)
 {

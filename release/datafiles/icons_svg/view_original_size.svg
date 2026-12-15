@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   id="svg2"
+   width="1600"
+   height="1600"
+   viewBox="0 0 1600 1600"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <g
+     id="VIEW_ORIGINAL_SIZE">
+    <path
+       style="fill:none"
+       d="M 0,800 V 0 h 800 800 v 800 800 H 800 0 Z"
+       id="path1" />
+    <path
+       style="fill:#323232"
+       d="M 50,50 L 750,50 L 750,250 L 250,250 L 250,750 L 50,750 Z M 1550,50 L 850,50 L 850,250 L 1350,250 L 1350,750 L 1550,750 Z M 50,1550 L 750,1550 L 750,1350 L 250,1350 L 250,850 L 50,850 Z M 1550,1550 L 850,1550 L 850,1350 L 1350,1350 L 1350,850 L 1550,850 Z"
+       id="path2" />
+    <path
+       style="fill:#fefefe"
+       d="M 100,100 L 700,100 L 700,200 L 200,200 L 200,700 L 100,700 Z M 1500,100 L 900,100 L 900,200 L 1400,200 L 1400,700 L 1500,700 Z M 100,1500 L 700,1500 L 700,1400 L 200,1400 L 200,900 L 100,900 Z M 1500,1500 L 900,1500 L 900,1400 L 1400,1400 L 1400,900 L 1500,900 Z"
+       id="path3" />
+    <rect
+       style="fill:#323232"
+       width="700"
+       height="700"
+       x="450"
+       y="450"
+       id="rect4" />
+    <rect
+       style="fill:#fefefe"
+       width="600"
+       height="600"
+       x="500"
+       y="500"
+       id="rect5" />
+  </g>
+</svg>

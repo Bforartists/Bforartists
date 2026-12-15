@@ -2304,6 +2304,7 @@ if(WITH_BLENDER)
       view_graph_all
       view_left
       view_navigation
+      view_original_size
       view_ortho
       view_pan
       view_perspective
