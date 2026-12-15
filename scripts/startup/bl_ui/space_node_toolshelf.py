@@ -438,6 +438,7 @@ class NODES_PT_toolshelf_shader_add_shader(bpy.types.Panel, NodePanel):
                 Separator,
                 OperatorEntry("ShaderNodeBackground", pad=18, poll=is_shader_type(context, 'WORLD')),
                 OperatorEntry("ShaderNodeEmission", pad=23),
+                OperatorEntry("ShaderNodeBsdfOpenPBR", pad=15, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfPrincipled", pad=12, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfHairPrincipled", pad=4, poll=is_object and not is_eevee),
                 OperatorEntry("ShaderNodeBsdfToon", pad=20, poll=is_object and not is_eevee),
@@ -460,6 +461,7 @@ class NODES_PT_toolshelf_shader_add_shader(bpy.types.Panel, NodePanel):
                 OperatorEntry("ShaderNodeHoldout", pad=26, poll=is_object),
                 OperatorEntry("ShaderNodeLightAccumulation", pad=7, poll=is_object and is_eevee),  # BFA - new node
                 OperatorEntry("ShaderNodeBsdfMetallic", pad=16, poll=is_object),
+                OperatorEntry("ShaderNodeBsdfOpenPBR", pad=15, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfPrincipled", pad=12, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfHairPrincipled", pad=4, poll=is_object and not is_eevee),
                 OperatorEntry("ShaderNodeBsdfRayPortal", pad=11, poll=is_object and not is_eevee),
