@@ -1,0 +1,110 @@
+{
+ "subject": "light",
+ "order": "arms_spine",
+ "steps": [
+  {
+   "label": "arm.L",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "new armature",
+   "bones": 14
+  },
+  {
+   "label": "arm.R",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "parented to bone root of BIPED Light Rig (the rig's root bone (it has no spine), 1631 mm from the part's root)",
+   "bones": 13
+  },
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "parented to bone root of BIPED Light Rig (the rig's shared root bone; parts built before it are moved to its sockets); 10 bones of earlier parts now hang from the new sockets",
+   "bones": 9
+  }
+ ],
+ "armatures": [
+  "BIPED Light Rig"
+ ],
+ "weights": {
+  "vertices": 666,
+  "no_weight": 0,
+  "sum_min": 0.999,
+  "sum_max": 1.0,
+  "partial_under_0p98": 0
+ },
+ "poses": [
+  {
+   "pose": "hand L forward+up",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.4,
+   "max_stretch_outside_joint": 1.4,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "hand R down 10cm",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "max_stretch_outside_joint": 1.0,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "spine_1 turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "max_stretch_outside_joint": 1.1,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "chest turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "max_stretch_outside_joint": 1.1,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "hips turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "max_stretch_outside_joint": 1.0,
+   "bands_pct_height": []
+  }
+ ],
+ "follow": {
+  "spine_chest": {
+   "DEF-upper_arm.L": 58.6,
+   "DEF-upper_arm.R": 58.6,
+   "DEF-hand.L": 269.9,
+   "DEF-hand.R": 269.9
+  }
+ },
+ "parents": {
+  "fk_upper_arm.L": "SOCK-shoulder.L",
+  "ik_hand.L": "SOCK-shoulder.L",
+  "DEF-upper_arm.L": "SOCK-shoulder.L",
+  "fk_upper_arm.R": "SOCK-shoulder.R",
+  "ik_hand.R": "SOCK-shoulder.R"
+ },
+ "worst": {
+  "over_2x_outside_joint": 0,
+  "over_4x": 0,
+  "max_stretch": 1.4
+ }
+}

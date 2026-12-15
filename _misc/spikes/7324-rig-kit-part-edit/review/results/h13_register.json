@@ -1,0 +1,93 @@
+[
+ {
+  "step": "register",
+  "result": "ok",
+  "keymap_items": 9,
+  "load_post": 2,
+  "undo_post": 2,
+  "ops": true,
+  "gizmo": false,
+  "wm_prop": true,
+  "menu_funcs": 2,
+  "timer": false,
+  "active": false
+ },
+ {
+  "step": "open",
+  "result": "ok",
+  "keymap_items": 9,
+  "load_post": 2,
+  "undo_post": 2,
+  "ops": true,
+  "gizmo": false,
+  "wm_prop": true,
+  "menu_funcs": 2,
+  "timer": true,
+  "active": true
+ },
+ {
+  "step": "unregister",
+  "result": "ok",
+  "keymap_items": 0,
+  "load_post": 0,
+  "undo_post": 0,
+  "ops": false,
+  "gizmo": false,
+  "wm_prop": false,
+  "menu_funcs": 0,
+  "timer": false,
+  "active": false
+ },
+ {
+  "step": "register",
+  "result": "ok",
+  "keymap_items": 9,
+  "load_post": 2,
+  "undo_post": 2,
+  "ops": true,
+  "gizmo": false,
+  "wm_prop": true,
+  "menu_funcs": 2,
+  "timer": false,
+  "active": false
+ },
+ {
+  "step": "open",
+  "result": "ok",
+  "keymap_items": 9,
+  "load_post": 2,
+  "undo_post": 2,
+  "ops": true,
+  "gizmo": false,
+  "wm_prop": true,
+  "menu_funcs": 2,
+  "timer": true,
+  "active": true
+ },
+ {
+  "step": "unregister",
+  "result": "ok",
+  "keymap_items": 0,
+  "load_post": 0,
+  "undo_post": 0,
+  "ops": false,
+  "gizmo": false,
+  "wm_prop": false,
+  "menu_funcs": 0,
+  "timer": false,
+  "active": false
+ },
+ {
+  "step": "register",
+  "result": "ok",
+  "keymap_items": 9,
+  "load_post": 2,
+  "undo_post": 2,
+  "ops": true,
+  "gizmo": false,
+  "wm_prop": true,
+  "menu_funcs": 2,
+  "timer": false,
+  "active": false
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "checks": [
+  {
+   "name": "no kit loaded: the add-on module is not importable here",
+   "ok": true
+  },
+  {
+   "name": "the rig opens with its bones, shapes, collections",
+   "ok": true,
+   "bones": 17
+  },
+  {
+   "name": "drivers survive and are valid",
+   "ok": true,
+   "drivers": 3
+  },
+  {
+   "name": "posing the IK hand moves the deform hand (IK solved by plain Blender)",
+   "ok": true,
+   "moved_mm": 145.5
+  },
+  {
+   "name": "the mesh follows the posed arm",
+   "ok": true,
+   "over_5mm": 101,
+   "max_mm": 120.8
+  },
+  {
+   "name": "vertices far from the arm stay (legs and head)",
+   "ok": true,
+   "legs_max_mm": 0.0
+  },
+  {
+   "name": "switching to FK (the driver reads the custom property) and bending the FK forearm moves the hand",
+   "ok": true,
+   "moved_mm": 179.5
+  }
+ ],
+ "program": "5.4.0 Alpha",
+ "all_ok": true
+}

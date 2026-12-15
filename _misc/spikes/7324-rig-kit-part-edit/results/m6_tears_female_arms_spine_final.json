@@ -1,0 +1,121 @@
+{
+ "subject": "female",
+ "order": "arms_spine",
+ "steps": [
+  {
+   "label": "arm.L",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "new armature",
+   "bones": 14
+  },
+  {
+   "label": "arm.R",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "parented to bone root of GEO-body_female_stylized Rig (the rig's root bone (it has no spine), 1296 mm from the part's root)",
+   "bones": 13
+  },
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "parented to bone root of GEO-body_female_stylized Rig (the rig's shared root bone; parts built before it are moved to its sockets); 10 bones of earlier parts now hang from the new sockets",
+   "bones": 9
+  }
+ ],
+ "armatures": [
+  "GEO-body_female_stylized Rig"
+ ],
+ "weights": {
+  "vertices": 12502,
+  "no_weight": 0,
+  "sum_min": 0.999,
+  "sum_max": 1.0,
+  "partial_under_0p98": 0
+ },
+ "poses": [
+  {
+   "pose": "hand L forward+up",
+   "edges_over_2x": 308,
+   "edges_over_2x_outside_joint": 308,
+   "edges_over_4x": 46,
+   "max_stretch": 7.2,
+   "max_stretch_outside_joint": 7.2,
+   "bands_pct_height": [
+    20,
+    30,
+    40,
+    70
+   ]
+  },
+  {
+   "pose": "hand R down 10cm",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.5,
+   "max_stretch_outside_joint": 1.5,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "spine_1 turned",
+   "edges_over_2x": 29,
+   "edges_over_2x_outside_joint": 29,
+   "edges_over_4x": 0,
+   "max_stretch": 2.8,
+   "max_stretch_outside_joint": 2.8,
+   "bands_pct_height": [
+    20,
+    30
+   ]
+  },
+  {
+   "pose": "chest turned",
+   "edges_over_2x": 185,
+   "edges_over_2x_outside_joint": 185,
+   "edges_over_4x": 0,
+   "max_stretch": 3.7,
+   "max_stretch_outside_joint": 3.7,
+   "bands_pct_height": [
+    20,
+    30
+   ]
+  },
+  {
+   "pose": "hips turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "max_stretch_outside_joint": 1.0,
+   "bands_pct_height": []
+  }
+ ],
+ "follow": {
+  "spine_chest": {
+   "DEF-upper_arm.L": 40.2,
+   "DEF-upper_arm.R": 40.2,
+   "DEF-hand.L": 175.6,
+   "DEF-hand.R": 175.6
+  }
+ },
+ "parents": {
+  "fk_upper_arm.L": "SOCK-shoulder.L",
+  "ik_hand.L": "SOCK-shoulder.L",
+  "DEF-upper_arm.L": "SOCK-shoulder.L",
+  "fk_upper_arm.R": "SOCK-shoulder.R",
+  "ik_hand.R": "SOCK-shoulder.R"
+ },
+ "worst": {
+  "over_2x_outside_joint": 308,
+  "over_4x": 46,
+  "max_stretch": 7.2
+ }
+}

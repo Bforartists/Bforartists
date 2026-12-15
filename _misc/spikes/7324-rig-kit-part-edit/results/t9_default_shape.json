@@ -1,0 +1,56 @@
+{
+ "checks": [
+  {
+   "name": "the made part carries its own rest shape in the contract",
+   "ok": true,
+   "rest": [
+    [
+     0.2,
+     0.0,
+     1.4
+    ],
+    [
+     0.48,
+     0.012,
+     1.4
+    ],
+    [
+     0.74,
+     0.0,
+     1.4
+    ],
+    [
+     0.84,
+     0.0,
+     1.4
+    ]
+   ]
+  },
+  {
+   "name": "finder none: no search, the part's own default shape at the cursor, needs adjust",
+   "ok": true,
+   "guess": "default",
+   "length_m": 0.423,
+   "part_len_m": 0.641
+  },
+  {
+   "name": "finder none: the shape is the part's own size scaled by the thickness under the cursor (between 0.25 and 1.5 times)",
+   "ok": true,
+   "ratio": 0.66
+  },
+  {
+   "name": "finder limb: the clean arm is still found on the mesh (unchanged)",
+   "ok": true,
+   "guess": "mesh"
+  },
+  {
+   "name": "a made part dropped where the finder fails keeps its own size (no joints laid across the body)",
+   "ok": true,
+   "guess": "default",
+   "state": "ok",
+   "length_m": 0.961,
+   "part_len_m": 0.641
+  }
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,7 @@
+{
+ "unlinked": "ok: 15 bones",
+ "linked": "FAIL KeyError: ''",
+ "linked_selected": "ok: 15 bones",
+ "linked_updated": "ok: 15 bones",
+ "linked_twice": "FAIL KeyError: '\\u061c;]|\\x01'"
+}

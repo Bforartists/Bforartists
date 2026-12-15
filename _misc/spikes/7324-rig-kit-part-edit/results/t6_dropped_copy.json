@@ -1,0 +1,80 @@
+{
+ "checks": [
+  {
+   "name": "two parts in one rig",
+   "ok": true,
+   "bones": 22
+  },
+  {
+   "name": "Edit Part on the dropped arm opens Part Edit on the rig, the arm's bones only",
+   "ok": true,
+   "coll": "Hand arm.R",
+   "subset": 16,
+   "joints": [
+    [
+     "shoulder",
+     "DEF-upper.R"
+    ],
+    [
+     "elbow",
+     "DEF-upper.R"
+    ],
+    [
+     "wrist",
+     "DEF-fore.R"
+    ],
+    [
+     "hand_tip",
+     "DEF-hand.R"
+    ]
+   ]
+  },
+  {
+   "name": "the joints are bound to the rig's own bone names (side R)",
+   "ok": true
+  },
+  {
+   "name": "candidates are the part's bone ends only",
+   "ok": true
+  },
+  {
+   "name": "Mark as Part copies the arm's bones into a new armature object that is an asset",
+   "ok": true,
+   "bones": 16,
+   "expected": 16,
+   "msg": []
+  },
+  {
+   "name": "the new part's contract holds the arm, built by the armature builder",
+   "ok": true
+  },
+  {
+   "name": "the cut-out part keeps its side (author R) and builds again on L with L names",
+   "ok": true,
+   "author": "R",
+   "names": [
+    "fk_upper.L",
+    "fk_fore.L",
+    "fk_hand.L",
+    "clamp.L"
+   ]
+  },
+  {
+   "name": "the part cut out of the rig builds again",
+   "ok": true,
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -90.0,
+     "rest_error_mm": 0.00011
+    }
+   ],
+   "names": [
+    "fk_upper.L",
+    "fk_fore.L",
+    "fk_hand.L"
+   ]
+  }
+ ],
+ "all_ok": true
+}

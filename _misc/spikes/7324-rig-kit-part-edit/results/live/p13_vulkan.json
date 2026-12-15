@@ -1,0 +1,63 @@
+{
+ "tag": "p13",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Edit Part opened the made part",
+   "ok": true
+  },
+  {
+   "name": "X removed a joint",
+   "ok": true
+  },
+  {
+   "name": "Ctrl+Z inside the mode steps back the handle edit (the joint is back; the file's undo was not used)",
+   "ok": true,
+   "joints": 4,
+   "msg": "Part Edit: edit undone (0 left)"
+  },
+  {
+   "name": "Esc cancelled the mode and kept nothing",
+   "ok": true
+  },
+  {
+   "name": "Enter is Done: the mode ended and the draft is on the armature",
+   "ok": true,
+   "label": "Elbow renamed"
+  },
+  {
+   "name": "the Test button ended Part Edit and started the drop of the part",
+   "ok": true,
+   "session": 1
+  },
+  {
+   "name": "the test drop's preview finds the limb",
+   "ok": true,
+   "kind": "ok",
+   "reason": ""
+  },
+  {
+   "name": "a click on the forearm built the part there",
+   "ok": true,
+   "colls": [
+    "FK",
+    "MCH",
+    "IK",
+    "DEF",
+    "Sockets",
+    "Hand arm.L"
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "elapsed_s": 18.9,
+ "all_ok": true
+}

@@ -1,0 +1,537 @@
+{
+ "placed": {
+  "worst_deform_mm": 0.001,
+  "worst_deform": "DEF-thigh.L.001",
+  "worst_any_mm": 844.082,
+  "worst_deform_deg": 2.038,
+  "worst_deform_deg_bone": "DEF-shin.L.001",
+  "deform_bones": 6,
+  "deform_over_1mm": 0,
+  "worst_nondeform_ctl_mm": {}
+ },
+ "into_rig_with_root": [
+  {
+   "owner": "MCH-thigh_parent_widget.L",
+   "con": "Copy Scale",
+   "type": "COPY_SCALE",
+   "targets": [
+    "root"
+   ],
+   "is_valid": true
+  },
+  {
+   "owner": "MCH-thigh_parent.L",
+   "con": "Copy Scale",
+   "type": "COPY_SCALE",
+   "targets": [
+    "root"
+   ],
+   "is_valid": true
+  },
+  {
+   "owner": "MCH-thigh_parent.L",
+   "con": "Copy Rotation",
+   "type": "COPY_ROTATION",
+   "targets": [
+    "root"
+   ],
+   "is_valid": true
+  },
+  {
+   "owner": "MCH-foot_ik.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "targets": [
+    "root",
+    "torso",
+    "ORG-spine",
+    "ORG-spine.003",
+    "ORG-spine.006"
+   ],
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-thigh_ik_target.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "targets": [
+    "root",
+    "torso",
+    "ORG-spine",
+    "ORG-spine.003",
+    "ORG-spine.006",
+    "MCH-thigh_ik_target.L"
+   ],
+   "is_valid": false
+  }
+ ],
+ "own_movers": {
+  "VIS_thigh_ik_pole.L": {
+   "total_mm": 0.001,
+   "total_deg": 94.011,
+   "tail_mm": 844.082,
+   "own_mm": 0.001,
+   "own_deg": 94.011,
+   "deform": false,
+   "parent": "",
+   "cons": [
+    [
+     "COPY_LOCATION",
+     "Copy Location",
+     "ORG-shin.L",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ],
+    [
+     "STRETCH_TO",
+     "Stretch To",
+     "thigh_ik_target.L",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ]
+   ]
+  },
+  "MCH-shin_tweak.L.001": {
+   "total_mm": 0.001,
+   "total_deg": 2.038,
+   "tail_mm": 0.001,
+   "own_mm": 0.0,
+   "own_deg": 2.038,
+   "deform": false,
+   "parent": "ORG-shin.L",
+   "cons": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms",
+     "shin_tweak.L",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ],
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms.001",
+     "foot_tweak.L",
+     "WORLD",
+     "WORLD",
+     0.5,
+     false,
+     true
+    ],
+    [
+     "DAMPED_TRACK",
+     "Damped Track",
+     "foot_tweak.L",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ]
+   ]
+  },
+  "DEF-shin.L.001": {
+   "total_mm": 0.001,
+   "total_deg": 2.038,
+   "tail_mm": 0.001,
+   "own_mm": 0.0,
+   "own_deg": 2.038,
+   "deform": true,
+   "parent": "DEF-shin.L",
+   "cons": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms",
+     "shin_tweak.L.001",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ],
+    [
+     "STRETCH_TO",
+     "Stretch To",
+     "foot_tweak.L",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ]
+   ]
+  },
+  "DEF-foot.L": {
+   "total_mm": 0.001,
+   "total_deg": 0.0,
+   "tail_mm": 0.0,
+   "own_mm": 0.001,
+   "own_deg": 2.044,
+   "deform": true,
+   "parent": "DEF-shin.L.001",
+   "cons": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms",
+     "foot_tweak.L",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ],
+    [
+     "STRETCH_TO",
+     "Stretch To",
+     "ORG-toe.L",
+     "WORLD",
+     "WORLD",
+     1.0,
+     false,
+     true
+    ]
+   ]
+  }
+ },
+ "relations": [
+  {
+   "owner": "VIS_thigh_ik_pole.L",
+   "con": "Copy Location",
+   "type": "COPY_LOCATION",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "ORG-shin.L",
+   "source": {
+    "rot_deg": 176.1395,
+    "head_to_target_mm": 0.0,
+    "tail_to_target_mm": 41.595,
+    "aim_deg": 0.0
+   },
+   "built": {
+    "rot_deg": 179.1838,
+    "head_to_target_mm": 0.0,
+    "tail_to_target_mm": 41.595,
+    "aim_deg": 0.0
+   },
+   "use_offset": false,
+   "mix": null
+  },
+  {
+   "owner": "VIS_thigh_ik_pole.L",
+   "con": "Stretch To",
+   "type": "STRETCH_TO",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "thigh_ik_target.L",
+   "source": {
+    "rot_deg": 89.4557,
+    "head_to_target_mm": 840.153,
+    "tail_to_target_mm": 841.968,
+    "aim_deg": 91.0858
+   },
+   "built": {
+    "rot_deg": 87.1375,
+    "head_to_target_mm": 789.109,
+    "tail_to_target_mm": 793.104,
+    "aim_deg": 94.0106
+   },
+   "use_offset": null,
+   "mix": null
+  },
+  {
+   "owner": "MCH-shin_tweak.L.001",
+   "con": "Copy Transforms",
+   "type": "COPY_TRANSFORMS",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "shin_tweak.L",
+   "source": {
+    "rot_deg": 2.6343,
+    "head_to_target_mm": 207.974,
+    "tail_to_target_mm": 259.968,
+    "aim_deg": 180.0
+   },
+   "built": {
+    "rot_deg": 2.6346,
+    "head_to_target_mm": 207.524,
+    "tail_to_target_mm": 259.405,
+    "aim_deg": 180.0
+   },
+   "use_offset": null,
+   "mix": "REPLACE"
+  },
+  {
+   "owner": "MCH-shin_tweak.L.001",
+   "con": "Copy Transforms.001",
+   "type": "COPY_TRANSFORMS",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "foot_tweak.L",
+   "source": {
+    "rot_deg": 71.2773,
+    "head_to_target_mm": 207.974,
+    "tail_to_target_mm": 155.981,
+    "aim_deg": 0.0
+   },
+   "built": {
+    "rot_deg": 63.9991,
+    "head_to_target_mm": 207.524,
+    "tail_to_target_mm": 155.643,
+    "aim_deg": 0.0
+   },
+   "use_offset": null,
+   "mix": "REPLACE"
+  },
+  {
+   "owner": "MCH-shin_tweak.L.001",
+   "con": "Damped Track",
+   "type": "DAMPED_TRACK",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "foot_tweak.L",
+   "source": {
+    "rot_deg": 71.2773,
+    "head_to_target_mm": 207.974,
+    "tail_to_target_mm": 155.981,
+    "aim_deg": 0.0
+   },
+   "built": {
+    "rot_deg": 63.9991,
+    "head_to_target_mm": 207.524,
+    "tail_to_target_mm": 155.643,
+    "aim_deg": 0.0
+   },
+   "use_offset": null,
+   "mix": null
+  },
+  {
+   "owner": "DEF-shin.L.001",
+   "con": "Copy Transforms",
+   "type": "COPY_TRANSFORMS",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "shin_tweak.L.001",
+   "source": {
+    "rot_deg": 0.0,
+    "head_to_target_mm": 0.0,
+    "tail_to_target_mm": 207.974,
+    "aim_deg": 177.9117
+   },
+   "built": {
+    "rot_deg": 0.0,
+    "head_to_target_mm": 0.0,
+    "tail_to_target_mm": 207.524,
+    "aim_deg": 0.0
+   },
+   "use_offset": null,
+   "mix": "REPLACE"
+  },
+  {
+   "owner": "DEF-shin.L.001",
+   "con": "Stretch To",
+   "type": "STRETCH_TO",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "foot_tweak.L",
+   "source": {
+    "rot_deg": 71.4233,
+    "head_to_target_mm": 207.974,
+    "tail_to_target_mm": 0.0,
+    "aim_deg": 0.0
+   },
+   "built": {
+    "rot_deg": 63.9985,
+    "head_to_target_mm": 207.524,
+    "tail_to_target_mm": 0.0,
+    "aim_deg": 0.0
+   },
+   "use_offset": null,
+   "mix": null
+  },
+  {
+   "owner": "DEF-foot.L",
+   "con": "Copy Transforms",
+   "type": "COPY_TRANSFORMS",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "foot_tweak.L",
+   "source": {
+    "rot_deg": 0.0,
+    "head_to_target_mm": 0.0,
+    "tail_to_target_mm": 163.615,
+    "aim_deg": 105.0542
+   },
+   "built": {
+    "rot_deg": 0.4054,
+    "head_to_target_mm": 0.0,
+    "tail_to_target_mm": 130.72,
+    "aim_deg": 0.0
+   },
+   "use_offset": null,
+   "mix": "REPLACE"
+  },
+  {
+   "owner": "DEF-foot.L",
+   "con": "Stretch To",
+   "type": "STRETCH_TO",
+   "space": [
+    "WORLD",
+    "WORLD"
+   ],
+   "target": "ORG-toe.L",
+   "source": {
+    "rot_deg": 179.9805,
+    "head_to_target_mm": 163.615,
+    "tail_to_target_mm": 0.0,
+    "aim_deg": 0.0
+   },
+   "built": {
+    "rot_deg": 179.6258,
+    "head_to_target_mm": 130.72,
+    "tail_to_target_mm": 0.0,
+    "aim_deg": 0.0
+   },
+   "use_offset": null,
+   "mix": null
+  }
+ ],
+ "identity": {
+  "worst_deform_mm": 0.0
+ },
+ "uniform_scale_0_9": {
+  "worst_deform_mm": 0.0
+ },
+ "external_constraints": [
+  {
+   "owner": "MCH-thigh_parent_widget.L",
+   "con": "Copy Scale",
+   "type": "COPY_SCALE",
+   "subtarget": "root",
+   "is_valid": false,
+   "mute": false,
+   "influence": 1.0
+  },
+  {
+   "owner": "MCH-thigh_parent.L",
+   "con": "Copy Scale",
+   "type": "COPY_SCALE",
+   "subtarget": "root",
+   "is_valid": false,
+   "mute": false,
+   "influence": 1.0
+  },
+  {
+   "owner": "MCH-thigh_parent.L",
+   "con": "Copy Rotation",
+   "type": "COPY_ROTATION",
+   "subtarget": "root",
+   "is_valid": false,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "MCH-foot_ik.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "root",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-foot_ik.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "torso",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-foot_ik.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "ORG-spine",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-foot_ik.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "ORG-spine.003",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-foot_ik.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "ORG-spine.006",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-thigh_ik_target.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "root",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-thigh_ik_target.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "torso",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-thigh_ik_target.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "ORG-spine",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-thigh_ik_target.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "ORG-spine.003",
+   "is_valid": false
+  },
+  {
+   "owner": "MCH-thigh_ik_target.parent.L",
+   "con": "SWITCH_PARENT",
+   "type": "ARMATURE",
+   "subtarget": "ORG-spine.006",
+   "is_valid": false
+  }
+ ],
+ "external_drivers": [],
+ "driver_valid": {
+  "valid": 21,
+  "total": 21
+ },
+ "report_external_refs": [
+  "MCH-thigh_parent_widget.L.Copy Scale -> root",
+  "MCH-thigh_parent.L.Copy Scale -> root",
+  "MCH-thigh_parent.L.Copy Rotation -> root"
+ ]
+}

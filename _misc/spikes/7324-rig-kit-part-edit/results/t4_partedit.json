@@ -1,0 +1,287 @@
+{
+ "checks": [
+  {
+   "name": "Make Part opens the mode with a first guess",
+   "ok": true,
+   "joints": [
+    [
+     "shoulder",
+     "DEF-upper.L",
+     "head"
+    ],
+    [
+     "elbow",
+     "DEF-upper.L",
+     "tail"
+    ],
+    [
+     "wrist",
+     "DEF-fore.L",
+     "tail"
+    ],
+    [
+     "hand_tip",
+     "DEF-hand.L",
+     "tail"
+    ]
+   ],
+   "kind": "arm"
+  },
+  {
+   "name": "the guess is the deform chain (not the twist bone, not the controls)",
+   "ok": true
+  },
+  {
+   "name": "plug is the first joint, accepts an arm socket",
+   "ok": true,
+   "plug": {
+    "joint": "shoulder",
+    "accepts": [
+     "limb_root"
+    ]
+   }
+  },
+  {
+   "name": "candidates are the bone ends that are no joint yet",
+   "ok": true,
+   "n": 6
+  },
+  {
+   "name": "rename a joint (free text)",
+   "ok": true
+  },
+  {
+   "name": "reorder",
+   "ok": true
+  },
+  {
+   "name": "undo puts the order back",
+   "ok": true,
+   "msg": 1
+  },
+  {
+   "name": "remove a joint",
+   "ok": true
+  },
+  {
+   "name": "validation: fewer than three joints named in plain words",
+   "ok": true,
+   "msgs": []
+  },
+  {
+   "name": "add a joint from a bone end (named from the kind's list)",
+   "ok": true,
+   "added": {
+    "id": "hand_tip",
+    "label": "Hand tip",
+    "bone": "DEF-hand.L",
+    "end": "tail"
+   }
+  },
+  {
+   "name": "redo",
+   "ok": true
+  },
+  {
+   "name": "socket on a bone end",
+   "ok": true,
+   "socket": {
+    "id": "digit_l",
+    "bone": "DEF-hand.L",
+    "end": "tail",
+    "kind": "digit_root",
+    "side": "L",
+    "dir": null,
+    "joint": "hand_tip",
+    "own": false
+   }
+  },
+  {
+   "name": "validation: no joints",
+   "ok": true,
+   "msgs": [
+    "The part has no joints yet. Click the end of a bone to add one.",
+    "The plug joint 'shoulder' is not one of the joints any more. Mark a plug again.",
+    "The socket 'digit_l' sits on a joint that was removed. Remove the socket or put it on another joint."
+   ]
+  },
+  {
+   "name": "validation: no plug",
+   "ok": true,
+   "msgs": [
+    "No plug: mark the joint where the part attaches to the rest of the rig (usually the first one)."
+   ]
+  },
+  {
+   "name": "Mark as Part: asset with the part tag and a tile picture",
+   "ok": true,
+   "asset_name": "Hand arm test",
+   "warnings": []
+  },
+  {
+   "name": "contract written and versioned",
+   "ok": true,
+   "id": "hand_arm_test"
+  },
+  {
+   "name": "the finder hints come from the joints",
+   "ok": true
+  },
+  {
+   "name": "the rig description of the armature is stored with the part",
+   "ok": true,
+   "controls": 5
+  },
+  {
+   "name": "the drop reads the contract: builder, plug, finder",
+   "ok": true,
+   "plug": "limb_root",
+   "variants": [
+    {
+     "id": "hand_arm_test",
+     "label": "Hand arm"
+    }
+   ]
+  },
+  {
+   "name": "save to the library folder",
+   "ok": true,
+   "path": "<work>\\7324_part_edit\\library\\t4\\hand_arm_test.blend",
+   "size": 19513
+  },
+  {
+   "name": "a second save does not overwrite without asking",
+   "ok": true,
+   "msg": "hand_arm_test.blend already exists. Nothing was written."
+  },
+  {
+   "name": "with permission it overwrites",
+   "ok": true
+  },
+  {
+   "name": "the part file reads back: contract and path",
+   "ok": true
+  },
+  {
+   "name": "the library file holds the object and its shapes",
+   "ok": true,
+   "objects": [
+    "WGT-sphere",
+    "WGT-circle",
+    "WGT-box",
+    "Hand arm test"
+   ]
+  },
+  {
+   "name": "build from the library file: bones, mirrored side R, shapes kept",
+   "ok": true,
+   "bones": 16,
+   "mirror": true
+  },
+  {
+   "name": "the file's source object is gone again after the build (not left in the scene)",
+   "ok": true
+  },
+  {
+   "name": "Edit Part on a made part",
+   "ok": true
+  },
+  {
+   "name": "re-mark keeps the asset and writes the changed joint",
+   "ok": true,
+   "joints": [
+    [
+     "shoulder",
+     "head"
+    ],
+    [
+     "elbow_joint",
+     "tail"
+    ],
+    [
+     "wrist_joint",
+     "tail"
+    ],
+    [
+     "hand_tip",
+     "head"
+    ]
+   ]
+  },
+  {
+   "name": "shipped part opens read-only with the joints shown",
+   "ok": true,
+   "joints": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ]
+  },
+  {
+   "name": "a read-only part cannot be marked",
+   "ok": true,
+   "msg": [
+    "This part is read-only. Use Duplicate to edit first."
+   ]
+  },
+  {
+   "name": "Duplicate to edit: an armature part with joints bound to bone ends",
+   "ok": true,
+   "bones": 14,
+   "joints": [
+    [
+     "shoulder",
+     "DEF-upper_arm.L",
+     "head"
+    ],
+    [
+     "elbow",
+     "DEF-upper_arm.twist.L",
+     "tail"
+    ],
+    [
+     "wrist",
+     "DEF-forearm.twist.L",
+     "tail"
+    ],
+    [
+     "hand_tip",
+     "DEF-hand.L",
+     "tail"
+    ]
+   ],
+   "sockets": [
+    {
+     "id": "def_hand",
+     "bone": "DEF-hand.L",
+     "end": "head",
+     "kind": "digit_root",
+     "side": "",
+     "dir": null,
+     "joint": "",
+     "own": false
+    }
+   ]
+  },
+  {
+   "name": "the duplicate can be marked as a part",
+   "ok": true,
+   "msg": []
+  },
+  {
+   "name": "the duplicate builds like the shipped part (IK, description)",
+   "ok": true,
+   "fits": [
+    {
+     "bone": "ik_forearm.L",
+     "pole_angle_deg": -90.0,
+     "rest_error_mm": 0.00177
+    }
+   ],
+   "bones": 15
+  }
+ ],
+ "program": "5.4.0 Alpha",
+ "all_ok": true
+}

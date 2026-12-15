@@ -1,0 +1,54 @@
+{
+ "light": {
+  "vertices": 666,
+  "max_diff_mm": 4.17,
+  "p99_diff_mm": 2.83,
+  "mean_diff_mm": 0.219,
+  "vertices_over_5mm": 0,
+  "auto_bind_ms": 9.6,
+  "proxy_bind_ms": 76.6,
+  "auto_release_ms": 44.8,
+  "proxy_release_ms": 164.3,
+  "auto_weighted": 158,
+  "proxy_weighted": 158
+ },
+ "female": {
+  "vertices": 12502,
+  "max_diff_mm": 8.85,
+  "p99_diff_mm": 2.87,
+  "mean_diff_mm": 0.11,
+  "vertices_over_5mm": 41,
+  "auto_bind_ms": 180.2,
+  "proxy_bind_ms": 108.8,
+  "auto_release_ms": 389.6,
+  "proxy_release_ms": 324.1,
+  "auto_weighted": 1809,
+  "proxy_weighted": 1809
+ },
+ "sculpt3k": {
+  "vertices": 2990,
+  "max_diff_mm": 60.96,
+  "p99_diff_mm": 38.51,
+  "mean_diff_mm": 12.04,
+  "vertices_over_5mm": 2041,
+  "auto_bind_ms": 35.1,
+  "proxy_bind_ms": 137.4,
+  "auto_release_ms": 99.3,
+  "proxy_release_ms": 191.1,
+  "auto_weighted": 2990,
+  "proxy_weighted": 2990
+ },
+ "sculpt198k": {
+  "vertices": 198122,
+  "max_diff_mm": 52.27,
+  "p99_diff_mm": 24.42,
+  "mean_diff_mm": 1.827,
+  "vertices_over_5mm": 17810,
+  "auto_bind_ms": 20018.5,
+  "proxy_bind_ms": 228.1,
+  "auto_release_ms": 21089.3,
+  "proxy_release_ms": 453.9,
+  "auto_weighted": 198122,
+  "proxy_weighted": 198122
+ }
+}
