@@ -1331,8 +1331,7 @@ msgid "Show Menus"
 msgstr "Menu's Weergeven"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Toon menu's in de header"
 
 

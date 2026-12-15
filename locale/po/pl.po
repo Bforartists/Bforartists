@@ -1603,8 +1603,7 @@ msgid "Show Menus"
 msgstr "Pokaż menu"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Pokaż menu w nagłówku"
 
 
@@ -30204,7 +30203,7 @@ msgstr "Jeżeli plik zawiera wiele kanałów audio, są one renderowane do jedne
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Blok danych głośnika dla obiektów głośników 3D"
 
 

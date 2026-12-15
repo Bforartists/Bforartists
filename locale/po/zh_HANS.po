@@ -1605,8 +1605,7 @@ msgid "Show Menus"
 msgstr "显示菜单"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "显示标题栏菜单"
 
 
@@ -30206,7 +30205,7 @@ msgstr "如果文件包含多条音轨, 将渲染为单一整体"
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "用于 3D 音频扬声器物体的扬声器数据块"
 
 

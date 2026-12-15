@@ -1146,8 +1146,7 @@ msgid "Show Menus"
 msgstr "Εμφάνιση των Μενού"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Εμφάνιση των μενού στην κεφαλίδα"
 
 

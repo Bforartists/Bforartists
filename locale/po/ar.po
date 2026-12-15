@@ -700,8 +700,7 @@ msgid "Show Menus"
 msgstr "ﺔﻤﺋﺎﻘﻟﺍ ﺮﻬﻇﺃ"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "ﺔﻴﺳﺃﺮﻟﺍ ﻲﻓ ﺔﻤﺋﺎﻘﻟﺍ ﺮﻬﻇﺃ"
 
 

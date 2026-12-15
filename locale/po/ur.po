@@ -1341,8 +1341,7 @@ msgid "Show Menus"
 msgstr "ﮟﯿﺋﺎﮭﮐﺩ ﻮﯿﻨﯿﻣ"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "ﮟﯿﺋﺎﮭﮐﺩ ﻮﯿﻨﯿﻣ ﮟﯿﻣ ﺭﮉﯿﮨ"
 
 
@@ -26271,7 +26270,7 @@ msgstr "ﮟﯿﮨ ﮯﺗﺎﺟ ﮈﺭﮉﻨﯾﺭ ﮟﯿﻣ ﯽﮨ ﮏﯾﺍ ﮦ
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "3D ﮎﻼ﻿ﺑ ﺎﭩﯾﮈ ﺮﮑﯿﭙﺳﺍ ﮯﯿﻟ ﮯﮐ ءﺎﯿﺷﺍ ﺮﮑﯿﭙﺳﺍ ﻮﯾﮈﺁ"
 
 

@@ -1603,8 +1603,7 @@ msgid "Show Menus"
 msgstr "მენიუების ჩვენება"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "აჩვენე მენიუები კოლონტიტულში"
 
 
@@ -30115,7 +30114,7 @@ msgstr "თუ ფაილი რამოდენიმე აუდიო �
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "სპიკერის მონაცემთა ბლოკი 3D აუდიო სპიკერის ობიექტებისთვის"
 
 

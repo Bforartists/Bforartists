@@ -45,8 +45,9 @@ namespace blender {
 static void rna_def_speaker(BlenderRNA *brna)
 {
   rna::StructBuilder srna = rna::add_struct(brna, "Speaker", "ID");
+  /* BFA - say "data", not "data-block" */
   srna.label("Speaker")
-      .description("Speaker data´for 3D audio speaker objects") /* BFA */
+      .description("Speaker data for 3D audio speaker objects")
       .icon(ICON_SPEAKER);
 
   srna.add_bool("muted")

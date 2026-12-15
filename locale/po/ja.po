@@ -1623,8 +1623,7 @@ msgid "Show Menus"
 msgstr "メニューを表示"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "ヘッダーにメニューを表示します"
 
 
@@ -30671,7 +30670,7 @@ msgstr "ファイルに複数のオーディオチャンネルがある場合，
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "3Dオーディオスピーカーオブジェクト用のスピーカーデータブロック"
 
 

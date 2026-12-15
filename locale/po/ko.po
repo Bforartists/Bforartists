@@ -1579,8 +1579,7 @@ msgid "Show Menus"
 msgstr "메뉴를 표시"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "헤더에서 메뉴를 표시"
 
 
@@ -28698,7 +28697,7 @@ msgstr "파일에 여러 개의 오디오 채널이 포함되어 있으면 하�
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "3D 오디오 스피커 오브젝트에 대한 스피커 데이터 블록"
 
 

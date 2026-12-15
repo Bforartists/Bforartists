@@ -1196,8 +1196,7 @@ msgid "Show Menus"
 msgstr "Menüs zeigen"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Menüs in der Kopfleiste anzeigen"
 
 
@@ -59829,8 +59828,9 @@ msgstr "Klangdaten, die auf eine externe oder gepackte Klangdatei verweisen"
 msgid "Sound sample file used by this Sound data"
 msgstr "Von diesen Klangdaten verwendete Klang-Sample-Datei"
 
+# BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
 # BFA - machine translated, please review
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Lautsprecherdaten für 3D-Audio-Lautsprecherobjekte"
 
 # BFA - machine translated, please review

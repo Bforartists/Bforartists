@@ -539,7 +539,7 @@ static void rna_def_area(BlenderRNA *brna)
   srna.add_bool("show_menus")
       .sdna_negative("flag", HEADER_NO_PULLDOWN)
       .label("Show Menus")
-      .description("Show Show menus in the header"); /* BFA */
+      .description("Show menus in the header");
 
   // bfa - show hide the editortype menu
   srna.add_bool("show_editortypemenu")
