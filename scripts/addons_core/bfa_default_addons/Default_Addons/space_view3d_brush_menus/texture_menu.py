@@ -34,6 +34,8 @@ class TextureMenu(Menu):
     def sculpt(self, layout, context):
         has_brush = utils_core.get_brush_link(context, types="brush")
         tex_slot = has_brush.texture_slot if has_brush else None
+        # BFA - Rake, Angle and Random Angle moved from the texture slot to the brush (deprecated texture slot properties)
+        tip_settings = has_brush.tip_settings if has_brush else None
 
         # Menus
         layout.row().menu(Textures.bl_idname)
@@ -42,25 +44,29 @@ class TextureMenu(Menu):
 
         # Checkboxes
         if tex_slot:
+            # BFA - Rake, Angle and Random Angle are brush tip settings now. Shown like the Shape panel does
+            # (brush_tip_orientation_settings in properties_paint_common.py), whatever the texture mapping is
+            has_rake = has_brush.sculpt_capabilities.has_rake
+            if has_rake:
+                layout.row().prop(tip_settings, "use_rake", toggle=True)
+                layout.row().prop(tip_settings, "use_random", toggle=True)
+
+            layout.row().prop(tip_settings, "angle",
+                              text=utils_core.PIW + "Angle", slider=True)
+
+            if has_rake and tip_settings.use_random:
+                layout.row().prop(tip_settings, "random_angle",
+                                  text=utils_core.PIW + "Random Angle", slider=True)
+
             if tex_slot.map_mode != '3D':
-                if tex_slot.map_mode in ('RANDOM', 'VIEW_PLANE', 'AREA_PLANE'):
-                    layout.row().prop(tex_slot, "use_rake", toggle=True)
-                    layout.row().prop(tex_slot, "use_random", toggle=True)
-
-                # Sliders
-                layout.row().prop(tex_slot, "angle",
-                                  text=utils_core.PIW + "Angle", slider=True)
-
-                if tex_slot.map_mode in ('RANDOM', 'VIEW_PLANE') and tex_slot.use_random:
-                    layout.row().prop(tex_slot, "random_angle",
-                                      text=utils_core.PIW + "Random Angle", slider=True)
-
                 # Operator
                 if tex_slot.map_mode == 'STENCIL':
                     if has_brush.texture and has_brush.texture.type == 'IMAGE':
                         layout.row().operator("brush.stencil_fit_image_aspect")
 
                     layout.row().operator("brush.stencil_reset_transform")
+                    # BFA - the stencil has its own rotation now
+                    layout.row().prop(tex_slot, "stencil_angle", text=utils_core.PIW + "Rotation")
 
         else:
             layout.row().label(text="No Texture Slot available", icon="INFO")
@@ -68,6 +74,8 @@ class TextureMenu(Menu):
     def vertpaint(self, layout, context):
         has_brush = utils_core.get_brush_link(context, types="brush")
         tex_slot = has_brush.texture_slot if has_brush else None
+        # BFA - Rake, Angle and Random Angle moved from the texture slot to the brush (deprecated texture slot properties)
+        tip_settings = has_brush.tip_settings if has_brush else None
 
         # Menus
         layout.row().menu(Textures.bl_idname)
@@ -75,25 +83,28 @@ class TextureMenu(Menu):
 
         # Checkboxes
         if tex_slot:
+            # BFA - Rake, Angle and Random Angle are brush tip settings now. Shown like the Shape panel does
+            # (brush_tip_orientation_settings in properties_paint_common.py), whatever the texture mapping is
+            # Rake is always available in Vertex Paint and Texture Paint
+            layout.row().prop(tip_settings, "use_rake", toggle=True)
+            layout.row().prop(tip_settings, "use_random", toggle=True)
+
+            layout.row().prop(tip_settings, "angle",
+                              text=utils_core.PIW + "Angle", slider=True)
+
+            if tip_settings.use_random:
+                layout.row().prop(tip_settings, "random_angle",
+                                  text=utils_core.PIW + "Random Angle", slider=True)
+
             if tex_slot.map_mode != '3D':
-                if tex_slot.map_mode in ('RANDOM', 'VIEW_PLANE'):
-                    layout.row().prop(tex_slot, "use_rake", toggle=True)
-                    layout.row().prop(tex_slot, "use_random", toggle=True)
-
-                # Sliders
-                layout.row().prop(tex_slot, "angle",
-                                  text=utils_core.PIW + "Angle", slider=True)
-
-                if tex_slot.map_mode in ('RANDOM', 'VIEW_PLANE') and tex_slot.use_random:
-                    layout.row().prop(tex_slot, "random_angle",
-                                      text=utils_core.PIW + "Random Angle", slider=True)
-
                 # Operator
                 if tex_slot.map_mode == 'STENCIL':
                     if has_brush.texture and has_brush.texture.type == 'IMAGE':
                         layout.row().operator("brush.stencil_fit_image_aspect")
 
                     layout.row().operator("brush.stencil_reset_transform")
+                    # BFA - the stencil has its own rotation now
+                    layout.row().prop(tex_slot, "stencil_angle", text=utils_core.PIW + "Rotation")
 
         else:
             layout.row().label(text="No Texture Slot available", icon="INFO")
@@ -101,6 +112,8 @@ class TextureMenu(Menu):
     def texpaint(self, layout, context):
         has_brush = utils_core.get_brush_link(context, types="brush")
         tex_slot = has_brush.texture_slot if has_brush else None
+        # BFA - Rake, Angle and Random Angle moved from the texture slot to the brush (deprecated texture slot properties)
+        tip_settings = has_brush.tip_settings if has_brush else None
         mask_tex_slot = has_brush.mask_texture_slot if has_brush else None
 
         # Texture Section
@@ -112,25 +125,28 @@ class TextureMenu(Menu):
 
         # Checkboxes
         if tex_slot:
+            # BFA - Rake, Angle and Random Angle are brush tip settings now. Shown like the Shape panel does
+            # (brush_tip_orientation_settings in properties_paint_common.py), whatever the texture mapping is
+            # Rake is always available in Vertex Paint and Texture Paint
+            layout.row().prop(tip_settings, "use_rake", toggle=True)
+            layout.row().prop(tip_settings, "use_random", toggle=True)
+
+            layout.row().prop(tip_settings, "angle",
+                              text=utils_core.PIW + "Angle", slider=True)
+
+            if tip_settings.use_random:
+                layout.row().prop(tip_settings, "random_angle",
+                                  text=utils_core.PIW + "Random Angle", slider=True)
+
             if tex_slot.map_mode != '3D':
-                if tex_slot.map_mode in ('RANDOM', 'VIEW_PLANE'):
-                    layout.row().prop(tex_slot, "use_rake", toggle=True)
-                    layout.row().prop(tex_slot, "use_random", toggle=True)
-
-                # Sliders
-                layout.row().prop(tex_slot, "angle",
-                                  text=utils_core.PIW + "Angle", slider=True)
-
-                if tex_slot.map_mode in ('RANDOM', 'VIEW_PLANE') and tex_slot.use_random:
-                    layout.row().prop(tex_slot, "random_angle",
-                                      text=utils_core.PIW + "Random Angle", slider=True)
-
                 # Operator
                 if tex_slot.map_mode == 'STENCIL':
                     if has_brush.texture and has_brush.texture.type == 'IMAGE':
                         layout.row().operator("brush.stencil_fit_image_aspect")
 
                     layout.row().operator("brush.stencil_reset_transform")
+                    # BFA - the stencil has its own rotation now
+                    layout.row().prop(tex_slot, "stencil_angle", text=utils_core.PIW + "Rotation")
 
         else:
             layout.row().label(text="No Texture Slot available", icon="INFO")
@@ -147,18 +163,7 @@ class TextureMenu(Menu):
 
         # Checkboxes
         if mask_tex_slot:
-            if mask_tex_slot.mask_map_mode in ('RANDOM', 'VIEW_PLANE'):
-                layout.row().prop(mask_tex_slot, "use_rake", toggle=True)
-                layout.row().prop(mask_tex_slot, "use_random", toggle=True)
-
-            # Sliders
-            layout.row().prop(mask_tex_slot, "angle",
-                              text=utils_core.PIW + "Angle", icon_value=5, slider=True)
-
-            if mask_tex_slot.mask_map_mode in ('RANDOM', 'VIEW_PLANE') and mask_tex_slot.use_random:
-                layout.row().prop(mask_tex_slot, "random_angle",
-                           text=utils_core.PIW + "Random Angle", slider=True)
-
+            # BFA - Rake, Angle and Random Angle are brush settings, drawn once in the Texture section
             # Operator
             if mask_tex_slot.mask_map_mode == 'STENCIL':
                 if has_brush.mask_texture and has_brush.mask_texture.type == 'IMAGE':
@@ -166,6 +171,8 @@ class TextureMenu(Menu):
 
                 prop = layout.row().operator("brush.stencil_reset_transform")
                 prop.mask = True
+                # BFA - the stencil has its own rotation now
+                layout.row().prop(mask_tex_slot, "stencil_angle", text=utils_core.PIW + "Rotation")
 
         else:
             layout.row().label(text="Mask Texture not available", icon="INFO")
