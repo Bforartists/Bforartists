@@ -157603,3 +157603,11 @@ msgstr "Armazenar"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Tipo de dados"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Rotação base da ponta do pincel em torno do seu centro\nAtalho no mapa de teclas predefinido: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Rotação da textura de estêncil\nAtalho no mapa de teclas predefinido: Ctrl + arrastar com o botão direito\nAtalho da textura de máscara no mapa de teclas predefinido: Ctrl + Alt + arrastar com o botão direito"

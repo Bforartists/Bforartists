@@ -184981,3 +184981,11 @@ msgstr "Cất Giấu"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Kiểu Dữ Liệu"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Độ xoay cơ bản của đầu cọ quanh tâm của nó\nPhím tắt trong bản đồ phím mặc định: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Độ xoay của kết cấu stencil\nPhím tắt trong bản đồ phím mặc định: Ctrl + kéo chuột phải\nPhím tắt kết cấu mặt nạ trong bản đồ phím mặc định: Ctrl + Alt + kéo chuột phải"

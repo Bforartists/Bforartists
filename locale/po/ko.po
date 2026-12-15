@@ -168412,3 +168412,11 @@ msgstr "제외"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "데이터 유형"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "브러시 팁의 중심을 기준으로 한 기본 회전\n기본 키맵 단축키: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "스텐실 텍스처의 회전\n기본 키맵 단축키: Ctrl + 마우스 오른쪽 버튼 드래그\n마스크 텍스처 기본 키맵 단축키: Ctrl + Alt + 마우스 오른쪽 버튼 드래그"

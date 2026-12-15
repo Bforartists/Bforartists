@@ -137858,3 +137858,11 @@ msgstr "Sakla"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Veri Türü"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Fırça ucunun merkezi etrafındaki temel dönüşü\nVarsayılan tuş haritasındaki kısayol: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Şablon dokusunun dönüşü\nVarsayılan tuş haritasındaki kısayol: Ctrl + sağ fare tuşuyla sürükleme\nMaske dokusunun varsayılan tuş haritasındaki kısayolu: Ctrl + Alt + sağ fare tuşuyla sürükleme"
