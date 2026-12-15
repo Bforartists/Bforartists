@@ -1213,6 +1213,7 @@ if(WITH_BLENDER)
       mod_solidify
       mod_sound_pitch
       mod_sound_echo
+      mod_sound_compressor
       mod_subsurf
       mod_thickness
       mod_time
