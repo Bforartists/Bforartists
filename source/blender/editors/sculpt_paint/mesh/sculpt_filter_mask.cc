@@ -1104,11 +1104,14 @@ void SCULPT_OT_mask_filter(wmOperatorType *ot)
   };
 
   rna::StructBuilder srna = ot->srna;
-  srna.add_enum("filter_type")
-      .label("Type")
-      .description("Filter that is going to be applied to the mask")
-      .items(type_items)
-      .default_value(int(FilterType::Smooth));
+  /* BFA - the only definition of filter_type: it is ot->prop, so the operator label and tooltip
+   * come from this enum when the operator is expanded or searched. Label "Filter" instead of
+   * Blender's "Type". */
+  ot->prop = srna.add_enum("filter_type")
+                 .label("Filter")
+                 .description("Filter that is going to be applied to the mask")
+                 .items(type_items)
+                 .default_value(int(FilterType::Smooth));
   srna.add_int("iterations")
       .label("Iterations")
       .description("Number of times that the filter is going to be applied")
@@ -1119,14 +1122,6 @@ void SCULPT_OT_mask_filter(wmOperatorType *ot)
       .description(
           "Use an automatic number of iterations based on the number of vertices of the sculpt")
       .default_value(true);
-
-  /* BFA - use filter_type enum property as label and tooltip source when the operator is expanded
-   * or searched */
-  ot->prop = srna.add_enum("filter_type")
-                 .label("Filter")
-                 .description("Filter that is going to be applied to the mask")
-                 .items(type_items)
-                 .default_value(int(FilterType::Smooth));
 }
 
 }  // namespace blender::ed::sculpt_paint::mask
