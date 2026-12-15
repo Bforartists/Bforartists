@@ -7,34 +7,35 @@
    viewBox="0 0 1600 1600"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs6" />
+  <g
+     id="EXPORT">
   <path
      id="tray_outline"
-     d="M 100,900 L 400,900 L 400,1200 L 1200,1200 L 1200,900 L 1500,900 L 1500,1500 L 100,1500 Z"
-     style="fill:#323232;fill-opacity:1;stroke:#323232;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" />
+     d="M 100,900 H 400 V 1200 H 1200 V 900 H 1500 V 1500 H 100 Z"
+     style="fill:#323232;stroke:#323232;stroke-width:100;stroke-linejoin:round" />
   <path
      id="tray"
-     d="M 100,900 L 400,900 L 400,1200 L 1200,1200 L 1200,900 L 1500,900 L 1500,1500 L 100,1500 Z"
-     style="fill:#fe9832;fill-opacity:1;stroke:none" />
+     d="M 100,900 H 400 V 1200 H 1200 V 900 H 1500 V 1500 H 100 Z"
+     style="fill:#fe9832;stroke:none" />
   <path
      id="tray_shade"
-     d="M 150,1350 L 1450,1350 L 1450,1450 L 150,1450 Z"
-     style="fill:#a65a10;fill-opacity:1;stroke:none" />
+     d="M 150,1350 H 1450 V 1450 H 150 Z"
+     style="fill:#a65a10;stroke:none" />
   <path
      id="tray_hl_l"
-     d="M 150,950 L 350,950 L 350,1050 L 150,1050 Z"
-     style="fill:#fecb98;fill-opacity:1;stroke:none" />
+     d="M 150,950 H 350 V 1050 H 150 Z"
+     style="fill:#fecb98;stroke:none" />
   <path
      id="tray_hl_r"
-     d="M 1250,950 L 1450,950 L 1450,1050 L 1250,1050 Z"
-     style="fill:#fecb98;fill-opacity:1;stroke:none" />
+     d="M 1250,950 H 1450 V 1050 H 1250 Z"
+     style="fill:#fecb98;stroke:none" />
   <path
      id="arrow_outline"
-     d="M 800,100 L 1250,550 L 1050,550 L 1050,1000 L 550,1000 L 550,550 L 350,550 Z"
-     style="fill:#323232;fill-opacity:1;stroke:#323232;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" />
+     d="M 800,1000 V 250 M 450,600 L 800,250 L 1150,600"
+     style="fill:none;stroke:#323232;stroke-width:400;stroke-linecap:round;stroke-linejoin:round" />
   <path
      id="arrow"
-     d="M 800,100 L 1250,550 L 1050,550 L 1050,1000 L 550,1000 L 550,550 L 350,550 Z"
-     style="fill:#fefefe;fill-opacity:1;stroke:none" />
+     d="M 800,1000 V 250 M 450,600 L 800,250 L 1150,600"
+     style="fill:none;stroke:#fefefe;stroke-width:200;stroke-linecap:round;stroke-linejoin:round" />
+  </g>
 </svg>
