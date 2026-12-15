@@ -1603,8 +1603,7 @@ msgid "Show Menus"
 msgstr "Visa menyer"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Visa menyer i rubriken"
 
 
@@ -30121,7 +30120,7 @@ msgstr "Om filen innehåller flera ljudkanaler mixas de ned till en kanal"
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Högtalardatablock för 3D-ljudobjekt av typen högtalare"
 
 

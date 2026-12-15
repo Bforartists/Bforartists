@@ -1547,8 +1547,7 @@ msgid "Show Menus"
 msgstr "顯示選單"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "標頭內顯示選單"
 
 
@@ -100199,8 +100198,9 @@ msgstr "參照外部或已打包聲音檔的聲音資料"
 msgid "Sound sample file used by this Sound data"
 msgstr "此聲音資料所使用的聲音取樣檔"
 
+# BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
 # BFA - machine translated, please review
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "用於 3D 音訊喇叭物體的喇叭資料"
 
 # BFA - machine translated, please review

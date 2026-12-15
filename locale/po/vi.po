@@ -1603,8 +1603,7 @@ msgid "Show Menus"
 msgstr "Hiển Thị Trình Đơn"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Hiển thị trình đơn trong thanh tiêu đề"
 
 
@@ -30204,7 +30203,7 @@ msgstr "Nếu tập tin này có nhiều kênh âm thanh, chúng sẽ bị kết
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Khối dữ liệu loa cho đối tượng loa 3D"
 
 

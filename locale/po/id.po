@@ -1605,8 +1605,7 @@ msgid "Show Menus"
 msgstr "Melihat Menu"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Melihat menu di header"
 
 

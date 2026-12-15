@@ -1225,8 +1225,7 @@ msgid "Show Menus"
 msgstr "Onyesha Menyu"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Onyesha menyu kwenye kichwa"
 
 
@@ -23563,7 +23562,7 @@ msgstr "Ikiwa faili ina chaneli nyingi za sauti hutolewa kwa moja"
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Kizuizi cha data cha spika cha vipengee vya spika za sauti za 3D"
 
 

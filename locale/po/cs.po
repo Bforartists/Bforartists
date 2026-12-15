@@ -1142,8 +1142,7 @@ msgid "Show Menus"
 msgstr "Zobrazit nabídky"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Ukáže nabídky v záhlaví"
 
 

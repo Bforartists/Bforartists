@@ -1559,8 +1559,7 @@ msgid "Show Menus"
 msgstr "மெனுக்களைக் காட்டு"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "தலைப்பில் மெனுக்களைக் காட்டு"
 
 
@@ -28445,7 +28444,7 @@ msgstr "கோப்பில் பல ஆடியோ சேனல்கள்
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "3d ஆடியோ ச்பீக்கர் பொருள்களுக்கான ச்பீக்கர் தரவு-தடுப்பு"
 
 

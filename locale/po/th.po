@@ -1389,8 +1389,7 @@ msgid "Show Menus"
 msgstr "แสดงเมนู"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "แสดงเมนูในส่วนหัว"
 
 

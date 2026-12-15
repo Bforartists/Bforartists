@@ -908,8 +908,7 @@ msgid "Show Menus"
 msgstr "Afișare Meniuri"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Afișarea meniurilor în antet"
 
 

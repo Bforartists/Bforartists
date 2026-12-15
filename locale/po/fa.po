@@ -1606,8 +1606,7 @@ msgid "Show Menus"
 msgstr "ﺎﻫﻮﻨﻣ ﺶﯾﺎﻤﻧ"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "ﺭﺪﻫ ﺭﺩ ﺎﻫ ﻮﻨﻣ ﺶﯾﺎﻤﻧ"
 
 

@@ -1603,8 +1603,7 @@ msgid "Show Menus"
 msgstr "Pokaži menije"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Pokaže menije v glavi"
 
 

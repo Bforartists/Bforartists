@@ -1321,8 +1321,7 @@ msgid "Show Menus"
 msgstr "Menüleri Göster"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Üstbilgide menüleri göster"
 
 
@@ -23140,7 +23139,7 @@ msgstr "Ses dosyası çözülür ve RAM'e yüklenir"
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "3D ses hoparlör nesneleri için hoparlör veri bloğu"
 
 
