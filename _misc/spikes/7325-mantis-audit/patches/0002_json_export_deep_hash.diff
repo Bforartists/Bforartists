@@ -1,0 +1,10 @@
+--- a/utilities/i_o.py	2026-12-14 23:10:08.275881400 -0500
++++ b/utilities/i_o.py	2026-12-14 23:19:33.611551000 -0500
+@@ -42,6 +42,7 @@
+                 "do_live_update", "is_executing", "is_exporting", "hash", "filepath",
+                 "prevent_next_exec", "execution_id", "num_links", "tree_valid",
+                 "interface_helper",
++                "deep_hash", # spike 7325 patch: new bytes property of NodeTree in the 5.4 core, not JSON-able
+                 "socket_templates", # NOTE saving this may be good for versioning, but should
+                                     #      be per-class, and needs to be done elsewhere anyway
+                 # node stuff

@@ -1,0 +1,286 @@
+{
+ "core": "5.4.0 Alpha",
+ "mode": "recipe",
+ "recipe_keys": [
+  "bones",
+  "checks",
+  "constraints",
+  "derive",
+  "description",
+  "doc",
+  "drivers",
+  "finder",
+  "fit",
+  "format",
+  "landmarks",
+  "part",
+  "pose",
+  "props",
+  "snap",
+  "sockets",
+  "sockets_out"
+ ],
+ "build_total_s": 0.052,
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".L",
+  "suffix_cap": "L",
+  "new_armature": true,
+  "fits": [
+   {
+    "bone": "ik_forearm.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00018
+   }
+  ],
+  "bones": [
+   "root",
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "ik_upper_arm.L",
+   "ik_forearm.L",
+   "ik_hand_m.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "sockets_out": [
+   "DEF-hand.L"
+  ],
+  "part_collection": "Arm.L",
+  "bind": "\u2026",
+  "weights": "\u2026",
+  "ms": 52.19270000088727,
+  "armature": "BIPED Light Rig"
+ },
+ "bind": {
+  "mode": "around the part: 160 of 666 vertices",
+  "ms": 10.51970000116853,
+  "vertices_without_heat_weights_fixed": 0,
+  "vertices_unweighted_beyond_mask": 506
+ },
+ "weights": {
+  "vertices": 666,
+  "short_before": 629,
+  "unreached_before": 506,
+  "hold_used": true,
+  "rehomed_single_owner_vertices": 0,
+  "pruned_far_weights": 0,
+  "seam_vertices_smoothed": 144,
+  "side_locked": 0,
+  "changed_vertices": 642,
+  "sum_min": 0.9999,
+  "sum_max": 1.0,
+  "ms": 13.916299998527393
+ },
+ "bones": [
+  "root",
+  "fk_upper_arm.L",
+  "fk_forearm.L",
+  "fk_hand.L",
+  "ik_upper_arm.L",
+  "ik_forearm.L",
+  "ik_hand_m.L",
+  "ik_arm_pole.L",
+  "ik_hand.L",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-hand.L",
+  "DEF-hold"
+ ],
+ "joint_err_mm": {
+  "shoulder": 0.0,
+  "elbow": 0.0,
+  "wrist": 0.0
+ },
+ "tip_err_mm": 0.0,
+ "vgroups": [
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-hand.L",
+  "DEF-hold"
+ ],
+ "modifier_armature": [
+  "BIPED Light Rig"
+ ],
+ "parent": "BIPED Light Rig",
+ "tags": {
+  "bfa_rig_version": 1,
+  "kit": 1,
+  "collections": {
+   "Arm.L": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_kind",
+    "bfa_rig_pin",
+    "bfa_rig_plug",
+    "bfa_rig_prov",
+    "bfa_rig_side",
+    "bfa_rig_switch_bone",
+    "bfa_rig_switch_fk",
+    "bfa_rig_switch_path",
+    "bfa_rig_switch_reset",
+    "bfa_rigging_bones",
+    "bfa_rigging_recipe",
+    "bfa_rigging_suffix",
+    "bfa_rigging_suffix_cap",
+    "bfa_rigging_variant"
+   ]
+  },
+  "ik_hand_props": [
+   "bfa_rig_attach",
+   "bfa_rig_attach_side",
+   "bfa_rig_deform",
+   "bfa_rig_id",
+   "bfa_rig_id_name",
+   "bfa_rig_ik_target",
+   "bfa_rig_index",
+   "bfa_rig_joint",
+   "bfa_rig_mode",
+   "bfa_rig_part",
+   "bfa_rig_prov",
+   "bfa_rig_role",
+   "bfa_rig_takes"
+  ]
+ },
+ "ops_registered": [
+  "adjust_apply",
+  "adjust_cancel",
+  "adjust_flip",
+  "adjust_offer",
+  "adjust_part",
+  "adjust_redo",
+  "adjust_rig",
+  "adjust_toggle_object",
+  "adjust_undo",
+  "drop_part",
+  "remove_last",
+  "snap_fk_to_ik",
+  "snap_ik_to_fk",
+  "switch_ikfk",
+  "switch_parent"
+ ],
+ "ops": {
+  "snap_fk_to_ik": [
+   "FINISHED"
+  ],
+  "snap_fk_to_ik_hand_head": [
+   5.19616,
+   0.04712,
+   1.3741
+  ],
+  "snap_ik_to_fk": [
+   "FINISHED"
+  ],
+  "snap_ik_to_fk_hand_head": [
+   5.19616,
+   0.04712,
+   1.3741
+  ],
+  "switch_to_fk": "ERR Calling operator \"bpy.ops.bfa_rig.switch_to_fk\" error, could not be found",
+  "switch_to_fk_hand_head": [
+   5.19616,
+   0.04712,
+   1.3741
+  ],
+  "switch_to_ik": "ERR Calling operator \"bpy.ops.bfa_rig.switch_to_ik\" error, could not be found",
+  "switch_to_ik_hand_head": [
+   5.19616,
+   0.04712,
+   1.3741
+  ]
+ },
+ "ops_before_hand": [
+  5.19616,
+  0.04712,
+  1.3741
+ ],
+ "ops_after_switch_to_fk_then_ik_drift_mm": 0.0,
+ "anchors_stored": [],
+ "rebuild_s": 0.024,
+ "rebuild": {
+  "moved": [
+   "root",
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "ik_upper_arm.L",
+   "ik_forearm.L",
+   "ik_hand_m.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "really_moved": [
+   "fk_upper_arm.L",
+   "ik_upper_arm.L",
+   "ik_arm_pole.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L"
+  ],
+  "fits": [
+   {
+    "bone": "ik_forearm.L",
+    "pole_angle_deg": -91.88,
+    "rest_error_mm": 0.01114
+   }
+  ]
+ },
+ "ids_same_after_rebuild": true,
+ "elbow_moved_mm": 0.0,
+ "bone_names_same": true,
+ "action_frame10": 0.6842,
+ "collections_after": {
+  "Arm.L": [
+   "bfa_rig_id",
+   "bfa_rig_id_name",
+   "bfa_rig_kind",
+   "bfa_rig_pin",
+   "bfa_rig_plug",
+   "bfa_rig_prov",
+   "bfa_rig_side",
+   "bfa_rig_switch_bone",
+   "bfa_rig_switch_fk",
+   "bfa_rig_switch_path",
+   "bfa_rig_switch_reset",
+   "bfa_rigging_bones",
+   "bfa_rigging_recipe",
+   "bfa_rigging_suffix",
+   "bfa_rigging_suffix_cap",
+   "bfa_rigging_variant"
+  ]
+ },
+ "weights_still_there": {
+  "DEF-upper_arm.L": 137,
+  "DEF-upper_arm.twist.L": 122,
+  "DEF-forearm.L": 82,
+  "DEF-forearm.twist.L": 102,
+  "DEF-hand.L": 119,
+  "DEF-hold": 636
+ },
+ "texts": [],
+ "node_groups": []
+}

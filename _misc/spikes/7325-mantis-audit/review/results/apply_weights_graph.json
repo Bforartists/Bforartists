@@ -1,0 +1,55 @@
+{
+ "file": "bridge_first_graph.blend",
+ "before": {
+  "label": "first build",
+  "vertices_with_arm_weight": 208,
+  "below_z_0_3_with_arm_weight": 0,
+  "max_arm_weight_below_z_0_3": 0.0,
+  "sum_min": 0.9999,
+  "sum_max": 1.0,
+  "groups": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-hold",
+   "DEF-upper_arm.L"
+  ],
+  "hold_bone": true,
+  "hold_head": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "rebuild": {
+  "really_moved": [
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "mch_ik_upper_arm.L",
+   "mch_ik_forearm.L",
+   "DEF-upper_arm.L",
+   "DEF-forearm.L",
+   "ik_arm_pole.L"
+  ],
+  "graph_s": 0.0302
+ },
+ "after": {
+  "label": "after rebuild (elbow 126 mm down)",
+  "vertices_with_arm_weight": 208,
+  "below_z_0_3_with_arm_weight": 0,
+  "max_arm_weight_below_z_0_3": 0.0,
+  "sum_min": 0.9999,
+  "sum_max": 1.0,
+  "groups": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-hold",
+   "DEF-upper_arm.L"
+  ],
+  "hold_bone": true,
+  "hold_head": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

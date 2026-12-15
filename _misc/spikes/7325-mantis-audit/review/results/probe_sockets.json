@@ -1,0 +1,1243 @@
+{
+ "LinkStretchTo": {
+  "in": [
+   [
+    "Input Relationship",
+    "RelationshipSocket",
+    "None"
+   ],
+   [
+    "Head/Tail",
+    "FloatFactorSocket",
+    "0.0"
+   ],
+   [
+    "UseBBone",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Original Length",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Volume Variation",
+    "FloatSocket",
+    "1.0"
+   ],
+   [
+    "Use Volume Min",
+    "BoolUpdateParentNode",
+    "False"
+   ],
+   [
+    "Volume Min",
+    "FloatSocket",
+    "1.0"
+   ],
+   [
+    "Use Volume Max",
+    "BoolUpdateParentNode",
+    "False"
+   ],
+   [
+    "Volume Max",
+    "FloatSocket",
+    "1.0"
+   ],
+   [
+    "Smooth",
+    "FloatFactorSocket",
+    "0.0"
+   ],
+   [
+    "Maintain Volume",
+    "EnumMaintainVolumeStretchToSocket",
+    "VOLUME_XZX"
+   ],
+   [
+    "Rotation",
+    "EnumRotationStretchTo",
+    "SWING_Y"
+   ],
+   [
+    "Influence",
+    "FloatFactorSocket",
+    "1.0"
+   ],
+   [
+    "Target",
+    "xFormSocket",
+    "None"
+   ],
+   [
+    "Enable",
+    "EnableSocket",
+    "True"
+   ]
+  ],
+  "out": [
+   [
+    "Output Relationship",
+    "RelationshipSocket"
+   ]
+  ]
+ },
+ "LinkDampedTrack": {
+  "in": [
+   [
+    "Input Relationship",
+    "RelationshipSocket",
+    "None"
+   ],
+   [
+    "Head/Tail",
+    "FloatFactorSocket",
+    "0.0"
+   ],
+   [
+    "UseBBone",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Track Axis",
+    "EnumTrackAxis",
+    "TRACK_Y"
+   ],
+   [
+    "Influence",
+    "FloatFactorSocket",
+    "1.0"
+   ],
+   [
+    "Target",
+    "xFormSocket",
+    "None"
+   ],
+   [
+    "Enable",
+    "EnableSocket",
+    "True"
+   ]
+  ],
+  "out": [
+   [
+    "Output Relationship",
+    "RelationshipSocket"
+   ]
+  ]
+ },
+ "LinkSplineIK": {
+  "in": [
+   [
+    "Input Relationship",
+    "RelationshipSocket",
+    "None"
+   ],
+   [
+    "Target",
+    "xFormSocket",
+    "None"
+   ],
+   [
+    "Spline Index",
+    "UnsignedIntSocket",
+    "0"
+   ],
+   [
+    "Chain Length",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Even Divisions",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Chain Offset",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Use Curve Radius",
+    "BooleanSocket",
+    "True"
+   ],
+   [
+    "Y Scale Mode",
+    "EnumYScaleMode",
+    "FIT_CURVE"
+   ],
+   [
+    "XZ Scale Mode",
+    "EnumXZScaleMode",
+    "NONE"
+   ],
+   [
+    "Influence",
+    "FloatFactorSocket",
+    "1.0"
+   ],
+   [
+    "Enable",
+    "EnableSocket",
+    "True"
+   ]
+  ],
+  "out": [
+   [
+    "Output Relationship",
+    "RelationshipSocket"
+   ]
+  ]
+ },
+ "LinkLimitRotation": {
+  "in": [
+   [
+    "Input Relationship",
+    "RelationshipSocket",
+    "None"
+   ],
+   [
+    "Use X",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Max X",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Min X",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Use Y",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Max Y",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Min Y",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Use Z",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Max Z",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Min Z",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Affect Transform",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Owner Space",
+    "TransformSpaceSocket",
+    "WORLD"
+   ],
+   [
+    "Influence",
+    "FloatFactorSocket",
+    "1.0"
+   ],
+   [
+    "Enable",
+    "EnableSocket",
+    "True"
+   ]
+  ],
+  "out": [
+   [
+    "Output Relationship",
+    "RelationshipSocket"
+   ]
+  ]
+ },
+ "UtilityDriver": {
+  "in": [
+   [
+    "Driver Type",
+    "EnumDriverType",
+    "AVERAGE"
+   ],
+   [
+    "fCurve",
+    "FCurveSocket",
+    "None"
+   ],
+   [
+    "Expression",
+    "StringSocket",
+    ""
+   ]
+  ],
+  "out": [
+   [
+    "Driver",
+    "DriverSocket"
+   ]
+  ]
+ },
+ "UtilityDriverVariable": {
+  "in": [
+   [
+    "Variable Type",
+    "EnumDriverVariableType",
+    "SINGLE_PROP"
+   ],
+   [
+    "Property",
+    "ParameterStringSocket",
+    ""
+   ],
+   [
+    "Property Index",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Evaluation Space",
+    "EnumDriverVariableEvaluationSpace",
+    "WORLD_SPACE"
+   ],
+   [
+    "Rotation Mode",
+    "EnumDriverRotationMode",
+    "AUTO"
+   ],
+   [
+    "xForm 1",
+    "xFormSocket",
+    "None"
+   ],
+   [
+    "xForm 2",
+    "xFormSocket",
+    "None"
+   ]
+  ],
+  "out": [
+   [
+    "Driver Variable",
+    "DriverVariableSocket"
+   ]
+  ]
+ },
+ "UtilityFCurve": {
+  "in": [
+   [
+    "Extrapolation Mode",
+    "eFCrvExtrapolationMode",
+    "CONSTANT"
+   ],
+   [
+    "Keyframes",
+    "KeyframeSocket",
+    "None"
+   ]
+  ],
+  "out": [
+   [
+    "fCurve",
+    "FCurveSocket"
+   ]
+  ]
+ },
+ "UtilityKeyframe": {
+  "in": [
+   [
+    "Frame",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Value",
+    "FloatSocket",
+    "0.0"
+   ]
+  ],
+  "out": [
+   [
+    "Keyframe",
+    "KeyframeSocket"
+   ]
+  ]
+ },
+ "LinkDrivenParameter": {
+  "in": [
+   [
+    "Input Relationship",
+    "RelationshipSocket",
+    "None"
+   ],
+   [
+    "Value",
+    "FloatSocket",
+    "-0.0"
+   ],
+   [
+    "Parameter",
+    "ParameterStringSocket",
+    ""
+   ],
+   [
+    "Index",
+    "IntSocket",
+    "0"
+   ]
+  ],
+  "out": [
+   [
+    "Output Relationship",
+    "RelationshipSocket"
+   ]
+  ]
+ },
+ "MantisNodeGroup": {
+  "in": [],
+  "out": []
+ },
+ "xFormGeometryObject": {
+  "in": [
+   [
+    "Name",
+    "StringSocket",
+    "Object"
+   ],
+   [
+    "Geometry",
+    "GeometrySocket",
+    "None"
+   ],
+   [
+    "Matrix",
+    "MatrixSocket",
+    "[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,"
+   ],
+   [
+    "Relationship",
+    "RelationshipSocket",
+    "None"
+   ],
+   [
+    "Deformer",
+    "DeformerSocket",
+    "None"
+   ],
+   [
+    "Hide in Viewport",
+    "HideSocket",
+    "False"
+   ],
+   [
+    "Hide in Render",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Custom Properties",
+    "CustomPropSocket",
+    "None"
+   ]
+  ],
+  "out": [
+   [
+    "xForm Out",
+    "xFormSocket"
+   ]
+  ]
+ },
+ "InputExistingGeometryObject": {
+  "in": [
+   [
+    "Name",
+    "StringSocket",
+    ""
+   ]
+  ],
+  "out": [
+   [
+    "Object",
+    "xFormSocket"
+   ]
+  ]
+ },
+ "xFormGetBone": {
+  "in": [
+   [
+    "Parent Armature",
+    "EnumArmature",
+    ""
+   ],
+   [
+    "Bone",
+    "EnumExistingBoneSocket",
+    ""
+   ]
+  ],
+  "out": [
+   [
+    "xForm Out",
+    "xFormSocket"
+   ]
+  ]
+ },
+ "UtilityMetaRig": {
+  "in": [
+   [
+    "Meta-Armature",
+    "EnumMetaRigSocket",
+    ""
+   ],
+   [
+    "Meta-Bone",
+    "EnumMetaBoneSocket",
+    ""
+   ]
+  ],
+  "out": [
+   [
+    "Matrix",
+    "MatrixSocket"
+   ]
+  ]
+ },
+ "UtilityIntToString": {
+  "in": [
+   [
+    "Number",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Zero Padding",
+    "IntSocket",
+    "0"
+   ]
+  ],
+  "out": [
+   [
+    "String",
+    "StringSocket"
+   ]
+  ]
+ },
+ "MathStaticFloat": {
+  "in": [
+   [
+    "Operation",
+    "MathFloatOperation",
+    "MULTIPLY"
+   ],
+   [
+    "Float A",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Float B",
+    "FloatSocket",
+    "0.0"
+   ]
+  ],
+  "out": [
+   [
+    "Result Float",
+    "FloatSocket"
+   ]
+  ]
+ },
+ "MathStaticInt": {
+  "in": [
+   [
+    "Operation",
+    "MathFloatOperation",
+    "MULTIPLY"
+   ],
+   [
+    "Int A",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Int B",
+    "IntSocket",
+    "0"
+   ]
+  ],
+  "out": [
+   [
+    "Result Int",
+    "IntSocket"
+   ]
+  ]
+ },
+ "UtilityPointFromCurve": {
+  "in": [
+   [
+    "Curve",
+    "EnumCurveSocket",
+    ""
+   ],
+   [
+    "Spline Index",
+    "UnsignedIntSocket",
+    "0"
+   ],
+   [
+    "Factor",
+    "FloatFactorSocket",
+    "0.0"
+   ]
+  ],
+  "out": [
+   [
+    "Point",
+    "VectorSocket"
+   ]
+  ]
+ },
+ "UtilityMatricesFromCurve": {
+  "in": [
+   [
+    "Curve",
+    "EnumCurveSocket",
+    ""
+   ],
+   [
+    "Spline Index",
+    "UnsignedIntSocket",
+    "0"
+   ],
+   [
+    "Total Divisions",
+    "UnsignedIntSocket",
+    "0"
+   ]
+  ],
+  "out": [
+   [
+    "Matrices",
+    "MatrixSocket"
+   ]
+  ]
+ },
+ "UtilityMatrixFromCurve": {
+  "in": [
+   [
+    "Mode",
+    "EnumMatrixFromCurveMode",
+    "DIVISIONS"
+   ],
+   [
+    "Curve",
+    "EnumCurveSocket",
+    ""
+   ],
+   [
+    "Spline Index",
+    "UnsignedIntSocket",
+    "0"
+   ],
+   [
+    "Total Divisions",
+    "UnsignedIntSocket",
+    "0"
+   ],
+   [
+    "Matrix Index",
+    "UnsignedIntSocket",
+    "0"
+   ],
+   [
+    "Factor",
+    "FloatFactorSocket",
+    "0.0"
+   ],
+   [
+    "Factor (Tail)",
+    "FloatFactorSocket",
+    "0.0"
+   ]
+  ],
+  "out": [
+   [
+    "Matrix",
+    "MatrixSocket"
+   ]
+  ]
+ },
+ "MantisSchemaGroup": {
+  "in": [],
+  "out": []
+ },
+ "xFormBoneNode": {
+  "in": [
+   [
+    "Name",
+    "StringSocket",
+    "Bone"
+   ],
+   [
+    "Rotation Order",
+    "RotationOrderSocket",
+    "XYZ"
+   ],
+   [
+    "Matrix",
+    "MatrixSocket",
+    "[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,"
+   ],
+   [
+    "Relationship",
+    "RelationshipSocket",
+    "None"
+   ],
+   [
+    "IK Stretch",
+    "FloatFactorSocket",
+    "0.0"
+   ],
+   [
+    "Lock IK",
+    "BooleanThreeTupleSocket",
+    "[False, False, False]"
+   ],
+   [
+    "IK Stiffness",
+    "VectorSocket",
+    "[0.0, 0.0, 0.0]"
+   ],
+   [
+    "Limit IK",
+    "BooleanThreeTupleSocket",
+    "[False, False, False]"
+   ],
+   [
+    "X Min",
+    "NodeSocketFloatAngle",
+    "-3.1415927410125732"
+   ],
+   [
+    "X Max",
+    "NodeSocketFloatAngle",
+    "3.1415927410125732"
+   ],
+   [
+    "Y Min",
+    "NodeSocketFloatAngle",
+    "-3.1415927410125732"
+   ],
+   [
+    "Y Max",
+    "NodeSocketFloatAngle",
+    "3.1415927410125732"
+   ],
+   [
+    "Z Min",
+    "NodeSocketFloatAngle",
+    "-3.1415927410125732"
+   ],
+   [
+    "Z Max",
+    "NodeSocketFloatAngle",
+    "3.1415927410125732"
+   ],
+   [
+    "Bone Collection",
+    "BoneCollectionSocket",
+    "Collection"
+   ],
+   [
+    "Custom Object",
+    "xFormSocket",
+    "None"
+   ],
+   [
+    "Custom Object xForm Override",
+    "xFormSocket",
+    "None"
+   ],
+   [
+    "Custom Object Scale to Bone Length",
+    "BooleanSocket",
+    "True"
+   ],
+   [
+    "Affect Gizmo",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Use as Pivot",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Custom Object Wire Width",
+    "FloatPositiveSocket",
+    "1.0"
+   ],
+   [
+    "Display Type",
+    "EnumDisplayType",
+    "ARMATURE_DEFINED"
+   ],
+   [
+    "Custom Object Wireframe",
+    "BooleanSocket",
+    "True"
+   ],
+   [
+    "Custom Object Scale",
+    "VectorScaleSocket",
+    "[1.0, 1.0, 1.0]"
+   ],
+   [
+    "Custom Object Translation",
+    "VectorSocket",
+    "[0.0, 0.0, 0.0]"
+   ],
+   [
+    "Custom Object Rotation",
+    "VectorEulerSocket",
+    "[0.0, 0.0, 0.0]"
+   ],
+   [
+    "Color",
+    "ColorSetSocket",
+    "[0.5490196347236633, 1.0, 1.0, 0.7843137"
+   ],
+   [
+    "Inherit Color",
+    "BooleanSocket",
+    "True"
+   ],
+   [
+    "Deform",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Envelope Distance",
+    "FloatPositiveSocket",
+    "0.0"
+   ],
+   [
+    "Envelope Weight",
+    "FloatFactorSocket",
+    "1.0"
+   ],
+   [
+    "Envelope Multiply",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Envelope Head Radius",
+    "FloatPositiveSocket",
+    "0.0"
+   ],
+   [
+    "Envelope Tail Radius",
+    "FloatPositiveSocket",
+    "0.0"
+   ],
+   [
+    "BBone Segments",
+    "UnsignedIntSocket",
+    "1"
+   ],
+   [
+    "BBone X Size",
+    "FloatSocket",
+    "0.0024999999441206455"
+   ],
+   [
+    "BBone Z Size",
+    "FloatSocket",
+    "0.0024999999441206455"
+   ],
+   [
+    "BBone HQ Deformation",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "BBone X Curve-In",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone Z Curve-In",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone X Curve-Out",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone Z Curve-Out",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone Roll-In",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone Roll-Out",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone Inherit End Roll",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "BBone Scale-In",
+    "VectorSocket",
+    "[1.0, 1.0, 1.0]"
+   ],
+   [
+    "BBone Scale-Out",
+    "VectorSocket",
+    "[1.0, 1.0, 1.0]"
+   ],
+   [
+    "BBone Ease-In",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone Ease-Out",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "BBone Easing",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "BBone Start Handle Type",
+    "EnumBBoneHandleType",
+    "AUTO"
+   ],
+   [
+    "BBone Custom Start Handle",
+    "StringSocket",
+    ""
+   ],
+   [
+    "BBone Start Handle Scale",
+    "BooleanThreeTupleSocket",
+    "[False, False, False]"
+   ],
+   [
+    "BBone Start Handle Ease",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "BBone End Handle Type",
+    "EnumBBoneHandleType",
+    "AUTO"
+   ],
+   [
+    "BBone Custom End Handle",
+    "StringSocket",
+    ""
+   ],
+   [
+    "BBone End Handle Scale",
+    "BooleanThreeTupleSocket",
+    "[False, False, False]"
+   ],
+   [
+    "BBone End Handle Ease",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Lock Location",
+    "BooleanThreeTupleSocket",
+    "[True, True, True]"
+   ],
+   [
+    "Lock Rotation",
+    "BooleanThreeTupleSocket",
+    "[True, True, True]"
+   ],
+   [
+    "Lock Scale",
+    "BooleanThreeTupleSocket",
+    "[True, True, True]"
+   ],
+   [
+    "Hide",
+    "HideSocket",
+    "False"
+   ],
+   [
+    "Custom Properties",
+    "CustomPropSocket",
+    "None"
+   ]
+  ],
+  "out": [
+   [
+    "xForm Out",
+    "xFormSocket"
+   ]
+  ]
+ },
+ "UtilityCustomProperty": {
+  "in": [
+   [
+    "Name",
+    "StringSocket",
+    ""
+   ],
+   [
+    "Type",
+    "EnumCustomPropTypeSocket",
+    "BOOL"
+   ],
+   [
+    "Default (Float)",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Min (Float)",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Max (Float)",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Soft Min (Float)",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Soft Max (Float)",
+    "FloatSocket",
+    "0.0"
+   ],
+   [
+    "Default (Bool)",
+    "BooleanSocket",
+    "False"
+   ],
+   [
+    "Default (Int)",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Min (Int)",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Max (Int)",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Soft Min (Int)",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Soft Max (Int)",
+    "IntSocket",
+    "0"
+   ],
+   [
+    "Default (Vector)",
+    "VectorSocket",
+    "[0.0, 0.0, 0.0]"
+   ],
+   [
+    "Default (String)",
+    "StringSocket",
+    ""
+   ],
+   [
+    "Description",
+    "StringSocket",
+    ""
+   ]
+  ],
+  "out": [
+   [
+    "Custom Property",
+    "CustomPropSocket"
+   ]
+  ]
+ },
+ "UtilityDeclareCollections": {
+  "in": [],
+  "out": []
+ },
+ "InputWidget": {
+  "in": [
+   [
+    "Name",
+    "EnumWidgetLibrarySocket",
+    "MISSING"
+   ],
+   [
+    "Scale",
+    "VectorScaleSocket",
+    "[1.0, 1.0, 1.0]"
+   ],
+   [
+    "Flip Axes",
+    "BooleanThreeTupleSocket",
+    "[False, False, False]"
+   ]
+  ],
+  "out": [
+   [
+    "Widget",
+    "xFormSocket"
+   ]
+  ]
+ },
+ "SchemaIndex": {
+  "in": [],
+  "out": [
+   [
+    "Index",
+    "IntSocket"
+   ],
+   [
+    "Schema Length",
+    "IntSocket"
+   ]
+  ]
+ },
+ "SchemaArrayInput": {
+  "in": [],
+  "out": [
+   [
+    "",
+    "WildcardSocket"
+   ]
+  ]
+ },
+ "SchemaArrayOutput": {
+  "in": [
+   [
+    "",
+    "WildcardSocket",
+    "None"
+   ]
+  ],
+  "out": []
+ },
+ "SchemaConstInput": {
+  "in": [],
+  "out": [
+   [
+    "",
+    "WildcardSocket"
+   ]
+  ]
+ },
+ "SchemaConstOutput": {
+  "in": [
+   [
+    "Expose at Index",
+    "UnsignedIntSocket",
+    "0"
+   ],
+   [
+    "",
+    "WildcardSocket",
+    "None"
+   ]
+  ],
+  "out": []
+ },
+ "SchemaOutgoingConnection": {
+  "in": [
+   [
+    "",
+    "WildcardSocket",
+    "None"
+   ]
+  ],
+  "out": []
+ },
+ "SchemaIncomingConnection": {
+  "in": [],
+  "out": [
+   [
+    "",
+    "WildcardSocket"
+   ]
+  ]
+ },
+ "SchemaArrayInputGet": {
+  "in": [
+   [
+    "OoB Behaviour",
+    "EnumArrayGetOptions",
+    "HOLD"
+   ],
+   [
+    "Index",
+    "IntSocket",
+    "0"
+   ]
+  ],
+  "out": [
+   [
+    "",
+    "WildcardSocket"
+   ]
+  ]
+ },
+ "SchemaArrayInputAll": {
+  "in": [],
+  "out": [
+   [
+    "",
+    "WildcardSocket"
+   ]
+  ]
+ }
+}

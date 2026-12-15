@@ -1,0 +1,58 @@
+{
+ "file": "bridge_first_recipe.blend",
+ "before": {
+  "label": "first build",
+  "vertices_with_arm_weight": 208,
+  "below_z_0_3_with_arm_weight": 0,
+  "max_arm_weight_below_z_0_3": 0.0,
+  "sum_min": 0.9999,
+  "sum_max": 1.0,
+  "groups": [
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L",
+   "DEF-hold",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L"
+  ],
+  "hold_bone": true,
+  "hold_head": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "rebuild": {
+  "really_moved": [
+   "fk_upper_arm.L",
+   "ik_upper_arm.L",
+   "ik_arm_pole.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L"
+  ]
+ },
+ "after": {
+  "label": "after rebuild (elbow 126 mm down)",
+  "vertices_with_arm_weight": 208,
+  "below_z_0_3_with_arm_weight": 0,
+  "max_arm_weight_below_z_0_3": 0.0,
+  "sum_min": 0.9999,
+  "sum_max": 1.0,
+  "groups": [
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L",
+   "DEF-hold",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L"
+  ],
+  "hold_bone": true,
+  "hold_head": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

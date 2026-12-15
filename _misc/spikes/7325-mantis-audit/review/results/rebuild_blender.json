@@ -1,0 +1,353 @@
+{
+ "core": "5.4.0 Alpha",
+ "rebuild_same_inputs_s": 0.0311,
+ "survey_before": {
+  "bones": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "fk_upper_arm.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "mch_ik_forearm.L",
+   "mch_ik_upper_arm.L",
+   "user_extra"
+  ],
+  "n_bones": 11,
+  "user_extra": true,
+  "user_constraint_fk_forearm": [
+   "user_limit"
+  ],
+  "user_extra_constraints": [
+   "COPY_ROTATION"
+  ],
+  "drivers": [
+   [
+    "pose.bones[\"DEF-upper_arm.L\"].constraints[\"Copy mch_ik_upper_arm\"].influence",
+    "a"
+   ],
+   [
+    "pose.bones[\"DEF-forearm.L\"].constraints[\"Copy mch_ik_forearm\"].influence",
+    "a"
+   ],
+   [
+    "pose.bones[\"DEF-hand.L\"].constraints[\"Copy ik_hand\"].influence",
+    "a"
+   ],
+   [
+    "pose.bones[\"fk_hand.L\"].scale",
+    "1.0 + 0.0 * a"
+   ]
+  ],
+  "bone_ids": {
+   "fk_upper_arm.L": 1014,
+   "fk_forearm.L": 1012,
+   "DEF-forearm.L": 1013
+  },
+  "arm_data_props": [
+   "bfa_rig_version"
+  ],
+  "object_props": [
+   "user_object_prop"
+  ],
+  "pose_bone_props_fk_forearm": [
+   "user_pose_prop"
+  ],
+  "ik_prop_value_frame1": 1.0,
+  "collections": {
+   "FK": [
+    {
+     "bfa_rig_kind": "arm"
+    },
+    3
+   ],
+   "MCH": [
+    {
+     "bfa_rig_kind": "arm"
+    },
+    2
+   ],
+   "IK": [
+    {
+     "bfa_rig_kind": "arm"
+    },
+    2
+   ],
+   "DEF": [
+    {
+     "bfa_rig_kind": "arm"
+    },
+    3
+   ],
+   "UserColl": [
+    {},
+    1
+   ]
+  },
+  "custom_shape": "WGT_circle",
+  "custom_shape_scale": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "bone_color": "THEME03",
+  "bbone_segments": 4,
+  "envelope_distance": 0.3,
+  "fk_hand_hidden": true,
+  "lock_location": [
+   true,
+   true,
+   true
+  ],
+  "rotation_mode": "XYZ",
+  "active_action": "ArmAction.001",
+  "nla": [
+   [
+    "UserTrack",
+    [
+     [
+      "A",
+      "ArmAction"
+     ]
+    ]
+   ]
+  ],
+  "fcurves_unresolved": [],
+  "mesh_groups": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.L"
+  ],
+  "mesh_modifier": [
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ],
+  "prop_parent": [
+   "Arm",
+   "BONE",
+   "DEF-hand.L"
+  ],
+  "other_rig_bones": [
+   "root"
+  ],
+  "selected": [
+   "Arm",
+   "SkinMesh"
+  ],
+  "active": "Arm",
+  "mode": "OBJECT",
+  "pose_position": "POSE",
+  "matrix_world_is_identity": true
+ },
+ "survey_after_same_inputs": {
+  "bones": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "fk_upper_arm.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "mch_ik_forearm.L",
+   "mch_ik_upper_arm.L"
+  ],
+  "n_bones": 10,
+  "user_extra": false,
+  "user_constraint_fk_forearm": [],
+  "user_extra_constraints": null,
+  "drivers": [
+   [
+    "pose.bones[\"DEF-upper_arm.L\"].constraints[\"Copy mch_ik_upper_arm\"].influence",
+    "a"
+   ],
+   [
+    "pose.bones[\"DEF-forearm.L\"].constraints[\"Copy mch_ik_forearm\"].influence",
+    "a"
+   ],
+   [
+    "pose.bones[\"DEF-hand.L\"].constraints[\"Copy ik_hand\"].influence",
+    "a"
+   ]
+  ],
+  "bone_ids": {
+   "fk_upper_arm.L": null,
+   "fk_forearm.L": null,
+   "DEF-forearm.L": null
+  },
+  "arm_data_props": [
+   "bfa_rig_version"
+  ],
+  "object_props": [],
+  "pose_bone_props_fk_forearm": [],
+  "ik_prop_value_frame1": 1.0,
+  "collections": {
+   "FK": [
+    {},
+    3
+   ],
+   "MCH": [
+    {},
+    2
+   ],
+   "IK": [
+    {},
+    2
+   ],
+   "DEF": [
+    {},
+    3
+   ]
+  },
+  "custom_shape": null,
+  "custom_shape_scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bone_color": "THEME03",
+  "bbone_segments": 1,
+  "envelope_distance": 0.0,
+  "fk_hand_hidden": false,
+  "lock_location": [
+   true,
+   true,
+   true
+  ],
+  "rotation_mode": "XYZ",
+  "active_action": "ArmAction.001",
+  "nla": [
+   [
+    "UserTrack",
+    [
+     [
+      "A",
+      "ArmAction"
+     ]
+    ]
+   ]
+  ],
+  "fcurves_unresolved": [
+   "pose.bones[\"user_extra\"].rotation_quaternion",
+   "pose.bones[\"user_extra\"].rotation_quaternion",
+   "pose.bones[\"user_extra\"].rotation_quaternion",
+   "pose.bones[\"user_extra\"].rotation_quaternion"
+  ],
+  "mesh_groups": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.L"
+  ],
+  "mesh_modifier": [
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ],
+  "prop_parent": [
+   "Arm",
+   "BONE",
+   "DEF-hand.L"
+  ],
+  "other_rig_bones": [
+   "root"
+  ],
+  "selected": [
+   "Arm"
+  ],
+  "active": "Arm",
+  "mode": "OBJECT",
+  "pose_position": "POSE",
+  "matrix_world_is_identity": true
+ },
+ "changed_keys": [
+  "bbone_segments",
+  "bone_ids",
+  "bones",
+  "collections",
+  "custom_shape",
+  "custom_shape_scale",
+  "drivers",
+  "envelope_distance",
+  "fcurves_unresolved",
+  "fk_hand_hidden",
+  "n_bones",
+  "object_props",
+  "pose_bone_props_fk_forearm",
+  "selected",
+  "user_constraint_fk_forearm",
+  "user_extra",
+  "user_extra_constraints"
+ ],
+ "pose_diff_same_inputs": {
+  "worst": 0.000298,
+  "missing": [
+   "user_extra"
+  ]
+ },
+ "moved_inputs": {
+  "hand_tip_moved_mm": 36.06,
+  "prop_moved_mm": 36.06,
+  "prop_to_new_hand_tip_mm": 0.0
+ },
+ "two_graphs_one_armature": {
+  "error": null,
+  "bones_before": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "fk_upper_arm.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "mch_ik_forearm.L",
+   "mch_ik_upper_arm.L"
+  ],
+  "bones_after": [
+   "DEF-forearm.R",
+   "DEF-hand.R",
+   "DEF-upper_arm.R",
+   "fk_forearm.R",
+   "fk_hand.R",
+   "fk_upper_arm.R",
+   "ik_arm_pole.R",
+   "ik_hand.R",
+   "mch_ik_forearm.R",
+   "mch_ik_upper_arm.R"
+  ],
+  "left_bones_left": 0,
+  "drivers_after": 3,
+  "mesh_groups": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.L"
+  ]
+ },
+ "two_graphs_back_to_left": {
+  "right_bones_left": 0,
+  "left_bones": 10
+ },
+ "bone_into_existing_armature_via_get_bone": {
+  "error": "25_mantis_audit/mantis_patched\\mantis\\base_definitions.py\", line 996, in __init__\n    self.init_sockets( additional_parameters )\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/7325_mantis_audit/mantis_patched\\mantis\\base_definitions.py\", line 1049, in init_sockets\n    self.outputs[traverse_owner].traverse_target = self.inputs[traverse_target]\n                                                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'Relationship'\n",
+  "other_rig_bones": [
+   "root"
+  ],
+  "any_new_armature": [
+   "Arm",
+   "OtherRig"
+  ]
+ },
+ "straight_arm_run": {
+  "error": "        ~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"<work>/7325_mantis_audit/mantis_patched\\mantis\\xForm_nodes.py\", line 375, in bTransformPass\n    raise RuntimeError(wrapRed(f\"Could not create edit bone: {name} because\"\n                                \" bone head was located in the same place as\"\n                                \" bone tail.\"))\nRuntimeError: \u001b[91mCould not create edit bone: ik_arm_pole.L because bone head was located in the same place as bone tail.\u001b[00m\n",
+  "bones_before": 10,
+  "bones_after": 7,
+  "mode": "OBJECT",
+  "nan_bones": [],
+  "pole_bone_length": 2e-06
+ }
+}

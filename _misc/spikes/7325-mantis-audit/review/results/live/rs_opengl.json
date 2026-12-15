@@ -1,0 +1,71 @@
+{
+ "tag": "rs",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the spine was built by the recipe",
+   "ok": true,
+   "bones": 10,
+   "bound": [
+    "BIPED Light Rig"
+   ]
+  },
+  {
+   "name": "Graph arm on a rig that holds a kit spine: the spine survives",
+   "ok": true,
+   "arm_bones": [
+    "SOCK-shoulder.L",
+    "SOCK-hip.L"
+   ]
+  }
+ ],
+ "builder": "GRAPH",
+ "scenario": "spine",
+ "patched": false,
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "arm_preview": {
+  "kind": "ok",
+  "attach": {
+   "kind": "socket",
+   "rig": "BIPED Light Rig",
+   "bone": "SOCK-shoulder.L",
+   "point": null,
+   "dist": 0.04235741845322357
+  },
+  "socket": 0,
+  "reason": ""
+ },
+ "after_graph_arm": {
+  "census": {
+   "BIPED Light": "MESH",
+   "BIPED Light Rig": [
+    "SOCK-hip.L",
+    "SOCK-hip.R",
+    "SOCK-neck",
+    "SOCK-shoulder.L",
+    "SOCK-shoulder.R",
+    "root",
+    "spine_1",
+    "spine_2",
+    "spine_chest",
+    "spine_hips"
+   ]
+  },
+  "spine_rest_unchanged": true,
+  "tree": false
+ },
+ "elapsed_s": 14.4,
+ "all_ok": true
+}

@@ -1,0 +1,14 @@
+{
+ "name_taken": {
+  "new_rig": "BIPED Light Rig.001",
+  "old_bones_kept": 3
+ },
+ "foreign_bone_apply": "refused: graph part Arm.L: the armature also holds 1 bones of other parts (hand_made...); running its graph would remove them",
+ "hand_made_kept": true,
+ "apply_deform_bones": [
+  "DEF-upper_arm.L",
+  "DEF-forearm.L",
+  "DEF-hand.L"
+ ],
+ "recipe_into_graph": "refused: this armature holds a part built by a graph, which rebuilds the whole armature: build this part on its own"
+}

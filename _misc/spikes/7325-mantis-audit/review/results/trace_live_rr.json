@@ -1,0 +1,109 @@
+{
+ "file": "live_rr_opengl_applied.blend",
+ "bones": [
+  "root",
+  "fk_upper_arm.L",
+  "fk_forearm.L",
+  "fk_hand.L",
+  "ik_upper_arm.L",
+  "ik_forearm.L",
+  "ik_hand_m.L",
+  "ik_arm_pole.L",
+  "ik_hand.L",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-hand.L",
+  "DEF-hold"
+ ],
+ "defs": [
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-hand.L",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L"
+ ],
+ "ik_before": {
+  "ik": [
+   {
+    "bone": "ik_forearm.L",
+    "target": "ik_hand.L",
+    "pole": "ik_arm_pole.L",
+    "pole_angle_deg": -90.0,
+    "chain": 2,
+    "stretch": false,
+    "tail": true,
+    "iterations": 500,
+    "rotation": false
+   }
+  ],
+  "pole_to_elbow_mm": 323.1,
+  "limb_length_mm": 587.5,
+  "pole_over_limb": 0.55,
+  "ik_bone_settings": {
+   "ik_upper_arm.L": {
+    "lock": [
+     false,
+     false,
+     false
+    ],
+    "limit_x": false,
+    "stretch": 0.1
+   },
+   "ik_forearm.L": {
+    "lock": [
+     false,
+     true,
+     true
+    ],
+    "limit_x": true,
+    "stretch": 0.1
+   }
+  }
+ },
+ "probe": {
+  "label": "as built",
+  "near_vertices": 93,
+  "near_followed_over_5mm": 91,
+  "near_max_mm": 126.8,
+  "far_vertices": 466,
+  "far_moved_over_1mm": 9,
+  "far_max_mm": 8.5,
+  "far_moved_weight_sums": {
+   "DEF-hold": 8.508,
+   "DEF-upper_arm.L": 0.304,
+   "DEF-upper_arm.twist.L": 0.167,
+   "DEF-forearm.L": 0.021
+  },
+  "far_vertices_with_any_arm_weight": 9,
+  "far_max_arm_weight": 0.0583,
+  "def_bones_moved": {
+   "DEF-forearm.L": {
+    "head_mm": 68.2,
+    "tail_mm": 95.5
+   },
+   "DEF-forearm.twist.L": {
+    "head_mm": 95.5,
+    "tail_mm": 126.8
+   },
+   "DEF-hand.L": {
+    "head_mm": 126.8,
+    "tail_mm": 126.8
+   },
+   "DEF-hold": {
+    "head_mm": 0.0,
+    "tail_mm": 0.0
+   },
+   "DEF-upper_arm.L": {
+    "head_mm": 0.0,
+    "tail_mm": 34.1
+   },
+   "DEF-upper_arm.twist.L": {
+    "head_mm": 34.1,
+    "tail_mm": 68.2
+   }
+  },
+  "upper_arm_turn_deg": 14.95
+ }
+}

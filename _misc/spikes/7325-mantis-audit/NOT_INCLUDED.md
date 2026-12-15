@@ -1,0 +1,120 @@
+# Not included
+
+Left out of the published record, and why.
+
+- brief or backup: 2 item(s)
+  - `BRIEF_7325.md`
+  - `review/REVIEW_BRIEF.md`
+- dir .git: 1 item(s)
+  - `mantis_src/.git`
+- dir __pycache__: 9 item(s)
+  - `bridge/bfa_rigging/__pycache__`
+  - `code/__pycache__`
+  - `ext_repo/mantis/__pycache__`
+  - `ext_repo/mantis/execution/__pycache__`
+  - `ext_repo/mantis/utilities/__pycache__`
+  - `live/__pycache__`
+  - `mantis_patched/mantis/__pycache__`
+  - `mantis_patched/mantis/execution/__pycache__`
+  - `mantis_patched/mantis/utilities/__pycache__`
+- dir blend: 2 item(s)
+  - `blend`
+  - `review/blend`
+- dir logs: 2 item(s)
+  - `logs`
+  - `review/logs`
+- dir session: 1 item(s)
+  - `session`
+- dir tmp: 2 item(s)
+  - `tmp`
+  - `review/tmp`
+- dir userres_bfa: 2 item(s)
+  - `userres_bfa`
+  - `review/userres_bfa`
+- dir userres_blender: 2 item(s)
+  - `userres_blender`
+  - `review/userres_blender`
+- dir userres_live: 1 item(s)
+  - `userres_live`
+- dir userres_live_opengl: 1 item(s)
+  - `review/userres_live_opengl`
+- dir userres_live_vulkan: 1 item(s)
+  - `review/userres_live_vulkan`
+- dir userres_open_bfa: 2 item(s)
+  - `userres_open_bfa`
+  - `review/userres_open_bfa`
+- dir userres_open_blender: 1 item(s)
+  - `review/userres_open_blender`
+- dir userres_user_bfa_opengl: 1 item(s)
+  - `userres_user_bfa_opengl`
+- ext .blend: 2 item(s)
+  - `bridge/bfa_rigging/parts.blend`
+  - `review/code_patched/bfa_rigging/parts.blend`
+- ext .gitignore: 3 item(s)
+  - `ext_repo/mantis/.gitignore`
+  - `mantis_patched/mantis/.gitignore`
+  - `mantis_src/.gitignore`
+- ext .png: 204 item(s)
+  - `bridge/bfa_rigging/part_arm_preview.png`
+  - `bridge/bfa_rigging/part_leg_preview.png`
+  - `bridge/bfa_rigging/part_spine_preview.png`
+  - `review/code_patched/bfa_rigging/part_arm_preview.png`
+  - `review/code_patched/bfa_rigging/part_leg_preview.png`
+  - `review/code_patched/bfa_rigging/part_spine_preview.png`
+  - `review/screens/rgp_opengl_00_ready.png`
+  - `review/screens/rgp_opengl_01_built.png`
+  - `review/screens/rgp_opengl_02_adjust_open.png`
+  - `review/screens/rgp_opengl_03_elbow_dragged.png`
+  - `review/screens/rgp_opengl_04_applied.png`
+  - `review/screens/rgp_opengl_06_second_arm_result.png`
+  - `review/screens/rgp_opengl_07_after_cancel.png`
+  - `review/screens/rgp_opengl_08_ctrlshiftz.png`
+  - `review/screens/rgp_opengl_08_ctrlz_1.png`
+  - `review/screens/rgp_opengl_08_ctrlz_2.png`
+  - `review/screens/rgp_opengl_08_ctrlz_3.png`
+  - `review/screens/rgp_vulkan_00_ready.png`
+  - `review/screens/rgp_vulkan_01_built.png`
+  - `review/screens/rgp_vulkan_02_adjust_open.png`
+  - `review/screens/rgp_vulkan_03_elbow_dragged.png`
+  - `review/screens/rgp_vulkan_04_applied.png`
+  - `review/screens/rgp_vulkan_06_second_arm_result.png`
+  - `review/screens/rgp_vulkan_07_after_cancel.png`
+  - `review/screens/rgp_vulkan_08_ctrlshiftz.png`
+  - `review/screens/rgp_vulkan_08_ctrlz_1.png`
+  - `review/screens/rgp_vulkan_08_ctrlz_2.png`
+  - `review/screens/rgp_vulkan_08_ctrlz_3.png`
+  - `review/screens/rg_opengl_00_ready.png`
+  - `review/screens/rg_opengl_01_built.png`
+  - `review/screens/rg_opengl_02_adjust_open.png`
+  - `review/screens/rg_opengl_03_elbow_dragged.png`
+  - `review/screens/rg_opengl_04_applied.png`
+  - `review/screens/rg_opengl_05_second_arm_preview.png`
+  - `review/screens/rg_opengl_06_second_arm_result.png`
+  - `review/screens/rg_opengl_07_after_cancel.png`
+  - `review/screens/rg_opengl_08_ctrlshiftz.png`
+  - `review/screens/rg_opengl_08_ctrlz_1.png`
+  - `review/screens/rg_opengl_08_ctrlz_2.png`
+  - `review/screens/rg_opengl_08_ctrlz_3.png`
+- ext .rig: 3 item(s)
+  - `json/arm_ikfk_1.rig`
+  - `json/arm_ikfk_2.rig`
+  - `json/arm_ikfk_elbow_moved.rig`
+- ext .toml: 3 item(s)
+  - `ext_repo/mantis/blender_manifest.toml`
+  - `mantis_patched/mantis/blender_manifest.toml`
+  - `mantis_src/blender_manifest.toml`
+- ext .whl: 3 item(s)
+  - `ext_repo/mantis/wheels/grandalf-0.8-py3-none-any.whl`
+  - `mantis_patched/mantis/wheels/grandalf-0.8-py3-none-any.whl`
+  - `mantis_src/wheels/grandalf-0.8-py3-none-any.whl`
+- json over 60 KB: 2 item(s)
+  - `review/results/g2_check_bfa_rv_with_tree.json`
+  - `review/results/g2_make_bfa.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB, no builder briefs. The built `.blend` files are reproduced by the scripts.
+
+Also left out:
+
+- The Mantis source and the patched copy. Get it from https://gitlab.com/josephbburg/mantis (commit 9fb13d31) and apply the two files in `patches/`.
+- The full copy of the kit add-on with the bridge. `bridge_new/` holds the new files and `bridge_on_7288_addon.diff`, the changes against the add-on of the adjust-mode round (#7288).
+- Screenshots other than the three in `pictures/`.

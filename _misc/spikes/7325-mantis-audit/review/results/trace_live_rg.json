@@ -1,0 +1,94 @@
+{
+ "file": "live_rg_opengl_applied.blend",
+ "bones": [
+  "fk_upper_arm.L",
+  "fk_forearm.L",
+  "fk_hand.L",
+  "mch_ik_upper_arm.L",
+  "mch_ik_forearm.L",
+  "ik_hand.L",
+  "DEF-upper_arm.L",
+  "DEF-forearm.L",
+  "DEF-hand.L",
+  "ik_arm_pole.L",
+  "DEF-hold"
+ ],
+ "defs": [
+  "DEF-forearm.L",
+  "DEF-hand.L",
+  "DEF-upper_arm.L"
+ ],
+ "ik_before": {
+  "ik": [
+   {
+    "bone": "mch_ik_forearm.L",
+    "target": "ik_hand.L",
+    "pole": "ik_arm_pole.L",
+    "pole_angle_deg": -90.0,
+    "chain": 2,
+    "stretch": true,
+    "tail": true,
+    "iterations": 500,
+    "rotation": false
+   }
+  ],
+  "pole_to_elbow_mm": 315.0,
+  "limb_length_mm": 587.5,
+  "pole_over_limb": 0.536,
+  "ik_bone_settings": {
+   "mch_ik_upper_arm.L": {
+    "lock": [
+     false,
+     false,
+     false
+    ],
+    "limit_x": false,
+    "stretch": 0.0
+   },
+   "mch_ik_forearm.L": {
+    "lock": [
+     false,
+     false,
+     false
+    ],
+    "limit_x": false,
+    "stretch": 0.0
+   }
+  }
+ },
+ "probe": {
+  "label": "as built",
+  "near_vertices": 93,
+  "near_followed_over_5mm": 89,
+  "near_max_mm": 130.0,
+  "far_vertices": 466,
+  "far_moved_over_1mm": 73,
+  "far_max_mm": 41.3,
+  "far_moved_weight_sums": {
+   "DEF-hold": 68.14,
+   "DEF-forearm.L": 2.912,
+   "DEF-upper_arm.L": 1.948
+  },
+  "far_vertices_with_any_arm_weight": 73,
+  "far_max_arm_weight": 0.0963,
+  "def_bones_moved": {
+   "DEF-forearm.L": {
+    "head_mm": 49.7,
+    "tail_mm": 130.0
+   },
+   "DEF-hand.L": {
+    "head_mm": 130.0,
+    "tail_mm": 130.0
+   },
+   "DEF-hold": {
+    "head_mm": 0.0,
+    "tail_mm": 0.0
+   },
+   "DEF-upper_arm.L": {
+    "head_mm": 0.0,
+    "tail_mm": 49.7
+   }
+  },
+  "upper_arm_turn_deg": 12.23
+ }
+}

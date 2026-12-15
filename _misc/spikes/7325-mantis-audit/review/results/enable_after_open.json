@@ -1,0 +1,5 @@
+{
+ "file": "copy_bridge_first_graph.blend",
+ "enabled_after_the_file_was_open": "FAILED: TypeError: 'NoneType' object is not subscriptable",
+ "same_file_opened_again_with_the_add_on_on": "ran"
+}

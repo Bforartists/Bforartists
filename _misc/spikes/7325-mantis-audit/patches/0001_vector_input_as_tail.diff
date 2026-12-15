@@ -1,0 +1,10 @@
+--- a/misc_nodes.py	2026-12-14 23:10:08.270747500 -0500
++++ b/misc_nodes.py	2026-12-14 23:14:06.024349100 -0500
+@@ -348,6 +348,7 @@
+ 
+ def matrix_from_head_tail(head, tail, normal=None):
+     from mathutils import Vector, Matrix
++    head, tail = Vector(head), Vector(tail)  # spike 7325 patch: Vector input nodes give a bpy_prop_array
+     if normal is None:
+         rotation = Vector((0,1,0)).rotation_difference((tail-head).normalized()).to_matrix()
+         m= Matrix.LocRotScale(head, rotation, None)

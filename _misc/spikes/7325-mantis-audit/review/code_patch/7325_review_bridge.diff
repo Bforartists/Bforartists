@@ -1,0 +1,56 @@
+diff -ru '--exclude=__pycache__' bridge/bfa_rigging/build.py review/code_patched/bfa_rigging/build.py
+--- a/bridge/bfa_rigging/build.py	2026-12-14 23:21:37.234223900 -0500
++++ b/bridge/bfa_rigging/build.py	2026-12-15 00:09:02.086127100 -0500
+@@ -123,6 +123,10 @@
+         from . import graphbuild
+         return graphbuild.build_graph_part(rec, landmarks, armature=armature, socket_bone=socket_bone, side=side, mesh=mesh, variant=variant, seed=seed, mask_radius=mask_radius,
+                                            name=name, region=region, bind_mode=bind_mode, proxy=proxy, frame=frame, meta=meta, avoid_names=avoid_names)
++    if armature is not None and any('"kind": "graph"' in c.get("bfa_rigging_recipe", "") for c in armature.data.collections_all):
++        # review patch (#7325): a recipe part added to an armature that holds a graph part is removed by the next Apply of that graph part (Mantis
++        # rebuilds the whole armature; measured live: the right arm vanished). It also hung from the left arm's bone (the graph rig has no shared root).
++        raise RuntimeError("this armature holds a part built by a graph, which rebuilds the whole armature: build this part on its own")
+     ctx = bpy.context
+     new_armature = armature is None
+     if new_armature:
+diff -ru '--exclude=__pycache__' bridge/bfa_rigging/graphbuild.py review/code_patched/bfa_rigging/graphbuild.py
+--- a/bridge/bfa_rigging/graphbuild.py	2026-12-14 23:22:53.262095000 -0500
++++ b/bridge/bfa_rigging/graphbuild.py	2026-12-15 00:08:55.056111500 -0500
+@@ -153,6 +153,13 @@
+     lm = {kk: W2L @ Vector(v) for kk, v in landmarks.items()}
+     rec_raw = json.loads(json.dumps(rec))
+     arm_name = name or "Rig"
++    # review patch (#7325): Mantis executes INTO any object that already has the Armature node's name, removing all its bones. The recipe path
++    # gets a fresh ".001" name from Blender; a kit rig built bones-only does not deform the mesh, so the drop does not see it and asks for the
++    # same "<mesh> Rig" name (measured: a spine stand-in of that name lost all its bones). A new graph part therefore takes a free name.
++    base, k = arm_name, 0
++    while arm_name in bpy.data.objects:
++        k += 1
++        arm_name = "%s.%03d" % (base, k)
+     t_graph = _run(rec, lm, s, frame_m, arm_name)
+     rig = bpy.data.objects[arm_name]
+     # Mantis links the armature into the active collection; the kit puts the rig where the mesh is
+@@ -202,6 +209,14 @@
+     arm = rig.data
+     rec = json.loads(collection["bfa_rigging_recipe"])
+     s, S = collection["bfa_rigging_suffix"], collection["bfa_rigging_suffix_cap"]
++    # review patch (#7325): the graph run removes EVERY bone of the armature. Bones the part does not own (another part built by a recipe into
++    # this armature: measured, a right arm of 13 bones vanished with its keys and left 5 vertex groups without bones) would be lost without a word.
++    # Refuse before anything is touched. The kit's hold bone is put back below, so it does not count.
++    own_list = json.loads(collection["bfa_rigging_bones"])
++    foreign = sorted(b.name for b in arm.bones if b.name not in own_list and b.name != "DEF-hold")
++    if foreign:
++        raise RuntimeError("graph part %s: the armature also holds %d bones of other parts (%s...); running its graph would remove them"
++                           % (collection.name, len(foreign), ", ".join(foreign[:3])))
+     saved_bones = {b.name: {k: (v.to_dict() if hasattr(v, "to_dict") else (v.to_list() if hasattr(v, "to_list") else v)) for k, v in b.items()} for b in arm.bones}
+     saved_arm = {k: v for k, v in arm.items()}
+     saved_colls = {c.name: ({k: (v.to_dict() if hasattr(v, "to_dict") else (v.to_list() if hasattr(v, "to_list") else v)) for k, v in c.items()}, [b.name for b in c.bones])
+@@ -236,4 +251,8 @@
+     bpy.context.view_layer.update()
+     moved = [b.name for b in arm.bones]
+     really = [b.name for b in arm.bones if b.name in before and ((b.head_local - before[b.name][0]).length > 1e-6 or (b.tail_local - before[b.name][1]).length > 1e-6)]
+-    return dict(moved=moved, really_moved=really, fits=[], graph_s=round(t, 4), deform_bones=[b.name for b in arm.bones if b.use_deform])
++    # review patch (#7325): only the part's own deform bones, as rebuild_part returns them. The list of every deform bone included DEF-hold; Adjust >
++    # Apply with "Skin the mesh" on (the default for a skinned part) then re-skinned the hold bone as part of the arm, which put 7-11 % arm weight on
++    # 64 vertices of the feet (measured live: 73 far vertices moved up to 41 mm under the IK probe, 66 up to 87.5 mm under the FK probe).
++    return dict(moved=moved, really_moved=really, fits=[], graph_s=round(t, 4),
++                deform_bones=[n for n in own_list if n in arm.bones and arm.bones[n].use_deform])

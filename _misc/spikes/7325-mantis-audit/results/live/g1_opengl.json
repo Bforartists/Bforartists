@@ -1,0 +1,203 @@
+{
+ "tag": "g1",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the editor operator executed the graph and made the armature",
+   "ok": true,
+   "result": [
+    "FINISHED"
+   ],
+   "bones": 10,
+   "secs": 0.0096
+  },
+  {
+   "name": "custom property output 'ik' present on the control bone node",
+   "ok": true,
+   "outputs": [
+    "xForm Out",
+    "ik"
+   ]
+  },
+  {
+   "name": "an explicit update_tree + execute_tree after a value change moved the elbow bone",
+   "ok": true,
+   "moved_mm": 65.574,
+   "secs": 0.0118,
+   "by_itself": false
+  },
+  {
+   "name": "export + import round trip of the .rig file rebuilt the same rig",
+   "ok": true,
+   "bytes": 467380,
+   "lines": 11964,
+   "identical_two_exports": true,
+   "reimported_bones": 10,
+   "reimported_drivers": 3
+  }
+ ],
+ "nodes": 72,
+ "links": 117,
+ "execute_operator_s": 0.0096,
+ "ik_hand_outputs_after_editor_update": [
+  "xForm Out",
+  "ik"
+ ],
+ "dims_px": {
+  "In_Elbow": [
+   140,
+   48
+  ],
+  "dUpper": [
+   140,
+   114
+  ],
+  "BendPlaneNormal": [
+   140,
+   114
+  ],
+  "M_Upper_Head": [
+   140,
+   92
+  ],
+  "M_Upper_Roll": [
+   140,
+   92
+  ],
+  "B_ik_hand": [
+   140,
+   1456
+  ],
+  "Prop_ik": [
+   140,
+   224
+  ],
+  "Switch_ik": [
+   140,
+   114
+  ],
+  "IK_forearm": [
+   140,
+   268
+  ],
+  "Name_DEF-forearm": [
+   140,
+   92
+  ],
+  "B_DEF-forearm": [
+   140,
+   1434
+  ],
+  "DEF-forearm_Parent": [
+   140,
+   136
+  ],
+  "CT_ik_DEF-forearm": [
+   140,
+   246
+  ]
+ },
+ "value_change_reran_by_itself": false,
+ "explicit_reexec_s": 0.0118,
+ "json": {
+  "export_s_1": 0.0155,
+  "export_s_2": 0.014,
+  "bytes": 467380,
+  "lines": 11964,
+  "identical_two_exports": true,
+  "json_entry_len": 6,
+  "json_nodes": 72,
+  "json_links": 117,
+  "bone_node_keys": [
+   "inputs",
+   "outputs",
+   "__firstlineno__",
+   "__static_attributes__",
+   "bl_idname",
+   "bl_label",
+   "hide",
+   "label",
+   "location",
+   "location_absolute",
+   "mute",
+   "name",
+   "width"
+  ],
+  "sample_input_node": {
+   "inputs": {},
+   "outputs": {
+    "socket": {
+     "name": "",
+     "bl_idname": "VectorSocket",
+     "is_output": true,
+     "is_multi_input": false,
+     "default_value": [
+      0.5,
+      0.05999999865889549,
+      1.1200000047683716
+     ],
+     "index": 0
+    }
+   },
+   "__firstlineno__": 119,
+   "__static_attributes__": [],
+   "bl_idname": "InputVectorNode",
+   "bl_label": "Vector",
+   "hide": false,
+   "label": "Joint Elbow",
+   "location": [
+    0.0,
+    -230.0
+   ],
+   "location_absolute": [
+    0.0,
+    -230.0
+   ],
+   "mute": false,
+   "name": "In_Elbow",
+   "width": 140.0
+  },
+  "sample_link": [
+   "In_Elbow",
+   "socket",
+   "dUpper",
+   "Vector A",
+   0,
+   1,
+   "",
+   "Vector A"
+  ],
+  "node_order_first8": [
+   "In_Shoulder",
+   "In_Elbow",
+   "In_Wrist",
+   "In_Tip",
+   "In_Side",
+   "dUpper",
+   "dFore",
+   "MidSW"
+  ],
+  "lines_changed_after_one_value_edit": 4,
+  "diff_sample": [
+   "-                            0.5,",
+   "+                            0.4699999988079071,",
+   "-                            1.1200000047683716",
+   "+                            1.1399999856948853"
+  ],
+  "import_s": 0.1597,
+  "reimported_tree": true,
+  "reimported_nodes": 72,
+  "reimported_links": 117,
+  "reimported_execute_s": 0.0096,
+  "reimported_bones": 10,
+  "reimported_head_forearm": [
+   0.5,
+   0.06,
+   1.12
+  ],
+  "reimported_drivers": 3,
+  "reimported_ik_prop": 1.0
+ },
+ "elapsed_s": 14.2,
+ "all_ok": true
+}

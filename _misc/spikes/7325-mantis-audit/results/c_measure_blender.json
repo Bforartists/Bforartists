@@ -1,0 +1,557 @@
+{
+ "core": "5.4.0 Alpha",
+ "hash": "4fbd8b2332fd",
+ "small_nodes": 72,
+ "small_links": 117,
+ "small_parse_exec_s": [
+  [
+   0.0096,
+   0.0072
+  ],
+  [
+   0.005,
+   0.0086
+  ],
+  [
+   0.0049,
+   0.0065
+  ],
+  [
+   0.0077,
+   0.0056
+  ],
+  [
+   0.0048,
+   0.0054
+  ]
+ ],
+ "rig": {
+  "bones": 10,
+  "deform": 3,
+  "constraints": {
+   "COPY_TRANSFORMS": 6,
+   "IK": 1
+  },
+  "drivers": [
+   {
+    "path": "pose.bones[\"DEF-upper_arm.L\"].constraints[\"Copy mch_ik_upper_arm\"].influence",
+    "type": "SCRIPTED",
+    "expr": "a",
+    "simple": true,
+    "valid": true,
+    "vars": [
+     [
+      "a",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"ik\"]"
+     ]
+    ]
+   },
+   {
+    "path": "pose.bones[\"DEF-forearm.L\"].constraints[\"Copy mch_ik_forearm\"].influence",
+    "type": "SCRIPTED",
+    "expr": "a",
+    "simple": true,
+    "valid": true,
+    "vars": [
+     [
+      "a",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"ik\"]"
+     ]
+    ]
+   },
+   {
+    "path": "pose.bones[\"DEF-hand.L\"].constraints[\"Copy ik_hand\"].influence",
+    "type": "SCRIPTED",
+    "expr": "a",
+    "simple": true,
+    "valid": true,
+    "vars": [
+     [
+      "a",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"ik\"]"
+     ]
+    ]
+   }
+  ],
+  "collections": {
+   "FK": [
+    "fk_upper_arm.L",
+    "fk_forearm.L",
+    "fk_hand.L"
+   ],
+   "MCH": [
+    "mch_ik_upper_arm.L",
+    "mch_ik_forearm.L"
+   ],
+   "IK": [
+    "ik_hand.L",
+    "ik_arm_pole.L"
+   ],
+   "DEF": [
+    "DEF-upper_arm.L",
+    "DEF-forearm.L",
+    "DEF-hand.L"
+   ]
+  },
+  "pose_position": "POSE",
+  "object_props": {},
+  "data_props": {},
+  "bone_props": {
+   "ik_hand.L": {
+    "ik": 1.0
+   }
+  },
+  "texts": 0,
+  "shapes": 0,
+  "parents": {
+   "fk_upper_arm.L": null,
+   "fk_forearm.L": "fk_upper_arm.L",
+   "fk_hand.L": "fk_forearm.L",
+   "mch_ik_upper_arm.L": null,
+   "mch_ik_forearm.L": "mch_ik_upper_arm.L",
+   "ik_hand.L": null,
+   "DEF-upper_arm.L": null,
+   "DEF-forearm.L": "DEF-upper_arm.L",
+   "DEF-hand.L": "DEF-forearm.L",
+   "ik_arm_pole.L": null
+  },
+  "head_tail": {
+   "fk_upper_arm.L": [
+    [
+     0.2,
+     0.0,
+     1.4
+    ],
+    [
+     0.45,
+     0.03,
+     1.15
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.45,
+     0.03,
+     1.15
+    ],
+    [
+     0.7,
+     -0.0,
+     0.95
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     0.7,
+     0.0,
+     0.95
+    ],
+    [
+     0.8,
+     -0.0,
+     0.88
+    ]
+   ],
+   "mch_ik_upper_arm.L": [
+    [
+     0.2,
+     0.0,
+     1.4
+    ],
+    [
+     0.45,
+     0.03,
+     1.15
+    ]
+   ],
+   "mch_ik_forearm.L": [
+    [
+     0.45,
+     0.03,
+     1.15
+    ],
+    [
+     0.7,
+     -0.0,
+     0.95
+    ]
+   ],
+   "ik_hand.L": [
+    [
+     0.7,
+     0.0,
+     0.95
+    ],
+    [
+     0.8,
+     -0.0,
+     0.88
+    ]
+   ],
+   "DEF-upper_arm.L": [
+    [
+     0.2,
+     0.0,
+     1.4
+    ],
+    [
+     0.45,
+     0.03,
+     1.15
+    ]
+   ],
+   "DEF-forearm.L": [
+    [
+     0.45,
+     0.03,
+     1.15
+    ],
+    [
+     0.7,
+     -0.0,
+     0.95
+    ]
+   ],
+   "DEF-hand.L": [
+    [
+     0.7,
+     0.0,
+     0.95
+    ],
+    [
+     0.8,
+     -0.0,
+     0.88
+    ]
+   ],
+   "ik_arm_pole.L": [
+    [
+     0.32501,
+     0.33165,
+     1.01112
+    ],
+    [
+     0.29376,
+     0.40706,
+     0.9764
+    ]
+   ]
+  },
+  "ik_chain_pole": [
+   [
+    2,
+    -1.5708
+   ]
+  ],
+  "scene_after_build": {
+   "objects": [
+    "Arm",
+    "Camera",
+    "Cube",
+    "Light"
+   ],
+   "selected": [
+    "Arm"
+   ],
+   "active": "Arm",
+   "frame": 1,
+   "use_lock_interface": false,
+   "armatures": [
+    "Arm"
+   ],
+   "actions": [],
+   "texts": [],
+   "node_groups": [
+    "Arm_IKFK"
+   ],
+   "collections": [
+    "Collection"
+   ],
+   "meshes": [
+    "Cube"
+   ],
+   "mode": "OBJECT"
+  }
+ },
+ "live_reexec_s": [
+  [
+   0.0047,
+   0.0048
+  ],
+  [
+   0.0044,
+   0.0059
+  ],
+  [
+   0.0045,
+   0.0064
+  ],
+  [
+   0.0046,
+   0.0054
+  ],
+  [
+   0.0047,
+   0.0055
+  ],
+  [
+   0.0046,
+   0.0066
+  ],
+  [
+   0.0066,
+   0.0058
+  ],
+  [
+   0.0047,
+   0.0057
+  ],
+  [
+   0.0046,
+   0.0058
+  ],
+  [
+   0.0046,
+   0.0063
+  ]
+ ],
+ "live_reexec_mean_ms": 10.62,
+ "big_nodes": 576,
+ "big_links": 936,
+ "big_parse_exec_s": [
+  [
+   0.04,
+   0.0409
+  ],
+  [
+   0.0407,
+   0.0407
+  ],
+  [
+   0.0398,
+   0.0432
+  ]
+ ],
+ "big_bones": 80,
+ "big_live_one_input_s": [
+  0.0399,
+  0.0408
+ ],
+ "rebuild": {
+  "before": {
+   "scene": {
+    "objects": [
+     "Arm",
+     "Camera",
+     "Cube",
+     "Light",
+     "SkinMesh",
+     "UserCube",
+     "UserEmpty"
+    ],
+    "selected": [
+     "UserCube"
+    ],
+    "active": "UserCube",
+    "frame": 10,
+    "use_lock_interface": false,
+    "armatures": [
+     "Arm",
+     "ArmBig0",
+     "ArmBig1",
+     "ArmBig2",
+     "ArmBig3",
+     "ArmBig4",
+     "ArmBig5",
+     "ArmBig6",
+     "ArmBig7"
+    ],
+    "actions": [
+     "ArmAction"
+    ],
+    "texts": [],
+    "node_groups": [
+     "Arm_IKFK"
+    ],
+    "collections": [
+     "Collection"
+    ],
+    "meshes": [
+     "Cube",
+     "SkinMesh",
+     "UserCubeMesh"
+    ],
+    "mode": "OBJECT"
+   },
+   "bones": [
+    "fk_upper_arm.L",
+    "fk_forearm.L",
+    "fk_hand.L",
+    "mch_ik_upper_arm.L",
+    "mch_ik_forearm.L",
+    "ik_hand.L",
+    "DEF-upper_arm.L",
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "ik_arm_pole.L"
+   ],
+   "rot": [
+    0.630281388759613,
+    0.0,
+    0.0
+   ],
+   "has_action": true,
+   "fcurves": [
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     2
+    ],
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     2
+    ],
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     2
+    ]
+   ],
+   "user_constraint": [
+    "UserLimit"
+   ],
+   "user_prop": 7,
+   "obj_prop": "mine",
+   "parent": "UserCube",
+   "vgroups": [
+    "DEF-upper_arm.L",
+    "DEF-forearm.L"
+   ],
+   "mod_object": "Arm",
+   "shape_scale": [
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  "after": {
+   "scene": {
+    "objects": [
+     "Arm",
+     "Camera",
+     "Cube",
+     "Light",
+     "SkinMesh",
+     "UserCube",
+     "UserEmpty"
+    ],
+    "selected": [
+     "Arm"
+    ],
+    "active": "Arm",
+    "frame": 10,
+    "use_lock_interface": false,
+    "armatures": [
+     "Arm",
+     "ArmBig0",
+     "ArmBig1",
+     "ArmBig2",
+     "ArmBig3",
+     "ArmBig4",
+     "ArmBig5",
+     "ArmBig6",
+     "ArmBig7"
+    ],
+    "actions": [
+     "ArmAction"
+    ],
+    "texts": [],
+    "node_groups": [
+     "Arm_IKFK"
+    ],
+    "collections": [
+     "Collection"
+    ],
+    "meshes": [
+     "Cube",
+     "SkinMesh",
+     "UserCubeMesh"
+    ],
+    "mode": "OBJECT"
+   },
+   "same_object": true,
+   "bones": [
+    "fk_upper_arm.L",
+    "fk_forearm.L",
+    "fk_hand.L",
+    "mch_ik_upper_arm.L",
+    "mch_ik_forearm.L",
+    "ik_hand.L",
+    "DEF-upper_arm.L",
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "ik_arm_pole.L"
+   ],
+   "rot": [
+    0.630281388759613,
+    0.0,
+    0.0
+   ],
+   "has_action": true,
+   "fcurves": [
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     2
+    ],
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     2
+    ],
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     2
+    ]
+   ],
+   "user_constraint": [],
+   "user_prop": null,
+   "obj_prop": null,
+   "parent": "UserCube",
+   "vgroups": [
+    "DEF-upper_arm.L",
+    "DEF-forearm.L"
+   ],
+   "mod_object": "Arm",
+   "shape_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "elbow_head_moved": [
+    0.47,
+    0.06,
+    1.14
+   ],
+   "action_still_animates_at_frame_10": 0.6303,
+   "pose_position": "POSE"
+  },
+  "time_s": [
+   0.0048,
+   0.0063
+  ],
+  "rot_at_frame1_after": 0.4,
+  "second_rebuild_bones": [
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "mch_ik_upper_arm.L",
+   "mch_ik_forearm.L",
+   "ik_hand.L",
+   "DEF-upper_arm.L",
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "ik_arm_pole.L"
+  ]
+ },
+ "no_change_update_exec_s": 0.00597
+}

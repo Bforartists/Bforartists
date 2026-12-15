@@ -1,0 +1,194 @@
+{
+ "tag": "rw",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "both builds ran",
+   "ok": true
+  }
+ ],
+ "builder": "GRAPH",
+ "scenario": "wtrace",
+ "patched": false,
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "wtrace": {
+  "GRAPH_preview": {
+   "kind": "ok",
+   "attach": null,
+   "socket": null,
+   "reason": ""
+  },
+  "GRAPH": {
+   "calls": [
+    {
+     "call": "bind_mesh",
+     "deform": [
+      "DEF-upper_arm.L",
+      "DEF-forearm.L",
+      "DEF-hand.L"
+     ],
+     "new_armature": true,
+     "mask_radius": 0.0701,
+     "region_true": 117,
+     "info": {
+      "mode": "around the part: 135 of 666 vertices",
+      "ms": 11.138199995912146,
+      "vertices_without_heat_weights_fixed": 0,
+      "vertices_unweighted_beyond_mask": 531
+     },
+     "rig_matrix_translation": [
+      4.5,
+      0.0,
+      0.0
+     ],
+     "rig_scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "deform_now": [
+      "DEF-upper_arm.L",
+      "DEF-forearm.L",
+      "DEF-hand.L"
+     ],
+     "feet": {
+      "feet_vertices_with_arm_weight": 0,
+      "max": 0.0
+     }
+    },
+    {
+     "call": "finalize_weights",
+     "reach": 0.1122,
+     "info": {
+      "vertices": 666,
+      "short_before": 608,
+      "unreached_before": 531,
+      "hold_used": true,
+      "rehomed_single_owner_vertices": 0,
+      "pruned_far_weights": 0,
+      "seam_vertices_smoothed": 87,
+      "side_locked": 0,
+      "changed_vertices": 635,
+      "sum_min": 0.999,
+      "sum_max": 1.0,
+      "ms": 9.064899997611064
+     },
+     "feet": {
+      "feet_vertices_with_arm_weight": 0,
+      "max": 0.0
+     }
+    }
+   ],
+   "feet_after": {
+    "feet_vertices_with_arm_weight": 0,
+    "max": 0.0
+   }
+  },
+  "GRAPH_after_undo": {
+   "rig": false,
+   "feet": {
+    "feet_vertices_with_arm_weight": 0,
+    "max": 0.0
+   },
+   "groups": []
+  },
+  "RECIPE_preview": {
+   "kind": "ok",
+   "attach": null,
+   "socket": null,
+   "reason": ""
+  },
+  "RECIPE": {
+   "calls": [
+    {
+     "call": "bind_mesh",
+     "deform": [
+      "DEF-upper_arm.L",
+      "DEF-upper_arm.twist.L",
+      "DEF-forearm.L",
+      "DEF-forearm.twist.L",
+      "DEF-hand.L"
+     ],
+     "new_armature": true,
+     "mask_radius": 0.0701,
+     "region_true": 117,
+     "info": {
+      "mode": "around the part: 135 of 666 vertices",
+      "ms": 12.082599998393562,
+      "vertices_without_heat_weights_fixed": 0,
+      "vertices_unweighted_beyond_mask": 531
+     },
+     "rig_matrix_translation": [
+      4.5,
+      0.0,
+      0.0
+     ],
+     "rig_scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "deform_now": [
+      "DEF-upper_arm.L",
+      "DEF-upper_arm.twist.L",
+      "DEF-forearm.L",
+      "DEF-forearm.twist.L",
+      "DEF-hand.L"
+     ],
+     "feet": {
+      "feet_vertices_with_arm_weight": 0,
+      "max": 0.0
+     }
+    },
+    {
+     "call": "finalize_weights",
+     "reach": 0.1122,
+     "info": {
+      "vertices": 666,
+      "short_before": 630,
+      "unreached_before": 531,
+      "hold_used": true,
+      "rehomed_single_owner_vertices": 0,
+      "pruned_far_weights": 0,
+      "seam_vertices_smoothed": 87,
+      "side_locked": 0,
+      "changed_vertices": 635,
+      "sum_min": 0.999,
+      "sum_max": 1.0,
+      "ms": 9.185100003378466
+     },
+     "feet": {
+      "feet_vertices_with_arm_weight": 0,
+      "max": 0.0
+     }
+    }
+   ],
+   "feet_after": {
+    "feet_vertices_with_arm_weight": 0,
+    "max": 0.0
+   }
+  },
+  "RECIPE_after_undo": {
+   "rig": false,
+   "feet": {
+    "feet_vertices_with_arm_weight": 0,
+    "max": 0.0
+   },
+   "groups": []
+  }
+ },
+ "elapsed_s": 18.3,
+ "all_ok": true
+}

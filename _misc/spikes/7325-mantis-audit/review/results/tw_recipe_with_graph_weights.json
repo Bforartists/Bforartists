@@ -1,0 +1,43 @@
+{
+ "file": "live_rr_opengl_applied.blend",
+ "as_built_ik": {
+  "label": "as built",
+  "probe": "ik_hand.L",
+  "far_vertices": 466,
+  "far_moved_over_1mm": 9,
+  "far_max_mm": 8.5,
+  "far_with_arm_weight": 9,
+  "far_arm_weight_max": 0.1067,
+  "vertices_with_arm_weight": 158
+ },
+ "as_built_fk": {
+  "label": "as built",
+  "probe": "fk_forearm.L",
+  "far_vertices": 466,
+  "far_moved_over_1mm": 2,
+  "far_max_mm": 3.5,
+  "far_with_arm_weight": 9,
+  "far_arm_weight_max": 0.1067,
+  "vertices_with_arm_weight": 158
+ },
+ "swapped_ik": {
+  "label": "with the other rig's weights",
+  "probe": "ik_hand.L",
+  "far_vertices": 466,
+  "far_moved_over_1mm": 73,
+  "far_max_mm": 38.1,
+  "far_with_arm_weight": 73,
+  "far_arm_weight_max": 0.1111,
+  "vertices_with_arm_weight": 222
+ },
+ "swapped_fk": {
+  "label": "with the other rig's weights",
+  "probe": "fk_forearm.L",
+  "far_vertices": 466,
+  "far_moved_over_1mm": 66,
+  "far_max_mm": 87.5,
+  "far_with_arm_weight": 73,
+  "far_arm_weight_max": 0.1111,
+  "vertices_with_arm_weight": 222
+ }
+}

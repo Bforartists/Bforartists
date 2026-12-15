@@ -1,0 +1,159 @@
+{
+ "part": "arm",
+ "format": 2,
+ "doc": "Arm built by a Mantis graph (spike 7325). The graph owns bones, constraints, drivers and the ik property; this recipe only carries the finder limits, the landmark names, the sockets and the rig description the kit writes after the build.",
+ "landmarks": [
+  "shoulder",
+  "elbow",
+  "wrist",
+  "hand_tip"
+ ],
+ "sockets": {
+  "shoulder": "limb root: parent of the FK chain, the IK chain and the upper deform bone"
+ },
+ "derive": {
+  "wx": "V(1,0,0)",
+  "axis": "norm(wrist - shoulder)",
+  "bend": "norm((elbow - shoulder) - axis * dot(elbow - shoulder, axis))",
+  "hinge": "norm(cross(bend, axis))",
+  "L": "length(elbow - shoulder) + length(wrist - elbow)",
+  "pole": "elbow + bend * 0.55 * L"
+ },
+ "bones": [],
+ "pose": {},
+ "constraints": [],
+ "props": [],
+ "drivers": [],
+ "fit": [],
+ "snap": {
+  "ik_to_fk": [
+   [
+    "fk_upper_arm{s}",
+    "DEF-upper_arm{s}"
+   ],
+   [
+    "fk_forearm{s}",
+    "DEF-forearm{s}"
+   ],
+   [
+    "fk_hand{s}",
+    "DEF-hand{s}"
+   ]
+  ],
+  "fk_to_ik": {
+   "matrix": [
+    [
+     "ik_hand{s}",
+     "fk_hand{s}",
+     null
+    ]
+   ],
+   "zero": [],
+   "pole": {
+    "control": "ik_arm_pole{s}",
+    "knee": "fk_forearm{s}",
+    "hip": "fk_upper_arm{s}",
+    "ankle": "fk_hand{s}"
+   }
+  }
+ },
+ "checks": {
+  "deform_rest": true
+ },
+ "description": {
+  "doc": "7179: the rig description of this part (note anim-rig-08, version 1). Bones are named here; the builder turns them into stored ids.",
+  "kind": "arm",
+  "side": "{S}",
+  "collection": "Arm.{S}",
+  "pin": "ik_hand{s}",
+  "switch": {
+   "bone": "ik_hand{s}",
+   "path": "[\"ik\"]",
+   "fk": 0.0,
+   "reset": 1.0,
+   "only": "driver"
+  },
+  "controls": [
+   {
+    "bone": "fk_upper_arm{s}",
+    "joint": "shoulder",
+    "deform": "DEF-upper_arm{s}",
+    "index": 0,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "fk_forearm{s}",
+    "joint": "elbow",
+    "deform": "DEF-forearm{s}",
+    "index": 1,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "fk_hand{s}",
+    "joint": "wrist",
+    "deform": "DEF-hand{s}",
+    "index": 2,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "ik_hand{s}",
+    "joint": "wrist",
+    "deform": "DEF-hand{s}",
+    "index": 2,
+    "takes": "both",
+    "mode": "ik",
+    "role": "joint"
+   },
+   {
+    "bone": "ik_arm_pole{s}",
+    "joint": "elbow",
+    "deform": "DEF-forearm{s}",
+    "index": 1,
+    "takes": "loc",
+    "mode": "ik",
+    "role": "pole"
+   }
+  ],
+  "plug": "limb_root"
+ },
+ "sockets_out": [],
+ "finder": {
+  "kind": "limb",
+  "radius_min": 0.0,
+  "radius_max": 0.12,
+  "length_expected": 0.7,
+  "jump": 1.8,
+  "jump_down": 0.0,
+  "step_limit": 1.5,
+  "min_frac": 0.7,
+  "short_frac": 0.8,
+  "max_frac": 1.3,
+  "hand_frac": 0.279,
+  "elbow_frac": 0.545,
+  "bend_hint": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "side": "auto",
+  "max_patch_fraction": 0.7
+ },
+ "builder": {
+  "kind": "graph",
+  "tree": "Arm_IKFK",
+  "armature_node": "Armature",
+  "side_node": "In_Side",
+  "inputs": {
+   "In_Shoulder": "shoulder",
+   "In_Elbow": "elbow",
+   "In_Wrist": "wrist",
+   "In_Tip": "hand_tip"
+  }
+ }
+}
