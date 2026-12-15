@@ -1127,6 +1127,12 @@ static void rna_def_udim_tiles(BlenderRNA *brna, PropertyRNA *cprop)
   RNA_def_parameter_clear_flags(parm, PROP_THICK_WRAP, ParameterFlag(0));
 }
 
+/* BFA - paint layers: defined in rna_image_bfa_layers.inc, included at the end of this file. It
+ * adds `Image.bfa_layers`. Without this declaration and the call below the layer panel has no data.
+ */
+void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna);
+/* BFA - end */
+
 static void rna_def_image(BlenderRNA *brna)
 {
   StructRNA *srna;
@@ -1435,6 +1441,10 @@ static void rna_def_image(BlenderRNA *brna)
   RNA_def_property_struct_type(prop, "Stereo3dFormat");
   RNA_def_property_ui_text(prop, "Stereo 3D Format", "Settings for stereo 3d");
 
+  /* BFA - paint layers: the RNA of the layer stack, see rna_image_bfa_layers.inc. */
+  rna_def_bfa_paint_layers(brna, srna);
+  /* BFA - end */
+
   RNA_api_image(srna);
 }
 
@@ -1450,3 +1460,7 @@ void RNA_def_image(BlenderRNA *brna)
 }  // namespace blender
 
 #endif
+
+/* BFA - paint layers: RNA of the layer stack (both the runtime and the definition half). */
+#include "rna_image_bfa_layers.inc"
+/* BFA - end */

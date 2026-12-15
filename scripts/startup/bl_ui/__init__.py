@@ -141,6 +141,12 @@ def register():
     space_filebrowser.register_props()
     properties_paint_common.register()
 
+    # BFA - paint layers: the options of the layer transform tools are Scene properties (tool state, no
+    # content of the image). Lost: the tool header shows no Orientation / Auto Apply and the native code reads Local / off.
+    from bl_ui import bfa_image_layer_tools
+    bfa_image_layer_tools.register_props()
+    # BFA - end
+
     from bpy.props import (
         BoolProperty,  # BFA - for the Keymap editor filter.
         EnumProperty,

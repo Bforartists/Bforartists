@@ -37,6 +37,7 @@
 #include "WM_message.hh"
 #include "WM_types.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers: the layer gizmo helpers used by the hunks below */
 #include "ED_gizmo_library.hh"
 #include "ED_gizmo_utils.hh"
 #include "ED_image.hh"
@@ -83,9 +84,14 @@ static bool gizmo2d_generic_poll(const bContext *C, wmGizmoGroupType *gzgt)
     case SPACE_IMAGE: {
       const SpaceImage *sima = area->spacedata.first_as<SpaceImage>();
       Object *obedit = CTX_data_edit_object(C);
-      if (!(ED_space_image_show_uvedit(sima, obedit) || ED_space_image_show_mask(sima))) {
+      /* BFA - paint layers: View / Paint mode of a layered image shows these gizmos for the active layer (the move /
+       * rotate / scale tools use them). Lost: the layer tools have no handles, only UV and mask editing show them. */
+      if (!(ED_space_image_show_uvedit(sima, obedit) || ED_space_image_show_mask(sima) ||
+            ed::image_layers::layer_gizmo2d_poll(C)))
+      {
         return false;
       }
+      /* BFA - end */
       break;
     }
     case SPACE_SEQ: {
@@ -284,6 +290,13 @@ static bool gizmo2d_calc_bounds(const bContext *C, float *r_center, float *r_min
         }
         break;
       }
+      /* BFA - paint layers: the box of the cage gizmo is the bounds of the active layer (UV units). Lost: the Scale and
+       * Transform tools show no box in View / Paint mode, nothing is selected there. */
+      case SI_MODE_VIEW:
+      case SI_MODE_PAINT:
+        has_select = ed::image_layers::layer_gizmo2d_bounds(C, r_min, r_max);
+        break;
+      /* BFA - end */
       default:
         break;
     }
@@ -345,6 +358,14 @@ static bool gizmo2d_calc_bounds(const bContext *C, float *r_center, float *r_min
 static int gizmo2d_calc_transform_orientation(const bContext *C)
 {
   ScrArea *area = CTX_wm_area(C);
+  /* BFA - paint layers: the gizmo orientation is Local (the layer's own axes) or Global, as the tool setting says.
+   * Lost: the handles ignore the Orientation dropdown of the layer tools. */
+  if (area->spacetype == SPACE_IMAGE && ed::image_layers::layer_gizmo2d_poll(C)) {
+    /* Round 14: the handles follow the Orientation setting again (round 8 had forced Local for the scale handles, see
+     * transform_orientations.cc): Global = the canvas axes, Local = the layer's own. */
+    return ed::image_layers::layer_orientation_local(C) ? V3D_ORIENT_LOCAL : V3D_ORIENT_GLOBAL;
+  }
+  /* BFA - end */
   if (area->spacetype != SPACE_SEQ) {
     return V3D_ORIENT_GLOBAL;
   }
@@ -364,9 +385,22 @@ static int gizmo2d_calc_transform_orientation(const bContext *C)
   return V3D_ORIENT_GLOBAL;
 }
 
-static float gizmo2d_calc_rotation(const bContext *C)
+/* BFA - paint layers (fix round 8 item 14): the extra `scale_handles` argument (default false = the upstream call and result)
+ * lets the scale handles of a layer ask for the layer's OWN rotation in both orientations, while the arrows and the cage use
+ * the Orientation setting (see the BFA hunk in the body). Lost if reverted: the scale handles of a rotated layer do not turn
+ * with it when the orientation is Global. */
+static float gizmo2d_calc_rotation(const bContext *C, const bool scale_handles = false)
 {
   ScrArea *area = CTX_wm_area(C);
+  /* BFA - paint layers: the rotation of the active layer when the orientation is Local, so the box and the arrows turn
+   * with the layer. Lost: the handles stay axis aligned while the layer is rotated and Local is chosen. */
+  if (area->spacetype == SPACE_IMAGE) {
+    /* Round 14: all handles follow the Orientation setting (0 for Global, the layer's rotation for Local); `scale_handles`
+     * is kept for the upstream signature and no longer changes the result. */
+    UNUSED_VARS(scale_handles);
+    return ed::image_layers::layer_gizmo2d_rotation(C);
+  }
+  /* BFA - end */
   if (area->spacetype != SPACE_SEQ) {
     return 0.0f;
   }
@@ -410,6 +444,13 @@ static bool gizmo2d_calc_transform_pivot(const bContext *C,
         ED_mask_center_from_pivot_ex(
             C, area, sima->around, handles_as_knot_selected_only, r_pivot, &has_select);
         break;
+      /* BFA - paint layers: the pivot (centre of the layer, or the 2D cursor) of the active layer. Lost: the handles have no
+       * origin and are not drawn. */
+      case SI_MODE_VIEW:
+      case SI_MODE_PAINT:
+        has_select = ed::image_layers::layer_gizmo2d_pivot(C, r_pivot);
+        break;
+      /* BFA - end */
       default:
         break;
     }
@@ -606,6 +647,12 @@ static void gizmo2d_xform_refresh(const bContext *C, wmGizmoGroup *gzgroup)
   bool has_select;
   if (ggd->no_cage) {
     has_select = gizmo2d_calc_transform_pivot(C, false, ggd->origin);
+    /* BFA - paint layers: the arrows (no cage) take the layer rotation too, set at refresh because only the cage variant
+     * computes it. Lost: Local arrows point along the canvas axes. */
+    if (CTX_wm_area(C)->spacetype == SPACE_IMAGE) {
+      ggd->rotation = gizmo2d_calc_rotation(C);
+    }
+    /* BFA - end */
   }
   else {
     has_select = gizmo2d_calc_bounds(C, ggd->origin, ggd->min, ggd->max);
@@ -650,6 +697,15 @@ static void gizmo2d_xform_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
   for (int i = 0; i < ARRAY_SIZE(ggd->translate_xy); i++) {
     wmGizmo *gz = ggd->translate_xy[i];
     WM_gizmo_set_matrix_location(gz, origin);
+    /* BFA - paint layers: the arrows follow the layer in Local orientation, an arrow drags along its own axis. Lost: a
+     * rotated layer is dragged along the wrong axis. */
+    if (i < 2 && ggd->no_cage && CTX_wm_area(C)->spacetype == SPACE_IMAGE) {
+      float axis[3] = {0.0f}, rotated_axis[3];
+      axis[i] = 1.0f;
+      rotate_v3_v3v3fl(rotated_axis, axis, float3{0, 0, 1}, ggd->rotation);
+      WM_gizmo_set_matrix_rotation_from_z_axis(gz, rotated_axis);
+    }
+    /* BFA - end */
   }
 
   ui::view2d_view_to_region_m4(&region->v2d, ggd->cage->matrix_space);
@@ -854,7 +910,10 @@ static void gizmo2d_resize_refresh(const bContext *C, wmGizmoGroup *gzgroup)
       ggd->gizmo_xy[i]->flag &= ~WM_GIZMO_HIDDEN;
     }
     copy_v2_v2(ggd->origin, origin);
-    ggd->rotation = gizmo2d_calc_rotation(C);
+    /* BFA - paint layers (fix round 8 item 14): `true` = the scale handles; for a layer they turn with the layer whatever the
+     * Orientation says (scale acts along its own axes). Identical to upstream for every other editor. */
+    ggd->rotation = gizmo2d_calc_rotation(C, true);
+    /* BFA - end */
   }
 }
 

@@ -5,6 +5,11 @@
 import bpy
 import math
 
+# BFA - paint layers: named draw slots for the layered image controls (header centre, Image menu, Layer menu). Empty
+# unless the paint layers code is loaded, so with it off every slot call below draws nothing.
+from bl_ui import bfa_image_layers_hooks as _bfa_layer_hooks
+# BFA - end
+
 # BFA - Added icons and floated properties left
 
 from bpy.types import (
@@ -373,8 +378,15 @@ class IMAGE_MT_image(Menu):
         ima = sima.image
         show_render = sima.show_render
 
+        # BFA - paint layers: "New Layered" directly above "New". Lost: no way to start a layered image from the menu.
+        _bfa_layer_hooks.draw("image_new", layout, context)
+        # BFA - end
         layout.operator("image.new", text="New", icon="IMAGE_DATA", text_ctxt=i18n_contexts.id_image)
         layout.operator("image.open", text="Open", icon="FILE_FOLDER")
+        # BFA - paint layers: Import OpenRaster right below the untouched Open entry (.ora files open through it, by
+        # drag and drop, or Image > Open of a layered image is not changed). Lost: no menu entry for .ora files.
+        _bfa_layer_hooks.draw("image_open_end", layout, context)
+        # BFA - end
 
         layout.operator("image.read_viewlayers", icon="RENDERLAYERS")
 
@@ -433,6 +445,11 @@ class IMAGE_MT_image(Menu):
             layout.operator("image.save", icon="FILE_TICK")
             layout.operator("image.save_as", icon="SAVE_AS")
             layout.operator("image.save_as", text="Save a Copy", icon="SAVE_COPY").copy = True
+            # BFA - paint layers (fix round 8 item 14): Save Layered Image / Save Layered Image As... (OpenRaster) after the
+            # three upstream save entries, which keep their order (Save, Save As, Save a Copy); the hook lines are the only
+            # insertion. Lost: no menu entry to save a layered image as .ora.
+            _bfa_layer_hooks.draw("image_save_end", layout, context)
+            # BFA - end
 
         if ima and ima.source == "SEQUENCE":
             layout.operator("image.save_sequence", icon="SAVE_All")
@@ -447,6 +464,9 @@ class IMAGE_MT_image(Menu):
                 layout.menu("IMAGE_MT_image_invert")
                 layout.operator("image.resize", text="Resize", icon="MAN_SCALE")
                 layout.menu("IMAGE_MT_image_transform")
+                # BFA - paint layers: Convert to Layered Image / Flatten to Image.
+                _bfa_layer_hooks.draw("image_edit", layout, context)
+                # BFA - end
 
                 if not show_render:
                     if ima.packed_file:
@@ -1139,7 +1159,12 @@ class IMAGE_HT_header(Header):
         sima = context.space_data
         show_uvedit = sima.show_uvedit
 
-        if show_uvedit:
+        # BFA - paint layers: the pivot menu (bounding box centre / 2D cursor) also for the transform tools of a
+        # layered image in View and Paint mode. Lost: no way to pick the 2D cursor as the pivot.
+        layers = getattr(sima.image, "bfa_layers", None)
+        show_layer_pivot = (sima.mode in {'VIEW', 'PAINT'} and layers is not None and layers.is_layered)
+        # BFA - end
+        if show_uvedit or show_layer_pivot:
             layout.prop(sima, "pivot_point", icon_only=True)
 
         if show_uvedit:
@@ -1276,7 +1301,21 @@ class IMAGE_HT_header(Header):
         if not show_render:
             layout.prop(sima, "use_image_pin", text="", emboss=False)
 
+        # BFA - paint layers: the active layer dropdown of a layered image in the header centre, placed like the Grease
+        # Pencil layer dropdown of the 3D View header (the slot draws its own spacer first). Lost: no layer dropdown.
+        _bfa_layer_hooks.draw("header_centre", layout, context)
+        # BFA - end
+
         layout.separator_spacer()
+
+        # BFA - paint layers: the Pull buttons (round 14), the Paint Over toggle and popover (what is shown in 3D) at the start of the
+        # right group, left of the gizmo and overlay controls. They sit HERE, not after the overlay popover: the Options popover at
+        # the end of this function is added to the `row` variable of the last row above, so everything drawn after the overlay
+        # rows lands to the right of Options and was pushed out of the header (measured, y5_header_pulls.py). Lost: the pull
+        # buttons and the Paint Over toggle do not show in the header.
+        _bfa_layer_hooks.draw("header_pulls", layout, context)
+        _bfa_layer_hooks.draw("header_overlay", layout, context)
+        # BFA - end
 
         # Gizmo toggle & popover.
         row = layout.row(align=True)
@@ -1350,6 +1389,10 @@ class IMAGE_MT_editor_menus(Menu):
         if show_maskedit:
             layout.menu("MASK_MT_add")
             layout.menu("MASK_MT_mask")
+
+        # BFA - paint layers: the "Layer" menu (layer, transform, snap, Paint Over operators), after Image and Brush.
+        _bfa_layer_hooks.draw("editor_menus", layout, context)
+        # BFA - end
 
 
 class IMAGE_MT_mask_context_menu(Menu):
@@ -1523,6 +1566,13 @@ class IMAGE_PT_image_properties(Panel):
 
         sima = context.space_data
         iuser = sima.image_user
+
+        # BFA - paint layers (round 14): a layered image shows the painting (size, type, layers, saved file, colour
+        # options) instead of the settings of its flat; the slot returns True when it drew them. Reverting this shows the
+        # flat's Source / Size / Float Buffer block on a layered image again.
+        if _bfa_layer_hooks.draw("image_properties", layout, context):
+            return
+        # BFA - end
 
         layout.template_image(sima, "image", iuser, multiview=True)
 
@@ -1994,7 +2044,11 @@ class IMAGE_PT_uv_cursor(Panel):
     def poll(cls, context):
         sima = context.space_data
 
-        return sima and (sima.show_uvedit or sima.show_maskedit)
+        # BFA - paint layers: also for a layered image in View and Paint mode (its 2D cursor is the pivot and the snap target)
+        layers = getattr(getattr(sima, "image", None), "bfa_layers", None)
+        show_layer_cursor = (sima is not None and sima.mode in {'VIEW', 'PAINT'} and layers is not None and layers.is_layered)
+        # BFA - end
+        return sima and (sima.show_uvedit or sima.show_maskedit or show_layer_cursor)
 
     def draw(self, context):
         layout = self.layout

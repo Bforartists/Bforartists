@@ -3524,7 +3524,26 @@ keyconfig_data = \
  ("Image",
   {"space_type": 'IMAGE_EDITOR', "region_type": 'WINDOW'},
   {"items":
-   [("image.view_all", {"type": 'HOME', "value": 'PRESS'}, None),
+   [
+   # BFA - paint layers: W / E / R pick Move / Rotate / Scale for the active layer of a LAYERED image (View / Paint mode),
+   # Alt+RMB places its 2D cursor (View mode). Both operators have a poll that fails everywhere else, so on a plain image, in
+   # UV editing, mask editing and with a paint curve brush these keys are not used by them. Lost: no tool keys for layers.
+   ("image.bfa_layer_tool_set", {"type": 'W', "value": 'PRESS'}, {"properties": [("name", 'builtin.move')]}),
+   ("image.bfa_layer_tool_set", {"type": 'E', "value": 'PRESS'}, {"properties": [("name", 'builtin.rotate')]}),
+   ("image.bfa_layer_tool_set", {"type": 'R', "value": 'PRESS'}, {"properties": [("name", 'builtin.scale')]}),
+   # BFA - paint layers (round 10): keys of the layer list, through the one operator `image.bfa_layer_key` whose poll is the
+   # transform context (View / Paint mode of a LAYERED image, no paint curve brush): on a plain image, in UV or Mask mode and
+   # with a paint curve brush they pass through. Not bound (collision): X (Image Paint: wm.radial_control; UV Editor:
+   # mesh.select_mode). Lost: no keys for the layer list.
+   ("image.bfa_layer_key", {"type": 'G', "value": 'PRESS', "ctrl": True}, {"properties": [("action", 'GROUP')]}),
+   ("image.bfa_layer_key", {"type": 'J', "value": 'PRESS', "ctrl": True}, {"properties": [("action", 'MERGE_SELECTED')]}),
+   ("image.bfa_layer_key", {"type": 'D', "value": 'PRESS', "shift": True}, {"properties": [("action", 'DUPLICATE')]}),
+   ("image.bfa_layer_key", {"type": 'DEL', "value": 'PRESS'}, {"properties": [("action", 'DELETE')]}),
+   ("image.bfa_layer_key", {"type": 'A', "value": 'PRESS'}, {"properties": [("action", 'SELECT_ALL')]}),
+   ("image.bfa_layer_key", {"type": 'A', "value": 'PRESS', "alt": True}, {"properties": [("action", 'DESELECT_ALL')]}),
+   ("image.bfa_cursor_set", {"type": 'RIGHTMOUSE', "value": 'PRESS', "alt": True}, None),
+   # BFA - end
+    ("image.view_all", {"type": 'HOME', "value": 'PRESS'}, None),
     ("image.view_all",
      {"type": 'HOME', "value": 'PRESS', "shift": True},
      {"properties":

@@ -1,0 +1,19 @@
+RESULT byte modes=[0, 0, 0] full flatten vs numpy model of IMB blend: maxerr=0.98431 FAIL
+RESULT byte modes=[0, 1, 3] full flatten vs numpy model of IMB blend: maxerr=0.99216 FAIL
+RESULT byte modes=[0, 3, 1, 0] full flatten vs numpy model of IMB blend: maxerr=1.00000 FAIL
+RESULT byte rect x=11 y=37 w=53 h=9: inside vs full flatten maxerr=0.00000, outside changed maxerr=0.00000 PASS
+RESULT byte rect clipped at the image edge: inside err=0.00000 outside err=0.00000
+RESULT byte ADD layer (opaque red-ish) over: opaque grey -> [1.0, 0.7020000219345093, 0.7020000219345093, 1.0] ; transparent area -> [0.800000011920929, 0.20000000298023224, 0.20000000298023224, 1.0] (Krita/PS/W3C would show the layer colour 0.8,0.2,0.2,1 there)
+RESULT byte MULTIPLY layer (opaque red-ish) over: opaque grey -> [0.4000000059604645, 0.10199999809265137, 0.10199999809265137, 1.0] ; transparent area -> [0.800000011920929, 0.20000000298023224, 0.20000000298023224, 1.0] (Krita/PS/W3C would show the layer colour 0.8,0.2,0.2,1 there)
+RESULT byte SCREEN layer (opaque red-ish) over: opaque grey -> [0.9020000100135803, 0.6000000238418579, 0.6000000238418579, 1.0] ; transparent area -> [0.800000011920929, 0.20000000298023224, 0.20000000298023224, 1.0] (Krita/PS/W3C would show the layer colour 0.8,0.2,0.2,1 there)
+RESULT byte width=0 rect -> treated as whole image (changed px=5908 of 5917)
+RESULT float modes=[0, 0, 0] full flatten vs numpy model of IMB blend: maxerr=0.00000 PASS
+RESULT float modes=[0, 1, 3] full flatten vs numpy model of IMB blend: maxerr=0.75643 FAIL
+RESULT float modes=[0, 3, 1, 0] full flatten vs numpy model of IMB blend: maxerr=0.77748 FAIL
+RESULT float rect x=11 y=37 w=53 h=9: inside vs full flatten maxerr=0.00000, outside changed maxerr=0.00000 PASS
+RESULT float rect clipped at the image edge: inside err=0.00000 outside err=0.00000
+RESULT float ADD layer (opaque red-ish) over: opaque grey -> [1.0, 0.699999988079071, 0.699999988079071, 1.0] ; transparent area -> [0.800000011920929, 0.20000000298023224, 0.20000000298023224, 1.0] (Krita/PS/W3C would show the layer colour 0.8,0.2,0.2,1 there)
+RESULT float MULTIPLY layer (opaque red-ish) over: opaque grey -> [0.4000000059604645, 0.10000000149011612, 0.10000000149011612, 1.0] ; transparent area -> [0.800000011920929, 0.20000000298023224, 0.20000000298023224, 1.0] (Krita/PS/W3C would show the layer colour 0.8,0.2,0.2,1 there)
+RESULT float SCREEN layer (opaque red-ish) over: opaque grey -> [0.8999999761581421, 0.6000000238418579, 0.6000000238418579, 1.0] ; transparent area -> [0.800000011920929, 0.20000000298023224, 0.20000000298023224, 1.0] (Krita/PS/W3C would show the layer colour 0.8,0.2,0.2,1 there)
+RESULT float width=0 rect -> treated as whole image (changed px=5917 of 5917)
+RESULT cycle A<->B and B lists itself: no hang/crash; A=[0.0, 0.0, 0.0, 1.0] B=[0.0, 0.0, 0.0, 1.0]

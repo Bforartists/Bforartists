@@ -39,6 +39,7 @@
 #include "MOV_read.hh"
 
 #include "ED_image.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers: is_layered */
 #include "ED_screen.hh"
 
 #include "RNA_access.hh"
@@ -786,8 +787,16 @@ void uiTemplateImage(ui::Layout *layout,
   block_funcN_set(block, rna_update_cb, cb, nullptr);
 
   /* Disable editing if image was modified, to avoid losing changes. */
+  /* BFA - paint layers: the flat picture of a layered image is rebuilt from its layers after every layer action, so it
+   * always counts as modified until the .blend is saved. Nothing can be lost (the layers hold the paint) and Discard
+   * would reload the flat from disk, out of step with its layers: so no Save / Discard row for a layered image.
+   * Source, size and the generated type stay greyed for it at all times (changing them would resize or blank the flat
+   * under its layers); its colour settings are drawn enabled further down, into #bfa_root.
+   * Lost if reverted: Save / Discard on the flat, and the colour settings of a layered image greyed all the time. */
+  const bool bfa_layered = ed::image_layers::is_layered(ima);
+  ui::Layout *bfa_root = layout;
   const bool is_dirty = BKE_image_is_dirty(ima);
-  if (is_dirty) {
+  if (is_dirty && !bfa_layered) {
     ui::Layout &row = layout->row(true);
     row.op("image.save", IFACE_("Save"), ICON_NONE);
     row.op("image.reload", IFACE_("Discard"), ICON_NONE);
@@ -795,7 +804,8 @@ void uiTemplateImage(ui::Layout *layout,
   }
 
   layout = &layout->column(false);
-  layout->enabled_set(!is_dirty);
+  layout->enabled_set(!is_dirty && !bfa_layered);
+  /* BFA - end */
   layout->use_property_decorate_set(false);
 
   /* Image source */
@@ -909,8 +919,26 @@ void uiTemplateImage(ui::Layout *layout,
   {
     layout->separator();
 
-    ui::Layout &col = layout->column(false);
+    /* BFA - paint layers: enabled parent for a layered image, see #bfa_root above. */
+    ui::Layout &col = (bfa_layered ? bfa_root : layout)->column(false);
     col.use_property_split_set(true);
+    col.use_property_decorate_set(false);
+    /* BFA - paint layers: the flat picture and every layer of a layered image must share one colour space and one
+     * View as Render, or the flat no longer matches its layers. So for a layered image this block shows the
+     * painting's own two settings (the same ones as the Color section of the Layers tab, they change all images in
+     * one undo step). Alpha and Half Float are left out: the layered picture does not honour them.
+     * Lost if reverted: Color Space set here changes the flat alone and puts it out of step with the layers. */
+    if (bfa_layered) {
+      PointerRNA layers_ptr = RNA_pointer_get(&imaptr, "bfa_layers");
+      col.prop(&layers_ptr, "colorspace", UI_ITEM_NONE, IFACE_("Color Space"), ICON_NONE);
+      if (compact == 0) {
+        col.use_property_split_set(false);
+        col.prop(&layers_ptr, "view_as_render", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+        col.use_property_split_set(true);
+        col.prop(&imaptr, "seam_margin", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+      }
+    }
+    else { /* BFA - end (the upstream block below is unchanged, only not indented, to keep merges readable) */
     template_colorspace_settings(&col, &imaptr, "colorspace_settings");
 
     if (compact == 0) {
@@ -940,6 +968,7 @@ void uiTemplateImage(ui::Layout *layout,
       col.use_property_split_set(true); /* bfa - use_property_split = True */
       col.prop(&imaptr, "seam_margin", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     }
+    } /* BFA - paint layers: closes the else above */
   }
 
   block_funcN_set(block, nullptr, nullptr, nullptr, nullptr, nullptr);

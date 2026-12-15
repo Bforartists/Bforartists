@@ -42,6 +42,7 @@
 
 #include "BLT_translation.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_armature.hh"
 
 #include "ANIM_armature.hh"
@@ -791,6 +792,20 @@ short transform_orientation_matrix_get(bContext *C,
       return orient_index;
     }
   }
+
+  /* BFA - paint layers: Local = the axes of the active layer (the Image Editor's layer transform, see
+   * transform_convert_bfa_image_layer.cc). Lost: X / Y constraints of a layer ignore its rotation.
+   * Round 14: only the Local orientation uses the layer's axes now, for Move, Rotate and Scale alike. Round 8 had forced them
+   * for every scale (a stretch along the canvas axes of a rotated layer is a shear, which the format could not store); with
+   * the layer's `shear` (runtime shear) a Global scale acts along the canvas axes, as the Orientation says. Lost if reverted:
+   * Global S X on a rotated layer scales along the layer's own X axis again. */
+  if (t->spacetype == SPACE_IMAGE && ed::image_layers::layer_transform_context(C) &&
+      orient_index == V3D_ORIENT_LOCAL)
+  {
+    axis_angle_to_mat3_single(r_spacemtx, 'Z', ed::image_layers::layer_own_rotation(C));
+    return orient_index;
+  }
+  /* BFA - end */
 
   Object *ob = CTX_data_active_object(C);
   Object *obedit = CTX_data_edit_object(C);

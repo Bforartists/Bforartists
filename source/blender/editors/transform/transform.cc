@@ -1059,7 +1059,10 @@ static bool transform_event_modal_constraint(TransInfo *t, short modal_type)
       return false;
     }
 
-    if (t->data_type == &TransConvertType_SequencerImage) {
+    /* BFA - paint layers: the layer transform cycles its orientation (Local / Global) like the sequencer preview.
+     * Lost: X / Y keys always constrain to the canvas axes. */
+    if (t->data_type == &TransConvertType_SequencerImage || t->data_type == &TransConvertType_BfaImageLayer) {
+    /* BFA - end */
       /* Setup the 2d msg string so it writes out the transform space. */
       msg_2d = msg_3d;
 

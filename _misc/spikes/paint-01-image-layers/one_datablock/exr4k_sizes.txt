@@ -1,0 +1,9 @@
+none   half     663.6 MB  0.3s
+none   float   1327.1 MB  0.4s
+zip    half      41.3 MB  0.6s
+zip    float    151.0 MB  1.9s
+piz    half      52.0 MB  1.2s
+piz    float    186.4 MB  4.5s
+dwaa   half      14.5 MB  1.7s
+dwab   half      14.4 MB  2.4s
+dwab   float     14.4 MB  3.2s

@@ -91,6 +91,7 @@
 #include "ED_image.hh"
 #include "ED_node.hh"
 #include "ED_object.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_paint.hh"
 #include "ED_screen.hh"
 #include "ED_sculpt.hh"
@@ -6362,6 +6363,20 @@ void *paint_proj_new_stroke(bContext *C,
   }
 
   paint_brush_init_tex(ps_handle->brush);
+
+  /* BFA - paint layers: the stored picture of a layered image is re-blended from its layers, so a
+   * projected stroke on it would vanish at the next refresh. Painting a layered image in 3D is
+   * refused (the stroke has to go to the active layer, which the projection cannot do: the
+   * material shows the stored picture). Lost in a merge: 3D strokes on layered images are silently
+   * erased. */
+  for (int i = 0; i < ps_handle->ps_views[0]->image_tot; i++) {
+    if (ed::image_layers::is_layered(ps_handle->ps_views[0]->projImages[i].ima)) {
+      WM_global_report(RPT_WARNING, "Layered image: paint it in the Image Editor");
+      paint_proj_stroke_done(ps_handle, nullptr);
+      return nullptr;
+    }
+  }
+  /* BFA - end */
 
   return ps_handle;
 

@@ -38,6 +38,7 @@
 #include "WM_types.hh"
 #include "wm_event_system.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_screen.hh"
 #include "ED_undo.hh"
 
@@ -547,6 +548,10 @@ static void gizmo_tweak_finish(bContext *C, wmOperator *op, const bool cancel, b
       wm_gizmomap_modal_set(mtweak->gzmap, C, mtweak->gz_modal, nullptr, false);
     }
   }
+  /* BFA - paint layers: the cage drag of the layer transform pushes its own complete undo step here, when the drag
+   * ends. Lost: a drag would push nothing (or from draw code, which this replaces). */
+  blender::ed::image_layers::layer_gizmo_tweak_finished(C, mtweak->gzgroup, cancel);
+  /* BFA - end */
   if (cancel == false) {
     if (mtweak->gz_modal->flag & WM_GIZMO_NEEDS_UNDO) {
       ED_undo_push(C, mtweak->gz_modal->parent_gzgroup->type->name);

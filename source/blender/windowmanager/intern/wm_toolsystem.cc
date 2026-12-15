@@ -49,6 +49,8 @@
 #include "RNA_access.hh"
 #include "RNA_enum_types.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers: layer_transform_context */
+
 #include "WM_api.hh"
 #include "WM_message.hh"
 #include "WM_toolsystem.hh" /* Own include. */
@@ -1124,6 +1126,20 @@ static void toolsystem_reinit_with_toolref(bContext *C, WorkSpace *workspace, bT
   tkey.mode = tref->mode;
 
   const char *idname = tref->idname_pending[0] ? tref->idname_pending : tref->idname;
+
+  /* BFA - paint layers (fix round 8 item 11): the layer tool belongs to the workspace and mode, but only a layered image
+   * offers it. When another Image Editor of the workspace (a plain one, changing its mode) re-initialises the tool of that
+   * mode, activating it there finds no such tool in its list and Python reports "Tool 'builtin.layer_transform' not found
+   * for space 'IMAGE_EDITOR'". The layered editor keeps its tool, so nothing is activated here: the tool reference stays as
+   * it is (only when the context IS an Image Editor: a reload with no area set still activates it), and #tool_fallback_if_not_layered puts the default tool back when no editor shows a layered image any more.
+   * Lost if reverted: the warning shows up in the status bar whenever a plain Image Editor changes its mode. */
+  if (tref->space_type == SPACE_IMAGE && STREQ(idname, "builtin.layer_transform") &&
+      CTX_wm_space_image(C) != nullptr && !ed::image_layers::layer_transform_context(C))
+  {
+    tref->idname_pending[0] = '\0';
+    return;
+  }
+  /* BFA - end */
 
   WM_toolsystem_ref_set_by_id_ex(C, workspace, &tkey, idname, false);
 

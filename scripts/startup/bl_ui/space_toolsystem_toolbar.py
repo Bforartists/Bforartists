@@ -2844,6 +2844,11 @@ class _defs_image_generic:
         )
 
 
+# BFA - paint layers: the layer tools (Move / Rotate / Scale / Transform / Transform Layer) live in bl_ui/bfa_image_layer_tools.py
+from bl_ui.bfa_image_layer_tools import layer_tools as _bfa_layer_tools
+# BFA - end
+
+
 class _defs_image_mask_transform:
 
     @ToolDef.from_fn
@@ -3848,6 +3853,9 @@ class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
         ],
         'VIEW': [
             _defs_image_generic.sample,
+            # BFA - paint layers: the layer tools, only offered when the shown image is layered
+            _bfa_layer_tools,
+            # BFA - end
             *_tools_annotate,
         ],
         'UV': [
@@ -3883,6 +3891,9 @@ class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
             _defs_texture_paint.fill,
             _defs_texture_paint.mask,
             None,
+            # BFA - paint layers: the layer tools, only offered when the shown image is layered
+            _bfa_layer_tools,
+            # BFA - end
             *_tools_annotate,
         ],
     }

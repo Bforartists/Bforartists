@@ -2812,6 +2812,16 @@ void RNA_api_ui_layout(StructRNA *srna)
   RNA_def_function_ui_description(func, "View of the active Grease Pencil layer tree");
   RNA_def_function_flag(func, FUNC_USE_CONTEXT);
 
+  /* BFA - paint layers: the layer tree of the Image Editor Layers panel. Without it the panel
+   * (py_layers add-on) has no layer list. */
+  func = RNA_def_function(
+      srna, "template_bfa_image_layer_tree", "template_bfa_image_layer_tree");
+  RNA_def_function_ui_description(func, "Tree of the layers and groups of a layered image");
+  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
+  parm = RNA_def_pointer(func, "image", "Image", "Image", "The layered image");
+  RNA_def_parameter_flags(parm, PROP_NEVER_NULL, PARM_REQUIRED | PARM_RNAPTR);
+  /* BFA - end */
+
   func = RNA_def_function(srna, "template_node_tree_interface", "template_tree_interface");
   RNA_def_function_ui_description(func, "Show a node tree interface");
   RNA_def_function_flag(func, FUNC_USE_CONTEXT);

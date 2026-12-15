@@ -72,6 +72,7 @@
 #include "RNA_prototypes.hh"
 
 #include "ED_image.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_mask.hh"
 #include "ED_paint.hh"
 #include "ED_render.hh"
@@ -269,11 +270,26 @@ static bool image_from_context_editable_has_data_poll_active_tile(bContext *C)
     CTX_wm_operator_poll_msg_set(C, "Image is not editable");
     return false;
   }
+  /* BFA - paint layers: this poll is shared by Invert, Flip, Rotate and Resize. Their pixel change
+   * on the stored picture of a layered image would be erased by its next refresh from the layers.
+   * Lost in a merge: those operators silently lose their result on layered images. */
+  if (!ed::image_layers::poll_not_layered(C, ima)) {
+    return false;
+  }
+  /* BFA - end */
 
   ImageUser iuser = image_user_from_context_and_active_tile(C, ima);
 
   return BKE_image_has_ibuf(ima, &iuser);
 }
+
+/* BFA - paint layers: poll of Reload, which would replace the stored picture of a layered image
+ * (see #image_from_context_editable_has_data_poll_active_tile). */
+static bool image_not_layered_poll(bContext *C)
+{
+  return ed::image_layers::poll_not_layered(C, image_from_context(C));
+}
+/* BFA - end */
 
 static bool image_not_packed_poll(bContext *C)
 {
@@ -2065,6 +2081,10 @@ static void image_save_as_free(wmOperator *op)
 static wmOperatorStatus image_save_as_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
   ImageSaveData *isd;
 
   if (op->customdata) {
@@ -2309,6 +2329,10 @@ static bool image_save_poll(bContext *C)
 static wmOperatorStatus image_save_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
   Image *image = image_from_context(C);
   ImageUser *iuser = image_user_from_context(C);
   Scene *scene = CTX_data_scene(C);
@@ -2388,6 +2412,10 @@ void IMAGE_OT_save(wmOperatorType *ot)
 
 static wmOperatorStatus image_save_sequence_exec(bContext *C, wmOperator *op)
 {
+  /* BFA - paint layers: refresh out of date layered pictures before they are written (see
+   * image_save_exec). */
+  ed::image_layers::reflatten_all(CTX_data_main(C));
+  /* BFA - end */
   Image *image = image_from_context(C);
   ImBuf *ibuf, *first_ibuf = nullptr;
   int tot = 0;
@@ -2574,6 +2602,10 @@ int ED_image_save_all_modified_info(const Main *bmain, ReportList *reports)
 bool ED_image_save_all_modified(const bContext *C, ReportList *reports)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
 
   ED_image_save_all_modified_info(bmain, reports);
 
@@ -2604,6 +2636,10 @@ bool ED_image_save_all_modified(const bContext *C, ReportList *reports)
 
 void ED_image_internal_autosave_flush(const Main *bmain)
 {
+  /* BFA - paint layers: refresh out of date layered pictures first, so they are autosaved with the
+   * current layers. Lost in a merge: an autosave holds stale flat pictures of layered images. */
+  ed::image_layers::reflatten_all(const_cast<Main *>(bmain));
+  /* BFA - end */
   for (Image *ima = bmain->images.first(); ima; ima = static_cast<Image *>(ima->id.next)) {
     bool is_format_writable;
 
@@ -2683,6 +2719,11 @@ void IMAGE_OT_reload(wmOperatorType *ot)
 
   /* API callbacks. */
   ot->exec = image_reload_exec;
+  /* BFA - paint layers: see the poll. Lost in a merge: Reload frees the buffer of a layered
+   * image's stored picture, and a generated picture is not read again, so it stays blank until the
+   * stack changes. */
+  ot->poll = image_not_layered_poll;
+  /* BFA - end */
 
   /* flags */
   ot->flag = OPTYPE_REGISTER; /* no undo, image buffer is not handled by undo */
@@ -2780,6 +2821,11 @@ static wmOperatorStatus image_new_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
 
+  /* BFA - paint layers: the "Layered" checkbox makes the new image a layered image. Without this
+   * hunk the checkbox of the dialog does nothing. */
+  ed::image_layers::new_image_apply_layered(bmain, op, ima);
+  /* BFA - end */
+
   /* hook into UI */
   ImageNewData *data = image_new_init(C, op);
 
@@ -2853,6 +2899,9 @@ static void image_new_draw(bContext * /*C*/, wmOperator *op)
   col.prop(op->ptr, "alpha", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   col.prop(op->ptr, "float", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   col.prop(op->ptr, "tiled", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  /* BFA - paint layers: the "Layered" checkbox. Without this hunk the dialog does not show it. */
+  ed::image_layers::new_image_draw_layered(col, op);
+  /* BFA - end */
 }
 
 static void image_new_cancel(bContext * /*C*/, wmOperator *op)
@@ -2907,6 +2956,10 @@ void IMAGE_OT_new(wmOperatorType *ot)
   RNA_def_property_flag(prop, PROP_SKIP_SAVE | PROP_HIDDEN);
   prop = RNA_def_boolean(ot->srna, "tiled", false, "Tiled", "Create a tiled image");
   RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  /* BFA - paint layers: defines the "Layered" property. Without this hunk the exec and the draw
+   * hunks above find no such property. */
+  ed::image_layers::new_image_define_layered(ot);
+  /* BFA - end */
 }
 
 #undef IMA_DEF_NAME
@@ -3547,6 +3600,10 @@ static bool image_pack_poll(bContext *C)
 static wmOperatorStatus image_pack_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
   Image *ima = image_from_context(C);
 
   const char *error_message = nullptr;

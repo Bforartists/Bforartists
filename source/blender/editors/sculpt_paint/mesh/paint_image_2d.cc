@@ -33,6 +33,7 @@
 
 #include "DEG_depsgraph.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_paint.hh"
 #include "ED_screen.hh"
 
@@ -135,6 +136,12 @@ struct ImagePaintState {
   Brush *brush;
   short brush_type, blend;
   Image *image;
+  /* BFA - paint layers: the image shown in the editor (the flat picture of a layered image). Equal
+   * to `image` unless strokes are redirected to the active layer image. `flat_dirty` is the union
+   * of the pixels painted during the stroke, re-blended into the flat once at stroke end. */
+  Image *flat;
+  rcti flat_dirty;
+  /* BFA - end */
   ImBuf *clonecanvas;
 
   bool do_masking;
@@ -1675,7 +1682,15 @@ void *paint_2d_new_stroke(bContext *C, wmOperator *op, const BrushStrokeMode mod
   s->brush_type = brush->image_brush_type;
   s->blend = brush->blend;
 
-  s->image = s->sima->image;
+  /* BFA - paint layers: strokes go to the active layer image of a layered image (`s->flat` is the
+   * image the editor shows, `s->image` where the dab lands). The flat picture of a layered image
+   * is never painted, the next flatten would erase the stroke, so the stroke is refused with a
+   * warning when the active layer cannot be painted. Also takes the image from ED_space_image(),
+   * which anticipates upstream commit e9fe99dd457 (blender PR 167202) and can be dropped when that
+   * lands. Lost in a merge: strokes paint the flat picture and vanish at the next refresh. */
+  s->image = ed::image_layers::paint_target_for_editor(s->sima, op->reports, &s->flat);
+  BLI_rcti_init_minmax(&s->flat_dirty);
+  /* BFA - end */
   s->symmetry = settings->imapaint.paint.symmetry_flags;
 
   if (s->image == nullptr) {
@@ -1757,6 +1772,16 @@ void paint_2d_redraw(const bContext *C, void *ps, bool final)
 
       imapaint_image_update(ibuf);
 
+      /* BFA - paint layers: the editor draws the layer stack on the GPU, so the flat picture is
+       * only brought up to date once, at stroke end, over the accumulated dirty rectangle. Lost in
+       * a merge: the rectangle stays empty, the flat is not re-blended after a stroke and 3D
+       * views, materials and the compositor show it one stroke behind until a save, a render or
+       * another layer operation refreshes it. */
+      if (s->flat != s->image) {
+        BLI_rcti_do_minmax_rcti(&s->flat_dirty, &get_imapaintpartial()->dirty_region);
+      }
+      /* BFA - end */
+
       BKE_image_release_ibuf(s->image, ibuf, nullptr);
 
       s->tiles[i].need_redraw = false;
@@ -1778,6 +1803,20 @@ void paint_2d_redraw(const bContext *C, void *ps, bool final)
     /* compositor listener deals with updating */
     WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, s->image);
     DEG_id_tag_update(&s->image->id, 0);
+    /* BFA - paint layers: re-blend the painted rectangle into the flat picture, tag it, update the
+     * other stacks that use this layer image and schedule the lazy refresh of the rest. Lost in a
+     * merge: the stroke does not reach the stored picture until a save, a render or another layer
+     * operation refreshes it, and a stack that uses the painted image as a layer is not told. */
+    if (s->flat != s->image) {
+      ed::image_layers::layer_region_painted(
+          const_cast<bContext *>(C), s->flat, s->image, s->flat_dirty);
+    }
+    else {
+      /* A stroke on an image that is itself a layer of another stack (opened on its own): that
+       * stack's stored picture is out of date. */
+      ed::image_layers::layer_image_edited(const_cast<bContext *>(C), s->image);
+    }
+    /* BFA - end */
 
     /* Ideally, we shouldn't have to tag the object as needing to be recalculated if using this
      * paint mode, however, because the image isn't connected as part of the shader nodes, the draw
@@ -1886,7 +1925,12 @@ void paint_2d_bucket_fill(const bContext *C,
 {
   SpaceImage *sima = CTX_wm_space_image(C);
   Paint *paint = BKE_paint_get_active_from_context(C);
-  Image *ima = sima->image;
+  /* BFA - paint layers: the fill paints the active layer image of a layered image, never the flat
+   * picture (see paint_2d_new_stroke). Lost in a merge: the fill lands on the flat and vanishes at
+   * the next refresh. */
+  Image *flat_ima = nullptr;
+  Image *ima = ed::image_layers::paint_target_for_editor(sima, CTX_wm_reports(C), &flat_ima);
+  /* BFA - end */
 
   ImagePaintState *s = static_cast<ImagePaintState *>(ps);
 
@@ -2074,6 +2118,14 @@ void paint_2d_bucket_fill(const bContext *C,
   }
 
   imapaint_image_update(ibuf);
+  /* BFA - paint layers: re-blend the painted rectangle into the flat picture (see
+   * paint_2d_redraw). Lost in a merge: the fill reaches the layer but the stored picture does not
+   * follow until a save, a render or another layer operation refreshes it. */
+  if (flat_ima != ima && !BLI_rcti_is_empty(&get_imapaintpartial()->dirty_region)) {
+    ed::image_layers::layer_region_painted(
+        const_cast<bContext *>(C), flat_ima, ima, get_imapaintpartial()->dirty_region);
+  }
+  /* BFA - end */
   ED_imapaint_clear_partial_redraw();
 
   BKE_image_release_ibuf(ima, ibuf, nullptr);
@@ -2085,7 +2137,12 @@ void paint_2d_gradient_fill(
     const bContext *C, Brush *br, const float mouse_init[2], const float mouse_final[2], void *ps)
 {
   SpaceImage *sima = CTX_wm_space_image(C);
-  Image *ima = sima->image;
+  /* BFA - paint layers: the gradient paints the active layer image of a layered image, never the
+   * flat picture (see paint_2d_new_stroke). Lost in a merge: the gradient lands on the flat and
+   * vanishes at the next refresh. */
+  Image *flat_ima = nullptr;
+  Image *ima = ed::image_layers::paint_target_for_editor(sima, CTX_wm_reports(C), &flat_ima);
+  /* BFA - end */
   ImagePaintState *s = static_cast<ImagePaintState *>(ps);
 
   ImBuf *ibuf;
@@ -2198,6 +2255,14 @@ void paint_2d_gradient_fill(
   }
 
   imapaint_image_update(ibuf);
+  /* BFA - paint layers: re-blend the painted rectangle into the flat picture (see
+   * paint_2d_redraw). Lost in a merge: the fill reaches the layer but the stored picture does not
+   * follow until a save, a render or another layer operation refreshes it. */
+  if (flat_ima != ima && !BLI_rcti_is_empty(&get_imapaintpartial()->dirty_region)) {
+    ed::image_layers::layer_region_painted(
+        const_cast<bContext *>(C), flat_ima, ima, get_imapaintpartial()->dirty_region);
+  }
+  /* BFA - end */
   ED_imapaint_clear_partial_redraw();
 
   BKE_image_release_ibuf(ima, ibuf, nullptr);

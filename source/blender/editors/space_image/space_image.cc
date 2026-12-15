@@ -39,6 +39,7 @@
 
 #include "ED_asset_shelf.hh"
 #include "ED_image.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_mask.hh"
 #include "ED_node.hh"
 #include "ED_paint.hh"
@@ -63,6 +64,7 @@
 
 #include "DRW_engine.hh"
 
+#include "image_bfa_layer_ops.hh" /* BFA - paint layers */
 #include "image_intern.hh"
 
 #define LISTBASE_FOREACH(type, var, list) \
@@ -240,6 +242,11 @@ static void image_operatortypes()
 
   WM_operatortype_append(IMAGE_OT_new);
   WM_operatortype_append(IMAGE_OT_open);
+  /* BFA - paint layers: one call registers all paint layer operators (`image.bfa_layer_*`,
+   * flatten, refresh) and the save/render/load callbacks. Lost in a merge: the Layers panel has no
+   * operators to call and a saved file loses its layers. */
+  ed::image_layers::layer_ops_register();
+  /* BFA - end */
   WM_operatortype_append(IMAGE_OT_file_browse);
   WM_operatortype_append(IMAGE_OT_match_movie_length);
   WM_operatortype_append(IMAGE_OT_replace);
@@ -298,6 +305,16 @@ static void image_refresh(const bContext *C, ScrArea *area)
   if (sima->iuser.flag & (IMA_ANIM_ALWAYS | IMA_NEED_FRAME_RECALC)) {
     BKE_image_user_frame_calc(ima, &sima->iuser, scene->r.cfra);
   }
+  /* BFA - paint layers: the listener asked for this refresh because some image changed. A stack
+   * whose layers changed outside the layer operators (a Python pixel write, a layer image deleted
+   * in the Outliner) is stale now and nothing else would schedule its refresh. Lost in a merge:
+   * such a change leaves the stored flat picture out of date until a save, a render or the next
+   * layer operation. */
+  ed::image_layers::refresh_if_stale(const_cast<bContext *>(C));
+  /* BFA - paint layers: a layer tool must not stay active on a plain image (UV gizmo and keymap of a mesh image, a
+   * left drag ran a cancelled translate). Lost: the tool stays after the image changes. */
+  ed::image_layers::tool_fallback_if_not_layered(C, area);
+  /* BFA - end */
 }
 
 static void image_listener(const wmSpaceTypeListenerParams *params)
@@ -354,6 +371,13 @@ static void image_listener(const wmSpaceTypeListenerParams *params)
           ED_area_tag_redraw(area);
         }
       }
+      /* BFA - paint layers: any image may be a layer of a stack, so every image change asks for
+       * the refresh pass of #image_refresh, which checks the stacks. Lost in a merge: see
+       * #image_refresh. */
+      else if (wmn->action != NA_PAINTING) {
+        ED_area_tag_refresh(area);
+      }
+      /* BFA - end */
       break;
     case NC_SPACE:
       if (wmn->data == ND_SPACE_IMAGE) {
@@ -437,6 +461,12 @@ static void image_listener(const wmSpaceTypeListenerParams *params)
       if (wmn->action == NA_RENAME) {
         ED_area_tag_redraw(area);
       }
+      /* BFA - paint layers: an image deleted from the Outliner may be a layer of a stack, see
+       * #image_refresh. */
+      else if (wmn->action == NA_REMOVED) {
+        ED_area_tag_refresh(area);
+      }
+      /* BFA - end */
       break;
     }
     case NC_WM:
@@ -685,6 +715,12 @@ static void image_widgets()
 
   /* BFA - gizmo to move, rotate and scale the paint brush stencil texture (#7164). */
   WM_gizmogrouptype_append_and_link(gzmap_type, IMAGE_GGT_paint_stencil);
+
+  /* BFA - paint layers: the cage of the "Transform Layer" tool. Only registered here: the tool
+   * (`widget=` in space_toolsystem_toolbar.py) links it. If this line is lost the tool shows no
+   * cage and prints a missing gizmo group warning. */
+  WM_gizmogrouptype_append(IMAGE_GGT_bfa_layer_transform);
+  /* BFA - end */
 }
 
 /************************** main region ***************************/

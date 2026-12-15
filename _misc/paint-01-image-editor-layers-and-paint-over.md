@@ -1,7 +1,9 @@
 # Image Editor Painting 2027: Pieces, Layers, Render Round Trip, Camera Planes
 
-Draft 4, 2026-11-27. Status: proposal, decisions in section 7 recorded. Sizes are estimates made
-without measuring the work. Draft 3 reorders the tiers around the goal in section 0.
+Draft 5, 2026-12-10. Status: proposal, decisions in section 7 recorded. Sizes are estimates made
+without measuring the work. Draft 3 reorders the tiers around the goal in section 0. Draft 5 adds
+section 4.1, the layer and pixel tools modelled on tools Bforartists already has, 4.2, the notes
+from the first hands-on, and 4.3, other layered file formats.
 
 This is the design note for making the Image Editor's paint mode a place where real 2D work can be
 finished: texture editing, matte painting over a render, and concept bashing from the 3D viewport.
@@ -239,12 +241,12 @@ The heart of the plan. One release, because none of these is useful without the 
 
 **Pull from the render**
 
-- **`Paint Over Render`** button in the Image Editor header when a Render Result or Viewer image
-  is shown, and in the Render menu. It:
+- **`Pull Render`** (called `Paint Over Render` in the first prototype) in the Layer menu and the tool
+  shelf, see 4.2 for what it does with a layered image shown. For a new image it:
   1. copies the shown picture into a new layered image as a locked **reference layer** "Render",
   2. adds an empty layer "Paint" above it and makes it active,
   3. switches the editor to that image in paint mode with a brush ready.
-- **`Paint Over Viewport`** in the 3D view does the same from a viewport snapshot. The code for
+- **`Pull Viewport`** (and the 3D View header button Paint Over) does the same from a viewport snapshot. The code for
   the snapshot exists in `Image from View`.
 - The image remembers scene, camera and frame. **`Refresh Render Layer`** replaces only the
   reference layer after a new render. The paint stays.
@@ -317,6 +319,8 @@ not part of this plan.
 ### Tier 5 💾 Layer Files and Depth
 
 - Export and import of OpenRaster (section 3.4), then multilayer EXR.
+- Import of Photoshop PSD as a layered image, and later the native files of Krita and GIMP
+  (section 4.3).
 - Layer groups, clipping to the layer below, layer masks.
 - Crop tool and canvas resize that act on all layers.
 - Image selectors fold layer images under their parent (section 5.4).
@@ -369,6 +373,193 @@ tied to a camera object that must stay where it was.
 To do before the design is final: confirm the name and the inputs of the camera UV project asset.
 A search of the library files on 27 November 2026 found a `UV Project` group in `G_Primitives.blend`
 described as relative to an object, and no asset with "camera" in its name.
+
+## 4.1 🧰 Layer and pixel tools: borrow what artists already know
+
+From the maintainer, 10 December 2026. Other paint programs have layer transform, selection and
+filter tools, and we will need them. They are not invented new. Each one copies a tool that already
+exists somewhere in Bforartists, so it looks, sits and behaves the same. The tiers in section 4 say
+when a tool arrives. This section says what it has to feel like.
+
+| Tool | Behaves like | What that means here | Tier |
+|---|---|---|---|
+| ✏️ **Shape drawing** (line, box, circle, arc, curve) | Grease Pencil primitives | Drag the shape out, adjust it with a quick gizmo (ends, corners, subdivision), then confirm and it is applied to the layer with the active brush | 3 |
+| ✋ **Layer transform** | Grease Pencil layer transform | Move, rotate, scale a whole layer, or only part of it (the selected pixels) | 1 |
+| ⭕ **Select pixels** (box, circle, lasso, magic wand, by colour) | 3D View select tools | Same tools, same keys, same add and subtract modifiers. Details below. The selection belongs to the active layer. It can be **isolated** (only this is shown and painted) or **transformed** | 1 minimal, 6 full |
+| 🎛️ **Transform gizmo overlay** | Compositor transform gizmos (Transform, Crop, Corner Pin) | The selection, or the whole layer when nothing is selected, gets a gizmo overlay in the editor: handles for move, rotate, scale and the four corners | 1 |
+| 🪄 **Filters** | Sculpt mode Mesh Filter and Color Filter, the Vertex Paint colour operators | Global operators on the layer or the selection: blur, sharpen, levels, hue and saturation, brightness and contrast, invert, and so on. Strength by dragging, as the sculpt filters do | 1 basic, 6 full |
+
+**Prototype status of this table (11 December 2026, branch `paint-2027-spike-prototype`)**
+
+| Tool | In the prototype |
+|---|---|
+| ✋ Layer transform | **Exists for a whole layer.** Tool "Transform Layer" in the tool bar (View and Paint mode), numbers in the tool settings and in the sidebar (Layers > Transform), Apply Transform / Clear Transform / Fit, Fill, Center on Canvas / Flip Horizontal, Vertical in the layer menu, the sidebar and the tool shelf. A layer that is moved, scaled, rotated or of another size is made paintable by Apply Transform (resampled to the canvas, undo is one step). Round 2 added: non-uniform scale (edge handles scale one axis, Stretch to Canvas), Layer to Cursor / Cursor to Layer with the 2D cursor shown in View mode, and the transform shows live on planes, in By Depth and in the ORA export (FINDINGS.md, round 2). Not there: transforming part of a layer (needs a selection), groups (a whole folder), a Local-orientation constrained scale (a constrained scale on a rotated layer uses the canvas axes). Also added in round 2: Move / Rotate / Scale / Transform tools on the real transform system (W / E / R, X / Y constraints, typed values, 2D cursor pivot, one undo step, Auto Apply option), gizmo visibility through the header toggle (FINDINGS.md, round 2) |
+| 🎛️ Transform gizmo overlay | **Exists for a whole layer**: the compositor Transform node cage (same gizmo type, handles and colours): move by the centre handle, scale by the corner handles (both axes, Shift keeps the aspect) and the edge handles (one axis), rotate by the handle above. Not there: the four free corners (corner pin), a gizmo for a selection |
+| ✏️ Shape drawing, ⭕ Select pixels, 🪄 Filters | Not started |
+
+**How they fit together**
+
+- One rule for scope: a tool acts on the **selection** when there is one, and on the **whole active
+  layer** when there is none. This is the same for transform, gizmo and filters.
+- Transforms stay as numbers on the layer and nothing is resampled until it has to be (Tier 1,
+  "Move them"). Transforming a selection lifts the selected pixels into a floating piece first, so
+  the same rule holds for it.
+- Isolate is a view state, like Local View in the 3D viewport. It changes nothing in the file.
+- The gizmo overlay and the tools are on in View mode and in Paint mode, the same as the Layers panel.
+
+**Pixel selection in full**
+
+From the maintainer, 10 December 2026. What every paint program has, and what ours needs too:
+
+| Part | Behaves like | What it does |
+|---|---|---|
+| ⭕ Box, circle, lasso | 3D View select tools | Draw the area |
+| 🪄 **Magic wand** | Paint programs. Nearest twin here: the Fill tool's threshold | Click a pixel, select the connected area of similar colour. Setting: **Threshold**, and whether it reads the active layer or all visible layers |
+| 🎨 **Select by colour** | Select Similar | The same, but everywhere in the layer, connected or not. Same threshold |
+| ➕ **Add, subtract, intersect** | 3D View select modes (the Set, Extend, Subtract, Intersect buttons in the tool settings, `Shift` and `Ctrl` while dragging) | Every select tool can add to, take from or cut down the selection |
+| ↔️ **Grow, shrink** | Select More and Less (`Ctrl Numpad +` and `-`) | Expand or shrink the selection by pixels |
+| 🌫️ **Feather**, **border**, **invert**, **all**, **none** | Select menu entries | Soft edge, outline only, the usual `Ctrl I`, `A`, `Alt A` |
+| 〰️ **Dotted outline** | Paint programs ("marching ants") | The selection edge is drawn as a moving dotted line in the editor, in View mode and Paint mode |
+
+- The selection is a greyscale mask, so soft edges and partly selected pixels work. The dotted line
+  is drawn where the mask crosses half.
+- All of this lives in a **Select** menu in the Image Editor header and as tools in the toolbar,
+  with the mode buttons in the tool settings, the same places as in the 3D View.
+- A selection can be saved to and loaded from a layer mask (Tier 5), so it survives in the file.
+
+**Filters: live or applied?**
+
+OpenRaster stores pictures, opacity, visibility and blend mode. It has no place for a filter that
+stays editable, so a live filter cannot travel in an `.ora` file as a live filter.
+
+| Way | In the `.blend` | In the `.ora` | Verdict |
+|---|---|---|---|
+| **Operator, applied** | Pixels change. Adjust Last Operation and undo give a second chance | Nothing special, the pixels are just there | First. Simple, always exports |
+| **Live filter on the layer** | Stays editable | Baked into the layer's pixels on export. Opened again, it is an ordinary layer | Later (Tier 6), built on the same filter code |
+
+So the filter operators come first and are written so a live version can reuse them. Whether live
+filters are wanted at all is open decision 15.
+
+## 4.2 📝 Notes from the first hands-on, 10 December 2026
+
+From the maintainer after trying the prototype build. Decisions are in section 7, the rest is to
+keep in mind.
+
+**Words**
+
+- An image is an **image** or a **layered image**. Never "plain".
+- `Convert to Layered Image` one way, **`Flatten to Image`** the other way.
+
+**Layered images must be recognisable, without a new mode**
+
+- Layered is a property of the image, not a mode of the editor. A layered image is also a texture
+  in the 3D view and the UV editor, and the Layers panel is the same in View and Paint mode.
+- Own icon (an image with two sheets), a `Layered` checkbox in `Image > New`, OpenRaster in the
+  normal open, import and export entries. Dropping an `.ora` file loads a layered image.
+- The header comes first for finding things, the sidebar is secondary and can be closed: layers
+  reachable from the header as in Grease Pencil draw mode, Paint Over as an icon with a dropdown in
+  the overlay area plus a header menu.
+
+**Pull back what was sent**
+
+After a painting went to 3D as planes, or into the compositor, pulling the render or the composite
+back into 2D takes what the artist sees, with the sent painting in it. Since the interface round
+(12 December 2026) there is one set of pull operators, **Pull Render, Pull Composite, Pull
+Viewport**: with a layered image shown, the picture becomes a new locked reference layer on top of
+the stack and an empty Paint layer above it that is active, in one undo step; with any other image,
+or none, a new layered image is made from it. Reference layers are never part of the flat, the
+planes or the compositor result, so what is pulled is never sent back: the paint cannot be doubled
+in 3D, whatever the picture contained. The old rule (a picture that contains the painting starts a
+new painting unless asked) and its "New Painting" / "Into Current Painting" variants are gone; the
+tooltip says what happens. Limit: in the editor a pulled picture that contains the painting covers
+the layers below it (it is opaque), and where the picture is transparent (film transparent) the
+paint below shows through a second time.
+
+**Pull Viewport is the 3D View's own picture.** The snapshot is `render.opengl` run in the 3D View
+that is in camera view (several: the largest; none in camera view: the largest, looked through the
+camera for the snapshot and put back): so its shading mode (Solid, Material Preview, Rendered) and
+shading settings are used, overlays are off, and the framing is the camera's. A Solid view with
+Color = Material draws the plane materials as grey rectangles (Solid ignores their alpha), so
+sending planes switches Solid views to Color = Texture and gives the old colour back when the
+planes are removed.
+
+**Where the controls are (interface round, 12 December 2026)**
+
+| Where | What |
+|---|---|
+| Header centre | active layer dropdown for a layered image (View and Paint mode), placed like the Grease Pencil layer dropdown of the 3D View |
+| Header menu **Layer** | New Layer, New Group, Duplicate, Delete, Merge Down / Transform > / Snap > / Add Image as Layer / From 3D (Pull Render, Pull Composite, Pull Viewport, Refresh Render) / Back to 3D (Send to Camera, Send to Compositor, Layers to Planes, their Remove forms) |
+| Header, next to Overlays | the Paint Over toggle (shows or hides the painting in 3D; with nothing sent it sends Layers to Planes first) and its popover (icon buttons for the three sends, then the settings of what is sent as a label with indented rows). Options is the far right item |
+| Image menu | New Layered above New, Open (also `.ora`), Import OpenRaster, Export OpenRaster, Convert to Layered Image, Flatten to Image |
+| Tool shelf tab **Layer** | panels Layer, Transform, Snap, From 3D, Back to 3D, in the order of the menu; the Transform panel is also in the Tools tab |
+| Sidebar tab Layers | the Layers panel (list, + - group, specials, up / down, Duplicate, Merge Down, Blend Mode, Opacity, Depth) and the panel Paint Over: the settings only, always shown |
+
+**Sequencer**
+
+- `Paint Over Sequencer`: the sequencer frame into a painting, like Paint Over Render.
+- `Send to Sequencer`: the painting as a strip. Image strips read files, so the painting has to be
+  written next to the `.blend` and kept up to date. To prototype.
+
+**Filter layers and masks**
+
+| | What | In OpenRaster |
+|---|---|---|
+| 🪄 **Filter on a layer** | Levels, hue and saturation, curves, blur on one layer, kept editable | Baked into that layer's pixels on export. Clean |
+| 🪄 **Adjustment layer** | A layer without pixels that changes everything below it | No place for it. On export the layers below are squashed with it, or it is left out with a warning |
+| 🎭 **Layer mask** | A greyscale picture per layer that hides parts of it, painted like a layer | Not in the standard. Baked into the layer's transparency on export, and optionally written as an extra hidden layer so it is not lost |
+| ✂️ **Clip to layer below** | The layer shows only where the layer below has paint | Supported (`svg:src-atop`), survives the round trip |
+
+Both have to give the same picture on screen and in the stored image, so each filter is written
+twice (graphics card and processor). Per-pixel filters are small. Blur and sharpen need more work.
+Order to build: masks and clipping first, filters on a layer second, adjustment layers last.
+
+## 4.3 📂 Other layered file formats
+
+From the maintainer, 11 December 2026. OpenRaster stays the open format for layered work and is
+the first one. The others are for moving pictures between programs, in a later tier.
+
+| Format | Program | Direction wanted | Notes |
+|---|---|---|---|
+| **OpenRaster** `.ora` | Krita, GIMP, MyPaint | Import and export | Tier 1 and 5. Built in the prototype |
+| **Multilayer EXR** | Render pipelines | Import and export | When Blender ships its multi-layer image work |
+| **Photoshop** `.psd` | Photoshop, and most other paint programs | **Import as layered image.** Part of the base feature, later tier. Export open | Blender opens PSD today as one flat picture. A technical assessment is running (libraries, licence, which features survive) |
+| **Krita** `.kra` | Krita | Export, and import if it is cheap | Later tier |
+| **GIMP** `.xcf` | GIMP | Export, and import if it is cheap | Later tier |
+
+What to keep in mind:
+
+- Krita and GIMP both open OpenRaster, so the plain case (layers, folders, opacity, blend mode) is
+  already covered. Their own files matter for what OpenRaster cannot carry: masks, filters that
+  stay editable, and how a folder blends.
+- Every format goes through the same door: the normal open, import and export entries and file
+  drop, and the result is a layered image. No separate importer panels.
+- What a format cannot hold is squashed into pixels on export, with a line in the report saying
+  what was squashed. What we cannot read is brought in as pixels where the file has them, and
+  named in the report.
+- Each format is its own small reader or writer on top of the same layer operators, so adding one
+  does not touch the layer code.
+
+**Assessment, 11 December 2026** (scripts and samples in `D:\bfa_wt\paint-spike\tmp_psd`, not in
+the repository)
+
+- **PSD import needs no new dependency.** OpenImageIO, which already opens PSD as one flat
+  picture, also hands out each layer's pixels with position. It drops visibility, opacity, blend
+  mode, folders and non-Latin names. A small reader of the layer records (about 110 lines, standard
+  Python only) recovers those. The pair lined up on 24 of 26 sample files, 8, 16 and 32 bit and PSB.
+- **Comes across:** layers in order and place, names, opacity, visibility, pass-through folders
+  (Photoshop's default, same as ours), 11 blend modes. **As pixels only:** text, shapes, smart
+  objects. **Lost, named in the report:** adjustment layers, layer styles, layer masks until we have
+  masks, CMYK and Lab documents.
+- **PSD export** needs a writer of our own and cannot be tested against Photoshop itself. Costed,
+  not planned.
+- **Krita `.kra`:** a zip with an XML description and tiled layer data. A writer is small. Worth it
+  once we have masks, because OpenRaster cannot carry them. Import is cheap too.
+- **GIMP `.xcf`:** a binary format with version quirks and no maintained writer library. GIMP's own
+  documentation recommends OpenRaster for exchange. Only on demand.
+- Order: OpenRaster, PSD import, multilayer EXR, `.kra` export after masks, PSD export if asked,
+  `.xcf` last.
+- More blend modes exist in the image code than the layer list shows (Soft Light, Color Dodge and
+  Burn, Hue, Saturation, Color, Luminosity and others). Opening them up would also serve PSD.
 
 ## 5. The hard parts
 
@@ -448,9 +639,51 @@ From the maintainer, 27 November 2026.
 | 10 | Getting paint alone back onto the render | Reference layers, yes. Also any single layer can be sent to the compositor or shown over the camera by itself |
 | 11 | Selection | Minimal cut (box and lasso to a new layer) in Tier 1, full selections in Tier 6. Selection here means pixels in a layer, or whole layers. There are no strokes to select, this is raster. Selecting strokes stays a Grease Pencil thing |
 | 13 | Projection onto geometry (Tier 6) | Camera UV map on the meshes in frame, filled with the shipped camera UV project asset or Project from View, then one shared node group in every material that blends the painting in as emission, with one slider for all |
+| 14 | Layer transform, selection, gizmo, shape and filter tools | Needed, as in other paint programs. Each is modelled on a tool Bforartists already has: Grease Pencil shapes and layer transform, 3D View select tools, compositor transform gizmos, sculpt and vertex paint filters (section 4.1). Selection includes magic wand and select by colour with a threshold, add, subtract and intersect, grow and shrink, and a dotted outline. 10 December 2026 |
+| 16 | A separate editor mode for layered images? | No. Layered is a property of the image. Recognition comes from the icon, the New dialog, and controls that appear only for layered images (section 4.2). Proposed 10 December 2026, to confirm |
+| 17 | Wording | "Image" and "layered image". `Convert to Layered Image`, `Flatten to Image`. 10 December 2026 |
+| 18 | Other layered file formats | Photoshop PSD import as a layered image is part of the base feature, in a later tier. Export to the native files of Krita (`.kra`) and GIMP (`.xcf`) also in a later tier (section 4.3). 11 December 2026 |
 
 Still open:
 
 | # | Question | Suggested answer |
 |---|---|---|
 | 12 | Hotkeys for the new image paint tools: the same as their Grease Pencil twins? | Yes where the key is free in the Image Editor. Not part of decision 9 |
+| 15 | Filters that stay live on a layer, although OpenRaster cannot store them? | Operators first. Live filters later, baked into the pixels on OpenRaster export (section 4.1) |
+
+## 4.4 Round 8 decisions (12 December 2026)
+
+- **Pull = render, then copy.** Pull Render / Pull Composite render the current frame first (modal render with progress, Esc cancels and pulls nothing); `use_existing` copies the Render Result as it is. Refresh Render keeps using the newest render.
+- **Pulled pictures are display-referred.** What the 3D View / Render Result shows (view transform, look, exposure, gamma, curves of the scene) is what the layer holds ("Save As Render" semantics, 16-bit PNG decode). The painting records the baked view (`bfa_baked_view`);
+  sending it back to 3D is exact with a Standard view and a second transform with AgX and others, which the Send buttons say in a warning. Nothing is converted silently.
+- **Scaling always acts along the layer's own axes**, in Local and Global orientation, with one cage (the layer's own rectangle). Orientation Global changes the Move axes and arrows only. A true global non-uniform scale needs a shear term in the format (cost in FINDINGS, round 8, point 1), not built.
+- **Layer-only interface only for layered images** (poll): Layers tab, Layer shelf tab, Layer menu, layer dropdown, Flatten, Save Layered. What starts layering stays everywhere: New Layered, Convert, Import OpenRaster, Paint Over popover (with the pulls) and Image > From 3D.
+- **Save Layered Image / Save Layered Image As...** (OpenRaster) under Save / Save As; the painting remembers its `.ora` file (`bfa_ora_path`). No unsaved-layers state exists.
+- Open: multi-selection of layers (point 5), the Image sidebar colour settings of a layered image (greyed because the flat counts as dirty).
+
+New UI strings of round 8: "Save Layered Image", "Save Layered Image As...", "From 3D" (Image sub-menu, existing group label reused), "Pull a picture from 3D" (Paint Over popover label), "Use Existing Render" and its tooltip "Copy the Render Result as it is, without rendering the current frame first",
+the new Pull Render / Pull Composite tooltip ("Render the current frame, then copy the picture, as the scene shows it, ..."), the two tooltips of Save Layered Image (As), the Orientation tooltips ("Axes of the Move tool and its arrows. Scale and the cage always follow the layer's own axes", "Move along the axes of the layer: ...", "Move along the axes of the canvas. Scaling still acts along the layer's own axes"),
+the error "The scene has no camera to render with", the warning of `_baked_view_note`, the report "Saved layered image: <path>".
+
+## 4.5 Round 10 additions (selection operators, keys)
+
+New UI strings of round 10: "Merge Selected" (Layer menu, shelf tab, specials menu, context menu, sidebar button), operator "Merge Selected Layers" and its tooltip ("Merge the selected layers into the lowest of them, blending them in stack order with their blend modes and opacity. The merged layer keeps the name and the place of the lowest. Not possible when one of them is locked"),
+the internal key operator "Layer Key" with its actions ("Delete Layers", "Duplicate Layers", "Group Layers", "Merge Selected Layers", "Select All Layers", "Deselect All Layers"), poll message "Select at least two layers",
+reports "Layer '<name>' is locked", "Select at least two layers to merge", "Layer '<name>' is hidden or a reference layer: merging needs visible, non-reference layers", "Layer '<name>' is in a partly transparent group: merging would change the picture. Set the group to full opacity first",
+"Layer '<name>' shares an image", "Layer '<name>' differs in size or type from the image (Apply Transform fixes the size)". Existing tooltips (Delete Layer, Duplicate Layer, Move, New Group) were not reworded; they still describe the single layer.
+Decisions: operators act on the selected set when no `index` is given; a copy sits right above its source; New Group wraps only with two or more selected nodes; Merge Selected sets the result to Mix at opacity 1 (like Merge Down) instead of keeping the lowest layer's blend mode, which would apply twice.
+
+New UI strings of round 11: warnings "Several layers: uniform scale only", "A negative, zero or tiny scale is not supported: the layers keep their size (use Flip)", reports "No unlocked layer in the selection", "No visible, unlocked layer in the selection", "None of the selected layers has a transform to apply", "None of the selected layers has a transform to clear", "Layer '<name>' cannot be resampled (8-bit layer in a float image or the other way round)"; undo step names "Move Layers", "Rotate Layers", "Scale Layers", "Transform Layers". Decisions: Layer to Cursor with several layers puts the centre of their bounding box on the cursor; Scale of layers with different rotations is uniform only; the cage of several layers has corner and rotate handles only.
+
+New UI strings of round 12: sub-section "Color" of the sidebar Layers panel (plain title) with the labels "Color Space", "Alpha" and "View as Render" (the names of the Image tab's own block); tooltips of the three properties of `image.bfa_layers` ("How the numbers of the painting are read: the encoding of the bytes of an 8-bit painting, the meaning of the values of a float painting. The pixel values do not change, for all layers together", "How the alpha of the painting is read: straight or premultiplied. The pixel values do not change, for all layers together", "Apply the render part of the display transformation when displaying the painting, for all layers together"); disabled-property message "A 32-bit float painting is always Premultiplied" (Alpha of a float painting); undo step name "Color Settings"; internal operator "Dump Button Rectangles" (test support). The Color Space and Alpha lists are the Image's own (no new strings). Decision: the section lives in the Layers tab (sub-panel, closed by default) because the Image tab greys its block while the flat is dirty.
+
+## 4.6 Round 14 additions (Image tab of a layered image, Global scale)
+
+Decision (user, 14 December 2026): **no shear is ever stored.** The file format, the `.ora` file, the signature, the undo descriptions, the planes and the compositor sends are unchanged (FORMAT.md v1.7, one sentence added).
+
+- **Image tab of a layered image shows the painting, not its flat.** `template_image` (Source, size, Float Buffer, Type, Color) is not drawn for a layered image; the hook slot `image_properties` draws a readout (Size, Type, Layers, Saved as: labels) and the options Color Space and View as Render of the painting plus Save Layered Image / Save Layered Image As... The star in the header and the modified-images question stay (the star is right until the user saves).
+- **Orientation Global scales along the canvas axes**, also for a rotated layer and for several layers with different rotations (the refusal "Several layers: uniform scale only" stays in Local). A result that is still a rectangle (uniform factor, unrotated layer, quarter turns) stays a plain, non-destructive placement. A result that would be a parallelogram is **applied to the pixels** when the transform ends, with Auto Apply off or on ("skew overrides the setting"); locked layers are never touched. While it runs, the preview is the live sheared layer (a runtime-only shear in the session, never in the ID properties).
+
+New UI strings of round 14: the readout labels "Size", "Type", "Layers", "Saved as", the values "8-bit", "32-bit float", "N (M groups)", "Not saved as layered image"; the header text of a skewing scale "  (skew: will be applied to the pixels)"; the INFO report "Global scale skewed %d layer(s): applied to the pixels"; the warning "Global scale: the skewed layer could not be applied, it keeps its size from before"; the label in the Transform Layer tool settings with Global chosen "Global scale of a rotated layer is applied to the pixels" (plain label, no icon); the Orientation tooltips ("Axes of the layer transform tools: Move, Scale and the cage follow the layer's own axes (Local) or the canvas axes (Global)", "Move and scale along the axes of the canvas. A non-uniform scale of a rotated layer skews it and is applied to the pixels", "The axes of the layer: handles and constraints follow its rotation, Scale acts along its own axes", "The axes of the canvas: the cage is the box around the layer, Scale acts along the canvas axes: a non-uniform scale of a rotated layer skews it and is applied to the pixels"); the Transform Layer tool tooltip gets the same sentence.
+
+New UI strings of round 14, parts C and D: the Reference toggle of the layer tree (two icons: the reference icon when on, the layered-paint icon when off) with the tooltip "Reference: the layer is shown in the editor but left out of the picture (flatten, export, planes) and cannot be painted on. Click to make it a normal paint layer (a locked reference layer is unlocked too); click again to make it a reference"; the header pull buttons (the existing operator names Pull Render, Pull Composite, Pull Viewport, icon only) and their popover "Pull Settings" with the checkbox "Use Existing Render" ("Pull Render and Pull Composite copy the Render Result that exists, without rendering the current frame first. Off: the current frame is rendered, then copied"); the Paint Over popover no longer has the label "Pull a picture from 3D".

@@ -19,6 +19,7 @@
 #include "draw_view_data.hh"
 
 #include "image_drawing_mode_image_space.hh"
+#include "image_drawing_mode_layers.hh" /* BFA - paint layers: GPU drawing of a layer stack */
 #include "image_drawing_mode_screen_space.hh"
 #include "image_private.hh"
 #include "image_space.hh"
@@ -77,6 +78,14 @@ class Instance : public DrawEngine {
    * safe for GPU use. */
   std::unique_ptr<AbstractDrawingMode> get_drawing_mode()
   {
+    /* BFA - paint layers: a layered image (custom property `bfa_paint`, see FORMAT.md) is drawn by
+     * compositing its layers on the GPU, reference layers included, instead of showing the flat
+     * image (which leaves them out and may be out of date). Lost in a merge: the editor shows the
+     * stale flat picture and no reference layers. */
+    if (std::unique_ptr<AbstractDrawingMode> layers_mode = LayersDrawingMode::try_create(*this)) {
+      return layers_mode;
+    }
+    /* BFA - end */
     if (this->state.image->source != IMA_SRC_TILED) {
       /* If the full image resolution can fit in a GPU texture, draw it directly.
        * Otherwise fall back to slower tiled screen space drawing. */

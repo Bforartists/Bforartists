@@ -38,6 +38,7 @@
 
 #include "ED_asset.hh"
 #include "ED_gpencil_legacy.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_object.hh"
 #include "ED_outliner.hh"
 #include "ED_render.hh"
@@ -167,6 +168,11 @@ static void ed_undo_step_pre(bContext *C,
 {
   BLI_assert(ELEM(undo_dir, STEP_UNDO, STEP_REDO));
 
+  /* BFA - paint layers: start of an undo / redo, the layer steps queue pixels for the memfile step that may follow;
+   * nothing of an earlier one may stay. Lost: stale pixels are applied after an unrelated memfile step. */
+  blender::ed::image_layers::undo_begin();
+  /* BFA - end */
+
   Main *bmain = CTX_data_main(C);
   Scene *scene = CTX_data_scene(C);
 
@@ -223,6 +229,11 @@ static void ed_undo_step_post(bContext *C,
       BLO_main_validate_libraries(bmain, reports);
     }
   }
+
+  /* BFA - paint layers: repair the layer stacks a memfile load made while decoding a mode step rolled back. Lost:
+   * undo in Edit Mode shows stale or missing layers. */
+  blender::ed::image_layers::undo_end(C);
+  /* BFA - end */
 
   /* Undo/redo may have invalidated a lot of data, ensure UI has also been fully updated before
    * handling next events. */

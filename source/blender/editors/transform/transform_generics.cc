@@ -33,6 +33,7 @@
 
 #include "SEQ_transform.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_clip.hh"
 #include "ED_image.hh"
 #include "ED_object.hh"
@@ -429,6 +430,15 @@ void initTransInfo(bContext *C, TransInfo *t, wmOperator *op, const wmEvent *eve
         orient_type_scene += index_custom;
       }
     }
+
+    /* BFA - paint layers: the default orientation of a layer transform is the image's setting (Local: the layer's
+     * axes). Lost: X / Y keys constrain to the canvas axes first. */
+    if (t->spacetype == SPACE_IMAGE && ed::image_layers::layer_transform_context(C) &&
+        ed::image_layers::layer_orientation_local(C))
+    {
+      orient_type_scene = V3D_ORIENT_LOCAL;
+    }
+    /* BFA - end */
 
     if (op && ((prop = RNA_struct_find_property(op->ptr, "orient_type")) &&
                RNA_property_is_set(op->ptr, prop)))

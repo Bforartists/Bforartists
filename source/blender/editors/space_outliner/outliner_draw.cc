@@ -63,6 +63,7 @@
 #include "DEG_depsgraph.hh"
 #include "DEG_depsgraph_build.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers: is_layered */
 #include "ED_armature.hh"
 #include "ED_fileselect.hh"
 #include "ED_id_management.hh"
@@ -3323,6 +3324,16 @@ static void outliner_draw_tree_element(ui::Block *block,
                               alpha_fac);
           offsx += UI_UNIT_X + 4 * ufac;
         }
+        /* BFA - paint layers: a layered image gets the layers icon next to its name, like the
+         * package icon above, so it is recognisable in the Outliner and the Blender File view. */
+        if (ed::image_layers::is_layered(image)) {
+          ui::icon_draw_alpha(float(startx) + offsx + 2 * ufac,
+                              float(*starty) + 2 * ufac,
+                              ICON_RENDERLAYERS,
+                              alpha_fac);
+          offsx += UI_UNIT_X + 4 * ufac;
+        }
+        /* BFA - end */
       }
 
       if (tselem->type == TSE_LAYER_COLLECTION) {
