@@ -8,10 +8,10 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <g id="TRASH">
-    <path style="fill:#fe3a3a;stroke:#650000;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 600,250 H 1000 V 450 H 600 Z" />
-    <path style="fill:#fe0000;stroke:#650000;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 400,800 H 1200 L 1130,1500 H 470 Z" />
-    <path style="fill:#fe3a3a;stroke:#650000;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 200,450 H 1400 V 700 H 200 Z" />
-    <path style="fill:none;stroke:#ffb0b0;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 650,1000 V 1300" />
-    <path style="fill:none;stroke:#ffb0b0;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 950,1000 V 1300" />
+    <path style="fill:#fe3a3a;stroke:#650000;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 600,150 H 1000 V 350 H 600 Z" />
+    <path style="fill:#d9d9d9;stroke:#323232;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 250,550 H 1350 L 1250,1500 H 350 Z" />
+    <path style="fill:none;stroke:#323232;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 650,800 V 1250" />
+    <path style="fill:none;stroke:#323232;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 950,800 V 1250" />
+    <path style="fill:#fe0000;stroke:#650000;stroke-width:100;stroke-linejoin:round;stroke-linecap:round" d="M 150,350 H 1450 V 550 H 150 Z" />
   </g>
 </svg>
