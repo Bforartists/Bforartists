@@ -3459,3 +3459,9 @@ msgstr "Bforartists"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "הצגה או הסתרה של אזורי העורך (סרגל כלים, סרגל צד, ערוצים)"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "םינותנ גוס"

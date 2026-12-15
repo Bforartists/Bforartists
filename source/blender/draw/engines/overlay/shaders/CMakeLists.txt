@@ -26,65 +26,11 @@ set(INC_GLSL
   ../../select/shaders
 )
 
-set(SRC_GLSL_VERT
-  overlay_edit_curves_handle_vert.glsl
-  overlay_edit_pointcloud_vert.glsl
-  overlay_edit_mesh_skin_root_vert.glsl
-  overlay_edit_particle_point_vert.glsl
-  overlay_edit_particle_strand_vert.glsl
-  overlay_edit_uv_image_vert.glsl
-  overlay_edit_uv_tiled_image_borders_vert.glsl
-  overlay_fullscreen_vert.glsl
-  overlay_grid_vert.glsl
-  overlay_image_vert.glsl
-  overlay_paint_face_vert.glsl
-  overlay_paint_point_vert.glsl
-  overlay_paint_texture_vert.glsl
-  overlay_paint_wire_vert.glsl
-  overlay_viewer_attribute_curve_vert.glsl
-  overlay_viewer_attribute_curves_vert.glsl
-  overlay_viewer_attribute_mesh_vert.glsl
-  overlay_viewer_attribute_pointcloud_vert.glsl
-)
-
-set(SRC_GLSL_FRAG
-  overlay_edit_uv_image_mask_frag.glsl
-  overlay_grid_frag.glsl
-  overlay_image_frag.glsl
-  overlay_outline_detect_frag.glsl
-  overlay_paint_texture_frag.glsl
-  overlay_point_varying_color_frag.glsl
-  overlay_uniform_color_frag.glsl
-  # TODO(fclem): rename to overlay_varying_color_frag.glsl
-  overlay_varying_color.glsl
-  overlay_viewer_attribute_frag.glsl
-)
-
-
-set(SRC_GLSL_COMP
-)
-
-set(SRC_GLSL_LIB
-  overlay_common_lib.glsl
-  overlay_edit_mesh_common_lib.glsl
-  overlay_grid_common_lib.glsl
-  # overlay_edit_mesh_lib.glsl # TODO(fclem) Contains reference from the shader interface.
-)
-
 set(SRC_BSL
   bsl_shader_linting.cc
 )
 
 # Compile shaders with shader code.
 if(WITH_GPU_SHADER_CPP_COMPILATION)
-  # TODO Remove
-  add_definitions(-DUSE_GPU_SHADER_CREATE_INFO)
-
-  compile_sources_as_cpp(overlay_cpp_shaders_vert "${SRC_GLSL_VERT}" "GPU_VERTEX_SHADER")
-  compile_sources_as_cpp(overlay_cpp_shaders_frag "${SRC_GLSL_FRAG}" "GPU_FRAGMENT_SHADER")
-  # compile_sources_as_cpp(overlay_cpp_shaders_comp "${SRC_GLSL_COMP}" "GPU_COMPUTE_SHADER")
   compile_sources_as_cpp(overlay_cpp_shaders_bsl  "${SRC_BSL}" "")
-  # Only enable to make sure they compile on their own.
-  # Otherwise it creates a warning about `pragma once`.
-  # compile_sources_as_cpp(overlay_cpp_shaders_lib "${SRC_GLSL_LIB}" "GPU_LIBRARY_SHADER")
 endif()

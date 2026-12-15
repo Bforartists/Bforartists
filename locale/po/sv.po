@@ -58505,7 +58505,8 @@ msgid "View Documentation"
 msgstr "Visa dokumentation"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "Öppna handbok på nätet"
 
 
@@ -168723,3 +168724,79 @@ msgstr "Förfina distorsionsmodellens tangentiella koefficienter vid kameralösn
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Rensa"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "Flytta valda objekt"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "Använd de markerade objekten som rökutsändare"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Markerade till markör (förskjutning),"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "Dynamiskt rutnät"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "X-global"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y-global"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z-global"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "Ytor och kanter via hörnpunkter"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "Färgton/Mättnad/Värde"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "Med tomma grupper"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "Med automatiska vikter"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Fäst"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "Lägg till en ny bensamling"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "Hämta djup från 3D-vyn"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "Skär i valda objekt i vinkel för att skapa fas eller avfasning"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Datatyp"

@@ -10,9 +10,10 @@
 
 #include <optional>
 
+#include "RNA_types.hh"
+
 namespace blender {
 
-struct EnumPropertyItem;
 struct ID;
 struct MDeformVert;
 struct Object;
@@ -91,6 +92,7 @@ void vgroup_mirror(Object *ob,
 void vgroup_vert_add(Object *ob, bDeformGroup *dg, int vertnum, float weight, int assignmode);
 /**
  * Mesh object mode, lattice can be in edit-mode.
+ * \param vertnum: must be between zero and total number of vertices/points.
  */
 void vgroup_vert_remove(Object *ob, bDeformGroup *dg, int vertnum);
 float vgroup_vert_weight(Object *ob, bDeformGroup *dg, int vertnum);
@@ -99,11 +101,11 @@ float vgroup_vert_weight(Object *ob, bDeformGroup *dg, int vertnum);
  */
 void vgroup_vert_active_mirror(Object *ob, int def_nr);
 
-const EnumPropertyItem *vgroup_selection_itemf_helper(const bContext *C,
-                                                      PointerRNA *ptr,
-                                                      PropertyRNA *prop,
-                                                      bool *r_free,
-                                                      unsigned int selection_mask);
+Span<EnumPropertyItem> vgroup_selection_itemf_helper(const bContext *C,
+                                                     PointerRNA *ptr,
+                                                     PropertyRNA *prop,
+                                                     Vector<EnumPropertyItem> &r_items,
+                                                     unsigned int selection_mask);
 
 }  // namespace ed::object
 }  // namespace blender

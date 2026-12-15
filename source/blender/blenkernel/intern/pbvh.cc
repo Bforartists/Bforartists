@@ -818,8 +818,8 @@ static PositionSourceResult cache_source_get(const Object &object_orig, const Ob
         return {PositionSource::Eval, mesh_eval};
       }
     }
-    if (!ss.deform_cos.is_empty()) {
-      BLI_assert(ss.deform_cos.size() == mesh_orig.verts_num);
+    if (!ss.deform_positions.is_empty()) {
+      BLI_assert(ss.deform_positions.size() == mesh_orig.verts_num);
       return {PositionSource::RuntimeDeform, nullptr};
     }
     if (const Mesh *mesh_eval = BKE_object_get_mesh_deform_eval(&object_eval)) {
@@ -827,8 +827,8 @@ static PositionSourceResult cache_source_get(const Object &object_orig, const Ob
     }
   }
 
-  if (!ss.deform_cos.is_empty()) {
-    BLI_assert(ss.deform_cos.size() == mesh_orig.verts_num);
+  if (!ss.deform_positions.is_empty()) {
+    BLI_assert(ss.deform_positions.size() == mesh_orig.verts_num);
     return {PositionSource::RuntimeDeform, nullptr};
   }
 
@@ -902,7 +902,7 @@ static Span<float3> vert_positions_eval(const Object &object_orig, const Object 
     case PositionSource::Eval:
       return result.mesh_eval->vert_positions();
     case PositionSource::RuntimeDeform:
-      return ss.deform_cos;
+      return ss.deform_positions;
     case PositionSource::Orig:
       return mesh_orig.vert_positions();
   }
@@ -922,7 +922,7 @@ static MutableSpan<float3> vert_positions_eval_for_write(Object &object_orig, Ob
     case PositionSource::Eval:
       return const_cast<Mesh *>(result.mesh_eval)->vert_positions_for_write();
     case PositionSource::RuntimeDeform:
-      return ss.deform_cos;
+      return BKE_sculptsession_deform_positions_for_write(ss);
     case PositionSource::Orig:
       return mesh_orig.vert_positions_for_write();
   }
@@ -1572,7 +1572,7 @@ IndexMask nodes_to_face_selection_grids(const SubdivCCG &subdiv_ccg,
                                         const IndexMask &nodes_mask,
                                         IndexMaskMemory &memory)
 {
-  const Span<int> grid_to_face_map = subdiv_ccg.grid_to_face_map;
+  const RankedBitSpan grid_to_face_map = subdiv_ccg.grid_to_face_map;
   /* Using a #VectorSet for index deduplication would also work, but the performance gets much
    * worse with large selections since the loop would be single-threaded. A boolean array has an
    * overhead regardless of selection size, but that is small. */
@@ -1580,7 +1580,7 @@ IndexMask nodes_to_face_selection_grids(const SubdivCCG &subdiv_ccg,
   nodes_mask.foreach_index(
       [&](const int i) {
         for (const int grid : nodes[i].grids()) {
-          faces_to_update[grid_to_face_map[grid]] = true;
+          faces_to_update[grid_to_face_map.rank(grid)] = true;
         }
       },
       exec_mode::grain_size(1));
@@ -1668,10 +1668,10 @@ Span<int> node_face_indices_calc_grids(const SubdivCCG &subdiv_ccg,
                                        Vector<int> &faces)
 {
   faces.clear();
-  const Span<int> grid_to_face_map = subdiv_ccg.grid_to_face_map;
+  const RankedBitSpan grid_to_face_map = subdiv_ccg.grid_to_face_map;
   int prev_face = -1;
   for (const int grid : node.grids()) {
-    const int face = grid_to_face_map[grid];
+    const int face = grid_to_face_map.rank(grid);
     if (face != prev_face) {
       faces.append(face);
       prev_face = face;

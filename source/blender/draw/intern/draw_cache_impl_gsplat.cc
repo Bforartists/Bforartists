@@ -62,8 +62,8 @@ constexpr uint32_t radiance_degs_max = 3;
 /* Number of coefficients matching 3 degree spherical harmonics. */
 constexpr uint32_t radiance_coeffs_max = (radiance_degs_max + 1u) * (radiance_degs_max + 1u);
 
-/* Sane defaults for missing but non-zero attribute data. */
-constexpr float value_scale_default = 1e-2f;
+/* Sane defaults for missing but non-zero attribute data, matching defaults in Cycles. */
+constexpr float value_scale_default = 1e-3f;
 constexpr float value_opacity_default = 0.5f;
 
 namespace detail {
@@ -124,7 +124,7 @@ BLI_INLINE uint4 pack_gaussian(const float3 &bounded_mean,
                  uint3(0u) :
                  (static_cast<uint3>(math::round(bounded_log_scale * 510.0f)) + 1u);
   /* Quantize opacity to `au`, 1x8b. */
-  uint au = static_cast<uint>(math::round(clamp(opacity, 0.0f, 1.0f) * 255.0f));
+  uint au = uint(math::round(clamp(opacity, 0.0f, 1.0f) * 255.0f));
   /* Quantize rotation to `ru`: 3x9b.
    * Note that we shuffle quaternion `wxyz` to `xyzw` for consistency inside draw shaders. */
   float4 q = math::normalize(float4(rotation.x, rotation.y, rotation.z, rotation.w));

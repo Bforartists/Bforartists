@@ -37,7 +37,6 @@
 #include "DNA_world_types.h"
 
 #include "BLI_color_types.hh"
-#include "BLI_ghash.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
 #include "BLI_math_rotation.hh"
@@ -84,6 +83,7 @@
 #include "NOD_geometry_nodes_closure.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 #include "RNA_enum_types.hh"
 #include "RNA_prototypes.hh"
@@ -2914,7 +2914,9 @@ void node_register_type(bNodeType &nt)
   BLI_assert(!nt.idname.is_empty());
   BLI_assert(nt.poll != nullptr);
 
-  RNA_def_struct_ui_text(nt.rna_ext.srna, nt.ui_name.c_str(), nt.ui_description.c_str());
+  rna::StructBuilder(nt.rna_ext.srna)
+      .label(nt.ui_name.c_str())
+      .description(nt.ui_description.c_str());
 
   if (!nt.enum_name_legacy) {
     /* For new nodes, use the idname as a unique identifier. */
@@ -4470,6 +4472,10 @@ bNode *node_copy_with_mapping(bNodeTree *dst_tree,
     return true;
   }
   if (node.is_type("GeometryNodeInputFont"_ustr)) {
+    node.id = *static_cast<ID *const *>(value);
+    return true;
+  }
+  if (node.is_type("GeometryNodeInputSound"_ustr)) {
     node.id = *static_cast<ID *const *>(value);
     return true;
   }

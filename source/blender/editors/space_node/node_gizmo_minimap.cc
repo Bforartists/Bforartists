@@ -23,6 +23,7 @@
 #include "DNA_screen_types.h"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 #include "RNA_enum_types.hh"
 
@@ -338,40 +339,23 @@ void NODE_GT_minimap(wmGizmoType *gzt)
   gzt->struct_size = sizeof(NodeGizmoMinimap);
 
   /* rna */
-  RNA_def_boolean(gzt->srna,
-                  "has_dragged",
-                  false,
-                  "Has Dragged",
-                  "Whether the mouse has moved enough to be considered a drag");
-  RNA_def_float_vector(gzt->srna,
-                       "drag_start_pos",
-                       2,
-                       nullptr,
-                       -FLT_MAX,
-                       FLT_MAX,
-                       "Drag Start Pos",
-                       "",
-                       -FLT_MAX,
-                       FLT_MAX);
-  RNA_def_float_vector(gzt->srna,
-                       "drag_last_pos",
-                       2,
-                       nullptr,
-                       -FLT_MAX,
-                       FLT_MAX,
-                       "Drag Last Pos",
-                       "",
-                       -FLT_MAX,
-                       FLT_MAX);
-  RNA_def_float(gzt->srna,
-                "delta_factor",
-                0.0f,
-                0.0f,
-                FLT_MAX,
-                "Delta factor depending on node space and zoom",
-                "",
-                0.0f,
-                FLT_MAX);
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = gzt->srna;
+  srna.add_bool("has_dragged")
+      .label("Has Dragged")
+      .description("Whether the mouse has moved enough to be considered a drag");
+  srna.add_float_array("drag_start_pos", 2)
+      .label("Drag Start Pos")
+      .description("")
+      .range(-FLT_MAX, FLT_MAX);
+  srna.add_float_array("drag_last_pos", 2)
+      .label("Drag Last Pos")
+      .description("")
+      .range(-FLT_MAX, FLT_MAX);
+  srna.add_float("delta_factor")
+      .label("Delta factor depending on node space and zoom")
+      .description("")
+      .range(0.0f, FLT_MAX);
 }
 
 }  // namespace blender::ed::space_node

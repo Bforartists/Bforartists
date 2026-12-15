@@ -10,7 +10,7 @@
 
 #include "MEM_guardedalloc.h"
 
-#include "BLI_bitmap.hh"
+#include "BLI_bit_vector.hh"
 #include "BLI_ghash.hh"
 #include "BLI_listbase.hh"
 #include "BLI_math_vector_c.hh"
@@ -24,6 +24,7 @@
 #include "DNA_scene_types.h"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 #include "RNA_enum_types.hh"
 
@@ -177,7 +178,7 @@ static void ed_lattice_select_mirrored(Lattice *lt, const int axis, const bool e
   }
 
   /* store "original" selection */
-  BLI_bitmap *selpoints = BLI_BITMAP_NEW(tot, __func__);
+  BitVector<> selpoints(tot);
   BKE_lattice_bitmap_from_flag(lt, selpoints, SELECT, false, false);
 
   /* actual (de)selection */
@@ -185,7 +186,7 @@ static void ed_lattice_select_mirrored(Lattice *lt, const int axis, const bool e
     const int i_flip = BKE_lattice_index_flip(lt, i, flip_uvw[0], flip_uvw[1], flip_uvw[2]);
     BPoint *bp = &lt->def[i];
     if (!bp->hide) {
-      if (BLI_BITMAP_TEST(selpoints, i_flip)) {
+      if (selpoints[i_flip]) {
         bp->f1 |= SELECT;
       }
       else {
@@ -195,8 +196,6 @@ static void ed_lattice_select_mirrored(Lattice *lt, const int axis, const bool e
       }
     }
   }
-
-  MEM_delete(selpoints);
 }
 
 static wmOperatorStatus lattice_select_mirror_exec(bContext *C, wmOperator *op)
@@ -242,9 +241,13 @@ void LATTICE_OT_select_mirror(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* props */
-  RNA_def_enum_flag(ot->srna, "axis", rna_enum_axis_flag_xyz_items, (1 << 0), "Axis", "");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum_flag("axis")
+      .label("Axis")
+      .items(rna_enum_axis_flag_xyz_items)
+      .default_value((1 << 0));
 
-  RNA_def_boolean(ot->srna, "extend", false, "Extend", "Extend the selection");
+  srna.add_bool("extend").label("Extend").description("Extend the selection");
 }
 
 /** \} */
@@ -254,7 +257,7 @@ void LATTICE_OT_select_mirror(wmOperatorType *ot)
  * \{ */
 
 static bool lattice_test_bitmap_uvw(
-    const Lattice *lt, const BLI_bitmap *selpoints, int u, int v, int w, const bool selected)
+    const Lattice *lt, const BitSpan selpoints, int u, int v, int w, const bool selected)
 {
   if ((u < 0 || u >= lt->pntsu) || (v < 0 || v >= lt->pntsv) || (w < 0 || w >= lt->pntsw)) {
     return false;
@@ -262,7 +265,7 @@ static bool lattice_test_bitmap_uvw(
 
   int i = BKE_lattice_index_from_uvw(lt, u, v, w);
   if (lt->def[i].hide == 0) {
-    return (BLI_BITMAP_TEST(selpoints, i) != 0) == selected;
+    return bool(selpoints[i]) == selected;
   }
   return false;
 }
@@ -281,11 +284,10 @@ static wmOperatorStatus lattice_select_more_less(bContext *C, const bool select)
     BPoint *bp;
     const int tot = lt->pntsu * lt->pntsv * lt->pntsw;
     int u, v, w;
-    BLI_bitmap *selpoints;
 
     lt->actbp = LT_ACTBP_NONE;
 
-    selpoints = BLI_BITMAP_NEW(tot, __func__);
+    BitVector<> selpoints(tot);
     BKE_lattice_bitmap_from_flag(lt, selpoints, SELECT, false, false);
 
     bp = lt->def;
@@ -307,8 +309,6 @@ static wmOperatorStatus lattice_select_more_less(bContext *C, const bool select)
         }
       }
     }
-
-    MEM_delete(selpoints);
 
     changed = true;
     DEG_id_tag_update(obedit->data, ID_RECALC_SELECT);
@@ -560,7 +560,8 @@ void LATTICE_OT_select_ungrouped(wmOperatorType *ot)
   /* flags */
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
-  RNA_def_boolean(ot->srna, "extend", false, "Extend", "Extend the selection");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("extend").label("Extend").description("Extend the selection");
 }
 
 /** \} */

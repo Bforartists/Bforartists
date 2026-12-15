@@ -26,6 +26,7 @@
 #include "BLT_translation.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "WM_api.hh"
@@ -166,9 +167,7 @@ struct InteractivePlaceData {
   /** When activated without a tool. */
   bool wait_for_input;
 
-  /* WORKAROUND: We need to remove #SCE_SNAP_TO_GRID temporarily. */
-  eSnapMode *snap_to_ptr;
-  eSnapMode snap_to_restore;
+  eSnapMode snap_to;
 };
 
 /** \} */
@@ -236,10 +235,6 @@ static bool idp_snap_calc_incremental(
   const float grid_size = ED_view3d_grid_view_scale(scene, v3d, region, nullptr);
   if (grid_size == 0.0f) [[unlikely]] {
     return false;
-  }
-
-  if (scene->toolsettings->snap_mode & SCE_SNAP_TO_GRID) {
-    co_relative = nullptr;
   }
 
   if (co_relative != nullptr) {
@@ -774,11 +769,10 @@ static void view3d_interactive_add_begin(bContext *C, wmOperator *op, const wmEv
 
   ipd->step_index = STEP_BASE;
 
-  ipd->snap_to_ptr = &tool_settings->snap_mode_tools;
-  if (*ipd->snap_to_ptr == SCE_SNAP_TO_NONE) {
-    ipd->snap_to_ptr = &tool_settings->snap_mode;
+  ipd->snap_to = tool_settings->snap_mode_tools;
+  if (ipd->snap_to == SCE_SNAP_TO_NONE) {
+    ipd->snap_to = tool_settings->snap_mode;
   }
-  ipd->snap_to_restore = *ipd->snap_to_ptr;
 
   plane_from_point_normal_v3(ipd->step[0].plane, ipd->co_src, ipd->matrix_orient[plane_axis]);
 
@@ -983,7 +977,6 @@ void viewplace_modal_keymap(wmKeyConfig *keyconf)
       {PLACE_MODAL_FIXED_ASPECT_OFF, "FIXED_ASPECT_OFF", 0, "Fixed Aspect Off", ""},
       {PLACE_MODAL_PIVOT_CENTER_ON, "PIVOT_CENTER_ON", 0, "Center Pivot On", ""},
       {PLACE_MODAL_PIVOT_CENTER_OFF, "PIVOT_CENTER_OFF", 0, "Center Pivot Off", ""},
-      {0, nullptr, 0, nullptr, nullptr},
   };
 
   const char *keymap_name = "View3D Placement Modal";
@@ -1052,8 +1045,6 @@ static wmOperatorStatus view3d_interactive_add_modal(bContext *C,
     switch (event->type) {
       case EVT_ESCKEY:
       case RIGHTMOUSE: {
-        /* Restore snap mode. */
-        *ipd->snap_to_ptr = ipd->snap_to_restore;
         view3d_interactive_add_exit(C, op);
         return OPERATOR_CANCELLED;
       }
@@ -1082,10 +1073,8 @@ static wmOperatorStatus view3d_interactive_add_modal(bContext *C,
     if (ELEM(event->type, ipd->launch_event, LEFTMOUSE)) {
       if (event->val == KM_RELEASE) {
         ED_view3d_cursor_snap_state_prevpoint_set(ipd->snap_state, ipd->co_src);
-        if (ipd->snap_to_restore & SCE_SNAP_TO_GRID) {
-          /* Don't snap to grid in #STEP_DEPTH. */
-          *ipd->snap_to_ptr = ipd->snap_to_restore & ~SCE_SNAP_TO_GRID;
-        }
+        /* Don't snap to grid in #STEP_DEPTH. */
+        ipd->snap_state->flag |= V3D_SNAPCURSOR_IGNORE_GRID;
 
         /* Set secondary plane. */
 
@@ -1123,9 +1112,6 @@ static wmOperatorStatus view3d_interactive_add_modal(bContext *C,
   else if (ipd->step_index == STEP_DEPTH) {
     if (ELEM(event->type, ipd->launch_event, LEFTMOUSE)) {
       if (event->val == KM_PRESS) {
-        /* Restore snap mode. */
-        *ipd->snap_to_ptr = ipd->snap_to_restore;
-
         /* Confirm. */
         BoundBox bounds;
         calc_bbox(ipd, &bounds);
@@ -1261,9 +1247,10 @@ static wmOperatorStatus view3d_interactive_add_modal(bContext *C,
           /* pass */
         }
 
-        if (ipd->use_snap && (ipd->snap_to_restore & (SCE_SNAP_TO_GRID | SCE_SNAP_TO_INCREMENT))) {
+        if (ipd->use_snap && (ipd->snap_to & (SCE_SNAP_TO_GRID | SCE_SNAP_TO_INCREMENT))) {
+          const float *co_relative = (ipd->snap_to & SCE_SNAP_TO_GRID) ? nullptr : ipd->co_src;
           if (idp_snap_calc_incremental(
-                  ipd->scene, ipd->v3d, ipd->region, ipd->co_src, ipd->step[STEP_BASE].co_dst))
+                  ipd->scene, ipd->v3d, ipd->region, co_relative, ipd->step[STEP_BASE].co_dst))
           {
           }
         }
@@ -1285,9 +1272,10 @@ static wmOperatorStatus view3d_interactive_add_modal(bContext *C,
           /* pass */
         }
 
-        if (ipd->use_snap && (ipd->snap_to_restore & (SCE_SNAP_TO_GRID | SCE_SNAP_TO_INCREMENT))) {
+        if (ipd->use_snap && (ipd->snap_to & (SCE_SNAP_TO_GRID | SCE_SNAP_TO_INCREMENT))) {
+          const float *co_relative = (ipd->snap_to & SCE_SNAP_TO_GRID) ? nullptr : ipd->co_src;
           if (idp_snap_calc_incremental(
-                  ipd->scene, ipd->v3d, ipd->region, ipd->co_src, ipd->step[STEP_DEPTH].co_dst))
+                  ipd->scene, ipd->v3d, ipd->region, co_relative, ipd->step[STEP_DEPTH].co_dst))
           {
           }
         }
@@ -1342,7 +1330,6 @@ void VIEW3D_OT_interactive_add(wmOperatorType *ot)
   ot->flag = 0;
 
   /* properties */
-  PropertyRNA *prop;
 
   /* Normally not accessed directly, leave unset and check the active tool. */
   static const EnumPropertyItem primitive_type[] = {
@@ -1352,27 +1339,24 @@ void VIEW3D_OT_interactive_add(wmOperatorType *ot)
       {PLACE_PRIMITIVE_TYPE_SPHERE_UV, "SPHERE_UV", 0, "UV Sphere", ""},
       {PLACE_PRIMITIVE_TYPE_SPHERE_ICO, "SPHERE_ICO", 0, "ICO Sphere", ""},
       {PLACE_PRIMITIVE_TYPE_SPHERE_QUAD, "SPHERE_QUAD", 0, "Quad Sphere", ""},
-      {0, nullptr, 0, nullptr, nullptr},
   };
 
-  prop = RNA_def_property(ot->srna, "primitive_type", PROP_ENUM, PROP_NONE);
-  RNA_def_property_ui_text(prop, "Primitive", "");
-  RNA_def_property_enum_items(prop, primitive_type);
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("primitive_type").label("Primitive").items(primitive_type).skip_save();
 
   { /* Plane Origin. */
     static const EnumPropertyItem items[] = {
         {PLACE_ORIGIN_BASE, "EDGE", 0, "Edge", "Start placing the edge position"},
         {PLACE_ORIGIN_CENTER, "CENTER", 0, "Center", "Start placing the center position"},
-        {0, nullptr, 0, nullptr, nullptr},
     };
     const char *identifiers[2] = {"plane_origin_base", "plane_origin_depth"};
     for (int i = 0; i < 2; i++) {
-      prop = RNA_def_property(ot->srna, identifiers[i], PROP_ENUM, PROP_NONE);
-      RNA_def_property_ui_text(prop, "Origin", "The initial position for placement");
-      RNA_def_property_enum_default(prop, PLACE_ORIGIN_BASE);
-      RNA_def_property_enum_items(prop, items);
-      RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+      srna.add_enum(identifiers[i])
+          .label("Origin")
+          .description("The initial position for placement")
+          .default_value(PLACE_ORIGIN_BASE)
+          .items(items)
+          .skip_save();
     }
   }
 
@@ -1380,21 +1364,20 @@ void VIEW3D_OT_interactive_add(wmOperatorType *ot)
     static const EnumPropertyItem items[] = {
         {PLACE_ASPECT_FREE, "FREE", 0, "Free", "Use an unconstrained aspect"},
         {PLACE_ASPECT_FIXED, "FIXED", 0, "Fixed", "Use a fixed 1:1 aspect"},
-        {0, nullptr, 0, nullptr, nullptr},
     };
     const char *identifiers[2] = {"plane_aspect_base", "plane_aspect_depth"};
     for (int i = 0; i < 2; i++) {
-      prop = RNA_def_property(ot->srna, identifiers[i], PROP_ENUM, PROP_NONE);
-      RNA_def_property_ui_text(prop, "Aspect", "The initial aspect setting");
-      RNA_def_property_enum_default(prop, PLACE_ASPECT_FREE);
-      RNA_def_property_enum_items(prop, items);
-      RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+      srna.add_enum(identifiers[i])
+          .label("Aspect")
+          .description("The initial aspect setting")
+          .default_value(PLACE_ASPECT_FREE)
+          .items(items)
+          .skip_save();
     }
   }
 
   /* When not accessed via a tool. */
-  prop = RNA_def_boolean(ot->srna, "wait_for_input", true, "Wait for Input", "");
-  RNA_def_property_flag(prop, PROP_HIDDEN | PROP_SKIP_SAVE);
+  srna.add_bool("wait_for_input").label("Wait for Input").default_value(true).hidden().skip_save();
 }
 
 /** \} */

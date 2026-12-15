@@ -3969,3 +3969,9 @@ msgstr "Vizualizatorul de Fișiere Bforartists"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Afișează sau ascunde regiunile editorului (bara de unelte, bara laterală, canale)"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Tip de date"

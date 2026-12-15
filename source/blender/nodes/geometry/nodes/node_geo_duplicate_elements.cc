@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: GPL-2.0-or-later */
 
 #include "BLI_array_utils.hh"
-#include "BLI_bytes_type_common.hh"
 #include "BLI_noise.hh"
 #include "BLI_offset_indices.hh"
 #include "BLI_span.hh"
@@ -11,7 +10,6 @@
 
 #include "DNA_pointcloud_types.h"
 
-#include "BKE_attribute_math.hh"
 #include "BKE_curves.hh"
 #include "BKE_customdata.hh"
 #include "BKE_grease_pencil.hh"
@@ -185,6 +183,16 @@ static void copy_curve_attributes_without_id(const bke::CurvesGeometry &src_curv
   const OffsetIndices src_points_by_curve = src_curves.points_by_curve();
   const OffsetIndices dst_points_by_curve = dst_curves.points_by_curve();
 
+  /* The source points of every result curve. */
+  Array<IndexRange> src_point_ranges(dst_curves.curves_num(), NoInitialization());
+  selection.foreach_index(
+      [&](const int64_t src_curve, const int64_t i_selection) {
+        src_point_ranges.as_mutable_span()
+            .slice(curve_offsets[i_selection])
+            .fill(src_points_by_curve[src_curve]);
+      },
+      exec_mode::grain_size(512));
+
   for (auto &attribute : bke::retrieve_attributes_for_transfer(
            src_curves.attributes(),
            dst_curves.attributes_for_write(),
@@ -196,18 +204,8 @@ static void copy_curve_attributes_without_id(const bke::CurvesGeometry &src_curv
         array_utils::gather_to_groups(curve_offsets, selection, attribute.src, attribute.dst.span);
         break;
       case AttrDomain::Point:
-        bke::attribute_math::to_static_bytes_type(attribute.src.type(), [&]<typename T>() {
-          const Span<T> src = bytes_type::typed<T>(attribute.src);
-          MutableSpan<T> dst = bytes_type::typed<T>(attribute.dst.span);
-          selection.foreach_index(
-              [&](const int64_t index, const int64_t i_selection) {
-                const Span<T> curve_src = src.slice(src_points_by_curve[index]);
-                for (const int dst_curve_index : curve_offsets[i_selection]) {
-                  dst.slice(dst_points_by_curve[dst_curve_index]).copy_from(curve_src);
-                }
-              },
-              exec_mode::grain_size(512));
-        });
+        array_utils::gather_ranges_to_groups(
+            src_point_ranges, dst_points_by_curve, attribute.src, attribute.dst.span);
         break;
       default:
         BLI_assert_unreachable();
@@ -905,7 +903,7 @@ static bke::CurvesGeometry duplicate_points_CurvesGeometry(
       selection, counts, offset_data);
   const int dst_num = duplicates.total_size();
 
-  const Array<int> point_to_curve_map = src_curves.point_to_curve_map();
+  const OffsetIndices points_by_curve = src_curves.points_by_curve();
 
   bke::CurvesGeometry new_curves{dst_num, dst_num};
   offset_indices::fill_constant_group_size(1, 0, new_curves.offsets_for_write());
@@ -918,24 +916,25 @@ static bke::CurvesGeometry duplicate_points_CurvesGeometry(
                                    selection,
                                    new_curves.attributes_for_write());
 
-  for (auto &attribute : bke::retrieve_attributes_for_transfer(
-           src_curves.attributes(),
-           new_curves.attributes_for_write(),
-           {bke::AttrDomain::Curve},
-           bke::attribute_filter_with_skip_ref(attribute_filter, {"id"})))
-  {
-    bke::attribute_math::to_static_bytes_type(attribute.src.type(), [&]<typename T>() {
-      const Span<T> src = bytes_type::typed<T>(attribute.src);
-      MutableSpan<T> dst = bytes_type::typed<T>(attribute.dst.span);
-      selection.foreach_index(
-          [&](const int64_t index, const int64_t i_selection) {
-            const T &src_value = src[point_to_curve_map[index]];
-            dst.slice(duplicates[i_selection]).fill(src_value);
-          },
-          exec_mode::grain_size(512));
-    });
-    attribute.dst.finish();
-  }
+  /* Every result point is its own curve. The duplicates of each source curve's selected points are
+   * contiguous, so each source curve's value is copied to a single range of result curves. */
+  Array<int> dst_curve_offset_data(src_curves.curves_num() + 1);
+  threading::parallel_for(src_curves.curves_range(), 1024, [&](const IndexRange range) {
+    for (const int curve : range) {
+      const auto first_selected = selection.find_larger_equal(points_by_curve[curve].start());
+      const int64_t pos = first_selected ? selection.iterator_to_index(*first_selected) :
+                                           selection.size();
+      dst_curve_offset_data[curve] = offset_data[pos];
+    }
+  });
+  dst_curve_offset_data.last() = dst_num;
+  bke::gather_attributes_to_groups(src_curves.attributes(),
+                                   AttrDomain::Curve,
+                                   AttrDomain::Curve,
+                                   bke::attribute_filter_with_skip_ref(attribute_filter, {"id"}),
+                                   OffsetIndices<int>(dst_curve_offset_data),
+                                   src_curves.curves_range(),
+                                   new_curves.attributes_for_write());
 
   copy_stable_id_point(duplicates, src_curves.attributes(), new_curves.attributes_for_write());
 
@@ -1403,7 +1402,6 @@ static void node_rna(StructRNA *srna)
       {int(AttrDomain::Curve), "SPLINE", 0, "Spline", ""},
       {int(AttrDomain::Layer), "LAYER", 0, "Layer", ""},
       {int(AttrDomain::Instance), "INSTANCE", 0, "Instance", ""},
-      {0, nullptr, 0, nullptr, nullptr},
   };
 
   RNA_def_node_enum(srna,

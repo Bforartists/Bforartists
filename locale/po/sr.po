@@ -25387,3 +25387,28 @@ msgstr "Спој изабране објекте у активан објека�
 # BFA - reworded, Blender: "Radius of the brush in pixels"
 msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
 msgstr "Полупречник четкице у пикселе"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Избор на курсор (одстојање),"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "са празним групама"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "са аутоматском тежином"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Закачи"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Врста податка"

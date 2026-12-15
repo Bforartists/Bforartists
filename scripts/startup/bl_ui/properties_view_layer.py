@@ -282,6 +282,16 @@ class VIEWLAYER_PT_eevee_layer_passes_light(ViewLayerButtonsPanel, Panel):
         row.separator()
         row.prop(view_layer, "use_pass_glossy_color", text="Color")
 
+        # BFA - Transmission passes (new upstream), laid out like Diffuse/Specular
+        col = flow.column(align=True)
+        col.label(text="Transmission")
+        row = col.row()
+        row.separator()
+        row.prop(view_layer, "use_pass_transmission_direct", text="Light", text_ctxt=i18n_contexts.render_layer)
+        row = col.row()
+        row.separator()
+        row.prop(view_layer, "use_pass_transmission_color", text="Color")
+
         col = flow.column(align=True)
         col.label(text="Volume")
         row = col.row()

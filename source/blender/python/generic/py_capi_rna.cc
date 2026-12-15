@@ -17,7 +17,6 @@
 
 #include "py_capi_rna.hh"
 
-#include "BLI_bitmap.hh"
 #include "BLI_dynstr.hh"
 
 #include "RNA_access.hh"
@@ -30,15 +29,16 @@ namespace blender {
 /** \name Enum Utilities
  * \{ */
 
-char *pyrna_enum_repr(const EnumPropertyItem *item)
+char *pyrna_enum_repr(const Span<EnumPropertyItem> items)
 {
   DynStr *dynstr = BLI_dynstr_new();
 
   /* We can't compare with the first element in the array
    * since it may be a category (without an identifier). */
-  for (bool is_first = true; item->identifier; item++) {
-    if (item->identifier[0]) {
-      BLI_dynstr_appendf(dynstr, is_first ? "'%s'" : ", '%s'", item->identifier);
+  bool is_first = true;
+  for (const EnumPropertyItem &item : items) {
+    if (item.identifier[0]) {
+      BLI_dynstr_appendf(dynstr, is_first ? "'%s'" : ", '%s'", item.identifier);
       is_first = false;
     }
   }
@@ -54,13 +54,13 @@ char *pyrna_enum_repr(const EnumPropertyItem *item)
 /** \name Enum Conversion Utilities
  * \{ */
 
-int pyrna_enum_value_from_id(const EnumPropertyItem *item,
+int pyrna_enum_value_from_id(const Span<EnumPropertyItem> items,
                              const char *identifier,
                              int *r_value,
                              const char *error_prefix)
 {
-  if (RNA_enum_value_from_id(item, identifier, r_value) == 0) {
-    const char *enum_str = pyrna_enum_repr(item);
+  if (RNA_enum_value_from_id(items, identifier, r_value) == 0) {
+    const char *enum_str = pyrna_enum_repr(items);
     PyErr_Format(
         PyExc_ValueError, "%s: '%.200s' not found in (%s)", error_prefix, identifier, enum_str);
     MEM_delete(enum_str);
@@ -70,15 +70,15 @@ int pyrna_enum_value_from_id(const EnumPropertyItem *item,
   return 0;
 }
 
-BLI_bitmap *pyrna_enum_bitmap_from_set(const EnumPropertyItem *items,
-                                       PyObject *value,
-                                       int type_size,
-                                       bool type_convert_sign,
-                                       int bitmap_size,
-                                       const char *error_prefix)
+std::optional<BitVector<>> pyrna_enum_bitmap_from_set(const Span<EnumPropertyItem> items,
+                                                      PyObject *value,
+                                                      int type_size,
+                                                      bool type_convert_sign,
+                                                      int bitmap_size,
+                                                      const char *error_prefix)
 {
   BLI_assert(PySet_Check(value));
-  BLI_bitmap *bitmap = BLI_BITMAP_NEW(bitmap_size, __func__);
+  BitVector<> bitmap(bitmap_size);
 
   if (PySet_GET_SIZE(value) > 0) {
     /* Set looping. */
@@ -126,20 +126,19 @@ BLI_bitmap *pyrna_enum_bitmap_from_set(const EnumPropertyItem *items,
         }
       }
       BLI_assert(index < bitmap_size);
-      BLI_BITMAP_ENABLE(bitmap, index);
+      bitmap[index].set();
     }
     Py_DECREF(it);
 
     if (key) {
-      MEM_delete(bitmap);
-      bitmap = nullptr;
+      return std::nullopt;
     }
   }
 
   return bitmap;
 }
 
-int pyrna_enum_bitfield_from_set(const EnumPropertyItem *items,
+int pyrna_enum_bitfield_from_set(const Span<EnumPropertyItem> items,
                                  PyObject *value,
                                  int *r_value,
                                  const char *error_prefix)
@@ -184,7 +183,7 @@ int pyrna_enum_bitfield_from_set(const EnumPropertyItem *items,
   return 0;
 }
 
-PyObject *pyrna_enum_bitfield_as_set(const EnumPropertyItem *items, int value)
+PyObject *pyrna_enum_bitfield_as_set(const Span<EnumPropertyItem> items, int value)
 {
   PyObject *ret = PySet_New(nullptr);
   const char *identifier[RNA_ENUM_BITFLAG_SIZE + 1];

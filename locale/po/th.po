@@ -8353,3 +8353,19 @@ msgstr "ตัวเรนเดอร์ของ Bforartists"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "แสดงหรือซ่อนบริเวณของตัวแก้ไข (แถบเครื่องมือ แถบด้านข้าง ช่อง)"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "โดยกลุ่มว่างเปล่า"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "โดยน้ำหนักอัตโนมัติ"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "ชนิดข้อมูล"

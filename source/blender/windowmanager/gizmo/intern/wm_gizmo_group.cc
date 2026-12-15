@@ -30,6 +30,7 @@
 #include "BLT_translation.hh" /* BFA - tooltips of the gizmo tweak variants. */
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "WM_api.hh"
@@ -761,8 +762,7 @@ void GIZMOGROUP_OT_gizmo_tweak(wmOperatorType *ot)
        "Precision",
        "Start transforming in precision mode, so the key can be held before dragging the gizmo "
        "instead of only after"},
-      {0, nullptr, 0, nullptr, nullptr},
-  };
+  }; /* BFA - no terminator, enum items are a Span now (upstream ab9a031e117). */
 
   /* Identifiers. */
   ot->name = "Gizmo Tweak";
@@ -782,15 +782,16 @@ void GIZMOGROUP_OT_gizmo_tweak(wmOperatorType *ot)
 #endif
   ot->flag = OPTYPE_BLOCKING | OPTYPE_GRAB_CURSOR_XY;
 
-  PropertyRNA *prop = RNA_def_enum(
-      ot->srna,
-      "variant",
-      tweak_variant_items,
-      GIZMO_TWEAK_VARIANT_DEFAULT,
-      "Variant",
-      "Variant of the gizmo's operator to run when tweaking it, allowing a key-map item to "
-      "invoke alternatives such as duplicate or extrude");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("variant")
+      .label("Variant")
+      .description(
+          "Variant of the gizmo's operator to run when tweaking it, allowing a key-map item to "
+          "invoke alternatives such as duplicate or extrude")
+      .items(tweak_variant_items)
+      .default_value(GIZMO_TWEAK_VARIANT_DEFAULT)
+      .skip_save();
 }
 
 wmKeyMap *wm_gizmogroup_tweak_modal_keymap(wmKeyConfig *keyconf)
@@ -805,7 +806,6 @@ wmKeyMap *wm_gizmogroup_tweak_modal_keymap(wmKeyConfig *keyconf)
       {TWEAK_MODAL_PRECISION_OFF, "PRECISION_OFF", 0, "Disable Precision", ""},
       {TWEAK_MODAL_SNAP_ON, "SNAP_ON", 0, "Enable Snap", ""},
       {TWEAK_MODAL_SNAP_OFF, "SNAP_OFF", 0, "Disable Snap", ""},
-      {0, nullptr, 0, nullptr, nullptr},
   };
 
   STRNCPY_UTF8(name, "Generic Gizmo Tweak Modal Map");

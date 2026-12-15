@@ -55572,8 +55572,9 @@ msgid "View Documentation"
 msgstr "뷰 문서"
 
 
-msgid "Load online manual"
-msgstr "온라인 설명서를 불러오기"
+# BFA - machine translated, please review
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
+msgstr "온라인 매뉴얼 불러오기\n이 링크는 온라인 Blender 매뉴얼로 연결됩니다. Bforartists의 공식 일부가 아닙니다"
 
 
 msgctxt "Operator"
@@ -167893,3 +167894,521 @@ msgstr "트리의 다른 어떤 항목에도 없는 키맵을 표시합니다"
 # BFA - machine translated, please review
 msgid "Not used by any tool"
 msgstr "어떤 도구에서도 사용되지 않음"
+
+# BFA - machine translated, please review
+msgid "Add a new panel toggle to the currently selected panel"
+msgstr "현재 선택된 패널에 새 패널 토글 추가"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "New Panel Checkbox"
+msgstr "새 패널 체크박스"
+
+# BFA - machine translated, please review
+msgid "Move the selected items in the specified direction\nYou can also alternatively drag and drop the selected items to reorder"
+msgstr "선택한 항목을 지정한 방향으로 이동\n선택한 항목을 끌어다 놓아 순서를 바꿀 수도 있습니다"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "선택한 항목을 이동"
+
+# BFA - machine translated, please review
+msgid "Specifies which direction the selected items are moved towards"
+msgstr "선택한 항목이 이동할 방향을 지정"
+
+# BFA - machine translated, please review
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "선택한 오브젝트를 스모크 방출기로 사용\n렌더링하려면 씬을 저장하고 시뮬레이션을 베이크해야 합니다\n베이크 버튼은 피직스 속성 - 스모크 패널 - 캐시 하위 탭에 있습니다"
+
+# BFA - machine translated, please review
+msgid "Move the active layer to the specified direction\nYou can also alternatively drag and drop the active layer or group to reorder and change hierarchy"
+msgstr "활성 레이어를 지정한 방향으로 이동\n활성 레이어나 그룹을 끌어다 놓아 순서와 계층을 바꿀 수도 있습니다"
+
+# BFA - machine translated, please review
+msgid "Show Frame Range"
+msgstr "프레임 범위 표시"
+
+# BFA - machine translated, please review
+msgid "Zoom {:g}% ({:d}:{:d})"
+msgstr "줌 {:g}% ({:d}:{:d})"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "선택된 항목을 커서에 스냅 (오프셋),"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "동적 그리드"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Shape"
+msgstr "셰이프 지우기"
+
+# BFA - machine translated, please review
+msgid "Preview During Transform"
+msgstr "변형 중 미리보기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap"
+msgstr "간격 제거"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap (All)"
+msgstr "간격 제거 (모두)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Gap"
+msgstr "간격 삽입"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hold Split"
+msgstr "홀드 분할"
+
+# BFA - machine translated, please review
+msgid "Hold Split"
+msgstr "홀드 분할"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Retiming Key"
+msgstr "리타이밍 키 삭제"
+
+# BFA - machine translated, please review
+msgid "Select a movie or sound strip."
+msgstr "동영상 또는 사운드 스트립을 선택하세요."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mesh Edit"
+msgstr "메쉬 편집"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Global"
+msgstr "X 글로벌"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y 글로벌"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z 글로벌"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Local"
+msgstr "X 로컬"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Local"
+msgstr "Y 로컬"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Local"
+msgstr "Z 로컬"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "버텍스 기준 페이스/에지"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Invert Visible Face Sets"
+msgstr "보이는 페이스 세트 반전"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "색조 채도 명도"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Dissolve Unselected"
+msgstr "선택되지 않은 항목 디졸브"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Fixed)"
+msgstr "단순화 (고정)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Adaptive)"
+msgstr "단순화 (적응)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Sample)"
+msgstr "단순화 (샘플)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Merge)"
+msgstr "단순화 (병합)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adaptative"
+msgstr "적응"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add New Vertex Group"
+msgstr "새 버텍스 그룹 추가"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Round"
+msgstr "코너 둥글게"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Flat"
+msgstr "코너 평평하게"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Sharp"
+msgstr "코너 날카롭게"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes"
+msgstr "경계 스트로크"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes all Frames"
+msgstr "모든 프레임의 경계 스트로크"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Loose Points"
+msgstr "분리된 점 삭제"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Duplicated Frames"
+msgstr "중복된 프레임 삭제"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Recalculate Geometry"
+msgstr "지오메트리 다시 계산"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "빈 그룹으로"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "자동 웨이트로"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Bone Layers"
+msgstr "뼈대 레이어 변경"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Polygon Curve"
+msgstr "폴리곤 커브"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Join"
+msgstr "비주얼 지오메트리 및 결합"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Boolean"
+msgstr "비주얼 지오메트리 및 불리언"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Remesh"
+msgstr "비주얼 지오메트리 및 리메쉬"
+
+# BFA - machine translated, please review
+msgid "Tear-Off Menus and Panels"
+msgstr "분리 가능한 메뉴와 패널"
+
+# BFA - machine translated, please review
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "고정\n채널이 편집을 위해 그래프 에디터에 표시됩니다"
+
+# BFA - machine translated, please review
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "새 뼈대 컬렉션 추가\n하위 컬렉션을 만들려면 기존 컬렉션을 클릭하고 부모 컬렉션 위로 끌어다 놓으세요"
+
+# BFA - machine translated, please review
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "3D 뷰에서 깊이 샘플링\n단축키 전용의 독특한 도구입니다! 이 버튼은 클릭할 수 없습니다!\n마우스를 초점 거리 슬라이더 위에 올려 두어야 합니다\n그런 다음 단축키를 누르세요"
+
+# BFA - machine translated, please review
+msgid "Shift Left Mouse Drag"
+msgstr "Shift + 마우스 왼쪽 버튼 드래그"
+
+# BFA - machine translated, please review
+msgid "Not available"
+msgstr "사용할 수 없음"
+
+# BFA - machine translated, please review
+msgid "Open Node Editor"
+msgstr "노드 에디터 열기"
+
+# BFA - machine translated, please review
+msgid "Draw Fill Guides"
+msgstr "채우기 가이드 그리기"
+
+# BFA - machine translated, please review
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "선택한 항목을 비스듬히 잘라 베벨 또는 챔퍼를 생성\n버텍스 베벨은 별도의 도구이지만 기능은 같습니다\n도구를 활성화한 다음 지오메트리가 바뀔 때까지 마우스를 끄세요\n그 후 마지막 오퍼레이터 패널에서 더 세밀하게 조정할 수 있습니다"
+
+# BFA - machine translated, please review
+msgid "Select face loop under the cursor and add it to the current selection\nMouse Operator, please use the mouse"
+msgstr "커서 아래의 페이스 루프를 선택하여 현재 선택에 추가\n마우스 오퍼레이터이므로 마우스를 사용하세요"
+
+# BFA - machine translated, please review
+msgid "Remove the face loop under the cursor from the selection\nMouse Operator, please use the mouse"
+msgstr "커서 아래의 페이스 루프를 선택에서 제거\n마우스 오퍼레이터이므로 마우스를 사용하세요"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Copy)"
+msgstr "분리 (복사)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Move)"
+msgstr "분리 (이동)"
+
+# BFA - machine translated, please review
+msgid "Scale image so fits in preview"
+msgstr "이미지가 미리보기에 맞도록 크기 조정"
+
+# BFA - machine translated, please review
+msgid "Scale image so it fills preview completely"
+msgstr "이미지가 미리보기를 완전히 채우도록 크기 조정"
+
+# BFA - machine translated, please review
+msgid "Stretch image so it fills preview"
+msgstr "이미지가 미리보기를 채우도록 늘리기"
+
+# BFA - machine translated, please review
+msgid "Move the active asset library up or down"
+msgstr "활성 어셋 라이브러리를 위 또는 아래로 이동"
+
+# BFA - machine translated, please review
+msgid "Which way to move the active library"
+msgstr "활성 라이브러리를 이동할 방향"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap Selection to Cursor(Keep Offset)"
+msgstr "선택을 커서에 스냅 (오프셋 유지)"
+
+# BFA - machine translated, please review
+msgid "{} to constrain to plane"
+msgstr "{}: 평면으로 제한"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate"
+msgstr "{}: 복제"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate linked"
+msgstr "{}: 연결 복제"
+
+# BFA - machine translated, please review
+msgid "{} to extrude"
+msgstr "{}: 돌출"
+
+# BFA - machine translated, please review
+msgid "{} to use precision"
+msgstr "{}: 정밀 모드 사용"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Local"
+msgstr "X Y Z 로컬 미러"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Global"
+msgstr "X Y Z 글로벌 미러"
+
+# BFA - machine translated, please review
+msgid "Make panel background fully transparent"
+msgstr "패널 배경을 완전히 투명하게 만들기"
+
+# BFA - machine translated, please review
+msgid "Run the gizmo's primary operator (transform)"
+msgstr "기즈모의 주 오퍼레이터 실행 (변형)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "File New"
+msgstr "새 파일"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Menu"
+msgstr "메뉴 분리"
+
+# BFA - machine translated, please review
+msgid "Tear-Off menu to a persistent floating window"
+msgstr "메뉴를 지속되는 플로팅 창으로 분리"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Menu"
+msgstr "메뉴 닫기"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off menu"
+msgstr "분리된 메뉴 닫기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Menu"
+msgstr "메뉴 접기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Enum Menu"
+msgstr "열거형 메뉴 분리"
+
+# BFA - machine translated, please review
+msgid "Tear-Off this list to a persistent floating window"
+msgstr "이 목록을 지속되는 플로팅 창으로 분리"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Panel"
+msgstr "패널 분리"
+
+# BFA - machine translated, please review
+msgid "Tear-Off panel to a persistent floating window"
+msgstr "패널을 지속되는 플로팅 창으로 분리"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Panel"
+msgstr "패널 접기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Panel"
+msgstr "패널 닫기"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off panel"
+msgstr "분리된 패널 닫기"
+
+# BFA - reworded, Blender: "Remove the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given rule from the given Dynamic Override data"
+msgstr "주어진 동적 오버라이드 데이터 블록에서 주어진 규칙 제거"
+
+# BFA - reworded, Blender: "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "주어진 동적 오버라이드 데이터 블록의 주어진 규칙에서 주어진 속성(또는 부분적으로 주어진 RNA 경로와 일치하는 모든 속성) 제거"
+
+# BFA - reworded, Blender: "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "주어진 동적 오버라이드 데이터 블록의 주어진 규칙에서 주어진 속성(또는 부분적으로 주어진 RNA 경로와 일치하는 모든 속성)을 음소거하거나 음소거 해제"
+
+# BFA - reworded, Blender: "Dynamic override of: '{}' data-block, {}"
+# BFA - machine translated, please review
+msgid "Dynamic override of: '{}' data, {}"
+msgstr "'{}' 데이터 블록의 동적 오버라이드, {}"
+
+# BFA - reworded, Blender: "Indirect library data-block, click to make local if unused by other linked data-blocks, Shift + Click to create a library override hierarchy"
+# BFA - machine translated, please review
+msgid "Indirect library data, click to make local if unused by other linked data, Shift + Click to create a library override hierarchy"
+msgstr "간접 라이브러리 데이터 블록, 다른 링크된 데이터 블록이 사용하지 않으면 클릭하여 로컬로 만들기, Shift + 클릭하면 라이브러리 오버라이드 계층 생성"
+
+# BFA - reworded, Blender: "Show Dynamic Override data-blocks"
+# BFA - machine translated, please review
+msgid "Show Dynamic Override data"
+msgstr "동적 오버라이드 데이터 블록 표시"
+
+# BFA - reworded, Blender: "Dynamic Overrides data-blocks"
+# BFA - machine translated, please review
+msgid "Dynamic Overrides data"
+msgstr "동적 오버라이드 데이터 블록"
+
+# BFA - reworded, Blender: "Dynamic override rule does not exist in this dynamic override data-block"
+# BFA - machine translated, please review
+msgid "Dynamic override rule does not exist in this dynamic override data"
+msgstr "이 동적 오버라이드 데이터 블록에 동적 오버라이드 규칙이 없습니다"
+
+# BFA - reworded, Blender: "Type of data-block that can be used as target by this rule"
+# BFA - machine translated, please review
+msgid "Type of data that can be used as target by this rule"
+msgstr "이 규칙이 대상으로 사용할 수 있는 데이터 블록 유형"
+
+# BFA - reworded, Blender: "Target Data-Block"
+# BFA - machine translated, please review
+msgid "Target Data"
+msgstr "대상 데이터 블록"
+
+# BFA - reworded, Blender: "Data-block affected by this rule"
+# BFA - machine translated, please review
+msgid "Data affected by this rule"
+msgstr "이 규칙의 영향을 받는 데이터 블록"
+
+# BFA - reworded, Blender: "Dynamic override rule for a given data-block properties"
+# BFA - machine translated, please review
+msgid "Dynamic override rule for the properties of given data"
+msgstr "주어진 데이터 블록의 속성에 대한 동적 오버라이드 규칙"
+
+# BFA - reworded, Blender: "Data-block affected by the rule"
+# BFA - machine translated, please review
+msgid "Data affected by the rule"
+msgstr "규칙의 영향을 받는 데이터 블록"
+
+# BFA - reworded, Blender: "New name for the data-block"
+# BFA - machine translated, please review
+msgid "New name for the data"
+msgstr "데이터 블록의 새 이름"
+
+# BFA - reworded, Blender: "New dynamic override data-block"
+# BFA - machine translated, please review
+msgid "New dynamic override data"
+msgstr "새 동적 오버라이드 데이터 블록"
+
+# BFA - reworded, Blender: "Decrement user counter of all data-blocks used by this dynamic override data"
+# BFA - machine translated, please review
+msgid "Decrement user counter of all data used by this dynamic override data"
+msgstr "이 동적 오버라이드가 사용하는 모든 데이터 블록의 사용자 카운터 감소"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stash"
+msgstr "제외"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "데이터 유형"

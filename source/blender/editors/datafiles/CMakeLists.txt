@@ -634,6 +634,7 @@ if(WITH_BLENDER)
       duplicate
       duplicate_all
       dutch_florin
+      dynamic_override_data
 
       # letter e
       edge_angle

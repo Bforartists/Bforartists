@@ -4525,6 +4525,7 @@ static BHead *read_userdef(BlendFileData *bfd, FileData *fd, BHead *bhead)
 
   for (wmKeyMap &keymap : user->user_keymaps) {
     keymap.modal_items = nullptr;
+    keymap.modal_items_num = 0;
     keymap.poll = nullptr;
     keymap.flag &= ~KEYMAP_UPDATE;
 
@@ -5102,6 +5103,8 @@ BlendFileData *blo_read_file_internal(FileData *fd, const char *filepath)
       fd->reports->duration.lib_overrides = BLI_time_now_seconds() -
                                             fd->reports->duration.lib_overrides;
     }
+
+    BKE_main_ensure_invariants(*bfd->main);
 
     BKE_layer_collection_resync_allow(*bfd->main);
 

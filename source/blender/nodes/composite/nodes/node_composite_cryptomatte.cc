@@ -45,6 +45,7 @@
 
 #include "NOD_node_extra_info.hh"
 
+#include "COM_meta_data.hh"
 #include "COM_node_operation.hh"
 #include "COM_realize_on_domain_operation.hh"
 #include "COM_result.hh"
@@ -89,10 +90,8 @@ static bke::cryptomatte::CryptomatteSessionPtr cryptomatte_init_from_node_image(
   }
 
   ImBuf *ibuf = BKE_image_acquire_ibuf(image, &image_user, nullptr);
-  RenderResult *render_result = image->rr;
-  if (render_result) {
-    session = bke::cryptomatte::CryptomatteSessionPtr(
-        BKE_cryptomatte_init_from_render_result(render_result));
+  if (ibuf && image->rr) {
+    session = bke::cryptomatte::CryptomatteSessionPtr(BKE_cryptomatte_init_from_imbuf(ibuf));
   }
   BKE_image_release_ibuf(image, ibuf, nullptr);
   return session;
@@ -312,7 +311,7 @@ class BaseCryptoMatteOperation : public NodeOperation {
      * which is a 32-bit float. See the shader for more information. */
     output_pick.set_precision(ResultPrecision::Full);
     /* Inform viewers that the pick result should not be color managed. */
-    output_pick.meta_data.is_non_color_data = true;
+    output_pick.meta_data_for_write().is_non_color_data = true;
 
     if (this->context().use_gpu()) {
       this->compute_pick_gpu(layers);

@@ -97,7 +97,7 @@ class SEQUENCER_PT_sequencer_striptab_transform(Panel):
             Separator,
             OperatorEntry("sequencer.gap_remove", text="Remove Gap", icon="SEQ_REMOVE_GAPS", props={'all' : False}),
             OperatorEntry("sequencer.gap_remove", text="Remove Gap (All)", icon="SEQ_REMOVE_GAPS_ALL", props={'all' : True}),
-            OperatorEntry("sequencer.gap_insert", text="Inset Gap", icon="SEQ_INSERT_GAPS"),
+            OperatorEntry("sequencer.gap_insert", text="Insert Gap", icon="SEQ_INSERT_GAPS"),  # BFA - typo fixed, was "Inset Gap"
         )
 
         draw_entries(layout, context, entries)

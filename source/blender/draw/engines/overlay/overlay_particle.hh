@@ -109,7 +109,6 @@ class Particles : Overlay {
         sub.bind_texture("weight_tx", res.weight_ramp_tx);
         sub.push_constant("use_weight", show_weight_);
         sub.push_constant("use_grease_pencil", false);
-        sub.push_constant("skip_unselected", false);
         edit_edge_ps_ = &sub;
       }
     }
@@ -216,7 +215,7 @@ class Particles : Overlay {
       auto set_color = [&](PassMain::Sub &sub) {
         /* NOTE(fclem): Is color even useful in our modern context? */
         Material *ma = BKE_object_material_get_eval(ob, part->omat);
-        sub.push_constant("ucolor", float4(ma ? float3(&ma->r) : float3(0.6f), part->draw_size));
+        sub.push_constant("color", float4(ma ? float3(&ma->r) : float3(0.6f), part->draw_size));
       };
 
       Batch *geom = nullptr;
