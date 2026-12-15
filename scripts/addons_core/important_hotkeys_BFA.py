@@ -180,7 +180,7 @@ def draw_modetext(self, context, obj):
         for item, km in keymaps_SCULPT.keymap_items.items(): # all the items in the tuple
 
             if item == 'wm.radial_control':
-                # BFA - unified paint settings are per paint mode now, the keymap has tool_settings.<mode>.unified_paint_settings.* and tool_settings.<mode>.brush.use_unified_*
+                # BFA - unified paint settings are per paint mode now: tool_settings.<mode>.unified_paint_settings.*, and the loaded keymap has tool_settings.<mode>.brush.use_unified_* (keymap versioning moves it to the brush on load)
                 # ------------- Brush Size
                 if km.properties.data_path_primary == "tool_settings.sculpt.brush.size" and km.properties.data_path_secondary == "tool_settings.sculpt.unified_paint_settings.size" and km.properties.use_secondary == "tool_settings.sculpt.brush.use_unified_size" and km.properties.rotation_path == "tool_settings.sculpt.brush.tip_settings.angle" and km.properties.color_path == "tool_settings.sculpt.brush.cursor_color_add" and km.properties.image_id == "tool_settings.sculpt.brush":  # BFA - Blender deprecated texture_slot.angle, the keymap uses tip_settings.angle now
                     self.sculpt_brush_size = handle_keys(km, self.sculpt_brush_size)
@@ -228,7 +228,7 @@ def draw_modetext(self, context, obj):
 
 
             if item == 'wm.radial_control':
-                # BFA - unified paint settings are per paint mode now, the keymap has tool_settings.<mode>.unified_paint_settings.* and tool_settings.<mode>.brush.use_unified_*
+                # BFA - unified paint settings are per paint mode now: tool_settings.<mode>.unified_paint_settings.*, and the loaded keymap has tool_settings.<mode>.brush.use_unified_* (keymap versioning moves it to the brush on load)
                 # ------------- Brush Size
                 if km.properties.data_path_primary == "tool_settings.vertex_paint.brush.size" and km.properties.data_path_secondary == "tool_settings.vertex_paint.unified_paint_settings.size" and km.properties.use_secondary == "tool_settings.vertex_paint.brush.use_unified_size" and km.properties.rotation_path == "tool_settings.vertex_paint.brush.tip_settings.angle" and km.properties.color_path == "tool_settings.vertex_paint.brush.cursor_color_add" and km.properties.fill_color_path == "tool_settings.vertex_paint.brush.color" and km.properties.image_id == "tool_settings.vertex_paint.brush":  # BFA - Blender deprecated texture_slot.angle, the keymap uses tip_settings.angle now
                     self.vertexpaint_brush_size = handle_keys(km, self.vertexpaint_brush_size)
@@ -282,7 +282,7 @@ def draw_modetext(self, context, obj):
                 self.weightpaint_draw_gradient = handle_keys(km, self.weightpaint_draw_gradient)
 
             elif item == 'wm.radial_control':
-                # BFA - unified paint settings are per paint mode now, the keymap has tool_settings.<mode>.unified_paint_settings.* and tool_settings.<mode>.brush.use_unified_*
+                # BFA - unified paint settings are per paint mode now: tool_settings.<mode>.unified_paint_settings.*, and the loaded keymap has tool_settings.<mode>.brush.use_unified_* (keymap versioning moves it to the brush on load)
                 # ------------- Brush Size
                 if km.properties.data_path_primary == "tool_settings.weight_paint.brush.size" and km.properties.data_path_secondary == "tool_settings.weight_paint.unified_paint_settings.size" and km.properties.use_secondary == "tool_settings.weight_paint.brush.use_unified_size" and km.properties.rotation_path == "tool_settings.weight_paint.brush.tip_settings.angle" and km.properties.color_path == "tool_settings.weight_paint.brush.cursor_color_add" and km.properties.image_id == "tool_settings.weight_paint.brush":  # BFA - Blender deprecated texture_slot.angle, the keymap uses tip_settings.angle now
                     self.weightpaint_brush_size = handle_keys(km, self.weightpaint_brush_size)
@@ -316,7 +316,7 @@ def draw_modetext(self, context, obj):
 
 
             if item == 'wm.radial_control':
-                # BFA - unified paint settings are per paint mode now, the keymap has tool_settings.<mode>.unified_paint_settings.* and tool_settings.<mode>.brush.use_unified_*
+                # BFA - unified paint settings are per paint mode now: tool_settings.<mode>.unified_paint_settings.*, and the loaded keymap has tool_settings.<mode>.brush.use_unified_* (keymap versioning moves it to the brush on load)
                 # ------------- Brush Size
                 if km.properties.data_path_primary == "tool_settings.image_paint.brush.size" and km.properties.data_path_secondary == "tool_settings.image_paint.unified_paint_settings.size" and km.properties.use_secondary == "tool_settings.image_paint.brush.use_unified_size" and km.properties.rotation_path == "tool_settings.image_paint.brush.tip_settings.angle" and km.properties.color_path == "tool_settings.image_paint.brush.cursor_color_add" and km.properties.fill_color_path == "tool_settings.image_paint.brush.color" and km.properties.zoom_path == "space_data.zoom" and km.properties.image_id == "tool_settings.image_paint.brush" and km.properties.secondary_tex == True:  # BFA - Blender deprecated texture_slot.angle, the keymap uses tip_settings.angle now
                     self.texturepaint_brush_size = handle_keys(km, self.texturepaint_brush_size)
