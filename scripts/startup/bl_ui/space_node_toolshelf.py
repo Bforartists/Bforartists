@@ -1755,6 +1755,7 @@ class NODES_PT_toolshelf_gn_add_input_constant(bpy.types.Panel, NodePanel):
             OperatorEntry("FunctionNodeInputMenu",pad=13),
             OperatorEntry("GeometryNodeInputObject",pad=12),
             OperatorEntry("FunctionNodeInputRotation",pad=8),
+            OperatorEntry("GeometryNodeInputSound",pad=12),
             OperatorEntry("FunctionNodeInputString",pad=12),
             OperatorEntry("ShaderNodeValue",pad=12),
             OperatorEntry("FunctionNodeInputVector",pad=11),
@@ -3355,6 +3356,7 @@ class NODES_PT_toolshelf_gn_add_utilities_sound(bpy.types.Panel, NodePanel):
         # When adding a new node, test different padding amounts until the button text is left-aligned with the rest of the panel items.
         entries = (
             OperatorEntry("GeometryNodeSampleSoundFrequencies", pad=0),
+            OperatorEntry("GeometryNodeSoundInfo", pad=19),
         )
 
         self.draw_entries(context, layout, entries)

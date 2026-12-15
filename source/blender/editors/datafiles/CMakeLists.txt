@@ -1461,6 +1461,7 @@ if(WITH_BLENDER)
       node_side
       node_sky
       node_sortlist
+      node_sound_info
       node_spill
       node_sss
       node_stabilize2d

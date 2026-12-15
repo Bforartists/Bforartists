@@ -1784,7 +1784,7 @@ void RNA_def_nodes_geometry(BlenderRNA *brna)
   define("GeometryNode", "GeometryNodeInputSceneTime", nullptr, ICON_TIME);
   define("GeometryNode", "GeometryNodeInputShadeSmooth", nullptr, ICON_SHADING_SMOOTH);
   define("GeometryNode", "GeometryNodeInputShortestEdgePaths", nullptr, ICON_SELECT_SHORTESTPATH);
-  define("GeometryNode", "GeometryNodeInputSound", def_geo_input_sound, ICON_NONE); /* BFA - new upstream node, no icon yet */
+  define("GeometryNode", "GeometryNodeInputSound", def_geo_input_sound, ICON_FILE_SOUND); /* BFA - icon, the sound file like Input Image uses the image file */
   define("GeometryNode", "GeometryNodeInputSplineCyclic", nullptr, ICON_IS_SPLINE_CYCLIC);
   define("GeometryNode", "GeometryNodeInputSplineResolution", nullptr, ICON_SPLINE_RESOLUTION);
   define("GeometryNode", "GeometryNodeInputTangent", nullptr, ICON_CURVE_TANGENT);
@@ -1890,7 +1890,7 @@ void RNA_def_nodes_geometry(BlenderRNA *brna)
   define("GeometryNode", "GeometryNodeSimulationOutput", def_geo_simulation_output, ICON_TIME);
   define("GeometryNode", "GeometryNodeSortElements", nullptr, ICON_SORTSIZE);
   define("GeometryNode", "GeometryNodeSortList", nullptr, ICON_NODE_SORTLIST);
-  define("GeometryNode", "GeometryNodeSoundInfo", nullptr, ICON_NONE); /* BFA - new upstream node, no icon yet */
+  define("GeometryNode", "GeometryNodeSoundInfo", nullptr, ICON_NODE_SOUND_INFO); /*BFA - icon*/
   define("GeometryNode", "GeometryNodeSplineLength", nullptr, ICON_SPLINE_LENGTH);
   define("GeometryNode", "GeometryNodeSplineParameter", nullptr, ICON_CURVE_PARAMETER);
   define("GeometryNode", "GeometryNodeSplitEdges", nullptr, ICON_SPLITEDGE);
