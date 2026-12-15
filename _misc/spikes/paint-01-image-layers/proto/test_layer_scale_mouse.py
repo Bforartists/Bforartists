@@ -4,14 +4,16 @@
 """Round 12, C1: Scale (S, S X, S Y) of a layer rotated 30 degrees driven by REAL mouse events: the transform is started, a constraint
 key is pressed (X / Y), the mouse is moved away from the pivot and Enter confirms. The result (scale, rotation, centre of the placed
 layer) is compared with the exact value computed from the factor the operator ended with (`operators[-1].properties.value`), in
-the layer's OWN axes, Local and Global orientation (the same maths as test_scale_exactness.py: uniform f: scale * f, centre
-p + f (c - p); constrained along the layer axis u: scale_u * f, centre c + (f - 1) ((c - p) . u) u). During the constrained drag a
+the layer's OWN axes for Local (the same maths as test_scale_exactness.py: uniform f: scale * f, centre p + f (c - p); constrained
+along the layer axis u: scale_u * f, centre c + (f - 1) ((c - p) . u) u); for GLOBAL (round 14) the factor acts along the CANVAS axes:
+uniform is as above, S X / S Y of the rotated layer is a parallelogram that is baked into the box of its bounding rectangle (fix round 9),
+checked against the numpy mask. During the constrained drag a
 screenshot of the Image Editor is taken (tmp_ui\\shots\\scale_constraint_line.png, Local; ..._global.png). The Image Editor draws NO
 coloured constraint line (that is 3D View only); the screenshot shows the title "Scale: f along local X", a white dashed helper line from
 the pivot to the mouse with a double arrow, and the layer stretched live: the long axis of the stretched layer is fitted and compared
-with the layer's own axis (30 degrees, Local and Global).
-Not covered here (see the report): the side handles of the cage and the Scale tool's own gizmo handles; the corner handle is in
-test_layer_gizmo.py.
+with the layer's own axis (30 degrees, Local) or the parallelogram mask (Global).
+Not covered here: the side handles of the cage (test_global_scale_mouse.py, part B and C), the Scale tool's own gizmo handles
+(test_layer_transform_tools.py) and the corner handle (test_layer_gizmo.py).
     bforartists.exe --factory-startup --enable-event-simulate --python test_layer_scale_mouse.py   (env FLOAT=0|1)"""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -176,7 +178,7 @@ def gen():
                     dd = None if ang is None else min(abs(ang - want), 180 - abs(ang - want))
                     # No coloured constraint axis line is drawn by the Image Editor transform (3D View only): what is drawn is the title
                     # "Scale: f along local X", the white dashed helper line from the pivot to the MOUSE with a double arrow, and the layer stretched
-                    # live. The stretch lies along the layer's own axis, in Local and in Global orientation (scale acts in the layer's axes).
+                    # live. The stretch lies along the layer's own axis (Local only: Global stretches along the canvas axis, handled in the branch above).
                     T.check("%s, S X (mid drag screenshot %s): the live preview is stretched along the layer's own X axis: long axis %s deg (%d bright px) = %.2f deg of the same "
                             "rectangle clipped to the canvas (own axis 30 deg)" % (orient, name, None if ang is None else round(ang, 2), n, want), dd is not None and dd < 1.5)
             p = s0["c"]
@@ -195,7 +197,9 @@ def gen():
                 # factor the operator ended with, compared with the numpy mask (IoU), not only "applied"
                 g_ = np.array([f if kind == 'X' else 1.0, f if kind == 'Y' else 1.0])
                 M0_ = np.array([[math.cos(s0["r"]), -math.sin(s0["r"])], [math.sin(s0["r"]), math.cos(s0["r"])]]) @ np.diag([s0["sx"], s0["sy"]])
-                got_ = pix(bpy.data.images[tag].bfa_layers.layers[1].image)[..., 3] > 0.5
+                lb_ = bpy.data.images[tag].bfa_layers.layers[1]
+                # fix round 9 item 5: the baked layer is the box image at its offset: put it on a canvas sized plane first
+                got_ = place(pix(lb_.image), int(round(lb_.offset[0])), int(round(lb_.offset[1])), CW, CH)[..., 3] > 0.5
                 yy_, xx_ = np.mgrid[0:got_.shape[0], 0:got_.shape[1]]
                 q_ = np.linalg.inv(np.diag(g_) @ M0_) @ np.stack([xx_.ravel() + 0.5 - s0["c"][0], yy_.ravel() + 0.5 - s0["c"][1]], 0)
                 exp_ = ((np.abs(q_[0]) <= TW / 2) & (np.abs(q_[1]) <= TH / 2)).reshape(got_.shape)

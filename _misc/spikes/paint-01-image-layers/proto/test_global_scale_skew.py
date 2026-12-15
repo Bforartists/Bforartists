@@ -121,6 +121,31 @@ def layer_px(tag, i=1):
     return pix(bpy.data.images[tag].bfa_layers.layers[i].image).copy()
 
 
+def layer_pic(tag, i=1):
+    """The layer alone on the canvas, as the stack places it now (fix round 9 item 5: a baked skewed layer is a box image with an offset, not a
+    canvas sized image any more): numpy resampling with the stored placement."""
+    l = bpy.data.images[tag].bfa_layers.layers[i]
+    return place_transformed(pix(l.image).astype(np.float64), l.offset[0], l.offset[1], l.scale[0], l.rotation, CW, CH, FLT, sy=l.scale[1])
+
+
+def box_of_parallelogram(M, c, lw=TW, lh=TH):
+    """The image the skew bake must make: bounding box of the parallelogram, rounded outwards (as the C++ does, 1e-3 px of slack)."""
+    cs = corners_of(M, c, lw, lh)
+    lo = np.floor(cs.min(0) + 1e-3)
+    hi = np.ceil(cs.max(0) - 1e-3)
+    return lo, (int(hi[0] - lo[0]), int(hi[1] - lo[1]))
+
+
+def is_box_bake(tag, M, c, i=1):
+    """True when layer i of `tag` is the bake of the parallelogram M about c: plain placement (scale 1, rotation 0), the image is the box
+    of the parallelogram and its offset is the box corner. Returns (ok, detail)."""
+    l = bpy.data.images[tag].bfa_layers.layers[i]
+    lo, size = box_of_parallelogram(M, c)
+    ok = (l.scale[0] == 1 and l.scale[1] == 1 and l.rotation == 0 and tuple(l.image.size) == size
+          and abs(l.offset[0] - lo[0]) < 1e-3 and abs(l.offset[1] - lo[1]) < 1e-3)
+    return ok, (tuple(l.scale), l.rotation, tuple(l.image.size), size, tuple(l.offset), tuple(lo))
+
+
 def expected_layer_picture(orig_px, lw, lh, M, c):
     """The layer alone on the canvas (storage convention), placed by the 2x2 matrix M about the centre c (numpy reference)."""
     rot, sx, sy, sh = qr_parts(M)
@@ -136,7 +161,7 @@ def picture_ok(got, exp):
 
 
 def case_state(tag):
-    return dict(v=val(tag), px=layer_px(tag), img=val(tag)["name"])
+    return dict(v=val(tag), px=layer_px(tag), pic=layer_pic(tag), img=val(tag)["name"])
 
 
 def run_resize(g, pivot_kind, axis=(True, True, False)):
@@ -215,11 +240,11 @@ def part2():
                 Mn = np.diag(g) @ s0["v"]["M"]
                 cn = p + g * (s0["v"]["c"] - p) if pivot != 'INDIVIDUAL_ORIGINS' else c0
                 exp = expected_layer_picture(s0["px"], TW, TH, Mn, cn)
-                ok, bad, mean, mx = picture_ok(s1["px"], exp)
+                ok, bad, mean, mx = picture_ok(s1["pic"], exp)
                 T.check("2: %s: the layer is applied: its picture = numpy resampling with diag(g) * M (%d px off, mean %.5f, max %.3f)" % (lab, bad, mean, mx), ok and h(s1["px"]) != h(s0["px"]))
                 v = s1["v"]
-                T.check("2: %s: placement is the plain one afterwards (offset 0, scale 1, rotation 0, canvas size image)" % lab,
-                        np.allclose(v["c"], [CW / 2, CH / 2], atol=1e-4) and v["sx"] == 1 and v["sy"] == 1 and v["r"] == 0 and v["size"] == (CW, CH), (v["c"], v["sx"], v["sy"], v["r"], v["size"]))
+                okb, detail = is_box_bake(t2, Mn, cn)
+                T.check("2: %s: placement is the plain one afterwards (scale 1, rotation 0) and the image is the bounding box of the parallelogram at its place (nothing cut by the canvas)" % lab, okb, detail)
                 grp = bpy.data.images[t2]["bfa_paint"]["layers"]["L001"]
                 T.check("2: %s: nothing sheared is stored (no shear key; the placement is plain again so the version is %d, it was %d with the non-uniform scale)" % (lab, bpy.data.images[t2]["bfa_paint"]["version"], root0), "shear" not in grp and bpy.data.images[t2]["bfa_paint"]["version"] == 1)
                 refresh()
@@ -234,7 +259,7 @@ def part2():
                 redo()
                 yield 0.3
                 s3 = case_state(t2)
-                T.check("2: %s: redo gives the same baked pixels" % lab, h(s3["px"]) == h(s1["px"]) and s3["v"]["size"] == (CW, CH))
+                T.check("2: %s: redo gives the same baked pixels" % lab, h(s3["px"]) == h(s1["px"]) and s3["v"]["size"] == s1["v"]["size"])
                 for im in [i for i in bpy.data.images if i.name.startswith(t2) or i.name.startswith("." + t2)]:
                     bpy.data.images.remove(im)
     bpy.context.scene.bfa_layer_auto_apply = False
@@ -269,7 +294,7 @@ def part3():
     T.check("3: the F9 result equals a fresh transform with the new value from the original pixels (pixels identical: %s, size %s)" % (h(sA["px"]) == h(sB["px"]), sA["v"]["size"]),
             h(sA["px"]) == h(sB["px"]) and h(sA["px"]) != h(p1) and sA["v"]["size"] == sB["v"]["size"])
     exp = expected_layer_picture(s0["px"], TW, TH, np.diag(g2) @ s0["v"]["M"], s0["v"]["c"])
-    ok, bad, mean, mx = picture_ok(sB["px"], exp)
+    ok, bad, mean, mx = picture_ok(sB["pic"], exp)
     T.check("3: and it equals the numpy resampling of the ORIGINAL pixels with the new factors (%d px off, mean %.5f)" % (bad, mean), ok)
     undo()
     yield 0.3
@@ -296,7 +321,7 @@ def part4():
     gx = 1.6
     r, err = xf(bpy.ops.transform.resize, value=(gx, 1.0, 1.0), constraint_axis=(True, False, False), orient_type='GLOBAL')
     T.check("4: Global S X on three layers of different rotations runs (%s)" % r, r == "{'FINISHED'}", err)
-    S1 = [dict(v=val(t, i), px=layer_px(t, i)) for i in (1, 2, 3)]
+    S1 = [dict(v=val(t, i), px=layer_px(t, i), pic=layer_pic(t, i)) for i in (1, 2, 3)]
     # layer 1 (rotation 0): fits, the pixels are untouched
     want = P + (corners_of(S0[0]["v"]["M"], S0[0]["v"]["c"]) - P) * np.array([gx, 1.0])
     e = float(np.abs(corners_of(S1[0]["v"]["M"], S1[0]["v"]["c"]) - want).max())
@@ -305,8 +330,9 @@ def part4():
         s0, s1 = S0[k], S1[k]
         Mn = np.diag([gx, 1.0]) @ s0["v"]["M"]
         cn = P + (s0["v"]["c"] - P) * np.array([gx, 1.0])
-        ok, bad, mean, mx = picture_ok(s1["px"], expected_layer_picture(s0["px"], TW, TH, Mn, cn))
-        T.check("4: rotated layer %d is applied, its picture = numpy resampling with diag(gx, 1) * M (%d px off, mean %.5f)" % (k + 1, bad, mean), ok and s1["v"]["size"] == (CW, CH) and s1["v"]["r"] == 0)
+        ok, bad, mean, mx = picture_ok(s1["pic"], expected_layer_picture(s0["px"], TW, TH, Mn, cn))
+        okb, detail = is_box_bake(t, Mn, cn, i=k + 1)
+        T.check("4: rotated layer %d is applied into the box of its parallelogram, its picture = numpy resampling with diag(gx, 1) * M (%d px off, mean %.5f)" % (k + 1, bad, mean), ok and okb and s1["v"]["r"] == 0, detail)
     T.check("4: ONE visible undo step for the three layers (%d, %s)" % (depth(), names()[-3:]), depth() == 1)
     undo()
     yield 0.4
@@ -322,9 +348,23 @@ def part4():
     LY[2].locked = True
     S0 = [dict(v=val(t, i), px=layer_px(t, i)) for i in (1, 2, 3)]
     xf(bpy.ops.transform.resize, value=(gx, 1.0, 1.0), constraint_axis=(True, False, False), orient_type='GLOBAL')
-    S1 = [dict(v=val(t, i), px=layer_px(t, i)) for i in (1, 2, 3)]
+    S1 = [dict(v=val(t, i), px=layer_px(t, i), pic=layer_pic(t, i)) for i in (1, 2, 3)]
     T.check("4: a locked layer is not transformed and not baked", h(S1[1]["px"]) == h(S0[1]["px"]) and np.array_equal(S1[1]["v"]["M"], S0[1]["v"]["M"]) and S1[1]["v"]["size"] == (TW, TH))
-    T.check("4: the unlocked rotated layer was baked, the pivot is the box of the layers that move", S1[2]["v"]["size"] == (CW, CH))
+    # fix round 9 item 7: the pivot IS asserted. The pivot of Bounding Box Center is the box of the layers that MOVE (1 and 3), not of all
+    # three: the locked layer 2 is left out. Both layers are checked against the numpy result about that pivot, and the picture of the
+    # baked one must NOT match the result about the pivot of all three layers (the two pivots differ, so the check can tell them apart).
+    pts_m = np.concatenate([corners_of(S0[k]["v"]["M"], S0[k]["v"]["c"]) for k in (0, 2)])
+    P_m = np.array([(pts_m[:, 0].min() + pts_m[:, 0].max()) / 2, (pts_m[:, 1].min() + pts_m[:, 1].max()) / 2])
+    pts_a = np.concatenate([corners_of(S0[k]["v"]["M"], S0[k]["v"]["c"]) for k in (0, 1, 2)])
+    P_a = np.array([(pts_a[:, 0].min() + pts_a[:, 0].max()) / 2, (pts_a[:, 1].min() + pts_a[:, 1].max()) / 2])
+    g_ = np.array([gx, 1.0])
+    T.check("4: the two pivots differ (box of the moving layers %s, box of all three %s): the pivot check can tell them apart" % (np.round(P_m, 2), np.round(P_a, 2)), float(np.abs(P_m - P_a).max()) > 3.0)
+    e1 = float(np.abs(corners_of(S1[0]["v"]["M"], S1[0]["v"]["c"]) - (P_m + (corners_of(S0[0]["v"]["M"], S0[0]["v"]["c"]) - P_m) * g_)).max())
+    T.check("4: locked layer 2: the unrotated layer 1 scaled about the box of the MOVING layers (corner err %.5f px < 2e-3)" % e1, e1 < 2e-3)
+    ok_m, bad_m, mean_m, _mx = picture_ok(S1[2]["pic"], expected_layer_picture(S0[2]["px"], TW, TH, np.diag(g_) @ S0[2]["v"]["M"], P_m + (S0[2]["v"]["c"] - P_m) * g_))
+    ok_a, bad_a, mean_a, _mx = picture_ok(S1[2]["pic"], expected_layer_picture(S0[2]["px"], TW, TH, np.diag(g_) @ S0[2]["v"]["M"], P_a + (S0[2]["v"]["c"] - P_a) * g_))
+    T.check("4: locked layer 2: the baked layer 3 equals the numpy result about the box of the moving layers (%d px off) and NOT the one about all three (%d px off)" % (bad_m, bad_a), ok_m and not ok_a)
+    T.check("4: the unlocked rotated layer was baked (image %s, no longer the layer size %s), the pivot is the box of the layers that move" % (S1[2]["v"]["size"], (TW, TH)), S1[2]["v"]["size"] != (TW, TH) and S1[2]["v"]["r"] == 0)
     undo()
     yield 0.4
     LY[2].locked = False
@@ -387,6 +427,71 @@ def part5():
     T.check("5: shear removed: the flat is the plain one again (%d px off)" % n, n == 0)
 
 
+def part6():
+    """Fix round 9 item 4: the skew tolerance is 0.05 px of corner displacement. A layer with a rotation of 1.7e-5 rad scaled by 2 along
+    the canvas X has a shear of about 1.5 * 1.7e-5, which moves a corner of the 90 px high layer by about 1e-3 px: not a parallelogram
+    any more, so NOT baked (the old tolerance, 2e-3 px of the whole height, baked it)."""
+    t = "g6"
+    make(t)
+    yield 0.2
+    set_pivot('BOUNDING_BOX_CENTER')
+    eps = 1.7e-5
+    put(t, np.array([130.0, 95.0]), eps, 1.0, 1.0)
+    bpy.data.images[t].bfa_layers.active_index = 1
+    undo_push("set-up of g6")
+    yield 0.2
+    s0 = case_state(t)
+    r, err = xf(bpy.ops.transform.resize, value=(2.0, 1.0, 1.0), constraint_axis=(True, False, False), orient_type='GLOBAL')
+    s1 = case_state(t)
+    T.check("6: Global S X 2 on a layer rotated %.1e rad runs (%s)" % (eps, r), r == "{'FINISHED'}", err)
+    T.check("6: it is NOT baked: the layer image is the same one, size %s, pixels untouched" % (s1["v"]["size"],), s1["v"]["size"] == (TW, TH) and s1["img"] == s0["img"] and h(s1["px"]) == h(s0["px"]))
+    T.check("6: the placement took the scale: X %.5f (2), Y %.5f (1), rotation %.3e (about %.3e)" % (s1["v"]["sx"], s1["v"]["sy"], s1["v"]["r"], eps / 2),
+            abs(s1["v"]["sx"] - 2.0) < 1e-3 and abs(s1["v"]["sy"] - 1.0) < 1e-4 and abs(s1["v"]["r"] - eps / 2) < 1e-6)
+    want = s0["v"]["c"] + (corners_of(s0["v"]["M"], s0["v"]["c"]) - s0["v"]["c"]) * np.array([2.0, 1.0])
+    e = float(np.abs(corners_of(s1["v"]["M"], s1["v"]["c"]) - want).max())
+    T.check("6: every corner is where diag(2, 1) puts it, within the tolerance (%.5f px < 0.05)" % e, e < 0.05)
+    undo()
+    yield 0.3
+
+
+def part7():
+    """Fix round 9 item 7: a skewing Global scale of a layer that CANNOT be applied (an 8-bit layer in a float painting): the layer goes back
+    to its values from before the transform, nothing is stored, the image stays, no crash. (Warning text: Global scale: the skewed layer
+    could not be applied, it keeps its size from before.)"""
+    t = "g7"
+    flat = make_img(t, CW, CH, flt=True)
+    set_pix(flat, np.zeros((CH, CW, 4), np.float32))
+    base = make_img(".%s.base" % t, CW, CH, flt=True)
+    set_pix(base, np.ones((CH, CW, 4), np.float32) * 0.5)
+    top = make_img(".%s.top" % t, TW, TH, flt=False)
+    set_pix(top, random_layer(TW, TH, 5, hole=0.3, alpha=1.0) if not FLT else np.ones((TH, TW, 4), np.float32) * 0.6)
+    for im in (flat, base):
+        im.alpha_mode = 'PREMUL'
+    flat["bfa_paint"] = {"version": 1, "active": 1, "count": 2, "layers": {
+        "L000": {"image": base, "name": "base", "visible": 1, "opacity": 1.0, "blend": 0, "locked": 0, "reference": 0},
+        "L001": {"image": top, "name": "top", "visible": 1, "opacity": 1.0, "blend": 0, "locked": 0, "reference": 0,
+                 "offset_x": 60.0, "offset_y": 40.0, "scale": 1.0, "rotation": 0.5}}}
+    flat.use_fake_user = True
+    S["space"].image = flat
+    set_pivot('BOUNDING_BOX_CENTER')
+    undo_push("set-up of g7")
+    yield 0.3
+    l = flat.bfa_layers.layers[1]
+    T.check("7: the set-up is an 8-bit layer in a float painting", (not l.image.is_float) and flat.is_float, (l.image.is_float, flat.is_float))
+    flat.bfa_layers.active_index = 1
+    before = (tuple(l.offset), tuple(l.scale), l.rotation, l.image.name, tuple(l.image.size))
+    px0 = pix(l.image).copy()
+    r, err = xf(bpy.ops.transform.resize, value=(1.7, 1.0, 1.0), constraint_axis=(True, False, False), orient_type='GLOBAL')
+    yield 0.3
+    l = bpy.data.images[t].bfa_layers.layers[1]
+    after = (tuple(l.offset), tuple(l.scale), l.rotation, l.image.name, tuple(l.image.size))
+    T.check("7: Global S X 1.7 of the rotated 8-bit layer in a float painting runs (%s) and keeps the layer as it was: values, image, pixels (before %s, after %s)" % (r, before, after),
+            r == "{'FINISHED'}" and before == after and np.array_equal(pix(l.image), px0), err)
+    T.check("7: nothing sheared is stored", all("shear" not in bpy.data.images[t]["bfa_paint"]["layers"]["L%03d" % i] for i in range(2)))
+    undo()
+    yield 0.3
+
+
 def gen():
     import bfa_paint_layers_spike as addon
     try:
@@ -397,7 +502,7 @@ def gen():
     setup_editor('VIEW', ui=False)
     bpy.context.scene.bfa_layer_auto_apply = False
     yield 0.5
-    for fn in (part1, part2, part3, part4, part5):
+    for fn in (part1, part2, part3, part4, part5, part6, part7):
         yield from fn()
 
 

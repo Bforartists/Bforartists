@@ -65,6 +65,23 @@ def val(tag):
     return dict(c=c, sx=l.scale[0], sy=l.scale[1], r=l.rotation, M=Mx(l.rotation, 0.0, l.scale[0], l.scale[1]))
 
 
+def baked_mask(layer):
+    """Fix round 9 item 5: a baked skewed layer is an image of the box of its parallelogram placed by the offset (scale 1, rotation 0). Its
+    opaque pixels on a canvas sized plane (what the old canvas sized bake held, without the crop)."""
+    px = pix(layer.image)
+    full = place(px, int(round(layer.offset[0])), int(round(layer.offset[1])), CW, CH)
+    return full[..., 3] > 0.5
+
+
+def box_bake_ok(layer, M, c, lw=TW, lh=TH):
+    """True when `layer` is the bake of the parallelogram M about c: plain placement and the image is its bounding box, rounded outwards."""
+    q = np.array([[-lw / 2, -lh / 2], [lw / 2, -lh / 2], [lw / 2, lh / 2], [-lw / 2, lh / 2]])
+    cs = c + q @ M.T
+    lo, hi = np.floor(cs.min(0) + 1e-3), np.ceil(cs.max(0) - 1e-3)
+    return (layer.scale[0] == 1 and layer.scale[1] == 1 and layer.rotation == 0 and tuple(layer.image.size) == (int(hi[0] - lo[0]), int(hi[1] - lo[1]))
+            and abs(layer.offset[0] - lo[0]) < 1e-3 and abs(layer.offset[1] - lo[1]) < 1e-3)
+
+
 def zoom_of():
     z = S["space"].zoom
     return float(z[0]) if hasattr(z, "__len__") else float(z)
@@ -211,12 +228,11 @@ def part_a():
     v1 = val(tag)
     Mn = np.diag([f, 1.0]) @ v0["M"]
     l1 = bpy.data.images[tag].bfa_layers.layers[1]
-    px = pix(l1.image)
-    opaque = px[..., 3] > 0.5
+    opaque = baked_mask(l1)
     exp_mask_full = expected_mask(Mn, v0["c"], 1.0)
     T.log("INFO S X Global: factor value %s, after: image %s, rotation %.4f, scale (%.4f, %.4f)" % (tuple(round(x, 4) for x in fv), tuple(l1.image.size), v1["r"], v1["sx"], v1["sy"]))
-    T.check("A: S X by mouse, Global, layer rotated 30 degrees (factor %.4f > 1.2): the layer is applied: canvas size image %s, plain placement (rotation %.4f, scale %.3f, %.3f)" % (f, tuple(l1.image.size), v1["r"], v1["sx"], v1["sy"]),
-            f > 1.2 and tuple(l1.image.size) == (CW, CH) and v1["r"] == 0 and v1["sx"] == 1 and v1["sy"] == 1)
+    T.check("A: S X by mouse, Global, layer rotated 30 degrees (factor %.4f > 1.2): the layer is applied into the box of its parallelogram: image %s, plain placement (rotation %.4f, scale %.3f, %.3f)" % (f, tuple(l1.image.size), v1["r"], v1["sx"], v1["sy"]),
+            f > 1.2 and box_bake_ok(l1, Mn, v0["c"]) and v1["r"] == 0 and v1["sx"] == 1 and v1["sy"] == 1)
     ii = iou(opaque, exp_mask_full[:opaque.shape[0], :opaque.shape[1]])
     T.check("A: the baked picture is the parallelogram diag(f, 1) * M of the numpy reference (IoU %.4f > 0.985)" % ii, ii > 0.985)
     # the preview during the drag
@@ -276,17 +292,21 @@ def part_b():
     yield 0.5
     v1 = val(tag)
     l1 = bpy.data.images[tag].bfa_layers.layers[1]
-    px = pix(l1.image)
-    opaque = px[..., 3] > 0.5
+    opaque = baked_mask(l1)
     # the factor the drag really had: the width of the baked parallelogram over the width of the box before
     ys, xs = np.nonzero(opaque)
     g = float(xs.max() + 1 - xs.min()) / (x1 - x0)
+    # fix round 9 item 7: the factor the MOUSE asked for, from the drag geometry (the grabbed edge moved by the mouse travel in canvas pixels), compared TIGHTLY:
+    # within 4 percent of the CHANGE (g - 1) plus the one pixel rounding of the baked width (the bake rounds the box outwards)
+    exp_g0 = (x1 - x0 + (path[-1][0] - path[0][0]) / z) / (x1 - x0)
+    T.log("INFO B right handle: exp_g from the first drag point %.4f, from the press %.4f, measured %.4f, box width %.2f px" % (exp_g, exp_g0, g, x1 - x0))
     exp_mask = expected_mask(np.diag([g, 1.0]) @ v0["M"], np.array([x0 + g * (v0["c"][0] - x0), v0["c"][1]]), 1.0)
     ii = iou(opaque, exp_mask[:opaque.shape[0], :opaque.shape[1]])
     T.log("INFO cage side handle Global: baked width factor %.4f (mouse says %.4f), image %s" % (g, exp_g, tuple(l1.image.size)))
-    T.check("B: after the release the layer is applied (canvas size image %s, plain placement) and its picture is the parallelogram of factor %.4f (IoU %.4f > 0.985)" % (tuple(l1.image.size), g, ii),
-            tuple(l1.image.size) == (CW, CH) and v1["r"] == 0 and v1["sx"] == 1 and ii > 0.985)
-    T.check("B: the factor %.4f is the width ratio of the mouse drag %.4f (within 0.03)" % (g, exp_g), abs(g - exp_g) < 0.03)
+    T.check("B: after the release the layer is applied (image %s, plain placement) and its picture is the parallelogram of factor %.4f (IoU %.4f > 0.985)" % (tuple(l1.image.size), g, ii),
+            v1["r"] == 0 and v1["sx"] == 1 and ii > 0.985 and tuple(l1.image.size) != (TW, TH))
+    tol_b = 0.04 * abs(exp_g - 1.0) + 1.0 / (x1 - x0)
+    T.check("B: the factor %.4f is the width ratio of the mouse drag %.4f within %.4f (4 percent of the change %.4f + 1 px rounding)" % (g, exp_g, tol_b, exp_g - 1.0), abs(g - exp_g) < tol_b)
     a, n = undo_pos()
     T.check("B: ONE visible user step for the drag (active step %d -> %d)" % (a_before, a), a == a_before + 1)
     undo()
@@ -299,12 +319,16 @@ def part_b():
     path = jump_first(steps_(mid_t, (mid_t[0], mid_t[1] + 90), 10))
     yield from gdrag(path, pause_at=len(path) // 2, pause=PAUSE)
     l2 = bpy.data.images[tag].bfa_layers.layers[1]
-    opaque = pix(l2.image)[..., 3] > 0.5
+    opaque = baked_mask(l2)
     ys, xs = np.nonzero(opaque)
     gy = float(ys.max() + 1 - ys.min()) / (y1 - y0)
+    k2 = start_index(path)
+    exp_gy = (y1 - y0 + (path[-1][1] - path[k2][1]) / z) / (y1 - y0)
     exp_mask = expected_mask(np.diag([1.0, gy]) @ v0["M"], np.array([v0["c"][0], y0 + gy * (v0["c"][1] - y0)]), 1.0)
     ii = iou(opaque, exp_mask[:opaque.shape[0], :opaque.shape[1]])
-    T.check("B: top side handle dragged up: applied, the picture is the parallelogram of factor %.4f (IoU %.4f > 0.985)" % (gy, ii), gy > 1.05 and tuple(l2.image.size) == (CW, CH) and ii > 0.985)
+    T.check("B: top side handle dragged up: applied, the picture is the parallelogram of factor %.4f (IoU %.4f > 0.985)" % (gy, ii), gy > 1.05 and tuple(l2.image.size) != (TW, TH) and ii > 0.985)
+    tol_t = 0.04 * abs(exp_gy - 1.0) + 1.0 / (y1 - y0)
+    T.check("B: top handle: the factor %.4f is the height ratio of the mouse drag %.4f within %.4f (4 percent of the change %.4f + 1 px rounding)" % (gy, exp_gy, tol_t, exp_gy - 1.0), abs(gy - exp_gy) < tol_t)
     undo()
     yield 0.3
 
@@ -355,7 +379,7 @@ def part_c1():
     exp_gx = 1.0 + (path[-1][0] - path[k][0]) / z / (x1 - x0)
     exp_gy = 1.0 + (path[-1][1] - path[k][1]) / z / (y1 - y0)
     l1 = bpy.data.images[tag].bfa_layers.layers[1]
-    opaque = pix(l1.image)[..., 3] > 0.5
+    opaque = baked_mask(l1)
     ys, xs = np.nonzero(opaque)
     gx = float(xs.max() + 1 - xs.min()) / (x1 - x0)
     gy = float(ys.max() + 1 - ys.min()) / (y1 - y0)
@@ -365,7 +389,7 @@ def part_c1():
     ii = iou(opaque, mask_of(Mn, cn, TW, TH)[:opaque.shape[0], :opaque.shape[1]])
     T.check("C1: Global corner handle with a %.1f s pause in the drag (no crash): applied (image %s), factors (%.4f, %.4f) = mouse (%.4f, %.4f) within 0.03, picture is diag(mouse g) * M (IoU %.4f > 0.98)" % (
         PAUSE, tuple(l1.image.size), gx, gy, exp_gx, exp_gy, ii),
-        tuple(l1.image.size) == (CW, CH) and abs(gx - exp_gx) < 0.03 and abs(gy - exp_gy) < 0.03 and ii > 0.98)
+        tuple(l1.image.size) != (TW, TH) and l1.scale[0] == 1 and l1.rotation == 0 and abs(gx - exp_gx) < 0.03 and abs(gy - exp_gy) < 0.03 and ii > 0.98)
     a, _n = undo_pos()
     T.check("C1: ONE visible user step (%d -> %d)" % (a_before, a), a == a_before + 1)
     undo()
@@ -469,7 +493,7 @@ def part_c3():
     yield from gdrag(path, pause_at=len(path) // 2, pause=PAUSE)
     exp_g = 1.0 + (path[-1][0] - path[k][0]) / z / (bx1 - bx0)
     a1, b1 = lv(1), lv(2)
-    opaque = pix(bpy.data.images[tag].bfa_layers.layers[1].image)[..., 3] > 0.5
+    opaque = baked_mask(bpy.data.images[tag].bfa_layers.layers[1])
     ys, xs = np.nonzero(opaque)
     ca = a0["c"]
     # the rotated layer: its box width grows by g
@@ -479,7 +503,7 @@ def part_c3():
     cn = np.array([bx0 + g * (ca[0] - bx0), ca[1]])
     ii = iou(opaque, mask_of(Mn, cn, 80, 60)[:opaque.shape[0], :opaque.shape[1]])
     T.check("C3: Global side handle of two layers with a %.1f s pause in the drag (no crash): the rotated layer A is applied (image %s), width factor %.4f = mouse %.4f within 0.03, picture is diag(g, 1) * M (IoU %.4f > 0.985)" % (
-        PAUSE, a1["size"], g, exp_g, ii), a1["size"] == (CW, CH) and abs(g - exp_g) < 0.03 and ii > 0.985)
+        PAUSE, a1["size"], g, exp_g, ii), a1["size"] != (80, 60) and abs(g - exp_g) < 0.03 and ii > 0.985)
     T.check("C3: the unrotated layer B fits: values only (image %s unchanged), scale X %.4f = mouse factor %.4f within 0.03, scale Y %.4f unchanged, centre x %.2f = box left + g * (cx - left) = %.2f" % (
         b1["size"], b1["sx"], exp_g, b1["sy"], b1["c"][0], bx0 + exp_g * (b0["c"][0] - bx0)),
         b1["size"] == (60, 40) and abs(b1["sx"] - exp_g) < 0.03 and b1["sy"] == b0["sy"] and abs(b1["c"][0] - (bx0 + b1["sx"] * 1.0 * (b0["c"][0] - bx0))) < 0.5)

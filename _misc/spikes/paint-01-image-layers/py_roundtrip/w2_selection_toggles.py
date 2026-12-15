@@ -152,41 +152,48 @@ def gen():
     yield 0.2
     yield from mclick(xs["locked"], ys[1])
     T.check("mixed selection: the clicked row's NEW state (locked) is given to all selected", flags(flat, "locked") == [0, 1, 1, 1, 0], flags(flat, "locked"))
-    # ---- round 14: the Reference column is a two state toggle that follows the SAME rule as the eye and the lock
-    for l in F().bfa_layers.layers:
-        l.locked = False
+    # ---- fix round 9 item 10 (user decision): the Reference column acts on the CLICKED layer ONLY, also on a selected row (the eye and the lock above
+    # keep sharing the selection). Off unlocks that one layer, on leaves the lock alone. Three selected layers with mixed states:
+    # row 1: reference off, locked, visible   row 2: reference off, unlocked, hidden   row 3: reference ON, locked, visible
+    L = F().bfa_layers.layers
+    for i, (r_, lk, vs) in enumerate([(0, 0, 1), (0, 1, 1), (0, 0, 0), (1, 1, 1), (0, 0, 1)]):
+        L[i].reference, L[i].locked, L[i].visible = bool(r_), bool(lk), bool(vs)
     select([1, 2, 3], 3)
-    yield 0.3
+    undo_push("mixed states for the reference click")
+    yield 0.4
+
+    def snap():
+        return [(flags(flat, "reference")[i], flags(flat, "locked")[i], flags(flat, "visible")[i]) for i in range(5)]
+
+    def sel_rows():
+        return [i for i, l in enumerate(F().bfa_layers.layers) if l.select or i == F().bfa_layers.active_index]
+    s0 = snap()
+    T.check("set-up: three selected rows with mixed states (%s)" % s0, s0 == [(0, 0, 1), (0, 1, 1), (0, 0, 0), (1, 1, 1), (0, 0, 1)] and sel_rows() == [1, 2, 3])
     d0 = depth()
     yield from mclick(xs["reference"], ys[2])
-    T.check("reference on selected row 2: layers 1, 2, 3 are reference, 0 and 4 are not (%s)" % flags(flat, "reference"), flags(flat, "reference") == [0, 1, 1, 1, 0], flags(flat, "reference"))
-    T.check("... in ONE undo step (%d -> %d)" % (d0, depth()), depth() - d0 == 1)
-    T.check("... and the selection is still rows 1, 2, 3", [i for i, l in enumerate(F().bfa_layers.layers) if l.select or i == F().bfa_layers.active_index] == [1, 2, 3])
+    s1 = snap()
+    T.check("reference ON on selected row 2: ONLY row 2 changed, its lock and visibility too stay (%s)" % s1, s1 == [s0[0], s0[1], (1, 0, 0), s0[3], s0[4]])
+    T.check("the other two selected rows are bit for bit unchanged (reference, lock, visibility)", s1[1] == s0[1] and s1[3] == s0[3])
+    T.check("... in ONE undo step (%d -> %d), selection and active layer unchanged (%s, active %d)" % (d0, depth(), sel_rows(), F().bfa_layers.active_index),
+            depth() - d0 == 1 and sel_rows() == [1, 2, 3] and F().bfa_layers.active_index == 3)
     undo(); yield 0.4
-    T.check("undo: no reference layer", flags(flat, "reference") == [0] * 5, flags(flat, "reference"))
+    T.check("undo restores the three rows exactly", snap() == s0, snap())
     redo(); yield 0.4
-    T.check("redo: the three are reference again", flags(flat, "reference") == [0, 1, 1, 1, 0], flags(flat, "reference"))
-    yield from mclick(xs["reference"], ys[2])
-    T.check("a second click on the same button turns the three off", flags(flat, "reference") == [0] * 5, flags(flat, "reference"))
+    T.check("redo applies it again", snap() == s1, snap())
+    # Reference OFF on the selected, locked reference row 3: that layer only is unlocked
+    yield from mclick(xs["reference"], ys[3])
+    s2 = snap()
+    T.check("reference OFF on selected row 3 (was reference + locked): row 3 is a normal, UNLOCKED layer, rows 1 and 2 unchanged (%s)" % s2,
+            s2 == [s1[0], s1[1], s1[2], (0, 0, 1), s1[4]])
+    undo(); yield 0.4
+    T.check("undo of the OFF click restores row 3 (reference + locked) and leaves the others", snap() == s1, snap())
+    redo(); yield 0.4
+    T.check("redo of the OFF click", snap() == s2, snap())
+    # a row that is NOT selected: the same, only that row
     yield from mclick(xs["reference"], ys[4])
-    T.check("reference on the not selected row 4: only row 4 changes (%s)" % flags(flat, "reference"), flags(flat, "reference") == [0, 0, 0, 0, 1], flags(flat, "reference"))
+    T.check("reference ON on the not selected row 4: only row 4 changes (%s)" % snap(), snap() == [s2[0], s2[1], s2[2], s2[3], (1, 0, 1)])
     yield from mclick(xs["reference"], ys[4])
-    T.check("... and back", flags(flat, "reference") == [0] * 5, flags(flat, "reference"))
-    select([2], 2)
-    yield 0.2
-    yield from mclick(xs["reference"], ys[2])
-    select([1, 2, 3], 3)
-    yield 0.2
-    yield from mclick(xs["reference"], ys[1])
-    T.check("mixed selection: the clicked row's NEW state (reference) is given to all selected", flags(flat, "reference") == [0, 1, 1, 1, 0], flags(flat, "reference"))
-    # turning Reference OFF unlocks (a pulled layer is locked): same selection rule
-    for l in F().bfa_layers.layers:
-        l.locked = bool(l.reference)
-    undo_push("locked reference rows")
-    yield 0.3
-    yield from mclick(xs["reference"], ys[2])
-    T.check("reference off on a selected row: the three are no reference AND unlocked (ref %s, locked %s)" % (flags(flat, "reference"), flags(flat, "locked")),
-            flags(flat, "reference") == [0] * 5 and flags(flat, "locked") == [0] * 5)
+    T.check("... and back", snap() == s2, snap())
     shot("w2_selection_toggles.png", box=(ui.x, ie.y, ie.x + ie.width, ie.y + ie.height))
 
 

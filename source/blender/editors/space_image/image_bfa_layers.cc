@@ -1763,7 +1763,8 @@ bool merge_layers(Image *flat, const Layer &low, const Layer &top, const char **
 bool resample_layer_to_canvas(Image *flat,
                               const Layer &layer,
                               Image *target,
-                              const char **r_error)
+                              const char **r_error,
+                              const int origin[2])
 {
   *r_error = nullptr;
   ImBuf *fb = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
@@ -1774,7 +1775,7 @@ bool resample_layer_to_canvas(Image *flat,
   {
     *r_error = "No pixels";
   }
-  else if (fb->x != tb->x || fb->y != tb->y) {
+  else if (origin == nullptr && (fb->x != tb->x || fb->y != tb->y)) {
     *r_error = "The target is not the size of the image";
   }
   else if ((fb->float_data() != nullptr) != (tb->float_data() != nullptr)) {
@@ -1790,6 +1791,15 @@ bool resample_layer_to_canvas(Image *flat,
     one.reference = false;
     one.opacity = 1.0f;
     one.blend = 0;
+    /* BFA - paint layers (fix round 9 item 5): a target that is a rectangle of the canvas plane (the box of a skewed layer):
+     * the layer moves by minus the corner of that rectangle, which only shifts the sampling (it reads the layer offset and the
+     * sizes of the layer image, never the size of the flat, once the layer has a transform). The size of the flat is only used
+     * for the "direct copy" shortcut of an untransformed layer of the canvas size: the shifted layer is never that. */
+    if (origin != nullptr) {
+      one.offset_x -= float(origin[0]);
+      one.offset_y -= float(origin[1]);
+    }
+    /* BFA - end */
     Vector<Src> srcs;
     int non_null = 0;
     if (build_srcs(flat, fb, Span<Layer>(&one, 1), srcs, non_null, r_error)) {

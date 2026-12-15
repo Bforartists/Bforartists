@@ -387,27 +387,81 @@ void layer_values_get(const LayerGizmoGroup *group,
 /** BFA - paint layers (round 14): the layer \a tg as it was at the start of a drag, with the linear map \a lin (2x2, column
  * major) applied to its linear part and its centre moved to \a centre; returns the decomposed values (the shear is the
  * RUNTIME shear, 0 when the result fits the stored placement). False (nothing written) when the result would be a mirror or
- * degenerate. */
+ * degenerate.
+ *
+ * BFA - paint layers (fix round 9 items 2 + 3): the maps a cage makes most of the time are handled ANALYTICALLY, never through
+ * the decomposition, because the decomposition of a product of floats returns values a few ulp off and, for a rotation in the
+ * stretched space of a pixel aspect other than 1, a shear that is no shear at all:
+ *  - identity (a move, a click): the scale, rotation and shear of the start come back bit exact, only the offset changes
+ *    (the centre handle used to perturb scale and rotation by rounding);
+ *  - \a rotating (the rotate handle): the map is a rotation of the SCREEN, in canvas pixels it is S^-1 R S with S = diag(1,
+ *    aspect_y), no similarity when the aspect is not 1. What a rotation of the layer means is the direction its own X axis
+ *    points to, taken from the image of that axis (the rule of the Local path); scale stays, shear stays 0. The centre of a
+ *    single layer does not move (the cage centre is the layer centre), its offset stays bit exact;
+ *  - similarity (uniform scale by a corner, a rotation of several layers about the box): scale by the factor, rotation added;
+ *  - anything else (a side handle, a stretch of several layers) is decomposed exactly, a shear below
+ *    #LAYER_SKEW_TOLERANCE_PX is dropped.
+ * Lost if reverted: a Global rotate on a non-square pixel image bakes the layer, a move perturbs scale and rotation. */
 bool layer_apply_linear(const layers::TransformTarget &tg,
                         const float lin[2][2],
                         const float centre[2],
+                        const bool rotating,
                         float r_offset[2],
                         float r_scale[2],
                         float &r_rotation,
                         float &r_shear)
 {
-  /* An (almost) identity map is "no change": return the values of the start exactly. A cancelled drag restores the matrix of the
-   * start, the inverse product is the identity only up to float noise, and the cancel has to give back the very same values. */
+  const float cx0 = tg.layer_size[0] * 0.5f + tg.offset[0], cy0 = tg.layer_size[1] * 0.5f + tg.offset[1];
+  const bool same_centre = std::abs(centre[0] - cx0) < 1e-3f && std::abs(centre[1] - cy0) < 1e-3f;
+  auto set_offset = [&]() {
+    /* a centre that did not move keeps the offset of the start exactly (a cancelled drag has to give it back) */
+    r_offset[0] = same_centre ? tg.offset[0] : centre[0] - tg.layer_size[0] * 0.5f;
+    r_offset[1] = same_centre ? tg.offset[1] : centre[1] - tg.layer_size[1] * 0.5f;
+  };
+  if (std::abs(lin[0][0] - 1.0f) < 1e-5f && std::abs(lin[1][1] - 1.0f) < 1e-5f && std::abs(lin[0][1]) < 1e-5f &&
+      std::abs(lin[1][0]) < 1e-5f)
   {
-    const float cx0 = tg.layer_size[0] * 0.5f + tg.offset[0], cy0 = tg.layer_size[1] * 0.5f + tg.offset[1];
-    if (std::abs(lin[0][0] - 1.0f) < 1e-5f && std::abs(lin[1][1] - 1.0f) < 1e-5f && std::abs(lin[0][1]) < 1e-5f &&
-        std::abs(lin[1][0]) < 1e-5f && std::abs(centre[0] - cx0) < 1e-4f && std::abs(centre[1] - cy0) < 1e-4f)
-    {
-      r_offset[0] = tg.offset[0];
-      r_offset[1] = tg.offset[1];
-      r_scale[0] = tg.scale[0];
-      r_scale[1] = tg.scale[1];
-      r_rotation = tg.rotation;
+    set_offset();
+    r_scale[0] = tg.scale[0];
+    r_scale[1] = tg.scale[1];
+    r_rotation = tg.rotation;
+    r_shear = tg.shear;
+    return true;
+  }
+  if (tg.shear == 0.0f) {
+    if (rotating) {
+      const float c = std::cos(tg.rotation), s = std::sin(tg.rotation);
+      const float dx = lin[0][0] * c + lin[1][0] * s, dy = lin[0][1] * c + lin[1][1] * s;
+      if (std::hypot(dx, dy) > 1e-6f) {
+        float angle = std::atan2(dy, dx);
+        const float two_pi = float(2.0 * M_PI);
+        while (angle - tg.rotation > float(M_PI)) {
+          angle -= two_pi;
+        }
+        while (angle - tg.rotation < -float(M_PI)) {
+          angle += two_pi;
+        }
+        set_offset();
+        r_scale[0] = tg.scale[0];
+        r_scale[1] = tg.scale[1];
+        r_rotation = angle;
+        r_shear = 0.0f;
+        return true;
+      }
+    }
+    /* lin = [[a, -b], [b, a]] (rotation times a factor) within the shear tolerance of the layer: a similarity */
+    const float a = 0.5f * (lin[0][0] + lin[1][1]);
+    /* float noise of the cage matrices (1e-7 relative) is not a rotation: a pure factor keeps the rotation of the start exactly */
+    const float b_raw = 0.5f * (lin[0][1] - lin[1][0]);
+    const float b = std::abs(b_raw) < 1e-6f * std::abs(a) ? 0.0f : b_raw;
+    const float resid = std::max(std::abs(lin[0][0] - lin[1][1]), std::abs(lin[0][1] + lin[1][0]));
+    const float half_diag = 0.5f * std::hypot(tg.layer_size[0] * tg.scale[0], tg.layer_size[1] * tg.scale[1]);
+    const float k = std::hypot(a, b);
+    if (k > 1e-6f && resid * half_diag < layers::LAYER_SKEW_TOLERANCE_PX) {
+      set_offset();
+      r_scale[0] = math::clamp(tg.scale[0] * k, LAYER_SCALE_MIN, LAYER_SCALE_MAX);
+      r_scale[1] = math::clamp(tg.scale[1] * k, LAYER_SCALE_MIN, LAYER_SCALE_MAX);
+      r_rotation = tg.rotation + std::atan2(b, a);
       r_shear = 0.0f;
       return true;
     }
@@ -425,11 +479,10 @@ bool layer_apply_linear(const layers::TransformTarget &tg,
   r_scale[0] = math::clamp(scale[0], LAYER_SCALE_MIN, LAYER_SCALE_MAX);
   r_scale[1] = math::clamp(scale[1], LAYER_SCALE_MIN, LAYER_SCALE_MAX);
   r_rotation = rot;
-  /* the result fits the stored placement when the shear moves no point by more than 2e-3 px (see global_resize in
-   * transform_convert_bfa_image_layer.cc): then no shear, no bake */
-  r_shear = (std::abs(shear) * r_scale[1] * tg.layer_size[1] < 2e-3f) ? 0.0f : shear;
-  r_offset[0] = centre[0] - tg.layer_size[0] * 0.5f;
-  r_offset[1] = centre[1] - tg.layer_size[1] * 0.5f;
+  /* the result fits the stored placement when the shear moves no corner by more than #LAYER_SKEW_TOLERANCE_PX (the same
+   * constant as global_resize in transform_convert_bfa_image_layer.cc): then no shear, no bake */
+  r_shear = layers::layer_shear_negligible(shear, r_scale[1], tg.layer_size[1]) ? 0.0f : shear;
+  set_offset();
   return true;
 }
 
@@ -534,7 +587,7 @@ void multi_matrix_set(const wmGizmo *gz, const LayerGizmoGroup *group, const flo
     const float lin[2][2] = {{a[0][0], a[0][1]}, {a[1][0], a[1][1]}};
     const float c1_2[2] = {c1[0], c1[1]};
     float scale[2], rotation, shear, offset[2];
-    if (!layer_apply_linear(tg, lin, c1_2, offset, scale, rotation, shear)) {
+    if (!layer_apply_linear(tg, lin, c1_2, part == ED_GIZMO_CAGE2D_PART_ROTATE, offset, scale, rotation, shear)) {
       continue; /* a mirror (a handle dragged through the opposite side): this layer keeps its last value */
     }
     UNUSED_VARS(eul);
@@ -611,7 +664,7 @@ void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const vo
     const float lin[2][2] = {{a[0][0], a[0][1]}, {a[1][0], a[1][1]}};
     const float c1_2[2] = {c1[0], c1[1]};
     float g_offset[2], g_scale[2], g_rotation, g_shear;
-    if (!layer_apply_linear(tg0, lin, c1_2, g_offset, g_scale, g_rotation, g_shear)) {
+    if (!layer_apply_linear(tg0, lin, c1_2, gz->highlight_part == ED_GIZMO_CAGE2D_PART_ROTATE, g_offset, g_scale, g_rotation, g_shear)) {
       return; /* a mirror: the layer keeps its last value */
     }
     UNUSED_VARS(start_offset);

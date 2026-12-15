@@ -483,7 +483,6 @@ static void rna_BfaPaintLayer_rotation_set(PointerRNA *ptr, const float value)
 {
   rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "rotation", value);
 }
-
 /* BFA - end */
 
 static float rna_BfaPaintLayer_opacity_get(PointerRNA *ptr)
@@ -705,7 +704,6 @@ static void rna_def_bfa_paint_layer(BlenderRNA *brna)
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
   RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
-
 
   prop = RNA_def_property(srna, "is_group", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayer_is_group_get", nullptr);

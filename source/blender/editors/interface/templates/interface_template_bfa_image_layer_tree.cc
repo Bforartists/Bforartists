@@ -350,9 +350,9 @@ class EntryViewItem : public AbstractTreeViewItem {
     Layout *sub = &row.row(true);
     /* BFA - paint layers (round 14): a clear two state toggle like the eye and the lock. Two icons: the reference icon when the
      * layer is a reference (shown, left out of the picture, not paintable), the layered-paint icon when it is a normal paint
-     * layer. A click on a selected row sets every selected row and, when it turns Reference OFF, also unlocks (a pulled layer
-     * is a LOCKED reference layer: off must leave a paintable layer), see #selection_share_reference. One undo step (the
-     * button's own). Lost if reverted: one dimmed icon that users did not read as a toggle. */
+     * layer. Fix round 9 item 10: a click changes THAT layer only, also on a selected row (eye and lock still share the selection);
+     * turning Reference OFF also unlocks that one layer (a pulled layer is a LOCKED reference layer: off must leave a paintable
+     * layer), see #selection_share_reference. One undo step (the button's own). Lost if reverted: one dimmed icon that users did not read as a toggle. */
     const bool is_reference = RNA_boolean_get(&ptr, "reference");
     sub->prop(&ptr, "reference", ITEM_R_ICON_ONLY, std::nullopt, is_reference ? ICON_IMAGE_REFERENCE : ICON_IMAGE_LAYERED_PAINT);
     {

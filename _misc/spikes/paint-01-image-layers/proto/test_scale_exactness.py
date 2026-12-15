@@ -44,8 +44,9 @@ def mask_iou(tag, f, kind, p, s0):
     M0 = np.array([[math.cos(ROT), -math.sin(ROT)], [math.sin(ROT), math.cos(ROT)]]) @ np.diag([s0["sx"], s0["sy"]])
     M1 = np.diag(g) @ M0
     c1 = np.array(p) + g * (np.array(s0["c"]) - np.array(p))
-    px = pix(bpy.data.images[tag].bfa_layers.layers[1].image)
-    got = px[..., 3] > 0.5
+    lb = bpy.data.images[tag].bfa_layers.layers[1]
+    # fix round 9 item 5: the baked layer is the box image of its parallelogram at its offset: put it on a canvas sized plane first
+    got = place(pix(lb.image), int(round(lb.offset[0])), int(round(lb.offset[1])), CW, CH)[..., 3] > 0.5
     ys, xs = np.mgrid[0:CH, 0:CW]
     q = np.linalg.inv(M1) @ np.stack([xs.ravel() + 0.5 - c1[0], ys.ravel() + 0.5 - c1[1]], 0)
     exp = ((np.abs(q[0]) <= TW / 2) & (np.abs(q[1]) <= TH / 2)).reshape(CH, CW)

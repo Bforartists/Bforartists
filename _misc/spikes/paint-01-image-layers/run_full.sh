@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Round 14 (Part E): the FULL tier, for before a review or a PR. Everything that is not in run_quick.sh and still earns its time. Target:
 # under 45 minutes. One command:  bash run_full.sh     (exit code 0 = all green; one line per script and a TOTAL line)
-# y1_viewport_vs_screenshot is NOT run: it compares the pulled layer with a screenshot of the 3D View pixel by pixel and fails when the camera frame does not
-# land on whole pixels of the window (403.5 x 226.7 at this window size, 302 x 170 on 12 December); no change of this round touches it.
+# y1_viewport_vs_screenshot is back (fix round 9, item 9): it samples the screenshot at the pixel centres of the pulled layer, so a camera frame that does
+# not land on whole pixels of the window (403.5 x 226.7 at this window size, 302 x 170 on 12 December) no longer shifts the comparison.
 # What changed against the old full run (the reasons are in FINDINGS.md, Round 14, Part E):
 #  - byte AND float only where the pixel maths depends on the type (flatten, resample / Apply, colour, ORA, undo snapshots);
 #  - one undo matrix seed per mode and undo setting (seeds of the old matrix: 41 - 57);
@@ -48,6 +48,9 @@ for w in OBJECT EDIT SCULPT POSE; do
   run_one undo_matrix_${w}_goff win $P/test_undo_matrix.py WALK=$w SEED=21 FLOAT=0 GLOBALOFF=1
 done
 run_one test_fix8_selection_undo_goff win $P/test_fix8_selection_undo.py GOFF=1
+# fix round 9 item 1: a layer image that came back as the flat after Ctrl+Z (150 iterations per scenario, Apply / Auto Apply / Delete / Delete several / Merge Down)
+run_one undo_freed_address win $P/test_undo_freed_address.py FLOAT=0
+run_one undo_freed_address_goff win $P/test_undo_freed_address.py FLOAT=0 GOFF=1
 run_one test_fix8_color_goff win $P/test_fix8_color.py GOFF=1
 run_one test_multi_undo_walk_goff win $P/test_multi_undo_walk.py GOFF=1
 for m in walk history save; do
@@ -59,6 +62,7 @@ for t in v1_pull_display r1_planes_methods r2_depth_composite r3_loops t1_render
   run_one rt_$t bg $R/$t.py
 done
 run_one rt_v5_blend_reload bg $R/v5_blend_reload.py
+run_one rt_y1_viewport_vs_screenshot win $R/y1_viewport_vs_screenshot.py
 # ---- round trip, windowed
 for t in v2_pull_invoke v3_plain_ui v4_save_layered r6_undo_buttons r7_watch_3d r9_paint_over_ux r10_pull_back x2_planes_shot u1_interface \
          u2_pull_flow u3_hunks_noop u4_view_restore u5_icon_shots v6_popover_shot w1_selection w2_selection_toggles w3_selection_keys \
@@ -67,7 +71,10 @@ for t in v2_pull_invoke v3_plain_ui v4_save_layered r6_undo_buttons r7_watch_3d 
   run_one rt_$t win $R/$t.py
 done
 run_one rt_y5_header_pulls_1.0 win $R/y5_header_pulls.py UISCALE=1.0
-run_one rt_y5_header_pulls_1.5 win $R/y5_header_pulls.py UISCALE=1.5
+# HFACTOR 0.67 (fix round 9): the editor was 1063 px wide at the default split 0.5 on the first run of 15 December and 796 px on a later one (the OS window opens
+# smaller or larger with the display); the plain image header needs about 1000 px at UI scale 1.5, below that it overflows for the OLD items too (the known limit
+# of Part D) and "plain image: three pull buttons" fails for no fault of the pulls. 0.67 gives 1063 - 1068 px with the small window and more with the large one.
+run_one rt_y5_header_pulls_1.5 win $R/y5_header_pulls.py UISCALE=1.5 HFACTOR=0.67
 run_one rt_y5_header_pulls_1.5_wide win $R/y5_header_pulls.py UISCALE=1.5 HFACTOR=0.82   # wide editor (about 1740 px, the layered header needs about 1620 at 1.5): the header does not overflow, the Viewport / Composite clicks run
 for sc in 1.0 1.5; do run_one rt_y2_two_editors_$sc win $R/y2_two_editors.py UISCALE=$sc; done
 # ---- end to end with the demo (try_it.py first)

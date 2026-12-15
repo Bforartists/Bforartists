@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include <cmath> /* BFA - layer_shear_negligible */
 #include <memory>
 #include <string>
 #include <vector>
@@ -192,9 +193,9 @@ bool move_node_action(
  * the button, so the click stays one undo step). Does nothing for an entry that is not selected. */
 void selection_share_toggle(bContext *C, Image *flat, int index, bool lock);
 
-/** BFA - paint layers (round 14): the Reference button of the entry \a index was just clicked: every other SELECTED entry gets the
- * same state, and an entry whose Reference is now OFF is unlocked too (a pulled layer is a locked reference layer; off must leave
- * a paintable layer). Runs in the undo step of the click. */
+/** BFA - paint layers (fix round 9 item 10): the Reference button of the entry \a index was just clicked. It acts on THAT layer only (no
+ * other selected layer follows, unlike eye and lock): when its Reference is now OFF it is unlocked too (a pulled layer is a locked
+ * reference layer; off must leave a paintable layer), turning Reference ON leaves the lock alone. Runs in the undo step of the click. */
 void selection_share_reference(bContext *C, Image *flat, int index);
 
 /** Update callback of every RNA property of the layers (rna_image_bfa_layers.cc): the stack
@@ -260,12 +261,28 @@ bool layer_same_type(Image *flat, Image *layer);
  * byte/float type of \a flat. A pixel the layer does not cover becomes transparent, content
  * outside the canvas is cropped. Opacity, blend mode and visibility of \a layer are not applied.
  * \a target may be the image of \a layer. Returns false with \a r_error and leaves \a target
- * untouched when it cannot be done.
+ * untouched when it cannot be done. BFA - paint layers (fix round 9 item 5): with \a origin (the canvas pixel that is the
+ * lower left corner of \a target) \a target may have ANY size (the rectangle origin .. origin + size of the canvas plane is
+ * resampled); null = the canvas, the size must match as before.
  */
 bool resample_layer_to_canvas(Image *flat,
                               const Layer &layer,
                               Image *target,
-                              const char **r_error);
+                              const char **r_error,
+                              const int origin[2] = nullptr);
+
+/** BFA - paint layers (fix round 9 items 4 + 5): the largest displacement, in pixels, that the runtime shear of a layer may cause
+ * at any corner of the layer and still count as "no shear". One constant for the transform tool (Global scale of the Scale
+ * tool, transform_convert_bfa_image_layer.cc) and the cage (image_bfa_layer_gizmo.cc), so both decide alike whether a layer
+ * is baked. The shear H = [[1, shear], [0, 1]] moves a corner at height +-sy * h / 2 by shear * sy * h / 2, which is what
+ * #layer_shear_negligible tests. 0.05 px is far below what the eye (or a 1.0 zoom of the editor) can show, and an order of
+ * magnitude above float noise of a decomposition (about 1e-3 px for 4k layers, measured); the old 2e-3 px baked layers for
+ * the rounding of a nearly square result (a rotation of 1.7e-5 rad scaled by 2 along the canvas X). */
+constexpr float LAYER_SKEW_TOLERANCE_PX = 0.05f;
+inline bool layer_shear_negligible(const float shear, const float scale_y, const float layer_h)
+{
+  return std::abs(shear) * scale_y * layer_h * 0.5f < LAYER_SKEW_TOLERANCE_PX;
+}
 
 /** True when \a image carries a readable layer stack: `bfa_paint` with a known `version`, a
  * `count` in range and the `layers` group holding the first and the last entry. No allocation,

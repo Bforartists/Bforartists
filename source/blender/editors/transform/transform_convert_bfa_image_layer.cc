@@ -132,11 +132,13 @@ static bool global_resize(const layers::TransformTarget &tg,
   if (!layers::placement_decompose(m1, tg.rotation, r_rotation, r_shear, r_scale)) {
     return false;
   }
-  /* Does the result FIT the stored placement (offset, scale, scale_y, rotation)? Yes when the shear moves no point of the layer
-   * by more than 2e-3 pixels (shear * scaled height): uniform factors, unrotated layers, quarter turns (axes swapped) and
-   * every case where the layer stays a rectangle. Then the shear is 0 and the values are exact to that epsilon: no bake. Any
-   * larger shear is a real parallelogram: the caller keeps it as the RUNTIME shear and the end of the transform applies it. */
-  if (std::abs(r_shear) * r_scale[1] * tg.layer_size[1] < 2e-3f) {
+  /* Does the result FIT the stored placement (offset, scale, scale_y, rotation)? Yes when the shear moves no corner of the layer
+   * by more than #LAYER_SKEW_TOLERANCE_PX (0.05 px, one constant for this tool and the cage, fix round 9 item 4; it was 2e-3 px
+   * of a doubled height, which baked a layer for the rounding of a nearly square result): uniform factors, unrotated layers,
+   * quarter turns (axes swapped) and every case where the layer stays a rectangle. Then the shear is 0 and the values are exact
+   * to that tolerance: no bake. Any larger shear is a real parallelogram: the caller keeps it as the RUNTIME shear and the end
+   * of the transform applies it. */
+  if (layers::layer_shear_negligible(r_shear, r_scale[1], tg.layer_size[1])) {
     r_shear = 0.0f;
   }
   return r_scale[0] >= 1e-3f && r_scale[0] <= 1e3f && r_scale[1] >= 1e-3f && r_scale[1] <= 1e3f;

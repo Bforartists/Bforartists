@@ -16,6 +16,7 @@
 #   plain image UI / Image tab .... v3_plain_ui               + y3_image_tab_layered
 #   flatten = GPU = reference ..... test_flatten_vs_gpu
 #   undo, one walk on / off ....... test_undo_matrix OBJECT (Global Undo on) and OBJECT with Global Undo off
+#   freed layer image after undo .. test_undo_freed_address (Apply, Delete; 40 iterations here, the full tier runs 150 x 5 scenarios, Global Undo on and off)
 source "$(dirname "$0")/lib_run.sh"
 P=$PL/proto
 R=$PL/py_roundtrip
@@ -35,6 +36,7 @@ run_one y3_image_tab_layered win $R/y3_image_tab_layered.py
 run_one v4_save_layered win $R/v4_save_layered.py
 run_one y4_reference_toggle win $R/y4_reference_toggle.py
 run_one y5_header_pulls win $R/y5_header_pulls.py UISCALE=1.0
+run_one undo_freed_address win $P/test_undo_freed_address.py FLOAT=0 N=40 SCEN=apply,delete
 run_one undo_matrix_OBJECT win $P/test_undo_matrix.py WALK=OBJECT SEED=21 FLOAT=0
 run_one undo_matrix_OBJECT_goff win $P/test_undo_matrix.py WALK=OBJECT SEED=21 FLOAT=0 GLOBALOFF=1
 finish

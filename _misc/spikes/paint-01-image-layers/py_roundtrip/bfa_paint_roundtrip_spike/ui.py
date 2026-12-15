@@ -298,7 +298,7 @@ def draw_popover_body(layout, context):
         # BFA - paint layers (round 8): the home of the pulls for a plain image or no image (the tool shelf tab and the
         # Layer menu are hidden then): a pull makes a new layered image from the picture. Lost: no way to start a
         # painting from a render without first making a layered image.
-        # BFA - round 14: the pulls are buttons of the header now (slot header_overlay), not listed here any more
+        # BFA - round 14: the pulls are buttons of the header now (slot header_pulls), not listed here any more
         unlayered = pkg.editor_unlayered_image(context)
         if unlayered is not None:
             layout.separator()

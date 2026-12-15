@@ -73,6 +73,10 @@ def gen():
     if painting is not None:
         sd.image = painting
     r6 = invoke()
+    # Wait until the render job has built its scene copy. Deleting any data while the job thread is still copying the scene trips
+    # an assert in plain Blender too (BKE_view_layer_copy_data, "View Layer Object Base out of sync": the delete tags the view
+    # layers from the main thread). That hazard is upstream's and not what this step checks; without the wait it failed 4 runs in 6.
+    yield 0.5
     if painting is not None:
         sd.image = None
         bpy.data.images.remove(painting)

@@ -603,10 +603,135 @@ static void pending_selection_set(const std::string &flat, const std::shared_ptr
   g_pending_selection.push_back({flat, desc});
 }
 
+/* BFA - paint layers (fix round 9 item 1): the layer image that came back as the flat itself.
+ *
+ * Mechanism (measured on build 84f4e4c476e, 8 of 8 failures: raw pointer == address of the temporary block of the flat ==
+ * address of the freed layer image): an operator frees a layer image (Apply Transform, Delete, Merge ...). The memfile of the
+ * step BEFORE it holds the flat with an ID property `image` that still carries the ADDRESS the layer image had when the
+ * memfile was written. On undo the read puts the flat into a temporary block first (read_libblock_undo_restore_at_old_address),
+ * and malloc may hand out exactly the address of the image that was just freed (both are Image blocks, same size). The self
+ * reference remap of the swap (BKE_lib_id_swap_full) then rewrites every raw pointer that equals the temporary block to the
+ * old address of the flat, so the not yet linked `image` pointer of the layer becomes the flat. A layer whose image is the
+ * flat itself (or none, for a layer that is not a group) can never be valid: the flat is the output of the stack, never one of
+ * its inputs. The same can happen on redo (the image the redo made exists in the memfile at an address that is now free and
+ * reused). It needs the freed address to be reused, so it was seen in about 5 percent of the undos after a delete, never when
+ * a fake user kept the image alive.
+ *
+ * Repair, from what the layer undo step reliably has: the wanted description of the painting (#g_pending_selection, the
+ * state the decoded steps lead to: the oldest undone step's "before", the newest redone step's "after") names the image of
+ * every entry (#LayerDesc::image_names). It is matched BY INDEX when the stack has as many entries as the description (the
+ * memfile of the target and the description describe the same state); several deleted layers, groups and duplicated layers
+ * with the same display name are all right then, image datablock names are unique. With another number of entries the
+ * layer NAME picks, only when it is unambiguous. A painting that no decoded layer step describes (the image was freed by
+ * something that left no step) gets the one orphan image named like the layer, when there is exactly one. Anything else is
+ * reported and left as it is. Lost if removed: Ctrl+Z after Apply / Delete shows the flat as a layer, ~5 percent of the time.
+ * Not changed: Global Undo off in Object Mode never reads a memfile, so the pointer is never raw there. */
+static void layer_image_repair(Main *bmain)
+{
+  for (Image &flat : bmain->images) {
+    Stack st;
+    if (flat.id.properties == nullptr || !stack_read(&flat, st)) {
+      continue;
+    }
+    std::vector<int> bad;
+    for (int i = 0; i < int(st.layers.size()); i++) {
+      const Layer &e = st.layers[i];
+      if (!e.is_group && (e.image == nullptr || e.image == &flat)) {
+        bad.push_back(i);
+      }
+    }
+    if (bad.empty()) {
+      continue;
+    }
+    const std::string flat_name = flat.id.name + 2;
+    const LayerDesc *desc = nullptr;
+    for (const PendingSelection &p : g_pending_selection) {
+      if (p.flat == flat_name) {
+        desc = p.desc.get();
+      }
+    }
+    std::set<const Image *> used;
+    for (const Layer &e : st.layers) {
+      if (e.image && e.image != &flat) {
+        used.insert(e.image);
+      }
+    }
+    bool changed = false;
+    bool unresolved = false;
+    for (const int i : bad) {
+      Image *found = nullptr;
+      if (desc && desc->stack.layers.size() == st.layers.size() && size_t(i) < desc->image_names.size() &&
+          !desc->image_names[i].empty())
+      {
+        found = find_image(bmain, desc->image_names[i].c_str());
+      }
+      else if (desc) {
+        /* Another number of entries: the display name, only when exactly one entry of the description has it. */
+        int hits = 0;
+        size_t at = 0;
+        for (size_t k = 0; k < desc->stack.layers.size(); k++) {
+          if (!desc->stack.layers[k].is_group && desc->stack.layers[k].name == st.layers[i].name &&
+              k < desc->image_names.size() && !desc->image_names[k].empty())
+          {
+            hits++;
+            at = k;
+          }
+        }
+        if (hits == 1) {
+          found = find_image(bmain, desc->image_names[at].c_str());
+        }
+      }
+      else if (st.layers[i].image == &flat) {
+        /* No step describes this painting: the one image named after the layer that nothing else uses. A null image alone is
+         * legal (a deleted layer image leaves its slot), only the flat itself is certainly wrong. */
+        const std::string base = "." + flat_name + "." + st.layers[i].name;
+        Image *only = nullptr;
+        int hits = 0;
+        for (Image &im : bmain->images) {
+          const std::string nm = im.id.name + 2;
+          const bool named = nm == base || (nm.size() == base.size() + 4 && nm.compare(0, base.size(), base) == 0 &&
+                                            nm[base.size()] == '.');
+          if (named && &im != &flat && used.count(&im) == 0) {
+            only = &im;
+            hits++;
+          }
+        }
+        if (hits == 1) {
+          found = only;
+        }
+      }
+      if (found && found != &flat && used.count(found) == 0) {
+        st.layers[i].image = found;
+        used.insert(found);
+        changed = true;
+      }
+      else if (found && found != &flat && desc) {
+        /* Shared on purpose (Image.copy): the description says so. */
+        st.layers[i].image = found;
+        changed = true;
+      }
+      else {
+        unresolved = true;
+      }
+    }
+    if (changed) {
+      stack_write(&flat, st);
+      DEG_id_tag_update(&flat.id, 0);
+    }
+    if (unresolved) {
+      fprintf(stderr, "BFA layer undo: a layer of '%s' has no image after the undo and none could be found\n", flat_name.c_str());
+    }
+  }
+}
+/* BFA - end */
+
 /** Puts the recorded selections on the paintings (see above). Idempotent, a painting that is gone or has another number of
  * entries is left alone. */
 static void pending_selection_apply(Main *bmain)
 {
+  /* BFA - paint layers (fix round 9 item 1): the layer images first, see #layer_image_repair. */
+  layer_image_repair(bmain);
+  /* BFA - end */
   for (const PendingSelection &p : g_pending_selection) {
     Image *flat = find_image(bmain, p.flat.c_str());
     Stack st;
@@ -1168,6 +1293,7 @@ void undo_end(bContext *C)
 
 void undo_begin()
 {
+  layer_runtime_shear_clear(); /* BFA - paint layers (fix round 9 item 6): a runtime shear never outlives an undo step */
   g_memfile_decoded = false;
   g_reread.clear();
   g_restored.clear();
@@ -2909,31 +3035,21 @@ void selection_share_toggle(bContext *C, Image *flat, const int index, const boo
   }
 }
 
-/* BFA - paint layers (round 14): see the header. */
+/* BFA - paint layers (fix round 9 item 10, user decision, replaces round 14): the Reference button acts on the CLICKED layer ONLY, also
+ * when its row is selected together with others (eye and lock keep sharing the selection). The click already changed `reference` of
+ * that layer; what is left here is the rule "off unlocks": a pulled layer is a locked reference layer, so a layer whose Reference is now
+ * OFF is unlocked, that one layer only. Reference ON never changes the lock. No other layer's reference, lock or visibility is touched,
+ * selection and active layer stay. Runs in the undo step of the click. Lost if reverted: a click on a selected row changes every
+ * selected layer. */
 void selection_share_reference(bContext *C, Image *flat, const int index)
 {
   Stack st;
   if (flat == nullptr || ID_IS_LINKED(&flat->id) || !stack_read(flat, st) || index < 0 || index >= int(st.layers.size())) {
     return;
   }
-  const bool value = st.layers[index].reference;
-  const bool share = in_selection(st, index);
-  bool changed = false;
-  for (const int64_t i : st.layers.index_range()) {
-    if (int(i) != index && !(share && in_selection(st, int(i)))) {
-      continue;
-    }
-    Layer &l = st.layers[i];
-    if (l.reference != value) {
-      l.reference = value;
-      changed = true;
-    }
-    if (!value && l.locked) {
-      l.locked = false;
-      changed = true;
-    }
-  }
-  if (changed) {
+  Layer &l = st.layers[index];
+  if (!l.reference && l.locked) {
+    l.locked = false;
     stack_write(flat, st);
     layers_property_changed(C, flat);
   }
@@ -3809,7 +3925,46 @@ static bool apply_core(ReportList *reports, OpCtx &c, const int i)
    * written in place: the other user would change silently and be transformed twice. This stack
    * gets a new image instead, the shared one stays as it is (copy on write). */
   const bool shared = layer_image_shared(c, i);
-  const bool resize = (lw != fw || lh != fh) || shared;
+  /* BFA - paint layers (fix round 9 item 5): a SKEWED layer (runtime shear of a Global scale) is baked into an image the size of
+   * the bounding box of its parallelogram, rounded outwards to whole pixels, and keeps its place in the offset (scale 1,
+   * rotation 0): nothing outside the canvas is lost, the canvas crop of the ordinary Apply would cut it. Only for the skew
+   * bake; Apply / Auto Apply of a layer without shear stay canvas sized. Above BOX_MAX_SIDE per side (or BOX_MAX_AREA pixels,
+   * memory) the bake falls back to the canvas crop and says so. Lost if removed: the part of a skewed layer outside the canvas
+   * is destroyed by the bake and cannot come back by moving the layer. */
+  int box_origin[2] = {0, 0}, box_size[2] = {0, 0};
+  bool box = false;
+  if (e.shear != 0.0f) {
+    const double cxl = 0.5 * lw + e.offset_x, cyl = 0.5 * lh + e.offset_y;
+    const double cs = std::cos(double(e.rotation)), sn = std::sin(double(e.rotation));
+    double lo[2] = {1e300, 1e300}, hi[2] = {-1e300, -1e300};
+    for (int k = 0; k < 4; k++) {
+      const double ly = ((k & 2) ? 0.5 : -0.5) * lh * e.scale_y;
+      const double lx = ((k & 1) ? 0.5 : -0.5) * lw * e.scale + double(e.shear) * ly;
+      const double px = cxl + cs * lx - sn * ly, py = cyl + sn * lx + cs * ly;
+      lo[0] = std::min(lo[0], px);
+      hi[0] = std::max(hi[0], px);
+      lo[1] = std::min(lo[1], py);
+      hi[1] = std::max(hi[1], py);
+    }
+    /* 1e-3 px of float noise at a pixel boundary must not add a whole row or column of transparent pixels */
+    const double x0 = std::floor(lo[0] + 1e-3), y0 = std::floor(lo[1] + 1e-3);
+    const double x1 = std::ceil(hi[0] - 1e-3), y1 = std::ceil(hi[1] - 1e-3);
+    constexpr double BOX_MAX_SIDE = 16384.0, BOX_MAX_AREA = 1.0e8;
+    if (x1 > x0 && y1 > y0 && x1 - x0 <= BOX_MAX_SIDE && y1 - y0 <= BOX_MAX_SIDE && (x1 - x0) * (y1 - y0) <= BOX_MAX_AREA &&
+        std::abs(x0) < 1e6 && std::abs(y0) < 1e6)
+    {
+      box = true;
+      box_origin[0] = int(x0);
+      box_origin[1] = int(y0);
+      box_size[0] = int(x1 - x0);
+      box_size[1] = int(y1 - y0);
+    }
+    else {
+      BKE_report(reports, RPT_WARNING, "Skewed layer: too large to keep outside the canvas, it is cropped to the canvas");
+    }
+  }
+  /* BFA - end */
+  const bool resize = box || (lw != fw || lh != fh) || shared;
   if (!resize && !e.has_transform()) {
     BKE_report(reports, RPT_INFO, "The layer has no transform to apply");
     return false;
@@ -3828,12 +3983,12 @@ static bool apply_core(ReportList *reports, OpCtx &c, const int i)
     /* Another size: the layer gets a new image of the size of the picture (an image cannot change
      * its size in place) and the old one goes, like Delete does. */
     Image *old = e.image;
-    Image *fresh = new_layer_image(c.bmain, c.flat, e.name);
+    Image *fresh = new_layer_image(c.bmain, c.flat, e.name, box ? box_size[0] : 0, box ? box_size[1] : 0);
     if (fresh == nullptr) {
       BKE_report(reports, RPT_ERROR, "The image has no pixels");
       return false;
     }
-    if (!resample_layer_to_canvas(c.flat, e, fresh, &err)) {
+    if (!resample_layer_to_canvas(c.flat, e, fresh, &err, box ? box_origin : nullptr)) {
       BKE_id_delete(c.bmain, fresh);
       BKE_report(reports, RPT_ERROR, err ? err : "Cannot apply the transform");
       return false;
@@ -3841,7 +3996,8 @@ static bool apply_core(ReportList *reports, OpCtx &c, const int i)
     const std::string old_name = old->id.name + 2;
     c.undo.add_modified(old); /* its pixels go to the undo step before it is freed */
     e.image = fresh;
-    e.offset_x = e.offset_y = 0.0f;
+    e.offset_x = box ? float(box_origin[0]) : 0.0f; /* BFA - fix round 9 item 5: the place of the box of a skew bake */
+    e.offset_y = box ? float(box_origin[1]) : 0.0f;
     e.scale = e.scale_y = 1.0f;
     e.rotation = 0.0f;
     e.shear = 0.0f; /* BFA - paint layers (round 14): the resample holds the shear, the placement is the identity again */
@@ -4721,9 +4877,6 @@ static wmOperatorStatus undo_dump_exec(bContext * /*C*/, wmOperator *op)
   return OPERATOR_FINISHED;
 }
 
-/** Test aid (fix round 8 item 10): write what the transform tools, the pivot, the box and the cage gizmo work on to the file
- * `filepath` (overwritten): the target layers (storage indices), the bounds of the 2D box (UV units), the pivot and the layer
- * the cage is on. The tests compare them, one list must feed all of them. */
 /** BFA - paint layers (round 14), test support: put a RUNTIME shear on a layer (the state of a Global scale in progress) so the tests
  * can compare the live drawing and the flatten of a sheared layer with a numpy reference without driving a transform. Nothing is
  * stored; `shear` 0 (or #layer_runtime_shear_clear through any transform end) removes it. */
@@ -4741,6 +4894,9 @@ static wmOperatorStatus layer_test_shear_exec(bContext *C, wmOperator *op)
   return OPERATOR_FINISHED;
 }
 
+/** Test aid (fix round 8 item 10): write what the transform tools, the pivot, the box and the cage gizmo work on to the file
+ * `filepath` (overwritten): the target layers (storage indices), the bounds of the 2D box (UV units), the pivot and the layer
+ * the cage is on. The tests compare them, one list must feed all of them. */
 static wmOperatorStatus layer_info_exec(bContext *C, wmOperator *op)
 {
   char path[FILE_MAX];
@@ -5113,9 +5269,23 @@ void ed::image_layers::request_lazy_refresh(bContext *C)
     reflatten_all(bmain);
     return;
   }
-  if (CTX_wm_manager(C) == nullptr || (g_lazy.running && now - g_lazy.last_tick < 1.0)) {
+  if (CTX_wm_manager(C) == nullptr) {
     return;
   }
+  /* BFA - paint layers (fix round 9 item 6): never start a second refresh while one is alive. The old test (a tick in the last
+   * second) started a second modal operator whenever the main loop stalled for a second (a long flatten inside a tick), and two
+   * of them re-flatten and fight over the timer. Alive = the modal operator is really on a window, asked of the window manager;
+   * the flag alone can be stale (a window closed under it, see #reset_session_state). */
+  if (g_lazy.running) {
+    const wmOperatorType *ot = WM_operatortype_find("IMAGE_OT_bfa_layers_lazy_refresh", true);
+    for (wmWindow &win : CTX_wm_manager(C)->windows) {
+      if (ot && WM_operator_find_modal_by_type(&win, ot)) {
+        return;
+      }
+    }
+    g_lazy.running = false;
+  }
+  /* BFA - end */
   WM_operator_name_call(
       C, "IMAGE_OT_bfa_layers_lazy_refresh", wm::OpCallContext::InvokeDefault, nullptr, nullptr);
 }
@@ -5450,7 +5620,6 @@ void ed::image_layers::layer_ops_register()
                 "Radians, counter-clockwise",
                 -6.3f,
                 6.3f);
-
   ot = add(OT_layer_replace_pixels, "IMAGE_OT_bfa_layer_replace_pixels", true);
   RNA_def_string(ot->srna,
                  "source",

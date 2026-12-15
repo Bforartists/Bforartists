@@ -14,7 +14,8 @@
 #    button is the same rectangle, the tooltip says what it does), ONE undo step, a stroke lands in THAT layer, and the flat result
 #    now contains it;
 #  - click again: reference on (and the stroke is refused as before); Ctrl+Z / redo exact;
-#  - a click on a selected row sets every selected row (two pulled layers selected, one click turns both off, both unlocked);
+#  - fix round 9 item 10: a click acts on the CLICKED layer only, also on a selected row (two pulled layers selected, one click turns that one off and
+#    unlocks it, the other stays reference + locked; undo and redo exact);
 #  - a second pull afterwards (use existing render) leaves the converted layer's pixels and flags alone, and Refresh Render does
 #    not touch it (it is no reference any more);
 #  - screenshot tmp_ui\shots\reference_toggle.png with one row on and one off.
@@ -138,7 +139,7 @@ def gen():
     T.check("off: the flat result contains the converted layer now (it is no reference)", float(fl[..., 3].max()) > 0.9)
     undo()   # the stroke
     yield 0.4
-    # ---- click again: on (a click on a SELECTED row sets the other selected rows too, like the eye and the lock: select only this row)
+    # ---- click again: on
     for l in LY(bpy.data.images[FN]):
         l.select = False
     bpy.data.images[FN].bfa_layers.active_index = 0
@@ -188,7 +189,8 @@ def gen():
     yield 0.6
     flat = bpy.data.images[FN]
     T.check("Refresh Render does not touch the converted layer (it is no reference)", float(np.abs(px_hash(LY(flat)[0].image) - keep).max()) == 0.0)
-    # ---- multi select: two layers that are reference + locked and selected, one click on one of them sets both
+    # ---- multi select (fix round 9 item 10): two layers that are reference + locked and selected, one click turns THAT layer off (and unlocks it),
+    # the other selected one stays reference + locked, bit for bit
     for i, l in enumerate(LY(flat)):
         l.reference = i in (0, 1)
         l.locked = i in (0, 1)
@@ -200,15 +202,26 @@ def gen():
     rects = row_rects(ie)
     row_i = len(LY(flat)) - 1 - 1            # rows are listed top to bottom: the click goes to layer 1
     n0 = visible_steps()
+    state0 = [(int(l.reference), int(l.locked), int(l.visible)) for l in LY(flat)]
     yield from click(rects[row_i].cx, rects[row_i].cy)
     yield 0.6
     flat = bpy.data.images[FN]
-    T.check("a click on one of two selected reference rows turns both off and unlocks both: %s" % flags(flat)[:2], flags(flat)[0][1:] == (0, 0) and flags(flat)[1][1:] == (0, 0))
-    T.check("... in ONE undo step (%d -> %d)" % (n0, visible_steps()), visible_steps() == n0 + 1)
+    state1 = [(int(l.reference), int(l.locked), int(l.visible)) for l in LY(flat)]
+    T.check("a click on one of two selected reference rows turns THAT one off and unlocks it, the other stays reference + locked: %s" % state1[:2],
+            state1[1][:2] == (0, 0) and state1[0] == state0[0] and state1[2:] == state0[2:] and state1[1][2] == state0[1][2])
+    T.check("... in ONE undo step (%d -> %d), selection and active layer unchanged" % (n0, visible_steps()),
+            visible_steps() == n0 + 1 and [bool(l.select) for l in LY(flat)][:2] == [True, True] and flat.bfa_layers.active_index == 1)
     undo()
     yield 0.4
     flat = bpy.data.images[FN]
-    T.check("Ctrl+Z puts both back (reference + locked)", flags(flat)[0][1:] == (1, 1) and flags(flat)[1][1:] == (1, 1), flags(flat))
+    T.check("Ctrl+Z puts it back (reference + locked, both rows)", [(int(l.reference), int(l.locked), int(l.visible)) for l in LY(flat)] == state0)
+    redo()
+    yield 0.4
+    flat = bpy.data.images[FN]
+    T.check("redo applies it again", [(int(l.reference), int(l.locked), int(l.visible)) for l in LY(flat)] == state1)
+    undo()
+    yield 0.4
+    flat = bpy.data.images[FN]
     # one on, one off for the screenshot (layer 1 off, layer 0 on)
     LY(flat)[1].reference = False
     LY(flat)[1].locked = False

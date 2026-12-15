@@ -126,20 +126,27 @@ def centre(v=None):
 
 
 def baked_iou(v0, g, pivot):
-    """BFA - round 14 (review): Global scale of a rotated layer is APPLIED to the pixels. IoU of the opaque part of the baked layer image
-    with the numpy parallelogram diag(g) * M0 (M0 = R(r) diag(sx, sy) of the values before) about `pivot` (the layer centre c0 goes to
-    pivot + g (c0 - pivot)); both masks are cut by the canvas the same way. Returns (IoU, image size)."""
+    """BFA - round 14 (review), fix round 9 item 5: Global scale of a rotated layer is APPLIED to the pixels, into an image the size of the
+    bounding box of the parallelogram diag(g) * M0 (M0 = R(r) diag(sx, sy) of the values before, about `pivot`: the layer centre c0 goes to
+    pivot + g (c0 - pivot)), rounded outwards to whole pixels, placed by the offset (nothing is cut by the canvas any more).
+    Returns (IoU of the opaque part with the numpy parallelogram, image size, box_ok: the size and the offset ARE that box)."""
     M0 = np.array([[math.cos(v0["r"]), -math.sin(v0["r"])], [math.sin(v0["r"]), math.cos(v0["r"])]]) @ np.diag([v0["sx"], v0["sy"]])
     c0 = np.array(centre(v0))
     p = np.array(pivot)
     gg = np.array(g, dtype=np.float64)
     c1 = p + gg * (c0 - p)
-    img = lay().image
+    L = np.diag(gg) @ M0
+    corners = (L @ (np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]], dtype=np.float64) * [LW / 2, LH / 2]).T).T + c1
+    lo = np.floor(corners.min(0) + 1e-3)
+    hi = np.ceil(corners.max(0) - 1e-3)
+    l = lay()
+    img = l.image
     got = pix(img)[..., 3] > 0.5
     ys, xs = np.mgrid[0:got.shape[0], 0:got.shape[1]]
-    q = np.linalg.inv(np.diag(gg) @ M0) @ np.stack([xs.ravel() + 0.5 - c1[0], ys.ravel() + 0.5 - c1[1]], 0)
+    q = np.linalg.inv(L) @ np.stack([xs.ravel() + l.offset[0] + 0.5 - c1[0], ys.ravel() + l.offset[1] + 0.5 - c1[1]], 0)
     exp = ((np.abs(q[0]) <= LW / 2) & (np.abs(q[1]) <= LH / 2)).reshape(got.shape)
-    return float((got & exp).sum()) / max(1.0, float((got | exp).sum())), tuple(img.size)
+    box_ok = tuple(img.size) == (int(hi[0] - lo[0]), int(hi[1] - lo[1])) and abs(l.offset[0] - lo[0]) < 1e-3 and abs(l.offset[1] - lo[1]) < 1e-3
+    return float((got & exp).sum()) / max(1.0, float((got | exp).sum())), tuple(img.size), box_ok
 
 
 def last_resize_value():
@@ -924,9 +931,9 @@ def gen():
                     abs(v1["sx"] / v0["sx"] - f) < 0.05 * f and abs(v1["sy"] - v0["sy"]) < 1e-5 and abs(v1["r"] - v0["r"]) < 1e-5 and abs(v1["ox"] - v0["ox"]) < 0.05 and abs(v1["oy"] - v0["oy"]) < 0.05)
             else:
                 fv_ = last_resize_value() or (1.0, 1.0, 1.0)
-                iou_, size_ = baked_iou(v0, (fv_[0], fv_[1]), centre(v0))
-                T.check("GLOBAL: Scale box along the canvas X of a layer rotated %.2f rad (operator factor %.4f, mouse ratio %.3f): the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s) = diag(g) * M0 (IoU %.4f > 0.985)" % (r0_, fv_[0], f, v1["sx"], v1["sy"], v1["r"], size_, iou_),
-                        abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and size_ == (CW, CH) and iou_ > 0.985 and abs(fv_[0] - f) < 0.1 * f and fv_[1] == 1.0)
+                iou_, size_, box_ok_ = baked_iou(v0, (fv_[0], fv_[1]), centre(v0))
+                T.check("GLOBAL: Scale box along the canvas X of a layer rotated %.2f rad (operator factor %.4f, mouse ratio %.3f): the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s, the box of the parallelogram: %s) = diag(g) * M0 (IoU %.4f > 0.985)" % (r0_, fv_[0], f, v1["sx"], v1["sy"], v1["r"], size_, box_ok_, iou_),
+                        abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and box_ok_ and iou_ > 0.985 and abs(fv_[0] - f) < 0.1 * f and fv_[1] == 1.0)
             n1 = undo_pos()
             T.check("%s: Scale drag = one user undo step (%d)" % (orient, n1[0] - n0[0]), n1[0] - n0[0] == one)
             undo()
@@ -939,9 +946,9 @@ def gen():
             T.check("LOCAL: typed S X 2 doubles ONLY the X stored scale (%.4f -> %.4f, Y %.4f -> %.4f)" % (v0["sx"], v1["sx"], v0["sy"], v1["sy"]),
                     abs(v1["sx"] - 2 * v0["sx"]) < 1e-3 and abs(v1["sy"] - v0["sy"]) < 1e-4)
         else:
-            iou_, size_ = baked_iou(v0, (2.0, 1.0), centre(v0))
-            T.check("GLOBAL: typed S X 2 acts on the canvas X axis: the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s) = diag(2, 1) * M0 (IoU %.4f > 0.985)" % (v1["sx"], v1["sy"], v1["r"], size_, iou_),
-                    abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and size_ == (CW, CH) and iou_ > 0.985)
+            iou_, size_, box_ok_ = baked_iou(v0, (2.0, 1.0), centre(v0))
+            T.check("GLOBAL: typed S X 2 acts on the canvas X axis: the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s, the box of the parallelogram: %s) = diag(2, 1) * M0 (IoU %.4f > 0.985)" % (v1["sx"], v1["sy"], v1["r"], size_, box_ok_, iou_),
+                    abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and box_ok_ and iou_ > 0.985)
         undo()
         yield 0.3
         # -- the cage
@@ -979,11 +986,40 @@ def gen():
         else:
             # the factor of the drag: the box grew by `grow` pixels, the bottom edge of the box stays: g = (1, (h0 + grow) / h0), pivot (cx, by0)
             exp_gy = ((by1 - by0) + grow) / (by1 - by0)
-            iou_, size_ = baked_iou(v0, (1.0, exp_gy), (cxx, by0))
-            T.check("GLOBAL cage, top edge of the box dragged up by %.2f px (box height %.2f, factor %.4f): the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s) = diag(1, g) * M0 about the bottom edge (IoU %.4f > 0.985)" % (grow, by1 - by0, exp_gy, v1["sx"], v1["sy"], v1["r"], size_, iou_),
-                    abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and size_ == (CW, CH) and iou_ > 0.985)
+            iou_, size_, box_ok_ = baked_iou(v0, (1.0, exp_gy), (cxx, by0))
+            T.check("GLOBAL cage, top edge of the box dragged up by %.2f px (box height %.2f, factor %.4f): the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s, the box of the parallelogram: %s) = diag(1, g) * M0 about the bottom edge (IoU %.4f > 0.985)" % (grow, by1 - by0, exp_gy, v1["sx"], v1["sy"], v1["r"], size_, box_ok_, iou_),
+                    abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and box_ok_ and iou_ > 0.985)
         n1 = undo_pos()
         T.check("%s cage drag = one user undo step (%d)" % (orient, n1[0] - n0[0]), n1[0] - n0[0] == one)
+        undo()
+        yield 0.3
+    set_orient('LOCAL')
+
+    # ---- fix round 9 item 3: a MOVE of the layer by the Global cage (the centre of the box) must not perturb scale and rotation. The
+    # Global path used to decompose L * M0 for every drag, even a pure translation, so the float rounding of the two cage matrices
+    # showed in scale_y (0.5 -> 0.49999997) and the rotation (0.35 -> 0.34999996). Four layers: unrotated, rotated and non-uniform,
+    # rotated, uniformly scaled. The values after the move must be bit-identical, only the offset changes.
+    set_orient('GLOBAL')
+    bpy.data.images["x_flat"].bfa_layers.auto_apply = False
+    for k, (s_, sy_, r_) in enumerate([(1.0, 1.0, 0.0), (0.8, 0.5, 0.35), (1.0, 1.0, 0.7), (0.6, 0.6, 0.0)]):
+        l_ = lay()
+        l_.offset = (30.0, 20.0)
+        l_.scale = (s_, sy_)
+        l_.rotation = r_
+        undo_push("cage move case %d" % k)
+        yield 0.3
+        set_tool("builtin.layer_transform")
+        yield 0.4
+        v0 = vals()
+        c0 = to_window(*centre(v0))
+        n0 = undo_pos()
+        yield from drag(jump_first(steps(c0, (c0[0] + 40, c0[1] + 20), 8)))
+        yield 0.3
+        v1 = vals()
+        n1 = undo_pos()
+        T.check("Global cage move case %d (scale %.1f x %.1f, rotation %.2f): the offset changed (%.2f, %.2f -> %.2f, %.2f)" % (k, s_, sy_, r_, v0["ox"], v0["oy"], v1["ox"], v1["oy"]), abs(v1["ox"] - v0["ox"]) > 1.0)
+        T.check("Global cage move case %d: scale and rotation are bit exact (sx %r -> %r, sy %r -> %r, r %r -> %r), image not baked (%s)" % (k, v0["sx"], v1["sx"], v0["sy"], v1["sy"], v0["r"], v1["r"], tuple(lay().image.size)),
+                v1["sx"] == v0["sx"] and v1["sy"] == v0["sy"] and v1["r"] == v0["r"] and tuple(lay().image.size) == (LW, LH))
         undo()
         yield 0.3
     set_orient('LOCAL')

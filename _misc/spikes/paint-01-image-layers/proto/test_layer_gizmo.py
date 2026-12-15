@@ -752,6 +752,59 @@ def gen():
     T.check("aspect 1x2: a corner drag still scales (%.3f -> %.3f)" % (v0["s"], va()["s"]), va()["s"] > v0["s"] * 1.05)
     undo()
     yield 0.3
+
+    # ---- fix round 9 item 2: the same on the GLOBAL cage (the axis aligned box). The rotate handle drags in the stretched space
+    # of the editor (pixel aspect 1 x 2), where a rotation of the screen is no rotation of the canvas pixels (S^-1 R S): the Global
+    # path decomposed that into a SHEAR and baked the layer. A pure rotate, a pure move and a uniform scale must never shear.
+    bpy.context.scene.bfa_layer_orientation = 'GLOBAL'
+    bpy.context.scene.bfa_layer_auto_apply = False
+    undo_push("aspect global start")
+    yield 0.5
+    v0 = va()
+    size0 = tuple(bpy.data.images["g_aspect"].bfa_layers.layers[1].image.size)
+    cwin = to_win_asp(cxa, cya)
+    r_dist = z * aspy * v0["s"] * LH / 2 + 1.5 * handle_px()
+    pts = []
+    for i in range(11):
+        ang = math.pi / 2 + 0.6 * i / 10
+        pts.append((round(cwin[0] + r_dist * math.cos(ang)), round(cwin[1] + r_dist * math.sin(ang))))
+    pts = jump_first(pts)
+    yield from drag(pts)
+    yield 0.3
+    v1 = va()
+    size1 = tuple(bpy.data.images["g_aspect"].bfa_layers.layers[1].image.size)
+    T.check("aspect 1x2, GLOBAL cage: the rotate drag rotates the layer (%.3f rad)" % (v1["r"] - v0["r"]), v1["r"] - v0["r"] > 0.15)
+    T.check("aspect 1x2, GLOBAL cage: the rotate drag does NOT bake the layer (image %s, was %s)" % (size1, size0), size1 == size0)
+    T.check("aspect 1x2, GLOBAL cage: the rotate drag leaves scale (%.6f, %.6f) and offset (%.4f, %.4f) alone, bit exact" % (v1["s"], v1["sy"], v1["ox"], v1["oy"]),
+            v1["s"] == v0["s"] and v1["sy"] == v0["sy"] and v1["ox"] == v0["ox"] and v1["oy"] == v0["oy"])
+    undo()
+    yield 0.3
+    T.check("aspect 1x2, GLOBAL cage: ONE Ctrl+Z restores", va() == v0)
+    # a scale by the top right corner of the box: no shear, no bake, the rotation of the start stays exactly
+    v0 = va()
+    trc = (cxa + LW / 2 * v0["s"], cya + LH / 2 * v0["s"])
+    tr = to_win_asp(*trc)
+    path = jump_first(steps(tr, (tr[0] + 30, tr[1] + 30 * aspy / 2), 10))
+    yield from drag(path)
+    yield 0.3
+    v1 = va()
+    size1 = tuple(bpy.data.images["g_aspect"].bfa_layers.layers[1].image.size)
+    T.check("aspect 1x2, GLOBAL cage: a corner drag scales (follows the mouse, an unrotated layer stays a rectangle) (%.3f -> %.3f, y %.3f -> %.3f), rotation %r -> %r exactly, not baked (image %s)" % (v0["s"], v1["s"], v0["sy"], v1["sy"], v0["r"], v1["r"], size1),
+            v1["s"] > v0["s"] * 1.05 and v1["sy"] > v0["sy"] * 1.02 and v1["r"] == v0["r"] and size1 == size0)
+    undo()
+    yield 0.3
+    # a move by the middle of the box
+    v0 = va()
+    cw0 = to_win_asp(cxa, cya)
+    path = jump_first(steps(cw0, (cw0[0] + 40, cw0[1] + 25), 8))
+    yield from drag(path)
+    yield 0.3
+    v1 = va()
+    T.check("aspect 1x2, GLOBAL cage: a move changes the offset only (%.2f, %.2f -> %.2f, %.2f), scale and rotation bit exact, not baked" % (v0["ox"], v0["oy"], v1["ox"], v1["oy"]),
+            abs(v1["ox"] - v0["ox"]) > 5 and v1["s"] == v0["s"] and v1["sy"] == v0["sy"] and v1["r"] == v0["r"] and tuple(bpy.data.images["g_aspect"].bfa_layers.layers[1].image.size) == size0)
+    undo()
+    yield 0.3
+    bpy.context.scene.bfa_layer_orientation = 'LOCAL'
     sp.mode = 'VIEW'
     yield 0.3
 
