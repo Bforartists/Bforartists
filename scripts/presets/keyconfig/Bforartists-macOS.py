@@ -4881,24 +4881,7 @@ keyconfig_data = \
        ],
       },
      ),
-    ("wm.radial_control",
-     {"type": 'V', "value": 'PRESS', "ctrl": True},
-     {"properties":
-      [("data_path_primary", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
-       ("data_path_secondary", ''),
-       ("use_secondary", ''),
-       ("rotation_path", 'tool_settings.image_paint.brush.tip_settings.angle'),  # BFA - tip angle, Blender deprecated texture_slot.angle
-       ("color_path", 'tool_settings.image_paint.brush.cursor_color_add'),
-       ("fill_color_path", 'tool_settings.image_paint.brush.color'),
-       ("fill_color_override_path", 'tool_settings.image_paint.unified_paint_settings.color'),
-       ("fill_color_override_test_path", 'tool_settings.image_paint.unified_paint_settings.use_unified_color'),
-       ("zoom_path", ''),
-       ("image_id", 'tool_settings.image_paint.brush'),
-       ("secondary_tex", True),
-       ("release_confirm", True),
-       ],
-      },
-     ),
+    # BFA - no separate mask angle key (Ctrl+V): Blender deprecated texture_slot.angle, the mask texture has no own angle any more, V turns the single tip angle
     ("wm.call_panel",
      {"type": 'RIGHTMOUSE', "value": 'CLICK'},
      {"properties":
