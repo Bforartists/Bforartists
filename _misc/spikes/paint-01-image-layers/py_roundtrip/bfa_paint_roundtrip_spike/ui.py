@@ -38,6 +38,8 @@ from bpy.types import Menu, Operator, Panel
 from bl_ui import bfa_image_layers_hooks as hooks
 from bl_ui.bfa_image_layers_shelf import draw_entries
 
+from bl_ui.bfa_image_layers_shelf import OperatorEntry
+
 from . import stack_min, toolshelf
 
 TARGETS = (('CAMERA', "Camera", "Show the painting in the camera view"),
@@ -296,8 +298,7 @@ def draw_popover_body(layout, context):
         # BFA - paint layers (round 8): the home of the pulls for a plain image or no image (the tool shelf tab and the
         # Layer menu are hidden then): a pull makes a new layered image from the picture. Lost: no way to start a
         # painting from a render without first making a layered image.
-        layout.label(text="Pull a picture from 3D")
-        draw_entries(layout, context, toolshelf.from_3d_entries()[:3])
+        # BFA - round 14: the pulls are buttons of the header now (slot header_overlay), not listed here any more
         unlayered = pkg.editor_unlayered_image(context)
         if unlayered is not None:
             layout.separator()
@@ -429,6 +430,47 @@ class BFA_OT_open_in_image_editor(Operator):
         return {'FINISHED'}
 
 
+class IMAGE_PT_bfa_pull_settings(Panel):
+    """Round 14: the settings of the header pull buttons, nothing else (no operator buttons: the three buttons are right next to it).
+    A plain label as the title, the checkbox left of its label."""
+    bl_idname = "IMAGE_PT_bfa_pull_settings"
+    bl_label = "Pull Settings"
+    bl_space_type = 'IMAGE_EDITOR'
+    bl_region_type = 'HEADER'
+    bl_ui_units_x = 12
+
+    def draw(self, context):
+        layout = self.layout
+        layout.use_property_split = False
+        layout.label(text="Pull Settings")
+        layout.prop(context.scene, "bfa_pull_use_existing", text="Use Existing Render")
+
+
+def pull_button_entries(context):
+    """The three pull buttons of the header (icons as in the shelf, menus and the Layer menu): Pull Render, Pull Composite, Pull
+    Viewport. Use Existing Render of the settings popover is passed to the two that render."""
+    use = bool(getattr(context.scene, "bfa_pull_use_existing", False))
+    return [
+        OperatorEntry("bfa_paint.paint_over_render", text="Pull Render", icon='RENDER_RESULT', props={"use_existing": use}),
+        OperatorEntry("bfa_paint.paint_over_render", text="Pull Composite", icon='NODE_COMPOSITING',
+                      props={"source": 'COMPOSITE', "use_existing": use}),
+        OperatorEntry("bfa_paint.paint_over_viewport", text="Pull Viewport", icon='VIEW3D'),
+    ]
+
+
+def _slot_header_pulls(layout, context):
+    """Round 14: the three pulls as ONE joined icon button group, then the arrow of their settings popover. View and Paint mode of the
+    Image Editor, with any image or none (a pull makes a layered image from the picture); not in UV and Mask mode. Hook slot
+    ``header_pulls`` (right before the Paint Over toggle)."""
+    sd = context.space_data
+    if sd.mode == 'UV' or getattr(sd, "ui_mode", 'VIEW') == 'MASK':
+        return
+    row = layout.row(align=True)
+    for e in pull_button_entries(context):
+        e.draw(row, as_icon=True)
+    row.popover(panel="IMAGE_PT_bfa_pull_settings", text="")
+
+
 def _slot_header_overlay(layout, context):
     """The toggle and popover arrow next to the overlay controls of the Image Editor header (hook slot
     ``header_overlay``; the built-in version draws this in ``IMAGE_HT_header.draw`` after the overlay popover)."""
@@ -448,7 +490,7 @@ def _view3d_header(self, context):
     self.layout.operator("bfa_paint.paint_over_here", text="Paint Over", icon=PAINT_OVER_ICON)
 
 
-classes = (BFA_OT_toggle_target, BFA_OT_toggle_visible_3d, BFA_OT_camera_clear, BFA_OT_open_in_image_editor,
+classes = (IMAGE_PT_bfa_pull_settings, BFA_OT_toggle_target, BFA_OT_toggle_visible_3d, BFA_OT_camera_clear, BFA_OT_open_in_image_editor,
            POPOVER, IMAGE_PT_bfa_paint_over_settings)
 
 
@@ -480,6 +522,7 @@ def register_headers():
     bpy.utils.register_class(IMAGE_MT_bfa_from_3d)
     hooks.add("image_open_end", _slot_image_from_3d)
     hooks.add("header_overlay", _slot_header_overlay)
+    hooks.add("header_pulls", _slot_header_pulls)
     lu = _layers_ui()
     if lu is not None and layer_menu_paint_over not in lu.layer_menu_extra:
         lu.layer_menu_extra.append(layer_menu_paint_over)
@@ -493,6 +536,7 @@ def unregister_headers():
     hooks.remove("image_open_end", _slot_image_from_3d)
     bpy.utils.unregister_class(IMAGE_MT_bfa_from_3d)
     hooks.remove("header_overlay", _slot_header_overlay)
+    hooks.remove("header_pulls", _slot_header_pulls)
     lu = _layers_ui()
     if lu is not None and layer_menu_paint_over in lu.layer_menu_extra:
         lu.layer_menu_extra.remove(layer_menu_paint_over)

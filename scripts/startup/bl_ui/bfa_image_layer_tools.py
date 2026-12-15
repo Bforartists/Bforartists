@@ -28,15 +28,14 @@ def register_props():
     )
     bpy.types.Scene.bfa_layer_orientation = EnumProperty(
         name="Orientation",
-        # BFA - paint layers (round 8): the cage is always the layer's own rectangle and a scale always acts along the layer's
-        # own axes (a non-uniform scale along the canvas axes of a rotated layer would be a shear, which the format cannot
-        # store), so the dropdown only changes the Move axes and arrows. Lost if reverted: the tooltip promises a Global
-        # scale that does not exist.
-        description="Axes of the Move tool and its arrows. Scale and the cage always follow the layer's own axes",
+        # BFA - paint layers (round 14): Global acts again on Scale and the cage (round 8 had limited it to Move because a
+        # stretch along the canvas axes of a rotated layer is a shear; the result is applied to the pixels now, nothing is stored). Lost if
+        # reverted: the tooltip promises a Global scale that does not exist.
+        description="Axes of the layer transform tools: Move, Scale and the cage follow the layer's own axes (Local) or the canvas axes (Global)",
         items=[
             ('LOCAL', "Local", "Move along the axes of the layer: the arrows and the X / Y constraints follow its rotation",
              'ORIENTATION_LOCAL', 0),
-            ('GLOBAL', "Global", "Move along the axes of the canvas. Scaling still acts along the layer's own axes",
+            ('GLOBAL', "Global", "Move and scale along the axes of the canvas. A non-uniform scale of a rotated layer skews it and is applied to the pixels",
              'ORIENTATION_GLOBAL', 1),
         ],
     )
@@ -121,6 +120,9 @@ class _defs_image_layer_transform:
                 layout.label(text="Select a layer of a layered image")
                 return
             _layer_orientation_row(context, layout)
+            if context.scene.bfa_layer_orientation == 'GLOBAL':
+                # BFA - paint layers (round 14): a plain label, no icon. The destructive case is named where Global is chosen.
+                layout.label(text="Global scale of a rotated layer is applied to the pixels")
             layout.prop(act, "offset", index=0, text="Offset X")
             layout.prop(act, "offset", index=1, text="Offset Y")
             layout.prop(act, "scale", text="Scale")
@@ -139,7 +141,7 @@ class _defs_image_layer_transform:
             description=(
                 "Move, rotate and scale the active layer of a layered image with a cage. "
                 "Local: the cage follows the layer and scales along its own axes; Global: the box around the layer, "
-                "scaling along the canvas axes. Apply Transform makes the layer paintable again"
+                "scaling along the canvas axes (a non-uniform scale of a rotated layer skews it and is applied to the pixels). Apply Transform makes the layer paintable again"
             ),
             icon="ops.transform.transform",  # stand-in, needs its own icon
             widget="IMAGE_GGT_bfa_layer_transform",

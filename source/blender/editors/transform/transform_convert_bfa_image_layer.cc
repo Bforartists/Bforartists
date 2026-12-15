@@ -27,9 +27,11 @@
  *   transform there never moves UVs (also not with a mesh in Edit Mode).
  * - Values are written through the RNA properties of #BfaPaintLayer (same as the cage gizmo).
  *   Translation sets the offset only, rotation sets offset and rotation, scale sets offset and
- *   scale. Constrained scale (X or Y) acts on the canvas axes: for a rotated layer the lengths of
- *   the two control vectors are used, which is the same approximation as in the sequencer
- *   preview (a real shear is not representable).
+ *   scale. Scale with the Local orientation acts along the layer's own axes (only scale / scale_y change, a shear the layer
+ *   has stays); with any other orientation (Global: the canvas axes) the two control vectors give the linear map L the
+ *   transform applied (L = [hx hy] * R^-1) and the placement becomes L * M, decomposed exactly into rotation, shear and
+ *   the two scales (round 14, runtime shear, never stored): a stretch along the canvas X of a rotated layer is a shear, nothing is
+ *   approximated. Rotation adds to the rotation and keeps scale and shear.
  * - One user undo step per finished transform: the target (with the stack description before) is read when
  *   the transform starts, the complete layer step is pushed from #special_aftertrans_update__bfa_image_layer
  *   (#layer_transform_complete: description before / after, the pixels of an Auto Apply) marked `skip`; the generic
@@ -56,6 +58,7 @@
 
 #include "DNA_screen_types.h"
 #include "DNA_space_types.h"
+#include "DNA_view3d_types.h" /* V3D_ORIENT_LOCAL */
 
 #include "BKE_context.hh"
 #include "BKE_report.hh"
@@ -97,6 +100,47 @@ struct TransDataLayers {
 };
 
 }  // namespace
+
+/** BFA - paint layers (round 14): true while the running transform uses the layer's own axes (Local orientation). Any other
+ * orientation (Global, canvas axes) takes the exact decomposition path (#global_resize). Asked on every recalculation: the
+ * X / Y keys cycle `orient_curr` while the transform runs. */
+static bool orientation_is_local(const TransInfo *t)
+{
+  return t->orient[t->orient_curr].type == V3D_ORIENT_LOCAL;
+}
+
+/** BFA - paint layers (round 14): the layer \a tg after the transform applied the linear map L to its control points: \a hx and
+ * \a hy are the images of its two unit control vectors (R(rotation) columns), so L = [hx hy] * R^-1 and the new linear part is
+ * L * M with M = R * H * S. Decomposed back exactly. False when the result is a mirror or its scale leaves 1e-3 .. 1e3. */
+static bool global_resize(const layers::TransformTarget &tg,
+                          const float2 hx,
+                          const float2 hy,
+                          float r_scale[2],
+                          float &r_rotation,
+                          float &r_shear)
+{
+  const float c = std::cos(tg.rotation), s = std::sin(tg.rotation);
+  /* columns of L: L * e_x = hx * c - hy * s, L * e_y = hx * s + hy * c */
+  const float2 l0 = hx * c - hy * s;
+  const float2 l1 = hx * s + hy * c;
+  float m0[2][2], m1[2][2];
+  layers::placement_matrix(tg.rotation, tg.shear, tg.scale, m0);
+  for (int col = 0; col < 2; col++) {
+    m1[col][0] = l0.x * m0[col][0] + l1.x * m0[col][1];
+    m1[col][1] = l0.y * m0[col][0] + l1.y * m0[col][1];
+  }
+  if (!layers::placement_decompose(m1, tg.rotation, r_rotation, r_shear, r_scale)) {
+    return false;
+  }
+  /* Does the result FIT the stored placement (offset, scale, scale_y, rotation)? Yes when the shear moves no point of the layer
+   * by more than 2e-3 pixels (shear * scaled height): uniform factors, unrotated layers, quarter turns (axes swapped) and
+   * every case where the layer stays a rectangle. Then the shear is 0 and the values are exact to that epsilon: no bake. Any
+   * larger shear is a real parallelogram: the caller keeps it as the RUNTIME shear and the end of the transform applies it. */
+  if (std::abs(r_shear) * r_scale[1] * tg.layer_size[1] < 2e-3f) {
+    r_shear = 0.0f;
+  }
+  return r_scale[0] >= 1e-3f && r_scale[0] <= 1e3f && r_scale[1] >= 1e-3f && r_scale[1] <= 1e3f;
+}
 
 static void layer_transform_free(TransInfo * /*t*/,
                                  TransDataContainer *tc,
@@ -255,7 +299,10 @@ static void recalc_layers(TransInfo *t, TransDataContainer *tc)
       }
     }
   }
-  const bool analytic = resize && set->uniform_only;
+  /* BFA - paint layers (round 14): only the Local orientation is limited to a uniform scale for layers of different rotations;
+   * the canvas axes work for every layer (each gets L * M, see #global_resize). */
+  const bool global = resize && !orientation_is_local(t);
+  const bool analytic = resize && set->uniform_only && !global;
   if (analytic && constrained && !set->warned_uniform) {
     set->warned_uniform = true;
     BKE_report(t->reports, RPT_WARNING, "Several layers: uniform scale only");
@@ -267,7 +314,17 @@ static void recalc_layers(TransInfo *t, TransDataContainer *tc)
     for (const layers::TransformTarget &tg : set->targets) {
       bad = bad || tg.scale[0] * factor < 1e-3f || tg.scale[1] * factor < 1e-3f;
     }
-    if (!analytic) {
+    if (global) {
+      /* the factor of the uniform case is not meaningful here: every layer is checked on its own result */
+      bad = t->values_final[0] <= 0.0f || t->values_final[1] <= 0.0f;
+      for (int k = 0; k < int(set->targets.size()) && !bad; k++) {
+        const TransData2D *p = tc->data_2d + k * POINTS_PER_LAYER;
+        const float2 o = float2(p[0].loc);
+        float sc[2], rot, sh;
+        bad = !global_resize(set->targets[k], float2(p[1].loc) - o, float2(p[2].loc) - o, sc, rot, sh);
+      }
+    }
+    else if (!analytic) {
       for (int k = 0; k < int(set->targets.size()); k++) {
         const TransData2D *p = tc->data_2d + k * POINTS_PER_LAYER;
         const float2 o = float2(p[0].loc);
@@ -283,7 +340,7 @@ static void recalc_layers(TransInfo *t, TransDataContainer *tc)
         BKE_report(t->reports, RPT_WARNING, "A negative, zero or tiny scale is not supported: the layers keep their size (use Flip)");
       }
       for (const layers::TransformTarget &tg : set->targets) {
-        layers::layer_transform_write(t->context, tg, tg.offset, tg.scale, tg.rotation);
+        layers::layer_transform_write(t->context, tg, tg.offset, tg.scale, tg.rotation, tg.shear);
       }
       return;
     }
@@ -295,7 +352,17 @@ static void recalc_layers(TransInfo *t, TransDataContainer *tc)
     float2 origin = float2(p[0].loc);
     float scale[2] = {tg.scale[0], tg.scale[1]};
     float rotation = tg.rotation;
-    if (analytic) {
+    float shear = tg.shear;
+    if (global) {
+      /* BFA - paint layers (round 14): canvas axes (see #global_resize). Individual Origins: every layer scales about its own
+       * centre, so its centre stays. */
+      global_resize(tg, float2(p[1].loc) - origin, float2(p[2].loc) - origin, scale, rotation, shear);
+      if (individual) {
+        origin = float2((0.5f * tg.layer_size[0] + tg.offset[0]) / tg.canvas_size[0] * t->aspect[0],
+                        (0.5f * tg.layer_size[1] + tg.offset[1]) / tg.canvas_size[1] * t->aspect[1]);
+      }
+    }
+    else if (analytic) {
       const float2 start = float2((0.5f * tg.layer_size[0] + tg.offset[0]) / tg.canvas_size[0] * t->aspect[0],
                                   (0.5f * tg.layer_size[1] + tg.offset[1]) / tg.canvas_size[1] * t->aspect[1]);
       const float2 pivot = individual ? start : float2(t->center_global);
@@ -322,7 +389,7 @@ static void recalc_layers(TransInfo *t, TransDataContainer *tc)
     const float cx = origin.x / t->aspect[0] * tg.canvas_size[0];
     const float cy = origin.y / t->aspect[1] * tg.canvas_size[1];
     const float offset[2] = {cx - 0.5f * tg.layer_size[0], cy - 0.5f * tg.layer_size[1]};
-    layers::layer_transform_write(t->context, tg, offset, scale, rotation);
+    layers::layer_transform_write(t->context, tg, offset, scale, rotation, shear);
   }
 }
 
@@ -350,7 +417,25 @@ static void recalcData_bfa_image_layer(TransInfo *t)
 
   float scale[2] = {tg.scale[0], tg.scale[1]};
   float rotation = tg.rotation;
-  if (t->mode == TFM_RESIZE) {
+  float shear = tg.shear;
+  if (t->mode == TFM_RESIZE && !orientation_is_local(t)) {
+    /* BFA - paint layers (round 14): canvas axes: the layer becomes L * M, decomposed exactly (see #global_resize). A mirror
+     * or a scale outside 1e-3 .. 1e3 puts the layer back to its state before the transform, with the same warning. */
+    float sc[2], rot, sh;
+    if (t->values_final[0] <= 0.0f || t->values_final[1] <= 0.0f || !global_resize(tg, hx, hy, sc, rot, sh)) {
+      if (!tdl->warned_negative) {
+        tdl->warned_negative = true;
+        BKE_report(t->reports, RPT_WARNING, "A negative, zero or tiny scale is not supported: the layer keeps its size (use Flip)");
+      }
+      layers::layer_transform_write(t->context, tg, tg.offset, tg.scale, tg.rotation, tg.shear);
+      return;
+    }
+    scale[0] = sc[0];
+    scale[1] = sc[1];
+    rotation = rot;
+    shear = sh;
+  }
+  else if (t->mode == TFM_RESIZE) {
     /* A zero or negative factor (a drag through the pivot, typed -1, a mirror), or one that would end at the clamp,
      * would put the layer on the other side of the pivot or leave it at the 1e-3 floor: the layer goes back to its
      * state before the transform (not "the last valid state", which could be the clamp) and the user is told (a
@@ -361,7 +446,7 @@ static void recalcData_bfa_image_layer(TransInfo *t)
         tdl->warned_negative = true;
         BKE_report(t->reports, RPT_WARNING, "A negative, zero or tiny scale is not supported: the layer keeps its size (use Flip)");
       }
-      layers::layer_transform_write(t->context, tg, tg.offset, tg.scale, tg.rotation);
+      layers::layer_transform_write(t->context, tg, tg.offset, tg.scale, tg.rotation, tg.shear);
       return;
     }
     scale[0] = math::clamp(sx, 1e-3f, 1e3f);
@@ -372,7 +457,7 @@ static void recalcData_bfa_image_layer(TransInfo *t)
      * gave a negative value), the layer rotation is positive counter-clockwise. */
     rotation = tg.rotation - t->values_final[0];
   }
-  layers::layer_transform_write(t->context, tg, offset, scale, rotation);
+  layers::layer_transform_write(t->context, tg, offset, scale, rotation, shear);
 }
 
 static void special_aftertrans_update__bfa_image_layer(bContext *C, TransInfo *t)
@@ -383,7 +468,7 @@ static void special_aftertrans_update__bfa_image_layer(bContext *C, TransInfo *t
     TransDataLayers *set = static_cast<TransDataLayers *>(tc->data[0].extra);
     if (t->state == TRANS_CANCEL) {
       for (const layers::TransformTarget &tg : set->targets) {
-        layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation);
+        layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation, tg.shear);
       }
     }
     else {
@@ -399,7 +484,7 @@ static void special_aftertrans_update__bfa_image_layer(bContext *C, TransInfo *t
   TransDataLayer *tdl = static_cast<TransDataLayer *>(tc->data[0].extra);
   const layers::TransformTarget &tg = tdl->target;
   if (t->state == TRANS_CANCEL) {
-    layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation);
+    layers::layer_transform_write(C, tg, tg.offset, tg.scale, tg.rotation, tg.shear);
   }
   else {
     layers::layer_transform_complete(C, tdl->undo_name, tg);

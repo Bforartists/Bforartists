@@ -96,6 +96,15 @@ static float3x3 rotation_matrix(const float angle)
   return m;
 }
 
+/* BFA - paint layers (round 14): the inverse of the shear H = [[1, shear], [0, 1]] of a layer placement
+ * M = R * H * S (runtime shear): [[1, -shear], [0, 1]]. Column major: m[col][row]. */
+static float3x3 shear_inverse_matrix(const float shear)
+{
+  float3x3 m = float3x3::identity();
+  m[1][0] = -shear;
+  return m;
+}
+
 void LayersDrawingMode::draw_viewport() const
 {
   State &state = instance_.state;
@@ -175,6 +184,7 @@ void LayersDrawingMode::draw_viewport() const
       m = math::from_scale<float3x3, 2>(float2(1.0f) / layer_size) *
           math::from_location<float3x3>(centre) *
           math::from_scale<float3x3, 2>(float2(1.0f / l.scale, 1.0f / l.scale_y)) *
+          shear_inverse_matrix(l.shear) * /* BFA - round 14: identity without shear */
           rotation_matrix(-l.rotation) * math::from_location<float3x3>(-placed_centre) * flat_uv_to_px;
     }
 
@@ -193,7 +203,7 @@ void LayersDrawingMode::draw_viewport() const
     /* BFA - paint layers: scale is in the layer's own axes (scale, rotate, offset): the inverse
      * rotates back first and divides per axis, same as src_setup_transform on the CPU. Swapping
      * these two matrices makes non-uniform rotated layers shear. */
-    const bool pixel_aligned = l.scale == 1.0f && l.scale_y == 1.0f && l.rotation == 0.0f &&
+    const bool pixel_aligned = l.scale == 1.0f && l.scale_y == 1.0f && l.rotation == 0.0f && l.shear == 0.0f &&
                                l.offset_x == std::round(l.offset_x) &&
                                l.offset_y == std::round(l.offset_y);
     if (transformed && !pixel_aligned) {

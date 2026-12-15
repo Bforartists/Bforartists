@@ -102,6 +102,7 @@
 #include "BKE_main.hh"
 #include "BKE_paint.hh"
 #include "BKE_report.hh"
+#include "BKE_screen.hh" /* BFA - paint layers (round 14): region runtime (gizmo map) */
 #include "BKE_undo_system.hh"
 #include "BLI_path_utils.hh"
 #include "BLI_time.hh"
@@ -1597,6 +1598,7 @@ bool layer_transform_target(const bContext *C, TransformTarget &r_target, const 
   r_target.scale[0] = l.scale;
   r_target.scale[1] = l.scale_y;
   r_target.rotation = l.rotation;
+  r_target.shear = l.shear; /* BFA - paint layers (round 14) */
   /* parsing the whole stack is for the start of a transform; the gizmo groups ask for the target on every redraw */
   r_target.desc_before = with_desc ? desc_copy(flat) : nullptr;
   return r_target.idp != nullptr;
@@ -1610,8 +1612,10 @@ void layer_transform_corners(const TransformTarget &t, float r_corners[4][2])
   const float sx[4] = {-1.0f, 1.0f, 1.0f, -1.0f};
   const float sy[4] = {-1.0f, -1.0f, 1.0f, 1.0f};
   for (int i = 0; i < 4; i++) {
-    const float lx = sx[i] * 0.5f * t.layer_size[0] * t.scale[0];
     const float ly = sy[i] * 0.5f * t.layer_size[1] * t.scale[1];
+    /* BFA - paint layers (round 14): the shear H = [[1, shear], [0, 1]] acts on the scaled layer, before the rotation
+     * (runtime shear). Zero shear adds 0 * ly and gives the old corners. */
+    const float lx = sx[i] * 0.5f * t.layer_size[0] * t.scale[0] + t.shear * ly;
     r_corners[i][0] = cx + c * lx - s * ly;
     r_corners[i][1] = cy + s * lx + c * ly;
   }
@@ -1621,7 +1625,8 @@ void layer_transform_write(bContext *C,
                            const TransformTarget &target,
                            const float offset[2],
                            const float scale[2],
-                           const float rotation)
+                           const float rotation,
+                           const float shear)
 {
   if (target.flat == nullptr || target.idp == nullptr) {
     return;
@@ -1638,6 +1643,8 @@ void layer_transform_write(bContext *C,
   RNA_float_set_array(&ptr, "offset", offset);
   RNA_float_set_array(&ptr, "scale", scale);
   RNA_float_set(&ptr, "rotation", rotation);
+  /* BFA - paint layers (round 14): the shear never reaches the stored placement, it is the runtime shear of the running transform */
+  layer_runtime_shear_set(target.idp, shear);
   layers_property_changed(C, target.flat);
   WM_event_add_notifier(C, NC_IMAGE | ND_DISPLAY, target.flat);
 }
@@ -1840,6 +1847,7 @@ bool layer_transform_targets(const bContext *C,
       t.scale[0] = l.scale;
       t.scale[1] = l.scale_y;
       t.rotation = l.rotation;
+      t.shear = l.shear; /* BFA - paint layers (round 14) */
       t.desc_before = desc;
       if (t.idp != nullptr) {
         r_targets.append(t);
@@ -2901,6 +2909,36 @@ void selection_share_toggle(bContext *C, Image *flat, const int index, const boo
   }
 }
 
+/* BFA - paint layers (round 14): see the header. */
+void selection_share_reference(bContext *C, Image *flat, const int index)
+{
+  Stack st;
+  if (flat == nullptr || ID_IS_LINKED(&flat->id) || !stack_read(flat, st) || index < 0 || index >= int(st.layers.size())) {
+    return;
+  }
+  const bool value = st.layers[index].reference;
+  const bool share = in_selection(st, index);
+  bool changed = false;
+  for (const int64_t i : st.layers.index_range()) {
+    if (int(i) != index && !(share && in_selection(st, int(i)))) {
+      continue;
+    }
+    Layer &l = st.layers[i];
+    if (l.reference != value) {
+      l.reference = value;
+      changed = true;
+    }
+    if (!value && l.locked) {
+      l.locked = false;
+      changed = true;
+    }
+  }
+  if (changed) {
+    stack_write(flat, st);
+    layers_property_changed(C, flat);
+  }
+}
+
 /* BFA - paint layers (round 10): the keys of the layer list (Ctrl+G, Ctrl+J, Shift+D, Delete, A, Alt+A in the Image Editor).
  * One operator, `image.bfa_layer_key`, with the action as a property: its poll is the transform context (View or Paint mode of
  * a LAYERED image, no paint curve brush), so on a plain image, in UV or Mask mode and with a paint curve brush the key is not
@@ -3806,6 +3844,7 @@ static bool apply_core(ReportList *reports, OpCtx &c, const int i)
     e.offset_x = e.offset_y = 0.0f;
     e.scale = e.scale_y = 1.0f;
     e.rotation = 0.0f;
+    e.shear = 0.0f; /* BFA - paint layers (round 14): the resample holds the shear, the placement is the identity again */
     stack_write(c.flat, c.st); /* the old image loses its user */
     if (old->id.us == 0) {
       if (Rec *r = c.undo.find(old->id.name + 2)) {
@@ -3831,6 +3870,7 @@ static bool apply_core(ReportList *reports, OpCtx &c, const int i)
   e.offset_x = e.offset_y = 0.0f;
   e.scale = e.scale_y = 1.0f;
   e.rotation = 0.0f;
+  e.shear = 0.0f; /* BFA - paint layers (round 14) */
   return true;
 }
 
@@ -3898,7 +3938,8 @@ static bool layer_placed_corners(const OpCtx &c, const Layer &e, float r_corners
   const float co = std::cos(e.rotation), si = std::sin(e.rotation);
   const float sx[4] = {-1.0f, 1.0f, 1.0f, -1.0f}, sy[4] = {-1.0f, -1.0f, 1.0f, 1.0f};
   for (int k = 0; k < 4; k++) {
-    const float x = sx[k] * hw, y = sy[k] * hh;
+    const float y = sy[k] * hh;
+    const float x = sx[k] * hw + e.shear * y; /* BFA - paint layers (round 14): shear before rotation */
     r_corners[k][0] = cx + co * x - si * y;
     r_corners[k][1] = cy + si * x + co * y;
   }
@@ -4007,6 +4048,21 @@ bool layer_auto_apply_enabled(const bContext *C)
   return flat != nullptr && is_layered(flat) && auto_apply_get(flat);
 }
 
+/** BFA - paint layers (round 14): a finished transform needs the apply code when Auto Apply is on OR a target was skewed by a
+ * Global scale (runtime shear, see #layer_runtime_shear_set). */
+static bool auto_apply_needed(const bContext *C, const Vector<TransformTarget> &targets)
+{
+  if (layer_auto_apply_enabled(C)) {
+    return true;
+  }
+  for (const TransformTarget &t : targets) {
+    if (layer_runtime_shear_get(t.idp) != 0.0f) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** BFA - paint layers (round 11, fix round 8 item 1): Auto Apply of the layers that were TRANSFORMED (\a targets: one layer or
  * several, of one flat), never of `st.active` when that was not a target (the active layer can be locked, hidden or a group
  * while another selected layer was moved). Layers the transform did not change are skipped, apply_core refuses locked / hidden
@@ -4027,6 +4083,12 @@ static bool auto_apply_layers(bContext *C,
   }
   ReportList *reports = CTX_wm_reports(C);
   bool any = false;
+  /* BFA - paint layers (round 14): with Auto Apply OFF only the layers that a Global scale SKEWED (runtime shear != 0, their
+   * stored placement cannot hold a parallelogram) are applied: "skew overrides the setting". With it on every transformed
+   * layer is applied as before. A skewed layer that cannot be applied (8-bit layer in a float painting) goes back to its
+   * values from before the transform and the user is told. Lost if reverted: a skewing Global scale stays a plain scale. */
+  const bool option = layer_auto_apply_enabled(C);
+  int skewed = 0;
   for (const TransformTarget &t : targets) {
     const int k = layer_index_of_group(c.flat, t.idp);
     if (k < 0 || k >= int(c.st.layers.size()) || !c.st.layers[k].has_transform() ||
@@ -4034,12 +4096,37 @@ static bool auto_apply_layers(bContext *C,
     {
       continue; /* never resample a hidden or locked layer (the targets exclude them already, belt and braces) */
     }
-    if (!apply_core(reports, c, k)) {
-      BKE_report(reports, RPT_WARNING, "Auto Apply: a transform was kept as it is, it could not be applied");
+    const bool skew = c.st.layers[k].shear != 0.0f;
+    if (!option && !skew) {
       continue;
     }
+    if (!apply_core(reports, c, k)) {
+      if (skew) {
+        BKE_report(reports, RPT_WARNING, "Global scale: the skewed layer could not be applied, it keeps its size from before");
+        c.st.layers[k].offset_x = t.offset[0];
+        c.st.layers[k].offset_y = t.offset[1];
+        c.st.layers[k].scale = t.scale[0];
+        c.st.layers[k].scale_y = t.scale[1];
+        c.st.layers[k].rotation = t.rotation;
+        c.st.layers[k].shear = 0.0f;
+        layer_runtime_shear_set(t.idp, 0.0f);
+        any = true; /* the stack is written back with the restored values */
+      }
+      else {
+        BKE_report(reports, RPT_WARNING, "Auto Apply: a transform was kept as it is, it could not be applied");
+      }
+      continue;
+    }
+    if (skew) {
+      skewed++;
+    }
+    layer_runtime_shear_set(t.idp, 0.0f); /* baked: the placement is the identity now */
     any = true;
   }
+  if (skewed > 0) {
+    BKE_reportf(reports, RPT_INFO, "Global scale skewed %d layer(s): applied to the pixels", skewed);
+  }
+  /* BFA - end */
   if (!any) {
     return false;
   }
@@ -4082,7 +4169,8 @@ void layer_transform_complete(bContext *C, const char *name, const TransformTarg
   const bool caller_pushes = g_transform_op_pushes && wm != nullptr && wm->op_undo_depth <= 1;
   g_transform_op_pushes = false;
   OpCtx c;
-  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, target.desc_before, Vector<TransformTarget>{target});
+  const bool applied = auto_apply_needed(C, Vector<TransformTarget>{target}) && auto_apply_layers(C, c, target.desc_before, Vector<TransformTarget>{target});
+  layer_runtime_shear_clear(); /* BFA - paint layers (round 14): the transform is over, nothing stays sheared */
   if (ustack == nullptr || ustack->step_init != nullptr) {
     return;
   }
@@ -4107,7 +4195,8 @@ void layer_transform_complete_multi(bContext *C, const char *name, const Vector<
   g_transform_op_pushes = false;
   OpCtx c;
   const TransformTarget &first = targets[0];
-  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, first.desc_before, targets);
+  const bool applied = auto_apply_needed(C, targets) && auto_apply_layers(C, c, first.desc_before, targets);
+  layer_runtime_shear_clear(); /* BFA - paint layers (round 14) */
   if (ustack == nullptr || ustack->step_init != nullptr) {
     return;
   }
@@ -4130,7 +4219,8 @@ void layer_gizmo_complete_multi(bContext *C, const char *name, const Vector<Tran
   UndoStack *ustack = ED_undo_stack_get();
   OpCtx c;
   const TransformTarget &first = targets[0];
-  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, first.desc_before, targets);
+  const bool applied = auto_apply_needed(C, targets) && auto_apply_layers(C, c, first.desc_before, targets);
+  layer_runtime_shear_clear(); /* BFA - paint layers (round 14) */
   if (ustack == nullptr || ustack->step_init != nullptr) {
     return;
   }
@@ -4149,7 +4239,8 @@ void layer_gizmo_complete(bContext *C, const char *name, const TransformTarget &
 {
   UndoStack *ustack = ED_undo_stack_get();
   OpCtx c;
-  const bool applied = layer_auto_apply_enabled(C) && auto_apply_layers(C, c, target.desc_before, Vector<TransformTarget>{target});
+  const bool applied = auto_apply_needed(C, Vector<TransformTarget>{target}) && auto_apply_layers(C, c, target.desc_before, Vector<TransformTarget>{target});
+  layer_runtime_shear_clear(); /* BFA - paint layers (round 14): the transform is over, nothing stays sheared */
   if (ustack == nullptr || ustack->step_init != nullptr) {
     return;
   }
@@ -4567,6 +4658,22 @@ static wmOperatorStatus lazy_refresh_modal(bContext *C, wmOperator *op, const wm
   if (now - g_lazy.last_change < LAZY_REFRESH_DELAY) {
     return OPERATOR_RUNNING_MODAL | OPERATOR_PASS_THROUGH;
   }
+  /* BFA - paint layers (round 14): never end while a gizmo of this region is being dragged. The cage drag asks for a refresh
+   * (#request_lazy_refresh from its value setter), so this operator's handler belongs to the region of the cage; when a modal
+   * handler ends, #wm_gizmomaps_handled_modal_update (wm_event_system.cc) ends the MODAL gizmo of that region too (it frees its
+   * interaction data) while the gizmo tweak operator keeps running: its next event (a timer tick is enough) called the modal
+   * callback of the cage with null interaction data (EXCEPTION_ACCESS_VIOLATION in gizmo_cage2d_modal after a pause of the
+   * mouse of 0.35 s or more in the middle of a drag). The refresh simply waits until the drag is over. Lost if reverted: the
+   * crash comes back, for every handle and orientation. */
+  {
+    const ARegion *region = CTX_wm_region(C);
+    if (layer_gizmo_tweaking() ||
+        (region && region->runtime && region->runtime->gizmo_map && WM_gizmomap_get_modal(region->runtime->gizmo_map)))
+    {
+      return OPERATOR_RUNNING_MODAL | OPERATOR_PASS_THROUGH;
+    }
+  }
+  /* BFA - end */
   if (reflatten_all(CTX_data_main(C), op->reports) > 0) {
     WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, nullptr);
   }
@@ -4617,6 +4724,23 @@ static wmOperatorStatus undo_dump_exec(bContext * /*C*/, wmOperator *op)
 /** Test aid (fix round 8 item 10): write what the transform tools, the pivot, the box and the cage gizmo work on to the file
  * `filepath` (overwritten): the target layers (storage indices), the bounds of the 2D box (UV units), the pivot and the layer
  * the cage is on. The tests compare them, one list must feed all of them. */
+/** BFA - paint layers (round 14), test support: put a RUNTIME shear on a layer (the state of a Global scale in progress) so the tests
+ * can compare the live drawing and the flatten of a sheared layer with a numpy reference without driving a transform. Nothing is
+ * stored; `shear` 0 (or #layer_runtime_shear_clear through any transform end) removes it. */
+static wmOperatorStatus layer_test_shear_exec(bContext *C, wmOperator *op)
+{
+  OpCtx c;
+  int i = 0;
+  if (!op_begin(C, op, c, true) || !layer_index(op, c, i)) {
+    return OPERATOR_CANCELLED;
+  }
+  layer_runtime_shear_set(layer_group_at(c.flat, i), RNA_float_get(op->ptr, "shear"));
+  mark_out_of_date(c.flat);
+  DEG_id_tag_update(&c.flat->id, 0);
+  WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
+  return OPERATOR_FINISHED;
+}
+
 static wmOperatorStatus layer_info_exec(bContext *C, wmOperator *op)
 {
   char path[FILE_MAX];
@@ -4929,6 +5053,13 @@ BFA_LAYER_OT(OT_ui_rects,
              "Dump Button Rectangles",
              "Write the rectangles of the buttons of the region to a text file (internal, used by the tests)",
              ui_rects_exec,
+             OPTYPE_INTERNAL,
+             nullptr)
+BFA_LAYER_OT(OT_layer_test_shear,
+             "IMAGE_OT_bfa_layer_test_shear",
+             "Set Runtime Shear",
+             "Put a runtime shear on a layer, as a Global scale in progress does (internal, used by the tests, nothing is stored)",
+             ed::image_layers::layer_test_shear_exec,
              OPTYPE_INTERNAL,
              nullptr)
 BFA_LAYER_OT(OT_layer_info,
@@ -5319,6 +5450,7 @@ void ed::image_layers::layer_ops_register()
                 "Radians, counter-clockwise",
                 -6.3f,
                 6.3f);
+
   ot = add(OT_layer_replace_pixels, "IMAGE_OT_bfa_layer_replace_pixels", true);
   RNA_def_string(ot->srna,
                  "source",
@@ -5389,6 +5521,9 @@ void ed::image_layers::layer_ops_register()
   }
   ot = add(OT_ui_rects, "IMAGE_OT_bfa_ui_rects", false);
   RNA_def_string_file_path(ot->srna, "filepath", nullptr, FILE_MAX, "File Path", "Text file to write");
+  ot = add(OT_layer_test_shear, "IMAGE_OT_bfa_layer_test_shear", false);
+  RNA_def_int(ot->srna, "index", -1, -1, 4096, "Index", "Layer, -1 = the active one", -1, 4096);
+  RNA_def_float(ot->srna, "shear", 0.0f, -1e3f, 1e3f, "Shear", "Runtime shear along the layer's own X axis", -2.0f, 2.0f);
   ot = add(OT_layer_info, "IMAGE_OT_bfa_layer_info", false);
   RNA_def_string_file_path(ot->srna, "filepath", nullptr, FILE_MAX, "File Path", "Text file to write");
   ot = add(OT_undo_dump, "IMAGE_OT_bfa_undo_dump", false);

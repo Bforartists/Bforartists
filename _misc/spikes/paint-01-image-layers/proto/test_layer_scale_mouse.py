@@ -149,20 +149,36 @@ def gen():
                 name, after = pending_shot
                 pending_shot = None
                 ang, n = strip_angle(after)
-                # expected: the same stretched rectangle (64 f x 48 half sizes along u, v) clipped to the canvas, fitted the same way
-                yy, xx = np.mgrid[0:CH, 0:CW]
-                dx, dy = xx + 0.5 - s0["c"][0], yy + 0.5 - s0["c"][1]       # the zoom is 1, canvas pixels = screenshot pixels
-                inside = (np.abs(dx * u[0] + dy * u[1]) <= TW / 2 * f) & (np.abs(dx * v[0] + dy * v[1]) <= TH / 2)
-                ey, ex = np.nonzero(inside)
-                pts = np.stack([ex - ex.mean(), ey - ey.mean()], 1).astype(np.float64)
-                w_, v_ = np.linalg.eigh(pts.T @ pts / len(pts))
-                want = math.degrees(math.atan2(v_[1, 1], v_[0, 1])) % 180.0
-                dd = None if ang is None else min(abs(ang - want), 180 - abs(ang - want))
-                # No coloured constraint axis line is drawn by the Image Editor transform (3D View only): what is drawn is the title
-                # "Scale: f along local X", the white dashed helper line from the pivot to the MOUSE with a double arrow, and the layer stretched
-                # live. The stretch lies along the layer's own axis, in Local and in Global orientation (scale acts in the layer's axes).
-                T.check("%s, S X (mid drag screenshot %s): the live preview is stretched along the layer's own X axis: long axis %s deg (%d bright px) = %.2f deg of the same "
-                        "rectangle clipped to the canvas (own axis 30 deg)" % (orient, name, None if ang is None else round(ang, 2), n, want), dd is not None and dd < 1.5)
+                if orient == 'GLOBAL':
+                    # round 14: Global X: the preview is the parallelogram diag(f, 1) * M0 (the same mask as in test_global_scale_mouse.py)
+                    z = zoom_of()
+                    x0_, y0_ = to_window(0, 0)
+                    ix0, iy0 = int(round(x0_ - 0.5 * z - S["area"].x)), int(round(y0_ - 0.5 * z - S["area"].y))
+                    crop = after[iy0 + 1:iy0 + int(CH * z) - 1, ix0 + 1:ix0 + int(CW * z) - 1].mean(axis=2) > 0.55
+                    M0 = np.array([[math.cos(ROT), -math.sin(ROT)], [math.sin(ROT), math.cos(ROT)]])
+                    yy2, xx2 = np.mgrid[0:crop.shape[0], 0:crop.shape[1]]
+                    q = np.linalg.inv(np.diag([f, 1.0]) @ M0) @ np.stack([xx2.ravel() + 1.5 - s0["c"][0], yy2.ravel() + 1.5 - s0["c"][1]], 0)
+                    expm = ((np.abs(q[0]) <= TW / 2) & (np.abs(q[1]) <= TH / 2)).reshape(crop.shape)
+                    iou_ = float((crop & expm).sum()) / max(1.0, float((crop | expm).sum()))
+                    T.check("GLOBAL, S X (mid drag screenshot %s): the live preview is the parallelogram diag(f, 1) * M (IoU %.3f > 0.95)" % (name, iou_), iou_ > 0.95)
+                    continue_check = False
+                else:
+                    continue_check = True
+                if continue_check:
+                    # expected: the same stretched rectangle (64 f x 48 half sizes along u, v) clipped to the canvas, fitted the same way
+                    yy, xx = np.mgrid[0:CH, 0:CW]
+                    dx, dy = xx + 0.5 - s0["c"][0], yy + 0.5 - s0["c"][1]       # the zoom is 1, canvas pixels = screenshot pixels
+                    inside = (np.abs(dx * u[0] + dy * u[1]) <= TW / 2 * f) & (np.abs(dx * v[0] + dy * v[1]) <= TH / 2)
+                    ey, ex = np.nonzero(inside)
+                    pts = np.stack([ex - ex.mean(), ey - ey.mean()], 1).astype(np.float64)
+                    w_, v_ = np.linalg.eigh(pts.T @ pts / len(pts))
+                    want = math.degrees(math.atan2(v_[1, 1], v_[0, 1])) % 180.0
+                    dd = None if ang is None else min(abs(ang - want), 180 - abs(ang - want))
+                    # No coloured constraint axis line is drawn by the Image Editor transform (3D View only): what is drawn is the title
+                    # "Scale: f along local X", the white dashed helper line from the pivot to the MOUSE with a double arrow, and the layer stretched
+                    # live. The stretch lies along the layer's own axis, in Local and in Global orientation (scale acts in the layer's axes).
+                    T.check("%s, S X (mid drag screenshot %s): the live preview is stretched along the layer's own X axis: long axis %s deg (%d bright px) = %.2f deg of the same "
+                            "rectangle clipped to the canvas (own axis 30 deg)" % (orient, name, None if ang is None else round(ang, 2), n, want), dd is not None and dd < 1.5)
             p = s0["c"]
             if kind == 'uniform':
                 exp_s = (s0["sx"] * f, s0["sy"] * f)
@@ -173,6 +189,22 @@ def gen():
             ds = max(abs(s1["sx"] - exp_s[0]), abs(s1["sy"] - exp_s[1]))
             dc = math.hypot(s1["c"][0] - exp_c[0], s1["c"][1] - exp_c[1])
             dr = abs(s1["r"] - s0["r"])
+            if orient == 'GLOBAL' and kind != 'uniform':
+                # round 14: applied to the pixels (plain placement afterwards); the picture is checked in test_global_scale_mouse.py
+                # the numbers (round 14 review): the baked picture is the parallelogram diag(g) * M0 about the pivot (= the layer centre), g from the
+                # factor the operator ended with, compared with the numpy mask (IoU), not only "applied"
+                g_ = np.array([f if kind == 'X' else 1.0, f if kind == 'Y' else 1.0])
+                M0_ = np.array([[math.cos(s0["r"]), -math.sin(s0["r"])], [math.sin(s0["r"]), math.cos(s0["r"])]]) @ np.diag([s0["sx"], s0["sy"]])
+                got_ = pix(bpy.data.images[tag].bfa_layers.layers[1].image)[..., 3] > 0.5
+                yy_, xx_ = np.mgrid[0:got_.shape[0], 0:got_.shape[1]]
+                q_ = np.linalg.inv(np.diag(g_) @ M0_) @ np.stack([xx_.ravel() + 0.5 - s0["c"][0], yy_.ravel() + 0.5 - s0["c"][1]], 0)
+                exp_ = ((np.abs(q_[0]) <= TW / 2) & (np.abs(q_[1]) <= TH / 2)).reshape(got_.shape)
+                iou2_ = float((got_ & exp_).sum()) / max(1.0, float((got_ | exp_).sum()))
+                T.check("GLOBAL, S%s by mouse: factor %.4f > 1.2, the skewing result is applied: plain placement (scale %.4f, %.4f, rotation %.5f), baked picture = diag(g) * M0 (IoU %.4f > 0.985)" % (" " + kind, f, s1["sx"], s1["sy"], s1["r"], iou2_),
+                        f > 1.2 and abs(s1["sx"] - 1) < 1e-6 and abs(s1["sy"] - 1) < 1e-6 and abs(s1["r"]) < 1e-6 and iou2_ > 0.985)
+                undo()
+                yield 0.4
+                continue
             T.check("%s, S%s by mouse: factor %.4f > 1.2, scale (%.4f, %.4f) = want (%.4f, %.4f), centre moved %.4f px (pivot is the centre), rotation kept (%.5f)" % (
                 orient, "" if kind == 'uniform' else " " + kind, f, s1["sx"], s1["sy"], exp_s[0], exp_s[1], dc, dr),
                 f > 1.2 and ds < 1e-3 and dc < 0.05 and dr < 1e-4, "scale err %.5f" % ds)

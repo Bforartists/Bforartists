@@ -16,12 +16,15 @@ for fl in 0 1; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > $LOGD/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" $LOGD/$t.$fl.log
   done
-  for t in test_stroke_refusal test_refuse_edits test_render_refresh test_pixel_tokens test_layer_transform test_layer_gizmo test_layer_transform_tools test_layer_transform_fixes test_layer_transform_ui test_layer_selection_ops test_layer_multi_transform test_layer_color_settings test_layer_scale_mouse test_round13_cursor_imagetab test_fix8_targets test_fix8_color test_fix8_selection_undo test_fix8_individual_origins test_multi_undo_walk; do
+  for t in test_stroke_refusal test_refuse_edits test_render_refresh test_pixel_tokens test_layer_transform test_layer_gizmo test_layer_transform_tools test_layer_transform_fixes test_layer_transform_ui test_layer_selection_ops test_layer_multi_transform test_layer_color_settings test_layer_scale_mouse test_round13_cursor_imagetab test_fix8_targets test_fix8_color test_fix8_selection_undo test_fix8_individual_origins test_multi_undo_walk test_global_scale_skew test_global_scale_mouse; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > $LOGD/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" $LOGD/$t.$fl.log
   done
   # a Python error in a draw function of the layer UI only shows in the console log
   grep -a "Traceback" $LOGD/test_layer_transform_ui.$fl.log > /dev/null && echo "RESULT FAIL test_layer_transform_ui: Traceback in the console log" || echo "RESULT PASS test_layer_transform_ui: no Traceback in the console log"
+  # BFA - round 14: the same GPU / flatten / numpy comparison for layers with a shear (FORMAT.md v1.8)
+  BFA_CASESET=shear FLOAT=$fl timeout 900 $E --factory-startup --enable-event-simulate --python $P/test_flatten_vs_gpu.py > $LOGD/test_flatten_vs_gpu_shear.$fl.log 2>&1
+  grep -a "RESULT SUMMARY\|RESULT FAIL" $LOGD/test_flatten_vs_gpu_shear.$fl.log
   for t in test_save_no_addon test_merge_down test_vanilla_roundtrip test_keymap_macos; do
     FLOAT=$fl timeout 600 $E -b --factory-startup --python $P/$t.py > $LOGD/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" $LOGD/$t.$fl.log

@@ -27,9 +27,12 @@
 #   image_open_end   IMAGE_MT_image.draw, below "Open"            Import OpenRaster
 #   image_save_end   IMAGE_MT_image.draw, below "Save a Copy"     Export OpenRaster
 #   image_edit       IMAGE_MT_image.draw, after the transform     Convert to Layered Image, Flatten to Image
+#   header_pulls     IMAGE_HT_header.draw, before header_overlay    the three Pull buttons + their settings arrow (round 14)
+#   image_properties IMAGE_PT_image_properties.draw, first        readout + options of a layered image; a CLAIM (the
+#                                                                 slot returns True) replaces template_image (round 14)
 
-SLOTS = ("editor_menus", "header_centre", "header_overlay", "image_new", "image_open_end",
-         "image_save_end", "image_edit")
+SLOTS = ("editor_menus", "header_centre", "header_pulls", "header_overlay", "image_new", "image_open_end",
+         "image_save_end", "image_edit", "image_properties")
 
 _slots = {name: [] for name in SLOTS}
 _reported = set()

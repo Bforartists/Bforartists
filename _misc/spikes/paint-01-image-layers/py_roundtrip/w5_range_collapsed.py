@@ -78,9 +78,18 @@ def gen():
 
     def sweep():
         rows = {}
+        last_new = None
+        n_rows = len(flat.bfa_layers.layers)
         for y in range(ie.y + ie.height - 60, ie.y + 60, -6):
             yield from mclick(x, y)
-            rows.setdefault(flat.bfa_layers.active_index, []).append(y)
+            a = flat.bfa_layers.active_index
+            if a not in rows:
+                last_new = y
+            rows.setdefault(a, []).append(y)
+            # round 14 (test tier time): stop 60 px below the row where the LAST new layer was found (the empty panel below the rows
+            # is not scanned all the way down any more: the editor is 900 px tall, the sweep was 140 clicks)
+            if len(rows) >= n_rows and last_new - y > 60:
+                break
         rows_all.clear()
         rows_all.update({i: sorted(v) for i, v in rows.items()})
         return {i: sorted(v)[len(v) // 2] for i, v in rows.items()}

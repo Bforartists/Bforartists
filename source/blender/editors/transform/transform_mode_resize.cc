@@ -28,6 +28,10 @@
 
 #include "UI_interface.hh"
 
+#include "BLI_string.hh" /* BFA - paint layers (round 14): BLI_strncat */
+
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers (round 14) */
+
 #include "transform.hh"
 #include "transform_constraints.hh"
 #include "transform_convert.hh"
@@ -246,6 +250,14 @@ static void applyResize(TransInfo *t)
   }
 
   recalc_data(t);
+
+  /* BFA - paint layers (round 14): a Global scale of a rotated layer that turns its rectangle into a parallelogram is applied
+   * to the pixels when it is confirmed (the stored placement cannot hold a shear). Say so in the header text while it runs,
+   * where the user is looking. Lost if reverted: the destructive result comes without a warning during the drag. */
+  if (t->data_type == &TransConvertType_BfaImageLayer && ed::image_layers::layer_transform_skew_active()) {
+    BLI_strncat(str, "  (skew: will be applied to the pixels)");
+  }
+  /* BFA - end */
 
   ED_area_status_text(t->area, str);
 }

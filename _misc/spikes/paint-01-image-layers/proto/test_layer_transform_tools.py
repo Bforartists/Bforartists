@@ -125,6 +125,30 @@ def centre(v=None):
     return LW / 2 + v["ox"], LH / 2 + v["oy"]
 
 
+def baked_iou(v0, g, pivot):
+    """BFA - round 14 (review): Global scale of a rotated layer is APPLIED to the pixels. IoU of the opaque part of the baked layer image
+    with the numpy parallelogram diag(g) * M0 (M0 = R(r) diag(sx, sy) of the values before) about `pivot` (the layer centre c0 goes to
+    pivot + g (c0 - pivot)); both masks are cut by the canvas the same way. Returns (IoU, image size)."""
+    M0 = np.array([[math.cos(v0["r"]), -math.sin(v0["r"])], [math.sin(v0["r"]), math.cos(v0["r"])]]) @ np.diag([v0["sx"], v0["sy"]])
+    c0 = np.array(centre(v0))
+    p = np.array(pivot)
+    gg = np.array(g, dtype=np.float64)
+    c1 = p + gg * (c0 - p)
+    img = lay().image
+    got = pix(img)[..., 3] > 0.5
+    ys, xs = np.mgrid[0:got.shape[0], 0:got.shape[1]]
+    q = np.linalg.inv(np.diag(gg) @ M0) @ np.stack([xs.ravel() + 0.5 - c1[0], ys.ravel() + 0.5 - c1[1]], 0)
+    exp = ((np.abs(q[0]) <= LW / 2) & (np.abs(q[1]) <= LH / 2)).reshape(got.shape)
+    return float((got & exp).sum()) / max(1.0, float((got | exp).sum())), tuple(img.size)
+
+
+def last_resize_value():
+    for o in reversed(list(bpy.context.window_manager.operators)):
+        if o.bl_idname == "TRANSFORM_OT_resize":
+            return tuple(o.properties.value)
+    return None
+
+
 def ev(t, val, x, y, **kw):
     S["win"].event_simulate(type=t, value=val, x=int(round(x)), y=int(round(y)), **kw)
 
@@ -441,6 +465,11 @@ def gen():
     yield 0.3
     v0 = vals()
     r_, f = v0["r"], 1.5
+    # BFA - round 14: the own-axis rule is the LOCAL orientation now; in Global a typed X scales along the canvas axis (a rotated layer is
+    # then applied to its pixels, checked in the orientation section below and in test_global_scale_skew.py)
+    bpy.data.images["x_flat"].bfa_layers.orientation = 'LOCAL'
+    undo_push("orientation local for the typed X")
+    yield 0.2
     yield from typed("resize", ['X', 'ONE', 'PERIOD', 'FIVE', 'RET'])
     v1 = vals()
     # round 8: a scale always acts along the layer's own axes (no approximation, no shear): X 1.5 multiplies ONLY the X scale
@@ -449,6 +478,11 @@ def gen():
             abs(v1["sx"] - exp_x) < 2e-3 and abs(v1["sy"] - exp_y) < 2e-3)
     undo()
     yield 0.3
+    # BFA - round 14: the legacy checks below assume the canvas axes (see the Global line at the top of this part): back to Global (the first
+    # version of the change left Local on, and "Move, X, 0.1" then moved along the layer's own X axis)
+    bpy.data.images["x_flat"].bfa_layers.orientation = 'GLOBAL'
+    undo_push("orientation global again")
+    yield 0.2
 
     # ---- typed values through the real modal keys
     v0 = vals()
@@ -868,7 +902,7 @@ def gen():
         b, m = yield from gizmo_pixels("orient_scale_" + orient.lower(), "builtin.scale")
         c0 = to_window(*centre())
         allp = [from_screenshot_rc(r_, c_) for r_, c_ in zip(*np.nonzero(m))]
-        want = r0_      # round 8: the scale handles follow the layer in Global too
+        want = r0_ if orient == 'LOCAL' else 0.0      # round 14: the scale handles follow the Orientation again (Global: the canvas axes)
         ux, uy = math.cos(want), math.sin(want)
         band = [p for p in allp if 12 < (p[0] - c0[0]) * ux + (p[1] - c0[1]) * uy < 100 and abs(-(p[0] - c0[0]) * uy + (p[1] - c0[1]) * ux) < 3]
         T.check("%s: the X scale axis is found along %.2f rad (%d gizmo pixels)" % (orient, want, len(band)), len(band) > 20)
@@ -884,16 +918,15 @@ def gen():
             d0 = math.hypot(path[k][0] - c0[0], path[k][1] - c0[1])
             d1 = math.hypot(path[-1][0] - c0[0], path[-1][1] - c0[1])
             f = d1 / d0
-            if True:
+            if orient == 'LOCAL':
                 T.check("LOCAL: Scale box drag changes ONLY the X stored scale (%.4f -> %.4f, factor %.3f, mouse ratio %.3f), Y %.4f -> %.4f, rotation unchanged, centre fixed (%.3f, %.3f)" % (
                     v0["sx"], v1["sx"], v1["sx"] / v0["sx"], f, v0["sy"], v1["sy"], v1["ox"] - v0["ox"], v1["oy"] - v0["oy"]),
                     abs(v1["sx"] / v0["sx"] - f) < 0.05 * f and abs(v1["sy"] - v0["sy"]) < 1e-5 and abs(v1["r"] - v0["r"]) < 1e-5 and abs(v1["ox"] - v0["ox"]) < 0.05 and abs(v1["oy"] - v0["oy"]) < 0.05)
             else:
-                fx = (path[-1][0] - c0[0]) / (path[k][0] - c0[0])
-                exp_sx, exp_sy = v0["sx"] * math.hypot(fx * math.cos(r0_), math.sin(r0_)), v0["sy"] * math.hypot(fx * math.sin(r0_), math.cos(r0_))
-                T.check("GLOBAL: Scale box along the canvas X changes both stored scales (%.4f -> %.4f, %.4f -> %.4f; control vector formula %.4f, %.4f), centre fixed" % (
-                    v0["sx"], v1["sx"], v0["sy"], v1["sy"], exp_sx, exp_sy),
-                    abs(v1["sx"] - exp_sx) < 0.02 * exp_sx and abs(v1["sy"] - exp_sy) < 0.02 * exp_sy and abs(v1["ox"] - v0["ox"]) < 0.05 and abs(v1["oy"] - v0["oy"]) < 0.05)
+                fv_ = last_resize_value() or (1.0, 1.0, 1.0)
+                iou_, size_ = baked_iou(v0, (fv_[0], fv_[1]), centre(v0))
+                T.check("GLOBAL: Scale box along the canvas X of a layer rotated %.2f rad (operator factor %.4f, mouse ratio %.3f): the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s) = diag(g) * M0 (IoU %.4f > 0.985)" % (r0_, fv_[0], f, v1["sx"], v1["sy"], v1["r"], size_, iou_),
+                        abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and size_ == (CW, CH) and iou_ > 0.985 and abs(fv_[0] - f) < 0.1 * f and fv_[1] == 1.0)
             n1 = undo_pos()
             T.check("%s: Scale drag = one user undo step (%d)" % (orient, n1[0] - n0[0]), n1[0] - n0[0] == one)
             undo()
@@ -902,12 +935,13 @@ def gen():
         v0 = vals()
         yield from typed("resize", ['X', 'TWO', 'RET'])
         v1 = vals()
-        if True:
+        if orient == 'LOCAL':
             T.check("LOCAL: typed S X 2 doubles ONLY the X stored scale (%.4f -> %.4f, Y %.4f -> %.4f)" % (v0["sx"], v1["sx"], v0["sy"], v1["sy"]),
                     abs(v1["sx"] - 2 * v0["sx"]) < 1e-3 and abs(v1["sy"] - v0["sy"]) < 1e-4)
         else:
-            T.check("GLOBAL: typed S X 2 acts on the canvas axes: both stored scales change (%.4f, %.4f)" % (v1["sx"], v1["sy"]),
-                    v1["sx"] > v0["sx"] * 1.2 and abs(v1["sy"] - v0["sy"]) > 0.01)
+            iou_, size_ = baked_iou(v0, (2.0, 1.0), centre(v0))
+            T.check("GLOBAL: typed S X 2 acts on the canvas X axis: the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s) = diag(2, 1) * M0 (IoU %.4f > 0.985)" % (v1["sx"], v1["sy"], v1["r"], size_, iou_),
+                    abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and size_ == (CW, CH) and iou_ > 0.985)
         undo()
         yield 0.3
         # -- the cage
@@ -917,7 +951,7 @@ def gen():
         v0 = vals()
         (bx0, by0), (bx1, by1) = box_of(v0)
         cxx, cyy = centre(v0)
-        if True:
+        if orient == 'LOCAL':
             vx_, vy_ = -math.sin(r0_), math.cos(r0_)
             top = to_window(cxx + vx_ * LH / 2 * v0["sy"], cyy + vy_ * LH / 2 * v0["sy"])
             bot_c = (cxx - vx_ * LH / 2 * v0["sy"], cyy - vy_ * LH / 2 * v0["sy"])
@@ -935,7 +969,7 @@ def gen():
         v1 = vals()
         z = zoom_of()
         grow = ((path[-1][0] - path[k][0]) * direction[0] + (path[-1][1] - path[k][1]) * direction[1]) / z
-        if True:
+        if orient == 'LOCAL':
             exp_h = LH * v0["sy"] + grow
             T.check("LOCAL cage, top edge dragged along the layer's Y: ONLY the Y stored scale changes (%.4f -> %.4f, height %.2f -> %.2f px, expected %.2f), X scale and rotation unchanged" % (
                 v0["sy"], v1["sy"], LH * v0["sy"], LH * v1["sy"], exp_h), abs(LH * v1["sy"] - exp_h) < 0.04 * exp_h and abs(v1["sx"] - v0["sx"]) < 1e-5 and abs(v1["r"] - v0["r"]) < 1e-5)
@@ -943,15 +977,11 @@ def gen():
             bot1 = (cxn - vx_ * LH / 2 * v1["sy"], cyn - vy_ * LH / 2 * v1["sy"])
             T.check("LOCAL cage: the opposite (bottom) edge stays fixed (moved %.3f px)" % math.hypot(bot1[0] - bot_c[0], bot1[1] - bot_c[1]), math.hypot(bot1[0] - bot_c[0], bot1[1] - bot_c[1]) < 0.3)
         else:
-            (nb0x, nb0y), (nb1x, nb1y) = box_of(v1)
-            h0, h1 = by1 - by0, nb1y - nb0y
-            cn = centre(v1)
-            fy = (h0 + grow) / h0
-            exp_c = ((cxx - (bx0 + bx1) / 2) * 1.0 + (bx0 + bx1) / 2, by0 + (cyy - by0) * fy)
-            T.check("GLOBAL cage, top edge of the box dragged up: the layer centre goes through the stretch about the bottom edge (%.2f, %.2f), expected (%.2f, %.2f); both stored scales change (%.4f, %.4f)" % (
-                cn[0], cn[1], exp_c[0], exp_c[1], v1["sx"], v1["sy"]),
-                abs(cn[0] - exp_c[0]) < 0.6 and abs(cn[1] - exp_c[1]) < 0.6 and v1["sy"] != v0["sy"] and v1["sx"] != v0["sx"] and abs(v1["r"] - v0["r"]) < 1e-5)
-            T.check("GLOBAL cage: the bottom edge of the box stays (moved %.2f px of %.1f)" % (nb0y - by0, h1), abs(nb0y - by0) < 0.06 * h1)
+            # the factor of the drag: the box grew by `grow` pixels, the bottom edge of the box stays: g = (1, (h0 + grow) / h0), pivot (cx, by0)
+            exp_gy = ((by1 - by0) + grow) / (by1 - by0)
+            iou_, size_ = baked_iou(v0, (1.0, exp_gy), (cxx, by0))
+            T.check("GLOBAL cage, top edge of the box dragged up by %.2f px (box height %.2f, factor %.4f): the skewing result is applied (plain placement: scale %.4f, %.4f, rotation %.5f), baked picture (image %s) = diag(1, g) * M0 about the bottom edge (IoU %.4f > 0.985)" % (grow, by1 - by0, exp_gy, v1["sx"], v1["sy"], v1["r"], size_, iou_),
+                    abs(v1["sx"] - 1.0) < 1e-6 and abs(v1["sy"] - 1.0) < 1e-6 and abs(v1["r"]) < 1e-6 and size_ == (CW, CH) and iou_ > 0.985)
         n1 = undo_pos()
         T.check("%s cage drag = one user undo step (%d)" % (orient, n1[0] - n0[0]), n1[0] - n0[0] == one)
         undo()

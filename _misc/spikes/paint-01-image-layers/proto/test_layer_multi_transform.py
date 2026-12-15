@@ -683,12 +683,16 @@ def part_real():
         c = centre_of(b)
         tcheck("S + mouse: layer %d exact for the factor of the operator" % i, vec6(vals(i)), (b["ox"] + (f - 1) * (c[0] - P[0]), b["oy"] + (f - 1) * (c[1] - P[1]), b["s"] * f, b["sy"] * f, b["r"]))
     undo(); yield 0.4
+    # BFA - round 14: this check is about the LOCAL orientation (layers of different rotations have no common axes: uniform only). With the
+    # Global orientation the same keys stretch every layer along the canvas X (shear): test_global_scale_skew.py part 4 (three layers of different rotations, Global S X) and test_global_scale_mouse.py part C3 (the Global cage of two layers).
+    bpy.context.scene.bfa_layer_orientation = 'LOCAL'
     before = [vals(i) for i in idx]
     yield from modal('resize', [(pw[0] + 60, pw[1]), (pw[0] + 90, pw[1])], typed=['X', 'ONE', 'PERIOD', 'FIVE'])
     for i, b in zip(idx, before):
         c = centre_of(b)
         tcheck("S X 1.5 typed with different rotations: layer %d got the uniform 1.5 (axis ignored)" % i, vec6(vals(i)), (b["ox"] + 0.5 * (c[0] - P[0]), b["oy"] + 0.5 * (c[1] - P[1]), b["s"] * 1.5, b["sy"] * 1.5, b["r"]))
     undo(); yield 0.4
+    bpy.context.scene.bfa_layer_orientation = 'LOCAL'   # BFA - round 14: the old cage of several layers (uniform corners, inert sides) is the Local one; Global is in test_global_scale_mouse.py
 
     # ================================================================ the cage of several layers
     with ctx():

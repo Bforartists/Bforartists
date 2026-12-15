@@ -1308,6 +1308,15 @@ class IMAGE_HT_header(Header):
 
         layout.separator_spacer()
 
+        # BFA - paint layers: the Pull buttons (round 14), the Paint Over toggle and popover (what is shown in 3D) at the start of the
+        # right group, left of the gizmo and overlay controls. They sit HERE, not after the overlay popover: the Options popover at
+        # the end of this function is added to the `row` variable of the last row above, so everything drawn after the overlay
+        # rows lands to the right of Options and was pushed out of the header (measured, y5_header_pulls.py). Lost: the pull
+        # buttons and the Paint Over toggle do not show in the header.
+        _bfa_layer_hooks.draw("header_pulls", layout, context)
+        _bfa_layer_hooks.draw("header_overlay", layout, context)
+        # BFA - end
+
         # Gizmo toggle & popover.
         row = layout.row(align=True)
         row.prop(sima, "show_gizmo", icon="GIZMO", text="")
@@ -1321,11 +1330,6 @@ class IMAGE_HT_header(Header):
         sub = row.row(align=True)
         sub.active = overlay.show_overlays
         sub.popover(panel="IMAGE_PT_overlay", text="")
-
-        # BFA - paint layers: the Paint Over toggle and popover (what is shown in 3D) next to the overlay controls, so
-        # the Options dropdown stays the last, far right, item. Lost: no Paint Over toggle / popover.
-        _bfa_layer_hooks.draw("header_overlay", layout, context)
-        # BFA - end
 
         # BFA - moved Search above to be consistent
         if ima:
@@ -1562,6 +1566,13 @@ class IMAGE_PT_image_properties(Panel):
 
         sima = context.space_data
         iuser = sima.image_user
+
+        # BFA - paint layers (round 14): a layered image shows the painting (size, type, layers, saved file, colour
+        # options) instead of the settings of its flat; the slot returns True when it drew them. Reverting this shows the
+        # flat's Source / Size / Float Buffer block on a layered image again.
+        if _bfa_layer_hooks.draw("image_properties", layout, context):
+            return
+        # BFA - end
 
         layout.template_image(sima, "image", iuser, multiview=True)
 

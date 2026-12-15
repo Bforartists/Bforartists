@@ -38,7 +38,7 @@ from bpy.types import Menu, Operator, Panel
 from bl_ui import bfa_image_layers_hooks as hooks
 from bl_ui.bfa_image_layers_shelf import OperatorEntry, Separator, draw_entries, tab_category_fix, tab_poll
 
-from . import stack, ops
+from . import stack, ops, ora
 
 
 extra_rows = []
@@ -282,8 +282,8 @@ class IMAGE_PT_bfapl_layers(Panel):
 
 
 class IMAGE_PT_bfapl_layers_transform(Panel):
-    """Sub-section "Transform" of the sidebar Layers panel: the placement of the active layer (the same four
-    values as the Transform Layer tool settings). The operators are in the header menu and the tool shelf."""
+    """Sub-section "Transform" of the sidebar Layers panel: the placement of the active layer (the same values as the
+    Transform Layer tool settings). The operators are in the header menu and the tool shelf."""
     bl_space_type = 'IMAGE_EDITOR'
     bl_region_type = 'UI'
     bl_category = "Layers"
@@ -481,10 +481,61 @@ def _slot_image_edit(layout, context):
             _op(layout, "image.bfa_make_layered", conv, text="Convert to Layered Image", icon=CONVERT_ICON)
 
 
+def _readout_row(layout, label, value):
+    """One readout line: label right-aligned in the left 30 %, value left-aligned (the look of the property-split rows
+    of the Layers panel, without a property behind it)."""
+    split = layout.split(factor=0.3)
+    left = split.row()
+    left.alignment = 'RIGHT'
+    left.label(text=label)
+    split.label(text=value)
+
+
+def _slot_image_properties(layout, context):
+    """BFA - paint layers (round 14): the Image tab of a LAYERED image shows the painting, not its flat. The flat's own
+    Source / Size / Float Buffer / Type / Color block (template_image) is not drawn, since changing any of it would
+    resize or blank the flat under its layers. Readout: size, type, layer count, the saved .ora file. Options: Color Space and
+    View as Render of the painting (applied to the flat and every layer image, one undo step) and the two Save Layered
+    operators. Returns True (a claim: IMAGE_PT_image_properties skips template_image); a plain image returns nothing."""
+    img = _shown_image(context)
+    if img is None or not stack.is_layered(img):
+        return False
+    layers = img.bfa_layers
+    entries = list(layers.layers)
+    groups = sum(1 for e in entries if e.is_group)
+    count = len(entries) - groups
+    text = "%d" % count if not groups else "%d (%d %s)" % (count, groups, "group" if groups == 1 else "groups")
+    path = img.get(ora.ORA_PATH_KEY, "")
+    if path and len(path) > 28:
+        path = ".." + path[-26:]
+
+    layout.use_property_split = False
+    col = layout.column(align=True)
+    _readout_row(col, "Size", "%d x %d px" % tuple(img.size))
+    _readout_row(col, "Type", "32-bit float" if img.is_float else "8-bit")
+    _readout_row(col, "Layers", text)
+    _readout_row(col, "Saved as", path or "Not saved as layered image")
+
+    layout.separator()
+    col = layout.column()
+    col.use_property_split = True
+    col.use_property_decorate = False
+    col.prop(layers, "colorspace", text="Color Space")
+    col.use_property_split = False
+    col.prop(layers, "view_as_render", text="View as Render")  # BFA - checkbox floats left of its label
+
+    layout.separator()
+    col = layout.column(align=True)
+    col.operator("bfa_pl.save_layered", text="Save Layered Image", icon='FILE_TICK')
+    col.operator("bfa_pl.save_layered_as", text="Save Layered Image As...", icon='SAVE_AS')
+    return True
+
+
 SLOT_FUNCTIONS = (("editor_menus", _slot_editor_menus), ("header_centre", _slot_header_centre),
                   ("image_new", _slot_image_new),
                   ("image_open_end", _slot_image_open_end), ("image_save_end", _slot_image_save_end),
-                  ("image_edit", _slot_image_edit))
+                  ("image_edit", _slot_image_edit),
+                  ("image_properties", _slot_image_properties))
 
 SHELF_PANELS = (IMAGE_PT_bfa_layer_shelf, IMAGE_PT_bfa_layer_shelf_transform, IMAGE_PT_bfa_layer_shelf_snap,
                 IMAGE_PT_bfa_layer_tools_transform)

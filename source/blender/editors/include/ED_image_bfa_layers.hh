@@ -74,6 +74,12 @@ struct Layer {
   /** Y scale (key `scale_y`, optional, absent = #scale). Scale is in the layer's own axes. */
   float scale_y = 1.0f;
   float rotation = 0.0f;
+  /** BFA - paint layers (round 14): RUNTIME ONLY, never stored (see #layer_runtime_shear_set). The linear part of the
+   * placement is M = R(rotation) * H(shear) * S(scale, scale_y) with H = [[1, shear], [0, 1]]: the layer is scaled, then
+   * sheared along its own X axis (x += shear * y, pivot = the layer centre), then rotated. A Global scale of a rotated layer
+   * needs it (a rectangle becomes a parallelogram); it exists between the start and the end of that transform, the end bakes
+   * it into the pixels. 0 for every layer read outside such a transform. */
+  float shear = 0.0f;
   /** Optional key `depth` (FORMAT.md), 0 = automatic. Stored for clients that place layers in
    * space (the Python add-on); no native code reads it. */
   float depth = 0.0f;
@@ -99,7 +105,8 @@ struct Layer {
 
   bool has_transform() const
   {
-    return offset_x != 0.0f || offset_y != 0.0f || scale != 1.0f || scale_y != 1.0f || rotation != 0.0f;
+    return offset_x != 0.0f || offset_y != 0.0f || scale != 1.0f || scale_y != 1.0f || rotation != 0.0f ||
+           shear != 0.0f;
   }
 };
 
@@ -184,6 +191,11 @@ bool move_node_action(
  * button: when that entry is selected, copy its new state to every other selected entry (the layer tree calls this from
  * the button, so the click stays one undo step). Does nothing for an entry that is not selected. */
 void selection_share_toggle(bContext *C, Image *flat, int index, bool lock);
+
+/** BFA - paint layers (round 14): the Reference button of the entry \a index was just clicked: every other SELECTED entry gets the
+ * same state, and an entry whose Reference is now OFF is unlocked too (a pulled layer is a locked reference layer; off must leave
+ * a paintable layer). Runs in the undo step of the click. */
+void selection_share_reference(bContext *C, Image *flat, int index);
 
 /** Update callback of every RNA property of the layers (rna_image_bfa_layers.cc): the stack
  * parameters changed, so the stored picture is out of date. Marks it, tags the image and requests
@@ -402,6 +414,8 @@ struct TransformTarget {
   float offset[2] = {0.0f, 0.0f};
   float scale[2] = {1.0f, 1.0f};
   float rotation = 0.0f;
+  /** BFA - paint layers (round 14): the runtime shear of the layer (see #Layer::shear), 0 when the target is read. */
+  float shear = 0.0f;
   /** The stack description (`bfa_paint` group) of the flat when the target was read: the "before" of the
    * layer undo step (see #layer_transform_complete). */
   std::shared_ptr<LayerDesc> desc_before;
@@ -465,7 +479,29 @@ void layer_transform_write(bContext *C,
                            const TransformTarget &target,
                            const float offset[2],
                            const float scale[2],
-                           float rotation);
+                           float rotation,
+                           float shear);
+
+/** BFA - paint layers (round 14): the RUNTIME shear table. Only a Global scale in progress puts a value here (keyed by the
+ * layer's IDProperty group); #stack_read copies it into #Layer::shear; nothing writes it into the file; the end of the
+ * transform bakes it (#layer_transform_complete) and clears the table, a cancel clears it too. 0 removes the entry. */
+void layer_runtime_shear_set(const IDProperty *group, float shear);
+float layer_runtime_shear_get(const IDProperty *group);
+bool layer_runtime_shear_any();
+void layer_runtime_shear_clear();
+
+/** A Global scale that fits no stored placement is running: the transform header says it will be applied to the pixels. */
+inline bool layer_transform_skew_active()
+{
+  return layer_runtime_shear_any();
+}
+
+/** BFA - paint layers (round 14): the linear part of a placement, M = R(rotation) * H(shear) * S(scale) as a 2x2 matrix in
+ * column major order `m[col][row]`, and its exact decomposition back (QR: rotation from the first column, then shear and
+ * the Y scale from the second). \a prev_rotation picks the 2 pi multiple closest to the old value so a value never jumps.
+ * #placement_decompose returns false for a mirroring (det <= 0) or a degenerate matrix: the callers keep the old state. */
+void placement_matrix(float rotation, float shear, const float scale[2], float r_m[2][2]);
+bool placement_decompose(const float m[2][2], float prev_rotation, float &r_rotation, float &r_shear, float r_scale[2]);
 
 /** While true the layer operators refuse ("Finish the transform first"): set by the transform
  * conversion for the whole length of a Move / Rotate / Scale. */

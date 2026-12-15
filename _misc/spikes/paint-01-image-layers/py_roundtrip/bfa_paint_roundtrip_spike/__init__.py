@@ -1419,6 +1419,11 @@ def register():
     bpy.types.Image.bfa_paint_over = PointerProperty(type=sync.PaintOverOptions)
     # Registered properties, not custom properties: they stay out of Scene / Camera > Custom Properties.
     bpy.types.Scene.bfa_paint_render_stamp = StringProperty(options={'HIDDEN'})
+    # BFA - paint layers (round 14): the setting of the header pull buttons (their popover), tool state of the scene
+    bpy.types.Scene.bfa_pull_use_existing = BoolProperty(
+        name="Use Existing Render", default=False,
+        description="Pull Render and Pull Composite copy the Render Result that exists, without rendering the current frame first. "
+                    "Off: the current frame is rendered, then copied")
     bpy.types.Camera.bfa_paint_show_bg_prev = IntProperty(default=-1, options={'HIDDEN'})
     bpy.app.handlers.render_post.append(_render_post)
     bpy.app.handlers.render_complete.append(_render_complete_pull)
@@ -1464,6 +1469,7 @@ def unregister():
         if f in h:
             h.remove(f)
     del bpy.types.Scene.bfa_paint_render_stamp
+    del bpy.types.Scene.bfa_pull_use_existing
     del bpy.types.Camera.bfa_paint_show_bg_prev
     for c in reversed(classes):
         bpy.utils.unregister_class(c)

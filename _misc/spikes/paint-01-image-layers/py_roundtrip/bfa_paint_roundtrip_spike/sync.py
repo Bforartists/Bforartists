@@ -245,11 +245,6 @@ def set_layer_mapping(mat, L, canvas):
     for n, nm in zip([uvn] + m, names):
         n.name = nm
         n.label = "Layer placement"
-    for n in m:
-        n.vector_type = 'POINT'
-    uvn.location = (-900, 0)
-    for i, n in enumerate(m):
-        n.location = (-700 + 200 * i, 0)
     m[0].inputs["Location"].default_value = (-(lw / 2.0 + L["offset_x"]), -(lh / 2.0 + L["offset_y"]), 0.0)
     m[0].inputs["Rotation"].default_value = (0.0, 0.0, 0.0)
     m[0].inputs["Scale"].default_value = (cw, ch, 1.0)

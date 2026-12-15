@@ -47,6 +47,14 @@
  *   layer. While the cage is modal #layer_update_state does not run, and the layer operators
  *   refuse (#layer_gizmo_tweaking in their poll), so the stack normally does not change at all
  *   during a drag.
+ * - Round 14 (runtime shear, never stored): the placement is M = R * H(shear) * S. Orientation GLOBAL: the cage is the axis aligned
+ *   box around the layer (or around all selected layers) and every handle works: the change since the start of the drag is
+ *   an affine map A of the canvas, the layer becomes A_linear * M (its centre goes through A) and that is decomposed back
+ *   exactly (#placement_decompose): a side handle stretches along the canvas axis. When the result is still a rectangle the
+ *   stored values hold it (no shear); when it is a parallelogram the shear is RUNTIME only (#layer_runtime_shear_set), the
+ *   cage box and the preview follow it, and the end of the drag applies (bakes) the layer. Orientation LOCAL: the layer's own
+ *   rectangle as before (bit for bit the old code path), no shear ever arises. Several layers: Local keeps the uniform corner
+ *   handles and inert side handles.
  * - Pixel aspect other than 1: the cage space is stretched vertically, and the cage rotates in that
  *   stretched space, which shears the matrix. During a rotate drag the scale is therefore kept and
  *   the angle is taken from the first axis of the matrix (#layer_matrix_set).
@@ -135,6 +143,10 @@ struct LayerGizmoGroup {
   bool changed = false;
   /** Offset x, y, scale x, rotation, scale y when the drag started. */
   float start[5] = {0.0f, 0.0f, 1.0f, 0.0f, 1.0f};
+  /** BFA - paint layers (round 14): the runtime shear when the drag started (always 0: a shear never outlives a drag). */
+  float start_shear = 0.0f;
+  /** Several layers in Global orientation: every handle works (non-uniform scale shears), see multi_matrix_set. */
+  bool multi_general = false;
   /** The target as read when the drag started (its stack description is the "before" of the undo step). */
   layers::TransformTarget start_target;
   /** Orientation Global (the cage is the axis aligned box around the layer) and, for the drag, the box and the
@@ -158,7 +170,8 @@ bool target_values_get(const LayerGizmoGroup *group,
                        const layers::TransformTarget &tg,
                        float r_offset[2],
                        float r_scale[2],
-                       float *r_rotation)
+                       float *r_rotation,
+                       float *r_shear)
 {
   if (!pinned_image_alive_ptr(group, tg.flat) || layers::layer_index_of_group(tg.flat, tg.idp) < 0) {
     return false;
@@ -167,6 +180,7 @@ bool target_values_get(const LayerGizmoGroup *group,
   RNA_float_get_array(&ptr, "offset", r_offset);
   RNA_float_get_array(&ptr, "scale", r_scale);
   *r_rotation = RNA_float_get(&ptr, "rotation");
+  *r_shear = layers::layer_runtime_shear_get(tg.idp); /* BFA - round 14: runtime only */
   return true;
 }
 
@@ -176,11 +190,12 @@ void multi_box_live(const LayerGizmoGroup *group, float r_box[4])
   float lo[2] = {1e30f, 1e30f}, hi[2] = {-1e30f, -1e30f};
   for (const layers::TransformTarget &tg : group->targets) {
     layers::TransformTarget live = tg;
-    float rot;
-    if (!target_values_get(group, tg, live.offset, live.scale, &rot)) {
+    float rot, shear;
+    if (!target_values_get(group, tg, live.offset, live.scale, &rot, &shear)) {
       continue;
     }
     live.rotation = rot;
+    live.shear = shear;
     float p[4][2];
     layers::layer_transform_corners(live, p);
     for (int j = 0; j < 4; j++) {
@@ -201,14 +216,17 @@ void layer_box_get(const LayerGizmoGroup *group,
                    const float offset[2],
                    const float scale[2],
                    const float rotation,
+                   const float shear,
                    float r_box[4])
 {
   const float cx = group->layer_size[0] * 0.5f + offset[0];
   const float cy = group->layer_size[1] * 0.5f + offset[1];
+  /* BFA - paint layers (round 14): the half extent of M * (+-hw, +-hh) with M = R * H * S, i.e. of the parallelogram
+   * (the box of a sheared layer). With shear 0 this is the old |c| hw + |s| hh form. */
   const float c = std::cos(rotation), s = std::sin(rotation);
   const float hw = group->layer_size[0] * 0.5f * scale[0], hh = group->layer_size[1] * 0.5f * scale[1];
-  const float ex = std::abs(c) * hw + std::abs(s) * hh;
-  const float ey = std::abs(s) * hw + std::abs(c) * hh;
+  const float ex = std::abs(c) * hw + std::abs(c * shear - s) * hh;
+  const float ey = std::abs(s) * hw + std::abs(s * shear + c) * hh;
   r_box[0] = cx;
   r_box[1] = cy;
   r_box[2] = std::max(2.0f * ex, 1e-3f);
@@ -349,11 +367,13 @@ bool layer_pointer_get(const LayerGizmoGroup *group, PointerRNA *r_ptr)
 void layer_values_get(const LayerGizmoGroup *group,
                       float r_offset[2],
                       float r_scale[2],
-                      float *r_rotation)
+                      float *r_rotation,
+                      float *r_shear)
 {
   r_offset[0] = r_offset[1] = 0.0f;
   r_scale[0] = r_scale[1] = 1.0f;
   *r_rotation = 0.0f;
+  *r_shear = 0.0f;
   PointerRNA ptr;
   if (!layer_pointer_get(group, &ptr)) {
     return;
@@ -361,6 +381,68 @@ void layer_values_get(const LayerGizmoGroup *group,
   RNA_float_get_array(&ptr, "offset", r_offset);
   RNA_float_get_array(&ptr, "scale", r_scale);
   *r_rotation = RNA_float_get(&ptr, "rotation");
+  *r_shear = layers::layer_runtime_shear_get(group->layer_idp); /* BFA - round 14: runtime only */
+}
+
+/** BFA - paint layers (round 14): the layer \a tg as it was at the start of a drag, with the linear map \a lin (2x2, column
+ * major) applied to its linear part and its centre moved to \a centre; returns the decomposed values (the shear is the
+ * RUNTIME shear, 0 when the result fits the stored placement). False (nothing written) when the result would be a mirror or
+ * degenerate. */
+bool layer_apply_linear(const layers::TransformTarget &tg,
+                        const float lin[2][2],
+                        const float centre[2],
+                        float r_offset[2],
+                        float r_scale[2],
+                        float &r_rotation,
+                        float &r_shear)
+{
+  /* An (almost) identity map is "no change": return the values of the start exactly. A cancelled drag restores the matrix of the
+   * start, the inverse product is the identity only up to float noise, and the cancel has to give back the very same values. */
+  {
+    const float cx0 = tg.layer_size[0] * 0.5f + tg.offset[0], cy0 = tg.layer_size[1] * 0.5f + tg.offset[1];
+    if (std::abs(lin[0][0] - 1.0f) < 1e-5f && std::abs(lin[1][1] - 1.0f) < 1e-5f && std::abs(lin[0][1]) < 1e-5f &&
+        std::abs(lin[1][0]) < 1e-5f && std::abs(centre[0] - cx0) < 1e-4f && std::abs(centre[1] - cy0) < 1e-4f)
+    {
+      r_offset[0] = tg.offset[0];
+      r_offset[1] = tg.offset[1];
+      r_scale[0] = tg.scale[0];
+      r_scale[1] = tg.scale[1];
+      r_rotation = tg.rotation;
+      r_shear = 0.0f;
+      return true;
+    }
+  }
+  float m0[2][2], m1[2][2];
+  layers::placement_matrix(tg.rotation, tg.shear, tg.scale, m0);
+  for (int col = 0; col < 2; col++) {
+    m1[col][0] = lin[0][0] * m0[col][0] + lin[1][0] * m0[col][1];
+    m1[col][1] = lin[0][1] * m0[col][0] + lin[1][1] * m0[col][1];
+  }
+  float scale[2], rot, shear;
+  if (!layers::placement_decompose(m1, tg.rotation, rot, shear, scale)) {
+    return false;
+  }
+  r_scale[0] = math::clamp(scale[0], LAYER_SCALE_MIN, LAYER_SCALE_MAX);
+  r_scale[1] = math::clamp(scale[1], LAYER_SCALE_MIN, LAYER_SCALE_MAX);
+  r_rotation = rot;
+  /* the result fits the stored placement when the shear moves no point by more than 2e-3 px (see global_resize in
+   * transform_convert_bfa_image_layer.cc): then no shear, no bake */
+  r_shear = (std::abs(shear) * r_scale[1] * tg.layer_size[1] < 2e-3f) ? 0.0f : shear;
+  r_offset[0] = centre[0] - tg.layer_size[0] * 0.5f;
+  r_offset[1] = centre[1] - tg.layer_size[1] * 0.5f;
+  return true;
+}
+
+/** BFA - paint layers (round 14): the header text of a cage drag that skews (the Scale transform has the same warning in its
+ * header, transform_mode_resize.cc): the result is a parallelogram that is applied to the pixels when the drag ends. \a skew
+ * false (or null area) gives the header back. */
+static void skew_status_text(const bContext *C, const bool skew)
+{
+  ScrArea *area = C ? CTX_wm_area(C) : nullptr;
+  if (area == nullptr) {
+    return;
+  }
+  ED_area_status_text(area, skew ? "Skew: the layer will be applied to the pixels when you release" : nullptr);
 }
 
 /* -------------------------------------------------------------------- */
@@ -383,12 +465,12 @@ void layer_matrix_get(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, void *va
     loc_rot_size_to_mat4(matrix, bloc, brot, bsize);
     return;
   }
-  float offset[2], scale[2], rotation;
-  layer_values_get(group, offset, scale, &rotation);
+  float offset[2], scale[2], rotation, shear;
+  layer_values_get(group, offset, scale, &rotation, &shear);
   if (group->global) {
     /* Global: the box around the layer, no rotation (the cage dimensions are 1 x 1, the matrix carries the size). */
     float box[4];
-    layer_box_get(group, offset, scale, rotation, box);
+    layer_box_get(group, offset, scale, rotation, shear, box);
     const float bloc[3] = {box[0], box[1], 0.0f};
     const float bsize[3] = {box[2], box[3], 1.0f};
     float brot[3][3];
@@ -417,7 +499,10 @@ void multi_matrix_set(const wmGizmo *gz, const LayerGizmoGroup *group, const flo
     return;
   }
   const int part = gz->highlight_part;
-  if (ELEM(part,
+  /* BFA - paint layers (round 14): Local orientation keeps the old behaviour (side handles do nothing); Global makes them
+   * work, the layers are stretched along the canvas axes (and sheared, see below). */
+  if (!group->multi_general &&
+      ELEM(part,
            ED_GIZMO_CAGE2D_PART_SCALE_MIN_X,
            ED_GIZMO_CAGE2D_PART_SCALE_MAX_X,
            ED_GIZMO_CAGE2D_PART_SCALE_MIN_Y,
@@ -435,7 +520,7 @@ void multi_matrix_set(const wmGizmo *gz, const LayerGizmoGroup *group, const flo
   float eul[3];
   const float zero_rot[3] = {0.0f, 0.0f, 0.0f};
   mat4_to_compatible_eulO(eul, zero_rot, EULER_ORDER_XYZ, matrix);
-  bool any = false;
+  bool any = false, any_skew = false;
   for (const layers::TransformTarget &tg : group->drag_targets) {
     if (!pinned_image_alive_ptr(group, tg.flat) || layers::layer_index_of_group(tg.flat, tg.idp) < 0) {
       continue;
@@ -443,20 +528,26 @@ void multi_matrix_set(const wmGizmo *gz, const LayerGizmoGroup *group, const flo
     float c0[3] = {tg.layer_size[0] * 0.5f + tg.offset[0], tg.layer_size[1] * 0.5f + tg.offset[1], 0.0f};
     float c1[3];
     mul_v3_m4v3(c1, a, c0);
-    float hx[3] = {std::cos(tg.rotation), std::sin(tg.rotation), 0.0f};
-    float hy[3] = {-std::sin(tg.rotation), std::cos(tg.rotation), 0.0f};
-    mul_mat3_m4_v3(a, hx);
-    mul_mat3_m4_v3(a, hy);
-    const float scale[2] = {math::clamp(tg.scale[0] * len_v2(hx), LAYER_SCALE_MIN, LAYER_SCALE_MAX),
-                            math::clamp(tg.scale[1] * len_v2(hy), LAYER_SCALE_MIN, LAYER_SCALE_MAX)};
-    const float offset[2] = {c1[0] - tg.layer_size[0] * 0.5f, c1[1] - tg.layer_size[1] * 0.5f};
+    /* BFA - paint layers (round 14): the linear part of A goes through the whole placement matrix (also non-uniform, a
+     * stretch of a rotated layer is a shear), then the result is decomposed exactly. Replaces the old per axis length rule,
+     * which gave the same values for the similarities of before. */
+    const float lin[2][2] = {{a[0][0], a[0][1]}, {a[1][0], a[1][1]}};
+    const float c1_2[2] = {c1[0], c1[1]};
+    float scale[2], rotation, shear, offset[2];
+    if (!layer_apply_linear(tg, lin, c1_2, offset, scale, rotation, shear)) {
+      continue; /* a mirror (a handle dragged through the opposite side): this layer keeps its last value */
+    }
+    UNUSED_VARS(eul);
     PointerRNA ptr = RNA_pointer_create_discrete(&tg.flat->id, RNA_BfaPaintLayer, tg.idp);
     RNA_float_set_array(&ptr, "offset", offset);
     RNA_float_set_array(&ptr, "scale", scale);
-    RNA_float_set(&ptr, "rotation", tg.rotation + eul[2]);
+    RNA_float_set(&ptr, "rotation", rotation);
+    layers::layer_runtime_shear_set(tg.idp, shear); /* BFA - round 14: runtime only, baked when the drag ends */
     any = true;
+    any_skew = any_skew || shear != 0.0f;
   }
   if (any) {
+    skew_status_text(group->C, any_skew); /* BFA - round 14 */
     const_cast<LayerGizmoGroup *>(group)->changed = true;
     layers::layers_property_changed(group->C, group->drag_targets[0].flat);
     WM_event_add_notifier(group->C, NC_IMAGE | ND_DISPLAY, group->drag_targets[0].flat);
@@ -483,8 +574,8 @@ void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const vo
   float loc[3], rot[3][3], size[3];
   mat4_to_loc_rot_size(loc, rot, size, matrix);
 
-  float offset_old[2], scale_old[2], rotation_old;
-  layer_values_get(group, offset_old, scale_old, &rotation_old);
+  float offset_old[2], scale_old[2], rotation_old, shear_old;
+  layer_values_get(group, offset_old, scale_old, &rotation_old, &shear_old);
 
   if (group->global) {
     /* Global: the matrix is the box around the layer, scaled / turned / moved by the handles. The change since the start of
@@ -506,25 +597,34 @@ void layer_matrix_set(const wmGizmo *gz, wmGizmoProperty * /*gz_prop*/, const vo
     float c0[3] = {group->layer_size[0] * 0.5f + start_offset[0], group->layer_size[1] * 0.5f + start_offset[1], 0.0f};
     float c1[3];
     mul_v3_m4v3(c1, a, c0);
-    float hx[3] = {std::cos(start_rot), std::sin(start_rot), 0.0f};
-    float hy[3] = {-std::sin(start_rot), std::cos(start_rot), 0.0f};
-    mul_mat3_m4_v3(a, hx);
-    mul_mat3_m4_v3(a, hy);
-    float eul[3];
-    const float zero_rot[3] = {0.0f, 0.0f, 0.0f};
-    mat4_to_compatible_eulO(eul, zero_rot, EULER_ORDER_XYZ, matrix);
-    const float g_scale[2] = {math::clamp(start_scale[0] * len_v2(hx), LAYER_SCALE_MIN, LAYER_SCALE_MAX),
-                              math::clamp(start_scale[1] * len_v2(hy), LAYER_SCALE_MIN, LAYER_SCALE_MAX)};
-    const float g_rotation = start_rot + eul[2];
-    const float g_offset[2] = {c1[0] - group->layer_size[0] * 0.5f, c1[1] - group->layer_size[1] * 0.5f};
+    /* BFA - paint layers (round 14): the layer becomes L * M0 (L = the linear part of A), decomposed exactly into rotation,
+     * shear and the two scales: a side handle stretches along the canvas axis and shears a rotated layer, the rotate handle
+     * adds its angle, nothing else changes. Replaces the old per axis length rule (exact only for rotations of 0 / 90
+     * degrees). Lost if reverted: Global cage drags of a rotated layer are skewed again. */
+    layers::TransformTarget tg0 = group->start_target;
+    tg0.layer_size[0] = group->layer_size[0];
+    tg0.layer_size[1] = group->layer_size[1];
+    tg0.scale[0] = start_scale[0];
+    tg0.scale[1] = start_scale[1];
+    tg0.rotation = start_rot;
+    tg0.shear = group->start_shear;
+    const float lin[2][2] = {{a[0][0], a[0][1]}, {a[1][0], a[1][1]}};
+    const float c1_2[2] = {c1[0], c1[1]};
+    float g_offset[2], g_scale[2], g_rotation, g_shear;
+    if (!layer_apply_linear(tg0, lin, c1_2, g_offset, g_scale, g_rotation, g_shear)) {
+      return; /* a mirror: the layer keeps its last value */
+    }
+    UNUSED_VARS(start_offset);
     if (g_offset[0] == offset_old[0] && g_offset[1] == offset_old[1] && g_scale[0] == scale_old[0] &&
-        g_scale[1] == scale_old[1] && g_rotation == rotation_old)
+        g_scale[1] == scale_old[1] && g_rotation == rotation_old && g_shear == shear_old)
     {
       return;
     }
     RNA_float_set_array(&ptr, "offset", g_offset);
     RNA_float_set_array(&ptr, "scale", g_scale);
     RNA_float_set(&ptr, "rotation", g_rotation);
+    layers::layer_runtime_shear_set(group->layer_idp, g_shear); /* BFA - round 14: runtime only, baked when the drag ends */
+    skew_status_text(group->C, g_shear != 0.0f);
     const_cast<LayerGizmoGroup *>(group)->changed = true;
     layers::layers_property_changed(group->C, group->flat);
     WM_event_add_notifier(group->C, NC_IMAGE | ND_DISPLAY, group->flat);
@@ -652,6 +752,9 @@ void layer_update_state(const bContext *C, wmGizmoGroup *gzgroup)
     if (group->multi) {
       group->targets = many;
       group->global = true;
+      /* BFA - paint layers (round 14): Global orientation: every handle works (non-uniform corner and side handles); Local
+       * keeps the uniform corners and the inert side handles. */
+      group->multi_general = layers::orientation_global_get(flat);
       float aspx = 1.0f, aspy = 1.0f;
       ED_space_image_get_aspect(CTX_wm_space_image(C), &aspx, &aspy);
       group->aspect_y = aspy;
@@ -659,12 +762,14 @@ void layer_update_state(const bContext *C, wmGizmoGroup *gzgroup)
       RNA_enum_set(group->cage->ptr,
                    "transform",
                    ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_ROTATE |
-                       ED_GIZMO_CAGE_XFORM_FLAG_SCALE_UNIFORM);
+                       (group->multi_general ? ED_GIZMO_CAGE_XFORM_FLAG_SCALE :
+                                               ED_GIZMO_CAGE_XFORM_FLAG_SCALE_UNIFORM));
       RNA_float_set_array(group->cage->ptr, "dimensions", dims_one);
       WM_gizmo_set_flag(group->cage, WM_GIZMO_HIDDEN, false);
       return;
     }
     group->targets.clear();
+    group->multi_general = false;
     RNA_enum_set(group->cage->ptr,
                  "transform",
                  ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_ROTATE |
@@ -688,11 +793,11 @@ void layer_update_state(const bContext *C, wmGizmoGroup *gzgroup)
     BKE_image_release_ibuf(layer_image, ibuf, nullptr);
   }
   copy_v2_v2(group->layer_size, size);
-  /* BFA - paint layers (round 8): ONE cage, always the layer's own rectangle. The old Global mode drew the axis aligned
-   * box around a rotated layer and scaled along the canvas axes, which cannot be stored (the format has no shear), so a
-   * rotated layer got a skewed, unpredictable result. Scaling acts along the layer's own axes in both orientations; Global
-   * matters for Move only. Lost if reverted: a Global scale of a rotated layer is skewed again. */
-  group->global = false;
+  /* BFA - paint layers (round 14): the Orientation setting decides again (round 8 had forced the layer's own rectangle
+   * because the format could not store a stretch along the canvas axes of a rotated layer; with `shear` it can). Global: the
+   * axis aligned box around the layer with working side handles (a rotated layer is sheared); Local: the layer's own
+   * rectangle, or its parallelogram when it is sheared. Lost if reverted: the cage is always the layer's own rectangle. */
+  group->global = layers::orientation_global_get(flat);
   /* BFA - end */
   const float dims_global[2] = {1.0f, 1.0f};
   RNA_float_set_array(group->cage->ptr, "dimensions", group->global ? dims_global : size);
@@ -782,14 +887,15 @@ void layer_invoke_prepare(const bContext *C,
     }
     /* BFA - end */
   }
-  float offset[2], scale[2], rotation;
-  layer_values_get(group, offset, scale, &rotation);
+  float offset[2], scale[2], rotation, shear;
+  layer_values_get(group, offset, scale, &rotation, &shear);
   group->start[0] = offset[0];
   group->start[1] = offset[1];
   group->start[2] = scale[0];
   group->start[3] = rotation;
   group->start[4] = scale[1];
-  layer_box_get(group, offset, scale, rotation, group->start_box);
+  group->start_shear = shear;
+  layer_box_get(group, offset, scale, rotation, shear, group->start_box);
 }
 
 /** \} */
@@ -806,16 +912,18 @@ void ed::image_layers::layer_gizmo_tweak_finished(bContext *C, wmGizmoGroup *gzg
   LayerGizmoGroup *group = static_cast<LayerGizmoGroup *>(gzgroup->customdata);
   const bool changed = group->changed;
   group->changed = false;
+  skew_status_text(C, false); /* BFA - paint layers (round 14): the header comes back */
   if (cancel || !changed) {
+    layers::layer_runtime_shear_clear(); /* BFA - paint layers (round 14): a cancelled drag leaves no runtime shear behind */
     return;
   }
   if (group->multi) {
     bool moved = false;
     for (const layers::TransformTarget &tg : group->drag_targets) {
-      float o[2], s[2], r;
-      if (target_values_get(group, tg, o, s, &r)) {
+      float o[2], s[2], r, sh;
+      if (target_values_get(group, tg, o, s, &r, &sh)) {
         moved = moved || o[0] != tg.offset[0] || o[1] != tg.offset[1] || s[0] != tg.scale[0] ||
-                s[1] != tg.scale[1] || r != tg.rotation;
+                s[1] != tg.scale[1] || r != tg.rotation || sh != tg.shear;
       }
     }
     if (moved) {
@@ -824,10 +932,10 @@ void ed::image_layers::layer_gizmo_tweak_finished(bContext *C, wmGizmoGroup *gzg
     return;
   }
   /* Unless it ended where it started (a click without a move). */
-  float offset[2], scale[2], rotation;
-  layer_values_get(group, offset, scale, &rotation);
+  float offset[2], scale[2], rotation, shear;
+  layer_values_get(group, offset, scale, &rotation, &shear);
   if (offset[0] != group->start[0] || offset[1] != group->start[1] || scale[0] != group->start[2] ||
-      rotation != group->start[3] || scale[1] != group->start[4])
+      rotation != group->start[3] || scale[1] != group->start[4] || shear != group->start_shear)
   {
     layers::layer_gizmo_complete(C, "Transform Layer", group->start_target);
   }

@@ -483,6 +483,7 @@ static void rna_BfaPaintLayer_rotation_set(PointerRNA *ptr, const float value)
 {
   rna_bfa_idp_set_double(rna_bfa_layer_idp(ptr), "rotation", value);
 }
+
 /* BFA - end */
 
 static float rna_BfaPaintLayer_opacity_get(PointerRNA *ptr)
@@ -636,7 +637,7 @@ static void rna_def_bfa_paint_layer(BlenderRNA *brna)
       prop, "rna_BfaPaintLayer_reference_get", "rna_BfaPaintLayer_reference_set");
   RNA_def_property_ui_icon(prop, ICON_IMAGE_REFERENCE, 0);
   RNA_def_property_ui_text(
-      prop, "Reference", "Show the layer in the editor but leave it out of the picture");
+      prop, "Reference", "Reference: the layer is shown in the editor but left out of the picture (flatten, export, planes) and cannot be painted on. Click to make it a normal paint layer (a locked reference layer is unlocked too); click again to make it a reference");
   RNA_def_property_editable_func(prop, "rna_bfa_editable");
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
@@ -705,6 +706,7 @@ static void rna_def_bfa_paint_layer(BlenderRNA *brna)
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
   RNA_def_property_update(prop, NC_IMAGE | ND_DISPLAY, "rna_BfaPaintLayer_update");
 
+
   prop = RNA_def_property(srna, "is_group", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_funcs(prop, "rna_BfaPaintLayer_is_group_get", nullptr);
   RNA_def_property_clear_flag(prop, PROP_EDITABLE);
@@ -767,8 +769,8 @@ void rna_def_bfa_paint_layers(BlenderRNA *brna, StructRNA *image_srna)
 
   {
     static const EnumPropertyItem orientation_items[] = {
-        {0, "LOCAL", ICON_ORIENTATION_LOCAL, "Local", "The axes of the layer: handles and constraints follow its rotation"},
-        {1, "GLOBAL", ICON_ORIENTATION_GLOBAL, "Global", "The axes of the canvas: the cage is the box around the layer"},
+        {0, "LOCAL", ICON_ORIENTATION_LOCAL, "Local", "The axes of the layer: handles and constraints follow its rotation, Scale acts along its own axes"},
+        {1, "GLOBAL", ICON_ORIENTATION_GLOBAL, "Global", "The axes of the canvas: the cage is the box around the layer, Scale acts along the canvas axes: a non-uniform scale of a rotated layer skews it and is applied to the pixels"},
         {0, nullptr, 0, nullptr, nullptr},
     };
     prop = RNA_def_property(srna, "orientation", PROP_ENUM, PROP_NONE);

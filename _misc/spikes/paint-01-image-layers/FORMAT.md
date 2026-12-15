@@ -91,6 +91,11 @@ layers like the editor does):
 "rotation": 0.0,     # radians, counter-clockwise on screen (y up), about the layer centre
 ```
 
+Shear is never stored (round 14): the placement is offset, scale, `scale_y`, rotation and nothing else. A Global scale of a rotated
+layer, which would turn the layer into a parallelogram, is applied to the layer's pixels when the transform ends (the layer then has the
+plain placement of Apply Transform); while the transform runs the shear exists only in the session (never in the ID properties, the
+version, the signature, the undo descriptions, OpenRaster, planes or the compositor sends).
+
 Layer images may have a different size than the flat for display. Integer offsets with scale 1 and
 rotation 0 sample point-wise (pixel exact); anything else is filtered bilinearly (not mip-mapped),
 sampled at the centres of the flat's pixels. Strokes are refused on a layer that is moved, scaled

@@ -37,6 +37,21 @@ def make(tag):
     return flat
 
 
+def mask_iou(tag, f, kind, p, s0):
+    """BFA - round 14: Global X / Y on the rotated layer is applied to the pixels. The opaque part of the baked layer against the numpy
+    parallelogram diag(g) * M0 about the pivot p (M0 = R(30 deg) * diag(sx, sy), the layer centre c0 goes to p + g (c0 - p))."""
+    g = np.array([f if kind == 'X' else 1.0, f if kind == 'Y' else 1.0])
+    M0 = np.array([[math.cos(ROT), -math.sin(ROT)], [math.sin(ROT), math.cos(ROT)]]) @ np.diag([s0["sx"], s0["sy"]])
+    M1 = np.diag(g) @ M0
+    c1 = np.array(p) + g * (np.array(s0["c"]) - np.array(p))
+    px = pix(bpy.data.images[tag].bfa_layers.layers[1].image)
+    got = px[..., 3] > 0.5
+    ys, xs = np.mgrid[0:CH, 0:CW]
+    q = np.linalg.inv(M1) @ np.stack([xs.ravel() + 0.5 - c1[0], ys.ravel() + 0.5 - c1[1]], 0)
+    exp = ((np.abs(q[0]) <= TW / 2) & (np.abs(q[1]) <= TH / 2)).reshape(CH, CW)
+    return float((got & exp).sum()) / max(1.0, float((got | exp).sum()))
+
+
 def state(tag):
     l = bpy.data.images[tag].bfa_layers.layers[1]
     sx, sy = l.scale[0], l.scale[1]
@@ -97,11 +112,17 @@ def gen():
                 dc = math.hypot(s1["c"][0] - exp_c[0], s1["c"][1] - exp_c[1])
                 dr = abs(s1["r"] - s0["r"])
                 ok = ds < 1e-3 and dc < 0.05 and dr < 1e-4
+                if orient == 'GLOBAL' and kind != 'uniform':
+                    # round 14: along the canvas axes a rotated layer becomes a parallelogram: applied to the pixels, plain placement
+                    iou_ = mask_iou(tag, f, kind, p, s0)
+                    ok = abs(s1["sx"] - 1.0) < 1e-6 and abs(s1["sy"] - 1.0) < 1e-6 and abs(s1["r"]) < 1e-6 and iou_ > 0.985
+                    ds, dc, dr = 1.0 - iou_, 0.0, 0.0
+                    T.log("INFO GLOBAL %s %s: applied, IoU of the baked picture with diag(g) * M %.4f" % (pivot, kind, iou_))
                 rows.append((pivot, orient, kind, ds, dc, dr, ok))
                 print("TABLE | pivot %-6s | %-6s | %-7s | scale err %.5f | centre err %.4f px | rotation err %.5f | %s" %
                       (pivot, orient, kind, ds, dc, dr, "EXACT" if ok else "NOT EXACT: got scale (%.4f,%.4f) want (%.4f,%.4f), centre (%.2f,%.2f) want (%.2f,%.2f)" %
                        (s1["sx"], s1["sy"], exp_s[0], exp_s[1], s1["c"][0], s1["c"][1], exp_c[0], exp_c[1])))
-                T.check("%s pivot, %s, %s scale of a layer rotated 30 degrees is exact" % (pivot, orient, kind), ok,
+                T.check("%s pivot, %s, %s scale of a layer rotated 30 degrees is exact%s" % (pivot, orient, kind, " (Global X / Y: applied, 1 - IoU in the first number)" if orient == 'GLOBAL' and kind != 'uniform' else ""), ok,
                         "scale err %.5f centre err %.4f rot err %.5f" % (ds, dc, dr))
                 undo(); yield 0.3
 

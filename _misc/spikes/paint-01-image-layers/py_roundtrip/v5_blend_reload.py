@@ -40,5 +40,9 @@ for i in range(stack_min.layer_count(flat)):
     same = px is not None and np.abs(px - before[i]).max() < 1e-4
     ok_all &= bool(same)
     print("AFTER layer %d image %s size=%s source=%s packed=%s has_data=%s pixels_equal=%s" % (i, im.name, tuple(im.size), im.source, bool(im.packed_file), im.has_data, same))
-print("AFTER flat pixels equal:", np.abs(stack_min.get_pixels(flat) - fb).max() < 1e-4 if flat.size[0] else None)
+flat_ok = bool(flat.size[0] and np.abs(stack_min.get_pixels(flat) - fb).max() < 1e-4)
+print("AFTER flat pixels equal:", flat_ok)
 print("VERDICT layer pixels survive save and reopen without packing:", ok_all)
+# Round 14: PASS / FAIL lines for the test tiers (lib_run.sh counts them). HEADLESS ONLY (-b): a windowed run never ends, the script does not
+# quit Blender after open_mainfile (that, not a hang of the reload, was the 1200 s timeout of the old full run).
+print("PASS save + reopen: every layer image and the flat have the pixels they had (%d layers)" % stack_min.layer_count(flat) if (ok_all and flat_ok) else "FAIL save + reopen: layer pixels or flat differ (layers %s, flat %s)" % (ok_all, flat_ok))

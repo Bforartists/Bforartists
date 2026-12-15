@@ -59,10 +59,17 @@ def gen():
     # find the row y of every layer by plain clicks down the sidebar
     x = ui.x + 120
     rows = {}
+    last_new = None
     for y in range(ie.y + ie.height - 60, ie.y + 60, -6):
         yield from mclick(x, y)
         a = flat.bfa_layers.active_index
+        if a not in rows:
+            last_new = y
         rows.setdefault(a, []).append(y)
+        # round 14 (test tier time): stop 60 px below the row where the LAST new layer was found (the empty panel below the rows
+        # is not scanned all the way down any more: the editor is 900 px tall, the sweep was 140 clicks)
+        if len(rows) >= n and last_new - y > 60:
+            break
     T.check("every layer row was hit by a plain click (%s)" % sorted(rows), len(rows) == n)
     ys = {i: sorted(v)[len(v) // 2] for i, v in rows.items()}
     ys[0] = rows[0][2]       # the last layer's row is followed by empty panel: take a point near its top, not the median

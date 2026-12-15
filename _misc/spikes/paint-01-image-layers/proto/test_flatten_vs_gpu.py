@@ -15,7 +15,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pcommon import *
 import harness as H
 
-T = Test("flatten_vs_gpu")
+# BFA - round 14: BFA_CASESET=shear runs the same comparison for layers with a RUNTIME shear (the state of a Global scale in progress,
+# set with `image.bfa_layer_test_shear`, never stored) AND checks the stored flat
+# against the numpy reference of pcommon (place_transformed, written from the definition, not from the C++ code).
+SHEAR = os.environ.get("BFA_CASESET", "") == "shear"
+T = Test("flatten_vs_gpu_shear" if SHEAR else "flatten_vs_gpu")
 W, HH = 256, 192
 H.S = S  # share the window/area state
 
@@ -60,6 +64,19 @@ CASES = [
 ]
 
 
+SHEAR_CASES = [
+    ("shear 0.4", dict(shear=0.4), (128, 128), 0),
+    ("shear -0.7 + offset (12.5, -4)", dict(shear=-0.7, offset_x=12.5, offset_y=-4), (128, 128), 0),
+    ("shear 0.5, rotation 30 deg", dict(shear=0.5, rotation=0.5236), (128, 128), 0),
+    ("shear 0.3, scale 0.8 / 1.4, rotation -50 deg, size 100x70", dict(shear=0.3, scale=0.8, scale_y=1.4, rotation=-0.873, offset_x=-8.5, offset_y=6), (100, 70), 0),
+    ("shear 1.2, scale 0.6, Multiply", dict(shear=1.2, scale=0.6, offset_x=30, offset_y=20), (128, 128), 3),
+    ("shear -0.5, rotation 90 deg, in a group of opacity 0.6", dict(shear=-0.5, rotation=1.5708, group_opacity=0.6), (128, 128), 0),
+    ("global-scale result: scale (1.6, 0.9), shear 0.7, rotation 30 deg", dict(shear=0.7, scale=1.6, scale_y=0.9, rotation=0.5236), (96, 80), 0),
+]
+if SHEAR:
+    CASES = SHEAR_CASES
+
+
 def grab(name, zoom=1.0):
     """The picture area of the editor (W x HH image pixels at `zoom`) from a screenshot."""
     full = H.shot(name)
@@ -89,6 +106,8 @@ def shift_or(m, k, fn):
 # (zoom, pan in region pixels). Half pixel pans move the pixel grid of the flat against the screen pixel grid,
 # which is where a half pixel centring error of the GPU path would show; zoom 2 shows every flat pixel twice.
 VIEWS = [(1.0, (0.0, 0.0)), (1.0, (0.5, 0.0)), (1.0, (0.0, 0.5)), (1.0, (0.5, 0.5)), (2.0, (0.0, 0.0)), (2.0, (0.5, 0.5))]
+if SHEAR:
+    VIEWS = [(1.0, (0.0, 0.0)), (1.0, (0.5, 0.5)), (2.0, (0.0, 0.0))]   # the three that matter, the shear cases are 7 x 3
 # The measured worst difference inside the layer is 1/255 (one rounding step of the 8 bit output).
 INTERIOR_TOL = 1.01   # one 8 bit step (the differences are computed in float, 1/255 comes out as 1.0000001)
 
@@ -111,6 +130,7 @@ def gen():
             flat.alpha_mode = base.alpha_mode = top.alpha_mode = 'PREMUL'
         tf = dict(tf)
         group_opacity = tf.pop("group_opacity", None)
+        shear = tf.pop("shear", 0.0)
         g = {"image": top, "name": "top", "visible": 1, "opacity": 0.85, "blend": blend, "locked": 0, "reference": 0}
         g.update(tf)
         layers_ = {
@@ -122,6 +142,8 @@ def gen():
                                "blend": 0, "locked": 0, "reference": 0}
         flat["bfa_paint"] = {"version": 1, "active": 1, "count": len(layers_), "layers": layers_}
         flat.use_fake_user = True
+        if shear:
+            op("bfa_layer_test_shear", flat.name, index=1, shear=shear)
         op("bfa_layers_flatten", flat.name)
         copy = make_img("fc%d" % ci, W, HH)
         set_pix(copy, pix(flat))
@@ -133,6 +155,15 @@ def gen():
         T.check("%s: flat contains the layer" % label, moved > 100, "%d px differ from the base alone" % moved)
         cov = (np.abs(pix(flat) - base_only).max(axis=2) > 0)
         near_edge = shift_or(cov, 2, np.logical_or) & ~shift_or(cov, 2, np.logical_and)
+        if SHEAR:
+            # the stored flat against the numpy reference (independent of the C++ placement): count of pixels off by more
+            # than the storage rounding, interior only (a 2 px band around the outline is a coverage decision)
+            ref = reference_flat(flat, shears={1: shear})
+            dref = np.abs(pix(flat).astype(np.float64) - ref).max(axis=2)
+            tolr = 1.5 / 255 if not FLT else 2e-4
+            keep_r = ~near_edge
+            T.check("%s: stored flat equals the numpy reference (interior, tol %.4f)" % (label, tolr),
+                    float(dref[keep_r].max()) <= tolr, "max interior diff %.5f over %d px, %d px excluded" % (float(dref[keep_r].max()), int(keep_r.sum()), int((~keep_r).sum())))
         for vi, (zoom, offs) in enumerate(VIEWS):
             shots = []
             for which, im in (("gpu", flat), ("flat", copy)):

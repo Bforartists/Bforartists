@@ -316,6 +316,9 @@ def gen():
             ("multi_translate", sel_op(lambda: (auto(False), X(bpy.ops.transform.translate, 'EXEC_DEFAULT', True, value=(rnd.random() * 0.1, 0.02, 0.0)))[1], 3)),
             ("multi_rotate", sel_op(lambda: (auto(False), X(bpy.ops.transform.rotate, 'EXEC_DEFAULT', True, value=0.1 + rnd.random() * 0.3, orient_axis='Z'))[1], 3)),
             ("multi_scale", sel_op(lambda: (auto(False), X(bpy.ops.transform.resize, 'EXEC_DEFAULT', True, value=(1.2, 1.2, 1.2)))[1], 3)),
+            # round 14: shear (FORMAT.md v1.8): the property, a Global (canvas axes) non-uniform scale of one layer and of a selection
+            ("global_scale", lambda: (auto(False), X(bpy.ops.transform.resize, 'EXEC_DEFAULT', True, value=(1.0 + rnd.random() * 0.5, 0.7 + rnd.random() * 0.3, 1.0), constraint_axis=(True, True, False), orient_type='GLOBAL'))[1]),
+            ("multi_global_scale", sel_op(lambda: (auto(False), X(bpy.ops.transform.resize, 'EXEC_DEFAULT', True, value=(1.0 + rnd.random() * 0.5, 1.0, 1.0), constraint_axis=(True, False, False), orient_type='GLOBAL'))[1], 3)),
             ("multi_apply", sel_op(lambda: X(bpy.ops.image.bfa_layer_transform_apply, image=TAG), 3)),
             ("multi_fit", sel_op(lambda: X(bpy.ops.image.bfa_layer_fit, image=TAG, mode='FILL'), 3)),
             ("multi_flip", sel_op(lambda: X(bpy.ops.image.bfa_layer_flip, image=TAG), 2)),

@@ -299,24 +299,28 @@ def _lin_to_srgb(c):
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
 
 
-def place_transformed(px, ox, oy, s, rot, w, h, fl, sy=None):
+def place_transformed(px, ox, oy, s, rot, w, h, fl, sy=None, shear=0.0):
     """Layer pixels `px` (h', w', 4; byte straight / float premultiplied) placed on a (h, w) canvas with offset, scale
     and rotation about the layer CENTRE (the layer's lower left corner on the canvas origin before that), written
     from the definition in FORMAT.md and independent of the C++: bilinear filtering of the premultiplied pixels
     (byte layers in linear light, edge clamped), a pixel the layer does not cover is transparent. Integer offsets
     without scale and rotation are copied pixel for pixel. Same storage convention out as in. `s` is the X scale, `sy`
-    the Y scale (None = same): scale is in the layer's own axes, the layer is scaled first, then rotated, then moved."""
+    the Y scale (None = same): scale is in the layer's own axes, the layer is scaled first, then rotated, then moved.
+    Round 14: `shear` (RUNTIME only, never stored; the tests of the Global scale pass it): M = R(rot) * H(shear) * S(s, sy),
+    H = [[1, shear], [0, 1]], so the sampling is S^-1 * H^-1 * R^-1 (written out here, not shared with the C++)."""
     sy = s if sy is None else sy
     lh, lw = px.shape[:2]
     ys, xs = np.mgrid[0:h, 0:w].astype(np.float64)
     pxc, pyc = xs + 0.5, ys + 0.5
     pcx, pcy = lw / 2 + ox, lh / 2 + oy
     c, sn = np.cos(rot), np.sin(rot)
-    lx = (c * (pxc - pcx) + sn * (pyc - pcy)) / s + lw / 2
-    ly = (-sn * (pxc - pcx) + c * (pyc - pcy)) / sy + lh / 2
+    rx = c * (pxc - pcx) + sn * (pyc - pcy)
+    ry = -sn * (pxc - pcx) + c * (pyc - pcy)
+    lx = (rx - shear * ry) / s + lw / 2
+    ly = ry / sy + lh / 2
     inside = (lx >= 0) & (ly >= 0) & (lx < lw) & (ly < lh)
     t = px.astype(np.float64)
-    if s == 1 and sy == 1 and rot == 0 and ox == round(ox) and oy == round(oy):
+    if s == 1 and sy == 1 and rot == 0 and shear == 0 and ox == round(ox) and oy == round(oy):
         ix = np.clip(np.floor(lx).astype(int), 0, lw - 1)
         iy = np.clip(np.floor(ly).astype(int), 0, lh - 1)
         smp = t[iy, ix]
@@ -380,7 +384,7 @@ def effective_params(p):
     return eff
 
 
-def reference_flat(flat, is_float=None):
+def reference_flat(flat, is_float=None, shears=None):
     """Blend the stack of `flat` bottom to top in float64 (same layer sizes, no transforms).
     Returns an array in the storage convention of the flat (float premultiplied / byte straight)."""
     fl = FLT if is_float is None else is_float
@@ -397,7 +401,7 @@ def reference_flat(flat, is_float=None):
             continue
         px = place_transformed(pix(g["image"]).astype(np.float64), float(g.get("offset_x", 0)), float(g.get("offset_y", 0)),
                                float(g.get("scale", 1.0)), float(g.get("rotation", 0.0)), w, h, fl,
-                               sy=float(g.get("scale_y", g.get("scale", 1.0))))
+                               sy=float(g.get("scale_y", g.get("scale", 1.0))), shear=float((shears or {}).get(i, 0.0)))
         a = px[..., 3:4]
         op_ = e_op
         cs = np.where(a > 0, px[..., :3] / np.maximum(a, 1e-30), 0) if fl else px[..., :3]

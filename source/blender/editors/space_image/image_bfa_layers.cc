@@ -292,6 +292,10 @@ bool stack_read(const Image *flat, Stack &r_stack)
     l.scale_y = read_float(lg, "scale_y", l.scale);
     /* BFA - end */
     l.rotation = read_float(lg, "rotation", 0.0f);
+    /* BFA - paint layers (round 14): the RUNTIME shear of a Global scale in progress (never stored, see #layer_runtime_shear_set):
+     * 0 for every layer outside such a transform. Lost if reverted: the live preview of a skewing scale is not drawn. */
+    l.shear = layer_runtime_shear_get(lg);
+    /* BFA - end */
     l.depth = read_float(lg, "depth", 0.0f);
     l.is_group = read_int(lg, "group", 0) != 0;
     l.level = math::max(read_int(lg, "level", 0), 0);
@@ -583,6 +587,91 @@ void sync_stack_version(Image *flat)
   }
   set_int_key(root, "version", non_uniform ? 3 : (groups ? 2 : 1));
 }
+
+/* BFA - paint layers (round 14): the RUNTIME shear. A Global scale of a rotated layer turns its rectangle into a parallelogram,
+ * which the stored placement (offset, scale, scale_y, rotation) cannot hold and the file format must not learn (FORMAT.md: shear
+ * is never stored). While such a transform runs the shear lives in this session table, keyed by the layer's IDProperty group, and
+ * #stack_read puts it into #Layer::shear, so the GPU drawing, the flatten and the cage show the layer sheared. It is never
+ * written (#stack_write ignores it), the transform end bakes the layer (Apply Transform with the shear) and clears the table; a
+ * cancel clears it. The table is only filled between the start and the end of one transform or cage drag. */
+static Map<const IDProperty *, float> &runtime_shear_table()
+{
+  static Map<const IDProperty *, float> table;
+  return table;
+}
+
+void layer_runtime_shear_set(const IDProperty *group, const float shear)
+{
+  if (shear == 0.0f) {
+    runtime_shear_table().remove(group); /* returns false for an absent key, fine */
+  }
+  else {
+    runtime_shear_table().add_overwrite(group, shear);
+  }
+}
+
+float layer_runtime_shear_get(const IDProperty *group)
+{
+  const float *v = runtime_shear_table().lookup_ptr(group);
+  return v ? *v : 0.0f;
+}
+
+bool layer_runtime_shear_any()
+{
+  return !runtime_shear_table().is_empty();
+}
+
+void layer_runtime_shear_clear()
+{
+  runtime_shear_table().clear();
+}
+
+/* BFA - paint layers (round 14): the linear part of a placement, M = R(rotation) * H(shear) * S(scale_x, scale_y), and its
+ * exact decomposition. Convention (see FORMAT.md, "shear is never stored"): column major m[col][row]; S = diag(sx, sy); H = [[1, shear], [0, 1]]
+ * (x += shear * y of the already scaled layer); R = counter-clockwise rotation. M = [[a, b], [c, d]] decomposes as
+ *   sx = |(a, c)|, rotation = atan2(c, a), sy = det / sx, shear = (cos * b + sin * d) / sy
+ * (QR: the first column fixes sx and the rotation, the second gives the rest). The decomposition is unique while sx, sy > 0,
+ * i.e. det > 0, which is what every placement the format can store has (a mirror is the Flip operator, done in the pixels).
+ * `prev_rotation` only chooses which multiple of 2 pi is returned, the one closest to it, so a rotation never jumps by a
+ * turn when the angle crosses +-pi. A shear below 2e-7 reads as 0. A matrix with det <= 1e-12 (a mirror, or collapsed) returns false and changes nothing. */
+void placement_matrix(const float rotation, const float shear, const float scale[2], float r_m[2][2])
+{
+  const double c = std::cos(double(rotation)), s = std::sin(double(rotation));
+  const double sx = scale[0], sy = scale[1], sh = shear;
+  /* R * [[sx, sh * sy], [0, sy]] */
+  r_m[0][0] = float(c * sx);
+  r_m[0][1] = float(s * sx);
+  r_m[1][0] = float(c * sh * sy - s * sy);
+  r_m[1][1] = float(s * sh * sy + c * sy);
+}
+
+bool placement_decompose(
+    const float m[2][2], const float prev_rotation, float &r_rotation, float &r_shear, float r_scale[2])
+{
+  const double a = m[0][0], c = m[0][1], b = m[1][0], d = m[1][1];
+  const double sx = std::hypot(a, c);
+  const double det = a * d - b * c;
+  if (!(sx > 1e-12) || !(det > 1e-12 * sx) || !std::isfinite(det)) {
+    return false;
+  }
+  const double sy = det / sx;
+  const double cs = a / sx, sn = c / sx;
+  double rot = std::atan2(sn, cs);
+  const double two_pi = 6.283185307179586;
+  rot += two_pi * std::round((double(prev_rotation) - rot) / two_pi);
+  r_rotation = float(rot);
+  r_scale[0] = float(sx);
+  r_scale[1] = float(sy);
+  r_shear = float((cs * b + sn * d) / sy);
+  /* A shear at the noise level of the float rotation (cos(pi / 2) is not 0) is 0: otherwise every Global scale of a layer
+   * rotated by a quarter turn would store a key of 1e-8 (and make the file version 4). 2e-7 of a layer 1000 px high is
+   * 2e-4 px. */
+  if (std::abs(r_shear) < 2e-7f) {
+    r_shear = 0.0f;
+  }
+  return true;
+}
+/* BFA - end */
 
 /* The two options of the layer transform tools (orientation: Local = the layer's own axes, the default, Global = the canvas
  * axes; Auto Apply) are TOOL STATE, not content of the painting: they live in two properties of the SCENE
@@ -1060,6 +1149,10 @@ struct Hasher {
         bits(l.opacity) << 32);
     mix(bits(l.offset_x) | bits(l.offset_y) << 32);
     mix(bits(l.scale) | bits(l.rotation) << 32);
+    /* BFA - paint layers (round 14): only mixed in while a Global scale shears the layer (runtime), so every stored stack hashes as before. */
+    if (l.shear != 0.0f) {
+      mix(bits(l.shear) | uint64_t(1) << 62);
+    }
     /* Only mixed in when non-uniform, so a uniform stack hashes as before scale_y existed. */
     if (l.scale_y != l.scale) {
       mix(bits(l.scale_y) | uint64_t(1) << 63);
@@ -1278,14 +1371,20 @@ static void src_setup_transform(Src &s, const Layer &l, const ImBuf *fb, const b
    * rotated-back position per axis, row 0 by the X scale, row 1 by the Y scale. */
   const double inv = 1.0 / double(l.scale);
   const double inv_y = 1.0 / double(l.scale_y);
-  s.m[0][0] = inv * c;
-  s.m[0][1] = inv * sn;
-  s.m[0][2] = cx - inv * (c * pcx + sn * pcy);
+  /* BFA - paint layers (round 14): the placement is M = R * H(shear) * S (shear = runtime only), so the sampling matrix is
+   * S^-1 * H^-1 * R^-1 with H^-1 = [[1, -shear], [0, 1]]. With shear 0 the two shear terms vanish and this is the matrix of
+   * before bit for bit (`c + 0 * sn` is `c`). Lost if reverted: a sheared layer is flattened as a plain rotated one. */
+  const double sh = double(l.shear);
+  const double a00 = c + sh * sn, a01 = sn - sh * c; /* row 0 of H^-1 * R^-1; row 1 is (-sn, c) */
+  s.m[0][0] = inv * a00;
+  s.m[0][1] = inv * a01;
+  s.m[0][2] = cx - inv * (a00 * pcx + a01 * pcy);
   s.m[1][0] = -inv_y * sn;
   s.m[1][1] = inv_y * c;
   s.m[1][2] = cy - inv_y * (-sn * pcx + c * pcy);
+  /* BFA - end */
   /* Pixel aligned placements (integer offset, no scale or rotation) use plain point sampling. */
-  const bool pixel_aligned = l.scale == 1.0f && l.scale_y == 1.0f &&
+  const bool pixel_aligned = l.scale == 1.0f && l.scale_y == 1.0f && l.shear == 0.0f && /* BFA - round 14 */
                              l.rotation == 0.0f && l.offset_x == std::round(l.offset_x) &&
                              l.offset_y == std::round(l.offset_y);
   s.bilinear = !pixel_aligned;
@@ -1963,6 +2062,7 @@ void forget_session_state()
   flatten_flat_ids().clear();
   reported_failures().clear();
   restored_map().clear();
+  layer_runtime_shear_clear(); /* BFA - paint layers (round 14) */
 }
 
 /* Image undo restored \a rect of \a image: remembered until #flush_restored. */

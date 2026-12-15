@@ -69,9 +69,17 @@ def gen():
     T.check("5 layers", n == 5, str(n))
     x = ui.x + 120
     rows = {}
+    last_new = None
     for y in range(ie.y + ie.height - 60, ie.y + 60, -6):
         yield from mclick(x, y)
-        rows.setdefault(F().bfa_layers.active_index, []).append(y)
+        a = F().bfa_layers.active_index
+        if a not in rows:
+            last_new = y
+        rows.setdefault(a, []).append(y)
+        # round 14 (test tier time): stop 60 px below the row where the LAST new layer was found (the empty panel below the rows
+        # is not scanned all the way down any more: the editor is 900 px tall, the sweep was 140 clicks)
+        if len(rows) >= n and last_new - y > 60:
+            break
     T.check("every layer row was hit (%s)" % sorted(rows), len(rows) == n)
     ys = {i: sorted(v)[len(v) // 2] for i, v in rows.items()}
     ys[0] = rows[0][2]
@@ -144,6 +152,41 @@ def gen():
     yield 0.2
     yield from mclick(xs["locked"], ys[1])
     T.check("mixed selection: the clicked row's NEW state (locked) is given to all selected", flags(flat, "locked") == [0, 1, 1, 1, 0], flags(flat, "locked"))
+    # ---- round 14: the Reference column is a two state toggle that follows the SAME rule as the eye and the lock
+    for l in F().bfa_layers.layers:
+        l.locked = False
+    select([1, 2, 3], 3)
+    yield 0.3
+    d0 = depth()
+    yield from mclick(xs["reference"], ys[2])
+    T.check("reference on selected row 2: layers 1, 2, 3 are reference, 0 and 4 are not (%s)" % flags(flat, "reference"), flags(flat, "reference") == [0, 1, 1, 1, 0], flags(flat, "reference"))
+    T.check("... in ONE undo step (%d -> %d)" % (d0, depth()), depth() - d0 == 1)
+    T.check("... and the selection is still rows 1, 2, 3", [i for i, l in enumerate(F().bfa_layers.layers) if l.select or i == F().bfa_layers.active_index] == [1, 2, 3])
+    undo(); yield 0.4
+    T.check("undo: no reference layer", flags(flat, "reference") == [0] * 5, flags(flat, "reference"))
+    redo(); yield 0.4
+    T.check("redo: the three are reference again", flags(flat, "reference") == [0, 1, 1, 1, 0], flags(flat, "reference"))
+    yield from mclick(xs["reference"], ys[2])
+    T.check("a second click on the same button turns the three off", flags(flat, "reference") == [0] * 5, flags(flat, "reference"))
+    yield from mclick(xs["reference"], ys[4])
+    T.check("reference on the not selected row 4: only row 4 changes (%s)" % flags(flat, "reference"), flags(flat, "reference") == [0, 0, 0, 0, 1], flags(flat, "reference"))
+    yield from mclick(xs["reference"], ys[4])
+    T.check("... and back", flags(flat, "reference") == [0] * 5, flags(flat, "reference"))
+    select([2], 2)
+    yield 0.2
+    yield from mclick(xs["reference"], ys[2])
+    select([1, 2, 3], 3)
+    yield 0.2
+    yield from mclick(xs["reference"], ys[1])
+    T.check("mixed selection: the clicked row's NEW state (reference) is given to all selected", flags(flat, "reference") == [0, 1, 1, 1, 0], flags(flat, "reference"))
+    # turning Reference OFF unlocks (a pulled layer is locked): same selection rule
+    for l in F().bfa_layers.layers:
+        l.locked = bool(l.reference)
+    undo_push("locked reference rows")
+    yield 0.3
+    yield from mclick(xs["reference"], ys[2])
+    T.check("reference off on a selected row: the three are no reference AND unlocked (ref %s, locked %s)" % (flags(flat, "reference"), flags(flat, "locked")),
+            flags(flat, "reference") == [0] * 5 and flags(flat, "locked") == [0] * 5)
     shot("w2_selection_toggles.png", box=(ui.x, ie.y, ie.x + ie.width, ie.y + ie.height))
 
 
