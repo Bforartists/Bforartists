@@ -107,14 +107,15 @@ def _soft_changed(self, context):  # V66 (item 5)
     soft_limit_apply(self.soft_limits)
 
 
-WHEEL_SOFT_MIN = 0.05   # RV66 (finding C2): lowest value the wheel sets during a drag (0 = off, the old solver, only on the slider)
+WHEEL_SOFT_MIN = 0.0   # hands-on 2026-12-16: the wheel reaches 0 (off); the 0.05 floor of RV66 (finding C2) felt stuck. Inside the running drag 0 is the loosest level solve, the next drag uses the old solver: no jump under the mouse
+WHEEL_SOFT_STEP = 0.1; WHEEL_SOFT_FINE = 0.02   # hands-on 2026-12-16: was 0.05 / 0.01, the animator asked for a more sensitive wheel: 5 notches from the default 0.5 to either end
 
 
 def soft_limit_why_off():  # RV66 (finding A2): the reason in plain words when the slider cannot act
     return "off: started with -NoSoftLimits" if not soft_limits_on() else "needs the soft limits solver"
 
 
-def soft_limit_text(v): return (("Soft limits %.2f (wheel)" % v) if v > 0.0 else "Soft limits 0 = off: whole body, old solver (wheel up to turn on)") if soft_limit_function() is not None else ("Soft limits " + soft_limit_why_off())  # V66 (item 5); RV66 (finding A2): no number when it does nothing; RV66 (finding C2): 0 says what it is
+def soft_limit_text(v): return (("Soft limits %.2f (wheel)" % v) if v > 0.0 else "Soft limits 0 = off, fully from the next drag (wheel up to turn on)") if soft_limit_function() is not None else ("Soft limits " + soft_limit_why_off())  # V66 (item 5); RV66 (finding A2): no number when it does nothing; RV66 (finding C2): 0 says what it is
 RED = (0.93, 0.18, 0.12, 1.0); BLUE = (0.16, 0.38, 0.95, 1.0); ORANGE = (1.0, 0.55, 0.0, 1.0); YELLOW = (1.0, 0.9, 0.2, 1.0)  # W5
 # V63 (item 4c): ONE table for the colours of the pin and lock markers. "live" = only in the session (timeless), the native colour; "recorded" = keyed (a contact: it is in the animation), clearly shifted. A later native version maps these names to theme colours
 # RV63 (finding 30): the colours the animator asked for: location pin orange -> red when recorded, rotation pin blue -> purple, the locks a third family, green -> dark green (cyan / teal would sit on the theme's pose bone colours 50c8ff / 8cffff, ORANGE vs the drag line was the old clash). CIEDE2000 live vs recorded: 26 to 34; closest marker pair 26.6 (tests: review/item34/out/colour)
@@ -939,13 +940,12 @@ class PUPPET_OT_drag(bpy.types.Operator):  # W5
             self._end(context); return {'FINISHED'}
         if event.type in {'ESC', 'RIGHTMOUSE'} and event.value == 'PRESS':
             d.cancel(); self._end(context); return {'CANCELLED'}
-        if event.type in {'WHEELUPMOUSE', 'WHEELDOWNMOUSE'}:   # V66 (item 5): during a drag the wheel sets the soft limit strength (0.05 a step, Ctrl 0.01) and is NOT passed on: the view does not zoom; without a drag this modal does not run and the wheel zooms as always
+        if event.type in {'WHEELUPMOUSE', 'WHEELDOWNMOUSE'}:   # V66 (item 5): during a drag the wheel sets the soft limit strength (WHEEL_SOFT_STEP, Ctrl WHEEL_SOFT_FINE) and is NOT passed on: the view does not zoom; without a drag this modal does not run and the wheel zooms as always
             if (event.value in {'PRESS', 'NOTCH'} or event.value == 'ANY') and soft_limit_function() is None:   # RV66 (finding A2): soft limits off: the wheel still does not zoom during a drag, the value stays, the status line says why
                 context.workspace.status_text_set((SURF_HINT if self.surface else DRAG_HINT) + "   |   " + soft_limit_text(context.window_manager.puppet_w5.soft_limits))
             elif event.value in {'PRESS', 'NOTCH'} or event.value == 'ANY':
-                Pw_ = context.window_manager.puppet_w5; step_ = 0.01 if event.ctrl else 0.05
-                lo_ = 0.0 if Pw_.soft_limits <= 0.0 else WHEEL_SOFT_MIN   # RV66 (finding C2): the wheel stops at 0.05: exact 0 is a different solver (the old one, from the next drag on; inside a drag the level solve keeps its loosest setting), so the same number meant two things. 0 = off stays on the slider
-                Pw_.soft_limits = round(min(max(Pw_.soft_limits + (step_ if event.type == 'WHEELUPMOUSE' else -step_), lo_), 1.0), 2)   # update=_soft_changed hands it to the solver at once
+                Pw_ = context.window_manager.puppet_w5; step_ = WHEEL_SOFT_FINE if event.ctrl else WHEEL_SOFT_STEP
+                Pw_.soft_limits = round(min(max(Pw_.soft_limits + (step_ if event.type == 'WHEELUPMOUSE' else -step_), WHEEL_SOFT_MIN), 1.0), 2)   # update=_soft_changed hands it to the solver at once
                 self.pending = True   # solve the drag target again with the new strength
                 d.sess._complete = False; d.sess._tight = False   # RV66 (finding C1): without this the kit's "same target, already solved" shortcut skipped the re-solve: a wheel step with the mouse still changed nothing on screen
                 context.workspace.status_text_set((SURF_HINT if self.surface else DRAG_HINT) + "   |   " + soft_limit_text(Pw_.soft_limits)); context.area.tag_redraw()

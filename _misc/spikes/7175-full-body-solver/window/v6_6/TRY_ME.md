@@ -1,6 +1,6 @@
 # Puppet Pose (window v6.6): try it by hand
 
-A full-body pose tool for Pose Mode. You drag a joint or the **skin**, the body follows like a puppet. A **contact** says "this joint stays where it is from frame A to frame B" (a foot on the ground, a tentacle on a wall). A self-quitting test window has driven the drag, the mouse wheel, P and the contacts with simulated mouse and key events; nobody has tried this version by hand yet: tell us what looks or feels wrong. <!-- RV66 (finding G1): was "nothing was tried in a real window yet" -->
+A full-body pose tool for Pose Mode. You drag a joint or the **skin**, the body follows like a puppet. A **contact** says "this joint stays where it is from frame A to frame B" (a foot on the ground, a tentacle on a wall). A self-quitting test window has driven the drag, the mouse wheel, P and the contacts with simulated mouse and key events; the animator tried it on 16 December 2026: tell us what looks or feels wrong. <!-- RV66 (finding G1): was "nothing was tried in a real window yet" -->
 
 ## Start (one PowerShell window per line; your own Bforartists is never touched)
 
@@ -43,8 +43,8 @@ Fresh copies go to `v6_6_window\session`. Auto key is **off** at the start: turn
    * **1** = it gives way in order: the hips first, then the spine, the chest, the head and arms last.
    * **0** = *off*: the old solver, the whole body follows at once (rubbery).
    * **in between** = a mix; 0.5 is the start value.
-   * **While you drag, turn the mouse wheel** to change it (0.05 a step, Ctrl+wheel 0.01). The pose follows at once, also when you hold the mouse still (it eases over a few frames). The status bar says *"Soft limits 0.65 (wheel)"*. The view does not zoom during a drag; after you let go the wheel zooms as always.
-   * The wheel stops at **0.05**: 0 (off, the old solver) is only on the slider, because it is a different solver, not just a softer setting. <!-- RV66 (finding C2) -->
+   * **While you drag, turn the mouse wheel** to change it (0.1 a step, Ctrl+wheel 0.02). The pose follows at once, also when you hold the mouse still (it eases over a few frames). The status bar says *"Soft limits 0.65 (wheel)"*. The view does not zoom during a drag; after you let go the wheel zooms as always.
+   * The wheel goes all the way to **0 = off**. Inside the drag you are doing, 0 is the loosest setting; from the next drag on soft limits are fully off.
    * It works on joint drags and skin drags of arms and legs (also grabbing the thigh or the upper arm on the skin). It does **not** act on Ctrl- or Alt-skin drags (rotate / twist), on the trunk and head, or on the dog's hind legs.
 6. **Speed.** The soft limits solve now uses a faster method by default (same poses): each soft limits solve takes about 55 to 60 % of the time it took. A drag step on the Rigify biped costs about 20 ms headless and 45 ms in the window (about 60 ms at worst); with soft limits off about 17 / 33 ms. On the plain biped about 12 ms (off: 8 ms). If it still feels slow, tell us on which rig and which drag. <!-- RV66 (finding B1) -->
 
