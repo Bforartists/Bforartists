@@ -1,0 +1,18 @@
+{
+ "file": "arm_noscript_zero.blend",
+ "max": 3,
+ "median": 2.0,
+ "over_4": 0,
+ "deform": 8,
+ "per_deform": {
+  "spine_1": 0,
+  "spine_2": 0,
+  "spine_3": 0,
+  "DEF-upper_arm.L": 2,
+  "DEF-upper_arm.twist.L": 3,
+  "DEF-forearm.L": 2,
+  "DEF-forearm.twist.L": 3,
+  "DEF-hand.L": 2
+ },
+ "worst_path": "DEF-upper_arm.twist.L (COPY_ROTATION:twist +1) DEF-forearm.L (parent +0) DEF-upper_arm.L (COPY_TRANSFORMS:IKFK +1) ik_upper_arm.L (IK:IK +1) ik_hand.L"
+}

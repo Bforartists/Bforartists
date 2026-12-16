@@ -1,0 +1,402 @@
+{
+ "program": "5.4.0 Alpha",
+ "deform_bones_compared": [
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-hand.L"
+ ],
+ "cases": {
+  "snaps": {
+   "snap_fk_to_ik: IK hand moved + turned, pole up": {
+    "deform_residual_mm": 0.00096,
+    "deform_residual_deg": 0.0,
+    "bones_over_0.01_deg": {},
+    "control_residual_mm": 0.0005238770196213409,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.0009610960183499514,
+     0.0
+    ]
+   },
+   "snap_fk_to_ik: IK hand moved, torso posed, hand on World": {
+    "deform_residual_mm": 0.00076,
+    "deform_residual_deg": 0.0,
+    "bones_over_0.01_deg": {},
+    "control_residual_mm": 0.0004888086258313589,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.00047689536231175836,
+     0.0
+    ]
+   },
+   "snap_fk_to_ik: IK hand moved, torso posed, hand on Chest (parent switched)": {
+    "deform_residual_mm": 0.00059,
+    "deform_residual_deg": 0.0,
+    "bones_over_0.01_deg": {},
+    "control_residual_mm": 0.00012128666487410445,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.00024755668231600747,
+     0.0
+    ]
+   },
+   "snap_fk_to_ik: IK hand moved, torso posed, hand on Hips": {
+    "deform_residual_mm": 0.0006,
+    "deform_residual_deg": 0.0,
+    "bones_over_0.01_deg": {},
+    "control_residual_mm": 0.0003828947895293221,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.0002463484647477484,
+     0.0
+    ]
+   },
+   "snap_fk_to_ik: IK hand turned 80 deg about the forearm axis (wrist bent)": {
+    "deform_residual_mm": 0.00119,
+    "deform_residual_deg": 0.0,
+    "bones_over_0.01_deg": {},
+    "control_residual_mm": 0.0006260261397838594,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.0010795117404631574,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk: FK pose 30/40/20, hand on World": {
+    "deform_residual_mm": 0.04741,
+    "deform_residual_deg": 0.0,
+    "bones_over_0.01_deg": {},
+    "control_residual_mm": 0.00039537248496477603,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.011426693884202728,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk: FK pose with twist, hand on World": {
+    "deform_residual_mm": 0.04109,
+    "deform_residual_deg": 22.27148,
+    "bones_over_0.01_deg": {
+     "DEF-upper_arm.L": 22.271,
+     "DEF-upper_arm.twist.L": 9.772,
+     "DEF-forearm.L": 3.719,
+     "DEF-forearm.twist.L": 1.863
+    },
+    "control_residual_mm": 0.00021490760299348766,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.009778080208736478,
+     22.27147957196384
+    ]
+   },
+   "snap_ik_to_fk: FK pose with twist, torso posed, hand on Chest (parent switched)": {
+    "deform_residual_mm": 0.04451,
+    "deform_residual_deg": 22.27137,
+    "bones_over_0.01_deg": {
+     "DEF-upper_arm.L": 22.271,
+     "DEF-upper_arm.twist.L": 9.771,
+     "DEF-forearm.L": 3.719,
+     "DEF-forearm.twist.L": 1.863
+    },
+    "control_residual_mm": 0.00045320112483935204,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.010885693467378941,
+     22.271373704031706
+    ]
+   },
+   "snap_ik_to_fk: FK pose with twist, torso posed, hand on Hips": {
+    "deform_residual_mm": 0.04042,
+    "deform_residual_deg": 22.27152,
+    "bones_over_0.01_deg": {
+     "DEF-upper_arm.L": 22.272,
+     "DEF-upper_arm.twist.L": 9.772,
+     "DEF-forearm.L": 3.719,
+     "DEF-forearm.twist.L": 1.863
+    },
+    "control_residual_mm": 0.0005120885454845303,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.0094836965099329,
+     22.271515430456983
+    ]
+   },
+   "snap_ik_to_fk: straight FK arm, torso posed, hand on Chest": {
+    "deform_residual_mm": 0.00098,
+    "deform_residual_deg": 0.0,
+    "bones_over_0.01_deg": {},
+    "control_residual_mm": 0.0005042232369091698,
+    "control_residual_deg": 0.0,
+    "operator_reported_deform_mm_deg": [
+     0.0005960464477539062,
+     0.0
+    ]
+   }
+  },
+  "parent_switch_keep_pose": {
+   "World->Chest (ik=1.0)": {
+    "hand_control_residual_mm": 0.00024,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.00031,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     1.1175870895385742e-05,
+     0.0
+    ]
+   },
+   "World->Chest (ik=0.0)": {
+    "hand_control_residual_mm": 0.00024,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.0,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     0.0,
+     0.0
+    ]
+   },
+   "Chest->Hips (ik=1.0)": {
+    "hand_control_residual_mm": 0.00027,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.00018,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     1.4901161193847656e-05,
+     0.0
+    ]
+   },
+   "Chest->Hips (ik=0.0)": {
+    "hand_control_residual_mm": 0.00027,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.0,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     0.0,
+     0.0
+    ]
+   },
+   "Hips->World (ik=1.0)": {
+    "hand_control_residual_mm": 0.0003,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.00024,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     0.0001201947465904182,
+     0.0
+    ]
+   },
+   "Hips->World (ik=0.0)": {
+    "hand_control_residual_mm": 0.0003,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.0,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     0.0,
+     0.0
+    ]
+   },
+   "World->Hips (ik=1.0)": {
+    "hand_control_residual_mm": 0.00107,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.00287,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     0.001179505977070736,
+     0.0
+    ]
+   },
+   "World->Hips (ik=0.0)": {
+    "hand_control_residual_mm": 0.00107,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.0,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     0.0,
+     0.0
+    ]
+   },
+   "Chest->World (ik=1.0)": {
+    "hand_control_residual_mm": 0.0003,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.00018,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     1.4901161193847656e-05,
+     0.0
+    ]
+   },
+   "Chest->World (ik=0.0)": {
+    "hand_control_residual_mm": 0.0003,
+    "hand_control_residual_deg": 0.0,
+    "deform_residual_mm": 0.0,
+    "deform_residual_deg": 0.0,
+    "operator_reported_mm_deg": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "switch_and_snap": {
+   "IK pose -> Switch to FK (hand World)": {
+    "deform_residual_mm": 0.00096,
+    "deform_residual_deg": 0.0,
+    "ik_value_after": 0.0
+   },
+   "IK pose, torso posed, hand on Chest -> Switch to FK": {
+    "deform_residual_mm": 0.00095,
+    "deform_residual_deg": 0.0,
+    "ik_value_after": 0.0
+   },
+   "FK pose with twist -> Switch to IK (hand World)": {
+    "deform_residual_mm": 0.04109,
+    "deform_residual_deg": 22.27148,
+    "ik_value_after": 1.0
+   },
+   "FK pose with twist, torso posed, hand on Hips -> Switch to IK": {
+    "deform_residual_mm": 0.04042,
+    "deform_residual_deg": 22.27152,
+    "ik_value_after": 1.0
+   }
+  },
+  "autokey": {
+   "switch_ikfk_keyed": [
+    "pose.bones[\"fk_upper_arm.L\"].rotation_euler",
+    "pose.bones[\"fk_forearm.L\"].rotation_euler",
+    "pose.bones[\"fk_hand.L\"].rotation_euler",
+    "pose.bones[\"ik_hand.L\"][\"ik\"]"
+   ],
+   "switch_parent_keyed": [
+    "pose.bones[\"ik_hand.L\"][\"parent\"]",
+    "pose.bones[\"ik_hand.L\"].location",
+    "pose.bones[\"ik_hand.L\"].rotation_euler"
+   ],
+   "action": "ArmAction",
+   "action_user_is_object": true,
+   "fcurves": [
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     0,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     1,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_forearm.L\"].rotation_euler",
+     2,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_hand.L\"].rotation_euler",
+     0,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_hand.L\"].rotation_euler",
+     1,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_hand.L\"].rotation_euler",
+     2,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_upper_arm.L\"].rotation_euler",
+     0,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_upper_arm.L\"].rotation_euler",
+     1,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"fk_upper_arm.L\"].rotation_euler",
+     2,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"].location",
+     0,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"].location",
+     1,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"].location",
+     2,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"].rotation_euler",
+     0,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"].rotation_euler",
+     1,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"].rotation_euler",
+     2,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"][\"ik\"]",
+     0,
+     1,
+     10
+    ],
+    [
+     "pose.bones[\"ik_hand.L\"][\"parent\"]",
+     0,
+     1,
+     10
+    ]
+   ],
+   "data_has_animation_data": false,
+   "mesh_has_animation_data": false,
+   "mesh_data_has_animation_data": false,
+   "actions_in_file": [
+    "ArmAction"
+   ],
+   "all_keys_on_pose_bone_paths_of_object": true,
+   "replay_residual_mm_deg": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "summary": {
+  "snap_deform_residual_mm_max": 0.04741,
+  "snap_deform_residual_deg_max": 22.27152,
+  "parent_switch_hand_residual_mm_max": 0.00107,
+  "parent_switch_hand_residual_deg_max": 0.0,
+  "parent_switch_deform_residual_mm_max": 0.00287,
+  "switch_and_snap_residual_mm_max": 0.04109,
+  "switch_and_snap_residual_deg_max": 22.27152
+ }
+}

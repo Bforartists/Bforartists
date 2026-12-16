@@ -1,0 +1,91 @@
+--- a/code/bfa_rig_ops.py
++++ b/code/bfa_rig_ops.py
+@@ -33,9 +33,13 @@
+     def __init__(self, rig):
+         self.rig, self.arm = rig, rig.data
+         self.bone_by_id, self.part_by_id = {}, {}
++        self.duplicates = set()     # REVIEW: ids held by more than one bone (Duplicate / Symmetrize copy the custom properties)
+         for b in self.arm.bones:
+             if "bfa_rig_id" in b:
+-                self.bone_by_id.setdefault(int(b["bfa_rig_id"]), b.name)
++                i = int(b["bfa_rig_id"])
++                if i in self.bone_by_id:
++                    self.duplicates.add(i)
++                self.bone_by_id.setdefault(i, b.name)
+         for c in self.arm.collections_all:
+             if "bfa_rig_kind" in c and "bfa_rig_id" in c:
+                 self.part_by_id[int(c["bfa_rig_id"])] = c
+@@ -63,11 +67,14 @@
+     if not rig:
+         return None, None
+     d = Desc(rig)
++    if d.duplicates:                # REVIEW: a copied description would mix two limbs; refuse instead of guessing
++        return d, None
+     b = context.active_pose_bone.bone if context.active_pose_bone else None
+     part = d.part_of(b) if b else None
+-    if part is None:
++    if part is None or "bfa_rig_switch_bone" not in part:
++        # REVIEW: also when the active bone belongs to a part without a switch (the spine): posing the torso must not hide the arm's buttons
+         sw = [c for c in d.part_by_id.values() if "bfa_rig_switch_bone" in c]
+-        part = sw[0] if len(sw) == 1 else None
++        part = sw[0] if len(sw) == 1 else part
+     return d, part
+ 
+ 
+@@ -190,14 +197,14 @@
+         mid = fk[pole["bfa_rig_joint"]]
+         i = int(mid["bfa_rig_index"])
+         P = {k: rig.pose.bones[byindex[k].name] for k in (i - 1, i, i + 1) if k in byindex}
+-        hip, knee, ank = (rig.matrix_world @ P[k].head for k in (i - 1, i, i + 1))
++        hip, knee, ank = (P[k].head.copy() for k in (i - 1, i, i + 1))     # REVIEW: armature space throughout
+         ax = (ank - hip).normalized()
+         k = (knee - hip) - ax * (knee - hip).dot(ax)
+         rest_vec = rig.data.bones[pole.name].head_local - rig.data.bones[mid.name].head_local
+         if k.length < 1e-6:        # straight limb: no bend to read, carry the rest direction along with the FK elbow
+             k = (visual(P[i]) @ rest(rig, mid.name).inverted_safe()).to_3x3() @ rest_vec
+         Mp = visual(rig.pose.bones[pole.name])
+-        Mp.translation = rig.matrix_world.inverted() @ (knee + k.normalized() * rest_vec.length)
++        Mp.translation = knee + k.normalized() * rest_vec.length
+         pole_job = (rig.pose.bones[pole.name], Mp, pole)
+     worst, keyed = [0.0, 0.0], []
+     for pb, M, b in jobs + ([pole_job] if pole_job else []):
+@@ -261,9 +268,17 @@
+     bl_options = {'REGISTER', 'UNDO'}
+     mode: EnumProperty(name="Mode", items=[('IK', "IK", "Switch to IK"), ('FK', "FK", "Switch to FK")], default='FK')
+ 
++    @classmethod
++    def poll(cls, context):         # REVIEW: a part without a switch (spine, the no-driver file) raised a KeyError
++        d, part = active_part(context)
++        return part is not None and "bfa_rig_switch_bone" in part and context.mode == 'POSE'
++
+     def execute(self, context):
+         d, part = active_part(context)
+         pb, path, fk_val, ik_val = switch_info(d, part)
++        if float(read_path(pb, path)) == (fk_val if self.mode == 'FK' else ik_val):
++            # REVIEW: already in that mode: a snap from the hidden mode would move the arm (437 mm measured)
++            return self.finish(context, "switch_ikfk_" + self.mode + "_already", [0.0, 0.0], [])
+         snap = do_snap_ik_to_fk if self.mode == 'FK' else do_snap_fk_to_ik
+         worst, keyed = snap(context, d, part)
+         write_path(pb, path, fk_val if self.mode == 'FK' else ik_val)
+@@ -276,9 +291,8 @@
+     """the spaces of the follow property of the active control: the enum choices, else the integers 0..max"""
+     _ITEMS.clear()
+     rig = active_rig(context)
+-    b = context.active_pose_bone.bone if context.active_pose_bone else None
+-    if rig and b is not None and "bfa_rig_follow_path" in b:
+-        d = Desc(rig)
++    d, part, b = follow_control(context) if rig else (None, None, None)     # REVIEW: was the active bone only
++    if b is not None:
+         pb, path = d.bone(b["bfa_rig_follow_bone"]), b["bfa_rig_follow_path"]
+         m = _KEY.match(path)
+         ui = pb.id_properties_ui(m.group(1)).as_dict() if m else {}
+@@ -346,7 +360,8 @@
+         lay = self.layout
+         d, part = active_part(context)
+         if part is None:
+-            lay.label(text="Select a bone of a rig part")
++            # REVIEW: say why when the description holds copied ids
++            lay.label(text="Bones share description ids (copied bones?)" if d and d.duplicates else "Select a bone of a rig part")
+             return
+         if "bfa_rig_switch_bone" in part:
+             pb, path, fk_val, ik_val = switch_info(d, part)

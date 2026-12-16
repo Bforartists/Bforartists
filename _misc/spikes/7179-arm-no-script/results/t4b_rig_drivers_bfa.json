@@ -1,0 +1,185 @@
+{
+ "program": "5.4.0 Alpha",
+ "drivers": [
+  {
+   "path": "pose.bones[\"DEF-upper_arm.L\"].constraints[\"IKFK\"].influence",
+   "type": "SUM",
+   "expression": "1.0",
+   "is_simple_expression": false,
+   "is_valid": true,
+   "variable_types": [
+    "SINGLE_PROP"
+   ],
+   "kind_allowed": true,
+   "expression_in_census_simple_set": true
+  },
+  {
+   "path": "pose.bones[\"DEF-forearm.L\"].constraints[\"IKFK\"].influence",
+   "type": "SUM",
+   "expression": "1.0",
+   "is_simple_expression": false,
+   "is_valid": true,
+   "variable_types": [
+    "SINGLE_PROP"
+   ],
+   "kind_allowed": true,
+   "expression_in_census_simple_set": true
+  },
+  {
+   "path": "pose.bones[\"DEF-hand.L\"].constraints[\"IKFK\"].influence",
+   "type": "SUM",
+   "expression": "1.0",
+   "is_simple_expression": false,
+   "is_valid": true,
+   "variable_types": [
+    "SINGLE_PROP"
+   ],
+   "kind_allowed": true,
+   "expression_in_census_simple_set": true
+  },
+  {
+   "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[0].weight",
+   "type": "SCRIPTED",
+   "expression": "clamp(1 - abs(v - 0))",
+   "is_simple_expression": true,
+   "is_valid": true,
+   "variable_types": [
+    "SINGLE_PROP"
+   ],
+   "kind_allowed": true,
+   "expression_in_census_simple_set": true
+  },
+  {
+   "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[1].weight",
+   "type": "SCRIPTED",
+   "expression": "clamp(1 - abs(v - 1))",
+   "is_simple_expression": true,
+   "is_valid": true,
+   "variable_types": [
+    "SINGLE_PROP"
+   ],
+   "kind_allowed": true,
+   "expression_in_census_simple_set": true
+  },
+  {
+   "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[2].weight",
+   "type": "SCRIPTED",
+   "expression": "clamp(1 - abs(v - 2))",
+   "is_simple_expression": true,
+   "is_valid": true,
+   "variable_types": [
+    "SINGLE_PROP"
+   ],
+   "kind_allowed": true,
+   "expression_in_census_simple_set": true
+  }
+ ],
+ "all_drivers_in_works_set": true,
+ "autoexec_fail_after_load": false,
+ "driven_values": {
+  "parent=0": {
+   "weights": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "targets": [
+    "root",
+    "spine_3",
+    "spine_1"
+   ],
+   "ikfk_influence": {
+    "DEF-upper_arm.L": 1.0,
+    "DEF-forearm.L": 1.0,
+    "DEF-hand.L": 1.0
+   }
+  },
+  "parent=1": {
+   "weights": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "targets": [
+    "root",
+    "spine_3",
+    "spine_1"
+   ],
+   "ikfk_influence": {
+    "DEF-upper_arm.L": 1.0,
+    "DEF-forearm.L": 1.0,
+    "DEF-hand.L": 1.0
+   }
+  },
+  "parent=2": {
+   "weights": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "targets": [
+    "root",
+    "spine_3",
+    "spine_1"
+   ],
+   "ikfk_influence": {
+    "DEF-upper_arm.L": 1.0,
+    "DEF-forearm.L": 1.0,
+    "DEF-hand.L": 1.0
+   }
+  },
+  "ik=0.0": {
+   "weights": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "targets": [
+    "root",
+    "spine_3",
+    "spine_1"
+   ],
+   "ikfk_influence": {
+    "DEF-upper_arm.L": 0.0,
+    "DEF-forearm.L": 0.0,
+    "DEF-hand.L": 0.0
+   }
+  },
+  "ik=0.5": {
+   "weights": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "targets": [
+    "root",
+    "spine_3",
+    "spine_1"
+   ],
+   "ikfk_influence": {
+    "DEF-upper_arm.L": 0.5,
+    "DEF-forearm.L": 0.5,
+    "DEF-hand.L": 0.5
+   }
+  },
+  "ik=1.0": {
+   "weights": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "targets": [
+    "root",
+    "spine_3",
+    "spine_1"
+   ],
+   "ikfk_influence": {
+    "DEF-upper_arm.L": 1.0,
+    "DEF-forearm.L": 1.0,
+    "DEF-hand.L": 1.0
+   }
+  }
+ },
+ "parent_weights_as_expected": true,
+ "ik_influence_as_expected": true
+}

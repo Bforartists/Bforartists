@@ -1,0 +1,9 @@
+{
+ "file": "arm_noscript.blend",
+ "vertices": 234,
+ "vertex_groups": 8,
+ "has_deform_layer": true,
+ "vertices_with_stale_entries": 0,
+ "stale_entries": 0,
+ "new_group_starts_with_weighted_vertices": 0
+}

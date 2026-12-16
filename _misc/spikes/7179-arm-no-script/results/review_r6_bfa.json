@@ -1,0 +1,52 @@
+{
+ "bones_before": 17,
+ "bones_after": 22,
+ "duplicate_ids": {
+  "755893689": [
+   "fk_upper_arm.L",
+   "fk_upper_arm.R"
+  ],
+  "1520241307": [
+   "fk_forearm.L",
+   "fk_forearm.R"
+  ],
+  "1385727257": [
+   "fk_hand.L",
+   "fk_hand.R"
+  ],
+  "1582965579": [
+   "ik_arm_pole.L",
+   "ik_arm_pole.R"
+  ],
+  "917444750": [
+   "ik_hand.L",
+   "ik_hand.R"
+  ]
+ },
+ "right_bones_with_description": [
+  "fk_forearm.R",
+  "fk_hand.R",
+  "fk_upper_arm.R",
+  "ik_arm_pole.R",
+  "ik_hand.R"
+ ],
+ "right_bones_in_part_Arm.L": [],
+ "right_pose_props": {
+  "ik_hand.R": [
+   "ik",
+   "parent"
+  ]
+ },
+ "snap_ik_to_fk_on_left": {
+  "result": "refused: RuntimeError('Operator bpy.ops.bfa_rig.snap_ik_to_fk.poll() failed, context is incorrect')",
+  "left_controls_changed": {
+   "ik_hand.L": 0.0,
+   "ik_arm_pole.L": 0.0
+  },
+  "right_controls_changed": {
+   "ik_hand.R": 0.0,
+   "ik_arm_pole.R": 0.0
+  }
+ },
+ "left_ik_hand_vs_fk_hand_mm": 397.202
+}

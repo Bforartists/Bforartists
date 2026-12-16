@@ -1,0 +1,69 @@
+{
+ "states": {
+  "00_rest": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "01_ik_hand_moved": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "02_pole_up": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "03_ik_0.5": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "04_fk_rotated_ik0": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "05_parent_0_World": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "05_parent_1_Chest": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "05_parent_2_Hips": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  },
+  "06_parent_Hips_hand_moved": {
+   "max_bone_mm": 0.0,
+   "max_matrix_element": 0.0,
+   "max_vertex_mm": 0.0
+  }
+ },
+ "overall_max_bone_mm": 0.0,
+ "overall_max_vertex_mm": 0.0,
+ "overall_max_matrix_element": 0.0,
+ "raw_parent_switch_jumps_mm": {
+  "0_World -> 1_Chest": {
+   "ik_hand.L": 281.133,
+   "DEF-hand.L": 197.006,
+   "DEF-forearm.L": 102.512
+  },
+  "1_Chest -> 2_Hips": {
+   "ik_hand.L": 30.673,
+   "DEF-hand.L": 30.641,
+   "DEF-forearm.L": 16.091
+  },
+  "2_Hips -> 0_World": {
+   "ik_hand.L": 289.103,
+   "DEF-hand.L": 205.814,
+   "DEF-forearm.L": 106.229
+  }
+ }
+}

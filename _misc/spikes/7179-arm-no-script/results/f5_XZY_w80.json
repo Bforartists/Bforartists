@@ -1,0 +1,32 @@
+{
+ "wrist_bend_axis": "hinge",
+ "wrist_bend_deg": 80.0,
+ "elbow_bend_deg": 65.9,
+ "ring_vertices": 16,
+ "tracked_vertex": 134,
+ "steps_deg_per_15": [
+  7.42,
+  7.4,
+  7.38,
+  7.36,
+  7.35,
+  7.33,
+  7.31,
+  7.3,
+  7.28,
+  7.28,
+  7.27,
+  7.28,
+  7.29,
+  7.31,
+  7.33,
+  7.36,
+  7.38,
+  7.4,
+  7.41,
+  7.43
+ ],
+ "largest_step": 7.43,
+ "reversals": 0,
+ "steps_outside_5_to_10": 0
+}

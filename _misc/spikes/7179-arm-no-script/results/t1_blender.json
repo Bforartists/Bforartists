@@ -1,0 +1,525 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "arm_noscript.blend",
+ "operators_module_present": {
+  "bpy.ops.bfa_rig": false,
+  "VIEW3D_PT_bfa_rig": false,
+  "text_blocks": 0
+ },
+ "counts": {
+  "objects": 2,
+  "armature_objects": 1,
+  "mesh_objects": 1,
+  "bones": 17,
+  "deform_bones": 8,
+  "constraints": 11,
+  "text_blocks": 0,
+  "actions": 0,
+  "bone_collections": 7,
+  "widget_objects_custom_shapes": 0
+ },
+ "constraints_by_type": {
+  "IK": 1,
+  "COPY_ROTATION": 3,
+  "COPY_TRANSFORMS": 6,
+  "ARMATURE": 1
+ },
+ "drivers": {
+  "count": 6,
+  "by_type": {
+   "SUM": 3,
+   "SCRIPTED": 3
+  },
+  "all_simple": true,
+  "all_valid": true,
+  "list": [
+   {
+    "owner": "object",
+    "path": "pose.bones[\"DEF-upper_arm.L\"].constraints[\"IKFK\"].influence",
+    "type": "SUM",
+    "expression": "1.0",
+    "is_simple_expression": false,
+    "is_valid": true,
+    "variables": [
+     [
+      "v",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"ik\"]"
+     ]
+    ]
+   },
+   {
+    "owner": "object",
+    "path": "pose.bones[\"DEF-forearm.L\"].constraints[\"IKFK\"].influence",
+    "type": "SUM",
+    "expression": "1.0",
+    "is_simple_expression": false,
+    "is_valid": true,
+    "variables": [
+     [
+      "v",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"ik\"]"
+     ]
+    ]
+   },
+   {
+    "owner": "object",
+    "path": "pose.bones[\"DEF-hand.L\"].constraints[\"IKFK\"].influence",
+    "type": "SUM",
+    "expression": "1.0",
+    "is_simple_expression": false,
+    "is_valid": true,
+    "variables": [
+     [
+      "v",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"ik\"]"
+     ]
+    ]
+   },
+   {
+    "owner": "object",
+    "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[0].weight",
+    "type": "SCRIPTED",
+    "expression": "clamp(1 - abs(v - 0))",
+    "is_simple_expression": true,
+    "is_valid": true,
+    "variables": [
+     [
+      "v",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"parent\"]"
+     ]
+    ]
+   },
+   {
+    "owner": "object",
+    "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[1].weight",
+    "type": "SCRIPTED",
+    "expression": "clamp(1 - abs(v - 1))",
+    "is_simple_expression": true,
+    "is_valid": true,
+    "variables": [
+     [
+      "v",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"parent\"]"
+     ]
+    ]
+   },
+   {
+    "owner": "object",
+    "path": "pose.bones[\"ik_hand.L\"].constraints[\"parent_switch\"].targets[2].weight",
+    "type": "SCRIPTED",
+    "expression": "clamp(1 - abs(v - 2))",
+    "is_simple_expression": true,
+    "is_valid": true,
+    "variables": [
+     [
+      "v",
+      "SINGLE_PROP",
+      "pose.bones[\"ik_hand.L\"][\"parent\"]"
+     ]
+    ]
+   }
+  ]
+ },
+ "python_in_file": {
+  "text_blocks": 0,
+  "actions": 0,
+  "scripted_drivers_not_simple": 0,
+  "mesh_has_animation_data": false,
+  "armature_data_has_animation_data": false
+ },
+ "autoexec": {
+  "autoexec_fail": false,
+  "autoexec_fail_message": "",
+  "use_autoexec_pref": false
+ },
+ "custom_properties": {
+  "armature_object": {},
+  "armature_data": {
+   "bfa_rig_version": 1,
+   "bfa_rig_prov": "kit",
+   "bfa_rig_source": "kit",
+   "bfa_rig_body": 269436610
+  },
+  "pose_bones": {
+   "ik_hand.L": {
+    "ik": 1.0,
+    "parent": 0
+   }
+  },
+  "bones": {
+   "root": {
+    "bfa_rig_id": 269436610,
+    "bfa_rig_id_name": "root"
+   },
+   "spine_1": {
+    "bfa_rig_id": 877295822,
+    "bfa_rig_id_name": "spine_1",
+    "bfa_rig_part": 1858308084,
+    "bfa_rig_joint": "spine1",
+    "bfa_rig_deform": 877295822,
+    "bfa_rig_index": 0,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_role": "joint"
+   },
+   "spine_2": {
+    "bfa_rig_id": 1593629963,
+    "bfa_rig_id_name": "spine_2",
+    "bfa_rig_part": 1858308084,
+    "bfa_rig_joint": "spine2",
+    "bfa_rig_deform": 1593629963,
+    "bfa_rig_index": 1,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_role": "joint"
+   },
+   "spine_3": {
+    "bfa_rig_id": 2068742801,
+    "bfa_rig_id_name": "spine_3",
+    "bfa_rig_part": 1858308084,
+    "bfa_rig_joint": "spine3",
+    "bfa_rig_deform": 2068742801,
+    "bfa_rig_index": 2,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_role": "joint"
+   },
+   "fk_upper_arm.L": {
+    "bfa_rig_id": 755893689,
+    "bfa_rig_id_name": "fk_upper_arm.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "shoulder",
+    "bfa_rig_deform": 1409991711,
+    "bfa_rig_index": 0,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "fk",
+    "bfa_rig_role": "joint"
+   },
+   "fk_forearm.L": {
+    "bfa_rig_id": 1520241307,
+    "bfa_rig_id_name": "fk_forearm.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "elbow",
+    "bfa_rig_deform": 2121591685,
+    "bfa_rig_index": 1,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "fk",
+    "bfa_rig_role": "joint"
+   },
+   "fk_hand.L": {
+    "bfa_rig_id": 1385727257,
+    "bfa_rig_id_name": "fk_hand.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "wrist",
+    "bfa_rig_deform": 2087337186,
+    "bfa_rig_index": 2,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "fk",
+    "bfa_rig_role": "joint"
+   },
+   "ik_hand_m.L": {
+    "bfa_rig_id": 1635280489,
+    "bfa_rig_id_name": "ik_hand_m.L"
+   },
+   "DEF-upper_arm.L": {
+    "bfa_rig_id": 1409991711,
+    "bfa_rig_id_name": "DEF-upper_arm.L"
+   },
+   "DEF-forearm.L": {
+    "bfa_rig_id": 2121591685,
+    "bfa_rig_id_name": "DEF-forearm.L"
+   },
+   "DEF-hand.L": {
+    "bfa_rig_id": 2087337186,
+    "bfa_rig_id_name": "DEF-hand.L"
+   },
+   "ik_arm_pole.L": {
+    "bfa_rig_id": 1582965579,
+    "bfa_rig_id_name": "ik_arm_pole.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "elbow",
+    "bfa_rig_deform": 2121591685,
+    "bfa_rig_index": 1,
+    "bfa_rig_takes": "loc",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "ik",
+    "bfa_rig_role": "pole"
+   },
+   "ik_hand.L": {
+    "bfa_rig_id": 917444750,
+    "bfa_rig_id_name": "ik_hand.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "wrist",
+    "bfa_rig_deform": 2087337186,
+    "bfa_rig_index": 2,
+    "bfa_rig_takes": "both",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "ik",
+    "bfa_rig_role": "joint",
+    "bfa_rig_ik_target": 1635280489,
+    "bfa_rig_follow_bone": 917444750,
+    "bfa_rig_follow_path": "[\"parent\"]"
+   }
+  },
+  "bone_collections": {
+   "Spine": {
+    "bfa_rig_id": 1858308084,
+    "bfa_rig_id_name": "Spine",
+    "bfa_rig_kind": "spine",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_side": "C"
+   },
+   "Arm.L": {
+    "bfa_rig_id": 328406227,
+    "bfa_rig_id_name": "Arm.L",
+    "bfa_rig_kind": "arm",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_side": "L",
+    "bfa_rig_pin": 917444750,
+    "bfa_rig_switch_bone": 917444750,
+    "bfa_rig_switch_path": "[\"ik\"]",
+    "bfa_rig_switch_fk": 0.0,
+    "bfa_rig_switch_reset": 1.0
+   }
+  }
+ },
+ "parent_property_ui": {
+  "subtype": "NONE",
+  "description": "IK hand space: World, Chest or Hips",
+  "min": 0,
+  "max": 2,
+  "soft_min": 0,
+  "soft_max": 2,
+  "step": 1,
+  "default": 0,
+  "items": [
+   [
+    "WORLD",
+    "World",
+    "",
+    0,
+    0
+   ],
+   [
+    "CHEST",
+    "Chest",
+    "",
+    0,
+    1
+   ],
+   [
+    "HIPS",
+    "Hips",
+    "",
+    0,
+    2
+   ]
+  ]
+ },
+ "ik_property_ui": {
+  "subtype": "NONE",
+  "description": "IK/FK slider, 1 = IK, 0 = FK",
+  "min": 0.0,
+  "max": 1.0,
+  "soft_min": 0.0,
+  "soft_max": 1.0,
+  "step": 1.0,
+  "precision": 3,
+  "default": 1.0
+ },
+ "description": {
+  "armature": {
+   "bfa_rig_version": 1,
+   "bfa_rig_prov": "kit",
+   "bfa_rig_source": "kit",
+   "bfa_rig_body": 269436610,
+   "body_resolved": "root"
+  },
+  "parts": {
+   "Spine": {
+    "bfa_rig_id": 1858308084,
+    "bfa_rig_id_name": "Spine",
+    "bfa_rig_kind": "spine",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_side": "C",
+    "bones_in_collection": [
+     "spine_1",
+     "spine_2",
+     "spine_3"
+    ]
+   },
+   "Arm.L": {
+    "bfa_rig_id": 328406227,
+    "bfa_rig_id_name": "Arm.L",
+    "bfa_rig_kind": "arm",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_side": "L",
+    "bfa_rig_pin": 917444750,
+    "bfa_rig_switch_bone": 917444750,
+    "bfa_rig_switch_path": "[\"ik\"]",
+    "bfa_rig_switch_fk": 0.0,
+    "bfa_rig_switch_reset": 1.0,
+    "bfa_rig_pin_resolved": "ik_hand.L",
+    "bfa_rig_switch_bone_resolved": "ik_hand.L",
+    "bones_in_collection": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L",
+     "ik_hand.L",
+     "ik_arm_pole.L"
+    ]
+   }
+  },
+  "bones": {
+   "root": {
+    "bfa_rig_id": 269436610,
+    "bfa_rig_id_name": "root"
+   },
+   "spine_1": {
+    "bfa_rig_id": 877295822,
+    "bfa_rig_id_name": "spine_1",
+    "bfa_rig_part": 1858308084,
+    "bfa_rig_joint": "spine1",
+    "bfa_rig_deform": 877295822,
+    "bfa_rig_index": 0,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_role": "joint",
+    "bfa_rig_part_resolved": "Spine",
+    "bfa_rig_deform_resolved": "spine_1"
+   },
+   "spine_2": {
+    "bfa_rig_id": 1593629963,
+    "bfa_rig_id_name": "spine_2",
+    "bfa_rig_part": 1858308084,
+    "bfa_rig_joint": "spine2",
+    "bfa_rig_deform": 1593629963,
+    "bfa_rig_index": 1,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_role": "joint",
+    "bfa_rig_part_resolved": "Spine",
+    "bfa_rig_deform_resolved": "spine_2"
+   },
+   "spine_3": {
+    "bfa_rig_id": 2068742801,
+    "bfa_rig_id_name": "spine_3",
+    "bfa_rig_part": 1858308084,
+    "bfa_rig_joint": "spine3",
+    "bfa_rig_deform": 2068742801,
+    "bfa_rig_index": 2,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_role": "joint",
+    "bfa_rig_part_resolved": "Spine",
+    "bfa_rig_deform_resolved": "spine_3"
+   },
+   "fk_upper_arm.L": {
+    "bfa_rig_id": 755893689,
+    "bfa_rig_id_name": "fk_upper_arm.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "shoulder",
+    "bfa_rig_deform": 1409991711,
+    "bfa_rig_index": 0,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "fk",
+    "bfa_rig_role": "joint",
+    "bfa_rig_part_resolved": "Arm.L",
+    "bfa_rig_deform_resolved": "DEF-upper_arm.L"
+   },
+   "fk_forearm.L": {
+    "bfa_rig_id": 1520241307,
+    "bfa_rig_id_name": "fk_forearm.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "elbow",
+    "bfa_rig_deform": 2121591685,
+    "bfa_rig_index": 1,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "fk",
+    "bfa_rig_role": "joint",
+    "bfa_rig_part_resolved": "Arm.L",
+    "bfa_rig_deform_resolved": "DEF-forearm.L"
+   },
+   "fk_hand.L": {
+    "bfa_rig_id": 1385727257,
+    "bfa_rig_id_name": "fk_hand.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "wrist",
+    "bfa_rig_deform": 2087337186,
+    "bfa_rig_index": 2,
+    "bfa_rig_takes": "rot",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "fk",
+    "bfa_rig_role": "joint",
+    "bfa_rig_part_resolved": "Arm.L",
+    "bfa_rig_deform_resolved": "DEF-hand.L"
+   },
+   "ik_hand_m.L": {
+    "bfa_rig_id": 1635280489,
+    "bfa_rig_id_name": "ik_hand_m.L"
+   },
+   "DEF-upper_arm.L": {
+    "bfa_rig_id": 1409991711,
+    "bfa_rig_id_name": "DEF-upper_arm.L"
+   },
+   "DEF-forearm.L": {
+    "bfa_rig_id": 2121591685,
+    "bfa_rig_id_name": "DEF-forearm.L"
+   },
+   "DEF-hand.L": {
+    "bfa_rig_id": 2087337186,
+    "bfa_rig_id_name": "DEF-hand.L"
+   },
+   "ik_arm_pole.L": {
+    "bfa_rig_id": 1582965579,
+    "bfa_rig_id_name": "ik_arm_pole.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "elbow",
+    "bfa_rig_deform": 2121591685,
+    "bfa_rig_index": 1,
+    "bfa_rig_takes": "loc",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "ik",
+    "bfa_rig_role": "pole",
+    "bfa_rig_part_resolved": "Arm.L",
+    "bfa_rig_deform_resolved": "DEF-forearm.L"
+   },
+   "ik_hand.L": {
+    "bfa_rig_id": 917444750,
+    "bfa_rig_id_name": "ik_hand.L",
+    "bfa_rig_part": 328406227,
+    "bfa_rig_joint": "wrist",
+    "bfa_rig_deform": 2087337186,
+    "bfa_rig_index": 2,
+    "bfa_rig_takes": "both",
+    "bfa_rig_prov": "kit",
+    "bfa_rig_mode": "ik",
+    "bfa_rig_role": "joint",
+    "bfa_rig_ik_target": 1635280489,
+    "bfa_rig_follow_bone": 917444750,
+    "bfa_rig_follow_path": "[\"parent\"]",
+    "bfa_rig_part_resolved": "Arm.L",
+    "bfa_rig_deform_resolved": "DEF-hand.L",
+    "bfa_rig_follow_bone_resolved": "ik_hand.L",
+    "bfa_rig_ik_target_resolved": "ik_hand_m.L"
+   }
+  }
+ },
+ "description_check": {
+  "ids": 15,
+  "references_checked": 20,
+  "errors": [],
+  "ok": true,
+  "every_id_exactly_once": true
+ }
+}

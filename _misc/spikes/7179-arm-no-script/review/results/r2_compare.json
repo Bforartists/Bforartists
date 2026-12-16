@@ -1,0 +1,210 @@
+{
+ "a": "5.4.0 Alpha",
+ "b": "5.4.0 Alpha",
+ "states": {
+  "r00_rest": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 0.0,
+   "def_hand_moved_from_rest_mm": 0.0,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r01_far_reach": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 50.63,
+   "def_hand_moved_from_rest_mm": 50.08,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r02_hand_above_head": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 471.51,
+   "def_hand_moved_from_rest_mm": 437.05,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r03_hand_behind": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 387.21,
+   "def_hand_moved_from_rest_mm": 377.5,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r04_pole_sideways": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 399.39,
+   "def_hand_moved_from_rest_mm": 377.5,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r05_ik_0.25_fk_twisted": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 503.58,
+   "def_hand_moved_from_rest_mm": 362.31,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r06_ik_0.75_fk_twisted": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 370.38,
+   "def_hand_moved_from_rest_mm": 329.55,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r07_ik_0_fk_twisted": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 648.35,
+   "def_hand_moved_from_rest_mm": 433.4,
+   "weights_eval": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "r08_parent_float_0.5": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 420.88,
+   "def_hand_moved_from_rest_mm": 227.56,
+   "weights_eval": [
+    0.4999999403953552,
+    0.4999999403953552,
+    0.0
+   ],
+   "weights_eval_b": [
+    0.4999999403953552,
+    0.4999999403953552,
+    0.0
+   ]
+  },
+  "r08_parent_float_1.5": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 420.88,
+   "def_hand_moved_from_rest_mm": 328.64,
+   "weights_eval": [
+    0.0,
+    0.4999999403953552,
+    0.4999999403953552
+   ],
+   "weights_eval_b": [
+    0.0,
+    0.4999999403953552,
+    0.4999999403953552
+   ]
+  },
+  "r09_root_moved_hips": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 1052.39,
+   "def_hand_moved_from_rest_mm": 768.75,
+   "weights_eval": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "weights_eval_b": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "r10_root_moved_chest_raw": {
+   "bones_mm": 0.0,
+   "matrix_element": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_from_rest_mm": 895.85,
+   "def_hand_moved_from_rest_mm": 657.09,
+   "weights_eval": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "weights_eval_b": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ }
+}
