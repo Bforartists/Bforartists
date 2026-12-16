@@ -257,7 +257,50 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
             var.targets[0].data_path = 'pose.bones["%s"]["%s"]' % (d["prop_bone"], d["prop"])
     ctx.view_layer.update()
 
-    # --- the rig description (anim-rig-08 version 1) ---
+    # --- the rig description (anim-rig-08 version 1) and the part's own sockets: build.write_description (BFA #7324: shared with the armature builder)
+    part_collection, sockets_out = write_description(arm, rec, switch, seed)
+
+    # BFA #7288: what the adjust mode needs to adjust this part again: the recipe as given, the suffixes, and (meta) the anchors, the options used, the guess
+    if part_collection is not None:
+        part_collection["bfa_rigging_recipe"] = json.dumps(rec_raw)
+        part_collection["bfa_rigging_suffix"], part_collection["bfa_rigging_suffix_cap"] = s, S
+        part_collection["bfa_rigging_variant"] = variant
+        part_collection["bfa_rigging_bones"] = json.dumps(made)
+        meta = dict(meta or {})
+        aw = meta.pop("anchors_world", None)
+        if aw is not None:
+            meta["anchors"] = {k_: list(W2L @ Vector(v_)) for k_, v_ in aw.items()}          # stored in the rig's own space: moving the rig object does not break them
+        for k_, v_ in meta.items():
+            part_collection["bfa_rigging_" + k_] = v_ if isinstance(v_, (int, float, str)) else json.dumps(v_)
+        arm["bfa_rigging_kit"] = 1            # the tag: this armature was made by the kit, the adjust header may offer "Adjust Rig"
+
+    # --- fits (pole angle) ---
+    report = {"part": rec["part"], "variant": variant, "suffix": s, "suffix_cap": S, "new_armature": new_armature, "fits": []}
+    if rec["part"] == "spine":
+        report["reparented"] = adopt_attached_parts(rig, sockets_out)
+    report["fits"] = fit_poles(rec, rig, env)
+
+    # --- bind the mesh ---
+    deform_new = [n for n in made if arm.bones[n].use_deform]
+    report["bones"] = made
+    report["deform_bones"] = deform_new
+    report["sockets_out"] = sockets_out
+    report["part_collection"] = part_collection.name if part_collection else None
+    if mesh is not None and deform_new:
+        if bind_mode == "proxy" and proxy is not None:
+            report["bind"] = bind_via_proxy(mesh, rig, deform_new, new_armature, mask_radius if mask_radius else 0.05, region, proxy)
+        else:
+            report["bind"] = bind_mesh(mesh, rig, deform_new, new_armature, mask_radius if mask_radius else 0.05, region)
+        report["weights"] = finalize_weights(mesh, rig, deform_new, new_armature, rec["part"] == "spine", (report["bind"] or {}).pop("dense", None), reach=1.6 * (mask_radius if mask_radius else 0.05))
+    report["ms"] = (time.perf_counter() - t_start) * 1000.0
+    report["armature"] = rig.name
+    return report
+
+
+def write_description(arm, rec, switch="driver", seed=None):
+    """The rig description (note anim-rig-08, version 1) and the part's own sockets, written from a recipe-shaped dict: rec["description"] (the part collection, the control
+    tags, the switch) and rec["sockets_out"]. Names in `rec` are final bone names (the caller has substituted {s} / {S}). Moved out of build_part in #7324 so the armature
+    builder (refit.py) writes exactly the same data. -> (part_collection or None, [socket bone names])"""
     used = _used_ids(arm)
     rng = random.Random(seed if seed is not None else int(time.time() * 1000) % 2147483647)
     ID_OF = {b.name: int(b["bfa_rig_id"]) for b in arm.bones if "bfa_rig_id" in b}
@@ -323,42 +366,7 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
             if so.get("dir"):
                 arm.bones[so["bone"]]["bfa_rig_socket_dir"] = list(so["dir"])     # round 4: where a part dropped on this socket with no mesh under it points
             sockets_out.append(so["bone"])
-
-    # BFA #7288: what the adjust mode needs to adjust this part again: the recipe as given, the suffixes, and (meta) the anchors, the options used, the guess
-    if part_collection is not None:
-        part_collection["bfa_rigging_recipe"] = json.dumps(rec_raw)
-        part_collection["bfa_rigging_suffix"], part_collection["bfa_rigging_suffix_cap"] = s, S
-        part_collection["bfa_rigging_variant"] = variant
-        part_collection["bfa_rigging_bones"] = json.dumps(made)
-        meta = dict(meta or {})
-        aw = meta.pop("anchors_world", None)
-        if aw is not None:
-            meta["anchors"] = {k_: list(W2L @ Vector(v_)) for k_, v_ in aw.items()}          # stored in the rig's own space: moving the rig object does not break them
-        for k_, v_ in meta.items():
-            part_collection["bfa_rigging_" + k_] = v_ if isinstance(v_, (int, float, str)) else json.dumps(v_)
-        arm["bfa_rigging_kit"] = 1            # the tag: this armature was made by the kit, the adjust header may offer "Adjust Rig"
-
-    # --- fits (pole angle) ---
-    report = {"part": rec["part"], "variant": variant, "suffix": s, "suffix_cap": S, "new_armature": new_armature, "fits": []}
-    if rec["part"] == "spine":
-        report["reparented"] = adopt_attached_parts(rig, sockets_out)
-    report["fits"] = fit_poles(rec, rig, env)
-
-    # --- bind the mesh ---
-    deform_new = [n for n in made if arm.bones[n].use_deform]
-    report["bones"] = made
-    report["deform_bones"] = deform_new
-    report["sockets_out"] = sockets_out
-    report["part_collection"] = part_collection.name if part_collection else None
-    if mesh is not None and deform_new:
-        if bind_mode == "proxy" and proxy is not None:
-            report["bind"] = bind_via_proxy(mesh, rig, deform_new, new_armature, mask_radius if mask_radius else 0.05, region, proxy)
-        else:
-            report["bind"] = bind_mesh(mesh, rig, deform_new, new_armature, mask_radius if mask_radius else 0.05, region)
-        report["weights"] = finalize_weights(mesh, rig, deform_new, new_armature, rec["part"] == "spine", (report["bind"] or {}).pop("dense", None), reach=1.6 * (mask_radius if mask_radius else 0.05))
-    report["ms"] = (time.perf_counter() - t_start) * 1000.0
-    report["armature"] = rig.name
-    return report
+    return part_collection, sockets_out
 
 
 def fit_poles(rec, rig, env):
@@ -397,6 +405,10 @@ def rebuild_part(rig, collection, landmarks):
     """BFA #7288: move the bones of a built part to new landmarks, in place. Same bones, same names and ids, constraints, drivers and custom properties; only the rest
     positions (head, tail, roll) are evaluated again from the recipe the part was built from, and the pole angles are fitted again. Weights and the pieces parented to the
     bones are not touched here (the caller redoes them where the options say so). `landmarks` = {name: world position}. -> report dict."""
+    if collection.get("bfa_rigging_builder") == "armature":
+        # BFA #7324: a part built from an armature is refitted from its stored frames, not evaluated from a recipe
+        from . import refit
+        return refit.rebuild(rig, collection, landmarks)
     ctx = bpy.context
     arm = rig.data
     rec = json.loads(collection["bfa_rigging_recipe"])

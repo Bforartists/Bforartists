@@ -264,6 +264,9 @@ def plan_joints(points, arc, radii, spec, hand_frac=None, elbow_frac=None, use_b
     L = arc[-1]
     names = spec["landmarks"]
     n_el = spec["elbows"]
+    if spec.get("proportions") and len(spec["proportions"]) == len(names):
+        # BFA #7324: a part made in Part Edit (a tail, a chain) says where its joints lie along its length: the joints go there, whatever the bends are
+        return list(zip(names, [p * L for p in spec["proportions"]])), []
     s_w = L * (1.0 - hand_frac)
     r_med = statistics.median(radii) if radii else 0.03
     lo, hi = (0.3, 0.8) if n_el == 1 else (0.12, 0.9)      # a single elbow lies in the middle of the limb; more elbows may lie closer to the ends

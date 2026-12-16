@@ -58,7 +58,8 @@ def friendly(name):
 
 # --------------------------------------------------------------------------------------------- parts
 def part_label(variant, side):
-    return {"arm": "Arm", "chain2": "Chain", "chain3": "Chain", "leg": "Leg", "spine": "Spine"}.get(variant, variant.title()) + ("" if side in ("C", "") else "." + side)
+    from . import contract          # BFA #7324: the label comes from the part's contract (the shipped three keep their old words)
+    return contract.label_of(variant, side)
 
 
 def _view_state_from(part):
@@ -90,9 +91,18 @@ def part_from_state(state, defn, label=None):
         sock["sock_" + name] = kind
     part = dict(label=part_label(variant, side), variant=variant, side=side, defn=defn, state=state, kind="new", joint_names=[n for n, _p, _s in t["joints"]],
                 sock_names=["sock_" + sp[0] for sp in t.get("socket_points", [])], socket_kinds=sock, pos=pos, pos0={k: v.copy() for k, v in pos.items()}, moved=set(),
-                rig=None, coll=None, radius=float(t.get("r0", 0.03)))
+                rig=None, coll=None, radius=float(t.get("r0", 0.03)), flip_bend=False, flip0=False)
+    cv = _contract_variant(variant)
+    if cv is not None and cv.get("rest") and len(cv["rest"]) == len(part["joint_names"]):
+        part["rest"], part["hint"], part["armature_builder"] = cv["rest"], cv.get("hint"), defn.get("builder") == "armature"          # the part's own shape: the bend arrow and Flip bend use it
     part["view_state"] = _view_state_from(part)
     return part
+
+
+def _contract_variant(variant):
+    from . import contract
+    r = contract.REG.get(variant)
+    return r["variant"] if r else None
 
 
 def anchors_from_bones(rig, coll, rec, stored):
@@ -145,7 +155,10 @@ def part_from_rig(rig, coll):
                 pos0=pos0, moved=(set(json.loads(coll["bfa_rigging_moved"])) if "bfa_rigging_moved" in coll else set()) | set(edited), edited=sorted(edited),
                 rig=rig.name, coll=coll.name, radius=float(coll.get("bfa_rigging_envelope_radius", 0.03)),
                 options=dict(skin=bool(coll.get("bfa_rigging_skin", 0)), parent=bool(coll.get("bfa_rigging_parent", 0))), mesh=coll.get("bfa_rigging_mesh", ""),
-                guess_text=coll.get("bfa_rigging_guess_text", ""))
+                guess_text=coll.get("bfa_rigging_guess_text", ""), flip_bend=bool(coll.get("bfa_rigging_flip", 0)), flip0=bool(coll.get("bfa_rigging_flip", 0)))
+    if coll.get("bfa_rigging_builder") == "armature" and "bfa_rigging_fit" in coll:
+        fit = json.loads(coll["bfa_rigging_fit"])
+        part["rest"], part["hint"], part["armature_builder"] = fit["rest"], fit["hint"], True
     part["view_state"] = _view_state_from(part)
     return part
 
@@ -272,7 +285,8 @@ def _menus_tick():
 
 def snapshot():
     """the state a handle move or a flip or a piece toggle changes: every anchor, the moved sets, the taken objects"""
-    return dict(pos=[{k: v.copy() for k, v in p["pos"].items()} for p in ADJ["parts"]], moved=[set(p["moved"]) for p in ADJ["parts"]], objs=dict(ADJ.get("objs", {})))
+    return dict(pos=[{k: v.copy() for k, v in p["pos"].items()} for p in ADJ["parts"]], moved=[set(p["moved"]) for p in ADJ["parts"]], objs=dict(ADJ.get("objs", {})),
+                flip=[bool(p.get("flip_bend")) for p in ADJ["parts"]])
 
 
 def restore(snap):
@@ -281,6 +295,8 @@ def restore(snap):
         p["moved"] = set(mv)
         sync_part(p)
     ADJ["objs"] = dict(snap["objs"])
+    for p, f in zip(ADJ["parts"], snap.get("flip", [])):
+        p["flip_bend"] = f
     _redraw()
 
 
@@ -619,9 +635,23 @@ def _circle_pts(c, right, up, r, n=20):
 
 
 def bend_arrow(part):
-    """polylines of the arrow at the elbow / knee: where the joint bends to (the pole direction of the IK)"""
+    """polylines of the arrow at the elbow / knee: where the joint bends to (the pole direction of the IK). For a part made in Part Edit it is the bend direction of the refit's frames
+    (the part's own bend side, or the placed one, or the flipped one)"""
     jn = part["joint_names"]
-    if part["variant"] not in ("arm", "leg") or len(jn) < 3:
+    if part.get("rest") and len(jn) >= 3:
+        from . import refit
+        rest = [Vector(p) for p in part["rest"]]
+        placed = [Vector(part["pos"][n]) for n in jn]
+        hint = Vector(part["hint"]) if part.get("hint") else None
+        d, _decided = refit.bend_direction(rest, hint, placed, bool(part.get("flip_bend")))
+        L = sum((b - a).length for a, b in zip(placed, placed[1:]))
+        e = placed[1]
+        ax = (placed[-1] - placed[0]).normalized()
+        tip = e + d * 0.28 * L
+        side = d.cross(ax).normalized() * 0.035 * L if d.cross(ax).length > 1e-9 else Vector((0, 0, 0))
+        back = d * 0.05 * L
+        return [[e.copy(), tip], [tip - back + side, tip, tip - back - side]]
+    if limb.preset_of(part["variant"]) not in ("arm", "leg") or len(jn) < 3:
         return []
     a, e, w = (part["pos"][n] for n in jn[:3])
     ax = w - a
@@ -795,19 +825,21 @@ def apply_session(context):
         objs = taken_objects() if wm.bfa_rig_adj_parent else []
         skin_info = ADJ.get("skin_info") or {}
         skin = bool(wm.bfa_rig_adj_skin and skin_info.get("offered", False))
-        opts = dict(skin=skin, skin_foreign_ok=bool(skin and skin_info.get("warning")), parent_objects=objs, moved=sorted(part["moved"]))
+        opts = dict(skin=skin, skin_foreign_ok=bool(skin and skin_info.get("warning")), parent_objects=objs, moved=sorted(part["moved"]), flip_bend=bool(part.get("flip_bend")))
         rep = drop.build_from_state(context, st, defn, opts=opts)
         text = "Built %s: %d bones%s%s" % (rep["part_collection"], len(rep["bones"]), ", skinned" if (rep.get("bind") or rep.get("bind_extra")) else ", bones only",
                                          (", %d objects parented in %d sub-trees" % (len(rep["parented"]["assigned"]), len(rep["parented"]["units"]))) if rep.get("parented") else "")
         ADJ["last_report"] = rep
         return text
     rig = bpy.data.objects[ADJ["rig"]]
-    changed = [p for p in ADJ["parts"] if moved_anchors(p)]
+    changed = [p for p in ADJ["parts"] if moved_anchors(p) or bool(p.get("flip_bend")) != bool(p.get("flip0"))]
     texts = []
     reps = []
     mode0 = context.mode
     for part in changed:
         coll = rig.data.collections_all[part["coll"]]
+        coll["bfa_rigging_flip"] = int(bool(part.get("flip_bend")))          # Flip bend: read by refit.rebuild
+        part["flip0"] = bool(part.get("flip_bend"))
         bones = json.loads(coll["bfa_rigging_bones"])
         kids = attach.release_children(rig, bones)
         worlds = {o.name: o.matrix_world.copy() for o, _b in kids}
@@ -839,7 +871,7 @@ def reskin(rig, coll, mesh, deform_bones, part):
     are not touched."""
     r = float(coll.get("bfa_rigging_envelope_radius", 0.04))
     bind = build_part.bind_mesh(mesh, rig, deform_bones, False, 1.5 * r, None)
-    fin = build_part.finalize_weights(mesh, rig, deform_bones, False, part["variant"] == "spine", None, reach=1.6 * 1.5 * r)
+    fin = build_part.finalize_weights(mesh, rig, deform_bones, False, limb.preset_of(part["variant"]) == "spine", None, reach=1.6 * 1.5 * r)
     return dict(bind=bind.get("mode"), sum_min=fin.get("sum_min"), sum_max=fin.get("sum_max"))
 
 

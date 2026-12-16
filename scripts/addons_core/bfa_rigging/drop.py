@@ -60,12 +60,12 @@ HL_MAX_EDGES = 60000                     # the white wire of a target has at mos
 
 # --------------------------------------------------------------------------------------------- part definition
 def definition_from_object(obj, origin="local"):
-    """Part definition from the asset object's custom properties. The recipes travel with the asset (bfa_part_recipes)."""
-    recipes = json.loads(obj["bfa_part_recipes"]) if "bfa_part_recipes" in obj else {}
-    variants = json.loads(obj["bfa_part_variants"])
-    finders = {k: r.get("finder") for k, r in recipes.items()}          # round 4: the part's own limits travel with the recipe
-    return dict(kind=obj["bfa_part_kind"], variants=variants, default=obj.get("bfa_part_default", variants[0]["id"]), recipes=recipes,
-                plug=obj.get("bfa_part_plug", "limb_root"), origin=origin, finders=finders)
+    """Part definition from the asset object. BFA #7324: it reads the PART CONTRACT (contract.py) and nothing else; a part asset of rounds 3 and 4 (bfa_part_* properties) is
+    turned into a contract first. The finder data of the part's variants is activated for limb.py and tube.py there."""
+    from . import contract
+    d = contract.definition(obj, origin)
+    d["asset"] = obj.name
+    return d
 
 
 _defs = {}
@@ -83,6 +83,7 @@ def read_definition_from_file(path, name):
     obj = dst.objects[0]
     arm = obj.data
     defn = definition_from_object(obj, origin=os.path.basename(path))
+    defn["path"] = path          # BFA #7324: the armature builder opens the part's own armature again at build time
     bpy.data.objects.remove(obj)
     if arm is not None and arm.users == 0:
         bpy.data.armatures.remove(arm)
@@ -628,9 +629,9 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
             mine = [h for h in hits if h["obj"] == body]
             cache = get_cache(depsgraph, body)
             rig = _kit_rig_of(body)
-            if rig is not None and variant == "leg" and "bfa_rig_trunk_zc" in rig.data:
+            if rig is not None and limb.is_leg(variant) and "bfa_rig_trunk_zc" in rig.data:
                 zmax = float(rig.data["bfa_rig_trunk_zc"]) + 0.03 * cache.size_scale / cache.scale       # the spine knows where the crotch is: a leg starts below it
-            if variant == "leg":
+            if limb.is_leg(variant):
                 xlim = leg_side_limit(cache, rig, cache.M.inverted() @ mine[0]["location"])
             if fs["kind"] == "trunk":
                 t = limb.find_trunk(cache, mine[0]["face"], mine[0]["location"], flip=flip, max_radius=max_radius, fspec=fs)
@@ -662,7 +663,7 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
             sf, sl = cache_b.seed_near(Vector(so["pos"]) + dirs[min(a, len(dirs) - 1)] * b_ * max_radius * cache_b.size_scale / limb.ARM_RADIUS)
             if sf is None:
                 continue
-            xl_ = leg_side_limit(cache_b, rig, None, side=so.get("side")) if variant == "leg" else None
+            xl_ = leg_side_limit(cache_b, rig, None, side=so.get("side")) if limb.is_leg(variant) else None
             tt = limb.find_limb(cache_b, sf, sl, part=variant, flip=flip, max_radius=max_radius, fspec=fs, zmax=zmax, xlim=xl_)
             if tt["ok"] and (tt["joints"][0][1] - Vector(so["pos"])).length <= 1.6 * REACH * max_radius * cache_b.size_scale / limb.ARM_RADIUS:
                 t2 = tt
@@ -775,6 +776,10 @@ def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, m
                 # review patch: with a selection the drop only takes selected meshes; the tree still places the joints, but only the selected pieces are the target
                 g = dict(g, targets=[o for o in g["targets"] if o.name in allowed])
             return _state_from_guess(g, variant, sockets, origin, direction, body)
+    if body is not None and not socket_under and defn.get("builder") == "armature" and fs.get("use") == "none":
+        g = _made_default_guess(defn, variant, hits, body, o, d)          # finder use "none": no search at all, the part's own shape at the cursor
+        if g is not None:
+            return _state_from_guess(g, variant, sockets, origin, direction, body)
     st = _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=flip, max_radius=max_radius, target=target, sockets=sockets, finder=finder, allowed=allowed, picked=picked)
     t = st.get("tube") or {}
     sock = st.get("socket_index") is not None
@@ -804,11 +809,42 @@ def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, m
         # 4. the mesh finder found no limb: the group measured on a fused copy, else the overall shape
         group = guesses.group_of(body, depsgraph=depsgraph)
         hit_p = hits[0]["location"] if hits else None
-        g = _group_or_shape(depsgraph, group, variant, hit_p, max_radius, flip, body)
+        g = None
+        if defn.get("builder") == "armature":
+            # BFA #7324: the overall shape of the target is taken for a made part only when it is about the part's own length (a tail on a tube); a body ten times longer than the part
+            # (the dog) is not: the part's own shape is placed at the cursor, scaled to the thickness under it
+            g = _group_or_shape(depsgraph, group, variant, hit_p, max_radius, flip, body)
+            if g is not None and not (0.5 <= g.get("length", 0.0) / max(fs["length_expected"], 1e-6) <= 2.0):
+                g = _made_default_guess(defn, variant, hits, body, o, d) or g
+        if g is None:
+            g = _group_or_shape(depsgraph, group, variant, hit_p, max_radius, flip, body)
         if g is not None:
             g["notes"]["mesh_finder_said"] = st.get("reason")
             st = _state_from_guess(g, variant, sockets, origin, direction, body)
     return st
+
+
+def _made_default_guess(defn, variant, hits, body, o, d):
+    """BFA #7324: the default shape of a part made in Part Edit at the drop point, scaled to the thickness of the mesh under the cursor (the part's radius against half the thickness,
+    kept between a quarter and 1.5 times the part's own size), facing the view: the part's own joints in the part's own proportions. None when the part has no stored shape."""
+    if not hits:
+        return None
+    fs = limb.finder_spec(variant, (defn.get("finders") or {}).get(variant))
+    first = hits[0]
+    second = next((h for h in hits[1:] if h["obj"] == first["obj"]), None)
+    point = (first["location"] + second["location"]) / 2 if second is not None else first["location"]
+    thick = (second["location"] - first["location"]).length if second is not None else None
+    r_part = 0.5 * fs["radius_max"]
+    k = 1.0 if not thick else max(0.25, min(1.5, (thick / 2.0) / max(r_part, 1e-6)))
+    right = Vector((1, 0, 0)) - d * Vector((1, 0, 0)).dot(d)
+    right = right.normalized() if right.length > 1e-6 else Vector((0, 1, 0))
+    up = Vector((0, 0, 1)) - d * Vector((0, 0, 1)).dot(d)
+    up = up.normalized() if up.length > 1e-6 else d.cross(right).normalized()
+    g = guesses.made_default(variant, point, right, up, 0.70 * k, [body])
+    if g is not None:
+        g["notes"]["thickness"] = thick
+        g["notes"]["scale"] = k
+    return g
 
 
 def _group_or_shape(depsgraph, group, variant, hit_p, max_radius, flip, body):
@@ -967,11 +1003,20 @@ def build_from_state(context, state, defn, opts=None):
                     mesh=(body.name if body is not None else ""),
                     guess=(state.get("guess") or {}).get("kind", ""), guess_text=(state.get("guess") or {}).get("text", ""),
                     envelope_radius=float(r_med))
-        rep = build_part.build_part(rec if rec is not None else variant, lm_, armature=rig, socket_bone=bone, side=side_of(state, frame_obj if frame_obj is not None else body, fs), mesh=body,
-                                    variant=variant, mask_radius=(1.5 * r_med if rig is not None else 1.2 * max(t["radii"])),
-                                    name=((body.name if body is not None else (frame_obj.name if frame_obj is not None else ((state.get("guess") or {}).get("notes", {}).get("tree_root") or defn["kind"].title()))) + " Rig"),
-                                    region=region, bind_mode=prep["bind_mode"], proxy=prep["proxy"], frame=(frame_obj.matrix_world.copy() if frame_obj is not None else None), meta=meta,
-                                    avoid_names=(set(g.name for g in body.vertex_groups) if body is not None else ()))
+        bargs = dict(armature=rig, socket_bone=bone, side=side_of(state, frame_obj if frame_obj is not None else body, fs), mesh=body,
+                     mask_radius=(1.5 * r_med if rig is not None else 1.2 * max(t["radii"])),
+                     name=((body.name if body is not None else (frame_obj.name if frame_obj is not None else ((state.get("guess") or {}).get("notes", {}).get("tree_root") or defn["kind"].title()))) + " Rig"),
+                     region=region, bind_mode=prep["bind_mode"], proxy=prep["proxy"], frame=(frame_obj.matrix_world.copy() if frame_obj is not None else None), meta=meta,
+                     avoid_names=(set(g.name for g in body.vertex_groups) if body is not None else ()))
+        if defn.get("builder") == "armature":
+            # BFA #7324: builder (a): the part's own armature, copied and refitted to the placed joints (refit.py); the recipe builder below is builder (b)
+            from . import refit, contract
+            with contract.open_source(defn) as src:
+                rep = refit.build_armature_part(defn["contract"], variant, src, lm_, flip_bend=bool(opts.get("flip_bend")), **bargs)
+        elif defn.get("builder") == "graph":
+            raise RuntimeError("nothing to build: this part's builder is a node graph, which is only a hook in this version")
+        else:
+            rep = build_part.build_part(rec if rec is not None else variant, lm_, variant=variant, **bargs)
     except Exception:
         # review patch: a failed build leaves nothing behind (the operator returns CANCELLED, so no undo step would hold the remains)
         _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before)
@@ -1168,6 +1213,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
     asset_library_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     relative_asset_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     release_confirm: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="Confirm when the start button is released")
+    click_start: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="BFA #7324: started from a button (Test in Part Edit), not by a drag: a later click builds")
 
     @classmethod
     def poll(cls, context):
@@ -1186,7 +1232,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         # round 4: mesh objects selected when the drag starts are the only targets; with none selected any mesh can be
         self.allowed = set(o.name for o in context.selected_objects if o.type == 'MESH')
         # drag from the shelf: the start button is still down, release builds. Click on the shelf: a later click builds.
-        self.release_mode = self.release_confirm or event.value in {'CLICK_DRAG', 'PRESS'}
+        self.release_mode = (self.release_confirm or event.value in {'CLICK_DRAG', 'PRESS'}) and not self.click_start
         has_asset = getattr(context, "asset", None) is not None
         INVOKES.append(dict(type=event.type, value=event.value, context_asset=has_asset, library_type=self.asset_library_type,
                             library_id=self.asset_library_identifier, relative_id=self.relative_asset_identifier, mouse=(event.mouse_x, event.mouse_y),
@@ -1450,9 +1496,22 @@ _VARIANT_ITEMS = [("arm", "Arm (two-bone IK)", "Shoulder, one elbow, wrist; the 
                   ("leg", "Leg (two-bone IK, foot roll)", "Hip, knee, ankle, foot; the IK leg")]       # round 4: the union of the variants of the three parts
 
 
+def register_variant_item(vid, label, description=""):
+    """BFA #7324: a part made in Part Edit brings its own variant id; the enum behind the wheel and the sidebar takes it (the items are a callback: the list below stays alive)"""
+    for i, it in enumerate(_VARIANT_ITEMS):
+        if it[0] == vid:
+            _VARIANT_ITEMS[i] = (vid, label, description or label)
+            return
+    _VARIANT_ITEMS.append((vid, label, description or label))
+
+
+def _variant_items(self, context):
+    return _VARIANT_ITEMS
+
+
 def register():
     wm = bpy.types.WindowManager
-    wm.bfa_rig_variant = EnumProperty(name="Variant", items=_VARIANT_ITEMS, default="arm", description="Which variant of the part the drop builds (the mouse wheel changes it while dragging)")
+    wm.bfa_rig_variant = EnumProperty(name="Variant", items=_variant_items, description="Which variant of the part the drop builds (the mouse wheel changes it while dragging)")
     wm.bfa_rig_flip_root = BoolProperty(name="Flip root end", default=False, description="Make the other end of the limb the root (F while dragging)")
     wm.bfa_rig_max_radius = FloatProperty(name="Limb radius limit", default=0.12, min=0.02, max=2.0, unit='LENGTH',
                                           description="A mesh thicker than this under the cursor is not taken for a limb")

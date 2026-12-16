@@ -51,6 +51,8 @@ def draw_options(layout, context, inline=False):
     if sk.get("offered") or s.get("kind") != "drop":
         row.prop(wm, "bfa_rig_adj_skin", text="Skin mesh" if inline else "Skin the mesh")
     layout.prop(wm, "bfa_rig_adj_snap", text="Snap" if inline else "Snap to middle")
+    if any(len(p["joint_names"]) >= 3 for p in s.get("parts", [])):
+        layout.operator("bfa_rig.adjust_flip_bend", text="" if inline else "Flip bend", icon='ARROW_LEFTRIGHT')          # BFA #7324: the bend side of every chain part (the arrow shows it)
     if not inline:
         layout.operator("bfa_rig.adjust_flip", text="Flip root end", icon='ARROW_LEFTRIGHT')
         if sk.get("warning"):
@@ -117,6 +119,9 @@ def draw_block(layout, context):
 def _xform_wrapper(layout, context):
     # review patch: only the adjust mode itself replaces the transform settings. The short offer and the Edit Mode entry are drawn AFTER them, so an artist in
     # Edit Mode on a kit rig keeps orientation, pivot and snapping for the whole Edit Mode session.
+    from . import partedit_ui          # BFA #7324: Part Edit mode takes the same place in the header
+    if partedit_ui.draw_header(layout, context):
+        return
     if A.active():
         draw_block(layout, context)
         return
@@ -303,6 +308,37 @@ class BFA_RIG_OT_adjust_flip(_Active, bpy.types.Operator):
         return {'FINISHED'}
 
 
+class BFA_RIG_OT_adjust_flip_bend(_Active, bpy.types.Operator):
+    """Bend the chain to the other side (the pink arrow shows the side). A part made in Part Edit turns half way round its chain; a shipped part has its middle joints put on the other side of the line from root to tip"""
+    bl_idname = "bfa_rig.adjust_flip_bend"
+    bl_label = "Flip Bend"
+    bl_options = {'REGISTER'}
+
+    def execute(self, context):
+        A.push_history()
+        for p in A.ADJ["parts"]:
+            names = p["joint_names"]
+            if len(names) < 3:
+                continue
+            if p.get("armature_builder") or p.get("rest"):
+                p["flip_bend"] = not p.get("flip_bend")
+            else:
+                a, b = p["pos"][names[0]], p["pos"][names[-1]]
+                ax = (b - a)
+                if ax.length < 1e-9:
+                    continue
+                ax = ax.normalized()
+                for n in names[1:-1]:
+                    if n in p["moved"]:
+                        continue
+                    q = p["pos"][n] - a
+                    perp = q - ax * q.dot(ax)
+                    p["pos"][n] = p["pos"][n] - perp * 2.0
+            A.sync_part(p)
+        A._redraw()
+        return {'FINISHED'}
+
+
 class BFA_RIG_OT_adjust_toggle_object(_Active, bpy.types.Operator):
     """Click an object of the target to take it out of (or put it back into) the objects that get parented to the bones"""
     bl_idname = "bfa_rig.adjust_toggle_object"
@@ -410,7 +446,7 @@ _MENUS = ("VIEW3D_MT_object", "VIEW3D_MT_pose", "VIEW3D_MT_edit_armature")
 _keymaps = []
 
 classes = (BFA_RIG_PT_adjust_options, BFA_RIG_OT_adjust_apply, BFA_RIG_OT_adjust_cancel, BFA_RIG_OT_adjust_part, BFA_RIG_OT_adjust_rig, BFA_RIG_OT_adjust_offer,
-           BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_undo, BFA_RIG_OT_adjust_redo, BFA_RIG_OT_adjust_toggle_object, VIEW3D_PT_bfa_rig_adjust, VIEW3D_PT_bfa_rig_adjust_tool_object, VIEW3D_PT_bfa_rig_adjust_tool_pose,
+           BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_flip_bend, BFA_RIG_OT_adjust_undo, BFA_RIG_OT_adjust_redo, BFA_RIG_OT_adjust_toggle_object, VIEW3D_PT_bfa_rig_adjust, VIEW3D_PT_bfa_rig_adjust_tool_object, VIEW3D_PT_bfa_rig_adjust_tool_pose,
            VIEW3D_PT_bfa_rig_adjust_tool_edit)
 
 

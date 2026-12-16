@@ -535,6 +535,19 @@ FINDERS = {"arm": ARM, "chain2": ARM, "chain3": ARM, "leg": LEG, "spine": SPINE}
 ARM_RADIUS = 0.12          # the radius limit the "Limb radius limit" setting is written against (the arm's); other parts scale with the same factor
 
 
+def preset_of(variant):
+    """BFA #7324: what a part IS for the finder's special cases (the leg's knee and trunk rules, the spine's weights): "arm", "leg", "spine" or None. The shipped variants are named for
+    it; a part made in Part Edit says it in its contract (kind), which contract.finder_spec_of writes into the finder data as `preset`."""
+    fs = FINDERS.get(variant)
+    if fs is not None and fs.get("preset"):
+        return fs["preset"]
+    return {"leg": "leg", "spine": "spine", "arm": "arm", "chain2": "arm", "chain3": "arm"}.get(variant)
+
+
+def is_leg(variant):
+    return preset_of(variant) == "leg"
+
+
 def finder_spec(part, override=None):
     """the finder data of a part variant: the recipe's "finder" block (override) over the defaults of that variant"""
     fs = dict(FINDERS.get(part, ARM))
@@ -580,7 +593,7 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
     rmax = fs["radius_max"] * rs
     limit = 2.0 * rmax / cache.scale
     low = 2.0 * fs["radius_min"] * rs / cache.scale
-    key = (fs["kind"], part if part in ("leg", "spine") else "arm", round(limit, 6), None if zmax is None else round(zmax, 4), None if xlim is None else (round(xlim[0], 4), xlim[1]))        # a patch grown for the leg is no patch for the arm
+    key = (fs["kind"], preset_of(part) if preset_of(part) in ("leg", "spine") else "arm", round(limit, 6), None if zmax is None else round(zmax, 4), None if xlim is None else (round(xlim[0], 4), xlim[1]))        # a patch grown for the leg is no patch for the arm
     hit = cache.patch_cache.get(key)
     if hit is None or not hit["acc"][sv].all():          # a seed face inside the patch grown last reuses it: moving along a limb costs nothing
         g = grow(cache, sv, limit, jump=fs["jump"], step_limit=fs["step_limit"], low=low, jump_down=fs["jump_down"], zmax=zmax, xlim=xlim)
@@ -639,10 +652,10 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
         cache.patch_cache = {}
         return _fin(out, cache, n0, t0)
     plan, bends = tube.plan_joints(pts, arc, rad, spec, hand_frac if hand_frac is not None else fs["hand_frac"],
-                                   elbow_frac if elbow_frac is not None else fs["elbow_frac"], use_bends=part != "leg")
-    if part == "leg" and len(plan) >= 3:
+                                   elbow_frac if elbow_frac is not None else fs["elbow_frac"], use_bends=not is_leg(part))
+    if is_leg(part) and len(plan) >= 3:
         plan, out["knee_from_thickness"] = tube.refine_knee(plan, arc, rad)
-    if xlim is not None and part == "leg":
+    if xlim is not None and is_leg(part):
         # a leg whose centre line crosses to the other side of the midline is the other leg's tissue or a body that does not suit the plane: refuse, never green
         far_side = [p_ for p_ in pts[1:] if (cache.M.inverted() @ p_).x * 1.0 and ((cache.M.inverted() @ p_).x - xlim[0]) * xlim[1] < -0.02 * (max_radius / ARM_RADIUS) / cache.scale]
         xs_ = [abs((cache.M.inverted() @ p_).x - xlim[0]) for p_ in pts]
