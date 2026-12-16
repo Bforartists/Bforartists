@@ -1,7 +1,7 @@
 # Rigging Kit (prototype, experimental)
 
-Drag a rig part (Arm, Leg, Spine) from the asset shelf onto a limb, a socket or a group of objects. A confident guess builds the part at once; anything else opens the **adjust mode**, where
-the artist corrects the joints with handles while the view stays free, then confirms. This is research code for the Bforartists animation and rigging work (issues #7178, #7288). It is
+Drag a rig part (Arm, Leg, Spine, or a part you made yourself) from the asset shelf onto a limb, a socket or a group of objects. A confident guess builds the part at once; anything else opens the **adjust mode**, where
+the artist corrects the joints with handles while the view stays free, then confirms. **Part Edit** (issue #7324) turns an ordinary armature into such a part in the viewport: no code and no nodes. This is research code for the Bforartists animation and rigging work (issues #7178, #7288, #7324). It is
 not a finished feature and is meant to be replaced by native code (see the notes that come with it).
 
 ## What is in this folder
@@ -17,14 +17,27 @@ not a finished feature and is meant to be replaced by native code (see the notes
 | `attach.py` | opt-in attaching: rigid parenting to bones, the skin rules, envelopes |
 | `adjust.py` | the adjust mode: session, handles (a gizmo group), snapping, drawing, Build / Apply |
 | `adjust_ui.py` | the header block, operators, sidebar and tool shelf panels, menu entries, keymap |
+| `contract.py` | the part contract (#7324): what the drop, the guesses and the adjust mode read about a part; validation; the first guess from an armature |
+| `refit.py` | builder (a) of the contract: a part's own armature copied into a rig and refitted to the placed joints; rebuild in place; a part cut from a rig |
+| `partedit.py`, `partedit_ui.py` | Part Edit mode: session, handles (a gizmo group), drawing, Mark as Part, save to the library; header block, operators, panels, menus, keymap, preferences |
+| `tile.py` | the tile picture of a part, drawn in plain Python (no GPU) |
 | `ops.py` | the snap and switch operators of #7179 |
 | `recipes/*.json` | the part recipes (bones, constraints, description, sockets, finder limits) |
 | `parts.blend`, `part_*_preview.png` | the three parts as assets and their tile pictures |
 
-`parts.blend` and the pictures are made by `tools/make_parts.py` and `tools/make_recipes.py`. Those two scripts are development tools and live **outside** this folder (next to it in
+`parts.blend` and the pictures are made by `tools/make_parts.py` and `tools/make_recipes.py` (the three shipped parts carry their contract, written by `contract.recipe_contract`). Those two scripts are development tools and live **outside** this folder (next to it in
 the research work folder); run them headless to regenerate the assets after changing a recipe. They are not part of the add-on.
 
-**In this research branch `parts.blend` is not included** (no Blender files are published with research records). Make it once with `_misc/spikes/7288-rig-kit-adjust-mode/tools/make_parts.py` (headless, output folder = this folder); without it the shelf has no tiles.
+## Making a part (Part Edit)
+
+1. Select an armature in Object Mode (or Pose or Armature Edit Mode) and choose **Make Part** (the Object, Pose or Armature menu, the Rig tab of the sidebar or of the tool shelf). The header shows "Part: <name>", Mark as Part, Test, Done, Cancel and a popover. A first guess puts joints on the longest deform chain, named by kind and position.
+2. A small dot sits on every bone end that is not a joint. Click one to add a joint (named from a short list for the kind, or type any name in the sidebar), drag a joint's handle onto another bone end to rebind it, **X** removes the selected joint, the sidebar's up and down buttons reorder. **Set as Plug** marks where the part attaches; **Add Socket Here** (or the Socket switch, then a click on a bone end) adds a socket ring. Ctrl+Z steps back an edit, Esc cancels, Enter is Done.
+3. **Mark as Part** checks the part (plain-word messages for what is missing), writes the contract on the armature, marks the armature as an asset with a tile picture, and the shelf shows it at once. **Test** leaves the mode and starts the drop: click a limb, a socket or a mesh. **Save to Library** (Rig tab) writes `<folder>\<name>.blend` into the folder set in the add-on preferences and never overwrites without asking.
+4. **Edit Part** (menus, Rig tab, the shelf's context menu) opens a part again: a part of this file, a part from a library file (a copy comes in), a part dropped into a rig (its bones only; Mark as Part cuts them out into a new armature), or a shipped part (read-only: Duplicate to edit builds it once as an armature part you can change).
+
+While Part Edit is on the armature is shown in its rest position (the pose setting comes back at the end), so the dots and handles are on the bones you see. **Add Socket...** asks for the kind and the side. **Mark as Part** lists what points outside the part (a part cut from a rig) and asks to keep it (disabled and empty in the built rig) or remove it. In the adjust mode's options **Flip bend** turns a chain part to the other side (the arrow shows it). A made part dropped on a mesh the finder does not fit gets its own shape at the cursor, scaled to the thickness there. A target rig with a non-uniform scale is refused.
+
+The contract and the refit rule are written down in `PART_CONTRACT.md` of the research folder.
 
 ## Using it
 
@@ -47,5 +60,11 @@ Diagnostics: a few module-level lists (`INVOKES`, `CACHE_LOG`, `DRAW_LOG`, `LAST
 
 The word list the object-tree guess uses as a hint (English only): shoulder, upper arm, bicep, elbow, forearm, wrist, hand, hip, thigh, knee, shin, ankle, foot.
 
+Data the kit writes on a part it made: `bfa_rigging_part` (the contract, JSON) and `bfa_rigging_part_version` on the part's armature object. On a rig it built from such a part: `bfa_rigging_contract`, `bfa_rigging_fit` (the stored frames), `bfa_rigging_namemap`, `bfa_rigging_builder` on the part's bone collection.
+
 Data the kit writes on a rig it built: custom properties with the prefix `bfa_rigging_` on each part's bone collection (anchors, options, recipe, guess) and `bfa_rigging_kit` on the
 armature data, next to the rig description of #7179 (`bfa_rig_*`).
+
+**In this research branch `parts.blend` is not included** (no Blender files are published with research records). Without it the shelf has no tiles for the three shipped parts; parts made from an armature work. Make it once with `_misc/spikes/7324-rig-kit-part-edit/tools/make_parts.py` (headless, add `-- <this folder>` as the output folder; the script expects a copy of this add-on folder next to its `tools` folder).
+
+The add-on is off by default: switch it on in Preferences > Add-ons ("Rigging Kit (prototype)").

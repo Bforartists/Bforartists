@@ -314,7 +314,7 @@ def tree_guess(obj, variant, depsgraph=None, hit_point=None):
             return None
         arc = tube._arc(clean)
         r = _radius_of_pieces(tree["meshes"])
-        plan, bends = tube.plan_joints(clean, arc, [r] * len(clean), tube.SPECS[variant], limb.FINDERS[variant]["hand_frac"], limb.FINDERS[variant]["elbow_frac"], use_bends=variant != "leg")
+        plan, bends = tube.plan_joints(clean, arc, [r] * len(clean), tube.SPECS[variant], limb.FINDERS[variant]["hand_frac"], limb.FINDERS[variant]["elbow_frac"], use_bends=not limb.is_leg(variant))
         joints = [(n_, tube.point_at(clean, arc, sv), sv) for n_, sv in plan]
         conf = 0.5
         notes["chain"] = [n.name for n in path]
@@ -515,7 +515,7 @@ def shape_guess(depsgraph, objs, variant, hit_point=None, flip=False):
     arc = tube._arc(pts)
     spec = tube.SPECS[variant]
     fs = limb.finder_spec(variant)
-    plan, bends = tube.plan_joints(pts, arc, rad, spec, fs["hand_frac"], fs["elbow_frac"], use_bends=variant != "leg")
+    plan, bends = tube.plan_joints(pts, arc, rad, spec, fs["hand_frac"], fs["elbow_frac"], use_bends=not limb.is_leg(variant))
     plan, elbow_note = refine_middle_joint(plan, arc, rad, fs, spec)
     joints = [(n, tube.point_at(pts, arc, s), s) for n, s in plan]
     joints, hinted = limb.apply_bend_hint(joints, spec["elbows"], hint=Vector(fs["bend_hint"]))
@@ -530,15 +530,53 @@ def default_guess(variant, point, right, up, size, targets=()):
     """The part's default shape at `point`, lying in the view plane: the limb leaves the point along `right` (an arm; a leg and a spine go along
     -up and up), `size` metres long for an arm of 0.70 m. Joints from the part's proportions, the bend toward `up` (a leg: toward `right`)."""
     right, up = Vector(right).normalized(), Vector(up).normalized()
+    made = made_default(variant, point, right, up, size, targets)
+    if made is not None:
+        return made
     L = limb.FINDERS.get(variant, limb.ARM)["length_expected"] * size / 0.70
-    if variant == "spine":
+    if limb.preset_of(variant) == "spine":
         return None
-    d = right if variant != "leg" else -up
+    d = right if not limb.is_leg(variant) else -up
     pts = [Vector(point) + d * (L * i / 10.0) for i in range(11)]
     arc = tube._arc(pts)
     fs = limb.finder_spec(variant)
     plan, _b = tube.plan_joints(pts, arc, [0.035 * size / 0.70] * 11, tube.SPECS[variant], fs["hand_frac"], fs["elbow_frac"], use_bends=False)
     joints = [(n, tube.point_at(pts, arc, s), s) for n, s in plan]
-    joints, hinted = limb.apply_bend_hint(joints, tube.SPECS[variant]["elbows"], hint=(up if variant != "leg" else right))
+    joints, hinted = limb.apply_bend_hint(joints, tube.SPECS[variant]["elbows"], hint=(up if not limb.is_leg(variant) else right))
     return dict(kind="default", text="nothing found under the cursor: the part's default shape, please place it", confidence=0.1, joints=joints, points=pts,
                 radii=[0.035 * size / 0.70] * 11, targets=list(targets), notes=dict(length=L), hinted=hinted, length=arc[-1], root_end="drop point")
+
+
+def made_default(variant, point, right, up, size, targets=()):
+    """BFA #7324: the default shape of a part made in Part Edit: its OWN joints (the contract's rest shape), root at `point`, going along `right` (a leg: down), bending toward `up`, scaled so
+    that its length is the part's rest length times size / 0.70 (the view or the thickness under the cursor decides `size`, the part's proportions never do). None for a part with
+    no stored rest shape (the shipped parts use the proportions above)."""
+    from . import contract
+    r = contract.REG.get(variant)
+    cv = r["variant"] if r else None
+    if not cv or not cv.get("rest") or len(cv["rest"]) < 3:
+        return None
+    R = [Vector(p) for p in cv["rest"]]
+    k = size / 0.70
+    axis = R[-1] - R[0]
+    axis = axis.normalized() if axis.length > 1e-9 else Vector((1, 0, 0))
+    perps = [(p - R[0]) - axis * (p - R[0]).dot(axis) for p in R]
+    ref = max(perps, key=lambda v: v.length)
+    leg = limb.is_leg(variant)
+    d, u = (-up, right) if leg else (right, up)
+    joints, pts, arc, s_ = [], [], [0.0], 0.0
+    ids = cv.get("joint_ids") or [j["id"] for j in r["variant"]["joints"]]
+    prev = None
+    for i, p in enumerate(R):
+        along = (p - R[0]).dot(axis) * k
+        off = perps[i].length * (1.0 if (ref.length < 1e-9 or perps[i].dot(ref) >= 0.0) else -1.0) * k
+        q = Vector(point) + d * along + u * off
+        pts.append(q)
+        if prev is not None:
+            arc.append(arc[-1] + (q - prev).length)
+        prev = q
+    joints = [(ids[i], pts[i], arc[i]) for i in range(len(pts))]
+    fs = limb.FINDERS.get(variant, limb.ARM)
+    rad = 0.5 * fs["radius_max"] * k
+    return dict(kind="default", text="the part's own shape at the cursor: please place it", confidence=0.1, joints=joints, points=pts, radii=[rad] * len(pts), targets=list(targets),
+                notes=dict(length=arc[-1]), hinted=False, length=arc[-1], root_end="drop point")

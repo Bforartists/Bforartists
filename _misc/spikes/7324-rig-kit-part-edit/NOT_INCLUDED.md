@@ -2,6 +2,8 @@
 
 Left out of the published record, and why.
 
+- The add-on itself: it moved to `scripts/addons_core/bfa_rigging/`, so there is one version. The tests and tools here expect a copy of that folder next to them, named `bfa_rigging`.
+
 - brief or backup: 2 item(s)
   - `BRIEF_7324.md`
   - `review/REVIEW_BRIEF.md`

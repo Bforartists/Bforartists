@@ -60,6 +60,8 @@ class VIEW3D_AST_bfa_rig_parts(bpy.types.AssetShelf):
     @classmethod
     def draw_context_menu(cls, context, asset, layout):
         layout.operator("bfa_rig.drop_part", text="Place Part", icon='BONE_DATA')
+        from . import partedit_ui          # BFA #7324: Edit Part on a part of the shelf
+        partedit_ui.asset_context_menu(layout, context, asset)
 
 
 def _make_poll(real):
