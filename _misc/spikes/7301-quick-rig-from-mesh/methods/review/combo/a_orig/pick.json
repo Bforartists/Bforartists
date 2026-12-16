@@ -1,0 +1,102 @@
+{
+ "duck_rubber": {
+  "method": "m1",
+  "why": "sheet share 0.003",
+  "time_s_excluding_classifier": 0.17024219999439083
+ },
+ "tree_bare": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 12.428498500004935
+ },
+ "tree_bare_shells": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 11.35501259999728
+ },
+ "tree_bare_dense": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 13.365755300001183
+ },
+ "tentacle": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.30387119999795686
+ },
+ "snake_coiled": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.151673699998355
+ },
+ "tail_fluffy": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.11928270000498742
+ },
+ "hose_loop": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.1005548999964958
+ },
+ "octopus": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.6094261999969603
+ },
+ "starfish": {
+  "method": "m3",
+  "why": "sheet share 0.043",
+  "time_s_excluding_classifier": 0.47351749999506865
+ },
+ "glove_hand": {
+  "method": "m1",
+  "why": "sheet share 0.020",
+  "time_s_excluding_classifier": 0.1539388000019244
+ },
+ "cactus": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.15517679999902612
+ },
+ "teddy_biped": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.16420089999883203
+ },
+ "balloon_dog": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.1616331999975955
+ },
+ "flower_stalk": {
+  "method": "m3",
+  "why": "sheet share 0.657",
+  "time_s_excluding_classifier": 1.5621126999976696
+ },
+ "lamp_desk": {
+  "method": "m3",
+  "why": "sheet share 0.231",
+  "time_s_excluding_classifier": 0.1078202999997302
+ },
+ "scarf_ribbon": {
+  "method": "m3",
+  "why": "sheet share 0.900",
+  "time_s_excluding_classifier": 0.6438491000008071
+ },
+ "duck_rubber_lowpoly": {
+  "method": "m1",
+  "why": "sheet share 0.001",
+  "time_s_excluding_classifier": 0.242258899997978
+ },
+ "tentacle_open": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.3282046000022092
+ },
+ "robot_arm_blocks": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.0970895999998902
+ }
+}

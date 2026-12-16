@@ -1,0 +1,30 @@
+| mesh | triangles | method | found chains / truth chains | bones / artist bones |
+|---|---|---|---|---|
+| balloon_dog | | BLOB | 12 / 10 | 35 / 17 |
+| bicycle_frame | | LIMBS | 9 / 11 | 73 / 11 |
+| boot_open | | BLOB | 2 / 2 | 5 / 4 |
+| cactus | | BLOB | 3 / 3 | 13 / 10 |
+| dragon | | LIMBS | 22 / 16 | 90 / 40 |
+| duck_rubber | | BLOB | 4 / 6 | 7 / 8 |
+| duck_rubber_lowpoly | | BLOB | 4 / 6 | 8 / 8 |
+| flower_stalk | | LIMBS | 8 / 7 | 62 / 12 |
+| gingerbread | | LIMBS | 4 / 6 | 10 / 11 |
+| giraffe | | BLOB | 6 / 8 | 50 / 23 |
+| glove_hand | | BLOB | 6 / 6 | 22 / 21 |
+| hose_loop | | BLOB | 2 / 1 | 33 / 9 |
+| lamp_desk | | LIMBS | 10 / 4 | 24 / 4 |
+| octopus | | BLOB | 8 / 9 | 69 / 33 |
+| palm_tree | | LIMBS | 8 / 8 | 55 / 34 |
+| robot_arm_blocks | | BLOB | 2 / 3 | 9 / 5 |
+| scarf_ribbon | | LIMBS | 2 / 1 | 24 / 10 |
+| snake_coiled | | BLOB | 2 / 1 | 61 / 14 |
+| squid | | LIMBS | 11 / 13 | 92 / 37 |
+| starfish | | LIMBS | 5 / 5 | 26 / 15 |
+| tail_fluffy | | BLOB | 1 / 1 | 6 / 5 |
+| teddy_biped | | LIMBS | 7 / 8 | 21 / 17 |
+| tentacle | | BLOB | 1 / 1 | 19 / 6 |
+| tentacle_open | | BLOB | 4 / 1 | 27 / 6 |
+| tree_bare | | LIMBS | 29 / 28 | 142 / 80 |
+| tree_bare_dense | | LIMBS | 29 / 28 | 142 / 80 |
+| tree_bare_shells | | LIMBS | 33 / 28 | 151 / 80 |
+| wrench | | BLOB | 4 / 4 | 34 / 9 |

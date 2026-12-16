@@ -1,0 +1,30 @@
+--- handover/bfa_quick_rig/build.py
++++ review/code_patched/bfa_quick_rig/build.py
+@@ -33,6 +33,7 @@
+ PROP_ORIGIN = 'bfa_rig_origin'
+ ORIGIN = 'quick_rig'
+ # Rigs made by round 1 carry no property: they are still found by the old chain-prefix rule (legacy), so files made before round 2 keep working.
++BENDY_SHAPE_PREFIX = 'BendyShape'   # review patch: Remove deletes only bone shape objects of this name (made by Quick Bendy Bone), never the user's own
+ NAME_RE = re.compile(r'^([A-Z]+\.)?(root|spine|main|head|limb\.[A-Z]+|leg|arm|wing|tail)(\..+)?$')
+ 
+ 
+@@ -287,7 +288,7 @@
+ 
+ def remove_rig(ob):
+     """remove the armature made for the mesh `ob`: its modifier, the groups named after its (deform) bones, the armature object (when no other mesh
+-    still uses it) and the bone shape objects that nothing else uses any more (Quick Bendy Bone leaves `BendyShape.Circle`). Returns
++    still uses it) and the bone shape object of Quick Bendy Bone (`BendyShape.Circle`) when nothing else uses it any more. Returns
+     (armature name, groups removed) or None."""
+     arm = rig_of(ob)
+     if arm is None:
+@@ -313,6 +314,10 @@
+             bpy.data.armatures.remove(data)
+         for sh in shapes:
+             still = any(pb.custom_shape == sh for o in bpy.data.objects if o.type == 'ARMATURE' for pb in o.pose.bones)
++            # Review patch (round 2 review): only the shape object the sister prototype makes (Quick Bendy Bone, `BendyShape.Circle`, see its rig.SHAPE_NAME).
++            # Before, every bone shape that nothing else used went, also an object of the user's own (measured: a mesh `MyWidget` set as a bone shape was deleted).
++            if not sh.name.startswith(BENDY_SHAPE_PREFIX):
++                continue
+             if not still and sh.name in bpy.data.objects:
+                 colls = list(sh.users_collection)
+                 me = sh.data

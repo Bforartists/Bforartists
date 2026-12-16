@@ -1,0 +1,51 @@
+--- a/bfa_quick_rig/pipeline.py
++++ b/bfa_quick_rig/pipeline.py
+@@ -17,14 +17,16 @@
+ from . import graph as G
+ from . import chains as C
+ 
++STRAIGHTEN_DEFAULT = 1.0   # review patch: 0.5 kept a joint for every small wiggle; 1.0 keeps the chain inside the limb (measured in the review)
++
+ 
+ class Options:
+     """all options of the operator in one place (the operator copies its properties into this)."""
+     shape = 'AUTO'          # AUTO | LIMBS | BLOB
+     detail = 0.6            # 0..1
+-    bone_length = 0.0       # 0 = Auto (3.5 local radii), else factor in local radii
++    bone_length = 0.0       # 0 = Auto (bone count per chain from its length, chains.chain_bone_count), else one bone per that many mean radii
+     max_bones = 400
+-    straighten = 0.5        # Douglas-Peucker tolerance in local radii
++    straighten = STRAIGHTEN_DEFAULT  # Douglas-Peucker tolerance in local radii
+     root = 'LOWEST'         # LOWEST | THICKEST | CURSOR
+     symmetry = True
+     symmetry_tolerance = 0.012   # fraction of the size of the shape (box diagonal)
+@@ -159,7 +161,7 @@
+     use_sym = sym is not None and sym[0] >= 0.95
+     R.info['symmetric'] = bool(use_sym)
+     multi = len(pieces) > 1
+-    blen = opts.bone_length if opts.bone_length > 0 else 3.5
++    blen = opts.bone_length if opts.bone_length > 0 else 0.0     # 0 = Auto count (review patch)
+     allbones = []
+     if multi:
+         allbones.append(None)       # slot for the armature root, filled below
+@@ -175,7 +177,7 @@
+         t0 = time.perf_counter()
+         noise = R.info.get('voxel_size', 0.0) * 1.2 if R.info.get('method') == 'BLOB' else 0.0
+         minlen = opts.stub_gain * (1.0 - opts.detail) + opts.stub_base
+-        ch = C.build_piece_chains(tree, opts.straighten, blen, max(8, opts.max_bones // max(len(pieces), 1)), noise, minlen, 0.03 * diag)
++        ch = C.build_piece_chains(tree, opts.straighten, blen, max(8, opts.max_bones // max(len(pieces), 1)), noise, minlen, 0.03 * diag, diag)
+         t_chain += time.perf_counter() - t0
+         t0 = time.perf_counter()
+         if use_sym:
+@@ -199,8 +201,9 @@
+     if multi:
+         roots = [g.P[p['root']] for p in R.pieces]
+         zr = zmin
+-        cx = float(np.mean([r[0] for r in roots]))
+-        cy = float(np.mean([r[1] for r in roots]))
++        # Review patch: under the root of the biggest piece (pieces are sorted longest first). The mean of the piece roots put the
++        # bone in empty space (robot arm: a stray bone beside the base).
++        cx, cy = float(roots[0][0]), float(roots[0][1])
+         rr = float(np.median([g.Rin[p['root']] for p in R.pieces]))
+         allbones[0] = dict(name='root', head=np.array([cx, cy, zr]), tail=np.array([cx, cy, zr + max(rr, 1e-3)]), rh=rr, rt=rr,
+                            parent=-1, connect=False, chain=-1, jh=('top', 'h'), jt=('top', 't'), piece=-1)

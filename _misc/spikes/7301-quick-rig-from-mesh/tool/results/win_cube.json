@@ -1,0 +1,11 @@
+{
+ "tag": "cube",
+ "scenario": "cube",
+ "blender": "5.4.0 Alpha",
+ "build": "0f4690e8647c",
+ "steps": [],
+ "checks": [],
+ "survived": true,
+ "elapsed_s": 7.2,
+ "all_ok": true
+}

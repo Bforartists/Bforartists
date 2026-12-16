@@ -1,0 +1,21 @@
+--- a/bfa_quick_rig/ops.py
++++ b/bfa_quick_rig/ops.py
+@@ -47,12 +47,15 @@
+ 
+     shape: EnumProperty(name="Shape", items=SHAPES, default='AUTO')
+     detail: FloatProperty(name="Detail", description="How small a limb still gets a chain", default=0.6, min=0.0, max=1.0)
+-    bone_length_auto: BoolProperty(name="Auto Bone Length", description="Thick parts get long bones, thin parts short ones",
++    # Review patch: Auto sets a bone COUNT per limb from its length (chains.chain_bone_count); the factor is one bone per that many
++    # mean radii of the limb. Default 12: 975 bones on the 28 test shapes against 792 for Auto, so unticking Auto does not jump much.
++    bone_length_auto: BoolProperty(name="Auto Bone Length", description="Each limb gets a bone count from its length: a twig 2 or 3, a tentacle about 6",
+                                    default=True)
+-    bone_length: FloatProperty(name="Bone Length", description="Longest bone in local radii", default=3.5, min=0.5, max=20.0)
++    bone_length: FloatProperty(name="Bone Length", description="Length of one bone in thicknesses of its limb (larger = fewer bones)",
++                               default=12.0, min=1.0, max=40.0)
+     max_bones: IntProperty(name="Max Bones", description="Safety limit for the number of bones", default=400, min=8, max=5000)
+     straighten: FloatProperty(name="Straighten", description="Nearly straight runs become one bone (tolerance in local radii)",
+-                              default=0.5, min=0.0, max=3.0)
++                              default=1.0, min=0.0, max=3.0)   # review patch: 0.5 -> 1.0 (pipeline.STRAIGHTEN_DEFAULT; the chain stays inside the limb)
+     root: EnumProperty(name="Root", items=ROOTS, default='LOWEST')
+     weights: EnumProperty(name="Weights", items=WEIGHTS, default='AUTO')   # better than Smooth in the median on the 28 shapes (FINDINGS R3); falls back to Smooth where bone heat fails
+     symmetry: BoolProperty(name="Symmetry", description="A mirror symmetric shape (about X) gets a symmetric rig with .L and .R names",

@@ -1,0 +1,26 @@
+--- a/launch_user_window.ps1
++++ b/launch_user_window.ps1
+@@ -13,7 +13,10 @@
+ param([string]$Mesh = "duck", [switch]$DryRun, [double]$SelfTestSeconds = 0)
+ $ErrorActionPreference = "Stop"
+ $Work = $PSScriptRoot
+-$Stage1 = Split-Path -Parent $Work
++# Review patch: the meshes and the Quick Bendy Bone add-on are found by walking up from this folder (the launcher also works from a copy of the folder)
++function Find-Up([string]$from, [string]$rel) { $d = $from; while ($d) { if (Test-Path -LiteralPath (Join-Path $d $rel)) { return $d }; $d = Split-Path -Parent $d }; return $null }
++$Stage1 = Find-Up $Work "meshes\out"
++if (-not $Stage1) { throw "folder meshes\out not found above $Work" }
+ $exe = if ($env:QR_BFA_EXE) { $env:QR_BFA_EXE } else { "<bforartists>" }
+ $map = @{ duck = "duck_rubber"; tree = "tree_bare"; tree_shells = "tree_bare_shells"; octopus = "octopus"; teddy = "teddy_biped"; tentacle = "tentacle"; tail = "tail_fluffy"; glove = "glove_hand"; cactus = "cactus"; lamp = "lamp_desk"; starfish = "starfish" }
+ if ($Mesh -eq "all") { $Src = Join-Path $Work "blend\all_meshes.blend"; $Tag = "all" }
+@@ -26,7 +29,10 @@
+ if (-not (Test-Path -LiteralPath $exe)) { throw "Bforartists not found: $exe (set QR_BFA_EXE to another build)" }
+ if (-not (Test-Path -LiteralPath $Src)) { throw "file not found: $Src" }
+ $RigDir = $Work                                   # contains bfa_quick_rig\
+-$BendyDir = Join-Path $Work "code_ref"            # contains bfa_quick_bendy\ (a copy of the sister prototype)
++# Review patch: the CURRENT Quick Bendy Bone add-on of the sister prototype (7292_bendy\bfa_quick_bendy, the reviewed one), not the older copy in code_ref\
++$BendyRoot = Find-Up $Work "7292_bendy\bfa_quick_bendy"
++if (-not $BendyRoot) { throw "7292_bendy\bfa_quick_bendy not found above $Work" }
++$BendyDir = Join-Path $BendyRoot "7292_bendy"     # contains bfa_quick_bendy\
+ $stamp = Get-Date -Format "yyyyMMdd_HHmmss"
+ $Sess = Join-Path $Work "session"; $Tmp = Join-Path $Work "tmp"; $Logs = Join-Path $Work "logs"
+ $UserRes = Join-Path $Work "userres_user"

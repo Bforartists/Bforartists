@@ -1,0 +1,42 @@
+{
+ "giraffe": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.28301449999707984
+ },
+ "gingerbread": {
+  "method": "m3",
+  "why": "sheet share 0.444",
+  "time_s_excluding_classifier": 0.37491810000210535
+ },
+ "palm_tree": {
+  "method": "m3",
+  "why": "sheet share 0.528",
+  "time_s_excluding_classifier": 1.0846716000014567
+ },
+ "squid": {
+  "method": "m3",
+  "why": "sheet share 0.109",
+  "time_s_excluding_classifier": 0.7919830999962869
+ },
+ "bicycle_frame": {
+  "method": "m1",
+  "why": "sheet share 0.026",
+  "time_s_excluding_classifier": 0.1613262000028044
+ },
+ "wrench": {
+  "method": "m3",
+  "why": "sheet share 0.123",
+  "time_s_excluding_classifier": 0.49486310000065714
+ },
+ "dragon": {
+  "method": "m3",
+  "why": "sheet share 0.571",
+  "time_s_excluding_classifier": 1.939635199996701
+ },
+ "boot_open": {
+  "method": "m1",
+  "why": "sheet share 0.000",
+  "time_s_excluding_classifier": 0.0774807999987388
+ }
+}

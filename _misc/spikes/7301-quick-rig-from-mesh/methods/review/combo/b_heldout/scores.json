@@ -1,0 +1,430 @@
+{
+ "giraffe": {
+  "diag_m": 1.8575644189535268,
+  "step_m": 0.018575644189535268,
+  "truth_length_m": 4.908459901821959,
+  "found_length_m": 5.019620027710805,
+  "found_to_truth": {
+   "mean_rel": 0.1521204310581677,
+   "max_rel": 1.2058851621410942,
+   "mean_m": 0.006654821654272763,
+   "max_m": 0.0373837175180809,
+   "samples": 430
+  },
+  "truth_to_found": {
+   "mean_rel": 0.1335894490851686,
+   "max_rel": 1.223309083381409,
+   "mean_m": 0.006806426945154731,
+   "max_m": 0.036699272501442275,
+   "samples": 513
+  },
+  "ends": {
+   "truth": 6,
+   "found": 6,
+   "diff": 0
+  },
+  "branches": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.9980506822612085,
+   "per_chain": {
+    "spine": 1.0,
+    "neck": 1.0,
+    "head": 0.9629629629629629,
+    "tail": 1.0,
+    "leg_FL": 1.0,
+    "leg_FR": 1.0,
+    "leg_BL": 1.0,
+    "leg_BR": 1.0
+   },
+   "length_m": 9.529305469231593
+  },
+  "spurious": {
+   "length_m": 0.05572693256860581,
+   "fraction": 0.0069767441860465115
+  }
+ },
+ "gingerbread": {
+  "diag_m": 0.4041182233668474,
+  "step_m": 0.004041182233668474,
+  "truth_length_m": 0.6114781499230126,
+  "found_length_m": 0.5430816304729432,
+  "found_to_truth": {
+   "mean_rel": 0.11647197129415292,
+   "max_rel": 0.5549375219384077,
+   "mean_m": 0.0032675773024911764,
+   "max_m": 0.011976890929428176,
+   "samples": 148
+  },
+  "truth_to_found": {
+   "mean_rel": 0.21226281607967246,
+   "max_rel": 2.3511249780298167,
+   "mean_m": 0.006697062887106803,
+   "max_m": 0.0705337493408945,
+   "samples": 264
+  },
+  "ends": {
+   "truth": 5,
+   "found": 4,
+   "diff": -1
+  },
+  "branches": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.9507575757575758,
+   "per_chain": {
+    "spine": 1.0,
+    "head": 0.5357142857142857,
+    "arm_L": 1.0,
+    "leg_L": 1.0,
+    "arm_R": 1.0,
+    "leg_R": 1.0
+   },
+   "length_m": 1.0668721096884772
+  },
+  "spurious": {
+   "length_m": 0.0,
+   "fraction": 0.0
+  }
+ },
+ "palm_tree": {
+  "diag_m": 4.852758938090609,
+  "step_m": 0.048527589380906094,
+  "truth_length_m": 14.565832383768793,
+  "found_length_m": 14.273616240594688,
+  "found_to_truth": {
+   "mean_rel": 0.24249385024623146,
+   "max_rel": 1.5064334072807213,
+   "mean_m": 0.02449321613034596,
+   "max_m": 0.143650046627465,
+   "samples": 404
+  },
+  "truth_to_found": {
+   "mean_rel": 0.25628366883825104,
+   "max_rel": 1.5337933587902166,
+   "mean_m": 0.02532335641500174,
+   "max_m": 0.1341501193901566,
+   "samples": 758
+  },
+  "ends": {
+   "truth": 8,
+   "found": 9,
+   "diff": 1
+  },
+  "branches": {
+   "truth": 1,
+   "found": 3,
+   "diff": 2
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.9234828496042217,
+   "per_chain": {
+    "trunk": 1.0,
+    "frond_0": 0.7674418604651163,
+    "frond_1": 0.7674418604651163,
+    "frond_2": 0.9302325581395349,
+    "frond_3": 0.9302325581395349,
+    "frond_4": 1.0,
+    "frond_5": 1.0,
+    "frond_6": 0.9302325581395349
+   },
+   "length_m": 36.78391275072682
+  },
+  "spurious": {
+   "length_m": 1.2617173239035584,
+   "fraction": 0.06435643564356436
+  }
+ },
+ "squid": {
+  "diag_m": 1.0125560890873757,
+  "step_m": 0.010125560890873757,
+  "truth_length_m": 3.693071809331434,
+  "found_length_m": 3.1971587706083717,
+  "found_to_truth": {
+   "mean_rel": 0.17612691465056388,
+   "max_rel": 1.9203913872189562,
+   "mean_m": 0.0023194501111879007,
+   "max_m": 0.025490639042687654,
+   "samples": 644
+  },
+  "truth_to_found": {
+   "mean_rel": 0.27759646306053376,
+   "max_rel": 3.3408206254198136,
+   "mean_m": 0.006016053129151736,
+   "max_m": 0.1002246187625944,
+   "samples": 861
+  },
+  "ends": {
+   "truth": 13,
+   "found": 11,
+   "diff": -2
+  },
+  "branches": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.9326364692218351,
+   "per_chain": {
+    "body": 0.873015873015873,
+    "fin_L": 0.5833333333333334,
+    "fin_R": 0.9166666666666666,
+    "arm_0": 1.0,
+    "arm_1": 0.873015873015873,
+    "arm_2": 0.9024390243902439,
+    "arm_3": 1.0,
+    "arm_4": 1.0,
+    "arm_5": 1.0,
+    "arm_6": 1.0,
+    "arm_7": 0.926829268292683,
+    "arm_8": 0.8571428571428571,
+    "arm_9": 1.0
+   },
+   "length_m": 8.718107927042304
+  },
+  "spurious": {
+   "length_m": 0.08100448712699006,
+   "fraction": 0.012422360248447204
+  }
+ },
+ "bicycle_frame": {
+  "diag_m": 1.3344009892082662,
+  "step_m": 0.013344009892082662,
+  "truth_length_m": 3.9642015532020194,
+  "found_length_m": 4.181231114272924,
+  "found_to_truth": {
+   "mean_rel": 0.17555472454692767,
+   "max_rel": 7.136778649369207,
+   "mean_m": 0.0024223765231331236,
+   "max_m": 0.09277812244179968,
+   "samples": 733
+  },
+  "truth_to_found": {
+   "mean_rel": 0.10327292768615562,
+   "max_rel": 1.4746270866979636,
+   "mean_m": 0.0015540525704913633,
+   "max_m": 0.01966169448930618,
+   "samples": 526
+  },
+  "ends": {
+   "truth": 4,
+   "found": 6,
+   "diff": 2
+  },
+  "branches": {
+   "truth": 5,
+   "found": 8,
+   "diff": 3
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.9923954372623575,
+   "per_chain": {
+    "seat_tube": 1.0,
+    "top_tube": 1.0,
+    "head_tube": 1.0,
+    "down_tube": 1.0,
+    "chain_stay": 1.0,
+    "seat_stay": 0.9473684210526315,
+    "fork": 1.0,
+    "stem": 1.0,
+    "bar_L": 1.0,
+    "bar_R": 1.0,
+    "seat_post": 1.0
+   },
+   "length_m": 7.01894920323548
+  },
+  "spurious": {
+   "length_m": 0.2135041582733226,
+   "fraction": 0.021828103683492497
+  }
+ },
+ "wrench": {
+  "diag_m": 0.3051797657423148,
+  "step_m": 0.0030517976574231482,
+  "truth_length_m": 0.4415022120431414,
+  "found_length_m": 0.45079016569724917,
+  "found_to_truth": {
+   "mean_rel": 0.10987975919857276,
+   "max_rel": 0.4920549611071321,
+   "mean_m": 0.00104066633004811,
+   "max_m": 0.003523953747167019,
+   "samples": 195
+  },
+  "truth_to_found": {
+   "mean_rel": 0.09528502045427531,
+   "max_rel": 0.36315578844378116,
+   "mean_m": 0.0009284929894324156,
+   "max_m": 0.0033005315050983744,
+   "samples": 223
+  },
+  "ends": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "branches": {
+   "truth": 2,
+   "found": 2,
+   "diff": 0
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 1.0,
+   "per_chain": {
+    "ring": 1.0,
+    "handle": 1.0,
+    "jaw_up": 1.0,
+    "jaw_down": 1.0
+   },
+   "length_m": 0.6713954846330926
+  },
+  "spurious": {
+   "length_m": 0.0,
+   "fraction": 0.0
+  }
+ },
+ "dragon": {
+  "diag_m": 2.230720781306565,
+  "step_m": 0.022307207813065652,
+  "truth_length_m": 6.9544116905755216,
+  "found_length_m": 10.23433011883628,
+  "found_to_truth": {
+   "mean_rel": 1.7785881748406094,
+   "max_rel": 19.19490143332009,
+   "mean_m": 0.022169778664752726,
+   "max_m": 0.20621700323464387,
+   "samples": 768
+  },
+  "truth_to_found": {
+   "mean_rel": 1.7734478657418127,
+   "max_rel": 19.57950607745627,
+   "mean_m": 0.02650300761672344,
+   "max_m": 0.20309965461054177,
+   "samples": 832
+  },
+  "ends": {
+   "truth": 12,
+   "found": 10,
+   "diff": -2
+  },
+  "branches": {
+   "truth": 4,
+   "found": 3,
+   "diff": -1
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 0.7427884615384616,
+   "per_chain": {
+    "spine": 1.0,
+    "neck": 1.0,
+    "head": 1.0,
+    "tail": 1.0,
+    "leg_FL": 1.0,
+    "leg_FR": 1.0,
+    "leg_BL": 1.0,
+    "leg_BR": 1.0,
+    "wing_arm_L": 0.12962962962962962,
+    "finger_L0": 0.5555555555555556,
+    "finger_L1": 0.7301587301587301,
+    "finger_L2": 0.7101449275362319,
+    "wing_arm_R": 0.07407407407407407,
+    "finger_R0": 0.5555555555555556,
+    "finger_R1": 0.746031746031746,
+    "finger_R2": 0.7681159420289855
+   },
+   "length_m": 18.559596900470623
+  },
+  "spurious": {
+   "length_m": 4.751435264182984,
+   "fraction": 0.27734375
+  }
+ },
+ "boot_open": {
+  "diag_m": 0.47526324176252815,
+  "step_m": 0.004752632417625281,
+  "truth_length_m": 0.45475129909430934,
+  "found_length_m": 9.255551949411291,
+  "found_to_truth": {
+   "mean_rel": 1.018242360660568,
+   "max_rel": 1.6897585968295585,
+   "mean_m": 0.04432252826781527,
+   "max_m": 0.07772889545415969,
+   "samples": 3006
+  },
+  "truth_to_found": {
+   "mean_rel": 0.9176604303208389,
+   "max_rel": 0.9866421667347608,
+   "mean_m": 0.040461699760855535,
+   "max_m": 0.04905390079438545,
+   "samples": 150
+  },
+  "ends": {
+   "truth": 2,
+   "found": 72,
+   "diff": 70
+  },
+  "branches": {
+   "truth": 0,
+   "found": 152,
+   "diff": 152
+  },
+  "components": {
+   "truth": 1,
+   "found": 1,
+   "diff": 0
+  },
+  "chain_coverage": {
+   "fraction": 1.0,
+   "per_chain": {
+    "shaft": 1.0,
+    "foot": 1.0
+   },
+   "length_m": 0.7128948626437922
+  },
+  "spurious": {
+   "length_m": 3.859137523111728,
+   "fraction": 0.27012641383898867
+  }
+ }
+}

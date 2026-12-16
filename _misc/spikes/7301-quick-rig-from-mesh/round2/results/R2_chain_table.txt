@@ -1,0 +1,45 @@
+mesh                | f_r1                              | f_r2                              
+                    | bones/truth chains/t devmax(r) p95  | bones/truth chains/t devmax(r) p95  
+balloon_dog         |   30/17    12/10   0.74  0.40  |   25/17    13/10   0.56  0.31  
+bananas             |   20/16     6/6    0.78  0.65  |   18/16     6/6    0.63  0.60  
+bicycle_frame       |   27/11     9/11   0.94  0.70  |   28/11    10/11   1.19  0.72  
+boot_open           |    5/4      1/2    0.32  0.29  |    5/4      1/2    0.62  0.61  
+cactus              |   11/10     3/3    0.52  0.42  |   10/10     3/3    0.98  0.61  
+centipede           |   75/41    18/17   0.85  0.59  |   75/41    18/17   0.85  0.54  
+chair               |   20/6      6/6    0.58  0.01  |    6/6      0/6    0.00  0.00  
+coral               |   23/26     9/11   0.82  0.38  |   23/26     9/11   0.82  0.38  
+dragon              |   58/40    22/16   1.66  0.76  |   56/40    23/16   2.16  0.62  
+duck_rubber         |   10/8      4/6    0.15  0.14  |   10/8      4/6    0.12  0.11  
+duck_rubber_lowpoly |   11/8      4/6    0.76  0.51  |    9/8      4/6    0.38  0.37  
+flower_stalk        |   27/12     8/7    2.32  1.24  |   31/12     8/7    1.10  0.92  
+gingerbread         |   11/11     4/6    0.35  0.26  |   12/11     5/6    0.59  0.50  
+giraffe             |   20/23     6/8    1.11  0.82  |   21/23     7/8    1.47  0.81  
+glove_hand          |   20/21     6/6    0.77  0.65  |   18/21     6/6    0.77  0.72  
+hand_long           |   18/17     5/6    0.68  0.44  |   16/17     5/6    0.67  0.42  
+hose_loop           |   14/9      1/1    1.15  0.78  |   12/9      1/1    1.46  1.34  
+jellyfish           |   69/45    12/13   1.90  0.97  |   59/45    12/13   1.42  1.10  
+lamp_desk           |   21/4     10/4    0.65  0.43  |    8/4      0/4    0.00  0.00  
+mushroom            |    3/3      1/2    0.13  0.12  |    3/3      1/2    0.13  0.12  
+octopus             |   35/33     8/9    0.99  0.84  |   33/33     9/9    0.99  0.63  
+palm_tree           |   27/34     8/8    0.92  0.67  |   27/34     8/8    0.88  0.67  
+robot_arm_blocks    |    6/5      2/3    0.71  0.63  |    3/5      0/3    0.00  0.00  
+scarf_ribbon        |   11/10     1/1    0.86  0.80  |    9/10     1/1    1.42  1.29  
+snake_coiled        |   26/14     1/1    0.92  0.70  |   23/14     1/1    1.49  1.17  
+spider              |   61/26     9/9    3.59  0.81  |   50/26     9/9    2.32  0.97  
+squid               |   32/37    11/13   0.97  0.62  |   30/37    11/13   1.20  0.77  
+starfish            |   17/15     5/5    0.58  0.47  |   15/15     5/5    0.84  0.65  
+tail_fluffy         |    5/5      1/1    0.42  0.32  |    5/5      1/1    0.42  0.32  
+teddy_biped         |   22/17     7/8    1.18  0.65  |   20/17     8/8    2.35  1.15  
+tentacle            |    7/6      1/1    0.67  0.61  |    6/6      1/1    0.70  0.62  
+tentacle_open       |   12/6      4/1    0.80  0.64  |   10/6      3/1    0.75  0.61  
+tree_bare           |   99/80    29/28   4.59  1.66  |   90/80    29/28   2.38  1.36  
+tree_bare_dense     |  101/80    29/28   4.51  2.99  |   94/80    29/28   8.13  2.72  
+tree_bare_shells    |  113/80    33/28   4.76  2.02  |   99/80    32/28   5.98  1.75  
+trex                |   20/22     6/8    1.17  0.75  |   17/22     6/8    1.40  0.70  
+trousers            |   30/5     11/3    0.72  0.52  |    6/5      1/3    0.47  0.43  
+wrench              |   14/9      4/4    0.97  0.79  |   14/9      4/4    0.97  0.75  
+--- totals over 38 shapes
+f_r1       bones 1131 (truth 816)  within 0.67-1.5: 25 of 38  median ratio 1.25  devmax median 0.84  shapes devmax>1.5: 7  dev p95 median 0.64  chain count diff sum 57
+           limb starts: 274; distance of the first joint from the parent line / parent radius: median 0.00, share within 0.6..1.4: 0.00; error to the truth exit point (truth radii): median 6.28  within 1: 0.09
+f_r2       bones 996 (truth 816)  within 0.67-1.5: 29 of 38  median ratio 1.12  devmax median 0.86  shapes devmax>1.5: 6  dev p95 median 0.63  chain count diff sum 52
+           limb starts: 259; distance of the first joint from the parent line / parent radius: median 1.10, share within 0.6..1.4: 0.86; error to the truth exit point (truth radii): median 5.41  within 1: 0.13

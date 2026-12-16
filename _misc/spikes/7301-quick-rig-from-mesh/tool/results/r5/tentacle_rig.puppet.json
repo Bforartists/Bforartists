@@ -1,0 +1,72 @@
+{
+ "file": "tentacle_rig",
+ "bones": 19,
+ "deform_bones": 19,
+ "map_joints": 14,
+ "chest": null,
+ "hind_carrier": null,
+ "path_len": 13,
+ "neck": [],
+ "head": null,
+ "branches": [],
+ "branch_classes": {
+  "limb": 0,
+  "tail": 0,
+  "free": 0
+ },
+ "classes": {},
+ "default_pins": [],
+ "guesses": [
+  [
+   "root",
+   "root (biggest of 1 deform roots)"
+  ],
+  [
+   "twist halves",
+   "6 merged: ['spine.003 into spine.002 (bend 0.00 deg, lengths 0.115/0.115, joint before 32.5 deg, after 10.6 deg)', 'spine.005 into spine.004 (bend 0.00 deg, len"
+  ],
+  [
+   "chest",
+   "none (no path joint with 2 limb branches): stages left to the kit"
+  ],
+  [
+   "hind carrier",
+   "None"
+  ],
+  [
+   "marker bones folded",
+   "{}"
+  ],
+  [
+   "branches",
+   "[]"
+  ],
+  [
+   "joint classes",
+   "{}"
+  ],
+  [
+   "pins",
+   "ground plane z=0 band 0.037 m, lowest vertex 0.000 m (on the ground); default pins []"
+  ],
+  [
+   "size",
+   "longest dimension 1.234 m, height 1.234 m -> K 1.000, scale_m 0.864"
+  ]
+ ],
+ "solver_joints": 14,
+ "core_ready": true,
+ "size_m": 1.4210081077476093,
+ "drags": [
+  {
+   "tip": "spine.018.tip",
+   "miss_mm": 16.997840285553796,
+   "miss_pct_size": 1.1961817946624163,
+   "joints_moved": 14,
+   "edge_stretch_max": 1.2574214583541703,
+   "edge_stretch_p999": 1.1667624472336393,
+   "seconds": 0.14102080000157002,
+   "mesh_moved_max_pct_size": 34.526297910746216
+  }
+ ]
+}

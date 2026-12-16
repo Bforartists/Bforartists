@@ -1,0 +1,345 @@
+diff -ru --label a/bfa_quick_rig --label b/bfa_quick_rig a/bfa_quick_rig b/bfa_quick_rig
+--- a/bfa_quick_rig
++++ b/bfa_quick_rig
+@@ -23,7 +23,10 @@
+ 
+ from . import weights as W
+ 
+-NAME_RE = re.compile(r'^([A-Z]+\.)?(root|spine(\.\d{3})?|limb\.[A-Z]+(\.\d{3})?(\.[LR])?)$')
++# Review patch: names are matched by their chain PREFIX (root, spine, limb.A, with the piece letter), not the full name: Quick Bendy Bone
++# renames a converted chain (spine.bendy, spine.ctrl.001), and with the full-name rule Remove no longer saw the rig and a second run was
++# refused only by a vertex group clash. Still name-based: a rig whose bones were renamed by hand is not recognised (see REVIEW.md).
++NAME_RE = re.compile(r'^([A-Z]+\.)?(root|spine|limb\.[A-Z]+)(\..+)?$')
+ 
+ 
+ def _roll_target(d):
+@@ -35,6 +38,9 @@
+     """returns the armature object. Bone heads/tails of connected bones are taken from the parent's tail."""
+     arm = bpy.data.armatures.new(name)
+     ob = bpy.data.objects.new(name, arm)
++    # Review patch: In Front, so the new bones show through the mesh at once (most of them lie inside it: after the click an animator saw
++    # no change on the duck). A display flag of the object, plain data that Blender opens the same.
++    ob.show_in_front = True
+     (collection or context.scene.collection).objects.link(ob)
+     origin = Vector(bones[0]['head'].tolist())
+     ob.location = origin
+@@ -57,6 +63,9 @@
+         eb.head_radius = max(float(b['rh']), 1e-6)
+         eb.tail_radius = max(float(b['rt']), 1e-6)
+         eb.use_deform = True
++        # Review patch: B-Bone display size = half the mean thickness (the default 0.1 m drew boxes four times wider than the tentacle as soon as
++        # Quick Bendy Bone switched the armature to B-Bone display)
++        eb.bbone_x = eb.bbone_z = max(0.25 * (float(b['rh']) + float(b['rt'])), 1e-4)
+         eb.align_roll(_roll_target(t - h))
+         coll.assign(eb)
+         ebs.append(eb)
+diff -ru --label a/bfa_quick_rig --label b/bfa_quick_rig a/bfa_quick_rig b/bfa_quick_rig
+--- a/bfa_quick_rig
++++ b/bfa_quick_rig
+@@ -5,8 +5,9 @@
+                      straightest, see graph.through_child) and every other child starts a new chain at that node.
+                      (Splitting at every junction gives twice the artist's chain count: stage 1 review, section 8.)
+     simplify_chain   Douglas-Peucker with a tolerance of `straighten` x the local inside radius, junction nodes are
+-                     kept as joints; then long bones are split to a target length of `bone_length` x local radius
+-                     (thick parts get long bones); a limb longer than 4 radii has at least 2 bones.
++                     kept as joints; then each chain gets a bone COUNT (chain_bone_count: Auto grows with the square root of
++                     the chain's length relative to the shape's size, never shorter than 2 mean radii per bone; or one bone
++                     per Bone Length mean radii) by splitting its longest segments; a limb longer than 4 radii has at least 2 bones.
+     symmetrize       when the shape is mirror symmetric about X: pairs of chains are made exact mirror copies,
+                      centre chains are snapped to the plane, names get .L (x > plane) and .R.
+     name_chains / make_bones   plain stable names (root, spine.001, limb.A.001, ...) and the flat bone list that
+@@ -148,13 +149,47 @@
+         _dp(P, tol, m, b, keep)
+ 
+ 
+-def simplify_chain(ch, g, straighten=0.5, bone_length=3.5, min_two_bones=True, noise=0.0, floor_len=0.0):
++# Review patch (bone count). The stage 2 rule split every straightened segment to 3.5 LOCAL radii, so a thin limb got a bone
++# every few centimetres (tree 142 bones against the artist's 80, tentacle 19 against 6, octopus 69 against 33). An animator
++# counts bones per limb, not per radius: a twig gets 2 or 3, a tentacle 6 to 8, a trunk about 6. The rule below sets a bone
++# COUNT per chain and only then places the joints; bends are kept by the straightening step, which may add joints.
++AUTO_GAIN = 5.0          # bones of a chain as long as the shape's size (box diagonal); grows with the square root of the length (fitted in the review on the 28 shapes: 5 lands 20 of 28 within 0.67..1.5 x the truth bone count)
++THICK_BONE = 2.0         # no bone shorter than this many mean radii of its chain from the count rule (fat lobes: 1 or 2 bones)
++MAX_CHAIN_BONES = 16     # count rule ceiling per chain (bends can still add joints)
++
++
++def chain_bone_count(L, r_mean, size, bone_length=0.0, scale=1.0):
++    """target number of bones of a chain of length L (metres) and mean inside radius r_mean.
++    bone_length <= 0 (Auto): AUTO_GAIN * sqrt(L / size), at most L / (THICK_BONE * r_mean), 1 .. MAX_CHAIN_BONES.
++    bone_length > 0: one bone per bone_length mean radii of the chain (the redo panel factor).
++    scale > 1 makes bones longer (the Max Bones safety loop)."""
++    if L <= 1e-12:
++        return 1
++    if bone_length > 0:
++        n = L / (bone_length * scale * max(r_mean, 1e-9))
++    else:
++        n = min(AUTO_GAIN * math.sqrt(L / max(size, 1e-9)) / scale, L / (THICK_BONE * scale * max(r_mean, 1e-9)))
++    return int(min(MAX_CHAIN_BONES * 2, max(1, round(n)))) if bone_length > 0 else int(min(MAX_CHAIN_BONES, max(1, round(n))))
++
++
++def _arc_point(P, Rn, s, a, b, u):
++    """point and radius at arc length u (absolute, s = cumulative arc) between polyline indices a and b."""
++    k = int(np.searchsorted(s, u, side='right')) - 1
++    k = min(max(k, a), b - 1)
++    seg = s[k + 1] - s[k]
++    f = 0.0 if seg <= 1e-15 else (u - s[k]) / seg
++    return P[k] + (P[k + 1] - P[k]) * f, Rn[k] + (Rn[k + 1] - Rn[k]) * f
++
++
++def simplify_chain(ch, g, straighten=0.5, bone_length=0.0, min_two_bones=True, noise=0.0, floor_len=0.0, size=1.0, scale=1.0):
+     """chain nodes -> joints (ch.pts, ch.rad, ch.jn). See the module header for the rules.
+-    straighten   Douglas-Peucker tolerance in local radii (0 keeps every node)
+-    floor_len    shortest bone the length rule may ask for, metres (a long thin twig must not get a swarm of bones)
++    straighten   Douglas-Peucker tolerance in local radii (0 keeps every node): the joints a bend needs
++    floor_len    joints closer than 0.7 x floor_len are merged (anchors stay): wiggles of thin twigs make no bones
+     noise        tolerance floor in metres (voxel size for the voxel graph, 0 for contraction)
+-    bone_length  longest bone in local radii (a bone longer than this is split); the radius is floored at 0.35 of the
+-                 mean radius of the chain so that a thin tapering tip does not get a swarm of tiny bones."""
++    bone_length  0 = Auto count (chain_bone_count), > 0 = one bone per bone_length mean radii of the chain
++    size         size of the shape (box diagonal, metres) for the Auto count
++    The count is reached by splitting the longest segments; new joints are put ON the centre line (arc length), not on the
++    straight segment, so a split never cuts a bend."""
+     nodes = ch.nodes
+     P = np.array([g.P[n] for n in nodes])
+     Rn = np.array([max(g.Rin[n], 1e-9) for n in nodes])
+@@ -170,22 +205,31 @@
+         _dp(P, tol, a, b, keep)
+     K = sorted(keep)
+     if floor_len > 0:
+-        # joints closer than 0.7 x the shortest wanted bone are merged (anchors stay): wiggles of thin twigs make no bones
+         K2 = [K[0]]
+         for idx in K[1:]:
+             if idx in anchors or float(np.linalg.norm(P[idx] - P[K2[-1]])) >= 0.7 * floor_len:
+                 K2.append(idx)
++        if K2[-1] != K[-1]:
++            K2[-1] = K[-1]
+         K = K2
+-    rfloor = 0.35 * float(Rn.mean())
++    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
++    L = float(s[-1])
++    # mean radius without the attach node (a child's first node sits inside its thick parent)
++    r_mean = float(Rn[1:].mean()) if (ch.parent >= 0 and len(Rn) > 1) else float(Rn.mean())
++    # floor: a stub whose nodes have (almost) no inside radius must not ask for dozens of bones (seen: 64 bones on a 4 cm teddy stub at Detail 0.9)
++    r_mean = max(r_mean, 0.35 * float(Rn.mean()), 1e-6)
++    n_target = chain_bone_count(L, r_mean, size, bone_length, scale)
++    counts = [1] * (len(K) - 1)
++    seg_len = [float(s[b] - s[a]) for a, b in zip(K[:-1], K[1:])]
++    for _ in range(max(0, n_target - len(counts))):
++        i = int(np.argmax([l / c for l, c in zip(seg_len, counts)]))
++        counts[i] += 1
+     pts, rad, jn = [P[K[0]]], [Rn[K[0]]], [nodes[K[0]]]
+-    for a, b in zip(K[:-1], K[1:]):
+-        L = float(np.linalg.norm(P[b] - P[a]))
+-        rloc = max(float(Rn[a:b + 1].mean()), rfloor)
+-        n = max(1, int(round(L / max(bone_length * rloc, floor_len, 1e-12))))
+-        for s in range(1, n):
+-            f = s / n
+-            pts.append(P[a] + (P[b] - P[a]) * f)
+-            rad.append(Rn[a] + (Rn[b] - Rn[a]) * f)
++    for (a, b), n in zip(zip(K[:-1], K[1:]), counts):
++        for k in range(1, n):
++            p, r = _arc_point(P, Rn, s, a, b, s[a] + (s[b] - s[a]) * k / n)
++            pts.append(p)
++            rad.append(r)
+             jn.append(-1)
+         pts.append(P[b])
+         rad.append(Rn[b])
+@@ -193,22 +237,21 @@
+     pts, rad = np.array(pts), np.array(rad)
+     # a limb longer than 4 radii has at least 2 bones
+     if min_two_bones and len(pts) == 2:
+-        L = float(np.linalg.norm(pts[1] - pts[0]))
+-        if L > 4.0 * float(rad.mean()):
+-            mid = (pts[0] + pts[1]) / 2.0
+-            pts = np.array([pts[0], mid, pts[1]])
+-            rad = np.array([rad[0], (rad[0] + rad[1]) / 2, rad[1]])
++        if L > 4.0 * r_mean:
++            p, r = _arc_point(P, Rn, s, 0, len(P) - 1, L / 2)
++            pts = np.array([pts[0], p, pts[1]])
++            rad = np.array([rad[0], r, rad[1]])
+             jn = [jn[0], -1, jn[1]]
+     ch.pts, ch.rad, ch.jn = pts, rad, jn
+ 
+ 
+-def build_piece_chains(T, straighten=0.5, bone_length=3.5, max_bones=400, noise=0.0, min_len=0.0, floor_len=0.0):
+-    """all chains of a tree with joints. Safety limit `max_bones`: first the bone length and straighten tolerance grow
+-    (x1.3 per round, 12 rounds), then the shortest leaf chains are removed (a tenth of them per round) until the total fits."""
++def build_piece_chains(T, straighten=0.5, bone_length=0.0, max_bones=400, noise=0.0, min_len=0.0, floor_len=0.0, size=1.0):
++    """all chains of a tree with joints. Safety limit `max_bones`: first the bones get longer and the straighten tolerance
++    grows (x1.3 and x1.15 per round, 12 rounds), then the shortest leaf chains are removed (a tenth of them per round)."""
+     if min_len > 0:
+         prune_short_chains(T, min_len)
+     g = T.g
+-    k = bone_length
++    scale = 1.0
+     for rnd in range(40):
+         chains = extract_chains(T)
+         for ch in chains:
+@@ -217,12 +260,12 @@
+             if ch.parent >= 0:
+                 chains[ch.parent].anchor_nodes.add(ch.attach)
+         for ch in chains:
+-            simplify_chain(ch, g, straighten, k, True, noise, floor_len)
++            simplify_chain(ch, g, straighten, bone_length, True, noise, floor_len, size, scale)
+         total = sum(len(c.pts) - 1 for c in chains)
+         if total <= max_bones:
+             break
+         if rnd < 12:
+-            k *= 1.3
++            scale *= 1.3
+             straighten *= 1.15
+         else:
+             _drop_shortest_leaves(T, chains, max(1, len(chains) // 10))
+@@ -301,6 +344,10 @@
+             if b.pts[1:, 0].mean() >= x0:
+                 continue
+             e = float(np.linalg.norm(_resample(ma) - _resample(b.pts), axis=1).mean())
++            # Review patch: also compared WITHOUT the attach joint (pts[0]), the smaller error counts: the two arms of the teddy attach to
++            # two spine joints 2 cm apart and were never paired (no .L/.R, X-Mirror could not work); the pair is re-attached at one joint below.
++            if len(ma) > 2 and len(b.pts) > 2:
++                e = min(e, float(np.linalg.norm(_resample(ma[1:]) - _resample(b.pts[1:]), axis=1).mean()))
+             if e < be:
+                 best, be = j, e
+         if best >= 0 and be <= tol:
+diff -ru --label a/bfa_quick_rig --label b/bfa_quick_rig a/bfa_quick_rig b/bfa_quick_rig
+--- a/bfa_quick_rig
++++ b/bfa_quick_rig
+@@ -364,6 +364,14 @@
+     S = [i for i, z in zip(cs, Z) if z <= band]
+     if len(S) == 1:
+         return S[0]
++    # Review patch: a piece without junctions that lies on the ground (a snake, a scarf, a hose ring) has many ground nodes, and the node
++    # "nearest to all of them" is its middle: the run was split into two chains rooted in the middle. A run is rooted at its LOWER END
++    # (the snake's tail tip, as the truth chains do); a ring at its lowest node, where make_tree cuts it (one chain around the ring).
++    deg = [len(g.adj[i]) for i in cs]
++    if max(deg) <= 2:
++        ends = [i for i, d in zip(cs, deg) if d == 1]
++        pool = ends if len(ends) == 2 else cs
++        return min(pool, key=lambda i: g.P[i][2] - g.Rin[i])
+     if len(S) > 40:                       # keep the work small: the 40 lowest ground nodes are enough to find the centre
+         S = sorted(S, key=lambda i: g.P[i][2] - g.Rin[i])[:40]
+     D = [_dist_from(g, l, cs) for l in S]
+@@ -421,6 +429,19 @@
+     """shortest-path tree from root over the piece of root; edges not in the tree (cycles) are dropped from the
+     graph. Returns the Tree."""
+     T = Tree(g, root)
++    # Review patch: a pure ring (every node has two neighbours) is cut AT the root, so the ring is one chain that starts at the root
++    # and runs all the way round, instead of two chains from the root that meet on the far side.
++    ring, seen, stack = True, {root}, [root]
++    while stack and ring:
++        u = stack.pop()
++        if len(g.adj[u]) != 2:
++            ring = False
++        for v in g.adj[u]:
++            if v not in seen:
++                seen.add(v)
++                stack.append(v)
++    if ring and len(seen) > 2:
++        g.unlink(root, max(g.adj[root], key=lambda v: g.P[v][2]))
+     dist = {root: 0.0}
+     par = {root: -1}
+     h = [(0.0, root)]
+@@ -701,6 +722,9 @@
+     return SC._gather(objects)
+ 
+ 
++AUTO_PICK_DETAIL = 0.6   # review patch: Auto decides the method at this Detail (the operator's default)
++
++
+ def centre_line(objects, shape='AUTO', detail=0.6, voxel_budget=6_000_000, voxel_max_ends=12):
+     """raw centre-line graph. shape: 'AUTO', 'LIMBS' (contraction), 'BLOB' (voxel thinning). Returns (nodes, edges, info).
+     AUTO (stage 2 version of the review's cross-check "d"):
+@@ -711,7 +735,19 @@
+          but not many more: E_c <= E_v <= E_c + max(3, 0.25 E_c). More ends = contraction lost a fat side lobe (rubber duck: 2 against 4);
+          many more = voxel clutter on flat parts; fewer = contraction found everything and is the cleaner, cheaper graph (teddy 7 against 5).
+          (Stage 1 rule "d": E_v <= 2 E_c + 4. It tied on the shell tree 74 against 74 and took the worse graph there.)
+-    The ends are counted on the graphs after join_pieces, so both are seen as the tool sees them."""
++    The ends are counted on the graphs after join_pieces, so both are seen as the tool sees them.
++    Review patch: the pick is made at the default Detail (AUTO_PICK_DETAIL) and the picked method then runs at the Detail asked for.
++    Before, Detail changed the pick itself: the octopus lost all eight arms at Detail 0.2 (contraction pruned them, voxel thinning had
++    "too many" ends) and the duck lost its wings at 0.9 (voxel thinning kept stubs, so contraction was taken). Cost: one more
++    centre-line run when Detail is not the default."""
++    if shape == 'AUTO' and abs(detail - AUTO_PICK_DETAIL) > 1e-6:
++        t0 = time.perf_counter()
++        _n, _e, pinfo = centre_line(objects, 'AUTO', AUTO_PICK_DETAIL, voxel_budget, voxel_max_ends)
++        pick = pinfo['method']
++        nodes, edges, info = centre_line(objects, pick, detail, voxel_budget, voxel_max_ends)
++        info['auto'] = dict(pinfo.get('auto', {}), picked=pick, picked_at_detail=AUTO_PICK_DETAIL)
++        info['timing']['auto_pick'] = time.perf_counter() - t0
++        return nodes, edges, info
+     info = {'timing': {}}
+     res = {}
+     if shape in ('AUTO', 'LIMBS'):
+diff -ru --label a/bfa_quick_rig --label b/bfa_quick_rig a/bfa_quick_rig b/bfa_quick_rig
+--- a/bfa_quick_rig
++++ b/bfa_quick_rig
+@@ -47,12 +47,15 @@
+ 
+     shape: EnumProperty(name="Shape", items=SHAPES, default='AUTO')
+     detail: FloatProperty(name="Detail", description="How small a limb still gets a chain", default=0.6, min=0.0, max=1.0)
+-    bone_length_auto: BoolProperty(name="Auto Bone Length", description="Thick parts get long bones, thin parts short ones",
++    # Review patch: Auto sets a bone COUNT per limb from its length (chains.chain_bone_count); the factor is one bone per that many
++    # mean radii of the limb. Default 12: 975 bones on the 28 test shapes against 792 for Auto, so unticking Auto does not jump much.
++    bone_length_auto: BoolProperty(name="Auto Bone Length", description="Each limb gets a bone count from its length: a twig 2 or 3, a tentacle about 6",
+                                    default=True)
+-    bone_length: FloatProperty(name="Bone Length", description="Longest bone in local radii", default=3.5, min=0.5, max=20.0)
++    bone_length: FloatProperty(name="Bone Length", description="Length of one bone in thicknesses of its limb (larger = fewer bones)",
++                               default=12.0, min=1.0, max=40.0)
+     max_bones: IntProperty(name="Max Bones", description="Safety limit for the number of bones", default=400, min=8, max=5000)
+     straighten: FloatProperty(name="Straighten", description="Nearly straight runs become one bone (tolerance in local radii)",
+-                              default=0.5, min=0.0, max=3.0)
++                              default=1.0, min=0.0, max=3.0)   # review patch: 0.5 -> 1.0 (pipeline.STRAIGHTEN_DEFAULT; the chain stays inside the limb)
+     root: EnumProperty(name="Root", items=ROOTS, default='LOWEST')
+     weights: EnumProperty(name="Weights", items=WEIGHTS, default='AUTO')   # better than Smooth in the median on the 28 shapes (FINDINGS R3); falls back to Smooth where bone heat fails
+     symmetry: BoolProperty(name="Symmetry", description="A mirror symmetric shape (about X) gets a symmetric rig with .L and .R names",
+diff -ru --label a/bfa_quick_rig --label b/bfa_quick_rig a/bfa_quick_rig b/bfa_quick_rig
+--- a/bfa_quick_rig
++++ b/bfa_quick_rig
+@@ -17,14 +17,16 @@
+ from . import graph as G
+ from . import chains as C
+ 
++STRAIGHTEN_DEFAULT = 1.0   # review patch: 0.5 kept a joint for every small wiggle; 1.0 keeps the chain inside the limb (measured in the review)
++
+ 
+ class Options:
+     """all options of the operator in one place (the operator copies its properties into this)."""
+     shape = 'AUTO'          # AUTO | LIMBS | BLOB
+     detail = 0.6            # 0..1
+-    bone_length = 0.0       # 0 = Auto (3.5 local radii), else factor in local radii
++    bone_length = 0.0       # 0 = Auto (bone count per chain from its length, chains.chain_bone_count), else one bone per that many mean radii
+     max_bones = 400
+-    straighten = 0.5        # Douglas-Peucker tolerance in local radii
++    straighten = STRAIGHTEN_DEFAULT  # Douglas-Peucker tolerance in local radii
+     root = 'LOWEST'         # LOWEST | THICKEST | CURSOR
+     symmetry = True
+     symmetry_tolerance = 0.012   # fraction of the size of the shape (box diagonal)
+@@ -159,7 +161,7 @@
+     use_sym = sym is not None and sym[0] >= 0.95
+     R.info['symmetric'] = bool(use_sym)
+     multi = len(pieces) > 1
+-    blen = opts.bone_length if opts.bone_length > 0 else 3.5
++    blen = opts.bone_length if opts.bone_length > 0 else 0.0     # 0 = Auto count (review patch)
+     allbones = []
+     if multi:
+         allbones.append(None)       # slot for the armature root, filled below
+@@ -175,7 +177,7 @@
+         t0 = time.perf_counter()
+         noise = R.info.get('voxel_size', 0.0) * 1.2 if R.info.get('method') == 'BLOB' else 0.0
+         minlen = opts.stub_gain * (1.0 - opts.detail) + opts.stub_base
+-        ch = C.build_piece_chains(tree, opts.straighten, blen, max(8, opts.max_bones // max(len(pieces), 1)), noise, minlen, 0.03 * diag)
++        ch = C.build_piece_chains(tree, opts.straighten, blen, max(8, opts.max_bones // max(len(pieces), 1)), noise, minlen, 0.03 * diag, diag)
+         t_chain += time.perf_counter() - t0
+         t0 = time.perf_counter()
+         if use_sym:
+@@ -199,8 +201,9 @@
+     if multi:
+         roots = [g.P[p['root']] for p in R.pieces]
+         zr = zmin
+-        cx = float(np.mean([r[0] for r in roots]))
+-        cy = float(np.mean([r[1] for r in roots]))
++        # Review patch: under the root of the biggest piece (pieces are sorted longest first). The mean of the piece roots put the
++        # bone in empty space (robot arm: a stray bone beside the base).
++        cx, cy = float(roots[0][0]), float(roots[0][1])
+         rr = float(np.median([g.Rin[p['root']] for p in R.pieces]))
+         allbones[0] = dict(name='root', head=np.array([cx, cy, zr]), tail=np.array([cx, cy, zr + max(rr, 1e-3)]), rh=rr, rt=rr,
+                            parent=-1, connect=False, chain=-1, jh=('top', 'h'), jt=('top', 't'), piece=-1)

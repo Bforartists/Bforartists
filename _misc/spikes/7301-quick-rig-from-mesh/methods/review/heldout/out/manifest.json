@@ -1,0 +1,154 @@
+{
+ "giraffe": {
+  "objects": [
+   "giraffe"
+  ],
+  "vertices": 7002,
+  "triangles": 14000,
+  "size_m": [
+   0.2299,
+   1.0092,
+   1.5241
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 172,
+  "truth_chains": 8,
+  "intended_use": "Held-out: quadruped with a long neck.",
+  "what_makes_it_hard": "Long thin neck and legs on a fat body.",
+  "built_with": "ellipsoids + tubes, voxel union, smoothed, decimated"
+ },
+ "gingerbread": {
+  "objects": [
+   "gingerbread"
+  ],
+  "vertices": 4002,
+  "triangles": 8000,
+  "size_m": [
+   0.2639,
+   0.014,
+   0.2548
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 73,
+  "truth_chains": 6,
+  "intended_use": "Held-out: flat biped (cookie), 14 mm thick, limbs 4 cm wide.",
+  "what_makes_it_hard": "Every part is a sheet: thickness is a third of the width.",
+  "built_with": "flattened ellipsoids + flat tubes, voxel union"
+ },
+ "palm_tree": {
+  "objects": [
+   "palm_tree"
+  ],
+  "vertices": 10002,
+  "triangles": 20000,
+  "size_m": [
+   2.6721,
+   2.6284,
+   2.9377
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 354,
+  "truth_chains": 8,
+  "intended_use": "Held-out: palm tree with seven fat fronds.",
+  "what_makes_it_hard": "Fronds are sheets 3.6 cm thick and up to 30 cm wide, all meeting at the crown.",
+  "built_with": "trunk tube + crown ellipsoid + flat frond tubes, voxel union"
+ },
+ "squid": {
+  "objects": [
+   "squid"
+  ],
+  "vertices": 7002,
+  "triangles": 14000,
+  "size_m": [
+   0.2888,
+   0.2184,
+   0.9217
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 288,
+  "truth_chains": 13,
+  "intended_use": "Held-out: squid: blob mantle, two thin fins, eight arms and two long tentacles.",
+  "what_makes_it_hard": "Ten arms meet at one point; fins are sheets; tentacle clubs are fatter than the stalk.",
+  "built_with": "ellipsoids + tubes, voxel union"
+ },
+ "bicycle_frame": {
+  "objects": [
+   "bicycle_frame"
+  ],
+  "vertices": 7998,
+  "triangles": 16000,
+  "size_m": [
+   0.4633,
+   1.0418,
+   0.7173
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 132,
+  "truth_chains": 11,
+  "intended_use": "Held-out: bicycle frame (no wheels): two closed cycles.",
+  "what_makes_it_hard": "Two loops share the seat tube; thin tubes; a rigid object.",
+  "built_with": "tubes + saddle ellipsoid, voxel union"
+ },
+ "wrench": {
+  "objects": [
+   "wrench"
+  ],
+  "vertices": 2999,
+  "triangles": 5998,
+  "size_m": [
+   0.2948,
+   0.0698,
+   0.009
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 61,
+  "truth_chains": 4,
+  "intended_use": "Held-out: combination wrench (rigid flat tool) with a ring end and an open jaw.",
+  "what_makes_it_hard": "Flat (9 mm thick, 15 to 24 mm wide); the ring is a closed loop; one rigid object.",
+  "built_with": "flat rounded-box tubes, voxel union"
+ },
+ "dragon": {
+  "objects": [
+   "dragon"
+  ],
+  "vertices": 14980,
+  "triangles": 29996,
+  "size_m": [
+   1.5704,
+   1.398,
+   0.7271
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 281,
+  "truth_chains": 16,
+  "intended_use": "Held-out: dragon: body, neck, tail, four legs, two wings (membrane on tube bones).",
+  "what_makes_it_hard": "Thin membranes (6 mm) span between wing finger tubes; many limbs.",
+  "built_with": "ellipsoids + tubes + solid sheets, voxel union"
+ },
+ "boot_open": {
+  "objects": [
+   "boot_open"
+  ],
+  "vertices": 3808,
+  "triangles": 7511,
+  "size_m": [
+   0.0998,
+   0.3186,
+   0.2944
+  ],
+  "watertight": false,
+  "shells": 1,
+  "truth_nodes": 31,
+  "truth_chains": 2,
+  "intended_use": "Held-out: boot with an open top (not watertight).",
+  "what_makes_it_hard": "Fat L-shaped tube; the top is a large open hole.",
+  "built_with": "tubes + heel ellipsoid, voxel union, top faces deleted"
+ }
+}

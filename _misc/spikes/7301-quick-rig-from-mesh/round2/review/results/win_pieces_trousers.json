@@ -1,0 +1,139 @@
+{
+ "tag": "pieces_trousers",
+ "scenario": "pieces",
+ "code": "code_patched",
+ "steps": [
+  "select every part: a real click on the biggest part, then the key A (Select All in the Bforartists keymap)",
+  "Object > Parent > Quick Rig from Mesh (real clicks); when the sub-menu opened elsewhere (it depends on the selection), the sidebar button (real click)",
+  "redo panel: Shape > Limbs and Sheets (real clicks)",
+  "redo panel: Shape > Auto again"
+ ],
+ "checks": [
+  {
+   "name": "a click and the key A select every part",
+   "ok": true,
+   "selected": [
+    "trousers"
+   ],
+   "parts": [
+    "trousers"
+   ]
+  },
+  {
+   "name": "one armature",
+   "ok": true,
+   "s1": {
+    "arms": [
+     "trousers Rig"
+    ],
+    "nbones": [
+     6
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     6
+    ],
+    "mode": "OBJECT",
+    "active": "trousers Rig",
+    "selected": [
+     "trousers Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "every vertex follows exactly one bone with weight 1 (rigid pieces)",
+   "ok": false,
+   "bones": 6
+  },
+  {
+   "name": "Shift+2 enters Pose Mode",
+   "ok": true,
+   "st": {
+    "arms": [
+     "trousers Rig"
+    ],
+    "nbones": [
+     6
+    ],
+    "mods": [
+     [
+      "ARMATURE"
+     ]
+    ],
+    "groups": [
+     6
+    ],
+    "mode": "POSE",
+    "active": "trousers Rig",
+    "selected": [
+     "trousers Rig"
+    ],
+    "mesh_move": 0.0,
+    "bbones": 0
+   }
+  },
+  {
+   "name": "a click selects the part bone",
+   "ok": true,
+   "active": "main.001",
+   "wanted": "main.001"
+  }
+ ],
+ "notes": [],
+ "addons": [
+  "review\\code_patched\\bfa_quick_rig\\__init__.py",
+  "review\\rr\\code_ref\\bfa_quick_bendy\\__init__.py"
+ ],
+ "bones": [
+  "root",
+  "main.001",
+  "main.002",
+  "main.003",
+  "main.004",
+  "main.005"
+ ],
+ "redo": [
+  [
+   "LIMBS",
+   [
+    28
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "LIMBS",
+    "detail": 0.6000000238418579,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO",
+    "in_front": true
+   }
+  ],
+  [
+   "AUTO",
+   [
+    6
+   ],
+   {
+    "op": "OBJECT_OT_bfa_quick_rig_from_mesh",
+    "shape": "AUTO",
+    "detail": 0.6000000238418579,
+    "bone_length_auto": true,
+    "bone_length": 12.0,
+    "weights": "AUTO",
+    "in_front": true
+   }
+  ]
+ ],
+ "moves": {
+  "trousers": 0.32151
+ },
+ "error": "Traceback (most recent call last):\n  File \"<work>\\wp_l_quickrig\\7301_round2\\review\\live\\win_review.py\", line 541, in tick\n    r = next(gen)\n  File \"<work>\\wp_l_quickrig\\7301_round2\\review\\live\\win_review.py\", line 419, in test_pieces\n    carried = {o.name for o in ms if any(g.name in {x.name for x in [b] + list(b.children_recursive)} for g in o.vertex_groups)}\n                                                                                                               ^^^^^^^^^^^^^^^\nReferenceError: StructRNA of type Object has been removed\n",
+ "elapsed_s": 23.8,
+ "all_ok": false
+}

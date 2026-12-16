@@ -1,0 +1,77 @@
+## POINT 1: six shapes (before = round 1, after = round 2)
+| shape | limb starts: first joint distance from parent line / parent radius (median) before -> after | pose: follow median before -> after | stretch max before -> after | bones before -> after (truth) | chains |
+| teddy_biped | 0.00 -> 1.15 | 0.91 -> 0.81 | 1.8 -> 1.4 | 22 -> 20 (17) | 7 -> 8 (truth 8) |
+| trex | 0.00 -> 1.08 | 0.90 -> 0.87 | 1.9 -> 1.5 | 20 -> 17 (22) | 6 -> 6 (truth 8) |
+| gingerbread | 0.00 -> 1.20 | 0.94 -> 0.86 | 2.0 -> 1.6 | 11 -> 12 (11) | 4 -> 5 (truth 6) |
+| balloon_dog | 0.01 -> 1.12 | 0.86 -> 0.80 | 2.6 -> 1.5 | 30 -> 25 (17) | 12 -> 13 (truth 10) |
+| giraffe | 0.00 -> 1.16 | 0.87 -> 0.85 | 2.0 -> 1.9 | 20 -> 21 (23) | 6 -> 7 (truth 8) |
+| cactus | 0.00 -> 1.21 | 0.94 -> 0.91 | 2.5 -> 1.5 | 11 -> 10 (10) | 3 -> 3 (truth 3) |
+
+## all 38: limb start distance, three modes, pose
+round 1                                  follow median-of-medians 0.942 mean-of-mins 0.718 | stretch max median 2.09 | 99.9 % median 1.71 | stay median 1.000 | shapes with stretch max > 3: 11
+CENTRE (round 1 start, round 2 code)     follow median-of-medians 0.935 mean-of-mins 0.693 | stretch max median 1.91 | 99.9 % median 1.48 | stay median 1.000 | shapes with stretch max > 3: 10
+OFFSET (chosen)                          follow median-of-medians 0.888 mean-of-mins 0.652 | stretch max median 1.51 | 99.9 % median 1.33 | stay median 1.000 | shapes with stretch max > 3: 4
+CONNECTOR                                follow median-of-medians 0.853 mean-of-mins 0.609 | stretch max median 1.52 | 99.9 % median 1.34 | stay median 1.000 | shapes with stretch max > 3: 4
+
+## worse by >0.03 in follow median (round 1 -> round 2): [('balloon_dog', 0.86, 0.8), ('centipede', 0.96, 0.9), ('coral', 0.81, 0.75), ('dragon', 0.95, 0.78), ('duck_rubber', 0.83, 0.66), ('duck_rubber_lowpoly', 0.83, 0.71), ('flower_stalk', 1.0, 0.82), ('gingerbread', 0.94, 0.86), ('hand_long', 0.9, 0.83), ('hose_loop', 0.27, 0.06), ('robot_arm_blocks', 1.0, 0.89), ('starfish', 0.94, 0.87), ('teddy_biped', 0.91, 0.81), ('tree_bare', 0.96, 0.88)]
+worse stretch max by >10 %: [('dragon', 8.6, 13.6), ('snake_coiled', 1.3, 1.4), ('tree_bare_shells', 1.5, 2.0)]
+worse stretch 99.9 by >5 %: []
+better stretch max by >10 %: 23 of 38
+
+## POINT 2 hubs merged (round 2 default, factor 1.0): {'balloon_dog': 1, 'octopus': 2, 'spider': 3, 'tree_bare_shells': 4}
+
+## POINT 3 roles: {'balloon_dog': ['arm', 'leg', 'spine', 'tail'], 'dragon': ['leg', 'spine', 'tail'], 'duck_rubber': ['arm', 'neck', 'spine'], 'gingerbread': ['leg', 'spine'], 'giraffe': ['leg', 'neck', 'spine', 'tail'], 'spider': ['leg', 'spine'], 'teddy_biped': ['arm', 'leg', 'spine'], 'trex': ['arm', 'leg', 'spine', 'tail']}
+
+## chain/bone table, shapes outside 0.67-1.5 x truth bones:
+r1 [('balloon_dog', 30, 17), ('bicycle_frame', 27, 11), ('centipede', 75, 41), ('chair', 20, 6), ('flower_stalk', 27, 12), ('hose_loop', 14, 9), ('jellyfish', 69, 45), ('lamp_desk', 21, 4), ('snake_coiled', 26, 14), ('spider', 61, 26), ('tentacle_open', 12, 6), ('trousers', 30, 5), ('wrench', 14, 9)]
+r2 [('bicycle_frame', 28, 11), ('centipede', 75, 41), ('flower_stalk', 31, 12), ('lamp_desk', 8, 4), ('robot_arm_blocks', 3, 5), ('snake_coiled', 23, 14), ('spider', 50, 26), ('tentacle_open', 10, 6), ('wrench', 14, 9)]
+
+## the 10 shapes for the bone count rule (6 of review round 1 + 4 of this round):
+  mushroom   truth   3  round 1   3 (1.00)  round 2   3 (1.00)  chains 1 -> 1 (truth 2) devmax 0.13 -> 0.13
+  trex       truth  22  round 1  20 (0.91)  round 2  17 (0.77)  chains 6 -> 6 (truth 8) devmax 1.17 -> 1.40
+  bananas    truth  16  round 1  20 (1.25)  round 2  18 (1.12)  chains 6 -> 6 (truth 6) devmax 0.78 -> 0.63
+  jellyfish  truth  45  round 1  69 (1.53)  round 2  59 (1.31)  chains 12 -> 12 (truth 13) devmax 1.90 -> 1.42
+  chair      truth   6  round 1  20 (3.33)  round 2   6 (1.00)  chains 6 -> 0 (truth 6) devmax 0.58 -> 0.00
+  trousers   truth   5  round 1  30 (6.00)  round 2   6 (1.20)  chains 11 -> 1 (truth 3) devmax 0.72 -> 0.47
+  hand_long  truth  17  round 1  18 (1.06)  round 2  16 (0.94)  chains 5 -> 5 (truth 6) devmax 0.68 -> 0.67
+  centipede  truth  41  round 1  75 (1.83)  round 2  75 (1.83)  chains 18 -> 18 (truth 17) devmax 0.85 -> 0.85
+  coral      truth  26  round 1  23 (0.88)  round 2  23 (0.88)  chains 9 -> 9 (truth 11) devmax 0.82 -> 0.82
+  spider     truth  26  round 1  61 (2.35)  round 2  50 (1.92)  chains 9 -> 9 (truth 9) devmax 3.59 -> 2.32
+
+## verdicts changed:
+  chair              unusable/LIMBS -> unusable/PIECES coverage 0.68 -> 0.58 ends(found,truth) [11, 6] -> [12, 6]
+  lamp_desk          usable/LIMBS -> unusable/PIECES coverage 0.99 -> 0.96 ends(found,truth) [10, 2] -> [11, 2]
+  robot_arm_blocks   usable/BLOB -> usable/PIECES coverage 0.92 -> 1.00 ends(found,truth) [4, 2] -> [6, 2]
+  trousers           usable/LIMBS -> good/BLOB coverage 1.00 -> 0.99 ends(found,truth) [11, 3] -> [2, 3]
+  counts {'good': 27, 'usable': 8, 'unusable': 3} -> {'good': 28, 'usable': 6, 'unusable': 4}
+  method picked changed: ['chair', 'lamp_desk', 'robot_arm_blocks', 'trousers']
+
+## puppet map r1 -> r2:
+  teddy_biped  joints  29 ->  27 | chest spine.003 -> head | limbs 0 -> 4 tail 0 -> 0 free 6 -> 2 | pins 0 -> 2 | drag miss % size (max of 4) 0.40 -> 0.86
+  trex         joints  26 ->  23 | chest spine.001 -> spine.001 | limbs 4 -> 4 tail 1 -> 1 free 0 -> 0 | pins 2 -> 2 | drag miss % size (max of 4) 1.64 -> 1.68
+  giraffe      joints  26 ->  27 | chest limb.B.001 -> head | limbs 4 -> 4 tail 1 -> 1 free 0 -> 0 | pins 4 -> 4 | drag miss % size (max of 4) 1.62 -> 1.64
+  balloon_dog  joints  34 ->  29 | chest spine.004 -> spine.003 | limbs 4 -> 4 tail 1 -> 1 free 0 -> 0 | pins 2 -> 2 | drag miss % size (max of 4) 1.67 -> 1.86
+  octopus      joints  43 ->  42 | chest spine.002 -> None | limbs 0 -> 0 tail 0 -> 0 free 7 -> 0 | pins 0 -> 0 | drag miss % size (max of 4) 1.11 -> 1.20
+  duck_rubber  joints  14 ->  14 | chest spine.001 -> spine.001 | limbs 2 -> 2 tail 1 -> 1 free 0 -> 0 | pins 0 -> 0 | drag miss % size (max of 4) 30.41 -> 30.90
+  tree_bare    joints 128 -> 116 | chest None -> main.004 | limbs 0 -> 0 tail 0 -> 1 free 0 -> 4 | pins 0 -> 0 | drag miss % size (max of 4) 15.12 -> 14.80
+
+## detail:
+  r1 detail 0.2: {'duck_rubber': (3, 1), 'teddy_biped': (5, 1), 'tree_bare': (99, 29), 'glove_hand': (18, 5), 'octopus': (35, 8)}
+  r2 detail 0.2: {'duck_rubber': (10, 4), 'teddy_biped': (16, 6), 'tree_bare': (29, 6), 'glove_hand': (16, 5), 'octopus': (33, 9)}
+  r1 detail 0.6: {'duck_rubber': (10, 4), 'teddy_biped': (22, 7), 'tree_bare': (99, 29), 'glove_hand': (20, 6), 'octopus': (35, 8)}
+  r2 detail 0.6: {'duck_rubber': (10, 4), 'teddy_biped': (20, 8), 'tree_bare': (90, 29), 'glove_hand': (18, 6), 'octopus': (33, 9)}
+  r1 detail 0.9: {'duck_rubber': (20, 10), 'teddy_biped': (28, 10), 'tree_bare': (102, 30), 'glove_hand': (31, 13), 'octopus': (33, 9)}
+  r2 detail 0.9: {'duck_rubber': (16, 10), 'teddy_biped': (28, 10), 'tree_bare': (93, 30), 'glove_hand': (29, 13), 'octopus': (33, 9)}
+
+## pieces pose (RIGID/pieces):
+  piece_r1 chair              follow med 0.00 min 0.00 stay med 1.00 stretch max 1.00 matched 1/1
+  piece_r1 lamp_desk          follow med 0.09 min 0.00 stay med 1.00 stretch max 1.00 matched 7/9
+  piece_r1 robot_arm_blocks   follow med 0.00 min 0.00 stay med 0.63 stretch max 1.00 matched 1/0
+  piece_r2 chair              follow med 0.79 min 0.57 stay med 1.00 stretch max 1.00 matched 5/5
+  piece_r2 lamp_desk          follow med 0.91 min 0.06 stay med 1.00 stretch max 1.00 matched 6/7
+  piece_r2 robot_arm_blocks   follow med 0.89 min 0.81 stay med 1.00 stretch max 1.00 matched 2/2
+
+## R4 timing (operator seconds) round 1 vs round 2
+r1 {'duck_rubber': 0.7}
+r1 {'tentacle': 0.48, 'duck_rubber': 0.77, 'octopus': 1.55, 'tree_bare_shells': 2.58, 'lamp_desk': 2.42, 'teddy_biped': 1.12, 'chair': 0.2, 'glove_hand': 0.86}
+r2 {'tentacle': 0.49, 'duck_rubber': 0.74, 'octopus': 1.58, 'tree_bare_shells': 3.06, 'lamp_desk': 0.02, 'teddy_biped': 1.07, 'chair': 0.01, 'glove_hand': 1.02}

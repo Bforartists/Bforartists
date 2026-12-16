@@ -1,0 +1,102 @@
+{
+ "file": "tree_bare_rig",
+ "bones": 142,
+ "deform_bones": 142,
+ "map_joints": 156,
+ "chest": null,
+ "hind_carrier": null,
+ "path_len": 15,
+ "neck": [],
+ "head": null,
+ "branches": [],
+ "branch_classes": {
+  "limb": 0,
+  "tail": 0,
+  "free": 0
+ },
+ "classes": {},
+ "default_pins": [],
+ "guesses": [
+  [
+   "root",
+   "root (biggest of 1 deform roots)"
+  ],
+  [
+   "twist halves",
+   "15 merged: ['spine.008 into spine.007 (bend 0.00 deg, lengths 0.180/0.180, joint before 7.0 deg, after 18.6 deg)', 'limb.F.002 into limb.F.001 (bend 0.00 deg, l"
+  ],
+  [
+   "chest",
+   "none (no path joint with 2 limb branches): stages left to the kit"
+  ],
+  [
+   "hind carrier",
+   "None"
+  ],
+  [
+   "marker bones folded",
+   "{}"
+  ],
+  [
+   "branches",
+   "[]"
+  ],
+  [
+   "joint classes",
+   "{}"
+  ],
+  [
+   "pins",
+   "ground plane z=0 band 0.125 m, lowest vertex 0.000 m (on the ground); default pins []"
+  ],
+  [
+   "size",
+   "longest dimension 4.171 m, height 4.171 m -> K 1.000, scale_m 2.920"
+  ]
+ ],
+ "solver_joints": 156,
+ "core_ready": true,
+ "size_m": 5.609447471847243,
+ "drags": [
+  {
+   "tip": "limb.A.001.tip",
+   "miss_mm": 60.22809529090829,
+   "miss_pct_size": 1.0736903339086732,
+   "joints_moved": 78,
+   "edge_stretch_max": 146.22495251751897,
+   "edge_stretch_p999": 1.70597501020482,
+   "seconds": 15.179521099998965,
+   "mesh_moved_max_pct_size": 34.59547000691309
+  },
+  {
+   "tip": "limb.B.010.tip",
+   "miss_mm": 34.95651895955223,
+   "miss_pct_size": 0.6231722310440091,
+   "joints_moved": 105,
+   "edge_stretch_max": 2358.911162867893,
+   "edge_stretch_p999": 1.7667604402602972,
+   "seconds": 14.736166499998944,
+   "mesh_moved_max_pct_size": 34.9473452586312
+  },
+  {
+   "tip": "limb.U.003.tip",
+   "miss_mm": 602.8933436808226,
+   "miss_pct_size": 10.747820470850833,
+   "joints_moved": 155,
+   "edge_stretch_max": 497.3644102415302,
+   "edge_stretch_p999": 1.4172753574980237,
+   "seconds": 13.973149899997225,
+   "mesh_moved_max_pct_size": 27.294481356438332
+  },
+  {
+   "tip": "limb.Z.002.tip",
+   "miss_mm": 871.0681363771247,
+   "miss_pct_size": 15.528590663320246,
+   "joints_moved": 156,
+   "edge_stretch_max": 641.4565617743222,
+   "edge_stretch_p999": 1.886768009955991,
+   "seconds": 14.473014800001692,
+   "mesh_moved_max_pct_size": 20.613080108066026
+  }
+ ]
+}

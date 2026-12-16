@@ -1,0 +1,23 @@
+{
+ "tag": "explore4_duck",
+ "scenario": "explore",
+ "code": "code_patched",
+ "steps": [
+  "real click on the header menu Object"
+ ],
+ "checks": [],
+ "notes": [
+  {
+   "mesh_origin": [
+    544.053955078125,
+    540.1709899902344
+   ]
+  }
+ ],
+ "addons": [
+  "review\\code_patched\\bfa_quick_rig\\__init__.py",
+  "..\\7292_bendy\\bfa_quick_bendy\\__init__.py"
+ ],
+ "elapsed_s": 13.0,
+ "all_ok": true
+}

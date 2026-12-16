@@ -1,0 +1,135 @@
+{
+ "frog": {
+  "objects": [
+   "frog"
+  ],
+  "vertices": 7002,
+  "triangles": 14000,
+  "size_m": [
+   0.1614,
+   0.1585,
+   0.0801
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 144,
+  "truth_chains": 5,
+  "intended_use": "Review of round 2: a squat frog.",
+  "what_makes_it_hard": "Fat body, long folded hind legs leaving the body sideways.",
+  "built_with": "tubes, voxel union"
+ },
+ "lizard": {
+  "objects": [
+   "lizard"
+  ],
+  "vertices": 8002,
+  "triangles": 16000,
+  "size_m": [
+   0.1993,
+   0.5009,
+   0.0616
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 138,
+  "truth_chains": 6,
+  "intended_use": "Review of round 2: a lizard.",
+  "what_makes_it_hard": "Legs leave a low body sideways; a long tail from the hips.",
+  "built_with": "tubes, voxel union"
+ },
+ "mannequin": {
+  "objects": [
+   "mannequin"
+  ],
+  "vertices": 9002,
+  "triangles": 18000,
+  "size_m": [
+   1.029,
+   0.3015,
+   1.7373
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 225,
+  "truth_chains": 5,
+  "intended_use": "Review of round 2: a plain human figure.",
+  "what_makes_it_hard": "The case an animator cares most about: shoulders, hips, elbows, knees.",
+  "built_with": "tubes, voxel union"
+ },
+ "elephant": {
+  "objects": [
+   "elephant"
+  ],
+  "vertices": 10002,
+  "triangles": 20000,
+  "size_m": [
+   0.8493,
+   1.489,
+   1.4589
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 284,
+  "truth_chains": 9,
+  "intended_use": "Review of round 2: an elephant.",
+  "what_makes_it_hard": "Thick short legs, a trunk carrying more length than the head, flat ears.",
+  "built_with": "tubes, voxel union"
+ },
+ "seal": {
+  "objects": [
+   "seal"
+  ],
+  "vertices": 8001,
+  "triangles": 15998,
+  "size_m": [
+   0.6605,
+   1.2396,
+   0.323
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 157,
+  "truth_chains": 5,
+  "intended_use": "Review of round 2: a seal.",
+  "what_makes_it_hard": "Flat flippers from a fat tapering body; two pairs, one at the tail end.",
+  "built_with": "tubes, voxel union"
+ },
+ "eagle": {
+  "objects": [
+   "eagle"
+  ],
+  "vertices": 9002,
+  "triangles": 18000,
+  "size_m": [
+   1.0484,
+   0.7535,
+   0.149
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 119,
+  "truth_chains": 4,
+  "intended_use": "Review of round 2: an eagle in flight.",
+  "what_makes_it_hard": "Long flat wings and a flat tail fan from a small body.",
+  "built_with": "tubes, voxel union"
+ },
+ "ant": {
+  "objects": [
+   "ant"
+  ],
+  "vertices": 10002,
+  "triangles": 20000,
+  "size_m": [
+   0.0675,
+   0.1167,
+   0.0314
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 307,
+  "truth_chains": 9,
+  "intended_use": "Review of round 2: an ant.",
+  "what_makes_it_hard": "Three pairs of thin legs from one short body part, antennae on the head.",
+  "built_with": "ellipsoids + tubes, voxel union"
+ }
+}

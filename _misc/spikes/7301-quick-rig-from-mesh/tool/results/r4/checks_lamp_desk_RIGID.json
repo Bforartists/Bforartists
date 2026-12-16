@@ -1,0 +1,19 @@
+{
+ "register_twice": true,
+ "lamp_desk": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 2.4549351000023307,
+  "changed_by_run": true,
+  "second_run": "refused: Error: lamp_base already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ }
+}

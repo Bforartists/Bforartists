@@ -1,0 +1,364 @@
+{
+ "frog": {
+  "vertices": 7002,
+  "triangles": 14000,
+  "shells": 1,
+  "watertight": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "min_shell_signed_volume": 0.00046142280074098476,
+  "zero_area_faces": 0,
+  "bbox_min": [
+   -0.0807,
+   -0.0793,
+   0.0
+  ],
+  "bbox_max": [
+   0.0807,
+   0.0793,
+   0.0801
+  ],
+  "size": [
+   0.1614,
+   0.1585,
+   0.0801
+  ],
+  "inside_fail_by_chain": {},
+  "radius_fail_by_chain": {
+   "leg.L": 1,
+   "leg.R": 2
+  },
+  "radius_ratio_by_chain": {},
+  "truth_nodes": 144,
+  "inside_checked": 144,
+  "inside_fail": 0,
+  "inside_fail_ids": [],
+  "radius_checked": 98,
+  "radius_fail": 3,
+  "radius_fail_end_effect": 0,
+  "radius_fail_examples": [
+   [
+    71,
+    0.00455,
+    0.00708
+   ],
+   [
+    122,
+    0.00634,
+    0.00917
+   ],
+   [
+    133,
+    0.00466,
+    0.00708
+   ]
+  ],
+  "radius_ratio_median": 0.9449647956277456,
+  "radius_ratio_p5_p95": [
+   0.7852511055670984,
+   0.9797206524708651
+  ],
+  "skipped_radius_nodes": 46
+ },
+ "lizard": {
+  "vertices": 8002,
+  "triangles": 16000,
+  "shells": 1,
+  "watertight": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "min_shell_signed_volume": 0.0005821595221963676,
+  "zero_area_faces": 0,
+  "bbox_min": [
+   -0.0996,
+   -0.2504,
+   0.0
+  ],
+  "bbox_max": [
+   0.0996,
+   0.2504,
+   0.0616
+  ],
+  "size": [
+   0.1993,
+   0.5009,
+   0.0616
+  ],
+  "inside_fail_by_chain": {},
+  "radius_fail_by_chain": {},
+  "radius_ratio_by_chain": {},
+  "truth_nodes": 138,
+  "inside_checked": 138,
+  "inside_fail": 0,
+  "inside_fail_ids": [],
+  "radius_checked": 112,
+  "radius_fail": 0,
+  "radius_fail_end_effect": 0,
+  "radius_fail_examples": [],
+  "radius_ratio_median": 0.9520686757573698,
+  "radius_ratio_p5_p95": [
+   0.9136799816042185,
+   0.9844049456727937
+  ],
+  "skipped_radius_nodes": 26
+ },
+ "mannequin": {
+  "vertices": 9002,
+  "triangles": 18000,
+  "shells": 1,
+  "watertight": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "min_shell_signed_volume": 0.060287826992630224,
+  "zero_area_faces": 0,
+  "bbox_min": [
+   -0.5145,
+   -0.1507,
+   0.0
+  ],
+  "bbox_max": [
+   0.5145,
+   0.1507,
+   1.7373
+  ],
+  "size": [
+   1.029,
+   0.3015,
+   1.7373
+  ],
+  "inside_fail_by_chain": {},
+  "radius_fail_by_chain": {
+   "spine": 1
+  },
+  "radius_ratio_by_chain": {},
+  "truth_nodes": 225,
+  "inside_checked": 225,
+  "inside_fail": 0,
+  "inside_fail_ids": [],
+  "radius_checked": 183,
+  "radius_fail": 1,
+  "radius_fail_end_effect": 0,
+  "radius_fail_examples": [
+   [
+    25,
+    0.07138,
+    0.05526
+   ]
+  ],
+  "radius_ratio_median": 0.9678967229027604,
+  "radius_ratio_p5_p95": [
+   0.9232721476333879,
+   0.990355772763211
+  ],
+  "skipped_radius_nodes": 42
+ },
+ "elephant": {
+  "vertices": 10002,
+  "triangles": 20000,
+  "shells": 1,
+  "watertight": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "min_shell_signed_volume": 0.38906765273096083,
+  "zero_area_faces": 0,
+  "bbox_min": [
+   -0.4247,
+   -0.7445,
+   0.0
+  ],
+  "bbox_max": [
+   0.4247,
+   0.7445,
+   1.4589
+  ],
+  "size": [
+   0.8493,
+   1.489,
+   1.4589
+  ],
+  "inside_fail_by_chain": {},
+  "radius_fail_by_chain": {},
+  "radius_ratio_by_chain": {},
+  "truth_nodes": 284,
+  "inside_checked": 284,
+  "inside_fail": 0,
+  "inside_fail_ids": [],
+  "radius_checked": 140,
+  "radius_fail": 0,
+  "radius_fail_end_effect": 0,
+  "radius_fail_examples": [],
+  "radius_ratio_median": 0.9742907617102303,
+  "radius_ratio_p5_p95": [
+   0.9384992977779214,
+   0.9897256366371373
+  ],
+  "skipped_radius_nodes": 144
+ },
+ "seal": {
+  "vertices": 8001,
+  "triangles": 15998,
+  "shells": 1,
+  "watertight": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "min_shell_signed_volume": 0.05587497927934271,
+  "zero_area_faces": 0,
+  "bbox_min": [
+   -0.3302,
+   -0.6198,
+   0.0
+  ],
+  "bbox_max": [
+   0.3302,
+   0.6198,
+   0.323
+  ],
+  "size": [
+   0.6605,
+   1.2396,
+   0.323
+  ],
+  "inside_fail_by_chain": {},
+  "radius_fail_by_chain": {},
+  "radius_ratio_by_chain": {},
+  "truth_nodes": 157,
+  "inside_checked": 157,
+  "inside_fail": 0,
+  "inside_fail_ids": [],
+  "radius_checked": 101,
+  "radius_fail": 0,
+  "radius_fail_end_effect": 0,
+  "radius_fail_examples": [],
+  "radius_ratio_median": 0.972447224274521,
+  "radius_ratio_p5_p95": [
+   0.9412833039672825,
+   0.9885616753746963
+  ],
+  "skipped_radius_nodes": 56
+ },
+ "eagle": {
+  "vertices": 9002,
+  "triangles": 18000,
+  "shells": 1,
+  "watertight": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "min_shell_signed_volume": 0.013588259806256603,
+  "zero_area_faces": 0,
+  "bbox_min": [
+   -0.5242,
+   -0.3768,
+   0.0
+  ],
+  "bbox_max": [
+   0.5242,
+   0.3768,
+   0.149
+  ],
+  "size": [
+   1.0484,
+   0.7535,
+   0.149
+  ],
+  "inside_fail_by_chain": {},
+  "radius_fail_by_chain": {},
+  "radius_ratio_by_chain": {},
+  "truth_nodes": 119,
+  "inside_checked": 119,
+  "inside_fail": 0,
+  "inside_fail_ids": [],
+  "radius_checked": 100,
+  "radius_fail": 0,
+  "radius_fail_end_effect": 0,
+  "radius_fail_examples": [],
+  "radius_ratio_median": 0.9855271084038291,
+  "radius_ratio_p5_p95": [
+   0.9654880067981237,
+   0.99030308121965
+  ],
+  "skipped_radius_nodes": 19
+ },
+ "ant": {
+  "vertices": 10002,
+  "triangles": 20000,
+  "shells": 1,
+  "watertight": true,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "min_shell_signed_volume": 2.0973255545319654e-05,
+  "zero_area_faces": 0,
+  "bbox_min": [
+   -0.0337,
+   -0.0584,
+   0.0
+  ],
+  "bbox_max": [
+   0.0337,
+   0.0584,
+   0.0314
+  ],
+  "size": [
+   0.0675,
+   0.1167,
+   0.0314
+  ],
+  "inside_fail_by_chain": {},
+  "radius_fail_by_chain": {
+   "antenna.L": 3,
+   "antenna.R": 3
+  },
+  "radius_ratio_by_chain": {},
+  "truth_nodes": 307,
+  "inside_checked": 307,
+  "inside_fail": 0,
+  "inside_fail_ids": [],
+  "radius_checked": 259,
+  "radius_fail": 6,
+  "radius_fail_end_effect": 0,
+  "radius_fail_examples": [
+   [
+    276,
+    0.00032,
+    0.00045
+   ],
+   [
+    278,
+    0.00022,
+    0.00035
+   ],
+   [
+    280,
+    0.00034,
+    0.00046
+   ],
+   [
+    298,
+    0.0002,
+    0.00036
+   ],
+   [
+    299,
+    0.00025,
+    0.00035
+   ],
+   [
+    301,
+    0.00035,
+    0.00046
+   ]
+  ],
+  "radius_ratio_median": 0.9042773289147851,
+  "radius_ratio_p5_p95": [
+   0.8526033836082113,
+   0.9489315279640645
+  ],
+  "skipped_radius_nodes": 48
+ }
+}

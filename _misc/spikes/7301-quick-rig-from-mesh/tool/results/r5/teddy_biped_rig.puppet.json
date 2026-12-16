@@ -1,0 +1,148 @@
+{
+ "file": "teddy_biped_rig",
+ "bones": 21,
+ "deform_bones": 21,
+ "map_joints": 28,
+ "chest": "spine.001",
+ "hind_carrier": "root",
+ "path_len": 6,
+ "neck": [
+  "spine.002",
+  "spine.003",
+  "spine.004"
+ ],
+ "head": "spine.005",
+ "branches": [
+  [
+   "root",
+   "limb.A.001.R",
+   3,
+   "free"
+  ],
+  [
+   "root",
+   "limb.A.001.L",
+   3,
+   "free"
+  ],
+  [
+   "spine.001",
+   "limb.B.001.L",
+   3,
+   "free"
+  ],
+  [
+   "spine.001",
+   "limb.B.001.R",
+   3,
+   "free"
+  ],
+  [
+   "spine.003",
+   "limb.C.001",
+   2,
+   "free"
+  ],
+  [
+   "spine.003",
+   "limb.D.001",
+   1,
+   "free"
+  ]
+ ],
+ "branch_classes": {
+  "limb": 0,
+  "tail": 0,
+  "free": 6
+ },
+ "classes": {
+  "head": 1,
+  "root": 1,
+  "neck": 3,
+  "spine": 1
+ },
+ "default_pins": [],
+ "guesses": [
+  [
+   "root",
+   "root (biggest of 1 deform roots)"
+  ],
+  [
+   "twist halves",
+   "0 merged: []"
+  ],
+  [
+   "chest",
+   "spine.001 (limb branches along the path: {'root': 2, 'spine.001': 2, 'spine.003': 1})"
+  ],
+  [
+   "hind carrier",
+   "root"
+  ],
+  [
+   "marker bones folded",
+   "{}"
+  ],
+  [
+   "branches",
+   "['root -> limb.A.001.R (free, 3 segments)', 'root -> limb.A.001.L (free, 3 segments)', 'spine.001 -> limb.B.001.L (free, 3 segments)', 'spine.001 -> limb.B.001."
+  ],
+  [
+   "joint classes",
+   "{'head': ['spine.005'], 'neck': ['spine.002', 'spine.003', 'spine.004'], 'root': ['root'], 'spine': ['spine.001']}"
+  ],
+  [
+   "pins",
+   "ground plane z=0 band 0.012 m, lowest vertex 0.000 m (on the ground); default pins []"
+  ],
+  [
+   "size",
+   "longest dimension 0.387 m, height 0.387 m -> K 1.000, scale_m 0.271"
+  ]
+ ],
+ "solver_joints": 28,
+ "core_ready": true,
+ "size_m": 0.6084475357573234,
+ "drags": [
+  {
+   "tip": "limb.A.003.R.tip",
+   "miss_mm": 2.3012980711073183,
+   "miss_pct_size": 0.37822456922977515,
+   "joints_moved": 28,
+   "edge_stretch_max": 2.986287365824915,
+   "edge_stretch_p999": 2.4238661731916875,
+   "seconds": 0.2732333000021754,
+   "mesh_moved_max_pct_size": 36.79508363853634
+  },
+  {
+   "tip": "limb.A.003.L.tip",
+   "miss_mm": 2.272396895406948,
+   "miss_pct_size": 0.3734745827474734,
+   "joints_moved": 28,
+   "edge_stretch_max": 2.7813342255807707,
+   "edge_stretch_p999": 2.364364527213512,
+   "seconds": 0.2759167999975034,
+   "mesh_moved_max_pct_size": 36.81394701498086
+  },
+  {
+   "tip": "limb.D.001.tip",
+   "miss_mm": 9.706219373468786,
+   "miss_pct_size": 1.5952434356378211,
+   "joints_moved": 28,
+   "edge_stretch_max": 2.29539484861142,
+   "edge_stretch_p999": 1.8847813917479515,
+   "seconds": 0.27277260000118986,
+   "mesh_moved_max_pct_size": 34.955707337618904
+  },
+  {
+   "tip": "limb.B.003.R.tip",
+   "miss_mm": 0.7397490410854212,
+   "miss_pct_size": 0.12157975792681439,
+   "joints_moved": 28,
+   "edge_stretch_max": 2.961771038593139,
+   "edge_stretch_p999": 2.425935861111177,
+   "seconds": 0.33574500000395346,
+   "mesh_moved_max_pct_size": 36.285761352152
+  }
+ ]
+}

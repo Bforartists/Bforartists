@@ -1,0 +1,102 @@
+{
+ "duck_rubber": {
+  "vertices": 4002,
+  "triangles": 8000,
+  "hash": "990f97ff757df0d87d4642c649538625"
+ },
+ "tree_bare": {
+  "vertices": 15249,
+  "triangles": 30494,
+  "hash": "2f8bc8ff358077be396bcf69e03f2d97"
+ },
+ "tree_bare_shells": {
+  "vertices": 11045,
+  "triangles": 21708,
+  "hash": "0cec56a45447dd1994e8195c77fd357e"
+ },
+ "tree_bare_dense": {
+  "vertices": 120543,
+  "triangles": 241082,
+  "hash": "ef8559a69533134c90b7b244a965d16d"
+ },
+ "tentacle": {
+  "vertices": 2322,
+  "triangles": 4640,
+  "hash": "1f92d5680a34107503d2d387f202e2c7"
+ },
+ "snake_coiled": {
+  "vertices": 3614,
+  "triangles": 7224,
+  "hash": "41ad9467cc3bf6c7528db50af3f194ac"
+ },
+ "tail_fluffy": {
+  "vertices": 2942,
+  "triangles": 5880,
+  "hash": "3d46cab33b12dcb6ccddf1ffd4938187"
+ },
+ "hose_loop": {
+  "vertices": 2672,
+  "triangles": 5344,
+  "hash": "937feaa7d71fffec9ad252fe0b11efcf"
+ },
+ "octopus": {
+  "vertices": 7002,
+  "triangles": 14000,
+  "hash": "3348b47a2c9ab94c5679e2a51a6bb0f3"
+ },
+ "starfish": {
+  "vertices": 4502,
+  "triangles": 9000,
+  "hash": "0c96ab919195cb1448bd77ccdd5c321f"
+ },
+ "glove_hand": {
+  "vertices": 5002,
+  "triangles": 10000,
+  "hash": "571c4a5c00a8362a7fb9a4673c5b2aa5"
+ },
+ "cactus": {
+  "vertices": 8002,
+  "triangles": 16000,
+  "hash": "2ead5ca74b4b2e4c356c94281c8ce7c6"
+ },
+ "teddy_biped": {
+  "vertices": 6002,
+  "triangles": 12000,
+  "hash": "8d783e91d6b0c148a2255d421cc3890f"
+ },
+ "balloon_dog": {
+  "vertices": 4502,
+  "triangles": 9000,
+  "hash": "c548ffb83f7beb540d916b61005e225c"
+ },
+ "flower_stalk": {
+  "vertices": 14999,
+  "triangles": 29998,
+  "hash": "2d5562a84df5c240fd46efb647481d1f"
+ },
+ "lamp_desk": {
+  "vertices": 1288,
+  "triangles": 2544,
+  "hash": "1c77db2d7fa59d041646efca73ac5909"
+ },
+ "scarf_ribbon": {
+  "vertices": 4994,
+  "triangles": 9984,
+  "hash": "87e8faf14f244a43b218fddd4c8abca7"
+ },
+ "duck_rubber_lowpoly": {
+  "vertices": 202,
+  "triangles": 400,
+  "hash": "c1e33da87f764bc178693bf1041b9ef7"
+ },
+ "tentacle_open": {
+  "vertices": 2233,
+  "triangles": 4403,
+  "hash": "51cbf47d99f0f89289fdb624bfca8099"
+ },
+ "robot_arm_blocks": {
+  "vertices": 246,
+  "triangles": 480,
+  "hash": "c3f91030a94a1752e49ab961385ebc45"
+ }
+}

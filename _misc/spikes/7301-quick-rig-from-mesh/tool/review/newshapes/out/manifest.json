@@ -1,0 +1,121 @@
+{
+ "mushroom": {
+  "objects": [
+   "mushroom"
+  ],
+  "vertices": 4002,
+  "triangles": 8000,
+  "size_m": [
+   0.2591,
+   0.2591,
+   0.2202
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 22,
+  "truth_chains": 2,
+  "intended_use": "Review: mushroom, a short stem under a wide flat cap.",
+  "what_makes_it_hard": "The cap is a wide disc much fatter than the stem.",
+  "built_with": "tube + ellipsoid, voxel union"
+ },
+ "trex": {
+  "objects": [
+   "trex"
+  ],
+  "vertices": 8002,
+  "triangles": 16000,
+  "size_m": [
+   0.4641,
+   2.0578,
+   0.9891
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 223,
+  "truth_chains": 8,
+  "intended_use": "Review: T-rex-like biped with a fat tail and tiny arms.",
+  "what_makes_it_hard": "Two legs, a tail as thick as the body at its base, tiny arms.",
+  "built_with": "ellipsoids + tubes, voxel union"
+ },
+ "bananas": {
+  "objects": [
+   "bananas"
+  ],
+  "vertices": 6002,
+  "triangles": 12000,
+  "size_m": [
+   0.221,
+   0.1813,
+   0.208
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 149,
+  "truth_chains": 6,
+  "intended_use": "Review: a bunch of five bananas on one stem.",
+  "what_makes_it_hard": "Five curved fingers touch each other at the crown.",
+  "built_with": "tubes, voxel union"
+ },
+ "jellyfish": {
+  "objects": [
+   "jellyfish"
+  ],
+  "vertices": 8001,
+  "triangles": 15998,
+  "size_m": [
+   0.3196,
+   0.3196,
+   0.5538
+  ],
+  "watertight": true,
+  "shells": 1,
+  "truth_nodes": 472,
+  "truth_chains": 13,
+  "intended_use": "Review: jellyfish, a bell with eight thin tentacles and four oral arms hanging down.",
+  "what_makes_it_hard": "Thin limbs hang to the ground from a fat bell: the lowest points are the tips.",
+  "built_with": "ellipsoid + tubes, voxel union"
+ },
+ "chair": {
+  "objects": [
+   "chair_seat",
+   "chair_back",
+   "chair_leg_FL",
+   "chair_leg_FR",
+   "chair_leg_BL",
+   "chair_leg_BR"
+  ],
+  "vertices": 204,
+  "triangles": 384,
+  "size_m": [
+   0.44,
+   0.46,
+   0.9506
+  ],
+  "watertight": true,
+  "shells": 6,
+  "truth_nodes": 185,
+  "truth_chains": 6,
+  "intended_use": "Review: chair made of six separate touching objects (seat, back, four legs).",
+  "what_makes_it_hard": "Rigid parts that only touch; flat seat and back.",
+  "built_with": "separate rounded boxes"
+ },
+ "trousers": {
+  "objects": [
+   "trousers"
+  ],
+  "vertices": 5768,
+  "triangles": 11372,
+  "size_m": [
+   0.3585,
+   0.3497,
+   0.9939
+  ],
+  "watertight": false,
+  "shells": 1,
+  "truth_nodes": 93,
+  "truth_chains": 3,
+  "intended_use": "Review: a pair of trousers, open at the waist and the ankles.",
+  "what_makes_it_hard": "Open cloth tube that splits in two.",
+  "built_with": "ellipsoid + tubes, voxel union, waist and ankle faces deleted"
+ }
+}

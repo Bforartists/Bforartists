@@ -1,0 +1,39 @@
+{
+ "file": "tentacle_rig",
+ "chain": "all",
+ "bones_in_chain": 19,
+ "chain_length_m": 1.4102102518081665,
+ "tip_vertices": 393,
+ "plain_tip_follow": 0.0,
+ "plain_tip_mean_move_m": 0.016354213394281853,
+ "plain_pose_reset_ok": true,
+ "convert": [
+  "FINISHED"
+ ],
+ "mode_after": "POSE",
+ "rest_max_move_m": 1.4454126358032227e-06,
+ "rest_max_move_pct_chain": 0.00010249625075054728,
+ "bones_after": [
+  [
+   "root.ctrl.001",
+   1
+  ],
+  [
+   "root.ctrl.002",
+   1
+  ],
+  [
+   "root.bendy",
+   32
+  ]
+ ],
+ "controls": [
+  "root.ctrl.001",
+  "root.ctrl.002"
+ ],
+ "tip_control": "root.ctrl.002",
+ "bendy_tip_follow": 1.0,
+ "bendy_tip_mean_move_m": 0.2096341466097377,
+ "offset_m": 0.21153153777122494,
+ "far_vertices_moved": 0
+}

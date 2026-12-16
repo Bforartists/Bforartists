@@ -1,0 +1,35 @@
+{
+ "register_twice": true,
+ "tentacle": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 0.4786875999998301,
+  "changed_by_run": true,
+  "second_run": "refused: Error: tentacle already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ },
+ "tree_bare_shells": {
+  "run": [
+   "FINISHED"
+  ],
+  "time_operator_s": 2.494167999997444,
+  "changed_by_run": true,
+  "second_run": "refused: Error: tree_bare_shells_trunk already has a Quick Rig. Remove it first.",
+  "second_run_changed_scene": false,
+  "undo_restores_exactly": true,
+  "redo_restores_exactly": true,
+  "remove": [
+   "FINISHED"
+  ],
+  "remove_restores_exactly": true,
+  "undo_remove_restores_rig": true
+ }
+}
