@@ -65,6 +65,6 @@ Data the kit writes on a part it made: `bfa_rigging_part` (the contract, JSON) a
 Data the kit writes on a rig it built: custom properties with the prefix `bfa_rigging_` on each part's bone collection (anchors, options, recipe, guess) and `bfa_rigging_kit` on the
 armature data, next to the rig description of #7179 (`bfa_rig_*`).
 
-**In this research branch `parts.blend` is not included** (no Blender files are published with research records). Without it the shelf has no tiles for the three shipped parts; parts made from an armature work. Make it once with `_misc/spikes/7324-rig-kit-part-edit/tools/make_parts.py` (headless, add `-- <this folder>` as the output folder; the script expects a copy of this add-on folder next to its `tools` folder).
+`parts.blend` holds only the three asset armatures, no workspaces and no local paths. After running `_misc/spikes/7324-rig-kit-part-edit/tools/make_parts.py`, write it again with `bpy.data.libraries.write` from just those three objects: a normal save stores the paths of the computer it was made on.
 
 The add-on is off by default: switch it on in Preferences > Add-ons ("Rigging Kit (prototype)").
