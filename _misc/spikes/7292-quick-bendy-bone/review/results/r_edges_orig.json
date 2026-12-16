@@ -1,0 +1,274 @@
+{
+ "addon": "orig",
+ "addon_file": "<work>\\wp_l_quickrig\\7292_bendy\\bfa_quick_bendy\\__init__.py",
+ "E1": {
+  "segments_before": {
+   "Snake.bendy.001": 11,
+   "Snake.bendy.002": 11,
+   "Snake.bendy.003": 11
+  },
+  "slider_segments_value": 8,
+  "segments_after_moving_ease_in": {
+   "Snake.bendy.001": 8,
+   "Snake.bendy.002": 8,
+   "Snake.bendy.003": 8
+  },
+  "overwritten": [
+   "Snake.bendy.001",
+   "Snake.bendy.002",
+   "Snake.bendy.003"
+  ]
+ },
+ "E2": {
+  "rotated 30/20/45 deg, scale 1.5": {
+   "result": "{'FINISHED'}",
+   "rest_move_m": 2.384185791015625e-07,
+   "controls": 7,
+   "control_head_to_nearest_joint_max_m": 0.0,
+   "segments": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "scale 0.4 x, 1 y, 2 z (non-uniform)": {
+   "result": "{'FINISHED'}",
+   "rest_move_m": 2.384185791015625e-07,
+   "controls": 7,
+   "control_head_to_nearest_joint_max_m": 0.0,
+   "segments": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "untransformed segments": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ]
+ },
+ "E3": {
+  "twist 150 deg along the chain, PER_BONE": {
+   "rest_move_m": 7.152557373046875e-07,
+   "centre_line_to_plain_mean_mm": 5.713888550526806,
+   "centre_line_to_plain_max_mm": 11.294610694005096,
+   "max_section_angle_deg": 1.7985271013250057,
+   "max_vertex_to_plain_mm": 11.31787140752858
+  },
+  "twist 150 deg along the chain, COUNT": {
+   "rest_move_m": 2.384185791015625e-07,
+   "centre_line_to_plain_mean_mm": 5.064134085536054,
+   "centre_line_to_plain_max_mm": 11.191725828572077,
+   "max_section_angle_deg": 1.4879884011707019,
+   "max_vertex_to_plain_mm": 12.42479335724869
+  },
+  "twist 180 deg, PER_BONE": {
+   "rest_move_m": 4.76837158203125e-07,
+   "centre_line_to_plain_mean_mm": 5.713944166443955,
+   "centre_line_to_plain_max_mm": 11.294623748524586,
+   "max_section_angle_deg": 1.7985255273983898,
+   "max_vertex_to_plain_mm": 11.31794640105141
+  },
+  "twist 180 deg, COUNT": {
+   "rest_move_m": 2.384185791015625e-07,
+   "centre_line_to_plain_mean_mm": 5.064123557350073,
+   "centre_line_to_plain_max_mm": 11.191725828558999,
+   "max_section_angle_deg": 1.487998065070156,
+   "max_vertex_to_plain_mm": 12.424793356663331
+  }
+ },
+ "E4": {
+  "fcurve_paths_before": [
+   "pose.bones[\"Tail.003\"].rotation_euler",
+   "pose.bones[\"Tail.004\"].rotation_euler"
+  ],
+  "fcurve_paths_after": [
+   "pose.bones[\"Tail.003\"].rotation_euler",
+   "pose.bones[\"Tail.004\"].rotation_euler"
+  ],
+  "paths_to_missing_bones": [
+   "pose.bones[\"Tail.003\"].rotation_euler",
+   "pose.bones[\"Tail.004\"].rotation_euler"
+  ],
+  "mesh_at_frame20_difference_to_keyed_pose_m": 1.6853272817963074
+ },
+ "E5": {
+  "AUTO": {
+   "result": "{'FINISHED'}",
+   "bones_after_first": 7,
+   "cons_after_first": 3,
+   "bones_after_second": 9,
+   "cons_after_second": 4,
+   "controls_with_bendy_flag": []
+  },
+  "CONVERT": {
+   "result": "{'FINISHED'}",
+   "bones_after_first": 7,
+   "cons_after_first": 3,
+   "bones_after_second": 49,
+   "cons_after_second": 21,
+   "controls_with_bendy_flag": []
+  }
+ },
+ "E6": {
+  "result": "{'FINISHED'}",
+  "rest_move_m": 1.1920928955078125e-07,
+  "bones": [
+   "Tail.001",
+   "Tail.002",
+   "Tail.005",
+   "Tail.006",
+   "Tail.bendy",
+   "Tail.ctrl.001",
+   "Tail.ctrl.002"
+  ],
+  "tail005_parent": "Tail.ctrl.002",
+  "tail005_head_moved_m": 0.0,
+  "first_control_parent": [
+   "Tail.002"
+  ],
+  "unit_head_to_tail002_tail_m": 0.0,
+  "groups": [
+   "Tail.001",
+   "Tail.002",
+   "Tail.005",
+   "Tail.006",
+   "Tail.bendy"
+  ]
+ },
+ "E7": {
+  "r1": "{'FINISHED'}",
+  "after_first": {
+   "mode": "POSE",
+   "bones": 9,
+   "active": "Tail.ctrl.002",
+   "new": [
+    [
+     "Tail.ctrl.001",
+     "Tail.004",
+     false
+    ],
+    [
+     "Tail.ctrl.002",
+     "Tail.ctrl.001",
+     false
+    ],
+    [
+     "Tail.bendy",
+     "Tail.ctrl.001",
+     false
+    ]
+   ]
+  },
+  "r2": "{'FINISHED'}",
+  "after_second": {
+   "mode": "POSE",
+   "bones": 11,
+   "active": "Tail.ctrl.003",
+   "bendy": [
+    [
+     "Tail.bendy.001",
+     "Tail.ctrl.002",
+     "Tail.ctrl.003"
+    ],
+    [
+     "Tail.bendy",
+     "Tail.ctrl.001",
+     "Tail.ctrl.002"
+    ]
+   ]
+  }
+ },
+ "E8": {
+  "middle shared control only": {
+   "selected": "Tail.ctrl.002",
+   "result": "{'FINISHED'}",
+   "bones": [
+    "Tail",
+    "Tail.001",
+    "Tail.bendy.003",
+    "Tail.ctrl.003",
+    "Tail.ctrl.004"
+   ],
+   "bendy_left": 1,
+   "rest_move_m": 2.384185791015625e-07,
+   "groups": [
+    "Tail",
+    "Tail.001",
+    "Tail.bendy.003"
+   ]
+  },
+  "root control only": {
+   "selected": "Tail.ctrl.001",
+   "result": "{'FINISHED'}",
+   "bones": [
+    "Tail",
+    "Tail.bendy.002",
+    "Tail.bendy.003",
+    "Tail.ctrl.002",
+    "Tail.ctrl.003",
+    "Tail.ctrl.004"
+   ],
+   "bendy_left": 2,
+   "rest_move_m": 2.384185791015625e-07,
+   "groups": [
+    "Tail",
+    "Tail.bendy.002",
+    "Tail.bendy.003"
+   ]
+  }
+ },
+ "E9": {
+  "result": "{'FINISHED'}",
+  "pose_selected": [
+   "Tail.005",
+   "Tail.006"
+  ],
+  "plain_bones_left": [
+   "Tail.002",
+   "Tail.003",
+   "Tail.004"
+  ],
+  "bendy": 3
+ },
+ "E10": {
+  "0.25": [
+   12,
+   5,
+   2,
+   2,
+   8
+  ],
+  "0.5": [
+   25,
+   10,
+   5,
+   2,
+   8
+  ],
+  "1.0": [
+   32,
+   20,
+   10,
+   4,
+   8
+  ],
+  "3.0": [
+   32,
+   32,
+   30,
+   12,
+   8
+  ]
+ }
+}

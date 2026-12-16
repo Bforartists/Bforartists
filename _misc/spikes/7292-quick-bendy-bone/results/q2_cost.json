@@ -1,0 +1,131 @@
+[
+ {
+  "kind": "plain chain",
+  "units": 1,
+  "segments": 1,
+  "bones": 1,
+  "median_ms": 0.17570000272826292,
+  "min_ms": 0.14080000255489722,
+  "max_ms": 0.4026000024168752,
+  "mesh_moved_m": 0.09694043546915056
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 1,
+  "segments": 8,
+  "bones": 3,
+  "median_ms": 0.2657000004546717,
+  "min_ms": 0.2029999959631823,
+  "max_ms": 0.5393000028561801,
+  "mesh_moved_m": 0.1459263563156128
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 1,
+  "segments": 16,
+  "bones": 3,
+  "median_ms": 0.3099000023212284,
+  "min_ms": 0.2161999946110882,
+  "max_ms": 0.45870000030845404,
+  "mesh_moved_m": 0.1459263563156128
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 1,
+  "segments": 32,
+  "bones": 3,
+  "median_ms": 0.31385000329464674,
+  "min_ms": 0.23330000112764537,
+  "max_ms": 0.4945999971823767,
+  "mesh_moved_m": 0.1459263563156128
+ },
+ {
+  "kind": "plain chain",
+  "units": 10,
+  "segments": 1,
+  "bones": 10,
+  "median_ms": 0.2091999995172955,
+  "min_ms": 0.1588000013725832,
+  "max_ms": 0.44520000665215775,
+  "mesh_moved_m": 0.2499023675918579
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 10,
+  "segments": 8,
+  "bones": 21,
+  "median_ms": 0.4593500016198959,
+  "min_ms": 0.3468000068096444,
+  "max_ms": 2.10019999940414,
+  "mesh_moved_m": 0.26912474632263184
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 10,
+  "segments": 16,
+  "bones": 21,
+  "median_ms": 0.4830000034417026,
+  "min_ms": 0.3907999998773448,
+  "max_ms": 0.6716999996569939,
+  "mesh_moved_m": 0.26912474632263184
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 10,
+  "segments": 32,
+  "bones": 21,
+  "median_ms": 0.8409499969275203,
+  "min_ms": 0.5538999976124614,
+  "max_ms": 2.631199997267686,
+  "mesh_moved_m": 0.26912474632263184
+ },
+ {
+  "kind": "plain chain",
+  "units": 50,
+  "segments": 1,
+  "bones": 50,
+  "median_ms": 0.29924999762442894,
+  "min_ms": 0.2269000033265911,
+  "max_ms": 0.581599997531157,
+  "mesh_moved_m": 0.6999509558081627
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 50,
+  "segments": 8,
+  "bones": 101,
+  "median_ms": 0.6977500015636906,
+  "min_ms": 0.5700999972759746,
+  "max_ms": 2.0473999975365587,
+  "mesh_moved_m": 0.38408204913139343
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 50,
+  "segments": 16,
+  "bones": 101,
+  "median_ms": 0.6923000037204474,
+  "min_ms": 0.5037000009906478,
+  "max_ms": 1.2750000023515895,
+  "mesh_moved_m": 0.38408204913139343
+ },
+ {
+  "kind": "bendy with controls",
+  "units": 50,
+  "segments": 32,
+  "bones": 101,
+  "median_ms": 0.7213999997475185,
+  "min_ms": 0.610800001595635,
+  "max_ms": 1.3723999945796095,
+  "mesh_moved_m": 0.38408204913139343
+ },
+ {
+  "kind": "bendy with controls, Armature modifier off",
+  "units": 50,
+  "segments": 32,
+  "bones": 101,
+  "median_ms": 0.3249000037612859,
+  "min_ms": 0.2649999951245263,
+  "max_ms": 0.5985000025248155
+ }
+]

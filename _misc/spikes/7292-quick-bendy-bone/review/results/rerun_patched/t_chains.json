@@ -1,0 +1,194 @@
+{
+ "arms one unit per arm": {
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "L": [
+   "upper_arm.bendy",
+   "upper_arm.ctrl.001",
+   "upper_arm.ctrl.002"
+  ],
+  "R": [
+   "upper_arm.bendy",
+   "upper_arm.ctrl.001",
+   "upper_arm.ctrl.002"
+  ],
+  "max_mirror_error_m": 0.0,
+  "mismatches": [],
+  "rest_disp_m": 2.384185791015625e-07,
+  "chest_parent_of_first_ctrl_L": [
+   "chest"
+  ],
+  "groups_L": [
+   "chest",
+   "upper_arm.bendy.L"
+  ],
+  "groups_R": [
+   "chest",
+   "upper_arm.bendy.R"
+  ]
+ },
+ "arms per bone": {
+  "result": "{'FINISHED'}",
+  "bones": 15,
+  "L": [
+   "forearm.bendy",
+   "hand.bendy",
+   "upper_arm.bendy",
+   "upper_arm.ctrl.001",
+   "upper_arm.ctrl.002",
+   "upper_arm.ctrl.003",
+   "upper_arm.ctrl.004"
+  ],
+  "R": [
+   "forearm.bendy",
+   "hand.bendy",
+   "upper_arm.bendy",
+   "upper_arm.ctrl.001",
+   "upper_arm.ctrl.002",
+   "upper_arm.ctrl.003",
+   "upper_arm.ctrl.004"
+  ],
+  "max_mirror_error_m": 0.0,
+  "mismatches": [],
+  "rest_disp_m": 3.5762786865234375e-07,
+  "chest_parent_of_first_ctrl_L": [
+   "chest"
+  ],
+  "groups_L": [
+   "chest",
+   "upper_arm.bendy.L",
+   "forearm.bendy.L",
+   "hand.bendy.L"
+  ],
+  "groups_R": [
+   "chest",
+   "upper_arm.bendy.R",
+   "forearm.bendy.R",
+   "hand.bendy.R"
+  ]
+ },
+ "arms 2 units": {
+  "result": "{'FINISHED'}",
+  "bones": 11,
+  "L": [
+   "upper_arm.bendy.001",
+   "upper_arm.bendy.002",
+   "upper_arm.ctrl.001",
+   "upper_arm.ctrl.002",
+   "upper_arm.ctrl.003"
+  ],
+  "R": [
+   "upper_arm.bendy.001",
+   "upper_arm.bendy.002",
+   "upper_arm.ctrl.001",
+   "upper_arm.ctrl.002",
+   "upper_arm.ctrl.003"
+  ],
+  "max_mirror_error_m": 0.0,
+  "mismatches": [],
+  "rest_disp_m": 4.76837158203125e-07,
+  "chest_parent_of_first_ctrl_L": [
+   "chest"
+  ],
+  "groups_L": [
+   "chest",
+   "upper_arm.bendy.001.L",
+   "upper_arm.bendy.002.L"
+  ],
+  "groups_R": [
+   "chest",
+   "upper_arm.bendy.001.R",
+   "upper_arm.bendy.002.R"
+  ]
+ },
+ "branch trunk+branch selected, one unit each": {
+  "result": "{'FINISHED'}",
+  "bones": [
+   "Branch.bendy",
+   "Branch.ctrl.001",
+   "Branch.ctrl.002",
+   "Trunk.bendy",
+   "Trunk.ctrl.001",
+   "Trunk.ctrl.002"
+  ],
+  "rest_disp_m": 4.76837158203125e-07,
+  "branch_first_control_parent": "Trunk.bendy",
+  "branch_first_control_head": [
+   0.0,
+   0.0,
+   1.5
+  ]
+ },
+ "branch trunk+branch selected, per bone": {
+  "result": "{'FINISHED'}",
+  "bones": [
+   "Branch.bendy",
+   "Branch.bendy.001",
+   "Branch.bendy.002",
+   "Branch.ctrl.001",
+   "Branch.ctrl.002",
+   "Branch.ctrl.003",
+   "Branch.ctrl.004",
+   "Trunk.bendy",
+   "Trunk.bendy.001",
+   "Trunk.bendy.002",
+   "Trunk.bendy.003",
+   "Trunk.bendy.004",
+   "Trunk.bendy.005",
+   "Trunk.ctrl.001",
+   "Trunk.ctrl.002",
+   "Trunk.ctrl.003",
+   "Trunk.ctrl.004",
+   "Trunk.ctrl.005",
+   "Trunk.ctrl.006",
+   "Trunk.ctrl.007"
+  ],
+  "rest_disp_m": 4.76837158203125e-07,
+  "branch_first_control_parent": "Trunk.ctrl.004",
+  "branch_first_control_head": [
+   0.0,
+   0.0,
+   1.5
+  ]
+ },
+ "branch only trunk selected (branch hangs on it)": {
+  "result": "{'FINISHED'}",
+  "bones": [
+   "Branch.001",
+   "Branch.002",
+   "Branch.003",
+   "Trunk.bendy",
+   "Trunk.ctrl.001",
+   "Trunk.ctrl.002"
+  ],
+  "rest_disp_m": 2.384185791015625e-07,
+  "Branch.001_parent": "Trunk.bendy",
+  "Branch.001_connected": false,
+  "Branch.001_head_moved_m": 0.0
+ },
+ "branch only trunk selected, per bone": {
+  "result": "{'FINISHED'}",
+  "bones": [
+   "Branch.001",
+   "Branch.002",
+   "Branch.003",
+   "Trunk.bendy",
+   "Trunk.bendy.001",
+   "Trunk.bendy.002",
+   "Trunk.bendy.003",
+   "Trunk.bendy.004",
+   "Trunk.bendy.005",
+   "Trunk.ctrl.001",
+   "Trunk.ctrl.002",
+   "Trunk.ctrl.003",
+   "Trunk.ctrl.004",
+   "Trunk.ctrl.005",
+   "Trunk.ctrl.006",
+   "Trunk.ctrl.007"
+  ],
+  "rest_disp_m": 2.384185791015625e-07,
+  "Branch.001_parent": "Trunk.ctrl.004",
+  "Branch.001_connected": false,
+  "Branch.001_head_moved_m": 0.0
+ }
+}

@@ -1,0 +1,918 @@
+[
+ {
+  "fixture": "straight6",
+  "label": "straight6 1 unit",
+  "cfg": {
+   "units": "ALL"
+  },
+  "result": "{'FINISHED'}",
+  "bones": 3,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 0.8482269838721264,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": null,
+  "bendy_max_elsewhere_deg": 0.8482269838721264,
+  "centre_dev_mean_m": 0.036673075422652815,
+  "centre_dev_max_m": 0.06517221328282302,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 0.46854515404602576,
+   "near_borders_deg": null,
+   "elsewhere_deg": 0.46854515404602576,
+   "tip_move_m": 0.3306922932366923
+  },
+  "continuity": []
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 3 units",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.487993119531194,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.460865516397431,
+  "bendy_max_elsewhere_deg": 1.487993119531194,
+  "centre_dev_mean_m": 0.005064185172313478,
+  "centre_dev_max_m": 0.011191832053169152,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 3.9467098800088674,
+   "near_borders_deg": 3.9467098800088674,
+   "elsewhere_deg": 3.898178678448579,
+   "tip_move_m": 0.33069229128195265
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.884864366154897e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.443364212118896,
+    "max_segment_dir_change_inside_deg": 2.7021154700976626
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.443364212118896,
+    "max_segment_dir_change_inside_deg": 2.702043112781143
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 per bone",
+  "cfg": {
+   "units": "PER_BONE"
+  },
+  "result": "{'FINISHED'}",
+  "bones": 13,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.798546545111729,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.798546545111729,
+  "bendy_max_elsewhere_deg": 1.4052002674419004,
+  "centre_dev_mean_m": 0.005713971724143114,
+  "centre_dev_max_m": 0.011294561980263903,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 14.102952797654817,
+   "near_borders_deg": 14.102952797654817,
+   "elsewhere_deg": 13.397146965202982,
+   "tip_move_m": 0.33069232162150275
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.800440952398462,
+    "max_segment_dir_change_inside_deg": 2.802816577569157
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.999977786392464,
+    "max_segment_dir_change_inside_deg": 2.0000757569183714
+   },
+   {
+    "pos_gap_m": 1.3328003749250113e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.999977786392464,
+    "max_segment_dir_change_inside_deg": 2.0000757569183714
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.0000757569183714,
+    "max_segment_dir_change_inside_deg": 2.0000757569183714
+   },
+   {
+    "pos_gap_m": 1.1920928955078125e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.8002313509683074,
+    "max_segment_dir_change_inside_deg": 2.8028863735647382
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 3 units seg8",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "segments_mode": "FIXED",
+   "segments": 8
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.5294727453487718,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.4431297737837188,
+  "bendy_max_elsewhere_deg": 1.5294727453487718,
+  "centre_dev_mean_m": 0.005115522847892394,
+  "centre_dev_max_m": 0.011250781306436785,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 3.928388903895218,
+   "near_borders_deg": 3.844986350863101,
+   "elsewhere_deg": 3.928388903895218,
+   "tip_move_m": 0.33069229128195265
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.884864366154897e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 3.040021150037472,
+    "max_segment_dir_change_inside_deg": 3.287237712611968
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 3.039956903570592,
+    "max_segment_dir_change_inside_deg": 3.287297476767206
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 3 units seg4",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "segments_mode": "FIXED",
+   "segments": 4
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.4677531736246667,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.350285349944462,
+  "bendy_max_elsewhere_deg": 1.4677531736246667,
+  "centre_dev_mean_m": 0.005767248807955952,
+  "centre_dev_max_m": 0.01222406416454646,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 3.6007588112791336,
+   "near_borders_deg": 3.2827118158502886,
+   "elsewhere_deg": 3.6007588112791336,
+   "tip_move_m": 0.33069229128195265
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.884864366154897e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 5.933659820217347,
+    "max_segment_dir_change_inside_deg": 5.638993079705126
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 5.933659820217347,
+    "max_segment_dir_change_inside_deg": 5.638993079705126
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 3 units seg16",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "segments_mode": "FIXED",
+   "segments": 16
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.5083439253587307,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.452673313123371,
+  "bendy_max_elsewhere_deg": 1.5083439253587307,
+  "centre_dev_mean_m": 0.004975693536336383,
+  "centre_dev_max_m": 0.010988468820989687,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 4.046426238923917,
+   "near_borders_deg": 3.8893121929326933,
+   "elsewhere_deg": 4.046426238923917,
+   "tip_move_m": 0.33069229128195265
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.884864366154897e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.5376062095377467,
+    "max_segment_dir_change_inside_deg": 1.7547968336340434
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.5376062095377467,
+    "max_segment_dir_change_inside_deg": 1.7549083578165852
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 2 units",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 2
+  },
+  "result": "{'FINISHED'}",
+  "bones": 5,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.3924406965914133,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.3924113527959312,
+  "bendy_max_elsewhere_deg": 1.3924406965914133,
+  "centre_dev_mean_m": 0.006972184019103432,
+  "centre_dev_max_m": 0.019240004163847482,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 1.8241537881566559,
+   "near_borders_deg": 1.8241537881566559,
+   "elsewhere_deg": 1.8036103714518306,
+   "tip_move_m": 0.3306922641990991
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.3328003749250113e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.5914811331388536,
+    "max_segment_dir_change_inside_deg": 2.5227431765489032
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 1 unit, Follow Chain Curve off",
+  "cfg": {
+   "units": "ALL",
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 3,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 0.8482269838721264,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": null,
+  "bendy_max_elsewhere_deg": 0.8482269838721264,
+  "centre_dev_mean_m": 0.036673075422652815,
+  "centre_dev_max_m": 0.06517221328282302,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 0.46854515404602576,
+   "near_borders_deg": null,
+   "elsewhere_deg": 0.46854515404602576,
+   "tip_move_m": 0.3306922932366923
+  },
+  "continuity": []
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 2 units, Follow Chain Curve off",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 2,
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 5,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.3924406965914133,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.3924113527959312,
+  "bendy_max_elsewhere_deg": 1.3924406965914133,
+  "centre_dev_mean_m": 0.006972184019103432,
+  "centre_dev_max_m": 0.019240004163847482,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 1.8241537881566559,
+   "near_borders_deg": 1.8241537881566559,
+   "elsewhere_deg": 1.8036103714518306,
+   "tip_move_m": 0.3306922641990991
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.3328003749250113e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.5914811331388536,
+    "max_segment_dir_change_inside_deg": 2.5227431765489032
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 3 units, Follow Chain Curve off",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.487993119531194,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.460865516397431,
+  "bendy_max_elsewhere_deg": 1.487993119531194,
+  "centre_dev_mean_m": 0.005064185172313478,
+  "centre_dev_max_m": 0.011191832053169152,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 3.9467098800088674,
+   "near_borders_deg": 3.9467098800088674,
+   "elsewhere_deg": 3.898178678448579,
+   "tip_move_m": 0.33069229128195265
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.884864366154897e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.443364212118896,
+    "max_segment_dir_change_inside_deg": 2.7021154700976626
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.443364212118896,
+    "max_segment_dir_change_inside_deg": 2.702043112781143
+   }
+  ]
+ },
+ {
+  "fixture": "straight6",
+  "label": "straight6 per bone, Follow Chain Curve off",
+  "cfg": {
+   "units": "PER_BONE",
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 13,
+  "plain_max_angle_deg": 4.543430935129473,
+  "bendy_max_angle_deg": 1.798546545111729,
+  "ideal_per_section_deg": 1.0169491525423728,
+  "bendy_max_near_borders_deg": 1.798546545111729,
+  "bendy_max_elsewhere_deg": 1.4052002674419004,
+  "centre_dev_mean_m": 0.005713971724143114,
+  "centre_dev_max_m": 0.011294561980263903,
+  "rest_max_angle_deg": 0.0,
+  "tail_only_pose": {
+   "max_angle_deg": 14.102952797654817,
+   "near_borders_deg": 14.102952797654817,
+   "elsewhere_deg": 13.397146965202982,
+   "tip_move_m": 0.33069232162150275
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.800440952398462,
+    "max_segment_dir_change_inside_deg": 2.802816577569157
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.999977786392464,
+    "max_segment_dir_change_inside_deg": 2.0000757569183714
+   },
+   {
+    "pos_gap_m": 1.3328003749250113e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.999977786392464,
+    "max_segment_dir_change_inside_deg": 2.0000757569183714
+   },
+   {
+    "pos_gap_m": 0.0,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.0000757569183714,
+    "max_segment_dir_change_inside_deg": 2.0000757569183714
+   },
+   {
+    "pos_gap_m": 1.1920928955078125e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.8002313509683074,
+    "max_segment_dir_change_inside_deg": 2.8028863735647382
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 1 unit",
+  "cfg": {
+   "units": "ALL"
+  },
+  "result": "{'FINISHED'}",
+  "bones": 3,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 4.522536609607043,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": null,
+  "bendy_max_elsewhere_deg": 4.522536609607043,
+  "centre_dev_mean_m": 0.02161169193840439,
+  "centre_dev_max_m": 0.0657667520599226,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 2.2843344687918896,
+   "near_borders_deg": null,
+   "elsewhere_deg": 2.2843344687918896,
+   "tip_move_m": 0.33786603735146764
+  },
+  "continuity": []
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 3 units",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 3.127411853792648,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 2.305590869413065,
+  "bendy_max_elsewhere_deg": 3.127411853792648,
+  "centre_dev_mean_m": 0.003143914922328997,
+  "centre_dev_max_m": 0.008670799535005075,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 4.229283540627399,
+   "near_borders_deg": 3.352693588769527,
+   "elsewhere_deg": 4.229283540627399,
+   "tip_move_m": 0.3323020674370767
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 7.10086779185033e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 5.468484237264928,
+    "max_segment_dir_change_inside_deg": 7.253471360804074
+   },
+   {
+    "pos_gap_m": 3.754660490374591e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 9.11296218780972,
+    "max_segment_dir_change_inside_deg": 10.852951171323175
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 per bone",
+  "cfg": {
+   "units": "PER_BONE"
+  },
+  "result": "{'FINISHED'}",
+  "bones": 25,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 2.9478845704789323,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 2.9478845704789323,
+  "bendy_max_elsewhere_deg": 2.9403115570689944,
+  "centre_dev_mean_m": 0.0015831558981793383,
+  "centre_dev_max_m": 0.0031665988143552417,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 18.67976963284,
+   "near_borders_deg": 16.73566167163732,
+   "elsewhere_deg": 18.67976963284,
+   "tip_move_m": 0.33230269892946024
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 2.121376895660681e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 0.16902046151073055,
+    "max_segment_dir_change_inside_deg": 3.873986820809206
+   },
+   {
+    "pos_gap_m": 4.2160312107551084e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 4.2327655588525746,
+    "max_segment_dir_change_inside_deg": 6.036860136594831
+   },
+   {
+    "pos_gap_m": 6.671296983244379e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 7.465793767569444,
+    "max_segment_dir_change_inside_deg": 6.036892579993388
+   },
+   {
+    "pos_gap_m": 6.16751094639767e-11,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 4.2327655588525746,
+    "max_segment_dir_change_inside_deg": 6.036892579993388
+   },
+   {
+    "pos_gap_m": 4.332647954534432e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 0.3856295456920109,
+    "max_segment_dir_change_inside_deg": 3.874037620341158
+   },
+   {
+    "pos_gap_m": 1.1922340361980444e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.6702323682418214,
+    "max_segment_dir_change_inside_deg": 4.005310441094218
+   },
+   {
+    "pos_gap_m": 2.7467343807063446e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 3.7303513576584226,
+    "max_segment_dir_change_inside_deg": 7.2164295373878025
+   },
+   {
+    "pos_gap_m": 8.786802366758826e-10,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 7.57227470918265,
+    "max_segment_dir_change_inside_deg": 9.382676112849767
+   },
+   {
+    "pos_gap_m": 8.881784197001252e-16,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 10.78622022313215,
+    "max_segment_dir_change_inside_deg": 9.382717947758433
+   },
+   {
+    "pos_gap_m": 7.519442709337062e-10,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 7.57240448277688,
+    "max_segment_dir_change_inside_deg": 9.382717947758433
+   },
+   {
+    "pos_gap_m": 1.8390267471287176e-10,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 4.28838677747175,
+    "max_segment_dir_change_inside_deg": 7.216239145864688
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 3 units seg8",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "segments_mode": "FIXED",
+   "segments": 8
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 3.128844004022969,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 2.333891865492679,
+  "bendy_max_elsewhere_deg": 3.128844004022969,
+  "centre_dev_mean_m": 0.003154569783671607,
+  "centre_dev_max_m": 0.008738579386062949,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 4.022699974491539,
+   "near_borders_deg": 3.39203203126866,
+   "elsewhere_deg": 4.022699974491539,
+   "tip_move_m": 0.3323020674370767
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 7.10086779185033e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 7.3900580687314035,
+    "max_segment_dir_change_inside_deg": 9.398374448883395
+   },
+   {
+    "pos_gap_m": 3.754660490374591e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 12.534744381787183,
+    "max_segment_dir_change_inside_deg": 14.91104915630466
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 3 units seg4",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "segments_mode": "FIXED",
+   "segments": 4
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 3.06657273276516,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 2.391363858474597,
+  "bendy_max_elsewhere_deg": 3.06657273276516,
+  "centre_dev_mean_m": 0.0033955929109337943,
+  "centre_dev_max_m": 0.008675305810125284,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 4.077214102057614,
+   "near_borders_deg": 3.287811571598053,
+   "elsewhere_deg": 4.077214102057614,
+   "tip_move_m": 0.3326149446941326
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 7.10086779185033e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 13.766896847679144,
+    "max_segment_dir_change_inside_deg": 14.897067759073643
+   },
+   {
+    "pos_gap_m": 3.754660490374591e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 24.68981391553899,
+    "max_segment_dir_change_inside_deg": 26.604413270089236
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 3 units seg16",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "segments_mode": "FIXED",
+   "segments": 16
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 3.1300790684162902,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 2.2778650784036003,
+  "bendy_max_elsewhere_deg": 3.1300790684162902,
+  "centre_dev_mean_m": 0.0031514725479806853,
+  "centre_dev_max_m": 0.008765921180902688,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 4.198833918305742,
+   "near_borders_deg": 3.281668617155378,
+   "elsewhere_deg": 4.198833918305742,
+   "tip_move_m": 0.3323020674370767
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 7.10086779185033e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 3.8114099082940185,
+    "max_segment_dir_change_inside_deg": 5.192634667916092
+   },
+   {
+    "pos_gap_m": 3.754660490374591e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 6.252694114367234,
+    "max_segment_dir_change_inside_deg": 7.544650009084534
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 2 units",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 2
+  },
+  "result": "{'FINISHED'}",
+  "bones": 5,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 3.2326128832758534,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 0.4869887669146855,
+  "bendy_max_elsewhere_deg": 3.2326128832758534,
+  "centre_dev_mean_m": 0.008390775467145716,
+  "centre_dev_max_m": 0.024115100864157118,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 2.5677763553427186,
+   "near_borders_deg": 0.6409713642838577,
+   "elsewhere_deg": 2.5677763553427186,
+   "tip_move_m": 0.33230230663836463
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.3344515439011952e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 0.9491510481518867,
+    "max_segment_dir_change_inside_deg": 12.019261467389859
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 1 unit, Follow Chain Curve off",
+  "cfg": {
+   "units": "ALL",
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 3,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 3.2165634086391757,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": null,
+  "bendy_max_elsewhere_deg": 3.2165634086391757,
+  "centre_dev_mean_m": 0.07825344899028636,
+  "centre_dev_max_m": 0.14520461902553525,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 2.3549285592418014,
+   "near_borders_deg": null,
+   "elsewhere_deg": 2.3549285592418014,
+   "tip_move_m": 0.3740464339047155
+  },
+  "continuity": []
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 2 units, Follow Chain Curve off",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 2,
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 5,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 2.918474440945426,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 0.714612647889537,
+  "bendy_max_elsewhere_deg": 2.918474440945426,
+  "centre_dev_mean_m": 0.007972335293986227,
+  "centre_dev_max_m": 0.015123070294520095,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 2.475694707992706,
+   "near_borders_deg": 0.9655850019237798,
+   "elsewhere_deg": 2.475694707992706,
+   "tip_move_m": 0.3323021476916547
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 1.3344515439011952e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 2.1273448061573346,
+    "max_segment_dir_change_inside_deg": 6.962269233748342
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 3 units, Follow Chain Curve off",
+  "cfg": {
+   "units": "COUNT",
+   "unit_count": 3,
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 7,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 3.127411853792648,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 2.305590869413065,
+  "bendy_max_elsewhere_deg": 3.127411853792648,
+  "centre_dev_mean_m": 0.003143914922328997,
+  "centre_dev_max_m": 0.008670799535005075,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 4.229283540627399,
+   "near_borders_deg": 3.352693588769527,
+   "elsewhere_deg": 4.229283540627399,
+   "tip_move_m": 0.3323020674370767
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 7.10086779185033e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 5.468484237264928,
+    "max_segment_dir_change_inside_deg": 7.253471360804074
+   },
+   {
+    "pos_gap_m": 3.754660490374591e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 9.11296218780972,
+    "max_segment_dir_change_inside_deg": 10.852951171323175
+   }
+  ]
+ },
+ {
+  "fixture": "s12",
+  "label": "s12 per bone, Follow Chain Curve off",
+  "cfg": {
+   "units": "PER_BONE",
+   "fit_curve": false
+  },
+  "result": "{'FINISHED'}",
+  "bones": 25,
+  "plain_max_angle_deg": 3.6699500825063183,
+  "bendy_max_angle_deg": 2.9478845704789323,
+  "ideal_per_section_deg": 0.5042016806722689,
+  "bendy_max_near_borders_deg": 2.9478845704789323,
+  "bendy_max_elsewhere_deg": 2.9403115570689944,
+  "centre_dev_mean_m": 0.0015831558981793383,
+  "centre_dev_max_m": 0.0031665988143552417,
+  "rest_max_angle_deg": 2.4757838050509373,
+  "tail_only_pose": {
+   "max_angle_deg": 18.67976963284,
+   "near_borders_deg": 16.73566167163732,
+   "elsewhere_deg": 18.67976963284,
+   "tip_move_m": 0.33230269892946024
+  },
+  "continuity": [
+   {
+    "pos_gap_m": 2.121376895660681e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 0.16902046151073055,
+    "max_segment_dir_change_inside_deg": 3.873986820809206
+   },
+   {
+    "pos_gap_m": 4.2160312107551084e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 4.2327655588525746,
+    "max_segment_dir_change_inside_deg": 6.036860136594831
+   },
+   {
+    "pos_gap_m": 6.671296983244379e-08,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 7.465793767569444,
+    "max_segment_dir_change_inside_deg": 6.036892579993388
+   },
+   {
+    "pos_gap_m": 6.16751094639767e-11,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 4.2327655588525746,
+    "max_segment_dir_change_inside_deg": 6.036892579993388
+   },
+   {
+    "pos_gap_m": 4.332647954534432e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 0.3856295456920109,
+    "max_segment_dir_change_inside_deg": 3.874037620341158
+   },
+   {
+    "pos_gap_m": 1.1922340361980444e-07,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 1.6702323682418214,
+    "max_segment_dir_change_inside_deg": 4.005310441094218
+   },
+   {
+    "pos_gap_m": 2.7467343807063446e-09,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 3.7303513576584226,
+    "max_segment_dir_change_inside_deg": 7.2164295373878025
+   },
+   {
+    "pos_gap_m": 8.786802366758826e-10,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 7.57227470918265,
+    "max_segment_dir_change_inside_deg": 9.382676112849767
+   },
+   {
+    "pos_gap_m": 8.881784197001252e-16,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 10.78622022313215,
+    "max_segment_dir_change_inside_deg": 9.382717947758433
+   },
+   {
+    "pos_gap_m": 7.519442709337062e-10,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 7.57240448277688,
+    "max_segment_dir_change_inside_deg": 9.382717947758433
+   },
+   {
+    "pos_gap_m": 1.8390267471287176e-10,
+    "frame_y_angle_deg": 0.0,
+    "segment_dir_change_across_deg": 4.28838677747175,
+    "max_segment_dir_change_inside_deg": 7.216239145864688
+   }
+  ]
+ }
+]

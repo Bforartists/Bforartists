@@ -1,0 +1,1063 @@
+[
+ {
+  "label": "straight6 XYZ",
+  "fix": "straight6",
+  "mode": "XYZ",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 3.0,
+  "joint_mm": 0.00027314279645418167,
+  "turn_deg": 0.0,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4
+  ],
+  "rotation_modes_after": [
+   "XYZ"
+  ],
+  "mesh_max_mm": 55.23225506284195,
+  "mesh_mean_mm": 12.611249304847396,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 0.0,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.0,
+   "17": 0.0,
+   "23.7": 0.0,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 55.23,
+   "0": 55.23,
+   "1": 55.23,
+   "2.5": 51.67,
+   "5": 43.21,
+   "8": 49.52,
+   "12.25": 38.67,
+   "17": 49.18,
+   "23.7": 32.34,
+   "30": 39.02,
+   "35": 39.02
+  },
+  "best_max_mm": 31.361171973305485,
+  "best_mean_mm": 8.681646662580919,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "straight6 QUATERNION",
+  "fix": "straight6",
+  "mode": "QUATERNION",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 3.0,
+  "joint_mm": 0.00035762786865234375,
+  "turn_deg": 0.0,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4
+  ],
+  "rotation_modes_after": [
+   "QUATERNION"
+  ],
+  "mesh_max_mm": 55.23256322357533,
+  "mesh_mean_mm": 12.652553592622295,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 0.0,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.0,
+   "17": 0.0,
+   "23.7": 0.0,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 55.23,
+   "0": 55.23,
+   "1": 55.23,
+   "2.5": 51.68,
+   "5": 43.56,
+   "8": 49.52,
+   "12.25": 38.78,
+   "17": 49.18,
+   "23.7": 32.08,
+   "30": 39.02,
+   "35": 39.02
+  },
+  "best_max_mm": 31.361066638028312,
+  "best_mean_mm": 8.725009388742027,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "straight6 ZXY",
+  "fix": "straight6",
+  "mode": "ZXY",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 3.0,
+  "joint_mm": 0.00026656007498500225,
+  "turn_deg": 0.0,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4
+  ],
+  "rotation_modes_after": [
+   "ZXY"
+  ],
+  "mesh_max_mm": 55.23259712274721,
+  "mesh_mean_mm": 12.692006760239593,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 0.0,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.0,
+   "17": 0.0,
+   "23.7": 0.0,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 55.23,
+   "0": 55.23,
+   "1": 55.23,
+   "2.5": 51.63,
+   "5": 43.63,
+   "8": 49.52,
+   "12.25": 38.73,
+   "17": 49.18,
+   "23.7": 32.69,
+   "30": 39.02,
+   "35": 39.02
+  },
+  "best_max_mm": 31.361093958712853,
+  "best_mean_mm": 8.762552861592585,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "straight6 AXIS_ANGLE",
+  "fix": "straight6",
+  "mode": "AXIS_ANGLE",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 3.0,
+  "joint_mm": 0.00024978897890806515,
+  "turn_deg": 0.0,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4
+  ],
+  "rotation_modes_after": [
+   "AXIS_ANGLE"
+  ],
+  "mesh_max_mm": 56.033551698795755,
+  "mesh_mean_mm": 13.357985857547801,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 0.0,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.0,
+   "17": 0.0,
+   "23.7": 0.0,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 55.23,
+   "0": 55.23,
+   "1": 55.23,
+   "2.5": 56.03,
+   "5": 55.13,
+   "8": 49.52,
+   "12.25": 35.15,
+   "17": 49.18,
+   "23.7": 38.58,
+   "30": 39.02,
+   "35": 39.02
+  },
+  "best_max_mm": 31.361132965976786,
+  "best_mean_mm": 9.284655597327461,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "s12 XYZ",
+  "fix": "s12",
+  "mode": "XYZ",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 12,
+  "chain_length_m": 3.361,
+  "joint_mm": 27.307097848935086,
+  "turn_deg": 0.9938565572603242,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION",
+   "XYZ"
+  ],
+  "mesh_max_mm": 49.80613137887766,
+  "mesh_mean_mm": 11.019184943497432,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 27.307,
+   "5": 0.0,
+   "8": 0.001,
+   "12.25": 1.354,
+   "17": 0.001,
+   "23.7": 0.13,
+   "30": 0.001,
+   "35": 0.001
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.527,
+   1.904,
+   3.9,
+   7.323,
+   11.408,
+   15.169,
+   18.977,
+   22.445,
+   25.145,
+   27.307
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 36.77,
+   "0": 36.77,
+   "1": 36.77,
+   "2.5": 49.81,
+   "5": 24.08,
+   "8": 35.9,
+   "12.25": 22.25,
+   "17": 32.62,
+   "23.7": 25.44,
+   "30": 36.58,
+   "35": 36.58
+  },
+  "best_max_mm": 19.059484875902633,
+  "best_mean_mm": 5.614793951402384,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "s12 QUATERNION",
+  "fix": "s12",
+  "mode": "QUATERNION",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 12,
+  "chain_length_m": 3.361,
+  "joint_mm": 27.89199650192082,
+  "turn_deg": 0.9970017526514092,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION"
+  ],
+  "mesh_max_mm": 50.05776446827684,
+  "mesh_mean_mm": 11.01731287688927,
+  "joint_mm_per_frame": {
+   "-3": 0.001,
+   "0": 0.001,
+   "1": 0.001,
+   "2.5": 27.892,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 1.36,
+   "17": 0.0,
+   "23.7": 0.374,
+   "30": 0.001,
+   "35": 0.001
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.538,
+   1.948,
+   3.961,
+   7.335,
+   11.405,
+   15.199,
+   19.122,
+   22.687,
+   25.542,
+   27.892
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 36.77,
+   "0": 36.77,
+   "1": 36.77,
+   "2.5": 50.06,
+   "5": 23.8,
+   "8": 35.9,
+   "12.25": 23.31,
+   "17": 32.62,
+   "23.7": 24.91,
+   "30": 36.58,
+   "35": 36.58
+  },
+  "best_max_mm": 19.059591437271237,
+  "best_mean_mm": 5.631283481349477,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "s12 ZXY",
+  "fix": "s12",
+  "mode": "ZXY",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 12,
+  "chain_length_m": 3.361,
+  "joint_mm": 27.611161171636482,
+  "turn_deg": 0.9747726885541912,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION",
+   "ZXY"
+  ],
+  "mesh_max_mm": 50.33222167688584,
+  "mesh_mean_mm": 10.999846567743608,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 27.611,
+   "5": 0.001,
+   "8": 0.001,
+   "12.25": 3.407,
+   "17": 0.001,
+   "23.7": 0.536,
+   "30": 0.001,
+   "35": 0.001
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.54,
+   1.946,
+   3.941,
+   7.19,
+   11.145,
+   14.87,
+   18.755,
+   22.29,
+   25.152,
+   27.611
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 36.77,
+   "0": 36.77,
+   "1": 36.77,
+   "2.5": 50.33,
+   "5": 24.29,
+   "8": 35.9,
+   "12.25": 23.48,
+   "17": 32.62,
+   "23.7": 24.55,
+   "30": 36.58,
+   "35": 36.58
+  },
+  "best_max_mm": 19.05952569348445,
+  "best_mean_mm": 5.647433301171189,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "s12 AXIS_ANGLE",
+  "fix": "s12",
+  "mode": "AXIS_ANGLE",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 12,
+  "chain_length_m": 3.361,
+  "joint_mm": 26.941358481823524,
+  "turn_deg": 2.84515606646042,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "AXIS_ANGLE",
+   "QUATERNION"
+  ],
+  "mesh_max_mm": 47.495160026223715,
+  "mesh_mean_mm": 12.446317542202527,
+  "joint_mm_per_frame": {
+   "-3": 0.001,
+   "0": 0.001,
+   "1": 0.001,
+   "2.5": 26.941,
+   "5": 0.001,
+   "8": 0.0,
+   "12.25": 18.713,
+   "17": 0.001,
+   "23.7": 12.619,
+   "30": 0.001,
+   "35": 0.001
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.75,
+   2.545,
+   5.038,
+   8.645,
+   12.616,
+   15.999,
+   19.355,
+   22.619,
+   25.11,
+   26.941
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 36.77,
+   "0": 36.77,
+   "1": 36.77,
+   "2.5": 47.5,
+   "5": 30.34,
+   "8": 35.9,
+   "12.25": 37.96,
+   "17": 32.62,
+   "23.7": 34.34,
+   "30": 36.58,
+   "35": 36.58
+  },
+  "best_max_mm": 21.08782183773079,
+  "best_mean_mm": 6.16850218813214,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "tentacle XYZ",
+  "fix": "tentacle",
+  "mode": "XYZ",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 1.476,
+  "joint_mm": 2.674554700849268,
+  "turn_deg": 0.4545638702205993,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION",
+   "XYZ"
+  ],
+  "mesh_max_mm": 27.82848321836525,
+  "mesh_mean_mm": 5.196794676183735,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 2.675,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.238,
+   "17": 0.0,
+   "23.7": 0.245,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.398,
+   0.906,
+   1.047,
+   2.675
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 22.82,
+   "0": 22.82,
+   "1": 22.82,
+   "2.5": 20.09,
+   "5": 16.69,
+   "8": 19.54,
+   "12.25": 15.14,
+   "17": 27.83,
+   "23.7": 12.74,
+   "30": 15.95,
+   "35": 15.95
+  },
+  "best_max_mm": 14.314531518841477,
+  "best_mean_mm": 3.6708290058839523,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "tentacle QUATERNION",
+  "fix": "tentacle",
+  "mode": "QUATERNION",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 1.476,
+  "joint_mm": 2.697843762737886,
+  "turn_deg": 0.45799459953550264,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION"
+  ],
+  "mesh_max_mm": 27.82848005670603,
+  "mesh_mean_mm": 5.204493899525145,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 2.698,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.428,
+   "17": 0.0,
+   "23.7": 0.088,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.4,
+   0.928,
+   1.075,
+   2.698
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 22.82,
+   "0": 22.82,
+   "1": 22.82,
+   "2.5": 20.1,
+   "5": 16.93,
+   "8": 19.54,
+   "12.25": 15.42,
+   "17": 27.83,
+   "23.7": 13.16,
+   "30": 15.95,
+   "35": 15.95
+  },
+  "best_max_mm": 14.314628228239943,
+  "best_mean_mm": 3.681120524339498,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "tentacle ZXY",
+  "fix": "tentacle",
+  "mode": "ZXY",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 1.476,
+  "joint_mm": 2.640172733153784,
+  "turn_deg": 0.4511070474486324,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION",
+   "ZXY"
+  ],
+  "mesh_max_mm": 27.82848321836525,
+  "mesh_mean_mm": 5.208235175904055,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 2.64,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.482,
+   "17": 0.0,
+   "23.7": 0.04,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.397,
+   0.921,
+   1.046,
+   2.64
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 22.82,
+   "0": 22.82,
+   "1": 22.82,
+   "2.5": 20.15,
+   "5": 17.05,
+   "8": 19.54,
+   "12.25": 15.51,
+   "17": 27.83,
+   "23.7": 13.36,
+   "30": 15.95,
+   "35": 15.95
+  },
+  "best_max_mm": 14.314748652769877,
+  "best_mean_mm": 3.68866213083893,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "tentacle AXIS_ANGLE",
+  "fix": "tentacle",
+  "mode": "AXIS_ANGLE",
+  "children": false,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 1.476,
+  "joint_mm": 14.78085273839913,
+  "turn_deg": 3.2357148209382114,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "AXIS_ANGLE",
+   "QUATERNION"
+  ],
+  "mesh_max_mm": 27.82844278871134,
+  "mesh_mean_mm": 6.3666059659542364,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 3.191,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 12.395,
+   "17": 0.0,
+   "23.7": 14.781,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   3.428,
+   6.351,
+   9.812,
+   14.781
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 22.82,
+   "0": 22.82,
+   "1": 22.82,
+   "2.5": 22.79,
+   "5": 21.66,
+   "8": 19.54,
+   "12.25": 19.68,
+   "17": 27.83,
+   "23.7": 27.64,
+   "30": 15.95,
+   "35": 15.95
+  },
+  "best_max_mm": 14.31462046150838,
+  "best_mean_mm": 3.8801136722479463,
+  "child_head_mm": {},
+  "child_turn_deg": {},
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "s12 XYZ with keyed children",
+  "fix": "s12",
+  "mode": "XYZ",
+  "children": true,
+  "result": "{'FINISHED'}",
+  "bones": 12,
+  "chain_length_m": 3.361,
+  "joint_mm": 20.86540643492324,
+  "turn_deg": 0.870425113839556,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION",
+   "XYZ"
+  ],
+  "mesh_max_mm": 47.55699310708709,
+  "mesh_mean_mm": 10.590898204332786,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 20.865,
+   "5": 0.001,
+   "8": 0.001,
+   "12.25": 1.182,
+   "17": 0.001,
+   "23.7": 0.968,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   1.656,
+   3.053,
+   4.37,
+   5.342,
+   6.571,
+   8.428,
+   11.488,
+   15.43,
+   18.75,
+   20.865
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 36.77,
+   "0": 36.77,
+   "1": 36.77,
+   "2.5": 47.56,
+   "5": 22.19,
+   "8": 31.78,
+   "12.25": 32.0,
+   "17": 34.96,
+   "23.7": 34.46,
+   "30": 38.46,
+   "35": 38.46
+  },
+  "best_max_mm": 22.71525062944093,
+  "best_mean_mm": 5.754131178841904,
+  "child_head_mm": {
+   "KidJoint": 4.37000615474866,
+   "KidMid": 7.445509733736513,
+   "KidTip": 22.649588012003694
+  },
+  "child_turn_deg": {
+   "KidJoint": 32.42228644283606,
+   "KidMid": 0.7671890990514876,
+   "KidTip": 0.623066024426989
+  },
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "s12 QUATERNION with keyed children",
+  "fix": "s12",
+  "mode": "QUATERNION",
+  "children": true,
+  "result": "{'FINISHED'}",
+  "bones": 12,
+  "chain_length_m": 3.361,
+  "joint_mm": 21.017525496104337,
+  "turn_deg": 0.888227148137548,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4,
+   30
+  ],
+  "rotation_modes_after": [
+   "QUATERNION"
+  ],
+  "mesh_max_mm": 47.43568567717243,
+  "mesh_mean_mm": 10.628876462255814,
+  "joint_mm_per_frame": {
+   "-3": 0.001,
+   "0": 0.001,
+   "1": 0.001,
+   "2.5": 21.018,
+   "5": 0.001,
+   "8": 0.001,
+   "12.25": 0.839,
+   "17": 0.001,
+   "23.7": 0.639,
+   "30": 0.001,
+   "35": 0.001
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   1.66,
+   3.045,
+   4.302,
+   5.127,
+   6.287,
+   8.214,
+   11.419,
+   15.474,
+   18.883,
+   21.018
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 36.77,
+   "0": 36.77,
+   "1": 36.77,
+   "2.5": 47.44,
+   "5": 22.43,
+   "8": 31.78,
+   "12.25": 32.5,
+   "17": 34.96,
+   "23.7": 34.29,
+   "30": 38.46,
+   "35": 38.46
+  },
+  "best_max_mm": 22.715276194665254,
+  "best_mean_mm": 5.779500692787709,
+  "child_head_mm": {
+   "KidJoint": 4.301768564092985,
+   "KidMid": 7.19214129066698,
+   "KidTip": 22.922467383899853
+  },
+  "child_turn_deg": {
+   "KidJoint": 32.42228644283606,
+   "KidMid": 0.7863340659341804,
+   "KidTip": 0.6691004322158172
+  },
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "straight6 XYZ with keyed children",
+  "fix": "straight6",
+  "mode": "XYZ",
+  "children": true,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 3.0,
+  "joint_mm": 0.00027314279645418167,
+  "turn_deg": 0.0,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4
+  ],
+  "rotation_modes_after": [
+   "XYZ"
+  ],
+  "mesh_max_mm": 55.23225506284195,
+  "mesh_mean_mm": 12.264077456281374,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 0.0,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.0,
+   "17": 0.0,
+   "23.7": 0.0,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 55.23,
+   "0": 55.23,
+   "1": 55.23,
+   "2.5": 51.98,
+   "5": 40.2,
+   "8": 50.37,
+   "12.25": 21.48,
+   "17": 42.62,
+   "23.7": 32.38,
+   "30": 39.42,
+   "35": 39.42
+  },
+  "best_max_mm": 31.432867342299282,
+  "best_mean_mm": 8.775086255282382,
+  "child_head_mm": {
+   "KidJoint": 0.00024620758953479384,
+   "KidMid": 0.0004898473442247738,
+   "KidTip": 0.0004915124923727108
+  },
+  "child_turn_deg": {
+   "KidJoint": 32.42231034849815,
+   "KidMid": 0.0,
+   "KidTip": 0.0
+  },
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ },
+ {
+  "label": "straight6 QUATERNION with keyed children",
+  "fix": "straight6",
+  "mode": "QUATERNION",
+  "children": true,
+  "result": "{'FINISHED'}",
+  "bones": 6,
+  "chain_length_m": 3.0,
+  "joint_mm": 0.00035762786865234375,
+  "turn_deg": 0.0,
+  "left_on_old_names": 0,
+  "keys_per_moved_curve": [
+   4
+  ],
+  "rotation_modes_after": [
+   "QUATERNION"
+  ],
+  "mesh_max_mm": 55.23256322357533,
+  "mesh_mean_mm": 12.203724682577814,
+  "joint_mm_per_frame": {
+   "-3": 0.0,
+   "0": 0.0,
+   "1": 0.0,
+   "2.5": 0.0,
+   "5": 0.0,
+   "8": 0.0,
+   "12.25": 0.0,
+   "17": 0.0,
+   "23.7": 0.0,
+   "30": 0.0,
+   "35": 0.0
+  },
+  "joint_mm_per_bone": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mesh_max_mm_per_frame": {
+   "-3": 55.23,
+   "0": 55.23,
+   "1": 55.23,
+   "2.5": 51.27,
+   "5": 40.21,
+   "8": 50.37,
+   "12.25": 17.94,
+   "17": 42.62,
+   "23.7": 32.36,
+   "30": 39.42,
+   "35": 39.42
+  },
+  "best_max_mm": 31.43295315924524,
+  "best_mean_mm": 8.737552776712905,
+  "child_head_mm": {
+   "KidJoint": 0.00024620758953479384,
+   "KidMid": 0.0004905833931250326,
+   "KidTip": 0.0006419616707723741
+  },
+  "child_turn_deg": {
+   "KidJoint": 32.42228644283606,
+   "KidMid": 0.0,
+   "KidTip": 0.0
+  },
+  "undo_curves_equal": true,
+  "undo_mesh_max_mm": 0.0,
+  "redo_mesh_max_mm": 0.0
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "addon_present": false,
+ "frames": [
+  1,
+  4.5,
+  8,
+  13,
+  20,
+  27,
+  30
+ ],
+ "max_abs_diff_m": 0.0,
+ "program": "5.4.0 Alpha 4fbd8b2332fd"
+}

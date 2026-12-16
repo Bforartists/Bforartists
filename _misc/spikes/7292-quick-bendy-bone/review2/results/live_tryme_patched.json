@@ -1,0 +1,379 @@
+{
+ "tag": "tryme_patched",
+ "addon": "bfa_quick_bendy",
+ "addon_file": "review2\\code_patched\\bfa_quick_bendy\\__init__.py",
+ "steps": [
+  "start state as the launcher leaves it: Edit Mode, whole chain selected, framed",
+  "TRY_ME 1: Armature menu > Quick Bendy Bone (menu opened, entry picked with its accelerator key Q)",
+  "TRY_ME 2: open the redo panel (click its header)",
+  "2: Units > Per Bone (drop-down click, then its letter P)",
+  "2: Units > Number (drop-down click, letter N), then Unit Count typed: 4",
+  "2: Follow Chain Curve off and on again (checkbox clicks), Keep Weights off and on",
+  "2: Unit Count typed: 3 (for the pull)",
+  "TRY_ME 3: Ctrl+Z, then Ctrl+Shift+Z",
+  "TRY_ME 4: Pose Mode, click a middle control ring",
+  "4: W (Bforartists: Move tool), then Ctrl+W (move now), mouse moves, click to confirm",
+  "4: E (Rotate tool), Ctrl+E (rotate now), mouse moves, click",
+  "4: Ctrl+Z twice takes the turn and the move back",
+  "TRY_ME 5: sidebar with a bendy bone active; several bendy bones selected, Copy to Selected (operator called as the button does)",
+  "TRY_ME 6: Grow from the tail control (Pose menu entry: operator called as the entry does, Action Grow), twice",
+  "TRY_ME 7: Remove with one control selected (entry called as the menu does), then with everything selected",
+  "TRY_ME 8: key the plain chain in Pose Mode (I key), frames 1 and 20",
+  "8: key 2 to Edit Mode (Bforartists keymap; Tab toggles the overlays), A to select all, Armature menu > Quick Bendy Bone (accelerator Q)",
+  "8: Units > Per Bone (drop-down click, letter P)",
+  "8: Units > One (drop-down click, letter O): the report line should say the keys are lost"
+ ],
+ "checks": [
+  {
+   "name": "1: whole chain became ONE bendy bone with a control at each end, Pose Mode",
+   "ok": true,
+   "s1": {
+    "mode": "POSE",
+    "nbones": 3,
+    "bendy": 1,
+    "ctrls": 2,
+    "cons": 1,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 1
+   }
+  },
+  {
+   "name": "2: Units Per Bone by real events: 6 bendy bones",
+   "ok": true,
+   "s2": {
+    "mode": "POSE",
+    "nbones": 13,
+    "bendy": 6,
+    "ctrls": 7,
+    "cons": 6,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 6
+   }
+  },
+  {
+   "name": "2: Units Number by real events",
+   "ok": true,
+   "units": "COUNT"
+  },
+  {
+   "name": "2: Unit Count typed into the field: 4 bendy bones",
+   "ok": true,
+   "s3": {
+    "mode": "POSE",
+    "nbones": 9,
+    "bendy": 4,
+    "ctrls": 5,
+    "cons": 4,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 4
+   }
+  },
+  {
+   "name": "2: Follow Chain Curve unticked by a click",
+   "ok": true,
+   "eases_on": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "eases_off": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "2: Keep Weights unticked by a click: the mesh keeps the old groups (stops following)",
+   "ok": true,
+   "groups": [
+    "Tentacle.001",
+    "Tentacle.002",
+    "Tentacle.003",
+    "Tentacle.004"
+   ]
+  },
+  {
+   "name": "2: back to Number 3, Follow Chain Curve and Keep Weights on",
+   "ok": true,
+   "s4": {
+    "mode": "POSE",
+    "nbones": 7,
+    "bendy": 3,
+    "ctrls": 4,
+    "cons": 3,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 3
+   }
+  },
+  {
+   "name": "3: Ctrl+Z gives the plain chain",
+   "ok": true,
+   "s": {
+    "mode": "EDIT",
+    "nbones": 6,
+    "bendy": 0,
+    "ctrls": 0,
+    "cons": 0,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 6
+   }
+  },
+  {
+   "name": "3: Ctrl+Shift+Z gives the converted rig back (3 units)",
+   "ok": true,
+   "s": {
+    "mode": "POSE",
+    "nbones": 7,
+    "bendy": 3,
+    "ctrls": 4,
+    "cons": 3,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 3
+   }
+  },
+  {
+   "name": "4: a real click on the ring selects the control",
+   "ok": true,
+   "selected": [
+    "Tentacle.ctrl.003"
+   ],
+   "active": "Tentacle.ctrl.003"
+  },
+  {
+   "name": "4: the control moved by a modal move driven by real mouse events, and the mesh follows",
+   "ok": true,
+   "moved_m": 0.3162277551199657,
+   "mesh_move": 0.30072,
+   "op": "TRANSFORM_OT_translate"
+  },
+  {
+   "name": "4: the control turned by a modal rotate driven by real mouse events",
+   "ok": true,
+   "turned_deg": 120.00000333930423,
+   "op": "TRANSFORM_OT_rotate"
+  },
+  {
+   "name": "4: after two Ctrl+Z the mesh is at rest again",
+   "ok": true,
+   "s": {
+    "mode": "POSE",
+    "nbones": 7,
+    "bendy": 3,
+    "ctrls": 4,
+    "cons": 3,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 3
+   }
+  },
+  {
+   "name": "5: Copy to Selected gives every selected bendy bone the active one's values",
+   "ok": true,
+   "vals": [
+    [
+     6,
+     0.4
+    ],
+    [
+     6,
+     0.4
+    ],
+    [
+     6,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "5: one Ctrl+Z takes Copy to Selected back (the active bone keeps its own edit)",
+   "ok": true,
+   "vals": [
+    [
+     6,
+     0.4
+    ],
+    [
+     16,
+     1.0
+    ],
+    [
+     15,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "6: two grows add two units sharing controls (3 + 2 = 5 bendy, 4 + 2 = 6 controls)",
+   "ok": true,
+   "s": {
+    "mode": "POSE",
+    "nbones": 11,
+    "bendy": 5,
+    "ctrls": 6,
+    "cons": 5,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 3
+   }
+  },
+  {
+   "name": "7: one control alone removes nothing",
+   "ok": true,
+   "result": "error: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit\n"
+  },
+  {
+   "name": "7: Remove with everything selected gives plain bones, mesh bound and at rest",
+   "ok": true,
+   "s": {
+    "mode": "POSE",
+    "nbones": 5,
+    "bendy": 0,
+    "ctrls": 0,
+    "cons": 0,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 3
+   }
+  },
+  {
+   "name": "8: I inserted keys on the plain chain",
+   "ok": true,
+   "fcurves": 45
+  },
+  {
+   "name": "8: the menu entry CONVERTS the selected keyed chain (after the Grow of step 6)",
+   "ok": true,
+   "action": "AUTO",
+   "done": "CONVERT",
+   "s": {
+    "mode": "POSE",
+    "nbones": 7,
+    "bendy": 3,
+    "ctrls": 4,
+    "cons": 3,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 2
+   }
+  },
+  {
+   "name": "8: Per Bone: the animation plays on the controls (mesh at frame 20 close to before)",
+   "ok": true,
+   "frame20_max_axis_diff_m": 0.03471572697162628,
+   "s": {
+    "mode": "POSE",
+    "nbones": 11,
+    "bendy": 5,
+    "ctrls": 6,
+    "cons": 5,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 3
+   }
+  },
+  {
+   "name": "8: Units One redone",
+   "ok": true,
+   "s": {
+    "mode": "POSE",
+    "nbones": 3,
+    "bendy": 1,
+    "ctrls": 2,
+    "cons": 1,
+    "mesh_move": 0.0,
+    "frame": 1,
+    "ngroups": 1
+   }
+  }
+ ],
+ "notes": [],
+ "blender": "5.4.0 Alpha",
+ "build": "0f4690e8647c",
+ "keymap": {
+  "keyconfig": "Bforartists",
+  "Pose": [
+   "Ctrl+I pose.select_all",
+   "G wm.tool_set_by_id builtin.select_circle",
+   "W wm.tool_set_by_id builtin.move",
+   "E wm.tool_set_by_id builtin.rotate",
+   "I anim.keyframe_insert"
+  ],
+  "3D View": [
+   "Ctrl+W transform.translate",
+   "Ctrl+E transform.rotate"
+  ],
+  "Armature": [
+   "Ctrl+I armature.select_all",
+   "G wm.tool_set_by_id builtin.select_circle",
+   "W wm.tool_set_by_id builtin.move",
+   "E wm.tool_set_by_id builtin.rotate"
+  ]
+ },
+ "redo_panel_rows_shown_after_convert": "convert",
+ "tool_after_W": "builtin.move",
+ "modal_after_ctrl_W": [
+  "TRANSFORM_OT_translate"
+ ],
+ "real_move": {
+  "moved_m": 0.3162277551199657,
+  "last_operator": "TRANSFORM_OT_translate"
+ },
+ "tool_after_E": "builtin.rotate",
+ "modal_after_ctrl_E": [
+  "TRANSFORM_OT_rotate"
+ ],
+ "mode_after_key_2": "EDIT",
+ "step8_entry": {
+  "op": "ARMATURE_OT_bfa_quick_bendy_bone",
+  "action": "AUTO",
+  "done": "CONVERT",
+  "state": {
+   "mode": "POSE",
+   "nbones": 7,
+   "bendy": 3,
+   "ctrls": 4,
+   "cons": 3,
+   "mesh_move": 0.0,
+   "frame": 1,
+   "ngroups": 2
+  }
+ },
+ "reports": [
+  "error Calling operator \"bpy.ops.ui.reports_to_textblock\" error, could not be found"
+ ],
+ "survived": true,
+ "elapsed_s": 56.6,
+ "all_ok": true
+}

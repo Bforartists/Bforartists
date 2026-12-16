@@ -1,0 +1,293 @@
+{
+ "A_remembered_action": {
+  "grow": "{'FINISHED'}",
+  "after_grow": {
+   "bones": 9,
+   "bendy": 1,
+   "cons": 1,
+   "names": null
+  },
+  "entry_without_action": "{'FINISHED'}",
+  "after_entry": {
+   "bones": 12,
+   "bendy": 2,
+   "cons": 2,
+   "names": null
+  },
+  "converted": false,
+  "last_action_stored": "GROW"
+ },
+ "B_second_convert": {
+  "first": "{'FINISHED'}",
+  "after_first": {
+   "bones": 13,
+   "bendy": 6,
+   "cons": 6,
+   "names": null
+  },
+  "second": "RuntimeError: Error: Select the bones of a chain first",
+  "after_second": {
+   "bones": 13,
+   "bendy": 6,
+   "cons": 6,
+   "names": null
+  },
+  "unchanged": true
+ },
+ "C_pose_selection": [
+  {
+   "variant": "plain",
+   "pose_selected": [
+    "Tail.005",
+    "Tail.006"
+   ],
+   "context_selected_pose_bones": [
+    "Tail.005",
+    "Tail.006"
+   ],
+   "result": "{'FINISHED'}",
+   "converted": [
+    "Tail.005",
+    "Tail.006"
+   ],
+   "bones_after": 9
+  },
+  {
+   "variant": "hidden_bone",
+   "pose_selected": [
+    "Tail.002",
+    "Tail.005",
+    "Tail.006"
+   ],
+   "context_selected_pose_bones": [
+    "Tail.002",
+    "Tail.005",
+    "Tail.006"
+   ],
+   "result": "{'FINISHED'}",
+   "converted": [
+    "Tail.005",
+    "Tail.006"
+   ],
+   "bones_after": 9
+  },
+  {
+   "variant": "hidden_collection",
+   "pose_selected": [
+    "Tail.002",
+    "Tail.005",
+    "Tail.006"
+   ],
+   "context_selected_pose_bones": [
+    "Tail.005",
+    "Tail.006"
+   ],
+   "result": "{'FINISHED'}",
+   "converted": [
+    "Tail.002",
+    "Tail.005",
+    "Tail.006"
+   ],
+   "bones_after": 11
+  }
+ ],
+ "D_remove_rule": [
+  {
+   "mode": "EDIT",
+   "case": "c1",
+   "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+   "units_before": 3,
+   "units_after": 3,
+   "removed": []
+  },
+  {
+   "mode": "EDIT",
+   "case": "c0+c1",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u1"
+   ]
+  },
+  {
+   "mode": "EDIT",
+   "case": "c1+c2",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u2"
+   ]
+  },
+  {
+   "mode": "EDIT",
+   "case": "u2",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u2"
+   ]
+  },
+  {
+   "mode": "EDIT",
+   "case": "c1+c2+c3",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 1,
+   "removed": [
+    "u2",
+    "u3"
+   ]
+  },
+  {
+   "mode": "EDIT",
+   "case": "u1+c2",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u1"
+   ]
+  },
+  {
+   "mode": "EDIT",
+   "case": "c0+c2",
+   "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+   "units_before": 3,
+   "units_after": 3,
+   "removed": []
+  },
+  {
+   "mode": "POSE",
+   "case": "c1",
+   "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+   "units_before": 3,
+   "units_after": 3,
+   "removed": []
+  },
+  {
+   "mode": "POSE",
+   "case": "c0+c1",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u1"
+   ]
+  },
+  {
+   "mode": "POSE",
+   "case": "c1+c2",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u2"
+   ]
+  },
+  {
+   "mode": "POSE",
+   "case": "u2",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u2"
+   ]
+  },
+  {
+   "mode": "POSE",
+   "case": "c1+c2+c3",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 1,
+   "removed": [
+    "u2",
+    "u3"
+   ]
+  },
+  {
+   "mode": "POSE",
+   "case": "u1+c2",
+   "result": "{'FINISHED'}",
+   "units_before": 3,
+   "units_after": 2,
+   "removed": [
+    "u1"
+   ]
+  },
+  {
+   "mode": "POSE",
+   "case": "c0+c2",
+   "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+   "units_before": 3,
+   "units_after": 3,
+   "removed": []
+  }
+ ],
+ "E_remove_after_keys": {
+  "remove": "{'FINISHED'}",
+  "mesh_after_convert_vs_before_mm": 29.105156459475122,
+  "mesh_after_remove_vs_before_mm": 953.2610931330753,
+  "fcurves_after_remove": 18,
+  "fcurves_on_existing_bones": 0,
+  "bones_after": [
+   "Tail",
+   "Tail.001",
+   "Tail.002",
+   "Tail.003",
+   "Tail.004",
+   "Tail.005"
+  ]
+ },
+ "F_grow_then_remove": {
+  "grow": "{'FINISHED'}",
+  "after_grow": {
+   "bones": 9,
+   "bendy": 1,
+   "cons": 1,
+   "names": null
+  },
+  "remove_right_after": "RuntimeError: Operator bpy.ops.armature.bfa_quick_bendy_remove.poll() failed, context is incorrect",
+  "after_that": {
+   "bones": 9,
+   "bendy": 1,
+   "cons": 1,
+   "names": null
+  },
+  "remove_grown_bendy": "{'FINISHED'}",
+  "after_remove": {
+   "bones": 7,
+   "bendy": 0,
+   "cons": 0,
+   "names": [
+    "Tail",
+    "Tail.001",
+    "Tail.002",
+    "Tail.003",
+    "Tail.004",
+    "Tail.005",
+    "Tail.006"
+   ]
+  }
+ },
+ "G_report_order": {
+  "result": "{'FINISHED'}",
+  "messages": [
+   [
+    "WARNING",
+    "Keys on the replaced bones are NOT moved to the new bones and are lost: Tail.001, Tail.002, Tail.003, Tail.004, Tail.005, Tail.006. Keys follow only with Units: Per Bone (one unit per old bone)"
+   ],
+   [
+    "INFO",
+    "1 chain(s) became 1 bendy bone(s)"
+   ]
+  ],
+  "last": [
+   "INFO",
+   "1 chain(s) became 1 bendy bone(s)"
+  ]
+ }
+}

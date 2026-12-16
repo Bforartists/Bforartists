@@ -1,0 +1,58 @@
+--- bfa_quick_bendy/rig.py (builder)
++++ bfa_quick_bendy/rig.py (review patch)
+@@ -21,7 +21,8 @@
+ 
+ Limits
+     Animation curves, drivers and constraints that point at the OLD chain bones are not moved to the new
+-    bones; the operator reports a warning when it finds constraints or drivers using an old bone name.
++    bones; the operator reports a warning when it finds constraints, drivers or keys using an old bone name
++    (keys: review patch).
+ """
+ import bpy
+ import numpy as np
+@@ -358,6 +359,25 @@
+                 hits.append("driver " + d.data_path)
+     if hits:
+         report('WARNING', "Constraints or drivers still point at the replaced bones (not moved): " + ", ".join(hits[:6]))
++    # review patch: keys on the replaced bones are not moved either; say so (the old curves keep their old bone names,
++    # so the keyed motion of the chain is gone after the conversion, measured 1.69 m mesh difference at a keyed frame)
++    keyed = sorted({fc.data_path.split('"')[1] for fc in _action_fcurves(arm_ob)
++                    if fc.data_path.startswith('pose.bones["') and fc.data_path.split('"')[1] in old})
++    if keyed:
++        report('WARNING', "Keys on the replaced bones are not moved to the new bones: " + ", ".join(keyed[:6]))
++
++
++def _action_fcurves(ob):
++    """F-curves of the object's action (legacy list or the channel bag of the assigned slot), [] without one."""
++    ad = ob.animation_data
++    act = ad.action if ad else None
++    if act is None:
++        return []
++    if hasattr(act, "fcurves"):
++        return list(act.fcurves)
++    from bpy_extras import anim_utils
++    cb = anim_utils.action_get_channelbag_for_slot(act, ad.action_slot)
++    return list(cb.fcurves) if cb else []
+ 
+ 
+ def convert(arm_ob, p, report):
+@@ -372,6 +392,19 @@
+             f = bpy.utils.flip_name(n)
+             if f != n and f in snaps:
+                 sel.add(f)
++    # review patch: bones that already belong to a unit with controls (a control, or a bone with custom handles) are not
++    # converted again. Before, an explicit Convert on a converted chain made units of the controls and of the bendy
++    # bones (6 plain bones: 7 bones after the first run, 49 bones and 21 Stretch To after the second).
++    handles = set()
++    for eb in arm.edit_bones:
++        for h in (eb.bbone_custom_handle_start, eb.bbone_custom_handle_end):
++            if h is not None:
++                handles.add(h.name)
++    done = {n for n in sel if n in handles or arm.edit_bones[n].bbone_custom_handle_start is not None
++            or arm.edit_bones[n].bbone_custom_handle_end is not None}
++    if done:
++        sel -= done
++        report('WARNING', "%d selected bone(s) already belong to a bendy unit and were left as they are" % len(done))
+     if not sel:
+         report('ERROR', "Select the bones of a chain first")
+         return []

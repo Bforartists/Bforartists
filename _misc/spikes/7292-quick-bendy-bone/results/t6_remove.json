@@ -1,0 +1,297 @@
+{
+ "straight6 one unit then remove": {
+  "label": "straight6 one unit then remove",
+  "result": "{'FINISHED'}",
+  "bones_before": 6,
+  "bones_converted": 3,
+  "bones_after_remove": 1,
+  "constraints_after": 0,
+  "collections_after": [],
+  "objects_before": [
+   "Rig",
+   "Tube"
+  ],
+  "objects_after": [
+   "Rig",
+   "Tube"
+  ],
+  "max_distance_of_new_joint_to_an_original_joint_m": 0.0,
+  "connected_after": [
+   [
+    "Tail",
+    null,
+    false
+   ]
+  ],
+  "groups_after": {
+   "Tube": [
+    "Tail"
+   ]
+  },
+  "all_groups_are_bones": true,
+  "rest_disp_after_m": 0.0
+ },
+ "straight6 per bone then remove": {
+  "label": "straight6 per bone then remove",
+  "result": "{'FINISHED'}",
+  "bones_before": 6,
+  "bones_converted": 13,
+  "bones_after_remove": 6,
+  "constraints_after": 0,
+  "collections_after": [],
+  "objects_before": [
+   "Rig",
+   "Tube"
+  ],
+  "objects_after": [
+   "Rig",
+   "Tube"
+  ],
+  "max_distance_of_new_joint_to_an_original_joint_m": 0.0,
+  "connected_after": [
+   [
+    "Tail.005",
+    null,
+    false
+   ],
+   [
+    "Tail.004",
+    "Tail.005",
+    true
+   ],
+   [
+    "Tail.003",
+    "Tail.004",
+    true
+   ],
+   [
+    "Tail.002",
+    "Tail.003",
+    true
+   ],
+   [
+    "Tail.001",
+    "Tail.002",
+    true
+   ],
+   [
+    "Tail",
+    "Tail.001",
+    true
+   ]
+  ],
+  "groups_after": {
+   "Tube": [
+    "Tail",
+    "Tail.001",
+    "Tail.002",
+    "Tail.003",
+    "Tail.004",
+    "Tail.005"
+   ]
+  },
+  "all_groups_are_bones": true,
+  "rest_disp_after_m": 0.0,
+  "bent_pose_max_diff_vs_original_chain_m": 0.0
+ },
+ "s12 3 units then remove all": {
+  "label": "s12 3 units then remove all",
+  "result": "{'FINISHED'}",
+  "bones_before": 12,
+  "bones_converted": 7,
+  "bones_after_remove": 3,
+  "constraints_after": 0,
+  "collections_after": [],
+  "objects_before": [
+   "Rig",
+   "Tube"
+  ],
+  "objects_after": [
+   "Rig",
+   "Tube"
+  ],
+  "max_distance_of_new_joint_to_an_original_joint_m": 0.0,
+  "connected_after": [
+   [
+    "Snake.002",
+    null,
+    false
+   ],
+   [
+    "Snake.001",
+    "Snake.002",
+    true
+   ],
+   [
+    "Snake",
+    "Snake.001",
+    true
+   ]
+  ],
+  "groups_after": {
+   "Tube": [
+    "Snake",
+    "Snake.001",
+    "Snake.002"
+   ]
+  },
+  "all_groups_are_bones": true,
+  "rest_disp_after_m": 2.384185791015625e-07
+ },
+ "s12 3 units, remove only the middle unit": {
+  "label": "s12 3 units, remove only the middle unit",
+  "result": "{'FINISHED'}",
+  "bones_before": 12,
+  "bones_converted": 7,
+  "bones_after_remove": 7,
+  "constraints_after": 2,
+  "collections_after": [
+   "Bendy Controls",
+   "Bendy Deform"
+  ],
+  "objects_before": [
+   "Rig",
+   "Tube"
+  ],
+  "objects_after": [
+   "BendyShape.Circle",
+   "Rig",
+   "Tube"
+  ],
+  "max_distance_of_new_joint_to_an_original_joint_m": 0.1597249298012053,
+  "connected_after": [
+   [
+    "Snake.ctrl.001",
+    null,
+    false
+   ],
+   [
+    "Snake.ctrl.002",
+    "Snake.ctrl.001",
+    false
+   ],
+   [
+    "Snake.ctrl.003",
+    "Snake.ctrl.002",
+    false
+   ],
+   [
+    "Snake.ctrl.004",
+    "Snake.ctrl.003",
+    false
+   ],
+   [
+    "Snake.bendy.003",
+    "Snake.ctrl.003",
+    false
+   ],
+   [
+    "Snake",
+    "Snake.ctrl.002",
+    false
+   ],
+   [
+    "Snake.bendy.001",
+    "Snake.ctrl.001",
+    false
+   ]
+  ],
+  "groups_after": {
+   "Tube": [
+    "Snake",
+    "Snake.bendy.001",
+    "Snake.bendy.003"
+   ]
+  },
+  "all_groups_are_bones": true,
+  "rest_disp_after_m": 9.5367431640625e-07
+ },
+ "arms one unit per arm then remove (both sides)": {
+  "label": "arms one unit per arm then remove (both sides)",
+  "result": "{'FINISHED'}",
+  "bones_before": 7,
+  "bones_converted": 7,
+  "bones_after_remove": 3,
+  "constraints_after": 0,
+  "collections_after": [],
+  "objects_before": [
+   "Rig",
+   "TubeL",
+   "TubeR"
+  ],
+  "objects_after": [
+   "Rig",
+   "TubeL",
+   "TubeR"
+  ],
+  "max_distance_of_new_joint_to_an_original_joint_m": 0.0,
+  "connected_after": [
+   [
+    "upper_arm.L",
+    "chest",
+    false
+   ],
+   [
+    "upper_arm.R",
+    "chest",
+    false
+   ]
+  ],
+  "groups_after": {
+   "TubeL": [
+    "chest",
+    "upper_arm.L"
+   ],
+   "TubeR": [
+    "chest",
+    "upper_arm.R"
+   ]
+  },
+  "all_groups_are_bones": true,
+  "rest_disp_after_m": 2.8030933321287078e-15
+ },
+ "branch: trunk and branch then remove": {
+  "label": "branch: trunk and branch then remove",
+  "result": "{'FINISHED'}",
+  "bones_before": 9,
+  "bones_converted": 6,
+  "bones_after_remove": 2,
+  "constraints_after": 0,
+  "collections_after": [],
+  "objects_before": [
+   "Rig",
+   "TubeBranch",
+   "TubeTrunk"
+  ],
+  "objects_after": [
+   "Rig",
+   "TubeBranch",
+   "TubeTrunk"
+  ],
+  "max_distance_of_new_joint_to_an_original_joint_m": 0.0,
+  "connected_after": [
+   [
+    "Trunk",
+    null,
+    false
+   ],
+   [
+    "Branch",
+    "Trunk",
+    false
+   ]
+  ],
+  "groups_after": {
+   "TubeBranch": [
+    "Branch",
+    "Trunk"
+   ],
+   "TubeTrunk": [
+    "Branch",
+    "Trunk"
+   ]
+  },
+  "all_groups_are_bones": true,
+  "rest_disp_after_m": 1.1920928955078125e-07
+ }
+}

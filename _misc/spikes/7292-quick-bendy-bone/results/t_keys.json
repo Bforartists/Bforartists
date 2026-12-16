@@ -1,0 +1,255 @@
+[
+ {
+  "rig": "straight6",
+  "chains": 1,
+  "bones": 6,
+  "rotation_mode": "XYZ",
+  "label": "straight6 XYZ",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 21,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "XYZ"
+  ],
+  "mesh_after_vs_before_max_mm": 38.18053572146992,
+  "mesh_after_vs_before_mean_mm": 7.485532803287317,
+  "mesh_after_vs_before_at_keys_max_mm": 38.18053572146992,
+  "keys_not_moved_max_mm": 1372.9651616168958,
+  "keys_not_moved_mean_mm": 293.83692833579187,
+  "old_joint_to_new_bone_head_max_mm": 0.00033717478808715227,
+  "chain_length_m": 3.0
+ },
+ {
+  "rig": "s12",
+  "chains": 1,
+  "bones": 12,
+  "rotation_mode": "XYZ",
+  "label": "s12 XYZ",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 49,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION",
+   "XYZ"
+  ],
+  "mesh_after_vs_before_max_mm": 24.085329029706177,
+  "mesh_after_vs_before_mean_mm": 5.771295189294941,
+  "mesh_after_vs_before_at_keys_max_mm": 24.085329029706177,
+  "keys_not_moved_max_mm": 1525.5451658791737,
+  "keys_not_moved_mean_mm": 400.2637058054658,
+  "old_joint_to_new_bone_head_max_mm": 0.0008699011516169563,
+  "chain_length_m": 3.360638976097107
+ },
+ {
+  "rig": "tentacle",
+  "chains": 1,
+  "bones": 6,
+  "rotation_mode": "XYZ",
+  "label": "tentacle XYZ",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 26,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION",
+   "XYZ"
+  ],
+  "mesh_after_vs_before_max_mm": 17.098279248648335,
+  "mesh_after_vs_before_mean_mm": 3.2023258076152965,
+  "mesh_after_vs_before_at_keys_max_mm": 17.098279248648335,
+  "keys_not_moved_max_mm": 989.7184768374959,
+  "keys_not_moved_mean_mm": 216.75340677276816,
+  "old_joint_to_new_bone_head_max_mm": 0.0003862822472100175,
+  "chain_length_m": 1.4760561138391495
+ },
+ {
+  "rig": "tail",
+  "chains": 1,
+  "bones": 5,
+  "rotation_mode": "XYZ",
+  "label": "tail XYZ",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 22,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION",
+   "XYZ"
+  ],
+  "mesh_after_vs_before_max_mm": 17.7300389339143,
+  "mesh_after_vs_before_mean_mm": 3.0414727635800736,
+  "mesh_after_vs_before_at_keys_max_mm": 17.7300389339143,
+  "keys_not_moved_max_mm": 277.8813908949562,
+  "keys_not_moved_mean_mm": 95.83644851071813,
+  "old_joint_to_new_bone_head_max_mm": 0.00016858739404357613,
+  "chain_length_m": 0.7473604679107666
+ },
+ {
+  "rig": "straight6",
+  "chains": 1,
+  "bones": 6,
+  "rotation_mode": "QUATERNION",
+  "label": "straight6 QUATERNION",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 27,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION"
+  ],
+  "mesh_after_vs_before_max_mm": 38.1805015023558,
+  "mesh_after_vs_before_mean_mm": 7.468449458023994,
+  "mesh_after_vs_before_at_keys_max_mm": 38.1805015023558,
+  "keys_not_moved_max_mm": 1372.9652009444649,
+  "keys_not_moved_mean_mm": 288.82260361063464,
+  "old_joint_to_new_bone_head_max_mm": 0.000347551816394645,
+  "chain_length_m": 3.0
+ },
+ {
+  "rig": "s12",
+  "chains": 1,
+  "bones": 12,
+  "rotation_mode": "QUATERNION",
+  "label": "s12 QUATERNION",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 51,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION"
+  ],
+  "mesh_after_vs_before_max_mm": 24.085584727384756,
+  "mesh_after_vs_before_mean_mm": 5.77838747545756,
+  "mesh_after_vs_before_at_keys_max_mm": 24.085584727384756,
+  "keys_not_moved_max_mm": 1525.5450860487806,
+  "keys_not_moved_mean_mm": 394.3909719515048,
+  "old_joint_to_new_bone_head_max_mm": 0.001020267174757939,
+  "chain_length_m": 3.360638976097107
+ },
+ {
+  "rig": "tentacle",
+  "chains": 1,
+  "bones": 6,
+  "rotation_mode": "QUATERNION",
+  "label": "tentacle QUATERNION",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 27,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION"
+  ],
+  "mesh_after_vs_before_max_mm": 17.098267781910657,
+  "mesh_after_vs_before_mean_mm": 3.195935696097512,
+  "mesh_after_vs_before_at_keys_max_mm": 17.098267781910657,
+  "keys_not_moved_max_mm": 989.7186999113411,
+  "keys_not_moved_mean_mm": 214.35353080215563,
+  "old_joint_to_new_bone_head_max_mm": 0.0004182955279236495,
+  "chain_length_m": 1.4760561138391495
+ },
+ {
+  "rig": "tail",
+  "chains": 1,
+  "bones": 5,
+  "rotation_mode": "QUATERNION",
+  "label": "tail QUATERNION",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 23,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION"
+  ],
+  "mesh_after_vs_before_max_mm": 17.730110417129207,
+  "mesh_after_vs_before_mean_mm": 3.042627161703238,
+  "mesh_after_vs_before_at_keys_max_mm": 17.730110417129207,
+  "keys_not_moved_max_mm": 277.8814211787757,
+  "keys_not_moved_mean_mm": 95.18008634562618,
+  "old_joint_to_new_bone_head_max_mm": 0.00010058283805847168,
+  "chain_length_m": 0.7473604679107666
+ },
+ {
+  "rig": "arms",
+  "chains": 2,
+  "bones": 6,
+  "rotation_mode": "XYZ",
+  "label": "arms (two chains) XYZ",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 25,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION",
+   "XYZ"
+  ],
+  "mesh_after_vs_before_max_mm": 21.840492686120356,
+  "mesh_after_vs_before_mean_mm": 4.131531686303216,
+  "mesh_after_vs_before_at_keys_max_mm": 21.840492686120356,
+  "keys_not_moved_max_mm": 331.1091699556911,
+  "keys_not_moved_mean_mm": 105.18313686820272,
+  "old_joint_to_new_bone_head_max_mm": 0.0001700626643078525,
+  "chain_length_m": 1.9600769877433777
+ },
+ {
+  "rig": "arms",
+  "chains": 2,
+  "bones": 6,
+  "rotation_mode": "QUATERNION",
+  "label": "arms (two chains) QUATERNION",
+  "result": "{'FINISHED'}",
+  "fcurves_on_controls": 27,
+  "fcurves_left_on_old_names": 0,
+  "new_rotation_modes": [
+   "QUATERNION"
+  ],
+  "mesh_after_vs_before_max_mm": 21.8404546458702,
+  "mesh_after_vs_before_mean_mm": 4.125693957862245,
+  "mesh_after_vs_before_at_keys_max_mm": 21.8404546458702,
+  "keys_not_moved_max_mm": 331.1091699556911,
+  "keys_not_moved_mean_mm": 104.84720155804308,
+  "old_joint_to_new_bone_head_max_mm": 0.00016391277313232422,
+  "chain_length_m": 1.9600769877433777
+ },
+ {
+  "merged_units": [
+   {
+    "config": "Units: One",
+    "messages": [
+     [
+      "WARNING",
+      "Keys on the replaced bones are NOT moved to the new bones and are lost: Tail.001, Tail.002, Tail.003, Tail.004, Tail.005, Tail.006. Keys follow only with Units: Per Bone (one unit per old bone)"
+     ]
+    ],
+    "units": [
+     1
+    ],
+    "key_map_len": [
+     0
+    ]
+   },
+   {
+    "config": "Units: Number 3 of 6 bones",
+    "messages": [
+     [
+      "WARNING",
+      "Keys on the replaced bones are NOT moved to the new bones and are lost: Tail.001, Tail.002, Tail.003, Tail.004, Tail.005, Tail.006. Keys follow only with Units: Per Bone (one unit per old bone)"
+     ]
+    ],
+    "units": [
+     3
+    ],
+    "key_map_len": [
+     0
+    ]
+   },
+   {
+    "config": "Units: Per Bone",
+    "messages": [
+     [
+      "INFO",
+      "Keys of 6 bone(s) moved to their new controls"
+     ]
+    ],
+    "units": [
+     6
+    ],
+    "key_map_len": [
+     6
+    ]
+   }
+  ]
+ }
+]

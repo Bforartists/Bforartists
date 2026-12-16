@@ -1,0 +1,272 @@
+{
+ "tag": "w13_min_nolink_pose",
+ "scenario": "min:obj,con,nolink,coll,vg:POSE:POSE",
+ "reps": 2,
+ "addon": "<work>\\wp_l_quickrig\\7292_bendy\\bfa_quick_bendy",
+ "blender": "5.4.0 Alpha",
+ "build": "0f4690e8647c",
+ "steps": [
+  "rep 0 prepare POSE",
+  "rep 0 operator",
+  "rep 0 redo panel change 1",
+  "rep 0 redo panel change 2",
+  "rep 0 Ctrl+Z",
+  "rep 0 Ctrl+Shift+Z",
+  "rep 0 Ctrl+Z again",
+  "rep 0 Ctrl+Z twice more, Ctrl+Shift+Z three times",
+  "rep 0 operator again on the result",
+  "rep 0 Ctrl+Z after the second call",
+  "rep 1 reopen the file",
+  "rep 1 prepare POSE",
+  "rep 1 operator",
+  "rep 1 redo panel change 1",
+  "rep 1 redo panel change 2",
+  "rep 1 Ctrl+Z",
+  "rep 1 Ctrl+Shift+Z",
+  "rep 1 Ctrl+Z again",
+  "rep 1 Ctrl+Z twice more, Ctrl+Shift+Z three times",
+  "rep 1 operator again on the result",
+  "rep 1 Ctrl+Z after the second call"
+ ],
+ "checks": [
+  {
+   "name": "rep 0 operator finished",
+   "ok": true,
+   "s1": {
+    "mode": "POSE",
+    "nbones": 13,
+    "cons": 1,
+    "eval_pose_bones": 13,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 0 redo panel change 1 ran",
+   "ok": true,
+   "s2": {
+    "mode": "POSE",
+    "nbones": 13,
+    "cons": 1,
+    "eval_pose_bones": 13,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 0 redo panel change 2 ran",
+   "ok": false,
+   "s3": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 0 Ctrl+Z gives the state before the operator",
+   "ok": false,
+   "u1": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s0": {
+    "mode": "POSE",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 0 Ctrl+Shift+Z gives the last redo-panel result",
+   "ok": true,
+   "r1": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s3": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 0 Ctrl+Z again gives the state before the operator",
+   "ok": false,
+   "u2": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s0": {
+    "mode": "POSE",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 0 back at the last result after 3 undo and 3 redo",
+   "ok": true,
+   "s4": {
+    "mode": "POSE",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s3": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 1 operator finished",
+   "ok": true,
+   "s1": {
+    "mode": "POSE",
+    "nbones": 13,
+    "cons": 1,
+    "eval_pose_bones": 13,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 1 redo panel change 1 ran",
+   "ok": true,
+   "s2": {
+    "mode": "POSE",
+    "nbones": 13,
+    "cons": 1,
+    "eval_pose_bones": 13,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 1 redo panel change 2 ran",
+   "ok": false,
+   "s3": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 1 Ctrl+Z gives the state before the operator",
+   "ok": false,
+   "u1": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s0": {
+    "mode": "POSE",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 1 Ctrl+Shift+Z gives the last redo-panel result",
+   "ok": true,
+   "r1": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s3": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  },
+  {
+   "name": "rep 1 Ctrl+Z again gives the state before the operator",
+   "ok": false,
+   "u2": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s0": {
+    "mode": "POSE",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 1 back at the last result after 3 undo and 3 redo",
+   "ok": true,
+   "s4": {
+    "mode": "POSE",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   },
+   "s3": {
+    "mode": "OBJECT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 13
+   }
+  }
+ ],
+ "redo_list_after_redo": [
+  0,
+  0
+ ],
+ "survived": true,
+ "elapsed_s": 33.8,
+ "all_ok": false
+}

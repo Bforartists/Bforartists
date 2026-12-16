@@ -1,0 +1,329 @@
+[
+ {
+  "label": "c1 (shared control) alone",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.ctrl.002"
+  ],
+  "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "c3 (end control) alone",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.ctrl.004"
+  ],
+  "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "u2 (bendy bone)",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.bendy.002"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 2,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 1,
+  "stretch_to_after": 2,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 2,
+  "ok": true
+ },
+ {
+  "label": "c0+c1 (both controls of u1)",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.ctrl.001",
+   "Snake.ctrl.002"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 2,
+  "controls_before": 4,
+  "controls_after": 3,
+  "plain_bones_after": 1,
+  "stretch_to_after": 2,
+  "rest_disp_m": 7.152557373046875e-07,
+  "expected_units_left": 2,
+  "ok": true
+ },
+ {
+  "label": "c1+c2 (both controls of u2)",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.ctrl.002",
+   "Snake.ctrl.003"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 2,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 1,
+  "stretch_to_after": 2,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 2,
+  "ok": true
+ },
+ {
+  "label": "c1+c2+c3 (u2 and u3 explicit)",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.ctrl.002",
+   "Snake.ctrl.003",
+   "Snake.ctrl.004"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 1,
+  "controls_before": 4,
+  "controls_after": 2,
+  "plain_bones_after": 2,
+  "stretch_to_after": 1,
+  "rest_disp_m": 3.5762786865234375e-07,
+  "expected_units_left": 1,
+  "ok": true
+ },
+ {
+  "label": "c0+c3 (not one unit)",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.ctrl.001",
+   "Snake.ctrl.004"
+  ],
+  "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "nothing selected",
+  "mode": "EDIT",
+  "selected": [],
+  "result": "RuntimeError: Error: Select a bendy bone, or both controls of a unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "everything",
+  "mode": "EDIT",
+  "selected": [
+   "Snake.bendy.001",
+   "Snake.bendy.002",
+   "Snake.bendy.003",
+   "Snake.ctrl.001",
+   "Snake.ctrl.002",
+   "Snake.ctrl.003",
+   "Snake.ctrl.004"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 0,
+  "controls_before": 4,
+  "controls_after": 0,
+  "plain_bones_after": 3,
+  "stretch_to_after": 0,
+  "rest_disp_m": 2.384185791015625e-07,
+  "expected_units_left": 0,
+  "ok": true
+ },
+ {
+  "label": "c1 (shared control) alone",
+  "mode": "POSE",
+  "selected": [
+   "Snake.ctrl.002"
+  ],
+  "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "c3 (end control) alone",
+  "mode": "POSE",
+  "selected": [
+   "Snake.ctrl.004"
+  ],
+  "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "u2 (bendy bone)",
+  "mode": "POSE",
+  "selected": [
+   "Snake.bendy.002"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 2,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 1,
+  "stretch_to_after": 2,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 2,
+  "ok": true
+ },
+ {
+  "label": "c0+c1 (both controls of u1)",
+  "mode": "POSE",
+  "selected": [
+   "Snake.ctrl.001",
+   "Snake.ctrl.002"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 2,
+  "controls_before": 4,
+  "controls_after": 3,
+  "plain_bones_after": 1,
+  "stretch_to_after": 2,
+  "rest_disp_m": 7.152557373046875e-07,
+  "expected_units_left": 2,
+  "ok": true
+ },
+ {
+  "label": "c1+c2 (both controls of u2)",
+  "mode": "POSE",
+  "selected": [
+   "Snake.ctrl.002",
+   "Snake.ctrl.003"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 2,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 1,
+  "stretch_to_after": 2,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 2,
+  "ok": true
+ },
+ {
+  "label": "c1+c2+c3 (u2 and u3 explicit)",
+  "mode": "POSE",
+  "selected": [
+   "Snake.ctrl.002",
+   "Snake.ctrl.003",
+   "Snake.ctrl.004"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 1,
+  "controls_before": 4,
+  "controls_after": 2,
+  "plain_bones_after": 2,
+  "stretch_to_after": 1,
+  "rest_disp_m": 3.5762786865234375e-07,
+  "expected_units_left": 1,
+  "ok": true
+ },
+ {
+  "label": "c0+c3 (not one unit)",
+  "mode": "POSE",
+  "selected": [
+   "Snake.ctrl.001",
+   "Snake.ctrl.004"
+  ],
+  "result": "RuntimeError: Error: No unit is selected: a control alone does not count. Select the bendy bone, or both controls of one unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "nothing selected",
+  "mode": "POSE",
+  "selected": [],
+  "result": "RuntimeError: Error: Select a bendy bone, or both controls of a unit",
+  "units_before": 3,
+  "units_after": 3,
+  "controls_before": 4,
+  "controls_after": 4,
+  "plain_bones_after": 0,
+  "stretch_to_after": 3,
+  "rest_disp_m": 4.76837158203125e-07,
+  "expected_units_left": 3,
+  "ok": true
+ },
+ {
+  "label": "everything",
+  "mode": "POSE",
+  "selected": [
+   "Snake.bendy.001",
+   "Snake.bendy.002",
+   "Snake.bendy.003",
+   "Snake.ctrl.001",
+   "Snake.ctrl.002",
+   "Snake.ctrl.003",
+   "Snake.ctrl.004"
+  ],
+  "result": "{'FINISHED'}",
+  "units_before": 3,
+  "units_after": 0,
+  "controls_before": 4,
+  "controls_after": 0,
+  "plain_bones_after": 3,
+  "stretch_to_after": 0,
+  "rest_disp_m": 2.384185791015625e-07,
+  "expected_units_left": 0,
+  "ok": true
+ },
+ {
+  "all_ok": true
+ }
+]

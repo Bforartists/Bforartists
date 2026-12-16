@@ -1,0 +1,69 @@
+{
+ "convert, one unit": {
+  "label": "convert, one unit",
+  "mode_after_op": "OBJECT",
+  "undo_result": "{'FINISHED'}",
+  "changed_by_op": 33,
+  "differences_after_undo": [],
+  "n_differences": 0
+ },
+ "convert, 4 units, per bone off": {
+  "label": "convert, 4 units, per bone off",
+  "mode_after_op": "OBJECT",
+  "undo_result": "{'FINISHED'}",
+  "changed_by_op": 42,
+  "differences_after_undo": [],
+  "n_differences": 0
+ },
+ "convert, per bone, keep_weights off": {
+  "label": "convert, per bone, keep_weights off",
+  "mode_after_op": "OBJECT",
+  "undo_result": "{'FINISHED'}",
+  "changed_by_op": 41,
+  "differences_after_undo": [],
+  "n_differences": 0
+ },
+ "redo panel x3": {
+  "bones_redo": 25,
+  "bones_clean": 25,
+  "differences": [],
+  "n_differences": 0,
+  "objects": [
+   "BendyShape.Circle",
+   "Rig",
+   "Tube"
+  ],
+  "collections": [
+   "Bendy Controls",
+   "Bendy Deform"
+  ]
+ },
+ "grow in Edit Mode from a plain bone": {
+  "label": "grow in Edit Mode from a plain bone",
+  "changed_by_op": 7,
+  "n_differences": 0,
+  "differences_after_undo": [],
+  "new_bones": [
+   "Snake.bendy",
+   "Snake.ctrl.001",
+   "Snake.ctrl.002"
+  ]
+ },
+ "grow in Pose Mode from a plain bone": {
+  "label": "grow in Pose Mode from a plain bone",
+  "changed_by_op": 7,
+  "n_differences": 0,
+  "differences_after_undo": [],
+  "new_bones": [
+   "Snake.bendy",
+   "Snake.ctrl.001",
+   "Snake.ctrl.002"
+  ]
+ },
+ "remove one unit": {
+  "label": "remove one unit",
+  "changed_by_op": 10,
+  "n_differences": 0,
+  "differences_after_undo": []
+ }
+}

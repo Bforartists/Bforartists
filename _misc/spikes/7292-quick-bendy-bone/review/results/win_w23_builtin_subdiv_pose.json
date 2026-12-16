@@ -1,0 +1,134 @@
+{
+ "tag": "w23_builtin_subdiv_pose",
+ "scenario": "builtin_pose",
+ "reps": 3,
+ "addon": "<work>\\wp_l_quickrig\\7292_bendy\\bfa_quick_bendy",
+ "blender": "5.4.0 Alpha",
+ "build": "0f4690e8647c",
+ "steps": [
+  "rep 0 prepare EDIT",
+  "rep 0 subdivide",
+  "rep 0 to Pose Mode",
+  "rep 0 Ctrl+Z",
+  "rep 0 Ctrl+Z",
+  "rep 0 Ctrl+Shift+Z x2",
+  "rep 0 Ctrl+Z x3",
+  "rep 1 reopen the file",
+  "rep 1 prepare EDIT",
+  "rep 1 subdivide",
+  "rep 1 to Pose Mode",
+  "rep 1 Ctrl+Z",
+  "rep 1 Ctrl+Z",
+  "rep 1 Ctrl+Shift+Z x2",
+  "rep 1 Ctrl+Z x3",
+  "rep 2 reopen the file",
+  "rep 2 prepare EDIT",
+  "rep 2 subdivide",
+  "rep 2 to Pose Mode",
+  "rep 2 Ctrl+Z",
+  "rep 2 Ctrl+Z",
+  "rep 2 Ctrl+Shift+Z x2",
+  "rep 2 Ctrl+Z x3"
+ ],
+ "checks": [
+  {
+   "name": "rep 0 two Ctrl+Z give the state before Subdivide",
+   "ok": true,
+   "u2": {
+    "mode": "EDIT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   },
+   "s0": {
+    "mode": "EDIT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 0 redo gives the subdivided pose state",
+   "ok": true,
+   "r2": {
+    "mode": "POSE",
+    "nbones": 24,
+    "cons": 0,
+    "eval_pose_bones": 24,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 1 two Ctrl+Z give the state before Subdivide",
+   "ok": true,
+   "u2": {
+    "mode": "EDIT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   },
+   "s0": {
+    "mode": "EDIT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 1 redo gives the subdivided pose state",
+   "ok": true,
+   "r2": {
+    "mode": "POSE",
+    "nbones": 24,
+    "cons": 0,
+    "eval_pose_bones": 24,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 2 two Ctrl+Z give the state before Subdivide",
+   "ok": true,
+   "u2": {
+    "mode": "EDIT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   },
+   "s0": {
+    "mode": "EDIT",
+    "nbones": 12,
+    "cons": 0,
+    "eval_pose_bones": 12,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  },
+  {
+   "name": "rep 2 redo gives the subdivided pose state",
+   "ok": true,
+   "r2": {
+    "mode": "POSE",
+    "nbones": 24,
+    "cons": 0,
+    "eval_pose_bones": 24,
+    "mesh_move": 0.0,
+    "ngroups": 12
+   }
+  }
+ ],
+ "survived": true,
+ "elapsed_s": 34.7,
+ "all_ok": true
+}

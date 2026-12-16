@@ -1,0 +1,69 @@
+--- ../bfa_quick_bendy/rig.py	2026-12-15 01:35:01.275213100 -0500
++++ code_patched/bfa_quick_bendy/rig.py	2026-12-15 02:07:13.209592800 -0500
+@@ -462,6 +462,7 @@
+         if m and m.group(1) in key_moves:
+             by_bone.setdefault(m.group(1), []).append((m.group(2), fc))
+     moved, notes = set(), []
++    baked = set()          # review patch: bones whose keys were sampled (one key per frame), reported to the user
+     for old, items in by_bone.items():
+         new, W = key_moves[old]
+         st = statics[old]
+@@ -540,6 +541,7 @@
+             if prop in (rot_prop, 'location'):
+                 fcs.remove(fc)
+         moved.add(old)
++        baked.add(old)
+     # empty groups of the old bones
+     if groups is not None:
+         for g in list(groups):
+@@ -550,6 +552,11 @@
+                     pass
+     for n in notes:
+         report('WARNING', n)
++    if baked:
++        # review patch: an animator must know that the keys are no longer the ones they set (a key on every frame, linear,
++        # quaternion rotation): on the s12 chain 4 Bezier keys became 30 linear keys per curve
++        report('WARNING', "Keys of %d bone(s) were re-sampled to one key per frame (quaternion rotation), because their control "
++                          "turns differently from the old bone: %s" % (len(baked), ", ".join(sorted(baked)[:6]) + (" ..." if len(baked) > 6 else "")))
+     return moved
+ 
+ 
+@@ -711,10 +718,22 @@
+ 
+ 
+ def get_selected_bones(context):
+-    """Names of the selected bones in Edit or Pose Mode."""
++    """Names of the selected bones in Edit or Pose Mode.
++    Review patch: only bones the user can see. A bone that is selected but sits only in a hidden bone collection was converted
++    too (Pose Mode, Tail.002 hidden and selected with Tail.005/.006: 2 chains, 3 bendy bones instead of 1 chain, 2 bendy bones).
++    Blender's context lists (visible_bones in Edit Mode, selected_pose_bones in Pose Mode) leave hidden bones out; without them
++    (a script without a 3D View context) every selected bone counts, as before."""
+     ob = context.object
+     if ob.mode == 'EDIT':
+-        return [eb.name for eb in ob.data.edit_bones if eb.select or (eb.select_head and eb.select_tail)]
++        names = [eb.name for eb in ob.data.edit_bones if eb.select or (eb.select_head and eb.select_tail)]
++        vis = getattr(context, "visible_bones", None)
++        if vis is not None:
++            seen = {eb.name for eb in vis if eb.id_data == ob.data}
++            names = [n for n in names if n in seen]
++        return names
++    vis = getattr(context, "selected_pose_bones", None)
++    if vis is not None:
++        return [pb.name for pb in vis if pb.id_data == ob]
+     return [pb.name for pb in ob.pose.bones if pose_selected(pb)]
+ 
+ 
+@@ -832,6 +851,13 @@
+         eb.bbone_x = eb.bbone_z = eb.length * 0.1
+         for c in list(eb.collections):
+             c.unassign(eb)
++    # review patch: keys that sit on removed controls (moved there by Units: Per Bone) no longer move anything after Remove
++    # (measured: a keyed straight6 converted Per Bone, then Remove: the mesh at a keyed frame 953 mm from the keyed pose, 18 curves
++    # left on deleted bones, no message). They are not moved back; say so, Ctrl+Z brings the controls and their keys back.
++    keyed_gone = sorted({m.group(1) for m in (_BONE_PATH.match(fc.data_path) for fc in _action_fcurves(arm_ob)) if m and m.group(1) in gone})
++    if keyed_gone:
++        report('WARNING', "Keys on the removed controls are lost (not moved back to the plain bones): " + ", ".join(keyed_gone[:6])
++               + (" ..." if len(keyed_gone) > 6 else "") + ". Ctrl+Z brings them back")
+     for g in gone:
+         ebs.remove(ebs[g])
+     # drop the ".bendy" token again so the plain bones read like plain bones

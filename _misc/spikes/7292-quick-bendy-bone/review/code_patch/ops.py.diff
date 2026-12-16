@@ -1,0 +1,63 @@
+--- bfa_quick_bendy/ops.py (builder)
++++ bfa_quick_bendy/ops.py (review patch)
+@@ -13,17 +13,20 @@
+ 
+ Where the operator ends, and why (found the hard way)
+     The operator writes more than edit bones: constraints (pose), vertex groups (mesh data), shapes and collections.
+-    An undo step pushed in Edit Mode is an armature-edit step that only stores edit bones, so Ctrl+Z restored the bones
+-    but not the pose channels / vertex groups, and Bforartists crashed in the dependency graph (two live-window runs, see
+-    FINDINGS.md). The operators therefore END IN POSE MODE: the step is then a full memfile step that restores everything,
+-    and Pose Mode is where the animator wants to be next (pull the controls). A native C++ operator in Edit Mode would
+-    only touch edit bones plus data it can restore itself.
++    An undo step pushed in Edit Mode is an armature-edit step that only stores edit bones, so it could not take back the
++    pose channels and vertex groups. The operators therefore END IN POSE MODE: the step is then a full memfile step that
++    restores everything, and Pose Mode is where the animator wants to be next (pull the controls). A native C++ operator
++    in Edit Mode would only touch edit bones plus data it can restore itself.
++    Review note: the window crashes on Ctrl+Z reported first came from the test script, which called the operator (and
++    undo) through bpy.ops without an undo push, so the undo history no longer matched the data. Called as the interface
++    calls it (one undo push), convert / Ctrl+Z / Ctrl+Shift+Z / redo panel ran without a crash in every window run.
++    Scripts that call this operator and then undo must pass undo=True: bpy.ops.armature.bfa_quick_bendy_bone('EXEC_DEFAULT', True, ...).
+ 
+ Limits
+     The mode switches happen inside one call, so the operator cannot be split into smaller undo steps.
+ """
+ import bpy
+-from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty
++from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, StringProperty
+ 
+ from . import recipe, rig
+ 
+@@ -78,6 +81,9 @@
+     grow_from: EnumProperty(name="Grow From", items=[('TAIL', "Tail", ""), ('HEAD', "Head", "")], default='TAIL')
+     grow_length: FloatProperty(name="Unit Length", default=0.0, min=0.0, unit='LENGTH',
+                                description="Length of a grown unit, 0 takes the length of the active bone")
++    # review patch: what execute really did ('CONVERT' or 'GROW'), for the redo panel. The operator ends in Pose Mode, so
++    # the panel cannot tell from the mode: it showed the Grow options (no Units, no Keep Weights) after every Convert.
++    done_action: StringProperty(default="", options={'HIDDEN', 'SKIP_SAVE'})
+ 
+     @classmethod
+     def poll(cls, context):
+@@ -127,6 +133,7 @@
+                 bpy.ops.object.mode_set(mode=start)
+                 return {'CANCELLED'}
+             self.report({'INFO'}, "Added bendy bone %s" % plan.units[0].name)
++        self.done_action = 'GROW' if action == 'GROW' else 'CONVERT'
+         bpy.ops.object.mode_set(mode='POSE')       # see the module header: the undo step must be a memfile step
+         return {'FINISHED'}
+ 
+@@ -134,9 +141,12 @@
+         layout = self.layout
+         layout.use_property_split = True
+         layout.use_property_decorate = False
+-        grow = self.action == 'GROW' or (context.object and context.object.mode == 'POSE')
+-        if self.action == 'AUTO' and context.object and context.object.mode == 'EDIT' and not rig.get_selected_bones(context):
+-            grow = True
++        if self.done_action:
++            grow = self.done_action == 'GROW'           # review patch: the redo panel shows what was done
++        else:
++            grow = self.action == 'GROW' or (context.object and context.object.mode == 'POSE')
++            if self.action == 'AUTO' and context.object and context.object.mode == 'EDIT' and not rig.get_selected_bones(context):
++                grow = True
+         if grow:
+             layout.prop(self, "grow_from")
+             layout.prop(self, "grow_length")

@@ -1,0 +1,40 @@
+{
+ "a_edit_left_arm": {
+  "result": "{'FINISHED'}",
+  "bones": [
+   "chest",
+   "upper_arm.bendy.L",
+   "upper_arm.bendy.R",
+   "upper_arm.ctrl.001.L",
+   "upper_arm.ctrl.001.R",
+   "upper_arm.ctrl.002.L",
+   "upper_arm.ctrl.002.R"
+  ],
+  "mirror_edit": true
+ },
+ "b_pose_convert_on_converted_arm": {
+  "result": "RuntimeError: Error: Select the bones of a chain first",
+  "bones_after": 7
+ },
+ "c_pose_convert_plain": {
+  "names_before": [
+   "chest",
+   "forearm.L",
+   "forearm.R",
+   "hand.L",
+   "hand.R",
+   "upper_arm.L",
+   "upper_arm.R"
+  ],
+  "result": "{'FINISHED'}",
+  "bones": [
+   "chest",
+   "upper_arm.bendy.L",
+   "upper_arm.bendy.R",
+   "upper_arm.ctrl.001.L",
+   "upper_arm.ctrl.001.R",
+   "upper_arm.ctrl.002.L",
+   "upper_arm.ctrl.002.R"
+  ]
+ }
+}
