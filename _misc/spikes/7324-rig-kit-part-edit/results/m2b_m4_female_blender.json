@@ -1,0 +1,76 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "m4_female.blend",
+ "texts": 0,
+ "objects": [
+  "GEO-body_female_stylized",
+  "GEO-body_female_stylized Rig",
+  "GEO-body_female_stylized.eye.L",
+  "GEO-body_female_stylized.eye.R"
+ ],
+ "armatures": [
+  {
+   "name": "GEO-body_female_stylized Rig",
+   "version": 1,
+   "parts": [
+    [
+     "Spine",
+     "spine"
+    ],
+    [
+     "Arm.L",
+     "arm"
+    ],
+    [
+     "Arm.R",
+     "arm"
+    ],
+    [
+     "Leg.L",
+     "leg"
+    ],
+    [
+     "Leg.R",
+     "leg"
+    ]
+   ],
+   "bones": 78,
+   "ids": 40,
+   "ids_unique": true,
+   "controls": 24,
+   "controls_with_known_part": 24,
+   "sockets": [
+    [
+     "SOCK-shoulder.L",
+     "limb_root"
+    ],
+    [
+     "DEF-hand.L",
+     "digit_root"
+    ],
+    [
+     "SOCK-shoulder.R",
+     "limb_root"
+    ],
+    [
+     "DEF-hand.R",
+     "digit_root"
+    ],
+    [
+     "SOCK-neck",
+     "head_root"
+    ],
+    [
+     "SOCK-hip.L",
+     "leg_root"
+    ],
+    [
+     "SOCK-hip.R",
+     "leg_root"
+    ]
+   ],
+   "constraints": 50,
+   "drivers": 14
+  }
+ ]
+}

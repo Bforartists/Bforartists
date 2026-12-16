@@ -1,0 +1,172 @@
+{
+ "rv_finger": {
+  "kind": "chain",
+  "label": "Generic chain",
+  "name": "rv_finger",
+  "id": "rv_finger",
+  "sides": {
+   "mode": "LR",
+   "author": "L",
+   "mirror": true
+  },
+  "plug": {
+   "joint": "root",
+   "accepts": [
+    "limb_root"
+   ]
+  },
+  "finder_use": "chain",
+  "joints": [
+   [
+    "root",
+    "DEF-finger_01.L",
+    "head"
+   ],
+   [
+    "joint_1",
+    "DEF-finger_01.L",
+    "tail"
+   ],
+   [
+    "joint_2",
+    "DEF-finger_02.L",
+    "tail"
+   ],
+   [
+    "tip",
+    "DEF-finger_03.L",
+    "tail"
+   ]
+  ],
+  "errors": [],
+  "warnings": [],
+  "ms": 0.264
+ },
+ "rv_wing": {
+  "kind": "chain",
+  "label": "Generic chain",
+  "name": "rv_wing",
+  "id": "rv_wing",
+  "sides": {
+   "mode": "LR",
+   "author": "L",
+   "mirror": true
+  },
+  "plug": {
+   "joint": "root",
+   "accepts": [
+    "limb_root"
+   ]
+  },
+  "finder_use": "chain",
+  "joints": [
+   [
+    "root",
+    "DEF-wing_inner.L",
+    "head"
+   ],
+   [
+    "joint_1",
+    "DEF-wing_inner.L",
+    "tail"
+   ],
+   [
+    "joint_2",
+    "DEF-wing_outer.L",
+    "tail"
+   ],
+   [
+    "tip",
+    "DEF-feather_out_3.L",
+    "tail"
+   ]
+  ],
+  "errors": [],
+  "warnings": [],
+  "ms": 0.09
+ },
+ "rv_hindleg": {
+  "kind": "leg",
+  "label": "Leg",
+  "name": "rv_hindleg",
+  "id": "rv_hindleg",
+  "sides": {
+   "mode": "LR",
+   "author": "L",
+   "mirror": true
+  },
+  "plug": {
+   "joint": "hip",
+   "accepts": [
+    "leg_root"
+   ]
+  },
+  "finder_use": "limb",
+  "joints": [
+   [
+    "hip",
+    "DEF-thigh.L",
+    "head"
+   ],
+   [
+    "knee",
+    "DEF-thigh.L",
+    "tail"
+   ],
+   [
+    "ankle",
+    "DEF-shin.L",
+    "tail"
+   ],
+   [
+    "toe_tip",
+    "DEF-toe.L",
+    "tail"
+   ]
+  ],
+  "errors": [],
+  "warnings": [],
+  "ms": 0.07
+ },
+ "rv_neck": {
+  "kind": "spine",
+  "label": "Spine",
+  "name": "rv_neck",
+  "id": "rv_neck",
+  "sides": {
+   "mode": "C",
+   "author": "L",
+   "mirror": true
+  },
+  "plug": {
+   "joint": "",
+   "accepts": []
+  },
+  "finder_use": "trunk",
+  "joints": [
+   [
+    "pelvis",
+    "DEF-neck_01",
+    "head"
+   ],
+   [
+    "joint_1",
+    "DEF-neck_01",
+    "tail"
+   ],
+   [
+    "joint_2",
+    "DEF-neck_02",
+    "tail"
+   ],
+   [
+    "neck_base",
+    "DEF-head",
+    "tail"
+   ]
+  ],
+  "errors": [],
+  "warnings": [],
+  "ms": 0.044
+ }
+}

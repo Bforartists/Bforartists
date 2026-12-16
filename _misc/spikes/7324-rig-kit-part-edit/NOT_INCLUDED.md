@@ -1,0 +1,112 @@
+# Not included
+
+Left out of the published record, and why.
+
+- brief or backup: 2 item(s)
+  - `BRIEF_7324.md`
+  - `review/REVIEW_BRIEF.md`
+- dir __pycache__: 4 item(s)
+  - `bfa_rigging/__pycache__`
+  - `review/tests/__pycache__`
+  - `rv/tests/__pycache__`
+  - `tests/__pycache__`
+- dir blend: 3 item(s)
+  - `blend`
+  - `review/blend`
+  - `rv/blend`
+- dir logs: 3 item(s)
+  - `logs`
+  - `review/logs`
+  - `rv/logs`
+- dir session: 1 item(s)
+  - `session`
+- dir tmp: 3 item(s)
+  - `tmp`
+  - `review/tmp`
+  - `rv/tmp`
+- dir userres_blender: 1 item(s)
+  - `userres_blender`
+- dir userres_head: 3 item(s)
+  - `userres_head`
+  - `review/userres_head`
+  - `rv/userres_head`
+- dir userres_live: 2 item(s)
+  - `userres_live`
+  - `review/userres_live`
+- dir userres_user_opengl: 1 item(s)
+  - `userres_user_opengl`
+- dir userres_user_vulkan: 1 item(s)
+  - `userres_user_vulkan`
+- ext .blend: 8 item(s)
+  - `bfa_rigging/parts.blend`
+  - `library/live/hand_arm.blend`
+  - `library/live/rigify_leg.blend`
+  - `library/live/tail_six.blend`
+  - `library/live/torso_simple.blend`
+  - `library/p9/saved_arm.blend`
+  - `library/t4/hand_arm_test.blend`
+  - `review/code_patched/bfa_rigging/parts.blend`
+- ext .png: 759 item(s)
+  - `bfa_rigging/part_arm_preview.png`
+  - `bfa_rigging/part_leg_preview.png`
+  - `bfa_rigging/part_spine_preview.png`
+  - `review/code_patched/bfa_rigging/part_arm_preview.png`
+  - `review/code_patched/bfa_rigging/part_leg_preview.png`
+  - `review/code_patched/bfa_rigging/part_spine_preview.png`
+  - `review/screens/dogpatched_opengl_00_rig_tabs.png`
+  - `review/screens/dogpatched_opengl_01_object_menu.png`
+  - `review/screens/dogpatched_opengl_02_first_guess.png`
+  - `review/screens/dogpatched_opengl_03_fetlock_added.png`
+  - `review/screens/dogpatched_opengl_04_reordered.png`
+  - `review/screens/dogpatched_opengl_05_renamed.png`
+  - `review/screens/dogpatched_opengl_06_removed.png`
+  - `review/screens/dogpatched_opengl_07_rebound.png`
+  - `review/screens/dogpatched_opengl_08_after_ctrl_z.png`
+  - `review/screens/dogpatched_opengl_09_list_bottom.png`
+  - `review/screens/dogpatched_opengl_10_sidebar_scrolled.png`
+  - `review/screens/dogpatched_opengl_11b_kind_menu.png`
+  - `review/screens/dogpatched_opengl_11c_side_menu.png`
+  - `review/screens/dogpatched_opengl_11_socket_fields.png`
+  - `review/screens/dogpatched_opengl_12b_after_add_socket.png`
+  - `review/screens/dogpatched_opengl_12_socket_kind_set.png`
+  - `review/screens/dogpatched_opengl_13b_scrolled_up.png`
+  - `review/screens/dogpatched_opengl_13_socket_added.png`
+  - `review/screens/dogpatched_opengl_14_named.png`
+  - `review/screens/dogpatched_opengl_15_before_mark.png`
+  - `review/screens/dogpatched_opengl_16_marked.png`
+  - `review/screens/dogpatched_opengl_17_object_menu_part.png`
+  - `review/screens/dogpatched_opengl_18_test_drop_preview.png`
+  - `review/screens/dogpatched_opengl_19_released.png`
+  - `review/screens/dogpatched_opengl_20_adjust.png`
+  - `review/screens/dogpatched_opengl_21_handles_on_leg.png`
+  - `review/screens/dogpatched_opengl_22_built.png`
+  - `review/screens/dogpatched_opengl_23_mode_menu.png`
+  - `review/screens/dogpatched_opengl_24_posed.png`
+  - `review/screens/dogpatched_opengl_25_after_ctrl_z.png`
+  - `review/screens/dogpatched_opengl_dog_apply_search.png`
+  - `review/screens/dog_opengl_00_rig_tabs.png`
+  - `review/screens/dog_opengl_01_object_menu.png`
+  - `review/screens/dog_opengl_02_first_guess.png`
+- json over 60 KB: 20 item(s)
+  - `results/m1_female_ortho.json`
+  - `results/m1_female_persp.json`
+  - `results/m1_female_persp_always.json`
+  - `results/m1_female_persp_never.json`
+  - `results/m1_heavy_ortho.json`
+  - `results/m1_heavy_persp.json`
+  - `results/m1_heavy_persp_always.json`
+  - `results/m1_heavy_persp_never.json`
+  - `results/m1_light_ortho.json`
+  - `results/m1_light_persp.json`
+  - `results/m1_light_persp_always.json`
+  - `results/m1_light_persp_never.json`
+  - `results/m1_male_ortho.json`
+  - `results/m1_male_persp.json`
+  - `results/m1_male_persp_always.json`
+  - `results/m1_male_persp_never.json`
+  - `review/results/h10_refit_fix.json`
+  - `review/results/h2_refit.json`
+  - `review/results/h2_refit_patched.json`
+  - `rv/results/h2_refit.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB, no builder briefs. The built `.blend` files are reproduced by the scripts.

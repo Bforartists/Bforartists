@@ -1,0 +1,93 @@
+{
+ "a_name_arm": {
+  "marked": true,
+  "msgs": [],
+  "object": "Arm",
+  "id": "arm",
+  "shipped_arm_landmarks_after_sequence": [
+   "shoulder",
+   "wrist",
+   "tip"
+  ],
+  "shipped_build": "FAILED ValueError: recipe expression not allowed: Name(id='elbow', ctx=Load())"
+ },
+ "b_library": {
+  "marked": true,
+  "first_save": [
+   true,
+   "hind_leg.blend"
+  ],
+  "second_save_without_asking": [
+   false,
+   "hind_leg.blend already exists. Nothing was written."
+  ],
+  "file_kb": 14.8,
+  "file_objects": [
+   "WGT-rv-foot",
+   "Hind leg"
+  ],
+  "file_armatures": [
+   "rv_hindleg"
+  ],
+  "file_meshes": [
+   "WGT-rv-foot"
+  ],
+  "built_in_new_file": {
+   "bones": 9,
+   "objects_after": [
+    "Dog rig",
+    "WGT-rv-foot",
+    "WGT-rv-foot.001"
+   ],
+   "armatures": [
+    "Dog rig"
+   ],
+   "orphan_armatures": []
+  },
+  "adjust_after_library_changed": {
+   "ok": true,
+   "moved": 9,
+   "hock_error_mm": 0.0
+  }
+ },
+ "c_same_name": {
+  "first": {
+   "ok": true,
+   "object": "Digit",
+   "id": "digit"
+  },
+  "second": {
+   "ok": true,
+   "object": "Digit.001",
+   "id": "digit_001"
+  },
+  "saved": [
+   "No parts library folder is set. Choose one in the add-on preferences (or the Rig tab).",
+   "No parts library folder is set. Choose one in the add-on preferences (or the Rig tab)."
+  ],
+  "temp_tile_files_left": [
+   "bfa_rig_tile_arm.png",
+   "bfa_rig_tile_digit.png",
+   "bfa_rig_tile_digit_001.png"
+  ]
+ },
+ "d_leftovers": {
+  "duplicate": [
+   "FINISHED"
+  ],
+  "after_duplicate_active": true,
+  "duplicate_then_cancel_new_objects": [
+   "Part Arm copy"
+  ]
+ },
+ "e_register_load": {
+  "unregister_twice": "FAILED RuntimeError: unregister_class(...):, missing bl_rna attribute from '_RNAMeta' instance (may not be registered)",
+  "register_twice": "FAILED ValueError: register_class(...): already registered as a subclass 'BFA_RIG_OT_drop_part'",
+  "part_keymap_items_after_register_twice": 7,
+  "load_post_handlers_named_alive": 2,
+  "active_before_load": true,
+  "active_after_reopen_same_file": true,
+  "rig_of_after_reopen": "rv_hindleg",
+  "active_after_new_file": false
+ }
+}

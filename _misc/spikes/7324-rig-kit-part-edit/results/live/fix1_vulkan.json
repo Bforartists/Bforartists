@@ -1,0 +1,40 @@
+{
+ "tag": "fix1",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the test armature is posed (a deform bone is far from its rest bone)",
+   "ok": true,
+   "mm": 269.3
+  },
+  {
+   "name": "entered from Armature Edit Mode",
+   "ok": true
+  },
+  {
+   "name": "Part Edit shows the armature in its rest position: the viewport's bones are where the handles and dots are (max distance, mm)",
+   "ok": true,
+   "pose_position": "REST",
+   "mm": 0.0
+  },
+  {
+   "name": "the settings popover opened by a click on the header arrow (the area below it went dark)",
+   "ok": true,
+   "before": 111.8,
+   "after": 73.1
+  },
+  {
+   "name": "Enter (Done) put the artist back in Armature Edit Mode",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "the armature's pose setting is back (Pose Position)",
+   "ok": true,
+   "pose_position": "POSE"
+  }
+ ],
+ "posed_off_mm": 269.3,
+ "elapsed_s": 13.5,
+ "all_ok": true
+}

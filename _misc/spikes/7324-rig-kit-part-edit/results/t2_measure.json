@@ -1,0 +1,742 @@
+{
+ "bodies": {
+  "light": {
+   "L": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 4.190951585769653e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0005,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.0,
+        0.012
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.02,
+        10.048
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 2.491287887096405e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.009
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.021,
+        10.048
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.L",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.00072
+      }
+     ],
+     "ms": 28.7,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.9823,
+       0.8856,
+       0.85
+      ]
+     },
+     "mirror": false,
+     "bones": 15
+    }
+   },
+   "R": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 3.3760443329811096e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0001,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.0
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.02,
+        10.048
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 2.9569491744041443e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.0
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.02,
+        10.048
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.R",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.00024
+      }
+     ],
+     "ms": 30.5,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.9823,
+       0.8856,
+       0.85
+      ]
+     },
+     "mirror": true,
+     "bones": 15
+    }
+   }
+  },
+  "heavy": {
+   "L": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 4.190951585769653e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0001,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.012
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.02,
+        10.048
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 2.491287887096405e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.004
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.021,
+        10.048
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.L",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.00073
+      }
+     ],
+     "ms": 29.2,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.9823,
+       0.8856,
+       0.85
+      ]
+     },
+     "mirror": false,
+     "bones": 15
+    }
+   },
+   "R": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 4.190951585769653e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0005,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.009
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.02,
+        10.048
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 2.491287887096405e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.0
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.02,
+        10.048
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.R",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.00037
+      }
+     ],
+     "ms": 34.0,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.9823,
+       0.8856,
+       0.85
+      ]
+     },
+     "mirror": true,
+     "bones": 15
+    }
+   }
+  },
+  "female": {
+   "L": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 5.9604644775390625e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0006,
+      "fk_mm": 0.0001
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.016
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.019,
+        9.455
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 7.450580596923828e-06,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.0,
+        0.017
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.018,
+        9.455
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.L",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.0004
+      }
+     ],
+     "ms": 29.3,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.7719,
+       0.7278,
+       0.8184
+      ]
+     },
+     "mirror": false,
+     "bones": 15
+    }
+   },
+   "R": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 5.9604644775390625e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0006,
+      "fk_mm": 0.0001
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.001,
+        0.022
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.019,
+        9.455
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 7.450580596923828e-06,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.0,
+        0.0
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.018,
+        9.455
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.R",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.00079
+      }
+     ],
+     "ms": 30.2,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.7719,
+       0.7278,
+       0.8184
+      ]
+     },
+     "mirror": true,
+     "bones": 15
+    }
+   }
+  },
+  "male": {
+   "L": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 5.9604644775390625e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0004,
+      "fk_mm": 0.0001
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.0,
+        0.021
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.007,
+        9.506
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 0.0,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0004,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.0,
+        0.022
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.007,
+        9.506
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.L",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.00068
+      }
+     ],
+     "ms": 23.9,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.9156,
+       0.8486,
+       1.0281
+      ]
+     },
+     "mirror": false,
+     "bones": 15
+    }
+   },
+   "R": {
+    "recipe": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 5.9604644775390625e-05,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0003,
+      "fk_mm": 0.0001
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.0,
+        0.017
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.007,
+        9.506
+       ]
+      }
+     }
+    },
+    "refit": {
+     "joint_error_mm": {
+      "shoulder": 0.0,
+      "elbow": 0.0,
+      "wrist": 0.0,
+      "hand_tip": 0.0
+     },
+     "pole_plane_mm": 0.0,
+     "pole_side_ok": true,
+     "rest": {
+      "ik_mm": 0.0004,
+      "fk_mm": 0.0
+     },
+     "snaps": {
+      "fk_to_ik": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.0,
+        0.019
+       ]
+      },
+      "ik_to_fk": {
+       "result": [
+        "FINISHED"
+       ],
+       "residual_mm_deg": [
+        0.007,
+        9.506
+       ]
+      }
+     },
+     "pole_fit": [
+      {
+       "bone": "ik_fore.R",
+       "pole_angle_deg": -90.0,
+       "rest_error_mm": 0.00094
+      }
+     ],
+     "ms": 28.6,
+     "frames": {
+      "rest_bent": true,
+      "placed_bent": true,
+      "seg_ratio": [
+       0.9156,
+       0.8486,
+       1.0281
+      ]
+     },
+     "mirror": true,
+     "bones": 15
+    }
+   }
+  }
+ },
+ "program": "5.4.0 Alpha",
+ "worst_refit": {
+  "joint_error_mm": 0.0,
+  "pole_plane_mm": 2.9569491744041443e-05,
+  "ik_rest_mm": 0.0004,
+  "fk_rest_mm": 0.0,
+  "snap_mm": 0.021,
+  "snap_deg": 10.048
+ },
+ "worst_recipe": {
+  "joint_error_mm": 0.0,
+  "pole_plane_mm": 5.9604644775390625e-05,
+  "ik_rest_mm": 0.0006,
+  "fk_rest_mm": 0.0001,
+  "snap_mm": 0.02,
+  "snap_deg": 10.048
+ },
+ "pole_side_all_ok": true
+}

@@ -1,0 +1,98 @@
+{
+ "name_collision": {
+  "after_shipped_reread": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "hand_tip"
+  ],
+  "after_local_drag": [
+   "root",
+   "joint_1",
+   "joint_2",
+   "tip"
+  ],
+  "after_shipped_again_cached": [
+   "root",
+   "joint_1",
+   "joint_2",
+   "tip"
+  ],
+  "finder_length_shipped": 0.7,
+  "finder_length_now": 0.0901,
+  "variant_ids": {
+   "local": "arm",
+   "shipped": [
+    "arm",
+    "chain2",
+    "chain3"
+   ]
+  },
+  "default_guess_joints": [
+   "root",
+   "joint_1",
+   "joint_2",
+   "tip"
+  ],
+  "shipped_build": "FAILED ValueError: recipe expression not allowed: Name(id='wrist', ctx=Load())"
+ },
+ "robustness": {
+  "unknown field: read keeps it": "ok: True",
+  "unknown field: drop definition": "ok: chain",
+  "unknown field: Part Edit opens and Done writes it back": "ok: True",
+  "newer version: drop definition (the drop operator reports it as 'Rig part: ...')": "ValueError: this part was made by a newer version of the kit (contract version 2)",
+  "newer version: Make Part / Edit Part (partedit.begin)": "ValueError: this part was made by a newer version of the kit (contract version 2)",
+  "damaged JSON: drop definition": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 44 (char 43)",
+  "damaged JSON: Make Part / Edit Part (partedit.begin)": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 44 (char 43)",
+  "graph builder: validate": "ok: ([], ['The graph builder is only a hook in this version: nothing is built from it.'])"
+ },
+ "validate": {
+  "Part Arm": {
+   "errors": [],
+   "warnings": [],
+   "variants": [
+    "arm",
+    "chain2",
+    "chain3"
+   ]
+  },
+  "Part Leg": {
+   "errors": [],
+   "warnings": [],
+   "variants": [
+    "leg"
+   ]
+  },
+  "Part Spine": {
+   "errors": [],
+   "warnings": [],
+   "variants": [
+    "spine"
+   ]
+  },
+  "Arm FKIK": {
+   "errors": [],
+   "warnings": []
+  },
+  "Tail Six": {
+   "errors": [],
+   "warnings": []
+  },
+  "Torso Simple": {
+   "errors": [],
+   "warnings": []
+  },
+  "Leg Rigify L": {
+   "errors": [],
+   "warnings": []
+  },
+  "rv_hindleg (first guess)": {
+   "errors": [],
+   "warnings": []
+  },
+  "rv_neck (first guess)": {
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

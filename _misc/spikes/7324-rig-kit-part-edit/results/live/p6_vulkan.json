@@ -1,0 +1,137 @@
+{
+ "tag": "p6",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the Torso simple tile was dragged from the shelf",
+   "ok": true,
+   "tile": {
+    "Torso simple": 6,
+    "Hand arm": 0
+   }
+  },
+  {
+   "name": "mid-drag: the trunk finder found the torso",
+   "ok": true,
+   "kind": "ok",
+   "guess": "mesh",
+   "reason": ""
+  },
+  {
+   "name": "the torso is built with its two sockets",
+   "ok": true,
+   "how": "built",
+   "sockets": [
+    "shoulder_sock.L",
+    "shoulder_sock.R"
+   ]
+  },
+  {
+   "name": "arm over the L socket: the socket is the target",
+   "ok": true,
+   "kind": "ok",
+   "socket": 0
+  },
+  {
+   "name": "arm over the R socket: the socket is the target",
+   "ok": true,
+   "kind": "ok",
+   "socket": 1
+  },
+  {
+   "name": "torso and two arms in one rig (Torso, Hand arm.L, Hand arm.R)",
+   "ok": true,
+   "parts": [
+    "Hand arm.L",
+    "Hand arm.R",
+    "Torso"
+   ]
+  },
+  {
+   "name": "the arms' root bones hang from the torso's socket bones",
+   "ok": true,
+   "roots": [
+    [
+     "fk_upper.L",
+     "shoulder_sock.L"
+    ],
+    [
+     "ik_upper.L",
+     "shoulder_sock.L"
+    ],
+    [
+     "ik_hand.L",
+     "shoulder_sock.L"
+    ],
+    [
+     "pole.L",
+     "shoulder_sock.L"
+    ],
+    [
+     "DEF-upper.L",
+     "shoulder_sock.L"
+    ],
+    [
+     "fk_upper.R",
+     "shoulder_sock.R"
+    ]
+   ]
+  },
+  {
+   "name": "turning the chest carries the arm",
+   "ok": true,
+   "moved_mm": 251.8
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.0156660079956055
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "tile_index": {
+  "Torso simple": 6,
+  "Hand arm": 0
+ },
+ "sockets": [
+  [
+   "BIPED Light Rig:shoulder_sock.L",
+   "L",
+   [
+    4.729,
+    -0.002,
+    1.454
+   ]
+  ],
+  [
+   "BIPED Light Rig:shoulder_sock.R",
+   "R",
+   [
+    4.271,
+    -0.002,
+    1.454
+   ]
+  ]
+ ],
+ "parts": [
+  "Hand arm.L",
+  "Hand arm.R",
+  "Torso"
+ ],
+ "elapsed_s": 41.8,
+ "all_ok": true
+}

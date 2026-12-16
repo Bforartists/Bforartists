@@ -1,0 +1,217 @@
+{
+ "female": {
+  "hand_segment_out_of_arm_plane_deg": 19.38,
+  "pole_plane_mm": 9.5,
+  "pole_weights_per_segment": [
+   [
+    0,
+    0.433
+   ],
+   [
+    1,
+    0.433
+   ],
+   [
+    2,
+    0.135
+   ]
+  ],
+  "pole_plane_mm_from_arm_segments_only": 0.0,
+  "snaps_before": {
+   "fk_to_ik": [
+    0.0,
+    0.01
+   ],
+   "ik_to_fk": [
+    4.002,
+    11.319
+   ]
+  },
+  "snaps_pole_in_plane": {
+   "fk_to_ik": [
+    0.0,
+    0.014
+   ],
+   "ik_to_fk": [
+    0.019,
+    9.455
+   ]
+  },
+  "fits_after": [
+   {
+    "bone": "ik_fore.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00022
+   }
+  ]
+ },
+ "male": {
+  "hand_segment_out_of_arm_plane_deg": 10.1,
+  "pole_plane_mm": 6.31,
+  "pole_weights_per_segment": [
+   [
+    0,
+    0.433
+   ],
+   [
+    1,
+    0.433
+   ],
+   [
+    2,
+    0.135
+   ]
+  ],
+  "pole_plane_mm_from_arm_segments_only": 0.0,
+  "snaps_before": {
+   "fk_to_ik": [
+    0.0,
+    0.023
+   ],
+   "ik_to_fk": [
+    2.596,
+    10.526
+   ]
+  },
+  "snaps_pole_in_plane": {
+   "fk_to_ik": [
+    0.0,
+    0.014
+   ],
+   "ik_to_fk": [
+    0.007,
+    9.506
+   ]
+  },
+  "fits_after": [
+   {
+    "bone": "ik_fore.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00044
+   }
+  ]
+ },
+ "light": {
+  "hand_segment_out_of_arm_plane_deg": 0.62,
+  "pole_plane_mm": 0.32,
+  "pole_weights_per_segment": [
+   [
+    0,
+    0.433
+   ],
+   [
+    1,
+    0.433
+   ],
+   [
+    2,
+    0.135
+   ]
+  ],
+  "pole_plane_mm_from_arm_segments_only": 0.0,
+  "snaps_before": {
+   "fk_to_ik": [
+    0.001,
+    0.0
+   ],
+   "ik_to_fk": [
+    0.172,
+    9.981
+   ]
+  },
+  "snaps_pole_in_plane": {
+   "fk_to_ik": [
+    0.001,
+    0.0
+   ],
+   "ik_to_fk": [
+    0.021,
+    10.048
+   ]
+  },
+  "fits_after": [
+   {
+    "bone": "ik_fore.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00048
+   }
+  ]
+ },
+ "straight": {
+  "down_L/builder": {
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -128,
+     "rest_error_mm": 0.02019
+    }
+   ],
+   "ik_at_rest_mm_deg": [
+    7.81,
+    38.0
+   ]
+  },
+  "down_L/roll_fit": {
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -90.0
+    }
+   ],
+   "ik_at_rest_mm_deg": [
+    0.013,
+    0.0
+   ]
+  },
+  "down_R/builder": {
+   "fits": [
+    {
+     "bone": "ik_fore.R",
+     "pole_angle_deg": -104,
+     "rest_error_mm": 0.02024
+    }
+   ],
+   "ik_at_rest_mm_deg": [
+    2.923,
+    14.0
+   ]
+  },
+  "down_R/roll_fit": {
+   "fits": [
+    {
+     "bone": "ik_fore.R",
+     "pole_angle_deg": -90.0
+    }
+   ],
+   "ik_at_rest_mm_deg": [
+    0.013,
+    0.0
+   ]
+  },
+  "forward_L/builder": {
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": 16,
+     "rest_error_mm": 0.02005
+    }
+   ],
+   "ik_at_rest_mm_deg": [
+    19.158,
+    106.0
+   ]
+  },
+  "forward_L/roll_fit": {
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -90.0
+    }
+   ],
+   "ik_at_rest_mm_deg": [
+    0.013,
+    0.0
+   ]
+  }
+ }
+}

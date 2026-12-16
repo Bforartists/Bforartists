@@ -1,0 +1,31 @@
+{
+ "tag": "a8_1080",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "adjust open",
+   "ok": true,
+   "title": "Adjust: Arm.R"
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    450.5,
+    398.5
+   ],
+   "distance": 1.7456820011138916
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "area_width": 897,
+ "window_width": 1080,
+ "header_region": [
+  2,
+  897
+ ],
+ "elapsed_s": 10.4,
+ "all_ok": true
+}

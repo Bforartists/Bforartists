@@ -1,0 +1,98 @@
+{
+ "checks": [
+  {
+   "name": "cut leg L: deform bones at rest after the refit (mm)",
+   "ok": true,
+   "jump_mm": 0.0003,
+   "relations": 27,
+   "ms": 14.0
+  },
+  {
+   "name": "cut leg R: deform bones at rest after the refit (mm)",
+   "ok": true,
+   "jump_mm": 0.0002,
+   "relations": 27,
+   "ms": 14.5
+  },
+  {
+   "name": "cut leg R: after Adjust's rebuild with two joints moved, deform bones at rest (mm)",
+   "ok": true,
+   "jump_mm": 0.0006
+  },
+  {
+   "name": "Mark as Part lists what points outside the cut, in plain words",
+   "ok": true,
+   "lines": [
+    "5 constraints point at bones outside this part: root (5), torso (2), ORG-spine (2), ORG-spine.003 (2), ORG-spine.006 (2)."
+   ]
+  },
+  {
+   "name": "a target rig that has bones called root, torso: no outside constraint binds to them",
+   "ok": true,
+   "bad": [],
+   "disabled_empty": 3
+  },
+  {
+   "name": "policy remove: the constraints that point outside are left out of the built rig (3 direct and 1 parent switch whose targets are all outside; the second parent switch keeps its inside targets)",
+   "ok": true,
+   "src": 50,
+   "built": 46
+  },
+  {
+   "name": "hind leg placed with the stifle nearly straight on the wrong side: the pole stays on the part's own side",
+   "ok": true,
+   "pole_along_part_bend_m": 0.247,
+   "placed_bent": false
+  },
+  {
+   "name": "Flip bend (the adjust header button's flag) turns the pole to the other side",
+   "ok": true,
+   "pole_along_part_bend_m": -0.2698
+  },
+  {
+   "name": "Flip bend at the build gives the same",
+   "ok": true,
+   "pole_along_part_bend_m": -0.2698
+  },
+  {
+   "name": "finger curl control: its custom shape scale follows the segment it hangs off, not the bone's own length",
+   "ok": true,
+   "before": [
+    0.029999999329447746,
+    0.029999999329447746,
+    0.029999999329447746
+   ],
+   "after": [
+    0.029999999329447746,
+    0.029999999329447746,
+    0.029999999329447746
+   ],
+   "segment": 0
+  },
+  {
+   "name": "three library builds leave one copy of each custom shape (no .001 copies)",
+   "ok": true,
+   "shapes": [
+    "WGT-box",
+    "WGT-circle",
+    "WGT-sphere"
+   ]
+  }
+ ],
+ "cut_leg": {
+  "L": {
+   "jump_mm": 0.0003,
+   "relations": 27,
+   "ms": 14.0
+  },
+  "R": {
+   "jump_mm": 0.0002,
+   "relations": 27,
+   "ms": 14.5
+  },
+  "R_rebuild": {
+   "jump_mm": 0.0006
+  }
+ },
+ "all_ok": true
+}

@@ -1,0 +1,18 @@
+{
+ "DEF-thigh.L": {
+  "head_mm": 0.0,
+  "tail_mm": 129.4
+ },
+ "DEF-shin.L": {
+  "head_mm": 129.4,
+  "tail_mm": 52.7
+ },
+ "DEF-meta.L": {
+  "head_mm": 52.7,
+  "tail_mm": 0.0
+ },
+ "DEF-toe.L": {
+  "head_mm": 0.0,
+  "tail_mm": 87.8
+ }
+}

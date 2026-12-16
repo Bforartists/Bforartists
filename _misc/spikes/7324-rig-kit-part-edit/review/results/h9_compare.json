@@ -1,0 +1,43 @@
+{
+ "programs": [
+  "5.4.0 Alpha",
+  "5.4.0 Alpha"
+ ],
+ "poses": {
+  "rest": {
+   "bone_mm": 0.0,
+   "bone_deg": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_by_pose_mm": 0.0,
+   "bones": 10
+  },
+  "foot_up_forward": {
+   "bone_mm": 0.0,
+   "bone_deg": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_by_pose_mm": 117.33,
+   "bones": 10
+  },
+  "foot_turned": {
+   "bone_mm": 0.0,
+   "bone_deg": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_by_pose_mm": 91.32,
+   "bones": 10
+  },
+  "pole_moved": {
+   "bone_mm": 0.0,
+   "bone_deg": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_by_pose_mm": 76.44,
+   "bones": 10
+  },
+  "toe_bent": {
+   "bone_mm": 0.0,
+   "bone_deg": 0.0,
+   "verts_mm": 0.0,
+   "verts_moved_by_pose_mm": 50.77,
+   "bones": 10
+  }
+ }
+}

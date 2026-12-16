@@ -1,0 +1,144 @@
+diff -ru '--exclude=__pycache__' bfa_rigging/contract.py bfa_rigging/contract.py
+--- bfa_rigging/contract.py	2026-12-14 23:52:24.952930400 -0500
++++ bfa_rigging/contract.py	2026-12-15 01:43:19.185752400 -0500
+@@ -55,6 +55,19 @@
+     return s or fallback
+ 
+ 
++SHIPPED_IDS = ("arm", "chain2", "chain3", "leg", "spine")          # review patch: the variant ids of the three shipped parts
++
++
++def unique_part_id(pid, name):
++    """review patch: limb.FINDERS, tube.SPECS, REG and the drop's variant list are keyed by the variant id, and a library part is read once and cached, so two parts with one id
++    take each other's finder and joint list (a part named "Arm" broke the shipped Arm's next drop). A made part gets an id that no shipped part and no other registered part has."""
++    k, cand = 1, pid
++    while cand in SHIPPED_IDS or (cand in REG and REG[cand]["contract"].get("name") != name):
++        k += 1
++        cand = "%s_%d" % (pid, k)
++    return cand
++
++
+ def label_from_id(i):
+     return str(i).replace("_", " ").strip().capitalize()
+ 
+@@ -157,7 +170,10 @@
+     if obj is None:
+         return None
+     if PROP in obj.keys():
+-        c = json.loads(obj[PROP])
++        try:
++            c = json.loads(obj[PROP])
++        except (ValueError, TypeError):          # review patch: a plain sentence instead of the JSON parser's message
++            raise ValueError("the part data on %r is damaged and cannot be read; Make Part on a copy of the armature starts it again" % obj.name)
+         if int(obj.get(PROP_VERSION, 1)) > VERSION:
+             raise ValueError("this part was made by a newer version of the kit (contract version %s)" % obj.get(PROP_VERSION))
+         return c
+diff -ru '--exclude=__pycache__' bfa_rigging/partedit.py bfa_rigging/partedit.py
+--- bfa_rigging/partedit.py	2026-12-15 00:17:13.646488500 -0500
++++ bfa_rigging/partedit.py	2026-12-15 01:45:34.774187700 -0500
+@@ -540,7 +540,7 @@
+         rig.name = c["name"]
+         c["name"] = rig.name
+         PE["rig"] = rig.name
+-    c["id"] = C.slug(c["name"])
++    c["id"] = C.unique_part_id(C.slug(c["name"]), c["name"])          # review patch: a part called "Arm" must not take the shipped Arm's variant id (the finder and joint list are keyed by it)
+     v = C.variant_of(c)
+     v["id"] = c["id"]
+     v["label"] = c.get("label") or c["name"]
+@@ -594,7 +594,14 @@
+ 
+ 
+ def cancel(context):
++    temp = PE.get("temp_object")          # review patch: a copy that Part Edit itself made (Duplicate to edit, Edit Part on a library part) goes away again on Cancel
+     end_session(context)
++    ob = bpy.data.objects.get(temp) if temp else None
++    if ob is not None and ob.type == 'ARMATURE':
++        arm = ob.data
++        bpy.data.objects.remove(ob)
++        if arm is not None and arm.users == 0:
++            bpy.data.armatures.remove(arm)
+     return "Part Edit: cancelled, nothing changed"
+ 
+ 
+diff -ru '--exclude=__pycache__' bfa_rigging/partedit_ui.py bfa_rigging/partedit_ui.py
+--- bfa_rigging/partedit_ui.py	2026-12-15 00:17:05.907904400 -0500
++++ bfa_rigging/partedit_ui.py	2026-12-15 01:45:34.906211200 -0500
+@@ -195,7 +195,12 @@
+         return ob is not None and ob.type == 'ARMATURE' and not P.active() and context.mode in {'OBJECT', 'POSE', 'EDIT_ARMATURE'}
+ 
+     def execute(self, context):
+-        P.begin(context, context.object)
++        try:
++            P.begin(context, context.object)
++        except ValueError as ex:          # review patch: a newer or damaged part contract is reported, not raised as a Python error
++            P.end_session(context, quiet=True)
++            self.report({'ERROR'}, "Make Part: %s" % ex)
++            return {'CANCELLED'}
+         self.report({'INFO'}, "Part Edit: click a bone end to add a joint, then Mark as Part")
+         return {'FINISHED'}
+ 
+@@ -223,7 +228,12 @@
+         ob = context.object
+         rig, cname = kit_part_rig(context)
+         if C.has(ob):
+-            P.begin(context, ob)
++            try:
++                P.begin(context, ob)
++            except ValueError as ex:          # review patch: a newer or damaged part contract is reported, not raised as a Python error
++                P.end_session(context, quiet=True)
++                self.report({'ERROR'}, "Edit Part: %s" % ex)
++                return {'CANCELLED'}
+             return {'FINISHED'}
+         if rig is not None:
+             coll = rig.data.collections_all[cname]
+@@ -266,6 +276,7 @@
+             o.name = o.name + " (copy)" if o.name in bpy.data.objects and bpy.data.objects[o.name] is not o else o.name
+             context.scene.collection.objects.link(o)
+             P.begin(context, o, notice="A copy of the part in %s: Mark as Part makes it a part of this file." % os.path.basename(defn["path"]))
++            PE["temp_object"] = o.name          # review patch: Cancel removes the copy again
+             return {'FINISHED'}
+         P.begin(context, None, c, readonly=True, notice="A shipped part: read-only. Duplicate to edit makes an armature part from it.")
+         return {'FINISHED'}
+@@ -289,6 +300,7 @@
+         c = armature_contract_from_built(rig, rep, c0, v)
+         C.write(rig, c)
+         P.begin(context, rig, notice="A copy of the shipped part %s as an armature part: change it, then Mark as Part." % c0["name"])
++        PE["temp_object"] = rig.name          # review patch: Cancel removes the copy again
+         return {'FINISHED'}
+ 
+ 
+diff -ru '--exclude=__pycache__' bfa_rigging/refit.py bfa_rigging/refit.py
+--- bfa_rigging/refit.py	2026-12-15 00:21:37.427003400 -0500
++++ bfa_rigging/refit.py	2026-12-15 01:43:32.892760700 -0500
+@@ -596,6 +596,7 @@
+     n_aligned = align_pass(place, aligned, src_len)
+     # --- bones in Edit Mode
+     bpy.ops.object.mode_set(mode='EDIT')
++    bones = [src.data.bones[n] for n in src_names]          # review patch: fetched again after the mode switch; the Bone objects held from before were read freed (source in the scene)
+     eb = arm.edit_bones
+     for b in bones:
+         nn = new_names[b.name]
+@@ -661,6 +662,7 @@
+                 except Exception:
+                     pass
+     bpy.ops.object.mode_set(mode='OBJECT')
++    bones = [src.data.bones[n] for n in src_names]          # review patch: fetched again after the mode switch (see above)
+     # --- collections, custom properties of the bones
+     cols = {cc.name: cc for cc in arm.collections_all}
+     in_part = set(new_names.values())
+@@ -795,11 +797,13 @@
+                     break
+                 chain.append(b)
+                 b = b.parent
+-            rest = [(p, rig.data.bones[p.name].tail_local.copy()) for p in chain]
++            # review patch: the bones' X axes count too (weighted by the bone's length): on a straight chain the tails do not change with the pole angle, so a fit by
++            # tails alone picked any angle and the chain came out turned about itself at rest (14 to 106 degrees measured)
++            rest = [(p, rig.data.bones[p.name].tail_local.copy(), Vector(rig.data.bones[p.name].matrix_local.col[0][:3]), rig.data.bones[p.name].length) for p in chain]
+ 
+             def err():
+                 ctx.view_layer.update()
+-                return sum((p.tail - t).length for p, t in rest)
++                return sum((p.tail - t).length + L * (Vector(p.matrix.col[0][:3]) - x).length for p, t, x, L in rest)
+             best = (1e9, 0.0)
+             for deg in range(-180, 180, 4):
+                 con.pole_angle = math.radians(deg)

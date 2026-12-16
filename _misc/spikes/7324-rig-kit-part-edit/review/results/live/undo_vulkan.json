@@ -1,0 +1,87 @@
+{
+ "tag": "undo",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Make Part from Edit Mode opens Part Edit",
+   "ok": true,
+   "mode_before": "EDIT_ARMATURE",
+   "mode_now": "OBJECT"
+  },
+  {
+   "name": "Enter is Done; the artist is back in the mode he came from",
+   "ok": false,
+   "mode_after": "OBJECT",
+   "mode_before": "EDIT_ARMATURE"
+  },
+  {
+   "name": "Mark as Part (header click): asset, contract, tile",
+   "ok": true,
+   "before": {
+    "object": "rv_neck",
+    "asset": false,
+    "contract": true,
+    "registered": [],
+    "shelf_yellow": 124,
+    "mode": "OBJECT"
+   },
+   "after": {
+    "object": "Neck",
+    "asset": true,
+    "contract": true,
+    "registered": [
+     "neck"
+    ],
+    "shelf_yellow": 156,
+    "mode": "OBJECT"
+   }
+  },
+  {
+   "name": "Ctrl+Z after Mark as Part takes the asset and its tile away",
+   "ok": true,
+   "after_undo": {
+    "object": null,
+    "asset": false,
+    "contract": false,
+    "registered": [
+     "neck"
+    ],
+    "shelf_yellow": 124,
+    "mode": "OBJECT"
+   }
+  },
+  {
+   "name": "Ctrl+Z after Mark as Part: the kit still lists the part (registries are Python state, not undone)",
+   "ok": true,
+   "registered": [
+    "neck"
+   ]
+  },
+  {
+   "name": "Ctrl+Shift+Z brings the part back",
+   "ok": true,
+   "after_redo": {
+    "object": "Neck",
+    "asset": true,
+    "contract": true,
+    "registered": [
+     "neck"
+    ],
+    "shelf_yellow": 156,
+    "mode": "OBJECT"
+   }
+  }
+ ],
+ "after_undo": {
+  "object": null,
+  "asset": false,
+  "contract": false,
+  "registered": [
+   "neck"
+  ],
+  "shelf_yellow": 124,
+  "mode": "OBJECT"
+ },
+ "elapsed_s": 14.1,
+ "all_ok": false
+}
