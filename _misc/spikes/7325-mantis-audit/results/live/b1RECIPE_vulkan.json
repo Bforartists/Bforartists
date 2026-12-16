@@ -1,0 +1,200 @@
+{
+ "tag": "b1RECIPE",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the drop built the part (kit tags written) from the recipe",
+   "ok": true,
+   "rig": true,
+   "by_graph": false,
+   "bones": 15,
+   "last": {
+    "armature": "BIPED Light Rig",
+    "bones": [
+     "root",
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L",
+     "ik_upper_arm.L",
+     "ik_forearm.L",
+     "ik_hand_m.L",
+     "ik_arm_pole.L",
+     "ik_hand.L",
+     "DEF-upper_arm.L",
+     "DEF-upper_arm.twist.L",
+     "DEF-forearm.L",
+     "DEF-forearm.twist.L",
+     "DEF-hand.L"
+    ]
+   }
+  },
+  {
+   "name": "the file has no text block",
+   "ok": true,
+   "trees": [],
+   "texts": 0
+  },
+  {
+   "name": "the offer is up",
+   "ok": true,
+   "offer": true
+  },
+  {
+   "name": "the click on the header offer opened the adjust mode on the graph part",
+   "ok": true,
+   "active": true,
+   "kind": "part",
+   "title": "Adjust: Arm.L"
+  },
+  {
+   "name": "the view moves while the handles are on",
+   "ok": true
+  },
+  {
+   "name": "the click on Apply ended the adjust mode",
+   "ok": true,
+   "adjusting": false
+  },
+  {
+   "name": "Apply ran the graph again: elbow bone at the handle, same bone names, same ids, hold bone back",
+   "ok": true,
+   "elbow_to_anchor_mm": 0.0,
+   "same_names": true,
+   "same_ids": true,
+   "hold_bone": true
+  },
+  {
+   "name": "the keyed pose still resolves after Apply (the graph rebuilt the armature) and plays",
+   "ok": true,
+   "fcurves": 3,
+   "frame10": 0.684
+  },
+  {
+   "name": "the drivers (ik switch) exist after the rebuild",
+   "ok": true,
+   "drivers": 3
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "regions": {
+  "HEADER": [
+   2,
+   719,
+   1080,
+   26
+  ],
+  "TOOL_HEADER": [
+   2,
+   693,
+   1080,
+   26
+  ],
+  "ASSET_SHELF": [
+   2,
+   52,
+   1080,
+   75
+  ],
+  "ASSET_SHELF_HEADER": [
+   2,
+   127,
+   1080,
+   24
+  ],
+  "TOOLS": [
+   2,
+   151,
+   132,
+   542
+  ],
+  "UI": [
+   862,
+   151,
+   220,
+   542
+  ],
+  "HUD": [
+   134,
+   151,
+   1,
+   1
+  ],
+  "WINDOW": [
+   2,
+   52,
+   1080,
+   693
+  ]
+ },
+ "builder_property": "RECIPE",
+ "drag_wiggles": [
+  1
+ ],
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "mesh",
+  "text": "measured on the mesh",
+  "confident": true,
+  "needs_adjust": false
+ },
+ "last_built": {
+  "armature": "BIPED Light Rig",
+  "bones": [
+   "root",
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "ik_upper_arm.L",
+   "ik_forearm.L",
+   "ik_hand_m.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ]
+ },
+ "built_by_graph": false,
+ "apply": {
+  "elbow_to_anchor_mm": 0.0,
+  "same_names": true,
+  "same_ids": true,
+  "hold_bone": true
+ },
+ "pose_ik_hand": {
+  "bone": "ik_hand.L",
+  "near_vertices": 94,
+  "near_followed_over_5mm": 93,
+  "near_max_mm": 128.5,
+  "far_vertices": 467,
+  "far_moved_over_1mm": 10,
+  "far_max_mm": 10.9,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "pose_fk_forearm": {
+  "bone": "fk_forearm.L",
+  "near_vertices": 94,
+  "near_followed_over_5mm": 94,
+  "near_max_mm": 399.1,
+  "far_vertices": 467,
+  "far_moved_over_1mm": 3,
+  "far_max_mm": 4.3,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "elapsed_s": 20.6,
+ "all_ok": true
+}

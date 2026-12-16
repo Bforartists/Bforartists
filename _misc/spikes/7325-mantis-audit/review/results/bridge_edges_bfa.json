@@ -1,0 +1,103 @@
+{
+ "core": "5.4.0 Alpha",
+ "source": "builder bridge",
+ "body_scale": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "A_name_collision": {
+  "existing_bones_before": [
+   "chest",
+   "root",
+   "spine"
+  ],
+  "error": null,
+  "built_into": "BIPED Light Rig",
+  "object_same": true,
+  "bones_after": [
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-hold",
+   "DEF-upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "fk_upper_arm.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "mch_ik_forearm.L",
+   "mch_ik_upper_arm.L"
+  ],
+  "existing_spine_bones_left": [],
+  "armature_objects": [
+   "BIPED Light Rig"
+  ]
+ },
+ "B_straight_arm_apply": {
+  "error": null,
+  "bones_before": 11,
+  "bones_after": 11,
+  "bone_names_after": [
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "mch_ik_upper_arm.L",
+   "mch_ik_forearm.L",
+   "ik_hand.L",
+   "DEF-upper_arm.L",
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "ik_arm_pole.L",
+   "DEF-hold"
+  ],
+  "kit_ids_before": 8,
+  "kit_ids_after": 8,
+  "part_collection_left": true,
+  "hold_bone": true,
+  "mesh_groups_without_bone": [],
+  "drivers": 3,
+  "mode": "OBJECT"
+ },
+ "B2_elbow_1mm_off_line": {
+  "error": null,
+  "bones_after": 11,
+  "pole_to_elbow_mm": 253.3688
+ },
+ "C_pole_vs_scale": {
+  "x1": {
+   "object_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "limb_mm": 505.8,
+   "pole_to_elbow_mm": 275.3,
+   "pole_over_limb": 0.5443
+  },
+  "x2": {
+   "object_scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "limb_mm": 1011.6,
+   "pole_to_elbow_mm": 550.6,
+   "pole_over_limb": 0.5443
+  },
+  "x0.5": {
+   "object_scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "limb_mm": 252.9,
+   "pole_to_elbow_mm": 137.7,
+   "pole_over_limb": 0.5443
+  }
+ },
+ "D_apply_with_foreign_bone": {
+  "error": null,
+  "foreign_bone_kept": false,
+  "bones": 11
+ }
+}

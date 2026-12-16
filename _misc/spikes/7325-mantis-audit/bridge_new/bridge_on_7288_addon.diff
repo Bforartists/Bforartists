@@ -1,0 +1,96 @@
+diff -ru -x __pycache__ -x '*.blend' -x '*.png' 7288_adjust_mode/bfa_rigging/__init__.py 7325_mantis_audit/bridge/bfa_rigging/__init__.py
+--- 7288_adjust_mode/bfa_rigging/__init__.py	2026-12-11 22:50:26.568984900 -0500
++++ 7325_mantis_audit/bridge/bfa_rigging/__init__.py	2026-12-14 23:21:37.380784100 -0500
+@@ -19,9 +19,9 @@
+ }
+ 
+ import importlib
+-from . import placement, tube, proxy, build, limb, guess, attach, drop, ops, adjust, adjust_ui, shelf
++from . import placement, tube, proxy, build, limb, guess, attach, drop, ops, adjust, adjust_ui, shelf, graphbuild
+ 
+-_modules = (placement, tube, proxy, build, limb, guess, attach, drop, ops, adjust, adjust_ui, shelf)
++_modules = (placement, tube, proxy, build, limb, guess, attach, drop, ops, adjust, adjust_ui, shelf, graphbuild)
+ 
+ 
+ def register():
+diff -ru -x __pycache__ -x '*.blend' -x '*.png' 7288_adjust_mode/bfa_rigging/adjust.py 7325_mantis_audit/bridge/bfa_rigging/adjust.py
+--- 7288_adjust_mode/bfa_rigging/adjust.py	2026-12-11 23:23:04.320095800 -0500
++++ 7325_mantis_audit/bridge/bfa_rigging/adjust.py	2026-12-14 23:33:13.102661800 -0500
+@@ -812,6 +812,7 @@
+         kids = attach.release_children(rig, bones)
+         worlds = {o.name: o.matrix_world.copy() for o, _b in kids}
+         rep = build_part.rebuild_part(rig, coll, part["pos"])
++        coll = rig.data.collections_all[part["coll"]]          # BFA #7325 spike: a graph part is rebuilt by Mantis, which makes the bone collections again: the old one is freed (using it crashed)
+         attach.reseat_children(rig, kids, worlds)
+         if wm.bfa_rig_adj_parent and taken_objects():
+             # review patch: only objects that hang from nothing yet are parented here. Pieces already bone-parented to the rig were reseated above on their own bones;
+diff -ru -x __pycache__ -x '*.blend' -x '*.png' 7288_adjust_mode/bfa_rigging/build.py 7325_mantis_audit/bridge/bfa_rigging/build.py
+--- 7288_adjust_mode/bfa_rigging/build.py	2026-12-11 23:59:19.829907000 -0500
++++ 7325_mantis_audit/bridge/bfa_rigging/build.py	2026-12-15 00:22:08.592205600 -0500
+@@ -118,6 +118,15 @@
+     object, or at the origin); meta = dict stored on the part's collection as bfa_rigging_* (anchors, options, guess), so the rig can be adjusted again."""
+     t_start = time.perf_counter()
+     rec = copy.deepcopy(recipe) if isinstance(recipe, dict) else load_recipe(recipe or variant)
++    if (rec.get("builder") or {}).get("kind") == "graph":
++        # BFA #7325 spike: a part whose recipe names a graph builder is made by executing the Mantis graph (graphbuild.py), not by the bone list below
++        from . import graphbuild
++        return graphbuild.build_graph_part(rec, landmarks, armature=armature, socket_bone=socket_bone, side=side, mesh=mesh, variant=variant, seed=seed, mask_radius=mask_radius,
++                                           name=name, region=region, bind_mode=bind_mode, proxy=proxy, frame=frame, meta=meta, avoid_names=avoid_names)
++    if armature is not None and any('"kind": "graph"' in c.get("bfa_rigging_recipe", "") for c in armature.data.collections_all):
++        # review patch (#7325): a recipe part added to an armature that holds a graph part is removed by the next Apply of that graph part (Mantis
++        # rebuilds the whole armature; measured live: the right arm vanished). It also hung from the left arm's bone (the graph rig has no shared root).
++        raise RuntimeError("this armature holds a part built by a graph, which rebuilds the whole armature: build this part on its own")
+     ctx = bpy.context
+     new_armature = armature is None
+     if new_armature:
+@@ -400,6 +409,9 @@
+     ctx = bpy.context
+     arm = rig.data
+     rec = json.loads(collection["bfa_rigging_recipe"])
++    if (rec.get("builder") or {}).get("kind") == "graph":
++        from . import graphbuild          # BFA #7325 spike: a graph part is rebuilt by running its graph again
++        return graphbuild.rebuild_graph_part(rig, collection, landmarks)
+     s, S = collection["bfa_rigging_suffix"], collection["bfa_rigging_suffix_cap"]
+     rec = _sub(rec, {"s": s, "S": S})
+     W2L = rig.matrix_world.inverted()
+diff -ru -x __pycache__ -x '*.blend' -x '*.png' 7288_adjust_mode/bfa_rigging/drop.py 7325_mantis_audit/bridge/bfa_rigging/drop.py
+--- 7288_adjust_mode/bfa_rigging/drop.py	2026-12-11 22:55:06.825523900 -0500
++++ 7325_mantis_audit/bridge/bfa_rigging/drop.py	2026-12-15 00:22:15.285424700 -0500
+@@ -930,6 +930,9 @@
+     if not skin or multi_skin:
+         body = None                       # bones only: nothing of the target is touched (multi_skin: the meshes are bound below)
+     rec = defn["recipes"].get(variant)
++    if variant == "arm" and getattr(bpy.context.window_manager, "bfa_rig_builder", "RECIPE") == "GRAPH":
++        from . import graphbuild          # BFA #7325 spike: the same part, built by a Mantis graph (the finder limits stay the recipe's)
++        rec = graphbuild.graph_recipe_for(rec)
+     fs = limb.finder_spec(variant, (defn.get("finders") or {}).get(variant))
+     i = state.get("socket_index")
+     at = state.get("attach")
+@@ -1453,6 +1456,8 @@
+ def register():
+     wm = bpy.types.WindowManager
+     wm.bfa_rig_variant = EnumProperty(name="Variant", items=_VARIANT_ITEMS, default="arm", description="Which variant of the part the drop builds (the mouse wheel changes it while dragging)")
++    wm.bfa_rig_builder = EnumProperty(name="Builder", items=[("RECIPE", "Recipe", "Bones from the part's JSON recipe"), ("GRAPH", "Graph (Mantis)", "Bones from a Mantis node graph; needs the Mantis add-on")],
++                                      default="RECIPE", description="What builds the Arm part: the part's own recipe, or a Mantis node graph")
+     wm.bfa_rig_flip_root = BoolProperty(name="Flip root end", default=False, description="Make the other end of the limb the root (F while dragging)")
+     wm.bfa_rig_max_radius = FloatProperty(name="Limb radius limit", default=0.12, min=0.02, max=2.0, unit='LENGTH',
+                                           description="A mesh thicker than this under the cursor is not taken for a limb")
+@@ -1467,4 +1472,4 @@
+     for c in reversed(classes):
+         bpy.utils.unregister_class(c)
+     wm = bpy.types.WindowManager
+-    del wm.bfa_rig_variant, wm.bfa_rig_flip_root, wm.bfa_rig_max_radius
++    del wm.bfa_rig_variant, wm.bfa_rig_builder, wm.bfa_rig_flip_root, wm.bfa_rig_max_radius
+diff -ru -x __pycache__ -x '*.blend' -x '*.png' 7288_adjust_mode/bfa_rigging/shelf.py 7325_mantis_audit/bridge/bfa_rigging/shelf.py
+--- 7288_adjust_mode/bfa_rigging/shelf.py	2026-12-11 22:55:40.424002800 -0500
++++ 7325_mantis_audit/bridge/bfa_rigging/shelf.py	2026-12-15 00:22:15.285424700 -0500
+@@ -149,6 +149,9 @@
+         wm = context.window_manager
+         layout.prop(wm, "bfa_rig_kit", text="Rigging Kit", icon='BONE_DATA', toggle=True)
+         layout.prop(wm, "bfa_rig_variant", text="Variant")
++        from . import graphbuild
++        if graphbuild.mantis_ready():          # BFA #7325 spike: the choice is only offered when the Mantis add-on is loaded
++            layout.prop(wm, "bfa_rig_builder", text="Builder")
+         layout.prop(wm, "bfa_rig_flip_root", text="Flip root end")
+         layout.prop(wm, "bfa_rig_max_radius", text="Limb radius limit")
+         socks = drop.find_sockets(context.scene, "limb_root,digit_root,leg_root,head_root")      # review patch: hip and neck sockets too

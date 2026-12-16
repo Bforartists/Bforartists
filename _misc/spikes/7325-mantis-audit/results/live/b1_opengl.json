@@ -1,0 +1,231 @@
+{
+ "tag": "b1",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the drop built the part through the graph (armature made by Mantis, kit tags written)",
+   "ok": false,
+   "rig": true,
+   "builder": null,
+   "bones": 11,
+   "graph_s": null,
+   "ms": 0
+  },
+  {
+   "name": "the Mantis tree is in the file and the file has no text block",
+   "ok": true,
+   "trees": [
+    "Arm_IKFK"
+   ],
+   "texts": 0
+  },
+  {
+   "name": "the offer is up",
+   "ok": true,
+   "offer": true
+  },
+  {
+   "name": "the click on the header offer opened the adjust mode on the graph part",
+   "ok": true,
+   "active": true,
+   "kind": "part",
+   "title": "Adjust: Arm.L"
+  },
+  {
+   "name": "the view moves while the handles are on",
+   "ok": true
+  },
+  {
+   "name": "the click on Apply ended the adjust mode",
+   "ok": true,
+   "adjusting": false
+  },
+  {
+   "name": "Apply ran the graph again: elbow bone at the handle, same bone names, same ids, hold bone back",
+   "ok": true,
+   "elbow_to_anchor_mm": 0.0,
+   "same_names": true,
+   "same_ids": true,
+   "hold_bone": true
+  },
+  {
+   "name": "the keyed pose still resolves after Apply (the graph rebuilt the armature) and plays",
+   "ok": true,
+   "fcurves": 3,
+   "frame10": 0.684
+  },
+  {
+   "name": "the drivers (ik switch) exist after the rebuild",
+   "ok": true,
+   "drivers": 3
+  },
+  {
+   "name": "IK hand control moved: the mesh around the arm follows, the far mesh stays",
+   "ok": false,
+   "bone": "ik_hand.L",
+   "near_vertices": 118,
+   "near_followed_over_5mm": 117,
+   "near_max_mm": 130.0,
+   "far_vertices": 467,
+   "far_moved_over_1mm": 76,
+   "far_max_mm": 41.7,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  {
+   "name": "FK forearm turned: the mesh around the arm follows, the far mesh stays",
+   "ok": false,
+   "bone": "fk_forearm.L",
+   "near_vertices": 43,
+   "near_followed_over_5mm": 0,
+   "near_max_mm": 0.0,
+   "far_vertices": 489,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "regions": {
+  "HEADER": [
+   2,
+   719,
+   1080,
+   26
+  ],
+  "TOOL_HEADER": [
+   2,
+   693,
+   1080,
+   26
+  ],
+  "ASSET_SHELF": [
+   2,
+   52,
+   1080,
+   75
+  ],
+  "ASSET_SHELF_HEADER": [
+   2,
+   127,
+   1080,
+   24
+  ],
+  "TOOLS": [
+   2,
+   151,
+   132,
+   542
+  ],
+  "UI": [
+   862,
+   151,
+   220,
+   542
+  ],
+  "HUD": [
+   134,
+   151,
+   1,
+   1
+  ],
+  "WINDOW": [
+   2,
+   52,
+   1080,
+   693
+  ]
+ },
+ "builder_property": "GRAPH",
+ "drag_wiggles": [
+  1
+ ],
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "mesh",
+  "text": "measured on the mesh",
+  "confident": true,
+  "needs_adjust": false
+ },
+ "last_built": {
+  "armature": "BIPED Light Rig",
+  "bones": [
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "mch_ik_upper_arm.L",
+   "mch_ik_forearm.L",
+   "ik_hand.L",
+   "DEF-upper_arm.L",
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "ik_arm_pole.L"
+  ]
+ },
+ "apply": {
+  "elbow_to_anchor_mm": 0.0,
+  "same_names": true,
+  "same_ids": true,
+  "hold_bone": true
+ },
+ "pose_ik_hand": {
+  "bone": "ik_hand.L",
+  "near_vertices": 118,
+  "near_followed_over_5mm": 117,
+  "near_max_mm": 130.0,
+  "far_vertices": 467,
+  "far_moved_over_1mm": 76,
+  "far_max_mm": 41.7,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "pose_fk_forearm": {
+  "bone": "fk_forearm.L",
+  "near_vertices": 43,
+  "near_followed_over_5mm": 0,
+  "near_max_mm": 0.0,
+  "far_vertices": 489,
+  "far_moved_over_1mm": 0,
+  "far_max_mm": 0.0,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "inputs_node_values": {
+  "Shoulder": [
+   0.154,
+   0.0004,
+   1.4111
+  ],
+  "Elbow": [
+   0.4429,
+   0.0073,
+   1.3748
+  ],
+  "Wrist": [
+   0.683,
+   -0.0112,
+   1.4087
+  ],
+  "Tip": [
+   0.8835,
+   -0.0068,
+   1.4047
+  ]
+ },
+ "tree_nodes": 72,
+ "elapsed_s": 21.9,
+ "all_ok": false
+}

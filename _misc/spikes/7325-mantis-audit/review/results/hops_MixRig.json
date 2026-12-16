@@ -1,0 +1,57 @@
+{
+ "armature": "MixRig",
+ "bones": 11,
+ "deform": 10,
+ "constraints": 4,
+ "parents_free": {
+  "max": 1,
+  "median": 0.0,
+  "over4": 0,
+  "deform_count": 10,
+  "worst_bone": "stretch",
+  "worst_path": "stretch -STRETCH_TO:StretchTo(1)-> ctrl",
+  "any_bone_max": [
+   1,
+   "track"
+  ],
+  "per_deform": {
+   "sp0": 0,
+   "sp1": 0,
+   "sp2": 0,
+   "seg_0": 0,
+   "seg_1": 0,
+   "seg_2": 0,
+   "seg_3": 0,
+   "stretch": 1,
+   "avg": 1,
+   "track": 1
+  },
+  "cycles": []
+ },
+ "drivers": 2,
+ "parents_free_bbone_handles_count": {
+  "max": 1,
+  "median": 0.0,
+  "over4": 0,
+  "deform_count": 10,
+  "worst_bone": "stretch",
+  "worst_path": "stretch -STRETCH_TO:StretchTo(1)-> ctrl",
+  "any_bone_max": [
+   1,
+   "track"
+  ],
+  "per_deform": {
+   "sp0": 0,
+   "sp1": 0,
+   "sp2": 0,
+   "seg_0": 0,
+   "seg_1": 0,
+   "seg_2": 0,
+   "seg_3": 0,
+   "stretch": 1,
+   "avg": 1,
+   "track": 1
+  },
+  "cycles": []
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "armature": "MixRig",
+ "max_depth": 3,
+ "bones": {
+  "sp0": {
+   "depth": 0,
+   "chain": [
+    "sp0"
+   ]
+  },
+  "sp1": {
+   "depth": 1,
+   "chain": [
+    "sp1",
+    "sp0"
+   ]
+  },
+  "sp2": {
+   "depth": 2,
+   "chain": [
+    "sp2",
+    "sp1",
+    "sp0"
+   ]
+  },
+  "ctrl": {
+   "depth": 0,
+   "chain": [
+    "ctrl"
+   ]
+  },
+  "seg_0": {
+   "depth": 0,
+   "chain": [
+    "seg_0"
+   ]
+  },
+  "seg_1": {
+   "depth": 1,
+   "chain": [
+    "seg_1",
+    "seg_0"
+   ]
+  },
+  "seg_2": {
+   "depth": 2,
+   "chain": [
+    "seg_2",
+    "seg_1",
+    "seg_0"
+   ]
+  },
+  "seg_3": {
+   "depth": 3,
+   "chain": [
+    "seg_3",
+    "seg_2",
+    "seg_1",
+    "seg_0"
+   ]
+  },
+  "stretch": {
+   "depth": 0,
+   "chain": [
+    "stretch"
+   ]
+  },
+  "avg": {
+   "depth": 0,
+   "chain": [
+    "avg"
+   ]
+  },
+  "track": {
+   "depth": 0,
+   "chain": [
+    "track"
+   ]
+  }
+ }
+}

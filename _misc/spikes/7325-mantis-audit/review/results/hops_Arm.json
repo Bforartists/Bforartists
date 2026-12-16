@@ -1,0 +1,43 @@
+{
+ "armature": "Arm",
+ "bones": 10,
+ "deform": 3,
+ "constraints": 7,
+ "parents_free": {
+  "max": 2,
+  "median": 2,
+  "over4": 0,
+  "deform_count": 3,
+  "worst_bone": "DEF-upper_arm.L",
+  "worst_path": "DEF-upper_arm.L -COPY_TRANSFORMS:Copy mch_ik_upper_arm(1)-> mch_ik_upper_arm.L -IK:IK 2 bones(chain)(1)-> ik_hand.L",
+  "any_bone_max": [
+   2,
+   "DEF-upper_arm.L"
+  ],
+  "per_deform": {
+   "DEF-upper_arm.L": 2,
+   "DEF-forearm.L": 2,
+   "DEF-hand.L": 2
+  },
+  "cycles": []
+ },
+ "drivers": 3,
+ "parents_free_bbone_handles_count": {
+  "max": 2,
+  "median": 2,
+  "over4": 0,
+  "deform_count": 3,
+  "worst_bone": "DEF-upper_arm.L",
+  "worst_path": "DEF-upper_arm.L -COPY_TRANSFORMS:Copy mch_ik_upper_arm(1)-> mch_ik_upper_arm.L -IK:IK 2 bones(chain)(1)-> ik_hand.L",
+  "any_bone_max": [
+   2,
+   "DEF-upper_arm.L"
+  ],
+  "per_deform": {
+   "DEF-upper_arm.L": 2,
+   "DEF-forearm.L": 2,
+   "DEF-hand.L": 2
+  },
+  "cycles": []
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "tag": "rg",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "drop built the arm (GRAPH)",
+   "ok": true,
+   "by_graph": true,
+   "bones": 11
+  },
+  {
+   "name": "offer click opened Adjust",
+   "ok": true,
+   "title": "Adjust: Arm.L"
+  },
+  {
+   "name": "a real mouse drag moved the elbow handle",
+   "ok": true,
+   "px": [
+    605.3,
+    540.0
+   ],
+   "hot_before_press": 1,
+   "invoked": 1,
+   "moved_mm": 126.43,
+   "last_drag": {
+    "anchor": "elbow",
+    "pos": [
+     4.941830635070801,
+     0.008697509765625,
+     1.2834036350250244
+    ],
+    "snapped": true,
+    "alt": false,
+    "ctrl": false,
+    "shift": false
+   }
+  },
+  {
+   "name": "Apply after a real drag: elbow bone at the handle, same names and ids, hold bone, 3 drivers",
+   "ok": true,
+   "adjust_ended": true,
+   "elbow_to_handle_mm": 0.0,
+   "same_names": true,
+   "same_ids": true,
+   "hold_bone": true,
+   "drivers": 3,
+   "mesh_groups_without_bone": []
+  },
+  {
+   "name": "second arm (Graph) on the right forearm: the first arm is untouched",
+   "ok": true,
+   "right_bones": 0
+  },
+  {
+   "name": "Adjust Rig + a real drag + Esc: nothing changed",
+   "ok": true,
+   "adjust_rig": [
+    "FINISHED"
+   ],
+   "adjust_ended": true,
+   "rest_unchanged": true
+  },
+  {
+   "name": "undo steps ran without a crash",
+   "ok": true,
+   "steps": 5
+  }
+ ],
+ "builder": "GRAPH",
+ "scenario": "main",
+ "patched": false,
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drag": {
+  "px": [
+   605.3,
+   540.0
+  ],
+  "hot_before_press": 1,
+  "invoked": 1,
+  "moved_mm": 126.43,
+  "last_drag": {
+   "anchor": "elbow",
+   "pos": [
+    4.941830635070801,
+    0.008697509765625,
+    1.2834036350250244
+   ],
+   "snapped": true,
+   "alt": false,
+   "ctrl": false,
+   "shift": false
+  }
+ },
+ "apply": {
+  "adjust_ended": true,
+  "elbow_to_handle_mm": 0.0,
+  "same_names": true,
+  "same_ids": true,
+  "hold_bone": true,
+  "drivers": 3,
+  "mesh_groups_without_bone": []
+ },
+ "saved_after_apply": "live_rg_opengl_applied.blend",
+ "pose_ik_hand": {
+  "bone": "ik_hand.L",
+  "near_vertices": 93,
+  "near_followed_over_5mm": 89,
+  "near_max_mm": 130.0,
+  "far_vertices": 466,
+  "far_moved_over_1mm": 73,
+  "far_max_mm": 41.3,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "pose_fk_forearm": {
+  "bone": "fk_forearm.L",
+  "near_vertices": 93,
+  "near_followed_over_5mm": 93,
+  "near_max_mm": 412.7,
+  "far_vertices": 466,
+  "far_moved_over_1mm": 66,
+  "far_max_mm": 87.5,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "second_arm_preview": {
+  "kind": "ok",
+  "attach": {
+   "kind": "bone",
+   "rig": "BIPED Light Rig",
+   "bone": "fk_upper_arm.L",
+   "point": "<Vector (4.6540, 0.0004, 1.4111)>",
+   "dist": 0.29714496638083915,
+   "why": "nearest bone"
+  },
+  "socket": null,
+  "reason": ""
+ },
+ "second_arm": {
+  "objects_before": {
+   "BIPED Light": "MESH",
+   "BIPED Light Rig": [
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "DEF-hold",
+    "DEF-upper_arm.L",
+    "fk_forearm.L",
+    "fk_hand.L",
+    "fk_upper_arm.L",
+    "ik_arm_pole.L",
+    "ik_hand.L",
+    "mch_ik_forearm.L",
+    "mch_ik_upper_arm.L"
+   ]
+  },
+  "objects_after": {
+   "BIPED Light": "MESH",
+   "BIPED Light Rig": [
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "DEF-hold",
+    "DEF-upper_arm.L",
+    "fk_forearm.L",
+    "fk_hand.L",
+    "fk_upper_arm.L",
+    "ik_arm_pole.L",
+    "ik_hand.L",
+    "mch_ik_forearm.L",
+    "mch_ik_upper_arm.L"
+   ]
+  },
+  "left_arm_rest_unchanged": true,
+  "right_arm_bones": []
+ },
+ "cancel": {
+  "adjust_rig": [
+   "FINISHED"
+  ],
+  "drag": {
+   "px": [
+    605.0,
+    510.0
+   ],
+   "hot_before_press": null,
+   "invoked": 0,
+   "moved_mm": 0.0,
+   "last_drag": null
+  },
+  "adjust_ended": true,
+  "rest_unchanged": true
+ },
+ "undo": [
+  {
+   "step": "before undo",
+   "rig": true,
+   "bones": 11,
+   "elbow": [
+    0.44183,
+    0.0087,
+    1.2834
+   ],
+   "rest_equals_applied": true,
+   "tree": true,
+   "body_modifiers": [
+    "SUBSURF",
+    "ARMATURE"
+   ]
+  },
+  {
+   "step": "ctrl+z 1",
+   "rig": true,
+   "bones": 11,
+   "elbow": [
+    0.44289,
+    0.00728,
+    1.40982
+   ],
+   "rest_equals_applied": false,
+   "tree": true,
+   "body_modifiers": [
+    "SUBSURF",
+    "ARMATURE"
+   ]
+  },
+  {
+   "step": "ctrl+z 2",
+   "rig": false,
+   "bones": 0,
+   "elbow": null,
+   "rest_equals_applied": false,
+   "tree": false,
+   "body_modifiers": [
+    "SUBSURF"
+   ]
+  },
+  {
+   "step": "ctrl+z 3",
+   "rig": false,
+   "bones": 0,
+   "elbow": null,
+   "rest_equals_applied": false,
+   "tree": false,
+   "body_modifiers": [
+    "SUBSURF"
+   ]
+  },
+  {
+   "step": "ctrl+shift+z",
+   "rig": true,
+   "bones": 11,
+   "elbow": [
+    0.44289,
+    0.00728,
+    1.40982
+   ],
+   "rest_equals_applied": false,
+   "tree": true,
+   "body_modifiers": [
+    "SUBSURF",
+    "ARMATURE"
+   ]
+  }
+ ],
+ "elapsed_s": 36.5,
+ "all_ok": true
+}
