@@ -23,6 +23,7 @@
 
 #include "DNA_listBase.h"
 
+#include "RNA_access.hh"
 #include "RNA_types.hh"
 
 #include "UI_interface.hh"
@@ -219,10 +220,10 @@ struct Button : NonMovable {
   uchar menu_key = 0;
 
   /**
-   * Stores enum values for enum properties as well button interaction values. See
-   * #BlockInteraction_Params.
+   * Stores argument values for #Block::handle_func as well as enum values for
+   * #ButtonType::ButMenu.
    */
-  int enum_value = 0;
+  int retval = 0;
   short strwidth = 0;
   short alignnr = 0;
   int ofs = 0, pos = 0, selsta = 0, selend = 0;
@@ -308,17 +309,27 @@ struct Button : NonMovable {
   bool menu_no_hover_open = false;
 
   /** #ButtonType::Block data */
-  PopupBlockCreateFunc block_create_func = nullptr;
+  BlockCreateFunc block_create_func = nullptr;
 
   /** #ButtonType::Pulldown / #ButtonType::Menu data */
   MenuCreateFunc menu_create_func = nullptr;
 
   MenuStepFunc menu_step_func = nullptr;
 
+  RNAOverrideStatus override_status = {};
+
   /* RNA data */
   PointerRNA rnapoin = {};
   PropertyRNA *rnaprop = nullptr;
   int rnaindex = 0;
+
+  /* Store originally defined RNA data for this button, when the active RNA data has been
+   * overridden to the dynamic override matching property. */
+  struct {
+    PointerRNA rnapoin = {};
+    PropertyRNA *rnaprop = nullptr;
+    int rnaindex = 0;
+  } dynoverride_target;
 
   BIFIconID drag_preview_icon_id;
   void *dragpoin = nullptr;
@@ -1098,7 +1109,7 @@ bool button_supports_cycling(const Button *but) ATTR_WARN_UNUSED_RESULT;
 int button_is_pushed_ex(Button *but, double *value) ATTR_WARN_UNUSED_RESULT;
 int button_is_pushed(Button *but) ATTR_WARN_UNUSED_RESULT;
 
-void button_override_flag(Main *bmain, Button *but);
+void button_override_flag(Button &but);
 
 void block_bounds_calc(Block *block);
 
@@ -1117,7 +1128,7 @@ struct KeyNavLock {
 using BlockHandleCreateFunc = Block *(*)(bContext * C, PopupBlockHandle *handle, void *arg1);
 
 struct PopupBlockCreate {
-  PopupBlockCreateFunc create_func = nullptr;
+  BlockCreateFunc create_func = nullptr;
   BlockHandleCreateFunc handle_create_func = nullptr;
   void *arg = nullptr;
   FreeArgFunc arg_free = nullptr;
@@ -1151,8 +1162,8 @@ struct PopupBlockHandle {
   bool dotowards = false;
 
   bool popup = false;
-  PopupBlockHandleFunc popup_func = nullptr;
-  PopupBlockCancelFunc cancel_func = nullptr;
+  void (*popup_func)(bContext *C, void *arg, int event) = nullptr;
+  void (*cancel_func)(bContext *C, void *arg) = nullptr;
   void *popup_arg = nullptr;
 
   /**
@@ -1445,7 +1456,7 @@ struct TearOffInit {
 PopupBlockHandle *popup_block_create(bContext *C,
                                      ARegion *butregion,
                                      Button *but,
-                                     PopupBlockCreateFunc create_func,
+                                     BlockCreateFunc create_func,
                                      BlockHandleCreateFunc handle_create_func,
                                      void *arg,
                                      FreeArgFunc arg_free,
@@ -1529,8 +1540,7 @@ void pie_menu_level_create(Block *block,
                            wmOperatorType *ot,
                            StringRefNull propname,
                            IDProperty *properties,
-                           const EnumPropertyItem *items,
-                           int totitem,
+                           Span<EnumPropertyItem> items,
                            wm::OpCallContext context,
                            eUI_Item_Flag flag);
 

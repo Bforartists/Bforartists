@@ -1603,8 +1603,7 @@ msgid "Show Menus"
 msgstr "Zobraziť ponuky"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Zobrazí ponuky v záhlaví"
 
 
@@ -30203,7 +30202,7 @@ msgstr "Ak súbor obsahuje viac zvukových kanálov, tieto sú prekresľované a
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Blok údajov reproduktorov pre objekty 3D zvukového reproduktora"
 
 
@@ -58688,7 +58687,8 @@ msgid "View Documentation"
 msgstr "Zobraziť dokumentáciu"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "Načíta na priamo manuál"
 
 
@@ -169987,3 +169987,79 @@ msgstr "Spresní tangenciálne koeficienty modelu skreslenia počas riešenia ka
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Prečistiť"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "Presunie vybrané položky"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "Použije vybrané objekty ako zdroj dymu"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Vybrané na kurzor (posuv),"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "Dynamická mriežka"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "Globálna X"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Globálna Y"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Globálna Z"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "Plôšky a hrany podľa vrcholov"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "Odtieň/Nasýtenie/Hodnota"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "prázdnymi skupinami"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "automatickou váhou"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Pripnúť"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "Pridá novú kolekciu kostí"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "Hĺbka snímky z 3D zobrazenia"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "Oreže vybrané položky pod uhlom pre vytvorenie skosenia alebo zaoblenia"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Typ údajov"

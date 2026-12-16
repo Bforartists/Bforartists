@@ -1341,8 +1341,7 @@ msgid "Show Menus"
 msgstr "ﮟﯿﺋﺎﮭﮐﺩ ﻮﯿﻨﯿﻣ"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "ﮟﯿﺋﺎﮭﮐﺩ ﻮﯿﻨﯿﻣ ﮟﯿﻣ ﺭﮉﯿﮨ"
 
 
@@ -26271,7 +26270,7 @@ msgstr "ﮟﯿﮨ ﮯﺗﺎﺟ ﮈﺭﮉﻨﯾﺭ ﮟﯿﻣ ﯽﮨ ﮏﯾﺍ ﮦ
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "3D ﮎﻼ﻿ﺑ ﺎﭩﯾﮈ ﺮﮑﯿﭙﺳﺍ ﮯﯿﻟ ﮯﮐ ءﺎﯿﺷﺍ ﺮﮑﯿﭙﺳﺍ ﻮﯾﮈﺁ"
 
 
@@ -50925,7 +50924,8 @@ msgid "View Documentation"
 msgstr "ﮟﯿﮭﮑﯾﺩ ﺕﺍﺰﯾﻭﺎﺘﺳﺩ"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "ﮟﯾﺮﮐ ﮈﻮﻟ ﯽﺘﺳﺩ ﻦﺋﻻ﻿ ﻥﺁ"
 
 
@@ -134346,3 +134346,79 @@ msgstr "ﮟﯾﺮﮐ ﺮﺘﮩﺑ ﻮﮐ ﮏﻧﺎﺘﮔ ﻞﭩﻨﯿﺠﻨﯿ�
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "ﯽﺋﺎﻔﺻ"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "ﮟﯾﺮﮐ ﻞﻘﺘﻨﻣ ﻮﮐ ءﺎﯿﺷﺍ ﺐﺨﺘﻨﻣ"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "ﮟﯾﺮﮐ ﻝﺎﻤﻌﺘﺳﺍ ﺮﭘ ﺭﻮﻃ ﮯﮐ ﮯﻟﺍﻭ ﮯﻧﺮﮐ ﺝﺭﺎﺧ ﮞﺍﻮﮬﺩ ﻮﮐ ءﺎﯿﺷﺍ ﺐﺨﺘﻨﻣ"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "(ﭧﯿﺴﻓﺁ) ﺎﯿﮔ ﺎﯿﮐ ﺐﺨﺘﻨﻣ ﮯﯿﻟ ﮯﮐ ﺮﺳﺮﮐ,"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "ﮈﺮﮔ ﮎﺮﺤﺘﻣ"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "ﻞﺑﻮﻠﮔ ﺲﮑﯾﺍ"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y-Global"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z-Global"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "ﯼﺩﻮﻤﻋ ﮯﺳ ﻑﺮﻃ ﯽﮐ ﮞﻭﺭﺎﻨﮐ ﺭﻭﺍ ﮮﺮﮩﭼ"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "ﺭﺪﻗ/ﯽﺘﭘﺮﺘﻨﺳ/ﺖﮕﻧﺭ"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "ﮫﺗﺎﺳ ﮯﮐ ﮞﻮﮨﻭﺮﮔ ﯽﻟﺎﺧ"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "ﮫﺗﺎﺳ ﮯﮐ ﻥﺯﻭ ﺭﺎﮐﺩﻮﺧ"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "ﻦﭘ"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "ﮟﯾﺮﮐ ﻞﻣﺎﺷ ﮧﻋﻮﻤﺠﻣ ﺎﯿﻧ ﮏﯾﺍ ﺎﮐ ﮞﻮﯾﮉﮨ"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "3D ﯽﺋﺍﺮﮩﮔ ﮧﻧﻮﻤﻧ ﮯﺳﻮﯾﻭ"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "ﮟﯾﺩ ﭦﺎﮐ ﺮﭘ ﮧﯾﻭﺍﺯ ﻮﮐ ءﺎﯿﺷﺍ ﺐﺨﺘﻨﻣ ﮯﯿﻟ ﮯﮐ ﮯﻧﺎﻨﺑ ﺮﻔﻤﯿﭼ ﺎﯾ ﻝﻮﯿﺑ"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "ﻢﺴﻗ ﯽﮐ ﺎﭩﯾﮈ"

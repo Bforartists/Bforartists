@@ -46,6 +46,7 @@ set(DEFSRC
   rna_curveprofile.cc
   rna_curves.cc
   rna_depsgraph.cc
+  rna_dynamic_override.cc
   rna_dynamicpaint.cc
   rna_fcurve.cc
   rna_fluid.cc
@@ -218,6 +219,7 @@ unset(CMAKE_CXX_CLANG_TIDY)
 
 set(SRC_RNA_INC
   ../RNA_access.hh
+  ../RNA_builder.hh
   ../RNA_define.hh
   ../RNA_documentation.hh
   ../RNA_enum_items.hh

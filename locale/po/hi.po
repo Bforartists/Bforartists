@@ -6552,3 +6552,13 @@ msgstr "सरणि दिखाई इस सरणि के तहत सम
 # BFA - reworded, Blender: "Does F-Curve contribute to result"
 msgid "Mute Channel\nDoes F-Curve contribute to result"
 msgstr "F-वक्र के लिए परिणाम योगदान करता है"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "कील"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "सामग्री प्रकार"

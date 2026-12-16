@@ -33,6 +33,7 @@ using offset_indices::GroupedSpan;
 using offset_indices::OffsetIndices;
 template<typename T> class MutableSpan;
 template<typename T> class Span;
+class RankedBitSpan;
 namespace bke {
 struct BVHTreeFromMesh;
 struct MeshRuntime;
@@ -442,13 +443,17 @@ struct Mesh {
   /** Get the largest material index used by the mesh or `nullopt` if it has no faces. */
   std::optional<int> material_index_max() const;
 
+  /** Set the cached largest material index to a known-correct value to avoid its calculation. */
+  void material_index_max_set_eager(std::optional<int> max);
+
   /** Get all the material indices actually used by the mesh. */
   const VectorSet<int> &material_indices_used() const;
 
   /**
-   * Cached map containing the index of the face using each face corner.
+   * Cached map containing the index of the face using each face corner, given by
+   * #RankedBitSpan::rank of the corner.
    */
-  Span<int> corner_to_face_map() const;
+  RankedBitSpan corner_to_face_map() const;
   /**
    * Offsets per vertex used to slice arrays containing data for connected faces or face corners.
    */

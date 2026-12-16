@@ -1225,8 +1225,7 @@ msgid "Show Menus"
 msgstr "Onyesha Menyu"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Onyesha menyu kwenye kichwa"
 
 
@@ -23563,7 +23562,7 @@ msgstr "Ikiwa faili ina chaneli nyingi za sauti hutolewa kwa moja"
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Kizuizi cha data cha spika cha vipengee vya spika za sauti za 3D"
 
 
@@ -43864,7 +43863,8 @@ msgid "View Documentation"
 msgstr "Tazama Hati"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "Pakia mwongozo wa mtandaoni"
 
 
@@ -112901,3 +112901,64 @@ msgstr "Chuja misimbo tangential ya muundo wa upotoshaji wakati wa utatuzi wa ka
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Safisha"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "Hamisha vipengee vilivyochaguliwa"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "Tumia vitu vilivyochaguliwa kama vitoa moshi"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Imechaguliwa kwa Mshale (Iliyokomeshwa),"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "Gridi yenye nguvu"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "Nyuso"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "Hue/Kueneza/Thamani"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "Pamoja na Vikundi Tupu"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "Na Uzito Otomatiki"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Pini"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "Ongeza mkusanyiko mpya wa mifupa"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "Kina cha sampuli kutoka kwa mwonekano wa 3D"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "Kata ndani ya vitu vilivyochaguliwa kwa pembe ili kuunda bevel au chamfer"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Aina ya Data"

@@ -1559,8 +1559,7 @@ msgid "Show Menus"
 msgstr "மெனுக்களைக் காட்டு"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "தலைப்பில் மெனுக்களைக் காட்டு"
 
 
@@ -28445,7 +28444,7 @@ msgstr "கோப்பில் பல ஆடியோ சேனல்கள்
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "3d ஆடியோ ச்பீக்கர் பொருள்களுக்கான ச்பீக்கர் தரவு-தடுப்பு"
 
 
@@ -55775,7 +55774,8 @@ msgid "View Documentation"
 msgstr "ஆவணங்களைக் காண்க"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "நிகழ்நிலை கையேட்டை ஏற்றவும்"
 
 
@@ -155708,3 +155708,79 @@ msgstr "கேமரா தீர்க்கும் போது விலக
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "தூய்மை செய்"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "தேர்ந்தெடுக்கப்பட்ட பொருட்களை நகர்த்தவும்"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "தேர்ந்தெடுக்கப்பட்ட பொருட்களை புகை உமிழ்ப்பவர்களாக பயன்படுத்தவும்"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "கர்சருக்குத் தேர்ந்தெடுக்கப்பட்டது (ஆஃப்செட்),"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "மாறும் கட்டம்"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "எக்ச்-குளோபல்"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "ஒய்-குளோபல்"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z- உலகளாவிய"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "செங்குத்துகளால் முகங்கள் மற்றும் விளிம்புகள்"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "சாயல்/செறிவு/மதிப்பு"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "வெற்று குழுக்களுடன்"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "தானியங்கி எடையுடன்"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "முள்"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "புதிய எலும்பு சேகரிப்பைச் சேர்க்கவும்"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "3d பார்வையில் இருந்து மாதிரி ஆழம்"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "பெவல் அல்லது சேம்பர் உருவாக்க ஒரு கோணத்தில் தேர்ந்தெடுக்கப்பட்ட உருப்படிகளாக வெட்டவும்"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "தரவு வகை"

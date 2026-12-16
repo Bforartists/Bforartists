@@ -34,12 +34,19 @@ class ToolsystemPanel(Panel):
 # BFA - Import the default library wizard functions
 def create_wizard_entry(obj, text, icon):
     """Debug version to check what's in wizard_handlers"""
+    # BFA - the entry list is drawn as is, so "not available" must be an entry that is not drawn
+    # (poll=False), not False, and never the unassigned wizard_bl_idname (#7287)
+    hidden_entry = OperatorEntry("", poll=False)
+
     if not bpy.context.preferences.addons.get("bfa_default_library"):
-        return False
+        return hidden_entry
+
+    # BFA - the add-on can be enabled in the preferences while its extension module is not loaded (#7287)
+    wizard_handlers = sys.modules.get("bl_ext.user_default.modular_child_addons.wizard_handlers")
+    if wizard_handlers is None:
+        return hidden_entry
 
     try:
-        wizard_handlers = sys.modules["bl_ext.user_default.modular_child_addons.wizard_handlers"]
-
         # Debug: print all attributes of the module
         #print(f"DEBUG: wizard_handlers module attributes: {dir(wizard_handlers)}")
 
@@ -62,7 +69,7 @@ def create_wizard_entry(obj, text, icon):
         import traceback
         traceback.print_exc()
 
-    return OperatorEntry(wizard_bl_idname, poll=False)
+    return hidden_entry
 
 # ------------------------ Object
 
@@ -353,7 +360,8 @@ class VIEW3D_PT_object_tab_apply(ToolsystemPanel):
             OperatorEntry("object.visual_geometry_to_objects", icon='VISUAL_GEOMETRY_TO_OBJECTS'),
         ]
 
-        if context.preferences.addons.get("bfa_default_library"):
+        # BFA - the operator only exists once the extension of the child add-on is loaded (#7287)
+        if context.preferences.addons.get("bfa_default_library") and hasattr(bpy.types, "OBJECT_OT_apply_selected_objects"):
             entries.extend((
                 Separator,
                 OperatorEntry("object.apply_selected_objects", text="Visual Geometry and Join", icon='JOIN', 

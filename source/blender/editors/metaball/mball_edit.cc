@@ -27,6 +27,7 @@
 #include "DNA_scene_types.h"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "BKE_context.hh"
@@ -239,7 +240,6 @@ static const EnumPropertyItem prop_similar_types[] = {
     {SIMMBALL_RADIUS, "RADIUS", 0, "Radius", ""},
     {SIMMBALL_STIFFNESS, "STIFFNESS", 0, "Stiffness", ""},
     {SIMMBALL_ROTATION, "ROTATION", 0, "Rotation", ""},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static void mball_select_similar_type_get(Object *obedit,
@@ -473,10 +473,18 @@ void MBALL_OT_select_similar(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  ot->prop = RNA_def_enum(ot->srna, "type", prop_similar_types, 0, "Type", "");
-  RNA_def_property_translation_context(ot->prop, BLT_I18NCONTEXT_ID_METABALL);
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_enum("type")
+                 .label("Type")
+                 .items(prop_similar_types)
+                 .translation_context(BLT_I18NCONTEXT_ID_METABALL);
 
-  RNA_def_float(ot->srna, "threshold", 0.1, 0.0, FLT_MAX, "Threshold", "", 0.01, 1.0);
+  srna.add_float("threshold")
+      .label("Threshold")
+      .default_value(0.1)
+      .range(0.0, FLT_MAX)
+      .soft_range(0.01, 1.0)
+      .step(1);
 }
 
 /** \} */
@@ -735,8 +743,10 @@ void MBALL_OT_hide_metaelems(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* props */
-  RNA_def_boolean(
-      ot->srna, "unselected", false, "Unselected", "Hide unselected rather than selected");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("unselected")
+      .label("Unselected")
+      .description("Hide unselected rather than selected");
 }
 
 /** \} */
@@ -782,7 +792,8 @@ void MBALL_OT_reveal_metaelems(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* props */
-  RNA_def_boolean(ot->srna, "select", true, "Select", "");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("select").label("Select").default_value(true);
 }
 
 /** \} */

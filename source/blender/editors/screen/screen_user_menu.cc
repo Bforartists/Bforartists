@@ -37,6 +37,7 @@
 #include "UI_resources.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 #include "RNA_path.hh"
 #include "RNA_prototypes.hh"
@@ -618,15 +619,12 @@ static void SCREEN_OT_user_menu_edit(wmOperatorType *ot)
 
   ot->flag = OPTYPE_UNDO;
 
-  RNA_def_int(ot->srna,
-              "selected_index",
-              0,
-              0,
-              INT_MAX,
-              "Selected Index",
-              "Index of the currently selected item",
-              0,
-              INT_MAX);
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = ot->srna;
+  srna.add_int("selected_index")
+      .label("Selected Index")
+      .description("Index of the currently selected item")
+      .range(0, INT_MAX);
 
   ot->ui = user_menu_edit_draw;
 }
@@ -656,15 +654,12 @@ static void SCREEN_OT_user_menu_item_select(wmOperatorType *ot)
 
   ot->flag = OPTYPE_INTERNAL;
 
-  RNA_def_int(ot->srna,
-              "index",
-              0,
-              0,
-              INT_MAX,
-              "Index",
-              "Index of the item to select",
-              0,
-              INT_MAX);
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = ot->srna;
+  srna.add_int("index")
+      .label("Index")
+      .description("Index of the item to select")
+      .range(0, INT_MAX);
 }
 
 /** \} */
@@ -751,15 +746,12 @@ static void SCREEN_OT_user_menu_item_remove(wmOperatorType *ot)
 
   ot->flag = OPTYPE_UNDO;
 
-  RNA_def_int(ot->srna,
-              "index",
-              0,
-              0,
-              INT_MAX,
-              "Index",
-              "Index of the item to remove",
-              0,
-              INT_MAX);
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = ot->srna;
+  srna.add_int("index")
+      .label("Index")
+      .description("Index of the item to remove")
+      .range(0, INT_MAX);
 }
 
 /** \} */
@@ -1074,8 +1066,7 @@ static void SCREEN_OT_user_menu_item_move(wmOperatorType *ot)
   static const EnumPropertyItem direction_items[] = {
       {0, "UP", 0, "Up", "Move item up"},
       {1, "DOWN", 0, "Down", "Move item down"},
-      {0, nullptr, 0, nullptr, nullptr},
-  };
+  }; /* BFA - no terminator, enum items are a Span now (upstream ab9a031e117). */
 
   ot->name = "Move Quick Favorites Item";
   ot->idname = "SCREEN_OT_user_menu_item_move";
@@ -1086,16 +1077,16 @@ static void SCREEN_OT_user_menu_item_move(wmOperatorType *ot)
 
   ot->flag = OPTYPE_UNDO;
 
-  RNA_def_enum(ot->srna, "direction", direction_items, 0, "Direction", "Direction to move");
-  RNA_def_int(ot->srna,
-              "index",
-              0,
-              0,
-              INT_MAX,
-              "Index",
-              "Index of the item to move",
-              0,
-              INT_MAX);
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("direction")
+      .label("Direction")
+      .description("Direction to move")
+      .items(direction_items);
+  srna.add_int("index")
+      .label("Index")
+      .description("Index of the item to move")
+      .range(0, INT_MAX);
 }
 
 /** \} */

@@ -634,6 +634,7 @@ if(WITH_BLENDER)
       duplicate
       duplicate_all
       dutch_florin
+      dynamic_override_data
 
       # letter e
       edge_angle
@@ -1212,6 +1213,7 @@ if(WITH_BLENDER)
       mod_solidify
       mod_sound_pitch
       mod_sound_echo
+      mod_sound_compressor
       mod_subsurf
       mod_thickness
       mod_time
@@ -1420,6 +1422,7 @@ if(WITH_BLENDER)
       node_nurbs_order
       node_nurbs_weight
       node_objectinfo
+      node_openpbr
       node_output
       node_particleinfo
       node_pixelated
@@ -1460,6 +1463,7 @@ if(WITH_BLENDER)
       node_side
       node_sky
       node_sortlist
+      node_sound_info
       node_spill
       node_sss
       node_stabilize2d
@@ -2303,6 +2307,7 @@ if(WITH_BLENDER)
       view_graph_all
       view_left
       view_navigation
+      view_original_size
       view_ortho
       view_pan
       view_perspective

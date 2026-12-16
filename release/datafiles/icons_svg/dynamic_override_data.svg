@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   height="1600"
+   viewBox="0 0 1600 1600"
+   width="1600"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg">
+  <g id="DYNAMIC_OVERRIDE_DATA">
+    <path d="M 150,150 H 800 L 1150,500 V 1350 H 150 Z" fill="#fefefe" stroke="#323232" stroke-width="100" stroke-linejoin="round" id="page" />
+    <path d="M 800,150 V 500 H 1150 Z" fill="#909090" stroke="#323232" stroke-width="100" stroke-linejoin="round" id="fold" />
+    <rect x="350" y="650" width="500" height="150" fill="#656565" id="row1" />
+    <rect x="350" y="950" width="300" height="150" fill="#656565" id="row2" />
+    <path d="M 900,650 H 1300 V 950 H 1500 L 1100,1450 L 700,950 H 900 Z" fill="#fea900" stroke="#323232" stroke-width="100" stroke-linejoin="round" id="arrow" />
+  </g>
+</svg>

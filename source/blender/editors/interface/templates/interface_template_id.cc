@@ -917,6 +917,8 @@ static StringRef template_id_browse_tip(const StructRNA *type)
         return N_("Browse Volume Data to be linked");
       case ID_GP:
         return N_("Browse Grease Pencil Data to be linked");
+      case ID_OV:
+        return N_("Browse Dynamic Override to be linked");
 
         /* Use generic text. */
       case ID_LI:
@@ -1390,18 +1392,20 @@ static void template_ID(const bContext *C,
                              TIP_("Packed library data-block, click to unpack and make local"));
         }
         else if (id->tag & ID_TAG_INDIRECT) {
-          but = uiDefIconBut(block,
-                             ButtonType::But,
-                             ICON_LIBRARY_DATA_INDIRECT,
-                             0,
-                             0,
-                             UI_UNIT_X,
-                             UI_UNIT_Y,
-                             nullptr,
-                             0,
-                             0,
-                             TIP_("Indirect library data-block, cannot be made local, "
-                                  "Shift + Click to create a library override hierarchy"));
+          but = uiDefIconBut(
+              block,
+              ButtonType::But,
+              ICON_LIBRARY_DATA_INDIRECT,
+              0,
+              0,
+              UI_UNIT_X,
+              UI_UNIT_Y,
+              nullptr,
+              0,
+              0,
+              /* BFA - "data-block" reworded to "data" */
+              TIP_("Indirect library data, click to make local if unused by other linked "
+                   "data, Shift + Click to create a library override hierarchy"));
         }
         else {
           but = uiDefIconBut(block,

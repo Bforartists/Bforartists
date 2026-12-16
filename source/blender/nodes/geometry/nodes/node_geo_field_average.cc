@@ -169,8 +169,8 @@ class FieldAverageInput final : public bke::GeometryFieldInput {
   {
   }
 
-  GVArray get_varray_for_context(const bke::GeometryFieldContext &context,
-                                 const IndexMask & /*mask*/) const final
+  fn::FieldInputValues get_values_for_context(const bke::GeometryFieldContext &context,
+                                              const IndexMask & /*mask*/) const final
   {
     const AttributeAccessor attributes = *context.attributes();
     const int64_t domain_size = attributes.domain_size(source_domain_);
@@ -285,14 +285,13 @@ static void node_geo_exec(GeoNodeExecParams params)
 
 static void node_rna(StructRNA *srna)
 {
-  static EnumPropertyItem items[] = {
+  static const EnumPropertyItem items[] = {
       {CD_PROP_FLOAT, "FLOAT", ICON_NODE_SOCKET_FLOAT, "Float", "Floating-point value"},
       {CD_PROP_FLOAT3,
        "FLOAT_VECTOR",
        ICON_NODE_SOCKET_VECTOR,
        "Vector",
        "3D vector with floating-point values"},
-      {0, nullptr, 0, nullptr, nullptr},
   };
 
   RNA_def_node_enum(srna,

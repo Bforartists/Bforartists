@@ -1218,8 +1218,7 @@ msgid "Show Menus"
 msgstr "Hvis menuer"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Vis menuer i hovedet"
 
 
@@ -4063,3 +4062,9 @@ msgstr "Vis de aktiver, der i øjeblikket er tilgængelige i denne Bforartists-s
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Vis eller skjul editorområderne (værktøjslinje, sidepanel, kanaler)"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Data Type"

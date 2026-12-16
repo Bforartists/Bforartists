@@ -1816,10 +1816,17 @@ static bool ptcache_data_alloc(PTCacheMem *pm, const bool zero_init)
 
   for (int i = 0; i < BPHYS_TOT_DATA; i++) {
     if (data_types & (1 << i)) {
-      pm->data[i] = zero_init ?
-                        MEM_new_array_zeroed(pm->totpoint, ptcache_data_size[i], "PTCache Data") :
-                        MEM_new_array_uninitialized(
-                            pm->totpoint, ptcache_data_size[i], "PTCache Data");
+      to_static_ptcache_data_type(i, [&]<typename T>() {
+        const int64_t size = int64_t(pm->totpoint) * ptcache_data_size[i] / int64_t(sizeof(T));
+        if constexpr (std::is_trivially_default_constructible_v<T>) {
+          pm->data[i] = zero_init ? MEM_new_array_zeroed<T>(size_t(size), "PTCache Data") :
+                                    MEM_new_array_uninitialized<T>(size_t(size), "PTCache Data");
+        }
+        else {
+          /* DNA structs with default member initializers (#BoidData). */
+          pm->data[i] = MEM_new_array<T>(size_t(size), "PTCache Data");
+        }
+      });
       if (pm->data[i] == nullptr) {
         return false;
       }
@@ -3071,7 +3078,7 @@ void BKE_ptcache_free(PointCache *cache)
 }
 void BKE_ptcache_free_list(ListBaseT<PointCache> *ptcaches)
 {
-  while (PointCache *cache = static_cast<PointCache *>(BLI_pophead(ptcaches))) {
+  while (PointCache *cache = BLI_pophead(ptcaches)) {
     BKE_ptcache_free(cache);
   }
 }

@@ -21,6 +21,7 @@
 
 #include "BLI_color_types.hh"
 #include "BLI_listbase.hh"
+#include "BLI_math_base.hh"
 #include "BLI_math_color_c.hh"
 #include "BLI_math_vector_c.hh"
 #include "BLI_rect.hh"
@@ -3293,6 +3294,9 @@ static const uchar *widget_color_blend_from_flags(const uiWidgetStateColors *wco
     return nullptr;
   }
 
+  if (state->but_flag & BUT_DYNAMIC_OVERRIDDEN) {
+    return wcol_state->inner_overridden_sel;
+  }
   if (state->but_drawflag & BUT_ANIMATED_CHANGED) {
     return wcol_state->inner_changed_sel;
   }
@@ -4857,8 +4861,8 @@ static void widget_swatch(Button *but,
     col[0] = col[1] = col[2] = col[3] = 0.5f;
   }
 
-  if ((state->but_flag &
-       (BUT_ANIMATED | BUT_ANIMATED_KEY | BUT_DRIVEN | BUT_OVERRIDDEN | BUT_REDALERT)) ||
+  if ((state->but_flag & (BUT_ANIMATED | BUT_ANIMATED_KEY | BUT_DYNAMIC_OVERRIDDEN | BUT_DRIVEN |
+                          BUT_OVERRIDDEN | BUT_REDALERT)) ||
       (state->but_drawflag & BUT_ANIMATED_CHANGED))
   {
     /* draw based on state - color for keyed etc */
@@ -4934,8 +4938,8 @@ static void widget_icon_has_anim(Button *but,
                                  int roundboxalign,
                                  const float zoom)
 {
-  if (state->but_flag &
-          (BUT_ANIMATED | BUT_ANIMATED_KEY | BUT_DRIVEN | BUT_OVERRIDDEN | BUT_REDALERT) &&
+  if (state->but_flag & (BUT_ANIMATED | BUT_ANIMATED_KEY | BUT_DYNAMIC_OVERRIDDEN | BUT_DRIVEN |
+                         BUT_OVERRIDDEN | BUT_REDALERT) &&
       but->emboss != EmbossType::None)
   {
     WidgetBase wtb;
@@ -5779,7 +5783,7 @@ static void tear_off_row_widget_draw(const bContext *C,
   const float pad = roundf(0.125f * U.widget_unit * zoom);
   const float width_max = float(BLI_rcti_size_x(rect)) - 2.0f * pad;
   const float width_rest = std::min(width_max, roundf(3.0f * U.widget_unit * zoom));
-  const float width = roundf(interpf(width_max, width_rest, fade));
+  const float width = roundf(math::interpolate(width_rest, width_max, fade));
   if (width < thickness || BLI_rcti_size_y(rect) < thickness) {
     return;
   }
@@ -5793,7 +5797,8 @@ static void tear_off_row_widget_draw(const bContext *C,
   /* The text color, which is the selected one on a hovered row, so the bar follows the theme. */
   float inner[4];
   rgb_uchar_to_float(inner, wcol->text);
-  inner[3] = interpf(0.6f, 0.25f, fade);
+  /* BFA - math::interpolate(origin, target, t), upstream 065ea123d7e replaced interpf(target, origin, t). */
+  inner[3] = math::interpolate(0.25f, 0.6f, fade);
   const float outline[4] = {0.0f, 0.0f, 0.0f, 0.3f * fade};
 
   /* Widgets still in the batch would be drawn over this. */
@@ -6143,7 +6148,7 @@ void draw_button(const bContext *C, ARegion *region, uiStyle *style, Button *but
   }
 #endif
   if (but->block->flag & BLOCK_NO_DRAW_OVERRIDDEN_STATE) {
-    state.but_flag &= ~BUT_OVERRIDDEN;
+    state.but_flag &= ~(BUT_DYNAMIC_OVERRIDDEN | BUT_OVERRIDDEN);
   }
 
   if (state.but_drawflag & BUT_INDETERMINATE) {

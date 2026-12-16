@@ -3715,3 +3715,9 @@ msgstr "Bforartists'ден чыгуу"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Редактордун аймактарын көрсөтүү же жашыруу (куралдар тилкеси, каптал панел, каналдар)"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Маалыматтар түрү"

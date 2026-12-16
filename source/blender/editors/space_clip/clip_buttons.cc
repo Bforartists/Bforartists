@@ -262,8 +262,9 @@ static void marker_update_cb(bContext *C, void *arg_cb, void * /*arg*/)
   WM_event_add_notifier(C, NC_MOVIECLIP | NA_EDITED, nullptr);
 }
 
-static void marker_block_handler(bContext *C, MarkerUpdateCb *cb, int event)
+static void marker_block_handler(bContext *C, void *arg_cb, int event)
 {
+  MarkerUpdateCb *cb = static_cast<MarkerUpdateCb *>(arg_cb);
   int width, height;
   bool ok = false;
 
@@ -485,6 +486,7 @@ void uiTemplateMarker(ui::Layout *layout,
     cb->marker_flag = marker->flag;
 
     ui::Block *block = layout->absolute().block();
+    block_func_handle_set(block, marker_block_handler, cb);
     block_funcN_set(block, marker_update_cb, cb, nullptr);
 
     StringRef tip;
@@ -510,8 +512,7 @@ void uiTemplateMarker(ui::Layout *layout,
                                   0,
                                   0,
                                   tip);
-    ui::button_func_set(
-        but, [cb = *cb](bContext &C) mutable { marker_block_handler(&C, &cb, B_MARKER_FLAG); });
+    button_retval_set(but, B_MARKER_FLAG);
 
     /* bfa - new expanded prop UI style */
     ui::Layout *row, *col, *lcol, *vcol;
@@ -547,8 +548,7 @@ void uiTemplateMarker(ui::Layout *layout,
                                -10 * width,
                                10.0 * width,
                                TIP_("X-position of marker at frame in screen coordinates"));
-    ui::button_func_set(
-        but, [cb = *cb](bContext &C) mutable { marker_block_handler(&C, &cb, B_MARKER_POS); });
+    button_retval_set(bt, B_MARKER_POS);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
     /*bfa */
@@ -563,8 +563,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    -10 * height,
                    10.0 * height,
                    TIP_("Y-position of marker at frame in screen coordinates"));
-    ui::button_func_set(
-        but, [cb = *cb](bContext &C) mutable { marker_block_handler(&C, &cb, B_MARKER_POS); });
+    button_retval_set(bt, B_MARKER_POS);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
 
@@ -597,8 +596,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    -10 * width,
                    10.0 * width,
                    TIP_("X-offset to parenting point"));
-    ui::button_func_set(
-        but, [cb = *cb](bContext &C) mutable { marker_block_handler(&C, &cb, B_MARKER_OFFSET); });
+    button_retval_set(bt, B_MARKER_OFFSET);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
     /*bfa */
@@ -613,8 +611,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    -10 * height,
                    10.0 * height,
                    TIP_("Y-offset to parenting point"));
-    ui::button_func_set(
-        but, [cb = *cb](bContext &C) mutable { marker_block_handler(&C, &cb, B_MARKER_OFFSET); });
+    button_retval_set(bt, B_MARKER_OFFSET);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
     /*bfa */
@@ -646,9 +643,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    3.0f,
                    10.0 * width,
                    TIP_("Width of marker's pattern in screen coordinates"));
-    ui::button_func_set(
-        but, [cb = *cb](bContext &C) mutable { marker_block_handler(&C, &cb, B_MARKER_PAT_DIM); });
-
+    button_retval_set(bt, B_MARKER_PAT_DIM);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
     /*bfa */
@@ -663,9 +658,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    3.0f,
                    10.0 * height,
                    TIP_("Height of marker's pattern in screen coordinates"));
-    ui::button_func_set(
-        but, [cb = *cb](bContext &C) mutable { marker_block_handler(&C, &cb, B_MARKER_PAT_DIM); });
-
+    button_retval_set(bt, B_MARKER_PAT_DIM);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
 
@@ -698,10 +691,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    -width,
                    width,
                    TIP_("X-position of search at frame relative to marker's position"));
-    ui::button_func_set(but, [cb = *cb](bContext &C) mutable {
-      marker_block_handler(&C, &cb, B_MARKER_SEARCH_POS);
-    });
-
+    button_retval_set(bt, B_MARKER_SEARCH_POS);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
     /*bfa */
@@ -716,10 +706,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    -height,
                    height,
                    TIP_("Y-position of search at frame relative to marker's position"));
-    ui::button_func_set(but, [cb = *cb](bContext &C) mutable {
-      marker_block_handler(&C, &cb, B_MARKER_SEARCH_POS);
-    });
-
+    button_retval_set(bt, B_MARKER_SEARCH_POS);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
 
@@ -751,9 +738,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    3.0f,
                    10.0 * width,
                    TIP_("Width of marker's search in screen coordinates"));
-    ui::button_func_set(but, [cb = *cb](bContext &C) mutable {
-      marker_block_handler(&C, &cb, B_MARKER_SEARCH_DIM);
-    });
+    button_retval_set(bt, B_MARKER_SEARCH_DIM);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
     /*bfa */
@@ -768,9 +753,7 @@ void uiTemplateMarker(ui::Layout *layout,
                    3.0f,
                    10.0 * height,
                    TIP_("Height of marker's search in screen coordinates"));
-    ui::button_func_set(but, [cb = *cb](bContext &C) mutable {
-      marker_block_handler(&C, &cb, B_MARKER_SEARCH_DIM);
-    });
+    button_retval_set(bt, B_MARKER_SEARCH_DIM);
     button_number_step_size_set(bt, step);
     button_number_precision_set(bt, digits);
 

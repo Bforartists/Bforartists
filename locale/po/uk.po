@@ -1082,8 +1082,7 @@ msgid "Show Menus"
 msgstr "Показувати меню"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Показувати меню у заголовку"
 
 
@@ -21378,7 +21377,7 @@ msgstr "Якщо файл містить декілька звукових ка�
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Блок даних Гучномовець для об'єктів 3D-гучномовець"
 
 
@@ -37549,8 +37548,10 @@ msgid "View Documentation"
 msgstr "Перегляд документації"
 
 
-msgid "Load online manual"
-msgstr "Завантажити онлайновий посібник"
+# BFA - reworded, Blender: "Load online manual"
+# BFA - machine translated, please review
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
+msgstr "Завантажити онлайновий посібник\nЗверніть увагу: це посилання веде до онлайнового посібника Blender. Він не є офіційною частиною Bforartists"
 
 
 msgctxt "Operator"
@@ -104173,3 +104174,533 @@ msgstr "Показувати мапи клавіш, яких немає в жо�
 # BFA - machine translated, please review
 msgid "Not used by any tool"
 msgstr "Не використовується жодним інструментом"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adaptative"
+msgstr "Адаптивно"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add New Vertex Group"
+msgstr "Додати нову групу вершин"
+
+# BFA - machine translated, please review
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "Додати нову колекцію кісток\nЩоб створити дочірню колекцію, клацніть і перетягніть наявну колекцію на батьківську"
+
+# BFA - machine translated, please review
+msgid "Add a new panel toggle to the currently selected panel"
+msgstr "Додати новий перемикач панелі до поточно вибраної панелі"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes"
+msgstr "Межові штрихи"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes all Frames"
+msgstr "Межові штрихи всіх кадрів"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Bone Layers"
+msgstr "Змінити шари кісток"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Shape"
+msgstr "Зчистити форму"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Menu"
+msgstr "Закрити меню"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Panel"
+msgstr "Закрити панель"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off menu"
+msgstr "Закрити відокремлене меню"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off panel"
+msgstr "Закрити відокремлену панель"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Menu"
+msgstr "Згорнути меню"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Panel"
+msgstr "Згорнути панель"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Flat"
+msgstr "Плоский куток"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Round"
+msgstr "Округлий куток"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Sharp"
+msgstr "Гострий куток"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+# BFA - machine translated, please review
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "Врізати вибрані елементи у кут для створення скосу або фаски\nФаска вершин — окремий інструмент, але з тією самою функціональністю\nАктивуйте інструмент, потім тягніть мишу, доки геометрія не зміниться\nТонші налаштування можна зробити далі на панелі останнього оператора"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Duplicated Frames"
+msgstr "Видалити дубльовані кадри"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Loose Points"
+msgstr "Видалити незв'язані точки"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Retiming Key"
+msgstr "Видалити ключ ретаймінгу"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Dissolve Unselected"
+msgstr "Розчинити невибране"
+
+# BFA - machine translated, please review
+msgid "Draw Fill Guides"
+msgstr "Малювати напрямні заповнення"
+
+# BFA - reused translation of "Dynamic Grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "Динамічна сітка"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "Грані та Ребра за Вершинами"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "File New"
+msgstr "Новий файл"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hold Split"
+msgstr "Утримувати розділення"
+
+# BFA - machine translated, please review
+msgid "Hold Split"
+msgstr "Утримувати розділення"
+
+# BFA - reused translation of "Hue, Saturation, Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "Відтінок, Насиченість, Значення"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Gap"
+msgstr "Вставити проміжок"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Invert Visible Face Sets"
+msgstr "Інвертувати видимі набори граней"
+
+# BFA - machine translated, please review
+msgid "Make panel background fully transparent"
+msgstr "Зробити тло панелі повністю прозорим"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mesh Edit"
+msgstr "Редагування сітки"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Global"
+msgstr "Дзеркалення X Y Z глобально"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Local"
+msgstr "Дзеркалення X Y Z локально"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "Перемістити вибрані елементи"
+
+# BFA - machine translated, please review
+msgid "Move the active asset library up or down"
+msgstr "Перемістити активну бібліотеку активів вгору або вниз"
+
+# BFA - machine translated, please review
+msgid "Move the active layer to the specified direction\nYou can also alternatively drag and drop the active layer or group to reorder and change hierarchy"
+msgstr "Перемістити активний шар у вказаному напрямку\nТакож можна перетягнути активний шар або групу, щоб змінити порядок і ієрархію"
+
+# BFA - machine translated, please review
+msgid "Move the selected items in the specified direction\nYou can also alternatively drag and drop the selected items to reorder"
+msgstr "Перемістити вибрані елементи у вказаному напрямку\nТакож можна перетягнути вибрані елементи, щоб змінити порядок"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "New Panel Checkbox"
+msgstr "Новий прапорець панелі"
+
+# BFA - machine translated, please review
+msgid "Not available"
+msgstr "Недоступно"
+
+# BFA - machine translated, please review
+msgid "Open Node Editor"
+msgstr "Відкрити редактор вузлів"
+
+# BFA - reworded, Blender: "Pin"
+# BFA - machine translated, please review
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Пришпилення\nКанали видимі в Редакторі графів для редагування"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Polygon Curve"
+msgstr "Багатокутна крива"
+
+# BFA - machine translated, please review
+msgid "Preview During Transform"
+msgstr "Передогляд під час трансформації"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Recalculate Geometry"
+msgstr "Перерахувати геометрію"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap"
+msgstr "Видалити проміжок"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap (All)"
+msgstr "Видалити проміжок (усі)"
+
+# BFA - machine translated, please review
+msgid "Remove the face loop under the cursor from the selection\nMouse Operator, please use the mouse"
+msgstr "Видалити петлю граней під курсором із вибору\nОператор миші, будь ласка, використовуйте мишу"
+
+# BFA - machine translated, please review
+msgid "Run the gizmo's primary operator (transform)"
+msgstr "Запустити основний оператор гізмо (трансформація)"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+# BFA - machine translated, please review
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "Глибина вибірки з 3D-вигляду\nІнструмент лише для гарячої клавіші з дивним дизайном! Цю кнопку не можна натиснути!\nПотрібно навести курсор миші на повзунок Відстані до Фокуса\nПотім натиснути гарячу клавішу"
+
+# BFA - machine translated, please review
+msgid "Scale image so fits in preview"
+msgstr "Масштабувати зображення, щоб воно вмістилося в передогляді"
+
+# BFA - machine translated, please review
+msgid "Scale image so it fills preview completely"
+msgstr "Масштабувати зображення, щоб воно повністю заповнило передогляд"
+
+# BFA - machine translated, please review
+msgid "Select a movie or sound strip."
+msgstr "Виберіть відео- або звукову смужку."
+
+# BFA - machine translated, please review
+msgid "Select face loop under the cursor and add it to the current selection\nMouse Operator, please use the mouse"
+msgstr "Вибрати петлю граней під курсором і додати її до поточного вибору\nОператор миші, будь ласка, використовуйте мишу"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Вибране до Курсора (Зсув),"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Copy)"
+msgstr "Відокремити (копіювати)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Move)"
+msgstr "Відокремити (перемістити)"
+
+# BFA - machine translated, please review
+msgid "Shift Left Mouse Drag"
+msgstr "Shift + перетягування лівою кнопкою миші"
+
+# BFA - machine translated, please review
+msgid "Show Frame Range"
+msgstr "Показувати діапазон кадрів"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Adaptive)"
+msgstr "Спрощення (адаптивне)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Fixed)"
+msgstr "Спрощення (фіксоване)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Merge)"
+msgstr "Спрощення (об'єднання)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Sample)"
+msgstr "Спрощення (вибірка)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap Selection to Cursor(Keep Offset)"
+msgstr "Підхопити вибране до курсора (зберігаючи зсув)"
+
+# BFA - machine translated, please review
+msgid "Specifies which direction the selected items are moved towards"
+msgstr "Вказує напрямок, у якому переміщуються вибрані елементи"
+
+# BFA - machine translated, please review
+msgid "Stretch image so it fills preview"
+msgstr "Розтягнути зображення, щоб воно заповнило передогляд"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Enum Menu"
+msgstr "Відокремити меню переліку"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Menu"
+msgstr "Відокремити меню"
+
+# BFA - machine translated, please review
+msgid "Tear-Off Menus and Panels"
+msgstr "Відокремлювані меню та панелі"
+
+# BFA - reused translation of "Tear Off Panel"
+msgctxt "Operator"
+msgid "Tear-Off Panel"
+msgstr "Відокремити панель"
+
+# BFA - machine translated, please review
+msgid "Tear-Off menu to a persistent floating window"
+msgstr "Відокремити меню в постійне плаваюче вікно"
+
+# BFA - machine translated, please review
+msgid "Tear-Off panel to a persistent floating window"
+msgstr "Відокремити панель у постійне плаваюче вікно"
+
+# BFA - machine translated, please review
+msgid "Tear-Off this list to a persistent floating window"
+msgstr "Відокремити цей список у постійне плаваюче вікно"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+# BFA - machine translated, please review
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "Вживати вибрані об'єкти як емітери диму\nДля рендерингу потрібно зберегти сцену та запекти симуляцію\nКнопка запікання — у Властивостях фізики - панель Диму - підвкладка Кешу"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Boolean"
+msgstr "Візуальна геометрія та булева операція"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Join"
+msgstr "Візуальна геометрія та сполучення"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Remesh"
+msgstr "Візуальна геометрія та перебудова"
+
+# BFA - machine translated, please review
+msgid "Which way to move the active library"
+msgstr "У який бік перемістити активну бібліотеку"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "З автоматичною вагою"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "З порожніми групами"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Global"
+msgstr "X глобально"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Local"
+msgstr "X локально"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y глобально"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Local"
+msgstr "Y локально"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z глобально"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Local"
+msgstr "Z локально"
+
+# BFA - machine translated, please review
+msgid "Zoom {:g}% ({:d}:{:d})"
+msgstr "Зум {:g}% ({:d}:{:d})"
+
+# BFA - machine translated, please review
+msgid "{} to constrain to plane"
+msgstr "{}, щоб обмежити площиною"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate"
+msgstr "{}, щоб дублювати"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate linked"
+msgstr "{}, щоб дублювати пов'язано"
+
+# BFA - machine translated, please review
+msgid "{} to extrude"
+msgstr "{}, щоб витиснути"
+
+# BFA - machine translated, please review
+msgid "{} to use precision"
+msgstr "{}, щоб використовувати точність"
+
+# BFA - reworded, Blender: "Remove the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given rule from the given Dynamic Override data"
+msgstr "Видалити вказане правило з указаного блока даних динамічного заміщення"
+
+# BFA - reworded, Blender: "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "Видалити вказану властивість (або всі властивості, що відповідають частковому вказаному шляху RNA) з указаного правила указаного блока даних динамічного заміщення"
+
+# BFA - reworded, Blender: "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "Вимкнути або ввімкнути звук указаної властивості (або всіх властивостей, що відповідають частковому вказаному шляху RNA) указаного правила указаного блока даних динамічного заміщення"
+
+# BFA - reworded, Blender: "Dynamic override of: '{}' data-block, {}"
+# BFA - machine translated, please review
+msgid "Dynamic override of: '{}' data, {}"
+msgstr "Динамічне заміщення: блок даних «{}», {}"
+
+# BFA - reworded, Blender: "Indirect library data-block, click to make local if unused by other linked data-blocks, Shift + Click to create a library override hierarchy"
+# BFA - machine translated, please review
+msgid "Indirect library data, click to make local if unused by other linked data, Shift + Click to create a library override hierarchy"
+msgstr "Непрямий блок даних бібліотеки: клацніть, щоб зробити його локальним, якщо його не використовують інші пов'язані блоки даних; Shift + клацання створює ієрархію заміщення бібліотеки"
+
+# BFA - reworded, Blender: "Show Dynamic Override data-blocks"
+# BFA - machine translated, please review
+msgid "Show Dynamic Override data"
+msgstr "Показувати блоки даних динамічного заміщення"
+
+# BFA - reworded, Blender: "Dynamic Overrides data-blocks"
+# BFA - machine translated, please review
+msgid "Dynamic Overrides data"
+msgstr "Блоки даних динамічного заміщення"
+
+# BFA - reworded, Blender: "Dynamic override rule does not exist in this dynamic override data-block"
+# BFA - machine translated, please review
+msgid "Dynamic override rule does not exist in this dynamic override data"
+msgstr "Правило динамічного заміщення не існує в цьому блоці даних динамічного заміщення"
+
+# BFA - reworded, Blender: "Type of data-block that can be used as target by this rule"
+# BFA - machine translated, please review
+msgid "Type of data that can be used as target by this rule"
+msgstr "Тип блока даних, який це правило може використовувати як ціль"
+
+# BFA - reworded, Blender: "Target Data-Block"
+# BFA - machine translated, please review
+msgid "Target Data"
+msgstr "Цільовий блок даних"
+
+# BFA - reworded, Blender: "Data-block affected by this rule"
+# BFA - machine translated, please review
+msgid "Data affected by this rule"
+msgstr "Блок даних, на який впливає це правило"
+
+# BFA - reworded, Blender: "Dynamic override rule for a given data-block properties"
+# BFA - machine translated, please review
+msgid "Dynamic override rule for the properties of given data"
+msgstr "Правило динамічного заміщення для властивостей указаного блока даних"
+
+# BFA - reworded, Blender: "Data-block affected by the rule"
+# BFA - machine translated, please review
+msgid "Data affected by the rule"
+msgstr "Блок даних, на який впливає правило"
+
+# BFA - reworded, Blender: "New name for the data-block"
+# BFA - machine translated, please review
+msgid "New name for the data"
+msgstr "Нова назва блока даних"
+
+# BFA - reworded, Blender: "New dynamic override data-block"
+# BFA - machine translated, please review
+msgid "New dynamic override data"
+msgstr "Новий блок даних динамічного заміщення"
+
+# BFA - reworded, Blender: "Decrement user counter of all data-blocks used by this dynamic override data"
+# BFA - machine translated, please review
+msgid "Decrement user counter of all data used by this dynamic override data"
+msgstr "Зменшити лічильник користувачів усіх блоків даних, які використовує цей блок даних динамічного заміщення"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stash"
+msgstr "Запасти"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Тип даних"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Базовий поворот кінчика пензля навколо його центру\nГаряча клавіша в типовій розкладці: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Поворот текстури трафарету\nГаряча клавіша в типовій розкладці: Ctrl + перетягування правою кнопкою миші\nГаряча клавіша текстури маски в типовій розкладці: Ctrl + Alt + перетягування правою кнопкою миші"

@@ -39,6 +39,7 @@
 #include "MEM_guardedalloc.h"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "WM_api.hh"
@@ -465,6 +466,11 @@ bool TexturePaintStroke::test_start(wmOperator *op, const float2 mouse)
 struct TexturePaintData : public PaintModeData {
   std::unique_ptr<ImageData> image_data;
   std::unique_ptr<ImageData> mask_data;
+  /**
+   * Limit the opacity painted over the whole stroke, for brushes that don't accumulate. Set once
+   * at the start of the stroke, see #brush_use_accumulate.
+   */
+  bool limit_stroke_opacity = false;
 };
 
 struct ExperimentalTexturePaintStroke final : public PaintStroke {
@@ -527,6 +533,26 @@ std::optional<float3> ExperimentalTexturePaintStroke::get_location(float2 mouse,
   return stroke_get_location_bvh(
       *this->depsgraph, this->vc, *this->paint, this->brush, mouse, force_original);
 }
+
+/**
+ * Whether brush dabs accumulate on top of each other. Otherwise the contribution of the brush to
+ * a pixel over the whole stroke is limited by the brush strength.
+ */
+static bool brush_use_accumulate(const Brush &brush)
+{
+  if (!ELEM(brush.image_brush_type,
+            IMAGE_PAINT_BRUSH_TYPE_DRAW,
+            IMAGE_PAINT_BRUSH_TYPE_CLONE,
+            IMAGE_PAINT_BRUSH_TYPE_MASK))
+  {
+    return true;
+  }
+  if (brush.flag & BRUSH_ACCUMULATE) {
+    return true;
+  }
+  return false;
+}
+
 bool ExperimentalTexturePaintStroke::test_start(wmOperator *op, float2 mouse)
 {
   if (!stroke_get_location_bvh(
@@ -564,6 +590,8 @@ bool ExperimentalTexturePaintStroke::test_start(wmOperator *op, float2 mouse)
                "Canvas image has more tiles than the stencil mask image. Canvas tiles without a "
                "corresponding mask tile will ignore the stencil mask.");
   }
+
+  texture_paint_data->limit_stroke_opacity = !brush_use_accumulate(*this->brush);
 
   mode_data_ = std::move(texture_paint_data);
 
@@ -691,12 +719,18 @@ static void do_brush_action(const Depsgraph &depsgraph,
                               brush,
                               ob,
                               *mode_data->image_data,
+                              mode_data->limit_stroke_opacity,
                               mask_data,
                               node_mask);
       break;
     case IMAGE_PAINT_BRUSH_TYPE_MASK:
-      do_3d_image_mask_brush(
-          depsgraph, image_paint_settings, brush, ob, *mode_data->mask_data, node_mask);
+      do_3d_image_mask_brush(depsgraph,
+                             image_paint_settings,
+                             brush,
+                             ob,
+                             *mode_data->mask_data,
+                             mode_data->limit_stroke_opacity,
+                             node_mask);
       break;
     case IMAGE_PAINT_BRUSH_TYPE_SMEAR: {
       do_3d_image_smear_brush(depsgraph,
@@ -952,13 +986,12 @@ void PAINT_OT_image_paint(wmOperatorType *ot)
   ot->flag = OPTYPE_BLOCKING;
 
   paint_stroke_operator_properties(ot);
-  RNA_def_boolean(
-      ot->srna,
-      "override_location",
-      false,
-      "Override Location",
-      "Override the given \"location\" array by recalculating object space positions from the "
-      "provided \"mouse_event\" positions");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("override_location")
+      .label("Override Location")
+      .description(
+          "Override the given \"location\" array by recalculating object space positions from the "
+          "provided \"mouse_event\" positions");
 }
 
 }  // namespace blender

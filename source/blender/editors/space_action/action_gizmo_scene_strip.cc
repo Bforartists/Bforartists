@@ -50,6 +50,7 @@
 #include "MEM_guardedalloc.h"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 #include "RNA_path.hh"
 #include "RNA_prototypes.hh"
@@ -1128,15 +1129,13 @@ void ACTION_GT_scene_strip_gizmo(wmGizmoType *gzt)
 
   gzt->struct_size = sizeof(wmGizmo);
 
-  RNA_def_int(gzt->srna,
-              "mode",
-              GZ_PART_LEFT,
-              GZ_PART_LEFT,
-              GZ_PART_SLIP,
-              "Mode",
-              "Which part of the scene strip this gizmo controls",
-              GZ_PART_LEFT,
-              GZ_PART_SLIP);
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = gzt->srna;
+  srna.add_int("mode")
+      .label("Mode")
+      .description("Which part of the scene strip this gizmo controls")
+      .default_value(GZ_PART_LEFT)
+      .range(GZ_PART_LEFT, GZ_PART_SLIP);
 }
 
 static int action_gizmo_scene_strip_scrub_test_select(bContext *C, wmGizmo * /*gz*/, const int mval[2])
@@ -1659,8 +1658,7 @@ static const EnumPropertyItem rna_enum_scene_strip_timing_mode_items[] = {
     {GZ_PART_RIGHT, "RIGHT", 0, "Right Handle", "Shift the shot's end frame in the master timeline"},
     {GZ_PART_MOVE, "MOVE", 0, "Move Range", "Move the scene/preview range window"},
     {GZ_PART_SLIP, "SLIP", 0, "Move Strip", "Move the strip in the sequencer timeline"},
-    {0, nullptr, 0, nullptr, nullptr},
-};
+}; /* BFA - no terminator, enum items are a Span now (upstream ab9a031e117). */
 
 /* bfa 3d sequencer: per-zone tooltips (each gizmo of the group shares the same
  * operator but carries a different "mode" property). */
@@ -2468,12 +2466,13 @@ void ACTION_OT_scene_strip_timing(wmOperatorType *ot)
 
   ot->flag |= OPTYPE_UNDO | OPTYPE_BLOCKING | OPTYPE_GRAB_CURSOR_X;
 
-  RNA_def_enum(ot->srna,
-               "mode",
-               rna_enum_scene_strip_timing_mode_items,
-               GZ_PART_RIGHT,
-               "Mode",
-               "Which part of the scene strip to adjust");
+  /* BFA - converted to the rna::StructBuilder API (upstream 14c702a73bc removed RNA_def_*). */
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("mode")
+      .label("Mode")
+      .description("Which part of the scene strip to adjust")
+      .items(rna_enum_scene_strip_timing_mode_items)
+      .default_value(GZ_PART_RIGHT);
 }
 
 /** \} */

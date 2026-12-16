@@ -14,7 +14,6 @@
 #include "BLI_lasso_2d.hh"
 #include "BLI_rect.hh"
 
-#include "BLI_ghash.hh"
 #include "BLI_listbase.hh"
 #include "BLI_math_geom_c.hh"
 #include "BLI_math_vector_c.hh"
@@ -35,6 +34,7 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 
 #include "SEQ_channels.hh"
@@ -1253,8 +1253,6 @@ static std::string sequencer_select_get_name(wmOperatorType *ot, PointerRNA *ptr
 
 void SEQUENCER_OT_select(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   /* Identifiers. */
   ot->name = "Select";
   ot->idname = "SEQUENCER_OT_select";
@@ -1275,43 +1273,34 @@ void SEQUENCER_OT_select(wmOperatorType *ot)
 
   WM_operator_properties_mouse_select(ot);
 
-  prop = RNA_def_boolean(
-      ot->srna,
-      "center",
-      false,
-      "Center",
-      "Use the object center when selecting, in edit mode used to extend object selection");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("center")
+      .label("Center")
+      .description(
+          "Use the object center when selecting, in edit mode used to extend object selection")
+      .skip_save();
 
-  prop = RNA_def_boolean(ot->srna,
-                         "linked_handle",
-                         false,
-                         "Linked Handle",
-                         "Select handles next to the active strip");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("linked_handle")
+      .label("Linked Handle")
+      .description("Select handles next to the active strip")
+      .skip_save();
 
-  prop = RNA_def_boolean(ot->srna,
-                         "linked_time",
-                         false,
-                         "Linked Time",
-                         "Select other strips or handles at the same time, or all retiming keys "
-                         "after the current in retiming mode");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("linked_time")
+      .label("Linked Time")
+      .description(
+          "Select other strips or handles at the same time, or all retiming keys "
+          "after the current in retiming mode")
+      .skip_save();
 
-  prop = RNA_def_boolean(
-      ot->srna,
-      "side_of_frame",
-      false,
-      "Side of Frame",
-      "Select all strips on same side of the current frame as the mouse cursor");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("side_of_frame")
+      .label("Side of Frame")
+      .description("Select all strips on same side of the current frame as the mouse cursor")
+      .skip_save();
 
-  prop = RNA_def_boolean(ot->srna,
-                         "ignore_connections",
-                         false,
-                         "Ignore Connections",
-                         "Select strips individually whether or not they are connected");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("ignore_connections")
+      .label("Ignore Connections")
+      .description("Select strips individually whether or not they are connected")
+      .skip_save();
 }
 
 /** \} */
@@ -1391,8 +1380,6 @@ static wmOperatorStatus sequencer_select_handle_invoke(bContext *C,
 
 void SEQUENCER_OT_select_handle(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   /* Identifiers. */
   ot->name = "Select Handle";
   ot->idname = "SEQUENCER_OT_select_handle";
@@ -1409,12 +1396,11 @@ void SEQUENCER_OT_select_handle(wmOperatorType *ot)
   /* Properties. */
   WM_operator_properties_generic_select(ot);
 
-  prop = RNA_def_boolean(ot->srna,
-                         "ignore_connections",
-                         false,
-                         "Ignore Connections",
-                         "Select strips individually whether or not they are connected");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("ignore_connections")
+      .label("Ignore Connections")
+      .description("Select strips individually whether or not they are connected")
+      .skip_save();
 }
 
 /** \} */
@@ -1618,9 +1604,8 @@ void SEQUENCER_OT_select_linked_pick(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* Properties. */
-  PropertyRNA *prop;
-  prop = RNA_def_boolean(ot->srna, "extend", false, "Extend", "Extend the selection");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("extend").label("Extend").description("Extend the selection").skip_save();
 }
 
 /** \} */
@@ -1683,7 +1668,6 @@ static const EnumPropertyItem prop_select_handles_side_types[] = {
     {SEQ_SELECT_HANDLES_SIDE_LEFT_NEIGHBOR, "LEFT_NEIGHBOR", 0, "Left Neighbor", ""},
     {SEQ_SELECT_HANDLES_SIDE_RIGHT_NEIGHBOR, "RIGHT_NEIGHBOR", 0, "Right Neighbor", ""},
     {SEQ_SELECT_HANDLES_SIDE_BOTH_NEIGHBORS, "BOTH_NEIGHBORS", 0, "Both Neighbors", ""},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static wmOperatorStatus sequencer_select_handles_exec(bContext *C, wmOperator *op)
@@ -1768,12 +1752,12 @@ void SEQUENCER_OT_select_handles(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* Properties. */
-  RNA_def_enum(ot->srna,
-               "side",
-               prop_select_handles_side_types,
-               SEQ_SELECT_HANDLES_SIDE_BOTH,
-               "Side",
-               "The side of the handle that is selected");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("side")
+      .label("Side")
+      .description("The side of the handle that is selected")
+      .items(prop_select_handles_side_types)
+      .default_value(SEQ_SELECT_HANDLES_SIDE_BOTH);
 }
 
 /** \} */
@@ -1832,7 +1816,6 @@ void SEQUENCER_OT_select_side_of_frame(wmOperatorType *ot)
        ICON_RESTRICT_SELECT_OFF,
        "Current Frame",
        "Select intersecting with the current frame"},
-      {0, nullptr, 0, nullptr, nullptr},
   };
 
   /* Identifiers. */
@@ -1848,16 +1831,14 @@ void SEQUENCER_OT_select_side_of_frame(wmOperatorType *ot)
   ot->flag = OPTYPE_UNDO;
 
   /* Properties. */
-  PropertyRNA *prop;
-  prop = RNA_def_boolean(ot->srna, "extend", false, "Extend", "Extend the selection");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
-  ot->prop = RNA_def_enum(ot->srna,
-                          "side",
-                          sequencer_select_left_right_types,
-                          0,
-                          "Side",
-                          "Whether to select all strips to the left or right of the current "
-                          "frame, or just those intersecting with it");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("extend").label("Extend").description("Extend the selection").skip_save();
+  ot->prop = srna.add_enum("side")
+                 .label("Side")
+                 .description(
+                     "Whether to select all strips to the left or right of the current "
+                     "frame, or just those intersecting with it")
+                 .items(sequencer_select_left_right_types);
 }
 
 /** \} */
@@ -1922,12 +1903,12 @@ void SEQUENCER_OT_select_side(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* Properties. */
-  RNA_def_enum(ot->srna,
-               "side",
-               prop_split_side_types,
-               int(seq::Side::Both),
-               "Side",
-               "The side to which the selection is applied");
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("side")
+      .label("Side")
+      .description("The side to which the selection is applied")
+      .items(prop_split_side_types)
+      .default_value(int(seq::Side::Both));
 }
 
 /** \} */
@@ -2134,8 +2115,6 @@ static wmOperatorStatus sequencer_box_select_invoke(bContext *C,
 
 void SEQUENCER_OT_select_box(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   /* Identifiers. */
   ot->name = "Box Select";
   ot->idname = "SEQUENCER_OT_select_box";
@@ -2156,24 +2135,22 @@ void SEQUENCER_OT_select_box(wmOperatorType *ot)
   WM_operator_properties_gesture_box(ot);
   WM_operator_properties_select_operation_simple(ot);
 
-  prop = RNA_def_boolean(
-      ot->srna,
-      "tweak",
-      false,
-      "Tweak",
-      "Make box select pass through to sequence slide when the cursor is hovering on a strip");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("tweak")
+      .label("Tweak")
+      .description(
+          "Make box select pass through to sequence slide when the cursor is hovering on a strip")
+      .skip_save();
 
-  prop = RNA_def_boolean(
-      ot->srna, "include_handles", false, "Select Handles", "Select the strips and their handles");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("include_handles")
+      .label("Select Handles")
+      .description("Select the strips and their handles")
+      .skip_save();
 
-  prop = RNA_def_boolean(ot->srna,
-                         "ignore_connections",
-                         false,
-                         "Ignore Connections",
-                         "Select strips individually whether or not they are connected");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("ignore_connections")
+      .label("Ignore Connections")
+      .description("Select strips individually whether or not they are connected")
+      .skip_save();
 }
 /** \} */
 
@@ -2475,8 +2452,6 @@ static wmOperatorStatus vse_circle_select_exec(bContext *C, wmOperator *op)
 
 void SEQUENCER_OT_select_circle(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   ot->name = "Circle Select";
   ot->description = "Select strips using circle selection";
   ot->idname = "SEQUENCER_OT_select_circle";
@@ -2496,12 +2471,11 @@ void SEQUENCER_OT_select_circle(wmOperatorType *ot)
   WM_operator_properties_gesture_circle(ot);
   WM_operator_properties_select_operation_simple(ot);
 
-  prop = RNA_def_boolean(ot->srna,
-                         "ignore_connections",
-                         false,
-                         "Ignore Connections",
-                         "Select strips individually whether or not they are connected");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("ignore_connections")
+      .label("Ignore Connections")
+      .description("Select strips individually whether or not they are connected")
+      .skip_save();
 }
 
 /** \} */
@@ -2519,12 +2493,33 @@ enum {
 };
 
 static const EnumPropertyItem sequencer_prop_select_grouped_types[] = {
-    {SEQ_SELECT_GROUP_TYPE, "TYPE", ICON_TYPE, "Type", "Select all strips of the same specific type as the active strip"},
-    {SEQ_SELECT_GROUP_DATA, "DATA", ICON_TEXT, "Data", "Select strips referencing the same source data as the active strip, with matching file directory, scene, clip, or mask"},
-    {SEQ_SELECT_GROUP_STRIPS_UNDER_EFFECT, "STRIPS_UNDER_EFFECT", ICON_PHYSICS, "Strips Under Effect", "Select strips that are inputs to the same effect type as the active strip"},
-    {SEQ_SELECT_GROUP_TIME_OVERLAP, "TIME_OVERLAP", ICON_LAYER, "Time Overlap", "Select strips on any channel whose time range overlaps the active strip"},
-    {SEQ_SELECT_GROUP_VISUAL_OVERLAP, "VISUAL_OVERLAP", ICON_LINKED, "Visual Overlap", "Select strips on channels below the active strip's channel whose time range overlaps, plus their full effect chains"},
-    {0, nullptr, 0, nullptr, nullptr},
+    {SEQ_SELECT_GROUP_TYPE,
+     "TYPE",
+     ICON_TYPE,
+     "Type",
+     "Select all strips of the same specific type as the active strip"},
+    {SEQ_SELECT_GROUP_DATA,
+     "DATA",
+     ICON_TEXT,
+     "Data",
+     "Select strips referencing the same source data as the active strip, with matching file "
+     "directory, scene, clip, or mask"},
+    {SEQ_SELECT_GROUP_STRIPS_UNDER_EFFECT,
+     "STRIPS_UNDER_EFFECT",
+     ICON_PHYSICS,
+     "Strips Under Effect",
+     "Select strips that are inputs to the same effect type as the active strip"},
+    {SEQ_SELECT_GROUP_TIME_OVERLAP,
+     "TIME_OVERLAP",
+     ICON_LAYER,
+     "Time Overlap",
+     "Select strips on any channel whose time range overlaps the active strip"},
+    {SEQ_SELECT_GROUP_VISUAL_OVERLAP,
+     "VISUAL_OVERLAP",
+     ICON_LINKED,
+     "Visual Overlap",
+     "Select strips on channels below the active strip's channel whose time range overlaps, plus "
+     "their full effect chains"},
 };
 
 /* TODO(john): We can't use `all_strips_from_context` because it checks for a `RGN_TYPE_PREVIEW`,
@@ -2762,18 +2757,15 @@ void SEQUENCER_OT_select_grouped(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* Properties. */
-  ot->prop = RNA_def_enum(ot->srna, "type", sequencer_prop_select_grouped_types, 0, "Type", "");
-  RNA_def_boolean(ot->srna,
-                  "extend",
-                  false,
-                  "Extend",
-                  "Extend selection instead of deselecting everything first");
-  RNA_def_boolean(ot->srna,
-                  "use_active_channel",
-                  false,
-                  "Same Channel",
-                  "If selecting from the timeline, only consider strips on the same channel as "
-                  "the active strip");
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_enum("type").label("Type").items(sequencer_prop_select_grouped_types);
+  srna.add_bool("extend").label("Extend").description(
+      "Extend selection instead of deselecting everything first");
+  srna.add_bool("use_active_channel")
+      .label("Same Channel")
+      .description(
+          "If selecting from the timeline, only consider strips on the same channel as "
+          "the active strip");
 }
 
 /** \} */
@@ -2810,7 +2802,6 @@ static const EnumPropertyItem sequencer_prop_select_by_type_items[] = {
      "Visual",
      "All strips that can produce an image in the preview, which includes everything but sound "
      "strips"},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static wmOperatorStatus sequencer_select_by_type_exec(bContext *C, wmOperator *op)
@@ -2881,18 +2872,15 @@ void SEQUENCER_OT_select_by_type(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* Properties. */
-  ot->prop = RNA_def_enum(ot->srna, "type", sequencer_prop_select_by_type_items, 0, "Type", "");
-  RNA_def_boolean(ot->srna,
-                  "extend",
-                  false,
-                  "Extend",
-                  "Extend selection instead of deselecting everything first");
-  RNA_def_boolean(ot->srna,
-                  "use_active_channel",
-                  false,
-                  "Same Channel",
-                  "If selecting from the timeline, only consider strips on the same channel as "
-                  "the active strip");
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_enum("type").label("Type").items(sequencer_prop_select_by_type_items);
+  srna.add_bool("extend").label("Extend").description(
+      "Extend selection instead of deselecting everything first");
+  srna.add_bool("use_active_channel")
+      .label("Same Channel")
+      .description(
+          "If selecting from the timeline, only consider strips on the same channel as "
+          "the active strip");
 }
 
 /** \} */

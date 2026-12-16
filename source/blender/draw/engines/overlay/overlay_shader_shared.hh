@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "GPU_shader_shared_utils.hh"
+#include "GPU_shader_shared_utils.hh" /* IWYU pragma: export */
 
 #ifndef GPU_SHADER
 #  include "DNA_action_types.h"
@@ -33,29 +33,26 @@ enum [[host_shared]] OVERLAY_UVLineStyle : uint32_t {
 };
 
 enum [[host_shared]] OVERLAY_GridBits : uint32_t {
+  /* Do any grid draw. */
   SHOW_GRID = (1u << 0u),
-  SHOW_AXES = (1u << 1u),
-
-  /* Axis * is shown if `SHOW_AXES` is set. */
-  AXIS_X = (1u << 2u),
-  AXIS_Y = (1u << 3u),
-  AXIS_Z = (1u << 4u),
-
-  /* Grid is placed on * plane if `SHOW_GRID` is set. */
-  PLANE_XY = (1u << 5u),
-  PLANE_XZ = (1u << 6u),
-  PLANE_YZ = (1u << 7u),
-
+  /* Do a particular axis draw. */
+  SHOW_AXIS_X = (1u << 1u),
+  SHOW_AXIS_Y = (1u << 2u),
+  SHOW_AXIS_Z = (1u << 3u),
+  /* Grid is placed on * plane. */
+  PLANE_XY = (1u << 4u),
+  PLANE_XZ = (1u << 5u),
+  PLANE_YZ = (1u << 6u),
   /* BFA - The depth bias of the grid is scaled by the near clip distance, so it keeps the same
    * effect whatever the near distance (Auto Clipping). High bit on purpose, so it does not
    * collide with the bits upstream adds in increasing order. */
   GRID_DEPTH_BIAS_FROM_NEAR = (1u << 30u),
-
-  GRID_ALIGNED = (1u << 8u),         /* Grid is in an axis-aligned view (PLANE_XY, ...). */
-  GRID_SIMA = (1u << 9u),            /* Grid is in SpaceImage view. */
-  GRID_CAMERA = (1u << 10u),         /* Grid is shown in selected camera. */
-  GRID_OVER_IMAGE = (1u << 11u),     /* Grid is shown in front of SpaceImage, not behind. */
-  GRID_BEHIND_GEOMETRY = (1u << 12u) /* Grid is shown behind geometry, on the far plane. */
+  /* Grid is in an edge-case requiring additional checks. */
+  GRID_ALIGNED = (1u << 7u),          /* Grid is in an axis-aligned view (PLANE_XY, ...). */
+  GRID_SIMA = (1u << 8u),             /* Grid is in SpaceImage view. */
+  GRID_CAMERA = (1u << 9u),           /* Grid is shown in selected camera. */
+  GRID_OVER_IMAGE = (1u << 10u),      /* Grid is shown in front of SpaceImage, not behind. */
+  GRID_BEHIND_GEOMETRY = (1u << 11u), /* Grid is shown behind geometry, on the far plane. */
 };
 #ifndef GPU_SHADER
 ENUM_OPERATORS(OVERLAY_GridBits)
@@ -136,29 +133,14 @@ static inline uint outline_id_pack(uint outline_id, uint object_id)
 }
 
 /** Keep in sync with `SI_GRID_STEPS_LEN` in `DNA_space_types.h`. */
-#define OVERLAY_GRID_STEPS_LEN 8
+static constexpr uint OVERLAY_GRID_STEPS_LEN = 8u;
 /** Hardcoded grid steps drawn at a time. */
-#define OVERLAY_GRID_STEPS_DRAW 3
+static constexpr uint OVERLAY_GRID_STEPS_DRAW = 3u;
 /** Hardcoded max iterations of grid draw for alpha fade. */
-#define OVERLAY_GRID_ITER_LEN 4
+static constexpr uint OVERLAY_GRID_ITER_LEN = 4u;
 
 /* Due to the encoding clamping the passed in floats, the wire width needs to be scaled down. */
 #define WIRE_WIDTH_COMPRESSION 16.0f
-
-struct [[host_shared]] OVERLAY_GridData {
-  /* Per level step size, based on selected units/subdivision. */
-  float4 steps[OVERLAY_GRID_STEPS_LEN]; /* float3 array padded to float4 (std140). */
-  /* XY/YZ/XZ camera offset of grid. */
-  float2 offset;
-  /* Clipping rectangle for UV/Image editor. */
-  float2 clip_rect;
-  /* Fractional grid-level, dependent on current camera position/distance/zoom. */
-  float level;
-  /* Per-level line count. */
-  uint num_lines;
-  uint _pad0;
-  uint _pad1;
-};
 
 #ifdef GPU_SHADER
 /* Keep the same values as in `draw_cache_impl_curves.cc` */
@@ -499,3 +481,6 @@ struct [[host_shared]] BoneStickData {
 #define LINE_SMOOTH_END (0.5f + DISC_RADIUS)
 /* Returns 0 before LINE_SMOOTH_START and 1 after LINE_SMOOTH_END. */
 #define LINE_STEP(dist) smoothstep(LINE_SMOOTH_START, LINE_SMOOTH_END, dist)
+
+/* Overlay outline and depth prepasses discard fragments beyond a fixed threshold for gsplats. */
+[[maybe_unused]] static constexpr float OVERLAY_GSPLAT_OUTLINE_THRESHOLD = 0.1f;

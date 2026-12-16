@@ -126,7 +126,12 @@ class Meshes : Overlay {
 
     uint4 data_mask = data_mask_get(edit_flag);
 
-    float backwire_opacity = (state.xray_flag_enabled) ? 0.5f : 1.0f;
+    /* Use the X-Ray amount when X-Ray transparency is active. The X-Ray flag can also be on
+     * without it (alpha 1.0, Material Preview and Rendered shading), keep back wires visible. */
+    float backwire_opacity = 1.0f;
+    if (state.xray_flag_enabled) {
+      backwire_opacity = state.xray_enabled ? (1.0f - state.xray_opacity) : 0.5f;
+    }
     float face_alpha = (show_face_overlay_) ? 1.0f : 0.0f;
     float retopology_offset = state.is_depth_only_drawing ? 0.0f : RETOPOLOGY_OFFSET(state.v3d);
     /* Cull back-faces for retopology face pass. This makes it so back-faces are not drawn.
@@ -956,13 +961,15 @@ class MeshUVs : Overlay {
       pass.init();
       pass.state_set(DRW_STATE_WRITE_COLOR | DRW_STATE_DEPTH_ALWAYS);
       pass.shader_set(res.shaders->uv_image_borders.get());
+      pass.bind_ubo(OVERLAY_GLOBALS_SLOT, &res.globals_buf);
 
       auto draw_tile = [&](const ImageTile *tile, const bool is_active) {
         const int tile_x = ((tile->tile_number - 1001) % 10);
         const int tile_y = ((tile->tile_number - 1001) / 10);
         const float3 tile_location(tile_x, tile_y, 0.0f);
+        pass.push_constant("tile_scale", float3(1.0f));
         pass.push_constant("tile_pos", tile_location);
-        pass.push_constant("ucolor", is_active ? selected_color : theme_color);
+        pass.push_constant("color", is_active ? selected_color : theme_color);
         pass.draw(res.shapes.quad_wire.get());
 
         /* Note: don't draw label twice for active tile. */
@@ -1016,9 +1023,7 @@ class MeshUVs : Overlay {
 
         pass.shader_set(res.shaders->uv_brush_stencil.get());
         pass.bind_texture("img_tx", stencil_texture);
-        pass.push_constant("img_premultiplied", true);
-        pass.push_constant("img_alpha_blend", true);
-        pass.push_constant("ucolor", float4(1.0f, 1.0f, 1.0f, image_paint_settings.clone_alpha));
+        pass.push_constant("color", float4(1.0f, 1.0f, 1.0f, image_paint_settings.clone_alpha));
         pass.push_constant("brush_offset", float2(image_paint_settings.clone_offset));
         pass.push_constant("brush_scale", float2(stencil_texture.size().xy()) / size_image);
         pass.draw(res.shapes.quad_solid.get());

@@ -1331,8 +1331,7 @@ msgid "Show Menus"
 msgstr "Menu's Weergeven"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Toon menu's in de header"
 
 
@@ -12682,3 +12681,13 @@ msgstr "Straal van de borstel in pixels"
 # BFA - reworded, Blender: "Brush strength"
 msgid "Brush strength\nHotkey in the default keymap: C"
 msgstr "Borstel sterkte"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Prik"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Data Type"

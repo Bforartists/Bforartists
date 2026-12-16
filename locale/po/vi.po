@@ -1603,8 +1603,7 @@ msgid "Show Menus"
 msgstr "Hiển Thị Trình Đơn"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Hiển thị trình đơn trong thanh tiêu đề"
 
 
@@ -30204,7 +30203,7 @@ msgstr "Nếu tập tin này có nhiều kênh âm thanh, chúng sẽ bị kết
 
 
 # BFA - reworded, Blender: "Speaker data-block for 3D audio speaker objects"
-msgid "Speaker data´for 3D audio speaker objects"
+msgid "Speaker data for 3D audio speaker objects"
 msgstr "Khối dữ liệu loa cho đối tượng loa 3D"
 
 
@@ -58689,8 +58688,10 @@ msgid "View Documentation"
 msgstr "Xem Tài Liệu"
 
 
-msgid "Load online manual"
-msgstr "Nạp bản hướng dẫn sử dụng trực tuyến"
+# BFA - reworded, Blender: "Load online manual"
+# BFA - machine translated, please review
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
+msgstr "Nạp bản hướng dẫn sử dụng trực tuyến\nLưu ý rằng liên kết này dẫn đến hướng dẫn sử dụng trực tuyến của Blender. Nó không phải là một phần chính thức của Bforartists"
 
 
 msgctxt "Operator"
@@ -184456,3 +184457,534 @@ msgstr "Hiển thị các bản đồ phím không nằm trong mục nào khác 
 # BFA - machine translated, please review
 msgid "Not used by any tool"
 msgstr "Không công cụ nào sử dụng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adaptative"
+msgstr "Tùy Ứng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add New Vertex Group"
+msgstr "Thêm Nhóm Điểm Đỉnh Mới"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+# BFA - machine translated, please review
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "Thêm một bộ sưu tập xương mới\nĐể tạo bộ sưu tập con, nhấp và kéo một bộ sưu tập hiện có vào bộ sưu tập cha"
+
+# BFA - machine translated, please review
+msgid "Add a new panel toggle to the currently selected panel"
+msgstr "Thêm một nút bật/tắt bảng mới vào bảng đang được chọn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes"
+msgstr "Nét Vẽ Ranh Giới"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Boundary Strokes all Frames"
+msgstr "Nét Vẽ Ranh Giới Mọi Khung Hình"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Bone Layers"
+msgstr "Thay Đổi Tầng Lớp Xương"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Shape"
+msgstr "Xóa Hình Dạng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Menu"
+msgstr "Đóng Trình Đơn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Close Panel"
+msgstr "Đóng Bảng Điều Khiển"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off menu"
+msgstr "Đóng trình đơn đã tách"
+
+# BFA - machine translated, please review
+msgid "Close the torn-off panel"
+msgstr "Đóng bảng điều khiển đã tách"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Menu"
+msgstr "Thu Gọn Trình Đơn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Collapse Panel"
+msgstr "Thu Gọn Bảng Điều Khiển"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Flat"
+msgstr "Góc Phẳng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Round"
+msgstr "Góc Tròn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Corner Sharp"
+msgstr "Góc Sắc Cạnh"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+# BFA - machine translated, please review
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "Cắt vào các phần tử đã chọn theo một góc để tạo phần bo vát hoặc vát cạnh\nBo Vát Điểm Đỉnh là công cụ riêng biệt nhưng có cùng chức năng\nKích hoạt công cụ, sau đó kéo chuột cho đến khi hình học thay đổi\nCó thể tinh chỉnh thêm trong bảng thao tác cuối cùng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Duplicated Frames"
+msgstr "Xóa Các Khung Hình Trùng Lặp"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Loose Points"
+msgstr "Xóa Các Điểm Rời Rạc"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Retiming Key"
+msgstr "Xóa Khóa Tính Lại Thời Gian"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Dissolve Unselected"
+msgstr "Hòa Tan Phần Chưa Chọn"
+
+# BFA - machine translated, please review
+msgid "Draw Fill Guides"
+msgstr "Vẽ Dẫn Hướng Lấp Đầy"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "Khung lưới đồ thị năng động"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "Các Mặt & Cạnh theo Điểm Đỉnh"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "File New"
+msgstr "Tập Tin Mới"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hold Split"
+msgstr "Tách Giữ"
+
+# BFA - machine translated, please review
+msgid "Hold Split"
+msgstr "Tách Giữ"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "Sắc Màu/Độ Bão Hòa/Giá Trị"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Gap"
+msgstr "Chèn Khoảng Trống"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Invert Visible Face Sets"
+msgstr "Đảo Nghịch Tập Hợp Mặt Hữu Hình"
+
+# BFA - machine translated, please review
+msgid "Make panel background fully transparent"
+msgstr "Làm nền bảng hoàn toàn trong suốt"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mesh Edit"
+msgstr "Biên Soạn Khung Lưới"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Global"
+msgstr "Phản Chiếu X Y Z Toàn Cầu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror X Y Z Local"
+msgstr "Phản Chiếu X Y Z Cục Bộ"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "Di chuyển phần tử được chọn"
+
+# BFA - machine translated, please review
+msgid "Move the active asset library up or down"
+msgstr "Di chuyển thư viện tài sản đang hoạt động lên hoặc xuống"
+
+# BFA - machine translated, please review
+msgid "Move the active layer to the specified direction\nYou can also alternatively drag and drop the active layer or group to reorder and change hierarchy"
+msgstr "Di chuyển tầng lớp đang hoạt động theo hướng được chỉ định\nBạn cũng có thể kéo và thả tầng lớp hoặc nhóm đang hoạt động để sắp xếp lại và thay đổi thứ bậc"
+
+# BFA - machine translated, please review
+msgid "Move the selected items in the specified direction\nYou can also alternatively drag and drop the selected items to reorder"
+msgstr "Di chuyển các mục đã chọn theo hướng được chỉ định\nBạn cũng có thể kéo và thả các mục đã chọn để sắp xếp lại"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "New Panel Checkbox"
+msgstr "Hộp Kiểm Bảng Mới"
+
+# BFA - machine translated, please review
+msgid "Not available"
+msgstr "Không khả dụng"
+
+# BFA - machine translated, please review
+msgid "Open Node Editor"
+msgstr "Mở Trình Biên Soạn Nút"
+
+# BFA - reworded, Blender: "Pin"
+# BFA - machine translated, please review
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Đính Ghim\nCác kênh hiển thị trong Trình Biên Soạn Đồ Thị để biên soạn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Polygon Curve"
+msgstr "Đường Cong Đa Giác"
+
+# BFA - machine translated, please review
+msgid "Preview During Transform"
+msgstr "Duyệt Trước Khi Biến Hóa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Recalculate Geometry"
+msgstr "Tính Lại Hình Học"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap"
+msgstr "Xóa Khoảng Trống"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Gap (All)"
+msgstr "Xóa Khoảng Trống (Tất Cả)"
+
+# BFA - machine translated, please review
+msgid "Remove the face loop under the cursor from the selection\nMouse Operator, please use the mouse"
+msgstr "Xóa vòng mặt dưới con trỏ khỏi vùng chọn\nThao tác chuột, vui lòng sử dụng chuột"
+
+# BFA - machine translated, please review
+msgid "Run the gizmo's primary operator (transform)"
+msgstr "Chạy thao tác chính của gizmo (biến hóa)"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+# BFA - machine translated, please review
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "Lấy mẫu độ sâu từ Góc Nhìn 3D\nCông cụ chỉ dùng phím tắt với thiết kế kỳ lạ! Nút này không thể nhấp được!\nBạn cần để chuột trên thanh trượt Khoảng Cách Lấy Nét\nSau đó nhấn phím tắt"
+
+# BFA - machine translated, please review
+msgid "Scale image so fits in preview"
+msgstr "Đổi tỷ lệ hình ảnh để khít với phần duyệt trước"
+
+# BFA - machine translated, please review
+msgid "Scale image so it fills preview completely"
+msgstr "Đổi tỷ lệ hình ảnh để lấp đầy hoàn toàn phần duyệt trước"
+
+# BFA - machine translated, please review
+msgid "Select a movie or sound strip."
+msgstr "Chọn một dải phim hoặc âm thanh."
+
+# BFA - machine translated, please review
+msgid "Select face loop under the cursor and add it to the current selection\nMouse Operator, please use the mouse"
+msgstr "Chọn vòng mặt dưới con trỏ và thêm vào vùng chọn hiện tại\nThao tác chuột, vui lòng sử dụng chuột"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Cái được Chọn tới Con Trỏ (Dịch Chuyển),"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Copy)"
+msgstr "Tách (Sao Chép)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Separate (Move)"
+msgstr "Tách (Di Chuyển)"
+
+# BFA - machine translated, please review
+msgid "Shift Left Mouse Drag"
+msgstr "Shift Kéo Chuột Trái"
+
+# BFA - machine translated, please review
+msgid "Show Frame Range"
+msgstr "Hiện Phạm Vi Khung Hình"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Adaptive)"
+msgstr "Đơn Giản Hóa (Tùy Ứng)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Fixed)"
+msgstr "Đơn Giản Hóa (Cố Định)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Merge)"
+msgstr "Đơn Giản Hóa (Hợp Nhất)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Simplify (Sample)"
+msgstr "Đơn Giản Hóa (Lấy Mẫu)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap Selection to Cursor(Keep Offset)"
+msgstr "Bắt Dính Vùng Chọn vào Con Trỏ (Giữ Độ Lệch)"
+
+# BFA - machine translated, please review
+msgid "Specifies which direction the selected items are moved towards"
+msgstr "Chỉ định hướng di chuyển của các mục đã chọn"
+
+# BFA - machine translated, please review
+msgid "Stretch image so it fills preview"
+msgstr "Kéo giãn hình ảnh để lấp đầy phần duyệt trước"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Enum Menu"
+msgstr "Tách Trình Đơn Liệt Kê"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tear-Off Menu"
+msgstr "Tách Trình Đơn"
+
+# BFA - machine translated, please review
+msgid "Tear-Off Menus and Panels"
+msgstr "Trình Đơn và Bảng Điều Khiển Có Thể Tách"
+
+# BFA - reused translation of "Tear Off Panel"
+msgctxt "Operator"
+msgid "Tear-Off Panel"
+msgstr "Tách bảng điều khiển"
+
+# BFA - machine translated, please review
+msgid "Tear-Off menu to a persistent floating window"
+msgstr "Tách trình đơn thành cửa sổ nổi cố định"
+
+# BFA - machine translated, please review
+msgid "Tear-Off panel to a persistent floating window"
+msgstr "Tách bảng điều khiển thành cửa sổ nổi cố định"
+
+# BFA - machine translated, please review
+msgid "Tear-Off this list to a persistent floating window"
+msgstr "Tách danh sách này thành cửa sổ nổi cố định"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+# BFA - machine translated, please review
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "Sử dụng các đối tượng được chọn làm nguồn phát khói\nCần lưu cảnh và nướng mô phỏng để kết xuất\nNút nướng nằm trong Tính Chất Vật Lý - bảng Khói - thẻ con Bộ Nhớ Đệm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Boolean"
+msgstr "Hình Học Hiển Thị và Boolean"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Join"
+msgstr "Hình Học Hiển Thị và Chắp Nối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Visual Geometry and Remesh"
+msgstr "Hình Học Hiển Thị và Kiến Tạo Lại Khung Lưới"
+
+# BFA - machine translated, please review
+msgid "Which way to move the active library"
+msgstr "Di chuyển thư viện đang hoạt động theo hướng nào"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "Với Trọng Số Tự Động"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "Với các Nhóm Trống"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "X-Toàn Cầu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "X Local"
+msgstr "X Cục Bộ"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y-Toàn Cầu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Y Local"
+msgstr "Y Cục Bộ"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z-Toàn Cầu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Z Local"
+msgstr "Z Cục Bộ"
+
+# BFA - machine translated, please review
+msgid "Zoom {:g}% ({:d}:{:d})"
+msgstr "Thu-Phóng {:g}% ({:d}:{:d})"
+
+# BFA - machine translated, please review
+msgid "{} to constrain to plane"
+msgstr "{} để ràng buộc vào mặt phẳng"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate"
+msgstr "{} để nhân đôi"
+
+# BFA - machine translated, please review
+msgid "{} to duplicate linked"
+msgstr "{} để nhân đôi kết nối"
+
+# BFA - machine translated, please review
+msgid "{} to extrude"
+msgstr "{} để đẩy trồi"
+
+# BFA - machine translated, please review
+msgid "{} to use precision"
+msgstr "{} để dùng độ chính xác"
+
+# BFA - reworded, Blender: "Remove the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given rule from the given Dynamic Override data"
+msgstr "Xóa quy tắc đã cho khỏi khối dữ liệu vượt quyền động đã cho"
+
+# BFA - reworded, Blender: "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Remove the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "Xóa thuộc tính đã cho (hoặc mọi thuộc tính khớp với đường dẫn RNA một phần đã cho) khỏi quy tắc đã cho của khối dữ liệu vượt quyền động đã cho"
+
+# BFA - reworded, Blender: "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data-block"
+# BFA - machine translated, please review
+msgid "Mute or unmute the given property (or all properties matching the partial given RNA path) from the given rule from the given Dynamic Override data"
+msgstr "Tắt hoặc bật tiếng thuộc tính đã cho (hoặc mọi thuộc tính khớp với đường dẫn RNA một phần đã cho) trong quy tắc đã cho của khối dữ liệu vượt quyền động đã cho"
+
+# BFA - reworded, Blender: "Dynamic override of: '{}' data-block, {}"
+# BFA - machine translated, please review
+msgid "Dynamic override of: '{}' data, {}"
+msgstr "Vượt quyền động của: khối dữ liệu '{}', {}"
+
+# BFA - reworded, Blender: "Indirect library data-block, click to make local if unused by other linked data-blocks, Shift + Click to create a library override hierarchy"
+# BFA - machine translated, please review
+msgid "Indirect library data, click to make local if unused by other linked data, Shift + Click to create a library override hierarchy"
+msgstr "Khối dữ liệu thư viện gián tiếp, nhấp để chuyển thành cục bộ nếu không có khối dữ liệu liên kết nào khác dùng đến, Shift + Nhấp để tạo hệ thống phân cấp vượt quyền thư viện"
+
+# BFA - reworded, Blender: "Show Dynamic Override data-blocks"
+# BFA - machine translated, please review
+msgid "Show Dynamic Override data"
+msgstr "Hiển thị các khối dữ liệu vượt quyền động"
+
+# BFA - reworded, Blender: "Dynamic Overrides data-blocks"
+# BFA - machine translated, please review
+msgid "Dynamic Overrides data"
+msgstr "Các Khối Dữ Liệu Vượt Quyền Động"
+
+# BFA - reworded, Blender: "Dynamic override rule does not exist in this dynamic override data-block"
+# BFA - machine translated, please review
+msgid "Dynamic override rule does not exist in this dynamic override data"
+msgstr "Quy tắc vượt quyền động không tồn tại trong khối dữ liệu vượt quyền động này"
+
+# BFA - reworded, Blender: "Type of data-block that can be used as target by this rule"
+# BFA - machine translated, please review
+msgid "Type of data that can be used as target by this rule"
+msgstr "Loại khối dữ liệu có thể được quy tắc này dùng làm mục tiêu"
+
+# BFA - reworded, Blender: "Target Data-Block"
+# BFA - machine translated, please review
+msgid "Target Data"
+msgstr "Khối Dữ Liệu Đích"
+
+# BFA - reworded, Blender: "Data-block affected by this rule"
+# BFA - machine translated, please review
+msgid "Data affected by this rule"
+msgstr "Khối dữ liệu bị quy tắc này ảnh hưởng"
+
+# BFA - reworded, Blender: "Dynamic override rule for a given data-block properties"
+# BFA - machine translated, please review
+msgid "Dynamic override rule for the properties of given data"
+msgstr "Quy tắc vượt quyền động cho các thuộc tính của một khối dữ liệu đã cho"
+
+# BFA - reworded, Blender: "Data-block affected by the rule"
+# BFA - machine translated, please review
+msgid "Data affected by the rule"
+msgstr "Khối dữ liệu bị quy tắc ảnh hưởng"
+
+# BFA - reworded, Blender: "New name for the data-block"
+# BFA - machine translated, please review
+msgid "New name for the data"
+msgstr "Tên mới cho khối dữ liệu"
+
+# BFA - reworded, Blender: "New dynamic override data-block"
+# BFA - machine translated, please review
+msgid "New dynamic override data"
+msgstr "Khối dữ liệu vượt quyền động mới"
+
+# BFA - reworded, Blender: "Decrement user counter of all data-blocks used by this dynamic override data"
+# BFA - machine translated, please review
+msgid "Decrement user counter of all data used by this dynamic override data"
+msgstr "Giảm bộ đếm người dùng của tất cả khối dữ liệu mà khối dữ liệu vượt quyền động này sử dụng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stash"
+msgstr "Cất Giấu"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Kiểu Dữ Liệu"
+
+# BFA - machine translated, please review
+msgid "Base rotation of the brush tip around its center\nHotkey in the default keymap: V"
+msgstr "Độ xoay cơ bản của đầu cọ quanh tâm của nó\nPhím tắt trong bản đồ phím mặc định: V"
+
+# BFA - machine translated, please review
+msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
+msgstr "Độ xoay của kết cấu stencil\nPhím tắt trong bản đồ phím mặc định: Ctrl + kéo chuột phải\nPhím tắt kết cấu mặt nạ trong bản đồ phím mặc định: Ctrl + Alt + kéo chuột phải"

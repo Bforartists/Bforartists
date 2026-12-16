@@ -1606,8 +1606,7 @@ msgid "Show Menus"
 msgstr "ﺎﻫﻮﻨﻣ ﺶﯾﺎﻤﻧ"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "ﺭﺪﻫ ﺭﺩ ﺎﻫ ﻮﻨﻣ ﺶﯾﺎﻤﻧ"
 
 
@@ -58520,7 +58519,8 @@ msgid "View Documentation"
 msgstr "ﺕﺍﺪﻨﺘﺴﻣ ﻩٔﺪﻫﺎﺸﻣ"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "ﺪﻨﮐ‌ﯽﻣ ﯼﺭﺍﺬﮔﺭﺎﺑ ﺍﺭ ﻦﯾﻼ﻿ﻧﺁ ﯼﺎﻤﻨﻫﺍﺭ"
 
 
@@ -168565,3 +168565,79 @@ msgstr "ﻦﯿﺑﺭﻭﺩ ﻞﺣ ﻡﺎﮕﻨﻫ ﺝﺎﺟﻮﻋﺍ ﻝﺪﻣ �
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "ﯼﺯﺎﺳ‌ﮎﺎﭘ"
+
+# BFA - reused translation of "Move selected items"
+msgctxt "Operator"
+msgid "Move Selected Items"
+msgstr "ﺪﻨﮐ‌ﯽﻣ ﺎﺟ‌ﻪﺑﺎﺟ ﺍﺭ ﻩﺪﺷ‌ﺏﺎﺨﺘﻧﺍ ﺩﺭﺍﻮﻣ"
+
+# BFA - reworded, Blender: "Use selected objects as smoke emitters"
+msgid "Use selected objects as smoke emitters\nSaving scene and baking the simulation is required for rendering\nBake button is in Physics Properties - Smoke Panel - Cache Subtab"
+msgstr "ﺪﻨﮐ‌ﯽﻣ ﻩﺩﺎﻔﺘﺳﺍ ﺩﻭﺩ ﻩٔﺪﻨﻠﯿﺴﮔ ﻥﺍﻮﻨﻋ‌ﻪﺑ ﻩﺪﺷ‌ﺏﺎﺨﺘﻧﺍ ﯼﺎﯿﺷﺍ ﺯﺍ"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "(ﯽﯾﺎﺟ‌ﻪﺑﺎﺟ) ﺎﻤﻧ‌ﻥﺎﮑﻣ ﻪﺑ ﺎﻫ‌ﻩﺪﺷ‌ﺏﺎﺨﺘﻧﺍ,"
+
+# BFA - reused translation of "Dynamic grid"
+msgctxt "Operator"
+msgid "Dynamic Grid"
+msgstr "ﺎﯾﻮﭘ ﻪٔﮑﺒﺷ"
+
+# BFA - reused translation of "X-Global"
+msgctxt "Operator"
+msgid "X Global"
+msgstr "X ﯼﺮﺳﺍﺮﺳ"
+
+# BFA - reused translation of "Y-Global"
+msgctxt "Operator"
+msgid "Y Global"
+msgstr "Y ﯼﺮﺳﺍﺮﺳ"
+
+# BFA - reused translation of "Z-Global"
+msgctxt "Operator"
+msgid "Z Global"
+msgstr "Z ﯼﺮﺳﺍﺮﺳ"
+
+# BFA - reused translation of "Faces & Edges by Vertices"
+msgctxt "Operator"
+msgid "Faces/Edges by Vertices"
+msgstr "ﺎﻫ‌ﺱﺃﺭ ﺱﺎﺳﺍ ﺮﺑ ﺎﻫ‌ﻪﺒﻟ ﻭ ﺎﻫ‌ﻪﺟﻭ"
+
+# BFA - reused translation of "Hue/Saturation/Value"
+msgctxt "Operator"
+msgid "Hue Saturation Value"
+msgstr "ﺭﺍﺪﻘﻣ/ﻉﺎﺒﺷﺍ/ﻡﺎﻓ"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "ﯽﻟﺎﺧ ﯼﺎﻫ‌ﻩﻭﺮﮔ ﺎﺑ"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "ﮏﯿﺗﺎﻣﻮﺗﺍ ﻥﺯﻭ ﺎﺑ"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "ﻥﺩﺮﮐ‌ﻦﯿﭘ"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "ﺪﻨﮐ‌ﯽﻣ ﻪﻓﺎﺿﺍ ﺪﯾﺪﺟ ﯽﻧﺍﻮﺨﺘﺳﺍ ﻪٔﻋﻮﻤﺠﻣ ﮏﯾ"
+
+# BFA - reworded, Blender: "Sample depth from the 3D view"
+msgid "Sample depth from the 3D view\nHotkey only tool with crazy design! This button is not clickable!\nYou need to be with the mouse over the Focus Distance slider\nThen press the hotkey"
+msgstr "ﯼﺪﻌﺑ‌ﻪﺳ ﯼﺎﻤﻧ ﺯﺍ ﻖﻤﻋ ﯼﺭﺍﺩﺮﺑ‌ﻪﻧﻮﻤﻧ"
+
+# BFA - reworded, Blender: "Cut into selected items at an angle to create bevel or chamfer"
+msgid "Cut into selected items at an angle to create bevel or chamfer\nVertex Bevel is a separated tool, but has the same functionality\nActivate the tool, then drag mouse until the geometry changes\nFiner adjustments can be done in the Last operator panel then"
+msgstr "ﺦﭘ ﺩﺎﺠﯾﺍ ﯼﺍﺮﺑ ﻩﺪﺷ‌ﺏﺎﺨﺘﻧﺍ ﺩﺭﺍﻮﻣ ﺭﺩ ﺭﺍﺩ‌ﻪﯾﻭﺍﺯ ﺵﺮﺑ"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "ﻩﺩﺍﺩ ﻉﻮﻧ"

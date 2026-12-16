@@ -37,6 +37,7 @@
 #include "ED_screen.hh"
 
 #include "RNA_access.hh"
+#include "RNA_builder.hh"
 #include "RNA_define.hh"
 #include "RNA_enum_types.hh"
 #include "RNA_prototypes.hh"
@@ -204,8 +205,6 @@ static std::string nla_ot_tweakmode_enter_get_description(bContext * /*C*/,
 
 void NLA_OT_tweakmode_enter(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   /* identifiers */
   ot->name = "Enter Tweak Mode";
   ot->idname = "NLA_OT_tweakmode_enter";
@@ -223,20 +222,18 @@ void NLA_OT_tweakmode_enter(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  prop = RNA_def_boolean(ot->srna,
-                         "isolate_action",
-                         false,
-                         "Isolate Action",
-                         "Enable 'solo' on the NLA Track containing the active strip, "
-                         "to edit it without seeing the effects of the NLA stack");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("isolate_action")
+      .label("Isolate Action")
+      .description(
+          "Enable 'solo' on the NLA Track containing the active strip, "
+          "to edit it without seeing the effects of the NLA stack")
+      .skip_save();
 
-  prop = RNA_def_boolean(ot->srna,
-                         "use_upper_stack_evaluation",
-                         false,
-                         "Evaluate Upper Stack",
-                         "In tweak mode, display the effects of the tracks above the tweak strip");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  srna.add_bool("use_upper_stack_evaluation")
+      .label("Evaluate Upper Stack")
+      .description("In tweak mode, display the effects of the tracks above the tweak strip")
+      .skip_save();
 }
 
 /** \} */
@@ -317,8 +314,6 @@ static wmOperatorStatus nlaedit_disable_tweakmode_exec(bContext *C, wmOperator *
 
 void NLA_OT_tweakmode_exit(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   /* identifiers */
   ot->name = "Exit Tweak Mode";
   ot->idname = "NLA_OT_tweakmode_exit";
@@ -332,13 +327,13 @@ void NLA_OT_tweakmode_exit(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  prop = RNA_def_boolean(ot->srna,
-                         "isolate_action",
-                         false,
-                         "Isolate Action",
-                         "Disable 'solo' on any of the NLA Tracks after exiting tweak mode "
-                         "to get things back to normal");
-  RNA_def_property_flag(prop, PROP_SKIP_SAVE);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("isolate_action")
+      .label("Isolate Action")
+      .description(
+          "Disable 'solo' on any of the NLA Tracks after exiting tweak mode "
+          "to get things back to normal")
+      .skip_save();
 }
 
 /** \} */
@@ -788,9 +783,12 @@ void NLA_OT_actionclip_add(wmOperatorType *ot)
 
   /* props */
   /* TODO: this would be nicer as an ID-pointer. */
-  prop = RNA_def_enum(ot->srna, "action", rna_enum_dummy_NULL_items, 0, "Action", "");
-  RNA_def_enum_funcs(prop, RNA_action_itemf);
-  RNA_def_property_flag(prop, PROP_ENUM_NO_TRANSLATE);
+  rna::StructBuilder srna = ot->srna;
+  prop = srna.add_enum("action")
+             .label("Action")
+             .items(rna_enum_dummy_NULL_items)
+             .items_func(RNA_action_itemf)
+             .enum_no_translate();
   ot->prop = prop;
 }
 
@@ -1268,11 +1266,9 @@ void NLA_OT_duplicate(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* own properties */
-  ot->prop = RNA_def_boolean(ot->srna,
-                             "linked",
-                             false,
-                             "Linked",
-                             "When duplicating strips, assign new copies of the actions they use");
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_bool("linked").label("Linked").description(
+      "When duplicating strips, assign new copies of the actions they use");
 }
 
 /** \} */
@@ -2053,11 +2049,11 @@ void NLA_OT_action_sync_length(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  ot->prop = RNA_def_boolean(ot->srna,
-                             "active",
-                             true,
-                             "Active Strip Only",
-                             "Only sync the active length for the active strip");
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_bool("active")
+                 .label("Active Strip Only")
+                 .description("Only sync the active length for the active strip")
+                 .default_value(true);
 }
 
 /** \} */
@@ -2401,7 +2397,6 @@ static const EnumPropertyItem prop_nlaedit_snap_types[] = {
      ICON_SNAP_NEARESTMARKER,
      "Selection to Nearest Marker",
      ""},
-    {0, nullptr, 0, nullptr, nullptr},
 };
 
 static wmOperatorStatus nlaedit_snap_exec(bContext *C, wmOperator *op)
@@ -2549,7 +2544,8 @@ void NLA_OT_snap(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  ot->prop = RNA_def_enum(ot->srna, "type", prop_nlaedit_snap_types, 0, "Type", "");
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_enum("type").label("Type").items(prop_nlaedit_snap_types);
 }
 
 /** \} */
@@ -2560,13 +2556,11 @@ void NLA_OT_snap(wmOperatorType *ot)
 /** \name Add F-Modifier Operator
  * \{ */
 
-static const EnumPropertyItem *nla_fmodifier_itemf(bContext *C,
-                                                   PointerRNA * /*ptr*/,
-                                                   PropertyRNA * /*prop*/,
-                                                   bool *r_free)
+static Span<EnumPropertyItem> nla_fmodifier_itemf(bContext *C,
+                                                  PointerRNA * /*ptr*/,
+                                                  PropertyRNA * /*prop*/,
+                                                  Vector<EnumPropertyItem> &r_items)
 {
-  EnumPropertyItem *item = nullptr;
-  int totitem = 0;
   int i = 0;
 
   if (C == nullptr) {
@@ -2588,14 +2582,11 @@ static const EnumPropertyItem *nla_fmodifier_itemf(bContext *C,
 
     index = RNA_enum_from_value(rna_enum_fmodifier_type_items, fmi->type);
     if (index != -1) { /* Not all types are implemented yet... */
-      RNA_enum_item_add(&item, &totitem, &rna_enum_fmodifier_type_items[index]);
+      r_items.append(rna_enum_fmodifier_type_items[index]);
     }
   }
 
-  RNA_enum_item_end(&item, &totitem);
-  *r_free = true;
-
-  return item;
+  return r_items;
 }
 
 static wmOperatorStatus nla_fmodifier_add_exec(bContext *C, wmOperator *op)
@@ -2677,8 +2668,6 @@ static wmOperatorStatus nla_fmodifier_add_exec(bContext *C, wmOperator *op)
 
 void NLA_OT_fmodifier_add(wmOperatorType *ot)
 {
-  PropertyRNA *prop;
-
   /* identifiers */
   ot->name = "Add F-Modifier";
   ot->idname = "NLA_OT_fmodifier_add";
@@ -2693,16 +2682,18 @@ void NLA_OT_fmodifier_add(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* id-props */
-  ot->prop = RNA_def_enum(ot->srna, "type", rna_enum_fmodifier_type_items, 0, "Type", "");
-  RNA_def_property_translation_context(ot->prop, BLT_I18NCONTEXT_ID_ACTION);
-  RNA_def_enum_funcs(ot->prop, nla_fmodifier_itemf);
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_enum("type")
+                 .label("Type")
+                 .items(rna_enum_fmodifier_type_items)
+                 .translation_context(BLT_I18NCONTEXT_ID_ACTION)
+                 .items_func(nla_fmodifier_itemf);
 
-  prop = RNA_def_boolean(ot->srna,
-                         "only_active",
-                         true,
-                         "Only Active",
-                         "Only add a F-Modifier of the specified type to the active strip");
-  RNA_def_property_translation_context(prop, BLT_I18NCONTEXT_ID_ACTION);
+  srna.add_bool("only_active")
+      .label("Only Active")
+      .description("Only add a F-Modifier of the specified type to the active strip")
+      .default_value(true)
+      .translation_context(BLT_I18NCONTEXT_ID_ACTION);
 }
 
 /** \} */
@@ -2774,11 +2765,11 @@ void NLA_OT_fmodifier_copy(wmOperatorType *ot)
 
   /* id-props */
 #if 0
-  ot->prop = RNA_def_boolean(ot->srna,
-                             "all",
-                             1,
-                             "All F-Modifiers",
-                             "Copy all the F-Modifiers, instead of just the active one");
+  ot->prop = rna::StructBuilder(ot->srna)
+                 .add_bool("all")
+                 .default_value(true)
+                 .label("All F-Modifiers")
+                 .description("Copy all the F-Modifiers, instead of just the active one");
 #endif
 }
 
@@ -2866,16 +2857,18 @@ void NLA_OT_fmodifier_paste(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
   /* properties */
-  ot->prop = RNA_def_boolean(
-      ot->srna, "only_active", true, "Only Active", "Only paste F-Modifiers on active strip");
-  RNA_def_property_translation_context(ot->prop, BLT_I18NCONTEXT_ID_ACTION);
+  rna::StructBuilder srna = ot->srna;
+  ot->prop = srna.add_bool("only_active")
+                 .label("Only Active")
+                 .description("Only paste F-Modifiers on active strip")
+                 .default_value(true)
+                 .translation_context(BLT_I18NCONTEXT_ID_ACTION);
 
-  RNA_def_boolean(
-      ot->srna,
-      "replace",
-      false,
-      "Replace Existing",
-      "Replace existing F-Modifiers, instead of just appending to the end of the existing list");
+  srna.add_bool("replace")
+      .label("Replace Existing")
+      .description(
+          "Replace existing F-Modifiers, instead of just appending to the end of the existing "
+          "list");
 }
 
 /** \} */

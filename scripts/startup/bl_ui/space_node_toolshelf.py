@@ -438,6 +438,7 @@ class NODES_PT_toolshelf_shader_add_shader(bpy.types.Panel, NodePanel):
                 Separator,
                 OperatorEntry("ShaderNodeBackground", pad=18, poll=is_shader_type(context, 'WORLD')),
                 OperatorEntry("ShaderNodeEmission", pad=23),
+                OperatorEntry("ShaderNodeBsdfOpenPBR", pad=15, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfPrincipled", pad=12, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfHairPrincipled", pad=4, poll=is_object and not is_eevee),
                 OperatorEntry("ShaderNodeBsdfToon", pad=20, poll=is_object and not is_eevee),
@@ -460,6 +461,7 @@ class NODES_PT_toolshelf_shader_add_shader(bpy.types.Panel, NodePanel):
                 OperatorEntry("ShaderNodeHoldout", pad=26, poll=is_object),
                 OperatorEntry("ShaderNodeLightAccumulation", pad=7, poll=is_object and is_eevee),  # BFA - new node
                 OperatorEntry("ShaderNodeBsdfMetallic", pad=16, poll=is_object),
+                OperatorEntry("ShaderNodeBsdfOpenPBR", pad=15, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfPrincipled", pad=12, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfHairPrincipled", pad=4, poll=is_object and not is_eevee),
                 OperatorEntry("ShaderNodeBsdfRayPortal", pad=11, poll=is_object and not is_eevee),
@@ -1755,6 +1757,7 @@ class NODES_PT_toolshelf_gn_add_input_constant(bpy.types.Panel, NodePanel):
             OperatorEntry("FunctionNodeInputMenu",pad=13),
             OperatorEntry("GeometryNodeInputObject",pad=12),
             OperatorEntry("FunctionNodeInputRotation",pad=8),
+            OperatorEntry("GeometryNodeInputSound",pad=12),
             OperatorEntry("FunctionNodeInputString",pad=12),
             OperatorEntry("ShaderNodeValue",pad=12),
             OperatorEntry("FunctionNodeInputVector",pad=11),
@@ -1839,6 +1842,7 @@ class NODES_PT_toolshelf_gn_add_input_scene(bpy.types.Panel, NodePanel):
             OperatorEntry("GeometryNodeCameraInfo", pad=18),
             OperatorEntry("GeometryNodeCollectionChildren", pad=6),
             OperatorEntry("GeometryNodeCollectionInfo", pad=14),
+            OperatorEntry("GeometryNodeGetBoneNames", pad=12),
             OperatorEntry("GeometryNodeImageInfo", pad=21),
             OperatorEntry("GeometryNodeIsViewport", pad=20),
             OperatorEntry("GeometryNodeInputNamedLayerSelection", pad=1),
@@ -3354,6 +3358,7 @@ class NODES_PT_toolshelf_gn_add_utilities_sound(bpy.types.Panel, NodePanel):
         # When adding a new node, test different padding amounts until the button text is left-aligned with the rest of the panel items.
         entries = (
             OperatorEntry("GeometryNodeSampleSoundFrequencies", pad=0),
+            OperatorEntry("GeometryNodeSoundInfo", pad=19),
         )
 
         self.draw_entries(context, layout, entries)

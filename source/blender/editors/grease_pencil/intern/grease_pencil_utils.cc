@@ -1294,8 +1294,9 @@ IndexMask retrieve_visible_bezier_handle_points(Object &object,
     return IndexMask(0);
   }
 
-  const Array<int> point_to_curve_map = curves.point_to_curve_map();
-  const VArray<int8_t> types = curves.curve_types();
+  const IndexMask bezier_curves = curves.indices_for_curve_type(CURVE_TYPE_BEZIER, memory);
+  const IndexMask bezier_points = IndexMask::from_ranges(
+      curves.points_by_curve(), bezier_curves, memory);
 
   const VArray<bool> selected_point = *curves.attributes().lookup_or_default<bool>(
       ".selection", bke::AttrDomain::Point, true);
@@ -1308,11 +1309,8 @@ IndexMask retrieve_visible_bezier_handle_points(Object &object,
       object, drawing, layer_index, memory);
 
   const IndexMask selected_points = IndexMask::from_predicate(
-      curves.points_range(), memory, [&](const int64_t point_i) {
-        const bool is_selected = selected_point[point_i] || selected_left[point_i] ||
-                                 selected_right[point_i];
-        const bool is_bezier = types[point_to_curve_map[point_i]] == CURVE_TYPE_BEZIER;
-        return is_selected && is_bezier;
+      bezier_points, memory, [&](const int64_t point_i) {
+        return selected_point[point_i] || selected_left[point_i] || selected_right[point_i];
       });
 
   return IndexMask::from_intersection(editable_points, selected_points, memory);
@@ -1852,28 +1850,9 @@ void add_single_curve(bke::greasepencil::Drawing &drawing, const bool at_end)
 {
   bke::CurvesGeometry &curves = drawing.strokes_for_write();
   if (at_end) {
-    const int num_old_curves = curves.curves_num();
     const int num_old_points = curves.points_num();
     curves.resize(curves.points_num() + 1, curves.curves_num() + 1);
     curves.offsets_for_write().last(1) = num_old_points;
-
-    /* Note: The triangle cache doesn't need to be resized here because the new curve has a single
-     * point and can't form a new triangle yet. However, the `curve_plane_normals_cache` and
-     * `curve_texture_matrices` are expected to have the same size as the number of curves in the
-     * drawing. */
-    drawing.runtime->curve_plane_normals_cache.update(
-        [&](Vector<float3> &normals) { normals.append(float3(0, 0, 1)); });
-    drawing.runtime->curve_texture_matrices.update([&](Vector<float4x2> &texture_matrices) {
-      texture_matrices.append(float4x2::identity());
-    });
-    /* Update the fill cache if it exists. */
-    drawing.runtime->fill_cache.update(
-        [&](std::optional<bke::greasepencil::FillCache> &fill_cache) {
-          if (fill_cache) {
-            fill_cache->fill_map.append(num_old_curves);
-            fill_cache->fill_offsets.append(fill_cache->fill_offsets.last() + 1);
-          }
-        });
     return;
   }
 

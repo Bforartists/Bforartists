@@ -1605,8 +1605,7 @@ msgid "Show Menus"
 msgstr "Melihat Menu"
 
 
-# BFA - reworded, Blender: "Show menus in the header"
-msgid "Show Show menus in the header"
+msgid "Show menus in the header"
 msgstr "Melihat menu di header"
 
 
@@ -21300,7 +21299,8 @@ msgid "View Documentation"
 msgstr "Lihat Berkastasi"
 
 
-msgid "Load online manual"
+# BFA - reworded, Blender: "Load online manual"
+msgid "Load online manual\nNote that this link leads to the online Blender manual. This is not officially part of Bforartists"
 msgstr "Muat manual online"
 
 
@@ -36532,3 +36532,32 @@ msgstr "Buka docs referensi online di browser web"
 # BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
 msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
 msgstr "Kekuatan warna untuk sapuan yang baru (mempengaruhi warna faktor alpha)"
+
+# BFA - reused translation of "Selected to Cursor (Offset)"
+msgctxt "Operator"
+msgid "Selected to Cursor (Offset),"
+msgstr "Terseleksi ke Kursor (Offset),"
+
+# BFA - reused translation of "With Empty Groups"
+msgctxt "Operator"
+msgid "With Empty Groups"
+msgstr "Dengan Kelompok-kelompok Kosong"
+
+# BFA - reused translation of "With Automatic Weights"
+msgctxt "Operator"
+msgid "With Automatic Weights"
+msgstr "Dengan Berat-berat Otomatis"
+
+# BFA - reworded, Blender: "Pin"
+msgid "Pin\nChannels are visible in Graph Editor for editing"
+msgstr "Min"
+
+# BFA - reworded, Blender: "Add a new bone collection"
+msgid "Add a new bone collection\nTo create a child collection, click and drag an existing collection onto a parent collection"
+msgstr "Tambah koleksi tulang baru"
+
+# BFA - reworded, Blender: "Data-Block Type"
+# BFA - reused translation of "Data Type"
+msgctxt "ID"
+msgid "Data Type"
+msgstr "Tipe Data"
