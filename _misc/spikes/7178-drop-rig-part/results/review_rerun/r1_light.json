@@ -1,0 +1,2898 @@
+{
+ "subject": "light",
+ "frames": {
+  "body_matrix_translation": [
+   4.5,
+   0.0,
+   0.0
+  ],
+  "body_rot_scale_identity": true,
+  "rig_arm_translation": [
+   4.5,
+   8.0,
+   0.0
+  ],
+  "rig_mesh_translation": [
+   4.5,
+   8.0,
+   0.0
+  ],
+  "vertex_count_body": 666,
+  "vertex_count_rig_mesh": 666,
+  "max_vertex_diff_local_mm": 0.0,
+  "chain_checks": {
+   "L": {
+    "upper_tail_to_elbow_mm": 0.0,
+    "forearm_tail_to_wrist_mm": 0.0,
+    "clavicle_head": [
+     0.02,
+     -0.01,
+     1.45
+    ]
+   },
+   "R": {
+    "upper_tail_to_elbow_mm": 0.0,
+    "forearm_tail_to_wrist_mm": 0.0,
+    "clavicle_head": [
+     -0.02,
+     -0.01,
+     1.45
+    ]
+   }
+  },
+  "subsurf": [
+   {
+    "obj": "BIPED Light",
+    "levels": 1,
+    "render_levels": 2
+   }
+  ],
+  "rig_mesh_parent": "RIG BIPED Light",
+  "mesh_from_arm_is_identity": true
+ },
+ "joints_object_local": {
+  "L": {
+   "shoulder": [
+    0.195,
+    0.0,
+    1.415
+   ],
+   "elbow": [
+    0.47,
+    0.012,
+    1.41
+   ],
+   "wrist": [
+    0.7,
+    -0.003,
+    1.41
+   ]
+  },
+  "R": {
+   "shoulder": [
+    -0.195,
+    0.0,
+    1.415
+   ],
+   "elbow": [
+    -0.47,
+    0.012,
+    1.41
+   ],
+   "wrist": [
+    -0.7,
+    -0.003,
+    1.41
+   ]
+  }
+ },
+ "template_asset_offsets": {
+  "shoulder": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "elbow": [
+   0.275,
+   0.012,
+   -0.005
+  ],
+  "wrist": [
+   0.505,
+   -0.003,
+   -0.005
+  ]
+ },
+ "template_own_offsets": {
+  "shoulder": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "elbow": [
+   0.275,
+   0.012,
+   -0.005
+  ],
+  "wrist": [
+   0.505,
+   -0.003,
+   -0.005
+  ]
+ },
+ "proportion_diff_mm": {
+  "elbow": 0.0001,
+  "wrist": 0.0001
+ },
+ "rays": {
+  "n": 48,
+  "even": 48,
+  "hit_count_hist": {
+   "2": 48
+  },
+  "alternating_in_out": 48,
+  "detail": [
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "fore",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "upper_R",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   },
+   {
+    "seg": "torso",
+    "n_hits": 2,
+    "signs": [
+     "in",
+     "out"
+    ],
+    "objects": [
+     "BIPED Light"
+    ],
+    "alternate": true
+   }
+  ]
+ },
+ "table": {
+  "asset|ortho|front": {
+   "floor": {
+    "shoulder": {
+     "total": 0.2279,
+     "thickness_mm": 108.039,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.0039,
+     "thickness_mm": 80.0145,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.0783,
+     "thickness_mm": 54.3692,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.2279,
+     "elbow": 2.0039,
+     "wrist": 0.0784
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 5.0445,
+     "max": 9.664,
+     "across_median": 3.219
+    },
+    "elbow": {
+     "median": 5.4344,
+     "max": 9.8617,
+     "across_median": 3.9261
+    },
+    "wrist": {
+     "median": 4.9998,
+     "max": 9.6075,
+     "across_median": 3.2666
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.9874
+  },
+  "asset|ortho|back": {
+   "floor": {
+    "shoulder": {
+     "total": 0.2278,
+     "thickness_mm": 108.0387,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.0042,
+     "thickness_mm": 80.0144,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.0784,
+     "thickness_mm": 54.3699,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.2278,
+     "elbow": 2.0039,
+     "wrist": 0.0785
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 3.9535,
+     "max": 9.8436,
+     "across_median": 2.7517
+    },
+    "elbow": {
+     "median": 4.4547,
+     "max": 10.0588,
+     "across_median": 3.4675
+    },
+    "wrist": {
+     "median": 3.9246,
+     "max": 9.7846,
+     "across_median": 2.6639
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.9218
+  },
+  "asset|ortho|side_along_left_arm": {
+   "floor": {
+    "shoulder": {
+     "total": 195.0,
+     "thickness_mm": 1760.952,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 470.0,
+     "thickness_mm": 1788.6808,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 700.0,
+     "thickness_mm": 1791.9245,
+     "confident": false,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "doubtful",
+    "side": "L",
+    "err": {
+     "shoulder": 195.0,
+     "elbow": 470.0,
+     "wrist": 700.0
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 195.0523,
+     "max": 195.245,
+     "across_median": 10.4166
+    },
+    "elbow": {
+     "median": 470.0217,
+     "max": 470.1011,
+     "across_median": 22.9416
+    },
+    "wrist": {
+     "median": 700.0146,
+     "max": 700.0682,
+     "across_median": 46.1177
+    }
+   },
+   "states": {
+    "doubtful": 20
+   },
+   "aim_mm_median": 4.5162
+  },
+  "asset|ortho|side_from_right": {
+   "floor": {
+    "shoulder": {
+     "total": 195.0,
+     "thickness_mm": 1760.952,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 470.0,
+     "thickness_mm": 1788.6805,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 700.0,
+     "thickness_mm": 1791.9245,
+     "confident": false,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "doubtful",
+    "side": "L",
+    "err": {
+     "shoulder": 195.0,
+     "elbow": 469.9996,
+     "wrist": 700.0
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 195.0602,
+     "max": 195.2151,
+     "across_median": 9.4483
+    },
+    "elbow": {
+     "median": 470.025,
+     "max": 470.0893,
+     "across_median": 21.9788
+    },
+    "wrist": {
+     "median": 700.0168,
+     "max": 700.06,
+     "across_median": 46.7125
+    }
+   },
+   "states": {
+    "doubtful": 20
+   },
+   "aim_mm_median": 4.8467
+  },
+  "asset|ortho|top": {
+   "floor": {
+    "shoulder": {
+     "total": 7.4955,
+     "thickness_mm": 128.9217,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 0.0002,
+     "thickness_mm": 78.3452,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.0003,
+     "thickness_mm": 41.9998,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 7.4955,
+     "elbow": 0.0003,
+     "wrist": 0.0003
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 7.9994,
+     "max": 12.8068,
+     "across_median": 7.7362
+    },
+    "elbow": {
+     "median": 3.2957,
+     "max": 8.2863,
+     "across_median": 1.7731
+    },
+    "wrist": {
+     "median": 3.2961,
+     "max": 8.2866,
+     "across_median": 2.1653
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.2955
+  },
+  "asset|ortho|q_front_charleft": {
+   "floor": {
+    "shoulder": {
+     "total": 4.9353,
+     "thickness_mm": 160.6442,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 3.4877,
+     "thickness_mm": 115.9189,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 37.9658,
+     "thickness_mm": 163.8648,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 4.9353,
+     "elbow": 3.4882,
+     "wrist": 37.9663
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 9.9345,
+     "max": 24.836,
+     "across_median": 6.597
+    },
+    "elbow": {
+     "median": 6.3904,
+     "max": 12.9094,
+     "across_median": 4.2288
+    },
+    "wrist": {
+     "median": 39.5362,
+     "max": 93.1842,
+     "across_median": 24.1763
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.7527
+  },
+  "asset|ortho|q_front_charright": {
+   "floor": {
+    "shoulder": {
+     "total": 3.9491,
+     "thickness_mm": 162.4018,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 8.8823,
+     "thickness_mm": 115.8823,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 6.4762,
+     "thickness_mm": 91.9967,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 3.9491,
+     "elbow": 8.883,
+     "wrist": 6.4754
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 7.3588,
+     "max": 17.7465,
+     "across_median": 4.669
+    },
+    "elbow": {
+     "median": 8.7688,
+     "max": 14.6418,
+     "across_median": 6.6681
+    },
+    "wrist": {
+     "median": 9.7323,
+     "max": 12.4739,
+     "across_median": 5.6987
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.8105
+  },
+  "asset|ortho|q_back_charleft": {
+   "floor": {
+    "shoulder": {
+     "total": 3.9476,
+     "thickness_mm": 162.4011,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 8.8822,
+     "thickness_mm": 115.8823,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 6.4758,
+     "thickness_mm": 91.9961,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 3.9476,
+     "elbow": 8.8821,
+     "wrist": 6.4769
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 7.7373,
+     "max": 18.321,
+     "across_median": 3.5748
+    },
+    "elbow": {
+     "median": 8.5098,
+     "max": 14.4031,
+     "across_median": 6.3257
+    },
+    "wrist": {
+     "median": 7.6794,
+     "max": 18.5303,
+     "across_median": 5.0954
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.9025
+  },
+  "asset|ortho|low_front_20up": {
+   "floor": {
+    "shoulder": {
+     "total": 0.7049,
+     "thickness_mm": 101.4188,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 1.8517,
+     "thickness_mm": 73.9905,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.0154,
+     "thickness_mm": 48.3247,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.7049,
+     "elbow": 1.8517,
+     "wrist": 0.0152
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.8663,
+     "max": 9.7049,
+     "across_median": 3.1919
+    },
+    "elbow": {
+     "median": 5.1172,
+     "max": 9.9148,
+     "across_median": 3.6999
+    },
+    "wrist": {
+     "median": 4.88,
+     "max": 9.6799,
+     "across_median": 3.1506
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.8346
+  },
+  "asset|ortho|high_front_30down": {
+   "floor": {
+    "shoulder": {
+     "total": 4.2715,
+     "thickness_mm": 118.2617,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 1.8659,
+     "thickness_mm": 74.5607,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.0464,
+     "thickness_mm": 47.9534,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 4.2715,
+     "elbow": 1.8663,
+     "wrist": 0.0466
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 6.3616,
+     "max": 10.3776,
+     "across_median": 5.7729
+    },
+    "elbow": {
+     "median": 5.4641,
+     "max": 9.262,
+     "across_median": 3.7931
+    },
+    "wrist": {
+     "median": 4.9715,
+     "max": 9.0734,
+     "across_median": 3.6301
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.971
+  },
+  "asset|ortho|front_yaw15": {
+   "floor": {
+    "shoulder": {
+     "total": 1.2172,
+     "thickness_mm": 111.6038,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.1984,
+     "thickness_mm": 83.3665,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.7776,
+     "thickness_mm": 59.6748,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 1.2172,
+     "elbow": 2.1984,
+     "wrist": 0.7776
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 5.7037,
+     "max": 10.1622,
+     "across_median": 4.2596
+    },
+    "elbow": {
+     "median": 5.7583,
+     "max": 10.344,
+     "across_median": 4.5393
+    },
+    "wrist": {
+     "median": 5.8191,
+     "max": 10.2687,
+     "across_median": 3.985
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.5913
+  },
+  "asset|ortho|front_yaw30": {
+   "floor": {
+    "shoulder": {
+     "total": 2.4975,
+     "thickness_mm": 124.0318,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.6153,
+     "thickness_mm": 93.6751,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 2.0221,
+     "thickness_mm": 71.644,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 2.4975,
+     "elbow": 2.6155,
+     "wrist": 2.0228
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.4679,
+     "max": 9.432,
+     "across_median": 3.6627
+    },
+    "elbow": {
+     "median": 4.6649,
+     "max": 9.1196,
+     "across_median": 3.9172
+    },
+    "wrist": {
+     "median": 4.5185,
+     "max": 10.7782,
+     "across_median": 3.4855
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.778
+  },
+  "asset|ortho|front_yaw60": {
+   "floor": {
+    "shoulder": {
+     "total": 50.38,
+     "thickness_mm": 298.2952,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 5.6198,
+     "thickness_mm": 167.0797,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 8.4916,
+     "thickness_mm": 156.3264,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 50.38,
+     "elbow": 5.6198,
+     "wrist": 8.4916
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 51.7173,
+     "max": 67.454,
+     "across_median": 27.4691
+    },
+    "elbow": {
+     "median": 7.2826,
+     "max": 18.2683,
+     "across_median": 3.6304
+    },
+    "wrist": {
+     "median": 11.1114,
+     "max": 20.688,
+     "across_median": 5.7771
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.8934
+  },
+  "asset|persp5m|front": {
+   "floor": {
+    "shoulder": {
+     "total": 0.6706,
+     "thickness_mm": 107.6009,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.326,
+     "thickness_mm": 79.1346,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.2165,
+     "thickness_mm": 53.9739,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.6706,
+     "elbow": 2.3223,
+     "wrist": 0.2478
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.6412,
+     "max": 9.056,
+     "across_median": 2.2767
+    },
+    "elbow": {
+     "median": 5.1339,
+     "max": 9.217,
+     "across_median": 3.4766
+    },
+    "wrist": {
+     "median": 4.7763,
+     "max": 9.4187,
+     "across_median": 2.3557
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.6022
+  },
+  "asset|persp5m|back": {
+   "floor": {
+    "shoulder": {
+     "total": 0.2284,
+     "thickness_mm": 108.7269,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.016,
+     "thickness_mm": 79.2435,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.3466,
+     "thickness_mm": 55.4324,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.2284,
+     "elbow": 2.0174,
+     "wrist": 0.356
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 3.7619,
+     "max": 6.7738,
+     "across_median": 2.4629
+    },
+    "elbow": {
+     "median": 4.5654,
+     "max": 6.8077,
+     "across_median": 3.413
+    },
+    "wrist": {
+     "median": 3.8368,
+     "max": 7.0518,
+     "across_median": 2.5958
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.7528
+  },
+  "asset|persp5m|side_along_left_arm": {
+   "floor": {
+    "shoulder": {
+     "total": 78.9405,
+     "thickness_mm": 1207.3774,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 288.1679,
+     "thickness_mm": 1200.1347,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 410.1747,
+     "thickness_mm": 1216.2246,
+     "confident": false,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "doubtful",
+    "side": "L",
+    "err": {
+     "shoulder": 78.9405,
+     "elbow": 289.9304,
+     "wrist": 411.5319
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 67.6454,
+     "max": 157.957,
+     "across_median": 6.5627
+    },
+    "elbow": {
+     "median": 285.604,
+     "max": 368.9804,
+     "across_median": 16.2358
+    },
+    "wrist": {
+     "median": 405.7132,
+     "max": 475.3799,
+     "across_median": 33.6623
+    }
+   },
+   "states": {
+    "doubtful": 20
+   },
+   "aim_mm_median": 5.0207
+  },
+  "asset|persp5m|side_from_right": {
+   "floor": {
+    "shoulder": {
+     "total": 177.4492,
+     "thickness_mm": 1297.3237,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 318.4174,
+     "thickness_mm": 1313.4309,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 466.3647,
+     "thickness_mm": 1282.3842,
+     "confident": false,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "doubtful",
+    "side": "L",
+    "err": {
+     "shoulder": 177.4492,
+     "elbow": 312.3486,
+     "wrist": 461.7974
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 176.7058,
+     "max": 227.9905,
+     "across_median": 12.1846
+    },
+    "elbow": {
+     "median": 316.42,
+     "max": 551.7865,
+     "across_median": 22.0697
+    },
+    "wrist": {
+     "median": 462.905,
+     "max": 915.3266,
+     "across_median": 36.2863
+    }
+   },
+   "states": {
+    "doubtful": 20
+   },
+   "aim_mm_median": 4.5404
+  },
+  "asset|persp5m|top": {
+   "floor": {
+    "shoulder": {
+     "total": 6.9163,
+     "thickness_mm": 127.6918,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 0.2802,
+     "thickness_mm": 78.654,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.3199,
+     "thickness_mm": 42.4662,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 6.9163,
+     "elbow": 0.5044,
+     "wrist": 0.8363
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 8.9144,
+     "max": 11.7079,
+     "across_median": 7.558
+    },
+    "elbow": {
+     "median": 6.1102,
+     "max": 9.8022,
+     "across_median": 2.784
+    },
+    "wrist": {
+     "median": 6.3128,
+     "max": 10.1006,
+     "across_median": 3.2383
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.757
+  },
+  "asset|persp5m|q_front_charleft": {
+   "floor": {
+    "shoulder": {
+     "total": 0.5826,
+     "thickness_mm": 144.9203,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 3.0656,
+     "thickness_mm": 105.3937,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 2.7288,
+     "thickness_mm": 80.3726,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.5826,
+     "elbow": 3.0888,
+     "wrist": 2.7861
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 5.9794,
+     "max": 22.2585,
+     "across_median": 3.6254
+    },
+    "elbow": {
+     "median": 5.4263,
+     "max": 13.0136,
+     "across_median": 4.3353
+    },
+    "wrist": {
+     "median": 5.5786,
+     "max": 48.8767,
+     "across_median": 4.3172
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.1245
+  },
+  "asset|persp5m|q_front_charright": {
+   "floor": {
+    "shoulder": {
+     "total": 13.0367,
+     "thickness_mm": 181.0676,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 9.9402,
+     "thickness_mm": 121.1443,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 6.6589,
+     "thickness_mm": 98.4824,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 13.0367,
+     "elbow": 9.4303,
+     "wrist": 7.9285
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 15.0982,
+     "max": 37.0175,
+     "across_median": 9.5202
+    },
+    "elbow": {
+     "median": 11.8871,
+     "max": 20.1863,
+     "across_median": 7.1714
+    },
+    "wrist": {
+     "median": 7.314,
+     "max": 19.7563,
+     "across_median": 5.779
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.9098
+  },
+  "asset|persp5m|q_back_charleft": {
+   "floor": {
+    "shoulder": {
+     "total": 1.4561,
+     "thickness_mm": 146.5926,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 7.3116,
+     "thickness_mm": 105.6687,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 4.403,
+     "thickness_mm": 78.1321,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 1.4561,
+     "elbow": 7.2583,
+     "wrist": 4.5186
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 6.2197,
+     "max": 18.8385,
+     "across_median": 3.9433
+    },
+    "elbow": {
+     "median": 7.9821,
+     "max": 17.1536,
+     "across_median": 6.1051
+    },
+    "wrist": {
+     "median": 7.6104,
+     "max": 15.1531,
+     "across_median": 5.8562
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.989
+  },
+  "asset|persp5m|low_front_20up": {
+   "floor": {
+    "shoulder": {
+     "total": 0.6171,
+     "thickness_mm": 101.5491,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.1645,
+     "thickness_mm": 74.2975,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.1663,
+     "thickness_mm": 48.8289,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.6171,
+     "elbow": 2.1609,
+     "wrist": 0.1907
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 5.9826,
+     "max": 9.2494,
+     "across_median": 3.1346
+    },
+    "elbow": {
+     "median": 6.4079,
+     "max": 9.3826,
+     "across_median": 3.7264
+    },
+    "wrist": {
+     "median": 5.8896,
+     "max": 9.4167,
+     "across_median": 2.99
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.8972
+  },
+  "asset|persp5m|high_front_30down": {
+   "floor": {
+    "shoulder": {
+     "total": 3.702,
+     "thickness_mm": 117.0451,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.1861,
+     "thickness_mm": 74.667,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.3165,
+     "thickness_mm": 49.0238,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 3.702,
+     "elbow": 2.2177,
+     "wrist": 0.426
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 6.0814,
+     "max": 9.0246,
+     "across_median": 4.3687
+    },
+    "elbow": {
+     "median": 5.7579,
+     "max": 8.6089,
+     "across_median": 3.7535
+    },
+    "wrist": {
+     "median": 5.4307,
+     "max": 8.1749,
+     "across_median": 2.8433
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.1759
+  },
+  "asset|persp5m|front_yaw15": {
+   "floor": {
+    "shoulder": {
+     "total": 1.3608,
+     "thickness_mm": 109.4361,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.067,
+     "thickness_mm": 80.1115,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.178,
+     "thickness_mm": 54.622,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 1.3608,
+     "elbow": 2.0821,
+     "wrist": 0.263
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.5988,
+     "max": 10.0294,
+     "across_median": 2.9084
+    },
+    "elbow": {
+     "median": 4.9246,
+     "max": 10.0136,
+     "across_median": 3.3175
+    },
+    "wrist": {
+     "median": 4.5322,
+     "max": 9.9322,
+     "across_median": 2.7613
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.2976
+  },
+  "asset|persp5m|front_yaw30": {
+   "floor": {
+    "shoulder": {
+     "total": 2.3207,
+     "thickness_mm": 119.7352,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.387,
+     "thickness_mm": 87.6135,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.9739,
+     "thickness_mm": 62.3747,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 2.3207,
+     "elbow": 2.4484,
+     "wrist": 1.1431
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 6.5585,
+     "max": 9.3413,
+     "across_median": 3.8875
+    },
+    "elbow": {
+     "median": 6.4944,
+     "max": 9.846,
+     "across_median": 4.217
+    },
+    "wrist": {
+     "median": 6.4195,
+     "max": 10.7692,
+     "across_median": 3.704
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.658
+  },
+  "asset|persp5m|front_yaw60": {
+   "floor": {
+    "shoulder": {
+     "total": 43.0918,
+     "thickness_mm": 278.9972,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 4.6683,
+     "thickness_mm": 147.1212,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 19.7309,
+     "thickness_mm": 150.9853,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 43.0918,
+     "elbow": 2.8049,
+     "wrist": 24.9857
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 43.4862,
+     "max": 52.0994,
+     "across_median": 24.1368
+    },
+    "elbow": {
+     "median": 5.5958,
+     "max": 12.1068,
+     "across_median": 3.1585
+    },
+    "wrist": {
+     "median": 23.5231,
+     "max": 31.0608,
+     "across_median": 14.2752
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.2315
+  },
+  "asset|persp2.5m|front": {
+   "floor": {
+    "shoulder": {
+     "total": 0.5663,
+     "thickness_mm": 106.456,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.701,
+     "thickness_mm": 79.123,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.5786,
+     "thickness_mm": 55.4318,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.5663,
+     "elbow": 2.6895,
+     "wrist": 0.6404
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.288,
+     "max": 7.8116,
+     "across_median": 2.8527
+    },
+    "elbow": {
+     "median": 5.145,
+     "max": 8.2337,
+     "across_median": 3.7938
+    },
+    "wrist": {
+     "median": 4.9067,
+     "max": 8.7313,
+     "across_median": 3.156
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.2559
+  },
+  "asset|persp2.5m|back": {
+   "floor": {
+    "shoulder": {
+     "total": 0.3205,
+     "thickness_mm": 109.0492,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.0478,
+     "thickness_mm": 79.31,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.6531,
+     "thickness_mm": 57.6384,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.3205,
+     "elbow": 2.0556,
+     "wrist": 0.6885
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 5.1084,
+     "max": 9.955,
+     "across_median": 2.3672
+    },
+    "elbow": {
+     "median": 5.7046,
+     "max": 10.5998,
+     "across_median": 3.4849
+    },
+    "wrist": {
+     "median": 5.5517,
+     "max": 11.0966,
+     "across_median": 2.6329
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.1074
+  },
+  "asset|persp2.5m|side_along_left_arm": {
+   "floor": {
+    "shoulder": {
+     "total": 51.786,
+     "thickness_mm": 911.1445,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 196.1671,
+     "thickness_mm": 793.6154,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 194.2863,
+     "thickness_mm": 646.6795,
+     "confident": false,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "doubtful",
+    "side": "L",
+    "err": {
+     "shoulder": 51.786,
+     "elbow": 197.3229,
+     "wrist": 204.0046
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 55.3344,
+     "max": 95.1785,
+     "across_median": 5.6676
+    },
+    "elbow": {
+     "median": 201.2051,
+     "max": 252.7696,
+     "across_median": 19.83
+    },
+    "wrist": {
+     "median": 213.5255,
+     "max": 362.9195,
+     "across_median": 26.9851
+    }
+   },
+   "states": {
+    "doubtful": 20
+   },
+   "aim_mm_median": 5.4331
+  },
+  "asset|persp2.5m|side_from_right": {
+   "floor": {
+    "shoulder": {
+     "total": 116.2542,
+     "thickness_mm": 961.1267,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 234.6482,
+     "thickness_mm": 926.939,
+     "confident": false,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 379.822,
+     "thickness_mm": 1065.864,
+     "confident": false,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "doubtful",
+    "side": "L",
+    "err": {
+     "shoulder": 116.2542,
+     "elbow": 230.8869,
+     "wrist": 374.298
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 131.8505,
+     "max": 169.1519,
+     "across_median": 12.7473
+    },
+    "elbow": {
+     "median": 240.3121,
+     "max": 271.8947,
+     "across_median": 23.5843
+    },
+    "wrist": {
+     "median": 380.5204,
+     "max": 396.7318,
+     "across_median": 34.5341
+    }
+   },
+   "states": {
+    "doubtful": 20
+   },
+   "aim_mm_median": 4.45
+  },
+  "asset|persp2.5m|top": {
+   "floor": {
+    "shoulder": {
+     "total": 6.3179,
+     "thickness_mm": 126.6327,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 0.6161,
+     "thickness_mm": 79.8453,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.6932,
+     "thickness_mm": 43.9842,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 6.3179,
+     "elbow": 1.0589,
+     "wrist": 1.7223
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 8.0922,
+     "max": 10.5178,
+     "across_median": 7.464
+    },
+    "elbow": {
+     "median": 5.2249,
+     "max": 9.485,
+     "across_median": 3.6294
+    },
+    "wrist": {
+     "median": 5.3857,
+     "max": 9.9723,
+     "across_median": 3.4892
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.9718
+  },
+  "asset|persp2.5m|q_front_charleft": {
+   "floor": {
+    "shoulder": {
+     "total": 1.1479,
+     "thickness_mm": 137.7982,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.7305,
+     "thickness_mm": 96.3936,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 1.2156,
+     "thickness_mm": 67.0194,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 1.1479,
+     "elbow": 2.8154,
+     "wrist": 1.4181
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 6.323,
+     "max": 15.5073,
+     "across_median": 4.0202
+    },
+    "elbow": {
+     "median": 6.4308,
+     "max": 11.1715,
+     "across_median": 4.1222
+    },
+    "wrist": {
+     "median": 6.5096,
+     "max": 14.2148,
+     "across_median": 3.9348
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.3534
+  },
+  "asset|persp2.5m|q_front_charright": {
+   "floor": {
+    "shoulder": {
+     "total": 20.5665,
+     "thickness_mm": 196.9456,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 11.0562,
+     "thickness_mm": 126.6876,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 6.8462,
+     "thickness_mm": 105.3491,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 20.5665,
+     "elbow": 9.4929,
+     "wrist": 11.1053
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 22.7437,
+     "max": 38.3534,
+     "across_median": 14.8088
+    },
+    "elbow": {
+     "median": 10.1725,
+     "max": 18.5605,
+     "across_median": 7.0331
+    },
+    "wrist": {
+     "median": 12.9158,
+     "max": 22.3441,
+     "across_median": 8.0929
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.7597
+  },
+  "asset|persp2.5m|q_back_charleft": {
+   "floor": {
+    "shoulder": {
+     "total": 1.5065,
+     "thickness_mm": 139.7041,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 5.9615,
+     "thickness_mm": 96.7088,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 2.5433,
+     "thickness_mm": 66.4874,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 1.5065,
+     "elbow": 5.8605,
+     "wrist": 2.7928
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 5.5814,
+     "max": 9.8853,
+     "across_median": 3.5265
+    },
+    "elbow": {
+     "median": 7.6618,
+     "max": 13.1653,
+     "across_median": 5.9864
+    },
+    "wrist": {
+     "median": 5.7503,
+     "max": 11.9225,
+     "across_median": 4.1621
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 5.1379
+  },
+  "asset|persp2.5m|low_front_20up": {
+   "floor": {
+    "shoulder": {
+     "total": 0.5332,
+     "thickness_mm": 101.972,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.5286,
+     "thickness_mm": 75.3127,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.3964,
+     "thickness_mm": 50.6325,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 0.5332,
+     "elbow": 2.5192,
+     "wrist": 0.4462
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.5568,
+     "max": 7.3233,
+     "across_median": 3.1455
+    },
+    "elbow": {
+     "median": 5.2753,
+     "max": 7.6908,
+     "across_median": 3.9485
+    },
+    "wrist": {
+     "median": 4.5012,
+     "max": 7.5435,
+     "across_median": 3.4189
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.5273
+  },
+  "asset|persp2.5m|high_front_30down": {
+   "floor": {
+    "shoulder": {
+     "total": 3.1426,
+     "thickness_mm": 116.1939,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.5822,
+     "thickness_mm": 75.6335,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.801,
+     "thickness_mm": 51.9182,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 3.1426,
+     "elbow": 2.6764,
+     "wrist": 0.8037
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 5.5906,
+     "max": 10.4618,
+     "across_median": 4.1458
+    },
+    "elbow": {
+     "median": 5.4582,
+     "max": 9.7163,
+     "across_median": 3.8878
+    },
+    "wrist": {
+     "median": 5.0621,
+     "max": 9.4936,
+     "across_median": 2.9662
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.7065
+  },
+  "asset|persp2.5m|front_yaw15": {
+   "floor": {
+    "shoulder": {
+     "total": 1.2208,
+     "thickness_mm": 107.125,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 1.9688,
+     "thickness_mm": 77.8519,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.0071,
+     "thickness_mm": 51.8843,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 1.2208,
+     "elbow": 1.9854,
+     "wrist": 0.2531
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.8345,
+     "max": 9.948,
+     "across_median": 2.8647
+    },
+    "elbow": {
+     "median": 5.2583,
+     "max": 9.977,
+     "across_median": 3.1703
+    },
+    "wrist": {
+     "median": 4.7106,
+     "max": 9.6538,
+     "across_median": 2.7666
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.4568
+  },
+  "asset|persp2.5m|front_yaw30": {
+   "floor": {
+    "shoulder": {
+     "total": 2.0982,
+     "thickness_mm": 115.8317,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 2.2002,
+     "thickness_mm": 82.7145,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 0.2582,
+     "thickness_mm": 55.6367,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 2.0982,
+     "elbow": 2.2968,
+     "wrist": 0.6234
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 4.6563,
+     "max": 11.1524,
+     "across_median": 3.3644
+    },
+    "elbow": {
+     "median": 4.8929,
+     "max": 11.3067,
+     "across_median": 3.4197
+    },
+    "wrist": {
+     "median": 4.3335,
+     "max": 11.1737,
+     "across_median": 3.1762
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 4.0025
+  },
+  "asset|persp2.5m|front_yaw60": {
+   "floor": {
+    "shoulder": {
+     "total": 38.2903,
+     "thickness_mm": 259.0809,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "elbow": {
+     "total": 3.9086,
+     "thickness_mm": 129.7077,
+     "confident": true,
+     "obj": "BIPED Light"
+    },
+    "wrist": {
+     "total": 54.3876,
+     "thickness_mm": 198.3282,
+     "confident": true,
+     "obj": "BIPED Light"
+    }
+   },
+   "exact": {
+    "state": "ok",
+    "side": "L",
+    "err": {
+     "shoulder": 38.2903,
+     "elbow": 2.8039,
+     "wrist": 100.5999
+    }
+   },
+   "jitter": {
+    "shoulder": {
+     "median": 37.6804,
+     "max": 48.8727,
+     "across_median": 21.8527
+    },
+    "elbow": {
+     "median": 6.3577,
+     "max": 12.8747,
+     "across_median": 3.3704
+    },
+    "wrist": {
+     "median": 56.5195,
+     "max": 119.0775,
+     "across_median": 35.7734
+    }
+   },
+   "states": {
+    "ok": 20
+   },
+   "aim_mm_median": 3.919
+  }
+ },
+ "inside_asset_template": {
+  "all": [
+   2340,
+   2340
+  ],
+  "confident_only": [
+   1980,
+   1980
+  ]
+ },
+ "chosen_body_objects": {
+  "BIPED Light": 780
+ },
+ "right_arm_exact": {
+  "ortho|front": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.2279,
+    "elbow": 2.0039,
+    "wrist": 0.0784
+   }
+  },
+  "ortho|back": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.2276,
+    "elbow": 2.0039,
+    "wrist": 0.0785
+   }
+  },
+  "ortho|q_front_charright": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 4.9341,
+    "elbow": 3.4879,
+    "wrist": 37.9665
+   }
+  },
+  "ortho|top": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 7.4955,
+    "elbow": 0.0003,
+    "wrist": 0.0003
+   }
+  },
+  "ortho|low_front_20up": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.7049,
+    "elbow": 1.8517,
+    "wrist": 0.0152
+   }
+  },
+  "persp5m|front": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.671,
+    "elbow": 2.3226,
+    "wrist": 0.2476
+   }
+  },
+  "persp5m|back": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.2284,
+    "elbow": 2.0172,
+    "wrist": 0.356
+   }
+  },
+  "persp5m|q_front_charright": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.5822,
+    "elbow": 3.0885,
+    "wrist": 2.7856
+   }
+  },
+  "persp5m|top": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 6.9166,
+    "elbow": 0.5048,
+    "wrist": 0.8363
+   }
+  },
+  "persp5m|low_front_20up": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.6171,
+    "elbow": 2.1612,
+    "wrist": 0.1906
+   }
+  },
+  "persp2.5m|front": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.5663,
+    "elbow": 2.6895,
+    "wrist": 0.6404
+   }
+  },
+  "persp2.5m|back": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.3205,
+    "elbow": 2.0556,
+    "wrist": 0.6887
+   }
+  },
+  "persp2.5m|q_front_charright": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 1.148,
+    "elbow": 2.8155,
+    "wrist": 1.4181
+   }
+  },
+  "persp2.5m|top": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 6.3179,
+    "elbow": 1.0594,
+    "wrist": 1.7221
+   }
+  },
+  "persp2.5m|low_front_20up": {
+   "state": "ok",
+   "side": "R",
+   "err": {
+    "shoulder": 0.5332,
+    "elbow": 2.519,
+    "wrist": 0.4462
+   }
+  }
+ },
+ "timing_ms": {
+  "first": 0.0438,
+  "median_next_40": 0.0364,
+  "max_next_40": 0.0381
+ }
+}

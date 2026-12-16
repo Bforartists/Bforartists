@@ -1,0 +1,70 @@
+{
+ "case": "stand",
+ "side": "R",
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": 0,
+  "hinted": true
+ },
+ "build_ms": 50.3,
+ "report_bind": {
+  "mode": "new bones only, blended",
+  "vertices_changed": 128,
+  "vertices": 666,
+  "ms": 11.959399999796005
+ },
+ "joint_err_mm": {
+  "shoulder": 0.0,
+  "elbow": 6.5,
+  "wrist": 12.7
+ },
+ "weights": {
+  "vertices": 666,
+  "with_new_weight": 128,
+  "full": 33
+ },
+ "ik_bend": {
+  "elbow_moved_mm": 189.5,
+  "backward_share": 0.924,
+  "down_share": 0.084
+ },
+ "far_vertices": {
+  "far": 476,
+  "moved_over_1mm": 0,
+  "max_mm": 0.0
+ },
+ "arm_vertices_moved_mm_median": 43.7,
+ "description": {
+  "version": 1,
+  "ids": 25,
+  "duplicate_ids": [],
+  "unresolved": [],
+  "parts": [
+   "Spine",
+   "Arm.L",
+   "Arm.R"
+  ]
+ },
+ "ops_7179": {
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.001,
+    0.0
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.01,
+    7.831
+   ]
+  }
+ },
+ "saved": "h2_stand_R.blend"
+}

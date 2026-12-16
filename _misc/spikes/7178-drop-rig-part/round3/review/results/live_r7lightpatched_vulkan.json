@@ -1,0 +1,175 @@
+{
+ "tag": "r7lightpatched",
+ "backend": "vulkan",
+ "checks": [],
+ "notes": {
+  "drops": {
+   "arm_front": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 118,
+    "length_m": 0.7439026011784151,
+    "root": "body",
+    "search_ms": 1.2472999997044099,
+    "mid_shot": "r7lightpatched_vulkan_arm_front_mid.png",
+    "target_px": [
+     634.1768798828125,
+     539.2740173339844
+    ],
+    "after_shot": "r7lightpatched_vulkan_arm_front_after.png",
+    "built": true,
+    "new_objects": [
+     "BIPED Light Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 52.2,
+      "elbow": 35.0,
+      "wrist": 23.2,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       52.2
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "arm_q34": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 118,
+    "length_m": 0.7439026011784151,
+    "root": "body",
+    "search_ms": 1.1174999999639113,
+    "mid_shot": "r7lightpatched_vulkan_arm_q34_mid.png",
+    "target_px": [
+     642.3453369140625,
+     546.0392150878906
+    ],
+    "after_shot": "r7lightpatched_vulkan_arm_q34_after.png",
+    "built": true,
+    "new_objects": [
+     "BIPED Light Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 52.2,
+      "elbow": 35.0,
+      "wrist": 23.2,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       52.2
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "forearm_top_ortho": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 116,
+    "length_m": 0.7298933198169494,
+    "root": "body",
+    "search_ms": 1.7305999999734922,
+    "mid_shot": "r7lightpatched_vulkan_forearm_top_ortho_mid.png",
+    "target_px": [
+     704.1755981445312,
+     415.9424743652344
+    ],
+    "after_shot": "r7lightpatched_vulkan_forearm_top_ortho_after.png",
+    "built": true,
+    "new_objects": [
+     "BIPED Light Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 30.2,
+      "elbow": 19.4,
+      "wrist": 13.8,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       30.2
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "arm_side_ortho": {
+    "started": true,
+    "kind": "doubtful",
+    "reason": "no limb found (patch of 65 vertices has no centre line)",
+    "patch": 65,
+    "length_m": 0.0,
+    "root": "",
+    "search_ms": 1.1085000005550683,
+    "mid_shot": "r7lightpatched_vulkan_arm_side_ortho_mid.png",
+    "target_px": [
+     559.8582763671875,
+     539.2739562988281
+    ],
+    "after_shot": "r7lightpatched_vulkan_arm_side_ortho_after.png",
+    "built": false,
+    "new_objects": []
+   },
+   "leg_front": {
+    "started": true,
+    "kind": "doubtful",
+    "reason": "no limb here: the patch grew over the whole mesh",
+    "patch": 0,
+    "length_m": 0.0,
+    "root": "",
+    "search_ms": 4.692100000283972,
+    "mid_shot": "r7lightpatched_vulkan_leg_front_mid.png",
+    "target_px": [
+     567.7817993164062,
+     345.2177734375
+    ],
+    "after_shot": "r7lightpatched_vulkan_leg_front_after.png",
+    "built": false,
+    "new_objects": []
+   },
+   "hand_front": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 68,
+    "length_m": 0.2338050810186198,
+    "root": "body",
+    "search_ms": 0.8268999999927473,
+    "mid_shot": "r7lightpatched_vulkan_hand_front_mid.png",
+    "target_px": [
+     747.838134765625,
+     538.5809326171875
+    ],
+    "after_shot": "r7lightpatched_vulkan_hand_front_after.png",
+    "built": true,
+    "new_objects": [
+     "BIPED Light Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 491.0,
+      "elbow": 268.6,
+      "wrist": 137.6,
+      "nearest_ref_to_root": [
+       "wristL",
+       19.0
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   }
+  },
+  "drag_start_failures": []
+ },
+ "gpu_backend": "VULKAN",
+ "elapsed_s": 35.7,
+ "all_ok": true
+}

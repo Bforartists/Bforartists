@@ -1,0 +1,48 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "r3_bare2.blend",
+ "texts": 0,
+ "armatures": {
+  "BIPED Light Rig": {
+   "version": 1,
+   "parts": [
+    "Arm.L"
+   ],
+   "bones": 14,
+   "ids": 10,
+   "ids_unique": true,
+   "drivers": 3,
+   "drivers_invalid": 0,
+   "constraints": 10,
+   "sockets": {
+    "DEF-hand.L": "digit_root"
+   }
+  },
+  "BIPED Light Rig.001": {
+   "version": 1,
+   "parts": [
+    "Arm.R"
+   ],
+   "bones": 14,
+   "ids": 10,
+   "ids_unique": true,
+   "drivers": 3,
+   "drivers_invalid": 0,
+   "constraints": 10,
+   "sockets": {
+    "DEF-hand.R": "digit_root"
+   }
+  }
+ },
+ "meshes": {
+  "BIPED Light": {
+   "groups": 10,
+   "modifiers": [
+    "SUBSURF",
+    "ARMATURE",
+    "ARMATURE"
+   ],
+   "parent": "BIPED Light Rig.001"
+  }
+ }
+}

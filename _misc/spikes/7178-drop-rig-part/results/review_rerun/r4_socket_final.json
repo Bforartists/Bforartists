@@ -1,0 +1,632 @@
+{
+ "armature_data_props": {
+  "bfa_rig_version": 1,
+  "bfa_rig_prov": "kit",
+  "bfa_rig_source": "kit",
+  "bfa_rig_body": 269436610
+ },
+ "armature_basis_translation": [
+  4.695,
+  -0.008,
+  0.075
+ ],
+ "bones": {
+  "root": {
+   "head_local": [
+    0.0,
+    0.02,
+    0.0
+   ],
+   "parent": null,
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name"
+   ]
+  },
+  "spine_1": {
+   "head_local": [
+    0.0,
+    0.02,
+    0.96
+   ],
+   "parent": "root",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_role"
+   ]
+  },
+  "spine_2": {
+   "head_local": [
+    0.0,
+    0.012,
+    1.21
+   ],
+   "parent": "spine_1",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_role"
+   ]
+  },
+  "spine_3": {
+   "head_local": [
+    0.0,
+    0.008,
+    1.34
+   ],
+   "parent": "spine_2",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_role"
+   ]
+  },
+  "fk_upper_arm.L": {
+   "head_local": [
+    0.195,
+    0.0,
+    1.415
+   ],
+   "parent": "spine_3",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_mode",
+    "bfa_rig_role"
+   ]
+  },
+  "fk_forearm.L": {
+   "head_local": [
+    0.47,
+    0.012,
+    1.41
+   ],
+   "parent": "fk_upper_arm.L",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_mode",
+    "bfa_rig_role"
+   ]
+  },
+  "fk_hand.L": {
+   "head_local": [
+    0.7,
+    -0.003,
+    1.41
+   ],
+   "parent": "fk_forearm.L",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_mode",
+    "bfa_rig_role"
+   ]
+  },
+  "ik_upper_arm.L": {
+   "head_local": [
+    0.195,
+    0.0,
+    1.415
+   ],
+   "parent": "spine_3",
+   "props": []
+  },
+  "ik_forearm.L": {
+   "head_local": [
+    0.47,
+    0.012,
+    1.41
+   ],
+   "parent": "ik_upper_arm.L",
+   "props": []
+  },
+  "ik_hand_m.L": {
+   "head_local": [
+    0.7,
+    -0.003,
+    1.41
+   ],
+   "parent": "ik_forearm.L",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name"
+   ]
+  },
+  "DEF-upper_arm.L": {
+   "head_local": [
+    0.195,
+    0.0,
+    1.415
+   ],
+   "parent": "spine_3",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name"
+   ]
+  },
+  "DEF-upper_arm.twist.L": {
+   "head_local": [
+    0.3325,
+    0.006,
+    1.4125
+   ],
+   "parent": "DEF-upper_arm.L",
+   "props": []
+  },
+  "DEF-forearm.L": {
+   "head_local": [
+    0.47,
+    0.012,
+    1.41
+   ],
+   "parent": "DEF-upper_arm.L",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name"
+   ]
+  },
+  "DEF-forearm.twist.L": {
+   "head_local": [
+    0.585,
+    0.0045,
+    1.41
+   ],
+   "parent": "DEF-forearm.L",
+   "props": []
+  },
+  "DEF-hand.L": {
+   "head_local": [
+    0.7,
+    -0.003,
+    1.41
+   ],
+   "parent": "DEF-forearm.L",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name"
+   ]
+  },
+  "ik_arm_pole.L": {
+   "head_local": [
+    0.471176,
+    0.286382,
+    1.364155
+   ],
+   "parent": "root",
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_mode",
+    "bfa_rig_role"
+   ]
+  },
+  "ik_hand.L": {
+   "head_local": [
+    0.7,
+    -0.003,
+    1.41
+   ],
+   "parent": null,
+   "props": [
+    "bfa_rig_id",
+    "bfa_rig_id_name",
+    "bfa_rig_part",
+    "bfa_rig_joint",
+    "bfa_rig_deform",
+    "bfa_rig_index",
+    "bfa_rig_takes",
+    "bfa_rig_prov",
+    "bfa_rig_mode",
+    "bfa_rig_role",
+    "bfa_rig_ik_target",
+    "bfa_rig_follow_bone",
+    "bfa_rig_follow_path"
+   ]
+  }
+ },
+ "spine_3_head_to_left_shoulder_mm": 209.0791,
+ "bones_nearest_left_shoulder_mm": [
+  [
+   0.0,
+   "DEF-upper_arm.L"
+  ],
+  [
+   0.0,
+   "fk_upper_arm.L"
+  ],
+  [
+   0.0,
+   "ik_upper_arm.L"
+  ]
+ ],
+ "sockets_before_property": 0,
+ "natural": {
+  "front|drop_on_shoulder": {
+   "snapped": false,
+   "root_err_mm": 0.6706
+  },
+  "front|drop_on_spine_3_head": {
+   "snapped": true,
+   "state": "doubtful",
+   "root_err_mm": 209.0791,
+   "elbow_err_mm": 209.079
+  },
+  "q_front_charleft|drop_on_shoulder": {
+   "snapped": false,
+   "root_err_mm": 0.5825
+  },
+  "q_front_charleft|drop_on_spine_3_head": {
+   "snapped": true,
+   "state": "doubtful",
+   "root_err_mm": 209.0791,
+   "elbow_err_mm": 209.079
+  },
+  "top|drop_on_shoulder": {
+   "snapped": false,
+   "root_err_mm": 6.9163
+  },
+  "top|drop_on_spine_3_head": {
+   "snapped": false,
+   "state": "doubtful",
+   "root_err_mm": 211.5618,
+   "elbow_err_mm": 199.9649
+  }
+ },
+ "moved_socket_to_shoulder_mm": 0.0,
+ "sweep": {
+  "ortho|front|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 10.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|front|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 30.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|front|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 45.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|front|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 55.0001,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "ortho|front|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 80.0,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  },
+  "ortho|q_front_charleft|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 10.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|q_front_charleft|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 30.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|q_front_charleft|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 45.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|q_front_charleft|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 55.0001,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "ortho|q_front_charleft|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 80.0,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  },
+  "ortho|top|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 10.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|top|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 30.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|top|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 45.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|top|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 55.0,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "ortho|top|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 80.0,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  },
+  "ortho|low_front_20up|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 9.9999,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|low_front_20up|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 30.0002,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|low_front_20up|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 45.0001,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "ortho|low_front_20up|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 55.0,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "ortho|low_front_20up|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 80.0,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  },
+  "persp5m|front|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 9.9899,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|front|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 29.9641,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|front|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 44.9394,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|front|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 54.9201,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "persp5m|front|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 79.8613,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  },
+  "persp5m|q_front_charleft|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 9.9893,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|q_front_charleft|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 29.962,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|q_front_charleft|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 44.9359,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|q_front_charleft|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 54.9155,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "persp5m|q_front_charleft|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 79.8533,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  },
+  "persp5m|top|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 10.0,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|top|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 29.9994,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|top|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 44.998,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|top|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 54.9964,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "persp5m|top|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 79.9888,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  },
+  "persp5m|low_front_20up|1.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 9.9911,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|low_front_20up|3.0cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 29.9687,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|low_front_20up|4.5cm": {
+   "snapped": true,
+   "ray_to_socket_mm": 44.9469,
+   "root_to_socket_mm": 0.0,
+   "state": "ok"
+  },
+  "persp5m|low_front_20up|5.5cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 54.9297,
+   "root_to_socket_mm": null,
+   "state": "doubtful"
+  },
+  "persp5m|low_front_20up|8.0cm": {
+   "snapped": false,
+   "ray_to_socket_mm": 79.8769,
+   "root_to_socket_mm": null,
+   "state": "miss"
+  }
+ },
+ "preview_roles_on_snap": [
+  [
+   "marker:shoulder",
+   [
+    0.25,
+    1.0,
+    0.45,
+    1.0
+   ]
+  ],
+  [
+   "marker:elbow",
+   [
+    0.25,
+    1.0,
+    0.45,
+    1.0
+   ]
+  ],
+  [
+   "marker:wrist",
+   [
+    0.25,
+    1.0,
+    0.45,
+    1.0
+   ]
+  ],
+  [
+   "link",
+   [
+    0.25,
+    1.0,
+    0.45,
+    1.0
+   ]
+  ],
+  [
+   "link",
+   [
+    0.25,
+    1.0,
+    0.45,
+    1.0
+   ]
+  ],
+  [
+   "thickness_ray",
+   [
+    1.0,
+    1.0,
+    1.0,
+    0.6
+   ]
+  ],
+  [
+   "socket",
+   [
+    0.3,
+    0.8,
+    1.0,
+    1.0
+   ]
+  ]
+ ],
+ "hidden_socket": {
+  "snapped": false,
+  "socket_depth_behind_first_surface_m": null,
+  "side": "L"
+ }
+}

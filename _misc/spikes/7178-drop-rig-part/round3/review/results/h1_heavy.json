@@ -1,0 +1,3217 @@
+{
+ "subject": "heavy",
+ "summary": {
+  "arm/shoulder": {
+   "drops": 20,
+   "found": 12,
+   "wrong_green": 0,
+   "on_limb": 16,
+   "on_limb_found": 12,
+   "on_limb_wrong": 0,
+   "median_root_mm": 41.4,
+   "max_root_mm": 41.4,
+   "median_mid_mm": 44.3,
+   "max_mid_mm": 49.9,
+   "median_end_mm": 33.0,
+   "max_end_mm": 35.7,
+   "ms_median": 17.2,
+   "ms_max": 38.7
+  },
+  "arm/upper_arm": {
+   "drops": 20,
+   "found": 19,
+   "wrong_green": 0,
+   "on_limb": 18,
+   "on_limb_found": 18,
+   "on_limb_wrong": 0,
+   "median_root_mm": 41.3,
+   "max_root_mm": 46.1,
+   "median_mid_mm": 36.4,
+   "max_mid_mm": 49.9,
+   "median_end_mm": 29.3,
+   "max_end_mm": 35.7,
+   "ms_median": 16.9,
+   "ms_max": 37.6
+  },
+  "arm/forearm": {
+   "drops": 20,
+   "found": 19,
+   "wrong_green": 1,
+   "on_limb": 20,
+   "on_limb_found": 19,
+   "on_limb_wrong": 1,
+   "median_root_mm": 68.7,
+   "max_root_mm": 121.6,
+   "median_mid_mm": 36.8,
+   "max_mid_mm": 66.6,
+   "median_end_mm": 12.9,
+   "max_end_mm": 26.4,
+   "ms_median": 16.0,
+   "ms_max": 17.2
+  },
+  "arm/hand": {
+   "drops": 20,
+   "found": 11,
+   "wrong_green": 10,
+   "on_limb": 20,
+   "on_limb_found": 11,
+   "on_limb_wrong": 10,
+   "median_root_mm": 80.0,
+   "max_root_mm": 80.0,
+   "median_mid_mm": 47.3,
+   "max_mid_mm": 47.3,
+   "median_end_mm": 19.4,
+   "max_end_mm": 19.4,
+   "ms_median": 14.1,
+   "ms_max": 16.1
+  },
+  "leg/thigh": {
+   "drops": 20,
+   "found": 0,
+   "wrong_green": 0,
+   "on_limb": 18,
+   "on_limb_found": 0,
+   "on_limb_wrong": 0,
+   "ms_median": 39.1,
+   "ms_max": 39.9
+  },
+  "leg/shin": {
+   "drops": 20,
+   "found": 20,
+   "wrong_green": 1,
+   "on_limb": 19,
+   "on_limb_found": 19,
+   "on_limb_wrong": 0,
+   "median_root_mm": 35.8,
+   "max_root_mm": 60.1,
+   "median_mid_mm": 36.5,
+   "max_mid_mm": 46.4,
+   "ms_median": 9.1,
+   "ms_max": 9.8
+  },
+  "reasons_not_found": {
+   "no limb here: the patch grew over the whole mesh": 27,
+   "too long for a limb (194 cm)": 1,
+   "no limb found (15 cm long)": 3,
+   "no limb found (16 cm long)": 6,
+   "too long for a limb (189 cm)": 1,
+   "no limb found (14 cm long)": 1
+  },
+  "wrong_green_examples": [
+   {
+    "aim": "forearm",
+    "side": "L",
+    "dir": [
+     0.96,
+     0.3,
+     0.0
+    ],
+    "err": [
+     237.2,
+     144.9,
+     67.8
+    ],
+    "root_near": "L:elbow",
+    "length": 0.465,
+    "patch": 1199
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     0.22,
+     0.98,
+     0.0
+    ],
+    "err": [
+     458.4,
+     299.6,
+     119.0
+    ],
+    "root_near": "L:wrist",
+    "length": 0.239,
+    "patch": 1103
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.73,
+     0.68,
+     0.0
+    ],
+    "err": [
+     353.1,
+     215.1,
+     98.8
+    ],
+    "root_near": "L:elbow",
+    "length": 0.349,
+    "patch": 1133
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.96,
+     -0.3,
+     0.0
+    ],
+    "err": [
+     262.3,
+     149.6,
+     54.1
+    ],
+    "root_near": "L:elbow",
+    "length": 0.413,
+    "patch": 1174
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.22,
+     -0.98,
+     0.0
+    ],
+    "err": [
+     431.8,
+     250.1,
+     113.8
+    ],
+    "root_near": "L:wrist",
+    "length": 0.263,
+    "patch": 1082
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.23,
+     0.73,
+     0.64
+    ],
+    "err": [
+     431.3,
+     302.7,
+     110.5
+    ],
+    "root_near": "L:wrist",
+    "length": 0.26,
+    "patch": 1087
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.23,
+     0.73,
+     -0.64
+    ],
+    "err": [
+     431.3,
+     304.0,
+     112.1
+    ],
+    "root_near": "L:wrist",
+    "length": 0.263,
+    "patch": 1083
+   },
+   {
+    "aim": "hand",
+    "side": "R",
+    "dir": [
+     0.22,
+     0.98,
+     0.0
+    ],
+    "err": [
+     409.2,
+     245.1,
+     105.2
+    ],
+    "root_near": "R:wrist",
+    "length": 0.282,
+    "patch": 1121
+   },
+   {
+    "aim": "hand",
+    "side": "R",
+    "dir": [
+     0.73,
+     -0.68,
+     0.0
+    ],
+    "err": [
+     382.1,
+     262.1,
+     95.0
+    ],
+    "root_near": "R:elbow",
+    "length": 0.305,
+    "patch": 1098
+   },
+   {
+    "aim": "hand",
+    "side": "R",
+    "dir": [
+     0.23,
+     -0.73,
+     0.64
+    ],
+    "err": [
+     431.3,
+     302.8,
+     111.8
+    ],
+    "root_near": "R:wrist",
+    "length": 0.261,
+    "patch": 1078
+   },
+   {
+    "aim": "hand",
+    "side": "R",
+    "dir": [
+     0.23,
+     -0.73,
+     -0.64
+    ],
+    "err": [
+     431.3,
+     302.9,
+     112.2
+    ],
+    "root_near": "R:wrist",
+    "length": 0.263,
+    "patch": 1078
+   },
+   {
+    "aim": "shin",
+    "side": "R",
+    "dir": [
+     0.96,
+     0.3,
+     0.0
+    ],
+    "err": [
+     184.0,
+     188.8
+    ],
+    "root_near": "L:hip",
+    "length": 1.034,
+    "patch": 484
+   }
+  ],
+  "same_seed_spread_check": "not repeated (view independence is by construction)"
+ },
+ "rows": [
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.23,
+   "search_ms": 17.77,
+   "patch": 1318,
+   "length": 0.724,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    35.7,
+    27.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.1,
+   "search_ms": 13.39,
+   "patch": 1323,
+   "length": 0.745,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.4,
+    49.9,
+    35.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 35.82,
+   "search_ms": 32.23,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 37.48,
+   "search_ms": 33.93,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (194 cm)",
+   "ms": 34.64,
+   "search_ms": 31.06,
+   "patch": 3065,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.35,
+   "search_ms": 13.79,
+   "patch": 1314,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    38.7,
+    30.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.99,
+   "search_ms": 13.39,
+   "patch": 1322,
+   "length": 0.735,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.4,
+    44.4,
+    33.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.67,
+   "search_ms": 13.17,
+   "patch": 1320,
+   "length": 0.735,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.4,
+    44.4,
+    33.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.12,
+   "search_ms": 34.57,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.02,
+   "search_ms": 13.25,
+   "patch": 1318,
+   "length": 0.735,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.4,
+    44.2,
+    33.0
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.7,
+   "search_ms": 13.01,
+   "patch": 1305,
+   "length": 0.724,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    44.7,
+    33.8,
+    26.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.61,
+   "search_ms": 13.07,
+   "patch": 1318,
+   "length": 0.724,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    35.7,
+    27.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.13,
+   "search_ms": 13.54,
+   "patch": 1319,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    38.9,
+    30.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 37.65,
+   "search_ms": 34.1,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.67,
+   "search_ms": 13.01,
+   "patch": 1314,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    38.7,
+    30.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.33,
+   "search_ms": 12.86,
+   "patch": 1313,
+   "length": 0.722,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    36.4,
+    29.2
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.47,
+   "search_ms": 13.01,
+   "patch": 1320,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    38.9,
+    30.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.87,
+   "search_ms": 13.23,
+   "patch": 1317,
+   "length": 0.722,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    36.4,
+    29.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.81,
+   "search_ms": 13.28,
+   "patch": 1318,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    38.9,
+    30.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.85,
+   "search_ms": 13.27,
+   "patch": 1315,
+   "length": 0.722,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    41.3,
+    36.2,
+    29.2
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.47,
+   "search_ms": 11.84,
+   "patch": 1199,
+   "length": 0.465,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:elbow",
+   "err_mm": [
+    237.2,
+    144.9,
+    67.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.44,
+   "search_ms": 12.74,
+   "patch": 1279,
+   "length": 0.688,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    16.6,
+    11.6,
+    7.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.51,
+   "search_ms": 13.0,
+   "patch": 1297,
+   "length": 0.718,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    15.0,
+    7.1,
+    5.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.57,
+   "search_ms": 13.02,
+   "patch": 1301,
+   "length": 0.722,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    42.6,
+    32.5,
+    25.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.01,
+   "search_ms": 13.45,
+   "patch": 1255,
+   "length": 0.616,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    69.4,
+    36.2,
+    8.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.34,
+   "search_ms": 12.74,
+   "patch": 1233,
+   "length": 0.561,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    121.5,
+    66.6,
+    20.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.17,
+   "search_ms": 13.44,
+   "patch": 1273,
+   "length": 0.629,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    68.6,
+    41.0,
+    17.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.89,
+   "search_ms": 12.36,
+   "patch": 1253,
+   "length": 0.56,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    121.3,
+    66.3,
+    19.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.33,
+   "search_ms": 12.85,
+   "patch": 1271,
+   "length": 0.629,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    68.3,
+    40.8,
+    17.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.8,
+   "search_ms": 12.33,
+   "patch": 1252,
+   "length": 0.621,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    69.0,
+    37.6,
+    11.0
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (15 cm long)",
+   "ms": 13.68,
+   "search_ms": 10.1,
+   "patch": 975,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.59,
+   "search_ms": 10.88,
+   "patch": 1103,
+   "length": 0.239,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    458.4,
+    299.6,
+    119.0
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.56,
+   "search_ms": 11.03,
+   "patch": 1133,
+   "length": 0.349,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:elbow",
+   "err_mm": [
+    353.1,
+    215.1,
+    98.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.99,
+   "search_ms": 11.45,
+   "patch": 1174,
+   "length": 0.413,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:elbow",
+   "err_mm": [
+    262.3,
+    149.6,
+    54.1
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 13.96,
+   "search_ms": 10.54,
+   "patch": 1082,
+   "length": 0.263,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    431.8,
+    250.1,
+    113.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (16 cm long)",
+   "ms": 13.73,
+   "search_ms": 10.28,
+   "patch": 1059,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.2,
+   "search_ms": 10.75,
+   "patch": 1087,
+   "length": 0.26,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    431.3,
+    302.7,
+    110.5
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (16 cm long)",
+   "ms": 14.09,
+   "search_ms": 10.61,
+   "patch": 1051,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.33,
+   "search_ms": 10.78,
+   "patch": 1083,
+   "length": 0.263,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    431.3,
+    304.0,
+    112.1
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (16 cm long)",
+   "ms": 13.74,
+   "search_ms": 10.24,
+   "patch": 1047,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.42,
+   "search_ms": 35.2,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.58,
+   "search_ms": 35.0,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.2,
+   "search_ms": 35.57,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.32,
+   "search_ms": 34.77,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.49,
+   "search_ms": 34.74,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.71,
+   "search_ms": 35.12,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.49,
+   "search_ms": 35.89,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.34,
+   "search_ms": 35.66,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.31,
+   "search_ms": 35.56,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.82,
+   "search_ms": 34.85,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.18,
+   "search_ms": 5.53,
+   "patch": 477,
+   "length": 1.018,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    35.8,
+    34.8
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.35,
+   "search_ms": 5.69,
+   "patch": 484,
+   "length": 1.034,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    19.1,
+    34.6
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.04,
+   "search_ms": 5.48,
+   "patch": 482,
+   "length": 1.043,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    10.1,
+    36.5
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 8.82,
+   "search_ms": 5.36,
+   "patch": 473,
+   "length": 1.017,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    35.8,
+    34.8
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 8.83,
+   "search_ms": 5.39,
+   "patch": 468,
+   "length": 1.007,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    58.0,
+    46.4
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.01,
+   "search_ms": 5.34,
+   "patch": 469,
+   "length": 1.005,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    50.4,
+    41.0
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.3,
+   "search_ms": 5.7,
+   "patch": 485,
+   "length": 1.044,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    10.1,
+    36.5
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.27,
+   "search_ms": 5.64,
+   "patch": 468,
+   "length": 1.007,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    58.0,
+    46.4
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.29,
+   "search_ms": 5.53,
+   "patch": 484,
+   "length": 1.039,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    12.6,
+    35.9
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.15,
+   "search_ms": 5.61,
+   "patch": 466,
+   "length": 0.983,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    60.1,
+    39.6
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 37.2,
+   "search_ms": 33.54,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (189 cm)",
+   "ms": 34.71,
+   "search_ms": 31.13,
+   "patch": 3075,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.59,
+   "search_ms": 12.98,
+   "patch": 1316,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    38.8,
+    30.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.67,
+   "search_ms": 13.15,
+   "patch": 1314,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    38.7,
+    30.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.82,
+   "search_ms": 13.1,
+   "patch": 1319,
+   "length": 0.739,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.4,
+    46.6,
+    34.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 37.06,
+   "search_ms": 33.41,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.98,
+   "search_ms": 13.21,
+   "patch": 1319,
+   "length": 0.735,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.4,
+    44.4,
+    33.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.6,
+   "search_ms": 13.08,
+   "patch": 1317,
+   "length": 0.735,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.4,
+    44.4,
+    33.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.61,
+   "search_ms": 13.06,
+   "patch": 1314,
+   "length": 0.735,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.4,
+    44.1,
+    32.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.71,
+   "search_ms": 35.17,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.05,
+   "search_ms": 13.25,
+   "patch": 1320,
+   "length": 0.745,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.4,
+    49.9,
+    35.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.95,
+   "search_ms": 13.21,
+   "patch": 1316,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    38.8,
+    30.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.76,
+   "search_ms": 13.15,
+   "patch": 1315,
+   "length": 0.725,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    35.6,
+    27.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.46,
+   "search_ms": 12.86,
+   "patch": 1303,
+   "length": 0.724,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    44.7,
+    33.7,
+    26.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.43,
+   "search_ms": 12.88,
+   "patch": 1313,
+   "length": 0.722,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    36.4,
+    29.2
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.92,
+   "search_ms": 13.13,
+   "patch": 1314,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    38.7,
+    30.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.35,
+   "search_ms": 13.37,
+   "patch": 1315,
+   "length": 0.74,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    46.1,
+    29.3,
+    16.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.22,
+   "search_ms": 13.45,
+   "patch": 1315,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    38.9,
+    30.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 17.39,
+   "search_ms": 13.69,
+   "patch": 1311,
+   "length": 0.723,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    35.6,
+    28.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.99,
+   "search_ms": 13.13,
+   "patch": 1312,
+   "length": 0.726,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    41.3,
+    38.7,
+    30.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.73,
+   "search_ms": 13.16,
+   "patch": 1304,
+   "length": 0.724,
+   "first_hit_obj": "BIPED Heavy Shirt",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    44.7,
+    33.8,
+    26.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.91,
+   "search_ms": 12.32,
+   "patch": 1278,
+   "length": 0.688,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    16.6,
+    11.5,
+    7.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.08,
+   "search_ms": 12.29,
+   "patch": 1249,
+   "length": 0.617,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    80.0,
+    47.3,
+    19.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (16 cm long)",
+   "ms": 13.76,
+   "search_ms": 10.11,
+   "patch": 1054,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.76,
+   "search_ms": 12.22,
+   "patch": 1232,
+   "length": 0.56,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    121.6,
+    66.6,
+    20.2
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.99,
+   "search_ms": 12.32,
+   "patch": 1255,
+   "length": 0.616,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    69.4,
+    36.2,
+    8.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.58,
+   "search_ms": 12.96,
+   "patch": 1273,
+   "length": 0.655,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    27.4,
+    9.4,
+    6.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.89,
+   "search_ms": 12.26,
+   "patch": 1251,
+   "length": 0.611,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    79.7,
+    44.8,
+    14.9
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.0,
+   "search_ms": 12.45,
+   "patch": 1263,
+   "length": 0.674,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    27.1,
+    16.6,
+    7.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 15.84,
+   "search_ms": 12.32,
+   "patch": 1251,
+   "length": 0.621,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    68.8,
+    37.3,
+    10.6
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 16.07,
+   "search_ms": 12.16,
+   "patch": 1249,
+   "length": 0.617,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    80.0,
+    47.3,
+    19.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.49,
+   "search_ms": 10.81,
+   "patch": 1121,
+   "length": 0.282,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    409.2,
+    245.1,
+    105.2
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (14 cm long)",
+   "ms": 13.89,
+   "search_ms": 10.25,
+   "patch": 1068,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (15 cm long)",
+   "ms": 13.59,
+   "search_ms": 10.05,
+   "patch": 978,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (15 cm long)",
+   "ms": 13.64,
+   "search_ms": 10.16,
+   "patch": 1042,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.17,
+   "search_ms": 10.69,
+   "patch": 1098,
+   "length": 0.305,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:elbow",
+   "err_mm": [
+    382.1,
+    262.1,
+    95.0
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (16 cm long)",
+   "ms": 13.96,
+   "search_ms": 10.48,
+   "patch": 1058,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.02,
+   "search_ms": 10.55,
+   "patch": 1078,
+   "length": 0.261,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    431.3,
+    302.8,
+    111.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb found (16 cm long)",
+   "ms": 14.17,
+   "search_ms": 10.62,
+   "patch": 1050,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 14.54,
+   "search_ms": 10.82,
+   "patch": 1078,
+   "length": 0.263,
+   "first_hit_obj": "BIPED Heavy",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    431.3,
+    302.9,
+    112.2
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.48,
+   "search_ms": 35.75,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:hip",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.58,
+   "search_ms": 35.86,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.01,
+   "search_ms": 35.37,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.11,
+   "search_ms": 35.51,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.0,
+   "search_ms": 35.36,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.82,
+   "search_ms": 35.2,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 38.82,
+   "search_ms": 35.14,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.85,
+   "search_ms": 36.28,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:hip",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.31,
+   "search_ms": 35.38,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "thigh",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the patch grew over the whole mesh",
+   "ms": 39.15,
+   "search_ms": 35.48,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.25,
+   "search_ms": 5.46,
+   "patch": 484,
+   "length": 1.034,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "L:knee",
+   "hit_on_limb": false,
+   "root_nearest_ref": "L:hip",
+   "err_mm": [
+    184.0,
+    188.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 8.87,
+   "search_ms": 5.39,
+   "patch": 484,
+   "length": 1.045,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    10.1,
+    36.5
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 8.88,
+   "search_ms": 5.38,
+   "patch": 477,
+   "length": 1.018,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    35.8,
+    34.8
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 8.93,
+   "search_ms": 5.34,
+   "patch": 474,
+   "length": 1.001,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    53.1,
+    40.7
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 8.93,
+   "search_ms": 5.39,
+   "patch": 468,
+   "length": 1.007,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    58.0,
+    46.4
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.13,
+   "search_ms": 5.52,
+   "patch": 471,
+   "length": 1.018,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    36.9,
+    36.3
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.85,
+   "search_ms": 6.05,
+   "patch": 484,
+   "length": 1.034,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    19.1,
+    34.6
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.21,
+   "search_ms": 5.49,
+   "patch": 468,
+   "length": 1.007,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    58.0,
+    46.4
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.2,
+   "search_ms": 5.59,
+   "patch": 482,
+   "length": 1.024,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    29.6,
+    34.1
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "leg",
+   "aim": "shin",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 9.08,
+   "search_ms": 5.38,
+   "patch": 466,
+   "length": 0.983,
+   "first_hit_obj": "BIPED Heavy Trousers",
+   "first_hit_near": "R:knee",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:hip",
+   "err_mm": [
+    60.1,
+    39.6
+   ],
+   "wrong_limb": false,
+   "torso_like": true
+  }
+ ]
+}

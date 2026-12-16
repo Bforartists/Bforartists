@@ -1,0 +1,302 @@
+{
+ "tag": "rorders_undo",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "drops": [
+  {
+   "label": "01_spine",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": null,
+   "length": 0.65,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 10,
+     "parts": [
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Spine"
+   }
+  },
+  {
+   "label": "02_armL",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": "BIPED Light Rig:SOCK-shoulder.L",
+   "length": 0.69,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 23,
+     "parts": [
+      "Arm.L",
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Arm.L"
+   }
+  },
+  {
+   "label": "03_armR",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": "BIPED Light Rig:SOCK-shoulder.R",
+   "length": 0.69,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 36,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Arm.R"
+   }
+  },
+  {
+   "label": "04_legL",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": "BIPED Light Rig:SOCK-hip.L",
+   "length": 1.0,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 57,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Leg.L",
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Leg.L"
+   }
+  },
+  {
+   "label": "07_legR_in_pose_mode",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": "BIPED Light Rig:SOCK-hip.R",
+   "length": 1.0,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 57,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Leg.R",
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Leg.R"
+   }
+  }
+ ],
+ "undo_history": [
+  [
+   "built 4 parts",
+   [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 57,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Leg.L",
+      "Spine"
+     ]
+    }
+   ],
+   20
+  ],
+  [
+   "ctrl+z #1",
+   [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 36,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Spine"
+     ]
+    }
+   ],
+   14
+  ],
+  [
+   "ctrl+z #2",
+   [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 23,
+     "parts": [
+      "Arm.L",
+      "Spine"
+     ]
+    }
+   ],
+   9
+  ],
+  [
+   "ctrl+shift+z #1",
+   [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 36,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Spine"
+     ]
+    }
+   ],
+   14
+  ],
+  [
+   "ctrl+shift+z #2",
+   [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 57,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Leg.L",
+      "Spine"
+     ]
+    }
+   ],
+   20
+  ]
+ ],
+ "remove_last": [
+  {
+   "poll": true,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 36,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Spine"
+     ]
+    }
+   ]
+  },
+  {
+   "poll": false,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 36,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Spine"
+     ]
+    }
+   ]
+  }
+ ],
+ "undo_after_remove": [
+  {
+   "name": "BIPED Light Rig",
+   "bones": 36,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Spine"
+   ]
+  }
+ ],
+ "pose_mode_drop": {
+  "mode_after": "POSE",
+  "rec": {
+   "label": "07_legR_in_pose_mode",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": "BIPED Light Rig:SOCK-hip.R",
+   "length": 1.0,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 57,
+     "parts": [
+      "Arm.L",
+      "Arm.R",
+      "Leg.R",
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Leg.R"
+   }
+  }
+ },
+ "final": [
+  {
+   "name": "BIPED Light Rig",
+   "bones": 57,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Leg.R",
+    "Spine"
+   ]
+  }
+ ],
+ "elapsed_s": 28.7,
+ "all_ok": true
+}

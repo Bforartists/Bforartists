@@ -1,0 +1,313 @@
+{
+ "subject": "male",
+ "steps": [
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "trunk",
+   "target": "GEO-body_male_stylized",
+   "search_ms": 67.3,
+   "socket": null,
+   "attach": null,
+   "built": true,
+   "build_ms": 342.7,
+   "bones": 10,
+   "bind": "around the part: 6103 of 12502 vertices",
+   "attach_text": "new armature",
+   "joints": {
+    "pelvis": [
+     -2.6,
+     0.091,
+     0.861
+    ],
+    "spine_1": [
+     -2.6,
+     0.075,
+     0.991
+    ],
+    "spine_2": [
+     -2.6,
+     0.071,
+     1.139
+    ],
+    "chest": [
+     -2.6,
+     0.1,
+     1.303
+    ],
+    "neck_base": [
+     -2.6,
+     0.093,
+     1.45
+    ]
+   }
+  },
+  {
+   "label": "arm.L",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_male_stylized",
+   "search_ms": 19.2,
+   "socket": "GEO-body_male_stylized Rig:SOCK-shoulder.L",
+   "attach": null,
+   "built": true,
+   "build_ms": 418.4,
+   "bones": 13,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_male_stylized Rig:SOCK-shoulder.L",
+   "joints": {
+    "shoulder": [
+     -2.397,
+     0.114,
+     1.35
+    ],
+    "elbow": [
+     -2.268,
+     0.137,
+     1.121
+    ],
+    "wrist": [
+     -2.197,
+     0.1,
+     0.917
+    ],
+    "hand_tip": [
+     -2.2,
+     0.084,
+     0.731
+    ]
+   }
+  },
+  {
+   "label": "arm.R",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_male_stylized",
+   "search_ms": 16.8,
+   "socket": "GEO-body_male_stylized Rig:SOCK-shoulder.R",
+   "attach": null,
+   "built": true,
+   "build_ms": 473.4,
+   "bones": 13,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_male_stylized Rig:SOCK-shoulder.R",
+   "joints": {
+    "shoulder": [
+     -2.803,
+     0.114,
+     1.35
+    ],
+    "elbow": [
+     -2.932,
+     0.137,
+     1.121
+    ],
+    "wrist": [
+     -3.003,
+     0.1,
+     0.917
+    ],
+    "hand_tip": [
+     -3.0,
+     0.084,
+     0.731
+    ]
+   }
+  },
+  {
+   "label": "leg.L",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_male_stylized",
+   "search_ms": 15.3,
+   "socket": "GEO-body_male_stylized Rig:SOCK-hip.L",
+   "attach": null,
+   "built": true,
+   "build_ms": 560.6,
+   "bones": 21,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_male_stylized Rig:SOCK-hip.L",
+   "joints": {
+    "hip": [
+     -2.533,
+     0.095,
+     0.861
+    ],
+    "knee": [
+     -2.514,
+     0.093,
+     0.486
+    ],
+    "ankle": [
+     -2.496,
+     0.099,
+     0.059
+    ],
+    "toe_tip": [
+     -2.489,
+     -0.073,
+     0.017
+    ]
+   }
+  },
+  {
+   "label": "leg.R",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_male_stylized",
+   "search_ms": 13.6,
+   "socket": "GEO-body_male_stylized Rig:SOCK-hip.R",
+   "attach": null,
+   "built": true,
+   "build_ms": 646.3,
+   "bones": 21,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_male_stylized Rig:SOCK-hip.R",
+   "joints": {
+    "hip": [
+     -2.652,
+     0.087,
+     0.861
+    ],
+    "knee": [
+     -2.685,
+     0.093,
+     0.486
+    ],
+    "ankle": [
+     -2.703,
+     0.1,
+     0.061
+    ],
+    "toe_tip": [
+     -2.711,
+     -0.073,
+     0.017
+    ]
+   }
+  }
+ ],
+ "rig_after_spine": true,
+ "sockets": {
+  "SOCK-shoulder.L": [
+   -2.397,
+   0.114,
+   1.35
+  ],
+  "SOCK-shoulder.R": [
+   -2.803,
+   0.114,
+   1.35
+  ],
+  "SOCK-neck": [
+   -2.6,
+   0.093,
+   1.45
+  ],
+  "SOCK-hip.L": [
+   -2.533,
+   0.095,
+   0.861
+  ],
+  "SOCK-hip.R": [
+   -2.652,
+   0.087,
+   0.861
+  ]
+ },
+ "armatures": [
+  "GEO-body_male_stylized Rig"
+ ],
+ "validate": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R",
+   "Spine"
+  ],
+  "controls": 24
+ },
+ "bones": 78,
+ "armature_modifiers_on_mesh": [
+  [
+   "Armature",
+   "GEO-body_male_stylized Rig"
+  ]
+ ],
+ "pose": [
+  {
+   "label": "ik_hand.L",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1445,
+   "near_moved_over_5mm": 1438,
+   "near_max_mm": 219.4,
+   "far_vertices": 9105,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "ik_foot.L",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1645,
+   "near_moved_over_5mm": 1643,
+   "near_max_mm": 281.8,
+   "far_vertices": 7666,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "ik_hand.R",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1445,
+   "near_moved_over_5mm": 1438,
+   "near_max_mm": 219.4,
+   "far_vertices": 9105,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "ik_foot.R",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1614,
+   "near_moved_over_5mm": 1614,
+   "near_max_mm": 213.9,
+   "far_vertices": 7688,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "spine_1 turn",
+   "legs_below_z": 0.7,
+   "legs_vertices": 3810,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1382,
+   "near_moved_over_5mm": 1380,
+   "near_max_mm": 199.7,
+   "far_vertices": 3220,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  }
+ ],
+ "saved": "m4_male",
+ "text_blocks": 0
+}

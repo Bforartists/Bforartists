@@ -1,0 +1,20 @@
+{
+ "case": "parent_restore",
+ "args": [
+  "parent_restore"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "parent_after_build": "BIPED Light Rig",
+ "remove": "removed",
+ "parent_after_remove": null,
+ "world_moved_mm": 0.0,
+ "follows_holder_after_remove": 0.0,
+ "new_objects": [],
+ "objects_after": [
+  "BIPED Light",
+  "Holder"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

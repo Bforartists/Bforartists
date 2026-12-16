@@ -1,0 +1,29 @@
+{
+ "tag": "r9",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "wheel_f": {
+   "started": "doubtful",
+   "root0": [
+    4.643,
+    7.999,
+    1.41
+   ],
+   "variant0": "arm",
+   "variant1": "chain2",
+   "joints1": 5,
+   "flip": true,
+   "root_end2": "flipped",
+   "root2": [
+    5.38,
+    7.997,
+    1.405
+   ],
+   "flip_property_after_drop": false
+  }
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 11.1,
+ "all_ok": true
+}

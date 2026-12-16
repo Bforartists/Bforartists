@@ -1,0 +1,12 @@
+{
+ "code": "7178_drop_part",
+ "lookup": {
+  "viewport centre": "viewport",
+  "over the asset shelf": "viewport",
+  "over the shelf header": "viewport",
+  "over the sidebar": "viewport",
+  "over the toolbar": "viewport",
+  "over the header": "viewport",
+  "outside the area": "none"
+ }
+}

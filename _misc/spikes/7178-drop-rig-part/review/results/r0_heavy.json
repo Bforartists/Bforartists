@@ -1,0 +1,90 @@
+{
+ "file": "mesh__biped_heavy.blend",
+ "objects": [
+  {
+   "name": "BIPED Heavy",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    6.5,
+    0.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [
+    "SUBSURF"
+   ],
+   "parent": null,
+   "verts_base": 4466,
+   "verts_eval": 4466
+  },
+  {
+   "name": "BIPED Heavy Hair",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    6.5,
+    0.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "parent": "BIPED Heavy",
+   "verts_base": 139,
+   "verts_eval": 278
+  },
+  {
+   "name": "BIPED Heavy Shirt",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    6.5,
+    0.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "parent": "BIPED Heavy",
+   "verts_base": 618,
+   "verts_eval": 1236
+  },
+  {
+   "name": "BIPED Heavy Shoes",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    6.5,
+    0.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "parent": "BIPED Heavy",
+   "verts_base": 498,
+   "verts_eval": 996
+  },
+  {
+   "name": "BIPED Heavy Trousers",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    6.5,
+    0.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [
+    "SOLIDIFY"
+   ],
+   "parent": "BIPED Heavy",
+   "verts_base": 667,
+   "verts_eval": 1334
+  }
+ ]
+}

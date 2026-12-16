@@ -1,0 +1,36 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "sculpt3k_arm.blend",
+ "texts": 0,
+ "objects": [
+  "Arm Rig",
+  "Camera",
+  "Mirrored skin modifier mesh.001__0.001",
+  "Mirrored skin modifier mesh__0.001"
+ ],
+ "armatures": [
+  {
+   "name": "Arm Rig",
+   "version": 1,
+   "parts": [
+    [
+     "Arm.L",
+     "arm"
+    ]
+   ],
+   "bones": 14,
+   "ids": 10,
+   "ids_unique": true,
+   "controls": 5,
+   "controls_with_known_part": 5,
+   "sockets": [
+    [
+     "DEF-hand.L",
+     "digit_root"
+    ]
+   ],
+   "constraints": 10,
+   "drivers": 3
+  }
+ ]
+}

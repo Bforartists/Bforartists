@@ -1,0 +1,17 @@
+{
+ "case": "fail",
+ "args": [
+  "fail"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "raised": "AssertionError: missing landmark root for part chain2",
+ "mode_after": "OBJECT",
+ "armatures_after": [],
+ "new_objects": [],
+ "objects_after": [
+  "BIPED Light"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

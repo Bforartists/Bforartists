@@ -1,0 +1,99 @@
+{
+ "tag": "l3_apose",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "aim inside the viewport",
+   "ok": true,
+   "px": [
+    543.852783203125,
+    510.8879699707031
+   ]
+  },
+  {
+   "name": "drop operator invoked",
+   "ok": true,
+   "invokes": [
+    {
+     "type": "LEFTMOUSE",
+     "value": "PRESS",
+     "context_asset": false,
+     "library_type": "CUSTOM",
+     "library_id": "Rig Kit Parts",
+     "relative_id": "parts.blend\\Object\\Part Arm",
+     "mouse": [
+      48,
+      99
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mid-drag screenshot shows the patch highlight and ghost (green pixels)",
+   "ok": true,
+   "green_ready": 240,
+   "green_mid": 1238
+  },
+  {
+   "name": "part asset object not in scene",
+   "ok": true,
+   "new": [
+    "GEO-body_female_stylized Rig"
+   ]
+  },
+  {
+   "name": "an armature was built",
+   "ok": true,
+   "new": [
+    "GEO-body_female_stylized Rig"
+   ]
+  },
+  {
+   "name": "the built armature is drawn in front and is the active selected object",
+   "ok": true,
+   "show_in_front": true
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true,
+   "handles": 0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.8202006816864014
+  }
+ },
+ "aim_px": [
+  543.852783203125,
+  510.8879699707031
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "state_mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "ms": 7.3683999999047955,
+  "patch": 1469,
+  "length": 0.5846256238082511,
+  "root": "body"
+ },
+ "new_objects": [
+  "GEO-body_female_stylized Rig"
+ ],
+ "joint_err_mm": {
+  ".L": {
+   "shoulder": 9.9,
+   "elbow": 11.5,
+   "wrist": 12.9
+  }
+ },
+ "bones": 14,
+ "elapsed_s": 10.5,
+ "all_ok": true
+}

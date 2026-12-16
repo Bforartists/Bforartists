@@ -1,0 +1,150 @@
+{
+ "tag": "l5",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "first arm built on the stand",
+   "ok": true,
+   "before": 17,
+   "after": 30
+  },
+  {
+   "name": "the first arm brought a wrist socket",
+   "ok": true,
+   "sockets": [
+    [
+     "Arm:spine_3",
+     "limb_root",
+     [
+      4.305,
+      8.0,
+      1.415
+     ]
+    ],
+    [
+     "Arm:DEF-hand.R",
+     "digit_root",
+     [
+      3.807,
+      7.987,
+      1.409
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "second part built",
+   "ok": true,
+   "new": 13,
+   "names": [
+    "DEF-forearm.R.001",
+    "DEF-forearm.twist.R.001",
+    "DEF-hand.R.001",
+    "DEF-upper_arm.R.001",
+    "DEF-upper_arm.twist.R.001",
+    "fk_forearm.R.001"
+   ]
+  },
+  {
+   "name": "second part's root bones are parented to the wrist socket bone",
+   "ok": true,
+   "socket_bone": "DEF-hand.R",
+   "roots": [
+    "DEF-upper_arm.R.001",
+    "fk_upper_arm.R.001",
+    "ik_upper_arm.R.001"
+   ]
+  },
+  {
+   "name": "click invoked the operator",
+   "ok": true,
+   "invokes": [
+    {
+     "type": "LEFTMOUSE",
+     "value": "RELEASE",
+     "context_asset": false,
+     "library_type": "CUSTOM",
+     "library_id": "Rig Kit Parts",
+     "relative_id": "parts.blend\\Object\\Part Arm",
+     "mouse": [
+      42,
+      87
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the next click built the part",
+   "ok": true,
+   "before": 43,
+   "after": 56
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true,
+   "handles": 0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "sockets_after_first": [
+  [
+   "Arm:spine_3",
+   "limb_root",
+   [
+    4.305,
+    8.0,
+    1.415
+   ]
+  ],
+  [
+   "Arm:DEF-hand.R",
+   "digit_root",
+   [
+    3.807,
+    7.987,
+    1.409
+   ]
+  ]
+ ],
+ "wrist_socket_px": [
+  335.4230041503906,
+  539.7405090332031
+ ],
+ "state_mid_drag2": {
+  "kind": "ok",
+  "socket": "Arm:DEF-hand.R",
+  "reason": ""
+ },
+ "click_invokes": [
+  {
+   "type": "LEFTMOUSE",
+   "value": "RELEASE",
+   "context_asset": false,
+   "library_type": "CUSTOM",
+   "library_id": "Rig Kit Parts",
+   "relative_id": "parts.blend\\Object\\Part Arm",
+   "mouse": [
+    42,
+    87
+   ]
+  }
+ ],
+ "state_click_mode": {
+  "kind": "ok",
+  "socket_index": 0
+ },
+ "elapsed_s": 17.7,
+ "all_ok": true
+}

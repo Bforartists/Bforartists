@@ -1,0 +1,2289 @@
+{
+ "subject": "male",
+ "summary": {
+  "arm/shoulder": {
+   "drops": 20,
+   "found": 5,
+   "wrong_green": 4,
+   "on_limb": 8,
+   "on_limb_found": 2,
+   "on_limb_wrong": 1,
+   "median_root_mm": 34.3,
+   "max_root_mm": 34.3,
+   "median_mid_mm": 28.2,
+   "max_mid_mm": 28.2,
+   "median_end_mm": 30.9,
+   "max_end_mm": 30.9,
+   "ms_median": 87.1,
+   "ms_max": 101.4
+  },
+  "arm/upper_arm": {
+   "drops": 20,
+   "found": 17,
+   "wrong_green": 0,
+   "on_limb": 17,
+   "on_limb_found": 17,
+   "on_limb_wrong": 0,
+   "median_root_mm": 25.9,
+   "max_root_mm": 34.9,
+   "median_mid_mm": 32.9,
+   "max_mid_mm": 32.9,
+   "median_end_mm": 36.4,
+   "max_end_mm": 38.3,
+   "ms_median": 25.2,
+   "ms_max": 99.6
+  },
+  "arm/forearm": {
+   "drops": 20,
+   "found": 19,
+   "wrong_green": 0,
+   "on_limb": 19,
+   "on_limb_found": 19,
+   "on_limb_wrong": 0,
+   "median_root_mm": 52.0,
+   "max_root_mm": 63.1,
+   "median_mid_mm": 34.8,
+   "max_mid_mm": 42.2,
+   "median_end_mm": 48.0,
+   "max_end_mm": 52.5,
+   "ms_median": 24.8,
+   "ms_max": 101.1
+  },
+  "arm/hand": {
+   "drops": 20,
+   "found": 20,
+   "wrong_green": 20,
+   "on_limb": 19,
+   "on_limb_found": 19,
+   "on_limb_wrong": 19,
+   "ms_median": 19.6,
+   "ms_max": 21.2
+  },
+  "reasons_not_found": {
+   "no limb here: the surface under the cursor is open or thicke": 5,
+   "too long for a limb (163 cm)": 8,
+   "too long for a limb (170 cm)": 1,
+   "too long for a limb (167 cm)": 1,
+   "too long for a limb (169 cm)": 1,
+   "too long for a limb (166 cm)": 2,
+   "too long for a limb (208 cm)": 1
+  },
+  "wrong_green_examples": [
+   {
+    "aim": "shoulder",
+    "side": "L",
+    "dir": [
+     0.73,
+     -0.68,
+     0.0
+    ],
+    "err": [
+     263.5,
+     264.5,
+     48.9
+    ],
+    "root_near": "R:shoulder",
+    "length": 0.981,
+    "patch": 2050
+   },
+   {
+    "aim": "shoulder",
+    "side": "L",
+    "dir": [
+     0.23,
+     -0.73,
+     0.64
+    ],
+    "err": [
+     257.8,
+     311.0,
+     55.1
+    ],
+    "root_near": "R:shoulder",
+    "length": 0.999,
+    "patch": 2260
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     0.96,
+     0.3,
+     0.0
+    ],
+    "err": [
+     397.1,
+     305.2,
+     138.1
+    ],
+    "root_near": "L:wrist",
+    "length": 0.311,
+    "patch": 840
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     0.22,
+     0.98,
+     0.0
+    ],
+    "err": [
+     391.3,
+     299.7,
+     140.4
+    ],
+    "root_near": "L:wrist",
+    "length": 0.323,
+    "patch": 851
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.73,
+     0.68,
+     0.0
+    ],
+    "err": [
+     396.0,
+     305.6,
+     134.8
+    ],
+    "root_near": "L:wrist",
+    "length": 0.303,
+    "patch": 848
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.96,
+     -0.3,
+     0.0
+    ],
+    "err": [
+     394.5,
+     305.0,
+     139.0
+    ],
+    "root_near": "L:wrist",
+    "length": 0.312,
+    "patch": 847
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.22,
+     -0.98,
+     0.0
+    ],
+    "err": [
+     397.8,
+     262.8,
+     150.5
+    ],
+    "root_near": "L:wrist",
+    "length": 0.321,
+    "patch": 849
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     0.73,
+     -0.68,
+     0.0
+    ],
+    "err": [
+     414.0,
+     312.3,
+     145.8
+    ],
+    "root_near": "L:wrist",
+    "length": 0.302,
+    "patch": 816
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.23,
+     0.73,
+     0.64
+    ],
+    "err": [
+     286.0,
+     189.4,
+     107.4
+    ],
+    "root_near": "L:elbow",
+    "length": 0.417,
+    "patch": 971
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     0.23,
+     -0.73,
+     0.64
+    ],
+    "err": [
+     369.1,
+     242.4,
+     131.8
+    ],
+    "root_near": "L:wrist",
+    "length": 0.336,
+    "patch": 881
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     -0.23,
+     0.73,
+     -0.64
+    ],
+    "err": [
+     425.4,
+     302.1,
+     144.0
+    ],
+    "root_near": "L:wrist",
+    "length": 0.276,
+    "patch": 817
+   },
+   {
+    "aim": "hand",
+    "side": "L",
+    "dir": [
+     0.23,
+     -0.73,
+     -0.64
+    ],
+    "err": [
+     471.2,
+     305.8,
+     157.1
+    ],
+    "root_near": "L:wrist",
+    "length": 0.234,
+    "patch": 726
+   }
+  ],
+  "same_seed_spread_check": "not repeated (view independence is by construction)"
+ },
+ "rows": [
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "ms": 18.52,
+   "search_ms": 4.19,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 99.05,
+   "search_ms": 88.69,
+   "patch": 8350,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (170 cm)",
+   "ms": 100.05,
+   "search_ms": 90.11,
+   "patch": 8321,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 101.13,
+   "search_ms": 90.75,
+   "patch": 8325,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (167 cm)",
+   "ms": 99.16,
+   "search_ms": 88.95,
+   "patch": 8331,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 33.98,
+   "search_ms": 24.03,
+   "patch": 2050,
+   "length": 0.981,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    263.5,
+    264.5,
+    48.9
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "ms": 10.0,
+   "search_ms": 0.1,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 37.31,
+   "search_ms": 27.16,
+   "patch": 2260,
+   "length": 0.999,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    257.8,
+    311.0,
+    55.1
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 101.38,
+   "search_ms": 91.12,
+   "patch": 8344,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.32,
+   "search_ms": 15.08,
+   "patch": 1407,
+   "length": 0.703,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    34.3,
+    28.2,
+    30.9
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.73,
+   "search_ms": 14.77,
+   "patch": 1370,
+   "length": 0.681,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    26.8,
+    32.9,
+    34.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.15,
+   "search_ms": 15.19,
+   "patch": 1366,
+   "length": 0.687,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    26.8,
+    32.9,
+    38.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.2,
+   "search_ms": 14.75,
+   "patch": 1376,
+   "length": 0.691,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    23.5,
+    29.9,
+    35.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "ms": 10.0,
+   "search_ms": 0.09,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.58,
+   "search_ms": 14.72,
+   "patch": 1377,
+   "length": 0.688,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    24.5,
+    32.9,
+    35.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.93,
+   "search_ms": 14.8,
+   "patch": 1379,
+   "length": 0.686,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    25.9,
+    32.9,
+    36.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.36,
+   "search_ms": 15.16,
+   "patch": 1370,
+   "length": 0.69,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    25.1,
+    31.9,
+    37.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 26.12,
+   "search_ms": 15.88,
+   "patch": 1385,
+   "length": 0.691,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    23.8,
+    32.9,
+    35.2
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.8,
+   "search_ms": 14.9,
+   "patch": 1369,
+   "length": 0.686,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    26.6,
+    30.8,
+    36.9
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.33,
+   "search_ms": 15.03,
+   "patch": 1371,
+   "length": 0.684,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    26.8,
+    32.9,
+    36.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.83,
+   "search_ms": 14.66,
+   "patch": 1335,
+   "length": 0.652,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    56.6,
+    38.3,
+    45.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.04,
+   "search_ms": 14.74,
+   "patch": 1339,
+   "length": 0.672,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    47.7,
+    34.2,
+    50.9
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.99,
+   "search_ms": 14.49,
+   "patch": 1341,
+   "length": 0.665,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    46.1,
+    34.2,
+    43.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 101.13,
+   "search_ms": 90.94,
+   "patch": 8344,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.78,
+   "search_ms": 14.94,
+   "patch": 1339,
+   "length": 0.669,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    50.5,
+    34.8,
+    51.6
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.75,
+   "search_ms": 14.31,
+   "patch": 1330,
+   "length": 0.643,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    61.5,
+    36.4,
+    44.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.13,
+   "search_ms": 14.75,
+   "patch": 1350,
+   "length": 0.674,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    42.2,
+    34.2,
+    46.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.0,
+   "search_ms": 14.65,
+   "patch": 1343,
+   "length": 0.656,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    48.8,
+    34.8,
+    40.6
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.37,
+   "search_ms": 14.31,
+   "patch": 1334,
+   "length": 0.656,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    54.7,
+    35.9,
+    46.6
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.44,
+   "search_ms": 14.5,
+   "patch": 1326,
+   "length": 0.653,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    61.9,
+    37.4,
+    52.2
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.63,
+   "search_ms": 9.42,
+   "patch": 840,
+   "length": 0.311,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    397.1,
+    305.2,
+    138.1
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.39,
+   "search_ms": 9.43,
+   "patch": 851,
+   "length": 0.323,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    391.3,
+    299.7,
+    140.4
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.56,
+   "search_ms": 9.55,
+   "patch": 848,
+   "length": 0.303,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    396.0,
+    305.6,
+    134.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.65,
+   "search_ms": 9.53,
+   "patch": 847,
+   "length": 0.312,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    394.5,
+    305.0,
+    139.0
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.34,
+   "search_ms": 9.52,
+   "patch": 849,
+   "length": 0.321,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": false,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    397.8,
+    262.8,
+    150.5
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.55,
+   "search_ms": 9.38,
+   "patch": 816,
+   "length": 0.302,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    414.0,
+    312.3,
+    145.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 20.99,
+   "search_ms": 10.88,
+   "patch": 971,
+   "length": 0.417,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:elbow",
+   "err_mm": [
+    286.0,
+    189.4,
+    107.4
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 20.65,
+   "search_ms": 10.4,
+   "patch": 881,
+   "length": 0.336,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    369.1,
+    242.4,
+    131.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.25,
+   "search_ms": 9.18,
+   "patch": 817,
+   "length": 0.276,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    425.4,
+    302.1,
+    144.0
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "L",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 18.21,
+   "search_ms": 8.2,
+   "patch": 726,
+   "length": 0.234,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:wrist",
+   "err_mm": [
+    471.2,
+    305.8,
+    157.1
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 98.67,
+   "search_ms": 88.64,
+   "patch": 8339,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "L:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (169 cm)",
+   "ms": 97.46,
+   "search_ms": 87.38,
+   "patch": 8214,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 33.39,
+   "search_ms": 23.24,
+   "patch": 2008,
+   "length": 1.031,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    267.8,
+    317.3,
+    60.6
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "ms": 10.24,
+   "search_ms": 0.11,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (166 cm)",
+   "ms": 100.44,
+   "search_ms": 88.72,
+   "patch": 8326,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (166 cm)",
+   "ms": 100.05,
+   "search_ms": 89.73,
+   "patch": 8338,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 96.46,
+   "search_ms": 86.22,
+   "patch": 8152,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 36.01,
+   "search_ms": 26.1,
+   "patch": 2227,
+   "length": 1.013,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false,
+   "root_nearest_ref": "L:shoulder",
+   "err_mm": [
+    258.2,
+    313.6,
+    59.1
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (208 cm)",
+   "ms": 77.65,
+   "search_ms": 66.6,
+   "patch": 6032,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "shoulder",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "doubtful",
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "ms": 10.9,
+   "search_ms": 0.11,
+   "patch": 0,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 99.58,
+   "search_ms": 89.21,
+   "patch": 8338,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.15,
+   "search_ms": 14.97,
+   "patch": 1374,
+   "length": 0.687,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    25.9,
+    31.9,
+    36.8
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.41,
+   "search_ms": 15.06,
+   "patch": 1372,
+   "length": 0.683,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    26.8,
+    32.9,
+    35.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.36,
+   "search_ms": 14.93,
+   "patch": 1370,
+   "length": 0.681,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    26.8,
+    32.9,
+    34.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.5,
+   "search_ms": 15.0,
+   "patch": 1372,
+   "length": 0.688,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    25.9,
+    32.9,
+    37.9
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "doubtful",
+   "reason": "too long for a limb (163 cm)",
+   "ms": 99.63,
+   "search_ms": 89.48,
+   "patch": 8330,
+   "length": 0.0,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.62,
+   "search_ms": 14.53,
+   "patch": 1379,
+   "length": 0.687,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    25.6,
+    31.9,
+    36.4
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.2,
+   "search_ms": 15.19,
+   "patch": 1405,
+   "length": 0.711,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:shoulder",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    34.9,
+    27.5,
+    31.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.46,
+   "search_ms": 15.4,
+   "patch": 1370,
+   "length": 0.684,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    27.5,
+    32.9,
+    37.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "upper_arm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.88,
+   "search_ms": 14.78,
+   "patch": 1369,
+   "length": 0.685,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    25.0,
+    30.8,
+    34.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.31,
+   "search_ms": 14.2,
+   "patch": 1340,
+   "length": 0.663,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    47.1,
+    34.2,
+    44.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.47,
+   "search_ms": 14.26,
+   "patch": 1344,
+   "length": 0.67,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    46.4,
+    34.2,
+    48.0
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.67,
+   "search_ms": 14.58,
+   "patch": 1345,
+   "length": 0.666,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    52.8,
+    35.7,
+    51.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.69,
+   "search_ms": 14.46,
+   "patch": 1330,
+   "length": 0.643,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    61.4,
+    36.6,
+    44.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.1,
+   "search_ms": 14.44,
+   "patch": 1342,
+   "length": 0.664,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    55.0,
+    35.3,
+    52.5
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.83,
+   "search_ms": 14.38,
+   "patch": 1339,
+   "length": 0.663,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    52.0,
+    35.0,
+    49.2
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 25.46,
+   "search_ms": 14.42,
+   "patch": 1353,
+   "length": 0.674,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    45.3,
+    34.2,
+    49.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.61,
+   "search_ms": 14.4,
+   "patch": 1338,
+   "length": 0.669,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:elbow",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    50.5,
+    34.8,
+    51.7
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 24.5,
+   "search_ms": 14.27,
+   "patch": 1330,
+   "length": 0.648,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    62.3,
+    42.2,
+    49.1
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "forearm",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 23.86,
+   "search_ms": 13.91,
+   "patch": 1329,
+   "length": 0.645,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:shoulder",
+   "err_mm": [
+    63.1,
+    16.1,
+    47.3
+   ],
+   "wrong_limb": false,
+   "torso_like": false
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.96,
+    0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.55,
+   "search_ms": 9.39,
+   "patch": 840,
+   "length": 0.307,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    399.1,
+    307.5,
+    139.9
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.22,
+    0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.45,
+   "search_ms": 9.4,
+   "patch": 867,
+   "length": 0.315,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    393.3,
+    301.9,
+    140.3
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.73,
+    0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.26,
+   "search_ms": 9.43,
+   "patch": 847,
+   "length": 0.318,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    388.8,
+    299.9,
+    136.2
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.96,
+    -0.3,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.63,
+   "search_ms": 9.37,
+   "patch": 842,
+   "length": 0.311,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    396.1,
+    300.3,
+    136.6
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.22,
+    -0.98,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.61,
+   "search_ms": 9.39,
+   "patch": 833,
+   "length": 0.3,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    403.2,
+    309.0,
+    140.0
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.73,
+    -0.68,
+    0.0
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.95,
+   "search_ms": 9.68,
+   "patch": 842,
+   "length": 0.304,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    398.2,
+    308.4,
+    137.3
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 21.21,
+   "search_ms": 11.02,
+   "patch": 993,
+   "length": 0.444,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:elbow",
+   "err_mm": [
+    262.5,
+    175.5,
+    102.0
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 20.1,
+   "search_ms": 9.9,
+   "patch": 909,
+   "length": 0.353,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:wrist",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:elbow",
+   "err_mm": [
+    355.0,
+    235.3,
+    130.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    -0.23,
+    0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.41,
+   "search_ms": 9.0,
+   "patch": 787,
+   "length": 0.269,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    431.1,
+    309.9,
+    144.3
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  },
+  {
+   "side": "R",
+   "limb": "arm",
+   "aim": "hand",
+   "dir": [
+    0.23,
+    -0.73,
+    -0.64
+   ],
+   "kind": "ok",
+   "reason": "",
+   "ms": 19.43,
+   "search_ms": 9.18,
+   "patch": 786,
+   "length": 0.284,
+   "first_hit_obj": "GEO-body_male_stylized",
+   "first_hit_near": "R:hand_tip",
+   "hit_on_limb": true,
+   "root_nearest_ref": "R:wrist",
+   "err_mm": [
+    434.4,
+    327.2,
+    156.8
+   ],
+   "wrong_limb": true,
+   "torso_like": true
+  }
+ ]
+}

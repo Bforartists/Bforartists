@@ -1,0 +1,48 @@
+{
+ "tag": "rereg",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "before: drag started",
+   "ok": true
+  },
+  {
+   "name": "tile listed after re-register (dot colours)",
+   "ok": true,
+   "dots": [
+    34,
+    73,
+    39
+   ]
+  },
+  {
+   "name": "drag started after re-register",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "libraries": [
+  [
+   "User Library",
+   "<user assets folder>"
+  ],
+  [
+   "Rig Kit Parts",
+   "<work>\\7178_drop_part_v3\\bfa_rigging"
+  ]
+ ],
+ "elapsed_s": 15.3,
+ "all_ok": true
+}

@@ -1,0 +1,47 @@
+{
+ "tag": "r9",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "wheel_f": {
+   "started": "ok",
+   "root0": [
+    4.643,
+    -0.001,
+    1.41
+   ],
+   "variant0": "arm",
+   "variant1": "chain2",
+   "joints1": 5,
+   "flip": true,
+   "root_end2": "flipped",
+   "root2": [
+    5.38,
+    -0.003,
+    1.405
+   ],
+   "built_after_flip": {
+    "DEF-upper_arm.L": [
+     5.38,
+     -0.003,
+     1.405
+    ],
+    "DEF-forearm.L": [
+     5.095,
+     0.014,
+     1.408
+    ],
+    "DEF-hand.L": [
+     4.851,
+     0.005,
+     1.41
+    ]
+   },
+   "flip_root_vs_wrist_ref_mm": 180.0,
+   "flip_property_after_drop": true
+  }
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 10.6,
+ "all_ok": true
+}

@@ -1,0 +1,797 @@
+{
+ "198k": {
+  "vertices": 198122,
+  "cache_first_ms": 200.8,
+  "proxy": {
+   "verts": 6768,
+   "ms": 128.4,
+   "ms_remesh": 86.4,
+   "ms_snap": 41.4
+  },
+  "found": 12,
+  "n": 12,
+  "search_ms_median": 28.7,
+  "search_ms_max": 69.3,
+  "lengths": [
+   2.024,
+   2.028,
+   2.031,
+   2.05,
+   2.051,
+   2.053,
+   2.059
+  ],
+  "rows": [
+   {
+    "frac": 0.08,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 69.3,
+    "length": 2.05,
+    "joints": {
+     "shoulder": [
+      0.209,
+      -1.107,
+      0.702
+     ],
+     "elbow": [
+      0.458,
+      -1.29,
+      0.161
+     ],
+     "wrist": [
+      0.711,
+      -1.915,
+      -0.014
+     ],
+     "hand_tip": [
+      0.749,
+      -2.4,
+      0.144
+     ]
+    }
+   },
+   {
+    "frac": 0.08,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 32.0,
+    "length": 2.05,
+    "joints": {
+     "shoulder": [
+      0.209,
+      -1.107,
+      0.702
+     ],
+     "elbow": [
+      0.458,
+      -1.29,
+      0.161
+     ],
+     "wrist": [
+      0.711,
+      -1.915,
+      -0.014
+     ],
+     "hand_tip": [
+      0.749,
+      -2.4,
+      0.144
+     ]
+    }
+   },
+   {
+    "frac": 0.25,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 31.5,
+    "length": 2.05,
+    "joints": {
+     "shoulder": [
+      0.209,
+      -1.107,
+      0.702
+     ],
+     "elbow": [
+      0.458,
+      -1.29,
+      0.161
+     ],
+     "wrist": [
+      0.711,
+      -1.915,
+      -0.014
+     ],
+     "hand_tip": [
+      0.749,
+      -2.4,
+      0.144
+     ]
+    }
+   },
+   {
+    "frac": 0.25,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 31.7,
+    "length": 2.05,
+    "joints": {
+     "shoulder": [
+      0.209,
+      -1.107,
+      0.702
+     ],
+     "elbow": [
+      0.458,
+      -1.29,
+      0.161
+     ],
+     "wrist": [
+      0.711,
+      -1.915,
+      -0.014
+     ],
+     "hand_tip": [
+      0.749,
+      -2.4,
+      0.144
+     ]
+    }
+   },
+   {
+    "frac": 0.42,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 27.5,
+    "length": 2.028,
+    "joints": {
+     "shoulder": [
+      0.181,
+      -1.087,
+      0.757
+     ],
+     "elbow": [
+      0.469,
+      -1.31,
+      0.145
+     ],
+     "wrist": [
+      0.712,
+      -1.919,
+      -0.014
+     ],
+     "hand_tip": [
+      0.75,
+      -2.397,
+      0.145
+     ]
+    }
+   },
+   {
+    "frac": 0.42,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 27.6,
+    "length": 2.028,
+    "joints": {
+     "shoulder": [
+      0.181,
+      -1.087,
+      0.757
+     ],
+     "elbow": [
+      0.469,
+      -1.31,
+      0.145
+     ],
+     "wrist": [
+      0.713,
+      -1.919,
+      -0.014
+     ],
+     "hand_tip": [
+      0.75,
+      -2.397,
+      0.145
+     ]
+    }
+   },
+   {
+    "frac": 0.58,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 28.4,
+    "length": 2.051,
+    "joints": {
+     "shoulder": [
+      0.202,
+      -1.106,
+      0.727
+     ],
+     "elbow": [
+      0.462,
+      -1.298,
+      0.154
+     ],
+     "wrist": [
+      0.715,
+      -1.929,
+      -0.011
+     ],
+     "hand_tip": [
+      0.75,
+      -2.41,
+      0.161
+     ]
+    }
+   },
+   {
+    "frac": 0.58,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 28.0,
+    "length": 2.031,
+    "joints": {
+     "shoulder": [
+      0.193,
+      -1.098,
+      0.746
+     ],
+     "elbow": [
+      0.467,
+      -1.305,
+      0.149
+     ],
+     "wrist": [
+      0.711,
+      -1.917,
+      -0.015
+     ],
+     "hand_tip": [
+      0.75,
+      -2.396,
+      0.142
+     ]
+    }
+   },
+   {
+    "frac": 0.75,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 29.2,
+    "length": 2.059,
+    "joints": {
+     "shoulder": [
+      0.206,
+      -1.107,
+      0.711
+     ],
+     "elbow": [
+      0.458,
+      -1.291,
+      0.16
+     ],
+     "wrist": [
+      0.714,
+      -1.927,
+      -0.011
+     ],
+     "hand_tip": [
+      0.748,
+      -2.407,
+      0.159
+     ]
+    }
+   },
+   {
+    "frac": 0.75,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 27.8,
+    "length": 2.053,
+    "joints": {
+     "shoulder": [
+      0.203,
+      -1.105,
+      0.718
+     ],
+     "elbow": [
+      0.462,
+      -1.297,
+      0.156
+     ],
+     "wrist": [
+      0.715,
+      -1.929,
+      -0.011
+     ],
+     "hand_tip": [
+      0.75,
+      -2.41,
+      0.161
+     ]
+    }
+   },
+   {
+    "frac": 0.92,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 25.2,
+    "length": 2.024,
+    "joints": {
+     "shoulder": [
+      0.218,
+      -1.061,
+      0.744
+     ],
+     "elbow": [
+      0.467,
+      -1.303,
+      0.155
+     ],
+     "wrist": [
+      0.717,
+      -1.926,
+      -0.011
+     ],
+     "hand_tip": [
+      0.748,
+      -2.401,
+      0.152
+     ]
+    }
+   },
+   {
+    "frac": 0.92,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh.001__0.001",
+    "reason": "",
+    "ms": 28.7,
+    "length": 2.059,
+    "joints": {
+     "shoulder": [
+      0.203,
+      -1.108,
+      0.71
+     ],
+     "elbow": [
+      0.458,
+      -1.291,
+      0.16
+     ],
+     "wrist": [
+      0.714,
+      -1.928,
+      -0.012
+     ],
+     "hand_tip": [
+      0.748,
+      -2.407,
+      0.159
+     ]
+    }
+   }
+  ]
+ },
+ "3k_booleaned": {
+  "vertices": 2990,
+  "cache_first_ms": 56.4,
+  "proxy": {
+   "verts": 5844,
+   "ms": 22.1,
+   "ms_remesh": 9.7,
+   "ms_snap": 11.7
+  },
+  "found": 12,
+  "n": 12,
+  "search_ms_median": 23.6,
+  "search_ms_max": 27.3,
+  "lengths": [
+   1.992,
+   1.998,
+   2.0,
+   2.001,
+   2.004,
+   2.011,
+   2.012,
+   2.013
+  ],
+  "rows": [
+   {
+    "frac": 0.08,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 27.3,
+    "length": 1.992,
+    "joints": {
+     "shoulder": [
+      -0.752,
+      -1.064,
+      0.727
+     ],
+     "elbow": [
+      -0.461,
+      -1.303,
+      0.134
+     ],
+     "wrist": [
+      -0.206,
+      -1.946,
+      -0.006
+     ],
+     "hand_tip": [
+      -0.09,
+      -2.443,
+      0.029
+     ]
+    }
+   },
+   {
+    "frac": 0.08,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 22.4,
+    "length": 2.011,
+    "joints": {
+     "shoulder": [
+      -0.728,
+      -1.046,
+      0.731
+     ],
+     "elbow": [
+      -0.474,
+      -1.287,
+      0.151
+     ],
+     "wrist": [
+      -0.209,
+      -1.94,
+      -0.008
+     ],
+     "hand_tip": [
+      -0.087,
+      -2.444,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.25,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 23.6,
+    "length": 2.012,
+    "joints": {
+     "shoulder": [
+      -0.728,
+      -1.046,
+      0.731
+     ],
+     "elbow": [
+      -0.474,
+      -1.287,
+      0.151
+     ],
+     "wrist": [
+      -0.209,
+      -1.941,
+      -0.008
+     ],
+     "hand_tip": [
+      -0.087,
+      -2.444,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.25,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 23.2,
+    "length": 1.998,
+    "joints": {
+     "shoulder": [
+      -0.75,
+      -1.072,
+      0.733
+     ],
+     "elbow": [
+      -0.465,
+      -1.299,
+      0.136
+     ],
+     "wrist": [
+      -0.208,
+      -1.944,
+      -0.007
+     ],
+     "hand_tip": [
+      -0.087,
+      -2.444,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.42,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 23.5,
+    "length": 2.013,
+    "joints": {
+     "shoulder": [
+      -0.729,
+      -1.042,
+      0.739
+     ],
+     "elbow": [
+      -0.473,
+      -1.288,
+      0.15
+     ],
+     "wrist": [
+      -0.209,
+      -1.941,
+      -0.008
+     ],
+     "hand_tip": [
+      -0.087,
+      -2.444,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.42,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 22.7,
+    "length": 2.0,
+    "joints": {
+     "shoulder": [
+      -0.751,
+      -1.078,
+      0.734
+     ],
+     "elbow": [
+      -0.465,
+      -1.299,
+      0.136
+     ],
+     "wrist": [
+      -0.208,
+      -1.943,
+      -0.007
+     ],
+     "hand_tip": [
+      -0.087,
+      -2.444,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.58,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 23.2,
+    "length": 2.013,
+    "joints": {
+     "shoulder": [
+      -0.729,
+      -1.042,
+      0.739
+     ],
+     "elbow": [
+      -0.473,
+      -1.288,
+      0.15
+     ],
+     "wrist": [
+      -0.209,
+      -1.941,
+      -0.008
+     ],
+     "hand_tip": [
+      -0.087,
+      -2.444,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.58,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 23.2,
+    "length": 2.001,
+    "joints": {
+     "shoulder": [
+      -0.754,
+      -1.077,
+      0.735
+     ],
+     "elbow": [
+      -0.465,
+      -1.299,
+      0.136
+     ],
+     "wrist": [
+      -0.208,
+      -1.943,
+      -0.007
+     ],
+     "hand_tip": [
+      -0.087,
+      -2.444,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.75,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 26.4,
+    "length": 2.004,
+    "joints": {
+     "shoulder": [
+      -0.71,
+      -1.044,
+      0.731
+     ],
+     "elbow": [
+      -0.461,
+      -1.309,
+      0.133
+     ],
+     "wrist": [
+      -0.215,
+      -1.928,
+      -0.012
+     ],
+     "hand_tip": [
+      -0.092,
+      -2.432,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.75,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 27.2,
+    "length": 2.004,
+    "joints": {
+     "shoulder": [
+      -0.71,
+      -1.044,
+      0.731
+     ],
+     "elbow": [
+      -0.461,
+      -1.309,
+      0.133
+     ],
+     "wrist": [
+      -0.215,
+      -1.928,
+      -0.012
+     ],
+     "hand_tip": [
+      -0.092,
+      -2.432,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.92,
+    "view": "front",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 26.1,
+    "length": 2.004,
+    "joints": {
+     "shoulder": [
+      -0.71,
+      -1.044,
+      0.731
+     ],
+     "elbow": [
+      -0.461,
+      -1.309,
+      0.133
+     ],
+     "wrist": [
+      -0.215,
+      -1.928,
+      -0.012
+     ],
+     "hand_tip": [
+      -0.092,
+      -2.432,
+      0.034
+     ]
+    }
+   },
+   {
+    "frac": 0.92,
+    "view": "side",
+    "kind": "ok",
+    "target": "Mirrored skin modifier mesh__0.001",
+    "reason": "",
+    "ms": 26.7,
+    "length": 2.004,
+    "joints": {
+     "shoulder": [
+      -0.71,
+      -1.044,
+      0.731
+     ],
+     "elbow": [
+      -0.461,
+      -1.309,
+      0.133
+     ],
+     "wrist": [
+      -0.215,
+      -1.928,
+      -0.012
+     ],
+     "hand_tip": [
+      -0.092,
+      -2.432,
+      0.034
+     ]
+    }
+   }
+  ]
+ }
+}

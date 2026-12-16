@@ -1,0 +1,93 @@
+{
+ "tag": "r7sculpt",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "drops": {
+   "sculpt_front": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 530,
+    "length_m": 1.3923901391779028,
+    "root": "body",
+    "search_ms": 0.2814999998008716,
+    "mid_shot": "r7sculpt_opengl_sculpt_front_mid.png",
+    "target_px": [
+     544.9864501953125,
+     350.39697265625
+    ],
+    "after_shot": "r7sculpt_opengl_sculpt_front_after.png",
+    "built": true,
+    "new_objects": [
+     "Mirrored skin modifier mesh__0.001 Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "root": [
+       -0.777,
+       -1.075,
+       0.74
+      ],
+      "mid": [
+       -0.472,
+       -1.306,
+       0.147
+      ],
+      "end": [
+       -0.368,
+       -1.544,
+       0.047
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "sculpt_q34": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 536,
+    "length_m": 1.3837290425920257,
+    "root": "body",
+    "search_ms": 6.127599999672384,
+    "mid_shot": "r7sculpt_opengl_sculpt_q34_mid.png",
+    "target_px": [
+     558.4812622070312,
+     358.68408203125
+    ],
+    "after_shot": "r7sculpt_opengl_sculpt_q34_after.png",
+    "built": true,
+    "new_objects": [
+     "Mirrored skin modifier mesh__0.001 Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "root": [
+       -0.778,
+       -1.085,
+       0.737
+      ],
+      "mid": [
+       -0.477,
+       -1.302,
+       0.155
+      ],
+      "end": [
+       -0.369,
+       -1.541,
+       0.048
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   }
+  },
+  "drag_start_failures": []
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 15.7,
+ "all_ok": true
+}

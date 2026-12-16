@@ -1,0 +1,90 @@
+{
+ "tag": "r4click",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "attempts": [
+   {
+    "label": "click_in_empty_viewport_first"
+   },
+   {
+    "label": "first_drag",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "after_first",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "after_esc",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "release_over_nav_gizmo",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "after_release_over_nav_gizmo",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "again_1",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "release_over_sidebar",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "after_release_over_sidebar",
+    "started": true,
+    "selected_after": [],
+    "bones": 17
+   },
+   {
+    "label": "release_on_socket_builds",
+    "started": true,
+    "selected_after": [
+     "Arm"
+    ],
+    "bones": 30
+   },
+   {
+    "label": "after_a_build",
+    "started": true,
+    "selected_after": [],
+    "bones": 30
+   },
+   {
+    "label": "after_click_in_viewport",
+    "started": true,
+    "selected_after": [],
+    "bones": 30
+   },
+   {
+    "label": "again_2",
+    "started": true,
+    "selected_after": [],
+    "bones": 30
+   }
+  ],
+  "rate": "12 of 12 started"
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 43.8,
+ "all_ok": true
+}

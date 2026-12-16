@@ -1,0 +1,89 @@
+{
+ "case": "undo",
+ "args": [
+  "undo"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "stand": {
+  "body_parent": "Arm",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ],
+  "groups": 8,
+  "bones": 17,
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "vertices": 666
+ },
+ "socket_vs_mirrored_left_shoulder_mm": 9000.0,
+ "socket_vs_rigify_right_shoulder_mm": 0.0,
+ "stand_valid_before": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "controls": 8,
+  "ids": 15,
+  "sockets": {
+   "spine_3": [
+    "limb_root",
+    [
+     -0.19500000774860382,
+     0.07530581951141357,
+     0.004244676325470209
+    ]
+   ]
+  }
+ },
+ "undo_poll": true,
+ "undo": {
+  "op_result": [
+   "FINISHED"
+  ],
+  "bones": [
+   17,
+   30,
+   17
+  ],
+  "groups": [
+   8,
+   13,
+   8
+  ],
+  "weights_changed_by_build": 114,
+  "weights_differ_after_undo": 0,
+  "collections": [
+   "Arm.L",
+   "Controls",
+   "Deform",
+   "FK",
+   "IK",
+   "Mechanism",
+   "Spine"
+  ],
+  "objects": [
+   "Arm",
+   "BIPED Light"
+  ],
+  "last_built_still_set": true
+ },
+ "redo_bones": 30,
+ "new_objects": [],
+ "objects_after": [
+  "Arm",
+  "BIPED Light"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

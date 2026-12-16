@@ -1,0 +1,479 @@
+{
+ "subject": "body_male_stylized",
+ "frames": {
+  "max_vertex_diff_local_mm": 0.0,
+  "mesh_from_arm_is_identity": true,
+  "body_rot_scale_identity": true
+ },
+ "arm": {
+  "upper_len_m": 0.2566,
+  "fore_len_m": 0.2209,
+  "upper_droop_deg": 57.3394,
+  "fore_droop_deg": 65.803,
+  "shoulder_local": [
+   0.173102,
+   0.02394,
+   1.362257
+  ]
+ },
+ "template_upper_len_m": 0.2753,
+ "template_fore_len_m": 0.2305,
+ "rows": {
+  "frame|ortho|front": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 9.1756,
+    "elbow": 251.3245,
+    "wrist": 495.7788
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|ortho|back": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 9.1755,
+    "elbow": 251.3245,
+    "wrist": 495.7788
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|ortho|top": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 11.5408,
+    "elbow": 241.7917,
+    "wrist": 486.3871
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|ortho|q_front_charleft": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 20.1721,
+    "elbow": 244.7383,
+    "wrist": 488.6828
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|ortho|q_front_charright": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 54.3758,
+    "elbow": 234.8475,
+    "wrist": 476.121
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|ortho|low_front_20up": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 12.3463,
+    "elbow": 247.8285,
+    "wrist": 492.2698
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|persp5m|front": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 10.3838,
+    "elbow": 250.7917,
+    "wrist": 495.2232
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|persp5m|back": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 8.2479,
+    "elbow": 251.7559,
+    "wrist": 496.226
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|persp5m|top": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 14.5853,
+    "elbow": 239.5974,
+    "wrist": 484.1969
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|persp5m|q_front_charleft": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 16.9022,
+    "elbow": 246.5268,
+    "wrist": 490.607
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|persp5m|q_front_charright": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 58.9036,
+    "elbow": 231.4144,
+    "wrist": 472.2312
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "frame|persp5m|low_front_20up": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 13.6151,
+    "elbow": 246.8543,
+    "wrist": 491.2735
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|ortho|front": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 9.1756,
+    "elbow": 152.5116,
+    "wrist": 245.1783
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|ortho|back": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 9.1755,
+    "elbow": 152.5116,
+    "wrist": 245.1783
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|ortho|top": {
+   "state": "ok",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 11.5408,
+    "elbow": 251.2848,
+    "wrist": 465.311
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   }
+  },
+  "longest_axis|ortho|q_front_charleft": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 20.1721,
+    "elbow": 167.2651,
+    "wrist": 260.1418
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|ortho|q_front_charright": {
+   "state": "ok",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 54.3758,
+    "elbow": 284.6285,
+    "wrist": 318.9709
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   }
+  },
+  "longest_axis|ortho|low_front_20up": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 12.3463,
+    "elbow": 154.2288,
+    "wrist": 246.6852
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|persp5m|front": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 10.3838,
+    "elbow": 153.017,
+    "wrist": 245.637
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|persp5m|back": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 8.2479,
+    "elbow": 152.1135,
+    "wrist": 244.8148
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|persp5m|top": {
+   "state": "ok",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 14.5853,
+    "elbow": 240.9947,
+    "wrist": 450.9772
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   }
+  },
+  "longest_axis|persp5m|q_front_charleft": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 16.9022,
+    "elbow": 164.288,
+    "wrist": 257.1919
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  },
+  "longest_axis|persp5m|q_front_charright": {
+   "state": "ok",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 58.9036,
+    "elbow": 288.0729,
+    "wrist": 320.7745
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": true,
+    "wrist": true
+   }
+  },
+  "longest_axis|persp5m|low_front_20up": {
+   "state": "doubtful",
+   "side": "L",
+   "err_mm": {
+    "shoulder": 13.6151,
+    "elbow": 155.0419,
+    "wrist": 247.4357
+   },
+   "inside": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   },
+   "confident": {
+    "shoulder": true,
+    "elbow": false,
+    "wrist": false
+   }
+  }
+ }
+}

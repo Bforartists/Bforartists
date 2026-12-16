@@ -1,0 +1,102 @@
+{
+ "case": "datarot",
+ "data_turned": {
+  "spine": {
+   "kind": "ok",
+   "reason": "",
+   "sockets": {
+    "neck": [
+     4.5,
+     0.0,
+     1.498
+    ],
+    "shoulder_L": [
+     4.61,
+     0.0,
+     1.392
+    ],
+    "shoulder_R": [
+     4.389,
+     0.0,
+     1.392
+    ],
+    "hip_L": [
+     4.571,
+     -0.0,
+     0.874
+    ],
+    "hip_R": [
+     4.439,
+     0.0,
+     0.874
+    ]
+   }
+  },
+  "socket_names": [
+   "SOCK-hip.L",
+   "SOCK-hip.R",
+   "SOCK-shoulder.L",
+   "SOCK-shoulder.R"
+  ],
+  "arm_L": {
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "attach": "spine_chest",
+   "joints": {
+    "shoulder": [
+     4.5,
+     0.154,
+     1.411
+    ],
+    "elbow": [
+     4.506,
+     0.443,
+     1.397
+    ],
+    "wrist": [
+     4.511,
+     0.683,
+     1.409
+    ],
+    "hand_tip": [
+     4.507,
+     0.883,
+     1.405
+    ]
+   },
+   "built": "Arm.R",
+   "bind": "new bones only, blended"
+  },
+  "arm_R": {
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "attach": "spine_chest",
+   "joints": {
+    "shoulder": [
+     4.5,
+     -0.154,
+     1.411
+    ],
+    "elbow": [
+     4.506,
+     -0.443,
+     1.397
+    ],
+    "wrist": [
+     4.511,
+     -0.683,
+     1.409
+    ],
+    "hand_tip": [
+     4.507,
+     -0.883,
+     1.405
+    ]
+   },
+   "built": "Arm.R.001",
+   "bind": "new bones only, blended"
+  }
+ }
+}

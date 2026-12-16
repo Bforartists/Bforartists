@@ -1,0 +1,79 @@
+﻿{
+    "parser_errors":  0,
+    "powershell_version":  "5.1.26100.10137",
+    "opengl/light/rig=False":  {
+                                   "has_gpu_backend":  true,
+                                   "has_factory_startup":  true,
+                                   "rig_arg":  "0",
+                                   "mentions_sibling_file":  false
+                               },
+    "opengl/light/rig=True":  {
+                                  "has_gpu_backend":  true,
+                                  "has_factory_startup":  true,
+                                  "rig_arg":  "1",
+                                  "mentions_sibling_file":  false
+                              },
+    "opengl/heavy/rig=False":  {
+                                   "has_gpu_backend":  true,
+                                   "has_factory_startup":  true,
+                                   "rig_arg":  "0",
+                                   "mentions_sibling_file":  false
+                               },
+    "opengl/heavy/rig=True":  {
+                                  "has_gpu_backend":  true,
+                                  "has_factory_startup":  true,
+                                  "rig_arg":  "1",
+                                  "mentions_sibling_file":  false
+                              },
+    "opengl/sculpt/rig=False":  {
+                                    "has_gpu_backend":  true,
+                                    "has_factory_startup":  true,
+                                    "rig_arg":  "0",
+                                    "mentions_sibling_file":  false
+                                },
+    "opengl/sculpt/rig=True":  {
+                                   "has_gpu_backend":  true,
+                                   "has_factory_startup":  true,
+                                   "rig_arg":  "1",
+                                   "mentions_sibling_file":  false
+                               },
+    "vulkan/light/rig=False":  {
+                                   "has_gpu_backend":  true,
+                                   "has_factory_startup":  true,
+                                   "rig_arg":  "0",
+                                   "mentions_sibling_file":  false
+                               },
+    "vulkan/light/rig=True":  {
+                                  "has_gpu_backend":  true,
+                                  "has_factory_startup":  true,
+                                  "rig_arg":  "1",
+                                  "mentions_sibling_file":  false
+                              },
+    "vulkan/heavy/rig=False":  {
+                                   "has_gpu_backend":  true,
+                                   "has_factory_startup":  true,
+                                   "rig_arg":  "0",
+                                   "mentions_sibling_file":  false
+                               },
+    "vulkan/heavy/rig=True":  {
+                                  "has_gpu_backend":  true,
+                                  "has_factory_startup":  true,
+                                  "rig_arg":  "1",
+                                  "mentions_sibling_file":  false
+                              },
+    "vulkan/sculpt/rig=False":  {
+                                    "has_gpu_backend":  true,
+                                    "has_factory_startup":  true,
+                                    "rig_arg":  "0",
+                                    "mentions_sibling_file":  false
+                                },
+    "vulkan/sculpt/rig=True":  {
+                                   "has_gpu_backend":  true,
+                                   "has_factory_startup":  true,
+                                   "rig_arg":  "1",
+                                   "mentions_sibling_file":  false
+                               },
+    "invalid_backend":  "rejected",
+    "session_files_before_after":  "0/0",
+    "work_files_outside_review_before_after":  "117/117"
+}

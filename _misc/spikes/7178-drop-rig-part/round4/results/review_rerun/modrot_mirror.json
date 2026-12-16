@@ -1,0 +1,15 @@
+{
+ "case": "mirror",
+ "base_verts": 349,
+ "modifiers": [
+  "MIRROR",
+  "SUBSURF"
+ ],
+ "flow": {
+  "spine": {
+   "kind": "doubtful",
+   "reason": "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first",
+   "sockets": {}
+  }
+ }
+}

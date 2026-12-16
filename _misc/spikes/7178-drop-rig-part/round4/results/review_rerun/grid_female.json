@@ -1,0 +1,1330 @@
+{
+ "subject": "female",
+ "local_vertex_diff": 0.0,
+ "ref": {
+  "L": {
+   "hip": [
+    -4.42,
+    0.048,
+    0.829
+   ],
+   "knee": [
+    -4.417,
+    0.062,
+    0.459
+   ],
+   "ankle": [
+    -4.423,
+    0.096,
+    0.074
+   ],
+   "toe": [
+    -4.4,
+    -0.095,
+    0.016
+   ],
+   "shoulder": [
+    -4.396,
+    0.101,
+    1.232
+   ],
+   "elbow": [
+    -4.264,
+    0.101,
+    1.061
+   ],
+   "wrist": [
+    -4.17,
+    0.074,
+    0.898
+   ]
+  },
+  "R": {
+   "hip": [
+    -4.569,
+    0.048,
+    0.829
+   ],
+   "knee": [
+    -4.572,
+    0.062,
+    0.459
+   ],
+   "ankle": [
+    -4.566,
+    0.096,
+    0.074
+   ],
+   "toe": [
+    -4.59,
+    -0.095,
+    0.016
+   ],
+   "shoulder": [
+    -4.594,
+    0.101,
+    1.232
+   ],
+   "elbow": [
+    -4.726,
+    0.101,
+    1.061
+   ],
+   "wrist": [
+    -4.819,
+    0.074,
+    0.898
+   ]
+  }
+ },
+ "spine": {
+  "n": 27,
+  "found": 27,
+  "median_err": {
+   "hip_L": 35.9,
+   "hip_R": 35.3,
+   "shoulder_L": 18.5,
+   "shoulder_R": 18.5,
+   "neck": 22.2
+  },
+  "max_err": {
+   "hip_L": 35.9,
+   "hip_R": 35.3,
+   "shoulder_L": 18.5,
+   "shoulder_R": 18.5,
+   "neck": 22.2
+  },
+  "refusals": [],
+  "drops": [
+   {
+    "aim": "belly",
+    "x": 0.0,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 72.7,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": 0.0,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": 0.0,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": -0.45,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": -0.45,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": -0.45,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": 0.45,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": 0.45,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "belly",
+    "x": 0.45,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": 0.0,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": 0.0,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": 0.0,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": -0.45,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": -0.45,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": -0.45,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": 0.45,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": 0.45,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "chest",
+    "x": 0.45,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": 0.0,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": 0.0,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": 0.0,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": -0.45,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": -0.45,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": -0.45,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": 0.45,
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": 0.45,
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   },
+   {
+    "aim": "upper_chest",
+    "x": 0.45,
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "hip_L": 35.9,
+     "hip_R": 35.3,
+     "shoulder_L": 18.5,
+     "shoulder_R": 18.5,
+     "neck": 22.2
+    },
+    "estimated": []
+   }
+  ]
+ },
+ "leg_no_spine": {
+  "summary": {
+   "n": 18,
+   "found": 12,
+   "wrong_side": 0,
+   "between_legs": 0,
+   "arm_instead": 0,
+   "median_err": {
+    "hip": 224.2,
+    "knee": 131.3,
+    "ankle": 46.5
+   },
+   "by_aim": {
+    "thigh": {
+     "n": 6,
+     "found": 2,
+     "between_legs": 0,
+     "knee_med": 131.3
+    },
+    "shin": {
+     "n": 6,
+     "found": 6,
+     "between_legs": 0,
+     "knee_med": 131.3
+    },
+    "foot": {
+     "n": 6,
+     "found": 4,
+     "between_legs": 0,
+     "knee_med": 131.3
+    }
+   },
+   "refusals": [
+    "the ray hits no mesh",
+    "too long for this part (169 cm): another part, the torso or a body",
+    "too long for this part (202 cm): another part, the torso or a body"
+   ]
+  },
+  "drops": [
+   {
+    "side": "L",
+    "aim": "thigh",
+    "view": "front",
+    "kind": "doubtful",
+    "reason": "too long for this part (169 cm): another part, the torso or a body",
+    "ms": 27.3,
+    "socket": null
+   },
+   {
+    "side": "L",
+    "aim": "thigh",
+    "view": "left35",
+    "kind": "doubtful",
+    "reason": "too long for this part (202 cm): another part, the torso or a body",
+    "ms": 20.1,
+    "socket": null
+   },
+   {
+    "side": "L",
+    "aim": "thigh",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 7.8,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "shin",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "shin",
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "shin",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "foot",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "foot",
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "foot",
+    "view": "side",
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh",
+    "ms": 0.0,
+    "socket": null
+   },
+   {
+    "side": "R",
+    "aim": "thigh",
+    "view": "front",
+    "kind": "doubtful",
+    "reason": "too long for this part (169 cm): another part, the torso or a body",
+    "ms": 26.9,
+    "socket": null
+   },
+   {
+    "side": "R",
+    "aim": "thigh",
+    "view": "right35",
+    "kind": "doubtful",
+    "reason": "too long for this part (202 cm): another part, the torso or a body",
+    "ms": 19.8,
+    "socket": null
+   },
+   {
+    "side": "R",
+    "aim": "thigh",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 7.6,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "shin",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "shin",
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "shin",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.5,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "foot",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.4,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "foot",
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": null,
+    "err": {
+     "hip": 224.2,
+     "knee": 131.3,
+     "ankle": 46.5
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "foot",
+    "view": "side",
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh",
+    "ms": 0.0,
+    "socket": null
+   }
+  ]
+ },
+ "arm": {
+  "n": 12,
+  "found": 12,
+  "median_err": {
+   "shoulder": 10.7,
+   "elbow": 10.6,
+   "wrist": 12.5
+  },
+  "refusals": [],
+  "drops": [
+   {
+    "side": "L",
+    "aim": "upper_arm",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 5.1,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "L",
+    "aim": "upper_arm",
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "L",
+    "aim": "upper_arm",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "L",
+    "aim": "forearm",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "L",
+    "aim": "forearm",
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "L",
+    "aim": "forearm",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "R",
+    "aim": "upper_arm",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 4.8,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "R",
+    "aim": "upper_arm",
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "R",
+    "aim": "upper_arm",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "R",
+    "aim": "forearm",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "R",
+    "aim": "forearm",
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   },
+   {
+    "side": "R",
+    "aim": "forearm",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.2,
+    "err": {
+     "shoulder": 10.7,
+     "elbow": 10.6,
+     "wrist": 12.5
+    }
+   }
+  ]
+ },
+ "spine_built": "GEO-body_female_stylized Rig",
+ "leg_with_spine": {
+  "summary": {
+   "n": 18,
+   "found": 16,
+   "wrong_side": 0,
+   "between_legs": 0,
+   "arm_instead": 0,
+   "median_err": {
+    "hip": 35.9,
+    "knee": 6.2,
+    "ankle": 34.1
+   },
+   "by_aim": {
+    "thigh": {
+     "n": 6,
+     "found": 6,
+     "between_legs": 0,
+     "knee_med": 6.2
+    },
+    "shin": {
+     "n": 6,
+     "found": 6,
+     "between_legs": 0,
+     "knee_med": 6.2
+    },
+    "foot": {
+     "n": 6,
+     "found": 4,
+     "between_legs": 0,
+     "knee_med": 6.2
+    }
+   },
+   "refusals": [
+    "the ray hits no mesh"
+   ]
+  },
+  "drops": [
+   {
+    "side": "L",
+    "aim": "thigh",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 65.5,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "thigh",
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.6,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "thigh",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.6,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "shin",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.4,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "shin",
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "shin",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.4,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "foot",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "foot",
+    "view": "left35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": "SOCK-hip.L",
+    "err": {
+     "hip": 35.9,
+     "knee": 6.2,
+     "ankle": 33.7
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "L",
+    "aim": "foot",
+    "view": "side",
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh",
+    "ms": 0.0,
+    "socket": null
+   },
+   {
+    "side": "R",
+    "aim": "thigh",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 11.4,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "thigh",
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.4,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "thigh",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "shin",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "shin",
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.5,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "shin",
+    "view": "side",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.6,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "foot",
+    "view": "front",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.4,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "foot",
+    "view": "right35",
+    "kind": "ok",
+    "reason": "",
+    "ms": 0.3,
+    "socket": "SOCK-hip.R",
+    "err": {
+     "hip": 35.3,
+     "knee": 6.2,
+     "ankle": 34.1
+    },
+    "wrong_side": false,
+    "between_legs": false,
+    "is_arm": false
+   },
+   {
+    "side": "R",
+    "aim": "foot",
+    "view": "side",
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh",
+    "ms": 0.0,
+    "socket": null
+   }
+  ]
+ }
+}

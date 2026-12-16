@@ -1,0 +1,26 @@
+{
+ "case": "fail",
+ "args": [
+  "fail"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "raised": "AssertionError: missing landmark root for part chain2",
+ "mode_after": "OBJECT",
+ "armatures_after": [
+  [
+   "BIPED Light Rig",
+   0,
+   1
+  ]
+ ],
+ "new_objects": [
+  "BIPED Light Rig"
+ ],
+ "objects_after": [
+  "BIPED Light",
+  "BIPED Light Rig"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

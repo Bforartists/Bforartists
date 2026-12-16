@@ -1,0 +1,274 @@
+{
+ "case": "miss",
+ "args": [
+  "miss"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "stand": {
+  "body_parent": "Arm",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ],
+  "groups": 8,
+  "bones": 17,
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "vertices": 666
+ },
+ "socket_vs_mirrored_left_shoulder_mm": 9000.0,
+ "socket_vs_rigify_right_shoulder_mm": 0.0,
+ "stand_valid_before": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "controls": 8,
+  "ids": 15,
+  "sockets": {
+   "spine_3": [
+    "limb_root",
+    [
+     -0.19500000774860382,
+     0.07530581951141357,
+     0.004244676325470209
+    ]
+   ]
+  }
+ },
+ "release_ms": 43.1,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": null,
+  "tube_ms": 6.5,
+  "casts": 1670,
+  "joints": [
+   [
+    "shoulder",
+    [
+     4.277135848999023,
+     8.000068664550781,
+     1.4134068489074707
+    ]
+   ],
+   [
+    "elbow",
+    [
+     4.019984722137451,
+     8.00936508178711,
+     1.409996747970581
+    ]
+   ],
+   [
+    "wrist",
+    [
+     3.80535888671875,
+     7.997304439544678,
+     1.4099997282028198
+    ]
+   ],
+   [
+    "hand_tip",
+    [
+     3.682884693145752,
+     7.902423858642578,
+     1.3957206010818481
+    ]
+   ]
+  ]
+ },
+ "mode_after": "OBJECT",
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".R",
+  "new_armature": true,
+  "fits": [
+   {
+    "bone": "ik_forearm.R",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 3e-05
+   }
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.R",
+   "DEF-upper_arm.twist.R",
+   "DEF-forearm.R",
+   "DEF-forearm.twist.R",
+   "DEF-hand.R"
+  ],
+  "sockets_out": [
+   "DEF-hand.R"
+  ],
+  "part_collection": "Arm.R",
+  "bind": {
+   "mode": "whole mesh",
+   "ms": 9.83559999440331,
+   "vertices_without_heat_weights_fixed": 0
+  },
+  "ms": 36.18789999745786,
+  "armature": "BIPED Light Rig"
+ },
+ "armature_built_into": "BIPED Light Rig",
+ "body_after": {
+  "parent": "BIPED Light Rig",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ],
+   [
+    "ARMATURE",
+    "BIPED Light Rig"
+   ]
+  ]
+ },
+ "weights": {
+  "vertices": 666,
+  "old_groups_changed": 0,
+  "old_changed_farther_than_10cm": 0,
+  "max_change_farther_than_10cm": 0.0,
+  "vertices_with_new_weights": 666,
+  "new_weights_farther_than_15cm": 531,
+  "left_arm_weights_changed": 0,
+  "sum_changed_over_1e3": 666,
+  "sum_range_after": [
+   1.9363,
+   1.9998
+  ],
+  "sum_range_before": [
+   0.9608,
+   1.0
+  ]
+ },
+ "deform_head_error_vs_rigify_right_mm": {
+  "shoulder": 27.9,
+  "elbow": 10.4,
+  "wrist": 5.4
+ },
+ "planned_vs_rigify_right_mm": {
+  "shoulder": 27.9,
+  "elbow": 10.4,
+  "wrist": 5.4
+ },
+ "parents_of_root_bones": {
+  "root": null
+ },
+ "description": {
+  "errors": [
+   "armature: bfa_rig_body missing (required in the note)"
+  ],
+  "parts": [
+   "Arm.R"
+  ],
+  "controls": 5,
+  "ids": 10,
+  "sockets": {
+   "DEF-hand.R": [
+    "digit_root",
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "ik_bend_new_arm": [
+  [
+   0.388,
+   0.913,
+   -0.128
+  ],
+  181.5
+ ],
+ "ops_7179": {
+  "snap_fk_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0006,
+    0.0272
+   ],
+   "operator": [
+    0.0005964653956778477,
+    0.0
+   ]
+  },
+  "snap_ik_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.018,
+    10.1748
+   ],
+   "operator": [
+    0.017968038653963916,
+    10.174774858443438
+   ]
+  },
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0002,
+    0.0216
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0176,
+    0.0185
+   ]
+  }
+ },
+ "far_motion": {
+  "far_vertices": 489,
+  "moved_over_1mm": 489,
+  "max_mm": 718.0
+ },
+ "remove_last": "removed",
+ "body_after_remove": {
+  "parent": null,
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ]
+ },
+ "weights_differ_after_remove": 0,
+ "body_world_moved_mm": 0.0,
+ "new_objects": [],
+ "objects_after": [
+  "Arm",
+  "BIPED Light"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

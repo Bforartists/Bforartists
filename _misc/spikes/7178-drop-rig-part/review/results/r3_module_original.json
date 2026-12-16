@@ -1,0 +1,209 @@
+{
+ "code_dir": "7178_drop_part/code",
+ "checks": {
+  "asset objects in file": {
+   "value": [
+    "Part Arm"
+   ],
+   "info": null
+  },
+  "asset_data present": {
+   "value": true,
+   "info": null
+  },
+  "tags": {
+   "value": [
+    "bfa_rig_part"
+   ],
+   "info": null
+  },
+  "custom properties": {
+   "value": {
+    "bfa_part_kind": "arm",
+    "bfa_part_markers": "[\"shoulder\", \"elbow\", \"wrist\"]",
+    "bfa_part_root": "shoulder",
+    "bfa_part_recipe": "7579 chars",
+    "bfa_part_max_thickness": 0.35
+   },
+   "info": null
+  },
+  "preview present": {
+   "value": true,
+   "info": null
+  },
+  "preview pixel size (image_size, read only)": {
+   "value": [
+    128,
+    128
+   ],
+   "info": null
+  },
+  "preview is custom": {
+   "value": true,
+   "info": null
+  },
+  "recipe parses and equals the sibling's arm.json (as JSON)": {
+   "value": true,
+   "info": null
+  },
+  "recipe string equals the file text byte for byte": {
+   "value": true,
+   "info": null
+  },
+  "bone heads (marker template)": {
+   "value": {
+    "shoulder": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow": [
+     0.275,
+     0.012,
+     -0.005
+    ],
+    "wrist": [
+     0.505,
+     -0.003,
+     -0.005
+    ]
+   },
+   "info": null
+  },
+  "shelf flags": {
+   "value": {
+    "bl_options": [
+     "DEFAULT_VISIBLE"
+    ],
+    "activate": "BFA_RIG_OT_drop_part",
+    "drag": "BFA_RIG_OT_drop_part",
+    "preview_size": 64
+   },
+   "info": null
+  },
+  "operator idname() equals the shelf's operator string": {
+   "value": true,
+   "info": null
+  },
+  "handlers after register": {
+   "value": {
+    "persist": true,
+    "sessions": 0
+   },
+   "info": null
+  },
+  "enum values, prototype operator": {
+   "value": {
+    "ALL": 0,
+    "LOCAL": 1,
+    "ESSENTIALS": 2,
+    "ONLINE_ESSENTIALS": 3,
+    "CUSTOM": 4
+   },
+   "info": null
+  },
+  "enum values, C operator with the same properties (pose library)": {
+   "value": {
+    "ALL": 2,
+    "LOCAL": 1,
+    "ESSENTIALS": 3,
+    "ONLINE_ESSENTIALS": 4,
+    "CUSTOM": 100
+   },
+   "info": null
+  },
+  "C writes -> Python reads": {
+   "value": {
+    "ALL": "ESSENTIALS",
+    "LOCAL": "LOCAL",
+    "ESSENTIALS": "ONLINE_ESSENTIALS",
+    "ONLINE_ESSENTIALS": "CUSTOM",
+    "CUSTOM": ""
+   },
+   "info": null
+  },
+  "resolve LOCAL with the value read": {
+   "value": "ok: Part Arm",
+   "info": null
+  },
+  "resolve CUSTOM with the value read (context.asset is absent here, as in a drag)": {
+   "value": "error: 'no asset to place'",
+   "info": null
+  },
+  "resolve CUSTOM with the identifier passed directly (how the prototype's own test did it)": {
+   "value": "ok: Part Arm",
+   "info": null
+  },
+  "modal with an exception in update": {
+   "value": "exception escaped modal (Blender ends the operator and does not call cancel())",
+   "info": null
+  },
+  "drop handlers registered before / after the exception": {
+   "value": [
+    1,
+    1
+   ],
+   "info": null
+  },
+  "invoke with an exception in the first update": {
+   "value": "exception escaped invoke after the modal handler was added",
+   "info": null
+  },
+  "drop handlers registered before / after (invoke)": {
+   "value": [
+    0,
+    1
+   ],
+   "info": null
+  },
+  "first object in the ray": {
+   "value": "BIPED Light",
+   "info": null
+  },
+  "place_part with a text object in the ray": {
+   "value": "state ok, object BIPED Light",
+   "info": null
+  },
+  "names of the second set": {
+   "value": [
+    "Markers arm.L.001",
+    "MK arm.L elbow.001",
+    "MK arm.L shoulder.001",
+    "MK arm.L wrist.001"
+   ],
+   "info": null
+  },
+  "persistent polylines for 2 sets (want 2)": {
+   "value": 1,
+   "info": [
+    3
+   ]
+  },
+  "remove with a marker active: sets before / after": {
+   "value": [
+    2,
+    1
+   ],
+   "info": null
+  },
+  "session.end() after unregister": {
+   "value": "raises ValueError: callback_remove(handler): null handler given, invalid or already removed",
+   "info": null
+  },
+  "re-register works, handlers": {
+   "value": {
+    "persist": true,
+    "sessions": 0
+   },
+   "info": null
+  },
+  "after final unregister": {
+   "value": {
+    "persist": null,
+    "sessions": 0,
+    "op": false
+   },
+   "info": null
+  }
+ }
+}

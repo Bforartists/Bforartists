@@ -1,0 +1,410 @@
+{
+ "tag": "rsculpt",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "TRY_ME step 3 as launched: the 198k arm can be a target",
+   "ok": true,
+   "kind": "ok",
+   "target": "Mirrored skin modifier mesh.001__0.001",
+   "reason": "",
+   "length": 2.031,
+   "proxy": true
+  },
+  {
+   "name": "198k arm built after the release",
+   "ok": true,
+   "seconds": 0.487
+  },
+  {
+   "name": "3k arm built",
+   "ok": true,
+   "kind": "ok",
+   "target": "Mirrored skin modifier mesh__0.001",
+   "reason": "",
+   "length": 2.004,
+   "proxy": true
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "launcher_state": "review patch (nothing selected, both arms framed)",
+ "launcher_view_big_on_screen": 8,
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    461.8654479980469,
+    435.7115173339844
+   ],
+   "distance": 0.6640655398368835
+  },
+  "RIGHT": {
+   "centre_px": [
+    290.20416259765625,
+    424.3567810058594
+   ],
+   "distance": 0.20579133927822113
+  }
+ },
+ "px_big": [
+  [
+   800.1073608398438,
+   229.23486328125
+  ],
+  [
+   766.2434692382812,
+   267.11717224121094
+  ],
+  [
+   766.0721435546875,
+   267.30078125
+  ],
+  [
+   726.0869140625,
+   304.2816467285156
+  ],
+  [
+   651.6508178710938,
+   392.7420349121094
+  ],
+  [
+   651.6508178710938,
+   392.7420349121094
+  ],
+  [
+   651.6508178710938,
+   392.7420349121094
+  ],
+  [
+   566.0634765625,
+   487.75201416015625
+  ],
+  [
+   566.0634765625,
+   487.75201416015625
+  ]
+ ],
+ "px_small": [
+  [
+   221.1634063720703,
+   432.34991455078125
+  ],
+  [
+   230.7621307373047,
+   415.1351013183594
+  ],
+  [
+   290.47113037109375,
+   369.8782653808594
+  ],
+  [
+   308.23944091796875,
+   346.1341857910156
+  ],
+  [
+   331.870361328125,
+   324.6990661621094
+  ],
+  [
+   363.210693359375,
+   291.58067321777344
+  ],
+  [
+   413.36126708984375,
+   265.4762420654297
+  ],
+  [
+   413.36126708984375,
+   265.4762420654297
+  ],
+  [
+   433.89520263671875,
+   247.47296142578125
+  ]
+ ],
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "drag_onto_198k_with_launcher_selection": {
+  "kind": "ok",
+  "target": "Mirrored skin modifier mesh.001__0.001",
+  "reason": "",
+  "length": 2.031,
+  "proxy": true
+ },
+ "allowed_at_start": [],
+ "after_esc_objects": [],
+ "first_hover": {
+  "found_after_s": 0.01,
+  "measuring_frames_drawn": 0,
+  "state": {
+   "kind": "ok",
+   "target": "Mirrored skin modifier mesh.001__0.001",
+   "reason": "",
+   "length": 2.054,
+   "proxy": true
+  },
+  "gaps": {
+   "frames": 0,
+   "max_gap_ms": null,
+   "p95_gap_ms": null
+  },
+  "searches": [
+   [
+    0.7,
+    "ok",
+    "Mirrored skin modifier mesh__0.001"
+   ],
+   [
+    0.3,
+    "doubtful",
+    null
+   ],
+   [
+    0.2,
+    "doubtful",
+    null
+   ],
+   [
+    0.6,
+    "ok",
+    "Mirrored skin modifier mesh__0.001"
+   ],
+   [
+    28.5,
+    "ok",
+    "Mirrored skin modifier mesh__0.001"
+   ],
+   [
+    0.1,
+    "doubtful",
+    null
+   ],
+   [
+    0.2,
+    "doubtful",
+    null
+   ],
+   [
+    0.2,
+    "measuring",
+    "Mirrored skin modifier mesh.001__0.001"
+   ],
+   [
+    248.6,
+    "ok",
+    "Mirrored skin modifier mesh.001__0.001"
+   ],
+   [
+    0.4,
+    "ok",
+    "Mirrored skin modifier mesh.001__0.001"
+   ],
+   [
+    0.6,
+    "ok",
+    "Mirrored skin modifier mesh.001__0.001"
+   ]
+  ],
+  "caches": [
+   [
+    "Mirrored skin modifier mesh.001__0.001",
+    198122,
+    206.3,
+    {
+     "verts": 6768,
+     "ms": 138.5,
+     "ms_remesh": 94.5,
+     "ms_snap": 43.4
+    }
+   ]
+  ]
+ },
+ "along": {
+  "gaps": {
+   "frames": 0,
+   "max_gap_ms": null,
+   "p95_gap_ms": null
+  },
+  "n_search": 82,
+  "search_ms_max": 1.2,
+  "kinds": [
+   [
+    "ok",
+    "Mirrored skin modifier mesh.001__0.001"
+   ]
+  ]
+ },
+ "across": {
+  "gaps": {
+   "frames": 0,
+   "max_gap_ms": null,
+   "p95_gap_ms": null
+  },
+  "n_search": 63,
+  "search_ms": [
+   0.7,
+   0.8,
+   0.8,
+   0.8,
+   0.9,
+   0.9,
+   1.0,
+   1.0
+  ],
+  "kinds": [
+   [
+    "doubtful",
+    null
+   ],
+   [
+    "ok",
+    "Mirrored skin modifier mesh.001__0.001"
+   ]
+  ]
+ },
+ "switches": {
+  "seq": [
+   {
+    "to": "h.001__0.001",
+    "first_frame_ms": null
+   },
+   {
+    "to": " mesh__0.001",
+    "first_frame_ms": null
+   },
+   {
+    "to": "h.001__0.001",
+    "first_frame_ms": null
+   },
+   {
+    "to": " mesh__0.001",
+    "first_frame_ms": null
+   },
+   {
+    "to": "h.001__0.001",
+    "first_frame_ms": null
+   }
+  ],
+  "gaps": {
+   "frames": 0,
+   "max_gap_ms": null,
+   "p95_gap_ms": null
+  },
+  "final": {
+   "kind": "ok",
+   "target": "Mirrored skin modifier mesh.001__0.001",
+   "reason": "",
+   "length": 2.054,
+   "proxy": true
+  }
+ },
+ "release_big_s": 0.487,
+ "gaps_release": {
+  "frames": 0,
+  "max_gap_ms": null,
+  "p95_gap_ms": null
+ },
+ "drag_onto_3k": {
+  "kind": "ok",
+  "target": "Mirrored skin modifier mesh__0.001",
+  "reason": "",
+  "length": 2.004,
+  "proxy": true
+ },
+ "leftovers": {
+  "objects": [
+   "Camera",
+   "Mirrored skin modifier mesh.001__0.001",
+   "Mirrored skin modifier mesh.001__0.001 Rig",
+   "Mirrored skin modifier mesh__0.001",
+   "Mirrored skin modifier mesh__0.001 Rig"
+  ],
+  "orphan_meshes": [],
+  "orphan_armatures": []
+ },
+ "joints": {
+  "Mirrored skin modifier mesh.001__0.001 Rig": {
+   "DEF-upper_arm.L": [
+    0.204,
+    -1.104,
+    0.716
+   ],
+   "DEF-upper_arm.twist.L": [
+    0.333,
+    -1.201,
+    0.436
+   ],
+   "DEF-forearm.L": [
+    0.462,
+    -1.297,
+    0.156
+   ],
+   "DEF-forearm.twist.L": [
+    0.589,
+    -1.613,
+    0.073
+   ],
+   "DEF-hand.L": [
+    0.715,
+    -1.928,
+    -0.011
+   ],
+   "DEF-hold": [
+    -0.199,
+    -1.014,
+    0.766
+   ]
+  },
+  "Mirrored skin modifier mesh__0.001 Rig": {
+   "DEF-upper_arm.L": [
+    -0.71,
+    -1.044,
+    0.731
+   ],
+   "DEF-upper_arm.twist.L": [
+    -0.585,
+    -1.176,
+    0.432
+   ],
+   "DEF-forearm.L": [
+    -0.461,
+    -1.309,
+    0.133
+   ],
+   "DEF-forearm.twist.L": [
+    -0.338,
+    -1.618,
+    0.06
+   ],
+   "DEF-hand.L": [
+    -0.215,
+    -1.928,
+    -0.012
+   ],
+   "DEF-hold": [
+    -1.119,
+    -1.014,
+    0.766
+   ]
+  }
+ },
+ "posed_redrag": {
+  "summary": {
+   "kind": "doubtful",
+   "target": null,
+   "reason": "the ray hits no mesh",
+   "length": 0.0,
+   "proxy": null
+  },
+  "attach": null,
+  "caches": []
+ },
+ "elapsed_s": 51.9,
+ "all_ok": true
+}

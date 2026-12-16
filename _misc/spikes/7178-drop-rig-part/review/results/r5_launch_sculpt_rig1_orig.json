@@ -1,0 +1,31 @@
+{
+ "subject": "sculpt",
+ "with_rig": "1",
+ "timer_registered": true,
+ "operator_registered": true,
+ "shelf_registered": true,
+ "part_objects": [
+  "Part Arm"
+ ],
+ "part_is_asset": [
+  true
+ ],
+ "part_in_scene": [
+  false
+ ],
+ "libraries": [
+  [
+   "User Library",
+   "Assets"
+  ],
+  [
+   "Rig Parts",
+   "assets"
+  ]
+ ],
+ "follow_limb": true,
+ "armatures_in_scene": [],
+ "log_lines": [
+  "-WithRig: no socket armature added (sibling file missing or subject sculpt)"
+ ]
+}

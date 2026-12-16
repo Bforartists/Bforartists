@@ -1,0 +1,265 @@
+{
+ "checks": {
+  "asset has tag bfa_rig_part": {
+   "ok": true,
+   "info": [
+    "bfa_rig_part"
+   ]
+  },
+  "asset custom properties": {
+   "ok": true,
+   "info": {
+    "kind": "arm",
+    "markers": "[\"shoulder\", \"elbow\", \"wrist\"]",
+    "root": "shoulder",
+    "recipe_chars": 7579
+   }
+  },
+  "asset has a custom preview": {
+   "ok": true,
+   "info": null
+  },
+  "template offsets match the light biped arm (shoulder->elbow 0.275, ->wrist 0.505)": {
+   "ok": true,
+   "info": null
+  },
+  "asset_poll accepts the part (object + tag)": {
+   "ok": true,
+   "info": null
+  },
+  "asset_poll rejects a plain object": {
+   "ok": true,
+   "info": null
+  },
+  "asset_poll rejects another id type": {
+   "ok": true,
+   "info": null
+  },
+  "shelf registered": {
+   "ok": true,
+   "info": null
+  },
+  "operator registered": {
+   "ok": true,
+   "info": null
+  },
+  "resolve LOCAL by properties": {
+   "ok": true,
+   "info": null
+  },
+  "resolve CUSTOM library file by properties (append, read, remove)": {
+   "ok": true,
+   "info": null
+  },
+  "cached definition leaves no objects behind": {
+   "ok": true,
+   "info": null
+  },
+  "front perspective drop on the L shoulder lands: side L, all markers within 15 mm": {
+   "ok": true,
+   "info": {
+    "shoulder": 0.7,
+    "elbow": 2.3,
+    "wrist": 0.2
+   }
+  },
+  "front perspective drop on the R shoulder lands: side R, all markers within 15 mm": {
+   "ok": true,
+   "info": {
+    "shoulder": 0.7,
+    "elbow": 2.3,
+    "wrist": 0.2
+   }
+  },
+  "marker set created: parent + 3 sphere empties named MK arm.L <marker>": {
+   "ok": true,
+   "info": [
+    "MK arm.L elbow",
+    "MK arm.L shoulder",
+    "MK arm.L wrist"
+   ]
+  },
+  "markers sit in collection 'Rig Markers'": {
+   "ok": true,
+   "info": null
+  },
+  "bfa_marker_part JSON has kind, recipe, markers": {
+   "ok": true,
+   "info": {
+    "kind": "arm",
+    "recipe": "arm",
+    "asset": "Part Arm",
+    "root": "shoulder",
+    "markers": [
+     "shoulder",
+     "elbow",
+     "wrist"
+    ],
+    "side": "L",
+    "target": "BIPED Light"
+   }
+  },
+  "persistent marker-set geometry: one polyline with 3 points": {
+   "ok": true,
+   "info": null
+  },
+  "marker world position equals the placed position": {
+   "ok": true,
+   "info": null
+  },
+  "no sockets before the property is set": {
+   "ok": true,
+   "info": null
+  },
+  "one socket found (spine_3 + offset, limb_root)": {
+   "ok": true,
+   "info": [
+    "Arm:spine_3 (limb_root)"
+   ]
+  },
+  "socket point sits at the shoulder joint without moving the rig": {
+   "ok": true,
+   "info": 9.597478510614219e-08
+  },
+  "drop ray 3 cm from the socket: snap True": {
+   "ok": true,
+   "info": {
+    "distance_mm": 29.99997160861788,
+    "root_to_socket_mm": 0.0
+   }
+  },
+  "preview marks the socket with a ring in the socket colour": {
+   "ok": true,
+   "info": null
+  },
+  "drop ray 8 cm from the socket: snap False": {
+   "ok": true,
+   "info": {
+    "distance_mm": null
+   }
+  },
+  "view along the arm: the left-shoulder socket 1 m behind the first surface does not snap (depth test and doubtful ray)": {
+   "ok": true,
+   "info": {
+    "side": "L"
+   }
+  },
+  "socket inside the first body's thickness still snaps": {
+   "ok": true,
+   "info": null
+  },
+  "find_socket ignores a socket behind the ray origin": {
+   "ok": true,
+   "info": null
+  },
+  "orthographic view with the ray origin 500 m behind the eye places (ok)": {
+   "ok": true,
+   "info": "ok"
+  },
+  "confident preview: 3 marker circles, 2 links, thickness ray, all green": {
+   "ok": true,
+   "info": [
+    "marker:shoulder",
+    "marker:elbow",
+    "marker:wrist",
+    "link",
+    "link",
+    "thickness_ray"
+   ]
+  },
+  "doubtful preview (view along the arm): state doubtful, orange links": {
+   "ok": true,
+   "info": "doubtful"
+  },
+  "ray that misses the mesh: state miss, nothing drawn": {
+   "ok": true,
+   "info": null
+  },
+  "outside the viewport: nothing drawn": {
+   "ok": true,
+   "info": null
+  },
+  "drop handler registered on begin": {
+   "ok": true,
+   "info": null
+  },
+  "drop handler removed on end (and a second end is harmless)": {
+   "ok": true,
+   "info": null
+  },
+  "two sessions: two handlers": {
+   "ok": true,
+   "info": null
+  },
+  "one ended: one left": {
+   "ok": true,
+   "info": null
+  },
+  "persistent handler registered": {
+   "ok": true,
+   "info": null
+  },
+  "remove markers: set and children gone": {
+   "ok": true,
+   "info": null
+  },
+  "unregister removes the leftover session handler and the persistent one": {
+   "ok": true,
+   "info": null
+  }
+ },
+ "numbers": {
+  "asset_objects_in_file": [
+   "Part Arm"
+  ],
+  "template_offsets_m": {
+   "shoulder": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "elbow": [
+    0.2750000059604645,
+    0.012000000104308128,
+    -0.004999995231628418
+   ],
+   "wrist": [
+    0.5049999952316284,
+    -0.003000000026077032,
+    -0.004999995231628418
+   ]
+  },
+  "asset_drop_errors": {
+   "L": {
+    "side": "L",
+    "state": "ok",
+    "error_mm": {
+     "shoulder": 0.6562928180405512,
+     "elbow": 2.2714288058785996,
+     "wrist": 0.21667221369325423
+    }
+   },
+   "R": {
+    "side": "R",
+    "state": "ok",
+    "error_mm": {
+     "shoulder": 0.6563002234010235,
+     "elbow": 2.2714288058785996,
+     "wrist": 0.2167952197665499
+    }
+   }
+  },
+  "sibling_armature": {
+   "name": "Arm",
+   "bones": 17,
+   "has_bfa_rig_version": true,
+   "spine_3": true
+  },
+  "spine_3_head_to_left_shoulder_mm": 209.07906459776495
+ },
+ "summary": {
+  "passed": 40,
+  "failed": [],
+  "total": 40
+ }
+}

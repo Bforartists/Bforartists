@@ -1,0 +1,22 @@
+{
+ "text": {
+  "first_hit": "BIPED Light",
+  "eval_data_type": "TextCurve",
+  "place_part": "state ok, object BIPED Light, shoulder error 0.2 mm"
+ },
+ "curve_bevel": {
+  "first_hit": "rv_curve_bevel",
+  "eval_data_type": "Curve",
+  "place_part": "state ok, object BIPED Light, shoulder error 0.2 mm"
+ },
+ "metaball": {
+  "first_hit": "BIPED Light",
+  "eval_data_type": "MetaBall",
+  "place_part": "state ok, object BIPED Light, shoulder error 0.2 mm"
+ },
+ "surface_plane_mesh": {
+  "first_hit": "rv_surface_plane_mesh",
+  "eval_data_type": "Mesh",
+  "place_part": "state doubtful, object rv_surface_plane_mesh, shoulder error 500.0 mm"
+ }
+}

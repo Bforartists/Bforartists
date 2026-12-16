@@ -1,0 +1,58 @@
+{
+ "subject": "light",
+ "object": "BIPED Light",
+ "vertices": 666,
+ "long_axis_world": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "long_axis_length_m": 1.8093994850518051,
+ "bbox_min": [
+  3.599173069000244,
+  -0.23078769445419312,
+  0.0
+ ],
+ "bbox_max": [
+  5.400826930999756,
+  0.11395072937011719,
+  1.8093994855880737
+ ],
+ "rule": "template long axis (shoulder->wrist) turned along the longest bounding-box axis; elbow side = side with more bbox ahead of the drop point",
+ "time_first_call_ms": 0.3209999995306134,
+ "time_first_call_in_process_ms": null,
+ "timing_state": "ok",
+ "time_median_ms_20_calls": 0.035200006095692515,
+ "time_median_ms_sweep": null,
+ "drops": 0,
+ "drops_missed_mesh": 0,
+ "drops_states": {
+  "ok": 0,
+  "doubtful": 0,
+  "miss": 0
+ },
+ "markers_checked": 0,
+ "markers_inside": 0,
+ "markers_inside_by_name": {
+  "shoulder": [
+   0,
+   0
+  ],
+  "elbow": [
+   0,
+   0
+  ],
+  "wrist": [
+   0,
+   0
+  ]
+ },
+ "markers_inside_when_all_confident": [
+  0,
+  0
+ ],
+ "thickness_mm": {
+  "n": 0
+ },
+ "rows": []
+}

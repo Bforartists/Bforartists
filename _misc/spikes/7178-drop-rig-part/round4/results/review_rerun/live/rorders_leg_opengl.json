@@ -1,0 +1,126 @@
+{
+ "tag": "rorders_leg",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1
+ ],
+ "drops": [
+  {
+   "label": "01_legL_thigh_no_spine",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": null,
+   "length": 0.96,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 23,
+     "parts": [
+      "Leg.L"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Leg.L"
+   }
+  },
+  {
+   "label": "02_spine",
+   "kind": "ok",
+   "reason": "",
+   "attach": {
+    "kind": "bone",
+    "rig": "BIPED Light Rig",
+    "bone": "root",
+    "point": null,
+    "dist": null,
+    "why": "the rig's shared root bone; parts built before it are moved to its sockets"
+   },
+   "socket": null,
+   "length": 0.65,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 32,
+     "parts": [
+      "Leg.L",
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Spine"
+   }
+  },
+  {
+   "label": "03_legR_socket",
+   "kind": "ok",
+   "reason": "",
+   "attach": null,
+   "socket": "BIPED Light Rig:SOCK-hip.R",
+   "length": 1.0,
+   "after": [
+    {
+     "name": "BIPED Light Rig",
+     "bones": 53,
+     "parts": [
+      "Leg.L",
+      "Leg.R",
+      "Spine"
+     ]
+    }
+   ],
+   "report": {
+    "armature": "BIPED Light Rig",
+    "collection": "Leg.R"
+   }
+  }
+ ],
+ "leg_parents": {
+  "DEF-thigh.L": [
+   "DEF-thigh.L",
+   "SOCK-hip.L",
+   "spine_hips",
+   "root"
+  ],
+  "DEF-thigh.R": [
+   "DEF-thigh.R",
+   "SOCK-hip.R",
+   "spine_hips",
+   "root"
+  ]
+ },
+ "final": [
+  {
+   "name": "BIPED Light Rig",
+   "bones": 53,
+   "parts": [
+    "Leg.L",
+    "Leg.R",
+    "Spine"
+   ]
+  }
+ ],
+ "elapsed_s": 15.8,
+ "all_ok": true
+}

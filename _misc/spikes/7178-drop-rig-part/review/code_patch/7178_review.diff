@@ -1,0 +1,117 @@
+--- a/code/placement.py
++++ b/code/placement.py
+@@ -45,7 +45,9 @@
+         return target if target in objs else None
+     best, best_n = None, -1
+     for o in objs:
+-        n = len(o.evaluated_get(depsgraph).data.vertices)
++        # REVIEW PATCH: a bevelled curve is hit by scene.ray_cast but its evaluated data is a Curve (no vertices):
++        # count it as 0 so it is never preferred over a mesh, instead of raising inside the modal operator.
++        n = len(getattr(o.evaluated_get(depsgraph).data, "vertices", ()))
+         if n > best_n:
+             best, best_n = o, n
+     return best
+--- a/code/bfa_rig_drop.py
++++ b/code/bfa_rig_drop.py
+@@ -110,11 +110,17 @@
+     """(area, region, rv3d) of the 3D View WINDOW region under window coordinates, else None."""
+     if window is None:
+         return None
++    def inside(r):
++        return r.x <= mx < r.x + r.width and r.y <= my < r.y + r.height
+     for area in window.screen.areas:
+         if area.type != 'VIEW_3D':
+             continue
++        # REVIEW PATCH: with region overlap (the default) the WINDOW region also lies under the asset shelf, the toolbar,
++        # the sidebar and the headers; a release over one of those must not place.
++        if any(r.type != 'WINDOW' and r.width > 1 and r.height > 1 and inside(r) for r in area.regions):
++            continue
+         for r in area.regions:
+-            if r.type == 'WINDOW' and r.x <= mx < r.x + r.width and r.y <= my < r.y + r.height:
++            if r.type == 'WINDOW' and inside(r):
+                 return area, r, r.data
+     return None
+ 
+@@ -169,7 +175,7 @@
+                 info = json.loads(o["bfa_marker_part"])
+             except ValueError:
+                 continue
+-            kids = {c.name.split(" ")[-1]: c for c in o.children}
++            kids = {c.get("bfa_marker_name", c.name.split(" ")[-1]): c for c in o.children}   # REVIEW PATCH
+             pts = [kids[n].matrix_world.translation.copy() for n in info.get("markers", []) if n in kids]
+             if len(pts) > 1:
+                 pls.append(dict(points=pts, colour=COL_SET, width=2.0, role="set"))
+@@ -226,8 +232,8 @@
+ 
+     def end(self):
+         if self.handle is not None:
+-            bpy.types.SpaceView3D.draw_handler_remove(self.handle, 'WINDOW')
+-            if self.handle in _session_handles:
++            if self.handle in _session_handles:     # REVIEW PATCH: unregister() may have removed it already
++                bpy.types.SpaceView3D.draw_handler_remove(self.handle, 'WINDOW')
+                 _session_handles.remove(self.handle)
+             self.handle = None
+         if self.window is not None:
+@@ -257,6 +263,7 @@
+         e.empty_display_type, e.empty_display_size = 'SPHERE', MARKER_SIZE
+         e.location = result["markers"][n]["pos"]
+         e["bfa_marker_confident"] = bool(result["markers"][n]["confident"])
++        e["bfa_marker_name"] = n               # REVIEW PATCH: a second set gets ".001" names; read the marker from here
+         coll.objects.link(e)
+         e.parent = parent                      # the set Empty sits at the origin without rotation: no inverse matrix needed
+     return parent
+@@ -290,9 +297,11 @@
+     bl_label = "Place Part"
+     bl_options = {'REGISTER', 'UNDO'}
+ 
+-    asset_library_type: EnumProperty(items=[('ALL', "All", ""), ('LOCAL', "Local", ""), ('ESSENTIALS', "Essentials", ""),
+-                                            ('ONLINE_ESSENTIALS', "Online Essentials", ""), ('CUSTOM', "Custom", "")],
+-                                     options={'HIDDEN', 'SKIP_SAVE'})
++    # REVIEW PATCH: the shelf writes the C integer (eAssetLibraryType: LOCAL 1, ALL 2, ESSENTIALS 3, ONLINE_ESSENTIALS 4,
++    # CUSTOM 100) with RNA_enum_set; without explicit numbers Python numbers the items 0..4 and reads CUSTOM as ''.
++    asset_library_type: EnumProperty(items=[('ALL', "All", "", 2), ('LOCAL', "Local", "", 1), ('ESSENTIALS', "Essentials", "", 3),
++                                            ('ONLINE_ESSENTIALS', "Online Essentials", "", 4), ('CUSTOM', "Custom", "", 100)],
++                                     default='LOCAL', options={'HIDDEN', 'SKIP_SAVE'})
+     asset_library_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+     relative_asset_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+     release_confirm: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="Confirm when the start button is released")
+@@ -316,8 +325,13 @@
+         self.state = {"kind": "outside", "names": self.defn["names"]}
+         self.session = DropSession()
+         self.session.begin(context.window)
++        try:
++            self.update(context, event)
++        except Exception as ex:          # REVIEW PATCH: never leave the preview handler and the cursor behind
++            self.session.end()
++            self.report({'ERROR'}, "Rig part: %s" % ex)
++            return {'CANCELLED'}
+         context.window_manager.modal_handler_add(self)
+-        self.update(context, event)
+         return {'RUNNING_MODAL'}
+ 
+     def update(self, context, event):
+@@ -334,10 +348,23 @@
+ 
+     def place(self, context, view, xy):
+         follow = bool(getattr(context.window_manager, "bfa_rig_follow_limb", False))
++        # REVIEW PATCH: in an orthographic view region_2d_to_origin_3d puts the origin clip_end / 2 behind the eye
++        # (500 m with the default clip_end of 1000 m), so the default max_dist of 20 m never reached the mesh.
+         return placement.place_part(context.evaluated_depsgraph_get(), view, xy, self.template, frame=None,
+-                                    orient="longest_axis" if follow else None, sockets=self.sockets or None)
++                                    orient="longest_axis" if follow else None, sockets=self.sockets or None, max_dist=1.0e7)
+ 
+     def modal(self, context, event):
++        # REVIEW PATCH: a Python error in modal ends the operator without cancel() (the RNA result falls back to its
++        # default), so the drop handler and the modal cursor would stay. Clean up here instead.
++        try:
++            return self._modal(context, event)
++        except Exception as ex:
++            self.session.end()
++            _redraw_3d(context)
++            self.report({'ERROR'}, "Rig part: %s" % ex)
++            return {'CANCELLED'}
++
++    def _modal(self, context, event):
+         if event.type in {'MIDDLEMOUSE', 'WHEELUPMOUSE', 'WHEELDOWNMOUSE', 'TRACKPADPAN', 'TRACKPADZOOM'}:
+             return {'PASS_THROUGH'}
+         if event.type in {'ESC', 'RIGHTMOUSE'} and event.value == 'PRESS':

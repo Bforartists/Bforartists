@@ -1,0 +1,96 @@
+{
+ "case": "heavy",
+ "side": "L",
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": null,
+  "hinted": true
+ },
+ "build_ms": 113.1,
+ "report_bind": {
+  "mode": "whole mesh",
+  "ms": 65.16629999987344,
+  "vertices_without_heat_weights_fixed": 0,
+  "vertices_unweighted_beyond_mask": 3070
+ },
+ "joint_err_mm": {
+  "shoulder": 41.3,
+  "elbow": 38.7,
+  "wrist": 30.3
+ },
+ "user_group": {
+  "vertices": 4466,
+  "kept_at_1": 1358,
+  "changed": 38,
+  "removed": 3070
+ },
+ "weights": {
+  "vertices": 4466,
+  "with_new_weight": 1396,
+  "full": 317
+ },
+ "ik_bend": {
+  "elbow_moved_mm": 197.6,
+  "backward_share": 0.915,
+  "down_share": 0.012
+ },
+ "far_vertices": {
+  "far": 2775,
+  "moved_over_1mm": 0,
+  "max_mm": 0.0
+ },
+ "arm_vertices_moved_mm_median": 60.8,
+ "clothes": {
+  "BIPED Heavy Hair": {
+   "vertices": 278,
+   "moved_over_1mm": 0,
+   "bound": false
+  },
+  "BIPED Heavy Shirt": {
+   "vertices": 1236,
+   "moved_over_1mm": 0,
+   "bound": false
+  },
+  "BIPED Heavy Shoes": {
+   "vertices": 996,
+   "moved_over_1mm": 0,
+   "bound": false
+  },
+  "BIPED Heavy Trousers": {
+   "vertices": 1334,
+   "moved_over_1mm": 0,
+   "bound": false
+  }
+ },
+ "description": {
+  "version": 1,
+  "ids": 10,
+  "duplicate_ids": [],
+  "unresolved": [],
+  "parts": [
+   "Arm.L"
+  ]
+ },
+ "ops_7179": {
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.0,
+    0.0
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.008,
+    7.915
+   ]
+  }
+ },
+ "saved": "h2_heavy_L.blend"
+}

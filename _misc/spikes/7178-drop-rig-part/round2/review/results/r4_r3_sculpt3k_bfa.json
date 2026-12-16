@@ -1,0 +1,36 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "r3_sculpt3k.blend",
+ "texts": 0,
+ "armatures": {
+  "Mirrored skin modifier mesh__0.001 Rig": {
+   "version": 1,
+   "parts": [
+    "Arm.L"
+   ],
+   "bones": 14,
+   "ids": 10,
+   "ids_unique": true,
+   "drivers": 3,
+   "drivers_invalid": 0,
+   "constraints": 10,
+   "sockets": {
+    "DEF-hand.L": "digit_root"
+   }
+  }
+ },
+ "meshes": {
+  "Mirrored skin modifier mesh.001__0.001": {
+   "groups": 0,
+   "modifiers": [],
+   "parent": null
+  },
+  "Mirrored skin modifier mesh__0.001": {
+   "groups": 5,
+   "modifiers": [
+    "ARMATURE"
+   ],
+   "parent": "Mirrored skin modifier mesh__0.001 Rig"
+  }
+ }
+}

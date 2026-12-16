@@ -1,0 +1,48 @@
+{
+ "file": "Arm-Sculpt-CC0.blend",
+ "objects": [
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "in_scene": true,
+   "loc": [
+    -1.27499,
+    -49.14414,
+    -2.79477
+   ],
+   "rot_scale_identity": false,
+   "modifiers": [],
+   "parent": null
+  },
+  {
+   "name": "Mirrored skin modifier mesh.001__0.001",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    -0.19891,
+    -1.01406,
+    0.76609
+   ],
+   "rot_scale_identity": false,
+   "modifiers": [],
+   "parent": null,
+   "verts_base": 198122,
+   "verts_eval": 198122
+  },
+  {
+   "name": "Mirrored skin modifier mesh__0.001",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    -1.11901,
+    -1.01406,
+    0.76609
+   ],
+   "rot_scale_identity": false,
+   "modifiers": [],
+   "parent": null,
+   "verts_base": 2990,
+   "verts_eval": 2990
+  }
+ ]
+}

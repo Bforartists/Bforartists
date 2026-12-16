@@ -1,0 +1,217 @@
+{
+ "case": "socket",
+ "args": [
+  "socket",
+  "front_ortho",
+  "chain3"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "stand": {
+  "body_parent": "Arm",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ],
+  "groups": 8,
+  "bones": 17,
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "vertices": 666
+ },
+ "socket_vs_mirrored_left_shoulder_mm": 9000.0,
+ "socket_vs_rigify_right_shoulder_mm": 0.0,
+ "stand_valid_before": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "controls": 8,
+  "ids": 15,
+  "sockets": {
+   "spine_3": [
+    "limb_root",
+    [
+     -0.19500000774860382,
+     0.07530581951141357,
+     0.004244676325470209
+    ]
+   ]
+  }
+ },
+ "release_ms": 24.1,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "Arm:spine_3",
+  "tube_ms": 7.9,
+  "casts": 1985,
+  "joints": [
+   [
+    "root",
+    [
+     4.304999828338623,
+     8.0,
+     1.4149999618530273
+    ]
+   ],
+   [
+    "e1",
+    [
+     4.1848344802856445,
+     8.002996444702148,
+     1.411000370979309
+    ]
+   ],
+   [
+    "e2",
+    [
+     4.063632488250732,
+     8.008339881896973,
+     1.4099974632263184
+    ]
+   ],
+   [
+    "e3",
+    [
+     3.9425032138824463,
+     8.004240036010742,
+     1.409999132156372
+    ]
+   ],
+   [
+    "wrist",
+    [
+     3.8213231563568115,
+     7.9980645179748535,
+     1.409996747970581
+    ]
+   ],
+   [
+    "hand_tip",
+    [
+     3.6870033740997314,
+     7.901030540466309,
+     1.3970651626586914
+    ]
+   ]
+  ]
+ },
+ "mode_after": "OBJECT",
+ "report": {
+  "part": "chain3",
+  "variant": "chain3",
+  "suffix": ".R",
+  "new_armature": false,
+  "fits": [],
+  "deform_bones": [
+   "seg1.R",
+   "seg2.R",
+   "seg3.R",
+   "seg4.R",
+   "hand.R"
+  ],
+  "sockets_out": [
+   "hand.R"
+  ],
+  "part_collection": "Chain3.R",
+  "bind": {
+   "mode": "region (new bones only, blended; the rest of the mesh is untouched)",
+   "vertices_changed": 114,
+   "vertices": 666,
+   "region_share": 0.1712,
+   "vertices_without_heat_weights_fixed": 0,
+   "size_ratio": 3.96,
+   "ms": 12.295299995457754
+  },
+  "ms": 14.367399999173358,
+  "armature": "Arm"
+ },
+ "armature_built_into": "Arm",
+ "body_after": {
+  "parent": "Arm",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ]
+ },
+ "weights": {
+  "vertices": 666,
+  "old_groups_changed": 114,
+  "old_changed_farther_than_10cm": 0,
+  "max_change_farther_than_10cm": 0.0,
+  "vertices_with_new_weights": 114,
+  "new_weights_farther_than_15cm": 0,
+  "left_arm_weights_changed": 0,
+  "sum_changed_over_1e3": 112,
+  "sum_range_after": [
+   0.9608,
+   1.0
+  ],
+  "sum_range_before": [
+   0.9608,
+   1.0
+  ]
+ },
+ "parents_of_root_bones": {
+  "seg1.R": "spine_3"
+ },
+ "description": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Chain3.R",
+   "Spine"
+  ],
+  "controls": 13,
+  "ids": 21,
+  "sockets": {
+   "spine_3": [
+    "limb_root",
+    [
+     -0.19500000774860382,
+     0.07530581951141357,
+     0.004244676325470209
+    ]
+   ],
+   "hand.R": [
+    "digit_root",
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "chain_joint_spacing_m": [
+  0.12,
+  0.121,
+  0.121,
+  0.121,
+  0.166
+ ],
+ "chain_bends": [],
+ "new_objects": [],
+ "objects_after": [
+  "Arm",
+  "BIPED Light"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

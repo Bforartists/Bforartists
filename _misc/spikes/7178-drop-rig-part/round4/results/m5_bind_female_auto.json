@@ -1,0 +1,17 @@
+{
+ "case": "female",
+ "mode": "auto",
+ "kind": "ok",
+ "reason": "",
+ "state_ms": 69.7,
+ "release_ms": 393.0,
+ "bind": {
+  "mode": "around the part: 1741 of 12502 vertices",
+  "ms": 179.85520000001998,
+  "vertices_without_heat_weights_fixed": 0,
+  "vertices_unweighted_beyond_mask": 10761
+ },
+ "build_ms": 392.8,
+ "vertices": 12502,
+ "weighted_vertices": 1809
+}

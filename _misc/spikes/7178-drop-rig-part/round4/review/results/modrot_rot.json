@@ -1,0 +1,163 @@
+{
+ "case": "rot",
+ "unturned": {
+  "spine": {
+   "kind": "ok",
+   "reason": "",
+   "sockets": {
+    "neck": [
+     4.5,
+     -0.004,
+     1.535
+    ],
+    "shoulder_L": [
+     4.696,
+     -0.0,
+     1.413
+    ],
+    "shoulder_R": [
+     4.304,
+     -0.0,
+     1.413
+    ],
+    "hip_L": [
+     4.603,
+     -0.003,
+     0.89
+    ],
+    "hip_R": [
+     4.397,
+     -0.003,
+     0.89
+    ]
+   }
+  },
+  "socket_names": [
+   "SOCK-hip.L",
+   "SOCK-hip.R",
+   "SOCK-shoulder.L",
+   "SOCK-shoulder.R"
+  ],
+  "arm_L": {
+   "kind": "ok",
+   "reason": "",
+   "socket": "SOCK-shoulder.L",
+   "attach": "SOCK-shoulder.L",
+   "joints": {
+    "shoulder": [
+     4.696,
+     -0.0,
+     1.413
+    ],
+    "elbow": [
+     4.968,
+     0.007,
+     1.41
+    ],
+    "wrist": [
+     5.195,
+     -0.013,
+     1.409
+    ],
+    "hand_tip": [
+     5.383,
+     -0.007,
+     1.405
+    ]
+   },
+   "built": "Arm.L",
+   "bind": "new bones only, blended"
+  },
+  "arm_R": {
+   "kind": "ok",
+   "reason": "",
+   "socket": "SOCK-shoulder.R",
+   "attach": "SOCK-shoulder.R",
+   "joints": {
+    "shoulder": [
+     4.304,
+     -0.0,
+     1.413
+    ],
+    "elbow": [
+     4.032,
+     0.007,
+     1.41
+    ],
+    "wrist": [
+     3.805,
+     -0.013,
+     1.409
+    ],
+    "hand_tip": [
+     3.617,
+     -0.007,
+     1.405
+    ]
+   },
+   "built": "Arm.R",
+   "bind": "new bones only, blended"
+  }
+ },
+ "turned": {
+  "spine": {
+   "kind": "ok",
+   "reason": "",
+   "sockets": {
+    "neck": [
+     4.505,
+     0.0,
+     1.998
+    ],
+    "shoulder_L": [
+     4.5,
+     0.255,
+     1.837
+    ],
+    "shoulder_R": [
+     4.5,
+     -0.255,
+     1.837
+    ],
+    "hip_L": [
+     4.504,
+     0.134,
+     1.157
+    ],
+    "hip_R": [
+     4.504,
+     -0.134,
+     1.157
+    ]
+   }
+  },
+  "socket_names": [
+   "SOCK-hip.L",
+   "SOCK-hip.R",
+   "SOCK-shoulder.L",
+   "SOCK-shoulder.R"
+  ],
+  "arm_L": {
+   "kind": "doubtful",
+   "reason": "too long for this part (96 cm): another part, the torso or a body",
+   "socket": null,
+   "attach": null,
+   "joints": {}
+  },
+  "arm_R": {
+   "kind": "doubtful",
+   "reason": "too long for this part (96 cm): another part, the torso or a body",
+   "socket": null,
+   "attach": null,
+   "joints": {}
+  }
+ },
+ "arm_joint_diff_mm_unscaled": {},
+ "socket_diff_mm_unscaled": {
+  "neck": 1.9,
+  "shoulder_L": 0.2,
+  "shoulder_R": 0.2,
+  "hip_L": 0.1,
+  "hip_R": 0.1
+ }
+}

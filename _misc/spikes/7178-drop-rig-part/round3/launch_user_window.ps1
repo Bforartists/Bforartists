@@ -1,0 +1,52 @@
+# Rigging Kit prototype (#7178 round 3): starts ONE Bforartists window for you to try by hand.
+#   .\launch_user_window.ps1 -Backend opengl -Subject stand      (torso stand: a socket for the right arm)
+#   .\launch_user_window.ps1 -Backend vulkan -Subject light      (light biped, bare mesh)
+#   .\launch_user_window.ps1 -Subject apose                      (an A-posed female body)
+#   .\launch_user_window.ps1 -Subject sculpt                     (the two sculpted arm meshes)
+# -DryRun    only prints what would start: no copy, no folder, no Bforartists.
+# -SelfCheck starts the same start-up script with a flag that makes the window take a screenshot and quit by itself; a watchdog stops exactly
+#            that PID after 60 s. Used to verify the launcher; you do not need it.
+# It copies the blend to session\<stamp>.blend (the originals are never opened), starts a separate Bforartists instance with its own
+# settings folder (--factory-startup), enables the add-on from this folder (nothing is installed), switches the kit on and returns.
+# The log (logs\launch_user_<subject>.log) prints KIT READY with the active shelf and the backend. It never stops or touches any other
+# Bforartists or Blender process. Close the window yourself when you are done.
+param([ValidateSet("opengl","vulkan")][string]$Backend = "opengl", [ValidateSet("stand","light","apose","sculpt")][string]$Subject = "stand", [switch]$DryRun, [switch]$SelfCheck)
+$ErrorActionPreference = "Stop"
+$Work = $PSScriptRoot
+$exe = if ($env:DROP_BFA_EXE) { $env:DROP_BFA_EXE } else { "$env:BFORARTISTS" }
+if (-not $DryRun -and -not (Test-Path $exe)) { throw "Bforartists not found: $exe" }
+$srcName = @{ stand = "torso_socket.blend"; light = "mesh__biped_light.blend"; apose = "mesh__body_female_stylized.blend"; sculpt = "Arm-Sculpt-CC0.blend" }[$Subject]
+$Src = Join-Path $Work ("blend\" + $srcName)
+if (-not (Test-Path -LiteralPath $Src)) { throw "subject file not found: $Src" }
+if (-not (Test-Path -LiteralPath (Join-Path $Work "bfa_rigging\parts.blend"))) { throw "bfa_rigging\parts.blend missing: run bfa_rigging\tools\make_parts.py (see TRY_ME.md)" }
+$stamp = Get-Date -Format "yyyyMMdd_HHmmss"
+$Sess = Join-Path $Work "session"
+$Blendcopy = Join-Path $Sess ("{0}_{1}_{2}.blend" -f $Subject, $Backend, $stamp)
+$Tmp = Join-Path $Work "tmp"; $Logs = Join-Path $Work "logs"
+$UserRes = Join-Path $Work ("userres_user_" + $Backend)
+$script = Join-Path $Work "tests\launch_user.py"
+$a = @("--factory-startup","--gpu-backend",$Backend,"-p","80","60","1500","900",$Blendcopy,"--python",$script,"--",$Subject,$Logs)
+if ($SelfCheck) { $a += "selfquit" }
+$argLine = ($a | ForEach-Object { if ($_ -match '[\s"]') { '"' + ($_ -replace '"','\"') + '"' } else { $_ } }) -join " "
+if ($DryRun) { "DRY RUN would start: $exe $argLine"; "working copy: $Blendcopy"; "settings folder: $UserRes"; return }
+New-Item -ItemType Directory -Force -Path $Sess, $Tmp, $Logs, $UserRes | Out-Null
+Copy-Item -LiteralPath $Src -Destination $Blendcopy
+$envNames = "BLENDER_USER_RESOURCES","TEMP","TMP","PYTHONDONTWRITEBYTECODE"
+$envOld = @{}; foreach ($n in $envNames) { $envOld[$n] = [System.Environment]::GetEnvironmentVariable($n, "Process") }
+try {
+    $env:BLENDER_USER_RESOURCES = $UserRes
+    $env:TEMP = $Tmp; $env:TMP = $Tmp; $env:PYTHONDONTWRITEBYTECODE = "1"
+    # first start with a fresh settings folder: write the settings once in the background so the first-run splash does not cover the window
+    $userpref = Join-Path $UserRes "config\userpref.blend"
+    if (-not (Test-Path $userpref)) { & $exe -b --factory-startup --python-expr "import bpy; bpy.ops.wm.save_userpref()" | Out-Null }
+    $out = Join-Path $Logs ("user_{0}_{1}_{2}.out.txt" -f $Subject, $Backend, $stamp); $err = Join-Path $Logs ("user_{0}_{1}_{2}.err.txt" -f $Subject, $Backend, $stamp)
+    $p = Start-Process -FilePath $exe -ArgumentList $argLine -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
+} finally {
+    foreach ($n in $envNames) { [System.Environment]::SetEnvironmentVariable($n, $envOld[$n], "Process") }
+}
+$p.Id | Out-File (Join-Path $Sess ("last_user_pid_{0}_{1}.txt" -f $Subject, $Backend))
+"Rigging Kit prototype: started PID $($p.Id), backend $Backend, working copy $Blendcopy. Log: $out"
+if ($SelfCheck) {
+    if (-not $p.WaitForExit(60000)) { "watchdog: stopping exactly PID $($p.Id)"; Stop-Process -Id $p.Id -Force }
+    "self-check finished"
+}

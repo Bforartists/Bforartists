@@ -1,0 +1,122 @@
+{
+ "case": "sculpt198k",
+ "variant": "arm",
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "release_ms": 733.4,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "search_ms": 33.4,
+  "patch": 6669
+ },
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".L",
+  "new_armature": true,
+  "fits": [
+   {
+    "bone": "ik_forearm.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00069
+   }
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "sockets_out": [
+   "DEF-hand.L"
+  ],
+  "part_collection": "Arm.L",
+  "bind": {
+   "heat_groups": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L"
+   ],
+   "proxy_vertices_without_heat_weights": 0,
+   "mode": "from proxy (6768 vertices): 198122 of 198122 real vertices weighted",
+   "vertices_changed": 198122,
+   "vertices": 198122,
+   "heat_ms": 129.87010000142618,
+   "ms": 236.03079999884358
+  },
+  "weights": {
+   "vertices": 198122,
+   "short_before": 163768,
+   "unreached_before": 0,
+   "hold_used": true,
+   "rehomed_single_owner_vertices": 0,
+   "pruned_far_weights": 0,
+   "seam_vertices_smoothed": 0,
+   "side_locked": 0,
+   "changed_vertices": 163768,
+   "sum_min": 0.999,
+   "sum_max": 1.0,
+   "ms": 117.49689999851398
+  },
+  "ms": 376.306599999225,
+  "armature": "Mirrored skin modifier mesh.001__0.001 Rig",
+  "attach": "new armature"
+ },
+ "joints_inside_mesh": {
+  "shoulder": true,
+  "elbow": true,
+  "wrist": true,
+  "hand_tip": true
+ },
+ "joints_inside_mesh_union": {
+  "shoulder": true,
+  "elbow": true,
+  "wrist": true,
+  "hand_tip": true
+ },
+ "deform_heads_inside": {
+  "DEF-upper_arm.L": true,
+  "DEF-upper_arm.twist.L": true,
+  "DEF-forearm.L": true
+ },
+ "deform_heads_inside_union": {
+  "DEF-upper_arm.L": true,
+  "DEF-upper_arm.twist.L": true,
+  "DEF-forearm.L": true,
+  "DEF-forearm.twist.L": true,
+  "DEF-hand.L": true
+ },
+ "validate": [
+  "armature: bfa_rig_body missing (required in the note)"
+ ],
+ "weights": {
+  "vertices": 198122,
+  "unweighted": 0,
+  "patch": 6669,
+  "patch_real": 195030,
+  "proxy": true,
+  "unweighted_bbox_m": null,
+  "patch_bbox_m": [
+   [
+    0.03,
+    -2.44,
+    -0.15
+   ],
+   [
+    0.92,
+    -0.89,
+    0.9
+   ]
+  ]
+ },
+ "new_objects": [
+  "Mirrored skin modifier mesh.001__0.001 Rig"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0,
+ "saved": "m2_sculpt198k"
+}

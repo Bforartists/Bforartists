@@ -1,0 +1,173 @@
+{
+ "tag": "r7female",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "drops": {
+   "arm_front": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 1469,
+    "length_m": 0.5846256238082511,
+    "root": "body",
+    "search_ms": 7.638899999619753,
+    "mid_shot": "r7female_opengl_arm_front_mid.png",
+    "target_px": [
+     607.7540893554688,
+     534.7797546386719
+    ],
+    "after_shot": "r7female_opengl_arm_front_after.png",
+    "built": true,
+    "new_objects": [
+     "GEO-body_female_stylized Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 9.9,
+      "elbow": 11.5,
+      "wrist": 12.9,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       9.9
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "arm_q34": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 1453,
+    "length_m": 0.5806762651117517,
+    "root": "body",
+    "search_ms": 7.072500000504078,
+    "mid_shot": "r7female_opengl_arm_q34_mid.png",
+    "target_px": [
+     618.420654296875,
+     542.4028930664062
+    ],
+    "after_shot": "r7female_opengl_arm_q34_after.png",
+    "built": true,
+    "new_objects": [
+     "GEO-body_female_stylized Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 5.1,
+      "elbow": 13.8,
+      "wrist": 14.0,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       5.1
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "forearm_top_ortho": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 1432,
+    "length_m": 0.5700113925908344,
+    "root": "body",
+    "search_ms": 6.784899999729532,
+    "mid_shot": "r7female_opengl_forearm_top_ortho_mid.png",
+    "target_px": [
+     652.77783203125,
+     416.6709899902344
+    ],
+    "after_shot": "r7female_opengl_forearm_top_ortho_after.png",
+    "built": true,
+    "new_objects": [
+     "GEO-body_female_stylized Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 13.3,
+      "elbow": 24.1,
+      "wrist": 16.2,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       13.3
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "arm_side_ortho": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 1462,
+    "length_m": 0.5789954725395097,
+    "root": "body",
+    "search_ms": 7.05149999976129,
+    "mid_shot": "r7female_opengl_arm_side_ortho_mid.png",
+    "target_px": [
+     565.55810546875,
+     534.77978515625
+    ],
+    "after_shot": "r7female_opengl_arm_side_ortho_after.png",
+    "built": true,
+    "new_objects": [
+     "GEO-body_female_stylized Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 5.1,
+      "elbow": 14.1,
+      "wrist": 13.7,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       5.1
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "hand_front": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 891,
+    "length_m": 0.25413480811734146,
+    "root": "body",
+    "search_ms": 4.254899999978079,
+    "mid_shot": "r7female_opengl_hand_front_mid.png",
+    "target_px": [
+     674.3107299804688,
+     419.7915344238281
+    ],
+    "after_shot": "r7female_opengl_hand_front_after.png",
+    "built": true,
+    "new_objects": [
+     "GEO-body_female_stylized Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 326.4,
+      "elbow": 209.6,
+      "wrist": 104.6,
+      "nearest_ref_to_root": [
+       "wristL",
+       78.9
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   }
+  },
+  "drag_start_failures": []
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 32.3,
+ "all_ok": true
+}

@@ -1,0 +1,215 @@
+{
+ "tag": "r5patched",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "wheel changes the variant during the drag (socket)",
+   "ok": true,
+   "started": true,
+   "variants": [
+    "arm",
+    "chain2",
+    "arm"
+   ],
+   "joints": [
+    4,
+    5
+   ]
+  },
+  {
+   "name": "first arm built with a wrist socket",
+   "ok": true,
+   "bones": 30,
+   "sockets": [
+    [
+     "Arm:spine_3",
+     "limb_root"
+    ],
+    [
+     "Arm:DEF-hand.R",
+     "digit_root"
+    ]
+   ]
+  },
+  {
+   "name": "second part built on the wrist",
+   "ok": true,
+   "before": 30,
+   "after": 43
+  },
+  {
+   "name": "click on the tile, then a click in the viewport builds",
+   "ok": true,
+   "before": 43,
+   "after": 56
+  },
+  {
+   "name": "Pose Mode: our shelf is active",
+   "ok": true,
+   "shelf": "VIEW3D_AST_bfa_rig_parts",
+   "mode": "POSE"
+  },
+  {
+   "name": "Pose Mode drop builds on the socket",
+   "ok": true,
+   "before": 17,
+   "after": 30
+  },
+  {
+   "name": "socket with nothing under it builds",
+   "ok": true,
+   "before": 17,
+   "after": 30,
+   "arm_direction_world": {
+    ".R": [
+     0.0,
+     -0.05,
+     0.999
+    ]
+   }
+  },
+  {
+   "name": "drag from the left view's shelf into the right view builds",
+   "ok": true,
+   "before": 17,
+   "after": 30
+  },
+  {
+   "name": "back in Object Mode our shelf is active",
+   "ok": true,
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "unregister with the kit on: object shelf back, no error",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object",
+   "poll_in_dict": true,
+   "asset_poll_qualname": "VIEW3D_AST_object.asset_poll"
+  },
+  {
+   "name": "register again: kit works",
+   "ok": true,
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "a drag starts after re-register",
+   "ok": false
+  }
+ ],
+ "notes": {
+  "wheel_shot": "r5patched_opengl_01_wheel_socket.png",
+  "wrist_mid": {
+   "started": true,
+   "kind": "ok",
+   "socket": "Arm:DEF-hand.R",
+   "length_m": 0.13345379958050138,
+   "finder": "limb",
+   "reason": ""
+  },
+  "wrist_mid_shot": "r5patched_opengl_02_wrist_mid.png",
+  "deform_lengths_mm_first_and_second": {
+   "first": {
+    "DEF-upper_arm.R": 137.3,
+    "DEF-upper_arm.twist.R": 137.3,
+    "DEF-forearm.R": 115.0,
+    "DEF-forearm.twist.R": 115.0,
+    "DEF-hand.R": 189.5
+   },
+   "second": {
+    "DEF-upper_arm.R.001": 28.6,
+    "DEF-upper_arm.twist.R.001": 28.6,
+    "DEF-forearm.R.001": 19.5,
+    "DEF-forearm.twist.R.001": 19.5,
+    "DEF-hand.R.001": 37.2
+   }
+  },
+  "wrist_built_shot": "r5patched_opengl_03_wrist_built.png",
+  "wrist_zoom_shot": "r5patched_opengl_04_wrist_zoom.png",
+  "click_follow": {
+   "invokes": [
+    [
+     "LEFTMOUSE",
+     "RELEASE"
+    ]
+   ],
+   "kind": "ok",
+   "socket": 0
+  },
+  "click_follow_shot": "r5patched_opengl_05_click_follow.png",
+  "selected_after_click_build": [
+   "Arm"
+  ],
+  "bones_after_3_undos": 17,
+  "pose_mid": {
+   "started": true,
+   "kind": "ok",
+   "reason": "",
+   "socket": 0
+  },
+  "pose_mid_shot": "r5patched_opengl_06_pose_mid.png",
+  "mode_after_pose_drop": {
+   "mode": "POSE",
+   "active": "Arm"
+  },
+  "pose_after_shot": "r5patched_opengl_07_pose_after.png",
+  "after_undo_of_pose_drop": {
+   "mode": "OBJECT",
+   "bones": 17
+  },
+  "socket_alone_mid": {
+   "started": true,
+   "kind": "ok",
+   "finder": "socket",
+   "reason": ""
+  },
+  "socket_alone_shot": "r5patched_opengl_08_socket_alone_mid.png",
+  "socket_alone_after_shot": "r5patched_opengl_09_socket_alone_after.png",
+  "views": [
+   [
+    544,
+    52,
+    538,
+    693
+   ],
+   [
+    2,
+    52,
+    539,
+    693
+   ]
+  ],
+  "shelves_two_views": [
+   "VIEW3D_AST_bfa_rig_parts",
+   "VIEW3D_AST_bfa_rig_parts"
+  ],
+  "two_views_mid": {
+   "started": true,
+   "kind": "ok",
+   "socket": 0,
+   "target_px": [
+    784.9831237792969,
+    471.8180236816406
+   ],
+   "from_tile": [
+    42,
+    87.5
+   ]
+  },
+  "two_views_shot": "r5patched_opengl_10_two_views_mid.png",
+  "edit_mode_shelf": {
+   "mode": "EDIT_MESH",
+   "shelf": null
+  },
+  "edit_mode_shot": "r5patched_opengl_11_edit_mode_kit_on.png",
+  "unregistered_shot": "r5patched_opengl_12_unregistered.png",
+  "kit_after_reregister": true,
+  "drag_start_failures": [
+   "after_reregister",
+   "after_reregister",
+   "after_reregister"
+  ]
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 49.4,
+ "all_ok": false
+}

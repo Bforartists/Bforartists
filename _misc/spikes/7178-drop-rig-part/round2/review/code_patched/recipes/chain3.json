@@ -1,0 +1,154 @@
+{
+ "part": "chain3",
+ "format": 2,
+ "doc": "7178v2: FK chain with 3 elbows: 4 segments root to wrist and a hand bone, every bone deforms. Built from the spine recipe's structure.",
+ "landmarks": [
+  "root",
+  "e1",
+  "e2",
+  "e3",
+  "wrist",
+  "hand_tip"
+ ],
+ "sockets": {
+  "root": "limb root: parent of the first segment"
+ },
+ "derive": {
+  "wx": "V(1,0,0)"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "shared": true,
+   "head": "ground(wrist)",
+   "tail": "ground(wrist) + V(0,0.1,0)",
+   "parent": null,
+   "x": "wx",
+   "coll": "Controls"
+  },
+  {
+   "name": "seg1{s}",
+   "head": "root",
+   "tail": "e1",
+   "parent": "@root",
+   "connect": false,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "seg2{s}",
+   "head": "e1",
+   "tail": "e2",
+   "parent": "seg1{s}",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "seg3{s}",
+   "head": "e2",
+   "tail": "e3",
+   "parent": "seg2{s}",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "seg4{s}",
+   "head": "e3",
+   "tail": "wrist",
+   "parent": "seg3{s}",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "hand{s}",
+   "head": "wrist",
+   "tail": "hand_tip",
+   "parent": "seg4{s}",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  }
+ ],
+ "pose": {},
+ "constraints": [],
+ "props": [],
+ "drivers": [],
+ "fit": [],
+ "checks": {
+  "deform_rest": true
+ },
+ "sockets_out": [
+  {
+   "bone": "hand{s}",
+   "kind": "digit_root",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "doc": "the wrist: a hand or a digit part plugs in here"
+  }
+ ],
+ "description": {
+  "doc": "7178v2: FK chain",
+  "kind": "chain",
+  "side": "{S}",
+  "collection": "Chain3.{S}",
+  "plug": "limb_root",
+  "controls": [
+   {
+    "bone": "seg1{s}",
+    "joint": "j1",
+    "deform": "seg1{s}",
+    "index": 0,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "seg2{s}",
+    "joint": "j2",
+    "deform": "seg2{s}",
+    "index": 1,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "seg3{s}",
+    "joint": "j3",
+    "deform": "seg3{s}",
+    "index": 2,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "seg4{s}",
+    "joint": "j4",
+    "deform": "seg4{s}",
+    "index": 3,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "hand{s}",
+    "joint": "wrist",
+    "deform": "hand{s}",
+    "index": 4,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   }
+  ]
+ }
+}

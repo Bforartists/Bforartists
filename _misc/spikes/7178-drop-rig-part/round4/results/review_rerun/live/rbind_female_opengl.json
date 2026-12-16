@@ -1,0 +1,44 @@
+{
+ "tag": "rbind_female",
+ "backend": "opengl",
+ "checks": [],
+ "builds": {
+  "auto": {
+   "kind": "ok",
+   "ms": 427.1,
+   "bind": "around the part: 1752 of 12502 vertices",
+   "armature": "GEO-body_female_stylized Rig"
+  },
+  "proxy": {
+   "kind": "ok",
+   "ms": 348.9,
+   "bind": "from proxy (6120 vertices): 1752 of 12502 real vertices weighted",
+   "armature": "GEO-body_female_stylized PROXYBIND Rig"
+  }
+ },
+ "posed_difference_mm": {
+  "max": 8.2,
+  "p99": 3.3,
+  "median": 0.0,
+  "over_10mm": 0,
+  "vertices": 12502
+ },
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 0.9328355193138123
+  },
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.4253721237182617
+  }
+ },
+ "elapsed_s": 12.6,
+ "all_ok": true
+}

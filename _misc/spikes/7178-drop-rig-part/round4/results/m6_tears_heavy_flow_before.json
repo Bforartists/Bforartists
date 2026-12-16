@@ -1,0 +1,147 @@
+{
+ "subject": "heavy",
+ "order": "flow",
+ "steps": [
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "new armature",
+   "bones": 10
+  },
+  {
+   "label": "arm.L",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-shoulder.L",
+   "built": true,
+   "attach": "socket BIPED Heavy Rig:SOCK-shoulder.L",
+   "bones": 13
+  },
+  {
+   "label": "arm.R",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-shoulder.R",
+   "built": true,
+   "attach": "socket BIPED Heavy Rig:SOCK-shoulder.R",
+   "bones": 13
+  },
+  {
+   "label": "leg.L",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-hip.L",
+   "built": true,
+   "attach": "socket BIPED Heavy Rig:SOCK-hip.L",
+   "bones": 21
+  },
+  {
+   "label": "leg.R",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Heavy Rig:SOCK-hip.R",
+   "built": true,
+   "attach": "socket BIPED Heavy Rig:SOCK-hip.R",
+   "bones": 21
+  }
+ ],
+ "armatures": [
+  "BIPED Heavy Rig"
+ ],
+ "weights": {
+  "vertices": 4466,
+  "no_weight": 340,
+  "sum_min": 0.0,
+  "sum_max": 1.0,
+  "partial_under_0p98": 794
+ },
+ "poses": [
+  {
+   "pose": "hand L forward+up",
+   "edges_over_2x": 25,
+   "edges_over_2x_outside_joint": 1,
+   "edges_over_4x": 24,
+   "max_stretch": 98.3,
+   "max_stretch_outside_joint": 2.0,
+   "bands_pct_height": [
+    70
+   ]
+  },
+  {
+   "pose": "hand R down 10cm",
+   "edges_over_2x": 24,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 24,
+   "max_stretch": 26.8,
+   "max_stretch_outside_joint": 1.3,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "foot R lifted",
+   "edges_over_2x": 20,
+   "edges_over_2x_outside_joint": 8,
+   "edges_over_4x": 20,
+   "max_stretch": 26.3,
+   "max_stretch_outside_joint": 26.3,
+   "bands_pct_height": [
+    0
+   ]
+  },
+  {
+   "pose": "foot L forward",
+   "edges_over_2x": 20,
+   "edges_over_2x_outside_joint": 8,
+   "edges_over_4x": 20,
+   "max_stretch": 7.3,
+   "max_stretch_outside_joint": 7.3,
+   "bands_pct_height": [
+    0
+   ]
+  },
+  {
+   "pose": "spine_1 turned",
+   "edges_over_2x": 50,
+   "edges_over_2x_outside_joint": 50,
+   "edges_over_4x": 50,
+   "max_stretch": 17.9,
+   "max_stretch_outside_joint": 17.9,
+   "bands_pct_height": [
+    70,
+    90
+   ]
+  },
+  {
+   "pose": "chest turned",
+   "edges_over_2x": 50,
+   "edges_over_2x_outside_joint": 50,
+   "edges_over_4x": 43,
+   "max_stretch": 7.1,
+   "max_stretch_outside_joint": 7.1,
+   "bands_pct_height": [
+    70,
+    90
+   ]
+  },
+  {
+   "pose": "hips turned",
+   "edges_over_2x": 59,
+   "edges_over_2x_outside_joint": 59,
+   "edges_over_4x": 50,
+   "max_stretch": 37.0,
+   "max_stretch_outside_joint": 37.0,
+   "bands_pct_height": [
+    0,
+    70,
+    90
+   ]
+  }
+ ],
+ "worst": {
+  "over_2x_outside_joint": 59,
+  "over_4x": 50,
+  "max_stretch": 98.3
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "tag": "l7",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "shoulder: doubtful state with a reason",
+   "ok": true,
+   "state": {
+    "kind": "doubtful",
+    "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)"
+   }
+  },
+  {
+   "name": "shoulder: release builds nothing",
+   "ok": true
+  },
+  {
+   "name": "empty: doubtful state with a reason",
+   "ok": true,
+   "state": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "name": "empty: release builds nothing",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.8202006816864014
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "state_shoulder": {
+  "kind": "doubtful",
+  "reason": "no limb here: the patch grew over the whole mesh (legs are not supported by the arm part)"
+ },
+ "orange_shoulder": [
+  2063,
+  2257
+ ],
+ "state_empty": {
+  "kind": "doubtful",
+  "reason": "the ray hits no mesh"
+ },
+ "orange_empty": [
+  2063,
+  2063
+ ],
+ "elapsed_s": 13.2,
+ "all_ok": true
+}

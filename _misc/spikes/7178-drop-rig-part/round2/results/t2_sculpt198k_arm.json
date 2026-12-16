@@ -1,0 +1,146 @@
+{
+ "case": "sculpt198k",
+ "variant": "arm",
+ "program": "5.4.0 Alpha",
+ "aim_t": 0.5,
+ "tube_ok": true,
+ "tube_reason": "",
+ "tube_ms": 45.21139999269508,
+ "tube_casts": 1279,
+ "vertices": 198122,
+ "tube_length_m": 1.1271811020643476,
+ "root_end": "body",
+ "tip_end": "tip",
+ "bends": [
+  {
+   "s": 0.46928901509598425,
+   "angle_deg": 20.110561397828132
+  }
+ ],
+ "joint_positions_inside_mesh": {
+  "shoulder": true,
+  "elbow": true,
+  "wrist": true,
+  "hand_tip": true
+ },
+ "points_inside_mesh": [
+  40,
+  40
+ ],
+ "build_ms": 21119.285599997966,
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".L",
+  "new_armature": true,
+  "fits": [
+   {
+    "bone": "ik_forearm.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00413
+   }
+  ],
+  "bones": [
+   "root",
+   "fk_upper_arm.L",
+   "fk_forearm.L",
+   "fk_hand.L",
+   "ik_upper_arm.L",
+   "ik_forearm.L",
+   "ik_hand_m.L",
+   "ik_arm_pole.L",
+   "ik_hand.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "sockets_out": [
+   "DEF-hand.L"
+  ],
+  "part_collection": "Arm.L",
+  "bind": {
+   "mode": "whole mesh (the part's region covers 63 % of it; mesh diagonal 2.08 m, new bones 1.09 m long)",
+   "ms": 20933.00060000911,
+   "vertices_without_heat_weights_fixed": 0
+  },
+  "ms": 21119.251299998723,
+  "armature": "Arm Rig"
+ },
+ "bones_inside_mesh": {
+  "DEF-upper_arm.L": true,
+  "DEF-upper_arm.twist.L": true,
+  "DEF-forearm.L": true,
+  "DEF-forearm.twist.L": true,
+  "DEF-hand.L": true
+ },
+ "bone_tails_inside_mesh": {
+  "DEF-upper_arm.L": true,
+  "DEF-upper_arm.twist.L": true,
+  "DEF-forearm.L": true,
+  "DEF-forearm.twist.L": true,
+  "DEF-hand.L": true
+ },
+ "unweighted_vertices": 0,
+ "new_objects": [
+  "Arm Rig"
+ ],
+ "objects_after": [
+  "Arm Rig",
+  "Camera",
+  "Mirrored skin modifier mesh.001__0.001",
+  "Mirrored skin modifier mesh__0.001"
+ ],
+ "asset_armature_in_scene": false,
+ "description_check": {
+  "duplicates": 0,
+  "part_found": true,
+  "controls": 5,
+  "deform_resolves": true,
+  "all_ids_unique": true
+ },
+ "sockets_on_rig": {
+  "DEF-hand.L": [
+   "digit_root",
+   [
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "operators_7179": {
+  "snap_fk_to_ik": {
+   "deform_residual_mm": 0.0007633118912497578,
+   "deform_residual_deg": 0.0,
+   "operator_reported": [
+    0.0007152557373046875,
+    0.0
+   ]
+  },
+  "snap_ik_to_fk": {
+   "deform_residual_mm": 0.016204134119809904,
+   "deform_residual_deg": 0.0,
+   "operator_reported": [
+    0.009888624337859387,
+    0.0
+   ]
+  },
+  "switch_to_FK_deform_residual_mm_deg": [
+   0.0010460572704544214,
+   0.0
+  ],
+  "switch_back_to_IK_deform_residual_mm_deg": [
+   0.016250985324813817,
+   0.0
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+﻿
+diff --git a/bfa_rigging/drop.py b/review/code_patched/bfa_rigging/drop.py
+index 15514a1..d00018c 100644
+--- a/bfa_rigging/drop.py
++++ b/review/code_patched/bfa_rigging/drop.py
+@@ -258,8 +258,10 @@ def preview_geometry(state, view_axes=None):
+ 
+ # --------------------------------------------------------------------------------------------- drawing (never run headless)
+ _face_batches = {}      # id(tris array) -> (array, batch); cleared when the drop ends
+-_hl_batches = {}        # object name -> (lines batch, tris batch, signature); the white target wire, cached per object
++_hl_batches = {}        # object name -> (lines batch, tris batch, signature); the white target wire, cached per object; cleared when the drop ends (review patch)
+ _highlights = {}        # object name -> dict(lines (Nx3 float32, world, pairs), tris (Mx3 float32), sig); numpy data of the target highlight
++_hl_serial = [0]        # review patch: a new number per highlight built. The signature was (id(cache), len(lines)); a real-mesh cache is dropped at the end of a
++                        # drag and the next one can get the same id, so a moved mesh was drawn white where it stood before (live, both backends)
+ 
+ 
+ def _draw_faces(faces):
+@@ -387,6 +389,7 @@ class DropSession:
+         for k in [k for k, c in _caches.items() if not c.is_proxy]:      # a real-mesh cache is cheap and rebuilt each drag; a proxy is kept (round 4), checked by signature
+             del _caches[k]
+         _face_batches.clear()
++        _hl_batches.clear()          # review patch: GPU batches of the white highlight live for one drag (they are rebuilt from _highlights in one draw)
+ 
+ 
+ # --------------------------------------------------------------------------------------------- finding the target
+@@ -445,7 +448,8 @@ def build_highlight(cache):
+     k = max(1, int(math.ceil(len(ed) / HL_MAX_EDGES)))
+     lines = np.ascontiguousarray(w[ed[::k]].reshape(-1, 3))
+     tris = np.ascontiguousarray(w[cache.tri].reshape(-1, 3))
+-    return dict(lines=lines, tris=tris, sig=(id(cache), len(lines)), edges=len(ed), every=k, ms=(time.perf_counter() - t0) * 1000.0)
++    _hl_serial[0] += 1
++    return dict(lines=lines, tris=tris, sig=(_hl_serial[0], len(lines)), edges=len(ed), every=k, ms=(time.perf_counter() - t0) * 1000.0)
+ 
+ 
+ def socket_only_tube(socket, variant, flip=False, fs=None):
+@@ -983,6 +987,8 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
+         tgt = st.get("target")
+         tail = "    Wheel: variant    F: flip root    Esc: cancel" if len(self.defn["variants"]) > 1 else "    F: flip root    Esc: cancel"
+         flt = "  (target: selected meshes only)" if self.allowed else ""
++        if st.get("reason", "").startswith("target: selected meshes only"):
++            flt = ""                 # review patch: the reason already says it (the status bar read "... only (...) (target: selected meshes only)")
+         if st["kind"] == "measuring":
+             ws.status_text_set("measuring %s...%s" % (tgt, flt))
+         elif st["kind"] == "ok":
+diff --git a/bfa_rigging/shelf.py b/review/code_patched/bfa_rigging/shelf.py
+index f26c7e5..6739da2 100644
+--- a/bfa_rigging/shelf.py
++++ b/review/code_patched/bfa_rigging/shelf.py
+@@ -142,7 +142,7 @@ class VIEW3D_PT_bfa_rig_kit(bpy.types.Panel):
+         layout.prop(wm, "bfa_rig_variant", text="Variant")
+         layout.prop(wm, "bfa_rig_flip_root", text="Flip root end")
+         layout.prop(wm, "bfa_rig_max_radius", text="Limb radius limit")
+-        socks = drop.find_sockets(context.scene, "limb_root,digit_root")
++        socks = drop.find_sockets(context.scene, "limb_root,digit_root,leg_root,head_root")      # review patch: the spine's hip and neck sockets were not listed
+         layout.label(text="Sockets in the scene")
+         if not socks:
+             layout.label(text="None")
+diff --git a/tests/launch_user.py b/review/code_patched/tests/launch_user.py
+index 9b9b354..2f37ad1 100644
+--- a/tests/launch_user.py
++++ b/review/code_patched/tests/launch_user.py
+@@ -26,7 +26,9 @@ def log(*a):
+ 
+ 
+ bfa_rigging.register()
+-bodies = {"stand": "BIPED Light", "light": "BIPED Light", "flow": "BIPED Light", "apose": "GEO-body_female_stylized", "sculpt": "Mirrored skin modifier mesh__0.001", "two": None}
++# review patch: `sculpt` selected the 3k arm, and a selected mesh is the only target (round 4's selection filter): the 198k arm of TRY_ME step 3 answered
++# "target: selected meshes only". Nothing is selected for it now, and the view frames both arms.
++bodies = {"stand": "BIPED Light", "light": "BIPED Light", "flow": "BIPED Light", "apose": "GEO-body_female_stylized", "sculpt": None, "two": None}
+ body = bpy.data.objects[bodies[subject]] if bodies[subject] else None
+ if subject == "sculpt":
+     bpy.context.window_manager.bfa_rig_max_radius = 0.3          # the sculpted arms are giants (an arm 2 m long, radius up to 0.3 m); round 3 used 0.2
+@@ -60,6 +62,14 @@ def setup():
+                     bpy.ops.view3d.view_axis(type='FRONT')
+                     if body is not None:
+                         bpy.ops.view3d.view_selected()
++                    elif subject == "sculpt":
++                        # review patch: frame both arms (view_all would take in the file's camera, 49 m away), then leave nothing selected
++                        arms = [o for o in bpy.context.view_layer.objects if o.type == 'MESH']
++                        for o in arms:
++                            o.select_set(True)
++                        bpy.ops.view3d.view_selected()
++                        for o in arms:
++                            o.select_set(False)
+                     else:
+                         bpy.ops.view3d.view_all()
+         return 1.0

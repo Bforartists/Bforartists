@@ -1,0 +1,95 @@
+{
+ "case": "apose",
+ "args": [
+  "apose"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "release_ms": 272.4,
+ "state": {
+  "kind": "ok",
+  "reason": ""
+ },
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".L",
+  "new_armature": true,
+  "fits": [
+   {
+    "bone": "ik_forearm.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00024
+   }
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "sockets_out": [
+   "DEF-hand.L"
+  ],
+  "part_collection": "Arm.L",
+  "bind": {
+   "mode": "region (new bones only, blended; the rest of the mesh is untouched)",
+   "vertices_changed": 1526,
+   "vertices": 12502,
+   "region_share": 0.1221,
+   "vertices_without_heat_weights_fixed": 0,
+   "size_ratio": 3.07,
+   "ms": 241.9023999973433
+  },
+  "ms": 263.95160000538453,
+  "armature": "GEO-body_female_stylized Rig"
+ },
+ "deform_head_error_mm": {
+  "shoulder": 70.0,
+  "elbow": 108.4,
+  "wrist": 20.5
+ },
+ "description": {
+  "errors": [],
+  "parts": [
+   "Arm.L"
+  ],
+  "controls": 5,
+  "ids": 11,
+  "sockets": {
+   "DEF-hand.L": [
+    "digit_root",
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "far_motion": {
+  "far_vertices": 7105,
+  "moved_over_1mm": 0,
+  "max_mm": 0.0
+ },
+ "ik_bend": [
+  [
+   -0.439,
+   0.109,
+   0.892
+  ],
+  134.1
+ ],
+ "new_objects": [
+  "GEO-body_female_stylized Rig"
+ ],
+ "objects_after": [
+  "GEO-body_female_stylized",
+  "GEO-body_female_stylized Rig",
+  "GEO-body_female_stylized.eye.L",
+  "GEO-body_female_stylized.eye.R"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

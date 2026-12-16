@@ -1,0 +1,272 @@
+{
+ "case": "socket",
+ "args": [
+  "socket",
+  "high_p5",
+  "arm"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "stand": {
+  "body_parent": "Arm",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ],
+  "groups": 8,
+  "bones": 17,
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "vertices": 666
+ },
+ "socket_vs_mirrored_left_shoulder_mm": 9000.0,
+ "socket_vs_rigify_right_shoulder_mm": 0.0,
+ "stand_valid_before": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "controls": 8,
+  "ids": 15,
+  "sockets": {
+   "spine_3": [
+    "limb_root",
+    [
+     -0.19500000774860382,
+     0.07530581951141357,
+     0.004244676325470209
+    ]
+   ]
+  }
+ },
+ "release_ms": 61.1,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "Arm:spine_3",
+  "tube_ms": 7.9,
+  "casts": 2005,
+  "joints": [
+   [
+    "shoulder",
+    [
+     4.304999828338623,
+     8.0,
+     1.4149999618530273
+    ]
+   ],
+   [
+    "elbow",
+    [
+     4.032708168029785,
+     8.009765625,
+     1.4100631475448608
+    ]
+   ],
+   [
+    "wrist",
+    [
+     3.804375410079956,
+     7.9972734451293945,
+     1.4099829196929932
+    ]
+   ],
+   [
+    "hand_tip",
+    [
+     3.6101865768432617,
+     7.9988861083984375,
+     1.4040740728378296
+    ]
+   ]
+  ]
+ },
+ "mode_after": "OBJECT",
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".R",
+  "new_armature": false,
+  "fits": [
+   {
+    "bone": "ik_forearm.R",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00186
+   }
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.R",
+   "DEF-upper_arm.twist.R",
+   "DEF-forearm.R",
+   "DEF-forearm.twist.R",
+   "DEF-hand.R"
+  ],
+  "sockets_out": [
+   "DEF-hand.R"
+  ],
+  "part_collection": "Arm.R",
+  "bind": {
+   "mode": "new bones only, blended",
+   "vertices_changed": 112,
+   "vertices": 666,
+   "ms": 11.817900012829341
+  },
+  "ms": 51.38740000256803,
+  "armature": "Arm"
+ },
+ "armature_built_into": "Arm",
+ "body_after": {
+  "parent": "Arm",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ]
+ },
+ "weights": {
+  "vertices": 666,
+  "old_groups_changed": 112,
+  "old_changed_farther_than_10cm": 0,
+  "max_change_farther_than_10cm": 0.0,
+  "vertices_with_new_weights": 112,
+  "new_weights_farther_than_15cm": 0,
+  "left_arm_weights_changed": 0,
+  "sum_changed_over_1e3": 109,
+  "sum_range_after": [
+   0.9608,
+   1.0
+  ],
+  "sum_range_before": [
+   0.9608,
+   1.0
+  ]
+ },
+ "deform_head_error_vs_rigify_right_mm": {
+  "shoulder": 0.0,
+  "elbow": 3.5,
+  "wrist": 4.4
+ },
+ "planned_vs_rigify_right_mm": {
+  "shoulder": 0.0,
+  "elbow": 3.5,
+  "wrist": 4.4
+ },
+ "parents_of_root_bones": {
+  "fk_upper_arm.R": "spine_3",
+  "ik_upper_arm.R": "spine_3",
+  "ik_arm_pole.R": "root",
+  "ik_hand.R": "root",
+  "DEF-upper_arm.R": "spine_3"
+ },
+ "description": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Spine"
+  ],
+  "controls": 13,
+  "ids": 25,
+  "sockets": {
+   "spine_3": [
+    "limb_root",
+    [
+     -0.19500000774860382,
+     0.07530581951141357,
+     0.004244676325470209
+    ]
+   ],
+   "DEF-hand.R": [
+    "digit_root",
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "ik_bend_new_arm": [
+  [
+   0.39,
+   0.904,
+   -0.173
+  ],
+  192.9
+ ],
+ "ik_bend_left_arm_of_stand": [
+  [
+   -0.392,
+   0.908,
+   -0.147
+  ],
+  192.5
+ ],
+ "ops_7179": {
+  "snap_fk_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0002,
+    0.0075
+   ],
+   "operator": [
+    0.0002384185791015625,
+    0.0
+   ]
+  },
+  "snap_ik_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0201,
+    10.1822
+   ],
+   "operator": [
+    0.01974500151076473,
+    10.182089137270877
+   ]
+  },
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0004,
+    0.0028
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0195,
+    0.011
+   ]
+  }
+ },
+ "new_objects": [],
+ "objects_after": [
+  "Arm",
+  "BIPED Light"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

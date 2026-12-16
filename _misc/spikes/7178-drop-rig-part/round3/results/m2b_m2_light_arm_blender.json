@@ -1,0 +1,34 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "m2_light_arm.blend",
+ "texts": 0,
+ "objects": [
+  "BIPED Light",
+  "BIPED Light Rig"
+ ],
+ "armatures": [
+  {
+   "name": "BIPED Light Rig",
+   "version": 1,
+   "parts": [
+    [
+     "Arm.R",
+     "arm"
+    ]
+   ],
+   "bones": 14,
+   "ids": 9,
+   "ids_unique": true,
+   "controls": 5,
+   "controls_with_known_part": 5,
+   "sockets": [
+    [
+     "DEF-hand.R",
+     "digit_root"
+    ]
+   ],
+   "constraints": 10,
+   "drivers": 3
+  }
+ ]
+}

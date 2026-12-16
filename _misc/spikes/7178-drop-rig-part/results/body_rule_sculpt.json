@@ -1,0 +1,41 @@
+{
+ "subject": "sculpt",
+ "rules": {
+  "largest": {
+   "lo": {
+    "drops_first_hit_on_this_mesh": 96,
+    "chose_this_mesh": 86,
+    "markers": 288,
+    "inside_this_mesh": 226
+   },
+   "hi": {
+    "drops_first_hit_on_this_mesh": 119,
+    "chose_this_mesh": 119,
+    "markers": 357,
+    "inside_this_mesh": 327
+   },
+   "all_drops_chosen_equals_first_hit_object": [
+    215,
+    205
+   ]
+  },
+  "first_enclosed": {
+   "lo": {
+    "drops_first_hit_on_this_mesh": 94,
+    "chose_this_mesh": 94,
+    "markers": 282,
+    "inside_this_mesh": 249
+   },
+   "hi": {
+    "drops_first_hit_on_this_mesh": 119,
+    "chose_this_mesh": 119,
+    "markers": 357,
+    "inside_this_mesh": 326
+   },
+   "all_drops_chosen_equals_first_hit_object": [
+    215,
+    215
+   ]
+  }
+ }
+}

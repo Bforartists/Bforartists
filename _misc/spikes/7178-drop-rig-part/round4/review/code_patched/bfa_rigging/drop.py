@@ -1,0 +1,1167 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Drag a rig part from the asset shelf to a glowing target and build it on release (research prototype, #7178 rounds 3 and 4).
+
+  BFA_RIG_OT_drop_part       modal: follows the mouse, finds the target, pre-draws what will be built, builds on release
+  BFA_RIG_OT_build_state     builds from a stored preview state (the release calls the same code; headless tests call it)
+  BFA_RIG_OT_remove_last     removes the part built last
+The shelf (VIEW3D_AST_bfa_rig_parts) and the sidebar panel (VIEW3D_PT_bfa_rig_kit) live in shelf.py.
+
+Round 4: the target mesh under the cursor is checked at EVERY mouse move (a stale target was the round 3 complaint) and drawn white; mesh objects
+selected at the start of the drag are the only targets; dense or messy meshes are searched on a proxy (proxy.py, limb.LimbCache); a part dropped
+on a mesh an armature of the kit already deforms is built into that armature; the kit has three parts (arm, spine, leg).
+
+While dragging: the wheel cycles the part's variants, F flips which end of the limb is the root, Esc or right button cancels.
+The geometry decisions are in preview_geometry() (plain data, tested headless); the draw function only turns that into GPU
+batches and is never run headless (it can crash the driver there). The limb finder is limb.py (tube.py only for comparison),
+the builder is build.py.
+"""
+import bpy
+import os
+import sys
+import json
+import math
+import time
+import numpy as np
+from mathutils import Vector
+from bpy.props import EnumProperty, StringProperty, BoolProperty, FloatProperty
+
+from . import placement
+from . import tube
+from . import limb
+from . import build as build_part
+
+COL_OK = (0.25, 1.0, 0.45, 1.0)          # a limb was found
+COL_DOUBT = (1.0, 0.55, 0.1, 1.0)        # no limb: the ray misses, is too thick, or runs along the limb
+COL_SOCKET = (0.3, 0.8, 1.0, 0.55)       # a socket of the right kind somewhere in the scene
+COL_SOCKET_HOT = (0.6, 1.0, 1.0, 1.0)    # the socket the drop will use
+COL_ROOT = (1.0, 0.85, 0.2, 1.0)         # the root end
+COL_BONE = (0.9, 0.9, 0.95, 0.95)        # ghost bone joints
+COL_BONE_EDGE = (1.0, 0.95, 0.55, 1.0)   # ghost bone outlines: bright yellow-white so they read over a grey mesh
+COL_RING = (0.25, 1.0, 0.45, 0.55)       # rings along the limb
+COL_PATCH = (0.25, 1.0, 0.45, 0.30)      # the area of the target mesh the part will be built into
+COL_TARGET_LINE = (1.0, 1.0, 1.0, 0.55)   # round 4: the target mesh under the cursor, white (the tester's suggestion): its edges ...
+COL_TARGET_FILL = (1.0, 1.0, 1.0, 0.10)   # ... and a faint white skin
+COL_PLANNED_SOCKET = (0.55, 0.85, 1.0, 0.9)   # the sockets the dragged part (the spine) will have: small rings where they will be
+COL_ATTACH = (1.0, 0.75, 0.3, 1.0)        # the line from a new part's root to the bone of the existing rig it will be parented to
+FINDER = "limb"                          # "limb" (round 3, view independent) or "tube" (round 2 ray walk, kept for comparison only)
+DEFAULT_LIMB_LENGTH = 0.70               # shoulder to fingertip of a part built on a socket with no mesh under it (the biped arm proportions)
+SOCKET_RADIUS = 0.05                     # a socket counts when the drop ray passes within 5 cm
+INVOKES = []                             # one record per invoke (tests read the real start event from here)
+_session_handles = []                    # live drop-preview handlers (a leak shows up here)
+LAST_BUILT = {}                          # what the last build made, for "Remove last built part"
+_state_for_exec = {}                     # the preview state BFA_RIG_OT_build_state builds from
+SEARCH_BUDGET_MS = 20.0                  # a search that costs more than this is throttled to the newest mouse position
+MEASURE_VERTS = 20000                    # a mesh with more vertices than this is measured (proxy built) at its first hover, with "measuring..." shown first
+SEED_OUT = 0.12                          # a part dropped on a socket grows from the surface nearest to a point this far (m) out along the socket's direction
+REACH = 0.18                             # a socket of the existing rig within this distance (m) of the found root is used without the cursor being on it
+MEASURE_DELAY_S = 0.0                    # tests: keep "measuring..." on screen at least this long (a screenshot needs it); 0 in normal use
+HL_MAX_EDGES = 60000                     # the white wire of a target has at most this many edges (a dense mesh shows its proxy's edges)
+
+
+# --------------------------------------------------------------------------------------------- part definition
+def definition_from_object(obj, origin="local"):
+    """Part definition from the asset object's custom properties. The recipes travel with the asset (bfa_part_recipes)."""
+    recipes = json.loads(obj["bfa_part_recipes"]) if "bfa_part_recipes" in obj else {}
+    variants = json.loads(obj["bfa_part_variants"])
+    finders = {k: r.get("finder") for k, r in recipes.items()}          # round 4: the part's own limits travel with the recipe
+    return dict(kind=obj["bfa_part_kind"], variants=variants, default=obj.get("bfa_part_default", variants[0]["id"]), recipes=recipes,
+                plug=obj.get("bfa_part_plug", "limb_root"), origin=origin, finders=finders)
+
+
+_defs = {}
+
+
+def read_definition_from_file(path, name):
+    """Reads the part from a library file: the object is loaded into bpy.data (never linked into a scene), read and removed again."""
+    key = (os.path.normcase(path), name)
+    if key in _defs:
+        return _defs[key]
+    with bpy.data.libraries.load(path, link=False) as (src, dst):
+        if name not in src.objects:
+            raise KeyError("no object %r in %s" % (name, os.path.basename(path)))
+        dst.objects = [name]
+    obj = dst.objects[0]
+    arm = obj.data
+    defn = definition_from_object(obj, origin=os.path.basename(path))
+    bpy.data.objects.remove(obj)
+    if arm is not None and arm.users == 0:
+        bpy.data.armatures.remove(arm)
+    _defs[key] = defn
+    return defn
+
+
+def resolve_definition(context, library_type="", library_id="", relative_id=""):
+    """The three shelf properties are the primary route (the drag operator is invoked before the item is marked active, so
+    context.asset is very likely missing then); context.asset is the fallback. Returns (definition, name) or raises."""
+    name = relative_id.replace("\\", "/").split("/")[-1] if relative_id else ""
+    if relative_id and library_type == "LOCAL" and name in bpy.data.objects:
+        return definition_from_object(bpy.data.objects[name], "local"), name
+    if relative_id and library_type == "CUSTOM":
+        for lib in context.preferences.filepaths.asset_libraries:
+            if lib.name == library_id:
+                rel = relative_id.replace("\\", "/")
+                i = rel.lower().find(".blend/")
+                if i >= 0:
+                    nm = rel[i + 7:].split("/")[-1]
+                    return read_definition_from_file(os.path.join(lib.path, rel[:i + 6]), nm), nm
+    asset = getattr(context, "asset", None)
+    if asset is not None:
+        if asset.local_id is not None:
+            return definition_from_object(asset.local_id, "local"), asset.name
+        return read_definition_from_file(asset.full_library_path, asset.name), asset.name
+    raise KeyError("no asset to place")
+
+
+# --------------------------------------------------------------------------------------------- views and sockets
+class RegionView:
+    """The view of a 3D View WINDOW region (the same two methods the headless test views have)."""
+    def __init__(self, region, rv3d):
+        self.region, self.rv3d = region, rv3d
+
+    def ray_at(self, xy):
+        from bpy_extras import view3d_utils
+        return (view3d_utils.region_2d_to_origin_3d(self.region, self.rv3d, xy),
+                view3d_utils.region_2d_to_vector_3d(self.region, self.rv3d, xy).normalized())
+
+    def project(self, pt):
+        from bpy_extras import view3d_utils
+        p = view3d_utils.location_3d_to_region_2d(self.region, self.rv3d, pt)
+        return None if p is None else (p.x, p.y)
+
+
+def view3d_under_mouse(window, mx, my):
+    """(area, region, rv3d) of the 3D View WINDOW region under window coordinates, else None. Points over the shelf, sidebar,
+    toolbar and headers do not count (the WINDOW region lies under them with region overlap)."""
+    if window is None:
+        return None
+
+    def inside(r):
+        return r.x <= mx < r.x + r.width and r.y <= my < r.y + r.height
+    for area in window.screen.areas:
+        if area.type != 'VIEW_3D':
+            continue
+        if any(r.type != 'WINDOW' and r.width > 1 and r.height > 1 and inside(r) for r in area.regions):
+            continue
+        for r in area.regions:
+            if r.type == 'WINDOW' and inside(r):
+                return area, r, r.data
+    return None
+
+
+def find_sockets(scene, kind="limb_root"):
+    """Sockets of `kind`: bones with the custom property bfa_rig_socket on an armature whose data has bfa_rig_version. A socket is a
+    POINT: the bone head plus bfa_rig_socket_offset (float[3], in the bone's rest space). Proposal, see FINDINGS.
+    -> list of dict(label, pos, armature, bone, side, kind)."""
+    out = []
+    kinds = [k.strip() for k in kind.split(",")]          # a part may plug into more than one kind of socket ("limb_root,digit_root")
+    for o in scene.objects:
+        if o.type == 'ARMATURE' and "bfa_rig_version" in o.data:
+            for b in o.data.bones:
+                if "bfa_rig_socket" in b and b["bfa_rig_socket"] in kinds:
+                    off = Vector(tuple(b["bfa_rig_socket_offset"])) if "bfa_rig_socket_offset" in b else Vector()
+                    pos = o.matrix_world @ (b.matrix_local @ off)
+                    side = b.get("bfa_rig_socket_side", "")
+                    out.append(dict(label="%s:%s" % (o.name, b.name), pos=pos, armature=o.name, bone=b.name, side=side, kind=b["bfa_rig_socket"]))
+    return out
+
+
+def nearest_socket(origin, direction, sockets, radius=SOCKET_RADIUS, t_range=None):
+    """index of the socket nearest to the ray line within `radius` (in front of the origin; t_range limits the depth), else None"""
+    hit = placement.find_socket(origin, direction, [(s["label"], s["pos"]) for s in sockets], radius, t_range)
+    return None if hit is None else hit[0]
+
+
+# --------------------------------------------------------------------------------------------- geometry (data only)
+def _circle(centre, right, up, radius, n=16):
+    return [centre + (right * math.cos(2 * math.pi * i / n) + up * math.sin(2 * math.pi * i / n)) * radius for i in range(n + 1)]
+
+
+def _tangent_basis(t):
+    a = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+    e1 = t.cross(a).normalized()
+    return e1, t.cross(e1).normalized()
+
+
+def preview_geometry(state, view_axes=None):
+    """What the drop preview draws, as data. state = dict(kind, tube, sockets, socket_index, reason, ray, target, attach).
+    Returns dict(kind, doubtful, message, target, polylines=[dict(points, colour, width, role)], faces=[dict(tris, colour, role)]).
+    Roles: socket (every matching socket), socket_hot (the one the drop uses), centre_line, ring, root, tip, joint:<name>,
+    bone:<a>-<b> (a ghost bone: a line along the limb between two joints plus a small diamond), seed (doubtful: where the ray went),
+    planned_socket:<name> (round 4: where a part's own sockets will be), attach (round 4: the line to the bone of the existing rig)."""
+    right, up = (Vector(view_axes[0]), Vector(view_axes[1])) if view_axes else (Vector((1, 0, 0)), Vector((0, 0, 1)))
+    out = dict(kind=state.get("kind", "outside"), doubtful=False, message=state.get("reason", ""), polylines=[], faces=[], target=state.get("target"))
+    pl = out["polylines"]
+    hot = state.get("socket_index")
+    for i, s in enumerate(state.get("sockets", [])):
+        if i == hot:
+            pl.append(dict(points=_circle(s["pos"], right, up, 0.045), colour=COL_SOCKET_HOT, width=4.0, role="socket_hot"))
+            pl.append(dict(points=_circle(s["pos"], right, up, 0.028), colour=COL_SOCKET_HOT, width=2.0, role="socket_hot"))
+        else:
+            pl.append(dict(points=_circle(s["pos"], right, up, 0.04), colour=COL_SOCKET, width=2.0, role="socket"))
+    t = state.get("tube")
+    if out["kind"] in ("outside", "measuring") or not t:
+        return out
+    if not t.get("ok"):
+        out["doubtful"] = True
+        c0 = t.get("c0")
+        if c0 is not None:
+            pl.append(dict(points=_circle(c0, right, up, 0.03), colour=COL_DOUBT, width=3.0, role="seed"))
+            pl.append(dict(points=[c0 - right * 0.03 - up * 0.03, c0 + right * 0.03 + up * 0.03], colour=COL_DOUBT, width=3.0, role="seed"))
+            pl.append(dict(points=[c0 - right * 0.03 + up * 0.03, c0 + right * 0.03 - up * 0.03], colour=COL_DOUBT, width=3.0, role="seed"))
+        return out
+    pts, rad = t["points"], t["radii"]
+    cache = _caches.get(t["obj"].name) if t.get("obj") is not None else None
+    if t.get("acc") is not None and cache is not None:
+        if "_tris" not in t:          # the patch as triangles, once per found limb (a drag over one limb draws the same array)
+            t["_tris"] = limb.patch_triangles(cache, t["acc"], None if t.get("finder") == "trunk" else t.get("points"))
+        out["faces"].append(dict(tris=t["_tris"], colour=COL_PATCH, role="patch"))
+    pl.append(dict(points=[p.copy() for p in pts], colour=COL_RING, width=1.5, role="centre_line"))
+    n = len(pts)
+    step = max(1, n // 14)
+    for i in range(0, n, step):
+        tg = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)])
+        if tg.length < 1e-9:
+            continue
+        e1, e2 = _tangent_basis(tg.normalized())
+        pl.append(dict(points=_circle(pts[i], e1, e2, max(rad[i], 0.004)), colour=COL_RING, width=1.5, role="ring"))
+    root = pts[0]
+    pl.append(dict(points=_circle(root, right, up, 0.035), colour=COL_ROOT, width=4.0, role="root"))
+    pl.append(dict(points=[root - right * 0.045, root + right * 0.045], colour=COL_ROOT, width=3.0, role="root"))
+    pl.append(dict(points=[root - up * 0.045, root + up * 0.045], colour=COL_ROOT, width=3.0, role="root"))
+    pl.append(dict(points=_circle(pts[-1], right, up, 0.012), colour=COL_RING, width=2.0, role="tip"))
+    joints = t["joints"]
+    for name, p, _s in joints:
+        pl.append(dict(points=_circle(p, right, up, 0.014), colour=COL_BONE, width=3.0, role="joint:" + name))
+    r_limb = sorted(rad)[len(rad) // 2]
+    for (na, pa, sa), (nb, pb_, sb) in zip(joints, joints[1:]):
+        ln = (pb_ - pa).length
+        if ln < 1e-6:
+            continue
+        # review round 3: each planned bone as an octahedral bone outline (head, tail and a ring of four points 10 % of the length
+        # from the head, width 0.1 of the length capped by the limb radius): 8 edges drawn as one strip, plus a fine line along the medial line
+        ax = (pb_ - pa) / ln
+        e1, e2 = _tangent_basis(ax)
+        w = min(0.1 * ln, r_limb)
+        mid = pa + ax * (0.1 * ln)
+        r1, r2, r3, r4 = mid + e1 * w, mid + e2 * w, mid - e1 * w, mid - e2 * w
+        pl.append(dict(points=[pa.copy(), r1, pb_.copy(), r2, pa.copy(), r3, pb_.copy(), r4, pa.copy()], colour=COL_BONE_EDGE, width=2.0, role="bone:%s-%s" % (na, nb)))
+        pl.append(dict(points=[r1, r2, r3, r4, r1], colour=COL_BONE_EDGE, width=1.0, role="bone_ring:%s-%s" % (na, nb)))
+    for name, p, _kind, _side, est in t.get("socket_points", []):          # round 4: the part's own sockets, small rings where they will be
+        pl.append(dict(points=_circle(p, right, up, 0.03), colour=COL_PLANNED_SOCKET, width=3.0 if not est else 1.5, role="planned_socket:" + name))
+        pl.append(dict(points=_circle(p, right, up, 0.016), colour=COL_PLANNED_SOCKET, width=2.0 if not est else 1.0, role="planned_socket:" + name))
+    at = state.get("attach")
+    if at and at.get("kind") == "bone" and at.get("point") is not None:        # round 4: parented to a bone of the existing rig: show which
+        pl.append(dict(points=[root.copy(), Vector(at["point"])], colour=COL_ATTACH, width=2.5, role="attach"))
+        pl.append(dict(points=_circle(Vector(at["point"]), right, up, 0.02), colour=COL_ATTACH, width=2.5, role="attach"))
+    return out
+
+
+# --------------------------------------------------------------------------------------------- drawing (never run headless)
+_face_batches = {}      # id(tris array) -> (array, batch); cleared when the drop ends
+_hl_batches = {}        # object name -> (lines batch, tris batch, signature); the white target wire, cached per object; cleared when the drop ends (review patch)
+_highlights = {}        # object name -> dict(lines (Nx3 float32, world, pairs), tris (Mx3 float32), sig); numpy data of the target highlight
+_hl_serial = [0]        # review patch: a new number per highlight built. The signature was (id(cache), len(lines)); a real-mesh cache is dropped at the end of a
+                        # drag and the next one can get the same id, so a moved mesh was drawn white where it stood before (live, both backends)
+
+
+def _draw_faces(faces):
+    """The limb patch: translucent triangles lying 1.5 mm over the surface, depth tested so the far side of the body does not show them."""
+    import gpu
+    from gpu_extras.batch import batch_for_shader
+    shader = gpu.shader.from_builtin('UNIFORM_COLOR')
+    gpu.state.blend_set('ALPHA')
+    gpu.state.depth_test_set('LESS_EQUAL')
+    gpu.state.face_culling_set('NONE')
+    for f in faces:
+        tris = f["tris"]
+        if len(tris) == 0:
+            continue
+        hit = _face_batches.get(id(tris))
+        if hit is None or hit[0] is not tris:
+            _face_batches.clear()
+            hit = (tris, batch_for_shader(shader, 'TRIS', {"pos": np.ascontiguousarray(tris.reshape(-1, 3), dtype=np.float32)}))
+            _face_batches[id(tris)] = hit
+        shader.bind()
+        shader.uniform_float("color", f["colour"])
+        hit[1].draw(shader)
+    gpu.state.depth_test_set('NONE')
+    gpu.state.blend_set('NONE')
+
+
+def _draw_target(name):
+    """Round 4: the mesh under the cursor in white: its edges (a dense mesh: its proxy's edges) and a faint skin, depth tested. Drawn under the patch."""
+    hl = _highlights.get(name)
+    if hl is None:
+        return
+    import gpu
+    from gpu_extras.batch import batch_for_shader
+    b = _hl_batches.get(name)
+    if b is None or b[2] != hl["sig"]:
+        sh_l = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+        sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
+        b = (batch_for_shader(sh_l, 'LINES', {"pos": hl["lines"]}), batch_for_shader(sh_f, 'TRIS', {"pos": hl["tris"]}), hl["sig"])
+        _hl_batches[name] = b
+    sh_l = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+    sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
+    gpu.state.blend_set('ALPHA')
+    gpu.state.depth_test_set('LESS_EQUAL')
+    gpu.state.face_culling_set('NONE')
+    sh_f.bind()
+    sh_f.uniform_float("color", COL_TARGET_FILL)
+    b[1].draw(sh_f)
+    vp = gpu.state.viewport_get()
+    sh_l.bind()
+    sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
+    sh_l.uniform_float("lineWidth", 1.0)
+    sh_l.uniform_float("color", COL_TARGET_LINE)
+    b[0].draw(sh_l)
+    gpu.state.depth_test_set('NONE')
+    gpu.state.blend_set('NONE')
+
+
+def _draw_polylines(polylines):
+    import gpu
+    from gpu_extras.batch import batch_for_shader
+    shader = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+    gpu.state.blend_set('ALPHA')
+    gpu.state.depth_test_set('NONE')                 # the limb lies inside the mesh: keep it visible
+    vp = gpu.state.viewport_get()
+    for p in polylines:
+        batch = batch_for_shader(shader, 'LINE_STRIP', {"pos": [tuple(v) for v in p["points"]]})
+        shader.bind()
+        shader.uniform_float("viewportSize", (vp[2], vp[3]))
+        shader.uniform_float("lineWidth", p["width"])
+        shader.uniform_float("color", p["colour"])
+        batch.draw(shader)
+    gpu.state.blend_set('NONE')
+
+
+_preview = {"state": {"kind": "outside"}}
+DRAW_LOG = []           # (target name or None, faces, polylines) of the last draws: tests of the live window read what was drawn
+
+
+def _draw_preview():
+    rv3d = bpy.context.region_data
+    axes = None
+    if rv3d is not None:
+        m = rv3d.view_matrix.inverted().to_3x3()
+        axes = (m @ Vector((1, 0, 0)), m @ Vector((0, 1, 0)))
+    g = preview_geometry(_preview["state"], axes)
+    DRAW_LOG[:] = [(g["target"], len(g["faces"]), len(g["polylines"]))]
+    if g["target"]:
+        _draw_target(g["target"])
+    _draw_faces(g["faces"])
+    _draw_polylines(g["polylines"])
+
+
+class DropSession:
+    """Handler, cursor, status text and timer of one drop, apart from the operator so it can be tested headless."""
+    def __init__(self):
+        self.handle, self.window, self.timer, self.wm, self.workspace = None, None, None, None, None
+
+    def begin(self, window, wm=None, workspace=None):
+        self.window, self.wm, self.workspace = window, wm, workspace
+        if window is not None:
+            window.cursor_modal_set('CROSSHAIR')
+        _preview["state"] = {"kind": "outside"}
+        _verified.clear()
+        self.handle = bpy.types.SpaceView3D.draw_handler_add(_draw_preview, (), 'WINDOW', 'POST_VIEW')
+        _session_handles.append(self.handle)
+        if wm is not None and window is not None:
+            self.timer = wm.event_timer_add(0.03, window=window)
+
+    def end(self):
+        if self.handle is not None:
+            if self.handle in _session_handles:
+                bpy.types.SpaceView3D.draw_handler_remove(self.handle, 'WINDOW')
+                _session_handles.remove(self.handle)
+            self.handle = None
+        if self.timer is not None and self.wm is not None:
+            self.wm.event_timer_remove(self.timer)
+            self.timer = None
+        if self.window is not None:
+            self.window.cursor_modal_restore()
+            self.window = None
+        if self.workspace is not None:
+            self.workspace.status_text_set(None)
+            self.workspace = None
+        _preview["state"] = {"kind": "outside"}
+        for k in [k for k, c in _caches.items() if not c.is_proxy]:      # a real-mesh cache is cheap and rebuilt each drag; a proxy is kept (round 4), checked by signature
+            del _caches[k]
+        _face_batches.clear()
+        _hl_batches.clear()          # review patch: GPU batches of the white highlight live for one drag (they are rebuilt from _highlights in one draw)
+
+
+# --------------------------------------------------------------------------------------------- finding the target
+def variant_ids(defn):
+    return [v["id"] for v in defn["variants"]]
+
+
+CACHE_LOG = []         # (object, vertices, ms, proxy info) of every cache built
+_caches = {}            # object name -> limb.LimbCache. A real-mesh cache lives for one drag; a proxy is kept for the session (round 4) and checked by signature
+_verified = set()       # object names whose cached proxy was checked against the mesh in this drag
+_seed_memo = {}         # (socket label, mesh name, variant) -> (direction index, distance factor) of the seed that found a limb at that socket
+
+
+def mesh_signature(depsgraph, obj):
+    """Round 4: a cheap fingerprint of the evaluated mesh (vertex count, the object's matrix, a strided sample of the coordinates): a cached proxy is
+    reused while it is equal and rebuilt when the mesh, the object or the pose changed."""
+    ev = obj.evaluated_get(depsgraph)
+    me = ev.to_mesh()
+    try:
+        n = len(me.vertices)
+        co = np.empty(n * 3, np.float32)
+        me.vertices.foreach_get("co", co)
+    finally:
+        ev.to_mesh_clear()
+    smp = co.reshape(n, 3)[::max(1, n // 512)]
+    return (n, tuple(round(float(x), 5) for row in obj.matrix_world for x in row), round(float(smp.sum()), 4), round(float(np.abs(smp).sum()), 4))
+
+
+def get_cache(depsgraph, obj):
+    """The limb cache of a target mesh (a proxy for a dense or messy mesh). A proxy built earlier is used again when the mesh is unchanged."""
+    c = _caches.get(obj.name)
+    if c is not None and c.obj == obj:
+        if not c.is_proxy or obj.name in _verified:
+            return c
+        if c.signature == mesh_signature(depsgraph, obj):
+            _verified.add(obj.name)
+            return c
+    c = limb.LimbCache(depsgraph, obj)
+    if c.is_proxy:
+        c.signature = mesh_signature(depsgraph, obj)
+        _verified.add(obj.name)
+    _caches[obj.name] = c
+    _highlights[obj.name] = build_highlight(c)
+    CACHE_LOG.append((obj.name, c.real_nv, c.build_ms, c.proxy_info))      # no console line per cache (review): tests read this list
+    return c
+
+
+def build_highlight(cache):
+    """numpy data of the white target highlight in world space: edge pairs and triangles of the cache's surface (a proxy's for a dense mesh), pushed 0.6 mm
+    along the normals so they lie over the real surface. Edges: all of them, or every k-th when there are more than HL_MAX_EDGES."""
+    t0 = time.perf_counter()
+    M = np.array(cache.M)
+    off = cache.co + cache.nrm * (0.0006 / cache.scale)
+    w = (off @ M[:3, :3].T + M[:3, 3]).astype(np.float32)
+    ed = cache.edges
+    k = max(1, int(math.ceil(len(ed) / HL_MAX_EDGES)))
+    lines = np.ascontiguousarray(w[ed[::k]].reshape(-1, 3))
+    tris = np.ascontiguousarray(w[cache.tri].reshape(-1, 3))
+    _hl_serial[0] += 1
+    return dict(lines=lines, tris=tris, sig=(_hl_serial[0], len(lines)), edges=len(ed), every=k, ms=(time.perf_counter() - t0) * 1000.0)
+
+
+def socket_only_tube(socket, variant, flip=False, fs=None):
+    """A part built on a socket with no mesh under the cursor: default proportions, along the socket's direction (the property
+    bfa_rig_socket_dir, in the socket armature's space) else along the socket bone's local +Y."""
+    fs = fs or limb.finder_spec(variant)
+    rig = bpy.data.objects.get(socket["armature"])
+    bone = rig.data.bones.get(socket["bone"]) if rig is not None else None
+    if bone is not None and "bfa_rig_socket_dir" in bone:
+        d = rig.matrix_world.to_3x3() @ Vector(tuple(bone["bfa_rig_socket_dir"]))
+    elif bone is not None:
+        d = rig.matrix_world.to_3x3() @ (bone.matrix_local.to_3x3() @ Vector((0, 1, 0)))
+    else:
+        d = Vector((0, 0, 1))
+    d.normalize()
+    L = fs["length_expected"] if fs.get("kind") != "trunk" else DEFAULT_LIMB_LENGTH
+    pts = [Vector(socket["pos"]) + d * (L * i / 10.0) for i in range(11)]
+    rad = [0.035] * 11
+    arc = tube._arc(pts)
+    spec = tube.SPECS[variant]
+    plan, bends = tube.plan_joints(pts, arc, rad, spec, fs["hand_frac"], fs["elbow_frac"])
+    joints = [(n, tube.point_at(pts, arc, sv), sv) for n, sv in plan]
+    joints, hinted = limb.apply_bend_hint(joints, spec["elbows"], hint=limb.object_hint(rig.matrix_world, fs["bend_hint"]) if rig is not None else limb.BEND_HINT)   # review patch
+    return dict(ok=True, reason="", part=variant, points=pts, radii=rad, arc=arc, length=arc[-1], bends=bends, joints=joints, hinted=hinted,
+                obj=None, c0=Vector(socket["pos"]), r0=0.035, root_end="socket", tip_end="-", finder="socket", casts=0, ms=0.0, socket=Vector(socket["pos"]))
+
+
+def _socket_dir(so):
+    """world direction a part dropped on this socket points (the socket's bfa_rig_socket_dir, else the socket bone's local +Y)"""
+    rig = bpy.data.objects.get(so["armature"])
+    bone = rig.data.bones.get(so["bone"]) if rig is not None else None
+    if bone is not None and "bfa_rig_socket_dir" in bone:
+        d = rig.matrix_world.to_3x3() @ Vector(tuple(bone["bfa_rig_socket_dir"]))
+    elif bone is not None:
+        d = rig.matrix_world.to_3x3() @ (bone.matrix_local.to_3x3() @ Vector((0, 1, 0)))
+    else:
+        d = Vector((0, 0, 1))
+    return d.normalized()
+
+
+def pick_target(depsgraph, origin, direction, allowed=None):
+    """The target mesh under a cursor ray: (all hits, the chosen object or None, reason when there is none). Round 4: with `allowed` (names of the mesh
+    objects selected when the drag began) only those can be targets; the choice is made at every call, nothing is remembered between calls."""
+    o, d = Vector(origin), Vector(direction).normalized()
+    hits = placement.all_hits(depsgraph, o, d, 1.0e4)
+    use = [h for h in hits if h["obj"] is not None and h["obj"].name in allowed] if allowed else hits
+    body = placement.pick_body(depsgraph, use, None)
+    if body is None:
+        if allowed and any(h["obj"] is not None and h["obj"].type == 'MESH' for h in hits):
+            return hits, None, "target: selected meshes only (the mesh under the cursor is not selected)"
+        return hits, None, "the ray hits no mesh"
+    return use, body, ""
+
+
+def _kit_rig_of(obj):
+    """the armature of the kit (data has bfa_rig_version) that deforms obj, else None"""
+    for m in getattr(obj, "modifiers", ()):
+        if m.type == 'ARMATURE' and m.object is not None and "bfa_rig_version" in m.object.data:
+            return m.object
+    return None
+
+
+def _nearest_bone(rig, pos):
+    """(bone name, closest point on it in world space, distance, why) for a part dropped on a mesh the rig already deforms, with no socket in reach.
+    The bone is the one nearest to the part's root among the bones of the rig's SPINE (the trunk the limbs hang from); a rig with no spine gives its
+    shared root bone; only then the nearest bone of any part (parenting the right arm to the left arm would make the two move together)."""
+    Mw = rig.matrix_world
+
+    def closest(b):
+        a, c = Mw @ b.head_local, Mw @ b.tail_local
+        ab = c - a
+        t = max(0.0, min(1.0, (pos - a).dot(ab) / max(ab.length_squared, 1e-12)))
+        q = a + ab * t
+        return b.name, q, (pos - q).length
+    spine = [b for b in rig.data.bones if not b.name.startswith("SOCK-") and any(c.get("bfa_rig_kind") == "spine" for c in b.collections)]
+    if spine:
+        return min((closest(b) for b in spine), key=lambda x: x[2]) + ("nearest bone of the spine",)
+    if "root" in rig.data.bones:
+        return closest(rig.data.bones["root"]) + ("the rig's root bone (it has no spine)",)
+    cand = [b for b in rig.data.bones if not b.name.startswith("SOCK-") and (b.use_deform or any(c.name in ("FK", "IK", "Controls") for c in b.collections))]
+    if not cand:
+        return None
+    return min((closest(b) for b in cand), key=lambda x: x[2]) + ("nearest bone",)
+
+
+def _has_part(rig, kind):
+    return any(c.get("bfa_rig_kind") == kind for c in rig.data.collections_all)
+
+
+def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, max_radius=0.12, target=None, sockets=None, finder=None,
+               allowed=None, picked=None):
+    """The preview state for a cursor ray: the limb under it (or near a socket), the sockets, the doubtful flag.
+    Round 3: the cursor ray only picks the seed face (first hit on the body); the limb patch is measured on the mesh (limb.py).
+    Round 4: the target is chosen here at every call (`picked` = pick_target's answer when the caller already has it); the part's own finder data
+    (defn["finders"]) selects the limits; a mesh a kit armature already deforms gets the part in that armature."""
+    finder = finder or FINDER
+    if sockets is None:
+        sockets = find_sockets(scene, defn["plug"])
+    o, d = Vector(origin), Vector(direction).normalized()
+    fs = limb.finder_spec(variant, (defn.get("finders") or {}).get(variant))
+    body, rig, zmax = None, None, None
+    if finder == "tube":
+        t = tube.find_tube(depsgraph, origin, direction, target=target, part=variant, flip=flip, common=dict(max_radius=max_radius))
+        t_range = (t["seed_t"][0] - placement.SOCKET_DEPTH_SLACK, t["seed_t"][1] + placement.SOCKET_DEPTH_SLACK) if t.get("seed_t") else None
+        body = t.get("obj")
+    else:
+        hits, body, why = picked if picked is not None else pick_target(depsgraph, o, d, allowed)
+        if body is None:
+            t = dict(ok=False, reason=why, c0=None, points=[], radii=[], joints=[], obj=None, casts=0, ms=0.0, finder="limb")
+            t_range = None
+        else:
+            mine = [h for h in hits if h["obj"] == body]
+            cache = get_cache(depsgraph, body)
+            rig = _kit_rig_of(body)
+            if rig is not None and variant == "leg" and "bfa_rig_trunk_zc" in rig.data:
+                zmax = float(rig.data["bfa_rig_trunk_zc"]) + 0.03 / cache.scale       # the spine knows where the crotch is: a leg starts below it
+            if fs["kind"] == "trunk":
+                t = limb.find_trunk(cache, mine[0]["face"], mine[0]["location"], flip=flip, max_radius=max_radius, fspec=fs)
+            else:
+                t = limb.find_limb(cache, mine[0]["face"], mine[0]["location"], part=variant, flip=flip, max_radius=max_radius, fspec=fs, zmax=zmax)
+            t["seed_t"] = (mine[0]["t"], mine[1]["t"] if len(mine) > 1 else mine[0]["t"] + 0.3)
+            t_range = (t["seed_t"][0] - placement.SOCKET_DEPTH_SLACK, t["seed_t"][1] + placement.SOCKET_DEPTH_SLACK)
+    if finder == "tube":
+        rig = _kit_rig_of(body) if body is not None else None
+    st = dict(kind="ok" if t["ok"] else "doubtful", tube=t, sockets=sockets, socket_index=None, reason=t["reason"], variant=variant, ray=(o, d),
+              target=body.name if body is not None else None, attach=None)
+    i = nearest_socket(origin, direction, sockets, SOCKET_RADIUS, t_range) if fs["kind"] != "trunk" else None
+    if i is None and not t["ok"] and finder == "limb" and fs["kind"] != "trunk":
+        i = nearest_socket(origin, direction, sockets, SOCKET_RADIUS, None)        # a socket under the cursor with no mesh to build into
+    if i is not None and body is not None and fs["kind"] != "trunk" and finder == "limb":
+        # round 4: a socket is under the cursor: the part is the limb that STARTS at it. The cursor ray hits the trunk in front of the socket, so the
+        # seed is the surface nearest to a point a little way out along the socket's direction (the limb's own side of the junction). Candidates: three
+        # distances along the direction and, for a lateral socket (a shoulder), three tilts toward "down" (an arm that hangs, an A-pose); the first
+        # candidate that gives a limb whose root lies within REACH of the socket wins, and is remembered for the next move.
+        so = sockets[i]
+        d_s = _socket_dir(so)
+        cache_b = get_cache(depsgraph, body)
+        down = Vector((0, 0, -1))
+        dirs = [d_s] if abs(d_s.dot(down)) > 0.9 else [d_s, (d_s * 0.6 + down * 0.4).normalized(), (d_s * 0.3 + down * 0.7).normalized()]
+        key = (so["label"], body.name, variant)
+        cands = ([_seed_memo[key]] if key in _seed_memo else []) + [(a, b_) for b_ in (0.12, 0.20, 0.30) for a in range(len(dirs))]
+        t2, reasons = None, []
+        for a, b_ in cands:
+            sf, sl = cache_b.seed_near(Vector(so["pos"]) + dirs[min(a, len(dirs) - 1)] * b_ * max_radius / limb.ARM_RADIUS)
+            if sf is None:
+                continue
+            tt = limb.find_limb(cache_b, sf, sl, part=variant, flip=flip, max_radius=max_radius, fspec=fs, zmax=zmax)
+            if tt["ok"] and (tt["joints"][0][1] - Vector(so["pos"])).length <= 1.6 * REACH * max_radius / limb.ARM_RADIUS:
+                t2 = tt
+                _seed_memo[key] = (a, b_)
+                break
+            reasons.append(tt["reason"])
+        if t2 is not None:
+            t2["seed_t"] = t.get("seed_t")
+            t = t2
+            st.update(kind="ok", tube=t, reason="")
+        else:
+            st["socket_seed_reason"] = reasons[0] if reasons else "no surface near the socket"      # why the limb that starts at the socket was not found
+    if i is not None and not t["ok"]:
+        # no limb to follow (no mesh under the cursor, or the mesh there is no limb): the part is built on the socket with the part's
+        # default proportions and the socket's direction
+        st.update(kind="ok", tube=socket_only_tube(sockets[i], variant, fs=fs), socket_index=i, reason="")
+        return st
+    if i is not None and t["ok"]:
+        st["socket_index"] = i
+        st["tube"] = tube.with_root(t, sockets[i]["pos"], variant)       # the root joint goes to the socket
+    elif t["ok"] and rig is not None and fs["kind"] == "trunk":
+        # a spine into a rig that has no spine yet: parented to the rig's root bone
+        if _has_part(rig, "spine"):
+            st.update(kind="doubtful", reason="this rig already has a spine")
+        else:
+            st["attach"] = dict(kind="bone", rig=rig.name, bone="root" if "root" in rig.data.bones else rig.data.bones[0].name, point=None, dist=0.0)
+    elif t["ok"] and rig is not None:
+        # round 4 (point 4 of the first hands-on): a second part on a mesh the kit's armature already deforms is built INTO that armature.
+        # Attach rule: the nearest socket of that rig that fits the part and lies within REACH of the found root; else the rig's nearest bone to the
+        # root joint. Said in the status bar and in the report line.
+        root = t["joints"][0][1]
+        near = [(k, (Vector(s["pos"]) - root).length) for k, s in enumerate(sockets) if s["armature"] == rig.name]
+        near = [x for x in near if x[1] <= REACH * max_radius / limb.ARM_RADIUS]
+        if near:
+            k = min(near, key=lambda x: x[1])[0]
+            st["socket_index"] = k
+            st["tube"] = tube.with_root(t, sockets[k]["pos"], variant)
+            st["attach"] = dict(kind="socket", rig=rig.name, bone=sockets[k]["bone"], point=None, dist=min(near, key=lambda x: x[1])[1])
+        else:
+            nb = _nearest_bone(rig, root)
+            if nb is not None:
+                st["attach"] = dict(kind="bone", rig=rig.name, bone=nb[0], point=nb[1], dist=nb[2], why=nb[3])
+    elif t["ok"] and body is not None and _bound_to(body):
+        # review patch: without a socket the release makes a new armature and binds the whole mesh to it; a mesh that an armature that is not the
+        # kit's already deforms would get a second Armature modifier and weights on every vertex (the body follows the new part)
+        st["kind"] = "doubtful"
+        st["reason"] = "the mesh is already bound to %s (not a rig of this kit): drop on a socket" % _bound_to(body)
+    return st
+
+
+def _bound_to(obj):
+    """review patch: name of an armature that already deforms obj, else None"""
+    for m in getattr(obj, "modifiers", ()):
+        if m.type == 'ARMATURE' and m.object is not None:
+            return m.object.name
+    return None
+
+
+def landmarks_of(state):
+    """the landmarks a recipe asks for: the joints of the planned chain, and (a spine) the points of its own sockets as sock_<name>"""
+    t = state["tube"]
+    lm = {n: p for n, p, _s in t["joints"]}
+    for name, p, _kind, _side, _est in t.get("socket_points", []):
+        lm["sock_" + name] = p
+    return lm
+
+
+def side_of(state, obj, fs=None):
+    """L or R: the socket's own side, else which side of the mesh object's own X axis the root is on; C for a part on the midline (the spine)"""
+    if fs is not None and fs.get("side") == "C":
+        return "C"
+    i = state.get("socket_index")
+    if i is not None and state["sockets"][i].get("side") in ("L", "R"):
+        return state["sockets"][i]["side"]
+    root = state["tube"]["joints"][0][1]
+    if obj is None:          # a part built on a socket with no mesh under it and no side on the socket (the wrist socket): the socket armature's own frame
+        i = state.get("socket_index")
+        obj = bpy.data.objects.get(state["sockets"][i]["armature"]) if i is not None else None
+    if obj is None:
+        return "L"
+    return "R" if (obj.matrix_world.inverted() @ root).x < 0 else "L"
+
+
+FORCE_BIND = None        # tests: "proxy" binds from a proxy whatever the size, "auto" never does; None = by size (build.BIND_PROXY_MIN_VERTS)
+
+
+def prepare_build(context, state):
+    """Round 4: what the release needs from the caches, taken while they exist (the drop session clears the real-mesh caches when it ends): the
+    patch as a mask over the REAL vertices, and, for a dense mesh, the proxy and the real-to-proxy map the bind reads weights through.
+    Stored in state["_prep"]; a second call does nothing."""
+    if "_prep" in state:
+        return state["_prep"]
+    t = state.get("tube") or {}
+    body = t.get("obj")
+    prep = dict(region=None, proxy=None, bind_mode="auto")
+    if body is not None:
+        dg = context.evaluated_depsgraph_get()
+        cache = _caches.get(body.name)
+        if cache is not None and t.get("acc") is not None:
+            prep["region"] = cache.real_region(dg, t["acc"])
+        nreal = len(body.data.vertices)
+        want = FORCE_BIND == "proxy" or (FORCE_BIND is None and nreal > build_part.BIND_PROXY_MIN_VERTS)
+        if want:
+            pc = cache if (cache is not None and cache.is_proxy) else limb.LimbCache(dg, body, proxy="always")
+            prep["proxy"] = dict(co=pc.co, tris=pc.tri, nn=pc.real_to_proxy(dg))
+            prep["bind_mode"] = "proxy"
+    state["_prep"] = prep
+    return prep
+
+
+def build_from_state(context, state, defn):
+    """Builds the part the preview showed. Returns the build report. The part asset's armature is never linked into the scene:
+    the recipe comes from the definition's data. Raises when there is nothing to build."""
+    t = state.get("tube")
+    if state.get("kind") != "ok" or not t or not t.get("ok"):
+        raise RuntimeError("nothing to build: " + (state.get("reason") or "no limb under the cursor"))
+    variant = state["variant"]
+    body = t["obj"]
+    rec = defn["recipes"].get(variant)
+    fs = limb.finder_spec(variant, (defn.get("finders") or {}).get(variant))
+    i = state.get("socket_index")
+    at = state.get("attach")
+    rig, bone = None, None
+    attach_text = "new armature"
+    if i is not None:
+        s = state["sockets"][i]
+        rig, bone = bpy.data.objects.get(s["armature"]), s["bone"]
+        attach_text = "socket %s" % s["label"]
+    elif at is not None:
+        rig, bone = bpy.data.objects.get(at["rig"]), at["bone"]
+        attach_text = "parented to bone %s of %s (%s, %.0f mm from the root)" % (bone, at["rig"], at.get("why", "nearest bone"), 1000 * at.get("dist", 0.0))
+    r_med = sorted(t["radii"])[len(t["radii"]) // 2]
+    mode_before = context.mode          # review patch: a drop made in Pose Mode ended in Object Mode
+    if rig is None and body is not None and _bound_to(body):       # review patch: never bind a bound mesh a second time
+        raise RuntimeError("nothing to build: the mesh is already bound to %s: drop on a socket" % _bound_to(body))
+    if fs["kind"] == "trunk" and rig is not None and _has_part(rig, "spine"):
+        raise RuntimeError("nothing to build: this rig already has a spine")
+    prep = prepare_build(context, state)
+    before = set(o.name for o in bpy.data.objects)
+    before_arm = set(bpy.data.armatures.keys())
+    bones_before = set(rig.data.bones.keys()) if rig is not None else set()
+    colls_before = set(rig.data.collections_all.keys()) if rig is not None else set()
+    groups_before = set(body.vertex_groups.keys()) if body is not None else set()
+    parent_before = (body.parent.name if body is not None and body.parent else None, body.parent_type if body is not None else None,
+                     [list(r) for r in body.matrix_parent_inverse] if body is not None else None)
+    weights_before = None
+    if rig is not None and body is not None:
+        weights_before = {v.index: {body.vertex_groups[g.group].name: g.weight for g in v.groups} for v in body.data.vertices} if len(body.data.vertices) <= 60000 else None
+    region = prep["region"] if (body is not None and (rig is None or fs["kind"] == "trunk")) else None
+    try:
+        rep = build_part.build_part(rec if rec is not None else variant, landmarks_of(state), armature=rig, socket_bone=bone, side=side_of(state, body, fs), mesh=body,
+                                    variant=variant, mask_radius=(1.5 * r_med if rig is not None else 1.2 * max(t["radii"])), name=(body.name + " Rig") if body is not None else None,
+                                    region=region, bind_mode=prep["bind_mode"], proxy=prep["proxy"])
+    except Exception:
+        # review patch: a failed build leaves nothing behind (the operator returns CANCELLED, so no undo step would hold the remains)
+        _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before)
+        raise
+    rep["attach"] = attach_text
+    if fs["kind"] == "trunk" and t.get("zc") is not None:
+        # the legs of this character start below the crotch the spine found: kept on the rig's data, read by the leg finder (local frame of the mesh)
+        bpy.data.objects[rep["armature"]].data["bfa_rig_trunk_zc"] = float(t["zc"])
+    LAST_BUILT.clear()
+    LAST_BUILT.update(dict(armature=rep["armature"], new_armature=rep["new_armature"], bones=rep["bones"], collection=rep["part_collection"],
+                           mesh=body.name if body is not None else None, deform_bones=rep["deform_bones"], weights_before=weights_before,
+                           new_objects=sorted(set(o.name for o in bpy.data.objects) - before), parent_before=parent_before))
+    out = bpy.data.objects[rep["armature"]]
+    for o in context.view_layer.objects:
+        o.select_set(False)
+    out.select_set(True)
+    context.view_layer.objects.active = out
+    out.show_in_front = True        # review round 3: the new bones lie inside the mesh and were invisible after the release
+    if mode_before == 'POSE' and out.type == 'ARMATURE' and out.mode != 'POSE':
+        bpy.ops.object.mode_set(mode='POSE')        # review patch: back to the mode the artist dropped in
+    return rep
+
+
+def _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before):
+    """review patch: undo what a build that raised has made so far: new objects and armatures, new bones, collections and groups"""
+    try:
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+    except Exception:
+        pass
+    for n in set(o.name for o in bpy.data.objects) - before:
+        bpy.data.objects.remove(bpy.data.objects[n])
+    for n in set(bpy.data.armatures.keys()) - before_arm:
+        if bpy.data.armatures[n].users == 0:
+            bpy.data.armatures.remove(bpy.data.armatures[n])
+    if rig is not None:
+        new_bones = set(rig.data.bones.keys()) - bones_before
+        if new_bones:
+            context.view_layer.objects.active = rig
+            bpy.ops.object.mode_set(mode='EDIT')
+            for n in new_bones:
+                if n in rig.data.edit_bones:
+                    rig.data.edit_bones.remove(rig.data.edit_bones[n])
+            bpy.ops.object.mode_set(mode='OBJECT')
+        for n in set(rig.data.collections_all.keys()) - colls_before:
+            c = rig.data.collections_all.get(n)
+            if c is not None:
+                rig.data.collections.remove(c)
+        if rig.animation_data and new_bones:
+            for fc in [f for f in rig.animation_data.drivers if any(('"%s"' % n) in f.data_path for n in new_bones)]:
+                rig.animation_data.drivers.remove(fc)
+    if body is not None:
+        for n in set(body.vertex_groups.keys()) - groups_before:
+            body.vertex_groups.remove(body.vertex_groups[n])
+        for vi, ws in (weights_before or {}).items():
+            for g, w in ws.items():
+                if g in body.vertex_groups:
+                    body.vertex_groups[g].add([vi], w, 'REPLACE')
+
+
+def remove_last_built():
+    """Takes the last built part out again. A new armature is deleted with the mesh's modifier and groups; a part added to an
+    armature loses its bones, collection and groups, and the weights it blended in are restored (kept at build time)."""
+    L = LAST_BUILT
+    if not L:
+        return "nothing to remove"
+    rig = bpy.data.objects.get(L["armature"])
+    mesh = bpy.data.objects.get(L["mesh"]) if L.get("mesh") else None
+    if mesh is not None:
+        for m in [m for m in mesh.modifiers if m.type == 'ARMATURE' and m.object == rig and L["new_armature"]]:
+            mesh.modifiers.remove(m)
+        if L["new_armature"] and mesh.parent == rig:
+            mw = mesh.matrix_world.copy()
+            pb_ = L.get("parent_before") or (None, None, None)      # review patch: give the mesh its old parent back (it was lost)
+            old = bpy.data.objects.get(pb_[0]) if pb_[0] else None
+            mesh.parent = old
+            if old is not None:
+                from mathutils import Matrix
+                mesh.parent_type = pb_[1]
+                mesh.matrix_parent_inverse = Matrix(pb_[2])
+            mesh.matrix_world = mw
+        for n in L["deform_bones"]:
+            if n in mesh.vertex_groups:
+                mesh.vertex_groups.remove(mesh.vertex_groups[n])
+        wb = L.get("weights_before")
+        if wb and not L["new_armature"]:
+            for vi, ws in wb.items():
+                for g, w in ws.items():
+                    if g in mesh.vertex_groups:
+                        mesh.vertex_groups[g].add([vi], w, 'REPLACE')
+    if rig is None:
+        L.clear()
+        return "armature already gone"
+    if L["new_armature"]:
+        data = rig.data
+        bpy.data.objects.remove(rig)
+        bpy.data.armatures.remove(data)
+    else:
+        bpy.context.view_layer.objects.active = rig
+        bpy.ops.object.mode_set(mode='EDIT')
+        for n in L["bones"]:
+            if n in rig.data.edit_bones:
+                rig.data.edit_bones.remove(rig.data.edit_bones[n])
+        bpy.ops.object.mode_set(mode='OBJECT')
+        col = rig.data.collections_all.get(L["collection"]) if L.get("collection") else None
+        if col is not None:
+            rig.data.collections.remove(col)
+        if rig.animation_data:
+            for fc in [f for f in rig.animation_data.drivers if any(('"%s"' % n) in f.data_path for n in L["bones"])]:
+                rig.animation_data.drivers.remove(fc)
+    L.clear()
+    return "removed"
+
+
+# --------------------------------------------------------------------------------------------- operators
+def _redraw_3d(context):
+    for w in context.window_manager.windows:
+        for a in w.screen.areas:
+            if a.type == 'VIEW_3D':
+                a.tag_redraw()
+
+
+def _wm_variant(wm, defn):
+    ids = variant_ids(defn)
+    return wm.bfa_rig_variant if wm.bfa_rig_variant in ids else defn["default"]
+
+
+class BFA_RIG_OT_drop_part(bpy.types.Operator):
+    """Drag a rig part onto a socket or a limb: the target lights up, release builds the part there"""
+    bl_idname = "bfa_rig.drop_part"
+    bl_label = "Place Part"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    # the shelf writes the C integer (eAssetLibraryType: LOCAL 1, ALL 2, ESSENTIALS 3, ONLINE_ESSENTIALS 4, CUSTOM 100) with RNA_enum_set
+    asset_library_type: EnumProperty(items=[('ALL', "All", "", 2), ('LOCAL', "Local", "", 1), ('ESSENTIALS', "Essentials", "", 3),
+                                            ('ONLINE_ESSENTIALS', "Online Essentials", "", 4), ('CUSTOM', "Custom", "", 100)],
+                                     default='LOCAL', options={'HIDDEN', 'SKIP_SAVE'})
+    asset_library_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    relative_asset_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    release_confirm: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="Confirm when the start button is released")
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode in {'OBJECT', 'POSE'}
+
+    def invoke(self, context, event):
+        try:
+            self.defn, self.asset_name = resolve_definition(context, self.asset_library_type, self.asset_library_identifier, self.relative_asset_identifier)
+        except Exception as ex:
+            self.report({'ERROR'}, "Rig part: %s" % ex)
+            return {'CANCELLED'}
+        wm = context.window_manager
+        wm.bfa_rig_variant = _wm_variant(wm, self.defn)
+        self.flip_at_start = wm.bfa_rig_flip_root      # review patch: F during one drag must not flip the next drop too
+        self.sockets = find_sockets(context.scene, self.defn["plug"])
+        # round 4: mesh objects selected when the drag starts are the only targets; with none selected any mesh can be
+        self.allowed = set(o.name for o in context.selected_objects if o.type == 'MESH')
+        # drag from the shelf: the start button is still down, release builds. Click on the shelf: a later click builds.
+        self.release_mode = self.release_confirm or event.value in {'CLICK_DRAG', 'PRESS'}
+        has_asset = getattr(context, "asset", None) is not None
+        INVOKES.append(dict(type=event.type, value=event.value, context_asset=has_asset, library_type=self.asset_library_type,
+                            library_id=self.asset_library_identifier, relative_id=self.relative_asset_identifier, mouse=(event.mouse_x, event.mouse_y),
+                            allowed=sorted(self.allowed)))
+        print("BFA_RIG drop invoked: event type=%s value=%s context.asset=%s library=%s/%s id=%s -> %s%s" % (
+            event.type, event.value, has_asset, self.asset_library_type, self.asset_library_identifier, self.relative_asset_identifier,
+            "build on release" if self.release_mode else "build on click", " (targets: selected meshes %s)" % sorted(self.allowed) if self.allowed else ""))
+        self.state = {"kind": "outside", "sockets": self.sockets, "target": None}
+        self.last_xy, self.dirty, self.last_cost, self.last_end = None, False, 0.0, 0.0
+        self.measuring = None          # name of a mesh whose proxy is about to be built (shown as "measuring <name>..." for one timer tick)
+        self.session = DropSession()
+        self.session.begin(context.window, wm, getattr(context, "workspace", None))
+        try:
+            self.update(context, event, force=True)
+        except Exception as ex:
+            self.session.end()
+            self.report({'ERROR'}, "Rig part: %s" % ex)
+            return {'CANCELLED'}
+        wm.modal_handler_add(self)
+        return {'RUNNING_MODAL'}
+
+    def search(self, context, event):
+        """one search at the event's mouse position; the cost decides whether later moves are throttled.
+        Round 4: the target mesh under the cursor is chosen FIRST and written into the state at once, so the white highlight and the status bar
+        follow the cursor even when the limb search that follows is slow, throttled or deferred."""
+        t0 = time.perf_counter()
+        wm = context.window_manager
+        hit = view3d_under_mouse(context.window, event.mouse_x, event.mouse_y)
+        if hit is None:
+            self.state = {"kind": "outside", "sockets": self.sockets, "target": None}
+        else:
+            area, region, rv3d = hit
+            o, d = RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
+            dg = context.evaluated_depsgraph_get()
+            picked = pick_target(dg, o, d, self.allowed)
+            body = picked[1]
+            name = body.name if body is not None else None
+            if name != self.state.get("target"):
+                # a different mesh (or none): the old limb is dropped now, not when the new search is done
+                self.state = {"kind": "outside", "sockets": self.sockets, "target": name, "reason": picked[2]}
+                _preview["state"] = self.state
+            if body is not None and self.needs_measuring(body):
+                if self.measuring != name:
+                    # a dense mesh: its proxy is built at this first hover; say so first and build on the next timer tick so the words are drawn
+                    self.measuring = name
+                    self.state = {"kind": "measuring", "sockets": self.sockets, "target": name, "reason": "measuring %s..." % name}
+                    _preview["state"] = self.state
+                    self.set_status(context)
+                    _redraw_3d(context)
+                    self.dirty = True
+                    self.measure_not_before = time.perf_counter() + MEASURE_DELAY_S
+                    return
+                if time.perf_counter() < getattr(self, "measure_not_before", 0.0):
+                    self.dirty = True
+                    return
+                self.measuring = None
+            self.state = make_state(dg, context.scene, self.defn, _wm_variant(wm, self.defn), o, d, flip=wm.bfa_rig_flip_root, max_radius=wm.bfa_rig_max_radius,
+                                    sockets=self.sockets, allowed=self.allowed, picked=picked)
+        _preview["state"] = self.state
+        self.set_status(context)
+        _redraw_3d(context)
+        self.last_cost = (time.perf_counter() - t0) * 1000.0
+        self.last_end = time.perf_counter()
+
+    @staticmethod
+    def needs_measuring(body):
+        c = _caches.get(body.name)
+        return (c is None or (c.is_proxy and body.name not in _verified)) and len(body.data.vertices) > MEASURE_VERTS
+
+    def set_status(self, context):
+        ws = getattr(context, "workspace", None)
+        if ws is None:
+            return
+        st = self.state
+        v = [x for x in self.defn["variants"] if x["id"] == _wm_variant(context.window_manager, self.defn)]
+        label = v[0]["label"] if v else ""
+        tgt = st.get("target")
+        tail = "    Wheel: variant    F: flip root    Esc: cancel" if len(self.defn["variants"]) > 1 else "    F: flip root    Esc: cancel"
+        flt = "  (target: selected meshes only)" if self.allowed else ""
+        if st.get("reason", "").startswith("target: selected meshes only"):
+            flt = ""                 # review patch: the reason already says it (the status bar read "... only (...) (target: selected meshes only)")
+        if st["kind"] == "measuring":
+            ws.status_text_set("measuring %s...%s" % (tgt, flt))
+        elif st["kind"] == "ok":
+            t = st["tube"]
+            if st.get("socket_index") is not None:
+                where = "socket %s" % st["sockets"][st["socket_index"]]["label"]
+            elif st.get("attach"):
+                where = "%s (%s)" % ("limb (%.0f cm)" % (t["length"] * 100), "parented to bone %s" % st["attach"]["bone"])
+            else:
+                where = "%s (%.0f cm, root: %s)" % ("trunk" if t.get("finder") == "trunk" else "limb", t["length"] * 100, t["root_end"])
+            ws.status_text_set("%s on %s%s%s%s" % (label, tgt if tgt else "", " - " if tgt else "", where, flt) + tail)
+        elif st["kind"] == "doubtful":
+            ws.status_text_set("%s: %s%s%s" % (label, ("target: %s - " % tgt) if tgt else "", st.get("reason", ""), flt) + tail)
+        else:
+            ws.status_text_set("%s: move over a mesh or a socket%s%s" % (label, flt, tail))
+
+    def update(self, context, event, force=False):
+        self.last_xy = (event.mouse_x, event.mouse_y)
+        busy = (time.perf_counter() - self.last_end) * 1000.0 < self.last_cost      # the last search is still "fresh": wait for the timer
+        if force or not (self.last_cost > SEARCH_BUDGET_MS and busy):
+            self.dirty = False
+            self.search(context, event)
+        else:
+            self.dirty = True
+            # round 4: even a throttled move updates WHICH mesh is the target (a few ray casts): the highlight never lags behind the cursor
+            self.refresh_target_only(context, event)
+
+    def refresh_target_only(self, context, event):
+        hit = view3d_under_mouse(context.window, event.mouse_x, event.mouse_y)
+        name = None
+        if hit is not None:
+            area, region, rv3d = hit
+            o, d = RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
+            picked = pick_target(context.evaluated_depsgraph_get(), o, d, self.allowed)
+            name = picked[1].name if picked[1] is not None else None
+        if name != self.state.get("target"):
+            self.state = {"kind": "outside", "sockets": self.sockets, "target": name}
+            _preview["state"] = self.state
+            self.set_status(context)
+            _redraw_3d(context)
+
+    def modal(self, context, event):
+        try:
+            return self._modal(context, event)
+        except Exception as ex:
+            self.session.end()
+            _redraw_3d(context)
+            self.report({'ERROR'}, "Rig part: %s" % ex)
+            return {'CANCELLED'}
+
+    def _modal(self, context, event):
+        wm = context.window_manager
+        if event.type in {'MIDDLEMOUSE', 'TRACKPADPAN', 'TRACKPADZOOM'}:
+            return {'PASS_THROUGH'}
+        if event.type in {'WHEELUPMOUSE', 'WHEELDOWNMOUSE'}:
+            ids = variant_ids(self.defn)
+            if len(ids) > 1:
+                i = ids.index(_wm_variant(wm, self.defn))
+                wm.bfa_rig_variant = ids[(i + (1 if event.type == 'WHEELUPMOUSE' else -1)) % len(ids)]
+                self.search(context, event)
+            return {'RUNNING_MODAL'}
+        if event.type == 'F' and event.value == 'PRESS':
+            wm.bfa_rig_flip_root = not wm.bfa_rig_flip_root
+            self.search(context, event)
+            return {'RUNNING_MODAL'}
+        if event.type in {'ESC', 'RIGHTMOUSE'} and event.value == 'PRESS':
+            return self.cancel_drop(context)
+        if event.type == 'MOUSEMOVE':
+            self.update(context, event)
+        elif event.type == 'TIMER' and self.dirty:
+            self.dirty = False
+            self.search(context, event)
+        elif event.type == 'LEFTMOUSE' and event.value == ('RELEASE' if self.release_mode else 'PRESS'):
+            self.measuring = None
+            self.search(context, event)
+            return self.confirm(context)
+        return {'RUNNING_MODAL'}
+
+    def confirm(self, context):
+        st = self.state
+        if st.get("kind") != "ok":
+            self.report({'WARNING'}, "No limb or socket under the cursor: nothing built")
+            return self.cancel_drop(context)
+        try:
+            prepare_build(context, st)          # the caches are still alive here; the session clears the real-mesh ones when it ends
+        except Exception as ex:
+            print("BFA_RIG drop failed (prepare): %s" % ex)
+            self.session.end()
+            self.report({'ERROR'}, "Rig part: %s" % ex)
+            return {'CANCELLED'}
+        self.session.end()
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # review patch: the state already holds the flipped limb
+        try:
+            rep = build_from_state(context, st, self.defn)
+        except Exception as ex:
+            print("BFA_RIG drop failed: %s" % ex)
+            self.report({'ERROR'}, "Rig part: %s" % ex)
+            _redraw_3d(context)
+            return {'CANCELLED'}
+        print("BFA_RIG drop finished: built %s (%s)" % (rep["part_collection"], rep.get("attach")))
+        self.report({'INFO'}, "Built %s: %d bones, %d deform, on %s%s; %s" % (rep["part_collection"], len(rep["bones"]), len(rep["deform_bones"]), rep["armature"],
+                                                                         "" if rep.get("bind") is None else ", mesh bound (%s)" % rep["bind"].get("mode", ""), rep.get("attach")))
+        _redraw_3d(context)
+        return {'FINISHED'}
+
+    def cancel_drop(self, context):
+        print("BFA_RIG drop cancelled")
+        self.session.end()
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # review patch
+        _redraw_3d(context)
+        return {'CANCELLED'}
+
+    def cancel(self, context):
+        self.session.end()
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # review patch
+
+
+class BFA_RIG_OT_build_state(bpy.types.Operator):
+    """Build the part from the stored preview state (what a release does; used by the tests)"""
+    bl_idname = "bfa_rig.build_state"
+    bl_label = "Build Part"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    def execute(self, context):
+        try:
+            rep = build_from_state(context, _state_for_exec["state"], _state_for_exec["defn"])
+        except Exception as ex:
+            self.report({'ERROR'}, "Rig part: %s" % ex)
+            return {'CANCELLED'}
+        self.report({'INFO'}, "Built %s" % rep["part_collection"])
+        return {'FINISHED'}
+
+
+class BFA_RIG_OT_remove_last(bpy.types.Operator):
+    """Remove the part that was built last"""
+    bl_idname = "bfa_rig.remove_last"
+    bl_label = "Remove Last Built Part"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        return bool(LAST_BUILT)
+
+    def execute(self, context):
+        self.report({'INFO'}, remove_last_built())
+        return {'FINISHED'}
+
+
+classes = (BFA_RIG_OT_drop_part, BFA_RIG_OT_build_state, BFA_RIG_OT_remove_last)
+
+
+_VARIANT_ITEMS = [("arm", "Arm (two-bone IK)", "Shoulder, one elbow, wrist; the IK arm"),
+                  ("chain2", "Chain, two elbows", "FK chain with two elbows"),
+                  ("chain3", "Chain, three elbows", "FK chain with three elbows"),
+                  ("spine", "Spine", "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"),
+                  ("leg", "Leg (two-bone IK, foot roll)", "Hip, knee, ankle, foot; the IK leg")]       # round 4: the union of the variants of the three parts
+
+
+def register():
+    wm = bpy.types.WindowManager
+    wm.bfa_rig_variant = EnumProperty(name="Variant", items=_VARIANT_ITEMS, default="arm", description="Which variant of the part the drop builds (the mouse wheel changes it while dragging)")
+    wm.bfa_rig_flip_root = BoolProperty(name="Flip root end", default=False, description="Make the other end of the limb the root (F while dragging)")
+    wm.bfa_rig_max_radius = FloatProperty(name="Limb radius limit", default=0.12, min=0.02, max=2.0, unit='LENGTH',
+                                          description="A mesh thicker than this under the cursor is not taken for a limb")
+    for c in classes:
+        bpy.utils.register_class(c)
+
+
+def unregister():
+    for h in list(_session_handles):
+        bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')
+        _session_handles.remove(h)
+    for c in reversed(classes):
+        bpy.utils.unregister_class(c)
+    wm = bpy.types.WindowManager
+    del wm.bfa_rig_variant, wm.bfa_rig_flip_root, wm.bfa_rig_max_radius

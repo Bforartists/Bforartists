@@ -1,0 +1,199 @@
+{
+ "tag": "r1",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "kit on: our shelf is the active one",
+   "ok": true,
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "nothing built or left by the pattern tests",
+   "ok": true,
+   "bones": 17,
+   "objects": [
+    "Arm",
+    "BIPED Light"
+   ]
+  },
+  {
+   "name": "drop invoked",
+   "ok": true,
+   "inv": [
+    {
+     "type": "LEFTMOUSE",
+     "value": "PRESS",
+     "context_asset": false,
+     "library_type": "CUSTOM",
+     "library_id": "Rig Kit Parts",
+     "relative_id": "parts.blend\\Object\\Part Arm",
+     "mouse": [
+      45,
+      93
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mid-drag state: ok on the socket",
+   "ok": true,
+   "kind": "ok",
+   "reason": ""
+  },
+  {
+   "name": "released: bones added to the stand",
+   "ok": true,
+   "before": 17,
+   "after": 30
+  },
+  {
+   "name": "released: no new scene object (part asset not linked)",
+   "ok": true,
+   "objects": [
+    "Arm",
+    "BIPED Light"
+   ]
+  },
+  {
+   "name": "released: no draw handler left",
+   "ok": true
+  },
+  {
+   "name": "Ctrl+Z removes the arm in one step",
+   "ok": true,
+   "bones": 17
+  },
+  {
+   "name": "Ctrl+Shift+Z brings it back",
+   "ok": true,
+   "bones": 30
+  },
+  {
+   "name": "kit off after a drop: object shelf back",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object"
+  }
+ ],
+ "notes": {
+  "start_shot": "r1_opengl_00_start.png",
+  "shelf_before": "VIEW3D_AST_object",
+  "regions": {
+   "HEADER": [
+    2,
+    719,
+    1080,
+    26
+   ],
+   "TOOL_HEADER": [
+    2,
+    693,
+    1080,
+    26
+   ],
+   "ASSET_SHELF": [
+    2,
+    52,
+    1080,
+    75
+   ],
+   "ASSET_SHELF_HEADER": [
+    2,
+    127,
+    1080,
+    24
+   ],
+   "TOOLS": [
+    2,
+    151,
+    132,
+    542
+   ],
+   "UI": [
+    862,
+    151,
+    220,
+    542
+   ],
+   "HUD": [
+    134,
+    151,
+    1,
+    1
+   ],
+   "WINDOW": [
+    2,
+    52,
+    1080,
+    693
+   ]
+  },
+  "kit_on_shot": "r1_opengl_01_kit_on.png",
+  "socket_px": [
+   490.3985900878906,
+   533.5367431640625
+  ],
+  "tile_px": [
+   42,
+   87.5
+  ],
+  "drag_patterns": {
+   "one_jump_to_target": {
+    "invoked": false,
+    "state": null,
+    "socket_hot": null,
+    "bones_after": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "jump_40px_then_target": {
+    "invoked": true,
+    "state": "ok",
+    "socket_hot": 0,
+    "bones_after": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "first_move_20px_then_target": {
+    "invoked": true,
+    "state": "ok",
+    "socket_hot": 0,
+    "bones_after": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "burst_10_moves_one_tick": {
+    "invoked": true,
+    "state": "ok",
+    "socket_hot": 0,
+    "bones_after": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "burst_3_moves_one_tick": {
+    "invoked": true,
+    "state": "ok",
+    "socket_hot": 0,
+    "bones_after": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "small_steps_like_builder": {
+    "invoked": true,
+    "state": "ok",
+    "socket_hot": 0,
+    "bones_after": 17,
+    "objects_same": true,
+    "handlers": 0
+   }
+  },
+  "mid_shot": "r1_opengl_02_mid_socket.png",
+  "after_shot": "r1_opengl_03_after_release.png",
+  "mode_after_release": "OBJECT",
+  "active_after_release": "Arm",
+  "redo_shot": "r1_opengl_04_after_redo.png",
+  "kit_off_shot": "r1_opengl_05_kit_off.png"
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 26.6,
+ "all_ok": true
+}

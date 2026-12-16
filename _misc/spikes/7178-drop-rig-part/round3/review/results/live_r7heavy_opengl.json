@@ -1,0 +1,143 @@
+{
+ "tag": "r7heavy",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "drops": {
+   "arm_front": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 1314,
+    "length_m": 0.7263451930920883,
+    "root": "body",
+    "search_ms": 5.790100000012899,
+    "mid_shot": "r7heavy_opengl_arm_front_mid.png",
+    "target_px": [
+     635.0237426757812,
+     541.7378234863281
+    ],
+    "after_shot": "r7heavy_opengl_arm_front_after.png",
+    "built": true,
+    "new_objects": [
+     "BIPED Heavy Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 41.3,
+      "elbow": 38.7,
+      "wrist": 30.3,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       41.3
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "arm_q34": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 1313,
+    "length_m": 0.7224404330983811,
+    "root": "body",
+    "search_ms": 5.653400000483089,
+    "mid_shot": "r7heavy_opengl_arm_q34_mid.png",
+    "target_px": [
+     643.296630859375,
+     548.9327697753906
+    ],
+    "after_shot": "r7heavy_opengl_arm_q34_after.png",
+    "built": true,
+    "new_objects": [
+     "BIPED Heavy Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 41.3,
+      "elbow": 36.4,
+      "wrist": 29.2,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       41.3
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "forearm_top_ortho": {
+    "started": true,
+    "kind": "ok",
+    "reason": "",
+    "patch": 1254,
+    "length_m": 0.5626992948806624,
+    "root": "body",
+    "search_ms": 12.937800000145216,
+    "mid_shot": "r7heavy_opengl_forearm_top_ortho_mid.png",
+    "target_px": [
+     705.6655883789062,
+     415.8735656738281
+    ],
+    "after_shot": "r7heavy_opengl_forearm_top_ortho_after.png",
+    "built": true,
+    "new_objects": [
+     "BIPED Heavy Rig"
+    ],
+    "joint_err_mm": {
+     ".L": {
+      "shoulder": 121.4,
+      "elbow": 67.4,
+      "wrist": 21.5,
+      "nearest_ref_to_root": [
+       "shoulderL",
+       121.4
+      ]
+     }
+    },
+    "rig_visible_in_front": false,
+    "undo_removed": true
+   },
+   "arm_side_ortho": {
+    "started": true,
+    "kind": "doubtful",
+    "reason": "no limb found (15 cm long)",
+    "patch": 983,
+    "length_m": 0.0,
+    "root": "",
+    "search_ms": 10.085199999593897,
+    "mid_shot": "r7heavy_opengl_arm_side_ortho_mid.png",
+    "target_px": [
+     559.793212890625,
+     541.73779296875
+    ],
+    "after_shot": "r7heavy_opengl_arm_side_ortho_after.png",
+    "built": false,
+    "new_objects": []
+   },
+   "leg_front": {
+    "started": true,
+    "kind": "doubtful",
+    "reason": "no limb here: the patch grew over the whole mesh",
+    "patch": 0,
+    "length_m": 0.0,
+    "root": "",
+    "search_ms": 12.230700000145589,
+    "mid_shot": "r7heavy_opengl_leg_front_mid.png",
+    "target_px": [
+     568.0185546875,
+     345.8985900878906
+    ],
+    "after_shot": "r7heavy_opengl_leg_front_after.png",
+    "built": false,
+    "new_objects": []
+   }
+  },
+  "drag_start_failures": []
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 30.1,
+ "all_ok": true
+}

@@ -1,0 +1,216 @@
+{
+ "tag": "rflow_light",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "five parts and a valid description",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Leg.L",
+    "Leg.R",
+    "Spine"
+   ],
+   "errors": []
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    353.5
+   ],
+   "distance": 0.05527527257800102
+  },
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    353.5
+   ],
+   "distance": 0.05527527257800102
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "drops": [
+  {
+   "label": "01_spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "mesh_found": true,
+   "length": 0.65,
+   "seed_reason": null,
+   "sockets": [
+    [
+     "neck",
+     [
+      4.5,
+      -0.004,
+      1.535
+     ],
+     false
+    ],
+    [
+     "shoulder_L",
+     [
+      4.696,
+      -0.0,
+      1.413
+     ],
+     false
+    ],
+    [
+     "shoulder_R",
+     [
+      4.304,
+      -0.0,
+      1.413
+     ],
+     false
+    ],
+    [
+     "hip_L",
+     [
+      4.603,
+      -0.003,
+      0.89
+     ],
+     false
+    ],
+    [
+     "hip_R",
+     [
+      4.397,
+      -0.003,
+      0.89
+     ],
+     false
+    ]
+   ],
+   "built": "Spine"
+  },
+  {
+   "label": "02_armL",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-shoulder.L",
+   "mesh_found": true,
+   "length": 0.69,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Arm.L"
+  },
+  {
+   "label": "02_armR",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-shoulder.R",
+   "mesh_found": true,
+   "length": 0.69,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Arm.R"
+  },
+  {
+   "label": "02_legL",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-hip.L",
+   "mesh_found": true,
+   "length": 1.0,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Leg.L"
+  },
+  {
+   "label": "02_legR",
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-hip.R",
+   "mesh_found": true,
+   "length": 1.0,
+   "seed_reason": null,
+   "sockets": [],
+   "built": "Leg.R"
+  }
+ ],
+ "sockets": {
+  "SOCK-shoulder.L": [
+   4.696,
+   -0.0,
+   1.413
+  ],
+  "SOCK-shoulder.R": [
+   4.304,
+   -0.0,
+   1.413
+  ],
+  "SOCK-neck": [
+   4.5,
+   -0.004,
+   1.535
+  ],
+  "SOCK-hip.L": [
+   4.603,
+   -0.003,
+   0.89
+  ],
+  "SOCK-hip.R": [
+   4.397,
+   -0.003,
+   0.89
+  ]
+ },
+ "validate": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R",
+   "Spine"
+  ],
+  "controls": 24,
+  "sockets": [
+   "DEF-hand.L",
+   "DEF-hand.R",
+   "SOCK-hip.L",
+   "SOCK-hip.R",
+   "SOCK-neck",
+   "SOCK-shoulder.L",
+   "SOCK-shoulder.R"
+  ],
+  "bones": 78
+ },
+ "objects": [
+  [
+   "BIPED Light",
+   "MESH",
+   "BIPED Light Rig",
+   [
+    "SUBSURF",
+    "ARMATURE"
+   ]
+  ],
+  [
+   "BIPED Light Rig",
+   "ARMATURE",
+   null,
+   []
+  ]
+ ],
+ "saved": "r_flow_light_opengl.blend",
+ "elapsed_s": 37.2,
+ "all_ok": true
+}

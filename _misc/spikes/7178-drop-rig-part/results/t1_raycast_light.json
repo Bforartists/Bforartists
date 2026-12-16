@@ -1,0 +1,335 @@
+{
+ "subject": "light",
+ "body": "BIPED Light",
+ "body_world_offset": [
+  4.5,
+  0.0,
+  0.0
+ ],
+ "vertex_identity_max_mm": 0.0,
+ "rig_object_rotation_identity": true,
+ "rows": [
+  {
+   "segment": "upper_arm",
+   "t": 0.2,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.921,
+    0.929
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 108.50820482369733,
+   "centre_to_segment_mm": 1.6509369225339487
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.2,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.915,
+    0.918
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 111.00745027391602,
+   "centre_to_segment_mm": 0.16191153913541123
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.4,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.921,
+    0.929
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 99.74077384211664,
+   "centre_to_segment_mm": 2.1456628383312415
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.4,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.915,
+    0.918
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 103.09720043971511,
+   "centre_to_segment_mm": 1.4661602790077026
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.6,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.925,
+    0.926
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 92.02679288948545,
+   "centre_to_segment_mm": 2.3899663467429932
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.6,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.916,
+    0.92
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 94.95175032776382,
+   "centre_to_segment_mm": 1.9582205752956503
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.8,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.925,
+    0.926
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 86.05609102182514,
+   "centre_to_segment_mm": 2.2579739420339284
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.8,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.916,
+    0.92
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 86.62486181052031,
+   "centre_to_segment_mm": 0.9975890120088415
+  },
+  {
+   "segment": "forearm",
+   "t": 0.2,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.915,
+    0.917
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 77.10484287022051,
+   "centre_to_segment_mm": 1.9787587281509142
+  },
+  {
+   "segment": "forearm",
+   "t": 0.2,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.925,
+    0.93
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 73.7649192913666,
+   "centre_to_segment_mm": 0.01621246434190061
+  },
+  {
+   "segment": "forearm",
+   "t": 0.4,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.915,
+    0.917
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 74.02811853408865,
+   "centre_to_segment_mm": 2.0564307186932087
+  },
+  {
+   "segment": "forearm",
+   "t": 0.4,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.925,
+    0.93
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 69.11194241412313,
+   "centre_to_segment_mm": 0.016927723445917555
+  },
+  {
+   "segment": "forearm",
+   "t": 0.6,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.883,
+    0.876
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 69.12527183286117,
+   "centre_to_segment_mm": 1.6670205227556063
+  },
+  {
+   "segment": "forearm",
+   "t": 0.6,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.926,
+    0.946
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 62.46912461827337,
+   "centre_to_segment_mm": 0.06067752958924238
+  },
+  {
+   "segment": "forearm",
+   "t": 0.8,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.916,
+    0.909
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 61.59012450038504,
+   "centre_to_segment_mm": 0.7941887850094212
+  },
+  {
+   "segment": "forearm",
+   "t": 0.8,
+   "dir": "top",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.926,
+    0.946
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 52.2345302833659,
+   "centre_to_segment_mm": 0.030398369534511804
+  },
+  {
+   "segment": "torso",
+   "t": 1.0,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.982,
+    0.976
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 227.1665462580222,
+   "centre_to_body_axis_mm": 0.09541958570480347
+  },
+  {
+   "segment": "torso",
+   "t": 1.15,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.982,
+    0.983
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 194.11753357887775,
+   "centre_to_body_axis_mm": 5.014650523662567
+  },
+  {
+   "segment": "torso",
+   "t": 1.3,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.975,
+    0.982
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 214.72560061398423,
+   "centre_to_body_axis_mm": 1.117996871471405
+  },
+  {
+   "segment": "torso",
+   "t": 1.4,
+   "dir": "front",
+   "hits": 2,
+   "normal_dot_dir": [
+    -0.986,
+    0.982
+   ],
+   "entry_front_facing": true,
+   "exit_back_facing": true,
+   "confident": true,
+   "thickness_mm": 211.24198801038355,
+   "centre_to_body_axis_mm": 0.022545456886291504
+  }
+ ],
+ "summary": {
+  "rays": 20,
+  "rays_with_entry_and_exit": 20,
+  "entry_front_and_exit_back_facing": 20,
+  "arm_centre_to_segment_mm": {
+   "n": 16,
+   "median": 1.5585486007708256,
+   "max": 2.3899663467429932,
+   "min": 0.01621246434190061,
+   "mean": 1.2280647685381525
+  },
+  "torso_centre_to_axis_mm": {
+   "n": 4,
+   "median": 0.6067082285881042,
+   "max": 5.014650523662567,
+   "min": 0.022545456886291504,
+   "mean": 1.5626531094312668
+  },
+  "hit_counts": [
+   2
+  ]
+ }
+}

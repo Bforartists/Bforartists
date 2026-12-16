@@ -1,0 +1,27 @@
+{
+ "tag": "r8",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "info": {
+   "before_lib": "ALL",
+   "after_lib": "ALL",
+   "shelf": "VIEW3D_AST_bfa_rig_parts",
+   "refresh_poll": true,
+   "refresh": [
+    "FINISHED"
+   ],
+   "lib_items": [
+    "ALL",
+    "LOCAL",
+    "ESSENTIALS",
+    "ONLINE_ESSENTIALS",
+    "CUSTOM"
+   ],
+   "switch_error": "TypeError('bpy_struct: item.attr = val: enum \"CUSTOM\" not found in (\\'ALL\\', \\'LOCAL\\', \\'ESSENTIALS\\', \\'User Library\\', \\'Rig Kit Parts\\')')"
+  }
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 18.1,
+ "all_ok": true
+}

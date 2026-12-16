@@ -1,0 +1,164 @@
+{
+ "case": "light",
+ "variant": "arm",
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "side_L": {
+  "release_ms": 56.7,
+  "kind": "ok",
+  "reason": "",
+  "search_ms": 2.0,
+  "hinted": true,
+  "joint_err_mm": {
+   "shoulder": 52.2,
+   "elbow": 35.0,
+   "wrist": 23.2
+  },
+  "ik_bend": {
+   "backward_component": 1.0,
+   "perp_mm": 188.4
+  },
+  "far_motion": {
+   "far_vertices": 463,
+   "moved_over_1mm": 10,
+   "max_mm": 18.7
+  },
+  "ops_7179": {
+   "snap_fk_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0006,
+     0.0221
+    ],
+    "operator": [
+     0.0003632492346539767,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0133,
+     10.1177
+    ],
+    "operator": [
+     0.01325077956662359,
+     10.117616420374187
+    ]
+   },
+   "switch_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0005,
+     0.0102
+    ]
+   },
+   "switch_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0135,
+     0.0225
+    ]
+   }
+  },
+  "validate": [
+   "armature: bfa_rig_body missing (required in the note)"
+  ],
+  "bind": {
+   "mode": "around the part: 137 of 666 vertices",
+   "ms": 9.630500000639586,
+   "vertices_without_heat_weights_fixed": 0,
+   "vertices_unweighted_beyond_mask": 529
+  }
+ },
+ "side_R": {
+  "release_ms": 45.8,
+  "kind": "ok",
+  "reason": "",
+  "search_ms": 1.2,
+  "hinted": true,
+  "joint_err_mm": {
+   "shoulder": 52.2,
+   "elbow": 35.0,
+   "wrist": 23.2
+  },
+  "ik_bend": {
+   "backward_component": 1.0,
+   "perp_mm": 188.4
+  },
+  "far_motion": {
+   "far_vertices": 463,
+   "moved_over_1mm": 5,
+   "max_mm": 5.2
+  },
+  "ops_7179": {
+   "snap_fk_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0001,
+     0.0166
+    ],
+    "operator": [
+     0.0001331270160122169,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0132,
+     10.1176
+    ],
+    "operator": [
+     0.013187369804326611,
+     10.117538726972377
+    ]
+   },
+   "switch_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0002,
+     0.0206
+    ]
+   },
+   "switch_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.013,
+     0.0194
+    ]
+   }
+  },
+  "validate": [
+   "armature: bfa_rig_body missing (required in the note)"
+  ],
+  "bind": {
+   "mode": "around the part: 137 of 666 vertices",
+   "ms": 9.028600001329323,
+   "vertices_without_heat_weights_fixed": 0,
+   "vertices_unweighted_beyond_mask": 529
+  }
+ },
+ "new_objects": [
+  "BIPED Light Rig"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0,
+ "saved": "m2_light_arm"
+}
