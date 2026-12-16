@@ -1,0 +1,13 @@
+--- before review patch/puppet_v60.py
++++ final/puppet_v60.py
+@@ -434,7 +434,9 @@
+             if r is not None: R.restore(r["snap"]); R.vl.update()
+         import puppet_v60_layer as LAY  # RV60 (finding 1)
+         R.pending_key_filter = None  # RV60 (finding 1)
+-        now_ = R.snapshot(ctx.controls); seen_.update({b_: now_[b_] for b_ in bones if b_ in now_}); core.seen_snap = (int(f), seen_)  # RV60 (finding 1): what the animator sees on this frame after the switch: the chain as held, the rest as it was
++        now_ = R.snapshot(ctx.controls); seen_.update({b_: now_[b_] for b_ in (list(now_) if act is not None else bones) if b_ in now_}); core.seen_snap = (int(f), seen_)  # RV60 (finding 1): what the animator sees on this frame after the switch: the chain as held, the rest as it was
++        # RV66 (finding D1): an OFF press (act: the joint is held on f) keys the WHOLE held pose. The live hold solves the whole body (dog: the other front paw 159 mm from the keys), so "the chain as held, the rest as it was"
++        # put held chain angles on an unheld body; since v6.6 frame f is free and SHOWS that key: dog 206 mm jump into the off frame, biped toes 25-40 mm. B.solve_at here = the live pose (0.0 mm, measured)
+         R.restore(seen_); R.vl.update()  # RV60 (finding 7)
+         allc = list(ctx.controls)  # RV60 (finding 7): the WHOLE pose seen is keyed (was: the chain only; the body above it stayed interpolated, so a later pose elsewhere moved the foot on the switch frame: the plant drifted from the cached one, the start frame was solved again, pops into the contact 31-74 mm, and re-entry re-read another place)
+         with LAY.raw_keying(core): R.key_controls(allc, f, key_type=KEY_TYPE_POSE, switch_props=False)   # RV60 (finding 1, 7): the seen pose itself is keyed (not "seen pose minus the layer")

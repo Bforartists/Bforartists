@@ -1,0 +1,121 @@
+{
+ "kind": "rigify",
+ "ver": "v53",
+ "code": "<work>/window/v6_6/review/kit/code",
+ "K": 1.0,
+ "opt": {
+  "mode": "fk",
+  "t17": "1",
+  "tag": "rigify",
+  "clock": "sim",
+  "itms": "1.15",
+  "ovms": "0",
+  "wbms": "2.0",
+  "map": "<work>/window/v6_6/review/kit/code/maps/rigify__biped_light__readorg.json",
+  "variants": "exact,fast",
+  "reps": "3",
+  "pulls2": "thigh_out_free,thigh_out,thighskin_out,thighskin_fwd,elbow_fwd,uarm_up,uarmskin_up,shin_fwd"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/window/v6_6/review/kit/code",
+  "PUPPET_PRIORITY": "1",
+  "PUPPET_SOFT_LIMITS": "0.25",
+  "PUPPET_TUNING": "1"
+ },
+ "puppet_sha": "905cf4429598fadd",
+ "kit_sha": {
+  "puppet": "905cf4429598",
+  "solve_puppet": "c20ecf27369e"
+ },
+ "clock": {
+  "clock": "sim",
+  "itms": 1.15,
+  "ovms": 0.0,
+  "wbms": 2.0
+ },
+ "mids": {
+  "RElbow": {
+   "kind": "hinge",
+   "rest_flex_deg": 6.32,
+   "hinge_range_deg": [
+    -6.3,
+    143.7
+   ]
+  },
+  "LElbow": {
+   "kind": "hinge",
+   "rest_flex_deg": 6.32,
+   "hinge_range_deg": [
+    -143.7,
+    6.3
+   ]
+  },
+  "RKnee": {
+   "kind": "hinge",
+   "rest_flex_deg": 5.5,
+   "hinge_range_deg": [
+    -5.5,
+    144.5
+   ]
+  },
+  "LKnee": {
+   "kind": "hinge",
+   "rest_flex_deg": 5.5,
+   "hinge_range_deg": [
+    -5.5,
+    144.5
+   ]
+  }
+ },
+ "perf": {
+  "exact": {
+   "level_n": 471,
+   "level_mean": 25.266769639063863,
+   "level_p95": 82.88705000086338,
+   "level_max": 125.18160000036005,
+   "ms_per_iter": 3.398243432324123,
+   "staged_mean": 17.48705242503922,
+   "staged_p95": 71.9109749989002,
+   "staged_n": 866,
+   "max_pose_diff_mm_vs_first": 0.0
+  },
+  "fast": {
+   "level_n": 471,
+   "level_mean": 16.056638428827178,
+   "level_p95": 50.996300000406336,
+   "level_max": 78.08110000041779,
+   "ms_per_iter": 2.1595307538485438,
+   "staged_mean": 12.456327829265716,
+   "staged_p95": 47.39497499758727,
+   "staged_n": 866,
+   "max_pose_diff_mm_vs_first": 0.0
+  }
+ },
+ "seconds": {
+  "perf": 138.5
+ },
+ "lvl_calls": {
+  "n": 0,
+  "mean_ms": 0.0,
+  "p95_ms": 0.0,
+  "max_ms": 0.0,
+  "mean_iters": 0.0,
+  "ms_per_iter": 0.0,
+  "ms_list": [],
+  "it_list": []
+ },
+ "k1_time": {
+  "n": 0,
+  "mean_ms": 0.0,
+  "median_ms": 0.0,
+  "p95_ms": 0.0,
+  "max_ms": 0.0,
+  "total_s": 0.0
+ },
+ "stats": {
+  "inner_calls": 5202,
+  "inner_iters": 11196,
+  "inner_real_s": 19.3,
+  "ms_per_iter": 1.7238
+ }
+}

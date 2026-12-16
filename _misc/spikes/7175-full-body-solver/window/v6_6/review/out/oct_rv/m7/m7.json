@@ -1,0 +1,14 @@
+{
+ "ok": {
+  "default is 0.5 (half way)": true,
+  "range 0..1": true,
+  "the start exports PUPPET_SOFT_LIMITS=0.5": true,
+  "today's solver has no setter: function is None, nothing breaks, apply says False": false,
+  "the status text says why when the solver cannot take it": false,
+  "with a setter the function is found (the module the solver loaded)": true,
+  "changing the property calls the setter at once and exports the value": true,
+  "the status text has no reason when the solver takes it": true,
+  "values are clamped to 1.0": true,
+  "the live solve cache key changes with the strength": true
+ }
+}

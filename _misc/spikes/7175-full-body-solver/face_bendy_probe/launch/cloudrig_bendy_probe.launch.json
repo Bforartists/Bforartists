@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/variety/cloudrig/rig/cloudrig__biped_light_stored.blend",
+ "map": "<work>/variety/cloudrig/maps/cloudrig__biped_light__LIKORch_tw.json",
+ "armature": "CLOUD RIG BIPED Light",
+ "label": "cloudrig bendy probe",
+ "notes": "Same file and map as variety/cloudrig/launch.json, notes for the bendy parts. All 29 deform bones are bendy (6 to 32 segments, tangent handles to STR bones). Try first: pin both feet, drag a hand, then grab the forearm and the upper arm on the skin. Measured: the skin under the mouse stays within 1 to 2 mm of the mouse and the mesh is at most 16 mm off the straight bones; the hand follows within 1.5 to 5.6 mm. No face in this rig. Avoid: pinning the elbow and dragging that same forearm on the skin (the dragged section is released from its own pin by design)."
+}

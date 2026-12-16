@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/bendy_tail.blend",
+ "map": "<work>/face_bendy_probe/maps/bendy_tail.json",
+ "armature": "BENDY TAIL",
+ "label": "bendy tail",
+ "notes": "Tail of 5 bones, 10 B-bone segments each, automatic handles, 2 m long. Try first: pin the root (P over tail.01), then drag the tip (tail.05.tip) and a joint in the middle; then grab the tube on the skin in the middle of a bone. What to know: the tail follows within about 5 mm, pins hold to under 1 mm, bones never stretch, steps cost 4 to 9 ms. The skin under the mouse can be 5 to 25 mm off the mouse in strong curls because the bendy curve between joints is not part of what the tool solves (the target is met by the straight bone, not by the surface). A contact (P with Auto key on, then end it) works and plays back live: slip under 1 mm. Avoid: targets farther than the tail is long (the tip stops short, the miss you see is the reach)."
+}

@@ -1,0 +1,85 @@
+{
+ "blender": "5.4.0 Alpha",
+ "checks": {
+  "A wheel without a drag zooms the view (view distance changed)": true,
+  "A wheel without a drag leaves Soft limits alone": true,
+  "B no_setter: a drag is running": true,
+  "B no_setter: three wheel steps up change Soft limits by 0.15 (0.50 -> 0.65)": true,
+  "B no_setter: two Ctrl+wheel steps down change it by 0.02 (-> 0.63)": true,
+  "B no_setter: the view did NOT zoom during the drag": true,
+  "B no_setter: the drag is still running after the wheel": true,
+  "B no_setter: after the release the wheel zooms again": true,
+  "B no_setter: after the release the wheel leaves Soft limits alone": true,
+  "B2 with a setter in the solver the slider is live (function found)": true,
+  "B with_setter: a drag is running": true,
+  "B with_setter: three wheel steps up change Soft limits by 0.15 (0.50 -> 0.65)": true,
+  "B with_setter: two Ctrl+wheel steps down change it by 0.02 (-> 0.63)": true,
+  "B with_setter: the view did NOT zoom during the drag": true,
+  "B with_setter: the drag is still running after the wheel": true,
+  "B with_setter: after the release the wheel zooms again": true,
+  "B with_setter: after the release the wheel leaves Soft limits alone": true,
+  "B2 every wheel step reached the solver setter at once (setter calls >= 5)": true,
+  "C P inside the contact on frame 20 ends it: label 12-19, frame 20 free": true,
+  "C the status line says the range and the free frame": true,
+  "C reposing on the free frame 20 moves the joint (126 mm) and frame 19 stays on the plant (< 1 mm)": true,
+  "C Ctrl+Z (twice) brings 12-35 back": true,
+  "C P on the free frame 40 keys a contact on: 12-35 and 40-": true,
+  "C P on frame 46 ends it: 12-35 and 40-45, frame 46 is free": true,
+  "C P on the first frame (40) removes that contact (it started here)": true,
+  "D the contact keys in the action are Hold keys": true,
+  "E playback in the window: held joints stay within 1 mm of their plants": true,
+  "E playback poses equal the scrubbed poses of the same frames (0.0 mm)": true
+ },
+ "contacts_at_start": [
+  [
+   "t01",
+   1,
+   45
+  ],
+  [
+   "t07",
+   12,
+   35
+  ],
+  [
+   "t01",
+   54,
+   70
+  ]
+ ],
+ "soft_function_present": false,
+ "soft_after_no_setter": 0.6299999952316284,
+ "shim_calls": [
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.64,
+  0.63,
+  0.5
+ ],
+ "soft_after_with_setter": 0.6299999952316284,
+ "shim_calls_total": 6,
+ "labels_before": [
+  "12-35"
+ ],
+ "labels_after_end_at_20": [
+  "12-19"
+ ],
+ "msg_after_end": "t07: location contact now held 12-19, frame 20 is free",
+ "frame19_distance_to_plant_mm": 0.11713289385153774,
+ "labels_after_undo": [
+  "12-35"
+ ],
+ "contact_key_types": {
+  "MOVING_HOLD": 5
+ },
+ "scrub_slip_max_mm": 0.23461978949766724,
+ "playback": {
+  "frames_visited": 68,
+  "frames_total": 70,
+  "slip_max_mm": 0.23461978949766724,
+  "pose_diff_vs_scrub_mm": 0.0,
+  "held_frames_seen": 60
+ }
+}

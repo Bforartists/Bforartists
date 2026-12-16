@@ -1,0 +1,157 @@
+{
+ "seen_solve_vs_live_held_on_off_frame": [
+  0.0,
+  "hips"
+ ],
+ "seen_solve_info": {
+  "P": "[[ 1.24933198e-03  3.06029230e-01  6.11620426e-01]\n [ 1.18035974e-03  1.86030090",
+  "D": "[[[ 9.99999106e-01  5.74768521e-04  1.23193173e-03]\n  [-5.70161035e-04  9.999928",
+  "base": "{'DEF-spine.004': ((-0.0012493319809436798, 0.013970766216516495, -0.00837960653",
+  "Pbase": "[[ 1.24933198e-03  3.06029230e-01  6.11620426e-01]\n [ 1.18035974e-03  1.86030090",
+  "miss": "0.006891142647489455",
+  "pins": "{'fpaw_L': {'loc': array([ 0.08575496, -0.535227  ,  0.17090262]), 'rot': None, ",
+  "explicit": "[]"
+ },
+ "live_reread_vs_held": [
+  0.0,
+  "hips"
+ ],
+ "seen_solve_vs_live_held_on_f_minus_1": [
+  0.0,
+  "hips"
+ ],
+ "after_press_vs_seen_solve": [
+  207.7,
+  "fpaw_end_L"
+ ],
+ "f27": {
+  "held_vs_raw": [
+   158.81,
+   "fpaw_end_R"
+  ],
+  "after_vs_held": [
+   13.46,
+   "fwr_L"
+  ],
+  "after_vs_raw": [
+   151.06,
+   "fpaw_end_R"
+  ]
+ },
+ "f28": {
+  "held_vs_raw": [
+   172.98,
+   "fpaw_end_R"
+  ],
+  "after_vs_held": [
+   207.7,
+   "fpaw_end_L"
+  ],
+  "after_vs_raw": [
+   250.55,
+   "fpaw_end_L"
+  ]
+ },
+ "f29": {
+  "held_vs_raw": [
+   180.82,
+   "fpaw_end_R"
+  ],
+  "after_vs_held": [
+   180.82,
+   "fpaw_end_R"
+  ],
+  "after_vs_raw": [
+   206.84,
+   "fpaw_end_L"
+  ]
+ },
+ "step_into_off_after": [
+  206.11,
+  "fpaw_end_L"
+ ],
+ "step_into_off_raw": [
+  17.66,
+  "fpaw_end_L"
+ ],
+ "step_out_after": [
+  54.94,
+  "fpaw_end_L"
+ ],
+ "texts": [
+  "fpaw_L: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 32). Press again where it lets go",
+  "fpaw_L: location contact now held 22-27, frame 28 is free"
+ ],
+ "keys_on_off_frame_before": [],
+ "keys_on_off_frame_after": [
+  "DEF-foot.L",
+  "DEF-foot.R",
+  "DEF-front_foot.L",
+  "DEF-front_foot.R",
+  "DEF-front_shin.L",
+  "DEF-front_shin.R",
+  "DEF-front_thigh.L",
+  "DEF-front_thigh.R",
+  "DEF-front_toe.L",
+  "DEF-front_toe.R",
+  "DEF-shin.L",
+  "DEF-shin.R",
+  "DEF-shoulder.L",
+  "DEF-shoulder.R",
+  "DEF-spine",
+  "DEF-spine.001",
+  "DEF-spine.002",
+  "DEF-spine.003",
+  "DEF-spine.004",
+  "DEF-spine.005",
+  "DEF-spine.006",
+  "DEF-spine.007",
+  "DEF-spine.008",
+  "DEF-spine.009",
+  "DEF-spine.010",
+  "DEF-spine.011",
+  "DEF-thigh.L",
+  "DEF-thigh.R",
+  "DEF-toe.L",
+  "DEF-toe.R"
+ ],
+ "contacts": [
+  [
+   "fpaw_L",
+   "loc",
+   22,
+   27
+  ]
+ ],
+ "steps_after_press": {
+  "26": [
+   23.02,
+   "fel_L"
+  ],
+  "27": [
+   18.93,
+   "fel_L"
+  ],
+  "28": [
+   206.11,
+   "fpaw_end_L"
+  ],
+  "29": [
+   54.94,
+   "fpaw_end_L"
+  ],
+  "30": [
+   92.3,
+   "fpaw_end_L"
+  ],
+  "31": [
+   86.19,
+   "fpaw_end_L"
+  ],
+  "32": [
+   37.84,
+   "fpaw_end_L"
+  ]
+ },
+ "raw_steps": null
+}

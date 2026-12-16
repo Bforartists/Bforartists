@@ -1,0 +1,48 @@
+{
+ "after_build": {
+  "contact": {
+   "MOVING_HOLD": 5
+  },
+  "pose": {
+   "EXTREME": 960
+  }
+ },
+ "after_bake": {
+  "contact": {
+   "MOVING_HOLD": 7
+  },
+  "pose": {
+   "EXTREME": 1200
+  }
+ },
+ "after_load": {
+  "contact": {
+   "MOVING_HOLD": 7
+  },
+  "pose": {
+   "EXTREME": 1200
+  }
+ },
+ "select_by_type": {
+  "hold": {
+   "contact": 7,
+   "pose": 0
+  },
+  "extreme": {
+   "contact": 0,
+   "pose": 200
+  }
+ },
+ "ok": {
+  "contact keys are all MOVING_HOLD": true,
+  "animator pose keys are all EXTREME (puppet poses)": true,
+  "on, off, on again at the same frame: still MOVING_HOLD only": true,
+  "bake ran": true,
+  "after the bake the contact keys are still MOVING_HOLD and the pose keys EXTREME (no GENERATED in the animator's action)": true,
+  "after save and load the key types are the same": true,
+  "Dope Sheet select by type MOVING_HOLD picks exactly the contact keys": true,
+  "Dope Sheet select by type EXTREME picks only pose keys (no contact key; the sheet lists the channels of the visible bones only)": true,
+  "copy / paste of the hold keys: the pasted keys are Hold keys too (no other type appears)": true,
+  "paste added keys": true
+ }
+}

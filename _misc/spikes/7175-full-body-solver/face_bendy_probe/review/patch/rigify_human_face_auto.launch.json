@@ -1,0 +1,8 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/rigify_human_face.blend",
+ "map": "auto",
+ "armature": "RIGIFY HUMAN FACE",
+ "label": "REVIEW TEST ONLY: Rigify human + face, automatic map",
+ "fk_start": true,
+ "notes": "Reviewer's test file (what an animator gets with -Map auto on a generated Rigify rig). Not for trying by hand."
+}

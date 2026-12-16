@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/bendy_single.blend",
+ "map": "<work>/face_bendy_probe/maps/bendy_single.json",
+ "armature": "BENDY SINGLE",
+ "label": "bendy single",
+ "notes": "Press Home first. One curved bone: drag its tip or its skin; it turns as a whole and keeps its curve (the tool never changes the curve). The tip can land up to 1.3 cm off the mouse. A pin on the root does not hold while you drag the skin of that same bone."
+}

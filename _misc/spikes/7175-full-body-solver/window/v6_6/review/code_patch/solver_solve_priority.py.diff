@@ -1,0 +1,20 @@
+--- before review patch/solver/solve_priority.py
++++ final/solver/solve_priority.py
+@@ -322,7 +322,8 @@
+     root = start.root.copy(); rv = start.rv.copy(); P, W, L = fk(root, rv); it = 0; n_as = 0; deadline_hit = False; capped = True
+     tol = stg.solve_tol_final if final else stg.solve_tol
+     cum = np.zeros(nd)
+-    hand_ = bool(s_ < 1.0 and (entry or (state is not None and state.get("PF_s", s_) != s_)))   # L1 (item 3): this call takes over from the old solver, or the strength changed since the last call
++    s_changed_ = bool(state is not None and state.get("PF_s", s_) != s_)   # RV66 (finding C1): the strength changed since the last call of this drag
++    hand_ = bool((s_ < 1.0 and entry) or s_changed_)   # L1 (item 3): this call takes over from the old solver, or the strength changed since the last call. RV66 (finding C1): a change TO 1.0 is capped too (was s_ < 1.0 for both: the step 0.95 -> 1.0 was the one uncapped change; constant 1.0 never changes, so it stays bit-identical)
+     jcap = np.full(N_, min(PRI_JCAP, L1_HAND_J) if hand_ else PRI_JCAP)                            # RK1 (finding 1): per joint cap of one call
+     if RK_JCAP_SUB > 0 and not grab: jcap[S.anc[:, dj]] = min(PRI_JCAP, RK_JCAP_SUB); jcap[dj] = min(PRI_JCAP, RK_JCAP_SUB)   # RK1 (finding 1): the dragged joint's own turn (it swings the part below, not the dragged point) too
+     mu = float(state.get("PF_mu", 1.0)) if (state is not None and RK_MERIT) else 1.0     # RK1 (finding 3): the LM factor of the last call of this drag (deterministic, no clock)
+@@ -361,6 +362,7 @@
+     if RK_RATE and state is not None:                       # RK1 (finding 3): iterations by mouse travel; the first call of a level solve in this drag gets one full share
+         u_ = stg.height / 1750.0; tp_ = state.get("PF_tgt")
+         trav_ = RK_RATE_MM if tp_ is None else float(np.linalg.norm(tgt - tp_)) / u_
++        if s_changed_: trav_ = max(trav_, RK_RATE_MM)   # RV66 (finding C1): a wheel step with the mouse still bought 0 iterations, so the new strength showed only once the mouse moved on; one step buys the iterations of 10 mm of mouse (the hand-over caps keep it gradual). Constant strength: unchanged
+         bud = min(float(state.get("PF_bud", 0.0)) + PRI_ITERS * it_f * trav_ / RK_RATE_MM, RK_BUD_MAX * PRI_ITERS * it_f); lag_ = float(np.linalg.norm(tgt - dpt(start.P, start.W))) > stg.tol   # L1 (item 3): it_f = 1 unless L1_LOOSE
+         n_it = min(int(bud + 1e-9), int(RK_CALL_MAX * PRI_ITERS * it_f)) if (trav_ > 0.01 or lag_) else 0   # RK1 (findings 3, 5): while the mouse is still (settle, polish, the tight solve at release) the rest of the budget is spent only if the dragged point is not on the mouse yet: the body does not wander on still frames, and the release is not left behind; RK1 (finding 5): at most RK_CALL_MAX x PRI_ITERS per call, the rest waits for the next call
+     for it in range(1, n_it + 1):

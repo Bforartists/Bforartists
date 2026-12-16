@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/bendy_arm_free.blend",
+ "map": "<work>/face_bendy_probe/maps/bendy_arm_free.json",
+ "armature": "BENDY ARM",
+ "label": "bendy arm (no stretch)",
+ "notes": "Two long bendy bones (upper arm, forearm), tangent handles, NO Stretch To. Try first: drag the wrist (fore.tip), then pin the shoulder and drag it again. Then grab the forearm on the skin. What to know: the wrist follows within 4 mm. On the skin the grab point misses the mouse by up to 26 mm because the handles bend the forearm and the tool does not know the handles (rotate the handle bone h_el by hand: the mesh moves 27 mm, the tool's joints 0 mm). The handle bones cannot be grabbed. Avoid: the Stretch To version of this arm (bendy_arm.blend): the tool does nothing on it."
+}

@@ -1,4 +1,4 @@
-# Puppet Pose window tool, versions 5 to 6.4: record (tracker task #7175)
+# Puppet Pose window tool, versions 5 to 6.6: record (tracker task #7175)
 
 The window tool is the hands-on edition of the puppet kit: a Python add-on-style prototype that adds a "Puppet Pose" tool to Pose Mode (drag a joint or the skin, pins, locks, auto key). It runs on a version of the kit in `../kit/`. Each version folder is one window edition. An overview with the verdict of each independent review is in `../PUPPET_ROUNDS.md`.
 
@@ -21,6 +21,8 @@ The window tool is the hands-on edition of the puppet kit: a Python add-on-style
 | `v6_2/` | `kit/v6_1` | the animator's own key wins on its frame (normal-mode keys on a held limb), the bake is muted while working and on only inside a save, state gaps closed | `README.md`, `FIX_REPORT_V6_2W.md`, `TRY_ME.md` | `review/REVIEW.md` |
 | `v6_3/` | `kit/v6_1` | Ctrl and Alt drags follow the mouse on the screen, contact pie with key, end and remove entries, shorter labels and separate colours for recorded marks; limits that give way gradually tried and left off | `README.md`, `FIX_REPORT_V6_3W.md`, `TRY_ME.md` | `review/REVIEW.md` |
 | `v6_4/` | `kit/v6_1` | right-click on a joint or the skin is an ordinary context menu that opens on click (a right-drag orbits again), the v6.3 pie stays behind a setting, the launcher can start the window with the C++ solver | `README.md`, `FIX_REPORT_V6_4W.md`, `TRY_ME.md` | `review/REVIEW.md` |
+| `v6_5/` | `kit/v6_1` | gizmo consistency pass (one size for dot and square, two colour families, theme colours, smooth edges, calmer hover, Overlays > Puppet) and a priority solver experiment for limits that give way gradually | `README.md`, `FIX_REPORT_V6_5W.md`, `TRY_ME.md`, `priority_limits/README.md` | `review/REVIEW.md`, `priority_limits/review/REVIEW.md` |
+| `v6_6/` | `kit/v6_1` | off frees the frame (turning a contact off frees that same frame), contact keys are Hold keys, an open contact holds to the end, a Soft limits dial (0 to 1, default 0.5, on the mouse wheel during a drag) with a faster solve | `README.md`, `FIX_REPORT_V6_6W.md`, `TRY_ME.md` | `review/REVIEW.md` |
 
 Each folder has `code/` (the window code only), `KIT.md` (which kit version it runs on, and which kit files are not repeated), `TRY_ME.md` (the text for the person trying it by hand), the launchers `launch_user_window.ps1` (starts one separate window for a hands-on try) and `launch_test_window.ps1`, the headless runners (`run_*.sh`), and where they exist `tests/` (test scripts and small result tables), `review/` (`REVIEW.md`, scripts, small `out/` tables, `code_patch` copies or, from 6.0 on, diffs) and `pictures/`.
 
@@ -40,4 +42,4 @@ Same rules as in `../kit/README.md`: local drive paths in text files are placeho
 - The scene of version 5.9 (`scenes/tentacle_wall.blend`) is a Blender file and is not included; `scenes/tentacle_wall.py` builds it and `scenes/launch_tentacle_wall.json` opens it. The rig copies the TRY_ME launch lines refer to (plain biped, Rigify light biped) come from the plain-chain test (`../plain-chains/`) and the shared rig test file (`<rigs>`).
 - Each folder's `NOT_INCLUDED.md` lists what was left out and why.
 
-In the tests of versions 5.7 to 6.4, GPU drawing, sidebar layout and mouse feel were checked with stand-ins only (see the reports' "not tested" sections); a real window was seen only in the animator's hands-on tries (5.7, 5.9, 6.0, a first one with 6.1 and a round trip with 6.2 that reported no fault); for 6.3 and 6.4 none was recorded at staging time. The 6.0 and 6.1 tries are summarised in `v6_1/README.md`, the 6.2 try in `v6_2/README.md`.
+In the tests of versions 5.7 to 6.6, GPU drawing, sidebar layout and mouse feel were checked with stand-ins only (see the reports' "not tested" sections); a real window was seen only in the animator's hands-on tries (5.7, 5.9, 6.0, a first one with 6.1 and a round trip with 6.2 that reported no fault); for 6.3 to 6.6 none was recorded at staging time. The 6.0 and 6.1 tries are summarised in `v6_1/README.md`, the 6.2 try in `v6_2/README.md`.

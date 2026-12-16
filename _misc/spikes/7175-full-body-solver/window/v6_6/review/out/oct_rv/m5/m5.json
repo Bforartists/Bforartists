@@ -1,0 +1,590 @@
+{
+ "cases": [
+  {
+   "case": "on 10, off 14",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     13
+    ]
+   ],
+   "labels": [
+    "10-13"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     13
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "on 10, off 14 via End",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "END"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     13
+    ]
+   ],
+   "labels": [
+    "10-13"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     13
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "on f then off f (same frame)",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     10,
+     "P"
+    ]
+   ],
+   "ranges": [],
+   "labels": [],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "off f then on f again",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     13
+    ],
+    [
+     14,
+     70
+    ]
+   ],
+   "labels": [
+    "10-13",
+    "14-"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     13
+    ],
+    [
+     14,
+     70
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "on 10, off 11 (one frame)",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     11,
+     "P"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     10
+    ]
+   ],
+   "labels": [
+    "10-10"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     10
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "on 10, off 14, on 16, off 18",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ],
+    [
+     16,
+     "P"
+    ],
+    [
+     18,
+     "P"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     13
+    ],
+    [
+     16,
+     17
+    ]
+   ],
+   "labels": [
+    "10-13",
+    "16-17"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     13
+    ],
+    [
+     16,
+     17
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "on 10, off 14, on 15",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ],
+    [
+     15,
+     "P"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     70
+    ]
+   ],
+   "labels": [
+    "10-13",
+    "15-"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     70
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "open contact",
+   "steps": [
+    [
+     10,
+     "P"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     70
+    ]
+   ],
+   "labels": [
+    "10-"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     70
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "off on a free frame (nothing to end)",
+   "steps": [
+    [
+     12,
+     "END"
+    ]
+   ],
+   "ranges": [],
+   "labels": [],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "End twice on the same frame",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "END"
+    ],
+    [
+     14,
+     "END"
+    ]
+   ],
+   "ranges": [
+    [
+     10,
+     13
+    ]
+   ],
+   "labels": [
+    "10-13"
+   ],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [
+    [
+     10,
+     13
+    ]
+   ],
+   "expect_frames": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "remove inside",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "REMOVE"
+    ]
+   ],
+   "ranges": [],
+   "labels": [],
+   "physically_held": [
+    true,
+    true
+   ],
+   "expect_ranges": [],
+   "expect_frames": [
+    true,
+    true
+   ]
+  }
+ ],
+ "texts": {
+  "on 10, off 14": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    14,
+    "P",
+    "t09: location contact now held 10-13, frame 14 is free"
+   ]
+  ],
+  "on 10, off 14 via End": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    14,
+    "END",
+    "t09: location contact now held 10-13, frame 14 is free"
+   ]
+  ],
+  "on f then off f (same frame)": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    10,
+    "P",
+    "t09: removed the contact (location 10-) - it started on this frame"
+   ]
+  ],
+  "off f then on f again": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    14,
+    "P",
+    "t09: location contact now held 10-13, frame 14 is free"
+   ],
+   [
+    14,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ]
+  ],
+  "on 10, off 11 (one frame)": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    11,
+    "P",
+    "t09: location contact now held 10-10, frame 11 is free"
+   ]
+  ],
+  "on 10, off 14, on 16, off 18": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    14,
+    "P",
+    "t09: location contact now held 10-13, frame 14 is free"
+   ],
+   [
+    16,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    18,
+    "P",
+    "t09: location contact now held 16-17, frame 18 is free   Note: your next pose key (frame 20) is 137 mm from the place: it travels that in 2 frames"
+   ]
+  ],
+  "on 10, off 14, on 15": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    14,
+    "P",
+    "t09: location contact now held 10-13, frame 14 is free"
+   ],
+   [
+    15,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ]
+  ],
+  "open contact": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ]
+  ],
+  "off on a free frame (nothing to end)": [
+   [
+    12,
+    "END",
+    "t09: no contact to end on frame 12"
+   ]
+  ],
+  "End twice on the same frame": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    14,
+    "END",
+    "t09: location contact now held 10-13, frame 14 is free"
+   ],
+   [
+    14,
+    "END",
+    "t09: frame 14 is already free (the contact is held 10-13)"
+   ]
+  ],
+  "remove inside": [
+   [
+    10,
+    "P",
+    "t09: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 20). Press again where it lets go"
+   ],
+   [
+    14,
+    "REMOVE",
+    "t09: removed the contact (location 10-)"
+   ]
+  ]
+ },
+ "repose_on_off_frame": {
+  "error_mm": 1.565,
+  "baseline_free_frame_error_mm": 1.684,
+  "held_joint_on_frame_13_moved_mm": 0.0804
+ },
+ "round_trip_mm": 0.0,
+ "ok": {
+  "case on 10, off 14: ranges [(10, 13)] == labels ['10-13']": true,
+  "case on 10, off 14: the labelled frames sit on the plant and the free frames after them are free": true,
+  "case on 10, off 14 via End: ranges [(10, 13)] == labels ['10-13']": true,
+  "case on 10, off 14 via End: the labelled frames sit on the plant and the free frames after them are free": true,
+  "case on f then off f (same frame): ranges [] == labels []": true,
+  "case on f then off f (same frame): the labelled frames sit on the plant and the free frames after them are free": true,
+  "case off f then on f again: ranges [(10, 13), (14, 70)] == labels ['10-13', '14-']": true,
+  "case off f then on f again: the labelled frames sit on the plant and the free frames after them are free": true,
+  "case on 10, off 11 (one frame): ranges [(10, 10)] == labels ['10-10']": true,
+  "case on 10, off 11 (one frame): the labelled frames sit on the plant and the free frames after them are free": true,
+  "case on 10, off 14, on 16, off 18: ranges [(10, 13), (16, 17)] == labels ['10-13', '16-17']": true,
+  "case on 10, off 14, on 16, off 18: the labelled frames sit on the plant and the free frames after them are free": true,
+  "case on 10, off 14, on 15: ranges [(10, 13), (15, 70)] == labels ['10-13', '15-']": true,
+  "case on 10, off 14, on 15: the labelled frames sit on the plant and the free frames after them are free": true,
+  "case open contact: ranges [(10, 70)] == labels ['10-']": true,
+  "case open contact: the labelled frames sit on the plant and the free frames after them are free": true,
+  "case off on a free frame (nothing to end): ranges [] == labels []": true,
+  "case off on a free frame (nothing to end): the labelled frames sit on the plant and the free frames after them are free": true,
+  "case End twice on the same frame: ranges [(10, 13)] == labels ['10-13']": true,
+  "case End twice on the same frame: the labelled frames sit on the plant and the free frames after them are free": true,
+  "case remove inside: ranges [] == labels []": true,
+  "case remove inside: the labelled frames sit on the plant and the free frames after them are free": true,
+  "status: off at 14 says the range and the free frame": true,
+  "status: End on a free frame says why": true,
+  "status: End twice says it is free already": true,
+  "menu: End contact here is available inside (12), not on the first frame (10), not on the free frame (14)": true,
+  "repose on the off frame: the joint goes where it is dragged (error within 0.5 mm of the same drag on a frame with no contact)": true,
+  "repose on the off frame: the held joint on frame f-1 (13) does not move (<= 0.1 mm, the solver's tolerance)": true,
+  "round trip puppet -> normal -> puppet: 0.0 mm": true,
+  "rule b: the keyed bone is exactly as keyed on its frame (rotation difference < 1e-5)": true
+ }
+}

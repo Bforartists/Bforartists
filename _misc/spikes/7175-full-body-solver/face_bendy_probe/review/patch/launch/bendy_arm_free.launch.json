@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/bendy_arm_free.blend",
+ "map": "<work>/face_bendy_probe/maps/bendy_arm_free.json",
+ "armature": "BENDY ARM",
+ "label": "bendy arm (no stretch)",
+ "notes": "Press Home first. Drag the wrist: it follows within about 4 mm, but with the shoulder pinned it can stop 2 cm short. Grabbing the forearm skin lands up to 2.7 cm off, because the curve handles are not part of the tool; the handle bones cannot be grabbed."
+}

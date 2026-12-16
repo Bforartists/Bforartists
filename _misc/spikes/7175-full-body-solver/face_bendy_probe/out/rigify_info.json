@@ -1,0 +1,872 @@
+{
+ "n_bones": 706,
+ "n_deform": 160,
+ "n_face_deform": 87,
+ "n_finger_deform": 38,
+ "n_body_deform": 35,
+ "head_ellipsoid_center": [
+  0.0,
+  -0.1026500016450882,
+  1.8573999404907227
+ ],
+ "head_radii": [
+  0.13662999331951142,
+  0.1185424965620041,
+  0.14410999834537505
+ ],
+ "bbone_segments": {
+  "DEF-spine": 8,
+  "DEF-spine.001": 8,
+  "DEF-spine.002": 8,
+  "DEF-spine.003": 8,
+  "DEF-spine.004": 8,
+  "DEF-spine.005": 8,
+  "DEF-thigh.L": 10,
+  "DEF-thigh.L.001": 10,
+  "DEF-shin.L": 10,
+  "DEF-shin.L.001": 10,
+  "DEF-thigh.R": 10,
+  "DEF-thigh.R.001": 10,
+  "DEF-shin.R": 10,
+  "DEF-shin.R.001": 10,
+  "DEF-upper_arm.L": 10,
+  "DEF-upper_arm.L.001": 10,
+  "DEF-forearm.L": 10,
+  "DEF-forearm.L.001": 10,
+  "DEF-f_index.01.L": 10,
+  "DEF-f_index.02.L": 10,
+  "DEF-f_index.03.L": 10,
+  "DEF-thumb.01.L": 10,
+  "DEF-thumb.02.L": 10,
+  "DEF-thumb.03.L": 10,
+  "DEF-f_middle.01.L": 10,
+  "DEF-f_middle.02.L": 10,
+  "DEF-f_middle.03.L": 10,
+  "DEF-f_ring.01.L": 10,
+  "DEF-f_ring.02.L": 10,
+  "DEF-f_ring.03.L": 10,
+  "DEF-f_pinky.01.L": 10,
+  "DEF-f_pinky.02.L": 10,
+  "DEF-f_pinky.03.L": 10,
+  "DEF-upper_arm.R": 10,
+  "DEF-upper_arm.R.001": 10,
+  "DEF-forearm.R": 10,
+  "DEF-forearm.R.001": 10,
+  "DEF-f_index.01.R": 10,
+  "DEF-f_index.02.R": 10,
+  "DEF-f_index.03.R": 10,
+  "DEF-thumb.01.R": 10,
+  "DEF-thumb.02.R": 10,
+  "DEF-thumb.03.R": 10,
+  "DEF-f_middle.01.R": 10,
+  "DEF-f_middle.02.R": 10,
+  "DEF-f_middle.03.R": 10,
+  "DEF-f_ring.01.R": 10,
+  "DEF-f_ring.02.R": 10,
+  "DEF-f_ring.03.R": 10,
+  "DEF-f_pinky.01.R": 10,
+  "DEF-f_pinky.02.R": 10,
+  "DEF-f_pinky.03.R": 10
+ },
+ "n_bbone_deform": 52,
+ "face_controls": {
+  "jaw_master": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "ORG-face",
+   "deform": false,
+   "custom_shape": true
+  },
+  "jaw": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "jaw_master",
+   "deform": false,
+   "custom_shape": true
+  },
+  "eye.L": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "eyes",
+   "deform": false,
+   "custom_shape": true
+  },
+  "eye.R": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "eyes",
+   "deform": false,
+   "custom_shape": true
+  },
+  "eyes": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-eyes_parent",
+   "deform": false,
+   "custom_shape": true
+  },
+  "master_eye.L": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "ORG-face",
+   "deform": false,
+   "custom_shape": true
+  },
+  "tongue_master": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "jaw_master",
+   "deform": false,
+   "custom_shape": true
+  },
+  "tongue": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "tongue_master",
+   "deform": false,
+   "custom_shape": true
+  },
+  "tongue.001": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-tongue.001",
+   "deform": false,
+   "custom_shape": true
+  },
+  "tongue.002": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-tongue.002",
+   "deform": false,
+   "custom_shape": true
+  },
+  "tongue.003": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "jaw_master",
+   "deform": false,
+   "custom_shape": true
+  },
+  "lips.L": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-jaw_master.002",
+   "deform": false,
+   "custom_shape": true
+  },
+  "lips.R": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-jaw_master.002",
+   "deform": false,
+   "custom_shape": true
+  },
+  "lip.T": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-jaw_master.003",
+   "deform": false,
+   "custom_shape": true
+  },
+  "lip.B": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-jaw_master",
+   "deform": false,
+   "custom_shape": true
+  },
+  "lip.T.L.001": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [
+    "COPY_LOCATION",
+    "COPY_LOCATION",
+    "COPY_ROTATION",
+    "COPY_SCALE"
+   ],
+   "parent": "MCH-jaw_master.003",
+   "deform": false,
+   "custom_shape": true
+  },
+  "brow.T.L": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "ORG-face",
+   "deform": false,
+   "custom_shape": true
+  },
+  "brow.T.L.002": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [
+    "COPY_LOCATION",
+    "COPY_LOCATION"
+   ],
+   "parent": "ORG-face",
+   "deform": false,
+   "custom_shape": true
+  },
+  "brow.B.L.002": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [
+    "COPY_LOCATION"
+   ],
+   "parent": "master_eye.L",
+   "deform": false,
+   "custom_shape": true
+  },
+  "ear.L": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "ORG-face",
+   "deform": false,
+   "custom_shape": true
+  },
+  "ear.L.002": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "ear.L",
+   "deform": false,
+   "custom_shape": true
+  },
+  "ear.L.003": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [
+    "COPY_LOCATION",
+    "COPY_LOCATION"
+   ],
+   "parent": "ear.L",
+   "deform": false,
+   "custom_shape": true
+  },
+  "ear.L.004": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "ear.L",
+   "deform": false,
+   "custom_shape": true
+  },
+  "nose": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "ORG-face",
+   "deform": false,
+   "custom_shape": true
+  },
+  "nose_master": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-jaw_master.004",
+   "deform": false,
+   "custom_shape": true
+  },
+  "chin": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "jaw_master",
+   "deform": false,
+   "custom_shape": true
+  },
+  "cheek.B.L.001": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [
+    "COPY_LOCATION"
+   ],
+   "parent": "MCH-jaw_master.002",
+   "deform": false,
+   "custom_shape": true
+  },
+  "lid.T.L.002": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [
+    "COPY_LOCATION"
+   ],
+   "parent": "master_eye.L",
+   "deform": false,
+   "custom_shape": true
+  },
+  "head": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-ROT-head",
+   "deform": false,
+   "custom_shape": true
+  },
+  "neck": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-ROT-neck",
+   "deform": false,
+   "custom_shape": true
+  },
+  "torso": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-torso.parent",
+   "deform": false,
+   "custom_shape": true
+  },
+  "hips": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "torso",
+   "deform": false,
+   "custom_shape": true
+  },
+  "chest": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "torso",
+   "deform": false,
+   "custom_shape": true
+  },
+  "hand_fk.L": {
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-hand_fk.L",
+   "deform": false,
+   "custom_shape": true
+  },
+  "hand_ik.L": {
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_rotw": false,
+   "rotmode": "QUATERNION",
+   "cons": [],
+   "parent": "MCH-hand_ik.parent.L",
+   "deform": false,
+   "custom_shape": true
+  }
+ },
+ "def_constraints": {
+  "DEF-jaw": [
+   [
+    "STRETCH_TO",
+    "chin"
+   ]
+  ],
+  "DEF-lip.T.L": [
+   [
+    "STRETCH_TO",
+    "lip.T.L.001"
+   ]
+  ],
+  "DEF-spine.006": [
+   [
+    "COPY_TRANSFORMS",
+    "ORG-spine.006"
+   ]
+  ],
+  "DEF-upper_arm.L": [
+   [
+    "COPY_TRANSFORMS",
+    "upper_arm_tweak.L"
+   ],
+   [
+    "STRETCH_TO",
+    "upper_arm_tweak.L.001"
+   ]
+  ],
+  "DEF-forearm.L": [
+   [
+    "COPY_TRANSFORMS",
+    "forearm_tweak.L"
+   ],
+   [
+    "STRETCH_TO",
+    "forearm_tweak.L.001"
+   ]
+  ],
+  "DEF-tongue": [
+   [
+    "STRETCH_TO",
+    "tongue.001"
+   ]
+  ],
+  "DEF-brow.T.L": [
+   [
+    "STRETCH_TO",
+    "brow.T.L.001"
+   ]
+  ],
+  "DEF-ear.L": [],
+  "DEF-nose": [
+   [
+    "STRETCH_TO",
+    "nose.001"
+   ]
+  ]
+ },
+ "def_bones_with_constraints": 144,
+ "def_bones_with_drivers": 114,
+ "total_drivers": 114,
+ "face_def_names": [
+  "DEF-forehead.L",
+  "DEF-forehead.R",
+  "DEF-forehead.L.001",
+  "DEF-forehead.R.001",
+  "DEF-forehead.L.002",
+  "DEF-forehead.R.002",
+  "DEF-temple.L",
+  "DEF-temple.R",
+  "DEF-brow.B.L",
+  "DEF-brow.B.L.001",
+  "DEF-brow.B.L.002",
+  "DEF-brow.B.L.003",
+  "DEF-lid.B.L",
+  "DEF-lid.B.L.001",
+  "DEF-lid.B.L.002",
+  "DEF-lid.B.L.003",
+  "DEF-lid.T.L",
+  "DEF-lid.T.L.001",
+  "DEF-lid.T.L.002",
+  "DEF-lid.T.L.003",
+  "DEF-brow.B.R",
+  "DEF-brow.B.R.001",
+  "DEF-brow.B.R.002",
+  "DEF-brow.B.R.003",
+  "DEF-lid.B.R",
+  "DEF-lid.B.R.001",
+  "DEF-lid.B.R.002",
+  "DEF-lid.B.R.003",
+  "DEF-lid.T.R",
+  "DEF-lid.T.R.001",
+  "DEF-lid.T.R.002",
+  "DEF-lid.T.R.003",
+  "DEF-ear.L",
+  "DEF-ear.L.001",
+  "DEF-ear.L.002",
+  "DEF-ear.L.003",
+  "DEF-ear.L.004",
+  "DEF-ear.R",
+  "DEF-ear.R.001",
+  "DEF-ear.R.002",
+  "DEF-ear.R.003",
+  "DEF-ear.R.004",
+  "DEF-tongue",
+  "DEF-chin",
+  "DEF-chin.001",
+  "DEF-chin.L",
+  "DEF-chin.R",
+  "DEF-jaw",
+  "DEF-jaw.L.001",
+  "DEF-jaw.R.001",
+  "DEF-tongue.001",
+  "DEF-tongue.002",
+  "DEF-cheek.T.L",
+  "DEF-brow.T.L",
+  "DEF-brow.T.L.001",
+  "DEF-brow.T.L.002",
+  "DEF-brow.T.L.003",
+  "DEF-cheek.T.R",
+  "DEF-brow.T.R",
+  "DEF-brow.T.R.001",
+  "DEF-brow.T.R.002",
+  "DEF-brow.T.R.003",
+  "DEF-jaw.L",
+  "DEF-jaw.R",
+  "DEF-nose",
+  "DEF-nose.L",
+  "DEF-nose.R",
+  "DEF-lip.B.L",
+  "DEF-lip.B.R",
+  "DEF-lip.B.L.001",
+  "DEF-lip.B.R.001",
+  "DEF-cheek.B.L.001",
+  "DEF-cheek.B.R.001",
+  "DEF-cheek.B.L",
+  "DEF-cheek.B.R",
+  "DEF-lip.T.L.001",
+  "DEF-lip.T.R.001",
+  "DEF-lip.T.L",
+  "DEF-lip.T.R",
+  "DEF-nose.002",
+  "DEF-nose.001",
+  "DEF-nose.003",
+  "DEF-nose.004",
+  "DEF-nose.L.001",
+  "DEF-nose.R.001",
+  "DEF-cheek.T.L.001",
+  "DEF-cheek.T.R.001"
+ ]
+}

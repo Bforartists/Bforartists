@@ -1,0 +1,7 @@
+{
+ "blend": "tentacle_octopus.blend",
+ "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+ "armature": "PLAIN ARMATURE T12",
+ "label": "tentacle octopus (v6.6)",
+ "notes": "Octopus tentacle, 70 frames. Base anchored from frame 1. Middle section on the wall 12-35, FREE from frame 36. Curl at 42, base anchor off 46, set back and anchored again at 54, curl at 66.\nOff means free: End contact here (or P / O inside a contact) on frame f makes f the first free frame; the label reads 12-35. Reposing on f moves only what you drag.\nTry (Auto key on): frame 36, drag the middle joint: only as far as you drag it. P over it on frame 30: it reads 12-29. Ctrl+Z puts it back.\nContact keys are small grey Hold keys in the Dope Sheet (your pose keys are the large red Extreme ones). While dragging, the mouse wheel changes Soft limits (Ctrl: finer); the view does not zoom."
+}
