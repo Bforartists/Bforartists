@@ -1,0 +1,89 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "bendy_arm_controls",
+ "armature": "BENDY ARM",
+ "meshes": [
+  "BENDY ARM mesh"
+ ],
+ "note": "REVIEW: control-level map for the Stretch To bendy arm. Joints on the deform bones' ends; shoulder_ctl written by 'translate'; elbow_ctl / wrist_ctl listed in x_loc (location per joint, not read by the kit v6.6).",
+ "joints": {
+  "upper": {
+   "parent": null,
+   "bone": "upper",
+   "end": "head",
+   "kind": "ball"
+  },
+  "fore": {
+   "parent": "upper",
+   "bone": "fore",
+   "end": "head",
+   "kind": "ball"
+  },
+  "fore.tip": {
+   "parent": "fore",
+   "bone": "fore",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1.0
+  ],
+  "forward": [
+   0,
+   -1.0,
+   0
+  ]
+ },
+ "size": {
+  "root": "upper",
+  "ground": [
+   "fore.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  },
+  "scale_m": 0.406
+ },
+ "fk": {},
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "joint:upper": [
+    "upper"
+   ],
+   "joint:fore": [
+    "fore"
+   ],
+   "end:fore.tip": [
+    "fore.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {},
+ "roles": {},
+ "translate": {
+  "control": "shoulder_ctl",
+  "anchor": "upper"
+ },
+ "x_loc": {
+  "fore": "elbow_ctl",
+  "fore.tip": "wrist_ctl"
+ },
+ "mesh_follow": {
+  "upper": "upper",
+  "fore": "fore"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/rigify_human_face.blend",
+ "map": "<work>/face_bendy_probe/maps/human_face_hand.json",
+ "armature": "RIGIFY HUMAN FACE",
+ "label": "rigify human + face (hand map)",
+ "fk_start": true,
+ "notes": "Generated Rigify human with face (our own rig, simple skinned head). The map is the Rigify body map plus hand-written face joints (jaw, tongue, one lip corner, one brow, one ear, one eye). Try first: drag a hand or a foot with the feet pinned: that is the normal body puppet (hand follows within 1 mm). Then drag the head top. FACE IS A PROBE, NOT A FEATURE: grabbing the jaw tip, the tongue tip or a lip corner also tilts the whole head by 30 to 40 mm (the face parts are leaves of the head); the jaw misses the mouse by about 16 mm; brow, eye and lip controls are translation controls in Rigify, so turning them does nothing: the brow and the eye do not move relative to the head at all. A pin on the jaw slips about 30 mm when you drag the head. Do not use the automatic map on this rig: it finds 98 separate trees and nothing moves."
+}

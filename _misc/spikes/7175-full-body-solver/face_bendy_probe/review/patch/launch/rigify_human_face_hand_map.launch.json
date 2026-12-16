@@ -1,0 +1,8 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/rigify_human_face.blend",
+ "map": "<work>/face_bendy_probe/maps/human_face_hand.json",
+ "armature": "RIGIFY HUMAN FACE",
+ "label": "rigify human + face (builder's map)",
+ "fk_start": true,
+ "notes": "Body works (pin the feet, drag a hand). The face part of this map is wrong: the jaw turns about the wrong point and the tongue, lip, brow and eye controls do not respond. Open the reviewer's corrected map instead (review/patch/rigify_human_face_fixed_map.launch.json)."
+}

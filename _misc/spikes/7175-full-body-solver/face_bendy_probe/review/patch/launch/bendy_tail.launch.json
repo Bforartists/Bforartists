@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/bendy_tail.blend",
+ "map": "<work>/face_bendy_probe/maps/bendy_tail.json",
+ "armature": "BENDY TAIL",
+ "label": "bendy tail",
+ "notes": "Press Home first (the view opens inside the tail). Pin the root (P over tail.01), then drag the tip: it follows within about 1 cm and the bones never stretch. Grabbing the skin in a strong curl lands up to 2.5 cm off the mouse. Contacts (Auto key on, P) hold within 1 mm."
+}

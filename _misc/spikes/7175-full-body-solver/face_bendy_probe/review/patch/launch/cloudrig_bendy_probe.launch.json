@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/variety/cloudrig/rig/cloudrig__biped_light_stored.blend",
+ "map": "<work>/variety/cloudrig/maps/cloudrig__biped_light__LIKORch_tw.json",
+ "armature": "CLOUD RIG BIPED Light",
+ "label": "cloudrig bendy probe",
+ "notes": "Every bone of this body is bendy. Pin both feet, drag a hand (within about 5 mm), then grab the forearm or upper arm skin (within about 2 mm). With the elbow pinned the hand can only move around the elbow."
+}

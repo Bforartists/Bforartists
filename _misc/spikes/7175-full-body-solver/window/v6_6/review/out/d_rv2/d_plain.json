@@ -1,0 +1,650 @@
+{
+ "kind": "plain",
+ "joint": "mixamorig:LeftFoot",
+ "code": "<work>/window/v6_6/review/kit_rv/code",
+ "checks": {
+  "case on 10, off 14: labels ['10-13']": true,
+  "case on 10, off 14: every labelled frame on its plant (< 1 mm)": true,
+  "off on 14: frame 14 is not held (the joint follows the keys from 14 on: > 1 mm off the plant on 15-16, or the raw animation stands still)": true,
+  "case on 10, off 14 via End: labels ['10-13']": true,
+  "case on 10, off 14 via End: every labelled frame on its plant (< 1 mm)": true,
+  "case on 10, off 10 (same frame) = removed: labels []": true,
+  "case on 10, off 10 (same frame) = removed: every labelled frame on its plant (< 1 mm)": true,
+  "case on 10, off 14, on 14 again: labels ['10-13', '14-']": true,
+  "case on 10, off 14, on 14 again: every labelled frame on its plant (< 1 mm)": true,
+  "case on 10, off 11 (one frame): labels ['10-10']": true,
+  "case on 10, off 11 (one frame): every labelled frame on its plant (< 1 mm)": true,
+  "case on 10, off 14, on 16, off 18: labels ['10-13', '16-17']": true,
+  "case on 10, off 14, on 16, off 18: every labelled frame on its plant (< 1 mm)": true,
+  "case open contact from 25 (holds to the scene end, keys at 32 inside): labels ['25-']": true,
+  "case open contact from 25 (holds to the scene end, keys at 32 inside): every labelled frame on its plant (< 1 mm)": true,
+  "open contact: held up to the scene end (frame 40) within 1 mm": true,
+  "case remove inside (erase): labels []": true,
+  "case remove inside (erase): every labelled frame on its plant (< 1 mm)": true,
+  "repose on the off frame 14: goes where dragged (error within 0.5 mm of a free-frame drag)": true,
+  "repose on the off frame 14: frame 13 (held) stays (< 0.1 mm)": true,
+  "Esc-cancelled drag inside a contact: no key value changed": true,
+  "Ctrl+Z after End brings the open contact back (headless ed.undo)": true,
+  "live vs bake: every frame within 0.5 mm (whole body)": false,
+  "contact keys MOVING_HOLD only, before and after the bake": true,
+  "after Remove (erase) of one contact the rest are still MOVING_HOLD": true,
+  "off on 14 (contact from 10): the pose on 14 after the press = the pose shown before it (< 1 mm, no jump at the off frame)": true,
+  "off on 28 (contact from 22): the pose on 28 after the press = the pose shown before it (< 1 mm, no jump at the off frame)": true,
+  "save and reload: the same key types": true
+ },
+ "cases": [
+  {
+   "case": "on 10, off 14",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ]
+   ],
+   "labels": [
+    "10-13"
+   ],
+   "hold": [
+    {
+     "c": [
+      10,
+      13
+     ],
+     "held_max_mm": 0.061,
+     "after_end_mm": {
+      "14": 0.01,
+      "15": 13.42,
+      "16": 47.31,
+      "17": 91.19
+     }
+    }
+   ],
+   "jumps": {
+    "max_step": 43.9,
+    "spikes": []
+   },
+   "texts": [
+    [
+     10,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     14,
+     "P",
+     "LeftFoot: location contact now held 10-13, frame 14 is free"
+    ]
+   ]
+  },
+  {
+   "case": "on 10, off 14 via End",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "END_CONTACT"
+    ]
+   ],
+   "labels": [
+    "10-13"
+   ],
+   "hold": [
+    {
+     "c": [
+      10,
+      13
+     ],
+     "held_max_mm": 0.061,
+     "after_end_mm": {
+      "14": 0.01,
+      "15": 13.42,
+      "16": 47.31,
+      "17": 91.19
+     }
+    }
+   ],
+   "jumps": {
+    "max_step": 43.9,
+    "spikes": []
+   },
+   "texts": [
+    [
+     10,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     14,
+     "END_CONTACT",
+     "LeftFoot: location contact now held 10-13, frame 14 is free"
+    ]
+   ]
+  },
+  {
+   "case": "on 10, off 10 (same frame) = removed",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     10,
+     "P"
+    ]
+   ],
+   "labels": [],
+   "hold": [],
+   "jumps": {
+    "max_step": 27.3,
+    "spikes": []
+   },
+   "texts": [
+    [
+     10,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     10,
+     "P",
+     "LeftFoot: removed the contact (location 10-) - it started on this frame"
+    ]
+   ]
+  },
+  {
+   "case": "on 10, off 14, on 14 again",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ]
+   ],
+   "labels": [
+    "10-13",
+    "14-"
+   ],
+   "hold": [
+    {
+     "c": [
+      10,
+      13
+     ],
+     "held_max_mm": 0.061,
+     "after_end_mm": {
+      "14": 0.01,
+      "15": 0.01,
+      "16": 0.02,
+      "17": 0.02
+     }
+    },
+    {
+     "c": [
+      14,
+      40
+     ],
+     "held_max_mm": 0.018,
+     "after_end_mm": {}
+    }
+   ],
+   "jumps": {
+    "max_step": 26.4,
+    "spikes": []
+   },
+   "texts": [
+    [
+     10,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     14,
+     "P",
+     "LeftFoot: location contact now held 10-13, frame 14 is free"
+    ],
+    [
+     14,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ]
+   ]
+  },
+  {
+   "case": "on 10, off 11 (one frame)",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     11,
+     "P"
+    ]
+   ],
+   "labels": [
+    "10-10"
+   ],
+   "hold": [
+    {
+     "c": [
+      10,
+      10
+     ],
+     "held_max_mm": 0.0,
+     "after_end_mm": {
+      "11": 0.0,
+      "12": 6.54,
+      "13": 23.55,
+      "14": 48.0
+     }
+    }
+   ],
+   "jumps": {
+    "max_step": 30.2,
+    "spikes": []
+   },
+   "texts": [
+    [
+     10,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     11,
+     "P",
+     "LeftFoot: location contact now held 10-10, frame 11 is free"
+    ]
+   ]
+  },
+  {
+   "case": "on 10, off 14, on 16, off 18",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "P"
+    ],
+    [
+     16,
+     "P"
+    ],
+    [
+     18,
+     "P"
+    ]
+   ],
+   "labels": [
+    "10-13",
+    "16-17"
+   ],
+   "hold": [
+    {
+     "c": [
+      10,
+      13
+     ],
+     "held_max_mm": 0.061,
+     "after_end_mm": {
+      "14": 0.01,
+      "15": 23.36,
+      "16": 47.31,
+      "17": 47.31
+     }
+    },
+    {
+     "c": [
+      16,
+      17
+     ],
+     "held_max_mm": 0.003,
+     "after_end_mm": {
+      "18": 0.01,
+      "19": 67.62,
+      "20": 133.59,
+      "21": 136.1
+     }
+    }
+   ],
+   "jumps": {
+    "max_step": 67.6,
+    "spikes": []
+   },
+   "texts": [
+    [
+     10,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     14,
+     "P",
+     "LeftFoot: location contact now held 10-13, frame 14 is free"
+    ],
+    [
+     16,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     18,
+     "P",
+     "LeftFoot: location contact now held 16-17, frame 18 is free   Note: your next pose key (frame 20) is 134 mm from the place: it travels that in 2 frames"
+    ]
+   ]
+  },
+  {
+   "case": "open contact from 25 (holds to the scene end, keys at 32 inside)",
+   "steps": [
+    [
+     25,
+     "P"
+    ]
+   ],
+   "labels": [
+    "25-"
+   ],
+   "hold": [
+    {
+     "c": [
+      25,
+      40
+     ],
+     "held_max_mm": 0.006,
+     "after_end_mm": {}
+    }
+   ],
+   "jumps": {
+    "max_step": 27.1,
+    "spikes": []
+   },
+   "texts": [
+    [
+     25,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 32). Press again where it lets go"
+    ]
+   ]
+  },
+  {
+   "case": "remove inside (erase)",
+   "steps": [
+    [
+     10,
+     "P"
+    ],
+    [
+     14,
+     "REMOVE_CONTACT"
+    ]
+   ],
+   "labels": [],
+   "hold": [],
+   "jumps": {
+    "max_step": 27.3,
+    "spikes": []
+   },
+   "texts": [
+    [
+     10,
+     "P",
+     "LeftFoot: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 32). Press again where it lets go"
+    ],
+    [
+     14,
+     "REMOVE_CONTACT",
+     "LeftFoot: removed the contact (location 10-)"
+    ]
+   ]
+  }
+ ],
+ "repose_off_frame": {
+  "err_mm": 0.22501137032301372,
+  "free_frame_err_mm": 0.08200671826387827,
+  "frame13_moved_mm": 0.006170542782436633
+ },
+ "undo": {
+  "before": [
+   "10-"
+  ],
+  "after_end": [
+   "10-13"
+  ],
+  "after_undo": [
+   "10-"
+  ],
+  "op": "{'FINISHED'}"
+ },
+ "bake_case_labels": [
+  "22-27",
+  "6-11"
+ ],
+ "live_vs_bake_mm": {
+  "1": 0.0,
+  "2": 0.036,
+  "3": 0.142,
+  "4": 0.312,
+  "5": 0.542,
+  "6": 0.642,
+  "7": 0.787,
+  "8": 0.654,
+  "9": 0.842,
+  "10": 1.138,
+  "11": 0.883,
+  "12": 1.125,
+  "13": 0.696,
+  "14": 1.239,
+  "15": 0.972,
+  "16": 1.1,
+  "17": 0.552,
+  "18": 0.446,
+  "19": 0.447,
+  "20": 0.72,
+  "21": 0.424,
+  "22": 0.45,
+  "23": 0.675,
+  "24": 0.627,
+  "25": 0.393,
+  "26": 0.507,
+  "27": 0.596,
+  "28": 0.507,
+  "29": 0.546,
+  "30": 0.548,
+  "31": 0.538,
+  "32": 0.659,
+  "33": 0.659,
+  "34": 0.659,
+  "35": 0.659,
+  "36": 0.659,
+  "37": 0.659,
+  "38": 0.659,
+  "39": 0.659,
+  "40": 0.659
+ },
+ "types": {
+  "live": {
+   "contact": {
+    "MOVING_HOLD": 4
+   },
+   "pose": {
+    "KEYFRAME": 250,
+    "EXTREME": 1210
+   }
+  },
+  "after_bake": {
+   "contact": {
+    "MOVING_HOLD": 4
+   },
+   "pose": {
+    "KEYFRAME": 250,
+    "EXTREME": 1210
+   }
+  },
+  "after_erase": {
+   "contact": {
+    "MOVING_HOLD": 2
+   },
+   "pose": {
+    "KEYFRAME": 250,
+    "EXTREME": 1210
+   }
+  },
+  "before_save": {
+   "contact": {
+    "MOVING_HOLD": 2
+   },
+   "pose": {
+    "KEYFRAME": 250,
+    "EXTREME": 710
+   }
+  },
+  "after_reload": {
+   "contact": {
+    "MOVING_HOLD": 2
+   },
+   "pose": {
+    "KEYFRAME": 250,
+    "EXTREME": 710
+   }
+  }
+ },
+ "jumps_bake_case": {
+  "max_step": 61.3,
+  "spikes": []
+ },
+ "free_frames_live_vs_raw_mm": {
+  "1": 0.0,
+  "2": 0.0,
+  "3": 0.0,
+  "4": 0.0,
+  "5": 0.0,
+  "12": 0.0,
+  "13": 0.0,
+  "14": 0.0,
+  "15": 0.0,
+  "16": 0.0,
+  "17": 0.0,
+  "18": 0.0,
+  "19": 0.0,
+  "20": 0.0,
+  "21": 0.0,
+  "28": 0.0,
+  "29": 0.0,
+  "30": 0.0,
+  "31": 0.0,
+  "32": 0.0,
+  "33": 0.0,
+  "34": 0.0,
+  "35": 0.0,
+  "36": 0.0,
+  "37": 0.0,
+  "38": 0.0,
+  "39": 0.0,
+  "40": 0.0
+ },
+ "free_frames_bake_vs_raw_mm": {
+  "1": 0.0,
+  "2": 0.036,
+  "3": 0.142,
+  "4": 0.312,
+  "5": 0.542,
+  "12": 1.125,
+  "13": 0.696,
+  "14": 1.239,
+  "15": 0.972,
+  "16": 1.1,
+  "17": 0.552,
+  "18": 0.446,
+  "19": 0.447,
+  "20": 0.72,
+  "21": 0.424,
+  "28": 0.507,
+  "29": 0.546,
+  "30": 0.548,
+  "31": 0.538,
+  "32": 0.659,
+  "33": 0.659,
+  "34": 0.659,
+  "35": 0.659,
+  "36": 0.659,
+  "37": 0.659,
+  "38": 0.659,
+  "39": 0.659,
+  "40": 0.659
+ },
+ "offkey": [
+  {
+   "on": 10,
+   "off": 14,
+   "held_vs_keyed_max_mm": 0.0,
+   "top": [
+    [
+     0.0,
+     "mixamorig:Spine2"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine"
+    ],
+    [
+     0.0,
+     "mixamorig:RightUpLeg"
+    ],
+    [
+     0.0,
+     "mixamorig:RightToe_End.tip"
+    ]
+   ],
+   "step_into_f_mm": 3.0
+  },
+  {
+   "on": 22,
+   "off": 28,
+   "held_vs_keyed_max_mm": 0.0,
+   "top": [
+    [
+     0.0,
+     "mixamorig:Spine2"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine"
+    ],
+    [
+     0.0,
+     "mixamorig:RightUpLeg"
+    ],
+    [
+     0.0,
+     "mixamorig:RightToe_End.tip"
+    ]
+   ],
+   "step_into_f_mm": 15.72
+  }
+ ],
+ "summary": "27 of 28 pass"
+}

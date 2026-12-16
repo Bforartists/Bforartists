@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/bendy_arm.blend",
+ "map": "auto",
+ "armature": "BENDY ARM",
+ "label": "REVIEW TEST ONLY: Stretch To arm, automatic map",
+ "notes": "Reviewer's test file (what an animator gets with -Map auto on this rig). Not for trying by hand."
+}

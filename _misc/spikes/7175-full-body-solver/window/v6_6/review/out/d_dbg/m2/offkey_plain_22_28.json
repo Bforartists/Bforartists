@@ -1,0 +1,152 @@
+{
+ "seen_solve_vs_live_held_on_off_frame": [
+  0.0,
+  "mixamorig:Hips"
+ ],
+ "seen_solve_info": {
+  "P": "[[-1.47813442e-03  1.27027510e-02  9.53970432e-01]\n [-7.58992217e-04  8.47359840",
+  "D": "[[[ 9.99969304e-01  5.34042687e-03  5.73726303e-03]\n  [-5.37443301e-03  9.999681",
+  "base": "{'mixamorig:Hips': ((-0.0014781344216316938, -0.005744657479226589, 0.0075235916",
+  "Pbase": "[[-1.47813442e-03  1.27027510e-02  9.53970432e-01]\n [-7.58992217e-04  8.47359840",
+  "miss": "0.004687078475257693",
+  "pins": "{'mixamorig:LeftFoot': {'loc': array([ 0.08108801, -0.30443385,  0.1979357 ]), '",
+  "explicit": "[]"
+ },
+ "live_reread_vs_held": [
+  0.0,
+  "mixamorig:Hips"
+ ],
+ "seen_solve_vs_live_held_on_f_minus_1": [
+  0.0,
+  "mixamorig:Hips"
+ ],
+ "after_press_vs_seen_solve": [
+  39.52,
+  "mixamorig:LeftToe_End.tip"
+ ],
+ "f27": {
+  "held_vs_raw": [
+   101.92,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_held": [
+   30.69,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_raw": [
+   125.31,
+   "mixamorig:LeftToe_End.tip"
+  ]
+ },
+ "f28": {
+  "held_vs_raw": [
+   123.37,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_held": [
+   39.52,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_raw": [
+   154.61,
+   "mixamorig:LeftToe_End.tip"
+  ]
+ },
+ "f29": {
+  "held_vs_raw": [
+   142.04,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_held": [
+   30.37,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_raw": [
+   146.42,
+   "mixamorig:LeftToe_End.tip"
+  ]
+ },
+ "step_into_off_after": [
+  14.37,
+  "mixamorig:LeftToe_End.tip"
+ ],
+ "step_into_off_raw": [
+  18.48,
+  "mixamorig:LeftFoot"
+ ],
+ "step_out_after": [
+  26.69,
+  "mixamorig:LeftToe_End.tip"
+ ],
+ "texts": [
+  "LeftFoot: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 32). Press again where it lets go",
+  "LeftFoot: location contact now held 22-27, frame 28 is free"
+ ],
+ "keys_on_off_frame_before": [],
+ "keys_on_off_frame_after": [
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:Hips",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:Neck",
+  "mixamorig:RightArm",
+  "mixamorig:RightFoot",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:RightLeg",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "mixamorig:RightUpLeg",
+  "mixamorig:Spine",
+  "mixamorig:Spine1",
+  "mixamorig:Spine2"
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   22,
+   27
+  ]
+ ],
+ "steps_after_press": {
+  "26": [
+   15.81,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "27": [
+   15.38,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "28": [
+   14.37,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "29": [
+   26.69,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "30": [
+   69.26,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "31": [
+   70.08,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "32": [
+   31.5,
+   "mixamorig:LeftToe_End.tip"
+  ]
+ },
+ "raw_steps": null
+}

@@ -1,0 +1,96 @@
+{
+ "f27": {
+  "held_vs_raw": [
+   101.98,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_held": [
+   30.71,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_raw": [
+   125.39,
+   "mixamorig:LeftToe_End.tip"
+  ]
+ },
+ "f28": {
+  "held_vs_raw": [
+   123.45,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_held": [
+   39.56,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_raw": [
+   154.71,
+   "mixamorig:LeftToe_End.tip"
+  ]
+ },
+ "f29": {
+  "held_vs_raw": [
+   142.13,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_held": [
+   30.39,
+   "mixamorig:LeftToe_End.tip"
+  ],
+  "after_vs_raw": [
+   146.52,
+   "mixamorig:LeftToe_End.tip"
+  ]
+ },
+ "step_into_off_after": [
+  14.37,
+  "mixamorig:LeftToe_End.tip"
+ ],
+ "step_into_off_raw": [
+  18.5,
+  "mixamorig:LeftToeBase"
+ ],
+ "step_out_after": [
+  26.71,
+  "mixamorig:LeftToe_End.tip"
+ ],
+ "texts": [
+  "LeftFoot: PIN location ON   Note: no end yet: it holds your 1 later key pose too (to frame 32). Press again where it lets go",
+  "LeftFoot: location contact now held 22-27, frame 28 is free"
+ ],
+ "keys_on_off_frame_before": [],
+ "keys_on_off_frame_after": [
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:Hips",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:Neck",
+  "mixamorig:RightArm",
+  "mixamorig:RightFoot",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:RightLeg",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "mixamorig:RightUpLeg",
+  "mixamorig:Spine",
+  "mixamorig:Spine1",
+  "mixamorig:Spine2"
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   22,
+   27
+  ]
+ ]
+}

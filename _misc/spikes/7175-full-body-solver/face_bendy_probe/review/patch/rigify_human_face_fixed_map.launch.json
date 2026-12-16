@@ -1,0 +1,8 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/rigify_human_face.blend",
+ "map": "<work>/face_bendy_probe/review/patch/human_face_hand_fixed.json",
+ "armature": "RIGIFY HUMAN FACE",
+ "label": "rigify human + face (reviewer's corrected map)",
+ "fk_start": true,
+ "notes": "Pin the head (P and O over it), turn the view to the side and drag the chin down and back: the jaw opens on its hinge within about 3 mm. Without the head pins the head nods along. Only the jaw and the ear move in this version; tongue, lips, brow and eyes need a tool change."
+}

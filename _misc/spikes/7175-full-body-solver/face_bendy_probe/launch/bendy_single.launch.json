@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/face_bendy_probe/rigs/bendy_single.blend",
+ "map": "<work>/face_bendy_probe/maps/bendy_single.json",
+ "armature": "BENDY SINGLE",
+ "label": "bendy single",
+ "notes": "One bone, 16 B-bone segments, shaped by the POSE curve and ease values (it already looks like an S). Try first: drag the tip (bend.tip) and the skin in the middle of the tube: both follow the mouse within 0 to 13 mm. What to know: the tool turns and moves the bone only; it never touches the curve or ease values, so the bend stays as it is. The tube is up to 176 mm away from the straight bone: the grab point sits on the tube, the white bone line does not. Avoid: expecting the pin on the root to hold during a skin drag of that same bone (the dragged section is released from its own pin by design)."
+}

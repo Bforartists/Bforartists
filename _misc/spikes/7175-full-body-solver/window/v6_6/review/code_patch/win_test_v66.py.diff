@@ -1,0 +1,29 @@
+--- before review patch/win_test_v66.py
++++ final/win_test_v66.py
+@@ -129,11 +129,14 @@
+     chk("A wheel without a drag leaves Soft limits alone", abs(P.soft_limits - s0) < 1e-9, P.soft_limits)
+     rv3d.view_distance = d0; yield sleep(0.3)
+     # ---- B: wheel during a drag (solver without a setter first: the slider is greyed, the wheel still owns the drag)
+-    for case in ("no_setter", "with_setter"):
+-        if case == "with_setter":   # a stand-in for the soft limits solver: an attribute with the agreed name on the solver module, counted
++    for case in ("real_setter",):   # RV66 (finding F1): the merged kit has the solver's own setter; the v6.6 stand-in (a lambda put over solve_priority.set_soft_limit_strength) would hide it, so it is gone
++        if case == "real_setter":   # RV66 (finding F1): count the calls of the REAL setter in the module the solver uses, and keep it working
+             import solve_priority as SPm
+-            calls = []; SPm.set_soft_limit_strength = lambda x: calls.append(round(float(x), 3)); OUT["shim_calls"] = calls
+-            P.soft_limits = 0.5; yield sleep(0.2); chk("B2 with a setter in the solver the slider is live (function found)", PW.soft_limit_function() is not None)
++            chk("B2 the slider's setter is the module the solver uses (sys.modules['solve_priority'])", PW.soft_limit_function() is not None and PW.soft_limit_function().__globals__ is sys.modules["solve_priority"].__dict__)   # RV66 (finding A1): checked before the counting wrapper below replaces the function
++            calls = []; real_ = SPm.set_soft_limit_strength
++            def counted_(x, real_=real_): calls.append(round(float(x), 3)); return real_(x)
++            SPm.set_soft_limit_strength = counted_; OUT["shim_calls"] = calls
++            P.soft_limits = 0.5; yield sleep(0.2); chk("B2 the slider is live with the merged solver (function found)", PW.soft_limit_function() is not None)
+         ui = [r for r in area.regions if r.type == 'UI'][0]; up_ = (ui.x + 60, ui.y + 200)   # scroll the sidebar down to the Solver section and look at the slider
+         send('MOUSEMOVE', 'NOTHING', *up_); yield sleep(0.2)
+         for _ in range(25): send('WHEELDOWNMOUSE', 'PRESS', *up_); yield sleep(0.05)
+@@ -152,6 +155,7 @@
+         for _ in range(2): send('WHEELDOWNMOUSE', 'PRESS', *px, ctrl=True); yield sleep(0.12)
+         yield sleep(0.3); v_ctrl = P.soft_limits
+         chk("B %s: three wheel steps up change Soft limits by 0.15 (%.2f -> %.2f)" % (case, s_before, v_up), abs(v_up - min(1.0, s_before + 0.15)) < 1e-6, v_up)
++        chk("B %s: the solver module holds the wheel's value (after the Ctrl steps)" % case, abs(sys.modules["solve_priority"].soft_limit_strength - v_ctrl) < 1e-6, sys.modules["solve_priority"].soft_limit_strength)   # RV66 (finding F1): the value reached the module that solves
+         chk("B %s: two Ctrl+wheel steps down change it by 0.02 (-> %.2f)" % (case, v_ctrl), abs(v_ctrl - (v_up - 0.02)) < 1e-6, v_ctrl)
+         chk("B %s: the view did NOT zoom during the drag" % case, abs(rv3d.view_distance - dist_before) < 1e-9, (dist_before, rv3d.view_distance))
+         chk("B %s: the drag is still running after the wheel" % case, C.drag is not None)

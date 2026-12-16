@@ -1,0 +1,108 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/window/v6_6/review/kit/code",
+ "K": 1.0,
+ "opt": {
+  "mode": "fk",
+  "t17": "1",
+  "tag": "plain",
+  "clock": "sim",
+  "itms": "1.7",
+  "ovms": "0",
+  "wbms": "2.0",
+  "variants": "exact,fast",
+  "reps": "3",
+  "pulls2": "thigh_out_free,thigh_out,thighskin_out,thighskin_fwd,elbow_fwd,uarm_up,uarmskin_up,shin_fwd"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/window/v6_6/review/kit/code",
+  "PUPPET_PRIORITY": "1",
+  "PUPPET_SOFT_LIMITS": "0.75",
+  "PUPPET_TUNING": "1"
+ },
+ "puppet_sha": "905cf4429598fadd",
+ "kit_sha": {
+  "puppet": "905cf4429598",
+  "solve_puppet": "c20ecf27369e"
+ },
+ "clock": {
+  "clock": "sim",
+  "itms": 1.7,
+  "ovms": 0.0,
+  "wbms": 2.0
+ },
+ "mids": {
+  "RElbow": {
+   "kind": "ball",
+   "rest_flex_deg": 6.32,
+   "hinge_range_deg": null
+  },
+  "LElbow": {
+   "kind": "ball",
+   "rest_flex_deg": 6.32,
+   "hinge_range_deg": null
+  },
+  "RKnee": {
+   "kind": "ball",
+   "rest_flex_deg": 5.5,
+   "hinge_range_deg": null
+  },
+  "LKnee": {
+   "kind": "ball",
+   "rest_flex_deg": 5.5,
+   "hinge_range_deg": null
+  }
+ },
+ "perf": {
+  "exact": {
+   "level_n": 278,
+   "level_mean": 31.919678417181014,
+   "level_p95": 52.32968499985872,
+   "level_max": 56.26260000281036,
+   "ms_per_iter": 2.920892231723608,
+   "staged_mean": 14.777403703522578,
+   "staged_p95": 51.949699997203425,
+   "staged_n": 837,
+   "max_pose_diff_mm_vs_first": 0.0
+  },
+  "fast": {
+   "level_n": 278,
+   "level_mean": 18.115113669056438,
+   "level_p95": 32.31348000008438,
+   "level_max": 35.91429999505635,
+   "ms_per_iter": 1.6576700460821887,
+   "staged_mean": 10.182483154090328,
+   "staged_p95": 32.39632000477286,
+   "staged_n": 837,
+   "max_pose_diff_mm_vs_first": 0.00010000000000331966
+  }
+ },
+ "seconds": {
+  "perf": 75.4
+ },
+ "lvl_calls": {
+  "n": 0,
+  "mean_ms": 0.0,
+  "p95_ms": 0.0,
+  "max_ms": 0.0,
+  "mean_iters": 0.0,
+  "ms_per_iter": 0.0,
+  "ms_list": [],
+  "it_list": []
+ },
+ "k1_time": {
+  "n": 0,
+  "mean_ms": 0.0,
+  "median_ms": 0.0,
+  "p95_ms": 0.0,
+  "max_ms": 0.0,
+  "total_s": 0.0
+ },
+ "stats": {
+  "inner_calls": 5334,
+  "inner_iters": 11628,
+  "inner_real_s": 20.241,
+  "ms_per_iter": 1.7407
+ }
+}
