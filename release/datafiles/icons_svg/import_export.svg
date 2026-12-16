@@ -39,19 +39,19 @@
      style="fill:#fecb98;stroke:none" />
   <path
      id="arrow_import_outline"
-     d="M 500,250 V 800 M 350,650 L 500,800 L 650,650"
+     d="M 600,250 V 1000 L 250,650"
+     style="fill:none;stroke:#323232;stroke-width:400;stroke-linecap:round;stroke-linejoin:round" />
+  <path
+     id="arrow_export_outline"
+     d="M 1000,1000 V 250 L 1350,600"
      style="fill:none;stroke:#323232;stroke-width:400;stroke-linecap:round;stroke-linejoin:round" />
   <path
      id="arrow_import"
-     d="M 500,250 V 800 M 350,650 L 500,800 L 650,650"
+     d="M 600,250 V 1000 L 250,650"
      style="fill:none;stroke:#fefefe;stroke-width:200;stroke-linecap:round;stroke-linejoin:round" />
   <path
-     id="arrow_export_outline"
-     d="M 1100,800 V 250 M 950,400 L 1100,250 L 1250,400"
-     style="fill:none;stroke:#323232;stroke-width:400;stroke-linecap:round;stroke-linejoin:round" />
-  <path
      id="arrow_export"
-     d="M 1100,800 V 250 M 950,400 L 1100,250 L 1250,400"
+     d="M 1000,1000 V 250 L 1350,600"
      style="fill:none;stroke:#fefefe;stroke-width:200;stroke-linecap:round;stroke-linejoin:round" />
   </g>
 </svg>
