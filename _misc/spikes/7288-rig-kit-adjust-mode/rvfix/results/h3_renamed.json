@@ -1,0 +1,62 @@
+{
+ "mode": "renamed",
+ "named": {
+  "shoulder": [
+   -4.498,
+   -0.998,
+   0.565
+  ],
+  "elbow": [
+   -4.973,
+   -1.013,
+   0.148
+  ],
+  "wrist": [
+   -5.308,
+   -1.374,
+   -0.106
+  ],
+  "hand_tip": [
+   -5.37,
+   -1.701,
+   -0.392
+  ]
+ },
+ "renamed": {
+  "kind": "ok",
+  "guess": "tree",
+  "text": "guessed from the object tree (shape of its pieces: please check)",
+  "notes": {
+   "positions_from": "pieces",
+   "matched": {}
+  },
+  "joints": {
+   "shoulder": [
+    -4.493,
+    -0.923,
+    0.776
+   ],
+   "elbow": [
+    -4.958,
+    -0.986,
+    0.177
+   ],
+   "wrist": [
+    -5.262,
+    -1.334,
+    -0.109
+   ],
+   "hand_tip": [
+    -5.416,
+    -1.607,
+    -0.386
+   ]
+  }
+ },
+ "renamed_vs_named_mm": {
+  "shoulder": 223,
+  "elbow": 42,
+  "wrist": 60,
+  "hand_tip": 105
+ }
+}

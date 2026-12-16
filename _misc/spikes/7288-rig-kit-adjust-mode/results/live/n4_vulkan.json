@@ -1,0 +1,190 @@
+{
+ "tag": "n4",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "at least 6 of the 8 seeds are inside the viewport",
+   "ok": true,
+   "n": 8
+  },
+  {
+   "name": "a limb is found from at least 10 of 12 seeds (here from every seed inside the viewport: 8 of 8)",
+   "ok": true,
+   "found": 8,
+   "of": 8
+  },
+  {
+   "name": "an armature was built from the hand-end seed",
+   "ok": true
+  },
+  {
+   "name": "the shoulder, elbow and wrist heads are inside the mesh",
+   "ok": true,
+   "inside": {
+    "DEF-upper_arm.L": true,
+    "DEF-forearm.L": true,
+    "DEF-hand.L": true
+   }
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.2480809688568115
+  }
+ },
+ "seed_px": [
+  [
+   0.06,
+   [
+    411.4609680175781,
+    427.0553283691406
+   ]
+  ],
+  [
+   0.18,
+   [
+    419.47589111328125,
+    412.6809997558594
+   ]
+  ],
+  [
+   0.3,
+   [
+    469.3327331542969,
+    374.8916931152344
+   ]
+  ],
+  [
+   0.42,
+   [
+    488.64752197265625,
+    351.12567138671875
+   ]
+  ],
+  [
+   0.54,
+   [
+    513.6860961914062,
+    326.0852355957031
+   ]
+  ],
+  [
+   0.66,
+   [
+    571.9456176757812,
+    287.71629333496094
+   ]
+  ],
+  [
+   0.78,
+   [
+    571.9456176757812,
+    287.71629333496094
+   ]
+  ],
+  [
+   0.9,
+   [
+    589.0913696289062,
+    272.68360900878906
+   ]
+  ]
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "rows": [
+  {
+   "frac": 0.06,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 28.3,
+   "length": 2.0,
+   "patch": 5777,
+   "proxy": true
+  },
+  {
+   "frac": 0.18,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 0.6,
+   "length": 2.0,
+   "patch": 5777,
+   "proxy": true
+  },
+  {
+   "frac": 0.3,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 0.4,
+   "length": 2.0,
+   "patch": 5777,
+   "proxy": true
+  },
+  {
+   "frac": 0.42,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 0.5,
+   "length": 2.0,
+   "patch": 5777,
+   "proxy": true
+  },
+  {
+   "frac": 0.54,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 0.3,
+   "length": 2.0,
+   "patch": 5777,
+   "proxy": true
+  },
+  {
+   "frac": 0.66,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 0.4,
+   "length": 2.0,
+   "patch": 5777,
+   "proxy": true
+  },
+  {
+   "frac": 0.78,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 0.3,
+   "length": 2.0,
+   "patch": 5777,
+   "proxy": true
+  },
+  {
+   "frac": 0.9,
+   "kind": "ok",
+   "reason": "",
+   "search_ms": 0.3,
+   "length": 2.0,
+   "patch": 5840,
+   "proxy": true
+  }
+ ],
+ "adjust_opened_on_release": {
+  "title": "Adjust: Arm.L",
+  "guess": "measured on the mesh: please check (the root is far from where you dropped)"
+ },
+ "deform_heads_inside": {
+  "DEF-upper_arm.L": true,
+  "DEF-forearm.L": true,
+  "DEF-hand.L": true
+ },
+ "bones": 15,
+ "elapsed_s": 12.4,
+ "all_ok": true
+}

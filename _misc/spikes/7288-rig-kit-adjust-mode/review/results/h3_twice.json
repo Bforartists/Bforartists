@@ -1,0 +1,162 @@
+{
+ "mode": "twice",
+ "first": {
+  "text": "Built Arm.R: 14 bones, bones only, 28 objects parented in 5 sub-trees",
+  "rig": "Cybernetic_Arm Rig",
+  "units": [
+   [
+    "Shoulder_Joint",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Bicep",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Arm.001",
+    "DEF-hand.R"
+   ],
+   [
+    "Elbow_Joint",
+    "DEF-upper_arm.twist.R"
+   ],
+   [
+    "Rotator",
+    "DEF-forearm.R"
+   ]
+  ]
+ },
+ "second_state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "tree",
+  "text": "guessed from the object tree (chain proportions: please check)",
+  "targets": 23,
+  "needs_adjust": true,
+  "joints": {
+   "shoulder": [
+    -5.223,
+    -1.378,
+    -0.143
+   ],
+   "elbow": [
+    -5.356,
+    -1.503,
+    -0.247
+   ],
+   "wrist": [
+    -5.37,
+    -1.613,
+    -0.296
+   ],
+   "hand_tip": [
+    -5.347,
+    -1.69,
+    -0.378
+   ]
+  }
+ },
+ "second": {
+  "text": "Built Arm.R: 14 bones, bones only, 23 objects parented in 18 sub-trees",
+  "rig": "Arm.001 Rig",
+  "units": [
+   [
+    "Finger_Joint_01",
+    "DEF-forearm.twist.R"
+   ],
+   [
+    "Joint_02",
+    "DEF-hand.R"
+   ],
+   [
+    "Knuckle",
+    "DEF-forearm.twist.R"
+   ],
+   [
+    "Finger_Joint_01.001",
+    "DEF-forearm.twist.R"
+   ],
+   [
+    "Joint_02.001",
+    "DEF-hand.R"
+   ],
+   [
+    "Knuckle.001",
+    "DEF-forearm.R"
+   ],
+   [
+    "Finger_Joint_01.003",
+    "DEF-forearm.R"
+   ],
+   [
+    "Joint_02.003",
+    "DEF-forearm.twist.R"
+   ],
+   [
+    "Knuckle.003",
+    "DEF-upper_arm.twist.R"
+   ],
+   [
+    "Finger_Joint_01.002",
+    "DEF-forearm.twist.R"
+   ],
+   [
+    "Joint_02.002",
+    "DEF-hand.R"
+   ],
+   [
+    "Knuckle.002",
+    "DEF-forearm.R"
+   ],
+   [
+    "Finger_Joint_02.004",
+    "DEF-forearm.twist.R"
+   ],
+   [
+    "Joint_03.004",
+    "DEF-hand.R"
+   ],
+   [
+    "Knuckle.004",
+    "DEF-upper_arm.twist.R"
+   ],
+   [
+    "Hand.001",
+    "DEF-upper_arm.twist.R"
+   ],
+   [
+    "Hand_Plate",
+    "DEF-upper_arm.twist.R"
+   ],
+   [
+    "Wrist",
+    "DEF-upper_arm.R"
+   ]
+  ]
+ },
+ "pieces_taken_from_first_rig": [
+  "Finger_Joint_01",
+  "Finger_Joint_01.001",
+  "Finger_Joint_01.002",
+  "Finger_Joint_01.003",
+  "Finger_Joint_02.004",
+  "Hand.001",
+  "Hand_Plate",
+  "Joint_02",
+  "Joint_02.001",
+  "Joint_02.002",
+  "Joint_02.003",
+  "Joint_03.004",
+  "Knuckle",
+  "Knuckle.001",
+  "Knuckle.002",
+  "Knuckle.003",
+  "Knuckle.004",
+  "Wrist"
+ ],
+ "remove1": "removed",
+ "remove2": "nothing to remove",
+ "after_removes_parents": [
+  "Cybernetic_Arm Rig"
+ ]
+}

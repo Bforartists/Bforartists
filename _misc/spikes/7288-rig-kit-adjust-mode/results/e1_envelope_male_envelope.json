@@ -1,0 +1,60 @@
+{
+ "subject": "male",
+ "method": "envelope",
+ "envelopes": {
+  "DEF-upper_arm.L": [
+   0.0698,
+   0.054
+  ],
+  "DEF-upper_arm.twist.L": [
+   0.054,
+   0.0458
+  ],
+  "DEF-forearm.L": [
+   0.0458,
+   0.0387
+  ],
+  "DEF-forearm.twist.L": [
+   0.0387,
+   0.0264
+  ],
+  "DEF-hand.L": [
+   0.0264,
+   0.0145
+  ]
+ },
+ "over2x": 316,
+ "over4x": 260,
+ "max_stretch": 99.5,
+ "edges": 25000,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "edges_over_2x": 66,
+   "edges_over_4x": 66,
+   "max_stretch": 81.8,
+   "edges": 25000
+  },
+  {
+   "pose": "wrist 0.9",
+   "edges_over_2x": 67,
+   "edges_over_4x": 44,
+   "max_stretch": 14.5,
+   "edges": 25000
+  },
+  {
+   "pose": "shoulder 0.5",
+   "edges_over_2x": 116,
+   "edges_over_4x": 84,
+   "max_stretch": 99.5,
+   "edges": 25000
+  },
+  {
+   "pose": "elbow+wrist",
+   "edges_over_2x": 67,
+   "edges_over_4x": 66,
+   "max_stretch": 76.8,
+   "edges": 25000
+  }
+ ]
+}

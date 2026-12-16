@@ -1,0 +1,43 @@
+{
+ "mode": "intact",
+ "sockets_found": [
+  "SOCK-hip.L",
+  "SOCK-hip.R",
+  "SOCK-neck",
+  "SOCK-shoulder.L",
+  "SOCK-shoulder.R"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R",
+  "Spine"
+ ],
+ "text": "Applied: Arm.L: 13 bones moved",
+ "same_names": true,
+ "ids_same": true,
+ "parents_same": true,
+ "moved_bones": [
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "fk_forearm.L",
+  "fk_upper_arm.L",
+  "ik_arm_pole.L",
+  "ik_forearm.L",
+  "ik_upper_arm.L"
+ ],
+ "constraints_changed": {},
+ "constraint_count": [
+  51,
+  51
+ ],
+ "drivers_same": true,
+ "drivers": [
+  15,
+  15,
+  0
+ ]
+}

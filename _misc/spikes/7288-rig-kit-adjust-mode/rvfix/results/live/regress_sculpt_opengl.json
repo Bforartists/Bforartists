@@ -1,0 +1,34 @@
+{
+ "tag": "regress_sculpt",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the kit switch puts the kit's shelf in the 3D View",
+   "ok": true,
+   "before": "VIEW3D_AST_object",
+   "after": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "the 198k sculpt arm gets an arm (found while hovering, built on release)",
+   "ok": true,
+   "rigs": [
+    "Mirrored skin modifier mesh.001__0.001 Rig"
+   ]
+  }
+ ],
+ "notes": {
+  "verts": 198122,
+  "drag_start_wiggles_1": 1,
+  "hover_to_found_s": 0.01,
+  "drag_start_to_found_s": 2.83,
+  "state": {
+   "kind": "ok",
+   "guess": "shape",
+   "needs_adjust": true,
+   "ms_per_search": 0.0
+  },
+  "release_to_built_s": 1.91
+ },
+ "elapsed_s": 9.6,
+ "all_ok": true
+}

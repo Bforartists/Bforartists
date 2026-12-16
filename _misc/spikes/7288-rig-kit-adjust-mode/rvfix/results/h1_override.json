@@ -1,0 +1,66 @@
+{
+ "case": "override",
+ "optin": false,
+ "override": {
+  "obj_is_override": true,
+  "data_library": "<work>\\7288_adjust_mode\\rvfix\\blend\\lib_light.blend",
+  "data_editable": true
+ },
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "mesh",
+  "text": "measured on the mesh: please check (the mesh data comes from a library)",
+  "needs_adjust": true,
+  "skin": {
+   "offered": false,
+   "default": false,
+   "warning": "the mesh data comes from a library: new weights would be lost when the file is reloaded",
+   "reasons": [
+    "the mesh data comes from a library"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "path": "adjust",
+ "session_defaults": {
+  "parent": false,
+  "skin": false,
+  "skin_info": {
+   "offered": false,
+   "default": false,
+   "warning": "the mesh data comes from a library: new weights would be lost when the file is reloaded",
+   "reasons": [
+    "the mesh data comes from a library"
+   ],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "apply_text": "Built Arm.L: 14 bones, bones only",
+ "diff": {},
+ "untouched": true,
+ "groups_after": [],
+ "mods_after": [
+  [
+   "Subdivision",
+   "SUBSURF"
+  ]
+ ],
+ "after_reload": {
+  "groups": [],
+  "mods": [
+   [
+    "Subdivision",
+    "SUBSURF",
+    null
+   ]
+  ],
+  "parent": null
+ }
+}

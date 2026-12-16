@@ -1,0 +1,75 @@
+{
+ "mode": "steal",
+ "first": {
+  "text": "Built Arm.R: 14 bones, bones only, 28 objects parented in 5 sub-trees",
+  "rig": "Cybernetic_Arm Rig",
+  "units": [
+   [
+    "Shoulder_Joint",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Bicep",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "Arm.001",
+    "DEF-hand.R"
+   ],
+   [
+    "Elbow_Joint",
+    "DEF-upper_arm.twist.R"
+   ],
+   [
+    "Rotator",
+    "DEF-forearm.R"
+   ]
+  ]
+ },
+ "before": {
+  "Prop on hand": "DEF-hand.R",
+  "Prop on shoulder": "DEF-upper_arm.R"
+ },
+ "session_parent_default": true,
+ "session_objs": [
+  "Arm_Prosthetic_Mat_0",
+  "Elbow_Joint_Prosthetic_Mat_0",
+  "Finger_Joint_01_Prosthetic_Mat_0",
+  "Finger_Joint_01_Prosthetic_Mat_0.001",
+  "Finger_Joint_01_Prosthetic_Mat_0.002",
+  "Finger_Joint_01_Prosthetic_Mat_0.003",
+  "Finger_Joint_02_Prosthetic_Mat_0",
+  "Finger_Joint_02_Prosthetic_Mat_0.001",
+  "Finger_Joint_02_Prosthetic_Mat_0.002",
+  "Finger_Joint_02_Prosthetic_Mat_0.003",
+  "Finger_Joint_02_Prosthetic_Mat_0.004",
+  "Finger_Tip_Prosthetic_Mat_0",
+  "Finger_Tip_Prosthetic_Mat_0.001",
+  "Finger_Tip_Prosthetic_Mat_0.002",
+  "Finger_Tip_Prosthetic_Mat_0.003",
+  "Finger_Tip_Prosthetic_Mat_0.004",
+  "Hand_Prosthetic_Mat_0",
+  "Knuckle_Prosthetic_Mat_0",
+  "Knuckle_Prosthetic_Mat_0.001",
+  "Knuckle_Prosthetic_Mat_0.002",
+  "Knuckle_Prosthetic_Mat_0.003",
+  "Knuckle_Prosthetic_Mat_0.004",
+  "Plate_Prosthetic_Mat_0",
+  "Prop on hand",
+  "Prop on shoulder",
+  "Rotator_Prosthetic_Mat_0",
+  "Shoulder_Joint_Prosthetic_Mat_0",
+  "Shoulder_R_ShoulderPad_Mat_0",
+  "Wrist_Bracers_Prosthetic_Mat_0",
+  "Wrist_Prosthetic_Mat_0"
+ ],
+ "text": "Applied: Arm.R: 14 bones moved",
+ "after": {
+  "Prop on hand": "DEF-hand.R",
+  "Prop on shoulder": "DEF-upper_arm.R"
+ },
+ "moved_prop_world_mm": {
+  "Prop on hand": null,
+  "Prop on shoulder": null
+ }
+}

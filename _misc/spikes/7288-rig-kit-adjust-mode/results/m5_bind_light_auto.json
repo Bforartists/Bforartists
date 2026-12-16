@@ -1,0 +1,17 @@
+{
+ "case": "light",
+ "mode": "auto",
+ "kind": "ok",
+ "reason": "",
+ "state_ms": 9.7,
+ "release_ms": 43.1,
+ "bind": {
+  "mode": "around the part: 137 of 666 vertices",
+  "ms": 8.941500000219094,
+  "vertices_without_heat_weights_fixed": 0,
+  "vertices_unweighted_beyond_mask": 529
+ },
+ "build_ms": 41.9,
+ "vertices": 666,
+ "weighted_vertices": 158
+}

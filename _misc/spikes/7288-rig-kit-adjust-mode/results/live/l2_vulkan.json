@@ -1,0 +1,108 @@
+{
+ "tag": "l2",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "socket inside the viewport",
+   "ok": true,
+   "px": [
+    453.6585388183594,
+    541.2717590332031
+   ]
+  },
+  {
+   "name": "drop operator invoked",
+   "ok": true,
+   "invokes": [
+    {
+     "type": "LEFTMOUSE",
+     "value": "PRESS",
+     "context_asset": false,
+     "library_type": "CUSTOM",
+     "library_id": "Rig Kit Parts",
+     "relative_id": "parts.blend\\Object\\Part Arm",
+     "mouse": [
+      48,
+      99
+     ],
+     "allowed": []
+    }
+   ]
+  },
+  {
+   "name": "mid-drag screenshot shows the preview (green rings/ghost, hot socket cyan)",
+   "ok": true,
+   "green_ready": 240,
+   "green_mid": 1308,
+   "cyan_ready": 0,
+   "cyan_mid": 135
+  },
+  {
+   "name": "bones were added",
+   "ok": true,
+   "before": 17,
+   "after": 30
+  },
+  {
+   "name": "part asset object not in scene",
+   "ok": true,
+   "objects": [
+    "Arm",
+    "BIPED Light"
+   ]
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true,
+   "handles": 0
+  },
+  {
+   "name": "one undo removes the arm",
+   "ok": true,
+   "bones": 17,
+   "before": 17,
+   "built": 30
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "shelf": "VIEW3D_AST_bfa_rig_parts",
+ "socket_px": [
+  453.6585388183594,
+  541.2717590332031
+ ],
+ "item_px": [
+  42,
+  87.5
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "state_mid_drag": {
+  "kind": "ok",
+  "socket_index": 0,
+  "reason": ""
+ },
+ "upper_arm_bones": [
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "DEF-upper_arm.R",
+  "DEF-upper_arm.twist.R"
+ ],
+ "joint_err_mm": {
+  ".R": {
+   "shoulder": 0.0,
+   "elbow": 6.9,
+   "wrist": 13.9
+  }
+ },
+ "elapsed_s": 10.8,
+ "all_ok": true
+}

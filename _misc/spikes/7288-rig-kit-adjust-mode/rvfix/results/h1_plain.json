@@ -1,0 +1,190 @@
+{
+ "case": "plain",
+ "optin": false,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "mesh",
+  "text": "measured on the mesh",
+  "needs_adjust": false,
+  "skin": {
+   "offered": true,
+   "default": true,
+   "warning": null,
+   "reasons": [],
+   "open_edges": 0.0,
+   "weighted": false,
+   "armature_modifiers": [],
+   "kit_rigs": []
+  }
+ },
+ "path": "confident: built at once",
+ "bind": "around the part: 135 of 666 vertices",
+ "diff": {
+  "groups": {
+   "before": [],
+   "after": [
+    [
+     "DEF-upper_arm.L",
+     0,
+     false
+    ],
+    [
+     "DEF-upper_arm.twist.L",
+     1,
+     false
+    ],
+    [
+     "DEF-forearm.L",
+     2,
+     false
+    ],
+    [
+     "DEF-forearm.twist.L",
+     3,
+     false
+    ],
+    [
+     "DEF-hand.L",
+     4,
+     false
+    ],
+    [
+     "DEF-hold",
+     5,
+     false
+    ]
+   ]
+  },
+  "weights": 666,
+  "mods": {
+   "before": [
+    [
+     "Subdivision",
+     "SUBSURF",
+     null,
+     false,
+     false,
+     1,
+     null
+    ]
+   ],
+   "after": [
+    [
+     "Subdivision",
+     "SUBSURF",
+     null,
+     false,
+     false,
+     1,
+     null
+    ],
+    [
+     "Armature",
+     "ARMATURE",
+     "BIPED Light Rig",
+     true,
+     true,
+     null,
+     true
+    ]
+   ]
+  },
+  "parent": {
+   "before": [
+    null,
+    "OBJECT",
+    ""
+   ],
+   "after": [
+    "BIPED Light Rig",
+    "OBJECT",
+    ""
+   ]
+  },
+  "parent_inverse": {
+   "before": [
+    [
+     "1.0",
+     "0.0",
+     "0.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "1.0",
+     "0.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "0.0",
+     "1.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "0.0",
+     "0.0",
+     "1.0"
+    ]
+   ],
+   "after": [
+    [
+     "1.0",
+     "-0.0",
+     "0.0",
+     "-4.5"
+    ],
+    [
+     "-0.0",
+     "1.0",
+     "-0.0",
+     "0.0"
+    ],
+    [
+     "0.0",
+     "-0.0",
+     "1.0",
+     "-0.0"
+    ],
+    [
+     "-0.0",
+     "0.0",
+     "-0.0",
+     "1.0"
+    ]
+   ]
+  },
+  "vgroup_names_on_mesh": {
+   "before": [],
+   "after": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L",
+    "DEF-hold"
+   ]
+  }
+ },
+ "untouched": false,
+ "groups_after": [
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "DEF-forearm.L",
+  "DEF-forearm.twist.L",
+  "DEF-hand.L",
+  "DEF-hold"
+ ],
+ "mods_after": [
+  [
+   "Subdivision",
+   "SUBSURF"
+  ],
+  [
+   "Armature",
+   "ARMATURE"
+  ]
+ ]
+}

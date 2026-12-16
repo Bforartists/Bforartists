@@ -1,0 +1,63 @@
+{
+ "subject": "male",
+ "method": "envelope_hold",
+ "envelopes": {
+  "DEF-upper_arm.L": [
+   0.0698,
+   0.054
+  ],
+  "DEF-upper_arm.twist.L": [
+   0.054,
+   0.0458
+  ],
+  "DEF-forearm.L": [
+   0.0458,
+   0.0387
+  ],
+  "DEF-forearm.twist.L": [
+   0.0387,
+   0.0264
+  ],
+  "DEF-hand.L": [
+   0.0264,
+   0.0145
+  ]
+ },
+ "vertices_with_envelope_weight": 1542,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "over2x": 457,
+   "over4x": 271,
+   "max": 11.8,
+   "edges": 25000
+  },
+  {
+   "pose": "wrist 0.9",
+   "over2x": 31,
+   "over4x": 0,
+   "max": 2.8,
+   "edges": 25000
+  },
+  {
+   "pose": "shoulder 0.5",
+   "over2x": 516,
+   "over4x": 316,
+   "max": 16.2,
+   "edges": 25000
+  },
+  {
+   "pose": "elbow+wrist",
+   "over2x": 445,
+   "over4x": 252,
+   "max": 12.2,
+   "edges": 25000
+  }
+ ],
+ "sum": {
+  "over2x": 1449,
+  "over4x": 839,
+  "max": 16.2,
+  "edges": 25000
+ }
+}

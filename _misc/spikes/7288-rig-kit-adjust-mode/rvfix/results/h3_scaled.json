@@ -1,0 +1,15 @@
+{
+ "mode": "scaled",
+ "guess": "tree",
+ "kind": "ok",
+ "text": "Built Arm.R: 14 bones, bones only, 28 objects parented in 6 sub-trees",
+ "moved_at_build_max_mm": 0.0957,
+ "matrix_max_abs_diff": 7.069110870361328e-05,
+ "rig_scale": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "posed_moved_pieces": 24,
+ "upper_arm_static": 0.1
+}

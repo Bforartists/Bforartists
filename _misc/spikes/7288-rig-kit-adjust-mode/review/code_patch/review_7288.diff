@@ -1,0 +1,175 @@
+--- a/bfa_rigging/adjust.py	2026-12-11 21:00:45.026023700 -0500
++++ b/bfa_rigging/adjust.py	2026-12-11 22:31:23.553755900 -0500
+@@ -195,7 +195,11 @@
+     if not ADJ.get("active"):
+         return
+     gone = [n for n in list(ADJ.get("objs", {})) + list(ADJ.get("snap", [])) if n not in bpy.data.objects]
+-    if (ADJ.get("rig") and ADJ["rig"] not in bpy.data.objects) or gone:
++    rig = bpy.data.objects.get(ADJ["rig"]) if ADJ.get("rig") else None
++    # review patch: a Ctrl+Z inside Adjust Part right after a drop undoes the build of the part; the rig stays (other parts) but the part's collection is gone
++    if rig is not None and any(p.get("coll") and p["coll"] not in rig.data.collections_all for p in ADJ.get("parts", [])):
++        gone.append("part collection")
++    if (ADJ.get("rig") and rig is None) or gone:
+         print("BFA_RIG adjust ended: its objects are gone (undo or load)")
+         end_session(quiet=True)
+ 
+@@ -633,7 +637,9 @@
+         rep = build_part.rebuild_part(rig, coll, part["pos"])
+         attach.reseat_children(rig, kids, worlds)
+         if wm.bfa_rig_adj_parent and taken_objects():
+-            attach.parent_objects(rig, rep["deform_bones"], [o for o in taken_objects() if o.parent == rig or o.parent is None])
++            # review patch: only objects that hang from nothing yet are parented here. Pieces already bone-parented to the rig were reseated above on their own bones;
++            # re-planning them by nearest bone moved other parts' pieces to this part and overrode bones the artist chose.
++            attach.parent_objects(rig, rep["deform_bones"], [o for o in taken_objects() if o.parent is None])
+         if wm.bfa_rig_adj_skin and part.get("mesh") and part["mesh"] in bpy.data.objects:
+             rep["reskin"] = reskin(rig, coll, bpy.data.objects[part["mesh"]], rep["deform_bones"], part)
+         W2L = rig.matrix_world.inverted()
+@@ -642,7 +648,7 @@
+         for k in part["pos0"]:
+             part["pos0"][k] = part["pos"][k].copy()
+         reps.append(rep)
+-        texts.append("%s: %d bones moved" % (part["label"], len(rep["moved"])))
++        texts.append("%s: %d bones moved" % (part["label"], len(rep.get("really_moved", rep["moved"]))))
+     ADJ["last_reports"] = reps
+     if mode0 == 'EDIT_ARMATURE':
+         context.view_layer.objects.active = rig
+@@ -660,15 +666,28 @@
+     return dict(bind=bind.get("mode"), sum_min=fin.get("sum_min"), sum_max=fin.get("sum_max"))
+ 
+ 
++def _parent_changed(s, c):
++    """review patch: an RNA update callback must return None (the lambdas returned a tuple: "ValueError: the return value must be None" on every session start)"""
++    if s.bfa_rig_adj_parent and s.bfa_rig_adj_skin:
++        s.bfa_rig_adj_skin = False
++    _redraw()
++
++
++def _skin_changed(s, c):
++    if s.bfa_rig_adj_skin and s.bfa_rig_adj_parent:
++        s.bfa_rig_adj_parent = False
++    _redraw()
++
++
+ def register():
+     for c in (BFA_RIG_GT_anchor, BFA_RIG_GGT_adjust):
+         bpy.utils.register_class(c)
+     wm = bpy.types.WindowManager
+     wm.bfa_rig_adj_parent = bpy.props.BoolProperty(name="Parent objects to bones", default=False, options={'SKIP_SAVE'},
+-                                                   description="Parent each object of the target to the nearest deform bone, keeping its place: the pieces follow the bones rigidly", update=lambda s, c: (setattr(s, "bfa_rig_adj_skin", False) if s.bfa_rig_adj_parent and s.bfa_rig_adj_skin else None, _redraw()))
++                                                   description="Parent each object of the target to the nearest deform bone, keeping its place: the pieces follow the bones rigidly", update=_parent_changed)
+     wm.bfa_rig_adj_skin = bpy.props.BoolProperty(name="Skin the mesh", default=False, options={'SKIP_SAVE'},
+                                                  description="Automatic weights from the new bones, on the single target mesh. Existing weights are never touched, only the new bones' groups are added",
+-                                                 update=lambda s, c: (setattr(s, "bfa_rig_adj_parent", False) if s.bfa_rig_adj_skin and s.bfa_rig_adj_parent else None, _redraw()))
++                                                 update=_skin_changed)
+     wm.bfa_rig_adj_snap = bpy.props.BoolProperty(name="Snap to middle", default=True, options={'SKIP_SAVE'},
+                                                  description="A handle snaps to the middle of the thickness of the object under it (Ctrl: move freely, Shift: move along the limb)")
+ 
+--- a/bfa_rigging/adjust_ui.py	2026-12-11 21:01:23.327441600 -0500
++++ b/bfa_rigging/adjust_ui.py	2026-12-11 22:30:49.874538100 -0500
+@@ -92,10 +92,15 @@
+ 
+ 
+ def _xform_wrapper(layout, context):
++    # review patch: only the adjust mode itself replaces the transform settings. The short offer and the Edit Mode entry are drawn AFTER them, so an artist in
++    # Edit Mode on a kit rig keeps orientation, pivot and snapping for the whole Edit Mode session.
++    if A.active():
++        draw_block(layout, context)
++        return
++    _orig_xform[0](layout, context)
+     if block_wanted(context):
++        layout.separator()
+         draw_block(layout, context)
+-    else:
+-        _orig_xform[0](layout, context)
+ 
+ 
+ class BFA_RIG_PT_adjust_options(bpy.types.Panel):
+--- a/bfa_rigging/attach.py	2026-12-11 20:30:17.348171800 -0500
++++ b/bfa_rigging/attach.py	2026-12-11 22:31:11.693458800 -0500
+@@ -55,11 +55,23 @@
+         reasons.append("%.0f %% open edges (not a closed skin)" % (100 * frac))
+     if not finder_ok:
+         reasons.append("the limb was not measured on this mesh")
++    # review patch: vertex groups live on the mesh data. Data shared by several objects would change on all of them; data linked from a library (a library
++    # override's mesh) cannot keep new groups: they are gone after save and reload while the Armature modifier stays.
++    linked = obj.data.library is not None or obj.data.override_library is not None
++    shared = obj.data.users > 1 and not linked
++    if linked:
++        reasons.append("the mesh data comes from a library")
++    if shared:
++        reasons.append("the mesh data is shared by %d objects" % obj.data.users)
+     if arm_mods or weighted:
+         warn = "this mesh already has weights%s: skinning would only add the new bones' groups" % (" from " + ", ".join(arm_mods) if arm_mods else "")
++    elif linked:
++        warn = "the mesh data comes from a library: new weights would be lost when the file is reloaded"
++    elif shared:
++        warn = "the mesh data is shared by %d objects: their vertex groups would change too" % obj.data.users
+     elif frac > 0.005:
+         warn = "this mesh is not a closed skin: automatic weights would be messy"
+-    return dict(offered=True, default=not reasons, warning=warn, reasons=reasons, open_edges=round(frac, 4), weighted=weighted, armature_modifiers=arm_mods, kit_rigs=[r.name for r in kit_rigs])
++    return dict(offered=not linked, default=not reasons, warning=warn, reasons=reasons, open_edges=round(frac, 4), weighted=weighted, armature_modifiers=arm_mods, kit_rigs=[r.name for r in kit_rigs])
+ 
+ 
+ # --------------------------------------------------------------------------------------------- bones
+@@ -115,11 +127,21 @@
+             r = r.parent
+         roots.add(r)
+ 
++    left_memo = {}
++
++    def left_out_below(n):
++        """review patch: a mesh below n that is not taken (the artist clicked it out): its sub-tree must not be parented by its top, or the piece follows anyway"""
++        if n in left_memo:
++            return left_memo[n]
++        r = (n.type == 'MESH' and n not in taken) or any(left_out_below(c) for c in n.children)
++        left_memo[n] = r
++        return r
++
+     def visit(n):
+         bs = bones_below(n, memo)
+         if not bs:
+             return
+-        if len(bs) == 1:
++        if len(bs) == 1 and not left_out_below(n):
+             units.append((n, next(iter(bs))))
+             return
+         if n in assign:
+--- a/bfa_rigging/build.py	2026-12-11 20:35:49.209322500 -0500
++++ b/bfa_rigging/build.py	2026-12-11 22:31:23.553755900 -0500
+@@ -416,11 +416,15 @@
+     bpy.ops.object.mode_set(mode='EDIT')
+     eb = arm.edit_bones
+     moved = []
++    really = []
+     for b in rec["bones"]:
+         if b["name"] not in made or b["name"] not in eb:
+             continue
+         e = eb[b["name"]]
++        h0, t0 = e.head.copy(), e.tail.copy()
+         e.head, e.tail = _ev(b["head"], env), _ev(b["tail"], env)
++        if (e.head - h0).length > 1e-6 or (e.tail - t0).length > 1e-6:
++            really.append(b["name"])         # review patch: the report counted every bone written, not the bones that moved
+         y = (e.tail - e.head).normalized()
+         x = env[b.get("x", "hinge")] if b.get("x", "hinge") in env else Vector((1, 0, 0))
+         z = x.cross(y)
+@@ -438,7 +442,7 @@
+             bpy.ops.object.mode_set(mode=mode0)
+         except RuntimeError:
+             pass
+-    return dict(moved=moved, fits=fits, deform_bones=[n for n in moved if arm.bones[n].use_deform])
++    return dict(moved=moved, really_moved=really, fits=fits, deform_bones=[n for n in moved if arm.bones[n].use_deform])
+ 
+ 
+ def _is_bound(mesh, rig):
+--- a/bfa_rigging/drop.py	2026-12-11 21:42:45.692160900 -0500
++++ b/bfa_rigging/drop.py	2026-12-11 22:31:32.505478100 -0500
+@@ -761,6 +761,9 @@
+                 g = flip_guess(g)
+             _guess_memo[key] = g if g is not None else False
+         if g:
++            if allowed:
++                # review patch: with a selection the drop only takes selected meshes; the tree still places the joints, but only the selected pieces are the target
++                g = dict(g, targets=[o for o in g["targets"] if o.name in allowed])
+             return _state_from_guess(g, variant, sockets, origin, direction, body)
+     st = _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=flip, max_radius=max_radius, target=target, sockets=sockets, finder=finder, allowed=allowed, picked=picked)
+     t = st.get("tube") or {}

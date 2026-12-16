@@ -1,0 +1,163 @@
+{
+ "case": "female",
+ "variant": "arm",
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "side_L": {
+  "release_ms": 457.8,
+  "kind": "ok",
+  "reason": "",
+  "search_ms": 22.1,
+  "hinted": false,
+  "joint_err_mm": {
+   "shoulder": 10.7,
+   "elbow": 10.6,
+   "wrist": 12.5
+  },
+  "ik_bend": {
+   "backward_component": 0.654,
+   "perp_mm": 128.0
+  },
+  "far_motion": {
+   "far_vertices": 6158,
+   "moved_over_1mm": 0,
+   "max_mm": 0.0
+  },
+  "ops_7179": {
+   "snap_fk_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0005,
+     0.0162
+    ],
+    "operator": [
+     0.0005349911174480986,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0184,
+     8.7767
+    ],
+    "operator": [
+     0.018407029929717746,
+     8.776589031564932
+    ]
+   },
+   "switch_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0005,
+     0.0196
+    ]
+   },
+   "switch_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0184,
+     0.0196
+    ]
+   }
+  },
+  "validate": [
+   "armature: bfa_rig_body missing (required in the note)"
+  ],
+  "bind": {
+   "mode": "around the part: 1752 of 12502 vertices",
+   "ms": 181.11940000017057,
+   "vertices_without_heat_weights_fixed": 0,
+   "vertices_unweighted_beyond_mask": 10750
+  }
+ },
+ "side_R": {
+  "release_ms": 448.6,
+  "kind": "ok",
+  "reason": "",
+  "search_ms": 8.1,
+  "hinted": false,
+  "joint_err_mm": {
+   "shoulder": 10.7,
+   "elbow": 10.6,
+   "wrist": 12.5
+  },
+  "ik_bend": {
+   "backward_component": 0.654,
+   "perp_mm": 128.0
+  },
+  "far_motion": {
+   "far_vertices": 6158,
+   "moved_over_1mm": 0,
+   "max_mm": 0.0
+  },
+  "ops_7179": {
+   "snap_fk_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0003,
+     0.0217
+    ],
+    "operator": [
+     0.000279967400849699,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0183,
+     8.7767
+    ],
+    "operator": [
+     0.018318570255859676,
+     8.776589031564932
+    ]
+   },
+   "switch_to_fk": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0005,
+     0.0208
+    ]
+   },
+   "switch_to_ik": {
+    "result": [
+     "FINISHED"
+    ],
+    "deform_residual_mm_deg": [
+     0.0184,
+     0.0212
+    ]
+   }
+  },
+  "validate": [
+   "armature: bfa_rig_body missing (required in the note)"
+  ],
+  "bind": {
+   "mode": "around the part: 1752 of 12502 vertices",
+   "ms": 213.26670000053127,
+   "vertices_without_heat_weights_fixed": 0,
+   "vertices_unweighted_beyond_mask": 10750
+  }
+ },
+ "new_objects": [
+  "GEO-body_female_stylized Rig"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

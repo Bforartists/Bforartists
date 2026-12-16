@@ -1,0 +1,170 @@
+{
+ "mode": "guessref",
+ "robot": {
+  "guess": "tree",
+  "text": "guessed from the object tree (joint names)",
+  "joints": {
+   "shoulder": [
+    -4.447,
+    -1.067,
+    0.55
+   ],
+   "elbow": [
+    -4.973,
+    -1.013,
+    0.148
+   ],
+   "wrist": [
+    -5.141,
+    -1.229,
+    -0.002
+   ],
+   "hand_tip": [
+    -5.425,
+    -1.695,
+    -0.364
+   ]
+  },
+  "arm_length_m": 0.977,
+  "seam_gaps_mm": [
+   19.8,
+   15.5,
+   26.7
+  ],
+  "dist_mm": {
+   "shoulder_to_seam": 84,
+   "shoulder_to_disc_centre": 0,
+   "elbow_to_seam": 43,
+   "elbow_to_hinge_centre": 0,
+   "wrist_to_seam": 179,
+   "wrist_to_hand_seam": 221,
+   "segment_lengths_mm": [
+    665,
+    312,
+    655
+   ],
+   "segments_if_wrist_at_hand_seam_mm": [
+    532,
+    442
+   ],
+   "wrist_to_wrist_piece_centre": 0
+  },
+  "refs": {
+   "shoulder_seam": [
+    -4.498,
+    -1.002,
+    0.557
+   ],
+   "elbow_seam": [
+    -4.941,
+    -0.984,
+    0.155
+   ],
+   "wrist_seam": [
+    -5.054,
+    -1.121,
+    0.11
+   ],
+   "elbow_hinge_centre": [
+    -4.973,
+    -1.013,
+    0.148
+   ],
+   "hand_wrist_seam": [
+    -5.279,
+    -1.362,
+    -0.111
+   ],
+   "wrist_piece_centre": [
+    -5.141,
+    -1.229,
+    -0.002
+   ],
+   "shoulder_disc_centre": [
+    -4.447,
+    -1.067,
+    0.55
+   ]
+  }
+ },
+ "alien": {
+  "state": "ok",
+  "guess": "group",
+  "text": "guessed from the group of 2 meshes (a fused copy measured)",
+  "joints": {
+   "shoulder": [
+    -2.648,
+    -0.957,
+    1.305
+   ],
+   "elbow": [
+    -3.002,
+    -1.024,
+    0.126
+   ],
+   "wrist": [
+    -2.988,
+    -2.556,
+    -0.006
+   ],
+   "hand_tip": [
+    -3.206,
+    -3.385,
+    -0.476
+   ]
+  },
+  "seam_between_meshes": [
+   -2.983,
+   -2.517,
+   -0.013
+  ],
+  "seam_gap_mm": 12.1,
+  "far_end_of_second_mesh": [
+   -3.188,
+   -3.398,
+   -0.489
+  ],
+  "elbow_to_wrist_mm": 1538,
+  "shoulder_elbow_mm": 1232,
+  "nearest_joint_to_seam": [
+   "wrist",
+   40
+  ],
+  "bbox_upper": [
+   -2.804,
+   -1.754,
+   0.699
+  ],
+  "bbox_lower": [
+   -3.022,
+   -2.84,
+   -0.22
+  ]
+ },
+ "skeleton": {
+  "state": "ok",
+  "guess": "shape",
+  "joints": {
+   "shoulder": [
+    -7.766,
+    0.294,
+    1.144
+   ],
+   "elbow": [
+    -7.28,
+    0.516,
+    0.485
+   ],
+   "wrist": [
+    -6.965,
+    0.759,
+    -0.902
+   ],
+   "hand_tip": [
+    -6.698,
+    0.922,
+    -1.769
+   ]
+  }
+ }
+}

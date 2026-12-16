@@ -1,0 +1,140 @@
+{
+ "subject": "bones",
+ "method": "none",
+ "state": {
+  "kind": "ok",
+  "guess": "shape",
+  "text": "guessed from the shape: please check",
+  "needs_adjust": true,
+  "reason": "",
+  "targets": [
+   "Object_4"
+  ],
+  "notes": {
+   "middle_joint": "bend at 0.83 m dropped (0.63 m from the proportion); thick run (radius 1.80 of the window's median) nearest the proportion",
+   "axis": [
+    -0.299,
+    -0.217,
+    0.929
+   ],
+   "length": 3.298,
+   "root": "the thicker end is the root",
+   "bends": [
+    {
+     "s": 0.8343556593221604,
+     "angle_deg": 91.59661386448201
+    }
+   ],
+   "objects": [
+    "Object_4"
+   ],
+   "extent": [
+    1.515,
+    1.071,
+    3.14
+   ],
+   "mesh_finder_said": "too long for this part (281 cm): another part, the torso or a body"
+  }
+ },
+ "skin_info": {
+  "offered": true,
+  "default": false,
+  "warning": "this mesh is not a closed skin: automatic weights would be messy",
+  "reasons": [
+   "2 % open edges (not a closed skin)",
+   "the limb was not measured on this mesh",
+   "the joints were guessed from the shape: please check"
+  ],
+  "open_edges": 0.0207,
+  "weighted": false,
+  "armature_modifiers": [],
+  "kit_rigs": []
+ },
+ "anchors_guessed": {
+  "shoulder": [
+   -7.805,
+   0.285,
+   1.153
+  ],
+  "elbow": [
+   -7.265,
+   0.646,
+   -0.182
+  ],
+  "wrist": [
+   -6.973,
+   0.752,
+   -0.904
+  ],
+  "hand_tip": [
+   -6.687,
+   0.931,
+   -1.784
+  ]
+ },
+ "options_at_start": {
+  "parent": false,
+  "skin": false
+ },
+ "build_ms": 46.0,
+ "build_text": "Built Arm.R: 14 bones, bones only",
+ "envelopes": {
+  "DEF-upper_arm.R": [
+   0.2738,
+   0.2738
+  ],
+  "DEF-upper_arm.twist.R": [
+   0.2738,
+   0.3197
+  ],
+  "DEF-forearm.R": [
+   0.3197,
+   0.3197
+  ],
+  "DEF-forearm.twist.R": [
+   0.3197,
+   0.3114
+  ],
+  "DEF-hand.R": [
+   0.3114,
+   0.3502
+  ]
+ },
+ "bind": null,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  },
+  {
+   "pose": "wrist 0.9",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  },
+  {
+   "pose": "shoulder 0.5",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  },
+  {
+   "pose": "elbow+wrist",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  }
+ ],
+ "tears_summary": {
+  "over2x": 0,
+  "over4x": 0,
+  "max_stretch": 1.0,
+  "edges": 73115
+ }
+}

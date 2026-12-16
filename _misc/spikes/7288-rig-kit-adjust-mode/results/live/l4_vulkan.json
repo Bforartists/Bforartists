@@ -1,0 +1,193 @@
+{
+ "tag": "l4",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "wheel changed the variant",
+   "ok": true,
+   "A": {
+    "variant": "arm",
+    "joints": 4,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   },
+   "B": {
+    "variant": "chain2",
+    "joints": 5,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "name": "F flipped the root end",
+   "ok": true,
+   "B": {
+    "variant": "chain2",
+    "joints": 5,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   },
+   "C": {
+    "variant": "chain2",
+    "flip": true,
+    "joints": 5,
+    "root": [
+     5.38,
+     -0.003,
+     1.405
+    ],
+    "tip": [
+     4.643,
+     -0.001,
+     1.41
+    ]
+   }
+  },
+  {
+   "name": "Esc: nothing built, nothing left",
+   "ok": true,
+   "before": {
+    "objects": [
+     "BIPED Light"
+    ],
+    "armatures": [],
+    "texts": 0,
+    "handles": 0,
+    "state": "outside"
+   },
+   "after": {
+    "objects": [
+     "BIPED Light"
+    ],
+    "armatures": [],
+    "texts": 0,
+    "handles": 0,
+    "state": "outside"
+   }
+  },
+  {
+   "name": "release over the shelf: nothing built",
+   "ok": true,
+   "over_viewport": "ok",
+   "over_shelf": "outside",
+   "after": {
+    "objects": [
+     "BIPED Light"
+    ],
+    "armatures": [],
+    "texts": 0,
+    "handles": 0,
+    "state": "outside"
+   }
+  },
+  {
+   "name": "release over the sidebar: nothing built",
+   "ok": true,
+   "after": {
+    "objects": [
+     "BIPED Light"
+    ],
+    "armatures": [],
+    "texts": 0,
+    "handles": 0,
+    "state": "outside"
+   }
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "before": {
+  "objects": [
+   "BIPED Light"
+  ],
+  "armatures": [],
+  "texts": 0,
+  "handles": 0,
+  "state": "outside"
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1
+ ],
+ "invokes": [
+  {
+   "type": "LEFTMOUSE",
+   "value": "PRESS",
+   "context_asset": false,
+   "library_type": "CUSTOM",
+   "library_id": "Rig Kit Parts",
+   "relative_id": "parts.blend\\Object\\Part Arm",
+   "mouse": [
+    48,
+    99
+   ],
+   "allowed": [
+    "BIPED Light"
+   ]
+  },
+  {
+   "type": "LEFTMOUSE",
+   "value": "PRESS",
+   "context_asset": false,
+   "library_type": "CUSTOM",
+   "library_id": "Rig Kit Parts",
+   "relative_id": "parts.blend\\Object\\Part Arm",
+   "mouse": [
+    48,
+    99
+   ],
+   "allowed": [
+    "BIPED Light"
+   ]
+  },
+  {
+   "type": "LEFTMOUSE",
+   "value": "PRESS",
+   "context_asset": false,
+   "library_type": "CUSTOM",
+   "library_id": "Rig Kit Parts",
+   "relative_id": "parts.blend\\Object\\Part Arm",
+   "mouse": [
+    48,
+    99
+   ],
+   "allowed": [
+    "BIPED Light"
+   ]
+  }
+ ],
+ "elapsed_s": 17.1,
+ "all_ok": true
+}

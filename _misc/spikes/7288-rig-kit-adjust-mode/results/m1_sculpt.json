@@ -1,0 +1,291 @@
+{
+ "Mirrored skin modifier mesh.001__0.001": {
+  "verts": 198122,
+  "proxy_mode": "auto",
+  "is_proxy": true,
+  "proxy_info": {
+   "verts": 6768,
+   "tris": 13532,
+   "voxel": 0.045511821590970176,
+   "ms": 129.6026999989408,
+   "ms_remesh": 87.09899999666959,
+   "ms_snap": 41.50329999902169,
+   "snapped": 6768,
+   "method": "voxel",
+   "real_verts": 198122,
+   "health": null
+  },
+  "cache_ms": 202.8,
+  "rows": [
+   {
+    "f": 0.1,
+    "ok": true,
+    "reason": "",
+    "ms": 36.8,
+    "casts": 0,
+    "patch": 6750,
+    "length": 2.05,
+    "visited": 1966
+   },
+   {
+    "f": 0.17,
+    "ok": true,
+    "reason": "",
+    "ms": 31.9,
+    "casts": 0,
+    "patch": 6750,
+    "length": 2.05,
+    "visited": 2687
+   },
+   {
+    "f": 0.25,
+    "ok": true,
+    "reason": "",
+    "ms": 33.1,
+    "casts": 0,
+    "patch": 6750,
+    "length": 2.05,
+    "visited": 2687
+   },
+   {
+    "f": 0.32,
+    "ok": true,
+    "reason": "",
+    "ms": 31.9,
+    "casts": 0,
+    "patch": 6750,
+    "length": 2.05,
+    "visited": 2687
+   },
+   {
+    "f": 0.39,
+    "ok": true,
+    "reason": "",
+    "ms": 27.6,
+    "casts": 0,
+    "patch": 6651,
+    "length": 2.029,
+    "visited": 6753
+   },
+   {
+    "f": 0.46,
+    "ok": true,
+    "reason": "",
+    "ms": 27.3,
+    "casts": 0,
+    "patch": 6668,
+    "length": 2.028,
+    "visited": 6753
+   },
+   {
+    "f": 0.54,
+    "ok": true,
+    "reason": "",
+    "ms": 27.3,
+    "casts": 0,
+    "patch": 6683,
+    "length": 2.053,
+    "visited": 6762
+   },
+   {
+    "f": 0.61,
+    "ok": true,
+    "reason": "",
+    "ms": 27.4,
+    "casts": 0,
+    "patch": 6683,
+    "length": 2.053,
+    "visited": 6762
+   },
+   {
+    "f": 0.68,
+    "ok": true,
+    "reason": "",
+    "ms": 27.6,
+    "casts": 0,
+    "patch": 6683,
+    "length": 2.053,
+    "visited": 6762
+   },
+   {
+    "f": 0.75,
+    "ok": true,
+    "reason": "",
+    "ms": 27.5,
+    "casts": 0,
+    "patch": 6683,
+    "length": 2.053,
+    "visited": 6762
+   },
+   {
+    "f": 0.83,
+    "ok": true,
+    "reason": "",
+    "ms": 27.9,
+    "casts": 0,
+    "patch": 6687,
+    "length": 2.057,
+    "visited": 6765
+   },
+   {
+    "f": 0.9,
+    "ok": true,
+    "reason": "",
+    "ms": 27.6,
+    "casts": 0,
+    "patch": 6687,
+    "length": 2.057,
+    "visited": 6765
+   }
+  ],
+  "found": 12,
+  "ms_med": 27.6,
+  "ms_max": 36.8
+ },
+ "Mirrored skin modifier mesh__0.001": {
+  "verts": 2990,
+  "proxy_mode": "auto",
+  "is_proxy": true,
+  "proxy_info": {
+   "verts": 5844,
+   "tris": 11688,
+   "voxel": 0.04743959458861267,
+   "ms": 23.172799999883864,
+   "ms_remesh": 11.000899998180103,
+   "ms_snap": 11.597500000789296,
+   "snapped": 5844,
+   "method": "voxel",
+   "real_verts": 2990,
+   "health": [
+    0,
+    7
+   ]
+  },
+  "cache_ms": 57.2,
+  "rows": [
+   {
+    "f": 0.1,
+    "ok": true,
+    "reason": "",
+    "ms": 27.0,
+    "casts": 0,
+    "patch": 5771,
+    "length": 2.002,
+    "visited": 5844
+   },
+   {
+    "f": 0.17,
+    "ok": true,
+    "reason": "",
+    "ms": 23.0,
+    "casts": 0,
+    "patch": 5771,
+    "length": 2.002,
+    "visited": 5844
+   },
+   {
+    "f": 0.25,
+    "ok": true,
+    "reason": "",
+    "ms": 23.0,
+    "casts": 0,
+    "patch": 5780,
+    "length": 2.01,
+    "visited": 5844
+   },
+   {
+    "f": 0.32,
+    "ok": true,
+    "reason": "",
+    "ms": 23.7,
+    "casts": 0,
+    "patch": 5780,
+    "length": 2.01,
+    "visited": 5844
+   },
+   {
+    "f": 0.39,
+    "ok": true,
+    "reason": "",
+    "ms": 23.7,
+    "casts": 0,
+    "patch": 5777,
+    "length": 2.012,
+    "visited": 5844
+   },
+   {
+    "f": 0.46,
+    "ok": true,
+    "reason": "",
+    "ms": 22.9,
+    "casts": 0,
+    "patch": 5777,
+    "length": 2.012,
+    "visited": 5844
+   },
+   {
+    "f": 0.54,
+    "ok": true,
+    "reason": "",
+    "ms": 22.8,
+    "casts": 0,
+    "patch": 5777,
+    "length": 2.012,
+    "visited": 5844
+   },
+   {
+    "f": 0.61,
+    "ok": true,
+    "reason": "",
+    "ms": 22.7,
+    "casts": 0,
+    "patch": 5778,
+    "length": 2.013,
+    "visited": 5844
+   },
+   {
+    "f": 0.68,
+    "ok": true,
+    "reason": "",
+    "ms": 26.2,
+    "casts": 0,
+    "patch": 5840,
+    "length": 2.004,
+    "visited": 1639
+   },
+   {
+    "f": 0.75,
+    "ok": true,
+    "reason": "",
+    "ms": 26.4,
+    "casts": 0,
+    "patch": 5840,
+    "length": 2.004,
+    "visited": 1639
+   },
+   {
+    "f": 0.83,
+    "ok": true,
+    "reason": "",
+    "ms": 26.4,
+    "casts": 0,
+    "patch": 5840,
+    "length": 2.004,
+    "visited": 1639
+   },
+   {
+    "f": 0.9,
+    "ok": true,
+    "reason": "",
+    "ms": 25.8,
+    "casts": 0,
+    "patch": 5840,
+    "length": 2.004,
+    "visited": 1582
+   }
+  ],
+  "found": 12,
+  "ms_med": 23.7,
+  "ms_max": 27.0
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "tag": "a9",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Offer > Adjust opened the part session",
+   "ok": true,
+   "kind": "part"
+  },
+  {
+   "name": "two handle moves are in the history",
+   "ok": true,
+   "history": 2
+  },
+  {
+   "name": "Ctrl+Z over the viewport put back the last move (elbow at the first move)",
+   "ok": true,
+   "back_mm": 0.0,
+   "msg": "Adjust: handle move undone (1 left)"
+  },
+  {
+   "name": "the build underneath is still there",
+   "ok": true,
+   "bones": 15
+  },
+  {
+   "name": "Ctrl+Z over the header put back the first move",
+   "ok": true,
+   "back_mm": 0.0
+  },
+  {
+   "name": "Ctrl+Z with no move left does nothing and says so",
+   "ok": true,
+   "msg": "Adjust: nothing to undo (no handle move left)"
+  },
+  {
+   "name": "Ctrl+Shift+Z redid the first move",
+   "ok": true,
+   "back_mm": 0.0,
+   "msg": "Adjust: handle move redone"
+  },
+  {
+   "name": "Cancel left the rig as built",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "elapsed_s": 17.4,
+ "all_ok": true
+}

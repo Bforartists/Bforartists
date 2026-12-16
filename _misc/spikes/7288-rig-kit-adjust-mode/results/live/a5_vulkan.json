@@ -1,0 +1,154 @@
+{
+ "tag": "a5",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "mid-drag: the mesh is measured but needs the adjust mode (it has weights from another armature)",
+   "ok": true,
+   "kind": "ok",
+   "guess": "mesh",
+   "text": "measured on the mesh: please check (an Armature modifier from RIG BIPED Light; vertex groups with weights)",
+   "needs_adjust": true
+  },
+  {
+   "name": "adjust opened; skinning is offered, off, with the warning",
+   "ok": true,
+   "skin_info": {
+    "offered": true,
+    "default": false,
+    "warning": "this mesh already has weights from RIG BIPED Light: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)",
+    "reasons": [
+     "an Armature modifier from RIG BIPED Light",
+     "vertex groups with weights"
+    ],
+    "open_edges": 0.0,
+    "weighted": true,
+    "armature_modifiers": [
+     "RIG BIPED Light"
+    ],
+    "kit_rigs": []
+   },
+   "skin": false
+  },
+  {
+   "name": "Build made the kit's bones in a new armature",
+   "ok": true,
+   "rigs": [
+    "RGF BIPED Light Rig"
+   ]
+  },
+  {
+   "name": "existing vertex groups, weights, modifiers and parent are identical before and after",
+   "ok": true,
+   "groups_before": 35,
+   "groups_after": 35,
+   "same_names": true,
+   "max_weight_difference": 0.0,
+   "modifiers_before": [
+    [
+     "Armature",
+     "ARMATURE",
+     "RIG BIPED Light"
+    ],
+    [
+     "Subdivision",
+     "SUBSURF",
+     null
+    ]
+   ],
+   "modifiers_after": [
+    [
+     "Armature",
+     "ARMATURE",
+     "RIG BIPED Light"
+    ],
+    [
+     "Subdivision",
+     "SUBSURF",
+     null
+    ]
+   ],
+   "parent_before": [
+    "RIG BIPED Light",
+    "OBJECT"
+   ],
+   "parent_after": [
+    "RIG BIPED Light",
+    "OBJECT"
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.1559293270111084
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "mesh",
+  "text": "measured on the mesh: please check (an Armature modifier from RIG BIPED Light; vertex groups with weights)",
+  "needs_adjust": true
+ },
+ "skin_info": {
+  "offered": true,
+  "default": false,
+  "warning": "this mesh already has weights from RIG BIPED Light: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)",
+  "reasons": [
+   "an Armature modifier from RIG BIPED Light",
+   "vertex groups with weights"
+  ],
+  "open_edges": 0.0,
+  "weighted": true,
+  "armature_modifiers": [
+   "RIG BIPED Light"
+  ],
+  "kit_rigs": []
+ },
+ "foreign": {
+  "groups_before": 35,
+  "groups_after": 35,
+  "same_names": true,
+  "max_weight_difference": 0.0,
+  "modifiers_before": [
+   [
+    "Armature",
+    "ARMATURE",
+    "RIG BIPED Light"
+   ],
+   [
+    "Subdivision",
+    "SUBSURF",
+    null
+   ]
+  ],
+  "modifiers_after": [
+   [
+    "Armature",
+    "ARMATURE",
+    "RIG BIPED Light"
+   ],
+   [
+    "Subdivision",
+    "SUBSURF",
+    null
+   ]
+  ],
+  "parent_before": [
+   "RIG BIPED Light",
+   "OBJECT"
+  ],
+  "parent_after": [
+   "RIG BIPED Light",
+   "OBJECT"
+  ]
+ },
+ "elapsed_s": 14.4,
+ "all_ok": true
+}

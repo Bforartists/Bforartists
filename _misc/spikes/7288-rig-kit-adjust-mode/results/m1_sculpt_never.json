@@ -1,0 +1,266 @@
+{
+ "Mirrored skin modifier mesh.001__0.001": {
+  "verts": 198122,
+  "proxy_mode": "never",
+  "is_proxy": false,
+  "proxy_info": null,
+  "cache_ms": 204.5,
+  "rows": [
+   {
+    "f": 0.1,
+    "ok": false,
+    "reason": "too short for the part (74 cm): an end piece such as a hand or a foot; the limb above it is not reached",
+    "ms": 1178.6,
+    "casts": 194472,
+    "patch": 57525,
+    "length": 0.0,
+    "visited": 58799
+   },
+   {
+    "f": 0.17,
+    "ok": true,
+    "reason": "",
+    "ms": 710.4,
+    "casts": 74920,
+    "patch": 73597,
+    "length": 1.013,
+    "visited": 74920
+   },
+   {
+    "f": 0.25,
+    "ok": true,
+    "reason": "",
+    "ms": 716.5,
+    "casts": 76186,
+    "patch": 74820,
+    "length": 1.028,
+    "visited": 76186
+   },
+   {
+    "f": 0.32,
+    "ok": true,
+    "reason": "",
+    "ms": 752.6,
+    "casts": 76186,
+    "patch": 74820,
+    "length": 1.028,
+    "visited": 76186
+   },
+   {
+    "f": 0.39,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 761.1,
+    "casts": 195075,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195075
+   },
+   {
+    "f": 0.46,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 788.2,
+    "casts": 195076,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195076
+   },
+   {
+    "f": 0.54,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 757.0,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.61,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 756.4,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.68,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 759.0,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.75,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 776.5,
+    "casts": 195077,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195077
+   },
+   {
+    "f": 0.83,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 739.4,
+    "casts": 195074,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195074
+   },
+   {
+    "f": 0.9,
+    "ok": false,
+    "reason": "no limb here: the patch grew over the whole mesh (more than 70 % of it)",
+    "ms": 723.6,
+    "casts": 195074,
+    "patch": 0,
+    "length": 0.0,
+    "visited": 195074
+   }
+  ],
+  "found": 3,
+  "ms_med": 756.7,
+  "ms_max": 1178.6
+ },
+ "Mirrored skin modifier mesh__0.001": {
+  "verts": 2990,
+  "proxy_mode": "never",
+  "is_proxy": false,
+  "proxy_info": null,
+  "cache_ms": 32.6,
+  "rows": [
+   {
+    "f": 0.1,
+    "ok": true,
+    "reason": "",
+    "ms": 5.8,
+    "casts": 556,
+    "patch": 530,
+    "length": 1.379,
+    "visited": 556
+   },
+   {
+    "f": 0.17,
+    "ok": true,
+    "reason": "",
+    "ms": 2.9,
+    "casts": 556,
+    "patch": 530,
+    "length": 1.379,
+    "visited": 556
+   },
+   {
+    "f": 0.25,
+    "ok": true,
+    "reason": "",
+    "ms": 2.9,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.32,
+    "ok": true,
+    "reason": "",
+    "ms": 3.1,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.39,
+    "ok": true,
+    "reason": "",
+    "ms": 2.9,
+    "casts": 560,
+    "patch": 535,
+    "length": 1.383,
+    "visited": 560
+   },
+   {
+    "f": 0.46,
+    "ok": true,
+    "reason": "",
+    "ms": 3.1,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.54,
+    "ok": true,
+    "reason": "",
+    "ms": 2.9,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.61,
+    "ok": true,
+    "reason": "",
+    "ms": 3.1,
+    "casts": 560,
+    "patch": 536,
+    "length": 1.384,
+    "visited": 560
+   },
+   {
+    "f": 0.68,
+    "ok": false,
+    "reason": "too short for the part (37 cm): an end piece such as a hand or a foot; the limb above it is not reached",
+    "ms": 2.7,
+    "casts": 386,
+    "patch": 353,
+    "length": 0.0,
+    "visited": 386
+   },
+   {
+    "f": 0.75,
+    "ok": false,
+    "reason": "too short for the part (37 cm): an end piece such as a hand or a foot; the limb above it is not reached",
+    "ms": 2.5,
+    "casts": 386,
+    "patch": 353,
+    "length": 0.0,
+    "visited": 386
+   },
+   {
+    "f": 0.83,
+    "ok": false,
+    "reason": "too short for the part (37 cm): an end piece such as a hand or a foot; the limb above it is not reached",
+    "ms": 2.5,
+    "casts": 386,
+    "patch": 353,
+    "length": 0.0,
+    "visited": 386
+   },
+   {
+    "f": 0.9,
+    "ok": false,
+    "reason": "too short for the part (33 cm): an end piece such as a hand or a foot; the limb above it is not reached",
+    "ms": 2.4,
+    "casts": 386,
+    "patch": 386,
+    "length": 0.0,
+    "visited": 386
+   }
+  ],
+  "found": 8,
+  "ms_med": 2.9,
+  "ms_max": 5.8
+ }
+}

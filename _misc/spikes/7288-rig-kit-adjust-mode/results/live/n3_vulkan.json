@@ -1,0 +1,203 @@
+{
+ "tag": "n3",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "at least 4 seed points inside the viewport",
+   "ok": true,
+   "n": 6
+  },
+  {
+   "name": "the state went through 'measuring' on the dense mesh",
+   "ok": true,
+   "kinds": [
+    [
+     "outside",
+     null
+    ],
+    [
+     "doubtful",
+     null
+    ],
+    [
+     "measuring",
+     "Mirrored skin modifier mesh.001__0.001"
+    ],
+    [
+     "ok",
+     "Mirrored skin modifier mesh.001__0.001"
+    ]
+   ]
+  },
+  {
+   "name": "then the limb was found on the dense mesh",
+   "ok": true,
+   "kind": "ok",
+   "reason": ""
+  },
+  {
+   "name": "every position along the arm gives a limb",
+   "ok": true,
+   "rows": 5
+  },
+  {
+   "name": "search times stay under 50 ms",
+   "ok": true,
+   "max_ms": 0.4
+  },
+  {
+   "name": "the dense mesh is highlighted white (brightness in its box up)",
+   "ok": true,
+   "gain": 14.55
+  },
+  {
+   "name": "the green patch is on the mesh",
+   "ok": true,
+   "green_ready": 240,
+   "green_mid": 10777
+  },
+  {
+   "name": "the release built an armature on the 198k mesh in under 3 s",
+   "ok": true,
+   "seconds": 0.48
+  },
+  {
+   "name": "the first deform bones start inside the mesh",
+   "ok": true,
+   "inside": {
+    "DEF-upper_arm.L": true,
+    "DEF-upper_arm.twist.L": true,
+    "DEF-forearm.L": true
+   }
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.3890883922576904
+  }
+ },
+ "seed_px": [
+  [
+   590.1804809570312,
+   257.97023010253906
+  ],
+  [
+   563.4385375976562,
+   287.87916564941406
+  ],
+  [
+   532.0215454101562,
+   316.9355773925781
+  ],
+  [
+   473.53607177734375,
+   386.440185546875
+  ],
+  [
+   473.53607177734375,
+   386.440185546875
+  ],
+  [
+   406.2888488769531,
+   461.09088134765625
+  ]
+ ],
+ "state_sequence_after_first_hover": [
+  [
+   "outside",
+   null
+  ],
+  [
+   "doubtful",
+   null
+  ],
+  [
+   "measuring",
+   "Mirrored skin modifier mesh.001__0.001"
+  ],
+  [
+   "ok",
+   "Mirrored skin modifier mesh.001__0.001"
+  ]
+ ],
+ "caches_built": [
+  [
+   "Mirrored skin modifier mesh.001__0.001",
+   198122,
+   221.8,
+   {
+    "verts": 6768,
+    "voxel": 0.0,
+    "ms": 150.3,
+    "ms_remesh": 100.8,
+    "ms_snap": 47.8,
+    "method": "voxel"
+   }
+  ]
+ ],
+ "along_arm": [
+  {
+   "i": 1,
+   "kind": "ok",
+   "search_ms": 0.3,
+   "patch": 6750,
+   "proxy": true,
+   "length": 2.05,
+   "reason": ""
+  },
+  {
+   "i": 2,
+   "kind": "ok",
+   "search_ms": 0.3,
+   "patch": 6750,
+   "proxy": true,
+   "length": 2.05,
+   "reason": ""
+  },
+  {
+   "i": 3,
+   "kind": "ok",
+   "search_ms": 0.4,
+   "patch": 6750,
+   "proxy": true,
+   "length": 2.05,
+   "reason": ""
+  },
+  {
+   "i": 4,
+   "kind": "ok",
+   "search_ms": 0.3,
+   "patch": 6750,
+   "proxy": true,
+   "length": 2.05,
+   "reason": ""
+  },
+  {
+   "i": 5,
+   "kind": "ok",
+   "search_ms": 0.4,
+   "patch": 6750,
+   "proxy": true,
+   "length": 2.05,
+   "reason": ""
+  }
+ ],
+ "lum_gain_box": 14.55,
+ "release_to_built_s": 0.48,
+ "deform_heads_inside": {
+  "DEF-upper_arm.L": true,
+  "DEF-upper_arm.twist.L": true,
+  "DEF-forearm.L": true
+ },
+ "bones": 15,
+ "elapsed_s": 13.6,
+ "all_ok": true
+}

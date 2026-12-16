@@ -1,0 +1,16 @@
+{
+ "app": "blender",
+ "version": "5.4.0 Alpha",
+ "file": "h2_reopen.blend",
+ "addon_loaded": false,
+ "rig": true,
+ "drivers": 14,
+ "drivers_invalid": [],
+ "keyed_pose_moves_mesh_mm": 256.2,
+ "fk_forearm_L_frame20": [
+  0.9,
+  0.0,
+  0.0
+ ],
+ "ik_pose_moves_mesh_mm": 142.2
+}

@@ -1,0 +1,147 @@
+{
+ "tag": "n5",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the second arm was offered (state ok) before the release",
+   "ok": true,
+   "state": {
+    "kind": "ok",
+    "reason": "",
+    "attach": {
+     "kind": "bone",
+     "rig": "BIPED Light Rig",
+     "bone": "root",
+     "dist": 1.6314680596830826,
+     "why": "the rig's root bone (it has no spine)"
+    }
+   }
+  },
+  {
+   "name": "one armature, not two",
+   "ok": true,
+   "armatures": [
+    "BIPED Light Rig"
+   ]
+  },
+  {
+   "name": "two arms in it",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R"
+   ]
+  },
+  {
+   "name": "the first arm's weights are unchanged outside the second arm's neighbourhood",
+   "ok": true,
+   "values": 2315,
+   "changed": 0,
+   "max": 0.0
+  },
+  {
+   "name": "arm L deforms (near vertices follow, vertices 30 cm away move at most 20 mm: the weights now fall off smoothly)",
+   "ok": true,
+   "bone": "ik_hand.L",
+   "near_vertices": 96,
+   "near_followed_over_5mm": 96,
+   "near_max_mm": 202.5,
+   "far_vertices": 463,
+   "far_moved_over_1mm": 10,
+   "far_max_mm": 11.8,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  {
+   "name": "arm R deforms (near vertices follow, vertices 30 cm away move at most 20 mm: the weights now fall off smoothly)",
+   "ok": true,
+   "bone": "ik_hand.R",
+   "near_vertices": 96,
+   "near_followed_over_5mm": 96,
+   "near_max_mm": 200.5,
+   "far_vertices": 463,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "aim_px": {
+  "L": [
+   579.0179443359375,
+   540.6776428222656
+  ],
+  "R": [
+   420.98187255859375,
+   540.6776428222656
+  ]
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drops": {
+  "L": {
+   "kind": "ok",
+   "reason": "",
+   "attach": null
+  },
+  "R": {
+   "kind": "ok",
+   "reason": "",
+   "attach": {
+    "kind": "bone",
+    "rig": "BIPED Light Rig",
+    "bone": "root",
+    "dist": 1.6314680596830826,
+    "why": "the rig's root bone (it has no spine)"
+   }
+  }
+ },
+ "parts": [
+  "Arm.L",
+  "Arm.R"
+ ],
+ "first_arm_weight_change_outside_0.30m": {
+  "values": 2315,
+  "changed": 0,
+  "max": 0.0
+ },
+ "pose_L": {
+  "bone": "ik_hand.L",
+  "near_vertices": 96,
+  "near_followed_over_5mm": 96,
+  "near_max_mm": 202.5,
+  "far_vertices": 463,
+  "far_moved_over_1mm": 10,
+  "far_max_mm": 11.8,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "pose_R": {
+  "bone": "ik_hand.R",
+  "near_vertices": 96,
+  "near_followed_over_5mm": 96,
+  "near_max_mm": 200.5,
+  "far_vertices": 463,
+  "far_moved_over_1mm": 0,
+  "far_max_mm": 0.0,
+  "legs_vertices": 0,
+  "legs_moved_over_1mm": 0,
+  "legs_max_mm": 0.0
+ },
+ "elapsed_s": 12.8,
+ "all_ok": true
+}

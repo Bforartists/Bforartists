@@ -1,0 +1,240 @@
+{
+ "tag": "a2",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "a point on the target was found for the drop",
+   "ok": true
+  },
+  {
+   "name": "mid-drag: the guess is the group guess",
+   "ok": true,
+   "kind": "ok",
+   "guess": "group",
+   "text": "guessed from the group of 2 meshes (a fused copy measured)",
+   "targets": [
+    "Volume173_Volume172_0",
+    "Volume173_Volume81_copy000_0"
+   ],
+   "notes": {
+    "proxy": {
+     "verts": 5590,
+     "voxel": 0.02560111431551757
+    },
+    "radius_limit": 0.6,
+    "tried": [
+     [
+      0.11999999731779099,
+      false,
+      "no limb here: the patch grew over the whole mesh (more than 70 % of it)"
+     ],
+     [
+      0.3,
+      false,
+      "too long for this part (373 cm): another part, the torso or a body"
+     ],
+     [
+      0.6,
+      true,
+      ""
+     ]
+    ],
+    "mesh_finder_said": "no limb found (patch of 4 vertices has no centre line)"
+   }
+  },
+  {
+   "name": "release opened the adjust mode (nothing built)",
+   "ok": true,
+   "active": true,
+   "title": "Adjust: Arm.R",
+   "guess": "guessed from the group of 2 meshes (a fused copy measured)"
+  },
+  {
+   "name": "skinning is offered but defaults off, with a warning",
+   "ok": true,
+   "skin_info": {
+    "offered": true,
+    "default": false,
+    "warning": "several objects: each is skinned on its own, weights are not shared across them",
+    "reasons": [
+     "several objects"
+    ]
+   },
+   "skin_default": false
+  },
+  {
+   "name": "elbow handle highlights",
+   "ok": true,
+   "hot": 1
+  },
+  {
+   "name": "wrist handle highlights",
+   "ok": true,
+   "hot": 2
+  },
+  {
+   "name": "two handles were moved",
+   "ok": true,
+   "moved": [
+    "elbow",
+    "wrist"
+   ]
+  },
+  {
+   "name": "Build made the bones",
+   "ok": true,
+   "armatures": [
+    "Volume173_Volume172_0 Rig"
+   ]
+  },
+  {
+   "name": "skinning followed the option (on)",
+   "ok": true,
+   "bind": [
+    [
+     "Volume173_Volume172_0",
+     [
+      "ARMATURE"
+     ],
+     6
+    ],
+    [
+     "Volume173_Volume81_copy000_0",
+     [
+      "ARMATURE"
+     ],
+     6
+    ]
+   ]
+  },
+  {
+   "name": "one undo removes the rig and gives the meshes their groups and modifiers back",
+   "ok": true,
+   "armatures": [],
+   "groups": [
+    0,
+    0
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.215339183807373
+  }
+ },
+ "drop_px": [
+  507.61175537109375,
+  345.3223571777344
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "group",
+  "text": "guessed from the group of 2 meshes (a fused copy measured)",
+  "targets": [
+   "Volume173_Volume172_0",
+   "Volume173_Volume81_copy000_0"
+  ],
+  "notes": {
+   "proxy": {
+    "verts": 5590,
+    "voxel": 0.02560111431551757
+   },
+   "radius_limit": 0.6,
+   "tried": [
+    [
+     0.11999999731779099,
+     false,
+     "no limb here: the patch grew over the whole mesh (more than 70 % of it)"
+    ],
+    [
+     0.3,
+     false,
+     "too long for this part (373 cm): another part, the torso or a body"
+    ],
+    [
+     0.6,
+     true,
+     ""
+    ]
+   ],
+   "mesh_finder_said": "no limb found (patch of 4 vertices has no centre line)"
+  }
+ },
+ "skin_info": {
+  "offered": true,
+  "default": false,
+  "warning": "several objects: each is skinned on its own, weights are not shared across them",
+  "reasons": [
+   "several objects"
+  ]
+ },
+ "options_at_start": {
+  "parent": true,
+  "skin": false
+ },
+ "moved": [
+  "elbow",
+  "wrist"
+ ],
+ "bind": [
+  [
+   "Volume173_Volume172_0",
+   [
+    "ARMATURE"
+   ],
+   6
+  ],
+  [
+   "Volume173_Volume81_copy000_0",
+   [
+    "ARMATURE"
+   ],
+   6
+  ]
+ ],
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "edges_over_2x": 12922,
+   "edges_over_4x": 2359,
+   "max_stretch": 28.5,
+   "edges": 243407
+  },
+  {
+   "pose": "wrist 0.9",
+   "edges_over_2x": 2270,
+   "edges_over_4x": 22,
+   "max_stretch": 13.2,
+   "edges": 243407
+  },
+  {
+   "pose": "shoulder 0.5",
+   "edges_over_2x": 33167,
+   "edges_over_4x": 17904,
+   "max_stretch": 70.3,
+   "edges": 243407
+  },
+  {
+   "pose": "elbow+wrist",
+   "edges_over_2x": 8513,
+   "edges_over_4x": 269,
+   "max_stretch": 22.6,
+   "edges": 243407
+  }
+ ],
+ "tears_summary": {
+  "over2x": 56872,
+  "over4x": 20554,
+  "max_stretch": 70.3,
+  "edges": 243407
+ },
+ "elapsed_s": 23.9,
+ "all_ok": true
+}

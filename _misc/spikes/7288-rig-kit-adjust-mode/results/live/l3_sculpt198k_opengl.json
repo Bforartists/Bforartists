@@ -1,0 +1,95 @@
+{
+ "tag": "l3_sculpt198k",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "aim inside the viewport",
+   "ok": true,
+   "px": [
+    500.0,
+    420.0
+   ]
+  },
+  {
+   "name": "drop operator invoked",
+   "ok": true,
+   "invokes": [
+    {
+     "type": "LEFTMOUSE",
+     "value": "PRESS",
+     "context_asset": false,
+     "library_type": "CUSTOM",
+     "library_id": "Rig Kit Parts",
+     "relative_id": "parts.blend\\Object\\Part Arm",
+     "mouse": [
+      48,
+      99
+     ],
+     "allowed": [
+      "Mirrored skin modifier mesh.001__0.001"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mid-drag screenshot shows the patch highlight and ghost (green pixels)",
+   "ok": true,
+   "green_ready": 240,
+   "green_mid": 8085
+  },
+  {
+   "name": "part asset object not in scene",
+   "ok": true,
+   "new": [
+    "Mirrored skin modifier mesh.001__0.001 Rig"
+   ]
+  },
+  {
+   "name": "an armature was built",
+   "ok": true,
+   "new": [
+    "Mirrored skin modifier mesh.001__0.001 Rig"
+   ]
+  },
+  {
+   "name": "the built armature is drawn in front and is the active selected object",
+   "ok": true,
+   "show_in_front": true
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true,
+   "handles": 0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.627997398376465
+  }
+ },
+ "aim_px": [
+  500.0,
+  420.0
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "state_mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "ms": 0.352700000803452,
+  "patch": 6675,
+  "length": 2.0303189578042926,
+  "root": "body"
+ },
+ "new_objects": [
+  "Mirrored skin modifier mesh.001__0.001 Rig"
+ ],
+ "bones": 15,
+ "elapsed_s": 10.9,
+ "all_ok": true
+}

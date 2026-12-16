@@ -1,0 +1,77 @@
+{
+ "tag": "l7",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "shoulder: a doubtful state with a reason, or a guess that needs the adjust mode (group)",
+   "ok": true,
+   "state": {
+    "kind": "ok",
+    "reason": ""
+   },
+   "guess": "group"
+  },
+  {
+   "name": "shoulder: release builds nothing (adjust open)",
+   "ok": true,
+   "adjusting": true
+  },
+  {
+   "name": "shoulder: Cancel leaves the scene as it was",
+   "ok": true
+  },
+  {
+   "name": "empty: a doubtful state with a reason, or a guess that needs the adjust mode (None)",
+   "ok": true,
+   "state": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "guess": null
+  },
+  {
+   "name": "empty: release builds nothing (adjust open)",
+   "ok": true,
+   "adjusting": true
+  },
+  {
+   "name": "empty: Cancel leaves the scene as it was",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.8202006816864014
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "state_shoulder": {
+  "kind": "ok",
+  "reason": ""
+ },
+ "orange_shoulder": [
+  2080,
+  56
+ ],
+ "guess_shoulder": "group",
+ "adjust_after_release_shoulder": true,
+ "state_empty": {
+  "kind": "doubtful",
+  "reason": "the ray hits no mesh"
+ },
+ "orange_empty": [
+  2080,
+  2080
+ ],
+ "guess_empty": null,
+ "adjust_after_release_empty": true,
+ "elapsed_s": 14.7,
+ "all_ok": true
+}

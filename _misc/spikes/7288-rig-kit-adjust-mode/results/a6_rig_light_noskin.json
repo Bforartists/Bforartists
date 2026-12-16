@@ -1,0 +1,172 @@
+{
+ "subject": "light",
+ "skin_on_apply": false,
+ "guess_kinds": {
+  "arm.L": "socket",
+  "arm.R": "socket",
+  "leg.L": "socket",
+  "leg.R": "socket"
+ },
+ "parts": [
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R",
+  "Spine"
+ ],
+ "session": {
+  "parts": [
+   "Spine",
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R"
+  ],
+  "anchors": 26,
+  "links": 4
+ },
+ "changed_parts_before_apply": [
+  "Spine",
+  "Arm.L",
+  "Leg.L"
+ ],
+ "apply_ms": 126.3,
+ "apply_text": "Applied: Spine: 1 bones moved; Arm.L: 5 bones moved; Leg.L: 7 bones moved",
+ "reskin": [
+  null,
+  null,
+  null
+ ],
+ "same_bone_names": true,
+ "same_ids": true,
+ "bones_moved": 15,
+ "moved_names": [
+  "DEF-shin.L",
+  "DEF-shin.twist.L",
+  "DEF-thigh.L",
+  "DEF-thigh.twist.L",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.twist.L",
+  "SOCK-shoulder.L",
+  "fk_shin.L",
+  "fk_thigh.L",
+  "fk_upper_arm.L",
+  "ik_arm_pole.L",
+  "ik_leg_pole.L",
+  "ik_shin.L",
+  "ik_thigh.L",
+  "ik_upper_arm.L"
+ ],
+ "bones_moved_by_part": {
+  "Leg.L": 9,
+  "Arm.L": 5,
+  "Spine": 1
+ },
+ "parts_untouched": [
+  "Arm.R",
+  "Leg.R"
+ ],
+ "keyed_frame10": 0.63,
+ "fcurves": 3,
+ "fcurves_resolve": true,
+ "tears_before": [
+  {
+   "pose": "elbow L 0.7",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "edges": 1328
+  },
+  {
+   "pose": "shoulder L 0.5",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.3,
+   "edges": 1328
+  },
+  {
+   "pose": "spine turn",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "edges": 1328
+  },
+  {
+   "pose": "hips turn",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 1328
+  },
+  {
+   "pose": "knee L",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.3,
+   "edges": 1328
+  },
+  {
+   "pose": "knee R",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.2,
+   "edges": 1328
+  }
+ ],
+ "tears_after": [
+  {
+   "pose": "elbow L 0.7",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "edges": 1328
+  },
+  {
+   "pose": "shoulder L 0.5",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.2,
+   "edges": 1328
+  },
+  {
+   "pose": "spine turn",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1,
+   "edges": 1328
+  },
+  {
+   "pose": "hips turn",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 1328
+  },
+  {
+   "pose": "knee L",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.2,
+   "edges": 1328
+  },
+  {
+   "pose": "knee R",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.2,
+   "edges": 1328
+  }
+ ],
+ "tears_summary": {
+  "before": {
+   "over2x": 0,
+   "over4x": 0,
+   "max": 1.3
+  },
+  "after": {
+   "over2x": 0,
+   "over4x": 0,
+   "max": 1.2
+  }
+ }
+}

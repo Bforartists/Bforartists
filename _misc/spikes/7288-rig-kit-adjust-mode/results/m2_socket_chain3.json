@@ -1,0 +1,135 @@
+{
+ "case": "socket",
+ "variant": "chain3",
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "release_ms": 37.2,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "Arm:spine_3",
+  "finder": "limb",
+  "search_ms": 0.7,
+  "joints": [
+   [
+    "root",
+    [
+     4.305,
+     8.0,
+     1.415
+    ]
+   ],
+   [
+    "e1",
+    [
+     4.1808,
+     8.0037,
+     1.4105
+    ]
+   ],
+   [
+    "e2",
+    [
+     4.0565,
+     8.0062,
+     1.4103
+    ]
+   ],
+   [
+    "e3",
+    [
+     3.9322,
+     8.0034,
+     1.41
+    ]
+   ],
+   [
+    "wrist",
+    [
+     3.8092,
+     7.9866,
+     1.4085
+    ]
+   ],
+   [
+    "hand_tip",
+    [
+     3.6227,
+     7.997,
+     1.4052
+    ]
+   ]
+  ]
+ },
+ "report": {
+  "part": "chain3",
+  "variant": "chain3",
+  "suffix": ".R",
+  "suffix_cap": "R",
+  "new_armature": false,
+  "fits": [],
+  "deform_bones": [
+   "seg1.R",
+   "seg2.R",
+   "seg3.R",
+   "seg4.R",
+   "hand.R"
+  ],
+  "sockets_out": [
+   "hand.R"
+  ],
+  "part_collection": "Chain3.R",
+  "bind": {
+   "mode": "new bones only, blended",
+   "vertices_changed": 131,
+   "vertices": 666,
+   "ms": 10.365900001488626
+  },
+  "weights": {
+   "vertices": 666,
+   "short_before": 522,
+   "unreached_before": 0,
+   "hold_used": false,
+   "rehomed_single_owner_vertices": 0,
+   "pruned_far_weights": 336,
+   "seam_vertices_smoothed": 214,
+   "side_locked": 37,
+   "changed_vertices": 161,
+   "sum_min": 0.965,
+   "sum_max": 1.0,
+   "ms": 12.079000000085216
+  },
+  "ms": 24.51170000131242,
+  "armature": "Arm",
+  "attach": "socket Arm:spine_3",
+  "envelopes": {
+   "seg1.R": [
+    0.0533,
+    0.0533
+   ],
+   "seg2.R": [
+    0.0533,
+    0.0402
+   ],
+   "seg3.R": [
+    0.0402,
+    0.0326
+   ],
+   "seg4.R": [
+    0.0326,
+    0.0219
+   ],
+   "hand.R": [
+    0.0219,
+    0.0098
+   ]
+  }
+ },
+ "bones_added": 5,
+ "old_group_weight_changes_over_1e-5": 161,
+ "validate": [],
+ "new_objects": [],
+ "part_asset_in_data": [],
+ "text_blocks": 0,
+ "saved": "m2_socket_chain3"
+}

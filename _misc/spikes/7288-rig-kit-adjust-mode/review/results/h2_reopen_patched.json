@@ -1,0 +1,27 @@
+{
+ "mode": "reopen",
+ "sockets_found": [
+  "SOCK-hip.L",
+  "SOCK-hip.R",
+  "SOCK-neck",
+  "SOCK-shoulder.L",
+  "SOCK-shoulder.R"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R",
+  "Spine"
+ ],
+ "kit_tag": 1,
+ "parts_after_reopen": [
+  "Spine",
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R"
+ ],
+ "text": "Applied: Arm.R: 7 bones moved",
+ "saved_file_for_plain_blender": "tmp/h2_reopen.blend"
+}

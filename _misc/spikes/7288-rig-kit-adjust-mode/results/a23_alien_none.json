@@ -1,0 +1,140 @@
+{
+ "subject": "alien",
+ "method": "none",
+ "state": {
+  "kind": "ok",
+  "guess": "group",
+  "text": "guessed from the group of 2 meshes (a fused copy measured)",
+  "needs_adjust": true,
+  "reason": "",
+  "targets": [
+   "Volume173_Volume172_0",
+   "Volume173_Volume81_copy000_0"
+  ],
+  "notes": {
+   "meshes": [
+    "Volume173_Volume172_0",
+    "Volume173_Volume81_copy000_0"
+   ],
+   "proxy": {
+    "verts": 5590,
+    "voxel": 0.02560111431551757
+   },
+   "radius_limit": 0.6,
+   "tried": [
+    [
+     0.12,
+     false,
+     "no limb here: the patch grew over the whole mesh (more than 70 % of it)"
+    ],
+    [
+     0.3,
+     false,
+     "too long for this part (373 cm): another part, the torso or a body"
+    ],
+    [
+     0.6,
+     true,
+     ""
+    ]
+   ],
+   "extent": 2.5996996760368347,
+   "mesh_finder_said": "no limb found (patch of 4 vertices has no centre line)"
+  }
+ },
+ "skin_info": {
+  "offered": true,
+  "default": false,
+  "warning": "several objects: each is skinned on its own, weights are not shared across them",
+  "reasons": [
+   "several objects"
+  ]
+ },
+ "anchors_guessed": {
+  "shoulder": [
+   -2.648,
+   -0.957,
+   1.305
+  ],
+  "elbow": [
+   -3.002,
+   -1.024,
+   0.126
+  ],
+  "wrist": [
+   -2.988,
+   -2.556,
+   -0.006
+  ],
+  "hand_tip": [
+   -3.206,
+   -3.385,
+   -0.476
+  ]
+ },
+ "options_at_start": {
+  "parent": true,
+  "skin": false
+ },
+ "build_ms": 44.6,
+ "build_text": "Built Arm.R: 14 bones, bones only",
+ "envelopes": {
+  "DEF-upper_arm.R": [
+   0.1551,
+   0.1551
+  ],
+  "DEF-upper_arm.twist.R": [
+   0.1551,
+   0.1551
+  ],
+  "DEF-forearm.R": [
+   0.1551,
+   0.1551
+  ],
+  "DEF-forearm.twist.R": [
+   0.1551,
+   0.1232
+  ],
+  "DEF-hand.R": [
+   0.1232,
+   0.1192
+  ]
+ },
+ "bind": null,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 243407
+  },
+  {
+   "pose": "wrist 0.9",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 243407
+  },
+  {
+   "pose": "shoulder 0.5",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 243407
+  },
+  {
+   "pose": "elbow+wrist",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 243407
+  }
+ ],
+ "tears_summary": {
+  "over2x": 0,
+  "over4x": 0,
+  "max_stretch": 1.0,
+  "edges": 243407
+ }
+}

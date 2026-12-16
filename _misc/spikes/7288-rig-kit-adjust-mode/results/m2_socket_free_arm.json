@@ -1,0 +1,173 @@
+{
+ "case": "socket_free",
+ "variant": "arm",
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "release_ms": 34.3,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "Arm:spine_3",
+  "finder": "socket",
+  "search_ms": 0.0,
+  "joints": [
+   [
+    "shoulder",
+    [
+     4.305,
+     8.0,
+     1.415
+    ]
+   ],
+   [
+    "elbow",
+    [
+     4.0299,
+     8.0126,
+     1.415
+    ]
+   ],
+   [
+    "wrist",
+    [
+     3.8003,
+     8.0,
+     1.415
+    ]
+   ],
+   [
+    "hand_tip",
+    [
+     3.605,
+     8.0,
+     1.415
+    ]
+   ]
+  ]
+ },
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".R",
+  "suffix_cap": "R",
+  "new_armature": false,
+  "fits": [
+   {
+    "bone": "ik_forearm.R",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00243
+   }
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.R",
+   "DEF-upper_arm.twist.R",
+   "DEF-forearm.R",
+   "DEF-forearm.twist.R",
+   "DEF-hand.R"
+  ],
+  "sockets_out": [
+   "DEF-hand.R"
+  ],
+  "part_collection": "Arm.R",
+  "ms": 32.96299999783514,
+  "armature": "Arm",
+  "attach": "socket Arm:spine_3",
+  "envelopes": {
+   "DEF-upper_arm.R": [
+    0.035,
+    0.035
+   ],
+   "DEF-upper_arm.twist.R": [
+    0.035,
+    0.035
+   ],
+   "DEF-forearm.R": [
+    0.035,
+    0.035
+   ],
+   "DEF-forearm.twist.R": [
+    0.035,
+    0.035
+   ],
+   "DEF-hand.R": [
+    0.035,
+    0.035
+   ]
+  }
+ },
+ "bones_added": 13,
+ "joint_err_mm": {
+  "shoulder": 0.0,
+  "elbow": 5.0,
+  "wrist": 5.8
+ },
+ "ik_bend": {
+  "backward_component": 1.0,
+  "perp_mm": 177.7
+ },
+ "free_build": {
+  "root_to_socket_mm": 0.0,
+  "direction": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "length_m": 0.505
+ },
+ "old_group_weight_changes_over_1e-5": 0,
+ "validate": [],
+ "ops_7179": {
+  "snap_fk_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0003,
+    0.0238
+   ],
+   "operator": [
+    0.0002403028819392642,
+    0.0
+   ]
+  },
+  "snap_ik_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0128,
+    10.1188
+   ],
+   "operator": [
+    0.012797104740447656,
+    10.11877755253309
+   ]
+  },
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0005,
+    0.0121
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0126,
+    0.0275
+   ]
+  }
+ },
+ "far_motion": {
+  "far_vertices": 476,
+  "moved_over_1mm": 0,
+  "max_mm": 0.0
+ },
+ "new_objects": [],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

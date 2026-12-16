@@ -1,0 +1,201 @@
+{
+ "tag": "a3",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "a point on the target was found for the drop",
+   "ok": true
+  },
+  {
+   "name": "mid-drag: the guess is the shape guess",
+   "ok": true,
+   "kind": "ok",
+   "guess": "shape",
+   "text": "guessed from the shape: please check",
+   "targets": [
+    "Object_4"
+   ],
+   "notes": {
+    "root": "the thicker end is the root",
+    "bends": [
+     {
+      "s": 0.8343556593221604,
+      "angle_deg": 91.59661386448201
+     }
+    ],
+    "mesh_finder_said": "too long for this part (281 cm): another part, the torso or a body"
+   }
+  },
+  {
+   "name": "release opened the adjust mode (nothing built)",
+   "ok": true,
+   "active": true,
+   "title": "Adjust: Arm.R",
+   "guess": "guessed from the shape: please check"
+  },
+  {
+   "name": "skinning is offered but defaults off, with a warning",
+   "ok": true,
+   "skin_info": {
+    "offered": true,
+    "default": false,
+    "warning": "this mesh is not a closed skin: automatic weights would be messy",
+    "reasons": [
+     "2 % open edges (not a closed skin)",
+     "the limb was not measured on this mesh",
+     "the joints were guessed from the shape: please check"
+    ],
+    "open_edges": 0.0207,
+    "weighted": false,
+    "armature_modifiers": [],
+    "kit_rigs": []
+   },
+   "skin_default": false
+  },
+  {
+   "name": "elbow handle highlights",
+   "ok": true,
+   "hot": 1
+  },
+  {
+   "name": "wrist handle highlights",
+   "ok": true,
+   "hot": 2
+  },
+  {
+   "name": "two handles were moved",
+   "ok": true,
+   "moved": [
+    "elbow",
+    "wrist"
+   ]
+  },
+  {
+   "name": "Build made the bones",
+   "ok": true,
+   "armatures": [
+    "Object_4 Rig"
+   ]
+  },
+  {
+   "name": "skinning followed the option (off: bones only)",
+   "ok": true,
+   "bind": [
+    [
+     "Object_4",
+     [],
+     0
+    ]
+   ]
+  },
+  {
+   "name": "one undo removes the rig and gives the meshes their groups and modifiers back",
+   "ok": true,
+   "armatures": [],
+   "groups": [
+    0
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 5.010638236999512
+  }
+ },
+ "drop_px": [
+  514.4820556640625,
+  446.0090637207031
+ ],
+ "drag_wiggles": [
+  1
+ ],
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "shape",
+  "text": "guessed from the shape: please check",
+  "targets": [
+   "Object_4"
+  ],
+  "notes": {
+   "root": "the thicker end is the root",
+   "bends": [
+    {
+     "s": 0.8343556593221604,
+     "angle_deg": 91.59661386448201
+    }
+   ],
+   "mesh_finder_said": "too long for this part (281 cm): another part, the torso or a body"
+  }
+ },
+ "skin_info": {
+  "offered": true,
+  "default": false,
+  "warning": "this mesh is not a closed skin: automatic weights would be messy",
+  "reasons": [
+   "2 % open edges (not a closed skin)",
+   "the limb was not measured on this mesh",
+   "the joints were guessed from the shape: please check"
+  ],
+  "open_edges": 0.0207,
+  "weighted": false,
+  "armature_modifiers": [],
+  "kit_rigs": []
+ },
+ "options_at_start": {
+  "parent": false,
+  "skin": false
+ },
+ "moved": [
+  "elbow",
+  "wrist"
+ ],
+ "bind": [
+  [
+   "Object_4",
+   [],
+   0
+  ]
+ ],
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  },
+  {
+   "pose": "wrist 0.9",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  },
+  {
+   "pose": "shoulder 0.5",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  },
+  {
+   "pose": "elbow+wrist",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "edges": 73115
+  }
+ ],
+ "tears_summary": {
+  "over2x": 0,
+  "over4x": 0,
+  "max_stretch": 1.0,
+  "edges": 73115
+ },
+ "elapsed_s": 22.8,
+ "all_ok": true
+}

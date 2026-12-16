@@ -1,0 +1,154 @@
+{
+ "pieces": 28,
+ "state_ms": 44.1,
+ "state": {
+  "kind": "ok",
+  "guess": "tree",
+  "text": "guessed from the object tree (joint names)",
+  "needs_adjust": true,
+  "targets": 28,
+  "target": "Plate_Prosthetic_Mat_0"
+ },
+ "joints": {
+  "shoulder": [
+   -4.498,
+   -0.998,
+   0.565
+  ],
+  "elbow": [
+   -4.973,
+   -1.013,
+   0.148
+  ],
+  "wrist": [
+   -5.308,
+   -1.374,
+   -0.106
+  ],
+  "hand_tip": [
+   -5.37,
+   -1.701,
+   -0.392
+  ]
+ },
+ "build_ms": 51.3,
+ "rig": {
+  "name": "Cybernetic_Arm Rig",
+  "bones": 14,
+  "deform": 5,
+  "matrix_translation": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "envelopes": {
+   "DEF-upper_arm.R": [
+    0.037,
+    0.037
+   ],
+   "DEF-upper_arm.twist.R": [
+    0.037,
+    0.037
+   ],
+   "DEF-forearm.R": [
+    0.037,
+    0.037
+   ],
+   "DEF-forearm.twist.R": [
+    0.037,
+    0.037
+   ],
+   "DEF-hand.R": [
+    0.037,
+    0.037
+   ]
+  }
+ },
+ "plan_units": [
+  [
+   "Shoulder_Joint",
+   "DEF-upper_arm.R"
+  ],
+  [
+   "Bicep",
+   "DEF-upper_arm.R"
+  ],
+  [
+   "Hand",
+   "DEF-hand.R"
+  ],
+  [
+   "Wrist",
+   "DEF-forearm.twist.R"
+  ],
+  [
+   "Elbow_Joint",
+   "DEF-upper_arm.twist.R"
+  ],
+  [
+   "Rotator",
+   "DEF-forearm.R"
+  ]
+ ],
+ "assigned": {
+  "Shoulder_Joint_Prosthetic_Mat_0": "DEF-upper_arm.R",
+  "Arm_Prosthetic_Mat_0": "DEF-upper_arm.R",
+  "Shoulder_R_ShoulderPad_Mat_0": "DEF-upper_arm.R",
+  "Finger_Joint_01_Prosthetic_Mat_0": "DEF-hand.R",
+  "Finger_Joint_02_Prosthetic_Mat_0": "DEF-hand.R",
+  "Finger_Tip_Prosthetic_Mat_0": "DEF-hand.R",
+  "Knuckle_Prosthetic_Mat_0": "DEF-hand.R",
+  "Finger_Joint_01_Prosthetic_Mat_0.001": "DEF-hand.R",
+  "Finger_Joint_02_Prosthetic_Mat_0.001": "DEF-hand.R",
+  "Finger_Tip_Prosthetic_Mat_0.001": "DEF-hand.R",
+  "Knuckle_Prosthetic_Mat_0.001": "DEF-hand.R",
+  "Finger_Joint_01_Prosthetic_Mat_0.003": "DEF-hand.R",
+  "Finger_Joint_02_Prosthetic_Mat_0.003": "DEF-hand.R",
+  "Finger_Tip_Prosthetic_Mat_0.003": "DEF-hand.R",
+  "Knuckle_Prosthetic_Mat_0.003": "DEF-hand.R",
+  "Finger_Joint_01_Prosthetic_Mat_0.002": "DEF-hand.R",
+  "Finger_Joint_02_Prosthetic_Mat_0.002": "DEF-hand.R",
+  "Finger_Tip_Prosthetic_Mat_0.002": "DEF-hand.R",
+  "Knuckle_Prosthetic_Mat_0.002": "DEF-hand.R",
+  "Finger_Joint_02_Prosthetic_Mat_0.004": "DEF-hand.R",
+  "Finger_Tip_Prosthetic_Mat_0.004": "DEF-hand.R",
+  "Knuckle_Prosthetic_Mat_0.004": "DEF-hand.R",
+  "Hand_Prosthetic_Mat_0": "DEF-hand.R",
+  "Plate_Prosthetic_Mat_0": "DEF-hand.R",
+  "Wrist_Bracers_Prosthetic_Mat_0": "DEF-forearm.twist.R",
+  "Wrist_Prosthetic_Mat_0": "DEF-forearm.twist.R",
+  "Elbow_Joint_Prosthetic_Mat_0": "DEF-upper_arm.twist.R",
+  "Rotator_Prosthetic_Mat_0": "DEF-forearm.R"
+ },
+ "pieces_under_rig_chain": 28,
+ "units": 0,
+ "parent_keeps_world_matrix_max_abs": 1.6689300537109375e-06,
+ "pose_elbow": {
+  "pose": "elbow 40deg",
+  "moved": 24,
+  "rigid_max_mm": 0.001430511474609375,
+  "static": 4,
+  "left_behind": []
+ },
+ "pose_wrist": {
+  "pose": "wrist 50deg",
+  "moved": 23,
+  "rigid_max_mm": 0.0019073486328125,
+  "static": 5,
+  "left_behind": []
+ },
+ "pose_both": {
+  "pose": "elbow+wrist",
+  "moved": 24,
+  "rigid_max_mm": 0.0016689300537109375,
+  "static": 4,
+  "left_behind": []
+ },
+ "piece_vertex_data_changed": 0,
+ "remove": "removed",
+ "after_remove": {
+  "parents_differ": 0,
+  "world_matrix_max_abs": 0.0,
+  "armature_left": []
+ }
+}

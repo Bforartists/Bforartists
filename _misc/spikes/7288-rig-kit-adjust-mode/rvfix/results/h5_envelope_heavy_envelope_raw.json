@@ -1,0 +1,63 @@
+{
+ "subject": "heavy",
+ "method": "envelope_raw",
+ "envelopes": {
+  "DEF-upper_arm.L": [
+   0.0713,
+   0.0465
+  ],
+  "DEF-upper_arm.twist.L": [
+   0.0465,
+   0.0384
+  ],
+  "DEF-forearm.L": [
+   0.0384,
+   0.0324
+  ],
+  "DEF-forearm.twist.L": [
+   0.0324,
+   0.0221
+  ],
+  "DEF-hand.L": [
+   0.0221,
+   0.0061
+  ]
+ },
+ "vertices_with_envelope_weight": 1058,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "over2x": 54,
+   "over4x": 54,
+   "max": 106.2,
+   "edges": 8928
+  },
+  {
+   "pose": "wrist 0.9",
+   "over2x": 49,
+   "over4x": 40,
+   "max": 12.8,
+   "edges": 8928
+  },
+  {
+   "pose": "shoulder 0.5",
+   "over2x": 83,
+   "over4x": 55,
+   "max": 130.2,
+   "edges": 8928
+  },
+  {
+   "pose": "elbow+wrist",
+   "over2x": 54,
+   "over4x": 54,
+   "max": 107.8,
+   "edges": 8928
+  }
+ ],
+ "sum": {
+  "over2x": 240,
+  "over4x": 203,
+  "max": 130.2,
+  "edges": 8928
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "subject": "female",
+ "method": "envelope_hold",
+ "envelopes": {
+  "DEF-upper_arm.L": [
+   0.0533,
+   0.0374
+  ],
+  "DEF-upper_arm.twist.L": [
+   0.0374,
+   0.033
+  ],
+  "DEF-forearm.L": [
+   0.033,
+   0.028
+  ],
+  "DEF-forearm.twist.L": [
+   0.028,
+   0.021
+  ],
+  "DEF-hand.L": [
+   0.021,
+   0.0082
+  ]
+ },
+ "vertices_with_envelope_weight": 1663,
+ "tears": [
+  {
+   "pose": "elbow 0.7",
+   "over2x": 498,
+   "over4x": 306,
+   "max": 15.6,
+   "edges": 25000
+  },
+  {
+   "pose": "wrist 0.9",
+   "over2x": 26,
+   "over4x": 0,
+   "max": 2.6,
+   "edges": 25000
+  },
+  {
+   "pose": "shoulder 0.5",
+   "over2x": 554,
+   "over4x": 371,
+   "max": 18.2,
+   "edges": 25000
+  },
+  {
+   "pose": "elbow+wrist",
+   "over2x": 485,
+   "over4x": 288,
+   "max": 15.0,
+   "edges": 25000
+  }
+ ],
+ "sum": {
+  "over2x": 1563,
+  "over4x": 965,
+  "max": 18.2,
+  "edges": 25000
+ }
+}

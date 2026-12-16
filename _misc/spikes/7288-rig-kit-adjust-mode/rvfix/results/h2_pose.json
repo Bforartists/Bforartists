@@ -1,0 +1,54 @@
+{
+ "mode": "pose",
+ "sockets_found": [
+  "SOCK-hip.L",
+  "SOCK-hip.R",
+  "SOCK-neck",
+  "SOCK-shoulder.L",
+  "SOCK-shoulder.R"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R",
+  "Leg.L",
+  "Leg.R",
+  "Spine"
+ ],
+ "pole_before": -90.0,
+ "rest_error_before": {
+  "elbow_mm": 0.0,
+  "wrist_mm": 0.0
+ },
+ "runs": {
+  "rest": {
+   "mode_before": "OBJECT",
+   "mode_after": "OBJECT",
+   "text": "Applied: Arm.L: 7 bones moved",
+   "pole": -90.0,
+   "rest_error": {
+    "elbow_mm": 0.0,
+    "wrist_mm": 0.0
+   }
+  },
+  "hand": {
+   "mode_before": "POSE",
+   "mode_after": "POSE",
+   "text": "Applied: Arm.L: 7 bones moved",
+   "pole": -89.8,
+   "rest_error": {
+    "elbow_mm": 0.12,
+    "wrist_mm": 0.0
+   }
+  },
+  "pole": {
+   "mode_before": "POSE",
+   "mode_after": "POSE",
+   "text": "Applied: Arm.L: 7 bones moved",
+   "pole": -90.44,
+   "rest_error": {
+    "elbow_mm": 0.26,
+    "wrist_mm": 0.0
+   }
+  }
+ }
+}

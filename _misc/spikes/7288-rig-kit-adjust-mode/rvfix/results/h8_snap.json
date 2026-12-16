@@ -1,0 +1,172 @@
+{
+ "robot": [
+  {
+   "at": "shoulder",
+   "hits": 8,
+   "objects": 2,
+   "first_object": "Shoulder_Joint_Prosthetic_Mat_0",
+   "limb_depth_mm": 360,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "shoulder-elbow",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Arm_Prosthetic_Mat_0",
+   "limb_depth_mm": 55,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "elbow",
+   "hits": 3,
+   "objects": 1,
+   "first_object": "Elbow_Joint_Prosthetic_Mat_0",
+   "limb_depth_mm": 223,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "elbow-wrist",
+   "hits": 9,
+   "objects": 3,
+   "first_object": "Wrist_Prosthetic_Mat_0",
+   "limb_depth_mm": 282,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "wrist",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Wrist_Prosthetic_Mat_0",
+   "limb_depth_mm": 34,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "wrist-hand_tip",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Hand_Prosthetic_Mat_0",
+   "limb_depth_mm": 248,
+   "snap_depth_error_mm": 0.0
+  }
+ ],
+ "skeleton": [
+  {
+   "at": "shoulder-elbow 0.25",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 35,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "shoulder-elbow 0.50",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 128,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "shoulder-elbow 0.75",
+   "hits": 0
+  },
+  {
+   "at": "elbow-wrist 0.25",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 85,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "elbow-wrist 0.50",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 69,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "elbow-wrist 0.75",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 63,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "wrist-hand_tip 0.25",
+   "hits": 4,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 68,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "wrist-hand_tip 0.50",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 34,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "wrist-hand_tip 0.75",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "Object_4",
+   "limb_depth_mm": 51,
+   "snap_depth_error_mm": 0.0
+  }
+ ],
+ "light_arm": [
+  {
+   "at": "shoulder-elbow 0.25",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "BIPED Light",
+   "limb_depth_mm": 106,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "shoulder-elbow 0.50",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "BIPED Light",
+   "limb_depth_mm": 95,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "shoulder-elbow 0.75",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "BIPED Light",
+   "limb_depth_mm": 88,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "elbow-wrist 0.25",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "BIPED Light",
+   "limb_depth_mm": 76,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "elbow-wrist 0.50",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "BIPED Light",
+   "limb_depth_mm": 72,
+   "snap_depth_error_mm": 0.0
+  },
+  {
+   "at": "elbow-wrist 0.75",
+   "hits": 2,
+   "objects": 1,
+   "first_object": "BIPED Light",
+   "limb_depth_mm": 63,
+   "snap_depth_error_mm": 0.0
+  }
+ ]
+}

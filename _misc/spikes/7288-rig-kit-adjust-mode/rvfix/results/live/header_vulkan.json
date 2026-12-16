@@ -1,0 +1,73 @@
+{
+ "tag": "header",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Adjust Rig on the five-part rig",
+   "ok": true,
+   "parts": 5,
+   "anchors": 26
+  },
+  {
+   "name": "Edit Mode on the kit rig shows the block (not forced: no session)",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "a handle can be grabbed in the second 3D View",
+   "ok": true,
+   "invoked": 1,
+   "px": [
+    368.1353454589844,
+    495.57110595703125
+   ]
+  }
+ ],
+ "notes": {
+  "header_after_flip": {
+   "HEADER": [
+    2,
+    60,
+    1080,
+    26
+   ],
+   "TOOL_HEADER": [
+    2,
+    719,
+    1080,
+    26
+   ]
+  },
+  "views": [
+   [
+    544,
+    538,
+    538
+   ],
+   [
+    2,
+    539,
+    539
+   ]
+  ],
+  "views_narrow": [
+   [
+    815,
+    267,
+    267
+   ],
+   [
+    2,
+    539,
+    539
+   ],
+   [
+    544,
+    268,
+    268
+   ]
+  ]
+ },
+ "elapsed_s": 15.3,
+ "all_ok": true
+}
