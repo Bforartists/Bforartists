@@ -64,7 +64,7 @@ struct EffectInfo {
   {eSeqModifierType_SoundEqualizer, "SOUND_EQUALIZER", ICON_MOD_EQUALIZER, "Sound Equalizer", ""}, \
   {eSeqModifierType_Pitch, "PITCH", ICON_MOD_SOUND_PITCH, "Pitch", ""}, \
   {eSeqModifierType_Echo, "ECHO", ICON_MOD_SOUND_ECHO, "Echo", ""}, \
-  {eSeqModifierType_Compressor, "COMPRESSOR", ICON_NONE, "Compressor", ""} /* BFA - WIP, needs icon */
+  {eSeqModifierType_Compressor, "COMPRESSOR", ICON_MOD_SOUND_COMPRESSOR, "Compressor", ""}
 /* clang-format on */
 
 static const EnumPropertyItem rna_enum_strip_modifier_type_items_data[] = {
@@ -4844,7 +4844,8 @@ static void rna_def_compressor_modifier(BlenderRNA *brna)
   rna::StructBuilder srna = rna::add_struct(brna, "CompressorModifier", "StripModifier");
   srna.sdna("CompressorModifierData")
       .label("CompressorModifier")
-      .description("Compress the dynamic range of audio");
+      .description("Compress the dynamic range of audio")
+      .icon(ICON_MOD_SOUND_COMPRESSOR); /*BFA - icon added*/
 
   srna.add_float("threshold", PropertySubType(PROP_UNIT_AUDIO_LEVEL))
       .sdna("threshold")
