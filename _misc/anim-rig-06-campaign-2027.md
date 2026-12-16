@@ -66,6 +66,7 @@ From the maintainer, 24 November 2026.
 | Ideas from existing add-ons | Document and use them. See `anim-rig-07-addon-survey.md` |
 | Graph Editor layout (4 December 2026) | The Graph Editor keeps its own channel list and layout. No reorganised channel views or tabbed curves. The only addition is the planned Tool Shelf. Gizmos first: the transform box (Tier 0 interface work). Reference: AnimEasy, `anim-rig-07`, section A1 |
 | Four rigging terms (10 December 2026) | Detail levels are three show-levels on every rig, Low, Mid and High, as child collections of each part, built at any level and upgraded without losing placement. Mocap-compatible skeletons start with mesh2motion only. Bounding Bone is a niche tool, moved to `anim-rig-09-armature-edit-tools.md`. Proxy Rig Maker is a low-priority playback tool: husk pieces parented to bones, measured before promised. Task #7170 |
+| How the rigging add-on ships (16 December 2026, #7169) | A core add-on, bundled with Bforartists and updated with every release. No separate extension track. The animation tools are built in, so `bfa_rigging` is the only add-on; the `bfa_animation` rows in section 4 are kept as the record of the earlier plan |
 
 ## 2. 🔁 How every tier is run
 
@@ -112,7 +113,7 @@ Seven tiers. The first column is the name to use in issues and release notes.
 
 - Agree the vision and principles.
 - Design the **rig description**: the data on an armature that both addons share.
-- Set the two addon folders, `bfa_rigging` and `bfa_animation`, with manifests, test setup and manual stubs.
+- Set the addon folder `bfa_rigging` (a bundled core add-on, off by default until its beta round), with a test and a manual stub.
 - Build the **test characters**: cube, sphere, a light biped, a heavy biped, a quadruped, one machine.
 - Prototypes, throwaway quality, to remove the biggest unknowns:
   1. Drop a rig part from the asset shelf and fit it inside a mesh.
