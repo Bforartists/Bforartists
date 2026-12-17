@@ -251,6 +251,8 @@ problems in the artist's terms ("the left hand is not attached to an arm").
 
 From the notes: skin faster and better than the native automatic weights, and better than voxel heat maps.
 
+Worked out in `anim-rig-10-skin-weights.md` (#7356): our own solver, heat through the volume of the body, guided by the bones.
+
 Approach, in order:
 
 1. **Start with what is there.** Native automatic weights on build, so the first release works.
