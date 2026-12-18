@@ -38,6 +38,12 @@ struct wmOperatorType;
 
 void ARMATURE_OT_bone_primitive_add(wmOperatorType *ot);
 
+/* BFA - Armature from Mesh (#7301), Bforartists only: the operators live in `from_mesh/`. They
+ * are `OBJECT_OT_*` (Object Mode) but registered with the armature operators of this module. */
+void OBJECT_OT_armature_from_mesh(wmOperatorType *ot);
+/* BFA - TEMPORARY test hook of the port, removed before the pull request. */
+void OBJECT_OT_armature_from_mesh_port_test(wmOperatorType *ot);
+
 void ARMATURE_OT_align(wmOperatorType *ot);
 void ARMATURE_OT_calculate_roll(wmOperatorType *ot);
 void ARMATURE_OT_roll_clear(wmOperatorType *ot);

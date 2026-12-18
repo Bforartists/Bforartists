@@ -1,0 +1,527 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301): the graph basics. C++ port of the parts of `graph.py` that
+ * the review of round 3 does not change: the #Graph type, inside radii, joining pieces,
+ * refining the centre line, shells and touching shells.
+ *
+ * NOT here (part 2, they are being redesigned in the Python prototype): hubs, junction placing,
+ * choosing the method, roots, trees and chains.
+ *
+ * Connection: input is a #CentreLine of `contract_centre_line` or `voxel_centre_line`; the
+ * result feeds the chain step (part 2) and `make_plain_rig` of this folder.
+ *
+ * Invariants:
+ * - Everything is world space, metres. #Graph::R is the radius of the centre-line method (used
+ *   for the join test and thin rods); #Graph::Rin is the true inside radius used everywhere else.
+ * - A node without edges is dead; nodes are never deleted, only added (edge splits).
+ * - Neighbour lists are sorted vectors, so every loop has a fixed order (Python used sets).
+ */
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <memory>
+#include <tuple>
+
+#include "BLI_disjoint_set.hh"
+#include "BLI_math_vector.hh"
+
+#include "from_mesh.hh"
+#include "from_mesh_intern.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+/* -------------------------------------------------------------------- */
+/** \name Graph type
+ * \{ */
+
+int Graph::add_node(const float3 &p, const float r, const float rin)
+{
+  P.append(p);
+  R.append(r);
+  Rin.append(rin);
+  face.append(-1);
+  adj.append({});
+  return P.size() - 1;
+}
+
+void Graph::link(const int a, const int b)
+{
+  sorted_set::insert(adj[a], b);
+  sorted_set::insert(adj[b], a);
+}
+
+void Graph::unlink(const int a, const int b)
+{
+  sorted_set::erase(adj[a], b);
+  sorted_set::erase(adj[b], a);
+}
+
+int Graph::split_edge(const int a, const int b, const float t)
+{
+  const float3 p = P[a] + (P[b] - P[a]) * t;
+  const int w = add_node(p, R[a] + (R[b] - R[a]) * t, Rin[a] + (Rin[b] - Rin[a]) * t);
+  face[w] = t < 0.5f ? face[a] : face[b];
+  unlink(a, b);
+  link(a, w);
+  link(w, b);
+  return w;
+}
+
+Vector<Vector<int>> Graph::pieces() const
+{
+  Vector<bool> seen(P.size(), false);
+  Vector<Vector<int>> out;
+  for (const int s : P.index_range()) {
+    if (seen[s] || adj[s].is_empty()) {
+      continue;
+    }
+    Vector<int> stack = {s};
+    Vector<int> comp;
+    seen[s] = true;
+    while (!stack.is_empty()) {
+      const int u = stack.pop_last();
+      comp.append(u);
+      for (const int v : adj[u]) {
+        if (!seen[v]) {
+          seen[v] = true;
+          stack.append(v);
+        }
+      }
+    }
+    out.append(std::move(comp));
+  }
+  return out;
+}
+
+int Graph::ends() const
+{
+  int count = 0;
+  for (const Vector<int> &a : adj) {
+    count += a.size() == 1;
+  }
+  return count;
+}
+
+int Graph::branch_points() const
+{
+  int count = 0;
+  for (const Vector<int> &a : adj) {
+    count += a.size() >= 3;
+  }
+  return count;
+}
+
+float Graph::total_length() const
+{
+  double sum = 0.0;
+  for (const int a : P.index_range()) {
+    for (const int b : adj[a]) {
+      if (a < b) {
+        sum += math::distance(P[a], P[b]);
+      }
+    }
+  }
+  return float(sum);
+}
+
+Graph graph_from_centre_line(const CentreLine &line)
+{
+  Graph g;
+  g.P = line.positions;
+  g.R = line.radii;
+  g.Rin = line.radii;
+  g.face.resize(line.positions.size(), -1);
+  g.adj.resize(line.positions.size());
+  for (const int2 &e : line.edges) {
+    if (e.x != e.y) {
+      g.link(e.x, e.y);
+    }
+  }
+  return g;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Radii and centring
+ * \{ */
+
+void inside_radii(Graph &graph, const SurfaceBVH &bvh)
+{
+  threading::parallel_for(graph.P.index_range(), 128, [&](const IndexRange range) {
+    for (const int i : range) {
+      if (graph.adj[i].is_empty()) {
+        continue;
+      }
+      const SurfaceBVH::Nearest hit = bvh.nearest(graph.P[i]);
+      if (hit.tri >= 0) {
+        graph.Rin[i] = hit.distance;
+        graph.face[i] = hit.tri;
+      }
+    }
+  });
+}
+
+void finish_radii(Graph &graph, const float floor)
+{
+  for (const int i : graph.P.index_range()) {
+    if (!graph.adj[i].is_empty()) {
+      graph.Rin[i] = std::max(graph.Rin[i], floor * graph.R[i]);
+    }
+  }
+}
+
+static float3 unit_or_zero(const float3 &v)
+{
+  const float len = math::length(v);
+  return len > 1e-30f ? v / len : float3(0.0f);
+}
+
+/**
+ * Put the nodes of a contraction graph into the middle of the tube. The contraction graph has a
+ * node every 1 to 2 radii and the straight line between two nodes cuts across a bent limb. Here
+ * 1. every edge longer than `spacing` x its local radius is cut into pieces of about that length;
+ * 2. every node with two neighbours moves to the centre of its cross-section: `rays` rays are
+ *    cast from the node in the plane perpendicular to the line, hits farther than 3 inside radii
+ *    are ignored (another part of the shape), the node moves to the mean of the hit points, by at
+ *    most 0.6 inside radius per round, along the plane only;
+ * 3. the inside radius of all nodes is measured again.
+ * Junction nodes, end nodes and nodes whose rays mostly miss (open meshes) stay where they are.
+ * Python: `refine_centre`.
+ */
+void refine_centre(Graph &graph, const SurfaceBVH &bvh, const RefineSettings &s)
+{
+  /* 1. Subdivide. Like Python, the loop covers the nodes that exist at the start and walks the
+   * edges as they are while it runs (a new node is linked to a higher id, so it is met again). */
+  const int original = graph.size();
+  for (int a = 0; a < original; a++) {
+    if (graph.size() > s.max_nodes) {
+      break;
+    }
+    for (const int b : Vector<int>(graph.adj[a])) {
+      if (a < b) {
+        const float L = math::distance(graph.P[a], graph.P[b]);
+        const float r = std::max(0.5f * (graph.Rin[a] + graph.Rin[b]), 1e-9f);
+        const int n = int(L / (s.spacing * r));
+        if (n >= 2) {
+          int cur = a;
+          for (int k = 1; k < n; k++) {
+            cur = graph.split_edge(cur, b, 1.0f / float(n - k + 1));
+          }
+        }
+      }
+    }
+  }
+  /* 2. Centre. All nodes of a round are moved together after the loop. */
+  for (int round = 0; round < s.rounds; round++) {
+    Vector<float3> moved(graph.size());
+    Vector<uint8_t> has(graph.size(), 0);
+    threading::parallel_for(IndexRange(graph.size()), 64, [&](const IndexRange range) {
+      for (const int i : range) {
+        if (graph.adj[i].size() != 2) {
+          continue;
+        }
+        const float3 t = unit_or_zero(graph.P[graph.adj[i][0]] - graph.P[graph.adj[i][1]]);
+        if (math::length(t) < 0.5f) {
+          continue;
+        }
+        const float3 h = std::abs(t.x) < 0.9f ? float3(1, 0, 0) : float3(0, 1, 0);
+        const float3 u = unit_or_zero(math::cross(t, h));
+        const float3 v = math::cross(t, u);
+        const float r = std::max(graph.Rin[i], 1e-9f);
+        float3 sum(0.0f);
+        int hits = 0;
+        for (int k = 0; k < s.rays; k++) {
+          const float a = 2.0f * float(M_PI) * float(k) / float(s.rays);
+          const float3 d = u * std::cos(a) + v * std::sin(a);
+          const SurfaceBVH::Hit hit = bvh.ray_cast(graph.P[i], d, 3.0f * r);
+          if (hit.tri >= 0) {
+            sum += hit.point;
+            hits++;
+          }
+        }
+        if (hits < 0.7f * s.rays) {
+          continue;
+        }
+        float3 delta = sum / float(hits) - graph.P[i];
+        delta -= t * math::dot(delta, t);
+        const float len = math::length(delta);
+        if (len > 0.6f * r) {
+          delta *= 0.6f * r / len;
+        }
+        moved[i] = graph.P[i] + delta;
+        has[i] = 1;
+      }
+    });
+    for (const int i : IndexRange(graph.size())) {
+      if (has[i]) {
+        graph.P[i] = moved[i];
+      }
+    }
+  }
+  /* 3. Radii. */
+  inside_radii(graph, bvh);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Shells
+ * \{ */
+
+Vector<int> vertex_shells(const TriMeshRef &mesh)
+{
+  const int n = mesh.positions.size();
+  DisjointSet<int> set(n);
+  for (const int3 &t : mesh.tris) {
+    set.join(t[0], t[1]);
+    set.join(t[1], t[2]);
+  }
+  Vector<int> lowest(n, std::numeric_limits<int>::max());
+  for (int i = 0; i < n; i++) {
+    const int r = set.find_root(i);
+    lowest[r] = std::min(lowest[r], i);
+  }
+  Vector<int> label(n);
+  for (int i = 0; i < n; i++) {
+    label[i] = lowest[set.find_root(i)];
+  }
+  return label;
+}
+
+Vector<int> face_shells(const TriMeshRef &mesh)
+{
+  const Vector<int> vertex_label = vertex_shells(mesh);
+  Vector<int> out(mesh.tris.size());
+  for (const int i : mesh.tris.index_range()) {
+    out[i] = vertex_label[mesh.tris[i][0]];
+  }
+  return out;
+}
+
+bool touching_shells(const TriMeshRef &mesh,
+                     Span<int> face_label,
+                     Span<int> labels,
+                     Span<float> eps,
+                     Vector<int2> &r_pairs,
+                     const int max_shells)
+{
+  r_pairs.clear();
+  if (labels.size() > max_shells) {
+    return false;
+  }
+  Vector<Vector<int>> members(labels.size());
+  for (const int i : face_label.index_range()) {
+    const auto it = std::lower_bound(labels.begin(), labels.end(), face_label[i]);
+    if (it != labels.end() && *it == face_label[i]) {
+      members[it - labels.begin()].append(i);
+    }
+  }
+  std::vector<std::unique_ptr<SurfaceBVH>> trees;
+  for (const int l : labels.index_range()) {
+    trees.push_back(
+        std::make_unique<SurfaceBVH>(mesh.positions, mesh.tris, members[l].as_span(), eps[l]));
+  }
+  for (const int a : labels.index_range()) {
+    for (int b = a + 1; b < labels.size(); b++) {
+      if (trees[a]->overlaps(*trees[b])) {
+        r_pairs.append(int2(labels[a], labels[b]));
+      }
+    }
+  }
+  return true;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Joining pieces
+ * \{ */
+
+namespace {
+
+struct Sample {
+  /** Edge (a, b) and fraction t along it. */
+  int a, b;
+  float t;
+  float radius;
+};
+
+/**
+ * Sample points along the edges of a piece, dense enough that the closest pair of two pieces is
+ * found to about half a radius. Python: `_samples`.
+ */
+static void piece_samples(const Graph &g,
+                          Span<int> comp,
+                          Vector<float3> &r_points,
+                          Vector<Sample> &r_meta)
+{
+  constexpr float step_scale = 0.5f;
+  constexpr int cap = 24;
+  for (const int a : comp) {
+    for (const int b : g.adj[a]) {
+      if (a < b) {
+        const float L = math::distance(g.P[a], g.P[b]);
+        const float r = std::max(std::min(g.Rin[a], g.Rin[b]), 1e-9f);
+        const int n = int(std::min<float>(cap, std::max(1.0f, std::ceil(L / (step_scale * r)))));
+        for (int k = 0; k <= n; k++) {
+          const float t = float(k) / float(n);
+          r_points.append(g.P[a] + (g.P[b] - g.P[a]) * t);
+          r_meta.append({a, b, t, g.Rin[a] + (g.Rin[b] - g.Rin[a]) * t});
+        }
+      }
+    }
+  }
+  if (r_points.is_empty()) {
+    for (const int c : comp) {
+      r_points.append(g.P[c]);
+      r_meta.append({c, c, 0.0f, g.Rin[c]});
+    }
+  }
+}
+
+/** The node at a sample: the end node when t is near an end, else a node inserted into the edge. */
+static int attach(Graph &g, const Sample &m)
+{
+  if (m.t <= 0.08f || m.a == m.b) {
+    return m.a;
+  }
+  if (m.t >= 0.92f) {
+    return m.b;
+  }
+  /* The edge was split by an earlier join: use the end nearest to t (rare). */
+  if (!sorted_set::contains(g.adj[m.a], m.b)) {
+    return m.t < 0.5f ? m.a : m.b;
+  }
+  return g.split_edge(m.a, m.b, m.t);
+}
+
+}  // namespace
+
+int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float gap_factor)
+{
+  const Vector<Vector<int>> comps = g.pieces();
+  const int nc = comps.size();
+  if (nc <= 1) {
+    return 0;
+  }
+  /* The shells of a piece are the shells of the mesh triangles nearest to its nodes. */
+  Vector<Vector<int>> shells(nc);
+  Vector<float> thick(nc, 0.0f);
+  for (const int i : comps.index_range()) {
+    for (const int n : comps[i]) {
+      if (!face_label.is_empty() && g.face[n] >= 0) {
+        shells[i].append(face_label[g.face[n]]);
+      }
+      /* R (centre-line method) too: the end nodes of a short rod lie on its cap, where the
+       * inside radius is 0. */
+      thick[i] = std::max({thick[i], g.Rin[n], g.R[n]});
+    }
+    std::sort(shells[i].begin(), shells[i].end());
+    shells[i].resize(std::unique(shells[i].begin(), shells[i].end()) - shells[i].begin());
+  }
+  Vector<Vector<float3>> sample_points(nc);
+  Vector<Vector<Sample>> sample_meta(nc);
+  for (const int i : comps.index_range()) {
+    piece_samples(g, comps[i], sample_points[i], sample_meta[i]);
+  }
+  struct Best {
+    float gap, dist;
+    int ia, ib;
+    int i, j;
+  };
+  Vector<Best> best;
+  for (int i = 0; i < nc; i++) {
+    const Vector<float3> &A = sample_points[i];
+    for (int j = i + 1; j < nc; j++) {
+      const Vector<float3> &B = sample_points[j];
+      /* Per row of A the best column, found in parallel; rows are then scanned in order, so ties
+       * go to the first row and column like `np.argmin`. */
+      Vector<float> row_gap(A.size());
+      Vector<int> row_col(A.size());
+      Vector<float> row_dist(A.size());
+      threading::parallel_for(A.index_range(), 16, [&](const IndexRange range) {
+        for (const int ia : range) {
+          float bg = 1e30f, bd = 0.0f;
+          int bc = 0;
+          for (const int ib : B.index_range()) {
+            const float d = math::distance(A[ia], B[ib]);
+            const float gap = d - (sample_meta[i][ia].radius + sample_meta[j][ib].radius);
+            if (gap < bg) {
+              bg = gap;
+              bd = d;
+              bc = ib;
+            }
+          }
+          row_gap[ia] = bg;
+          row_col[ia] = bc;
+          row_dist[ia] = bd;
+        }
+      });
+      Best b = {1e30f, 0.0f, 0, 0, i, j};
+      for (const int ia : A.index_range()) {
+        if (row_gap[ia] < b.gap) {
+          b = {row_gap[ia], row_dist[ia], ia, row_col[ia], i, j};
+        }
+      }
+      best.append(b);
+    }
+  }
+  Vector<int> parent(nc);
+  for (const int i : IndexRange(nc)) {
+    parent[i] = i;
+  }
+  auto find = [&](int x) {
+    while (parent[x] != x) {
+      parent[x] = parent[parent[x]];
+      x = parent[x];
+    }
+    return x;
+  };
+  std::stable_sort(
+      best.begin(), best.end(), [](const Best &a, const Best &b) { return a.gap < b.gap; });
+  Vector<int2> touch_sorted(touch);
+  std::sort(touch_sorted.begin(), touch_sorted.end(), [](const int2 &a, const int2 &b) {
+    return std::tie(a.x, a.y) < std::tie(b.x, b.y);
+  });
+  auto touching = [&](const int a, const int b) {
+    const int2 key(std::min(a, b), std::max(a, b));
+    return std::binary_search(
+        touch_sorted.begin(), touch_sorted.end(), key, [](const int2 &p, const int2 &q) {
+          return std::tie(p.x, p.y) < std::tie(q.x, q.y);
+        });
+  };
+  int joins = 0;
+  for (const Best &b : best) {
+    const bool near = b.gap <= gap_factor * std::max(std::min(thick[b.i], thick[b.j]), 1e-9f);
+    bool meshes_touch = false;
+    for (const int a : shells[b.i]) {
+      for (const int c : shells[b.j]) {
+        meshes_touch |= touching(a, c);
+      }
+    }
+    /* The limit depends on the pair, so a later pair may still qualify. */
+    if (!(near || meshes_touch)) {
+      continue;
+    }
+    if (find(b.i) == find(b.j)) {
+      continue;
+    }
+    parent[find(b.i)] = find(b.j);
+    const int na = attach(g, sample_meta[b.i][b.ia]);
+    const int nb = attach(g, sample_meta[b.j][b.ib]);
+    g.link(na, nb);
+    joins++;
+  }
+  return joins;
+}
+
+/** \} */
+
+}  // namespace blender::ed::armature::from_mesh

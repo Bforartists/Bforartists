@@ -1,0 +1,143 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301): the last step, from a list of bones to an armature object.
+ * The result is plain data (bones, bone collections, bone colors) that opens the same in Blender.
+ */
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+
+#include "BLI_array.hh"
+#include "BLI_math_matrix.hh"
+#include "BLI_math_vector_c.hh"
+#include "BLI_math_vector.hh"
+
+#include "DNA_armature_types.h"
+#include "DNA_object_types.h"
+
+#include "BKE_armature.hh"
+#include "BKE_object.hh"
+
+#include "ANIM_bone_collections.hh"
+
+#include "ED_armature.hh"
+
+#include "from_mesh.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+/** Shorter bones are removed when leaving Edit Mode, which would lose their children's parent. */
+constexpr float MIN_BONE_LENGTH = 1e-3f;
+
+struct GroupInfo {
+  const char *name;
+  /** One of the theme's bone color sets (1 based), 0 for no color. */
+  int8_t palette;
+};
+
+static GroupInfo group_info(const BoneGroup group)
+{
+  switch (group) {
+    case BoneGroup::Root:
+      return {"Root", 3};
+    case BoneGroup::Center:
+      return {"Center", 2};
+    case BoneGroup::Left:
+      return {"Left", 4};
+    case BoneGroup::Right:
+      return {"Right", 1};
+    case BoneGroup::Main:
+      return {"Main", 2};
+    case BoneGroup::Limbs:
+      return {"Limbs", 0};
+  }
+  BLI_assert_unreachable();
+  return {"Main", 0};
+}
+
+/** Bones face the front (-Y). Bones that run along Y would have no stable roll there, use Z. */
+static float3 roll_axis(const float3 &direction)
+{
+  return std::abs(math::normalize(direction).y) < 0.85f ? float3(0.0f, -1.0f, 0.0f) :
+                                                          float3(0.0f, 0.0f, 1.0f);
+}
+
+Object *build_armature_object(Main &bmain,
+                              Scene &scene,
+                              ViewLayer &view_layer,
+                              const char *name,
+                              const float4x4 &object_to_world,
+                              const Span<BoneSpec> bones,
+                              const BuildParams &params)
+{
+  Object *ob = BKE_object_add(&bmain, &scene, &view_layer, OB_ARMATURE, name);
+  BKE_object_apply_mat4(ob, object_to_world.ptr(), false, false);
+  if (params.show_in_front) {
+    /* The bones are inside the mesh and would not be visible otherwise. */
+    ob->dtx |= OB_DRAW_IN_FRONT;
+  }
+
+  bArmature *arm = id_cast<bArmature *>(ob->data);
+  const float4x4 world_to_object = math::invert(object_to_world);
+
+  /* Only the collections that get a bone, always in the order of #BoneGroup. */
+  std::array<BoneCollection *, 6> collections = {};
+  for (const int i : IndexRange(collections.size())) {
+    const BoneGroup group = BoneGroup(i);
+    if (std::any_of(bones.begin(), bones.end(), [&](const BoneSpec &bone) {
+          return bone.group == group;
+        }))
+    {
+      collections[i] = ANIM_armature_bonecoll_new(arm, group_info(group).name);
+    }
+  }
+
+  ED_armature_to_edit(arm);
+
+  Array<EditBone *> edit_bones(bones.size());
+  for (const int i : bones.index_range()) {
+    const BoneSpec &bone = bones[i];
+    BLI_assert(bone.parent < i);
+
+    EditBone *ebone = ED_armature_ebone_add(arm, bone.name.c_str());
+    edit_bones[i] = ebone;
+
+    float3 head = math::transform_point(world_to_object, bone.head);
+    float3 tail = math::transform_point(world_to_object, bone.tail);
+    if (bone.parent >= 0) {
+      ebone->parent = edit_bones[bone.parent];
+      if (bone.connect) {
+        head = float3(ebone->parent->tail);
+        ebone->flag |= BONE_CONNECTED;
+      }
+    }
+    if (math::distance(head, tail) < MIN_BONE_LENGTH) {
+      tail = head + float3(0.0f, 0.0f, MIN_BONE_LENGTH);
+    }
+    copy_v3_v3(ebone->head, head);
+    copy_v3_v3(ebone->tail, tail);
+    ebone->roll = ED_armature_ebone_roll_to_vector(ebone, roll_axis(tail - head), false);
+
+    ebone->rad_head = std::max(bone.radius_head, 1e-6f);
+    ebone->rad_tail = std::max(bone.radius_tail, 1e-6f);
+    /* Half of the mean thickness, so that the B-Bone display fits inside the shape. */
+    ebone->xwidth = ebone->zwidth = std::max(0.25f * (bone.radius_head + bone.radius_tail), 1e-4f);
+
+    ANIM_armature_bonecoll_assign_editbone(collections[int(bone.group)], ebone);
+    if (params.use_bone_colors) {
+      ebone->color.palette_index = group_info(bone.group).palette;
+    }
+  }
+
+  ED_armature_from_edit(&bmain, arm);
+  ED_armature_edit_free(arm);
+  return ob;
+}
+
+}  // namespace blender::ed::armature::from_mesh

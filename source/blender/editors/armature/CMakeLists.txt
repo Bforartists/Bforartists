@@ -32,6 +32,21 @@ set(SRC
   pose_transform.cc
   pose_utils.cc
 
+  # BFA - Armature from Mesh (#7301), Bforartists only.
+  from_mesh/armature_from_mesh.cc
+  from_mesh/armature_from_mesh_debug.cc  # TEMPORARY test hook, remove before the pull request
+  from_mesh/from_mesh.hh
+  from_mesh/from_mesh_build.cc
+  from_mesh/from_mesh_bvh.cc
+  from_mesh/from_mesh_contract.cc
+  from_mesh/from_mesh_gather.cc
+  from_mesh/from_mesh_graph.cc
+  from_mesh/from_mesh_intern.hh
+  from_mesh/from_mesh_pieces.cc
+  from_mesh/from_mesh_plain.cc
+  from_mesh/from_mesh_voxel.cc
+  from_mesh/from_mesh_weights.cc
+
   armature_intern.hh
   meshlaplacian.h
 )

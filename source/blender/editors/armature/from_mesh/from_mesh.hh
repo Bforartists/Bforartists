@@ -1,0 +1,505 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301): find the centre lines of a mesh and build a posable armature
+ * along them. Bforartists only, so everything lives in this folder to keep merges simple.
+ *
+ * Layout of the folder (each file starts with the Python file it is the port of):
+ * - `from_mesh_gather.cc`   selected objects -> plain triangle arrays (the only scene access).
+ * - `from_mesh_bvh.cc`      #SurfaceBVH: nearest point, ray cast and overlap on plain triangles.
+ * - `from_mesh_contract.cc` centre line by mesh contraction (`skeleton_contract.py`).
+ * - `from_mesh_voxel.cc`    centre line by voxel thinning (`skeleton_voxel.py`).
+ * - `from_mesh_graph.cc`    graph type, inside radii, joining pieces, refining (`graph.py`).
+ * - `from_mesh_pieces.cc`   assemblies of separate rigid parts (`pieces.py`).
+ * - `from_mesh_weights.cc`  smooth and rigid vertex weights (`weights.py`).
+ * - `from_mesh_build.cc`    bone list -> armature object.
+ *
+ * Rules for everything except the gather function and the build function: plain inputs and
+ * outputs (Span, Vector, float3), no context, no window manager, no object or scene access. The
+ * results do not depend on the number of threads or on hash order: every parallel loop writes to
+ * its own output slot, every reduction runs in a fixed order.
+ */
+
+#pragma once
+
+#include <string>
+
+#include "BLI_array.hh"
+#include "BLI_function_ref.hh"
+#include "BLI_math_matrix_types.hh"
+#include "BLI_math_vector_types.hh"
+#include "BLI_span.hh"
+#include "BLI_vector.hh"
+
+struct BVHTree;
+
+namespace blender {
+
+struct Depsgraph;
+struct Main;
+struct Object;
+struct Scene;
+struct ViewLayer;
+
+namespace ed::armature::from_mesh {
+
+/** Progress callback of the long steps: gets 0..1, returns false to stop the step. */
+using ProgressFn = FunctionRef<bool(float)>;
+
+/* -------------------------------------------------------------------- */
+/** \name Input
+ * \{ */
+
+/** All selected meshes as one triangle mesh in world space. */
+struct GatheredMesh {
+  Vector<float3> positions;
+  Vector<int3> tris;
+  /** First vertex of every object, plus the total count at the end. */
+  Vector<int> object_offsets;
+};
+
+/**
+ * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
+ * The only step that reads scene data, everything after it works on plain arrays.
+ */
+GatheredMesh gather_meshes(const Depsgraph &depsgraph, Span<Object *> objects);
+
+/** Borrowed view of a triangle mesh. */
+struct TriMeshRef {
+  Span<float3> positions;
+  Span<int3> tris;
+};
+
+/** Named number for the test hook and the notes (seconds of a step, a counter, ...). */
+struct NamedValue {
+  const char *name;
+  double value;
+};
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Surface queries
+ * \{ */
+
+/**
+ * BVH over triangles for nearest point, ray cast and overlap tests. A thin wrapper of
+ * #BVHTree with the callbacks, so that the rest of the code needs no `BLI_kdopbvh` details.
+ * Queries are const and thread safe. Keeps pointers into the arrays it was built from.
+ */
+class SurfaceBVH {
+ public:
+  struct Nearest {
+    int tri = -1;
+    float distance = 0.0f;
+    float3 point = float3(0.0f);
+  };
+  struct Hit {
+    int tri = -1;
+    float distance = 0.0f;
+    float3 point = float3(0.0f);
+    float3 normal = float3(0.0f);
+  };
+
+  /**
+   * \param tri_subset: build over these triangles only (all when empty).
+   * \param epsilon: every triangle box is grown by this (overlap tests of touching shells).
+   */
+  SurfaceBVH(Span<float3> positions,
+             Span<int3> tris,
+             Span<int> tri_subset = {},
+             float epsilon = 0.0f);
+  ~SurfaceBVH();
+  SurfaceBVH(const SurfaceBVH &) = delete;
+  SurfaceBVH &operator=(const SurfaceBVH &) = delete;
+
+  /** Nearest surface point within `max_distance`. `tri` is -1 when none. */
+  Nearest nearest(const float3 &co, float max_distance = 1e30f) const;
+  /** First hit of the ray (`direction` normalized) closer than `max_distance`. */
+  Hit ray_cast(const float3 &origin, const float3 &direction, float max_distance = 1e30f) const;
+  /** True when the boxes of any triangle pair of the two trees overlap. */
+  bool overlaps(const SurfaceBVH &other) const;
+
+  /** Plain arrays the callbacks read. */
+  struct Data;
+
+ private:
+  Data *data_;
+  BVHTree *tree_ = nullptr;
+};
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Centre line by mesh contraction
+ * \{ */
+
+/** Raw centre line: nodes with the radius of the method (mean distance of their vertices), edges. */
+struct CentreLine {
+  Vector<float3> positions;
+  Vector<float> radii;
+  Vector<int2> edges;
+  /** False when the progress callback stopped the step. */
+  bool finished = true;
+  Vector<NamedValue> timing;
+  Vector<NamedValue> info;
+};
+
+/**
+ * Settings of #contract_centre_line. Names and defaults follow `skeleton_contract.DEFAULTS`
+ * (round 3). The comment of each says what it does; the numbers come from the measurements of
+ * the Python prototype (FINDINGS of stage 1 and 2).
+ */
+struct ContractSettings {
+  /** 0 = few branches (strong pruning) .. 1 = keep nearly everything. */
+  float detail = 0.6f;
+  /** Contraction steps at most. */
+  int max_iter = 40;
+  /** Growth of the contraction weight per step. */
+  float growth = 2.0f;
+  /**
+   * Variation number hook: multiplies #growth. 1 = the smart default; the Variation list of
+   * `graph.variation_params` gives 1.3, 0.75, ... for the other solutions.
+   */
+  float growth_factor = 1.0f;
+  /** Initial and largest contraction weight. */
+  float weight_start = 1e-2f;
+  float weight_max = 10.0f;
+  /** Largest hold weight (squared) and the exponent of the area ratio that makes it. */
+  float hold_max = 1e8f;
+  float hold_power = 2.0f;
+  /** Stop when the total area is below this share of the start area. */
+  float area_stop = 1e-2f;
+  /** Conjugate gradient iterations per step and its stop value. */
+  int cg_iterations = 60;
+  float cg_tolerance = 1e-5f;
+  /** Node spacing after the collapse, in local radii, but not below `min_spacing` of the diagonal. */
+  float spacing = 0.6f;
+  float min_spacing = 0.003f;
+  /** Multiplies the spur threshold (calibrates the radius choice). */
+  float prune_scale = 1.0f;
+};
+
+/**
+ * Au et al. 2008 contraction, edge collapse, spur pruning. Pieces that are not connected are NOT
+ * joined (the graph step decides). World space in, world space out.
+ */
+CentreLine contract_centre_line(const TriMeshRef &mesh,
+                                const ContractSettings &settings,
+                                ProgressFn progress = {});
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Centre line by voxel thinning
+ * \{ */
+
+/** Settings of #voxel_centre_line, names and defaults follow `skeleton_voxel.skeletonize`. */
+struct VoxelSettings {
+  /** 0..1, 0.75 is the Python default of the tool (Detail 0.6 maps to it in `graph.centre_line`). */
+  float detail = 0.75f;
+  /** Voxel size = thin thickness / thin_div: the thinnest tube is about this many voxels across. */
+  float thin_div = 2.5f;
+  /** Most inside voxels allowed, the voxel size grows until the volume fits. */
+  int budget = 6000000;
+  /** Keep every n-th node of a chain. */
+  int keep_every = 2;
+  /** Smoothing rounds along chains. */
+  int smooth = 2;
+  /** Seed of the thickness samples (repeatable). */
+  int seed = 1;
+  /** Spurs shorter than this many voxels are noise; negative = 12 * (1 - detail). */
+  float noise_voxels = -1.0f;
+  /** Chains between two junctions shorter than this many voxels become one junction. */
+  float junction_voxels = 4.0f;
+  /**
+   * Variation hook: the voxel grid is turned by this angle (radians) around `turn_axis`,
+   * thinned, and the result turned back. 0 = no turn.
+   */
+  float turn_angle = 0.0f;
+  float3 turn_axis = float3(0.0f, 0.0f, 1.0f);
+};
+
+/** The voxel size the thinning would use, without running it. */
+struct VoxelPlan {
+  /** First percentile of the local thickness. */
+  float thin = 0.0f;
+  float voxel_size = 0.0f;
+  /** thin / voxel_size: below #VOXEL_GRID_MIN_RATIO the grid is too coarse for the thinnest part. */
+  float ratio = 0.0f;
+  float diagonal = 0.0f;
+};
+
+/**
+ * Voxel thinning is useless when the budget forces voxels so large that the thinnest part is
+ * less than this many voxels across (a flower with thin petals: 4866 ends, 27.7 s, thrown away).
+ * Value from round 3 of the prototype, thin_div is 2.5.
+ */
+constexpr float VOXEL_GRID_MIN_RATIO = 2.25f;
+
+VoxelPlan plan_voxel_grid(const TriMeshRef &mesh, const VoxelSettings &settings);
+
+CentreLine voxel_centre_line(const TriMeshRef &mesh,
+                             const VoxelSettings &settings,
+                             ProgressFn progress = {});
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Graph
+ * \{ */
+
+/**
+ * Centre line as a graph. Nodes can be added (split edges) but are never deleted: a node
+ * without edges is dead. Neighbour lists are sorted, so loops over them are repeatable.
+ */
+struct Graph {
+  Vector<float3> P;
+  /** Radius of the centre-line method. */
+  Vector<float> R;
+  /** True inside radius: distance to the nearest surface point. */
+  Vector<float> Rin;
+  /** Nearest triangle per node (set by #inside_radii), -1 = unknown. */
+  Vector<int> face;
+  Vector<Vector<int>> adj;
+
+  int size() const
+  {
+    return P.size();
+  }
+  int add_node(const float3 &p, float r, float rin);
+  void link(int a, int b);
+  void unlink(int a, int b);
+  /** Insert a node on the edge (a, b) at fraction t from a. */
+  int split_edge(int a, int b, float t);
+  /** Connected pieces as lists of node ids, in order of their lowest node id. Dead nodes are not listed. */
+  Vector<Vector<int>> pieces() const;
+  /** Nodes with exactly one neighbour. */
+  int ends() const;
+  /** Nodes with three or more neighbours. */
+  int branch_points() const;
+  float total_length() const;
+};
+
+Graph graph_from_centre_line(const CentreLine &line);
+
+/** True inside radius and nearest triangle of every live node. */
+void inside_radii(Graph &graph, const SurfaceBVH &bvh);
+
+/**
+ * After joining: Rin = max(inside radius, floor * radius of the centre-line method). The end
+ * nodes of a short rod lie on its cap, where the inside radius is 0.
+ */
+void finish_radii(Graph &graph, float floor = 0.6f);
+
+struct RefineSettings {
+  /** Edges longer than this many local radii are cut into pieces of about that length. */
+  float spacing = 1.0f;
+  int rounds = 3;
+  /** Rays per cross-section. */
+  int rays = 12;
+  /** No cutting beyond this node count. */
+  int max_nodes = 6000;
+};
+
+/** Put the nodes of a contraction graph into the middle of the tube. */
+void refine_centre(Graph &graph, const SurfaceBVH &bvh, const RefineSettings &settings = {});
+
+/**
+ * Join the pieces of a graph the way the tool does: shells of the mesh that touch (boxes grown by
+ * a quarter of the median inside radius of the shell) or centre lines closer than the thinner
+ * piece's thickness. Returns the number of joins.
+ */
+int join_graph_pieces(Graph &graph, const TriMeshRef &mesh);
+
+/** Shell (connected mesh piece) label per triangle: the lowest vertex id of the shell. */
+Vector<int> face_shells(const TriMeshRef &mesh);
+
+/**
+ * Pairs (a < b) of shells whose surfaces touch or overlap: BVH trees of the shells, each grown
+ * by `eps[label]`, and the pairs whose boxes overlap. `eps` has one value per label in
+ * `labels`. Returns false (and no pairs) when there are more than `max_shells` shells.
+ */
+bool touching_shells(const TriMeshRef &mesh,
+                     Span<int> face_label,
+                     Span<int> labels,
+                     Span<float> eps,
+                     Vector<int2> &r_pairs,
+                     int max_shells = 80);
+
+/**
+ * Join pieces that touch, overlap or are close, so unrelated objects stay apart. Two pieces are
+ * joined when their meshes touch (`touch` pairs of shell labels, may be empty) or when the gap
+ * between the two centre lines, seen from their surfaces, is at most `gap_factor` times the
+ * thinner piece's thickness. Returns the number of joins.
+ */
+int join_pieces(Graph &graph,
+                Span<int> face_label,
+                Span<int2> touch,
+                float gap_factor = 1.0f);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Assemblies of rigid parts
+ * \{ */
+
+/** One bone of the weights step. A bone is a capsule: the segment with a radius at each end. */
+struct WeightBone {
+  float3 head;
+  float3 tail;
+  /** Radius at the head used for the weights (own thickness for the first bone of a limb). */
+  float radius_head = 0.0f;
+  float radius_tail = 0.0f;
+  /** Bones with the same joint id at head or tail share that joint (they blend there). */
+  int joint_head = -1;
+  int joint_tail = -1;
+};
+
+/** Result of #detect_assembly: which shells are separate rigid parts that touch. */
+struct Assembly {
+  Vector<int> face_label;
+  Vector<int> labels;
+  Vector<int2> touch;
+  Vector<bool> closed;
+  /** The biggest connected group of touching shells. */
+  Vector<int> group;
+  Vector<Vector<int>> groups;
+};
+
+/** One bone of an assembly rig. Parents come first. */
+struct PieceBone {
+  float3 head;
+  float3 tail;
+  float radius = 0.0f;
+  int parent = -1;
+  /** Shell label of the part, -1 for the root bone. */
+  int shell = -1;
+};
+
+struct AssemblyRig {
+  Vector<PieceBone> bones;
+  /** Bone index per vertex. */
+  Vector<int> vertex_bone;
+  int groups = 0;
+  int contacts = 0;
+};
+
+/**
+ * Is the mesh an assembly (3 or more closed shells that touch, as one connected group)? `forced`
+ * accepts any number of shells and open ones. Returns false when it is not.
+ */
+bool detect_assembly(const TriMeshRef &mesh, float diagonal, bool forced, Assembly &r_assembly);
+
+/** One bone per shell, joints at the contacts, the shell that stands on the ground is the root. */
+AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &assembly, float diagonal);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Weights
+ * \{ */
+
+constexpr int MAX_INFLUENCES = 4;
+
+/** Up to #MAX_INFLUENCES bones per vertex, weights sum to 1, bone -1 = unused slot. */
+struct VertexWeights {
+  Array<int4> bone;
+  Array<float4> weight;
+};
+
+/**
+ * Smooth weights: every vertex follows the bone whose capsule is closest and, with exponentially
+ * falling weights, the bones that share a joint with it. `blend` x the thinner radius is the
+ * falloff length.
+ */
+VertexWeights smooth_weights(Span<float3> vertices, Span<WeightBone> bones, float blend = 0.5f);
+
+/** Each shell (label per vertex) follows the one bone most of its vertices are nearest to. */
+VertexWeights rigid_weights(Span<float3> vertices, Span<WeightBone> bones, Span<int> vertex_label);
+
+/** Index of the nearest capsule (distance minus radius) of every vertex. */
+Array<int> nearest_bones(Span<float3> vertices, Span<WeightBone> bones);
+
+/** Shell label per vertex (lowest vertex id) from the triangles. */
+Vector<int> vertex_shells(const TriMeshRef &mesh);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Armature object
+ * \{ */
+
+/** Decides the bone collection and the bone color. */
+enum class BoneGroup : int8_t {
+  Root,
+  /* Symmetrical shapes. */
+  Center,
+  Left,
+  Right,
+  /* Shapes without a mirror plane. */
+  Main,
+  Limbs,
+};
+
+/** One bone of the result, in world space. Parents come before their children. */
+struct BoneSpec {
+  std::string name;
+  float3 head;
+  float3 tail;
+  /** Thickness of the shape at both ends. */
+  float radius_head = 0.0f;
+  float radius_tail = 0.0f;
+  /** Index into the same list, -1 for a root. */
+  int parent = -1;
+  /** The head is the parent's tail. Off for limbs that start at the surface of the body. */
+  bool connect = false;
+  BoneGroup group = BoneGroup::Main;
+};
+
+struct BuildParams {
+  bool use_bone_colors = true;
+  bool show_in_front = true;
+};
+
+/**
+ * Make an armature object from the bones. `object_to_world` has no scale. On symmetrical shapes
+ * its YZ plane is the mirror plane, so that X-Mirror works on the result.
+ */
+Object *build_armature_object(Main &bmain,
+                              Scene &scene,
+                              ViewLayer &view_layer,
+                              const char *name,
+                              const float4x4 &object_to_world,
+                              Span<BoneSpec> bones,
+                              const BuildParams &params);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Whole pipeline of the first plain operator
+ * \{ */
+
+/** Result of the first plain pipeline (contraction only, placeholder chain split). */
+struct PlainRig {
+  Vector<BoneSpec> bones;
+  Graph graph;
+  Vector<NamedValue> timing;
+  Vector<NamedValue> info;
+  bool finished = true;
+};
+
+/**
+ * Gather -> contraction -> graph clean-up -> chain split into straight runs. The split is a
+ * PLACEHOLDER for part 2 (hubs, junction placing, spacing, names and symmetry are not here yet).
+ */
+PlainRig make_plain_rig(const TriMeshRef &mesh, float detail, ProgressFn progress = {});
+
+/** \} */
+
+}  // namespace ed::armature::from_mesh
+}  // namespace blender

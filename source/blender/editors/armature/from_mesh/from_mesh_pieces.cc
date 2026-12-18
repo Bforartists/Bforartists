@@ -1,0 +1,528 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301): rigs for assemblies of separate rigid parts (chair, lamp,
+ * robot arm): one bone per part, joints at the contacts. C++ port of `pieces.py` (round 3).
+ *
+ * A lamp, a chair or a robot arm is not a limb shape: every part is a rigid solid and moves as a
+ * whole, and the places where parts touch are the joints. The centre-line methods give these
+ * shapes bones that cut across parts. Here the bones come from the parts themselves:
+ * - #detect_assembly: is the selection an assembly (3 or more closed shells that touch, as one
+ *   connected group)?
+ * - #build_assembly_rig: one bone per shell; a bone starts at the contact point with the shell it
+ *   hangs on (the joint) and runs to the far end of its own shell; the first shell is the root;
+ *   shells that touch nothing of the group get a bone under an extra `root` bone.
+ *
+ * Invariants and limits:
+ * - A shell is a connected piece of the mesh (shared vertices). Two objects that overlap or touch
+ *   are two shells.
+ * - Closed = every edge of the shell is used by two triangles. Open tubes that grow into each
+ *   other (a tree made of loose tubes) are NOT an assembly.
+ * - Touching = the shells' triangle boxes overlap when each is grown by 0.5 % of the size of the
+ *   whole shape, or their closest vertices are nearer than #GAP_THIN of the thinner shell's
+ *   smallest box side.
+ * - Root: the one shell that stands on the ground (within 1 % of the size of the lowest point);
+ *   when several do (four chair legs) the shell that touches most others (the seat).
+ * - At most #MAX_SHELLS shells; a shape with more is left to the centre-line methods.
+ *
+ * Differences to Python: names are not made here (part 2 owns names); the root choice has only the
+ * LOWEST mode (the cursor and thickest modes belong to the operator options of part 2); the
+ * contact point uses an evenly spaced subset of at most 2500 vertices instead of a random one.
+ */
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <memory>
+
+#include "BLI_kdtree_new.hh"
+#include "BLI_math_vector.hh"
+
+#include "from_mesh.hh"
+#include "from_mesh_intern.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+namespace {
+
+constexpr int MIN_SHELLS = 3;
+constexpr int MAX_SHELLS = 40;
+/** Of the size of the shape (box diagonal). */
+constexpr float TOUCH_EPS = 0.005f;
+/**
+ * Two shells also count as touching when their closest vertices are nearer than this share of
+ * the thinner shell's smallest box side. Measured in the prototype: chair legs 0.28 of the seat's
+ * thickness away from it, robot hand block 0.18 from the forearm block, the chair's back and its
+ * far legs 1.25 and more; overlap-only testing left four of six chair parts and the hand loose.
+ */
+constexpr float GAP_THIN = 0.35f;
+
+/** Groups of labels connected by pairs, biggest first (ties keep the order of the first label). */
+static Vector<Vector<int>> components(Span<int> labels, Span<int2> pairs)
+{
+  auto index_of = [&](const int label) {
+    return int(std::lower_bound(labels.begin(), labels.end(), label) - labels.begin());
+  };
+  Vector<int> parent(labels.size());
+  for (const int i : parent.index_range()) {
+    parent[i] = i;
+  }
+  auto find = [&](int x) {
+    while (parent[x] != x) {
+      parent[x] = parent[parent[x]];
+      x = parent[x];
+    }
+    return x;
+  };
+  for (const int2 &p : pairs) {
+    const int a = index_of(p.x), b = index_of(p.y);
+    if (a < labels.size() && b < labels.size() && labels[a] == p.x && labels[b] == p.y) {
+      parent[find(a)] = find(b);
+    }
+  }
+  Vector<int> root_order;
+  Vector<Vector<int>> groups;
+  for (const int i : labels.index_range()) {
+    const int r = find(i);
+    const auto it = std::find(root_order.begin(), root_order.end(), r);
+    if (it == root_order.end()) {
+      root_order.append(r);
+      groups.append({});
+      groups.last().append(labels[i]);
+    }
+    else {
+      groups[it - root_order.begin()].append(labels[i]);
+    }
+  }
+  std::stable_sort(groups.begin(), groups.end(), [](const Vector<int> &a, const Vector<int> &b) {
+    return a.size() > b.size();
+  });
+  return groups;
+}
+
+/** Eigenvector of the largest eigenvalue of a symmetric 3x3 matrix (cyclic Jacobi). */
+static double3 principal_axis(double m[3][3])
+{
+  double v[3][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+  for (int sweep = 0; sweep < 32; sweep++) {
+    double off = std::abs(m[0][1]) + std::abs(m[0][2]) + std::abs(m[1][2]);
+    if (off < 1e-300) {
+      break;
+    }
+    for (int p = 0; p < 2; p++) {
+      for (int q = p + 1; q < 3; q++) {
+        if (std::abs(m[p][q]) < 1e-300) {
+          continue;
+        }
+        const double theta = (m[q][q] - m[p][p]) / (2.0 * m[p][q]);
+        const double t = (theta >= 0 ? 1.0 : -1.0) / (std::abs(theta) + std::sqrt(theta * theta + 1));
+        const double c = 1.0 / std::sqrt(t * t + 1), s = t * c;
+        for (int k = 0; k < 3; k++) {
+          const double kp = m[k][p], kq = m[k][q];
+          m[k][p] = c * kp - s * kq;
+          m[k][q] = s * kp + c * kq;
+        }
+        for (int k = 0; k < 3; k++) {
+          const double pk = m[p][k], qk = m[q][k];
+          m[p][k] = c * pk - s * qk;
+          m[q][k] = s * pk + c * qk;
+        }
+        for (int k = 0; k < 3; k++) {
+          const double kp = v[k][p], kq = v[k][q];
+          v[k][p] = c * kp - s * kq;
+          v[k][q] = s * kp + c * kq;
+        }
+      }
+    }
+  }
+  int best = 0;
+  for (int i = 1; i < 3; i++) {
+    if (m[i][i] > m[best][best]) {
+      best = i;
+    }
+  }
+  return double3(v[0][best], v[1][best], v[2][best]);
+}
+
+/**
+ * Contact point of two shells (vertex lists): mean midpoint of the closest vertex pairs within
+ * (smallest distance + 1 % of the size). Python: `_contact`.
+ */
+static float3 contact_point(Span<float3> Va, Span<float3> Vb, const float diag)
+{
+  const int stride = std::max(1, int((Va.size() + 2499) / 2500));
+  const KDTree<float3> tree(Vb);
+  struct Pair {
+    float d;
+    float3 mid;
+  };
+  Vector<Pair> near;
+  for (int i = 0; i < Va.size(); i += stride) {
+    float d_sq = 0.0f;
+    const int j = tree.find_nearest(Va[i], std::numeric_limits<float>::max(), &d_sq);
+    near.append({std::sqrt(d_sq), (Va[i] + Vb[j]) * 0.5f});
+  }
+  float dmin = std::numeric_limits<float>::max();
+  for (const Pair &p : near) {
+    dmin = std::min(dmin, p.d);
+  }
+  double3 sum(0.0);
+  int count = 0;
+  for (const Pair &p : near) {
+    if (p.d <= dmin + 0.01f * diag) {
+      sum += double3(p.mid);
+      count++;
+    }
+  }
+  return float3(sum / double(std::max(count, 1)));
+}
+
+}  // namespace
+
+bool detect_assembly(const TriMeshRef &mesh,
+                     const float diagonal,
+                     const bool forced,
+                     Assembly &r_assembly)
+{
+  Assembly &as = r_assembly;
+  as = Assembly();
+  as.face_label = face_shells(mesh);
+  Vector<int> labels(as.face_label.as_span());
+  std::sort(labels.begin(), labels.end());
+  labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
+  if (labels.size() > MAX_SHELLS || labels.size() < (forced ? 2 : MIN_SHELLS)) {
+    return false;
+  }
+  as.labels = labels;
+  auto label_index = [&](const int l) {
+    return int(std::lower_bound(labels.begin(), labels.end(), l) - labels.begin());
+  };
+  /* Closed: every edge of the shell's triangles is used exactly twice. */
+  const int nv = mesh.positions.size();
+  {
+    Vector<std::pair<int64_t, int>> keyed;
+    for (const int f : mesh.tris.index_range()) {
+      const int3 &t = mesh.tris[f];
+      const int l = label_index(as.face_label[f]);
+      for (int k = 0; k < 3; k++) {
+        const int a = t[k], b = t[(k + 1) % 3];
+        keyed.append({(int64_t(l) * nv + std::min(a, b)) * nv + std::max(a, b), l});
+      }
+    }
+    std::sort(keyed.begin(), keyed.end());
+    as.closed.resize(labels.size(), true);
+    for (int s = 0; s < keyed.size();) {
+      int e = s;
+      while (e < keyed.size() && keyed[e].first == keyed[s].first) {
+        e++;
+      }
+      if (e - s != 2) {
+        as.closed[keyed[s].second] = false;
+      }
+      s = e;
+    }
+  }
+  const Vector<float> eps(labels.size(), TOUCH_EPS * diagonal);
+  if (!touching_shells(mesh, as.face_label, labels, eps, as.touch)) {
+    return false;
+  }
+  /* Vertices per shell and the smallest box side of each shell. */
+  Vector<int> vert_label(nv, -1);
+  for (const int f : mesh.tris.index_range()) {
+    for (int k = 0; k < 3; k++) {
+      vert_label[mesh.tris[f][k]] = as.face_label[f];
+    }
+  }
+  Vector<Vector<float3>> pts(labels.size());
+  for (const int v : IndexRange(nv)) {
+    if (vert_label[v] >= 0) {
+      pts[label_index(vert_label[v])].append(mesh.positions[v]);
+    }
+  }
+  Vector<float> thin(labels.size());
+  for (const int l : labels.index_range()) {
+    float3 lo = pts[l][0], hi = pts[l][0];
+    for (const float3 &p : pts[l]) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+    const float3 side = hi - lo;
+    thin[l] = std::max(std::min({side.x, side.y, side.z}), 1e-6f);
+  }
+  /* Shells whose closest vertices are nearer than GAP_THIN x the thinner shell's smallest side. */
+  {
+    Vector<std::unique_ptr<KDTree<float3>>> trees;
+    for (const int l : labels.index_range()) {
+      trees.append(std::make_unique<KDTree<float3>>(pts[l].as_span()));
+    }
+    for (const int a : labels.index_range()) {
+      const int stride = std::max(1, int(pts[a].size()) / 400);
+      for (int b = a + 1; b < labels.size(); b++) {
+        const float lim = GAP_THIN * std::min(thin[a], thin[b]);
+        bool near = false;
+        for (int i = 0; i < pts[a].size() && !near; i += stride) {
+          near = trees[b]->find_nearest(pts[a][i], lim * lim) >= 0;
+        }
+        if (near) {
+          const int2 pair(labels[a], labels[b]);
+          if (std::find(as.touch.begin(), as.touch.end(), pair) == as.touch.end()) {
+            as.touch.append(pair);
+          }
+        }
+      }
+    }
+  }
+  as.groups = components(labels, as.touch);
+  as.group = as.groups[0];
+  if (forced) {
+    return true;
+  }
+  if (as.group.size() < MIN_SHELLS) {
+    return false;
+  }
+  for (const int l : as.group) {
+    if (!as.closed[label_index(l)]) {
+      return false;
+    }
+  }
+  int in_group = 0;
+  for (const int l : as.face_label) {
+    in_group += std::find(as.group.begin(), as.group.end(), l) != as.group.end();
+  }
+  return float(in_group) >= 0.6f * float(as.face_label.size());
+}
+
+AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const float diag)
+{
+  AssemblyRig rig;
+  const int nv = mesh.positions.size();
+  Vector<int> vert_label(nv, -1);
+  for (const int f : mesh.tris.index_range()) {
+    for (int k = 0; k < 3; k++) {
+      vert_label[mesh.tris[f][k]] = as.face_label[f];
+    }
+  }
+  /* The labels of every group, in group order. */
+  Vector<int> labels;
+  for (const Vector<int> &g : as.groups) {
+    labels.extend(g);
+  }
+  const int nl = labels.size();
+  auto li = [&](const int l) {
+    return int(std::find(labels.begin(), labels.end(), l) - labels.begin());
+  };
+  Vector<Vector<int>> verts(nl);
+  for (const int v : IndexRange(nv)) {
+    if (vert_label[v] >= 0) {
+      const int i = li(vert_label[v]);
+      if (i < nl) {
+        verts[i].append(v);
+      }
+    }
+  }
+  Vector<float3> cen(nl);
+  Vector<float> zlow(nl), vol(nl);
+  Vector<Vector<float3>> pos(nl);
+  for (const int l : IndexRange(nl)) {
+    double3 sum(0.0);
+    float3 lo(1e30f), hi(-1e30f);
+    for (const int v : verts[l]) {
+      pos[l].append(mesh.positions[v]);
+      sum += double3(mesh.positions[v]);
+      lo = math::min(lo, mesh.positions[v]);
+      hi = math::max(hi, mesh.positions[v]);
+    }
+    cen[l] = float3(sum / double(std::max<int>(verts[l].size(), 1)));
+    zlow[l] = lo.z;
+    const float3 s = math::max(hi - lo, float3(1e-9f));
+    vol[l] = s.x * s.y * s.z;
+  }
+  Vector<Vector<int>> adj(nl);
+  for (const int2 &p : as.touch) {
+    const int a = li(p.x), b = li(p.y);
+    if (a < nl && b < nl) {
+      adj[a].append(b);
+      adj[b].append(a);
+    }
+  }
+  for (Vector<int> &a : adj) {
+    std::sort(a.begin(), a.end());
+    a.resize(std::unique(a.begin(), a.end()) - a.begin());
+  }
+  /* Connected groups of the touch graph, biggest first. */
+  Vector<int> index_labels(nl);
+  for (const int i : IndexRange(nl)) {
+    index_labels[i] = i;
+  }
+  Vector<int2> index_pairs;
+  for (const int a : IndexRange(nl)) {
+    for (const int b : adj[a]) {
+      index_pairs.append(int2(a, b));
+    }
+  }
+  const Vector<Vector<int>> comps = components(index_labels, index_pairs);
+  const bool multi = comps.size() > 1;
+  float zmin = std::numeric_limits<float>::max();
+  for (const float3 &p : mesh.positions) {
+    zmin = std::min(zmin, p.z);
+  }
+  if (multi) {
+    float2 c(0.0f);
+    for (const int l : comps[0]) {
+      c += float2(cen[l].x, cen[l].y);
+    }
+    c /= float(comps[0].size());
+    const float r0 = 0.02f * diag;
+    rig.bones.append({float3(c.x, c.y, zmin), float3(c.x, c.y, zmin + r0), r0, -1, -1});
+  }
+  Vector<int> bone_of(nl, -1);
+  for (const Vector<int> &comp : comps) {
+    /* Root: the part that stands on the ground; several: the hub that carries them. */
+    float zl = std::numeric_limits<float>::max();
+    for (const int l : comp) {
+      zl = std::min(zl, zlow[l]);
+    }
+    Vector<int> lows;
+    for (const int l : comp) {
+      if (zlow[l] <= zl + 0.01f * diag) {
+        lows.append(l);
+      }
+    }
+    int root = lows[0];
+    if (lows.size() > 1) {
+      for (const int l : comp) {
+        if (adj[l].size() > adj[root].size() ||
+            (adj[l].size() == adj[root].size() && vol[l] > vol[root]))
+        {
+          root = l;
+        }
+      }
+    }
+    Vector<int> order = {root};
+    Vector<int> parent_of(nl, -1);
+    Vector<bool> seen(nl, false);
+    seen[root] = true;
+    for (int i = 0; i < order.size(); i++) {
+      const int u = order[i];
+      Vector<int> next(adj[u].as_span());
+      std::stable_sort(next.begin(), next.end(), [&](const int a, const int b) {
+        return vol[a] > vol[b];
+      });
+      for (const int v : next) {
+        if (!seen[v]) {
+          seen[v] = true;
+          parent_of[v] = u;
+          order.append(v);
+        }
+      }
+    }
+    for (const int l : order) {
+      const Span<float3> X = pos[l];
+      const int p = parent_of[l];
+      float3 head, direction;
+      float ext;
+      if (p < 0) {
+        head = float3(cen[l].x, cen[l].y, zlow[l]);
+        float top = -1e30f;
+        for (const float3 &x : X) {
+          top = std::max(top, x.z);
+        }
+        direction = float3(0, 0, 1);
+        ext = top - zlow[l];
+      }
+      else {
+        head = contact_point(pos[p], X, diag);
+        float3 d = cen[l] - head;
+        /* The contact is at the middle of the part: use its longest axis, pointing away from the
+         * parent. */
+        if (math::length(d) < 0.02f * diag) {
+          double m[3][3] = {};
+          for (const float3 &x : X) {
+            const double3 q = double3(x) - double3(cen[l]);
+            for (int i = 0; i < 3; i++) {
+              for (int j = 0; j < 3; j++) {
+                m[i][j] += q[i] * q[j];
+              }
+            }
+          }
+          d = float3(principal_axis(m));
+          if (math::dot(d, cen[l] - cen[p]) < 0.0f) {
+            d = -d;
+          }
+        }
+        direction = d / std::max(math::length(d), 1e-12f);
+        ext = 0.0f;
+        for (const float3 &x : X) {
+          ext = std::max(ext, math::dot(x - head, direction));
+        }
+      }
+      ext = std::max(ext, 0.03f * diag);
+      const float3 tail = head + direction * ext;
+      double sq = 0.0;
+      for (const float3 &x : X) {
+        const float3 q = x - head;
+        const float3 perp = q - direction * math::dot(q, direction);
+        sq += math::dot(perp, perp);
+      }
+      const float rad = std::max(float(std::sqrt(sq / double(std::max<int>(X.size(), 1)))) * 0.5f, 1e-4f);
+      bone_of[l] = rig.bones.size();
+      PieceBone bone;
+      bone.head = head;
+      bone.tail = tail;
+      bone.radius = rad;
+      bone.parent = p >= 0 ? bone_of[p] : (multi ? 0 : -1);
+      bone.shell = labels[l];
+      rig.bones.append(bone);
+    }
+  }
+  rig.vertex_bone.resize(nv, -1);
+  for (const int l : IndexRange(nl)) {
+    for (const int v : verts[l]) {
+      rig.vertex_bone[v] = bone_of[l];
+    }
+  }
+  /* Vertices of shells outside the groups (or unused): the nearest bone's capsule. */
+  Vector<int> left;
+  for (const int v : IndexRange(nv)) {
+    if (rig.vertex_bone[v] < 0) {
+      left.append(v);
+    }
+  }
+  if (!left.is_empty()) {
+    Vector<WeightBone> capsules;
+    Vector<int> capsule_bone;
+    for (const int i : rig.bones.index_range()) {
+      /* The extra root bone is a marker, not a part; it only counts when it is all there is. */
+      if (rig.bones[i].shell < 0 && rig.bones.size() > 1) {
+        continue;
+      }
+      WeightBone w;
+      w.head = rig.bones[i].head;
+      w.tail = rig.bones[i].tail;
+      w.radius_head = w.radius_tail = rig.bones[i].radius;
+      capsules.append(w);
+      capsule_bone.append(i);
+    }
+    Array<float3> points(left.size());
+    for (const int k : left.index_range()) {
+      points[k] = mesh.positions[left[k]];
+    }
+    const Array<int> nearest = nearest_bones(points, capsules);
+    for (const int k : left.index_range()) {
+      rig.vertex_bone[left[k]] = capsule_bone[nearest[k]];
+    }
+  }
+  int contacts = 0;
+  for (const Vector<int> &a : adj) {
+    contacts += a.size();
+  }
+  rig.contacts = contacts / 2;
+  rig.groups = comps.size();
+  return rig;
+}
+
+}  // namespace blender::ed::armature::from_mesh
