@@ -766,11 +766,17 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - the summary goes to the window manager's report list (status bar) and not to the
    * operator's: the window manager logs every finished operator's reports to the console, which
    * flooded it with one line per redo panel change. The banner shows it in the status bar. */
+  /* The summary also names the method that ran, in the words of the Shape option, so a result
+   * such as one stiff bone per part explains itself and the user knows which option to change. */
+  const char *built_as = (rig.method == "PIECES") ? "Built as separate rigid pieces" :
+                         (rig.method == "BLOB")   ? "Built from the volume (Blob)" :
+                                                    "Built from the centre line (Limbs and Sheets)";
   BKE_reportf(CTX_wm_reports(C),
               RPT_INFO,
-              "Armature from Mesh: %d bones, %.1f s. %s",
+              "Armature from Mesh: %d bones, %.1f s. %s. %s",
               int(rig.bones.size()),
               now_seconds() - t_start,
+              built_as,
               rig.symmetry_message.c_str());
   WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;

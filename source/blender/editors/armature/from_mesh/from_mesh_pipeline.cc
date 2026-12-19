@@ -523,7 +523,7 @@ static RigResult analyse_once(const AnalysisInput &in,
       R.vertex_bone = rig.vertex_bone;
       R.method = "PIECES";
       R.symmetric = false;
-      R.symmetry_message = "Separate pieces";
+      R.symmetry_message = "One bone per piece";
       R.chains = rig.bones.size();
       R.timing.append({"pieces", now_seconds() - t0});
       return R;

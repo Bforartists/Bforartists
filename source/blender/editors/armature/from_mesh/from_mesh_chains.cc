@@ -68,6 +68,27 @@ constexpr float EVEN_BRANCH_MIN = 0.5f;
 /** Auto: a chain that bends in at most this many places keeps its joints at the bends. */
 constexpr int SPACING_FOLLOW_MAX_BENDS = 2;
 
+/**
+ * Joints at the thinnest place (BFA - the real-mesh benchmark): an evenly spaced joint is moved
+ * to a waist of the chain's radius profile when there is one near it. A knee, an elbow, a wrist
+ * and an ankle are the thinnest places of a limb between two bulges (thigh and calf, upper arm
+ * and forearm); even spacing put joints 2 to 3 local radii beside them on all four real bodies of
+ * the benchmark, so a posed knee bent the thigh or the shin instead of the knee. The joint may
+ * move at most #WAIST_REACH of its bone length (the neighbours stay at least 0.3 bone lengths
+ * away), and only to a minimum inside that reach (not to its edge) whose radius is smaller by at
+ * least #WAIST_RISE than the largest radius one bone length to both sides. Values: reach and
+ * window follow from "keep the bone lengths within 0.65 to 1.35 of the even ones" (the reach was
+ * first 0.35 and missed the knee of the female body, which lies at 0.34 of a bone length from
+ * the even joint); the rise of 4 % was chosen on the tune set of the benchmark: 8 % found the
+ * knee of two of four bodies, 4 % of four of four and the elbow of two, and moved the joints of
+ * the scripted shapes by at most 0.2 of their size (mushroom, whose two bones are long), mostly
+ * under 0.06, without a visible change in the pictures checked.
+ */
+constexpr float WAIST_REACH = 0.5f;
+constexpr float WAIST_RISE = 0.04f;
+/** Half width of the box filter that smooths the radius profile, in bone lengths. */
+constexpr float WAIST_SMOOTH = 0.12f;
+
 constexpr int PALM_MIN_KIDS = 3;
 constexpr float PALM_FLAT = 0.35f;
 constexpr float PALM_FAN_DEG = 125.0f;
@@ -461,24 +482,129 @@ static void arc_point(Span<float3> P,
   r_r = Rn[k] + (Rn[k + 1] - Rn[k]) * f;
 }
 
-/** Joints: the anchors, and between two anchors counts[k] bones of equal arc length. */
+/** Radius of the chain at arc length u (linear between the nodes). */
+static float radius_at(Span<float> Rn, Span<float> s, const float u)
+{
+  const int k = std::min(std::max(int(std::upper_bound(s.begin(), s.end(), u) - s.begin()) - 1, 0),
+                         int(s.size()) - 2);
+  const float seg = s[k + 1] - s[k];
+  const float f = seg <= 1e-15f ? 0.0f : std::min(1.0f, std::max(0.0f, (u - s[k]) / seg));
+  return Rn[k] + (Rn[k + 1] - Rn[k]) * f;
+}
+
+/** Radius profile smoothed over +-WAIST_SMOOTH x h. */
+static float smooth_radius_at(Span<float> Rn, Span<float> s, const float u, const float h)
+{
+  const float L = s.last();
+  float sum = 0.0f;
+  for (int i = -2; i <= 2; i++) {
+    const float uu = std::min(std::max(u + WAIST_SMOOTH * h * float(i) / 2.0f, 0.0f), L);
+    sum += radius_at(Rn, s, uu);
+  }
+  return sum / 5.0f;
+}
+
+/**
+ * The arc length near `u` of the thinnest place between two thicker ones (see #WAIST_REACH), or
+ * `u` itself when there is none. `h` is the bone length, `lo` and `hi` bound the result.
+ */
+static float waist_near(
+    Span<float> Rn, Span<float> s, const float u, const float h, const float lo, const float hi)
+{
+  /* TEMPORARY test hook (review 4): AFM_TEST_NO_WAIST switches the rule off, so that one build
+   * gives the before and after rigs. Remove before the pull request. */
+  static const bool waist_off = std::getenv("AFM_TEST_NO_WAIST") != nullptr;
+  if (waist_off) {
+    return u;
+  }
+  constexpr int STEPS = 14;
+  const float L = s.last();
+  float best_u = u, best_r = 1e30f;
+  int best_i = -1;
+  for (int i = 0; i <= STEPS; i++) {
+    const float uu = std::min(
+        std::max(u + (2.0f * float(i) / float(STEPS) - 1.0f) * WAIST_REACH * h, lo), hi);
+    const float r = smooth_radius_at(Rn, s, uu, h);
+    if (r < best_r) {
+      best_r = r;
+      best_u = uu;
+      best_i = i;
+    }
+  }
+  if (best_i <= 0 || best_i >= STEPS) {
+    return u; /* the minimum is at the edge of the reach: no waist here */
+  }
+  float max_left = 0.0f, max_right = 0.0f;
+  for (int i = 0; i <= 8; i++) {
+    const float f = float(i) / 8.0f;
+    max_left = std::max(max_left, smooth_radius_at(Rn, s, std::max(best_u - f * h, 0.0f), h));
+    max_right = std::max(max_right, smooth_radius_at(Rn, s, std::min(best_u + f * h, L), h));
+  }
+  if (std::min(max_left, max_right) < (1.0f + WAIST_RISE) * best_r) {
+    return u;
+  }
+  return best_u;
+}
+
+/**
+ * Joints: the anchors, and between two anchors counts[k] bones of equal arc length. `branch_u`:
+ * arc lengths of side branches that hang on the nearest joint instead of being an anchor; the
+ * waist move must not change which joint that is: the nearest joint keeps its even place, every
+ * other joint stays farther from the branch than it.
+ */
 static void place_even(Span<float3> P,
                        Span<float> Rn,
                        Span<int> nodes,
                        Span<float> s,
                        Span<int> anchors,
                        Span<int> counts,
-                       Chain &ch)
+                       Chain &ch,
+                       Span<float> branch_u = {})
 {
+  /* TEMPORARY test hook (review 4): AFM_TEST_NO_PIN lets branch joints move to waists again. */
+  static const bool pin_off = std::getenv("AFM_TEST_NO_PIN") != nullptr;
   ch.pts = {P[anchors[0]]};
   ch.rad = {Rn[anchors[0]]};
   ch.jn = {nodes[anchors[0]]};
   for (int k = 0; k + 1 < anchors.size(); k++) {
     const int a = anchors[k], b = anchors[k + 1], n = counts[k];
+    const float h = (s[b] - s[a]) / float(n);
+    /* A side branch hangs on the joint nearest to it (see #EVEN_BRANCH_SNAP). Moved to a waist,
+     * that joint or a neighbour coming closer would hang the branch on another bone (measured
+     * without this: the tentacles of the squid moved from the root to the next bone, three
+     * branches of the trees and one of the flower changed their parent bone). */
+    Vector<bool> pinned(n + 1, false);
+    Vector<float> lo_bound(n + 1, -1e30f), hi_bound(n + 1, 1e30f);
+    for (const float bu : branch_u) {
+      if (pin_off || !(bu > s[a] && bu < s[b] && h > 0.0f)) {
+        continue;
+      }
+      const int near = std::min(std::max(int(std::nearbyint((bu - s[a]) / h)), 0), n);
+      const float d = std::abs(bu - (s[a] + h * float(near)));
+      pinned[near] = true;
+      for (int i = 1; i < n; i++) {
+        if (i > near) {
+          lo_bound[i] = std::max(lo_bound[i], bu + d);
+        }
+        else if (i < near) {
+          hi_bound[i] = std::min(hi_bound[i], bu - d);
+        }
+      }
+    }
+    float prev_u = s[a];
     for (int i = 1; i < n; i++) {
       float3 p;
       float r;
-      arc_point(P, Rn, s, a, b, s[a] + (s[b] - s[a]) * float(i) / float(n), p, r);
+      float u = s[a] + h * float(i);
+      /* BFA - joints at the thinnest place near the even position (see #WAIST_REACH); the
+       * neighbours stay at least 0.3 bone lengths away. */
+      const float lo = std::max(prev_u + 0.3f * h, lo_bound[i]);
+      const float hi = std::min(s[b] - 0.3f * h, hi_bound[i]);
+      if (!pinned[i] && lo <= u && u <= hi) {
+        u = waist_near(Rn, s, u, h, lo, hi);
+      }
+      prev_u = u;
+      arc_point(P, Rn, s, a, b, u, p, r);
       ch.pts.append(p);
       ch.rad.append(r);
       ch.jn.append(-1);
@@ -535,16 +661,22 @@ static void even_joints(Chain &ch,
   }
   const float h = L / float(std::max(n, 1));
   Vector<int> anchors = {0};
+  /* BFA - branches that hang on an even joint, see #place_even. */
+  Vector<float> branch_u;
   for (const int i : branch_idx) {
     if (prm.branch_snap > 0.0f) {
       /* Compromise: close to an even joint, the branch hangs on that joint. */
       const float k = std::nearbyint(s[i] / std::max(h, 1e-12f));
       if (std::abs(s[i] - k * h) <= prm.branch_snap * h) {
+        branch_u.append(s[i]);
         continue;
       }
     }
     if (s[i] - s[anchors.last()] >= EVEN_BRANCH_MIN * h && s[last] - s[i] >= EVEN_BRANCH_MIN * h) {
       anchors.append(i);
+    }
+    else {
+      branch_u.append(s[i]);
     }
   }
   anchors.append(last);
@@ -562,7 +694,7 @@ static void even_joints(Chain &ch,
     }
     counts[best]++;
   }
-  place_even(P, Rn, nodes, s, anchors, counts, ch);
+  place_even(P, Rn, nodes, s, anchors, counts, ch, branch_u);
   ch.even = true;
 }
 

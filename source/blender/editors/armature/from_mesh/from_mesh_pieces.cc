@@ -28,6 +28,8 @@
  * - Root: the one shell that stands on the ground (within 1 % of the size of the lowest point);
  *   when several do (four chair legs) the shell that touches most others (the seat).
  * - At most #MAX_SHELLS shells; a shape with more is left to the centre-line methods.
+ * - Auto only: not an assembly when one shell has most of the area (#DOMINANT_SHELL_SHARE) or
+ *   when every other shell sinks into the core shell or covers it (#ATTACH_INSIDE): one body.
  *
  * Differences to Python: names are not made here (part 2 owns names); the root choice has only the
  * LOWEST mode (the cursor and thickest modes belong to the operator options of part 2); the
@@ -36,6 +38,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <limits>
 #include <memory>
 
@@ -60,6 +63,35 @@ constexpr float TOUCH_EPS = 0.005f;
  * far legs 1.25 and more; overlap-only testing left four of six chair parts and the hand loose.
  */
 constexpr float GAP_THIN = 0.35f;
+/**
+ * BFA - real-mesh benchmark: a character with eyes (and teeth) is not an assembly. When one shell
+ * has at least this share of the whole surface area, the other shells are accessories of an
+ * organic body and the centre-line methods rig the whole selection; Auto no longer makes a rigid
+ * statue of three bones from a body and two eye balls. Measured on the benchmark file: bodies
+ * with eyes 0.99 to 1.00, heads with eyes 0.90 and 0.99; the scripted assemblies (chair, lamp,
+ * robot arm) have 0.41 to 0.49. "Separate Pieces" (forced) is not affected.
+ */
+constexpr float DOMINANT_SHELL_SHARE = 0.85f;
+/**
+ * BFA - review 4 of the real-mesh benchmark: one body made of several shells. A creature or a
+ * dressed character is often modelled as touching shells (wings, tail, eyes and teeth sunk into
+ * the body; shirt, trousers, shoes and hair lying on it as a layer), and Auto made a rigid statue
+ * of them (dragon 9 bones, bird 4, the heavy biped with clothes 6, where the body has only a third
+ * of the area). The parts of a mechanical assembly only touch: they neither sink into the core
+ * nor cover it. A shell counts as a part of the body when, of its vertices measured against the
+ * core shell (the one with the largest volume):
+ * - at least #ATTACH_INSIDE lie inside the core, deeper than #ATTACH_DEPTH of the part's
+ *   thinnest box side. Measured: wings, tails, legs and eyes of the test creatures 0.09 to 0.58;
+ *   clothes 0.00 to 0.01; every part of the chair, the desk lamp and the robot arm 0.00;
+ * - or at least #ATTACH_LAYER lie on or just outside the core (within half the part's thinnest
+ *   box side): clothes 0.99 to 1.00; chair parts 0.50, desk lamp parts at most 0.69.
+ * When every shell is a part of the body, the selection is not an assembly.
+ */
+constexpr float ATTACH_INSIDE = 0.04f;
+constexpr float ATTACH_DEPTH = 0.02f;
+constexpr float ATTACH_LAYER = 0.9f;
+/** At most this many vertices of a part are measured (evenly spaced). */
+constexpr int ATTACH_SAMPLES = 2000;
 
 /** Groups of labels connected by pairs, biggest first (ties keep the order of the first label). */
 static Vector<Vector<int>> components(Span<int> labels, Span<int2> pairs)
@@ -119,7 +151,8 @@ static double3 principal_axis(double m[3][3])
           continue;
         }
         const double theta = (m[q][q] - m[p][p]) / (2.0 * m[p][q]);
-        const double t = (theta >= 0 ? 1.0 : -1.0) / (std::abs(theta) + std::sqrt(theta * theta + 1));
+        const double t = (theta >= 0 ? 1.0 : -1.0) /
+                         (std::abs(theta) + std::sqrt(theta * theta + 1));
         const double c = 1.0 / std::sqrt(t * t + 1), s = t * c;
         for (int k = 0; k < 3; k++) {
           const double kp = m[k][p], kq = m[k][q];
@@ -181,6 +214,82 @@ static float3 contact_point(Span<float3> Va, Span<float3> Vb, const float diag)
   return float3(sum / double(std::max(count, 1)));
 }
 
+/**
+ * True when every shell other than the core (largest volume) sinks into the core or lies on it as
+ * a layer: one body with parts, not an assembly (see #ATTACH_INSIDE).
+ */
+static bool parts_attached_to_core(const TriMeshRef &mesh, Span<int> face_label, Span<int> labels)
+{
+  const int n = labels.size();
+  auto index_of = [&](const int l) {
+    return int(std::lower_bound(labels.begin(), labels.end(), l) - labels.begin());
+  };
+  Vector<double> volume(n, 0.0);
+  Vector<Vector<int>> tris_of(n);
+  Vector<int> vert_shell(mesh.positions.size(), -1);
+  for (const int f : mesh.tris.index_range()) {
+    const int l = index_of(face_label[f]);
+    const int3 &t = mesh.tris[f];
+    tris_of[l].append(f);
+    volume[l] += double(math::dot(mesh.positions[t[0]],
+                                  math::cross(mesh.positions[t[1]], mesh.positions[t[2]]))) /
+                 6.0;
+    for (int k = 0; k < 3; k++) {
+      vert_shell[t[k]] = l;
+    }
+  }
+  int core = 0;
+  for (int l = 1; l < n; l++) {
+    if (std::abs(volume[l]) > std::abs(volume[core])) {
+      core = l;
+    }
+  }
+  Vector<Vector<int>> verts_of(n);
+  for (const int v : vert_shell.index_range()) {
+    if (vert_shell[v] >= 0) {
+      verts_of[vert_shell[v]].append(v);
+    }
+  }
+  const SurfaceBVH bvh(mesh.positions, mesh.tris, tris_of[core]);
+  for (int l = 0; l < n; l++) {
+    if (l == core || verts_of[l].is_empty()) {
+      continue;
+    }
+    float3 lo = mesh.positions[verts_of[l][0]], hi = lo;
+    for (const int v : verts_of[l]) {
+      lo = math::min(lo, mesh.positions[v]);
+      hi = math::max(hi, mesh.positions[v]);
+    }
+    const float3 side = hi - lo;
+    const float thin = std::max(std::min({side.x, side.y, side.z}), 1e-9f);
+    const int stride = std::max(1, int(verts_of[l].size()) / ATTACH_SAMPLES);
+    int count = 0, inside = 0, layer = 0;
+    for (int i = 0; i < verts_of[l].size(); i += stride) {
+      const float3 &q = mesh.positions[verts_of[l][i]];
+      const SurfaceBVH::Nearest hit = bvh.nearest(q);
+      if (hit.tri < 0) {
+        continue;
+      }
+      count++;
+      const int3 &t = mesh.tris[hit.tri];
+      const float3 normal = math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                        mesh.positions[t[2]] - mesh.positions[t[0]]);
+      if (math::dot(q - hit.point, normal) < 0.0f && hit.distance > ATTACH_DEPTH * thin) {
+        inside++;
+      }
+      else if (hit.distance <= 0.5f * thin) {
+        layer++;
+      }
+    }
+    if (count == 0 || (float(inside) < ATTACH_INSIDE * float(count) &&
+                       float(layer) < ATTACH_LAYER * float(count)))
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
 }  // namespace
 
 bool detect_assembly(const TriMeshRef &mesh,
@@ -198,6 +307,31 @@ bool detect_assembly(const TriMeshRef &mesh,
     return false;
   }
   as.labels = labels;
+  /* TEMPORARY test hook (review 4): AFM_TEST_NO_DOMINANT switches the dominant shell rule off. */
+  if (!forced && std::getenv("AFM_TEST_NO_DOMINANT") == nullptr) {
+    Vector<double> area(labels.size(), 0.0);
+    double total = 0.0;
+    for (const int f : mesh.tris.index_range()) {
+      const int3 &t = mesh.tris[f];
+      const double a = 0.5 * double(math::length(
+                                 math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                             mesh.positions[t[2]] - mesh.positions[t[0]])));
+      area[int(std::lower_bound(labels.begin(), labels.end(), as.face_label[f]) -
+               labels.begin())] += a;
+      total += a;
+    }
+    if (total > 0.0 &&
+        *std::max_element(area.begin(), area.end()) >= double(DOMINANT_SHELL_SHARE) * total)
+    {
+      return false;
+    }
+    /* TEMPORARY test hook (review 4): AFM_TEST_NO_ATTACH switches the next rule off. */
+    if (std::getenv("AFM_TEST_NO_ATTACH") == nullptr &&
+        parts_attached_to_core(mesh, as.face_label, labels))
+    {
+      return false;
+    }
+  }
   auto label_index = [&](const int l) {
     return int(std::lower_bound(labels.begin(), labels.end(), l) - labels.begin());
   };
@@ -409,9 +543,8 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
     for (int i = 0; i < order.size(); i++) {
       const int u = order[i];
       Vector<int> next(adj[u].as_span());
-      std::stable_sort(next.begin(), next.end(), [&](const int a, const int b) {
-        return vol[a] > vol[b];
-      });
+      std::stable_sort(
+          next.begin(), next.end(), [&](const int a, const int b) { return vol[a] > vol[b]; });
       for (const int v : next) {
         if (!seen[v]) {
           seen[v] = true;
@@ -468,7 +601,8 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
         const float3 perp = q - direction * math::dot(q, direction);
         sq += math::dot(perp, perp);
       }
-      const float rad = std::max(float(std::sqrt(sq / double(std::max<int>(X.size(), 1)))) * 0.5f, 1e-4f);
+      const float rad = std::max(float(std::sqrt(sq / double(std::max<int>(X.size(), 1)))) * 0.5f,
+                                 1e-4f);
       bone_of[l] = rig.bones.size();
       PieceBone bone;
       bone.head = head;
