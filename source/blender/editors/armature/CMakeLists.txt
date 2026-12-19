@@ -40,10 +40,14 @@ set(SRC
   from_mesh/from_mesh_bvh.cc
   from_mesh/from_mesh_contract.cc
   from_mesh/from_mesh_gather.cc
+  from_mesh/from_mesh_chains.cc
   from_mesh/from_mesh_graph.cc
   from_mesh/from_mesh_intern.hh
   from_mesh/from_mesh_pieces.cc
-  from_mesh/from_mesh_plain.cc
+  from_mesh/from_mesh_pipeline.cc
+  from_mesh/from_mesh_rig.hh
+  from_mesh/from_mesh_symmetry.cc
+  from_mesh/from_mesh_tree.cc
   from_mesh/from_mesh_voxel.cc
   from_mesh/from_mesh_weights.cc
 

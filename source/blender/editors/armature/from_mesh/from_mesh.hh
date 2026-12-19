@@ -266,6 +266,23 @@ struct Graph {
   /** Nearest triangle per node (set by #inside_radii), -1 = unknown. */
   Vector<int> face;
   Vector<Vector<int>> adj;
+  /**
+   * Symmetric centre line only (see #symmetrize_graph): mirror partner of every node (a node on
+   * the plane is its own partner), the nodes of the half the tree is grown on plus the plane
+   * nodes, and the plane nodes. Empty on a plain graph; nodes added later are in none of them.
+   */
+  Vector<int> partner;
+  Vector<bool> primary;
+  Vector<bool> on_plane;
+
+  bool is_primary(const int i) const
+  {
+    return i < primary.size() && primary[i];
+  }
+  bool is_on_plane(const int i) const
+  {
+    return i < on_plane.size() && on_plane[i];
+  }
 
   int size() const
   {
@@ -459,6 +476,14 @@ struct BoneSpec {
   /** The head is the parent's tail. Off for limbs that start at the surface of the body. */
   bool connect = false;
   BoneGroup group = BoneGroup::Main;
+  /**
+   * For the weights: bones with the same joint id blend there (-1: joints are found by equal
+   * positions). `weight_radius_head` is the radius of the capsule at the head, the first bone of a
+   * limb starts with the limb's own thickness, not the parent's (Python `rh_w`); 0 = radius_head.
+   */
+  int joint_head = -1;
+  int joint_tail = -1;
+  float weight_radius_head = 0.0f;
 };
 
 struct BuildParams {
@@ -477,27 +502,6 @@ Object *build_armature_object(Main &bmain,
                               const float4x4 &object_to_world,
                               Span<BoneSpec> bones,
                               const BuildParams &params);
-
-/** \} */
-
-/* -------------------------------------------------------------------- */
-/** \name Whole pipeline of the first plain operator
- * \{ */
-
-/** Result of the first plain pipeline (contraction only, placeholder chain split). */
-struct PlainRig {
-  Vector<BoneSpec> bones;
-  Graph graph;
-  Vector<NamedValue> timing;
-  Vector<NamedValue> info;
-  bool finished = true;
-};
-
-/**
- * Gather -> contraction -> graph clean-up -> chain split into straight runs. The split is a
- * PLACEHOLDER for part 2 (hubs, junction placing, spacing, names and symmetry are not here yet).
- */
-PlainRig make_plain_rig(const TriMeshRef &mesh, float detail, ProgressFn progress = {});
 
 /** \} */
 

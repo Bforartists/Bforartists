@@ -39,6 +39,7 @@
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
+#include "from_mesh_rig.hh"
 
 namespace blender {
 
@@ -52,6 +53,7 @@ enum class TestStep {
   Graph = 2,
   Pieces = 3,
   Weights = 4,
+  Rig = 5,
 };
 
 static void write_named(std::FILE *f, const char *key, Span<NamedValue> values)
@@ -225,7 +227,12 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
       break;
     }
     case TestStep::Weights: {
-      const PlainRig rig = make_plain_rig(mesh, detail);
+      RigOptions ro;
+      ro.detail = detail;
+      AnalysisInput ai;
+      ai.mesh = mesh;
+      ai.object_offsets = gm.object_offsets;
+      const RigResult rig = analyse_rig(ai, ro, {});
       /* Joints: bones that start or end at the same place share a joint (as the operator does). */
       Vector<float3> joints;
       auto joint_id = [&](const float3 &p) {
@@ -298,6 +305,90 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
       std::fprintf(f, "], \"seconds_smooth\": %.6f, \"seconds_rigid\": %.6f}\n", t_smooth, t_rigid);
       break;
     }
+    case TestStep::Rig: {
+      RigOptions ro;
+      ro.shape = Shape(RNA_int_get(op->ptr, "shape"));
+      ro.detail = detail;
+      ro.spacing = Spacing(RNA_int_get(op->ptr, "spacing"));
+      ro.variation = RNA_int_get(op->ptr, "variation");
+      ro.symmetry = RNA_boolean_get(op->ptr, "symmetry");
+      ro.branch_snap = RNA_float_get(op->ptr, "branch_snap");
+      Vector<std::string> names;
+      for (const Object *ob : meshes) {
+        names.append(ob->id.name + 2);
+      }
+      AnalysisInput ai;
+      ai.mesh = mesh;
+      ai.object_offsets = gm.object_offsets;
+      ai.object_names = names;
+      ai.single_object = meshes.size() == 1;
+      if (ai.single_object) {
+        const float4x4 m = meshes[0]->object_to_world();
+        ai.local_x = math::normalize(float3(m.x_axis()));
+        ai.object_origin = m.location();
+      }
+      CentreLine raw;
+      char raw_path[1024];
+      RNA_string_get(op->ptr, "raw_path", raw_path);
+      if (raw_path[0] != '\0') {
+        std::FILE *rf = std::fopen(raw_path, "rb");
+        if (rf != nullptr) {
+          char method[16] = {};
+          float voxel = 0.0f;
+          int nn = 0, ne = 0;
+          if (std::fscanf(rf, "%15s %f %d %d", method, &voxel, &nn, &ne) == 4) {
+            for (int i = 0; i < nn; i++) {
+              float x, y, z, r;
+              if (std::fscanf(rf, "%f %f %f %f", &x, &y, &z, &r) == 4) {
+                raw.positions.append(float3(x, y, z));
+                raw.radii.append(r);
+              }
+            }
+            for (int i = 0; i < ne; i++) {
+              int a, b;
+              if (std::fscanf(rf, "%d %d", &a, &b) == 2) {
+                raw.edges.append(int2(a, b));
+              }
+            }
+            ai.raw_line = &raw;
+            ai.raw_method = method;
+            ai.raw_voxel_size = voxel;
+          }
+          std::fclose(rf);
+        }
+      }
+      const RigResult rig = analyse_rig(ai, ro, {});
+      std::fprintf(f,
+                   "{\"method\": \"%s\", \"symmetric\": %s, \"message\": \"%s\", \"chains\": %d, "
+                   "\"seconds\": %.6f, ",
+                   rig.method.c_str(),
+                   rig.symmetric ? "true" : "false",
+                   rig.symmetry_message.c_str(),
+                   rig.chains,
+                   now_seconds() - t_start);
+      write_named(f, "timing", rig.timing);
+      std::fprintf(f, ", \"bones\": [");
+      for (const int i : rig.bones.index_range()) {
+        const BoneSpec &b = rig.bones[i];
+        std::fprintf(f,
+                     "%s[\"%s\", %.7g, %.7g, %.7g, %.7g, %.7g, %.7g, %.7g, %.7g, %d, %d, %d]",
+                     i ? ", " : "",
+                     b.name.c_str(),
+                     b.head.x,
+                     b.head.y,
+                     b.head.z,
+                     b.tail.x,
+                     b.tail.y,
+                     b.tail.z,
+                     b.radius_head,
+                     b.radius_tail,
+                     b.parent,
+                     int(b.connect),
+                     int(b.group));
+      }
+      std::fprintf(f, "]}\n");
+      break;
+    }
   }
   std::fclose(f);
   return OPERATOR_FINISHED;
@@ -320,6 +411,7 @@ void OBJECT_OT_armature_from_mesh_port_test(wmOperatorType *ot)
       {int(TestStep::Graph), "GRAPH", 0, "Graph clean-up", ""},
       {int(TestStep::Pieces), "PIECES", 0, "Assembly of pieces", ""},
       {int(TestStep::Weights), "WEIGHTS", 0, "Weights", ""},
+      {int(TestStep::Rig), "RIG", 0, "Whole rig analysis", ""},
   };
   rna::StructBuilder srna = ot->srna;
   srna.add_enum("step").label("Step").description("Step to run").items(step_items).default_value(
@@ -342,6 +434,12 @@ void OBJECT_OT_armature_from_mesh_port_test(wmOperatorType *ot)
       .range(-180.0f, 180.0f);
   srna.add_float("cg_tolerance").label("CG Tolerance").description("CONTRACT: conjugate gradient stop value").default_value(1e-5f).range(0.0f, 1.0f);
   srna.add_int("cg_iterations").label("CG Iterations").description("CONTRACT: conjugate gradient iterations per step").default_value(60).range(1, 100000);
+  srna.add_int("shape").label("Shape").description("RIG: 0 auto 1 limbs 2 blob 3 pieces").default_value(0).range(0, 3);
+  srna.add_int("spacing").label("Spacing").description("RIG: 0 auto 1 even 2 follow").default_value(0).range(0, 2);
+  srna.add_int("variation").label("Variation").description("RIG: variation number").default_value(0).range(0, 100000);
+  srna.add_bool("symmetry").label("Symmetry").description("RIG: mirror plane").default_value(true);
+  srna.add_float("branch_snap").label("Branch Snap").description("RIG: spacing compromise").default_value(EVEN_BRANCH_SNAP).range(0.0f, 1.0f);
+  srna.add_string("raw_path", PROP_FILEPATH).label("Raw").description("RIG: centre line of the Python reference to use").maxlength(1024);
   srna.add_float("growth_factor")
       .label("Growth Factor")
       .description("CONTRACT: multiplies the contraction growth")

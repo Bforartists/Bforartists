@@ -1,0 +1,334 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301), part 2: the rules that turn a centre line into a rig.
+ * Declarations of the files `from_mesh_symmetry.cc`, `from_mesh_tree.cc`, `from_mesh_chains.cc`
+ * and `from_mesh_pipeline.cc`. Everything is plain data (no context, no window manager): the
+ * only scene access of the whole tool stays in `from_mesh_gather.cc` and `from_mesh_build.cc`.
+ *
+ * Python reference (round 3 after the review, `code_patched/bfa_quick_rig`): `symmetry.py`,
+ * `graph.py` (hubs, roots, trees, through child, junction placing, method choice, variation),
+ * `chains.py` (chains, joints, spacing, palm, pairs, roles, names, bones) and `pipeline.py`.
+ * The specification is `PORT_SPEC.md` of the review; where it and the code differ, the code was
+ * ported and the difference is named in `port/PORT_NOTES.md`.
+ *
+ * Invariants:
+ * - World space in and out. Inside the pipeline a symmetric shape lives in a frame turned about Z
+ *   so that its mirror plane is `x = d` (#Frame); bones are turned back at the end.
+ * - Nothing here depends on the number of threads or on hash order.
+ */
+
+#pragma once
+
+#include <array>
+#include <map>
+#include <optional>
+#include <string>
+
+#include "from_mesh.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+/* -------------------------------------------------------------------- */
+/** \name Options and result of the whole analysis
+ * \{ */
+
+enum class Shape : int { Auto = 0, Limbs = 1, Blob = 2, Pieces = 3 };
+enum class Spacing : int { Auto = 0, Even = 1, Follow = 2 };
+enum class RootMode : int { Lowest = 0, Thickest = 1, Cursor = 2 };
+
+/**
+ * How close to an even joint a side branch has to be to hang on it (share of the even bone
+ * length). Decided 2026-12-18 as a compromise between an even spine and a pose without stretch:
+ * the review's rule forced a joint at every branch (uneven spine), pure even spacing stretched the
+ * mesh at the base of branches that hang from the middle of a bone. 0 = the review's rule.
+ */
+constexpr float EVEN_BRANCH_SNAP = 0.25f;
+
+struct RigOptions {
+  Shape shape = Shape::Auto;
+  float detail = 0.6f;
+  /** 0 = Auto: a bone count per chain from its length. Else one bone per this many mean radii. */
+  float bone_length = 0.0f;
+  int max_bones = 400;
+  /** Douglas-Peucker tolerance in local radii. */
+  float straighten = 1.0f;
+  Spacing spacing = Spacing::Auto;
+  RootMode root = RootMode::Lowest;
+  bool symmetry = true;
+  int variation = 0;
+  /** Part 2 decision, see #EVEN_BRANCH_SNAP. Test hook: the operator can override it (TEMPORARY).
+   */
+  float branch_snap = EVEN_BRANCH_SNAP;
+  bool palm = true;
+  /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
+  float symmetry_tolerance = 0.012f;
+};
+
+/** What the analysis needs to know about the selected objects. */
+struct AnalysisInput {
+  TriMeshRef mesh;
+  /** First vertex of every object and the total at the end, and the object names (piece bones). */
+  Span<int> object_offsets;
+  Span<std::string> object_names;
+  /** Only when exactly one mesh object is selected: its local X axis and origin (plane candidate).
+   */
+  bool single_object = false;
+  float3 local_x = float3(1.0f, 0.0f, 0.0f);
+  float3 object_origin = float3(0.0f);
+  bool has_cursor = false;
+  float3 cursor = float3(0.0f);
+  /**
+   * TEMPORARY test hook: a centre line computed elsewhere (the Python reference), so that the
+   * rules can be compared without the differences of the centre-line methods. `raw_method` is
+   * "LIMBS" or "BLOB".
+   */
+  const CentreLine *raw_line = nullptr;
+  std::string raw_method;
+  float raw_voxel_size = 0.0f;
+};
+
+/** Result of #analyse_rig. `bones` has parents before children, in world space. */
+struct RigResult {
+  Vector<BoneSpec> bones;
+  /** Only for assemblies of rigid parts: bone index per vertex of the gathered mesh, else empty.
+   */
+  Vector<int> vertex_bone;
+  /** "AUTO" picks are reported as the method that ran: "LIMBS", "BLOB" or "PIECES". */
+  std::string method;
+  bool symmetric = false;
+  /** Message shown to the user (symmetry status). */
+  std::string symmetry_message;
+  /** Mirror plane of a symmetric rig, world space: normal (horizontal, unit) and offset. */
+  float3 plane_normal = float3(1.0f, 0.0f, 0.0f);
+  float plane_d = 0.0f;
+  int chains = 0;
+  /** False when the progress callback stopped the run. */
+  bool finished = true;
+  Vector<NamedValue> timing;
+  Vector<NamedValue> info;
+};
+
+/** Boundary edges exist: an open mesh (trousers, a boot). */
+bool has_boundary_edges(const TriMeshRef &mesh);
+
+/**
+ * The whole analysis: assembly check, mirror plane, centre line (Auto picks the method), graph
+ * clean-up, symmetric centre line, hubs, roots, trees, junction placing, chains, palm, pairs,
+ * roles, names and bones. `variation` > 0 tries other solutions (see `analyse_rig` in the .cc).
+ * Does not touch the scene.
+ */
+RigResult analyse_rig(const AnalysisInput &input, const RigOptions &options, ProgressFn progress);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Mirror plane and symmetric centre line (`symmetry.py`)
+ * \{ */
+
+struct PlaneCandidate {
+  float3 normal;
+  float3 origin;
+  const char *name;
+};
+
+struct MirrorPlane {
+  /** Horizontal unit normal and offset: `dot(normal, p) = d`. */
+  float3 normal = float3(1.0f, 0.0f, 0.0f);
+  float d = 0.0f;
+  /** Share of the surface samples whose mirror image lies on the surface (within the tolerance).
+   */
+  float share = 0.0f;
+  /** At least #SYMMETRY_SHARE_MIN. */
+  bool ok = false;
+  std::string source;
+};
+
+constexpr float SYMMETRY_SHARE_MIN = 0.95f;
+
+std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
+                                      const SurfaceBVH &bvh,
+                                      float diag,
+                                      float tolerance,
+                                      Span<PlaneCandidate> candidates);
+
+/** Rotation about Z that turns the plane normal into +X (plane `x = d` in the frame). */
+struct Frame {
+  float theta = 0.0f;
+  float c = 1.0f;
+  float s = 0.0f;
+  explicit Frame(const float3 &normal);
+  float3 to_frame(const float3 &p) const;
+  float3 to_world(const float3 &p) const;
+};
+
+struct SymmetryInfo {
+  std::string reason;
+};
+
+/**
+ * Make the centre line exactly symmetric about the plane `x = x0` (graph in the frame). Replaces
+ * the graph in place and fills Graph::partner / primary / on_plane; returns false (graph
+ * untouched) when the mesh does not support the mirrored half.
+ */
+bool symmetrize_graph(Graph &g,
+                      const TriMeshRef &mesh,
+                      const SurfaceBVH &bvh,
+                      float x0,
+                      float tol,
+                      SymmetryInfo &info);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Hubs, roots, trees and junction placing (`graph.py`)
+ * \{ */
+
+/**
+ * Junctions closer than one local radius become one hub. `x0`: x of the mirror plane (a hub within
+ * 0.6 radii of it is put on it). `only`: on a symmetric centre line, merge only hubs ON the plane.
+ * Returns the number of merges.
+ */
+int merge_hubs(Graph &g,
+               const SurfaceBVH *bvh,
+               float factor,
+               std::optional<float> x0 = std::nullopt,
+               const Vector<bool> *only = nullptr);
+
+int choose_root(const Graph &g,
+                Span<int> comp,
+                RootMode mode,
+                const float3 *cursor,
+                float ground_band = 0.08f);
+
+/** Rooted tree over one piece of a graph. Node ids are those of the graph (which can grow). */
+struct Tree {
+  Graph *g = nullptr;
+  int root = -1;
+  /** -1 = root, -2 = dead (removed). */
+  Vector<int> parent;
+  Vector<Vector<int>> children;
+  /** The child that continues the chain through the node, -1 = not decided. */
+  Vector<int> through;
+  /** Exit nodes made by #place_junctions: the point where a limb leaves its parent's volume. */
+  Vector<bool> placed;
+  /** Symmetric centre line: junctions where two mirror twins end the chain. */
+  Vector<bool> stops;
+  bool has_mirror = false;
+  float mirror = 0.0f;
+  /** Set after #place_junctions: from here on the fold-back rule applies. */
+  bool final = false;
+
+  void grow();
+  Vector<int> order() const;
+  int insert_on_edge(int u, int v, float t);
+};
+
+Tree make_tree(Graph &g, int root);
+int through_child(Tree &T, int j);
+int place_junctions(Tree &T);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Chains and bones (`chains.py`)
+ * \{ */
+
+enum class LinkMode : int8_t { Centre, Offset };
+
+struct Chain {
+  /** Node ids from the attach node (or the root) to the tip. */
+  Vector<int> nodes;
+  int parent = -1;
+  int attach = -1;
+  Vector<float3> pts;
+  Vector<float> rad;
+  /** Node id per joint, -1 = made by subdivision, <= -2 = mirrored joint. */
+  Vector<int> jn;
+  int pairs = -1;
+  /** 0, 'L' or 'R'. */
+  char side = 0;
+  std::string name;
+  int attach_joint = -1;
+  bool exit_ok = false;
+  LinkMode link_mode = LinkMode::Centre;
+  bool even = false;
+  int n_bends = 0;
+  /** "", "leg", "arm", "wing", "neck", "snout", "tail", "head", "spine". */
+  std::string role;
+  int min_bones = 0;
+  Vector<int> anchor_nodes;
+  bool head_last = false;
+  /** Main chain only: bones from this joint on are named `tail` (see #assign_roles), -1 = none. */
+  int tail_from = -1;
+  /** Fixed name instead of limb.A (the palm). */
+  std::string name_override;
+
+  float length() const;
+};
+
+struct ChainParams {
+  float straighten = 1.0f;
+  float bone_length = 0.0f;
+  int max_bones = 400;
+  float noise = 0.0f;
+  /** Leaf chains shorter than this many own mean radii are stubs. */
+  float min_len = 0.0f;
+  /** 0.03 x size: joints closer than 0.7 x this are merged. */
+  float floor_len = 0.0f;
+  float size = 1.0f;
+  /** Detail of the operator: below 0.6 small limbs are removed by their share of the piece. */
+  float detail = 0.6f;
+  int main_min = 0;
+  Spacing spacing = Spacing::Auto;
+  float branch_snap = EVEN_BRANCH_SNAP;
+};
+
+Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params);
+
+/** Number of palms made. */
+int make_palms(Vector<Chain> &chains, Span<float3> V, float size, float bone_length);
+
+int symmetrize_chains(Vector<Chain> &chains, float x0, float tol);
+
+/**
+ * Roles of a symmetric rig (leg, arm, wing, neck, snout, tail, head), stored in Chain::role.
+ * Returns true when any role was given. `ground_z`: lowest point of the shape. `V`: the mesh
+ * vertices in the same frame (wing test).
+ */
+bool assign_roles(Vector<Chain> &chains,
+                  float x0,
+                  float tol,
+                  std::optional<float> ground_z,
+                  float size,
+                  Span<float3> V);
+
+void name_chains(Vector<Chain> &chains, const std::string &prefix, bool has_roles);
+
+/** Joint ids for the weights: bones that share a joint blend there (Python `jh` / `jt` keys). */
+using JointIds = std::map<std::array<int, 4>, int>;
+
+/** Bones of one piece (parents are indices in this list, -1 for a root). */
+struct PieceBones {
+  Vector<BoneSpec> bones;
+  /** Chain index per bone, -1 for the root stub. */
+  Vector<int> chain;
+  Vector<char> side;
+};
+
+PieceBones make_bones(const Vector<Chain> &chains,
+                      bool root_stub,
+                      const std::string &prefix,
+                      std::optional<float> ground_z,
+                      int piece_index,
+                      JointIds &joints);
+
+std::string letters(int i);
+
+/** \} */
+
+}  // namespace blender::ed::armature::from_mesh

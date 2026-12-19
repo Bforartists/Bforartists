@@ -1,0 +1,852 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301): the whole analysis as one function without scene access. C++
+ * port of `pipeline.py` and of the method choice and variation of `graph.py` (round 3 after the
+ * review).
+ *
+ * Steps (shares of the progress bar in #STEP_WEIGHTS, measured on the prototype):
+ *   gather (done by the caller) -> separate rigid pieces -> mirror plane -> centre line (Auto
+ *   picks contraction or voxel thinning) -> graph clean-up -> symmetric centre line -> hubs ->
+ *   per piece: root, tree, junction placing, chains, palm, mirror pairs, roles, names, bones.
+ *
+ * Method choice (Auto), as the spec:
+ * - The pick is made at the default Detail 0.6; the picked method then runs at the asked Detail.
+ * - Contraction runs first; more than 12 ends there: contraction is taken, voxel thinning is not
+ *   run. The voxel grid plan with a ratio below #VOXEL_GRID_MIN_RATIO: contraction (the grid
+ *   cannot resolve the thinnest part). Else voxel thinning runs and is taken when its end count
+ *   lies in [low, E_c + max(3, 0.25 E_c)], low = E_c for closed meshes, 0 for open ones.
+ *
+ * Variation: number v > 0 tries candidates v, v + 7, ... (at most #VARIATION_ATTEMPTS) until one
+ * differs enough from the default result; the default result is cached per input.
+ *
+ * Differences to Python: the random generators are not numpy's (variation numbers above 5 give
+ * other angles than Python, the mirror samples are other points); the variation cache key is a
+ * hash of the vertex positions, the options and the matrices instead of Python's tuple.
+ */
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <memory>
+
+#include "BLI_math_vector.hh"
+#include "BLI_rand.hh"
+
+#include "from_mesh_intern.hh"
+#include "from_mesh_rig.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+namespace {
+
+/** Share of the analysis time of every step (measured on the prototype, FINDINGS_R3 section 2). */
+constexpr float W_PIECES = 0.01f, W_CENTRE = 0.78f, W_GRAPH = 0.06f, W_SYMMETRY = 0.02f,
+                W_CHAINS = 0.12f;
+constexpr float W_GATHER = 0.01f;
+
+/** Auto decides the method at this Detail (the operator's default). */
+constexpr float AUTO_PICK_DETAIL = 0.6f;
+/** More ends than this in the contraction graph: not a blob, voxel thinning is not run. */
+constexpr int VOXEL_MAX_ENDS = 12;
+/** Auto takes voxel thinning when it finds at most this many (or the share) more ends. */
+constexpr int AUTO_END_WINDOW = 3;
+constexpr float AUTO_END_SHARE = 0.25f;
+
+constexpr int VARIATION_ATTEMPTS = 8;
+constexpr float VARIATION_BONES_LO = 0.7f, VARIATION_BONES_HI = 1.4f;
+constexpr float VARIATION_MIN_DIFF = 0.02f;
+constexpr int VARIATION_CACHE_SIZE = 8;
+
+constexpr float VARIATION_TURN_DEG[6] = {0.0f, 18.0f, -22.0f, 31.0f, -13.0f, 41.0f};
+constexpr float VARIATION_SL[6] = {1.0f, 1.3f, 0.75f, 1.5f, 0.6f, 1.2f};
+constexpr bool VARIATION_SECOND[6] = {false, false, true, false, true, false};
+
+struct VariationParams {
+  float turn;
+  float growth_factor;
+  bool second;
+};
+
+static VariationParams variation_params(const int v)
+{
+  if (v <= 0) {
+    return {0.0f, 1.0f, false};
+  }
+  if (v < 6) {
+    return {VARIATION_TURN_DEG[v] * float(M_PI) / 180.0f, VARIATION_SL[v], VARIATION_SECOND[v]};
+  }
+  RandomNumberGenerator rng(1000 + v);
+  const float angle = (-45.0f + 90.0f * rng.get_float()) * float(M_PI) / 180.0f;
+  const float factor = 0.6f + 0.9f * rng.get_float();
+  const bool second = rng.get_float() < 0.4f;
+  return {angle, factor, second};
+}
+
+/** Progress of one step inside the whole analysis (0..1). Returns false when stopped. */
+class StepProgress {
+ public:
+  StepProgress(ProgressFn cb, const float lo, const float hi) : cb_(cb), lo_(lo), hi_(hi) {}
+
+  bool at(const float start, const float width, const float sub = 0.0f)
+  {
+    if (stopped_) {
+      return false;
+    }
+    if (cb_) {
+      const float f = lo_ + (hi_ - lo_) * (start + width * std::min(std::max(sub, 0.0f), 1.0f));
+      if (!cb_(f)) {
+        stopped_ = true;
+      }
+    }
+    return !stopped_;
+  }
+  bool stopped() const
+  {
+    return stopped_;
+  }
+
+ private:
+  ProgressFn cb_;
+  float lo_, hi_;
+  bool stopped_ = false;
+};
+
+struct CentreChoice {
+  CentreLine line;
+  /** "LIMBS" or "BLOB". */
+  std::string method;
+  float voxel_size = 0.0f;
+  bool finished = true;
+};
+
+/** Progress for a part [lo, hi] of a longer run. */
+struct ScaledProgress {
+  ProgressFn parent;
+  float lo, hi;
+  bool operator()(const float f) const
+  {
+    return parent ? parent(lo + (hi - lo) * std::min(std::max(f, 0.0f), 1.0f)) : true;
+  }
+};
+
+static int count_ends_raw_joined(const CentreLine &line)
+{
+  Graph g = graph_from_centre_line(line);
+  join_pieces(g, {}, {}, 1.0f);
+  return g.ends();
+}
+
+static CentreChoice centre_line_stage(const TriMeshRef &mesh,
+                                      const Shape shape,
+                                      float detail,
+                                      const bool open_mesh,
+                                      const int variation,
+                                      const float3 &turn_axis,
+                                      ProgressFn progress)
+{
+  /* The methods never prune harder than the default (0.6); Detail below it removes limbs by
+   * their size afterwards (chains). */
+  detail = std::max(detail, AUTO_PICK_DETAIL);
+  if (shape == Shape::Auto && std::abs(detail - AUTO_PICK_DETAIL) > 1e-6f) {
+    const ScaledProgress first{progress, 0.0f, 0.5f};
+    const CentreChoice pick = centre_line_stage(
+        mesh, Shape::Auto, AUTO_PICK_DETAIL, open_mesh, variation, turn_axis, first);
+    if (!pick.finished) {
+      return pick;
+    }
+    const ScaledProgress second{progress, 0.5f, 1.0f};
+    return centre_line_stage(mesh,
+                             pick.method == "BLOB" ? Shape::Blob : Shape::Limbs,
+                             detail,
+                             false,
+                             variation,
+                             turn_axis,
+                             second);
+  }
+  const VariationParams vp = variation_params(variation);
+  CentreChoice out;
+  CentreLine contraction;
+  const bool is_auto = shape == Shape::Auto;
+  if (shape == Shape::Auto || shape == Shape::Limbs) {
+    ContractSettings cs;
+    cs.detail = detail;
+    if (variation > 0) {
+      cs.growth_factor = vp.growth_factor;
+    }
+    const ScaledProgress p{progress, 0.0f, is_auto ? 0.5f : 1.0f};
+    contraction = contract_centre_line(mesh, cs, p);
+    if (!contraction.finished) {
+      out.finished = false;
+      return out;
+    }
+  }
+  std::string pick = shape == Shape::Blob ? "BLOB" : "LIMBS";
+  bool run_voxel = shape == Shape::Blob;
+  int ends_limbs = 0;
+  if (is_auto) {
+    ends_limbs = count_ends_raw_joined(contraction);
+    run_voxel = ends_limbs <= VOXEL_MAX_ENDS;
+    if (run_voxel) {
+      /* A shape too thin for the voxel budget is not even tried (flower: 27.7 s for 4866 ends
+       * that were thrown away). */
+      const VoxelPlan plan = plan_voxel_grid(mesh, VoxelSettings());
+      if (plan.ratio < VOXEL_GRID_MIN_RATIO) {
+        run_voxel = false;
+      }
+    }
+    pick = "LIMBS";
+  }
+  CentreLine voxel;
+  if (run_voxel) {
+    VoxelSettings vs;
+    vs.detail = std::min(1.0f, std::max(0.0f, 0.75f + 0.625f * (detail - 0.6f)));
+    if (variation > 0) {
+      vs.turn_angle = vp.turn;
+      vs.turn_axis = turn_axis;
+    }
+    const ScaledProgress p{progress, is_auto ? 0.5f : 0.0f, 1.0f};
+    voxel = voxel_centre_line(mesh, vs, p);
+    if (!voxel.finished) {
+      out.finished = false;
+      return out;
+    }
+    for (const NamedValue &v : voxel.info) {
+      if (std::string(v.name) == "voxel_size") {
+        out.voxel_size = float(v.value);
+      }
+    }
+    if (is_auto) {
+      const int ends_voxel = count_ends_raw_joined(voxel);
+      const float lim = float(ends_limbs) +
+                        std::max<float>(AUTO_END_WINDOW, AUTO_END_SHARE * float(ends_limbs));
+      /* On an OPEN mesh contraction makes fans of ends at the open rims, so "voxel thinning must
+       * find at least as many ends" is dropped there. */
+      const float low = open_mesh ? 0.0f : float(ends_limbs);
+      pick = (low <= float(ends_voxel) && float(ends_voxel) <= lim) ? "BLOB" : "LIMBS";
+      if (vp.second) {
+        pick = pick == "BLOB" ? "LIMBS" : "BLOB";
+      }
+    }
+    else {
+      pick = "BLOB";
+    }
+  }
+  out.method = pick;
+  out.line = pick == "BLOB" ? std::move(voxel) : std::move(contraction);
+  return out;
+}
+
+/** Name of a piece bone: the object name, with .001 ... when the object has several shells. */
+static std::string piece_name(const AnalysisInput &in, const Assembly &as, const int shell)
+{
+  auto object_of = [&](const int vertex) {
+    int o = 0;
+    for (int i = 0; i + 1 < in.object_offsets.size(); i++) {
+      if (in.object_offsets[i] <= vertex) {
+        o = i;
+      }
+    }
+    return o;
+  };
+  Vector<int> labels;
+  for (const Vector<int> &g : as.groups) {
+    labels.extend(g);
+  }
+  const int obj = object_of(shell);
+  int index = 0, same = 0;
+  for (const int l : labels) {
+    if (object_of(l) == obj) {
+      if (l == shell) {
+        index = same;
+      }
+      same++;
+    }
+  }
+  const std::string base = obj < in.object_names.size() ? in.object_names[obj] : "piece";
+  if (same == 1) {
+    return base;
+  }
+  char num[16];
+  std::snprintf(num, sizeof(num), ".%03d", index + 1);
+  return base + num;
+}
+
+/** Summary of the default result for the variation check. */
+struct Summary {
+  int bones = 0;
+  int chains = 0;
+  Vector<float3> joints;
+  float diag = 1.0f;
+};
+
+static Summary summarize(const RigResult &R, const float diag)
+{
+  Summary s;
+  s.bones = R.bones.size();
+  s.chains = R.chains;
+  s.diag = diag;
+  for (const BoneSpec &b : R.bones) {
+    s.joints.append(b.head);
+  }
+  for (const BoneSpec &b : R.bones) {
+    s.joints.append(b.tail);
+  }
+  return s;
+}
+
+static float joint_diff(Span<float3> a, Span<float3> b, const float diag)
+{
+  double sa = 0.0, sb = 0.0;
+  for (const float3 &p : a) {
+    float best = 1e30f;
+    for (const float3 &q : b) {
+      best = std::min(best, math::distance_squared(p, q));
+    }
+    sa += std::sqrt(best);
+  }
+  for (const float3 &q : b) {
+    float best = 1e30f;
+    for (const float3 &p : a) {
+      best = std::min(best, math::distance_squared(p, q));
+    }
+    sb += std::sqrt(best);
+  }
+  return float(0.5 * (sa / double(a.size()) + sb / double(b.size())) / diag);
+}
+
+struct CacheEntry {
+  uint64_t key;
+  Summary summary;
+};
+static Vector<CacheEntry> &base_cache()
+{
+  static Vector<CacheEntry> cache;
+  return cache;
+}
+
+/** What the default result depends on: the vertex positions and every option except Variation. */
+static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
+{
+  uint64_t h = 1469598103934665603ull;
+  auto mix = [&](const void *data, const size_t size) {
+    const uint8_t *p = static_cast<const uint8_t *>(data);
+    for (size_t i = 0; i < size; i++) {
+      h = (h ^ p[i]) * 1099511628211ull;
+    }
+  };
+  mix(in.mesh.positions.data(), in.mesh.positions.size() * sizeof(float3));
+  mix(in.mesh.tris.data(), in.mesh.tris.size() * sizeof(int3));
+  mix(&o.shape, sizeof(o.shape));
+  mix(&o.detail, sizeof(o.detail));
+  mix(&o.bone_length, sizeof(o.bone_length));
+  mix(&o.max_bones, sizeof(o.max_bones));
+  mix(&o.straighten, sizeof(o.straighten));
+  mix(&o.spacing, sizeof(o.spacing));
+  mix(&o.root, sizeof(o.root));
+  mix(&o.symmetry, sizeof(o.symmetry));
+  mix(&o.branch_snap, sizeof(o.branch_snap));
+  mix(&in.cursor, sizeof(in.cursor));
+  mix(&in.local_x, sizeof(in.local_x));
+  mix(&in.object_origin, sizeof(in.object_origin));
+  return h;
+}
+
+static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+{
+  RigResult R;
+  StepProgress steps(progress, 0.0f, 1.0f);
+  const TriMeshRef &mesh = in.mesh;
+  double t0 = now_seconds();
+  steps.at(0.0f, W_GATHER);
+  const SurfaceBVH bvh(mesh.positions, mesh.tris);
+  float3 lo = mesh.positions[0], hi = mesh.positions[0];
+  for (const float3 &p : mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float diag = math::distance(lo, hi);
+  const float zmin = lo.z;
+  R.timing.append({"gather", now_seconds() - t0});
+
+  /* Separate rigid parts: one bone per part. */
+  const float s_pieces = W_GATHER;
+  steps.at(s_pieces, W_PIECES);
+  if (opts.shape == Shape::Auto || opts.shape == Shape::Pieces) {
+    t0 = now_seconds();
+    Assembly as;
+    if (detect_assembly(mesh, diag, opts.shape == Shape::Pieces, as)) {
+      const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
+      const bool multi = rig.groups > 1;
+      for (const int i : rig.bones.index_range()) {
+        const PieceBone &pb = rig.bones[i];
+        BoneSpec b;
+        b.name = pb.shell < 0 ? "root" : piece_name(in, as, pb.shell);
+        b.head = pb.head;
+        b.tail = pb.tail;
+        b.radius_head = b.radius_tail = b.weight_radius_head = pb.radius;
+        b.parent = pb.parent;
+        b.connect = false;
+        b.joint_head = 2 * i;
+        b.joint_tail = 2 * i + 1;
+        /* Python bone_group: parentless and the extra root are Root, the first part of a piece is
+         * Main, the others Limbs. */
+        b.group = (pb.parent < 0 || (multi && i == 0)) ? BoneGroup::Root : BoneGroup::Limbs;
+        R.bones.append(std::move(b));
+      }
+      R.vertex_bone = rig.vertex_bone;
+      R.method = "PIECES";
+      R.symmetric = false;
+      R.symmetry_message = "Separate pieces";
+      R.chains = rig.bones.size();
+      R.timing.append({"pieces", now_seconds() - t0});
+      return R;
+    }
+    R.timing.append({"pieces", now_seconds() - t0});
+  }
+
+  /* The mirror plane is looked for BEFORE the centre line: a turned voxel grid (Variation) must
+   * be turned about the plane's normal to stay symmetric. */
+  std::optional<MirrorPlane> plane;
+  const float sym_tol = opts.symmetry_tolerance * diag;
+  if (opts.symmetry) {
+    t0 = now_seconds();
+    Vector<PlaneCandidate> cands;
+    if (in.single_object) {
+      cands.append({in.local_x, in.object_origin, "local X"});
+    }
+    cands.append({float3(1, 0, 0), float3(0.0f), "world X"});
+    plane = find_plane(mesh, bvh, diag, sym_tol, cands);
+    R.timing.append({"plane", now_seconds() - t0});
+  }
+  const float3 axis = (plane.has_value() && plane->ok) ? plane->normal : float3(0, 0, 1);
+  const float s_centre = s_pieces + W_PIECES;
+  steps.at(s_centre, W_CENTRE);
+  t0 = now_seconds();
+  const ScaledProgress centre_cb{progress, s_centre, s_centre + W_CENTRE};
+  auto centre_fn = [&](const float f) { return centre_cb(f); };
+  CentreChoice cc;
+  if (in.raw_line != nullptr) {
+    cc.line = *in.raw_line;
+    cc.method = in.raw_method;
+    cc.voxel_size = in.raw_voxel_size;
+  }
+  else {
+    cc = centre_line_stage(mesh,
+                           opts.shape == Shape::Pieces ? Shape::Auto : opts.shape,
+                           opts.detail,
+                           has_boundary_edges(mesh),
+                           opts.variation,
+                           axis,
+                           ProgressFn(centre_fn));
+  }
+  if (!cc.finished) {
+    R.finished = false;
+    return R;
+  }
+  R.method = cc.method;
+  R.timing.append({"centre_line", now_seconds() - t0});
+
+  const float s_graph = s_centre + W_CENTRE;
+  steps.at(s_graph, W_GRAPH);
+  t0 = now_seconds();
+  Graph g = graph_from_centre_line(cc.line);
+  inside_radii(g, bvh);
+  join_graph_pieces(g, mesh);
+  finish_radii(g);
+  if (cc.method == "LIMBS") {
+    refine_centre(g, bvh);
+    finish_radii(g);
+  }
+  R.timing.append({"graph", now_seconds() - t0});
+
+  /* Mirror symmetry FIRST: the analysis runs in a frame where the plane is x = x0 and the centre
+   * line is made exactly symmetric before tree, chains and bones exist. */
+  const float s_sym = s_graph + W_GRAPH;
+  steps.at(s_sym, W_SYMMETRY);
+  t0 = now_seconds();
+  R.symmetry_message = opts.symmetry ? "Not symmetric: plain rig" : "Symmetry off";
+  std::optional<Frame> frame;
+  Vector<float3> Vf;
+  std::unique_ptr<SurfaceBVH> bvh_f;
+  Vector<float3> pre_roots;
+  float3 cursor = in.cursor;
+  bool symmetric = false;
+  float x0 = 0.0f;
+  if (opts.symmetry && plane.has_value() && plane->ok) {
+    frame = Frame(plane->normal);
+    Graph gf = g;
+    for (float3 &p : gf.P) {
+      p = frame->to_frame(p);
+    }
+    Vf = Vector<float3>(mesh.positions.size());
+    for (const int i : mesh.positions.index_range()) {
+      Vf[i] = frame->to_frame(mesh.positions[i]);
+    }
+    bvh_f = std::make_unique<SurfaceBVH>(Vf, mesh.tris);
+    /* Hubs are merged first (a hub near the plane goes on it), then the centre line is made
+     * symmetric. The root is chosen on this graph and moved to the nearest plane node later: the
+     * symmetric graph has new hubs (the legs meet below the hip) that the "nearest to all the
+     * feet" rule would pick, and a main chain that started there ran into the tail. */
+    int hubs = merge_hubs(gf, bvh_f.get(), 1.0f, plane->d);
+    const float3 cur_f = in.has_cursor ? frame->to_frame(in.cursor) : float3(0.0f);
+    for (const Vector<int> &comp : gf.pieces()) {
+      pre_roots.append(gf.P[choose_root(gf, comp, opts.root, in.has_cursor ? &cur_f : nullptr)]);
+    }
+    const TriMeshRef mesh_f{Vf, mesh.tris};
+    SymmetryInfo sinfo;
+    if (symmetrize_graph(gf, mesh_f, *bvh_f, plane->d, sym_tol, sinfo)) {
+      g = std::move(gf);
+      inside_radii(g, *bvh_f);
+      finish_radii(g);
+      symmetric = true;
+      x0 = plane->d;
+      hubs += merge_hubs(g, bvh_f.get(), 1.0f, plane->d, &g.on_plane);
+      if (in.has_cursor) {
+        cursor = cur_f;
+      }
+      char msg[128];
+      std::snprintf(msg, sizeof(msg), " (share %.2f)", plane->share);
+      R.symmetry_message = "Symmetric about the plane of " + plane->source + msg;
+    }
+    else {
+      frame.reset();
+      R.symmetry_message = "Not symmetric enough for a mirrored centre line (" +
+                           (sinfo.reason.empty() ? std::string("?") : sinfo.reason) +
+                           "): plain rig";
+    }
+  }
+  R.timing.append({"symmetry", now_seconds() - t0});
+  t0 = now_seconds();
+  if (!symmetric) {
+    merge_hubs(g, &bvh, 1.0f);
+  }
+  R.timing.append({"hubs", now_seconds() - t0});
+
+  /* From here on V and the bvh are those of the frame when the rig is symmetric. */
+  const Span<float3> V = symmetric ? Span<float3>(Vf) : mesh.positions;
+
+  Vector<Vector<int>> pieces = g.pieces();
+  Vector<double> lengths;
+  for (const Vector<int> &c : pieces) {
+    double len = 0.0;
+    for (const int a : c) {
+      for (const int b : g.adj[a]) {
+        if (a < b) {
+          len += math::distance(g.P[a], g.P[b]);
+        }
+      }
+    }
+    lengths.append(len);
+  }
+  Vector<int> order(pieces.size());
+  for (const int i : order.index_range()) {
+    order[i] = i;
+  }
+  std::stable_sort(order.begin(), order.end(), [&](const int a, const int b) {
+    return lengths[a] > lengths[b];
+  });
+  const bool multi = pieces.size() > 1;
+  R.symmetric = symmetric;
+  Vector<BoneSpec> all_bones;
+  Vector<int> bone_chain;
+  Vector<char> bone_side;
+  if (multi) {
+    all_bones.append(BoneSpec());
+    bone_chain.append(-1);
+    bone_side.append(0);
+  }
+  JointIds joints;
+  Vector<float3> piece_roots;
+  Vector<float> piece_root_radii;
+  const float s_chains = s_sym + W_SYMMETRY;
+  int total_chains = 0;
+  for (const int oi : order.index_range()) {
+    const Vector<int> &comp = pieces[order[oi]];
+    steps.at(s_chains, W_CHAINS, float(oi) / float(order.size()));
+    int root = choose_root(g, comp, opts.root, in.has_cursor ? &cursor : nullptr);
+    if (symmetric) {
+      /* The tree of a symmetric centre line starts ON the plane (it is made on one half and
+       * mirrored), at the plane node nearest to this piece's pre-chosen root. */
+      Vector<int> near;
+      for (const int i : comp) {
+        if (g.is_on_plane(i)) {
+          near.append(i);
+        }
+      }
+      if (!near.is_empty() && !pre_roots.is_empty()) {
+        float3 ref = pre_roots[0];
+        float best_piece = 1e30f;
+        for (const float3 &q : pre_roots) {
+          float m = 1e30f;
+          for (const int i : comp) {
+            m = std::min(m, math::distance(g.P[i], q));
+          }
+          if (m < best_piece) {
+            best_piece = m;
+            ref = q;
+          }
+        }
+        int best = near[0];
+        float bd = 1e30f;
+        for (const int i : near) {
+          const float d = math::distance(g.P[i], ref);
+          if (d < bd) {
+            bd = d;
+            best = i;
+          }
+        }
+        root = best;
+      }
+    }
+    Tree tree = make_tree(g, root);
+    if (symmetric) {
+      tree.has_mirror = true;
+      tree.mirror = x0;
+    }
+    place_junctions(tree);
+    ChainParams cp;
+    cp.straighten = opts.straighten;
+    cp.bone_length = opts.bone_length;
+    cp.max_bones = std::max<int>(8, opts.max_bones / std::max<int>(pieces.size(), 1));
+    cp.noise = cc.method == "BLOB" ? cc.voxel_size * 1.2f : 0.0f;
+    /* Leaf chains shorter than (0.8 + 2.5 x (1 - max(detail, 0.6))) x their mean radius are stubs;
+     * Detail below 0.6 prunes by limb size instead (chains). */
+    cp.min_len = 2.5f * (1.0f - std::max(opts.detail, AUTO_PICK_DETAIL)) + 0.8f;
+    cp.floor_len = 0.03f * diag;
+    cp.size = diag;
+    cp.detail = opts.detail;
+    cp.main_min = symmetric ? 3 : 0;
+    cp.spacing = opts.spacing;
+    cp.branch_snap = opts.branch_snap;
+    Vector<Chain> ch = build_piece_chains(tree, cp);
+    if (opts.palm) {
+      make_palms(ch, V, diag, opts.bone_length);
+    }
+    const std::string prefix = multi ? letters(oi) + "." : "";
+    bool has_roles = false;
+    if (symmetric) {
+      Vector<float> radii;
+      for (const Chain &c : ch) {
+        for (const int n : c.nodes) {
+          if (n >= 0) {
+            radii.append(g.Rin[n]);
+          }
+        }
+      }
+      std::sort(radii.begin(), radii.end());
+      float median = 0.0f;
+      if (!radii.is_empty()) {
+        const int m = radii.size();
+        median = m % 2 ? radii[m / 2] : 0.5f * (radii[m / 2 - 1] + radii[m / 2]);
+      }
+      const float tol = std::max(sym_tol, 0.35f * median);
+      symmetrize_chains(ch, x0, tol);
+      has_roles = assign_roles(ch, x0, tol, zmin, diag, V);
+      if (has_roles) {
+        /* The last joint of a leg goes down to the sole (1 % of the size above the lowest point of
+         * the shape): the centre line ends in the middle of the foot. */
+        for (Chain &c : ch) {
+          if (c.role == "leg") {
+            c.pts.last().z = std::min(c.pts.last().z, zmin + 0.01f * diag);
+          }
+        }
+      }
+    }
+    name_chains(ch, prefix, has_roles);
+    total_chains += ch.size();
+    const bool stub = tree.children[root].size() >= 2;
+    PieceBones pb = make_bones(ch,
+                               stub,
+                               prefix,
+                               opts.root == RootMode::Lowest ? std::optional<float>(zmin) :
+                                                               std::nullopt,
+                               oi,
+                               joints);
+    const int off = all_bones.size();
+    for (const int i : pb.bones.index_range()) {
+      BoneSpec b = std::move(pb.bones[i]);
+      b.parent = b.parent >= 0 ? b.parent + off : (multi ? 0 : -1);
+      if (b.parent == 0 && multi) {
+        b.connect = false;
+      }
+      all_bones.append(std::move(b));
+      bone_chain.append(pb.chain[i]);
+      bone_side.append(pb.side[i]);
+    }
+    piece_roots.append(g.P[root]);
+    piece_root_radii.append(g.Rin[root]);
+  }
+  if (multi) {
+    /* Under the root of the biggest piece (pieces are sorted longest first). */
+    Vector<float> rr = piece_root_radii;
+    std::sort(rr.begin(), rr.end());
+    const int m = rr.size();
+    const float median = m % 2 ? rr[m / 2] : 0.5f * (rr[m / 2 - 1] + rr[m / 2]);
+    BoneSpec &b = all_bones[0];
+    b.name = "root";
+    b.head = float3(piece_roots[0].x, piece_roots[0].y, zmin);
+    b.tail = float3(piece_roots[0].x, piece_roots[0].y, zmin + std::max(median, 1e-3f));
+    b.radius_head = b.radius_tail = b.weight_radius_head = median;
+    b.parent = -1;
+    b.connect = false;
+    b.joint_head =
+        joints.emplace(std::array<int, 4>{-1, 3, 0, 0}, int(joints.size())).first->second;
+    b.joint_tail =
+        joints.emplace(std::array<int, 4>{-1, 3, 1, 0}, int(joints.size())).first->second;
+  }
+  /* Bone groups: Root = bones without parent and the stub; symmetric rigs: Center / Left / Right;
+   * else Main (chain 0) and Limbs. */
+  for (const int i : all_bones.index_range()) {
+    BoneSpec &b = all_bones[i];
+    if (b.parent < 0 || bone_chain[i] < 0) {
+      b.group = BoneGroup::Root;
+    }
+    else if (symmetric) {
+      b.group = bone_side[i] == 'L' ? BoneGroup::Left :
+                bone_side[i] == 'R' ? BoneGroup::Right :
+                                      BoneGroup::Center;
+    }
+    else {
+      b.group = bone_chain[i] == 0 ? BoneGroup::Main : BoneGroup::Limbs;
+    }
+  }
+  steps.at(s_chains, W_CHAINS, 1.0f);
+  if (frame.has_value()) {
+    for (BoneSpec &b : all_bones) {
+      b.head = frame->to_world(b.head);
+      b.tail = frame->to_world(b.tail);
+    }
+    R.plane_normal = plane->normal;
+    R.plane_d = plane->d;
+  }
+  R.bones = std::move(all_bones);
+  R.chains = total_chains;
+  R.finished = !steps.stopped();
+  return R;
+}
+
+}  // namespace
+
+bool has_boundary_edges(const TriMeshRef &mesh)
+{
+  Vector<uint64_t> keys;
+  keys.reserve(mesh.tris.size() * 3);
+  for (const int3 &t : mesh.tris) {
+    for (int k = 0; k < 3; k++) {
+      const uint32_t a = uint32_t(t[k]), b = uint32_t(t[(k + 1) % 3]);
+      keys.append((uint64_t(std::min(a, b)) << 32) | std::max(a, b));
+    }
+  }
+  std::sort(keys.begin(), keys.end());
+  for (int64_t i = 0; i < keys.size();) {
+    int64_t j = i;
+    while (j < keys.size() && keys[j] == keys[i]) {
+      j++;
+    }
+    if (j - i == 1) {
+      return true;
+    }
+    i = j;
+  }
+  return false;
+}
+
+RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+{
+  const TriMeshRef &mesh = in.mesh;
+  float3 lo = mesh.positions[0], hi = mesh.positions[0];
+  for (const float3 &p : mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float diag = math::distance(lo, hi);
+  const uint64_t key = input_key(in, opts);
+  Vector<CacheEntry> &cache = base_cache();
+  auto store = [&](const RigResult &R) {
+    if (R.finished && !R.bones.is_empty() && R.method != "PIECES") {
+      for (const int i : cache.index_range()) {
+        if (cache[i].key == key) {
+          cache.remove(i);
+          break;
+        }
+      }
+      cache.append({key, summarize(R, diag)});
+      while (cache.size() > VARIATION_CACHE_SIZE) {
+        cache.remove(0);
+      }
+    }
+  };
+  if (opts.variation <= 0) {
+    RigOptions o = opts;
+    o.variation = 0;
+    RigResult R = analyse_once(in, o, progress);
+    store(R);
+    return R;
+  }
+  const Summary *base = nullptr;
+  for (const CacheEntry &e : cache) {
+    if (e.key == key) {
+      base = &e.summary;
+    }
+  }
+  Summary base_copy;
+  float lo0 = 0.0f;
+  if (base == nullptr) {
+    RigOptions o0 = opts;
+    o0.variation = 0;
+    const ScaledProgress p0{progress, 0.0f, 0.3f};
+    RigResult R0 = analyse_once(in, o0, ProgressFn(p0));
+    if (!R0.finished || R0.method == "PIECES" || R0.bones.is_empty()) {
+      return R0;
+    }
+    store(R0);
+    base_copy = summarize(R0, diag);
+    lo0 = 0.3f;
+  }
+  else {
+    base_copy = *base;
+  }
+  RigResult best, last;
+  bool have_best = false;
+  float best_d = -1.0f;
+  for (int k = 0; k < VARIATION_ATTEMPTS; k++) {
+    RigOptions o = opts;
+    o.variation = opts.variation + 7 * k;
+    const float lo = lo0 + (1.0f - lo0) * float(k) / float(VARIATION_ATTEMPTS);
+    const float hi_ = lo0 + (1.0f - lo0) * float(k + 1) / float(VARIATION_ATTEMPTS);
+    const ScaledProgress p{progress, lo, hi_};
+    RigResult R = analyse_once(in, o, ProgressFn(p));
+    if (!R.finished || R.bones.is_empty() || R.method == "PIECES") {
+      return R;
+    }
+    const Summary s = summarize(R, diag);
+    const float d = joint_diff(s.joints, base_copy.joints, base_copy.diag);
+    const bool usable = VARIATION_BONES_LO * float(base_copy.bones) <= float(s.bones) &&
+                        float(s.bones) <= VARIATION_BONES_HI * float(base_copy.bones) &&
+                        s.chains >= base_copy.chains;
+    R.info.append({"variation_attempt", double(k)});
+    R.info.append({"variation_diff", double(d)});
+    if (usable && d >= VARIATION_MIN_DIFF) {
+      return R;
+    }
+    if (usable && d > best_d) {
+      best = R;
+      have_best = true;
+      best_d = d;
+    }
+    last = std::move(R);
+  }
+  if (have_best) {
+    best.info.append({"variation_note_best", 1.0});
+    return best;
+  }
+  last.info.append({"variation_note_last", 1.0});
+  return last;
+}
+
+}  // namespace blender::ed::armature::from_mesh

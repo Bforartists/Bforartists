@@ -13,7 +13,7 @@
  * choosing the method, roots, trees and chains.
  *
  * Connection: input is a #CentreLine of `contract_centre_line` or `voxel_centre_line`; the
- * result feeds the chain step (part 2) and `make_plain_rig` of this folder.
+ * result feeds `analyse_rig` (`from_mesh_pipeline.cc`).
  *
  * Invariants:
  * - Everything is world space, metres. #Graph::R is the radius of the centre-line method (used
@@ -520,6 +520,49 @@ int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float ga
     joins++;
   }
   return joins;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Joining with shells
+ * \{ */
+
+int join_graph_pieces(Graph &graph, const TriMeshRef &mesh)
+{
+  if (graph.pieces().size() <= 1) {
+    return 0;
+  }
+  const Vector<int> face_label = face_shells(mesh);
+  /* Per shell: a quarter of the median inside radius of the nodes nearest to it is how far its
+   * triangle boxes are grown for the touch test. */
+  Vector<int> labels(face_label.as_span());
+  std::sort(labels.begin(), labels.end());
+  labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
+  Vector<Vector<float>> radii(labels.size());
+  for (const int n : graph.P.index_range()) {
+    if (!graph.adj[n].is_empty() && graph.face[n] >= 0) {
+      const int l = std::lower_bound(labels.begin(), labels.end(), face_label[graph.face[n]]) -
+                    labels.begin();
+      radii[l].append(graph.Rin[n]);
+    }
+  }
+  Vector<int> used_labels;
+  Vector<float> eps;
+  for (const int l : labels.index_range()) {
+    if (radii[l].is_empty()) {
+      continue;
+    }
+    std::sort(radii[l].begin(), radii[l].end());
+    const int m = radii[l].size();
+    const float median = m % 2 ? radii[l][m / 2] : 0.5f * (radii[l][m / 2 - 1] + radii[l][m / 2]);
+    used_labels.append(labels[l]);
+    eps.append(0.25f * median);
+  }
+  Vector<int2> touch;
+  /* More than the limit of shells: the gap rule alone decides (Python gets None here). */
+  touching_shells(mesh, face_label, used_labels, eps, touch);
+  return join_pieces(graph, face_label, touch);
 }
 
 /** \} */

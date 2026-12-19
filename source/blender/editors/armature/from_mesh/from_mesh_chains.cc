@@ -1,0 +1,1964 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301): from the rooted tree to chains, joints and bones. C++ port of
+ * `chains.py` (round 3 after the review).
+ *
+ * - #build_piece_chains: walk the tree from the root; at a junction the chain CONTINUES into the
+ *   through child, every other child starts a new chain. Small limbs are pruned (stubs, Detail
+ *   below 0.6), joints are placed (spacing Auto / Even / Follow Bends), the number of bones is
+ *   kept below Max Bones.
+ * - #make_palms: one palm bone where three or more limbs leave a short flat run.
+ * - #symmetrize_chains: mirror pairs are made exact copies, sides L and R.
+ * - #assign_roles, #name_chains: leg, arm, wing, neck, snout, tail, head; `spine` or `main`.
+ * - #make_bones: the flat bone list with parents, connections and weight radii.
+ *
+ * Invariants:
+ * - A chain's first node is the attach node on its parent (or the root). Joints are on the
+ *   centre line (arc length) or on a node.
+ * - Chains come parents before children (#make_palms reorders when it appends new chains).
+ *
+ * Decisions of 2026-12-18 that differ from the Python reference:
+ * - Spacing Auto: the chain is spaced evenly first; a side branch hangs on the nearest even joint
+ *   when it is within #EVEN_BRANCH_SNAP of the even bone length, only a branch farther away gets
+ *   its own joint (the review forced a joint at every branch: uneven spine).
+ * - Head and tail: on a symmetric rig whose main chain runs into the tail (T-rex, dog) the end
+ *   that carries the short thick stub is the head; see #fix_head_and_tail.
+ */
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+
+#include "BLI_math_solvers.hh"
+#include "BLI_math_vector.hh"
+
+#include "from_mesh_intern.hh"
+#include "from_mesh_rig.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+namespace {
+
+/* Constants of `chains.py`; the comments say where each value comes from. */
+
+/** Bones of a chain as long as the shape's size (box diagonal); grows with the square root of
+ * the length (fitted in the review on the 28 shapes: 20 of 28 within 0.67..1.5 x the truth). */
+constexpr float AUTO_GAIN = 5.0f;
+/** Joints of a thin twig are never closer than this many local radii, but not more than
+ * #STRAIGHT_CAP (a coiled hose must keep its coils). */
+constexpr float STRAIGHT_CAP = 1.5f;
+/** Straightening tolerance is at least this share of the chain length (wiggles of thin limbs). */
+constexpr float STRAIGHT_LEN_FLOOR = 0.02f;
+/** An OFFSET limb keeps at least this share of its length beyond its first joint ... */
+constexpr float LIMB_KEEP = 0.5f;
+/** ... when it is at least this many of its own radii long. */
+constexpr float LIMB_KEEP_ASPECT = 3.0f;
+/** No bone shorter than this many mean radii of its chain from the count rule. */
+constexpr float THICK_BONE = 2.0f;
+constexpr int MAX_CHAIN_BONES = 16;
+/** Auto: a side branch makes a joint unless closer than this x the bone length to another joint.
+ */
+constexpr float EVEN_BRANCH_MIN = 0.5f;
+/** Auto: a chain that bends in at most this many places keeps its joints at the bends. */
+constexpr int SPACING_FOLLOW_MAX_BENDS = 2;
+
+constexpr int PALM_MIN_KIDS = 3;
+constexpr float PALM_FLAT = 0.35f;
+constexpr float PALM_FAN_DEG = 125.0f;
+constexpr float PALM_AXIS_COS = 0.17f;
+constexpr float PALM_WIDTH_MIN = 1.5f, PALM_WIDTH_MAX = 8.0f;
+constexpr float PALM_STUB = 1.5f;
+constexpr float KNUCKLE_BAND = 0.5f;
+constexpr float PALM_WRIST_FLAT = 0.5f;
+
+constexpr int ROLE_MAX_PAIRS = 3;
+
+/**
+ * Head and tail rule (#fix_head_and_tail): a midline stub on the first half of the main chain is
+ * the head when it is at most this share as long as the rest of the main chain beyond its attach
+ * joint and at least #HEAD_THICKER times as thick (mean radius). Measured on the 58 shapes of the
+ * track: the loose rule "shorter and thicker" renamed the eagle's tail fan and the frog (a
+ * thickness ratio of 1.10 and 1.00), a ratio of 1.3 fires on none of them.
+ */
+constexpr float HEAD_SHORTER = 0.7f;
+constexpr float HEAD_THICKER = 1.3f;
+/**
+ * Second form of the head and tail rule (review of part 2): a tail tapers to a thin tip, a head
+ * ends blunt. When the midline side chain ends at least this many times as thick (radius at its
+ * last joint) as the main chain's last joint, the main chain ran into the tail. Measured on the
+ * T-rex: the real tail tip has a radius of 0.002 to 0.018, the real head end 0.049 to 0.051
+ * (ratio 2.8 and more when the chains are swapped, 0.04 when they are right).
+ */
+constexpr float HEAD_TIP_THICKER = 2.0f;
+
+constexpr float DETAIL_THETA0 = 0.08f;
+constexpr float DETAIL_POWER = 4.0f;
+constexpr float AUTO_PICK_DETAIL = 0.6f;
+
+static float3 unit(const float3 &v)
+{
+  const float n = math::length(v);
+  return n > 1e-12f ? v / n : float3(0.0f);
+}
+
+static float polyline_length(Span<float3> pts)
+{
+  double sum = 0.0;
+  for (int i = 0; i + 1 < pts.size(); i++) {
+    sum += math::distance(pts[i + 1], pts[i]);
+  }
+  return float(sum);
+}
+
+static int round_half_even(const float x)
+{
+  return int(std::nearbyint(x));
+}
+
+/** Eigenvalues (ascending) of the covariance of `pts` projected on the plane across `axis`
+ * (axis zero: no projection). */
+static void covariance_eigenvalues(Span<float3> pts, const float3 &axis, float r_values[3])
+{
+  double3 mean(0.0);
+  for (const float3 &p : pts) {
+    mean += double3(p);
+  }
+  mean /= double(std::max<int64_t>(pts.size(), 1));
+  double m[3][3] = {};
+  for (const float3 &p : pts) {
+    double3 q = double3(p) - mean;
+    if (math::length_squared(axis) > 0.0f) {
+      const double a = math::dot(q, double3(axis));
+      q -= double3(axis) * a;
+    }
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        m[i][j] += q[i] * q[j];
+      }
+    }
+  }
+  const double scale = 1.0 / double(std::max<int64_t>(pts.size() - 1, 1));
+  float m3[3][3];
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+      m3[i][j] = float(m[i][j] * scale);
+    }
+  }
+  float vec[3][3];
+  BLI_eigen_solve_selfadjoint_m3(m3, r_values, vec);
+  std::sort(r_values, r_values + 3);
+}
+
+}  // namespace
+
+std::string letters(int i)
+{
+  std::string s;
+  i += 1;
+  while (i > 0) {
+    const int r = (i - 1) % 26;
+    i = (i - 1) / 26;
+    s.insert(s.begin(), char('A' + r));
+  }
+  return s;
+}
+
+float Chain::length() const
+{
+  return pts.size() > 1 ? polyline_length(pts) : 0.0f;
+}
+
+/* -------------------------------------------------------------------- */
+/** \name Chains from a tree
+ * \{ */
+
+namespace {
+
+static Vector<Chain> extract_chains(Tree &T)
+{
+  Graph &g = *T.g;
+  Vector<Chain> chains;
+  struct Item {
+    int attach; /* -1 = the root chain */
+    int first;
+    int parent;
+  };
+  Vector<Item> queue = {{-1, T.root, -1}};
+  for (int qi = 0; qi < queue.size(); qi++) {
+    const Item it = queue[qi];
+    Chain ch;
+    ch.parent = it.parent;
+    ch.attach = it.attach;
+    ch.exit_ok = it.attach >= 0 && it.first < T.placed.size() && T.placed[it.first];
+    const int idx = chains.size();
+    Vector<int> run;
+    if (it.attach < 0) {
+      run = {it.first};
+    }
+    else {
+      run = {it.attach, it.first};
+    }
+    int cur = it.first;
+    struct Pend {
+      int pos, node, child;
+      float angle;
+    };
+    Vector<Pend> pend;
+    while (!T.children[cur].is_empty()) {
+      const int t = through_child(T, cur);
+      for (const int c : T.children[cur]) {
+        if (c != t) {
+          const float3 d = g.P[c] - g.P[cur];
+          pend.append({int(run.size()) - 1, cur, c, std::atan2(d.y, d.x)});
+        }
+      }
+      if (t < 0) {
+        break; /* A symmetric fork: the chain ends here, every child starts a new chain. */
+      }
+      run.append(t);
+      cur = t;
+    }
+    ch.nodes = run;
+    chains.append(std::move(ch));
+    std::stable_sort(pend.begin(), pend.end(), [](const Pend &a, const Pend &b) {
+      return a.pos != b.pos ? a.pos < b.pos : a.angle < b.angle;
+    });
+    for (const Pend &p : pend) {
+      queue.append({p.node, p.child, idx});
+    }
+  }
+  return chains;
+}
+
+/** Remove the leaf chain `ch` from the tree. */
+static void cut_chain(Tree &T, const Chain &ch)
+{
+  Graph &g = *T.g;
+  const int first = ch.nodes[1], a = ch.nodes[0];
+  T.children[a].remove_if([&](const int c) { return c == first; });
+  if (T.through[a] == first) {
+    T.through[a] = -1;
+  }
+  for (int k = 1; k < ch.nodes.size(); k++) {
+    const int n = ch.nodes[k];
+    const Vector<int> nb = g.adj[n];
+    for (const int y : nb) {
+      g.unlink(n, y);
+    }
+    T.parent[n] = -2;
+    T.children[n].clear();
+  }
+}
+
+static Vector<bool> has_child_flags(Span<Chain> chains)
+{
+  Vector<bool> has(chains.size(), false);
+  for (const Chain &c : chains) {
+    if (c.parent >= 0) {
+      has[c.parent] = true;
+    }
+  }
+  return has;
+}
+
+/** Leaf chains shorter than `factor` x their own mean radius: stubs, voxel noise, bumps. */
+static void prune_short_chains(Tree &T, const float factor, const int passes = 4)
+{
+  const Graph &g = *T.g;
+  for (int pass = 0; pass < passes; pass++) {
+    Vector<Chain> chains = extract_chains(T);
+    const Vector<bool> has_child = has_child_flags(chains);
+    bool did = false;
+    for (const int i : chains.index_range()) {
+      const Chain &ch = chains[i];
+      if (i == 0 || has_child[i] || ch.parent < 0) {
+        continue;
+      }
+      double L = 0.0, r = 0.0;
+      for (int k = 0; k + 1 < ch.nodes.size(); k++) {
+        L += math::distance(g.P[ch.nodes[k + 1]], g.P[ch.nodes[k]]);
+      }
+      for (int k = 1; k < ch.nodes.size(); k++) {
+        r += g.Rin[ch.nodes[k]];
+      }
+      r /= double(ch.nodes.size() - 1);
+      if (L < factor * r) {
+        cut_chain(T, ch);
+        did = true;
+      }
+    }
+    if (!did) {
+      break;
+    }
+  }
+}
+
+/** Detail 0..1 -> the smallest limb (share of the shape) that still gets a chain:
+ * 0.08 x (1 - detail)^4, zero at the default Detail 0.6 and above. */
+static float limb_share_threshold(const float detail)
+{
+  const float d = std::min(std::max(detail, 0.0f), 1.0f);
+  return std::max(0.0f,
+                  DETAIL_THETA0 * (std::pow(1.0f - d, DETAIL_POWER) -
+                                   std::pow(1.0f - AUTO_PICK_DETAIL, DETAIL_POWER)));
+}
+
+/** Leaf chains whose share of the piece is below theta (sqrt(volume share x length share)). */
+static void prune_small_limbs(Tree &T, const float theta, const int passes = 6)
+{
+  if (theta <= 0.0f) {
+    return;
+  }
+  const Graph &g = *T.g;
+  auto own = [&](const Chain &ch) {
+    Vector<int> ns;
+    for (int k = ch.parent >= 0 ? 1 : 0; k < ch.nodes.size(); k++) {
+      ns.append(ch.nodes[k]);
+    }
+    double v = 0.0, L = 0.0;
+    if (ns.size() < 2) {
+      return std::pair<double, double>(0.0, 0.0);
+    }
+    for (int k = 0; k + 1 < ns.size(); k++) {
+      const double len = math::distance(g.P[ns[k + 1]], g.P[ns[k]]);
+      const double rs = g.Rin[ns[k]] + g.Rin[ns[k + 1]];
+      v += 0.25 * rs * rs * len;
+      L += len;
+    }
+    return std::pair<double, double>(v, L);
+  };
+  Vector<Chain> chains = extract_chains(T);
+  double tv = 0.0, tl = 0.0;
+  for (const Chain &c : chains) {
+    const auto [v, L] = own(c);
+    tv += v;
+    tl += L;
+  }
+  tv = std::max(tv, 1e-30);
+  tl = std::max(tl, 1e-30);
+  for (int pass = 0; pass < passes; pass++) {
+    chains = extract_chains(T);
+    const Vector<bool> has_child = has_child_flags(chains);
+    bool did = false;
+    for (const int i : chains.index_range()) {
+      const Chain &ch = chains[i];
+      if (i == 0 || has_child[i] || ch.parent < 0) {
+        continue;
+      }
+      const auto [v, L] = own(ch);
+      if (std::sqrt((v / tv) * (L / tl)) < theta) {
+        cut_chain(T, ch);
+        did = true;
+      }
+    }
+    if (!did) {
+      break;
+    }
+  }
+}
+
+static void drop_shortest_leaves(Tree &T, Span<Chain> chains, const int count)
+{
+  const Vector<bool> has_child = has_child_flags(chains);
+  Vector<std::pair<float, int>> leaves;
+  for (int i = 1; i < chains.size(); i++) {
+    if (!has_child[i]) {
+      leaves.append({chains[i].length(), i});
+    }
+  }
+  std::stable_sort(leaves.begin(), leaves.end(), [](const auto &a, const auto &b) {
+    return a.first != b.first ? a.first < b.first : a.second < b.second;
+  });
+  for (int k = 0; k < std::min<int>(count, leaves.size()); k++) {
+    cut_chain(T, chains[leaves[k].second]);
+  }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Joints of a chain
+ * \{ */
+
+/** Douglas-Peucker with a tolerance per point on P[a..b]; marks the kept indices. */
+static void douglas_peucker(
+    Span<float3> P, Span<float> tol, const int a, const int b, Vector<bool> &keep)
+{
+  if (b - a < 2) {
+    return;
+  }
+  const float3 A = P[a], ab = P[b] - A;
+  const float L2 = math::dot(ab, ab);
+  float best = 0.0f;
+  int bi = -1;
+  for (int i = a + 1; i < b; i++) {
+    const float3 seg = P[i] - A;
+    float d;
+    if (L2 < 1e-18f) {
+      d = math::length(seg);
+    }
+    else {
+      const float t = std::min(1.0f, std::max(0.0f, math::dot(seg, ab) / L2));
+      d = math::length(seg - ab * t);
+    }
+    const float ex = d - tol[i];
+    if (bi < 0 || ex > best) {
+      best = ex;
+      bi = i;
+    }
+  }
+  if (bi >= 0 && best > 0.0f) {
+    keep[bi] = true;
+    douglas_peucker(P, tol, a, bi, keep);
+    douglas_peucker(P, tol, bi, b, keep);
+  }
+}
+
+/** Target number of bones of a chain of length L and mean inside radius r_mean. */
+static int chain_bone_count(const float L,
+                            const float r_mean,
+                            const float size,
+                            const float bone_length,
+                            const float scale)
+{
+  if (L <= 1e-12f) {
+    return 1;
+  }
+  float n;
+  if (bone_length > 0.0f) {
+    n = L / (bone_length * scale * std::max(r_mean, 1e-9f));
+  }
+  else {
+    n = std::min(AUTO_GAIN * std::sqrt(L / std::max(size, 1e-9f)) / scale,
+                 L / (THICK_BONE * scale * std::max(r_mean, 1e-9f)));
+  }
+  const int r = round_half_even(n);
+  return bone_length > 0.0f ? std::min(MAX_CHAIN_BONES * 2, std::max(1, r)) :
+                              std::min(MAX_CHAIN_BONES, std::max(1, r));
+}
+
+/** Point and radius at arc length u between polyline indices a and b. */
+static void arc_point(Span<float3> P,
+                      Span<float> Rn,
+                      Span<float> s,
+                      const int a,
+                      const int b,
+                      const float u,
+                      float3 &r_p,
+                      float &r_r)
+{
+  int k = int(std::upper_bound(s.begin(), s.end(), u) - s.begin()) - 1;
+  k = std::min(std::max(k, a), b - 1);
+  const float seg = s[k + 1] - s[k];
+  const float f = seg <= 1e-15f ? 0.0f : (u - s[k]) / seg;
+  r_p = P[k] + (P[k + 1] - P[k]) * f;
+  r_r = Rn[k] + (Rn[k + 1] - Rn[k]) * f;
+}
+
+/** Joints: the anchors, and between two anchors counts[k] bones of equal arc length. */
+static void place_even(Span<float3> P,
+                       Span<float> Rn,
+                       Span<int> nodes,
+                       Span<float> s,
+                       Span<int> anchors,
+                       Span<int> counts,
+                       Chain &ch)
+{
+  ch.pts = {P[anchors[0]]};
+  ch.rad = {Rn[anchors[0]]};
+  ch.jn = {nodes[anchors[0]]};
+  for (int k = 0; k + 1 < anchors.size(); k++) {
+    const int a = anchors[k], b = anchors[k + 1], n = counts[k];
+    for (int i = 1; i < n; i++) {
+      float3 p;
+      float r;
+      arc_point(P, Rn, s, a, b, s[a] + (s[b] - s[a]) * float(i) / float(n), p, r);
+      ch.pts.append(p);
+      ch.rad.append(r);
+      ch.jn.append(-1);
+    }
+    ch.pts.append(P[b]);
+    ch.rad.append(Rn[b]);
+    ch.jn.append(nodes[b]);
+  }
+}
+
+/**
+ * EVEN spacing: n bones of equal length along the centre line (the count rule of
+ * #chain_bone_count, at least one bone more than the chain has bends, at least the main-chain
+ * minimum). Auto on a chain that carries side branches (`branch_idx`): see the file header, a
+ * branch within `snap` x the bone length of an even joint hangs on it; a branch farther away is a
+ * joint too (unless closer than #EVEN_BRANCH_MIN bone lengths to another joint or an end), and
+ * the n bones are shared among the stretches between these joints. With `snap` = 0 this is the
+ * review's rule (a joint at every branch).
+ */
+static void even_joints(Chain &ch,
+                        Span<int> nodes,
+                        Span<float3> P,
+                        Span<float> Rn,
+                        const LinkMode mode,
+                        const ChainParams &prm,
+                        const float scale,
+                        const int min_bones,
+                        Span<int> branch_idx)
+{
+  Vector<float> s(P.size(), 0.0f);
+  for (int i = 1; i < P.size(); i++) {
+    s[i] = s[i - 1] + math::distance(P[i], P[i - 1]);
+  }
+  const float L = s.last();
+  const int last = P.size() - 1;
+  float mean_all = 0.0f;
+  for (const float r : Rn) {
+    mean_all += r;
+  }
+  mean_all /= float(Rn.size());
+  float r_mean = mean_all;
+  if (ch.parent >= 0 && mode != LinkMode::Offset && Rn.size() > 1) {
+    float m = 0.0f;
+    for (int i = 1; i < Rn.size(); i++) {
+      m += Rn[i];
+    }
+    r_mean = m / float(Rn.size() - 1);
+  }
+  r_mean = std::max({r_mean, 0.35f * mean_all, 1e-6f});
+  int n = std::max(
+      {chain_bone_count(L, r_mean, prm.size, prm.bone_length, scale), ch.min_bones, min_bones});
+  if (n < 2 && L > (mode == LinkMode::Offset ? 1.2f : 4.0f) * r_mean) {
+    n = 2;
+  }
+  const float h = L / float(std::max(n, 1));
+  Vector<int> anchors = {0};
+  for (const int i : branch_idx) {
+    if (prm.branch_snap > 0.0f) {
+      /* Compromise: close to an even joint, the branch hangs on that joint. */
+      const float k = std::nearbyint(s[i] / std::max(h, 1e-12f));
+      if (std::abs(s[i] - k * h) <= prm.branch_snap * h) {
+        continue;
+      }
+    }
+    if (s[i] - s[anchors.last()] >= EVEN_BRANCH_MIN * h && s[last] - s[i] >= EVEN_BRANCH_MIN * h) {
+      anchors.append(i);
+    }
+  }
+  anchors.append(last);
+  Vector<float> seg;
+  Vector<int> counts(anchors.size() - 1, 1);
+  for (int k = 0; k + 1 < anchors.size(); k++) {
+    seg.append(s[anchors[k + 1]] - s[anchors[k]]);
+  }
+  for (int it = 0; it < std::max(0, n - int(counts.size())); it++) {
+    int best = 0;
+    for (int k = 1; k < counts.size(); k++) {
+      if (seg[k] / float(counts[k]) > seg[best] / float(counts[best])) {
+        best = k;
+      }
+    }
+    counts[best]++;
+  }
+  place_even(P, Rn, nodes, s, anchors, counts, ch);
+  ch.even = true;
+}
+
+static void simplify_chain(
+    Chain &ch, const Graph &g, const ChainParams &prm, const float straighten, const float scale)
+{
+  const bool want_offset = ch.parent >= 0 && ch.exit_ok && ch.nodes.size() >= 3;
+  const LinkMode mode = want_offset ? LinkMode::Offset : LinkMode::Centre;
+  ch.link_mode = mode;
+  Vector<int> nodes = ch.nodes;
+  std::optional<float3> first_pt;
+  if (mode == LinkMode::Offset) {
+    /* A limb that hugs its parent leaves the parent's volume close to its tip: starting it at the
+     * exit point left a stub. When less than LIMB_KEEP of its length lies beyond the exit point
+     * the limb starts LIMB_KEEP of its length before its tip (on the line attach -> exit). */
+    Vector<float> seg;
+    for (int k = 0; k + 1 < nodes.size(); k++) {
+      seg.append(math::distance(g.P[nodes[k + 1]], g.P[nodes[k]]));
+    }
+    double Lf = 0.0, Lb = 0.0;
+    for (int k = 0; k < seg.size(); k++) {
+      Lf += seg[k];
+      Lb += k >= 1 ? seg[k] : 0.0;
+    }
+    double r_limb = 0.0;
+    for (int k = 1; k < nodes.size(); k++) {
+      r_limb += std::max(g.Rin[nodes[k]], 1e-9f);
+    }
+    r_limb /= double(nodes.size() - 1);
+    if (Lf > 0.0 && Lb < LIMB_KEEP * Lf && seg[0] > 1e-12f && Lf >= LIMB_KEEP_ASPECT * r_limb) {
+      const float u = std::min(1.0f, float((1.0 - LIMB_KEEP) * Lf / seg[0]));
+      first_pt = g.P[nodes[0]] + (g.P[nodes[1]] - g.P[nodes[0]]) * u;
+    }
+    nodes.remove(0);
+  }
+  Vector<float3> P;
+  Vector<float> Rn;
+  for (const int n : nodes) {
+    P.append(g.P[n]);
+    Rn.append(std::max(g.Rin[n], 1e-9f));
+  }
+  if (first_pt.has_value()) {
+    /* The new first joint has no graph node; its radius is the limb's own at the exit. */
+    P.insert(0, *first_pt);
+    Rn.insert(0, Rn[0]);
+    nodes.insert(0, -1);
+  }
+  const float Lchain = polyline_length(P);
+  float mean_r = 0.0f;
+  for (const float r : Rn) {
+    mean_r += r;
+  }
+  mean_r /= float(Rn.size());
+  /* Tolerance per node: max(straighten x radius, noise, min(2 % of the chain, 1.5 radii)). */
+  Vector<float> tol(P.size());
+  for (int i = 0; i < P.size(); i++) {
+    float floor_tol = 0.0f;
+    if (straighten > 0.0f && Lchain > 0.0f) {
+      floor_tol = std::min(STRAIGHT_LEN_FLOOR * Lchain, STRAIGHT_CAP * Rn[i]);
+    }
+    tol[i] = std::max({straighten * Rn[i], prm.noise, floor_tol});
+  }
+  ch.even = false;
+  if (prm.spacing != Spacing::Follow) {
+    /* Bends of the chain with the chain's own ends as the only fixed joints. */
+    Vector<bool> kb(P.size(), false);
+    kb[0] = kb[P.size() - 1] = true;
+    douglas_peucker(P, tol, 0, P.size() - 1, kb);
+    int nbend = 0;
+    for (int i = 1; i + 1 < P.size(); i++) {
+      nbend += kb[i];
+    }
+    ch.n_bends = nbend;
+    if (prm.spacing == Spacing::Even || nbend == 0 || nbend > SPACING_FOLLOW_MAX_BENDS) {
+      Vector<int> branch_idx;
+      if (prm.spacing == Spacing::Auto) {
+        for (int i = 1; i + 1 < nodes.size(); i++) {
+          if (nodes[i] >= 0 && ch.anchor_nodes.as_span().contains(nodes[i])) {
+            branch_idx.append(i);
+          }
+        }
+      }
+      even_joints(ch, nodes, P, Rn, mode, prm, scale, std::max(nbend + 1, 1), branch_idx);
+      return;
+    }
+  }
+  /* Follow Bends: joints at the ends, at every node where a child chain attaches and at bends. */
+  Vector<bool> keep(P.size(), false);
+  Vector<int> anchors;
+  for (int i = 0; i < nodes.size(); i++) {
+    if (i == 0 || i == nodes.size() - 1 ||
+        (nodes[i] >= 0 && ch.anchor_nodes.as_span().contains(nodes[i])))
+    {
+      anchors.append(i);
+      keep[i] = true;
+    }
+  }
+  for (int k = 0; k + 1 < anchors.size(); k++) {
+    douglas_peucker(P, tol, anchors[k], anchors[k + 1], keep);
+  }
+  Vector<int> K;
+  for (int i = 0; i < P.size(); i++) {
+    if (keep[i]) {
+      K.append(i);
+    }
+  }
+  if (prm.floor_len > 0.0f) {
+    Vector<int> K2 = {K[0]};
+    for (int k = 1; k < K.size(); k++) {
+      const int idx = K[k];
+      if (anchors.as_span().contains(idx) ||
+          math::distance(P[idx], P[K2.last()]) >= 0.7f * prm.floor_len)
+      {
+        K2.append(idx);
+      }
+    }
+    if (K2.last() != K.last()) {
+      K2.last() = K.last();
+    }
+    K = K2;
+  }
+  Vector<float> s(P.size(), 0.0f);
+  for (int i = 1; i < P.size(); i++) {
+    s[i] = s[i - 1] + math::distance(P[i], P[i - 1]);
+  }
+  const float L = s.last();
+  float r_mean = mean_r;
+  if (ch.parent >= 0 && mode != LinkMode::Offset && Rn.size() > 1) {
+    float m = 0.0f;
+    for (int i = 1; i < Rn.size(); i++) {
+      m += Rn[i];
+    }
+    r_mean = m / float(Rn.size() - 1);
+  }
+  r_mean = std::max({r_mean, 0.35f * mean_r, 1e-6f});
+  const int n_target = std::max(chain_bone_count(L, r_mean, prm.size, prm.bone_length, scale),
+                                ch.min_bones);
+  Vector<int> counts(K.size() - 1, 1);
+  Vector<float> seg_len;
+  for (int k = 0; k + 1 < K.size(); k++) {
+    seg_len.append(s[K[k + 1]] - s[K[k]]);
+  }
+  for (int it = 0; it < std::max(0, n_target - int(counts.size())); it++) {
+    int best = 0;
+    for (int k = 1; k < counts.size(); k++) {
+      if (seg_len[k] / float(counts[k]) > seg_len[best] / float(counts[best])) {
+        best = k;
+      }
+    }
+    counts[best]++;
+  }
+  place_even(P, Rn, nodes, s, K, counts, ch);
+  /* A limb longer than 4 radii has at least 2 bones (an OFFSET limb: 1.2 radii, it is shorter
+   * than its first-round version, and the Puppet Pose map takes branches of two bones as limbs).
+   */
+  if (ch.pts.size() == 2 && L > (mode == LinkMode::Offset ? 1.2f : 4.0f) * r_mean) {
+    float3 p;
+    float r;
+    arc_point(P, Rn, s, 0, P.size() - 1, L / 2.0f, p, r);
+    ch.pts = {ch.pts[0], p, ch.pts[1]};
+    ch.rad = {ch.rad[0], r, ch.rad[1]};
+    ch.jn = {ch.jn[0], -1, ch.jn[1]};
+  }
+  ch.even = false;
+}
+
+}  // namespace
+
+Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params)
+{
+  if (params.min_len > 0.0f) {
+    prune_short_chains(T, params.min_len);
+  }
+  prune_small_limbs(T, limb_share_threshold(params.detail));
+  const Graph &g = *T.g;
+  ChainParams prm = params;
+  float scale = 1.0f;
+  float straighten = params.straighten;
+  Vector<Chain> chains;
+  for (int rnd = 0; rnd < 40; rnd++) {
+    chains = extract_chains(T);
+    int n_kids = 0;
+    for (const Chain &c : chains) {
+      n_kids += c.parent == 0;
+    }
+    for (const int i : chains.index_range()) {
+      chains[i].anchor_nodes.clear();
+      /* The main chain of a mirror symmetric shape with limbs has at least 3 bones: the Puppet
+       * Pose map reads the chest as an inner joint of the main path. */
+      chains[i].min_bones = (i == 0 && n_kids >= 2) ? prm.main_min : 0;
+    }
+    for (const Chain &c : chains) {
+      if (c.parent >= 0) {
+        chains[c.parent].anchor_nodes.append(c.attach);
+      }
+    }
+    for (Chain &c : chains) {
+      simplify_chain(c, g, prm, straighten, scale);
+    }
+    int total = 0;
+    for (const Chain &c : chains) {
+      total += c.pts.size() - 1;
+    }
+    if (total <= prm.max_bones) {
+      break;
+    }
+    if (rnd < 12) {
+      scale *= 1.3f;
+      straighten *= 1.15f;
+    }
+    else {
+      drop_shortest_leaves(T, chains, std::max<int>(1, chains.size() / 10));
+    }
+  }
+  /* The joint of the parent chain that sits on the attach node. */
+  for (Chain &ch : chains) {
+    if (ch.parent >= 0) {
+      const Chain &par = chains[ch.parent];
+      int found = -1;
+      for (int k = 0; k < par.jn.size(); k++) {
+        if (par.jn[k] == ch.attach && ch.attach >= 0) {
+          found = k;
+          break;
+        }
+      }
+      if (found >= 0) {
+        ch.attach_joint = found;
+      }
+      else if (par.even) {
+        /* An even chain has no joint at the attach node: the nearest joint stands for it. */
+        int best = 0;
+        float bd = 1e30f;
+        for (int k = 0; k < par.pts.size(); k++) {
+          const float d = math::distance(par.pts[k], g.P[ch.attach]);
+          if (d < bd) {
+            bd = d;
+            best = k;
+          }
+        }
+        ch.attach_joint = best;
+      }
+      else {
+        ch.attach_joint = -1;
+      }
+    }
+  }
+  return chains;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Palm
+ * \{ */
+
+namespace {
+
+struct PalmCandidate {
+  int x;
+  Vector<int> fingers;
+  Vector<int> stubs;
+  bool inside; /* false = 'end' */
+};
+
+/** Thin / wide extent of the mesh cross-section at joint k: 1 = round, small = flat. */
+static float cross_flatness(Span<float3> V, const Chain &c, const int k)
+{
+  const float3 p = c.pts[k];
+  const float3 d = unit(c.pts[std::min<int>(k + 1, c.pts.size() - 1)] - c.pts[std::max(k - 1, 0)]);
+  const float rr = 1.5f * std::max(c.rad[k], 1e-9f);
+  Vector<float3> Y;
+  for (const float3 &v : V) {
+    if (math::distance(v, p) < rr) {
+      Y.append(v - p);
+    }
+  }
+  if (Y.size() < 12) {
+    return 1.0f;
+  }
+  float w[3];
+  covariance_eigenvalues(Y, d, w);
+  return std::sqrt(std::max(w[1], 0.0f) / std::max(w[2], 1e-30f));
+}
+
+static Vector<PalmCandidate> palm_candidates(const Vector<Chain> &chains, Span<float3> V)
+{
+  Vector<PalmCandidate> out;
+  for (const int xi : chains.index_range()) {
+    const Chain &X = chains[xi];
+    Vector<int> kids;
+    for (const int i : chains.index_range()) {
+      if (chains[i].parent == xi && chains[i].pts.size() >= 2) {
+        kids.append(i);
+      }
+    }
+    if (kids.size() < 2 || X.pts.size() < 2) {
+      continue;
+    }
+    float xr = 0.0f;
+    for (const float r : X.rad) {
+      xr += r;
+    }
+    xr /= float(X.rad.size());
+    Vector<int> stubs, fing;
+    for (const int i : kids) {
+      (chains[i].length() < PALM_STUB * xr ? stubs : fing).append(i);
+    }
+    const int last = X.pts.size() - 1;
+    int e_lo = last, e_hi = last;
+    if (!fing.is_empty()) {
+      e_lo = e_hi = chains[fing[0]].attach_joint;
+      for (const int i : fing) {
+        e_lo = std::min(e_lo, chains[i].attach_joint);
+        e_hi = std::max(e_hi, chains[i].attach_joint);
+      }
+    }
+    const bool end_mode = e_lo >= last - 1;
+    const int cont = (!end_mode && e_hi < last) ? 1 : 0;
+    if (int(fing.size()) + cont < PALM_MIN_KIDS || fing.size() < 2) {
+      continue;
+    }
+    float3 c0(0.0f);
+    for (const int i : fing) {
+      c0 += chains[i].pts[0];
+    }
+    c0 /= float(fing.size());
+    float w = 0.0f;
+    for (const int a : fing) {
+      for (const int b : fing) {
+        w = std::max(w, math::distance(chains[a].pts[0], chains[b].pts[0]));
+      }
+    }
+    if (!(PALM_WIDTH_MIN <= w / std::max(xr, 1e-9f) && w / std::max(xr, 1e-9f) <= PALM_WIDTH_MAX))
+    {
+      continue;
+    }
+    Vector<float3> Y;
+    const float rad = 0.75f * w + 1.5f * xr;
+    for (const float3 &v : V) {
+      if (math::distance(v, c0) < rad) {
+        Y.append(v);
+      }
+    }
+    if (Y.size() < 30) {
+      continue;
+    }
+    float ev[3];
+    covariance_eigenvalues(Y, float3(0.0f), ev);
+    if (std::sqrt(std::max(ev[0], 0.0f) / std::max(ev[1], 1e-30f)) > PALM_FLAT) {
+      continue;
+    }
+    Vector<float3> dirs;
+    for (const int i : fing) {
+      dirs.append(unit(chains[i].pts.last() - chains[i].pts[0]));
+    }
+    if (cont) {
+      dirs.append(unit(X.pts.last() - X.pts[e_hi]));
+    }
+    float min_dot = 1.0f;
+    for (const float3 &a : dirs) {
+      for (const float3 &b : dirs) {
+        min_dot = std::min(min_dot, math::dot(a, b));
+      }
+    }
+    const float fan = std::acos(std::min(1.0f, std::max(-1.0f, min_dot))) * 180.0f / float(M_PI);
+    const float3 axis = unit(c0 - X.pts[0]);
+    float min_axis = 1e30f;
+    for (const float3 &d : dirs) {
+      min_axis = std::min(min_axis, math::dot(d, axis));
+    }
+    if (fan > PALM_FAN_DEG || min_axis < PALM_AXIS_COS) {
+      continue;
+    }
+    out.append({xi, fing, stubs, !end_mode});
+  }
+  return out;
+}
+
+/** Straight chain pieces: split the longest bone until there are n bones. */
+static void split_to_count(Chain &c, const int n)
+{
+  while (c.pts.size() - 1 < n) {
+    int best = 0;
+    float bl = -1.0f;
+    for (int i = 0; i + 1 < c.pts.size(); i++) {
+      const float l = math::distance(c.pts[i + 1], c.pts[i]);
+      if (l > bl) {
+        bl = l;
+        best = i;
+      }
+    }
+    c.pts.insert(best + 1, 0.5f * (c.pts[best] + c.pts[best + 1]));
+    c.rad.insert(best + 1, 0.5f * (c.rad[best] + c.rad[best + 1]));
+    c.jn.insert(best + 1, -1);
+  }
+}
+
+}  // namespace
+
+int make_palms(Vector<Chain> &chains_in, Span<float3> V, const float size, const float bone_length)
+{
+  const Vector<PalmCandidate> cands = palm_candidates(chains_in, V);
+  if (cands.is_empty()) {
+    return 0;
+  }
+  Vector<Chain> chains = chains_in;
+  Vector<bool> drop(chains.size(), false);
+  struct Extra {
+    Chain chain;
+    Vector<int> fingers; /* 'end' palm: fingers that move onto it */
+    bool is_palm;
+  };
+  Vector<Extra> extra;
+  /* Parent of a chain that hangs on a new chain: -100 - index into `extra`. */
+  for (const PalmCandidate &cand : cands) {
+    const int xi = cand.x;
+    Chain &X = chains[xi];
+    const Vector<int> &fing = cand.fingers;
+    float3 ax(0.0f), P0mean(0.0f);
+    for (const int i : fing) {
+      P0mean += chains[i].pts[0];
+    }
+    P0mean /= float(fing.size());
+    /* The knuckle line is made of the finger starts at the far end of the palm; a finger that
+     * starts lower (a thumb, by more than half the width of the fan along the palm axis) is not
+     * part of it. */
+    ax = unit(P0mean - X.pts[0]);
+    float wfan = 0.0f;
+    for (const int a : fing) {
+      for (const int b : fing) {
+        wfan = std::max(wfan, math::distance(chains[a].pts[0], chains[b].pts[0]));
+      }
+    }
+    Vector<float> proj;
+    float pmax = -1e30f;
+    for (const int i : fing) {
+      proj.append(math::dot(chains[i].pts[0] - X.pts[0], ax));
+      pmax = std::max(pmax, proj.last());
+    }
+    float3 knuckle(0.0f);
+    float t_knuckle = 0.0f;
+    int ntop = 0;
+    for (const int k : fing.index_range()) {
+      if (proj[k] >= pmax - KNUCKLE_BAND * wfan) {
+        knuckle += chains[fing[k]].pts[0];
+        t_knuckle += proj[k];
+        ntop++;
+      }
+    }
+    knuckle /= float(ntop);
+    t_knuckle /= float(ntop);
+    float rk = 0.0f;
+    for (const int i : fing) {
+      rk += chains[i].rad[0];
+    }
+    rk /= float(fing.size());
+    int e_hi = chains[fing[0]].attach_joint, e_lo = e_hi;
+    for (const int i : fing) {
+      e_hi = std::max(e_hi, chains[i].attach_joint);
+      e_lo = std::min(e_lo, chains[i].attach_joint);
+    }
+    const int last = X.pts.size() - 1;
+    for (const int i : cand.stubs) {
+      drop[i] = true;
+    }
+    if (!cand.inside) {
+      /* The palm is a new chain from the last joint of X (the wrist) to the knuckles; the
+       * fingers move onto it. */
+      Chain pc;
+      pc.parent = xi;
+      pc.attach = X.nodes.is_empty() ? -1 : X.nodes.last();
+      pc.attach_joint = last;
+      pc.link_mode = LinkMode::Centre;
+      pc.pts = {X.pts[last], knuckle};
+      pc.rad = {X.rad[last], rk};
+      pc.jn = {X.jn[last], -1};
+      if (!X.nodes.is_empty()) {
+        pc.nodes = {X.nodes.last()};
+      }
+      pc.name_override = "palm";
+      extra.append({std::move(pc), fing, true});
+    }
+    else {
+      /* The palm is the start of X up to the lowest finger, ending at the middle of the
+       * knuckles; the rest of X (above the highest finger) is one more finger. The palm starts at
+       * the WRIST: walking back from the lowest finger, joints stay in the palm while the mesh
+       * cross-section is flat. */
+      int s = std::max(e_lo, 0);
+      while (s > 0 && cross_flatness(V, X, s - 1) <= PALM_WRIST_FLAT) {
+        s--;
+      }
+      std::optional<Chain> cut;
+      if (e_hi < last) {
+        Chain fc;
+        fc.parent = xi;
+        fc.attach = -1;
+        fc.attach_joint = 1;
+        fc.link_mode = LinkMode::Offset;
+        for (int k = e_hi; k <= last; k++) {
+          fc.pts.append(X.pts[k]);
+          fc.rad.append(X.rad[k]);
+          fc.jn.append(X.jn[k]);
+        }
+        /* The continuing finger starts on the knuckle line (where its polyline reaches the
+         * knuckles' place along the palm axis), like the other fingers. */
+        Vector<float> pr;
+        int kk = 0;
+        bool any = false;
+        for (const int k : fc.pts.index_range()) {
+          pr.append(math::dot(fc.pts[k] - X.pts[0], ax));
+        }
+        for (const int k : pr.index_range()) {
+          if (pr[k] >= t_knuckle) {
+            kk = k;
+            any = true;
+            break;
+          }
+        }
+        if (!any) {
+          kk = 0;
+        }
+        if (0 < kk && kk < fc.pts.size() - 1) {
+          const float f = (t_knuckle - pr[kk - 1]) / std::max(pr[kk] - pr[kk - 1], 1e-12f);
+          const float3 p = fc.pts[kk - 1] + (fc.pts[kk] - fc.pts[kk - 1]) * f;
+          const float r = fc.rad[kk - 1] + (fc.rad[kk] - fc.rad[kk - 1]) * f;
+          Vector<float3> np = {p};
+          Vector<float> nr = {r};
+          Vector<int> nj = {-1};
+          for (int k = kk; k < fc.pts.size(); k++) {
+            np.append(fc.pts[k]);
+            nr.append(fc.rad[k]);
+            nj.append(fc.jn[k]);
+          }
+          fc.pts = np;
+          fc.rad = nr;
+          fc.jn = nj;
+        }
+        const int jh = X.jn[e_hi];
+        int k = X.nodes.size() - 1;
+        for (int q = 0; q < X.nodes.size(); q++) {
+          if (jh >= 0 && X.nodes[q] == jh) {
+            k = q;
+            break;
+          }
+        }
+        for (int q = k; q < X.nodes.size(); q++) {
+          fc.nodes.append(X.nodes[q]);
+        }
+        /* The centre-line nodes of the palm part (tests measure the bones against them). */
+        X.nodes.resize(k + 1);
+        const float Lf = polyline_length(fc.pts);
+        float mean_rad = 0.0f;
+        for (const float r : fc.rad) {
+          mean_rad += r;
+        }
+        mean_rad /= float(fc.rad.size());
+        int nb = chain_bone_count(Lf, std::max(mean_rad, 1e-6f), size, bone_length, 1.0f);
+        if (Lf > 1.2f * mean_rad) {
+          nb = std::max(nb, 2);
+        }
+        split_to_count(fc, nb);
+        cut = std::move(fc);
+      }
+      Vector<float3> npts;
+      Vector<float> nrad;
+      Vector<int> njn;
+      for (int k = 0; k <= s; k++) {
+        npts.append(X.pts[k]);
+        nrad.append(X.rad[k]);
+        njn.append(X.jn[k]);
+      }
+      npts.append(knuckle);
+      nrad.append(rk);
+      njn.append(-1);
+      X.pts = npts;
+      X.rad = nrad;
+      X.jn = njn;
+      X.name_override.clear();
+      for (const int i : fing) {
+        chains[i].attach_joint = X.pts.size() - 1;
+      }
+      const int cut_index = extra.size();
+      if (cut.has_value()) {
+        cut->attach_joint = X.pts.size() - 1;
+        extra.append({std::move(*cut), {}, false});
+        /* Other limbs of X above the palm hang on the finger piece, below it stay on X. */
+        for (const int i : chains.index_range()) {
+          Chain &c = chains[i];
+          if (c.parent == xi && !fing.as_span().contains(i) && !cand.stubs.as_span().contains(i) &&
+              c.attach_joint > e_hi)
+          {
+            c.parent = -100 - cut_index;
+            c.attach_joint = c.attach_joint - e_hi;
+          }
+        }
+      }
+    }
+  }
+  /* Assemble: old chains without the dropped ones, then the new chains; parents get new indices.
+   */
+  Vector<int> newidx(chains.size(), -1);
+  Vector<Chain> res;
+  for (const int i : chains.index_range()) {
+    if (!drop[i]) {
+      newidx[i] = res.size();
+      res.append(chains[i]);
+    }
+  }
+  Vector<int> where;
+  for (const Extra &e : extra) {
+    where.append(res.size());
+    res.append(e.chain);
+  }
+  for (Chain &c : res) {
+    if (c.parent <= -100) {
+      c.parent = where[-100 - c.parent];
+    }
+    else if (c.parent >= 0) {
+      if (newidx[c.parent] < 0) {
+        /* The parent was dropped (a stub folded into the palm): the chain hangs on the nearest
+         * ancestor that is kept, at that chain's joint nearest to its start. Without this the
+         * chain had no parent and #make_bones read chain -1 (hand_open, Detail 0.9, Variation
+         * 3). */
+        int p = c.parent;
+        while (p >= 0 && newidx[p] < 0) {
+          p = chains[p].parent;
+        }
+        c.parent = p >= 0 ? newidx[p] : 0;
+        const Chain &par = res[c.parent];
+        const int n = int(std::min(par.jn.size(), par.pts.size()));
+        int best = -1;
+        float bd = 1e30f;
+        for (int k = 0; k < n && !c.pts.is_empty(); k++) {
+          const float d = math::distance(par.pts[k], c.pts[0]);
+          if (d < bd) {
+            bd = d;
+            best = k;
+          }
+        }
+        c.attach_joint = best;
+        c.attach = best >= 0 ? par.jn[best] : -1;
+      }
+      else {
+        c.parent = newidx[c.parent];
+      }
+    }
+  }
+  for (const int k : extra.index_range()) {
+    if (extra[k].is_palm) {
+      for (const int i : extra[k].fingers) {
+        res[newidx[i]].parent = where[k];
+        res[newidx[i]].attach_joint = 1;
+      }
+    }
+  }
+  /* Parents before children (the palm chain was appended at the end). */
+  Vector<int> order;
+  Vector<bool> placed(res.size(), false);
+  while (order.size() < res.size()) {
+    bool progress = false;
+    for (const int i : res.index_range()) {
+      if (!placed[i] && (res[i].parent < 0 || placed[res[i].parent])) {
+        placed[i] = true;
+        order.append(i);
+        progress = true;
+      }
+    }
+    if (!progress) {
+      for (const int i : res.index_range()) {
+        if (!placed[i]) {
+          placed[i] = true;
+          order.append(i);
+        }
+      }
+    }
+  }
+  Vector<int> new_pos(res.size());
+  for (const int k : order.index_range()) {
+    new_pos[order[k]] = k;
+  }
+  chains_in.clear();
+  for (const int k : order.index_range()) {
+    Chain c = res[order[k]];
+    if (c.parent >= 0) {
+      c.parent = new_pos[c.parent];
+    }
+    chains_in.append(std::move(c));
+  }
+  return cands.size();
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Mirror pairs
+ * \{ */
+
+namespace {
+
+static Vector<float3> resample(Span<float3> pts, const int n = 9)
+{
+  Vector<float3> out;
+  Vector<float> s(pts.size(), 0.0f);
+  for (int i = 1; i < pts.size(); i++) {
+    s[i] = s[i - 1] + math::distance(pts[i], pts[i - 1]);
+  }
+  if (s.last() < 1e-12f) {
+    for (int i = 0; i < n; i++) {
+      out.append(pts[0]);
+    }
+    return out;
+  }
+  for (int k = 0; k < n; k++) {
+    const float u = s.last() * float(k) / float(n - 1);
+    int j = int(std::upper_bound(s.begin(), s.end(), u) - s.begin()) - 1;
+    j = std::min(std::max(j, 0), int(pts.size()) - 2);
+    const float seg = s[j + 1] - s[j];
+    const float f = seg <= 1e-15f ? 0.0f : std::min(1.0f, std::max(0.0f, (u - s[j]) / seg));
+    out.append(pts[j] + (pts[j + 1] - pts[j]) * f);
+  }
+  return out;
+}
+
+static float mean_distance(Span<float3> a, Span<float3> b)
+{
+  double sum = 0.0;
+  for (int i = 0; i < a.size(); i++) {
+    sum += math::distance(a[i], b[i]);
+  }
+  return float(sum / double(a.size()));
+}
+
+static float mean_x(Span<float3> pts, const int from)
+{
+  double sum = 0.0;
+  for (int i = from; i < pts.size(); i++) {
+    sum += pts[i].x;
+  }
+  return float(sum / double(std::max<int64_t>(pts.size() - from, 1)));
+}
+
+}  // namespace
+
+int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
+{
+  int npairs = 0;
+  for (Chain &ch : chains) {
+    ch.pairs = -1;
+    ch.side = 0;
+  }
+  /* The centre line is already exactly symmetric: what is left only removes rounding noise of
+   * chains that lie on the plane. */
+  auto on_plane = [&](const Chain &c) {
+    for (const float3 &p : c.pts) {
+      if (std::abs(p.x - x0) > tol) {
+        return false;
+      }
+    }
+    return true;
+  };
+  for (Chain &ch : chains) {
+    if (!ch.pts.is_empty() && on_plane(ch)) {
+      for (float3 &p : ch.pts) {
+        p.x = x0;
+      }
+    }
+  }
+  Vector<int> partner_of(chains.size(), -2);
+  for (const int i : chains.index_range()) {
+    Chain &a = chains[i];
+    if (a.pairs >= 0 || a.parent < 0 || a.pts.is_empty()) {
+      continue;
+    }
+    if (on_plane(a)) {
+      continue;
+    }
+    if (mean_x(a.pts, 1) <= x0) {
+      continue; /* The left side (x > x0) is the master. */
+    }
+    Vector<float3> ma = a.pts;
+    for (float3 &p : ma) {
+      p.x = 2.0f * x0 - p.x;
+    }
+    int best = -1;
+    float be = 1e30f;
+    for (const int j : chains.index_range()) {
+      const Chain &b = chains[j];
+      if (j == i || b.pairs >= 0 || b.parent < 0) {
+        continue;
+      }
+      const int pa = a.parent, pb = b.parent;
+      if (!(pa == pb || partner_of[pa] == pb)) {
+        continue;
+      }
+      if (mean_x(b.pts, 1) >= x0) {
+        continue;
+      }
+      float e = mean_distance(resample(ma), resample(b.pts));
+      /* Also compared without the attach joint: two arms hanging on two spine joints 2 cm apart
+       * were never paired. */
+      if (ma.size() > 2 && b.pts.size() > 2) {
+        e = std::min(e,
+                     mean_distance(resample(Span<float3>(ma).drop_front(1)),
+                                   resample(Span<float3>(b.pts).drop_front(1))));
+      }
+      if (e < be) {
+        best = j;
+        be = e;
+      }
+    }
+    if (best >= 0 && be <= tol) {
+      Chain &b = chains[best];
+      a.pairs = best;
+      b.pairs = i;
+      partner_of[i] = best;
+      partner_of[best] = i;
+      b.pts = ma;
+      b.rad = a.rad;
+      b.jn.clear();
+      for (int k = 0; k < a.jn.size(); k++) {
+        b.jn.append(-2 - k); /* mirrored joints have no node; unique negative ids */
+      }
+      b.attach_joint = a.attach_joint;
+      const Chain &bpar = chains[b.parent];
+      if (std::min(bpar.jn.size(), bpar.pts.size()) == 0) {
+        b.attach_joint = -1;
+      }
+      else if (b.attach_joint >= std::min(bpar.jn.size(), bpar.pts.size())) {
+        /* The attach joint of `a` counts the joints of a parent that was replaced by a mirror copy
+         * with fewer joints (eagle, Variation 1): it does not exist on b's parent. Take b's
+         * parent's joint nearest to b's start (the same line of `chains.py` raises an IndexError;
+         * reading past the end stopped the program on an assertion). */
+        int nearest = 0;
+        float nd = 1e30f;
+        for (const int k : bpar.pts.index_range().take_front(bpar.jn.size())) {
+          const float d = math::distance(bpar.pts[k], b.pts[0]);
+          if (d < nd) {
+            nd = d;
+            nearest = k;
+          }
+        }
+        b.attach_joint = nearest;
+      }
+      if (b.attach_joint >= 0 && b.parent >= 0) {
+        b.attach = bpar.jn[b.attach_joint];
+      }
+      b.link_mode = a.link_mode;
+      if (a.link_mode != LinkMode::Offset && !bpar.even && b.attach_joint >= 0) {
+        b.pts[0] = bpar.pts[b.attach_joint];
+      }
+      a.side = 'L';
+      b.side = 'R';
+      npairs++;
+    }
+  }
+  /* Chains that are not paired but hang on a chain that was replaced by a mirror copy:
+   * re-attach to the nearest joint. */
+  for (Chain &ch : chains) {
+    if (ch.parent >= 0 && chains[ch.parent].side == 'R' && ch.side == 0) {
+      const Chain &par = chains[ch.parent];
+      int best = 0;
+      float bd = 1e30f;
+      for (int k = 0; k < par.pts.size(); k++) {
+        const float d = math::distance(par.pts[k], ch.pts[0]);
+        if (d < bd) {
+          bd = d;
+          best = k;
+        }
+      }
+      ch.attach_joint = best;
+      if (ch.link_mode != LinkMode::Offset && !par.even) {
+        ch.pts[0] = par.pts[best];
+      }
+    }
+  }
+  /* Invariant for #make_bones: every attach joint exists on its parent. A chain whose parent was
+   * replaced by a mirror copy with fewer joints can point past its end (eagle, Variation 1, a
+   * paired chain on the mirrored parent); it goes to the parent's joint nearest to its start. */
+  for (Chain &ch : chains) {
+    if (ch.parent < 0 || ch.pts.is_empty()) {
+      continue;
+    }
+    const Chain &par = chains[ch.parent];
+    const int n = int(std::min(par.jn.size(), par.pts.size()));
+    if (ch.attach_joint < n) {
+      continue;
+    }
+    int best = -1;
+    float bd = 1e30f;
+    for (int k = 0; k < n; k++) {
+      const float d = math::distance(par.pts[k], ch.pts[0]);
+      if (d < bd) {
+        bd = d;
+        best = k;
+      }
+    }
+    ch.attach_joint = best;
+    if (best >= 0) {
+      ch.attach = par.jn[best];
+    }
+  }
+  return npairs;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Roles and names
+ * \{ */
+
+namespace {
+
+/** Which of the chains `ids` are flat sheets (a wing) and not round limbs: the mesh vertices
+ * nearest to a chain are projected on the plane across the chain; small / large standard
+ * deviation below 0.5 = flat (round limb about 1, a wing sheet 0.1 to 0.4). */
+static Vector<bool> flat_chains(const Vector<Chain> &chains, Span<float3> V_in, Span<int> ids)
+{
+  constexpr int nmax = 6000;
+  Vector<float3> V;
+  if (V_in.size() > nmax) {
+    for (int k = 0; k < nmax; k++) {
+      V.append(V_in[int64_t(k) * V_in.size() / nmax]);
+    }
+  }
+  else {
+    V.extend(V_in);
+  }
+  Vector<float3> S;
+  Vector<int> owner;
+  for (const int ci : chains.index_range()) {
+    const Chain &c = chains[ci];
+    if (c.pts.size() < 2) {
+      continue;
+    }
+    const float L = c.length();
+    float mr = 0.0f;
+    for (const float r : c.rad) {
+      mr += r;
+    }
+    mr /= float(c.rad.size());
+    int n = std::max(4, int(L / std::max(0.25f * mr, 1e-6f)));
+    n = std::min(n, 60);
+    Vector<float> s(c.pts.size(), 0.0f);
+    for (int i = 1; i < c.pts.size(); i++) {
+      s[i] = s[i - 1] + math::distance(c.pts[i], c.pts[i - 1]);
+    }
+    for (int k = 0; k < n; k++) {
+      const float u = s.last() * float(k) / float(n - 1);
+      int j = int(std::upper_bound(s.begin(), s.end(), u) - s.begin()) - 1;
+      j = std::min(std::max(j, 0), int(c.pts.size()) - 2);
+      const float seg = s[j + 1] - s[j];
+      const float f = seg <= 1e-15f ? 0.0f : std::min(1.0f, std::max(0.0f, (u - s[j]) / seg));
+      S.append(c.pts[j] + (c.pts[j + 1] - c.pts[j]) * f);
+      owner.append(ci);
+    }
+  }
+  Vector<bool> out(chains.size(), false);
+  if (S.is_empty()) {
+    return out;
+  }
+  Vector<int> near(V.size());
+  threading::parallel_for(V.index_range(), 64, [&](const IndexRange range) {
+    for (const int v : range) {
+      float best = 1e30f;
+      int bi = 0;
+      for (const int k : S.index_range()) {
+        const float d = math::distance_squared(V[v], S[k]);
+        if (d < best) {
+          best = d;
+          bi = k;
+        }
+      }
+      near[v] = owner[bi];
+    }
+  });
+  for (const int ci : ids) {
+    Vector<float3> X;
+    for (const int v : V.index_range()) {
+      if (near[v] == ci) {
+        X.append(V[v]);
+      }
+    }
+    const Chain &c = chains[ci];
+    if (X.size() < 20) {
+      continue;
+    }
+    const float3 d = unit(c.pts.last() - c.pts[0]);
+    float w[3];
+    covariance_eigenvalues(X, d, w);
+    if (w[2] > 0.0f && std::sqrt(std::max(w[1], 0.0f) / w[2]) < 0.5f) {
+      out[ci] = true;
+    }
+  }
+  return out;
+}
+
+static float mean_of(Span<float> v)
+{
+  double s = 0.0;
+  for (const float x : v) {
+    s += x;
+  }
+  return float(s / double(std::max<int64_t>(v.size(), 1)));
+}
+
+}  // namespace
+
+/**
+ * Head and tail (decision 2026-12-18). The main chain runs from the root into the heavier, longer
+ * direction, which on a T-rex or a dog is the TAIL: the head is then a short side chain on the
+ * midline that the role rule called `tail`. Rule: a midline chain hanging on the first half of the
+ * main chain (role `tail`) that is SHORTER and THICKER (mean radius) than the part of the main
+ * chain beyond its attach joint is the head; the long thin end of the main chain is the tail.
+ * The main chain keeps its place in the hierarchy (the head hangs from the spine); only the names
+ * change: the side chain becomes `head`, the main chain's bones beyond the attach joint `tail`.
+ * Stricter than it looks: a chain that hangs on the far half of the main chain (snout) or climbs
+ * (neck) is never touched, and the main chain beyond the attach joint needs two bones.
+ */
+static void fix_head_and_tail(Vector<Chain> &chains, const int last0)
+{
+  const Chain &main = chains[0];
+  for (const int i : chains.index_range()) {
+    Chain &h = chains[i];
+    if (i == 0 || h.parent != 0 || h.pairs >= 0 || h.role != "tail" || h.pts.size() < 2) {
+      continue;
+    }
+    const int a = h.attach_joint;
+    if (a < 0 || a > last0 / 2 || last0 - a < 2) {
+      continue;
+    }
+    float e_len = 0.0f, e_r = 0.0f, h_r = 0.0f;
+    for (int k = a; k + 1 < main.pts.size(); k++) {
+      e_len += math::distance(main.pts[k + 1], main.pts[k]);
+    }
+    for (int k = a; k < main.rad.size(); k++) {
+      e_r += main.rad[k];
+    }
+    e_r /= float(main.rad.size() - a);
+    for (int k = 1; k < h.rad.size(); k++) {
+      h_r += h.rad[k];
+    }
+    h_r /= float(std::max<int>(h.rad.size() - 1, 1));
+    if (std::getenv("AFM_DEBUG_HT") != nullptr) { /* TEMPORARY: numbers of the head / tail rule */
+      std::fprintf(stderr,
+                   "HEADTAIL chain %d attach %d/%d h_len %.4f e_len %.4f h_r %.4f e_r %.4f\n",
+                   i,
+                   a,
+                   last0,
+                   h.length(),
+                   e_len,
+                   h_r,
+                   e_r);
+    }
+    /* The tip form: a blunt end against a thin one, whatever the lengths (the T-rex head with its
+     * neck is longer than the tail beyond the attach joint, and thinner on average). */
+    /* ... and the blunt end is not below the thin one (by more than its tip radius): a seal's
+     * hind flippers end blunter than its pointed snout, but lower (tips 0.056 / 0.012, ends at
+     * z 0.05 / 0.19); the T-rex head sits high above its tail tip. */
+    bool blunt_tip = !h.rad.is_empty() && !main.rad.is_empty() && h.rad.last() > 0.0f &&
+                     h.rad.last() >= HEAD_TIP_THICKER * main.rad.last() &&
+                     h.pts.last().z >= main.pts.last().z - h.rad.last();
+    if (std::getenv("AFM_DEBUG_HT") != nullptr) { /* TEMPORARY: numbers of the head / tail rule */
+      std::fprintf(stderr,
+                   "HEADTAIL tip h %.4f main %.4f fires %d\n",
+                   h.rad.is_empty() ? -1.0f : h.rad.last(),
+                   main.rad.is_empty() ? -1.0f : main.rad.last(),
+                   int(blunt_tip && std::getenv("AFM_HT_TIP_OFF") == nullptr));
+    }
+    if (std::getenv("AFM_HT_TIP_OFF") != nullptr) { /* TEMPORARY: the tip form off, for a test */
+      blunt_tip = false;
+    }
+    if ((h.length() <= HEAD_SHORTER * e_len && h_r >= HEAD_THICKER * e_r) || blunt_tip) {
+      h.role = "head";
+      chains[0].tail_from = a;
+      return;
+    }
+  }
+}
+
+bool assign_roles(Vector<Chain> &chains,
+                  const float x0,
+                  const float tol,
+                  const std::optional<float> ground_z,
+                  const float size,
+                  Span<float3> V)
+{
+  for (Chain &c : chains) {
+    c.role.clear();
+  }
+  Vector<int> pairs;
+  for (const int i : chains.index_range()) {
+    const Chain &c = chains[i];
+    if (i > 0 && c.parent == 0 && c.pairs >= 0 && c.side == 'L') {
+      pairs.append(i);
+    }
+  }
+  if (pairs.is_empty() || pairs.size() > ROLE_MAX_PAIRS) {
+    return false;
+  }
+  /* Pairs that do not reach the ground are tested for being flat sheets (wings). */
+  Vector<int> legless;
+  const float ground = ground_z.value_or(-1e9f);
+  for (const int i : pairs) {
+    const Chain &c = chains[i];
+    float zmin = 1e30f;
+    for (const float3 &p : c.pts) {
+      zmin = std::min(zmin, p.z);
+    }
+    if (std::min(zmin, c.pts.last().z) - ground > std::max(0.06f * size, 2.0f * mean_of(c.rad))) {
+      legless.append(i);
+    }
+  }
+  Vector<bool> flat(chains.size(), false);
+  if (!legless.is_empty()) {
+    flat = flat_chains(chains, V, legless);
+  }
+  for (const int i : pairs) {
+    const Chain &c = chains[i];
+    float zmin = 1e30f;
+    for (const float3 &p : c.pts) {
+      zmin = std::min(zmin, p.z);
+    }
+    const float tip_h = std::min(zmin, c.pts.last().z) - ground;
+    const float rm = mean_of(c.rad);
+    if (ground_z.has_value() && tip_h <= std::max(0.06f * size, 2.0f * rm)) {
+      chains[i].role = "leg";
+    }
+    else if (flat[i]) {
+      chains[i].role = "wing";
+    }
+    else {
+      chains[i].role = "arm";
+    }
+  }
+  const int last0 = std::max<int>(chains[0].pts.size() - 1, 1);
+  for (const int i : chains.index_range()) {
+    Chain &c = chains[i];
+    if (i > 0 && c.parent == 0 && c.pairs < 0 && c.pts.size() > 1) {
+      bool in_plane = true;
+      for (const float3 &p : c.pts) {
+        in_plane &= std::abs(p.x - x0) <= tol;
+      }
+      if (!in_plane) {
+        continue;
+      }
+      /* A midline chain that climbs (the giraffe's neck) is a neck; one that hangs on the far
+       * half of the main chain (toward the head, which the main chain ends in) is a snout; any
+       * other a tail. */
+      if (c.pts.last().z - c.pts[0].z > 0.6f * c.length()) {
+        c.role = "neck";
+      }
+      else {
+        c.role = c.attach_joint > 0.5f * float(last0) ? "snout" : "tail";
+      }
+    }
+  }
+  for (const int i : chains.index_range()) {
+    if (!chains[i].role.empty() && chains[i].pairs >= 0) {
+      chains[chains[i].pairs].role = chains[i].role;
+    }
+  }
+  fix_head_and_tail(chains, last0);
+  chains[0].role = "spine";
+  return true;
+}
+
+void name_chains(Vector<Chain> &chains, const std::string &prefix, const bool has_roles)
+{
+  int letter = 0;
+  Vector<bool> done(chains.size(), false);
+  std::map<std::string, int> used;
+  chains[0].name = prefix + (has_roles ? "spine" : "main");
+  chains[0].head_last = has_roles && chains[0].pts.size() - 1 >= 3 && chains[0].tail_from < 0;
+  if (has_roles && chains[0].tail_from >= 0) {
+    /* The main chain's far end is named `tail.001` ... (#make_bones): another midline chain with
+     * the role tail becomes `tail.B`, else two bones had the same name and the armature renamed
+     * one, which lost its vertex group (T-rex, Detail 0.9, Variation 4). */
+    used["tail"] = 1;
+  }
+  for (const int i : chains.index_range()) {
+    Chain &ch = chains[i];
+    if (i == 0 || done[i]) {
+      continue;
+    }
+    const std::string let = letters(letter);
+    letter++;
+    if (!ch.name_override.empty()) {
+      ch.name = prefix + ch.name_override;
+      continue;
+    }
+    std::string base;
+    if (has_roles && !ch.role.empty()) {
+      int &n = used[ch.role];
+      base = prefix + ch.role + (n == 0 ? "" : "." + letters(n));
+      n++;
+    }
+    else {
+      base = prefix + "limb." + let;
+    }
+    ch.name = base;
+    if (ch.pairs >= 0 && !done[ch.pairs]) {
+      chains[ch.pairs].name = base;
+      done[ch.pairs] = true;
+    }
+    done[i] = true;
+  }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Bones
+ * \{ */
+
+PieceBones make_bones(const Vector<Chain> &chains,
+                      const bool root_stub,
+                      const std::string &prefix,
+                      const std::optional<float> ground_z,
+                      const int piece_index,
+                      JointIds &joints)
+{
+  PieceBones out;
+  Vector<BoneSpec> &bones = out.bones;
+  Vector<int> first_of_chain(chains.size(), -1);
+  Vector<int> parent_bone(chains.size(), -1);
+  auto joint = [&](const int ci, const int k) {
+    const int nid = chains[ci].jn[k];
+    std::array<int, 4> key = nid >= 0 ? std::array<int, 4>{piece_index, 0, nid, 0} :
+                                        std::array<int, 4>{piece_index, 1, ci, k};
+    auto it = joints.find(key);
+    if (it == joints.end()) {
+      it = joints.emplace(key, int(joints.size())).first;
+    }
+    return it->second;
+  };
+  int stub_idx = -1;
+  if (root_stub) {
+    const Chain &c0 = chains[0];
+    const float3 p_root = c0.pts[0];
+    float3 head;
+    if (ground_z.has_value() && p_root.z - *ground_z > 1.0f * std::max(c0.rad[0], 1e-9f)) {
+      head = float3(p_root.x, p_root.y, *ground_z);
+    }
+    else {
+      const float3 d = c0.pts[1] - c0.pts[0];
+      const float n = math::length(d);
+      head = p_root - (n > 0.0f ? d / n : float3(0, 0, 1)) * std::max(c0.rad[0], 1e-6f);
+    }
+    stub_idx = 0;
+    BoneSpec b;
+    b.name = prefix + "root";
+    b.head = head;
+    b.tail = p_root;
+    b.radius_head = b.radius_tail = c0.rad[0];
+    b.weight_radius_head = c0.rad[0];
+    b.parent = -1;
+    b.connect = false;
+    b.joint_head =
+        joints.emplace(std::array<int, 4>{piece_index, 2, 0, 0}, int(joints.size())).first->second;
+    b.joint_tail = joint(0, 0);
+    bones.append(std::move(b));
+    out.chain.append(-1);
+    out.side.append(0);
+  }
+  for (const int ci : chains.index_range()) {
+    const Chain &ch = chains[ci];
+    const int nb = ch.pts.size() - 1;
+    for (int k = 0; k < nb; k++) {
+      char num[16];
+      std::string name;
+      if (ci == 0 && !root_stub) {
+        if (k == 0) {
+          name = prefix + "root";
+        }
+        else {
+          std::snprintf(num, sizeof(num), ".%03d", k);
+          name = ch.name + num;
+        }
+      }
+      else {
+        std::snprintf(num, sizeof(num), ".%03d", k + 1);
+        name = ch.name + num + (ch.side ? std::string(".") + ch.side : std::string());
+      }
+      if (ci == 0 && k == nb - 1 && ch.head_last) {
+        name = prefix + "head";
+      }
+      if (ci == 0 && ch.tail_from >= 0 && k >= ch.tail_from) {
+        std::snprintf(num, sizeof(num), ".%03d", k - ch.tail_from + 1);
+        name = prefix + "tail" + num;
+      }
+      int jh = joint(ci, k);
+      int par;
+      bool conn;
+      if (k == 0) {
+        if (ci == 0) {
+          par = root_stub ? stub_idx : -1;
+          conn = root_stub;
+        }
+        else {
+          const int e = ch.attach_joint;
+          if (e >= 0) {
+            jh = joint(ch.parent, e);
+          }
+          if ((ch.link_mode == LinkMode::Offset || chains[ch.parent].even) &&
+              first_of_chain[ch.parent] >= 0)
+          {
+            /* The limb starts at the surface of its parent's volume. Parent link = the nearest
+             * bone of the parent chain, NOT connected, so the joint (hip, shoulder) stays where
+             * the limb leaves the body and the body bone carries the limb rigidly. A mirror pair
+             * uses the same parent bone. */
+            const int pf = first_of_chain[ch.parent];
+            const int npb = chains[ch.parent].pts.size() - 1;
+            const int partner = ch.pairs;
+            if (partner >= 0 && parent_bone[partner] >= 0 && chains[partner].parent == ch.parent) {
+              par = parent_bone[partner];
+            }
+            else {
+              /* The bones next to the attach joint e: the one ending there and the one starting
+               * there; the nearer one to the limb's first joint carries the limb. */
+              Vector<int> cand;
+              if (e == 0 && ch.parent == 0 && stub_idx >= 0) {
+                cand.append(stub_idx); /* the stub bone ends at the root joint */
+              }
+              for (const int kk : {e - 1, e}) {
+                if (0 <= kk && kk < npb) {
+                  cand.append(pf + kk);
+                }
+              }
+              if (cand.is_empty()) {
+                cand.append(pf);
+              }
+              const float3 q = ch.pts[0];
+              int best = cand[0];
+              float bd = 1e30f;
+              for (const int bi : cand) {
+                const float3 a_ = bones[bi].head, b_ = bones[bi].tail;
+                const float3 ab = b_ - a_;
+                const float t_ = std::min(
+                    1.0f,
+                    std::max(0.0f, math::dot(q - a_, ab) / std::max(math::dot(ab, ab), 1e-18f)));
+                /* The bone ending at the joint wins unless the other is nearer by half a radius
+                 * (octopus: arms on the bone below the hub, not on the long head bone). */
+                const float dd = math::distance(q, a_ + ab * t_) -
+                                 0.5f * ch.rad[0] * float(bi == cand[0]);
+                if (dd < bd) {
+                  best = bi;
+                  bd = dd;
+                }
+              }
+              par = best;
+            }
+            parent_bone[ci] = par;
+            /* Connected only when it starts exactly at the tail of that bone (a head on top of
+             * the spine); OFFSET limbs are never connected. */
+            conn = ch.link_mode != LinkMode::Offset &&
+                   math::distance(ch.pts[0], bones[par].tail) < 1e-7f;
+          }
+          else if (e >= 1 && first_of_chain[ch.parent] >= 0) {
+            par = first_of_chain[ch.parent] + (e - 1);
+            conn = true;
+          }
+          else {
+            par = root_stub ? stub_idx : -1;
+            conn = root_stub;
+          }
+        }
+      }
+      else {
+        par = bones.size() - 1;
+        conn = true;
+      }
+      if (k == 0) {
+        first_of_chain[ci] = bones.size();
+      }
+      BoneSpec b;
+      b.name = name;
+      b.head = ch.pts[k];
+      b.tail = ch.pts[k + 1];
+      b.radius_head = ch.rad[k];
+      b.radius_tail = ch.rad[k + 1];
+      /* The first bone of a child chain starts at the parent's node, where the inside radius is
+       * the PARENT's (thick). Its capsule must not swallow the parent's body: it starts with its
+       * own thickness. */
+      b.weight_radius_head = (k == 0 && ci > 0) ? std::min(ch.rad[k], ch.rad[k + 1]) : ch.rad[k];
+      b.parent = par;
+      b.connect = conn;
+      b.joint_head = jh;
+      b.joint_tail = joint(ci, k + 1);
+      bones.append(std::move(b));
+      out.chain.append(ci);
+      out.side.append(ch.side);
+    }
+  }
+  return out;
+}
+
+/** \} */
+
+}  // namespace blender::ed::armature::from_mesh

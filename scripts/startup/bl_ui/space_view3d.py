@@ -3638,6 +3638,9 @@ class VIEW3D_MT_armature_add(Menu):
 
         layout.operator_context = "EXEC_REGION_WIN"
         layout.operator("object.armature_add", text="Single Bone", icon="BONE_DATA")
+        # BFA - Armature from Mesh (#7301): a rig made along the centre lines of the selected meshes
+        layout.separator()
+        layout.operator("object.armature_from_mesh", icon="ARMATURE_DATA")
 
 
 class VIEW3D_MT_light_add(Menu):
@@ -4856,6 +4859,12 @@ class VIEW3D_MT_object_parent(Menu):
         # BFA - removed to use the above parent menu, contexually consistent
 
         layout.operator_enum("object.parent_clear", "type")
+
+        # BFA - Armature from Mesh (#7301): next to the parenting entries, the rig it makes is parented to the mesh
+        layout.separator()
+
+        layout.operator("object.armature_from_mesh", icon="ARMATURE_DATA")
+        layout.operator("object.armature_from_mesh_remove", icon="REMOVE")
 
 
 class VIEW3D_MT_object_track(Menu):
@@ -6600,6 +6609,11 @@ class VIEW3D_MT_edit_mesh(Menu):
 
         layout.menu("VIEW3D_MT_edit_mesh_delete")
         layout.menu("VIEW3D_MT_edit_mesh_dissolve")  # bfa menu
+
+        # BFA - Armature from Mesh (#7301): runs on the whole mesh and ends in Object Mode with the new armature
+        layout.separator()
+
+        layout.operator("object.armature_from_mesh", icon="ARMATURE_DATA")
 
 
 # bfa menu
