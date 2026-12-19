@@ -3791,10 +3791,9 @@ class VIEW3D_MT_add(Menu):
 
         layout.separator()
 
-        if VIEW3D_MT_armature_add.is_extended():
-            layout.menu("VIEW3D_MT_armature_add", icon="OUTLINER_OB_ARMATURE")
-        else:
-            layout.operator("object.armature_add", text="Armature", icon="OUTLINER_OB_ARMATURE")
+        # BFA - the Armature entry is always a menu now: it holds Single Bone and Armature from Mesh (#7301).
+        # Before, it was a plain Single Bone button unless an add-on extended the menu, which hid the new entry.
+        layout.menu("VIEW3D_MT_armature_add", icon="OUTLINER_OB_ARMATURE")
 
         layout.menu("VIEW3D_MT_lattice_add", icon="OUTLINER_OB_LATTICE")
 

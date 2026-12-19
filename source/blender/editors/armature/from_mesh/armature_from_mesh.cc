@@ -107,6 +107,8 @@ constexpr const char *BENDY_SHAPE_PREFIX = "BendyShape";
 constexpr float EST_SECONDS_PER_KFACE = 0.09f;
 /** Shorter estimated runs show no progress (it would only flash). */
 constexpr float PROGRESS_MIN_SECONDS = 1.5f;
+/** Esc is looked for at most this often (seconds) from the progress callback. */
+constexpr double ESC_POLL_SECONDS = 0.05;
 /** Share of the bar used by the analysis; the armature 0.88..0.91, the weights the rest. */
 constexpr float ANALYSE_SHARE = 0.88f;
 constexpr float ARMATURE_SHARE = 0.91f;
@@ -214,7 +216,7 @@ class CursorProgress {
       last_ = percent;
       if (std::getenv("AFM_LOG_PROGRESS") !=
           nullptr) { /* TEMPORARY: test hook, logs what the cursor shows */
-        std::fprintf(stderr, "AFMPROGRESS %d\n", percent);
+        std::fprintf(stderr, "AFMPROGRESS %d t=%.2f\n", percent, now_seconds());
       }
       WM_cursor_progress(win_, 0.01f * float(percent));
     }
@@ -582,11 +584,53 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.has_cursor = true;
   input.cursor = float3(scene->cursor.location);
 
+  /* Esc: the analysis runs inside this callback and never returns to the main loop, so the
+   * window system's events are read from the progress callback (at most every EscPoll interval).
+   * Nothing is changed in the scene before the analysis has finished, so stopping here leaves no
+   * object and no undo step. From the redo panel the undo system brings the previous result back
+   * when this operator returns cancelled (#ED_undo_operator_repeat). */
+  G.is_break = false;
+  bool stopped_by_user = false;
+  const double run_start = now_seconds();
+  double last_poll = run_start;
+  /* TEMPORARY test hook: window tests with simulated events cannot press Esc (they never reach
+   * the window system's key handling), so AFM_TEST_ESC_RUN=n / AFM_TEST_ESC_AT=s makes the n-th
+   * run of the session behave as if Esc was pressed s seconds after it started. */
+  static int run_counter = 0;
+  run_counter++;
+  const char *test_run = std::getenv("AFM_TEST_ESC_RUN");
+  const char *test_at = std::getenv("AFM_TEST_ESC_AT");
+  const bool test_esc = test_run != nullptr && test_at != nullptr &&
+                        std::atoi(test_run) == run_counter;
   auto progress = [&](const float f) {
     cursor.update(ANALYSE_SHARE * f);
+    const double now = now_seconds();
+    if (test_esc && now - run_start >= std::atof(test_at)) {
+      stopped_by_user = true;
+      return false;
+    }
+    if (now - last_poll >= ESC_POLL_SECONDS) {
+      last_poll = now;
+      if (WM_window_poll_break()) {
+        if (std::getenv("AFM_LOG_PROGRESS") != nullptr) { /* TEMPORARY: test hook */
+          std::fprintf(stderr, "AFMPROGRESS esc t=%.2f\n", now_seconds());
+        }
+        stopped_by_user = true;
+        return false;
+      }
+    }
     return true;
   };
   RigResult rig = analyse_rig(input, options, progress);
+  if (stopped_by_user) {
+    G.is_break = false;
+    /* In the status bar, as the summary of a finished run: the reports of a cancelled operator are
+     * shown nowhere, and after a stop from the redo panel the panel keeps the new values while
+     * the previous rig is back, so the user needs to see that the run was stopped. */
+    BKE_report(CTX_wm_reports(C), RPT_INFO, "Armature from Mesh cancelled");
+    WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
+    return cancel();
+  }
   if (!rig.finished || rig.bones.is_empty()) {
     BKE_report(op->reports, RPT_ERROR, "No centre line found in the selected meshes");
     return cancel();
@@ -719,12 +763,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   DEG_id_tag_update(&scene->id, ID_RECALC_SELECT);
   WM_event_add_notifier(C, NC_OBJECT | ND_DRAW, nullptr);
   WM_event_add_notifier(C, NC_SCENE | ND_OB_ACTIVE, scene);
-  BKE_reportf(op->reports,
+  /* BFA - the summary goes to the window manager's report list (status bar) and not to the
+   * operator's: the window manager logs every finished operator's reports to the console, which
+   * flooded it with one line per redo panel change. The banner shows it in the status bar. */
+  BKE_reportf(CTX_wm_reports(C),
               RPT_INFO,
               "Armature from Mesh: %d bones, %.1f s. %s",
               int(rig.bones.size()),
               now_seconds() - t_start,
               rig.symmetry_message.c_str());
+  WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;
 }
 

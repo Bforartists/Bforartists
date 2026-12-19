@@ -286,6 +286,8 @@ struct ChainParams {
   int main_min = 0;
   Spacing spacing = Spacing::Auto;
   float branch_snap = EVEN_BRANCH_SNAP;
+  /** Variation: multiplies the bone length from the start (larger = fewer bones). */
+  float bone_scale = 1.0f;
 };
 
 Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params);

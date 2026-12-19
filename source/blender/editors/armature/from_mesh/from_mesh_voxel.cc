@@ -529,26 +529,37 @@ static double estimate_thin(const SurfaceBVH &bvh,
                             Span<double3> V,
                             Span<int3> T,
                             const double diag,
-                            const int seed)
+                            const int seed,
+                            const int sample_count)
 {
-  const Vector<SurfaceSample> samples = surface_samples(V, T, 6000, seed);
+  const Vector<SurfaceSample> samples = surface_samples(V, T, sample_count, seed);
   const double eps = 1e-5 * diag;
+  /* One slot per sample (negative = no hit): the result does not depend on the thread count. */
+  Array<double> thickness(samples.size(), -1.0);
+  threading::parallel_for(samples.index_range(), 256, [&](const IndexRange range) {
+    for (const int64_t i : range) {
+      const SurfaceSample &s = samples[i];
+      float3 origin = float3(s.p - s.n * eps);
+      const float3 dir = float3(-s.n);
+      for (int k = 0; k < 4; k++) {
+        const SurfaceBVH::Hit hit = bvh.ray_cast(origin, dir);
+        if (hit.tri < 0) {
+          break;
+        }
+        /* A hit on the far wall of the same solid has its outward normal along the ray; a hit with
+         * the normal against the ray is another overlapping shell being entered: skip it. */
+        if (math::dot(hit.normal, dir) > 0.3f) {
+          thickness[i] = math::distance(double3(hit.point), s.p);
+          break;
+        }
+        origin = hit.point + dir * float(eps);
+      }
+    }
+  });
   Vector<double> th;
-  for (const SurfaceSample &s : samples) {
-    float3 origin = float3(s.p - s.n * eps);
-    const float3 dir = float3(-s.n);
-    for (int k = 0; k < 4; k++) {
-      const SurfaceBVH::Hit hit = bvh.ray_cast(origin, dir);
-      if (hit.tri < 0) {
-        break;
-      }
-      /* A hit on the far wall of the same solid has its outward normal along the ray; a hit with
-       * the normal against the ray is another overlapping shell being entered: skip it. */
-      if (math::dot(hit.normal, dir) > 0.3f) {
-        th.append(math::distance(double3(hit.point), s.p));
-        break;
-      }
-      origin = hit.point + dir * float(eps);
+  for (const double t : thickness) {
+    if (t >= 0.0) {
+      th.append(t);
     }
   }
   if (th.is_empty()) {
@@ -1124,7 +1135,8 @@ VoxelPlan plan_voxel_grid(const TriMeshRef &mesh, const VoxelSettings &settings)
   const Prepared p = prepare(mesh);
   const Vector<float3> Vf = to_float(p.V);
   const SurfaceBVH bvh(Vf, p.T);
-  const double thin_t = estimate_thin(bvh, p.V, p.T, p.diag, settings.seed);
+  const double thin_t = estimate_thin(
+      bvh, p.V, p.T, p.diag, settings.seed, settings.plan_samples);
   const double h = voxel_size_for(thin_t, signed_volume(p.V, p.T), p.diag, settings);
   plan.thin = float(thin_t);
   plan.voxel_size = float(h);
@@ -1170,7 +1182,7 @@ CentreLine voxel_centre_line(const TriMeshRef &mesh,
   out.timing.append({"gather", now_seconds() - t_start});
 
   double t0 = now_seconds();
-  const double thin_t = estimate_thin(bvh, p.V, p.T, p.diag, settings.seed);
+  const double thin_t = estimate_thin(bvh, p.V, p.T, p.diag, settings.seed, settings.thin_samples);
   const double volume = signed_volume(p.V, p.T);
   const double h = voxel_size_for(thin_t, volume, p.diag, settings);
   out.timing.append({"size", now_seconds() - t0});

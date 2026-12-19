@@ -687,6 +687,14 @@ void WM_cursor_time(wmWindow *win, int nr);
  */
 void WM_cursor_progress(wmWindow *win, float progress_factor);
 
+/**
+ * BFA - Armature from Mesh (#7301): for long operators that run inside `exec` on the main thread.
+ * Reads the pending window system events (without handling them) and returns true when Esc was
+ * pressed (#G.is_break). The caller resets `G.is_break` before it starts. A quit, window close or
+ * file open request read here also returns true and is not carried out (the user repeats it).
+ */
+bool WM_window_poll_break();
+
 wmCursorOverlay *WM_cursor_overlay_activate(short space_type,
                                             short region_type,
                                             wmCursorOverlayPoll poll,

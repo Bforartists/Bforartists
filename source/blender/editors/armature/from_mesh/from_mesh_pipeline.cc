@@ -21,8 +21,15 @@
  *   cannot resolve the thinnest part). Else voxel thinning runs and is taken when its end count
  *   lies in [low, E_c + max(3, 0.25 E_c)], low = E_c for closed meshes, 0 for open ones.
  *
- * Variation: number v > 0 tries candidates v, v + 7, ... (at most #VARIATION_ATTEMPTS) until one
- * differs enough from the default result; the default result is cached per input.
+ * Variation: number v > 0 tries candidates until one differs enough from the default result; the
+ * default result is cached per input. Candidate 0 is the prototype's (turned voxel grid, other
+ * contraction strength, second-best method). The next candidates keep that centre line (it is the
+ * expensive step: seconds on a flower or a dense tree) and vary the cheap chain rules instead (how
+ * straight the bones run, how many there are); only #VARIATION_NEW_CENTRE_AT asks for a second
+ * centre line. A Variation run costs one centre line more than the default run, at most two.
+ *
+ * Work that does not depend on the variation number (BVH, mirror plane, the thin-shape decision of
+ * Auto) is done once per #analyse_rig call (#SharedWork).
  *
  * Differences to Python: the random generators are not numpy's (variation numbers above 5 give
  * other angles than Python, the mirror samples are other points); the variation cache key is a
@@ -32,6 +39,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <limits>
 #include <memory>
 
 #include "BLI_math_vector.hh"
@@ -57,7 +65,17 @@ constexpr int VOXEL_MAX_ENDS = 12;
 constexpr int AUTO_END_WINDOW = 3;
 constexpr float AUTO_END_SHARE = 0.25f;
 
+/** Candidates tried per Variation number (the prototype tried 8, each with its own centre line).
+ */
 constexpr int VARIATION_ATTEMPTS = 8;
+/**
+ * Candidates before this one keep the centre line of the Variation number; this one and the later
+ * ones take a second centre line (#second_centre_number). Without it a centre line
+ * that gives an unusable bone count could never be left. Costs a second centre line, only when
+ * the first four candidates all failed.
+ */
+constexpr int VARIATION_NEW_CENTRE_AT = 4;
+constexpr int VARIATION_STEP = 7;
 constexpr float VARIATION_BONES_LO = 0.7f, VARIATION_BONES_HI = 1.4f;
 constexpr float VARIATION_MIN_DIFF = 0.02f;
 constexpr int VARIATION_CACHE_SIZE = 8;
@@ -85,6 +103,52 @@ static VariationParams variation_params(const int v)
   const float factor = 0.6f + 0.9f * rng.get_float();
   const bool second = rng.get_float() < 0.4f;
   return {angle, factor, second};
+}
+
+/**
+ * Number of the second centre line of Variation `v`: the first of v + 4 * STEP, v + 5 * STEP, ...
+ * whose method choice ("second-best method") differs from the one of `v`. When the four candidates
+ * of the first centre line all have an unusable bone count, the method is the usual cause (the
+ * second-best method of the dragon or the eagle is voxel thinning with 370 to 390 bones against
+ * 51 and 11); a second centre line with the same method failed the same way, and the run then
+ * returned such a rig.
+ */
+static int second_centre_number(const int v)
+{
+  const bool second = variation_params(v).second;
+  for (int k = VARIATION_NEW_CENTRE_AT; k < VARIATION_NEW_CENTRE_AT + 16; k++) {
+    if (variation_params(v + VARIATION_STEP * k).second != second) {
+      return v + VARIATION_STEP * k;
+    }
+  }
+  return v + VARIATION_STEP * VARIATION_NEW_CENTRE_AT;
+}
+
+/**
+ * What a candidate changes in the cheap chain stages. Candidate 0 of a number changes nothing
+ * here (identity), later ones draw both factors from their number.
+ */
+struct StyleParams {
+  /** Multiplies the straightening tolerance (larger = fewer, straighter bones). */
+  float straighten = 1.0f;
+  /** Multiplies the bone length (larger = fewer bones). */
+  float bone_scale = 1.0f;
+};
+
+/** Range of the factors of #StyleParams (log-uniform): +-45 % keeps the bone count usable. */
+constexpr float STYLE_STRAIGHTEN_LO = 0.5f, STYLE_STRAIGHTEN_HI = 2.0f;
+constexpr float STYLE_BONE_SCALE_LO = 0.8f, STYLE_BONE_SCALE_HI = 1.3f;
+
+static StyleParams style_params(const int number)
+{
+  RandomNumberGenerator rng(3000 + number);
+  auto log_uniform = [&](const float lo, const float hi) {
+    return lo * std::pow(hi / lo, rng.get_float());
+  };
+  StyleParams out;
+  out.straighten = log_uniform(STYLE_STRAIGHTEN_LO, STYLE_STRAIGHTEN_HI);
+  out.bone_scale = log_uniform(STYLE_BONE_SCALE_LO, STYLE_BONE_SCALE_HI);
+  return out;
 }
 
 /** Progress of one step inside the whole analysis (0..1). Returns false when stopped. */
@@ -134,6 +198,39 @@ struct ScaledProgress {
   }
 };
 
+/**
+ * Work that does not depend on the variation number, made once per #analyse_rig call and reused by
+ * every candidate. `voxel_viable` is the thin-shape decision of Auto: it is made once (the first
+ * candidate asks, the others reuse it) instead of 8 times.
+ */
+struct SharedWork {
+  /** -1 = not decided yet. */
+  int voxel_viable = -1;
+  float thin_ratio = 0.0f;
+  /** Mirror plane: asked once (`plane_done`). */
+  bool plane_done = false;
+  std::optional<MirrorPlane> plane;
+  /** The centre line of one number, kept for the candidates that reuse it (-1 = none). */
+  int centre_number = -1;
+  CentreChoice centre;
+  std::unique_ptr<SurfaceBVH> bvh;
+};
+
+/** Thin-shape decision of Auto (see #VOXEL_GRID_MIN_RATIO), made once per call. */
+static bool voxel_grid_viable(SharedWork *shared, const TriMeshRef &mesh)
+{
+  if (shared != nullptr && shared->voxel_viable >= 0) {
+    return shared->voxel_viable != 0;
+  }
+  const VoxelPlan plan = plan_voxel_grid(mesh, VoxelSettings());
+  const bool viable = plan.ratio >= VOXEL_GRID_MIN_RATIO;
+  if (shared != nullptr) {
+    shared->voxel_viable = viable ? 1 : 0;
+    shared->thin_ratio = plan.ratio;
+  }
+  return viable;
+}
+
 static int count_ends_raw_joined(const CentreLine &line)
 {
   Graph g = graph_from_centre_line(line);
@@ -147,6 +244,7 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
                                       const bool open_mesh,
                                       const int variation,
                                       const float3 &turn_axis,
+                                      SharedWork *shared,
                                       ProgressFn progress)
 {
   /* The methods never prune harder than the default (0.6); Detail below it removes limbs by
@@ -155,7 +253,7 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
   if (shape == Shape::Auto && std::abs(detail - AUTO_PICK_DETAIL) > 1e-6f) {
     const ScaledProgress first{progress, 0.0f, 0.5f};
     const CentreChoice pick = centre_line_stage(
-        mesh, Shape::Auto, AUTO_PICK_DETAIL, open_mesh, variation, turn_axis, first);
+        mesh, Shape::Auto, AUTO_PICK_DETAIL, open_mesh, variation, turn_axis, shared, first);
     if (!pick.finished) {
       return pick;
     }
@@ -166,6 +264,7 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
                              false,
                              variation,
                              turn_axis,
+                             shared,
                              second);
   }
   const VariationParams vp = variation_params(variation);
@@ -193,9 +292,8 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
     run_voxel = ends_limbs <= VOXEL_MAX_ENDS;
     if (run_voxel) {
       /* A shape too thin for the voxel budget is not even tried (flower: 27.7 s for 4866 ends
-       * that were thrown away). */
-      const VoxelPlan plan = plan_voxel_grid(mesh, VoxelSettings());
-      if (plan.ratio < VOXEL_GRID_MIN_RATIO) {
+       * that were thrown away). Decided once per call, not once per candidate. */
+      if (!voxel_grid_viable(shared, mesh)) {
         run_voxel = false;
       }
     }
@@ -356,14 +454,35 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   return h;
 }
 
-static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+/**
+ * One complete analysis. `centre_number` is the variation number the centre line is made with (0 =
+ * the default centre line); `style` changes the chain stages only; `shared` carries what does not
+ * depend on the number.
+ */
+static RigResult analyse_once(const AnalysisInput &in,
+                              const RigOptions &opts,
+                              const int centre_number,
+                              const StyleParams &style,
+                              SharedWork &shared,
+                              ProgressFn progress)
 {
   RigResult R;
   StepProgress steps(progress, 0.0f, 1.0f);
+  /* Esc: every step boundary asks the callback and leaves at once when it says stop. */
+  auto stopped = [&]() {
+    if (steps.stopped()) {
+      R.finished = false;
+      return true;
+    }
+    return false;
+  };
   const TriMeshRef &mesh = in.mesh;
   double t0 = now_seconds();
   steps.at(0.0f, W_GATHER);
-  const SurfaceBVH bvh(mesh.positions, mesh.tris);
+  if (!shared.bvh) {
+    shared.bvh = std::make_unique<SurfaceBVH>(mesh.positions, mesh.tris);
+  }
+  const SurfaceBVH &bvh = *shared.bvh;
   float3 lo = mesh.positions[0], hi = mesh.positions[0];
   for (const float3 &p : mesh.positions) {
     lo = math::min(lo, p);
@@ -376,6 +495,9 @@ static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, P
   /* Separate rigid parts: one bone per part. */
   const float s_pieces = W_GATHER;
   steps.at(s_pieces, W_PIECES);
+  if (stopped()) {
+    return R;
+  }
   if (opts.shape == Shape::Auto || opts.shape == Shape::Pieces) {
     t0 = now_seconds();
     Assembly as;
@@ -420,12 +542,19 @@ static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, P
       cands.append({in.local_x, in.object_origin, "local X"});
     }
     cands.append({float3(1, 0, 0), float3(0.0f), "world X"});
-    plane = find_plane(mesh, bvh, diag, sym_tol, cands);
+    if (!shared.plane_done) {
+      shared.plane = find_plane(mesh, bvh, diag, sym_tol, cands);
+      shared.plane_done = true;
+    }
+    plane = shared.plane;
     R.timing.append({"plane", now_seconds() - t0});
   }
   const float3 axis = (plane.has_value() && plane->ok) ? plane->normal : float3(0, 0, 1);
   const float s_centre = s_pieces + W_PIECES;
   steps.at(s_centre, W_CENTRE);
+  if (stopped()) {
+    return R;
+  }
   t0 = now_seconds();
   const ScaledProgress centre_cb{progress, s_centre, s_centre + W_CENTRE};
   auto centre_fn = [&](const float f) { return centre_cb(f); };
@@ -435,14 +564,23 @@ static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, P
     cc.method = in.raw_method;
     cc.voxel_size = in.raw_voxel_size;
   }
+  else if (shared.centre_number == centre_number && shared.centre.finished) {
+    /* A candidate of the same number: the centre line is the expensive step and stays. */
+    cc = shared.centre;
+  }
   else {
     cc = centre_line_stage(mesh,
                            opts.shape == Shape::Pieces ? Shape::Auto : opts.shape,
                            opts.detail,
                            has_boundary_edges(mesh),
-                           opts.variation,
+                           centre_number,
                            axis,
+                           &shared,
                            ProgressFn(centre_fn));
+    if (cc.finished) {
+      shared.centre_number = centre_number;
+      shared.centre = cc;
+    }
   }
   if (!cc.finished) {
     R.finished = false;
@@ -453,6 +591,9 @@ static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, P
 
   const float s_graph = s_centre + W_CENTRE;
   steps.at(s_graph, W_GRAPH);
+  if (stopped()) {
+    return R;
+  }
   t0 = now_seconds();
   Graph g = graph_from_centre_line(cc.line);
   inside_radii(g, bvh);
@@ -468,6 +609,9 @@ static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, P
    * line is made exactly symmetric before tree, chains and bones exist. */
   const float s_sym = s_graph + W_GRAPH;
   steps.at(s_sym, W_SYMMETRY);
+  if (stopped()) {
+    return R;
+  }
   t0 = now_seconds();
   R.symmetry_message = opts.symmetry ? "Not symmetric: plain rig" : "Symmetry off";
   std::optional<Frame> frame;
@@ -568,6 +712,9 @@ static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, P
   for (const int oi : order.index_range()) {
     const Vector<int> &comp = pieces[order[oi]];
     steps.at(s_chains, W_CHAINS, float(oi) / float(order.size()));
+    if (stopped()) {
+      return R;
+    }
     int root = choose_root(g, comp, opts.root, in.has_cursor ? &cursor : nullptr);
     if (symmetric) {
       /* The tree of a symmetric centre line starts ON the plane (it is made on one half and
@@ -610,7 +757,8 @@ static RigResult analyse_once(const AnalysisInput &in, const RigOptions &opts, P
     }
     place_junctions(tree);
     ChainParams cp;
-    cp.straighten = opts.straighten;
+    cp.straighten = opts.straighten * style.straighten;
+    cp.bone_scale = style.bone_scale;
     cp.bone_length = opts.bone_length;
     cp.max_bones = std::max<int>(8, opts.max_bones / std::max<int>(pieces.size(), 1));
     cp.noise = cc.method == "BLOB" ? cc.voxel_size * 1.2f : 0.0f;
@@ -781,12 +929,19 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       }
     }
   };
+  SharedWork shared;
+  auto with_thin_ratio = [&](RigResult R) {
+    if (shared.voxel_viable >= 0) {
+      R.info.append({"thin_ratio", double(shared.thin_ratio)});
+    }
+    return R;
+  };
   if (opts.variation <= 0) {
     RigOptions o = opts;
     o.variation = 0;
-    RigResult R = analyse_once(in, o, progress);
+    RigResult R = analyse_once(in, o, 0, StyleParams(), shared, progress);
     store(R);
-    return R;
+    return with_thin_ratio(std::move(R));
   }
   const Summary *base = nullptr;
   for (const CacheEntry &e : cache) {
@@ -800,7 +955,7 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
     RigOptions o0 = opts;
     o0.variation = 0;
     const ScaledProgress p0{progress, 0.0f, 0.3f};
-    RigResult R0 = analyse_once(in, o0, ProgressFn(p0));
+    RigResult R0 = analyse_once(in, o0, 0, StyleParams(), shared, ProgressFn(p0));
     if (!R0.finished || R0.method == "PIECES" || R0.bones.is_empty()) {
       return R0;
     }
@@ -811,16 +966,30 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
   else {
     base_copy = *base;
   }
-  RigResult best, last;
+  /* Share of the bar of every candidate: the two that make a centre line take most of it. */
+  constexpr float CANDIDATE_SHARE[VARIATION_ATTEMPTS] = {
+      0.60f, 0.05f, 0.05f, 0.05f, 0.20f, 0.05f / 3, 0.05f / 3, 0.05f / 3};
+  RigResult best, nearest;
   bool have_best = false;
   float best_d = -1.0f;
+  /* When no candidate is usable: the one whose bone count is nearest to the default's (|log|
+   * of the ratio), not simply the last one (that gave rigs of 370 bones against 51). */
+  float nearest_ratio = std::numeric_limits<float>::max();
+  float done = 0.0f;
+  const int second_centre = second_centre_number(opts.variation);
   for (int k = 0; k < VARIATION_ATTEMPTS; k++) {
     RigOptions o = opts;
-    o.variation = opts.variation + 7 * k;
-    const float lo = lo0 + (1.0f - lo0) * float(k) / float(VARIATION_ATTEMPTS);
-    const float hi_ = lo0 + (1.0f - lo0) * float(k + 1) / float(VARIATION_ATTEMPTS);
-    const ScaledProgress p{progress, lo, hi_};
-    RigResult R = analyse_once(in, o, ProgressFn(p));
+    const int number = opts.variation + VARIATION_STEP * k;
+    /* The first candidate of a centre line changes nothing else (as the prototype); the following
+     * ones keep the centre line and change the chain rules. */
+    const bool new_centre = k == 0 || k == VARIATION_NEW_CENTRE_AT;
+    const int centre_number = k < VARIATION_NEW_CENTRE_AT ? opts.variation : second_centre;
+    const StyleParams style = new_centre ? StyleParams() : style_params(number);
+    const float a = lo0 + (1.0f - lo0) * done;
+    done += CANDIDATE_SHARE[k];
+    const float b = lo0 + (1.0f - lo0) * std::min(done, 1.0f);
+    const ScaledProgress p{progress, a, b};
+    RigResult R = analyse_once(in, o, centre_number, style, shared, ProgressFn(p));
     if (!R.finished || R.bones.is_empty() || R.method == "PIECES") {
       return R;
     }
@@ -832,21 +1001,26 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
     R.info.append({"variation_attempt", double(k)});
     R.info.append({"variation_diff", double(d)});
     if (usable && d >= VARIATION_MIN_DIFF) {
-      return R;
+      return with_thin_ratio(std::move(R));
     }
     if (usable && d > best_d) {
       best = R;
       have_best = true;
       best_d = d;
     }
-    last = std::move(R);
+    const float ratio = std::abs(
+        std::log(float(std::max(s.bones, 1)) / float(std::max(base_copy.bones, 1))));
+    if (ratio < nearest_ratio) {
+      nearest_ratio = ratio;
+      nearest = std::move(R);
+    }
   }
   if (have_best) {
     best.info.append({"variation_note_best", 1.0});
-    return best;
+    return with_thin_ratio(std::move(best));
   }
-  last.info.append({"variation_note_last", 1.0});
-  return last;
+  nearest.info.append({"variation_note_nearest", 1.0});
+  return with_thin_ratio(std::move(nearest));
 }
 
 }  // namespace blender::ed::armature::from_mesh

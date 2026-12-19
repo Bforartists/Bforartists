@@ -54,6 +54,7 @@ enum class TestStep {
   Pieces = 3,
   Weights = 4,
   Rig = 5,
+  Plan = 6,
 };
 
 static void write_named(std::FILE *f, const char *key, Span<NamedValue> values)
@@ -305,6 +306,22 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
       std::fprintf(f, "], \"seconds_smooth\": %.6f, \"seconds_rigid\": %.6f}\n", t_smooth, t_rigid);
       break;
     }
+    case TestStep::Plan: {
+      VoxelSettings vs;
+      vs.plan_samples = RNA_int_get(op->ptr, "thin_samples");
+      vs.seed = RNA_int_get(op->ptr, "thin_seed");
+      const double t0 = now_seconds();
+      const VoxelPlan plan = plan_voxel_grid(mesh, vs);
+      std::fprintf(f,
+                   "{\"thin\": %.9g, \"voxel_size\": %.9g, \"ratio\": %.9g, \"diagonal\": %.9g, "
+                   "\"seconds\": %.6f}\n",
+                   plan.thin,
+                   plan.voxel_size,
+                   plan.ratio,
+                   plan.diagonal,
+                   now_seconds() - t0);
+      break;
+    }
     case TestStep::Rig: {
       RigOptions ro;
       ro.shape = Shape(RNA_int_get(op->ptr, "shape"));
@@ -367,6 +384,8 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
                    rig.chains,
                    now_seconds() - t_start);
       write_named(f, "timing", rig.timing);
+      std::fprintf(f, ", ");
+      write_named(f, "info", rig.info);
       std::fprintf(f, ", \"bones\": [");
       for (const int i : rig.bones.index_range()) {
         const BoneSpec &b = rig.bones[i];
@@ -412,6 +431,7 @@ void OBJECT_OT_armature_from_mesh_port_test(wmOperatorType *ot)
       {int(TestStep::Pieces), "PIECES", 0, "Assembly of pieces", ""},
       {int(TestStep::Weights), "WEIGHTS", 0, "Weights", ""},
       {int(TestStep::Rig), "RIG", 0, "Whole rig analysis", ""},
+      {int(TestStep::Plan), "PLAN", 0, "Voxel grid plan (thin-shape estimate)", ""},
   };
   rna::StructBuilder srna = ot->srna;
   srna.add_enum("step").label("Step").description("Step to run").items(step_items).default_value(
@@ -436,6 +456,8 @@ void OBJECT_OT_armature_from_mesh_port_test(wmOperatorType *ot)
   srna.add_int("cg_iterations").label("CG Iterations").description("CONTRACT: conjugate gradient iterations per step").default_value(60).range(1, 100000);
   srna.add_int("shape").label("Shape").description("RIG: 0 auto 1 limbs 2 blob 3 pieces").default_value(0).range(0, 3);
   srna.add_int("spacing").label("Spacing").description("RIG: 0 auto 1 even 2 follow").default_value(0).range(0, 2);
+  srna.add_int("thin_samples").label("Thin Samples").description("PLAN: thickness samples").default_value(6000).range(10, 10000000);
+  srna.add_int("thin_seed").label("Thin Seed").description("PLAN: seed of the thickness samples").default_value(1).range(0, 100000);
   srna.add_int("variation").label("Variation").description("RIG: variation number").default_value(0).range(0, 100000);
   srna.add_bool("symmetry").label("Symmetry").description("RIG: mirror plane").default_value(true);
   srna.add_float("branch_snap").label("Branch Snap").description("RIG: spacing compromise").default_value(EVEN_BRANCH_SNAP).range(0.0f, 1.0f);

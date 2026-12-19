@@ -739,7 +739,7 @@ Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params)
   prune_small_limbs(T, limb_share_threshold(params.detail));
   const Graph &g = *T.g;
   ChainParams prm = params;
-  float scale = 1.0f;
+  float scale = params.bone_scale;
   float straighten = params.straighten;
   Vector<Chain> chains;
   for (int rnd = 0; rnd < 40; rnd++) {

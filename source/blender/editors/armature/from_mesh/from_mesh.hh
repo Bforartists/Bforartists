@@ -212,6 +212,16 @@ struct VoxelSettings {
   int smooth = 2;
   /** Seed of the thickness samples (repeatable). */
   int seed = 1;
+  /** Number of surface points the thickness (and so the voxel size) is measured at. */
+  int thin_samples = 6000;
+  /**
+   * The same for the thin-shape decision (#plan_voxel_grid). With 6000 the first percentile rests
+   * on about 60 samples and the flower's ratio moved between 2.10 and 2.33 over five seeds (limit
+   * 2.25); with 200000 it stays within 2.16 to 2.22 (measured), and the parallel rays cost about
+   * 0.1 s on the largest shape. The voxel size keeps #thin_samples so that rigs made by voxel
+   * thinning do not change.
+   */
+  int plan_samples = 200000;
   /** Spurs shorter than this many voxels are noise; negative = 12 * (1 - detail). */
   float noise_voxels = -1.0f;
   /** Chains between two junctions shorter than this many voxels become one junction. */

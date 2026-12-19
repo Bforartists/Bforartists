@@ -1790,6 +1790,11 @@ static void ghost_event_proc_timestamp_warning(const GHOST_IEvent *ghost_event)
 }
 #endif /* !NDEBUG */
 
+/* BFA - Armature from Mesh (#7301): true while #WM_window_poll_break reads events from inside an
+ * operator's exec. The operator still holds pointers to windows and data then, so the events below
+ * must not close windows, load files or run handlers, timers and drawing nested in it. */
+static bool g_window_poll_break_active = false;
+
 /**
  * Called by ghost, here we handle events for windows themselves or send to event system.
  *
@@ -1806,6 +1811,16 @@ static bool ghost_event_proc(const GHOST_IEvent *ghost_event, GHOST_TUserDataPtr
 #ifndef NDEBUG
   ghost_event_proc_timestamp_warning(ghost_event);
 #endif
+
+  /* BFA - Armature from Mesh (#7301): quit, window close and file open during
+   * #WM_window_poll_break stop the running operator like Esc and are not carried out (the user
+   * asks again once it has stopped): doing them inside the operator frees what it is using. */
+  if (g_window_poll_break_active &&
+      ELEM(type, GHOST_kEventQuitRequest, GHOST_kEventWindowClose, GHOST_kEventOpenMainFile))
+  {
+    G.is_break = true;
+    return true;
+  }
 
   if (type == GHOST_kEventQuitRequest) {
     /* Find an active window to display quit dialog in. */
@@ -1986,11 +2001,16 @@ static bool ghost_event_proc(const GHOST_IEvent *ghost_event, GHOST_TUserDataPtr
 
 #if defined(__APPLE__) || defined(WIN32)
           /* MACOS and WIN32 don't return to the main-loop while resize. */
-          int dummy_sleep_ms = 0;
-          wm_window_timers_process(C, &dummy_sleep_ms);
-          wm_event_do_handlers(C);
-          wm_event_do_notifiers(C);
-          wm_draw_update(C);
+          /* BFA - Armature from Mesh (#7301): not while an operator polls for Esc
+           * (#WM_window_poll_break): queued key presses, timers and redraws would run nested in
+           * it. The main loop redraws after it (the notifiers above are kept). */
+          if (!g_window_poll_break_active) {
+            int dummy_sleep_ms = 0;
+            wm_window_timers_process(C, &dummy_sleep_ms);
+            wm_event_do_handlers(C);
+            wm_event_do_notifiers(C);
+            wm_draw_update(C);
+          }
 #endif
         }
       }
@@ -2268,6 +2288,28 @@ void wm_window_events_process(const bContext *C)
   if ((has_event == false) && (sleep_us != 0) && !(G.f & G_FLAG_EVENT_SIMULATE)) {
     BLI_time_sleep_precise_us(sleep_us);
   }
+}
+
+bool WM_window_poll_break()
+{
+  /* BFA - Armature from Mesh (#7301): an operator that runs a long time inside its exec callback
+   * never returns to the main loop, so nobody reads the keyboard and Esc could not stop it.
+   * Only the window system's pending events are read here (the part of #wm_window_events_process
+   * that sets #G.is_break for Esc, see #ghost_event_proc); they are queued as usual and handled
+   * after the operator ends. No handlers, timers or jobs run: #g_window_poll_break_active keeps
+   * #ghost_event_proc from running them for a window resize, and turns quit, window close and
+   * file open into a stop request. */
+  if (G.background || g_system == nullptr || !BLI_thread_is_main() || g_window_poll_break_active) {
+    return G.is_break;
+  }
+  g_window_poll_break_active = true;
+  GPU_render_begin();
+  if (g_system->processEvents(false)) {
+    g_system->dispatchEvents();
+  }
+  GPU_render_end();
+  g_window_poll_break_active = false;
+  return G.is_break;
 }
 
 /** \} */
