@@ -54,19 +54,44 @@ using ProgressFn = FunctionRef<bool(float)>;
 /** \name Input
  * \{ */
 
-/** All selected meshes as one triangle mesh in world space. */
+/**
+ * The coordinate frame the analysis runs in. The analysis is a long chain of float decisions and
+ * a tiny change of the input (the shape moved far from the origin, scaled, turned about Z) used
+ * to give another rig. The frame removes everything that is not the shape: origin at the centre
+ * of the bounding box, size 1 (box diagonal), turned about Z so that the long horizontal axis of
+ * the surface is X. All of it is computed in double from the world positions, so the same shape
+ * gives the same input numbers wherever it sits in the scene and at whatever scale (a turn only
+ * to within the float rounding of the object matrix). `world = centre + scale * Rz(angle) * p`.
+ */
+struct AnalysisFrame {
+  double3 centre = double3(0.0);
+  double scale = 1.0;
+  /** Cosine and sine of the angle that turns the frame into world axes. */
+  double cos_a = 1.0, sin_a = 0.0;
+
+  float3 point_to_frame(const float3 &world) const;
+  float3 point_to_world(const float3 &frame) const;
+  float3 dir_to_frame(const float3 &world) const;
+  float3 dir_to_world(const float3 &frame) const;
+};
+
+/** All selected meshes as one triangle mesh in the analysis frame (see #AnalysisFrame). */
 struct GatheredMesh {
   Vector<float3> positions;
   Vector<int3> tris;
   /** First vertex of every object, plus the total count at the end. */
   Vector<int> object_offsets;
+  AnalysisFrame frame;
 };
 
 /**
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
  * The only step that reads scene data, everything after it works on plain arrays.
+ * `use_frame` false keeps plain world positions (the temporary test operator's older steps).
  */
-GatheredMesh gather_meshes(const Depsgraph &depsgraph, Span<Object *> objects);
+GatheredMesh gather_meshes(const Depsgraph &depsgraph,
+                           Span<Object *> objects,
+                           bool use_frame = true);
 
 /** Borrowed view of a triangle mesh. */
 struct TriMeshRef {
@@ -138,7 +163,8 @@ class SurfaceBVH {
 /** \name Centre line by mesh contraction
  * \{ */
 
-/** Raw centre line: nodes with the radius of the method (mean distance of their vertices), edges. */
+/** Raw centre line: nodes with the radius of the method (mean distance of their vertices), edges.
+ */
 struct CentreLine {
   Vector<float3> positions;
   Vector<float> radii;
@@ -177,7 +203,8 @@ struct ContractSettings {
   /** Conjugate gradient iterations per step and its stop value. */
   int cg_iterations = 60;
   float cg_tolerance = 1e-5f;
-  /** Node spacing after the collapse, in local radii, but not below `min_spacing` of the diagonal. */
+  /** Node spacing after the collapse, in local radii, but not below `min_spacing` of the diagonal.
+   */
   float spacing = 0.6f;
   float min_spacing = 0.003f;
   /** Multiplies the spur threshold (calibrates the radius choice). */
@@ -200,9 +227,11 @@ CentreLine contract_centre_line(const TriMeshRef &mesh,
 
 /** Settings of #voxel_centre_line, names and defaults follow `skeleton_voxel.skeletonize`. */
 struct VoxelSettings {
-  /** 0..1, 0.75 is the Python default of the tool (Detail 0.6 maps to it in `graph.centre_line`). */
+  /** 0..1, 0.75 is the Python default of the tool (Detail 0.6 maps to it in `graph.centre_line`).
+   */
   float detail = 0.75f;
-  /** Voxel size = thin thickness / thin_div: the thinnest tube is about this many voxels across. */
+  /** Voxel size = thin thickness / thin_div: the thinnest tube is about this many voxels across.
+   */
   float thin_div = 2.5f;
   /** Most inside voxels allowed, the voxel size grows until the volume fits. */
   int budget = 6000000;
@@ -239,7 +268,8 @@ struct VoxelPlan {
   /** First percentile of the local thickness. */
   float thin = 0.0f;
   float voxel_size = 0.0f;
-  /** thin / voxel_size: below #VOXEL_GRID_MIN_RATIO the grid is too coarse for the thinnest part. */
+  /** thin / voxel_size: below #VOXEL_GRID_MIN_RATIO the grid is too coarse for the thinnest part.
+   */
   float ratio = 0.0f;
   float diagonal = 0.0f;
 };
@@ -303,7 +333,8 @@ struct Graph {
   void unlink(int a, int b);
   /** Insert a node on the edge (a, b) at fraction t from a. */
   int split_edge(int a, int b, float t);
-  /** Connected pieces as lists of node ids, in order of their lowest node id. Dead nodes are not listed. */
+  /** Connected pieces as lists of node ids, in order of their lowest node id. Dead nodes are not
+   * listed. */
   Vector<Vector<int>> pieces() const;
   /** Nodes with exactly one neighbour. */
   int ends() const;
@@ -364,10 +395,7 @@ bool touching_shells(const TriMeshRef &mesh,
  * between the two centre lines, seen from their surfaces, is at most `gap_factor` times the
  * thinner piece's thickness. Returns the number of joins.
  */
-int join_pieces(Graph &graph,
-                Span<int> face_label,
-                Span<int2> touch,
-                float gap_factor = 1.0f);
+int join_pieces(Graph &graph, Span<int> face_label, Span<int2> touch, float gap_factor = 1.0f);
 
 /** \} */
 
@@ -473,7 +501,8 @@ enum class BoneGroup : int8_t {
   Limbs,
 };
 
-/** One bone of the result, in world space. Parents come before their children. */
+/** One bone of the result, in the analysis frame (see #frame_result_to_world for world space).
+ * Parents come before their children. */
 struct BoneSpec {
   std::string name;
   float3 head;

@@ -118,7 +118,7 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
   const float detail = RNA_float_get(op->ptr, "detail");
   const bool graph_from_voxel = RNA_boolean_get(op->ptr, "use_voxel");
   const Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  const GatheredMesh gm = gather_meshes(*depsgraph, meshes);
+  const GatheredMesh gm = gather_meshes(*depsgraph, meshes, step == TestStep::Rig);
   const TriMeshRef mesh{gm.positions, gm.tris};
   const double t_start = now_seconds();
 
@@ -233,7 +233,8 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
       AnalysisInput ai;
       ai.mesh = mesh;
       ai.object_offsets = gm.object_offsets;
-      const RigResult rig = analyse_rig(ai, ro, {});
+      RigResult rig = analyse_rig(ai, ro, {});
+      frame_result_to_world(rig, gm.frame);
       /* Joints: bones that start or end at the same place share a joint (as the operator does). */
       Vector<float3> joints;
       auto joint_id = [&](const float3 &p) {
@@ -341,9 +342,11 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
       ai.single_object = meshes.size() == 1;
       if (ai.single_object) {
         const float4x4 m = meshes[0]->object_to_world();
-        ai.local_x = math::normalize(float3(m.x_axis()));
-        ai.object_origin = m.location();
+        ai.local_x = math::normalize(gm.frame.dir_to_frame(float3(m.x_axis())));
+        ai.object_origin = gm.frame.point_to_frame(m.location());
       }
+      ai.world_x = gm.frame.dir_to_frame(float3(1.0f, 0.0f, 0.0f));
+      ai.world_origin = gm.frame.point_to_frame(float3(0.0f));
       CentreLine raw;
       char raw_path[1024];
       RNA_string_get(op->ptr, "raw_path", raw_path);
@@ -357,8 +360,8 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
             for (int i = 0; i < nn; i++) {
               float x, y, z, r;
               if (std::fscanf(rf, "%f %f %f %f", &x, &y, &z, &r) == 4) {
-                raw.positions.append(float3(x, y, z));
-                raw.radii.append(r);
+                raw.positions.append(gm.frame.point_to_frame(float3(x, y, z)));
+                raw.radii.append(float(r / gm.frame.scale));
               }
             }
             for (int i = 0; i < ne; i++) {
@@ -374,7 +377,8 @@ static wmOperatorStatus port_test_exec(bContext *C, wmOperator *op)
           std::fclose(rf);
         }
       }
-      const RigResult rig = analyse_rig(ai, ro, {});
+      RigResult rig = analyse_rig(ai, ro, {});
+      frame_result_to_world(rig, gm.frame);
       std::fprintf(f,
                    "{\"method\": \"%s\", \"symmetric\": %s, \"message\": \"%s\", \"chains\": %d, "
                    "\"seconds\": %.6f, ",

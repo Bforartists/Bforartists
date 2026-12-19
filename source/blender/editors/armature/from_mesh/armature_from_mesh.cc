@@ -578,11 +578,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.single_object = meshes.size() == 1;
   if (input.single_object) {
     const float4x4 m = meshes[0]->object_to_world();
-    input.local_x = math::normalize(float3(m.x_axis()));
-    input.object_origin = m.location();
+    input.local_x = math::normalize(gathered.frame.dir_to_frame(float3(m.x_axis())));
+    input.object_origin = gathered.frame.point_to_frame(m.location());
   }
+  input.world_x = gathered.frame.dir_to_frame(float3(1.0f, 0.0f, 0.0f));
+  input.world_origin = gathered.frame.point_to_frame(float3(0.0f));
   input.has_cursor = true;
-  input.cursor = float3(scene->cursor.location);
+  input.cursor = gathered.frame.point_to_frame(float3(scene->cursor.location));
 
   /* Esc: the analysis runs inside this callback and never returns to the main loop, so the
    * window system's events are read from the progress callback (at most every EscPoll interval).
@@ -622,6 +624,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     return true;
   };
   RigResult rig = analyse_rig(input, options, progress);
+  /* BFA - the analysis runs in its own frame (see #AnalysisFrame): everything below is world. */
+  frame_result_to_world(rig, gathered.frame);
   if (stopped_by_user) {
     G.is_break = false;
     /* In the status bar, as the summary of a finished run: the reports of a cancelled operator are
@@ -769,8 +773,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* The summary also names the method that ran, in the words of the Shape option, so a result
    * such as one stiff bone per part explains itself and the user knows which option to change. */
   const char *built_as = (rig.method == "PIECES") ? "Built as separate rigid pieces" :
-                         (rig.method == "BLOB")   ? "Built from the volume (Blob)" :
-                                                    "Built from the centre line (Limbs and Sheets)";
+                         (rig.method == "BLOB") ? "Built from the volume (Blob)" :
+                                                  "Built from the centre line (Limbs and Sheets)";
   BKE_reportf(CTX_wm_reports(C),
               RPT_INFO,
               "Armature from Mesh: %d bones, %.1f s. %s. %s",
@@ -1126,7 +1130,7 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "LOW",
        0,
        "Low",
-       "Few limbs: only the big parts get bones (Detail 0.3)"},
+       "Few bones: only the big parts, cut coarsely (Detail 0.3)"},
       {int(DetailPreset::Medium),
        "MEDIUM",
        0,
@@ -1136,7 +1140,7 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "HIGH",
        0,
        "High",
-       "Keep nearly everything the shape has (Detail 0.9)"},
+       "Keep nearly everything the shape has, cut finely (Detail 0.9)"},
       {int(DetailPreset::Custom), "CUSTOM", 0, "Custom", "A Detail value set with the slider"},
   };
 
@@ -1148,7 +1152,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .default_value(int(Shape::Auto));
   srna.add_float("detail", PROP_FACTOR)
       .label("Detail")
-      .description("How small a limb still gets a chain")
+      .description(
+          "How small a limb still gets a chain, and how finely the chains are cut into bones")
       .default_value(DETAIL_MEDIUM)
       .range(0.0f, 1.0f);
   srna.add_enum("detail_preset")
@@ -1210,8 +1215,10 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
           "default). Each number rebuilds the armature in a different way, and it can take a "
           "moment")
       .default_value(0)
-      .range(0, 100000)
-      .soft_range(0, 20);
+      /* BFA - the maintainer asked for more numbers to pick from (was a soft range of 20). Every
+       * number up to 64 gives its own repeatable rig (port/stable/STABLE.md). */
+      .range(0, 64)
+      .soft_range(0, 64);
   srna.add_bool("in_front")
       .label("In Front")
       .description("Draw the bones in front of the mesh")

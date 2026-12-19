@@ -39,6 +39,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <limits>
 #include <memory>
 
@@ -64,6 +65,18 @@ constexpr int VOXEL_MAX_ENDS = 12;
 /** Auto takes voxel thinning when it finds at most this many (or the share) more ends. */
 constexpr int AUTO_END_WINDOW = 3;
 constexpr float AUTO_END_SHARE = 0.25f;
+
+/**
+ * Detail also sets how finely a chain is cut into bones: the bone count of a chain is multiplied
+ * by 2^(DETAIL_BONE_GAIN * (Detail - 0.6)), so Low (0.3) gives about 0.66 x and High (0.9) about
+ * 1.5 x the bones of Medium on every chain that is longer than one bone. Before this, Detail
+ * changed only which limbs exist, and shapes whose limbs were all above the thresholds (a spine
+ * with fixed limbs) did not react to the presets. 2.0 was chosen from the measured bone counts of
+ * the 58 shapes and 28 real meshes (port/stable/STABLE.md): at 1.0 half of the shapes stayed
+ * under a 25 % spread between Low and High. A fixed bone length (`bone_length` > 0) is not
+ * changed: the user asked for that length.
+ */
+constexpr float DETAIL_BONE_GAIN = 2.0f;
 
 /** Candidates tried per Variation number (the prototype tried 8, each with its own centre line).
  */
@@ -186,6 +199,9 @@ struct CentreChoice {
   std::string method;
   float voxel_size = 0.0f;
   bool finished = true;
+  /** What the Auto pick looked at (reported in the result info; -1 = not run). */
+  int ends_limbs = -1;
+  int ends_voxel = -1;
 };
 
 /** Progress for a part [lo, hi] of a longer run. */
@@ -289,6 +305,7 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
   int ends_limbs = 0;
   if (is_auto) {
     ends_limbs = count_ends_raw_joined(contraction);
+    out.ends_limbs = ends_limbs;
     run_voxel = ends_limbs <= VOXEL_MAX_ENDS;
     if (run_voxel) {
       /* A shape too thin for the voxel budget is not even tried (flower: 27.7 s for 4866 ends
@@ -320,6 +337,7 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
     }
     if (is_auto) {
       const int ends_voxel = count_ends_raw_joined(voxel);
+      out.ends_voxel = ends_voxel;
       const float lim = float(ends_limbs) +
                         std::max<float>(AUTO_END_WINDOW, AUTO_END_SHARE * float(ends_limbs));
       /* On an OPEN mesh contraction makes fans of ends at the open rims, so "voxel thinning must
@@ -541,7 +559,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     if (in.single_object) {
       cands.append({in.local_x, in.object_origin, "local X"});
     }
-    cands.append({float3(1, 0, 0), float3(0.0f), "world X"});
+    cands.append({in.world_x, in.world_origin, "world X"});
     if (!shared.plane_done) {
       shared.plane = find_plane(mesh, bvh, diag, sym_tol, cands);
       shared.plane_done = true;
@@ -588,6 +606,9 @@ static RigResult analyse_once(const AnalysisInput &in,
   }
   R.method = cc.method;
   R.timing.append({"centre_line", now_seconds() - t0});
+  R.info.append({"ends_limbs", double(cc.ends_limbs)});
+  R.info.append({"ends_voxel", double(cc.ends_voxel)});
+  R.info.append({"centre_nodes", double(cc.line.positions.size())});
 
   const float s_graph = s_centre + W_CENTRE;
   steps.at(s_graph, W_GRAPH);
@@ -759,6 +780,9 @@ static RigResult analyse_once(const AnalysisInput &in,
     ChainParams cp;
     cp.straighten = opts.straighten * style.straighten;
     cp.bone_scale = style.bone_scale;
+    if (opts.bone_length <= 0.0f) {
+      cp.bone_scale *= std::exp2(-DETAIL_BONE_GAIN * (opts.detail - AUTO_PICK_DETAIL));
+    }
     cp.bone_length = opts.bone_length;
     cp.max_bones = std::max<int>(8, opts.max_bones / std::max<int>(pieces.size(), 1));
     cp.noise = cc.method == "BLOB" ? cc.voxel_size * 1.2f : 0.0f;
@@ -879,6 +903,23 @@ static RigResult analyse_once(const AnalysisInput &in,
 }
 
 }  // namespace
+
+void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
+{
+  for (BoneSpec &b : result.bones) {
+    b.head = frame.point_to_world(b.head);
+    b.tail = frame.point_to_world(b.tail);
+    const float s = float(frame.scale);
+    b.radius_head *= s;
+    b.radius_tail *= s;
+    b.weight_radius_head *= s;
+  }
+  const float3 n = frame.dir_to_world(result.plane_normal);
+  /* n . p_world = n . centre + scale * (n_frame . p_frame) */
+  result.plane_d = float(double(result.plane_d) * frame.scale + double(n.x) * frame.centre.x +
+                         double(n.y) * frame.centre.y);
+  result.plane_normal = n;
+}
 
 bool has_boundary_edges(const TriMeshRef &mesh)
 {

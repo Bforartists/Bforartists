@@ -67,7 +67,8 @@ struct WeldedMesh {
   Vector<int3> tris;
 };
 
-/** Merge vertices closer than `tol` (grid cells), drop degenerate triangles and unused vertices. */
+/** Merge vertices closer than `tol` (grid cells), drop degenerate triangles and unused vertices.
+ */
 static WeldedMesh weld(const TriMeshRef &mesh, const double tol)
 {
   const int n = mesh.positions.size();
@@ -194,7 +195,8 @@ struct ContractMesh {
       const double3 &P2 = X[F[f][2]];
       const double3 e0 = P2 - P1, e1 = P0 - P2, e2 = P1 - P0;
       const double cr = math::length(math::cross(e1, e2)) + 1e-30;
-      const double c[3] = {-math::dot(e1, e2) / cr, -math::dot(e2, e0) / cr, -math::dot(e0, e1) / cr};
+      const double c[3] = {
+          -math::dot(e1, e2) / cr, -math::dot(e2, e0) / cr, -math::dot(e0, e1) / cr};
       for (int k = 0; k < 3; k++) {
         w[corner_edge[3 * f + k]] += c[k] * 0.5;
       }
@@ -641,9 +643,10 @@ static int prune_spurs(Span<double3> P, Span<double> R, Vector<Vector<int>> &adj
     if (cands.is_empty()) {
       return removed;
     }
-    std::stable_sort(cands.begin(), cands.end(), [](const SpurCandidate &a, const SpurCandidate &b) {
-      return a.ratio < b.ratio;
-    });
+    std::stable_sort(
+        cands.begin(), cands.end(), [](const SpurCandidate &a, const SpurCandidate &b) {
+          return a.ratio < b.ratio;
+        });
     bool did = false;
     for (const SpurCandidate &c : cands) {
       const int j = c.path.last();
@@ -760,7 +763,8 @@ CentreLine contract_centre_line(const TriMeshRef &mesh,
       s.vnode[i] = s.node_index[root[i]];
     }
     /* Node = area-weighted mean of the ORIGINAL vertices that collapsed into it. The contraction
-     * shortens limbs at their tips; the mean of the cross-section ring is the true centre again. */
+     * shortens limbs at their tips; the mean of the cross-section ring is the true centre again.
+     */
     Vector<double> sw(nn, 0.0);
     s.Pn.resize(nn, double3(0.0));
     for (const int i : IndexRange(nv)) {

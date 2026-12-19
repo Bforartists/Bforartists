@@ -75,11 +75,16 @@ struct AnalysisInput {
   /** First vertex of every object and the total at the end, and the object names (piece bones). */
   Span<int> object_offsets;
   Span<std::string> object_names;
-  /** Only when exactly one mesh object is selected: its local X axis and origin (plane candidate).
+  /** Only when exactly one mesh object is selected: its local X axis and origin (plane candidate),
+   * in the analysis frame.
    */
   bool single_object = false;
   float3 local_x = float3(1.0f, 0.0f, 0.0f);
   float3 object_origin = float3(0.0f);
+  /** The world X axis and the world origin, as plane candidate when several objects are selected.
+   */
+  float3 world_x = float3(1.0f, 0.0f, 0.0f);
+  float3 world_origin = float3(0.0f);
   bool has_cursor = false;
   float3 cursor = float3(0.0f);
   /**
@@ -112,6 +117,9 @@ struct RigResult {
   Vector<NamedValue> timing;
   Vector<NamedValue> info;
 };
+
+/** Bones, plane and radii of a result made in the analysis frame, converted to world space. */
+void frame_result_to_world(RigResult &result, const AnalysisFrame &frame);
 
 /** Boundary edges exist: an open mesh (trousers, a boot). */
 bool has_boundary_edges(const TriMeshRef &mesh);
