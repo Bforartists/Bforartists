@@ -1,0 +1,8 @@
+skel_gen.py and solve_gen.py are the 7175 spike solver written once and generalised (no joint names in the code, skeleton from data).
+Source files on branch origin/7175-full-body-solver-settings: skel.py, skel2.py, solvers.py, solver2.py, solver_as.py (settings/code, settings/review/code).
+Unchanged numerical core: exp/log of rotations, level-vectorised forward kinematics, local_from_world, the joint limit clamp (box, hinge range, one anatomical axis rule),
+the analytic Jacobian (_jac), the rotation update (_apply), the damped least squares loop with step rejection and damping rule, the one-pass active set for joint limits.
+New in v2: Reference (press pose or rest pose), orientation pins at the press orientation, per joint stiffness, pelvis and dragged joint orientation holds, share groups,
+root position hold, bone direction prior, world orientation prior, swivel hold, soft world pins, reach rule (the last four are tried-and-dropped options), start from press.
+The preset "legacy" reproduces the v1 behaviour: 0.00000 mm joint difference on the five test drags (results/equivalence_v2_legacy_vs_v1.txt).
+V5: solve_gen.py and skel_gen.py are byte for byte the v3 files. solve_puppet.py is solve_gen.py plus the V5 additions (every changed line marked V5): per solve call pin_rot, frozen, frozen_root; pins at a point along a bone; pos_spring; PuppetStaged and derive_stages (preset "puppet"). With no extra argument it gives the same numbers as solve_gen.py (max joint difference 4e-15 m on three scenarios, results/s2_*/ and logs).

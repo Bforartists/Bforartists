@@ -1,0 +1,24 @@
+MT| info L: jaw UI scale 1.0: pixels the outline adds in Crisp 522; in Soft 0
+MT| ok   L: jaw at UI scale 1.0: Crisp has outline pixels on the patch border that Crisp without the line does not (522) and Soft has none (0)
+MT| info L: jaw UI scale 1.5: pixels the outline adds in Crisp 755; in Soft 0
+MT| ok   L: jaw at UI scale 1.5: Crisp has outline pixels on the patch border that Crisp without the line does not (755) and Soft has none (0)
+MT| info L: forearm UI scale 1.0: pixels the outline adds in Crisp 77; in Soft 0
+MT| ok   L: forearm at UI scale 1.0: Crisp has outline pixels on the patch border that Crisp without the line does not (77) and Soft has none (0)
+MT| info L: forearm UI scale 1.5: pixels the outline adds in Crisp 128; in Soft 0
+MT| ok   L: forearm at UI scale 1.5: Crisp has outline pixels on the patch border that Crisp without the line does not (128) and Soft has none (0)
+MT| info L: hand_fullbody UI scale 1.0: pixels the outline adds in Crisp 95; in Soft 0
+MT| ok   L: hand_fullbody at UI scale 1.0: Crisp has outline pixels on the patch border that Crisp without the line does not (95) and Soft has none (0)
+MT| info L: hand_fullbody UI scale 1.5: pixels the outline adds in Crisp 139; in Soft 0
+MT| ok   L: hand_fullbody at UI scale 1.5: Crisp has outline pixels on the patch border that Crisp without the line does not (139) and Soft has none (0)
+MT| info L: bend UI scale 1.0: pixels the outline adds in Crisp 575; in Soft 0
+MT| ok   L: bend at UI scale 1.0: Crisp has outline pixels on the patch border that Crisp without the line does not (575) and Soft has none (0)
+MT| info L: bend UI scale 1.5: pixels the outline adds in Crisp 853; in Soft 0
+MT| ok   L: bend at UI scale 1.5: Crisp has outline pixels on the patch border that Crisp without the line does not (853) and Soft has none (0)
+MT| info L: S5 UI scale 1.0 (system.ui_scale 1.00, pixel_size 1.0): line coverage on the ramp patch 304 (a 180 px long contour x 1.50 px wide = 270), on the flat 0.5 patch 0.0
+MT| ok   L: S5 the Crisp line at UI scale 1.0 is 1.5 px wide: coverage 304 against contour length x width 270 (0.8 .. 1.25 x), flat 0.5 patch 0.0 (a filled patch would be ~25000)
+MT| ok   L: S5 the line follows the fill's own factor (hover fade x tint strength x gizmo opacity): 0.4 gives 0.40 of the full line (0.4 +- 0.06)
+MT| ok   L: S5 control: the shader WITHOUT the zero-gradient guard (the old one) paints the flat 0.5 patch (coverage 25200 of ~25200): the check above can fail
+MT| info L: S5 UI scale 1.5 (system.ui_scale 1.50, pixel_size 1.0): line coverage on the ramp patch 376 (a 180 px long contour x 2.25 px wide = 405), on the flat 0.5 patch 0.0
+MT| ok   L: S5 the Crisp line at UI scale 1.5 is 2.2 px wide: coverage 376 against contour length x width 405 (0.8 .. 1.25 x), flat 0.5 patch 0.0 (a filled patch would be ~25000)
+MT| ok   L: S5 the line is wider at UI scale 1.5 (coverage ratio 1.24: 1.5 expected, 1.15 .. 1.7 accepted: the 2 x 2 pixel derivatives blur thin lines, the absolute widths above are the real check)
+MT| body_male L result 13 ok, 0 failed

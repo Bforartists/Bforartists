@@ -1,0 +1,401 @@
+MT| info A: plan has 23 controls, 0 fully replaced by a constraint (rotation): []; writable: ['torso', 'spine_fk.001', 'spine_fk.002', 'spine_fk', 'spine_fk.003', 'neck', 'shoulder.L', 'shoulder.R', 'head', 'thigh_fk.L', 'thigh_fk.R', 'shin_fk.L', 'shin_fk.R', 'upper_arm_fk.L', 'upper_arm_fk.R', 'forearm_fk.L', 'forearm_fk.R', 'foot_fk.L', 'foot_fk.R', 'hand_fk.L', 'hand_fk.R', 'toe_fk.L', 'toe_fk.R']
+MT| info A: scan (Building Puppet) took 0.0 s from the plan start to ready
+MT| info A: R-SC (sync False): limb lengths from the rig: upper arm 0.275 -> 0.440 (x1.60), thigh 0.425 -> 0.680 (x1.60)
+MT| info A: R-SC (sync False) drag hand_L: solver skeleton vs bones during the drag 131.5 mm, after -1.0 mm; limb length kept: upper arm x1.000 thigh x1.000 of the scaled length; pin foot_R off by 0.00 mm; hand moved 270 mm; red line [('hand_L', 136.6), ('hand_end_L', 136.6)]
+MT| info A: R-SC (sync False) drag foot_L: solver skeleton vs bones during the drag 147.1 mm, after -1.0 mm; limb length kept: upper arm x1.000 thigh x1.000 of the scaled length; pin hand_R off by 0.00 mm; hand moved 190 mm; red line [('shin_L', 145.53)]
+MT| info A: R-SC (sync False) drag spine1: solver skeleton vs bones during the drag 59.9 mm, after -1.0 mm; limb length kept: upper arm x1.000 thigh x1.000 of the scaled length; pin foot_R off by 0.00 mm; hand moved 105 mm; red line [('toe_L', 58.57), ('toe_end_L', 58.57)]
+MT| info A: R-SC (sync True): limb lengths from the rig: upper arm 0.275 -> 0.440 (x1.60), thigh 0.425 -> 0.680 (x1.60)
+MT| ok   A: R-SC (sync True) drag hand_L: solver skeleton vs bones during the drag 0.0 mm, after 0.0 mm; limb length kept: upper arm x1.000 thigh x1.000 of the scaled length; pin foot_R off by 0.00 mm; hand moved 258 mm; red line []
+MT| ok   A: R-SC (sync True) drag foot_L: solver skeleton vs bones during the drag 0.0 mm, after 0.0 mm; limb length kept: upper arm x1.000 thigh x1.000 of the scaled length; pin hand_R off by 0.00 mm; hand moved 194 mm; red line []
+MT| ok   A: R-SC (sync True) drag spine1: solver skeleton vs bones during the drag 0.0 mm, after 0.0 mm; limb length kept: upper arm x1.000 thigh x1.000 of the scaled length; pin foot_R off by 0.00 mm; hand moved 106 mm; red line []
+MT| ok   A: R-S2 a hips drag of 141 mm is followed on this rig: moved 136 mm, red line []
+MT| info A: no control-rig duplicates on this rig: nothing muted (rig is a plain skeleton or a Rigify rig)
+MT| info A: biped_light: 27 joints; left finger joints []
+MT| info A: no left hand with a middle finger chain: A1 checks skipped
+MT| info A: 0 presses needed a second try
+MT| biped_light A result 4 ok, 0 failed
+MT| info I: rig biped_light: hand hand_L rhand hand_R feet foot_L foot_R chest spine3 spine1 spine1 head head other shoulder clav_R middle chain []
+MT| info I: state: level None prefer None hands 'PUPPET' mode 'MOVE' body False
+MT| info I: over the hand dot: face candidates [], chosen position 0, body tool hover 'hand_L'
+MT| ok   I: I2 hover over the hand dot shows the body tool (no face control chosen; hover joint 'hand_L')
+MT| ok   I: I2 a press on the hand dot starts a puppet drag of hand_L (started True) and the hand moved 204 mm
+MT| info I: no palm / master control on this rig: palm check skipped
+MT| biped_light I result 2 ok, 0 failed; I3 (pins exact under Elastic), I4 (restore on exit, Restart) and I6 (timings) did NOT run (V611I_FULL not set)
+MT| info SC: biped_light: scale parts {'uarm': 'uarm_L', 'farm': 'farm_L', 'hand': 'hand_L', 'thigh': 'thigh_L', 'shin': 'shin_L', 'foot': 'foot_L'}, controls {'uarm': 'upper_arm_fk.L', 'farm': 'forearm_fk.L', 'hand': 'hand_fk.L', 'thigh': 'thigh_fk.L', 'shin': 'shin_fk.L', 'foot': 'foot_fk.L'}
+MT| info SC: biped_light base_hand: pressed True, pointer miss 0 px, moved 153 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (hand_L) 0.0 deg (clav_R), red line []
+MT| info SC: === biped_light: scale farm x2.5
+MT| info SC: gesture changed [('forearm_fk.L', (2.5, 2.5, 2.5))], hover at the press (None, 'farm_L'), status ''
+MT| info SC: biped_light farm x2.5 via gesture (control scale (2.5, 2.5, 2.5)): segment length 0.230 -> 0.575 (x2.50); hand moved 345 mm; evaluated scale: ctl 1 ['forearm_fk.L(2.5, 2.5, 2.5)']; org 1 ['ORG-forearm.L(2.5, 2.5, 2.5)']; deform 2 ['DEF-forearm.L(0.63, 2.5, 0.63)', 'DEF-forearm.L.001(0.63, 2.5, 0.63)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: farm x2.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light farm x2.5 THE RULE: own size x2.50, children's size {'hand_L': 1.0}, status ''
+MT| ok   SC: farm x2.5 rule: the segment is x2.50 and the children keep their size ({'hand_L': 1.0})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 152 mm, solver dots vs bones during the drag 0.2 mm, model vs rig after: 0.0 mm (toe_L) 0.0 deg (clav_R), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 17 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (toe_L) 0.0 deg (clav_R), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 0 px, moved 101 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (hand_end_L) 0.0 deg (clav_R), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 101 mm, no red line, model 0.0 mm
+MT| ok   SC: farm x2.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.05, 1.05, 1.05)', 'thigh_ik.R(1.05, 1.05, 1.05)'])
+MT| info SC: biped_light farm x2.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.05, 1.05, 1.05)', 'thigh_ik.R(1.05, 1.05, 1.05)'], model 0.0 mm; status 'farm_L is back to its rest turn'
+MT| info SC: biped_light farm x2.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x2.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: === biped_light: scale farm x0.5
+MT| info SC: gesture changed [('forearm_fk.L', (0.5, 0.5, 0.5))], hover at the press (None, 'farm_L'), status ''
+MT| info SC: biped_light farm x0.5 via gesture (control scale (0.5, 0.5, 0.5)): segment length 0.230 -> 0.115 (x0.50); hand moved 115 mm; evaluated scale: ctl 1 ['forearm_fk.L(0.5, 0.5, 0.5)']; org 1 ['ORG-forearm.L(0.5, 0.5, 0.5)']; deform 2 ['DEF-forearm.L(1.41, 0.5, 1.41)', 'DEF-forearm.L.001(1.41, 0.5, 1.41)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: farm x0.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light farm x0.5 THE RULE: own size x0.50, children's size {'hand_L': 1.0}, status ''
+MT| ok   SC: farm x0.5 rule: the segment is x0.50 and the children keep their size ({'hand_L': 1.0})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 151 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_R), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 15 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_R), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 1 px, moved 100 mm, solver dots vs bones during the drag 0.2 mm, model vs rig after: 0.0 mm (hand_end_R) 0.0 deg (clav_R), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 100 mm, no red line, model 0.0 mm
+MT| ok   SC: farm x0.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.05, 1.05, 1.05)'])
+MT| info SC: biped_light farm x0.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.05, 1.05, 1.05)'], model 0.0 mm; status 'farm_L is back to its rest turn'
+MT| info SC: biped_light farm x0.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x0.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: === biped_light: scale thigh x1.5
+MT| info SC: gesture changed [('thigh_fk.L', (1.5, 1.5, 1.5)), ('shin_fk.L', (0.67, 0.67, 0.67))], hover at the press (None, 'thigh_L'), status ''
+MT| info SC: biped_light thigh x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length 0.425 -> 0.638 (x1.50); hand moved 0 mm; evaluated scale: ctl 1 ['thigh_fk.L(1.5, 1.5, 1.5)']; org 1 ['ORG-thigh.L(1.5, 1.5, 1.5)']; deform 2 ['DEF-thigh.L(0.82, 1.5, 0.82)', 'DEF-thigh.L.001(0.82, 1.5, 0.82)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: thigh x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light thigh x1.5 THE RULE: own size x1.50, children's size {'shin_L': 1.0}, status ''
+MT| ok   SC: thigh x1.5 rule: the segment is x1.50 and the children keep their size ({'shin_L': 1.0})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 152 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_R) 0.0 deg (clav_L), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 16 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_R) 0.0 deg (clav_L), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 0 px, moved 102 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_L), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 102 mm, no red line, model 0.0 mm
+MT| ok   SC: thigh x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'])
+MT| info SC: biped_light thigh x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'], model 0.0 mm; status 'thigh_L is back to its rest turn'
+MT| info SC: biped_light thigh x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: thigh x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: === biped_light: scale hand x1.5
+MT| info SC: gesture changed [('hand_fk.L', (1.5, 1.5, 1.5))], hover at the press (None, 'hand_L'), status ''
+MT| info SC: biped_light hand x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length nan -> nan (xnan); hand moved 0 mm; evaluated scale: ctl 1 ['hand_fk.L(1.5, 1.5, 1.5)']; org 1 ['ORG-hand.L(1.5, 1.5, 1.5)']; deform 2 ['DEF-forearm.L.001(1.4, 1.0, 1.4)', 'DEF-hand.L(1.5, 1.5, 1.5)']; other 4 ['MCH-hand_tweak.L(1.5, 1.5, 1.5)', 'hand_tweak.L(1.5, 1.5, 1.5)', 'MCH-forearm_tweak.L.001(1.25, 1.25, 1.25)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: hand x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light hand x1.5 THE RULE: own size x1.50, children's size {}, status ''
+MT| ok   SC: hand x1.5 rule: the segment is x1.50 and the children keep their size ({})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 153 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (head) 0.0 deg (clav_L), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 16 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (head) 0.0 deg (clav_L), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 0 px, moved 98 mm, solver dots vs bones during the drag 0.3 mm, model vs rig after: 0.0 mm (head) 0.0 deg (clav_L), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 98 mm, no red line, model 0.0 mm
+MT| ok   SC: hand x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'])
+MT| info SC: biped_light hand x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'], model 0.0 mm; status 'hand_L is back to its rest turn'
+MT| info SC: biped_light hand x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: hand x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: biped_light negative control (children not compensated): thigh x2 gives children {'shin_L': 2.0}
+MT| ok   SC: negative control: without the compensation the shin grows with the thigh on this rig ({'shin_L': 2.0}), so the rule check can see it
+MT| info SC: === biped_light: scale bounds, forearm
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.10, solver skeleton vs rig 92.2 mm at hand_L (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.45, solver skeleton vs rig 11.5 mm at hand_end_L (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.55, solver skeleton vs rig 0.0 mm at toe_R
+MT| info SC: bounds, clip (0.5, 2.0): forearm x1.90, solver skeleton vs rig 0.0 mm at toe_R
+MT| info SC: bounds, clip (0.5, 2.0): forearm x2.10, solver skeleton vs rig 23.0 mm at hand_end_L (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x8.00, solver skeleton vs rig 1382.9 mm at hand_end_L (old limits: expected off outside 0.5 .. 2)
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.10, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.45, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.55, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x1.90, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x2.10, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x8.00, solver skeleton vs rig 0.0 mm at hand_end_L
+MT| info SC: === biped_light: pins on both feet, scale thigh 1.5, drag hips
+MT| info SC: biped_light e_base: pressed True, pointer miss 11 px, moved 68 mm, solver dots vs bones during the drag 0.1 mm, model vs rig after: 0.0 mm (head) 0.0 deg (clav_R), red line [] no scale, feet pinned
+MT| info SC: biped_light thigh x1.5 with feet pinned: pinned feet moved by the scale [212.6, 0.0] mm (the pin is a place in space: a scale moves the foot bone, the pin is re-captured at the next press)
+MT| info SC: biped_light e_hips_pinfeet: pressed True, pointer miss 29 px, moved 67 mm, solver dots vs bones during the drag 0.2 mm, model vs rig after: 0.0 mm (head_end) 0.0 deg (clav_R), red line [] feet pinned, thigh scaled
+MT| ok   SC: (e) both feet pinned, thigh scaled: hips drag, pin error [0.03, 0.03] mm, no red line, model 0.0 mm
+MT| info SC: === biped_light: Mirror on, scale forearm 1.5, drag hand
+MT| info SC: biped_light mirror on, forearm_L x1.5: control scales L (1.5, 1.5, 1.5) R (1.5, 1.5, 1.5); evaluated scale: ctl 1 ['forearm_fk.L(1.5, 1.5, 1.5)']; org 2 ['ORG-forearm.L(1.5, 1.5, 1.5)', 'ORG-forearm.R(1.5, 1.5, 1.5)']; deform 4 ['DEF-forearm.L(0.82, 1.5, 0.82)', 'DEF-forearm.L.001(0.82, 1.5, 0.82)', 'DEF-forearm.R(0.82, 1.5, 0.82)']; other 1 ['forearm_fk.R(1.5, 1.5, 1.5)']; model 0.0 mm (toe_R)
+MT| ok   SC: (h) Mirror on: the partner forearm forearm_fk.R is scaled too (size x1.50), its children keep their size [1.0]
+MT| info SC: biped_light h_mirror: pressed True, pointer miss 1 px, moved 152 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_L), red line [] mirror on
+MT| ok   SC: (h) Mirror on, forearm scaled: hand drag, no red line, model 0.0 mm
+MT| info SC: === biped_light: Alt + right button on the forearm is Bend, not Scale
+MT| ok   SC: Alt + right button on the forearm: not a Scale drag (drag = ChainDrag, mode BEND)
+MT| ok   SC: Alt + right button on the forearm started Bend (mode BEND)
+MT| ok   SC: Alt + right button drag left the forearm scale alone ((1.0, 1.0, 1.0) -> (1.0, 1.0, 1.0))
+MT| biped_light SC result 41 ok, 0 failed
+MT| biped_light: 0 face and finger controls, 2 ms, 27 body joints, bendy DEF-upper_arm.L.001, limb farm_L, jaw None
+MT| ok   Ctrl + right button at the middle of chain DEF-upper_arm.L bends it (chain DEF-upper_arm.L middle): bones changed ['DEF-upper_arm.L.001', 'forearm_tweak.L', 'upper_arm_tweak.L', 'upper_arm_tweak.L.001'], skin moved 120.8 mm, only the chain and its controls changed: True, mode back to MOVE
+MT| ok   Ctrl + right button at the start of chain DEF-upper_arm.L bends it (chain DEF-upper_arm.L start): bones changed ['DEF-upper_arm.L', 'upper_arm_tweak.L'], skin moved 86.2 mm, only the chain and its controls changed: True, mode back to MOVE
+MT| ok   Alt + right button over farm_L scaled [('hand_fk.L', (1.27, 1.27, 1.27))] (rig locks its scale: False), its end moved 0 mm, mode back to MOVE
+MT| ok   Ctrl+Z takes the scale back
+MT| ok   Scale mode, left drag on the body scales [('hand_fk.L', (1.23, 1.23, 1.23))] and never pulls (end moved 0 mm)
+MT| biped_light result 5 ok, 0 failed
+MT| L start look checks on biped_light: jaw None, finger tip None, bendy DEF-upper_arm.L.001, limb farm_L
+MT| L ok   body: style shows (lit: True)
+MT| L ok   bend start: label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  start', bone orange + blue sub-highlight (chain skin 46 points orange, 22 blue, blue smaller, layers 1)
+MT| L ok   bend middle: label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  middle', bone orange + blue sub-highlight (chain skin 46 points orange, 25 blue, blue smaller, layers 1)
+MT| L ok   bend end: label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  end', bone orange + blue sub-highlight (chain skin 46 points orange, 32 blue, blue smaller, layers 1)
+MT| L ok   bend elbow: label 'DEF-forearm.L ... DEF-forearm.L.001  elbow', bone orange + blue sub-highlight (chain skin 69 points orange, 28 blue, blue smaller, layers 1)
+MT| L ok   drag line (no glyph at the pointer) drawn during the move drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the rotate drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the scale drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the bend drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the twist drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the move_fine drag (drag running)
+MT| L ok   badge sidebar open: right 1027 top 741 nav 86 inside the view (width 1247, height 793)
+MT| L ok   badge lit under Ctrl (mode ROTATE)
+MT| L ok   badge sidebar closed: right 1247 top 741 nav 86 inside the view (width 1247, height 793)
+MT| L ok   level set by script with nothing under the mouse: gizmo up (slider (0, 0, 'Level') share 0.3)
+MT| biped_light look result 20 ok, 0 failed (cumulative with the marry checks)
+MT| ok   M: M12: Puppet Options replaces Pose Options in the header while the tool is active (draw wrapped True, tool active True, original kept True)
+MT| info M: M13: the warm-up text (Building Puppet) is only visible during the scan: not machine-checked (V611 R: the old grep of the source file was no behaviour check)
+MT| info M: tool shelf width 132
+MT| ok   M: M15: the shelf panel polls true with the Puppet tool active and drew with column counts [2, 3, 4] (real shelf 132 px)
+MT| ok   M: M14: Full Body sets the level to the top (level 100)
+MT| ok   M: M14: moving the level below the top releases Full Body (body False)
+MT| ok   M: M14: level at the top turns Full Body on (body True)
+MT| ok   M: M14: Full Body off goes back to the automatic level (body False, level 50)
+MT| info M: M18: the right-click menu (Level and Elastic at the top) is judged on the screenshot M_*_rightclick_menu.png (V611 R: the old check read the source text)
+MT| skip M: biped_light has no finger hinge joints or no left index tip (0 hinges, tips [])
+MT| biped_light merge result 0 ok, 0 failed
+MT| ok   P: P2: no mode glyph at the pointer (look.draw_extras draws no hover glyph, drag_line / drag_end no glyph)
+MT| ok   P: P4: shelf panel category 'Tools' label 'Puppet'
+MT| ok   P: P5: the Puppet tool is a group of one directly after the pose tools group (pose group at [11], puppet at [12])
+MT| ok   P: P5: the tool icon file exists (code/icons_dat/puppet_pose.dat)
+MT| ok   P: P1 (hips): the Full Body button sets the level to the top (body True, level 100)
+MT| ok   P: P1 (hips): Ctrl + wheel down leaves Full Body and steps the level below the top (body False, level 80)
+MT| ok   P: P1 (hips): Ctrl + wheel up reaches the top and turns Full Body on again after 1 notches (body True, level 100)
+MT| ok   P: P1 (hips): the header slider below the top releases Full Body (body False)
+MT| ok   P: P1 (hips): the button toggles it off again (body False)
+MT| ok   P: R-B1 (hips): Page Down leaves Full Body (body False, level 80)
+MT| ok   P: R-B1 (hips): Home leaves Full Body for the automatic level (body False)
+MT| ok   P: R-B1 (hips): reaching the top by wheel shows the state: gizmo (0, 0, 'Full body'), message 'Full Body on  (Ctrl + wheel down or Page Down leaves it)'
+MT| ok   P: P1 (hips): Auto level never switches Full Body on by itself (body False, level 50)
+MT| ok   P: P1 (spine1): the Full Body button sets the level to the top (body True, level 100)
+MT| ok   P: P1 (spine1): Ctrl + wheel down leaves Full Body and steps the level below the top (body False, level 80)
+MT| ok   P: P1 (spine1): Ctrl + wheel up reaches the top and turns Full Body on again after 1 notches (body True, level 100)
+MT| ok   P: P1 (spine1): the header slider below the top releases Full Body (body False)
+MT| ok   P: P1 (spine1): the button toggles it off again (body False)
+MT| ok   P: R-B1 (spine1): Page Down leaves Full Body (body False, level 80)
+MT| ok   P: R-B1 (spine1): Home leaves Full Body for the automatic level (body False)
+MT| ok   P: R-B1 (spine1): reaching the top by wheel shows the state: gizmo (0, 0, 'Full body'), message 'Full Body on  (Ctrl + wheel down or Page Down leaves it)'
+MT| ok   P: P1 (spine1): Auto level never switches Full Body on by itself (body False, level 50)
+MT| ok   P: P6: menu names short (Pin Location, Pin Rotation, Lock Stop, Lock Rotation, Lock Joint, Clear Joint, Clear All)
+MT| ok   P: P7: composed icons loaded {'PIN_LOC': 2563, 'PIN_ROT': 2564, 'LOCK_STOP': 2565, 'LOCK_ROT': 2566, 'LOCK_JOINT': 2567}
+MT| info P: no control under the mouse at the hover point: Bone Colors shot taken without a control (nothing to check)
+MT| ok   P: R-S13: no icon image data in the file ([])
+MT| ok   P: R-S10: Smooth over the hips with the foot pinned: the pinned foot moved 0.00 mm (<= 1.0), the stroke did not crash (dead None)
+MT| biped_light polish result 26 ok, 0 failed
+MT| C slice start biped_light
+MT| ok   C: header has no Show Control (props ['facegrab_fine', 'facegrab_level', 'facegrab_body', 'puppet_elastic'])
+MT| ok   C: header has the Elastic slider and the Puppet Options popover: props ['facegrab_fine', 'facegrab_level', 'facegrab_body', 'puppet_elastic'] popovers ['VIEW3D_PT_puppet_options']
+MT| ok   C: the Smooth mode exists in the mode enum
+MT| ok   C: the overlay panel has Show Control: ['facegrab_style', 'facegrab_tight', 'facegrab_opacity', 'facegrab_show_control', 'puppet_bone_colors', 'facegrab_nearby', 'facegrab_near_radius']
+MT| ok   C: plain hover A hips then B spine3 (reference)
+MT| ok   C: Alt held, nothing pressed: hover follows A -> B -> A (hips spine3 hips)
+MT| ok   C: Ctrl held, nothing pressed: hover follows A -> B -> A (hips spine3 hips)
+MT| ok   C: Shift held, nothing pressed: hover follows A -> B -> A (hips spine3 hips)
+MT| ok   C: Ctrl + right drag after moving over to spine3 scaled that bone (['spine_fk.003', 'shoulder.L', 'shoulder.R'] scaled, rig locks scale: False)
+MT| ok   C: Ctrl+Z took the scale back
+MT| C skip face parts: no jaw
+MT| ok   C: Backspace over the middle of bent chain DEF-upper_arm.L (2 bones, mode MOVE) with a plain hover zeroes the curves of ALL its bones (largest 0.30 -> 0.0000); only chain bones changed: ['DEF-upper_arm.L', 'DEF-upper_arm.L.001']
+MT| ok   C: Ctrl+Z brings the chain's curves back (after 0 extra frames, largest 0.30)
+MT| ok   C: body pull moved something: 22 controls off rest
+MT| ok   C: posed: 22 controls off rest
+MT| ok   C: header Reset {'FINISHED'}: the whole character is at rest (left off rest: [])
+MT| ok   C: one Ctrl+Z brings the whole posed state back (differing bones: [])
+MT| C skip Smooth: no jaw or limb
+MT| ok   C: Smooth mode (no key held), stroke over farm_L: its control relaxes 0.077 -> 0.027
+MT| ok   C: the Level slider stamps the overlay's slider_t (0.30 s ago), so the level gizmo shows
+MT| ok   C: Options popover opened by call_panel and drew (look at the picture)
+MT| biped_light slice C result 19 ok, 0 failed
+MT| info biped_light chains and mechanism per node (CURVE = own curve props, HANDLE / TWEAK = control bone): {'DEF-spine..DEF-spine.005': ['CURVE', 'CURVE', 'CURVE', 'CURVE', 'CURVE', 'CURVE', 'CURVE'], 'DEF-thigh.L..DEF-thigh.L.001': ['TWEAK', 'CURVE', 'TWEAK'], 'DEF-shin.L..DEF-shin.L.001': ['TWEAK', 'CURVE', 'TWEAK'], 'DEF-thigh.R..DEF-thigh.R.001': ['TWEAK', 'CURVE', 'TWEAK'], 'DEF-shin.R..DEF-shin.R.001': ['TWEAK', 'CURVE', 'TWEAK'], 'DEF-upper_arm.L..DEF-upper_arm.L.001': ['TWEAK', 'CURVE', 'TWEAK'], 'DEF-forearm.L..DEF-forearm.L.001': ['CURVE', 'CURVE', 'CURVE'], 'DEF-upper_arm.R..DEF-upper_arm.R.001': ['TWEAK', 'CURVE', 'TWEAK'], 'DEF-forearm.R..DEF-forearm.R.001': ['TWEAK', 'CURVE',
+MT| info biped_light saturating curve ends (True = the shift does not grow with the value): {'DEF-upper_arm.L in': True, 'DEF-upper_arm.L out': False, 'DEF-upper_arm.L.001 in': False, 'DEF-upper_arm.L.001 out': True, 'DEF-forearm.L in': False, 'DEF-forearm.L out': False, 'DEF-forearm.L.001 in': False, 'DEF-forearm.L.001 out': False}
+MT| info biped_light negative control: one curve value changed WITHOUT the tie gives a tangent jump of 33.2 deg at the inner join (so 0.0 deg in the checks is the tie working)
+MT| info biped_light DEF-upper_arm.L start: press picked shown point 154 at 91 mm from the wanted place 0.25, chain DEF-upper_arm.L u=0.53 part middle
+MT| info biped_light DEF-upper_arm.L start: knobs x/limit [-0.01, 0.0, 0.0, 0.0, -0.29, 0.03, -0.03, 0.0, 0.0, 0.0] weights [0.33, 0.33, 0.33, 0.33, 1.0, 1.0, 0.41, 0.41, 0.41, 0.41], miss per move (mm, knobs) [(0.01, [-0.01, 0.0, 0.0, 0.0, -0.17, 0.04, -0.01, 0.01, 0.0, 0.0]), (0.01, [-0.01, 0.0, 0.0, 0.0, -0.21, 0.04, -0.02, 0.01, 0.0, 0.0]), (0.01, [-0.01, 0.0, 0.0, 0.0, -0.25, 0.05, -0.02, 0.01, 0.0, 0.0]), (0.01, [-0.01, 0.0, 0.0, 0.0, -0.29, 0.03, -0.03, 0.0, 0.0, 0.0])] | at_bound False (flag False), no-gain False, stalled False, miss 0.1 % of the drag
+MT| ok   biped_light DEF-upper_arm.L start: grabbed middle, point follows the mouse: miss 0.0 mm of a 21.3 mm drag (0 %)
+MT| info biped_light DEF-upper_arm.L start: the mesh has no skin ring in the start third that faces the camera (nearest ring at 0.53): profile checks skipped
+MT| ok   biped_light DEF-upper_arm.L start: tangent jump at the internal joins [0.0] deg (before [0.0]), < 5
+MT| info biped_light DEF-upper_arm.L start: solve time per mouse move: mean 4 ms, median 3 ms, p90 6 ms, worst 13 ms (8 moves)  [BENDMS 13.1,2.6,2.9,3.0,2.8,2.8,3.0,2.4]
+MT| ok   biped_light DEF-upper_arm.L start: only the bend's own bones changed ['DEF-upper_arm.L.001', 'forearm_tweak.L', 'upper_arm_tweak.L', 'upper_arm_tweak.L.001'] (extras [])
+MT| info biped_light DEF-upper_arm.L start: after release the skin moved up to 21.7 mm
+MT| ok   biped_light DEF-upper_arm.L start: Backspace brings the skin back to rest within 0.001 mm (< 0.1)
+MT| ok   biped_light DEF-upper_arm.L start: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['forearm_tweak.L', 'upper_arm_tweak.L.001', 'upper_arm_tweak.L', 'DEF-upper_arm.L.001'], points 666 vs 666
+MT| ok   biped_light DEF-upper_arm.L start: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   biped_light DEF-upper_arm.L start: Backspace again after the redo-by-undo straightens it (0.001 mm)
+MT| info biped_light DEF-upper_arm.L middle: press picked shown point 154 at 51 mm from the wanted place 0.50, chain DEF-upper_arm.L u=0.53 part middle
+MT| info biped_light DEF-upper_arm.L middle: knobs x/limit [-0.01, 0.0, 0.0, 0.0, -0.29, 0.02, -0.03, 0.0, -0.0, 0.0] weights [0.33, 0.33, 0.33, 0.33, 1.0, 1.0, 0.41, 0.41, 0.41, 0.41], miss per move (mm, knobs) [(0.0, [-0.01, 0.0, 0.0, 0.0, -0.17, 0.03, -0.01, 0.01, 0.0, 0.0]), (0.01, [-0.01, 0.0, 0.0, 0.0, -0.21, 0.04, -0.02, 0.01, 0.0, 0.0]), (0.01, [-0.01, 0.0, 0.0, 0.0, -0.25, 0.05, -0.02, 0.01, 0.0, 0.0]), (0.02, [-0.01, 0.0, 0.0, 0.0, -0.29, 0.02, -0.03, 0.0, -0.0, 0.0])] | at_bound False (flag False), no-gain False, stalled False, miss 0.1 % of the drag
+MT| ok   biped_light DEF-upper_arm.L middle: grabbed middle, point follows the mouse: miss 0.0 mm of a 21.1 mm drag (0 %)
+MT| ok   biped_light DEF-upper_arm.L middle: grab decided 'middle' (expected middle)
+MT| info biped_light DEF-upper_arm.L middle displacement mean per third (mm): [9.9, 21.1, 7.3], peak place 0.56 of the chain
+MT| ok   biped_light DEF-upper_arm.L middle: the displacement peaks in the middle third (peak place 0.56, tolerance 0.07)
+MT| ok   biped_light DEF-upper_arm.L middle: tangent jump at the internal joins [0.0] deg (before [0.0]), < 5
+MT| info biped_light DEF-upper_arm.L middle: solve time per mouse move: mean 4 ms, median 3 ms, p90 7 ms, worst 16 ms (8 moves)  [BENDMS 15.5,2.7,2.8,2.4,2.8,2.8,2.8,2.8]
+MT| ok   biped_light DEF-upper_arm.L middle: only the bend's own bones changed ['DEF-upper_arm.L.001', 'forearm_tweak.L', 'upper_arm_tweak.L', 'upper_arm_tweak.L.001'] (extras [])
+MT| info biped_light DEF-upper_arm.L middle: after release the skin moved up to 21.5 mm
+MT| ok   biped_light DEF-upper_arm.L middle: Backspace brings the skin back to rest within 0.001 mm (< 0.1)
+MT| ok   biped_light DEF-upper_arm.L middle: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['forearm_tweak.L', 'upper_arm_tweak.L.001', 'upper_arm_tweak.L', 'DEF-upper_arm.L.001'], points 666 vs 666
+MT| ok   biped_light DEF-upper_arm.L middle: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   biped_light DEF-upper_arm.L middle: Backspace again after the redo-by-undo straightens it (0.001 mm)
+MT| info biped_light DEF-upper_arm.L end: press picked shown point 154 at 80 mm from the wanted place 0.75, chain DEF-upper_arm.L u=0.53 part middle
+MT| info biped_light DEF-upper_arm.L end: knobs x/limit [-0.01, 0.0, 0.0, 0.0, -0.27, 0.02, -0.02, 0.0, -0.0, 0.0] weights [0.33, 0.33, 0.33, 0.33, 1.0, 1.0, 0.41, 0.41, 0.41, 0.41], miss per move (mm, knobs) [(0.0, [-0.01, 0.0, 0.0, 0.0, -0.16, 0.03, -0.01, 0.0, 0.0, 0.0]), (0.01, [-0.01, 0.0, 0.0, 0.0, -0.2, 0.03, -0.02, 0.01, 0.0, 0.0]), (0.0, [-0.01, 0.0, 0.0, 0.0, -0.23, 0.04, -0.02, 0.01, 0.0, 0.0]), (0.02, [-0.01, 0.0, 0.0, 0.0, -0.27, 0.02, -0.02, 0.0, -0.0, 0.0])] | at_bound False (flag False), no-gain False, stalled False, miss 0.1 % of the drag
+MT| ok   biped_light DEF-upper_arm.L end: grabbed middle, point follows the mouse: miss 0.0 mm of a 19.9 mm drag (0 %)
+MT| info biped_light DEF-upper_arm.L end: the mesh has no skin ring in the end third that faces the camera (nearest ring at 0.53): profile checks skipped
+MT| ok   biped_light DEF-upper_arm.L end: tangent jump at the internal joins [0.0] deg (before [0.0]), < 5
+MT| info biped_light DEF-upper_arm.L end: solve time per mouse move: mean 4 ms, median 3 ms, p90 7 ms, worst 16 ms (8 moves)  [BENDMS 15.7,2.5,2.7,2.7,2.7,2.6,2.5,2.6]
+MT| ok   biped_light DEF-upper_arm.L end: only the bend's own bones changed ['DEF-upper_arm.L.001', 'forearm_tweak.L', 'upper_arm_tweak.L', 'upper_arm_tweak.L.001'] (extras [])
+MT| info biped_light DEF-upper_arm.L end: after release the skin moved up to 20.2 mm
+MT| ok   biped_light DEF-upper_arm.L end: Backspace brings the skin back to rest within 0.000 mm (< 0.1)
+MT| ok   biped_light DEF-upper_arm.L end: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['forearm_tweak.L', 'upper_arm_tweak.L.001', 'upper_arm_tweak.L', 'DEF-upper_arm.L.001'], points 666 vs 666
+MT| ok   biped_light DEF-upper_arm.L end: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   biped_light DEF-upper_arm.L end: Backspace again after the redo-by-undo straightens it (0.000 mm)
+MT| info biped_light DEF-upper_arm.L middle by curve props: press picked shown point 154 at 51 mm from the wanted place 0.50, chain DEF-upper_arm.L u=0.53 part middle
+MT| info biped_light DEF-upper_arm.L middle by curve props: knobs x/limit [-0.19, 0.01, 0.0, 0.0, -0.39, -0.03, -0.33, 0.01, -0.0, 0.0] weights [0.33, 0.33, 0.33, 0.33, 1.0, 1.0, 0.41, 0.41, 0.41, 0.41], miss per move (mm, knobs) [(0.02, [-0.11, 0.0, 0.0, 0.0, -0.23, -0.0, -0.2, 0.01, -0.0, 0.0]), (0.03, [-0.14, 0.0, 0.0, 0.0, -0.29, -0.0, -0.24, 0.01, -0.0, 0.0]), (0.03, [-0.17, 0.01, 0.0, 0.0, -0.34, -0.01, -0.29, 0.01, -0.0, 0.0]), (0.02, [-0.19, 0.01, 0.0, 0.0, -0.39, -0.03, -0.33, 0.01, -0.0, 0.0])] | at_bound False (flag False), no-gain False, stalled False, miss 0.1 % of the drag
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: grabbed middle, point follows the mouse: miss 0.0 mm of a 21.1 mm drag (0 %)
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: grab decided 'middle' (expected middle)
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: tangent jump at the internal joins [0.02] deg (before [0.0]), < 5
+MT| info biped_light DEF-upper_arm.L middle by curve props: solve time per mouse move: mean 5 ms, median 3 ms, p90 8 ms, worst 16 ms (8 moves)  [BENDMS 15.8,2.9,3.1,2.9,2.6,2.8,2.8,4.0]
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: only the bend's own bones changed ['DEF-upper_arm.L', 'DEF-upper_arm.L.001', 'forearm_tweak.L', 'upper_arm_tweak.L'] (extras [])
+MT| info biped_light DEF-upper_arm.L middle by curve props: after release the skin moved up to 29.8 mm
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: Backspace brings the skin back to rest within 0.000 mm (< 0.1)
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['forearm_tweak.L', 'upper_arm_tweak.L', 'DEF-upper_arm.L', 'DEF-upper_arm.L.001'], points 666 vs 666
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   biped_light DEF-upper_arm.L middle by curve props: Backspace again after the redo-by-undo straightens it (0.000 mm)
+MT| info biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: press picked shown point 154 at 51 mm from the wanted place 0.50, chain DEF-upper_arm.L u=0.53 part middle
+MT| info biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: knobs x/limit [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] weights [0.33, 0.33, 0.33, 0.33, 1.0, 1.0, 0.41, 0.41, 0.41, 0.41], miss per move (mm, knobs) [(12.46, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), (15.34, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), (18.21, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), (21.12, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])] | at_bound False (flag False), no-gain True, stalled True, miss 100.0 % of the drag
+MT| ok   biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: NEGATIVE CONTROL (Jacobian zeroed): the 'follows the mouse' check must FAIL here, and does: miss 21.1 mm of a 21.1 mm drag (100 %)
+MT| ok   biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: grab decided 'middle' (expected middle)
+MT| ok   biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: tangent jump at the internal joins [0.0] deg (before [0.0]), < 5
+MT| info biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: solve time per mouse move: mean 14 ms, median 15 ms, p90 17 ms, worst 18 ms (8 moves)  [BENDMS 15.9,2.4,16.2,15.0,17.8,14.9,15.0,15.4]
+MT| ok   biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: only the bend's own bones changed [] (extras [])
+MT| info biped_light DEF-upper_arm.L middle NEGATIVE CONTROL: after release the skin moved up to 0.0 mm
+MT| info biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: press picked shown point 178 at 54 mm from the wanted place 1.00, chain DEF-forearm.L u=0.16 part elbow
+MT| info biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: knobs x/limit [-0.36, 0.01] weights [1.0, 1.0], miss per move (mm, knobs) [(0.0, [-0.21, 0.04]), (0.0, [-0.26, 0.05]), (0.0, [-0.3, 0.05]), (0.02, [-0.36, 0.01])] | at_bound False (flag False), no-gain False, stalled False, miss 0.1 % of the drag
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: grabbed elbow, point follows the mouse: miss 0.0 mm of a 18.1 mm drag (0 %)
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: grab decided 'elbow' (expected elbow)
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: elbow rounding moves skin near the join (peak 21.1 mm), 1 props written
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: tangent jump at the internal joins [0.0] deg (before [0.0]), < 5
+MT| info biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: solve time per mouse move: mean 3 ms, median 3 ms, p90 4 ms, worst 7 ms (8 moves)  [BENDMS 7.2,2.6,2.5,2.5,2.7,2.5,2.7,2.7]
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: only the bend's own bones changed ['forearm_tweak.L'] (extras [])
+MT| info biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: after release the skin moved up to 21.1 mm
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: Backspace brings the skin back to rest within 0.000 mm (< 0.1)
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['forearm_tweak.L'], points 666 vs 666
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   biped_light elbow DEF-upper_arm.L.001/DEF-forearm.L: Backspace again after the redo-by-undo straightens it (0.000 mm)
+MT| ok   biped_light Esc during a middle drag puts the skin back (0.000 mm) and the pose (changed [])
+MT| ok   biped_light Esc during a start drag puts the skin back (0.000 mm) and the pose (changed [])
+MT| ok   biped_light Auto key keyed the properties the middle drag changed: F-curves new or changed [('pose.bones["DEF-upper_arm.L.001"].bbone_curveoutx', 0), ('pose.bones["DEF-upper_arm.L.001"].bbone_curveoutz', 0), ('pose.bones["forearm_tweak.L"].location', 0), ('pose.bones["forearm_tweak.L"].location', 1), ('pose.bones["forearm_tweak.L"].location', 2), ('pose.bones["upper_arm_tweak.L"].location', 0), ('pose.bones["upper_arm_tweak.L"].location', 1), ('pose.bones["upper_arm_tweak.L"].location', 2)] (all F-curves ['pose.bones["DEF-upper_arm.L.001"].bbone_curveoutx', 'pose.bones["DEF-upper_arm.L.001"].bbone_curveoutz', 'pose.bones["forearm_tweak.L"].location', 'pose.bones["upper_arm_tweak.L"]
+MT| ok   biped_light bend2 never fell back to the v6.10 single bone (S['bend2_fallback'] = 0)
+MT| biped_light BB result 48 ok, 0 failed
+MT| F slice start biped_light (scan ready after 0 ticks)
+MT| F info biped_light OLD aim at 10 % of DEF-upper_arm.L: ray hits ('RGF BIPED Light', True), mesh point 162, weights [('DEF-upper_arm.L.001', 0.98)], hover gives elbow, label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  elbow'
+MT| F info biped_light OLD aim at 50 % of DEF-upper_arm.L: ray hits ('RGF BIPED Light', True), mesh point 178, weights [('DEF-forearm.L', 0.85), ('DEF-upper_arm.L.001', 0.09), ('DEF-forearm.L.001', 0.05)], hover gives elbow, label 'DEF-forearm.L ... DEF-forearm.L.001  elbow'
+MT| F info biped_light OLD aim at 90 % of DEF-upper_arm.L: ray hits ('RGF BIPED Light', True), mesh point 186, weights [('DEF-forearm.L.001', 0.96), ('DEF-forearm.L', 0.03)], hover gives middle, label 'DEF-forearm.L ... DEF-forearm.L.001  middle'
+MT| F info biped_light ray at the picked point hits ('RGF BIPED Light', True, 146)
+MT| F info biped_light hover Bend start: pick vertex 148, op.v 146, bend target start, label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  start', a solver dot within the pick radius: True, level None
+MT| F ok   biped_light hover in Bend mode at the start of DEF-upper_arm.L: label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  start', target start, orange chain skin 46
+MT| F info biped_light ray at the picked point hits ('RGF BIPED Light', True, 152)
+MT| F info biped_light hover Bend middle: pick vertex 152, op.v 152, bend target middle, label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  middle', a solver dot within the pick radius: False, level None
+MT| F ok   biped_light hover in Bend mode at the middle of DEF-upper_arm.L: label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  middle', target middle, orange chain skin 46
+MT| F info biped_light ray at the picked point hits ('RGF BIPED Light', True, 161)
+MT| F info biped_light hover Bend end: pick vertex 159, op.v 161, bend target elbow, label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  elbow', a solver dot within the pick radius: False, level None
+MT| F info biped_light hover at the end of DEF-upper_arm.L: no skin point the mouse can hit gives that part on this mesh (best: elbow after 14 tried): skipped (counted)
+MT| F info biped_light ray at the picked point hits ('RGF BIPED Light', True, 168)
+MT| F info biped_light hover Bend elbow: pick vertex 172, op.v 168, bend target elbow, label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  elbow', a solver dot within the pick radius: False, level None
+MT| F ok   biped_light hover in Bend mode at the elbow of DEF-upper_arm.L: label 'DEF-upper_arm.L ... DEF-upper_arm.L.001  elbow', target elbow, orange chain skin 69
+MT| F info biped_light Ctrl + right press at the start: prefer_body would say True, bend target start, drag running True
+MT| F ok   biped_light Ctrl + right button at the start of DEF-upper_arm.L starts a bend of the chain (target DEF-upper_arm.L ... DEF-upper_arm.L.001  start, drag True)
+MT| F info biped_light Ctrl + right press at the middle: prefer_body would say False, bend target middle, drag running True
+MT| F ok   biped_light Ctrl + right button at the middle of DEF-upper_arm.L starts a bend of the chain (target DEF-upper_arm.L ... DEF-upper_arm.L.001  middle, drag True)
+MT| F info biped_light Ctrl + right at the end: no skin point the mouse can hit gives that part on this mesh (best: elbow): skipped (counted)
+MT| F info biped_light Ctrl + right press at the elbow: prefer_body would say False, bend target elbow, drag running True
+MT| F ok   biped_light Ctrl + right button at the elbow of DEF-upper_arm.L starts a bend of the chain (target DEF-upper_arm.L ... DEF-upper_arm.L.001  elbow, drag True)
+MT| F ok   biped_light undo test, bend drag: the skin moved (102.3 mm), bones changed ['DEF-upper_arm.L.001', 'forearm_tweak.L', 'upper_arm_tweak.L', 'upper_arm_tweak.L.001']
+MT| F info biped_light undo handler saw (Simplify, subdivision as the undo restored them, before the tool put its own back; last 3) [('Scene', True, 0, 0.0), ('Scene', True, 0, 0.0), ('Scene', True, 0, 0.0)]
+MT| F info biped_light the first Ctrl+Z took 0 extra ticks to show
+MT| F ok   biped_light Ctrl+Z of the bend drag is ONE step: skin back within 0.1 mm (0.000 mm), 666 points like before, bones differing from before: []
+MT| F ok   biped_light two Ctrl+Z in a row after a bend drag: the tool's settings are back (Simplify True, subdivision 0, GPU subdivision preference untouched True), 666 points (before 666), tool running
+MT| F info biped_light objects after the undos: [('RGF BIPED Light', True, False, [('ARMATURE', True), ('SUBSURF', False)])]
+MT| F info biped_light ray at mid after the undos ('RGF BIPED Light', True, 152), body ['RGF BIPED Light']
+MT| F ok   biped_light the hover still works after the undos (candidates 0, hover joint None)
+MT| F ok   biped_light undo test, move drag: the skin moved (450.7 mm), bones changed ['foot_fk.L', 'foot_fk.R', 'head', 'neck', 'shin_fk.L', 'shin_fk.R']
+MT| F info biped_light undo handler saw (Simplify, subdivision as the undo restored them, before the tool put its own back; last 3) [('Scene', True, 0, 0.0), ('Scene', False, 6, 0.0), ('Scene', True, 0, 0.0)]
+MT| F info biped_light the first Ctrl+Z took 0 extra ticks to show
+MT| F ok   biped_light Ctrl+Z of the move drag is ONE step: skin back within 0.1 mm (0.000 mm), 666 points like before, bones differing from before: []
+MT| F ok   biped_light two Ctrl+Z in a row after a move drag: the tool's settings are back (Simplify True, subdivision 0, GPU subdivision preference untouched True), 666 points (before 666), tool running
+MT| F info biped_light objects after the undos: [('RGF BIPED Light', True, False, [('ARMATURE', True), ('SUBSURF', False)])]
+MT| F info biped_light ray at mid after the undos ('RGF BIPED Light', True, 152), body ['RGF BIPED Light']
+MT| F ok   biped_light the hover still works after the undos (candidates 0, hover joint None)
+MT| F info biped_light G3 skipped: no head joint or no face controls on this rig
+MT| F info biped_light tool on: Simplify/subdivision/GPU-sub-off (True, 0, True), 4 control-rig constraints muted, user had (False, 6, False)
+MT| F ok   biped_light another tool ends the Puppet tool (running False after 2 ticks): Simplify False / subdivision 6 / GPU subdivision False as the user had (False 6 False), 4 constraints muted (was 4), icon images [], draw handlers removed True
+MT| F ok   biped_light with another tool nothing is offered or lit (candidates 0)
+MT| F ok   biped_light choosing the Puppet tool again starts it (running True, ready True after 1 ticks), settings are the tool's again (True, 0, True), 4 constraints muted (was 4 before)
+MT| F ok   biped_light after the restart a drag of the hips joint works: it moved 223 mm
+MT| biped_light F result 18 ok, 0 failed, 3 skipped
+MT| info U: biped_light: joints 27, hand hand_R, forearm farm_R, feet foot_L foot_R, frame range 1-250
+MT| info U: shelf draw by recorder raised TypeError("'>' not supported between instances of 'function' and 'float'") (the screenshot shows it)
+MT| ok   U: U1 control: the recorder catches a removed option drawn by prop_menu_enum / props_enum / template_ID (['right_click', 'soft_limits', 'solver'])
+MT| ok   U: U1 the recorder saw every surface incl. Overlays > Puppet and the pie menu (['Overlays > Puppet', 'Puppet Options', 'context menu (empty space)', 'context menu (joint)', 'header', 'pie menu', 'sidebar panel'])
+MT| info U: SURFACE header                     props ['facegrab_body', 'facegrab_fine', 'facegrab_level', 'facegrab_mode', 'puppet_elastic'] | texts []
+MT| info U: SURFACE Puppet Options             props ['bake_on_leave', 'hide_bones', 'hold_blend', 'hold_tol_mm', 'puppet_hands', 'puppet_mirror', 'rotate_section', 'select_keyed', 'surface_drag', 'use_keyframe_insert_auto', 'use_mirror_x'] | texts ['Body', 'Keys and bake', 'Skin drag']
+MT| info U: SURFACE sidebar panel              props ['lock_joint', 'lock_rot', 'lock_stop', 'notes_open', 'pin_loc', 'pin_rot', 'release_blend'] | texts ['Research prototype', 'Gestures', 'Drag: move', 'Ctrl-drag: rotate', 'Alt-drag: twist', 'Ctrl + right drag: scale', 'Alt + right drag: bend', 'Shift-drag: smooth', 'Pins and locks (0)', 'Joint: hips', 'Clear this joint', 'Clear all', 'puppet.reset_pose', 'Contacts and locks', 'Turn Auto key on, go to the frame where', 'a joint touches something and press P', 'over it; press P again at the frame', 'where it lets go. L / J / U lock a joint', 'over time the same way.', 'No contacts yet: nothing to hold', 'Bake holds to the rig', 'Keys over a 
+MT| info U: SURFACE context menu (joint)       props ['facegrab_level', 'puppet_elastic'] | texts ['Pin Location', 'Pin Rotation', 'Lock Stop', 'Lock Rotation', 'Lock Joint', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)', 'Clear Joint', 'Clear All']
+MT| info U: SURFACE context menu (empty space) props ['facegrab_level', 'puppet_elastic'] | texts ['Clear All', 'Remove All Contacts (0)  (none in the rig)']
+MT| info U: SURFACE Overlays > Puppet          props ['facegrab_near_radius', 'facegrab_nearby', 'facegrab_opacity', 'facegrab_show_control', 'facegrab_style', 'facegrab_tight', 'puppet_bone_colors'] | texts []
+MT| info U: SURFACE pie menu                   props [] | texts ['Pin Location', 'Pin Rotation', 'Clear Joint', 'Clear All', 'Lock Joint', 'Lock Stop', 'Lock Rotation', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)']
+MT| ok   U: U1 header draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Puppet Options draws none of the removed options (props [], texts [])
+MT| ok   U: U1 sidebar panel draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (joint) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (empty space) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Overlays > Puppet draws none of the removed options (props [], texts [])
+MT| ok   U: U1 pie menu draws none of the removed options (props [], texts [])
+MT| ok   U: U1 the sidebar panel repeats nothing Puppet Options shows (common props: [])
+MT| ok   U: U1 the sidebar contacts box has Release Blend, Puppet Options has hold tolerance and blend (bake section)
+MT| info U: U1 internal defaults kept: soft_limits 0.50 solver PUPPET carry rigid budget 35 ms cap 250 ms vertex_budget 60000 right_click MENU
+MT| info U: U2 skipped on this rig: no face control to hover
+MT| info U: G1 plain move drag: started True, hand moved 243.6 mm
+MT| info U: G1 Shift pressed after the press: started True, hand moved 60.9 mm
+MT| ok   U: G1 Shift = Fine on a body move drag: the hand moves 0.25 of the plain drag (face drags use 0.25)
+MT| info U: G1 mid-drag toggle: per-move hand steps mm [40.6, 40.6, 40.6, 40.6, 10.1, 10.1, 10.1, 10.2, 40.5, 40.5, 40.4, 40.4]
+MT| ok   U: G1 Shift pressed and released mid-drag: no jump (step at the toggles 40.5 mm, plain steps 40.6, fine steps 10.1, after 40.4)
+MT| info U: G1 Ctrl rotate: press 49 px from the pivot, drag (0, -6) px; plain: largest turn 11.1 deg (upper_arm_fk.R), forearm control 0.3 deg; Fine: 2.8 deg (upper_arm_fk.R), forearm 0.1 deg
+MT| ok   U: G1 Ctrl rotate turns something (plain 11.1 deg, control upper_arm_fk.R): fails when the drag does nothing
+MT| ok   U: G1 Shift = Fine on Ctrl rotate: 0.25 of the plain response (0.25 +- 0.08; plain 11.1 deg, fine 2.8 deg)
+MT| info U: G1 Ctrl rotate: the forearm control turned only 0.3 deg here: the solver gives the turn to (upper_arm_fk.R): the elbow is a hinge (map kind 'hinge') whose axis is not the view axis here, so the arm chain absorbs it; the same drag gives the same numbers on v6_11_merged_base (not a regression)
+MT| info U: G1 Alt twist: press 49 px from the pivot, drag (-1, -15) px; plain: largest turn 11.6 deg (upper_arm_fk.R), forearm control 0.4 deg; Fine: 3.3 deg (upper_arm_fk.R), forearm 0.0 deg
+MT| ok   U: G1 Alt twist turns something (plain 11.6 deg, control upper_arm_fk.R): fails when the drag does nothing
+MT| ok   U: G1 Shift = Fine on Alt twist: 0.29 of the plain response (0.25 +- 0.08; plain 11.6 deg, fine 3.3 deg)
+MT| info U: G1 Alt twist: the forearm control turned only 0.4 deg here: the solver gives the turn to (upper_arm_fk.R): the elbow is a hinge (map kind 'hinge') whose axis is not the view axis here, so the arm chain absorbs it; the same drag gives the same numbers on v6_11_merged_base (not a regression)
+MT| info U: G1 dead zone: leaves it after 28 raw px plain, 2 raw px with Shift (press 12 / 12 px from the pivot; dead radius on the plane 0.05010342225432396 / 0.01252585556358099)
+MT| ok   U: G1 the Ctrl / Alt dead zone does not grow with Fine: the sweep starts after 2 raw px with Shift against 28 plain (needs <= 1.6 x; it was 4 x)
+MT| info U: G2 at idle the simulated plain wheel changes the view distance 3.218 -> 2.682 (navigation reachable by a simulated wheel: True)
+MT| info U: G2 body drag: started True; view distance 3.218 -> 2.682 after a plain wheel; soft_limits 0.50 -> 0.50; level 20 -> 20; drag alive after wheel True / True
+MT| info U: G2 Soft limits 0.50 -> 0.50 (the wheel code that set it is gone, so this is information, not a check)
+MT| ok   U: G2 body drag: the plain wheel is navigation, not swallowed: the view distance changed 3.218 -> 2.682
+MT| ok   U: G2 body drag: Ctrl + wheel mid-drag does nothing (level 20 -> 20), the VIEW did not change (same) and the drag goes on
+MT| ok   U: G4 Esc during a body drag cancels it (hand 162 mm off during the drag, 0.00 mm after Esc; drag running False; tool running True)
+MT| ok   U: G4 Esc at idle: the tool keeps running (running True, header still draws 10 props, hover still answers True, tool active True)
+MT| info U: G5 Ctrl + wheel down from Full Body: set_level calls [0.8], level now 80, Full Body False
+MT| ok   U: G5 leaving Full Body by the wheel writes the level once (1 call)
+MT| ok   U: G3 right click over empty space opens the tool's popup menu without a joint (popups drawn for no joint: 1 of 1, Blender's own context menus drawn: []; status 'Menu: no joint')
+MT| ok   U: G3 control: with the tool's menu operator switched off the same click draws no tool popup (0 drawn): the check above can fail
+MT| info U: K1 face part skipped: this rig has no face control
+MT| info U: K1 bend drag on chain of DEF-thigh.L at frame 20: curves with keys 11, with a hold key on frame 1 11: [('pose.bones["thigh_tweak.L"].location', 0, [(1, 0.0, 'CONSTANT'), (20, -0.10629, 'BEZIER')]), ('pose.bones["thigh_tweak.L"].location', 1, [(1, 0.0, 'CONSTANT'), (20, 0.0, 'BEZIER')])]
+MT| ok   U: K1 the first key of a bendy property / tweak control at frame 20 also holds its pre-drag value on frame 1 (11 channels)
+MT| info U: K3 contact on foot_L: [('foot_L', 1, 9, 8)]; lift drag started True
+MT| info U: K3 Release Blend 0: per-frame travel of foot_L mm: {2: 0.0, 3: 0.1, 4: 0.0, 5: 0.0, 6: 0.1, 7: 0.3, 8: 0.1, 9: 305.7, 10: 1.4, 11: 3.9, 12: 5.8, 13: 7.1, 14: 7.9, 15: 8.2}
+MT| info U: K3 Release Blend 3: per-frame travel of foot_L mm: {2: 0.0, 3: 0.1, 4: 0.0, 5: 0.0, 6: 0.1, 7: 0.3, 8: 0.1, 9: 305.7, 10: 1.4, 11: 3.9, 12: 5.8, 13: 7.1, 14: 7.9, 15: 8.2}
+MT| ok   U: K3 the foot lifted by the animator on the off frame (their own key) keeps that key with Release Blend 3: the jump is 305.7 mm with 3 and 305.7 mm with 0 (B2: a key frame keeps the pose the animator made; the blend of a control ends at its first key; the blend itself is checked in v611k_test.py); hold within the contact 0.275 mm
+MT| ok   U: K3 frames outside the release window are as with a cut (frame 14 travel 7.9 mm against 7.9 mm)
+MT| ok   U: K4 contact range label after the contact ended, not hovered: drawn False (texts [])
+MT| ok   U: K4 contact range label after the contact ended, hovered: drawn True (texts ['1-8'])
+MT| ok   U: K4 contact range label inside the range: drawn True (texts ['1-8'])
+MT| info U: K2 P on foot_R: whole pose (old switch) keyed 228 channels on 24 bones; chain only (new) 41 channels on 5 bones: ['DEF-foot.R', 'foot_fk.R', 'shin_fk.R', 'spine_fk', 'thigh_fk.R']
+MT| ok   U: K2 P keys far fewer channels than the whole pose (41 against 228) and no finger bone when a foot is pinned []
+MT| biped_light U result 32 ok, 0 failed
+MT| ok   P: R-S1: a forced error in the modal ends the tool cleanly (dead True, running False, error stored True)
+MT| ok   P: R-S1: Reset and Auto on the dead tool do not raise
+MT| ok   P: R-S1: Restart starts the tool again (ready True, dead None)
+MT| biped_light error-handling result 3 ok, 0 failed

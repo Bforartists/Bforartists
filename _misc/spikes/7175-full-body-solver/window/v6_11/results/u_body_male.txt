@@ -1,0 +1,70 @@
+MT| info U: body_male: joints 67, hand hand_R, forearm farm_R, feet foot_L foot_R, frame range 1-250
+MT| info U: shelf draw by recorder raised TypeError("'>' not supported between instances of 'function' and 'float'") (the screenshot shows it)
+MT| ok   U: U1 control: the recorder catches a removed option drawn by prop_menu_enum / props_enum / template_ID (['right_click', 'soft_limits', 'solver'])
+MT| ok   U: U1 the recorder saw every surface incl. Overlays > Puppet and the pie menu (['Overlays > Puppet', 'Puppet Options', 'context menu (empty space)', 'context menu (joint)', 'header', 'pie menu', 'sidebar panel'])
+MT| info U: SURFACE header                     props ['facegrab_body', 'facegrab_fine', 'facegrab_level', 'facegrab_mode', 'puppet_elastic'] | texts []
+MT| info U: SURFACE Puppet Options             props ['bake_on_leave', 'hide_bones', 'hold_blend', 'hold_tol_mm', 'puppet_hands', 'puppet_mirror', 'rotate_section', 'select_keyed', 'surface_drag', 'use_keyframe_insert_auto', 'use_mirror_x'] | texts ['Body', 'Keys and bake', 'Skin drag']
+MT| info U: SURFACE sidebar panel              props ['lock_joint', 'lock_rot', 'lock_stop', 'notes_open', 'pin_loc', 'pin_rot', 'release_blend'] | texts ['Research prototype', 'Gestures', 'Drag: move', 'Ctrl-drag: rotate', 'Alt-drag: twist', 'Ctrl + right drag: scale', 'Alt + right drag: bend', 'Shift-drag: smooth', 'Pins and locks (0)', 'Joint: none (hover a joint)', 'Clear this joint', 'Clear all', 'puppet.reset_pose', 'Contacts and locks', 'Turn Auto key on, go to the frame where', 'a joint touches something and press P', 'over it; press P again at the frame', 'where it lets go. L / J / U lock a joint', 'over time the same way.', 'No contacts yet: nothing to hold', 'Bake holds to the rig
+MT| info U: SURFACE context menu (joint)       props ['facegrab_level', 'puppet_elastic'] | texts ['Pin Location', 'Pin Rotation', 'Lock Stop', 'Lock Rotation', 'Lock Joint', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)', 'Clear Joint', 'Clear All']
+MT| info U: SURFACE context menu (empty space) props ['facegrab_level', 'puppet_elastic'] | texts ['Clear All', 'Remove All Contacts (0)  (none in the rig)']
+MT| info U: SURFACE Overlays > Puppet          props ['facegrab_near_radius', 'facegrab_nearby', 'facegrab_opacity', 'facegrab_show_control', 'facegrab_style', 'facegrab_tight', 'puppet_bone_colors'] | texts []
+MT| info U: SURFACE pie menu                   props [] | texts ['Pin Location', 'Pin Rotation', 'Clear Joint', 'Clear All', 'Lock Joint', 'Lock Stop', 'Lock Rotation', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)']
+MT| ok   U: U1 header draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Puppet Options draws none of the removed options (props [], texts [])
+MT| ok   U: U1 sidebar panel draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (joint) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (empty space) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Overlays > Puppet draws none of the removed options (props [], texts [])
+MT| ok   U: U1 pie menu draws none of the removed options (props [], texts [])
+MT| ok   U: U1 the sidebar panel repeats nothing Puppet Options shows (common props: [])
+MT| ok   U: U1 the sidebar contacts box has Release Blend, Puppet Options has hold tolerance and blend (bake section)
+MT| info U: U1 internal defaults kept: soft_limits 0.50 solver PUPPET carry rigid budget 35 ms cap 250 ms vertex_budget 60000 right_click MENU
+MT| info U: U2 hover on jaw_master: ov.label is 'jaw_master   75 %', text calls recorded during redraws: []
+MT| ok   U: U2 the face hover has a label in the data ('jaw_master   75 %') but no text is drawn at the pointer (0 text calls, none with a percentage)
+MT| info U: G1 plain move drag: started True, hand moved 232.2 mm
+MT| info U: G1 Shift pressed after the press: started True, hand moved 58.4 mm
+MT| ok   U: G1 Shift = Fine on a body move drag: the hand moves 0.25 of the plain drag (face drags use 0.25)
+MT| info U: G1 mid-drag toggle: per-move hand steps mm [38.9, 38.9, 38.7, 38.7, 9.6, 9.7, 9.6, 9.6, 38.5, 38.4, 38.4, 38.6]
+MT| ok   U: G1 Shift pressed and released mid-drag: no jump (step at the toggles 38.5 mm, plain steps 38.8, fine steps 9.6, after 38.5)
+MT| info U: G1 Ctrl rotate: press 51 px from the pivot, drag (6, -3) px; plain: largest turn 6.1 deg (upper_arm_fk.R), forearm control 3.3 deg; Fine: 1.6 deg (upper_arm_fk.R), forearm 0.8 deg
+MT| ok   U: G1 Ctrl rotate turns something (plain 6.1 deg, control upper_arm_fk.R): fails when the drag does nothing
+MT| ok   U: G1 Shift = Fine on Ctrl rotate: 0.26 of the plain response (0.25 +- 0.08; plain 6.1 deg, fine 1.6 deg)
+MT| info U: G1 Ctrl rotate: the forearm control turned only 3.3 deg here: the solver gives the turn to (upper_arm_fk.R): the elbow is a hinge (map kind 'hinge') whose axis is not the view axis here, so the arm chain absorbs it; the same drag gives the same numbers on v6_11_merged_base (not a regression)
+MT| info U: G1 Alt twist: press 51 px from the pivot, drag (6, -3) px; plain: largest turn 8.9 deg (upper_arm_fk.R), forearm control 0.2 deg; Fine: 2.4 deg (upper_arm_fk.R), forearm 0.1 deg
+MT| ok   U: G1 Alt twist turns something (plain 8.9 deg, control upper_arm_fk.R): fails when the drag does nothing
+MT| ok   U: G1 Shift = Fine on Alt twist: 0.27 of the plain response (0.25 +- 0.08; plain 8.9 deg, fine 2.4 deg)
+MT| info U: G1 Alt twist: the forearm control turned only 0.2 deg here: the solver gives the turn to (upper_arm_fk.R): the elbow is a hinge (map kind 'hinge') whose axis is not the view axis here, so the arm chain absorbs it; the same drag gives the same numbers on v6_11_merged_base (not a regression)
+MT| info U: G1 dead zone: leaves it after 22 raw px plain, 2 raw px with Shift (press 6 / 6 px from the pivot; dead radius on the plane 0.04928472265601158 / 0.012321180664002895)
+MT| ok   U: G1 the Ctrl / Alt dead zone does not grow with Fine: the sweep starts after 2 raw px with Shift against 22 plain (needs <= 1.6 x; it was 4 x)
+MT| info U: G2 at idle the simulated plain wheel changes the view distance 3.197 -> 2.665 (navigation reachable by a simulated wheel: True)
+MT| info U: G2 body drag: started True; view distance 3.197 -> 2.665 after a plain wheel; soft_limits 0.50 -> 0.50; level 50 -> 50; drag alive after wheel True / True
+MT| info U: G2 Soft limits 0.50 -> 0.50 (the wheel code that set it is gone, so this is information, not a check)
+MT| ok   U: G2 body drag: the plain wheel is navigation, not swallowed: the view distance changed 3.197 -> 2.665
+MT| ok   U: G2 body drag: Ctrl + wheel mid-drag does nothing (level 50 -> 50), the VIEW did not change (same) and the drag goes on
+MT| info U: G2/G4 face drag on jaw_master: started True, view distance 0.888 -> 0.740 (plain wheel), alive after Ctrl+wheel True, Esc cancelled True, channel offset before Esc 0.0311 after 0.0000
+MT| ok   U: G2 face drag: the plain wheel is navigation, not swallowed (view distance 0.888 -> 0.740)
+MT| ok   U: G2 face drag: Ctrl + wheel does nothing: the view did not change (same) and the drag is alive (True)
+MT| ok   U: G4 Esc during a face drag cancels it and restores the control (offset 0.0311 -> 0.0000, tool running True)
+MT| ok   U: G4 Esc during a body drag cancels it (hand 155 mm off during the drag, 0.00 mm after Esc; drag running False; tool running True)
+MT| ok   U: G4 Esc at idle: the tool keeps running (running True, header still draws 10 props, hover still answers True, tool active True)
+MT| info U: G5 Ctrl + wheel down from Full Body: set_level calls [0.8], level now 80, Full Body False
+MT| ok   U: G5 leaving Full Body by the wheel writes the level once (1 call)
+MT| ok   U: G3 right click over empty space opens the tool's popup menu without a joint (popups drawn for no joint: 1 of 1, Blender's own context menus drawn: []; status 'Menu: no joint')
+MT| ok   U: G3 control: with the tool's menu operator switched off the same click draws no tool popup (0 drawn): the check above can fail
+MT| info U: K1 face drag on lips.L at frame 20: keyed channels [('location', 0), ('rotation_quaternion', 0), ('rotation_quaternion', 3)]; the control had keys before: False
+MT| info U: K1 channel location[0]: keys [(1, 0.0, 'CONSTANT', 'GENERATED'), (20, 0.015898, 'BEZIER', 'KEYFRAME')]
+MT| info U: K1 channel rotation_quaternion[0]: keys [(1, 1.0, 'CONSTANT', 'GENERATED'), (20, 0.764842, 'BEZIER', 'KEYFRAME')]
+MT| info U: K1 channel rotation_quaternion[3]: keys [(1, 0.0, 'CONSTANT', 'GENERATED'), (20, -0.644218, 'BEZIER', 'KEYFRAME')]
+MT| ok   U: K1 a face control keyed for the first time at frame 20 is at its pre-drag value on frames 1 and 19 and changes only at 20 (first key frame 1, CONSTANT, GENERATED); bad: []
+MT| ok   U: K1 a channel that already has keys gets no extra hold key and its frame 1 key is untouched (3 keys on frame 1 on those channels, before 3)
+MT| info U: K3 contact on foot_L: [('foot_L', 1, 9, 8)]; lift drag started True
+MT| info U: K3 Release Blend 0: per-frame travel of foot_L mm: {2: 0.0, 3: 0.0, 4: 0.0, 5: 0.1, 6: 0.0, 7: 0.0, 8: 0.0, 9: 212.2, 10: 9.2, 11: 25.1, 12: 37.0, 13: 44.3, 14: 46.5, 15: 43.9}
+MT| info U: K3 Release Blend 3: per-frame travel of foot_L mm: {2: 0.0, 3: 0.0, 4: 0.0, 5: 0.1, 6: 0.0, 7: 0.0, 8: 0.0, 9: 212.2, 10: 9.2, 11: 25.1, 12: 37.0, 13: 44.3, 14: 46.5, 15: 43.9}
+MT| ok   U: K3 the foot lifted by the animator on the off frame (their own key) keeps that key with Release Blend 3: the jump is 212.2 mm with 3 and 212.2 mm with 0 (B2: a key frame keeps the pose the animator made; the blend of a control ends at its first key; the blend itself is checked in v611k_test.py); hold within the contact 0.054 mm
+MT| ok   U: K3 frames outside the release window are as with a cut (frame 14 travel 46.5 mm against 46.5 mm)
+MT| ok   U: K4 contact range label after the contact ended, not hovered: drawn False (texts [])
+MT| ok   U: K4 contact range label after the contact ended, hovered: drawn True (texts ['1-8'])
+MT| ok   U: K4 contact range label inside the range: drawn True (texts ['1-8'])
+MT| info U: K2 P on foot_R: whole pose (old switch) keyed 529 channels on 54 bones; chain only (new) 41 channels on 5 bones: ['DEF-foot.R', 'foot_fk.R', 'shin_fk.R', 'spine_fk', 'thigh_fk.R']
+MT| ok   U: K2 P keys far fewer channels than the whole pose (41 against 529) and no finger bone when a foot is pinned []
+MT| body_male U result 37 ok, 0 failed

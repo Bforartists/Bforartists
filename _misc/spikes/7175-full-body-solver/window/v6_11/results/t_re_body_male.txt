@@ -1,0 +1,55 @@
+MT| RE slice start body_male (ready after 19 ticks, cache ON)
+MT| RE info body_male first entry phases ms {'reset': 0.0, 'icons': 15.4, 'on_start': 0.0, 'world': 21.6, 'cache': 32.0, 'scan_wall': 3261.9, 'scan_cpu': 3244.9, 'prime': 29.3, 'read': 0.6}
+MT| RE info body_male re-entry 1: latency 61 ms, start 68 ms, cache: hit, fingerprint 32.1 ms, phases {'reset': 0.0, 'icons': 16.3, 'on_start': 0.1, 'world': 18.7, 'cache': 32.4, 'prime': 0.1, 'read': 0.6, 'fp_mesh_ms': 25.8, 'bend_ms': 0.3}
+MT| RE info body_male re-entry 2: latency 41 ms, start 67 ms, cache: hit, fingerprint 32.5 ms, phases {'reset': 0.0, 'icons': 15.7, 'on_start': 0.1, 'world': 17.2, 'cache': 32.8, 'prime': 0.1, 'read': 0.8, 'fp_mesh_ms': 26.3, 'bend_ms': 0.3}
+MT| RE info body_male re-entry 3: latency 36 ms, start 67 ms, cache: hit, fingerprint 32.7 ms, phases {'reset': 0.0, 'icons': 15.7, 'on_start': 0.1, 'world': 17.3, 'cache': 32.9, 'prime': 0.1, 'read': 0.6, 'fp_mesh_ms': 26.2, 'bend_ms': 0.3}
+MT| RE time body_male cache=ON first=3361 reentry=[68, 67, 67] fingerprint=32.7 ms (mesh part 26.2) first Bend measuring: first entry 871 ms, re-entries [0, 0, 0] ms
+MT| RE ok   body_male re-entry is a cache hit and fast: [68, 67, 67] ms (target < 150), fingerprint 32.7 ms
+MT| RE ok   body_male H1 re-entry is a hit and the verify switch compared it with a fresh scan: same controls True, max W difference 0.0, joint data (channels) same True, strength diff 0.0
+MT| RE ok   body_male H1b negative control: a damaged W row in the cache is reported by the verify switch (max W difference 0.300)
+MT| RE ok   body_male H2 the comparison start was a fresh scan (miss: first entry of this rig, scan 3391 ms)
+MT| RE ok   body_male H3 same hover on the face (cache vs fresh): (('brow.T.L.001', 'palm.R'), 0, 'brow.T.L.001   0 %') | (('brow.T.L.001', 'palm.R'), 0, 'brow.T.L.001   0 %')
+MT| RE ok   body_male H3 same hover on the body dot: ('hand_L', None)
+MT| RE ok   body_male H4 face_drag: cache vs fresh start, whole pose differs by at most 0.0000 mm (limit 0.1 mm; the same cached start twice differs by 0.0000 mm = the drag's own noise)
+MT| RE ok   body_male H4 body_drag: cache vs fresh start, whole pose differs by at most 0.0000 mm (limit 0.1 mm; the same cached start twice differs by 0.0000 mm = the drag's own noise)
+MT| RE ok   body_male P1 posed MCH-upper_arm_parent.R outside the tool (moved a joint by 383 mm), re-entry is a cache hit (hit): the pose is not in the fingerprint
+MT| RE ok   body_male P2 the puppet follows the new pose: its joint dots sit on the rig's joints (max 0.000 mm)
+MT| RE ok   body_male P3 pins and locks survived leaving and re-entering: {'foot_L': (True, False, False), 'hand_R': (False, True, False)} (before {'foot_L': (True, False, False), 'hand_R': (False, True, False)})
+MT| RE ok   body_male P4 the rule: after a pose made outside the tool every pin is planted again on its joint as the rig shows it now (distance pin to joint 0.0000), nothing is pulled back
+MT| RE ok   body_male P5 a drag after the re-entry works from the new pose (the pose changed by 2328.2 mm)
+MT| RE ok   body_male I weights painted (DEF-spine.006 of the head removed): rebuilt (cache miss: changed mesh RGF GEO-body_male, scan 3409 ms)
+MT| RE ok   body_male I weights painted (DEF-spine.006 of the head removed): the entry after the rebuild is a hit again (hit)
+MT| RE ok   body_male I weights painted (DEF-spine.006 of the head removed): the rebuilt result equals a fresh start (same 116 controls, max W difference 0)
+MT| RE ok   body_male I weights painted (DEF-spine.006 of the head removed): the face / head control influence changed with the weights (W differs from before) and look.py's weight cache answers with the painted weights (sum 344.37 before, now see below)
+MT| RE ok   body_male I weights painted (DEF-spine.006 of the head removed) undone by hand: rebuilt again (miss: changed mesh RGF GEO-body_male)
+MT| RE ok   body_male I bone renamed (MCH-thigh_ik_target.parent.R): rebuilt (cache miss: changed arm; ctl, scan 3443 ms)
+MT| RE ok   body_male I bone renamed (MCH-thigh_ik_target.parent.R): the entry after the rebuild is a hit again (hit)
+MT| RE ok   body_male I bone renamed (MCH-thigh_ik_target.parent.R): the rebuilt result equals a fresh start (same 116 controls, max W difference 0)
+MT| RE ok   body_male I bone renamed (MCH-thigh_ik_target.parent.R) undone by hand: rebuilt again (miss: changed arm; ctl)
+MT| RE ok   body_male I bone added in Edit Mode: rebuilt (cache miss: changed arm; ctl, scan 3451 ms)
+MT| RE ok   body_male I bone added in Edit Mode: the entry after the rebuild is a hit again (hit)
+MT| RE ok   body_male I bone added in Edit Mode: the rebuilt result equals a fresh start (same 116 controls, max W difference 0)
+MT| RE ok   body_male I bone added in Edit Mode undone by hand: rebuilt again (miss: changed arm; ctl)
+MT| RE ok   body_male I bone moved in Edit Mode: rebuilt (cache miss: changed arm, scan 3444 ms)
+MT| RE ok   body_male I bone moved in Edit Mode: the entry after the rebuild is a hit again (hit)
+MT| RE ok   body_male I bone moved in Edit Mode: the rebuilt result equals a fresh start (same 116 controls, max W difference 0)
+MT| RE ok   body_male I bone moved in Edit Mode undone by hand: rebuilt again (miss: changed arm)
+MT| RE ok   body_male I modifier added: rebuilt (cache miss: changed mesh RGF GEO-body_male, scan 3452 ms)
+MT| RE ok   body_male I modifier added: the entry after the rebuild is a hit again (hit)
+MT| RE ok   body_male I modifier added: the rebuilt result equals a fresh start (same 116 controls, max W difference 0)
+MT| RE ok   body_male I modifier added undone by hand: rebuilt again (miss: changed mesh RGF GEO-body_male)
+MT| RE ok   body_male I mesh edited (a vertex moved 1 mm): rebuilt (cache miss: changed mesh RGF GEO-body_male, scan 3420 ms)
+MT| RE ok   body_male I mesh edited (a vertex moved 1 mm): the entry after the rebuild is a hit again (hit)
+MT| RE ok   body_male I mesh edited (a vertex moved 1 mm): the rebuilt result equals a fresh start (same 116 controls, max W difference 0)
+MT| RE ok   body_male I mesh edited (a vertex moved 1 mm) undone by hand: rebuilt again (miss: changed mesh RGF GEO-body_male)
+MT| RE ok   body_male I constraint influence changed (VIS_upper_arm_ik_pole.L): rebuilt (cache miss: changed ctl, scan 3259 ms)
+MT| RE ok   body_male I constraint influence changed (VIS_upper_arm_ik_pole.L): the entry after the rebuild is a hit again (hit)
+MT| RE ok   body_male I constraint influence changed (VIS_upper_arm_ik_pole.L): the rebuilt result equals a fresh start (same 116 controls, max W difference 0)
+MT| RE ok   body_male I constraint influence changed (VIS_upper_arm_ik_pole.L) undone by hand: rebuilt again (miss: changed ctl)
+MT| RE ok   body_male U1 drag 2918.1 mm, tool left, Ctrl+Z outside (pose back within 0.00 mm of the start), tool again: cache hit, running True
+MT| RE ok   body_male U2 after the undo the puppet's joint dots sit on the rig again (max 0.000 mm)
+MT| RE ok   body_male U3 undo across a modifier edit: after the edit miss: changed mesh RGF GEO-body_male, after Ctrl+Z the modifier is gone and the entry is miss: changed mesh RGF GEO-body_male (a fresh scan equals the state)
+MT| RE ok   body_male B1 the cache holds at most 4 rigs, the oldest went first: ['fake2', 'fake3', 'fake4', 'fake5']
+MT| RE ok   body_male B2 the file-load handler is installed (the cache is dropped on File > Open / Revert)
+MT| RE ok   body_male B3 the load handler empties the cache (0 entries left)
+MT| body_male RE result 48 ok, 0 failed

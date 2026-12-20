@@ -1,0 +1,103 @@
+MT| info SC: mixamo_male: scale parts {'uarm': 'mixamorig:LeftArm', 'farm': 'mixamorig:LeftForeArm', 'hand': 'mixamorig:LeftHand', 'thigh': 'mixamorig:LeftUpLeg', 'shin': 'mixamorig:LeftLeg', 'foot': 'mixamorig:LeftFoot'}, controls {'uarm': 'mixamorig:LeftArm', 'farm': 'mixamorig:LeftForeArm', 'hand': 'mixamorig:LeftHand', 'thigh': 'mixamorig:LeftUpLeg', 'shin': 'mixamorig:LeftLeg', 'foot': 'mixamorig:LeftFoot'}
+MT| info SC: mixamo_male base_hand: pressed True, pointer miss 0 px, moved 150 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandMiddle3.tip) 0.0 deg (Hips), red line []
+MT| info SC: === mixamo_male: scale farm x2.5
+MT| info SC: gesture changed [('LeftForeArm', (2.5, 2.5, 2.5)), ('LeftHand', (0.4, 0.4, 0.4))], hover at the press (None, 'mixamorig:LeftForeArm'), status ''
+MT| info SC: mixamo_male farm x2.5 via gesture (control scale (2.5, 2.5, 2.5)): segment length 0.221 -> 0.551 (x2.50); hand moved 331 mm; evaluated scale: ctl 1 ['LeftForeArm(2.5, 2.5, 2.5)']; solver model vs rig 0.0 mm (LeftHandThumb3) 0.0 deg (Hips); status text ''
+MT| ok   SC: farm x2.5: solver skeleton agrees with the rig after the scale (0.0 mm at LeftHandThumb3, 0.0 deg at Hips)
+MT| info SC: mixamo_male farm x2.5 THE RULE: own size x2.50, children's size {'LeftHand': 1.0}, status ''
+MT| ok   SC: farm x2.5 rule: the segment is x2.50 and the children keep their size ({'LeftHand': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 0 px, moved 148 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandIndex3.tip) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 15 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandIndex3.tip) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 0 px, moved 103 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 103 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 1 px, moved 38 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandRing3) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (d) fingertip drag: moved 38 mm, miss 1 px, no red line, model 0.0 mm
+MT| ok   SC: farm x2.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male farm x2.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftForeArm is back to its rest turn'
+MT| info SC: mixamo_male farm x2.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x2.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: === mixamo_male: scale farm x0.5
+MT| info SC: gesture changed [('LeftForeArm', (0.5, 0.5, 0.5)), ('LeftHand', (2.0, 2.0, 2.0))], hover at the press (None, 'mixamorig:LeftForeArm'), status ''
+MT| info SC: mixamo_male farm x0.5 via gesture (control scale (0.5, 0.5, 0.5)): segment length 0.221 -> 0.110 (x0.50); hand moved 110 mm; evaluated scale: ctl 1 ['LeftForeArm(0.5, 0.5, 0.5)']; solver model vs rig 0.0 mm (RightHandThumb3) 0.0 deg (Hips); status text ''
+MT| ok   SC: farm x0.5: solver skeleton agrees with the rig after the scale (0.0 mm at RightHandThumb3, 0.0 deg at Hips)
+MT| info SC: mixamo_male farm x0.5 THE RULE: own size x0.50, children's size {'LeftHand': 1.0}, status ''
+MT| ok   SC: farm x0.5 rule: the segment is x0.50 and the children keep their size ({'LeftHand': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 0 px, moved 151 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3.tip) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 13 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3.tip) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 0 px, moved 102 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (c) hips drag with the hand pinned: pin off by 0.01 mm, hips moved 102 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 0 px, moved 39 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3.tip) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (d) fingertip drag: moved 39 mm, miss 0 px, no red line, model 0.0 mm
+MT| ok   SC: farm x0.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male farm x0.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftForeArm is back to its rest turn'
+MT| info SC: mixamo_male farm x0.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x0.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: === mixamo_male: scale thigh x1.5
+MT| info SC: gesture changed [('LeftUpLeg', (1.5, 1.5, 1.5)), ('LeftLeg', (0.67, 0.67, 0.67))], hover at the press (None, 'mixamorig:LeftUpLeg'), status ''
+MT| info SC: mixamo_male thigh x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length 0.366 -> 0.549 (x1.50); hand moved 0 mm; evaluated scale: ctl 1 ['LeftUpLeg(1.5, 1.5, 1.5)']; solver model vs rig 0.0 mm (LeftHandThumb3) 0.0 deg (Hips); status text ''
+MT| ok   SC: thigh x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at LeftHandThumb3, 0.0 deg at Hips)
+MT| info SC: mixamo_male thigh x1.5 THE RULE: own size x1.50, children's size {'LeftLeg': 1.0}, status ''
+MT| ok   SC: thigh x1.5 rule: the segment is x1.50 and the children keep their size ({'LeftLeg': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 0 px, moved 150 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandRing2) 0.0 deg (LeftShoulder), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 14 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandRing2) 0.0 deg (LeftShoulder), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 1 px, moved 96 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandIndex3.tip) 0.0 deg (Hips), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 96 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 1 px, moved 38 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3.tip) 0.0 deg (Hips), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (d) fingertip drag: moved 38 mm, miss 1 px, no red line, model 0.0 mm
+MT| ok   SC: thigh x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male thigh x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftUpLeg is back to its rest turn'
+MT| info SC: mixamo_male thigh x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: thigh x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: === mixamo_male: scale hand x1.5
+MT| info SC: gesture changed [('LeftHand', (1.5, 1.5, 1.5)), ('LeftHandThumb1', (0.67, 0.67, 0.67)), ('LeftHandIndex1', (0.67, 0.67, 0.67)), ('LeftHandMiddle1', (0.67, 0.67, 0.67)), ('LeftHandRing1', (0.67, 0.67, 0.67)), ('LeftHandPinky1', (0.67, 0.67, 0.67))], hover at the press (None, 'mixamorig:LeftHand'), status ''
+MT| info SC: mixamo_male hand x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length nan -> nan (xnan); hand moved 0 mm; evaluated scale: ctl 1 ['LeftHand(1.5, 1.5, 1.5)']; other 15 ['Ctrl_Thumb1_Left(1.5, 1.5, 1.5)', 'Ctrl_Thumb2_Left(1.5, 1.5, 1.5)', 'Ctrl_Thumb3_Left(1.5, 1.5, 1.5)']; solver model vs rig 0.0 mm (LeftHandRing1) 0.0 deg (Hips); status text ''
+MT| ok   SC: hand x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at LeftHandRing1, 0.0 deg at Hips)
+MT| info SC: mixamo_male hand x1.5 THE RULE: own size x1.50, children's size {'LeftHandThumb1': 1.0, 'LeftHandIndex1': 1.0, 'LeftHandMiddle1': 1.0, 'LeftHandRing1': 1.0, 'LeftHandPinky1': 1.0}, status ''
+MT| ok   SC: hand x1.5 rule: the segment is x1.50 and the children keep their size ({'LeftHandThumb1': 1.0, 'LeftHandIndex1': 1.0, 'LeftHandMiddle1': 1.0, 'LeftHandRing1': 1.0, 'LeftHandPinky1': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 1 px, moved 150 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (a) hand drag: pointer miss 1 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 13 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 0 px, moved 103 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky1) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (c) hips drag with the hand pinned: pin off by 0.01 mm, hips moved 103 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 0 px, moved 39 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightToeBase.tip) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (d) fingertip drag: moved 39 mm, miss 0 px, no red line, model 0.0 mm
+MT| ok   SC: hand x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male hand x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftHand is back to its rest turn'
+MT| info SC: mixamo_male hand x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: hand x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: mixamo_male negative control (children not compensated): thigh x2 gives children {'LeftLeg': 2.0}
+MT| ok   SC: negative control: without the compensation the shin grows with the thigh on this rig ({'LeftLeg': 2.0}), so the rule check can see it
+MT| info SC: === mixamo_male: scale bounds, forearm
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.10, solver skeleton vs rig 183.4 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.45, solver skeleton vs rig 22.9 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.55, solver skeleton vs rig 0.0 mm at LeftHandMiddle2
+MT| info SC: bounds, clip (0.5, 2.0): forearm x1.90, solver skeleton vs rig 0.0 mm at LeftHandPinky3
+MT| info SC: bounds, clip (0.5, 2.0): forearm x2.10, solver skeleton vs rig 45.9 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x8.00, solver skeleton vs rig 2751.7 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.10, solver skeleton vs rig 0.0 mm at LeftHandThumb3
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.45, solver skeleton vs rig 0.0 mm at LeftHandMiddle1
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.55, solver skeleton vs rig 0.0 mm at LeftHandMiddle2
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x1.90, solver skeleton vs rig 0.0 mm at LeftHandPinky3
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x2.10, solver skeleton vs rig 0.0 mm at LeftHandIndex3.tip
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x8.00, solver skeleton vs rig 0.0 mm at LeftHandMiddle3.tip
+MT| info SC: === mixamo_male: pins on both feet, scale thigh 1.5, drag hips
+MT| info SC: mixamo_male e_base: pressed True, pointer miss 11 px, moved 69 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3.tip) 0.0 deg (Hips), red line [] no scale, feet pinned
+MT| info SC: mixamo_male thigh x1.5 with feet pinned: pinned feet moved by the scale [183.1, 0.0] mm (the pin is a place in space: a scale moves the foot bone, the pin is re-captured at the next press)
+MT| info SC: mixamo_male e_hips_pinfeet: pressed True, pointer miss 26 px, moved 68 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandIndex3) 0.0 deg (Hips), red line [] feet pinned, thigh scaled
+MT| ok   SC: (e) both feet pinned, thigh scaled: hips drag, pin error [0.01, 0.0] mm, no red line, model 0.0 mm
+MT| info SC: === mixamo_male: Mirror on, scale forearm 1.5, drag hand
+MT| info SC: mixamo_male mirror on, forearm_L x1.5: control scales L (1.5, 1.5, 1.5) R (1.5, 1.5, 1.5); evaluated scale: ctl 1 ['LeftForeArm(1.5, 1.5, 1.5)']; deform 1 ['RightForeArm(1.5, 1.5, 1.5)']; model 0.0 mm (RightHandThumb3.tip)
+MT| ok   SC: (h) Mirror on: the partner forearm mixamorig:RightForeArm is scaled too (size x1.50), its children keep their size [1.0]
+MT| info SC: mixamo_male h_mirror: pressed True, pointer miss 0 px, moved 148 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (HeadTop_End) 0.0 deg (Hips), red line [] mirror on
+MT| ok   SC: (h) Mirror on, forearm scaled: hand drag, no red line, model 0.0 mm
+MT| info SC: === mixamo_male: Alt + right button on the forearm is Bend, not Scale
+MT| ok   SC: Alt + right button on the forearm: not a Scale drag (drag = none: nothing to bend here, mode MOVE)
+MT| ok   SC: Alt + right button drag left the forearm scale alone ((1.0, 1.0, 1.0) -> (1.0, 1.0, 1.0))
+MT| mixamo_male SC result 44 ok, 0 failed

@@ -1,0 +1,246 @@
+MT| info H: === Bforartists (active keyconfig 'Bforartists'): detector says lost [], hand-written table says []
+MT| ok   H: Bforartists: the detector's lost gestures [] equal the hand-written table []
+MT| info H: Bforartists: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Bforartists: move is taken by the tool
+MT| info H: Bforartists: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Bforartists: rotate is taken by the tool
+MT| info H: Bforartists: twist -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Bforartists: twist is taken by the tool
+MT| info H: Bforartists: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Bforartists: scale is taken by the tool
+MT| info H: Bforartists: bend -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen BEND)
+MT| ok   H: Bforartists: bend is taken by the tool
+MT| info H: Bforartists: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Bforartists: smooth is taken by the tool
+MT| info H: RMB diag: clash False press poll False open poll True rmb_mode MENU
+MT| ok   H: Bforartists: plain right click over a joint opens the tool's menu
+MT| ok   H: Bforartists: navigation on empty space matches the hand-written table {'MID': 'move', 'Alt+MID': 'rotate', 'Shift+MID': 'move', 'RIG': 'rotate'}
+MT| ok   H: Bforartists: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Bforartists: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Bforartists: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Bforartists: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Bforartists: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| SKIP H: Bforartists: S2 no plain right press item on this keymap: the press modal is not used
+MT| info H: === Bforartists + Emulate3Btn (active keyconfig 'Bforartists'): detector says lost ['twist'], hand-written table says ['twist']
+MT| ok   H: Bforartists + Emulate3Btn: the detector's lost gestures ['twist'] equal the hand-written table ['twist']
+MT| info H: Bforartists + Emulate3Btn: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Bforartists + Emulate3Btn: move is taken by the tool
+MT| info H: Bforartists + Emulate3Btn: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Bforartists + Emulate3Btn: rotate is taken by the tool
+MT| info H: Bforartists + Emulate3Btn: twist -> nothing (tool took it False, expected False, view turned 0.0 deg, mode seen MOVE)
+MT| SKIP H: Bforartists + Emulate3Btn: twist: Emulate 3 Button Mouse is not visible to simulated events, so the orbit cannot be shown (the tool left the press alone: True)
+MT| info H: Bforartists + Emulate3Btn: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Bforartists + Emulate3Btn: scale is taken by the tool
+MT| info H: Bforartists + Emulate3Btn: bend -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen BEND)
+MT| ok   H: Bforartists + Emulate3Btn: bend is taken by the tool
+MT| info H: Bforartists + Emulate3Btn: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Bforartists + Emulate3Btn: smooth is taken by the tool
+MT| info H: RMB diag: clash False press poll False open poll True rmb_mode MENU
+MT| ok   H: Bforartists + Emulate3Btn: plain right click over a joint opens the tool's menu
+MT| ok   H: Bforartists + Emulate3Btn: navigation on empty space matches the hand-written table {'MID': 'move', 'Alt+MID': 'rotate', 'Shift+MID': 'move', 'RIG': 'rotate'}
+MT| ok   H: Bforartists + Emulate3Btn: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Bforartists + Emulate3Btn: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Bforartists + Emulate3Btn: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Bforartists + Emulate3Btn: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Bforartists + Emulate3Btn: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| SKIP H: Bforartists + Emulate3Btn: S2 no plain right press item on this keymap: the press modal is not used
+MT| info H: === Blender/left-click select (active keyconfig 'Blender'): detector says lost [], hand-written table says []
+MT| ok   H: Blender/left-click select: the detector's lost gestures [] equal the hand-written table []
+MT| info H: Blender/left-click select: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/left-click select: move is taken by the tool
+MT| info H: Blender/left-click select: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/left-click select: rotate is taken by the tool
+MT| info H: Blender/left-click select: twist -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/left-click select: twist is taken by the tool
+MT| info H: Blender/left-click select: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Blender/left-click select: scale is taken by the tool
+MT| info H: Blender/left-click select: bend -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen BEND)
+MT| ok   H: Blender/left-click select: bend is taken by the tool
+MT| info H: Blender/left-click select: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/left-click select: smooth is taken by the tool
+MT| info H: RMB diag: clash True press poll True open poll True rmb_mode MENU
+MT| ok   H: Blender/left-click select: plain right click over a joint opens the tool's menu
+MT| ok   H: Blender/left-click select: navigation on empty space matches the hand-written table {'MID': 'rotate', 'Shift+MID': 'move', 'Ctrl+MID': 'zoom'}
+MT| ok   H: Blender/left-click select: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Blender/left-click select: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Blender/left-click select: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Blender/left-click select: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Blender/left-click select: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| info H: Blender/left-click select: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| info H: Blender/left-click select: S2 lost release: modal started True, wheel passes through while it runs True, modal still running after 3.6 s False, wheel works afterwards True, popups from the late release 0
+MT| ok   H: Blender/left-click select: S2 a right press with a lost release: the wheel passes through (True), the modal ends by itself (running after 3.6 s: False), the viewport still answers (True) and the late release opens no menu (0)
+MT| info H: Blender/left-click select: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| ok   H: Blender/left-click select: S2 control: the old modal swallowed the wheel (True) and was still running after 3.6 s (True): the check above can fail
+MT| info H: === Blender/left-click select + Emulate3Btn (active keyconfig 'Blender'): detector says lost ['twist'], hand-written table says ['twist']
+MT| ok   H: Blender/left-click select + Emulate3Btn: the detector's lost gestures ['twist'] equal the hand-written table ['twist']
+MT| info H: Blender/left-click select + Emulate3Btn: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/left-click select + Emulate3Btn: move is taken by the tool
+MT| info H: Blender/left-click select + Emulate3Btn: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/left-click select + Emulate3Btn: rotate is taken by the tool
+MT| info H: Blender/left-click select + Emulate3Btn: twist -> nothing (tool took it False, expected False, view turned 0.0 deg, mode seen MOVE)
+MT| SKIP H: Blender/left-click select + Emulate3Btn: twist: Emulate 3 Button Mouse is not visible to simulated events, so the orbit cannot be shown (the tool left the press alone: True)
+MT| info H: Blender/left-click select + Emulate3Btn: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Blender/left-click select + Emulate3Btn: scale is taken by the tool
+MT| info H: Blender/left-click select + Emulate3Btn: bend -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen BEND)
+MT| ok   H: Blender/left-click select + Emulate3Btn: bend is taken by the tool
+MT| info H: Blender/left-click select + Emulate3Btn: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/left-click select + Emulate3Btn: smooth is taken by the tool
+MT| info H: RMB diag: clash True press poll True open poll True rmb_mode MENU
+MT| ok   H: Blender/left-click select + Emulate3Btn: plain right click over a joint opens the tool's menu
+MT| ok   H: Blender/left-click select + Emulate3Btn: navigation on empty space matches the hand-written table {'MID': 'rotate', 'Shift+MID': 'move', 'Ctrl+MID': 'zoom'}
+MT| ok   H: Blender/left-click select + Emulate3Btn: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Blender/left-click select + Emulate3Btn: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Blender/left-click select + Emulate3Btn: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Blender/left-click select + Emulate3Btn: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Blender/left-click select + Emulate3Btn: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| info H: Blender/left-click select + Emulate3Btn: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| info H: Blender/left-click select + Emulate3Btn: S2 lost release: modal started True, wheel passes through while it runs True, modal still running after 3.6 s False, wheel works afterwards True, popups from the late release 0
+MT| ok   H: Blender/left-click select + Emulate3Btn: S2 a right press with a lost release: the wheel passes through (True), the modal ends by itself (running after 3.6 s: False), the viewport still answers (True) and the late release opens no menu (0)
+MT| info H: Blender/left-click select + Emulate3Btn: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| ok   H: Blender/left-click select + Emulate3Btn: S2 control: the old modal swallowed the wheel (True) and was still running after 3.6 s (True): the check above can fail
+MT| info H: === Blender/right-click select (active keyconfig 'Blender'): detector says lost [], hand-written table says []
+MT| ok   H: Blender/right-click select: the detector's lost gestures [] equal the hand-written table []
+MT| info H: Blender/right-click select: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/right-click select: move is taken by the tool
+MT| info H: Blender/right-click select: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/right-click select: rotate is taken by the tool
+MT| info H: Blender/right-click select: twist -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/right-click select: twist is taken by the tool
+MT| info H: Blender/right-click select: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Blender/right-click select: scale is taken by the tool
+MT| info H: Blender/right-click select: bend -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen BEND)
+MT| ok   H: Blender/right-click select: bend is taken by the tool
+MT| info H: Blender/right-click select: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/right-click select: smooth is taken by the tool
+MT| info H: RMB diag: clash True press poll True open poll True rmb_mode MENU
+MT| ok   H: Blender/right-click select: plain right click over a joint opens the tool's menu
+MT| ok   H: Blender/right-click select: navigation on empty space matches the hand-written table {'MID': 'rotate', 'Shift+MID': 'move', 'Ctrl+MID': 'zoom'}
+MT| ok   H: Blender/right-click select: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Blender/right-click select: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Blender/right-click select: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Blender/right-click select: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Blender/right-click select: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| info H: Blender/right-click select: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| info H: Blender/right-click select: S2 lost release: modal started True, wheel passes through while it runs True, modal still running after 3.6 s False, wheel works afterwards True, popups from the late release 0
+MT| ok   H: Blender/right-click select: S2 a right press with a lost release: the wheel passes through (True), the modal ends by itself (running after 3.6 s: False), the viewport still answers (True) and the late release opens no menu (0)
+MT| info H: Blender/right-click select: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| ok   H: Blender/right-click select: S2 control: the old modal swallowed the wheel (True) and was still running after 3.6 s (True): the check above can fail
+MT| info H: === Blender/right-click select + Emulate3Btn (active keyconfig 'Blender'): detector says lost ['twist'], hand-written table says ['twist']
+MT| ok   H: Blender/right-click select + Emulate3Btn: the detector's lost gestures ['twist'] equal the hand-written table ['twist']
+MT| info H: Blender/right-click select + Emulate3Btn: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/right-click select + Emulate3Btn: move is taken by the tool
+MT| info H: Blender/right-click select + Emulate3Btn: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/right-click select + Emulate3Btn: rotate is taken by the tool
+MT| info H: Blender/right-click select + Emulate3Btn: twist -> nothing (tool took it False, expected False, view turned 0.0 deg, mode seen MOVE)
+MT| SKIP H: Blender/right-click select + Emulate3Btn: twist: Emulate 3 Button Mouse is not visible to simulated events, so the orbit cannot be shown (the tool left the press alone: True)
+MT| info H: Blender/right-click select + Emulate3Btn: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Blender/right-click select + Emulate3Btn: scale is taken by the tool
+MT| info H: Blender/right-click select + Emulate3Btn: bend -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen BEND)
+MT| ok   H: Blender/right-click select + Emulate3Btn: bend is taken by the tool
+MT| info H: Blender/right-click select + Emulate3Btn: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Blender/right-click select + Emulate3Btn: smooth is taken by the tool
+MT| info H: RMB diag: clash True press poll True open poll True rmb_mode MENU
+MT| ok   H: Blender/right-click select + Emulate3Btn: plain right click over a joint opens the tool's menu
+MT| ok   H: Blender/right-click select + Emulate3Btn: navigation on empty space matches the hand-written table {'MID': 'rotate', 'Shift+MID': 'move', 'Ctrl+MID': 'zoom'}
+MT| ok   H: Blender/right-click select + Emulate3Btn: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Blender/right-click select + Emulate3Btn: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Blender/right-click select + Emulate3Btn: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Blender/right-click select + Emulate3Btn: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Blender/right-click select + Emulate3Btn: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| info H: Blender/right-click select + Emulate3Btn: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| info H: Blender/right-click select + Emulate3Btn: S2 lost release: modal started True, wheel passes through while it runs True, modal still running after 3.6 s False, wheel works afterwards True, popups from the late release 0
+MT| ok   H: Blender/right-click select + Emulate3Btn: S2 a right press with a lost release: the wheel passes through (True), the modal ends by itself (running after 3.6 s: False), the viewport still answers (True) and the late release opens no menu (0)
+MT| info H: Blender/right-click select + Emulate3Btn: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| ok   H: Blender/right-click select + Emulate3Btn: S2 control: the old modal swallowed the wheel (True) and was still running after 3.6 s (True): the check above can fail
+MT| info H: === Industry_Compatible (active keyconfig 'Industry_Compatible'): detector says lost ['bend', 'twist'], hand-written table says ['bend', 'twist']
+MT| ok   H: Industry_Compatible: the detector's lost gestures ['bend', 'twist'] equal the hand-written table ['bend', 'twist']
+MT| info H: Industry_Compatible: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible: move is taken by the tool
+MT| info H: Industry_Compatible: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible: rotate is taken by the tool
+MT| info H: Industry_Compatible: twist -> view (tool took it False, expected False, view turned 20.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible: twist is left to navigation (3D View: view3d.rotate on Alt+LEFTMOUSE)
+MT| info H: Industry_Compatible: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Industry_Compatible: scale is taken by the tool
+MT| info H: Industry_Compatible: bend -> view (tool took it False, expected False, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible: bend is left to navigation (3D View: view3d.zoom on Alt+RIGHTMOUSE)
+MT| info H: Industry_Compatible: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible: smooth is taken by the tool
+MT| info H: RMB diag: clash True press poll True open poll True rmb_mode MENU
+MT| ok   H: Industry_Compatible: plain right click over a joint opens the tool's menu
+MT| ok   H: Industry_Compatible: navigation on empty space matches the hand-written table {'Alt+LEF': 'rotate', 'Alt+MID': 'move', 'Alt+RIG': 'zoom', 'MID': 'nothing'}
+MT| ok   H: Industry_Compatible: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Industry_Compatible: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Industry_Compatible: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Industry_Compatible: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Industry_Compatible: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| info H: Industry_Compatible: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| info H: Industry_Compatible: S2 lost release: modal started True, wheel passes through while it runs True, modal still running after 3.6 s False, wheel works afterwards True, popups from the late release 0
+MT| ok   H: Industry_Compatible: S2 a right press with a lost release: the wheel passes through (True), the modal ends by itself (running after 3.6 s: False), the viewport still answers (True) and the late release opens no menu (0)
+MT| info H: Industry_Compatible: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| ok   H: Industry_Compatible: S2 control: the old modal swallowed the wheel (True) and was still running after 3.6 s (True): the check above can fail
+MT| info H: === Industry_Compatible + Emulate3Btn (active keyconfig 'Industry_Compatible'): detector says lost ['bend', 'twist'], hand-written table says ['bend', 'twist']
+MT| ok   H: Industry_Compatible + Emulate3Btn: the detector's lost gestures ['bend', 'twist'] equal the hand-written table ['bend', 'twist']
+MT| info H: Industry_Compatible + Emulate3Btn: move -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible + Emulate3Btn: move is taken by the tool
+MT| info H: Industry_Compatible + Emulate3Btn: rotate -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible + Emulate3Btn: rotate is taken by the tool
+MT| info H: Industry_Compatible + Emulate3Btn: twist -> view (tool took it False, expected False, view turned 20.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible + Emulate3Btn: twist is left to navigation (3D View: view3d.rotate on Alt+LEFTMOUSE)
+MT| info H: Industry_Compatible + Emulate3Btn: scale -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen SCALE)
+MT| ok   H: Industry_Compatible + Emulate3Btn: scale is taken by the tool
+MT| info H: Industry_Compatible + Emulate3Btn: bend -> view (tool took it False, expected False, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible + Emulate3Btn: bend is left to navigation (3D View: view3d.zoom on Alt+RIGHTMOUSE)
+MT| info H: Industry_Compatible + Emulate3Btn: smooth -> tool (tool took it True, expected True, view turned 0.0 deg, mode seen MOVE)
+MT| ok   H: Industry_Compatible + Emulate3Btn: smooth is taken by the tool
+MT| info H: RMB diag: clash True press poll True open poll True rmb_mode MENU
+MT| ok   H: Industry_Compatible + Emulate3Btn: plain right click over a joint opens the tool's menu
+MT| ok   H: Industry_Compatible + Emulate3Btn: navigation on empty space matches the hand-written table {'Alt+LEF': 'rotate', 'Alt+MID': 'move', 'Alt+RIG': 'zoom', 'MID': 'nothing'}
+MT| ok   H: Industry_Compatible + Emulate3Btn: the plain wheel zooms (True)
+MT| info H: Backspace probe: control spine_fk.001 mode QUATERNION lock (False, False, False) rot now (1.0, 0.0, 0.0, 0.0) hover spine1
+MT| info H: mode after the keys: ROTATE
+MT| ok   H: Industry_Compatible + Emulate3Btn: keys reach the tool: {'P': True, 'O': True, 'L': True, 'J': True, 'U': True, 'C': True, 'Backspace': True, 'Home': True, 'Page Down': True, 'Ctrl+wheel': True}
+MT| ok   H: Industry_Compatible + Emulate3Btn: G2 body drag: the plain wheel navigates (view distance 3.197 -> 2.665)
+MT| ok   H: Industry_Compatible + Emulate3Btn: G2 body drag: Ctrl + wheel does nothing: the view is unchanged (True) and the drag is alive (True)
+MT| ok   H: Industry_Compatible + Emulate3Btn: G3 right click over empty space opens the tool's popup once (popups [None]) and not Blender's context menu ([])
+MT| info H: Industry_Compatible + Emulate3Btn: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| info H: Industry_Compatible + Emulate3Btn: S2 lost release: modal started True, wheel passes through while it runs True, modal still running after 3.6 s False, wheel works afterwards True, popups from the late release 0
+MT| ok   H: Industry_Compatible + Emulate3Btn: S2 a right press with a lost release: the wheel passes through (True), the modal ends by itself (running after 3.6 s: False), the viewport still answers (True) and the late release opens no menu (0)
+MT| info H: Industry_Compatible + Emulate3Btn: S2 modal operators right after the press: ['PUPPET_OT_context_press', 'FACEGRAB_OT_run']
+MT| ok   H: Industry_Compatible + Emulate3Btn: S2 control: the old modal swallowed the wheel (True) and was still running after 3.6 s (True): the check above can fail
+MT| info H: S1: user keyconfig 'Blender user', 3D View has 111 items; active keyconfig 'Bforartists'
+MT| ok   H: S1 Ctrl + right drag bound to view rotate in keyconfigs.user: the running tool sees it without a restart (lost before [], now ['scale'])
+MT| ok   H: S1 the hint line no longer promises Ctrl + right drag: scale ('Drag: move  -  Ctrl-drag: rotate  -  Alt-drag: twist  -  Alt + right drag: bend  -  Shift-drag: smooth  -  Double-click: pin  -  Right-click: context menu')
+MT| ok   H: S1 Scale stays on the header (the button still draws): True
+MT| ok   H: S1 Ctrl + right drag over the character goes to navigation: the tool did not take it (False) and the view turned 16.9 deg
+MT| ok   H: S1 control: the old reader (preset keyconfig only) would not see the binding ([]): the checks above can fail
+MT| ok   H: S1 removing the binding gives Ctrl + right drag back to the tool (lost now [])
+MT| ok   H: S1 an Alt + left orbit with Ctrl = ANY (-1) takes Alt + left drag from the tool: lost ['twist'] (ctrl value 0)
+MT| ok   H: S1 Alt + left drag over the character orbits (tool took it False, view turned 20.0 deg)
+MT| ok   H: S1 control: reading ANY as 'held' (the old way) misses it ([])
+MT| ok   H: S1 Industry Compatible with its Alt + left orbit switched off in Preferences: Alt + left drag is the tool's again (lost before True)
+MT| ok   H: S1 and the tool really takes Alt + left drag then (took it True)
+MT| HTABLE columns: move | rotate | twist | scale | bend | smooth | rmb menu | nav | wheel zoom | G2 | G3 | P | O | L | J | U | C | Backspace | Home | Page Down | Ctrl+wheel
+MT| HTABLE Bforartists                                  tool | tool | tool | tool | tool | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: [])
+MT| HTABLE Bforartists + Emulate3Btn                    tool | tool | SKIP | tool | tool | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: ['twist'])
+MT| HTABLE Blender/left-click select                    tool | tool | tool | tool | tool | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: [])
+MT| HTABLE Blender/left-click select + Emulate3Btn      tool | tool | SKIP | tool | tool | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: ['twist'])
+MT| HTABLE Blender/right-click select                   tool | tool | tool | tool | tool | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: [])
+MT| HTABLE Blender/right-click select + Emulate3Btn     tool | tool | SKIP | tool | tool | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: ['twist'])
+MT| HTABLE Industry_Compatible                          tool | tool | view | tool | view | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: ['bend', 'twist'])
+MT| HTABLE Industry_Compatible + Emulate3Btn            tool | tool | view | tool | view | tool | tool | view | view | view | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool | tool   (lost: ['bend', 'twist'])
+MT| body_male H result 132 ok, 0 failed

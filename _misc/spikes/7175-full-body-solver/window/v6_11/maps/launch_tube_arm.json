@@ -1,0 +1,8 @@
+{
+ "blend": "tube_arm.blend",
+ "map": "auto",
+ "armature": "PLAIN ARMATURE ARM",
+ "label": "bendy tube arm",
+ "notes": "Tube arm: upper arm and forearm are bendy bones (16 segments). Click Bend, or hold Ctrl and drag with the right mouse button. Pin the base (P over the lowest joint) to keep it in place.",
+ "default_pins": true
+}

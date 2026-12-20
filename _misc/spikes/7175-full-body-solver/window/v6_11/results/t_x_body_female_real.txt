@@ -1,0 +1,24 @@
+MT| R2 slice start body_female_real (scan ready after 21 ticks)
+MT| R2 info body_female_real start state: tool Simplify/subdivision (True, 0) (the user had (False, 6)), 4 constraints muted (record False), scene record True, GPU subdivision preference True (the tool saw True)
+MT| R2 ok   body_female_real the tool is running with its settings (Simplify/subdivision (True, 0)) and the user's values are recorded on the scene (True)
+MT| R2 ok   body_female_real X1 the tool never wrote the use_gpu_subdivision preference: now True, at tool start True (Blender default True)
+MT| R2 info body_female_real X2 after 14 x Ctrl+Z (state BEFORE the healing, per undo step, last 4): [(0, False, 4, (False, 6), False)]
+MT| R2 ok   body_female_real X2 undo 14 steps (past the launch, the file as loaded was in Object Mode: the watch ends the tool, as the review expected): a CONSISTENT state: either running with Simplify/subdivision (True, 0) and 4 muted (4) or ended with the user's (False, 6) and none muted. Now: running False, Simplify/subdivision (False, 6), muted 4, record False
+MT| R2 ok   body_female_real X2 redo back while the tool runs: running True, Simplify/subdivision (True, 0), 4 constraints muted (4), record False
+MT| R2 ok   body_female_real X2b tool switch ended the tool: running False, Simplify/subdivision (False, 6) (user (False, 6)), muted 4, record False, scene record False
+MT| R2 info body_female_real X2b right after Ctrl+Z, BEFORE the healing (mute record, muted, Simplify/subdivision, scene record): [(2, False, 4, (False, 6), False)]
+MT| R2 ok   body_female_real X2b Ctrl+Z into the state saved while the tool ran, tool NOT running: no mute (4 muted, record False), Simplify/subdivision (False, 6) = the user's (False, 6), scene record False, no tool running True
+MT| R2 ok   body_female_real X2b Ctrl+Shift+Z (redo) the same: 4 muted, record False, Simplify/subdivision (False, 6), scene record False
+MT| R2 ok   body_female_real X2b the Puppet tool again: running True, Simplify/subdivision (True, 0), muted 4 (4), record False
+MT| R2 ok   body_female_real S3 draw error: tool stopped (running False, error set True), the clean-up ran ONCE (1), Simplify/subdivision (False, 6), muted 4, record False
+MT| R2 ok   body_female_real S3 Restart after the draw error: running True, Simplify/subdivision (True, 0), muted 4 (4 with the tool on first), record False: the body follows again
+MT| R2 ok   body_female_real X4 leaving Pose Mode ended the tool after 1 ticks: running False, Simplify/subdivision (False, 6) (user (False, 6)), muted 4, record False, scene record False, clean-up count 1
+MT| R2 ok   body_female_real X4 the preference is still untouched after leaving Pose Mode: True
+MT| R2 info body_female_real X4 trace (tick, new op, running, ready, dead, puppet tool now): [(0, False, False, True, None, True)]
+MT| R2 ok   body_female_real X4 Pose Mode again started the tool again (after 1 ticks): running True, Simplify/subdivision (True, 0), muted 4 (4), record False
+MT| R2 ok   body_female_real X3 a normal save while the tool runs holds the user's file: {'simplify': False, 'sub': 6, 'record': False, 'prop': False, 'muted': 4} (user: Simplify/subdivision (False, 6), nothing muted, no record); the live session still has the tool's settings (True, 0), muted 4, record False
+MT| R2 info body_female_real X3 what an autosave / quit.blend (no save handlers) holds: {'simplify': True, 'sub': 0, 'record': True, 'prop': False, 'muted': 4}
+MT| R2 ok   body_female_real X3 the live session is unchanged by the two saves: Simplify/subdivision (True, 0), muted 4, record False
+MT| R2 ok   body_female_real X5 File > Revert with the tool running ({'FINISHED'}): no tool (running False) and not relaunched, Simplify/subdivision (False, 6) (user (False, 6)), nothing muted, no records
+MT| R2 ok   body_female_real X5 File > Open of the autosave-like copy (it held {'simplify': True, 'sub': 0, 'record': True, 'prop': False, 'muted': 4}): healed on load: Simplify/subdivision (False, 6) (user (False, 6)), muted 4, no records, no tool running True
+MT| body_female_real R2 result 17 ok, 0 failed

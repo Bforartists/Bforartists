@@ -1,0 +1,96 @@
+MT| info SC: biped_light: scale parts {'uarm': 'uarm_L', 'farm': 'farm_L', 'hand': 'hand_L', 'thigh': 'thigh_L', 'shin': 'shin_L', 'foot': 'foot_L'}, controls {'uarm': 'upper_arm_fk.L', 'farm': 'forearm_fk.L', 'hand': 'hand_fk.L', 'thigh': 'thigh_fk.L', 'shin': 'shin_fk.L', 'foot': 'foot_fk.L'}
+MT| info SC: biped_light base_hand: pressed True, pointer miss 0 px, moved 153 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (hand_L) 0.0 deg (clav_R), red line []
+MT| info SC: === biped_light: scale farm x2.5
+MT| info SC: gesture changed [('forearm_fk.L', (2.5, 2.5, 2.5))], hover at the press (None, 'farm_L'), status ''
+MT| info SC: biped_light farm x2.5 via gesture (control scale (2.5, 2.5, 2.5)): segment length 0.230 -> 0.575 (x2.50); hand moved 345 mm; evaluated scale: ctl 1 ['forearm_fk.L(2.5, 2.5, 2.5)']; org 1 ['ORG-forearm.L(2.5, 2.5, 2.5)']; deform 2 ['DEF-forearm.L(0.63, 2.5, 0.63)', 'DEF-forearm.L.001(0.63, 2.5, 0.63)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: farm x2.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light farm x2.5 THE RULE: own size x2.50, children's size {'hand_L': 1.0}, status ''
+MT| ok   SC: farm x2.5 rule: the segment is x2.50 and the children keep their size ({'hand_L': 1.0})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 152 mm, solver dots vs bones during the drag 0.2 mm, model vs rig after: 0.0 mm (toe_L) 0.0 deg (clav_R), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 17 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (toe_L) 0.0 deg (clav_R), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 0 px, moved 101 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (uarm_L) 0.0 deg (clav_R), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 101 mm, no red line, model 0.0 mm
+MT| ok   SC: farm x2.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.05, 1.05, 1.05)', 'thigh_ik.R(1.05, 1.05, 1.05)'])
+MT| info SC: biped_light farm x2.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.05, 1.05, 1.05)', 'thigh_ik.R(1.05, 1.05, 1.05)'], model 0.0 mm; status 'farm_L is back to its rest turn'
+MT| info SC: biped_light farm x2.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x2.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: === biped_light: scale farm x0.5
+MT| info SC: gesture changed [('forearm_fk.L', (0.5, 0.5, 0.5))], hover at the press (None, 'farm_L'), status ''
+MT| info SC: biped_light farm x0.5 via gesture (control scale (0.5, 0.5, 0.5)): segment length 0.230 -> 0.115 (x0.50); hand moved 115 mm; evaluated scale: ctl 1 ['forearm_fk.L(0.5, 0.5, 0.5)']; org 1 ['ORG-forearm.L(0.5, 0.5, 0.5)']; deform 2 ['DEF-forearm.L(1.41, 0.5, 1.41)', 'DEF-forearm.L.001(1.41, 0.5, 1.41)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: farm x0.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light farm x0.5 THE RULE: own size x0.50, children's size {'hand_L': 1.0}, status ''
+MT| ok   SC: farm x0.5 rule: the segment is x0.50 and the children keep their size ({'hand_L': 1.0})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 151 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_R), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 15 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_R), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 1 px, moved 100 mm, solver dots vs bones during the drag 0.2 mm, model vs rig after: 0.0 mm (toe_R) 0.0 deg (clav_R), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 100 mm, no red line, model 0.0 mm
+MT| ok   SC: farm x0.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.05, 1.05, 1.05)'])
+MT| info SC: biped_light farm x0.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.05, 1.05, 1.05)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.05, 1.05, 1.05)'], model 0.0 mm; status 'farm_L is back to its rest turn'
+MT| info SC: biped_light farm x0.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x0.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: === biped_light: scale thigh x1.5
+MT| info SC: gesture changed [('thigh_fk.L', (1.5, 1.5, 1.5)), ('shin_fk.L', (0.67, 0.67, 0.67))], hover at the press (None, 'thigh_L'), status ''
+MT| info SC: biped_light thigh x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length 0.425 -> 0.638 (x1.50); hand moved 0 mm; evaluated scale: ctl 1 ['thigh_fk.L(1.5, 1.5, 1.5)']; org 1 ['ORG-thigh.L(1.5, 1.5, 1.5)']; deform 2 ['DEF-thigh.L(0.82, 1.5, 0.82)', 'DEF-thigh.L.001(0.82, 1.5, 0.82)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: thigh x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light thigh x1.5 THE RULE: own size x1.50, children's size {'shin_L': 1.0}, status ''
+MT| ok   SC: thigh x1.5 rule: the segment is x1.50 and the children keep their size ({'shin_L': 1.0})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 152 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_R) 0.0 deg (clav_L), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 16 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_R) 0.0 deg (clav_L), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 0 px, moved 102 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_L), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 102 mm, no red line, model 0.0 mm
+MT| ok   SC: thigh x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'])
+MT| info SC: biped_light thigh x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'], model 0.0 mm; status 'thigh_L is back to its rest turn'
+MT| info SC: biped_light thigh x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: thigh x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: === biped_light: scale hand x1.5
+MT| info SC: gesture changed [('hand_fk.L', (1.5, 1.5, 1.5))], hover at the press (None, 'hand_L'), status ''
+MT| info SC: biped_light hand x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length nan -> nan (xnan); hand moved 0 mm; evaluated scale: ctl 1 ['hand_fk.L(1.5, 1.5, 1.5)']; org 1 ['ORG-hand.L(1.5, 1.5, 1.5)']; deform 2 ['DEF-forearm.L.001(1.4, 1.0, 1.4)', 'DEF-hand.L(1.5, 1.5, 1.5)']; other 4 ['MCH-hand_tweak.L(1.5, 1.5, 1.5)', 'hand_tweak.L(1.5, 1.5, 1.5)', 'MCH-forearm_tweak.L.001(1.25, 1.25, 1.25)']; solver model vs rig 0.0 mm (toe_R) 0.0 deg (clav_L); status text ''
+MT| ok   SC: hand x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at toe_R, 0.0 deg at clav_L)
+MT| info SC: biped_light hand x1.5 THE RULE: own size x1.50, children's size {}, status ''
+MT| ok   SC: hand x1.5 rule: the segment is x1.50 and the children keep their size ({})
+MT| info SC: biped_light a_hand: pressed True, pointer miss 0 px, moved 153 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (head) 0.0 deg (clav_L), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: biped_light b_rot: pressed True, pointer miss 16 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (head) 0.0 deg (clav_L), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: biped_light c_hips_pinhand: pressed True, pointer miss 0 px, moved 98 mm, solver dots vs bones during the drag 0.3 mm, model vs rig after: 0.0 mm (head_end) 0.0 deg (clav_L), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 98 mm, no red line, model 0.0 mm
+MT| ok   SC: hand x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'])
+MT| info SC: biped_light hand x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale other 8 ['thigh_ik.L(1.06, 1.06, 1.06)', 'MCH-shin_ik.L(1.06, 1.06, 1.06)', 'thigh_ik.R(1.06, 1.06, 1.06)'], model 0.0 mm; status 'hand_L is back to its rest turn'
+MT| info SC: biped_light hand x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: hand x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 5 undos
+MT| info SC: biped_light negative control (children not compensated): thigh x2 gives children {'shin_L': 2.0}
+MT| ok   SC: negative control: without the compensation the shin grows with the thigh on this rig ({'shin_L': 2.0}), so the rule check can see it
+MT| info SC: === biped_light: scale bounds, forearm
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.10, solver skeleton vs rig 92.2 mm at hand_L (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.45, solver skeleton vs rig 11.5 mm at hand_end_L (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.55, solver skeleton vs rig 0.0 mm at toe_R
+MT| info SC: bounds, clip (0.5, 2.0): forearm x1.90, solver skeleton vs rig 0.0 mm at toe_R
+MT| info SC: bounds, clip (0.5, 2.0): forearm x2.10, solver skeleton vs rig 23.0 mm at hand_end_L (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x8.00, solver skeleton vs rig 1382.9 mm at hand_end_L (old limits: expected off outside 0.5 .. 2)
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.10, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.45, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.55, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x1.90, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x2.10, solver skeleton vs rig 0.0 mm at toe_R
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x8.00, solver skeleton vs rig 0.0 mm at hand_end_L
+MT| info SC: === biped_light: pins on both feet, scale thigh 1.5, drag hips
+MT| info SC: biped_light e_base: pressed True, pointer miss 11 px, moved 68 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (toe_L) 0.0 deg (clav_R), red line [] no scale, feet pinned
+MT| info SC: biped_light thigh x1.5 with feet pinned: pinned feet moved by the scale [212.6, 0.0] mm (the pin is a place in space: a scale moves the foot bone, the pin is re-captured at the next press)
+MT| info SC: biped_light e_hips_pinfeet: pressed True, pointer miss 29 px, moved 67 mm, solver dots vs bones during the drag 0.2 mm, model vs rig after: 0.0 mm (head_end) 0.0 deg (clav_R), red line [] feet pinned, thigh scaled
+MT| ok   SC: (e) both feet pinned, thigh scaled: hips drag, pin error [0.03, 0.03] mm, no red line, model 0.0 mm
+MT| info SC: === biped_light: Mirror on, scale forearm 1.5, drag hand
+MT| info SC: biped_light mirror on, forearm_L x1.5: control scales L (1.5, 1.5, 1.5) R (1.5, 1.5, 1.5); evaluated scale: ctl 1 ['forearm_fk.L(1.5, 1.5, 1.5)']; org 2 ['ORG-forearm.L(1.5, 1.5, 1.5)', 'ORG-forearm.R(1.5, 1.5, 1.5)']; deform 4 ['DEF-forearm.L(0.82, 1.5, 0.82)', 'DEF-forearm.L.001(0.82, 1.5, 0.82)', 'DEF-forearm.R(0.82, 1.5, 0.82)']; other 1 ['forearm_fk.R(1.5, 1.5, 1.5)']; model 0.0 mm (toe_R)
+MT| ok   SC: (h) Mirror on: the partner forearm forearm_fk.R is scaled too (size x1.50), its children keep their size [1.0]
+MT| info SC: biped_light h_mirror: pressed True, pointer miss 1 px, moved 152 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (foot_L) 0.0 deg (clav_L), red line [] mirror on
+MT| ok   SC: (h) Mirror on, forearm scaled: hand drag, no red line, model 0.0 mm
+MT| info SC: === biped_light: Alt + right button on the forearm is Bend, not Scale
+MT| ok   SC: Alt + right button on the forearm: not a Scale drag (drag = ChainDrag, mode BEND)
+MT| ok   SC: Alt + right button on the forearm started Bend (mode BEND)
+MT| ok   SC: Alt + right button drag left the forearm scale alone ((1.0, 1.0, 1.0) -> (1.0, 1.0, 1.0))
+MT| biped_light SC result 41 ok, 0 failed
