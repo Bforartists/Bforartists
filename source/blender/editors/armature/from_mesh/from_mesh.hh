@@ -183,8 +183,23 @@ struct CentreLine {
 struct ContractSettings {
   /** 0 = few branches (strong pruning) .. 1 = keep nearly everything. */
   float detail = 0.6f;
-  /** Contraction steps at most. */
+  /** Contraction steps that always run (a thin shape is finished long before). */
   int max_iter = 40;
+  /**
+   * BFA - round 5: more steps, up to this many, while the area left is still above #thick_area. A
+   * thick flat shape (a gingerbread man, a cookie, an eagle's wings) is a sheet after 40 steps
+   * with 60 to 70 % of its area left; the face collapse then leaves hubs that swallow the head. 80
+   * was measured: the gingerbread's head is found on 65 of 65 Variation numbers (62 of 65 with 40
+   * steps), the sum of the Variation 0 times of the 86 test units does not grow (+0.2 %), because
+   * only 6 of them are above the area limit.
+   */
+  int max_iter_thick = 80;
+  /**
+   * Area share that decides about the extra steps. Measured after 40 steps: gingerbread 0.66,
+   * eagle 0.70, starfish 0.64, dragon 0.62, flower 0.60, scarf 0.57; everything the maintainer
+   * likes and that works (wrench 0.52, teddy 0.34, octopus 0.27, bodies 0.2 to 0.3) is below 0.55.
+   */
+  float thick_area = 0.55f;
   /** Growth of the contraction weight per step. */
   float growth = 2.0f;
   /**
@@ -425,6 +440,27 @@ struct Assembly {
   Vector<int> group;
   Vector<Vector<int>> groups;
 };
+
+/**
+ * The selection without the shells that ride on a body (clothes lying on a core shell, thin
+ * membranes between other shells): the centre-line analysis runs on this mesh, the weights of
+ * ALL vertices come from the bones that result (they only look at the distance to the bones).
+ */
+struct BodyMesh {
+  Vector<float3> positions;
+  Vector<int3> tris;
+  /** Shells left out of the analysis. */
+  int skin_shells = 0;
+};
+
+/**
+ * Finds the shells that ride on a body (see #SKIN_LAYER and #MEMBRANE_RHO in from_mesh_pieces.cc)
+ * and returns the mesh without them. False when nothing is left out (or too little would
+ * remain): the analysis then uses the whole selection. Not called for Separate Pieces, nor for a
+ * selection that is an assembly of rigid parts (#detect_assembly): thin plates of a box, a paper
+ * plane or a sword blade touch two other shells and would be taken for membranes.
+ */
+bool extract_body_mesh(const TriMeshRef &mesh, float diagonal, BodyMesh &r_body);
 
 /** One bone of an assembly rig. Parents come first. */
 struct PieceBone {

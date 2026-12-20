@@ -38,6 +38,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <limits>
 #include <memory>
@@ -92,6 +93,36 @@ constexpr float ATTACH_DEPTH = 0.02f;
 constexpr float ATTACH_LAYER = 0.9f;
 /** At most this many vertices of a part are measured (evenly spaced). */
 constexpr int ATTACH_SAMPLES = 2000;
+/**
+ * BFA - round 5: clothes and membranes ride on the body. They must not make a centre line of
+ * their own (the dressed biped had 32 extra bones at the collar and the head top, each dragon wing
+ * 2 to 4 spurs from its membrane); the weights of their vertices come from the bones of the body.
+ * - #SKIN_LAYER: a shell whose vertices lie on the core shell as a layer (share of the sampled
+ *   vertices within half the part's thinnest side, outside the core) and that does not sink into
+ *   it. Measured in review 4: clothes 0.99 to 1.00; chair parts 0.50, desk lamp parts 0.69 at
+ * most.
+ * - #MEMBRANE_RHO: a closed shell that is thin for its size (2 V / A over sqrt(A / 2)) and touches
+ *   at least #MEMBRANE_MIN_TOUCHES other shells (it is carried by them).
+ * - #SKIN_TOUCH_DIST: of the size of the shape; two shells touch when #MEMBRANE_TOUCH_SHARE of the
+ *   sampled vertices of one are that near to the other.
+ */
+constexpr float SKIN_LAYER = 0.97f;
+/**
+ * A garment is a thin wall: wall thickness over extent (see #ShellFacts::rho) of the five clothes
+ * of the benchmark body 0.004 to 0.022 (shoes 0.016, hair 0.022); an eye ball, which also lies on
+ * the face as a layer, is solid: 0.26. Eyes and teeth keep their handling (own bones).
+ */
+constexpr float SKIN_GARMENT_RHO = 0.05f;
+/**
+ * Dragon wing membranes 0.0104 and 0.0106, its finger and arm shells 0.018 to 0.022. Only shells
+ * that are not this thin themselves count as carriers (review 5): the four wings of a butterfly,
+ * fore and hind wing overlapping, each touch the body and their twin and were all left out (rig of
+ * the body alone, 5 bones instead of 17).
+ */
+constexpr float MEMBRANE_RHO = 0.014f;
+constexpr int MEMBRANE_MIN_TOUCHES = 2;
+constexpr float SKIN_TOUCH_DIST = 0.005f;
+constexpr float MEMBRANE_TOUCH_SHARE = 0.02f;
 
 /** Groups of labels connected by pairs, biggest first (ties keep the order of the first label). */
 static Vector<Vector<int>> components(Span<int> labels, Span<int2> pairs)
@@ -290,7 +321,217 @@ static bool parts_attached_to_core(const TriMeshRef &mesh, Span<int> face_label,
   return true;
 }
 
+/** What #extract_body_mesh measures of one shell, against the core shell. */
+struct ShellFacts {
+  double area = 0.0;
+  double volume = 0.0;
+  bool closed = true;
+  /** Wall thickness over extent, 2 V / A / sqrt(A / 2); 0 for an open shell. */
+  float rho = 0.0f;
+  /** Share of the sampled vertices behind / on the core's surface (see #ATTACH_INSIDE). */
+  float inside = 0.0f;
+  float layer = 0.0f;
+  /** Number of other shells that this shell touches (#MEMBRANE_TOUCH_SHARE of its vertices) and
+   * that can carry a membrane (not membrane-thin themselves, see #MEMBRANE_RHO). */
+  int touches = 0;
+  /** The other shells it touches. */
+  Vector<int> touched;
+};
+
 }  // namespace
+
+bool extract_body_mesh(const TriMeshRef &mesh, const float diagonal, BodyMesh &r_body)
+{
+  r_body = BodyMesh();
+  const Vector<int> face_label = face_shells(mesh);
+  Vector<int> labels(face_label.as_span());
+  std::sort(labels.begin(), labels.end());
+  labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
+  const int n = labels.size();
+  if (n < 2 || n > MAX_SHELLS) {
+    return false;
+  }
+  auto index_of = [&](const int l) {
+    return int(std::lower_bound(labels.begin(), labels.end(), l) - labels.begin());
+  };
+  Vector<ShellFacts> facts(n);
+  Vector<Vector<int>> tris_of(n);
+  Vector<int> vert_shell(mesh.positions.size(), -1);
+  Vector<Vector<std::pair<int64_t, int>>> edge_keys(n);
+  const int64_t nv = mesh.positions.size();
+  for (const int f : mesh.tris.index_range()) {
+    const int l = index_of(face_label[f]);
+    const int3 &t = mesh.tris[f];
+    tris_of[l].append(f);
+    const float3 cross = math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                     mesh.positions[t[2]] - mesh.positions[t[0]]);
+    facts[l].area += 0.5 * double(math::length(cross));
+    facts[l].volume += double(math::dot(mesh.positions[t[0]],
+                                        math::cross(mesh.positions[t[1]], mesh.positions[t[2]]))) /
+                       6.0;
+    for (int k = 0; k < 3; k++) {
+      vert_shell[t[k]] = l;
+      const int a = t[k], b = t[(k + 1) % 3];
+      edge_keys[l].append({int64_t(std::min(a, b)) * nv + std::max(a, b), 0});
+    }
+  }
+  for (const int l : IndexRange(n)) {
+    /* Closed: every edge is used exactly twice. */
+    std::sort(edge_keys[l].begin(), edge_keys[l].end());
+    for (int s = 0; s < edge_keys[l].size();) {
+      int e = s;
+      while (e < edge_keys[l].size() && edge_keys[l][e].first == edge_keys[l][s].first) {
+        e++;
+      }
+      if (e - s != 2) {
+        facts[l].closed = false;
+      }
+      s = e;
+    }
+    edge_keys[l] = {};
+    if (facts[l].closed && facts[l].area > 0.0) {
+      facts[l].rho = float(2.0 * std::abs(facts[l].volume) / facts[l].area /
+                           std::sqrt(0.5 * facts[l].area));
+    }
+  }
+  int core = 0;
+  for (int l = 1; l < n; l++) {
+    if (std::abs(facts[l].volume) > std::abs(facts[core].volume)) {
+      core = l;
+    }
+  }
+  Vector<Vector<int>> verts_of(n);
+  for (const int v : vert_shell.index_range()) {
+    if (vert_shell[v] >= 0) {
+      verts_of[vert_shell[v]].append(v);
+    }
+  }
+  Vector<std::unique_ptr<SurfaceBVH>> bvh_of(n);
+  for (const int l : IndexRange(n)) {
+    bvh_of[l] = std::make_unique<SurfaceBVH>(mesh.positions, mesh.tris, tris_of[l]);
+  }
+  const float touch_dist = SKIN_TOUCH_DIST * diagonal;
+  for (const int l : IndexRange(n)) {
+    const int stride = std::max(1, int(verts_of[l].size()) / ATTACH_SAMPLES);
+    float3 lo = mesh.positions[verts_of[l][0]], hi = lo;
+    for (const int v : verts_of[l]) {
+      lo = math::min(lo, mesh.positions[v]);
+      hi = math::max(hi, mesh.positions[v]);
+    }
+    const float3 side = hi - lo;
+    const float thin = std::max(std::min({side.x, side.y, side.z}), 1e-9f);
+    int count = 0, inside = 0, layer = 0;
+    Vector<int> near_count(n, 0);
+    for (int i = 0; i < verts_of[l].size(); i += stride) {
+      const float3 &q = mesh.positions[verts_of[l][i]];
+      count++;
+      for (int m = 0; m < n; m++) {
+        if (m == l) {
+          continue;
+        }
+        const SurfaceBVH::Nearest hit = bvh_of[m]->nearest(q, touch_dist);
+        if (hit.tri >= 0) {
+          near_count[m]++;
+        }
+      }
+      if (l == core) {
+        continue;
+      }
+      const SurfaceBVH::Nearest hit = bvh_of[core]->nearest(q);
+      if (hit.tri < 0) {
+        continue;
+      }
+      const int3 &t = mesh.tris[hit.tri];
+      const float3 normal = math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                        mesh.positions[t[2]] - mesh.positions[t[0]]);
+      if (math::dot(q - hit.point, normal) < 0.0f && hit.distance > ATTACH_DEPTH * thin) {
+        inside++;
+      }
+      else if (hit.distance <= 0.5f * thin) {
+        layer++;
+      }
+    }
+    facts[l].inside = float(inside) / float(std::max(count, 1));
+    facts[l].layer = float(layer) / float(std::max(count, 1));
+    for (int m = 0; m < n; m++) {
+      if (m != l && float(near_count[m]) >= MEMBRANE_TOUCH_SHARE * float(count)) {
+        facts[l].touched.append(m);
+      }
+    }
+  }
+  /* A membrane is carried by shells that are not membrane-thin themselves (see #MEMBRANE_RHO). */
+  auto membrane_thin = [&](const ShellFacts &f) {
+    return f.closed && f.rho > 0.0f && f.rho <= MEMBRANE_RHO;
+  };
+  for (const int l : IndexRange(n)) {
+    for (const int m : facts[l].touched) {
+      facts[l].touches += !membrane_thin(facts[m]);
+    }
+  }
+  Vector<bool> skin(n, false);
+  int skin_count = 0;
+  for (const int l : IndexRange(n)) {
+    if (l == core) {
+      continue;
+    }
+    const ShellFacts &f = facts[l];
+    const bool garment = f.layer >= SKIN_LAYER && f.inside < ATTACH_INSIDE && f.closed &&
+                         f.rho > 0.0f && f.rho <= SKIN_GARMENT_RHO;
+    const bool membrane = f.closed && f.rho > 0.0f && f.rho <= MEMBRANE_RHO &&
+                          f.touches >= MEMBRANE_MIN_TOUCHES;
+    skin[l] = garment || membrane;
+    skin_count += skin[l];
+  }
+  if (std::getenv("AFM_LOG_SKIN") != nullptr) { /* TEMPORARY: the numbers behind the rule */
+    for (const int l : IndexRange(n)) {
+      std::fprintf(stderr,
+                   "SKIN shell %d%s tris %d area %.4f rho %.4f closed %d inside %.2f layer %.2f "
+                   "touches %d -> %s\n",
+                   l,
+                   l == core ? " (core)" : "",
+                   int(tris_of[l].size()),
+                   facts[l].area / (diagonal * diagonal),
+                   facts[l].rho,
+                   int(facts[l].closed),
+                   facts[l].inside,
+                   facts[l].layer,
+                   facts[l].touches,
+                   skin[l] ? "SKIN" : "keep");
+    }
+  }
+  if (skin_count == 0) {
+    return false;
+  }
+  /* The body is what is left; it must stay a real part of the selection. */
+  int64_t kept_tris = 0;
+  for (const int l : IndexRange(n)) {
+    if (!skin[l]) {
+      kept_tris += tris_of[l].size();
+    }
+  }
+  if (kept_tris == 0 || skin_count >= n) {
+    return false;
+  }
+  Vector<int> remap(mesh.positions.size(), -1);
+  for (const int l : IndexRange(n)) {
+    if (skin[l]) {
+      continue;
+    }
+    for (const int f : tris_of[l]) {
+      int3 t = mesh.tris[f];
+      for (int k = 0; k < 3; k++) {
+        if (remap[t[k]] < 0) {
+          remap[t[k]] = r_body.positions.size();
+          r_body.positions.append(mesh.positions[t[k]]);
+        }
+        t[k] = remap[t[k]];
+      }
+      r_body.tris.append(t);
+    }
+  }
+  r_body.skin_shells = skin_count;
+  return true;
+}
 
 bool detect_assembly(const TriMeshRef &mesh,
                      const float diagonal,

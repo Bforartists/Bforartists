@@ -945,7 +945,13 @@ bool has_boundary_edges(const TriMeshRef &mesh)
   return false;
 }
 
-RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+/**
+ * The analysis of one selection as it is (no shell is left out). #analyse_rig calls it on the
+ * whole selection or on the body without its skin shells.
+ */
+static RigResult analyse_rig_mesh(const AnalysisInput &in,
+                                  const RigOptions &opts,
+                                  ProgressFn progress)
 {
   const TriMeshRef &mesh = in.mesh;
   float3 lo = mesh.positions[0], hi = mesh.positions[0];
@@ -1062,6 +1068,45 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
   }
   nearest.info.append({"variation_note_nearest", 1.0});
   return with_thin_ratio(std::move(nearest));
+}
+
+}  // namespace blender::ed::armature::from_mesh
+
+namespace blender::ed::armature::from_mesh {
+
+RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+{
+  /* BFA - round 5: clothes lying on a body and thin membranes between other shells do not make a
+   * centre line of their own; the rig comes from the body shells and the weights of every vertex
+   * from its bones (`extract_body_mesh`). Not for Separate Pieces, where every shell is a part. */
+  if (opts.shape != Shape::Pieces && !in.mesh.positions.is_empty() &&
+      std::getenv("AFM_TEST_NO_SKIN") == nullptr)
+  {
+    float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+    for (const float3 &p : in.mesh.positions) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+    const float diag = math::distance(lo, hi);
+    /* An assembly of rigid parts keeps every part (review 5): there a thin plate that touches two
+     * others is a part, not a membrane (a box of six plates became one plate with one bone, a thin
+     * sword blade in a fist lost its bone, a paper plane of panels lost its pieces). Asked only
+     * when shells would be left out, so the check costs nothing on all other selections. */
+    Assembly whole;
+    BodyMesh body;
+    if (extract_body_mesh(in.mesh, diag, body) && !detect_assembly(in.mesh, diag, false, whole)) {
+      AnalysisInput in_body = in;
+      in_body.mesh = TriMeshRef{body.positions, body.tris};
+      RigResult R = analyse_rig_mesh(in_body, opts, progress);
+      /* A body that is an assembly of rigid parts by itself keeps the whole selection: its
+       * per-vertex bone list belongs to the vertices of the body mesh, not of the selection. */
+      if (!R.finished || R.method != "PIECES") {
+        R.info.append({"skin_shells", double(body.skin_shells)});
+        return R;
+      }
+    }
+  }
+  return analyse_rig_mesh(in, opts, progress);
 }
 
 }  // namespace blender::ed::armature::from_mesh

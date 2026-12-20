@@ -259,7 +259,14 @@ static bool contract(const int n,
   const double sl = double(p.growth) * double(p.growth_factor);
   double wl = p.weight_start;
   Vector<double3> B(n), Y(n), R(n), Z(n), Pd(n), Ap(n);
-  for (int it = 0; it < p.max_iter; it++) {
+  /* The first `max_iter` steps always run. A thick, flat shape is still a sheet then (gingerbread:
+   * 66 % of the area left after 40 steps; the face collapse that follows leaves fat hub nodes that
+   * swallow head, neck and chest), so the iteration goes on, up to `max_iter_thick`, as long as
+   * more than `thick_area` of the area is left. Shapes that are thin enough pay nothing. */
+  for (int it = 0; it < p.max_iter_thick; it++) {
+    if (it >= p.max_iter && stats.area_ratio <= p.thick_area) {
+      break;
+    }
     if (progress && !progress(float(it) / float(p.max_iter))) {
       return false;
     }

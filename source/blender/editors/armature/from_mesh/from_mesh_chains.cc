@@ -1474,6 +1474,17 @@ int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
     if (mean_x(a.pts, 1) <= x0) {
       continue; /* The left side (x > x0) is the master. */
     }
+    /* BFA - the head of `a` is put on its parent's joint FIRST. A start that was set before the
+     * parent's joints moved (even spacing, waist rule) is stale: the mirror copy below would then
+     * be snapped to the parent's current joint on the right side only, and the two sides of the
+     * pair would start on different joints (up to 1.3 % of the size, found by the mirror check in
+     * port/round5/mirror.py). */
+    if (a.link_mode != LinkMode::Offset && a.attach_joint >= 0 && chains[a.parent].side != 'R') {
+      const Chain &apar = chains[a.parent];
+      if (!apar.even && a.attach_joint < std::min(apar.jn.size(), apar.pts.size())) {
+        a.pts[0] = apar.pts[a.attach_joint];
+      }
+    }
     Vector<float3> ma = a.pts;
     for (float3 &p : ma) {
       p.x = 2.0f * x0 - p.x;
@@ -1542,6 +1553,11 @@ int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
         b.attach = bpar.jn[b.attach_joint];
       }
       b.link_mode = a.link_mode;
+      /* BFA - the pair must be built by the same rule on both sides: the "spacing was even" flag
+       * decides whether a child starts at the joint of this chain or stays free (and which bone it
+       * hangs on). `b` kept its own flag, so a limb on the right side could start on a joint
+       * while its left twin stayed free (found by the mirror check in port/round5/mirror.py). */
+      b.even = a.even;
       if (a.link_mode != LinkMode::Offset && !bpar.even && b.attach_joint >= 0) {
         b.pts[0] = bpar.pts[b.attach_joint];
       }
