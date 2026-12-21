@@ -1,0 +1,57 @@
+MT| AN info: rig mixamo_male: 66 joints, hips mixamorig:Hips, feet mixamorig:LeftFoot mixamorig:RightFoot, hands mixamorig:LeftHand mixamorig:RightHand, frame range 1-250, unit height 1.852, up [0. 0. 1.] fwd [ 0. -1.  0.]
+MT| AN info: ACTION A1 pin both feet @1: 72 new keys on 7 bones; props {'location': 21, 'rotation_quaternion': 28, 'scale': 21, 'pose.bones["mixamorig:LeftFoot"]["contact"]': 1, 'pose.bones["mixamorig:RightFoot"]["contact"]': 1}; touched but NOT keyed []; keyed but untouched ['mixamorig:Hips', 'mixamorig:LeftFoot', 'mixamorig:LeftLeg', 'mixamorig:LeftUpLeg', 'mixamorig:RightFoot', 'mixamorig:RightLeg', 'mixamorig:RightUpLeg']; msg 'RightFoot: PIN location ON'; changed channels of the first not keyed {}
+MT| AN info: contacts after A1: [('mixamorig:LeftFoot', 'loc', 1, None, 48), ('mixamorig:RightFoot', 'loc', 1, None, 48)]
+MT| AN info: A2 foot lift: started True moved 225 mm
+MT| AN info: ACTION A2 lift left foot @9: 371 new keys on 22 bones; props {'location': 111, 'rotation_quaternion': 148, 'scale': 111, 'pose.bones["mixamorig:LeftFoot"]["contact"]': 1}; touched but NOT keyed []; keyed but untouched []; msg 'LeftFoot: location contact now held 1-8, frame 9 is free'; changed channels of the first not keyed {}
+MT| AN info: A3 foot move: started True moved 295 mm
+MT| AN info: ACTION A3 plant left foot @17: 781 new keys on 50 bones; props {'location': 234, 'rotation_quaternion': 312, 'scale': 234, 'pose.bones["mixamorig:LeftFoot"]["contact"]': 1}; touched but NOT keyed []; keyed but untouched []; msg 'LeftFoot: PIN location ON'; changed channels of the first not keyed {}
+MT| AN info: A4 hips shift: started True moved 171 mm
+MT| AN info: A4 hand reach: started True moved 707 mm
+MT| AN info: ACTION A4 hips + reach + pin hand @25: 411 new keys on 38 bones; props {'location': 123, 'rotation_quaternion': 164, 'scale': 123, 'pose.bones["mixamorig:RightHand"]["contact"]': 1}; touched but NOT keyed []; keyed but untouched ['mixamorig:RightHand']; msg 'RightHand: PIN location ON'; changed channels of the first not keyed {}
+MT| AN info: A5 hips move: started True moved 73 mm; hand 0.0 mm from its plant
+MT| AN info: ACTION A5 hips while hand held @31: 310 new keys on 31 bones; props {'location': 93, 'rotation_quaternion': 124, 'scale': 93}; touched but NOT keyed []; keyed but untouched []; msg 'RightHand: PIN location ON'; changed channels of the first not keyed {}
+MT| AN info: A6 hips: started True moved 66 mm
+MT| AN info: A6 hand drop: started True moved 471 mm
+MT| AN info: ACTION A6 hips, release hand, drop it @37: 431 new keys on 43 bones; props {'location': 129, 'rotation_quaternion': 172, 'scale': 129, 'pose.bones["mixamorig:RightHand"]["contact"]': 1}; touched but NOT keyed []; keyed but untouched []; msg 'RightHand: location contact now held 25-36, frame 37 is free'; changed channels of the first not keyed {}
+MT| AN info: A7 hips: started True moved 127 mm
+MT| AN info: ACTION A7 closing pose @48: 90 new keys on 9 bones; props {'location': 27, 'rotation_quaternion': 36, 'scale': 27}; touched but NOT keyed []; keyed but untouched []; msg 'RightHand: location contact now held 25-36, frame 37 is free'; changed channels of the first not keyed {}
+MT| AN info: contacts at the end of shot A: [('mixamorig:LeftFoot', 'loc', 1, 9, 8), ('mixamorig:RightFoot', 'loc', 1, None, 48), ('mixamorig:LeftFoot', 'loc', 17, None, 48), ('mixamorig:RightHand', 'loc', 25, 37, 36)]
+MT| AN info: A live: frame_set time ms: mean 115.4 max 315.2
+MT| AN info: SAVE mixamo_male_A_prebake.blend: bake state live, loaded True, layer False, muted None, bake running False
+MT| AN info:    (handler order check) save_pre handlers ['v611a_plain._save_pre', 'puppet_window._save_pre', 'puppet_v61_live.save_pre', 'safe_exit.save_pre', 'anim_test._probe_save_pre']; save_pre sees: layer False muted None saving False state live
+MT| AN info: saved mixamo_male_A_prebake.blend
+MT| AN info: bake running 0 s: {'pct': 0, 'slices': 0, 'running': True, 'cancel': False}
+MT| AN info: bake running 16 s: {'pct': 43, 'slices': 12, 'running': True, 'cancel': False}
+MT| AN info: bake running 33 s: {'pct': 77, 'slices': 21, 'running': True, 'cancel': False}
+MT| AN info: TOL key frames the old 1 mm rule kept as the animator made them and the tight rule (0.1 / 0.2 mm) solves: 0 frames, pose change on them (mm, largest joint): []; largest 0.00 mm
+MT| AN info: bake finished in 41.6 s: state baked, Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays
+MT| AN info: SAVE mixamo_male_A_baked.blend: bake state baked, loaded True, layer True, muted True, bake running False
+MT| AN info:    (handler order check) save_pre handlers ['v611a_plain._save_pre', 'puppet_window._save_pre', 'puppet_v61_live.save_pre', 'safe_exit.save_pre', 'anim_test._probe_save_pre']; save_pre sees: layer True muted False saving True state baked
+MT| AN info: saved mixamo_male_A_baked.blend
+MT| AN info: U1 scrub: 102 frame changes, frame_set ms mean 54.4 median 6.7 max 296.7; frames where the tool's pins differ from the contacts: 0 []
+MT| ok   AN: U1 the pins at every frame equal the contacts' ranges (scrub forward, back, jumps)
+MT| AN info: U1 after the scrub: worst hold error 0.02 mm (mixamorig:RightHand at frame 34)
+MT| ok   AN: U1 holds still exact after the scrub (0.02 mm)
+MT| AN info: U4 playhead : 32 draws, 1 frames, worst hold error seen 0.00 mm (mixamorig:LeftFoot at frame 48), draws over 1 mm 0
+MT| AN info: U4 playhead fast: 13 draws, 13 frames, worst hold error seen 0.01 mm (mixamorig:LeftFoot at frame 24), draws over 1 mm 0
+MT| AN info: U4 playhead fast_hold: 8 draws, 1 frames, worst hold error seen 0.00 mm (None at frame 1), draws over 1 mm 0
+MT| AN info: U4 playhead play: 128 draws, 48 frames, worst hold error seen 0.02 mm (mixamorig:RightHand at frame 27), draws over 1 mm 0
+MT| AN info: U4 playhead slow: 47 draws, 47 frames, worst hold error seen 0.02 mm (mixamorig:RightHand at frame 27), draws over 1 mm 0
+MT| AN info: U4 playhead slow_hold: 8 draws, 1 frames, worst hold error seen 0.00 mm (mixamorig:RightFoot at frame 47), draws over 1 mm 0
+MT| AN info: U4 playhead wiggle: 13 draws, 13 frames, worst hold error seen 0.02 mm (mixamorig:RightHand at frame 27), draws over 1 mm 0
+MT| AN info: U4 playhead wiggle_hold: 8 draws, 1 frames, worst hold error seen 0.02 mm (mixamorig:RightHand at frame 34), draws over 1 mm 0
+MT| ok   AN: U4 no hold error over 1 mm seen at any redraw while scrubbing (slow, fast, wiggle) with the mouse
+MT| AN info: U2 re-pose foot at frame 9: started True moved 107 mm
+MT| AN info: ACTION U2 re-pose foot on existing key @9: 53 new keys on 19 bones; props {'rotation_quaternion': 50, 'location': 3}; touched but NOT keyed ['mixamorig:LeftToeBase']; keyed but untouched []; msg 'Baked: up to date (41.5 s)'; changed channels of the first not keyed {'mixamorig:LeftToeBase': [('quat', 0.0032)]}
+MT| AN info: U2 re-pose: f-curves 533 -> 533, keys added 0 (frames []), key values changed 21 (frames [9.0]); per-frame joint change mm at frames 1,5,9,13,17,20,30,48: {1: np.float64(0.0), 5: np.float64(24.5), 9: np.float64(107.4), 13: np.float64(58.9), 17: np.float64(0.0), 20: np.float64(6.2), 30: np.float64(0.1), 48: np.float64(0.0)}
+MT| ok   AN: U2 re-pose on an existing key overwrites it: no new key channel, no keys on other frames (changed frames [9.0], new key frames [])
+MT| AN info: U2 frames whose evaluated pose changed by more than 1 mm: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24]
+MT| AN info: U3 hips drag at frame 31: started True moved 69 mm
+MT| AN info: ACTION U3 drag to undo @31: 104 new keys on 30 bones; props {'location': 3, 'rotation_quaternion': 101}; touched but NOT keyed []; keyed but untouched []; msg 'Baked: up to date (41.5 s)'; changed channels of the first not keyed {}
+MT| AN info: U3 after Ctrl+Z from frame 10: frame now 9 (was 10), key values still different from before the drag: 0 (the drag changed 104)
+MT| ok   AN: U3 Ctrl+Z from another frame takes the drag at frame 31 back completely
+MT| AN info: U3 holds after the undo: worst 0.02 mm (mixamorig:RightHand frame 34)
+MT| ok   AN: U3 holds exact after the undo
+MT| AN info: U3 redo (Ctrl+Shift+Z): keys differing from the dragged state 0
+MT| ok   AN: U3 redo brings the drag back
+MT| AN shot A done

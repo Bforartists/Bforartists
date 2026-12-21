@@ -1,0 +1,24 @@
+MT| R2 slice start mixamo_male (scan ready after 0 ticks)
+MT| R2 info mixamo_male start state: tool Simplify/subdivision (True, 0) (the user had (False, 6)), 52 constraints muted (record True), scene record True, GPU subdivision preference True (the tool saw True)
+MT| R2 ok   mixamo_male the tool is running with its settings (Simplify/subdivision (True, 0)) and the user's values are recorded on the scene (True)
+MT| R2 ok   mixamo_male X1 the tool never wrote the use_gpu_subdivision preference: now True, at tool start True (Blender default True)
+MT| R2 info mixamo_male X2 after 14 x Ctrl+Z (state BEFORE the healing, per undo step, last 4): [(0, False, 0, (False, 6), False)]
+MT| R2 ok   mixamo_male X2 undo 14 steps (past the launch, the file as loaded was in Object Mode: the watch ends the tool, as the review expected): a CONSISTENT state: either running with Simplify/subdivision (True, 0) and 52 muted (52) or ended with the user's (False, 6) and none muted. Now: running False, Simplify/subdivision (False, 6), muted 0, record False
+MT| R2 ok   mixamo_male X2 redo back while the tool runs: running True, Simplify/subdivision (True, 0), 52 constraints muted (52), record True
+MT| R2 ok   mixamo_male X2b tool switch ended the tool: running False, Simplify/subdivision (False, 6) (user (False, 6)), muted 0, record False, scene record False
+MT| R2 info mixamo_male X2b right after Ctrl+Z, BEFORE the healing (mute record, muted, Simplify/subdivision, scene record): [(2, True, 52, (False, 6), False)]
+MT| R2 ok   mixamo_male X2b Ctrl+Z into the state saved while the tool ran, tool NOT running: no mute (0 muted, record False), Simplify/subdivision (False, 6) = the user's (False, 6), scene record False, no tool running True
+MT| R2 ok   mixamo_male X2b Ctrl+Shift+Z (redo) the same: 0 muted, record False, Simplify/subdivision (False, 6), scene record False
+MT| R2 ok   mixamo_male X2b the Puppet tool again: running True, Simplify/subdivision (True, 0), muted 52 (52), record True
+MT| R2 ok   mixamo_male S3 draw error: tool stopped (running False, error set True), the clean-up ran ONCE (1), Simplify/subdivision (False, 6), muted 0, record False
+MT| R2 ok   mixamo_male S3 Restart after the draw error: running True, Simplify/subdivision (True, 0), muted 52 (52 with the tool on first), record True: the body follows again
+MT| R2 ok   mixamo_male X4 leaving Pose Mode ended the tool after 3 ticks: running False, Simplify/subdivision (False, 6) (user (False, 6)), muted 0, record False, scene record False, clean-up count 1
+MT| R2 ok   mixamo_male X4 the preference is still untouched after leaving Pose Mode: True
+MT| R2 info mixamo_male X4 trace (tick, new op, running, ready, dead, puppet tool now): [(0, False, False, True, None, True)]
+MT| R2 ok   mixamo_male X4 Pose Mode again started the tool again (after 1 ticks): running True, Simplify/subdivision (True, 0), muted 52 (52), record True
+MT| R2 ok   mixamo_male X3 a normal save while the tool runs holds the user's file: {'simplify': False, 'sub': 6, 'record': False, 'prop': False, 'muted': 0} (user: Simplify/subdivision (False, 6), nothing muted, no record); the live session still has the tool's settings (True, 0), muted 52, record True
+MT| R2 info mixamo_male X3 what an autosave / quit.blend (no save handlers) holds: {'simplify': True, 'sub': 0, 'record': True, 'prop': True, 'muted': 52}
+MT| R2 ok   mixamo_male X3 the live session is unchanged by the two saves: Simplify/subdivision (True, 0), muted 52, record True
+MT| R2 ok   mixamo_male X5 File > Revert with the tool running ({'FINISHED'}): no tool (running False) and not relaunched, Simplify/subdivision (False, 6) (user (False, 6)), nothing muted, no records
+MT| R2 ok   mixamo_male X5 File > Open of the autosave-like copy (it held {'simplify': True, 'sub': 0, 'record': True, 'prop': True, 'muted': 52}): healed on load: Simplify/subdivision (False, 6) (user (False, 6)), muted 0, no records, no tool running True
+MT| mixamo_male R2 result 17 ok, 0 failed

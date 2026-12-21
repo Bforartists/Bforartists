@@ -1,0 +1,16 @@
+MT| info K: body_male: 67 joints, feet foot_L foot_R, hand hand_R, parts ['HF']
+MT| info K: HF hand lifted on frame 32: started True moved 383 mm
+MT| info K: HF contacts [('f_index_tip_L', 10, 21, 20), ('hand_L', 10, 21, 20)] (keys of the off press on 21 removed: 119)
+MT| info K: HF Release Blend 0 hand_L: per-frame travel mm frames 19-27: [0, 0, 162, 29, 30, 30, 29, 28, 25]
+MT| info K: HF Release Blend 0 f_index_tip_L: per-frame travel mm frames 19-27: [0, 0, 170, 31, 31, 31, 30, 27, 24]
+MT| info K: HF Release Blend 3 hand_L: per-frame travel mm frames 19-27: [0, 0, 39, 54, 71, 88, 29, 28, 25]
+MT| info K: HF Release Blend 3 f_index_tip_L: per-frame travel mm frames 19-27: [0, 0, 42, 57, 73, 89, 30, 27, 24]
+MT| info K: HF raw keys hand_L: per-frame travel mm frames 19-27: [23, 26, 28, 29, 30, 30, 29, 28, 25]
+MT| info K: HF raw keys f_index_tip_L: per-frame travel mm frames 19-27: [24, 27, 29, 31, 31, 31, 30, 27, 24]
+MT| info K: HF2 contacts [('f_index_tip_L', 10, 25, 24), ('hand_L', 10, 21, 20)]
+MT| info K: HF2 run 1 hand_L: distance from the animator's own pose (mm) frames 20-31: [136, 160, 185, 213, 243, 210, 159, 87, 0, 0, 0, 0]
+MT| info K: HF2 run 1 f_index_tip_L: distance from the animator's own pose (mm) frames 20-31: [144, 170, 198, 226, 254, 215, 159, 78, 0, 0, 0, 0]
+MT| info K: HF2 run 2 hand_L: distance from the animator's own pose (mm) frames 20-31: [136, 160, 185, 213, 243, 210, 159, 87, 0, 0, 0, 0]
+MT| info K: HF2 run 2 f_index_tip_L: distance from the animator's own pose (mm) frames 20-31: [144, 170, 198, 226, 254, 215, 159, 78, 0, 0, 0, 0]
+MT| info K: HF2 summary: the two runs of the same solve agree (True)
+MT| body_male K result 0 ok, 0 failed

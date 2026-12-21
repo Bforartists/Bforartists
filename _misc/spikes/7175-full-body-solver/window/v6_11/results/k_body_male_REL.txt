@@ -1,0 +1,50 @@
+MT| info K: body_male: 67 joints, feet foot_L foot_R, hand hand_R, parts ['REL']
+MT| info K: REL contacts [('foot_L', 'loc', 10, 21, 20), ('foot_R', 'loc', 23, 36, 35)]; pose keys the off presses wrote on 21 / 36 were removed (40 / 40 channel keys): the animator did not key the chain on the off frame
+MT| info K: REL foot L lifted on frame 30: started True moved 232 mm
+MT| info K: REL foot R lifted on frame 37 (the first free frame after its off key): started True moved 212 mm
+MT| info K: REL control of foot_L: foot_fk.L (rot) keys at frames [10.0, 30.0, 37.0]
+MT| info K: REL control of foot_R: foot_fk.R (rot) keys at frames [23.0, 30.0, 37.0]
+MT| ok   K: REL set-up: contacts L 10-20 and R 23-35 (the review's example), Release Blend 3 ([('foot_L', 'loc', 10, 21, 20), ('foot_R', 'loc', 23, 36, 35)])
+MT| info K: REL foot_L distance from its plant (mm) raw keys / live, frames 18-26 and 33-41: raw [49, 64, 81, 99, 119, 140, 160, 179, 196, 233, 233, 233, 233, 234, 234, 234, 234, 234] live [0, 0, 0, 17, 45, 92, 160, 179, 196, 233, 233, 233, 233, 234, 234, 234, 234, 234]
+MT| info K: REL foot_R distance from its plant (mm) raw keys / live, frames 18-26 and 33-41: raw [0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 100, 153, 195, 212, 212, 212, 212, 212] live [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 212, 212, 212, 212, 212]
+MT| info K: S8 frame_set ms (tool running) held         frames 24: first visit median 121.9 max 432.5 | cached visit median 9.5 max 10.3
+MT| info K: S8 frame_set ms (tool running) release only frames  5: first visit median 370.8 max 455.8 | cached visit median 9.4 max 10.2
+MT| info K: S8 frame_set ms (tool running) free         frames 19: first visit median 2.0 max 14.7 | cached visit median 2.2 max 2.8
+MT| info K: S8 summary (first visit, median ms): {'held': 121.9, 'rel': 370.8, 'free': 2.0}
+MT| ok   K: B2 live: 71 controls keyed by the animator on a frame of a release window keep the keyed value exactly (largest difference 0.00e+00, rows over 1e-4: [])
+MT| ok   K: B2 the frames before the key still blend (largest control change on 21, 22, 36 against the animator's keys: 0.2135)
+MT| ok   K: PROOF the check can fail: B2 live check fails with the fix switched off (largest difference 2.24e-01 on 71 keyed controls)
+MT| info K: bake N3 fix on: ok True in 23 s, state baked, layer keys 6741, report: unprotected key frames (old 1 mm rule would keep) None
+MT| ok   K: REL bake with Release Blend 3 ran
+MT| info K: plain Blender (no tool) N3_on: 1 s, file ok
+MT| info K: B1a fix on: plain Blender against the live view: left foot frames 18-26 worst 0.01 mm (21..25: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), right foot 33-41 worst 0.03 mm, any joint any frame 2.00 mm; frames over 1 mm: [(29, 2.0, 'shin_R')]
+MT| info K: B1a fix on: left leg joints ['thigh_L', 'shin_L', 'foot_L', 'toe_L', 'toe_end_L'] worst 0.01 mm on frames 18-26
+MT| ok   K: B1a the left foot blends out over its 3 frames in plain Blender, as in the live view: every joint of the left leg on frames 18-26 within 1 mm of the live view (worst 0.01 mm; left foot 0.01 mm, right foot 0.03 mm)
+MT| info K: B2 bake worst so far: frame 37 control spine_fk.001 channel 4: plain Blender [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0], animator [0.0, 0.0, 0.0, 1.0, -9e-05, 0.0, 1e-05, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+MT| info K: B2 bake worst so far: frame 37 control spine_fk.002 channel 4: plain Blender [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0], animator [0.0, 0.0, 0.0, 1.0, -0.00018, -1e-05, 4e-05, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+MT| info K: B2 bake worst so far: frame 37 control toe_fk.L channel 4: plain Blender [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0], animator [0.0, 0.0, 0.0, 1.0, -0.00019, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+MT| info K: B2 bake worst so far: frame 37 control thumb.01.L channel 4: plain Blender [0.0, 0.0, 0.0, 1.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0], animator [0.0, 0.0, 0.0, 1.0, 0.00027, 8e-05, -0.00012, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+MT| ok   K: B2 bake: 42 controls the animator keyed on a frame of a release window play their own values in plain Blender (largest difference 2.68e-04, limit 1e-3)
+MT| ok   K: B1c the Release Blend length is in the saved file (armature custom property puppet_release_blend = 3)
+MT| ok   K: B1c every baked contact records the length it was baked with (rec rel: [3])
+MT| info K: B1c state after the bake baked, after Release Blend 3 -> 5: stale
+MT| ok   K: B1c a bake made with another length reads out of date (baked -> stale)
+MT| ok   K: B1c back to 3: up to date again (baked)
+MT| ok   K: PROOF the check can fail: B1c out-of-date check fails with the fix switched off (state stays baked)
+MT| ok   K: B1c after a reload (property back at its default 3, saved length 6) the saved length is used (6) and the property shows it (6)
+MT| ok   K: PROOF the check can fail: B1c reload check fails with the fix switched off (length 3)
+MT| info K: bake N3 B1a off: ok True in 2 s, state baked, layer keys 4757, report: unprotected key frames (old 1 mm rule would keep) None
+MT| ok   K: REL bake with B1a off ran
+MT| info K: plain Blender (no tool) N3_B1a_off: 1 s, file ok
+MT| info K: B1a B1a off: plain Blender against the live view: left foot frames 18-26 worst 50.54 mm (21..25: [0.0, 0.0, 0.0, 50.5, 0.0, 0.0]), right foot 33-41 worst 0.03 mm, any joint any frame 50.65 mm; frames over 1 mm: [(1, 2.4, 'toe_end_R'), (2, 2.4, 'toe_end_R'), (3, 2.4, 'toe_end_R'), (4, 2.4, 'toe_end_R'), (5, 2.4, 'toe_end_R'), (6, 2.4, 'toe_end_R')]
+MT| info K: B1a B1a off: left leg joints ['thigh_L', 'shin_L', 'foot_L', 'toe_L', 'toe_end_L'] worst 50.65 mm on frames 18-26
+MT| ok   K: PROOF the check can fail: B1a check (plain Blender left leg against the live view on frames 18-26) fails with the fix switched off (worst joint 50.6 mm; left foot 50.5 mm, right 0.0 mm)
+MT| info K: bake N6: ok True in 21 s, state baked, layer keys 4708, report: unprotected key frames (old 1 mm rule would keep) None
+MT| info K: bake N6 -> N3 fix on: ok True in 20 s, state baked, layer keys 6741, report: unprotected key frames (old 1 mm rule would keep) None
+MT| info K: bake N3 fresh: ok True in 1 s, state baked, layer keys 6741, report: unprotected key frames (old 1 mm rule would keep) None
+MT| info K: B1b last layer key: N6 bake 42.0, N3 rebuilt over it 39.0, N3 fresh bake 39.0 (35 + 3 + 1 = 39 expected)
+MT| ok   K: B1b lowering Release Blend 6 -> 3 and re-baking leaves no key of the longer tail (last key 39.0, a fresh bake of 3 writes up to 39.0)
+MT| info K: bake N6 again: ok True in 21 s, state baked, layer keys 4708, report: unprotected key frames (old 1 mm rule would keep) None
+MT| info K: bake N6 -> N3 B1b off: ok True in 22 s, state baked, layer keys 7062, report: unprotected key frames (old 1 mm rule would keep) None
+MT| ok   K: PROOF the check can fail: B1b stale-key check fails with the fix switched off (last key 42.0 against 39.0)
+MT| body_male K result 18 ok, 0 failed

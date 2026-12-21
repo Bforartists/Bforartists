@@ -1,0 +1,233 @@
+MT| info A: plan has 3 controls, 0 fully replaced by a constraint (rotation): []; writable: ['upper_arm', 'forearm', 'hand']
+MT| info A: scan (Building Puppet) took 0.0 s from the plan start to ready
+MT| ok   A: R-S2 a hips drag of 141 mm is followed on this rig: moved 125 mm, red line []
+MT| info A: no control-rig duplicates on this rig: nothing muted (rig is a plain skeleton or a Rigify rig)
+MT| info A: tube_arm: 4 joints; left finger joints []
+MT| info A: no left hand with a middle finger chain: A1 checks skipped
+MT| info A: 0 presses needed a second try
+MT| tube_arm A result 1 ok, 0 failed
+MT| info I: rig tube_arm: hand None rhand None feet None None chest None spine1 None head None other shoulder None middle chain []
+MT| info I: no left hand joint: I2 skipped
+MT| tube_arm I result 0 ok, 0 failed; I3 (pins exact under Elastic), I4 (restore on exit, Restart) and I6 (timings) did NOT run (V611I_FULL not set)
+MT| info SC: tube_arm: no left arm / leg joint set found ({'uarm': None, 'farm': None, 'hand': None, 'thigh': None, 'shin': None, 'foot': None}): scale checks skipped
+MT| tube_arm: 0 face and finger controls, 0 ms, 4 body joints, bendy forearm, limb forearm, jaw None
+MT| ok   Ctrl + right button at the middle of chain forearm bends it (forearm middle): bones changed ['forearm'], skin moved 83.4 mm, only the chain and its controls changed: True, mode back to MOVE
+MT| ok   Ctrl + right button at the start of chain forearm bends it (forearm start): bones changed ['forearm'], skin moved 63.7 mm, only the chain and its controls changed: True, mode back to MOVE
+MT| ok   Alt + right button over forearm scaled [('forearm', (1.27, 1.27, 1.27)), ('hand', (0.78, 0.78, 0.78))] (rig locks its scale: False), its end moved 115 mm, mode back to MOVE
+MT| ok   Ctrl+Z takes the scale back
+MT| ok   Scale mode, left drag on the body scales [('forearm', (1.23, 1.23, 1.23)), ('hand', (0.81, 0.81, 0.81))] and never pulls (end moved 97 mm)
+MT| tube_arm result 5 ok, 0 failed
+MT| L start look checks on tube_arm: jaw None, finger tip None, bendy forearm, limb forearm
+MT| L ok   body: style shows (lit: True)
+MT| L ok   bend start: label 'forearm  start', bone orange + blue sub-highlight (chain skin 660 points orange, 390 blue, blue smaller, layers 1)
+MT| L SKIPPED bend middle: no skin point the mouse can hit gives that part on this mesh (best: elbow)
+MT| L ok   bend end: label 'forearm  end', bone orange + blue sub-highlight (chain skin 660 points orange, 389 blue, blue smaller, layers 1)
+MT| L ok   drag line (no glyph at the pointer) drawn during the move drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the rotate drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the scale drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the bend drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the twist drag (drag running)
+MT| L ok   drag line (no glyph at the pointer) drawn during the move_fine drag (drag running)
+MT| L ok   badge sidebar open: right 1027 top 741 nav 86 inside the view (width 1247, height 793)
+MT| L ok   badge lit under Ctrl (mode ROTATE)
+MT| L ok   badge sidebar closed: right 1247 top 741 nav 86 inside the view (width 1247, height 793)
+MT| L ok   level set by script with nothing under the mouse: gizmo up (slider (0, 0, 'Level') share 0.3)
+MT| tube_arm look result 18 ok, 0 failed (cumulative with the marry checks)
+MT| ok   M: M12: Puppet Options replaces Pose Options in the header while the tool is active (draw wrapped True, tool active True, original kept True)
+MT| info M: M13: the warm-up text (Building Puppet) is only visible during the scan: not machine-checked (V611 R: the old grep of the source file was no behaviour check)
+MT| info M: tool shelf width 132
+MT| ok   M: M15: the shelf panel polls true with the Puppet tool active and drew with column counts [2, 3, 4] (real shelf 132 px)
+MT| ok   M: M14: Full Body sets the level to the top (level 100)
+MT| ok   M: M14: moving the level below the top releases Full Body (body False)
+MT| ok   M: M14: level at the top turns Full Body on (body True)
+MT| ok   M: M14: Full Body off goes back to the automatic level (body False, level 50)
+MT| info M: M18: the right-click menu (Level and Elastic at the top) is judged on the screenshot M_*_rightclick_menu.png (V611 R: the old check read the source text)
+MT| skip M: tube_arm has no finger hinge joints or no left index tip (0 hinges, tips [])
+MT| tube_arm merge result 0 ok, 0 failed
+MT| ok   P: P2: no mode glyph at the pointer (look.draw_extras draws no hover glyph, drag_line / drag_end no glyph)
+MT| ok   P: P4: shelf panel category 'Tools' label 'Puppet'
+MT| ok   P: P5: the Puppet tool is a group of one directly after the pose tools group (pose group at [11], puppet at [12])
+MT| ok   P: P5: the tool icon file exists (code/icons_dat/puppet_pose.dat)
+MT| ok   P: P1 (upper_arm): the Full Body button sets the level to the top (body True, level 100)
+MT| ok   P: P1 (upper_arm): Ctrl + wheel down leaves Full Body and steps the level below the top (body False, level 80)
+MT| ok   P: P1 (upper_arm): Ctrl + wheel up reaches the top and turns Full Body on again after 1 notches (body True, level 100)
+MT| ok   P: P1 (upper_arm): the header slider below the top releases Full Body (body False)
+MT| ok   P: P1 (upper_arm): the button toggles it off again (body False)
+MT| ok   P: R-B1 (upper_arm): Page Down leaves Full Body (body False, level 80)
+MT| ok   P: R-B1 (upper_arm): Home leaves Full Body for the automatic level (body False)
+MT| ok   P: R-B1 (upper_arm): reaching the top by wheel shows the state: gizmo (0, 0, 'Full body'), message 'Full Body on  (Ctrl + wheel down or Page Down leaves it)'
+MT| ok   P: P1 (upper_arm): Auto level never switches Full Body on by itself (body False, level 50)
+MT| ok   P: P1 (upper_arm): the Full Body button sets the level to the top (body True, level 100)
+MT| ok   P: P1 (upper_arm): Ctrl + wheel down leaves Full Body and steps the level below the top (body False, level 80)
+MT| ok   P: P1 (upper_arm): Ctrl + wheel up reaches the top and turns Full Body on again after 1 notches (body True, level 100)
+MT| ok   P: P1 (upper_arm): the header slider below the top releases Full Body (body False)
+MT| ok   P: P1 (upper_arm): the button toggles it off again (body False)
+MT| ok   P: R-B1 (upper_arm): Page Down leaves Full Body (body False, level 80)
+MT| ok   P: R-B1 (upper_arm): Home leaves Full Body for the automatic level (body False)
+MT| ok   P: R-B1 (upper_arm): reaching the top by wheel shows the state: gizmo (0, 0, 'Full body'), message 'Full Body on  (Ctrl + wheel down or Page Down leaves it)'
+MT| ok   P: P1 (upper_arm): Auto level never switches Full Body on by itself (body False, level 50)
+MT| ok   P: P6: menu names short (Pin Location, Pin Rotation, Lock Stop, Lock Rotation, Lock Joint, Clear Joint, Clear All)
+MT| ok   P: P7: composed icons loaded {'PIN_LOC': 2563, 'PIN_ROT': 2564, 'LOCK_STOP': 2565, 'LOCK_ROT': 2566, 'LOCK_JOINT': 2567}
+MT| info P: no control under the mouse at the hover point: Bone Colors shot taken without a control (nothing to check)
+MT| ok   P: R-S13: no icon image data in the file ([])
+MT| info P: R-S10 skipped: no left foot / leg joint found
+MT| tube_arm polish result 25 ok, 0 failed
+MT| C slice start tube_arm
+MT| ok   C: header has no Show Control (props ['facegrab_fine', 'facegrab_level', 'facegrab_body', 'puppet_elastic'])
+MT| ok   C: header has the Elastic slider and the Puppet Options popover: props ['facegrab_fine', 'facegrab_level', 'facegrab_body', 'puppet_elastic'] popovers ['VIEW3D_PT_puppet_options']
+MT| ok   C: the Smooth mode exists in the mode enum
+MT| ok   C: the overlay panel has Show Control: ['facegrab_style', 'facegrab_tight', 'facegrab_opacity', 'facegrab_show_control', 'puppet_bone_colors', 'facegrab_nearby', 'facegrab_near_radius']
+MT| ok   C: plain hover A forearm then B hand (reference)
+MT| ok   C: Alt held, nothing pressed: hover follows A -> B -> A (forearm hand forearm)
+MT| ok   C: Ctrl held, nothing pressed: hover follows A -> B -> A (forearm hand forearm)
+MT| ok   C: Shift held, nothing pressed: hover follows A -> B -> A (forearm hand forearm)
+MT| ok   C: Ctrl + right drag after moving over to hand scaled that bone (['hand'] scaled, rig locks scale: False)
+MT| ok   C: Ctrl+Z took the scale back
+MT| C skip face parts: no jaw
+MT| ok   C: Backspace over the middle of bent chain forearm (1 bones, mode MOVE) with a plain hover zeroes the curves of ALL its bones (largest 0.30 -> 0.0000); only chain bones changed: ['forearm']
+MT| ok   C: Ctrl+Z brings the chain's curves back (after 0 extra frames, largest 0.30)
+MT| ok   C: body pull moved something: 2 controls off rest
+MT| ok   C: posed: 2 controls off rest
+MT| ok   C: header Reset {'FINISHED'}: the whole character is at rest (left off rest: [])
+MT| ok   C: one Ctrl+Z brings the whole posed state back (differing bones: [])
+MT| C skip Smooth: no jaw or limb
+MT| ok   C: Smooth mode (no key held), stroke over forearm: its control relaxes 0.892 -> 0.664
+MT| ok   C: the Level slider stamps the overlay's slider_t (0.30 s ago), so the level gizmo shows
+MT| ok   C: Options popover opened by call_panel and drew (look at the picture)
+MT| tube_arm slice C result 19 ok, 0 failed
+MT| info tube_arm chains and mechanism per node (CURVE = own curve props, HANDLE / TWEAK = control bone): {'upper_arm': ['CURVE', 'CURVE'], 'forearm': ['CURVE', 'CURVE']}
+MT| info tube_arm saturating curve ends (True = the shift does not grow with the value): {'upper_arm in': False, 'upper_arm out': False, 'forearm in': False, 'forearm out': False}
+MT| info tube_arm upper_arm start: press picked shown point 277 at 115 mm from the wanted place 0.25, chain upper_arm u=0.49 part middle
+MT| info tube_arm upper_arm start: knobs x/limit [-0.21, 0.12, -0.19, 0.09] weights [1.0, 1.0, 0.95, 0.95], miss per move (mm, knobs) [(0.01, [-0.14, 0.08, -0.12, 0.06]), (0.01, [-0.16, 0.09, -0.14, 0.07]), (0.01, [-0.19, 0.11, -0.17, 0.08]), (0.01, [-0.21, 0.12, -0.19, 0.09])] | at_bound False (flag False), no-gain False, stalled False, miss 0.0 % of the drag
+MT| ok   tube_arm upper_arm start: grabbed middle, point follows the mouse: miss 0.0 mm of a 36.2 mm drag (0 %)
+MT| info tube_arm upper_arm start: the mesh has no skin ring in the start third that faces the camera (nearest ring at 0.49): profile checks skipped
+MT| info tube_arm upper_arm start: solve time per mouse move: mean 1 ms, median 1 ms, p90 1 ms, worst 2 ms (8 moves)  [BENDMS 1.9,0.9,1.1,1.0,1.3,1.0,1.1,1.0]
+MT| ok   tube_arm upper_arm start: only the bend's own bones changed ['upper_arm'] (extras [])
+MT| info tube_arm upper_arm start: after release the skin moved up to 36.2 mm
+MT| ok   tube_arm upper_arm start: Backspace brings the skin back to rest within 0.000 mm (< 0.1)
+MT| ok   tube_arm upper_arm start: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['upper_arm'], points 1300 vs 1300
+MT| ok   tube_arm upper_arm start: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   tube_arm upper_arm start: Backspace again after the redo-by-undo straightens it (0.000 mm)
+MT| info tube_arm upper_arm middle: press picked shown point 277 at 52 mm from the wanted place 0.50, chain upper_arm u=0.49 part middle
+MT| info tube_arm upper_arm middle: knobs x/limit [-0.21, 0.11, -0.19, 0.09] weights [1.0, 1.0, 0.95, 0.95], miss per move (mm, knobs) [(0.01, [-0.13, 0.07, -0.12, 0.06]), (0.01, [-0.16, 0.09, -0.15, 0.07]), (0.01, [-0.19, 0.1, -0.17, 0.08]), (0.01, [-0.21, 0.11, -0.19, 0.09])] | at_bound False (flag False), no-gain False, stalled False, miss 0.0 % of the drag
+MT| ok   tube_arm upper_arm middle: grabbed middle, point follows the mouse: miss 0.0 mm of a 35.3 mm drag (0 %)
+MT| ok   tube_arm upper_arm middle: grab decided 'middle' (expected middle)
+MT| info tube_arm upper_arm middle displacement mean per third (mm): [20.8, 34.0, 18.9], peak place 0.49 of the chain
+MT| ok   tube_arm upper_arm middle: the displacement peaks in the middle third (peak place 0.49, tolerance 0.07)
+MT| info tube_arm upper_arm middle: solve time per mouse move: mean 1 ms, median 1 ms, p90 1 ms, worst 2 ms (8 moves)  [BENDMS 1.8,0.9,1.0,0.9,1.0,1.0,1.0,0.9]
+MT| ok   tube_arm upper_arm middle: only the bend's own bones changed ['upper_arm'] (extras [])
+MT| info tube_arm upper_arm middle: after release the skin moved up to 35.3 mm
+MT| ok   tube_arm upper_arm middle: Backspace brings the skin back to rest within 0.000 mm (< 0.1)
+MT| ok   tube_arm upper_arm middle: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['upper_arm'], points 1300 vs 1300
+MT| ok   tube_arm upper_arm middle: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   tube_arm upper_arm middle: Backspace again after the redo-by-undo straightens it (0.000 mm)
+MT| info tube_arm upper_arm end: press picked shown point 317 at 92 mm from the wanted place 0.75, chain upper_arm u=0.57 part middle
+MT| info tube_arm upper_arm end: knobs x/limit [-0.08, 0.03, -0.25, 0.21] weights [0.57, 0.57, 1.0, 1.0], miss per move (mm, knobs) [(0.08, [-0.05, 0.02, -0.17, 0.13]), (0.05, [-0.06, 0.03, -0.2, 0.16]), (0.05, [-0.07, 0.03, -0.23, 0.18]), (0.04, [-0.08, 0.03, -0.25, 0.21])] | at_bound False (flag False), no-gain False, stalled False, miss 0.1 % of the drag
+MT| ok   tube_arm upper_arm end: grabbed middle, point follows the mouse: miss 0.0 mm of a 34.2 mm drag (0 %)
+MT| info tube_arm upper_arm end: the mesh has no skin ring in the end third that faces the camera (nearest ring at 0.57): profile checks skipped
+MT| info tube_arm upper_arm end: solve time per mouse move: mean 2 ms, median 2 ms, p90 3 ms, worst 5 ms (8 moves)  [BENDMS 2.6,0.9,2.5,1.6,1.3,5.0,1.2,2.4]
+MT| ok   tube_arm upper_arm end: only the bend's own bones changed ['upper_arm'] (extras [])
+MT| info tube_arm upper_arm end: after release the skin moved up to 35.3 mm
+MT| ok   tube_arm upper_arm end: Backspace brings the skin back to rest within 0.000 mm (< 0.1)
+MT| ok   tube_arm upper_arm end: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['upper_arm'], points 1300 vs 1300
+MT| ok   tube_arm upper_arm end: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   tube_arm upper_arm end: Backspace again after the redo-by-undo straightens it (0.000 mm)
+MT| info tube_arm elbow upper_arm/forearm: press picked shown point 558 at 50 mm from the wanted place 1.00, chain forearm u=0.02 part elbow
+MT| info tube_arm elbow upper_arm/forearm: knobs x/limit [-0.72, 1.0] weights [1.0, 1.0], miss per move (mm, knobs) [(10.28, [-0.72, 1.0]), (14.22, [-0.72, 1.0]), (18.16, [-0.72, 1.0]), (22.1, [-0.72, 1.0])] | at_bound True (flag True), no-gain True, stalled True, miss 64.7 % of the drag
+MT| ok   tube_arm elbow upper_arm/forearm: grabbed elbow, point follows the mouse: miss 22.1 mm of a 34.1 mm drag (65 %), accepted only because a knob is at its bound
+MT| ok   tube_arm elbow upper_arm/forearm: grab decided 'elbow' (expected elbow)
+MT| ok   tube_arm elbow upper_arm/forearm: elbow rounding moves skin near the join (peak 118.0 mm), 2 props written
+MT| info tube_arm elbow upper_arm/forearm: solve time per mouse move: mean 3 ms, median 2 ms, p90 4 ms, worst 6 ms (8 moves)  [BENDMS 3.0,2.0,5.5,2.0,2.2,2.0,2.2,2.5]
+MT| ok   tube_arm elbow upper_arm/forearm: only the bend's own bones changed ['forearm', 'upper_arm'] (extras [])
+MT| info tube_arm elbow upper_arm/forearm: after release the skin moved up to 118.1 mm
+MT| ok   tube_arm elbow upper_arm/forearm: Backspace brings the skin back to rest within 0.000 mm (< 0.1)
+MT| ok   tube_arm elbow upper_arm/forearm: Backspace changed only the bend's own bones; pose differs from before in [] []
+MT| info DIAG undo_check: simplify True sub 0, bones differing from the bent pose [], from rest ['upper_arm', 'forearm'], points 1300 vs 1300
+MT| ok   tube_arm elbow upper_arm/forearm: Ctrl+Z after Backspace brings the bend back (0.000 mm)
+MT| ok   tube_arm elbow upper_arm/forearm: Backspace again after the redo-by-undo straightens it (0.000 mm)
+MT| ok   tube_arm Esc during a middle drag puts the skin back (0.000 mm) and the pose (changed [])
+MT| ok   tube_arm Esc during a start drag puts the skin back (0.000 mm) and the pose (changed [])
+MT| ok   tube_arm Auto key keyed the properties the middle drag changed: F-curves new or changed [('pose.bones["upper_arm"].bbone_curveinx', 0), ('pose.bones["upper_arm"].bbone_curveinz', 0), ('pose.bones["upper_arm"].bbone_curveoutx', 0), ('pose.bones["upper_arm"].bbone_curveoutz', 0)] (all F-curves ['pose.bones["upper_arm"].bbone_curveinx', 'pose.bones["upper_arm"].bbone_curveinz', 'pose.bones["upper_arm"].bbone_curveoutx', 'pose.bones["upper_arm"].bbone_curveoutz'])
+MT| ok   tube_arm bend2 never fell back to the v6.10 single bone (S['bend2_fallback'] = 0)
+MT| tube_arm BB result 32 ok, 0 failed
+MT| F slice start tube_arm (scan ready after 0 ticks)
+MT| F info tube_arm OLD aim at 10 % of upper_arm: ray hits ('GEO tube arm', True), mesh point 97, weights [('upper_arm', 1.0)], hover gives start, label 'upper_arm  start'
+MT| F info tube_arm OLD aim at 50 % of upper_arm: ray hits ('GEO tube arm', True), mesh point 297, weights [('upper_arm', 1.0)], hover gives middle, label 'upper_arm  middle'
+MT| F info tube_arm OLD aim at 90 % of upper_arm: ray hits ('GEO tube arm', True), mesh point 477, weights [('upper_arm', 0.95), ('forearm', 0.05)], hover gives elbow, label 'upper_arm  elbow'
+MT| F info tube_arm ray at the picked point hits ('GEO tube arm', True, 75)
+MT| F info tube_arm hover Bend start: pick vertex 75, op.v 75, bend target start, label 'upper_arm  start', a solver dot within the pick radius: False, level None
+MT| F ok   tube_arm hover in Bend mode at the start of upper_arm: label 'upper_arm  start', target start, orange chain skin 600
+MT| F info tube_arm ray at the picked point hits ('GEO tube arm', True, 275)
+MT| F info tube_arm hover Bend middle: pick vertex 275, op.v 275, bend target middle, label 'upper_arm  middle', a solver dot within the pick radius: False, level None
+MT| F ok   tube_arm hover in Bend mode at the middle of upper_arm: label 'upper_arm  middle', target middle, orange chain skin 600
+MT| F info tube_arm ray at the picked point hits ('GEO tube arm', True, 394)
+MT| F info tube_arm hover Bend end: pick vertex 394, op.v 394, bend target end, label 'upper_arm  end', a solver dot within the pick radius: False, level None
+MT| F ok   tube_arm hover in Bend mode at the end of upper_arm: label 'upper_arm  end', target end, orange chain skin 600
+MT| F info tube_arm ray at the picked point hits ('GEO tube arm', True, 535)
+MT| F info tube_arm hover Bend elbow: pick vertex 535, op.v 535, bend target elbow, label 'upper_arm  elbow', a solver dot within the pick radius: False, level None
+MT| F ok   tube_arm hover in Bend mode at the elbow of upper_arm: label 'upper_arm  elbow', target elbow, orange chain skin 1120
+MT| F info tube_arm Ctrl + right press at the start: prefer_body would say False, bend target start, drag running True
+MT| F ok   tube_arm Ctrl + right button at the start of upper_arm starts a bend of the chain (target upper_arm  start, drag True)
+MT| F info tube_arm Ctrl + right press at the middle: prefer_body would say False, bend target middle, drag running True
+MT| F ok   tube_arm Ctrl + right button at the middle of upper_arm starts a bend of the chain (target upper_arm  middle, drag True)
+MT| F info tube_arm Ctrl + right press at the end: prefer_body would say False, bend target end, drag running True
+MT| F ok   tube_arm Ctrl + right button at the end of upper_arm starts a bend of the chain (target upper_arm  end, drag True)
+MT| F info tube_arm Ctrl + right press at the elbow: prefer_body would say False, bend target elbow, drag running True
+MT| F ok   tube_arm Ctrl + right button at the elbow of upper_arm starts a bend of the chain (target upper_arm  elbow, drag True)
+MT| F ok   tube_arm undo test, bend drag: the skin moved (82.8 mm), bones changed ['upper_arm']
+MT| F info tube_arm undo handler saw (Simplify, subdivision as the undo restored them, before the tool put its own back; last 3) [('Scene', True, 0, 0.0), ('Scene', True, 0, 0.0), ('Scene', True, 0, 0.0)]
+MT| F info tube_arm the first Ctrl+Z took 0 extra ticks to show
+MT| F ok   tube_arm Ctrl+Z of the bend drag is ONE step: skin back within 0.1 mm (0.000 mm), 1300 points like before, bones differing from before: []
+MT| F ok   tube_arm two Ctrl+Z in a row after a bend drag: the tool's settings are back (Simplify True, subdivision 0, GPU subdivision preference untouched True), 1300 points (before 1300), tool running
+MT| F info tube_arm objects after the undos: [('GEO tube arm', True, False, [('ARMATURE', True)])]
+MT| F info tube_arm ray at mid after the undos ('GEO tube arm', True, 275), body ['GEO tube arm']
+MT| F ok   tube_arm the hover still works after the undos (candidates 0, hover joint None)
+MT| F ok   tube_arm undo test, move drag: the skin moved (306.4 mm), bones changed ['forearm', 'upper_arm']
+MT| F info tube_arm undo handler saw (Simplify, subdivision as the undo restored them, before the tool put its own back; last 3) [('Scene', True, 0, 0.0), ('Scene', False, 6, 0.0), ('Scene', True, 0, 0.0)]
+MT| F info tube_arm the first Ctrl+Z took 0 extra ticks to show
+MT| F ok   tube_arm Ctrl+Z of the move drag is ONE step: skin back within 0.1 mm (0.000 mm), 1300 points like before, bones differing from before: []
+MT| F ok   tube_arm two Ctrl+Z in a row after a move drag: the tool's settings are back (Simplify True, subdivision 0, GPU subdivision preference untouched True), 1300 points (before 1300), tool running
+MT| F info tube_arm objects after the undos: [('GEO tube arm', True, False, [('ARMATURE', True)])]
+MT| F info tube_arm ray at mid after the undos ('GEO tube arm', True, 275), body ['GEO tube arm']
+MT| F ok   tube_arm the hover still works after the undos (candidates 0, hover joint None)
+MT| F info tube_arm G3 skipped: no head joint or no face controls on this rig
+MT| F info tube_arm tool on: Simplify/subdivision/GPU-sub-off (True, 0, True), 0 control-rig constraints muted, user had (False, 6, False)
+MT| F ok   tube_arm another tool ends the Puppet tool (running False after 2 ticks): Simplify False / subdivision 6 / GPU subdivision False as the user had (False 6 False), 0 constraints muted (was 0), icon images [], draw handlers removed True
+MT| F ok   tube_arm with another tool nothing is offered or lit (candidates 0)
+MT| F ok   tube_arm choosing the Puppet tool again starts it (running True, ready True after 1 ticks), settings are the tool's again (True, 0, True), 0 constraints muted (was 0 before)
+MT| F ok   tube_arm after the restart a drag of the upper_arm joint works: it moved 127 mm
+MT| tube_arm F result 20 ok, 0 failed, 1 skipped
+MT| info U: tube_arm: joints 4, hand None, forearm None, feet None None, frame range 1-60
+MT| info U: shelf draw by recorder raised TypeError("'>' not supported between instances of 'function' and 'float'") (the screenshot shows it)
+MT| ok   U: U1 control: the recorder catches a removed option drawn by prop_menu_enum / props_enum / template_ID (['right_click', 'soft_limits', 'solver'])
+MT| ok   U: U1 the recorder saw every surface incl. Overlays > Puppet and the pie menu (['Overlays > Puppet', 'Puppet Options', 'context menu (empty space)', 'context menu (joint)', 'header', 'pie menu', 'sidebar panel'])
+MT| info U: SURFACE header                     props ['facegrab_body', 'facegrab_fine', 'facegrab_level', 'facegrab_mode', 'puppet_elastic'] | texts []
+MT| info U: SURFACE Puppet Options             props ['bake_on_leave', 'hide_bones', 'hold_blend', 'hold_tol_mm', 'puppet_hands', 'puppet_mirror', 'rotate_section', 'select_keyed', 'surface_drag', 'use_keyframe_insert_auto', 'use_mirror_x'] | texts ['Body', 'Keys and bake', 'Skin drag']
+MT| info U: SURFACE sidebar panel              props ['lock_joint', 'lock_rot', 'lock_stop', 'notes_open', 'pin_loc', 'pin_rot', 'release_blend'] | texts ['Research prototype', 'Gestures', 'Drag: move', 'Ctrl-drag: rotate', 'Alt-drag: twist', 'Ctrl + right drag: scale', 'Alt + right drag: bend', 'Shift-drag: smooth', 'Pins and locks (0)', 'Joint: upper_arm', 'Clear this joint', 'Clear all', 'puppet.reset_pose', 'Contacts and locks', 'Turn Auto key on, go to the frame where', 'a joint touches something and press P', 'over it; press P again at the frame', 'where it lets go. L / J / U lock a joint', 'over time the same way.', 'No contacts yet: nothing to hold', 'Bake holds to the rig', 'Keys ov
+MT| info U: SURFACE context menu (joint)       props ['facegrab_level', 'puppet_elastic'] | texts ['Pin Location', 'Pin Rotation', 'Lock Stop', 'Lock Rotation', 'Lock Joint', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)', 'Clear Joint', 'Clear All']
+MT| info U: SURFACE context menu (empty space) props ['facegrab_level', 'puppet_elastic'] | texts ['Clear All', 'Remove All Contacts (0)  (none in the rig)']
+MT| info U: SURFACE Overlays > Puppet          props ['facegrab_near_radius', 'facegrab_nearby', 'facegrab_opacity', 'facegrab_show_control', 'facegrab_style', 'facegrab_tight', 'puppet_bone_colors'] | texts []
+MT| info U: SURFACE pie menu                   props [] | texts ['Pin Location', 'Pin Rotation', 'Clear Joint', 'Clear All', 'Lock Joint', 'Lock Stop', 'Lock Rotation', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)']
+MT| ok   U: U1 header draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Puppet Options draws none of the removed options (props [], texts [])
+MT| ok   U: U1 sidebar panel draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (joint) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (empty space) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Overlays > Puppet draws none of the removed options (props [], texts [])
+MT| ok   U: U1 pie menu draws none of the removed options (props [], texts [])
+MT| ok   U: U1 the sidebar panel repeats nothing Puppet Options shows (common props: [])
+MT| ok   U: U1 the sidebar contacts box has Release Blend, Puppet Options has hold tolerance and blend (bake section)
+MT| info U: U1 internal defaults kept: soft_limits 0.50 solver PUPPET carry rigid budget 25 ms cap 250 ms vertex_budget 60000 right_click MENU
+MT| info U: U2 skipped on this rig: no face control to hover
+MT| info U: K1 face part skipped: this rig has no face control
+MT| info U: K1 bend drag on chain of forearm at frame 20: curves with keys 4, with a hold key on frame 1 4: [('pose.bones["forearm"].bbone_curveinx', 0, [(1, 0.0, 'CONSTANT'), (20, -0.02579, 'BEZIER')]), ('pose.bones["forearm"].bbone_curveinz', 0, [(1, 0.0, 'CONSTANT'), (20, 0.06123, 'BEZIER')])]
+MT| ok   U: K1 the first key of a bendy property / tweak control at frame 20 also holds its pre-drag value on frame 1 (4 channels)
+MT| info U: K2 / K3 / K4 skipped: no foot or hand joint found
+MT| tube_arm U result 12 ok, 0 failed
+MT| ok   P: R-S1: a forced error in the modal ends the tool cleanly (dead True, running False, error stored True)
+MT| ok   P: R-S1: Reset and Auto on the dead tool do not raise
+MT| ok   P: R-S1: Restart starts the tool again (ready True, dead None)
+MT| tube_arm error-handling result 3 ok, 0 failed

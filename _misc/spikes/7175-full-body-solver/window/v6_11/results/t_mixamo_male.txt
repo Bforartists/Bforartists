@@ -1,0 +1,319 @@
+MT| info A: plan has 53 controls, 0 fully replaced by a constraint (rotation): []; writable: ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'LeftShoulder', 'RightShoulder', 'LeftUpLeg', 'RightUpLeg', 'Head', 'LeftLeg', 'RightLeg', 'HeadTop_End', 'LeftArm', 'RightArm', 'LeftFoot', 'RightFoot', 'LeftForeArm', 'RightForeArm', 'LeftToeBase', 'RightToeBase', 'LeftHand', 'RightHand', 'LeftHandThumb1', 'LeftHandIndex1', 'LeftHandMiddle1', 'LeftHandRing1', 'LeftHandPinky1', 'RightHandThumb1', 'RightHandIndex1', 'RightHandMiddle1', 'RightHandRing1', 'RightHandPinky1', 'LeftHandThumb2', 'LeftHandIndex2', 'LeftHandMiddle2', 'LeftHandRing2', 'LeftHandPinky2', 'RightHandThumb2', 'RightHandIndex2']
+MT| info A: scan (Building Puppet) took 0.0 s from the plan start to ready
+MT| ok   A: R-S2 a hips drag of 141 mm is followed on this rig: moved 132 mm, red line []
+MT| ok   A: R-S2 52 control-rig duplicates muted, recorded on the armature (bfa_puppet_muted); kinds ['COPY_ROTATION', 'COPY_TRANSFORMS']; no partial-influence, Child Of or Armature constraint muted (partial muted: 0)
+MT| ok   A: R-S2 restore_deform_constraints un-mutes exactly what was muted (52 of 52) and forgets it (property gone: True, muted left 0)
+MT| ok   A: R-S2 muting again gives the same count (52) and a HUD message ('Control rig: 52 deform bones followed a control bone; those ')
+MT| info A: mixamo_male: 66 joints; left finger joints ['mixamorig:LeftHandIndex1', 'mixamorig:LeftHandIndex2', 'mixamorig:LeftHandIndex3', 'mixamorig:LeftHandMiddle1', 'mixamorig:LeftHandMiddle2', 'mixamorig:LeftHandMiddle3', 'mixamorig:LeftHandIndex3.tip', 'mixamorig:LeftHandMiddle3.tip']
+MT| info A: middle: ['mixamorig:LeftHandMiddle1', 'mixamorig:LeftHandMiddle2', 'mixamorig:LeftHandMiddle3', 'mixamorig:LeftHandMiddle3.tip'] tip mixamorig:LeftHandMiddle3.tip
+MT| info A: pins: ['mixamorig:LeftHandMiddle3', 'mixamorig:LeftHandMiddle3.tip']
+MT| info A: pins cleared: 0
+MT| info A: plain unfollowed after drags: [] | []
+MT| info A: pin unfollowed after drags: [] | []
+MT| ok   A: pin episode: nothing 'could not follow' in the pin drags: [] []
+MT| ok   A: after unpinning, drags show no 'could not follow': [] []
+MT| ok   A: a drag after the pin episode equals the run without it: hips drag 0.00 mm, hand drag 0.00 mm
+MT| ok   A: no joint or tip for the 12 dead leaf bones ['LeftHandThumb4', 'LeftHandIndex4', 'LeftHandMiddle4', 'LeftHandRing4', 'LeftHandPinky4', 'RightHandThumb4']: []
+MT| ok   A: the 0 real leaf bones that own skin stay joints []: missing []
+MT| ok   A: the parent of every folded leaf is a joint (it carries the tip): unplaced []
+MT| ok   A: finger bones are solver joints with a tip: 8 finger joints on this rig
+MT| ok   A: fingertip pulled 450 mm: tip moved 452 mm, hand 325 mm, forearm 210 mm (hand and forearm must follow)
+MT| ok   A: pinned fingertip stays while the forearm is dragged: tip off by 0.01 mm, forearm moved 25 mm
+MT| ok   A: pinned fingertip stays while the hips are dragged: tip off by 0.01 mm
+MT| ok   A: props registered: puppet_hands PUPPET, puppet_elastic 0.40 (fingers 0.40), puppet_mirror False
+MT| ok   A: the single Elastic slider writes the finger follow value and the solver: 0.00 -> fingers 0.00, solver 0.00
+MT| ok   A: the single Elastic slider writes the finger follow value and the solver: 0.40 -> fingers 0.40, solver 0.40
+MT| ok   A: the single Elastic slider writes the finger follow value and the solver: 1.00 -> fingers 1.00, solver 1.00
+MT| info A: elastic 0: {'spine': 0.0, 'hand': 178.78470142919926, 'foot': 0.0, 'rhand': 0.0, 'env': '0.500', 'sl': 0.5, 'solver_el': 0.0} | 0.4: {'spine': 8.498001392147621, 'hand': 178.86530004901562, 'foot': 0.0, 'rhand': 0.003822140584440565, 'env': '0.500', 'sl': 0.5, 'solver_el': 0.4000000059604645} | 1: {'spine': 19.705059948105106, 'hand': 179.14261441399995, 'foot': 0.0092740307013769, 'rhand': 0.0038443840733998055, 'env': '0.500', 'sl': 0.5, 'solver_el': 1.0}
+MT| ok   A: elastic 1 moves the far joint (spine) more than elastic 0: 19.7 mm against 0.0 mm
+MT| ok   A: R-S3 pins hold at Elastic 0.0: foot 0.000 mm, pinned hand 0.000 mm (limit 1.0; the dragged limb moved 179 mm)
+MT| ok   A: R-S3 pins hold at Elastic 0.4: foot 0.000 mm, pinned hand 0.004 mm (limit 1.0; the dragged limb moved 179 mm)
+MT| ok   A: R-S3 pins hold at Elastic 1.0: foot 0.009 mm, pinned hand 0.004 mm (limit 1.0; the dragged limb moved 179 mm)
+MT| info A: pin error (foot, hand) mm WITHOUT the pin hardening: Elastic 0.4 (0.008, 0.005), Elastic 1.0 (0.01, 0.004)
+MT| ok   A: R-S4 Elastic does not touch the soft limit strength: the strength the solver got is the slider (0.500) at every Elastic value: ['0.500', '0.500', '0.500']
+MT| ok   A: R-S5 the solver value follows the slider at each solve (read back after the drag): [0.0, 0.4000000059604645, 1.0]
+MT| info A: mirror hover: section of mixamorig:LeftForeArm (the partner section is tinted too, see the screenshot)
+MT| info A: mirror plane: R.lat [ 1.  0. -0.], lateral_now [1. 0. 0.], thigh-to-thigh [1. 0. 0.], hips W@Q^T [[1.0, 0.0, 0.0], [0.0, -0.02, 1.0], [0.0, -1.0, -0.02]]
+MT| ok   A: R-S9 mirror: left hand moved 182 mm, right hand moved 183 mm, error against the mirrored move (plane from the thigh joints, lateral [1. 0. 0.]) 1.0 mm
+MT| ok   A: mirror off: the right hand moves much less than the left (9.8 mm against 182 mm)
+MT| info A: with a locking constraint on mixamorig:Spine1 the rig cannot follow: [] resync flag None
+MT| ok   A: after a failed drag the next drag is followed (no red line: []) and the hips travel 101 mm of the 100 asked
+MT| info A: before the curl checks a hips drag moves 89 mm
+MT| ok   A: R-S6 side L: curling the knuckles moves the fingertips to the palm side (0.29 finger lengths along the thumb-derived palm normal), the hyperextension end to the back (-0.21)
+MT| ok   A: R-S6 side L: all finger joints curled: fingertips 32 mm from the palm centre against 126 mm at rest
+MT| ok   A: R-S7 side L: thumb: first bone ball (box [0.9, 0.9, 0.9]), next bone hinge; curled thumb tip is 0.73 of its rest distance from the palm centre
+MT| ok   A: R-S6 side R: curling the knuckles moves the fingertips to the palm side (0.29 finger lengths along the thumb-derived palm normal), the hyperextension end to the back (-0.21)
+MT| ok   A: R-S6 side R: all finger joints curled: fingertips 32 mm from the palm centre against 126 mm at rest
+MT| ok   A: R-S7 side R: thumb: first bone ball (box [0.9, 0.9, 0.9]), next bone hinge; curled thumb tip is 0.73 of its rest distance from the palm centre
+MT| info A: AFTER the curl checks a hips drag moves 89 mm (drag None, hover mixamorig:Hips, FS ready True stale True)
+MT| info A: final state: skin hit at the middle of the Spine bone is joint mixamorig:Spine; pose changed bones []; live lengths False
+MT| info A: 0 presses needed a second try
+MT| mixamo_male A result 33 ok, 0 failed
+MT| info I: rig mixamo_male: hand mixamorig:LeftHand rhand mixamorig:RightHand feet mixamorig:LeftFoot mixamorig:RightFoot chest mixamorig:Spine2 spine1 mixamorig:Spine head mixamorig:Head other shoulder mixamorig:RightShoulder middle chain ['mixamorig:LeftHandMiddle1', 'mixamorig:LeftHandMiddle2', 'mixamorig:LeftHandMiddle3', 'mixamorig:LeftHandMiddle3.tip']
+MT| info I: state: level None prefer None hands 'PUPPET' mode 'MOVE' body False
+MT| info I: over the hand dot: face candidates [], chosen position 0, body tool hover 'mixamorig:LeftHand'
+MT| ok   I: I2 hover over the hand dot shows the body tool (no face control chosen; hover joint 'mixamorig:LeftHand')
+MT| ok   I: I2 a press on the hand dot starts a puppet drag of mixamorig:LeftHand (started True) and the hand moved 199 mm
+MT| info I: over the fingertip skin: candidates [], hover None sec 'mixamorig:LeftHandIndex3'
+MT| ok   I: I2 a press on a fingertip pulls the finger chain through the puppet (drag kind puppet; finger joints moved {'tHandMiddle1': 52, 'tHandMiddle2': 51, 'tHandMiddle3': 51, 'dMiddle3.tip': 51} mm, hand 60 mm)
+MT| info I: no palm / master control on this rig: palm check skipped
+MT| mixamo_male I result 3 ok, 0 failed; I3 (pins exact under Elastic), I4 (restore on exit, Restart) and I6 (timings) did NOT run (V611I_FULL not set)
+MT| info SC: mixamo_male: scale parts {'uarm': 'mixamorig:LeftArm', 'farm': 'mixamorig:LeftForeArm', 'hand': 'mixamorig:LeftHand', 'thigh': 'mixamorig:LeftUpLeg', 'shin': 'mixamorig:LeftLeg', 'foot': 'mixamorig:LeftFoot'}, controls {'uarm': 'mixamorig:LeftArm', 'farm': 'mixamorig:LeftForeArm', 'hand': 'mixamorig:LeftHand', 'thigh': 'mixamorig:LeftUpLeg', 'shin': 'mixamorig:LeftLeg', 'foot': 'mixamorig:LeftFoot'}
+MT| info SC: mixamo_male base_hand: pressed True, pointer miss 0 px, moved 150 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandThumb2) 0.0 deg (Hips), red line []
+MT| info SC: === mixamo_male: scale farm x2.5
+MT| info SC: gesture changed [('LeftForeArm', (2.5, 2.5, 2.5)), ('LeftHand', (0.4, 0.4, 0.4))], hover at the press (None, 'mixamorig:LeftForeArm'), status ''
+MT| info SC: mixamo_male farm x2.5 via gesture (control scale (2.5, 2.5, 2.5)): segment length 0.221 -> 0.551 (x2.50); hand moved 331 mm; evaluated scale: ctl 1 ['LeftForeArm(2.5, 2.5, 2.5)']; solver model vs rig 0.0 mm (LeftHandThumb3) 0.0 deg (Hips); status text ''
+MT| ok   SC: farm x2.5: solver skeleton agrees with the rig after the scale (0.0 mm at LeftHandThumb3, 0.0 deg at Hips)
+MT| info SC: mixamo_male farm x2.5 THE RULE: own size x2.50, children's size {'LeftHand': 1.0}, status ''
+MT| ok   SC: farm x2.5 rule: the segment is x2.50 and the children keep their size ({'LeftHand': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 0 px, moved 148 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandRing2) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 15 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandRing2) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 0 px, moved 103 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandMiddle3.tip) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 103 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 1 px, moved 38 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandIndex3) 0.0 deg (Hips), red line [] farm x2.5
+MT| ok   SC: farm x2.5 (d) fingertip drag: moved 38 mm, miss 1 px, no red line, model 0.0 mm
+MT| ok   SC: farm x2.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male farm x2.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftForeArm is back to its rest turn'
+MT| info SC: mixamo_male farm x2.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x2.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: === mixamo_male: scale farm x0.5
+MT| info SC: gesture changed [('LeftForeArm', (0.5, 0.5, 0.5)), ('LeftHand', (2.0, 2.0, 2.0))], hover at the press (None, 'mixamorig:LeftForeArm'), status ''
+MT| info SC: mixamo_male farm x0.5 via gesture (control scale (0.5, 0.5, 0.5)): segment length 0.221 -> 0.110 (x0.50); hand moved 110 mm; evaluated scale: ctl 1 ['LeftForeArm(0.5, 0.5, 0.5)']; solver model vs rig 0.0 mm (RightHandThumb3) 0.0 deg (Hips); status text ''
+MT| ok   SC: farm x0.5: solver skeleton agrees with the rig after the scale (0.0 mm at RightHandThumb3, 0.0 deg at Hips)
+MT| info SC: mixamo_male farm x0.5 THE RULE: own size x0.50, children's size {'LeftHand': 1.0}, status ''
+MT| ok   SC: farm x0.5 rule: the segment is x0.50 and the children keep their size ({'LeftHand': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 0 px, moved 151 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3.tip) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 13 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3.tip) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 0 px, moved 102 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (c) hips drag with the hand pinned: pin off by 0.01 mm, hips moved 102 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 0 px, moved 39 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3) 0.0 deg (Hips), red line [] farm x0.5
+MT| ok   SC: farm x0.5 (d) fingertip drag: moved 39 mm, miss 0 px, no red line, model 0.0 mm
+MT| ok   SC: farm x0.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male farm x0.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftForeArm is back to its rest turn'
+MT| info SC: mixamo_male farm x0.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: farm x0.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: === mixamo_male: scale thigh x1.5
+MT| info SC: gesture changed [('LeftUpLeg', (1.5, 1.5, 1.5)), ('LeftLeg', (0.67, 0.67, 0.67))], hover at the press (None, 'mixamorig:LeftUpLeg'), status ''
+MT| info SC: mixamo_male thigh x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length 0.366 -> 0.549 (x1.50); hand moved 0 mm; evaluated scale: ctl 1 ['LeftUpLeg(1.5, 1.5, 1.5)']; solver model vs rig 0.0 mm (LeftHandThumb3) 0.0 deg (Hips); status text ''
+MT| ok   SC: thigh x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at LeftHandThumb3, 0.0 deg at Hips)
+MT| info SC: mixamo_male thigh x1.5 THE RULE: own size x1.50, children's size {'LeftLeg': 1.0}, status ''
+MT| ok   SC: thigh x1.5 rule: the segment is x1.50 and the children keep their size ({'LeftLeg': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 0 px, moved 150 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandRing2) 0.0 deg (Hips), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (a) hand drag: pointer miss 0 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 14 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandRing2) 0.0 deg (Hips), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 1 px, moved 96 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandIndex3) 0.0 deg (Hips), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (c) hips drag with the hand pinned: pin off by 0.00 mm, hips moved 96 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 0 px, moved 38 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3.tip) 0.0 deg (Hips), red line [] thigh x1.5
+MT| ok   SC: thigh x1.5 (d) fingertip drag: moved 38 mm, miss 0 px, no red line, model 0.0 mm
+MT| ok   SC: thigh x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male thigh x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftUpLeg is back to its rest turn'
+MT| info SC: mixamo_male thigh x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: thigh x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: === mixamo_male: scale hand x1.5
+MT| info SC: gesture changed [('LeftHand', (1.5, 1.5, 1.5)), ('LeftHandThumb1', (0.67, 0.67, 0.67)), ('LeftHandIndex1', (0.67, 0.67, 0.67)), ('LeftHandMiddle1', (0.67, 0.67, 0.67)), ('LeftHandRing1', (0.67, 0.67, 0.67)), ('LeftHandPinky1', (0.67, 0.67, 0.67))], hover at the press (None, 'mixamorig:LeftHand'), status ''
+MT| info SC: mixamo_male hand x1.5 via gesture (control scale (1.5, 1.5, 1.5)): segment length nan -> nan (xnan); hand moved 0 mm; evaluated scale: ctl 1 ['LeftHand(1.5, 1.5, 1.5)']; other 15 ['Ctrl_Thumb1_Left(1.5, 1.5, 1.5)', 'Ctrl_Thumb2_Left(1.5, 1.5, 1.5)', 'Ctrl_Thumb3_Left(1.5, 1.5, 1.5)']; solver model vs rig 0.0 mm (LeftHandRing1) 0.0 deg (Hips); status text ''
+MT| ok   SC: hand x1.5: solver skeleton agrees with the rig after the scale (0.0 mm at LeftHandRing1, 0.0 deg at Hips)
+MT| info SC: mixamo_male hand x1.5 THE RULE: own size x1.50, children's size {'LeftHandThumb1': 1.0, 'LeftHandIndex1': 1.0, 'LeftHandMiddle1': 1.0, 'LeftHandRing1': 1.0, 'LeftHandPinky1': 1.0}, status ''
+MT| ok   SC: hand x1.5 rule: the segment is x1.50 and the children keep their size ({'LeftHandThumb1': 1.0, 'LeftHandIndex1': 1.0, 'LeftHandMiddle1': 1.0, 'LeftHandRing1': 1.0, 'LeftHandPinky1': 1.0})
+MT| info SC: mixamo_male a_hand: pressed True, pointer miss 1 px, moved 150 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (a) hand drag: pointer miss 1 px (unscaled 0), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male b_rot: pressed True, pointer miss 13 px, moved 0 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightHandPinky3) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (b) Ctrl-rotate hand: dot stays (0 mm), no red line, model agrees 0.0 mm
+MT| info SC: mixamo_male c_hips_pinhand: pressed True, pointer miss 0 px, moved 103 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3.tip) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (c) hips drag with the hand pinned: pin off by 0.01 mm, hips moved 103 mm, no red line, model 0.0 mm
+MT| info SC: mixamo_male d_tip: pressed True, pointer miss 0 px, moved 39 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (RightToeBase.tip) 0.0 deg (Hips), red line [] hand x1.5
+MT| ok   SC: hand x1.5 (d) fingertip drag: moved 39 mm, miss 0 px, no red line, model 0.0 mm
+MT| ok   SC: hand x1.5 (f) Backspace over the scaled part takes the size back (evaluated scale left: none)
+MT| info SC: mixamo_male hand x1.5 (f) Backspace over the part: control scale now (1.0, 1.0, 1.0), evaluated scale none, model 0.0 mm; status 'mixamorig:LeftHand is back to its rest turn'
+MT| info SC: mixamo_male hand x1.5 (g) Ctrl+Z x8: the scale was back at some step: True, evaluated scale at the end none, worst solver-vs-rig 0.0 mm
+MT| ok   SC: hand x1.5 (g) Ctrl+Z through all of it: the solver model agrees with the rig after every step (worst 0.0 mm), scale back and gone again after 6 undos
+MT| info SC: mixamo_male negative control (children not compensated): thigh x2 gives children {'LeftLeg': 2.0}
+MT| ok   SC: negative control: without the compensation the shin grows with the thigh on this rig ({'LeftLeg': 2.0}), so the rule check can see it
+MT| info SC: === mixamo_male: scale bounds, forearm
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.10, solver skeleton vs rig 183.4 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.45, solver skeleton vs rig 22.9 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x0.55, solver skeleton vs rig 0.0 mm at LeftHandMiddle2
+MT| info SC: bounds, clip (0.5, 2.0): forearm x1.90, solver skeleton vs rig 0.0 mm at LeftHandPinky3
+MT| info SC: bounds, clip (0.5, 2.0): forearm x2.10, solver skeleton vs rig 45.9 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| info SC: bounds, clip (0.5, 2.0): forearm x8.00, solver skeleton vs rig 2751.7 mm at LeftHandMiddle3.tip (old limits: expected off outside 0.5 .. 2)
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.10, solver skeleton vs rig 0.0 mm at LeftHandThumb3
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.45, solver skeleton vs rig 0.0 mm at LeftHandMiddle1
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x0.55, solver skeleton vs rig 0.0 mm at LeftHandMiddle2
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x1.90, solver skeleton vs rig 0.0 mm at LeftHandPinky3
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x2.10, solver skeleton vs rig 0.0 mm at LeftHandIndex3.tip
+MT| ok   SC: bounds, clip (0.05, 20.0): forearm x8.00, solver skeleton vs rig 0.0 mm at LeftHandMiddle3.tip
+MT| info SC: === mixamo_male: pins on both feet, scale thigh 1.5, drag hips
+MT| info SC: mixamo_male e_base: pressed True, pointer miss 11 px, moved 69 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandPinky3) 0.0 deg (Hips), red line [] no scale, feet pinned
+MT| info SC: mixamo_male thigh x1.5 with feet pinned: pinned feet moved by the scale [183.1, 0.0] mm (the pin is a place in space: a scale moves the foot bone, the pin is re-captured at the next press)
+MT| info SC: mixamo_male e_hips_pinfeet: pressed True, pointer miss 26 px, moved 68 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (LeftHandIndex3) 0.0 deg (Hips), red line [] feet pinned, thigh scaled
+MT| ok   SC: (e) both feet pinned, thigh scaled: hips drag, pin error [0.01, 0.0] mm, no red line, model 0.0 mm
+MT| info SC: === mixamo_male: Mirror on, scale forearm 1.5, drag hand
+MT| info SC: mixamo_male mirror on, forearm_L x1.5: control scales L (1.5, 1.5, 1.5) R (1.5, 1.5, 1.5); evaluated scale: ctl 1 ['LeftForeArm(1.5, 1.5, 1.5)']; deform 1 ['RightForeArm(1.5, 1.5, 1.5)']; model 0.0 mm (RightHandThumb3.tip)
+MT| ok   SC: (h) Mirror on: the partner forearm mixamorig:RightForeArm is scaled too (size x1.50), its children keep their size [1.0]
+MT| info SC: mixamo_male h_mirror: pressed True, pointer miss 0 px, moved 148 mm, solver dots vs bones during the drag 0.0 mm, model vs rig after: 0.0 mm (HeadTop_End) 0.0 deg (Hips), red line [] mirror on
+MT| ok   SC: (h) Mirror on, forearm scaled: hand drag, no red line, model 0.0 mm
+MT| info SC: === mixamo_male: Alt + right button on the forearm is Bend, not Scale
+MT| ok   SC: Alt + right button on the forearm: not a Scale drag (drag = none: nothing to bend here, mode MOVE)
+MT| ok   SC: Alt + right button drag left the forearm scale alone ((1.0, 1.0, 1.0) -> (1.0, 1.0, 1.0))
+MT| mixamo_male SC result 44 ok, 0 failed
+MT| mixamo_male: 0 face and finger controls, 297 ms, 66 body joints, bendy None, limb mixamorig:Spine, jaw None
+MT| skip bend: no bendy bone with skin
+MT| ok   Alt + right button over mixamorig:Spine scaled [('mixamorig:Spine', (1.27, 1.27, 1.27)), ('mixamorig:Spine1', (0.78, 0.78, 0.78))] (rig locks its scale: False), its end moved 39 mm, mode back to MOVE
+MT| ok   Ctrl+Z takes the scale back
+MT| ok   Scale mode, left drag on the body scales [('mixamorig:Spine', (1.23, 1.23, 1.23)), ('mixamorig:Spine1', (0.81, 0.81, 0.81))] and never pulls (end moved 33 mm)
+MT| mixamo_male result 3 ok, 0 failed
+MT| L start look checks on mixamo_male: jaw None, finger tip None, bendy None, limb mixamorig:Spine
+MT| L ok   body: style shows (lit: True)
+MT| L ok   badge sidebar open: right 1027 top 741 nav 86 inside the view (width 1247, height 793)
+MT| L ok   badge lit under Ctrl (mode ROTATE)
+MT| L ok   badge sidebar closed: right 1247 top 741 nav 86 inside the view (width 1247, height 793)
+MT| L ok   level set by script with nothing under the mouse: gizmo up (slider (0, 0, 'Level') share 0.3)
+MT| mixamo_male look result 8 ok, 0 failed (cumulative with the marry checks)
+MT| ok   M: M12: Puppet Options replaces Pose Options in the header while the tool is active (draw wrapped True, tool active True, original kept True)
+MT| info M: M13: the warm-up text (Building Puppet) is only visible during the scan: not machine-checked (V611 R: the old grep of the source file was no behaviour check)
+MT| info M: tool shelf width 132
+MT| ok   M: M15: the shelf panel polls true with the Puppet tool active and drew with column counts [2, 3, 4] (real shelf 132 px)
+MT| ok   M: M14: Full Body sets the level to the top (level 100)
+MT| ok   M: M14: moving the level below the top releases Full Body (body False)
+MT| ok   M: M14: level at the top turns Full Body on (body True)
+MT| ok   M: M14: Full Body off goes back to the automatic level (body False, level 50)
+MT| info M: M18: the right-click menu (Level and Elastic at the top) is judged on the screenshot M_*_rightclick_menu.png (V611 R: the old check read the source text)
+MT| ok   M: finger hinge limits are one-sided: 28 finger hinges, example mixamorig:LeftHandThumb2 (lo -0.36 hi 2.26), two-sided: []
+MT| info M: 2 finger joints are ball joints (no one-sided hinge limit, e.g. ['mixamorig:LeftHandThumb1', 'mixamorig:RightHandThumb1']): the plain-skeleton maps (Mixamo) do not make hinges of them
+MT| ok   M: fingertip pulled towards the back of the hand by 0.2 body heights: finger hinge angles -0.25 .. 0.02 rad, excess over the limits 0.000 / 0.000 rad (<= 0.05)
+MT| ok   M: fingertip pulled towards the palm side by 0.2 body heights: finger hinge angles -0.00 .. 0.19 rad, excess over the limits 0.000 / 0.000 rad (<= 0.05)
+MT| ok   M: after the finger pull and the header Reset every control is at rest (largest offset 0.00000) and the solver memory is cleared (mem None); the tip pull moved 465 mm
+MT| ok   M: the body drag after Reset equals the one from a fresh start: hand moved 199.9 vs 198.8 mm, difference 1.07 mm, hips 1.1 mm apart
+MT| mixamo_male merge result 11 ok, 0 failed
+MT| ok   P: P2: no mode glyph at the pointer (look.draw_extras draws no hover glyph, drag_line / drag_end no glyph)
+MT| ok   P: P4: shelf panel category 'Tools' label 'Puppet'
+MT| ok   P: P5: the Puppet tool is a group of one directly after the pose tools group (pose group at [11], puppet at [12])
+MT| ok   P: P5: the tool icon file exists (code/icons_dat/puppet_pose.dat)
+MT| ok   P: P1 (mixamorig:Hips): the Full Body button sets the level to the top (body True, level 100)
+MT| ok   P: P1 (mixamorig:Hips): Ctrl + wheel down leaves Full Body and steps the level below the top (body False, level 80)
+MT| ok   P: P1 (mixamorig:Hips): Ctrl + wheel up reaches the top and turns Full Body on again after 1 notches (body True, level 100)
+MT| ok   P: P1 (mixamorig:Hips): the header slider below the top releases Full Body (body False)
+MT| ok   P: P1 (mixamorig:Hips): the button toggles it off again (body False)
+MT| ok   P: R-B1 (mixamorig:Hips): Page Down leaves Full Body (body False, level 80)
+MT| ok   P: R-B1 (mixamorig:Hips): Home leaves Full Body for the automatic level (body False)
+MT| ok   P: R-B1 (mixamorig:Hips): reaching the top by wheel shows the state: gizmo (0, 0, 'Full body'), message 'Full Body on  (Ctrl + wheel down or Page Down leaves it)'
+MT| ok   P: P1 (mixamorig:Hips): Auto level never switches Full Body on by itself (body False, level 50)
+MT| ok   P: P1 (mixamorig:Spine): the Full Body button sets the level to the top (body True, level 100)
+MT| ok   P: P1 (mixamorig:Spine): Ctrl + wheel down leaves Full Body and steps the level below the top (body False, level 80)
+MT| ok   P: P1 (mixamorig:Spine): Ctrl + wheel up reaches the top and turns Full Body on again after 1 notches (body True, level 100)
+MT| ok   P: P1 (mixamorig:Spine): the header slider below the top releases Full Body (body False)
+MT| ok   P: P1 (mixamorig:Spine): the button toggles it off again (body False)
+MT| ok   P: R-B1 (mixamorig:Spine): Page Down leaves Full Body (body False, level 80)
+MT| ok   P: R-B1 (mixamorig:Spine): Home leaves Full Body for the automatic level (body False)
+MT| ok   P: R-B1 (mixamorig:Spine): reaching the top by wheel shows the state: gizmo (0, 0, 'Full body'), message 'Full Body on  (Ctrl + wheel down or Page Down leaves it)'
+MT| ok   P: P1 (mixamorig:Spine): Auto level never switches Full Body on by itself (body False, level 50)
+MT| ok   P: P6: menu names short (Pin Location, Pin Rotation, Lock Stop, Lock Rotation, Lock Joint, Clear Joint, Clear All)
+MT| ok   P: P7: composed icons loaded {'PIN_LOC': 2563, 'PIN_ROT': 2564, 'LOCK_STOP': 2565, 'LOCK_ROT': 2566, 'LOCK_JOINT': 2567}
+MT| info P: no control under the mouse at the hover point: Bone Colors shot taken without a control (nothing to check)
+MT| ok   P: R-S13: no icon image data in the file ([])
+MT| ok   P: R-S10: Smooth over the hips with the foot pinned: the pinned foot moved 0.00 mm (<= 1.0), the stroke did not crash (dead None)
+MT| mixamo_male polish result 26 ok, 0 failed
+MT| C slice start mixamo_male
+MT| ok   C: header has no Show Control (props ['facegrab_fine', 'facegrab_level', 'facegrab_body', 'puppet_elastic'])
+MT| ok   C: header has the Elastic slider and the Puppet Options popover: props ['facegrab_fine', 'facegrab_level', 'facegrab_body', 'puppet_elastic'] popovers ['VIEW3D_PT_puppet_options']
+MT| ok   C: the Smooth mode exists in the mode enum
+MT| ok   C: the overlay panel has Show Control: ['facegrab_style', 'facegrab_tight', 'facegrab_opacity', 'facegrab_show_control', 'puppet_bone_colors', 'facegrab_nearby', 'facegrab_near_radius']
+MT| ok   C: plain hover A mixamorig:Spine then B mixamorig:LeftShoulder (reference)
+MT| ok   C: Alt held, nothing pressed: hover follows A -> B -> A (mixamorig:Spine mixamorig:LeftShoulder mixamorig:Spine)
+MT| ok   C: Ctrl held, nothing pressed: hover follows A -> B -> A (mixamorig:Spine mixamorig:LeftShoulder mixamorig:Spine)
+MT| ok   C: Shift held, nothing pressed: hover follows A -> B -> A (mixamorig:Spine mixamorig:LeftShoulder mixamorig:Spine)
+MT| ok   C: Ctrl + right drag after moving over to mixamorig:LeftShoulder scaled that bone (['mixamorig:LeftShoulder', 'mixamorig:LeftArm'] scaled, rig locks scale: False)
+MT| ok   C: Ctrl+Z took the scale back
+MT| C skip face parts: no jaw
+MT| C skip Backspace on a bendy bone: no bendy bone with skin
+MT| ok   C: body pull moved something: 11 controls off rest
+MT| ok   C: posed: 11 controls off rest
+MT| ok   C: header Reset {'FINISHED'}: the whole character is at rest (left off rest: [])
+MT| ok   C: one Ctrl+Z brings the whole posed state back (differing bones: [])
+MT| C skip Smooth: no jaw or limb
+MT| ok   C: Smooth mode (no key held), stroke over mixamorig:Spine: its control relaxes 0.860 -> 0.736
+MT| ok   C: the Level slider stamps the overlay's slider_t (0.30 s ago), so the level gizmo shows
+MT| ok   C: Options popover opened by call_panel and drew (look at the picture)
+MT| mixamo_male slice C result 17 ok, 0 failed
+MT| info mixamo_male chains and mechanism per node (CURVE = own curve props, HANDLE / TWEAK = control bone): {}
+MT| info mixamo_male saturating curve ends (True = the shift does not grow with the value): {}
+MT| skip: no bendy chain with skin on mixamo_male
+MT| F slice start mixamo_male (scan ready after 0 ticks)
+MT| F skip: no bendy chain with skin on mixamo_male
+MT| F info mixamo_male G3 skipped: no head joint or no face controls on this rig
+MT| F info mixamo_male tool on: Simplify/subdivision/GPU-sub-off (True, 0, True), 52 control-rig constraints muted, user had (False, 6, False)
+MT| F ok   mixamo_male another tool ends the Puppet tool (running False after 1 ticks): Simplify False / subdivision 6 / GPU subdivision False as the user had (False 6 False), 0 constraints muted (was 52), icon images [], draw handlers removed True
+MT| F ok   mixamo_male with another tool nothing is offered or lit (candidates 0)
+MT| F ok   mixamo_male choosing the Puppet tool again starts it (running True, ready True after 1 ticks), settings are the tool's again (True, 0, True), 52 constraints muted (was 52 before)
+MT| F ok   mixamo_male after the restart a drag of the mixamorig:Hips joint works: it moved 200 mm
+MT| mixamo_male F result 4 ok, 0 failed, 1 skipped
+MT| info U: mixamo_male: joints 66, hand mixamorig:RightHand, forearm mixamorig:RightForeArm, feet mixamorig:LeftFoot mixamorig:RightFoot, frame range 1-250
+MT| info U: shelf draw by recorder raised TypeError("'>' not supported between instances of 'function' and 'float'") (the screenshot shows it)
+MT| ok   U: U1 control: the recorder catches a removed option drawn by prop_menu_enum / props_enum / template_ID (['right_click', 'soft_limits', 'solver'])
+MT| ok   U: U1 the recorder saw every surface incl. Overlays > Puppet and the pie menu (['Overlays > Puppet', 'Puppet Options', 'context menu (empty space)', 'context menu (joint)', 'header', 'pie menu', 'sidebar panel'])
+MT| info U: SURFACE header                     props ['facegrab_body', 'facegrab_fine', 'facegrab_level', 'facegrab_mode', 'puppet_elastic'] | texts []
+MT| info U: SURFACE Puppet Options             props ['bake_on_leave', 'hide_bones', 'hold_blend', 'hold_tol_mm', 'puppet_hands', 'puppet_mirror', 'rotate_section', 'select_keyed', 'surface_drag', 'use_keyframe_insert_auto', 'use_mirror_x'] | texts ['Body', 'Keys and bake', 'Skin drag']
+MT| info U: SURFACE sidebar panel              props ['lock_joint', 'lock_rot', 'lock_stop', 'notes_open', 'pin_loc', 'pin_rot', 'release_blend'] | texts ['Research prototype', 'Gestures', 'Drag: move', 'Ctrl-drag: rotate', 'Alt-drag: twist', 'Ctrl + right drag: scale', 'Alt + right drag: bend', 'Shift-drag: smooth', 'Pins and locks (0)', 'Joint: Hips', 'Clear this joint', 'Clear all', 'puppet.reset_pose', 'Contacts and locks', 'Turn Auto key on, go to the frame where', 'a joint touches something and press P', 'over it; press P again at the frame', 'where it lets go. L / J / U lock a joint', 'over time the same way.', 'No contacts yet: nothing to hold', 'Bake holds to the rig', 'Keys over a 
+MT| info U: SURFACE context menu (joint)       props ['facegrab_level', 'puppet_elastic'] | texts ['Pin Location', 'Pin Rotation', 'Lock Stop', 'Lock Rotation', 'Lock Joint', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)', 'Clear Joint', 'Clear All']
+MT| info U: SURFACE context menu (empty space) props ['facegrab_level', 'puppet_elastic'] | texts ['Clear All', 'Remove All Contacts (0)  (none in the rig)']
+MT| info U: SURFACE Overlays > Puppet          props ['facegrab_near_radius', 'facegrab_nearby', 'facegrab_opacity', 'facegrab_show_control', 'facegrab_style', 'facegrab_tight', 'puppet_bone_colors'] | texts []
+MT| info U: SURFACE pie menu                   props [] | texts ['Pin Location', 'Pin Rotation', 'Clear Joint', 'Clear All', 'Lock Joint', 'Lock Stop', 'Lock Rotation', 'Key Contact Location', 'Key Contact Rotation', 'End Contact  (no contact holds it on frame 1)', 'Remove Contact  (no contact on frame 1)', 'Remove Joint Contacts  (none on this joint)', 'Remove All Contacts (0)  (none in the rig)']
+MT| ok   U: U1 header draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Puppet Options draws none of the removed options (props [], texts [])
+MT| ok   U: U1 sidebar panel draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (joint) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 context menu (empty space) draws none of the removed options (props [], texts [])
+MT| ok   U: U1 Overlays > Puppet draws none of the removed options (props [], texts [])
+MT| ok   U: U1 pie menu draws none of the removed options (props [], texts [])
+MT| ok   U: U1 the sidebar panel repeats nothing Puppet Options shows (common props: [])
+MT| ok   U: U1 the sidebar contacts box has Release Blend, Puppet Options has hold tolerance and blend (bake section)
+MT| info U: U1 internal defaults kept: soft_limits 0.50 solver PUPPET carry rigid budget 35 ms cap 250 ms vertex_budget 60000 right_click MENU
+MT| info U: U2 skipped on this rig: no face control to hover
+MT| info U: G1 plain move drag: started True, hand moved 235.2 mm
+MT| info U: G1 Shift pressed after the press: started True, hand moved 59.1 mm
+MT| ok   U: G1 Shift = Fine on a body move drag: the hand moves 0.25 of the plain drag (face drags use 0.25)
+MT| info U: G1 mid-drag toggle: per-move hand steps mm [39.5, 39.3, 39.2, 39.2, 9.7, 9.8, 9.8, 9.8, 38.9, 39.0, 39.0, 39.0]
+MT| ok   U: G1 Shift pressed and released mid-drag: no jump (step at the toggles 38.9 mm, plain steps 39.3, fine steps 9.8, after 39.0)
+MT| info U: G1 Ctrl rotate: press 50 px from the pivot, drag (5, -3) px; plain: largest turn 7.7 deg (mixamorig:RightArm), forearm control 0.6 deg; Fine: 2.0 deg (mixamorig:RightArm), forearm 0.2 deg
+MT| ok   U: G1 Ctrl rotate turns something (plain 7.7 deg, control mixamorig:RightArm): fails when the drag does nothing
+MT| ok   U: G1 Shift = Fine on Ctrl rotate: 0.25 of the plain response (0.25 +- 0.08; plain 7.7 deg, fine 2.0 deg)
+MT| info U: G1 Ctrl rotate: the forearm control turned only 0.6 deg here: the solver gives the turn to (mixamorig:RightArm): the elbow is a hinge (map kind 'hinge') whose axis is not the view axis here, so the arm chain absorbs it; the same drag gives the same numbers on v6_11_merged_base (not a regression)
+MT| info U: G1 Alt twist: press 50 px from the pivot, drag (5, -3) px; plain: largest turn 7.9 deg (mixamorig:RightArm), forearm control 0.3 deg; Fine: 2.1 deg (mixamorig:RightArm), forearm 0.0 deg
+MT| ok   U: G1 Alt twist turns something (plain 7.9 deg, control mixamorig:RightArm): fails when the drag does nothing
+MT| ok   U: G1 Shift = Fine on Alt twist: 0.27 of the plain response (0.25 +- 0.08; plain 7.9 deg, fine 2.1 deg)
+MT| info U: G1 Alt twist: the forearm control turned only 0.3 deg here: the solver gives the turn to (mixamorig:RightArm): the elbow is a hinge (map kind 'hinge') whose axis is not the view axis here, so the arm chain absorbs it; the same drag gives the same numbers on v6_11_merged_base (not a regression)
+MT| info U: G1 dead zone: leaves it after 18 raw px plain, 2 raw px with Shift (press 4 / 4 px from the pivot; dead radius on the plane 0.051252901554107666 / 0.012813225388526917)
+MT| ok   U: G1 the Ctrl / Alt dead zone does not grow with Fine: the sweep starts after 2 raw px with Shift against 18 plain (needs <= 1.6 x; it was 4 x)
+MT| info U: G2 at idle the simulated plain wheel changes the view distance 3.334 -> 2.779 (navigation reachable by a simulated wheel: True)
+MT| info U: G2 body drag: started True; view distance 3.334 -> 2.779 after a plain wheel; soft_limits 0.50 -> 0.50; level 20 -> 20; drag alive after wheel True / True
+MT| info U: G2 Soft limits 0.50 -> 0.50 (the wheel code that set it is gone, so this is information, not a check)
+MT| ok   U: G2 body drag: the plain wheel is navigation, not swallowed: the view distance changed 3.334 -> 2.779
+MT| ok   U: G2 body drag: Ctrl + wheel mid-drag does nothing (level 20 -> 20), the VIEW did not change (same) and the drag goes on
+MT| ok   U: G4 Esc during a body drag cancels it (hand 162 mm off during the drag, 0.00 mm after Esc; drag running False; tool running True)
+MT| ok   U: G4 Esc at idle: the tool keeps running (running True, header still draws 10 props, hover still answers True, tool active True)
+MT| info U: G5 Ctrl + wheel down from Full Body: set_level calls [0.8], level now 80, Full Body False
+MT| ok   U: G5 leaving Full Body by the wheel writes the level once (1 call)
+MT| ok   U: G3 right click over empty space opens the tool's popup menu without a joint (popups drawn for no joint: 1 of 1, Blender's own context menus drawn: []; status 'Menu: no joint')
+MT| ok   U: G3 control: with the tool's menu operator switched off the same click draws no tool popup (0 drawn): the check above can fail
+MT| info U: K1 face part skipped: this rig has no face control
+MT| info U: K1 bend part skipped (no bendy bone or it already has keys)
+MT| info U: K3 contact on mixamorig:LeftFoot: [('mixamorig:LeftFoot', 1, 9, 8)]; lift drag started True
+MT| info U: K3 Release Blend 0: per-frame travel of mixamorig:LeftFoot mm: {2: 0.0, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 316.3, 10: 0.0, 11: 0.0, 12: 0.0, 13: 0.0, 14: 0.0, 15: 0.0}
+MT| info U: K3 Release Blend 3: per-frame travel of mixamorig:LeftFoot mm: {2: 0.0, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 316.3, 10: 0.0, 11: 0.0, 12: 0.0, 13: 0.0, 14: 0.0, 15: 0.0}
+MT| ok   U: K3 the foot lifted by the animator on the off frame (their own key) keeps that key with Release Blend 3: the jump is 316.3 mm with 3 and 316.3 mm with 0 (B2: a key frame keeps the pose the animator made; the blend of a control ends at its first key; the blend itself is checked in v611k_test.py); hold within the contact 0.008 mm
+MT| ok   U: K3 frames outside the release window are as with a cut (frame 14 travel 0.0 mm against 0.0 mm)
+MT| ok   U: K4 contact range label after the contact ended, not hovered: drawn False (texts [])
+MT| ok   U: K4 contact range label after the contact ended, hovered: drawn True (texts ['1-8'])
+MT| ok   U: K4 contact range label inside the range: drawn True (texts ['1-8'])
+MT| info U: K2 P on mixamorig:RightFoot: whole pose (old switch) keyed 531 channels on 53 bones; chain only (new) 41 channels on 4 bones: ['mixamorig:Hips', 'mixamorig:RightFoot', 'mixamorig:RightLeg', 'mixamorig:RightUpLeg']
+MT| ok   U: K2 P keys far fewer channels than the whole pose (41 against 531) and no finger bone when a foot is pinned []
+MT| mixamo_male U result 31 ok, 0 failed
+MT| ok   P: R-S1: a forced error in the modal ends the tool cleanly (dead True, running False, error stored True)
+MT| ok   P: R-S1: Reset and Auto on the dead tool do not raise
+MT| ok   P: R-S1: Restart starts the tool again (ready True, dead None)
+MT| mixamo_male error-handling result 3 ok, 0 failed

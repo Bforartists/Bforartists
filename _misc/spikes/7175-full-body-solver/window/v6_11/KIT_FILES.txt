@@ -1,0 +1,127 @@
+KIT FILES of window v6.11 (this folder). Sizes in bytes. The file list of KIT_FILES.txt itself is not counted.
+Code files in code/ are the window tool and its tests; code/solver/ is the body solver; code/maps/ the two Rigify maps the window loads; maps/ the maps the launcher loads.
+Launchers and runners at the top level.
+
+  5639  NOT_INCLUDED.md
+ 16104  README.md
+143306  SPEC_puppet_pose_v6_11.md
+ 13277  TRY_ME.md
+   671  anim.sh
+   465  h.sh
+   649  k.sh
+   457  l.sh
+ 16410  launch_user_window.ps1
+  2056  make_tube_arm.py
+   667  t.sh
+   598  t_re.sh
+   531  t_x.sh
+  2493  try.ps1
+   526  tsc.sh
+   511  u.sh
+ 37879  code/anim_test.py
+ 24621  code/automap.py
+ 36085  code/bend2.py
+ 24462  code/bend_test.py
+ 15886  code/c_input.py
+ 24509  code/c_input_test.py
+  7415  code/c_panels.py
+ 37266  code/f_test.py
+ 32163  code/face_bridge.py
+ 75779  code/face_grab.py
+ 14484  code/hand_bend.py
+ 60776  code/icons_dat/puppet_pose.dat
+  2559  code/k_vanilla.py
+  8090  code/launch_user.py
+ 29529  code/look.py
+ 14790  code/look_test.py
+ 14801  code/m_test.py
+ 13881  code/maps/rigify__biped_light.json
+ 14385  code/maps/rigify__biped_light__readorg.json
+ 11909  code/marry_test.py
+ 16189  code/p_test.py
+134522  code/puppet.py
+ 87125  code/puppet_v57.py
+ 44025  code/puppet_v60.py
+ 32426  code/puppet_v60_build.py
+ 15933  code/puppet_v60_ik.py
+ 36517  code/puppet_v60_layer.py
+ 39519  code/puppet_v61_live.py
+ 18637  code/puppet_v62_edit.py
+217061  code/puppet_window.py
+ 17133  code/r2_test.py
+ 12996  code/re_cache.py
+ 25541  code/re_test.py
+  7302  code/s7_diag.py
+  7951  code/safe_exit.py
+  3263  code/scale_sync.py
+ 31117  code/scale_test.py
+  1546  code/solver/ORIGIN.txt
+ 10545  code/solver/skel_gen.py
+ 28625  code/solver/solve_gen.py
+ 50879  code/solver/solve_priority.py
+121836  code/solver/solve_puppet.py
+  8972  code/v611_gestures.py
+  6936  code/v611_keys.py
+  8842  code/v611_release.py
+ 13739  code/v611a_hands.py
+  5990  code/v611a_mirror.py
+  4231  code/v611a_plain.py
+  4338  code/v611a_props.py
+ 38640  code/v611a_test.py
+ 29223  code/v611h_test.py
+ 27798  code/v611i_test.py
+ 40759  code/v611k_test.py
+ 11633  code/v611l_test.py
+  5339  code/v611s_util.py
+ 53590  code/v611u_test.py
+  9086  code/window_setup.py
+   332  maps/launch_tube_arm.json
+ 14383  maps/map_biped_heavy.json
+ 14383  maps/map_biped_light.json
+ 14407  maps/map_body_female.json
+ 14409  maps/map_body_female_real.json
+ 14403  maps/map_body_male.json
+ 14405  maps/map_body_male_real.json
+330874  pictures/01_idle_header_and_sidebar.png
+411941  pictures/02_hover_crisp_with_outline.png
+413740  pictures/03_hover_soft.png
+447934  pictures/04_scale_drag_forearm.png
+421281  pictures/05_bend_drag.png
+426002  pictures/06_full_body_level.png
+342730  pictures/07_right_click_menu.png
+292147  pictures/08_puppet_options_popover.png
+ 13591  results/anim_body_male_AB.txt
+  8361  results/anim_mixamo_male_A.txt
+ 30486  results/h_body_male.txt
+  1688  results/k_body_male_HF.txt
+  6994  results/k_body_male_REL.txt
+  4311  results/k_body_male_S4_KEYS.txt
+  7469  results/k_mixamo_male_REL.txt
+  5260  results/k_mixamo_male_S4_KEYS.txt
+  3077  results/l_body_male.txt
+ 69610  results/t_biped_heavy.txt
+ 58556  results/t_biped_light.txt
+ 74278  results/t_body_female.txt
+ 76019  results/t_body_female_real.txt
+ 74277  results/t_body_male.txt
+ 75015  results/t_body_male_real.txt
+ 34346  results/t_mixamo_light.txt
+ 42799  results/t_mixamo_male.txt
+  7559  results/t_re_body_male.txt
+ 28066  results/t_tube_arm.txt
+  4116  results/t_x_body_female_real.txt
+  4001  results/t_x_mixamo_male.txt
+ 16530  results/tsc_biped_heavy.txt
+ 14716  results/tsc_biped_light.txt
+ 17109  results/tsc_body_male.txt
+ 15437  results/tsc_mixamo_male.txt
+  9763  results/u_biped_heavy.txt
+  9767  results/u_biped_light.txt
+ 10868  results/u_body_male.txt
+  9575  results/u_mixamo_light.txt
+ 22080  review/REVIEW.md
+ 22966  review/REVIEW_2.md
+ 26268  review/REVIEW_3.md
+
+120 files, 5913762 bytes (5.91 MB), not counting KIT_FILES.txt
+ 26133  review/REVIEW_4.md

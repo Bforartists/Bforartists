@@ -1,0 +1,21 @@
+MT| info K: body_male: 67 joints, feet foot_L foot_R, hand hand_R, parts ['S4', 'KEYS']
+MT| info K: S4 foot pin foot_L OFF press at frame 16 (contacts [('foot_L', 5, None, 48)]), narrow keying: 5 bones keyed ['foot_fk.L', 'shin_fk.L', 'spine_fk', 'thigh_fk.L', 'toe_fk.L']; tool OFF: pinned joint 0.00 mm from the pose seen, rest of the body worst 0.00 mm (hips)
+MT| info K: S4 foot pin foot_L OFF press at frame 16 (contacts [('foot_L', 5, None, 48)]), nofix keying: 4 bones keyed ['foot_fk.L', 'shin_fk.L', 'spine_fk', 'thigh_fk.L']; tool OFF: pinned joint 0.00 mm from the pose seen, rest of the body worst 0.10 mm (toe_end_L)
+MT| info K: S4 foot pin foot_L OFF press at frame 16 (contacts [('foot_L', 5, None, 48)]), whole keying: 53 bones keyed ['f_index.01.L', 'f_index.01.R', 'f_index.02.L', 'f_index.02.R', 'f_index.03.L', 'f_index.03.R', 'f_middle.01.L', 'f_middle.01.R', 'f_middle.02.L', 'f_middle.02.R', 'f_middle.03.L', 'f_middle.03.R', 'f_pinky.01.L', 'f_pinky.01.R']; tool OFF: pinned joint 0.00 mm from the pose seen, rest of the body worst 0.00 mm (hips)
+MT| info K: S4 hand pin hand_R OFF press at frame 16 (contacts [('hand_R', 5, None, 48)]), narrow keying: 22 bones keyed ['f_index.01.R', 'f_index.02.R', 'f_middle.01.R', 'f_middle.02.R', 'f_middle.03.R', 'f_pinky.01.R', 'f_pinky.02.R', 'f_ring.01.R', 'f_ring.02.R', 'forearm_fk.R', 'hand_fk.R', 'head', 'neck', 'shoulder.R']; tool OFF: pinned joint 0.00 mm from the pose seen, rest of the body worst 0.00 mm (hips)
+MT| info K: S4 hand pin hand_R OFF press at frame 16 (contacts [('hand_R', 5, None, 48)]), nofix keying: 9 bones keyed ['forearm_fk.R', 'hand_fk.R', 'shoulder.R', 'spine_fk', 'spine_fk.001', 'spine_fk.002', 'spine_fk.003', 'torso', 'upper_arm_fk.R']; tool OFF: pinned joint 0.00 mm from the pose seen, rest of the body worst 8.67 mm (head_end)
+MT| info K: S4 hand pin hand_R OFF press at frame 16 (contacts [('hand_R', 5, None, 48)]), whole keying: 53 bones keyed ['f_index.01.L', 'f_index.01.R', 'f_index.02.L', 'f_index.02.R', 'f_index.03.L', 'f_index.03.R', 'f_middle.01.L', 'f_middle.01.R', 'f_middle.02.L', 'f_middle.02.R', 'f_middle.03.L', 'f_middle.03.R', 'f_pinky.01.L', 'f_pinky.01.R']; tool OFF: pinned joint 0.00 mm from the pose seen, rest of the body worst 0.00 mm (hips)
+MT| ok   K: S4 foot pin: with the tool OFF the pinned joint is within 1.00 mm of the pose seen (narrow keys 0.00 mm, whole pose 0.00 mm: pass mark = whole pose + 1.0 mm)
+MT| ok   K: S4 foot pin: with the tool OFF the rest of the body is within 1.00 mm of the pose seen (narrow keys 0.00 mm at hips, whole pose 0.00 mm: pass mark = whole pose + 1.0 mm)
+MT| ok   K: S4 foot pin: the narrow key list has no deform / helper bone ([]); keys written: 5 bones narrow against 53 bones whole pose
+MT| ok   K: S4 hand pin: with the tool OFF the pinned joint is within 1.00 mm of the pose seen (narrow keys 0.00 mm, whole pose 0.00 mm: pass mark = whole pose + 1.0 mm)
+MT| ok   K: S4 hand pin: with the tool OFF the rest of the body is within 1.00 mm of the pose seen (narrow keys 0.00 mm at hips, whole pose 0.00 mm: pass mark = whole pose + 1.0 mm)
+MT| ok   K: S4 hand pin: the narrow key list has no deform / helper bone ([]); keys written: 22 bones narrow against 53 bones whole pose
+MT| ok   K: PROOF the check can fail: S4 hold check with the list of the path to the root only (the topology guess of v6.11 polish) fails with the fix switched off (per pin: {('foot', 'nofix'): (0.0, 0.1), ('hand', 'nofix'): (0.0, 8.67)})
+MT| ok   K: S10 Smooth / reset on a control that only changed its location: keys on the location channels only (['location']), hold key on frame 1 and key on 20
+MT| ok   K: PROOF the check can fail: S10 check fails with the fix switched off (paths keyed: ['location', 'rotation_euler', 'rotation_quaternion', 'scale'])
+MT| info K: S11 KeyBatch start on an action with 400 curves x 800 keys: new 0.4 ms, old scan 267.4 ms
+MT| ok   K: S11 KeyBatch start does not walk every key (new 0.4 ms against 267.4 ms of the old scan)
+MT| ok   K: S11 a key of another object sharing the action (frame -10) does not set the hold frame of this rig (hold frame 1, scene start 1)
+MT| ok   K: PROOF the check can fail: S11 slot check (the old scan) fails with the fix switched off (old hold frame -10)
+MT| body_male K result 12 ok, 0 failed
