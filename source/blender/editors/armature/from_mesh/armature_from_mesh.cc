@@ -303,9 +303,25 @@ static void write_weights(Object &ob, Span<BoneSpec> bones, const VertexWeights 
   for (const int b : bones.index_range()) {
     group_of_bone[b] = BKE_id_defgroup_name_index(&mesh.id, bones[b].name);
   }
+  /* BFA - review 9: only the bone groups are rewritten. Clearing the whole vertex wiped the user's
+   * own groups (masks, cloth pins, locked groups) with Smooth, Rigid, Separate Pieces and every
+   * failed Automatic run: Keep (0.7 everywhere) lost on 8,313 of 20,569 vertices of
+   * `qt_adventurer`, also after Remove. */
+  const int groups_num = BLI_listbase_count(BKE_object_defgroup_list(&ob));
+  Array<bool> is_bone_group(groups_num, false);
+  for (const int g : group_of_bone) {
+    if (g >= 0 && g < groups_num) {
+      is_bone_group[g] = true;
+    }
+  }
   MutableSpan<MDeformVert> dverts = mesh.deform_verts_for_write();
   for (const int i : IndexRange(mesh.verts_num)) {
-    BKE_defvert_clear(&dverts[i]);
+    MDeformVert &dv = dverts[i];
+    for (int k = dv.totweight - 1; k >= 0; k--) {
+      if (dv.dw[k].def_nr < groups_num && is_bone_group[dv.dw[k].def_nr]) {
+        BKE_defvert_remove_group(&dv, &dv.dw[k]);
+      }
+    }
     for (int k = 0; k < MAX_INFLUENCES; k++) {
       const int b = weights.bone[i][k];
       if (b >= 0 && group_of_bone[b] >= 0 && weights.weight[i][k] > 0.0f) {
