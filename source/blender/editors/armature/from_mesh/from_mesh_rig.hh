@@ -455,11 +455,12 @@ PieceBones make_bones(
     std::optional<float> ground_z,
     int piece_index,
     JointIds &joints,
-    /* BFA - hands round 2: box diagonal of the shape (0 = never split the stub). */
-    float size = 0.0f,
+    /* BFA - hands round 2: box diagonal of the shape (0 = never split the stub). Without a
+     * default: its only caller always passes the size (review 9, small item). */
+    float size,
     /* BFA - the root stub rework (#7373): share of a segment inside the mesh, 0..1. Asked only
-     * for a long stub; without it a long stub is a handle with the body hanging on it. */
-    FunctionRef<float(const float3 &, const float3 &)> segment_inside_share = {});
+     * for a long stub; an empty function counts as air (a handle with the body hanging on it). */
+    FunctionRef<float(const float3 &, const float3 &)> segment_inside_share);
 
 /** Share (nine samples) of the segment `a` to `b` that lies inside the mesh. */
 float segment_inside_share(const TriMeshRef &mesh,

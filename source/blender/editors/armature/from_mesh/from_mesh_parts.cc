@@ -141,6 +141,19 @@ constexpr float STRAY_CHAIN_REACH = 1.6f;
 constexpr float STRAY_HAND_SHARE = 0.7f;
 constexpr int STRAY_MIN_VERTICES = 3;
 
+/** BFA - reason codes of the two curl failures; they used to reuse 11 ("no palm axis"), which
+ * made the reason lists of the test runs ambiguous. 17 and 18 were free (16 is the last of the
+ * arm tests, 21 and up are the lone hand tests). */
+constexpr int REASON_CURL_FEW_VERTICES = 17;
+constexpr int REASON_CURL_NO_REACH = 18;
+/** BFA - a digit whose radius could not be measured carries this value (no vertex in the ring);
+ * the tests ask #radius_unset, not a bare 1e29. */
+constexpr float RADIUS_UNSET = 1e30f;
+static inline bool radius_unset(const float radius)
+{
+  return radius > 0.5f * RADIUS_UNSET;
+}
+
 /* BFA - hands round 2 (#7373): cartoon and curled hands. All numbers below were measured on the
  * arm candidates of the 281 test units (reasons and shape numbers of every try); the units named
  * are those that set the limit. */
@@ -681,7 +694,7 @@ static bool analyse_patch(const Patch &patch,
         }
       }
       if (cnt < 3) {
-        g.radius = 1e30f;
+        g.radius = RADIUS_UNSET;
         continue;
       }
       const float3 c = float3(sum / double(cnt));
@@ -695,7 +708,7 @@ static bool analyse_patch(const Patch &patch,
     }
     for (int i = digits.size() - 1; i >= 0; i--) {
       const Digit &g = digits[i];
-      if (g.radius > 1e29f || g.length / std::max(g.radius, 1e-9f) < DIGIT_MIN_ASPECT) {
+      if (radius_unset(g.radius) || g.length / std::max(g.radius, 1e-9f) < DIGIT_MIN_ASPECT) {
         is_digit[g.branch] = 0;
         if (g.branch == root) {
           is_digit[g.branch] = 1; /* the oldest branch stays the base of the tree */
@@ -788,7 +801,7 @@ static bool analyse_patch(const Patch &patch,
     const Ring mid = ring_at(
         patch, tree, d, blk.birth - 0.75f * blk.length, blk.birth - 0.25f * blk.length);
     const float thm_aspect = thm.length / std::max(thm.radius, 1e-9f);
-    if (mid.count >= 3 && thm.radius < 1e29f && thm_aspect >= MITTEN_THUMB_ASPECT_MIN &&
+    if (mid.count >= 3 && !radius_unset(thm.radius) && thm_aspect >= MITTEN_THUMB_ASPECT_MIN &&
         thm_aspect <= MITTEN_THUMB_ASPECT_MAX && mid.radius >= MITTEN_RADIUS_RATIO * thm.radius &&
         thm.length <= MITTEN_THUMB_LENGTH_SHARE * blk.length &&
         blk.length <= MITTEN_BLOCK_SHARE * dmax)
@@ -1152,14 +1165,14 @@ static bool analyse_patch(const Patch &patch,
         }
       }
       if (along_axis.size() < 6) {
-        r_reason = 11;
+        r_reason = REASON_CURL_FEW_VERTICES;
         return false;
       }
       std::sort(along_axis.begin(), along_axis.end());
       std::sort(across.begin(), across.end());
       const float reach_90 = along_axis[int(0.90f * float(along_axis.size() - 1))];
       if (!(reach_90 > 0.0f)) {
-        r_reason = 11;
+        r_reason = REASON_CURL_NO_REACH;
         return false;
       }
       curl_reach = reach_90;

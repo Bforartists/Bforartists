@@ -434,7 +434,6 @@ static bool mirror_half(Graph &g,
                         const TriMeshRef &mesh,
                         const SurfaceBVH &bvh,
                         const float x0,
-                        const float tol,
                         Span<int> live,
                         Span<float> sd,
                         Span<int> side,
@@ -833,9 +832,7 @@ bool symmetrize_graph(Graph &g,
     for (const int H : {H_first, -H_first}) {
       SymmetryInfo attempt;
       Vector<int> unsupported;
-      if (mirror_half(
-              g, mesh, bvh, x0, tol, live, sd, side, H, pieces_before, unsupported, attempt))
-      {
+      if (mirror_half(g, mesh, bvh, x0, live, sd, side, H, pieces_before, unsupported, attempt)) {
         return true;
       }
       if (H == H_first && round == 0) {
