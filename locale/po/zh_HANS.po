@@ -185275,8 +185275,8 @@ msgid "No center line found in the selected meshes"
 msgstr "在选中的网格中未找到中心线"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "%s 有与新骨骼同名的顶点组（%s）。未做任何更改。"
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s 有与新骨骼同名的顶点组：%s。请重命名或删除这些组，或将权重设为“无”。未做任何更改。"
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -185455,3 +185455,91 @@ msgstr "网格生成骨架完成。骨骼：%d，%.1f s。部分选项没有生�
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
 msgstr "网格生成骨架完成。骨骼：%d，%.1f s。不对称，普通绑定，见信息编辑器"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s 有与新骨骼同名的顶点组：%s。另有 %d 个组。请重命名或删除这些组，或将权重设为“无”。未做任何更改。"
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "%s 中与新骨骼同名的顶点组将用作它们的权重：%s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "另有同名的组：%d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "先前绑定的残留已先行移除（网格：%d）"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "%s 已有“网格生成骨架”创建的骨架，已跳过"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "另外跳过的网格：%d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "所选网格的父级不同。绑定沿用了 %s 的父级"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "所选网格的父级不同。绑定没有父级"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "以绑定为父级的对象已解除父子关系并留在原位：%d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "绑定带有动画。其动作现已无用户，除非设置伪用户，否则不会保存"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s 的顶点坐标或变换含有无效数字或过大的值。请先修正。未做任何更改。"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s 有镜像修改器，但绑定不对称，因此镜像一侧无法跟随自己的骨骼。请先应用该修改器，以便绑定两侧"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s 有镜像修改器：骨架修改器已放在它之后，因此两侧都跟随各自的骨骼"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s 有镜像修改器，但顶点组已关闭。请开启，以便两侧都跟随各自的骨骼"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s 有数组修改器。副本只跟随原件的骨骼。请先应用该修改器，以便绑定副本"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "共用网格数据的对象共用一组权重，该权重是为其中第一个对象生成的（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s 与未选中的对象共用网格数据。它们会得到顶点组，但没有骨架"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s 有动画。绑定是按当前帧创建的，网格保留动画并跟随绑定"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s 有面，但其修改器没有留下可绑定的面。请检查修改器堆栈"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "有些骨骼没有权重，而它们的部件有顶点（骨骼：%d）。这是程序错误，请报告"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。缺少部分权重，详见信息编辑器"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s 有镜像修改器，镜像平面与绑定的不同。镜像副本只跟随原件的骨骼。请先应用该修改器，以便绑定两侧"

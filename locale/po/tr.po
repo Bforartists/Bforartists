@@ -138087,8 +138087,8 @@ msgid "No center line found in the selected meshes"
 msgstr "Seçilen örgülerde merkez çizgisi bulunamadı"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "%s yeni kemikler gibi adlandırılmış vertex gruplarına sahip (%s). Hiçbir şey değiştirilmedi."
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s, yeni kemikler gibi adlandırılmış vertex gruplarına sahip: %s. Bu grupları yeniden adlandırın veya silin ya da Ağırlıklar'ı Yok yapın. Hiçbir şey değiştirilmedi."
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -138267,3 +138267,91 @@ msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Bazı seçenekleri
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
 msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Simetrik değil, düz rig, Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s, yeni kemikler gibi adlandırılmış vertex gruplarına sahip: %s. Diğer gruplar: %d. Bu grupları yeniden adlandırın veya silin ya da Ağırlıklar'ı Yok yapın. Hiçbir şey değiştirilmedi."
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "%s nesnesinin yeni kemiklerle aynı adlı vertex grupları onların ağırlığı olarak kullanılır: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "Aynı adlı diğer gruplar: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "Önceki bir rig'in artıkları önce kaldırıldı (örgüler: %d)"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "%s zaten Örgüden Armatür'den bir armatüre sahip ve atlandı"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "Atlanan diğer örgüler: %d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "Seçili örgülerin ebeveynleri farklı. Rig, %s nesnesinin ebeveynini aldı"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "Seçili örgülerin ebeveynleri farklı. Rig'in ebeveyni yok"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "Rig'e bağlı nesnelerin bağı koparıldı ve oldukları yerde kaldı: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "Rig'in bir animasyonu vardı. Eyleminin artık kullanıcısı yok ve sahte kullanıcı almazsa kaydedilmez"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s nesnesinin vertex koordinatları veya dönüşümü geçerli sayı değil ya da çok büyük. Önce bunları düzeltin. Hiçbir şey değiştirilmedi."
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s nesnesinde Yansıtma değiştiricisi var ama rig simetrik değil, bu yüzden yansıyan taraf kendi kemiklerini izleyemez. İki tarafı da rig'lemek için önce değiştiriciyi uygulayın"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s nesnesinde Yansıtma değiştiricisi var: Armatür değiştiricisi ondan sonra yerleştirildi, böylece iki taraf da kendi kemiklerini izler"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s nesnesinde Vertex Grupları kapalı bir Yansıtma değiştiricisi var. İki taraf da kendi kemiklerini izlesin diye açın"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s nesnesinde bir Sıralama değiştiricisi var. Kopyalar yalnızca orijinalin kemiklerini izler. Kopyaları rig'lemek için önce değiştiriciyi uygulayın"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "Örgü verisini paylaşan nesneler, ilkleri için oluşturulan tek bir ağırlık kümesini paylaşır (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s nesnesi örgü verisini seçili olmayan nesnelerle paylaşıyor. Onlar vertex gruplarını alır ama armatür almaz"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s nesnesinde animasyon var. Rig geçerli kare için oluşturuldu, örgü animasyonunu korur ve rig'i izler"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s nesnesinde yüzler var ama değiştiricileri rig'lenecek yüz bırakmıyor. Değiştirici yığınını kontrol edin"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "Bazı kemiklerin ağırlığı yok, oysa parçalarında vertex var (kemikler: %d). Bu bir hata, lütfen bildirin"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Bazı ağırlıklar eksik, ayrıntılar Bilgi düzenleyicisinde"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s nesnesinde rig'inkinden farklı bir düzlemde yansıtan bir Yansıtma değiştiricisi var. Yansıyan kopya yalnızca orijinalin kemiklerini izler. İki tarafı da rig'lemek için önce değiştiriciyi uygulayın"

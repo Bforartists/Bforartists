@@ -186126,8 +186126,8 @@ msgid "No center line found in the selected meshes"
 msgstr "選択したメッシュに中心線が見つかりません"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "%s には新しいボーンと同じ名前の頂点グループがあります (%s)。何も変更されませんでした。"
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s には新しいボーンと同じ名前の頂点グループがあります: %s。これらのグループの名前を変更または削除するか、ウェイトを「なし」にしてください。何も変更されませんでした。"
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -186306,3 +186306,91 @@ msgstr "メッシュからアーマチュアが完了しました。ボーン: %
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
 msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。非対称のため単純なリグです。情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s には新しいボーンと同じ名前の頂点グループがあります: %s。ほかのグループ: %d。これらのグループの名前を変更または削除するか、ウェイトを「なし」にしてください。何も変更されませんでした。"
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "%s の頂点グループのうち、新しいボーンと同じ名前のものがウェイトとして使われます: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "同じ名前のほかのグループ: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "以前のリグの残りを先に削除しました (メッシュ: %d)"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "%s には「メッシュからアーマチュア」で作成したアーマチュアが既にあるため、スキップしました"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "スキップしたほかのメッシュ: %d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "選択したメッシュの親が異なります。リグは %s の親を引き継ぎました"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "選択したメッシュの親が異なります。リグには親がありません"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "リグを親にしていたオブジェクトは親子関係を解除し、その位置に残しました: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "リグにはアニメーションがありました。そのアクションは使用者がなくなり、フェイクユーザーを付けないと保存されません"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s の頂点座標またはトランスフォームに、無効な数値または大きすぎる値があります。先に修正してください。何も変更されませんでした。"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s にはミラーモディファイアーがありますが、リグが対称ではないため、ミラー側は自身のボーンに追従できません。両側をリグするには、先にモディファイアーを適用してください"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s にはミラーモディファイアーがあります: アーマチュアモディファイアーをその後ろに置いたため、両側がそれぞれのボーンに追従します"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s にはミラーモディファイアーがありますが、頂点グループがオフです。両側がそれぞれのボーンに追従するようオンにしてください"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s には配列モディファイアーがあります。コピーは元のボーンにのみ追従します。コピーをリグするには、先にモディファイアーを適用してください"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "メッシュデータを共有するオブジェクトは、最初のオブジェクト用に作成した 1 組のウェイトを共有します (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s は、選択されていないオブジェクトとメッシュデータを共有しています。それらには頂点グループが付きますが、アーマチュアは付きません"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s にはアニメーションがあります。リグは現在のフレームで作成され、メッシュはアニメーションを保ったままリグに追従します"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s には面がありますが、モディファイアーの結果リグする面が残りません。モディファイアースタックを確認してください"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "頂点を持つパーツなのにウェイトがないボーンがあります (ボーン: %d)。これは不具合です。報告してください"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。一部のウェイトがありません。情報エディターで確認してください"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s には、リグとは別の平面でミラーするミラーモディファイアーがあります。ミラーしたコピーは元のボーンにのみ追従します。両側をリグするには、先にモディファイアーを適用してください"
