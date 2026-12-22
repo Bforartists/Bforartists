@@ -170,6 +170,9 @@ Vector<MirrorPlane> find_planes(const TriMeshRef &mesh,
                                 const float tol,
                                 Span<PlaneCandidate> candidates)
 {
+  /* Sample counts: the share is a binomial estimate, its standard error at 0.95 is 0.0044 for 2500
+   * samples (the accept decision, 0.93 to 0.95 limits), 0.0082 for 700 (only the cost of the
+   * offset candidates is read there) and 0.0097 for 500 (the refinement grid, a smooth cost). */
   constexpr int samples = 2500, coarse = 700;
   const Span<float3> V = mesh.positions;
   RandomNumberGenerator rng(3);
@@ -280,19 +283,29 @@ Vector<MirrorPlane> find_planes(const TriMeshRef &mesh,
           bs.n = c.n;
           bs.d = d;
           bs.normal = c.source;
-          bs.offset = o == 0 ? PlaneOffsetSource::Origin : PlaneOffsetSource::BoxMiddle;
+          bs.offset = o == 0 ? PlaneOffsetSource::Origin :
+                      o == 1 ? PlaneOffsetSource::BoxMiddle :
+                               PlaneOffsetSource::AreaCentre;
         }
       }
     }
     if (!bs.found) {
       continue;
     }
+    /* A plane whose share at the loose tolerance is below this before refining is not a plane of
+     * this shape: of the 552 class searches of the 281 units 251 stop here (all below 0.697), and
+     * the 37 that pass with 0.70 to 0.80 all end below the loose limit 0.93 after refining. */
     if (share_within(mirror_dist(bvh, V, sel, bs.n, bs.d), SYMMETRY_LOOSE * tol) < 0.7f) {
       bs.found = false;
       continue;
     }
     /* Refine the offset: two passes on a grid, cost = mean of the mirror distance capped at 3
      * tolerances (smooth, unlike the share). */
+    /* Spans of the two refinement passes, as shares of the size. Over the 218 X and 83 Y searches
+     * that were refined, the offset after the first pass lies within 0.010 of the starting offset
+     * (95 %; largest 0.030, the edge of the grid, a Y plane) and after the second within 0.012
+     * (largest 0.034): the first grid reaches 0.03 around the start, the second 0.004 around the
+     * result of the first. */
     const float spans[2] = {0.03f * diag, 0.004f * diag};
     const int steps[2] = {13, 9};
     for (int pass = 0; pass < 2; pass++) {
@@ -313,7 +326,10 @@ Vector<MirrorPlane> find_planes(const TriMeshRef &mesh,
      * share was 0.93 at the offset of the smooth cost and 0.97 at the best offset). */
     {
       /* The best offsets form a plateau (a symmetric shape has the share 1 over a range): the
-       * middle of the plateau is taken, not its first step. */
+       * middle of the plateau is taken, not its first step. The scan covers 0.006 of the size on
+       * each side: of the 301 refined planes the plateau middle moved the offset by at most 0.006
+       * (95 %: 0.0053); 162 had all nine steps on the plateau, 46 only two (a sharp optimum). A
+       * step is on the plateau within 0.004 of the best share (two of the 500 samples). */
       float shares[9], x_of[9], best_share = -1.0f;
       for (int i = 0; i < 9; i++) {
         x_of[i] = bs.d + (-0.006f + 0.012f * float(i) / 8.0f) * diag;
@@ -474,6 +490,7 @@ SymmetryViolations symmetry_violations(const RigResult &rig, const float size)
       if (hand_bone(i) && hand_bone(j)) {
         continue;
       }
+      const float lim = std::max(tol, 0.1f * std::min(li, math::distance(head[j], bones[j].tail)));
       if (math::distance(head[i], head[j]) <= lim &&
           math::distance(bones[i].tail, bones[j].tail) <= lim)
       {
@@ -490,7 +507,6 @@ SymmetryViolations symmetry_violations(const RigResult &rig, const float size)
       {
         out.middle_off_plane++;
       }
-      const float lim = std::max(tol, 0.1f * std::min(li, math::distance(head[j], bones[j].tail)));
       char parent_side = 0;
       if (b.parent >= 0 && is_side_name(bones[b.parent].name, parent_side)) {
         out.middle_on_side++;

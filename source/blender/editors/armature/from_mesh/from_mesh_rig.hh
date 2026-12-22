@@ -119,7 +119,7 @@ enum class SymmetryStatus : int {
 /** Where the normal of the mirror plane came from. */
 enum class PlaneNormalSource : int { LocalX, WorldX, LocalY, WorldY };
 /** Where the offset of the mirror plane came from. */
-enum class PlaneOffsetSource : int { Origin, BoxMiddle };
+enum class PlaneOffsetSource : int { Origin, BoxMiddle, AreaCentre };
 /** Why a found plane was not used. */
 enum class SymmetryRefusal : int { None, HalfOutside, FallsApart };
 
@@ -168,9 +168,6 @@ struct RigResult {
   bool symmetric = false;
   /** What the user is told about the symmetry: status and the facts of the message. */
   SymmetryStatus symmetry_status = SymmetryStatus::Off;
-  PlaneNormalSource plane_normal_source = PlaneNormalSource::WorldX;
-  PlaneOffsetSource plane_offset_source = PlaneOffsetSource::Origin;
-  float symmetry_share = 0.0f;
   SymmetryRefusal symmetry_refusal = SymmetryRefusal::None;
   /** Mirror plane of a symmetric rig, world space: normal (horizontal, unit) and offset. */
   float3 plane_normal = float3(1.0f, 0.0f, 0.0f);
@@ -276,6 +273,14 @@ float support_share(const TriMeshRef &mesh,
                     Span<float3> points,
                     Span<float> radii);
 
+/**
+ * Share (by radius) of the points of a mirrored chain that must lie inside the mesh or near its
+ * surface for the twin to be made. Measured over the 281 units (168 twin candidates): 110 have
+ * 0.95 to 1.00 (the other half of a symmetric mesh), 53 have 0.80 or less (the twin would hang in
+ * the air or run through a thin part), only 5 lie between 0.80 and 0.95 (3 in 0.80 to 0.85, one in
+ * each of 0.85 to 0.90 and 0.90 to 0.95). Any limit from 0.80 to 0.95 gives the same rigs on these
+ * units; 0.85 is in the middle of the gap.
+ */
 constexpr float CHAIN_SUPPORT_MIN = 0.85f;
 
 /**

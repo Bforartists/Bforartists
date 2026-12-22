@@ -748,9 +748,6 @@ static RigResult analyse_once(const AnalysisInput &in,
         cursor = cur_f;
       }
       R.symmetry_status = SymmetryStatus::Symmetric;
-      R.plane_normal_source = plane->normal_source;
-      R.plane_offset_source = plane->offset_source;
-      R.symmetry_share = plane->share;
     }
     else {
       frame.reset();
@@ -1081,6 +1078,9 @@ bool has_boundary_edges(const TriMeshRef &mesh)
     }
     i = j;
   }
+  return false;
+}
+
 /**
  * BFA - side limbs of a symmetric rig (#7373, review 10 D4): the number of `.L` bones. A plane
  * that cuts through the limbs of a character (front to back) leaves few of them; the left-right
@@ -1161,9 +1161,6 @@ static RigResult analyse_choosing_plane(const AnalysisInput &in,
   }
   forget(std::nullopt);
   return analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
-}
-
-  return false;
 }
 
 /**
