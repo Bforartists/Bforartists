@@ -53,6 +53,13 @@ namespace {
 
 constexpr int MIN_SHELLS = 3;
 constexpr int MAX_SHELLS = 40;
+/**
+ * BFA - review 7: more surface pieces than this before the cleanup merge (the same number as the
+ * most shells an assembly may have after it) mark a game model; see #detect_assembly.
+ */
+constexpr int ORGANIC_PATCHES_BEFORE_MERGE = 40;
+/** Median "longest side over the other two" of the parts of an assembly of sticks. */
+constexpr float STICK_ELONGATION = 4.0f;
 /** Of the size of the shape (box diagonal). */
 constexpr float TOUCH_EPS = 0.005f;
 /**
@@ -658,6 +665,7 @@ bool extract_small_shells(const TriMeshRef &mesh,
         nearest[c] = dmin;
         reached[c] = reach;
         accepted[c] = count > 0 && reach <= SMALL_MAX_REACH * diagonal &&
+
                       (dmin <= std::max(SMALL_NEAR_DIAG * diagonal, SMALL_NEAR_SELF * extent) ||
                        float(inside) >= SMALL_INSIDE_SHARE * float(count));
       }
@@ -715,10 +723,52 @@ bool extract_small_shells(const TriMeshRef &mesh,
   return !r_set_aside.is_empty();
 }
 
+/**
+ * BFA - review 7: the median of how stick-like the parts are (longest side of the box over the
+ * geometric mean of the other two), the largest part left out. Measured on the 14 test units that
+ * Auto made an assembly of before this rule: the legs of the two chairs 10.6 and 12.3 (rods under
+ * a seat); every other unit 1.1 to 2.5 (blocky animals: legs, ears and tails are stubby blocks).
+ */
+static bool parts_are_sticks(const TriMeshRef &mesh, Span<int> face_label, Span<int> labels)
+{
+  const int n = labels.size();
+  constexpr float BIG = std::numeric_limits<float>::max();
+  Vector<float3> lo(n, float3(BIG)), hi(n, float3(-BIG));
+  for (const int f : mesh.tris.index_range()) {
+    const int l = int(std::lower_bound(labels.begin(), labels.end(), face_label[f]) -
+                      labels.begin());
+    for (int k = 0; k < 3; k++) {
+      lo[l] = math::min(lo[l], mesh.positions[mesh.tris[f][k]]);
+      hi[l] = math::max(hi[l], mesh.positions[mesh.tris[f][k]]);
+    }
+  }
+  int core = 0;
+  auto box_volume = [&](const int l) {
+    const float3 s = math::max(hi[l] - lo[l], float3(1e-9f));
+    return s.x * s.y * s.z;
+  };
+  for (int l = 1; l < n; l++) {
+    if (box_volume(l) > box_volume(core)) {
+      core = l;
+    }
+  }
+  Vector<float> elongation;
+  for (int l = 0; l < n; l++) {
+    if (l != core) {
+      float3 s = math::max(hi[l] - lo[l], float3(1e-9f));
+      std::sort(&s[0], &s[0] + 3);
+      elongation.append(s[2] / std::sqrt(s[0] * s[1]));
+    }
+  }
+  std::sort(elongation.begin(), elongation.end());
+  return elongation[elongation.size() / 2] >= STICK_ELONGATION;
+}
+
 bool detect_assembly(const TriMeshRef &mesh,
                      const float diagonal,
                      const bool forced,
-                     Assembly &r_assembly)
+                     Assembly &r_assembly,
+                     const int patches_before_merge)
 {
   Assembly &as = r_assembly;
   as = Assembly();
@@ -730,6 +780,20 @@ bool detect_assembly(const TriMeshRef &mesh,
     return false;
   }
   as.labels = labels;
+  /* BFA - review 7: a game model of a few touching shells (a low-poly pig: body, four legs, head,
+   * ears) comes out of the merge as a handful of blocks that only touch, which is also what a
+   * chair is, and Auto made rigid pieces of it (8 to 12 bones, no spine, no neck). Such models
+   * have hundreds of surface pieces before the merge (every quad of the test pigs is one); a
+   * mechanical assembly modelled in one piece per part has about as many pieces as parts. The
+   * parts of furniture are sticks (legs, rails), the parts of an animal are stubby blocks, so
+   * sticks keep the assembly (see #parts_are_sticks). Measured on the 281 test units: G5 hits
+   * 141 to 153 of 454, nothing else changed; the test pig, sheep, dogs, wolf, chicks and goblin
+   * get a centre line, both chairs stay pieces. */
+  if (!forced && patches_before_merge > ORGANIC_PATCHES_BEFORE_MERGE &&
+      !parts_are_sticks(mesh, as.face_label, labels))
+  {
+    return false;
+  }
   if (!forced) {
     Vector<double> area(labels.size(), 0.0);
     double total = 0.0;

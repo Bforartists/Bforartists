@@ -89,6 +89,12 @@ struct AnalysisInput {
   float3 world_origin = float3(0.0f);
   bool has_cursor = false;
   float3 cursor = float3(0.0f);
+  /**
+   * BFA - surface pieces (shells) of the selection before the cleanup merged split seams. A game
+   * model of a few touching shells has hundreds of them before the merge (every face of a quad
+   * modelled wolf is one), a real assembly of rigid parts has about as many as it has parts.
+   */
+  int shells_before = 0;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).
