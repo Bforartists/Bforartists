@@ -495,6 +495,23 @@ static void set_mesh_parent(Object &mesh_ob,
 }
 
 /**
+ * The stored old parent of \a ob, when it can still be its parent; else null. BFA - review 12: the
+ * property keeps an object the user deleted alive (it is a user of it) but out of every scene;
+ * parenting the mesh to it hid the parent, and the file lost it on the next save (an object no
+ * scene holds has no user left once the property is gone), so the mesh jumped after a reload.
+ */
+static Object *usable_old_parent(Scene *scene, const Object *ob, Object *parent)
+{
+  if (parent == nullptr ||
+      !BKE_collection_has_object_recursive(scene->master_collection, parent) ||
+      BKE_object_parent_loop_check(parent, ob))
+  {
+    return nullptr;
+  }
+  return parent;
+}
+
+/**
  * Give a mesh back its parent from the properties of the run. The local transform values are not
  * touched when the place the mesh has now (before constraints) is what the old parent gives with
  * them, which is the normal case, also for a negative or zero scale. Only when the user moved the
@@ -509,13 +526,11 @@ static bool restore_parent(Depsgraph *depsgraph, Scene *scene, Object *ob, const
     return false;
   }
   if (ob->parent == nullptr || (ob->parent != rig && !is_rig_object(ob->parent))) {
-    /* The user parented the mesh elsewhere (or the rig is gone and took the link with it): the
-     * stored parent is not ours to put back. */
+    /* The user parented the mesh elsewhere: the stored parent is not ours to put back. (A mesh
+     * without a parent goes through #restore_parent_without_rig.) */
     return true;
   }
-  if (old.parent != nullptr && BKE_object_parent_loop_check(old.parent, ob)) {
-    old.parent = nullptr;
-  }
+  old.parent = usable_old_parent(scene, ob, old.parent);
   /* Where the mesh is now (before its constraints), then with the old parent and its stored
    * inverse and the same local values. */
   const float4x4 basis = local_matrix(*ob);
@@ -536,6 +551,44 @@ static bool restore_parent(Depsgraph *depsgraph, Scene *scene, Object *ob, const
     }
   }
   return true;
+}
+
+/**
+ * Give the old parent back to a mesh that has no parent now. BFA - review 12: there are two ways
+ * to get there. The user deleted the rig: Blender drops the link and the mesh jumps by what the
+ * rig and the old parent added. Or the user cleared the parent of the mesh. With \a keep_world
+ * the mesh stays where it is now: the old parent comes back with a parent inverse that cancels
+ * it, and no matrix is decomposed. The run needs that (the analysis has seen the mesh where it is
+ * now; moving it afterwards put the new rig 2.5 heights away from a mesh under an offset group
+ * empty), and so does Remove after a cleared parent. Without \a keep_world (Remove after the rig
+ * was deleted) the stored values come back as they were, which puts the mesh back where it was
+ * before the run.
+ */
+static void restore_parent_without_rig(Depsgraph *depsgraph,
+                                       Scene *scene,
+                                       Object *ob,
+                                       const bool keep_world)
+{
+  ParentRecord old;
+  if (!read_parent_props(*ob, old)) {
+    return;
+  }
+  old.parent = usable_old_parent(scene, ob, old.parent);
+  /* Without a parent the inverse does not count, so the stored one (the one the mesh had before
+   * the run, not the one the deleted rig left) comes back without moving anything. */
+  apply_parent_fields(*ob, old);
+  if (!keep_world || ob->parent == nullptr) {
+    return;
+  }
+  bool ok = false;
+  const float4x4 parent_inverse = math::invert(BKE_object_calc_parent(depsgraph, scene, ob), ok);
+  if (ok) {
+    copy_m4_m4(ob->parentinv, parent_inverse.ptr());
+  }
+  else {
+    /* A parent that cannot be inverted (zero scale) cannot hold the mesh where it is. */
+    apply_parent_fields(*ob, ParentRecord());
+  }
 }
 
 /** \} */
@@ -1233,27 +1286,22 @@ static bool has_leftovers(Main *bmain, const Object *ob)
          !shares_data_with_live_rig(bmain, ob);
 }
 
-/**
- * Is the rig of this mesh still whole? One that lost bones (the user deleted some) or all of them
- * is broken: a new run cleans it up and goes on instead of asking to remove it first. A rig made
- * before the groups were remembered counts as whole.
- */
-static bool rig_is_intact(const Object *ob, const Object *armature)
+/** The names of the bones of \a armature that deform: only they ever get a vertex group. */
+static Vector<std::string> deform_bone_names(const Object &armature)
 {
-  Vector<std::string> list;
-  if (!read_group_list(*id_cast<const Mesh *>(ob->data), list)) {
-    return true;
+  bArmature *arm = id_cast<bArmature *>(armature.data);
+  Vector<std::string> all;
+  for (const Bone &root_ref : arm->bonebase) {
+    collect_bone_names(&root_ref, all);
   }
-  const bArmature *arm = id_cast<const bArmature *>(armature->data);
-  if (BLI_listbase_is_empty(&arm->bonebase)) {
-    return false;
-  }
-  for (const std::string &name : list) {
-    if (BKE_armature_find_bone_name(const_cast<bArmature *>(arm), name.c_str()) == nullptr) {
-      return false;
+  Vector<std::string> names;
+  for (std::string &name : all) {
+    const Bone *bone = BKE_armature_find_bone_name(arm, name.c_str());
+    if (bone != nullptr && (bone->flag & BONE_NO_DEFORM) == 0) {
+      names.append(std::move(name));
     }
   }
-  return true;
+  return names;
 }
 
 /** Is a mesh still using this armature through a modifier? */
@@ -1278,6 +1326,8 @@ static bool armature_in_use(Main *bmain, const Object *armature)
  * dangling), the vertex groups the tool made, the parent link (the old parent comes back), and all
  * the properties. Groups are only removed when no other object that shares the data still has a
  * live rig. \a r_rigs gets the armature object of the mesh, to be deleted when nothing uses it.
+ * \a keep_world (the run): a mesh without a parent stays where it is, also when its rig is gone
+ * (see #restore_parent_without_rig).
  * Returns false when the mesh carried nothing.
  */
 static bool clean_mesh(Main *bmain,
@@ -1285,7 +1335,8 @@ static bool clean_mesh(Main *bmain,
                        Depsgraph *depsgraph,
                        ReportList *reports,
                        Object *ob,
-                       Vector<Object *> &r_rigs)
+                       Vector<Object *> &r_rigs,
+                       const bool keep_world)
 {
   if (!has_leftovers(bmain, ob)) {
     return false;
@@ -1294,12 +1345,29 @@ static bool clean_mesh(Main *bmain,
   Object *armature = rig_to_remove_of(ob);
 
   /* The names to remove: the remembered list; a rig of an older version stored none, its groups
-   * are the ones named like its bones. */
+   * are the ones named like its deform bones. */
   Vector<std::string> group_names;
   const bool has_list = read_group_list(mesh, group_names);
   if (!has_list && armature != nullptr) {
-    for (const Bone &root_ref : id_cast<const bArmature *>(armature->data)->bonebase) {
-      collect_bone_names(&root_ref, group_names);
+    group_names = deform_bone_names(*armature);
+  }
+  /* BFA - review 12: renaming a bone renames its vertex group too (Blender does that), but the
+   * list keeps the old name, and Remove left the renamed groups with their weights behind (the
+   * older Remove, by bone names, took them). When a listed group is missing, the groups named like
+   * the rig's deform bones now are taken as well: in a run with weights a group of the user with
+   * such a name was refused, so they are the tool's. An empty list (Weights None, where groups of
+   * the user may carry bone names) never takes more. */
+  if (has_list && armature != nullptr && !group_names.is_empty()) {
+    bool listed_group_missing = false;
+    for (const std::string &name : group_names) {
+      listed_group_missing |= BKE_object_defgroup_find_name(ob, name.c_str()) == nullptr;
+    }
+    if (listed_group_missing) {
+      for (std::string &name : deform_bone_names(*armature)) {
+        if (!group_names.as_span().contains(name)) {
+          group_names.append(std::move(name));
+        }
+      }
     }
   }
   std::string modifier_name;
@@ -1354,15 +1422,13 @@ static bool clean_mesh(Main *bmain,
     }
   }
   else if (ob->parent == nullptr) {
-    /* The rig is gone and took the link with it: the old parent and inverse come back, so the
-     * mesh is where it was before the run. */
-    ParentRecord old;
-    if (read_parent_props(*ob, old)) {
-      if (old.parent != nullptr && BKE_object_parent_loop_check(old.parent, ob)) {
-        old.parent = nullptr;
-      }
-      apply_parent_fields(*ob, old);
-    }
+    /* Only a link that a deleted rig dropped gives the mesh its old place back: the rig is gone
+     * and the inverse the run computed is still there. A parent that was cleared (by the user,
+     * or by the Remove of an older build that kept the mesh in place) has an identity inverse,
+     * Blender resets it; with the rig still there the user cleared it. Then the mesh stays where
+     * it is. */
+    const bool dropped_by_deleted_rig = armature == nullptr && !is_identity_m4(ob->parentinv);
+    restore_parent_without_rig(depsgraph, scene, ob, keep_world || !dropped_by_deleted_rig);
   }
   remove_parent_props(*ob);
   if (ob->id.properties != nullptr) {
@@ -1846,14 +1912,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
 
-  /* BFA - a mesh that already has a live rig from this tool is skipped with a line and the rest is
-   * rigged (hardening, #7373). A rig that lost bones to the user counts as broken: the run cleans
-   * it up (see #rig_is_intact). Only when nothing is left the old refusal is given. */
+  /* BFA - a mesh whose rig from this tool still exists is skipped with a line and the rest is
+   * rigged (hardening, #7373). Only when nothing is left the old refusal is given. That holds for
+   * a rig the user changed too (bones deleted or renamed, the modifier deleted, posed): review 12
+   * found that cleaning such a rig inside the run deleted a rig whose bones the user had renamed,
+   * and that a posed one gave a new rig of the posed shape for a mesh at rest (the analysis came
+   * first). Remove takes it away, then the run starts clean. */
   Vector<Object *> meshes_to_rig;
   Vector<Object *> skipped_rigged;
   for (Object *ob : selected) {
-    const Object *armature = rig_of(ob);
-    if (armature != nullptr && rig_is_intact(ob, armature)) {
+    if (rig_to_remove_of(ob) != nullptr) {
       skipped_rigged.append(ob);
     }
     else {
@@ -2117,17 +2185,18 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     return cancel();
   }
 
-  /* BFA - left-overs of an earlier run (the user deleted the rig, its modifier or some bones by
-   * hand) are cleaned away now that the analysis has succeeded, so the run goes on instead of
-   * asking for a Remove first. */
+  /* BFA - left-overs of an earlier run whose rig the user deleted by hand (groups, a dangling
+   * modifier, the properties) are cleaned away now that the analysis has succeeded, so the run
+   * goes on instead of asking for a Remove first. Meshes whose rig still exists were skipped
+   * above, so there is no rig to delete here, and nothing moves in world space: the analysis has
+   * seen the meshes where they are. */
   {
-    Vector<Object *> old_rigs;
+    Vector<Object *> no_rigs;
     int cleaned_meshes = 0;
     for (Object *ob : meshes) {
-      cleaned_meshes += clean_mesh(bmain, scene, depsgraph, op->reports, ob, old_rigs);
+      cleaned_meshes += clean_mesh(bmain, scene, depsgraph, op->reports, ob, no_rigs, true);
     }
     if (cleaned_meshes > 0) {
-      delete_unused_rigs(bmain, scene, op->reports, old_rigs);
       char line[160];
       BLI_snprintf_utf8(line,
                         sizeof(line),
@@ -2950,7 +3019,7 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   for (Object *ob : remove_targets(C)) {
     const bool active_flag = ob->id.properties != nullptr &&
                              IDP_GetPropertyFromGroup(ob->id.properties, PROP_ACTIVE) != nullptr;
-    if (clean_mesh(bmain, scene, depsgraph, op->reports, ob, armatures_touched)) {
+    if (clean_mesh(bmain, scene, depsgraph, op->reports, ob, armatures_touched, false)) {
       cleaned.append(ob);
       if (active_flag) {
         was_active = ob;
