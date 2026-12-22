@@ -50,6 +50,7 @@
 #include "BLI_set.hh"
 #include "BLI_string.hh"
 #include "BLI_string_utf8.hh"
+#include "BLI_string_utils.hh"
 
 #include "BLT_translation.hh"
 
@@ -666,7 +667,9 @@ static bool is_bone_name(Span<BoneSpec> bones, const char *name)
 }
 
 /** Vertex groups only for bones that carry weight on that mesh (as the prototype). */
-static void remove_unused_bone_groups(Object &ob, Span<BoneSpec> bones)
+static void remove_unused_bone_groups(Object &ob,
+                                      Span<BoneSpec> bones,
+                                      const bool keep_mirror_partners = false)
 {
   Mesh &mesh = *id_cast<Mesh *>(ob.data);
   const int ngroups = BLI_listbase_count(BKE_object_defgroup_list(&ob));
@@ -683,7 +686,24 @@ static void remove_unused_bone_groups(Object &ob, Span<BoneSpec> bones)
   for (bDeformGroup &dg_ref : *BKE_object_defgroup_list_mutable(&ob)) {
     bDeformGroup *dg = &dg_ref;
     if (!used[index] && is_bone_name(bones, dg->name)) {
-      remove.append(dg);
+      /* BFA - a Mirror modifier with Vertex Groups flips the groups by name: the group of the
+       * other side (hand.R for hand.L) must exist, even without a weight on the half, or the
+       * mirrored copy gets nothing from it. */
+      bool partner_used = false;
+      if (keep_mirror_partners) {
+        char flipped[MAX_VGROUP_NAME];
+        BLI_string_flip_side_name(flipped, dg->name, false);
+        if (!STREQ(flipped, dg->name)) {
+          int other = 0;
+          for (const bDeformGroup &other_ref : *BKE_object_defgroup_list(&ob)) {
+            partner_used |= used[other] && STREQ(other_ref.name, flipped);
+            other++;
+          }
+        }
+      }
+      if (!partner_used) {
+        remove.append(dg);
+      }
     }
     index++;
   }
@@ -884,17 +904,52 @@ static void parent_with_empty_groups(bContext *C,
       C, op, scene, mesh_ob, armature, armature_world, old, ed::object::PAR_ARMATURE_NAME);
 }
 
-static void put_armature_modifier_first(wmOperator *op, Object *mesh_ob, Object *armature)
+/** The Mirror modifiers that are shown in the viewport (the evaluated mesh the analysis reads). */
+static bool is_viewport_modifier(const ModifierData &md, const ModifierType type)
 {
+  return md.type == type && (md.mode & eModifierMode_Realtime) != 0;
+}
+
+/**
+ * The Armature modifier goes first in the stack (before Subdivision, Solidify, Displace, ...:
+ * Blender's own parenting puts it last, which deforms the subdivided surface wrongly). BFA -
+ * hardening: with a Mirror modifier and a mirrored rig it goes right AFTER the last Mirror
+ * modifier instead: the modifier flips the vertex groups of the copy by their .L / .R names, so
+ * the copy follows the bones of its own side only when the Armature modifier sees that copy.
+ */
+static void put_armature_modifier_first(wmOperator *op,
+                                        Object *mesh_ob,
+                                        Object *armature,
+                                        const bool after_mirror = false)
+{
+  ModifierData *armature_md = nullptr;
   for (ModifierData &md_ref : mesh_ob->modifiers) {
     ModifierData *md = &md_ref;
     if (md->type == eModifierType_Armature &&
         reinterpret_cast<ArmatureModifierData *>(md)->object == armature)
     {
-      ed::object::modifier_move_to_index(op->reports, RPT_WARNING, mesh_ob, md, 0, false);
+      armature_md = md;
       break;
     }
   }
+  if (armature_md == nullptr) {
+    return;
+  }
+  int target = 0;
+  if (after_mirror) {
+    int index = 0;
+    for (ModifierData &md_ref : mesh_ob->modifiers) {
+      if (&md_ref == armature_md) {
+        continue;
+      }
+      index++;
+      if (is_viewport_modifier(md_ref, eModifierType_Mirror)) {
+        target = index;
+      }
+    }
+  }
+  ed::object::modifier_move_to_index(
+      op->reports, RPT_WARNING, mesh_ob, armature_md, target, false);
 }
 
 /** Undo what a failed Automatic weights run left on the object: modifier, groups, parent. */
@@ -2104,6 +2159,58 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   };
   int fell_back = 0;
   bool heavy_used = false;
+  /* BFA - generative modifiers (hardening, #7373). The rig is built from the evaluated mesh (every
+   * copy a modifier makes), but the weights are written on the vertices of the original. A Mirror
+   * modifier flips the vertex groups of its copy by name, so with a mirrored rig (.L and .R bones)
+   * the Armature modifier goes after it and both sides follow their own bones. An Array modifier
+   * copies the weights of the original: its copies follow the bones of the original only. */
+  Vector<bool> after_mirror(meshes.size(), false);
+  Vector<std::string> modifier_notes;
+  for (const int i : meshes.index_range()) {
+    const Object *ob = meshes[i];
+    const ModifierData *mirror = nullptr;
+    bool array = false;
+    for (const ModifierData &md_ref : ob->modifiers) {
+      if (is_viewport_modifier(md_ref, eModifierType_Mirror)) {
+        mirror = &md_ref;
+      }
+      array |= is_viewport_modifier(md_ref, eModifierType_Array);
+    }
+    char line[256];
+    if (mirror != nullptr && weight_mode != WeightMode::None) {
+      if (!rig.symmetric) {
+        BLI_snprintf_utf8(line,
+                          sizeof(line),
+                          RPT_("%s has a Mirror modifier but the rig is not symmetric, so the "
+                               "mirrored side cannot follow its own bones. Apply the modifier "
+                               "first to rig both sides"),
+                          ob->id.name + 2);
+        modifier_notes.append(line);
+      }
+      else {
+        after_mirror[i] = true;
+        const bool flips = (reinterpret_cast<const MirrorModifierData *>(mirror)->flag &
+                            MOD_MIR_VGROUP) != 0;
+        BLI_snprintf_utf8(
+            line,
+            sizeof(line),
+            flips ? RPT_("%s has a Mirror modifier: the Armature modifier was placed after it, "
+                         "so both sides follow their own bones") :
+                    RPT_("%s has a Mirror modifier with Vertex Groups turned off. Turn it on so "
+                         "both sides follow their own bones"),
+            ob->id.name + 2);
+        modifier_notes.append(line);
+      }
+    }
+    if (array && weight_mode != WeightMode::None) {
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("%s has an Array modifier. The copies follow the bones of the "
+                             "original only. Apply the modifier first to rig the copies"),
+                        ob->id.name + 2);
+      modifier_notes.append(line);
+    }
+  }
   /* What Remove needs when the rig is gone (see the block "Left-overs"): the name of the modifier
    * and, with weights, the groups the tool made. Every group named like a deform bone is the
    * tool's: the run was refused above when the user had one. */
@@ -2258,8 +2365,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                       to_all_bones(smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f)));
       }
     }
-    remove_unused_bone_groups(*mesh_ob, rig.bones);
-    put_armature_modifier_first(op, mesh_ob, armature);
+    remove_unused_bone_groups(*mesh_ob, rig.bones, after_mirror[object_index]);
+    put_armature_modifier_first(op, mesh_ob, armature, after_mirror[object_index]);
     remember(mesh_ob, true);
   }
   /* BFA - self-check (hardening): a bone of separate pieces whose piece has vertices must carry a
@@ -2355,6 +2462,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   add_lines(parts_notes);
   add_lines({bones_line, weights_line});
+  add_lines(modifier_notes);
   if (missing_weights > 0) {
     char missing_line[192];
     BLI_snprintf_utf8(missing_line,
