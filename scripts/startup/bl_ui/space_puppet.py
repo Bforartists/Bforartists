@@ -183,7 +183,7 @@ def puppet_tool():
         idname="builtin.puppet",
         label="Puppet",
         icon="ops.pose.puppet",
-        widget=None,
+        widget="VIEW3D_GGT_puppet_preselect",  # BFA - hover highlight of the part under the mouse (#7368)
         keymap="3D View Tool: Pose, Puppet",
         draw_settings=draw_settings,
     )

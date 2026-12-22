@@ -139,6 +139,7 @@ void ED_spacetypes_init()
   ED_gizmotypes_move_3d();
   ED_gizmotypes_arrow_3d();
   ED_gizmotypes_preselect_3d();
+  ED_gizmotypes_puppet_preselect_3d(); /* BFA - Puppet hover gizmo, pose tool (#7368) */
   ED_gizmotypes_primitive_3d();
   ED_gizmotypes_blank_3d();
   ED_gizmotypes_cage_2d();

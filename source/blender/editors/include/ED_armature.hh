@@ -35,6 +35,7 @@ struct ViewLayer;
 struct bArmature;
 struct bContext;
 struct bPoseChannel;
+struct wmGizmoGroupType; /* BFA - Puppet hover (#7368) */
 struct wmKeyConfig;
 struct wmOperator;
 
@@ -348,5 +349,14 @@ void ED_mesh_deform_bind_callback(Object *object,
 EditBone *ED_armature_pick_ebone(bContext *C, const int xy[2], bool findunsel, Base **r_base);
 bPoseChannel *ED_armature_pick_pchan(bContext *C, const int xy[2], bool findunsel, Base **r_base);
 Bone *ED_armature_pick_bone(bContext *C, const int xy[2], bool findunsel, Base **r_base);
+
+/* BFA - Puppet pose tool, hover and highlight (#7368). `puppet_highlight.cc`. */
+
+/** Register the gizmo type of the Puppet hover (called with the other gizmo types). */
+void ED_gizmotypes_puppet_preselect_3d();
+/** Gizmo group of the Puppet tool, listed as `widget` of the tool. */
+void VIEW3D_GGT_puppet_preselect(wmGizmoGroupType *gzgt);
+/** Free the runtime data of the Puppet pick (called when Blender exits). */
+void ED_puppet_pick_exit();
 
 }  // namespace blender
