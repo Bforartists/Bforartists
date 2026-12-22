@@ -38,11 +38,13 @@
 
 #include <algorithm>
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
 #include "BLI_listbase.hh"
 #include "BLI_math_matrix.hh"
+#include "BLI_math_matrix_c.hh"
 #include "BLI_math_rotation.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_string.hh"
@@ -112,6 +114,22 @@ constexpr const char *PROP_ORIGIN = "bfa_rig_origin";
 /** Value kept from the prototype so that its rigs are recognised too. */
 constexpr const char *ORIGIN_VALUE = "quick_rig";
 constexpr int RIG_VERSION = 1;
+/**
+ * Custom properties on the MESH OBJECT: what it was before the run, so that Remove can give it
+ * back exactly. Written at build time, read by Remove (also after save and reload, and when the
+ * rig object is gone). Rigs made before this round have none of them and are removed as before.
+ * - `bfa_rig_parented`: 1 when the run changed the parent of this object (the marker).
+ * - `bfa_rig_parent`: the old parent object (an ID pointer, so a rename does not lose it); absent
+ *   when the mesh had no parent.
+ * - `bfa_rig_parent_ints`: parent type, then the three vertex indices of a vertex parent.
+ * - `bfa_rig_parent_bone`: the parent bone name of a bone parent.
+ * - `bfa_rig_parent_matrix`: the 16 floats of the parent inverse matrix and the head/tail factor.
+ */
+constexpr const char *PROP_PARENTED = "bfa_rig_parented";
+constexpr const char *PROP_PARENT = "bfa_rig_parent";
+constexpr const char *PROP_PARENT_INTS = "bfa_rig_parent_ints";
+constexpr const char *PROP_PARENT_BONE = "bfa_rig_parent_bone";
+constexpr const char *PROP_PARENT_MATRIX = "bfa_rig_parent_matrix";
 /** Remove deletes only bone shape objects of this name (made by Quick Bendy Bone). */
 constexpr const char *BENDY_SHAPE_PREFIX = "BendyShape";
 
@@ -209,6 +227,300 @@ static void collect_bone_names(const Bone *bone, Vector<std::string> &r_names)
     const Bone *child = &child_ref;
     collect_bone_names(child, r_names);
   }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Parents (BFA, #7373 hardening)
+ *
+ * A mesh that already has a parent (a group empty, a controller, another armature, a bone, a
+ * vertex) keeps its place in the hierarchy: the new rig takes that parent (same type, bone and
+ * parent inverse), and the mesh becomes a child of the rig with its world matrix unchanged. The
+ * run never decomposes a matrix of the mesh: its own transform values stay as they are and only
+ * the parent inverse is computed. So a negative or zero scale, a rotation, a constraint or an
+ * animated value is left alone (the matrix before the constraints is what is preserved).
+ * \{ */
+
+/** The parent of a mesh object before the run: everything Remove needs to give it back. */
+struct ParentRecord {
+  Object *parent = nullptr;
+  int partype = PAROBJECT;
+  int par[3] = {0, 0, 0};
+  char bone[64] = "";
+  float parentinv[4][4];
+  float tail_factor = 1.0f;
+  /** What the old parent contributes to the mesh's matrix (identity without a parent). */
+  float4x4 parent_matrix = float4x4::identity();
+
+  ParentRecord()
+  {
+    unit_m4(parentinv);
+  }
+
+  /** The inverse as it counts in the matrix of the mesh (ignored without a parent). */
+  float4x4 inverse_matrix() const
+  {
+    return parent ? float4x4(parentinv) : float4x4::identity();
+  }
+};
+
+static bool same_parent(const ParentRecord &a, const ParentRecord &b)
+{
+  return a.parent == b.parent && a.partype == b.partype && STREQ(a.bone, b.bone) &&
+         a.par[0] == b.par[0] && a.par[1] == b.par[1] && a.par[2] == b.par[2];
+}
+
+static ParentRecord read_parent(Depsgraph *depsgraph, Scene *scene, Object *ob)
+{
+  ParentRecord rec;
+  rec.parent = ob->parent;
+  rec.partype = ob->partype;
+  for (int k = 0; k < 3; k++) {
+    rec.par[k] = (&ob->par1)[k];
+  }
+  STRNCPY(rec.bone, ob->parsubstr);
+  copy_m4_m4(rec.parentinv, ob->parentinv);
+  rec.tail_factor = ob->parent_bone_head_tail_factor;
+  if (rec.parent != nullptr) {
+    rec.parent_matrix = BKE_object_calc_parent(depsgraph, scene, ob);
+  }
+  return rec;
+}
+
+/** Set the parent fields of \a ob from a record (no matrix is computed). */
+static void apply_parent_fields(Object &ob, const ParentRecord &rec)
+{
+  ob.parent = rec.parent;
+  ob.partype = eObject_Partype(rec.partype);
+  for (int k = 0; k < 3; k++) {
+    (&ob.par1)[k] = rec.par[k];
+  }
+  STRNCPY(ob.parsubstr, rec.bone);
+  copy_m4_m4(ob.parentinv, rec.parentinv);
+  ob.parent_bone_head_tail_factor = rec.tail_factor;
+}
+
+static float max_abs_difference(const float4x4 &a, const float4x4 &b)
+{
+  float worst = 0.0f;
+  for (int c = 0; c < 4; c++) {
+    for (int r = 0; r < 4; r++) {
+      worst = std::max(worst, std::abs(a[c][r] - b[c][r]));
+    }
+  }
+  return worst;
+}
+
+static float max_abs_entry(const float4x4 &a)
+{
+  float worst = 0.0f;
+  for (int c = 0; c < 4; c++) {
+    for (int r = 0; r < 4; r++) {
+      worst = std::max(worst, std::abs(a[c][r]));
+    }
+  }
+  return worst;
+}
+
+/** Two matrices are the same when they differ by less than float rounding of their size. */
+static bool matrices_equal(const float4x4 &a, const float4x4 &b)
+{
+  return max_abs_difference(a, b) <= 1e-4f * (1.0f + std::max(max_abs_entry(a), max_abs_entry(b)));
+}
+
+/** The matrix of the local transform values of \a ob (loc, rot, scale and deltas). */
+static float4x4 local_matrix(const Object &ob)
+{
+  float4x4 m;
+  BKE_object_to_mat4(&ob, m.ptr());
+  return m;
+}
+
+static void set_property(IDProperty *group,
+                         std::unique_ptr<IDProperty, bke::idprop::IDPropertyDeleter> prop)
+{
+  IDP_ReplaceInGroup(group, prop.release());
+}
+
+/** Remember the old parent on the mesh object (see #PROP_PARENTED). */
+static void write_parent_props(Object &ob, const ParentRecord &rec)
+{
+  IDProperty *group = IDP_EnsureProperties(&ob.id);
+  set_property(group, bke::idprop::create(PROP_PARENTED, 1));
+  if (rec.parent != nullptr) {
+    set_property(group, bke::idprop::create(PROP_PARENT, &rec.parent->id));
+  }
+  else if (IDProperty *old = IDP_GetPropertyFromGroup(group, PROP_PARENT)) {
+    IDP_FreeFromGroup(group, old);
+  }
+  const int ints[4] = {rec.partype, rec.par[0], rec.par[1], rec.par[2]};
+  set_property(group, bke::idprop::create(PROP_PARENT_INTS, Span<int32_t>(ints, 4)));
+  set_property(group, bke::idprop::create(PROP_PARENT_BONE, rec.bone));
+  float matrix[17];
+  memcpy(matrix, rec.parentinv, sizeof(float) * 16);
+  matrix[16] = rec.tail_factor;
+  set_property(group, bke::idprop::create(PROP_PARENT_MATRIX, Span<float>(matrix, 17)));
+}
+
+/** The stored parent of a mesh object; false when the run did not write one (older rigs). */
+static bool read_parent_props(const Object &ob, ParentRecord &r_rec)
+{
+  const IDProperty *group = ob.id.properties;
+  if (group == nullptr || IDP_GetPropertyFromGroup(group, PROP_PARENTED) == nullptr) {
+    return false;
+  }
+  const IDProperty *parent = IDP_GetPropertyFromGroup(group, PROP_PARENT);
+  if (parent != nullptr && parent->type == IDP_ID) {
+    ID *id = IDP_ID_get(parent);
+    r_rec.parent = (id != nullptr && GS(id->name) == ID_OB) ? reinterpret_cast<Object *>(id) :
+                                                              nullptr;
+  }
+  const IDProperty *ints = IDP_GetPropertyFromGroup(group, PROP_PARENT_INTS);
+  if (ints != nullptr && ints->type == IDP_ARRAY && ints->subtype == IDP_INT && ints->len == 4) {
+    const int *values = static_cast<const int *>(ints->data.pointer);
+    r_rec.partype = values[0];
+    for (int k = 0; k < 3; k++) {
+      r_rec.par[k] = values[k + 1];
+    }
+  }
+  const IDProperty *bone = IDP_GetPropertyFromGroup(group, PROP_PARENT_BONE);
+  if (bone != nullptr && bone->type == IDP_STRING) {
+    STRNCPY(r_rec.bone, IDP_string_get(bone));
+  }
+  const IDProperty *matrix = IDP_GetPropertyFromGroup(group, PROP_PARENT_MATRIX);
+  if (matrix != nullptr && matrix->type == IDP_ARRAY && matrix->subtype == IDP_FLOAT &&
+      matrix->len == 17)
+  {
+    const float *values = static_cast<const float *>(matrix->data.pointer);
+    memcpy(r_rec.parentinv, values, sizeof(float) * 16);
+    r_rec.tail_factor = values[16];
+  }
+  return true;
+}
+
+static void remove_parent_props(Object &ob)
+{
+  IDProperty *group = ob.id.properties;
+  if (group == nullptr) {
+    return;
+  }
+  for (const char *name :
+       {PROP_PARENTED, PROP_PARENT, PROP_PARENT_INTS, PROP_PARENT_BONE, PROP_PARENT_MATRIX})
+  {
+    if (IDProperty *prop = IDP_GetPropertyFromGroup(group, name)) {
+      IDP_FreeFromGroup(group, prop);
+    }
+  }
+}
+
+/**
+ * The rig takes over the parent \a ref of a mesh. Its own transform values come from the matrix
+ * that places it in world space as \a world, with the same parent inverse the mesh had, so a
+ * rig under a posed controller moves with it. When that matrix has shear (a parent with a
+ * non-uniform scale and a turn) the values cannot hold it: the values stay at identity and the
+ * parent inverse carries the whole offset, which is exact. Returns the world matrix the rig has
+ * in the end (equal to \a world up to float rounding).
+ */
+static float4x4 adopt_parent(Object &armature, const float4x4 &world, const ParentRecord &ref)
+{
+  apply_parent_fields(armature, ref);
+  if (armature.partype == PARSKEL) {
+    /* A rig cannot deform like a mesh does; the matrices of the two types are the same. */
+    armature.partype = PAROBJECT;
+  }
+  const float4x4 base = ref.parent_matrix * float4x4(ref.parentinv);
+  bool ok = false;
+  const float4x4 base_inverse = math::invert(base, ok);
+  if (ok) {
+    const float4x4 wanted_local = base_inverse * world;
+    BKE_object_apply_mat4(&armature, wanted_local.ptr(), false, false);
+    if (matrices_equal(local_matrix(armature), wanted_local)) {
+      return base * local_matrix(armature);
+    }
+  }
+  /* The parent inverse carries the offset and the local values are identity. */
+  BKE_object_apply_mat4(&armature, float4x4::identity().ptr(), false, false);
+  bool parent_ok = false;
+  const float4x4 parent_inverse = math::invert(ref.parent_matrix, parent_ok);
+  if (!parent_ok) {
+    /* A parent that cannot be inverted (zero scale) cannot hold anything: no parent. */
+    armature.parent = nullptr;
+    armature.partype = PAROBJECT;
+    armature.parsubstr[0] = '\0';
+    unit_m4(armature.parentinv);
+    BKE_object_apply_mat4(&armature, world.ptr(), false, false);
+    return world;
+  }
+  const float4x4 inverse = parent_inverse * world;
+  copy_m4_m4(armature.parentinv, inverse.ptr());
+  return ref.parent_matrix * inverse;
+}
+
+/**
+ * The mesh becomes the child of the rig and keeps the matrix it had before the constraints: its
+ * parent inverse is `inverse(rig) * old parent * old inverse`, so (rig * inverse * local values)
+ * is what (old parent * old inverse * local values) was. Nothing of the mesh is decomposed.
+ */
+static void set_mesh_parent(Object &mesh_ob,
+                            Object &armature,
+                            const float4x4 &armature_world,
+                            const ParentRecord &old)
+{
+  mesh_ob.parent = &armature;
+  mesh_ob.partype = PAROBJECT;
+  mesh_ob.parsubstr[0] = '\0';
+  bool ok = false;
+  const float4x4 armature_inverse = math::invert(armature_world, ok);
+  if (!ok) {
+    return;
+  }
+  const float4x4 inverse = armature_inverse * old.parent_matrix * old.inverse_matrix();
+  copy_m4_m4(mesh_ob.parentinv, inverse.ptr());
+}
+
+/**
+ * Give a mesh back its parent from the properties of the run. The local transform values are not
+ * touched when the place the mesh has now (before constraints) is what the old parent gives with
+ * them, which is the normal case, also for a negative or zero scale. Only when the user moved the
+ * rig or the mesh since (the mesh is not where the old parent would put it) the world matrix wins
+ * and the values are re-derived from it (the old behavior). Returns false for a rig of an older
+ * version that did not store the parent.
+ */
+static bool restore_parent(Depsgraph *depsgraph, Scene *scene, Object *ob, const Object *rig)
+{
+  ParentRecord old;
+  if (!read_parent_props(*ob, old)) {
+    return false;
+  }
+  if (ob->parent == nullptr || (ob->parent != rig && !is_rig_object(ob->parent))) {
+    /* The user parented the mesh elsewhere (or the rig is gone and took the link with it): the
+     * stored parent is not ours to put back. */
+    return true;
+  }
+  if (old.parent != nullptr && BKE_object_parent_loop_check(old.parent, ob)) {
+    old.parent = nullptr;
+  }
+  /* Where the mesh is now (before its constraints), then with the old parent and its stored
+   * inverse and the same local values. */
+  const float4x4 basis = local_matrix(*ob);
+  const float4x4 world = BKE_object_calc_parent(depsgraph, scene, ob) * float4x4(ob->parentinv) *
+                         basis;
+  apply_parent_fields(*ob, old);
+  float4x4 old_parent_matrix = float4x4::identity();
+  if (ob->parent != nullptr) {
+    old_parent_matrix = BKE_object_calc_parent(depsgraph, scene, ob);
+  }
+  const float4x4 base = old_parent_matrix * old.inverse_matrix();
+  if (!matrices_equal(base * basis, world)) {
+    bool ok = false;
+    const float4x4 base_inverse = math::invert(base, ok);
+    if (ok) {
+      const float4x4 local = base_inverse * world;
+      BKE_object_apply_mat4(ob, local.ptr(), false, false);
+    }
+  }
+  return true;
 }
 
 /** \} */
@@ -531,28 +843,36 @@ static bool merged_heat_weights(Object &mesh_ob,
 
 /**
  * Parent the mesh to the new armature. The mesh must not move: the bones were placed on its world
- * space vertices. A mesh that already has a parent (an empty, another object) keeps its world
- * matrix ("keep transform"); without it `parent_set` drops the old parent's transform and the
- * mesh jumps away from its bones. A mesh without a parent is parented as before (keep transform
- * would only re-decompose its matrix).
+ * space vertices. `parent_set` without "keep transform" leaves the local transform values alone
+ * (it only computes the parent inverse); for a mesh that had a parent the inverse is then replaced
+ * by one that also carries the old parent (see #set_mesh_parent), so no matrix is decomposed.
  */
 static void parent_to_armature(bContext *C,
                                wmOperator *op,
                                Scene *scene,
                                Object *mesh_ob,
                                Object *armature,
+                               const float4x4 &armature_world,
+                               const ParentRecord &old,
                                const ed::object::eParentType type)
 {
-  const bool keep_transform = mesh_ob->parent != nullptr && mesh_ob->parent != armature;
-  ed::object::parent_set(
-      op->reports, C, scene, mesh_ob, armature, type, false, keep_transform, nullptr);
+  ed::object::parent_set(op->reports, C, scene, mesh_ob, armature, type, false, false, nullptr);
+  if (old.parent != nullptr && mesh_ob->parent == armature) {
+    set_mesh_parent(*mesh_ob, *armature, armature_world, old);
+  }
 }
 
 /** Parent with empty groups named after the bones ("with bone names"). */
-static void parent_with_empty_groups(
-    bContext *C, wmOperator *op, Scene *scene, Object *mesh_ob, Object *armature)
+static void parent_with_empty_groups(bContext *C,
+                                     wmOperator *op,
+                                     Scene *scene,
+                                     Object *mesh_ob,
+                                     Object *armature,
+                                     const float4x4 &armature_world,
+                                     const ParentRecord &old)
 {
-  parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE_NAME);
+  parent_to_armature(
+      C, op, scene, mesh_ob, armature, armature_world, old, ed::object::PAR_ARMATURE_NAME);
 }
 
 static void put_armature_modifier_first(wmOperator *op, Object *mesh_ob, Object *armature)
@@ -569,8 +889,12 @@ static void put_armature_modifier_first(wmOperator *op, Object *mesh_ob, Object 
 }
 
 /** Undo what a failed Automatic weights run left on the object: modifier, groups, parent. */
-static void undo_parenting(
-    Main *bmain, Scene *scene, Object *mesh_ob, Object *armature, Span<BoneSpec> bones)
+static void undo_parenting(Main *bmain,
+                           Scene *scene,
+                           Object *mesh_ob,
+                           Object *armature,
+                           Span<BoneSpec> bones,
+                           const ParentRecord &old)
 {
   Vector<ModifierData *> mods;
   for (ModifierData &md_ref : mesh_ob->modifiers) {
@@ -595,7 +919,10 @@ static void undo_parenting(
     BKE_object_defgroup_remove(mesh_ob, dg);
   }
   if (mesh_ob->parent == armature) {
-    ed::object::parent_clear(bmain, mesh_ob, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
+    /* BFA - the old parent, type, bone and inverse come back as they were; the local transform
+     * values were never touched, so the mesh is where it was. */
+    apply_parent_fields(*mesh_ob, old);
+    DEG_id_tag_update(&mesh_ob->id, ID_RECALC_TRANSFORM);
   }
 }
 
@@ -1093,6 +1420,41 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   }
 
+  /* BFA - parents (#7373): what every mesh had as parent, read before anything is changed. The rig
+   * takes the parent that all meshes share; when they differ it takes the one of the reference
+   * (active) mesh, unless that parent is one of the selected meshes or hangs below one (the rig
+   * would become its own ancestor). */
+  Vector<ParentRecord> old_parents;
+  for (Object *ob : meshes) {
+    old_parents.append(read_parent(depsgraph, scene, ob));
+  }
+  const int reference_index = std::max(0, int(meshes.as_span().first_index_try(reference)));
+  const ParentRecord &reference_parent = old_parents[reference_index];
+  bool parents_differ = false;
+  for (const ParentRecord &rec : old_parents) {
+    parents_differ |= !same_parent(rec, reference_parent);
+  }
+  bool rig_has_parent = reference_parent.parent != nullptr;
+  for (const Object *p = reference_parent.parent; p != nullptr && rig_has_parent; p = p->parent) {
+    rig_has_parent = !meshes.as_span().contains(const_cast<Object *>(p));
+  }
+  Vector<std::string> parent_notes;
+  if (parents_differ) {
+    if (rig_has_parent) {
+      char line[160];
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("The selected meshes have different parents. The rig took the "
+                             "parent of %s"),
+                        reference->id.name + 2);
+      parent_notes.append(line);
+    }
+    else {
+      parent_notes.append(
+          RPT_("The selected meshes have different parents. The rig has no parent"));
+    }
+  }
+
   /* Armature object: its origin is the first bone's head; a symmetric rig has the origin ON the
    * plane and its local X is the plane's normal (X-Mirror works). */
   cursor.update(ANALYSE_SHARE);
@@ -1125,6 +1487,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   Object *armature = build_armature_object(
       *bmain, *scene, *view_layer, armature_name, object_to_world, rig.bones, params);
   tag_rig(*id_cast<bArmature *>(armature->data));
+  float4x4 armature_world = object_to_world;
+  if (rig_has_parent) {
+    armature_world = adopt_parent(*armature, object_to_world, reference_parent);
+  }
   BKE_collection_object_move(
       bmain, scene, first_collection_of(scene, meshes[0]), nullptr, armature);
 
@@ -1172,8 +1538,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   bool heavy_used = false;
   for (const int object_index : meshes.index_range()) {
     Object *mesh_ob = meshes[object_index];
+    write_parent_props(*mesh_ob, old_parents[object_index]);
     if (weight_mode == WeightMode::None) {
-      parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE);
+      parent_to_armature(C,
+                         op,
+                         scene,
+                         mesh_ob,
+                         armature,
+                         armature_world,
+                         old_parents[object_index],
+                         ed::object::PAR_ARMATURE);
       put_armature_modifier_first(op, mesh_ob, armature);
       continue;
     }
@@ -1184,7 +1558,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       /* An assembly of parts: every part follows its own bone with weight 1. When the original
        * mesh has another vertex count than the evaluated one (a modifier that changes it), the
        * object falls back to rigid weights by the nearest bone. */
-      parent_with_empty_groups(C, op, scene, mesh_ob, armature);
+      parent_with_empty_groups(
+          C, op, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
       /* BFA - cleanup: the bone list belongs to the merged analysis copy; every original vertex
        * takes the bone of the vertex it was merged into. */
       const int first = gathered.source_offsets[object_index];
@@ -1238,7 +1613,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       const int merged_num = gathered.object_offsets[object_index + 1] -
                              gathered.object_offsets[object_index];
       if (has_map && merged_num < mesh.verts_num) {
-        parent_with_empty_groups(C, op, scene, mesh_ob, armature);
+        parent_with_empty_groups(
+            C, op, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
         if (mesh_ob->parent == armature &&
             merged_heat_weights(*mesh_ob, gathered, object_index, rig))
         {
@@ -1246,23 +1622,31 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
           done = true;
         }
         else {
-          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
+          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones, old_parents[object_index]);
         }
       }
       if (!done) {
-        parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE_AUTO);
+        parent_to_armature(C,
+                           op,
+                           scene,
+                           mesh_ob,
+                           armature,
+                           armature_world,
+                           old_parents[object_index],
+                           ed::object::PAR_ARMATURE_AUTO);
         if (mesh_ob->parent == armature && all_vertices_weighted(*mesh_ob, rig.bones)) {
           normalize_bone_weights(*mesh_ob, rig.bones);
           done = true;
         }
         else {
-          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
+          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones, old_parents[object_index]);
           fell_back++;
         }
       }
     }
     if (!done) {
-      parent_with_empty_groups(C, op, scene, mesh_ob, armature);
+      parent_with_empty_groups(
+          C, op, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
       if (weight_mode == WeightMode::Rigid) {
         write_weights(*mesh_ob,
                       rig.bones,
@@ -1358,6 +1742,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   };
   add_lines(cleanup_notes);
+  add_lines(parent_notes);
   add_lines({built_as});
   if (!symmetry.empty()) {
     add_lines({symmetry});
@@ -1624,6 +2009,7 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
 {
   Main *bmain = CTX_data_main(C);
   Scene *scene = CTX_data_scene(C);
+  Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   int removed = 0;
   Vector<Object *> armatures_touched;
   for (Object *ob : remove_targets(C)) {
@@ -1666,10 +2052,14 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
     for (bDeformGroup *dg : groups) {
       BKE_object_defgroup_remove(ob, dg);
     }
-    /* Unparent, world matrix kept. */
+    /* The old parent comes back (type, bone, inverse); a rig of an older version stored none and
+     * the mesh is unparented with its world matrix kept, as before. */
     if (ob->parent == armature) {
-      ed::object::parent_clear(bmain, ob, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
+      if (!restore_parent(depsgraph, scene, ob, armature)) {
+        ed::object::parent_clear(bmain, ob, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
+      }
     }
+    remove_parent_props(*ob);
     DEG_id_tag_update(&ob->id, ID_RECALC_GEOMETRY | ID_RECALC_TRANSFORM);
     if (!armatures_touched.as_span().contains(armature)) {
       armatures_touched.append(armature);
