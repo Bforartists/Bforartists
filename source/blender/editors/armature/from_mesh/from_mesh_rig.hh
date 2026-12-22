@@ -108,6 +108,18 @@ enum class PlaneOffsetSource : int { Origin, BoxMiddle };
 /** Why a found plane was not used. */
 enum class SymmetryRefusal : int { None, HalfOutside, FallsApart };
 
+/** What had to be done when the chosen method found no centre line (see #analyse_rig). */
+enum class FallbackKind : int {
+  /** The method that was asked for worked. */
+  None,
+  /** The other centre line method (Limbs after Blob, Blob after Limbs). */
+  OtherMethod,
+  /** One bone per separate piece of the mesh. */
+  Pieces,
+  /** One bone along the longest direction of the shape. */
+  SingleBone,
+};
+
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
 struct RigResult {
   Vector<BoneSpec> bones;
@@ -127,6 +139,8 @@ struct RigResult {
   float3 plane_normal = float3(1.0f, 0.0f, 0.0f);
   float plane_d = 0.0f;
   int chains = 0;
+  /** Set when no method found a centre line and the next best rig was made. */
+  FallbackKind fallback = FallbackKind::None;
   /** False when the progress callback stopped the run. */
   bool finished = true;
   Vector<NamedValue> timing;

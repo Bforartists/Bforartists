@@ -518,6 +518,21 @@ static Collection *first_collection_of(Scene *scene, const Object *ob)
 /** The method that ran, in the words of the Shape option. */
 static std::string summary_method_text(const RigResult &rig)
 {
+  /* BFA - the rigs made when the chosen method found no center line say so. */
+  switch (rig.fallback) {
+    case FallbackKind::OtherMethod:
+      return rig.method == "BLOB" ?
+                 RPT_("Built from the volume (Blob) because the center line found nothing") :
+                 RPT_(
+                     "Built from the center line (Limbs and Sheets) because the volume found "
+                     "nothing");
+    case FallbackKind::Pieces:
+      return RPT_("Built as separate rigid pieces because no center line was found");
+    case FallbackKind::SingleBone:
+      return RPT_("One bone along the longest direction because no center line was found");
+    case FallbackKind::None:
+      break;
+  }
   if (rig.method == "PIECES") {
     return RPT_("Built as separate rigid pieces");
   }

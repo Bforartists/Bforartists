@@ -368,6 +368,13 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
       if (vp.second) {
         pick = pick == "BLOB" ? "LIMBS" : "BLOB";
       }
+      /* BFA - a voxel centre line without an edge is no centre line (a small convex shape that
+       * thins down to nothing: a boot, a star, a chair of 200 triangles). On an open mesh the
+       * "at least as many ends" test is off, and 0 ends passed it, so the empty line was picked
+       * and the tool refused. The contraction line is used then. */
+      if (voxel.edges.is_empty()) {
+        pick = "LIMBS";
+      }
     }
     else {
       pick = "BLOB";
@@ -1206,7 +1213,9 @@ static void limit_bones(RigResult &R, const int max_bones)
   R.bones = std::move(kept);
 }
 
-RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+static RigResult analyse_rig_first(const AnalysisInput &in,
+                                   const RigOptions &opts,
+                                   ProgressFn progress)
 {
   /* BFA - round 5: clothes lying on a body and thin membranes between other shells do not make a
    * centre line of their own; the rig comes from the body shells and the weights of every vertex
@@ -1240,6 +1249,127 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
   }
   RigResult R = analyse_rig_mesh(in, opts, progress);
   limit_bones(R, opts.max_bones);
+  return R;
+}
+
+/**
+ * BFA - one bone along the longest direction of the shape (the axis of most spread of the
+ * vertices), the rig of last resort for a closed ordinary mesh that has no centre line (a small
+ * convex shape). The head is the lower end. Empty when all vertices lie on one point.
+ */
+static RigResult single_bone_rig(const AnalysisInput &in)
+{
+  RigResult R;
+  R.method = "SINGLE";
+  R.symmetry_status = SymmetryStatus::Plain;
+  const Span<float3> V = in.mesh.positions;
+  if (V.is_empty()) {
+    return R;
+  }
+  double3 mean(0.0);
+  for (const float3 &p : V) {
+    mean += double3(p);
+  }
+  mean /= double(V.size());
+  double cov[3][3] = {};
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        cov[i][j] += d[i] * d[j];
+      }
+    }
+  }
+  /* Power iteration for the axis of most spread; a start that is not an axis of symmetry. */
+  double3 axis(0.577, 0.5771, 0.5769);
+  for (int it = 0; it < 64; it++) {
+    double3 next(0.0);
+    for (int i = 0; i < 3; i++) {
+      next[i] = cov[i][0] * axis[0] + cov[i][1] * axis[1] + cov[i][2] * axis[2];
+    }
+    const double len = math::length(next);
+    if (len < 1e-30) {
+      break;
+    }
+    axis = next / len;
+  }
+  if (axis.z < 0.0) {
+    axis = -axis;
+  }
+  double lo = 1e300, hi = -1e300, radius = 0.0;
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    const double t = math::dot(d, axis);
+    lo = std::min(lo, t);
+    hi = std::max(hi, t);
+    radius += math::length(d - axis * t);
+  }
+  radius /= double(V.size());
+  if (!(hi - lo > 1e-9)) {
+    return R;
+  }
+  BoneSpec b;
+  b.name = "root";
+  b.head = float3(mean + axis * lo);
+  b.tail = float3(mean + axis * hi);
+  b.radius_head = b.radius_tail = b.weight_radius_head = float(radius);
+  b.parent = -1;
+  b.connect = false;
+  b.group = BoneGroup::Root;
+  b.joint_head = 0;
+  b.joint_tail = 1;
+  R.bones.append(std::move(b));
+  R.chains = 1;
+  return R;
+}
+
+/**
+ * BFA - what is done when the chosen method ends without a bone, in this order: the other centre
+ * line method, one bone per separate piece, one bone along the longest direction. The result
+ * says which one made the rig (`fallback`), the operator tells the user. Meshes with usable
+ * faces always get at least one bone.
+ */
+static RigResult analyse_rig_fallback(const AnalysisInput &in,
+                                      const RigOptions &opts,
+                                      const std::string &tried,
+                                      ProgressFn progress)
+{
+  for (const Shape shape : {Shape::Limbs, Shape::Blob}) {
+    if (opts.shape == shape || (tried == (shape == Shape::Blob ? "BLOB" : "LIMBS"))) {
+      continue;
+    }
+    RigOptions o = opts;
+    o.shape = shape;
+    o.variation = 0;
+    RigResult R = analyse_rig_first(in, o, progress);
+    if (!R.finished || !R.bones.is_empty()) {
+      R.fallback = FallbackKind::OtherMethod;
+      return R;
+    }
+  }
+  if (opts.shape != Shape::Pieces) {
+    RigOptions o = opts;
+    o.shape = Shape::Pieces;
+    RigResult R = analyse_rig_first(in, o, progress);
+    if (!R.finished || (!R.bones.is_empty() && R.method == "PIECES")) {
+      R.fallback = FallbackKind::Pieces;
+      return R;
+    }
+  }
+  RigResult R = single_bone_rig(in);
+  if (!R.bones.is_empty()) {
+    R.fallback = FallbackKind::SingleBone;
+  }
+  return R;
+}
+
+RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+{
+  RigResult R = analyse_rig_first(in, opts, progress);
+  if (R.finished && R.bones.is_empty() && !in.mesh.positions.is_empty()) {
+    R = analyse_rig_fallback(in, opts, R.method, progress);
+    limit_bones(R, opts.max_bones);
+  }
   return R;
 }
 

@@ -209,7 +209,12 @@ void refine_centre(Graph &graph, const SurfaceBVH &bvh, const RefineSettings &s)
       if (a < b) {
         const float L = math::distance(graph.P[a], graph.P[b]);
         const float r = std::max(0.5f * (graph.Rin[a] + graph.Rin[b]), 1e-9f);
-        const int n = int(L / (s.spacing * r));
+        /* BFA - a node on the surface of an open mesh has a radius of about 0 and the edge was cut
+         * into hundreds of millions of pieces (a chicken of 2000 triangles made 11 million nodes
+         * and took 17 s). The node limit now holds inside one edge too: no more pieces than what
+         * is left of it. */
+        const int n = int(std::min<float>(L / (s.spacing * r),
+                                          float(std::max(s.max_nodes - graph.size(), 0) + 1)));
         if (n >= 2) {
           int cur = a;
           for (int k = 1; k < n; k++) {
@@ -450,10 +455,56 @@ int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float ga
       max_radius[i] = std::max(max_radius[i], m.radius);
     }
   }
+  Vector<int2> touch_sorted(touch);
+  std::sort(touch_sorted.begin(), touch_sorted.end(), [](const int2 &a, const int2 &b) {
+    return std::tie(a.x, a.y) < std::tie(b.x, b.y);
+  });
+  auto touching = [&](const int a, const int b) {
+    const int2 key(std::min(a, b), std::max(a, b));
+    return std::binary_search(
+        touch_sorted.begin(), touch_sorted.end(), key, [](const int2 &p, const int2 &q) {
+          return std::tie(p.x, p.y) < std::tie(q.x, q.y);
+        });
+  };
+  /* BFA - a join is only made when the gap of a pair is within `gap_factor` times the thinner
+   * piece (or the meshes of the two pieces touch), and no gap is smaller than the distance of the
+   * two boxes of the samples minus the two largest radii. A pair beyond that cannot be joined, so
+   * it is not compared at all: a thinned thin shell (a voxel centre line of 474 pieces and 88000
+   * samples) took 8 s to 67 s in the all-pairs scan, now only the pieces that lie near each other
+   * are compared. The pairs that are compared give the same gaps, so the joins are the same. */
+  Vector<float3> box_lo(nc), box_hi(nc);
+  for (const int i : IndexRange(nc)) {
+    box_lo[i] = box_hi[i] = sample_points[i][0];
+    for (const float3 &p : sample_points[i]) {
+      box_lo[i] = math::min(box_lo[i], p);
+      box_hi[i] = math::max(box_hi[i], p);
+    }
+  }
+  auto cannot_join = [&](const int i, const int j) {
+    const float3 d = math::max(math::max(box_lo[j] - box_hi[i], box_lo[i] - box_hi[j]),
+                               float3(0.0f));
+    const float lower = math::length(d) - max_radius[i] - max_radius[j];
+    const float limit = gap_factor * std::max(std::min(thick[i], thick[j]), 1e-9f);
+    /* A margin for rounding. */
+    if (lower <= limit + 1e-3f * (std::abs(lower) + limit)) {
+      return false;
+    }
+    for (const int a : shells[i]) {
+      for (const int c : shells[j]) {
+        if (touching(a, c)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  };
   for (int i = 0; i < nc; i++) {
     const Vector<float3> &A = sample_points[i];
     for (int j = i + 1; j < nc; j++) {
       const Vector<float3> &B = sample_points[j];
+      if (cannot_join(i, j)) {
+        continue;
+      }
       const bool use_tree = int64_t(A.size()) * int64_t(B.size()) > BRUTE_FORCE_PAIRS;
       if (use_tree && !trees[j]) {
         trees[j] = std::make_unique<KDTree<float3>>(B.as_span());
@@ -525,17 +576,6 @@ int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float ga
   };
   std::stable_sort(
       best.begin(), best.end(), [](const Best &a, const Best &b) { return a.gap < b.gap; });
-  Vector<int2> touch_sorted(touch);
-  std::sort(touch_sorted.begin(), touch_sorted.end(), [](const int2 &a, const int2 &b) {
-    return std::tie(a.x, a.y) < std::tie(b.x, b.y);
-  });
-  auto touching = [&](const int a, const int b) {
-    const int2 key(std::min(a, b), std::max(a, b));
-    return std::binary_search(
-        touch_sorted.begin(), touch_sorted.end(), key, [](const int2 &p, const int2 &q) {
-          return std::tie(p.x, p.y) < std::tie(q.x, q.y);
-        });
-  };
   int joins = 0;
   for (const Best &b : best) {
     const bool near = b.gap <= gap_factor * std::max(std::min(thick[b.i], thick[b.j]), 1e-9f);
