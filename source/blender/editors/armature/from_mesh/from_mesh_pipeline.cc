@@ -1305,23 +1305,31 @@ static void expand_vertex_bones(RigResult &R, const BodyMesh &body, const TriMes
       left.append(v);
     }
   }
-  if (!left.is_empty()) {
-    Vector<WeightBone> capsules;
-    for (const BoneSpec &b : R.bones) {
-      WeightBone w;
-      w.head = b.head;
-      w.tail = b.tail;
-      w.radius_head = b.radius_head;
-      w.radius_tail = b.radius_tail;
-      capsules.append(w);
+  /* The root of an assembly does not deform (it has no vertex group): a shell nearest to it would
+   * be left without weights, so only the parts are candidates. */
+  Vector<WeightBone> capsules;
+  Vector<int> capsule_bone;
+  for (const int i : R.bones.index_range()) {
+    const BoneSpec &b = R.bones[i];
+    if (b.no_deform) {
+      continue;
     }
+    WeightBone w;
+    w.head = b.head;
+    w.tail = b.tail;
+    w.radius_head = b.radius_head;
+    w.radius_tail = b.radius_tail;
+    capsules.append(w);
+    capsule_bone.append(i);
+  }
+  if (!left.is_empty() && !capsules.is_empty()) {
     Array<float3> points(left.size());
     for (const int k : left.index_range()) {
       points[k] = whole.positions[left[k]];
     }
     const Array<int> nearest = nearest_bones(points, capsules);
     for (const int k : left.index_range()) {
-      expanded[left[k]] = nearest[k];
+      expanded[left[k]] = capsule_bone[nearest[k]];
     }
   }
   R.vertex_bone = std::move(expanded);

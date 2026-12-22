@@ -826,7 +826,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   const GatheredMesh gathered = gather_meshes(*depsgraph, meshes, reference);
   if (gathered.tris.is_empty()) {
-    BKE_report(op->reports, RPT_ERROR, RPT_("The selected meshes have no faces"));
+    /* BFA - cleanup (#7373): faces that all collapsed in the merge (every vertex on one point) are
+     * still faces: the refusal is the one that mesh got before the merge existed. */
+    BKE_report(op->reports,
+               RPT_ERROR,
+               gathered.cleanup.degenerate_triangles > 0 ?
+                   RPT_("No center line found in the selected meshes") :
+                   RPT_("The selected meshes have no faces"));
     return cancel();
   }
 
