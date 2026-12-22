@@ -52,6 +52,7 @@
 #include "BLI_disjoint_set.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
+#include "BLI_set.hh"
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
@@ -323,6 +324,14 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
   }
   Vector<int3> pc;
   Vector<int64_t> pf;
+  /* BFA - a voxel is tested again only when one of its 26 neighbours was deleted since its last
+   * test (`dirty`, indexed like `tl.occ`): whether it is deletable depends on those 26 cells and
+   * nothing else, so the answer cannot have changed, and the result is the same skeleton, voxel
+   * for voxel. Every pass tested every voxel that was left, which for a body whose skeleton stays
+   * a surface (603000 voxels on a thinned quad wolf) was 13 s of the Blob run. Voxels of one
+   * parity class are never neighbours, so the flags of a class can be set in any order. */
+  Vector<uint8_t> dirty(tl.occ.size(), 0);
+  const NeighbourTables &nt = tables();
   int cursor = 0;
   for (int lvl = 1; lvl <= max_layer; lvl++) {
     if (progress && !progress(float(lvl) / float(max_layer))) {
@@ -331,6 +340,7 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
     while (cursor < order.size() && layer_of[order[cursor]] == lvl) {
       pc.append(tl.c[order[cursor]]);
       pf.append(tl.flat(tl.c[order[cursor]]));
+      dirty[pf.last()] = 1;
       cursor++;
     }
     while (true) {
@@ -340,7 +350,15 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
         classes[(p.x & 1) | ((p.y & 1) << 1) | ((p.z & 1) << 2)].append(i);
       }
       int removed = 0;
-      for (const Vector<int> &sel : classes) {
+      for (const Vector<int> &members : classes) {
+        /* Asked when the class is its turn: a deletion of an earlier class of this pass has made
+         * its neighbours dirty, and they are tested in this pass as they always were. */
+        Vector<int> sel;
+        for (const int i : members) {
+          if (dirty[pf[i]]) {
+            sel.append(i);
+          }
+        }
         if (sel.is_empty()) {
           continue;
         }
@@ -351,9 +369,15 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
           }
         });
         for (const int k : sel.index_range()) {
+          dirty[pf[sel[k]]] = 0;
+        }
+        for (const int k : sel.index_range()) {
           if (dele[k]) {
             tl.occ[pf[sel[k]]] = 0;
             removed++;
+            for (const int3 &offset : nt.offs) {
+              dirty[tl.flat(pc[sel[k]] + offset)] = 1;
+            }
           }
         }
       }
@@ -827,14 +851,17 @@ static Adjacency build_graph(Span<int3> sc)
 static Vector<Vector<int>> extract_chains(const Adjacency &adj, const Vector<bool> &alive)
 {
   Vector<Vector<int>> chains;
-  std::vector<std::pair<int, int>> seen_edge;
-  auto seen = [&](const int a, const int b) {
-    return std::binary_search(seen_edge.begin(), seen_edge.end(), std::pair<int, int>(a, b));
+  /* BFA - a hash set: the visited edges were a sorted vector that every new chain inserted into
+   * (a memmove of the whole tail), which is quadratic in the number of chains. The thinned
+   * centre line of a quad-modelled wolf, merged by the cleanup into closed shells, has 603000
+   * skeleton voxels and took 82 s here (of 98 s for the whole Blob run); the answer is the same
+   * set of visited edges, so the chains and the rig do not change. */
+  Set<uint64_t> seen_edge;
+  auto edge_key = [](const int a, const int b) {
+    return (uint64_t(uint32_t(a)) << 32) | uint32_t(b);
   };
-  auto add_seen = [&](const int a, const int b) {
-    const std::pair<int, int> e(a, b);
-    seen_edge.insert(std::lower_bound(seen_edge.begin(), seen_edge.end(), e), e);
-  };
+  auto seen = [&](const int a, const int b) { return seen_edge.contains(edge_key(a, b)); };
+  auto add_seen = [&](const int a, const int b) { seen_edge.add(edge_key(a, b)); };
   const int n = adj.size();
   for (int k = 0; k < n; k++) {
     if (!alive[k] || adj[k].size() == 2) {
