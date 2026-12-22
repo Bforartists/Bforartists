@@ -137871,8 +137871,8 @@ msgid "Armature from Mesh"
 msgstr "Örgüden Armatür"
 
 # BFA - machine translated, please review
-msgid "Make a posable rig from the selected mesh objects"
-msgstr "Seçilen örgü nesnelerinden pozlanabilir bir rig oluşturur"
+msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
+msgstr "Seçili örgü nesnelerinden temel bir rig oluşturur. Ayarlamak için poz verilebilir bir başlangıçtır, bitmiş bir rig değildir"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -138111,48 +138111,8 @@ msgid "Built from the center line (Limbs and Sheets)"
 msgstr "Merkez çizgisinden oluşturuldu (Uzuvlar ve Levhalar)"
 
 # BFA - machine translated, please review
-msgid "Symmetry off"
-msgstr "Simetri kapalı"
-
-# BFA - machine translated, please review
 msgid "Not symmetric: plain rig"
 msgstr "Simetrik değil: düz rig"
-
-# BFA - machine translated, please review
-msgid "One bone per piece"
-msgstr "Parça başına bir kemik"
-
-# BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
-msgstr "Aynalanmış bir merkez çizgisi için yeterince simetrik değil (%s): düz rig"
-
-# BFA - machine translated, please review
-msgid "Symmetric about the plane of %s (share %.2f)"
-msgstr "%s düzlemine göre simetrik (pay %.2f)"
-
-# BFA - machine translated, please review
-msgid "mirrored half not inside the mesh"
-msgstr "aynalanan yarı örgünün içinde değil"
-
-# BFA - machine translated, please review
-msgid "center line would fall apart"
-msgstr "merkez çizgisi parçalanırdı"
-
-# BFA - machine translated, please review
-msgid "local X"
-msgstr "yerel X"
-
-# BFA - machine translated, please review
-msgid "world X"
-msgstr "dünya X"
-
-# BFA - machine translated, please review
-msgid "origin"
-msgstr "orijin"
-
-# BFA - machine translated, please review
-msgid "box middle"
-msgstr "kutu ortası"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -138195,22 +138155,6 @@ msgstr "Parçaları Tanı"
 # BFA - machine translated, please review
 msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
 msgstr "Eller gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak) oluşturur. Tanınmayanlar düz sonucu korur"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: bones: %d, %.1f s. %s"
-msgstr "Örgüden Armatür: kemik: %d, %.1f sn. %s"
-
-# BFA - machine translated, please review
-msgid "Shape: Limbs and Sheets"
-msgstr "Şekil: Uzuvlar ve Levhalar"
-
-# BFA - machine translated, please review
-msgid "Shape: Blob"
-msgstr "Şekil: Küme"
-
-# BFA - machine translated, please review
-msgid "Shape: Separate Pieces"
-msgstr "Şekil: Ayrı Parçalar"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -138267,3 +138211,59 @@ msgstr "Bu Varyasyon için belirgin biçimde farklı bir rig bulunamadı, en yak
 # BFA - machine translated, please review
 msgid "Automatic weights failed, Smooth used (objects: %d)"
 msgstr "Otomatik ağırlıklar başarısız oldu, Pürüzsüz kullanıldı (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
+msgstr "Simetrik şekil: rig yansıtılır, .L ve .R kemikleriyle"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
+msgstr "Yansıtılmış rig için yeterince simetrik değil: bir yarı diğerine uymuyor. Düz rig"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
+msgstr "Yansıtılmış rig için yeterince simetrik değil: orta çizgi dağılırdı. Düz rig"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "Kemikler: %d. Kök kemik bir tutamaçtır ve hiçbir şeyi bozmaz"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic, the mesh follows the bones smoothly"
+msgstr "Ağırlıklar: Otomatik, örgü kemikleri yumuşakça izler"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth, set from the distance to the bones"
+msgstr "Ağırlıklar: Pürüzsüz, kemiklere olan uzaklıktan ayarlandı"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid, every vertex follows one bone"
+msgstr "Ağırlıklar: Katı, her köşe tek bir kemiği izler"
+
+# BFA - machine translated, please review
+msgid "Weights: every separate piece follows its own bone"
+msgstr "Ağırlıklar: her ayrı parça kendi kemiğini izler"
+
+# BFA - machine translated, please review
+msgid "Weights: none, the mesh is not weighted to the bones yet"
+msgstr "Ağırlıklar: yok, örgü henüz kemiklere ağırlıklandırılmadı"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Ayrıntılar Bilgi düzenleyicisinde"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Ağırlıklar Pürüzsüz'e döndü, Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. İstenenden farklı şekilde oluşturuldu, Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Bazı seçeneklerin etkisi olmadı, Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Simetrik değil, düz rig, Bilgi düzenleyicisine bakın"

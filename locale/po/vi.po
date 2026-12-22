@@ -184994,8 +184994,8 @@ msgid "Armature from Mesh"
 msgstr "Khung Rối Từ Khung Lưới"
 
 # BFA - machine translated, please review
-msgid "Make a posable rig from the selected mesh objects"
-msgstr "Tạo một rig có thể tạo dáng từ các đối tượng khung lưới đã chọn"
+msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
+msgstr "Tạo một rig cơ bản từ các đối tượng lưới đã chọn. Đây là điểm khởi đầu có thể tạo dáng để tinh chỉnh, không phải rig hoàn chỉnh"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -185234,48 +185234,8 @@ msgid "Built from the center line (Limbs and Sheets)"
 msgstr "Được tạo từ đường tâm (Chi và Tấm)"
 
 # BFA - machine translated, please review
-msgid "Symmetry off"
-msgstr "Tắt đối xứng"
-
-# BFA - machine translated, please review
 msgid "Not symmetric: plain rig"
 msgstr "Không đối xứng: rig đơn giản"
-
-# BFA - machine translated, please review
-msgid "One bone per piece"
-msgstr "Một xương cho mỗi mảnh"
-
-# BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
-msgstr "Không đủ đối xứng cho đường tâm đối xứng gương (%s): rig đơn giản"
-
-# BFA - machine translated, please review
-msgid "Symmetric about the plane of %s (share %.2f)"
-msgstr "Đối xứng qua mặt phẳng của %s (tỷ lệ %.2f)"
-
-# BFA - machine translated, please review
-msgid "mirrored half not inside the mesh"
-msgstr "nửa đối xứng gương không nằm trong khung lưới"
-
-# BFA - machine translated, please review
-msgid "center line would fall apart"
-msgstr "đường tâm sẽ bị rã ra"
-
-# BFA - machine translated, please review
-msgid "local X"
-msgstr "X cục bộ"
-
-# BFA - machine translated, please review
-msgid "world X"
-msgstr "X thế giới"
-
-# BFA - machine translated, please review
-msgid "origin"
-msgstr "gốc tọa độ"
-
-# BFA - machine translated, please review
-msgid "box middle"
-msgstr "giữa hộp"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185318,22 +185278,6 @@ msgstr "Nhận Diện Các Phần"
 # BFA - machine translated, please review
 msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
 msgstr "Nhận diện các phần như bàn tay và dựng chúng từ một mẫu đơn giản (lòng bàn tay, ngón tay và ngón cái). Phần không được nhận diện giữ kết quả đơn giản"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: bones: %d, %.1f s. %s"
-msgstr "Khung Rối Từ Khung Lưới: xương: %d, %.1f giây. %s"
-
-# BFA - machine translated, please review
-msgid "Shape: Limbs and Sheets"
-msgstr "Hình Dạng: Chi và Tấm"
-
-# BFA - machine translated, please review
-msgid "Shape: Blob"
-msgstr "Hình Dạng: Khối"
-
-# BFA - machine translated, please review
-msgid "Shape: Separate Pieces"
-msgstr "Hình Dạng: Các Mảnh Tách Rời"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185390,3 +185334,59 @@ msgstr "Không tìm thấy bộ rig khác biệt rõ rệt cho Biến Thể này
 # BFA - machine translated, please review
 msgid "Automatic weights failed, Smooth used (objects: %d)"
 msgstr "Trọng số tự động thất bại, đã dùng Làm Mịn (số đối tượng: %d)"
+
+# BFA - machine translated, please review
+msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
+msgstr "Hình dạng đối xứng: rig được phản chiếu, với các xương .L và .R"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
+msgstr "Chưa đủ đối xứng cho rig phản chiếu: một nửa không khớp với nửa kia. Rig đơn giản"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
+msgstr "Chưa đủ đối xứng cho rig phản chiếu: đường tâm sẽ bị rời ra. Rig đơn giản"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "Xương: %d. Xương gốc là một tay nắm và không làm biến dạng gì"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic, the mesh follows the bones smoothly"
+msgstr "Trọng Số: Tự Động, lưới đi theo xương một cách mượt mà"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth, set from the distance to the bones"
+msgstr "Trọng Số: Làm Mịn, đặt theo khoảng cách đến xương"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid, every vertex follows one bone"
+msgstr "Trọng Số: Cứng, mỗi đỉnh đi theo một xương"
+
+# BFA - machine translated, please review
+msgid "Weights: every separate piece follows its own bone"
+msgstr "Trọng Số: mỗi mảnh tách rời đi theo xương riêng của nó"
+
+# BFA - machine translated, please review
+msgid "Weights: none, the mesh is not weighted to the bones yet"
+msgstr "Trọng Số: không có, lưới chưa được gán trọng số cho xương"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Xem thêm trong trình biên tập Thông Tin"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Trọng số đã chuyển về Làm Mịn, xem trình biên tập Thông Tin"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Được tạo theo cách khác với yêu cầu, xem trình biên tập Thông Tin"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Một số tùy chọn không có tác dụng, xem trình biên tập Thông Tin"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Không đối xứng, rig đơn giản, xem trình biên tập Thông Tin"

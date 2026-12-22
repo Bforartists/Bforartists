@@ -168425,8 +168425,8 @@ msgid "Armature from Mesh"
 msgstr "메시에서 아마츄어"
 
 # BFA - machine translated, please review
-msgid "Make a posable rig from the selected mesh objects"
-msgstr "선택한 메시 오브젝트로 포즈를 잡을 수 있는 리그를 만듭니다"
+msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
+msgstr "선택한 메시 오브젝트로 기본 리그를 만듭니다. 조정해서 쓰는 포즈 가능한 출발점이며, 완성된 리그가 아닙니다"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -168665,48 +168665,8 @@ msgid "Built from the center line (Limbs and Sheets)"
 msgstr "중심선으로 만들었습니다 (팔다리와 시트)"
 
 # BFA - machine translated, please review
-msgid "Symmetry off"
-msgstr "대칭 끔"
-
-# BFA - machine translated, please review
 msgid "Not symmetric: plain rig"
 msgstr "대칭 아님: 단순 리그"
-
-# BFA - machine translated, please review
-msgid "One bone per piece"
-msgstr "조각마다 뼈대 하나"
-
-# BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
-msgstr "거울 중심선을 만들기에는 대칭이 충분하지 않습니다 (%s): 단순 리그"
-
-# BFA - machine translated, please review
-msgid "Symmetric about the plane of %s (share %.2f)"
-msgstr "%s의 평면에 대해 대칭 (비율 %.2f)"
-
-# BFA - machine translated, please review
-msgid "mirrored half not inside the mesh"
-msgstr "거울로 복사한 절반이 메시 안에 있지 않습니다"
-
-# BFA - machine translated, please review
-msgid "center line would fall apart"
-msgstr "중심선이 끊어집니다"
-
-# BFA - machine translated, please review
-msgid "local X"
-msgstr "로컬 X"
-
-# BFA - machine translated, please review
-msgid "world X"
-msgstr "월드 X"
-
-# BFA - machine translated, please review
-msgid "origin"
-msgstr "원점"
-
-# BFA - machine translated, please review
-msgid "box middle"
-msgstr "상자 중앙"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -168749,22 +168709,6 @@ msgstr "부분 인식"
 # BFA - machine translated, please review
 msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
 msgstr "손과 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지)으로 만듭니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: bones: %d, %.1f s. %s"
-msgstr "메시에서 아마츄어: 뼈대: %d개, %.1f초. %s"
-
-# BFA - machine translated, please review
-msgid "Shape: Limbs and Sheets"
-msgstr "셰이프: 팔다리와 시트"
-
-# BFA - machine translated, please review
-msgid "Shape: Blob"
-msgstr "셰이프: 덩어리"
-
-# BFA - machine translated, please review
-msgid "Shape: Separate Pieces"
-msgstr "셰이프: 분리된 조각"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -168821,3 +168765,59 @@ msgstr "이 변형에서는 뚜렷이 다른 리그를 찾지 못했습니다. �
 # BFA - machine translated, please review
 msgid "Automatic weights failed, Smooth used (objects: %d)"
 msgstr "자동화 웨이트 실패, 스무스 사용 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
+msgstr "대칭 형태: 리그가 미러링되고 .L 및 .R 뼈대가 생깁니다"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
+msgstr "미러링 리그로 만들기에는 대칭이 부족합니다: 한쪽이 다른 쪽과 맞지 않습니다. 단순 리그"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
+msgstr "미러링 리그로 만들기에는 대칭이 부족합니다: 중심선이 끊어집니다. 단순 리그"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "뼈대: %d. 루트 뼈대는 손잡이이며 아무것도 변형하지 않습니다"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic, the mesh follows the bones smoothly"
+msgstr "웨이트: 자동화, 메시가 뼈대를 부드럽게 따릅니다"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth, set from the distance to the bones"
+msgstr "웨이트: 스무스, 뼈대와의 거리로 설정했습니다"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid, every vertex follows one bone"
+msgstr "웨이트: 단단한, 모든 버텍스가 뼈대 하나를 따릅니다"
+
+# BFA - machine translated, please review
+msgid "Weights: every separate piece follows its own bone"
+msgstr "웨이트: 분리된 각 조각이 자기 뼈대를 따릅니다"
+
+# BFA - machine translated, please review
+msgid "Weights: none, the mesh is not weighted to the bones yet"
+msgstr "웨이트: 없음, 메시에 아직 뼈대 웨이트가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 자세한 내용은 정보 에디터에서 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 웨이트가 스무스로 바뀌었습니다. 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 요청과 다른 방식으로 만들었습니다. 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 일부 옵션이 적용되지 않았습니다. 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 대칭 아님, 단순 리그입니다. 정보 에디터를 확인하세요"
