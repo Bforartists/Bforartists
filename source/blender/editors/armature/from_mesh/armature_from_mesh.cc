@@ -729,9 +729,7 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
        option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
        option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
   {
-    out.append(
-        RPT_("These options do not apply to separate rigid pieces: Detail, Straighten, Spacing, "
-             "Root, Bone Length, Variation"));
+    out.append(RPT_("Changed options do not apply to separate rigid pieces"));
   }
   else {
     for (const NamedValue &v : rig.info) {
@@ -754,9 +752,7 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
                     option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
                     option_changed(ptr, "bone_length")))
   {
-    out.append(
-        RPT_("These options do not apply to a recognized hand: Straighten, Spacing, Root, "
-             "Bone Length"));
+    out.append(RPT_("Changed options do not apply to a recognized hand"));
   }
   return out;
 }
@@ -788,12 +784,13 @@ static Vector<std::string> summary_cleanup_text(const CleanupStats &cleanup, con
 }
 
 /**
- * BFA - review 7: the status bar shows about 120 characters of a line at a window width of 1600
- * pixels (measured on the longest summary of the test units), less in a narrower window. The line
- * that stays there is kept to this many characters and to #SUMMARY_LINE_MAX_NOTES notes; what does
- * not fit is in the Info editor.
+ * BFA - review 7: the status bar banner is at most 800 pixels wide (#REPORT_BANNER_MAX_WIDTH), the
+ * review measured about 120 characters of a long line at a window width of 1600 pixels and the
+ * middle was cut. The line that stays there is kept to this many characters (the longest line of
+ * the 281 test units is 118) and to #SUMMARY_LINE_MAX_NOTES notes; what does not fit is in the
+ * Info editor.
  */
-constexpr int SUMMARY_LINE_MAX_CHARS = 110;
+constexpr int SUMMARY_LINE_MAX_CHARS = 118;
 constexpr int SUMMARY_LINE_MAX_NOTES = 2;
 
 /** The method that ran, in the words of the Shape option. */
@@ -1297,7 +1294,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     char failed[192];
     BLI_snprintf_utf8(failed,
                       sizeof(failed),
-                      RPT_("Automatic weights failed, Smooth weights used (objects: %d)"),
+                      RPT_("Automatic weights failed, Smooth used (objects: %d)"),
                       fell_back);
     weight_notes.append(failed);
   }
@@ -1318,9 +1315,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
 
   /* The status bar line. A rig built another way than asked says so in a sentence that names the
-   * method itself, otherwise the short method name is used. Notes in the order of importance:
-   * what was recognized, what explains a rig that is not what was asked (fallback, options that
-   * do nothing, weights), nothing of the housekeeping (merged patches, small parts, symmetry). */
+   * method itself, otherwise the short method name is used. Notes in the order of importance: what
+   * explains a change that had no effect (options), what was recognized, the weights fallback,
+   * nothing of the housekeeping (merged patches, small parts, symmetry). */
   const bool fallback = rig.fallback != FallbackKind::None;
   const char *shape_name = rig.method == "PIECES" ? RPT_("Shape: Separate Pieces") :
                            rig.method == "BLOB"   ? RPT_("Shape: Blob") :
@@ -1328,13 +1325,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   char head[512];
   BLI_snprintf_utf8(head,
                     sizeof(head),
-                    RPT_("Armature from Mesh: bones: %d, time: %.1f s. %s"),
+                    RPT_("Armature from Mesh: bones: %d, %.1f s. %s"),
                     int(rig.bones.size()),
                     now_seconds() - t_start,
                     fallback ? built_as.c_str() : shape_name);
   std::string summary = head;
   Vector<const std::string *> important;
-  const Vector<std::string> *important_groups[] = {&parts_notes, &option_notes, &weight_notes};
+  /* The notes of options that did nothing come first: the user has just changed something and sees
+   * no change, which is the one thing the line must explain. They exist only then. */
+  const Vector<std::string> *important_groups[] = {&option_notes, &parts_notes, &weight_notes};
   for (const Vector<std::string> *group : important_groups) {
     for (const std::string &note : *group) {
       important.append(&note);
