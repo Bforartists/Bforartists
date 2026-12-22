@@ -111,6 +111,10 @@ constexpr float SINGLE_OFF_PLANE = 0.08f;
 constexpr float FINGER_RADIUS_SPREAD = 2.6f, THUMB_REACH = 1.7f;
 /** Distance of neighbouring knuckles in finger lengths (a hand: about 0.25). */
 constexpr float KNUCKLE_GAP_MIN = 0.12f, KNUCKLE_GAP_MAX = 0.55f;
+/** The largest gap of two neighbouring knuckles, in finger lengths. Measured on the 74 recognized
+ * hands of the test sets (review 7): 0.28 to 0.73 (a heavy flat hand); a fox taken for a hand:
+ * 1.08. */
+constexpr float KNUCKLE_GAP_LARGEST = 0.9f;
 /** The wrist is the narrowest ring within this share of a palm length around the estimate; the
  * bias makes a ring further away count as that much wider (at the edge of the scan). */
 constexpr int WRIST_SCAN_STEPS = 10;
@@ -1010,6 +1014,13 @@ static bool analyse_patch(const Patch &patch,
     const float gap = median_of(gaps);
     if (gap < KNUCKLE_GAP_MIN || gap > KNUCKLE_GAP_MAX) {
       r_reason = 20;
+      return false;
+    }
+    /* No finger stands a finger length apart from its neighbour: the median alone let a standing
+     * fox through (legs and tail as fingers, one gap of 1.08 finger lengths between its front and
+     * hind legs). */
+    if (*std::max_element(gaps.begin(), gaps.end()) > KNUCKLE_GAP_LARGEST) {
+      r_reason = 25;
       return false;
     }
     if (math::distance(r_fit.thumb.joint[3], r_fit.palm_end) > THUMB_REACH * finger_len) {
