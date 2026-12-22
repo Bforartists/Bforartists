@@ -515,6 +515,34 @@ static Collection *first_collection_of(Scene *scene, const Object *ob)
   return found ? found : scene->master_collection;
 }
 
+/**
+ * BFA - smart parts (#7373): what was recognized, as one translated sentence per group of equal
+ * hands (whole sentences, no plural glued from pieces). Empty when nothing was recognized.
+ */
+static std::string summary_parts_text(const RigResult &rig)
+{
+  std::string out;
+  for (const RecognizedHand &h : rig.hands) {
+    char line[160];
+    if (h.mitten) {
+      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: hands: %d, mitten"), h.count);
+    }
+    else {
+      /* Stage 1 only recognizes hands that have a thumb. */
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("Recognized: hands: %d, fingers per hand: %d, with thumb"),
+                        h.count,
+                        h.fingers);
+    }
+    if (!out.empty()) {
+      out += "; ";
+    }
+    out += line;
+  }
+  return out;
+}
+
 /** The method that ran, in the words of the Shape option. */
 static std::string summary_method_text(const RigResult &rig)
 {
@@ -640,6 +668,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   options.spacing = Spacing(RNA_enum_get(op->ptr, "spacing"));
   options.root = RootMode(RNA_enum_get(op->ptr, "root"));
   options.symmetry = RNA_boolean_get(op->ptr, "symmetry");
+  /* BFA - smart parts (#7373): on by default, off gives the rig the tool made before. */
+  options.recognize_parts = RNA_boolean_get(op->ptr, "recognize_parts");
   options.variation = RNA_int_get(op->ptr, "variation");
   const WeightMode weight_mode = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
@@ -811,7 +841,25 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   /* Weights. */
   cursor.update(ARMATURE_SHARE);
-  const Vector<WeightBone> capsules = weight_bones(rig.bones);
+  /* BFA - the root bone never deforms: the own weights see only the deform bones, and their
+   * results are turned back into indices of the whole bone list. */
+  const Vector<WeightBone> all_capsules = weight_bones(rig.bones);
+  Vector<WeightBone> capsules;
+  Vector<int> deform_ids;
+  for (const int i : rig.bones.index_range()) {
+    if (!rig.bones[i].no_deform) {
+      capsules.append(all_capsules[i]);
+      deform_ids.append(i);
+    }
+  }
+  auto to_all_bones = [&](VertexWeights w) {
+    for (int4 &b : w.bone) {
+      for (int k = 0; k < 4; k++) {
+        b[k] = b[k] >= 0 ? deform_ids[b[k]] : -1;
+      }
+    }
+    return w;
+  };
   int fell_back = 0;
   bool heavy_used = false;
   for (const int object_index : meshes.index_range()) {
@@ -841,7 +889,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         }
       }
       else {
-        w = rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob));
+        w = to_all_bones(
+            rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob)));
       }
       write_weights(*mesh_ob, rig.bones, w);
       done = true;
@@ -864,14 +913,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     if (!done) {
       parent_with_empty_groups(C, op, scene, mesh_ob, armature);
       if (weight_mode == WeightMode::Rigid) {
-        write_weights(
-            *mesh_ob,
-            rig.bones,
-            rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob)));
+        write_weights(*mesh_ob,
+                      rig.bones,
+                      to_all_bones(rigid_weights(
+                          world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob))));
       }
       else {
-        write_weights(
-            *mesh_ob, rig.bones, smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f));
+        write_weights(*mesh_ob,
+                      rig.bones,
+                      to_all_bones(smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f)));
       }
     }
     remove_unused_bone_groups(*mesh_ob, rig.bones);
@@ -910,7 +960,19 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    */
   const std::string built_as = summary_method_text(rig);
   const std::string symmetry = summary_symmetry_text(rig);
-  if (heavy_used) {
+  const std::string parts = summary_parts_text(rig);
+  if (!parts.empty()) {
+    /* BFA - smart parts (#7373): the recognized parts are one more part of the line. */
+    BKE_reportf(CTX_wm_reports(C),
+                RPT_INFO,
+                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s. %s"),
+                int(rig.bones.size()),
+                now_seconds() - t_start,
+                built_as.c_str(),
+                symmetry.c_str(),
+                parts.c_str());
+  }
+  else if (heavy_used) {
     BKE_reportf(CTX_wm_reports(C),
                 RPT_INFO,
                 RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s. %s"),
@@ -1036,6 +1098,8 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   layout.prop(ptr, "weights", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(false);
   layout.prop(ptr, "symmetry", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  /* BFA - smart parts (#7373): checkbox before its label, like the others. */
+  layout.prop(ptr, "recognize_parts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.prop(ptr, "bone_colors", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(true);
   layout.prop(ptr, "display_type", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -1416,6 +1480,14 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .description(
           "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane "
           "is found from the shape (the object's own X axis or world X)")
+      .default_value(true);
+  /* BFA - smart parts (#7373), stage 1. The wording also fits the parts that follow (feet, heads,
+   * wings), so the property keeps its name when they are added. */
+  srna.add_bool("recognize_parts")
+      .label("Recognize Parts")
+      .description(
+          "Recognize parts such as hands and build them from a simple template (palm, fingers and "
+          "thumb). What is not recognized keeps the plain result")
       .default_value(true);
   srna.add_bool("bone_colors")
       .label("Bone Colors")

@@ -49,6 +49,7 @@
 #include "BLI_rand.hh"
 
 #include "from_mesh_intern.hh"
+#include "from_mesh_parts.hh"
 #include "from_mesh_rig.hh"
 
 namespace blender::ed::armature::from_mesh {
@@ -493,6 +494,7 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&o.spacing, sizeof(o.spacing));
   mix(&o.root, sizeof(o.root));
   mix(&o.symmetry, sizeof(o.symmetry));
+  mix(&o.recognize_parts, sizeof(o.recognize_parts));
   mix(&in.cursor, sizeof(in.cursor));
   mix(&in.local_x, sizeof(in.local_x));
   mix(&in.object_origin, sizeof(in.object_origin));
@@ -563,6 +565,8 @@ static RigResult analyse_once(const AnalysisInput &in,
         /* Python bone_group: parentless and the extra root are Root, the first part of a piece is
          * Main, the others Limbs. */
         b.group = (pb.parent < 0 || (multi && i == 0)) ? BoneGroup::Root : BoneGroup::Limbs;
+        /* BFA - only the extra root of the assembly is a handle; a part at the base is a part. */
+        b.no_deform = pb.shell < 0;
         R.bones.append(std::move(b));
       }
       R.vertex_bone = rig.vertex_bone;
@@ -753,10 +757,13 @@ static RigResult analyse_once(const AnalysisInput &in,
   Vector<BoneSpec> all_bones;
   Vector<int> bone_chain;
   Vector<char> bone_side;
+  /* BFA - smart parts (#7373): 1 for the bones of a recognized hand. */
+  Vector<char> bone_part;
   if (multi) {
     all_bones.append(BoneSpec());
     bone_chain.append(-1);
     bone_side.append(0);
+    bone_part.append(0);
   }
   JointIds joints;
   Vector<float3> piece_roots;
@@ -881,6 +888,22 @@ static RigResult analyse_once(const AnalysisInput &in,
                                                                std::nullopt,
                                oi,
                                joints);
+    /* BFA - smart parts (#7373): hands are read from the surface and replace the bones beyond the
+     * wrist; the rest of the rig stays as the chains made it. */
+    if (opts.recognize_parts) {
+      PartsContext pc;
+      pc.positions = V;
+      pc.tris = mesh.tris;
+      pc.diagonal = diag;
+      pc.ground = zmin;
+      pc.symmetric = symmetric;
+      pc.x0 = x0;
+      pc.detail = opts.detail;
+      pc.piece_index = oi;
+      pc.multi = multi;
+      pc.prefix = prefix;
+      recognize_hands(pc, ch, pb, joints, R.hands);
+    }
     const int off = all_bones.size();
     for (const int i : pb.bones.index_range()) {
       BoneSpec b = std::move(pb.bones[i]);
@@ -891,6 +914,7 @@ static RigResult analyse_once(const AnalysisInput &in,
       all_bones.append(std::move(b));
       bone_chain.append(pb.chain[i]);
       bone_side.append(pb.side[i]);
+      bone_part.append(i < pb.part.size() ? pb.part[i] : 0);
     }
     piece_roots.append(g.P[root]);
     piece_root_radii.append(g.Rin[root]);
@@ -921,12 +945,24 @@ static RigResult analyse_once(const AnalysisInput &in,
       b.group = BoneGroup::Root;
     }
     else if (symmetric) {
-      b.group = bone_side[i] == 'L' ? BoneGroup::Left :
-                bone_side[i] == 'R' ? BoneGroup::Right :
+      /* BFA - smart parts (#7373): the bones of a hand have a collection of their own. */
+      const bool hand = bone_part[i] == 1;
+      b.group = bone_side[i] == 'L' ? (hand ? BoneGroup::LeftHand : BoneGroup::Left) :
+                bone_side[i] == 'R' ? (hand ? BoneGroup::RightHand : BoneGroup::Right) :
                                       BoneGroup::Center;
     }
     else {
       b.group = bone_chain[i] == 0 ? BoneGroup::Main : BoneGroup::Limbs;
+    }
+  }
+  /* BFA - the root bone never deforms (a rig whose only bones are roots keeps them). */
+  {
+    bool any_other = false;
+    for (const BoneSpec &b : all_bones) {
+      any_other |= b.group != BoneGroup::Root;
+    }
+    for (BoneSpec &b : all_bones) {
+      b.no_deform = any_other && b.group == BoneGroup::Root;
     }
   }
   steps.at(s_chains, W_CHAINS, 1.0f);
@@ -934,6 +970,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     for (BoneSpec &b : all_bones) {
       b.head = frame->to_world(b.head);
       b.tail = frame->to_world(b.tail);
+      b.roll_axis = frame->to_world(b.roll_axis);
     }
     R.plane_normal = plane->normal;
     R.plane_d = plane->d;
@@ -951,6 +988,8 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
   for (BoneSpec &b : result.bones) {
     b.head = frame.point_to_world(b.head);
     b.tail = frame.point_to_world(b.tail);
+    /* BFA - smart parts (#7373): the roll hint of a hand bone is a direction (zero stays zero). */
+    b.roll_axis = frame.dir_to_world(b.roll_axis);
     const float s = float(frame.scale);
     b.radius_head *= s;
     b.radius_tail *= s;
@@ -1141,7 +1180,7 @@ static void limit_bones(RigResult &R, const int max_bones)
   std::priority_queue<Item, std::vector<Item>, decltype(later)> leaves(later);
   auto length_of = [&](const int i) { return math::distance(R.bones[i].head, R.bones[i].tail); };
   for (int i = 0; i < n; i++) {
-    if (children[i] == 0) {
+    if (children[i] == 0 && !R.bones[i].no_deform) {
       leaves.push({length_of(i), i});
     }
   }
@@ -1157,7 +1196,7 @@ static void limit_bones(RigResult &R, const int max_bones)
     count--;
     const int p = R.bones[i].parent;
     redirect[i] = p;
-    if (p >= 0 && --children[p] == 0) {
+    if (p >= 0 && --children[p] == 0 && !R.bones[p].no_deform) {
       leaves.push({length_of(p), p});
     }
   };

@@ -1,0 +1,1900 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh, smart parts (#7373), stage 1: recognize hands, then fit a simple hand
+ * template to what was measured.
+ *
+ * The idea, for whoever maintains this: the centre line follows the collapsed volume of the mesh
+ * and does not know what a part is. On a hand it fails in typical ways (the arm chain runs on into
+ * one finger, the palm collapses into one hub, fingers hang from the wrist). So a hand is not read
+ * from the chains. It is read from the SURFACE, in three steps, and only where the rig says a hand
+ * can be:
+ *
+ *   1. Where. The chains of a mirror symmetric rig carry roles (#assign_roles). A hand is only
+ *      looked for at the end of a chain with the role "arm": a mirrored limb that hangs from the
+ *      body line, does not stand on the ground and is not a flat sheet. A selection that is a
+ *      hand and nothing else (cut at the forearm) has no arms; it is tested as a whole, with a
+ *      stricter rule (#analyse_patch with `lone == true`).
+ *   2. Tips. The surface of the arm (the vertices nearest to the bones of the arm and of what
+ *      hangs on it) is a graph. The geodesic distance from the shoulder is a landscape in which
+ *      every fingertip is a summit. The merge tree of that landscape (a sweep from the top, with
+ *      union-find) gives every summit a persistence: how far it sticks out before it merges into
+ *      a higher one. Digits are the summits that stick out far enough and are thin (length against
+ *      radius). This does not look at edge flow, names or the centre line. The thumb is the digit
+ *      that merges deepest. The experiment of the research note (`SMART_PARTS.md`, section 5)
+ *      counted 16 of 19 hands right this way.
+ *   3. Template. The axis of every digit is the chain of centroids of the vertices of its branch,
+ *      cut by distance from the tip. The finger length is the length up to the web times a
+ *      constant (#WEB_TO_FINGER), the joints sit at human proportions of it (#FINGER_PROPORTION).
+ *      The wrist is the narrowest ring about one palm length below the knuckles. Bones from the
+ *      wrist on are replaced; the arm chain ends at the wrist.
+ *
+ * Invariants:
+ * - "None of these" is an answer: when any test fails nothing is changed, the rig is the one the
+ *   chains made.
+ * - A mirrored rig is fitted once (the `L` arm) and mirrored exactly (`x -> 2 x0 - x`).
+ * - Everything is a fixed-order loop over arrays: the result does not depend on the number of
+ *   threads or on hash order.
+ */
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <functional>
+#include <queue>
+
+#include "BLI_math_vector.hh"
+
+#include "from_mesh_intern.hh"
+#include "from_mesh_parts.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+HandDepth hand_depth(const float detail)
+{
+  return detail >= HAND_DEPTH_HIGH_FROM   ? HandDepth::High :
+         detail >= HAND_DEPTH_MEDIUM_FROM ? HandDepth::Medium :
+                                            HandDepth::Mitten;
+}
+
+namespace {
+
+/* -------------------------------------------------------------------- */
+/** \name Constants (starting values from human hands, to be tuned on the test set)
+ * \{ */
+
+/** A summit is a digit when it sticks out at least this share of the longest geodesic distance. */
+constexpr float DIGIT_MIN_SHARE_ARM = 0.020f;
+constexpr float DIGIT_MIN_SHARE_LONE = 0.060f;
+/** ... and its length (persistence) is at least this many of its radii (thin, not a bump). */
+constexpr float DIGIT_MIN_ASPECT = 1.2f;
+/** Finger length from the tip to the knuckle = the length up to the web times this. */
+constexpr float WEB_TO_FINGER = 1.30f;
+/** The same for the thumb (its web is lower, at the base of the metacarpal). */
+constexpr float WEB_TO_THUMB = 2.2f;
+/** The thumb's total length is this many times the length up to its web, at least and at most; its
+ * base is searched in between, nearest to the first part of the palm axis. */
+constexpr float THUMB_TOTAL_MIN = 1.4f, THUMB_TOTAL_MAX = 3.2f;
+constexpr float THUMB_BASE_PALM = 0.5f;
+/** Joints of a finger as the share of its length measured from the tip: DIP, PIP, MCP. */
+constexpr float FINGER_PROPORTION[3] = {0.335f, 0.634f, 1.0f};
+/** Joints of a thumb from the tip: IP, MCP, CMC. */
+constexpr float THUMB_PROPORTION[3] = {0.294f, 0.675f, 1.0f};
+/** Palm length (wrist to knuckles) as a multiple of the median finger length. */
+constexpr float PALM_PER_FINGER = 1.36f;
+/** Digit tips lie within this many finger lengths of the highest tip. */
+constexpr float DIGIT_CLUSTER_REACH = 3.2f;
+/** The thumb merges at least this share of the finger length deeper than the fingers do. */
+constexpr float THUMB_DEPTH_SHARE = 0.20f;
+/** Fingers: length against the median of the fingers. */
+constexpr float FINGER_LENGTH_MIN = 0.45f, FINGER_LENGTH_MAX = 1.8f;
+/** A lone hand: the stump is this much thicker than the digits. */
+constexpr float STUMP_THICKER = 1.35f;
+/** A lone hand has a stump and at most this many summits, seen from its middle. */
+constexpr int LONE_MAX_SUMMITS = 8;
+/** Fingers: length against radius (median), for an arm and for a lone mesh. Toes are stubbier. */
+constexpr float FINGER_ASPECT_ARM = 2.2f, FINGER_ASPECT_LONE = 3.0f;
+/** Fingers point within this angle of the palm axis, the thumb within the wider one. */
+constexpr float FINGER_CONE = 1.25f, THUMB_CONE = 1.9f;
+/** The arm (shoulder to wrist) is at least this many times the hand (wrist to longest tip). */
+constexpr float ARM_PER_HAND = 1.0f;
+/** A lone hand reaches at least this share of the longest distance from its cut. */
+constexpr float LONE_HAND_SHARE = 0.4f;
+/** A limb without a mirror twin must lie this far (share of the diagonal) off the plane. */
+constexpr float SINGLE_OFF_PLANE = 0.08f;
+/** Thickest finger against the thinnest, and the thumb tip's distance to the palm end in finger
+ * lengths. */
+constexpr float FINGER_RADIUS_SPREAD = 2.6f, THUMB_REACH = 1.7f;
+/** Distance of neighbouring knuckles in finger lengths (a hand: about 0.25). */
+constexpr float KNUCKLE_GAP_MIN = 0.12f, KNUCKLE_GAP_MAX = 0.55f;
+/** The wrist is the narrowest ring within this share of a palm length around the estimate; the
+ * bias makes a ring further away count as that much wider (at the edge of the scan). */
+constexpr int WRIST_SCAN_STEPS = 10;
+constexpr float WRIST_SCAN_SPAN = 0.5f, WRIST_BIAS = 0.25f;
+/** Arm bones this share of the palm length behind the wrist (in front of it: removed). */
+constexpr float CUT_MARGIN = 0.15f;
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Surface patch: a part of the mesh as a graph
+ * \{ */
+
+struct Patch {
+  /** Vertex positions (own numbering) and the id in the whole mesh. */
+  Vector<float3> P;
+  Vector<int> global;
+  /** Neighbours of vertex i: nbr[start[i] .. start[i + 1]) sorted, no duplicates. */
+  Vector<int> start;
+  Vector<int> nbr;
+  float mean_edge = 0.0f;
+};
+
+/** The patch of the vertices with `keep[v]`, and the triangles whose three corners are kept. */
+static Patch make_patch(Span<float3> V, Span<int3> tris, Span<char> keep)
+{
+  Patch p;
+  Vector<int> local(V.size(), -1);
+  for (const int v : V.index_range()) {
+    if (keep[v]) {
+      local[v] = p.P.size();
+      p.P.append(V[v]);
+      p.global.append(v);
+    }
+  }
+  Vector<uint64_t> keys;
+  for (const int3 &t : tris) {
+    const int a = local[t.x], b = local[t.y], c = local[t.z];
+    if (a < 0 || b < 0 || c < 0) {
+      continue;
+    }
+    const int e[3][2] = {{a, b}, {b, c}, {c, a}};
+    for (const auto &k : e) {
+      const uint32_t lo = uint32_t(std::min(k[0], k[1])), hi = uint32_t(std::max(k[0], k[1]));
+      keys.append((uint64_t(lo) << 32) | hi);
+    }
+  }
+  std::sort(keys.begin(), keys.end());
+  keys.resize(std::unique(keys.begin(), keys.end()) - keys.begin());
+  const int n = p.P.size();
+  Vector<int> degree(n + 1, 0);
+  for (const uint64_t k : keys) {
+    degree[int(k >> 32)]++;
+    degree[int(k & 0xffffffffu)]++;
+  }
+  p.start = Vector<int>(n + 1, 0);
+  for (int i = 0; i < n; i++) {
+    p.start[i + 1] = p.start[i] + degree[i];
+  }
+  p.nbr = Vector<int>(p.start[n], 0);
+  Vector<int> fill(n, 0);
+  double total = 0.0;
+  /* Keys are sorted by (lo, hi), so every list comes out sorted: first all hi > i of vertex i's
+   * own keys are not yet complete for the lo side, hence the sort below. */
+  for (const uint64_t k : keys) {
+    const int a = int(k >> 32), b = int(k & 0xffffffffu);
+    p.nbr[p.start[a] + fill[a]++] = b;
+    p.nbr[p.start[b] + fill[b]++] = a;
+    total += double(math::distance(p.P[a], p.P[b]));
+  }
+  for (int i = 0; i < n; i++) {
+    std::sort(p.nbr.begin() + p.start[i], p.nbr.begin() + p.start[i + 1]);
+  }
+  p.mean_edge = keys.is_empty() ? 0.0f : float(total / double(keys.size()));
+  return p;
+}
+
+/** Geodesic distance (along edges) from the sources; unreached vertices get a negative value. */
+static Vector<float> geodesic(const Patch &p, Span<int> sources)
+{
+  const int n = p.P.size();
+  Vector<float> d(n, -1.0f);
+  using Item = std::pair<float, int>;
+  std::priority_queue<Item, std::vector<Item>, std::greater<Item>> heap;
+  for (const int s : sources) {
+    d[s] = 0.0f;
+    heap.push({0.0f, s});
+  }
+  while (!heap.empty()) {
+    const Item top = heap.top();
+    heap.pop();
+    if (top.first > d[top.second]) {
+      continue;
+    }
+    const int u = top.second;
+    for (int k = p.start[u]; k < p.start[u + 1]; k++) {
+      const int w = p.nbr[k];
+      const float nd = top.first + math::distance(p.P[u], p.P[w]);
+      if (d[w] < 0.0f || nd < d[w]) {
+        d[w] = nd;
+        heap.push({nd, w});
+      }
+    }
+  }
+  return d;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Merge tree of the geodesic landscape
+ * \{ */
+
+struct Branch {
+  /** Summit vertex and its height. */
+  int peak = -1;
+  float birth = 0.0f;
+  /** Height at which it merged into an older (higher) branch; the oldest has `death` = lowest. */
+  float death = 0.0f;
+  /** The branch it merged into, -1 for the oldest. */
+  int parent = -1;
+};
+
+struct MergeTree {
+  Vector<Branch> branches;
+  /** Branch of every vertex at the moment the sweep reached it, -1 when unreached. */
+  Vector<int> owner;
+  /** Reached vertices by increasing height. */
+  Vector<int> by_height;
+};
+
+static MergeTree merge_tree(const Patch &p, Span<float> d)
+{
+  MergeTree t;
+  const int n = p.P.size();
+  t.owner = Vector<int>(n, -1);
+  Vector<int> order;
+  for (int i = 0; i < n; i++) {
+    if (d[i] >= 0.0f) {
+      order.append(i);
+    }
+  }
+  std::sort(order.begin(), order.end(), [&](const int a, const int b) {
+    return d[a] != d[b] ? d[a] < d[b] : a < b;
+  });
+  t.by_height = order;
+  Vector<int> uf(n);
+  for (int i = 0; i < n; i++) {
+    uf[i] = i;
+  }
+  /* Branch of a union-find root. */
+  Vector<int> branch_of(n, -1);
+  Vector<char> done(n, 0);
+  auto find = [&](int x) {
+    while (uf[x] != x) {
+      uf[x] = uf[uf[x]];
+      x = uf[x];
+    }
+    return x;
+  };
+  for (int k = order.size() - 1; k >= 0; k--) {
+    const int v = order[k];
+    Vector<int> roots;
+    for (int e = p.start[v]; e < p.start[v + 1]; e++) {
+      const int w = p.nbr[e];
+      if (done[w]) {
+        const int r = find(w);
+        if (!roots.as_span().contains(r)) {
+          roots.append(r);
+        }
+      }
+    }
+    done[v] = 1;
+    if (roots.is_empty()) {
+      Branch b;
+      b.peak = v;
+      b.birth = d[v];
+      b.death = d[v];
+      branch_of[v] = t.branches.size();
+      t.owner[v] = t.branches.size();
+      t.branches.append(b);
+      continue;
+    }
+    /* The survivor is the branch with the highest summit (the lowest vertex id on a tie). */
+    int best = roots[0];
+    for (const int r : roots) {
+      const Branch &a = t.branches[branch_of[r]], &b = t.branches[branch_of[best]];
+      if (a.birth > b.birth || (a.birth == b.birth && a.peak < b.peak)) {
+        best = r;
+      }
+    }
+    for (const int r : roots) {
+      if (r != best) {
+        Branch &dying = t.branches[branch_of[r]];
+        dying.death = d[v];
+        dying.parent = branch_of[best];
+        uf[r] = best;
+      }
+    }
+    uf[v] = best;
+    t.owner[v] = branch_of[best];
+    t.branches[branch_of[best]].death = d[v];
+  }
+  return t;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Digits of a hand
+ * \{ */
+
+struct Digit {
+  int branch = -1;
+  /** Summit vertex (the tip). */
+  int peak = -1;
+  float birth = 0.0f;
+  /** Height where it joins the rest (for the oldest digit: set from the others). */
+  float death = 0.0f;
+  float length = 0.0f;
+  float radius = 0.0f;
+  bool thumb = false;
+  Vector<int> verts;
+  /** Joints from the base (knuckle, or the metacarpal for a thumb) to the tip, 4 points. */
+  float3 joint[4] = {};
+  float3 base_dir = float3(0.0f);
+  /** Centre line from the tip to the web, and its length (the base of the digit is extended). */
+  Vector<float3> poly;
+  float web_arc = 0.0f;
+};
+
+/** The fitted hand, in the frame of the mesh. */
+struct HandFit {
+  float3 wrist = float3(0.0f);
+  float3 palm_end = float3(0.0f);
+  float3 axis = float3(0.0f);
+  float3 normal = float3(0.0f);
+  float wrist_radius = 0.0f;
+  float palm_length = 0.0f;
+  float palm_radius = 0.0f;
+  /** From the thumb side: index first. */
+  Vector<Digit> fingers;
+  bool has_thumb = false;
+  Digit thumb;
+  bool mitten = false;
+  /** Mitten: the end of the hand block. */
+  float3 block_tip = float3(0.0f);
+  float block_radius = 0.0f;
+  /** A lone hand: the stump end (where the forearm stub starts). */
+  float3 stump = float3(0.0f);
+};
+
+static float median_of(Vector<float> v)
+{
+  if (v.is_empty()) {
+    return 0.0f;
+  }
+  std::sort(v.begin(), v.end());
+  const int m = v.size();
+  return m % 2 ? v[m / 2] : 0.5f * (v[m / 2 - 1] + v[m / 2]);
+}
+
+/** Centroid and mean distance to it of the vertices with height in [lo, hi]. */
+struct Ring {
+  float3 centre = float3(0.0f);
+  float radius = 0.0f;
+  int count = 0;
+};
+
+static Ring ring_at(
+    const Patch &p, const MergeTree &t, Span<float> d, const float lo, const float hi)
+{
+  Ring r;
+  const auto first = std::lower_bound(t.by_height.begin(),
+                                      t.by_height.end(),
+                                      lo,
+                                      [&](const int v, const float x) { return d[v] < x; });
+  double3 sum(0.0);
+  for (auto it = first; it != t.by_height.end() && d[*it] <= hi; ++it) {
+    sum += double3(p.P[*it]);
+    r.count++;
+  }
+  if (r.count == 0) {
+    return r;
+  }
+  r.centre = float3(sum / double(r.count));
+  double rad = 0.0;
+  for (auto it = first; it != t.by_height.end() && d[*it] <= hi; ++it) {
+    rad += double(math::distance(p.P[*it], r.centre));
+  }
+  r.radius = float(rad / double(r.count));
+  return r;
+}
+
+/** Eigenvector of the smallest eigenvalue of a symmetric 3x3 matrix (Jacobi rotations). */
+static float3 smallest_axis(const double c[3][3])
+{
+  double a[3][3], v[3][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+      a[i][j] = c[i][j];
+    }
+  }
+  for (int sweep = 0; sweep < 24; sweep++) {
+    for (int p = 0; p < 2; p++) {
+      for (int q = p + 1; q < 3; q++) {
+        if (std::abs(a[p][q]) < 1e-18) {
+          continue;
+        }
+        const double theta = (a[q][q] - a[p][p]) / (2.0 * a[p][q]);
+        const double t = (theta >= 0 ? 1.0 : -1.0) /
+                         (std::abs(theta) + std::sqrt(theta * theta + 1));
+        const double cs = 1.0 / std::sqrt(t * t + 1), sn = t * cs;
+        for (int k = 0; k < 3; k++) {
+          const double akp = a[k][p], akq = a[k][q];
+          a[k][p] = cs * akp - sn * akq;
+          a[k][q] = sn * akp + cs * akq;
+        }
+        for (int k = 0; k < 3; k++) {
+          const double apk = a[p][k], aqk = a[q][k];
+          a[p][k] = cs * apk - sn * aqk;
+          a[q][k] = sn * apk + cs * aqk;
+        }
+        for (int k = 0; k < 3; k++) {
+          const double vkp = v[k][p], vkq = v[k][q];
+          v[k][p] = cs * vkp - sn * vkq;
+          v[k][q] = sn * vkp + cs * vkq;
+        }
+      }
+    }
+  }
+  int lo = 0;
+  for (int i = 1; i < 3; i++) {
+    if (a[i][i] < a[lo][lo]) {
+      lo = i;
+    }
+  }
+  return float3(float(v[0][lo]), float(v[1][lo]), float(v[2][lo]));
+}
+
+/** Point at arc length `s` along the polyline (clamped to its ends). */
+static float3 along(Span<float3> line, float s)
+{
+  if (s <= 0.0f || line.size() < 2) {
+    return line[0];
+  }
+  for (int i = 0; i + 1 < line.size(); i++) {
+    const float seg = math::distance(line[i], line[i + 1]);
+    if (s <= seg && seg > 0.0f) {
+      return math::interpolate(line[i], line[i + 1], s / seg);
+    }
+    s -= seg;
+  }
+  return line.last();
+}
+
+static float arc_length(Span<float3> line)
+{
+  float s = 0.0f;
+  for (int i = 0; i + 1 < line.size(); i++) {
+    s += math::distance(line[i], line[i + 1]);
+  }
+  return s;
+}
+
+/** Joints of a digit of the given total length: the centre line from the tip to the web, extended
+ * beyond the web along its last direction. */
+static void place_joints(Digit &g, const bool thumb, const float total)
+{
+  Vector<float3> poly = g.poly;
+  poly.append(poly.last() + g.base_dir * std::max(total - g.web_arc, 0.0f));
+  const float *prop = thumb ? THUMB_PROPORTION : FINGER_PROPORTION;
+  g.joint[3] = poly[0];
+  g.joint[2] = along(poly, prop[0] * total);
+  g.joint[1] = along(poly, prop[1] * total);
+  g.joint[0] = along(poly, prop[2] * total);
+}
+
+/**
+ * The surface patch of one limb as a graph, with the vertices `sources` at the body end (the
+ * shoulder of an arm, the cut of a lone hand). Finds the digits and fits the hand. `lone`: no body
+ * around it, the stricter rules of a separate hand mesh. Returns false for "none of these".
+ */
+static bool analyse_patch(const Patch &patch,
+                          Span<int> sources,
+                          const bool lone,
+                          HandFit &r_fit,
+                          int &r_reason,
+                          Vector<Digit> *r_probe = nullptr,
+                          const float3 *shoulder = nullptr)
+{
+  const int n = patch.P.size();
+  r_reason = 0;
+  if (n < 30 || sources.is_empty()) {
+    r_reason = 1;
+    return false;
+  }
+  const Vector<float> d = geodesic(patch, sources);
+  float dmax = 0.0f;
+  for (const float x : d) {
+    dmax = std::max(dmax, x);
+  }
+  if (!(dmax > 0.0f)) {
+    r_reason = 2;
+    return false;
+  }
+  const MergeTree tree = merge_tree(patch, d);
+  const int nb = tree.branches.size();
+  /* The oldest branch is the one with the highest summit. */
+  int root = 0;
+  for (int b = 1; b < nb; b++) {
+    if (tree.branches[b].parent < 0 && tree.branches[b].birth > tree.branches[root].birth) {
+      root = b;
+    }
+  }
+  const float min_length = (lone ? DIGIT_MIN_SHARE_LONE : DIGIT_MIN_SHARE_ARM) * dmax;
+
+  /* Round 1: the candidates are the summits that stick out far enough. Everything below them is
+   * handed to the branch it merges into (noise bumps become part of the digit they sit on). */
+  Vector<char> is_digit(nb, 0);
+  is_digit[root] = 1;
+  for (int b = 0; b < nb; b++) {
+    if (b != root && tree.branches[b].birth - tree.branches[b].death >= min_length) {
+      is_digit[b] = 1;
+    }
+  }
+  Vector<int> effective(nb, -1);
+  auto resolve = [&]() {
+    /* Parents have higher summits: handle branches by decreasing birth. */
+    Vector<int> by_birth(nb);
+    for (int b = 0; b < nb; b++) {
+      by_birth[b] = b;
+    }
+    std::sort(by_birth.begin(), by_birth.end(), [&](const int a, const int b) {
+      return tree.branches[a].birth != tree.branches[b].birth ?
+                 tree.branches[a].birth > tree.branches[b].birth :
+                 a < b;
+    });
+    for (const int b : by_birth) {
+      effective[b] = (is_digit[b] || tree.branches[b].parent < 0) ?
+                         b :
+                         effective[tree.branches[b].parent];
+    }
+  };
+  resolve();
+  auto digit_of = [&](const int v) { return tree.owner[v] < 0 ? -1 : effective[tree.owner[v]]; };
+
+  /* A digit is thin: its length against its radius at the middle. */
+  Vector<Digit> digits;
+  auto measure = [&](const int b, Digit &g) {
+    const Branch &br = tree.branches[b];
+    g.branch = b;
+    g.peak = br.peak;
+    g.birth = br.birth;
+    g.death = br.death;
+    g.length = br.birth - br.death;
+    g.verts.clear();
+    for (const int v : tree.by_height) {
+      if (digit_of(v) == b) {
+        g.verts.append(v);
+      }
+    }
+  };
+  for (int b = 0; b < nb; b++) {
+    if (is_digit[b]) {
+      Digit g;
+      measure(b, g);
+      digits.append(std::move(g));
+    }
+  }
+  /* The oldest digit has no merge of its own: it ends where the others join it. */
+  auto settle_root = [&]() {
+    Vector<float> joins;
+    for (const Digit &g : digits) {
+      if (g.branch != root && tree.branches[g.branch].parent >= 0) {
+        joins.append(g.death);
+      }
+    }
+    return joins;
+  };
+  /* Pass 2: radius at the middle of the digit, drop what is not thin. */
+  bool changed = true;
+  int guard = 0;
+  while (changed && guard++ < 4) {
+    changed = false;
+    float root_death = 0.0f;
+    {
+      Vector<float> joins = settle_root();
+      std::sort(joins.begin(), joins.end());
+      root_death = joins.is_empty() ? 0.0f : joins.last();
+    }
+    for (Digit &g : digits) {
+      if (g.branch == root) {
+        g.death = root_death;
+        g.length = g.birth - g.death;
+      }
+      /* The middle third of the digit's length. */
+      double3 sum(0.0);
+      int cnt = 0;
+      const float lo = g.birth - 0.7f * g.length, hi = g.birth - 0.3f * g.length;
+      for (const int v : g.verts) {
+        if (d[v] >= lo && d[v] <= hi) {
+          sum += double3(patch.P[v]);
+          cnt++;
+        }
+      }
+      if (cnt < 3) {
+        g.radius = 1e30f;
+        continue;
+      }
+      const float3 c = float3(sum / double(cnt));
+      double rad = 0.0;
+      for (const int v : g.verts) {
+        if (d[v] >= lo && d[v] <= hi) {
+          rad += double(math::distance(patch.P[v], c));
+        }
+      }
+      g.radius = float(rad / double(cnt));
+    }
+    for (int i = digits.size() - 1; i >= 0; i--) {
+      const Digit &g = digits[i];
+      if (g.radius > 1e29f || g.length / std::max(g.radius, 1e-9f) < DIGIT_MIN_ASPECT) {
+        is_digit[g.branch] = 0;
+        if (g.branch == root) {
+          is_digit[g.branch] = 1; /* the oldest branch stays the base of the tree */
+        }
+        else {
+          digits.remove(i);
+          changed = true;
+        }
+      }
+    }
+    if (changed) {
+      resolve();
+      for (Digit &g : digits) {
+        measure(g.branch, g);
+      }
+    }
+  }
+  if (r_probe != nullptr) {
+    /* The digits as they are, for the search of the stump of a lone hand. */
+    *r_probe = digits;
+    return !digits.is_empty();
+  }
+  /* A hand is one cluster: summits far from the highest one (a bump of the elbow, the other end of
+   * a lone mesh) are not digits. The reach is a few finger lengths around the highest tip. */
+  {
+    Vector<float> tops;
+    for (const Digit &g : digits) {
+      tops.append(g.length);
+    }
+    std::sort(tops.begin(), tops.end());
+    const float typical = tops[tops.size() / 2];
+    const float reach = DIGIT_CLUSTER_REACH * WEB_TO_FINGER * typical;
+    const float3 root_tip = patch.P[tree.branches[root].peak];
+    for (int i = digits.size() - 1; i >= 0; i--) {
+      if (digits[i].branch != root &&
+          math::distance(patch.P[tree.branches[digits[i].branch].peak], root_tip) > reach)
+      {
+        digits.remove(i);
+      }
+    }
+  }
+  /* Final root bookkeeping. */
+  int root_index = -1;
+  for (const int i : digits.index_range()) {
+    if (digits[i].branch == root) {
+      root_index = i;
+    }
+  }
+  if (root_index < 0) {
+    r_reason = 3;
+    return false;
+  }
+  const int count = digits.size();
+  if (count < 2) {
+    r_reason = 4;
+    return false;
+  }
+  /* The thumb merges deepest: lowest death, clearly below the fingers' median. */
+  int thumb_index = -1;
+  {
+    float lowest = 1e30f;
+    for (const int i : digits.index_range()) {
+      if (i != root_index && digits[i].death < lowest) {
+        lowest = digits[i].death;
+        thumb_index = i;
+      }
+    }
+  }
+  Vector<float> finger_death, finger_length;
+  for (const int i : digits.index_range()) {
+    if (i != thumb_index) {
+      finger_death.append(digits[i].death);
+      finger_length.append(digits[i].length);
+    }
+  }
+  bool has_thumb = false;
+  if (thumb_index >= 0 && median_of(finger_death) - digits[thumb_index].death >=
+                              THUMB_DEPTH_SHARE * median_of(finger_length))
+  {
+    has_thumb = true;
+  }
+  if (!has_thumb) {
+    thumb_index = -1;
+    finger_death.clear();
+    finger_length.clear();
+    for (const Digit &g : digits) {
+      finger_death.append(g.death);
+      finger_length.append(g.length);
+    }
+  }
+  const float med_death = median_of(finger_death);
+  const float med_length = median_of(finger_length);
+  if (!has_thumb) {
+    r_reason = 5;
+    return false;
+  }
+  const int finger_count = count - (has_thumb ? 1 : 0);
+  /* Mitten: a thumb and one block. Not accepted on a lone mesh (an oven glove is not a hand). */
+  const bool mitten = has_thumb && finger_count == 1;
+  if (mitten && lone) {
+    r_reason = 6;
+    return false;
+  }
+  if (finger_count < 1 || (!mitten && finger_count < 2)) {
+    r_reason = 7;
+    return false;
+  }
+  if (!mitten) {
+    const float m = median_of(finger_length);
+    for (const int i : digits.index_range()) {
+      if (i != thumb_index) {
+        const float ratio = digits[i].length / std::max(m, 1e-9f);
+        if (ratio < FINGER_LENGTH_MIN || ratio > FINGER_LENGTH_MAX) {
+          r_reason = 8;
+          return false;
+        }
+      }
+    }
+  }
+
+  /* Axes of the digits: centroids of the vertices of the branch in slices from the tip. */
+  auto fit_digit = [&](Digit &g, const bool thumb, const float k_web) {
+    const int slices = std::clamp(int(g.length / std::max(0.8f * g.radius, 1e-9f)), 3, 8);
+    Vector<float3> line;
+    float3 first_centre(0.0f);
+    for (int s = 0; s < slices; s++) {
+      const float hi = g.birth + 1e-6f - g.length * float(s) / float(slices);
+      const float lo = g.birth - g.length * float(s + 1) / float(slices);
+      double3 sum(0.0);
+      int cnt = 0;
+      for (const int v : g.verts) {
+        if (d[v] > lo && d[v] <= hi) {
+          sum += double3(patch.P[v]);
+          cnt++;
+        }
+      }
+      if (cnt > 0) {
+        line.append(float3(sum / double(cnt)));
+      }
+    }
+    if (line.size() < 2) {
+      return false;
+    }
+    /* The tip: the farthest vertex of the digit along the direction at its end, pulled in by half
+     * a radius so that the joint lies inside the mesh. */
+    const float3 tip_dir = math::normalize(line[0] - line[1]);
+    float smax = 0.0f;
+    for (const int v : g.verts) {
+      smax = std::max(smax, math::dot(patch.P[v] - line[0], tip_dir));
+    }
+    const float3 tip = line[0] + tip_dir * std::max(smax - 0.55f * g.radius, 0.0f);
+    Vector<float3> poly;
+    poly.append(tip);
+    for (const float3 &q : line) {
+      poly.append(q);
+    }
+    const float web_arc = arc_length(poly);
+    const float total = web_arc * k_web;
+    const float3 base_dir = math::normalize(poly.last() - poly[poly.size() - 2]);
+    g.poly = poly;
+    g.web_arc = web_arc;
+    g.base_dir = base_dir;
+    place_joints(g, thumb, total);
+    return true;
+  };
+  for (const int i : digits.index_range()) {
+    if (!fit_digit(digits[i], i == thumb_index, i == thumb_index ? WEB_TO_THUMB : WEB_TO_FINGER)) {
+      r_reason = 9;
+      return false;
+    }
+  }
+
+  /* The wrist: about one palm length below the knuckles, at the narrowest ring. The webs between
+   * the fingers lie a fifth of a finger above the knuckles. */
+  const float finger_len = med_length * WEB_TO_FINGER;
+  const float d_knuckle = med_death - (finger_len - med_length);
+  float palm_len = PALM_PER_FINGER * finger_len;
+  if (mitten) {
+    palm_len = 0.7f * (digits[root_index].birth - digits[thumb_index].death) * 1.5f;
+  }
+  const float d_wrist_est = std::max(d_knuckle - palm_len, 0.05f * dmax);
+  const float band = std::max(0.5f * digits[root_index].radius, 1.5f * patch.mean_edge);
+  float best_score = 1e30f, d_wrist = d_wrist_est;
+  Ring wrist_ring;
+  for (int s = -WRIST_SCAN_STEPS; s <= WRIST_SCAN_STEPS; s++) {
+    const float level = d_wrist_est +
+                        WRIST_SCAN_SPAN * palm_len * float(s) / float(WRIST_SCAN_STEPS);
+    if (level < 0.0f) {
+      continue;
+    }
+    const Ring r = ring_at(patch, tree, d, level - band, level + band);
+    if (r.count < 6) {
+      continue;
+    }
+    const float score = r.radius *
+                        (1.0f + WRIST_BIAS * std::abs(float(s)) / float(WRIST_SCAN_STEPS));
+    if (score < best_score) {
+      best_score = score;
+      d_wrist = level;
+      wrist_ring = r;
+    }
+  }
+  if (wrist_ring.count < 6) {
+    r_reason = 10;
+    return false;
+  }
+  (void)d_wrist;
+  r_fit = HandFit();
+  r_fit.wrist = wrist_ring.centre;
+  r_fit.wrist_radius = wrist_ring.radius;
+  r_fit.has_thumb = has_thumb;
+  r_fit.mitten = mitten;
+  float3 sum_base(0.0f);
+  int nbase = 0;
+  for (const int i : digits.index_range()) {
+    if (i != thumb_index) {
+      sum_base += digits[i].joint[0];
+      nbase++;
+    }
+  }
+  r_fit.palm_end = sum_base / float(std::max(nbase, 1));
+  float3 axis = r_fit.palm_end - r_fit.wrist;
+  r_fit.palm_length = math::length(axis);
+  if (!(r_fit.palm_length > 1e-9f)) {
+    r_reason = 11;
+    return false;
+  }
+  r_fit.axis = axis / r_fit.palm_length;
+  if (has_thumb) {
+    /* The thumb's web lies far from its base: the base is where the thumb's line comes closest to
+     * the first half of the palm axis (the thumb joins the hand near the wrist). */
+    Digit &t = digits[thumb_index];
+    const float3 q = t.poly.last(), dir = t.base_dir;
+    float best_s = THUMB_TOTAL_MIN * t.web_arc, best = 1e30f;
+    for (int i = 0; i <= 40; i++) {
+      const float total = t.web_arc * (THUMB_TOTAL_MIN +
+                                       (THUMB_TOTAL_MAX - THUMB_TOTAL_MIN) * float(i) / 40.0f);
+      const float3 base = q + dir * (total - t.web_arc);
+      const float along_palm = std::clamp(
+          math::dot(base - r_fit.wrist, r_fit.axis), 0.0f, THUMB_BASE_PALM * r_fit.palm_length);
+      const float gap = math::distance(base, r_fit.wrist + r_fit.axis * along_palm);
+      if (gap < best) {
+        best = gap;
+        best_s = total;
+      }
+    }
+    place_joints(t, true, best_s);
+    r_fit.thumb = t;
+  }
+  if (mitten) {
+    r_fit.block_tip = digits[root_index].joint[3];
+    r_fit.block_radius = digits[root_index].radius;
+  }
+  /* The normal of the palm: the thin direction of the vertices between the wrist and the
+   * knuckles. */
+  {
+    double3 mean(0.0);
+    int cnt = 0;
+    const float lo = d_wrist, hi = d_knuckle;
+    for (const int v : tree.by_height) {
+      if (d[v] >= lo && d[v] <= hi) {
+        mean += double3(patch.P[v]);
+        cnt++;
+      }
+    }
+    if (cnt >= 8) {
+      mean /= double(cnt);
+      double c[3][3] = {};
+      for (const int v : tree.by_height) {
+        if (d[v] >= lo && d[v] <= hi) {
+          const double3 q = double3(patch.P[v]) - mean;
+          for (int a = 0; a < 3; a++) {
+            for (int b = 0; b < 3; b++) {
+              c[a][b] += q[a] * q[b];
+            }
+          }
+        }
+      }
+      r_fit.normal = smallest_axis(c);
+    }
+    else {
+      r_fit.normal = math::cross(r_fit.axis, float3(0.0f, 0.0f, 1.0f));
+    }
+    r_fit.normal -= r_fit.axis * math::dot(r_fit.normal, r_fit.axis);
+    if (math::length_squared(r_fit.normal) < 1e-12f) {
+      r_fit.normal = math::cross(r_fit.axis, float3(1.0f, 0.0f, 0.0f));
+    }
+    r_fit.normal = math::normalize(r_fit.normal);
+    /* The sign: toward the front of the shape (-Y of the frame), else up. The mirror of a hand
+     * keeps the sign, as the mirror only flips X. */
+    const float front = math::dot(r_fit.normal, float3(0.0f, -1.0f, 0.0f));
+    if (std::abs(front) > 0.2f ? front < 0.0f : r_fit.normal.z < 0.0f) {
+      r_fit.normal = -r_fit.normal;
+    }
+  }
+  /* The fingers from the thumb side: the width direction across the palm. */
+  Vector<int> fi;
+  for (const int i : digits.index_range()) {
+    if (i != thumb_index) {
+      fi.append(i);
+    }
+  }
+  const float3 width = math::normalize(math::cross(r_fit.axis, r_fit.normal));
+  float3 side_ref;
+  if (has_thumb) {
+    side_ref = digits[thumb_index].joint[1];
+  }
+  else {
+    side_ref = r_fit.palm_end + width * (1.0f);
+  }
+  const float3 thumb_side = side_ref - r_fit.palm_end;
+  const float sign = math::dot(thumb_side, width) >= 0.0f ? 1.0f : -1.0f;
+  std::sort(fi.begin(), fi.end(), [&](const int a, const int b) {
+    const float wa = sign * math::dot(digits[a].joint[0] - r_fit.palm_end, width);
+    const float wb = sign * math::dot(digits[b].joint[0] - r_fit.palm_end, width);
+    return wa != wb ? wa > wb : a < b;
+  });
+  for (const int i : fi) {
+    r_fit.fingers.append(digits[i]);
+  }
+  float pr = 0.0f;
+  for (const Digit &g : r_fit.fingers) {
+    pr += g.radius;
+  }
+  r_fit.palm_radius = pr / float(std::max<int>(r_fit.fingers.size(), 1));
+
+  /* Shape tests of a hand against everything else that has tips: thin digits (toes are stubby),
+   * a hand that is small against its arm (an ear against a head is not), digits that point the
+   * same way (a tree's twigs do not), and a thumb. */
+  if (!mitten) {
+    Vector<float> aspects;
+    for (const Digit &g : r_fit.fingers) {
+      aspects.append(g.length / std::max(g.radius, 1e-9f));
+    }
+    if (median_of(aspects) < (lone ? FINGER_ASPECT_LONE : FINGER_ASPECT_ARM)) {
+      r_reason = 12;
+      return false;
+    }
+    for (const Digit &g : r_fit.fingers) {
+      const float3 dir = math::normalize(g.joint[3] - g.joint[0]);
+      if (math::dot(dir, r_fit.axis) < std::cos(FINGER_CONE)) {
+        r_reason = 13;
+        return false;
+      }
+    }
+    if (r_fit.has_thumb) {
+      const float3 dir = math::normalize(r_fit.thumb.joint[3] - r_fit.thumb.joint[0]);
+      if (math::dot(dir, r_fit.axis) < std::cos(THUMB_CONE)) {
+        r_reason = 14;
+        return false;
+      }
+    }
+  }
+  if (!mitten) {
+    float rmin = 1e30f, rmax = 0.0f;
+    for (const Digit &g : r_fit.fingers) {
+      rmin = std::min(rmin, g.radius);
+      rmax = std::max(rmax, g.radius);
+    }
+    /* Fingers are about equally thick, and the thumb stands near the palm, not far off. */
+    if (rmax > FINGER_RADIUS_SPREAD * rmin) {
+      r_reason = 17;
+      return false;
+    }
+    /* At least three fingers, side by side at about a quarter of a finger length. */
+    if (r_fit.fingers.size() < 3) {
+      r_reason = 19;
+      return false;
+    }
+    Vector<float> gaps;
+    for (int i = 0; i + 1 < r_fit.fingers.size(); i++) {
+      gaps.append(math::distance(r_fit.fingers[i].joint[0], r_fit.fingers[i + 1].joint[0]) /
+                  std::max(finger_len, 1e-9f));
+    }
+    const float gap = median_of(gaps);
+    if (gap < KNUCKLE_GAP_MIN || gap > KNUCKLE_GAP_MAX) {
+      r_reason = 20;
+      return false;
+    }
+    if (math::distance(r_fit.thumb.joint[3], r_fit.palm_end) > THUMB_REACH * finger_len) {
+      r_reason = 18;
+      return false;
+    }
+  }
+  float hand_length = 0.0f;
+  for (const Digit &g : digits) {
+    hand_length = std::max(hand_length, math::distance(g.joint[3], r_fit.wrist));
+  }
+  if (shoulder != nullptr) {
+    if (math::distance(*shoulder, r_fit.wrist) < ARM_PER_HAND * hand_length) {
+      r_reason = 15;
+      return false;
+    }
+  }
+  else if (hand_length < LONE_HAND_SHARE * dmax) {
+    r_reason = 16;
+    return false;
+  }
+  return true;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Bones of the template
+ * \{ */
+
+static float3 mirror_point(const float3 &p, const float x0)
+{
+  return float3(2.0f * x0 - p.x, p.y, p.z);
+}
+
+static float3 mirror_dir(const float3 &p)
+{
+  return float3(-p.x, p.y, p.z);
+}
+
+/** Names of the fingers: index, middle, ring, pinky; fewer fingers keep the ends. */
+static const char *finger_name(const int count, const int index)
+{
+  static const char *four[4] = {"f_index", "f_middle", "f_ring", "f_pinky"};
+  static const char *three[3] = {"f_index", "f_middle", "f_pinky"};
+  static const char *two[2] = {"f_index", "f_pinky"};
+  static const char *five[5] = {"finger.01", "finger.02", "finger.03", "finger.04", "finger.05"};
+  static const char *more[8] = {"finger.01",
+                                "finger.02",
+                                "finger.03",
+                                "finger.04",
+                                "finger.05",
+                                "finger.06",
+                                "finger.07",
+                                "finger.08"};
+  switch (count) {
+    case 1:
+      return "f_index";
+    case 2:
+      return two[index];
+    case 3:
+      return three[index];
+    case 4:
+      return four[index];
+    case 5:
+      return five[index];
+    default:
+      return more[std::min(index, 7)];
+  }
+}
+
+struct HandBuild {
+  Vector<BoneSpec> bones;
+  Vector<int> parent_local;
+  /** Index into `bones` of the hand bone (the one that hangs on the arm). */
+  int hand = -1;
+};
+
+/**
+ * The bones of one hand. Positions are mirrored about `x0` when `mirror` is set. The first bone,
+ * the hand, has parent -1 here: the caller hangs it on the arm. Parents of the others are indices
+ * into the returned list.
+ */
+static void build_hand(const HandFit &fit,
+                       const HandDepth depth,
+                       const bool mirror,
+                       const float x0,
+                       const char side,
+                       const std::string &prefix,
+                       const int first_joint_id,
+                       HandBuild &out)
+{
+  auto P = [&](const float3 &p) { return mirror ? mirror_point(p, x0) : p; };
+  const std::string suffix = side ? std::string(".") + side : std::string();
+  int next_joint = first_joint_id;
+  out.bones.clear();
+  out.parent_local.clear();
+  const float3 normal = mirror ? mirror_dir(fit.normal) : fit.normal;
+  auto add = [&](const std::string &name,
+                 const float3 &head,
+                 const float3 &tail,
+                 const float rh,
+                 const float rt,
+                 const int parent,
+                 const bool connect,
+                 const int joint_head,
+                 const int joint_tail) {
+    BoneSpec b;
+    b.name = prefix + name + suffix;
+    b.head = P(head);
+    b.tail = P(tail);
+    b.radius_head = rh;
+    b.radius_tail = rt;
+    b.weight_radius_head = rh;
+    b.parent = parent;
+    b.connect = connect;
+    b.joint_head = joint_head;
+    b.joint_tail = joint_tail;
+    b.roll_axis = normal;
+    out.bones.append(std::move(b));
+    out.parent_local.append(parent);
+    return int(out.bones.size()) - 1;
+  };
+  const int wrist_joint = next_joint++;
+  const bool mitten_only = fit.mitten || depth == HandDepth::Mitten;
+  /* The hand bone runs from the wrist to the knuckles; a mitten to the end of the block. */
+  float3 hand_tail = fit.palm_end;
+  float hand_tail_radius = std::max(fit.palm_radius, 1e-6f) * 1.3f;
+  if (fit.mitten) {
+    hand_tail = fit.block_tip;
+    hand_tail_radius = fit.block_radius;
+  }
+  else if (mitten_only) {
+    /* Fingers are not built: the hand covers them, up to the longest fingertip. */
+    float best = 0.0f;
+    for (const Digit &g : fit.fingers) {
+      const float l = math::distance(g.joint[3], fit.wrist);
+      if (l > best) {
+        best = l;
+        hand_tail = g.joint[3];
+      }
+    }
+  }
+  const int hand_tail_joint = next_joint++;
+  const int hand = add("hand",
+                       fit.wrist,
+                       hand_tail,
+                       std::max(fit.wrist_radius * 0.8f, 1e-6f),
+                       hand_tail_radius,
+                       -1,
+                       false,
+                       wrist_joint,
+                       hand_tail_joint);
+  out.hand = hand;
+  auto chain = [&](const std::string &base,
+                   Span<float3> joints,
+                   const int count,
+                   const int parent,
+                   const bool connect_first,
+                   const int first_head_joint,
+                   const float radius) {
+    /* `joints` run from the base to the tip; `count` bones, the first ones take the long end. */
+    int prev = parent;
+    int head_joint = first_head_joint;
+    for (int k = 0; k < count; k++) {
+      const float3 &h = joints[k];
+      const float3 &t = joints[k + 1];
+      const int tail_joint = next_joint++;
+      char num[8];
+      std::snprintf(num, sizeof(num), ".%02d", k + 1);
+      const float f0 = 1.0f - 0.25f * float(k) / float(count);
+      const float f1 = 1.0f - 0.25f * float(k + 1) / float(count);
+      prev = add(base + num,
+                 h,
+                 t,
+                 radius * f0,
+                 radius * f1,
+                 prev,
+                 k > 0 || connect_first,
+                 head_joint,
+                 tail_joint);
+      head_joint = tail_joint;
+    }
+    return prev;
+  };
+  if (fit.has_thumb) {
+    const Digit &g = fit.thumb;
+    if (mitten_only) {
+      /* A mitten's thumb: two bones when it is long enough, from its base to its tip. */
+      const float3 mid = math::interpolate(g.joint[0], g.joint[3], 0.5f);
+      const float3 joints[3] = {g.joint[0], mid, g.joint[3]};
+      if (depth == HandDepth::Mitten) {
+        /* One bone: base to tip. */
+        const float3 one[2] = {g.joint[0], g.joint[3]};
+        chain("thumb", one, 1, hand, false, next_joint++, g.radius);
+      }
+      else {
+        chain("thumb", joints, 2, hand, false, next_joint++, g.radius);
+      }
+    }
+    else if (depth == HandDepth::Medium) {
+      /* Two bones: the base to the knuckle, the knuckle to the tip. */
+      const float3 joints[3] = {g.joint[0], g.joint[1], g.joint[3]};
+      chain("thumb", joints, 2, hand, false, next_joint++, g.radius);
+    }
+    else {
+      const float3 joints[4] = {g.joint[0], g.joint[1], g.joint[2], g.joint[3]};
+      chain("thumb", joints, 3, hand, false, next_joint++, g.radius);
+    }
+  }
+  if (!mitten_only) {
+    const int nf = fit.fingers.size();
+    for (const int i : fit.fingers.index_range()) {
+      const Digit &g = fit.fingers[i];
+      const std::string base = finger_name(nf, i);
+      if (depth == HandDepth::High) {
+        char pname[16];
+        std::snprintf(pname, sizeof(pname), "palm.%02d", i + 1);
+        const int knuckle_joint = next_joint++;
+        const int palm = add(pname,
+                             fit.wrist,
+                             g.joint[0],
+                             std::max(fit.wrist_radius * 0.5f, 1e-6f),
+                             g.radius,
+                             hand,
+                             false,
+                             wrist_joint,
+                             knuckle_joint);
+        const float3 joints[4] = {g.joint[0], g.joint[1], g.joint[2], g.joint[3]};
+        chain(base, joints, 3, palm, true, knuckle_joint, g.radius);
+      }
+      else {
+        const float3 joints[3] = {g.joint[0], g.joint[1], g.joint[3]};
+        chain(base, joints, 2, hand, false, next_joint++, g.radius);
+      }
+    }
+  }
+  /* Parents in the list: the hand has none (-1), the rest hang on bones of this list. */
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Putting the hands into the bones of a piece
+ * \{ */
+
+/** Chains that hang on `root` (directly or through other chains), `root` included. */
+static Vector<char> subtree_chains(const Vector<Chain> &chains, const int root)
+{
+  Vector<char> in(chains.size(), 0);
+  in[root] = 1;
+  for (int round = 0; round < chains.size(); round++) {
+    bool grew = false;
+    for (const int i : chains.index_range()) {
+      if (!in[i] && chains[i].parent >= 0 && in[chains[i].parent]) {
+        in[i] = 1;
+        grew = true;
+      }
+    }
+    if (!grew) {
+      break;
+    }
+  }
+  return in;
+}
+
+/** Reach of an arm (box diagonal) and the height under which a chain stands on the ground. */
+constexpr float ARM_MIN_REACH = 0.12f;
+constexpr float PARTS_LEG_HEIGHT = 0.06f;
+/** A patch is a sheet when its thinnest direction is under this share of its middle one. */
+constexpr float SHEET_RATIO = 0.30f;
+
+/** Shell (connected piece) number of every patch vertex, in order of the lowest vertex. */
+static Vector<int> patch_shells(const Patch &p)
+{
+  const int n = p.P.size();
+  Vector<int> label(n, -1);
+  int next = 0;
+  Vector<int> stack;
+  for (int i = 0; i < n; i++) {
+    if (label[i] >= 0) {
+      continue;
+    }
+    label[i] = next;
+    stack.append(i);
+    while (!stack.is_empty()) {
+      const int u = stack.pop_last();
+      for (int k = p.start[u]; k < p.start[u + 1]; k++) {
+        if (label[p.nbr[k]] < 0) {
+          label[p.nbr[k]] = next;
+          stack.append(p.nbr[k]);
+        }
+      }
+    }
+    next++;
+  }
+  return label;
+}
+
+/** A plain rig tries at most this many limb chains (every try builds a patch). */
+constexpr int PARTS_MAX_TRIES = 8;
+
+/** Shells of a limb patch smaller than this many vertices are not looked at. */
+constexpr int PARTS_MIN_SHELL = 60;
+
+/** The surface of a limb is a flat sheet (a wing): the spread of its vertices. */
+static bool patch_is_sheet(const Patch &p)
+{
+  const int n = p.P.size();
+  if (n < 8) {
+    return false;
+  }
+  double3 mean(0.0);
+  for (const float3 &q : p.P) {
+    mean += double3(q);
+  }
+  mean /= double(n);
+  double c[3][3] = {};
+  for (const float3 &q : p.P) {
+    const double3 e = double3(q) - mean;
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        c[i][j] += e[i] * e[j];
+      }
+    }
+  }
+  /* Eigenvalues by the characteristic polynomial of the symmetric matrix. */
+  const double q0 = (c[0][0] + c[1][1] + c[2][2]) / 3.0;
+  double b2 = 0.0;
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+      b2 += (c[i][j] - (i == j ? q0 : 0.0)) * (c[i][j] - (i == j ? q0 : 0.0));
+    }
+  }
+  const double pp = std::sqrt(b2 / 6.0);
+  if (pp < 1e-18) {
+    return false;
+  }
+  double bm[3][3];
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+      bm[i][j] = (c[i][j] - (i == j ? q0 : 0.0)) / pp;
+    }
+  }
+  const double det = bm[0][0] * (bm[1][1] * bm[2][2] - bm[1][2] * bm[2][1]) -
+                     bm[0][1] * (bm[1][0] * bm[2][2] - bm[1][2] * bm[2][0]) +
+                     bm[0][2] * (bm[1][0] * bm[2][1] - bm[1][1] * bm[2][0]);
+  const double phi = std::acos(std::clamp(det / 2.0, -1.0, 1.0)) / 3.0;
+  const double e1 = q0 + 2.0 * pp * std::cos(phi);
+  const double e3 = q0 + 2.0 * pp * std::cos(phi + 2.0 * M_PI / 3.0);
+  const double e2 = 3.0 * q0 - e1 - e3;
+  return e2 > 1e-18 && std::sqrt(std::max(e3, 0.0) / e2) < double(SHEET_RATIO);
+}
+
+/**
+ * A lone hand: the whole mesh. The stump (where the forearm is cut) is the thickest summit of the
+ * landscape seen from the middle of the mesh; the digits are then measured from there. False when
+ * the mesh does not look like a hand with a stump.
+ */
+static bool analyse_lone(const Patch &patch, HandFit &r_fit, int &r_reason)
+{
+  const int n = patch.P.size();
+  if (n < 60) {
+    r_reason = 20;
+    return false;
+  }
+  /* The largest shell only. */
+  const Vector<int> shell = patch_shells(patch);
+  int shells = 0;
+  for (const int sh : shell) {
+    shells = std::max(shells, sh + 1);
+  }
+  Vector<int> size(shells, 0);
+  for (const int sh : shell) {
+    size[sh]++;
+  }
+  int main_shell = 0;
+  for (int i = 1; i < shells; i++) {
+    if (size[i] > size[main_shell]) {
+      main_shell = i;
+    }
+  }
+  if (float(size[main_shell]) < 0.5f * float(n)) {
+    r_reason = 21;
+    return false;
+  }
+  double3 mean(0.0);
+  for (const float3 &q : patch.P) {
+    mean += double3(q);
+  }
+  const float3 centre = float3(mean / double(n));
+  int c0 = 0;
+  float best = 1e30f;
+  for (int i = 0; i < n; i++) {
+    const float dist = math::distance_squared(patch.P[i], centre);
+    if (shell[i] == main_shell && dist < best) {
+      best = dist;
+      c0 = i;
+    }
+  }
+  Vector<Digit> probe;
+  HandFit unused;
+  int reason = 0;
+  const Vector<int> from_centre = {c0};
+  if (!analyse_patch(patch, from_centre, true, unused, reason, &probe) || probe.size() < 4 ||
+      probe.size() > LONE_MAX_SUMMITS)
+  {
+    r_reason = 22;
+    return false;
+  }
+  int stump = 0;
+  for (const int i : probe.index_range()) {
+    if (probe[i].radius > probe[stump].radius) {
+      stump = i;
+    }
+  }
+  Vector<float> radii;
+  for (const int i : probe.index_range()) {
+    if (i != stump) {
+      radii.append(probe[i].radius);
+    }
+  }
+  if (probe[stump].radius < STUMP_THICKER * median_of(radii)) {
+    r_reason = 23;
+    return false;
+  }
+  /* The cut: everything within about one radius (geodesic) of the stump's summit. */
+  const Vector<int> peak = {probe[stump].peak};
+  const Vector<float> near = geodesic(patch, peak);
+  Vector<int> cut;
+  float3 cut_sum(0.0f);
+  for (int i = 0; i < n; i++) {
+    if (near[i] >= 0.0f && near[i] <= 1.2f * probe[stump].radius) {
+      cut.append(i);
+      cut_sum += patch.P[i];
+    }
+  }
+  if (cut.is_empty()) {
+    r_reason = 24;
+    return false;
+  }
+  if (!analyse_patch(patch, cut, true, r_fit, reason)) {
+    r_reason = reason;
+    return false;
+  }
+  r_fit.stump = cut_sum / float(cut.size());
+  return true;
+}
+
+/** What a recognized hand does to the bones: which go, where the arm ends. */
+struct Attachment {
+  int arm_chain = -1;
+  HandFit fit;
+  bool mirror = false;
+  char side = 0;
+  /** The mirror twin chain of the arm (-1 = none). */
+  int partner = -1;
+  /** Bones of the piece that go (indices in the piece), the bone that ends at the wrist. */
+  Vector<int> cut_bones;
+  int wrist_bone = -1;
+};
+
+/** The forearm stub of a lone hand is made when the cut lies at least this many palms away. */
+constexpr float LONE_FOREARM_MIN = 0.25f;
+
+/** The selection is one hand (cut at the forearm): the rig is a forearm stub and the template. */
+static bool recognize_lone_hand(const PartsContext &ctx,
+                                const HandDepth depth,
+                                PieceBones &pb,
+                                JointIds &joints,
+                                Vector<RecognizedHand> &report)
+{
+  const Vector<char> all(ctx.positions.size(), 1);
+  const Patch patch = make_patch(ctx.positions, ctx.tris, all);
+  HandFit fit;
+  int reason = 0;
+  if (!analyse_lone(patch, fit, reason)) {
+    return false;
+  }
+  constexpr int JOINT_BLOCK = 64;
+  const int first_joint = int(joints.size());
+  for (int i = 0; i < JOINT_BLOCK; i++) {
+    joints.emplace(std::array<int, 4>{ctx.piece_index, 7, i, 0}, int(joints.size()));
+  }
+  HandBuild hb;
+  build_hand(fit, depth, false, 0.0f, 0, ctx.prefix, first_joint, hb);
+  PieceBones out;
+  int offset = 0;
+  if (math::distance(fit.stump, fit.wrist) > LONE_FOREARM_MIN * fit.palm_length) {
+    BoneSpec f;
+    f.name = ctx.prefix + "forearm";
+    f.head = fit.stump;
+    f.tail = fit.wrist;
+    f.radius_head = f.radius_tail = f.weight_radius_head = std::max(fit.wrist_radius, 1e-6f);
+    f.parent = -1;
+    f.joint_head = first_joint + JOINT_BLOCK - 1;
+    f.joint_tail = hb.bones[hb.hand].joint_head;
+    out.bones.append(std::move(f));
+    out.chain.append(0);
+    out.side.append(0);
+    out.part.append(0);
+    offset = 1;
+  }
+  for (const int i : hb.bones.index_range()) {
+    BoneSpec b = hb.bones[i];
+    if (i == hb.hand) {
+      b.parent = offset ? 0 : -1;
+      b.connect = offset != 0;
+    }
+    else {
+      b.parent = offset + hb.parent_local[i];
+    }
+    out.bones.append(std::move(b));
+    out.chain.append(1);
+    out.side.append(0);
+    out.part.append(1);
+  }
+  pb = std::move(out);
+  RecognizedHand rh;
+  rh.count = 1;
+  rh.fingers = (fit.mitten || depth == HandDepth::Mitten) ? 0 : int(fit.fingers.size());
+  rh.thumb = fit.has_thumb;
+  rh.mitten = fit.mitten || depth == HandDepth::Mitten;
+  rh.separate = true;
+  report.append(rh);
+  return true;
+}
+
+}  // namespace
+
+void recognize_hands(const PartsContext &ctx,
+                     const Vector<Chain> &chains,
+                     PieceBones &pb,
+                     JointIds &joints,
+                     Vector<RecognizedHand> &report)
+{
+  const int nb = pb.bones.size();
+  if (nb == 0 || chains.size() < 2 || ctx.positions.is_empty()) {
+    return;
+  }
+  const HandDepth depth = hand_depth(ctx.detail);
+  Vector<Attachment> found;
+  /* A plain rig of a single piece may be a hand and nothing else: tried first, because the chains
+   * of a hand (its fingers) would be taken for limbs below. */
+  if (!ctx.symmetric && !ctx.multi && recognize_lone_hand(ctx, depth, pb, joints, report)) {
+    return;
+  }
+
+  /* 1. Arms: the limbs that hang on the main chain. On a mirrored rig the L chain of a pair is
+   * fitted and its twin gets the mirror image; a single limb on a plain rig is fitted as it is. */
+  Vector<WeightBone> capsules;
+  bool have_capsules = false;
+  Vector<char> claimed(chains.size(), 0);
+  /* Which side of the mirror plane the chains called L are on. */
+  bool left_is_positive = true;
+  for (const Chain &lc : chains) {
+    if (lc.side == 'L' && lc.pairs >= 0 && lc.pts.size() > 1) {
+      left_is_positive = lc.pts.last().x > ctx.x0;
+      break;
+    }
+  }
+  int tried = 0;
+  for (const int ci : chains.index_range()) {
+    const Chain &c = chains[ci];
+    if (ci == 0 || c.pts.size() < 2) {
+      continue;
+    }
+    if (ctx.symmetric) {
+      /* A pair whose parent is the body, not another limb (the hand of an arm is a limb too). A
+       * limb that has no twin (the mirror step could not pair it) is taken alone when it is off
+       * the mirror plane. */
+      if (c.parent < 0 || chains[c.parent].pairs >= 0) {
+        continue;
+      }
+      if (c.pairs >= 0 ? c.side != 'L' :
+                         std::abs(c.pts.last().x - ctx.x0) < SINGLE_OFF_PLANE * ctx.diagonal)
+      {
+        continue;
+      }
+    }
+    else if (c.pairs >= 0 || claimed[c.parent] || tried >= PARTS_MAX_TRIES) {
+      continue;
+    }
+    /* A role says what the chain is; without one (more than three pairs on the main chain gives
+     * none) the chain must look like an arm: off the ground, long enough. */
+    if (!c.role.empty() && c.role != "arm") {
+      continue;
+    }
+    const Vector<char> in_arm = subtree_chains(chains, ci);
+    float3 lo(1e30f), hi(-1e30f);
+    float max_r = 0.0f, zlow = 1e30f, reach = 0.0f;
+    Vector<char> bone_in(nb, 0);
+    for (const int k : pb.bones.index_range()) {
+      if (pb.chain[k] >= 0 && in_arm[pb.chain[k]]) {
+        bone_in[k] = 1;
+        const BoneSpec &b = pb.bones[k];
+        lo = math::min(lo, math::min(b.head, b.tail));
+        hi = math::max(hi, math::max(b.head, b.tail));
+        max_r = std::max(max_r, std::max(b.radius_head, b.radius_tail));
+        zlow = std::min(zlow, std::min(b.head.z, b.tail.z));
+        reach = std::max(
+            reach, std::max(math::distance(b.head, c.pts[0]), math::distance(b.tail, c.pts[0])));
+      }
+    }
+    if (c.role.empty()) {
+      if (ctx.ground.has_value() &&
+          zlow - *ctx.ground <= std::max(PARTS_LEG_HEIGHT * ctx.diagonal, 2.0f * max_r))
+      {
+        continue; /* it stands on the ground: a leg */
+      }
+      if (reach < ARM_MIN_REACH * ctx.diagonal) {
+        continue;
+      }
+    }
+    if (!have_capsules) {
+      for (const BoneSpec &b : pb.bones) {
+        WeightBone w;
+        w.head = b.head;
+        w.tail = b.tail;
+        w.radius_head = b.weight_radius_head > 0.0f ? b.weight_radius_head : b.radius_head;
+        w.radius_tail = b.radius_tail;
+        capsules.append(w);
+      }
+      have_capsules = true;
+    }
+    /* Candidate vertices: the box of the arm's bones, grown. */
+    const float pad = 3.0f * max_r + 0.03f * ctx.diagonal;
+    lo -= float3(pad);
+    hi += float3(pad);
+    Vector<int> cand;
+    Vector<float3> cand_pos;
+    for (const int v : ctx.positions.index_range()) {
+      const float3 &q = ctx.positions[v];
+      if (q.x >= lo.x && q.x <= hi.x && q.y >= lo.y && q.y <= hi.y && q.z >= lo.z && q.z <= hi.z) {
+        cand.append(v);
+        cand_pos.append(q);
+      }
+    }
+    if (cand.size() < 30) {
+      continue;
+    }
+    tried++;
+    const Array<int> nearest = nearest_bones(cand_pos, capsules);
+    Vector<char> keep(ctx.positions.size(), 0);
+    for (const int i : cand.index_range()) {
+      keep[cand[i]] = bone_in[nearest[i]];
+    }
+    Patch patch = make_patch(ctx.positions, ctx.tris, keep);
+    if (c.role.empty() && patch_is_sheet(patch)) {
+      continue; /* a flat sheet: a wing, not an arm */
+    }
+    /* The source: the patch vertex nearest to the first joint of the arm. A limb made of several
+     * shells (a hand that is a mesh of its own) is tried shell by shell, biggest first. */
+    const Vector<int> shell = patch_shells(patch);
+    int shells = 0;
+    for (const int sh : shell) {
+      shells = std::max(shells, sh + 1);
+    }
+    Vector<int> shell_size(shells, 0);
+    for (const int sh : shell) {
+      shell_size[sh]++;
+    }
+    Vector<int> shell_order(shells);
+    for (int i = 0; i < shells; i++) {
+      shell_order[i] = i;
+    }
+    std::stable_sort(shell_order.begin(), shell_order.end(), [&](const int x, const int y) {
+      return shell_size[x] > shell_size[y];
+    });
+    Attachment a;
+    a.arm_chain = ci;
+    a.side = c.side;
+    a.partner = c.pairs;
+    if (ctx.symmetric && c.pairs < 0) {
+      a.side = (c.pts.last().x > ctx.x0) == left_is_positive ? 'L' : 'R';
+    }
+    bool ok = false;
+    for (const int sh : shell_order) {
+      if (shell_size[sh] < PARTS_MIN_SHELL) {
+        break;
+      }
+      int src = -1;
+      float best = 1e30f;
+      for (const int i : patch.P.index_range()) {
+        if (shell[i] == sh) {
+          const float dist = math::distance_squared(patch.P[i], c.pts[0]);
+          if (dist < best) {
+            best = dist;
+            src = i;
+          }
+        }
+      }
+      int reason = 0;
+      const Vector<int> sources = {src};
+      if (src >= 0 && analyse_patch(patch, sources, false, a.fit, reason, nullptr, &c.pts[0])) {
+        ok = true;
+        break;
+      }
+    }
+    if (!ok) {
+      continue;
+    }
+    for (const int k : chains.index_range()) {
+      claimed[k] |= in_arm[k];
+    }
+    found.append(std::move(a));
+  }
+  if (found.is_empty()) {
+    return;
+  }
+
+  /* 2. Replace the bones. Each found hand is applied to the L arm and, mirrored, to its twin. */
+  /* Two single hands on the two sides of a mirrored rig (the mirror step could not pair the arms)
+   * become a pair when they have the same digits and lie where the mirror image puts them: the
+   * rig then keeps exact twins, which Max Bones needs to drop them together. */
+  if (ctx.symmetric) {
+    for (int i = 0; i < found.size(); i++) {
+      for (int j = i + 1; j < found.size(); j++) {
+        Attachment &a = found[i];
+        Attachment &b = found[j];
+        if (a.partner >= 0 || b.partner >= 0 || a.side == b.side ||
+            a.fit.fingers.size() != b.fit.fingers.size() || a.fit.has_thumb != b.fit.has_thumb ||
+            math::distance(mirror_point(a.fit.wrist, ctx.x0), b.fit.wrist) >
+                0.5f * a.fit.palm_length)
+        {
+          continue;
+        }
+        Attachment &left = a.side == 'L' ? a : b;
+        Attachment &right = a.side == 'L' ? b : a;
+        left.partner = right.arm_chain;
+        right.arm_chain = -1; /* taken into the pair */
+      }
+    }
+    Vector<Attachment> kept;
+    for (Attachment &a : found) {
+      if (a.arm_chain >= 0) {
+        kept.append(std::move(a));
+      }
+    }
+    found = std::move(kept);
+  }
+  Vector<Attachment> applied;
+  int single_count = 0;
+  for (const Attachment &a : found) {
+    Attachment l = a;
+    if (a.partner >= 0) {
+      Attachment r = a;
+      r.mirror = true;
+      r.side = 'R';
+      r.arm_chain = a.partner;
+      applied.append(std::move(l));
+      applied.append(std::move(r));
+    }
+    else {
+      /* A single hand: the first has no suffix, the next ones .B, .C ... like the chains. */
+      /* No .L/.R on a hand that has no twin: the next ones get .B, .C ... like the chains. */
+      l.side = single_count == 0 ? 0 : char('A' + single_count);
+      single_count++;
+      applied.append(std::move(l));
+    }
+  }
+  Vector<char> removed(nb, 0);
+  for (Attachment &a : applied) {
+    const HandFit &f = a.fit;
+    const float3 wrist = a.mirror ? mirror_point(f.wrist, ctx.x0) : f.wrist;
+    const float3 axis = a.mirror ? mirror_dir(f.axis) : f.axis;
+    const Vector<char> in_arm = subtree_chains(chains, a.arm_chain);
+    const float wrist_at = math::dot(wrist, axis);
+    const float limit = wrist_at - CUT_MARGIN * f.palm_length;
+    /* A chain that hangs on the arm and reaches past the wrist is part of the hand: all of it
+     * goes (the fingers that hang from the forearm). */
+    Vector<char> chain_goes(chains.size(), 0);
+    for (const int k : pb.bones.index_range()) {
+      const int c = pb.chain[k];
+      if (c >= 0 && in_arm[c] && c != a.arm_chain && math::dot(pb.bones[k].tail, axis) >= wrist_at)
+      {
+        chain_goes[c] = 1;
+      }
+    }
+    int last_arm_bone = -1;
+    for (const int k : pb.bones.index_range()) {
+      const int c = pb.chain[k];
+      if (c < 0 || !in_arm[c]) {
+        continue;
+      }
+      if (c == a.arm_chain) {
+        if (math::dot(pb.bones[k].head, axis) >= limit) {
+          removed[k] = 1;
+        }
+        else {
+          last_arm_bone = k;
+        }
+      }
+      else if (chain_goes[c] || math::dot(pb.bones[k].head, axis) >= limit) {
+        removed[k] = 1;
+      }
+    }
+    if (last_arm_bone < 0) {
+      return;
+    }
+    a.wrist_bone = last_arm_bone;
+  }
+  /* A bone whose parent goes, goes. */
+  for (const int k : pb.bones.index_range()) {
+    const int p = pb.bones[k].parent;
+    if (p >= 0 && removed[p]) {
+      removed[k] = 1;
+    }
+  }
+  for (const Attachment &a : applied) {
+    if (removed[a.wrist_bone]) {
+      return;
+    }
+  }
+
+  /* 3. The new bones. Every hand gets a block of joint ids of its own (bones that share a joint id
+   * blend their weights there). */
+  constexpr int JOINT_BLOCK = 64;
+  int joint_counter = 0;
+  for (const auto &item : joints) {
+    if (item.first[1] == 7 && item.first[0] == ctx.piece_index) {
+      joint_counter = std::max(joint_counter, item.first[2] + 1);
+    }
+  }
+  Vector<HandBuild> builds;
+  for (const Attachment &a : applied) {
+    const int first_joint = int(joints.size());
+    for (int i = 0; i < JOINT_BLOCK; i++) {
+      joints.emplace(std::array<int, 4>{ctx.piece_index, 7, joint_counter + i, 0},
+                     int(joints.size()));
+    }
+    joint_counter += JOINT_BLOCK;
+    HandBuild hb;
+    build_hand(a.fit, depth, a.mirror, ctx.x0, a.side, ctx.prefix, first_joint, hb);
+    /* The arm ends at the wrist. */
+    BoneSpec &arm = pb.bones[a.wrist_bone];
+    arm.tail = hb.bones[hb.hand].head;
+    arm.radius_tail = std::max(a.fit.wrist_radius, 1e-6f);
+    arm.joint_tail = hb.bones[hb.hand].joint_head;
+    builds.append(std::move(hb));
+  }
+
+  /* 4. Compact the bones and append the hands. */
+  Vector<int> new_index(nb, -1);
+  PieceBones out;
+  for (const int k : pb.bones.index_range()) {
+    if (!removed[k]) {
+      new_index[k] = out.bones.size();
+      out.bones.append(pb.bones[k]);
+      out.chain.append(pb.chain[k]);
+      out.side.append(pb.side[k]);
+      out.part.append(k < pb.part.size() ? pb.part[k] : 0);
+    }
+  }
+  for (BoneSpec &b : out.bones) {
+    b.parent = b.parent >= 0 ? new_index[b.parent] : -1;
+  }
+  for (const int h : applied.index_range()) {
+    const Attachment &a = applied[h];
+    const HandBuild &hb = builds[h];
+    const int offset = out.bones.size();
+    for (const int i : hb.bones.index_range()) {
+      BoneSpec b = hb.bones[i];
+      if (i == hb.hand) {
+        b.parent = new_index[a.wrist_bone];
+        b.connect = true;
+      }
+      else {
+        b.parent = offset + hb.parent_local[i];
+      }
+      out.bones.append(std::move(b));
+      out.chain.append(a.arm_chain);
+      out.side.append(a.side);
+      out.part.append(1);
+    }
+  }
+  pb = std::move(out);
+
+  RecognizedHand rh;
+  rh.count = int(applied.size());
+  const HandFit &f0 = found[0].fit;
+  rh.fingers = (f0.mitten || depth == HandDepth::Mitten) ? 0 : int(f0.fingers.size());
+  rh.thumb = f0.has_thumb;
+  rh.mitten = f0.mitten || depth == HandDepth::Mitten;
+  report.append(rh);
+}
+
+}  // namespace blender::ed::armature::from_mesh

@@ -556,6 +556,9 @@ enum class BoneGroup : int8_t {
   Center,
   Left,
   Right,
+  /* BFA - smart parts (#7373): the bones of a recognized hand, on a symmetric shape. */
+  LeftHand,
+  RightHand,
   /* Shapes without a mirror plane. */
   Main,
   Limbs,
@@ -583,6 +586,17 @@ struct BoneSpec {
   int joint_head = -1;
   int joint_tail = -1;
   float weight_radius_head = 0.0f;
+  /**
+   * BFA - smart parts (#7373): the direction the bone's Z axis should point to (roll), so that
+   * the fingers of a hand bend about one axis. Zero = the default (the front of the shape).
+   */
+  float3 roll_axis = float3(0.0f);
+  /**
+   * BFA - the root bone (green, Root collection) never deforms: a bone that carries no part of the
+   * shape broke the automatic weights. Set at the end of the analysis, read by the build and by
+   * every weight path.
+   */
+  bool no_deform = false;
 };
 
 struct BuildParams {
