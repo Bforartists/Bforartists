@@ -57,6 +57,7 @@
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
 #include "BKE_main.hh"
+#include "BKE_mesh.h"
 #include "BKE_mesh.hh"
 #include "BKE_modifier.hh"
 #include "BKE_object.hh"
@@ -89,6 +90,8 @@
 #include "ED_armature.hh"
 #include "ED_object.hh"
 #include "ED_screen.hh"
+
+#include "../meshlaplacian.h"
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
@@ -362,6 +365,133 @@ static Vector<int> original_vertex_shells(const Object &ob)
     tris.append(int3(corner_verts[t.x], corner_verts[t.y], corner_verts[t.z]));
   }
   return vertex_shells({world, tris});
+}
+
+/**
+ * BFA - Automatic weights on the merged copy of one object (#7373). Bone heat needs a surface
+ * without split seams: on a game model whose faces are cut apart along the UV seams every seam
+ * is a wall the heat cannot cross, the solver fails and the object got Smooth weights (95 of 281
+ * test units). The analysis already holds the merged copy, so the heat runs on a temporary mesh
+ * made from it, and every vertex of the user's mesh takes the weights of the merged vertex it
+ * became. Nothing of the scene is touched but the vertex groups of \a mesh_ob, which must exist
+ * (parenting with empty groups). The temporary mesh and object are not in Main and are freed here.
+ *
+ * Only for an object the merge changed (fewer merged vertices than original ones): a mesh
+ * without split vertices keeps the call of Blender's own parenting, bit for bit.
+ * Returns false when the solver failed or a vertex got no weight; the caller undoes the parenting
+ * and goes on.
+ */
+static bool merged_heat_weights(Object &mesh_ob,
+                                const GatheredMesh &gathered,
+                                const int object_index,
+                                const RigResult &rig)
+{
+  Mesh &mesh = *id_cast<Mesh *>(mesh_ob.data);
+  const int source_first = gathered.source_offsets[object_index];
+  const int analysis_first = gathered.object_offsets[object_index];
+  const int merged_num = gathered.object_offsets[object_index + 1] - analysis_first;
+
+  /* The first original vertex of every merged vertex gives its position (exact, no frame round
+   * trip). */
+  Array<int> first_original(merged_num, -1);
+  for (const int i : IndexRange(mesh.verts_num)) {
+    int &slot = first_original[gathered.source_to_analysis[source_first + i] - analysis_first];
+    if (slot < 0) {
+      slot = i;
+    }
+  }
+  /* The triangles of this object, in the numbering of the merged vertices. */
+  Vector<int3> tris;
+  for (const int3 &t : gathered.tris) {
+    if (t.x >= analysis_first && t.x < analysis_first + merged_num) {
+      tris.append(t - int3(analysis_first));
+    }
+  }
+  if (tris.is_empty() || first_original.as_span().contains(-1)) {
+    return false;
+  }
+
+  Mesh *temp_mesh = BKE_mesh_new_nomain(merged_num, 0, tris.size(), tris.size() * 3);
+  {
+    MutableSpan<float3> positions = temp_mesh->vert_positions_for_write();
+    const Span<float3> original = mesh.vert_positions();
+    for (const int i : IndexRange(merged_num)) {
+      positions[i] = original[first_original[i]];
+    }
+    MutableSpan<int> face_offsets = temp_mesh->face_offsets_for_write();
+    MutableSpan<int> corner_verts = temp_mesh->corner_verts_for_write();
+    for (const int f : tris.index_range()) {
+      face_offsets[f] = 3 * f;
+      for (int k = 0; k < 3; k++) {
+        corner_verts[3 * f + k] = tris[f][k];
+      }
+    }
+  }
+  BKE_defgroup_copy_list(&temp_mesh->vertex_group_names, &mesh.vertex_group_names);
+  Object *temp_ob = BKE_id_new_nomain<Object>("AfmHeat");
+  temp_ob->type = OB_MESH;
+  temp_ob->data = &temp_mesh->id;
+
+  /* The deform bones in the order of the rig, with their groups, and the world positions. */
+  Vector<bDeformGroup *> groups;
+  Vector<float3> roots, tips;
+  for (const BoneSpec &bone : rig.bones) {
+    if (bone.no_deform) {
+      continue;
+    }
+    bDeformGroup *group = BKE_object_defgroup_find_name(temp_ob, bone.name);
+    if (group == nullptr) {
+      continue;
+    }
+    groups.append(group);
+    roots.append(bone.head);
+    tips.append(bone.tail);
+  }
+  Array<float3> verts(merged_num);
+  const float4x4 object_to_world = mesh_ob.object_to_world();
+  for (const int i : IndexRange(merged_num)) {
+    verts[i] = math::transform_point(object_to_world, temp_mesh->vert_positions()[i]);
+  }
+  Array<bool> selected(groups.size(), true);
+  bool ok = !groups.is_empty() && BKE_object_defgroup_data_create(&temp_mesh->id) != nullptr;
+  if (ok) {
+    const char *error = nullptr;
+    heat_bone_weighting(temp_ob,
+                        temp_mesh,
+                        reinterpret_cast<float (*)[3]>(verts.data()),
+                        int(groups.size()),
+                        groups.data(),
+                        nullptr,
+                        reinterpret_cast<float (*)[3]>(roots.data()),
+                        reinterpret_cast<float (*)[3]>(tips.data()),
+                        selected.data(),
+                        &error);
+    ok = error == nullptr;
+  }
+  if (ok) {
+    /* Every merged vertex needs a weight of a bone group, else the object falls back. */
+    const Span<MDeformVert> solved = temp_mesh->deform_verts();
+    ok = solved.size() == merged_num;
+    for (const int i : IndexRange(ok ? merged_num : 0)) {
+      float sum = 0.0f;
+      for (int k = 0; k < solved[i].totweight; k++) {
+        sum += solved[i].dw[k].weight;
+      }
+      ok &= sum > 1e-6f;
+    }
+  }
+  if (ok) {
+    MutableSpan<MDeformVert> dverts = mesh.deform_verts_for_write();
+    const Span<MDeformVert> solved = temp_mesh->deform_verts();
+    for (const int i : IndexRange(mesh.verts_num)) {
+      BKE_defvert_copy(&dverts[i],
+                       &solved[gathered.source_to_analysis[source_first + i] - analysis_first]);
+    }
+    DEG_id_tag_update(&mesh.id, ID_RECALC_GEOMETRY);
+  }
+  BKE_id_free(nullptr, temp_ob);
+  BKE_id_free(nullptr, temp_mesh);
+  return ok;
 }
 
 /**
@@ -1056,14 +1186,35 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       heavy_used = true;
     }
     else if (weight_mode == WeightMode::Auto) {
-      parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE_AUTO);
-      if (mesh_ob->parent == armature && all_vertices_weighted(*mesh_ob, rig.bones)) {
-        normalize_bone_weights(*mesh_ob, rig.bones);
-        done = true;
+      /* BFA - an object the merge changed gets the heat of its merged copy first (see
+       * #merged_heat_weights); when that fails Blender's own call runs as before. */
+      const int source_first = gathered.source_offsets[object_index];
+      const bool has_map = gathered.source_offsets[object_index + 1] - source_first ==
+                           mesh.verts_num;
+      const int merged_num = gathered.object_offsets[object_index + 1] -
+                             gathered.object_offsets[object_index];
+      if (has_map && merged_num < mesh.verts_num) {
+        parent_with_empty_groups(C, op, scene, mesh_ob, armature);
+        if (mesh_ob->parent == armature &&
+            merged_heat_weights(*mesh_ob, gathered, object_index, rig))
+        {
+          normalize_bone_weights(*mesh_ob, rig.bones);
+          done = true;
+        }
+        else {
+          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
+        }
       }
-      else {
-        undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
-        fell_back++;
+      if (!done) {
+        parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE_AUTO);
+        if (mesh_ob->parent == armature && all_vertices_weighted(*mesh_ob, rig.bones)) {
+          normalize_bone_weights(*mesh_ob, rig.bones);
+          done = true;
+        }
+        else {
+          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
+          fell_back++;
+        }
       }
     }
     if (!done) {
