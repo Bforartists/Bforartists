@@ -12,15 +12,22 @@
  *   redo panel (custom `ui` callback with a row of Detail presets). In Mesh Edit Mode it leaves
  *   Edit Mode first (the edits are written), works on the whole meshes, and ends in Object Mode
  *   with the armature selected; the undo step returns to Edit Mode.
- * - `OBJECT_OT_armature_from_mesh_remove`: takes the rig away again: modifier, vertex groups
- *   named after the bones, parent, the armature object and data (only what the tool made, found by
- *   the custom property on the armature data, never by bone names).
+ * - `OBJECT_OT_armature_from_mesh_remove`: takes the rig away again and gives the scene back as it
+ *   was: modifier, the vertex groups the tool made (a list remembered on the mesh data, never the
+ *   groups of the user), the parent of the mesh with its type, bone and inverse, the selection, the
+ *   armature object and data. What is written and restored is described at the blocks "Parents"
+ *   and "Left-overs" and at #armature_from_mesh_remove_exec.
  *
- * Rules the operator keeps (as the Python prototype):
+ * Rules the operator keeps (as the Python prototype, and the hardening round of #7373):
  * - Nothing in the scene changes before the analysis has finished; a failure cancels with a
- *   message.
- * - A mesh that already has a rig from this tool, or vertex groups named like a new bone (unless
- *   Weights is None), is refused: "a second run replaces nothing by surprise". Remove first.
+ *   message. Coordinates that are not numbers or absurdly large are refused first, naming the
+ *   object (#find_invalid_input).
+ * - The run never moves anything in world space: a mesh keeps its parent chain (the rig takes the
+ *   old parent), constraints, odd scales and animation are not touched (no matrix of a mesh is
+ *   decomposed).
+ * - A mesh that already has a live rig from this tool is skipped with a line; the left-overs of a
+ *   rig the user deleted by hand are cleaned and the run goes on. Vertex groups of the user that
+ *   are named like a new bone refuse the run (all names listed), except with Weights None.
  * - The analysis uses the evaluated meshes (what you see), the weights go to the original
  *   vertices.
  * - Progress at the cursor for runs estimated at 1.5 s or more; ended on every exit path.
@@ -617,14 +624,52 @@ static Array<float3> world_vertices(const Object &ob)
 
 /** Write per-vertex weights into vertex groups named after the bones (groups made by parenting).
  */
-static void write_weights(Object &ob, Span<BoneSpec> bones, const VertexWeights &weights)
+static void write_weights(Object &ob,
+                          Span<BoneSpec> bones,
+                          const VertexWeights &weights,
+                          const bool keep_mirror_partners = false)
 {
   Mesh &mesh = *id_cast<Mesh *>(ob.data);
-  Array<int> group_of_bone(bones.size());
+  /* BFA - hardening (#7373): the groups are made here, for the bones that carry a weight on this
+   * mesh, in the order of the bones. Parenting with "bone names" made a group for EVERY bone of
+   * the rig on every object and deleted the unused ones afterwards: with 1000 objects and 1000
+   * bones that was a million groups. Groups that already exist (made by the Automatic weights path
+   * before it fell back) are used as they are. */
+  Array<bool> used(bones.size(), false);
+  for (const int i : IndexRange(mesh.verts_num)) {
+    for (int k = 0; k < MAX_INFLUENCES; k++) {
+      const int b = weights.bone[i][k];
+      if (b >= 0 && b < bones.size() && weights.weight[i][k] > 0.0f) {
+        used[b] = true;
+      }
+    }
+  }
+  /* BFA - a Mirror modifier flips the groups of its copy by name (hand.L to hand.R): the group of
+   * the other side of a used bone must exist, even without a weight on this mesh. */
+  Array<bool> needed = used;
+  if (keep_mirror_partners) {
+    for (const int b : bones.index_range()) {
+      if (!used[b]) {
+        continue;
+      }
+      char flipped[MAX_VGROUP_NAME];
+      BLI_string_flip_side_name(flipped, bones[b].name.c_str(), false);
+      for (const int other : bones.index_range()) {
+        needed[other] = needed[other] || (!bones[other].no_deform && bones[other].name == flipped);
+      }
+    }
+  }
+  Array<int> group_of_bone(bones.size(), -1);
   for (const int b : bones.index_range()) {
     /* BFA - the root bone has no group: a group of the user called "root" is left alone. */
-    group_of_bone[b] = bones[b].no_deform ? -1 :
-                                            BKE_id_defgroup_name_index(&mesh.id, bones[b].name);
+    if (bones[b].no_deform) {
+      continue;
+    }
+    group_of_bone[b] = BKE_id_defgroup_name_index(&mesh.id, bones[b].name);
+    if (group_of_bone[b] < 0 && needed[b]) {
+      BKE_object_defgroup_add_name(&ob, bones[b].name.c_str());
+      group_of_bone[b] = BLI_listbase_count(BKE_object_defgroup_list(&ob)) - 1;
+    }
   }
   /* BFA - review 9: only the bone groups are rewritten. Clearing the whole vertex wiped the user's
    * own groups (masks, cloth pins, locked groups) with Smooth, Rigid, Separate Pieces and every
@@ -871,10 +916,35 @@ static bool merged_heat_weights(Object &mesh_ob,
 }
 
 /**
- * Parent the mesh to the new armature. The mesh must not move: the bones were placed on its world
- * space vertices. `parent_set` without "keep transform" leaves the local transform values alone
- * (it only computes the parent inverse); for a mesh that had a parent the inverse is then replaced
- * by one that also carries the old parent (see #set_mesh_parent), so no matrix is decomposed.
+ * BFA - hardening (#7373): the mesh becomes the child of the rig with its Armature modifier, and
+ * nothing is evaluated. `parent_set` evaluates the whole depsgraph on every call (and every added
+ * modifier asks for new relations), so with 1000 objects the run spent most of its time there; and
+ * it decomposes the matrix of a mesh that has a parent. Here the parent inverse is computed from
+ * the matrices (see #set_mesh_parent), the local transform values are never touched, and the
+ * depsgraph is evaluated once, after the rig exists (the weights read the rig's matrix).
+ */
+static void parent_without_evaluation(wmOperator *op,
+                                      Main *bmain,
+                                      Scene *scene,
+                                      Object *mesh_ob,
+                                      Object *armature,
+                                      const float4x4 &armature_world,
+                                      const ParentRecord &old)
+{
+  set_mesh_parent(*mesh_ob, *armature, armature_world, old);
+  BKE_collection_object_parented_sort_index_reset(*bmain, *mesh_ob);
+  if (ModifierData *md = ed::object::modifier_add(
+          op->reports, bmain, scene, mesh_ob, nullptr, eModifierType_Armature))
+  {
+    reinterpret_cast<ArmatureModifierData *>(md)->object = armature;
+  }
+  DEG_id_tag_update(&mesh_ob->id, ID_RECALC_TRANSFORM | ID_RECALC_GEOMETRY);
+}
+
+/**
+ * Parent the mesh to the new armature, with the vertex groups of the mode: empty groups named
+ * after the bones, or the bone heat (Blender's own call, which reads the matrices of the mesh and
+ * the rig as the last evaluation left them; the mesh has not moved, so they are right).
  */
 static void parent_to_armature(bContext *C,
                                wmOperator *op,
@@ -885,9 +955,14 @@ static void parent_to_armature(bContext *C,
                                const ParentRecord &old,
                                const ed::object::eParentType type)
 {
-  ed::object::parent_set(op->reports, C, scene, mesh_ob, armature, type, false, false, nullptr);
-  if (old.parent != nullptr && mesh_ob->parent == armature) {
-    set_mesh_parent(*mesh_ob, *armature, armature_world, old);
+  parent_without_evaluation(op, CTX_data_main(C), scene, mesh_ob, armature, armature_world, old);
+  if (type == ed::object::PAR_ARMATURE_NAME) {
+    ED_object_vgroup_calc_from_armature(
+        op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_NAME, false);
+  }
+  else if (type == ed::object::PAR_ARMATURE_AUTO) {
+    ED_object_vgroup_calc_from_armature(
+        op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_AUTO, false);
   }
 }
 
@@ -2156,7 +2231,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   BKE_collection_object_move(
       bmain, scene, collection_for_rig(bmain, scene, view_layer, meshes[0]), nullptr, armature);
 
-  /* Weights. */
+  /* Weights. The depsgraph is evaluated once here: the rig's matrix must be in the object before
+   * the weights read it (see #parent_without_evaluation). */
+  depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   cursor.update(ARMATURE_SHARE);
   /* BFA - the root bone never deforms: the own weights see only the deform bones, and their
    * results are turned back into indices of the whole bone list. */
@@ -2344,14 +2421,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       set_property(IDP_EnsureProperties(&mesh_ob->id), bke::idprop::create(PROP_ACTIVE, 1));
     }
     if (weight_mode == WeightMode::None) {
-      parent_to_armature(C,
-                         op,
-                         scene,
-                         mesh_ob,
-                         armature,
-                         armature_world,
-                         old_parents[object_index],
-                         ed::object::PAR_ARMATURE);
+      parent_without_evaluation(
+          op, bmain, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
       put_armature_modifier_first(op, mesh_ob, armature);
       remember(mesh_ob, false);
       continue;
@@ -2359,14 +2430,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     const Mesh &mesh = *id_cast<const Mesh *>(mesh_ob->data);
     if (!weighted_data.add(&mesh)) {
       /* The data was weighted for an earlier object: this one only follows the same weights. */
-      parent_to_armature(C,
-                         op,
-                         scene,
-                         mesh_ob,
-                         armature,
-                         armature_world,
-                         old_parents[object_index],
-                         ed::object::PAR_ARMATURE);
+      parent_without_evaluation(
+          op, bmain, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
       put_armature_modifier_first(op, mesh_ob, armature, after_mirror[object_index]);
       remember(mesh_ob, true);
       continue;
@@ -2377,8 +2442,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       /* An assembly of parts: every part follows its own bone with weight 1. When the original
        * mesh has another vertex count than the evaluated one (a modifier that changes it), the
        * object falls back to rigid weights by the nearest bone. */
-      parent_with_empty_groups(
-          C, op, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
+      parent_without_evaluation(
+          op, bmain, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
       /* BFA - cleanup: the bone list belongs to the merged analysis copy; every original vertex
        * takes the bone of the vertex it was merged into. */
       const int first = gathered.source_offsets[object_index];
@@ -2416,7 +2481,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         w = to_all_bones(
             rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob)));
       }
-      write_weights(*mesh_ob, rig.bones, w);
+      write_weights(*mesh_ob, rig.bones, w, after_mirror[object_index]);
       done = true;
     }
     else if (heavy_smooth) {
@@ -2464,19 +2529,21 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       }
     }
     if (!done) {
-      parent_with_empty_groups(
-          C, op, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
+      parent_without_evaluation(
+          op, bmain, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
       if (weight_mode == WeightMode::Rigid) {
         write_weights(*mesh_ob,
                       rig.bones,
                       to_all_bones(rigid_weights(world_vertices(*mesh_ob),
                                                  capsules,
-                                                 merged_vertex_shells(*mesh_ob, object_index))));
+                                                 merged_vertex_shells(*mesh_ob, object_index))),
+                      after_mirror[object_index]);
       }
       else {
         write_weights(*mesh_ob,
                       rig.bones,
-                      to_all_bones(smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f)));
+                      to_all_bones(smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f)),
+                      after_mirror[object_index]);
       }
     }
     remove_unused_bone_groups(*mesh_ob, rig.bones, after_mirror[object_index]);
