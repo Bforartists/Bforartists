@@ -745,6 +745,22 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
       }
     }
   }
+  /* BFA - review 7: a hand that was recognized as the whole selection is built from the template
+   * (a forearm and the fingers at their fixed places), so the options of the center line rules
+   * never reach it and changing them looked like a redo panel that does nothing. */
+  bool lone_hand = false;
+  for (const RecognizedHand &hand : rig.hands) {
+    lone_hand |= hand.separate;
+  }
+  if (lone_hand &&
+      (option_changed(ptr, "straighten") || option_changed(ptr, "spacing") ||
+       option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
+       option_changed(ptr, "bone_length")))
+  {
+    out.append(
+        RPT_("These options do not apply to a recognized hand: Straighten, Spacing, Root, "
+             "Bone Length"));
+  }
   return out;
 }
 
