@@ -38,6 +38,8 @@
 
 #include <algorithm>
 #include <functional>
+#include <string>
+#include <vector>
 
 #include "BLI_listbase.hh"
 #include "BLI_math_matrix.hh"
@@ -816,6 +818,22 @@ static Vector<std::string> summary_cleanup_text(const CleanupStats &cleanup, con
   return out;
 }
 
+/**
+ * BFA - the stage lines of the last run (#7373, review 10). Every step of a slider drag in the
+ * Adjust Last Operation panel is a redo, and each redo sent the whole cascade again: one drag of
+ * Detail across its range made 18 redos and 153 lines in the Info editor (115 before the cascade).
+ * A redo now sends only the stage lines whose text changed since the last run, and always the
+ * final line, so the Info editor still says what changed and the status bar is current; the drag
+ * gives 51 lines. A run that is not a redo sends every line. A `std::vector`, not a
+ * `blender::Vector`: a static that lives until exit must not use the guarded allocator, which
+ * would list it as not freed.
+ */
+static std::vector<std::string> &last_stage_lines()
+{
+  static std::vector<std::string> lines;
+  return lines;
+}
+
 /** The method that ran, in the words of the Shape option. */
 static std::string summary_method_text(const RigResult &rig)
 {
@@ -1333,21 +1351,43 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                     int(rig.bones.size()));
 
   ReportList *reports = CTX_wm_reports(C);
-  for (const std::string &note : cleanup_notes) {
-    BKE_report(reports, RPT_INFO, note.c_str());
-  }
-  BKE_report(reports, RPT_INFO, built_as.c_str());
+  Vector<std::pair<eReportType, std::string>> stage_lines;
+  auto add_lines = [&](Span<std::string> lines) {
+    for (const std::string &line : lines) {
+      stage_lines.append({RPT_INFO, line});
+    }
+  };
+  add_lines(cleanup_notes);
+  add_lines({built_as});
   if (!symmetry.empty()) {
-    BKE_report(reports, RPT_INFO, symmetry.c_str());
+    add_lines({symmetry});
   }
-  for (const std::string &note : parts_notes) {
-    BKE_report(reports, RPT_INFO, note.c_str());
+  add_lines(parts_notes);
+  add_lines({bones_line, weights_line});
+  /* BFA - Blender's own notes of the weights stage (the bone heat solver's "failed to find a
+   * solution for one or more bones") are in the operator's list, which the window manager appends
+   * AFTER the operator returns: in a real window they came after the conclusive line and took its
+   * place in the status bar (review 10, the adventurer). They join the weights stage here, with
+   * their own type, and the operator's list is emptied. */
+  if (op->reports) {
+    for (const Report &report : op->reports->list) {
+      stage_lines.append({eReportType(report.type), report.message});
+    }
+    BKE_reports_clear(op->reports);
   }
-  BKE_report(reports, RPT_INFO, bones_line);
-  BKE_report(reports, RPT_INFO, weights_line.c_str());
-  for (const std::string &note : option_notes) {
-    BKE_report(reports, RPT_INFO, note.c_str());
+  add_lines(option_notes);
+  /* A redo sends only the stage lines that changed (see #last_stage_lines). */
+  const bool redo = (op->flag & OP_IS_REPEAT) != 0;
+  std::vector<std::string> &last = last_stage_lines();
+  std::vector<std::string> sent;
+  for (const auto &[type, line] : stage_lines) {
+    sent.push_back(line);
+    if (redo && std::find(last.begin(), last.end(), line) != last.end()) {
+      continue;
+    }
+    BKE_report(reports, type, line.c_str());
   }
+  last = std::move(sent);
 
   /* The last report, the one that stays in the status bar. At most one thing needs a look, in this
    * order: the weights fell back, the rig was built another way than asked, a changed option did
