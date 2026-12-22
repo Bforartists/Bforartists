@@ -130,6 +130,16 @@ constexpr float CUT_MARGIN = 0.15f;
  * strays left in the clothed MakeHuman bodies and the Quaternius characters have their last joint
  * 1.2 to 1.5 hand lengths from the wrist, the fingers' own tips lie at 1.0. */
 constexpr float STRAY_CHAIN_REACH = 1.6f;
+/** BFA - a stray must touch the hand (review 9, D3): at least this share of the vertices nearest
+ * to the chain would belong to the arm if the chain were not there, and there are at least
+ * #STRAY_MIN_VERTICES of them (a chain that owns no surface is not a stray of the hand's shell).
+ * Measured at Detail High on the 281 units: three units have a candidate. The belt chains of the
+ * adventurer own 36 to 56 vertices, 0 to 2 of them would be arm (they are real parts); the two
+ * chains of the woman with a dress and mittens hang on the head beside the raised hands, 0.42
+ * and 0.65 (mesh noise between the two sides, so the limit sits above both: both stay); the
+ * candidates of the beach figure own 0 to 5 vertices. */
+constexpr float STRAY_HAND_SHARE = 0.7f;
+constexpr int STRAY_MIN_VERTICES = 3;
 
 /* BFA - hands round 2 (#7373): cartoon and curled hands. All numbers below were measured on the
  * arm candidates of the 281 test units (reasons and shape numbers of every try); the units named
@@ -1934,10 +1944,75 @@ void recognize_hands(const PartsContext &ctx,
       }
     }
     /* BFA - hands round 2: strays lying in the hand (see #STRAY_CHAIN_REACH). Chain 0 is the body
-     * and a chain of the other arm is a hand of its own: neither is taken. */
+     * and a chain of the other arm is a hand of its own: neither is taken, and neither is a chain
+     * that does not touch the hand. A chain touches the hand when the mesh vertex nearest to its
+     * last joint belongs to the arm, that is, when its nearest bone is an arm bone as soon as the
+     * chain itself is left out (review 9 D3: the ears and the nose of a head with a hand raised
+     * beside it lie 0.4 to 0.9 hand lengths from the wrist, the stray of a dress that runs from
+     * the hip into a mitten 0.8 to 1.0, so no distance separates them; the surface does). */
     {
       Vector<char> stray(chains.size(), 1);
       Vector<char> any(chains.size(), 0);
+      /* The vertices near the wrist, each with the bone that is nearest to it (all bones). */
+      Vector<float3> zone;
+      for (const float3 &q : ctx.positions) {
+        if (math::distance(q, wrist) <= STRAY_CHAIN_REACH * f.hand_length) {
+          zone.append(q);
+        }
+      }
+      Vector<WeightBone> capsules_all;
+      for (const BoneSpec &bs : pb.bones) {
+        WeightBone w;
+        w.head = bs.head;
+        w.tail = bs.tail;
+        w.radius_head = bs.weight_radius_head > 0.0f ? bs.weight_radius_head : bs.radius_head;
+        w.radius_tail = bs.radius_tail;
+        capsules_all.append(w);
+      }
+      const Array<int> zone_bone = nearest_bones(zone, capsules_all);
+      /* A chain touches the hand when most of its own vertices (the ones nearest to it) would
+       * belong to the arm if the chain were not there. */
+      auto touches_hand = [&](const int chain) {
+        Vector<float3> own;
+        for (const int i : zone.index_range()) {
+          if (pb.chain[zone_bone[i]] == chain) {
+            own.append(zone[i]);
+          }
+        }
+        if (own.size() < STRAY_MIN_VERTICES) {
+          return false;
+        }
+        Vector<WeightBone> others;
+        Vector<int> bone_of;
+        for (const int k : pb.bones.index_range()) {
+          if (pb.chain[k] != chain) {
+            others.append(capsules_all[k]);
+            bone_of.append(k);
+          }
+        }
+        if (others.is_empty()) {
+          return false;
+        }
+        const Array<int> without = nearest_bones(own, others);
+        int in_hand = 0;
+        for (const int i : own.index_range()) {
+          const int c_near = pb.chain[bone_of[without[i]]];
+          in_hand += c_near >= 0 && in_arm[c_near];
+        }
+        return float(in_hand) >= STRAY_HAND_SHARE * float(own.size());
+      };
+      /* The other arms are hands of their own (the comment above used to promise this, the code
+       * only left out chain 0 and this arm). */
+      for (const Attachment &o : applied) {
+        if (o.arm_chain >= 0 && o.arm_chain != a.arm_chain) {
+          const Vector<char> in_other = subtree_chains(chains, o.arm_chain);
+          for (const int c : chains.index_range()) {
+            if (in_other[c]) {
+              stray[c] = 0;
+            }
+          }
+        }
+      }
       for (const int k : pb.bones.index_range()) {
         const int c = pb.chain[k];
         if (c < 0) {
@@ -1953,7 +2028,9 @@ void recognize_hands(const PartsContext &ctx,
         }
       }
       for (const int c : chains.index_range()) {
-        if (stray[c] && any[c] && chains[c].parent >= 0 && !in_arm[chains[c].parent]) {
+        if (stray[c] && any[c] && chains[c].parent >= 0 && !in_arm[chains[c].parent] &&
+            touches_hand(c))
+        {
           chain_goes[c] = 1;
         }
       }
