@@ -75197,3 +75197,19 @@ msgstr "Für diese schwere Masche wurden weiche Gewichtungen verwendet"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Skelett aus Masche: %d Knochen, %.1f s. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Aus dem Volumen (Blob) erstellt, weil die Mittellinie nichts ergab"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Aus der Mittellinie (Glieder und Flächen) erstellt, weil das Volumen nichts ergab"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Als getrennte starre Teile erstellt, weil keine Mittellinie gefunden wurde"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Ein Knochen entlang der längsten Richtung, weil keine Mittellinie gefunden wurde"

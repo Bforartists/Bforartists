@@ -86168,3 +86168,19 @@ msgstr "Per questa mesh pesante sono stati usati pesi morbidi"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Armatura da Mesh: %d ossa, %.1f s. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Creato dal volume (Blob) perché la linea centrale non ha trovato nulla"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Creato dalla linea centrale (Arti e superfici) perché il volume non ha trovato nulla"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Creato come pezzi rigidi separati perché non è stata trovata una linea centrale"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Un osso lungo la direzione più lunga perché non è stata trovata una linea centrale"

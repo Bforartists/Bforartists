@@ -168737,3 +168737,19 @@ msgstr "이 무거운 메쉬에는 스무스 웨이트를 사용했습니다"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "메시에서 아마츄어: 뼈대 %d개, %.1f초. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "중심선에서 아무것도 찾지 못해 볼륨(블롭)으로 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "볼륨에서 아무것도 찾지 못해 중심선(팔다리와 시트)으로 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "중심선을 찾지 못해 분리된 강체 조각으로 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "중심선을 찾지 못해 가장 긴 방향으로 뼈대 하나를 만들었습니다"

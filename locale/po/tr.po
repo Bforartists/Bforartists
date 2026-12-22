@@ -138183,3 +138183,19 @@ msgstr "Bu ağır örgü için yumuşak ağırlıklar kullanıldı"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Örgüden Armatür: %d kemik, %.1f sn. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Merkez çizgisi bir şey bulamadığı için hacimden (Blob) oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Hacim bir şey bulamadığı için merkez çizgisinden (Uzuvlar ve Yüzeyler) oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Merkez çizgisi bulunamadığı için ayrı katı parçalar olarak oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Merkez çizgisi bulunamadığı için en uzun yön boyunca tek kemik oluşturuldu"

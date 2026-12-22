@@ -185270,3 +185270,19 @@ msgstr "Dla tej ciężkiej siatki użyto wag gładkich"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Armatura z siatki: %d kości, %.1f s. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Zbudowano z objętości (Blob), ponieważ linia środkowa nic nie znalazła"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Zbudowano z linii środkowej (Kończyny i płaty), ponieważ objętość nic nie znalazła"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Zbudowano jako oddzielne sztywne części, ponieważ nie znaleziono linii środkowej"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Jedna kość wzdłuż najdłuższego kierunku, ponieważ nie znaleziono linii środkowej"

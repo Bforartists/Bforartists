@@ -185271,3 +185271,19 @@ msgstr "Se usaron pesos suaves para esta malla pesada"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Esqueleto desde malla: %d huesos, %.1f s. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Creado a partir del volumen (Blob) porque la línea central no encontró nada"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Creado a partir de la línea central (Extremidades y láminas) porque el volumen no encontró nada"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Creado como piezas rígidas separadas porque no se encontró una línea central"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Un hueso a lo largo de la dirección más larga porque no se encontró una línea central"

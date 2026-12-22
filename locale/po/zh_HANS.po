@@ -185371,3 +185371,19 @@ msgstr "此高面数网格使用了平滑权重"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "网格生成骨架：%d 根骨骼，%.1f 秒。%s。%s。%s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "中心线未找到任何结果，因此由体积（团块）生成"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "体积未找到任何结果，因此由中心线（肢体与薄片）生成"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "未找到中心线，因此生成为独立的刚性部件"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "未找到中心线，因此沿最长方向生成一根骨骼"

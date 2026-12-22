@@ -185372,3 +185372,19 @@ msgstr "Для этой тяжёлой сетки использованы сг�
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Арматура из меша: костей %d, %.1f с. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Построено из объёма (Blob), так как центральная линия ничего не нашла"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Построено из центральной линии (Конечности и листы), так как объём ничего не нашёл"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Построено как отдельные жёсткие части, так как центральная линия не найдена"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Одна кость вдоль самого длинного направления, так как центральная линия не найдена"

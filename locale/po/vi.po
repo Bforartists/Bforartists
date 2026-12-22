@@ -185306,3 +185306,19 @@ msgstr "Đã dùng trọng số mịn cho khung lưới nặng này"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Khung Rối Từ Khung Lưới: %d xương, %.1f giây. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Dựng từ thể tích (Blob) vì đường tâm không tìm thấy gì"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Dựng từ đường tâm (Chi và Tấm) vì thể tích không tìm thấy gì"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Dựng thành các mảnh cứng riêng biệt vì không tìm thấy đường tâm"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Một xương dọc theo hướng dài nhất vì không tìm thấy đường tâm"

@@ -186222,3 +186222,19 @@ msgstr "この重いメッシュにはスムーズウェイトを使用しまし
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "メッシュからアーマチュア: ボーン %d 本、%.1f 秒。%s。%s。%s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "中心線で何も見つからなかったため、ボリューム（ブロブ）から作成しました"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "ボリュームで何も見つからなかったため、中心線（手足とシート）から作成しました"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "中心線が見つからなかったため、別々の剛体パーツとして作成しました"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "中心線が見つからなかったため、最も長い方向に沿ってボーンを1本作成しました"

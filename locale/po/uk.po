@@ -105026,3 +105026,19 @@ msgstr "Для цієї важкої сітки використано згла�
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Арматура із сітки: %d кісток, %.1f с. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Побудовано з об'єму (Blob), оскільки центральна лінія нічого не знайшла"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Побудовано з центральної лінії (Кінцівки та листи), оскільки об'єм нічого не знайшов"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Побудовано як окремі жорсткі частини, оскільки центральну лінію не знайдено"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Одна кістка вздовж найдовшого напрямку, оскільки центральну лінію не знайдено"

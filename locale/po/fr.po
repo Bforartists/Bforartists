@@ -183906,3 +183906,19 @@ msgstr "Des poids lisses ont été utilisés pour ce maillage lourd"
 # BFA - machine translated, please review
 msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
 msgstr "Armature depuis maillage : %d os, %.1f s. %s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob) because the center line found nothing"
+msgstr "Construit à partir du volume (Blob) car la ligne centrale n'a rien trouvé"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
+msgstr "Construit à partir de la ligne centrale (Membres et feuilles) car le volume n'a rien trouvé"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because no center line was found"
+msgstr "Construit en pièces rigides séparées car aucune ligne centrale n'a été trouvée"
+
+# BFA - machine translated, please review
+msgid "One bone along the longest direction because no center line was found"
+msgstr "Un os le long de la direction la plus longue car aucune ligne centrale n'a été trouvée"
