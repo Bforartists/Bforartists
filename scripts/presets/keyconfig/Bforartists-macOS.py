@@ -1246,6 +1246,60 @@ keyconfig_data = \
     ],
    },
   ),
+ # BFA - native Puppet pose tool (#7367): gestures see keymap_data/blender_default.py. The menu is on right CLICK
+ # here, as the "Pose" context menu of this keymap is on CLICK too (plain right drag orbits).
+ # Rotate and Scale use Cmd here: the modal of slice 3 must read OSKEY, not Ctrl, when it re-reads the modifiers
+ # mid-drag. Once the operator acts (slice 2 and 3) these gestures shadow bindings of the "3D View" keymap (lasso
+ # select, the 3D cursor drag): the operator must pass through when nothing is picked under the pointer.
+ ("3D View Tool: Pose, Puppet",
+  {"space_type": 'VIEW_3D', "region_type": 'WINDOW'},
+  {"items":
+   [("pose.puppet", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG'}, None),
+    ("pose.puppet",
+     {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "oskey": True},
+     {"properties":
+      [("mode", 'ROTATE'),
+       ],
+      },
+     ),
+    ("pose.puppet",
+     {"type": 'RIGHTMOUSE', "value": 'CLICK_DRAG', "oskey": True},
+     {"properties":
+      [("mode", 'SCALE'),
+       ],
+      },
+     ),
+    ("pose.puppet",
+     {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "alt": True},
+     {"properties":
+      [("mode", 'TWIST'),
+       ],
+      },
+     ),
+    ("pose.puppet",
+     {"type": 'RIGHTMOUSE', "value": 'CLICK_DRAG', "alt": True},
+     {"properties":
+      [("mode", 'BEND'),
+       ],
+      },
+     ),
+    ("pose.puppet",
+     {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": True},
+     {"properties":
+      [("mode", 'SMOOTH'),
+       ],
+      },
+     ),
+    ("wm.call_panel",
+     {"type": 'RIGHTMOUSE', "value": 'CLICK'},
+     {"properties":
+      [("name", 'VIEW3D_PT_puppet_context_menu'),
+       ],
+      },
+     ),
+    ],
+   },
+  ),
  ("3D View Tool: Tweak",
   {"space_type": 'VIEW_3D', "region_type": 'WINDOW'},
   {"items":

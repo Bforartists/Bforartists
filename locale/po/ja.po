@@ -185904,3 +185904,112 @@ msgstr "ブラシ先端の中心を軸にした基本の回転\nデフォルト�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "ステンシルテクスチャーの回転\nデフォルトキーマップのショートカット: Ctrl + 右ボタンドラッグ\nマスクテクスチャーのデフォルトキーマップのショートカット: Ctrl + Alt + 右ボタンドラッグ"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet"
+msgstr "パペット"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Full Body"
+msgstr "全身"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Puppet Pose"
+msgstr "パペットのポーズをリセット"
+
+# BFA - machine translated, please review
+msgid "Puppet"
+msgstr "パペット"
+
+# BFA - machine translated, please review
+msgid "Puppet Options"
+msgstr "パペットオプション"
+
+# BFA - machine translated, please review
+msgid "Choose the Puppet tool first"
+msgstr "先にパペットツールを選択してください"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Pose"
+msgstr "ポーズをリセット"
+
+# BFA - machine translated, please review
+msgid "Hands"
+msgstr "ハンド"
+
+# BFA - machine translated, please review
+msgid "Pose the whole body by dragging the part you want to move, and the rest of the body follows"
+msgstr "動かしたい部分をドラッグして全身のポーズを付けます。体の残りの部分は後からついてきます"
+
+# BFA - machine translated, please review
+msgid "What dragging does"
+msgstr "ドラッグの動作"
+
+# BFA - machine translated, please review
+msgid "Drag a part of the body and the rest follows"
+msgstr "体の一部をドラッグすると、残りがついてきます"
+
+# BFA - machine translated, please review
+msgid "Turn the part under the pointer around its joint"
+msgstr "ポインターの下にある部分を関節を中心に回転します"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer bigger or smaller"
+msgstr "ポインターの下にある部分を大きくまたは小さくします"
+
+# BFA - machine translated, please review
+msgid "Bend a bendy part, like a tail or a spine"
+msgstr "尻尾や背骨のような曲がる部分を曲げます"
+
+# BFA - machine translated, please review
+msgid "Twist the part along its own length"
+msgstr "部分をその長さに沿ってひねります"
+
+# BFA - machine translated, please review
+msgid "Paint over the pose to even out sudden changes between neighbouring parts"
+msgstr "ポーズの上をペイントして、隣り合う部分の急な変化をなめらかにします"
+
+# BFA - machine translated, please review
+msgid "Move a quarter as far as the mouse does, for small precise changes (hold Shift to do the same)"
+msgstr "マウスの4分の1だけ動かし、小さく正確な調整を行います（Shiftを押し続けても同じ）"
+
+# BFA - machine translated, please review
+msgid "How much of the body takes part: low moves only the part you grab, high moves more of the body, 100% moves the whole body"
+msgstr "体のどこまでが動くか: 低いと掴んだ部分だけ、高いと体の多くの部分が動き、100%で全身が動きます"
+
+# BFA - machine translated, please review
+msgid "Pick the level automatically from the part you grab"
+msgstr "掴んだ部分に応じてレベルを自動で選びます"
+
+# BFA - machine translated, please review
+msgid "Move the whole body with every drag (a level of 100%). Press again to go back to the automatic level"
+msgstr "ドラッグのたびに全身を動かします（レベル100%）。もう一度押すと自動レベルに戻ります"
+
+# BFA - machine translated, please review
+msgid "How much the rest of the body follows when you pull a hand or a foot"
+msgstr "手や足を引いたときに、体の残りの部分がどれだけついてくるか"
+
+# BFA - machine translated, please review
+msgid "Who moves the hands"
+msgstr "手を動かすもの"
+
+# BFA - machine translated, please review
+msgid "The puppet moves the hands and the arms follow, whatever controls the rig has"
+msgstr "リグにどんなコントロールがあっても、パペットが手を動かし、腕がついてきます"
+
+# BFA - machine translated, please review
+msgid "Dragging a hand moves the hand control of the rig, like grabbing it yourself"
+msgstr "手をドラッグすると、自分で掴んだときのようにリグのハンドコントロールが動きます"
+
+# BFA - machine translated, please review
+msgid "Put the whole character back to its rest pose"
+msgstr "キャラクター全体をレストポーズに戻します"
+
+# BFA - machine translated, please review
+msgctxt "Armature"
+msgid "Fine"
+msgstr "微調整"

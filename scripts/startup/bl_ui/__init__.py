@@ -90,6 +90,7 @@ _modules = [
     "space_outliner",
     "space_project",
     "space_properties",
+    "space_puppet",  # BFA - native Puppet pose tool UI (#7367)
     "space_sequencer",
     "space_spreadsheet",
     "space_statusbar",

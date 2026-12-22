@@ -115317,3 +115317,117 @@ msgstr "筆刷筆尖繞其中心的基礎旋轉\n預設按鍵對應中的快速�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "模板紋理的旋轉\n預設按鍵對應中的快速鍵：Ctrl + 滑鼠右鍵拖曳\n遮罩紋理在預設按鍵對應中的快速鍵：Ctrl + Alt + 滑鼠右鍵拖曳"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet"
+msgstr "木偶"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Full Body"
+msgstr "全身"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Puppet Pose"
+msgstr "重設木偶姿勢"
+
+# BFA - machine translated, please review
+msgid "Puppet"
+msgstr "木偶"
+
+# BFA - machine translated, please review
+msgid "Puppet Options"
+msgstr "木偶選項"
+
+# BFA - machine translated, please review
+msgid "Choose the Puppet tool first"
+msgstr "請先選擇木偶工具"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Pose"
+msgstr "重設姿勢"
+
+# BFA - machine translated, please review
+msgid "Hands"
+msgstr "手"
+
+# BFA - machine translated, please review
+msgid "Pose the whole body by dragging the part you want to move, and the rest of the body follows"
+msgstr "拖曳想要移動的部分來擺出全身姿勢，身體其餘部分會跟隨"
+
+# BFA - machine translated, please review
+msgid "What dragging does"
+msgstr "拖曳的作用"
+
+# BFA - machine translated, please review
+msgid "Drag a part of the body and the rest follows"
+msgstr "拖曳身體的一個部分，其餘部分跟隨"
+
+# BFA - machine translated, please review
+msgid "Turn the part under the pointer around its joint"
+msgstr "圍繞關節旋轉指標下的部分"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer bigger or smaller"
+msgstr "放大或縮小指標下的部分"
+
+# BFA - machine translated, please review
+msgid "Bend a bendy part, like a tail or a spine"
+msgstr "彎曲可彎的部分，如尾巴或脊椎"
+
+# BFA - machine translated, please review
+msgid "Twist the part along its own length"
+msgstr "沿自身長度扭轉該部分"
+
+# BFA - machine translated, please review
+msgid "Paint over the pose to even out sudden changes between neighbouring parts"
+msgstr "在姿勢上塗抹，使相鄰部分之間的突變變得平滑"
+
+# BFA - machine translated, please review
+msgid "Move a quarter as far as the mouse does, for small precise changes (hold Shift to do the same)"
+msgstr "只移動滑鼠距離的四分之一，用於精細的小幅調整（按住 Shift 效果相同）"
+
+# BFA - machine translated, please review
+msgid "How much of the body takes part: low moves only the part you grab, high moves more of the body, 100% moves the whole body"
+msgstr "身體參與的程度：低值只移動抓取的部分，高值移動更多身體，100% 移動整個身體"
+
+# BFA - machine translated, please review
+msgid "Pick the level automatically from the part you grab"
+msgstr "根據抓取的部分自動選擇水平"
+
+# BFA - machine translated, please review
+msgid "Move the whole body with every drag (a level of 100%). Press again to go back to the automatic level"
+msgstr "每次拖曳都移動整個身體（水平為 100%）。再次按下可返回自動水平"
+
+# BFA - machine translated, please review
+msgid "How much the rest of the body follows when you pull a hand or a foot"
+msgstr "拖曳手或腳時，身體其餘部分跟隨的程度"
+
+# BFA - machine translated, please review
+msgid "Who moves the hands"
+msgstr "由誰來移動手"
+
+# BFA - machine translated, please review
+msgid "The puppet moves the hands and the arms follow, whatever controls the rig has"
+msgstr "無論骨架有什麼控制項，木偶都會移動雙手，手臂隨之跟隨"
+
+# BFA - machine translated, please review
+msgid "Dragging a hand moves the hand control of the rig, like grabbing it yourself"
+msgstr "拖曳手會移動骨架的手部控制項，就像你自己抓住它一樣"
+
+# BFA - machine translated, please review
+msgid "Put the whole character back to its rest pose"
+msgstr "將整個角色恢復到靜止姿態"
+
+# BFA - machine translated, please review
+msgctxt "Armature"
+msgid "Fine"
+msgstr "精確"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Twist"
+msgstr "扭轉"

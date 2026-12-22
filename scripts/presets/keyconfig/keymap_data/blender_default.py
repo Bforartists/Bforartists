@@ -7828,6 +7828,38 @@ def km_3d_view_tool_pose_relax(params):
     )
 
 
+# BFA - native Puppet pose tool (#7367). One tool, six gestures: a drag moves, Ctrl-drag rotates, Alt-drag
+# twists, Ctrl-right-drag scales, Alt-right-drag bends and Shift-drag smooths. The plain drag takes the mode
+# chosen in the header. The menu of the tool opens on the context menu key of the keymap: right mouse PRESS
+# with left click select, W with right click select (the same event as Blender's own "Pose" context menu, which
+# is on PRESS here, so a CLICK item would never be produced). "Navigation wins": a keymap that already uses a
+# gesture to move the view must leave that gesture out (see Industry Compatible).
+#
+# Gestures that will shadow bindings of the "3D View" keymap once the operator acts (slice 2 and 3 of #7367):
+# Ctrl + tool mouse drag is lasso select in km_view3d (Ctrl + right on left click select, Ctrl + left on right
+# click select), and Shift + tool mouse drag is box/lasso extend. The operator must pass through when nothing is
+# picked under the pointer, so a lasso started from empty space keeps working.
+def km_3d_view_tool_pose_puppet(params):
+    return (
+        "3D View Tool: Pose, Puppet",
+        {"space_type": 'VIEW_3D', "region_type": 'WINDOW'},
+        {"items": [
+            ("pose.puppet", params.tool_maybe_tweak_event, None),
+            ("pose.puppet", {"type": params.tool_mouse, "value": 'CLICK_DRAG', "ctrl": True},
+             {"properties": [("mode", 'ROTATE')]}),
+            ("pose.puppet", {"type": 'RIGHTMOUSE', "value": 'CLICK_DRAG', "ctrl": True},
+             {"properties": [("mode", 'SCALE')]}),
+            ("pose.puppet", {"type": params.tool_mouse, "value": 'CLICK_DRAG', "alt": True},
+             {"properties": [("mode", 'TWIST')]}),
+            ("pose.puppet", {"type": 'RIGHTMOUSE', "value": 'CLICK_DRAG', "alt": True},
+             {"properties": [("mode", 'BEND')]}),
+            ("pose.puppet", {"type": params.tool_mouse, "value": 'CLICK_DRAG', "shift": True},
+             {"properties": [("mode", 'SMOOTH')]}),
+            op_panel("VIEW3D_PT_puppet_context_menu", params.context_menu_event),
+        ]},
+    )
+
+
 # ------------------------------------------------------------------------------
 # Tool System (3D View, Edit Armature)
 
@@ -9365,6 +9397,7 @@ def generate_keymaps(params=None):
         km_3d_view_tool_pose_breakdowner(params),
         km_3d_view_tool_pose_push(params),
         km_3d_view_tool_pose_relax(params),
+        km_3d_view_tool_pose_puppet(params),  # BFA - native Puppet pose tool (#7367)
         km_3d_view_tool_edit_armature_roll(params),
         km_3d_view_tool_edit_armature_bone_size(params),
         km_3d_view_tool_edit_armature_bone_envelope(params),
