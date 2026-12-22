@@ -1693,7 +1693,11 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
 {
   ot->name = "Armature from Mesh";
   ot->idname = "OBJECT_OT_armature_from_mesh";
-  ot->description = "Make a posable rig from the selected mesh objects";
+  /* BFA - the result is a base rig to start from, not a finished rig: said in the tooltip so the
+   * expectation is right before the first click (maintainer feedback, #7373). */
+  ot->description =
+      "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a "
+      "finished rig";
 
   ot->invoke = armature_from_mesh_invoke;
   ot->exec = armature_from_mesh_exec;
