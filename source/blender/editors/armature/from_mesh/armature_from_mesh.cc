@@ -1349,7 +1349,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   /* The status bar line. A rig built another way than asked says so in a sentence that names the
    * method itself, otherwise the short method name is used. Notes in the order of importance: what
-   * explains a change that had no effect (options), what was recognized, the weights fallback,
+   * explains a change that had no effect (options), the weights fallback, what was recognized,
    * nothing of the housekeeping (merged patches, small parts, symmetry). */
   const bool fallback = rig.fallback != FallbackKind::None;
   const char *shape_name = rig.method == "PIECES" ? RPT_("Shape: Separate Pieces") :
@@ -1366,7 +1366,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   Vector<const std::string *> important;
   /* The notes of options that did nothing come first: the user has just changed something and sees
    * no change, which is the one thing the line must explain. They exist only then. */
-  const Vector<std::string> *important_groups[] = {&option_notes, &parts_notes, &weight_notes};
+  /* BFA - hands round 2 (review 8, R8): the weights note comes before the recognized parts. A
+   * failed weight mode explains "I changed Weights and nothing happened", and the recognized
+   * hands filled the line (115 of 118 characters) so that it showed only in the Info editor. */
+  const Vector<std::string> *important_groups[] = {&option_notes, &weight_notes, &parts_notes};
   for (const Vector<std::string> *group : important_groups) {
     for (const std::string &note : *group) {
       important.append(&note);
