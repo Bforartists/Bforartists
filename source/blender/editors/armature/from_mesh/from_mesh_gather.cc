@@ -8,6 +8,7 @@
  * BFA - Armature from Mesh (#7301): the first step, from the selected objects to plain arrays.
  */
 
+#include <algorithm>
 #include <cmath>
 
 #include "BLI_disjoint_set.hh"
@@ -355,6 +356,60 @@ static void merge_coincident(GatheredMesh &gathered)
   gathered.tris = std::move(tris);
   gathered.object_offsets = std::move(offsets);
   stats.shells_after = count_shells(gathered.positions.size(), gathered.tris);
+}
+
+/**
+ * BFA - hardening (#7373): the numbers the analysis is given must be real and of a sane size. A
+ * vertex position that is not a number (a broken import, a script) made the bounding box and the
+ * frame scale not-a-number and the spatial tree of the cleanup step aborted Blender; coordinates
+ * around 1e20 aborted in Blender's own normal code. The check is one pass over the positions, once
+ * per mesh, before anything is analysed: the evaluated mesh (modifiers and shape keys applied, the
+ * input of the analysis), the original mesh (the weights are written for its vertices) and the
+ * evaluated object matrix. Positions are compared as `!(|p| <= limit)`, which is also true for
+ * NaN.
+ */
+static bool positions_are_sane(const Span<float3> positions)
+{
+  float worst = 0.0f;
+  bool valid = true;
+  for (const float3 &p : positions) {
+    const float m = std::max(std::max(std::abs(p.x), std::abs(p.y)), std::abs(p.z));
+    valid &= m <= INPUT_COORDINATE_LIMIT;
+    worst = std::max(worst, m);
+  }
+  return valid && worst <= INPUT_COORDINATE_LIMIT;
+}
+
+const Object *find_invalid_input(const Depsgraph &depsgraph, const Span<Object *> objects)
+{
+  for (const Object *ob : objects) {
+    const Object *ob_eval = DEG_get_evaluated(&depsgraph, ob);
+    const float4x4 &m = ob_eval->object_to_world();
+    float matrix_max = 0.0f;
+    bool valid = true;
+    for (int c = 0; c < 4; c++) {
+      for (int r = 0; r < 4; r++) {
+        valid &= std::abs(m[c][r]) <= INPUT_COORDINATE_LIMIT;
+        matrix_max = std::max(matrix_max, std::abs(m[c][r]));
+      }
+    }
+    float positions_max = 0.0f;
+    if (const Mesh *mesh = BKE_object_get_evaluated_mesh(ob_eval)) {
+      valid &= positions_are_sane(mesh->vert_positions());
+      for (const float3 &p : mesh->vert_positions()) {
+        positions_max = std::max(positions_max, std::abs(p.x));
+      }
+    }
+    if (ob->type == OB_MESH && ob->data != nullptr) {
+      valid &= positions_are_sane(id_cast<const Mesh *>(ob->data)->vert_positions());
+    }
+    /* The world positions are the product of the two: a huge scale times a large coordinate. */
+    valid &= double(matrix_max) * double(positions_max) <= double(INPUT_COORDINATE_LIMIT);
+    if (!valid) {
+      return ob;
+    }
+  }
+  return nullptr;
 }
 
 GatheredMesh gather_meshes(const Depsgraph &depsgraph,

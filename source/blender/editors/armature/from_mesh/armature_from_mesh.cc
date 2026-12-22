@@ -1676,6 +1676,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (reference == nullptr || !meshes.as_span().contains(reference)) {
     reference = meshes[0];
   }
+  /* BFA - hardening: a value that is not a number, or absurdly large, in the vertices or the
+   * object matrix is refused here, naming the object, before anything is analysed. */
+  if (const Object *bad = find_invalid_input(*depsgraph, meshes)) {
+    BKE_reportf(op->reports,
+                RPT_ERROR,
+                RPT_("%s has coordinates that are not valid numbers or are absurdly large. Fix or "
+                     "delete those vertices first. Nothing was changed."),
+                bad->id.name + 2);
+    return cancel();
+  }
   const GatheredMesh gathered = gather_meshes(*depsgraph, meshes, reference);
   if (gathered.tris.is_empty()) {
     /* BFA - cleanup (#7373): faces that all collapsed in the merge (every vertex on one point) are
@@ -1713,8 +1723,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * the object is turned (it is world X for an object without rotation). */
   input.world_x = math::normalize(gathered.frame.dir_to_frame(reference_rotation.x_axis()));
   input.world_origin = gathered.frame.point_to_frame(float3(0.0f));
-  input.has_cursor = true;
-  input.cursor = gathered.frame.point_to_frame(float3(scene->cursor.location));
+  /* BFA - a cursor that is not a number is no cursor (it would poison the root choice). */
+  const float3 cursor_world(scene->cursor.location);
+  input.has_cursor = std::isfinite(cursor_world.x) && std::isfinite(cursor_world.y) &&
+                     std::isfinite(cursor_world.z);
+  input.cursor = input.has_cursor ? gathered.frame.point_to_frame(cursor_world) : float3(0.0f);
 
   /* Esc: the analysis runs inside this callback and never returns to the main loop, so the
    * window system's events are read from the progress callback (at most every EscPoll interval).
