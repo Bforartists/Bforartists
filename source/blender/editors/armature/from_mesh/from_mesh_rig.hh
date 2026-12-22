@@ -273,9 +273,55 @@ float support_share(const TriMeshRef &mesh,
 
 constexpr float CHAIN_SUPPORT_MIN = 0.85f;
 
+/**
+ * BFA - a side bone with both ends within this share of the size of the plane lies ON the plane:
+ * its mirror twin is the same bone (#7373, review 10 D1). Measured on the 166 symmetric rigs of
+ * the 281 units: the 28 side bones with both ends within 0.0001 of the plane (exactly on it)
+ * belong to 8 rigs; then comes a gap: one pair at 0.0028 (the hand bell, two bones 0.006 apart,
+ * still one on top of the other), the next at 0.0088 and above (a limb pair close to the middle,
+ * not a duplicate). 0.004 takes the 28 and the pair at 0.0028, and leaves the rest.
+ */
+constexpr float SYMMETRY_PLANE_BAND = 0.004f;
+
+/** Two bones that coincide within this share of the size (or a tenth of the shorter bone, the
+ * larger) are one bone twice: the exact twin tolerance of #symmetry_violations. */
+constexpr float TWIN_BONE_FLOOR = 2e-4f;
+
 struct SymmetryInfo {
   SymmetryRefusal reason = SymmetryRefusal::None;
 };
+
+/**
+ * BFA - the final check of a symmetric rig (#7373, review 10): how many bones break each rule a
+ * mirrored rig must keep. Every count must be 0, else the rig is not output (the plain rig is made
+ * instead, see #analyse_rig).
+ */
+struct SymmetryViolations {
+  /** Two deform bones with the same head and the same tail (one lies on the other). */
+  int duplicates = 0;
+  /** A `.L` or `.R` bone with both ends on the plane: its twin is the same bone. */
+  int side_on_plane = 0;
+  /** A `.L` or `.R` bone whose exact mirror twin does not exist. */
+  int no_twin = 0;
+  /** Twins whose parents are not twins (nor the same middle bone). */
+  int twin_parent = 0;
+  /** A bone without a side suffix with an end off the plane. */
+  int middle_off_plane = 0;
+  /** A `.L` bone on a `.R` parent or the reverse. */
+  int cross_parent = 0;
+  /** A bone without a side suffix on a `.L` or `.R` parent. */
+  int middle_on_side = 0;
+
+  int total() const
+  {
+    return duplicates + side_on_plane + no_twin + twin_parent + middle_off_plane + cross_parent +
+           middle_on_side;
+  }
+};
+
+/** Check the bones of a symmetric result (plane in `plane_normal` / `plane_d`, `size`: box
+ * diagonal in the same units). */
+SymmetryViolations symmetry_violations(const RigResult &rig, float size);
 
 /**
  * Make the centre line exactly symmetric about the plane `x = x0` (graph in the frame). Replaces
@@ -417,6 +463,7 @@ int symmetrize_chains(
 int enforce_chain_symmetry(Vector<Chain> &chains,
                            float x0,
                            float tol,
+                           float size,
                            int max_bones,
                            FunctionRef<bool(const Chain &)> mirror_supported);
 

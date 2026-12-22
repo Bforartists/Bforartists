@@ -1637,9 +1637,466 @@ int symmetrize_chains(Vector<Chain> &chains,
   return npairs;
 }
 
+namespace {
+
+/* -------------------------------------------------------------------- */
+/* BFA - twins on the mirror plane and twins on the wrong side (#7373, review 10 D1, D2).
+ *
+ * The centre line of a symmetric shape can reach a part of the middle (the tail of a ray, the head
+ * of a goblin) through a SIDE node only, so the chain that leads there leaves the body on one
+ * side, reaches the plane and runs on along it. Its mirror twin does the same: two chains on top
+ * of each other on the plane, or one limb hung on the other side's chain. What the rig must be
+ * (the invariants #enforce_chain_symmetry ends with, and #symmetry_violations checks on the final
+ * bones):
+ *  - a side chain is cut where it reaches the plane; the twins end on the same joint there, and
+ *    the part on the plane is ONE middle chain that hangs on the nearest middle chain above;
+ *  - twins hang on twin parents (or on the same middle parent), never on the other side;
+ *  - a middle chain hangs on a middle chain, never on one side of the body. */
+
+/** The nearest chain above `i` that is not a side chain (the main chain at the latest). */
+static int middle_ancestor(const Vector<Chain> &chains, const int i)
+{
+  int p = chains[i].parent;
+  while (p > 0 && chains[p].side != 0) {
+    p = chains[p].parent;
+  }
+  return std::max(p, 0);
+}
+
+/** Joint of `p` nearest to `q` (-1 when `p` has no joints). */
+static int nearest_joint(const Chain &p, const float3 &q)
+{
+  const int nj = int(std::min(p.jn.size(), p.pts.size()));
+  int best = -1;
+  float bd = 1e30f;
+  for (int k = 0; k < nj; k++) {
+    const float d = math::distance(p.pts[k], q);
+    if (d < bd) {
+      bd = d;
+      best = k;
+    }
+  }
+  return best;
+}
+
+/** Hang chain `i` on `anc` at the joint nearest to its start, not connected (the limb keeps its
+ * own first joint, the parent bone carries it). */
+static void hang_on(Vector<Chain> &chains, const int i, const int anc)
+{
+  Chain &c = chains[i];
+  c.parent = anc;
+  c.link_mode = LinkMode::Offset;
+  c.attach_joint = nearest_joint(chains[anc], c.pts[0]);
+  c.attach = c.attach_joint >= 0 ? chains[anc].jn[c.attach_joint] : -1;
+}
+
+/**
+ * Remove the chains in `gone` (and what hangs on them or is their twin) and put the rest in an
+ * order where parents come before children (#make_bones needs it; a new chain is appended).
+ */
+static void compact_chains(Vector<Chain> &chains, Vector<bool> gone)
+{
+  bool again = true;
+  while (again) {
+    again = false;
+    for (const int i : chains.index_range()) {
+      if (!gone[i] && ((chains[i].parent >= 0 && gone[chains[i].parent]) ||
+                       (chains[i].pairs >= 0 && gone[chains[i].pairs])))
+      {
+        gone[i] = true;
+        again = true;
+      }
+    }
+  }
+  Vector<int> order;
+  Vector<bool> done(chains.size(), false);
+  bool progress = true;
+  while (progress) {
+    progress = false;
+    for (const int i : chains.index_range()) {
+      if (!gone[i] && !done[i] && (chains[i].parent < 0 || done[chains[i].parent])) {
+        order.append(i);
+        done[i] = true;
+        progress = true;
+      }
+    }
+  }
+  Vector<int> remap(chains.size(), -1);
+  for (const int k : order.index_range()) {
+    remap[order[k]] = k;
+  }
+  Vector<Chain> out;
+  for (const int i : order) {
+    Chain c = std::move(chains[i]);
+    c.parent = c.parent >= 0 ? remap[c.parent] : -1;
+    c.pairs = c.pairs >= 0 ? remap[c.pairs] : -1;
+    out.append(std::move(c));
+  }
+  chains = std::move(out);
+}
+
+/**
+ * A side chain whose last points run along the plane (bones with both ends within `band` of it)
+ * is cut at the first of them. Returns the number of chains changed.
+ */
+static int cut_plane_runs(Vector<Chain> &chains, const float x0, const float band)
+{
+  int changed = 0;
+  Vector<bool> gone(chains.size(), false);
+  const int original = chains.size();
+  auto near_plane = [&](const float3 &p) { return std::abs(p.x - x0) <= band; };
+  for (int i = 0; i < original; i++) {
+    if (gone[i] || chains[i].side != 'L' || chains[i].pairs < 0 || chains[i].pts.size() < 2 ||
+        chains[i].parent < 0)
+    {
+      continue;
+    }
+    const int b = chains[i].pairs;
+    const int n = int(chains[i].pts.size());
+    int k = -1;
+    for (int j = 0; j + 1 < n; j++) {
+      if (near_plane(chains[i].pts[j]) && near_plane(chains[i].pts[j + 1])) {
+        k = j;
+        break;
+      }
+    }
+    if (k < 0) {
+      continue;
+    }
+    /* The run on the plane is the joints k to e; what comes after it (the chain leaves the plane
+     * again) is dropped with what hangs on it: a simpler rig beats a loop. */
+    int e = k + 1;
+    while (e + 1 < n && near_plane(chains[i].pts[e + 1])) {
+      e++;
+    }
+    const int anc = middle_ancestor(chains, i);
+    int target;
+    if (k == 0) {
+      /* The chain starts on the plane and stays there: it is a middle chain, once. */
+      Chain &a = chains[i];
+      a.pts.resize(e + 1);
+      a.rad.resize(e + 1);
+      a.jn.resize(std::min<int64_t>(a.jn.size(), e + 1));
+      for (float3 &p : a.pts) {
+        p.x = x0;
+      }
+      a.side = 0;
+      a.pairs = -1;
+      if (chains[a.parent].side != 0) {
+        hang_on(chains, i, anc);
+      }
+      gone[b] = true;
+      target = i;
+    }
+    else {
+      Chain m;
+      const Chain &a = chains[i];
+      for (int j = k; j <= e; j++) {
+        m.pts.append(float3(x0, a.pts[j].y, a.pts[j].z));
+        m.rad.append(a.rad[j]);
+        if (j < a.jn.size()) {
+          m.jn.append(a.jn[j]);
+        }
+      }
+      m.even = a.even;
+      m.parent = anc;
+      m.link_mode = LinkMode::Offset;
+      m.attach_joint = nearest_joint(chains[anc], m.pts[0]);
+      m.attach = m.attach_joint >= 0 ? chains[anc].jn[m.attach_joint] : -1;
+      target = chains.size();
+      for (const int t : {i, b}) {
+        Chain &s = chains[t];
+        s.pts.resize(k + 1);
+        s.rad.resize(k + 1);
+        s.jn.resize(std::min<int64_t>(s.jn.size(), k + 1));
+        s.pts[k].x = x0;
+      }
+      chains.append(std::move(m));
+      gone.append(false);
+    }
+    changed++;
+    /* What hung on the twins: on the part that became the middle chain it now hangs on that;
+     * beyond its end it goes; a middle chain on the side part goes to the middle ancestor. */
+    for (int j = 0; j < chains.size(); j++) {
+      Chain &c = chains[j];
+      if (j == i || j == b || j == target || gone[j] || (c.parent != i && c.parent != b)) {
+        continue;
+      }
+      if (c.attach_joint >= k) {
+        if (c.attach_joint > e) {
+          gone[j] = true;
+          continue;
+        }
+        c.parent = target;
+        if (k > 0) {
+          c.attach_joint -= k;
+        }
+        const Chain &tp = chains[target];
+        c.attach = c.attach_joint < tp.jn.size() ? tp.jn[c.attach_joint] : -1;
+      }
+      else if (c.side == 0) {
+        hang_on(chains, j, anc);
+      }
+    }
+  }
+  if (changed > 0) {
+    compact_chains(chains, std::move(gone));
+  }
+  return changed;
+}
+
+/**
+ * Twins hang on twin parents: the left chain of a pair on the left chain of its parent pair, the
+ * right chain on the right one (or both on the same middle chain), at the same joint. A middle
+ * chain that hangs on a side chain hangs on the nearest middle chain instead.
+ */
+static int fix_side_parents(Vector<Chain> &chains)
+{
+  int changed = 0;
+  auto settle = [&](Chain &c) {
+    const Chain &p = chains[c.parent];
+    const int nj = int(std::min(p.jn.size(), p.pts.size()));
+    if (nj == 0) {
+      c.attach_joint = -1;
+    }
+    else if (c.attach_joint >= nj) {
+      c.attach_joint = nearest_joint(p, c.pts[0]);
+    }
+    c.attach = c.attach_joint >= 0 ? p.jn[c.attach_joint] : -1;
+  };
+  /* The left chains first (their parent decides), then the right ones follow their twin. */
+  for (const int i : chains.index_range()) {
+    Chain &c = chains[i];
+    if (c.parent < 0 || c.pts.is_empty() || c.side != 'L' || c.pairs < 0) {
+      continue;
+    }
+    const int par = (chains[c.parent].side == 'R' && chains[c.parent].pairs >= 0) ?
+                        chains[c.parent].pairs :
+                        c.parent;
+    changed += par != c.parent;
+    c.parent = par;
+    settle(c);
+  }
+  for (const int i : chains.index_range()) {
+    Chain &c = chains[i];
+    if (c.parent < 0 || c.pts.is_empty() || c.side != 'R' || c.pairs < 0) {
+      continue;
+    }
+    const Chain &a = chains[c.pairs];
+    const int par = chains[a.parent].pairs >= 0 ? chains[a.parent].pairs : a.parent;
+    changed += par != c.parent;
+    c.parent = par;
+    c.attach_joint = a.attach_joint;
+    c.link_mode = a.link_mode;
+    c.even = a.even;
+    settle(c);
+  }
+  for (const int i : chains.index_range()) {
+    if (chains[i].side == 0 && chains[i].parent >= 0 && !chains[i].pts.is_empty() &&
+        chains[chains[i].parent].side != 0)
+    {
+      hang_on(chains, i, middle_ancestor(chains, i));
+      changed++;
+    }
+  }
+  return changed;
+}
+
+/**
+ * Bones lie on top of each other when both ends coincide within a tenth of the shorter bone (at
+ * least `floor`): bones of a few thousandths of the size are judged by their own length.
+ */
+static bool bones_coincide(
+    const float3 &h1, const float3 &t1, const float3 &h2, const float3 &t2, const float floor)
+{
+  const float lim = std::max(floor,
+                             0.1f * std::min(math::distance(h1, t1), math::distance(h2, t2)));
+  return math::distance(h1, h2) <= lim && math::distance(t1, t2) <= lim;
+}
+
+/**
+ * The first bones of a chain run over bones of another chain (the same limb found twice: a ship
+ * wheel's spoke on its own parent, two sibling chains from one joint, a wing and an arm of the
+ * same bird). The chain that comes later loses the shared bones: the rest hangs on the other
+ * chain where they part, or the whole chain goes when nothing is left. Children move with the
+ * joints. Twins are treated alike (the left chain decides). Returns the number of chains changed.
+ */
+static int trim_overlapping_chains(Vector<Chain> &chains, const float floor)
+{
+  int changed = 0;
+  Vector<bool> gone(chains.size(), false);
+  /* Trim chain `b` by `t` bones that coincide with the bones of `a` from bone `q` on. */
+  auto trim = [&](const int b, const int a, const int q, const int t) {
+    Chain &cb = chains[b];
+    const int nb = int(cb.pts.size()) - 1;
+    const Chain &ca = chains[a];
+    const int a_last = int(std::min(ca.jn.size(), ca.pts.size())) - 1;
+    for (int j = 0; j < chains.size(); j++) {
+      Chain &c = chains[j];
+      if (c.parent != b || gone[j]) {
+        continue;
+      }
+      if (c.attach_joint < t || t >= nb) {
+        c.parent = a;
+        c.attach_joint = std::min(q + std::max(c.attach_joint, 0), a_last);
+        c.attach = chains[a].jn[c.attach_joint];
+      }
+      else {
+        const int old = c.attach_joint;
+        c.attach_joint = old - t;
+        c.attach = old < cb.jn.size() ? cb.jn[old] : -1;
+      }
+    }
+    if (t >= nb) {
+      gone[b] = true;
+      return;
+    }
+    Vector<float3> pts;
+    Vector<float> rad;
+    Vector<int> jn;
+    for (int k = t; k < cb.pts.size(); k++) {
+      pts.append(cb.pts[k]);
+      rad.append(cb.rad[k]);
+      if (k < cb.jn.size()) {
+        jn.append(cb.jn[k]);
+      }
+    }
+    cb.pts = std::move(pts);
+    cb.rad = std::move(rad);
+    cb.jn = std::move(jn);
+    cb.parent = a;
+    cb.link_mode = LinkMode::Offset;
+    cb.attach_joint = std::min(q + t, a_last);
+    cb.attach = chains[a].jn[cb.attach_joint];
+  };
+  for (int b = 1; b < chains.size(); b++) {
+    if (gone[b] || chains[b].side == 'R' || chains[b].parent < 0 || chains[b].pts.size() < 2) {
+      continue;
+    }
+    const Chain &cb = chains[b];
+    const int nb = int(cb.pts.size()) - 1;
+    int best_a = -1, best_q = 0, best_t = 0;
+    for (int a = 0; a < chains.size(); a++) {
+      const Chain &ca = chains[a];
+      if (a == b || gone[a] || a == cb.pairs || ca.side == 'R' || ca.pts.size() < 2) {
+        continue;
+      }
+      /* A chain below `b` (its own descendant) cannot be what it runs over. */
+      bool below = false;
+      for (int p = ca.parent; p >= 0 && !below; p = chains[p].parent) {
+        below = p == b;
+      }
+      if (below) {
+        continue;
+      }
+      for (int q = 0; q + 1 < ca.pts.size(); q++) {
+        int t = 0;
+        while (t < nb && q + t + 1 < ca.pts.size() &&
+               bones_coincide(cb.pts[t], cb.pts[t + 1], ca.pts[q + t], ca.pts[q + t + 1], floor))
+        {
+          t++;
+        }
+        if (t > best_t) {
+          best_a = a;
+          best_q = q;
+          best_t = t;
+        }
+      }
+    }
+    if (best_a < 0) {
+      continue;
+    }
+    const int twin_b = chains[b].pairs;
+    const int twin_a = chains[best_a].side == 0 ? best_a : chains[best_a].pairs;
+    trim(b, best_a, best_q, best_t);
+    if (twin_b >= 0 && twin_a >= 0) {
+      trim(twin_b, twin_a, best_q, best_t);
+    }
+    else if (twin_b >= 0) {
+      gone[twin_b] = true;
+    }
+    changed++;
+  }
+  if (changed > 0) {
+    compact_chains(chains, std::move(gone));
+  }
+  return changed;
+}
+
+/**
+ * A chain that turns back on itself in two bones: bone k + 2 lies on bone k (a main chain of a
+ * few thousandths of the size that goes up, down and up again, found on a wrench, a wheelchair
+ * and a ship wheel). The two points of the second pass go, the chain goes on from the first one.
+ * Twins are treated alike. Returns the number of chains changed.
+ */
+static int remove_zigzags(Vector<Chain> &chains, const float floor)
+{
+  int changed = 0;
+  auto drop = [&](const int i, const int k) {
+    Chain &c = chains[i];
+    Vector<float3> pts;
+    Vector<float> rad;
+    Vector<int> jn;
+    for (int j = 0; j < c.pts.size(); j++) {
+      if (j == k + 2 || j == k + 3) {
+        continue;
+      }
+      pts.append(c.pts[j]);
+      rad.append(c.rad[j]);
+      if (j < c.jn.size()) {
+        jn.append(c.jn[j]);
+      }
+    }
+    c.pts = std::move(pts);
+    c.rad = std::move(rad);
+    c.jn = std::move(jn);
+    if (c.tail_from > k + 1) {
+      c.tail_from -= 2;
+    }
+    for (Chain &ch : chains) {
+      if (&ch == &c || ch.parent != i) {
+        continue;
+      }
+      /* The joints k + 2 and k + 3 were the same places as k and k + 1; what comes after moves up.
+       */
+      if (ch.attach_joint >= k + 2) {
+        ch.attach_joint -= 2;
+      }
+      ch.attach = ch.attach_joint >= 0 && ch.attach_joint < c.jn.size() ? c.jn[ch.attach_joint] :
+                                                                          -1;
+    }
+  };
+  for (const int i : chains.index_range()) {
+    if (chains[i].side == 'R') {
+      continue;
+    }
+    bool again = true;
+    while (again) {
+      again = false;
+      const Chain &c = chains[i];
+      for (int k = 0; k + 3 < c.pts.size(); k++) {
+        if (bones_coincide(c.pts[k], c.pts[k + 1], c.pts[k + 2], c.pts[k + 3], floor)) {
+          const int twin = c.pairs;
+          drop(i, k);
+          if (twin >= 0) {
+            drop(twin, k);
+          }
+          changed++;
+          again = true;
+          break;
+        }
+      }
+    }
+  }
+  return changed;
+}
+
+}  // namespace
+
 int enforce_chain_symmetry(Vector<Chain> &chains,
                            const float x0,
                            const float tol,
+                           const float size,
                            const int max_bones,
                            FunctionRef<bool(const Chain &)> mirror_supported)
 {
@@ -1655,7 +2112,11 @@ int enforce_chain_symmetry(Vector<Chain> &chains,
    *    (`mirror_supported`), else the chain and what hangs on it are removed (a simpler symmetric
    *    rig beats a richer lopsided one); a pair that does not fit Max Bones is removed, the
    *    smallest first;
-   * 4. every right chain is the exact mirror image of its left twin, and a chain that starts at a
+   * 4. a side chain that runs along the plane is cut where it reaches it and the part on the plane
+   *    becomes one middle chain; twins hang on twin parents; bones that lie on top of each other
+   *    are removed (#cut_plane_runs, #fix_side_parents, #trim_overlapping_chains,
+   *    #remove_zigzags);
+   * 5. every right chain is the exact mirror image of its left twin, and a chain that starts at a
    *    joint of its parent starts there. */
   int changed = 0;
   auto lies_in_middle = [&](const Chain &c) {
@@ -1839,6 +2300,12 @@ int enforce_chain_symmetry(Vector<Chain> &chains,
     }
     chains = std::move(out);
   }
+  /* BFA - 5. twins on the plane and on the wrong side are repaired (#7373, review 10 D1, D2). */
+  changed += cut_plane_runs(chains, x0, SYMMETRY_PLANE_BAND * size);
+  changed += fix_side_parents(chains);
+  changed += trim_overlapping_chains(chains, TWIN_BONE_FLOOR * size);
+  changed += remove_zigzags(chains, TWIN_BONE_FLOOR * size);
+  changed += fix_side_parents(chains);
   /* Exact twins; a chain starts on the joint of its parent it hangs on. */
   for (const int i : chains.index_range()) {
     Chain &c = chains[i];

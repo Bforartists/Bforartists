@@ -898,7 +898,7 @@ static RigResult analyse_once(const AnalysisInput &in,
       const float tol = std::max(sym_tol, 0.35f * median);
       symmetrize_chains(ch, x0, tol);
       const TriMeshRef mesh_sup{Vf, mesh.tris};
-      enforce_chain_symmetry(ch, x0, tol, cp.max_bones, [&](const Chain &c) {
+      enforce_chain_symmetry(ch, x0, tol, diag, cp.max_bones, [&](const Chain &c) {
         return support_share(mesh_sup, *bvh_f, c.pts, c.rad) >= CHAIN_SUPPORT_MIN;
       });
       has_roles = assign_roles(ch, x0, tol, zmin, diag, V);
@@ -1634,6 +1634,29 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
     ensure_root_bone(R, in, opts);
     /* The root is one bone more than the rig the limit was applied to. */
     limit_bones(R, opts.max_bones);
+  }
+  /* BFA - a symmetric rig is only output when it keeps every rule of a mirrored rig (#7373, review
+   * 10: no two bones on top of each other, every side bone has its exact twin on twin parents,
+   * middle bones on the plane). The repairs of #enforce_chain_symmetry make this true; this is the
+   * last guard, after Max Bones too: a rig that still breaks a rule is replaced by the plain rig
+   * (a simpler clean rig beats a richer broken one) and the summary says the shape did not fit. */
+  if (R.finished && R.symmetry_status == SymmetryStatus::Symmetric && !R.bones.is_empty() &&
+      !in.mesh.positions.is_empty())
+  {
+    float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+    for (const float3 &p : in.mesh.positions) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+    const SymmetryViolations v = symmetry_violations(R, math::distance(lo, hi));
+    if (v.total() > 0) {
+      RigOptions plain = opts;
+      plain.symmetry = false;
+      RigResult P = analyse_rig(in, plain, progress);
+      P.symmetry_status = SymmetryStatus::NotEnough;
+      P.symmetry_refusal = SymmetryRefusal::HalfOutside;
+      return P;
+    }
   }
   return R;
 }

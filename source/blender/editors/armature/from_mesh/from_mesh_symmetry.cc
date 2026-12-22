@@ -43,6 +43,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "BLI_map.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
 #include "BLI_set.hh"
@@ -402,6 +403,138 @@ float support_share(const TriMeshRef &mesh,
     }
   }
   return total > 0.0 ? float(good / total) : 0.0f;
+}
+
+/* BFA - the final check of a symmetric rig (#7373, review 10). Every rule is one a mirrored rig
+ * needs for X-Mirror and pose mirroring to work, and each was seen broken on a real unit:
+ * bones on top of each other (the ray's tail, 8 of 281 units), twins hung on the other side
+ * (a goblin's limb on the left arm), twins without an exact twin (Blob, Max Bones). */
+
+/** Both ends of two twin bones equal within this share of the size (the pipeline mirrors in float:
+ * the largest error seen in 600 fuzz runs was 5.2e-5 of the size). */
+constexpr float TWIN_TOLERANCE = TWIN_BONE_FLOOR;
+
+static bool is_side_name(const std::string &name, char &side)
+{
+  const int64_t n = name.size();
+  if (n < 3 || name[n - 2] != '.' || (name[n - 1] != 'L' && name[n - 1] != 'R')) {
+    return false;
+  }
+  side = name[n - 1];
+  return true;
+}
+
+SymmetryViolations symmetry_violations(const RigResult &rig, const float size)
+{
+  SymmetryViolations out;
+  const Span<BoneSpec> bones = rig.bones;
+  const int n = int(bones.size());
+  const float3 nrm = rig.plane_normal;
+  auto signed_dist = [&](const float3 &p) { return math::dot(p, nrm) - rig.plane_d; };
+  auto mirror = [&](const float3 &p) { return p - 2.0f * signed_dist(p) * nrm; };
+  const float tol = TWIN_TOLERANCE * size;
+  const float band = SYMMETRY_PLANE_BAND * size;
+  /* A connected bone starts at the tail of its parent whatever its head says (the armature does
+   * the same when it is built); the rules look at the bones as they will be. */
+  Vector<float3> head(n);
+  for (int i = 0; i < n; i++) {
+    head[i] = (bones[i].connect && bones[i].parent >= 0) ? bones[bones[i].parent].tail :
+                                                           bones[i].head;
+  }
+  Map<std::string, int> index_of;
+  for (int i = 0; i < n; i++) {
+    index_of.add_overwrite(bones[i].name, i);
+  }
+  auto twin_index = [&](const int i) {
+    std::string t = bones[i].name;
+    t.back() = t.back() == 'L' ? 'R' : 'L';
+    return index_of.lookup_default(t, -1);
+  };
+  /* Two deform bones on top of each other: the same direction, head and tail each within a tenth
+   * of the shorter bone (but at least the twin tolerance): bones of a few thousandths of the size
+   * that zigzag in place are different bones, not duplicates. */
+  /* The pieces of a multi-piece rig (names `A.`, `B.`, ...) can overlap each other where the mesh
+   * does: only bones of the same piece are compared. */
+  auto piece_of = [&](const std::string &name) {
+    const size_t dot = name.find('.');
+    if (dot == std::string::npos || dot == 0) {
+      return std::string();
+    }
+    for (size_t k = 0; k < dot; k++) {
+      if (name[k] < 'A' || name[k] > 'Z') {
+        return std::string();
+      }
+    }
+    return name.substr(0, dot);
+  };
+  Vector<std::string> piece(n);
+  for (int i = 0; i < n; i++) {
+    piece[i] = piece_of(bones[i].name);
+  }
+  for (int i = 0; i < n; i++) {
+    if (bones[i].no_deform) {
+      continue;
+    }
+    const float li = math::distance(head[i], bones[i].tail);
+    for (int j = i + 1; j < n; j++) {
+      if (bones[j].no_deform || piece[i] != piece[j]) {
+        continue;
+      }
+      const float lim = std::max(tol, 0.1f * std::min(li, math::distance(head[j], bones[j].tail)));
+      if (math::distance(head[i], head[j]) <= lim &&
+          math::distance(bones[i].tail, bones[j].tail) <= lim)
+      {
+        out.duplicates++;
+      }
+    }
+  }
+  for (int i = 0; i < n; i++) {
+    const BoneSpec &b = bones[i];
+    char side = 0;
+    if (!is_side_name(b.name, side)) {
+      if (!b.no_deform &&
+          (std::abs(signed_dist(head[i])) > tol || std::abs(signed_dist(b.tail)) > tol))
+      {
+        out.middle_off_plane++;
+      }
+      char parent_side = 0;
+      if (b.parent >= 0 && is_side_name(bones[b.parent].name, parent_side)) {
+        out.middle_on_side++;
+      }
+      continue;
+    }
+    if (std::abs(signed_dist(head[i])) <= band && std::abs(signed_dist(b.tail)) <= band) {
+      out.side_on_plane++;
+    }
+    const int t = twin_index(i);
+    if (t < 0 || math::distance(mirror(head[i]), head[t]) > tol ||
+        math::distance(mirror(b.tail), bones[t].tail) > tol)
+    {
+      out.no_twin++;
+      continue;
+    }
+    char parent_side = 0;
+    const bool side_parent = b.parent >= 0 && is_side_name(bones[b.parent].name, parent_side);
+    if (side_parent && parent_side != side) {
+      out.cross_parent++;
+    }
+    if (side == 'L') {
+      /* The twins' parents: twins of each other, or the same middle bone (or both none). */
+      const int pa = b.parent, pb = bones[t].parent;
+      bool ok;
+      if (pa < 0 || pb < 0) {
+        ok = pa == pb;
+      }
+      else {
+        char sa = 0, sb = 0;
+        const bool a_side = is_side_name(bones[pa].name, sa);
+        const bool b_side = is_side_name(bones[pb].name, sb);
+        ok = a_side || b_side ? (a_side && b_side && twin_index(pa) == pb) : pa == pb;
+      }
+      out.twin_parent += !ok;
+    }
+  }
+  return out;
 }
 
 Frame::Frame(const float3 &normal)
