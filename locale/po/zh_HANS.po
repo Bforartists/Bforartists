@@ -185131,8 +185131,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "网格如何对新骨骼进行权重分配"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "镜像对称的形状会得到带有 .L 和 .R 名称的对称绑定；镜像平面由形状得出（物体自身的 X 轴或世界 X）"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "镜像对称的形状会得到带有 .L 和 .R 名称的对称绑定；镜像平面由形状得出（以物体的 X 轴为准；形状朝向 X 方向时以其 Y 轴为准）"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"

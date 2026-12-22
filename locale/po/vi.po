@@ -185066,8 +185066,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Cách khung lưới được gán trọng số cho các xương mới"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Hình dạng đối xứng gương nhận một rig đối xứng với tên .L và .R; mặt phẳng gương được tìm từ hình dạng (trục X riêng của đối tượng hoặc X thế giới)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Hình dạng đối xứng gương nhận một rig đối xứng với tên .L và .R; mặt phẳng gương được tìm từ hình dạng (theo trục X của đối tượng, hoặc trục Y của nó khi hình dạng hướng dọc theo X)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"

@@ -185030,8 +185030,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Jak siatka jest ważona względem nowych kości"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Kształt z symetrią lustrzaną dostaje symetryczny rig z nazwami .L i .R; płaszczyzna lustra jest znajdowana z kształtu (własna oś X obiektu lub X świata)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Kształt z symetrią lustrzaną dostaje symetryczny rig z nazwami .L i .R; płaszczyzna lustra jest znajdowana z kształtu (względem osi X obiektu lub jego osi Y, gdy kształt jest zwrócony wzdłuż X)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"

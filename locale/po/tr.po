@@ -137943,8 +137943,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Örgünün yeni kemiklere nasıl ağırlıklandırıldığı"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Ayna simetrik bir şekil, .L ve .R adlı simetrik bir rig alır; ayna düzlemi şekilden bulunur (nesnenin kendi X ekseni veya dünya X)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Ayna simetrik bir şekil, .L ve .R adlı simetrik bir rig alır; ayna düzlemi şekilden bulunur (nesnenin X eksenine göre ya da şekil X boyunca bakıyorsa Y eksenine göre)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"

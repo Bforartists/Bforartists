@@ -183666,8 +183666,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Comment le maillage est pondéré vers les nouveaux os"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Une forme symétrique en miroir obtient une armature symétrique avec les noms .L et .R ; le plan du miroir est déduit de la forme (l'axe X propre à l'objet ou le X du monde)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Une forme symétrique en miroir obtient une armature symétrique avec les noms .L et .R ; le plan du miroir est déduit de la forme (par rapport à l'axe X de l'objet, ou à son axe Y quand la forme regarde le long de X)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"

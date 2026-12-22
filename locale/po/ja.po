@@ -185982,8 +185982,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "メッシュを新しいボーンにどのようにウェイト付けするか"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "ミラー対称の形状には .L と .R の名前を持つ対称なリグが作られます。ミラー平面は形状から求められます (オブジェクト自身の X 軸またはワールド X)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "ミラー対称の形状には .L と .R の名前を持つ対称なリグが作られます。ミラー平面は形状から求められます (オブジェクトの X 軸を基準にします。形状が X 方向を向いている場合は Y 軸を基準にします)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"

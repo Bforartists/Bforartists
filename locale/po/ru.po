@@ -185132,8 +185132,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Как меш получает веса для новых костей"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Зеркально-симметричная форма получает симметричный риг с именами .L и .R; плоскость зеркала определяется по форме (собственная ось X объекта или мировая X)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Зеркально-симметричная форма получает симметричный риг с именами .L и .R; плоскость зеркала определяется по форме (относительно оси X объекта или его оси Y, когда форма направлена вдоль X)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"

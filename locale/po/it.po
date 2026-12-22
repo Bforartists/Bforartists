@@ -85924,8 +85924,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Come la mesh viene pesata sulle nuove ossa"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Una forma simmetrica a specchio ottiene un rig simmetrico con i nomi .L e .R; il piano di specchio viene ricavato dalla forma (l'asse X proprio dell'oggetto o la X del mondo)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Una forma simmetrica a specchio ottiene un rig simmetrico con i nomi .L e .R; il piano di specchio viene ricavato dalla forma (rispetto all'asse X dell'oggetto, o al suo asse Y quando la forma è rivolta lungo X)"
 
 # BFA - machine translated, please review
 msgid "Bone Colors"
