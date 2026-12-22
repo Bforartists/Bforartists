@@ -1419,7 +1419,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     final_text = RPT_(
         "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info "
         "editor");
-    final_type = RPT_WARNING;
+    /* BFA - review 10: most shapes are not symmetric (a sword, a snake, a posed character) and
+     * Symmetry is on by default, so a plain rig of a shape no plane fit is the normal case and
+     * gets a normal line. Only a shape that came close (a plane was found, the mirrored half did
+     * not fit) is worth the warning color: the user may have expected a mirrored rig. */
+    final_type = rig.symmetry_status == SymmetryStatus::NotEnough ? RPT_WARNING : RPT_INFO;
   }
   else {
     final_text = RPT_("Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor");
