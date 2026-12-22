@@ -157610,3 +157610,309 @@ msgstr "Rotação base da ponta do pincel em torno do seu centro\nAtalho no mapa
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotação da textura de estêncil\nAtalho no mapa de teclas predefinido: Ctrl + arrastar com o botão direito\nAtalho da textura de máscara no mapa de teclas predefinido: Ctrl + Alt + arrastar com o botão direito"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh"
+msgstr "Armação a partir de malha"
+
+# BFA - machine translated, please review
+msgid "Make a posable rig from the selected mesh objects"
+msgstr "Cria um rig posável a partir dos objetos de malha selecionados"
+
+# BFA - machine translated, please review
+msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
+msgstr "Remove a armação que Armação a partir de malha criou para as malhas selecionadas: armação, modificador e os grupos de vértices com o nome dos seus ossos"
+
+# BFA - machine translated, please review
+msgid "The selection has %s triangles. This can take several minutes."
+msgstr "A seleção tem %s triângulos. Isto pode demorar vários minutos."
+
+# BFA - machine translated, please review
+msgid "Build Armature"
+msgstr "Criar armação"
+
+# BFA - machine translated, please review
+msgid "How the center lines of the shape are found"
+msgstr "Como as linhas centrais da forma são encontradas"
+
+# BFA - machine translated, please review
+msgid "How small a limb still gets a chain, and how finely the chains are cut into bones"
+msgstr "Quão pequeno um membro pode ser para ainda receber uma cadeia, e com que finura as cadeias são cortadas em ossos"
+
+# BFA - machine translated, please review
+msgid "Detail Preset"
+msgstr "Predefinição de detalhes"
+
+# BFA - machine translated, please review
+msgid "Set the Detail value to Low, Medium or High; the slider stays for fine values"
+msgstr "Define o valor de Detalhes como Baixa, Média ou Alta; o controlo deslizante serve para valores finos"
+
+# BFA - machine translated, please review
+msgid "Auto Bone Length"
+msgstr "Comprimento de osso automático"
+
+# BFA - machine translated, please review
+msgid "Each limb gets a bone count from its length: a twig 2 or 3, a tentacle about 6"
+msgstr "Cada membro recebe um número de ossos conforme o seu comprimento: um ramo 2 ou 3, um tentáculo cerca de 6"
+
+# BFA - machine translated, please review
+msgid "Bone Length"
+msgstr "Comprimento do osso"
+
+# BFA - machine translated, please review
+msgid "Length of one bone in thicknesses of its limb (larger = fewer bones)"
+msgstr "Comprimento de um osso em espessuras do seu membro (maior = menos ossos)"
+
+# BFA - machine translated, please review
+msgid "Max Bones"
+msgstr "Máx. de ossos"
+
+# BFA - machine translated, please review
+msgid "Safety limit for the number of bones"
+msgstr "Limite de segurança para o número de ossos"
+
+# BFA - machine translated, please review
+msgid "Nearly straight runs become one bone (tolerance in local radii)"
+msgstr "Troços quase retos tornam-se um só osso (tolerância em raios locais)"
+
+# BFA - machine translated, please review
+msgid "Where the joints of a chain go"
+msgstr "Onde ficam as articulações de uma cadeia"
+
+# BFA - machine translated, please review
+msgid "Where the root of the rig sits"
+msgstr "Onde fica a raiz do rig"
+
+# BFA - machine translated, please review
+msgid "How the mesh is weighted to the new bones"
+msgstr "Como a malha é ponderada para os novos ossos"
+
+# BFA - machine translated, please review
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
+msgstr "Uma forma com simetria de espelho recebe um rig simétrico com os nomes .L e .R; o plano de espelho é encontrado a partir da forma (o eixo X do próprio objeto ou o X do mundo)"
+
+# BFA - machine translated, please review
+msgid "Color the bones by their collection: root green, center orange, left blue, right red"
+msgstr "Colore os ossos pela sua coleção: raiz verde, centro laranja, esquerda azul, direita vermelho"
+
+# BFA - machine translated, please review
+msgid "How the bones of the new armature are drawn in the viewport, the same choice as the armature's Display As. The bones are the same in every mode. The choice is remembered for the next builds, so a set of pieces can be built in the same look"
+msgstr "Como os ossos da nova armação são desenhados na vista, a mesma escolha que Mostrar como da armação. Os ossos são os mesmos em todos os modos. A escolha é lembrada para as próximas criações, assim um conjunto de peças pode ser criado com o mesmo aspeto"
+
+# BFA - machine translated, please review
+msgid "Variation"
+msgstr "Variação"
+
+# BFA - machine translated, please review
+msgid "Try another solution: every number gives another repeatable result (0 = the smart default). Each number rebuilds the armature in a different way, and it can take a moment"
+msgstr "Tentar outra solução: cada número dá outro resultado repetível (0 = a predefinição inteligente). Cada número reconstrói a armação de outra maneira, e pode demorar um momento"
+
+# BFA - machine translated, please review
+msgid "Draw the bones in front of the mesh"
+msgstr "Desenha os ossos à frente da malha"
+
+# BFA - machine translated, please review
+msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "Olha para a malha e escolhe: peças rígidas separadas, uma malha aberta tipo tecido, uma massa gorda ou membros"
+
+# BFA - machine translated, please review
+msgid "Limbs and Sheets"
+msgstr "Membros e folhas"
+
+# BFA - machine translated, please review
+msgid "Mesh contraction: tubes, trees, flat parts, several objects"
+msgstr "Contração da malha: tubos, árvores, partes planas, vários objetos"
+
+# BFA - machine translated, please review
+msgid "Blob"
+msgstr "Massa"
+
+# BFA - machine translated, please review
+msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
+msgstr "Afinamento por voxels: formas gordas com lóbulos laterais grossos (um patinho de borracha), malhas abertas tipo tecido"
+
+# BFA - machine translated, please review
+msgid "Separate Pieces"
+msgstr "Peças separadas"
+
+# BFA - machine translated, please review
+msgid "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"
+msgstr "Um osso por peça separada, articulações onde as peças se tocam (candeeiros, cadeiras, braços de robô)"
+
+# BFA - machine translated, please review
+msgid "Few bones: only the big parts, cut coarsely (Detail 0.3)"
+msgstr "Poucos ossos: só as partes grandes, corte grosseiro (Detalhes 0,3)"
+
+# BFA - machine translated, please review
+msgid "Everything the shape clearly has (Detail 0.6, the default)"
+msgstr "Tudo o que a forma claramente tem (Detalhes 0,6, a predefinição)"
+
+# BFA - machine translated, please review
+msgid "Keep nearly everything the shape has, cut finely (Detail 0.9)"
+msgstr "Mantém quase tudo o que a forma tem, corte fino (Detalhes 0,9)"
+
+# BFA - machine translated, please review
+msgid "A Detail value set with the slider"
+msgstr "Um valor de Detalhes definido com o controlo deslizante"
+
+# BFA - machine translated, please review
+msgid "Even bones unless the chain bends in one or two places (elbow, knee)"
+msgstr "Ossos uniformes, a não ser que a cadeia dobre em um ou dois sítios (cotovelo, joelho)"
+
+# BFA - machine translated, please review
+msgid "Every chain gets bones of equal length; a side branch hangs from the nearest bone"
+msgstr "Cada cadeia recebe ossos do mesmo comprimento; um ramo lateral pende do osso mais próximo"
+
+# BFA - machine translated, please review
+msgid "Follow Bends"
+msgstr "Seguir curvas"
+
+# BFA - machine translated, please review
+msgid "Joints at the bends and at every side branch"
+msgstr "Articulações nas curvas e em cada ramo lateral"
+
+# BFA - machine translated, please review
+msgid "Lowest Point"
+msgstr "Ponto mais baixo"
+
+# BFA - machine translated, please review
+msgid "The root sits on the ground: things stand on it"
+msgstr "A raiz fica no chão: as coisas assentam nela"
+
+# BFA - machine translated, please review
+msgid "Thickest Point"
+msgstr "Ponto mais grosso"
+
+# BFA - machine translated, please review
+msgid "The root sits where the shape is thickest"
+msgstr "A raiz fica onde a forma é mais grossa"
+
+# BFA - machine translated, please review
+msgid "The root sits at the 3D cursor"
+msgstr "A raiz fica no cursor 3D"
+
+# BFA - machine translated, please review
+msgid "Own weights from the distance to the bones; work on loose parts and open meshes"
+msgstr "Pesos próprios a partir da distância aos ossos; funcionam em peças soltas e malhas abertas"
+
+# BFA - machine translated, please review
+msgid "The automatic weights (bone heat); falls back to Smooth when they fail"
+msgstr "Os pesos automáticos (calor do osso); recorre a Suavizar quando falham"
+
+# BFA - machine translated, please review
+msgid "Rigid Pieces"
+msgstr "Peças rígidas"
+
+# BFA - machine translated, please review
+msgid "Every separate piece follows one bone (lamps, robots)"
+msgstr "Cada peça separada segue um osso (candeeiros, robôs)"
+
+# BFA - machine translated, please review
+msgid "No weights: only the armature"
+msgstr "Sem pesos: só a armação"
+
+# BFA - machine translated, please review
+msgid "Select one or more mesh objects"
+msgstr "Selecione um ou mais objetos de malha"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are linked and cannot be edited"
+msgstr "As malhas selecionadas estão ligadas e não podem ser editadas"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have no faces"
+msgstr "As malhas selecionadas não têm faces"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh. Remove it first."
+msgstr "%s já tem uma armação de Armação a partir de malha. Remova-a primeiro."
+
+# BFA - machine translated, please review
+msgid "No center line found in the selected meshes"
+msgstr "Nenhuma linha central encontrada nas malhas selecionadas"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
+msgstr "%s tem grupos de vértices com o nome dos novos ossos (%s). Nada foi alterado."
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh cancelled"
+msgstr "Armação a partir de malha cancelada"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed on %d object(s); Smooth weights used there"
+msgstr "Os pesos automáticos falharam em %d objeto(s); foram usados pesos suavizados"
+
+# BFA - machine translated, please review
+msgid "No armature from Armature from Mesh on the selected meshes"
+msgstr "Nenhuma armação de Armação a partir de malha nas malhas selecionadas"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
+msgstr "Armação a partir de malha: %d ossos, %.1f s. %s. %s"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces"
+msgstr "Criada como peças rígidas separadas"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob)"
+msgstr "Criada a partir do volume (Massa)"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets)"
+msgstr "Criada a partir da linha central (Membros e folhas)"
+
+# BFA - machine translated, please review
+msgid "Symmetry off"
+msgstr "Simetria desligada"
+
+# BFA - machine translated, please review
+msgid "Not symmetric: plain rig"
+msgstr "Não simétrico: rig simples"
+
+# BFA - machine translated, please review
+msgid "One bone per piece"
+msgstr "Um osso por peça"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
+msgstr "Não suficientemente simétrico para uma linha central espelhada (%s): rig simples"
+
+# BFA - machine translated, please review
+msgid "Symmetric about the plane of %s (share %.2f)"
+msgstr "Simétrico em relação ao plano de %s (proporção %.2f)"
+
+# BFA - machine translated, please review
+msgid "mirrored half not inside the mesh"
+msgstr "a metade espelhada não está dentro da malha"
+
+# BFA - machine translated, please review
+msgid "center line would fall apart"
+msgstr "a linha central desfazer-se-ia"
+
+# BFA - machine translated, please review
+msgid "local X"
+msgstr "X local"
+
+# BFA - machine translated, please review
+msgid "world X"
+msgstr "X do mundo"
+
+# BFA - machine translated, please review
+msgid "origin"
+msgstr "origem"
+
+# BFA - machine translated, please review
+msgid "box middle"
+msgstr "centro da caixa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Mesh"
+msgstr "Armação a partir de malha"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature from Mesh"
+msgstr "Remover armação a partir de malha"

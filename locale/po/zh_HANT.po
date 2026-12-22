@@ -115317,3 +115317,309 @@ msgstr "筆刷筆尖繞其中心的基礎旋轉\n預設按鍵對應中的快速�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "模板紋理的旋轉\n預設按鍵對應中的快速鍵：Ctrl + 滑鼠右鍵拖曳\n遮罩紋理在預設按鍵對應中的快速鍵：Ctrl + Alt + 滑鼠右鍵拖曳"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh"
+msgstr "網格生成骨架"
+
+# BFA - machine translated, please review
+msgid "Make a posable rig from the selected mesh objects"
+msgstr "從選取的網格物體建立可擺姿勢的綁定"
+
+# BFA - machine translated, please review
+msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
+msgstr "移除「網格生成骨架」為選取網格建立的骨架：骨架、修改器以及以其骨骼命名的頂點群組"
+
+# BFA - machine translated, please review
+msgid "The selection has %s triangles. This can take several minutes."
+msgstr "選取內容有 %s 個三角形。這可能需要幾分鐘。"
+
+# BFA - machine translated, please review
+msgid "Build Armature"
+msgstr "建立骨架"
+
+# BFA - machine translated, please review
+msgid "How the center lines of the shape are found"
+msgstr "如何找到形狀的中心線"
+
+# BFA - machine translated, please review
+msgid "How small a limb still gets a chain, and how finely the chains are cut into bones"
+msgstr "多小的肢體仍會取得骨骼鏈，以及骨骼鏈被切成骨骼的精細程度"
+
+# BFA - machine translated, please review
+msgid "Detail Preset"
+msgstr "細節預設"
+
+# BFA - machine translated, please review
+msgid "Set the Detail value to Low, Medium or High; the slider stays for fine values"
+msgstr "將細節值設為低、中或高；滑桿仍可用於精細調整"
+
+# BFA - machine translated, please review
+msgid "Auto Bone Length"
+msgstr "自動骨骼長度"
+
+# BFA - machine translated, please review
+msgid "Each limb gets a bone count from its length: a twig 2 or 3, a tentacle about 6"
+msgstr "每個肢體依其長度取得骨骼數量：細枝 2 或 3 根，觸手約 6 根"
+
+# BFA - machine translated, please review
+msgid "Bone Length"
+msgstr "骨骼長度"
+
+# BFA - machine translated, please review
+msgid "Length of one bone in thicknesses of its limb (larger = fewer bones)"
+msgstr "單根骨骼的長度，以其肢體的粗細為單位（越大 = 骨骼越少）"
+
+# BFA - machine translated, please review
+msgid "Max Bones"
+msgstr "最大骨骼數"
+
+# BFA - machine translated, please review
+msgid "Safety limit for the number of bones"
+msgstr "骨骼數量的安全上限"
+
+# BFA - machine translated, please review
+msgid "Nearly straight runs become one bone (tolerance in local radii)"
+msgstr "近乎筆直的一段會成為一根骨骼（容差以局部半徑計）"
+
+# BFA - machine translated, please review
+msgid "Where the joints of a chain go"
+msgstr "骨骼鏈的關節位置"
+
+# BFA - machine translated, please review
+msgid "Where the root of the rig sits"
+msgstr "綁定根骨骼的位置"
+
+# BFA - machine translated, please review
+msgid "How the mesh is weighted to the new bones"
+msgstr "網格如何對新骨骼進行權重分配"
+
+# BFA - machine translated, please review
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
+msgstr "鏡像對稱的形狀會得到帶有 .L 和 .R 名稱的對稱綁定；鏡像平面由形狀得出（物體自身的 X 軸或世界 X）"
+
+# BFA - machine translated, please review
+msgid "Color the bones by their collection: root green, center orange, left blue, right red"
+msgstr "依骨骼集合為骨骼著色：根為綠色，中心為橙色，左側為藍色，右側為紅色"
+
+# BFA - machine translated, please review
+msgid "How the bones of the new armature are drawn in the viewport, the same choice as the armature's Display As. The bones are the same in every mode. The choice is remembered for the next builds, so a set of pieces can be built in the same look"
+msgstr "新骨架的骨骼在視圖中的繪製方式，與骨架的「顯示為」選項相同。各模式下的骨骼都相同。該選擇會記住用於之後的建立，因此一組部件可以用相同外觀建立"
+
+# BFA - machine translated, please review
+msgid "Variation"
+msgstr "變體"
+
+# BFA - machine translated, please review
+msgid "Try another solution: every number gives another repeatable result (0 = the smart default). Each number rebuilds the armature in a different way, and it can take a moment"
+msgstr "嘗試另一種方案：每個數字給出另一個可重複的結果（0 = 智慧預設值）。每個數字都會以不同方式重建骨架，可能需要片刻"
+
+# BFA - machine translated, please review
+msgid "Draw the bones in front of the mesh"
+msgstr "在網格前面繪製骨骼"
+
+# BFA - machine translated, please review
+msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "檢視網格並選擇：分離的剛性部件、類似布料的開放網格、粗大的團塊或肢體"
+
+# BFA - machine translated, please review
+msgid "Limbs and Sheets"
+msgstr "肢體與片狀"
+
+# BFA - machine translated, please review
+msgid "Mesh contraction: tubes, trees, flat parts, several objects"
+msgstr "網格收縮：管狀、樹狀、平坦部分、多個物體"
+
+# BFA - machine translated, please review
+msgid "Blob"
+msgstr "團塊"
+
+# BFA - machine translated, please review
+msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
+msgstr "體素細化：帶粗大側葉的粗胖形狀（橡皮鴨）、類似布料的開放網格"
+
+# BFA - machine translated, please review
+msgid "Separate Pieces"
+msgstr "分離部件"
+
+# BFA - machine translated, please review
+msgid "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"
+msgstr "每個分離部分一根骨骼，部件相接處為關節（燈、椅子、機械臂）"
+
+# BFA - machine translated, please review
+msgid "Few bones: only the big parts, cut coarsely (Detail 0.3)"
+msgstr "骨骼少：只有大的部分，粗略切分（細節 0.3）"
+
+# BFA - machine translated, please review
+msgid "Everything the shape clearly has (Detail 0.6, the default)"
+msgstr "形狀明顯具有的一切（細節 0.6，預設值）"
+
+# BFA - machine translated, please review
+msgid "Keep nearly everything the shape has, cut finely (Detail 0.9)"
+msgstr "保留形狀具有的幾乎一切，精細切分（細節 0.9）"
+
+# BFA - machine translated, please review
+msgid "A Detail value set with the slider"
+msgstr "用滑桿設定的細節值"
+
+# BFA - machine translated, please review
+msgid "Even bones unless the chain bends in one or two places (elbow, knee)"
+msgstr "骨骼均勻，除非骨骼鏈在一兩處彎曲（肘、膝）"
+
+# BFA - machine translated, please review
+msgid "Every chain gets bones of equal length; a side branch hangs from the nearest bone"
+msgstr "每條骨骼鏈取得等長的骨骼；側枝掛在最近的骨骼上"
+
+# BFA - machine translated, please review
+msgid "Follow Bends"
+msgstr "跟隨彎曲"
+
+# BFA - machine translated, please review
+msgid "Joints at the bends and at every side branch"
+msgstr "關節位於彎曲處和每個側枝處"
+
+# BFA - machine translated, please review
+msgid "Lowest Point"
+msgstr "最低點"
+
+# BFA - machine translated, please review
+msgid "The root sits on the ground: things stand on it"
+msgstr "根骨骼位於地面：物體站立其上"
+
+# BFA - machine translated, please review
+msgid "Thickest Point"
+msgstr "最粗點"
+
+# BFA - machine translated, please review
+msgid "The root sits where the shape is thickest"
+msgstr "根骨骼位於形狀最粗之處"
+
+# BFA - machine translated, please review
+msgid "The root sits at the 3D cursor"
+msgstr "根骨骼位於3D 游標處"
+
+# BFA - machine translated, please review
+msgid "Own weights from the distance to the bones; work on loose parts and open meshes"
+msgstr "根據到骨骼的距離得出自有權重；適用於鬆散部件和開放網格"
+
+# BFA - machine translated, please review
+msgid "The automatic weights (bone heat); falls back to Smooth when they fail"
+msgstr "自動權重（骨骼熱量）；失敗時回退為平滑"
+
+# BFA - machine translated, please review
+msgid "Rigid Pieces"
+msgstr "剛性部件"
+
+# BFA - machine translated, please review
+msgid "Every separate piece follows one bone (lamps, robots)"
+msgstr "每個分離部件跟隨一根骨骼（燈、機器人）"
+
+# BFA - machine translated, please review
+msgid "No weights: only the armature"
+msgstr "無權重：僅骨架"
+
+# BFA - machine translated, please review
+msgid "Select one or more mesh objects"
+msgstr "選取一個或多個網格物體"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are linked and cannot be edited"
+msgstr "選取的網格是連結的，無法編輯"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have no faces"
+msgstr "選取的網格沒有面"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh. Remove it first."
+msgstr "%s 已有「網格生成骨架」建立的骨架。請先移除。"
+
+# BFA - machine translated, please review
+msgid "No center line found in the selected meshes"
+msgstr "在選取的網格中未找到中心線"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
+msgstr "%s 有與新骨骼同名的頂點群組（%s）。未做任何更改。"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh cancelled"
+msgstr "網格生成骨架已取消"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed on %d object(s); Smooth weights used there"
+msgstr "%d 個物體上的自動權重失敗；那裡使用了平滑權重"
+
+# BFA - machine translated, please review
+msgid "No armature from Armature from Mesh on the selected meshes"
+msgstr "選取的網格上沒有「網格生成骨架」建立的骨架"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
+msgstr "網格生成骨架：%d 根骨骼，%.1f 秒。%s。%s"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces"
+msgstr "已建立為分離的剛性部件"
+
+# BFA - machine translated, please review
+msgid "Built from the volume (Blob)"
+msgstr "已從體積建立（團塊）"
+
+# BFA - machine translated, please review
+msgid "Built from the center line (Limbs and Sheets)"
+msgstr "已從中心線建立（肢體與片狀）"
+
+# BFA - machine translated, please review
+msgid "Symmetry off"
+msgstr "對稱已關閉"
+
+# BFA - machine translated, please review
+msgid "Not symmetric: plain rig"
+msgstr "不對稱：普通綁定"
+
+# BFA - machine translated, please review
+msgid "One bone per piece"
+msgstr "每個部件一根骨骼"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
+msgstr "對稱性不足以產生鏡像中心線（%s）：普通綁定"
+
+# BFA - machine translated, please review
+msgid "Symmetric about the plane of %s (share %.2f)"
+msgstr "關於 %s 的平面對稱（占比 %.2f）"
+
+# BFA - machine translated, please review
+msgid "mirrored half not inside the mesh"
+msgstr "鏡像的一半不在網格內"
+
+# BFA - machine translated, please review
+msgid "center line would fall apart"
+msgstr "中心線會散開"
+
+# BFA - machine translated, please review
+msgid "local X"
+msgstr "局部 X"
+
+# BFA - machine translated, please review
+msgid "world X"
+msgstr "世界 X"
+
+# BFA - machine translated, please review
+msgid "origin"
+msgstr "原點"
+
+# BFA - machine translated, please review
+msgid "box middle"
+msgstr "方框中心"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Mesh"
+msgstr "網格生成骨架"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature from Mesh"
+msgstr "移除網格生成骨架"
