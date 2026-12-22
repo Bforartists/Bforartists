@@ -2537,6 +2537,26 @@ bool assign_roles(Vector<Chain> &chains,
       chains[i].role = "arm";
     }
   }
+  /* BFA - a pair that hangs on another MIDDLE chain than the main one (the hind legs of a pig hang
+   * on its tail chain, the centre line there runs through the body) and reaches the ground is a
+   * leg too (#7373, review 10 D8): the roles looked only at the pairs on the main chain, so the
+   * legs of such a body stayed `limb.X`, and what was named instead was an ear. A pair that does
+   * not reach the ground keeps its name. */
+  for (const int i : chains.index_range()) {
+    const Chain &c = chains[i];
+    if (!ground_z.has_value() || i == 0 || c.pairs < 0 || c.side != 'L' || c.parent <= 0 ||
+        !c.role.empty() || chains[c.parent].side != 0)
+    {
+      continue;
+    }
+    float zmin = 1e30f;
+    for (const float3 &p : c.pts) {
+      zmin = std::min(zmin, p.z);
+    }
+    if (zmin - ground <= std::max(0.06f * size, 2.0f * mean_of(c.rad))) {
+      chains[i].role = "leg";
+    }
+  }
   const int last0 = std::max<int>(chains[0].pts.size() - 1, 1);
   for (const int i : chains.index_range()) {
     Chain &c = chains[i];
