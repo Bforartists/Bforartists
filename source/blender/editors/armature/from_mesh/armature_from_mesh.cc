@@ -1044,6 +1044,34 @@ static bool is_viewport_modifier(const ModifierData &md, const ModifierType type
 }
 
 /**
+ * Does the Mirror modifier mirror across the plane of the rig, and only across it? BFA - review
+ * 12: the modifier flips .L and .R names on every axis it mirrors, so only a mirror across the
+ * rig's own plane gives each side the bones of its side. The axis is the object's own, or the
+ * mirror object's.
+ */
+static bool mirrors_across_plane(const Object &ob,
+                                 const MirrorModifierData &mmd,
+                                 const float3 &plane_normal)
+{
+  const int axis_flags[3] = {MOD_MIR_AXIS_X, MOD_MIR_AXIS_Y, MOD_MIR_AXIS_Z};
+  int axes = 0;
+  int axis = 0;
+  for (int k = 0; k < 3; k++) {
+    if ((int(mmd.flag) & axis_flags[k]) != 0) {
+      axes++;
+      axis = k;
+    }
+  }
+  if (axes != 1) {
+    return false;
+  }
+  const float4x4 &frame = mmd.mirror_ob != nullptr ? mmd.mirror_ob->object_to_world() :
+                                                     ob.object_to_world();
+  const float3 direction = math::normalize(frame[axis].xyz());
+  return std::abs(math::dot(direction, math::normalize(plane_normal))) > 0.99f;
+}
+
+/**
  * The Armature modifier goes first in the stack (before Subdivision, Solidify, Displace, ...:
  * Blender's own parenting puts it last, which deforms the subdivided surface wrongly). BFA -
  * hardening: with a Mirror modifier and a mirrored rig it goes right AFTER the last Mirror
@@ -2369,22 +2397,28 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - generative modifiers (hardening, #7373). The rig is built from the evaluated mesh (every
    * copy a modifier makes), but the weights are written on the vertices of the original. A Mirror
    * modifier flips the vertex groups of its copy by name, so with a mirrored rig (.L and .R bones)
-   * the Armature modifier goes after it and both sides follow their own bones. An Array modifier
+   * and Mirror modifiers that mirror across the rig's own plane (#mirrors_across_plane) the
+   * Armature modifier goes after them and both sides follow their own bones. An Array modifier
    * copies the weights of the original: its copies follow the bones of the original only. */
   Vector<bool> after_mirror(meshes.size(), false);
   Vector<std::string> modifier_notes;
   for (const int i : meshes.index_range()) {
     const Object *ob = meshes[i];
-    const ModifierData *mirror = nullptr;
+    bool mirror = false;
+    bool across_rig_plane = true;
+    bool flips = true;
     bool array = false;
     for (const ModifierData &md_ref : ob->modifiers) {
       if (is_viewport_modifier(md_ref, eModifierType_Mirror)) {
-        mirror = &md_ref;
+        const MirrorModifierData &mmd = reinterpret_cast<const MirrorModifierData &>(md_ref);
+        mirror = true;
+        across_rig_plane &= rig.symmetric && mirrors_across_plane(*ob, mmd, rig.plane_normal);
+        flips &= (mmd.flag & MOD_MIR_VGROUP) != 0;
       }
       array |= is_viewport_modifier(md_ref, eModifierType_Array);
     }
     char line[256];
-    if (mirror != nullptr && weight_mode != WeightMode::None) {
+    if (mirror && weight_mode != WeightMode::None) {
       if (!rig.symmetric) {
         BLI_snprintf_utf8(line,
                           sizeof(line),
@@ -2394,10 +2428,20 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                           ob->id.name + 2);
         modifier_notes.append(line);
       }
+      else if (!across_rig_plane) {
+        /* BFA - review 12: a Mirror on another axis (front to back) flips .L and .R as well, so
+         * after it the copy followed the bones of the other side. The Armature modifier stays
+         * first: the copy then mirrors what the original does. */
+        BLI_snprintf_utf8(line,
+                          sizeof(line),
+                          RPT_("%s has a Mirror modifier across another plane than the rig's. The "
+                               "mirrored copy follows the bones of the original only. Apply the "
+                               "modifier first to rig both sides"),
+                          ob->id.name + 2);
+        modifier_notes.append(line);
+      }
       else {
         after_mirror[i] = true;
-        const bool flips = (reinterpret_cast<const MirrorModifierData *>(mirror)->flag &
-                            MOD_MIR_VGROUP) != 0;
         BLI_snprintf_utf8(
             line,
             sizeof(line),
