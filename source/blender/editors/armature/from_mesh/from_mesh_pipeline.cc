@@ -557,7 +557,6 @@ static RigResult analyse_once(const AnalysisInput &in,
     Assembly as;
     if (detect_assembly(mesh, diag, opts.shape == Shape::Pieces, as)) {
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
-      const bool multi = rig.groups > 1;
       for (const int i : rig.bones.index_range()) {
         const PieceBone &pb = rig.bones[i];
         BoneSpec b;
@@ -569,10 +568,12 @@ static RigResult analyse_once(const AnalysisInput &in,
         b.connect = false;
         b.joint_head = 2 * i;
         b.joint_tail = 2 * i + 1;
-        /* Python bone_group: parentless and the extra root are Root, the first part of a piece is
-         * Main, the others Limbs. */
-        b.group = (pb.parent < 0 || (multi && i == 0)) ? BoneGroup::Root : BoneGroup::Limbs;
-        /* BFA - only the extra root of the assembly is a handle; a part at the base is a part. */
+        /* BFA - only the extra root of the assembly (several groups) is a handle in the Root
+         * collection; a part at the base is a part of the shape and deforms. A single group gets
+         * its root from #ensure_root_bone. The first part of a group is Main, the others Limbs. */
+        b.group = pb.shell < 0  ? BoneGroup::Root :
+                  pb.parent < 0 ? BoneGroup::Main :
+                                  BoneGroup::Limbs;
         b.no_deform = pb.shell < 0;
         R.bones.append(std::move(b));
       }
@@ -944,12 +945,14 @@ static RigResult analyse_once(const AnalysisInput &in,
     b.joint_tail =
         joints.emplace(std::array<int, 4>{-1, 3, 1, 0}, int(joints.size())).first->second;
   }
-  /* Bone groups: Root = bones without parent and the stub; symmetric rigs: Center / Left / Right;
-   * else Main (chain 0) and Limbs. */
+  /* Bone groups: Root = the stub (a handle, no chain); symmetric rigs: Center / Left / Right;
+   * else Main (chain 0) and Limbs. BFA - a bone without a parent is no longer Root by that fact:
+   * the first body bone of a rig without a stub is a part of the shape (see #ensure_root_bone). */
   for (const int i : all_bones.index_range()) {
     BoneSpec &b = all_bones[i];
-    if (b.parent < 0 || bone_chain[i] < 0) {
+    if (bone_chain[i] < 0) {
       b.group = BoneGroup::Root;
+      b.no_deform = true;
     }
     else if (symmetric) {
       /* BFA - smart parts (#7373): the bones of a hand have a collection of their own. */
@@ -960,16 +963,6 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     else {
       b.group = bone_chain[i] == 0 ? BoneGroup::Main : BoneGroup::Limbs;
-    }
-  }
-  /* BFA - the root bone never deforms (a rig whose only bones are roots keeps them). */
-  {
-    bool any_other = false;
-    for (const BoneSpec &b : all_bones) {
-      any_other |= b.group != BoneGroup::Root;
-    }
-    for (BoneSpec &b : all_bones) {
-      b.no_deform = any_other && b.group == BoneGroup::Root;
     }
   }
   steps.at(s_chains, W_CHAINS, 1.0f);
@@ -1456,13 +1449,15 @@ static RigResult single_bone_rig(const AnalysisInput &in)
     return R;
   }
   BoneSpec b;
-  b.name = "root";
+  /* BFA - not "root": the root bone of every rig is a handle of its own (#ensure_root_bone), this
+   * one carries the shape. */
+  b.name = "body";
   b.head = float3(mean + axis * lo);
   b.tail = float3(mean + axis * hi);
   b.radius_head = b.radius_tail = b.weight_radius_head = float(radius);
   b.parent = -1;
   b.connect = false;
-  b.group = BoneGroup::Root;
+  b.group = BoneGroup::Main;
   b.joint_head = 0;
   b.joint_tail = 1;
   R.bones.append(std::move(b));
@@ -1510,6 +1505,74 @@ static RigResult analyse_rig_fallback(const AnalysisInput &in,
   return R;
 }
 
+/**
+ * BFA - the root rule (review 7, #7373): "the green root bone must never be a deform bone". Every
+ * rig has one bone named `root` that carries no part of the shape: it does not deform, sits in the
+ * Root collection and is the parent of the first body bone(s). The chain rigs with a branching
+ * base and the rigs of several loose pieces build it themselves (the stub, `no_deform` set);
+ * every other rig (one chain, a hand, one bone, an assembly of one group) gets it here, so that no
+ * real body segment is ever the green bone (a skull, a wrist or a boot followed its child bone).
+ *
+ * Placement: the same rule as the stub of a branching base. With Root = Lowest Point and the first
+ * body bone well above the ground, a short bone stands on the ground under its head (the handle
+ * of the rig, not touching the body); else it ends at the head of the first body bone and runs
+ * back along that bone, so it never overlaps it. Length: the thickness of the first body bone,
+ * between #ROOT_LENGTH_MIN and #ROOT_LENGTH_MAX of the size of the shape. It lies on the mirror
+ * plane when the rig is symmetric, because the head of the first body bone does.
+ *
+ * Max Bones counts the root: the limit applies to the bones of the finished rig.
+ */
+static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOptions &opts)
+{
+  /* Of the size of the shape. A short handle: 1 % of a 1.8 m figure is 1.8 cm, 5 % is 9 cm. */
+  constexpr float ROOT_LENGTH_MIN = 0.01f;
+  constexpr float ROOT_LENGTH_MAX = 0.05f;
+  if (R.bones.is_empty() || (R.bones[0].no_deform && R.bones[0].parent < 0)) {
+    return;
+  }
+  float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+  for (const float3 &p : in.mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float diag = math::distance(lo, hi);
+  const BoneSpec &first = R.bones[0];
+  const float3 direction = math::normalize(first.tail - first.head);
+  const float length = std::clamp(
+      first.radius_head, ROOT_LENGTH_MIN * diag, ROOT_LENGTH_MAX * diag);
+  BoneSpec root;
+  root.name = "root";
+  root.radius_head = root.radius_tail = root.weight_radius_head = length;
+  root.group = BoneGroup::Root;
+  root.no_deform = true;
+  root.parent = -1;
+  root.connect = false;
+  const bool standing = opts.root == RootMode::Lowest && first.head.z - lo.z > 2.0f * length;
+  if (standing) {
+    root.head = float3(first.head.x, first.head.y, lo.z);
+    root.tail = root.head + float3(0.0f, 0.0f, length);
+  }
+  else {
+    root.head = first.head - direction * length;
+    root.tail = first.head;
+  }
+  /* The joints of a handle are never read (it has no weights): -1 = found by position. */
+  root.joint_head = root.joint_tail = -1;
+  Vector<BoneSpec> bones;
+  bones.append(std::move(root));
+  for (BoneSpec &b : R.bones) {
+    const bool was_root = b.parent < 0;
+    b.parent = was_root ? 0 : b.parent + 1;
+    b.connect = was_root ? math::distance(b.head, bones[0].tail) == 0.0f : b.connect;
+    bones.append(std::move(b));
+  }
+  R.bones = std::move(bones);
+  /* The per-vertex bone list of an assembly counts the bones. */
+  for (int &vb : R.vertex_bone) {
+    vb += vb >= 0 ? 1 : 0;
+  }
+}
+
 RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
 {
   RigResult R = analyse_rig_first(in, opts, progress);
@@ -1524,6 +1587,11 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
      * from the centre line instead, and the summary says so (a silent replacement looked like an
      * option that does nothing). */
     R.fallback = FallbackKind::NoPieces;
+  }
+  if (R.finished && !R.bones.is_empty() && !in.mesh.positions.is_empty()) {
+    ensure_root_bone(R, in, opts);
+    /* The root is one bone more than the rig the limit was applied to. */
+    limit_bones(R, opts.max_bones);
   }
   return R;
 }
