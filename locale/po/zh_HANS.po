@@ -185359,3 +185359,15 @@ msgstr "网格生成骨架"
 msgctxt "Operator"
 msgid "Remove Armature from Mesh"
 msgstr "移除网格生成骨架"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "使用平滑权重代替自动权重。"
+
+# BFA - machine translated, please review
+msgid "Smooth weights were used for this heavy mesh"
+msgstr "此高面数网格使用了平滑权重"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
+msgstr "网格生成骨架：%d 根骨骼，%.1f 秒。%s。%s。%s"

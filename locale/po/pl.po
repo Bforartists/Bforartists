@@ -185258,3 +185258,15 @@ msgstr "Armatura z siatki"
 msgctxt "Operator"
 msgid "Remove Armature from Mesh"
 msgstr "Usuń armaturę z siatki"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "Zamiast wag automatycznych używane są wagi gładkie."
+
+# BFA - machine translated, please review
+msgid "Smooth weights were used for this heavy mesh"
+msgstr "Dla tej ciężkiej siatki użyto wag gładkich"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
+msgstr "Armatura z siatki: %d kości, %.1f s. %s. %s. %s"

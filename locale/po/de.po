@@ -75185,3 +75185,15 @@ msgstr "Skelett aus Masche"
 msgctxt "Operator"
 msgid "Remove Armature from Mesh"
 msgstr "Skelett aus Masche entfernen"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "Statt der automatischen Gewichtungen werden weiche Gewichtungen verwendet."
+
+# BFA - machine translated, please review
+msgid "Smooth weights were used for this heavy mesh"
+msgstr "Für diese schwere Masche wurden weiche Gewichtungen verwendet"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
+msgstr "Skelett aus Masche: %d Knochen, %.1f s. %s. %s. %s"

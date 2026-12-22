@@ -186210,3 +186210,15 @@ msgstr "メッシュからアーマチュア"
 msgctxt "Operator"
 msgid "Remove Armature from Mesh"
 msgstr "メッシュからのアーマチュアを削除"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "自動ウェイトの代わりにスムーズウェイトを使用します。"
+
+# BFA - machine translated, please review
+msgid "Smooth weights were used for this heavy mesh"
+msgstr "この重いメッシュにはスムーズウェイトを使用しました"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
+msgstr "メッシュからアーマチュア: ボーン %d 本、%.1f 秒。%s。%s。%s"

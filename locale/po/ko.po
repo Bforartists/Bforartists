@@ -168725,3 +168725,15 @@ msgstr "메시에서 아마츄어"
 msgctxt "Operator"
 msgid "Remove Armature from Mesh"
 msgstr "메시에서 아마츄어 제거"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "자동 웨이트 대신 스무스 웨이트를 사용합니다."
+
+# BFA - machine translated, please review
+msgid "Smooth weights were used for this heavy mesh"
+msgstr "이 무거운 메쉬에는 스무스 웨이트를 사용했습니다"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
+msgstr "메시에서 아마츄어: 뼈대 %d개, %.1f초. %s. %s. %s"

@@ -185259,3 +185259,15 @@ msgstr "Esqueleto desde malla"
 msgctxt "Operator"
 msgid "Remove Armature from Mesh"
 msgstr "Quitar esqueleto desde malla"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "Se usan pesos suaves en lugar de los pesos automáticos."
+
+# BFA - machine translated, please review
+msgid "Smooth weights were used for this heavy mesh"
+msgstr "Se usaron pesos suaves para esta malla pesada"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
+msgstr "Esqueleto desde malla: %d huesos, %.1f s. %s. %s. %s"
