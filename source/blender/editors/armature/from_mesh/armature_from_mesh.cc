@@ -14,8 +14,8 @@
  *   with the armature selected; the undo step returns to Edit Mode.
  * - `OBJECT_OT_armature_from_mesh_remove`: takes the rig away again and gives the scene back as it
  *   was: modifier, the vertex groups the tool made (a list remembered on the mesh data, never the
- *   groups of the user), the parent of the mesh with its type, bone and inverse, the selection, the
- *   armature object and data. What is written and restored is described at the blocks "Parents"
+ *   groups of the user), the parent of the mesh with its type, bone and inverse, the selection,
+ * the armature object and data. What is written and restored is described at the blocks "Parents"
  *   and "Left-overs" and at #armature_from_mesh_remove_exec.
  *
  * Rules the operator keeps (as the Python prototype, and the hardening round of #7373):
@@ -50,6 +50,7 @@
 #include <vector>
 
 #include "BLI_listbase.hh"
+#include "BLI_map.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_matrix_c.hh"
 #include "BLI_math_rotation.hh"
@@ -627,14 +628,16 @@ static Array<float3> world_vertices(const Object &ob)
 static void write_weights(Object &ob,
                           Span<BoneSpec> bones,
                           const VertexWeights &weights,
-                          const bool keep_mirror_partners = false)
+                          const bool keep_mirror_partners,
+                          const Span<int> creation_order)
 {
   Mesh &mesh = *id_cast<Mesh *>(ob.data);
   /* BFA - hardening (#7373): the groups are made here, for the bones that carry a weight on this
-   * mesh, in the order of the bones. Parenting with "bone names" made a group for EVERY bone of
-   * the rig on every object and deleted the unused ones afterwards: with 1000 objects and 1000
-   * bones that was a million groups. Groups that already exist (made by the Automatic weights path
-   * before it fell back) are used as they are. */
+   * mesh, in the order of the armature's bones (depth first, as parenting made them). Parenting
+   * with "bone names" made a group for EVERY bone of the rig on every object and deleted the
+   * unused ones afterwards: with 1000 objects and 1000 bones that was a million groups. Groups
+   * that already exist (made by the Automatic weights path before it fell back) are used as they
+   * are. */
   Array<bool> used(bones.size(), false);
   for (const int i : IndexRange(mesh.verts_num)) {
     for (int k = 0; k < MAX_INFLUENCES; k++) {
@@ -666,7 +669,9 @@ static void write_weights(Object &ob,
       continue;
     }
     group_of_bone[b] = BKE_id_defgroup_name_index(&mesh.id, bones[b].name);
-    if (group_of_bone[b] < 0 && needed[b]) {
+  }
+  for (const int b : creation_order) {
+    if (!bones[b].no_deform && group_of_bone[b] < 0 && needed[b]) {
       BKE_object_defgroup_add_name(&ob, bones[b].name.c_str());
       group_of_bone[b] = BLI_listbase_count(BKE_object_defgroup_list(&ob)) - 1;
     }
@@ -2275,6 +2280,23 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   };
   int fell_back = 0;
   bool heavy_used = false;
+  /* The order in which the groups of this rig are made: the bones of the armature depth first. */
+  Vector<int> group_order;
+  {
+    Vector<std::string> names;
+    for (const Bone &root_ref : id_cast<const bArmature *>(armature->data)->bonebase) {
+      collect_bone_names(&root_ref, names);
+    }
+    Map<StringRef, int> index_of;
+    for (const int b : rig.bones.index_range()) {
+      index_of.add(rig.bones[b].name, b);
+    }
+    for (const std::string &name : names) {
+      if (const int *b = index_of.lookup_ptr(name)) {
+        group_order.append(*b);
+      }
+    }
+  }
   /* BFA - generative modifiers (hardening, #7373). The rig is built from the evaluated mesh (every
    * copy a modifier makes), but the weights are written on the vertices of the original. A Mirror
    * modifier flips the vertex groups of its copy by name, so with a mirrored rig (.L and .R bones)
@@ -2481,7 +2503,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         w = to_all_bones(
             rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob)));
       }
-      write_weights(*mesh_ob, rig.bones, w, after_mirror[object_index]);
+      write_weights(*mesh_ob, rig.bones, w, after_mirror[object_index], group_order);
       done = true;
     }
     else if (heavy_smooth) {
@@ -2537,13 +2559,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                       to_all_bones(rigid_weights(world_vertices(*mesh_ob),
                                                  capsules,
                                                  merged_vertex_shells(*mesh_ob, object_index))),
-                      after_mirror[object_index]);
+                      after_mirror[object_index],
+                      group_order);
       }
       else {
         write_weights(*mesh_ob,
                       rig.bones,
                       to_all_bones(smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f)),
-                      after_mirror[object_index]);
+                      after_mirror[object_index],
+                      group_order);
       }
     }
     remove_unused_bone_groups(*mesh_ob, rig.bones, after_mirror[object_index]);
