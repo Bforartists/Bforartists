@@ -816,16 +816,6 @@ static Vector<std::string> summary_cleanup_text(const CleanupStats &cleanup, con
   return out;
 }
 
-/**
- * BFA - review 7: the status bar banner is at most 800 pixels wide (#REPORT_BANNER_MAX_WIDTH), the
- * review measured about 120 characters of a long line at a window width of 1600 pixels and the
- * middle was cut. The line that stays there is kept to this many characters (the longest line of
- * the 281 test units is 118) and to #SUMMARY_LINE_MAX_NOTES notes; what does not fit is in the
- * Info editor.
- */
-constexpr int SUMMARY_LINE_MAX_CHARS = 118;
-constexpr int SUMMARY_LINE_MAX_NOTES = 2;
-
 /** The method that ran, in the words of the Shape option. */
 static std::string summary_method_text(const RigResult &rig)
 {
@@ -860,44 +850,28 @@ static std::string summary_method_text(const RigResult &rig)
   return RPT_("Built from the center line (Limbs and Sheets)");
 }
 
-/** What the mirror step found, as a translated sentence. */
+/**
+ * What the mirror step found, as one whole translated sentence; empty when there is nothing to
+ * say (the option is off, or the rig is separate pieces: the method sentence says it).
+ */
 static std::string summary_symmetry_text(const RigResult &rig)
 {
-  char text[256];
   switch (rig.symmetry_status) {
     case SymmetryStatus::Off:
-      return RPT_("Symmetry off");
+    case SymmetryStatus::Pieces:
+      return "";
     case SymmetryStatus::Plain:
       return RPT_("Not symmetric: plain rig");
-    case SymmetryStatus::Pieces:
-      return RPT_("One bone per piece");
-    case SymmetryStatus::NotEnough: {
-      const char *reason = rig.symmetry_refusal == SymmetryRefusal::HalfOutside ?
-                               RPT_("mirrored half not inside the mesh") :
-                           rig.symmetry_refusal == SymmetryRefusal::FallsApart ?
-                               RPT_("center line would fall apart") :
-                               "?";
-      BLI_snprintf_utf8(text,
-                        sizeof(text),
-                        RPT_("Not symmetric enough for a mirrored center line (%s): plain rig"),
-                        reason);
-      return text;
-    }
-    case SymmetryStatus::Symmetric: {
-      const char *normal = rig.plane_normal_source == PlaneNormalSource::LocalX ? RPT_("local X") :
-                                                                                  RPT_("world X");
-      const char *offset = rig.plane_offset_source == PlaneOffsetSource::Origin ?
-                               RPT_("origin") :
-                               RPT_("box middle");
-      char source[128];
-      BLI_snprintf_utf8(source, sizeof(source), "%s / %s", normal, offset);
-      BLI_snprintf_utf8(text,
-                        sizeof(text),
-                        RPT_("Symmetric about the plane of %s (share %.2f)"),
-                        source,
-                        double(rig.symmetry_share));
-      return text;
-    }
+    case SymmetryStatus::NotEnough:
+      return rig.symmetry_refusal == SymmetryRefusal::HalfOutside ?
+                 RPT_(
+                     "Not symmetric enough for a mirrored rig: one half does not fit the other. "
+                     "Plain rig") :
+                 RPT_(
+                     "Not symmetric enough for a mirrored rig: the center line would fall "
+                     "apart. Plain rig");
+    case SymmetryStatus::Symmetric:
+      return RPT_("Symmetric shape: the rig is mirrored, with .L and .R bones");
   }
   return "";
 }
@@ -1308,85 +1282,111 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - the summary goes to the window manager's report list (status bar) and not to the
    * operator's: the window manager logs every finished operator's reports to the console, which
    * flooded it with one line per redo panel change. The banner shows it in the status bar. */
-  /* BFA - review 7: the summary was one line of up to 310 characters, and the status bar showed
-   * about 120 of them and cut the middle (the method, the symmetry and most notes were never
-   * readable). Now every fact is a line of its own in the Info editor, and the line that stays in
-   * the status bar (the last report) is short: bones, seconds, the method, and the one or two most
-   * important notes that still fit (see #SUMMARY_LINE_MAX_CHARS). Every sentence is translated as
-   * a whole. */
+  /* BFA - status messages follow the rigging stages (maintainer feedback, #7373). Review 7 had
+   * packed everything into one line of up to 118 characters; now the Info editor tells what was
+   * built and why in the order the tool works, one plain sentence per stage that has something to
+   * say: what was read (cleanup), how the shape was understood (method, symmetry), what was
+   * recognized, the bones, the weights, notes about options that did nothing. The LAST report is
+   * the one that stays in the status bar: short, done, bones and seconds, and, as a warning (it is
+   * colored), the one thing that needs a look. Every sentence is translated as a whole. */
   const std::string built_as = summary_method_text(rig);
   const std::string symmetry = summary_symmetry_text(rig);
   const Vector<std::string> cleanup_notes = summary_cleanup_text(gathered.cleanup, rig);
   const Vector<std::string> parts_notes = summary_parts_text(rig);
   const Vector<std::string> option_notes = summary_option_text(op->ptr, rig);
-  Vector<std::string> weight_notes;
-  if (fell_back > 0) {
-    /* BFA - the automatic weights failed (a mesh with parts the bone heat solver cannot reach): it
-     * was a warning of the operator that the redo panel never showed, now a sentence of the
-     * summary. */
-    char failed[192];
-    BLI_snprintf_utf8(failed,
-                      sizeof(failed),
+
+  /* The weights stage: what really ran. A failed Automatic run says so (it was a warning of the
+   * operator that the redo panel never showed). */
+  std::string weights_line;
+  char text[192];
+  if (heavy_used) {
+    weights_line = RPT_("Smooth weights were used for this heavy mesh");
+  }
+  else if (fell_back > 0) {
+    BLI_snprintf_utf8(text,
+                      sizeof(text),
                       RPT_("Automatic weights failed, Smooth used (objects: %d)"),
                       fell_back);
-    weight_notes.append(failed);
+    weights_line = text;
   }
-  if (heavy_used) {
-    weight_notes.append(RPT_("Smooth weights were used for this heavy mesh"));
+  else if (weight_mode == WeightMode::None) {
+    weights_line = RPT_("Weights: none, the mesh is not weighted to the bones yet");
   }
+  else if (rig.method == "PIECES" &&
+           (weight_mode == WeightMode::Auto || weight_mode == WeightMode::Rigid))
+  {
+    weights_line = RPT_("Weights: every separate piece follows its own bone");
+  }
+  else if (weight_mode == WeightMode::Auto) {
+    weights_line = RPT_("Weights: Automatic, the mesh follows the bones smoothly");
+  }
+  else if (weight_mode == WeightMode::Rigid) {
+    weights_line = RPT_("Weights: Rigid, every vertex follows one bone");
+  }
+  else {
+    weights_line = RPT_("Weights: Smooth, set from the distance to the bones");
+  }
+  char bones_line[192];
+  BLI_snprintf_utf8(bones_line,
+                    sizeof(bones_line),
+                    RPT_("Bones: %d. The root bone is a handle and deforms nothing"),
+                    int(rig.bones.size()));
 
   ReportList *reports = CTX_wm_reports(C);
-  /* The Info editor has all of it, the facts first. */
+  for (const std::string &note : cleanup_notes) {
+    BKE_report(reports, RPT_INFO, note.c_str());
+  }
   BKE_report(reports, RPT_INFO, built_as.c_str());
-  BKE_report(reports, RPT_INFO, symmetry.c_str());
-  const Vector<std::string> *info_groups[] = {
-      &cleanup_notes, &parts_notes, &option_notes, &weight_notes};
-  for (const Vector<std::string> *group : info_groups) {
-    for (const std::string &note : *group) {
-      BKE_report(reports, RPT_INFO, note.c_str());
-    }
+  if (!symmetry.empty()) {
+    BKE_report(reports, RPT_INFO, symmetry.c_str());
+  }
+  for (const std::string &note : parts_notes) {
+    BKE_report(reports, RPT_INFO, note.c_str());
+  }
+  BKE_report(reports, RPT_INFO, bones_line);
+  BKE_report(reports, RPT_INFO, weights_line.c_str());
+  for (const std::string &note : option_notes) {
+    BKE_report(reports, RPT_INFO, note.c_str());
   }
 
-  /* The status bar line. A rig built another way than asked says so in a sentence that names the
-   * method itself, otherwise the short method name is used. Notes in the order of importance: what
-   * explains a change that had no effect (options), the weights fallback, what was recognized,
-   * nothing of the housekeeping (merged patches, small parts, symmetry). */
-  const bool fallback = rig.fallback != FallbackKind::None;
-  const char *shape_name = rig.method == "PIECES" ? RPT_("Shape: Separate Pieces") :
-                           rig.method == "BLOB"   ? RPT_("Shape: Blob") :
-                                                    RPT_("Shape: Limbs and Sheets");
-  char head[512];
-  BLI_snprintf_utf8(head,
-                    sizeof(head),
-                    RPT_("Armature from Mesh: bones: %d, %.1f s. %s"),
-                    int(rig.bones.size()),
-                    now_seconds() - t_start,
-                    fallback ? built_as.c_str() : shape_name);
-  std::string summary = head;
-  Vector<const std::string *> important;
-  /* The notes of options that did nothing come first: the user has just changed something and sees
-   * no change, which is the one thing the line must explain. They exist only then. */
-  /* BFA - hands round 2 (review 8, R8): the weights note comes before the recognized parts. A
-   * failed weight mode explains "I changed Weights and nothing happened", and the recognized
-   * hands filled the line (115 of 118 characters) so that it showed only in the Info editor. */
-  const Vector<std::string> *important_groups[] = {&option_notes, &weight_notes, &parts_notes};
-  for (const Vector<std::string> *group : important_groups) {
-    for (const std::string &note : *group) {
-      important.append(&note);
-    }
+  /* The last report, the one that stays in the status bar. At most one thing needs a look, in this
+   * order: the weights fell back, the rig was built another way than asked, a changed option did
+   * nothing, the shape is not symmetric although Symmetry is on. */
+  const double seconds = now_seconds() - t_start;
+  const char *final_text;
+  eReportType final_type = RPT_INFO;
+  if (fell_back > 0) {
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info "
+        "editor");
+    final_type = RPT_WARNING;
   }
-  int notes_shown = 0;
-  for (const std::string *note : important) {
-    if (notes_shown >= SUMMARY_LINE_MAX_NOTES ||
-        BLI_strlen_utf8(summary.c_str()) + 2 + BLI_strlen_utf8(note->c_str()) >
-            SUMMARY_LINE_MAX_CHARS)
-    {
-      continue;
-    }
-    summary += ". " + *note;
-    notes_shown++;
+  else if (rig.fallback != FallbackKind::None) {
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info "
+        "editor");
+    final_type = RPT_WARNING;
   }
-  BKE_report(reports, RPT_INFO, summary.c_str());
+  else if (!option_notes.is_empty()) {
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info "
+        "editor");
+    final_type = RPT_WARNING;
+  }
+  else if (rig.symmetry_status == SymmetryStatus::Plain ||
+           rig.symmetry_status == SymmetryStatus::NotEnough)
+  {
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info "
+        "editor");
+    final_type = RPT_WARNING;
+  }
+  else {
+    final_text = RPT_("Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor");
+  }
+  char summary[256];
+  BLI_snprintf_utf8(summary, sizeof(summary), final_text, int(rig.bones.size()), seconds);
+  BKE_report(reports, final_type, summary);
   WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;
 }
