@@ -48,6 +48,7 @@
 #include "BKE_view3d_runtime.hh"
 #include "BKE_viewer_path.hh"
 
+#include "ED_armature.hh" /* BFA - VIEW3D_GGT_puppet_preselect (#7368) */
 #include "ED_asset_shelf.hh"
 #include "ED_geometry.hh"
 #include "ED_info.hh"
@@ -502,6 +503,7 @@ static void view3d_widgets()
   WM_gizmogrouptype_append(ed::transform::VIEW3D_GGT_xform_extrude);
   WM_gizmogrouptype_append(VIEW3D_GGT_mesh_preselect_elem);
   WM_gizmogrouptype_append(VIEW3D_GGT_mesh_preselect_edgering);
+  WM_gizmogrouptype_append(VIEW3D_GGT_puppet_preselect); /* BFA - Puppet hover, pose tool (#7368) */
   WM_gizmogrouptype_append(VIEW3D_GGT_tool_generic_handle_normal);
   WM_gizmogrouptype_append(VIEW3D_GGT_tool_generic_handle_free);
 

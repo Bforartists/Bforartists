@@ -134,7 +134,9 @@ static wmOperatorStatus pose_puppet_invoke(bContext * /*C*/,
                                            wmOperator * /*op*/,
                                            const wmEvent * /*event*/)
 {
-  /* HOOK (slice 2): pick and highlight the part under the pointer here.
+  /* Slice 2a (#7368): hover and highlight are the gizmo `VIEW3D_GGT_puppet_preselect`
+   * (`puppet_highlight.cc`), not this operator; `puppet_pick` there gives the section under the
+   * pointer for the HOOKs below.
    * HOOK (slice 3): start the body solver and become modal here, reading `mode`, `fine`, `level`,
    * `auto_level`, `elastic` and `hands` from the operator properties. The modal ends on the
    * release of the button that started it (store `event->type` at invoke) and accepts a start

@@ -91,6 +91,7 @@
 #include "wm_window.hh"
 
 #include "ED_anim_api.hh"
+#include "ED_armature.hh" /* BFA - ED_puppet_pick_exit (#7368) */
 #include "ED_asset.hh"
 #include "ED_geometry.hh"
 #include "ED_gpencil_legacy.hh"
@@ -717,6 +718,7 @@ void WM_exit_ex(bContext *C, const bool do_python_exit, const bool do_user_exit_
 #endif
 
   ED_file_exit(); /* For file-selector menu data. */
+  ED_puppet_pick_exit(); /* BFA - free the Puppet pick tables (#7368) */
 
   /* Delete GPU resources and context. The UI also uses GPU resources and so
    * is also deleted with the context active. */
