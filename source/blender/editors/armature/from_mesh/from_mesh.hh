@@ -123,8 +123,9 @@ constexpr float CLEANUP_MERGE_DISTANCE = 1e-5f;
 
 /**
  * Coordinates and matrix entries beyond this size (and every not-a-number) are refused before the
- * analysis: 1e13 units is where a float no longer holds a millimeter, and the code below it
- * squares coordinates (1e20 overflowed it).
+ * analysis, also when only their product in world space is beyond it. The code below squares
+ * coordinates: 1e20 overflowed a float (3e38), 1e13 leaves the squares (1e26) far inside it. Real
+ * scenes stay far below: a planet modeled in millimeters is 6e9.
  */
 constexpr float INPUT_COORDINATE_LIMIT = 1e13f;
 
