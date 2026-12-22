@@ -138074,3 +138074,15 @@ msgstr "Bir vücut parçasının tonunun ne kadar güçlü çizildiği"
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "Bir denetimi maviden turuncuya seviye rengi yerine kemiğinin rengiyle aydınlat. Varsayılan renkli kemikler seviye rengini korur"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "Düzey Açılır Penceresi"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "Düzey değiştiğinde (Ctrl + tekerlek, kaydırıcı, Otomatik, Tüm Vücut) 3B görünümde düzeyi gösteren küçük bir paneli kısa süre gösterir"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Durdurmak için Esc"

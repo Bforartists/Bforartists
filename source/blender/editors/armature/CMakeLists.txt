@@ -29,6 +29,7 @@ set(SRC
   pose_lib_2.cc
   pose_puppet.cc # BFA - native Puppet pose tool (#7367)
   puppet_highlight.cc # BFA - Puppet hover gizmo and highlight (#7368)
+  puppet_hud.cc # BFA - Puppet "Building Puppet" panel and Level pop-up (#7368)
   puppet_level.cc # BFA - Puppet Level rule (#7368)
   puppet_pick.cc # BFA - Puppet skin table and pick (#7368)
   puppet_scan.cc # BFA - Puppet control scan and cache (#7368)
@@ -39,6 +40,7 @@ set(SRC
 
   armature_intern.hh
   meshlaplacian.h
+  puppet_hud.hh # BFA - Puppet (#7368)
   puppet_pick.hh # BFA - Puppet (#7368)
   puppet_scan.hh # BFA - Puppet (#7368)
 )

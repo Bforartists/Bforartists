@@ -168624,3 +168624,15 @@ msgstr "몸 부분의 색조를 그리는 세기"
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "파랑에서 주황까지의 레벨 색상 대신 컨트롤을 해당 본의 색으로 표시합니다. 기본 색의 본은 레벨 색상을 유지합니다"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "레벨 팝업"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "레벨이 바뀔 때 (Ctrl + 휠, 슬라이더, 자동, 전신) 3D 뷰에 레벨을 보여 주는 작은 패널을 잠시 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc로 중지"

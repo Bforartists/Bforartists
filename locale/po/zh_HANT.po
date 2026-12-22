@@ -115527,3 +115527,15 @@ msgstr "身體部位著色的繪製強度"
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "用控制器骨骼自身的顏色取代從藍到橙的層級顏色。預設顏色的骨骼保持層級顏色"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "層級彈出提示"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "層級改變時 (Ctrl + 滾輪、滑桿、自動、全身)，在 3D 視圖中短暫顯示一個帶有層級的小面板"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "按 Esc 停止"

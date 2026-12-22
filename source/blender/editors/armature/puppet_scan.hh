@@ -154,6 +154,22 @@ void puppet_scan_ensure(const bContext *C,
 
 /** A scan is running (any rig). */
 bool puppet_scan_running();
+
+/** What the "Building Puppet" panel shows (part "Feedback", #7368). */
+struct PuppetScanProgress {
+  /** `session_uid` of the armature object that is being built. */
+  uint arm_uid = 0;
+  /** 0..1, the share of the controls that are measured. */
+  float progress = 0.0f;
+  /** Seconds since the job started. */
+  double elapsed = 0.0;
+};
+/**
+ * The running scan, for the panel. False when none runs, and false as soon as a stop was asked
+ * for (Esc, the status bar button, `G.is_break`): the panel goes at once, before the job ends at
+ * its next tick, and never shows 100 % for a stopped scan.
+ */
+bool puppet_scan_progress(PuppetScanProgress &r_progress);
 /** Esc: stop the running scan at its next slice; the hover does not start it again (see above). */
 void puppet_scan_stop();
 
@@ -230,6 +246,8 @@ struct PuppetDisplay {
   float tint_strength = 0.6f;
   /** "Bone Colors": a control is lit in its bone's colour instead of the level colour. */
   bool bone_colors = false;
+  /** "Level Pop-up": a small panel at the pointer shows the Level when it changes. */
+  bool level_popup = true;
 };
 
 /**
@@ -244,6 +262,12 @@ float puppet_level_share(int pos, int count);
 
 /** The level colour: blue for the smallest, orange for the broadest (spec section 8). */
 float3 puppet_level_color(int pos, int count);
+
+/**
+ * The same colour for a share `t` (0..1) of the list: the highlight and the Level pop-up (bar and
+ * handle, part "Feedback", #7368) must show one colour for one level, so both read this ramp.
+ */
+float3 puppet_level_color_at(float t);
 
 /** \} */
 

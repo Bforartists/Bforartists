@@ -70,6 +70,7 @@
 
 #include "ED_view3d.hh"
 
+#include "puppet_hud.hh" /* BFA - feedback panels (#7368) */
 #include "puppet_pick.hh"
 #include "puppet_scan.hh"
 
@@ -132,6 +133,7 @@ void puppet_pick_free_all()
   s.hover = PuppetHover();
   /* Part 2b-1: the control scans and the cache go with the skin tables. */
   puppet_scan_free_all();
+  puppet_hud_free_all(); /* BFA - the feedback panels and their cursor overlay (#7368) */
 }
 
 void puppet_pick_exit()
@@ -139,6 +141,7 @@ void puppet_pick_exit()
   MEM_delete(g_storage);
   g_storage = nullptr;
   puppet_scan_free_all();
+  puppet_hud_free_all(); /* BFA - the feedback panels and their cursor overlay (#7368) */
 }
 
 static bCallbackFuncStore puppet_cb_load_pre = {};

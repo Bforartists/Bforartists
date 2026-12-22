@@ -128,6 +128,7 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "puppet_hud.hh" /* BFA - "Building Puppet" panel (#7368) */
 #include "puppet_scan.hh"
 
 namespace blender {
@@ -731,6 +732,8 @@ static void scan_job_free(void *customdata)
   job_free_graph(job);
   if (g_running_job == job) {
     g_running_job = nullptr;
+    /* BFA - a killed job (undo, file load) takes the panel away too (#7368). */
+    puppet_hud_scan_ended();
   }
   MEM_delete(job);
 }
@@ -1401,6 +1404,8 @@ static void job_end(PuppetScanJob *job)
   job_free_graph(job);
   job->state = PuppetScanJob::State::Done;
   job->finished = true;
+  /* BFA - the "Building Puppet" panel goes at once, after a stop as well as at the end (#7368). */
+  puppet_hud_scan_ended();
 }
 
 static void job_fail(PuppetScanJob *job, ScanEntry &entry)
@@ -1556,6 +1561,10 @@ static void scan_job_timer_step(void *customdata)
     return;
   }
   job_run_slice(job);
+  /* BFA - redraw only the window composites, and only when the percentage changed (#7368). */
+  if (job->state != PuppetScanJob::State::Done) {
+    puppet_hud_scan_tick(job->wm, job->progress);
+  }
 }
 
 /** The worker thread: it only waits (see the file header), and shows the progress. */
@@ -1658,6 +1667,7 @@ static void scan_job_start(const bContext *C,
     return;
   }
   g_running_job = job;
+  puppet_hud_scan_started(); /* BFA - "Building Puppet" panel (#7368) */
 
   /* The scene is the owner: the status bar template lists the progress of the jobs of a scene
    * (name, bar, stop button) without a hunk in the interface code. `N_`: the name is translated
@@ -1694,6 +1704,24 @@ void puppet_scan_stop()
   if (puppet_scan_running()) {
     g_running_job->stop_requested = true;
   }
+}
+
+bool puppet_scan_progress(PuppetScanProgress &r_progress)
+{
+  const PuppetScanJob *job = g_running_job;
+  if (job == nullptr || job->finished) {
+    return false;
+  }
+  /* The same three sources the slice reads (see the file header): the job ends at its next tick,
+   * the panel must not wait for it. */
+  const wmJobWorkerStatus *worker = job->worker.load(std::memory_order_acquire);
+  if (job->stop_requested || G.is_break || (worker != nullptr && worker->stop)) {
+    return false;
+  }
+  r_progress.arm_uid = job->arm_uid;
+  r_progress.progress = job->progress;
+  r_progress.elapsed = BLI_time_now_seconds() - job->started;
+  return true;
 }
 
 void puppet_scan_clear_cancelled()

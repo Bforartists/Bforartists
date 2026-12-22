@@ -104917,3 +104917,15 @@ msgstr "Кольори кісток"
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "Підсвічувати елемент керування кольором його кістки замість кольору рівня від синього до помаранчевого. Кістки з типовим кольором зберігають колір рівня"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "Спливне вікно рівня"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "На мить показує у 3D-вигляді невелику панель із рівнем, коли рівень змінюється (Ctrl + колесо, повзунок, Авто, Усе тіло)"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc — зупинити"

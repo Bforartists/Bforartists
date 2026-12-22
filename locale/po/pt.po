@@ -157815,3 +157815,15 @@ msgstr "Com que intensidade é desenhada a tinta de uma parte do corpo"
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "Ilumina um controlo com a cor do seu osso em vez da cor de nível de azul a laranja. Os ossos com a cor predefinida mantêm a cor de nível"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "Janela de nível"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "Mostra por um momento um pequeno painel com o nível na vista 3D quando o nível muda (Ctrl + roda, o controlo deslizante, Auto, Corpo inteiro)"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc para parar"

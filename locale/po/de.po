@@ -75072,3 +75072,15 @@ msgstr "Knochenfarben"
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "Ein Steuerelement in der Farbe seines Knochens statt der Stufenfarbe von Blau nach Orange leuchten lassen. Knochen mit der Standardfarbe behalten die Stufenfarbe"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "Stufen-Popup"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "Zeigt kurz ein kleines Feld mit der Stufe in der 3D-Ansicht, wenn sich die Stufe ändert (Strg + Mausrad, der Regler, Auto, Ganzer Körper)"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc zum Abbrechen"

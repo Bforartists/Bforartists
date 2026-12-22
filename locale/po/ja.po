@@ -186109,3 +186109,15 @@ msgstr "体の部分の色付けを描く強さ"
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "レベルカラー (青からオレンジ) の代わりに、コントロールをそのボーンの色で光らせます。デフォルト色のボーンはレベルカラーのままです"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "レベルのポップアップ"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "レベルが変わったとき (Ctrl + ホイール、スライダー、自動、全身)、3Dビューにレベルを示す小さなパネルをしばらく表示します"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc で中止"

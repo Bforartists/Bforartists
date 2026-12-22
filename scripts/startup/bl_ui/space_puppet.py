@@ -183,6 +183,9 @@ def draw_overlay_options(context, layout, display_all=True):
 
     check_row("bone_colors")
 
+    # BFA - the Level pop-up: a small panel in the view when Level changes, for when the tool settings are hidden (#7368)
+    check_row("level_popup")
+
     # HOOK (part 2b-4): Hide Rig Bones, Show Control and Nearby Controls with Radius go here.
 
 

@@ -104,6 +104,7 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "puppet_hud.hh" /* BFA - Level pop-up anchor (#7368) */
 #include "puppet_pick.hh"
 #include "puppet_scan.hh"
 
@@ -877,6 +878,9 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
     return -1;
   }
 
+  /* BFA - where the pointer is, for a Level pop-up that a panel starts (#7368). */
+  puppet_hud_note_hover(region, mval);
+
   const bool debug = puppet_debug_enabled();
   const double t0 = debug ? BLI_time_now_seconds() : 0.0;
   PuppetHit hit;
@@ -1013,6 +1017,8 @@ static void WIDGETGROUP_puppet_preselect_setup(const bContext *C, wmGizmoGroup *
     /* No stale tint in the other views when the tool goes away here. Must not allocate the
      * storage: at exit this can run after #puppet_pick_exit. */
     puppet_hover_clear();
+    /* BFA - the tool left this view (tool or mode change): no Level pop-up stays (#7368). */
+    puppet_hud_popup_end();
   };
 }
 

@@ -185193,3 +185193,15 @@ msgstr "Sắc thái của một phần cơ thể được vẽ mạnh đến đ�
 # BFA - machine translated, please review
 msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
 msgstr "Làm sáng bộ điều khiển bằng màu của xương thay vì màu cấp độ từ xanh dương đến cam. Xương có màu mặc định giữ màu cấp độ"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "Cửa sổ nhỏ cấp độ"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "Hiển thị trong giây lát một bảng nhỏ với cấp độ trong chế độ xem 3D khi cấp độ thay đổi (Ctrl + con lăn, thanh trượt, Tự động, Toàn Thân)"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Nhấn Esc để dừng"

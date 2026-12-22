@@ -59,6 +59,7 @@
 #include "UI_resources.hh"
 
 #include "armature_intern.hh"
+#include "puppet_hud.hh" /* BFA - Level pop-up (#7368) */
 #include "puppet_pick.hh" /* BFA - Level step reads the hover (#7368) */
 #include "puppet_scan.hh" /* BFA - Level rule and tool settings access (#7368) */
 
@@ -213,6 +214,9 @@ static void pose_puppet_level_update(Main * /*bmain*/, Scene * /*scene*/, Pointe
   RNA_boolean_set(ptr, "auto_level", false);
   /* Part 2b-1 (#7368): the highlight depends on Level, so the 3D views draw again. */
   WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  /* BFA - the slider moved: show the Level pop-up in the 3D view, the tool settings can be hidden
+   * (#7368). */
+  puppet_hud_level_show_from_panel();
 }
 
 static void pose_puppet_auto_level_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
@@ -223,6 +227,7 @@ static void pose_puppet_auto_level_update(Main * /*bmain*/, Scene * /*scene*/, P
   }
   /* Part 2b-1 (#7368): the highlight depends on Auto, so the 3D views draw again. */
   WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  puppet_hud_level_show_from_panel(); /* BFA - Level pop-up (#7368) */
 }
 
 static void pose_puppet_hands_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA * /*ptr*/)
@@ -434,6 +439,14 @@ void POSE_OT_puppet_display(wmOperatorType *ot)
       .default_value(0.6f)
       .update(pose_puppet_display_update);
 
+  srna.add_bool("level_popup")
+      .label("Level Pop-up")
+      .description(
+          "Show a small panel with the Level in the 3D view for a moment when the Level changes "
+          "(Ctrl + wheel, the slider, Auto, Full Body)")
+      .default_value(true)
+      .update(pose_puppet_display_update);
+
   srna.add_bool("bone_colors")
       .label("Bone Colors")
       .description(
@@ -466,6 +479,8 @@ bool puppet_tool_display_get(const bContext *C, PuppetDisplay &r_display)
   r_display.highlight_sections = RNA_boolean_get(&ptr, "highlight_sections");
   r_display.tint_strength = RNA_float_get(&ptr, "tint_strength");
   r_display.bone_colors = RNA_boolean_get(&ptr, "bone_colors");
+  /* A file saved before this setting existed has no stored value: RNA returns the default (on). */
+  r_display.level_popup = RNA_boolean_get(&ptr, "level_popup");
   return true;
 }
 
@@ -549,6 +564,7 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
 
   if (step > 0) {
     if (level.level >= 100) {
+      puppet_hud_level_show_at_pointer(C, count); /* BFA - the pop-up shows it is the top (#7368) */
       return OPERATOR_FINISHED;
     }
     /* The body entry at the top of the list IS Full Body (prototype: its share is 1.0). */
@@ -583,6 +599,8 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
   puppet_tool_level_set(C, new_level, false);
   /* The view under the pointer shows the new part. */
   puppet_hover_tag_redraw(C);
+  /* BFA - and a small pop-up near the pointer shows the level, for a moment (#7368). */
+  puppet_hud_level_show_at_pointer(C, count);
   return OPERATOR_FINISHED;
 }
 
@@ -708,6 +726,7 @@ static wmOperatorStatus pose_puppet_full_body_exec(bContext *C, wmOperator * /*o
   /* The tool settings can show in several windows: a main notifier reaches all of them (a
    * notifier with the current window only redraws that one). */
   WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  puppet_hud_level_show_from_panel(); /* BFA - Level pop-up (#7368) */
   return OPERATOR_FINISHED;
 }
 

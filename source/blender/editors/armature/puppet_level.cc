@@ -39,15 +39,19 @@ float puppet_level_share(const int pos, const int count)
   return count > 1 ? float(pos) / float(count - 1) : 1.0f;
 }
 
-float3 puppet_level_color(const int pos, const int count)
+float3 puppet_level_color_at(const float t)
 {
   /* Blue = the smallest control here, orange = the broadest, the orange of the puppet selector.
    * The middle keeps the half way point from going grey (spec 8, "Level colours"). */
   const float3 low(0.20f, 0.45f, 0.95f);
   const float3 mid(0.78f, 0.50f, 0.62f);
   const float3 high(1.0f, 0.55f, 0.0f);
-  const float t = puppet_level_share(pos, count);
   return t < 0.5f ? low + (mid - low) * (2.0f * t) : mid + (high - mid) * (2.0f * t - 1.0f);
+}
+
+float3 puppet_level_color(const int pos, const int count)
+{
+  return puppet_level_color_at(puppet_level_share(pos, count));
 }
 
 /** Layer of one section, or its finger when it sits in a hand, see #PuppetCluster. */
