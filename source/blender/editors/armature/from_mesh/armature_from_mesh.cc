@@ -70,6 +70,7 @@
 #include "BKE_report.hh"
 #include "BKE_scene.hh"
 
+#include "DNA_anim_types.h"
 #include "DNA_armature_types.h"
 #include "DNA_mesh_types.h"
 #include "DNA_meshdata_types.h"
@@ -1248,11 +1249,37 @@ static bool clean_mesh(Main *bmain,
  * Delete the armature objects and data nothing uses any more; a bone shape object only when its
  * name starts with BendyShape and nothing else uses it.
  */
-static void delete_unused_rigs(Main *bmain, Scene *scene, Span<Object *> armatures)
+static void delete_unused_rigs(Main *bmain,
+                               Scene *scene,
+                               ReportList *reports,
+                               Span<Object *> armatures)
 {
   for (Object *armature : armatures) {
     if (armature_in_use(bmain, armature)) {
       continue;
+    }
+    /* BFA - objects the user hung on the rig later (a prop on a bone, a controller) would jump
+     * when the rig goes: they are unparented first and keep their place in the world, as the
+     * pose is right now. A mesh the run rigged is not among them, its parent was given back. */
+    int unparented = 0;
+    for (Object &child_ref : bmain->objects) {
+      Object *child = &child_ref;
+      if (child->parent == armature) {
+        ed::object::parent_clear(bmain, child, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
+        unparented++;
+      }
+    }
+    if (unparented > 0) {
+      BKE_reportf(reports,
+                  RPT_INFO,
+                  RPT_("Objects that hung on the rig were unparented and stay where they are: %d"),
+                  unparented);
+    }
+    if (armature->adt != nullptr && armature->adt->action != nullptr) {
+      BKE_report(reports,
+                 RPT_INFO,
+                 RPT_("The rig had an animation. Its action has no user now and is not saved "
+                      "unless it gets a fake user"));
     }
     Vector<Object *> shapes;
     if (armature->pose != nullptr) {
@@ -1825,7 +1852,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       cleaned_meshes += clean_mesh(bmain, scene, depsgraph, op->reports, ob, old_rigs);
     }
     if (cleaned_meshes > 0) {
-      delete_unused_rigs(bmain, scene, old_rigs);
+      delete_unused_rigs(bmain, scene, op->reports, old_rigs);
       char line[160];
       BLI_snprintf_utf8(line,
                         sizeof(line),
@@ -2501,7 +2528,7 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
                RPT_("No armature from Armature from Mesh on the selected meshes"));
     return OPERATOR_CANCELLED;
   }
-  delete_unused_rigs(bmain, scene, armatures_touched);
+  delete_unused_rigs(bmain, scene, op->reports, armatures_touched);
 
   /* The meshes are selected again and the active one is the one that was: the state the run
    * started from. */
