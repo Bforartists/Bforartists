@@ -1967,11 +1967,11 @@ void recognize_hands(const PartsContext &ctx,
     }
     /* BFA - hands round 2: strays lying in the hand (see #STRAY_CHAIN_REACH). Chain 0 is the body
      * and a chain of the other arm is a hand of its own: neither is taken, and neither is a chain
-     * that does not touch the hand. A chain touches the hand when the mesh vertex nearest to its
-     * last joint belongs to the arm, that is, when its nearest bone is an arm bone as soon as the
-     * chain itself is left out (review 9 D3: the ears and the nose of a head with a hand raised
-     * beside it lie 0.4 to 0.9 hand lengths from the wrist, the stray of a dress that runs from
-     * the hip into a mitten 0.8 to 1.0, so no distance separates them; the surface does). */
+     * that does not touch the hand. A chain touches the hand when most of the vertices it owns
+     * (#STRAY_HAND_SHARE) would belong to the arm if the chain itself were left out (review 9 D3:
+     * the ears and the nose of a head with a hand raised beside it lie 0.4 to 0.9 hand lengths
+     * from the wrist, the stray of a dress that runs from the hip into a mitten 0.8 to 1.0, so no
+     * distance separates them; the surface does). */
     {
       Vector<char> stray(chains.size(), 1);
       Vector<char> any(chains.size(), 0);

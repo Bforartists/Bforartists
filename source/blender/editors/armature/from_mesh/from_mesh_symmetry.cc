@@ -8,8 +8,7 @@
  * BFA - Armature from Mesh (#7301): the mirror plane of the shape and a symmetric centre line.
  * C++ port of `symmetry.py` (round 3 after the review).
  *
- * - #find_plane: candidate normals are the local X axis of the object (one mesh object selected)
- *   and world X; candidate offsets the object's origin and the middle of the box along the normal.
+ * - #find_plane: the candidate planes (normals and offsets) are listed in the #7373 note below.
  *   The best plane is refined on a grid; the share of surface samples whose mirror image lies on
  *   the surface (within the tolerance) says whether the shape is symmetric. The user's origin is
  *   never moved.
