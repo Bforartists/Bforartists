@@ -164,11 +164,11 @@ static float segment_inside(const TriMeshRef &mesh,
 
 }  // namespace
 
-std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
-                                      const SurfaceBVH &bvh,
-                                      const float diag,
-                                      const float tol,
-                                      Span<PlaneCandidate> candidates)
+Vector<MirrorPlane> find_planes(const TriMeshRef &mesh,
+                                const SurfaceBVH &bvh,
+                                const float diag,
+                                const float tol,
+                                Span<PlaneCandidate> candidates)
 {
   constexpr int samples = 2500, coarse = 700;
   const Span<float3> V = mesh.positions;
@@ -240,7 +240,7 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
     }
   }
   if (cands.is_empty()) {
-    return std::nullopt;
+    return {};
   }
   const Vector<int> sel = sample_indices(V.size(), coarse, rng);
   const Vector<int> sel2 = sample_indices(V.size(), 500, rng);
@@ -258,13 +258,6 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
   } best[2];
   for (int klass = 0; klass < 2; klass++) {
     Best &bs = best[klass];
-    /* Y is only looked at when X does not qualify (the cost of the second class is saved). */
-    if (klass == 1 && best[0].found &&
-        (best[0].share_tol >= SYMMETRY_SHARE_MIN ||
-         best[0].share_loose >= SYMMETRY_LOOSE_SHARE_MIN))
-    {
-      break;
-    }
     Vector<std::pair<float3, float>> seen;
     for (const Cand &c : cands) {
       if (c.secondary != (klass == 1)) {
@@ -341,37 +334,29 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
     bs.share_tol = share_within(e, tol);
     bs.share_loose = share_within(e, SYMMETRY_LOOSE * tol);
   }
-  /* X where it qualifies; else Y; else the better of the two as a plane that is not ok. */
-  auto qualifies = [](const Best &b) {
-    return b.found &&
-           (b.share_tol >= SYMMETRY_SHARE_MIN || b.share_loose >= SYMMETRY_LOOSE_SHARE_MIN);
-  };
-  const Best *pick = nullptr;
-  if (qualifies(best[0])) {
-    pick = &best[0];
+  /* BFA - both classes are kept when both qualify: which of them is the left-right plane of the
+   * shape is decided by the rig each one gives (#7373, review 10 D4), because a smooth body that
+   * is front-to-back symmetric too (a metaball character, a posed one) qualifies for both. X comes
+   * first: it wins unless its rig has no side limbs and the other one has. */
+  Vector<MirrorPlane> planes;
+  for (const Best &b : best) {
+    if (!(b.found &&
+          (b.share_tol >= SYMMETRY_SHARE_MIN || b.share_loose >= SYMMETRY_LOOSE_SHARE_MIN)))
+    {
+      continue;
+    }
+    MirrorPlane plane;
+    plane.normal = b.n;
+    plane.d = b.d;
+    plane.loose = b.share_tol < SYMMETRY_SHARE_MIN;
+    plane.share = plane.loose ? b.share_loose : b.share_tol;
+    plane.tolerance = plane.loose ? SYMMETRY_LOOSE * tol : tol;
+    plane.normal_source = b.normal;
+    plane.offset_source = b.offset;
+    plane.ok = true;
+    planes.append(plane);
   }
-  else if (qualifies(best[1])) {
-    pick = &best[1];
-  }
-  else if (best[0].found || best[1].found) {
-    pick = (best[0].found && (!best[1].found || best[0].share_loose >= best[1].share_loose)) ?
-               &best[0] :
-               &best[1];
-  }
-  if (pick == nullptr) {
-    return std::nullopt;
-  }
-  MirrorPlane plane;
-  plane.normal = pick->n;
-  plane.d = pick->d;
-  plane.loose = pick->share_tol < SYMMETRY_SHARE_MIN;
-  plane.share = plane.loose ? pick->share_loose : pick->share_tol;
-  plane.tolerance = plane.loose ? SYMMETRY_LOOSE * tol : tol;
-  plane.normal_source = pick->normal;
-  plane.offset_source = pick->offset;
-  plane.ok = plane.loose ? plane.share >= SYMMETRY_LOOSE_SHARE_MIN :
-                           plane.share >= SYMMETRY_SHARE_MIN;
-  return plane;
+  return planes;
 }
 
 float segment_inside_share(const TriMeshRef &mesh,
@@ -480,7 +465,6 @@ SymmetryViolations symmetry_violations(const RigResult &rig, const float size)
       if (bones[j].no_deform || piece[i] != piece[j]) {
         continue;
       }
-      const float lim = std::max(tol, 0.1f * std::min(li, math::distance(head[j], bones[j].tail)));
       /* The bones of one recognized hand are a template: the `hand` bone and a palm bone can run
        * along each other (Detail High, a heavy male body: palm.02 on hand), which is no pair of
        * twins and no reason to give up the rig. */
@@ -506,6 +490,7 @@ SymmetryViolations symmetry_violations(const RigResult &rig, const float size)
       {
         out.middle_off_plane++;
       }
+      const float lim = std::max(tol, 0.1f * std::min(li, math::distance(head[j], bones[j].tail)));
       char parent_side = 0;
       if (b.parent >= 0 && is_side_name(bones[b.parent].name, parent_side)) {
         out.middle_on_side++;

@@ -226,8 +226,11 @@ struct SharedWork {
   /** -1 = not decided yet. */
   int voxel_viable = -1;
   float thin_ratio = 0.0f;
-  /** Mirror plane: asked once (`plane_done`). */
+  /** Mirror plane: asked once (`plane_done`). `planes`: every plane the shape qualifies for (X
+   * class first), `plane` the one in use (#choose_plane decides it from the rigs). */
   bool plane_done = false;
+  bool plane_checked = false;
+  Vector<MirrorPlane> planes;
   std::optional<MirrorPlane> plane;
   /** The centre line of one number, kept for the candidates that reuse it (-1 = none). */
   int centre_number = -1;
@@ -606,7 +609,10 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     cands.append({in.world_x, in.world_origin, PlaneNormalSource::WorldX});
     if (!shared.plane_done) {
-      shared.plane = find_plane(mesh, bvh, diag, sym_tol_base, cands);
+      shared.planes = find_planes(mesh, bvh, diag, sym_tol_base, cands);
+      if (!shared.planes.is_empty()) {
+        shared.plane = shared.planes[0];
+      }
       shared.plane_done = true;
     }
     plane = shared.plane;
@@ -1075,6 +1081,88 @@ bool has_boundary_edges(const TriMeshRef &mesh)
     }
     i = j;
   }
+/**
+ * BFA - side limbs of a symmetric rig (#7373, review 10 D4): the number of `.L` bones. A plane
+ * that cuts through the limbs of a character (front to back) leaves few of them; the left-right
+ * plane gives the arms and the legs as side pairs.
+ */
+static int side_bone_count(const RigResult &R)
+{
+  if (!R.symmetric) {
+    return 0;
+  }
+  int count = 0;
+  for (const BoneSpec &b : R.bones) {
+    const std::string &n = b.name;
+    count += n.size() >= 3 && n.compare(n.size() - 2, 2, ".L") == 0;
+  }
+  return count;
+}
+
+/** A shape that qualifies for the plane of its Y class only, or for both, has the plane decided
+ * by its rig (#analyse_choosing_plane). A rig with at least this many `.L` bones (two limbs of two
+ * bones) is a body with arms or legs. Measured on metaball characters (review 10): the left-right
+ * rig of a biped has 16 (hands included) and 7 to 8 without, the same body mirrored front to back
+ * (a raised arm, or facing along X) has 2. */
+constexpr int PLANE_SIDE_BONES_MIN = 4;
+
+/**
+ * BFA - which mirror plane (#7373, review 10 D4). A shape that qualifies for one plane only (X
+ * class) is symmetric about it. When it qualifies for the Y class only (a character that faces
+ * along X) or for both (a smooth body is front-to-back symmetric too: a metaball character, a
+ * table), the rig tells: the left-right plane gives arms and legs as side pairs, the front-back
+ * plane cuts through them and the limbs end up on the plane. The first plane (X) stays when its
+ * rig has at least #PLANE_SIDE_BONES_MIN side bones; else the other one is tried and wins
+ * with more; a Y plane with no limbs is dropped and the rig is plain (a posed character that is
+ * front-to-back symmetric except for its raised arm: share 0.97 for Y, 0.82 for X).
+ * Decided once per call (`plane_checked`) on the first analysis; the centre line is made again for
+ * the other plane (its voxel grid is turned about the plane's normal).
+ */
+static RigResult analyse_choosing_plane(const AnalysisInput &in,
+                                        const RigOptions &opts,
+                                        const int centre_number,
+                                        const StyleParams &style,
+                                        SharedWork &shared,
+                                        ProgressFn progress)
+{
+  RigResult R = analyse_once(in, opts, centre_number, style, shared, progress);
+  if (shared.plane_checked || !shared.plane_done || !R.finished || R.method == "PIECES") {
+    return R;
+  }
+  shared.plane_checked = true;
+  const bool both = shared.planes.size() == 2;
+  const bool y_only = shared.planes.size() == 1 &&
+                      (shared.planes[0].normal_source == PlaneNormalSource::LocalY ||
+                       shared.planes[0].normal_source == PlaneNormalSource::WorldY);
+  if (!both && !y_only) {
+    return R;
+  }
+  const int limbs = side_bone_count(R);
+  if (limbs >= PLANE_SIDE_BONES_MIN) {
+    return R;
+  }
+  /* What was made for the first plane (centre line, graph) does not hold for another. */
+  auto forget = [&](const std::optional<MirrorPlane> &plane) {
+    shared.plane = plane;
+    shared.centre_number = -1;
+    shared.centre = CentreChoice();
+    shared.graph_number = -1;
+    shared.graph = Graph();
+  };
+  const ScaledProgress quiet{progress, 0.0f, 0.0f};
+  if (both) {
+    forget(shared.planes[1]);
+    RigResult other = analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
+    if (other.finished && (side_bone_count(other) > limbs)) {
+      return other;
+    }
+    forget(shared.planes[0]);
+    return R;
+  }
+  forget(std::nullopt);
+  return analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
+}
+
   return false;
 }
 
@@ -1119,7 +1207,7 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
   if (opts.variation <= 0) {
     RigOptions o = opts;
     o.variation = 0;
-    RigResult R = analyse_once(in, o, 0, StyleParams(), shared, progress);
+    RigResult R = analyse_choosing_plane(in, o, 0, StyleParams(), shared, progress);
     store(R);
     return with_thin_ratio(std::move(R));
   }
@@ -1135,7 +1223,7 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
     RigOptions o0 = opts;
     o0.variation = 0;
     const ScaledProgress p0{progress, 0.0f, 0.3f};
-    RigResult R0 = analyse_once(in, o0, 0, StyleParams(), shared, ProgressFn(p0));
+    RigResult R0 = analyse_choosing_plane(in, o0, 0, StyleParams(), shared, ProgressFn(p0));
     if (!R0.finished || R0.method == "PIECES" || R0.bones.is_empty()) {
       return R0;
     }
@@ -1169,7 +1257,7 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
     done += CANDIDATE_SHARE[k];
     const float b = lo0 + (1.0f - lo0) * std::min(done, 1.0f);
     const ScaledProgress p{progress, a, b};
-    RigResult R = analyse_once(in, o, centre_number, style, shared, ProgressFn(p));
+    RigResult R = analyse_choosing_plane(in, o, centre_number, style, shared, ProgressFn(p));
     if (!R.finished || R.bones.is_empty() || R.method == "PIECES") {
       return R;
     }

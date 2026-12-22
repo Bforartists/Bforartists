@@ -246,11 +246,16 @@ constexpr float SYMMETRY_LOOSE = 2.1f;
  * different antlers 0.86, a snake 0.86). */
 constexpr float SYMMETRY_LOOSE_SHARE_MIN = 0.93f;
 
-std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
-                                      const SurfaceBVH &bvh,
-                                      float diag,
-                                      float tolerance,
-                                      Span<PlaneCandidate> candidates);
+/**
+ * The planes the shape is mirror symmetric about, X class first (candidates as given), then the
+ * Y class (their horizontal perpendicular, a character that faces along X). Only planes that
+ * qualify are returned (at most two); empty = a plain rig.
+ */
+Vector<MirrorPlane> find_planes(const TriMeshRef &mesh,
+                                const SurfaceBVH &bvh,
+                                float diag,
+                                float tolerance,
+                                Span<PlaneCandidate> candidates);
 
 /** Rotation about Z that turns the plane normal into +X (plane `x = d` in the frame). */
 struct Frame {
