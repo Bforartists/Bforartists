@@ -1908,12 +1908,26 @@ void name_chains(Vector<Chain> &chains, const std::string &prefix, const bool ha
 /** \name Bones
  * \{ */
 
+/**
+ * BFA - hands round 2 (review 8, design question): the stub of a branching base used to span from
+ * the ground (or the root position) to the junction of the chains, 115 of 281 stubs longer than
+ * 10 % of the size (a standing figure from the ground to the pelvis 52 %, a head without a neck
+ * through its lower half 72 %). The stub is non-deforming, so that region had no deform bone of
+ * its own. A stub longer than #ROOT_STUB_SPLIT_MIN is now a short handle at the root position
+ * (#ROOT_HANDLE_MIN to #ROOT_HANDLE_MAX of the size, the thickness of the first bone in between)
+ * and the rest of the segment is a normal deform bone, the first bone of the main chain, hanging
+ * on it. The limbs that left the junction still hang on the bone that ends there.
+ */
+constexpr float ROOT_STUB_SPLIT_MIN = 0.10f;
+constexpr float ROOT_HANDLE_MIN = 0.01f, ROOT_HANDLE_MAX = 0.05f;
+
 PieceBones make_bones(const Vector<Chain> &chains,
                       const bool root_stub,
                       const std::string &prefix,
                       const std::optional<float> ground_z,
                       const int piece_index,
-                      JointIds &joints)
+                      JointIds &joints,
+                      const float size)
 {
   PieceBones out;
   Vector<BoneSpec> &bones = out.bones;
@@ -1929,7 +1943,10 @@ PieceBones make_bones(const Vector<Chain> &chains,
     }
     return it->second;
   };
-  int stub_idx = -1;
+  /* The bone that carries the chains at the junction: the stub, or the deform bone after the
+   * handle when the stub was split. */
+  int trunk_idx = -1;
+  int name_shift = 0;
   if (root_stub) {
     const Chain &c0 = chains[0];
     const float3 p_root = c0.pts[0];
@@ -1942,21 +1959,47 @@ PieceBones make_bones(const Vector<Chain> &chains,
       const float n = math::length(d);
       head = p_root - (n > 0.0f ? d / n : float3(0, 0, 1)) * std::max(c0.rad[0], 1e-6f);
     }
-    stub_idx = 0;
+    trunk_idx = 0;
+    const float full = math::distance(head, p_root);
+    const float handle = std::clamp(c0.rad[0], ROOT_HANDLE_MIN * size, ROOT_HANDLE_MAX * size);
+    const bool split = size > 0.0f && full > ROOT_STUB_SPLIT_MIN * size && full > 2.0f * handle;
     BoneSpec b;
     b.name = prefix + "root";
     b.head = head;
-    b.tail = p_root;
+    b.tail = split ? head + (p_root - head) * (handle / full) : p_root;
     b.radius_head = b.radius_tail = c0.rad[0];
     b.weight_radius_head = c0.rad[0];
     b.parent = -1;
     b.connect = false;
     b.joint_head =
         joints.emplace(std::array<int, 4>{piece_index, 2, 0, 0}, int(joints.size())).first->second;
-    b.joint_tail = joint(0, 0);
+    b.joint_tail = split ?
+                       joints.emplace(std::array<int, 4>{piece_index, 2, 1, 0}, int(joints.size()))
+                           .first->second :
+                       joint(0, 0);
+    const float3 handle_tail = b.tail;
+    const int handle_joint = b.joint_tail;
     bones.append(std::move(b));
     out.chain.append(-1);
     out.side.append(0);
+    if (split) {
+      /* The rest of the segment: a deform bone of the main chain, connected to the handle. The
+       * bones of chain 0 are numbered after it. */
+      BoneSpec t;
+      t.name = c0.name + ".001" + (c0.side ? std::string(".") + c0.side : std::string());
+      t.head = handle_tail;
+      t.tail = p_root;
+      t.radius_head = t.radius_tail = t.weight_radius_head = c0.rad[0];
+      t.parent = 0;
+      t.connect = true;
+      t.joint_head = handle_joint;
+      t.joint_tail = joint(0, 0);
+      bones.append(std::move(t));
+      out.chain.append(0);
+      out.side.append(c0.side);
+      trunk_idx = 1;
+      name_shift = 1;
+    }
   }
   for (const int ci : chains.index_range()) {
     const Chain &ch = chains[ci];
@@ -1968,7 +2011,7 @@ PieceBones make_bones(const Vector<Chain> &chains,
        * Every rig now gets a root bone of its own that carries no part of the shape (see
        * #ensure_root_bone in the pipeline), so the body bones are always named after their chain.
        */
-      std::snprintf(num, sizeof(num), ".%03d", k + 1);
+      std::snprintf(num, sizeof(num), ".%03d", k + 1 + (ci == 0 ? name_shift : 0));
       name = ch.name + num + (ch.side ? std::string(".") + ch.side : std::string());
       if (ci == 0 && k == nb - 1 && ch.head_last) {
         name = prefix + "head";
@@ -1982,7 +2025,7 @@ PieceBones make_bones(const Vector<Chain> &chains,
       bool conn;
       if (k == 0) {
         if (ci == 0) {
-          par = root_stub ? stub_idx : -1;
+          par = root_stub ? trunk_idx : -1;
           conn = root_stub;
         }
         else {
@@ -2007,8 +2050,8 @@ PieceBones make_bones(const Vector<Chain> &chains,
               /* The bones next to the attach joint e: the one ending there and the one starting
                * there; the nearer one to the limb's first joint carries the limb. */
               Vector<int> cand;
-              if (e == 0 && ch.parent == 0 && stub_idx >= 0) {
-                cand.append(stub_idx); /* the stub bone ends at the root joint */
+              if (e == 0 && ch.parent == 0 && trunk_idx >= 0) {
+                cand.append(trunk_idx); /* the stub bone ends at the root joint */
               }
               for (const int kk : {e - 1, e}) {
                 if (0 <= kk && kk < npb) {
@@ -2049,7 +2092,7 @@ PieceBones make_bones(const Vector<Chain> &chains,
             conn = true;
           }
           else {
-            par = root_stub ? stub_idx : -1;
+            par = root_stub ? trunk_idx : -1;
             conn = root_stub;
           }
         }

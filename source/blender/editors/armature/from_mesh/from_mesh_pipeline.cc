@@ -901,7 +901,8 @@ static RigResult analyse_once(const AnalysisInput &in,
                                opts.root == RootMode::Lowest ? std::optional<float>(zmin) :
                                                                std::nullopt,
                                oi,
-                               joints);
+                               joints,
+                               diag);
     /* BFA - smart parts (#7373): hands are read from the surface and replace the bones beyond the
      * wrist; the rest of the rig stays as the chains made it. */
     if (opts.recognize_parts) {

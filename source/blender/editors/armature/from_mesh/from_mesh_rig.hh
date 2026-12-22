@@ -405,12 +405,15 @@ struct PieceBones {
   Vector<char> part;
 };
 
-PieceBones make_bones(const Vector<Chain> &chains,
-                      bool root_stub,
-                      const std::string &prefix,
-                      std::optional<float> ground_z,
-                      int piece_index,
-                      JointIds &joints);
+PieceBones make_bones(
+    const Vector<Chain> &chains,
+    bool root_stub,
+    const std::string &prefix,
+    std::optional<float> ground_z,
+    int piece_index,
+    JointIds &joints,
+    /* BFA - hands round 2: box diagonal of the shape (0 = never split the stub). */
+    float size = 0.0f);
 
 std::string letters(int i);
 
