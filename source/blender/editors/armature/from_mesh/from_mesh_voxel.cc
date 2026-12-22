@@ -43,6 +43,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <bit>
 #include <cmath>
 #include <limits>
@@ -352,34 +353,38 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
       int removed = 0;
       for (const Vector<int> &members : classes) {
         /* Asked when the class is its turn: a deletion of an earlier class of this pass has made
-         * its neighbours dirty, and they are tested in this pass as they always were. */
-        Vector<int> sel;
-        for (const int i : members) {
-          if (dirty[pf[i]]) {
-            sel.append(i);
-          }
-        }
-        if (sel.is_empty()) {
-          continue;
-        }
-        Vector<uint8_t> dele(sel.size(), 0);
-        threading::parallel_for(sel.index_range(), 512, [&](const IndexRange range) {
+         * its neighbours dirty, and they are tested in this pass as they always were. BFA - review
+         * 8: the flag is read and cleared inside the parallel loop (the members of a class are
+         * different cells, never neighbours) and the neighbours of the deleted voxels are marked
+         * in parallel. With a serial filter and serial marking Shape Blob on the test pig took
+         * 1.9 s instead of 1.1 s without the flags. */
+        Vector<uint8_t> dele(members.size(), 0);
+        threading::parallel_for(members.index_range(), 512, [&](const IndexRange range) {
           for (const int k : range) {
-            dele[k] = is_deletable(tl.pattern(pc[sel[k]]));
-          }
-        });
-        for (const int k : sel.index_range()) {
-          dirty[pf[sel[k]]] = 0;
-        }
-        for (const int k : sel.index_range()) {
-          if (dele[k]) {
-            tl.occ[pf[sel[k]]] = 0;
-            removed++;
-            for (const int3 &offset : nt.offs) {
-              dirty[tl.flat(pc[sel[k]] + offset)] = 1;
+            const int64_t f = pf[members[k]];
+            if (dirty[f]) {
+              dirty[f] = 0;
+              dele[k] = is_deletable(tl.pattern(pc[members[k]]));
             }
           }
+        });
+        Vector<int> deleted;
+        for (const int k : members.index_range()) {
+          if (dele[k]) {
+            tl.occ[pf[members[k]]] = 0;
+            deleted.append(members[k]);
+          }
         }
+        removed += int(deleted.size());
+        /* Two deleted voxels can share a neighbour, hence the atomic store (of the same value). */
+        threading::parallel_for(deleted.index_range(), 1024, [&](const IndexRange range) {
+          for (const int k : range) {
+            for (const int3 &offset : nt.offs) {
+              std::atomic_ref(dirty[tl.flat(pc[deleted[k]] + offset)])
+                  .store(1, std::memory_order_relaxed);
+            }
+          }
+        });
       }
       int out = 0;
       for (const int i : pc.index_range()) {
