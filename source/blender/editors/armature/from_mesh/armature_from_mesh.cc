@@ -481,11 +481,28 @@ static bool merged_heat_weights(Object &mesh_ob,
     }
   }
   if (ok) {
+    /* BFA - review 8: only the groups of the deform bones are written, as Blender's own parenting
+     * does. Copying the whole vertex wiped the weights of the user's own groups (a mask, the pin
+     * group of a cloth, locked groups) on every object that took this path, and Remove could not
+     * bring them back. The group lists are copies, so an index means the same group in both. */
+    Vector<int> bone_group_indices;
+    for (bDeformGroup *group : groups) {
+      bone_group_indices.append(BLI_findindex(&temp_mesh->vertex_group_names, group));
+    }
     MutableSpan<MDeformVert> dverts = mesh.deform_verts_for_write();
     const Span<MDeformVert> solved = temp_mesh->deform_verts();
     for (const int i : IndexRange(mesh.verts_num)) {
-      BKE_defvert_copy(&dverts[i],
-                       &solved[gathered.source_to_analysis[source_first + i] - analysis_first]);
+      MDeformVert &dvert = dverts[i];
+      for (const int index : bone_group_indices) {
+        if (MDeformWeight *weight = BKE_defvert_find_index(&dvert, index)) {
+          BKE_defvert_remove_group(&dvert, weight);
+        }
+      }
+      const MDeformVert &source =
+          solved[gathered.source_to_analysis[source_first + i] - analysis_first];
+      for (int k = 0; k < source.totweight; k++) {
+        BKE_defvert_ensure_index(&dvert, source.dw[k].def_nr)->weight = source.dw[k].weight;
+      }
     }
     DEG_id_tag_update(&mesh.id, ID_RECALC_GEOMETRY);
   }
