@@ -1015,7 +1015,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.mesh = {gathered.positions, gathered.tris};
   input.object_offsets = gathered.object_offsets;
   input.object_names = names;
-  input.shells_before = gathered.cleanup.shells_before;
+  input.patches_merged = gathered.cleanup.shells_before - gathered.cleanup.shells_after;
   const float3x3 reference_rotation = object_rotation(reference->object_to_world());
   input.single_object = meshes.size() == 1;
   if (input.single_object) {

@@ -574,15 +574,15 @@ struct AssemblyRig {
 /**
  * Is the mesh an assembly (3 or more closed shells that touch, as one connected group)? `forced`
  * accepts any number of shells and open ones. Returns false when it is not.
- * BFA - `patches_before_merge`: the surface pieces the selection had before the cleanup merge (0 =
- * not asked, only Auto asks). A model that had many and whose parts are blocks, not sticks, is an
+ * BFA - `patches_merged`: the surface pieces the cleanup merged away along split seams (0 = not
+ * asked, only Auto asks). A model that lost many and whose parts are blocks, not sticks, is an
  * organic body made of a few touching shells and not an assembly (see the rule in the .cc).
  */
 bool detect_assembly(const TriMeshRef &mesh,
                      float diagonal,
                      bool forced,
                      Assembly &r_assembly,
-                     int patches_before_merge = 0);
+                     int patches_merged = 0);
 
 /** One bone per shell, joints at the contacts, the shell that stands on the ground is the root. */
 AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &assembly, float diagonal);

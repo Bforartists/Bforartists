@@ -555,13 +555,12 @@ static RigResult analyse_once(const AnalysisInput &in,
   if (opts.shape == Shape::Auto || opts.shape == Shape::Pieces) {
     t0 = now_seconds();
     Assembly as;
-    /* BFA - Auto knows how many surface pieces the selection had before the cleanup merged them
-     * (see #detect_assembly). */
+    /* BFA - Auto knows how many surface pieces the cleanup merged away (see #detect_assembly). */
     if (detect_assembly(mesh,
                         diag,
                         opts.shape == Shape::Pieces,
                         as,
-                        opts.shape == Shape::Auto ? in.shells_before : 0))
+                        opts.shape == Shape::Auto ? in.patches_merged : 0))
     {
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
       for (const int i : rig.bones.index_range()) {
@@ -1365,7 +1364,7 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
     BodyMesh body;
     if (extract_body_mesh(main_mesh, diag, body) &&
         !detect_assembly(
-            main_mesh, diag, false, whole, opts.shape == Shape::Auto ? in.shells_before : 0))
+            main_mesh, diag, false, whole, opts.shape == Shape::Auto ? in.patches_merged : 0))
     {
       AnalysisInput in_body = in;
       in_body.mesh = TriMeshRef{body.positions, body.tris};

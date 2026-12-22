@@ -90,11 +90,13 @@ struct AnalysisInput {
   bool has_cursor = false;
   float3 cursor = float3(0.0f);
   /**
-   * BFA - surface pieces (shells) of the selection before the cleanup merged split seams. A game
-   * model of a few touching shells has hundreds of them before the merge (every face of a quad
-   * modelled wolf is one), a real assembly of rigid parts has about as many as it has parts.
+   * BFA - surface pieces (shells) the cleanup merged away along split seams (pieces before the
+   * merge minus pieces after it). A game model of a few touching shells loses hundreds (every face
+   * of a quad modelled wolf was one), a real assembly of rigid parts loses none however many parts
+   * it has. Review 8: the count before the merge also counted those parts, so a robot of 50
+   * separate boxes was taken for a body.
    */
-  int shells_before = 0;
+  int patches_merged = 0;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).

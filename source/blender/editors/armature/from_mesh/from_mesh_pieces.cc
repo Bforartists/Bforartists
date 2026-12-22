@@ -54,10 +54,11 @@ namespace {
 constexpr int MIN_SHELLS = 3;
 constexpr int MAX_SHELLS = 40;
 /**
- * BFA - review 7: more surface pieces than this before the cleanup merge (the same number as the
- * most shells an assembly may have after it) mark a game model; see #detect_assembly.
+ * BFA - review 7: more surface pieces than this merged away by the cleanup (the same number as the
+ * most shells an assembly may have) mark a game model; see #detect_assembly. The animals of the
+ * test sets lose 85 to 258, the desk lamp 16.
  */
-constexpr int ORGANIC_PATCHES_BEFORE_MERGE = 40;
+constexpr int ORGANIC_PATCHES_MERGED = 40;
 /** Median "longest side over the other two" of the parts of an assembly of sticks. */
 constexpr float STICK_ELONGATION = 4.0f;
 /** Of the size of the shape (box diagonal). */
@@ -767,7 +768,7 @@ bool detect_assembly(const TriMeshRef &mesh,
                      const float diagonal,
                      const bool forced,
                      Assembly &r_assembly,
-                     const int patches_before_merge)
+                     const int patches_merged)
 {
   Assembly &as = r_assembly;
   as = Assembly();
@@ -782,13 +783,15 @@ bool detect_assembly(const TriMeshRef &mesh,
   /* BFA - review 7: a game model of a few touching shells (a low-poly pig: body, four legs, head,
    * ears) comes out of the merge as a handful of blocks that only touch, which is also what a
    * chair is, and Auto made rigid pieces of it (8 to 12 bones, no spine, no neck). Such models
-   * have hundreds of surface pieces before the merge (every quad of the test pigs is one); a
-   * mechanical assembly modelled in one piece per part has about as many pieces as parts. The
-   * parts of furniture are sticks (legs, rails), the parts of an animal are stubby blocks, so
+   * have hundreds of surface pieces that the merge joins (every quad of the test pigs is one); a
+   * mechanical assembly modelled in one piece per part loses none, however many parts it has
+   * (review 8: counting the pieces before the merge made a robot of 50 separate boxes a body).
+   * The parts of furniture are sticks (legs, rails), the parts of an animal are stubby blocks, so
    * sticks keep the assembly (see #parts_are_sticks). Measured on the 281 test units: G5 hits
    * 141 to 153 of 454, nothing else changed; the test pig, sheep, dogs, wolf, chicks and goblin
-   * get a centre line, both chairs stay pieces. */
-  if (!forced && patches_before_merge > ORGANIC_PATCHES_BEFORE_MERGE &&
+   * get a centre line, both chairs stay pieces. Not told apart: a hard-surface assembly exported
+   * flat shaded (every face split) whose parts are blocks, such as a robot of boxes. */
+  if (!forced && patches_merged > ORGANIC_PATCHES_MERGED &&
       !parts_are_sticks(mesh, as.face_label, labels))
   {
     return false;
