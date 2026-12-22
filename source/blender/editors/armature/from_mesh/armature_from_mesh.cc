@@ -1653,10 +1653,19 @@ static void make_bone_names_fit(MutableSpan<BoneSpec> bones)
 /**
  * The self-check of the weights of separate pieces: a bone whose piece has vertices must carry a
  * weight on some mesh. One that does not is a bug (it was the long name bug), and is counted so
- * that the run says so instead of "done".
+ * that the run says so instead of "done". BFA - review 12: only the pieces of \a direct objects
+ * count, those whose vertices took the bone of their piece one by one. Others have no such
+ * promise and are not bugs: the copies of an Array or Mirror modifier (the original vertices
+ * follow the nearest bone), a second object that shares the data, Smooth weights.
  */
-static int piece_bones_without_weights(Span<Object *> meshes, const RigResult &rig)
+static int piece_bones_without_weights(Span<Object *> meshes,
+                                       const RigResult &rig,
+                                       const GatheredMesh &gathered,
+                                       const Span<bool> direct)
 {
+  if (!direct.contains(true)) {
+    return 0;
+  }
   Set<std::string> weighted;
   for (Object *ob : meshes) {
     const Mesh &mesh = *id_cast<const Mesh *>(ob->data);
@@ -1677,9 +1686,17 @@ static int piece_bones_without_weights(Span<Object *> meshes, const RigResult &r
     }
   }
   Vector<bool> has_vertices(rig.bones.size(), false);
-  for (const int b : rig.vertex_bone) {
-    if (b >= 0 && b < rig.bones.size()) {
-      has_vertices[b] = true;
+  for (const int object_index : direct.index_range()) {
+    if (!direct[object_index]) {
+      continue;
+    }
+    for (const int source : IndexRange::from_begin_end(gathered.source_offsets[object_index],
+                                                       gathered.source_offsets[object_index + 1]))
+    {
+      const int b = rig.vertex_bone[gathered.source_to_analysis[source]];
+      if (b >= 0 && b < rig.bones.size()) {
+        has_vertices[b] = true;
+      }
     }
   }
   int missing = 0;
@@ -2523,6 +2540,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   }
   Set<const Mesh *> weighted_data;
+  /* The objects whose pieces got the weight of their own bone directly (see the self-check). */
+  Vector<bool> direct_pieces(meshes.size(), false);
   /* What Remove needs when the rig is gone (see the block "Left-overs"): the name of the modifier
    * and, with weights, the groups the tool made. Every group named like a deform bone is the
    * tool's: the run was refused above when the user had one. */
@@ -2585,6 +2604,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       const int n_eval = gathered.source_offsets[object_index + 1] - first;
       VertexWeights w;
       if (n_eval == mesh.verts_num && !rig.vertex_bone.is_empty()) {
+        direct_pieces[object_index] = true;
         w.bone = Array<int4>(mesh.verts_num, int4(-1));
         w.weight = Array<float4>(mesh.verts_num, float4(0.0f));
         /* BFA - a part that Max Bones took away hands its vertices to its parent; when that is
@@ -2689,9 +2709,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   /* BFA - self-check (hardening): a bone of separate pieces whose piece has vertices must carry a
    * weight. Not "done" when it does not. */
-  const int missing_weights = (weight_mode != WeightMode::None && rig.method == "PIECES") ?
-                                  piece_bones_without_weights(meshes, rig) :
-                                  0;
+  const int missing_weights = piece_bones_without_weights(meshes, rig, gathered, direct_pieces);
   cursor.update(1.0f);
 
   /* Selection: the armature alone, active. */
