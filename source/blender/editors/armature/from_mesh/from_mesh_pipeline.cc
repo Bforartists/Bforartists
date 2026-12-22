@@ -1523,8 +1523,9 @@ static RigResult analyse_rig_fallback(const AnalysisInput &in,
  *
  * Placement: the same rule as the stub of a branching base. With Root = Lowest Point and the first
  * body bone well above the ground, a short bone stands on the ground under its head (the handle
- * of the rig, not touching the body); else it ends at the head of the first body bone and runs
- * back along that bone, so it never overlaps it. Length: the thickness of the first body bone,
+ * of the rig, not touching the body); else, and always for a recognized lone hand, it ends at the
+ * head of the first body bone and runs back along that bone, so it never overlaps it. Length: the
+ * thickness of the first body bone,
  * between #ROOT_LENGTH_MIN and #ROOT_LENGTH_MAX of the size of the shape. It lies on the mirror
  * plane when the rig is symmetric, because the head of the first body bone does.
  *
@@ -1555,7 +1556,16 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
   root.no_deform = true;
   root.parent = -1;
   root.connect = false;
-  const bool standing = opts.root == RootMode::Lowest && first.head.z - lo.z > 2.0f * length;
+  /* BFA - review 8: a hand that is the whole selection does not stand on anything. On the ground
+   * under the head of its forearm the root stood beside or below the fingers, up to 0.84 of the
+   * size away from the hand (hands that hang or lie on their side); at the cut end of the forearm
+   * it is where the arm would join. */
+  bool lone_hand = false;
+  for (const RecognizedHand &hand : R.hands) {
+    lone_hand |= hand.separate;
+  }
+  const bool standing = opts.root == RootMode::Lowest && !lone_hand &&
+                        first.head.z - lo.z > 2.0f * length;
   if (standing) {
     root.head = float3(first.head.x, first.head.y, lo.z);
     root.tail = root.head + float3(0.0f, 0.0f, length);
