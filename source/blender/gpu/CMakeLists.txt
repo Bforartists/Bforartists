@@ -556,6 +556,8 @@ set(GLSL_SRC
   shaders/gpu_shader_sequencer_scope.bsl.hh
   shaders/gpu_shader_sequencer_widget.bsl.hh
   shaders/gpu_shader_sequencer_zebra.bsl.hh
+  # BFA - Puppet highlight shader, see editors/armature/puppet_highlight.cc (#7368)
+  shaders/gpu_shader_puppet_highlight.bsl.hh
 
   shaders/gpu_shader_codegen_lib.glsl
 

@@ -104852,3 +104852,68 @@ msgstr "Перебудувати маріонетку"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "Заново вимірює елементи керування рига. Використовуйте, якщо підсвітка виглядить неправильно після зміни рига"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "Відображення маріонетки"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "Як виглядає підсвічування маріонетки (показується у спливному вікні Накладень)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "Стиль підсвічування"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "Як виглядає підсвічування частини під вказівником"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "Градієнт: сильніший там, де елемент керування більше рухає шкіру"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "Чіткий"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "Той самий градієнт із щільнішим закругленим краєм і контуром (налаштовується Чіткістю)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "Чіткість"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "Чіткий стиль: наскільки щільний край підсвічування (0 = як М'який, 1 = майже жорсткий, але гладкий край)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "Сила підсвічування"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "Підсвічувати секції"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "Зафарбовує частину тіла під вказівником, згасаючи до країв"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "Сила відтінку"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "Наскільки сильно малюється відтінок частини тіла"
+
+# BFA - machine translated, please review
+msgid "Bone Colors"
+msgstr "Кольори кісток"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgstr "Підсвічувати елемент керування кольором його кістки замість кольору рівня від синього до помаранчевого. Кістки з типовим кольором зберігають колір рівня"

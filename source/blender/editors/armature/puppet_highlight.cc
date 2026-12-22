@@ -40,10 +40,17 @@
  * computed again in the draw callback when Level or the scan changed, so the header slider and
  * Ctrl+wheel need no mouse move.
  *
- * Not in this part (HOOKs below): Crisp and the outline (needs a shader), the overlay settings,
- * the mode bubble.
+ * Part 2b-2 "Look" (#7368): the tint is drawn by its own shader (`gpu_shader_puppet_highlight`,
+ * the only change in the gpu module) and the look is a display setting of the tool, see
+ * #PuppetDisplay: Soft (the gradient) or Crisp (a firmer patch with an outline), Highlight
+ * opacity, Tightness, section tint and bone colours. The GPU buffers hold only position and raw
+ * weight, so a change of any of these settings rebuilds nothing, it is a handful of push constants
+ * per draw.
+ *
+ * Not in this part (HOOKs below): the mode bubble, Show Control and the nearby controls.
  */
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -56,14 +63,21 @@
 #include "BLI_math_vector.hh"
 #include "BLI_set.hh"
 #include "BLI_time.hh"
+#include "BLI_utildefines.hh"
 
+#include "DNA_armature_types.h"
 #include "DNA_mesh_types.h"
 #include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
+#include "DNA_theme_types.h" /* BFA - UI_SCALE_FAC, the outline width (#7368) */
+#include "DNA_userdef_types.h"
 #include "DNA_view3d_types.h"
 #include "DNA_windowmanager_types.h"
 
+#include "ANIM_bonecolor.hh" /* BFA - "Bone Colors" display setting (#7368) */
+
+#include "BKE_action.hh"
 #include "BKE_context.hh"
 #include "BKE_global.hh"
 #include "BKE_object.hh"
@@ -80,6 +94,7 @@
 #include "GPU_batch.hh"
 #include "GPU_index_buffer.hh"
 #include "GPU_matrix.hh"
+#include "GPU_shader.hh"
 #include "GPU_state.hh"
 #include "GPU_vertex_buffer.hh"
 #include "GPU_vertex_format.hh"
@@ -100,9 +115,8 @@ namespace blender {
 
 /** Peak opacity of the hovered body section (spec section 8, "Body section tint"). */
 static constexpr float PUPPET_TINT_OPACITY = 0.55f;
-/** Soft falloff exponent: alpha = weight ^ 1.2 (spec section 8, "Skin highlight"). */
-static constexpr float PUPPET_SOFT_EXPONENT = 1.2f;
-/** Triangles with no corner above this weight are not drawn. */
+/** Triangles with no corner above this weight are not drawn. The Soft exponent (1.2) lives in the
+ * shader, `gpu_shader_puppet_highlight.bsl.hh`. */
 static constexpr float PUPPET_DRAW_MIN_WEIGHT = 0.02f;
 /**
  * The tint is lifted towards the camera by this share of the size of the mesh (the prototype
@@ -111,6 +125,17 @@ static constexpr float PUPPET_DRAW_MIN_WEIGHT = 0.02f;
  * views and for a scaled object.
  */
 static constexpr float PUPPET_LIFT_RATIO = 8.0e-4f;
+/**
+ * The prototype's "Tint strength" default. The body section tint peaks at #PUPPET_TINT_OPACITY at
+ * this strength and scales with the setting (the prototype's own mapping from strength to peak is
+ * not documented, so the default is pinned to the opacity the spec lists).
+ */
+static constexpr float PUPPET_TINT_STRENGTH_DEFAULT = 0.6f;
+/**
+ * Half width of the Crisp outline in pixels at UI scale 1. The prototype used 0.75 (a line 1.5 px
+ * wide); "a bit crisper" (user, #7368) makes it 1.0.
+ */
+static constexpr float PUPPET_OUTLINE_HALF_WIDTH = 1.0f;
 /** Peak opacity of a scanned control (face area, finger): the prototype's `SKIN_ALPHA`. */
 static constexpr float PUPPET_CONTROL_OPACITY = 0.34f;
 /** Peak opacity of the dimmed context (the hand around a lit finger). */
@@ -124,11 +149,13 @@ static constexpr float PUPPET_CONTEXT_OPACITY = 0.20f;
  * One cache entry per mesh object of the hovered rig and per layer (the dimmed context is layer 0,
  * the main tint layer 1), in two parts with different lifetimes:
  *
- * - "Shape" (colour VBO + index buffer): colour alpha = the weight of the layer, and the triangles
- *   that carry any weight of it. Rebuilt only when the layer, the skin table, the scan, the
- *   colour or the mesh topology size (vertex and triangle count) change. This is the expensive
- *   part (a pow and a weight lookup per vertex). Invariant: a topology edit that keeps both counts
- *   and the weights is not possible while posing, so the counts are enough here.
+ * - "Shape" (weight VBO + index buffer): the raw weight (0..1) of the layer per vertex, and the
+ *   triangles that carry any weight of it. Rebuilt only when the layer, the skin table, the scan
+ * or the mesh topology size (vertex and triangle count) change. Colour, opacity, style and
+ *   tightness are NOT in the key (#7368, part 2b-2): they are push constants of the shader, so
+ *   Soft and Crisp share these buffers and a display setting rebuilds nothing. Invariant: a
+ *   topology edit that keeps both counts and the weights is not possible while posing, so the
+ *   counts are enough here.
  * - "Positions" (position VBO + the batch that joins the three buffers): refreshed with a plain
  *   copy when the geometry stamp (#PuppetMeshStamp) says the object was re-evaluated, which is
  *   every pose change. The old code compared all positions every frame.
@@ -145,11 +172,9 @@ struct PuppetDrawMesh {
   PuppetLayer layer;
   uint64_t skin_version = 0;
   uint64_t scan_version = 0;
-  float3 color = float3(0.0f);
-  float opacity = 0.0f;
   int verts_num = 0;
   int tris_num = 0;
-  gpu::VertBuf *color_vbo = nullptr;
+  gpu::VertBuf *weight_vbo = nullptr;
   gpu::IndexBuf *ibo = nullptr;
 
   /* Positions key. */
@@ -158,7 +183,7 @@ struct PuppetDrawMesh {
   /** Bounding box of the positions in object space (for the lift). */
   float3 local_lo = float3(0.0f);
   float3 local_hi = float3(0.0f);
-  /** Owns the position VBO; uses `color_vbo` and `ibo` without owning them. */
+  /** Owns the position VBO; uses `weight_vbo` and `ibo` without owning them. */
   gpu::Batch *batch = nullptr;
 };
 
@@ -184,9 +209,9 @@ static void draw_mesh_free_batch(PuppetDrawMesh &dm)
 static void draw_mesh_free(PuppetDrawMesh &dm)
 {
   draw_mesh_free_batch(dm);
-  if (dm.color_vbo) {
-    GPU_vertbuf_discard(dm.color_vbo);
-    dm.color_vbo = nullptr;
+  if (dm.weight_vbo) {
+    GPU_vertbuf_discard(dm.weight_vbo);
+    dm.weight_vbo = nullptr;
   }
   if (dm.ibo) {
     GPU_indexbuf_discard(dm.ibo);
@@ -234,38 +259,32 @@ static void layer_weights(const PuppetLayer &layer,
   }
 }
 
-/** Colour VBO and index buffer for `layer` (the "shape"). */
+/** Weight VBO and index buffer for `layer` (the "shape"). */
 static void draw_mesh_build_shape(PuppetDrawMesh &dm,
                                   const PuppetRigMesh &rm,
                                   const PuppetSkin &skin,
                                   const PuppetSkinMesh &sm,
                                   const PuppetControls *controls,
-                                  const PuppetLayer &layer,
-                                  const float3 &color,
-                                  const float opacity)
+                                  const PuppetLayer &layer)
 {
   draw_mesh_free(dm);
   const int verts_num = rm.mesh_eval->verts_num;
 
   static GPUVertFormat format = {};
-  static uint col_id;
+  static uint weight_id;
   if (format.attr_len == 0) {
-    col_id = GPU_vertformat_attr_add(&format, "color", gpu::VertAttrType::SFLOAT_32_32_32_32);
+    weight_id = GPU_vertformat_attr_add(&format, "weight", gpu::VertAttrType::SFLOAT_32);
   }
 
-  /* Alpha per vertex = weight of the layer, shaped by the Soft curve. */
+  /* The raw weight per vertex: the shader shapes it (Soft or Crisp). */
   Array<float> weights;
   layer_weights(layer, skin, sm, controls, weights);
-  Array<float> alpha(verts_num, 0.0f);
-  for (const int v : IndexRange(verts_num)) {
-    const float w = weights[v];
-    alpha[v] = (w > 0.0f) ? std::pow(std::min(w, 1.0f), PUPPET_SOFT_EXPONENT) * opacity : 0.0f;
-  }
 
-  dm.color_vbo = GPU_vertbuf_create_with_format(format);
-  GPU_vertbuf_data_alloc(*dm.color_vbo, verts_num);
+  dm.weight_vbo = GPU_vertbuf_create_with_format(format);
+  GPU_vertbuf_data_alloc(*dm.weight_vbo, verts_num);
   for (const int v : IndexRange(verts_num)) {
-    GPU_vertbuf_attr_set(dm.color_vbo, col_id, v, float4(color.x, color.y, color.z, alpha[v]));
+    const float w = std::min(weights[v], 1.0f);
+    GPU_vertbuf_attr_set(dm.weight_vbo, weight_id, v, &w);
   }
 
   /* Triangles that carry weight of the layer. */
@@ -273,10 +292,11 @@ static void draw_mesh_build_shape(PuppetDrawMesh &dm,
   const Span<int> corner_verts = rm.mesh_eval->corner_verts();
   GPUIndexBufBuilder builder;
   GPU_indexbuf_init(&builder, GPU_PRIM_TRIS, uint(tris.size()), uint(verts_num));
-  const float min_alpha = std::pow(PUPPET_DRAW_MIN_WEIGHT, PUPPET_SOFT_EXPONENT) * opacity;
   for (const int3 &t : tris) {
     const int a = corner_verts[t.x], b = corner_verts[t.y], c = corner_verts[t.z];
-    if (alpha[a] > min_alpha || alpha[b] > min_alpha || alpha[c] > min_alpha) {
+    if (weights[a] > PUPPET_DRAW_MIN_WEIGHT || weights[b] > PUPPET_DRAW_MIN_WEIGHT ||
+        weights[c] > PUPPET_DRAW_MIN_WEIGHT)
+    {
       GPU_indexbuf_add_tri_verts(&builder, a, b, c);
     }
   }
@@ -284,8 +304,6 @@ static void draw_mesh_build_shape(PuppetDrawMesh &dm,
 
   dm.has_shape = true;
   dm.layer = layer;
-  dm.color = color;
-  dm.opacity = opacity;
   dm.verts_num = verts_num;
   dm.tris_num = int(tris.size());
 }
@@ -305,8 +323,9 @@ static void draw_mesh_build_positions(PuppetDrawMesh &dm, const PuppetRigMesh &r
   pos_vbo->data<float3>().copy_from(positions);
 
   dm.batch = GPU_batch_create_ex(GPU_PRIM_TRIS, pos_vbo, dm.ibo, GPU_BATCH_OWNS_VBO);
-  GPU_batch_vertbuf_add(dm.batch, dm.color_vbo, false);
-  GPU_batch_program_set_builtin(dm.batch, GPU_SHADER_3D_SMOOTH_COLOR);
+  GPU_batch_vertbuf_add(dm.batch, dm.weight_vbo, false);
+  /* BFA - own shader for Soft and Crisp (#7368), see gpu_shader_puppet_highlight.bsl.hh. */
+  GPU_batch_program_set_builtin(dm.batch, GPU_SHADER_PUPPET_HIGHLIGHT);
 
   float3 lo(FLT_MAX), hi(-FLT_MAX);
   for (const float3 &p : positions) {
@@ -404,27 +423,114 @@ static bool puppet_hover_update_part(const bContext *C, const bool write_auto)
   return !puppet_part_equal(before, hover.part);
 }
 
+/**
+ * The Crisp curve of the prototype (`look.py`, `style_params`) from the Tightness `t`: `k` is the
+ * share of the smoothstep in the curve, `lo` and `hi` its thresholds around a weight of 0.5. Soft
+ * sends k = 0 and the thresholds 0 and 1 (never equal, see the shader).
+ */
+static void puppet_style_curve(const PuppetDisplay &display, float &r_k, float &r_lo, float &r_hi)
+{
+  if (!display.crisp) {
+    r_k = 0.0f;
+    r_lo = 0.0f;
+    r_hi = 1.0f;
+    return;
+  }
+  const float t = std::clamp(display.tightness, 0.0f, 1.0f);
+  const float half_width = std::max(0.03f, 0.5f * std::pow(1.0f - t, 0.55f));
+  r_k = std::min(1.0f, t * 5.0f);
+  r_lo = 0.5f - half_width;
+  r_hi = 0.5f + half_width;
+}
+
+/**
+ * The colour of a scanned control from its bone, for the display setting "Bone Colors": the pose
+ * bone's own colour set, else the bone's, in its "selected" tone (the prototype's `bone_color`).
+ * False for a bone with the default colour or no such bone: the caller keeps the level colour.
+ */
+static bool puppet_bone_color(const Object *ob_arm, const std::string &bone, float3 &r_color)
+{
+  const bPoseChannel *pchan = BKE_pose_channel_find_name(ob_arm->pose, bone.c_str());
+  const Bone *bone_data = pchan ? pchan->bone_get(*ob_arm) : nullptr;
+  if (pchan == nullptr || bone_data == nullptr) {
+    return false;
+  }
+  const ThemeWireColor *wire = animrig::ANIM_bonecolor_posebone_get(
+                                   bke::PChanBoneConst(pchan, bone_data))
+                                   .effective_color();
+  if (wire == nullptr) {
+    return false;
+  }
+  r_color = float3(wire->select[0], wire->select[1], wire->select[2]) / 255.0f;
+  return true;
+}
+
 /** Draw one layer of the part (depth pass, then the tint) for every mesh of the rig. */
 static void puppet_draw_layer(PuppetDrawData *dd,
                               const int layer_index,
                               const PuppetLayer &layer,
                               const PuppetSkin &skin,
                               const PuppetControls *controls,
+                              const Object *ob_arm,
+                              const PuppetDisplay &display,
                               Span<PuppetRigMesh> meshes,
                               const float4x4 &view_mat,
                               const float3 &theme_color,
                               Set<uint64_t> &seen)
 {
+  /* Colour, peak opacity and the strength of the Crisp outline of this layer. The outline follows
+   * the fill: a face or finger patch has a full line (the prototype's `line=None`), a body section
+   * the tint strength, the dimmed hand its own dimming. */
   float3 color = theme_color;
-  float opacity = PUPPET_TINT_OPACITY;
+  float peak = display.tint_strength * (PUPPET_TINT_OPACITY / PUPPET_TINT_STRENGTH_DEFAULT);
+  float line_factor = display.tint_strength;
   if (layer.dimmed) {
     /* Blue-grey: the hand around a lit finger. */
     color = float3(0.55f, 0.62f, 0.78f);
-    opacity = PUPPET_CONTEXT_OPACITY;
+    peak = PUPPET_CONTEXT_OPACITY;
+    line_factor = PUPPET_CONTEXT_OPACITY / PUPPET_CONTROL_OPACITY;
   }
   else if (layer.use_level_color) {
     color = layer.level_color;
-    opacity = PUPPET_CONTROL_OPACITY;
+    peak = PUPPET_CONTROL_OPACITY;
+    line_factor = 1.0f;
+    float3 bone_color;
+    if (display.bone_colors && layer.kind == PuppetLayer::Kind::Control && controls != nullptr &&
+        layer.control >= 0 && layer.control < controls->names.size() &&
+        puppet_bone_color(ob_arm, controls->names[layer.control], bone_color))
+    {
+      color = bone_color;
+    }
+  }
+  const float gain = peak * display.opacity;
+  float k, lo, hi;
+  puppet_style_curve(display, k, lo, hi);
+  /* The outline's half width in pixels: UI_SCALE_FAC already includes the pixel size (HiDPI). */
+  const float line_px = display.crisp ? PUPPET_OUTLINE_HALF_WIDTH * UI_SCALE_FAC : 0.0f;
+  const float line_alpha = std::min(1.0f, display.opacity * line_factor);
+  if (puppet_debug_enabled()) {
+    /* For tests only (env var BFA_PUPPET_DEBUG): what is sent to the shader, once per change. */
+    static float last[2][10] = {};
+    const float now[10] = {
+        color.x, color.y, color.z, gain, k, lo, hi, line_px, line_alpha, float(display.crisp)};
+    if (std::memcmp(last[layer_index & 1], now, sizeof(now)) != 0) {
+      std::memcpy(last[layer_index & 1], now, sizeof(now));
+      std::printf(
+          "PUPPET_DRAW|layer=%d|rgb=%.5f,%.5f,%.5f|gain=%.4f|k=%.3f|lo=%.3f|hi=%.3f|line_px=%.2f|"
+          "line_alpha=%.3f|crisp=%d\n",
+          layer_index,
+          color.x,
+          color.y,
+          color.z,
+          gain,
+          k,
+          lo,
+          hi,
+          line_px,
+          line_alpha,
+          display.crisp ? 1 : 0);
+      std::fflush(stdout);
+    }
   }
   for (const PuppetRigMesh &rm : meshes) {
     const PuppetSkinMesh *sm = nullptr;
@@ -444,10 +550,10 @@ static void puppet_draw_layer(PuppetDrawData *dd,
     const int tris_num = int(rm.mesh_eval->corner_tris().size());
     const uint64_t scan_version = controls ? controls->version : 0;
     if (!dm.has_shape || dm.layer != layer || dm.skin_version != skin.version ||
-        dm.scan_version != scan_version || dm.color != color || dm.opacity != opacity ||
-        dm.verts_num != sm->verts_num || dm.tris_num != tris_num)
+        dm.scan_version != scan_version || dm.verts_num != sm->verts_num ||
+        dm.tris_num != tris_num)
     {
-      draw_mesh_build_shape(dm, rm, skin, *sm, controls, layer, color, opacity);
+      draw_mesh_build_shape(dm, rm, skin, *sm, controls, layer);
       dm.skin_version = skin.version;
       dm.scan_version = scan_version;
     }
@@ -464,6 +570,17 @@ static void puppet_draw_layer(PuppetDrawData *dd,
     lift[3][2] = PUPPET_LIFT_RATIO * draw_mesh_world_size(dm, obmat);
     GPU_matrix_push();
     GPU_matrix_set((lift * view_mat * obmat).ptr());
+
+    /* The look: push constants only, set while the shader is bound (the model-view-projection
+     * matrix goes with the bind). They stay for both passes below. */
+    GPU_shader_bind(dm.batch->shader);
+    GPU_batch_uniform_4f(dm.batch, "color", color.x, color.y, color.z, 1.0f);
+    GPU_batch_uniform_1f(dm.batch, "gain", gain);
+    GPU_batch_uniform_1f(dm.batch, "k", k);
+    GPU_batch_uniform_1f(dm.batch, "lo", lo);
+    GPU_batch_uniform_1f(dm.batch, "hi", hi);
+    GPU_batch_uniform_1f(dm.batch, "line_px", line_px);
+    GPU_batch_uniform_1f(dm.batch, "line_alpha", line_alpha);
 
     /* Pass 1, depth only: so the tint of a part that overlaps itself is painted once, by the
      * front-most skin. It passes against the real surface because it is lifted in front of it. */
@@ -526,8 +643,33 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
   /* The mouse left this region for another one without a hover change here (see the known limit
    * in the file header): a redraw for any other reason clears the tint. Compared, never used. */
   const bScreen *screen = CTX_wm_screen(C);
-  if (screen == nullptr || screen->active_region != region) {
+  if (screen == nullptr) {
     return;
+  }
+  if (screen->active_region != region) {
+    /* BFA - the header of this view and the popups opened from it are not "another editor"
+     * (#7368): the Overlays popover that holds the display settings opens from the header (its
+     * region is a temporary one while it is open), and the highlight has to stay visible while a
+     * setting is changed, or the change cannot be seen. The hover itself stays the last one over
+     * the body (nothing updates it from there). */
+    const ARegion *active = screen->active_region;
+    const ScrArea *area = CTX_wm_area(C);
+    const bool own_ui = active != nullptr && area != nullptr &&
+                        ELEM(active->regiontype, RGN_TYPE_HEADER, RGN_TYPE_TOOL_HEADER) &&
+                        BLI_findindex(&area->regionbase, active) != -1;
+    const bool popup = active != nullptr && active->regiontype == RGN_TYPE_TEMPORARY;
+    if (puppet_debug_enabled()) {
+      static int last_type = -2;
+      const int type = active ? int(active->regiontype) : -1;
+      if (type != last_type) {
+        last_type = type;
+        std::printf("PUPPET_ACTIVE_REGION|type=%d|own_ui=%d|popup=%d\n", type, own_ui, popup);
+        std::fflush(stdout);
+      }
+    }
+    if (!own_ui && !popup) {
+      return;
+    }
   }
   /* Only while the mode is Pose Mode and the hovered armature is still the active one. */
   Object *ob_arm = puppet_active_pose_armature(C);
@@ -564,11 +706,24 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
   float4x4 view_mat;
   GPU_matrix_model_view_get(view_mat.ptr());
 
+  /* The display settings of the tool (Soft or Crisp, Highlight, ...), read every draw: they are a
+   * few IDProperty lookups and make a change show at once. */
+  PuppetDisplay display;
+  puppet_tool_display_get(C, display);
+
   Set<uint64_t> seen;
   if (part.context.kind != PuppetLayer::Kind::None) {
-    puppet_draw_layer(dd, 0, part.context, *skin, controls, meshes, view_mat, color, seen);
+    puppet_draw_layer(
+        dd, 0, part.context, *skin, controls, ob_arm, display, meshes, view_mat, color, seen);
   }
-  puppet_draw_layer(dd, 1, part.main, *skin, controls, meshes, view_mat, color, seen);
+  /* "Highlight sections" off: a body section (not a scanned control or a finger) is not tinted.
+   * The buffers of the layer are dropped below like any layer that is not drawn. */
+  const bool is_section = part.main.kind == PuppetLayer::Kind::Sections &&
+                          !part.main.use_level_color && !part.main.dimmed;
+  if (display.highlight_sections || !is_section) {
+    puppet_draw_layer(
+        dd, 1, part.main, *skin, controls, ob_arm, display, meshes, view_mat, color, seen);
+  }
 
   /* Forget the meshes and layers that are not drawn any more (deleted, hidden, other rig, the hand
    * context that went away): they would keep their GPU buffers until the group dies. */
@@ -583,8 +738,7 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
     dd->meshes.remove(key);
   }
 
-  /* HOOK (part 2b): Crisp look and outline (fragment shader), Highlight opacity from the
-   * overlay settings, fades in and out. */
+  /* HOOK (part 2b): fades in and out (needs a redraw timer, see the build indicator part). */
   /* HOOK (part 2b): the mode bubble in the navigation gizmo row. */
   /* HOOK (slice 3): pins (red-orange), locks (blue) and the drag colour (theme "object active")
    * for the section that is being dragged. */
@@ -708,6 +862,18 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
   ARegion *region = CTX_wm_region(C);
   if (ob_arm == nullptr || region == nullptr) {
     puppet_hover_set(C, region, 0, nullptr);
+    return -1;
+  }
+  /* BFA - a popup over this region (the Overlays popover with the display settings) still sends
+   * the mouse moves here, but the active region of the screen stays the header it opened from
+   * (#7368): that is not the mouse over the body. Keep the last hover, or the highlight would go
+   * out the moment the pointer enters the popover and the setting could not be seen. Only a
+   * region that is not a main region counts: another 3D view's region (two views, Quad View) is
+   * the normal case of the mouse arriving from there and must update the hover as before. */
+  if (const bScreen *screen = CTX_wm_screen(C);
+      screen && screen->active_region && screen->active_region != region &&
+      screen->active_region->regiontype != RGN_TYPE_WINDOW)
+  {
     return -1;
   }
 

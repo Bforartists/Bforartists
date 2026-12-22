@@ -117,6 +117,9 @@ static const char *builtin_shader_create_info_name(GPUBuiltinShader shader)
       return "gpu_shader_sequencer_scope_resolve";
     case GPU_SHADER_SEQUENCER_ZEBRA:
       return "gpu_shader_sequencer_zebra";
+    /* BFA - Puppet highlight shader, see editors/armature/puppet_highlight.cc (#7368) */
+    case GPU_SHADER_PUPPET_HIGHLIGHT:
+      return "gpu_shader_puppet_highlight";
 
     case GPU_SHADER_2D_UPDATE_MIPMAPS_UNORM_8:
       return "gpu_shader_2D_update_mipmaps_unorm_8";

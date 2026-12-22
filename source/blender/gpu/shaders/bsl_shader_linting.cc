@@ -20,6 +20,8 @@
 #include "gpu_shader_sequencer_scope.bsl.hh"                 /* IWYU pragma: export */
 #include "gpu_shader_sequencer_widget.bsl.hh"                /* IWYU pragma: export */
 #include "gpu_shader_sequencer_zebra.bsl.hh"                 /* IWYU pragma: export */
+/* BFA - Puppet highlight shader, see editors/armature/puppet_highlight.cc (#7368) */
+#include "gpu_shader_puppet_highlight.bsl.hh"                /* IWYU pragma: export */
 #include "gpu_shader_simple.bsl.hh"                          /* IWYU pragma: export */
 #include "gpu_shader_text.bsl.hh"                            /* IWYU pragma: export */
 #include "gpu_shader_update_mipmaps.bsl.hh"                  /* IWYU pragma: export */

@@ -136,6 +136,8 @@ void ED_operatortypes_armature()
   WM_operatortype_append(POSE_OT_puppet_level); /* BFA - Puppet Level step on Ctrl+wheel (#7368) */
   WM_operatortype_append(POSE_OT_puppet_scan_stop); /* BFA - Esc stops Building Puppet (#7368) */
   WM_operatortype_append(POSE_OT_puppet_rebuild);   /* BFA - Rebuild Puppet (#7368) */
+  /* BFA - holder of the Puppet display settings, drawn in the Overlays popover (#7368). */
+  WM_operatortype_append(POSE_OT_puppet_display);
 }
 
 void ED_operatormacros_armature()

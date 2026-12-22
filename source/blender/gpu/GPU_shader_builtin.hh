@@ -94,6 +94,8 @@ enum GPUBuiltinShader {
   GPU_SHADER_SEQUENCER_SCOPE_RESOLVE,
   /** Draw sequencer zebra pattern (overexposed regions). */
   GPU_SHADER_SEQUENCER_ZEBRA,
+  /* BFA - Puppet highlight shader, see editors/armature/puppet_highlight.cc (#7368) */
+  GPU_SHADER_PUPPET_HIGHLIGHT,
 
   /** Compute shaders to generate mipmaps. */
   GPU_SHADER_2D_UPDATE_MIPMAPS_UNORM_8,

@@ -210,6 +210,35 @@ bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level);
 /** Write Level and Auto back to the tool settings (the header shows them). */
 void puppet_tool_level_set(const bContext *C, int level, bool automatic);
 
+/**
+ * The display settings of the Puppet tool (part 2b-2, #7368): how the highlight looks. They are
+ * the properties of the hidden operator `pose.puppet_display`, kept in the tool of the workspace
+ * (so per workspace, saved in the file, no DNA), drawn in the Overlays popover. The defaults are
+ * the prototype's, except for Tightness (0.8, "a bit crisper"). Never rename or drop a property of
+ * the operator, they are stored in files.
+ */
+struct PuppetDisplay {
+  /** Highlight style: false = Soft (the gradient), true = Crisp (firm patch with an outline). */
+  bool crisp = false;
+  /** Crisp only: how firm the edge is, 0..1. */
+  float tightness = 0.8f;
+  /** "Highlight": strength of the whole highlight, 0..2. */
+  float opacity = 1.0f;
+  /** "Highlight sections": tint the body section under the pointer. */
+  bool highlight_sections = true;
+  /** "Tint strength" of that section tint, 0..1. */
+  float tint_strength = 0.6f;
+  /** "Bone Colors": a control is lit in its bone's colour instead of the level colour. */
+  bool bone_colors = false;
+};
+
+/**
+ * The display settings of the tool of the active area. Fills the defaults and returns false when
+ * Puppet is not the tool or nothing was stored yet (it never creates the stored group, so merely
+ * drawing does not change the file).
+ */
+bool puppet_tool_display_get(const bContext *C, PuppetDisplay &r_display);
+
 /** The share (0..1) of position `pos` in a list of `count`, as the header shows it. */
 float puppet_level_share(int pos, int count);
 

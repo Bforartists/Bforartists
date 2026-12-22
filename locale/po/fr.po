@@ -183732,3 +183732,64 @@ msgstr "Reconstruire la marionnette"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "Mesure de nouveau les contrôles du rig. À utiliser quand la surbrillance semble incorrecte après une modification du rig"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "Affichage de la marionnette"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "Aspect de la surbrillance de la marionnette (affiché dans la fenêtre Surimpressions)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "Style de surbrillance"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "Aspect de la surbrillance de la partie sous le pointeur"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "Un dégradé : plus fort là où le contrôle déplace davantage la peau"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "Net"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "Le même dégradé avec un bord plus ferme et arrondi et un contour (réglé avec Netteté)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "Netteté"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "Style net : fermeté du bord de la surbrillance (0 = comme Doux, 1 = un bord presque dur mais lisse)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "Intensité de la surbrillance"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "Surligner les sections"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "Teinte la partie du corps sous le pointeur, en s'estompant sur ses bords"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "Intensité de la teinte"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "Intensité avec laquelle la teinte d'une partie du corps est dessinée"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgstr "Éclaire un contrôle de la couleur de son os au lieu de la couleur de niveau du bleu à l'orange. Les os à la couleur par défaut gardent la couleur de niveau"

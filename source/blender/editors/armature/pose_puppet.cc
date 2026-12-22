@@ -340,6 +340,138 @@ void pose_puppet_tool_settings_store(bContext *C, wmOperator *op)
 /** \} */
 
 /* -------------------------------------------------------------------- */
+/** \name Display Settings (part 2b-2, #7368)
+ *
+ * How the highlight looks (Soft or Crisp, Highlight opacity, ...) is stored as the properties of a
+ * second, hidden operator type held in the tool of the workspace, next to `pose.puppet`: the same
+ * mechanism as the tool settings (saved in the file, per workspace and mode, no DNA, no change to
+ * the overlay data), and the Overlays popover draws them (`space_puppet.py`, #7368). It is a
+ * property holder only: its poll never passes, so it cannot be run or appear in any menu. Why not
+ * more properties on `pose.puppet`: keymap items and the operator the solver reads (slice 3) would
+ * carry settings that are not theirs.
+ * \{ */
+
+enum ePuppetHighlightStyle {
+  PUPPET_STYLE_SOFT = 0,
+  PUPPET_STYLE_CRISP = 1,
+};
+
+static const EnumPropertyItem prop_puppet_style_items[] = {
+    {PUPPET_STYLE_SOFT,
+     "SOFT",
+     0,
+     "Soft",
+     "A gradient: stronger where the control moves the skin more"},
+    {PUPPET_STYLE_CRISP,
+     "CRISP",
+     0,
+     "Crisp",
+     "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"},
+};
+
+/** The highlight is drawn in every 3D view, so a change redraws them all. */
+static void pose_puppet_display_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA * /*ptr*/)
+{
+  WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+}
+
+static bool pose_puppet_display_poll(bContext * /*C*/)
+{
+  /* A property holder, never run. */
+  return false;
+}
+
+void POSE_OT_puppet_display(wmOperatorType *ot)
+{
+  /* Identifiers. */
+  ot->name = "Puppet Display";
+  ot->idname = "POSE_OT_puppet_display";
+  ot->description = "How the Puppet highlight looks (shown in the Overlays popover)";
+
+  /* Callbacks. */
+  ot->poll = pose_puppet_display_poll;
+
+  /* Flags. Holds settings only. */
+  ot->flag = OPTYPE_INTERNAL;
+
+  /* Properties: the display settings. Names and defaults are the prototype's, see
+   * #PuppetDisplay. They are stored in files: never rename or renumber. */
+  rna::StructBuilder srna = ot->srna;
+
+  srna.add_enum("highlight_style")
+      .label("Highlight Style")
+      .description("How the highlight of the part under the pointer looks")
+      .items(prop_puppet_style_items)
+      .default_value(PUPPET_STYLE_SOFT)
+      .update(pose_puppet_display_update);
+
+  srna.add_float("highlight_tightness", PROP_FACTOR)
+      .label("Tightness")
+      .description(
+          "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an "
+          "almost hard but smooth edge)")
+      .range(0.0f, 1.0f)
+      .default_value(0.8f)
+      .update(pose_puppet_display_update);
+
+  srna.add_float("highlight_opacity")
+      .label("Highlight")
+      .description("Strength of the highlight")
+      .range(0.0f, 2.0f)
+      .default_value(1.0f)
+      .update(pose_puppet_display_update);
+
+  srna.add_bool("highlight_sections")
+      .label("Highlight Sections")
+      .description("Tint the part of the body under the pointer, fading at its borders")
+      .default_value(true)
+      .update(pose_puppet_display_update);
+
+  srna.add_float("tint_strength", PROP_FACTOR)
+      .label("Tint Strength")
+      .description("How strong the tint of a body part is drawn")
+      .range(0.0f, 1.0f)
+      .default_value(0.6f)
+      .update(pose_puppet_display_update);
+
+  srna.add_bool("bone_colors")
+      .label("Bone Colors")
+      .description(
+          "Light a control in its bone's own colour instead of the blue to orange level "
+          "colour. Bones with the default colour keep the level colour")
+      .default_value(false)
+      .update(pose_puppet_display_update);
+}
+
+bool puppet_tool_display_get(const bContext *C, PuppetDisplay &r_display)
+{
+  r_display = PuppetDisplay();
+  bToolRef *tref = WM_toolsystem_ref_from_context(C);
+  if (tref == nullptr || !STREQ(tref->idname, "builtin.puppet")) {
+    return false;
+  }
+  wmOperatorType *ot = WM_operatortype_find("POSE_OT_puppet_display", false);
+  if (ot == nullptr) {
+    return false;
+  }
+  /* "get", not "ensure": drawing must not create the stored group (the file would differ after a
+   * mere hover). Nothing stored means the defaults, which the struct holds. */
+  PointerRNA ptr;
+  if (!WM_toolsystem_ref_properties_get_from_operator(tref, ot, &ptr)) {
+    return false;
+  }
+  r_display.crisp = RNA_enum_get(&ptr, "highlight_style") == PUPPET_STYLE_CRISP;
+  r_display.tightness = RNA_float_get(&ptr, "highlight_tightness");
+  r_display.opacity = RNA_float_get(&ptr, "highlight_opacity");
+  r_display.highlight_sections = RNA_boolean_get(&ptr, "highlight_sections");
+  r_display.tint_strength = RNA_float_get(&ptr, "tint_strength");
+  r_display.bone_colors = RNA_boolean_get(&ptr, "bone_colors");
+  return true;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Level Access and Step (part 2b-1, #7368)
  * \{ */
 

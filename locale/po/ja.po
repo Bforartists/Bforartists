@@ -186048,3 +186048,64 @@ msgstr "パペットを再構築"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "リグのコントロールをもう一度測定します。リグを変更した後でハイライトがおかしいときに使います"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "パペット表示"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "パペットのハイライトの見た目 (オーバーレイポップオーバーに表示)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "ハイライトスタイル"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "ポインターの下の部分のハイライトの見た目"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "グラデーション: コントロールがスキンをより大きく動かす所ほど強くなります"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "クリスプ"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "同じグラデーションで、より硬く丸い縁とアウトラインが付きます (タイトネスで設定)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "タイトネス"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "クリスプスタイル: ハイライトの縁の硬さ (0 = ソフトと同じ、1 = ほぼ硬いが滑らかな縁)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "ハイライトの強さ"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "セクションをハイライト"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "ポインターの下の体の部分に色を付け、境界に向かってフェードします"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "色付けの強さ"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "体の部分の色付けを描く強さ"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgstr "レベルカラー (青からオレンジ) の代わりに、コントロールをそのボーンの色で光らせます。デフォルト色のボーンはレベルカラーのままです"

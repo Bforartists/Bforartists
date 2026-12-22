@@ -128,6 +128,64 @@ def draw_header_options(context, layout):
     return True
 
 
+def puppet_display_props(context):
+    """The display settings of the Puppet tool (the properties of the hidden operator `pose.puppet_display`, stored with
+    the tool of the workspace like the tool settings), or None when another tool is active."""
+    from bl_ui.space_toolsystem_common import ToolSelectPanelHelper
+
+    if not puppet_tool_active(context):
+        return None
+    return ToolSelectPanelHelper.tool_active_from_context(context).operator_properties("pose.puppet_display")
+
+
+def draw_overlay_options(context, layout, display_all=True):
+    """The "Puppet" block at the end of the Bones section of the Overlays popover (hooked in `VIEW3D_PT_overlay_bones`):
+    how the highlight of the Puppet tool looks. Only while the Puppet tool is active. Same look as the rest of that
+    section: two columns, checkboxes float left of their text, labels on the left and values on the right, children
+    indented and hidden under an off parent, greyed with the overlays."""
+    props = puppet_display_props(context)
+    if props is None:
+        return
+
+    col = layout.column()
+    col.active = display_all
+    col.separator()
+    col.label(text="Puppet")
+
+    def value_row(label, indent=0):
+        # A label on the left, the value on the right (an indent of 1 is the size of the checkbox's).
+        split = col.split(factor=0.5)
+        left = split.row(align=True)
+        for _ in range(2 + 2 * indent):
+            left.separator()
+        left.alignment = 'LEFT'
+        left.label(text=label)
+        return split.row(align=True)
+
+    def check_row(prop, indent=0):
+        # The checkbox floats left of its text; the right column stays free for the child's value.
+        split = col.split(factor=0.5)
+        row = split.row(align=True)
+        for _ in range(2 + 2 * indent):
+            row.separator()
+        row.prop(props, prop)
+        return split.row(align=True)
+
+    value_row("Highlight").prop(props, "highlight_opacity", text="", slider=True)
+
+    value_row("Style").prop(props, "highlight_style", expand=True)
+    if props.highlight_style == 'CRISP':
+        value_row("Tightness", indent=1).prop(props, "highlight_tightness", text="", slider=True)
+
+    check_row("highlight_sections")
+    if props.highlight_sections:
+        value_row("Tint Strength", indent=1).prop(props, "tint_strength", text="", slider=True)
+
+    check_row("bone_colors")
+
+    # HOOK (part 2b-4): Hide Rig Bones, Show Control and Nearby Controls with Radius go here.
+
+
 class VIEW3D_PT_puppet_options(Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'HEADER'

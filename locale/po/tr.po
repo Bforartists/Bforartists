@@ -138013,3 +138013,64 @@ msgstr "Kuklayı Yeniden Oluştur"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "Rig'in kontrollerini yeniden ölçer. Rig'i değiştirdikten sonra vurgu yanlış görünüyorsa kullanın"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "Kukla Görünümü"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "Kukla vurgusunun nasıl göründüğü (Kaplamalar açılır penceresinde gösterilir)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "Vurgu Stili"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "İşaretçinin altındaki parçanın vurgusunun nasıl göründüğü"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "Bir geçiş: denetimin deriyi daha çok oynattığı yerde daha güçlü"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "Keskin"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "Aynı geçiş, daha sert yuvarlak bir kenar ve bir dış çizgiyle (Keskinlik ile ayarlanır)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "Keskinlik"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "Keskin stil: vurgu kenarının ne kadar sert olduğu (0 = Yumuşak gibi, 1 = neredeyse sert ama pürüzsüz bir kenar)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "Vurgunun gücü"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "Bölümleri Vurgula"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "İşaretçinin altındaki vücut parçasını boyar, kenarlarında solar"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "Ton Gücü"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "Bir vücut parçasının tonunun ne kadar güçlü çizildiği"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgstr "Bir denetimi maviden turuncuya seviye rengi yerine kemiğinin rengiyle aydınlat. Varsayılan renkli kemikler seviye rengini korur"

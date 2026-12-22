@@ -85994,3 +85994,68 @@ msgstr "Ricostruisci la marionetta"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "Misura di nuovo i controlli del rig. Da usare quando l'evidenziazione sembra sbagliata dopo aver modificato il rig"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "Visualizzazione del burattino"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "Aspetto dell'evidenziazione del burattino (mostrata nel popover Overlay)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "Stile di evidenziazione"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "Aspetto dell'evidenziazione della parte sotto il puntatore"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "Una sfumatura: più forte dove il controllo muove di più la pelle"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "Netto"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "La stessa sfumatura con un bordo più deciso e arrotondato e un contorno (si regola con Nitidezza)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "Nitidezza"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "Stile netto: quanto è deciso il bordo dell'evidenziazione (0 = come Morbido, 1 = un bordo quasi duro ma liscio)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "Intensità dell'evidenziazione"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "Evidenzia sezioni"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "Colora la parte del corpo sotto il puntatore, sfumando ai bordi"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "Intensità della tinta"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "Quanto è forte la tinta di una parte del corpo"
+
+# BFA - machine translated, please review
+msgid "Bone Colors"
+msgstr "Colori delle ossa"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgstr "Illumina un controllo con il colore del suo osso invece del colore di livello dal blu all'arancione. Le ossa con il colore predefinito mantengono il colore di livello"
