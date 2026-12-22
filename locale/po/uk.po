@@ -104938,16 +104938,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Арматуру із сітки скасовано"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed on %d object(s); Smooth weights used there"
-msgstr "Автоматичні вагомості не вдалися для %d об'єкт(ів); там використано згладжені вагомості"
-
-# BFA - machine translated, please review
 msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "На вибраних сітках немає арматури з «Арматури із сітки»"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
-msgstr "Арматура із сітки: %d кісток, %.1f с. %s. %s"
 
 # BFA - machine translated, please review
 msgid "Built as separate rigid pieces"
@@ -105024,10 +105016,6 @@ msgid "Smooth weights were used for this heavy mesh"
 msgstr "Для цієї важкої сітки використано згладжені ваги"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
-msgstr "Арматура із сітки: %d кісток, %.1f с. %s. %s. %s"
-
-# BFA - machine translated, please review
 msgid "Built from the volume (Blob) because the center line found nothing"
 msgstr "Побудовано з об'єму (Blob), оскільки центральна лінія нічого не знайшла"
 
@@ -105042,3 +105030,83 @@ msgstr "Побудовано як окремі жорсткі частини, о
 # BFA - machine translated, please review
 msgid "One bone along the longest direction because no center line was found"
 msgstr "Одна кістка вздовж найдовшого напрямку, оскільки центральну лінію не знайдено"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "Розпізнавати частини"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
+msgstr "Розпізнає частини, наприклад кисті, і будує їх за простим шаблоном (долоня, пальці та великий палець). Що не розпізнано, залишається простим результатом"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: bones: %d, %.1f s. %s"
+msgstr "Арматура із сітки: кісток: %d, %.1f с. %s"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "Форма: Кінцівки та листи"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "Форма: Брила"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "Форма: Окремі частини"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "Розпізнано: одна кисть (пальців: %d, великий палець)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "Розпізнано: дві кисті (пальців: %d, великий палець)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "Розпізнано кистей: %d (пальців: %d, великий палець)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "Розпізнано: одна кисть-рукавиця (великий палець)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "Розпізнано: дві кисті-рукавиці (великий палець)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "Розпізнано кистей-рукавиць: %d (великий палець)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "Об'єднано розрізнених шматків: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "Малих окремих частин, що йдуть за тілом: %d"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the volume (Blob)"
+msgstr "Окремих частин не знайдено, побудовано з об'єму (Брила)"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
+msgstr "Окремих частин не знайдено, побудовано із центральної лінії (Кінцівки та листи)"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to separate rigid pieces"
+msgstr "Змінені параметри не діють на окремі жорсткі частини"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to a recognized hand"
+msgstr "Змінені параметри не діють на розпізнану кисть"
+
+# BFA - machine translated, please review
+msgid "No clearly different rig was found for this Variation, the closest one is shown"
+msgstr "Для цієї варіації не знайдено помітно відмінного рига, показано найближчий"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed, Smooth used (objects: %d)"
+msgstr "Автоматичні ваги не вдалися, використано Згладження (об'єктів: %d)"

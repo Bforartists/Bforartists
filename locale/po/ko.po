@@ -168649,16 +168649,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "메시에서 아마츄어가 취소되었습니다"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed on %d object(s); Smooth weights used there"
-msgstr "오브젝트 %d개에서 자동 가중치가 실패했습니다. 그곳에는 스무스 가중치를 사용했습니다"
-
-# BFA - machine translated, please review
 msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "선택한 메시에 메시에서 아마츄어로 만든 아마츄어가 없습니다"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
-msgstr "메시에서 아마츄어: 뼈대 %d개, %.1f초. %s. %s"
 
 # BFA - machine translated, please review
 msgid "Built as separate rigid pieces"
@@ -168735,10 +168727,6 @@ msgid "Smooth weights were used for this heavy mesh"
 msgstr "이 무거운 메쉬에는 스무스 웨이트를 사용했습니다"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
-msgstr "메시에서 아마츄어: 뼈대 %d개, %.1f초. %s. %s. %s"
-
-# BFA - machine translated, please review
 msgid "Built from the volume (Blob) because the center line found nothing"
 msgstr "중심선에서 아무것도 찾지 못해 볼륨(블롭)으로 만들었습니다"
 
@@ -168753,3 +168741,83 @@ msgstr "중심선을 찾지 못해 분리된 강체 조각으로 만들었습니
 # BFA - machine translated, please review
 msgid "One bone along the longest direction because no center line was found"
 msgstr "중심선을 찾지 못해 가장 긴 방향으로 뼈대 하나를 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "부분 인식"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
+msgstr "손과 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지)으로 만듭니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: bones: %d, %.1f s. %s"
+msgstr "메시에서 아마츄어: 뼈대: %d개, %.1f초. %s"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "셰이프: 팔다리와 시트"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "셰이프: 덩어리"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "셰이프: 분리된 조각"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "인식됨: 손 한 개 (손가락: %d, 엄지)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "인식됨: 손 두 개 (손가락: %d, 엄지)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "인식된 손: %d (손가락: %d, 엄지)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "인식됨: 벙어리장갑형 손 한 개 (엄지)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "인식됨: 벙어리장갑형 손 두 개 (엄지)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "인식된 벙어리장갑형 손: %d (엄지)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "병합된 분리 패치: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "몸을 따르는 작은 분리 부분: %d"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the volume (Blob)"
+msgstr "분리된 조각을 찾지 못해 볼륨으로 만들었습니다 (덩어리)"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
+msgstr "분리된 조각을 찾지 못해 중심선으로 만들었습니다 (팔다리와 시트)"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to separate rigid pieces"
+msgstr "변경한 옵션은 분리된 단단한 조각에 적용되지 않습니다"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to a recognized hand"
+msgstr "변경한 옵션은 인식된 손에 적용되지 않습니다"
+
+# BFA - machine translated, please review
+msgid "No clearly different rig was found for this Variation, the closest one is shown"
+msgstr "이 변형에서는 뚜렷이 다른 리그를 찾지 못했습니다. 가장 가까운 것을 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed, Smooth used (objects: %d)"
+msgstr "자동화 웨이트 실패, 스무스 사용 (오브젝트: %d)"
