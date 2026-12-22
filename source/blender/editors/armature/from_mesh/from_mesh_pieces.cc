@@ -122,6 +122,35 @@ constexpr int MEMBRANE_MIN_TOUCHES = 2;
 constexpr float SKIN_TOUCH_DIST = 0.005f;
 constexpr float MEMBRANE_TOUCH_SHARE = 0.02f;
 
+/**
+ * BFA - cleanup (#7373): small shells that sit on a much larger one follow its bones (buttons,
+ * eyes, teeth, hair tufts, armour plates, straps, pockets), so they get no centre line of their
+ * own (after the merge of split seams one test character still had 64 to 98 loose shells and
+ * each got a chain: a king 75 -> 240 bones, a blocky robot 60 -> 130). Measured quantities only:
+ * - #SMALL_AREA_SHARE: a shell is small when its surface area is at most this share of the
+ *   area of the largest shell. Shells of comparable size (the parts of a robot, a head, a tail,
+ *   wings, a sword, a hat) are never small and stay in the analysis.
+ * - it must sit on a large shell: its vertices (at most #SMALL_SAMPLES evenly spaced ones) come
+ *   as near as #SMALL_NEAR_DIAG of the size of the shape, or half its own size
+ *   (#SMALL_NEAR_SELF), to the surface of the shells that are not small, or at least
+ *   #SMALL_INSIDE_SHARE of them lie inside it. A floating piece far from everything stays.
+ * - it must lie on the surface and not stick out of it: its vertices outside the large shell
+ *   come no farther than #SMALL_MAX_REACH of the size of the shape from it. Measured on the 1,438
+ *   shells this rule set aside in the 195 test units: reach median 0.012, 90 % below 0.028 of the
+ *   size (buttons, eyes, teeth, plates). The legs, wings and feet of low-poly animals are separate
+ *   small shells that touch the body too, but they are what the rig is for: without this rule a
+ *   pigeon went from 37 to 1 bone and a sports car lost its wheels (53 to 16 bones).
+ * - #SMALL_ROUNDS: a pupil sits on an eye that sits on a face: the shells found in one round
+ *   count as large ground in the next.
+ */
+constexpr float SMALL_AREA_SHARE = 0.05f;
+constexpr float SMALL_NEAR_DIAG = 0.005f;
+constexpr float SMALL_NEAR_SELF = 0.5f;
+constexpr float SMALL_MAX_REACH = 0.04f;
+constexpr int SMALL_SAMPLES = 48;
+constexpr float SMALL_INSIDE_SHARE = 0.5f;
+constexpr int SMALL_ROUNDS = 2;
+
 /** Groups of labels connected by pairs, biggest first (ties keep the order of the first label). */
 static Vector<Vector<int>> components(Span<int> labels, Span<int2> pairs)
 {
@@ -504,6 +533,7 @@ bool extract_body_mesh(const TriMeshRef &mesh, const float diagonal, BodyMesh &r
         if (remap[t[k]] < 0) {
           remap[t[k]] = r_body.positions.size();
           r_body.positions.append(mesh.positions[t[k]]);
+          r_body.source.append(t[k]);
         }
         t[k] = remap[t[k]];
       }
@@ -512,6 +542,177 @@ bool extract_body_mesh(const TriMeshRef &mesh, const float diagonal, BodyMesh &r
   }
   r_body.skin_shells = skin_count;
   return true;
+}
+
+bool extract_small_shells(const TriMeshRef &mesh,
+                          const float diagonal,
+                          BodyMesh &r_body,
+                          Vector<SetAsideShell> &r_set_aside)
+{
+  r_body = BodyMesh();
+  r_set_aside.clear();
+  const Vector<int> face_label = face_shells(mesh);
+  Vector<int> labels(face_label.as_span());
+  std::sort(labels.begin(), labels.end());
+  labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
+  const int n = labels.size();
+  if (n < 2) {
+    return false;
+  }
+  auto index_of = [&](const int l) {
+    return int(std::lower_bound(labels.begin(), labels.end(), l) - labels.begin());
+  };
+  Vector<double> area(n, 0.0);
+  Vector<Vector<int>> tris_of(n);
+  Vector<int> shell_of_vertex(mesh.positions.size(), -1);
+  for (const int f : mesh.tris.index_range()) {
+    const int l = index_of(face_label[f]);
+    const int3 &t = mesh.tris[f];
+    tris_of[l].append(f);
+    area[l] += 0.5 *
+               double(math::length(math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                               mesh.positions[t[2]] - mesh.positions[t[0]])));
+    for (int k = 0; k < 3; k++) {
+      shell_of_vertex[t[k]] = l;
+    }
+  }
+  int largest = 0;
+  for (int l = 1; l < n; l++) {
+    if (area[l] > area[largest]) {
+      largest = l;
+    }
+  }
+  Vector<Vector<int>> verts_of(n);
+  for (const int v : shell_of_vertex.index_range()) {
+    if (shell_of_vertex[v] >= 0) {
+      verts_of[shell_of_vertex[v]].append(v);
+    }
+  }
+  /* small[l]: left out. ground[l]: counts as large ground for the test. */
+  Vector<bool> small(n, false);
+  Vector<float> distance(n, 0.0f);
+  Vector<float> reach_of(n, 0.0f);
+  Vector<int> candidates;
+  for (int l = 0; l < n; l++) {
+    if (l != largest && area[l] <= double(SMALL_AREA_SHARE) * area[largest]) {
+      candidates.append(l);
+    }
+  }
+  if (candidates.is_empty()) {
+    return false;
+  }
+  for (int round = 0; round < SMALL_ROUNDS && !candidates.is_empty(); round++) {
+    Vector<int> ground_tris;
+    for (int l = 0; l < n; l++) {
+      if (!small[l] && std::find(candidates.begin(), candidates.end(), l) == candidates.end()) {
+        ground_tris.extend(tris_of[l]);
+      }
+    }
+    if (round > 0) {
+      for (int l = 0; l < n; l++) {
+        if (small[l]) {
+          ground_tris.extend(tris_of[l]);
+        }
+      }
+    }
+    if (ground_tris.is_empty()) {
+      break;
+    }
+    const SurfaceBVH bvh(mesh.positions, mesh.tris, ground_tris);
+    Vector<char> accepted(candidates.size(), 0);
+    Vector<float> nearest(candidates.size(), 0.0f);
+    Vector<float> reached(candidates.size(), 0.0f);
+    threading::parallel_for(candidates.index_range(), 8, [&](const IndexRange range) {
+      for (const int c : range) {
+        const Vector<int> &verts = verts_of[candidates[c]];
+        if (verts.is_empty()) {
+          continue;
+        }
+        float3 lo = mesh.positions[verts[0]], hi = lo;
+        for (const int v : verts) {
+          lo = math::min(lo, mesh.positions[v]);
+          hi = math::max(hi, mesh.positions[v]);
+        }
+        const float extent = math::distance(lo, hi);
+        const int stride = std::max(1, int(verts.size()) / SMALL_SAMPLES);
+        int count = 0, inside = 0;
+        float dmin = std::numeric_limits<float>::max(), reach = 0.0f;
+        for (int i = 0; i < verts.size(); i += stride) {
+          const float3 &q = mesh.positions[verts[i]];
+          const SurfaceBVH::Nearest hit = bvh.nearest(q);
+          if (hit.tri < 0) {
+            continue;
+          }
+          count++;
+          dmin = std::min(dmin, hit.distance);
+          const int3 &t = mesh.tris[hit.tri];
+          const float3 normal = math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                            mesh.positions[t[2]] - mesh.positions[t[0]]);
+          if (math::dot(q - hit.point, normal) < 0.0f) {
+            inside++;
+          }
+          else {
+            reach = std::max(reach, hit.distance);
+          }
+        }
+        nearest[c] = dmin;
+        reached[c] = reach;
+        accepted[c] = count > 0 && reach <= SMALL_MAX_REACH * diagonal &&
+                      (dmin <= std::max(SMALL_NEAR_DIAG * diagonal, SMALL_NEAR_SELF * extent) ||
+                       float(inside) >= SMALL_INSIDE_SHARE * float(count));
+      }
+    });
+    Vector<int> rest;
+    bool any = false;
+    for (const int c : candidates.index_range()) {
+      if (accepted[c]) {
+        small[candidates[c]] = true;
+        distance[candidates[c]] = nearest[c];
+        reach_of[candidates[c]] = reached[c];
+        any = true;
+      }
+      else {
+        rest.append(candidates[c]);
+      }
+    }
+    candidates = std::move(rest);
+    if (!any) {
+      break;
+    }
+  }
+  Vector<int> remap(mesh.positions.size(), -1);
+  for (const int l : IndexRange(n)) {
+    if (small[l]) {
+      float3 lo = mesh.positions[verts_of[l][0]], hi = lo;
+      for (const int v : verts_of[l]) {
+        lo = math::min(lo, mesh.positions[v]);
+        hi = math::max(hi, mesh.positions[v]);
+      }
+      SetAsideShell rec;
+      rec.box_min = lo;
+      rec.box_max = hi;
+      rec.centre = 0.5f * (lo + hi);
+      rec.area = float(area[l]);
+      rec.vertices = int(verts_of[l].size());
+      rec.distance = distance[l];
+      rec.reach = reach_of[l];
+      r_set_aside.append(rec);
+      continue;
+    }
+    for (const int f : tris_of[l]) {
+      int3 t = mesh.tris[f];
+      for (int k = 0; k < 3; k++) {
+        if (remap[t[k]] < 0) {
+          remap[t[k]] = r_body.positions.size();
+          r_body.positions.append(mesh.positions[t[k]]);
+          r_body.source.append(t[k]);
+        }
+        t[k] = remap[t[k]];
+      }
+      r_body.tris.append(t);
+    }
+  }
+  return !r_set_aside.is_empty();
 }
 
 bool detect_assembly(const TriMeshRef &mesh,

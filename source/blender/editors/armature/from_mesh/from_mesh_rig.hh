@@ -123,6 +123,11 @@ enum class FallbackKind : int {
   Pieces,
   /** One bone along the longest direction of the shape. */
   SingleBone,
+  /**
+   * BFA - Separate Pieces was chosen, but the selection has no separate parts that touch: the
+   * centre line made the rig and the user is told (#7373, option report).
+   */
+  NoPieces,
 };
 
 /**
@@ -167,6 +172,11 @@ struct RigResult {
   Vector<NamedValue> info;
   /** BFA - smart parts (#7373): the hands that were recognized. */
   Vector<RecognizedHand> hands;
+  /**
+   * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
+   * #extract_small_shells). Kept for later steps (the eyes for the head).
+   */
+  Vector<SetAsideShell> set_aside;
 };
 
 /** Bones, plane and radii of a result made in the analysis frame, converted to world space. */

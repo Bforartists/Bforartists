@@ -78,14 +78,48 @@ struct AnalysisFrame {
   float3 dir_to_world(const float3 &frame) const;
 };
 
+/**
+ * BFA - cleanup (#7373): what the gather step did to the analysis copy of the mesh. The user's
+ * mesh is never changed; vertices that lie on each other (a game model split along its texture
+ * seams) are one vertex in the copy, so that shells, assemblies, garments and the centre line see
+ * the surface the user sees.
+ */
+struct CleanupStats {
+  /** Vertices of the selection that were merged into another one. */
+  int vertices_merged = 0;
+  /** Triangles dropped because two corners became one vertex, and exact copies of a triangle. */
+  int degenerate_triangles = 0;
+  int duplicate_triangles = 0;
+  /** Separate surface pieces (shells) before and after the merge. */
+  int shells_before = 0;
+  int shells_after = 0;
+};
+
 /** All selected meshes as one triangle mesh in the analysis frame (see #AnalysisFrame). */
 struct GatheredMesh {
   Vector<float3> positions;
   Vector<int3> tris;
-  /** First vertex of every object, plus the total count at the end. */
+  /** First vertex of every object in `positions`, plus the total count at the end. */
   Vector<int> object_offsets;
+  /**
+   * BFA - cleanup: first vertex of every object in the evaluated mesh (before the merge), plus the
+   * total at the end, and for every vertex there the vertex of `positions` it became. Weights are
+   * written to every original vertex through this map. Equal to the identity when nothing merged.
+   */
+  Vector<int> source_offsets;
+  Vector<int> source_to_analysis;
+  CleanupStats cleanup;
   AnalysisFrame frame;
 };
+
+/**
+ * BFA - cleanup: vertices closer than this share of the size of the shape (box diagonal) are one
+ * vertex in the analysis. Measured on 195 + 86 test shapes: the distance of a vertex to its
+ * nearest other vertex is below 1e-7 for split seams (exactly coincident), then nothing between
+ * 1e-6 and 1e-5, and the real geometry starts at 1e-4 (the first real gaps: the cut of a
+ * fingertip, lips). 1e-5 takes all split seams and no real feature. See CLEAN1.md.
+ */
+constexpr float CLEANUP_MERGE_DISTANCE = 1e-5f;
 
 /**
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
@@ -473,8 +507,28 @@ struct Assembly {
 struct BodyMesh {
   Vector<float3> positions;
   Vector<int3> tris;
+  /** For every vertex of this mesh, its index in the mesh it was taken from. */
+  Vector<int> source;
   /** Shells left out of the analysis. */
   int skin_shells = 0;
+};
+
+/**
+ * BFA - cleanup (#7373): a small shell that was left out of the analysis because it sits on a much
+ * larger shell (a button, an eye, a tooth, a hair tuft, an armour plate). It follows the bones of
+ * the shell it sits on. The record stays in the result, so a later step (the head) can find the
+ * eyes among them. Frame space in the analysis, world space after #frame_result_to_world.
+ */
+struct SetAsideShell {
+  float3 centre = float3(0.0f);
+  float3 box_min = float3(0.0f);
+  float3 box_max = float3(0.0f);
+  float area = 0.0f;
+  int vertices = 0;
+  /** Smallest distance of the shell to the large shell it sits on. */
+  float distance = 0.0f;
+  /** Farthest distance of its vertices outside the large shell (how far it sticks out). */
+  float reach = 0.0f;
 };
 
 /**
@@ -485,6 +539,19 @@ struct BodyMesh {
  * plane or a sword blade touch two other shells and would be taken for membranes.
  */
 bool extract_body_mesh(const TriMeshRef &mesh, float diagonal, BodyMesh &r_body);
+
+/**
+ * BFA - cleanup (#7373): small shells that sit on, in or very near a much larger shell (buttons,
+ * eyes, teeth, hair tufts, armour plates, straps, pockets) get no centre line of their own: the
+ * returned mesh is the selection without them, their weights come from the bones of the shell
+ * they sit on, and `r_set_aside` records where they were. The rule is measured quantities only
+ * (see #SMALL_SHELL_AREA_SHARE in from_mesh_pieces.cc). False when no shell is set aside. Not
+ * called for Separate Pieces, where every shell is a part.
+ */
+bool extract_small_shells(const TriMeshRef &mesh,
+                          float diagonal,
+                          BodyMesh &r_body,
+                          Vector<SetAsideShell> &r_set_aside);
 
 /** One bone of an assembly rig. Parents come first. */
 struct PieceBone {

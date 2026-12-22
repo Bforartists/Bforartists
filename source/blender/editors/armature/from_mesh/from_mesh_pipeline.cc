@@ -495,6 +495,13 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&o.root, sizeof(o.root));
   mix(&o.symmetry, sizeof(o.symmetry));
   mix(&o.recognize_parts, sizeof(o.recognize_parts));
+  /* BFA - the rest of what the centre line and the mirror plane read from the input: a cached
+   * candidate must never be reused after one of them changed. */
+  mix(&in.has_cursor, sizeof(in.has_cursor));
+  mix(&in.single_object, sizeof(in.single_object));
+  mix(&in.world_x, sizeof(in.world_x));
+  mix(&in.world_origin, sizeof(in.world_origin));
+  mix(&o.symmetry_tolerance, sizeof(o.symmetry_tolerance));
   mix(&in.cursor, sizeof(in.cursor));
   mix(&in.local_x, sizeof(in.local_x));
   mix(&in.object_origin, sizeof(in.object_origin));
@@ -995,6 +1002,25 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
     b.radius_tail *= s;
     b.weight_radius_head *= s;
   }
+  /* BFA - cleanup: the record of the small shells that follow the body. */
+  for (SetAsideShell &shell : result.set_aside) {
+    /* The box of the frame turned into world axes: the box of its eight corners. */
+    float3 lo(std::numeric_limits<float>::max()), hi(std::numeric_limits<float>::lowest());
+    for (int corner = 0; corner < 8; corner++) {
+      const float3 c((corner & 1) ? shell.box_max.x : shell.box_min.x,
+                     (corner & 2) ? shell.box_max.y : shell.box_min.y,
+                     (corner & 4) ? shell.box_max.z : shell.box_min.z);
+      const float3 w = frame.point_to_world(c);
+      lo = math::min(lo, w);
+      hi = math::max(hi, w);
+    }
+    shell.centre = frame.point_to_world(shell.centre);
+    shell.box_min = lo;
+    shell.box_max = hi;
+    shell.area *= float(frame.scale * frame.scale);
+    shell.distance *= float(frame.scale);
+    shell.reach *= float(frame.scale);
+  }
   const float3 n = frame.dir_to_world(result.plane_normal);
   /* n . p_world = n . centre + scale * (n_frame . p_frame) */
   /* BFA - the frame can be turned in every direction now (the axes of the object), so the plane
@@ -1179,8 +1205,15 @@ static void limit_bones(RigResult &R, const int max_bones)
   };
   std::priority_queue<Item, std::vector<Item>, decltype(later)> leaves(later);
   auto length_of = [&](const int i) { return math::distance(R.bones[i].head, R.bones[i].tail); };
+  /* BFA - a root bone does not deform, so it is not counted as a leaf of a rig that goes on below
+   * it. A root that is alone (no parent, no child: the stub of a separate loose part, found by the
+   * Max Bones fuzz run on a character with floating pieces) has no weights and may go: without
+   * this the limit was exceeded by one bone per such part. */
+  auto removable_leaf = [&](const int i) {
+    return !R.bones[i].no_deform || R.bones[i].parent < 0;
+  };
   for (int i = 0; i < n; i++) {
-    if (children[i] == 0 && !R.bones[i].no_deform) {
+    if (children[i] == 0 && removable_leaf(i)) {
       leaves.push({length_of(i), i});
     }
   }
@@ -1196,7 +1229,7 @@ static void limit_bones(RigResult &R, const int max_bones)
     count--;
     const int p = R.bones[i].parent;
     redirect[i] = p;
-    if (p >= 0 && --children[p] == 0 && !R.bones[p].no_deform) {
+    if (p >= 0 && --children[p] == 0 && removable_leaf(p)) {
       leaves.push({length_of(p), p});
     }
   };
@@ -1252,6 +1285,48 @@ static void limit_bones(RigResult &R, const int max_bones)
   R.bones = std::move(kept);
 }
 
+/**
+ * BFA - cleanup (#7373): a body that is an assembly of rigid parts by itself (#analyse_rig_mesh
+ * gave "PIECES") has one bone per vertex of the body mesh; the small shells that were left out
+ * follow the nearest bone, so the list is made for every vertex of the whole selection.
+ */
+static void expand_vertex_bones(RigResult &R, const BodyMesh &body, const TriMeshRef &whole)
+{
+  const int n = whole.positions.size();
+  Vector<int> expanded(n, -1);
+  for (const int i : body.source.index_range()) {
+    if (i < R.vertex_bone.size()) {
+      expanded[body.source[i]] = R.vertex_bone[i];
+    }
+  }
+  Vector<int> left;
+  for (const int v : IndexRange(n)) {
+    if (expanded[v] < 0) {
+      left.append(v);
+    }
+  }
+  if (!left.is_empty()) {
+    Vector<WeightBone> capsules;
+    for (const BoneSpec &b : R.bones) {
+      WeightBone w;
+      w.head = b.head;
+      w.tail = b.tail;
+      w.radius_head = b.radius_head;
+      w.radius_tail = b.radius_tail;
+      capsules.append(w);
+    }
+    Array<float3> points(left.size());
+    for (const int k : left.index_range()) {
+      points[k] = whole.positions[left[k]];
+    }
+    const Array<int> nearest = nearest_bones(points, capsules);
+    for (const int k : left.index_range()) {
+      expanded[left[k]] = nearest[k];
+    }
+  }
+  R.vertex_bone = std::move(expanded);
+}
+
 static RigResult analyse_rig_first(const AnalysisInput &in,
                                    const RigOptions &opts,
                                    ProgressFn progress)
@@ -1266,13 +1341,23 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
       hi = math::max(hi, p);
     }
     const float diag = math::distance(lo, hi);
+    /* BFA - cleanup (#7373): small shells that sit on a large one (buttons, eyes, teeth, hair
+     * tufts, armour plates) follow its bones and are left out of the analysis, before the garment
+     * rule looks at what is left. Their record goes into the result. */
+    BodyMesh small_left;
+    Vector<SetAsideShell> set_aside;
+    const bool small_out = extract_small_shells(in.mesh, diag, small_left, set_aside);
+    const TriMeshRef main_mesh = small_out ? TriMeshRef{small_left.positions, small_left.tris} :
+                                             in.mesh;
     /* An assembly of rigid parts keeps every part (review 5): there a thin plate that touches two
      * others is a part, not a membrane (a box of six plates became one plate with one bone, a thin
      * sword blade in a fist lost its bone, a paper plane of panels lost its pieces). Asked only
      * when shells would be left out, so the check costs nothing on all other selections. */
     Assembly whole;
     BodyMesh body;
-    if (extract_body_mesh(in.mesh, diag, body) && !detect_assembly(in.mesh, diag, false, whole)) {
+    if (extract_body_mesh(main_mesh, diag, body) &&
+        !detect_assembly(main_mesh, diag, false, whole))
+    {
       AnalysisInput in_body = in;
       in_body.mesh = TriMeshRef{body.positions, body.tris};
       RigResult R = analyse_rig_mesh(in_body, opts, progress);
@@ -1281,6 +1366,21 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
       /* BFA - a body analysis that ended without bones falls back to the whole selection. */
       if (!R.finished || (!R.bones.is_empty() && R.method != "PIECES")) {
         R.info.append({"skin_shells", double(body.skin_shells)});
+        R.set_aside = set_aside;
+        limit_bones(R, opts.max_bones);
+        return R;
+      }
+    }
+    if (small_out) {
+      AnalysisInput in_main = in;
+      in_main.mesh = main_mesh;
+      RigResult R = analyse_rig_mesh(in_main, opts, progress);
+      if (!R.finished || !R.bones.is_empty()) {
+        if (R.method == "PIECES") {
+          /* Parts of an assembly: one bone per vertex of the whole selection. */
+          expand_vertex_bones(R, small_left, in.mesh);
+        }
+        R.set_aside = set_aside;
         limit_bones(R, opts.max_bones);
         return R;
       }
@@ -1408,6 +1508,14 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
   if (R.finished && R.bones.is_empty() && !in.mesh.positions.is_empty()) {
     R = analyse_rig_fallback(in, opts, R.method, progress);
     limit_bones(R, opts.max_bones);
+  }
+  else if (R.finished && opts.shape == Shape::Pieces && R.method != "PIECES" &&
+           R.fallback == FallbackKind::None)
+  {
+    /* BFA - the choice was Separate Pieces and the selection has no parts that touch: the rig came
+     * from the centre line instead, and the summary says so (a silent replacement looked like an
+     * option that does nothing). */
+    R.fallback = FallbackKind::NoPieces;
   }
   return R;
 }

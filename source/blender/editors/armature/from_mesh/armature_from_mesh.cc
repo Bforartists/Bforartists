@@ -130,6 +130,14 @@ constexpr float ARMATURE_SHARE = 0.91f;
  */
 constexpr int HEAVY_MESH_TRIANGLES = 1000000;
 
+/**
+ * BFA - cleanup (#7373): the summary line mentions the cleanup only when it mattered: this many
+ * surface pieces became one by the merge of split seams, or this many small loose shells (eyes,
+ * buttons, ...) follow the body. A single eye or one split vertex is not worth a sentence.
+ */
+constexpr int CLEANUP_NOTE_MIN_PATCHES = 2;
+constexpr int CLEANUP_NOTE_MIN_PARTS = 3;
+
 /** Detail values of the preset row (Low, Medium, High). */
 constexpr float DETAIL_LOW = 0.3f, DETAIL_MEDIUM = 0.6f, DETAIL_HIGH = 0.9f;
 
@@ -516,29 +524,122 @@ static Collection *first_collection_of(Scene *scene, const Object *ob)
 }
 
 /**
- * BFA - smart parts (#7373): what was recognized, as one translated sentence per group of equal
- * hands (whole sentences, no plural glued from pieces). Empty when nothing was recognized.
+ * BFA - smart parts (#7373): what was recognized, one translated sentence per group of equal
+ * hands. Whole sentences for one hand, two hands and more (no plural glued from pieces), so every
+ * language can word each of them. Nothing when nothing was recognized.
  */
-static std::string summary_parts_text(const RigResult &rig)
+static Vector<std::string> summary_parts_text(const RigResult &rig)
 {
-  std::string out;
+  Vector<std::string> out;
   for (const RecognizedHand &h : rig.hands) {
     char line[160];
     if (h.mitten) {
-      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: hands: %d, mitten"), h.count);
+      if (h.count == 1) {
+        BLI_snprintf_utf8(
+            line, sizeof(line), "%s", RPT_("Recognized: one mitten hand with a thumb"));
+      }
+      else if (h.count == 2) {
+        BLI_snprintf_utf8(
+            line, sizeof(line), "%s", RPT_("Recognized: two mitten hands with a thumb"));
+      }
+      else {
+        BLI_snprintf_utf8(
+            line, sizeof(line), RPT_("Recognized: %d mitten hands with a thumb"), h.count);
+      }
     }
-    else {
-      /* Stage 1 only recognizes hands that have a thumb. */
+    else if (h.count == 1) {
+      BLI_snprintf_utf8(
+          line, sizeof(line), RPT_("Recognized: one hand with %d fingers and a thumb"), h.fingers);
+    }
+    else if (h.count == 2) {
       BLI_snprintf_utf8(line,
                         sizeof(line),
-                        RPT_("Recognized: hands: %d, fingers per hand: %d, with thumb"),
+                        RPT_("Recognized: two hands with %d fingers and a thumb"),
+                        h.fingers);
+    }
+    else {
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("Recognized: %d hands with %d fingers and a thumb"),
                         h.count,
                         h.fingers);
     }
-    if (!out.empty()) {
-      out += "; ";
+    out.append(line);
+  }
+  return out;
+}
+
+/** True when the property has a value other than its default (the user changed it). */
+static bool option_changed(PointerRNA *ptr, const char *name)
+{
+  PropertyRNA *prop = RNA_struct_find_property(ptr, name);
+  switch (RNA_property_type(prop)) {
+    case PROP_FLOAT:
+      return RNA_property_float_get(ptr, prop) != RNA_property_float_get_default(ptr, prop);
+    case PROP_INT:
+      return RNA_property_int_get(ptr, prop) != RNA_property_int_get_default(ptr, prop);
+    case PROP_ENUM:
+      return RNA_property_enum_get(ptr, prop) != RNA_property_enum_get_default(ptr, prop);
+    case PROP_BOOLEAN:
+      return RNA_property_boolean_get(ptr, prop) != RNA_property_boolean_get_default(ptr, prop);
+    default:
+      return false;
+  }
+}
+
+/**
+ * BFA - options that could not take effect, said in the summary line (#7373): a changed option
+ * that does nothing looked like a redo panel that does not rebuild. Separate rigid pieces are one
+ * bone per part, so the options of the centre line rules do not reach them; and a Variation number
+ * that found no clearly different rig shows the closest one.
+ */
+static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult &rig)
+{
+  Vector<std::string> out;
+  if (rig.method == "PIECES" &&
+      (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
+       option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
+       option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
+  {
+    out.append(
+        RPT_("These options do not apply to separate rigid pieces: Detail, Straighten, Spacing, "
+             "Root, Bone Length, Variation"));
+  }
+  else {
+    for (const NamedValue &v : rig.info) {
+      if (STREQ(v.name, "variation_note_best") || STREQ(v.name, "variation_note_nearest")) {
+        out.append(
+            RPT_("No clearly different rig was found for this Variation, the closest one is "
+                 "shown"));
+        break;
+      }
     }
-    out += line;
+  }
+  return out;
+}
+
+/**
+ * BFA - cleanup (#7373): what the cleanup did, in plain words, and only when it mattered: at least
+ * #CLEANUP_NOTE_MIN_PATCHES separate surface pieces became one by the merge, or at least
+ * #CLEANUP_NOTE_MIN_PARTS small loose shells follow the body.
+ */
+static Vector<std::string> summary_cleanup_text(const CleanupStats &cleanup, const RigResult &rig)
+{
+  Vector<std::string> out;
+  char line[160];
+  const int patches = cleanup.shells_before - cleanup.shells_after;
+  if (patches >= CLEANUP_NOTE_MIN_PATCHES) {
+    char count[BLI_STR_FORMAT_INT32_GROUPED_SIZE];
+    BLI_str_format_int_grouped(count, patches);
+    BLI_snprintf_utf8(line, sizeof(line), RPT_("Merged %s loose patches"), count);
+    out.append(line);
+  }
+  if (rig.set_aside.size() >= CLEANUP_NOTE_MIN_PARTS) {
+    BLI_snprintf_utf8(line,
+                      sizeof(line),
+                      RPT_("%d small loose parts follow the body"),
+                      int(rig.set_aside.size()));
+    out.append(line);
   }
   return out;
 }
@@ -558,6 +659,13 @@ static std::string summary_method_text(const RigResult &rig)
       return RPT_("Built as separate rigid pieces because no center line was found");
     case FallbackKind::SingleBone:
       return RPT_("One bone along the longest direction because no center line was found");
+    case FallbackKind::NoPieces:
+      /* BFA - Separate Pieces was chosen on a selection without separate parts. */
+      return rig.method == "BLOB" ?
+                 RPT_("No separate pieces found, built from the volume (Blob)") :
+                 RPT_(
+                     "No separate pieces found, built from the center line "
+                     "(Limbs and Sheets)");
     case FallbackKind::None:
       break;
   }
@@ -860,6 +968,25 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     return w;
   };
+  /* BFA - cleanup: Rigid weights follow the shells of the merged copy, so a seam split of the
+   * original mesh does not send the two sides of a seam to different bones. Computed once, when
+   * needed; a mesh the modifiers changed in vertex count has no map and uses its own shells. */
+  Vector<int> analysis_shell;
+  auto merged_vertex_shells = [&](const Object &ob, const int object_index) {
+    const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
+    const int first = gathered.source_offsets[object_index];
+    if (gathered.source_offsets[object_index + 1] - first != mesh.verts_num) {
+      return original_vertex_shells(ob);
+    }
+    if (analysis_shell.is_empty()) {
+      analysis_shell = vertex_shells({gathered.positions, gathered.tris});
+    }
+    Vector<int> out(mesh.verts_num);
+    for (const int i : IndexRange(mesh.verts_num)) {
+      out[i] = analysis_shell[gathered.source_to_analysis[first + i]];
+    }
+    return out;
+  };
   int fell_back = 0;
   bool heavy_used = false;
   for (const int object_index : meshes.index_range()) {
@@ -877,14 +1004,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
        * mesh has another vertex count than the evaluated one (a modifier that changes it), the
        * object falls back to rigid weights by the nearest bone. */
       parent_with_empty_groups(C, op, scene, mesh_ob, armature);
-      const int first = gathered.object_offsets[object_index];
-      const int n_eval = gathered.object_offsets[object_index + 1] - first;
+      /* BFA - cleanup: the bone list belongs to the merged analysis copy; every original vertex
+       * takes the bone of the vertex it was merged into. */
+      const int first = gathered.source_offsets[object_index];
+      const int n_eval = gathered.source_offsets[object_index + 1] - first;
       VertexWeights w;
       if (n_eval == mesh.verts_num && !rig.vertex_bone.is_empty()) {
         w.bone = Array<int4>(mesh.verts_num, int4(-1));
         w.weight = Array<float4>(mesh.verts_num, float4(0.0f));
         for (const int i : IndexRange(mesh.verts_num)) {
-          w.bone[i][0] = rig.vertex_bone[first + i];
+          w.bone[i][0] = rig.vertex_bone[gathered.source_to_analysis[first + i]];
           w.weight[i][0] = 1.0f;
         }
       }
@@ -915,8 +1044,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       if (weight_mode == WeightMode::Rigid) {
         write_weights(*mesh_ob,
                       rig.bones,
-                      to_all_bones(rigid_weights(
-                          world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob))));
+                      to_all_bones(rigid_weights(world_vertices(*mesh_ob),
+                                                 capsules,
+                                                 merged_vertex_shells(*mesh_ob, object_index))));
       }
       else {
         write_weights(*mesh_ob,
@@ -926,12 +1056,6 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     remove_unused_bone_groups(*mesh_ob, rig.bones);
     put_armature_modifier_first(op, mesh_ob, armature);
-  }
-  if (fell_back > 0) {
-    BKE_reportf(op->reports,
-                RPT_WARNING,
-                RPT_("Automatic weights failed on %d object(s); Smooth weights used there"),
-                fell_back);
   }
   cursor.update(1.0f);
 
@@ -960,37 +1084,45 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    */
   const std::string built_as = summary_method_text(rig);
   const std::string symmetry = summary_symmetry_text(rig);
-  const std::string parts = summary_parts_text(rig);
-  if (!parts.empty()) {
-    /* BFA - smart parts (#7373): the recognized parts are one more part of the line. */
-    BKE_reportf(CTX_wm_reports(C),
-                RPT_INFO,
-                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s. %s"),
-                int(rig.bones.size()),
-                now_seconds() - t_start,
-                built_as.c_str(),
-                symmetry.c_str(),
-                parts.c_str());
+  /* BFA - the extra sentences (cleanup, recognized parts, heavy mesh) each stand on their own,
+   * none is dropped when another applies, and every one is translated as a whole sentence. */
+  Vector<std::string> notes = summary_cleanup_text(gathered.cleanup, rig);
+  for (const std::string &part : summary_parts_text(rig)) {
+    notes.append(part);
   }
-  else if (heavy_used) {
-    BKE_reportf(CTX_wm_reports(C),
-                RPT_INFO,
-                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s. %s"),
-                int(rig.bones.size()),
-                now_seconds() - t_start,
-                built_as.c_str(),
-                symmetry.c_str(),
-                RPT_("Smooth weights were used for this heavy mesh"));
+  for (const std::string &option_note : summary_option_text(op->ptr, rig)) {
+    notes.append(option_note);
   }
-  else {
-    BKE_reportf(CTX_wm_reports(C),
-                RPT_INFO,
-                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s"),
-                int(rig.bones.size()),
-                now_seconds() - t_start,
-                built_as.c_str(),
-                symmetry.c_str());
+  if (fell_back > 0) {
+    /* BFA - the automatic weights failed (a mesh with parts the bone heat solver cannot reach): it
+     * was a warning of the operator that the redo panel never showed, now a sentence of the
+     * summary line. */
+    char failed[192];
+    BLI_snprintf_utf8(failed,
+                      sizeof(failed),
+                      RPT_("Automatic weights failed on %d object(s); Smooth weights used there"),
+                      fell_back);
+    notes.append(failed);
   }
+  if (heavy_used) {
+    notes.append(RPT_("Smooth weights were used for this heavy mesh"));
+  }
+  std::string summary;
+  {
+    char head[512];
+    BLI_snprintf_utf8(head,
+                      sizeof(head),
+                      RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s"),
+                      int(rig.bones.size()),
+                      now_seconds() - t_start,
+                      built_as.c_str(),
+                      symmetry.c_str());
+    summary = head;
+  }
+  for (const std::string &note : notes) {
+    summary += ". " + note;
+  }
+  BKE_report(CTX_wm_reports(C), RPT_INFO, summary.c_str());
   WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;
 }
