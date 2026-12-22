@@ -774,6 +774,15 @@ static Vector<std::string> summary_cleanup_text(const CleanupStats &cleanup, con
   return out;
 }
 
+/**
+ * BFA - review 7: the status bar shows about 120 characters of a line at a window width of 1600
+ * pixels (measured on the longest summary of the test units), less in a narrower window. The line
+ * that stays there is kept to this many characters and to #SUMMARY_LINE_MAX_NOTES notes; what does
+ * not fit is in the Info editor.
+ */
+constexpr int SUMMARY_LINE_MAX_CHARS = 110;
+constexpr int SUMMARY_LINE_MAX_NOTES = 2;
+
 /** The method that ran, in the words of the Shape option. */
 static std::string summary_method_text(const RigResult &rig)
 {
@@ -1256,51 +1265,80 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - the summary goes to the window manager's report list (status bar) and not to the
    * operator's: the window manager logs every finished operator's reports to the console, which
    * flooded it with one line per redo panel change. The banner shows it in the status bar. */
-  /* The summary also names the method that ran, in the words of the Shape option, so a result
-   * such as one stiff bone per part explains itself and the user knows which option to change. The
-   * parts are translated one by one and put together here, so every language gets the whole line.
-   */
+  /* BFA - review 7: the summary was one line of up to 310 characters, and the status bar showed
+   * about 120 of them and cut the middle (the method, the symmetry and most notes were never
+   * readable). Now every fact is a line of its own in the Info editor, and the line that stays in
+   * the status bar (the last report) is short: bones, seconds, the method, and the one or two most
+   * important notes that still fit (see #SUMMARY_LINE_MAX_CHARS). Every sentence is translated as
+   * a whole. */
   const std::string built_as = summary_method_text(rig);
   const std::string symmetry = summary_symmetry_text(rig);
-  /* BFA - the extra sentences (cleanup, recognized parts, heavy mesh) each stand on their own,
-   * none is dropped when another applies, and every one is translated as a whole sentence. */
-  Vector<std::string> notes = summary_cleanup_text(gathered.cleanup, rig);
-  for (const std::string &part : summary_parts_text(rig)) {
-    notes.append(part);
-  }
-  for (const std::string &option_note : summary_option_text(op->ptr, rig)) {
-    notes.append(option_note);
-  }
+  const Vector<std::string> cleanup_notes = summary_cleanup_text(gathered.cleanup, rig);
+  const Vector<std::string> parts_notes = summary_parts_text(rig);
+  const Vector<std::string> option_notes = summary_option_text(op->ptr, rig);
+  Vector<std::string> weight_notes;
   if (fell_back > 0) {
     /* BFA - the automatic weights failed (a mesh with parts the bone heat solver cannot reach): it
      * was a warning of the operator that the redo panel never showed, now a sentence of the
-     * summary line. */
+     * summary. */
     char failed[192];
     BLI_snprintf_utf8(failed,
                       sizeof(failed),
                       RPT_("Automatic weights failed on %d object(s); Smooth weights used there"),
                       fell_back);
-    notes.append(failed);
+    weight_notes.append(failed);
   }
   if (heavy_used) {
-    notes.append(RPT_("Smooth weights were used for this heavy mesh"));
+    weight_notes.append(RPT_("Smooth weights were used for this heavy mesh"));
   }
-  std::string summary;
-  {
-    char head[512];
-    BLI_snprintf_utf8(head,
-                      sizeof(head),
-                      RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s"),
-                      int(rig.bones.size()),
-                      now_seconds() - t_start,
-                      built_as.c_str(),
-                      symmetry.c_str());
-    summary = head;
+
+  ReportList *reports = CTX_wm_reports(C);
+  /* The Info editor has all of it, the facts first. */
+  BKE_report(reports, RPT_INFO, built_as.c_str());
+  BKE_report(reports, RPT_INFO, symmetry.c_str());
+  const Vector<std::string> *info_groups[] = {
+      &cleanup_notes, &parts_notes, &option_notes, &weight_notes};
+  for (const Vector<std::string> *group : info_groups) {
+    for (const std::string &note : *group) {
+      BKE_report(reports, RPT_INFO, note.c_str());
+    }
   }
-  for (const std::string &note : notes) {
-    summary += ". " + note;
+
+  /* The status bar line. A rig built another way than asked says so in a sentence that names the
+   * method itself, otherwise the short method name is used. Notes in the order of importance:
+   * what was recognized, what explains a rig that is not what was asked (fallback, options that
+   * do nothing, weights), nothing of the housekeeping (merged patches, small parts, symmetry). */
+  const bool fallback = rig.fallback != FallbackKind::None;
+  const char *shape_name = rig.method == "PIECES" ? RPT_("Shape: Separate Pieces") :
+                           rig.method == "BLOB"   ? RPT_("Shape: Blob") :
+                                                    RPT_("Shape: Limbs and Sheets");
+  char head[512];
+  BLI_snprintf_utf8(head,
+                    sizeof(head),
+                    RPT_("Armature from Mesh: %d bones, %.1f s. %s"),
+                    int(rig.bones.size()),
+                    now_seconds() - t_start,
+                    fallback ? built_as.c_str() : shape_name);
+  std::string summary = head;
+  Vector<const std::string *> important;
+  const Vector<std::string> *important_groups[] = {&parts_notes, &option_notes, &weight_notes};
+  for (const Vector<std::string> *group : important_groups) {
+    for (const std::string &note : *group) {
+      important.append(&note);
+    }
   }
-  BKE_report(CTX_wm_reports(C), RPT_INFO, summary.c_str());
+  int notes_shown = 0;
+  for (const std::string *note : important) {
+    if (notes_shown >= SUMMARY_LINE_MAX_NOTES ||
+        BLI_strlen_utf8(summary.c_str()) + 2 + BLI_strlen_utf8(note->c_str()) >
+            SUMMARY_LINE_MAX_CHARS)
+    {
+      continue;
+    }
+    summary += ". " + *note;
+    notes_shown++;
+  }
+  BKE_report(reports, RPT_INFO, summary.c_str());
   WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;
 }
