@@ -61,6 +61,27 @@ constexpr int MAX_SHELLS = 40;
 constexpr int ORGANIC_PATCHES_MERGED = 40;
 /** Median "longest side over the other two" of the parts of an assembly of sticks. */
 constexpr float STICK_ELONGATION = 4.0f;
+/**
+ * BFA - hands round 2 (review 8, R6): a flat shaded hard-surface model (a robot of boxes, a chain
+ * of links, every face split by the export) looks like a low-poly animal to the rule above. Its
+ * parts are boxes: of the area of every part, the share of the faces that stand square on three
+ * directions at right angles (the part's own, found from its biggest faces) is 1.00 for every
+ * scripted box shape (robot of 12 and of 50 boxes, chain of 10 links, box dog and pig) and 0.13 to
+ * 0.69 for the 9 test units this rule turns into creatures (pig 0.45, sheep 0.57, dog 0.51, wolf
+ * 0.63, chicken 0.46, chick 0.44, goblin 0.69, rib cage 0.13, tree 0.15). The mean over the parts
+ * (weighted by area) has to reach #BOXY_PARTS_SHARE: nothing lies between 0.69 and 1.00.
+ */
+constexpr float BOXY_PARTS_SHARE = 0.9f;
+/** A face stands on a direction when its normal is within about 10 degrees of it. */
+constexpr float BOXY_FACE_COS = 0.985f;
+/**
+ * Boxes that are a creature: four parts reach the ground (the legs of a box dog or pig; the box
+ * robot has two feet, the chain ten links, a spider of boxes eight). A part reaches the ground
+ * when its lowest point is within #BOXY_GROUND_HEIGHT of the size of the shape above the lowest
+ * point.
+ */
+constexpr int BOXY_ANIMAL_LEGS = 4;
+constexpr float BOXY_GROUND_HEIGHT = 0.04f;
 /** Of the size of the shape (box diagonal). */
 constexpr float TOUCH_EPS = 0.005f;
 /**
@@ -764,6 +785,82 @@ static bool parts_are_sticks(const TriMeshRef &mesh, Span<int> face_label, Span<
   return elongation[elongation.size() / 2] >= STICK_ELONGATION;
 }
 
+/**
+ * BFA - hands round 2: true when the parts are boxes (see #BOXY_PARTS_SHARE) and the number of
+ * parts that reach the ground is not four (see #BOXY_ANIMAL_LEGS): a hard-surface assembly that
+ * must stay rigid pieces, however many split seams the cleanup joined.
+ */
+static bool parts_are_hard_boxes(const TriMeshRef &mesh,
+                                 Span<int> face_label,
+                                 Span<int> labels,
+                                 const float diagonal)
+{
+  const int n = labels.size();
+  Vector<Vector<int>> faces_of(n);
+  for (const int f : mesh.tris.index_range()) {
+    const int l = int(std::lower_bound(labels.begin(), labels.end(), face_label[f]) -
+                      labels.begin());
+    faces_of[l].append(f);
+  }
+  auto normal_area = [&](const int f, float3 &r_n) {
+    const int3 &t = mesh.tris[f];
+    const float3 c = math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                 mesh.positions[t[2]] - mesh.positions[t[0]]);
+    const float len = math::length(c);
+    r_n = len > 0.0f ? c / len : float3(0.0f);
+    return 0.5f * len;
+  };
+  double boxy_area = 0.0, total_area = 0.0;
+  float lowest = std::numeric_limits<float>::max();
+  Vector<float> part_low(n, std::numeric_limits<float>::max());
+  for (const int l : IndexRange(n)) {
+    /* The directions of the part: its biggest face, and the biggest face square to it. */
+    float3 n1(0.0f), n2(0.0f), nf;
+    float a1 = 0.0f, a2 = 0.0f;
+    for (const int f : faces_of[l]) {
+      const float a = normal_area(f, nf);
+      if (a > a1) {
+        a1 = a;
+        n1 = nf;
+      }
+      for (const int k : {0, 1, 2}) {
+        const float z = mesh.positions[mesh.tris[f][k]].z;
+        part_low[l] = std::min(part_low[l], z);
+        lowest = std::min(lowest, z);
+      }
+    }
+    for (const int f : faces_of[l]) {
+      const float a = normal_area(f, nf);
+      if (a > a2 && std::abs(math::dot(nf, n1)) < 0.1f) {
+        a2 = a;
+        n2 = nf;
+      }
+    }
+    const float3 n3 = a2 > 0.0f ? math::normalize(math::cross(n1, n2)) : float3(0.0f);
+    double aligned = 0.0, area = 0.0;
+    for (const int f : faces_of[l]) {
+      const float a = normal_area(f, nf);
+      area += double(a);
+      if (a2 > 0.0f && std::max({std::abs(math::dot(nf, n1)),
+                                 std::abs(math::dot(nf, n2)),
+                                 std::abs(math::dot(nf, n3))}) > BOXY_FACE_COS)
+      {
+        aligned += double(a);
+      }
+    }
+    boxy_area += aligned;
+    total_area += area;
+  }
+  if (!(total_area > 0.0) || boxy_area < double(BOXY_PARTS_SHARE) * total_area) {
+    return false;
+  }
+  int on_ground = 0;
+  for (const int l : IndexRange(n)) {
+    on_ground += part_low[l] <= lowest + BOXY_GROUND_HEIGHT * diagonal;
+  }
+  return on_ground != BOXY_ANIMAL_LEGS;
+}
+
 bool detect_assembly(const TriMeshRef &mesh,
                      const float diagonal,
                      const bool forced,
@@ -789,10 +886,12 @@ bool detect_assembly(const TriMeshRef &mesh,
    * The parts of furniture are sticks (legs, rails), the parts of an animal are stubby blocks, so
    * sticks keep the assembly (see #parts_are_sticks). Measured on the 281 test units: G5 hits
    * 141 to 153 of 454, nothing else changed; the test pig, sheep, dogs, wolf, chicks and goblin
-   * get a centre line, both chairs stay pieces. Not told apart: a hard-surface assembly exported
-   * flat shaded (every face split) whose parts are blocks, such as a robot of boxes. */
+   * get a centre line, both chairs stay pieces. A hard-surface assembly exported flat shaded
+   * (every face split) has parts that are exact boxes, which the low-poly animals are not, and
+   * stays pieces too, unless four of its parts stand on the ground (see #parts_are_hard_boxes). */
   if (!forced && patches_merged > ORGANIC_PATCHES_MERGED &&
-      !parts_are_sticks(mesh, as.face_label, labels))
+      !parts_are_sticks(mesh, as.face_label, labels) &&
+      !parts_are_hard_boxes(mesh, as.face_label, labels, diagonal))
   {
     return false;
   }
