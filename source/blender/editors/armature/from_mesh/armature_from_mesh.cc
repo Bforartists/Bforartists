@@ -1391,19 +1391,41 @@ static Vector<Object *> selected_editable_meshes(bContext *C)
   return meshes;
 }
 
-static Collection *first_collection_of(Scene *scene, const Object *ob)
+/**
+ * The collection the rig goes into: a collection that holds the mesh and is included and visible
+ * in the view layer. BFA - hardening: the first collection of the mesh used to win even when it
+ * was excluded or hidden, and the rig (and so the active object) vanished from the view. When
+ * none of the mesh's collections qualifies the active collection is used.
+ */
+static Collection *collection_for_rig(Main *bmain,
+                                      Scene *scene,
+                                      ViewLayer *view_layer,
+                                      const Object *ob)
 {
-  if (BKE_collection_has_object(scene->master_collection, ob)) {
+  BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+  auto usable = [&](Collection *collection) {
+    const LayerCollection *lc = BKE_layer_collection_first_from_scene_collection(view_layer,
+                                                                                 collection);
+    return lc != nullptr && (lc->flag & (LAYER_COLLECTION_EXCLUDE | LAYER_COLLECTION_HIDE)) == 0 &&
+           (lc->runtime_flag & LAYER_COLLECTION_VISIBLE_VIEW_LAYER) != 0 &&
+           (lc->runtime_flag & LAYER_COLLECTION_HIDE_VIEWPORT) == 0;
+  };
+  if (BKE_collection_has_object(scene->master_collection, ob) && usable(scene->master_collection))
+  {
     return scene->master_collection;
   }
   Collection *found = nullptr;
   FOREACH_SCENE_COLLECTION_BEGIN (scene, collection) {
-    if (found == nullptr && BKE_collection_has_object(collection, ob)) {
+    if (found == nullptr && BKE_collection_has_object(collection, ob) && usable(collection)) {
       found = collection;
     }
   }
   FOREACH_SCENE_COLLECTION_END;
-  return found ? found : scene->master_collection;
+  if (found != nullptr) {
+    return found;
+  }
+  const LayerCollection *active = BKE_layer_collection_get_active(view_layer);
+  return active != nullptr ? active->collection : scene->master_collection;
 }
 
 /**
@@ -1832,6 +1854,23 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (gathered.tris.is_empty()) {
     /* BFA - cleanup (#7373): faces that all collapsed in the merge (every vertex on one point) are
      * still faces: the refusal is the one that mesh got before the merge existed. */
+    /* BFA - hardening: a mesh that has faces but whose modifiers (Geometry Nodes, Boolean, Mask)
+     * leave none is not "without faces": the stack is named as the reason. */
+    const Object *emptied = nullptr;
+    for (const Object *ob : meshes) {
+      const Mesh *mesh = id_cast<const Mesh *>(ob->data);
+      if (emptied == nullptr && mesh->faces_num > 0 && !BLI_listbase_is_empty(&ob->modifiers)) {
+        emptied = ob;
+      }
+    }
+    if (emptied != nullptr && gathered.cleanup.degenerate_triangles == 0) {
+      BKE_reportf(op->reports,
+                  RPT_ERROR,
+                  RPT_("%s has faces, but its modifiers leave no faces to rig. Check the modifier "
+                       "stack"),
+                  emptied->id.name + 2);
+      return cancel();
+    }
     BKE_report(op->reports,
                RPT_ERROR,
                gathered.cleanup.degenerate_triangles > 0 ?
@@ -2115,7 +2154,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     armature_world = adopt_parent(*armature, object_to_world, reference_parent);
   }
   BKE_collection_object_move(
-      bmain, scene, first_collection_of(scene, meshes[0]), nullptr, armature);
+      bmain, scene, collection_for_rig(bmain, scene, view_layer, meshes[0]), nullptr, armature);
 
   /* Weights. */
   cursor.update(ARMATURE_SHARE);
@@ -2211,6 +2250,67 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       modifier_notes.append(line);
     }
   }
+  /* BFA - mesh data shared by several objects (hardening, #7373): the groups and weights live on
+   * the data, so there is one set for all of them. It is written once, for the first selected
+   * object that uses the data (the one the analysis read first); the others get the parent and the
+   * modifier only and follow the same weights. Several shared users that are not selected get the
+   * groups but no modifier: said in a line. An animated object keeps its animation (it is not
+   * moved or baked): the rig takes its parent slot and was built at the current frame. */
+  Vector<std::string> data_notes;
+  {
+    Set<const Mesh *> counted;
+    int twins = 0;
+    const Object *outside_user = nullptr;
+    const Object *animated = nullptr;
+    for (const Object *ob : meshes) {
+      const Mesh *mesh = id_cast<const Mesh *>(ob->data);
+      if (!counted.add(mesh)) {
+        twins++;
+        continue;
+      }
+      int selected_users = 0;
+      for (const Object *other : meshes) {
+        selected_users += other->data == ob->data;
+      }
+      if (outside_user == nullptr && mesh->id.us > selected_users) {
+        outside_user = ob;
+      }
+    }
+    for (const Object *ob : meshes) {
+      if (animated == nullptr && ob->adt != nullptr &&
+          (ob->adt->action != nullptr || !BLI_listbase_is_empty(&ob->adt->drivers)))
+      {
+        animated = ob;
+      }
+    }
+    char line[256];
+    if (twins > 0 && weight_mode != WeightMode::None) {
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("Objects that share mesh data share one set of weights, made for the "
+                             "first of them (objects: %d)"),
+                        twins);
+      data_notes.append(line);
+    }
+    if (outside_user != nullptr && weight_mode != WeightMode::None) {
+      BLI_snprintf_utf8(
+          line,
+          sizeof(line),
+          RPT_("%s shares its mesh data with objects that are not selected. They get "
+               "the vertex groups but no armature"),
+          outside_user->id.name + 2);
+      data_notes.append(line);
+    }
+    if (animated != nullptr) {
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("%s has animation. The rig was built for the current frame, the mesh "
+                             "keeps its animation and follows the rig"),
+                        animated->id.name + 2);
+      data_notes.append(line);
+    }
+  }
+  Set<const Mesh *> weighted_data;
   /* What Remove needs when the rig is gone (see the block "Left-overs"): the name of the modifier
    * and, with weights, the groups the tool made. Every group named like a deform bone is the
    * tool's: the run was refused above when the user had one. */
@@ -2257,6 +2357,20 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       continue;
     }
     const Mesh &mesh = *id_cast<const Mesh *>(mesh_ob->data);
+    if (!weighted_data.add(&mesh)) {
+      /* The data was weighted for an earlier object: this one only follows the same weights. */
+      parent_to_armature(C,
+                         op,
+                         scene,
+                         mesh_ob,
+                         armature,
+                         armature_world,
+                         old_parents[object_index],
+                         ed::object::PAR_ARMATURE);
+      put_armature_modifier_first(op, mesh_ob, armature, after_mirror[object_index]);
+      remember(mesh_ob, true);
+      continue;
+    }
     const bool pieces = rig.method == "PIECES";
     bool done = false;
     if (pieces && (weight_mode == WeightMode::Auto || weight_mode == WeightMode::Rigid)) {
@@ -2463,6 +2577,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   add_lines(parts_notes);
   add_lines({bones_line, weights_line});
   add_lines(modifier_notes);
+  add_lines(data_notes);
   if (missing_weights > 0) {
     char missing_line[192];
     BLI_snprintf_utf8(missing_line,
