@@ -353,7 +353,8 @@ Vector<MirrorPlane> find_planes(const TriMeshRef &mesh,
   /* BFA - both classes are kept when both qualify: which of them is the left-right plane of the
    * shape is decided by the rig each one gives (#7373, review 10 D4), because a smooth body that
    * is front-to-back symmetric too (a metaball character, a posed one) qualifies for both. X comes
-   * first: it wins unless its rig has no side limbs and the other one has. */
+   * first: it wins unless its rig has no side limbs and the other one has. Only planes that
+   * qualify are returned, so a plane that exists is a plane to use. */
   Vector<MirrorPlane> planes;
   for (const Best &b : best) {
     if (!(b.found &&
@@ -369,7 +370,6 @@ Vector<MirrorPlane> find_planes(const TriMeshRef &mesh,
     plane.tolerance = plane.loose ? SYMMETRY_LOOSE * tol : tol;
     plane.normal_source = b.normal;
     plane.offset_source = b.offset;
-    plane.ok = true;
     planes.append(plane);
   }
   return planes;

@@ -221,8 +221,6 @@ struct MirrorPlane {
   /** Share of the surface samples whose mirror image lies on the surface (within the tolerance).
    */
   float share = 0.0f;
-  /** At least #SYMMETRY_SHARE_MIN. */
-  bool ok = false;
   PlaneNormalSource normal_source = PlaneNormalSource::WorldX;
   PlaneOffsetSource offset_source = PlaneOffsetSource::Origin;
   /** The tolerance the plane was accepted with, and whether it is the loose one (a hand-modelled

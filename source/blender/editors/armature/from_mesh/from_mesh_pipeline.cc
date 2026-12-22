@@ -620,10 +620,9 @@ static RigResult analyse_once(const AnalysisInput &in,
   }
   /* BFA - a plane found with the loose tolerance (hand-modelled mesh) also builds its centre line
    * and chains with that tolerance. */
-  const float sym_tol = (plane.has_value() && plane->ok && plane->tolerance > 0.0f) ?
-                            plane->tolerance :
-                            sym_tol_base;
-  const float3 axis = (plane.has_value() && plane->ok) ? plane->normal : float3(0, 0, 1);
+  const float sym_tol = (plane.has_value() && plane->tolerance > 0.0f) ? plane->tolerance :
+                                                                         sym_tol_base;
+  const float3 axis = plane.has_value() ? plane->normal : float3(0, 0, 1);
   const float s_centre = s_pieces + W_PIECES;
   steps.at(s_centre, W_CENTRE);
   if (stopped()) {
@@ -704,7 +703,7 @@ static RigResult analyse_once(const AnalysisInput &in,
   float3 cursor = in.cursor;
   bool symmetric = false;
   float x0 = 0.0f;
-  if (opts.symmetry && plane.has_value() && plane->ok) {
+  if (opts.symmetry && plane.has_value()) {
     frame = Frame(plane->normal);
     Graph gf = g;
     for (float3 &p : gf.P) {
