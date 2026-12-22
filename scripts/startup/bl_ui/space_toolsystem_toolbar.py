@@ -1577,6 +1577,9 @@ class _defs_pose:
             keymap="3D View Tool: Relax",
         )
 
+    # BFA - native Puppet pose tool (#7367), defined in space_puppet.py to keep this file untouched
+    from bl_ui.space_puppet import puppet_tool as puppet
+
 
 class _defs_particle:
 
@@ -4108,6 +4111,7 @@ class VIEW3D_PT_tools_active(ToolSelectPanelHelper, Panel):
             *_tools_default,
             None,
             _tools_pose,
+            _defs_pose.puppet,  # BFA - top level button after the pose tools group (#7367)
         ],
         'EDIT_ARMATURE': [
             *_tools_default,

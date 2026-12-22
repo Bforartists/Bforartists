@@ -294,6 +294,13 @@ class VIEW3D_PT_tools_posemode_options(View3DPanel, Panel):
     bl_context = ".posemode"  # dot on purpose (access from topbar)
     bl_label = "Pose Options"
 
+    @classmethod
+    def poll(cls, context):
+        # BFA - hidden while the Puppet tool is active: Auto IK, X-Mirror and the others do not apply to it, the tool
+        # has its own settings (#7367)
+        from bl_ui.space_puppet import puppet_tool_active
+        return not puppet_tool_active(context)
+
     def draw(self, context):
         pose = context.active_object.pose
         layout = self.layout

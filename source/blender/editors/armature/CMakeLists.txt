@@ -27,6 +27,7 @@ set(SRC
   meshlaplacian.cc
   pose_edit.cc
   pose_lib_2.cc
+  pose_puppet.cc # BFA - native Puppet pose tool (#7367)
   pose_select.cc
   pose_slide.cc
   pose_transform.cc

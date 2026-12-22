@@ -3739,6 +3739,36 @@ def km_3d_view_tool_select(params):
     )
 
 
+# BFA - native Puppet pose tool (#7367). Same gestures as the Blender keymap, except the ones that move the view
+# here: Alt + left drag orbits and Alt + right drag zooms. "Navigation wins", so Twist (Alt + left) and Bend
+# (Alt + right) are left out of this tool keymap. They stay reachable with the Twist and Bend buttons in the header.
+# The menu of the tool is on right mouse PRESS, like the "Pose" context menu of this keymap (a CLICK would never
+# be produced).
+#
+# Middle mouse: keymap_transform_tool_mmb() copies every left CLICK_DRAG item of a non-fallback tool to
+# MIDDLEMOUSE PRESS, so this tool also gets three middle mouse items at runtime: plain (header mode), Ctrl (Rotate)
+# and Shift (Smooth). They are presses, not drags: the modal of slice 3 must start on a press, and end on the
+# release of the button that started it. Opting out would need an upstream hunk in the regex, so it is kept.
+#
+# Gestures that will shadow bindings of the "3D View" keymap once the operator acts (slice 2 and 3): lasso and
+# box select drags. The operator must pass through when nothing is picked under the pointer.
+def km_3d_view_tool_pose_puppet(params):
+    return (
+        "3D View Tool: Pose, Puppet",
+        {"space_type": 'VIEW_3D', "region_type": 'WINDOW'},
+        {"items": [
+            ("pose.puppet", {"type": params.tool_mouse, "value": 'CLICK_DRAG'}, None),
+            ("pose.puppet", {"type": params.tool_mouse, "value": 'CLICK_DRAG', "ctrl": True},
+             {"properties": [("mode", 'ROTATE')]}),
+            ("pose.puppet", {"type": 'RIGHTMOUSE', "value": 'CLICK_DRAG', "ctrl": True},
+             {"properties": [("mode", 'SCALE')]}),
+            ("pose.puppet", {"type": params.tool_mouse, "value": 'CLICK_DRAG', "shift": True},
+             {"properties": [("mode", 'SMOOTH')]}),
+            op_panel("VIEW3D_PT_puppet_context_menu", {"type": 'RIGHTMOUSE', "value": 'PRESS'}),
+        ]},
+    )
+
+
 def km_image_editor_tool_uv_select(params):
     return (
         "Image Editor Tool: Uv, Tweak",
@@ -3925,6 +3955,7 @@ def generate_keymaps_impl(params=None):
 
         # Tool System.
         km_3d_view_tool_select(params),
+        km_3d_view_tool_pose_puppet(params),  # BFA - native Puppet pose tool (#7367)
         km_3d_view_tool_interactive_add(params),
         km_image_editor_tool_uv_select(params),
         km_sequencer_editor_tool_select_preview(params),

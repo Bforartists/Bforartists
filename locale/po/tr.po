@@ -137865,3 +137865,116 @@ msgstr "Fırça ucunun merkezi etrafındaki temel dönüşü\nVarsayılan tuş h
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Şablon dokusunun dönüşü\nVarsayılan tuş haritasındaki kısayol: Ctrl + sağ fare tuşuyla sürükleme\nMaske dokusunun varsayılan tuş haritasındaki kısayolu: Ctrl + Alt + sağ fare tuşuyla sürükleme"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet"
+msgstr "Kukla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Full Body"
+msgstr "Tüm Vücut"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Puppet Pose"
+msgstr "Kukla Pozunu Sıfırla"
+
+# BFA - machine translated, please review
+msgid "Puppet"
+msgstr "Kukla"
+
+# BFA - machine translated, please review
+msgid "Puppet Options"
+msgstr "Kukla Seçenekleri"
+
+# BFA - machine translated, please review
+msgid "Choose the Puppet tool first"
+msgstr "Önce Kukla aracını seçin"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Pose"
+msgstr "Pozu Sıfırla"
+
+# BFA - machine translated, please review
+msgid "Hands"
+msgstr "Eller"
+
+# BFA - machine translated, please review
+msgid "Controls"
+msgstr "Kontroller"
+
+# BFA - machine translated, please review
+msgid "Pose the whole body by dragging the part you want to move, and the rest of the body follows"
+msgstr "Hareket ettirmek istediğiniz parçayı sürükleyerek tüm vücuda poz verin, vücudun geri kalanı onu takip eder"
+
+# BFA - machine translated, please review
+msgid "What dragging does"
+msgstr "Sürüklemenin ne yaptığı"
+
+# BFA - machine translated, please review
+msgid "Drag a part of the body and the rest follows"
+msgstr "Vücudun bir parçasını sürükleyin, geri kalanı takip eder"
+
+# BFA - machine translated, please review
+msgid "Turn the part under the pointer around its joint"
+msgstr "İşaretçinin altındaki parçayı eklemi etrafında döndürür"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer bigger or smaller"
+msgstr "İşaretçinin altındaki parçayı büyütür veya küçültür"
+
+# BFA - machine translated, please review
+msgid "Bend a bendy part, like a tail or a spine"
+msgstr "Kuyruk veya omurga gibi esnek bir parçayı büker"
+
+# BFA - machine translated, please review
+msgid "Twist the part along its own length"
+msgstr "Parçayı kendi uzunluğu boyunca burar"
+
+# BFA - machine translated, please review
+msgid "Paint over the pose to even out sudden changes between neighbouring parts"
+msgstr "Komşu parçalar arasındaki ani değişiklikleri yumuşatmak için poz üzerine boyayın"
+
+# BFA - machine translated, please review
+msgid "Move a quarter as far as the mouse does, for small precise changes (hold Shift to do the same)"
+msgstr "Farenin hareketinin dörtte biri kadar hareket eder; küçük ve hassas değişiklikler için (aynısı için Shift tuşunu basılı tutun)"
+
+# BFA - machine translated, please review
+msgid "How much of the body takes part: low moves only the part you grab, high moves more of the body, 100% moves the whole body"
+msgstr "Vücudun ne kadarının katıldığı: düşük düzey yalnızca tuttuğunuz parçayı, yüksek düzey vücudun daha fazlasını, %100 ise tüm vücudu hareket ettirir"
+
+# BFA - machine translated, please review
+msgid "Pick the level automatically from the part you grab"
+msgstr "Düzeyi tuttuğunuz parçaya göre otomatik seçer"
+
+# BFA - machine translated, please review
+msgid "Move the whole body with every drag (a level of 100%). Press again to go back to the automatic level"
+msgstr "Her sürüklemede tüm vücudu hareket ettirir (%100 düzey). Otomatik düzeye dönmek için tekrar basın"
+
+# BFA - machine translated, please review
+msgid "How much the rest of the body follows when you pull a hand or a foot"
+msgstr "Bir ele veya ayağa çektiğinizde vücudun geri kalanının ne kadar takip ettiği"
+
+# BFA - machine translated, please review
+msgid "Who moves the hands"
+msgstr "Elleri kimin hareket ettirdiği"
+
+# BFA - machine translated, please review
+msgid "The puppet moves the hands and the arms follow, whatever controls the rig has"
+msgstr "Rig’in hangi kontrollere sahip olduğuna bakılmaksızın kukla elleri hareket ettirir ve kollar takip eder"
+
+# BFA - machine translated, please review
+msgid "Dragging a hand moves the hand control of the rig, like grabbing it yourself"
+msgstr "Bir eli sürüklemek, onu kendiniz tutuyormuş gibi rig’in el kontrolünü hareket ettirir"
+
+# BFA - machine translated, please review
+msgid "Put the whole character back to its rest pose"
+msgstr "Tüm karakteri dinlenme pozuna geri döndürür"
+
+# BFA - machine translated, please review
+msgctxt "Armature"
+msgid "Fine"
+msgstr "Hassas"

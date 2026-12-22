@@ -168419,3 +168419,112 @@ msgstr "브러시 팁의 중심을 기준으로 한 기본 회전\n기본 키맵
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "스텐실 텍스처의 회전\n기본 키맵 단축키: Ctrl + 마우스 오른쪽 버튼 드래그\n마스크 텍스처 기본 키맵 단축키: Ctrl + Alt + 마우스 오른쪽 버튼 드래그"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet"
+msgstr "퍼핏"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Full Body"
+msgstr "전신"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Puppet Pose"
+msgstr "퍼핏 포즈 초기화"
+
+# BFA - machine translated, please review
+msgid "Puppet"
+msgstr "퍼핏"
+
+# BFA - machine translated, please review
+msgid "Puppet Options"
+msgstr "퍼핏 옵션"
+
+# BFA - machine translated, please review
+msgid "Choose the Puppet tool first"
+msgstr "먼저 퍼핏 도구를 선택하세요"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Pose"
+msgstr "포즈 초기화"
+
+# BFA - machine translated, please review
+msgid "Hands"
+msgstr "손"
+
+# BFA - machine translated, please review
+msgid "Pose the whole body by dragging the part you want to move, and the rest of the body follows"
+msgstr "움직이려는 부분을 드래그하여 온몸의 포즈를 잡습니다. 나머지 몸은 따라옵니다"
+
+# BFA - machine translated, please review
+msgid "What dragging does"
+msgstr "드래그 동작"
+
+# BFA - machine translated, please review
+msgid "Drag a part of the body and the rest follows"
+msgstr "몸의 한 부분을 드래그하면 나머지가 따라옵니다"
+
+# BFA - machine translated, please review
+msgid "Turn the part under the pointer around its joint"
+msgstr "포인터 아래의 부분을 관절을 중심으로 회전합니다"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer bigger or smaller"
+msgstr "포인터 아래의 부분을 더 크거나 작게 만듭니다"
+
+# BFA - machine translated, please review
+msgid "Bend a bendy part, like a tail or a spine"
+msgstr "꼬리나 척추처럼 휘어지는 부분을 구부립니다"
+
+# BFA - machine translated, please review
+msgid "Twist the part along its own length"
+msgstr "부분을 자신의 길이 방향으로 비틉니다"
+
+# BFA - machine translated, please review
+msgid "Paint over the pose to even out sudden changes between neighbouring parts"
+msgstr "포즈 위에 칠하여 이웃한 부분 사이의 급격한 변화를 고르게 합니다"
+
+# BFA - machine translated, please review
+msgid "Move a quarter as far as the mouse does, for small precise changes (hold Shift to do the same)"
+msgstr "마우스 이동량의 4분의 1만 움직여 작고 정밀하게 조정합니다 (Shift를 누르고 있어도 같습니다)"
+
+# BFA - machine translated, please review
+msgid "How much of the body takes part: low moves only the part you grab, high moves more of the body, 100% moves the whole body"
+msgstr "몸의 얼마나 많은 부분이 참여하는지: 낮으면 잡은 부분만, 높으면 몸의 더 많은 부분이, 100%면 온몸이 움직입니다"
+
+# BFA - machine translated, please review
+msgid "Pick the level automatically from the part you grab"
+msgstr "잡은 부분에 따라 레벨을 자동으로 선택합니다"
+
+# BFA - machine translated, please review
+msgid "Move the whole body with every drag (a level of 100%). Press again to go back to the automatic level"
+msgstr "드래그할 때마다 온몸을 움직입니다 (레벨 100%). 다시 누르면 자동 레벨로 돌아갑니다"
+
+# BFA - machine translated, please review
+msgid "How much the rest of the body follows when you pull a hand or a foot"
+msgstr "손이나 발을 당길 때 나머지 몸이 얼마나 따라오는지"
+
+# BFA - machine translated, please review
+msgid "Who moves the hands"
+msgstr "손을 움직이는 주체"
+
+# BFA - machine translated, please review
+msgid "The puppet moves the hands and the arms follow, whatever controls the rig has"
+msgstr "리그에 어떤 컨트롤이 있든 퍼핏이 손을 움직이고 팔이 따라옵니다"
+
+# BFA - machine translated, please review
+msgid "Dragging a hand moves the hand control of the rig, like grabbing it yourself"
+msgstr "손을 드래그하면 직접 잡은 것처럼 리그의 손 컨트롤이 움직입니다"
+
+# BFA - machine translated, please review
+msgid "Put the whole character back to its rest pose"
+msgstr "캐릭터 전체를 휴식 포즈로 되돌립니다"
+
+# BFA - machine translated, please review
+msgctxt "Armature"
+msgid "Fine"
+msgstr "미세"

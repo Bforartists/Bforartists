@@ -129,6 +129,10 @@ void ED_operatortypes_armature()
   WM_operatortype_append(POSE_OT_blend_with_rest);
   WM_operatortype_append(POSE_OT_breakdown);
   WM_operatortype_append(POSE_OT_blend_to_neighbors);
+  /* BFA - native Puppet pose tool, its Full Body switch and its reset button (#7367). */
+  WM_operatortype_append(POSE_OT_puppet);
+  WM_operatortype_append(POSE_OT_puppet_full_body);
+  WM_operatortype_append(POSE_OT_puppet_reset);
 }
 
 void ED_operatormacros_armature()

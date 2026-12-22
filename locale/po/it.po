@@ -85846,3 +85846,116 @@ msgstr "Rotazione di base della punta del pennello attorno al suo centro\nScorci
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotazione della texture stencil\nScorciatoia nella mappa dei tasti predefinita: Ctrl + trascina con il tasto destro\nScorciatoia della texture maschera nella mappa dei tasti predefinita: Ctrl + Alt + trascina con il tasto destro"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet"
+msgstr "Marionetta"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Full Body"
+msgstr "Corpo intero"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Puppet Pose"
+msgstr "Reimposta posa della marionetta"
+
+# BFA - machine translated, please review
+msgid "Puppet"
+msgstr "Marionetta"
+
+# BFA - machine translated, please review
+msgid "Puppet Options"
+msgstr "Opzioni marionetta"
+
+# BFA - machine translated, please review
+msgid "Choose the Puppet tool first"
+msgstr "Scegli prima lo strumento Marionetta"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Reset Pose"
+msgstr "Reimposta posa"
+
+# BFA - machine translated, please review
+msgid "Hands"
+msgstr "Mani"
+
+# BFA - machine translated, please review
+msgid "Controls"
+msgstr "Controlli"
+
+# BFA - machine translated, please review
+msgid "Pose the whole body by dragging the part you want to move, and the rest of the body follows"
+msgstr "Posa tutto il corpo trascinando la parte da muovere, il resto del corpo la segue"
+
+# BFA - machine translated, please review
+msgid "What dragging does"
+msgstr "Cosa fa il trascinamento"
+
+# BFA - machine translated, please review
+msgid "Drag a part of the body and the rest follows"
+msgstr "Trascina una parte del corpo e il resto la segue"
+
+# BFA - machine translated, please review
+msgid "Turn the part under the pointer around its joint"
+msgstr "Ruota la parte sotto il puntatore attorno alla sua articolazione"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer bigger or smaller"
+msgstr "Ingrandisce o rimpicciolisce la parte sotto il puntatore"
+
+# BFA - machine translated, please review
+msgid "Bend a bendy part, like a tail or a spine"
+msgstr "Piega una parte flessibile, come una coda o una colonna vertebrale"
+
+# BFA - machine translated, please review
+msgid "Twist the part along its own length"
+msgstr "Torce la parte lungo la sua stessa lunghezza"
+
+# BFA - machine translated, please review
+msgid "Paint over the pose to even out sudden changes between neighbouring parts"
+msgstr "Dipingi sulla posa per uniformare i cambiamenti improvvisi tra parti vicine"
+
+# BFA - machine translated, please review
+msgid "Move a quarter as far as the mouse does, for small precise changes (hold Shift to do the same)"
+msgstr "Muove di un quarto rispetto al mouse, per piccole modifiche precise (tieni premuto Maiusc per ottenere lo stesso effetto)"
+
+# BFA - machine translated, please review
+msgid "How much of the body takes part: low moves only the part you grab, high moves more of the body, 100% moves the whole body"
+msgstr "Quanta parte del corpo partecipa: un livello basso muove solo la parte afferrata, uno alto muove più corpo, 100% muove tutto il corpo"
+
+# BFA - machine translated, please review
+msgid "Pick the level automatically from the part you grab"
+msgstr "Sceglie il livello automaticamente in base alla parte afferrata"
+
+# BFA - machine translated, please review
+msgid "Move the whole body with every drag (a level of 100%). Press again to go back to the automatic level"
+msgstr "Muove tutto il corpo a ogni trascinamento (un livello del 100%). Premi di nuovo per tornare al livello automatico"
+
+# BFA - machine translated, please review
+msgid "How much the rest of the body follows when you pull a hand or a foot"
+msgstr "Quanto il resto del corpo segue quando tiri una mano o un piede"
+
+# BFA - machine translated, please review
+msgid "Who moves the hands"
+msgstr "Chi muove le mani"
+
+# BFA - machine translated, please review
+msgid "The puppet moves the hands and the arms follow, whatever controls the rig has"
+msgstr "La marionetta muove le mani e le braccia seguono, qualunque controllo abbia il rig"
+
+# BFA - machine translated, please review
+msgid "Dragging a hand moves the hand control of the rig, like grabbing it yourself"
+msgstr "Trascinare una mano muove il controllo della mano del rig, come se lo afferrassi tu stesso"
+
+# BFA - machine translated, please review
+msgid "Put the whole character back to its rest pose"
+msgstr "Riporta tutto il personaggio alla posa di riposo"
+
+# BFA - machine translated, please review
+msgctxt "Armature"
+msgid "Fine"
+msgstr "Preciso"

@@ -148,6 +148,7 @@ set_property(GLOBAL PROPERTY ICON_GEOM_NAMES
   ops.paint.weight_sample
   ops.paint.weight_sample_group
   ops.pose.breakdowner
+  ops.pose.puppet
   ops.pose.push
   ops.pose.relax
   ops.sculpt.border_face_set

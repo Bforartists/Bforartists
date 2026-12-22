@@ -245,6 +245,18 @@ void POSE_OT_blend_to_neighbors(wmOperatorType *ot);
 
 void POSE_OT_propagate(wmOperatorType *ot);
 
+/* `pose_puppet.cc` (BFA - native Puppet pose tool, #7367) */
+
+void POSE_OT_puppet(wmOperatorType *ot);
+void POSE_OT_puppet_full_body(wmOperatorType *ot);
+void POSE_OT_puppet_reset(wmOperatorType *ot);
+
+/**
+ * Write the settings the Puppet operator holds back to the tool of the active area, so the header
+ * of every window shows them. For the modal of slice 3 (the operator's own properties are a copy).
+ */
+void pose_puppet_tool_settings_store(bContext *C, wmOperator *op);
+
 /** \} */
 
 /* -------------------------------------------------------------------- */

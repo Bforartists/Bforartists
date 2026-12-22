@@ -255,7 +255,11 @@ class VIEW3D_HT_tool_header(Header):
         elif mode_string == "EDIT_MESH":
             layout.popover_group(context=".mesh_edit", **popover_kw)
         elif mode_string == "POSE":
-            layout.popover_group(context=".posemode", **popover_kw)
+            # BFA - with the Puppet tool active, "Puppet Options" takes the place of "Pose Options"
+            # at the far right of the header (#7367)
+            from bl_ui.space_puppet import draw_header_options
+            if not draw_header_options(context, layout):
+                layout.popover_group(context=".posemode", **popover_kw)
         elif mode_string == "PARTICLE":
             layout.popover_group(context=".particlemode", **popover_kw)
         elif mode_string == "OBJECT":
