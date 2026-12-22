@@ -124,9 +124,7 @@ static void long_axis(const Span<double3> pos, const Span<int3> tris, double &co
   sin_a = sa;
 }
 
-GatheredMesh gather_meshes(const Depsgraph &depsgraph,
-                           const Span<Object *> objects,
-                           const bool use_frame)
+GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> objects)
 {
   GatheredMesh result;
   Vector<double3> world;
@@ -169,7 +167,7 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph,
   result.object_offsets.append(world.size());
 
   AnalysisFrame &frame = result.frame;
-  if (use_frame && !world.is_empty()) {
+  if (!world.is_empty()) {
     double3 lo = world[0], hi = world[0];
     for (const double3 &p : world) {
       lo = math::min(lo, p);

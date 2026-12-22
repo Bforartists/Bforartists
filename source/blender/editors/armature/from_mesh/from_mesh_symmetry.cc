@@ -158,9 +158,8 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
 
   struct Cand {
     float3 n;
-    std::string name;
+    PlaneNormalSource source;
     float offsets[2];
-    const char *offset_names[2];
   };
   Vector<Cand> cands;
   for (const PlaneCandidate &pc : candidates) {
@@ -184,11 +183,9 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
     }
     Cand c;
     c.n = n;
-    c.name = pc.name;
+    c.source = pc.source;
     c.offsets[0] = math::dot(pc.origin, n);
     c.offsets[1] = 0.5f * (lo + hi);
-    c.offset_names[0] = "origin";
-    c.offset_names[1] = "box middle";
     cands.append(std::move(c));
   }
   if (cands.is_empty()) {
@@ -198,7 +195,8 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
   float best_cost = 1e30f;
   float3 best_n(1, 0, 0);
   float best_d = 0.0f;
-  std::string best_src;
+  PlaneNormalSource best_normal = PlaneNormalSource::WorldX;
+  PlaneOffsetSource best_offset = PlaneOffsetSource::Origin;
   Vector<std::pair<float3, float>> seen;
   for (const Cand &c : cands) {
     for (int o = 0; o < 2; o++) {
@@ -217,7 +215,8 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
         best_cost = cost;
         best_n = c.n;
         best_d = d;
-        best_src = c.name + " / " + c.offset_names[o];
+        best_normal = c.source;
+        best_offset = o == 0 ? PlaneOffsetSource::Origin : PlaneOffsetSource::BoxMiddle;
       }
     }
   }
@@ -247,7 +246,8 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
   plane.normal = best_n;
   plane.d = best_d;
   plane.share = share_within(mirror_dist(bvh, V, sel3, best_n, best_d), tol);
-  plane.source = best_src;
+  plane.normal_source = best_normal;
+  plane.offset_source = best_offset;
   plane.ok = plane.share >= SYMMETRY_SHARE_MIN;
   return plane;
 }
@@ -496,7 +496,7 @@ bool symmetrize_graph(Graph &g,
     }
   }
   if (tot > 0.0 && bad / tot > 1.0 - SUPPORT_MIN) {
-    info.reason = "mirrored half not inside the mesh";
+    info.reason = SymmetryRefusal::HalfOutside;
     return false;
   }
   /* Would the centre line fall apart? Count the pieces of the new graph. */
@@ -521,7 +521,7 @@ bool symmetrize_graph(Graph &g,
       }
     }
     if (pieces > pieces_before) {
-      info.reason = "centre line would fall apart";
+      info.reason = SymmetryRefusal::FallsApart;
       return false;
     }
   }

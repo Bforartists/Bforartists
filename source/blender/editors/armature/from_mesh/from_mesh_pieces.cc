@@ -38,8 +38,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
-#include <cstdlib>
 #include <limits>
 #include <memory>
 
@@ -482,23 +480,6 @@ bool extract_body_mesh(const TriMeshRef &mesh, const float diagonal, BodyMesh &r
     skin[l] = garment || membrane;
     skin_count += skin[l];
   }
-  if (std::getenv("AFM_LOG_SKIN") != nullptr) { /* TEMPORARY: the numbers behind the rule */
-    for (const int l : IndexRange(n)) {
-      std::fprintf(stderr,
-                   "SKIN shell %d%s tris %d area %.4f rho %.4f closed %d inside %.2f layer %.2f "
-                   "touches %d -> %s\n",
-                   l,
-                   l == core ? " (core)" : "",
-                   int(tris_of[l].size()),
-                   facts[l].area / (diagonal * diagonal),
-                   facts[l].rho,
-                   int(facts[l].closed),
-                   facts[l].inside,
-                   facts[l].layer,
-                   facts[l].touches,
-                   skin[l] ? "SKIN" : "keep");
-    }
-  }
   if (skin_count == 0) {
     return false;
   }
@@ -548,8 +529,7 @@ bool detect_assembly(const TriMeshRef &mesh,
     return false;
   }
   as.labels = labels;
-  /* TEMPORARY test hook (review 4): AFM_TEST_NO_DOMINANT switches the dominant shell rule off. */
-  if (!forced && std::getenv("AFM_TEST_NO_DOMINANT") == nullptr) {
+  if (!forced) {
     Vector<double> area(labels.size(), 0.0);
     double total = 0.0;
     for (const int f : mesh.tris.index_range()) {
@@ -566,10 +546,7 @@ bool detect_assembly(const TriMeshRef &mesh,
     {
       return false;
     }
-    /* TEMPORARY test hook (review 4): AFM_TEST_NO_ATTACH switches the next rule off. */
-    if (std::getenv("AFM_TEST_NO_ATTACH") == nullptr &&
-        parts_attached_to_core(mesh, as.face_label, labels))
-    {
+    if (parts_attached_to_core(mesh, as.face_label, labels)) {
       return false;
     }
   }

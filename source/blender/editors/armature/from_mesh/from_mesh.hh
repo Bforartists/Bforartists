@@ -87,11 +87,8 @@ struct GatheredMesh {
 /**
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
  * The only step that reads scene data, everything after it works on plain arrays.
- * `use_frame` false keeps plain world positions (the temporary test operator's older steps).
  */
-GatheredMesh gather_meshes(const Depsgraph &depsgraph,
-                           Span<Object *> objects,
-                           bool use_frame = true);
+GatheredMesh gather_meshes(const Depsgraph &depsgraph, Span<Object *> objects);
 
 /** Borrowed view of a triangle mesh. */
 struct TriMeshRef {
@@ -266,6 +263,19 @@ struct VoxelSettings {
    * thinning do not change.
    */
   int plan_samples = 200000;
+  /**
+   * Most voxels the medial sheet of the distance field may have (the deepest two layers, counted
+   * before thinning) before the voxel size is made coarser. A plate of a few voxels thickness
+   * keeps a sheet of about its area / (2 voxel^2) voxels and the later steps are slow in that
+   * number. Normal shapes stay below 90000 (a ribbon); a box of thin plates has 1030000.
+   */
+  int max_sheet_voxels = 250000;
+  /**
+   * A voxel size that was already made coarser for a big sheet in an earlier run on the same mesh
+   * (0 = none): the later runs of a Variation start there and skip the fine grid that would only
+   * be thrown away again.
+   */
+  float min_voxel_size = 0.0f;
   /** Spurs shorter than this many voxels are noise; negative = 12 * (1 - detail). */
   float noise_voxels = -1.0f;
   /** Chains between two junctions shorter than this many voxels become one junction. */
@@ -564,6 +574,8 @@ struct BoneSpec {
 struct BuildParams {
   bool use_bone_colors = true;
   bool show_in_front = true;
+  /** `eArmature_Drawtype` of the armature (Octahedral, Stick, B-Bone, Envelope, Wire). */
+  int display_type = 0;
 };
 
 /**

@@ -6,20 +6,21 @@
  * \ingroup edarmature
  *
  * BFA - Armature from Mesh (#7301): centre line by voxel thinning. C++ port of
- * `skeleton_voxel.py` (round 3 of the Python prototype), called with `bridge = 0` as the tool does.
+ * `skeleton_voxel.py` (round 3 of the Python prototype), called with `bridge = 0` as the tool
+ * does.
  *
  * Steps (timed apart in the result):
  * - size: voxel size h from the measured thickness (inward rays from surface samples, 1st
  *   percentile / thin_div), raised if the mesh volume would need more than `budget` voxels.
- * - fill: inside voxels by ray parity in voxel columns, per shell; a closed shell uses one axis, an
- *   open shell the majority of the three axes; holes are capped first so open shells still get an
+ * - fill: inside voxels by ray parity in voxel columns, per shell; a closed shell uses one axis,
+ * an open shell the majority of the three axes; holes are capped first so open shells still get an
  *   inside. The shells are united.
  * - tiles: inside voxels in 16^3 tiles (dense bytes inside a tile, a small index over tiles), so a
  *   tree of 4 m at 2 mm needs the memory of the tree, not of its bounding box.
  * - distance: layer by layer distance to the outside (6 neighbours), used only as removal ORDER.
  * - thin: topology preserving thinning. Voxels are removed layer by layer; inside a layer only
- *   "simple" voxels (Bertrand and Malandain test: 26-connected object, 6-connected background) that
- *   are not curve end points are removed. The 8 parity classes of (x,y,z) are removed one after
+ *   "simple" voxels (Bertrand and Malandain test: 26-connected object, 6-connected background)
+ * that are not curve end points are removed. The 8 parity classes of (x,y,z) are removed one after
  *   the other: two voxels of a class are never neighbours, so removing a class in parallel equals
  *   removing it one by one, and the result does not depend on the thread count.
  * - graph: skeleton voxels -> graph on 26 neighbours, triangles removed (longest edge each).
@@ -45,6 +46,7 @@
 #include <bit>
 #include <cmath>
 #include <limits>
+#include <memory>
 #include <tuple>
 
 #include "BLI_disjoint_set.hh"
@@ -62,6 +64,8 @@ namespace {
 /** \name 26 neighbours and the simple point test
  * \{ */
 
+/** Most times the voxel size is made coarser for a big medial sheet (see #voxel_centre_line). */
+constexpr int MAX_COARSEN_ATTEMPTS = 2;
 constexpr int TS = 16;
 constexpr int TSH = 4;
 
@@ -115,7 +119,8 @@ static const NeighbourTables &tables()
   return t;
 }
 
-/** The connected part of `set` that holds `seed` (a single cell bit), by flood fill on bit masks. */
+/** The connected part of `set` that holds `seed` (a single cell bit), by flood fill on bit masks.
+ */
 static uint32_t flood(const uint32_t set, const uint32_t seed, const std::array<uint32_t, 26> &adj)
 {
   uint32_t comp = seed;
@@ -193,7 +198,8 @@ struct Tiles {
     for (const int i : coords.index_range()) {
       c[i] = coords[i] + shift;
     }
-    dims = int3((hi.x + shift.x) >> TSH, (hi.y + shift.y) >> TSH, (hi.z + shift.z) >> TSH) + int3(2);
+    dims = int3((hi.x + shift.x) >> TSH, (hi.y + shift.y) >> TSH, (hi.z + shift.z) >> TSH) +
+           int3(2);
     const int64_t total = int64_t(dims.x) * dims.y * dims.z;
     Vector<uint8_t> has(total, 0);
     for (const int3 &p : c) {
@@ -239,7 +245,8 @@ struct Tiles {
   }
 };
 
-/** Layer index (6 neighbour distance to the outside, 1 = surface layer) in `tl.dt`; returns the count. */
+/** Layer index (6 neighbour distance to the outside, 1 = surface layer) in `tl.dt`; returns the
+ * count. */
 static int distance_layers(Tiles &tl)
 {
   const NeighbourTables &t = tables();
@@ -355,7 +362,8 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
 /** \name Mesh preparation: shells, capping, thickness, fill
  * \{ */
 
-/** Connected pieces of a triangle mesh: label per vertex = lowest vertex id, per triangle edge check. */
+/** Connected pieces of a triangle mesh: label per vertex = lowest vertex id, per triangle edge
+ * check. */
 struct ShellInfo {
   Vector<int> label;
   /** Labels of shells with an edge that is not shared by exactly two triangles. */
@@ -630,7 +638,8 @@ static void columns(Span<double3> Q,
             const double l2 = ((u[1] - u[0]) * (y - v[0]) - (x - u[0]) * (v[1] - v[0])) / d;
             const double l0 = 1.0 - l1 - l2;
             if (l0 >= 0 && l1 >= 0 && l2 >= 0) {
-              out.append({uint64_t(pu) * 65536u + uint64_t(pv), l0 * w[0] + l1 * w[1] + l2 * w[2]});
+              out.append(
+                  {uint64_t(pu) * 65536u + uint64_t(pv), l0 * w[0] + l1 * w[1] + l2 * w[2]});
             }
           }
         }
@@ -751,7 +760,8 @@ static Adjacency build_graph(Span<int3> sc)
     }
     for (int i = 0; i < K; i++) {
       const int64_t nk = key_of(sc[i] + off);
-      const auto it = std::lower_bound(sorted.begin(), sorted.end(), std::pair<int64_t, int>(nk, -1));
+      const auto it = std::lower_bound(
+          sorted.begin(), sorted.end(), std::pair<int64_t, int>(nk, -1));
       if (it != sorted.end() && it->first == nk) {
         edges.append(int2(i, it->second));
       }
@@ -1135,8 +1145,7 @@ VoxelPlan plan_voxel_grid(const TriMeshRef &mesh, const VoxelSettings &settings)
   const Prepared p = prepare(mesh);
   const Vector<float3> Vf = to_float(p.V);
   const SurfaceBVH bvh(Vf, p.T);
-  const double thin_t = estimate_thin(
-      bvh, p.V, p.T, p.diag, settings.seed, settings.plan_samples);
+  const double thin_t = estimate_thin(bvh, p.V, p.T, p.diag, settings.seed, settings.plan_samples);
   const double h = voxel_size_for(thin_t, signed_volume(p.V, p.T), p.diag, settings);
   plan.thin = float(thin_t);
   plan.voxel_size = float(h);
@@ -1184,30 +1193,58 @@ CentreLine voxel_centre_line(const TriMeshRef &mesh,
   double t0 = now_seconds();
   const double thin_t = estimate_thin(bvh, p.V, p.T, p.diag, settings.seed, settings.thin_samples);
   const double volume = signed_volume(p.V, p.T);
-  const double h = voxel_size_for(thin_t, volume, p.diag, settings);
+  double h = voxel_size_for(thin_t, volume, p.diag, settings);
+  const double h_natural = h;
+  h = std::max(h, double(settings.min_voxel_size));
   out.timing.append({"size", now_seconds() - t0});
 
-  t0 = now_seconds();
-  const double3 origin = p.lo - 3.0 * h;
-  int64_t dims[3];
-  for (int c = 0; c < 3; c++) {
-    dims[c] = int64_t(std::ceil((p.hi[c] - p.lo[c]) / h)) + 8;
-  }
-  const Vector<int64_t> keys = fill_inside(Vc, Tc, shells, origin, h, dims);
-  if (keys.is_empty()) {
-    return out;
-  }
-  Vector<int3> coords(keys.size());
-  for (const int i : keys.index_range()) {
-    const int64_t k = keys[i];
-    coords[i] = int3(int(k / (dims[1] * dims[2])), int((k / dims[2]) % dims[1]), int(k % dims[2]));
-  }
-  out.timing.append({"fill", now_seconds() - t0});
+  /* BFA - a thin SHEET (a plate a few voxels thick, a lampshade) does not thin down to a curve:
+   * the medial sheet stays, with about area / (2 h^2) voxels, and every later step pays for it (a
+   * box of six plates of 4 mm: 1 million skeleton voxels, 12 s for 72 triangles, and 8 minutes
+   * with Variation 11). The voxel size comes from the thinnest part and grows with nothing else,
+   * so the grid is made coarser here when the sheet part is too big: `sheet` counts the voxels in
+   * the deepest two layers of the distance field (the medial sheet, known before any thinning).
+   * Normal shapes stay far below the limit (largest of the 86 test shapes and 28 real meshes:
+   * 90000, a ribbon; the box of plates: 1030000), so their grids and rigs do not change. */
+  double3 origin;
+  std::unique_ptr<Tiles> tiles;
+  int layers = 0;
+  for (int attempt = 0;; attempt++) {
+    t0 = now_seconds();
+    origin = p.lo - 3.0 * h;
+    int64_t dims[3];
+    for (int c = 0; c < 3; c++) {
+      dims[c] = int64_t(std::ceil((p.hi[c] - p.lo[c]) / h)) + 8;
+    }
+    const Vector<int64_t> keys = fill_inside(Vc, Tc, shells, origin, h, dims);
+    if (keys.is_empty()) {
+      return out;
+    }
+    Vector<int3> coords(keys.size());
+    for (const int i : keys.index_range()) {
+      const int64_t k = keys[i];
+      coords[i] = int3(
+          int(k / (dims[1] * dims[2])), int((k / dims[2]) % dims[1]), int(k % dims[2]));
+    }
+    out.timing.append({"fill", now_seconds() - t0});
 
-  t0 = now_seconds();
-  Tiles tl(coords);
-  const int layers = distance_layers(tl);
-  out.timing.append({"tiles_distance", now_seconds() - t0});
+    t0 = now_seconds();
+    tiles = std::make_unique<Tiles>(coords);
+    layers = distance_layers(*tiles);
+    out.timing.append({"tiles_distance", now_seconds() - t0});
+
+    const int deepest = std::max(layers - 1, 2);
+    int64_t sheet = 0;
+    for (const int3 &c : tiles->c) {
+      sheet += tiles->dt[tiles->flat(c)] >= deepest;
+    }
+    if (sheet <= settings.max_sheet_voxels || attempt >= MAX_COARSEN_ATTEMPTS) {
+      break;
+    }
+    /* The sheet shrinks with the square of the voxel size; aim below the limit. */
+    h *= std::sqrt(double(sheet) / (0.4 * double(settings.max_sheet_voxels)));
+  }
+  Tiles &tl = *tiles;
 
   t0 = now_seconds();
   Vector<int3> sc;
@@ -1334,8 +1371,9 @@ CentreLine voxel_centre_line(const TriMeshRef &mesh,
   }
   out.timing.append({"total", now_seconds() - t_start});
   out.info.append({"voxel_size", h});
+  out.info.append({"sheet_coarsened", h > h_natural ? 1.0 : 0.0});
   out.info.append({"thin_thickness", thin_t});
-  out.info.append({"voxels", double(keys.size())});
+  out.info.append({"voxels", double(tl.c.size())});
   out.info.append({"layers", double(layers)});
   out.info.append({"skeleton_voxels", double(sc.size())});
   out.info.append({"capped_loops", double(capped)});

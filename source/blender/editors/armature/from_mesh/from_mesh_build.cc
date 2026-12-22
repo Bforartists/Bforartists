@@ -15,8 +15,8 @@
 
 #include "BLI_array.hh"
 #include "BLI_math_matrix.hh"
-#include "BLI_math_vector_c.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_math_vector_c.hh"
 
 #include "DNA_armature_types.h"
 #include "DNA_object_types.h"
@@ -84,15 +84,18 @@ Object *build_armature_object(Main &bmain,
   }
 
   bArmature *arm = id_cast<bArmature *>(ob->data);
+  /* The look in the viewport only: bones, radii and weights are the same in every mode. Envelope
+   * draws the bone radii set below (the inside radii measured on the mesh), no other values are
+   * needed for it. */
+  arm->drawtype = eArmature_Drawtype(params.display_type);
   const float4x4 world_to_object = math::invert(object_to_world);
 
   /* Only the collections that get a bone, always in the order of #BoneGroup. */
   std::array<BoneCollection *, 6> collections = {};
   for (const int i : IndexRange(collections.size())) {
     const BoneGroup group = BoneGroup(i);
-    if (std::any_of(bones.begin(), bones.end(), [&](const BoneSpec &bone) {
-          return bone.group == group;
-        }))
+    if (std::any_of(
+            bones.begin(), bones.end(), [&](const BoneSpec &bone) { return bone.group == group; }))
     {
       collections[i] = ANIM_armature_bonecoll_new(arm, group_info(group).name);
     }

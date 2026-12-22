@@ -61,9 +61,6 @@ struct RigOptions {
   RootMode root = RootMode::Lowest;
   bool symmetry = true;
   int variation = 0;
-  /** Part 2 decision, see #EVEN_BRANCH_SNAP. Test hook: the operator can override it (TEMPORARY).
-   */
-  float branch_snap = EVEN_BRANCH_SNAP;
   bool palm = true;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
@@ -87,15 +84,29 @@ struct AnalysisInput {
   float3 world_origin = float3(0.0f);
   bool has_cursor = false;
   float3 cursor = float3(0.0f);
-  /**
-   * TEMPORARY test hook: a centre line computed elsewhere (the Python reference), so that the
-   * rules can be compared without the differences of the centre-line methods. `raw_method` is
-   * "LIMBS" or "BLOB".
-   */
-  const CentreLine *raw_line = nullptr;
-  std::string raw_method;
-  float raw_voxel_size = 0.0f;
 };
+
+/** What the mirror step found, for the summary line (the operator turns it into translated text).
+ */
+enum class SymmetryStatus : int {
+  /** The option is off. */
+  Off,
+  /** No mirror plane found: a plain rig. */
+  Plain,
+  /** A plane was found but the mirrored centre line did not hold (see #SymmetryRefusal). */
+  NotEnough,
+  /** The rig is mirror symmetric. */
+  Symmetric,
+  /** Separate rigid pieces: no mirror step. */
+  Pieces,
+};
+
+/** Where the normal of the mirror plane came from. */
+enum class PlaneNormalSource : int { LocalX, WorldX };
+/** Where the offset of the mirror plane came from. */
+enum class PlaneOffsetSource : int { Origin, BoxMiddle };
+/** Why a found plane was not used. */
+enum class SymmetryRefusal : int { None, HalfOutside, FallsApart };
 
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
 struct RigResult {
@@ -106,8 +117,12 @@ struct RigResult {
   /** "AUTO" picks are reported as the method that ran: "LIMBS", "BLOB" or "PIECES". */
   std::string method;
   bool symmetric = false;
-  /** Message shown to the user (symmetry status). */
-  std::string symmetry_message;
+  /** What the user is told about the symmetry: status and the facts of the message. */
+  SymmetryStatus symmetry_status = SymmetryStatus::Off;
+  PlaneNormalSource plane_normal_source = PlaneNormalSource::WorldX;
+  PlaneOffsetSource plane_offset_source = PlaneOffsetSource::Origin;
+  float symmetry_share = 0.0f;
+  SymmetryRefusal symmetry_refusal = SymmetryRefusal::None;
   /** Mirror plane of a symmetric rig, world space: normal (horizontal, unit) and offset. */
   float3 plane_normal = float3(1.0f, 0.0f, 0.0f);
   float plane_d = 0.0f;
@@ -141,7 +156,7 @@ RigResult analyse_rig(const AnalysisInput &input, const RigOptions &options, Pro
 struct PlaneCandidate {
   float3 normal;
   float3 origin;
-  const char *name;
+  PlaneNormalSource source;
 };
 
 struct MirrorPlane {
@@ -153,7 +168,8 @@ struct MirrorPlane {
   float share = 0.0f;
   /** At least #SYMMETRY_SHARE_MIN. */
   bool ok = false;
-  std::string source;
+  PlaneNormalSource normal_source = PlaneNormalSource::WorldX;
+  PlaneOffsetSource offset_source = PlaneOffsetSource::Origin;
 };
 
 constexpr float SYMMETRY_SHARE_MIN = 0.95f;
@@ -175,7 +191,7 @@ struct Frame {
 };
 
 struct SymmetryInfo {
-  std::string reason;
+  SymmetryRefusal reason = SymmetryRefusal::None;
 };
 
 /**

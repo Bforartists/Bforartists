@@ -34,7 +34,6 @@ set(SRC
 
   # BFA - Armature from Mesh (#7301), Bforartists only.
   from_mesh/armature_from_mesh.cc
-  from_mesh/armature_from_mesh_debug.cc  # TEMPORARY test hook, remove before the pull request
   from_mesh/from_mesh.hh
   from_mesh/from_mesh_build.cc
   from_mesh/from_mesh_bvh.cc

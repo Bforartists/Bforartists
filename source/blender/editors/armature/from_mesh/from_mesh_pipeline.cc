@@ -39,10 +39,12 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
-#include <cstdlib>
 #include <limits>
 #include <memory>
+#include <queue>
+#include <vector>
 
+#include "BLI_map.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
 
@@ -229,6 +231,13 @@ struct SharedWork {
   /** The centre line of one number, kept for the candidates that reuse it (-1 = none). */
   int centre_number = -1;
   CentreChoice centre;
+  /** The cleaned-up graph of that centre line (`graph_number` = the number it was made for, -1 =
+   * none): the candidates that share the centre line start from a copy of it. */
+  int graph_number = -1;
+  Graph graph;
+  /** Voxel size of a Variation candidate that had to make the grid coarser for a big sheet (0 =
+   * none; never set by the default centre line, see #centre_line_stage). */
+  float voxel_min_size = 0.0f;
   std::unique_ptr<SurfaceBVH> bvh;
 };
 
@@ -324,6 +333,9 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
       vs.turn_angle = vp.turn;
       vs.turn_axis = turn_axis;
     }
+    if (shared != nullptr) {
+      vs.min_voxel_size = shared->voxel_min_size;
+    }
     const ScaledProgress p{progress, is_auto ? 0.5f : 0.0f, 1.0f};
     voxel = voxel_centre_line(mesh, vs, p);
     if (!voxel.finished) {
@@ -333,6 +345,15 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
     for (const NamedValue &v : voxel.info) {
       if (std::string(v.name) == "voxel_size") {
         out.voxel_size = float(v.value);
+      }
+      /* Not remembered from the default centre line (number 0): a Variation call makes it only
+       * when the default is not in the cache yet, so the candidates would start on another grid
+       * depending on what ran before in the session, and the same number would give another rig.
+       */
+      if (std::string(v.name) == "sheet_coarsened" && v.value > 0.0 && shared != nullptr &&
+          variation > 0)
+      {
+        shared->voxel_min_size = out.voxel_size;
       }
     }
     if (is_auto) {
@@ -465,7 +486,6 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&o.spacing, sizeof(o.spacing));
   mix(&o.root, sizeof(o.root));
   mix(&o.symmetry, sizeof(o.symmetry));
-  mix(&o.branch_snap, sizeof(o.branch_snap));
   mix(&in.cursor, sizeof(in.cursor));
   mix(&in.local_x, sizeof(in.local_x));
   mix(&in.object_origin, sizeof(in.object_origin));
@@ -541,7 +561,7 @@ static RigResult analyse_once(const AnalysisInput &in,
       R.vertex_bone = rig.vertex_bone;
       R.method = "PIECES";
       R.symmetric = false;
-      R.symmetry_message = "One bone per piece";
+      R.symmetry_status = SymmetryStatus::Pieces;
       R.chains = rig.bones.size();
       R.timing.append({"pieces", now_seconds() - t0});
       return R;
@@ -557,9 +577,9 @@ static RigResult analyse_once(const AnalysisInput &in,
     t0 = now_seconds();
     Vector<PlaneCandidate> cands;
     if (in.single_object) {
-      cands.append({in.local_x, in.object_origin, "local X"});
+      cands.append({in.local_x, in.object_origin, PlaneNormalSource::LocalX});
     }
-    cands.append({in.world_x, in.world_origin, "world X"});
+    cands.append({in.world_x, in.world_origin, PlaneNormalSource::WorldX});
     if (!shared.plane_done) {
       shared.plane = find_plane(mesh, bvh, diag, sym_tol, cands);
       shared.plane_done = true;
@@ -577,12 +597,7 @@ static RigResult analyse_once(const AnalysisInput &in,
   const ScaledProgress centre_cb{progress, s_centre, s_centre + W_CENTRE};
   auto centre_fn = [&](const float f) { return centre_cb(f); };
   CentreChoice cc;
-  if (in.raw_line != nullptr) {
-    cc.line = *in.raw_line;
-    cc.method = in.raw_method;
-    cc.voxel_size = in.raw_voxel_size;
-  }
-  else if (shared.centre_number == centre_number && shared.centre.finished) {
+  if (shared.centre_number == centre_number && shared.centre.finished) {
     /* A candidate of the same number: the centre line is the expensive step and stays. */
     cc = shared.centre;
   }
@@ -616,13 +631,24 @@ static RigResult analyse_once(const AnalysisInput &in,
     return R;
   }
   t0 = now_seconds();
-  Graph g = graph_from_centre_line(cc.line);
-  inside_radii(g, bvh);
-  join_graph_pieces(g, mesh);
-  finish_radii(g);
-  if (cc.method == "LIMBS") {
-    refine_centre(g, bvh);
+  /* BFA - the graph clean-up (radii, joining the pieces) depends on the centre line only, so the
+   * candidates of a Variation that share a centre line start from a copy of it: on a mesh with a
+   * big centre line (a thinned sheet: 20000 nodes) it took half a second per candidate. */
+  Graph g;
+  if (shared.graph_number == centre_number && shared.centre_number == centre_number) {
+    g = shared.graph;
+  }
+  else {
+    g = graph_from_centre_line(cc.line);
+    inside_radii(g, bvh);
+    join_graph_pieces(g, mesh);
     finish_radii(g);
+    if (cc.method == "LIMBS") {
+      refine_centre(g, bvh);
+      finish_radii(g);
+    }
+    shared.graph = g;
+    shared.graph_number = centre_number;
   }
   R.timing.append({"graph", now_seconds() - t0});
 
@@ -634,7 +660,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     return R;
   }
   t0 = now_seconds();
-  R.symmetry_message = opts.symmetry ? "Not symmetric: plain rig" : "Symmetry off";
+  R.symmetry_status = opts.symmetry ? SymmetryStatus::Plain : SymmetryStatus::Off;
   std::optional<Frame> frame;
   Vector<float3> Vf;
   std::unique_ptr<SurfaceBVH> bvh_f;
@@ -674,15 +700,15 @@ static RigResult analyse_once(const AnalysisInput &in,
       if (in.has_cursor) {
         cursor = cur_f;
       }
-      char msg[128];
-      std::snprintf(msg, sizeof(msg), " (share %.2f)", plane->share);
-      R.symmetry_message = "Symmetric about the plane of " + plane->source + msg;
+      R.symmetry_status = SymmetryStatus::Symmetric;
+      R.plane_normal_source = plane->normal_source;
+      R.plane_offset_source = plane->offset_source;
+      R.symmetry_share = plane->share;
     }
     else {
       frame.reset();
-      R.symmetry_message = "Not symmetric enough for a mirrored centre line (" +
-                           (sinfo.reason.empty() ? std::string("?") : sinfo.reason) +
-                           "): plain rig";
+      R.symmetry_status = SymmetryStatus::NotEnough;
+      R.symmetry_refusal = sinfo.reason;
     }
   }
   R.timing.append({"symmetry", now_seconds() - t0});
@@ -732,6 +758,13 @@ static RigResult analyse_once(const AnalysisInput &in,
   int total_chains = 0;
   for (const int oi : order.index_range()) {
     const Vector<int> &comp = pieces[order[oi]];
+    /* BFA - Max Bones holds for the whole rig: the pieces are done longest first, and when the
+     * bones already made use the budget the shorter ones are left out (they were the noise of a
+     * thinned sheet, hundreds of them gave 514 bones against a limit of 30). */
+    const int budget = opts.max_bones - int(all_bones.size());
+    if (oi > 0 && budget <= 0) {
+      break;
+    }
     steps.at(s_chains, W_CHAINS, float(oi) / float(order.size()));
     if (stopped()) {
       return R;
@@ -784,7 +817,9 @@ static RigResult analyse_once(const AnalysisInput &in,
       cp.bone_scale *= std::exp2(-DETAIL_BONE_GAIN * (opts.detail - AUTO_PICK_DETAIL));
     }
     cp.bone_length = opts.bone_length;
-    cp.max_bones = std::max<int>(8, opts.max_bones / std::max<int>(pieces.size(), 1));
+    /* BFA - the share of one piece, but never more than what is left of Max Bones. */
+    cp.max_bones = std::min(std::max<int>(8, opts.max_bones / std::max<int>(pieces.size(), 1)),
+                            std::max(budget, 1));
     cp.noise = cc.method == "BLOB" ? cc.voxel_size * 1.2f : 0.0f;
     /* Leaf chains shorter than (0.8 + 2.5 x (1 - max(detail, 0.6))) x their mean radius are stubs;
      * Detail below 0.6 prunes by limb size instead (chains). */
@@ -794,7 +829,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     cp.detail = opts.detail;
     cp.main_min = symmetric ? 3 : 0;
     cp.spacing = opts.spacing;
-    cp.branch_snap = opts.branch_snap;
+    cp.branch_snap = EVEN_BRANCH_SNAP;
     Vector<Chain> ch = build_piece_chains(tree, cp);
     if (opts.palm) {
       make_palms(ch, V, diag, opts.bone_length);
@@ -1070,18 +1105,111 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
   return with_thin_ratio(std::move(nearest));
 }
 
-}  // namespace blender::ed::armature::from_mesh
-
-namespace blender::ed::armature::from_mesh {
+/**
+ * BFA - the last guard of Max Bones: while the rig has more bones than the limit, the shortest
+ * bone that has no child is taken away (ties: the one made last), together with its mirror twin.
+ * The vertices that followed it follow its parent. The limit is kept in every method, also when
+ * the rules above produced more (Separate Pieces with hundreds of parts, a chain that cannot be
+ * simplified further). Rigs within the limit are not touched.
+ */
+static void limit_bones(RigResult &R, const int max_bones)
+{
+  const int n = R.bones.size();
+  if (n <= max_bones || max_bones < 1) {
+    return;
+  }
+  Vector<int> children(n, 0);
+  for (const BoneSpec &b : R.bones) {
+    if (b.parent >= 0) {
+      children[b.parent]++;
+    }
+  }
+  /* Smallest (length, -index) first. */
+  using Item = std::pair<float, int>;
+  auto later = [](const Item &a, const Item &b) {
+    return a.first != b.first ? a.first > b.first : a.second < b.second;
+  };
+  std::priority_queue<Item, std::vector<Item>, decltype(later)> leaves(later);
+  auto length_of = [&](const int i) { return math::distance(R.bones[i].head, R.bones[i].tail); };
+  for (int i = 0; i < n; i++) {
+    if (children[i] == 0) {
+      leaves.push({length_of(i), i});
+    }
+  }
+  Vector<bool> removed(n, false);
+  /* Where the vertices of a removed bone go: its parent. */
+  Vector<int> redirect(n);
+  for (int i = 0; i < n; i++) {
+    redirect[i] = i;
+  }
+  int count = n;
+  auto remove = [&](const int i) {
+    removed[i] = true;
+    count--;
+    const int p = R.bones[i].parent;
+    redirect[i] = p;
+    if (p >= 0 && --children[p] == 0) {
+      leaves.push({length_of(p), p});
+    }
+  };
+  /* A mirror pair (`name.L` / `name.R`) goes together: taking one side only would leave a rig
+   * that is not symmetric any more (a finger less on the right, found by the review's fuzz run).
+   * The twin goes too when it has no child either; the rig can then end one bone below the limit.
+   */
+  Map<std::string, int> index_of_name;
+  for (int i = 0; i < n; i++) {
+    index_of_name.add_overwrite(R.bones[i].name, i);
+  }
+  auto twin_of = [&](const int i) {
+    const std::string &name = R.bones[i].name;
+    const int64_t size = name.size();
+    if (size < 3 || name[size - 2] != '.' || (name.back() != 'L' && name.back() != 'R')) {
+      return -1;
+    }
+    std::string twin = name;
+    twin.back() = name.back() == 'L' ? 'R' : 'L';
+    return index_of_name.lookup_default(twin, -1);
+  };
+  while (count > max_bones && !leaves.empty()) {
+    const int i = leaves.top().second;
+    leaves.pop();
+    if (removed[i]) {
+      continue; /* Already taken as the twin of another bone. */
+    }
+    remove(i);
+    const int t = twin_of(i);
+    if (t >= 0 && !removed[t] && children[t] == 0) {
+      remove(t);
+    }
+  }
+  Vector<int> new_index(n, -1);
+  Vector<BoneSpec> kept;
+  for (int i = 0; i < n; i++) {
+    if (!removed[i]) {
+      new_index[i] = kept.size();
+      kept.append(std::move(R.bones[i]));
+    }
+  }
+  for (BoneSpec &b : kept) {
+    /* The parent of a kept bone is kept (only leaves are taken). */
+    b.parent = b.parent >= 0 ? new_index[b.parent] : -1;
+  }
+  for (int &vb : R.vertex_bone) {
+    int i = vb;
+    while (i >= 0 && removed[i]) {
+      i = redirect[i];
+    }
+    vb = i >= 0 ? new_index[i] : -1;
+  }
+  R.bones = std::move(kept);
+}
 
 RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
 {
   /* BFA - round 5: clothes lying on a body and thin membranes between other shells do not make a
    * centre line of their own; the rig comes from the body shells and the weights of every vertex
    * from its bones (`extract_body_mesh`). Not for Separate Pieces, where every shell is a part. */
-  if (opts.shape != Shape::Pieces && !in.mesh.positions.is_empty() &&
-      std::getenv("AFM_TEST_NO_SKIN") == nullptr)
-  {
+  if (opts.shape != Shape::Pieces && !in.mesh.positions.is_empty()) {
     float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
     for (const float3 &p : in.mesh.positions) {
       lo = math::min(lo, p);
@@ -1100,13 +1228,17 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       RigResult R = analyse_rig_mesh(in_body, opts, progress);
       /* A body that is an assembly of rigid parts by itself keeps the whole selection: its
        * per-vertex bone list belongs to the vertices of the body mesh, not of the selection. */
-      if (!R.finished || R.method != "PIECES") {
+      /* BFA - a body analysis that ended without bones falls back to the whole selection. */
+      if (!R.finished || (!R.bones.is_empty() && R.method != "PIECES")) {
         R.info.append({"skin_shells", double(body.skin_shells)});
+        limit_bones(R, opts.max_bones);
         return R;
       }
     }
   }
-  return analyse_rig_mesh(in, opts, progress);
+  RigResult R = analyse_rig_mesh(in, opts, progress);
+  limit_bones(R, opts.max_bones);
+  return R;
 }
 
 }  // namespace blender::ed::armature::from_mesh

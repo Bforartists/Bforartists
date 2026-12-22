@@ -25,15 +25,18 @@
  *   vertices.
  * - Progress at the cursor for runs estimated at 1.5 s or more; ended on every exit path.
  *
- * Weights: Smooth (own, from the distance to the bones), Automatic (Blender's bone heat through
- * the existing parenting code; every vertex must get a weight, else that object falls back to
+ * Weights: Smooth (own, from the distance to the bones), Automatic (bone heat through the
+ * existing parenting code; every vertex must get a weight, else that object falls back to
  * Smooth), Rigid Pieces (every shell follows one bone), None. An assembly of rigid parts always
  * weights 1 to the bone of its part.
+ *
+ * Translation: every text the user reads (property labels and tooltips, enum items, reports, the
+ * confirmation dialog) is a plain English literal wrapped for extraction (`RPT_`, `IFACE_`) or in
+ * the RNA definition, and a composed text is built from translated parts (`%s` and `%d` only stand
+ * for names and numbers). `port/NEW_STRINGS.md` lists them all.
  */
 
 #include <algorithm>
-#include <cstdio>
-#include <cstdlib>
 #include <functional>
 
 #include "BLI_listbase.hh"
@@ -41,6 +44,9 @@
 #include "BLI_math_rotation.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_string.hh"
+#include "BLI_string_utf8.hh"
+
+#include "BLT_translation.hh"
 
 #include "BKE_armature.hh"
 #include "BKE_collection.hh"
@@ -67,6 +73,7 @@
 
 #include "DEG_depsgraph.hh"
 #include "DEG_depsgraph_build.hh"
+#include "DEG_depsgraph_query.hh"
 
 #include "RNA_access.hh"
 #include "RNA_builder.hh"
@@ -112,6 +119,13 @@ constexpr double ESC_POLL_SECONDS = 0.05;
 /** Share of the bar used by the analysis; the armature 0.88..0.91, the weights the rest. */
 constexpr float ANALYSE_SHARE = 0.88f;
 constexpr float ARMATURE_SHARE = 0.91f;
+
+/**
+ * More triangles than this in the selection (counted as the gather step reads them, see
+ * #selected_triangle_count) and the operator asks before it runs from a menu or a key: a mesh of
+ * this size takes minutes. The redo panel and Python calls never ask.
+ */
+constexpr int HEAVY_MESH_TRIANGLES = 2000000;
 
 /** Detail values of the preset row (Low, Medium, High). */
 constexpr float DETAIL_LOW = 0.3f, DETAIL_MEDIUM = 0.6f, DETAIL_HIGH = 0.9f;
@@ -200,9 +214,6 @@ class CursorProgress {
   ~CursorProgress()
   {
     if (enabled_) {
-      if (std::getenv("AFM_LOG_PROGRESS") != nullptr) {
-        std::fprintf(stderr, "AFMPROGRESS restore\n");
-      }
       WM_cursor_modal_restore(win_);
     }
   }
@@ -214,10 +225,6 @@ class CursorProgress {
     const int percent = int(std::lround(100.0f * std::min(std::max(fraction, 0.0f), 1.0f)));
     if (enabled_ && percent != last_) {
       last_ = percent;
-      if (std::getenv("AFM_LOG_PROGRESS") !=
-          nullptr) { /* TEMPORARY: test hook, logs what the cursor shows */
-        std::fprintf(stderr, "AFMPROGRESS %d t=%.2f\n", percent, now_seconds());
-      }
       WM_cursor_progress(win_, 0.01f * float(percent));
     }
   }
@@ -477,6 +484,19 @@ static void normalize_bone_weights(Object &ob, Span<BoneSpec> bones)
 /** \name Operator: Armature from Mesh
  * \{ */
 
+/** Selected editable mesh objects (a linked library object is not editable). */
+static Vector<Object *> selected_editable_meshes(bContext *C)
+{
+  Vector<Object *> meshes;
+  CTX_DATA_BEGIN (C, Object *, ob, selected_editable_objects) {
+    if (ob->type == OB_MESH) {
+      meshes.append(ob);
+    }
+  }
+  CTX_DATA_END;
+  return meshes;
+}
+
 static Collection *first_collection_of(Scene *scene, const Object *ob)
 {
   if (BKE_collection_has_object(scene->master_collection, ob)) {
@@ -492,6 +512,82 @@ static Collection *first_collection_of(Scene *scene, const Object *ob)
   return found ? found : scene->master_collection;
 }
 
+/** The method that ran, in the words of the Shape option. */
+static std::string summary_method_text(const RigResult &rig)
+{
+  if (rig.method == "PIECES") {
+    return RPT_("Built as separate rigid pieces");
+  }
+  if (rig.method == "BLOB") {
+    return RPT_("Built from the volume (Blob)");
+  }
+  return RPT_("Built from the center line (Limbs and Sheets)");
+}
+
+/** What the mirror step found, as a translated sentence. */
+static std::string summary_symmetry_text(const RigResult &rig)
+{
+  char text[256];
+  switch (rig.symmetry_status) {
+    case SymmetryStatus::Off:
+      return RPT_("Symmetry off");
+    case SymmetryStatus::Plain:
+      return RPT_("Not symmetric: plain rig");
+    case SymmetryStatus::Pieces:
+      return RPT_("One bone per piece");
+    case SymmetryStatus::NotEnough: {
+      const char *reason = rig.symmetry_refusal == SymmetryRefusal::HalfOutside ?
+                               RPT_("mirrored half not inside the mesh") :
+                           rig.symmetry_refusal == SymmetryRefusal::FallsApart ?
+                               RPT_("center line would fall apart") :
+                               "?";
+      BLI_snprintf_utf8(text,
+                        sizeof(text),
+                        RPT_("Not symmetric enough for a mirrored center line (%s): plain rig"),
+                        reason);
+      return text;
+    }
+    case SymmetryStatus::Symmetric: {
+      const char *normal = rig.plane_normal_source == PlaneNormalSource::LocalX ? RPT_("local X") :
+                                                                                  RPT_("world X");
+      const char *offset = rig.plane_offset_source == PlaneOffsetSource::Origin ?
+                               RPT_("origin") :
+                               RPT_("box middle");
+      char source[128];
+      BLI_snprintf_utf8(source, sizeof(source), "%s / %s", normal, offset);
+      BLI_snprintf_utf8(text,
+                        sizeof(text),
+                        RPT_("Symmetric about the plane of %s (share %.2f)"),
+                        source,
+                        double(rig.symmetry_share));
+      return text;
+    }
+  }
+  return "";
+}
+
+/**
+ * Triangles of the selection, counted the way the gather step reads them: the evaluated mesh (so
+ * modifiers count), where a face with n corners gives n - 2 triangles, that is corners - 2 x faces
+ * for the whole mesh, without triangulating anything. In Edit Mode the evaluated mesh is the edit
+ * mesh wrapper; the mesh data as it was when Edit Mode was entered is counted instead (an estimate
+ * that is exact unless the edits changed the face count a lot).
+ */
+static int64_t selected_triangle_count(bContext *C, Span<Object *> meshes)
+{
+  const Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
+  int64_t total = 0;
+  for (Object *ob : meshes) {
+    const Mesh *mesh = (ob->mode & OB_MODE_EDIT) ?
+                           id_cast<const Mesh *>(ob->data) :
+                           BKE_object_get_evaluated_mesh(DEG_get_evaluated(depsgraph, ob));
+    if (mesh != nullptr) {
+      total += std::max(0, mesh->corners_num - 2 * mesh->faces_num);
+    }
+  }
+  return total;
+}
+
 static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
@@ -499,15 +595,19 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   ViewLayer *view_layer = CTX_data_view_layer(C);
 
   /* The meshes: selected editable mesh objects (in Edit Mode: the whole meshes). */
-  Vector<Object *> meshes;
-  CTX_DATA_BEGIN (C, Object *, ob, selected_editable_objects) {
-    if (ob->type == OB_MESH) {
-      meshes.append(ob);
-    }
-  }
-  CTX_DATA_END;
+  const Vector<Object *> meshes = selected_editable_meshes(C);
   if (meshes.is_empty()) {
-    BKE_report(op->reports, RPT_ERROR, "Select one or more mesh objects");
+    /* BFA - a selected mesh that is linked from a library is not editable: say so instead of
+     * "select a mesh", which it already is. */
+    bool linked_selected = false;
+    CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
+      linked_selected |= ob->type == OB_MESH;
+    }
+    CTX_DATA_END;
+    BKE_report(op->reports,
+               RPT_ERROR,
+               linked_selected ? RPT_("The selected meshes are linked and cannot be edited") :
+                                 RPT_("Select one or more mesh objects"));
     return OPERATOR_CANCELLED;
   }
 
@@ -523,17 +623,17 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   options.root = RootMode(RNA_enum_get(op->ptr, "root"));
   options.symmetry = RNA_boolean_get(op->ptr, "symmetry");
   options.variation = RNA_int_get(op->ptr, "variation");
-  options.branch_snap = RNA_float_get(op->ptr, "branch_snap"); /* TEMPORARY test hook */
   const WeightMode weight_mode = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
   const bool in_front = RNA_boolean_get(op->ptr, "in_front");
+  const int display_type = RNA_enum_get(op->ptr, "display_type");
 
   /* A mesh that already has a rig from this tool is not touched. */
   for (Object *ob : meshes) {
     if (rig_of(ob) != nullptr) {
       BKE_reportf(op->reports,
                   RPT_ERROR,
-                  "%s already has an armature from Armature from Mesh. Remove it first.",
+                  RPT_("%s already has an armature from Armature from Mesh. Remove it first."),
                   ob->id.name + 2);
       return OPERATOR_CANCELLED;
     }
@@ -558,7 +658,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   const GatheredMesh gathered = gather_meshes(*depsgraph, meshes);
   if (gathered.tris.is_empty()) {
-    BKE_report(op->reports, RPT_ERROR, "The selected meshes have no faces");
+    BKE_report(op->reports, RPT_ERROR, RPT_("The selected meshes have no faces"));
     return cancel();
   }
 
@@ -593,30 +693,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * when this operator returns cancelled (#ED_undo_operator_repeat). */
   G.is_break = false;
   bool stopped_by_user = false;
-  const double run_start = now_seconds();
-  double last_poll = run_start;
-  /* TEMPORARY test hook: window tests with simulated events cannot press Esc (they never reach
-   * the window system's key handling), so AFM_TEST_ESC_RUN=n / AFM_TEST_ESC_AT=s makes the n-th
-   * run of the session behave as if Esc was pressed s seconds after it started. */
-  static int run_counter = 0;
-  run_counter++;
-  const char *test_run = std::getenv("AFM_TEST_ESC_RUN");
-  const char *test_at = std::getenv("AFM_TEST_ESC_AT");
-  const bool test_esc = test_run != nullptr && test_at != nullptr &&
-                        std::atoi(test_run) == run_counter;
+  double last_poll = now_seconds();
   auto progress = [&](const float f) {
     cursor.update(ANALYSE_SHARE * f);
     const double now = now_seconds();
-    if (test_esc && now - run_start >= std::atof(test_at)) {
-      stopped_by_user = true;
-      return false;
-    }
     if (now - last_poll >= ESC_POLL_SECONDS) {
       last_poll = now;
       if (WM_window_poll_break()) {
-        if (std::getenv("AFM_LOG_PROGRESS") != nullptr) { /* TEMPORARY: test hook */
-          std::fprintf(stderr, "AFMPROGRESS esc t=%.2f\n", now_seconds());
-        }
         stopped_by_user = true;
         return false;
       }
@@ -631,12 +714,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     /* In the status bar, as the summary of a finished run: the reports of a cancelled operator are
      * shown nowhere, and after a stop from the redo panel the panel keeps the new values while
      * the previous rig is back, so the user needs to see that the run was stopped. */
-    BKE_report(CTX_wm_reports(C), RPT_INFO, "Armature from Mesh cancelled");
+    BKE_report(CTX_wm_reports(C), RPT_INFO, RPT_("Armature from Mesh cancelled"));
     WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
     return cancel();
   }
   if (!rig.finished || rig.bones.is_empty()) {
-    BKE_report(op->reports, RPT_ERROR, "No centre line found in the selected meshes");
+    BKE_report(op->reports, RPT_ERROR, RPT_("No center line found in the selected meshes"));
     return cancel();
   }
 
@@ -648,7 +731,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         if (is_bone_name(rig.bones, dg->name)) {
           BKE_reportf(op->reports,
                       RPT_ERROR,
-                      "%s has vertex groups named like the new bones (%s). Nothing was changed.",
+                      RPT_("%s has vertex groups named like the new bones (%s). Nothing was "
+                           "changed."),
                       ob->id.name + 2,
                       dg->name);
           return cancel();
@@ -672,6 +756,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   BuildParams params;
   params.use_bone_colors = bone_colors;
   params.show_in_front = in_front;
+  params.display_type = display_type;
   char armature_name[MAX_ID_NAME];
   BLI_snprintf(armature_name, sizeof(armature_name), "%s Rig", meshes[0]->id.name + 2);
   Object *armature = build_armature_object(
@@ -746,7 +831,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (fell_back > 0) {
     BKE_reportf(op->reports,
                 RPT_WARNING,
-                "Automatic weights failed on %d object(s); Smooth weights used there",
+                RPT_("Automatic weights failed on %d object(s); Smooth weights used there"),
                 fell_back);
   }
   cursor.update(1.0f);
@@ -771,19 +856,50 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * operator's: the window manager logs every finished operator's reports to the console, which
    * flooded it with one line per redo panel change. The banner shows it in the status bar. */
   /* The summary also names the method that ran, in the words of the Shape option, so a result
-   * such as one stiff bone per part explains itself and the user knows which option to change. */
-  const char *built_as = (rig.method == "PIECES") ? "Built as separate rigid pieces" :
-                         (rig.method == "BLOB") ? "Built from the volume (Blob)" :
-                                                  "Built from the centre line (Limbs and Sheets)";
+   * such as one stiff bone per part explains itself and the user knows which option to change. The
+   * parts are translated one by one and put together here, so every language gets the whole line.
+   */
+  const std::string built_as = summary_method_text(rig);
+  const std::string symmetry = summary_symmetry_text(rig);
   BKE_reportf(CTX_wm_reports(C),
               RPT_INFO,
-              "Armature from Mesh: %d bones, %.1f s. %s. %s",
+              RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s"),
               int(rig.bones.size()),
               now_seconds() - t_start,
-              built_as,
-              rig.symmetry_message.c_str());
+              built_as.c_str(),
+              symmetry.c_str());
   WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;
+}
+
+/**
+ * From a menu or a key: a very heavy selection asks first (see #HEAVY_MESH_TRIANGLES), the rest
+ * runs at once. The redo panel and Python's EXEC_DEFAULT call the exec function directly and never
+ * ask. OK in the dialog runs the operator with an undo step; cancel does nothing.
+ */
+static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
+                                                  wmOperator *op,
+                                                  const wmEvent * /*event*/)
+{
+  const Vector<Object *> meshes = selected_editable_meshes(C);
+  const int64_t triangles = meshes.is_empty() ? 0 : selected_triangle_count(C, meshes);
+  if (triangles > HEAVY_MESH_TRIANGLES) {
+    char count[BLI_STR_FORMAT_INT32_GROUPED_SIZE];
+    BLI_str_format_int_grouped(count, int(std::min<int64_t>(triangles, INT_MAX)));
+    char message[256];
+    BLI_snprintf_utf8(message,
+                      sizeof(message),
+                      IFACE_("The selection has %s triangles. This can take several minutes."),
+                      count);
+    return WM_operator_confirm_ex(C,
+                                  op,
+                                  IFACE_("Armature from Mesh"),
+                                  message,
+                                  IFACE_("Build Armature"),
+                                  ui::AlertIcon::Warning,
+                                  false);
+  }
+  return armature_from_mesh_exec(C, op);
 }
 
 static float preset_value(const DetailPreset preset)
@@ -854,6 +970,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   layout.prop(ptr, "symmetry", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.prop(ptr, "bone_colors", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(true);
+  layout.prop(ptr, "display_type", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.prop(ptr, "variation", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(false);
   layout.prop(ptr, "in_front", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -988,8 +1105,9 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
     removed++;
   }
   if (removed == 0) {
-    BKE_report(
-        op->reports, RPT_WARNING, "No armature from Armature from Mesh on the selected meshes");
+    BKE_report(op->reports,
+               RPT_WARNING,
+               RPT_("No armature from Armature from Mesh on the selected meshes"));
     return OPERATOR_CANCELLED;
   }
   /* Delete the armature object and data when no other mesh uses them; a bone shape object only
@@ -1049,6 +1167,7 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   ot->idname = "OBJECT_OT_armature_from_mesh";
   ot->description = "Make a posable rig from the selected mesh objects";
 
+  ot->invoke = armature_from_mesh_invoke;
   ot->exec = armature_from_mesh_exec;
   ot->poll = poll_object_or_edit_mesh_with_selection;
   ot->ui = armature_from_mesh_ui;
@@ -1117,13 +1236,40 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "AUTO",
        0,
        "Automatic",
-       "Blender's automatic weights; falls back to Smooth when they fail"},
+       "The automatic weights (bone heat); falls back to Smooth when they fail"},
       {int(WeightMode::Rigid),
        "RIGID",
        0,
        "Rigid Pieces",
        "Every separate piece follows one bone (lamps, robots)"},
       {int(WeightMode::None), "NONE", 0, "None", "No weights: only the armature"},
+  };
+  /* BFA - the items of the armature's own Display As (Viewport Display panel), with the same
+   * names and descriptions so that the existing translations apply. The armature's list is a
+   * static array inside rna_armature.cc and not exported; Armature Defined is left out (it is
+   * only for single bones). */
+  static const EnumPropertyItem display_items[] = {
+      {ARM_DRAW_TYPE_OCTA,
+       "OCTAHEDRAL",
+       0,
+       "Octahedral",
+       "Display bones as octahedral shape (default)"},
+      {ARM_DRAW_TYPE_STICK, "STICK", 0, "Stick", "Display bones as simple 2D lines with dots"},
+      {ARM_DRAW_TYPE_B_BONE,
+       "BBONE",
+       0,
+       "B-Bone",
+       "Display bones as boxes, showing subdivision and B-Splines"},
+      {ARM_DRAW_TYPE_ENVELOPE,
+       "ENVELOPE",
+       0,
+       "Envelope",
+       "Display bones as extruded spheres, showing deformation influence volume"},
+      {ARM_DRAW_TYPE_WIRE,
+       "WIRE",
+       0,
+       "Wire",
+       "Display bones as thin wires, showing subdivision and B-Splines"},
   };
   static const EnumPropertyItem preset_items[] = {
       {int(DetailPreset::Low),
@@ -1147,7 +1293,7 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   rna::StructBuilder srna = ot->srna;
   srna.add_enum("shape")
       .label("Shape")
-      .description("How the centre lines of the shape are found")
+      .description("How the center lines of the shape are found")
       .items(shape_items)
       .default_value(int(Shape::Auto));
   srna.add_float("detail", PROP_FACTOR)
@@ -1206,8 +1352,16 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   srna.add_bool("bone_colors")
       .label("Bone Colors")
       .description(
-          "Colour the bones by their collection: root green, centre orange, left blue, right red")
+          "Color the bones by their collection: root green, center orange, left blue, right red")
       .default_value(true);
+  srna.add_enum("display_type")
+      .label("Display As")
+      .description(
+          "How the bones of the new armature are drawn in the viewport, the same choice as the "
+          "armature's Display As. The bones are the same in every mode. The choice is "
+          "remembered for the next builds, so a set of pieces can be built in the same look")
+      .items(display_items)
+      .default_value(int(ARM_DRAW_TYPE_OCTA));
   srna.add_int("variation")
       .label("Variation")
       .description(
@@ -1223,15 +1377,6 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .label("In Front")
       .description("Draw the bones in front of the mesh")
       .default_value(true);
-  /* TEMPORARY test hook (removed with the debug file): the spacing compromise on and off. */
-  srna.add_float("branch_snap")
-      .label("Branch Snap (test)")
-      .description(
-          "TEMPORARY: share of the even bone length within which a side branch hangs on an even "
-          "joint, 0 = the review's rule")
-      .default_value(EVEN_BRANCH_SNAP)
-      .range(0.0f, 1.0f)
-      .hidden();
 }
 
 void OBJECT_OT_armature_from_mesh_remove(wmOperatorType *ot)

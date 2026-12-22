@@ -29,6 +29,7 @@
 #include <tuple>
 
 #include "BLI_disjoint_set.hh"
+#include "BLI_kdtree_new.hh"
 #include "BLI_math_vector.hh"
 
 #include "from_mesh.hh"
@@ -386,7 +387,8 @@ static void piece_samples(const Graph &g,
   }
 }
 
-/** The node at a sample: the end node when t is near an end, else a node inserted into the edge. */
+/** The node at a sample: the end node when t is near an end, else a node inserted into the edge.
+ */
 static int attach(Graph &g, const Sample &m)
 {
   if (m.t <= 0.08f || m.a == m.b) {
@@ -437,26 +439,63 @@ int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float ga
     int i, j;
   };
   Vector<Best> best;
+  /* BFA - two big pieces (a thinned sheet is made of thousands of samples) took 8 s to compare
+   * every sample with every sample. Above this many sample pairs the best column of a row is
+   * looked for in a k-d tree of the other piece; the result is the same (see below). */
+  constexpr int64_t BRUTE_FORCE_PAIRS = 4000000;
+  Vector<std::unique_ptr<KDTree<float3>>> trees(nc);
+  Vector<float> max_radius(nc, 0.0f);
+  for (const int i : IndexRange(nc)) {
+    for (const Sample &m : sample_meta[i]) {
+      max_radius[i] = std::max(max_radius[i], m.radius);
+    }
+  }
   for (int i = 0; i < nc; i++) {
     const Vector<float3> &A = sample_points[i];
     for (int j = i + 1; j < nc; j++) {
       const Vector<float3> &B = sample_points[j];
+      const bool use_tree = int64_t(A.size()) * int64_t(B.size()) > BRUTE_FORCE_PAIRS;
+      if (use_tree && !trees[j]) {
+        trees[j] = std::make_unique<KDTree<float3>>(B.as_span());
+      }
       /* Per row of A the best column, found in parallel; rows are then scanned in order, so ties
        * go to the first row and column like `np.argmin`. */
       Vector<float> row_gap(A.size());
       Vector<int> row_col(A.size());
       Vector<float> row_dist(A.size());
       threading::parallel_for(A.index_range(), 16, [&](const IndexRange range) {
+        Vector<int> candidates;
         for (const int ia : range) {
           float bg = 1e30f, bd = 0.0f;
           int bc = 0;
-          for (const int ib : B.index_range()) {
+          auto consider = [&](const int ib) {
             const float d = math::distance(A[ia], B[ib]);
             const float gap = d - (sample_meta[i][ia].radius + sample_meta[j][ib].radius);
             if (gap < bg) {
               bg = gap;
               bd = d;
               bc = ib;
+            }
+          };
+          if (!use_tree) {
+            for (const int ib : B.index_range()) {
+              consider(ib);
+            }
+          }
+          else {
+            /* The best column has d - r_b <= d_nearest - r_nearest, so d <= d_nearest +
+             * max radius of B: only the columns inside that radius can win, and they are
+             * visited in index order like the full scan (the first of equal gaps wins). The
+             * radius has a margin for the rounding of the tree's squared distances. */
+            float nearest_sq = 0.0f;
+            trees[j]->find_nearest(A[ia], std::numeric_limits<float>::max(), &nearest_sq);
+            const float radius = (std::sqrt(nearest_sq) + max_radius[j]) * 1.0001f + 1e-9f;
+            candidates.clear();
+            trees[j]->foreach_in_radius(
+                A[ia], radius, [&](const int ib, const float /*d_sq*/) { candidates.append(ib); });
+            std::sort(candidates.begin(), candidates.end());
+            for (const int ib : candidates) {
+              consider(ib);
             }
           }
           row_gap[ia] = bg;

@@ -81,7 +81,8 @@ inline bool intersects(const Vector<int> &a, const Vector<int> &b)
 
 /**
  * Sum of `fn(i)` over `[0, size)` with a result that does not depend on the thread count: the
- * range is cut into fixed chunks, each chunk is summed in order, the chunk sums are added in order.
+ * range is cut into fixed chunks, each chunk is summed in order, the chunk sums are added in
+ * order.
  */
 template<typename Fn> inline double ordered_sum(const int64_t size, const Fn &fn)
 {

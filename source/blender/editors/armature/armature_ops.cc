@@ -27,7 +27,6 @@ void ED_operatortypes_armature()
   /* BFA - Armature from Mesh (#7301): Object Mode operators of the from_mesh/ folder. */
   WM_operatortype_append(OBJECT_OT_armature_from_mesh);
   WM_operatortype_append(OBJECT_OT_armature_from_mesh_remove);
-  WM_operatortype_append(OBJECT_OT_armature_from_mesh_port_test); /* TEMPORARY */
 
   /* EDIT ARMATURE */
   WM_operatortype_append(ARMATURE_OT_bone_primitive_add);

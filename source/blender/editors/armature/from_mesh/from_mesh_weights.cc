@@ -179,9 +179,7 @@ VertexWeights smooth_weights(Span<float3> vertices, Span<WeightBone> bones, cons
   return out;
 }
 
-VertexWeights rigid_weights(Span<float3> vertices,
-                            Span<WeightBone> bones,
-                            Span<int> vertex_label)
+VertexWeights rigid_weights(Span<float3> vertices, Span<WeightBone> bones, Span<int> vertex_label)
 {
   VertexWeights out;
   out.bone = Array<int4>(vertices.size(), int4(-1));

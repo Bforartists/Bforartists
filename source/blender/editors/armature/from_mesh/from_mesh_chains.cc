@@ -33,7 +33,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
-#include <cstdlib>
 
 #include "BLI_math_solvers.hh"
 #include "BLI_math_vector.hh"
@@ -511,12 +510,6 @@ static float smooth_radius_at(Span<float> Rn, Span<float> s, const float u, cons
 static float waist_near(
     Span<float> Rn, Span<float> s, const float u, const float h, const float lo, const float hi)
 {
-  /* TEMPORARY test hook (review 4): AFM_TEST_NO_WAIST switches the rule off, so that one build
-   * gives the before and after rigs. Remove before the pull request. */
-  static const bool waist_off = std::getenv("AFM_TEST_NO_WAIST") != nullptr;
-  if (waist_off) {
-    return u;
-  }
   constexpr int STEPS = 14;
   const float L = s.last();
   float best_u = u, best_r = 1e30f;
@@ -561,8 +554,6 @@ static void place_even(Span<float3> P,
                        Chain &ch,
                        Span<float> branch_u = {})
 {
-  /* TEMPORARY test hook (review 4): AFM_TEST_NO_PIN lets branch joints move to waists again. */
-  static const bool pin_off = std::getenv("AFM_TEST_NO_PIN") != nullptr;
   ch.pts = {P[anchors[0]]};
   ch.rad = {Rn[anchors[0]]};
   ch.jn = {nodes[anchors[0]]};
@@ -576,7 +567,7 @@ static void place_even(Span<float3> P,
     Vector<bool> pinned(n + 1, false);
     Vector<float> lo_bound(n + 1, -1e30f), hi_bound(n + 1, 1e30f);
     for (const float bu : branch_u) {
-      if (pin_off || !(bu > s[a] && bu < s[b] && h > 0.0f)) {
+      if (!(bu > s[a] && bu < s[b] && h > 0.0f)) {
         continue;
       }
       const int near = std::min(std::max(int(std::nearbyint((bu - s[a]) / h)), 0), n);
@@ -800,6 +791,16 @@ static void simplify_chain(
     if (keep[i]) {
       K.append(i);
     }
+  }
+  if (K.size() < 2) {
+    /* BFA - a chain of one node (what a low Max Bones leaves of a short branch) has no segment to
+     * cut: it stays one joint, as the even spacing makes it. The code below read segment 0 of an
+     * empty list (found by the Max Bones fuzz run: Follow Bends, Max Bones 60, two thin plates).
+     */
+    ch.pts = {P[0]};
+    ch.rad = {Rn[0]};
+    ch.jn = {nodes[0]};
+    return;
   }
   if (prm.floor_len > 0.0f) {
     Vector<int> K2 = {K[0]};
@@ -1474,18 +1475,20 @@ int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
     if (mean_x(a.pts, 1) <= x0) {
       continue; /* The left side (x > x0) is the master. */
     }
-    /* BFA - the head of `a` is put on its parent's joint FIRST. A start that was set before the
-     * parent's joints moved (even spacing, waist rule) is stale: the mirror copy below would then
-     * be snapped to the parent's current joint on the right side only, and the two sides of the
-     * pair would start on different joints (up to 1.3 % of the size, found by the mirror check in
-     * port/round5/mirror.py). */
+    /* BFA - the head of `a` is put on its parent's joint before it is mirrored. A start that was
+     * set before the parent's joints moved (even spacing, waist rule) is stale: the mirror copy
+     * below would then be snapped to the parent's current joint on the right side only, and the
+     * two sides of the pair would start on different joints (up to 1.3 % of the size, found by the
+     * mirror check). The snap is made on a copy and kept only when a twin is found: a limb without
+     * a twin is not changed by the pairing. */
+    Vector<float3> snapped = a.pts;
     if (a.link_mode != LinkMode::Offset && a.attach_joint >= 0 && chains[a.parent].side != 'R') {
       const Chain &apar = chains[a.parent];
       if (!apar.even && a.attach_joint < std::min(apar.jn.size(), apar.pts.size())) {
-        a.pts[0] = apar.pts[a.attach_joint];
+        snapped[0] = apar.pts[a.attach_joint];
       }
     }
-    Vector<float3> ma = a.pts;
+    Vector<float3> ma = snapped;
     for (float3 &p : ma) {
       p.x = 2.0f * x0 - p.x;
     }
@@ -1518,6 +1521,7 @@ int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
     }
     if (best >= 0 && be <= tol) {
       Chain &b = chains[best];
+      a.pts = std::move(snapped);
       a.pairs = best;
       b.pairs = i;
       partner_of[i] = best;
@@ -1753,35 +1757,14 @@ static void fix_head_and_tail(Vector<Chain> &chains, const int last0)
       h_r += h.rad[k];
     }
     h_r /= float(std::max<int>(h.rad.size() - 1, 1));
-    if (std::getenv("AFM_DEBUG_HT") != nullptr) { /* TEMPORARY: numbers of the head / tail rule */
-      std::fprintf(stderr,
-                   "HEADTAIL chain %d attach %d/%d h_len %.4f e_len %.4f h_r %.4f e_r %.4f\n",
-                   i,
-                   a,
-                   last0,
-                   h.length(),
-                   e_len,
-                   h_r,
-                   e_r);
-    }
     /* The tip form: a blunt end against a thin one, whatever the lengths (the T-rex head with its
      * neck is longer than the tail beyond the attach joint, and thinner on average). */
     /* ... and the blunt end is not below the thin one (by more than its tip radius): a seal's
      * hind flippers end blunter than its pointed snout, but lower (tips 0.056 / 0.012, ends at
      * z 0.05 / 0.19); the T-rex head sits high above its tail tip. */
-    bool blunt_tip = !h.rad.is_empty() && !main.rad.is_empty() && h.rad.last() > 0.0f &&
-                     h.rad.last() >= HEAD_TIP_THICKER * main.rad.last() &&
-                     h.pts.last().z >= main.pts.last().z - h.rad.last();
-    if (std::getenv("AFM_DEBUG_HT") != nullptr) { /* TEMPORARY: numbers of the head / tail rule */
-      std::fprintf(stderr,
-                   "HEADTAIL tip h %.4f main %.4f fires %d\n",
-                   h.rad.is_empty() ? -1.0f : h.rad.last(),
-                   main.rad.is_empty() ? -1.0f : main.rad.last(),
-                   int(blunt_tip && std::getenv("AFM_HT_TIP_OFF") == nullptr));
-    }
-    if (std::getenv("AFM_HT_TIP_OFF") != nullptr) { /* TEMPORARY: the tip form off, for a test */
-      blunt_tip = false;
-    }
+    const bool blunt_tip = !h.rad.is_empty() && !main.rad.is_empty() && h.rad.last() > 0.0f &&
+                           h.rad.last() >= HEAD_TIP_THICKER * main.rad.last() &&
+                           h.pts.last().z >= main.pts.last().z - h.rad.last();
     if ((h.length() <= HEAD_SHORTER * e_len && h_r >= HEAD_THICKER * e_r) || blunt_tip) {
       h.role = "head";
       chains[0].tail_from = a;

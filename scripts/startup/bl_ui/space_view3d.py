@@ -3638,8 +3638,10 @@ class VIEW3D_MT_armature_add(Menu):
 
         layout.operator_context = "EXEC_REGION_WIN"
         layout.operator("object.armature_add", text="Single Bone", icon="BONE_DATA")
-        # BFA - Armature from Mesh (#7301): a rig made along the centre lines of the selected meshes
+        # BFA - Armature from Mesh (#7301): a rig made along the centre lines of the selected meshes.
+        # Invoke, not exec like Single Bone above: invoke asks before a very heavy mesh is analysed.
         layout.separator()
+        layout.operator_context = "INVOKE_REGION_WIN"
         layout.operator("object.armature_from_mesh", icon="ARMATURE_DATA")
 
 

@@ -267,7 +267,9 @@ static bool contract(const int n,
     if (it >= p.max_iter && stats.area_ratio <= p.thick_area) {
       break;
     }
-    if (progress && !progress(float(it) / float(p.max_iter))) {
+    /* BFA - the extra steps (up to `max_iter_thick`) must not push the progress past 1: the bar
+     * would stand still and the callback gets a value outside 0..1. */
+    if (progress && !progress(std::min(1.0f, float(it) / float(p.max_iter)))) {
       return false;
     }
     M.cot_weights(X, w);
