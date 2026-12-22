@@ -186013,3 +186013,38 @@ msgstr "キャラクター全体をレストポーズに戻します"
 msgctxt "Armature"
 msgid "Fine"
 msgstr "微調整"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "パペットを構築中"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "パペットのレベル"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "ポインター下のパーツを1段階大きく、または小さくします。最大のパーツの次の段階は「全身」です"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "大きく (1)、または小さく (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "パペットの構築を停止"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "パペットの構築を停止します。パペットツールを選び直すと再開します"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "パペットを再構築"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "リグのコントロールをもう一度測定します。リグを変更した後でハイライトがおかしいときに使います"

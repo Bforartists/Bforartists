@@ -185163,3 +185163,38 @@ msgstr "Возвращает всего персонажа в позу поко�
 msgctxt "Armature"
 msgid "Fine"
 msgstr "Точно"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "Построение марионетки"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "Уровень марионетки"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "Делает часть под указателем на шаг больше или меньше. Шаг после самой большой части — это «Всё тело»"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "Больше (1) или меньше (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "Остановить построение марионетки"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "Останавливает построение марионетки. Оно начнётся снова, когда вы снова выберете инструмент «Марионетка»"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "Перестроить марионетку"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "Заново измеряет элементы управления рига. Используйте, если подсветка выглядит неправильно после изменения рига"

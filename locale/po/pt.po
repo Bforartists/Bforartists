@@ -157719,3 +157719,38 @@ msgstr "Repõe a personagem inteira na sua pose de repouso"
 msgctxt "Armature"
 msgid "Fine"
 msgstr "Preciso"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "A criar a marioneta"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "Nível da marioneta"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "Torna a parte sob o ponteiro um passo maior ou menor. Um passo além da maior parte é Corpo inteiro"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "Maior (1) ou menor (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "Parar a criação da marioneta"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "Para a criação da marioneta. Recomeça ao escolher de novo a ferramenta Marioneta"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "Reconstruir a marioneta"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "Mede de novo os controlos do rig. Use quando o destaque parecer errado depois de alterar o rig"

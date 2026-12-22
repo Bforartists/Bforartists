@@ -74972,3 +74972,38 @@ msgstr "Den ganzen Charakter in seine Ruhepose zurücksetzen"
 msgctxt "Armature"
 msgid "Fine"
 msgstr "Fein"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "Puppe wird aufgebaut"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "Puppen-Stufe"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "Den Teil unter dem Zeiger eine Stufe größer oder kleiner machen. Eine Stufe über dem größten Teil ist „Ganzer Körper“"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "Größer (1) oder kleiner (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "Das Aufbauen der Puppe stoppen"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "Das Aufbauen der Puppe stoppen. Es beginnt erneut, wenn Sie das Puppen-Werkzeug wieder wählen"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "Puppe neu aufbauen"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "Die Steuerelemente des Rigs neu vermessen. Verwenden Sie dies, wenn die Hervorhebung nach einer Änderung am Rig falsch aussieht"

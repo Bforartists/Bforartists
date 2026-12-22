@@ -29,12 +29,19 @@
  *   region, and the draw callback skips it.
  *
  * Soft look (Puppet UX spec, section 8; the document is not in this tree): vertex alpha =
- * weight^1.2 times the opacity of the body section tint (0.55); the colour is the theme's "object
- * selected" colour. Hover only: pins, locks and drag colours are slice 3.
+ * weight^1.2 times the opacity of the tint: 0.55 for a body section (the theme's "object selected"
+ * colour), 0.34 for a scanned control (the level colour, blue for the smallest part to orange for
+ * the broadest, spec section 8 "Level colours"). Hover only: pins, locks and drag colours are
+ * slice 3.
  *
- * Not in this part (HOOKs below): Crisp and the outline (needs a shader, part 2b), the overlay
- * settings, the mode bubble, face and finger controls, Level, and the rule "the hand dims when a
- * finger is grabbed".
+ * Part 2b-1: what is tinted is decided by #puppet_part_compute (`puppet_level.cc`) from the skin
+ * point, the control scan (`puppet_scan.cc`) and the Level of the tool settings. A part is up to
+ * two layers: a dimmed context (the hand) under the normal colour (the finger). The part is
+ * computed again in the draw callback when Level or the scan changed, so the header slider and
+ * Ctrl+wheel need no mouse move.
+ *
+ * Not in this part (HOOKs below): Crisp and the outline (needs a shader), the overlay settings,
+ * the mode bubble.
  */
 
 #include <cmath>
@@ -83,6 +90,7 @@
 #include "WM_types.hh"
 
 #include "puppet_pick.hh"
+#include "puppet_scan.hh"
 
 namespace blender {
 
@@ -103,17 +111,22 @@ static constexpr float PUPPET_DRAW_MIN_WEIGHT = 0.02f;
  * views and for a scaled object.
  */
 static constexpr float PUPPET_LIFT_RATIO = 8.0e-4f;
+/** Peak opacity of a scanned control (face area, finger): the prototype's `SKIN_ALPHA`. */
+static constexpr float PUPPET_CONTROL_OPACITY = 0.34f;
+/** Peak opacity of the dimmed context (the hand around a lit finger). */
+static constexpr float PUPPET_CONTEXT_OPACITY = 0.20f;
 
 /** \} */
 
 /* -------------------------------------------------------------------- */
 /** \name Draw Cache
  *
- * One cache entry per mesh object of the hovered rig, in two parts with different lifetimes:
+ * One cache entry per mesh object of the hovered rig and per layer (the dimmed context is layer 0,
+ * the main tint layer 1), in two parts with different lifetimes:
  *
- * - "Shape" (colour VBO + index buffer): colour alpha = the weight of the hovered section, and the
- *   triangles that carry any weight of it. Rebuilt only when the section, the skin table, the
- * theme colour or the mesh topology size (vertex and triangle count) change. This is the expensive
+ * - "Shape" (colour VBO + index buffer): colour alpha = the weight of the layer, and the triangles
+ *   that carry any weight of it. Rebuilt only when the layer, the skin table, the scan, the
+ *   colour or the mesh topology size (vertex and triangle count) change. This is the expensive
  *   part (a pow and a weight lookup per vertex). Invariant: a topology edit that keeps both counts
  *   and the weights is not possible while posing, so the counts are enough here.
  * - "Positions" (position VBO + the batch that joins the three buffers): refreshed with a plain
@@ -128,9 +141,12 @@ static constexpr float PUPPET_LIFT_RATIO = 8.0e-4f;
 
 struct PuppetDrawMesh {
   /* Shape key. */
-  int section = -1;
+  bool has_shape = false;
+  PuppetLayer layer;
   uint64_t skin_version = 0;
+  uint64_t scan_version = 0;
   float3 color = float3(0.0f);
+  float opacity = 0.0f;
   int verts_num = 0;
   int tris_num = 0;
   gpu::VertBuf *color_vbo = nullptr;
@@ -147,7 +163,8 @@ struct PuppetDrawMesh {
 };
 
 struct PuppetDrawData {
-  Map<uint, PuppetDrawMesh> meshes;
+  /** Key: `session_uid` of the mesh object times two, plus one for the main layer. */
+  Map<uint64_t, PuppetDrawMesh> meshes;
   /** The region this group (and so this data) belongs to, see #puppet_highlight_draw. */
   const ARegion *region = nullptr;
   ARegionType *art = nullptr;
@@ -175,15 +192,57 @@ static void draw_mesh_free(PuppetDrawMesh &dm)
     GPU_indexbuf_discard(dm.ibo);
     dm.ibo = nullptr;
   }
-  dm.section = -1;
+  dm.has_shape = false;
 }
 
-/** Colour VBO and index buffer for `section` (the "shape"). */
+/** Weight (0..1) of a layer at every vertex of one mesh. */
+static void layer_weights(const PuppetLayer &layer,
+                          const PuppetSkin &skin,
+                          const PuppetSkinMesh &sm,
+                          const PuppetControls *controls,
+                          Array<float> &r_weights)
+{
+  r_weights = Array<float>(sm.verts_num, 0.0f);
+  if (layer.kind == PuppetLayer::Kind::Sections) {
+    Array<bool> in_layer(skin.section_names.size(), false);
+    for (const int s : layer.sections) {
+      if (s >= 0 && s < in_layer.size()) {
+        in_layer[s] = true;
+      }
+    }
+    for (const int v : IndexRange(sm.verts_num)) {
+      float w = 0.0f;
+      for (int i = sm.offsets[v]; i < sm.offsets[v + 1]; i++) {
+        if (in_layer[sm.sections[i]]) {
+          w = std::max(w, sm.weights[i]);
+        }
+      }
+      r_weights[v] = std::min(w, 1.0f);
+    }
+  }
+  else if (layer.kind == PuppetLayer::Kind::Control && controls != nullptr) {
+    for (const PuppetControlMesh &cm : controls->meshes) {
+      if (cm.ob_uid != sm.ob_uid || cm.verts_num != sm.verts_num ||
+          layer.control >= cm.ctrl_offsets.size() - 1)
+      {
+        continue;
+      }
+      for (int i = cm.ctrl_offsets[layer.control]; i < cm.ctrl_offsets[layer.control + 1]; i++) {
+        r_weights[cm.ctrl_verts[i]] = cm.ctrl_weights[i];
+      }
+    }
+  }
+}
+
+/** Colour VBO and index buffer for `layer` (the "shape"). */
 static void draw_mesh_build_shape(PuppetDrawMesh &dm,
                                   const PuppetRigMesh &rm,
+                                  const PuppetSkin &skin,
                                   const PuppetSkinMesh &sm,
-                                  const int section,
-                                  const float3 &color)
+                                  const PuppetControls *controls,
+                                  const PuppetLayer &layer,
+                                  const float3 &color,
+                                  const float opacity)
 {
   draw_mesh_free(dm);
   const int verts_num = rm.mesh_eval->verts_num;
@@ -194,13 +253,13 @@ static void draw_mesh_build_shape(PuppetDrawMesh &dm,
     col_id = GPU_vertformat_attr_add(&format, "color", gpu::VertAttrType::SFLOAT_32_32_32_32);
   }
 
-  /* Alpha per vertex = weight of the hovered section, shaped by the Soft curve. */
+  /* Alpha per vertex = weight of the layer, shaped by the Soft curve. */
+  Array<float> weights;
+  layer_weights(layer, skin, sm, controls, weights);
   Array<float> alpha(verts_num, 0.0f);
   for (const int v : IndexRange(verts_num)) {
-    const float w = sm.weight_at(v, section);
-    alpha[v] = (w > 0.0f) ?
-                   std::pow(std::min(w, 1.0f), PUPPET_SOFT_EXPONENT) * PUPPET_TINT_OPACITY :
-                   0.0f;
+    const float w = weights[v];
+    alpha[v] = (w > 0.0f) ? std::pow(std::min(w, 1.0f), PUPPET_SOFT_EXPONENT) * opacity : 0.0f;
   }
 
   dm.color_vbo = GPU_vertbuf_create_with_format(format);
@@ -209,13 +268,12 @@ static void draw_mesh_build_shape(PuppetDrawMesh &dm,
     GPU_vertbuf_attr_set(dm.color_vbo, col_id, v, float4(color.x, color.y, color.z, alpha[v]));
   }
 
-  /* Triangles that carry weight of the section. */
+  /* Triangles that carry weight of the layer. */
   const Span<int3> tris = rm.mesh_eval->corner_tris();
   const Span<int> corner_verts = rm.mesh_eval->corner_verts();
   GPUIndexBufBuilder builder;
   GPU_indexbuf_init(&builder, GPU_PRIM_TRIS, uint(tris.size()), uint(verts_num));
-  const float min_alpha = std::pow(PUPPET_DRAW_MIN_WEIGHT, PUPPET_SOFT_EXPONENT) *
-                          PUPPET_TINT_OPACITY;
+  const float min_alpha = std::pow(PUPPET_DRAW_MIN_WEIGHT, PUPPET_SOFT_EXPONENT) * opacity;
   for (const int3 &t : tris) {
     const int a = corner_verts[t.x], b = corner_verts[t.y], c = corner_verts[t.z];
     if (alpha[a] > min_alpha || alpha[b] > min_alpha || alpha[c] > min_alpha) {
@@ -224,8 +282,10 @@ static void draw_mesh_build_shape(PuppetDrawMesh &dm,
   }
   dm.ibo = GPU_indexbuf_build(&builder);
 
-  dm.section = section;
+  dm.has_shape = true;
+  dm.layer = layer;
   dm.color = color;
+  dm.opacity = opacity;
   dm.verts_num = verts_num;
   dm.tris_num = int(tris.size());
 }
@@ -274,6 +334,155 @@ static float draw_mesh_world_size(const PuppetDrawMesh &dm, const float4x4 &obma
   return math::distance(lo, hi);
 }
 
+static bool puppet_part_equal(const PuppetPart &a, const PuppetPart &b)
+{
+  return a.main == b.main && a.context == b.context && a.pos == b.pos && a.count == b.count &&
+         a.full_body == b.full_body;
+}
+
+static bool puppet_part_visible(const PuppetPart &part)
+{
+  return part.main.kind != PuppetLayer::Kind::None;
+}
+
+/**
+ * Compute the part again when something it depends on changed: the skin point, the Level of the
+ * tool settings, the skin table or the scan. `write_auto`: with the automatic level, put the level
+ * of the chosen part into the tool settings so the header slider shows it (spec 4.2, only from the
+ * mouse move, never from drawing). Returns true when the part changed.
+ */
+static bool puppet_hover_update_part(const bContext *C, const bool write_auto)
+{
+  PuppetHover &hover = puppet_hover();
+  Object *ob_arm = puppet_active_pose_armature(C);
+  const PuppetSkin *skin = ob_arm ? puppet_skin_find(ob_arm) : nullptr;
+  if (ob_arm == nullptr || skin == nullptr || hover.arm_uid != ob_arm->id.session_uid ||
+      hover.vertex < 0)
+  {
+    const bool was_visible = puppet_part_visible(hover.part);
+    hover.part = PuppetPart();
+    hover.part_key = 0;
+    return was_visible;
+  }
+  const PuppetControls *controls = puppet_controls_find(ob_arm);
+  PuppetLevel level;
+  if (!puppet_tool_level_get(C, level)) {
+    /* The tool settings of this area are not Puppet's (the tool changed): the defaults. */
+    level = PuppetLevel();
+  }
+  uint64_t key = 0x77aa;
+  auto mix = [&](const uint64_t v) { key ^= v + 0x9e3779b97f4a7c15ull + (key << 6) + (key >> 2); };
+  mix(hover.arm_uid);
+  mix(uint64_t(hover.section + 1));
+  mix(hover.mesh_uid);
+  mix(uint64_t(hover.vertex + 1));
+  mix(uint64_t(level.level));
+  mix(level.automatic ? 1 : 0);
+  mix(level.hands_puppet ? 1 : 0);
+  mix(skin->version);
+  mix(controls ? controls->version : 0);
+  if (key == hover.part_key) {
+    return false;
+  }
+  const PuppetPart before = hover.part;
+  puppet_part_compute(
+      *skin, controls, hover.mesh_uid, hover.vertex, hover.section, level, hover.part);
+  hover.part_key = key;
+  /* Auto level writes the header slider: not while the overlays are off (the user asked for the
+   * highlight to follow the overlays, and a slider that moves under an invisible hover is a ghost
+   * edit). */
+  const View3D *v3d = CTX_wm_view3d(C);
+  const bool overlays_on = v3d != nullptr && (v3d->flag2 & V3D_HIDE_OVERLAYS) == 0;
+  if (write_auto && overlays_on && level.automatic && hover.part.count > 0) {
+    /* The automatic level never turns Full Body on (spec 4.2): at most 99. */
+    const int shown = std::min(
+        int(std::lround(100.0f * puppet_level_share(hover.part.pos, hover.part.count))), 99);
+    if (shown != level.level) {
+      puppet_tool_level_set(C, shown, true);
+    }
+  }
+  return !puppet_part_equal(before, hover.part);
+}
+
+/** Draw one layer of the part (depth pass, then the tint) for every mesh of the rig. */
+static void puppet_draw_layer(PuppetDrawData *dd,
+                              const int layer_index,
+                              const PuppetLayer &layer,
+                              const PuppetSkin &skin,
+                              const PuppetControls *controls,
+                              Span<PuppetRigMesh> meshes,
+                              const float4x4 &view_mat,
+                              const float3 &theme_color,
+                              Set<uint64_t> &seen)
+{
+  float3 color = theme_color;
+  float opacity = PUPPET_TINT_OPACITY;
+  if (layer.dimmed) {
+    /* Blue-grey: the hand around a lit finger. */
+    color = float3(0.55f, 0.62f, 0.78f);
+    opacity = PUPPET_CONTEXT_OPACITY;
+  }
+  else if (layer.use_level_color) {
+    color = layer.level_color;
+    opacity = PUPPET_CONTROL_OPACITY;
+  }
+  for (const PuppetRigMesh &rm : meshes) {
+    const PuppetSkinMesh *sm = nullptr;
+    for (const PuppetSkinMesh &candidate : skin.meshes) {
+      if (candidate.ob_uid == rm.ob_orig->id.session_uid) {
+        sm = &candidate;
+        break;
+      }
+    }
+    /* A table older than the mesh (the next mouse move rebuilds it): draw nothing for it. */
+    if (sm == nullptr || sm->verts_num != rm.mesh_eval->verts_num) {
+      continue;
+    }
+    const uint64_t key = (uint64_t(rm.ob_orig->id.session_uid) << 1) | uint64_t(layer_index);
+    seen.add(key);
+    PuppetDrawMesh &dm = dd->meshes.lookup_or_add_default(key);
+    const int tris_num = int(rm.mesh_eval->corner_tris().size());
+    const uint64_t scan_version = controls ? controls->version : 0;
+    if (!dm.has_shape || dm.layer != layer || dm.skin_version != skin.version ||
+        dm.scan_version != scan_version || dm.color != color || dm.opacity != opacity ||
+        dm.verts_num != sm->verts_num || dm.tris_num != tris_num)
+    {
+      draw_mesh_build_shape(dm, rm, skin, *sm, controls, layer, color, opacity);
+      dm.skin_version = skin.version;
+      dm.scan_version = scan_version;
+    }
+    if (dm.batch == nullptr || !dm.has_stamp || dm.stamp != rm.stamp) {
+      draw_mesh_build_positions(dm, rm);
+    }
+    if (dm.batch == nullptr) {
+      continue;
+    }
+
+    /* Model-view with the lift: a translation of the view-space z (towards the camera). */
+    const float4x4 obmat = rm.ob_eval->object_to_world();
+    float4x4 lift = float4x4::identity();
+    lift[3][2] = PUPPET_LIFT_RATIO * draw_mesh_world_size(dm, obmat);
+    GPU_matrix_push();
+    GPU_matrix_set((lift * view_mat * obmat).ptr());
+
+    /* Pass 1, depth only: so the tint of a part that overlaps itself is painted once, by the
+     * front-most skin. It passes against the real surface because it is lifted in front of it. */
+    GPU_blend(GPU_BLEND_NONE);
+    GPU_depth_test(GPU_DEPTH_LESS_EQUAL);
+    GPU_depth_mask(true);
+    GPU_color_mask(false, false, false, false);
+    GPU_batch_draw(dm.batch);
+
+    /* Pass 2, the tint: blended, depth write off, only where pass 1 left the front-most layer. */
+    GPU_color_mask(true, true, true, true);
+    GPU_depth_mask(false);
+    GPU_blend(GPU_BLEND_ALPHA);
+    GPU_batch_draw(dm.batch);
+
+    GPU_matrix_pop();
+  }
+}
+
 static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
 {
   PuppetDrawData *dd = static_cast<PuppetDrawData *>(arg);
@@ -311,7 +520,7 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
   if (v3d->gizmo_flag & (V3D_GIZMO_HIDE | V3D_GIZMO_HIDE_TOOL)) {
     return;
   }
-  if (hover.section < 0) {
+  if (hover.vertex < 0) {
     return;
   }
   /* The mouse left this region for another one without a hover change here (see the known limit
@@ -327,13 +536,22 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
   }
   const PuppetSkin *skin = puppet_skin_find(ob_arm);
   Depsgraph *depsgraph = CTX_data_depsgraph_pointer(C);
-  if (skin == nullptr || depsgraph == nullptr || hover.section >= skin->section_names.size()) {
+  if (skin == nullptr || depsgraph == nullptr) {
+    return;
+  }
+  /* Level, the scan or the skin table may have changed since the last mouse move (the header
+   * slider, Ctrl+wheel, a scan that just finished). The hover is the shared state; this only
+   * refreshes the part computed from it. */
+  puppet_hover_update_part(C, false);
+  const PuppetPart &part = hover.part;
+  if (!puppet_part_visible(part)) {
     return;
   }
   const Vector<PuppetRigMesh> meshes = puppet_rig_meshes(depsgraph, v3d, ob_arm);
   if (meshes.is_empty()) {
     return;
   }
+  const PuppetControls *controls = puppet_controls_find(ob_arm);
 
   float3 color;
   ui::theme::get_color_3fv(TH_SELECT, color);
@@ -346,77 +564,28 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
   float4x4 view_mat;
   GPU_matrix_model_view_get(view_mat.ptr());
 
-  Set<uint> seen;
-  for (const PuppetRigMesh &rm : meshes) {
-    const PuppetSkinMesh *sm = nullptr;
-    for (const PuppetSkinMesh &candidate : skin->meshes) {
-      if (candidate.ob_uid == rm.ob_orig->id.session_uid) {
-        sm = &candidate;
-        break;
-      }
-    }
-    /* A table older than the mesh (the next mouse move rebuilds it): draw nothing for it. */
-    if (sm == nullptr || sm->verts_num != rm.mesh_eval->verts_num) {
-      continue;
-    }
-    seen.add(rm.ob_orig->id.session_uid);
-    PuppetDrawMesh &dm = dd->meshes.lookup_or_add_default(rm.ob_orig->id.session_uid);
-    const int tris_num = int(rm.mesh_eval->corner_tris().size());
-    if (dm.color_vbo == nullptr || dm.section != hover.section ||
-        dm.skin_version != skin->version || dm.color != color || dm.verts_num != sm->verts_num ||
-        dm.tris_num != tris_num)
-    {
-      draw_mesh_build_shape(dm, rm, *sm, hover.section, color);
-      dm.skin_version = skin->version;
-    }
-    if (dm.batch == nullptr || !dm.has_stamp || dm.stamp != rm.stamp) {
-      draw_mesh_build_positions(dm, rm);
-    }
-    if (dm.batch == nullptr) {
-      continue;
-    }
-
-    /* Model-view with the lift: a translation of the view-space z (towards the camera). */
-    const float4x4 obmat = rm.ob_eval->object_to_world();
-    float4x4 lift = float4x4::identity();
-    lift[3][2] = PUPPET_LIFT_RATIO * draw_mesh_world_size(dm, obmat);
-    GPU_matrix_push();
-    GPU_matrix_set((lift * view_mat * obmat).ptr());
-
-    /* Pass 1, depth only: so the tint of a part that overlaps itself is painted once, by the
-     * front-most skin. It passes against the real surface because it is lifted in front of it. */
-    GPU_blend(GPU_BLEND_NONE);
-    GPU_depth_test(GPU_DEPTH_LESS_EQUAL);
-    GPU_depth_mask(true);
-    GPU_color_mask(false, false, false, false);
-    GPU_batch_draw(dm.batch);
-
-    /* Pass 2, the tint: blended, depth write off, only where pass 1 left the front-most layer. */
-    GPU_color_mask(true, true, true, true);
-    GPU_depth_mask(false);
-    GPU_blend(GPU_BLEND_ALPHA);
-    GPU_batch_draw(dm.batch);
-
-    GPU_matrix_pop();
+  Set<uint64_t> seen;
+  if (part.context.kind != PuppetLayer::Kind::None) {
+    puppet_draw_layer(dd, 0, part.context, *skin, controls, meshes, view_mat, color, seen);
   }
+  puppet_draw_layer(dd, 1, part.main, *skin, controls, meshes, view_mat, color, seen);
 
-  /* Forget the meshes that are not part of the rig any more (deleted, hidden, other rig): they
-   * would keep their GPU buffers until the group dies. */
-  Vector<uint> stale;
+  /* Forget the meshes and layers that are not drawn any more (deleted, hidden, other rig, the hand
+   * context that went away): they would keep their GPU buffers until the group dies. */
+  Vector<uint64_t> stale;
   for (const auto item : dd->meshes.items()) {
     if (!seen.contains(item.key)) {
       stale.append(item.key);
     }
   }
-  for (const uint key : stale) {
+  for (const uint64_t key : stale) {
     draw_mesh_free(dd->meshes.lookup(key));
     dd->meshes.remove(key);
   }
 
   /* HOOK (part 2b): Crisp look and outline (fragment shader), Highlight opacity from the
-   * overlay settings, fades in and out, the colour of the level ramp. */
+   * overlay settings, fades in and out. */
   /* HOOK (part 2b): the mode bubble in the navigation gizmo row. */
-  /* HOOK (part 2b): when a finger is grabbed on a hand that is lit whole, dim the hand. */
   /* HOOK (slice 3): pins (red-orange), locks (blue) and the drag colour (theme "object active")
    * for the section that is being dragged. */
 
@@ -473,6 +642,11 @@ static void puppet_tag_redraw_region(const bContext *C, const ARegion *region)
   }
 }
 
+void puppet_hover_tag_redraw(const bContext *C)
+{
+  puppet_tag_redraw_region(C, puppet_hover().region);
+}
+
 /**
  * Store the hover and redraw what changes: the region the mouse is over now (it gains or changes
  * the tint) and, when the mouse came from another region, that one (it loses the tint). Nothing
@@ -482,19 +656,30 @@ static void puppet_tag_redraw_region(const bContext *C, const ARegion *region)
 static void puppet_hover_set(const bContext *C,
                              ARegion *region,
                              const uint arm_uid,
-                             const int section)
+                             const PuppetHit *hit)
 {
   PuppetHover &hover = puppet_hover();
-  if (hover.arm_uid == arm_uid && hover.section == section && hover.region == region) {
-    return;
-  }
+  const int section = hit ? hit->section : -1;
+  const uint mesh_uid = hit ? hit->mesh_uid : 0;
+  const int vertex = hit ? hit->vertex : -1;
   const ARegion *region_prev = hover.region;
-  /* A change between two "nothing hovered" states needs no redraw at all. */
-  const bool visible_before = hover.section >= 0;
-  const bool visible_after = section >= 0;
+  const bool visible_before = puppet_part_visible(hover.part);
+  const bool same_point = hover.arm_uid == arm_uid && hover.section == section &&
+                          hover.mesh_uid == mesh_uid && hover.vertex == vertex &&
+                          hover.region == region;
   hover.arm_uid = arm_uid;
   hover.section = section;
+  hover.mesh_uid = mesh_uid;
+  hover.vertex = vertex;
   hover.region = region;
+
+  /* The part follows the skin point, Level and the scan: it can change while the point does not
+   * (the scan finished, Level moved) and the point can change without the part changing. */
+  bool part_changed = puppet_hover_update_part(C, true);
+  if (same_point && !part_changed) {
+    return;
+  }
+  const bool visible_after = puppet_part_visible(hover.part);
 
   if (visible_before && region_prev && region_prev != region) {
     puppet_tag_redraw_region(C, region_prev);
@@ -522,7 +707,7 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
   Object *ob_arm = puppet_active_pose_armature(C);
   ARegion *region = CTX_wm_region(C);
   if (ob_arm == nullptr || region == nullptr) {
-    puppet_hover_set(C, region, 0, -1);
+    puppet_hover_set(C, region, 0, nullptr);
     return -1;
   }
 
@@ -531,19 +716,39 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
   PuppetHit hit;
   const bool found = puppet_pick(C, region, mval, hit);
   const int section = (found && hit.section >= 0) ? hit.section : -1;
-  puppet_hover_set(C, region, ob_arm->id.session_uid, section);
+  puppet_hover_set(C, region, ob_arm->id.session_uid, found ? &hit : nullptr);
 
   if (debug) {
     /* For tests only (env var BFA_PUPPET_DEBUG); never printed in normal use. */
     const double pick_us = (BLI_time_now_seconds() - t0) * 1.0e6;
-    std::printf("PUPPET_PICK|%d|%d|%s|%s|%d|%.1f|%.3f\n",
+    const PuppetHover &hover = puppet_hover();
+    const PuppetPart &part = hover.part;
+    const PuppetControls *controls = puppet_controls_find(ob_arm);
+    std::string what = "-";
+    if (part.main.kind == PuppetLayer::Kind::Control && controls) {
+      what = "control:" + controls->names[part.main.control];
+    }
+    else if (part.main.kind == PuppetLayer::Kind::Sections) {
+      const PuppetSkin *skin = puppet_skin_find(ob_arm);
+      what = "sections:" + std::to_string(part.main.sections.size());
+      if (skin && !part.main.sections.is_empty()) {
+        what += ":" + skin->section_names[part.main.sections[0]];
+      }
+    }
+    std::printf("PUPPET_PICK|%d|%d|%s|%s|%d|%.1f|%.3f|part=%s|pos=%d/%d|full=%d|ctx=%d\n",
                 mval[0],
                 mval[1],
                 found ? hit.ob_orig->id.name + 2 : "-",
                 section >= 0 ? hit.bone.c_str() : "-",
                 found ? hit.tri : -1,
                 pick_us,
-                hit.build_ms);
+                hit.build_ms,
+                what.c_str(),
+                part.pos,
+                part.count,
+                part.full_body ? 1 : 0,
+                part.context.kind == PuppetLayer::Kind::None ? 0 :
+                                                               int(part.context.sections.size()));
     std::fflush(stdout);
   }
 
@@ -606,6 +811,11 @@ static bool WIDGETGROUP_puppet_preselect_poll(const bContext *C, wmGizmoGroupTyp
   if (v3d == nullptr || (v3d->gizmo_flag & (V3D_GIZMO_HIDE | V3D_GIZMO_HIDE_TOOL))) {
     return false;
   }
+  /* BFA - the highlight is an overlay: no hover (and so no Auto level write, no scan start) while
+   * the overlays of this view are off (#7368). */
+  if (v3d->flag2 & V3D_HIDE_OVERLAYS) {
+    return false;
+  }
   /* Pose Mode of an armature only. */
   return puppet_active_pose_armature(C) != nullptr;
 }
@@ -620,6 +830,10 @@ static void WIDGETGROUP_puppet_preselect_setup(const bContext *C, wmGizmoGroup *
    * gizmo map, so the region pointer cannot dangle. */
   ARegion *region = CTX_wm_region(C);
   BLI_assert(region != nullptr);
+  /* The tool was chosen (again) in this view: a scan that Esc stopped earlier may start again. */
+  if (Object *ob_arm = puppet_active_pose_armature(C)) {
+    puppet_scan_forget_cancel(ob_arm);
+  }
   PuppetDrawData *dd = MEM_new<PuppetDrawData>(__func__);
   dd->region = region;
   dd->art = region->runtime->type;

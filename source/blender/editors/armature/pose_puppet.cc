@@ -32,11 +32,19 @@
  *   "Full Body" is not a setting, it is a level of 100.
  */
 
-#include "BKE_report.hh"
+#include <cstdio>
 
+#include "BKE_context.hh"
+#include "BKE_report.hh"
+#include "BKE_screen.hh"
+
+#include "BLI_listbase.hh"
 #include "BLI_utildefines.hh"
 #include "BLT_translation.hh"
 
+#include "DNA_screen_types.h"
+#include "DNA_view3d_types.h"
+#include "DNA_windowmanager_types.h"
 #include "DNA_workspace_types.h"
 
 #include "RNA_access.hh"
@@ -51,6 +59,8 @@
 #include "UI_resources.hh"
 
 #include "armature_intern.hh"
+#include "puppet_pick.hh" /* BFA - Level step reads the hover (#7368) */
+#include "puppet_scan.hh" /* BFA - Level rule and tool settings access (#7368) */
 
 namespace blender {
 
@@ -201,6 +211,8 @@ static std::string pose_puppet_get_name(wmOperatorType * /*ot*/, PointerRNA *ptr
 static void pose_puppet_level_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
 {
   RNA_boolean_set(ptr, "auto_level", false);
+  /* Part 2b-1 (#7368): the highlight depends on Level, so the 3D views draw again. */
+  WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
 }
 
 static void pose_puppet_auto_level_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
@@ -209,6 +221,14 @@ static void pose_puppet_auto_level_update(Main * /*bmain*/, Scene * /*scene*/, P
     PropertyRNA *prop = RNA_struct_find_property(ptr, "level");
     RNA_int_set(ptr, "level", RNA_property_int_get_default(ptr, prop));
   }
+  /* Part 2b-1 (#7368): the highlight depends on Auto, so the 3D views draw again. */
+  WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+}
+
+static void pose_puppet_hands_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA * /*ptr*/)
+{
+  /* Part 2b-1 (#7368): who moves the hands changes what a finger lights (prefer body). */
+  WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
 }
 
 void POSE_OT_puppet(wmOperatorType *ot)
@@ -275,7 +295,8 @@ void POSE_OT_puppet(wmOperatorType *ot)
       .label("Hands")
       .description("Who moves the hands")
       .items(prop_puppet_hands_items)
-      .default_value(PUPPET_HANDS_PUPPET);
+      .default_value(PUPPET_HANDS_PUPPET)
+      .update(pose_puppet_hands_update);
 }
 
 /** \} */
@@ -314,6 +335,219 @@ void pose_puppet_tool_settings_store(bContext *C, wmOperator *op)
   RNA_float_set(&tool_ptr, "elastic", RNA_float_get(op->ptr, "elastic"));
   RNA_enum_set(&tool_ptr, "hands", RNA_enum_get(op->ptr, "hands"));
   WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Level Access and Step (part 2b-1, #7368)
+ * \{ */
+
+bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level)
+{
+  PointerRNA ptr;
+  if (!puppet_tool_settings_get(C, &ptr)) {
+    return false;
+  }
+  r_level.level = RNA_int_get(&ptr, "level");
+  r_level.automatic = RNA_boolean_get(&ptr, "auto_level");
+  r_level.hands_puppet = RNA_enum_get(&ptr, "hands") == PUPPET_HANDS_PUPPET;
+  return true;
+}
+
+void puppet_tool_level_set(const bContext *C, const int level, const bool automatic)
+{
+  PointerRNA ptr;
+  if (!puppet_tool_settings_get(C, &ptr)) {
+    return;
+  }
+  /* Plain set, no update callback: the callbacks would switch Auto off. The caller says what Auto
+   * is. */
+  RNA_int_set(&ptr, "level", level);
+  RNA_boolean_set(&ptr, "auto_level", automatic);
+  /* The tool settings can show in several windows: redraw their tool headers, and only those. A
+   * main notifier would redraw every 3D view, and this runs while the pointer moves (the automatic
+   * level follows the part under it). */
+  const wmWindowManager *wm = CTX_wm_manager(C);
+  if (wm != nullptr) {
+    for (const wmWindow &win : wm->windows) {
+      const bScreen *screen = WM_window_get_active_screen(&win);
+      if (screen == nullptr) {
+        continue;
+      }
+      for (const ScrArea &area : screen->areabase) {
+        if (area.spacetype != SPACE_VIEW3D) {
+          continue;
+        }
+        for (const ARegion &region : area.regionbase) {
+          if (region.regiontype == RGN_TYPE_TOOL_HEADER) {
+            /* With the rebuild: the layout shows the new value. */
+            ED_region_tag_redraw(const_cast<ARegion *>(&region));
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Ctrl + wheel (spec section 4.1): one control broader (step 1) or smaller (step -1) than the
+ * part under the pointer, stopping at the small end. Past the broadest control the next step up is
+ * Full Body (a level of 100), and a step down from Full Body goes to the control below the top
+ * (80 % when nothing is on offer under the pointer). The plain wheel is not touched: it stays view
+ * navigation.
+ */
+static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
+{
+  const int step = RNA_int_get(op->ptr, "step") >= 0 ? 1 : -1;
+  PuppetLevel level;
+  if (!puppet_tool_level_get(C, level)) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  /* What is on offer under the pointer: the last hover (the list is made by the highlight). */
+  const PuppetPart &part = puppet_hover().part;
+  const int count = part.count;
+  const int pos = part.pos;
+  int new_level = level.level;
+
+  auto level_of = [&](const int p) {
+    /* Anything below the top stays below 100: 100 is Full Body. */
+    return std::min(int(std::lround(100.0f * puppet_level_share(p, count))), 99);
+  };
+
+  if (step > 0) {
+    if (level.level >= 100) {
+      return OPERATOR_FINISHED;
+    }
+    /* The body entry at the top of the list IS Full Body (prototype: its share is 1.0). */
+    if (count == 0 || pos + 1 >= count - 1) {
+      new_level = 100;
+    }
+    else {
+      new_level = level_of(pos + 1);
+    }
+  }
+  else {
+    if (level.level >= 100) {
+      new_level = count > 1 ? level_of(count - 2) : 80;
+    }
+    else if (count > 0) {
+      new_level = level_of(std::max(pos - 1, 0));
+    }
+  }
+  if (puppet_debug_enabled()) {
+    std::printf("PUPPET_LEVEL|step=%d|from=%d|to=%d|count=%d|pos=%d\n",
+                step,
+                level.level,
+                new_level,
+                count,
+                pos);
+    std::fflush(stdout);
+  }
+  /* A step forgets the control that was chosen, or the "stay while within one step" rule of the
+   * Level share would keep it (the prototype clears its choice the same way). */
+  puppet_hover().part.control = -1;
+  puppet_hover().part_key = 0;
+  puppet_tool_level_set(C, new_level, false);
+  /* The view under the pointer shows the new part. */
+  puppet_hover_tag_redraw(C);
+  return OPERATOR_FINISHED;
+}
+
+void POSE_OT_puppet_level(wmOperatorType *ot)
+{
+  /* Identifiers. */
+  ot->name = "Puppet Level";
+  ot->idname = "POSE_OT_puppet_level";
+  ot->description =
+      "Make the part under the pointer one step bigger or smaller. One step past the biggest part "
+      "is Full Body";
+
+  /* Callbacks. */
+  ot->exec = pose_puppet_level_exec;
+  ot->poll = pose_puppet_poll;
+
+  /* Flags. A tool setting only: no undo step, no redo panel. */
+  ot->flag = OPTYPE_INTERNAL;
+
+  rna::StructBuilder srna = ot->srna;
+  srna.add_int("step")
+      .label("Step")
+      .description("Bigger (1) or smaller (-1)")
+      .range(-1, 1)
+      .default_value(1);
+}
+
+/** Esc while "Building Puppet" runs (spec 3.1: "Esc leaves"). Passes through when no scan runs. */
+static bool pose_puppet_scan_stop_poll(bContext *C)
+{
+  return pose_puppet_poll(C) && puppet_scan_running();
+}
+
+static wmOperatorStatus pose_puppet_scan_stop_exec(bContext * /*C*/, wmOperator * /*op*/)
+{
+  puppet_scan_stop();
+  return OPERATOR_FINISHED;
+}
+
+void POSE_OT_puppet_scan_stop(wmOperatorType *ot)
+{
+  /* Identifiers. */
+  ot->name = "Stop Building Puppet";
+  ot->idname = "POSE_OT_puppet_scan_stop";
+  ot->description =
+      "Stop building the Puppet. It starts again when you choose the Puppet tool again";
+
+  /* Callbacks. */
+  ot->exec = pose_puppet_scan_stop_exec;
+  ot->poll = pose_puppet_scan_stop_poll;
+
+  /* Flags. No undo step, no redo panel. */
+  ot->flag = OPTYPE_INTERNAL;
+}
+
+/**
+ * "Rebuild Puppet": measure the controls of the rig again. The scan finds out by itself when the
+ * rig changed (see #puppet_scan_fingerprint), but not every change can be seen cheaply, and a
+ * table that looks wrong had no remedy short of reloading the file.
+ */
+static wmOperatorStatus pose_puppet_rebuild_exec(bContext *C, wmOperator *op)
+{
+  Object *ob_arm = puppet_active_pose_armature(C);
+  View3D *v3d = CTX_wm_view3d(C);
+  if (ob_arm == nullptr || v3d == nullptr) {
+    return OPERATOR_CANCELLED;
+  }
+  puppet_scan_rebuild(C, ob_arm);
+  /* Start the new scan now instead of waiting for the next mouse move over the body. */
+  Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
+  const Vector<PuppetRigMesh> meshes = puppet_rig_meshes(depsgraph, v3d, ob_arm);
+  if (meshes.is_empty()) {
+    BKE_report(op->reports, RPT_INFO, "The rig has no mesh with an Armature modifier");
+    return OPERATOR_CANCELLED;
+  }
+  if (const PuppetSkin *skin = puppet_skin_ensure(ob_arm, meshes)) {
+    puppet_scan_ensure(C, ob_arm, meshes, *skin);
+  }
+  WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  return OPERATOR_FINISHED;
+}
+
+void POSE_OT_puppet_rebuild(wmOperatorType *ot)
+{
+  /* Identifiers. */
+  ot->name = "Rebuild Puppet";
+  ot->idname = "POSE_OT_puppet_rebuild";
+  ot->description =
+      "Measure the controls of the rig again. Use it when the highlight looks wrong after you "
+      "changed the rig";
+
+  /* Callbacks. */
+  ot->exec = pose_puppet_rebuild_exec;
+  ot->poll = pose_puppet_poll;
+
+  /* Flags. No undo step, no redo panel: it changes nothing in the file. */
+  ot->flag = OPTYPE_INTERNAL;
 }
 
 /** \} */

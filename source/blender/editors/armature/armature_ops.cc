@@ -133,6 +133,9 @@ void ED_operatortypes_armature()
   WM_operatortype_append(POSE_OT_puppet);
   WM_operatortype_append(POSE_OT_puppet_full_body);
   WM_operatortype_append(POSE_OT_puppet_reset);
+  WM_operatortype_append(POSE_OT_puppet_level); /* BFA - Puppet Level step on Ctrl+wheel (#7368) */
+  WM_operatortype_append(POSE_OT_puppet_scan_stop); /* BFA - Esc stops Building Puppet (#7368) */
+  WM_operatortype_append(POSE_OT_puppet_rebuild);   /* BFA - Rebuild Puppet (#7368) */
 }
 
 void ED_operatormacros_armature()
