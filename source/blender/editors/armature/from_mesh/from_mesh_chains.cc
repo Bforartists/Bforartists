@@ -34,6 +34,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "BLI_function_ref.hh"
 #include "BLI_math_solvers.hh"
 #include "BLI_math_vector.hh"
 
@@ -43,6 +44,14 @@
 namespace blender::ed::armature::from_mesh {
 
 namespace {
+
+/** A chain with no twin whose points are on average nearer to the plane than this share of its
+ * own radius lies inside the middle volume of the shape (a spine, neck or tail that drifted a
+ * little): it is a middle chain, not a limb that lost its twin. */
+constexpr float MIDDLE_RADIUS_SHARE = 0.5f;
+/** An unpaired chain whose mean distance to the mirror image of another one is below this share of
+ * its own radius is the same limb (attached to another chain), not a second limb. */
+constexpr float DUPLICATE_RADIUS_SHARE = 0.6f;
 
 /* Constants of `chains.py`; the comments say where each value comes from. */
 
@@ -1439,12 +1448,18 @@ static float mean_x(Span<float3> pts, const int from)
 
 }  // namespace
 
-int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
+int symmetrize_chains(Vector<Chain> &chains,
+                      const float x0,
+                      const float tol,
+                      const bool keep_pairs,
+                      const float pair_tol)
 {
   int npairs = 0;
-  for (Chain &ch : chains) {
-    ch.pairs = -1;
-    ch.side = 0;
+  if (!keep_pairs) {
+    for (Chain &ch : chains) {
+      ch.pairs = -1;
+      ch.side = 0;
+    }
   }
   /* The centre line is already exactly symmetric: what is left only removes rounding noise of
    * chains that lie on the plane. */
@@ -1464,6 +1479,9 @@ int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
     }
   }
   Vector<int> partner_of(chains.size(), -2);
+  for (const int i : chains.index_range()) {
+    partner_of[i] = chains[i].pairs >= 0 ? chains[i].pairs : -2;
+  }
   for (const int i : chains.index_range()) {
     Chain &a = chains[i];
     if (a.pairs >= 0 || a.parent < 0 || a.pts.is_empty()) {
@@ -1519,7 +1537,7 @@ int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
         be = e;
       }
     }
-    if (best >= 0 && be <= tol) {
+    if (best >= 0 && be <= (pair_tol >= 0.0f ? pair_tol : tol)) {
       Chain &b = chains[best];
       a.pts = std::move(snapped);
       a.pairs = best;
@@ -1617,6 +1635,230 @@ int symmetrize_chains(Vector<Chain> &chains, const float x0, const float tol)
     }
   }
   return npairs;
+}
+
+int enforce_chain_symmetry(Vector<Chain> &chains,
+                           const float x0,
+                           const float tol,
+                           const int max_bones,
+                           FunctionRef<bool(const Chain &)> mirror_supported)
+{
+  /* BFA - a rig of a mirror symmetric shape is symmetric. The chain stage can leave chains the
+   * pairing did not take: a limb whose twin was pruned (another threshold decision on a mesh that
+   * is a little different on the two sides), a spine, neck or tail that wanders off the plane.
+   * The animator knows the shape is symmetric, so the rig is made so, in this order:
+   * 1. a chain with no twin that lies (mostly) inside the middle volume of the shape goes onto
+   *    the plane: it is a middle chain;
+   * 2. the pairing is repeated for what is left with no distance limit, but only between chains
+   *    that hang on the same chain (or on two twins);
+   * 3. a chain that still has no twin gets one: its mirror image, when the mesh is there
+   *    (`mirror_supported`), else the chain and what hangs on it are removed (a simpler symmetric
+   *    rig beats a richer lopsided one); a pair that does not fit Max Bones is removed, the
+   *    smallest first;
+   * 4. every right chain is the exact mirror image of its left twin, and a chain that starts at a
+   *    joint of its parent starts there. */
+  int changed = 0;
+  auto lies_in_middle = [&](const Chain &c) {
+    double dx = 0.0, r = 0.0;
+    int k = 0;
+    for (int i = 0; i < c.pts.size(); i++) {
+      dx += std::abs(c.pts[i].x - x0);
+      r += i < c.rad.size() ? c.rad[i] : 0.0f;
+      k++;
+    }
+    return k > 0 && dx / k <= std::max<double>(tol, MIDDLE_RADIUS_SHARE * r / k);
+  };
+  auto off_plane = [&](const Chain &c) {
+    for (const float3 &p : c.pts) {
+      if (std::abs(p.x - x0) > 1e-6f) {
+        return true;
+      }
+    }
+    return false;
+  };
+  for (Chain &c : chains) {
+    if (c.pairs >= 0 || c.pts.is_empty()) {
+      continue;
+    }
+    if (off_plane(c) && (c.parent < 0 || lies_in_middle(c))) {
+      for (float3 &p : c.pts) {
+        p.x = x0;
+      }
+      changed++;
+    }
+  }
+  symmetrize_chains(chains, x0, tol, true, 1e30f);
+  /* Twins for what is left (parents come before children, so a twin of the parent exists). */
+  const int original = chains.size();
+  Vector<bool> drop(original, false);
+  Vector<bool> added(original, false);
+  for (int i = 0; i < original; i++) {
+    if (chains[i].pairs >= 0 || !off_plane(chains[i])) {
+      continue;
+    }
+    const int par = chains[i].parent;
+    bool ok = par >= 0 && !drop[par];
+    int tpar = -1;
+    if (ok) {
+      tpar = chains[par].pairs >= 0 ? chains[par].pairs : (off_plane(chains[par]) ? -2 : par);
+      ok = tpar >= 0;
+    }
+    if (ok) {
+      Chain m = chains[i];
+      for (float3 &p : m.pts) {
+        p.x = 2.0f * x0 - p.x;
+      }
+      ok = mirror_supported(m);
+      if (ok) {
+        /* The same limb can hang on two different chains on the two sides (one arm on the
+         * shoulder chain, the other on the spine): an unpaired chain on the other side that is
+         * (nearly) this mirror image is that limb, and the one that is kept is this one. */
+        double rsum = 0.0;
+        for (const float r : m.rad) {
+          rsum += r;
+        }
+        const float near_tol = std::max(
+            tol,
+            DUPLICATE_RADIUS_SHARE * float(rsum / double(std::max<int64_t>(m.rad.size(), 1))));
+        for (int j = 0; j < original; j++) {
+          if (j == i || drop[j] || chains[j].pairs >= 0 || chains[j].parent < 0 ||
+              chains[j].pts.size() < 2 || !off_plane(chains[j]))
+          {
+            continue;
+          }
+          const bool other_side = (mean_x(chains[j].pts, 1) > x0) !=
+                                  (mean_x(chains[i].pts, 1) > x0);
+          if (other_side && mean_distance(resample(m.pts), resample(chains[j].pts)) <= near_tol) {
+            drop[j] = true;
+            break;
+          }
+        }
+        m.parent = tpar;
+        m.pairs = i;
+        m.name.clear();
+        m.role.clear();
+        m.jn.clear();
+        for (int k = 0; k < chains[i].jn.size(); k++) {
+          m.jn.append(-2 - k);
+        }
+        const Chain &bp = chains[tpar];
+        const int nj = int(std::min(bp.jn.size(), bp.pts.size()));
+        if (nj == 0) {
+          m.attach_joint = -1;
+        }
+        else if (m.attach_joint >= nj) {
+          int nearest = 0;
+          float nd = 1e30f;
+          for (int k = 0; k < nj; k++) {
+            const float d = math::distance(bp.pts[k], m.pts[0]);
+            if (d < nd) {
+              nd = d;
+              nearest = k;
+            }
+          }
+          m.attach_joint = nearest;
+        }
+        if (m.attach_joint >= 0) {
+          m.attach = bp.jn[m.attach_joint];
+        }
+        const bool left = mean_x(chains[i].pts, 1) > x0;
+        m.side = left ? 'R' : 'L';
+        chains[i].side = left ? 'L' : 'R';
+        chains[i].pairs = chains.size();
+        chains.append(std::move(m));
+        added.append(true);
+        drop.append(false);
+        changed++;
+        continue;
+      }
+    }
+    drop[i] = true;
+  }
+  /* Max Bones: the pairs this step added are removed, the smallest first, until the rig fits. */
+  auto bone_count = [&]() {
+    int total = 0;
+    for (const int i : chains.index_range()) {
+      if (!drop[i]) {
+        total += std::max<int>(int(chains[i].pts.size()) - 1, 0);
+      }
+    }
+    return total;
+  };
+  while (bone_count() > max_bones) {
+    int worst = -1, worst_len = 1 << 30;
+    for (const int i : chains.index_range()) {
+      if (i >= original && added[i] && !drop[i]) {
+        bool has_kid = false;
+        for (const int j : chains.index_range()) {
+          has_kid |= !drop[j] && chains[j].parent == i;
+        }
+        const int len = int(chains[i].pts.size());
+        if (!has_kid && len < worst_len) {
+          worst = i;
+          worst_len = len;
+        }
+      }
+    }
+    if (worst < 0) {
+      break;
+    }
+    drop[worst] = true;
+    drop[chains[worst].pairs] = true;
+  }
+  bool again = true;
+  while (again) {
+    again = false;
+    for (const int i : chains.index_range()) {
+      if (!drop[i] && ((chains[i].parent >= 0 && drop[chains[i].parent]) ||
+                       (chains[i].pairs >= 0 && drop[chains[i].pairs])))
+      {
+        drop[i] = true;
+        again = true;
+      }
+    }
+  }
+  Vector<int> remap(chains.size(), -1);
+  int kept = 0;
+  for (const int i : chains.index_range()) {
+    if (!drop[i]) {
+      remap[i] = kept++;
+    }
+  }
+  if (kept < chains.size()) {
+    Vector<Chain> out;
+    for (const int i : chains.index_range()) {
+      if (!drop[i]) {
+        Chain c = std::move(chains[i]);
+        c.parent = c.parent >= 0 ? remap[c.parent] : -1;
+        c.pairs = c.pairs >= 0 ? remap[c.pairs] : -1;
+        out.append(std::move(c));
+      }
+      else {
+        changed++;
+      }
+    }
+    chains = std::move(out);
+  }
+  /* Exact twins; a chain starts on the joint of its parent it hangs on. */
+  for (const int i : chains.index_range()) {
+    Chain &c = chains[i];
+    if (c.parent >= 0 && c.pairs >= 0 && c.side != 'R' && c.link_mode != LinkMode::Offset &&
+        c.attach_joint >= 0)
+    {
+      const Chain &par = chains[c.parent];
+      if (!par.even && c.attach_joint < par.pts.size() && !c.pts.is_empty()) {
+        c.pts[0] = par.pts[c.attach_joint];
+      }
+    }
+    if (c.side == 'R' && c.pairs >= 0) {
+      const Chain &a = chains[c.pairs];
+      c.pts = a.pts;
+      for (float3 &p : c.pts) {
+        p.x = 2.0f * x0 - p.x;
+      }
+    }
+  }
+  return changed;
 }
 
 /** \} */

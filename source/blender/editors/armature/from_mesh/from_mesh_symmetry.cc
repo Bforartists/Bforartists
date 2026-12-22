@@ -20,6 +20,22 @@
  *   half is mirrored. Refuses (graph untouched, the plain path runs) when the mesh does not
  *   support the mirrored half.
  *
+ * BFA - symmetry decided from the shape (#7373), the design in short:
+ * 1. #find_plane decides from the mesh, before any bone. Candidate normals: local X and world X
+ *    (the preferred left-right axis), and only when X does not qualify their horizontal
+ *    perpendicular Y (a character that faces along X). Offsets: origin, box middle, centre of
+ *    area, refined to the middle of the plateau of the best share. A plane qualifies at the
+ *    strict tolerance (share 0.95 within 1.2 % of the size) or, for hand-modelled meshes, at
+ *    #SYMMETRY_LOOSE x the tolerance (share 0.93). A second plane (a table, a star) is ignored:
+ *    X wins. A posed character is not symmetric, no plane qualifies, the rig is plain.
+ * 2. #symmetrize_graph makes the centre line exactly symmetric: the better half is mirrored; if
+ *    that half is not supported by the mesh, the other half is tried; nodes taken for middle
+ *    nodes that fall outside the mesh on the plane are demoted to side nodes; an edge across the
+ *    plane (a crossbar) becomes a node on the plane; pieces that fell apart are joined again.
+ * 3. After the chains exist (`from_mesh_chains.cc`, #enforce_chain_symmetry) the chains are made
+ *    to follow: middle chains on the plane, every side chain an exact twin on the same joint.
+ * Invariant: the tolerance of the plane (strict or loose) is the one the later steps use.
+ *
  * Differences to Python: the random samples come from a seeded #RandomNumberGenerator, not from
  * numpy, so the exact sample points differ (the plane offset can differ in the last digits; the
  * accept/refuse decision and the half choice do not depend on them on the test shapes).
@@ -54,6 +70,8 @@ constexpr float LEAF_REACH = 0.5f;
  * surface (within #SUPPORT_NEAR x their radius), else no symmetric centre line. */
 constexpr float SUPPORT_MIN = 0.85f;
 constexpr float SUPPORT_NEAR = 0.35f;
+/** A centre line with more nodes than this is not joined node by node (quadratic search). */
+constexpr int JOIN_NODES_MAX = 4000;
 /** |normal z| above this: the plane is not vertical and not used. */
 constexpr float TILT_MAX = 0.05f;
 
@@ -156,100 +174,221 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
   const Span<float3> V = mesh.positions;
   RandomNumberGenerator rng(3);
 
+  /* BFA - the plane of a hand-modelled character can be the Y plane of the object (it faces along
+   * X), and its centre of area is a better offset than the origin for a mesh that was moved: every
+   * candidate normal is tried as X (the preferred left-right axis: Blender's X-Mirror and the
+   * .L/.R names use X of the armature, which is turned to the plane's normal anyway) and as Y
+   * (its horizontal perpendicular). Offsets: the origin, the middle of the box, the centre of
+   * area. */
   struct Cand {
     float3 n;
     PlaneNormalSource source;
-    float offsets[2];
+    bool secondary;
+    float offsets[3];
   };
+  /* Centre of area, for the third offset. */
+  float3 area_centre(0.0f);
+  {
+    double sum[3] = {0, 0, 0}, total = 0.0;
+    for (const int3 &t : mesh.tris) {
+      const float3 a = V[t.x], b = V[t.y], c = V[t.z];
+      const double area = 0.5 * double(math::length(math::cross(b - a, c - a)));
+      const float3 m = (a + b + c) / 3.0f;
+      sum[0] += area * double(m.x);
+      sum[1] += area * double(m.y);
+      sum[2] += area * double(m.z);
+      total += area;
+    }
+    if (total > 0.0) {
+      area_centre = float3(float(sum[0] / total), float(sum[1] / total), float(sum[2] / total));
+    }
+  }
   Vector<Cand> cands;
-  for (const PlaneCandidate &pc : candidates) {
-    if (std::abs(pc.normal.z) > TILT_MAX) {
-      continue;
+  for (int pass = 0; pass < 2; pass++) {
+    for (const PlaneCandidate &pc : candidates) {
+      if (std::abs(pc.normal.z) > TILT_MAX) {
+        continue;
+      }
+      float3 n(pc.normal.x, pc.normal.y, 0.0f);
+      n = math::normalize(n);
+      if (pass == 1) {
+        n = float3(-n.y, n.x, 0.0f);
+      }
+      bool duplicate = false;
+      for (const Cand &c : cands) {
+        duplicate |= std::abs(math::dot(n, c.n)) > 0.9999f;
+      }
+      if (duplicate) {
+        continue;
+      }
+      float lo = 1e30f, hi = -1e30f;
+      for (const float3 &p : V) {
+        const float proj = math::dot(p, n);
+        lo = std::min(lo, proj);
+        hi = std::max(hi, proj);
+      }
+      Cand c;
+      c.n = n;
+      c.source = pass == 0                              ? pc.source :
+                 pc.source == PlaneNormalSource::LocalX ? PlaneNormalSource::LocalY :
+                                                          PlaneNormalSource::WorldY;
+      c.secondary = pass == 1;
+      c.offsets[0] = math::dot(pc.origin, n);
+      c.offsets[1] = 0.5f * (lo + hi);
+      c.offsets[2] = math::dot(area_centre, n);
+      cands.append(std::move(c));
     }
-    float3 n(pc.normal.x, pc.normal.y, 0.0f);
-    n = math::normalize(n);
-    bool duplicate = false;
-    for (const Cand &c : cands) {
-      duplicate |= std::abs(math::dot(n, c.n)) > 0.9999f;
-    }
-    if (duplicate) {
-      continue;
-    }
-    float lo = 1e30f, hi = -1e30f;
-    for (const float3 &p : V) {
-      const float proj = math::dot(p, n);
-      lo = std::min(lo, proj);
-      hi = std::max(hi, proj);
-    }
-    Cand c;
-    c.n = n;
-    c.source = pc.source;
-    c.offsets[0] = math::dot(pc.origin, n);
-    c.offsets[1] = 0.5f * (lo + hi);
-    cands.append(std::move(c));
   }
   if (cands.is_empty()) {
     return std::nullopt;
   }
   const Vector<int> sel = sample_indices(V.size(), coarse, rng);
-  float best_cost = 1e30f;
-  float3 best_n(1, 0, 0);
-  float best_d = 0.0f;
-  PlaneNormalSource best_normal = PlaneNormalSource::WorldX;
-  PlaneOffsetSource best_offset = PlaneOffsetSource::Origin;
-  Vector<std::pair<float3, float>> seen;
-  for (const Cand &c : cands) {
-    for (int o = 0; o < 2; o++) {
-      const float d = c.offsets[o];
-      bool dup = false;
-      for (const auto &s : seen) {
-        dup |= std::abs(d - s.second) < 1e-4f && std::abs(math::dot(c.n, s.first)) > 0.9999f;
+  const Vector<int> sel2 = sample_indices(V.size(), 500, rng);
+  const Vector<int> sel3 = sample_indices(V.size(), samples, rng);
+
+  /* The best plane of each class (X first, Y second): offset by cost, then refined. */
+  struct Best {
+    bool found = false;
+    float cost = 1e30f;
+    float3 n = float3(1, 0, 0);
+    float d = 0.0f;
+    PlaneNormalSource normal = PlaneNormalSource::WorldX;
+    PlaneOffsetSource offset = PlaneOffsetSource::Origin;
+    float share_tol = 0.0f, share_loose = 0.0f;
+  } best[2];
+  for (int klass = 0; klass < 2; klass++) {
+    Best &bs = best[klass];
+    /* Y is only looked at when X does not qualify (the cost of the second class is saved). */
+    if (klass == 1 && best[0].found &&
+        (best[0].share_tol >= SYMMETRY_SHARE_MIN ||
+         best[0].share_loose >= SYMMETRY_LOOSE_SHARE_MIN))
+    {
+      break;
+    }
+    Vector<std::pair<float3, float>> seen;
+    for (const Cand &c : cands) {
+      if (c.secondary != (klass == 1)) {
+        continue;
       }
-      if (dup) {
-        continue; /* Origin on the box middle: one test. */
-      }
-      seen.append({c.n, d});
-      const Vector<float> e = mirror_dist(bvh, V, sel, c.n, d);
-      const float cost = capped_mean(e, 3.0f * tol);
-      if (cost < best_cost) {
-        best_cost = cost;
-        best_n = c.n;
-        best_d = d;
-        best_normal = c.source;
-        best_offset = o == 0 ? PlaneOffsetSource::Origin : PlaneOffsetSource::BoxMiddle;
+      for (int o = 0; o < 3; o++) {
+        const float d = c.offsets[o];
+        bool dup = false;
+        for (const auto &s : seen) {
+          dup |= std::abs(d - s.second) < 1e-4f && std::abs(math::dot(c.n, s.first)) > 0.9999f;
+        }
+        if (dup) {
+          continue; /* Origin on the box middle: one test. */
+        }
+        seen.append({c.n, d});
+        const float cost = capped_mean(mirror_dist(bvh, V, sel, c.n, d), 3.0f * tol);
+        if (cost < bs.cost) {
+          bs.found = true;
+          bs.cost = cost;
+          bs.n = c.n;
+          bs.d = d;
+          bs.normal = c.source;
+          bs.offset = o == 0 ? PlaneOffsetSource::Origin : PlaneOffsetSource::BoxMiddle;
+        }
       }
     }
+    if (!bs.found) {
+      continue;
+    }
+    if (share_within(mirror_dist(bvh, V, sel, bs.n, bs.d), SYMMETRY_LOOSE * tol) < 0.7f) {
+      bs.found = false;
+      continue;
+    }
+    /* Refine the offset: two passes on a grid, cost = mean of the mirror distance capped at 3
+     * tolerances (smooth, unlike the share). */
+    const float spans[2] = {0.03f * diag, 0.004f * diag};
+    const int steps[2] = {13, 9};
+    for (int pass = 0; pass < 2; pass++) {
+      float best_c = 1e30f, best_x = bs.d;
+      for (int i = 0; i < steps[pass]; i++) {
+        const float x = bs.d +
+                        (-spans[pass] + 2.0f * spans[pass] * float(i) / float(steps[pass] - 1));
+        const float cost = capped_mean(mirror_dist(bvh, V, sel2, bs.n, x), 3.0f * tol);
+        if (cost < best_c) {
+          best_c = cost;
+          best_x = x;
+        }
+      }
+      bs.d = best_x;
+    }
+    /* BFA - the cost above is a smooth stand-in; the decision is a share, so the last pass looks
+     * for the offset with the best share at the loose tolerance (hand-modelled meshes: the robot's
+     * share was 0.93 at the offset of the smooth cost and 0.97 at the best offset). */
+    {
+      /* The best offsets form a plateau (a symmetric shape has the share 1 over a range): the
+       * middle of the plateau is taken, not its first step. */
+      float shares[9], x_of[9], best_share = -1.0f;
+      for (int i = 0; i < 9; i++) {
+        x_of[i] = bs.d + (-0.006f + 0.012f * float(i) / 8.0f) * diag;
+        shares[i] = share_within(mirror_dist(bvh, V, sel2, bs.n, x_of[i]), SYMMETRY_LOOSE * tol);
+        best_share = std::max(best_share, shares[i]);
+      }
+      double sum = 0.0;
+      int count = 0;
+      for (int i = 0; i < 9; i++) {
+        if (shares[i] >= best_share - 0.004f) {
+          sum += double(x_of[i]);
+          count++;
+        }
+      }
+      bs.d = float(sum / double(std::max(count, 1)));
+    }
+    const Vector<float> e = mirror_dist(bvh, V, sel3, bs.n, bs.d);
+    bs.share_tol = share_within(e, tol);
+    bs.share_loose = share_within(e, SYMMETRY_LOOSE * tol);
   }
-  if (share_within(mirror_dist(bvh, V, sel, best_n, best_d), tol) < 0.7f) {
+  /* X where it qualifies; else Y; else the better of the two as a plane that is not ok. */
+  auto qualifies = [](const Best &b) {
+    return b.found &&
+           (b.share_tol >= SYMMETRY_SHARE_MIN || b.share_loose >= SYMMETRY_LOOSE_SHARE_MIN);
+  };
+  const Best *pick = nullptr;
+  if (qualifies(best[0])) {
+    pick = &best[0];
+  }
+  else if (qualifies(best[1])) {
+    pick = &best[1];
+  }
+  else if (best[0].found || best[1].found) {
+    pick = (best[0].found && (!best[1].found || best[0].share_loose >= best[1].share_loose)) ?
+               &best[0] :
+               &best[1];
+  }
+  if (pick == nullptr) {
     return std::nullopt;
   }
-  /* Refine the offset: two passes on a grid, cost = mean of the mirror distance capped at 3
-   * tolerances (smooth, unlike the share). */
-  const Vector<int> sel2 = sample_indices(V.size(), 500, rng);
-  const float spans[2] = {0.03f * diag, 0.004f * diag};
-  const int steps[2] = {13, 9};
-  for (int pass = 0; pass < 2; pass++) {
-    float best_c = 1e30f, best_x = best_d;
-    for (int i = 0; i < steps[pass]; i++) {
-      const float x = best_d +
-                      (-spans[pass] + 2.0f * spans[pass] * float(i) / float(steps[pass] - 1));
-      const float cost = capped_mean(mirror_dist(bvh, V, sel2, best_n, x), 3.0f * tol);
-      if (cost < best_c) {
-        best_c = cost;
-        best_x = x;
-      }
-    }
-    best_d = best_x;
-  }
-  const Vector<int> sel3 = sample_indices(V.size(), samples, rng);
   MirrorPlane plane;
-  plane.normal = best_n;
-  plane.d = best_d;
-  plane.share = share_within(mirror_dist(bvh, V, sel3, best_n, best_d), tol);
-  plane.normal_source = best_normal;
-  plane.offset_source = best_offset;
-  plane.ok = plane.share >= SYMMETRY_SHARE_MIN;
+  plane.normal = pick->n;
+  plane.d = pick->d;
+  plane.loose = pick->share_tol < SYMMETRY_SHARE_MIN;
+  plane.share = plane.loose ? pick->share_loose : pick->share_tol;
+  plane.tolerance = plane.loose ? SYMMETRY_LOOSE * tol : tol;
+  plane.normal_source = pick->normal;
+  plane.offset_source = pick->offset;
+  plane.ok = plane.loose ? plane.share >= SYMMETRY_LOOSE_SHARE_MIN :
+                           plane.share >= SYMMETRY_SHARE_MIN;
   return plane;
+}
+
+float support_share(const TriMeshRef &mesh,
+                    const SurfaceBVH &bvh,
+                    Span<float3> points,
+                    Span<float> radii)
+{
+  double good = 0.0, total = 0.0;
+  for (const int i : points.index_range()) {
+    const float r = std::max(i < radii.size() ? radii[i] : 0.0f, 1e-9f);
+    const InsideResult a = is_inside(mesh, bvh, points[i]);
+    total += r;
+    if (a.inside || a.distance <= SUPPORT_NEAR * r) {
+      good += r;
+    }
+  }
+  return total > 0.0 ? float(good / total) : 0.0f;
 }
 
 Frame::Frame(const float3 &normal)
@@ -270,6 +409,239 @@ float3 Frame::to_world(const float3 &p) const
 {
   return float3(c * p.x + s * p.y, -s * p.x + c * p.y, p.z);
 }
+
+namespace {
+
+/** The centre line made symmetric from the half `H` (+1 or -1: the side of the plane that is
+ * kept; the other side is the mirror image). `side` is -1, 0 (on the plane) or +1 per node.
+ * Replaces `g` and returns true when the mirrored half is supported by the mesh and the centre
+ * line stays in as many pieces as before; else `g` is untouched and `info.reason` says why. */
+static bool mirror_half(Graph &g,
+                        const TriMeshRef &mesh,
+                        const SurfaceBVH &bvh,
+                        const float x0,
+                        const float tol,
+                        Span<int> live,
+                        Span<float> sd,
+                        Span<int> side,
+                        const int H,
+                        const int pieces_before,
+                        Vector<int> &unsupported_mid,
+                        SymmetryInfo &info)
+{
+  const int n = g.size();
+  Vector<int> kept;
+  Vector<int> new_id(n, -1), mir_id(n, -1);
+  for (const int i : live) {
+    if (side[i] == 0 || side[i] == H) {
+      new_id[i] = kept.size();
+      kept.append(i);
+    }
+  }
+  Vector<float3> P;
+  Vector<float> R, Rin;
+  for (const int i : kept) {
+    float3 p = g.P[i];
+    if (side[i] == 0) {
+      p.x = x0;
+    }
+    P.append(p);
+    R.append(g.R[i]);
+    Rin.append(g.Rin[i]);
+  }
+  for (const int i : kept) {
+    if (side[i] == H) {
+      mir_id[i] = P.size();
+      P.append(float3(2.0f * x0 - g.P[i].x, g.P[i].y, g.P[i].z));
+      R.append(g.R[i]);
+      Rin.append(g.Rin[i]);
+    }
+    else {
+      mir_id[i] = new_id[i];
+    }
+  }
+  /* BFA - a crossbar: an edge from the kept half to the dropped half (a chair's back bar, an axle,
+   * the rim of a wheel) would be cut and its mirror image would leave the two halves apart (the
+   * centre line "falls apart"). It becomes a node ON the plane where the edge crosses it, joined
+   * to the kept end and to its mirror image: the bar stays, now symmetric. */
+  struct Bar {
+    int node;  /* Kept end (index in the new graph). */
+    int plane; /* The new plane node. */
+  };
+  Vector<Bar> bars;
+  for (const int a : live) {
+    for (const int b : g.adj[a]) {
+      if (side[a] == H && side[b] == -H) {
+        const float dx = g.P[b].x - g.P[a].x;
+        const float t = std::min(std::max(dx != 0.0f ? (x0 - g.P[a].x) / dx : 0.5f, 0.0f), 1.0f);
+        P.append(float3(
+            x0, g.P[a].y + t * (g.P[b].y - g.P[a].y), g.P[a].z + t * (g.P[b].z - g.P[a].z)));
+        R.append(g.R[a] + t * (g.R[b] - g.R[a]));
+        Rin.append(g.Rin[a] + t * (g.Rin[b] - g.Rin[a]));
+        bars.append({new_id[a], int(P.size()) - 1});
+      }
+    }
+  }
+  Vector<Vector<int>> adj(P.size());
+  auto link = [&](const int a, const int b) {
+    sorted_set::insert(adj[a], b);
+    sorted_set::insert(adj[b], a);
+  };
+  for (const int a : kept) {
+    for (const int b : g.adj[a]) {
+      if (new_id[b] >= 0 && a < b) {
+        link(new_id[a], new_id[b]);
+        if (mir_id[a] != new_id[a] || mir_id[b] != new_id[b]) {
+          link(mir_id[a], mir_id[b]);
+        }
+      }
+    }
+  }
+  for (const Bar &bar : bars) {
+    int mirror = -1;
+    for (const int i : kept) {
+      if (new_id[i] == bar.node) {
+        mirror = mir_id[i];
+        break;
+      }
+    }
+    link(bar.node, bar.plane);
+    if (mirror >= 0 && mirror != bar.node) {
+      link(bar.plane, mirror);
+    }
+  }
+  /* Support: a mirrored or moved node must have the mesh around it the way the node itself has
+   * (inside or near the surface, or both inside / both outside at the same distance: an open mesh
+   * has no inside). */
+  double bad = 0.0, tot = 0.0;
+  for (const int i : kept) {
+    const bool moved = side[i] == 0 && std::abs(sd[i]) > 0.2f * g.Rin[i];
+    if (side[i] == H || moved) {
+      const float3 q = side[i] == H ? P[mir_id[i]] : P[new_id[i]];
+      const InsideResult a = is_inside(mesh, bvh, q);
+      const InsideResult b = is_inside(mesh, bvh, g.P[i]);
+      const float w = std::max(g.Rin[i], 1e-9f);
+      tot += w;
+      const bool like_own = a.inside == b.inside &&
+                            std::abs(a.distance - b.distance) <= SUPPORT_NEAR * g.Rin[i];
+      if (!(a.inside || a.distance <= SUPPORT_NEAR * g.Rin[i] || like_own)) {
+        if (moved) {
+          unsupported_mid.append(i);
+        }
+        bad += w;
+      }
+    }
+  }
+  if (tot > 0.0 && bad / tot > 1.0 - SUPPORT_MIN) {
+    info.reason = SymmetryRefusal::HalfOutside;
+    return false;
+  }
+  /* Would the centre line fall apart? Count the pieces of the new graph.
+   * BFA - when it has more pieces than the original (a limb whose joint with the body was on the
+   * dropped half, a spine that wanders from one side of the plane to the other), the smallest
+   * piece is joined to the nearest node of another piece, with the mirror image of that edge,
+   * until it has no more pieces than before. The original was connected there, the join only
+   * restores what the cut broke. A big graph (a thinned sheet) is not repaired: it is refused as
+   * before. */
+  Vector<int> partner_new(P.size(), -1);
+  for (const int i : kept) {
+    partner_new[new_id[i]] = mir_id[i];
+    partner_new[mir_id[i]] = new_id[i];
+  }
+  for (const Bar &bar : bars) {
+    partner_new[bar.plane] = bar.plane;
+  }
+  auto label_pieces = [&](Vector<int> &comp) {
+    comp = Vector<int>(P.size(), -1);
+    int count = 0;
+    for (int s = 0; s < P.size(); s++) {
+      if (comp[s] >= 0 || adj[s].is_empty()) {
+        continue;
+      }
+      Vector<int> stack = {s};
+      comp[s] = count;
+      while (!stack.is_empty()) {
+        const int u = stack.pop_last();
+        for (const int v : adj[u]) {
+          if (comp[v] < 0) {
+            comp[v] = count;
+            stack.append(v);
+          }
+        }
+      }
+      count++;
+    }
+    return count;
+  };
+  Vector<int> comp;
+  int pieces = label_pieces(comp);
+  while (pieces > pieces_before && P.size() <= JOIN_NODES_MAX) {
+    Vector<int> size(pieces, 0);
+    for (const int c : comp) {
+      if (c >= 0) {
+        size[c]++;
+      }
+    }
+    int small = 0;
+    for (int c = 1; c < pieces; c++) {
+      if (size[c] < size[small]) {
+        small = c;
+      }
+    }
+    int bp = -1, bq = -1;
+    float bd = 1e30f;
+    for (int p = 0; p < P.size(); p++) {
+      if (comp[p] != small) {
+        continue;
+      }
+      for (int q = 0; q < P.size(); q++) {
+        if (comp[q] < 0 || comp[q] == small) {
+          continue;
+        }
+        const float d = math::distance_squared(P[p], P[q]);
+        if (d < bd) {
+          bd = d;
+          bp = p;
+          bq = q;
+        }
+      }
+    }
+    if (bp < 0) {
+      break;
+    }
+    link(bp, bq);
+    if (partner_new[bp] >= 0 && partner_new[bq] >= 0 && partner_new[bp] != bp) {
+      link(partner_new[bp], partner_new[bq]);
+    }
+    pieces = label_pieces(comp);
+  }
+  if (pieces > pieces_before) {
+    info.reason = SymmetryRefusal::FallsApart;
+    return false;
+  }
+  g.P = std::move(P);
+  g.R = std::move(R);
+  g.Rin = std::move(Rin);
+  g.face = Vector<int>(g.P.size(), -1);
+  g.adj = std::move(adj);
+  g.partner = Vector<int>(g.P.size(), 0);
+  g.primary = Vector<bool>(g.P.size(), false);
+  g.on_plane = Vector<bool>(g.P.size(), false);
+  for (const Bar &bar : bars) {
+    g.partner[bar.plane] = bar.plane;
+    g.primary[bar.plane] = true;
+    g.on_plane[bar.plane] = true;
+  }
+  for (const int i : kept) {
+    g.partner[new_id[i]] = mir_id[i];
+    g.partner[mir_id[i]] = new_id[i];
+    g.primary[new_id[i]] = true;
+    g.on_plane[new_id[i]] = side[i] == 0;
+  }
+  return true;
+}
+
+}  // namespace
 
 bool symmetrize_graph(Graph &g,
                       const TriMeshRef &mesh,
@@ -429,117 +801,45 @@ bool symmetrize_graph(Graph &g,
       }
     }
   }
-  const int H = vol[0] / double(std::max(cnt[0], 1)) >= vol[1] / double(std::max(cnt[1], 1)) ? 1 :
-                                                                                               -1;
-  Vector<int> kept;
-  Vector<int> new_id(n, -1), mir_id(n, -1);
-  for (const int i : live) {
-    if (side[i] == 0 || side[i] == H) {
-      new_id[i] = kept.size();
-      kept.append(i);
-    }
-  }
-  Vector<float3> P;
-  Vector<float> R, Rin;
-  for (const int i : kept) {
-    float3 p = g.P[i];
-    if (side[i] == 0) {
-      p.x = x0;
-    }
-    P.append(p);
-    R.append(g.R[i]);
-    Rin.append(g.Rin[i]);
-  }
-  for (const int i : kept) {
-    if (side[i] == H) {
-      mir_id[i] = P.size();
-      P.append(float3(2.0f * x0 - g.P[i].x, g.P[i].y, g.P[i].z));
-      R.append(g.R[i]);
-      Rin.append(g.Rin[i]);
-    }
-    else {
-      mir_id[i] = new_id[i];
-    }
-  }
-  Vector<Vector<int>> adj(P.size());
-  auto link = [&](const int a, const int b) {
-    sorted_set::insert(adj[a], b);
-    sorted_set::insert(adj[b], a);
-  };
-  for (const int a : kept) {
-    for (const int b : g.adj[a]) {
-      if (new_id[b] >= 0 && a < b) {
-        link(new_id[a], new_id[b]);
-        if (mir_id[a] != new_id[a] || mir_id[b] != new_id[b]) {
-          link(mir_id[a], mir_id[b]);
-        }
+  const int H_first = vol[0] / double(std::max(cnt[0], 1)) >=
+                              vol[1] / double(std::max(cnt[1], 1)) ?
+                          1 :
+                          -1;
+  /* BFA - the better half is tried first; when the mirror of it does not hold (the half support
+   * test or a centre line that falls apart) the other half is tried before the shape is given up:
+   * hand-modelled meshes are often clean on one side only, and the volume rule can pick the wrong
+   * one. #SymmetryRefusal tells the reason of the FIRST half. */
+  SymmetryRefusal first_reason = SymmetryRefusal::None;
+  /* BFA - a node taken for a middle node and put on the plane that falls outside the mesh there
+   * (the wing roots of a winged demon: 0.06 of the size from the plane, the body is 0.01 thick
+   * there) is a side node after all. Those nodes are demoted and the two halves tried once more.
+   */
+  for (int round = 0; round < 2; round++) {
+    Vector<int> demote;
+    for (const int H : {H_first, -H_first}) {
+      SymmetryInfo attempt;
+      Vector<int> unsupported;
+      if (mirror_half(
+              g, mesh, bvh, x0, tol, live, sd, side, H, pieces_before, unsupported, attempt))
+      {
+        return true;
+      }
+      if (H == H_first && round == 0) {
+        first_reason = attempt.reason;
+      }
+      for (const int i : unsupported) {
+        demote.append(i);
       }
     }
-  }
-  /* Support: a mirrored or moved node must have the mesh around it the way the node itself has
-   * (inside or near the surface, or both inside / both outside at the same distance: an open mesh
-   * has no inside). */
-  double bad = 0.0, tot = 0.0;
-  for (const int i : kept) {
-    const bool moved = side[i] == 0 && std::abs(sd[i]) > 0.2f * g.Rin[i];
-    if (side[i] == H || moved) {
-      const float3 q = side[i] == H ? P[mir_id[i]] : P[new_id[i]];
-      const InsideResult a = is_inside(mesh, bvh, q);
-      const InsideResult b = is_inside(mesh, bvh, g.P[i]);
-      const float w = std::max(g.Rin[i], 1e-9f);
-      tot += w;
-      const bool like_own = a.inside == b.inside &&
-                            std::abs(a.distance - b.distance) <= SUPPORT_NEAR * g.Rin[i];
-      if (!(a.inside || a.distance <= SUPPORT_NEAR * g.Rin[i] || like_own)) {
-        bad += w;
-      }
+    if (demote.is_empty()) {
+      break;
+    }
+    for (const int i : demote) {
+      side[i] = sd[i] > 0.0f ? 1 : -1;
     }
   }
-  if (tot > 0.0 && bad / tot > 1.0 - SUPPORT_MIN) {
-    info.reason = SymmetryRefusal::HalfOutside;
-    return false;
-  }
-  /* Would the centre line fall apart? Count the pieces of the new graph. */
-  {
-    Vector<bool> seen(P.size(), false);
-    int pieces = 0;
-    for (int s = 0; s < P.size(); s++) {
-      if (seen[s] || adj[s].is_empty()) {
-        continue;
-      }
-      pieces++;
-      Vector<int> stack = {s};
-      seen[s] = true;
-      while (!stack.is_empty()) {
-        const int u = stack.pop_last();
-        for (const int v : adj[u]) {
-          if (!seen[v]) {
-            seen[v] = true;
-            stack.append(v);
-          }
-        }
-      }
-    }
-    if (pieces > pieces_before) {
-      info.reason = SymmetryRefusal::FallsApart;
-      return false;
-    }
-  }
-  g.P = std::move(P);
-  g.R = std::move(R);
-  g.Rin = std::move(Rin);
-  g.face = Vector<int>(g.P.size(), -1);
-  g.adj = std::move(adj);
-  g.partner = Vector<int>(g.P.size(), 0);
-  g.primary = Vector<bool>(g.P.size(), false);
-  g.on_plane = Vector<bool>(g.P.size(), false);
-  for (const int i : kept) {
-    g.partner[new_id[i]] = mir_id[i];
-    g.partner[mir_id[i]] = new_id[i];
-    g.primary[new_id[i]] = true;
-    g.on_plane[new_id[i]] = side[i] == 0;
-  }
-  return true;
+  info.reason = first_reason;
+  return false;
 }
 
 }  // namespace blender::ed::armature::from_mesh

@@ -597,7 +597,7 @@ static RigResult analyse_once(const AnalysisInput &in,
   /* The mirror plane is looked for BEFORE the centre line: a turned voxel grid (Variation) must
    * be turned about the plane's normal to stay symmetric. */
   std::optional<MirrorPlane> plane;
-  const float sym_tol = opts.symmetry_tolerance * diag;
+  const float sym_tol_base = opts.symmetry_tolerance * diag;
   if (opts.symmetry) {
     t0 = now_seconds();
     Vector<PlaneCandidate> cands;
@@ -606,12 +606,17 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     cands.append({in.world_x, in.world_origin, PlaneNormalSource::WorldX});
     if (!shared.plane_done) {
-      shared.plane = find_plane(mesh, bvh, diag, sym_tol, cands);
+      shared.plane = find_plane(mesh, bvh, diag, sym_tol_base, cands);
       shared.plane_done = true;
     }
     plane = shared.plane;
     R.timing.append({"plane", now_seconds() - t0});
   }
+  /* BFA - a plane found with the loose tolerance (hand-modelled mesh) also builds its centre line
+   * and chains with that tolerance. */
+  const float sym_tol = (plane.has_value() && plane->ok && plane->tolerance > 0.0f) ?
+                            plane->tolerance :
+                            sym_tol_base;
   const float3 axis = (plane.has_value() && plane->ok) ? plane->normal : float3(0, 0, 1);
   const float s_centre = s_pieces + W_PIECES;
   steps.at(s_centre, W_CENTRE);
@@ -719,6 +724,17 @@ static RigResult analyse_once(const AnalysisInput &in,
       g = std::move(gf);
       inside_radii(g, *bvh_f);
       finish_radii(g);
+      /* BFA - the radii are measured on the mesh, which is a little different on the two sides
+       * (the loose tolerance accepts hand-modelled meshes): twin nodes get the mean of the two, so
+       * every later decision that reads a radius (junctions, pruning, even spacing) is the same
+       * on both sides. */
+      for (int i = 0; i < g.size(); i++) {
+        const int m = g.partner[i];
+        if (m > i) {
+          g.R[i] = g.R[m] = 0.5f * (g.R[i] + g.R[m]);
+          g.Rin[i] = g.Rin[m] = 0.5f * (g.Rin[i] + g.Rin[m]);
+        }
+      }
       symmetric = true;
       x0 = plane->d;
       hubs += merge_hubs(g, bvh_f.get(), 1.0f, plane->d, &g.on_plane);
@@ -881,6 +897,10 @@ static RigResult analyse_once(const AnalysisInput &in,
       }
       const float tol = std::max(sym_tol, 0.35f * median);
       symmetrize_chains(ch, x0, tol);
+      const TriMeshRef mesh_sup{Vf, mesh.tris};
+      enforce_chain_symmetry(ch, x0, tol, cp.max_bones, [&](const Chain &c) {
+        return support_share(mesh_sup, *bvh_f, c.pts, c.rad) >= CHAIN_SUPPORT_MIN;
+      });
       has_roles = assign_roles(ch, x0, tol, zmin, diag, V);
       if (has_roles) {
         /* The last joint of a leg goes down to the sole (1 % of the size above the lowest point of

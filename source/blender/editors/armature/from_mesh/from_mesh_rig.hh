@@ -29,6 +29,8 @@
 #include <optional>
 #include <string>
 
+#include "BLI_function_ref.hh"
+
 #include "from_mesh.hh"
 
 namespace blender::ed::armature::from_mesh {
@@ -115,7 +117,7 @@ enum class SymmetryStatus : int {
 };
 
 /** Where the normal of the mirror plane came from. */
-enum class PlaneNormalSource : int { LocalX, WorldX };
+enum class PlaneNormalSource : int { LocalX, WorldX, LocalY, WorldY };
 /** Where the offset of the mirror plane came from. */
 enum class PlaneOffsetSource : int { Origin, BoxMiddle };
 /** Why a found plane was not used. */
@@ -226,9 +228,23 @@ struct MirrorPlane {
   bool ok = false;
   PlaneNormalSource normal_source = PlaneNormalSource::WorldX;
   PlaneOffsetSource offset_source = PlaneOffsetSource::Origin;
+  /** The tolerance the plane was accepted with, and whether it is the loose one (a hand-modelled
+   * mesh: the mirror image is within #SYMMETRY_LOOSE x the tolerance, not within the tolerance).
+   * The centre line and the chains use this tolerance. */
+  float tolerance = 0.0f;
+  bool loose = false;
 };
 
 constexpr float SYMMETRY_SHARE_MIN = 0.95f;
+/** BFA - hand-modelled game meshes are mirror symmetric to the eye but not to 1.2 % of the size
+ * (the zombie, the robot, a deer and a bull with its horns: 0.79 to 0.91 of the surface samples
+ * within 1.2 %, 0.96 to 1.00 within 2.5 %). Measured on the 281 test units: 168 are symmetric
+ * within 1.2 % (share 0.95), 187 within 2.5 %. A shape that only the loose tolerance accepts
+ * still has to pass the half support test of #symmetrize_graph. */
+constexpr float SYMMETRY_LOOSE = 2.1f;
+/** Share needed at the loose tolerance (the robot of the test set reaches 0.94, a stag with
+ * different antlers 0.86, a snake 0.86). */
+constexpr float SYMMETRY_LOOSE_SHARE_MIN = 0.93f;
 
 std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
                                       const SurfaceBVH &bvh,
@@ -245,6 +261,17 @@ struct Frame {
   float3 to_frame(const float3 &p) const;
   float3 to_world(const float3 &p) const;
 };
+
+/**
+ * BFA - share (by radius) of the points that lie inside the mesh or near its surface (within the
+ * support distance of their radius): the test whether a mirrored chain has the shape around it.
+ */
+float support_share(const TriMeshRef &mesh,
+                    const SurfaceBVH &bvh,
+                    Span<float3> points,
+                    Span<float> radii);
+
+constexpr float CHAIN_SUPPORT_MIN = 0.85f;
 
 struct SymmetryInfo {
   SymmetryRefusal reason = SymmetryRefusal::None;
@@ -375,7 +402,23 @@ Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params);
 /** Number of palms made. */
 int make_palms(Vector<Chain> &chains, Span<float3> V, float size, float bone_length);
 
-int symmetrize_chains(Vector<Chain> &chains, float x0, float tol);
+/** `keep_pairs`: keep the pairs that exist and look for more; `pair_tol` (when >= 0) is the
+ * pairing distance, `tol` stays the "on the plane" distance. */
+int symmetrize_chains(
+    Vector<Chain> &chains, float x0, float tol, bool keep_pairs = false, float pair_tol = -1.0f);
+
+/**
+ * BFA - make the chains of a symmetric rig exactly symmetric: unpaired chains inside the middle
+ * volume go onto the plane, left over limbs are paired without a distance limit, a limb that
+ * still has no twin gets its mirror image (when the mesh is there, else it is removed with what
+ * hangs on it), right chains are exact mirror images of the left ones. Returns the number of
+ * chains changed or removed.
+ */
+int enforce_chain_symmetry(Vector<Chain> &chains,
+                           float x0,
+                           float tol,
+                           int max_bones,
+                           FunctionRef<bool(const Chain &)> mirror_supported);
 
 /**
  * Roles of a symmetric rig (leg, arm, wing, neck, snout, tail, head), stored in Chain::role.
