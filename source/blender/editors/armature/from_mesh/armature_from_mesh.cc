@@ -1501,10 +1501,13 @@ static void delete_unused_rigs(Main *bmain,
     if (unparented > 0) {
       BKE_reportf(reports,
                   RPT_INFO,
-                  RPT_("Objects that hung on the rig were unparented and stay where they are: %d"),
+                  RPT_("Objects parented to the rig were unparented and stay where they are: %d"),
                   unparented);
     }
-    if (armature->adt != nullptr && armature->adt->action != nullptr) {
+    /* BFA - review 12: said only when the rig is the action's last user; an action with a fake
+     * user or used elsewhere stays in the file. */
+    const bAction *action = armature->adt != nullptr ? armature->adt->action : nullptr;
+    if (action != nullptr && (action->id.flag & ID_FLAG_FAKEUSER) == 0 && action->id.us <= 1) {
       BKE_report(reports,
                  RPT_INFO,
                  RPT_("The rig had an animation. Its action has no user now and is not saved "
@@ -2038,8 +2041,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (const Object *bad = find_invalid_input(*depsgraph, meshes)) {
     BKE_reportf(op->reports,
                 RPT_ERROR,
-                RPT_("%s has coordinates that are not valid numbers or are absurdly large. Fix or "
-                     "delete those vertices first. Nothing was changed."),
+                RPT_("%s has vertex coordinates or a transform that are not valid numbers or are "
+                     "far too large. Fix them first. Nothing was changed."),
                 bad->id.name + 2);
     return cancel();
   }
@@ -2245,7 +2248,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       char line[160];
       BLI_snprintf_utf8(line,
                         sizeof(line),
-                        RPT_("Left-overs of an earlier rig were removed first (meshes: %d)"),
+                        RPT_("Leftovers of an earlier rig were removed first (meshes: %d)"),
                         cleaned_meshes);
       shadow_notes.append(line);
       DEG_relations_tag_update(bmain);
@@ -2488,20 +2491,30 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   Vector<std::string> data_notes;
   {
     Set<const Mesh *> counted;
-    int twins = 0;
+    /* BFA - review 12: all the objects that share, the first included (two linked duplicates say
+     * "objects: 2", not 1). */
+    int sharing = 0;
     const Object *outside_user = nullptr;
     const Object *animated = nullptr;
     for (const Object *ob : meshes) {
       const Mesh *mesh = id_cast<const Mesh *>(ob->data);
       if (!counted.add(mesh)) {
-        twins++;
         continue;
       }
       int selected_users = 0;
       for (const Object *other : meshes) {
         selected_users += other->data == ob->data;
       }
-      if (outside_user == nullptr && mesh->id.us > selected_users) {
+      if (selected_users > 1) {
+        sharing += selected_users;
+      }
+      /* BFA - review 12: the objects are counted, not the users of the data: a fake user (or any
+       * other user of the data) is no object that would miss the armature. */
+      int object_users = 0;
+      for (const Object &other : bmain->objects) {
+        object_users += other.data == ob->data;
+      }
+      if (outside_user == nullptr && object_users > selected_users) {
         outside_user = ob;
       }
     }
@@ -2513,12 +2526,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       }
     }
     char line[256];
-    if (twins > 0 && weight_mode != WeightMode::None) {
+    if (sharing > 0 && weight_mode != WeightMode::None) {
       BLI_snprintf_utf8(line,
                         sizeof(line),
                         RPT_("Objects that share mesh data share one set of weights, made for the "
                              "first of them (objects: %d)"),
-                        twins);
+                        sharing);
       data_notes.append(line);
     }
     if (outside_user != nullptr && weight_mode != WeightMode::None) {
