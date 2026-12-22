@@ -47,6 +47,7 @@
 #include "BLI_math_matrix_c.hh"
 #include "BLI_math_rotation.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_set.hh"
 #include "BLI_string.hh"
 #include "BLI_string_utf8.hh"
 
@@ -130,6 +131,10 @@ constexpr const char *PROP_PARENT = "bfa_rig_parent";
 constexpr const char *PROP_PARENT_INTS = "bfa_rig_parent_ints";
 constexpr const char *PROP_PARENT_BONE = "bfa_rig_parent_bone";
 constexpr const char *PROP_PARENT_MATRIX = "bfa_rig_parent_matrix";
+/** Left-overs: see the block "Left-overs" below. */
+constexpr const char *PROP_GROUPS = "bfa_rig_groups";
+constexpr const char *PROP_MODIFIER = "bfa_rig_modifier";
+constexpr const char *PROP_ACTIVE = "bfa_rig_active";
 /** Remove deletes only bone shape objects of this name (made by Quick Bendy Bone). */
 constexpr const char *BENDY_SHAPE_PREFIX = "BendyShape";
 
@@ -615,7 +620,9 @@ static void write_weights(Object &ob, Span<BoneSpec> bones, const VertexWeights 
   Mesh &mesh = *id_cast<Mesh *>(ob.data);
   Array<int> group_of_bone(bones.size());
   for (const int b : bones.index_range()) {
-    group_of_bone[b] = BKE_id_defgroup_name_index(&mesh.id, bones[b].name);
+    /* BFA - the root bone has no group: a group of the user called "root" is left alone. */
+    group_of_bone[b] = bones[b].no_deform ? -1 :
+                                            BKE_id_defgroup_name_index(&mesh.id, bones[b].name);
   }
   /* BFA - review 9: only the bone groups are rewritten. Clearing the whole vertex wiped the user's
    * own groups (masks, cloth pins, locked groups) with Smooth, Rigid, Separate Pieces and every
@@ -649,7 +656,8 @@ static void write_weights(Object &ob, Span<BoneSpec> bones, const VertexWeights 
 static bool is_bone_name(Span<BoneSpec> bones, const char *name)
 {
   for (const BoneSpec &b : bones) {
-    if (b.name == name) {
+    /* BFA - the root bone never has a group: a group of the user called "root" is not ours. */
+    if (b.name == name && !b.no_deform) {
       return true;
     }
   }
@@ -984,6 +992,307 @@ static void normalize_bone_weights(Object &ob, Span<BoneSpec> bones)
 /** \} */
 
 /* -------------------------------------------------------------------- */
+/** \name Left-overs (BFA, #7373 hardening)
+ *
+ * What the run writes, so that Remove (and the next run) can clean up even when the user has
+ * deleted the rig, its modifier or some of its bones by hand:
+ * - on the mesh DATA: `bfa_rig_groups`, the names of the vertex groups the tool made, one per
+ * line. Groups live on the data, so the list does too. Only these are ever removed; a group the
+ * user made, also one named like a bone, is never touched.
+ * - on the mesh OBJECT: `bfa_rig_modifier` (name of the Armature modifier), `bfa_rig_active` (it
+ *   was the active object), and the parent properties of #write_parent_props, whose
+ *   `bfa_rig_parented` is the marker "the tool ran on this object".
+ * A rig of an older version has none of them: it is recognized by its modifier and tagged
+ * armature, and its groups are the ones named like its bones, as before.
+ * \{ */
+
+static void write_group_list(Mesh &mesh, const Span<std::string> names)
+{
+  IDProperty *group = IDP_EnsureProperties(&mesh.id);
+  if (IDProperty *old = IDP_GetPropertyFromGroup(group, PROP_GROUPS)) {
+    IDP_FreeFromGroup(group, old);
+  }
+  std::string joined;
+  for (const std::string &name : names) {
+    joined += name;
+    joined += '\n';
+  }
+  IDP_AddToGroup(group, bke::idprop::create(PROP_GROUPS, joined).release());
+}
+
+/** The remembered group names of a mesh; false when the data carries no list. */
+static bool read_group_list(const Mesh &mesh, Vector<std::string> &r_names)
+{
+  const IDProperty *prop = mesh.id.properties ?
+                               IDP_GetPropertyFromGroup(mesh.id.properties, PROP_GROUPS) :
+                               nullptr;
+  if (prop == nullptr || prop->type != IDP_STRING) {
+    return false;
+  }
+  const std::string text = IDP_string_get(prop);
+  size_t start = 0;
+  while (start < text.size()) {
+    const size_t end = text.find('\n', start);
+    if (end == std::string::npos) {
+      break;
+    }
+    if (end > start) {
+      r_names.append(text.substr(start, end - start));
+    }
+    start = end + 1;
+  }
+  return true;
+}
+
+static void remove_group_list(Mesh &mesh)
+{
+  if (mesh.id.properties != nullptr) {
+    if (IDProperty *prop = IDP_GetPropertyFromGroup(mesh.id.properties, PROP_GROUPS)) {
+      IDP_FreeFromGroup(mesh.id.properties, prop);
+    }
+  }
+}
+
+static bool has_run_marker(const Object &ob)
+{
+  return ob.id.properties != nullptr &&
+         IDP_GetPropertyFromGroup(ob.id.properties, PROP_PARENTED) != nullptr;
+}
+
+/** Another object that uses the same mesh data and has a live rig from the tool. */
+static bool shares_data_with_live_rig(Main *bmain, const Object *ob)
+{
+  for (Object &other_ref : bmain->objects) {
+    const Object *other = &other_ref;
+    if (other != ob && other->type == OB_MESH && other->data == ob->data && rig_of(other)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The armature object Remove takes away for this mesh: its modifier's, else its tagged parent. */
+static Object *rig_to_remove_of(const Object *ob)
+{
+  if (Object *armature = rig_of(ob)) {
+    return armature;
+  }
+  if (has_run_marker(*ob) && ob->parent != nullptr && is_rig_object(ob->parent)) {
+    return ob->parent;
+  }
+  return nullptr;
+}
+
+/** Does the mesh still carry something of the tool (a rig, a marker, a list of groups)? */
+static bool has_leftovers(Main *bmain, const Object *ob)
+{
+  if (ob->type != OB_MESH) {
+    return false;
+  }
+  if (rig_to_remove_of(ob) != nullptr || has_run_marker(*ob)) {
+    return true;
+  }
+  Vector<std::string> list;
+  return read_group_list(*id_cast<const Mesh *>(ob->data), list) &&
+         !shares_data_with_live_rig(bmain, ob);
+}
+
+/**
+ * Is the rig of this mesh still whole? One that lost bones (the user deleted some) or all of them
+ * is broken: a new run cleans it up and goes on instead of asking to remove it first. A rig made
+ * before the groups were remembered counts as whole.
+ */
+static bool rig_is_intact(const Object *ob, const Object *armature)
+{
+  Vector<std::string> list;
+  if (!read_group_list(*id_cast<const Mesh *>(ob->data), list)) {
+    return true;
+  }
+  const bArmature *arm = id_cast<const bArmature *>(armature->data);
+  if (BLI_listbase_is_empty(&arm->bonebase)) {
+    return false;
+  }
+  for (const std::string &name : list) {
+    if (BKE_armature_find_bone_name(const_cast<bArmature *>(arm), name.c_str()) == nullptr) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** Is a mesh still using this armature through a modifier? */
+static bool armature_in_use(Main *bmain, const Object *armature)
+{
+  for (const Object &ob_ref : bmain->objects) {
+    const Object *ob = &ob_ref;
+    for (const ModifierData &md_ref : ob->modifiers) {
+      const ModifierData *md = &md_ref;
+      if (md->type == eModifierType_Armature &&
+          reinterpret_cast<const ArmatureModifierData *>(md)->object == armature)
+      {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Take everything of the tool off one mesh: the Armature modifier (its own, or one the rig left
+ * dangling), the vertex groups the tool made, the parent link (the old parent comes back), and all
+ * the properties. Groups are only removed when no other object that shares the data still has a
+ * live rig. \a r_rigs gets the armature object of the mesh, to be deleted when nothing uses it.
+ * Returns false when the mesh carried nothing.
+ */
+static bool clean_mesh(Main *bmain,
+                       Scene *scene,
+                       Depsgraph *depsgraph,
+                       ReportList *reports,
+                       Object *ob,
+                       Vector<Object *> &r_rigs)
+{
+  if (!has_leftovers(bmain, ob)) {
+    return false;
+  }
+  Mesh &mesh = *id_cast<Mesh *>(ob->data);
+  Object *armature = rig_to_remove_of(ob);
+
+  /* The names to remove: the remembered list; a rig of an older version stored none, its groups
+   * are the ones named like its bones. */
+  Vector<std::string> group_names;
+  const bool has_list = read_group_list(mesh, group_names);
+  if (!has_list && armature != nullptr) {
+    for (const Bone &root_ref : id_cast<const bArmature *>(armature->data)->bonebase) {
+      collect_bone_names(&root_ref, group_names);
+    }
+  }
+  std::string modifier_name;
+  if (ob->id.properties != nullptr) {
+    if (const IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, PROP_MODIFIER)) {
+      if (prop->type == IDP_STRING) {
+        modifier_name = IDP_string_get(prop);
+      }
+    }
+  }
+
+  Vector<ModifierData *> mods;
+  for (ModifierData &md_ref : ob->modifiers) {
+    ModifierData *md = &md_ref;
+    if (md->type != eModifierType_Armature) {
+      continue;
+    }
+    const Object *md_rig = reinterpret_cast<const ArmatureModifierData *>(md)->object;
+    if ((armature != nullptr && md_rig == armature) ||
+        (!modifier_name.empty() && modifier_name == md->name &&
+         (md_rig == nullptr || is_rig_object(md_rig))))
+    {
+      mods.append(md);
+    }
+  }
+  for (ModifierData *md : mods) {
+    ed::object::modifier_remove(reports, bmain, scene, ob, md);
+  }
+
+  const bool keep_groups = shares_data_with_live_rig(bmain, ob);
+  if (!keep_groups) {
+    Vector<bDeformGroup *> groups;
+    for (bDeformGroup &dg_ref : *BKE_object_defgroup_list_mutable(ob)) {
+      bDeformGroup *dg = &dg_ref;
+      if (std::find(group_names.begin(), group_names.end(), std::string(dg->name)) !=
+          group_names.end())
+      {
+        groups.append(dg);
+      }
+    }
+    for (bDeformGroup *dg : groups) {
+      BKE_object_defgroup_remove(ob, dg);
+    }
+    remove_group_list(mesh);
+  }
+
+  /* The old parent comes back (type, bone, inverse); a rig of an older version stored none and
+   * the mesh is unparented with its world matrix kept, as before. */
+  if (armature != nullptr && ob->parent == armature) {
+    if (!restore_parent(depsgraph, scene, ob, armature)) {
+      ed::object::parent_clear(bmain, ob, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
+    }
+  }
+  else if (ob->parent == nullptr) {
+    /* The rig is gone and took the link with it: the old parent and inverse come back, so the
+     * mesh is where it was before the run. */
+    ParentRecord old;
+    if (read_parent_props(*ob, old)) {
+      if (old.parent != nullptr && BKE_object_parent_loop_check(old.parent, ob)) {
+        old.parent = nullptr;
+      }
+      apply_parent_fields(*ob, old);
+    }
+  }
+  remove_parent_props(*ob);
+  if (ob->id.properties != nullptr) {
+    for (const char *name : {PROP_MODIFIER, PROP_ACTIVE}) {
+      if (IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, name)) {
+        IDP_FreeFromGroup(ob->id.properties, prop);
+      }
+    }
+  }
+  DEG_id_tag_update(&ob->id, ID_RECALC_GEOMETRY | ID_RECALC_TRANSFORM);
+  DEG_id_tag_update(&mesh.id, ID_RECALC_GEOMETRY);
+  if (armature != nullptr && !r_rigs.as_span().contains(armature)) {
+    r_rigs.append(armature);
+  }
+  return true;
+}
+
+/**
+ * Delete the armature objects and data nothing uses any more; a bone shape object only when its
+ * name starts with BendyShape and nothing else uses it.
+ */
+static void delete_unused_rigs(Main *bmain, Scene *scene, Span<Object *> armatures)
+{
+  for (Object *armature : armatures) {
+    if (armature_in_use(bmain, armature)) {
+      continue;
+    }
+    Vector<Object *> shapes;
+    if (armature->pose != nullptr) {
+      for (bPoseChannel &pchan_ref : armature->pose->chanbase) {
+        bPoseChannel *pchan = &pchan_ref;
+        Object *shape = pchan->custom;
+        if (shape != nullptr && STRPREFIX(shape->id.name + 2, BENDY_SHAPE_PREFIX) &&
+            !shapes.as_span().contains(shape))
+        {
+          shapes.append(shape);
+        }
+      }
+    }
+    bArmature *arm = id_cast<bArmature *>(armature->data);
+    ed::object::base_free_and_unlink(bmain, scene, armature);
+    if (arm != nullptr && arm->id.us == 0) {
+      BKE_id_delete(bmain, arm);
+    }
+    for (Object *shape : shapes) {
+      bool used = false;
+      for (const Object &other_ref : bmain->objects) {
+        const Object *other = &other_ref;
+        if (other->pose == nullptr) {
+          continue;
+        }
+        for (const bPoseChannel &pchan_ref : other->pose->chanbase) {
+          const bPoseChannel *pchan = &pchan_ref;
+          used |= pchan->custom == shape;
+        }
+      }
+      if (!used) {
+        ed::object::base_free_and_unlink(bmain, scene, shape);
+      }
+    }
+  }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Operator: Armature from Mesh
  * \{ */
 
@@ -1250,8 +1559,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   ViewLayer *view_layer = CTX_data_view_layer(C);
 
   /* The meshes: selected editable mesh objects (in Edit Mode: the whole meshes). */
-  const Vector<Object *> meshes = selected_editable_meshes(C);
-  if (meshes.is_empty()) {
+  const Vector<Object *> selected = selected_editable_meshes(C);
+  if (selected.is_empty()) {
     /* BFA - a selected mesh that is linked from a library is not editable: say so instead of
      * "select a mesh", which it already is. */
     bool linked_selected = false;
@@ -1265,6 +1574,29 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                                  RPT_("Select one or more mesh objects"));
     return OPERATOR_CANCELLED;
   }
+
+  /* BFA - a mesh that already has a live rig from this tool is skipped with a line and the rest is
+   * rigged (hardening, #7373). A rig that lost bones to the user counts as broken: the run cleans
+   * it up (see #rig_is_intact). Only when nothing is left the old refusal is given. */
+  Vector<Object *> meshes_to_rig;
+  Vector<Object *> skipped_rigged;
+  for (Object *ob : selected) {
+    const Object *armature = rig_of(ob);
+    if (armature != nullptr && rig_is_intact(ob, armature)) {
+      skipped_rigged.append(ob);
+    }
+    else {
+      meshes_to_rig.append(ob);
+    }
+  }
+  if (meshes_to_rig.is_empty()) {
+    BKE_reportf(op->reports,
+                RPT_ERROR,
+                RPT_("%s already has an armature from Armature from Mesh. Remove it first."),
+                skipped_rigged[0]->id.name + 2);
+    return OPERATOR_CANCELLED;
+  }
+  const Vector<Object *> meshes = meshes_to_rig;
 
   RigOptions options;
   options.shape = Shape(RNA_enum_get(op->ptr, "shape"));
@@ -1291,17 +1623,6 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const bool heavy_smooth = weight_mode == WeightMode::Auto &&
                             selected_triangle_count(C, meshes) > HEAVY_MESH_TRIANGLES;
 
-  /* A mesh that already has a rig from this tool is not touched. */
-  for (Object *ob : meshes) {
-    if (rig_of(ob) != nullptr) {
-      BKE_reportf(op->reports,
-                  RPT_ERROR,
-                  RPT_("%s already has an armature from Armature from Mesh. Remove it first."),
-                  ob->id.name + 2);
-      return OPERATOR_CANCELLED;
-    }
-  }
-
   /* The edits of Edit Mode are written to the mesh; the undo step of this operator returns to
    * Edit Mode with them. */
   const bool from_edit_mode = CTX_data_mode_enum(C) == CTX_MODE_EDIT_MESH;
@@ -1322,6 +1643,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - the analysis frame takes the axes of the active object (the first one when the active
    * object is not among the meshes). */
   Object *reference = CTX_data_active_object(C);
+  /* BFA - the active object before the run (the new rig becomes the active one): Remove makes it
+   * active again. */
+  const Object *active_at_start = reference;
   if (reference == nullptr || !meshes.as_span().contains(reference)) {
     reference = meshes[0];
   }
@@ -1402,21 +1726,114 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     return cancel();
   }
 
-  /* Vertex groups named like a new bone: refuse, nothing was changed. */
-  if (weight_mode != WeightMode::None) {
+  /* BFA - vertex groups named like a new bone (hardening, #7373). The root bone never gets a
+   * group, so only the deform bones count. A group the tool made on an earlier run (the remembered
+   * list) is a left-over and is cleaned below; that is no clash. A group of the user with such a
+   * name cannot be given to the tool without wrecking it: the run is refused, with all the names
+   * (the first few) and the way out. With Weights None the tool writes no weights, the groups stay
+   * as they are and act as the weights of the bones of that name: that is said in a stage line. */
+  Set<StringRef> deform_names;
+  for (const BoneSpec &bone : rig.bones) {
+    if (!bone.no_deform) {
+      deform_names.add(bone.name);
+    }
+  }
+  constexpr int MAX_NAMED_CLASHES = 5;
+  Vector<std::string> clash_names;
+  int clash_total = 0;
+  const Object *clash_object = nullptr;
+  {
+    Set<const Mesh *> seen;
     for (Object *ob : meshes) {
+      const Mesh *mesh = id_cast<const Mesh *>(ob->data);
+      if (!seen.add(mesh)) {
+        continue;
+      }
+      Vector<std::string> own;
+      read_group_list(*mesh, own);
       for (const bDeformGroup &dg_ref : *BKE_object_defgroup_list(ob)) {
         const bDeformGroup *dg = &dg_ref;
-        if (is_bone_name(rig.bones, dg->name)) {
-          BKE_reportf(op->reports,
-                      RPT_ERROR,
-                      RPT_("%s has vertex groups named like the new bones (%s). Nothing was "
-                           "changed."),
-                      ob->id.name + 2,
-                      dg->name);
-          return cancel();
+        if (deform_names.contains(dg->name) &&
+            std::find(own.begin(), own.end(), std::string(dg->name)) == own.end())
+        {
+          clash_object = clash_object ? clash_object : ob;
+          if (clash_names.size() < MAX_NAMED_CLASHES) {
+            clash_names.append(dg->name);
+          }
+          clash_total++;
         }
       }
+    }
+  }
+  Vector<std::string> shadow_notes;
+  if (clash_total > 0 && weight_mode == WeightMode::None) {
+    char line[256];
+    std::string names;
+    for (const std::string &name : clash_names) {
+      names += names.empty() ? name : ", " + name;
+    }
+    BLI_snprintf_utf8(line,
+                      sizeof(line),
+                      RPT_("Vertex groups of %s with the same names as the new bones act as their "
+                           "weights: %s"),
+                      clash_object->id.name + 2,
+                      names.c_str());
+    shadow_notes.append(line);
+    if (clash_total > int(clash_names.size())) {
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("More groups with the same names: %d"),
+                        clash_total - int(clash_names.size()));
+      shadow_notes.append(line);
+    }
+  }
+  else if (clash_total > 0) {
+    char text[384];
+    std::string names;
+    for (const std::string &name : clash_names) {
+      names += names.empty() ? name : ", " + name;
+    }
+    if (clash_total > int(clash_names.size())) {
+      BLI_snprintf_utf8(text,
+                        sizeof(text),
+                        RPT_("%s has vertex groups named like the new bones: %s. More groups: %d. "
+                             "Rename or delete these groups, or set Weights to None. Nothing was "
+                             "changed."),
+                        clash_object->id.name + 2,
+                        names.c_str(),
+                        clash_total - int(clash_names.size()));
+    }
+    else {
+      BLI_snprintf_utf8(text,
+                        sizeof(text),
+                        RPT_("%s has vertex groups named like the new bones: %s. Rename or "
+                             "delete these groups, or set Weights to None. Nothing was changed."),
+                        clash_object->id.name + 2,
+                        names.c_str());
+    }
+    BKE_report(op->reports, RPT_ERROR, text);
+    return cancel();
+  }
+
+  /* BFA - left-overs of an earlier run (the user deleted the rig, its modifier or some bones by
+   * hand) are cleaned away now that the analysis has succeeded, so the run goes on instead of
+   * asking for a Remove first. */
+  {
+    Vector<Object *> old_rigs;
+    int cleaned_meshes = 0;
+    for (Object *ob : meshes) {
+      cleaned_meshes += clean_mesh(bmain, scene, depsgraph, op->reports, ob, old_rigs);
+    }
+    if (cleaned_meshes > 0) {
+      delete_unused_rigs(bmain, scene, old_rigs);
+      char line[160];
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("Left-overs of an earlier rig were removed first (meshes: %d)"),
+                        cleaned_meshes);
+      shadow_notes.append(line);
+      DEG_relations_tag_update(bmain);
+      depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
     }
   }
 
@@ -1437,6 +1854,29 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   bool rig_has_parent = reference_parent.parent != nullptr;
   for (const Object *p = reference_parent.parent; p != nullptr && rig_has_parent; p = p->parent) {
     rig_has_parent = !meshes.as_span().contains(const_cast<Object *>(p));
+  }
+  /* The meshes that already had a live rig were skipped: a line for the first few, then a count.
+   */
+  Vector<std::string> skipped_notes;
+  {
+    constexpr int MAX_NAMED_SKIPS = 3;
+    for (const int i : skipped_rigged.index_range()) {
+      if (i >= MAX_NAMED_SKIPS) {
+        char line[96];
+        BLI_snprintf_utf8(line,
+                          sizeof(line),
+                          RPT_("More meshes skipped: %d"),
+                          int(skipped_rigged.size()) - MAX_NAMED_SKIPS);
+        skipped_notes.append(line);
+        break;
+      }
+      char line[192];
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("%s already has an armature from Armature from Mesh and was skipped"),
+                        skipped_rigged[i]->id.name + 2);
+      skipped_notes.append(line);
+    }
   }
   Vector<std::string> parent_notes;
   if (parents_differ) {
@@ -1536,9 +1976,38 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   };
   int fell_back = 0;
   bool heavy_used = false;
+  /* What Remove needs when the rig is gone (see the block "Left-overs"): the name of the modifier
+   * and, with weights, the groups the tool made. Every group named like a deform bone is the
+   * tool's: the run was refused above when the user had one. */
+  auto remember = [&](Object *mesh_ob, const bool with_groups) {
+    IDProperty *props = IDP_EnsureProperties(&mesh_ob->id);
+    for (const ModifierData &md_ref : mesh_ob->modifiers) {
+      const ModifierData *md = &md_ref;
+      if (md->type == eModifierType_Armature &&
+          reinterpret_cast<const ArmatureModifierData *>(md)->object == armature)
+      {
+        set_property(props, bke::idprop::create(PROP_MODIFIER, md->name));
+        break;
+      }
+    }
+    /* The list is written even when empty (Weights None): a rig of this version never falls back
+     * to deleting groups by the names of its bones. */
+    Vector<std::string> made;
+    if (with_groups) {
+      for (const bDeformGroup &dg_ref : *BKE_object_defgroup_list(mesh_ob)) {
+        if (deform_names.contains(dg_ref.name)) {
+          made.append(dg_ref.name);
+        }
+      }
+    }
+    write_group_list(*id_cast<Mesh *>(mesh_ob->data), made);
+  };
   for (const int object_index : meshes.index_range()) {
     Object *mesh_ob = meshes[object_index];
     write_parent_props(*mesh_ob, old_parents[object_index]);
+    if (mesh_ob == active_at_start) {
+      set_property(IDP_EnsureProperties(&mesh_ob->id), bke::idprop::create(PROP_ACTIVE, 1));
+    }
     if (weight_mode == WeightMode::None) {
       parent_to_armature(C,
                          op,
@@ -1549,6 +2018,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                          old_parents[object_index],
                          ed::object::PAR_ARMATURE);
       put_armature_modifier_first(op, mesh_ob, armature);
+      remember(mesh_ob, false);
       continue;
     }
     const Mesh &mesh = *id_cast<const Mesh *>(mesh_ob->data);
@@ -1662,6 +2132,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     remove_unused_bone_groups(*mesh_ob, rig.bones);
     put_armature_modifier_first(op, mesh_ob, armature);
+    remember(mesh_ob, true);
   }
   cursor.update(1.0f);
 
@@ -1742,6 +2213,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   };
   add_lines(cleanup_notes);
+  add_lines(skipped_notes);
+  add_lines(shadow_notes);
   add_lines(parent_notes);
   add_lines({built_as});
   if (!symmetry.empty()) {
@@ -1939,7 +2412,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
 /** \name Operator: Remove Armature from Mesh
  * \{ */
 
-/** Selected meshes, plus the meshes that use a selected armature. */
+/** Selected meshes, plus the meshes that use or hang below a selected armature. */
 static Vector<Object *> remove_targets(bContext *C)
 {
   Main *bmain = CTX_data_main(C);
@@ -1960,157 +2433,88 @@ static Vector<Object *> remove_targets(bContext *C)
       if (ob->type != OB_MESH || out.as_span().contains(ob)) {
         continue;
       }
+      bool uses = ob->parent != nullptr && has_run_marker(*ob) &&
+                  armatures.as_span().contains(ob->parent);
       for (const ModifierData &md_ref : ob->modifiers) {
         const ModifierData *md = &md_ref;
-        if (md->type == eModifierType_Armature &&
-            armatures.as_span().contains(
-                reinterpret_cast<const ArmatureModifierData *>(md)->object))
-        {
-          out.append(ob);
-          break;
-        }
+        uses |= md->type == eModifierType_Armature &&
+                armatures.as_span().contains(
+                    reinterpret_cast<const ArmatureModifierData *>(md)->object);
+      }
+      if (uses) {
+        out.append(ob);
       }
     }
   }
   return out;
 }
 
+/**
+ * Available whenever a selected mesh (or a mesh of a selected rig) still carries something of the
+ * tool: its rig, its modifier, its vertex groups or its properties. Not only while the rig lives:
+ * a user who deleted the rig by hand needs Remove to clean the rest.
+ */
 static bool remove_poll(bContext *C)
 {
   if (CTX_data_mode_enum(C) != CTX_MODE_OBJECT) {
     return false;
   }
+  Main *bmain = CTX_data_main(C);
   for (Object *ob : remove_targets(C)) {
-    if (ob->type == OB_MESH && rig_of(ob) != nullptr) {
+    if (has_leftovers(bmain, ob)) {
       return true;
     }
   }
+  CTX_wm_operator_poll_msg_set(C,
+                               TIP_("No armature from Armature from Mesh on the selected meshes"));
   return false;
 }
 
-/** Is a mesh still using this armature through a modifier? */
-static bool armature_in_use(Main *bmain, const Object *armature)
-{
-  for (const Object &ob_ref : bmain->objects) {
-    const Object *ob = &ob_ref;
-    for (const ModifierData &md_ref : ob->modifiers) {
-      const ModifierData *md = &md_ref;
-      if (md->type == eModifierType_Armature &&
-          reinterpret_cast<const ArmatureModifierData *>(md)->object == armature)
-      {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
+/**
+ * Remove: what is stored and restored (see the blocks "Parents" and "Left-overs"): the Armature
+ * modifier, the vertex groups the tool made (the remembered list, never a group of the user), the
+ * parent of the mesh with its type, bone and inverse, the selection (the meshes are selected and
+ * the one that was active is active again), and the armature object when nothing uses it.
+ */
 static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
   Scene *scene = CTX_data_scene(C);
+  ViewLayer *view_layer = CTX_data_view_layer(C);
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  int removed = 0;
   Vector<Object *> armatures_touched;
+  Vector<Object *> cleaned;
+  Object *was_active = nullptr;
   for (Object *ob : remove_targets(C)) {
-    if (ob->type != OB_MESH) {
-      continue;
-    }
-    Object *armature = rig_of(ob);
-    if (armature == nullptr) {
-      continue;
-    }
-    /* Names of the bones, before anything is deleted. */
-    Vector<std::string> bone_names;
-    for (const Bone &root_ref : id_cast<const bArmature *>(armature->data)->bonebase) {
-      const Bone *root = &root_ref;
-      collect_bone_names(root, bone_names);
-    }
-    /* Modifier. */
-    Vector<ModifierData *> mods;
-    for (ModifierData &md_ref : ob->modifiers) {
-      ModifierData *md = &md_ref;
-      if (md->type == eModifierType_Armature &&
-          reinterpret_cast<ArmatureModifierData *>(md)->object == armature)
-      {
-        mods.append(md);
+    const bool active_flag = ob->id.properties != nullptr &&
+                             IDP_GetPropertyFromGroup(ob->id.properties, PROP_ACTIVE) != nullptr;
+    if (clean_mesh(bmain, scene, depsgraph, op->reports, ob, armatures_touched)) {
+      cleaned.append(ob);
+      if (active_flag) {
+        was_active = ob;
       }
     }
-    for (ModifierData *md : mods) {
-      ed::object::modifier_remove(op->reports, bmain, scene, ob, md);
-    }
-    /* Vertex groups named after the bones of this armature. */
-    Vector<bDeformGroup *> groups;
-    for (bDeformGroup &dg_ref : *BKE_object_defgroup_list_mutable(ob)) {
-      bDeformGroup *dg = &dg_ref;
-      if (std::find(bone_names.begin(), bone_names.end(), std::string(dg->name)) !=
-          bone_names.end())
-      {
-        groups.append(dg);
-      }
-    }
-    for (bDeformGroup *dg : groups) {
-      BKE_object_defgroup_remove(ob, dg);
-    }
-    /* The old parent comes back (type, bone, inverse); a rig of an older version stored none and
-     * the mesh is unparented with its world matrix kept, as before. */
-    if (ob->parent == armature) {
-      if (!restore_parent(depsgraph, scene, ob, armature)) {
-        ed::object::parent_clear(bmain, ob, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
-      }
-    }
-    remove_parent_props(*ob);
-    DEG_id_tag_update(&ob->id, ID_RECALC_GEOMETRY | ID_RECALC_TRANSFORM);
-    if (!armatures_touched.as_span().contains(armature)) {
-      armatures_touched.append(armature);
-    }
-    removed++;
   }
-  if (removed == 0) {
+  if (cleaned.is_empty()) {
     BKE_report(op->reports,
                RPT_WARNING,
                RPT_("No armature from Armature from Mesh on the selected meshes"));
     return OPERATOR_CANCELLED;
   }
-  /* Delete the armature object and data when no other mesh uses them; a bone shape object only
-   * when its name starts with BendyShape and nothing else uses it. */
-  for (Object *armature : armatures_touched) {
-    if (armature_in_use(bmain, armature)) {
-      continue;
+  delete_unused_rigs(bmain, scene, armatures_touched);
+
+  /* The meshes are selected again and the active one is the one that was: the state the run
+   * started from. */
+  BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+  for (Object *ob : cleaned) {
+    if (Base *base = BKE_view_layer_base_find(view_layer, ob)) {
+      ed::object::base_select(base, ed::object::BA_SELECT);
     }
-    Vector<Object *> shapes;
-    if (armature->pose != nullptr) {
-      for (bPoseChannel &pchan_ref : armature->pose->chanbase) {
-        bPoseChannel *pchan = &pchan_ref;
-        Object *shape = pchan->custom;
-        if (shape != nullptr && STRPREFIX(shape->id.name + 2, BENDY_SHAPE_PREFIX) &&
-            !shapes.as_span().contains(shape))
-        {
-          shapes.append(shape);
-        }
-      }
-    }
-    bArmature *arm = id_cast<bArmature *>(armature->data);
-    ed::object::base_free_and_unlink(bmain, scene, armature);
-    if (arm != nullptr && arm->id.us == 0) {
-      BKE_id_delete(bmain, arm);
-    }
-    for (Object *shape : shapes) {
-      bool used = false;
-      for (const Object &other_ref : bmain->objects) {
-        const Object *other = &other_ref;
-        if (other->pose == nullptr) {
-          continue;
-        }
-        for (const bPoseChannel &pchan_ref : other->pose->chanbase) {
-          const bPoseChannel *pchan = &pchan_ref;
-          used |= pchan->custom == shape;
-        }
-      }
-      if (!used) {
-        ed::object::base_free_and_unlink(bmain, scene, shape);
-      }
-    }
+  }
+  if (Base *base = BKE_view_layer_base_find(view_layer,
+                                            was_active != nullptr ? was_active : cleaned[0]))
+  {
+    ed::object::base_activate(C, base);
   }
   DEG_relations_tag_update(bmain);
   DEG_id_tag_update(&scene->id, ID_RECALC_SELECT);
