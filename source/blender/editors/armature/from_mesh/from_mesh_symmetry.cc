@@ -481,6 +481,15 @@ SymmetryViolations symmetry_violations(const RigResult &rig, const float size)
         continue;
       }
       const float lim = std::max(tol, 0.1f * std::min(li, math::distance(head[j], bones[j].tail)));
+      /* The bones of one recognized hand are a template: the `hand` bone and a palm bone can run
+       * along each other (Detail High, a heavy male body: palm.02 on hand), which is no pair of
+       * twins and no reason to give up the rig. */
+      auto hand_bone = [&](const int k) {
+        return bones[k].group == BoneGroup::LeftHand || bones[k].group == BoneGroup::RightHand;
+      };
+      if (hand_bone(i) && hand_bone(j)) {
+        continue;
+      }
       if (math::distance(head[i], head[j]) <= lim &&
           math::distance(bones[i].tail, bones[j].tail) <= lim)
       {
