@@ -665,7 +665,6 @@ bool extract_small_shells(const TriMeshRef &mesh,
         nearest[c] = dmin;
         reached[c] = reach;
         accepted[c] = count > 0 && reach <= SMALL_MAX_REACH * diagonal &&
-
                       (dmin <= std::max(SMALL_NEAR_DIAG * diagonal, SMALL_NEAR_SELF * extent) ||
                        float(inside) >= SMALL_INSIDE_SHARE * float(count));
       }
