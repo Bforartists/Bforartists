@@ -1018,9 +1018,29 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       if (n_eval == mesh.verts_num && !rig.vertex_bone.is_empty()) {
         w.bone = Array<int4>(mesh.verts_num, int4(-1));
         w.weight = Array<float4>(mesh.verts_num, float4(0.0f));
+        /* BFA - a part that Max Bones took away hands its vertices to its parent; when that is
+         * the root (it does not deform, it has no vertex group) they would stay without weights
+         * (found by the review 7 fuzz run: 112 vertices of a creature at Max Bones 8). Such
+         * vertices take the nearest deform bone. */
+        Vector<int> orphans;
         for (const int i : IndexRange(mesh.verts_num)) {
-          w.bone[i][0] = rig.vertex_bone[gathered.source_to_analysis[first + i]];
+          const int b = rig.vertex_bone[gathered.source_to_analysis[first + i]];
+          w.bone[i][0] = b;
           w.weight[i][0] = 1.0f;
+          if ((b < 0 || rig.bones[b].no_deform) && !capsules.is_empty()) {
+            orphans.append(i);
+          }
+        }
+        if (!orphans.is_empty()) {
+          const Array<float3> world = world_vertices(*mesh_ob);
+          Array<float3> points(orphans.size());
+          for (const int k : orphans.index_range()) {
+            points[k] = world[orphans[k]];
+          }
+          const Array<int> nearest = nearest_bones(points, capsules);
+          for (const int k : orphans.index_range()) {
+            w.bone[orphans[k]][0] = deform_ids[nearest[k]];
+          }
         }
       }
       else {
