@@ -149,6 +149,8 @@ struct RecognizedHand {
   bool mitten = false;
   /** The selection is a hand and nothing else. */
   bool separate = false;
+  /** The piece of the rig the hands belong to: equal hands of two pieces stay two entries. */
+  int piece = 0;
 };
 
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */

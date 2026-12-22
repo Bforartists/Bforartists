@@ -180,8 +180,8 @@ static Patch make_patch(Span<float3> V, Span<int3> tris, Span<char> keep)
   p.nbr = Vector<int>(p.start[n], 0);
   Vector<int> fill(n, 0);
   double total = 0.0;
-  /* Keys are sorted by (lo, hi), so every list comes out sorted: first all hi > i of vertex i's
-   * own keys are not yet complete for the lo side, hence the sort below. */
+  /* The keys are sorted by (lo, hi), but a vertex gets its smaller neighbours from other keys than
+   * its larger ones, so its list is not sorted after this loop: every list is sorted below. */
   for (const uint64_t k : keys) {
     const int a = int(k >> 32), b = int(k & 0xffffffffu);
     p.nbr[p.start[a] + fill[a]++] = b;
@@ -1402,7 +1402,7 @@ static bool analyse_lone(const Patch &patch, HandFit &r_fit, int &r_reason)
 {
   const int n = patch.P.size();
   if (n < 60) {
-    r_reason = 20;
+    r_reason = 21;
     return false;
   }
   /* The largest shell only. */
@@ -1793,8 +1793,8 @@ void recognize_hands(const PartsContext &ctx,
       applied.append(std::move(r));
     }
     else {
-      /* A single hand: the first has no suffix, the next ones .B, .C ... like the chains. */
-      /* No .L/.R on a hand that has no twin: the next ones get .B, .C ... like the chains. */
+      /* No .L/.R on a hand that has no twin: the first has no suffix, the next ones get .B, .C ...
+       * like the chains. */
       l.side = single_count == 0 ? 0 : char('A' + single_count);
       single_count++;
       applied.append(std::move(l));
@@ -1917,13 +1917,32 @@ void recognize_hands(const PartsContext &ctx,
   }
   pb = std::move(out);
 
-  RecognizedHand rh;
-  rh.count = int(applied.size());
-  const HandFit &f0 = found[0].fit;
-  rh.fingers = (f0.mitten || depth == HandDepth::Mitten) ? 0 : int(f0.fingers.size());
-  rh.thumb = f0.has_thumb;
-  rh.mitten = f0.mitten || depth == HandDepth::Mitten;
-  report.append(rh);
+  /* One entry per group of equal hands (a pair is one entry with count 2). The hands of one piece
+   * can differ (a mitten and a hand with fingers), so every hand is counted under its own build
+   * and the text of the summary never takes the finger count of the first for all. */
+  for (const Attachment &a : applied) {
+    const bool mitten = a.fit.mitten || depth == HandDepth::Mitten;
+    const int fingers = mitten ? 0 : int(a.fit.fingers.size());
+    bool counted = false;
+    for (RecognizedHand &entry : report) {
+      if (!entry.separate && entry.fingers == fingers && entry.thumb == a.fit.has_thumb &&
+          entry.mitten == mitten && entry.piece == ctx.piece_index)
+      {
+        entry.count++;
+        counted = true;
+        break;
+      }
+    }
+    if (!counted) {
+      RecognizedHand rh;
+      rh.count = 1;
+      rh.fingers = fingers;
+      rh.thumb = a.fit.has_thumb;
+      rh.mitten = mitten;
+      rh.piece = ctx.piece_index;
+      report.append(rh);
+    }
+  }
 }
 
 }  // namespace blender::ed::armature::from_mesh

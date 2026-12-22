@@ -11,6 +11,9 @@
 
 #pragma once
 
+#include <optional>
+#include <string>
+
 #include "from_mesh_rig.hh"
 
 namespace blender::ed::armature::from_mesh {

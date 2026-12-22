@@ -655,8 +655,10 @@ static Collection *first_collection_of(Scene *scene, const Object *ob)
 
 /**
  * BFA - smart parts (#7373): what was recognized, one translated sentence per group of equal
- * hands. Whole sentences for one hand, two hands and more (no plural glued from pieces), so every
- * language can word each of them. Nothing when nothing was recognized.
+ * hands. Whole sentences for one hand, two hands and more, so every language can word each of
+ * them. A count never stands in front of a noun ("Recognized hands: 3", "fingers: 4"): Blender's
+ * translations have no plural forms, and Slavic languages change the noun with the number (review
+ * 7). Nothing when nothing was recognized.
  */
 static Vector<std::string> summary_parts_text(const RigResult &rig)
 {
@@ -665,32 +667,28 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
     char line[160];
     if (h.mitten) {
       if (h.count == 1) {
-        BLI_snprintf_utf8(
-            line, sizeof(line), "%s", RPT_("Recognized: one mitten hand with a thumb"));
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: one mitten hand (thumb)"));
       }
       else if (h.count == 2) {
-        BLI_snprintf_utf8(
-            line, sizeof(line), "%s", RPT_("Recognized: two mitten hands with a thumb"));
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: two mitten hands (thumb)"));
       }
       else {
         BLI_snprintf_utf8(
-            line, sizeof(line), RPT_("Recognized: %d mitten hands with a thumb"), h.count);
+            line, sizeof(line), RPT_("Recognized mitten hands: %d (thumb)"), h.count);
       }
     }
     else if (h.count == 1) {
       BLI_snprintf_utf8(
-          line, sizeof(line), RPT_("Recognized: one hand with %d fingers and a thumb"), h.fingers);
+          line, sizeof(line), RPT_("Recognized: one hand (fingers: %d, thumb)"), h.fingers);
     }
     else if (h.count == 2) {
-      BLI_snprintf_utf8(line,
-                        sizeof(line),
-                        RPT_("Recognized: two hands with %d fingers and a thumb"),
-                        h.fingers);
+      BLI_snprintf_utf8(
+          line, sizeof(line), RPT_("Recognized: two hands (fingers: %d, thumb)"), h.fingers);
     }
     else {
       BLI_snprintf_utf8(line,
                         sizeof(line),
-                        RPT_("Recognized: %d hands with %d fingers and a thumb"),
+                        RPT_("Recognized hands: %d (fingers: %d, thumb)"),
                         h.count,
                         h.fingers);
     }
@@ -752,10 +750,9 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
   for (const RecognizedHand &hand : rig.hands) {
     lone_hand |= hand.separate;
   }
-  if (lone_hand &&
-      (option_changed(ptr, "straighten") || option_changed(ptr, "spacing") ||
-       option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
-       option_changed(ptr, "bone_length")))
+  if (lone_hand && (option_changed(ptr, "straighten") || option_changed(ptr, "spacing") ||
+                    option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
+                    option_changed(ptr, "bone_length")))
   {
     out.append(
         RPT_("These options do not apply to a recognized hand: Straighten, Spacing, Root, "
@@ -777,13 +774,13 @@ static Vector<std::string> summary_cleanup_text(const CleanupStats &cleanup, con
   if (patches >= CLEANUP_NOTE_MIN_PATCHES) {
     char count[BLI_STR_FORMAT_INT32_GROUPED_SIZE];
     BLI_str_format_int_grouped(count, patches);
-    BLI_snprintf_utf8(line, sizeof(line), RPT_("Merged %s loose patches"), count);
+    BLI_snprintf_utf8(line, sizeof(line), RPT_("Loose patches merged: %s"), count);
     out.append(line);
   }
   if (rig.set_aside.size() >= CLEANUP_NOTE_MIN_PARTS) {
     BLI_snprintf_utf8(line,
                       sizeof(line),
-                      RPT_("%d small loose parts follow the body"),
+                      RPT_("Small loose parts that follow the body: %d"),
                       int(rig.set_aside.size()));
     out.append(line);
   }
@@ -1300,7 +1297,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     char failed[192];
     BLI_snprintf_utf8(failed,
                       sizeof(failed),
-                      RPT_("Automatic weights failed on %d object(s); Smooth weights used there"),
+                      RPT_("Automatic weights failed, Smooth weights used (objects: %d)"),
                       fell_back);
     weight_notes.append(failed);
   }
@@ -1331,7 +1328,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   char head[512];
   BLI_snprintf_utf8(head,
                     sizeof(head),
-                    RPT_("Armature from Mesh: %d bones, %.1f s. %s"),
+                    RPT_("Armature from Mesh: bones: %d, time: %.1f s. %s"),
                     int(rig.bones.size()),
                     now_seconds() - t_start,
                     fallback ? built_as.c_str() : shape_name);
