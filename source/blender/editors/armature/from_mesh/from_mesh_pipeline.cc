@@ -1112,11 +1112,12 @@ constexpr int PLANE_SIDE_BONES_MIN = 4;
  * table), the rig tells: the left-right plane gives arms and legs as side pairs, the front-back
  * plane cuts through them and the limbs end up on the plane. The first plane (X) stays when its
  * rig has at least #PLANE_SIDE_BONES_MIN side bones; else the other one is tried and wins
- * only when it has that many itself: a straight tube, a snake or a dumbbell that lies along Y is
- * symmetric about both planes, its X rig is one middle chain, and the Y plane cuts it into two
- * halves of 3 side bones each that would be named as a pair of legs (review 11). A Y plane with no
- * limbs is dropped and the rig is plain (a posed character that is front-to-back symmetric except
- * for its raised arm: share 0.97 for Y, 0.82 for X).
+ * only when it has that many itself (or any, when the first plane was refused): a straight tube,
+ * a snake or a dumbbell that lies along Y is symmetric about both planes, its X rig is one middle
+ * chain, and the Y plane cuts it into two halves of 3 side bones each that would be named as a
+ * pair of legs (review 11). A Y plane with no limbs is dropped and the rig is plain (a posed
+ * character that is front-to-back symmetric except for its raised arm: share 0.97 for Y, 0.82
+ * for X).
  * Decided once per call (`plane_checked`) on the first analysis; the centre line is made again for
  * the other plane (its voxel grid is turned about the plane's normal).
  */
@@ -1155,7 +1156,9 @@ static RigResult analyse_choosing_plane(const AnalysisInput &in,
   if (both) {
     forget(shared.planes[1]);
     RigResult other = analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
-    if (other.finished && side_bone_count(other) >= PLANE_SIDE_BONES_MIN) {
+    /* When the first plane was refused (its rig is plain), any side bones of the other one win. */
+    const int needed = R.symmetric ? PLANE_SIDE_BONES_MIN : 1;
+    if (other.finished && side_bone_count(other) >= needed) {
       return other;
     }
     forget(shared.planes[0]);
