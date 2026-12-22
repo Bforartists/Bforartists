@@ -22,32 +22,68 @@
  * - Hidden viewport gizmos (`V3D_GIZMO_HIDE`, `V3D_GIZMO_HIDE_TOOL`) mean no hover and no tint.
  *   The tint is an overlay: with the overlays of the view turned off (`V3D_HIDE_OVERLAYS`) it is
  *   not drawn either. The hover state is kept, so it returns with the overlays.
- * - Known limit: when the mouse leaves the 3D view for another editor, no event reaches the
+ * - Preview while a setting is changed (#7368): the display settings sit in the Overlays popover
+ *   of the view's header, and a setting can only be judged while the highlight is visible. The
+ * rule, one sentence: while the pointer is on THIS view's own header or tool header (also on their
+ * empty parts, where they overlap the 3D region), or a popover opened from them is open, the last
+ * part that was really lit in this view is drawn, and an empty pick there does not replace it. The
+ *   path to the header crosses empty background, which clears the hover on the way, so the hover
+ *   alone cannot carry this: #PuppetHover::last_visible remembers the last lit part and the draw
+ *   callback (or the next mouse move over the header) puts it back, if it was lit less than
+ *   #PUPPET_PREVIEW_KEEP_SECONDS ago. It ends as before: on another area, another 3D view, another
+ *   window or the viewport proper (hovering resumes there, empty background clears it again).
+ * - Known limits: (1) when the mouse leaves the 3D view for another editor, no event reaches the
  *   gizmo (upstream only clears gizmo highlights, and ours never highlights, and it redraws only
  *   the headers of the area), so the tint can stay in the last view until the mouse comes back or
- *   that view redraws for another reason. At that redraw `screen->active_region` is no longer the
- *   region, and the draw callback skips it.
+ *   that view redraws for another reason. At that redraw `screen->active_region` is the other
+ *   editor's region and the draw callback skips the view. (2) A popover swallows every mouse move
+ *   while it is open, so with the pointer moving from it over another 3D view that view gets no
+ *   hover and this view keeps its tint until the popover closes. (3) Without region overlap the
+ *   header is not under the 3D region, nothing reaches the gizmo over it, and the preview needs a
+ *   redraw of the view to come back (any setting change redraws it).
  *
  * Soft look (Puppet UX spec, section 8; the document is not in this tree): vertex alpha =
  * weight^1.2 times the opacity of the tint: 0.55 for a body section (the theme's "object selected"
- * colour), 0.34 for a scanned control (the level colour, blue for the smallest part to orange for
- * the broadest, spec section 8 "Level colours"). Hover only: pins, locks and drag colours are
+ * color), 0.34 for a scanned control (the level color, blue for the smallest part to orange for
+ * the broadest, spec section 8 "Level colors"). Hover only: pins, locks and drag colors are
  * slice 3.
  *
  * Part 2b-1: what is tinted is decided by #puppet_part_compute (`puppet_level.cc`) from the skin
  * point, the control scan (`puppet_scan.cc`) and the Level of the tool settings. A part is up to
- * two layers: a dimmed context (the hand) under the normal colour (the finger). The part is
+ * two layers: a dimmed context (the hand) under the normal color (the finger). The part is
  * computed again in the draw callback when Level or the scan changed, so the header slider and
  * Ctrl+wheel need no mouse move.
  *
  * Part 2b-2 "Look" (#7368): the tint is drawn by its own shader (`gpu_shader_puppet_highlight`,
  * the only change in the gpu module) and the look is a display setting of the tool, see
  * #PuppetDisplay: Soft (the gradient) or Crisp (a firmer patch with an outline), Highlight
- * opacity, Tightness, section tint and bone colours. The GPU buffers hold only position and raw
+ * opacity, Tightness, section tint and bone colors. The GPU buffers hold only position and raw
  * weight, so a change of any of these settings rebuilds nothing, it is a handful of push constants
  * per draw.
  *
  * Not in this part (HOOKs below): the mode bubble, Show Control and the nearby controls.
+ *
+ * Deviations of the Look from the Python prototype (`look.py`, `puppet_window.py`,
+ * `face_bridge.py`), complete as of #7368 "Look" (the prototype is the reference, a merger or
+ * reviewer should know where the native tool differs and why):
+ *  1. `pow(w, 1.2)` runs per vertex and is interpolated (the prototype: per fragment, `look.py`
+ *     `_WF`). Soft stays pixel-identical to the first native tint; visible only in Soft and in
+ *     Crisp with Tightness below 0.2.
+ *  2. Tightness is hidden for Soft (the prototype greys it): the house rule is that children
+ *     collapse under their parent, see `space_puppet.py`.
+ *  3. The row order of the popover differs: Highlight, Style, Tightness, Highlight Sections,
+ *     Tint Strength, Bone Colors, Level Pop-up (the prototype: Style, Tightness, Highlight, ...,
+ *     Bone Colors, then Highlight sections and Tint strength).
+ *  4. The outline width follows #UI_SCALE_FAC (`U.scale_factor` = system DPI scale x the UI Scale
+ *     preference, 1.0 at 100 % and UI Scale 1: what the text and the widgets of our own 2D drawing
+ *     use), not "UI scale x native pixel size" as `look.py` `line_scale`. At 150 % Windows scaling
+ *     the line is 1.5 px x 1.5; the prototype's would be 1 x.
+ *  5. The dimmed hand around a lit finger has its own outline (strength 0.588 = 0.20 / 0.34).
+ *     The prototype's dimmed context has none.
+ *  6. The outline half width is 1.0 px, not 0.75, and the default Tightness is 0.8 ("a bit
+ *     crisper", the user, #7368).
+ * The body section tint is 1:1 since the review fix: fill and outline strength are
+ * #PUPPET_TINT_OPACITY x Tint Strength (0.33 at the default 0.6), `puppet_window.py` 137 / 1736.
  */
 
 #include <algorithm>
@@ -61,6 +97,7 @@
 #include "BLI_map.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_rect.hh" /* BFA - header test of the preview (#7368) */
 #include "BLI_set.hh"
 #include "BLI_time.hh"
 #include "BLI_utildefines.hh"
@@ -114,7 +151,12 @@ namespace blender {
 /** \name Constants
  * \{ */
 
-/** Peak opacity of the hovered body section (spec section 8, "Body section tint"). */
+/**
+ * The prototype's `HOVER_ALPHA` (`puppet_window.py:137`): the factor of the hovered body section.
+ * Its fill peak AND its outline strength are this times the Tint Strength setting
+ * (`puppet_v57.py:171`: `gain = HOVER_ALPHA x strength`, `line = the same factor`), so 0.33 at the
+ * default 0.6. Not the 0.55 of the spec's number, which is the factor, not the peak.
+ */
 static constexpr float PUPPET_TINT_OPACITY = 0.55f;
 /** Triangles with no corner above this weight are not drawn. The Soft exponent (1.2) lives in the
  * shader, `gpu_shader_puppet_highlight.bsl.hh`. */
@@ -127,14 +169,15 @@ static constexpr float PUPPET_DRAW_MIN_WEIGHT = 0.02f;
  */
 static constexpr float PUPPET_LIFT_RATIO = 8.0e-4f;
 /**
- * The prototype's "Tint strength" default. The body section tint peaks at #PUPPET_TINT_OPACITY at
- * this strength and scales with the setting (the prototype's own mapping from strength to peak is
- * not documented, so the default is pinned to the opacity the spec lists).
+ * How long a lit part stays available for the preview while the pointer is on the header of its
+ * view (see #PuppetHover::last_visible): the walk from the body across empty background to a
+ * header button, with time to spare. Longer than that and the part is no longer what the user was
+ * pointing at, and nothing is previewed.
  */
-static constexpr float PUPPET_TINT_STRENGTH_DEFAULT = 0.6f;
+static constexpr double PUPPET_PREVIEW_KEEP_SECONDS = 4.0;
 /**
- * Half width of the Crisp outline in pixels at UI scale 1. The prototype used 0.75 (a line 1.5 px
- * wide); "a bit crisper" (user, #7368) makes it 1.0.
+ * Half width of the Crisp outline in pixels at UI scale 1 (deviation 6 of the list in the file
+ * header: the prototype used 0.75, a line 1.5 px wide; "a bit crisper", user, #7368).
  */
 static constexpr float PUPPET_OUTLINE_HALF_WIDTH = 1.0f;
 /** Peak opacity of a scanned control (face area, finger): the prototype's `SKIN_ALPHA`. */
@@ -445,9 +488,9 @@ static void puppet_style_curve(const PuppetDisplay &display, float &r_k, float &
 }
 
 /**
- * The colour of a scanned control from its bone, for the display setting "Bone Colors": the pose
- * bone's own colour set, else the bone's, in its "selected" tone (the prototype's `bone_color`).
- * False for a bone with the default colour or no such bone: the caller keeps the level colour.
+ * The color of a scanned control from its bone, for the display setting "Bone Colors": the pose
+ * bone's own color set, else the bone's, in its "selected" tone (the prototype's `bone_color`).
+ * False for a bone with the default color or no such bone: the caller keeps the level color.
  */
 static bool puppet_bone_color(const Object *ob_arm, const std::string &bone, float3 &r_color)
 {
@@ -479,12 +522,14 @@ static void puppet_draw_layer(PuppetDrawData *dd,
                               const float3 &theme_color,
                               Set<uint64_t> &seen)
 {
-  /* Colour, peak opacity and the strength of the Crisp outline of this layer. The outline follows
+  /* Color, peak opacity and the strength of the Crisp outline of this layer. The outline follows
    * the fill: a face or finger patch has a full line (the prototype's `line=None`), a body section
-   * the tint strength, the dimmed hand its own dimming. */
+   * the same factor as its fill (0.55 x Tint Strength, `puppet_v57.py:171`), the dimmed hand its
+   * own dimming. */
   float3 color = theme_color;
-  float peak = display.tint_strength * (PUPPET_TINT_OPACITY / PUPPET_TINT_STRENGTH_DEFAULT);
-  float line_factor = display.tint_strength;
+  const float section_factor = PUPPET_TINT_OPACITY * display.tint_strength;
+  float peak = section_factor;
+  float line_factor = section_factor;
   if (layer.dimmed) {
     /* Blue-grey: the hand around a lit finger. */
     color = float3(0.55f, 0.62f, 0.78f);
@@ -506,7 +551,10 @@ static void puppet_draw_layer(PuppetDrawData *dd,
   const float gain = peak * display.opacity;
   float k, lo, hi;
   puppet_style_curve(display, k, lo, hi);
-  /* The outline's half width in pixels: UI_SCALE_FAC already includes the pixel size (HiDPI). */
+  /* The outline's half width in pixels: #UI_SCALE_FAC = `U.scale_factor`, the system DPI scale
+   * times the UI Scale preference, the same factor the text and widgets of our 2D drawing use
+   * (deviation 4 of the list in the file header: the prototype uses UI scale x native pixel size
+   * only). */
   const float line_px = display.crisp ? PUPPET_OUTLINE_HALF_WIDTH * UI_SCALE_FAC : 0.0f;
   const float line_alpha = std::min(1.0f, display.opacity * line_factor);
   if (puppet_debug_enabled()) {
@@ -601,6 +649,60 @@ static void puppet_draw_layer(PuppetDrawData *dd,
   }
 }
 
+/**
+ * BFA - true when the window position `xy` is over a visible header or tool header of `area`
+ * (#7368). With region overlap the 3D region extends under these, so for the 3D region's own
+ * events this is also true for the empty parts of the header, where the pointer is "in the
+ * viewport" as far as `ED_screen_set_active_region` goes.
+ */
+static bool puppet_xy_in_own_header(const ScrArea *area, const int xy[2])
+{
+  if (area == nullptr) {
+    return false;
+  }
+  for (const ARegion &region : area->regionbase) {
+    if (!ELEM(region.regiontype, RGN_TYPE_HEADER, RGN_TYPE_TOOL_HEADER) ||
+        (region.flag & RGN_FLAG_HIDDEN))
+    {
+      continue;
+    }
+    if (BLI_rcti_isect_pt_v(&region.winrct, xy)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * BFA - put the last part that was really lit back as the hover (#7368, the preview while a
+ * setting is changed, see the file header). Only for `region` itself, only while nothing is lit
+ * there now, and only when that part was lit less than #PUPPET_PREVIEW_KEEP_SECONDS ago and its
+ * armature is still the active one. Returns true when a part is lit afterwards by this call.
+ */
+static bool puppet_hover_restore_last(const bContext *C, const ARegion *region)
+{
+  PuppetHover &hover = puppet_hover();
+  const PuppetHover::LastVisible &last = hover.last_visible;
+  if (last.region != region || last.vertex < 0 || puppet_part_visible(hover.part) ||
+      BLI_time_now_seconds() - last.time > PUPPET_PREVIEW_KEEP_SECONDS)
+  {
+    return false;
+  }
+  const Object *ob_arm = puppet_active_pose_armature(C);
+  if (ob_arm == nullptr || ob_arm->id.session_uid != last.arm_uid) {
+    return false;
+  }
+  hover.arm_uid = last.arm_uid;
+  hover.section = last.section;
+  hover.mesh_uid = last.mesh_uid;
+  hover.vertex = last.vertex;
+  hover.region = region;
+  hover.part_key = 0;
+  /* Not from the mouse (`write_auto` false): nothing is written to the header slider. */
+  puppet_hover_update_part(C, false);
+  return puppet_part_visible(hover.part);
+}
+
 static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
 {
   PuppetDrawData *dd = static_cast<PuppetDrawData *>(arg);
@@ -638,39 +740,44 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
   if (v3d->gizmo_flag & (V3D_GIZMO_HIDE | V3D_GIZMO_HIDE_TOOL)) {
     return;
   }
-  if (hover.vertex < 0) {
-    return;
-  }
-  /* The mouse left this region for another one without a hover change here (see the known limit
+  /* The mouse left this region for another one without a hover change here (see the known limits
    * in the file header): a redraw for any other reason clears the tint. Compared, never used. */
   const bScreen *screen = CTX_wm_screen(C);
   if (screen == nullptr) {
     return;
   }
+  /* BFA - the preview while a display setting is changed (#7368, see the file header): the pointer
+   * is on this view's own header or tool header, or a popover opened from there is open. In both
+   * the Overlays popover is the way to the settings and the highlight has to stay to judge them
+   * by. Two things say so: the screen's active region is a header or tool header of this very area
+   * (the pointer is on a header button, or in a popover, which never becomes the active region
+   * itself, so the header it opened from stays), or the pointer is on an empty part of that
+   * header, where it still counts as being in this region. */
+  bool preview = false;
   if (screen->active_region != region) {
-    /* BFA - the header of this view and the popups opened from it are not "another editor"
-     * (#7368): the Overlays popover that holds the display settings opens from the header (its
-     * region is a temporary one while it is open), and the highlight has to stay visible while a
-     * setting is changed, or the change cannot be seen. The hover itself stays the last one over
-     * the body (nothing updates it from there). */
     const ARegion *active = screen->active_region;
     const ScrArea *area = CTX_wm_area(C);
-    const bool own_ui = active != nullptr && area != nullptr &&
-                        ELEM(active->regiontype, RGN_TYPE_HEADER, RGN_TYPE_TOOL_HEADER) &&
-                        BLI_findindex(&area->regionbase, active) != -1;
-    const bool popup = active != nullptr && active->regiontype == RGN_TYPE_TEMPORARY;
+    preview = active != nullptr && area != nullptr &&
+              ELEM(active->regiontype, RGN_TYPE_HEADER, RGN_TYPE_TOOL_HEADER) &&
+              BLI_findindex(&area->regionbase, active) != -1;
     if (puppet_debug_enabled()) {
       static int last_type = -2;
       const int type = active ? int(active->regiontype) : -1;
       if (type != last_type) {
         last_type = type;
-        std::printf("PUPPET_ACTIVE_REGION|type=%d|own_ui=%d|popup=%d\n", type, own_ui, popup);
+        std::printf("PUPPET_ACTIVE_REGION|type=%d|preview=%d\n", type, preview);
         std::fflush(stdout);
       }
     }
-    if (!own_ui && !popup) {
+    if (!preview) {
       return;
     }
+  }
+  else if (const wmWindow *win = CTX_wm_window(C); win && win->runtime->eventstate) {
+    preview = puppet_xy_in_own_header(CTX_wm_area(C), win->runtime->eventstate->xy);
+  }
+  if (hover.vertex < 0 && !(preview && puppet_hover_restore_last(C, region))) {
+    return;
   }
   /* Only while the mode is Pose Mode and the hovered armature is still the active one. */
   Object *ob_arm = puppet_active_pose_armature(C);
@@ -712,6 +819,14 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
   PuppetDisplay display;
   puppet_tool_display_get(C, display);
 
+  if (puppet_debug_enabled()) {
+    /* For tests only: this view really draws a tint now (which view: its left and bottom edge). */
+    std::printf("PUPPET_DRAWN|x=%d|y=%d|part=%d\n",
+                region->winrct.xmin,
+                region->winrct.ymin,
+                int(part.main.kind));
+    std::fflush(stdout);
+  }
   Set<uint64_t> seen;
   if (part.context.kind != PuppetLayer::Kind::None) {
     puppet_draw_layer(
@@ -741,7 +856,7 @@ static void puppet_highlight_draw(const bContext *C, ARegion *region, void *arg)
 
   /* HOOK (part 2b): fades in and out (needs a redraw timer, see the build indicator part). */
   /* HOOK (part 2b): the mode bubble in the navigation gizmo row. */
-  /* HOOK (slice 3): pins (red-orange), locks (blue) and the drag colour (theme "object active")
+  /* HOOK (slice 3): pins (red-orange), locks (blue) and the drag color (theme "object active")
    * for the section that is being dragged. */
 
   GPU_blend(blend_prev);
@@ -831,6 +946,15 @@ static void puppet_hover_set(const bContext *C,
   /* The part follows the skin point, Level and the scan: it can change while the point does not
    * (the scan finished, Level moved) and the point can change without the part changing. */
   bool part_changed = puppet_hover_update_part(C, true);
+  if (puppet_part_visible(hover.part) && region != nullptr) {
+    /* BFA - the last lit part, for the preview while a setting is changed (#7368). */
+    hover.last_visible.arm_uid = arm_uid;
+    hover.last_visible.section = section;
+    hover.last_visible.mesh_uid = mesh_uid;
+    hover.last_visible.vertex = vertex;
+    hover.last_visible.region = region;
+    hover.last_visible.time = BLI_time_now_seconds();
+  }
   if (same_point && !part_changed) {
     return;
   }
@@ -865,17 +989,37 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
     puppet_hover_set(C, region, 0, nullptr);
     return -1;
   }
-  /* BFA - a popup over this region (the Overlays popover with the display settings) still sends
-   * the mouse moves here, but the active region of the screen stays the header it opened from
-   * (#7368): that is not the mouse over the body. Keep the last hover, or the highlight would go
-   * out the moment the pointer enters the popover and the setting could not be seen. Only a
-   * region that is not a main region counts: another 3D view's region (two views, Quad View) is
-   * the normal case of the mouse arriving from there and must update the hover as before. */
+  /* BFA - an overlapping region over this one: the header or tool header over the top, the tool
+   * bar or the sidebar at the side. With region overlap the mouse moves over their buttons also
+   * reach this (window) region, but the active region of the screen is that other region, and the
+   * pointer is not over the body: keep the last hover, do not pick (#7368). Another 3D view's
+   * region (two views, Quad View) is a window region too and is the normal case of the mouse
+   * arriving from there: it updates the hover as before. A popover is not this case: it swallows
+   * the mouse moves while it is open, nothing arrives here, and the active region stays the header
+   * it opened from (see the file header). */
   if (const bScreen *screen = CTX_wm_screen(C);
       screen && screen->active_region && screen->active_region != region &&
       screen->active_region->regiontype != RGN_TYPE_WINDOW)
   {
     return -1;
+  }
+  /* BFA - the pointer on an EMPTY part of this view's header or tool header (the 3D region extends
+   * under them, so it is "the viewport" for the active region and the move reaches us): the
+   * highlight preview of #7368. The pick there would be empty background or the body behind the
+   * header, and replace the hover that the user is about to judge a setting by. Keep it, and bring
+   * the last lit part back when the hover was cleared on the way (the path from the body crosses
+   * background). Only for this view's hover: coming from another view the normal path below runs,
+   * so that view loses its tint. */
+  if (const wmWindow *win = CTX_wm_window(C);
+      win && region->winrct.xmax > region->winrct.xmin && puppet_hover().region == region)
+  {
+    const int xy[2] = {region->winrct.xmin + mval[0], region->winrct.ymin + mval[1]};
+    if (puppet_xy_in_own_header(CTX_wm_area(C), xy)) {
+      if (puppet_hover_restore_last(C, region)) {
+        ED_region_tag_redraw_no_rebuild(region);
+      }
+      return -1;
+    }
   }
 
   /* BFA - where the pointer is, for a Level pop-up that a panel starts (#7368). */

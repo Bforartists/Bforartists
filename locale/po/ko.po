@@ -168622,7 +168622,7 @@ msgid "How strong the tint of a body part is drawn"
 msgstr "몸 부분의 색조를 그리는 세기"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "파랑에서 주황까지의 레벨 색상 대신 컨트롤을 해당 본의 색으로 표시합니다. 기본 색의 본은 레벨 색상을 유지합니다"
 
 # BFA - machine translated, please review

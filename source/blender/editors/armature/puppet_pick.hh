@@ -248,6 +248,22 @@ struct PuppetHover {
    * first looks it up among the live regions (see `puppet_tag_redraw_region`).
    */
   const ARegion *region = nullptr;
+  /**
+   * BFA - the last hover that really lit a part ("last visible hover", #7368): where the pointer
+   * was, in which region and when. The highlight preview while a display setting is changed
+   * draws it again when the pointer is on the header of that view (see #puppet_highlight_draw),
+   * after the pointer crossed empty background on its way there. Pointer comparison only for
+   * `region`, like #PuppetHover::region. Not a second hover: nothing reads it but the restore.
+   */
+  struct LastVisible {
+    uint arm_uid = 0;
+    int section = -1;
+    uint mesh_uid = 0;
+    int vertex = -1;
+    const ARegion *region = nullptr;
+    /** `BLI_time_now_seconds()` of the last move that lit this part. */
+    double time = 0.0;
+  } last_visible;
 };
 PuppetHover &puppet_hover();
 

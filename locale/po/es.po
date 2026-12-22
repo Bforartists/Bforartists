@@ -185156,7 +185156,7 @@ msgid "How strong the tint of a body part is drawn"
 msgstr "Con qué intensidad se dibuja el tinte de una parte del cuerpo"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "Ilumina un control con el color de su hueso en lugar del color de nivel de azul a naranja. Los huesos con el color predeterminado mantienen el color de nivel"
 
 # BFA - machine translated, please review

@@ -227,27 +227,42 @@ bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level);
 void puppet_tool_level_set(const bContext *C, int level, bool automatic);
 
 /**
+ * The defaults of the display settings, in one place: #PuppetDisplay (what the draw code uses when
+ * nothing is stored) and the property definitions of `POSE_OT_puppet_display` (`pose_puppet.cc`,
+ * what the popover shows before the first edit) both read these, so the look before and after the
+ * first edit cannot drift apart. They are the prototype's (`puppet_window.py`, `look.py`), except
+ * for Tightness (0.8, "a bit crisper").
+ */
+constexpr bool PUPPET_DISPLAY_DEFAULT_CRISP = false;
+constexpr float PUPPET_DISPLAY_DEFAULT_TIGHTNESS = 0.8f;
+constexpr float PUPPET_DISPLAY_DEFAULT_OPACITY = 1.0f;
+constexpr bool PUPPET_DISPLAY_DEFAULT_SECTIONS = true;
+constexpr float PUPPET_DISPLAY_DEFAULT_TINT_STRENGTH = 0.6f;
+constexpr bool PUPPET_DISPLAY_DEFAULT_BONE_COLORS = false;
+constexpr bool PUPPET_DISPLAY_DEFAULT_LEVEL_POPUP = true;
+
+/**
  * The display settings of the Puppet tool (part 2b-2, #7368): how the highlight looks. They are
  * the properties of the hidden operator `pose.puppet_display`, kept in the tool of the workspace
  * (so per workspace, saved in the file, no DNA), drawn in the Overlays popover. The defaults are
- * the prototype's, except for Tightness (0.8, "a bit crisper"). Never rename or drop a property of
+ * the prototype's (see the defaults above). Never rename or drop a property of
  * the operator, they are stored in files.
  */
 struct PuppetDisplay {
   /** Highlight style: false = Soft (the gradient), true = Crisp (firm patch with an outline). */
-  bool crisp = false;
+  bool crisp = PUPPET_DISPLAY_DEFAULT_CRISP;
   /** Crisp only: how firm the edge is, 0..1. */
-  float tightness = 0.8f;
+  float tightness = PUPPET_DISPLAY_DEFAULT_TIGHTNESS;
   /** "Highlight": strength of the whole highlight, 0..2. */
-  float opacity = 1.0f;
+  float opacity = PUPPET_DISPLAY_DEFAULT_OPACITY;
   /** "Highlight sections": tint the body section under the pointer. */
-  bool highlight_sections = true;
+  bool highlight_sections = PUPPET_DISPLAY_DEFAULT_SECTIONS;
   /** "Tint strength" of that section tint, 0..1. */
-  float tint_strength = 0.6f;
-  /** "Bone Colors": a control is lit in its bone's colour instead of the level colour. */
-  bool bone_colors = false;
+  float tint_strength = PUPPET_DISPLAY_DEFAULT_TINT_STRENGTH;
+  /** "Bone Colors": a control is lit in its bone's color instead of the level color. */
+  bool bone_colors = PUPPET_DISPLAY_DEFAULT_BONE_COLORS;
   /** "Level Pop-up": a small panel at the pointer shows the Level when it changes. */
-  bool level_popup = true;
+  bool level_popup = PUPPET_DISPLAY_DEFAULT_LEVEL_POPUP;
 };
 
 /**
@@ -260,12 +275,12 @@ bool puppet_tool_display_get(const bContext *C, PuppetDisplay &r_display);
 /** The share (0..1) of position `pos` in a list of `count`, as the header shows it. */
 float puppet_level_share(int pos, int count);
 
-/** The level colour: blue for the smallest, orange for the broadest (spec section 8). */
+/** The level color: blue for the smallest, orange for the broadest (spec section 8). */
 float3 puppet_level_color(int pos, int count);
 
 /**
- * The same colour for a share `t` (0..1) of the list: the highlight and the Level pop-up (bar and
- * handle, part "Feedback", #7368) must show one colour for one level, so both read this ramp.
+ * The same color for a share `t` (0..1) of the list: the highlight and the Level pop-up (bar and
+ * handle, part "Feedback", #7368) must show one color for one level, so both read this ramp.
  */
 float3 puppet_level_color_at(float t);
 

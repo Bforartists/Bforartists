@@ -83839,7 +83839,7 @@ msgid "Bone Colors"
 msgstr "Cores dos ossos"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "Ilumina um controle com a cor do seu osso em vez da cor de nível de azul a laranja. Ossos com a cor padrão mantêm a cor de nível"
 
 # BFA - machine translated, please review

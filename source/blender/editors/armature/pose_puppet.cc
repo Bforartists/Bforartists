@@ -59,7 +59,7 @@
 #include "UI_resources.hh"
 
 #include "armature_intern.hh"
-#include "puppet_hud.hh" /* BFA - Level pop-up (#7368) */
+#include "puppet_hud.hh"  /* BFA - Level pop-up (#7368) */
 #include "puppet_pick.hh" /* BFA - Level step reads the hover (#7368) */
 #include "puppet_scan.hh" /* BFA - Level rule and tool settings access (#7368) */
 
@@ -82,7 +82,8 @@ enum ePuppetMode {
   PUPPET_MODE_SMOOTH = 5,
 };
 
-/** Who moves the hands: the puppet solver, or the rig's own hand controls (stored, never renumber). */
+/** Who moves the hands: the puppet solver, or the rig's own hand controls (stored, never
+ * renumber). */
 enum ePuppetHands {
   PUPPET_HANDS_PUPPET = 0,
   PUPPET_HANDS_CONTROLS = 1,
@@ -104,17 +105,9 @@ static const EnumPropertyItem prop_puppet_mode_items[] = {
      ICON_TRANSFORM_SCALE,
      "Scale",
      "Make the part under the pointer bigger or smaller"},
-    {PUPPET_MODE_BEND,
-     "BEND",
-     ICON_BEND,
-     "Bend",
-     "Bend a bendy part, like a tail or a spine"},
+    {PUPPET_MODE_BEND, "BEND", ICON_BEND, "Bend", "Bend a bendy part, like a tail or a spine"},
     /* The yellow screw icon, the one the prototype used for Twist. */
-    {PUPPET_MODE_TWIST,
-     "TWIST",
-     ICON_MOD_SCREW,
-     "Twist",
-     "Twist the part along its own length"},
+    {PUPPET_MODE_TWIST, "TWIST", ICON_MOD_SCREW, "Twist", "Twist the part along its own length"},
     {PUPPET_MODE_SMOOTH,
      "SMOOTH",
      ICON_MOD_SMOOTH,
@@ -269,8 +262,9 @@ void POSE_OT_puppet(wmOperatorType *ot)
   srna.add_bool("fine")
       .label("Fine")
       .translation_context(BLT_I18NCONTEXT_ID_ARMATURE)
-      .description("Move a quarter as far as the mouse does, for small precise changes (hold Shift "
-                   "to do the same)")
+      .description(
+          "Move a quarter as far as the mouse does, for small precise changes (hold Shift "
+          "to do the same)")
       .default_value(false);
 
   /* An integer percentage on purpose: a slider nudges a float by a fixed 0.01 on Ctrl+wheel (the
@@ -278,8 +272,9 @@ void POSE_OT_puppet(wmOperatorType *ot)
    * hundredth of a percent per notch and still switched Auto off. An integer moves one percent. */
   srna.add_int("level", PROP_PERCENTAGE)
       .label("Level")
-      .description("How much of the body takes part: low moves only the part you grab, high moves "
-                   "more of the body, 100% moves the whole body")
+      .description(
+          "How much of the body takes part: low moves only the part you grab, high moves "
+          "more of the body, 100% moves the whole body")
       .range(0, 100)
       .default_value(50)
       .update(pose_puppet_level_update);
@@ -399,15 +394,16 @@ void POSE_OT_puppet_display(wmOperatorType *ot)
   /* Flags. Holds settings only. */
   ot->flag = OPTYPE_INTERNAL;
 
-  /* Properties: the display settings. Names and defaults are the prototype's, see
-   * #PuppetDisplay. They are stored in files: never rename or renumber. */
+  /* Properties: the display settings. Names are the prototype's, the defaults are the shared
+   * constants of #PuppetDisplay (puppet_scan.hh) so this and the draw code cannot drift apart.
+   * They are stored in files: never rename or renumber. */
   rna::StructBuilder srna = ot->srna;
 
   srna.add_enum("highlight_style")
       .label("Highlight Style")
       .description("How the highlight of the part under the pointer looks")
       .items(prop_puppet_style_items)
-      .default_value(PUPPET_STYLE_SOFT)
+      .default_value(PUPPET_DISPLAY_DEFAULT_CRISP ? PUPPET_STYLE_CRISP : PUPPET_STYLE_SOFT)
       .update(pose_puppet_display_update);
 
   srna.add_float("highlight_tightness", PROP_FACTOR)
@@ -416,27 +412,27 @@ void POSE_OT_puppet_display(wmOperatorType *ot)
           "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an "
           "almost hard but smooth edge)")
       .range(0.0f, 1.0f)
-      .default_value(0.8f)
+      .default_value(PUPPET_DISPLAY_DEFAULT_TIGHTNESS)
       .update(pose_puppet_display_update);
 
   srna.add_float("highlight_opacity")
       .label("Highlight")
       .description("Strength of the highlight")
       .range(0.0f, 2.0f)
-      .default_value(1.0f)
+      .default_value(PUPPET_DISPLAY_DEFAULT_OPACITY)
       .update(pose_puppet_display_update);
 
   srna.add_bool("highlight_sections")
       .label("Highlight Sections")
       .description("Tint the part of the body under the pointer, fading at its borders")
-      .default_value(true)
+      .default_value(PUPPET_DISPLAY_DEFAULT_SECTIONS)
       .update(pose_puppet_display_update);
 
   srna.add_float("tint_strength", PROP_FACTOR)
       .label("Tint Strength")
       .description("How strong the tint of a body part is drawn")
       .range(0.0f, 1.0f)
-      .default_value(0.6f)
+      .default_value(PUPPET_DISPLAY_DEFAULT_TINT_STRENGTH)
       .update(pose_puppet_display_update);
 
   srna.add_bool("level_popup")
@@ -444,15 +440,15 @@ void POSE_OT_puppet_display(wmOperatorType *ot)
       .description(
           "Show a small panel with the Level in the 3D view for a moment when the Level changes "
           "(Ctrl + wheel, the slider, Auto, Full Body)")
-      .default_value(true)
+      .default_value(PUPPET_DISPLAY_DEFAULT_LEVEL_POPUP)
       .update(pose_puppet_display_update);
 
   srna.add_bool("bone_colors")
       .label("Bone Colors")
       .description(
-          "Light a control in its bone's own colour instead of the blue to orange level "
-          "colour. Bones with the default colour keep the level colour")
-      .default_value(false)
+          "Light a control in its bone's own color instead of the blue to orange level "
+          "color. Bones with the default color keep the level color")
+      .default_value(PUPPET_DISPLAY_DEFAULT_BONE_COLORS)
       .update(pose_puppet_display_update);
 }
 
@@ -564,7 +560,8 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
 
   if (step > 0) {
     if (level.level >= 100) {
-      puppet_hud_level_show_at_pointer(C, count); /* BFA - the pop-up shows it is the top (#7368) */
+      puppet_hud_level_show_at_pointer(C,
+                                       count); /* BFA - the pop-up shows it is the top (#7368) */
       return OPERATOR_FINISHED;
     }
     /* The body entry at the top of the list IS Full Body (prototype: its share is 1.0). */

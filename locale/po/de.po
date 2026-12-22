@@ -75070,7 +75070,7 @@ msgid "Bone Colors"
 msgstr "Knochenfarben"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "Ein Steuerelement in der Farbe seines Knochens statt der Stufenfarbe von Blau nach Orange leuchten lassen. Knochen mit der Standardfarbe behalten die Stufenfarbe"
 
 # BFA - machine translated, please review

@@ -138072,7 +138072,7 @@ msgid "How strong the tint of a body part is drawn"
 msgstr "Bir vücut parçasının tonunun ne kadar güçlü çizildiği"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "Bir denetimi maviden turuncuya seviye rengi yerine kemiğinin rengiyle aydınlat. Varsayılan renkli kemikler seviye rengini korur"
 
 # BFA - machine translated, please review

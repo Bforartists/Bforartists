@@ -163,7 +163,7 @@ def draw_overlay_options(context, layout, display_all=True):
         return split.row(align=True)
 
     def check_row(prop, indent=0):
-        # The checkbox floats left of its text; the right column stays free for the child's value.
+        # The checkbox floats left of its text; the right column (returned) holds the disclosure triangle of a collapsed parent.
         split = col.split(factor=0.5)
         row = split.row(align=True)
         for _ in range(2 + 2 * indent):
@@ -177,9 +177,13 @@ def draw_overlay_options(context, layout, display_all=True):
     if props.highlight_style == 'CRISP':
         value_row("Tightness", indent=1).prop(props, "highlight_tightness", text="", slider=True)
 
-    check_row("highlight_sections")
+    right = check_row("highlight_sections")
     if props.highlight_sections:
         value_row("Tint Strength", indent=1).prop(props, "tint_strength", text="", slider=True)
+    else:
+        # BFA - the children are collapsed under the off checkbox: the disclosure triangle says so, as the Show Bone X-Ray row
+        # of the same popover does (#7368)
+        right.label(icon='DISCLOSURE_TRI_RIGHT')
 
     check_row("bone_colors")
 

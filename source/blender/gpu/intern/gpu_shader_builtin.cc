@@ -117,7 +117,8 @@ static const char *builtin_shader_create_info_name(GPUBuiltinShader shader)
       return "gpu_shader_sequencer_scope_resolve";
     case GPU_SHADER_SEQUENCER_ZEBRA:
       return "gpu_shader_sequencer_zebra";
-    /* BFA - Puppet highlight shader, see editors/armature/puppet_highlight.cc (#7368) */
+    /* BFA - Puppet highlight shader (#7368): the shader file name of #GPU_SHADER_PUPPET_HIGHLIGHT, see
+     * GPU_shader_builtin.hh for why it exists. Keep it with the enum entry on a merge conflict. */
     case GPU_SHADER_PUPPET_HIGHLIGHT:
       return "gpu_shader_puppet_highlight";
 

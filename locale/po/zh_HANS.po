@@ -185256,7 +185256,7 @@ msgid "How strong the tint of a body part is drawn"
 msgstr "身体部位着色的绘制强度"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "用控制器骨骼自身的颜色代替从蓝到橙的层级颜色。默认颜色的骨骼保持层级颜色"
 
 # BFA - machine translated, please review

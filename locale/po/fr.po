@@ -183791,7 +183791,7 @@ msgid "How strong the tint of a body part is drawn"
 msgstr "Intensité avec laquelle la teinte d'une partie du corps est dessinée"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "Éclaire un contrôle de la couleur de son os au lieu de la couleur de niveau du bleu à l'orange. Les os à la couleur par défaut gardent la couleur de niveau"
 
 # BFA - machine translated, please review

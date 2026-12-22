@@ -98,9 +98,11 @@ namespace blender {
 /** \name Constants and State
  * \{ */
 
-/** The panel shows after the build has run this long (seconds), so a short build does not flash. */
+/** The panel shows after the build has run this long (seconds), so a short build does not flash.
+ */
 static constexpr double PANEL_DELAY = 0.3;
-/** Pop-up: seconds fully visible after a change, then seconds of fade (prototype `SLIDER_HOLD`). */
+/** Pop-up: seconds fully visible after a change, then seconds of fade (prototype `SLIDER_HOLD`).
+ */
 static constexpr double POPUP_HOLD = 1.6;
 static constexpr double POPUP_FADE = 0.4;
 /** Pop-up timer: composites per second while it is alive (the fade is smooth at 25). */
@@ -268,7 +270,8 @@ static void hud_panel(const float x0,
   float inner[4];
   rgba_uchar_to_float(inner, wcol->inner);
   const float4 col(inner[0], inner[1], inner[2], alpha);
-  const float rad = std::max(2.0f, std::min({wcol->roundness * 20.0f * scale, 0.5f * h, 0.5f * w}));
+  const float rad = std::max(2.0f,
+                             std::min({wcol->roundness * 20.0f * scale, 0.5f * h, 0.5f * w}));
   hud_rect(x0, y0, x0 + w, y0 + h, rad, col);
 }
 
@@ -335,8 +338,12 @@ static void hud_draw_build(ARegion &region, const float progress)
  * \{ */
 
 /** The wedge icon: it grows and goes blue to orange with the level, a body for Full Body. */
-static void hud_draw_wedge(
-    const float x, const float cy, const float t, const bool body, const float scale, const float a)
+static void hud_draw_wedge(const float x,
+                           const float cy,
+                           const float t,
+                           const bool body,
+                           const float scale,
+                           const float a)
 {
   if (body) {
     const float4 col(HUD_ORANGE, a);
@@ -661,9 +668,7 @@ static void hud_popup_job_ensure(wmWindowManager *wm, wmWindow *win)
 }
 
 /** Find the window and the live 3D region `region` points to, null when it is gone. */
-static ARegion *hud_find_region(wmWindowManager *wm,
-                                const ARegion *region,
-                                wmWindow **r_win)
+static ARegion *hud_find_region(wmWindowManager *wm, const ARegion *region, wmWindow **r_win)
 {
   for (wmWindow &win : wm->windows) {
     bScreen *screen = WM_window_get_active_screen(&win);

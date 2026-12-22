@@ -185191,7 +185191,7 @@ msgid "How strong the tint of a body part is drawn"
 msgstr "Sắc thái của một phần cơ thể được vẽ mạnh đến đâu"
 
 # BFA - machine translated, please review
-msgid "Light a control in its bone's own colour instead of the blue to orange level colour. Bones with the default colour keep the level colour"
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
 msgstr "Làm sáng bộ điều khiển bằng màu của xương thay vì màu cấp độ từ xanh dương đến cam. Xương có màu mặc định giữ màu cấp độ"
 
 # BFA - machine translated, please review
