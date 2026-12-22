@@ -75109,16 +75109,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Skelett aus Masche abgebrochen"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed on %d object(s); Smooth weights used there"
-msgstr "Automatische Gewichtung fehlgeschlagen bei %d Objekt(en); dort wurden weiche Gewichtungen verwendet"
-
-# BFA - machine translated, please review
 msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "Kein Skelett aus „Skelett aus Masche“ an den gewählten Maschen"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
-msgstr "Skelett aus Masche: %d Knochen, %.1f s. %s. %s"
 
 # BFA - machine translated, please review
 msgid "Built as separate rigid pieces"
@@ -75195,10 +75187,6 @@ msgid "Smooth weights were used for this heavy mesh"
 msgstr "Für diese schwere Masche wurden weiche Gewichtungen verwendet"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
-msgstr "Skelett aus Masche: %d Knochen, %.1f s. %s. %s. %s"
-
-# BFA - machine translated, please review
 msgid "Built from the volume (Blob) because the center line found nothing"
 msgstr "Aus dem Volumen (Blob) erstellt, weil die Mittellinie nichts ergab"
 
@@ -75213,3 +75201,83 @@ msgstr "Als getrennte starre Teile erstellt, weil keine Mittellinie gefunden wur
 # BFA - machine translated, please review
 msgid "One bone along the longest direction because no center line was found"
 msgstr "Ein Knochen entlang der längsten Richtung, weil keine Mittellinie gefunden wurde"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "Teile erkennen"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
+msgstr "Erkennt Teile wie Hände und baut sie aus einer einfachen Vorlage (Handfläche, Finger und Daumen). Was nicht erkannt wird, behält das einfache Ergebnis"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: bones: %d, %.1f s. %s"
+msgstr "Skelett aus Masche: Knochen: %d, %.1f s. %s"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "Form: Glieder und Flächen"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "Form: Klumpen"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "Form: Getrennte Teile"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "Erkannt: eine Hand (Finger: %d, Daumen)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "Erkannt: zwei Hände (Finger: %d, Daumen)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "Erkannte Hände: %d (Finger: %d, Daumen)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "Erkannt: eine Fäustlingshand (Daumen)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "Erkannt: zwei Fäustlingshände (Daumen)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "Erkannte Fäustlingshände: %d (Daumen)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "Lose Teilstücke zusammengeführt: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "Kleine lose Teile, die dem Körper folgen: %d"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the volume (Blob)"
+msgstr "Keine getrennten Teile gefunden, aus dem Volumen erstellt (Klumpen)"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
+msgstr "Keine getrennten Teile gefunden, aus der Mittellinie erstellt (Glieder und Flächen)"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to separate rigid pieces"
+msgstr "Geänderte Optionen gelten nicht für getrennte starre Teile"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to a recognized hand"
+msgstr "Geänderte Optionen gelten nicht für eine erkannte Hand"
+
+# BFA - machine translated, please review
+msgid "No clearly different rig was found for this Variation, the closest one is shown"
+msgstr "Für diese Variation wurde kein deutlich anderes Rig gefunden, das nächstliegende wird gezeigt"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed, Smooth used (objects: %d)"
+msgstr "Automatische Gewichtung fehlgeschlagen, Weich verwendet (Objekte: %d)"

@@ -138095,16 +138095,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Örgüden Armatür iptal edildi"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed on %d object(s); Smooth weights used there"
-msgstr "Otomatik ağırlıklar %d nesnede başarısız oldu; orada Pürüzsüz ağırlıklar kullanıldı"
-
-# BFA - machine translated, please review
 msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "Seçilen örgülerde Örgüden Armatür'den bir armatür yok"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
-msgstr "Örgüden Armatür: %d kemik, %.1f sn. %s. %s"
 
 # BFA - machine translated, please review
 msgid "Built as separate rigid pieces"
@@ -138181,10 +138173,6 @@ msgid "Smooth weights were used for this heavy mesh"
 msgstr "Bu ağır örgü için yumuşak ağırlıklar kullanıldı"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
-msgstr "Örgüden Armatür: %d kemik, %.1f sn. %s. %s. %s"
-
-# BFA - machine translated, please review
 msgid "Built from the volume (Blob) because the center line found nothing"
 msgstr "Merkez çizgisi bir şey bulamadığı için hacimden (Blob) oluşturuldu"
 
@@ -138199,3 +138187,83 @@ msgstr "Merkez çizgisi bulunamadığı için ayrı katı parçalar olarak oluş
 # BFA - machine translated, please review
 msgid "One bone along the longest direction because no center line was found"
 msgstr "Merkez çizgisi bulunamadığı için en uzun yön boyunca tek kemik oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "Parçaları Tanı"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
+msgstr "Eller gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak) oluşturur. Tanınmayanlar düz sonucu korur"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: bones: %d, %.1f s. %s"
+msgstr "Örgüden Armatür: kemik: %d, %.1f sn. %s"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "Şekil: Uzuvlar ve Levhalar"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "Şekil: Küme"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "Şekil: Ayrı Parçalar"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "Tanındı: bir el (parmak: %d, başparmak)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "Tanındı: iki el (parmak: %d, başparmak)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "Tanınan eller: %d (parmak: %d, başparmak)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "Tanındı: eldiven biçimli bir el (başparmak)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "Tanındı: eldiven biçimli iki el (başparmak)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "Tanınan eldiven biçimli eller: %d (başparmak)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "Birleştirilen kopuk parçalar: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "Gövdeyi izleyen küçük kopuk parçalar: %d"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the volume (Blob)"
+msgstr "Ayrı parça bulunamadı, hacimden oluşturuldu (Küme)"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
+msgstr "Ayrı parça bulunamadı, orta çizgiden oluşturuldu (Uzuvlar ve Levhalar)"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to separate rigid pieces"
+msgstr "Değiştirilen seçenekler ayrı katı parçalara uygulanmaz"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to a recognized hand"
+msgstr "Değiştirilen seçenekler tanınan ele uygulanmaz"
+
+# BFA - machine translated, please review
+msgid "No clearly different rig was found for this Variation, the closest one is shown"
+msgstr "Bu Varyasyon için belirgin biçimde farklı bir rig bulunamadı, en yakın olan gösteriliyor"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed, Smooth used (objects: %d)"
+msgstr "Otomatik ağırlıklar başarısız oldu, Pürüzsüz kullanıldı (nesneler: %d)"

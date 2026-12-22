@@ -49,6 +49,7 @@
 #include "BLI_rand.hh"
 
 #include "from_mesh_intern.hh"
+#include "from_mesh_parts.hh"
 #include "from_mesh_rig.hh"
 
 namespace blender::ed::armature::from_mesh {
@@ -493,6 +494,14 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&o.spacing, sizeof(o.spacing));
   mix(&o.root, sizeof(o.root));
   mix(&o.symmetry, sizeof(o.symmetry));
+  mix(&o.recognize_parts, sizeof(o.recognize_parts));
+  /* BFA - the rest of what the centre line and the mirror plane read from the input: a cached
+   * candidate must never be reused after one of them changed. */
+  mix(&in.has_cursor, sizeof(in.has_cursor));
+  mix(&in.single_object, sizeof(in.single_object));
+  mix(&in.world_x, sizeof(in.world_x));
+  mix(&in.world_origin, sizeof(in.world_origin));
+  mix(&o.symmetry_tolerance, sizeof(o.symmetry_tolerance));
   mix(&in.cursor, sizeof(in.cursor));
   mix(&in.local_x, sizeof(in.local_x));
   mix(&in.object_origin, sizeof(in.object_origin));
@@ -546,9 +555,14 @@ static RigResult analyse_once(const AnalysisInput &in,
   if (opts.shape == Shape::Auto || opts.shape == Shape::Pieces) {
     t0 = now_seconds();
     Assembly as;
-    if (detect_assembly(mesh, diag, opts.shape == Shape::Pieces, as)) {
+    /* BFA - Auto knows how many surface pieces the cleanup merged away (see #detect_assembly). */
+    if (detect_assembly(mesh,
+                        diag,
+                        opts.shape == Shape::Pieces,
+                        as,
+                        opts.shape == Shape::Auto ? in.patches_merged : 0))
+    {
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
-      const bool multi = rig.groups > 1;
       for (const int i : rig.bones.index_range()) {
         const PieceBone &pb = rig.bones[i];
         BoneSpec b;
@@ -560,9 +574,13 @@ static RigResult analyse_once(const AnalysisInput &in,
         b.connect = false;
         b.joint_head = 2 * i;
         b.joint_tail = 2 * i + 1;
-        /* Python bone_group: parentless and the extra root are Root, the first part of a piece is
-         * Main, the others Limbs. */
-        b.group = (pb.parent < 0 || (multi && i == 0)) ? BoneGroup::Root : BoneGroup::Limbs;
+        /* BFA - only the extra root of the assembly (several groups) is a handle in the Root
+         * collection; a part at the base is a part of the shape and deforms. A single group gets
+         * its root from #ensure_root_bone. The first part of a group is Main, the others Limbs. */
+        b.group = pb.shell < 0  ? BoneGroup::Root :
+                  pb.parent < 0 ? BoneGroup::Main :
+                                  BoneGroup::Limbs;
+        b.no_deform = pb.shell < 0;
         R.bones.append(std::move(b));
       }
       R.vertex_bone = rig.vertex_bone;
@@ -753,10 +771,13 @@ static RigResult analyse_once(const AnalysisInput &in,
   Vector<BoneSpec> all_bones;
   Vector<int> bone_chain;
   Vector<char> bone_side;
+  /* BFA - smart parts (#7373): 1 for the bones of a recognized hand. */
+  Vector<char> bone_part;
   if (multi) {
     all_bones.append(BoneSpec());
     bone_chain.append(-1);
     bone_side.append(0);
+    bone_part.append(0);
   }
   JointIds joints;
   Vector<float3> piece_roots;
@@ -881,6 +902,22 @@ static RigResult analyse_once(const AnalysisInput &in,
                                                                std::nullopt,
                                oi,
                                joints);
+    /* BFA - smart parts (#7373): hands are read from the surface and replace the bones beyond the
+     * wrist; the rest of the rig stays as the chains made it. */
+    if (opts.recognize_parts) {
+      PartsContext pc;
+      pc.positions = V;
+      pc.tris = mesh.tris;
+      pc.diagonal = diag;
+      pc.ground = zmin;
+      pc.symmetric = symmetric;
+      pc.x0 = x0;
+      pc.detail = opts.detail;
+      pc.piece_index = oi;
+      pc.multi = multi;
+      pc.prefix = prefix;
+      recognize_hands(pc, ch, pb, joints, R.hands);
+    }
     const int off = all_bones.size();
     for (const int i : pb.bones.index_range()) {
       BoneSpec b = std::move(pb.bones[i]);
@@ -891,6 +928,7 @@ static RigResult analyse_once(const AnalysisInput &in,
       all_bones.append(std::move(b));
       bone_chain.append(pb.chain[i]);
       bone_side.append(pb.side[i]);
+      bone_part.append(i < pb.part.size() ? pb.part[i] : 0);
     }
     piece_roots.append(g.P[root]);
     piece_root_radii.append(g.Rin[root]);
@@ -913,16 +951,20 @@ static RigResult analyse_once(const AnalysisInput &in,
     b.joint_tail =
         joints.emplace(std::array<int, 4>{-1, 3, 1, 0}, int(joints.size())).first->second;
   }
-  /* Bone groups: Root = bones without parent and the stub; symmetric rigs: Center / Left / Right;
-   * else Main (chain 0) and Limbs. */
+  /* Bone groups: Root = the stub (a handle, no chain); symmetric rigs: Center / Left / Right;
+   * else Main (chain 0) and Limbs. BFA - a bone without a parent is no longer Root by that fact:
+   * the first body bone of a rig without a stub is a part of the shape (see #ensure_root_bone). */
   for (const int i : all_bones.index_range()) {
     BoneSpec &b = all_bones[i];
-    if (b.parent < 0 || bone_chain[i] < 0) {
+    if (bone_chain[i] < 0) {
       b.group = BoneGroup::Root;
+      b.no_deform = true;
     }
     else if (symmetric) {
-      b.group = bone_side[i] == 'L' ? BoneGroup::Left :
-                bone_side[i] == 'R' ? BoneGroup::Right :
+      /* BFA - smart parts (#7373): the bones of a hand have a collection of their own. */
+      const bool hand = bone_part[i] == 1;
+      b.group = bone_side[i] == 'L' ? (hand ? BoneGroup::LeftHand : BoneGroup::Left) :
+                bone_side[i] == 'R' ? (hand ? BoneGroup::RightHand : BoneGroup::Right) :
                                       BoneGroup::Center;
     }
     else {
@@ -934,6 +976,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     for (BoneSpec &b : all_bones) {
       b.head = frame->to_world(b.head);
       b.tail = frame->to_world(b.tail);
+      b.roll_axis = frame->to_world(b.roll_axis);
     }
     R.plane_normal = plane->normal;
     R.plane_d = plane->d;
@@ -951,10 +994,31 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
   for (BoneSpec &b : result.bones) {
     b.head = frame.point_to_world(b.head);
     b.tail = frame.point_to_world(b.tail);
+    /* BFA - smart parts (#7373): the roll hint of a hand bone is a direction (zero stays zero). */
+    b.roll_axis = frame.dir_to_world(b.roll_axis);
     const float s = float(frame.scale);
     b.radius_head *= s;
     b.radius_tail *= s;
     b.weight_radius_head *= s;
+  }
+  /* BFA - cleanup: the record of the small shells that follow the body. */
+  for (SetAsideShell &shell : result.set_aside) {
+    /* The box of the frame turned into world axes: the box of its eight corners. */
+    float3 lo(std::numeric_limits<float>::max()), hi(std::numeric_limits<float>::lowest());
+    for (int corner = 0; corner < 8; corner++) {
+      const float3 c((corner & 1) ? shell.box_max.x : shell.box_min.x,
+                     (corner & 2) ? shell.box_max.y : shell.box_min.y,
+                     (corner & 4) ? shell.box_max.z : shell.box_min.z);
+      const float3 w = frame.point_to_world(c);
+      lo = math::min(lo, w);
+      hi = math::max(hi, w);
+    }
+    shell.centre = frame.point_to_world(shell.centre);
+    shell.box_min = lo;
+    shell.box_max = hi;
+    shell.area *= float(frame.scale * frame.scale);
+    shell.distance *= float(frame.scale);
+    shell.reach *= float(frame.scale);
   }
   const float3 n = frame.dir_to_world(result.plane_normal);
   /* n . p_world = n . centre + scale * (n_frame . p_frame) */
@@ -1140,8 +1204,15 @@ static void limit_bones(RigResult &R, const int max_bones)
   };
   std::priority_queue<Item, std::vector<Item>, decltype(later)> leaves(later);
   auto length_of = [&](const int i) { return math::distance(R.bones[i].head, R.bones[i].tail); };
+  /* BFA - a root bone does not deform, so it is not counted as a leaf of a rig that goes on below
+   * it. A root that is alone (no parent, no child: the stub of a separate loose part, found by the
+   * Max Bones fuzz run on a character with floating pieces) has no weights and may go: without
+   * this the limit was exceeded by one bone per such part. */
+  auto removable_leaf = [&](const int i) {
+    return !R.bones[i].no_deform || R.bones[i].parent < 0;
+  };
   for (int i = 0; i < n; i++) {
-    if (children[i] == 0) {
+    if (children[i] == 0 && removable_leaf(i)) {
       leaves.push({length_of(i), i});
     }
   }
@@ -1157,7 +1228,7 @@ static void limit_bones(RigResult &R, const int max_bones)
     count--;
     const int p = R.bones[i].parent;
     redirect[i] = p;
-    if (p >= 0 && --children[p] == 0) {
+    if (p >= 0 && --children[p] == 0 && removable_leaf(p)) {
       leaves.push({length_of(p), p});
     }
   };
@@ -1213,6 +1284,56 @@ static void limit_bones(RigResult &R, const int max_bones)
   R.bones = std::move(kept);
 }
 
+/**
+ * BFA - cleanup (#7373): a body that is an assembly of rigid parts by itself (#analyse_rig_mesh
+ * gave "PIECES") has one bone per vertex of the body mesh; the small shells that were left out
+ * follow the nearest bone, so the list is made for every vertex of the whole selection.
+ */
+static void expand_vertex_bones(RigResult &R, const BodyMesh &body, const TriMeshRef &whole)
+{
+  const int n = whole.positions.size();
+  Vector<int> expanded(n, -1);
+  for (const int i : body.source.index_range()) {
+    if (i < R.vertex_bone.size()) {
+      expanded[body.source[i]] = R.vertex_bone[i];
+    }
+  }
+  Vector<int> left;
+  for (const int v : IndexRange(n)) {
+    if (expanded[v] < 0) {
+      left.append(v);
+    }
+  }
+  /* The root of an assembly does not deform (it has no vertex group): a shell nearest to it would
+   * be left without weights, so only the parts are candidates. */
+  Vector<WeightBone> capsules;
+  Vector<int> capsule_bone;
+  for (const int i : R.bones.index_range()) {
+    const BoneSpec &b = R.bones[i];
+    if (b.no_deform) {
+      continue;
+    }
+    WeightBone w;
+    w.head = b.head;
+    w.tail = b.tail;
+    w.radius_head = b.radius_head;
+    w.radius_tail = b.radius_tail;
+    capsules.append(w);
+    capsule_bone.append(i);
+  }
+  if (!left.is_empty() && !capsules.is_empty()) {
+    Array<float3> points(left.size());
+    for (const int k : left.index_range()) {
+      points[k] = whole.positions[left[k]];
+    }
+    const Array<int> nearest = nearest_bones(points, capsules);
+    for (const int k : left.index_range()) {
+      expanded[left[k]] = capsule_bone[nearest[k]];
+    }
+  }
+  R.vertex_bone = std::move(expanded);
+}
+
 static RigResult analyse_rig_first(const AnalysisInput &in,
                                    const RigOptions &opts,
                                    ProgressFn progress)
@@ -1227,13 +1348,24 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
       hi = math::max(hi, p);
     }
     const float diag = math::distance(lo, hi);
+    /* BFA - cleanup (#7373): small shells that sit on a large one (buttons, eyes, teeth, hair
+     * tufts, armour plates) follow its bones and are left out of the analysis, before the garment
+     * rule looks at what is left. Their record goes into the result. */
+    BodyMesh small_left;
+    Vector<SetAsideShell> set_aside;
+    const bool small_out = extract_small_shells(in.mesh, diag, small_left, set_aside);
+    const TriMeshRef main_mesh = small_out ? TriMeshRef{small_left.positions, small_left.tris} :
+                                             in.mesh;
     /* An assembly of rigid parts keeps every part (review 5): there a thin plate that touches two
      * others is a part, not a membrane (a box of six plates became one plate with one bone, a thin
      * sword blade in a fist lost its bone, a paper plane of panels lost its pieces). Asked only
      * when shells would be left out, so the check costs nothing on all other selections. */
     Assembly whole;
     BodyMesh body;
-    if (extract_body_mesh(in.mesh, diag, body) && !detect_assembly(in.mesh, diag, false, whole)) {
+    if (extract_body_mesh(main_mesh, diag, body) &&
+        !detect_assembly(
+            main_mesh, diag, false, whole, opts.shape == Shape::Auto ? in.patches_merged : 0))
+    {
       AnalysisInput in_body = in;
       in_body.mesh = TriMeshRef{body.positions, body.tris};
       RigResult R = analyse_rig_mesh(in_body, opts, progress);
@@ -1242,6 +1374,21 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
       /* BFA - a body analysis that ended without bones falls back to the whole selection. */
       if (!R.finished || (!R.bones.is_empty() && R.method != "PIECES")) {
         R.info.append({"skin_shells", double(body.skin_shells)});
+        R.set_aside = set_aside;
+        limit_bones(R, opts.max_bones);
+        return R;
+      }
+    }
+    if (small_out) {
+      AnalysisInput in_main = in;
+      in_main.mesh = main_mesh;
+      RigResult R = analyse_rig_mesh(in_main, opts, progress);
+      if (!R.finished || !R.bones.is_empty()) {
+        if (R.method == "PIECES") {
+          /* Parts of an assembly: one bone per vertex of the whole selection. */
+          expand_vertex_bones(R, small_left, in.mesh);
+        }
+        R.set_aside = set_aside;
         limit_bones(R, opts.max_bones);
         return R;
       }
@@ -1309,13 +1456,15 @@ static RigResult single_bone_rig(const AnalysisInput &in)
     return R;
   }
   BoneSpec b;
-  b.name = "root";
+  /* BFA - not "root": the root bone of every rig is a handle of its own (#ensure_root_bone), this
+   * one carries the shape. */
+  b.name = "body";
   b.head = float3(mean + axis * lo);
   b.tail = float3(mean + axis * hi);
   b.radius_head = b.radius_tail = b.weight_radius_head = float(radius);
   b.parent = -1;
   b.connect = false;
-  b.group = BoneGroup::Root;
+  b.group = BoneGroup::Main;
   b.joint_head = 0;
   b.joint_tail = 1;
   R.bones.append(std::move(b));
@@ -1363,11 +1512,102 @@ static RigResult analyse_rig_fallback(const AnalysisInput &in,
   return R;
 }
 
+/**
+ * BFA - the root rule (review 7, #7373): "the green root bone must never be a deform bone". Every
+ * rig has one bone named `root` that carries no part of the shape: it does not deform, sits in the
+ * Root collection and is the parent of the first body bone(s). The chain rigs with a branching
+ * base and the rigs of several loose pieces build it themselves (the stub, `no_deform` set);
+ * every other rig (one chain, a hand, one bone, an assembly of one group) gets it here, so that no
+ * real body segment is ever the green bone (a skull, a wrist or a boot followed its child bone).
+ *
+ * Placement: the same rule as the stub of a branching base. With Root = Lowest Point and the first
+ * body bone well above the ground, a short bone stands on the ground under its head (the handle
+ * of the rig, not touching the body); else, and always for a recognized lone hand, it ends at the
+ * head of the first body bone and runs back along that bone, so it never overlaps it. Length: the
+ * thickness of the first body bone,
+ * between #ROOT_LENGTH_MIN and #ROOT_LENGTH_MAX of the size of the shape. It lies on the mirror
+ * plane when the rig is symmetric, because the head of the first body bone does.
+ *
+ * Max Bones counts the root: the limit applies to the bones of the finished rig.
+ */
+static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOptions &opts)
+{
+  /* Of the size of the shape. A short handle: 1 % of a 1.8 m figure is 1.8 cm, 5 % is 9 cm. */
+  constexpr float ROOT_LENGTH_MIN = 0.01f;
+  constexpr float ROOT_LENGTH_MAX = 0.05f;
+  if (R.bones.is_empty() || (R.bones[0].no_deform && R.bones[0].parent < 0)) {
+    return;
+  }
+  float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+  for (const float3 &p : in.mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float diag = math::distance(lo, hi);
+  const BoneSpec &first = R.bones[0];
+  const float3 direction = math::normalize(first.tail - first.head);
+  const float length = std::clamp(
+      first.radius_head, ROOT_LENGTH_MIN * diag, ROOT_LENGTH_MAX * diag);
+  BoneSpec root;
+  root.name = "root";
+  root.radius_head = root.radius_tail = root.weight_radius_head = length;
+  root.group = BoneGroup::Root;
+  root.no_deform = true;
+  root.parent = -1;
+  root.connect = false;
+  /* BFA - review 8: a hand that is the whole selection does not stand on anything. On the ground
+   * under the head of its forearm the root stood beside or below the fingers, up to 0.84 of the
+   * size away from the hand (hands that hang or lie on their side); at the cut end of the forearm
+   * it is where the arm would join. */
+  bool lone_hand = false;
+  for (const RecognizedHand &hand : R.hands) {
+    lone_hand |= hand.separate;
+  }
+  const bool standing = opts.root == RootMode::Lowest && !lone_hand &&
+                        first.head.z - lo.z > 2.0f * length;
+  if (standing) {
+    root.head = float3(first.head.x, first.head.y, lo.z);
+    root.tail = root.head + float3(0.0f, 0.0f, length);
+  }
+  else {
+    root.head = first.head - direction * length;
+    root.tail = first.head;
+  }
+  /* The joints of a handle are never read (it has no weights): -1 = found by position. */
+  root.joint_head = root.joint_tail = -1;
+  Vector<BoneSpec> bones;
+  bones.append(std::move(root));
+  for (BoneSpec &b : R.bones) {
+    const bool was_root = b.parent < 0;
+    b.parent = was_root ? 0 : b.parent + 1;
+    b.connect = was_root ? math::distance(b.head, bones[0].tail) == 0.0f : b.connect;
+    bones.append(std::move(b));
+  }
+  R.bones = std::move(bones);
+  /* The per-vertex bone list of an assembly counts the bones. */
+  for (int &vb : R.vertex_bone) {
+    vb += vb >= 0 ? 1 : 0;
+  }
+}
+
 RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
 {
   RigResult R = analyse_rig_first(in, opts, progress);
   if (R.finished && R.bones.is_empty() && !in.mesh.positions.is_empty()) {
     R = analyse_rig_fallback(in, opts, R.method, progress);
+    limit_bones(R, opts.max_bones);
+  }
+  else if (R.finished && opts.shape == Shape::Pieces && R.method != "PIECES" &&
+           R.fallback == FallbackKind::None)
+  {
+    /* BFA - the choice was Separate Pieces and the selection has no parts that touch: the rig came
+     * from the centre line instead, and the summary says so (a silent replacement looked like an
+     * option that does nothing). */
+    R.fallback = FallbackKind::NoPieces;
+  }
+  if (R.finished && !R.bones.is_empty() && !in.mesh.positions.is_empty()) {
+    ensure_root_bone(R, in, opts);
+    /* The root is one bone more than the rig the limit was applied to. */
     limit_bones(R, opts.max_bones);
   }
   return R;

@@ -186134,16 +186134,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "メッシュからアーマチュアをキャンセルしました"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed on %d object(s); Smooth weights used there"
-msgstr "%d 個のオブジェクトで自動ウェイトが失敗しました。そこではスムーズなウェイトを使用しました"
-
-# BFA - machine translated, please review
 msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "選択したメッシュに「メッシュからアーマチュア」のアーマチュアがありません"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
-msgstr "メッシュからアーマチュア: ボーン %d 本、%.1f 秒。%s。%s"
 
 # BFA - machine translated, please review
 msgid "Built as separate rigid pieces"
@@ -186220,10 +186212,6 @@ msgid "Smooth weights were used for this heavy mesh"
 msgstr "この重いメッシュにはスムーズウェイトを使用しました"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
-msgstr "メッシュからアーマチュア: ボーン %d 本、%.1f 秒。%s。%s。%s"
-
-# BFA - machine translated, please review
 msgid "Built from the volume (Blob) because the center line found nothing"
 msgstr "中心線で何も見つからなかったため、ボリューム（ブロブ）から作成しました"
 
@@ -186238,3 +186226,83 @@ msgstr "中心線が見つからなかったため、別々の剛体パーツと
 # BFA - machine translated, please review
 msgid "One bone along the longest direction because no center line was found"
 msgstr "中心線が見つからなかったため、最も長い方向に沿ってボーンを1本作成しました"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "パーツを認識"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
+msgstr "手などのパーツを認識し、シンプルなテンプレート (手のひら、指、親指) で作成します。認識されなかった部分は通常の結果のままになります"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: bones: %d, %.1f s. %s"
+msgstr "メッシュからアーマチュア: ボーン %d 本、%.1f 秒。%s"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "シェイプ: 手足とシート"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "シェイプ: 塊"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "シェイプ: 分離したパーツ"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "認識: 手 1 つ (指: %d 本、親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "認識: 手 2 つ (指: %d 本、親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "認識した手: %d (指: %d 本、親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "認識: ミトン型の手 1 つ (親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "認識: ミトン型の手 2 つ (親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "認識したミトン型の手: %d (親指あり)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "結合した分離パッチ: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "ボディに追従する小さな分離パーツ: %d"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the volume (Blob)"
+msgstr "分離したパーツが見つからなかったため、ボリュームから作成しました (塊)"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
+msgstr "分離したパーツが見つからなかったため、中心線から作成しました (手足とシート)"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to separate rigid pieces"
+msgstr "変更したオプションは分離した剛体パーツには適用されません"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to a recognized hand"
+msgstr "変更したオプションは認識した手には適用されません"
+
+# BFA - machine translated, please review
+msgid "No clearly different rig was found for this Variation, the closest one is shown"
+msgstr "このバリエーションでは明確に異なるリグが見つからなかったため、最も近いものを表示しています"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed, Smooth used (objects: %d)"
+msgstr "自動ウェイトに失敗したため、スムーズを使用しました (オブジェクト: %d)"

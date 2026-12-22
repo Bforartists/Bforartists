@@ -10,6 +10,8 @@
 
 #include <cmath>
 
+#include "BLI_disjoint_set.hh"
+#include "BLI_kdtree_new.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_vector.hh"
 
@@ -186,6 +188,175 @@ static double round_significant(const double x)
   return double(float(std::round(x / step) * step));
 }
 
+/** Number of shells (connected pieces) that have a triangle. */
+static int count_shells(const int vertex_count, const Span<int3> tris)
+{
+  DisjointSet<int> set(vertex_count);
+  Vector<bool> used(vertex_count, false);
+  for (const int3 &t : tris) {
+    set.join(t[0], t[1]);
+    set.join(t[1], t[2]);
+    used[t[0]] = used[t[1]] = used[t[2]] = true;
+  }
+  int count = 0;
+  for (const int i : IndexRange(vertex_count)) {
+    count += used[i] && set.find_root(i) == i;
+  }
+  return count;
+}
+
+/**
+ * BFA - cleanup (#7373): merge vertices that lie on each other, per object, in the analysis copy.
+ *
+ * Why: models from game engines are split along their texture seams, so one body is thousands of
+ * loose patches (one test character: 5,186). The contraction welds on its own, but the shell
+ * count, the assembly check, the garment rule and the hands all looked at the unwelded copy and
+ * took the patches for parts. Now every step sees the merged surface.
+ *
+ * How: a k-d tree over the vertices of one object; the vertices are visited in index order and
+ * each claims the unclaimed ones within #CLEANUP_MERGE_DISTANCE (`kdtree::calc_duplicates`). The
+ * result depends on the points only, not on the tree layout or the thread count, and a merged
+ * vertex never points to another merged vertex. The vertex that claims stays, so no position is
+ * changed (a mesh without coincident vertices comes out as it went in). Triangles that collapse
+ * (two corners on one vertex) and exact copies of a triangle (the same three vertices, any order)
+ * are dropped. Objects are merged one by one: parts of different objects that touch stay separate
+ * parts of the assembly (a robot of separate objects keeps its parts).
+ */
+static void merge_coincident(GatheredMesh &gathered)
+{
+  const int n = gathered.positions.size();
+  CleanupStats &stats = gathered.cleanup;
+  stats.shells_before = count_shells(n, gathered.tris);
+  stats.shells_after = stats.shells_before;
+  gathered.source_offsets = gathered.object_offsets;
+  gathered.source_to_analysis.resize(n);
+  for (const int i : IndexRange(n)) {
+    gathered.source_to_analysis[i] = i;
+  }
+  if (n < 2) {
+    return;
+  }
+  /* Claimed vertex -> the vertex that claimed it (itself otherwise). */
+  Vector<int> rep(n);
+  for (const int i : IndexRange(n)) {
+    rep[i] = i;
+  }
+  int merged = 0;
+  for (int o = 0; o + 1 < gathered.object_offsets.size(); o++) {
+    const int first = gathered.object_offsets[o];
+    const int count = gathered.object_offsets[o + 1] - first;
+    if (count < 2) {
+      continue;
+    }
+    const Span<float3> points = gathered.positions.as_span().slice(first, count);
+    const KDTree<float3> tree(points);
+    Vector<int> order(count);
+    Vector<int> claimed(count, -1);
+    for (const int i : IndexRange(count)) {
+      order[i] = i;
+    }
+    merged += kdtree::calc_duplicates(tree, CLEANUP_MERGE_DISTANCE, order.as_span(), claimed);
+    for (const int i : IndexRange(count)) {
+      if (claimed[i] >= 0) {
+        rep[first + i] = first + claimed[i];
+      }
+    }
+  }
+  /* Triangles on the representatives; collapsed ones and exact copies dropped. */
+  Vector<int3> tris;
+  tris.reserve(gathered.tris.size());
+  for (const int3 &t : gathered.tris) {
+    const int3 g(rep[t[0]], rep[t[1]], rep[t[2]]);
+    if (g[0] == g[1] || g[1] == g[2] || g[0] == g[2]) {
+      stats.degenerate_triangles++;
+      continue;
+    }
+    tris.append(g);
+  }
+  /* Copies: sort the triangles by their sorted vertex triple, keep the first of each triple. */
+  {
+    Vector<int> order(tris.size());
+    Vector<int3> key(tris.size());
+    for (const int i : tris.index_range()) {
+      order[i] = i;
+      int3 k = tris[i];
+      if (k[0] > k[1]) {
+        std::swap(k[0], k[1]);
+      }
+      if (k[1] > k[2]) {
+        std::swap(k[1], k[2]);
+      }
+      if (k[0] > k[1]) {
+        std::swap(k[0], k[1]);
+      }
+      key[i] = k;
+    }
+    std::sort(order.begin(), order.end(), [&](const int a, const int b) {
+      const int3 &ka = key[a], &kb = key[b];
+      if (ka[0] != kb[0]) {
+        return ka[0] < kb[0];
+      }
+      if (ka[1] != kb[1]) {
+        return ka[1] < kb[1];
+      }
+      if (ka[2] != kb[2]) {
+        return ka[2] < kb[2];
+      }
+      return a < b;
+    });
+    Vector<bool> drop(tris.size(), false);
+    for (int k = 1; k < order.size(); k++) {
+      if (key[order[k]] == key[order[k - 1]]) {
+        drop[order[k]] = true;
+        stats.duplicate_triangles++;
+      }
+    }
+    if (stats.duplicate_triangles > 0) {
+      Vector<int3> kept;
+      kept.reserve(tris.size());
+      for (const int i : tris.index_range()) {
+        if (!drop[i]) {
+          kept.append(tris[i]);
+        }
+      }
+      tris = std::move(kept);
+    }
+  }
+  if (merged == 0 && stats.degenerate_triangles == 0 && stats.duplicate_triangles == 0) {
+    return;
+  }
+  stats.vertices_merged = merged;
+  /* Compact: the claimed vertices go, the others keep their order. */
+  Vector<int> new_index(n, -1);
+  Vector<float3> positions;
+  positions.reserve(n - merged);
+  Vector<int> offsets;
+  int object = 0;
+  for (const int i : IndexRange(n)) {
+    while (object < gathered.object_offsets.size() && gathered.object_offsets[object] <= i) {
+      offsets.append(positions.size());
+      object++;
+    }
+    if (rep[i] == i) {
+      new_index[i] = positions.size();
+      positions.append(gathered.positions[i]);
+    }
+  }
+  while (offsets.size() < gathered.object_offsets.size()) {
+    offsets.append(positions.size());
+  }
+  for (const int i : IndexRange(n)) {
+    gathered.source_to_analysis[i] = new_index[rep[i]];
+  }
+  for (int3 &t : tris) {
+    t = int3(new_index[t[0]], new_index[t[1]], new_index[t[2]]);
+  }
+  gathered.positions = std::move(positions);
+  gathered.tris = std::move(tris);
+  gathered.object_offsets = std::move(offsets);
+  stats.shells_after = count_shells(gathered.positions.size(), gathered.tris);
+}
+
 GatheredMesh gather_meshes(const Depsgraph &depsgraph,
                            const Span<Object *> objects,
                            const Object *reference)
@@ -294,6 +465,7 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph,
                                      float((p.z - centre_own.z) / frame.scale)));
     }
   }
+  merge_coincident(result);
   return result;
 }
 

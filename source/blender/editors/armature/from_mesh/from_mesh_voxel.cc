@@ -43,6 +43,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <bit>
 #include <cmath>
 #include <limits>
@@ -52,6 +53,7 @@
 #include "BLI_disjoint_set.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
+#include "BLI_set.hh"
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
@@ -323,6 +325,14 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
   }
   Vector<int3> pc;
   Vector<int64_t> pf;
+  /* BFA - a voxel is tested again only when one of its 26 neighbours was deleted since its last
+   * test (`dirty`, indexed like `tl.occ`): whether it is deletable depends on those 26 cells and
+   * nothing else, so the answer cannot have changed, and the result is the same skeleton, voxel
+   * for voxel. Every pass tested every voxel that was left, which for a body whose skeleton stays
+   * a surface (603000 voxels on a thinned quad wolf) was 13 s of the Blob run. Voxels of one
+   * parity class are never neighbours, so the flags of a class can be set in any order. */
+  Vector<uint8_t> dirty(tl.occ.size(), 0);
+  const NeighbourTables &nt = tables();
   int cursor = 0;
   for (int lvl = 1; lvl <= max_layer; lvl++) {
     if (progress && !progress(float(lvl) / float(max_layer))) {
@@ -331,6 +341,7 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
     while (cursor < order.size() && layer_of[order[cursor]] == lvl) {
       pc.append(tl.c[order[cursor]]);
       pf.append(tl.flat(tl.c[order[cursor]]));
+      dirty[pf.last()] = 1;
       cursor++;
     }
     while (true) {
@@ -340,22 +351,40 @@ static bool thin(Tiles &tl, Vector<int3> &r_skeleton, ProgressFn progress)
         classes[(p.x & 1) | ((p.y & 1) << 1) | ((p.z & 1) << 2)].append(i);
       }
       int removed = 0;
-      for (const Vector<int> &sel : classes) {
-        if (sel.is_empty()) {
-          continue;
-        }
-        Vector<uint8_t> dele(sel.size(), 0);
-        threading::parallel_for(sel.index_range(), 512, [&](const IndexRange range) {
+      for (const Vector<int> &members : classes) {
+        /* Asked when the class is its turn: a deletion of an earlier class of this pass has made
+         * its neighbours dirty, and they are tested in this pass as they always were. BFA - review
+         * 8: the flag is read and cleared inside the parallel loop (the members of a class are
+         * different cells, never neighbours) and the neighbours of the deleted voxels are marked
+         * in parallel. With a serial filter and serial marking Shape Blob on the test pig took
+         * 1.9 s instead of 1.1 s without the flags. */
+        Vector<uint8_t> dele(members.size(), 0);
+        threading::parallel_for(members.index_range(), 512, [&](const IndexRange range) {
           for (const int k : range) {
-            dele[k] = is_deletable(tl.pattern(pc[sel[k]]));
+            const int64_t f = pf[members[k]];
+            if (dirty[f]) {
+              dirty[f] = 0;
+              dele[k] = is_deletable(tl.pattern(pc[members[k]]));
+            }
           }
         });
-        for (const int k : sel.index_range()) {
+        Vector<int> deleted;
+        for (const int k : members.index_range()) {
           if (dele[k]) {
-            tl.occ[pf[sel[k]]] = 0;
-            removed++;
+            tl.occ[pf[members[k]]] = 0;
+            deleted.append(members[k]);
           }
         }
+        removed += int(deleted.size());
+        /* Two deleted voxels can share a neighbour, hence the atomic store (of the same value). */
+        threading::parallel_for(deleted.index_range(), 1024, [&](const IndexRange range) {
+          for (const int k : range) {
+            for (const int3 &offset : nt.offs) {
+              std::atomic_ref(dirty[tl.flat(pc[deleted[k]] + offset)])
+                  .store(1, std::memory_order_relaxed);
+            }
+          }
+        });
       }
       int out = 0;
       for (const int i : pc.index_range()) {
@@ -827,14 +856,17 @@ static Adjacency build_graph(Span<int3> sc)
 static Vector<Vector<int>> extract_chains(const Adjacency &adj, const Vector<bool> &alive)
 {
   Vector<Vector<int>> chains;
-  std::vector<std::pair<int, int>> seen_edge;
-  auto seen = [&](const int a, const int b) {
-    return std::binary_search(seen_edge.begin(), seen_edge.end(), std::pair<int, int>(a, b));
+  /* BFA - a hash set: the visited edges were a sorted vector that every new chain inserted into
+   * (a memmove of the whole tail), which is quadratic in the number of chains. The thinned
+   * centre line of a quad-modelled wolf, merged by the cleanup into closed shells, has 603000
+   * skeleton voxels and took 82 s here (of 98 s for the whole Blob run); the answer is the same
+   * set of visited edges, so the chains and the rig do not change. */
+  Set<uint64_t> seen_edge;
+  auto edge_key = [](const int a, const int b) {
+    return (uint64_t(uint32_t(a)) << 32) | uint32_t(b);
   };
-  auto add_seen = [&](const int a, const int b) {
-    const std::pair<int, int> e(a, b);
-    seen_edge.insert(std::lower_bound(seen_edge.begin(), seen_edge.end(), e), e);
-  };
+  auto seen = [&](const int a, const int b) { return seen_edge.contains(edge_key(a, b)); };
+  auto add_seen = [&](const int a, const int b) { seen_edge.add(edge_key(a, b)); };
   const int n = adj.size();
   for (int k = 0; k < n; k++) {
     if (!alive[k] || adj[k].size() == 2) {

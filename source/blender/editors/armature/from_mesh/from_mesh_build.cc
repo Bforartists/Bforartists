@@ -52,6 +52,11 @@ static GroupInfo group_info(const BoneGroup group)
       return {"Left", 4};
     case BoneGroup::Right:
       return {"Right", 1};
+    /* BFA - smart parts (#7373): the bones of a recognized hand have a collection of their own. */
+    case BoneGroup::LeftHand:
+      return {"Left Hand", 4};
+    case BoneGroup::RightHand:
+      return {"Right Hand", 1};
     case BoneGroup::Main:
       return {"Main", 2};
     case BoneGroup::Limbs:
@@ -91,7 +96,7 @@ Object *build_armature_object(Main &bmain,
   const float4x4 world_to_object = math::invert(object_to_world);
 
   /* Only the collections that get a bone, always in the order of #BoneGroup. */
-  std::array<BoneCollection *, 6> collections = {};
+  std::array<BoneCollection *, 8> collections = {};
   for (const int i : IndexRange(collections.size())) {
     const BoneGroup group = BoneGroup(i);
     if (std::any_of(
@@ -125,13 +130,22 @@ Object *build_armature_object(Main &bmain,
     }
     copy_v3_v3(ebone->head, head);
     copy_v3_v3(ebone->tail, tail);
-    ebone->roll = ED_armature_ebone_roll_to_vector(ebone, roll_axis(tail - head), false);
+    /* BFA - smart parts (#7373): a hand bone points its roll to the palm's normal, so that the
+     * fingers bend about one axis (the hint is in world space, the bone in object space). */
+    const float3 roll_to = math::length_squared(bone.roll_axis) > 0.0f ?
+                               math::transform_direction(world_to_object, bone.roll_axis) :
+                               roll_axis(tail - head);
+    ebone->roll = ED_armature_ebone_roll_to_vector(ebone, roll_to, false);
 
     ebone->rad_head = std::max(bone.radius_head, 1e-6f);
     ebone->rad_tail = std::max(bone.radius_tail, 1e-6f);
     /* Half of the mean thickness, so that the B-Bone display fits inside the shape. */
     ebone->xwidth = ebone->zwidth = std::max(0.25f * (bone.radius_head + bone.radius_tail), 1e-4f);
 
+    if (bone.no_deform) {
+      /* BFA - the root bone is a handle, not a part of the shape (see BoneSpec::no_deform). */
+      ebone->flag |= BONE_NO_DEFORM;
+    }
     ANIM_armature_bonecoll_assign_editbone(collections[int(bone.group)], ebone);
     if (params.use_bone_colors) {
       ebone->color.palette_index = group_info(bone.group).palette;

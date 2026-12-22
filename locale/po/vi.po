@@ -185218,16 +185218,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Đã hủy Khung Rối Từ Khung Lưới"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed on %d object(s); Smooth weights used there"
-msgstr "Trọng số tự động thất bại ở %d đối tượng; ở đó đã dùng trọng số làm mịn"
-
-# BFA - machine translated, please review
 msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "Không có khung rối từ Khung Rối Từ Khung Lưới trên các khung lưới đã chọn"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s"
-msgstr "Khung Rối Từ Khung Lưới: %d xương, %.1f giây. %s. %s"
 
 # BFA - machine translated, please review
 msgid "Built as separate rigid pieces"
@@ -185304,10 +185296,6 @@ msgid "Smooth weights were used for this heavy mesh"
 msgstr "Đã dùng trọng số mịn cho khung lưới nặng này"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh: %d bones, %.1f s. %s. %s. %s"
-msgstr "Khung Rối Từ Khung Lưới: %d xương, %.1f giây. %s. %s. %s"
-
-# BFA - machine translated, please review
 msgid "Built from the volume (Blob) because the center line found nothing"
 msgstr "Dựng từ thể tích (Blob) vì đường tâm không tìm thấy gì"
 
@@ -185322,3 +185310,83 @@ msgstr "Dựng thành các mảnh cứng riêng biệt vì không tìm thấy đ
 # BFA - machine translated, please review
 msgid "One bone along the longest direction because no center line was found"
 msgstr "Một xương dọc theo hướng dài nhất vì không tìm thấy đường tâm"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "Nhận Diện Các Phần"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
+msgstr "Nhận diện các phần như bàn tay và dựng chúng từ một mẫu đơn giản (lòng bàn tay, ngón tay và ngón cái). Phần không được nhận diện giữ kết quả đơn giản"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh: bones: %d, %.1f s. %s"
+msgstr "Khung Rối Từ Khung Lưới: xương: %d, %.1f giây. %s"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "Hình Dạng: Chi và Tấm"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "Hình Dạng: Khối"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "Hình Dạng: Các Mảnh Tách Rời"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "Nhận diện: một bàn tay (ngón tay: %d, ngón cái)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "Nhận diện: hai bàn tay (ngón tay: %d, ngón cái)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "Số bàn tay nhận diện: %d (ngón tay: %d, ngón cái)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "Nhận diện: một bàn tay dạng găng (ngón cái)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "Nhận diện: hai bàn tay dạng găng (ngón cái)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "Số bàn tay dạng găng nhận diện: %d (ngón cái)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "Số mảnh rời đã gộp: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "Số phần rời nhỏ đi theo thân: %d"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the volume (Blob)"
+msgstr "Không tìm thấy mảnh tách rời, đã tạo từ thể tích (Khối)"
+
+# BFA - machine translated, please review
+msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
+msgstr "Không tìm thấy mảnh tách rời, đã tạo từ đường trung tâm (Chi và Tấm)"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to separate rigid pieces"
+msgstr "Các tùy chọn đã đổi không áp dụng cho các mảnh cứng tách rời"
+
+# BFA - machine translated, please review
+msgid "Changed options do not apply to a recognized hand"
+msgstr "Các tùy chọn đã đổi không áp dụng cho bàn tay đã nhận diện"
+
+# BFA - machine translated, please review
+msgid "No clearly different rig was found for this Variation, the closest one is shown"
+msgstr "Không tìm thấy bộ rig khác biệt rõ rệt cho Biến Thể này, đang hiển thị bộ gần nhất"
+
+# BFA - machine translated, please review
+msgid "Automatic weights failed, Smooth used (objects: %d)"
+msgstr "Trọng số tự động thất bại, đã dùng Làm Mịn (số đối tượng: %d)"

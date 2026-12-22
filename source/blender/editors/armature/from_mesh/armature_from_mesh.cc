@@ -57,6 +57,7 @@
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
 #include "BKE_main.hh"
+#include "BKE_mesh.h"
 #include "BKE_mesh.hh"
 #include "BKE_modifier.hh"
 #include "BKE_object.hh"
@@ -89,6 +90,8 @@
 #include "ED_armature.hh"
 #include "ED_object.hh"
 #include "ED_screen.hh"
+
+#include "../meshlaplacian.h"
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
@@ -129,6 +132,14 @@ constexpr float ARMATURE_SHARE = 0.91f;
  * with Esc and takes many minutes on a mesh this heavy.
  */
 constexpr int HEAVY_MESH_TRIANGLES = 1000000;
+
+/**
+ * BFA - cleanup (#7373): the summary line mentions the cleanup only when it mattered: this many
+ * surface pieces became one by the merge of split seams, or this many small loose shells (eyes,
+ * buttons, ...) follow the body. A single eye or one split vertex is not worth a sentence.
+ */
+constexpr int CLEANUP_NOTE_MIN_PATCHES = 2;
+constexpr int CLEANUP_NOTE_MIN_PARTS = 3;
 
 /** Detail values of the preset row (Low, Medium, High). */
 constexpr float DETAIL_LOW = 0.3f, DETAIL_MEDIUM = 0.6f, DETAIL_HIGH = 0.9f;
@@ -292,9 +303,25 @@ static void write_weights(Object &ob, Span<BoneSpec> bones, const VertexWeights 
   for (const int b : bones.index_range()) {
     group_of_bone[b] = BKE_id_defgroup_name_index(&mesh.id, bones[b].name);
   }
+  /* BFA - review 9: only the bone groups are rewritten. Clearing the whole vertex wiped the user's
+   * own groups (masks, cloth pins, locked groups) with Smooth, Rigid, Separate Pieces and every
+   * failed Automatic run: Keep (0.7 everywhere) lost on 8,313 of 20,569 vertices of
+   * `qt_adventurer`, also after Remove. */
+  const int groups_num = BLI_listbase_count(BKE_object_defgroup_list(&ob));
+  Array<bool> is_bone_group(groups_num, false);
+  for (const int g : group_of_bone) {
+    if (g >= 0 && g < groups_num) {
+      is_bone_group[g] = true;
+    }
+  }
   MutableSpan<MDeformVert> dverts = mesh.deform_verts_for_write();
   for (const int i : IndexRange(mesh.verts_num)) {
-    BKE_defvert_clear(&dverts[i]);
+    MDeformVert &dv = dverts[i];
+    for (int k = dv.totweight - 1; k >= 0; k--) {
+      if (dv.dw[k].def_nr < groups_num && is_bone_group[dv.dw[k].def_nr]) {
+        BKE_defvert_remove_group(&dv, &dv.dw[k]);
+      }
+    }
     for (int k = 0; k < MAX_INFLUENCES; k++) {
       const int b = weights.bone[i][k];
       if (b >= 0 && group_of_bone[b] >= 0 && weights.weight[i][k] > 0.0f) {
@@ -354,6 +381,150 @@ static Vector<int> original_vertex_shells(const Object &ob)
     tris.append(int3(corner_verts[t.x], corner_verts[t.y], corner_verts[t.z]));
   }
   return vertex_shells({world, tris});
+}
+
+/**
+ * BFA - Automatic weights on the merged copy of one object (#7373). Bone heat needs a surface
+ * without split seams: on a game model whose faces are cut apart along the UV seams every seam
+ * is a wall the heat cannot cross, the solver fails and the object got Smooth weights (95 of 281
+ * test units). The analysis already holds the merged copy, so the heat runs on a temporary mesh
+ * made from it, and every vertex of the user's mesh takes the weights of the merged vertex it
+ * became. Nothing of the scene is touched but the vertex groups of \a mesh_ob, which must exist
+ * (parenting with empty groups). The temporary mesh and object are not in Main and are freed here.
+ *
+ * Only for an object the merge changed (fewer merged vertices than original ones): a mesh
+ * without split vertices keeps the call of Blender's own parenting, bit for bit.
+ * Returns false when the solver failed or a vertex got no weight; the caller undoes the parenting
+ * and goes on.
+ */
+static bool merged_heat_weights(Object &mesh_ob,
+                                const GatheredMesh &gathered,
+                                const int object_index,
+                                const RigResult &rig)
+{
+  Mesh &mesh = *id_cast<Mesh *>(mesh_ob.data);
+  const int source_first = gathered.source_offsets[object_index];
+  const int analysis_first = gathered.object_offsets[object_index];
+  const int merged_num = gathered.object_offsets[object_index + 1] - analysis_first;
+
+  /* The first original vertex of every merged vertex gives its position (exact, no frame round
+   * trip). */
+  Array<int> first_original(merged_num, -1);
+  for (const int i : IndexRange(mesh.verts_num)) {
+    int &slot = first_original[gathered.source_to_analysis[source_first + i] - analysis_first];
+    if (slot < 0) {
+      slot = i;
+    }
+  }
+  /* The triangles of this object, in the numbering of the merged vertices. */
+  Vector<int3> tris;
+  for (const int3 &t : gathered.tris) {
+    if (t.x >= analysis_first && t.x < analysis_first + merged_num) {
+      tris.append(t - int3(analysis_first));
+    }
+  }
+  if (tris.is_empty() || first_original.as_span().contains(-1)) {
+    return false;
+  }
+
+  Mesh *temp_mesh = BKE_mesh_new_nomain(merged_num, 0, tris.size(), tris.size() * 3);
+  {
+    MutableSpan<float3> positions = temp_mesh->vert_positions_for_write();
+    const Span<float3> original = mesh.vert_positions();
+    for (const int i : IndexRange(merged_num)) {
+      positions[i] = original[first_original[i]];
+    }
+    MutableSpan<int> face_offsets = temp_mesh->face_offsets_for_write();
+    MutableSpan<int> corner_verts = temp_mesh->corner_verts_for_write();
+    for (const int f : tris.index_range()) {
+      face_offsets[f] = 3 * f;
+      for (int k = 0; k < 3; k++) {
+        corner_verts[3 * f + k] = tris[f][k];
+      }
+    }
+  }
+  BKE_defgroup_copy_list(&temp_mesh->vertex_group_names, &mesh.vertex_group_names);
+  Object *temp_ob = BKE_id_new_nomain<Object>("AfmHeat");
+  temp_ob->type = OB_MESH;
+  temp_ob->data = &temp_mesh->id;
+
+  /* The deform bones in the order of the rig, with their groups, and the world positions. */
+  Vector<bDeformGroup *> groups;
+  Vector<float3> roots, tips;
+  for (const BoneSpec &bone : rig.bones) {
+    if (bone.no_deform) {
+      continue;
+    }
+    bDeformGroup *group = BKE_object_defgroup_find_name(temp_ob, bone.name);
+    if (group == nullptr) {
+      continue;
+    }
+    groups.append(group);
+    roots.append(bone.head);
+    tips.append(bone.tail);
+  }
+  Array<float3> verts(merged_num);
+  const float4x4 object_to_world = mesh_ob.object_to_world();
+  for (const int i : IndexRange(merged_num)) {
+    verts[i] = math::transform_point(object_to_world, temp_mesh->vert_positions()[i]);
+  }
+  Array<bool> selected(groups.size(), true);
+  bool ok = !groups.is_empty() && BKE_object_defgroup_data_create(&temp_mesh->id) != nullptr;
+  if (ok) {
+    const char *error = nullptr;
+    heat_bone_weighting(temp_ob,
+                        temp_mesh,
+                        reinterpret_cast<float (*)[3]>(verts.data()),
+                        int(groups.size()),
+                        groups.data(),
+                        nullptr,
+                        reinterpret_cast<float (*)[3]>(roots.data()),
+                        reinterpret_cast<float (*)[3]>(tips.data()),
+                        selected.data(),
+                        &error);
+    ok = error == nullptr;
+  }
+  if (ok) {
+    /* Every merged vertex needs a weight of a bone group, else the object falls back. */
+    const Span<MDeformVert> solved = temp_mesh->deform_verts();
+    ok = solved.size() == merged_num;
+    for (const int i : IndexRange(ok ? merged_num : 0)) {
+      float sum = 0.0f;
+      for (int k = 0; k < solved[i].totweight; k++) {
+        sum += solved[i].dw[k].weight;
+      }
+      ok &= sum > 1e-6f;
+    }
+  }
+  if (ok) {
+    /* BFA - review 8: only the groups of the deform bones are written, as Blender's own parenting
+     * does. Copying the whole vertex wiped the weights of the user's own groups (a mask, the pin
+     * group of a cloth, locked groups) on every object that took this path, and Remove could not
+     * bring them back. The group lists are copies, so an index means the same group in both. */
+    Vector<int> bone_group_indices;
+    for (bDeformGroup *group : groups) {
+      bone_group_indices.append(BLI_findindex(&temp_mesh->vertex_group_names, group));
+    }
+    MutableSpan<MDeformVert> dverts = mesh.deform_verts_for_write();
+    const Span<MDeformVert> solved = temp_mesh->deform_verts();
+    for (const int i : IndexRange(mesh.verts_num)) {
+      MDeformVert &dvert = dverts[i];
+      for (const int index : bone_group_indices) {
+        if (MDeformWeight *weight = BKE_defvert_find_index(&dvert, index)) {
+          BKE_defvert_remove_group(&dvert, weight);
+        }
+      }
+      const MDeformVert &source =
+          solved[gathered.source_to_analysis[source_first + i] - analysis_first];
+      for (int k = 0; k < source.totweight; k++) {
+        BKE_defvert_ensure_index(&dvert, source.dw[k].def_nr)->weight = source.dw[k].weight;
+      }
+    }
+    DEG_id_tag_update(&mesh.id, ID_RECALC_GEOMETRY);
+  }
+  BKE_id_free(nullptr, temp_ob);
+  BKE_id_free(nullptr, temp_mesh);
+  return ok;
 }
 
 /**
@@ -515,6 +686,146 @@ static Collection *first_collection_of(Scene *scene, const Object *ob)
   return found ? found : scene->master_collection;
 }
 
+/**
+ * BFA - smart parts (#7373): what was recognized, one translated sentence per group of equal
+ * hands. Whole sentences for one hand, two hands and more, so every language can word each of
+ * them. A count never stands in front of a noun ("Recognized hands: 3", "fingers: 4"): Blender's
+ * translations have no plural forms, and Slavic languages change the noun with the number (review
+ * 7). Nothing when nothing was recognized.
+ */
+static Vector<std::string> summary_parts_text(const RigResult &rig)
+{
+  Vector<std::string> out;
+  for (const RecognizedHand &h : rig.hands) {
+    char line[160];
+    if (h.mitten) {
+      if (h.count == 1) {
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: one mitten hand (thumb)"));
+      }
+      else if (h.count == 2) {
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: two mitten hands (thumb)"));
+      }
+      else {
+        BLI_snprintf_utf8(
+            line, sizeof(line), RPT_("Recognized mitten hands: %d (thumb)"), h.count);
+      }
+    }
+    else if (h.count == 1) {
+      BLI_snprintf_utf8(
+          line, sizeof(line), RPT_("Recognized: one hand (fingers: %d, thumb)"), h.fingers);
+    }
+    else if (h.count == 2) {
+      BLI_snprintf_utf8(
+          line, sizeof(line), RPT_("Recognized: two hands (fingers: %d, thumb)"), h.fingers);
+    }
+    else {
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("Recognized hands: %d (fingers: %d, thumb)"),
+                        h.count,
+                        h.fingers);
+    }
+    out.append(line);
+  }
+  return out;
+}
+
+/** True when the property has a value other than its default (the user changed it). */
+static bool option_changed(PointerRNA *ptr, const char *name)
+{
+  PropertyRNA *prop = RNA_struct_find_property(ptr, name);
+  switch (RNA_property_type(prop)) {
+    case PROP_FLOAT:
+      return RNA_property_float_get(ptr, prop) != RNA_property_float_get_default(ptr, prop);
+    case PROP_INT:
+      return RNA_property_int_get(ptr, prop) != RNA_property_int_get_default(ptr, prop);
+    case PROP_ENUM:
+      return RNA_property_enum_get(ptr, prop) != RNA_property_enum_get_default(ptr, prop);
+    case PROP_BOOLEAN:
+      return RNA_property_boolean_get(ptr, prop) != RNA_property_boolean_get_default(ptr, prop);
+    default:
+      return false;
+  }
+}
+
+/**
+ * BFA - options that could not take effect, said in the summary line (#7373): a changed option
+ * that does nothing looked like a redo panel that does not rebuild. Separate rigid pieces are one
+ * bone per part, so the options of the centre line rules do not reach them; and a Variation number
+ * that found no clearly different rig shows the closest one.
+ */
+static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult &rig)
+{
+  Vector<std::string> out;
+  if (rig.method == "PIECES" &&
+      (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
+       option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
+       option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
+  {
+    out.append(RPT_("Changed options do not apply to separate rigid pieces"));
+  }
+  else {
+    for (const NamedValue &v : rig.info) {
+      if (STREQ(v.name, "variation_note_best") || STREQ(v.name, "variation_note_nearest")) {
+        out.append(
+            RPT_("No clearly different rig was found for this Variation, the closest one is "
+                 "shown"));
+        break;
+      }
+    }
+  }
+  /* BFA - review 7: a hand that was recognized as the whole selection is built from the template
+   * (a forearm and the fingers at their fixed places), so the options of the center line rules
+   * never reach it and changing them looked like a redo panel that does nothing. */
+  bool lone_hand = false;
+  for (const RecognizedHand &hand : rig.hands) {
+    lone_hand |= hand.separate;
+  }
+  if (lone_hand && (option_changed(ptr, "straighten") || option_changed(ptr, "spacing") ||
+                    option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
+                    option_changed(ptr, "bone_length")))
+  {
+    out.append(RPT_("Changed options do not apply to a recognized hand"));
+  }
+  return out;
+}
+
+/**
+ * BFA - cleanup (#7373): what the cleanup did, in plain words, and only when it mattered: at least
+ * #CLEANUP_NOTE_MIN_PATCHES separate surface pieces became one by the merge, or at least
+ * #CLEANUP_NOTE_MIN_PARTS small loose shells follow the body.
+ */
+static Vector<std::string> summary_cleanup_text(const CleanupStats &cleanup, const RigResult &rig)
+{
+  Vector<std::string> out;
+  char line[160];
+  const int patches = cleanup.shells_before - cleanup.shells_after;
+  if (patches >= CLEANUP_NOTE_MIN_PATCHES) {
+    char count[BLI_STR_FORMAT_INT32_GROUPED_SIZE];
+    BLI_str_format_int_grouped(count, patches);
+    BLI_snprintf_utf8(line, sizeof(line), RPT_("Loose patches merged: %s"), count);
+    out.append(line);
+  }
+  if (rig.set_aside.size() >= CLEANUP_NOTE_MIN_PARTS) {
+    BLI_snprintf_utf8(line,
+                      sizeof(line),
+                      RPT_("Small loose parts that follow the body: %d"),
+                      int(rig.set_aside.size()));
+    out.append(line);
+  }
+  return out;
+}
+
+/**
+ * BFA - review 7: the status bar banner is at most 800 pixels wide (#REPORT_BANNER_MAX_WIDTH), the
+ * review measured about 120 characters of a long line at a window width of 1600 pixels and the
+ * middle was cut. The line that stays there is kept to this many characters (the longest line of
+ * the 281 test units is 118) and to #SUMMARY_LINE_MAX_NOTES notes; what does not fit is in the
+ * Info editor.
+ */
+constexpr int SUMMARY_LINE_MAX_CHARS = 118;
+constexpr int SUMMARY_LINE_MAX_NOTES = 2;
+
 /** The method that ran, in the words of the Shape option. */
 static std::string summary_method_text(const RigResult &rig)
 {
@@ -530,6 +841,13 @@ static std::string summary_method_text(const RigResult &rig)
       return RPT_("Built as separate rigid pieces because no center line was found");
     case FallbackKind::SingleBone:
       return RPT_("One bone along the longest direction because no center line was found");
+    case FallbackKind::NoPieces:
+      /* BFA - Separate Pieces was chosen on a selection without separate parts. */
+      return rig.method == "BLOB" ?
+                 RPT_("No separate pieces found, built from the volume (Blob)") :
+                 RPT_(
+                     "No separate pieces found, built from the center line "
+                     "(Limbs and Sheets)");
     case FallbackKind::None:
       break;
   }
@@ -640,6 +958,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   options.spacing = Spacing(RNA_enum_get(op->ptr, "spacing"));
   options.root = RootMode(RNA_enum_get(op->ptr, "root"));
   options.symmetry = RNA_boolean_get(op->ptr, "symmetry");
+  /* BFA - smart parts (#7373): on by default, off gives the rig the tool made before. */
+  options.recognize_parts = RNA_boolean_get(op->ptr, "recognize_parts");
   options.variation = RNA_int_get(op->ptr, "variation");
   const WeightMode weight_mode = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
@@ -688,7 +1008,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   const GatheredMesh gathered = gather_meshes(*depsgraph, meshes, reference);
   if (gathered.tris.is_empty()) {
-    BKE_report(op->reports, RPT_ERROR, RPT_("The selected meshes have no faces"));
+    /* BFA - cleanup (#7373): faces that all collapsed in the merge (every vertex on one point) are
+     * still faces: the refusal is the one that mesh got before the merge existed. */
+    BKE_report(op->reports,
+               RPT_ERROR,
+               gathered.cleanup.degenerate_triangles > 0 ?
+                   RPT_("No center line found in the selected meshes") :
+                   RPT_("The selected meshes have no faces"));
     return cancel();
   }
 
@@ -705,6 +1031,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.mesh = {gathered.positions, gathered.tris};
   input.object_offsets = gathered.object_offsets;
   input.object_names = names;
+  input.patches_merged = gathered.cleanup.shells_before - gathered.cleanup.shells_after;
   const float3x3 reference_rotation = object_rotation(reference->object_to_world());
   input.single_object = meshes.size() == 1;
   if (input.single_object) {
@@ -811,7 +1138,44 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   /* Weights. */
   cursor.update(ARMATURE_SHARE);
-  const Vector<WeightBone> capsules = weight_bones(rig.bones);
+  /* BFA - the root bone never deforms: the own weights see only the deform bones, and their
+   * results are turned back into indices of the whole bone list. */
+  const Vector<WeightBone> all_capsules = weight_bones(rig.bones);
+  Vector<WeightBone> capsules;
+  Vector<int> deform_ids;
+  for (const int i : rig.bones.index_range()) {
+    if (!rig.bones[i].no_deform) {
+      capsules.append(all_capsules[i]);
+      deform_ids.append(i);
+    }
+  }
+  auto to_all_bones = [&](VertexWeights w) {
+    for (int4 &b : w.bone) {
+      for (int k = 0; k < 4; k++) {
+        b[k] = b[k] >= 0 ? deform_ids[b[k]] : -1;
+      }
+    }
+    return w;
+  };
+  /* BFA - cleanup: Rigid weights follow the shells of the merged copy, so a seam split of the
+   * original mesh does not send the two sides of a seam to different bones. Computed once, when
+   * needed; a mesh the modifiers changed in vertex count has no map and uses its own shells. */
+  Vector<int> analysis_shell;
+  auto merged_vertex_shells = [&](const Object &ob, const int object_index) {
+    const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
+    const int first = gathered.source_offsets[object_index];
+    if (gathered.source_offsets[object_index + 1] - first != mesh.verts_num) {
+      return original_vertex_shells(ob);
+    }
+    if (analysis_shell.is_empty()) {
+      analysis_shell = vertex_shells({gathered.positions, gathered.tris});
+    }
+    Vector<int> out(mesh.verts_num);
+    for (const int i : IndexRange(mesh.verts_num)) {
+      out[i] = analysis_shell[gathered.source_to_analysis[first + i]];
+    }
+    return out;
+  };
   int fell_back = 0;
   bool heavy_used = false;
   for (const int object_index : meshes.index_range()) {
@@ -829,19 +1193,42 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
        * mesh has another vertex count than the evaluated one (a modifier that changes it), the
        * object falls back to rigid weights by the nearest bone. */
       parent_with_empty_groups(C, op, scene, mesh_ob, armature);
-      const int first = gathered.object_offsets[object_index];
-      const int n_eval = gathered.object_offsets[object_index + 1] - first;
+      /* BFA - cleanup: the bone list belongs to the merged analysis copy; every original vertex
+       * takes the bone of the vertex it was merged into. */
+      const int first = gathered.source_offsets[object_index];
+      const int n_eval = gathered.source_offsets[object_index + 1] - first;
       VertexWeights w;
       if (n_eval == mesh.verts_num && !rig.vertex_bone.is_empty()) {
         w.bone = Array<int4>(mesh.verts_num, int4(-1));
         w.weight = Array<float4>(mesh.verts_num, float4(0.0f));
+        /* BFA - a part that Max Bones took away hands its vertices to its parent; when that is
+         * the root (it does not deform, it has no vertex group) they would stay without weights
+         * (found by the review 7 fuzz run: 112 vertices of a creature at Max Bones 8). Such
+         * vertices take the nearest deform bone. */
+        Vector<int> orphans;
         for (const int i : IndexRange(mesh.verts_num)) {
-          w.bone[i][0] = rig.vertex_bone[first + i];
+          const int b = rig.vertex_bone[gathered.source_to_analysis[first + i]];
+          w.bone[i][0] = b;
           w.weight[i][0] = 1.0f;
+          if ((b < 0 || rig.bones[b].no_deform) && !capsules.is_empty()) {
+            orphans.append(i);
+          }
+        }
+        if (!orphans.is_empty()) {
+          const Array<float3> world = world_vertices(*mesh_ob);
+          Array<float3> points(orphans.size());
+          for (const int k : orphans.index_range()) {
+            points[k] = world[orphans[k]];
+          }
+          const Array<int> nearest = nearest_bones(points, capsules);
+          for (const int k : orphans.index_range()) {
+            w.bone[orphans[k]][0] = deform_ids[nearest[k]];
+          }
         }
       }
       else {
-        w = rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob));
+        w = to_all_bones(
+            rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob)));
       }
       write_weights(*mesh_ob, rig.bones, w);
       done = true;
@@ -851,37 +1238,54 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       heavy_used = true;
     }
     else if (weight_mode == WeightMode::Auto) {
-      parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE_AUTO);
-      if (mesh_ob->parent == armature && all_vertices_weighted(*mesh_ob, rig.bones)) {
-        normalize_bone_weights(*mesh_ob, rig.bones);
-        done = true;
+      /* BFA - an object the merge changed gets the heat of its merged copy first (see
+       * #merged_heat_weights); when that fails Blender's own call runs as before. */
+      const int source_first = gathered.source_offsets[object_index];
+      const bool has_map = gathered.source_offsets[object_index + 1] - source_first ==
+                           mesh.verts_num;
+      const int merged_num = gathered.object_offsets[object_index + 1] -
+                             gathered.object_offsets[object_index];
+      if (has_map && merged_num < mesh.verts_num) {
+        parent_with_empty_groups(C, op, scene, mesh_ob, armature);
+        if (mesh_ob->parent == armature &&
+            merged_heat_weights(*mesh_ob, gathered, object_index, rig))
+        {
+          normalize_bone_weights(*mesh_ob, rig.bones);
+          done = true;
+        }
+        else {
+          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
+        }
       }
-      else {
-        undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
-        fell_back++;
+      if (!done) {
+        parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE_AUTO);
+        if (mesh_ob->parent == armature && all_vertices_weighted(*mesh_ob, rig.bones)) {
+          normalize_bone_weights(*mesh_ob, rig.bones);
+          done = true;
+        }
+        else {
+          undo_parenting(bmain, scene, mesh_ob, armature, rig.bones);
+          fell_back++;
+        }
       }
     }
     if (!done) {
       parent_with_empty_groups(C, op, scene, mesh_ob, armature);
       if (weight_mode == WeightMode::Rigid) {
-        write_weights(
-            *mesh_ob,
-            rig.bones,
-            rigid_weights(world_vertices(*mesh_ob), capsules, original_vertex_shells(*mesh_ob)));
+        write_weights(*mesh_ob,
+                      rig.bones,
+                      to_all_bones(rigid_weights(world_vertices(*mesh_ob),
+                                                 capsules,
+                                                 merged_vertex_shells(*mesh_ob, object_index))));
       }
       else {
-        write_weights(
-            *mesh_ob, rig.bones, smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f));
+        write_weights(*mesh_ob,
+                      rig.bones,
+                      to_all_bones(smooth_weights(world_vertices(*mesh_ob), capsules, 1.2f)));
       }
     }
     remove_unused_bone_groups(*mesh_ob, rig.bones);
     put_armature_modifier_first(op, mesh_ob, armature);
-  }
-  if (fell_back > 0) {
-    BKE_reportf(op->reports,
-                RPT_WARNING,
-                RPT_("Automatic weights failed on %d object(s); Smooth weights used there"),
-                fell_back);
   }
   cursor.update(1.0f);
 
@@ -904,31 +1308,82 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - the summary goes to the window manager's report list (status bar) and not to the
    * operator's: the window manager logs every finished operator's reports to the console, which
    * flooded it with one line per redo panel change. The banner shows it in the status bar. */
-  /* The summary also names the method that ran, in the words of the Shape option, so a result
-   * such as one stiff bone per part explains itself and the user knows which option to change. The
-   * parts are translated one by one and put together here, so every language gets the whole line.
-   */
+  /* BFA - review 7: the summary was one line of up to 310 characters, and the status bar showed
+   * about 120 of them and cut the middle (the method, the symmetry and most notes were never
+   * readable). Now every fact is a line of its own in the Info editor, and the line that stays in
+   * the status bar (the last report) is short: bones, seconds, the method, and the one or two most
+   * important notes that still fit (see #SUMMARY_LINE_MAX_CHARS). Every sentence is translated as
+   * a whole. */
   const std::string built_as = summary_method_text(rig);
   const std::string symmetry = summary_symmetry_text(rig);
+  const Vector<std::string> cleanup_notes = summary_cleanup_text(gathered.cleanup, rig);
+  const Vector<std::string> parts_notes = summary_parts_text(rig);
+  const Vector<std::string> option_notes = summary_option_text(op->ptr, rig);
+  Vector<std::string> weight_notes;
+  if (fell_back > 0) {
+    /* BFA - the automatic weights failed (a mesh with parts the bone heat solver cannot reach): it
+     * was a warning of the operator that the redo panel never showed, now a sentence of the
+     * summary. */
+    char failed[192];
+    BLI_snprintf_utf8(failed,
+                      sizeof(failed),
+                      RPT_("Automatic weights failed, Smooth used (objects: %d)"),
+                      fell_back);
+    weight_notes.append(failed);
+  }
   if (heavy_used) {
-    BKE_reportf(CTX_wm_reports(C),
-                RPT_INFO,
-                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s. %s"),
-                int(rig.bones.size()),
-                now_seconds() - t_start,
-                built_as.c_str(),
-                symmetry.c_str(),
-                RPT_("Smooth weights were used for this heavy mesh"));
+    weight_notes.append(RPT_("Smooth weights were used for this heavy mesh"));
   }
-  else {
-    BKE_reportf(CTX_wm_reports(C),
-                RPT_INFO,
-                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s"),
-                int(rig.bones.size()),
-                now_seconds() - t_start,
-                built_as.c_str(),
-                symmetry.c_str());
+
+  ReportList *reports = CTX_wm_reports(C);
+  /* The Info editor has all of it, the facts first. */
+  BKE_report(reports, RPT_INFO, built_as.c_str());
+  BKE_report(reports, RPT_INFO, symmetry.c_str());
+  const Vector<std::string> *info_groups[] = {
+      &cleanup_notes, &parts_notes, &option_notes, &weight_notes};
+  for (const Vector<std::string> *group : info_groups) {
+    for (const std::string &note : *group) {
+      BKE_report(reports, RPT_INFO, note.c_str());
+    }
   }
+
+  /* The status bar line. A rig built another way than asked says so in a sentence that names the
+   * method itself, otherwise the short method name is used. Notes in the order of importance: what
+   * explains a change that had no effect (options), what was recognized, the weights fallback,
+   * nothing of the housekeeping (merged patches, small parts, symmetry). */
+  const bool fallback = rig.fallback != FallbackKind::None;
+  const char *shape_name = rig.method == "PIECES" ? RPT_("Shape: Separate Pieces") :
+                           rig.method == "BLOB"   ? RPT_("Shape: Blob") :
+                                                    RPT_("Shape: Limbs and Sheets");
+  char head[512];
+  BLI_snprintf_utf8(head,
+                    sizeof(head),
+                    RPT_("Armature from Mesh: bones: %d, %.1f s. %s"),
+                    int(rig.bones.size()),
+                    now_seconds() - t_start,
+                    fallback ? built_as.c_str() : shape_name);
+  std::string summary = head;
+  Vector<const std::string *> important;
+  /* The notes of options that did nothing come first: the user has just changed something and sees
+   * no change, which is the one thing the line must explain. They exist only then. */
+  const Vector<std::string> *important_groups[] = {&option_notes, &parts_notes, &weight_notes};
+  for (const Vector<std::string> *group : important_groups) {
+    for (const std::string &note : *group) {
+      important.append(&note);
+    }
+  }
+  int notes_shown = 0;
+  for (const std::string *note : important) {
+    if (notes_shown >= SUMMARY_LINE_MAX_NOTES ||
+        BLI_strlen_utf8(summary.c_str()) + 2 + BLI_strlen_utf8(note->c_str()) >
+            SUMMARY_LINE_MAX_CHARS)
+    {
+      continue;
+    }
+    summary += ". " + *note;
+    notes_shown++;
+  }
+  BKE_report(reports, RPT_INFO, summary.c_str());
   WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;
 }
@@ -1036,6 +1491,8 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   layout.prop(ptr, "weights", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(false);
   layout.prop(ptr, "symmetry", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  /* BFA - smart parts (#7373): checkbox before its label, like the others. */
+  layout.prop(ptr, "recognize_parts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.prop(ptr, "bone_colors", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(true);
   layout.prop(ptr, "display_type", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -1416,6 +1873,14 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .description(
           "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane "
           "is found from the shape (the object's own X axis or world X)")
+      .default_value(true);
+  /* BFA - smart parts (#7373), stage 1. The wording also fits the parts that follow (feet, heads,
+   * wings), so the property keeps its name when they are added. */
+  srna.add_bool("recognize_parts")
+      .label("Recognize Parts")
+      .description(
+          "Recognize parts such as hands and build them from a simple template (palm, fingers and "
+          "thumb). What is not recognized keeps the plain result")
       .default_value(true);
   srna.add_bool("bone_colors")
       .label("Bone Colors")

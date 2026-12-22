@@ -1964,19 +1964,12 @@ PieceBones make_bones(const Vector<Chain> &chains,
     for (int k = 0; k < nb; k++) {
       char num[16];
       std::string name;
-      if (ci == 0 && !root_stub) {
-        if (k == 0) {
-          name = prefix + "root";
-        }
-        else {
-          std::snprintf(num, sizeof(num), ".%03d", k);
-          name = ch.name + num;
-        }
-      }
-      else {
-        std::snprintf(num, sizeof(num), ".%03d", k + 1);
-        name = ch.name + num + (ch.side ? std::string(".") + ch.side : std::string());
-      }
+      /* BFA - the first bone of the main chain used to be called "root" when the rig had no stub.
+       * Every rig now gets a root bone of its own that carries no part of the shape (see
+       * #ensure_root_bone in the pipeline), so the body bones are always named after their chain.
+       */
+      std::snprintf(num, sizeof(num), ".%03d", k + 1);
+      name = ch.name + num + (ch.side ? std::string(".") + ch.side : std::string());
       if (ci == 0 && k == nb - 1 && ch.head_last) {
         name = prefix + "head";
       }

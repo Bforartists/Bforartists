@@ -1,0 +1,65 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh, smart parts (#7373), stage 1: hands. See `from_mesh_parts.cc` for the
+ * idea. Plain data in and out, like every other file of this folder.
+ */
+
+#pragma once
+
+#include <optional>
+#include <string>
+
+#include "from_mesh_rig.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+/** What the analysis knows about the piece whose bones are looked at. */
+struct PartsContext {
+  /** The mesh in the frame of the bones (the mirror frame of a symmetric rig). */
+  Span<float3> positions;
+  Span<int3> tris;
+  /** Box diagonal of the whole mesh. */
+  float diagonal = 1.0f;
+  /** Height of the lowest point of the shape: a limb that reaches it is a leg. */
+  std::optional<float> ground;
+  /** Symmetric rig: the mirror plane is `x = x0` in this frame, `.L` and `.R` chains are twins. */
+  bool symmetric = false;
+  float x0 = 0.0f;
+  /** Detail of the operator (the template depth follows it, see #hand_depth). */
+  float detail = 0.6f;
+  int piece_index = 0;
+  /** The rig has several pieces: a lone hand mesh is only looked for in a single piece. */
+  bool multi = false;
+  /** The prefix of the bone names of this piece ("" for a single piece). */
+  std::string prefix;
+};
+
+/** How many bones a finger gets: Low = mitten (no fingers), Medium = 2, High = 3 plus palm bones.
+ */
+enum class HandDepth : int { Mitten = 0, Medium = 1, High = 2 };
+
+/** Detail thresholds between the presets Low 0.3, Medium 0.6 and High 0.9. */
+constexpr float HAND_DEPTH_MEDIUM_FROM = 0.45f;
+constexpr float HAND_DEPTH_HIGH_FROM = 0.75f;
+
+HandDepth hand_depth(float detail);
+
+/**
+ * Look for hands in the bones of one piece and replace the bones beyond the wrist by a hand
+ * template. `chains` are the chains the bones were made from (roles are set on a symmetric rig).
+ * Bones of the arm chain beyond the wrist and every chain hanging on it are taken away; the arm
+ * ends at the wrist. Nothing changes when no hand is recognized. Appends one entry to `report`
+ * per recognized group of hands.
+ */
+void recognize_hands(const PartsContext &ctx,
+                     const Vector<Chain> &chains,
+                     PieceBones &pb,
+                     JointIds &joints,
+                     Vector<RecognizedHand> &report);
+
+}  // namespace blender::ed::armature::from_mesh

@@ -62,6 +62,11 @@ struct RigOptions {
   bool symmetry = true;
   int variation = 0;
   bool palm = true;
+  /**
+   * BFA - smart parts (#7373): look for hands and build them from a template. Off = the rig is
+   * bone for bone what the tool made before the parts existed.
+   */
+  bool recognize_parts = true;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
 };
@@ -84,6 +89,14 @@ struct AnalysisInput {
   float3 world_origin = float3(0.0f);
   bool has_cursor = false;
   float3 cursor = float3(0.0f);
+  /**
+   * BFA - surface pieces (shells) the cleanup merged away along split seams (pieces before the
+   * merge minus pieces after it). A game model of a few touching shells loses hundreds (every face
+   * of a quad modelled wolf was one), a real assembly of rigid parts loses none however many parts
+   * it has. Review 8: the count before the merge also counted those parts, so a robot of 50
+   * separate boxes was taken for a body.
+   */
+  int patches_merged = 0;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).
@@ -118,6 +131,28 @@ enum class FallbackKind : int {
   Pieces,
   /** One bone along the longest direction of the shape. */
   SingleBone,
+  /**
+   * BFA - Separate Pieces was chosen, but the selection has no separate parts that touch: the
+   * centre line made the rig and the user is told (#7373, option report).
+   */
+  NoPieces,
+};
+
+/**
+ * BFA - smart parts (#7373): what was recognized, for the summary line. One entry per group of
+ * equal hands (a mirrored pair is one entry with `count` 2).
+ */
+struct RecognizedHand {
+  int count = 1;
+  /** Fingers without the thumb, as built (0 for a mitten). */
+  int fingers = 0;
+  bool thumb = false;
+  /** A mitten: one hand bone and a thumb, because the hand has no fingers or Detail is Low. */
+  bool mitten = false;
+  /** The selection is a hand and nothing else. */
+  bool separate = false;
+  /** The piece of the rig the hands belong to: equal hands of two pieces stay two entries. */
+  int piece = 0;
 };
 
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
@@ -145,6 +180,13 @@ struct RigResult {
   bool finished = true;
   Vector<NamedValue> timing;
   Vector<NamedValue> info;
+  /** BFA - smart parts (#7373): the hands that were recognized. */
+  Vector<RecognizedHand> hands;
+  /**
+   * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
+   * #extract_small_shells). Kept for later steps (the eyes for the head).
+   */
+  Vector<SetAsideShell> set_aside;
 };
 
 /** Bones, plane and radii of a result made in the analysis frame, converted to world space. */
@@ -358,6 +400,9 @@ struct PieceBones {
   /** Chain index per bone, -1 for the root stub. */
   Vector<int> chain;
   Vector<char> side;
+  /** BFA - smart parts (#7373): 1 for the bones of a recognized hand (own bone collection), else
+   * 0. May be shorter than `bones`: the missing entries are 0. */
+  Vector<char> part;
 };
 
 PieceBones make_bones(const Vector<Chain> &chains,
