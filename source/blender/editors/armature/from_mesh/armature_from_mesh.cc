@@ -1919,7 +1919,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .label("Symmetry")
       .description(
           "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane "
-          "is found from the shape (the object's own X axis or world X)")
+          "is found from the shape (across the object's X axis, or its Y axis when the shape "
+          "faces along X)")
       .default_value(true);
   /* BFA - smart parts (#7373), stage 1. The wording also fits the parts that follow (feet, heads,
    * wings), so the property keeps its name when they are added. */
