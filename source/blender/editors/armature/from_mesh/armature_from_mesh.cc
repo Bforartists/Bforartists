@@ -123,9 +123,12 @@ constexpr float ARMATURE_SHARE = 0.91f;
 /**
  * More triangles than this in the selection (counted as the gather step reads them, see
  * #selected_triangle_count) and the operator asks before it runs from a menu or a key: a mesh of
- * this size takes minutes. The redo panel and Python calls never ask.
+ * this size takes a minute or more. The redo panel and Python calls never ask. 1 million:
+ * anything that takes over 30 to 60 seconds. The same limit switches
+ * Automatic weights to Smooth weights, in every call path: the bone heat solver cannot be stopped
+ * with Esc and takes many minutes on a mesh this heavy.
  */
-constexpr int HEAVY_MESH_TRIANGLES = 2000000;
+constexpr int HEAVY_MESH_TRIANGLES = 1000000;
 
 /** Detail values of the preset row (Low, Medium, High). */
 constexpr float DETAIL_LOW = 0.3f, DETAIL_MEDIUM = 0.6f, DETAIL_HIGH = 0.9f;
@@ -627,6 +630,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
   const bool in_front = RNA_boolean_get(op->ptr, "in_front");
   const int display_type = RNA_enum_get(op->ptr, "display_type");
+  /* BFA - a heavy selection (the same total the dialog counts, before Edit Mode is left) gets
+   * Smooth weights where Automatic was asked: bone heat cannot be stopped with Esc and takes many
+   * minutes on it. Decided on the total of all selected meshes, so several light meshes that
+   * together pass the limit are all weighted Smooth. */
+  const bool heavy_smooth = weight_mode == WeightMode::Auto &&
+                            selected_triangle_count(C, meshes) > HEAVY_MESH_TRIANGLES;
 
   /* A mesh that already has a rig from this tool is not touched. */
   for (Object *ob : meshes) {
@@ -656,7 +665,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   const double t_start = now_seconds();
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  const GatheredMesh gathered = gather_meshes(*depsgraph, meshes);
+  /* BFA - the analysis frame takes the axes of the active object (the first one when the active
+   * object is not among the meshes). */
+  Object *reference = CTX_data_active_object(C);
+  if (reference == nullptr || !meshes.as_span().contains(reference)) {
+    reference = meshes[0];
+  }
+  const GatheredMesh gathered = gather_meshes(*depsgraph, meshes, reference);
   if (gathered.tris.is_empty()) {
     BKE_report(op->reports, RPT_ERROR, RPT_("The selected meshes have no faces"));
     return cancel();
@@ -675,13 +690,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.mesh = {gathered.positions, gathered.tris};
   input.object_offsets = gathered.object_offsets;
   input.object_names = names;
+  const float3x3 reference_rotation = object_rotation(reference->object_to_world());
   input.single_object = meshes.size() == 1;
   if (input.single_object) {
-    const float4x4 m = meshes[0]->object_to_world();
+    const float4x4 m = reference->object_to_world();
     input.local_x = math::normalize(gathered.frame.dir_to_frame(float3(m.x_axis())));
     input.object_origin = gathered.frame.point_to_frame(m.location());
   }
-  input.world_x = gathered.frame.dir_to_frame(float3(1.0f, 0.0f, 0.0f));
+  /* BFA - "world X" is the X axis of the reference object, so the candidate stays the same when
+   * the object is turned (it is world X for an object without rotation). */
+  input.world_x = math::normalize(gathered.frame.dir_to_frame(reference_rotation.x_axis()));
   input.world_origin = gathered.frame.point_to_frame(float3(0.0f));
   input.has_cursor = true;
   input.cursor = gathered.frame.point_to_frame(float3(scene->cursor.location));
@@ -742,16 +760,27 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
 
   /* Armature object: its origin is the first bone's head; a symmetric rig has the origin ON the
-   * plane and is turned about Z so that its local X is the plane's normal (X-Mirror works). */
+   * plane and its local X is the plane's normal (X-Mirror works). */
   cursor.update(ANALYSE_SHARE);
   float3 origin = rig.bones[0].head;
-  float rotation = 0.0f;
+  /* BFA - the armature object is turned like the mesh (the analysis frame's axes), so the rig sits
+   * in the same axes and its local X is the mirror normal of a symmetric mesh. When the plane is
+   * not the object's X (the world candidate of several objects) the X is the normal and the Z
+   * stays as near to the object's Z as it can. */
+  float3x3 armature_rotation = reference_rotation;
   if (rig.symmetric) {
-    const float3 n = rig.plane_normal;
+    const float3 n = math::normalize(rig.plane_normal);
     origin -= n * (math::dot(n, origin) - rig.plane_d);
-    rotation = std::atan2(n.y, n.x);
+    float3 z = reference_rotation.z_axis() - n * math::dot(n, reference_rotation.z_axis());
+    if (math::length_squared(z) < 1e-6f) {
+      z = reference_rotation.y_axis() - n * math::dot(n, reference_rotation.y_axis());
+    }
+    z = math::normalize(z);
+    armature_rotation.x_axis() = n;
+    armature_rotation.y_axis() = math::cross(z, n);
+    armature_rotation.z_axis() = z;
   }
-  float4x4 object_to_world = math::from_rotation<float4x4>(math::EulerXYZ(0.0f, 0.0f, rotation));
+  float4x4 object_to_world = float4x4(armature_rotation);
   object_to_world.location() = origin;
   BuildParams params;
   params.use_bone_colors = bone_colors;
@@ -769,6 +798,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   cursor.update(ARMATURE_SHARE);
   const Vector<WeightBone> capsules = weight_bones(rig.bones);
   int fell_back = 0;
+  bool heavy_used = false;
   for (const int object_index : meshes.index_range()) {
     Object *mesh_ob = meshes[object_index];
     if (weight_mode == WeightMode::None) {
@@ -800,6 +830,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       }
       write_weights(*mesh_ob, rig.bones, w);
       done = true;
+    }
+    else if (heavy_smooth) {
+      /* Smooth weights below (the fallback path of failed automatic weights). */
+      heavy_used = true;
     }
     else if (weight_mode == WeightMode::Auto) {
       parent_to_armature(C, op, scene, mesh_ob, armature, ed::object::PAR_ARMATURE_AUTO);
@@ -861,13 +895,25 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    */
   const std::string built_as = summary_method_text(rig);
   const std::string symmetry = summary_symmetry_text(rig);
-  BKE_reportf(CTX_wm_reports(C),
-              RPT_INFO,
-              RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s"),
-              int(rig.bones.size()),
-              now_seconds() - t_start,
-              built_as.c_str(),
-              symmetry.c_str());
+  if (heavy_used) {
+    BKE_reportf(CTX_wm_reports(C),
+                RPT_INFO,
+                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s. %s"),
+                int(rig.bones.size()),
+                now_seconds() - t_start,
+                built_as.c_str(),
+                symmetry.c_str(),
+                RPT_("Smooth weights were used for this heavy mesh"));
+  }
+  else {
+    BKE_reportf(CTX_wm_reports(C),
+                RPT_INFO,
+                RPT_("Armature from Mesh: %d bones, %.1f s. %s. %s"),
+                int(rig.bones.size()),
+                now_seconds() - t_start,
+                built_as.c_str(),
+                symmetry.c_str());
+  }
   WM_report_banner_show(CTX_wm_manager(C), CTX_wm_window(C));
   return OPERATOR_FINISHED;
 }
@@ -886,11 +932,18 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
   if (triangles > HEAVY_MESH_TRIANGLES) {
     char count[BLI_STR_FORMAT_INT32_GROUPED_SIZE];
     BLI_str_format_int_grouped(count, int(std::min<int64_t>(triangles, INT_MAX)));
-    char message[256];
+    char message[320];
     BLI_snprintf_utf8(message,
                       sizeof(message),
                       IFACE_("The selection has %s triangles. This can take several minutes."),
                       count);
+    if (WeightMode(RNA_enum_get(op->ptr, "weights")) == WeightMode::Auto) {
+      /* BFA - the exec function does this, the user is told before it runs. */
+      BLI_snprintf_utf8(message + strlen(message),
+                        sizeof(message) - strlen(message),
+                        " %s",
+                        IFACE_("Smooth weights are used instead of automatic weights."));
+    }
     return WM_operator_confirm_ex(C,
                                   op,
                                   IFACE_("Armature from Mesh"),

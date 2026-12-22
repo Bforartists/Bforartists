@@ -34,32 +34,79 @@ constexpr double FRAME_MIN_ANISOTROPY = 0.05;
 
 float3 AnalysisFrame::point_to_frame(const float3 &world) const
 {
-  const double x = double(world.x) - centre.x, y = double(world.y) - centre.y;
-  const double z = double(world.z) - centre.z;
-  return float3(float((cos_a * x + sin_a * y) / scale),
-                float((-sin_a * x + cos_a * y) / scale),
-                float(z / scale));
+  const double3 d = double3(world) - centre;
+  return float3(float(math::dot(axis[0], d) / scale),
+                float(math::dot(axis[1], d) / scale),
+                float(math::dot(axis[2], d) / scale));
 }
 
 float3 AnalysisFrame::point_to_world(const float3 &frame) const
 {
-  const double x = double(frame.x) * scale, y = double(frame.y) * scale;
-  return float3(float(centre.x + cos_a * x - sin_a * y),
-                float(centre.y + sin_a * x + cos_a * y),
-                float(centre.z + double(frame.z) * scale));
+  const double3 p = (double(frame.x) * scale) * axis[0] + (double(frame.y) * scale) * axis[1] +
+                    (double(frame.z) * scale) * axis[2];
+  return float3(centre + p);
 }
 
 float3 AnalysisFrame::dir_to_frame(const float3 &world) const
 {
-  return float3(float(cos_a * world.x + sin_a * world.y),
-                float(-sin_a * world.x + cos_a * world.y),
-                world.z);
+  const double3 d = double3(world);
+  return float3(
+      float(math::dot(axis[0], d)), float(math::dot(axis[1], d)), float(math::dot(axis[2], d)));
 }
 
 float3 AnalysisFrame::dir_to_world(const float3 &frame) const
 {
-  return float3(
-      float(cos_a * frame.x - sin_a * frame.y), float(sin_a * frame.x + cos_a * frame.y), frame.z);
+  return float3(double(frame.x) * axis[0] + double(frame.y) * axis[1] + double(frame.z) * axis[2]);
+}
+
+float3x3 object_rotation(const float4x4 &object_to_world)
+{
+  const double3 c0 = double3(float3(object_to_world.x_axis()));
+  const double3 c1 = double3(float3(object_to_world.y_axis()));
+  const double3 c2 = double3(float3(object_to_world.z_axis()));
+  /* Gram-Schmidt on the columns: scale and shear drop out, the turn stays. */
+  if (math::length(c0) <= 0.0) {
+    return float3x3::identity();
+  }
+  const double3 x = math::normalize(c0);
+  double3 y = c1 - math::dot(c1, x) * x;
+  if (math::length(y) <= 1e-12 * math::length(c1) || math::length(y) <= 0.0) {
+    return float3x3::identity();
+  }
+  y = math::normalize(y);
+  double3 z = c2 - math::dot(c2, x) * x - math::dot(c2, y) * y;
+  if (math::length(z) <= 1e-12 * math::length(c2) || math::length(z) <= 0.0) {
+    z = math::cross(x, y);
+  }
+  z = math::normalize(z);
+  double3 q[3] = {x, y, z};
+  if (math::dot(math::cross(x, y), z) < 0.0) {
+    /* A mirrored matrix (negative scale): which axis is the negative one cannot be known, so the
+     * proper turn closest to the identity is taken (a flipped axis, or all three). An object that
+     * is only mirrored gives exactly the identity. */
+    double best = -1e30;
+    int best_mask = 0;
+    for (const int mask : {1, 2, 4, 7}) {
+      double trace = 0.0;
+      for (int k = 0; k < 3; k++) {
+        trace += ((mask >> k) & 1) ? -q[k][k] : q[k][k];
+      }
+      if (trace > best) {
+        best = trace;
+        best_mask = mask;
+      }
+    }
+    for (int k = 0; k < 3; k++) {
+      if ((best_mask >> k) & 1) {
+        q[k] = -q[k];
+      }
+    }
+  }
+  float3x3 r;
+  r.x_axis() = float3(q[0]);
+  r.y_axis() = float3(q[1]);
+  r.z_axis() = float3(q[2]);
+  return r;
 }
 
 /**
@@ -124,10 +171,45 @@ static void long_axis(const Span<double3> pos, const Span<int3> tris, double &co
   sin_a = sa;
 }
 
-GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> objects)
+/**
+ * Round to 6 significant digits, then to the nearest float. The float entries of a turned object
+ * matrix carry noise of 1e-7 (the turn of 37 degrees is not exact in float); this gives back the
+ * float the unturned object has when its scale is a plain number (1, 1.7, 0.01), so a turned and
+ * an unturned object hand the analysis the same input.
+ */
+static double round_significant(const double x)
+{
+  if (x == 0.0 || !std::isfinite(x)) {
+    return x;
+  }
+  const double step = std::pow(10.0, std::floor(std::log10(std::abs(x))) - 5.0);
+  return double(float(std::round(x / step) * step));
+}
+
+GatheredMesh gather_meshes(const Depsgraph &depsgraph,
+                           const Span<Object *> objects,
+                           const Object *reference)
 {
   GatheredMesh result;
   Vector<double3> world;
+
+  /* BFA - the frame takes the axes of the reference object (the active one), so an object turned
+   * in Object Mode gives the rig it gave before it was turned (the maintainer's request). Every
+   * mesh is put into those axes first; the bounding box, the size and the long axis are all
+   * measured there, never in world space. */
+  const Object *ref = (reference != nullptr && objects.contains(const_cast<Object *>(reference))) ?
+                          reference :
+                          (objects.is_empty() ? nullptr : objects.first());
+  float3x3 rot_f = float3x3::identity();
+  if (ref != nullptr) {
+    rot_f = object_rotation(DEG_get_evaluated(&depsgraph, ref)->object_to_world());
+  }
+  const double3 ax[3] = {double3(float3(rot_f.x_axis())),
+                         double3(float3(rot_f.y_axis())),
+                         double3(float3(rot_f.z_axis()))};
+
+  const bool reference_turned = !(rot_f == float3x3::identity());
+
   for (const Object *ob : objects) {
     const int offset = world.size();
     result.object_offsets.append(offset);
@@ -138,11 +220,33 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> obje
       continue;
     }
     const float4x4 &object_to_world = ob_eval->object_to_world();
-    /* In double: the matrix has float entries, the product and the sums keep full precision. */
+    /* In double: the matrix has float entries, the product and the sums keep full precision.
+     * m[c] is the image of the local axis c (c = 3: the location), here in the frame's own axes.
+     * Only when the linear part is not a plain scale on the axes (a turned object: the entries
+     * carry the rounding noise of the turn) it is rounded to 6 digits and the entries below 1e-5
+     * of the largest are set to zero (shear that small cannot be told from noise). An object
+     * without a turn keeps its matrix exactly as it is, so its rig is the one it always was. */
     double m[4][3];
     for (int c = 0; c < 4; c++) {
-      for (int r = 0; r < 3; r++) {
-        m[c][r] = double(object_to_world[c][r]);
+      for (int k = 0; k < 3; k++) {
+        m[c][k] = ax[k].x * double(object_to_world[c][0]) +
+                  ax[k].y * double(object_to_world[c][1]) +
+                  ax[k].z * double(object_to_world[c][2]);
+      }
+    }
+    bool turned = reference_turned;
+    double largest = 0.0;
+    for (int c = 0; c < 3; c++) {
+      for (int k = 0; k < 3; k++) {
+        turned |= c != k && m[c][k] != 0.0;
+        largest = std::max(largest, std::abs(m[c][k]));
+      }
+    }
+    if (turned) {
+      for (int c = 0; c < 3; c++) {
+        for (int k = 0; k < 3; k++) {
+          m[c][k] = std::abs(m[c][k]) < 1e-5 * largest ? 0.0 : round_significant(m[c][k]);
+        }
       }
     }
     for (const float3 &p : mesh->vert_positions()) {
@@ -173,16 +277,22 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> obje
       lo = math::min(lo, p);
       hi = math::max(hi, p);
     }
-    frame.centre = 0.5 * (lo + hi);
+    const double3 centre_own = 0.5 * (lo + hi);
     frame.scale = std::max(math::length(hi - lo), 1e-30);
-    long_axis(world, result.tris, frame.cos_a, frame.sin_a);
-  }
-  result.positions.reserve(world.size());
-  for (const double3 &p : world) {
-    const double x = p.x - frame.centre.x, y = p.y - frame.centre.y;
-    result.positions.append(float3(float((frame.cos_a * x + frame.sin_a * y) / frame.scale),
-                                   float((-frame.sin_a * x + frame.cos_a * y) / frame.scale),
-                                   float((p.z - frame.centre.z) / frame.scale)));
+    double cos_a = 1.0, sin_a = 0.0;
+    long_axis(world, result.tris, cos_a, sin_a);
+    /* The frame's axes in world space: the object's axes turned about its Z by the long axis. */
+    frame.axis[0] = cos_a * ax[0] + sin_a * ax[1];
+    frame.axis[1] = -sin_a * ax[0] + cos_a * ax[1];
+    frame.axis[2] = ax[2];
+    frame.centre = centre_own.x * ax[0] + centre_own.y * ax[1] + centre_own.z * ax[2];
+    result.positions.reserve(world.size());
+    for (const double3 &p : world) {
+      const double x = p.x - centre_own.x, y = p.y - centre_own.y;
+      result.positions.append(float3(float((cos_a * x + sin_a * y) / frame.scale),
+                                     float((-sin_a * x + cos_a * y) / frame.scale),
+                                     float((p.z - centre_own.z) / frame.scale)));
+    }
   }
   return result;
 }

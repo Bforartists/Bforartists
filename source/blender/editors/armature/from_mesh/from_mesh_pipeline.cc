@@ -951,8 +951,10 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
   }
   const float3 n = frame.dir_to_world(result.plane_normal);
   /* n . p_world = n . centre + scale * (n_frame . p_frame) */
+  /* BFA - the frame can be turned in every direction now (the axes of the object), so the plane
+   * normal has a Z part too. */
   result.plane_d = float(double(result.plane_d) * frame.scale + double(n.x) * frame.centre.x +
-                         double(n.y) * frame.centre.y);
+                         double(n.y) * frame.centre.y + double(n.z) * frame.centre.z);
   result.plane_normal = n;
 }
 

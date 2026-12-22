@@ -56,18 +56,21 @@ using ProgressFn = FunctionRef<bool(float)>;
 
 /**
  * The coordinate frame the analysis runs in. The analysis is a long chain of float decisions and
- * a tiny change of the input (the shape moved far from the origin, scaled, turned about Z) used
- * to give another rig. The frame removes everything that is not the shape: origin at the centre
- * of the bounding box, size 1 (box diagonal), turned about Z so that the long horizontal axis of
- * the surface is X. All of it is computed in double from the world positions, so the same shape
- * gives the same input numbers wherever it sits in the scene and at whatever scale (a turn only
- * to within the float rounding of the object matrix). `world = centre + scale * Rz(angle) * p`.
+ * a tiny change of the input (the shape moved far from the origin, scaled, turned) used to give
+ * another rig. The frame removes everything that is not the shape: origin at the centre of the
+ * bounding box, size 1 (box diagonal), axes of the object (BFA - the own axes of the active
+ * object, so a mesh turned in Object Mode gives the rig it gave before it was turned), then
+ * turned about the object's Z so that the long axis of the surface is X. All of it is computed in
+ * double from the world positions, so the same shape gives the same input numbers wherever it
+ * sits in the scene and at whatever scale (a turn only to within the float rounding of the object
+ * matrix). `world = centre + scale * (x * axis[0] + y * axis[1] + z * axis[2])`. Every rule of
+ * the analysis that means "up", "lowest" or "front" means these axes.
  */
 struct AnalysisFrame {
   double3 centre = double3(0.0);
   double scale = 1.0;
-  /** Cosine and sine of the angle that turns the frame into world axes. */
-  double cos_a = 1.0, sin_a = 0.0;
+  /** The frame's X, Y and Z axes in world space (a turn, no scale). */
+  double3 axis[3] = {double3(1.0, 0.0, 0.0), double3(0.0, 1.0, 0.0), double3(0.0, 0.0, 1.0)};
 
   float3 point_to_frame(const float3 &world) const;
   float3 point_to_world(const float3 &frame) const;
@@ -86,9 +89,20 @@ struct GatheredMesh {
 
 /**
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
+ * \a reference is the object whose own axes the analysis frame takes (the active object; the
+ * first one when it is null or not in \a objects).
  * The only step that reads scene data, everything after it works on plain arrays.
  */
-GatheredMesh gather_meshes(const Depsgraph &depsgraph, Span<Object *> objects);
+GatheredMesh gather_meshes(const Depsgraph &depsgraph,
+                           Span<Object *> objects,
+                           const Object *reference);
+
+/**
+ * The turn of an object matrix: orthonormal axes of its columns (scale and shear taken out, a
+ * mirrored matrix gets the proper turn closest to the identity). Identity for a matrix without
+ * rotation, exactly.
+ */
+float3x3 object_rotation(const float4x4 &object_to_world);
 
 /** Borrowed view of a triangle mesh. */
 struct TriMeshRef {
