@@ -915,14 +915,18 @@ static RigResult analyse_once(const AnalysisInput &in,
     name_chains(ch, prefix, has_roles);
     total_chains += ch.size();
     const bool stub = tree.children[root].size() >= 2;
-    PieceBones pb = make_bones(ch,
-                               stub,
-                               prefix,
-                               opts.root == RootMode::Lowest ? std::optional<float>(zmin) :
-                                                               std::nullopt,
-                               oi,
-                               joints,
-                               diag);
+    PieceBones pb = make_bones(
+        ch,
+        stub,
+        prefix,
+        opts.root == RootMode::Lowest ? std::optional<float>(zmin) : std::nullopt,
+        oi,
+        joints,
+        diag,
+        [&](const float3 &a, const float3 &b) {
+          const TriMeshRef mesh_stub{V, mesh.tris};
+          return segment_inside_share(mesh_stub, symmetric ? *bvh_f : bvh, a, b);
+        });
     /* BFA - smart parts (#7373): hands are read from the surface and replace the bones beyond the
      * wrist; the rest of the rig stays as the chains made it. */
     if (opts.recognize_parts) {

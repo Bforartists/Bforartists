@@ -456,7 +456,16 @@ PieceBones make_bones(
     int piece_index,
     JointIds &joints,
     /* BFA - hands round 2: box diagonal of the shape (0 = never split the stub). */
-    float size = 0.0f);
+    float size = 0.0f,
+    /* BFA - the root stub rework (#7373): share of a segment inside the mesh, 0..1. Asked only
+     * for a long stub; without it a long stub is a handle with the body hanging on it. */
+    FunctionRef<float(const float3 &, const float3 &)> segment_inside_share = {});
+
+/** Share (nine samples) of the segment `a` to `b` that lies inside the mesh. */
+float segment_inside_share(const TriMeshRef &mesh,
+                           const SurfaceBVH &bvh,
+                           const float3 &a,
+                           const float3 &b);
 
 std::string letters(int i);
 

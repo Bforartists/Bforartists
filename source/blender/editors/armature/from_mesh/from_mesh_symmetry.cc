@@ -374,6 +374,20 @@ std::optional<MirrorPlane> find_plane(const TriMeshRef &mesh,
   return plane;
 }
 
+float segment_inside_share(const TriMeshRef &mesh,
+                           const SurfaceBVH &bvh,
+                           const float3 &a,
+                           const float3 &b)
+{
+  constexpr int samples = 9;
+  int inside = 0;
+  for (int i = 0; i < samples; i++) {
+    const float t = (float(i) + 0.5f) / float(samples);
+    inside += is_inside(mesh, bvh, a + (b - a) * t).inside;
+  }
+  return float(inside) / float(samples);
+}
+
 float support_share(const TriMeshRef &mesh,
                     const SurfaceBVH &bvh,
                     Span<float3> points,

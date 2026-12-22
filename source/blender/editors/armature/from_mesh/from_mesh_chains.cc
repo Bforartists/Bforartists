@@ -2156,11 +2156,23 @@ void name_chains(Vector<Chain> &chains, const std::string &prefix, const bool ha
  * 10 % of the size (a standing figure from the ground to the pelvis 52 %, a head without a neck
  * through its lower half 72 %). The stub is non-deforming, so that region had no deform bone of
  * its own. A stub longer than #ROOT_STUB_SPLIT_MIN is now a short handle at the root position
- * (#ROOT_HANDLE_MIN to #ROOT_HANDLE_MAX of the size, the thickness of the first bone in between)
- * and the rest of the segment is a normal deform bone, the first bone of the main chain, hanging
- * on it. The limbs that left the junction still hang on the bone that ends there.
+ * (#ROOT_HANDLE_MIN to #ROOT_HANDLE_MAX of the size, the thickness of the first bone in between).
+ * What happens with the rest of the segment depends on where it lies (review 9, D2): when it lies
+ * INSIDE the shape (the head without a neck: the segment is the lower half of the head) it is a
+ * normal deform bone, the first bone of the main chain, connected to the handle; the limbs that
+ * left the junction hang on the bone that ends there. When it lies in the AIR (a standing figure:
+ * from the floor to the pelvis between the legs) a deform bone there would be a pole that takes
+ * weight from the crotch, the belly and the inner feet (legs turned 40 degrees: edge stretch of
+ * two of nine bodies worse). There the first body bone starts at the junction and hangs on the
+ * handle without being connected (a dashed parent line, as Rigify and Mixamo do), and no bone
+ * runs through the air.
  */
 constexpr float ROOT_STUB_SPLIT_MIN = 0.10f;
+/** Share of the stub segment (nine samples) that must lie inside the mesh to get a deform bone.
+ * Measured on the 122 long stubs of the 281 units: 39 lie at 0.6 or more inside (head without a
+ * neck 0.56 to 1.00, cow head 1.00), 59 below 0.3 (every standing biped and quadruped); the legs
+ * pose test of review 9 is worst for the dino at 0.67 and the punk at 0.22. */
+constexpr float ROOT_STUB_INSIDE_MIN = 0.75f;
 constexpr float ROOT_HANDLE_MIN = 0.01f, ROOT_HANDLE_MAX = 0.05f;
 
 PieceBones make_bones(const Vector<Chain> &chains,
@@ -2169,7 +2181,8 @@ PieceBones make_bones(const Vector<Chain> &chains,
                       const std::optional<float> ground_z,
                       const int piece_index,
                       JointIds &joints,
-                      const float size)
+                      const float size,
+                      FunctionRef<float(const float3 &, const float3 &)> segment_inside_share)
 {
   PieceBones out;
   Vector<BoneSpec> &bones = out.bones;
@@ -2189,6 +2202,7 @@ PieceBones make_bones(const Vector<Chain> &chains,
    * handle when the stub was split. */
   int trunk_idx = -1;
   int name_shift = 0;
+  bool handle_in_air = false;
   if (root_stub) {
     const Chain &c0 = chains[0];
     const float3 p_root = c0.pts[0];
@@ -2204,18 +2218,25 @@ PieceBones make_bones(const Vector<Chain> &chains,
     trunk_idx = 0;
     const float full = math::distance(head, p_root);
     const float handle = std::clamp(c0.rad[0], ROOT_HANDLE_MIN * size, ROOT_HANDLE_MAX * size);
-    const bool split = size > 0.0f && full > ROOT_STUB_SPLIT_MIN * size && full > 2.0f * handle;
+    const bool long_stub = size > 0.0f && full > ROOT_STUB_SPLIT_MIN * size &&
+                           full > 2.0f * handle;
+    /* The share is only asked for a long stub (nine mesh queries). Without a function the segment
+     * counts as air (no deform pole). */
+    const bool split = long_stub && segment_inside_share &&
+                       segment_inside_share(head, p_root) >= ROOT_STUB_INSIDE_MIN;
+    /* A long stub in the air: the handle only, the body hangs on it without a connection. */
+    handle_in_air = long_stub && !split;
     BoneSpec b;
     b.name = prefix + "root";
     b.head = head;
-    b.tail = split ? head + (p_root - head) * (handle / full) : p_root;
+    b.tail = long_stub ? head + (p_root - head) * (handle / full) : p_root;
     b.radius_head = b.radius_tail = c0.rad[0];
     b.weight_radius_head = c0.rad[0];
     b.parent = -1;
     b.connect = false;
     b.joint_head =
         joints.emplace(std::array<int, 4>{piece_index, 2, 0, 0}, int(joints.size())).first->second;
-    b.joint_tail = split ?
+    b.joint_tail = long_stub ?
                        joints.emplace(std::array<int, 4>{piece_index, 2, 1, 0}, int(joints.size()))
                            .first->second :
                        joint(0, 0);
@@ -2267,8 +2288,8 @@ PieceBones make_bones(const Vector<Chain> &chains,
       bool conn;
       if (k == 0) {
         if (ci == 0) {
-          par = root_stub ? trunk_idx : -1;
-          conn = root_stub;
+          par = root_stub ? (handle_in_air ? 0 : trunk_idx) : -1;
+          conn = root_stub && !handle_in_air;
         }
         else {
           const int e = ch.attach_joint;
@@ -2334,8 +2355,8 @@ PieceBones make_bones(const Vector<Chain> &chains,
             conn = true;
           }
           else {
-            par = root_stub ? trunk_idx : -1;
-            conn = root_stub;
+            par = root_stub ? (handle_in_air ? 0 : trunk_idx) : -1;
+            conn = root_stub && !handle_in_air;
           }
         }
       }
