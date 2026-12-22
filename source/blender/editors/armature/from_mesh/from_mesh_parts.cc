@@ -873,7 +873,16 @@ static bool analyse_patch(const Patch &patch,
     }
     const float web_arc = arc_length(poly);
     const float total = web_arc * k_web;
-    const float3 base_dir = math::normalize(poly.last() - poly[poly.size() - 2]);
+    /* BFA - finger bases that cross (#7373, maintainer feedback): the knuckle lies #WEB_TO_FINGER
+     * minus 1 finger lengths beyond the web, along the direction of the digit there. The direction
+     * of the last segment of the centre line is noise (the slices near the web are few and the web
+     * pulls them sideways), so the knuckle of one finger landed on the line of its neighbour and
+     * the base segments crossed. A finger now continues along its OWN overall axis, tip to web:
+     * its knuckle lies on the line of its own finger. The thumb keeps the local direction (its
+     * base is searched along it, see below). */
+    const float3 local_dir = math::normalize(poly.last() - poly[poly.size() - 2]);
+    const float3 overall_dir = math::normalize(poly.last() - poly[0]);
+    const float3 base_dir = thumb ? local_dir : overall_dir;
     g.poly = poly;
     g.web_arc = web_arc;
     g.base_dir = base_dir;
