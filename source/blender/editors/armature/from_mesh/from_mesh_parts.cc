@@ -124,6 +124,49 @@ constexpr float WRIST_SCAN_SPAN = 0.5f, WRIST_BIAS = 0.25f;
 constexpr float WRIST_TOWARD_FINGERS = 0.16f;
 /** Arm bones this share of the palm length behind the wrist (in front of it: removed). */
 constexpr float CUT_MARGIN = 0.15f;
+/** BFA - hands round 2: a chain that does not hang on the arm but lies wholly in the hand (every
+ * joint beyond the wrist plane and within this many hand lengths of the wrist) is a stray of the
+ * shell (a cuff, a glove seam, the end of a sleeve) and goes with the fingers. Measured: the
+ * strays left in the clothed MakeHuman bodies and the Quaternius characters have their last joint
+ * 1.2 to 1.5 hand lengths from the wrist, the fingers' own tips lie at 1.0. */
+constexpr float STRAY_CHAIN_REACH = 1.6f;
+
+/* BFA - hands round 2 (#7373): cartoon and curled hands. All numbers below were measured on the
+ * arm candidates of the 281 test units (reasons and shape numbers of every try); the units named
+ * are those that set the limit. */
+
+/** A digit longer than this many times the median digit is no finger: it is a limb or a sleeve
+ * that hangs on the hand patch (`qt_sam`: the thumb candidate was a 5.0 x longer branch down the
+ * arm). Digits of the 20 recognized hands of the realistic bodies stay below 1.6 x. */
+constexpr float DIGIT_LENGTH_OUTLIER = 3.0f;
+
+/** Stubby cartoon fingers (`qt_sam`, `qt_astronaut`, `qt_zombie`: length over radius 2.5 to 3.2,
+ * knuckle gap 0.74 to 0.82 finger lengths, thumb tip 1.6 to 2.1 finger lengths from the palm end).
+ * Only for hands on an arm with three or more fingers and a thumb. They must still point along the
+ * palm (the winged `hywirl` has stubby digits too, but its cone is 1.17; these three 0.38 to
+ * 0.82). */
+constexpr float STUBBY_ASPECT_MIN = 2.0f, STUBBY_ASPECT_MAX = 3.6f;
+constexpr float STUBBY_FINGER_CONE = 1.0f;
+constexpr float STUBBY_GAP_MAX = 0.90f, STUBBY_GAP_LARGEST = 1.2f;
+constexpr float STUBBY_THUMB_REACH = 2.2f;
+
+/** A fist or half curled hand on an arm: the fingers point back (cone beyond #FINGER_CONE), the
+ * knuckles lie 0.66 to 0.86 finger lengths apart (the curled lengths are long). Measured: the
+ * fist 0.70, the half curl 0.86, the zombie 0.66; every false try that fails the cone has 1.2 and
+ * more (antlers, stag, bull) or 0.4 and less (trees, no curl at all). It is then built as a mitten
+ * (hand and thumb): a clean hand bone is better than a tangle. */
+constexpr float CURL_GAP_MIN = 0.55f, CURL_GAP_MAX = 1.0f;
+constexpr float CURL_ASPECT_MAX = 5.5f;
+
+/** Two summits on a hand patch (the block and one more): the block is a mitten with a thumb when
+ * the other summit is thin (length over radius 3.5 to 8, the mittens of the test set 4.3 to 5.8; a
+ * dragon spike 14, a bull horn 17, a tree 12), clearly thinner than the block (radius ratio at
+ * least 2.4; the mittens 3.2 to 4.6, trees and ribs 1.1 to 1.9), shorter than the block (at most
+ * 0.9 of it; the mittens 0.43 to 0.78) and the block is no limb (at most 0.55 of the patch height;
+ * mittens 0.11 to 0.46, legs and trees 0.6 and more). */
+constexpr float MITTEN_THUMB_ASPECT_MIN = 3.5f, MITTEN_THUMB_ASPECT_MAX = 8.0f;
+constexpr float MITTEN_RADIUS_RATIO = 2.4f, MITTEN_THUMB_LENGTH_SHARE = 0.9f;
+constexpr float MITTEN_BLOCK_SHARE = 0.55f;
 
 /** \} */
 
@@ -368,6 +411,8 @@ struct HandFit {
   float block_radius = 0.0f;
   /** A lone hand: the stump end (where the forearm stub starts). */
   float3 stump = float3(0.0f);
+  /** Wrist to the farthest digit joint (the block end for a curled hand). */
+  float hand_length = 0.0f;
 };
 
 static float median_of(Vector<float> v)
@@ -507,7 +552,8 @@ static bool analyse_patch(const Patch &patch,
                           HandFit &r_fit,
                           int &r_reason,
                           Vector<Digit> *r_probe = nullptr,
-                          const float3 *shoulder = nullptr)
+                          const float3 *shoulder = nullptr,
+                          const bool relaxed = true)
 {
   const int n = patch.P.size();
   r_reason = 0;
@@ -675,7 +721,8 @@ static bool analyse_patch(const Patch &patch,
     const float3 root_tip = patch.P[tree.branches[root].peak];
     for (int i = digits.size() - 1; i >= 0; i--) {
       if (digits[i].branch != root &&
-          math::distance(patch.P[tree.branches[digits[i].branch].peak], root_tip) > reach)
+          (math::distance(patch.P[tree.branches[digits[i].branch].peak], root_tip) > reach ||
+           digits[i].length > DIGIT_LENGTH_OUTLIER * typical))
       {
         digits.remove(i);
       }
@@ -720,6 +767,24 @@ static bool analyse_patch(const Patch &patch,
                               THUMB_DEPTH_SHARE * median_of(finger_length))
   {
     has_thumb = true;
+  }
+  else if (count == 2 && !lone && relaxed && thumb_index >= 0 && shoulder != nullptr) {
+    /* BFA - hands round 2: a mitten has a block and a thumb and nothing else, so there is no
+     * finger the thumb could merge deeper than. It is the thin short summit next to a thick block
+     * (see #MITTEN_THUMB_ASPECT_MIN). The radius of the block is measured at the middle of its
+     * height here, as the digit radius is not set when the block is short. */
+    const Digit &blk = digits[root_index];
+    const Digit &thm = digits[thumb_index];
+    const Ring mid = ring_at(
+        patch, tree, d, blk.birth - 0.75f * blk.length, blk.birth - 0.25f * blk.length);
+    const float thm_aspect = thm.length / std::max(thm.radius, 1e-9f);
+    if (mid.count >= 3 && thm.radius < 1e29f && thm_aspect >= MITTEN_THUMB_ASPECT_MIN &&
+        thm_aspect <= MITTEN_THUMB_ASPECT_MAX && mid.radius >= MITTEN_RADIUS_RATIO * thm.radius &&
+        thm.length <= MITTEN_THUMB_LENGTH_SHARE * blk.length &&
+        blk.length <= MITTEN_BLOCK_SHARE * dmax)
+    {
+      has_thumb = true;
+    }
   }
   if (!has_thumb) {
     thumb_index = -1;
@@ -984,72 +1049,115 @@ static bool analyse_patch(const Patch &patch,
   /* Shape tests of a hand against everything else that has tips: thin digits (toes are stubby),
    * a hand that is small against its arm (an ear against a head is not), digits that point the
    * same way (a tree's twigs do not), and a thumb. */
+  float curl_reach = 0.0f;
   if (!mitten) {
+    const int nf = r_fit.fingers.size();
     Vector<float> aspects;
+    float rmin = 1e30f, rmax = 0.0f, min_dot = 1.0f;
     for (const Digit &g : r_fit.fingers) {
       aspects.append(g.length / std::max(g.radius, 1e-9f));
-    }
-    if (median_of(aspects) < (lone ? FINGER_ASPECT_LONE : FINGER_ASPECT_ARM)) {
-      r_reason = 12;
-      return false;
-    }
-    for (const Digit &g : r_fit.fingers) {
-      const float3 dir = math::normalize(g.joint[3] - g.joint[0]);
-      if (math::dot(dir, r_fit.axis) < std::cos(FINGER_CONE)) {
-        r_reason = 13;
-        return false;
-      }
-    }
-    if (r_fit.has_thumb) {
-      const float3 dir = math::normalize(r_fit.thumb.joint[3] - r_fit.thumb.joint[0]);
-      if (math::dot(dir, r_fit.axis) < std::cos(THUMB_CONE)) {
-        r_reason = 14;
-        return false;
-      }
-    }
-  }
-  if (!mitten) {
-    float rmin = 1e30f, rmax = 0.0f;
-    for (const Digit &g : r_fit.fingers) {
       rmin = std::min(rmin, g.radius);
       rmax = std::max(rmax, g.radius);
+      min_dot = std::min(min_dot, math::dot(math::normalize(g.joint[3] - g.joint[0]), r_fit.axis));
     }
-    /* Fingers are about equally thick, and the thumb stands near the palm, not far off. */
-    if (rmax > FINGER_RADIUS_SPREAD * rmin) {
-      r_reason = 17;
-      return false;
-    }
-    /* At least three fingers, side by side at about a quarter of a finger length. */
-    if (r_fit.fingers.size() < 3) {
-      r_reason = 19;
-      return false;
-    }
+    const float aspect = median_of(aspects);
     Vector<float> gaps;
-    for (int i = 0; i + 1 < r_fit.fingers.size(); i++) {
+    for (int i = 0; i + 1 < nf; i++) {
       gaps.append(math::distance(r_fit.fingers[i].joint[0], r_fit.fingers[i + 1].joint[0]) /
                   std::max(finger_len, 1e-9f));
     }
-    const float gap = median_of(gaps);
-    if (gap < KNUCKLE_GAP_MIN || gap > KNUCKLE_GAP_MAX) {
-      r_reason = 20;
-      return false;
+    const float gap = gaps.is_empty() ? 0.0f : median_of(gaps);
+    const float gap_largest = gaps.is_empty() ? 0.0f : *std::max_element(gaps.begin(), gaps.end());
+    const float thumb_reach = math::distance(r_fit.thumb.joint[3], r_fit.palm_end) /
+                              std::max(finger_len, 1e-9f);
+    /* BFA - hands round 2: stubby cartoon fingers on an arm (see #STUBBY_ASPECT_MAX). */
+    const bool stubby = !lone && relaxed && shoulder != nullptr && has_thumb && nf >= 3 &&
+                        aspect >= STUBBY_ASPECT_MIN && aspect < STUBBY_ASPECT_MAX &&
+                        min_dot >= std::cos(STUBBY_FINGER_CONE);
+    /* The tests in the order of the earlier rounds; the first that fails gives the reason. */
+    int fail = 0;
+    if (aspect < (lone ? FINGER_ASPECT_LONE : (stubby ? STUBBY_ASPECT_MIN : FINGER_ASPECT_ARM))) {
+      fail = 12;
+    }
+    else if (min_dot < std::cos(FINGER_CONE)) {
+      fail = 13;
+    }
+    else if (r_fit.has_thumb &&
+             math::dot(math::normalize(r_fit.thumb.joint[3] - r_fit.thumb.joint[0]), r_fit.axis) <
+                 std::cos(THUMB_CONE))
+    {
+      fail = 14;
+    }
+    /* Fingers are about equally thick, and the thumb stands near the palm, not far off. */
+    else if (rmax > FINGER_RADIUS_SPREAD * rmin) {
+      fail = 17;
+    }
+    /* At least three fingers, side by side at about a quarter of a finger length. */
+    else if (nf < 3) {
+      fail = 19;
+    }
+    else if (gap < KNUCKLE_GAP_MIN || gap > (stubby ? STUBBY_GAP_MAX : KNUCKLE_GAP_MAX)) {
+      fail = 20;
     }
     /* No finger stands a finger length apart from its neighbour: the median alone let a standing
      * fox through (legs and tail as fingers, one gap of 1.08 finger lengths between its front and
      * hind legs). */
-    if (*std::max_element(gaps.begin(), gaps.end()) > KNUCKLE_GAP_LARGEST) {
-      r_reason = 25;
-      return false;
+    else if (gap_largest > (stubby ? STUBBY_GAP_LARGEST : KNUCKLE_GAP_LARGEST)) {
+      fail = 25;
     }
-    if (math::distance(r_fit.thumb.joint[3], r_fit.palm_end) > THUMB_REACH * finger_len) {
-      r_reason = 18;
-      return false;
+    else if (thumb_reach > (stubby ? STUBBY_THUMB_REACH : THUMB_REACH)) {
+      fail = 18;
+    }
+    if (fail != 0) {
+      /* BFA - hands round 2: curled fingers (fist, half curl) cannot be separated, but the arm
+       * ends in a hand. Only a curl is taken for this (see #CURL_GAP_MIN); the hand is a mitten:
+       * the hand bone to the end of the block, and the thumb. */
+      const bool curled = fail == 13 && !lone && relaxed && shoulder != nullptr && has_thumb &&
+                          nf >= 3 && aspect >= STUBBY_ASPECT_MIN && aspect <= CURL_ASPECT_MAX &&
+                          gap >= CURL_GAP_MIN && gap <= CURL_GAP_MAX &&
+                          rmax <= FINGER_RADIUS_SPREAD * rmin;
+      if (!curled) {
+        r_reason = fail;
+        return false;
+      }
+      /* The block: the vertices beyond the wrist. Its end is the 90th percentile along the axis
+       * (a stray vertex does not stretch the hand), its radius half the 95th percentile of the
+       * distance to the axis. */
+      Vector<float> along_axis, across;
+      for (const int v : tree.by_height) {
+        if (d[v] >= d_wrist) {
+          const float3 q = patch.P[v] - r_fit.wrist;
+          const float t = math::dot(q, r_fit.axis);
+          along_axis.append(t);
+          across.append(math::length(q - r_fit.axis * t));
+        }
+      }
+      if (along_axis.size() < 6) {
+        r_reason = 11;
+        return false;
+      }
+      std::sort(along_axis.begin(), along_axis.end());
+      std::sort(across.begin(), across.end());
+      const float reach_90 = along_axis[int(0.90f * float(along_axis.size() - 1))];
+      if (!(reach_90 > 0.0f)) {
+        r_reason = 11;
+        return false;
+      }
+      curl_reach = reach_90;
+      r_fit.mitten = true;
+      r_fit.block_tip = r_fit.wrist + r_fit.axis * reach_90;
+      r_fit.block_radius = 0.5f * across[int(0.95f * float(across.size() - 1))];
     }
   }
   float hand_length = 0.0f;
   for (const Digit &g : digits) {
     hand_length = std::max(hand_length, math::distance(g.joint[3], r_fit.wrist));
   }
+  if (curl_reach > 0.0f) {
+    /* The tips of curled digits are no measure of the hand: the block is. */
+    hand_length = curl_reach;
+  }
+  r_fit.hand_length = hand_length;
   if (shoulder != nullptr) {
     if (math::distance(*shoulder, r_fit.wrist) < ARM_PER_HAND * hand_length) {
       r_reason = 15;
@@ -1624,7 +1732,11 @@ void recognize_hands(const PartsContext &ctx,
     }
     /* A role says what the chain is; without one (more than three pairs on the main chain gives
      * none) the chain must look like an arm: off the ground, long enough. */
-    if (!c.role.empty() && c.role != "arm") {
+    /* BFA - hands round 2: the role "wing" is also given to the arms of realistic bodies (the
+     * thin woman at Low, the body with shoes). Such a chain is tried with the strict rules only: a
+     * wing never has five digits that pass them, an arm does. */
+    const bool wing_role = c.role == "wing";
+    if (!c.role.empty() && c.role != "arm" && !wing_role) {
       continue;
     }
     const Vector<char> in_arm = subtree_chains(chains, ci);
@@ -1733,7 +1845,10 @@ void recognize_hands(const PartsContext &ctx,
       }
       int reason = 0;
       const Vector<int> sources = {src};
-      if (src >= 0 && analyse_patch(patch, sources, false, a.fit, reason, nullptr, &c.pts[0])) {
+      const bool got = src >= 0 &&
+                       analyse_patch(
+                           patch, sources, false, a.fit, reason, nullptr, &c.pts[0], !wing_role);
+      if (got) {
         ok = true;
         break;
       }
@@ -1818,10 +1933,35 @@ void recognize_hands(const PartsContext &ctx,
         chain_goes[c] = 1;
       }
     }
+    /* BFA - hands round 2: strays lying in the hand (see #STRAY_CHAIN_REACH). Chain 0 is the body
+     * and a chain of the other arm is a hand of its own: neither is taken. */
+    {
+      Vector<char> stray(chains.size(), 1);
+      Vector<char> any(chains.size(), 0);
+      for (const int k : pb.bones.index_range()) {
+        const int c = pb.chain[k];
+        if (c < 0) {
+          continue;
+        }
+        any[c] = 1;
+        const BoneSpec &b = pb.bones[k];
+        if (c == 0 || in_arm[c] || math::dot(b.head, axis) < limit ||
+            math::distance(b.head, wrist) > STRAY_CHAIN_REACH * f.hand_length ||
+            math::distance(b.tail, wrist) > STRAY_CHAIN_REACH * f.hand_length)
+        {
+          stray[c] = 0;
+        }
+      }
+      for (const int c : chains.index_range()) {
+        if (stray[c] && any[c] && chains[c].parent >= 0 && !in_arm[chains[c].parent]) {
+          chain_goes[c] = 1;
+        }
+      }
+    }
     int last_arm_bone = -1;
     for (const int k : pb.bones.index_range()) {
       const int c = pb.chain[k];
-      if (c < 0 || !in_arm[c]) {
+      if (c < 0 || !(in_arm[c] || chain_goes[c])) {
         continue;
       }
       if (c == a.arm_chain) {
