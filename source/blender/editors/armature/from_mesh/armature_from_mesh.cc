@@ -1352,6 +1352,93 @@ static Collection *first_collection_of(Scene *scene, const Object *ob)
 }
 
 /**
+ * BFA - bone names that fit (hardening, #7373). A bone name is at most 63 bytes. The analysis
+ * names the bones of separate pieces `<object>.NNN`, so a long object name made a longer name; the
+ * armature cut it, the vertex group lookup used the uncut one, and with 60 or more characters
+ * every vertex ended without weights while the report said the weights were done. The names are
+ * made final here, once, before anything else uses them: the base is cut (on a character boundary
+ * of UTF-8) to leave room for the ".NNN" number or side suffix, and a name that then equals
+ * another one gets the next free number. Everything after this (the armature, the groups, the
+ * weights, Remove) uses these names, so there is no second place where a name could be cut
+ * differently.
+ */
+static void make_bone_names_fit(MutableSpan<BoneSpec> bones)
+{
+  constexpr int MAX_BYTES = 63;
+  Set<std::string> used;
+  for (const BoneSpec &bone : bones) {
+    if (int(bone.name.size()) <= MAX_BYTES) {
+      used.add(bone.name);
+    }
+  }
+  auto cut = [](const std::string &text, const int max_bytes) {
+    int end = std::min(int(text.size()), max_bytes);
+    while (end > 0 && end < int(text.size()) && (uint8_t(text[end]) & 0xC0) == 0x80) {
+      end--;
+    }
+    return text.substr(0, end);
+  };
+  for (BoneSpec &bone : bones) {
+    if (int(bone.name.size()) <= MAX_BYTES) {
+      continue;
+    }
+    /* Keep a short tail such as ".001" or ".L" (a dot and at most 3 more characters). */
+    const size_t dot = bone.name.rfind('.');
+    const std::string tail = (dot != std::string::npos && bone.name.size() - dot <= 4) ?
+                                 bone.name.substr(dot) :
+                                 "";
+    const std::string base = bone.name.substr(0, bone.name.size() - tail.size());
+    std::string candidate = cut(base, MAX_BYTES - int(tail.size())) + tail;
+    for (int number = 1; used.contains(candidate); number++) {
+      char suffix[8];
+      BLI_snprintf(suffix, sizeof(suffix), ".%03d", number);
+      candidate = cut(base, MAX_BYTES - 4) + suffix;
+    }
+    used.add(candidate);
+    bone.name = candidate;
+  }
+}
+
+/**
+ * The self-check of the weights of separate pieces: a bone whose piece has vertices must carry a
+ * weight on some mesh. One that does not is a bug (it was the long name bug), and is counted so
+ * that the run says so instead of "done".
+ */
+static int piece_bones_without_weights(Span<Object *> meshes, const RigResult &rig)
+{
+  Set<std::string> weighted;
+  for (Object *ob : meshes) {
+    const Mesh &mesh = *id_cast<const Mesh *>(ob->data);
+    const int groups_num = BLI_listbase_count(BKE_object_defgroup_list(ob));
+    Vector<bool> used(groups_num, false);
+    for (const MDeformVert &dv : mesh.deform_verts()) {
+      for (int k = 0; k < dv.totweight; k++) {
+        if (dv.dw[k].def_nr < groups_num && dv.dw[k].weight > 0.0f) {
+          used[dv.dw[k].def_nr] = true;
+        }
+      }
+    }
+    int index = 0;
+    for (const bDeformGroup &dg_ref : *BKE_object_defgroup_list(ob)) {
+      if (used[index++]) {
+        weighted.add(dg_ref.name);
+      }
+    }
+  }
+  Vector<bool> has_vertices(rig.bones.size(), false);
+  for (const int b : rig.vertex_bone) {
+    if (b >= 0 && b < rig.bones.size()) {
+      has_vertices[b] = true;
+    }
+  }
+  int missing = 0;
+  for (const int b : rig.bones.index_range()) {
+    missing += has_vertices[b] && !rig.bones[b].no_deform && !weighted.contains(rig.bones[b].name);
+  }
+  return missing;
+}
+
+/**
  * BFA - smart parts (#7373): what was recognized, one translated sentence per group of equal
  * hands. Whole sentences for one hand, two hands and more, so every language can word each of
  * them. A count never stands in front of a noun ("Recognized hands: 3", "fingers: 4"): Blender's
@@ -1765,6 +1852,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     BKE_report(op->reports, RPT_ERROR, RPT_("No center line found in the selected meshes"));
     return cancel();
   }
+  make_bone_names_fit(rig.bones);
 
   /* BFA - vertex groups named like a new bone (hardening, #7373). The root bone never gets a
    * group, so only the deform bones count. A group the tool made on an earlier run (the remembered
@@ -2174,6 +2262,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     put_armature_modifier_first(op, mesh_ob, armature);
     remember(mesh_ob, true);
   }
+  /* BFA - self-check (hardening): a bone of separate pieces whose piece has vertices must carry a
+   * weight. Not "done" when it does not. */
+  const int missing_weights = (weight_mode != WeightMode::None && rig.method == "PIECES") ?
+                                  piece_bones_without_weights(meshes, rig) :
+                                  0;
   cursor.update(1.0f);
 
   /* Selection: the armature alone, active. */
@@ -2262,6 +2355,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   add_lines(parts_notes);
   add_lines({bones_line, weights_line});
+  if (missing_weights > 0) {
+    char missing_line[192];
+    BLI_snprintf_utf8(missing_line,
+                      sizeof(missing_line),
+                      RPT_("Some bones have no weights although their parts have vertices (bones: "
+                           "%d). This is a bug, please report it"),
+                      missing_weights);
+    stage_lines.append({RPT_WARNING, missing_line});
+  }
   /* BFA - Blender's own notes of the weights stage (the bone heat solver's "failed to find a
    * solution for one or more bones") are in the operator's list, which the window manager appends
    * AFTER the operator returns: in a real window they came after the conclusive line and took its
@@ -2293,7 +2395,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const double seconds = now_seconds() - t_start;
   const char *final_text;
   eReportType final_type = RPT_INFO;
-  if (fell_back > 0) {
+  if (missing_weights > 0) {
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info "
+        "editor");
+    final_type = RPT_WARNING;
+  }
+  else if (fell_back > 0) {
     final_text = RPT_(
         "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info "
         "editor");
