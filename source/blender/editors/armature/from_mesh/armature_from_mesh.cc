@@ -3388,8 +3388,9 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   srna.add_bool("recognize_parts")
       .label("Recognize Parts")
       .description(
-          "Recognize parts such as hands and build them from a simple template (palm, fingers and "
-          "thumb). What is not recognized keeps the plain result")
+          "Recognize parts such as hands and feet and build them from a simple template (palm, "
+          "fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not "
+          "recognized keeps the plain result")
       .default_value(true);
   srna.add_bool("bone_colors")
       .label("Bone Colors")
