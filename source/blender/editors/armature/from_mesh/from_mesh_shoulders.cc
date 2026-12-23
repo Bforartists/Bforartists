@@ -364,7 +364,8 @@ int spine_bone_near(const PartsContext &ctx, const PieceBones &pb, const float3 
   float nearest = 0.0f;
   for (const int k : pb.bones.index_range()) {
     const BoneSpec &b = pb.bones[k];
-    const std::string_view name = std::string_view(b.name).substr(ctx.prefix.size());
+    const std::string_view name = std::string_view(b.name).substr(
+        std::min(ctx.prefix.size(), b.name.size()));
     if (pb.chain[k] != 0 || pb.side[k] != 0 || name == "head" || name.starts_with("tail")) {
       continue;
     }
@@ -586,6 +587,8 @@ void place_shoulders(const PartsContext &ctx,
         int p = old_parent[k];
         if (p >= 0 && dropped(p)) {
           p = first;
+          /* A connected bone is built from the tail of its parent: here it would move. */
+          out.bones[k].connect &= k == new_of[first];
         }
         out.bones[k].parent = k == new_of[first] ? clavicle_at : (p >= 0 ? new_of[p] : -1);
       }
