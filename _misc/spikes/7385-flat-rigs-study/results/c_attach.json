@@ -1,0 +1,510 @@
+[
+ {
+  "case": "image",
+  "file": "flat_image",
+  "attach": {
+   "upper_arm.L": {
+    "bones": [
+     "DEF-upper_arm.L"
+    ],
+    "how": "bone parent"
+   },
+   "forearm.L": {
+    "bones": [
+     "DEF-forearm.L"
+    ],
+    "how": "bone parent"
+   },
+   "hand.L": {
+    "bones": [
+     "DEF-hand.L"
+    ],
+    "how": "bone parent"
+   }
+  },
+  "moved_by_attach_mm": 0.0001,
+  "modifiers": {},
+  "layer_parents": {},
+  "fk": {
+   "moved_mm": {
+    "forearm.L": 607.8,
+    "hand.L": 826.2,
+    "upper_arm.L": 229.5
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L": 0.003,
+    "forearm.L": 0.003,
+    "hand.L": 0.0
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "forearm.L": 402.7,
+    "hand.L": 250.6,
+    "upper_arm.L": 336.5
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L": 0.003,
+    "forearm.L": 0.003,
+    "hand.L": 0.0
+   }
+  },
+  "piece_depth_mm": {
+   "forearm.L": -30.0,
+   "hand.L": -40.0,
+   "upper_arm.L": -20.0
+  }
+ },
+ {
+  "case": "mesh",
+  "file": "flat_mesh",
+  "attach": {
+   "upper_arm.L": {
+    "bones": [
+     "DEF-upper_arm.L"
+    ],
+    "how": "bone parent"
+   },
+   "forearm.L": {
+    "bones": [
+     "DEF-forearm.L"
+    ],
+    "how": "bone parent"
+   },
+   "hand.L": {
+    "bones": [
+     "DEF-hand.L"
+    ],
+    "how": "bone parent"
+   }
+  },
+  "moved_by_attach_mm": 0.0,
+  "modifiers": {},
+  "layer_parents": {},
+  "fk": {
+   "moved_mm": {
+    "forearm.L": 575.1,
+    "hand.L": 784.6,
+    "upper_arm.L": 208.5
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L": 0.0,
+    "forearm.L": 0.001,
+    "hand.L": 0.0
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "forearm.L": 309.8,
+    "hand.L": 250.5,
+    "upper_arm.L": 307.4
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L": 0.001,
+    "forearm.L": 0.0,
+    "hand.L": 0.0
+   }
+  },
+  "piece_depth_mm": {
+   "forearm.L": -30.0,
+   "hand.L": -40.0,
+   "upper_arm.L": -20.0
+  }
+ },
+ {
+  "case": "image_onepiece",
+  "file": "flat_image_onepiece",
+  "attach": {
+   "arm.L": {
+    "bones": [
+     "DEF-upper_arm.L",
+     "DEF-forearm.L",
+     "DEF-hand.L"
+    ],
+    "how": "weights",
+    "info": {
+     "vertices": 1764,
+     "cut": "cut into a grid of 1764 vertices"
+    }
+   }
+  },
+  "moved_by_attach_mm": 0.0004,
+  "modifiers": {
+   "arm.L": [
+    "ARMATURE"
+   ]
+  },
+  "layer_parents": {},
+  "fk": {
+   "moved_mm": {
+    "arm.L": 778.9
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {},
+   "edge_stretch": {
+    "edges": 3444,
+    "over_1_5x": 200,
+    "under_half": 44,
+    "worst": 5.89
+   },
+   "edge_stretch_visible": {
+    "edges": 667,
+    "over_1_5x": 0,
+    "under_half": 0,
+    "worst": 1.27
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "arm.L": 609.2
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {},
+   "edge_stretch": {
+    "edges": 3444,
+    "over_1_5x": 441,
+    "under_half": 41,
+    "worst": 11.05
+   },
+   "edge_stretch_visible": {
+    "edges": 667,
+    "over_1_5x": 4,
+    "under_half": 5,
+    "worst": 1.81
+   }
+  },
+  "piece_depth_mm": {
+   "arm.L": -30.0
+  }
+ },
+ {
+  "case": "mesh_onepiece",
+  "file": "flat_mesh_onepiece",
+  "attach": {
+   "arm.L": {
+    "bones": [
+     "DEF-upper_arm.L",
+     "DEF-forearm.L",
+     "DEF-hand.L"
+    ],
+    "how": "weights",
+    "info": {
+     "vertices": 315,
+     "cut": null
+    }
+   }
+  },
+  "moved_by_attach_mm": 0.0001,
+  "modifiers": {
+   "arm.L": [
+    "ARMATURE"
+   ]
+  },
+  "layer_parents": {},
+  "fk": {
+   "moved_mm": {
+    "arm.L": 736.1
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {},
+   "edge_stretch": {
+    "edges": 562,
+    "over_1_5x": 0,
+    "under_half": 0,
+    "worst": 1.38
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "arm.L": 271.2
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {},
+   "edge_stretch": {
+    "edges": 562,
+    "over_1_5x": 15,
+    "under_half": 4,
+    "worst": 2.06
+   }
+  },
+  "piece_depth_mm": {
+   "arm.L": -30.0
+  }
+ },
+ {
+  "case": "gp_layer_parent",
+  "file": "flat_gp",
+  "attach": {
+   "how": "layer parent",
+   "layers": {
+    "upper_arm.L": "DEF-upper_arm.L",
+    "forearm.L": "DEF-forearm.L",
+    "hand.L": "DEF-hand.L"
+   }
+  },
+  "moved_by_attach_mm": 0.0001,
+  "modifiers": {},
+  "layer_parents": {
+   "upper_arm.L": "DEF-upper_arm.L",
+   "forearm.L": "DEF-forearm.L",
+   "hand.L": "DEF-hand.L"
+  },
+  "fk": {
+   "moved_mm": {
+    "forearm.L": 574.8,
+    "hand.L": 784.5,
+    "upper_arm.L": 208.2
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L": 0.0,
+    "forearm.L": 0.0,
+    "hand.L": 0.0
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "forearm.L": 309.7,
+    "hand.L": 250.5,
+    "upper_arm.L": 307.0
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L": 0.0,
+    "forearm.L": 0.0,
+    "hand.L": 0.0
+   }
+  },
+  "gp_depth_order": "2D",
+  "gp_layers": [
+   "thigh.R",
+   "thigh.L",
+   "shin.R",
+   "shin.L",
+   "foot.R",
+   "foot.L",
+   "torso",
+   "head",
+   "upper_arm.R",
+   "upper_arm.L",
+   "forearm.R",
+   "forearm.L",
+   "hand.R",
+   "hand.L"
+  ]
+ },
+ {
+  "case": "gp_weights_per_layer",
+  "file": "flat_gp",
+  "attach": {
+   "how": "weights, one bone per stroke",
+   "groups": [
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "DEF-upper_arm.L"
+   ]
+  },
+  "moved_by_attach_mm": 0.0002,
+  "modifiers": {
+   "Character GP": [
+    "GREASE_PENCIL_ARMATURE"
+   ]
+  },
+  "layer_parents": {},
+  "fk": {
+   "moved_mm": {
+    "forearm.L": 574.8,
+    "hand.L": 784.5,
+    "upper_arm.L": 208.2
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L#0": 0.0,
+    "forearm.L#0": 0.0,
+    "hand.L#0": 0.0
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "forearm.L": 309.7,
+    "hand.L": 250.5,
+    "upper_arm.L": 307.0
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "upper_arm.L#0": 0.0,
+    "forearm.L#0": 0.0,
+    "hand.L#0": 0.0
+   }
+  },
+  "gp_depth_order": "2D",
+  "gp_layers": [
+   "thigh.R",
+   "thigh.L",
+   "shin.R",
+   "shin.L",
+   "foot.R",
+   "foot.L",
+   "torso",
+   "head",
+   "upper_arm.R",
+   "upper_arm.L",
+   "forearm.R",
+   "forearm.L",
+   "hand.R",
+   "hand.L"
+  ]
+ },
+ {
+  "case": "gp_onearm",
+  "file": "flat_gp_onearm",
+  "attach": {
+   "how": "weights, one bone per stroke",
+   "groups": [
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "DEF-upper_arm.L"
+   ]
+  },
+  "moved_by_attach_mm": 0.0002,
+  "modifiers": {
+   "Character GP": [
+    "GREASE_PENCIL_ARMATURE"
+   ]
+  },
+  "layer_parents": {},
+  "fk": {
+   "moved_mm": {
+    "arm.L": 784.5
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "arm.L#0": 0.0,
+    "arm.L#1": 0.0,
+    "arm.L#2": 0.0
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "arm.L": 309.7
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {
+    "arm.L#0": 0.0,
+    "arm.L#1": 0.0,
+    "arm.L#2": 0.0
+   }
+  },
+  "gp_depth_order": "2D",
+  "gp_layers": [
+   "thigh.R",
+   "thigh.L",
+   "shin.R",
+   "shin.L",
+   "foot.R",
+   "foot.L",
+   "torso",
+   "head",
+   "upper_arm.R",
+   "arm.L",
+   "forearm.R",
+   "hand.R"
+  ]
+ },
+ {
+  "case": "gp_onepiece",
+  "file": "flat_gp_onepiece",
+  "attach": {
+   "how": "weights along the chain",
+   "groups": [
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "DEF-upper_arm.L"
+   ]
+  },
+  "moved_by_attach_mm": 0.0002,
+  "modifiers": {
+   "Character GP": [
+    "GREASE_PENCIL_ARMATURE"
+   ]
+  },
+  "layer_parents": {},
+  "fk": {
+   "moved_mm": {
+    "arm.L": 736.9
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {},
+   "stroke_segments": {
+    "n": 98,
+    "over_1_5x": 0,
+    "under_half": 0,
+    "worst": 1.33
+   }
+  },
+  "ik": {
+   "moved_mm": {
+    "arm.L": 270.7
+   },
+   "others_moved_mm": 0.0,
+   "out_of_plane_mm": 0.0,
+   "bones_out_of_plane_mm": 0.0,
+   "piece_vs_its_bone_mm": {},
+   "stroke_segments": {
+    "n": 98,
+    "over_1_5x": 6,
+    "under_half": 2,
+    "worst": 2.03
+   }
+  },
+  "gp_depth_order": "2D",
+  "gp_layers": [
+   "thigh.R",
+   "thigh.L",
+   "shin.R",
+   "shin.L",
+   "foot.R",
+   "foot.L",
+   "torso",
+   "head",
+   "upper_arm.R",
+   "forearm.R",
+   "hand.R",
+   "arm.L"
+  ]
+ }
+]

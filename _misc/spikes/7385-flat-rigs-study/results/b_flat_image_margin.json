@@ -1,0 +1,425 @@
+[
+ {
+  "file": "flat_image_margin",
+  "limb": "arm.L",
+  "drop": "upper arm",
+  "point": [
+   0.29499998688697815,
+   -0.029999999329447746,
+   1.3049999475479126
+  ],
+  "hits": [
+   "forearm.L",
+   "upper_arm.L"
+  ],
+  "picked": "forearm.L",
+  "state": {
+   "kind": "ok",
+   "guess": "shape",
+   "guess_text": "guessed from the shape: please check",
+   "reason": "",
+   "target": "forearm.L",
+   "targets": [
+    "forearm.L",
+    "upper_arm.L",
+    "hand.L",
+    "torso",
+    "head",
+    "thigh.L",
+    "upper_arm.R",
+    "thigh.R",
+    "shin.L",
+    "forearm.R",
+    "shin.R",
+    "foot.L",
+    "hand.R",
+    "foot.R"
+   ],
+   "needs_adjust": true,
+   "finder": "guess:shape",
+   "length": 1.596,
+   "joints": {
+    "shoulder": [
+     0.0005000047385692596,
+     -0.019999999552965164,
+     1.4989999532699585
+    ],
+    "elbow": [
+     0.0003882132878061384,
+     0.02490464597940445,
+     0.9933292269706726
+    ],
+    "wrist": [
+     0.0002753565495368093,
+     0.01891307532787323,
+     0.4828397035598755
+    ],
+    "hand_tip": [
+     -0.01255324762314558,
+     0.01249999925494194,
+     0.03835703060030937
+    ]
+   },
+   "errors": {
+    "shoulder": {
+     "mm": 220.6,
+     "pct": 29.5,
+     "depth_mm": -20.0
+    },
+    "elbow": {
+     "mm": 423.0,
+     "pct": 56.5,
+     "depth_mm": 24.9
+    },
+    "wrist": {
+     "mm": 692.2,
+     "pct": 92.5,
+     "depth_mm": 18.9
+    },
+    "hand_tip": {
+     "mm": 976.7,
+     "pct": 130.5,
+     "depth_mm": 12.5
+    }
+   },
+   "socket": null
+  },
+  "adjust": {
+   "targets": [
+    "forearm.L",
+    "upper_arm.L",
+    "hand.L",
+    "torso",
+    "head",
+    "thigh.L",
+    "upper_arm.R",
+    "thigh.R",
+    "shin.L",
+    "forearm.R",
+    "shin.R",
+    "foot.L",
+    "hand.R",
+    "foot.R"
+   ],
+   "parent_default": true,
+   "skin": {
+    "offered": false,
+    "default": false,
+    "warning": "skinning is not offered for a pile of pieces: they are parented rigidly instead",
+    "reasons": [
+     "several objects"
+    ]
+   },
+   "skin_default": false
+  },
+  "build": {
+   "bones": 14,
+   "deform": 5,
+   "bind": null,
+   "parented": [
+    "foot.L",
+    "foot.R",
+    "forearm.L",
+    "forearm.R",
+    "hand.L",
+    "hand.R",
+    "head",
+    "shin.L",
+    "shin.R",
+    "thigh.L",
+    "thigh.R",
+    "torso",
+    "upper_arm.L",
+    "upper_arm.R"
+   ],
+   "moved_by_build_mm": 0.013,
+   "bound": {
+    "foot.L": "parent BONE DEF-hand.L",
+    "foot.R": "parent BONE DEF-hand.L",
+    "forearm.L": "parent BONE DEF-upper_arm.twist.L",
+    "forearm.R": "parent BONE DEF-upper_arm.twist.L",
+    "hand.L": "parent BONE DEF-forearm.L",
+    "hand.R": "parent BONE DEF-forearm.L",
+    "head": "parent BONE DEF-upper_arm.L",
+    "shin.L": "parent BONE DEF-hand.L",
+    "shin.R": "parent BONE DEF-hand.L",
+    "thigh.L": "parent BONE DEF-forearm.twist.L",
+    "thigh.R": "parent BONE DEF-forearm.twist.L",
+    "torso": "parent BONE DEF-upper_arm.twist.L",
+    "upper_arm.L": "parent BONE DEF-upper_arm.L",
+    "upper_arm.R": "parent BONE DEF-upper_arm.L"
+   },
+   "deform_names": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L"
+   ]
+  }
+ },
+ {
+  "file": "flat_image_margin",
+  "limb": "arm.L",
+  "drop": "forearm",
+  "point": [
+   0.44999998807907104,
+   -0.029999999329447746,
+   1.059999942779541
+  ],
+  "hits": [
+   "forearm.L"
+  ],
+  "picked": "forearm.L",
+  "state": {
+   "kind": "ok",
+   "guess": "shape",
+   "guess_text": "guessed from the shape: please check",
+   "reason": "",
+   "target": "forearm.L",
+   "targets": [
+    "forearm.L",
+    "upper_arm.L",
+    "hand.L",
+    "torso",
+    "head",
+    "thigh.L",
+    "upper_arm.R",
+    "thigh.R",
+    "shin.L",
+    "forearm.R",
+    "shin.R",
+    "foot.L",
+    "hand.R",
+    "foot.R"
+   ],
+   "needs_adjust": true,
+   "finder": "guess:shape",
+   "length": 1.596,
+   "joints": {
+    "shoulder": [
+     0.0005000047385692596,
+     -0.019999999552965164,
+     1.4989999532699585
+    ],
+    "elbow": [
+     0.0003882132878061384,
+     0.02490464597940445,
+     0.9933292269706726
+    ],
+    "wrist": [
+     0.0002753565495368093,
+     0.01891307532787323,
+     0.4828397035598755
+    ],
+    "hand_tip": [
+     -0.01255324762314558,
+     0.01249999925494194,
+     0.03835703060030937
+    ]
+   },
+   "errors": {
+    "shoulder": {
+     "mm": 220.6,
+     "pct": 29.5,
+     "depth_mm": -20.0
+    },
+    "elbow": {
+     "mm": 423.0,
+     "pct": 56.5,
+     "depth_mm": 24.9
+    },
+    "wrist": {
+     "mm": 692.2,
+     "pct": 92.5,
+     "depth_mm": 18.9
+    },
+    "hand_tip": {
+     "mm": 976.7,
+     "pct": 130.5,
+     "depth_mm": 12.5
+    }
+   },
+   "socket": null
+  },
+  "adjust": {
+   "targets": [
+    "forearm.L",
+    "upper_arm.L",
+    "hand.L",
+    "torso",
+    "head",
+    "thigh.L",
+    "upper_arm.R",
+    "thigh.R",
+    "shin.L",
+    "forearm.R",
+    "shin.R",
+    "foot.L",
+    "hand.R",
+    "foot.R"
+   ],
+   "parent_default": true,
+   "skin": {
+    "offered": false,
+    "default": false,
+    "warning": "skinning is not offered for a pile of pieces: they are parented rigidly instead",
+    "reasons": [
+     "several objects"
+    ]
+   },
+   "skin_default": false
+  },
+  "build": {
+   "bones": 14,
+   "deform": 5,
+   "bind": null,
+   "parented": [
+    "foot.L",
+    "foot.R",
+    "forearm.L",
+    "forearm.R",
+    "hand.L",
+    "hand.R",
+    "head",
+    "shin.L",
+    "shin.R",
+    "thigh.L",
+    "thigh.R",
+    "torso",
+    "upper_arm.L",
+    "upper_arm.R"
+   ],
+   "moved_by_build_mm": 0.013,
+   "bound": {
+    "foot.L": "parent BONE DEF-hand.L",
+    "foot.R": "parent BONE DEF-hand.L",
+    "forearm.L": "parent BONE DEF-upper_arm.twist.L",
+    "forearm.R": "parent BONE DEF-upper_arm.twist.L",
+    "hand.L": "parent BONE DEF-forearm.L",
+    "hand.R": "parent BONE DEF-forearm.L",
+    "head": "parent BONE DEF-upper_arm.L",
+    "shin.L": "parent BONE DEF-hand.L",
+    "shin.R": "parent BONE DEF-hand.L",
+    "thigh.L": "parent BONE DEF-forearm.twist.L",
+    "thigh.R": "parent BONE DEF-forearm.twist.L",
+    "torso": "parent BONE DEF-upper_arm.twist.L",
+    "upper_arm.L": "parent BONE DEF-upper_arm.L",
+    "upper_arm.R": "parent BONE DEF-upper_arm.L"
+   },
+   "deform_names": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L"
+   ]
+  }
+ },
+ {
+  "file": "flat_image_margin",
+  "limb": "arm.L",
+  "drop": "hand",
+  "point": [
+   0.5625,
+   -0.029999999329447746,
+   0.8675000071525574
+  ],
+  "hits": [
+   "hand.L",
+   "forearm.L"
+  ],
+  "picked": "hand.L",
+  "state": {
+   "kind": "doubtful",
+   "guess": null,
+   "guess_text": null,
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "target": "hand.L",
+   "targets": null,
+   "needs_adjust": false,
+   "finder": "limb",
+   "length": 0.0,
+   "joints": {},
+   "errors": {},
+   "socket": null
+  },
+  "default_state": {
+   "kind": "ok",
+   "guess": "default",
+   "guess_text": "nothing found under the cursor: the part's default shape, please place it",
+   "reason": "",
+   "target": null,
+   "targets": [],
+   "needs_adjust": true,
+   "finder": "guess:default",
+   "length": 0.7,
+   "joints": {
+    "shoulder": [
+     0.5625,
+     -0.029999999329447746,
+     0.8675000071525574
+    ],
+    "elbow": [
+     0.8375614881515503,
+     -0.029999999329447746,
+     0.8801175355911255
+    ],
+    "wrist": [
+     1.0672000646591187,
+     -0.029999999329447746,
+     0.8675000071525574
+    ],
+    "hand_tip": [
+     1.2625000476837158,
+     -0.029999999329447746,
+     0.8675000071525574
+    ]
+   },
+   "errors": {
+    "shoulder": {
+     "mm": 663.8,
+     "pct": 88.7,
+     "depth_mm": -30.0
+    },
+    "elbow": {
+     "mm": 547.1,
+     "pct": 73.1,
+     "depth_mm": -30.0
+    },
+    "wrist": {
+     "mm": 552.0,
+     "pct": 73.8,
+     "depth_mm": -30.0
+    },
+    "hand_tip": {
+     "mm": 661.5,
+     "pct": 88.4,
+     "depth_mm": -30.0
+    }
+   },
+   "socket": null
+  },
+  "adjust": {
+   "targets": [],
+   "parent_default": false,
+   "skin": {},
+   "skin_default": false
+  },
+  "build": {
+   "bones": 14,
+   "deform": 5,
+   "bind": null,
+   "parented": [],
+   "moved_by_build_mm": 0.0,
+   "bound": {},
+   "deform_names": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L"
+   ]
+  }
+ }
+]

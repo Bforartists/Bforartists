@@ -1,0 +1,63 @@
+{
+ "program": "5.4.0 Alpha",
+ "cases": {
+  "gp_layer_parent": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 3,
+   "modifiers": []
+  },
+  "gp_onearm": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 0,
+   "modifiers": [
+    "GREASE_PENCIL_ARMATURE"
+   ]
+  },
+  "gp_onepiece": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 0,
+   "modifiers": [
+    "GREASE_PENCIL_ARMATURE"
+   ]
+  },
+  "gp_weights_per_layer": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 0,
+   "modifiers": [
+    "GREASE_PENCIL_ARMATURE"
+   ]
+  },
+  "image": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 0,
+   "modifiers": []
+  },
+  "image_onepiece": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 0,
+   "modifiers": [
+    "ARMATURE"
+   ]
+  },
+  "mesh": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 0,
+   "modifiers": []
+  },
+  "mesh_onepiece": {
+   "worst_mm": 0.0,
+   "counts_equal": true,
+   "layer_parents": 0,
+   "modifiers": [
+    "ARMATURE"
+   ]
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "tag": "trial_gp_hard",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged",
+   "ok": true
+  },
+  {
+   "name": "Build pressed",
+   "ok": true,
+   "x": 596.5
+  },
+  {
+   "name": "Ctrl+Z gives the scene back",
+   "ok": true,
+   "presses": 1
+  },
+  {
+   "name": "Ctrl+Shift+Z builds it again",
+   "ok": true,
+   "differs": []
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 2.9744679927825928
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Part Arm": 0
+ },
+ "mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "flat",
+  "text": "flat drawing, 3 pieces: please check",
+  "targets": [
+   "Character GP"
+  ],
+  "highlight": {
+   "Character GP": {
+    "line_points": 0,
+    "triangle_points": 1314
+   }
+  },
+  "error_mm": {
+   "shoulder": 2,
+   "elbow": 2,
+   "wrist": 23,
+   "hand_tip": 1
+  }
+ },
+ "adjust_open": true,
+ "built": {
+  "armatures": [
+   "Arm Rig"
+  ],
+  "parents": {},
+  "layers": {},
+  "mods": {
+   "Character GP": [
+    "Rig kit (flat)"
+   ]
+  },
+  "verts": {}
+ },
+ "undo": {
+  "presses": 1,
+  "not_restored": {}
+ },
+ "elapsed_s": 33.1,
+ "all_ok": true
+}

@@ -1,0 +1,317 @@
+[
+ {
+  "file": "flat_mesh_bent",
+  "limb": "arm.L",
+  "drop": "upper arm",
+  "point": [
+   0.29499998688697815,
+   -0.029999999329447746,
+   1.3049999475479126
+  ],
+  "hits": [
+   "upper_arm.L"
+  ],
+  "picked": "upper_arm.L",
+  "state": {
+   "kind": "doubtful",
+   "guess": null,
+   "guess_text": null,
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "target": "upper_arm.L",
+   "targets": null,
+   "needs_adjust": false,
+   "finder": "limb",
+   "length": 0.0,
+   "joints": {},
+   "errors": {},
+   "socket": null
+  },
+  "default_state": {
+   "kind": "ok",
+   "guess": "default",
+   "guess_text": "nothing found under the cursor: the part's default shape, please place it",
+   "reason": "",
+   "target": null,
+   "targets": [],
+   "needs_adjust": true,
+   "finder": "guess:default",
+   "length": 0.7,
+   "joints": {
+    "shoulder": [
+     0.29499998688697815,
+     -0.029999999329447746,
+     1.3049999475479126
+    ],
+    "elbow": [
+     0.5700615048408508,
+     -0.029999999329447746,
+     1.3176172971725464
+    ],
+    "wrist": [
+     0.7997000217437744,
+     -0.029999999329447746,
+     1.304999828338623
+    ],
+    "hand_tip": [
+     0.9950000047683716,
+     -0.029999999329447746,
+     1.3049999475479126
+    ]
+   },
+   "errors": {
+    "shoulder": {
+     "mm": 151.2,
+     "pct": 20.3,
+     "depth_mm": -30.0
+    },
+    "elbow": {
+     "mm": 234.7,
+     "pct": 31.5,
+     "depth_mm": -30.0
+    },
+    "wrist": {
+     "mm": 201.7,
+     "pct": 27.1,
+     "depth_mm": -30.0
+    },
+    "hand_tip": {
+     "mm": 296.2,
+     "pct": 39.7,
+     "depth_mm": -30.0
+    }
+   },
+   "socket": null
+  },
+  "adjust": {
+   "targets": [],
+   "parent_default": false,
+   "skin": {},
+   "skin_default": false
+  },
+  "build": {
+   "bones": 14,
+   "deform": 5,
+   "bind": null,
+   "parented": [],
+   "moved_by_build_mm": 0.0,
+   "bound": {},
+   "deform_names": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L"
+   ]
+  }
+ },
+ {
+  "file": "flat_mesh_bent",
+  "limb": "arm.L",
+  "drop": "forearm",
+  "point": [
+   0.4912000000476837,
+   -0.029999999329447746,
+   1.2633999586105347
+  ],
+  "hits": [
+   "forearm.L"
+  ],
+  "picked": "forearm.L",
+  "state": {
+   "kind": "doubtful",
+   "guess": null,
+   "guess_text": null,
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "target": "forearm.L",
+   "targets": null,
+   "needs_adjust": false,
+   "finder": "limb",
+   "length": 0.0,
+   "joints": {},
+   "errors": {},
+   "socket": null
+  },
+  "default_state": {
+   "kind": "ok",
+   "guess": "default",
+   "guess_text": "nothing found under the cursor: the part's default shape, please place it",
+   "reason": "",
+   "target": null,
+   "targets": [],
+   "needs_adjust": true,
+   "finder": "guess:default",
+   "length": 0.7,
+   "joints": {
+    "shoulder": [
+     0.4912000000476837,
+     -0.029999999329447746,
+     1.2633999586105347
+    ],
+    "elbow": [
+     0.7662615180015564,
+     -0.029999999329447746,
+     1.276017427444458
+    ],
+    "wrist": [
+     0.99590003490448,
+     -0.029999999329447746,
+     1.2633999586105347
+    ],
+    "hand_tip": [
+     1.1912000179290771,
+     -0.029999999329447746,
+     1.2633999586105347
+    ]
+   },
+   "errors": {
+    "shoulder": {
+     "mm": 326.8,
+     "pct": 43.9,
+     "depth_mm": -30.0
+    },
+    "elbow": {
+     "mm": 398.0,
+     "pct": 53.4,
+     "depth_mm": -30.0
+    },
+    "wrist": {
+     "mm": 402.2,
+     "pct": 54.0,
+     "depth_mm": -30.0
+    },
+    "hand_tip": {
+     "mm": 491.9,
+     "pct": 66.0,
+     "depth_mm": -30.0
+    }
+   },
+   "socket": null
+  },
+  "adjust": {
+   "targets": [],
+   "parent_default": false,
+   "skin": {},
+   "skin_default": false
+  },
+  "build": {
+   "bones": 14,
+   "deform": 5,
+   "bind": null,
+   "parented": [],
+   "moved_by_build_mm": 0.0,
+   "bound": {},
+   "deform_names": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L"
+   ]
+  }
+ },
+ {
+  "file": "flat_mesh_bent",
+  "limb": "arm.L",
+  "drop": "hand",
+  "point": [
+   0.6684000492095947,
+   -0.029999999329447746,
+   1.396299958229065
+  ],
+  "hits": [
+   "hand.L"
+  ],
+  "picked": "hand.L",
+  "state": {
+   "kind": "doubtful",
+   "guess": null,
+   "guess_text": null,
+   "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+   "target": "hand.L",
+   "targets": null,
+   "needs_adjust": false,
+   "finder": "limb",
+   "length": 0.0,
+   "joints": {},
+   "errors": {},
+   "socket": null
+  },
+  "default_state": {
+   "kind": "ok",
+   "guess": "default",
+   "guess_text": "nothing found under the cursor: the part's default shape, please place it",
+   "reason": "",
+   "target": null,
+   "targets": [],
+   "needs_adjust": true,
+   "finder": "guess:default",
+   "length": 0.7,
+   "joints": {
+    "shoulder": [
+     0.6684000492095947,
+     -0.029999999329447746,
+     1.396299958229065
+    ],
+    "elbow": [
+     0.9434615969657898,
+     -0.029999999329447746,
+     1.4089175462722778
+    ],
+    "wrist": [
+     1.1731001138687134,
+     -0.029999999329447746,
+     1.3963000774383545
+    ],
+    "hand_tip": [
+     1.3684000968933105,
+     -0.029999999329447746,
+     1.396299958229065
+    ]
+   },
+   "errors": {
+    "shoulder": {
+     "mm": 459.6,
+     "pct": 61.7,
+     "depth_mm": -30.0
+    },
+    "elbow": {
+     "mm": 608.2,
+     "pct": 81.6,
+     "depth_mm": -30.0
+    },
+    "wrist": {
+     "mm": 572.8,
+     "pct": 76.9,
+     "depth_mm": -30.0
+    },
+    "hand_tip": {
+     "mm": 635.9,
+     "pct": 85.3,
+     "depth_mm": -30.0
+    }
+   },
+   "socket": null
+  },
+  "adjust": {
+   "targets": [],
+   "parent_default": false,
+   "skin": {},
+   "skin_default": false
+  },
+  "build": {
+   "bones": 14,
+   "deform": 5,
+   "bind": null,
+   "parented": [],
+   "moved_by_build_mm": 0.0,
+   "bound": {},
+   "deform_names": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L",
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L"
+   ]
+  }
+ }
+]

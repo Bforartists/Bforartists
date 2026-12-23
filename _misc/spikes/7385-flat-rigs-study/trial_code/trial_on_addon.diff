@@ -1,0 +1,189 @@
+diff -ruN --strip-trailing-cr -x __pycache__ -x '*.blend' -x '*.png' -x flat.py baseline/bfa_rigging/adjust.py bfa_rigging/adjust.py
+--- baseline/bfa_rigging/adjust.py	2026-12-23 13:21:25.433577000 -0500
++++ bfa_rigging/adjust.py	2026-12-23 13:25:06.013251400 -0500
+@@ -387,9 +387,11 @@
+     part = part_from_state(state, defn)
+     t = state["tube"]
+     objs = [bpy.data.objects[n] for n in (state.get("targets") or []) if n in bpy.data.objects and bpy.data.objects[n].type == 'MESH']
++    if state.get("flat"):          # BFA - flat rigs study: a Grease Pencil object is a target too
++        objs = [bpy.data.objects[n] for n in state["targets"] if n in bpy.data.objects]
+     g = state.get("guess") or {}
+     skin = None
+-    if len(objs) == 1:
++    if len(objs) == 1 and not state.get("flat"):          # BFA - flat rigs study: flat
+         skin = attach.skin_info(objs[0], context.evaluated_depsgraph_get(), g.get("kind") == "mesh")
+         # a guess that is not the mesh finder's is not a measured limb: no skin by default (the maintainer: do not bog the artist down with messy weights)
+         if g.get("kind") in ("shape", "group", "default", "tree"):
+@@ -399,7 +401,11 @@
+     elif len(objs) > 1:
+         skin = dict(offered=False, default=False, warning="skinning is not offered for a pile of pieces: they are parented rigidly instead", reasons=["several objects"])
+     title = "Adjust: %s" % part["label"]
+-    _start(context, "drop", [part], title, g.get("text", ""), objs, len(objs) >= 2, skin)
++    if state.get("flat"):          # BFA - flat rigs study: attaching is by the flat rules, never automatic weights
++        skin = dict(offered=False, default=False, warning=None, reasons=["flat target"])
++    _start(context, "drop", [part], title, g.get("text", ""), objs, len(objs) >= 2 or bool(state.get("flat")), skin)
++    if state.get("flat"):
++        context.window_manager.bfa_rig_adj_parent = True
+     rigged = [o.name for o in objs if is_rigged(o)]
+     for n in rigged:
+         ADJ["objs"][n] = False          # pieces an earlier part already took are left out unless the artist clicks them in
+@@ -516,6 +522,12 @@
+             u = Vector((0, 0, 1))
+         o, d = drop.RegionView(region, rv3d).ray_at(mouse)
+         return closest_on_line(o, d, start if start is not None else cur, u)
++    st_ = part.get("state") or {}
++    if st_.get("flat"):          # BFA - flat rigs study: a flat part is placed on its plane; there is no depth to guess
++        n_, depth_ = Vector(st_["flat"]["plane"][0]), st_["flat"]["plane"][1]
++        o, d = drop.RegionView(region, rv3d).ray_at(mouse)
++        if abs(d.dot(n_)) > 1e-3:
++            return o + d * ((depth_ - o.dot(n_)) / d.dot(n_))
+     if context.window_manager.bfa_rig_adj_snap and not alt and ADJ.get("snap"):
+         length = sum((part["pos"][a] - part["pos"][b]).length for a, b in zip(part["joint_names"], part["joint_names"][1:]))
+         limit = max(2.0 * context.window_manager.bfa_rig_max_radius, 0.5 * length)
+@@ -826,9 +838,14 @@
+         skin_info = ADJ.get("skin_info") or {}
+         skin = bool(wm.bfa_rig_adj_skin and skin_info.get("offered", False))
+         opts = dict(skin=skin, skin_foreign_ok=bool(skin and skin_info.get("warning")), parent_objects=objs, moved=sorted(part["moved"]), flip_bend=bool(part.get("flip_bend")))
++        if st.get("flat"):          # BFA - flat rigs study
++            st["tube"]["obj"], st["tube"]["objs"] = None, []
++            opts.update(skin=False, parent_objects=[], flat_pieces=st["flat"]["pieces"] if wm.bfa_rig_adj_parent else [])
+         rep = drop.build_from_state(context, st, defn, opts=opts)
+         text = "Built %s: %d bones%s%s" % (rep["part_collection"], len(rep["bones"]), ", skinned" if (rep.get("bind") or rep.get("bind_extra")) else ", bones only",
+                                          (", %d objects parented in %d sub-trees" % (len(rep["parented"]["assigned"]), len(rep["parented"]["units"]))) if rep.get("parented") else "")
++        if rep.get("flat_attach"):   # BFA - flat rigs study: "bones only" alone would hide that the drawing was attached
++            text = "Built %s: %d bones, %d pieces attached" % (rep["part_collection"], len(rep["bones"]), len(st["flat"]["pieces"]))
+         ADJ["last_report"] = rep
+         return text
+     rig = bpy.data.objects[ADJ["rig"]]
+diff -ruN --strip-trailing-cr -x __pycache__ -x '*.blend' -x '*.png' -x flat.py baseline/bfa_rigging/drop.py bfa_rigging/drop.py
+--- baseline/bfa_rigging/drop.py	2026-12-23 13:21:25.388012500 -0500
++++ bfa_rigging/drop.py	2026-12-23 13:26:15.079710500 -0500
+@@ -309,7 +309,8 @@
+     if b is None or b[2] != hl["sig"]:
+         sh_l = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+         sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
+-        b = (batch_for_shader(sh_l, 'LINES', {"pos": hl["lines"]}), batch_for_shader(sh_f, 'TRIS', {"pos": hl["tris"]}), hl["sig"])
++        # BFA - flat rigs study: a batch from an empty array raises, and the exception stops everything drawn after it; a flat target has no lines
++        b = (batch_for_shader(sh_l, 'LINES', {"pos": hl["lines"]}) if len(hl["lines"]) else None, batch_for_shader(sh_f, 'TRIS', {"pos": hl["tris"]}), hl["sig"])
+         _hl_batches[name] = b
+     sh_l = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+     sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
+@@ -317,14 +318,15 @@
+     gpu.state.depth_test_set('LESS_EQUAL')
+     gpu.state.face_culling_set('NONE')
+     sh_f.bind()
+-    sh_f.uniform_float("color", COL_TARGET_FILL)
++    sh_f.uniform_float("color", hl.get("fill", COL_TARGET_FILL))          # BFA - flat rigs study: a flat target has its own fill and no lines
+     b[1].draw(sh_f)
+     vp = gpu.state.viewport_get()
+-    sh_l.bind()
+-    sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
+-    sh_l.uniform_float("lineWidth", 1.0)
+-    sh_l.uniform_float("color", COL_TARGET_LINE)
+-    b[0].draw(sh_l)
++    if len(hl["lines"]):                     # BFA - flat rigs study
++        sh_l.bind()
++        sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
++        sh_l.uniform_float("lineWidth", 1.0)
++        sh_l.uniform_float("color", COL_TARGET_LINE)
++        b[0].draw(sh_l)
+     gpu.state.depth_test_set('NONE')
+     gpu.state.blend_set('NONE')
+ 
+@@ -747,6 +749,31 @@
+                 targets=[o.name for o in targets], attach=None, guess=dict(kind=g["kind"], text=g["text"], confidence=g["confidence"], notes=g["notes"], confident=False), needs_adjust=True)
+ 
+ 
++# BFA - flat rigs study: the state of a flat target, and its highlight (an area fill, no wire)
++def _flat_fill(name, tris, colour):
++    _hl_serial[0] += 1
++    _highlights[name] = dict(lines=np.zeros((0, 3), np.float32), tris=tris, sig=(_hl_serial[0], len(tris)), fill=colour)
++
++
++def _flat_state(depsgraph, scene, variant, fs, sockets, origin, direction, hits, allowed):
++    from . import flat
++    g = flat.guess_for(depsgraph, scene, variant, fs, limb.is_leg(variant), tube.SPECS[variant]["landmarks"], origin, direction, hits=hits, allowed=allowed)
++    if g is None:
++        return None
++    if g.get("failed"):
++        _flat_fill(g["obj"], g["fill"], (1.0, 0.55, 0.1, 0.35))
++        t = dict(ok=False, reason=g["reason"], c0=g["at"], points=[], radii=[], joints=[], obj=None, finder="flat")
++        return dict(kind="doubtful", tube=t, sockets=sockets, socket_index=None, reason=g["reason"], variant=variant, ray=(Vector(origin), Vector(direction)), target=g["obj"],
++                    targets=[g["obj"]], attach=None, needs_adjust=False)
++    g["targets"] = [bpy.data.objects[n] for n in g["flat"]["fill"]]
++    for n, tris in g["flat"]["fill"].items():
++        _flat_fill(n, tris, flat.COL_CHAIN)
++    st = _state_from_guess(g, variant, sockets, origin, direction, None)
++    st["flat"] = g["flat"]
++    st["target"] = g["targets"][0].name
++    return st
++
++
+ def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, max_radius=0.12, target=None, sockets=None, finder=None,
+                allowed=None, picked=None):
+     """The preview state for a cursor ray. Round 4's finder (_make_state_core) with the guesses of #7288 around it, in the brief's order:
+@@ -762,6 +789,11 @@
+     picked = picked if picked is not None else pick_target(depsgraph, o, d, allowed)
+     hits, body, why = picked
+     socket_under = fs["kind"] != "trunk" and nearest_socket(origin, direction, sockets, SOCKET_RADIUS, None) is not None
++    # BFA - flat rigs study: a flat piece (picture, cut mesh, Grease Pencil stroke) under the cursor is read as what is visible, before the 3D guesses, which need thickness
++    if not socket_under and fs["kind"] == "limb" and variant in tube.SPECS:
++        st = _flat_state(depsgraph, scene, variant, fs, sockets, o, d, hits, allowed)
++        if st is not None:
++            return st
+     # 2. the object tree
+     if body is not None and not socket_under and fs["kind"] != "trunk" and variant in guesses.NAME_WORDS and guesses.tree_applicable(body):
+         key = ("tree", body.name, variant, bool(flip))
+@@ -909,7 +941,7 @@
+     if i is not None and state["sockets"][i].get("side") in ("L", "R"):
+         return state["sockets"][i]["side"]
+     root = state["tube"]["joints"][0][1]
+-    if (state.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default"):
++    if (state.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default", "flat"):     # BFA - flat rigs study: flat
+         return "R" if root.x < 0 else "L"           # BFA #7288: a guess that is not on one body's frame: the character convention in world space (L is +X)
+     if obj is None:          # a part built on a socket with no mesh under it and no side on the socket (the wrist socket): the socket armature's own frame
+         i = state.get("socket_index")
+@@ -1056,6 +1088,10 @@
+     if opts.get("parent_objects"):
+         parented, plan = attach.parent_objects(out, rep["deform_bones"], list(opts["parent_objects"]))
+         rep["parented"] = plan
++    if opts.get("flat_pieces"):          # BFA - flat rigs study: pieces to the bone of their own segment, strokes by layer parent or weights
++        from . import flat
++        rep["flat_attach"] = flat.attach(out, rep["deform_bones"], [p for _n, p, _s in t["joints"]], opts["flat_pieces"])
++        context.view_layer.objects.active = out
+     LAST_BUILT.clear()
+     LAST_BUILT.update(dict(armature=rep["armature"], new_armature=rep["new_armature"], bones=rep["bones"], collection=rep["part_collection"],
+                            mesh=body.name if body is not None else None, deform_bones=rep["deform_bones"], weights_before=weights_before,
+@@ -1323,7 +1359,7 @@
+             t = st["tube"]
+             if st.get("socket_index") is not None:
+                 where = "socket %s" % st["sockets"][st["socket_index"]]["label"]
+-            elif (st.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default"):
++            elif (st.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default", "flat"):      # BFA - flat rigs study: flat
+                 where = "%s, %.0f cm: %s. Release to adjust" % (st["guess"]["kind"], t["length"] * 100, st["guess"]["text"])      # BFA #7288
+             elif st.get("attach"):
+                 where = "%s (%s)" % ("limb (%.0f cm)" % (t["length"] * 100), "parented to bone %s" % st["attach"]["bone"])
+@@ -1354,6 +1390,8 @@
+             o, d = RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
+             picked = pick_target(context.evaluated_depsgraph_get(), o, d, self.allowed)
+             name = picked[1].name if picked[1] is not None else None
++        if name is None and "flat" in self.state:          # BFA - flat rigs study: a Grease Pencil target is no mesh the ray cast sees
++            return
+         if name != self.state.get("target") and name not in (self.state.get("targets") or ()):
+             self.state = {"kind": "outside", "sockets": self.sockets, "target": name}
+             _preview["state"] = self.state
+diff -ruN --strip-trailing-cr -x __pycache__ -x '*.blend' -x '*.png' -x flat.py baseline/bfa_rigging/refit.py bfa_rigging/refit.py
+--- baseline/bfa_rigging/refit.py	2026-12-23 13:21:25.594317700 -0500
++++ bfa_rigging/refit.py	2026-12-23 13:21:17.262879100 -0500
+@@ -943,6 +943,11 @@
+             continue
+         dp = pb[new_names[b.name]]
+         _copy_props(sp, dp, POSE_PROPS)
++        # BFA - flat rigs study: bendy curve offsets and widths are metres in the bone, so they follow the length of the segment the bone follows (first build only)
++        if arm.bones[new_names[b.name]].bbone_segments > 1:
++            f_ = fit_store[new_names[b.name]]["sr"]
++            for k_ in ("bbone_curveinx", "bbone_curveinz", "bbone_curveoutx", "bbone_curveoutz", "bbone_x", "bbone_z"):
++                setattr(arm.bones[new_names[b.name]], k_, getattr(b, k_) * f_)
+         if sp.custom_shape is not None:
+             dp.custom_shape = sp.custom_shape
+             stats["shapes"] += 1

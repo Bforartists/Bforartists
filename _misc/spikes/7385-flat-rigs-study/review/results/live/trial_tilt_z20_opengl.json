@@ -1,0 +1,214 @@
+{
+ "tag": "trial_tilt_z20",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged",
+   "ok": true
+  },
+  {
+   "name": "Build pressed",
+   "ok": true,
+   "x": 668.5
+  },
+  {
+   "name": "Ctrl+Z gives the scene back",
+   "ok": true,
+   "presses": 1
+  },
+  {
+   "name": "Ctrl+Shift+Z builds it again",
+   "ok": true,
+   "differs": []
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.277174234390259
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Part Arm": 0
+ },
+ "mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "shape",
+  "text": "guessed from the shape: please check",
+  "targets": [
+   "hand.R",
+   "forearm.R",
+   "upper_arm.R",
+   "torso",
+   "head",
+   "thigh.R",
+   "upper_arm.L",
+   "thigh.L",
+   "shin.L",
+   "shin.R",
+   "forearm.L",
+   "hand.L",
+   "foot.L",
+   "foot.R"
+  ],
+  "highlight": {
+   "hand.R": {
+    "line_points": 56148,
+    "triangle_points": 56148
+   },
+   "forearm.R": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "upper_arm.R": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "torso": {
+    "line_points": 54708,
+    "triangle_points": 54708
+   },
+   "head": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "thigh.R": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "upper_arm.L": {
+    "line_points": 54708,
+    "triangle_points": 54708
+   },
+   "thigh.L": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "shin.L": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "shin.R": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "forearm.L": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "hand.L": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "foot.L": {
+    "line_points": 8,
+    "triangle_points": 6
+   },
+   "foot.R": {
+    "line_points": 8,
+    "triangle_points": 6
+   }
+  },
+  "error_mm": {
+   "shoulder": 248,
+   "elbow": 441,
+   "wrist": 728,
+   "hand_tip": 986
+  }
+ },
+ "adjust_open": true,
+ "built": {
+  "armatures": [
+   "Arm Rig"
+  ],
+  "parents": {
+   "foot.L": [
+    "Arm Rig",
+    "DEF-hand.L"
+   ],
+   "foot.R": [
+    "Arm Rig",
+    "DEF-hand.L"
+   ],
+   "forearm.L": [
+    "Arm Rig",
+    "DEF-upper_arm.twist.L"
+   ],
+   "forearm.R": [
+    "Arm Rig",
+    "DEF-upper_arm.twist.L"
+   ],
+   "hand.L": [
+    "Arm Rig",
+    "DEF-forearm.L"
+   ],
+   "hand.R": [
+    "Arm Rig",
+    "DEF-forearm.L"
+   ],
+   "head": [
+    "Arm Rig",
+    "DEF-upper_arm.L"
+   ],
+   "shin.L": [
+    "Arm Rig",
+    "DEF-hand.L"
+   ],
+   "shin.R": [
+    "Arm Rig",
+    "DEF-hand.L"
+   ],
+   "thigh.L": [
+    "Arm Rig",
+    "DEF-forearm.L"
+   ],
+   "thigh.R": [
+    "Arm Rig",
+    "DEF-forearm.L"
+   ],
+   "torso": [
+    "Arm Rig",
+    "DEF-upper_arm.twist.L"
+   ],
+   "upper_arm.L": [
+    "Arm Rig",
+    "DEF-upper_arm.L"
+   ],
+   "upper_arm.R": [
+    "Arm Rig",
+    "DEF-upper_arm.L"
+   ]
+  },
+  "layers": {},
+  "mods": {},
+  "verts": {
+   "foot.L": 4,
+   "foot.R": 4,
+   "forearm.L": 4,
+   "forearm.R": 4,
+   "hand.L": 4,
+   "hand.R": 4,
+   "head": 4,
+   "shin.L": 4,
+   "shin.R": 4,
+   "thigh.L": 4,
+   "thigh.R": 4,
+   "torso": 4,
+   "upper_arm.L": 4,
+   "upper_arm.R": 4
+  }
+ },
+ "undo": {
+  "presses": 1,
+  "not_restored": {}
+ },
+ "elapsed_s": 33.2,
+ "all_ok": true
+}

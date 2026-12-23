@@ -1,0 +1,840 @@
+{
+ "foot": [
+  {
+   "file": "flat_gp",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_bent",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_bent",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_bent",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_bent",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_bent",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_bent",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onearm",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onearm",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onearm",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onearm",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onearm",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onearm",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onepiece",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onepiece",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onepiece",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.L#0",
+    "Character GP/shin.L#0",
+    "Character GP/foot.L#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onepiece",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onepiece",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_gp_onepiece",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "Character GP/thigh.R#0",
+    "Character GP/shin.R#0",
+    "Character GP/foot.R#0"
+   ]
+  },
+  {
+   "file": "flat_image",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_across",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_across",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_across",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_across",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_across",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_across",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_bent",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_bent",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_bent",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_bent",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_bent",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_bent",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_gap",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_gap",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_gap",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_gap",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_gap",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_gap",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_margin",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_margin",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_margin",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_margin",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_margin",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_margin",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_onepiece",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_onepiece",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_onepiece",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_image_onepiece",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_onepiece",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_image_onepiece",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 408.3,
+   "pieces": [
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh_bent",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh_bent",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh_bent",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh_bent",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh_bent",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh_bent",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh_onepiece",
+   "limb": "leg.L",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh_onepiece",
+   "limb": "leg.L",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh_onepiece",
+   "limb": "leg.L",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ]
+  },
+  {
+   "file": "flat_mesh_onepiece",
+   "limb": "leg.R",
+   "f": 0.3,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh_onepiece",
+   "limb": "leg.R",
+   "f": 0.5,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  },
+  {
+   "file": "flat_mesh_onepiece",
+   "limb": "leg.R",
+   "f": 0.7,
+   "worst": 6.1,
+   "pieces": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+   ]
+  }
+ ],
+ "flip": [
+  {
+   "case": "base",
+   "changes": false
+  },
+  {
+   "case": "side_view",
+   "changes": false
+  },
+  {
+   "case": "gp_base",
+   "changes": false
+  }
+ ]
+}

@@ -1,0 +1,619 @@
+{
+ "source": {
+  "settings": {
+   "upper_arm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.0,
+    "bbone_curveoutx": 0.03,
+    "bbone_easein": 1.0,
+    "bbone_easeout": 0.6,
+    "bbone_x": 0.012,
+    "bbone_z": 0.012,
+    "handle_start": "hdl_shoulder.L",
+    "handle_end": "hdl_elbow.L",
+    "length_m": 0.2828,
+    "stretch_to": [
+     "ctl_elbow.L"
+    ]
+   },
+   "forearm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.03,
+    "bbone_curveoutx": 0.0,
+    "bbone_easein": 0.6,
+    "bbone_easeout": 1.0,
+    "bbone_x": 0.012,
+    "bbone_z": 0.012,
+    "handle_start": "hdl_elbow.L",
+    "handle_end": "hdl_wrist.L",
+    "length_m": 0.2532,
+    "stretch_to": [
+     "ctl_wrist.L"
+    ]
+   }
+  },
+  "rest": {
+   "shape": {
+    "upper_arm.L": [
+     0.0,
+     -0.001,
+     -0.0044,
+     -0.0094,
+     -0.0156,
+     -0.0224,
+     -0.0295,
+     -0.0365,
+     -0.043,
+     -0.0487,
+     -0.053,
+     -0.0554,
+     -0.055,
+     -0.0507,
+     -0.0408,
+     -0.0228,
+     0.0
+    ],
+    "forearm.L": [
+     0.0,
+     -0.0314,
+     -0.0508,
+     -0.0614,
+     -0.0659,
+     -0.0661,
+     -0.0631,
+     -0.058,
+     -0.0515,
+     -0.044,
+     -0.0359,
+     -0.0278,
+     -0.02,
+     -0.0129,
+     -0.007,
+     -0.0029,
+     0.0
+    ]
+   },
+   "elbow": [
+    33.42,
+    1.968
+   ]
+  },
+  "posed_elbow_down_14cm": {
+   "shape": {
+    "upper_arm.L": [
+     0.0,
+     0.0217,
+     0.0333,
+     0.037,
+     0.0349,
+     0.0285,
+     0.0191,
+     0.0077,
+     -0.0048,
+     -0.0176,
+     -0.03,
+     -0.041,
+     -0.0491,
+     -0.0523,
+     -0.0472,
+     -0.0279,
+     0.0
+    ],
+    "forearm.L": [
+     0.0,
+     -0.041,
+     -0.0612,
+     -0.0663,
+     -0.0623,
+     -0.0532,
+     -0.0411,
+     -0.0275,
+     -0.0134,
+     0.0002,
+     0.0127,
+     0.0231,
+     0.0303,
+     0.033,
+     0.0292,
+     0.0169,
+     0.0
+    ]
+   },
+   "elbow": [
+    3.16,
+    4.165
+   ]
+  },
+  "segment_lengths_m": [
+   0.2828,
+   0.2532
+  ]
+ },
+ "first_guess": {
+  "kind": "arm",
+  "joints": [
+   [
+    "shoulder",
+    "upper_arm.L",
+    "head"
+   ],
+   [
+    "hand_tip",
+    "upper_arm.L",
+    "tail"
+   ]
+  ]
+ },
+ "joints_after_clicks": [
+  [
+   "shoulder",
+   "upper_arm.L",
+   "head"
+  ],
+  [
+   "elbow",
+   "forearm.L",
+   "head"
+  ],
+  [
+   "wrist",
+   "hand.L",
+   "head"
+  ],
+  [
+   "hand_tip",
+   "hand.L",
+   "tail"
+  ]
+ ],
+ "mark": {
+  "ok": true,
+  "messages": []
+ },
+ "mesh": {
+  "state": "ok",
+  "guess": "flat",
+  "joint_errors_mm": {
+   "shoulder": 1.2,
+   "elbow": 38.6,
+   "wrist": 6.0,
+   "hand_tip": 5.1
+  },
+  "names": [
+   "upper_arm.L",
+   "forearm.L",
+   "hand.L"
+  ],
+  "bones": [
+   "ctl_elbow.L",
+   "ctl_shoulder.L",
+   "ctl_wrist.L",
+   "forearm.L",
+   "hand.L",
+   "hdl_elbow.L",
+   "hdl_shoulder.L",
+   "hdl_wrist.L",
+   "upper_arm.L"
+  ],
+  "settings": {
+   "upper_arm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.0,
+    "bbone_curveoutx": 0.03201,
+    "bbone_easein": 1.0,
+    "bbone_easeout": 0.6,
+    "bbone_x": 0.0128,
+    "bbone_z": 0.0128,
+    "handle_start": "hdl_shoulder.L",
+    "handle_end": "hdl_elbow.L",
+    "length_m": 0.3018,
+    "stretch_to": [
+     "ctl_elbow.L"
+    ]
+   },
+   "forearm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.03197,
+    "bbone_curveoutx": 0.0,
+    "bbone_easein": 0.6,
+    "bbone_easeout": 1.0,
+    "bbone_x": 0.01279,
+    "bbone_z": 0.01279,
+    "handle_start": "hdl_elbow.L",
+    "handle_end": "hdl_wrist.L",
+    "length_m": 0.2696,
+    "stretch_to": [
+     "ctl_wrist.L"
+    ]
+   }
+  },
+  "attach": {
+   "arm.L": {
+    "bones": [
+     "upper_arm.L",
+     "forearm.L",
+     "hand.L"
+    ],
+    "how": "weights",
+    "info": {
+     "vertices": 315,
+     "cut": null
+    }
+   }
+  },
+  "segment_lengths_m": [
+   0.3018,
+   0.2696
+  ],
+  "rest": {
+   "shape": {
+    "upper_arm.L": [
+     0.0,
+     -0.0004,
+     -0.0018,
+     -0.0039,
+     -0.0066,
+     -0.0095,
+     -0.0125,
+     -0.0156,
+     -0.0184,
+     -0.0209,
+     -0.0228,
+     -0.0239,
+     -0.0238,
+     -0.0221,
+     -0.018,
+     -0.0102,
+     0.0
+    ],
+    "forearm.L": [
+     0.0,
+     -0.0315,
+     -0.0515,
+     -0.0628,
+     -0.068,
+     -0.0689,
+     -0.0666,
+     -0.062,
+     -0.0559,
+     -0.0486,
+     -0.0407,
+     -0.0325,
+     -0.0244,
+     -0.0167,
+     -0.0099,
+     -0.0044,
+     0.0
+    ]
+   },
+   "elbow": [
+    43.61,
+    1.149
+   ]
+  },
+  "rest_curve_vs_source_pct_of_chord": 3.15,
+  "posed": {
+   "shape": {
+    "upper_arm.L": [
+     0.0,
+     0.0094,
+     0.0152,
+     0.0182,
+     0.0189,
+     0.018,
+     0.0156,
+     0.0123,
+     0.0082,
+     0.0038,
+     -0.0007,
+     -0.005,
+     -0.0085,
+     -0.0107,
+     -0.0106,
+     -0.0067,
+     0.0
+    ],
+    "forearm.L": [
+     0.0,
+     -0.0585,
+     -0.1049,
+     -0.1322,
+     -0.1405,
+     -0.1356,
+     -0.1226,
+     -0.1049,
+     -0.0847,
+     -0.0633,
+     -0.042,
+     -0.0221,
+     -0.0048,
+     0.0081,
+     0.0141,
+     0.0099,
+     0.0
+    ]
+   },
+   "elbow": [
+    34.97,
+    1.82
+   ]
+  },
+  "target_moved_mm": 161.6,
+  "target_out_of_plane_mm": 0.0,
+  "target_bendy_vs_straight_bones_mm": 40.5
+ },
+ "gp": {
+  "state": "ok",
+  "guess": "flat",
+  "joint_errors_mm": {
+   "shoulder": 0.6,
+   "elbow": 39.0,
+   "wrist": 5.9,
+   "hand_tip": 5.1
+  },
+  "names": [
+   "upper_arm.L",
+   "forearm.L",
+   "hand.L"
+  ],
+  "bones": [
+   "ctl_elbow.L",
+   "ctl_shoulder.L",
+   "ctl_wrist.L",
+   "forearm.L",
+   "hand.L",
+   "hdl_elbow.L",
+   "hdl_shoulder.L",
+   "hdl_wrist.L",
+   "upper_arm.L"
+  ],
+  "settings": {
+   "upper_arm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.0,
+    "bbone_curveoutx": 0.03206,
+    "bbone_easein": 1.0,
+    "bbone_easeout": 0.6,
+    "bbone_x": 0.01282,
+    "bbone_z": 0.01282,
+    "handle_start": "hdl_shoulder.L",
+    "handle_end": "hdl_elbow.L",
+    "length_m": 0.3023,
+    "stretch_to": [
+     "ctl_elbow.L"
+    ]
+   },
+   "forearm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.03203,
+    "bbone_curveoutx": 0.0,
+    "bbone_easein": 0.6,
+    "bbone_easeout": 1.0,
+    "bbone_x": 0.01281,
+    "bbone_z": 0.01281,
+    "handle_start": "hdl_elbow.L",
+    "handle_end": "hdl_wrist.L",
+    "length_m": 0.2701,
+    "stretch_to": [
+     "ctl_wrist.L"
+    ]
+   }
+  },
+  "attach": {
+   "how": "weights along the chain",
+   "groups": [
+    "forearm.L",
+    "hand.L",
+    "upper_arm.L"
+   ]
+  },
+  "segment_lengths_m": [
+   0.3023,
+   0.2701
+  ],
+  "rest": {
+   "shape": {
+    "upper_arm.L": [
+     0.0,
+     -0.0004,
+     -0.0018,
+     -0.0039,
+     -0.0066,
+     -0.0095,
+     -0.0125,
+     -0.0156,
+     -0.0184,
+     -0.0209,
+     -0.0228,
+     -0.0239,
+     -0.0238,
+     -0.0221,
+     -0.018,
+     -0.0102,
+     0.0
+    ],
+    "forearm.L": [
+     0.0,
+     -0.0316,
+     -0.0515,
+     -0.0628,
+     -0.0681,
+     -0.0689,
+     -0.0667,
+     -0.0621,
+     -0.056,
+     -0.0487,
+     -0.0408,
+     -0.0326,
+     -0.0245,
+     -0.0168,
+     -0.0099,
+     -0.0045,
+     0.0
+    ]
+   },
+   "elbow": [
+    43.61,
+    1.151
+   ]
+  },
+  "rest_curve_vs_source_pct_of_chord": 3.15,
+  "posed": {
+   "shape": {
+    "upper_arm.L": [
+     0.0,
+     0.0093,
+     0.0151,
+     0.0181,
+     0.0189,
+     0.0179,
+     0.0156,
+     0.0123,
+     0.0082,
+     0.0038,
+     -0.0008,
+     -0.005,
+     -0.0085,
+     -0.0107,
+     -0.0106,
+     -0.0067,
+     0.0
+    ],
+    "forearm.L": [
+     0.0,
+     -0.0584,
+     -0.1048,
+     -0.1321,
+     -0.1404,
+     -0.1355,
+     -0.1225,
+     -0.1049,
+     -0.0847,
+     -0.0633,
+     -0.0421,
+     -0.0222,
+     -0.005,
+     0.0079,
+     0.014,
+     0.0098,
+     0.0
+    ]
+   },
+   "elbow": [
+    35.01,
+    1.822
+   ]
+  },
+  "target_moved_mm": 161.9,
+  "target_out_of_plane_mm": 0.0,
+  "target_bendy_vs_straight_bones_mm": 40.5
+ },
+ "own_joints": {
+  "settings": {
+   "upper_arm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.0,
+    "bbone_curveoutx": 0.03,
+    "bbone_easein": 1.0,
+    "bbone_easeout": 0.6,
+    "bbone_x": 0.012,
+    "bbone_z": 0.012,
+    "handle_start": "hdl_shoulder.L",
+    "handle_end": "hdl_elbow.L",
+    "length_m": 0.2828,
+    "stretch_to": [
+     "ctl_elbow.L"
+    ]
+   },
+   "forearm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.03,
+    "bbone_curveoutx": 0.0,
+    "bbone_easein": 0.6,
+    "bbone_easeout": 1.0,
+    "bbone_x": 0.012,
+    "bbone_z": 0.012,
+    "handle_start": "hdl_elbow.L",
+    "handle_end": "hdl_wrist.L",
+    "length_m": 0.2532,
+    "stretch_to": [
+     "ctl_wrist.L"
+    ]
+   }
+  },
+  "rest_diff_pct_of_chord": 0.01,
+  "posed_diff_pct_of_chord": 0.0,
+  "elbow_rest": [
+   33.42,
+   1.968
+  ],
+  "elbow_posed": [
+   3.16,
+   4.165
+  ]
+ },
+ "twice_as_large": {
+  "settings": {
+   "upper_arm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.0,
+    "bbone_curveoutx": 0.06,
+    "bbone_easein": 1.0,
+    "bbone_easeout": 0.6,
+    "bbone_x": 0.024,
+    "bbone_z": 0.024,
+    "handle_start": "hdl_shoulder.L",
+    "handle_end": "hdl_elbow.L",
+    "length_m": 0.5657,
+    "stretch_to": [
+     "ctl_elbow.L"
+    ]
+   },
+   "forearm.L": {
+    "bbone_segments": 16,
+    "bbone_handle_type_start": "TANGENT",
+    "bbone_handle_type_end": "TANGENT",
+    "bbone_curveinx": 0.06,
+    "bbone_curveoutx": 0.0,
+    "bbone_easein": 0.6,
+    "bbone_easeout": 1.0,
+    "bbone_x": 0.024,
+    "bbone_z": 0.024,
+    "handle_start": "hdl_elbow.L",
+    "handle_end": "hdl_wrist.L",
+    "length_m": 0.5064,
+    "stretch_to": [
+     "ctl_wrist.L"
+    ]
+   }
+  },
+  "rest_diff_pct_of_chord": 0.01,
+  "posed_diff_pct_of_chord": 0.0,
+  "elbow_rest": [
+   33.42,
+   3.937
+  ],
+  "elbow_posed": [
+   3.16,
+   8.33
+  ]
+ }
+}

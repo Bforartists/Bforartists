@@ -1,0 +1,159 @@
+{
+ "tag": "trial_image_hard",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged",
+   "ok": true
+  },
+  {
+   "name": "Build pressed",
+   "ok": true,
+   "x": 596.5
+  },
+  {
+   "name": "Ctrl+Z gives the scene back",
+   "ok": true,
+   "presses": 1
+  },
+  {
+   "name": "Ctrl+Shift+Z builds it again",
+   "ok": true,
+   "differs": []
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.4583537578582764
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Part Arm": 0
+ },
+ "mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "flat",
+  "text": "flat pieces, 3 pieces: please check",
+  "targets": [
+   "hand.L",
+   "forearm.L",
+   "upper_arm.L"
+  ],
+  "highlight": {
+   "hand.L": {
+    "line_points": 0,
+    "triangle_points": 1176
+   },
+   "forearm.L": {
+    "line_points": 0,
+    "triangle_points": 1338
+   },
+   "upper_arm.L": {
+    "line_points": 0,
+    "triangle_points": 1746
+   }
+  },
+  "error_mm": {
+   "shoulder": 760,
+   "elbow": 275,
+   "wrist": 273,
+   "hand_tip": 823
+  }
+ },
+ "adjust_open": true,
+ "built": {
+  "armatures": [
+   "Arm Rig"
+  ],
+  "parents": {
+   "foot.L": [
+    "Character ctrl",
+    ""
+   ],
+   "foot.R": [
+    "Character ctrl",
+    ""
+   ],
+   "forearm.L": [
+    "Arm Rig",
+    "DEF-forearm.L"
+   ],
+   "forearm.R": [
+    "ctrl arm.R",
+    ""
+   ],
+   "hand.L": [
+    "Arm Rig",
+    "DEF-upper_arm.L"
+   ],
+   "hand.R": [
+    "ctrl arm.R",
+    ""
+   ],
+   "head": [
+    "Character ctrl",
+    ""
+   ],
+   "shin.L": [
+    "Character ctrl",
+    ""
+   ],
+   "shin.R": [
+    "Character ctrl",
+    ""
+   ],
+   "thigh.L": [
+    "Character ctrl",
+    ""
+   ],
+   "thigh.R": [
+    "Character ctrl",
+    ""
+   ],
+   "torso": [
+    "Character ctrl",
+    ""
+   ],
+   "upper_arm.L": [
+    "Arm Rig",
+    "DEF-hand.L"
+   ],
+   "upper_arm.R": [
+    "ctrl arm.R",
+    ""
+   ]
+  },
+  "layers": {},
+  "mods": {},
+  "verts": {
+   "foot.L": 4,
+   "foot.R": 4,
+   "forearm.L": 4,
+   "forearm.R": 4,
+   "hand.L": 4,
+   "hand.R": 4,
+   "head": 4,
+   "shin.L": 4,
+   "shin.R": 4,
+   "thigh.L": 4,
+   "thigh.R": 4,
+   "torso": 4,
+   "upper_arm.L": 4,
+   "upper_arm.R": 4
+  }
+ },
+ "undo": {
+  "presses": 1,
+  "not_restored": {}
+ },
+ "elapsed_s": 33.0,
+ "all_ok": true
+}

@@ -1,0 +1,176 @@
+[
+ {
+  "case": "gp_base",
+  "guess": "flat",
+  "attach": {
+   "how": "layer parent",
+   "layers": {
+    "upper_arm.L": "DEF-upper_arm.L",
+    "forearm.L": "DEF-forearm.L",
+    "hand.L": "DEF-hand.L"
+   }
+  },
+  "moved_by_attach_mm": 0.0,
+  "moved_which": [],
+  "lost_parents": [],
+  "side_named": ".L",
+  "follow": [
+   "upper_arm.L#0",
+   "forearm.L#0",
+   "hand.L#0"
+  ],
+  "left_behind": [],
+  "follow_wrong": [],
+  "others_moved": [],
+  "out_of_plane_mm": 0.0,
+  "result": "ok"
+ },
+ {
+  "case": "gp_details",
+  "guess": "flat",
+  "attach": {
+   "how": "layer parent",
+   "layers": {
+    "upper_arm.L": "DEF-upper_arm.L",
+    "forearm.L": "DEF-forearm.L",
+    "hand.L": "DEF-hand.L"
+   }
+  },
+  "moved_by_attach_mm": 0.0,
+  "moved_which": [],
+  "lost_parents": [],
+  "side_named": ".L",
+  "follow": [
+   "upper_arm.L#0",
+   "upper_arm.L#1",
+   "upper_arm.L#2",
+   "upper_arm.L#3",
+   "forearm.L#0",
+   "forearm.L#1",
+   "forearm.L#2",
+   "forearm.L#3",
+   "hand.L#0",
+   "hand.L#1",
+   "hand.L#2",
+   "hand.L#3"
+  ],
+  "left_behind": [],
+  "follow_wrong": [],
+  "others_moved": [],
+  "out_of_plane_mm": 0.0,
+  "result": "ok"
+ },
+ {
+  "case": "gp_lines_fills",
+  "guess": "flat",
+  "attach": {
+   "how": "weights, one bone per stroke",
+   "groups": [
+    "DEF-forearm.L",
+    "DEF-hand.L",
+    "DEF-upper_arm.L"
+   ]
+  },
+  "moved_by_attach_mm": 0.0,
+  "moved_which": [],
+  "lost_parents": [],
+  "side_named": ".L",
+  "follow": [
+   "Fills#9",
+   "Fills#11",
+   "Fills#13",
+   "Lines#9",
+   "Lines#11",
+   "Lines#13"
+  ],
+  "left_behind": [],
+  "follow_wrong": [],
+  "others_moved": [],
+  "out_of_plane_mm": 0.0,
+  "result": "ok"
+ },
+ {
+  "case": "gp_cross",
+  "guess": "flat",
+  "attach": {
+   "how": "layer parent",
+   "layers": {
+    "Sleeve.L": "DEF-upper_arm.L",
+    "Skin.L": "DEF-forearm.L"
+   }
+  },
+  "moved_by_attach_mm": 0.0,
+  "moved_which": [],
+  "lost_parents": [],
+  "side_named": ".L",
+  "follow": [
+   "Sleeve.L#0 moved 293",
+   "Skin.L#0 moved 647"
+  ],
+  "left_behind": [],
+  "follow_wrong": [],
+  "others_moved": [],
+  "out_of_plane_mm": 0.0,
+  "result": "ok"
+ },
+ {
+  "case": "gp_hard",
+  "guess": "flat",
+  "attach": {
+   "how": "layer parent",
+   "layers": {
+    "upper_arm.L": "DEF-upper_arm.L",
+    "forearm.L": "DEF-forearm.L",
+    "hand.L": "DEF-hand.L"
+   }
+  },
+  "moved_by_attach_mm": 0.0,
+  "moved_which": [],
+  "lost_parents": [],
+  "side_named": ".L",
+  "follow": [
+   "upper_arm.L#0",
+   "upper_arm.L#1",
+   "forearm.L#0",
+   "forearm.L#1",
+   "hand.L#0",
+   "hand.L#1"
+  ],
+  "left_behind": [],
+  "follow_wrong": [],
+  "others_moved": [],
+  "out_of_plane_mm": 0.0,
+  "result": "ok"
+ },
+ {
+  "case": "gp_frames",
+  "guess": "flat",
+  "attach": {
+   "how": "layer parent",
+   "layers": {
+    "upper_arm.L": "DEF-upper_arm.L",
+    "forearm.L": "DEF-forearm.L",
+    "hand.L": "DEF-hand.L"
+   }
+  },
+  "moved_by_attach_mm": 0.0,
+  "moved_which": [],
+  "lost_parents": [],
+  "side_named": ".L",
+  "follow": [
+   "upper_arm.L#0",
+   "forearm.L#0",
+   "hand.L#0"
+  ],
+  "left_behind": [],
+  "follow_wrong": [],
+  "others_moved": [],
+  "out_of_plane_mm": 0.0,
+  "frame_1_moves_mm": {
+   "upper_arm.L#0": 209,
+   "forearm.L#0": 701,
+   "hand.L#0": 1039
+  },
+  "result": "ok"
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "cost": [
+  {
+   "px": 512,
+   "alpha_read_ms": 0.77,
+   "scene_with_one_piece_ms": 29.73,
+   "highlight_ms": 0.98,
+   "highlight_triangles": 720,
+   "cell_mm": 2.5
+  },
+  {
+   "px": 1024,
+   "alpha_read_ms": 3.88,
+   "scene_with_one_piece_ms": 24.61,
+   "highlight_ms": 0.94,
+   "highlight_triangles": 720,
+   "cell_mm": 2.5
+  },
+  {
+   "px": 2048,
+   "alpha_read_ms": 25.01,
+   "scene_with_one_piece_ms": 39.17,
+   "highlight_ms": 1.02,
+   "highlight_triangles": 720,
+   "cell_mm": 2.5
+  }
+ ],
+ "pick": {
+  "flat_image": {
+   "visible_points": 9735,
+   "plain_ray_picks_another_object": 1075,
+   "share_pct": 11.0,
+   "points_with_nothing_visible_but_a_rectangle": 6145
+  },
+  "flat_image_margin": {
+   "visible_points": 9735,
+   "plain_ray_picks_another_object": 1430,
+   "share_pct": 14.7,
+   "points_with_nothing_visible_but_a_rectangle": 8921
+  }
+ }
+}

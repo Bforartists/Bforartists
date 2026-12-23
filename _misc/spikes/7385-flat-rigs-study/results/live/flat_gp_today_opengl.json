@@ -1,0 +1,66 @@
+{
+ "tag": "flat_gp_today",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged from the shelf",
+   "ok": true,
+   "id": "parts.blend\\Object\\Part Arm"
+  },
+  {
+   "name": "Build pressed in the adjust header",
+   "ok": true,
+   "x": 660.5
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.9247121810913086
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Part Arm": 0
+ },
+ "mid_drag": {
+  "kind": "doubtful",
+  "reason": "the ray hits no mesh",
+  "guess": null,
+  "text": null,
+  "target": null,
+  "targets": null,
+  "joints": {},
+  "highlighted": [],
+  "draw_log": [
+   [
+    null,
+    0,
+    0
+   ]
+  ]
+ },
+ "released": {
+  "adjust_open": true,
+  "kind": "drop",
+  "text": "nothing found under the cursor: the part's default shape, please place it",
+  "targets": [],
+  "parent_option": false,
+  "skin_option": false,
+  "skin": {}
+ },
+ "built": {
+  "rig": "Arm Rig",
+  "bones": 14,
+  "parents": {},
+  "layer_parents": {},
+  "modifiers": {}
+ },
+ "elapsed_s": 35.1,
+ "all_ok": true
+}
