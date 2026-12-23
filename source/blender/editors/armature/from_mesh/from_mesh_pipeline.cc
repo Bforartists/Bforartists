@@ -1151,6 +1151,8 @@ static RigResult analyse_once(const AnalysisInput &in,
       /* BFA - shoulders (#7373): the arm chain starts where it meets the body's centre line, the
        * shoulder is measured on the surface. */
       place_shoulders(pc, symmetric ? *bvh_f : bvh, ch, pb, joints);
+      /* BFA - heads (#7373): the head of a standing body stands above its shoulders. */
+      place_heads(pc, ch, pb, joints, R.heads);
       /* BFA - pieces and presets (#7373): a joint of a recognized part that lies outside the mesh
        * (an ankle of a thin foot, a finger root) is pulled inside, last, after every template. */
       pull_part_joints_inside(pc, symmetric ? *bvh_f : bvh, pb);

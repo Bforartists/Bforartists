@@ -43,6 +43,8 @@ set(SRC
   from_mesh/from_mesh_gather.cc
   from_mesh/from_mesh_chains.cc
   from_mesh/from_mesh_feet.cc
+  # BFA - heads (#7373): neck, head, jaw and ears of a standing body.
+  from_mesh/from_mesh_head.cc
   from_mesh/from_mesh_graph.cc
   from_mesh/from_mesh_intern.hh
   from_mesh/from_mesh_limbs.cc

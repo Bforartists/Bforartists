@@ -170,6 +170,13 @@ struct RecognizedHand {
   int piece = 0;
 };
 
+/** BFA - heads (#7373): a head that was recognized, see from_mesh_head.cc. */
+struct RecognizedHead {
+  bool jaw = false;
+  int ears = 0;
+  int piece = 0;
+};
+
 /**
  * BFA - smart parts (#7373): the feet that were recognized, for the summary line. One entry per
  * group of equal feet (a mirrored pair is one entry with `count` 2).
@@ -216,6 +223,8 @@ struct RigResult {
   Vector<RecognizedHand> hands;
   /** BFA - smart parts (#7373): the feet that were recognized. */
   Vector<RecognizedFoot> feet;
+  /** BFA - heads (#7373): the heads that got a template. */
+  Vector<RecognizedHead> heads;
   /**
    * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
    * #extract_small_shells). Kept for later steps (the eyes for the head).

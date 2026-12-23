@@ -1838,6 +1838,23 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
     }
     out.append(line);
   }
+  /* BFA - heads (#7373): one sentence for every head. */
+  for (const RecognizedHead &h : rig.heads) {
+    char line[160];
+    if (h.jaw && h.ears > 0) {
+      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: head (jaw, ears: %d)"), h.ears);
+    }
+    else if (h.jaw) {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head (jaw)"));
+    }
+    else if (h.ears > 0) {
+      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: head (ears: %d)"), h.ears);
+    }
+    else {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head"));
+    }
+    out.append(line);
+  }
   return out;
 }
 
