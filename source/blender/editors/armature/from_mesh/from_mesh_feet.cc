@@ -87,11 +87,80 @@ constexpr float CUT_ABOVE_ANKLE = 0.06f;
 /** The leg bone that ends at the ankle must be at least this many hip heights long. */
 constexpr float LAST_LEG_BONE_MIN = 0.03f;
 
+/** The ends of the sole whose surface heights are compared (heel or toes): this share of the sole
+ * length at either end. The lower end is the toe end when it stands lower than #HEEL_CONTRAST
+ * times the other (measured: human feet and shoes 0.1 to 0.25, the low-poly boots that pointed
+ * backward 0.32 or above 1, cartoon blob feet 0.8 to 1.0). */
+constexpr float SOLE_END = 0.15f, HEEL_CONTRAST = 0.7f;
+
 /** \} */
 
 /* -------------------------------------------------------------------- */
 /** \name Fitting one foot
  * \{ */
+
+float2 horizontal(const float3 &p)
+{
+  return float2(p.x, p.y);
+}
+
+/** The value below which `share` of `values` lie (sorts `values`). */
+float quantile(Vector<float> &values, const float share)
+{
+  std::sort(values.begin(), values.end());
+  return values[std::min(int(share * float(values.size())), int(values.size()) - 1)];
+}
+
+enum class HeelSide { Back, Front, Unknown };
+
+/**
+ * Which end of the sole (along `fwd`) is the heel: the heel rises into the leg, the toes do not,
+ * so the surface over the heel end stands clearly higher. The far points of the sole are the toes
+ * on a bare or shod human foot, but on a chunky low-poly boot or a crouched leg whose calf hangs
+ * back they are the heel (three of the six low-poly characters with feet got a foot bone pointing
+ * backward). Where both ends stand about as high (a blob of a cartoon foot) the direction is not
+ * known: Unknown. Only points within the width of the sole count, a high quantile keeps a stray
+ * point from deciding.
+ */
+HeelSide heel_side(
+    Span<float3> meas, Span<int> sole, const float2 &axis, const float2 &fwd, const float ground)
+{
+  const float2 side(-fwd.y, fwd.x);
+  float a_min = 1e30f, a_max = -1e30f, s_min = 1e30f, s_max = -1e30f;
+  for (const int i : sole) {
+    const float2 d = horizontal(meas[i]) - axis;
+    a_min = std::min(a_min, math::dot(d, fwd));
+    a_max = std::max(a_max, math::dot(d, fwd));
+    s_min = std::min(s_min, math::dot(d, side));
+    s_max = std::max(s_max, math::dot(d, side));
+  }
+  const float slab = SOLE_END * (a_max - a_min);
+  Vector<float> front, back;
+  for (const float3 &p : meas) {
+    const float2 d = horizontal(p) - axis;
+    const float a = math::dot(d, fwd), s = math::dot(d, side);
+    if (s < s_min || s > s_max) {
+      continue;
+    }
+    if (a > a_max - slab) {
+      front.append(p.z);
+    }
+    else if (a < a_min + slab) {
+      back.append(p.z);
+    }
+  }
+  if (front.is_empty() || back.is_empty()) {
+    return HeelSide::Unknown;
+  }
+  const float front_z = quantile(front, 0.9f) - ground, back_z = quantile(back, 0.9f) - ground;
+  if (front_z < HEEL_CONTRAST * back_z) {
+    return HeelSide::Back;
+  }
+  if (back_z < HEEL_CONTRAST * front_z) {
+    return HeelSide::Front;
+  }
+  return HeelSide::Unknown;
+}
 
 struct ToeFit {
   float3 base;
@@ -141,11 +210,6 @@ float3 point_at_height(Span<float3> line, const float z)
     }
   }
   return line.last();
-}
-
-float2 horizontal(const float3 &p)
-{
-  return float2(p.x, p.y);
 }
 
 /** The toe tips of the front of the foot, ordered across it; empty when fewer than two. */
@@ -302,6 +366,31 @@ bool fit_foot(const PartsContext &ctx,
     return false; /* the sole does not reach beyond the shin: a post */
   }
   fwd = math::normalize(fwd);
+  /* The far points can be the heel: then forward is the other way, toward the far points of the
+   * sole on that side (the toes may point a little outward). Not known: no foot. */
+  const HeelSide heel = heel_side(meas, sole, axis, fwd, g);
+  if (heel == HeelSide::Unknown) {
+    return false;
+  }
+  if (heel == HeelSide::Front) {
+    float2 toe_mean(0.0f);
+    int toe_used = 0;
+    for (int k = 0; k < by_far.size() && toe_used < far_count; k++) {
+      const float2 p = horizontal(meas[sole[by_far[k]]]);
+      if (math::dot(p - axis, fwd) < 0.0f) {
+        toe_mean += p;
+        toe_used++;
+      }
+    }
+    if (toe_used == 0) {
+      return false;
+    }
+    fwd = toe_mean / float(toe_used) - axis;
+    if (math::length(fwd) < FOOT_REACH_MIN * shin_radius) {
+      return false; /* the sole does not reach beyond the shin on the toe side */
+    }
+    fwd = math::normalize(fwd);
+  }
   const float2 side = float2(-fwd.y, fwd.x);
 
   /* Extent of the sole along and across. */
