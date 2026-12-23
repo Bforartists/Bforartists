@@ -1827,9 +1827,6 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
     else if (h.jaw) {
       BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head (jaw)"));
     }
-    else if (h.ears > 0) {
-      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: head (ears: %d)"), h.ears);
-    }
     else {
       BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head"));
     }
