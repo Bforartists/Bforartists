@@ -172,6 +172,9 @@ struct RecognizedFoot {
   int count = 1;
   /** Toes found, as built at Detail High (0 = no separate toes: one toe bone). */
   int toes = 0;
+  /** BFA - pieces and presets (#7373): toe bones of a foot without separate toes (1, or 2 at
+   * High). */
+  int toe_bones = 1;
   /** The piece of the rig the feet belong to. */
   int piece = 0;
 };

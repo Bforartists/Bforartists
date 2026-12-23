@@ -62,6 +62,8 @@ constexpr float RING_DEPTH = 0.05f;
 /** The far points of the sole: this share of its vertices, at least #FAR_MIN. */
 constexpr float FAR_SHARE = 0.08f;
 constexpr int FAR_MIN = 3;
+/** The two halves of a foot front without toes lie this share of the foot width off the middle. */
+constexpr float HALF_OFFSET = 0.22f;
 /** A sole needs at least this many measuring points (a low-poly shoe has a box of four). */
 constexpr int SOLE_POINTS_MIN = 4;
 /** A foot reaches this many shin radii beyond the shin, is this many times longer than the shin
@@ -178,6 +180,12 @@ struct FootFit {
   float hip_height = 0.0f;
   /** Toes from the inner one (big toe) outward; empty = no separate toes were found. */
   Vector<ToeFit> toes;
+  /**
+   * BFA - pieces and presets (#7373): a foot without separate toes (a shoe) at High gets the
+   * Medium template: the inner half and the outer half of the front, so the toes of the foot in
+   * the shoe can still wriggle. Inner half first; empty when the foot has separate toes.
+   */
+  Vector<ToeFit> halves;
 };
 
 /** Chains that hang on `root` (directly or through other chains), `root` included. */
@@ -511,6 +519,19 @@ bool fit_foot(const PartsContext &ctx,
     return false;
   }
   r_fit.toes.clear();
+  r_fit.halves.clear();
+  if (toes.size() < 2) {
+    const float inner_sign = math::dot(inner, side) > 0.0f ? 1.0f : -1.0f;
+    for (int half = 0; half < 2; half++) {
+      const float lateral = ball_side +
+                            (half == 0 ? inner_sign : -inner_sign) * HALF_OFFSET * foot_width;
+      ToeFit t;
+      t.base = place(ball_along, lateral, ball_z);
+      t.tip = place(e_max - TIP_INSET * foot_length, lateral, g + 0.8f * (ball_z - g));
+      t.radius = std::max(HALF_OFFSET * foot_width, 1e-6f);
+      r_fit.halves.append(t);
+    }
+  }
   if (toes.size() >= 2) {
     float gap = 0.0f;
     for (int i = 0; i + 1 < toes.size(); i++) {
@@ -623,6 +644,13 @@ void build_foot(const FootFit &fit,
       head_joint = tail_joint;
     }
   };
+  if (!separate && depth == HandDepth::High && fit.halves.size() == 2) {
+    /* BFA - pieces and presets (#7373): no separate toes at High: two bones across the front (the
+     * Medium template), the inner half and the rest, so the toes can wriggle in a shoe. */
+    toe_chain("toe.big", fit.halves[0].base, fit.halves[0].tip, fit.halves[0].radius, 1);
+    toe_chain("toe", fit.halves[1].base, fit.halves[1].tip, fit.halves[1].radius, 1);
+    return;
+  }
   if (!separate || depth == HandDepth::Mitten) {
     /* Low, or no separate toes: one toe bone from the ball to the front (all toes together). */
     float3 to = fit.front;
@@ -898,6 +926,7 @@ void recognize_feet(const PartsContext &ctx,
       RecognizedFoot rf;
       rf.count = 1;
       rf.toes = toes;
+      rf.toe_bones = toes == 0 && depth == HandDepth::High && !a.fit.halves.is_empty() ? 2 : 1;
       rf.piece = ctx.piece_index;
       report.append(rf);
     }
