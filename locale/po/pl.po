@@ -184958,8 +184958,8 @@ msgid "Armature from Mesh"
 msgstr "Armatura z siatki"
 
 # BFA - machine translated, please review
-msgid "Make a posable rig from the selected mesh objects"
-msgstr "Tworzy rig do pozowania z zaznaczonych obiektów siatki"
+msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
+msgstr "Tworzy podstawowy rig z zaznaczonych obiektów siatki. To poruszalny punkt wyjścia do dopracowania, a nie gotowy rig"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -185030,8 +185030,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Jak siatka jest ważona względem nowych kości"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Kształt z symetrią lustrzaną dostaje symetryczny rig z nazwami .L i .R; płaszczyzna lustra jest znajdowana z kształtu (własna oś X obiektu lub X świata)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Kształt z symetrią lustrzaną dostaje symetryczny rig z nazwami .L i .R; płaszczyzna lustra jest znajdowana z kształtu (względem osi X obiektu lub jego osi Y, gdy kształt jest zwrócony wzdłuż X)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"
@@ -185174,8 +185174,8 @@ msgid "No center line found in the selected meshes"
 msgstr "Nie znaleziono linii środkowej w zaznaczonych siatkach"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "%s ma grupy wierzchołków nazwane jak nowe kości (%s). Nic nie zmieniono."
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s ma grupy wierzchołków nazwane jak nowe kości: %s. Zmień nazwy tych grup lub je usuń albo ustaw Wagi na Brak. Nic nie zmieniono."
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -185198,48 +185198,8 @@ msgid "Built from the center line (Limbs and Sheets)"
 msgstr "Utworzono z linii środkowej (Kończyny i arkusze)"
 
 # BFA - machine translated, please review
-msgid "Symmetry off"
-msgstr "Symetria wyłączona"
-
-# BFA - machine translated, please review
 msgid "Not symmetric: plain rig"
 msgstr "Brak symetrii: prosty rig"
-
-# BFA - machine translated, please review
-msgid "One bone per piece"
-msgstr "Jedna kość na część"
-
-# BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
-msgstr "Za mało symetryczny dla lustrzanej linii środkowej (%s): prosty rig"
-
-# BFA - machine translated, please review
-msgid "Symmetric about the plane of %s (share %.2f)"
-msgstr "Symetryczny względem płaszczyzny %s (udział %.2f)"
-
-# BFA - machine translated, please review
-msgid "mirrored half not inside the mesh"
-msgstr "lustrzana połowa nie leży wewnątrz siatki"
-
-# BFA - machine translated, please review
-msgid "center line would fall apart"
-msgstr "linia środkowa rozpadłaby się"
-
-# BFA - machine translated, please review
-msgid "local X"
-msgstr "lokalne X"
-
-# BFA - machine translated, please review
-msgid "world X"
-msgstr "X świata"
-
-# BFA - machine translated, please review
-msgid "origin"
-msgstr "początek"
-
-# BFA - machine translated, please review
-msgid "box middle"
-msgstr "środek pudełka"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185282,22 +185242,6 @@ msgstr "Rozpoznaj części"
 # BFA - machine translated, please review
 msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
 msgstr "Rozpoznaje części, takie jak dłonie, i buduje je z prostego szablonu (dłoń, palce i kciuk). To, co nie zostanie rozpoznane, zachowuje zwykły wynik"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: bones: %d, %.1f s. %s"
-msgstr "Armatura z siatki: kości: %d, %.1f s. %s"
-
-# BFA - machine translated, please review
-msgid "Shape: Limbs and Sheets"
-msgstr "Kształt: Kończyny i arkusze"
-
-# BFA - machine translated, please review
-msgid "Shape: Blob"
-msgstr "Kształt: Blob"
-
-# BFA - machine translated, please review
-msgid "Shape: Separate Pieces"
-msgstr "Kształt: Oddzielne części"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185354,3 +185298,147 @@ msgstr "Nie znaleziono wyraźnie innego rigu dla tego Wariantu, pokazano najbli�
 # BFA - machine translated, please review
 msgid "Automatic weights failed, Smooth used (objects: %d)"
 msgstr "Automatyczne wagi nie powiodły się, użyto Gładkiej (obiekty: %d)"
+
+# BFA - machine translated, please review
+msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
+msgstr "Kształt symetryczny: rig jest odbity, z kośćmi .L i .R"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
+msgstr "Za mało symetryczny dla odbitego rigu: jedna połowa nie pasuje do drugiej. Prosty rig"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
+msgstr "Za mało symetryczny dla odbitego rigu: linia środkowa by się rozpadła. Prosty rig"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "Kości: %d. Kość główna to uchwyt i niczego nie odkształca"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic, the mesh follows the bones smoothly"
+msgstr "Wagi: Automatyczna, siatka płynnie podąża za kośćmi"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth, set from the distance to the bones"
+msgstr "Wagi: Gładka, ustawione z odległości od kości"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid, every vertex follows one bone"
+msgstr "Wagi: Sztywne, każdy wierzchołek podąża za jedną kością"
+
+# BFA - machine translated, please review
+msgid "Weights: every separate piece follows its own bone"
+msgstr "Wagi: każda oddzielna część podąża za własną kością"
+
+# BFA - machine translated, please review
+msgid "Weights: none, the mesh is not weighted to the bones yet"
+msgstr "Wagi: brak, siatka nie ma jeszcze wag do kości"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Więcej w edytorze Informacje"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
+msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Wagi wróciły do Gładkiej, zobacz edytor Informacje"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
+msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Zbudowano inaczej, niż prosiłeś, zobacz edytor Informacje"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
+msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Niektóre opcje nie zadziałały, zobacz edytor Informacje"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
+msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Brak symetrii, prosty rig, zobacz edytor Informacje"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s ma grupy wierzchołków nazwane jak nowe kości: %s. Więcej grup: %d. Zmień nazwy tych grup lub je usuń albo ustaw Wagi na Brak. Nic nie zmieniono."
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "Grupy wierzchołków obiektu %s o takich samych nazwach jak nowe kości działają jako ich wagi: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "Więcej grup o takich samych nazwach: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "Pozostałości wcześniejszego rigu zostały najpierw usunięte (siatki: %d)"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "%s ma już armaturę z Armatury z siatki i został pominięty"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "Więcej pominiętych siatek: %d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "Zaznaczone siatki mają różne obiekty nadrzędne. Rig przejął obiekt nadrzędny z %s"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "Zaznaczone siatki mają różne obiekty nadrzędne. Rig nie ma obiektu nadrzędnego"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "Obiekty podpięte pod rig zostały odpięte i zostają na swoim miejscu: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "Rig miał animację. Jej akcja nie ma już użytkownika i nie zostanie zapisana, chyba że dostanie sztucznego użytkownika"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s ma współrzędne wierzchołków lub transformację, które nie są poprawnymi liczbami albo są zbyt duże. Napraw je najpierw. Nic nie zmieniono."
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s ma modyfikator Lustro, ale rig nie jest symetryczny, więc odbita strona nie może podążać za własnymi kośćmi. Najpierw zastosuj modyfikator, aby zrobić rig obu stron"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s ma modyfikator Lustro: modyfikator Armatura został umieszczony po nim, więc obie strony podążają za własnymi kośćmi"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s ma modyfikator Lustro z wyłączonymi grupami wierzchołków. Włącz je, aby obie strony podążały za własnymi kośćmi"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s ma modyfikator Tablica. Kopie podążają tylko za kośćmi oryginału. Najpierw zastosuj modyfikator, aby zrobić rig kopii"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "Obiekty współdzielące dane siatki współdzielą jeden zestaw wag, utworzony dla pierwszego z nich (obiekty: %d)"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s współdzieli dane siatki z niezaznaczonymi obiektami. Dostają grupy wierzchołków, ale nie armaturę"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s ma animację. Rig został zbudowany dla bieżącej klatki, siatka zachowuje animację i podąża za rigiem"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s ma ściany, ale jego modyfikatory nie zostawiają ścian do rigowania. Sprawdź stos modyfikatorów"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "Niektóre kości nie mają wag, choć ich części mają wierzchołki (kości: %d). To błąd, zgłoś go"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Brakuje niektórych wag, więcej w edytorze Informacje"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s ma modyfikator Lustro względem innej płaszczyzny niż rig. Odbita kopia podąża tylko za kośćmi oryginału. Najpierw zastosuj modyfikator, aby zrobić rig obu stron"

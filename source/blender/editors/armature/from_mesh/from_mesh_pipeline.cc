@@ -226,8 +226,11 @@ struct SharedWork {
   /** -1 = not decided yet. */
   int voxel_viable = -1;
   float thin_ratio = 0.0f;
-  /** Mirror plane: asked once (`plane_done`). */
+  /** Mirror plane: asked once (`plane_done`). `planes`: every plane the shape qualifies for (X
+   * class first), `plane` the one in use (#choose_plane decides it from the rigs). */
   bool plane_done = false;
+  bool plane_checked = false;
+  Vector<MirrorPlane> planes;
   std::optional<MirrorPlane> plane;
   /** The centre line of one number, kept for the candidates that reuse it (-1 = none). */
   int centre_number = -1;
@@ -597,7 +600,7 @@ static RigResult analyse_once(const AnalysisInput &in,
   /* The mirror plane is looked for BEFORE the centre line: a turned voxel grid (Variation) must
    * be turned about the plane's normal to stay symmetric. */
   std::optional<MirrorPlane> plane;
-  const float sym_tol = opts.symmetry_tolerance * diag;
+  const float sym_tol_base = opts.symmetry_tolerance * diag;
   if (opts.symmetry) {
     t0 = now_seconds();
     Vector<PlaneCandidate> cands;
@@ -606,13 +609,20 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     cands.append({in.world_x, in.world_origin, PlaneNormalSource::WorldX});
     if (!shared.plane_done) {
-      shared.plane = find_plane(mesh, bvh, diag, sym_tol, cands);
+      shared.planes = find_planes(mesh, bvh, diag, sym_tol_base, cands);
+      if (!shared.planes.is_empty()) {
+        shared.plane = shared.planes[0];
+      }
       shared.plane_done = true;
     }
     plane = shared.plane;
     R.timing.append({"plane", now_seconds() - t0});
   }
-  const float3 axis = (plane.has_value() && plane->ok) ? plane->normal : float3(0, 0, 1);
+  /* BFA - a plane found with the loose tolerance (hand-modelled mesh) also builds its centre line
+   * and chains with that tolerance. */
+  const float sym_tol = (plane.has_value() && plane->tolerance > 0.0f) ? plane->tolerance :
+                                                                         sym_tol_base;
+  const float3 axis = plane.has_value() ? plane->normal : float3(0, 0, 1);
   const float s_centre = s_pieces + W_PIECES;
   steps.at(s_centre, W_CENTRE);
   if (stopped()) {
@@ -693,7 +703,7 @@ static RigResult analyse_once(const AnalysisInput &in,
   float3 cursor = in.cursor;
   bool symmetric = false;
   float x0 = 0.0f;
-  if (opts.symmetry && plane.has_value() && plane->ok) {
+  if (opts.symmetry && plane.has_value()) {
     frame = Frame(plane->normal);
     Graph gf = g;
     for (float3 &p : gf.P) {
@@ -719,6 +729,17 @@ static RigResult analyse_once(const AnalysisInput &in,
       g = std::move(gf);
       inside_radii(g, *bvh_f);
       finish_radii(g);
+      /* BFA - the radii are measured on the mesh, which is a little different on the two sides
+       * (the loose tolerance accepts hand-modelled meshes): twin nodes get the mean of the two, so
+       * every later decision that reads a radius (junctions, pruning, even spacing) is the same
+       * on both sides. */
+      for (int i = 0; i < g.size(); i++) {
+        const int m = g.partner[i];
+        if (m > i) {
+          g.R[i] = g.R[m] = 0.5f * (g.R[i] + g.R[m]);
+          g.Rin[i] = g.Rin[m] = 0.5f * (g.Rin[i] + g.Rin[m]);
+        }
+      }
       symmetric = true;
       x0 = plane->d;
       hubs += merge_hubs(g, bvh_f.get(), 1.0f, plane->d, &g.on_plane);
@@ -726,9 +747,6 @@ static RigResult analyse_once(const AnalysisInput &in,
         cursor = cur_f;
       }
       R.symmetry_status = SymmetryStatus::Symmetric;
-      R.plane_normal_source = plane->normal_source;
-      R.plane_offset_source = plane->offset_source;
-      R.symmetry_share = plane->share;
     }
     else {
       frame.reset();
@@ -881,6 +899,10 @@ static RigResult analyse_once(const AnalysisInput &in,
       }
       const float tol = std::max(sym_tol, 0.35f * median);
       symmetrize_chains(ch, x0, tol);
+      const TriMeshRef mesh_sup{Vf, mesh.tris};
+      enforce_chain_symmetry(ch, x0, tol, diag, cp.max_bones, [&](const Chain &c) {
+        return support_share(mesh_sup, *bvh_f, c.pts, c.rad) >= CHAIN_SUPPORT_MIN;
+      });
       has_roles = assign_roles(ch, x0, tol, zmin, diag, V);
       if (has_roles) {
         /* The last joint of a leg goes down to the sole (1 % of the size above the lowest point of
@@ -895,13 +917,18 @@ static RigResult analyse_once(const AnalysisInput &in,
     name_chains(ch, prefix, has_roles);
     total_chains += ch.size();
     const bool stub = tree.children[root].size() >= 2;
-    PieceBones pb = make_bones(ch,
-                               stub,
-                               prefix,
-                               opts.root == RootMode::Lowest ? std::optional<float>(zmin) :
-                                                               std::nullopt,
-                               oi,
-                               joints);
+    PieceBones pb = make_bones(
+        ch,
+        stub,
+        prefix,
+        opts.root == RootMode::Lowest ? std::optional<float>(zmin) : std::nullopt,
+        oi,
+        joints,
+        diag,
+        [&](const float3 &a, const float3 &b) {
+          const TriMeshRef mesh_stub{V, mesh.tris};
+          return segment_inside_share(mesh_stub, symmetric ? *bvh_f : bvh, a, b);
+        });
     /* BFA - smart parts (#7373): hands are read from the surface and replace the bones beyond the
      * wrist; the rest of the rig stays as the chains made it. */
     if (opts.recognize_parts) {
@@ -1054,6 +1081,94 @@ bool has_boundary_edges(const TriMeshRef &mesh)
 }
 
 /**
+ * BFA - side limbs of a symmetric rig (#7373, review 10 D4): the number of `.L` bones. A plane
+ * that cuts through the limbs of a character (front to back) leaves few of them; the left-right
+ * plane gives the arms and the legs as side pairs.
+ */
+static int side_bone_count(const RigResult &R)
+{
+  if (!R.symmetric) {
+    return 0;
+  }
+  int count = 0;
+  for (const BoneSpec &b : R.bones) {
+    const std::string &n = b.name;
+    count += n.size() >= 3 && n.compare(n.size() - 2, 2, ".L") == 0;
+  }
+  return count;
+}
+
+/** A shape that qualifies for the plane of its Y class only, or for both, has the plane decided
+ * by its rig (#analyse_choosing_plane). A rig with at least this many `.L` bones (two limbs of two
+ * bones) is a body with arms or legs. Measured on metaball characters (review 10): the left-right
+ * rig of a biped has 16 (hands included) and 7 to 8 without, the same body mirrored front to back
+ * (a raised arm, or facing along X) has 2. */
+constexpr int PLANE_SIDE_BONES_MIN = 4;
+
+/**
+ * BFA - which mirror plane (#7373, review 10 D4). A shape that qualifies for one plane only (X
+ * class) is symmetric about it. When it qualifies for the Y class only (a character that faces
+ * along X) or for both (a smooth body is front-to-back symmetric too: a metaball character, a
+ * table), the rig tells: the left-right plane gives arms and legs as side pairs, the front-back
+ * plane cuts through them and the limbs end up on the plane. The first plane (X) stays when its
+ * rig has at least #PLANE_SIDE_BONES_MIN side bones; else the other one is tried and wins
+ * only when it has that many itself (or any, when the first plane was refused): a straight tube,
+ * a snake or a dumbbell that lies along Y is symmetric about both planes, its X rig is one middle
+ * chain, and the Y plane cuts it into two halves of 3 side bones each that would be named as a
+ * pair of legs (review 11). A Y plane with no limbs is dropped and the rig is plain (a posed
+ * character that is front-to-back symmetric except for its raised arm: share 0.97 for Y, 0.82
+ * for X).
+ * Decided once per call (`plane_checked`) on the first analysis; the centre line is made again for
+ * the other plane (its voxel grid is turned about the plane's normal).
+ */
+static RigResult analyse_choosing_plane(const AnalysisInput &in,
+                                        const RigOptions &opts,
+                                        const int centre_number,
+                                        const StyleParams &style,
+                                        SharedWork &shared,
+                                        ProgressFn progress)
+{
+  RigResult R = analyse_once(in, opts, centre_number, style, shared, progress);
+  if (shared.plane_checked || !shared.plane_done || !R.finished || R.method == "PIECES") {
+    return R;
+  }
+  shared.plane_checked = true;
+  const bool both = shared.planes.size() == 2;
+  const bool y_only = shared.planes.size() == 1 &&
+                      (shared.planes[0].normal_source == PlaneNormalSource::LocalY ||
+                       shared.planes[0].normal_source == PlaneNormalSource::WorldY);
+  if (!both && !y_only) {
+    return R;
+  }
+  const int limbs = side_bone_count(R);
+  if (limbs >= PLANE_SIDE_BONES_MIN) {
+    return R;
+  }
+  /* What was made for the first plane (centre line, graph) does not hold for another. */
+  auto forget = [&](const std::optional<MirrorPlane> &plane) {
+    shared.plane = plane;
+    shared.centre_number = -1;
+    shared.centre = CentreChoice();
+    shared.graph_number = -1;
+    shared.graph = Graph();
+  };
+  const ScaledProgress quiet{progress, 0.0f, 0.0f};
+  if (both) {
+    forget(shared.planes[1]);
+    RigResult other = analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
+    /* When the first plane was refused (its rig is plain), any side bones of the other one win. */
+    const int needed = R.symmetric ? PLANE_SIDE_BONES_MIN : 1;
+    if (other.finished && side_bone_count(other) >= needed) {
+      return other;
+    }
+    forget(shared.planes[0]);
+    return R;
+  }
+  forget(std::nullopt);
+  return analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
+}
+
+/**
  * The analysis of one selection as it is (no shell is left out). #analyse_rig calls it on the
  * whole selection or on the body without its skin shells.
  */
@@ -1094,7 +1209,7 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
   if (opts.variation <= 0) {
     RigOptions o = opts;
     o.variation = 0;
-    RigResult R = analyse_once(in, o, 0, StyleParams(), shared, progress);
+    RigResult R = analyse_choosing_plane(in, o, 0, StyleParams(), shared, progress);
     store(R);
     return with_thin_ratio(std::move(R));
   }
@@ -1110,7 +1225,7 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
     RigOptions o0 = opts;
     o0.variation = 0;
     const ScaledProgress p0{progress, 0.0f, 0.3f};
-    RigResult R0 = analyse_once(in, o0, 0, StyleParams(), shared, ProgressFn(p0));
+    RigResult R0 = analyse_choosing_plane(in, o0, 0, StyleParams(), shared, ProgressFn(p0));
     if (!R0.finished || R0.method == "PIECES" || R0.bones.is_empty()) {
       return R0;
     }
@@ -1144,7 +1259,7 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
     done += CANDIDATE_SHARE[k];
     const float b = lo0 + (1.0f - lo0) * std::min(done, 1.0f);
     const ScaledProgress p{progress, a, b};
-    RigResult R = analyse_once(in, o, centre_number, style, shared, ProgressFn(p));
+    RigResult R = analyse_choosing_plane(in, o, centre_number, style, shared, ProgressFn(p));
     if (!R.finished || R.bones.is_empty() || R.method == "PIECES") {
       return R;
     }
@@ -1609,6 +1724,29 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
     ensure_root_bone(R, in, opts);
     /* The root is one bone more than the rig the limit was applied to. */
     limit_bones(R, opts.max_bones);
+  }
+  /* BFA - a symmetric rig is only output when it keeps every rule of a mirrored rig (#7373, review
+   * 10: no two bones on top of each other, every side bone has its exact twin on twin parents,
+   * middle bones on the plane). The repairs of #enforce_chain_symmetry make this true; this is the
+   * last guard, after Max Bones too: a rig that still breaks a rule is replaced by the plain rig
+   * (a simpler clean rig beats a richer broken one) and the summary says the shape did not fit. */
+  if (R.finished && R.symmetry_status == SymmetryStatus::Symmetric && !R.bones.is_empty() &&
+      !in.mesh.positions.is_empty())
+  {
+    float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+    for (const float3 &p : in.mesh.positions) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+    const SymmetryViolations v = symmetry_violations(R, math::distance(lo, hi));
+    if (v.total() > 0) {
+      RigOptions plain = opts;
+      plain.symmetry = false;
+      RigResult P = analyse_rig(in, plain, progress);
+      P.symmetry_status = SymmetryStatus::NotEnough;
+      P.symmetry_refusal = SymmetryRefusal::HalfOutside;
+      return P;
+    }
   }
   return R;
 }

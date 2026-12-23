@@ -115323,8 +115323,8 @@ msgid "Armature from Mesh"
 msgstr "網格生成骨架"
 
 # BFA - machine translated, please review
-msgid "Make a posable rig from the selected mesh objects"
-msgstr "從選取的網格物體建立可擺姿勢的綁定"
+msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
+msgstr "用所選網格物件產生基礎綁定。它是可擺姿勢、可繼續調整的起點，不是成品綁定"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -115395,8 +115395,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "網格如何對新骨骼進行權重分配"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "鏡像對稱的形狀會得到帶有 .L 和 .R 名稱的對稱綁定；鏡像平面由形狀得出（物體自身的 X 軸或世界 X）"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "鏡像對稱的形狀會得到帶有 .L 和 .R 名稱的對稱綁定；鏡像平面由形狀得出（以物體的 X 軸為準；形狀朝向 X 方向時以其 Y 軸為準）"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"
@@ -115539,8 +115539,8 @@ msgid "No center line found in the selected meshes"
 msgstr "在選取的網格中未找到中心線"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "%s 有與新骨骼同名的頂點群組（%s）。未做任何更改。"
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s 有與新骨骼同名的頂點群組：%s。請重新命名或刪除這些群組，或將權重設為「無」。未做任何更改。"
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -115563,48 +115563,8 @@ msgid "Built from the center line (Limbs and Sheets)"
 msgstr "已從中心線建立（肢體與片狀）"
 
 # BFA - machine translated, please review
-msgid "Symmetry off"
-msgstr "對稱已關閉"
-
-# BFA - machine translated, please review
 msgid "Not symmetric: plain rig"
 msgstr "不對稱：普通綁定"
-
-# BFA - machine translated, please review
-msgid "One bone per piece"
-msgstr "每個部件一根骨骼"
-
-# BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
-msgstr "對稱性不足以產生鏡像中心線（%s）：普通綁定"
-
-# BFA - machine translated, please review
-msgid "Symmetric about the plane of %s (share %.2f)"
-msgstr "關於 %s 的平面對稱（占比 %.2f）"
-
-# BFA - machine translated, please review
-msgid "mirrored half not inside the mesh"
-msgstr "鏡像的一半不在網格內"
-
-# BFA - machine translated, please review
-msgid "center line would fall apart"
-msgstr "中心線會散開"
-
-# BFA - machine translated, please review
-msgid "local X"
-msgstr "局部 X"
-
-# BFA - machine translated, please review
-msgid "world X"
-msgstr "世界 X"
-
-# BFA - machine translated, please review
-msgid "origin"
-msgstr "原點"
-
-# BFA - machine translated, please review
-msgid "box middle"
-msgstr "方框中心"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -115647,22 +115607,6 @@ msgstr "識別部件"
 # BFA - machine translated, please review
 msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
 msgstr "識別手等部件，並用簡單範本（手掌、手指和拇指）建立。未識別的部分保持一般結果"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: bones: %d, %.1f s. %s"
-msgstr "網格生成骨架：骨骼：%d，%.1f 秒。%s"
-
-# BFA - machine translated, please review
-msgid "Shape: Limbs and Sheets"
-msgstr "外形：肢體與片狀"
-
-# BFA - machine translated, please review
-msgid "Shape: Blob"
-msgstr "外形：團塊"
-
-# BFA - machine translated, please review
-msgid "Shape: Separate Pieces"
-msgstr "外形：分離部件"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -115719,3 +115663,147 @@ msgstr "此變體未找到明顯不同的綁定，已顯示最接近的一個"
 # BFA - machine translated, please review
 msgid "Automatic weights failed, Smooth used (objects: %d)"
 msgstr "自動權重失敗，已使用平滑（物件：%d）"
+
+# BFA - machine translated, please review
+msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
+msgstr "對稱形狀：綁定已鏡像，帶有 .L 和 .R 骨骼"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
+msgstr "對稱性不足，無法做鏡像綁定：一半與另一半不吻合。普通綁定"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
+msgstr "對稱性不足，無法做鏡像綁定：中心線會斷開。普通綁定"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "骨骼：%d。根骨骼是個把手，不會使任何東西變形"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic, the mesh follows the bones smoothly"
+msgstr "權重：自動，網格平滑地跟隨骨骼"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth, set from the distance to the bones"
+msgstr "權重：平滑，根據到骨骼的距離設定"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid, every vertex follows one bone"
+msgstr "權重：剛性，每個頂點跟隨一根骨骼"
+
+# BFA - machine translated, please review
+msgid "Weights: every separate piece follows its own bone"
+msgstr "權重：每個分離的部件跟隨自己的骨骼"
+
+# BFA - machine translated, please review
+msgid "Weights: none, the mesh is not weighted to the bones yet"
+msgstr "權重：無，網格尚未對骨骼設定權重"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "網格生成骨架完成。骨骼：%d，%.1f s。更多資訊見資訊編輯器"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
+msgstr "網格生成骨架完成。骨骼：%d，%.1f s。權重已回退為平滑，見資訊編輯器"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
+msgstr "網格生成骨架完成。骨骼：%d，%.1f s。採用了與要求不同的方式建立，見資訊編輯器"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
+msgstr "網格生成骨架完成。骨骼：%d，%.1f s。部分選項沒有生效，見資訊編輯器"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
+msgstr "網格生成骨架完成。骨骼：%d，%.1f s。不對稱，普通綁定，見資訊編輯器"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s 有與新骨骼同名的頂點群組：%s。另有 %d 個群組。請重新命名或刪除這些群組，或將權重設為「無」。未做任何更改。"
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "%s 中與新骨骼同名的頂點群組會用作它們的權重：%s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "另有同名的群組：%d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "先前綁定的殘留已先行移除（網格：%d）"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "%s 已有「網格生成骨架」建立的骨架，已略過"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "另外略過的網格：%d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "所選網格的父級不同。綁定沿用了 %s 的父級"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "所選網格的父級不同。綁定沒有父級"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "以綁定為父級的物件已解除父子關係並留在原位：%d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "綁定帶有動畫。其動作現已無使用者，除非設定偽使用者，否則不會儲存"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s 的頂點座標或變換含有無效數字或過大的值。請先修正。未做任何更改。"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s 有鏡像修改器，但綁定不對稱，因此鏡像一側無法跟隨自己的骨骼。請先套用該修改器，以便綁定兩側"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s 有鏡像修改器：骨架修改器已放在它之後，因此兩側都跟隨各自的骨骼"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s 有鏡像修改器，但頂點群組已關閉。請開啟，以便兩側都跟隨各自的骨骼"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s 有陣列修改器。副本只跟隨原件的骨骼。請先套用該修改器，以便綁定副本"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "共用網格資料的物件共用一組權重，該權重是為其中第一個物件產生的（物件：%d）"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s 與未選取的物件共用網格資料。它們會得到頂點群組，但沒有骨架"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s 有動畫。綁定是依目前影格建立的，網格保留動畫並跟隨綁定"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s 有面，但其修改器沒有留下可綁定的面。請檢查修改器堆疊"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "有些骨骼沒有權重，而它們的部件有頂點（骨骼：%d）。這是程式錯誤，請回報"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "網格生成骨架完成。骨骼：%d，%.1f s。缺少部分權重，詳見資訊編輯器"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s 有鏡像修改器，鏡像平面與綁定的不同。鏡像副本只跟隨原件的骨骼。請先套用該修改器，以便綁定兩側"

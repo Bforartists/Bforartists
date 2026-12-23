@@ -185060,8 +185060,8 @@ msgid "Armature from Mesh"
 msgstr "Арматура из меша"
 
 # BFA - machine translated, please review
-msgid "Make a posable rig from the selected mesh objects"
-msgstr "Создаёт позируемый риг из выбранных меш-объектов"
+msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
+msgstr "Создаёт базовый риг из выбранных объектов-мешей. Это позируемая заготовка для доработки, а не готовый риг"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -185132,8 +185132,8 @@ msgid "How the mesh is weighted to the new bones"
 msgstr "Как меш получает веса для новых костей"
 
 # BFA - machine translated, please review
-msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (the object's own X axis or world X)"
-msgstr "Зеркально-симметричная форма получает симметричный риг с именами .L и .R; плоскость зеркала определяется по форме (собственная ось X объекта или мировая X)"
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Зеркально-симметричная форма получает симметричный риг с именами .L и .R; плоскость зеркала определяется по форме (относительно оси X объекта или его оси Y, когда форма направлена вдоль X)"
 
 # BFA - machine translated, please review
 msgid "Color the bones by their collection: root green, center orange, left blue, right red"
@@ -185276,8 +185276,8 @@ msgid "No center line found in the selected meshes"
 msgstr "В выбранных мешах не найдена центральная линия"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "У %s есть группы вершин с именами новых костей (%s). Ничего не изменено."
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "У %s есть группы вершин с именами новых костей: %s. Переименуйте или удалите эти группы, либо установите для весов «Нет». Ничего не изменено."
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -185300,48 +185300,8 @@ msgid "Built from the center line (Limbs and Sheets)"
 msgstr "Построено из центральной линии (Конечности и листы)"
 
 # BFA - machine translated, please review
-msgid "Symmetry off"
-msgstr "Симметрия выключена"
-
-# BFA - machine translated, please review
 msgid "Not symmetric: plain rig"
 msgstr "Не симметрично: простой риг"
-
-# BFA - machine translated, please review
-msgid "One bone per piece"
-msgstr "Одна кость на часть"
-
-# BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored center line (%s): plain rig"
-msgstr "Недостаточно симметрично для зеркальной центральной линии (%s): простой риг"
-
-# BFA - machine translated, please review
-msgid "Symmetric about the plane of %s (share %.2f)"
-msgstr "Симметрично относительно плоскости %s (доля %.2f)"
-
-# BFA - machine translated, please review
-msgid "mirrored half not inside the mesh"
-msgstr "зеркальная половина не внутри меша"
-
-# BFA - machine translated, please review
-msgid "center line would fall apart"
-msgstr "центральная линия развалилась бы"
-
-# BFA - machine translated, please review
-msgid "local X"
-msgstr "локальная X"
-
-# BFA - machine translated, please review
-msgid "world X"
-msgstr "мировая X"
-
-# BFA - machine translated, please review
-msgid "origin"
-msgstr "начало координат"
-
-# BFA - machine translated, please review
-msgid "box middle"
-msgstr "центр коробки"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185384,22 +185344,6 @@ msgstr "Распознавать части"
 # BFA - machine translated, please review
 msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
 msgstr "Распознаёт части, например кисти, и строит их по простому шаблону (ладонь, пальцы и большой палец). Что не распознано, остаётся простым результатом"
-
-# BFA - machine translated, please review
-msgid "Armature from Mesh: bones: %d, %.1f s. %s"
-msgstr "Арматура из меша: костей: %d, %.1f с. %s"
-
-# BFA - machine translated, please review
-msgid "Shape: Limbs and Sheets"
-msgstr "Форма: Конечности и листы"
-
-# BFA - machine translated, please review
-msgid "Shape: Blob"
-msgstr "Форма: Комок"
-
-# BFA - machine translated, please review
-msgid "Shape: Separate Pieces"
-msgstr "Форма: Отдельные части"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185456,3 +185400,147 @@ msgstr "Для этой вариации не найден заметно отл
 # BFA - machine translated, please review
 msgid "Automatic weights failed, Smooth used (objects: %d)"
 msgstr "Автоматические веса не удались, использовано Сглаживание (объектов: %d)"
+
+# BFA - machine translated, please review
+msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
+msgstr "Симметричная форма: риг отзеркален, с костями .L и .R"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
+msgstr "Недостаточно симметрично для зеркального рига: одна половина не совпадает с другой. Простой риг"
+
+# BFA - machine translated, please review
+msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
+msgstr "Недостаточно симметрично для зеркального рига: центральная линия развалилась бы. Простой риг"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "Кости: %d. Корневая кость — это рукоять, она ничего не деформирует"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic, the mesh follows the bones smoothly"
+msgstr "Веса: Автоматически, меш плавно следует за костями"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth, set from the distance to the bones"
+msgstr "Веса: Сглаживание, заданы по расстоянию до костей"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid, every vertex follows one bone"
+msgstr "Веса: Жёсткие, каждая вершина следует за одной костью"
+
+# BFA - machine translated, please review
+msgid "Weights: every separate piece follows its own bone"
+msgstr "Веса: каждая отдельная часть следует за своей костью"
+
+# BFA - machine translated, please review
+msgid "Weights: none, the mesh is not weighted to the bones yet"
+msgstr "Веса: нет, меш ещё не привязан к костям весами"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Подробнее в редакторе «Информация»"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Веса переключились на Сглаживание, см. редактор «Информация»"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Построено не так, как просили, см. редактор «Информация»"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Некоторые параметры не подействовали, см. редактор «Информация»"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Не симметрично, простой риг, см. редактор «Информация»"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "У %s есть группы вершин с именами новых костей: %s. Ещё групп: %d. Переименуйте или удалите эти группы, либо установите для весов «Нет». Ничего не изменено."
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "Группы вершин у %s с теми же именами, что у новых костей, используются как их веса: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "Ещё групп с теми же именами: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "Остатки прежнего рига сначала удалены (мешей: %d)"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "У %s уже есть арматура из «Арматуры из меша», он пропущен"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "Ещё пропущено мешей: %d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "У выбранных мешей разные родители. Риг взял родителя от %s"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "У выбранных мешей разные родители. У рига нет родителя"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "Объекты, привязанные к ригу, отвязаны и остались на месте: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "У рига была анимация. У её действия больше нет пользователей, и оно не сохранится без ложного пользователя"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "У %s в координатах вершин или в трансформации есть недопустимые числа или слишком большие значения. Сначала исправьте их. Ничего не изменено."
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "У %s есть модификатор «Зеркало», но риг несимметричен, поэтому отражённая сторона не может следовать своим костям. Сначала примените модификатор, чтобы создать риг для обеих сторон"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "У %s есть модификатор «Зеркало»: модификатор «Арматура» поставлен после него, поэтому обе стороны следуют своим костям"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "У %s есть модификатор «Зеркало» с выключенными группами вершин. Включите их, чтобы обе стороны следовали своим костям"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "У %s есть модификатор «Массив». Копии следуют только за костями оригинала. Сначала примените модификатор, чтобы создать риг для копий"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "Объекты с общими данными меша используют один набор весов, созданный для первого из них (объектов: %d)"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s использует данные меша совместно с невыбранными объектами. Они получают группы вершин, но не арматуру"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "У %s есть анимация. Риг создан для текущего кадра, меш сохраняет анимацию и следует за ригом"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "У %s есть грани, но из-за модификаторов не остаётся граней для рига. Проверьте стек модификаторов"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "У некоторых костей нет весов, хотя у их частей есть вершины (костей: %d). Это ошибка, сообщите о ней"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Некоторых весов не хватает, подробнее в редакторе «Информация»"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "У %s есть модификатор «Зеркало» по другой плоскости, чем у рига. Отражённая копия следует только за костями оригинала. Сначала примените модификатор, чтобы создать риг для обеих сторон"
