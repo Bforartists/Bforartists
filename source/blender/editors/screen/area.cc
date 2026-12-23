@@ -3503,7 +3503,8 @@ static bool panel_add_check(const bContext *C,
 /* BFA - Tool Shelf panels of the Dope Sheet (#7189): put the panels of a list that shows all tabs
  * at once in the order of the tabs. #Panel.sortorder alone does not give that: every tab numbers
  * its panels on its own, so the tabs would follow in the order they were opened first, or mix
- * after a panel was dragged. The order inside a tab is kept. */
+ * after a panel was dragged. The order inside a tab is kept.
+ * Not for regions with instanced panels (modifier stacks), their block names use the sort order. */
 static void region_panels_sort_by_category(ARegion *region, LinkNode *panel_types_stack)
 {
   Vector<StringRefNull> categories;
@@ -3514,8 +3515,9 @@ static void region_panels_sort_by_category(ARegion *region, LinkNode *panel_type
 
   Vector<Panel *> panels;
   for (Panel &panel : region->panels) {
-    if (ui::panel_is_dragging(&panel)) {
-      /* The drag sets the order, sort again when it is done. */
+    if (panel.flag & PNL_SELECT) {
+      /* The panel is held by the mouse and the drag sets the order. On release the flag is
+       * cleared and the panel slides to its place, by then the order of the tabs is back. */
       return;
     }
     if (panel.type != nullptr) {

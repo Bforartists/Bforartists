@@ -548,7 +548,7 @@ class DOPESHEET_PT_proportional_edit(Panel):
         col.prop(tool_settings, "proportional_size")
 
 
-# BFA - The Tool Shelf panels in space_dopesheet_tabs.py mirror these header menus (and the Select, Marker,
+# BFA - The Tool Shelf panels in space_dopesheet_tabs.py mirror these header menus (and the Marker,
 # Channel, Key and Action menus below). Update them when a menu changes (#7189).
 class DOPESHEET_MT_editor_menus(Menu):
     bl_idname = "DOPESHEET_MT_editor_menus"
