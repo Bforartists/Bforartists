@@ -13,6 +13,14 @@ from bl_ui.space_toolsystem_common import (
     toolsystem_column_count,
 )
 from bl_ui.space_sequencer import are_selected_strips_connected # BFA - Helper function
+# BFA - Marker tab, the same panels as in the Dope Sheet (#7390)
+from bl_ui.space_toolsystem_marker_tabs import (
+    MarkerTabMarker,
+    MarkerTabCamera,
+    MarkerTabEdit,
+    MarkerTabSelect,
+    MarkerTabJump,
+)
 
 
 class SEQUENCER_PT_imagetab_clear(Panel):
@@ -228,6 +236,47 @@ class SEQUENCER_PT_sequencer_striptab_connect(Panel):
         draw_entries(layout, context, entries)
 
 
+# ------------------------------------- Marker tab -------------------------------------------------#
+# BFA - Marker tab (#7390). The buttons come from space_toolsystem_marker_tabs.py, shared with the
+# Dope Sheet. The poll follows the Marker menu of the header (SEQUENCER_MT_editor_menus): a view with
+# the sequencer, a sequencer scene and markers shown. Like the other tabs here, it only shows when
+# the toolshelf tabs are on.
+
+class SequencerMarkerPanel(Panel):
+    bl_space_type = 'SEQUENCE_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_category = "Marker"
+    bl_options = {'HIDE_BG'}
+
+    @classmethod
+    def poll(cls, context):
+        st = context.space_data
+        return (st.show_toolshelf_tabs
+                and st.view_type in {'SEQUENCER', 'SEQUENCER_PREVIEW'}
+                and context.sequencer_scene is not None
+                and st.show_markers)
+
+
+class SEQUENCER_PT_markertab_marker(MarkerTabMarker, SequencerMarkerPanel):
+    pass
+
+
+class SEQUENCER_PT_markertab_camera(MarkerTabCamera, SequencerMarkerPanel):
+    pass
+
+
+class SEQUENCER_PT_markertab_edit(MarkerTabEdit, SequencerMarkerPanel):
+    pass
+
+
+class SEQUENCER_PT_markertab_select(MarkerTabSelect, SequencerMarkerPanel):
+    pass
+
+
+class SEQUENCER_PT_markertab_jump(MarkerTabJump, SequencerMarkerPanel):
+    pass
+
+
 classes = (
     SEQUENCER_PT_imagetab_clear,
     SEQUENCER_PT_imagetab_image,
@@ -235,6 +284,11 @@ classes = (
     SEQUENCER_PT_sequencer_striptab_split,
     SEQUENCER_PT_sequencer_striptab_retiming,
     SEQUENCER_PT_sequencer_striptab_connect,
+    SEQUENCER_PT_markertab_marker,
+    SEQUENCER_PT_markertab_camera,
+    SEQUENCER_PT_markertab_edit,
+    SEQUENCER_PT_markertab_select,
+    SEQUENCER_PT_markertab_jump,
 )
 
 

@@ -285,7 +285,7 @@ class TIME_MT_view(bpy.types.Menu):
         layout.menu("INFO_MT_area")
 
 
-# BFA - Also shown as Tool Shelf panels of the Dope Sheet, update space_dopesheet_tabs.py with it (#7189).
+# BFA - Also shown as the Marker tab of the Tool Shelves, update space_toolsystem_marker_tabs.py with it (#7189, #7390).
 def marker_menu_generic(layout, context):
     # layout.operator_context = 'EXEC_REGION_WIN'
 

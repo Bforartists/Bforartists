@@ -15,7 +15,7 @@
 #   - Channel > Channel Settings (protect, mute): the toggles in the channel list do that.
 #
 # Sources of the menus:
-#   Marker  - marker_menu_generic (space_time.py), NLA_MT_marker_select (space_nla.py), DOPESHEET_MT_marker
+#   Marker  - space_toolsystem_marker_tabs.py (shared with the Sequencer), DOPESHEET_MT_marker
 #   Channel - DOPESHEET_MT_channel, DOPESHEET_MT_channel_extrapolation, DOPESHEET_MT_gpencil_channel,
 #             GRAPH_MT_channel_move (space_graph.py)
 #   Key     - DOPESHEET_MT_key, DOPESHEET_MT_key_transform, DOPESHEET_MT_key_snap
@@ -36,6 +36,13 @@
 from bpy.types import Panel
 from bpy.app.translations import contexts as i18n_contexts
 
+from bl_ui.space_toolsystem_marker_tabs import (
+    MarkerTabMarker,
+    MarkerTabCamera,
+    MarkerTabEdit,
+    MarkerTabSelect,
+    MarkerTabJump,
+)
 from bl_ui.space_toolsystem_common import (
     Separator,
     OperatorEntry,
@@ -112,79 +119,27 @@ class DopesheetActionPanel(DopesheetToolsystemPanel):
 
 # ------------------------------------------------------------------------------------------------
 # Marker tab. Also the only tab of the Timeline (when markers are shown).
+# The buttons are shared with the Sequencer, they are in space_toolsystem_marker_tabs.py (#7390).
 
 
-class DOPESHEET_PT_markertab_marker(DopesheetMarkerPanel):
-    bl_label = "Marker"
-
-    def draw(self, context):
-        # marker.make_links_scene asks for the scene in a pop-up (WM_menu_invoke). The header menu
-        # draws an enum sub-menu for up to 10 scenes and this single button above that, so the
-        # single button is used for any number of scenes.
-        entries = (
-            OperatorEntry("marker.add", text="Add Marker", icon="MARKER"),
-            OperatorEntry("marker.duplicate", text="Duplicate Marker", icon="DUPLICATE"),
-            OperatorEntry("marker.make_links_scene", text="Duplicate Marker to Scene", icon="OUTLINER_OB_EMPTY"),
-            OperatorEntry("marker.delete", text="Delete Marker", icon="DELETE"),
-        )
-        draw_entries(self.layout, context, entries)
+class DOPESHEET_PT_markertab_marker(MarkerTabMarker, DopesheetMarkerPanel):
+    pass
 
 
-class DOPESHEET_PT_markertab_camera(DopesheetMarkerPanel):
-    bl_label = "Camera"
-
-    def draw(self, context):
-        entries = (
-            OperatorEntry("marker.camera_bind", text="Bind Camera to Markers", icon="MARKER_BIND"),
-        )
-        draw_entries(self.layout, context, entries)
+class DOPESHEET_PT_markertab_camera(MarkerTabCamera, DopesheetMarkerPanel):
+    pass
 
 
-class DOPESHEET_PT_markertab_edit(DopesheetMarkerPanel):
-    bl_label = "Rename and Move"
-
-    def draw(self, context):
-        entries = (
-            OperatorEntry("wm.call_panel", text="Rename Marker", icon="RENAME",
-                          props={'name': "TOPBAR_PT_name_marker", 'keep_open': False}),
-            OperatorEntry("marker.move", text="Move Marker", icon="TRANSFORM_MOVE"),
-        )
-        draw_entries(self.layout, context, entries)
+class DOPESHEET_PT_markertab_edit(MarkerTabEdit, DopesheetMarkerPanel):
+    pass
 
 
-class DOPESHEET_PT_markertab_select(DopesheetMarkerPanel):
-    bl_label = "Select Markers"
-    bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
-
-    def draw(self, context):
-        entries = (
-            OperatorEntry("marker.select_all", text="All", icon="SELECT_ALL", props={'action': 'SELECT'}),
-            OperatorEntry("marker.select_all", text="None", icon="SELECT_NONE", props={'action': 'DESELECT'}),
-            OperatorEntry("marker.select_all", text="Invert", icon="INVERSE", props={'action': 'INVERT'}),
-            Separator,
-            # BFA - Executed directly: the invoke passes the click through when the mouse x is over a
-            # marker, and from the shelf the mouse maps to frames left of the view, so it could do
-            # nothing.
-            SetOperatorContext('EXEC_REGION_WIN'),
-            OperatorEntry("marker.select_leftright", text="Before Current Frame", icon="BEFORE_CURRENT_FRAME",
-                          props={'mode': 'LEFT'}),
-            OperatorEntry("marker.select_leftright", text="After Current Frame", icon="AFTER_CURRENT_FRAME",
-                          props={'mode': 'RIGHT'}),
-        )
-        draw_entries(self.layout, context, entries)
+class DOPESHEET_PT_markertab_select(MarkerTabSelect, DopesheetMarkerPanel):
+    pass
 
 
-class DOPESHEET_PT_markertab_jump(DopesheetMarkerPanel):
-    bl_label = "Jump"
-
-    def draw(self, context):
-        entries = (
-            OperatorEntry("screen.marker_jump", text="Jump to Next Marker", icon="NEXT_KEYFRAME",
-                          props={'next': True}),
-            OperatorEntry("screen.marker_jump", text="Jump to Previous Marker", icon="PREV_KEYFRAME",
-                          props={'next': False}),
-        )
-        draw_entries(self.layout, context, entries)
+class DOPESHEET_PT_markertab_jump(MarkerTabJump, DopesheetMarkerPanel):
+    pass
 
 
 class DOPESHEET_PT_markertab_pose_markers(DopesheetMarkerPanel):
