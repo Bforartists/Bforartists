@@ -13,9 +13,11 @@
  * shapes bones that cut across parts. Here the bones come from the parts themselves:
  * - #detect_assembly: is the selection an assembly (3 or more closed shells that touch, as one
  *   connected group)?
- * - #build_assembly_rig: one bone per shell; a bone starts at the contact point with the shell it
- *   hangs on (the joint) and runs to the far end of its own shell; the first shell is the root;
- *   shells that touch nothing of the group get a bone under an extra `root` bone.
+ * - #build_assembly_rig: one bone per shell, on the centre line of the shell's oriented box, its
+ *   head on the side of the shell it hangs on (#fit_piece_bone); the parts hang on the largest
+ *   part they touch (#attach_parts) below the centre of weight of the group
+ *   (#choose_group_root); groups that touch nothing of each other hang under an extra `root`
+ *   bone.
  *
  * Invariants and limits:
  * - A shell is a connected piece of the mesh (shared vertices). Two objects that overlap or touch
@@ -25,8 +27,9 @@
  * - Touching = the shells' triangle boxes overlap when each is grown by 0.5 % of the size of the
  *   whole shape, or their closest vertices are nearer than #GAP_THIN of the thinner shell's
  *   smallest box side.
- * - Root: the one shell that stands on the ground (within 1 % of the size of the lowest point);
- *   when several do (four chair legs) the shell that touches most others (the seat).
+ * - Root of a group: the centre of weight of the group (four chair legs: the seat), or the one
+ *   shell that stands on the ground alone (within 1 % of the size of the lowest point) when that
+ *   one is nearly as big.
  * - At most #MAX_SHELLS shells; a shape with more is left to the centre-line methods.
  * - Auto only: not an assembly when one shell has most of the area (#DOMINANT_SHELL_SHARE) or
  *   when every other shell sinks into the core shell or covers it (#ATTACH_INSIDE): one body.
@@ -42,6 +45,7 @@
 #include <memory>
 
 #include "BLI_kdtree_new.hh"
+#include "BLI_map.hh"
 #include "BLI_math_vector.hh"
 
 #include "from_mesh.hh"
@@ -1029,10 +1033,19 @@ bool detect_assembly(const TriMeshRef &mesh,
  * the far side along the picked axis, with the length of that side, never the diagonal.
  * - Else the bone runs from one end of the long side to the other through the centre, the head at
  *   the end that is on the side of the parent.
+ * - A part that is not a stick or a plank (longest side under #ACROSS_MAX_ELONGATION times the
+ *   next) and whose picked side runs across the way to its parent (a head wider than long on a
+ *   neck, an eye patch lying on a face) takes the side that points most away from the parent
+ *   instead, so the head of the bone, the joint it turns around, sits at the middle of the side
+ *   facing the parent and not at one end of the part. A stick keeps its length (a tripod leg, a
+ *   rail under a table top).
  * - Roll: the next longest side of the box, so the local axes follow the part.
  */
 constexpr float TIE_SIDE = 0.85f;
 constexpr float CUBE_RATIO = 1.4f;
+/** The picked side runs across the way to the parent when it is more than 60 degrees off it. */
+constexpr float ACROSS_COS = 0.5f;
+constexpr float ACROSS_MAX_ELONGATION = 2.0f;
 /** A disc bone is at least this share of the diameter long (a thin wheel still shows a bone). */
 constexpr float DISC_BONE_SHARE = 0.3f;
 /** The contact point is the better "away" hint when it is farther than this from the box centre.
@@ -1071,17 +1084,28 @@ static BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, const 
     fit.roll = box.axis[0];
     return fit;
   }
-  const float3 want = has_parent ? away : float3(0, 0, 1);
-  int pick = 0;
-  float best = -1.0f;
-  for (int i = 0; i < 3; i++) {
-    if (box.extent[i] >= TIE_SIDE * box.extent[0]) {
-      const float score = std::abs(math::dot(box.axis[i], want));
-      if (score > best + 1e-4f) {
-        best = score;
-        pick = i;
+  /* Unit length, so the tie margin below does not depend on the size of the part. */
+  const float3 want = has_parent && math::length_squared(away) > 0.0f ? math::normalize(away) :
+                                                                        float3(0, 0, 1);
+  auto most_along_want = [&](const float min_extent) {
+    int pick = 0;
+    float best = -1.0f;
+    for (int i = 0; i < 3; i++) {
+      if (box.extent[i] >= min_extent) {
+        const float score = std::abs(math::dot(box.axis[i], want));
+        if (score > best + 1e-4f) {
+          best = score;
+          pick = i;
+        }
       }
     }
+    return pick;
+  };
+  int pick = most_along_want(TIE_SIDE * box.extent[0]);
+  if (has_parent && box.extent.x < ACROSS_MAX_ELONGATION * box.extent.y &&
+      std::abs(math::dot(box.axis[pick], want)) < ACROSS_COS)
+  {
+    pick = most_along_want(0.0f);
   }
   const float3 axis = has_parent ? flipped_towards(box.axis[pick], away) : upward(box.axis[pick]);
   const float half = 0.5f * box.extent[pick];
@@ -1100,36 +1124,77 @@ static BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, const 
 
 /**
  * BFA - pieces and presets (#7373): the part that carries the others in a group of touching parts.
- * The big central part (largest oriented box), unless the part that stands on the ground (the rule
- * of the earlier rounds) is nearly as big (#GROUND_ROOT_SHARE of it): a lamp's base, a pedestal.
+ * The centre of weight of the group: the part from which the volume of all the others is the
+ * fewest touching steps away (each part's box volume times its steps, summed). The body of an
+ * animal, the torso of a robot, the seat of a chair; the middle part of a symmetric shape (a row
+ * of equal blocks, a horseshoe), so mirrored twins hang on the same parent; a big head on a small
+ * body does not carry the body. A part that stands on the ground alone (the rule of the earlier
+ * rounds) is taken instead when it is nearly as big (#GROUND_ROOT_SHARE of it): a lamp's base, a
+ * pedestal, the bottom of a stack.
  */
 constexpr float GROUND_ROOT_SHARE = 0.6f;
+
+/** Sum of the volume of every part of \a comp times its touching steps from \a from. */
+static double steps_to_volume(const int from,
+                              Span<int> comp,
+                              Span<float> vol,
+                              Span<Vector<int>> adj)
+{
+  Map<int, int> steps;
+  steps.add(from, 0);
+  Vector<int> queue = {from};
+  for (int i = 0; i < queue.size(); i++) {
+    const int u = queue[i];
+    for (const int v : adj[u]) {
+      if (steps.add(v, steps.lookup(u) + 1)) {
+        queue.append(v);
+      }
+    }
+  }
+  double sum = 0.0;
+  for (const int l : comp) {
+    sum += double(vol[l]) * double(steps.lookup_default(l, comp.size()));
+  }
+  return sum;
+}
 
 static int choose_group_root(
     Span<int> comp, Span<float> zlow, Span<float> vol, Span<Vector<int>> adj, const float diag)
 {
+  Map<int, double> cost;
+  for (const int l : comp) {
+    cost.add(l, steps_to_volume(l, comp, vol, adj));
+  }
+  /* Costs within float noise of each other are equal (mirrored twins); then the larger part. */
+  auto more_central = [&](const int a, const int b) {
+    const double ca = cost.lookup(a), cb = cost.lookup(b);
+    if (std::abs(ca - cb) > 1e-5 * std::max(ca, cb)) {
+      return ca < cb;
+    }
+    return vol[a] > vol[b] * (1.0f + 1e-5f);
+  };
+  int carrier = comp[0];
+  for (const int l : comp) {
+    if (more_central(l, carrier)) {
+      carrier = l;
+    }
+  }
+  /* Only a part that stands on the ground alone is a base; several (chair legs, the two arms of an
+   * arch) are carried by the centre part. */
   float zl = std::numeric_limits<float>::max();
   for (const int l : comp) {
     zl = std::min(zl, zlow[l]);
   }
   int ground = -1;
   for (const int l : comp) {
-    if (zlow[l] > zl + 0.01f * diag) {
-      continue;
-    }
-    if (ground < 0 || adj[l].size() > adj[ground].size() ||
-        (adj[l].size() == adj[ground].size() && vol[l] > vol[ground]))
-    {
+    if (zlow[l] <= zl + 0.01f * diag) {
+      if (ground >= 0) {
+        return carrier;
+      }
       ground = l;
     }
   }
-  int largest = comp[0];
-  for (const int l : comp) {
-    if (vol[l] > vol[largest]) {
-      largest = l;
-    }
-  }
-  return vol[ground] >= GROUND_ROOT_SHARE * vol[largest] ? ground : largest;
+  return vol[ground] >= GROUND_ROOT_SHARE * vol[carrier] ? ground : carrier;
 }
 
 /**
