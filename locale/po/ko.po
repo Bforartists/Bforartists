@@ -168641,8 +168641,8 @@ msgid "No center line found in the selected meshes"
 msgstr "선택한 메시에서 중심선을 찾지 못했습니다"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "%s에 새 뼈대와 같은 이름의 버텍스 그룹이 있습니다 (%s). 아무것도 변경되지 않았습니다."
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s에 새 뼈대와 같은 이름의 버텍스 그룹이 있습니다: %s. 해당 그룹의 이름을 바꾸거나 삭제하거나, 웨이트를 없음으로 설정하세요. 아무것도 변경되지 않았습니다."
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -168821,3 +168821,91 @@ msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 일부 옵션이 �
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
 msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 대칭 아님, 단순 리그입니다. 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s에 새 뼈대와 같은 이름의 버텍스 그룹이 있습니다: %s. 그 밖의 그룹: %d. 해당 그룹의 이름을 바꾸거나 삭제하거나, 웨이트를 없음으로 설정하세요. 아무것도 변경되지 않았습니다."
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "%s의 버텍스 그룹 중 새 뼈대와 이름이 같은 것은 해당 뼈대의 웨이트로 사용됩니다: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "이름이 같은 그 밖의 그룹: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "이전 리그의 잔여물을 먼저 제거했습니다 (메시: %d)"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "%s에는 이미 메시에서 아마츄어로 만든 아마츄어가 있어 건너뛰었습니다"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "건너뛴 그 밖의 메시: %d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "선택한 메시의 부모가 서로 다릅니다. 리그는 %s의 부모를 따랐습니다"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "선택한 메시의 부모가 서로 다릅니다. 리그에는 부모가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "리그를 부모로 둔 오브젝트의 부모 관계를 해제하고 제자리에 두었습니다: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "리그에 애니메이션이 있었습니다. 해당 액션은 이제 사용자가 없으며 가짜 사용자를 지정하지 않으면 저장되지 않습니다"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s의 버텍스 좌표 또는 변환에 유효하지 않은 숫자나 너무 큰 값이 있습니다. 먼저 수정하세요. 아무것도 변경되지 않았습니다."
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s에 미러 모디파이어가 있지만 리그가 대칭이 아니어서, 미러된 쪽이 자신의 뼈대를 따라갈 수 없습니다. 양쪽을 리그하려면 먼저 모디파이어를 적용하세요"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s에 미러 모디파이어가 있습니다: 아마튜어 모디파이어를 그 뒤에 두어 양쪽이 각자의 뼈대를 따라갑니다"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s에 미러 모디파이어가 있지만 버텍스 그룹이 꺼져 있습니다. 양쪽이 각자의 뼈대를 따라가도록 켜세요"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s에 배열 모디파이어가 있습니다. 복사본은 원본의 뼈대만 따라갑니다. 복사본을 리그하려면 먼저 모디파이어를 적용하세요"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "메시 데이터를 공유하는 오브젝트는 그중 첫 번째 오브젝트를 기준으로 만든 웨이트 한 벌을 공유합니다 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s은(는) 메시 데이터를 선택하지 않은 오브젝트와 공유합니다. 그 오브젝트에는 버텍스 그룹만 추가되고 아마츄어는 추가되지 않습니다"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s에 애니메이션이 있습니다. 리그는 현재 프레임 기준으로 만들었으며, 메시는 애니메이션을 유지한 채 리그를 따라갑니다"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s에 면이 있지만 모디파이어 때문에 리그할 면이 남지 않습니다. 모디파이어 스택을 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "버텍스가 있는 부분인데도 웨이트가 없는 뼈대가 있습니다 (뼈대: %d). 버그이니 신고해 주세요"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 일부 웨이트가 없습니다. 정보 에디터에서 확인하세요"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s에 리그와 다른 평면으로 미러하는 미러 모디파이어가 있습니다. 미러된 복사본은 원본의 뼈대만 따라갑니다. 양쪽을 리그하려면 먼저 모디파이어를 적용하세요"

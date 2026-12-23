@@ -157832,8 +157832,8 @@ msgid "No center line found in the selected meshes"
 msgstr "Nenhuma linha central encontrada nas malhas selecionadas"
 
 # BFA - machine translated, please review
-msgid "%s has vertex groups named like the new bones (%s). Nothing was changed."
-msgstr "%s tem grupos de vértices com o nome dos novos ossos (%s). Nada foi alterado."
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s tem grupos de vértices com o nome dos novos ossos: %s. Renomeie ou apague esses grupos, ou defina Pesos de influência como Nenhum. Nada foi alterado."
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh cancelled"
@@ -158012,3 +158012,91 @@ msgstr "Armação a partir de malha concluída. Ossos: %d, %.1f s. Algumas opç�
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
 msgstr "Armação a partir de malha concluída. Ossos: %d, %.1f s. Não simétrico, rig simples, veja a janela de informações"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s tem grupos de vértices com o nome dos novos ossos: %s. Mais grupos: %d. Renomeie ou apague esses grupos, ou defina Pesos de influência como Nenhum. Nada foi alterado."
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "Os grupos de vértices de %s com o mesmo nome dos novos ossos funcionam como os pesos deles: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "Mais grupos com o mesmo nome: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
+msgstr "Restos de um rig anterior foram removidos primeiro (malhas: %d)"
+
+# BFA - machine translated, please review
+msgid "%s already has an armature from Armature from Mesh and was skipped"
+msgstr "%s já tem uma armação de Armação a partir de malha e foi ignorado"
+
+# BFA - machine translated, please review
+msgid "More meshes skipped: %d"
+msgstr "Mais malhas ignoradas: %d"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig took the parent of %s"
+msgstr "As malhas selecionadas têm pais diferentes. O rig ficou com o pai de %s"
+
+# BFA - machine translated, please review
+msgid "The selected meshes have different parents. The rig has no parent"
+msgstr "As malhas selecionadas têm pais diferentes. O rig não tem pai"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "Os objetos ligados ao rig como filhos foram desligados e ficam onde estão: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "O rig tinha uma animação. A sua ação ficou sem utilizador e não é guardada, a menos que tenha um utilizador falso"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s tem coordenadas de vértices ou uma transformação que não são números válidos ou são demasiado grandes. Corrija-as primeiro. Nada foi alterado."
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s tem um modificador Espelho mas o rig não é simétrico, por isso o lado espelhado não consegue seguir os seus próprios ossos. Aplique primeiro o modificador para fazer o rig dos dois lados"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s tem um modificador Espelho: o modificador Armação foi colocado depois dele, por isso os dois lados seguem os seus próprios ossos"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s tem um modificador Espelho com Grupos de vértices desligados. Ligue-os para que os dois lados sigam os seus próprios ossos"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s tem um modificador Dispor. As cópias seguem apenas os ossos do original. Aplique primeiro o modificador para fazer o rig das cópias"
+
+# BFA - machine translated, please review
+msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
+msgstr "Os objetos que partilham dados de malha partilham um único conjunto de pesos, feito para o primeiro deles (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
+msgstr "%s partilha os seus dados de malha com objetos que não estão selecionados. Eles recebem os grupos de vértices, mas não uma armação"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s tem animação. O rig foi criado para o fotograma atual, a malha mantém a sua animação e segue o rig"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s tem faces, mas os seus modificadores não deixam faces para o rig. Verifique a pilha de modificadores"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "Alguns ossos não têm pesos, embora as suas partes tenham vértices (ossos: %d). Isto é um erro, por favor comunique-o"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
+msgstr "Armação a partir de malha concluída. Ossos: %d, %.1f s. Faltam alguns pesos, mais na janela de informações"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s tem um modificador Espelho sobre um plano diferente do do rig. A cópia espelhada segue apenas os ossos do original. Aplique primeiro o modificador para fazer o rig dos dois lados"

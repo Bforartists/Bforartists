@@ -122,6 +122,20 @@ struct GatheredMesh {
 constexpr float CLEANUP_MERGE_DISTANCE = 1e-5f;
 
 /**
+ * Coordinates and matrix entries beyond this size (and every not-a-number) are refused before the
+ * analysis, also when only their product in world space is beyond it. The code below squares
+ * coordinates: 1e20 overflowed a float (3e38), 1e13 leaves the squares (1e26) far inside it. Real
+ * scenes stay far below: a planet modeled in millimeters is 6e9.
+ */
+constexpr float INPUT_COORDINATE_LIMIT = 1e13f;
+
+/**
+ * The first of \a objects whose evaluated mesh, original mesh or object matrix holds a value that
+ * is not a number or is beyond #INPUT_COORDINATE_LIMIT, else null. One pass over the positions.
+ */
+const Object *find_invalid_input(const Depsgraph &depsgraph, Span<Object *> objects);
+
+/**
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
  * \a reference is the object whose own axes the analysis frame takes (the active object; the
  * first one when it is null or not in \a objects).

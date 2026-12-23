@@ -8,7 +8,9 @@
  * BFA - Armature from Mesh (#7301): the first step, from the selected objects to plain arrays.
  */
 
+#include <algorithm>
 #include <cmath>
+#include <limits>
 
 #include "BLI_disjoint_set.hh"
 #include "BLI_kdtree_new.hh"
@@ -355,6 +357,71 @@ static void merge_coincident(GatheredMesh &gathered)
   gathered.tris = std::move(tris);
   gathered.object_offsets = std::move(offsets);
   stats.shells_after = count_shells(gathered.positions.size(), gathered.tris);
+}
+
+/**
+ * BFA - hardening (#7373): the numbers the analysis is given must be real and of a sane size. A
+ * vertex position that is not a number (a broken import, a script) made the bounding box and the
+ * frame scale not-a-number and the spatial tree of the cleanup step aborted Blender; coordinates
+ * around 1e20 aborted in Blender's own normal code. The check is one pass over the positions, once
+ * per mesh, before anything is analysed: the evaluated mesh (modifiers and shape keys applied, the
+ * input of the analysis), the original mesh (the weights are written for its vertices) and the
+ * evaluated object matrix. A not-a-number counts as an infinitely large coordinate.
+ */
+static float largest_coordinate(const Span<float3> positions)
+{
+  float largest = 0.0f;
+  for (const float3 &p : positions) {
+    for (int k = 0; k < 3; k++) {
+      const float a = std::abs(p[k]);
+      /* `!(a <= largest)` is also true for NaN, which counts as infinitely large. */
+      if (!(a <= largest)) {
+        largest = std::isnan(a) ? std::numeric_limits<float>::infinity() : a;
+      }
+    }
+  }
+  return largest;
+}
+
+const Object *find_invalid_input(const Depsgraph &depsgraph, const Span<Object *> objects)
+{
+  for (const Object *ob : objects) {
+    const Object *ob_eval = DEG_get_evaluated(&depsgraph, ob);
+    const float4x4 &m = ob_eval->object_to_world();
+    bool valid = true;
+    float linear_max = 0.0f;
+    float offset_max = 0.0f;
+    for (int c = 0; c < 4; c++) {
+      for (int r = 0; r < 4; r++) {
+        const float a = std::abs(m[c][r]);
+        valid &= a <= INPUT_COORDINATE_LIMIT;
+        if (r < 3) {
+          /* Columns 0 to 2 turn and scale, column 3 is the offset. */
+          float &bound = c < 3 ? linear_max : offset_max;
+          bound = std::max(bound, a);
+        }
+      }
+    }
+    float positions_max = 0.0f;
+    if (const Mesh *mesh = BKE_object_get_evaluated_mesh(ob_eval)) {
+      positions_max = largest_coordinate(mesh->vert_positions());
+    }
+    if (ob->type == OB_MESH && ob->data != nullptr) {
+      positions_max = std::max(
+          positions_max, largest_coordinate(id_cast<const Mesh *>(ob->data)->vert_positions()));
+    }
+    valid &= positions_max <= INPUT_COORDINATE_LIMIT;
+    /* BFA - review 12: a world coordinate is at most the offset plus three matrix entries times
+     * the largest coordinate. The product used to take only the X coordinates, so a huge scale
+     * times large Y or Z values passed (5e19 in world ran), and it counted the offset as a scale,
+     * so a modest mesh far away could be refused. */
+    valid &= double(offset_max) + 3.0 * double(linear_max) * double(positions_max) <=
+             double(INPUT_COORDINATE_LIMIT);
+    if (!valid) {
+      return ob;
+    }
+  }
+  return nullptr;
 }
 
 GatheredMesh gather_meshes(const Depsgraph &depsgraph,
