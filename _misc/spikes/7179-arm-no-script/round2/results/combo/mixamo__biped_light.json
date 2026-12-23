@@ -1,0 +1,420 @@
+{
+ "rig": "mixamo__biped_light.blend",
+ "version": "5.4.0 Alpha",
+ "limbs": {
+  "right arm": {
+   "message": "Found a switchable right arm.",
+   "self_check_pct": 0.0,
+   "ik_value": 0.0,
+   "has_new_ik_field": true,
+   "has_reset": false,
+   "1_to_IK_at_20": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_IK",
+     "residual_mm": 0.004212998639839242,
+     "residual_deg": 0.0,
+     "keys": 38,
+     "frames": [
+      19,
+      20
+     ],
+     "end": null,
+     "shape_keys": 0
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 72
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0042,
+      "deg": 0.0,
+      "at": 20.0,
+      "bone": "mixamorig:RightForeArm",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 214.5011,
+      "deg": 60.371,
+      "at": 40.0,
+      "bone": "mixamorig:RightForeArm",
+      "frames": 100
+     }
+    }
+   },
+   "2_IK_keys_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "3_to_FK_at_32": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_FK",
+     "residual_mm": 0.0002384185791015625,
+     "residual_deg": 0.0,
+     "keys": 57,
+     "frames": [
+      31,
+      32,
+      40.0
+     ],
+     "end": null,
+     "shape_keys": 8
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 120
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0002,
+      "deg": 0.0,
+      "at": 32.0,
+      "bone": "mixamorig:RightForeArm",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 142.1293,
+      "deg": 57.901,
+      "at": 40.0,
+      "bone": "mixamorig:RightHand",
+      "frames": 52
+     }
+    }
+   },
+   "4_end_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "4_end_vs_original_from_40": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": 40.0,
+    "bone": "mixamorig:RightHand",
+    "frames": 21
+   },
+   "keys": 159,
+   "undo": {
+    "changed": true,
+    "curves_and_switch_back": true,
+    "deform": {
+     "mm": 0.0,
+     "deg": 0.0,
+     "at": null,
+     "bone": null,
+     "frames": 177
+    }
+   },
+   "half_blend_to_IK": {
+    "result": "CANCELLED",
+    "op": "switch_ikfk_IK_refused_blend",
+    "mm": 30.5262921528425,
+    "nothing_changed": true,
+    "switch_type": "float"
+   }
+  },
+  "left leg": {
+   "message": "Found a switchable left leg.",
+   "self_check_pct": 0.0,
+   "ik_value": 0.0,
+   "has_new_ik_field": true,
+   "has_reset": false,
+   "1_to_IK_at_20": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_IK",
+     "residual_mm": 0.008861976260915335,
+     "residual_deg": 0.0,
+     "keys": 56,
+     "frames": [
+      19,
+      20
+     ],
+     "end": null,
+     "shape_keys": 0
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 72
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0089,
+      "deg": 0.0,
+      "at": 20.0,
+      "bone": "mixamorig:LeftUpLeg",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 656.0546,
+      "deg": 72.88,
+      "at": 28.0,
+      "bone": "mixamorig:LeftToe_End",
+      "frames": 100
+     }
+    }
+   },
+   "2_IK_keys_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "3_to_FK_at_32": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_FK",
+     "residual_mm": 0.0014652471754008358,
+     "residual_deg": 0.0,
+     "keys": 79,
+     "frames": [
+      31,
+      32,
+      40.0
+     ],
+     "end": null,
+     "shape_keys": 10
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 120
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0015,
+      "deg": 0.0,
+      "at": 32.0,
+      "bone": "mixamorig:LeftToe_End",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 331.9333,
+      "deg": 26.081,
+      "at": 40.0,
+      "bone": "mixamorig:LeftToe_End",
+      "frames": 52
+     }
+    }
+   },
+   "4_end_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "4_end_vs_original_from_40": {
+    "mm": 0.0039,
+    "deg": 0.0,
+    "at": 40.0,
+    "bone": "mixamorig:LeftFoot",
+    "frames": 21
+   },
+   "keys": 212,
+   "undo": {
+    "changed": true,
+    "curves_and_switch_back": true,
+    "deform": {
+     "mm": 0.0,
+     "deg": 0.0,
+     "at": null,
+     "bone": null,
+     "frames": 177
+    }
+   },
+   "half_blend_to_IK": {
+    "result": "CANCELLED",
+    "op": "switch_ikfk_IK_refused_blend",
+    "mm": 162.52145126113984,
+    "nothing_changed": true,
+    "switch_type": "float"
+   }
+  },
+  "right leg": {
+   "message": "Found a switchable right leg.",
+   "self_check_pct": 0.0,
+   "ik_value": 0.0,
+   "has_new_ik_field": true,
+   "has_reset": false,
+   "1_to_IK_at_20": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_IK",
+     "residual_mm": 0.0076445135425734865,
+     "residual_deg": 0.0,
+     "keys": 56,
+     "frames": [
+      19,
+      20
+     ],
+     "end": null,
+     "shape_keys": 0
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 72
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0076,
+      "deg": 0.0,
+      "at": 20.0,
+      "bone": "mixamorig:RightFoot",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 614.6881,
+      "deg": 71.896,
+      "at": 28.0,
+      "bone": "mixamorig:RightToe_End",
+      "frames": 100
+     }
+    }
+   },
+   "2_IK_keys_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "3_to_FK_at_32": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_FK",
+     "residual_mm": 0.0012952872402728038,
+     "residual_deg": 0.0,
+     "keys": 79,
+     "frames": [
+      31,
+      32,
+      40.0
+     ],
+     "end": null,
+     "shape_keys": 10
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 120
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0013,
+      "deg": 0.0,
+      "at": 32.0,
+      "bone": "mixamorig:RightToe_End",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 459.9827,
+      "deg": 60.231,
+      "at": 40.0,
+      "bone": "mixamorig:RightToe_End",
+      "frames": 52
+     }
+    }
+   },
+   "4_end_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "4_end_vs_original_from_40": {
+    "mm": 0.0039,
+    "deg": 0.0,
+    "at": 40.0,
+    "bone": "mixamorig:RightFoot",
+    "frames": 21
+   },
+   "keys": 212,
+   "undo": {
+    "changed": true,
+    "curves_and_switch_back": true,
+    "deform": {
+     "mm": 0.0,
+     "deg": 0.0,
+     "at": null,
+     "bone": null,
+     "frames": 177
+    }
+   },
+   "half_blend_to_IK": {
+    "result": "CANCELLED",
+    "op": "switch_ikfk_IK_refused_blend",
+    "mm": 113.46990842376738,
+    "nothing_changed": true,
+    "switch_type": "float"
+   }
+  }
+ }
+}

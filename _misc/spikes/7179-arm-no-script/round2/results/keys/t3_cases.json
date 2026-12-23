@@ -1,0 +1,633 @@
+{
+ "off_switch_property_static": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.0009924665573445984,
+   "residual_deg": 0.0,
+   "keys": 0,
+   "frames": [],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 1.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "property_after_frame_change": 1.0
+ },
+ "off_switch_property_animated": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.0009924665573445984,
+   "residual_deg": 0.0,
+   "keys": 0,
+   "frames": [],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 1.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.0
+ },
+ "off_parent_switch": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_parent",
+   "residual_mm": 0.0009830249847454216,
+   "residual_deg": 0.0,
+   "keys": 0,
+   "frames": [],
+   "end": null,
+   "space": "CHEST",
+   "converted_frames": [],
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 0.0,
+   "parent": 1
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.0
+ },
+ "off_keying_ALWAYS": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.0009924665573445984,
+   "residual_deg": 0.0,
+   "keys": 20,
+   "frames": [
+    19,
+    20
+   ],
+   "end": null,
+   "shape_keys": 0
+  },
+  "frames": {
+   "before_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 76
+   },
+   "F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 1
+   },
+   "F": {
+    "mm": 0.001,
+    "deg": 0.0,
+    "at": 20.0,
+    "frames_compared": 1
+   },
+   "after_F": {
+    "mm": 651.1944,
+    "deg": 102.9136,
+    "at": 28.0,
+    "frames_compared": 100
+   },
+   "whole": {
+    "mm": 651.1944,
+    "deg": 102.9136,
+    "at": 28.0,
+    "frames_compared": 181
+   }
+  },
+  "curve_drift_protected": 0.0
+ },
+ "on_keying_NEVER": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.0009924665573445984,
+   "residual_deg": 0.0,
+   "keys": 0,
+   "frames": [],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 1.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "property_after_frame_change": 1.0
+ },
+ "half_to_IK_static_allow=False": {
+  "result": "CANCELLED",
+  "info": {
+   "op": "switch_ikfk_IK_refused_blend",
+   "residual_mm": 48.41209733492759,
+   "residual_deg": 17.124945692737573,
+   "keys": 0,
+   "frames": []
+  },
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": true,
+  "property_after": {
+   "ik": 0.5,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.5
+ },
+ "half_to_IK_static_allow=True": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 48.41209733492759,
+   "residual_deg": 17.124945692737573,
+   "keys": 20,
+   "frames": [
+    19,
+    20
+   ],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   48.4121,
+   17.1249
+  ],
+  "curves_changed": true,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 1.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   48.4121,
+   17.1249
+  ],
+  "property_after_frame_change": 1.0
+ },
+ "half_to_FK_static_allow=False": {
+  "result": "CANCELLED",
+  "info": {
+   "op": "switch_ikfk_FK_refused_blend",
+   "residual_mm": 37.308505309807586,
+   "residual_deg": 0.0,
+   "keys": 0,
+   "frames": []
+  },
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": true,
+  "property_after": {
+   "ik": 0.5,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.5
+ },
+ "half_to_FK_static_allow=True": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_FK",
+   "residual_mm": 37.308505309807586,
+   "residual_deg": 0.0,
+   "keys": 20,
+   "frames": [
+    19,
+    20
+   ],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   37.3085,
+   0.0
+  ],
+  "curves_changed": true,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 0.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   37.3085,
+   0.0
+  ],
+  "property_after_frame_change": 0.0
+ },
+ "half_blend_but_both_sides_agree": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.0005331201499700045,
+   "residual_deg": 0.0,
+   "keys": 0,
+   "frames": [],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   0.0005,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 1.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0005,
+   0.0
+  ],
+  "property_after_frame_change": 1.0
+ },
+ "ramp_refused": {
+  "result": "CANCELLED",
+  "info": {
+   "op": "switch_ikfk_IK_refused_blend",
+   "residual_mm": 101.95238236852455,
+   "residual_deg": 25.227329312651484,
+   "keys": 0,
+   "frames": []
+  },
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": true,
+  "property_after": {
+   "ik": 0.4741482138633728,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.4741482138633728
+ },
+ "ramp_allowed": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 101.95238236852455,
+   "residual_deg": 25.227329312651484,
+   "keys": 29,
+   "frames": [
+    14,
+    15,
+    30.0
+   ],
+   "end": 30.0,
+   "shape_keys": 0
+  },
+  "frames": {
+   "before_F-1": {
+    "mm": 0.0011,
+    "deg": 0.0,
+    "at": 12.0,
+    "frames_compared": 56
+   },
+   "F-1": {
+    "mm": 0.0005,
+    "deg": 0.0,
+    "at": 14.0,
+    "frames_compared": 1
+   },
+   "F": {
+    "mm": 101.9527,
+    "deg": 25.2273,
+    "at": 15.0,
+    "frames_compared": 1
+   },
+   "after_F": {
+    "mm": 388.352,
+    "deg": 86.4837,
+    "at": 27.25,
+    "frames_compared": 120
+   },
+   "whole": {
+    "mm": 388.352,
+    "deg": 86.4837,
+    "at": 27.25,
+    "frames_compared": 181
+   },
+   "from_next_key": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 61
+   }
+  },
+  "curve_drift_protected": 1e-07
+ },
+ "arm_segment_lengths_mm": {
+  "0.0": [
+   275.31,
+   230.49
+  ],
+  "0.5": [
+   267.64,
+   203.69
+  ],
+  "1.0": [
+   275.31,
+   230.49
+  ]
+ },
+ "nla_strip_on_the_same_channels": {
+  "result": "ERROR",
+  "info": "Error: Nothing changed: NLA strip 'base' animates the same channels",
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": true,
+  "property_after": {
+   "ik": 0.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.0
+ },
+ "nla_strip_on_other_channels": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.0009924665573445984,
+   "residual_deg": 0.0,
+   "keys": 20,
+   "frames": [
+    19,
+    20
+   ],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "curves_changed": true,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 1.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "property_after_frame_change": 1.0
+ },
+ "locked_curve": {
+  "result": "ERROR",
+  "info": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] is locked, muted or has modifiers",
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": true,
+  "property_after": {
+   "ik": 0.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.0
+ },
+ "driver_on_a_control": {
+  "result": "ERROR",
+  "info": "Error: Nothing changed: a driver controls pose.bones[\"ik_hand.L\"].location",
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": true,
+  "property_after": {
+   "ik": 0.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.0
+ },
+ "linear_extrapolation": {
+  "result": "ERROR",
+  "info": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] uses linear extrapolation",
+  "visible_change_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "curves_changed": false,
+  "nothing_at_all_changed": true,
+  "property_after": {
+   "ik": 0.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "property_after_frame_change": 0.0
+ },
+ "between_two_frames": {
+  "result": "ERROR",
+  "info": "Error: Nothing changed: the current frame is between two frames",
+  "nothing_changed": true
+ },
+ "second_slot": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.0009924665573445984,
+   "residual_deg": 0.0,
+   "keys": 20,
+   "frames": [
+    19,
+    20
+   ],
+   "end": null,
+   "shape_keys": 0
+  },
+  "frames": {
+   "before_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 76
+   },
+   "F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 1
+   },
+   "F": {
+    "mm": 0.001,
+    "deg": 0.0,
+    "at": 20.0,
+    "frames_compared": 1
+   },
+   "after_F": {
+    "mm": 651.1944,
+    "deg": 102.9136,
+    "at": 28.0,
+    "frames_compared": 100
+   },
+   "whole": {
+    "mm": 651.1944,
+    "deg": 102.9136,
+    "at": 28.0,
+    "frames_compared": 181
+   }
+  },
+  "curve_drift_protected": 0.0,
+  "other_slot_curves_unchanged": true,
+  "new_actions": 0,
+  "slots": [
+   "OBArm",
+   "OBOther"
+  ],
+  "keys_in_other_slot": 3
+ },
+ "no_action_before": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_FK",
+   "residual_mm": 0.0005964146793631984,
+   "residual_deg": 0.0,
+   "keys": 20,
+   "frames": [
+    19,
+    20
+   ],
+   "end": null,
+   "shape_keys": 0
+  },
+  "visible_change_mm_deg": [
+   0.0005,
+   0.0
+  ],
+  "curves_changed": true,
+  "nothing_at_all_changed": false,
+  "property_after": {
+   "ik": 0.0,
+   "parent": 0
+  },
+  "after_leaving_and_returning_mm_deg": [
+   0.0005,
+   0.0
+  ],
+  "property_after_frame_change": 0.0,
+  "action": "ArmAction",
+  "slot": "OBArm",
+  "paths_all_pose_bones": true,
+  "armature_data_animation": false
+ },
+ "undo_ikfk_in_animation": {
+  "operator": "FINISHED",
+  "undo": "FINISHED",
+  "operator_changed_something": true,
+  "curves_equal_after_one_undo": true,
+  "values_equal_after_one_undo": true,
+  "actions_after_undo": 1,
+  "deform_after_undo": {
+   "mm": 0.0,
+   "deg": 0.0,
+   "at": null,
+   "frames_compared": 181
+  }
+ },
+ "undo_parent_in_animation": {
+  "operator": "FINISHED",
+  "undo": "FINISHED",
+  "operator_changed_something": true,
+  "curves_equal_after_one_undo": true,
+  "values_equal_after_one_undo": true,
+  "actions_after_undo": 1,
+  "deform_after_undo": {
+   "mm": 0.0,
+   "deg": 0.0,
+   "at": null,
+   "frames_compared": 181
+  }
+ },
+ "undo_without_any_action": {
+  "operator": "FINISHED",
+  "undo": "FINISHED",
+  "operator_changed_something": true,
+  "curves_equal_after_one_undo": true,
+  "values_equal_after_one_undo": true,
+  "actions_after_undo": 0,
+  "deform_after_undo": {
+   "mm": 0.0,
+   "deg": 0.0,
+   "at": null,
+   "frames_compared": 181
+  }
+ }
+}

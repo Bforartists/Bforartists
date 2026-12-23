@@ -1,0 +1,594 @@
+{
+"seconds": 229.33627200126648,
+"messages": [
+"2 limb(s) can be switched. Please check them and confirm."
+],
+"limbs": [
+{
+"kind": "arm",
+"side": "left",
+"length_m": 1.441,
+"solver_chain": [
+"arm_ik.l",
+"forearm_ik.l"
+],
+"status": "guessed",
+"message": "Found a switchable left arm.",
+"confidence": 0.95,
+"deform": [
+"c_arm_twist_offset.l",
+"forearm_stretch.l",
+"hand.l"
+],
+"switch_bone": "c_hand_ik.l",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_hand_ik.l",
+"fk_controls": [
+"c_arm_fk.l",
+"c_forearm_fk.l",
+"c_hand_fk.l"
+],
+"pole_role": "pole",
+"pole_control": "c_arms_pole.l",
+"ik_extra": {},
+"result": [
+"arm.l",
+"forearm.l",
+"hand.l"
+],
+"solver_stretch": 1.0,
+"root": [
+0.36000001430511475,
+-0.5799999833106995,
+1.7799999713897705
+],
+"self_check_pct": 0.0
+},
+{
+"kind": "arm",
+"side": "right",
+"length_m": 1.441,
+"solver_chain": [
+"arm_ik.r",
+"forearm_ik.r"
+],
+"status": "guessed",
+"message": "Found a switchable right arm.",
+"confidence": 0.95,
+"deform": [
+"c_arm_twist_offset.r",
+"forearm_stretch.r",
+"hand.r"
+],
+"switch_bone": "c_hand_ik.r",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_hand_ik.r",
+"fk_controls": [
+"c_arm_fk.r",
+"c_forearm_fk.r",
+"c_hand_fk.r"
+],
+"pole_role": "pole",
+"pole_control": "c_arms_pole.r",
+"ik_extra": {},
+"result": [
+"arm.r",
+"forearm.r",
+"hand.r"
+],
+"solver_stretch": 1.0,
+"root": [
+-0.36000001430511475,
+-0.5799999833106995,
+1.7799999713897705
+],
+"self_check_pct": 0.0
+},
+{
+"kind": "leg",
+"side": "right",
+"length_m": 0.692,
+"solver_chain": [
+"thigh_ik.r",
+"leg_ik.r"
+],
+"status": "snap unreliable",
+"message": "On the right back leg, IK also swings the bone above it and FK does not, so a snap would miss by 50% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist.r",
+"leg_stretch.r",
+"foot.r",
+"toes_01.r"
+],
+"switch_bone": "c_foot_ik.r",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik.r",
+"fk_controls": [
+"c_thigh_fk.r",
+"c_leg_fk.r",
+"c_foot_fk.r",
+"c_toes_fk.r"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole.r",
+"ik_extra": {
+"3": "c_toes_ik.r"
+},
+"result": [
+"thigh.r",
+"leg.r",
+"foot.r",
+"toes_01.r"
+],
+"solver_stretch": 1.0,
+"root": [
+-0.36000001430511475,
+0.44999998807907104,
+0.6200000047683716
+],
+"self_check_pct": 49.58,
+"place": "back"
+},
+{
+"kind": "leg",
+"side": "left",
+"length_m": 0.692,
+"solver_chain": [
+"thigh_ik.l",
+"leg_ik.l"
+],
+"status": "snap unreliable",
+"message": "On the left back leg, IK also swings the bone above it and FK does not, so a snap would miss by 47% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist.l",
+"leg_stretch.l",
+"foot.l",
+"toes_01.l"
+],
+"switch_bone": "c_foot_ik.l",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik.l",
+"fk_controls": [
+"c_thigh_fk.l",
+"c_leg_fk.l",
+"c_foot_fk.l",
+"c_toes_fk.l"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole.l",
+"ik_extra": {
+"3": "c_toes_ik.l"
+},
+"result": [
+"thigh.l",
+"leg.l",
+"foot.l",
+"toes_01.l"
+],
+"solver_stretch": 1.0,
+"root": [
+0.36000001430511475,
+0.44999998807907104,
+0.6200000047683716
+],
+"self_check_pct": 46.81,
+"place": "back"
+},
+{
+"kind": "leg",
+"side": "left",
+"length_m": 0.608,
+"solver_chain": [
+"thigh_ik_dupli_001.l",
+"leg_ik_dupli_001.l"
+],
+"status": "snap unreliable",
+"message": "On the left front leg, IK also swings the bone above it and FK does not, so a snap would miss by 88% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist_dupli_001.l",
+"leg_stretch_dupli_001.l",
+"foot_dupli_001.l",
+"toes_01_dupli_001.l"
+],
+"switch_bone": "c_foot_ik_dupli_001.l",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik_dupli_001.l",
+"fk_controls": [
+"c_thigh_fk_dupli_001.l",
+"c_leg_fk_dupli_001.l",
+"c_foot_fk_dupli_001.l",
+"c_toes_fk_dupli_001.l"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole_dupli_001.l",
+"ik_extra": {
+"3": "c_toes_ik_dupli_001.l"
+},
+"result": [
+"thigh_dupli_001.l",
+"leg_dupli_001.l",
+"foot_dupli_001.l",
+"toes_01_dupli_001.l"
+],
+"solver_stretch": 1.0,
+"root": [
+0.3400000035762787,
+-0.46000000834465027,
+0.699999988079071
+],
+"self_check_pct": 87.55,
+"place": "front"
+},
+{
+"kind": "leg",
+"side": "right",
+"length_m": 0.608,
+"solver_chain": [
+"thigh_ik_dupli_001.r",
+"leg_ik_dupli_001.r"
+],
+"status": "snap unreliable",
+"message": "On the right front leg, IK also swings the bone above it and FK does not, so a snap would miss by 88% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist_dupli_001.r",
+"leg_stretch_dupli_001.r",
+"foot_dupli_001.r",
+"toes_01_dupli_001.r"
+],
+"switch_bone": "c_foot_ik_dupli_001.r",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik_dupli_001.r",
+"fk_controls": [
+"c_thigh_fk_dupli_001.r",
+"c_leg_fk_dupli_001.r",
+"c_foot_fk_dupli_001.r",
+"c_toes_fk_dupli_001.r"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole_dupli_001.r",
+"ik_extra": {
+"3": "c_toes_ik_dupli_001.r"
+},
+"result": [
+"thigh_dupli_001.r",
+"leg_dupli_001.r",
+"foot_dupli_001.r",
+"toes_01_dupli_001.r"
+],
+"solver_stretch": 1.0,
+"root": [
+-0.3400000035762787,
+-0.46000000834465027,
+0.699999988079071
+],
+"self_check_pct": 87.55,
+"place": "front"
+}
+],
+"rows": [
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "extreme",
+"bone_mm": 0.014,
+"pct": 0.001,
+"deg": 0,
+"worst": "arm_stretch.l",
+"mesh_mm": 0.016,
+"said_mm": 0.014,
+"sec": 1.94,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "straight",
+"bone_mm": 0.043,
+"pct": 0.003,
+"deg": 0,
+"worst": "arm_stretch.l",
+"mesh_mm": 0.106,
+"said_mm": 0.043,
+"sec": 1.36,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "locked_straight",
+"bone_mm": 2.109,
+"pct": 0.146,
+"deg": 170.0,
+"worst": "arm_stretch.l",
+"mesh_mm": 793.286,
+"said_mm": 2.109,
+"sec": 1.82,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "twist_fore",
+"bone_mm": 0.003,
+"pct": 0.0,
+"deg": 60.0,
+"worst": "c_middle3.l",
+"mesh_mm": 135.73,
+"said_mm": 0.003,
+"sec": 1.99,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "hyper",
+"bone_mm": 0.003,
+"pct": 0.0,
+"deg": 180.0,
+"worst": "c_index2.l",
+"mesh_mm": 846.414,
+"said_mm": 0.003,
+"sec": 1.91,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "bend+body",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_pinky3.l",
+"mesh_mm": 0.004,
+"said_mm": 0.002,
+"sec": 1.67,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "extreme",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_pinky3.l",
+"mesh_mm": 0.004,
+"said_mm": 0.002,
+"sec": 0.35,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "straight",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_middle2.l",
+"mesh_mm": 0.003,
+"said_mm": 0.001,
+"sec": 0.38,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "far",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_middle2.l",
+"mesh_mm": 0.003,
+"said_mm": 0.0,
+"sec": 0.45,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "poleoff",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_ring1_base.l",
+"mesh_mm": 0.007,
+"said_mm": 0.002,
+"sec": 0.47,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "bend+body",
+"bone_mm": 0.004,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_ring3.l",
+"mesh_mm": 0.008,
+"said_mm": 0.004,
+"sec": 0.76,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "extreme",
+"bone_mm": 0.014,
+"pct": 0.001,
+"deg": 0,
+"worst": "arm_stretch.r",
+"mesh_mm": 0.018,
+"said_mm": 0.014,
+"sec": 4.84,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "straight",
+"bone_mm": 0.016,
+"pct": 0.001,
+"deg": 0,
+"worst": "arm_stretch.r",
+"mesh_mm": 0.02,
+"said_mm": 0.016,
+"sec": 2.85,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "locked_straight",
+"bone_mm": 2.109,
+"pct": 0.146,
+"deg": 39.99,
+"worst": "arm_stretch.r",
+"mesh_mm": 199.371,
+"said_mm": 2.109,
+"sec": 2.72,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "twist_fore",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 60.0,
+"worst": "c_pinky3.r",
+"mesh_mm": 147.444,
+"said_mm": 0.002,
+"sec": 2.89,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "hyper",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 180.0,
+"worst": "arm_stretch.r",
+"mesh_mm": 839.932,
+"said_mm": 0.001,
+"sec": 2.04,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "bend+body",
+"bone_mm": 0.003,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_index3.r",
+"mesh_mm": 0.007,
+"said_mm": 0.003,
+"sec": 1.91,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "extreme",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "forearm_twist.r",
+"mesh_mm": 0.007,
+"said_mm": 0.002,
+"sec": 0.35,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "straight",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_middle3.r",
+"mesh_mm": 0.002,
+"said_mm": 0.001,
+"sec": 0.26,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "far",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_pinky2.r",
+"mesh_mm": 0.004,
+"said_mm": 0.002,
+"sec": 0.25,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "poleoff",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_ring1_base.r",
+"mesh_mm": 0.002,
+"said_mm": 0.001,
+"sec": 0.39,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "bend+body",
+"bone_mm": 0.005,
+"pct": 0.0,
+"deg": 0,
+"worst": "c_ring3.r",
+"mesh_mm": 0.005,
+"said_mm": 0.005,
+"sec": 0.32,
+"other": [],
+"loc_scale": []
+}
+]
+}

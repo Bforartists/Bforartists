@@ -1,0 +1,201 @@
+{
+"seconds": 189.45013165473938,
+"messages": [
+"No arm or leg with a working IK/FK switch was found. The rows below say why."
+],
+"limbs": [
+{
+"kind": "leg",
+"side": "left",
+"length_m": 0.722,
+"solver_chain": [
+"thigh_ik.l",
+"leg_ik.l"
+],
+"status": "snap unreliable",
+"message": "On the left back leg, IK also swings the bone above it and FK does not, so a snap would miss by 20% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist.l",
+"leg_stretch.l",
+"foot.l",
+"toes_01.l"
+],
+"switch_bone": "c_foot_ik.l",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik.l",
+"fk_controls": [
+"c_thigh_fk.l",
+"c_leg_fk.l",
+"c_foot_fk.l",
+"c_toes_fk.l"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole.l",
+"ik_extra": {
+"3": "c_toes_ik.l"
+},
+"result": [
+"thigh.l",
+"leg.l",
+"foot.l",
+"toes_01.l"
+],
+"solver_stretch": 1.0,
+"root": [
+0.20000000298023224,
+0.6200000047683716,
+0.9200000166893005
+],
+"self_check_pct": 20.42,
+"place": "back"
+},
+{
+"kind": "leg",
+"side": "right",
+"length_m": 0.722,
+"solver_chain": [
+"thigh_ik.r",
+"leg_ik.r"
+],
+"status": "snap unreliable",
+"message": "On the right back leg, IK also swings the bone above it and FK does not, so a snap would miss by 20% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist.r",
+"leg_stretch.r",
+"foot.r",
+"toes_01.r"
+],
+"switch_bone": "c_foot_ik.r",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik.r",
+"fk_controls": [
+"c_thigh_fk.r",
+"c_leg_fk.r",
+"c_foot_fk.r",
+"c_toes_fk.r"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole.r",
+"ik_extra": {
+"3": "c_toes_ik.r"
+},
+"result": [
+"thigh.r",
+"leg.r",
+"foot.r",
+"toes_01.r"
+],
+"solver_stretch": 1.0,
+"root": [
+-0.20000000298023224,
+0.6200000047683716,
+0.9200000166893005
+],
+"self_check_pct": 20.42,
+"place": "back"
+},
+{
+"kind": "leg",
+"side": "left",
+"length_m": 0.679,
+"solver_chain": [
+"thigh_ik_dupli_001.l",
+"leg_ik_dupli_001.l"
+],
+"status": "snap unreliable",
+"message": "On the left front leg, IK also swings the bone above it and FK does not, so a snap would miss by 44% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist_dupli_001.l",
+"leg_stretch_dupli_001.l",
+"foot_dupli_001.l",
+"toes_01_dupli_001.l"
+],
+"switch_bone": "c_foot_ik_dupli_001.l",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik_dupli_001.l",
+"fk_controls": [
+"c_thigh_fk_dupli_001.l",
+"c_leg_fk_dupli_001.l",
+"c_foot_fk_dupli_001.l",
+"c_toes_fk_dupli_001.l"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole_dupli_001.l",
+"ik_extra": {
+"3": "c_toes_ik_dupli_001.l"
+},
+"result": [
+"thigh_dupli_001.l",
+"leg_dupli_001.l",
+"foot_dupli_001.l",
+"toes_01_dupli_001.l"
+],
+"solver_stretch": 1.0,
+"root": [
+0.20000000298023224,
+-0.3799999952316284,
+0.949999988079071
+],
+"self_check_pct": 44.42,
+"place": "front"
+},
+{
+"kind": "leg",
+"side": "right",
+"length_m": 0.679,
+"solver_chain": [
+"thigh_ik_dupli_001.r",
+"leg_ik_dupli_001.r"
+],
+"status": "snap unreliable",
+"message": "On the right front leg, IK also swings the bone above it and FK does not, so a snap would miss by 44% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"thigh_twist_dupli_001.r",
+"leg_stretch_dupli_001.r",
+"foot_dupli_001.r",
+"toes_01_dupli_001.r"
+],
+"switch_bone": "c_foot_ik_dupli_001.r",
+"switch_prop": "ik_fk_switch",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "c_foot_ik_dupli_001.r",
+"fk_controls": [
+"c_thigh_fk_dupli_001.r",
+"c_leg_fk_dupli_001.r",
+"c_foot_fk_dupli_001.r",
+"c_toes_fk_dupli_001.r"
+],
+"pole_role": "pole",
+"pole_control": "c_leg_pole_dupli_001.r",
+"ik_extra": {
+"3": "c_toes_ik_dupli_001.r"
+},
+"result": [
+"thigh_dupli_001.r",
+"leg_dupli_001.r",
+"foot_dupli_001.r",
+"toes_01_dupli_001.r"
+],
+"solver_stretch": 1.0,
+"root": [
+-0.20000000298023224,
+-0.3799999952316284,
+0.949999988079071
+],
+"self_check_pct": 44.42,
+"place": "front"
+}
+],
+"rows": []
+}

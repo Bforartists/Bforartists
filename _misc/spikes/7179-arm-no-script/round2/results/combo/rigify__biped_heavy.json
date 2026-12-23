@@ -1,0 +1,420 @@
+{
+ "rig": "rigify__biped_heavy.blend",
+ "version": "5.4.0 Alpha",
+ "limbs": {
+  "right arm": {
+   "message": "Found a switchable right arm. A test snap is off by 2.6% of its length.",
+   "self_check_pct": 2.57,
+   "ik_value": 0.0,
+   "has_new_ik_field": true,
+   "has_reset": false,
+   "1_to_IK_at_20": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_IK",
+     "residual_mm": 14.760280997933187,
+     "residual_deg": 2.710460467159537,
+     "keys": 40,
+     "frames": [
+      19,
+      20
+     ],
+     "end": null,
+     "shape_keys": 0
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 72
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 14.7603,
+      "deg": 2.71,
+      "at": 20.0,
+      "bone": "DEF-upper_arm.R.001",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 482.3375,
+      "deg": 59.479,
+      "at": 40.0,
+      "bone": "DEF-f_ring.03.R",
+      "frames": 100
+     }
+    }
+   },
+   "2_IK_keys_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "3_to_FK_at_32": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_FK",
+     "residual_mm": 0.0005817181258184653,
+     "residual_deg": 0.0,
+     "keys": 68,
+     "frames": [
+      31,
+      32,
+      40.0
+     ],
+     "end": null,
+     "shape_keys": 6
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 120
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0006,
+      "deg": 0.0,
+      "at": 32.0,
+      "bone": "DEF-palm.02.R",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 516.5701,
+      "deg": 59.237,
+      "at": 40.0,
+      "bone": "DEF-f_middle.03.R",
+      "frames": 52
+     }
+    }
+   },
+   "4_end_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "4_end_vs_original_from_40": {
+    "mm": 0.0005,
+    "deg": 0.0,
+    "at": 40.0,
+    "bone": "DEF-f_ring.02.R",
+    "frames": 21
+   },
+   "keys": 189,
+   "undo": {
+    "changed": true,
+    "curves_and_switch_back": true,
+    "deform": {
+     "mm": 0.0,
+     "deg": 0.0,
+     "at": null,
+     "bone": null,
+     "frames": 177
+    }
+   },
+   "half_blend_to_IK": {
+    "result": "CANCELLED",
+    "op": "switch_ikfk_IK_refused_blend",
+    "mm": 26.434614920120836,
+    "nothing_changed": true,
+    "switch_type": "float"
+   }
+  },
+  "left leg": {
+   "message": "Found a switchable left leg. A test snap is off by 2.8% of its length.",
+   "self_check_pct": 2.78,
+   "ik_value": 0.0,
+   "has_new_ik_field": true,
+   "has_reset": false,
+   "1_to_IK_at_20": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_IK",
+     "residual_mm": 24.102942874821025,
+     "residual_deg": 2.5051535184454163,
+     "keys": 60,
+     "frames": [
+      19,
+      20
+     ],
+     "end": null,
+     "shape_keys": 0
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 72
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 24.1029,
+      "deg": 2.505,
+      "at": 20.0,
+      "bone": "DEF-thigh.L.001",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 623.5501,
+      "deg": 74.8,
+      "at": 28.0,
+      "bone": "DEF-toe.L",
+      "frames": 100
+     }
+    }
+   },
+   "2_IK_keys_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "3_to_FK_at_32": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_FK",
+     "residual_mm": 0.0005146836054077906,
+     "residual_deg": 0.0,
+     "keys": 95,
+     "frames": [
+      31,
+      32,
+      40.0
+     ],
+     "end": null,
+     "shape_keys": 6
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 120
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.0005,
+      "deg": 0.0,
+      "at": 32.0,
+      "bone": "DEF-toe.L",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 422.8772,
+      "deg": 50.479,
+      "at": 40.0,
+      "bone": "DEF-toe.L",
+      "frames": 52
+     }
+    }
+   },
+   "4_end_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "4_end_vs_original_from_40": {
+    "mm": 0.0004,
+    "deg": 0.0,
+    "at": 40.0,
+    "bone": "DEF-foot.L",
+    "frames": 21
+   },
+   "keys": 252,
+   "undo": {
+    "changed": true,
+    "curves_and_switch_back": true,
+    "deform": {
+     "mm": 0.0,
+     "deg": 0.0,
+     "at": null,
+     "bone": null,
+     "frames": 177
+    }
+   },
+   "half_blend_to_IK": {
+    "result": "CANCELLED",
+    "op": "switch_ikfk_IK_refused_blend",
+    "mm": 26.484858478044274,
+    "nothing_changed": true,
+    "switch_type": "float"
+   }
+  },
+  "right leg": {
+   "message": "Found a switchable right leg. A test snap is off by 2.8% of its length.",
+   "self_check_pct": 2.78,
+   "ik_value": 0.0,
+   "has_new_ik_field": true,
+   "has_reset": false,
+   "1_to_IK_at_20": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_IK",
+     "residual_mm": 24.102135207854346,
+     "residual_deg": 2.5054659995999446,
+     "keys": 60,
+     "frames": [
+      19,
+      20
+     ],
+     "end": null,
+     "shape_keys": 0
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 72
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 24.1021,
+      "deg": 2.505,
+      "at": 20.0,
+      "bone": "DEF-thigh.R.001",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 712.0766,
+      "deg": 78.865,
+      "at": 28.0,
+      "bone": "DEF-toe.R",
+      "frames": 100
+     }
+    }
+   },
+   "2_IK_keys_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "3_to_FK_at_32": {
+    "result": "FINISHED",
+    "info": {
+     "op": "switch_ikfk_FK",
+     "residual_mm": 0.0009611248970031738,
+     "residual_deg": 0.0,
+     "keys": 95,
+     "frames": [
+      31,
+      32,
+      40.0
+     ],
+     "end": null,
+     "shape_keys": 6
+    },
+    "phases": {
+     "before_F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 120
+     },
+     "F-1": {
+      "mm": 0.0,
+      "deg": 0.0,
+      "at": null,
+      "bone": null,
+      "frames": 1
+     },
+     "F": {
+      "mm": 0.001,
+      "deg": 0.0,
+      "at": 32.0,
+      "bone": "DEF-thigh.R",
+      "frames": 1
+     },
+     "after_F": {
+      "mm": 305.3188,
+      "deg": 42.047,
+      "at": 40.0,
+      "bone": "DEF-foot.R",
+      "frames": 52
+     }
+    }
+   },
+   "4_end_vs_original_upto_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "bone": null,
+    "frames": 73
+   },
+   "4_end_vs_original_from_40": {
+    "mm": 0.0004,
+    "deg": 0.0,
+    "at": 40.0,
+    "bone": "DEF-foot.R",
+    "frames": 21
+   },
+   "keys": 252,
+   "undo": {
+    "changed": true,
+    "curves_and_switch_back": true,
+    "deform": {
+     "mm": 0.0,
+     "deg": 0.0,
+     "at": null,
+     "bone": null,
+     "frames": 177
+    }
+   },
+   "half_blend_to_IK": {
+    "result": "CANCELLED",
+    "op": "switch_ikfk_IK_refused_blend",
+    "mm": 25.841858358692416,
+    "nothing_changed": true,
+    "switch_type": "float"
+   }
+  }
+ }
+}

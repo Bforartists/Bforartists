@@ -1,0 +1,263 @@
+{
+ "rig": "CLOUD RIG BIPED Heavy",
+ "parts": [
+  "Rig left leg 0",
+  "Rig right leg 1",
+  "Rig left arm 2",
+  "Rig right arm 3"
+ ],
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.841,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.025,
+     "pct": 0.003,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L",
+     "pose_size_mm": 780.559
+    },
+    "swung": {
+     "mm": 0.033,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L",
+     "pose_size_mm": 928.827
+    },
+    "out_of_plane": {
+     "mm": 0.014,
+     "pct": 0.002,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L",
+     "pose_size_mm": 217.373
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.003,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L"
+    },
+    "reach": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Toes.L"
+    },
+    "aimed": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Knee_2.L"
+    }
+   },
+   "deform_bones_measured": 6,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Knee_1.L"
+    },
+    "back_to_ik": {
+     "mm": 0.006,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Foot.L"
+    }
+   }
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.841,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.025,
+     "pct": 0.003,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R",
+     "pose_size_mm": 780.559
+    },
+    "swung": {
+     "mm": 0.034,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R",
+     "pose_size_mm": 928.828
+    },
+    "out_of_plane": {
+     "mm": 0.012,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R",
+     "pose_size_mm": 217.374
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Foot.R"
+    },
+    "reach": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Foot.R"
+    },
+    "aimed": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R"
+    }
+   },
+   "deform_bones_measured": 6,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R"
+    },
+    "back_to_ik": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Toes.R"
+    }
+   }
+  },
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.506,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.029,
+     "pct": 0.006,
+     "deg": 0.0,
+     "worst": "DEF-UpperArm_2.L",
+     "pose_size_mm": 322.14
+    },
+    "swung": {
+     "mm": 0.017,
+     "pct": 0.003,
+     "deg": 0.0,
+     "worst": "DEF-UpperArm_2.L",
+     "pose_size_mm": 619.699
+    },
+    "out_of_plane": {
+     "mm": 0.015,
+     "pct": 0.003,
+     "deg": 0.0,
+     "worst": "DEF-UpperArm_2.L",
+     "pose_size_mm": 521.725
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-UpperArm_2.L"
+    },
+    "reach": {
+     "mm": 0.004,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Ring3.L"
+    },
+    "aimed": {
+     "mm": 0.004,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Pinky1.L"
+    }
+   },
+   "deform_bones_measured": 24,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Middle2.L"
+    },
+    "back_to_ik": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Index1.L"
+    }
+   }
+  },
+  {
+   "kind": "arm",
+   "side": "right",
+   "length_m": 0.506,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.03,
+     "pct": 0.006,
+     "deg": 0.0,
+     "worst": "DEF-UpperArm_2.R",
+     "pose_size_mm": 322.141
+    },
+    "swung": {
+     "mm": 0.021,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "DEF-UpperArm_2.R",
+     "pose_size_mm": 619.699
+    },
+    "out_of_plane": {
+     "mm": 0.016,
+     "pct": 0.003,
+     "deg": 0.0,
+     "worst": "DEF-UpperArm_2.R",
+     "pose_size_mm": 521.725
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Middle2.R"
+    },
+    "reach": {
+     "mm": 0.004,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Thumb3.R"
+    },
+    "aimed": {
+     "mm": 0.006,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Ring2.R"
+    }
+   },
+   "deform_bones_measured": 24,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Middle2.R"
+    },
+    "back_to_ik": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Finger_Index2.R"
+    }
+   }
+  }
+ ]
+}

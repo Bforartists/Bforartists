@@ -1,0 +1,19 @@
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+The IK/FK switches of this rig belong to an add-on that is not running. Nothing can be switched here.
+----
+  Left leg
+  The switch of the left leg lives in settings of an add-on that is not running, so this rig has nothing to switch here.
+----
+  Right leg
+  The switch of the right leg lives in settings of an add-on that is not running, so this rig has nothing to switch here.
+----
+  Left arm
+  The switch of the left arm lives in settings of an add-on that is not running, so this rig has nothing to switch here.
+----
+  Right arm
+  The switch of the right arm lives in settings of an add-on that is not running, so this rig has nothing to switch here.
+[ Confirm ]
+(Confirm is greyed out)

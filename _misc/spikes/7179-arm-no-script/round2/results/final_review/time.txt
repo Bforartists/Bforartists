@@ -1,0 +1,2 @@
+RFTIME rigify__biped_light.blend Guess 10.0 s
+RFTIME rigify__body_female_stylized.blend Guess 76.3 s

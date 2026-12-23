@@ -1,0 +1,217 @@
+{
+ "rig": "MX RIG BIPED Light",
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.841,
+   "solver_chain": [
+    "UpLeg_IK_Left",
+    "Leg_IK_Left"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"Ctrl_Foot_IK_Left\" to 0 lets \"Ctrl_Foot_IK_Left\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"Ctrl_UpLeg_FK_Left\", \"Ctrl_Leg_FK_Left\", \"Ctrl_Foot_FK_Left\", \"Ctrl_Toe_FK_Left\" turns its own joint only, and does nothing while IK is on",
+    "moving \"Ctrl_LegPole_IK_Left\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable left leg.",
+   "confidence": 0.95,
+   "deform": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftToeBase"
+   ],
+   "switch_bone": "Ctrl_Foot_IK_Left",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "Ctrl_Foot_IK_Left",
+   "fk_controls": [
+    "Ctrl_UpLeg_FK_Left",
+    "Ctrl_Leg_FK_Left",
+    "Ctrl_Foot_FK_Left",
+    "Ctrl_Toe_FK_Left"
+   ],
+   "pole_role": "pole",
+   "pole_control": "Ctrl_LegPole_IK_Left",
+   "ik_extra": {
+    "3": "Ctrl_Toe_IK_Left"
+   },
+   "result": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftToeBase"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    0.09200000017881393,
+    0.0,
+    0.925000011920929
+   ],
+   "self_check_pct": 0.0
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.841,
+   "solver_chain": [
+    "UpLeg_IK_Right",
+    "Leg_IK_Right"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"Ctrl_Foot_IK_Right\" to 0 lets \"Ctrl_Foot_IK_Right\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"Ctrl_UpLeg_FK_Right\", \"Ctrl_Leg_FK_Right\", \"Ctrl_Foot_FK_Right\", \"Ctrl_Toe_FK_Right\" turns its own joint only, and does nothing while IK is on",
+    "moving \"Ctrl_LegPole_IK_Right\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable right leg.",
+   "confidence": 0.95,
+   "deform": [
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    "mixamorig:RightToeBase"
+   ],
+   "switch_bone": "Ctrl_Foot_IK_Right",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "Ctrl_Foot_IK_Right",
+   "fk_controls": [
+    "Ctrl_UpLeg_FK_Right",
+    "Ctrl_Leg_FK_Right",
+    "Ctrl_Foot_FK_Right",
+    "Ctrl_Toe_FK_Right"
+   ],
+   "pole_role": "pole",
+   "pole_control": "Ctrl_LegPole_IK_Right",
+   "ik_extra": {
+    "3": "Ctrl_Toe_IK_Right"
+   },
+   "result": [
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    "mixamorig:RightToeBase"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    -0.09200000017881393,
+    0.0,
+    0.925000011920929
+   ],
+   "self_check_pct": 0.0
+  },
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.506,
+   "solver_chain": [
+    "Arm_IK_Left",
+    "ForeArm_IK_Left"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"Ctrl_Hand_IK_Left\" to 0 lets \"Ctrl_Hand_IK_Left\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"Ctrl_Arm_FK_Left\", \"Ctrl_ForeArm_FK_Left\", \"Ctrl_Hand_FK_Left\" turns its own joint only, and does nothing while IK is on",
+    "moving \"Ctrl_ArmPole_IK_Left\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable left arm.",
+   "confidence": 0.95,
+   "deform": [
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand"
+   ],
+   "switch_bone": "Ctrl_Hand_IK_Left",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "Ctrl_Hand_IK_Left",
+   "fk_controls": [
+    "Ctrl_Arm_FK_Left",
+    "Ctrl_ForeArm_FK_Left",
+    "Ctrl_Hand_FK_Left"
+   ],
+   "pole_role": "pole",
+   "pole_control": "Ctrl_ArmPole_IK_Left",
+   "ik_extra": {},
+   "result": [
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ],
+   "self_check_pct": 0.0
+  },
+  {
+   "kind": "arm",
+   "side": "right",
+   "length_m": 0.506,
+   "solver_chain": [
+    "Arm_IK_Right",
+    "ForeArm_IK_Right"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"Ctrl_Hand_IK_Right\" to 0 lets \"Ctrl_Hand_IK_Right\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"Ctrl_Arm_FK_Right\", \"Ctrl_ForeArm_FK_Right\", \"Ctrl_Hand_FK_Right\" turns its own joint only, and does nothing while IK is on",
+    "moving \"Ctrl_ArmPole_IK_Right\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable right arm.",
+   "confidence": 0.95,
+   "deform": [
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand"
+   ],
+   "switch_bone": "Ctrl_Hand_IK_Right",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "Ctrl_Hand_IK_Right",
+   "fk_controls": [
+    "Ctrl_Arm_FK_Right",
+    "Ctrl_ForeArm_FK_Right",
+    "Ctrl_Hand_FK_Right"
+   ],
+   "pole_role": "pole",
+   "pole_control": "Ctrl_ArmPole_IK_Right",
+   "ik_extra": {},
+   "result": [
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    -0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ],
+   "self_check_pct": 0.0
+  }
+ ],
+ "messages": [
+  "4 limb(s) can be switched. Please check them and confirm."
+ ],
+ "seconds": 3.3,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

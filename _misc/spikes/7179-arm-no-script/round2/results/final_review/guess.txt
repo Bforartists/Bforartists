@@ -1,0 +1,48 @@
+RFG arp__body_female_stylized.blend guess button on animated rig: differs in [] shown moved 0.0000 offered 4
+RFG arp__body_female_stylized.blend unkeyed change of a keyed control before Guess: kept True moved 0.000
+RFG arp__body_female_stylized.blend posed parents: same offer True
+RFG arp__body_female_stylized.blend snap FK to IK at 5 told 0.0006 measured 0.0006
+RFG arp__body_female_stylized.blend snap FK to IK at 15 told 0.0005 measured 0.0005
+RFG arp__body_female_stylized.blend playback at 5 0.0000 mm
+RFG arp__body_female_stylized.blend playback at 15 0.0000 mm
+RFG arp__body_female_stylized.blend snap IK to FK told 0.0148 measured 0.0148
+RFG arp__body_female_stylized.blend snap IK to FK while in IK: {'FINISHED'} snap_fk_to_ik_already nothing changed True 0.0000
+RFG arp__body_female_stylized.blend broken guesses, test snap %: [('FK other side', 100.0), ('IK other side', 127.1), ('switch other side', 100.0), ('swapped', 127.1), ('no pole', 13.88)]
+RFG arp__body_female_stylized.blend Confirm offered on the first rig after guessing a second: False
+RFG arp__body_female_stylized.blend renamed bone: Error: Bones were renamed or removed since the guess. Please guess again left behind 0
+RFG cloudrig__biped_tail.blend guess button on animated rig: differs in [] shown moved 0.0000 offered 4
+RFG cloudrig__biped_tail.blend unkeyed change of a keyed control before Guess: kept True moved 0.000
+RFG cloudrig__biped_tail.blend posed parents: same offer True
+RFG cloudrig__biped_tail.blend snap FK to IK at 5 told 0.0039 measured 0.0039
+RFG cloudrig__biped_tail.blend snap FK to IK at 15 told 0.0019 measured 0.0019
+RFG cloudrig__biped_tail.blend playback at 5 0.0000 mm
+RFG cloudrig__biped_tail.blend playback at 15 0.0000 mm
+RFG cloudrig__biped_tail.blend snap IK to FK told 0.0040 measured 0.0040
+RFG cloudrig__biped_tail.blend snap IK to FK while in IK: {'FINISHED'} snap_fk_to_ik_already nothing changed True 0.0000
+RFG cloudrig__biped_tail.blend broken guesses, test snap %: [('FK other side', 100.0), ('IK other side', 105.17), ('switch other side', 100.0), ('swapped', 88.68), ('no pole', 14.8)]
+RFG cloudrig__biped_tail.blend Confirm offered on the first rig after guessing a second: False
+RFG cloudrig__biped_tail.blend renamed bone: Error: Bones were renamed or removed since the guess. Please guess again left behind 0
+RFG mixamo__biped_tail.blend guess button on animated rig: differs in [] shown moved 0.0000 offered 4
+RFG mixamo__biped_tail.blend unkeyed change of a keyed control before Guess: kept True moved 0.000
+RFG mixamo__biped_tail.blend posed parents: same offer True
+RFG mixamo__biped_tail.blend snap FK to IK at 5 told 0.0002 measured 0.0002
+RFG mixamo__biped_tail.blend snap FK to IK at 15 told 0.0006 measured 0.0006
+RFG mixamo__biped_tail.blend playback at 5 0.0000 mm
+RFG mixamo__biped_tail.blend playback at 15 0.0000 mm
+RFG mixamo__biped_tail.blend snap IK to FK told 0.1564 measured 0.1564
+RFG mixamo__biped_tail.blend snap IK to FK while in IK: {'FINISHED'} snap_fk_to_ik_already nothing changed True 0.0000
+RFG mixamo__biped_tail.blend broken guesses, test snap %: [('FK other side', 100.0), ('IK other side', 105.24), ('switch other side', 100.0), ('swapped', 88.69), ('no pole', 12.21)]
+RFG mixamo__biped_tail.blend Confirm offered on the first rig after guessing a second: False
+RFG mixamo__biped_tail.blend renamed bone: Error: Bones were renamed or removed since the guess. Please guess again left behind 0
+RFG rigify__body_female_stylized.blend guess button on animated rig: differs in [] shown moved 0.0000 offered 4
+RFG rigify__body_female_stylized.blend unkeyed change of a keyed control before Guess: kept True moved 0.000
+RFG rigify__body_female_stylized.blend posed parents: same offer True
+RFG rigify__body_female_stylized.blend snap FK to IK at 5 told 0.0010 measured 0.0010
+RFG rigify__body_female_stylized.blend snap FK to IK at 15 told 0.0002 measured 0.0002
+RFG rigify__body_female_stylized.blend playback at 5 0.0000 mm
+RFG rigify__body_female_stylized.blend playback at 15 0.0000 mm
+RFG rigify__body_female_stylized.blend snap IK to FK told 0.0069 measured 0.0069
+RFG rigify__body_female_stylized.blend snap IK to FK while in IK: {'FINISHED'} snap_fk_to_ik_already nothing changed True 0.0000
+RFG rigify__body_female_stylized.blend broken guesses, test snap %: [('FK other side', 100.0), ('IK other side', 134.95), ('switch other side', 100.0), ('swapped', 134.97), ('no pole', 18.58)]
+RFG rigify__body_female_stylized.blend Confirm offered on the first rig after guessing a second: False
+RFG rigify__body_female_stylized.blend renamed bone: Error: Bones were renamed or removed since the guess. Please guess again left behind 0

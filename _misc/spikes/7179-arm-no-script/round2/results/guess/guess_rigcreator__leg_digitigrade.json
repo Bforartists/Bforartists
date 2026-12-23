@@ -1,0 +1,36 @@
+{
+ "rig": "RC RIG LEG Digitigrade",
+ "limbs": [
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.675,
+   "solver_chain": [
+    "ik_thigh.L.001",
+    "ik_thigh.L.002"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "IK only",
+   "message": "The left arm has IK, but no switch between IK and FK was found, so there is nothing to switch.",
+   "confidence": 0.0,
+   "deform": [
+    "thigh.L",
+    "shin.L",
+    "foot.L"
+   ],
+   "root": [
+    0.0,
+    0.0,
+    0.8999999761581421
+   ]
+  }
+ ],
+ "messages": [
+  "No switch between IK and FK was found on the arms of this rig, so there is nothing to switch."
+ ],
+ "seconds": 0.0,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

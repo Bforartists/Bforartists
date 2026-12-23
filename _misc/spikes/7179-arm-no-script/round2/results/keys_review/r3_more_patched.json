@@ -1,0 +1,388 @@
+{
+ "refuse_muted": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] is locked, muted or has modifiers",
+  "nothing_changed": true
+ },
+ "refuse_parent_muted": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] is locked, muted or has modifiers",
+  "nothing_changed": true
+ },
+ "refuse_cycles_modifier": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] is locked, muted or has modifiers",
+  "nothing_changed": true
+ },
+ "refuse_parent_cycles_modifier": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] is locked, muted or has modifiers",
+  "nothing_changed": true
+ },
+ "refuse_group_locked": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] is locked, muted or has modifiers",
+  "nothing_changed": true
+ },
+ "refuse_parent_group_locked": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: curve pose.bones[\"ik_hand.L\"].location[0] is locked, muted or has modifiers",
+  "nothing_changed": true
+ },
+ "refuse_influence": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: the action's influence is below 1 on top of NLA strips, a key would not give the pose it stores",
+  "nothing_changed": true
+ },
+ "refuse_parent_influence": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: the action's influence is below 1 on top of NLA strips, a key would not give the pose it stores",
+  "nothing_changed": true
+ },
+ "refuse_tweak": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: NLA tweak mode is on",
+  "nothing_changed": true
+ },
+ "refuse_parent_tweak": {
+  "result": "ERROR",
+  "why": "Error: Nothing changed: NLA tweak mode is on",
+  "nothing_changed": true
+ },
+ "object_moving": {
+  "{'mode': 'IK'}": [
+   0.0,
+   0.0,
+   0.0013,
+   0.0,
+   "said 0.001 mm"
+  ],
+  "{'space': 'CHEST'}": [
+   0.0,
+   0.0,
+   0.0016,
+   0.0,
+   "said 0.001 mm"
+  ],
+  "{'mode': 'FK'}": [
+   0.0,
+   0.0,
+   0.0008,
+   0.0,
+   "said 0.001 mm"
+  ]
+ },
+ "object_uniform_scale": {
+  "{'mode': 'IK'}": [
+   0.0,
+   0.0,
+   0.0024,
+   0.0,
+   "said 0.001 mm"
+  ],
+  "{'space': 'CHEST'}": [
+   0.0,
+   0.0,
+   0.0024,
+   0.0,
+   "said 0.001 mm"
+  ],
+  "{'mode': 'FK'}": [
+   0.0,
+   0.0,
+   0.0014,
+   0.0,
+   "said 0.001 mm"
+  ]
+ },
+ "object_nonuniform_scale": {
+  "{'mode': 'IK'}": [
+   0.0,
+   0.0,
+   6.642,
+   7.503,
+   "said 6.111 mm"
+  ],
+  "{'space': 'CHEST'}": [
+   0.0,
+   0.0,
+   0.0005,
+   0.0,
+   "said 0.000 mm"
+  ],
+  "{'mode': 'FK'}": [
+   0.0,
+   0.0,
+   35.4619,
+   10.3309,
+   "said 24.886 mm"
+  ]
+ },
+ "object_sheared": {
+  "{'mode': 'IK'}": [
+   0.0,
+   0.0,
+   4.5872,
+   39.8248,
+   "said 3.968 mm"
+  ],
+  "{'space': 'CHEST'}": [
+   0.0,
+   0.0,
+   0.0028,
+   0.0,
+   "said 0.003 mm"
+  ],
+  "{'mode': 'FK'}": [
+   0.0,
+   0.0,
+   37.5424,
+   46.4726,
+   "said 19.157 mm"
+  ]
+ },
+ "other_data_touched": {
+  "differs": [],
+  "curves_outside_controls_changed": []
+ },
+ "parent_24_times_same_frame": {
+  "keys": [
+   84,
+   98,
+   98
+  ],
+  "keyed_later_frames_mm": 0.0068,
+  "before": 0.0007,
+  "between_after_24": 0.0094
+ },
+ "parent_24_times_wandering": {
+  "keys": [
+   84,
+   98,
+   168
+  ],
+  "keyed_later_frames_mm": 0.0037,
+  "before": 0.0,
+  "between_after_24": 109.7354
+ },
+ "axis_angle_negative": {
+  "largest_turn_per_eighth_frame_deg": [
+   0.1,
+   0.3
+  ],
+  "F": 0.0,
+  "result": "FINISHED",
+  "keys": {
+   "19": [
+    -1.39,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "20": [
+    1.74,
+    0.15,
+    0.01,
+    -0.99
+   ],
+   "28": [
+    1.85,
+    0.08,
+    0.14,
+    -0.99
+   ],
+   "40": [
+    1.5,
+    0.03,
+    -0.21,
+    -0.98
+   ]
+  }
+ },
+ "axis_angle_fk_flip": {
+  "largest_turn_per_eighth_frame_deg": 8.38
+ },
+ "one_frame_flash": {
+  "hand_step_mm": {
+   "27-28": 47.1,
+   "28-29": 47.1,
+   "29-30": 47.1,
+   "30-31": 0.0
+  }
+ },
+ "switch_keyed_with_every_pose_jump": {
+  "hand_step_mm": {
+   "26-27": 0.0,
+   "27-28": 530.2,
+   "28-29": 18.0
+  }
+ },
+ "message_plain": [
+  "INFO switch_ikfk_IK: pose kept within 0.0010 mm, 0.0000 deg, 20 keys on frames 19, 20"
+ ],
+ "message_forearm_twist": [
+  "WARNING switch_ikfk_IK: pose NOT kept, it moved by 0.0136 mm, 119.3340 deg, 20 keys on frames 19, 20"
+ ],
+ "message_keyed_with_every_pose": [
+  "INFO switch_ikfk_IK: pose kept within 0.0010 mm, 0.0000 deg, 29 keys on frames 19, 20, 28. The next switch key at frame 28 stays and changes the mode again there"
+ ],
+ "message_eased": [
+  "INFO switch_ikfk_FK: pose kept within 0.0001 mm, 0.0000 deg, 20 keys on frames 19, 20, plus 15 keys to keep the shape of eased curves"
+ ],
+ "time_stretching_100_to_50": {
+  "result": "ERROR",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.0,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": null,
+  "end": null,
+  "frames": "Error: Nothing changed: the scene uses Time Stretching, keys would land on other frames than the ones you see",
+  "keys": null
+ },
+ "merge_over_the_animators_hand_key": {
+  "hand_moved_mm_first": {
+   "14": 0.0,
+   "19": 0.0,
+   "20": 0.0,
+   "28": 0.0,
+   "29": 0.0,
+   "30": 0.0,
+   "40": 0.0
+  },
+  "after_merge": {
+   "14": 0.0,
+   "19": 0.0,
+   "20": 0.0,
+   "28": 9.47,
+   "29": 0.0,
+   "30": 0.0,
+   "40": 0.0
+  },
+  "converted": [
+   29.0
+  ]
+ },
+ "cut_BEZIER_switch_parent": {
+  "hand_step_mm": {
+   "18-19": 8.9,
+   "19-20": 10.4,
+   "20-21": 20.6,
+   "21-22": 16.6,
+   "26-27": 4.8,
+   "27-28": 1.7,
+   "28-29": 3.2
+  },
+  "keys": [
+   84,
+   98
+  ],
+  "before_F-1": 0.0007,
+  "on_28_and_40": 0.0019
+ },
+ "cut_BEZIER_switch_ikfk": {
+  "hand_step_mm": {
+   "18-19": 8.9,
+   "19-20": 10.4,
+   "20-21": 112.7,
+   "21-22": 117.1,
+   "26-27": 50.5,
+   "27-28": 18.3,
+   "28-29": 18.0
+  },
+  "keys": [
+   84,
+   104
+  ],
+  "before_F-1": 0.0,
+  "on_28_and_40": null
+ },
+ "cut_SINE_switch_parent": {
+  "hand_step_mm": {
+   "18-19": 6.3,
+   "19-20": 7.3,
+   "20-21": 17.6,
+   "21-22": 16.2,
+   "26-27": 24.8,
+   "27-28": 27.2,
+   "28-29": 2.9
+  },
+  "keys": [
+   84,
+   103
+  ],
+  "before_F-1": 0.0026,
+  "on_28_and_40": 0.0019
+ },
+ "cut_SINE_switch_ikfk": {
+  "hand_step_mm": {
+   "18-19": 6.3,
+   "19-20": 7.3,
+   "20-21": 29.4,
+   "21-22": 51.5,
+   "26-27": 120.6,
+   "27-28": 119.8,
+   "28-29": 11.8
+  },
+  "keys": [
+   84,
+   115
+  ],
+  "before_F-1": 0.0,
+  "on_28_and_40": null
+ },
+ "cut_BOUNCE_switch_parent": {
+  "hand_step_mm": {
+   "18-19": 37.8,
+   "19-20": 19.3,
+   "20-21": 9.1,
+   "21-22": 15.3,
+   "26-27": 5.8,
+   "27-28": 1.4,
+   "28-29": 20.4
+  },
+  "keys": [
+   84,
+   98
+  ],
+  "before_F-1": 0.0015,
+  "on_28_and_40": 0.0019
+ },
+ "cut_BOUNCE_switch_ikfk": {
+  "hand_step_mm": {
+   "18-19": 37.8,
+   "19-20": 19.3,
+   "20-21": 81.4,
+   "21-22": 214.0,
+   "26-27": 9.5,
+   "27-28": 22.1,
+   "28-29": 36.6
+  },
+  "keys": [
+   84,
+   104
+  ],
+  "before_F-1": 0.0,
+  "on_28_and_40": null
+ },
+ "eased_segment_with_a_later_switch_inside": {
+  "result": "FINISHED",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.0005,
+  "F_deg": 0.0,
+  "drift": 1.06e-05,
+  "from_end": 0.0056,
+  "end": 25.0,
+  "frames": [
+   19,
+   20,
+   25.0
+  ],
+  "keys": 29
+ },
+ "switched_from_controls_untouched": {
+  "fk_curves_same": true
+ }
+}

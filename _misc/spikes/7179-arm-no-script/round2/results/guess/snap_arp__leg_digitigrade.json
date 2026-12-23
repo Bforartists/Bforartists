@@ -1,0 +1,71 @@
+{
+ "rig": "ARP RIG LEG Digitigrade",
+ "parts": [
+  "Rig left arm 0"
+ ],
+ "limbs": [
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.675,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.004,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "leg_stretch.l",
+     "pose_size_mm": 805.598
+    },
+    "swung": {
+     "mm": 0.006,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "thigh_stretch.l",
+     "pose_size_mm": 980.661
+    },
+    "out_of_plane": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "leg_twist.l",
+     "pose_size_mm": 240.929
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_toes_thumb2.l"
+    },
+    "reach": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_toes_thumb2.l"
+    },
+    "aimed": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_toes_index3.l"
+    }
+   },
+   "deform_bones_measured": 19,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_toes_pinky3.l"
+    },
+    "back_to_ik": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_toes_pinky3.l"
+    }
+   }
+  }
+ ]
+}

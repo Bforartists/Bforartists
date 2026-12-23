@@ -1,0 +1,25 @@
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+4 limb(s) can be switched. Please check them and confirm.
+----
+  [x] Left leg
+  IK: Ctrl_Foot_IK_Left, switch: ik_fk_switch (sure)
+----
+  [x] Right leg
+  IK: Ctrl_Foot_IK_Right, switch: ik_fk_switch (sure)
+----
+  [x] Left arm
+  IK: Ctrl_Hand_IK_Left, switch: ik_fk_switch (sure)
+----
+  [x] Right arm
+  IK: Ctrl_Hand_IK_Right, switch: ik_fk_switch (sure)
+[ Confirm ]
+== Rig
+<0.0> IK/FK (0 is IK)
+[ Snap FK to IK ]
+[ Snap IK to FK ]
+[ Switch to FK (keep pose) ]
+[ Switch to IK (keep pose) ]
+snap operator: {'FINISHED'}

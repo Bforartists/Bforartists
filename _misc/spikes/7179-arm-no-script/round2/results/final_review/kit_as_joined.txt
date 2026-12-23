@@ -1,0 +1,25 @@
+RFKIT parent cut BOUNCE FINISHED | before [0.0007, 0.0] F [0.0, 0.0] largest half-frame step after F 6.3
+RFKIT to IK cut BOUNCE FINISHED | before [0.0, 0.0] F [0.0062, 54.5884] largest half-frame step after F 0.0
+RFKIT to FK cut BOUNCE FINISHED | before [0.0, 0.0] F [0.0001, 0.0] largest half-frame step after F 58.5
+RFKIT parent cut ELASTIC FINISHED | before [20.4697, 4.4312] F [0.0, 0.0] largest half-frame step after F 321.5
+RFKIT to IK cut ELASTIC FINISHED | before [0.0, 0.0] F [0.0007, 48.1977] largest half-frame step after F 0.0
+RFKIT to FK cut ELASTIC FINISHED | before [0.0, 0.0] F [0.0001, 0.0] largest half-frame step after F 304.9
+RFKIT parent cut SINE FINISHED | before [0.0041, 0.0] F [0.0002, 0.0] largest half-frame step after F 26.8
+RFKIT to IK cut SINE FINISHED | before [0.0, 0.0] F [0.0078, 68.6542] largest half-frame step after F 0.0
+RFKIT to FK cut SINE FINISHED | before [0.0, 0.0] F [0.0001, 0.0] largest half-frame step after F 19.6
+RFKIT shared slot parent ERROR Error: Nothing changed: 'Arm.001' plays the same animation and would change too: give this rig its own action first | unchanged True 0.0000 mm
+RFKIT shared slot to FK ERROR Error: Nothing changed: 'Arm.001' plays the same animation and would change too: give this rig its own action first | unchanged True 0.0000 mm
+RFKIT near key parent ERROR Error: Nothing changed: a key of pose.bones["ik_hand.L"].location sits at 23.0040, a hair off frame 23: snap the keys to whole frames first | unchanged True 84.3921 mm
+RFKIT near key to FK FINISHED | unchanged False 84.3921 mm
+RFKIT NLA add parent ERROR Error: Nothing changed: the action is mixed with NLA strips in Add mode, a key would not give the pose it stores | unchanged True 0.0000 mm
+RFKIT NLA add to FK ERROR Error: Nothing changed: the action is mixed with NLA strips in Add mode, a key would not give the pose it stores | unchanged True 0.0000 mm
+RFKIT time stretching parent ERROR Error: Nothing changed: the scene uses Time Stretching, keys would land on other frames than the ones you see | unchanged True 81.0859 mm
+RFKIT time stretching to FK ERROR Error: Nothing changed: the scene uses Time Stretching, keys would land on other frames than the ones you see | unchanged True 81.0859 mm
+RFKIT merge over own hand key FINISHED at 35 [0.0004, 0.0] from 36 [0.0038, 0.0] before 24 [0.0, 0.0]
+RFKIT half blend, ordinary button: ('CANCELLED', 'switch_ikfk_FK_refused_blend', 'arm moved 0.0 mm')
+RFKIT half blend, anyway button: ('FINISHED', 'switch_ikfk_FK', 'arm moved 27.0 mm')
+RFKIT half blend, ordinary button after it: ('FINISHED', 'switch_ikfk_FK', 'arm moved 6.8 mm')
+RFKIT dense to IK all Bezier FINISHED 0.37 s
+RFKIT dense to IK half the keys eased FINISHED 0.42 s
+RFKIT dense parent all Bezier {'FINISHED'} 29.67 s
+RFKIT dense parent half the keys eased {'FINISHED'} 31.48 s

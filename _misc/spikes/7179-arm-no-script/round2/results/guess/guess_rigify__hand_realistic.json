@@ -1,0 +1,11 @@
+{
+ "rig": "RIG Hand - Realistic",
+ "limbs": [],
+ "messages": [
+  "This rig has no IK at all, only direct (FK) controls, so there is nothing to switch.",
+  "No arm or leg was found, only small chains such as fingers."
+ ],
+ "seconds": 0.0,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

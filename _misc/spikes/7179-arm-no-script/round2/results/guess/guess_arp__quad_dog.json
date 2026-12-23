@@ -1,0 +1,235 @@
+{
+ "rig": "ARP RIG QUAD Dog",
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.307,
+   "solver_chain": [
+    "thigh_ik.r",
+    "leg_ik.r"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"c_foot_ik.r\" to 0 lets \"c_foot_ik.r\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"c_thigh_fk.r\", \"c_leg_fk.r\", \"c_foot_fk.r\", \"c_toes_fk.r\" turns its own joint only, and does nothing while IK is on",
+    "moving \"c_leg_pole.r\" (the solver's pole) bends the middle joint",
+    "warning: the solver bones may stretch or squash (IK stretch 1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "snap unreliable",
+   "message": "On the right back leg, IK also swings the bone above it and FK does not, so a snap would miss by 46% of its length. It is not offered.",
+   "confidence": 0.2,
+   "deform": [
+    "thigh_twist.r",
+    "leg_stretch.r",
+    "foot.r",
+    "toes_01.r"
+   ],
+   "switch_bone": "c_foot_ik.r",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "c_foot_ik.r",
+   "fk_controls": [
+    "c_thigh_fk.r",
+    "c_leg_fk.r",
+    "c_foot_fk.r",
+    "c_toes_fk.r"
+   ],
+   "pole_role": "pole",
+   "pole_control": "c_leg_pole.r",
+   "ik_extra": {
+    "3": "c_toes_ik.r"
+   },
+   "result": [
+    "thigh.r",
+    "leg.r",
+    "foot.r",
+    "toes_01.r"
+   ],
+   "solver_stretch": 1.0,
+   "root": [
+    -0.09200000017881393,
+    0.20000000298023224,
+    0.33000001311302185
+   ],
+   "self_check_pct": 46.3,
+   "place": "back"
+  },
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.307,
+   "solver_chain": [
+    "thigh_ik.l",
+    "leg_ik.l"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"c_foot_ik.l\" to 0 lets \"c_foot_ik.l\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"c_thigh_fk.l\", \"c_leg_fk.l\", \"c_foot_fk.l\", \"c_toes_fk.l\" turns its own joint only, and does nothing while IK is on",
+    "moving \"c_leg_pole.l\" (the solver's pole) bends the middle joint",
+    "warning: the solver bones may stretch or squash (IK stretch 1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "snap unreliable",
+   "message": "On the left back leg, IK also swings the bone above it and FK does not, so a snap would miss by 46% of its length. It is not offered.",
+   "confidence": 0.2,
+   "deform": [
+    "thigh_twist.l",
+    "leg_stretch.l",
+    "foot.l",
+    "toes_01.l"
+   ],
+   "switch_bone": "c_foot_ik.l",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "c_foot_ik.l",
+   "fk_controls": [
+    "c_thigh_fk.l",
+    "c_leg_fk.l",
+    "c_foot_fk.l",
+    "c_toes_fk.l"
+   ],
+   "pole_role": "pole",
+   "pole_control": "c_leg_pole.l",
+   "ik_extra": {
+    "3": "c_toes_ik.l"
+   },
+   "result": [
+    "thigh.l",
+    "leg.l",
+    "foot.l",
+    "toes_01.l"
+   ],
+   "solver_stretch": 1.0,
+   "root": [
+    0.09200000017881393,
+    0.20000000298023224,
+    0.33000001311302185
+   ],
+   "self_check_pct": 46.3,
+   "place": "back"
+  },
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.289,
+   "solver_chain": [
+    "thigh_ik_dupli_001.l",
+    "leg_ik_dupli_001.l"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"c_foot_ik_dupli_001.l\" to 0 lets \"c_foot_ik_dupli_001.l\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"c_thigh_fk_dupli_001.l\", \"c_leg_fk_dupli_001.l\", \"c_foot_fk_dupli_001.l\", \"c_toes_fk_dupli_001.l\" turns its own joint only, and does nothing while IK is on",
+    "moving \"c_leg_pole_dupli_001.l\" (the solver's pole) bends the middle joint",
+    "warning: the solver bones may stretch or squash (IK stretch 1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "snap unreliable",
+   "message": "On the left front leg, IK also swings the bone above it and FK does not, so a snap would miss by 96% of its length. It is not offered.",
+   "confidence": 0.2,
+   "deform": [
+    "thigh_twist_dupli_001.l",
+    "leg_stretch_dupli_001.l",
+    "foot_dupli_001.l",
+    "toes_01_dupli_001.l"
+   ],
+   "switch_bone": "c_foot_ik_dupli_001.l",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "c_foot_ik_dupli_001.l",
+   "fk_controls": [
+    "c_thigh_fk_dupli_001.l",
+    "c_leg_fk_dupli_001.l",
+    "c_foot_fk_dupli_001.l",
+    "c_toes_fk_dupli_001.l"
+   ],
+   "pole_role": "pole",
+   "pole_control": "c_leg_pole_dupli_001.l",
+   "ik_extra": {
+    "3": "c_toes_ik_dupli_001.l"
+   },
+   "result": [
+    "thigh_dupli_001.l",
+    "leg_dupli_001.l",
+    "foot_dupli_001.l",
+    "toes_01_dupli_001.l"
+   ],
+   "solver_stretch": 1.0,
+   "root": [
+    0.09200000017881393,
+    -0.1899999976158142,
+    0.36000001430511475
+   ],
+   "self_check_pct": 96.18,
+   "place": "front"
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.289,
+   "solver_chain": [
+    "thigh_ik_dupli_001.r",
+    "leg_ik_dupli_001.r"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"c_foot_ik_dupli_001.r\" to 0 lets \"c_foot_ik_dupli_001.r\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"c_thigh_fk_dupli_001.r\", \"c_leg_fk_dupli_001.r\", \"c_foot_fk_dupli_001.r\", \"c_toes_fk_dupli_001.r\" turns its own joint only, and does nothing while IK is on",
+    "moving \"c_leg_pole_dupli_001.r\" (the solver's pole) bends the middle joint",
+    "warning: the solver bones may stretch or squash (IK stretch 1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "snap unreliable",
+   "message": "On the right front leg, IK also swings the bone above it and FK does not, so a snap would miss by 96% of its length. It is not offered.",
+   "confidence": 0.2,
+   "deform": [
+    "thigh_twist_dupli_001.r",
+    "leg_stretch_dupli_001.r",
+    "foot_dupli_001.r",
+    "toes_01_dupli_001.r"
+   ],
+   "switch_bone": "c_foot_ik_dupli_001.r",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "c_foot_ik_dupli_001.r",
+   "fk_controls": [
+    "c_thigh_fk_dupli_001.r",
+    "c_leg_fk_dupli_001.r",
+    "c_foot_fk_dupli_001.r",
+    "c_toes_fk_dupli_001.r"
+   ],
+   "pole_role": "pole",
+   "pole_control": "c_leg_pole_dupli_001.r",
+   "ik_extra": {
+    "3": "c_toes_ik_dupli_001.r"
+   },
+   "result": [
+    "thigh_dupli_001.r",
+    "leg_dupli_001.r",
+    "foot_dupli_001.r",
+    "toes_01_dupli_001.r"
+   ],
+   "solver_stretch": 1.0,
+   "root": [
+    -0.09200000017881393,
+    -0.1899999976158142,
+    0.36000001430511475
+   ],
+   "self_check_pct": 96.18,
+   "place": "front"
+  }
+ ],
+ "messages": [
+  "No arm or leg with a working IK/FK switch was found. The rows below say why."
+ ],
+ "seconds": 52.2,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

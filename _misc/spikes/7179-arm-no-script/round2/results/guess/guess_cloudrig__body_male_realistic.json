@@ -1,0 +1,205 @@
+{
+ "rig": "CLOUD RIG Body Male - Realistic",
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.741,
+   "solver_chain": [
+    "IK-M-Thigh.L",
+    "IK-M-Knee.L"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_left_leg\" on \"Properties\" to 1 lets \"IK-Foot.L\" carry the end of the limb; at 0 it does nothing",
+    "FK: turning \"FK-Thigh.L\", \"FK-Knee.L\", \"FK-Foot.L\" turns its own joint only, and does nothing while IK is on",
+    "moving \"POLE-Leg.L\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable left leg.",
+   "confidence": 0.75,
+   "deform": [
+    "DEF-Thigh_1.L",
+    "DEF-Knee_1.L",
+    "DEF-Foot.L"
+   ],
+   "switch_bone": "Properties",
+   "switch_prop": "ik_left_leg",
+   "ik_value": 1.0,
+   "fk_value": 0.0,
+   "ik_control": "IK-Foot.L",
+   "fk_controls": [
+    "FK-Thigh.L",
+    "FK-Knee.L",
+    "FK-Foot.L"
+   ],
+   "pole_role": "pole",
+   "pole_control": "POLE-Leg.L",
+   "ik_extra": {},
+   "result": [
+    "Thigh.L",
+    "Knee.L",
+    "Foot.L"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    0.12009762227535248,
+    -0.02341848984360695,
+    0.8084500432014465
+   ],
+   "self_check_pct": 0.0
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.741,
+   "solver_chain": [
+    "IK-M-Thigh.R",
+    "IK-M-Knee.R"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_right_leg\" on \"Properties\" to 1 lets \"IK-Foot.R\" carry the end of the limb; at 0 it does nothing",
+    "FK: turning \"FK-Thigh.R\", \"FK-Knee.R\", \"FK-Foot.R\" turns its own joint only, and does nothing while IK is on",
+    "moving \"POLE-Leg.R\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable right leg.",
+   "confidence": 0.75,
+   "deform": [
+    "DEF-Thigh_1.R",
+    "DEF-Knee_1.R",
+    "DEF-Foot.R"
+   ],
+   "switch_bone": "Properties",
+   "switch_prop": "ik_right_leg",
+   "ik_value": 1.0,
+   "fk_value": 0.0,
+   "ik_control": "IK-Foot.R",
+   "fk_controls": [
+    "FK-Thigh.R",
+    "FK-Knee.R",
+    "FK-Foot.R"
+   ],
+   "pole_role": "pole",
+   "pole_control": "POLE-Leg.R",
+   "ik_extra": {},
+   "result": [
+    "Thigh.R",
+    "Knee.R",
+    "Foot.R"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    -0.12009762227535248,
+    -0.02341848984360695,
+    0.8084500432014465
+   ],
+   "self_check_pct": 0.0
+  },
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.501,
+   "solver_chain": [
+    "IK-M-UpperArm.L",
+    "IK-M-Forearm.L"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_left_arm\" on \"Properties\" to 1 lets \"IK-Hand.L\" carry the end of the limb; at 0 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"FK-UpperArm.L\", \"FK-Forearm.L\", \"FK-Hand.L\" turns its own joint only, and does nothing while IK is on",
+    "moving \"POLE-Arm.L\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable left arm.",
+   "confidence": 0.95,
+   "deform": [
+    "DEF-UpperArm_1.L",
+    "DEF-Forearm_1.L",
+    "DEF-Hand.L"
+   ],
+   "switch_bone": "Properties",
+   "switch_prop": "ik_left_arm",
+   "ik_value": 1.0,
+   "fk_value": 0.0,
+   "ik_control": "IK-Hand.L",
+   "fk_controls": [
+    "FK-UpperArm.L",
+    "FK-Forearm.L",
+    "FK-Hand.L"
+   ],
+   "pole_role": "pole",
+   "pole_control": "POLE-Arm.L",
+   "ik_extra": {},
+   "result": [
+    "UpperArm.L",
+    "Forearm.L",
+    "Hand.L"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    0.16069918870925903,
+    0.004416900686919689,
+    1.322445273399353
+   ],
+   "self_check_pct": 0.0
+  },
+  {
+   "kind": "arm",
+   "side": "right",
+   "length_m": 0.501,
+   "solver_chain": [
+    "IK-M-UpperArm.R",
+    "IK-M-Forearm.R"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))",
+    "setting the property \"ik_right_arm\" on \"Properties\" to 1 lets \"IK-Hand.R\" carry the end of the limb; at 0 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"FK-UpperArm.R\", \"FK-Forearm.R\", \"FK-Hand.R\" turns its own joint only, and does nothing while IK is on",
+    "moving \"POLE-Arm.R\" (the solver's pole) bends the middle joint"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable right arm.",
+   "confidence": 0.95,
+   "deform": [
+    "DEF-UpperArm_1.R",
+    "DEF-Forearm_1.R",
+    "DEF-Hand.R"
+   ],
+   "switch_bone": "Properties",
+   "switch_prop": "ik_right_arm",
+   "ik_value": 1.0,
+   "fk_value": 0.0,
+   "ik_control": "IK-Hand.R",
+   "fk_controls": [
+    "FK-UpperArm.R",
+    "FK-Forearm.R",
+    "FK-Hand.R"
+   ],
+   "pole_role": "pole",
+   "pole_control": "POLE-Arm.R",
+   "ik_extra": {},
+   "result": [
+    "UpperArm.R",
+    "Forearm.R",
+    "Hand.R"
+   ],
+   "solver_stretch": 0.0,
+   "root": [
+    -0.16069918870925903,
+    0.004416900686919689,
+    1.322445273399353
+   ],
+   "self_check_pct": 0.0
+  }
+ ],
+ "messages": [
+  "4 limb(s) can be switched. Please check them and confirm."
+ ],
+ "seconds": 68.2,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

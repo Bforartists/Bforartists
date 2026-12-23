@@ -1,0 +1,19 @@
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+No arm or leg with a working IK/FK switch was found. The rows below say why.
+----
+  Right back leg
+  On the right back leg, IK also swings the bone above it and FK does not, so a snap would miss by 46% of its length. It is not offered.
+----
+  Left back leg
+  On the left back leg, IK also swings the bone above it and FK does not, so a snap would miss by 46% of its length. It is not offered.
+----
+  Left front leg
+  On the left front leg, IK also swings the bone above it and FK does not, so a snap would miss by 96% of its length. It is not offered.
+----
+  Right front leg
+  On the right front leg, IK also swings the bone above it and FK does not, so a snap would miss by 96% of its length. It is not offered.
+[ Confirm ]
+(Confirm is greyed out)

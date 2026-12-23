@@ -1,0 +1,44 @@
+T3 reference [('left', 'leg', 'c_foot_ik.l', 0.0), ('right', 'leg', 'c_foot_ik.r', 0.0), ('right', 'arm', 'c_hand_ik.r', 0.0), ('left', 'arm', 'c_hand_ik.l', 0.0)]
+T3 A auto-key on: keyed channels left by Guess: 0 [] changed values 0
+T3 B euler 400 deg: channels changed 0 [] (0.0, 400.0000020240952, 0.0)
+T3 C body posed: [('left', 'leg', 'c_foot_ik.l', 0.0), ('right', 'leg', 'c_foot_ik.r', 0.0), ('right', 'arm', 'c_hand_ik.r', 0.0), ('left', 'arm', 'c_hand_ik.l', 0.0)] []
+T3 D limbs posed: [('left', 'leg', 'c_foot_ik.l', 0.0), ('right', 'leg', 'c_foot_ik.r', 0.0), ('right', 'arm', 'c_hand_ik.r', 0.0), ('left', 'arm', 'c_hand_ik.l', 0.0)] [] changed []
+T3 E object turned and scaled 2x: [('left', 'leg', 'c_foot_ik.l', 0.0), ('right', 'leg', 'c_foot_ik.r', 0.0), ('right', 'arm', 'c_hand_ik.r', 0.0), ('left', 'arm', 'c_hand_ik.l', 0.0)]
+T3 F active collection 0 selection kept True active kept True collections kept True mods kept True
+T3 G error during test snap leaves skin modifiers off: 0
+T3 H keyed ['.r"]["ik_fk_switch"]', 'c_arm_fk.r.location', 'c_arm_fk.r.rotation_euler', 'c_forearm_fk.r.location', 'c_forearm_fk.r.rotation_euler', 'c_forearm_fk.r.scale', 'c_hand_fk.r.location', 'c_hand_fk.r.rotation_euler', 'c_hand_fk.r.scale']
+T3 H playback frame 1 off 0.001 mm 0.00 deg c_ring3.r
+T3 H playback frame 20 off 0.001 mm 0.00 deg c_thumb3.r
+T3 reference [('left', 'leg', 'IK-Foot.L', 0.0), ('right', 'leg', 'IK-Foot.R', 0.0), ('left', 'arm', 'IK-Hand.L', 0.0), ('right', 'arm', 'IK-Hand.R', 0.0)]
+T3 A auto-key on: keyed channels left by Guess: 0 [] changed values 0
+T3 B euler 400 deg: channels changed 0 [] (0.0, 400.0000020240952, 0.0)
+T3 C body posed: [('left', 'leg', 'IK-Foot.L', 0.0), ('right', 'leg', 'IK-Foot.R', 0.0), ('left', 'arm', 'IK-Hand.L', 0.0), ('right', 'arm', 'IK-Hand.R', 0.0)] []
+T3 D limbs posed: [('left', 'leg', 'IK-Foot.L', 0.0), ('right', 'leg', 'IK-Foot.R', 0.0), ('left', 'arm', 'IK-Hand.L', 0.0), ('right', 'arm', 'IK-Hand.R', 0.0)] [] changed []
+T3 E object turned and scaled 2x: [('left', 'leg', 'IK-Foot.L', 0.0), ('right', 'leg', 'IK-Foot.R', 0.0), ('left', 'arm', 'IK-Hand.L', 0.0), ('right', 'arm', 'IK-Hand.R', 0.0)]
+T3 F active collection 0 selection kept True active kept True collections kept True mods kept True
+T3 G error during test snap leaves skin modifiers off: 0
+T3 H keyed ['FK-Forearm.L.location', 'FK-Forearm.L.rotation_euler', 'FK-Forearm.L.scale', 'FK-Hand.L.location', 'FK-Hand.L.rotation_euler', 'FK-Hand.L.scale', 'FK-UpperArm.L.location', 'FK-UpperArm.L.rotation_euler', 'FK-UpperArm.L.scale', 'ies"]["ik_left_arm"]']
+T3 H playback frame 1 off 0.000 mm 0.00 deg DEF-UpperArm_1.L
+T3 H playback frame 20 off 0.000 mm 0.00 deg DEF-UpperArm_2.L
+T3 reference [('left', 'leg', 'Ctrl_Foot_IK_Left', 0.0), ('right', 'leg', 'Ctrl_Foot_IK_Right', 0.0), ('left', 'arm', 'Ctrl_Hand_IK_Left', 0.0), ('right', 'arm', 'Ctrl_Hand_IK_Right', 0.0)]
+T3 A auto-key on: keyed channels left by Guess: 0 [] changed values 0
+T3 B euler 400 deg: channels changed 0 [] (0.0, 400.0000020240952, 0.0)
+T3 C body posed: [('left', 'leg', 'Ctrl_Foot_IK_Left', 0.0), ('right', 'leg', 'Ctrl_Foot_IK_Right', 0.0), ('left', 'arm', 'Ctrl_Hand_IK_Left', 0.0), ('right', 'arm', 'Ctrl_Hand_IK_Right', 0.0)] []
+T3 D limbs posed: [('left', 'leg', 'Ctrl_Foot_IK_Left', 0.0), ('right', 'leg', 'Ctrl_Foot_IK_Right', 0.0), ('left', 'arm', 'Ctrl_Hand_IK_Left', 0.0), ('right', 'arm', 'Ctrl_Hand_IK_Right', 0.0)] [] changed []
+T3 E object turned and scaled 2x: [('left', 'leg', 'Ctrl_Foot_IK_Left', 0.0), ('right', 'leg', 'Ctrl_Foot_IK_Right', 0.0), ('left', 'arm', 'Ctrl_Hand_IK_Left', 0.0), ('right', 'arm', 'Ctrl_Hand_IK_Right', 0.0)]
+T3 F active collection 0 selection kept True active kept True collections kept True mods kept True
+T3 G error during test snap leaves skin modifiers off: 0
+T3 H keyed ['Ctrl_Arm_FK_Left.location', 'Ctrl_Arm_FK_Left.rotation_euler', 'Ctrl_Arm_FK_Left.scale', 'Ctrl_ForeArm_FK_Left.location', 'Ctrl_ForeArm_FK_Left.rotation_euler', 'Ctrl_ForeArm_FK_Left.scale', 'Ctrl_Hand_FK_Left.location', 'Ctrl_Hand_FK_Left.rotation_euler', 'Ctrl_Hand_FK_Left.scale', 'ft"]["ik_fk_switch"]']
+T3 H playback frame 1 off 0.000 mm 0.00 deg mixamorig:LeftForeArm
+T3 H playback frame 20 off 0.000 mm 0.00 deg mixamorig:LeftHand
+T3 reference [('left', 'leg', 'foot_ik.L', 2.78), ('right', 'leg', 'foot_ik.R', 2.78), ('left', 'arm', 'hand_ik.L', 2.57), ('right', 'arm', 'hand_ik.R', 2.57)]
+T3 A auto-key on: keyed channels left by Guess: 0 [] changed values 0
+T3 B euler 400 deg: channels changed 0 [] (0.0, 400.0000020240952, 0.0)
+T3 C body posed: [('left', 'leg', 'foot_ik.L', 2.78), ('right', 'leg', 'foot_ik.R', 2.78), ('left', 'arm', 'hand_ik.L', 2.57), ('right', 'arm', 'hand_ik.R', 2.57)] []
+T3 D limbs posed: [('left', 'leg', 'foot_ik.L', 2.78), ('right', 'leg', 'foot_ik.R', 2.78), ('left', 'arm', 'hand_ik.L', 2.57), ('right', 'arm', 'hand_ik.R', 2.57)] [] changed []
+T3 E object turned and scaled 2x: [('left', 'leg', 'foot_ik.L', 2.78), ('right', 'leg', 'foot_ik.R', 2.78), ('left', 'arm', 'hand_ik.L', 2.57), ('right', 'arm', 'hand_ik.R', 2.57)]
+T3 F active collection 0 selection kept True active kept True collections kept True mods kept True
+T3 G error during test snap leaves skin modifiers off: 0
+T3 H keyed ['_parent.L"]["IK_FK"]', 'forearm_fk.L.location', 'forearm_fk.L.rotation_quaternion', 'forearm_fk.L.scale', 'hand_fk.L.location', 'hand_fk.L.rotation_quaternion', 'hand_fk.L.scale', 'upper_arm_fk.L.location', 'upper_arm_fk.L.rotation_quaternion', 'upper_arm_fk.L.scale']
+T3 H playback frame 1 off 0.000 mm 0.00 deg DEF-hand.L
+T3 H playback frame 20 off 0.000 mm 0.00 deg DEF-hand.L

@@ -1,0 +1,134 @@
+{
+ "rig": "mixamo__biped_light.blend",
+ "guess_autokey_True_frame_1": {
+  "differs_in": [],
+  "shown_moved_mm": 0.0,
+  "offered": 4,
+  "same_as_unanimated_guess": true,
+  "messages": []
+ },
+ "guess_autokey_True_frame_17": {
+  "differs_in": [],
+  "shown_moved_mm": 0.0,
+  "offered": 4,
+  "same_as_unanimated_guess": true,
+  "messages": []
+ },
+ "guess_autokey_True_frame_30": {
+  "differs_in": [],
+  "shown_moved_mm": 0.0,
+  "offered": 4,
+  "same_as_unanimated_guess": true,
+  "messages": []
+ },
+ "guess_autokey_False_frame_1": {
+  "differs_in": [],
+  "shown_moved_mm": 0.0,
+  "offered": 4,
+  "same_as_unanimated_guess": true,
+  "messages": []
+ },
+ "guess_autokey_False_frame_17": {
+  "differs_in": [],
+  "shown_moved_mm": 0.0,
+  "offered": 4,
+  "same_as_unanimated_guess": true,
+  "messages": []
+ },
+ "guess_autokey_False_frame_30": {
+  "differs_in": [],
+  "shown_moved_mm": 0.0,
+  "offered": 4,
+  "same_as_unanimated_guess": true,
+  "messages": []
+ },
+ "new_field": {
+  "ik": 0.0,
+  "fk": 1.0,
+  "has_reset": false
+ },
+ "snap_ik_to_fk with switch FK, autokey True": {
+  "op": "snap_ik_to_fk_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_fk_to_ik with switch FK, autokey True": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 4,
+  "curves": 18,
+  "target_mode_vs_shown_before_mm": 0.001
+ },
+ "snap_ik_to_fk with switch IK, autokey True": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 4,
+  "curves": 27,
+  "target_mode_vs_shown_before_mm": 0.0001
+ },
+ "snap_fk_to_ik with switch IK, autokey True": {
+  "op": "snap_fk_to_ik_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_ik_to_fk with switch half, autokey True": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 30.1574,
+  "channels_changed": 7,
+  "curves": 27,
+  "target_mode_vs_shown_before_mm": 0.0002
+ },
+ "snap_fk_to_ik with switch half, autokey True": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 60.4677,
+  "channels_changed": 4,
+  "curves": 18,
+  "target_mode_vs_shown_before_mm": 60.4675
+ },
+ "snap_ik_to_fk with switch FK, autokey False": {
+  "op": "snap_ik_to_fk_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_fk_to_ik with switch FK, autokey False": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 4,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.001
+ },
+ "snap_ik_to_fk with switch IK, autokey False": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 4,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0001
+ },
+ "snap_fk_to_ik with switch IK, autokey False": {
+  "op": "snap_fk_to_ik_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_ik_to_fk with switch half, autokey False": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 30.1574,
+  "channels_changed": 7,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0002
+ },
+ "snap_fk_to_ik with switch half, autokey False": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 60.4677,
+  "channels_changed": 4,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 60.4675
+ }
+}

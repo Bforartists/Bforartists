@@ -1,0 +1,135 @@
+{
+ "rig": "CLOUD RIG LEG Pair",
+ "parts": [
+  "Rig left leg 0",
+  "Rig right leg 1"
+ ],
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.841,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.03,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L",
+     "pose_size_mm": 780.558
+    },
+    "swung": {
+     "mm": 0.033,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L",
+     "pose_size_mm": 928.829
+    },
+    "out_of_plane": {
+     "mm": 0.01,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L",
+     "pose_size_mm": 217.376
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Toes.L"
+    },
+    "reach": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Toes.L"
+    },
+    "aimed": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Knee_2.L"
+    }
+   },
+   "deform_bones_measured": 6,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Foot.L"
+    },
+    "back_to_ik": {
+     "mm": 0.006,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.L"
+    }
+   }
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.841,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.025,
+     "pct": 0.003,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R",
+     "pose_size_mm": 780.558
+    },
+    "swung": {
+     "mm": 0.036,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R",
+     "pose_size_mm": 928.828
+    },
+    "out_of_plane": {
+     "mm": 0.012,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R",
+     "pose_size_mm": 217.378
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Toes.R"
+    },
+    "reach": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R"
+    },
+    "aimed": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Toes.R"
+    }
+   },
+   "deform_bones_measured": 6,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.003,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R"
+    },
+    "back_to_ik": {
+     "mm": 0.006,
+     "pct": 0.001,
+     "deg": 0.0,
+     "worst": "DEF-Thigh_2.R"
+    }
+   }
+  }
+ ]
+}

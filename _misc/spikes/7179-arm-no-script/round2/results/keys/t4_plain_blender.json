@@ -1,0 +1,52 @@
+{
+ "ikfk_anim": {
+  "frames": 177,
+  "max_head_tail_mm": 0.0,
+  "max_matrix_element": 0.0,
+  "keys": [
+   119,
+   119
+  ],
+  "versions": [
+   "5.4.0 Alpha",
+   "5.4.0 Alpha"
+  ],
+  "autoexec_fail": [
+   false,
+   false
+  ],
+  "operators_present": [
+   false,
+   false
+  ],
+  "texts": [
+   0,
+   0
+  ]
+ },
+ "parent_anim": {
+  "frames": 177,
+  "max_head_tail_mm": 0.0,
+  "max_matrix_element": 0.0,
+  "keys": [
+   126,
+   126
+  ],
+  "versions": [
+   "5.4.0 Alpha",
+   "5.4.0 Alpha"
+  ],
+  "autoexec_fail": [
+   false,
+   false
+  ],
+  "operators_present": [
+   false,
+   false
+  ],
+  "texts": [
+   0,
+   0
+  ]
+ }
+}

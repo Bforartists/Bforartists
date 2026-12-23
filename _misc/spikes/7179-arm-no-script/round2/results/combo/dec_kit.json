@@ -1,0 +1,109 @@
+{
+ "rig": "arm_noscript.blend",
+ "snap_ik_to_fk with switch FK, autokey True": {
+  "op": "snap_ik_to_fk_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_fk_to_ik with switch FK, autokey True": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 3,
+  "curves": 9,
+  "target_mode_vs_shown_before_mm": 0.0097
+ },
+ "snap_ik_to_fk with switch IK, autokey True": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 4,
+  "curves": 9,
+  "target_mode_vs_shown_before_mm": 0.0007
+ },
+ "snap_fk_to_ik with switch IK, autokey True": {
+  "op": "snap_fk_to_ik_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_ik_to_fk with switch half, autokey True": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 67.118,
+  "channels_changed": 6,
+  "curves": 9,
+  "target_mode_vs_shown_before_mm": 18.2323
+ },
+ "snap_fk_to_ik with switch half, autokey True": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 132.5274,
+  "channels_changed": 3,
+  "curves": 9,
+  "target_mode_vs_shown_before_mm": 132.5275
+ },
+ "snap_ik_to_fk with switch FK, autokey False": {
+  "op": "snap_ik_to_fk_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_fk_to_ik with switch FK, autokey False": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 3,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0097
+ },
+ "snap_ik_to_fk with switch IK, autokey False": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 4,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0007
+ },
+ "snap_fk_to_ik with switch IK, autokey False": {
+  "op": "snap_fk_to_ik_already",
+  "shown_moved_mm": 0.0,
+  "channels_changed": 0,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 0.0
+ },
+ "snap_ik_to_fk with switch half, autokey False": {
+  "op": "snap_ik_to_fk",
+  "shown_moved_mm": 67.118,
+  "channels_changed": 6,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 18.2323
+ },
+ "snap_fk_to_ik with switch half, autokey False": {
+  "op": "snap_fk_to_ik",
+  "shown_moved_mm": 132.5274,
+  "channels_changed": 3,
+  "curves": 0,
+  "target_mode_vs_shown_before_mm": 132.5275
+ },
+ "old_form": {
+  "fields": {
+   "bfa_rig_switch_fk": 0.0,
+   "bfa_rig_switch_reset": 1.0
+  },
+  "read_as_fk_ik": [
+   0.0,
+   1.0
+  ]
+ },
+ "new_field_with_reset_at_FK": {
+  "read_as_fk_ik": [
+   0.0,
+   1.0
+  ]
+ },
+ "old_form_with_reset_at_FK": {
+  "read_as_fk_ik": [
+   0.0,
+   1.0
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+No switch between IK and FK was found on the legs of this rig, so there is nothing to switch.
+----
+  Left leg
+  The left leg has IK, but no switch between IK and FK was found, so there is nothing to switch.
+----
+  Right leg
+  The right leg has IK, but no switch between IK and FK was found, so there is nothing to switch.
+[ Confirm ]
+(Confirm is greyed out)
