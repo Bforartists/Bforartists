@@ -24,6 +24,9 @@ struct PartsContext {
   /** The mesh in the frame of the bones (the mirror frame of a symmetric rig). */
   Span<float3> positions;
   Span<int3> tris;
+  /** BFA - pieces and presets (#7373): shells left out of the analysis (a shoe), same frame. */
+  Span<float3> left_out_positions;
+  Span<int3> left_out_tris;
   /** Box diagonal of the whole mesh. */
   float diagonal = 1.0f;
   /** Height of the lowest point of the shape: a limb that reaches it is a leg. */

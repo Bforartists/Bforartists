@@ -489,6 +489,7 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   };
   mix(in.mesh.positions.data(), in.mesh.positions.size() * sizeof(float3));
   mix(in.mesh.tris.data(), in.mesh.tris.size() * sizeof(int3));
+  mix(in.left_out.positions.data(), in.left_out.positions.size() * sizeof(float3));
   mix(&o.shape, sizeof(o.shape));
   mix(&o.detail, sizeof(o.detail));
   mix(&o.bone_length, sizeof(o.bone_length));
@@ -775,6 +776,12 @@ static RigResult analyse_once(const AnalysisInput &in,
 
   /* From here on V and the bvh are those of the frame when the rig is symmetric. */
   const Span<float3> V = symmetric ? Span<float3>(Vf) : mesh.positions;
+  Vector<float3> left_out_positions = in.left_out.positions;
+  if (symmetric) {
+    for (float3 &p : left_out_positions) {
+      p = frame->to_frame(p);
+    }
+  }
 
   Vector<Vector<int>> pieces = g.pieces();
   Vector<double> lengths;
@@ -947,6 +954,8 @@ static RigResult analyse_once(const AnalysisInput &in,
       PartsContext pc;
       pc.positions = V;
       pc.tris = mesh.tris;
+      pc.left_out_positions = left_out_positions;
+      pc.left_out_tris = in.left_out.tris;
       pc.diagonal = diag;
       pc.ground = zmin;
       pc.symmetric = symmetric;
@@ -1471,6 +1480,29 @@ static void expand_vertex_bones(RigResult &R, const BodyMesh &body, const TriMes
   R.vertex_bone = std::move(expanded);
 }
 
+/** BFA - pieces and presets (#7373): the triangles of `whole` that are not in the used vertices.
+ */
+struct LeftOutMesh {
+  Vector<float3> positions;
+  Vector<int3> tris;
+
+  LeftOutMesh(const TriMeshRef &whole, Span<int> used_vertices)
+  {
+    Vector<bool> used(whole.positions.size(), false);
+    for (const int v : used_vertices) {
+      used[v] = true;
+    }
+    for (const int3 &t : whole.tris) {
+      if (used[t.x] && used[t.y] && used[t.z]) {
+        continue;
+      }
+      const int first = int(positions.size());
+      positions.extend({whole.positions[t.x], whole.positions[t.y], whole.positions[t.z]});
+      tris.append(int3(first, first + 1, first + 2));
+    }
+  }
+};
+
 static RigResult analyse_rig_first(const AnalysisInput &in,
                                    const RigOptions &opts,
                                    ProgressFn progress)
@@ -1505,6 +1537,14 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
     {
       AnalysisInput in_body = in;
       in_body.mesh = TriMeshRef{body.positions, body.tris};
+      Vector<int> body_vertices = body.source;
+      if (small_out) {
+        for (int &v : body_vertices) {
+          v = small_left.source[v];
+        }
+      }
+      const LeftOutMesh left_out(in.mesh, body_vertices);
+      in_body.left_out = TriMeshRef{left_out.positions, left_out.tris};
       RigResult R = analyse_rig_mesh(in_body, opts, progress);
       /* A body that is an assembly of rigid parts by itself keeps the whole selection: its
        * per-vertex bone list belongs to the vertices of the body mesh, not of the selection. */
@@ -1519,6 +1559,8 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
     if (small_out) {
       AnalysisInput in_main = in;
       in_main.mesh = main_mesh;
+      const LeftOutMesh left_out(in.mesh, small_left.source);
+      in_main.left_out = TriMeshRef{left_out.positions, left_out.tris};
       RigResult R = analyse_rig_mesh(in_main, opts, progress);
       if (!R.finished || !R.bones.is_empty()) {
         if (R.method == "PIECES") {

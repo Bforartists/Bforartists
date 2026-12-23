@@ -106,6 +106,12 @@ struct AnalysisInput {
    * separate boxes was taken for a body.
    */
   int patches_merged = 0;
+  /**
+   * BFA - pieces and presets (#7373): the triangles of the shells that were left out of `mesh`
+   * (small shells, clothes). No bone comes from them; the foot recognition asks whether the toes
+   * are hidden in a shoe.
+   */
+  TriMeshRef left_out;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).
