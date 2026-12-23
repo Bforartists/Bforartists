@@ -498,6 +498,7 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&o.root, sizeof(o.root));
   mix(&o.symmetry, sizeof(o.symmetry));
   mix(&o.recognize_parts, sizeof(o.recognize_parts));
+  mix(&o.rigid_parts, sizeof(o.rigid_parts));
   /* BFA - the rest of what the centre line and the mirror plane read from the input: a cached
    * candidate must never be reused after one of them changed. */
   mix(&in.has_cursor, sizeof(in.has_cursor));
@@ -559,12 +560,18 @@ static RigResult analyse_once(const AnalysisInput &in,
     t0 = now_seconds();
     Assembly as;
     /* BFA - Auto knows how many surface pieces the cleanup merged away (see #detect_assembly). */
+    /* BFA - rigid parts (#7373): Auto with Weights Rigid takes every selection of several separate
+     * parts for pieces (the maintainer: the Rigid rig only needs one bone per part, the Automatic
+     * one was bloated and changing Weights did not rebuild it). A single body has no second part
+     * and stays on the center line. */
+    const bool rigid_parts = opts.shape == Shape::Auto && opts.rigid_parts;
     if (detect_assembly(mesh,
                         diag,
-                        opts.shape == Shape::Pieces,
+                        opts.shape == Shape::Pieces || rigid_parts,
                         as,
-                        opts.shape == Shape::Auto ? in.patches_merged : 0))
+                        opts.shape == Shape::Auto && !rigid_parts ? in.patches_merged : 0))
     {
+      R.pieces_for_rigid_weights = rigid_parts;
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
       for (const int i : rig.bones.index_range()) {
         const PieceBone &pb = rig.bones[i];

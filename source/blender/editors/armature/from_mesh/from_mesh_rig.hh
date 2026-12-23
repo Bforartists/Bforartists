@@ -69,6 +69,12 @@ struct RigOptions {
    * bone for bone what the tool made before the parts existed.
    */
   bool recognize_parts = true;
+  /**
+   * BFA - rigid parts (#7373): Weights is Rigid and Shape is Auto. A selection of several separate
+   * parts is then built as one bone per part (see #detect_assembly, forced), also where Auto would
+   * take it for a body. A single connected body keeps its normal rig.
+   */
+  bool rigid_parts = false;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
 };
@@ -175,6 +181,8 @@ struct RigResult {
   /** Only for assemblies of rigid parts: bone index per vertex of the gathered mesh, else empty.
    */
   Vector<int> vertex_bone;
+  /** BFA - rigid parts: the pieces rig was made because Weights is Rigid (summary line). */
+  bool pieces_for_rigid_weights = false;
   /** "AUTO" picks are reported as the method that ran: "LIMBS", "BLOB" or "PIECES". */
   std::string method;
   bool symmetric = false;

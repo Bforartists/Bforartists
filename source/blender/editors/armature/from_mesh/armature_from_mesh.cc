@@ -1908,7 +1908,10 @@ static std::string summary_method_text(const RigResult &rig)
       break;
   }
   if (rig.method == "PIECES") {
-    return RPT_("Built as separate rigid pieces");
+    /* BFA - rigid parts (#7373): said why, so that switching Weights visibly rebuilds the rig. */
+    return rig.pieces_for_rigid_weights ?
+               RPT_("Built as separate rigid pieces because Weights is set to Rigid") :
+               RPT_("Built as separate rigid pieces");
   }
   if (rig.method == "BLOB") {
     return RPT_("Built from the volume (Blob)");
@@ -2025,6 +2028,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   options.symmetry = RNA_boolean_get(op->ptr, "symmetry");
   /* BFA - smart parts (#7373): on by default, off gives the rig the tool made before. */
   options.recognize_parts = RNA_boolean_get(op->ptr, "recognize_parts");
+  /* BFA - rigid parts (#7373): the weights choice also decides how a selection of several parts is
+   * built (see #RigOptions::rigid_parts). */
+  options.rigid_parts = WeightMode(RNA_enum_get(op->ptr, "weights")) == WeightMode::Rigid;
   options.variation = RNA_int_get(op->ptr, "variation");
   const WeightMode weight_mode = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
