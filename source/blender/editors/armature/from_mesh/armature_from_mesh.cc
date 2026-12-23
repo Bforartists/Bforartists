@@ -1941,9 +1941,8 @@ static std::string summary_method_text(const RigResult &rig)
   /* BFA - the rigs made when the chosen method found no center line say so. */
   switch (rig.fallback) {
     case FallbackKind::OtherMethod:
-      return rig.method == "BLOB" ?
-                 RPT_("Shape: Blob - the center line found nothing") :
-                 RPT_("Shape: Limbs and Sheets - the volume found nothing");
+      return rig.method == "BLOB" ? RPT_("Shape: Blob - the center line found nothing") :
+                                    RPT_("Shape: Limbs and Sheets - the volume found nothing");
     case FallbackKind::Pieces:
       return RPT_("Shape: Separate Pieces - no center line found");
     case FallbackKind::SingleBone:
@@ -2583,8 +2582,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       parent_notes.append(line);
     }
     else {
-      parent_notes.append(
-          RPT_("Parent: none - the selected meshes have different parents"));
+      parent_notes.append(RPT_("Parent: none - the selected meshes have different parents"));
     }
   }
 

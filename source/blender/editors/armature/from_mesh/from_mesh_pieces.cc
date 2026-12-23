@@ -1229,7 +1229,7 @@ struct PartShape {
   std::unique_ptr<SurfaceBVH> surface;
 };
 
-/** Smallest distance from the vertices of `from` to the surface of `to`, `best` when not nearer. */
+/** The smallest distance of `from` to the surface of `to`, or `best` when it is not nearer. */
 static float surface_gap(const PartShape &from, const PartShape &to, float best)
 {
   const float3 apart = math::max(math::max(from.lo - to.hi, to.lo - from.hi), float3(0.0f));
@@ -1257,8 +1257,7 @@ static int nearest_part(Span<int> group, Span<int> candidates, Span<PartShape> s
   float best = 1e30f;
   for (const int c : candidates) {
     for (const int l : group) {
-      const float gap = surface_gap(
-          shapes[c], shapes[l], surface_gap(shapes[l], shapes[c], best));
+      const float gap = surface_gap(shapes[c], shapes[l], surface_gap(shapes[l], shapes[c], best));
       if (gap < best) {
         best = gap;
         nearest = c;
