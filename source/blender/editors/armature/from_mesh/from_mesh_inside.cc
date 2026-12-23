@@ -9,15 +9,21 @@
  *
  * An ankle or a finger root fitted from measurements of the sole or the palm can end up a little
  * outside the surface (a thin foot, a shoe). The joints of the hand, foot, knee and elbow bones
- * are checked with ray parity and an outside joint is moved to the middle of the mesh behind the
- * nearest surface point.
+ * are checked and an outside joint is moved to the middle of the mesh behind the nearest surface
+ * point.
  *
  * Invariants and limits:
  * - Only the joints of the recognized parts are touched: bones named hand, palm, thumb, f_*, foot,
- *   toe and the two bones above them (knee, elbow). Joints shared by several bones (same joint
- *   id) move together.
- * - Inside means odd ray parity for at least two of three fixed directions. The merged analysis
- *   mesh is used, so a shoe shell around a foot counts as inside.
+ *   toe and the bone right above them (its head is the knee or the elbow). Joints shared by
+ *   several bones (same joint id) move together.
+ * - A joint is outside only when odd ray parity (two of three directions) and the surface nearest
+ *   to it (its face points toward the joint) both say so. Parity alone counted a knee inside a leg
+ *   inside trousers as outside (two shells crossed), which pulled the hips, shoulders and thumbs
+ *   of dressed characters out of place and broke their mirrored rig; the nearest face alone is
+ *   fooled by flipped faces (review 14).
+ * - The joint goes to the middle of the first stretch of mesh behind the nearest surface point,
+ *   and only when that is at most #MAX_MOVE_SHARE of the size away (the longest stretch along the
+ *   ray put a toe tip into the chest).
  * - A joint stays where it is when no interior point is found (an open mesh).
  * - In a symmetric rig the .L joints are fitted and the .R twins get the mirror image; joints on
  *   the plane stay on it.
@@ -40,6 +46,9 @@ namespace {
 constexpr int MAX_HITS = 12;
 /** The ray starts again this far behind a hit (of the size). */
 constexpr float STEP_SHARE = 1e-5f;
+/** A joint is moved at most this share of the size: a joint that pops out of the mesh is a little
+ * outside, a longer way leads into another part of the body. */
+constexpr float MAX_MOVE_SHARE = 0.05f;
 
 static const float3 PARITY_DIRECTIONS[3] = {float3(0.577f, 0.369f, 0.731f),
                                             float3(-0.411f, 0.835f, -0.364f),
@@ -78,7 +87,8 @@ static Vector<float> crossings(const SurfaceBVH &bvh,
   return out;
 }
 
-static bool is_inside(const SurfaceBVH &bvh, const float3 &p, const float step)
+/** Odd ray parity for at least two of three fixed directions. */
+static bool inside_by_parity(const SurfaceBVH &bvh, const float3 &p, const float step)
 {
   int votes = 0;
   for (const float3 &d : PARITY_DIRECTIONS) {
@@ -87,8 +97,21 @@ static bool is_inside(const SurfaceBVH &bvh, const float3 &p, const float step)
   return votes >= 2;
 }
 
-/** The middle of the longest stretch inside the mesh behind the nearest surface point; false when
- * there is none. */
+/** Behind the surface nearest to the point (its face points away from the point). */
+static bool inside_by_nearest_face(const PartsContext &ctx, const SurfaceBVH &bvh, const float3 &p)
+{
+  const SurfaceBVH::Nearest near = bvh.nearest(p);
+  if (near.tri < 0) {
+    return true;
+  }
+  const int3 &t = ctx.tris[near.tri];
+  const float3 normal = math::cross(ctx.positions[t[1]] - ctx.positions[t[0]],
+                                    ctx.positions[t[2]] - ctx.positions[t[0]]);
+  return math::dot(p - near.point, normal) < 0.0f;
+}
+
+/** The middle of the first stretch of mesh behind the nearest surface point; false when there is
+ * none. */
 static bool interior_point(const SurfaceBVH &bvh, const float3 &p, const float step, float3 &r_out)
 {
   const SurfaceBVH::Nearest near = bvh.nearest(p);
@@ -97,17 +120,10 @@ static bool interior_point(const SurfaceBVH &bvh, const float3 &p, const float s
   }
   const float3 direction = math::normalize(near.point - p);
   const Vector<float> hits = crossings(bvh, p, direction, step);
-  float best = 0.0f, middle = 0.0f;
-  for (int i = 0; i + 1 < hits.size(); i += 2) {
-    if (hits[i + 1] - hits[i] > best) {
-      best = hits[i + 1] - hits[i];
-      middle = 0.5f * (hits[i] + hits[i + 1]);
-    }
-  }
-  if (best <= 0.0f) {
+  if (hits.size() < 2) {
     return false;
   }
-  r_out = p + direction * middle;
+  r_out = p + direction * (0.5f * (hits[0] + hits[1]));
   return true;
 }
 
@@ -116,19 +132,18 @@ static bool interior_point(const SurfaceBVH &bvh, const float3 &p, const float s
 int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, PieceBones &pb)
 {
   const int n = pb.bones.size();
-  Vector<bool> watched(n, false);
+  Vector<bool> part(n, false), watched(n, false);
   for (const int i : IndexRange(n)) {
     const std::string base = pb.bones[i].name.substr(
         std::min(ctx.prefix.size(), pb.bones[i].name.size()));
-    if (!is_part_name(base)) {
-      continue;
-    }
-    watched[i] = true;
-    /* The knee or the elbow: the joints of the two bones above. */
-    int up = pb.bones[i].parent;
-    for (int k = 0; k < 2 && up >= 0; k++) {
+    part[i] = watched[i] = is_part_name(base);
+  }
+  /* The knee or the elbow: the bone right above a part (shin, forearm). The bones further up are
+   * left alone: their heads are the hip and the shoulder. */
+  for (const int i : IndexRange(n)) {
+    const int up = pb.bones[i].parent;
+    if (part[i] && up >= 0) {
       watched[up] = true;
-      up = pb.bones[up].parent;
     }
   }
   const float step = STEP_SHARE * ctx.diagonal;
@@ -161,11 +176,15 @@ int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, Piec
       if (joint >= 0 && moved.contains(joint)) {
         continue;
       }
-      if (is_inside(bvh, p, step)) {
+      /* Outside only when both tests say so: parity alone counts a knee inside a leg inside
+       * trousers as outside (two shells), the nearest face alone is fooled by flipped faces. */
+      if (inside_by_parity(bvh, p, step) || inside_by_nearest_face(ctx, bvh, p)) {
         continue;
       }
       float3 target;
-      if (!interior_point(bvh, p, step, target)) {
+      if (!interior_point(bvh, p, step, target) ||
+          math::distance(target, p) > MAX_MOVE_SHARE * ctx.diagonal)
+      {
         continue;
       }
       if (ctx.symmetric && pb.side[i] != 'L') {
