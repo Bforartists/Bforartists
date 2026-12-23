@@ -2802,7 +2802,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   };
   add_lines(cleanup_notes);
-  add_lines(skipped_notes);
+  /* BFA - a skipped mesh is a warning (colored in the Info editor), not a plain note: the user
+   * asked for a rig of it and did not get one (#7373). */
+  for (const std::string &line : skipped_notes) {
+    stage_lines.append({RPT_WARNING, line});
+  }
   add_lines(shadow_notes);
   add_lines(parent_notes);
   add_lines({built_as});
@@ -2874,6 +2878,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   else if (!option_notes.is_empty()) {
     final_text = RPT_(
         "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info "
+        "editor");
+    final_type = RPT_WARNING;
+  }
+  else if (!skipped_notes.is_empty()) {
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info "
         "editor");
     final_type = RPT_WARNING;
   }
