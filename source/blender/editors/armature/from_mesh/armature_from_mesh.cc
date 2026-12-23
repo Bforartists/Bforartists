@@ -3577,8 +3577,9 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "AUTO",
        ICON_AUTO,
        "Auto",
-       "Pick the weights that fit how the rig was built: Parented for separate objects, Rigid for "
-       "separate pieces in one object, Smooth for a blob, Automatic for limbs and sheets"},
+       "Pick the weights that fit how the rig was built: Parented for separate pieces that are "
+       "separate objects, Rigid for separate pieces in one object, Smooth for a blob, Automatic "
+       "for limbs and sheets"},
       {int(WeightMode::Automatic),
        "AUTOMATIC",
        ICON_MOD_VERTEX_WEIGHT,
@@ -3593,7 +3594,10 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "RIGID",
        ICON_CUBE,
        "Rigid Pieces",
-       "Every separate piece follows one bone (lamps, robots)"},
+       /* BFA - pieces and presets (#7373): Rigid also weights bodies now (each vertex its nearest
+        * bone), the tooltip says so. */
+       "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves "
+       "in rigid parts"},
       {int(WeightMode::Parented),
        "PARENTED",
        ICON_PARENT_BONE,
