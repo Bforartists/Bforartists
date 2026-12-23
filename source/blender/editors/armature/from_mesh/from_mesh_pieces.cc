@@ -46,6 +46,7 @@
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
+#include "from_mesh_obb.hh"
 
 namespace blender::ed::armature::from_mesh {
 
@@ -1017,6 +1018,169 @@ bool detect_assembly(const TriMeshRef &mesh,
   return float(in_group) >= 0.6f * float(as.face_label.size());
 }
 
+/**
+ * BFA - pieces and presets (#7373): where the bone of a part lies in its oriented box.
+ * - Sides within #TIE_SIDE of the longest are alike: the bone takes the one that points most away
+ *   from the parent (up for the root), so a square beam or a cube does not get an arbitrary one.
+ * - A disc (wheel, knob, round table top): the bone starts at the centre and runs along the axle,
+ *   away from the parent, so rotating the bone around its own axis spins the part.
+ * - A near cube (longest side under #CUBE_RATIO times the shortest): a root part gets its bone
+ * from the centre to the top of the box; a part on a parent runs from the side of the parent to
+ * the far side along the picked axis, with the length of that side, never the diagonal.
+ * - Else the bone runs from one end of the long side to the other through the centre, the head at
+ *   the end that is on the side of the parent.
+ * - Roll: the next longest side of the box, so the local axes follow the part.
+ */
+constexpr float TIE_SIDE = 0.85f;
+constexpr float CUBE_RATIO = 1.4f;
+/** A disc bone is at least this share of the diameter long (a thin wheel still shows a bone). */
+constexpr float DISC_BONE_SHARE = 0.3f;
+/** The contact point is the better "away" hint when it is farther than this from the box centre.
+ */
+constexpr float AWAY_MIN_SHARE = 0.05f;
+
+struct BoneFit {
+  float3 head;
+  float3 tail;
+  float3 roll;
+};
+
+static float3 flipped_towards(const float3 &axis, const float3 &want)
+{
+  return math::dot(axis, want) < 0.0f ? -axis : axis;
+}
+
+/** A part with no parent points up; a lying one points along its dominant world axis, positive. */
+static float3 upward(const float3 &axis)
+{
+  if (std::abs(axis.z) >= 0.3f) {
+    return flipped_towards(axis, float3(0, 0, 1));
+  }
+  const int k = std::abs(axis.x) >= std::abs(axis.y) ? 0 : 1;
+  return axis[k] < 0.0f ? -axis : axis;
+}
+
+static BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, const bool has_parent)
+{
+  BoneFit fit;
+  if (box.disc) {
+    const float3 axle = has_parent ? flipped_towards(box.axis[2], away) : upward(box.axis[2]);
+    const float length = std::max(box.extent.z, DISC_BONE_SHARE * box.extent.x);
+    fit.head = box.centre;
+    fit.tail = box.centre + axle * length;
+    fit.roll = box.axis[0];
+    return fit;
+  }
+  const float3 want = has_parent ? away : float3(0, 0, 1);
+  int pick = 0;
+  float best = -1.0f;
+  for (int i = 0; i < 3; i++) {
+    if (box.extent[i] >= TIE_SIDE * box.extent[0]) {
+      const float score = std::abs(math::dot(box.axis[i], want));
+      if (score > best + 1e-4f) {
+        best = score;
+        pick = i;
+      }
+    }
+  }
+  const float3 axis = has_parent ? flipped_towards(box.axis[pick], away) : upward(box.axis[pick]);
+  const float half = 0.5f * box.extent[pick];
+  const bool cube = box.extent.x < CUBE_RATIO * std::max(box.extent.z, 1e-9f);
+  if (!has_parent && cube) {
+    fit.head = box.centre;
+    fit.tail = box.centre + axis * half;
+  }
+  else {
+    fit.head = box.centre - axis * half;
+    fit.tail = box.centre + axis * half;
+  }
+  fit.roll = box.axis[pick == 0 ? 1 : 0];
+  return fit;
+}
+
+/**
+ * BFA - pieces and presets (#7373): the part that carries the others in a group of touching parts.
+ * The big central part (largest oriented box), unless the part that stands on the ground (the rule
+ * of the earlier rounds) is nearly as big (#GROUND_ROOT_SHARE of it): a lamp's base, a pedestal.
+ */
+constexpr float GROUND_ROOT_SHARE = 0.6f;
+
+static int choose_group_root(
+    Span<int> comp, Span<float> zlow, Span<float> vol, Span<Vector<int>> adj, const float diag)
+{
+  float zl = std::numeric_limits<float>::max();
+  for (const int l : comp) {
+    zl = std::min(zl, zlow[l]);
+  }
+  int ground = -1;
+  for (const int l : comp) {
+    if (zlow[l] > zl + 0.01f * diag) {
+      continue;
+    }
+    if (ground < 0 || adj[l].size() > adj[ground].size() ||
+        (adj[l].size() == adj[ground].size() && vol[l] > vol[ground]))
+    {
+      ground = l;
+    }
+  }
+  int largest = comp[0];
+  for (const int l : comp) {
+    if (vol[l] > vol[largest]) {
+      largest = l;
+    }
+  }
+  return vol[ground] >= GROUND_ROOT_SHARE * vol[largest] ? ground : largest;
+}
+
+/**
+ * BFA - pieces and presets (#7373): the tree a person would build, from the large parts to the
+ * small ones. Starting at the root, the largest part that touches the tree is added next and hangs
+ * on the largest part of the tree it touches: the head carries the eyes, ears and snout side by
+ * side (an eye never hangs on an ear), the body carries the head and the legs, the seat carries
+ * the legs and the back. A part that touches only a small part hangs on that one. Parts of equal
+ * size (a pair of eyes, four legs) touch the same parts and so get the same parent.
+ */
+static void attach_parts(Span<int> comp,
+                         const int root,
+                         Span<float> vol,
+                         Span<Vector<int>> adj,
+                         Vector<int> &r_order,
+                         MutableSpan<int> r_parent)
+{
+  Vector<int> pending;
+  for (const int l : comp) {
+    if (l != root) {
+      pending.append(l);
+    }
+  }
+  std::stable_sort(
+      pending.begin(), pending.end(), [&](const int a, const int b) { return vol[a] > vol[b]; });
+  Vector<bool> in_tree(vol.size(), false);
+  in_tree[root] = true;
+  r_order = {root};
+  while (!pending.is_empty()) {
+    int at = -1, parent = -1;
+    for (const int i : pending.index_range()) {
+      for (const int u : adj[pending[i]]) {
+        if (in_tree[u] && (parent < 0 || vol[u] > vol[parent])) {
+          parent = u;
+        }
+      }
+      if (parent >= 0) {
+        at = i;
+        break;
+      }
+    }
+    if (at < 0) {
+      break;
+    }
+    r_parent[pending[at]] = parent;
+    in_tree[pending[at]] = true;
+    r_order.append(pending[at]);
+    pending.remove(at);
+  }
+}
+
 AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const float diag)
 {
   AssemblyRig rig;
@@ -1062,6 +1226,20 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
     const float3 s = math::max(hi - lo, float3(1e-9f));
     vol[l] = s.x * s.y * s.z;
   }
+  /* BFA - pieces and presets (#7373): the oriented box of every part gives its bone and its size
+   * (the box of the world axes is much larger for a turned part). */
+  Vector<Vector<int>> shell_tris(nl);
+  for (const int f : mesh.tris.index_range()) {
+    const int i = li(as.face_label[f]);
+    if (i < nl) {
+      shell_tris[i].append(f);
+    }
+  }
+  Vector<OrientedBox> boxes(nl);
+  for (const int l : IndexRange(nl)) {
+    boxes[l] = fit_oriented_box(mesh, shell_tris[l]);
+    vol[l] = boxes[l].volume();
+  }
   Vector<Vector<int>> adj(nl);
   for (const int2 &p : as.touch) {
     const int a = li(p.x), b = li(p.y);
@@ -1102,84 +1280,25 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
   }
   Vector<int> bone_of(nl, -1);
   for (const Vector<int> &comp : comps) {
-    /* Root: the part that stands on the ground; several: the hub that carries them. */
-    float zl = std::numeric_limits<float>::max();
-    for (const int l : comp) {
-      zl = std::min(zl, zlow[l]);
-    }
-    Vector<int> lows;
-    for (const int l : comp) {
-      if (zlow[l] <= zl + 0.01f * diag) {
-        lows.append(l);
-      }
-    }
-    int root = lows[0];
-    if (lows.size() > 1) {
-      for (const int l : comp) {
-        if (adj[l].size() > adj[root].size() ||
-            (adj[l].size() == adj[root].size() && vol[l] > vol[root]))
-        {
-          root = l;
-        }
-      }
-    }
-    Vector<int> order = {root};
+    const int root = choose_group_root(comp, zlow, vol, adj, diag);
+    Vector<int> order;
     Vector<int> parent_of(nl, -1);
-    Vector<bool> seen(nl, false);
-    seen[root] = true;
-    for (int i = 0; i < order.size(); i++) {
-      const int u = order[i];
-      Vector<int> next(adj[u].as_span());
-      std::stable_sort(
-          next.begin(), next.end(), [&](const int a, const int b) { return vol[a] > vol[b]; });
-      for (const int v : next) {
-        if (!seen[v]) {
-          seen[v] = true;
-          parent_of[v] = u;
-          order.append(v);
-        }
-      }
-    }
+    attach_parts(comp, root, vol, adj, order, parent_of);
     for (const int l : order) {
       const Span<float3> X = pos[l];
       const int p = parent_of[l];
-      float3 head, direction;
-      float ext;
-      if (p < 0) {
-        head = float3(cen[l].x, cen[l].y, zlow[l]);
-        float top = -1e30f;
-        for (const float3 &x : X) {
-          top = std::max(top, x.z);
-        }
-        direction = float3(0, 0, 1);
-        ext = top - zlow[l];
-      }
-      else {
-        head = contact_point(pos[p], X, diag);
-        float3 d = cen[l] - head;
-        /* The contact is at the middle of the part: use its longest axis, pointing away from the
-         * parent. */
-        if (math::length(d) < 0.02f * diag) {
-          double m[3][3] = {};
-          for (const float3 &x : X) {
-            const double3 q = double3(x) - double3(cen[l]);
-            for (int i = 0; i < 3; i++) {
-              for (int j = 0; j < 3; j++) {
-                m[i][j] += q[i] * q[j];
-              }
-            }
-          }
-          d = float3(principal_axis(m));
-          if (math::dot(d, cen[l] - cen[p]) < 0.0f) {
-            d = -d;
-          }
-        }
-        direction = d / std::max(math::length(d), 1e-12f);
-        ext = 0.0f;
-        for (const float3 &x : X) {
-          ext = std::max(ext, math::dot(x - head, direction));
+      float3 away(0, 0, 1);
+      if (p >= 0) {
+        const float3 contact = contact_point(pos[p], X, diag);
+        away = boxes[l].centre - contact;
+        if (math::length(away) < AWAY_MIN_SHARE * boxes[l].extent.x) {
+          away = boxes[l].centre - boxes[p].centre;
         }
       }
+      const BoneFit fit = fit_piece_bone(boxes[l], away, p >= 0);
+      const float3 head = fit.head;
+      const float3 direction = math::normalize(fit.tail - fit.head);
+      float ext = math::distance(fit.tail, fit.head);
       ext = std::max(ext, 0.03f * diag);
       const float3 tail = head + direction * ext;
       double sq = 0.0;
@@ -1197,6 +1316,7 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
       bone.radius = rad;
       bone.parent = p >= 0 ? bone_of[p] : (multi ? 0 : -1);
       bone.shell = labels[l];
+      bone.roll = fit.roll;
       rig.bones.append(bone);
     }
   }

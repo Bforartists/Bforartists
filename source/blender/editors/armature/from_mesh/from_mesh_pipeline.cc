@@ -585,6 +585,7 @@ static RigResult analyse_once(const AnalysisInput &in,
         b.tail = pb.tail;
         b.radius_head = b.radius_tail = b.weight_radius_head = pb.radius;
         b.parent = pb.parent;
+        b.roll_axis = pb.roll;
         b.connect = false;
         b.joint_head = 2 * i;
         b.joint_tail = 2 * i + 1;

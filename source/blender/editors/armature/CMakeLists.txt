@@ -44,6 +44,9 @@ set(SRC
   from_mesh/from_mesh_graph.cc
   from_mesh/from_mesh_intern.hh
   from_mesh/from_mesh_limbs.cc
+  # BFA - separate pieces (#7373): the oriented box of a part, so its bone follows the part.
+  from_mesh/from_mesh_obb.cc
+  from_mesh/from_mesh_obb.hh
   # BFA - smart parts (#7373): hands, feet and knees recognized and built from templates.
   from_mesh/from_mesh_parts.cc
   from_mesh/from_mesh_parts.hh
