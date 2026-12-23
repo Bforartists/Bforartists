@@ -307,8 +307,11 @@ void place_heads(const PartsContext &ctx,
   for (const int k : IndexRange(count)) {
     const BoneSpec &b = pb.bones[k];
     const bool part = k < pb.part.size() && pb.part[k] == 1;
-    const bool arm = base_name(b).starts_with("shoulder") || role_of(k) == "leg" ||
-                     (role_of(k) == "arm" && !above(k, head.neck_base.z + slack));
+    /* The arms are what hangs on a shoulder bone; in a T pose they are as high as the neck. */
+    bool arm = role_of(k) == "leg";
+    for (int up = k; up >= 0 && !arm; up = pb.bones[up].parent) {
+      arm = up == shoulders[0] || up == shoulders[1];
+    }
     if (part || pb.chain[k] < 0 || arm || base_name(b).starts_with("tail")) {
       continue;
     }
@@ -374,10 +377,11 @@ void place_heads(const PartsContext &ctx,
   if (old_end.z > head.neck_base.z && pb.bones[spine_end].head.z < head.neck_base.z - slack) {
     neck_base = head.neck_base;
     for (BoneSpec &b : pb.bones) {
-      if (b.joint_head == end_joint) {
+      /* The clavicles name that joint too but start beside it: only what sits on it moves. */
+      if (b.joint_head == end_joint && math::distance(b.head, old_end) < 1e-5f) {
         b.head = neck_base;
       }
-      if (b.joint_tail == end_joint) {
+      if (b.joint_tail == end_joint && math::distance(b.tail, old_end) < 1e-5f) {
         b.tail = neck_base;
       }
     }
