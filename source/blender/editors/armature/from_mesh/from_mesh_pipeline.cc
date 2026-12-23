@@ -569,8 +569,11 @@ static RigResult analyse_once(const AnalysisInput &in,
                                  opts.shape == Shape::Pieces,
                                  as,
                                  opts.shape == Shape::Auto ? in.patches_merged : 0);
+    /* The organic-body guard (a game model of touching shells is a body) holds here too: a
+     * low-poly character or animal with Weights Rigid keeps its limbs, knees and hands, a rig of
+     * six to twenty pieces could not be posed. */
     const bool rigid_parts = !found && opts.shape == Shape::Auto && opts.rigid_parts &&
-                             detect_assembly(mesh, diag, false, as, 0, true);
+                             detect_assembly(mesh, diag, false, as, in.patches_merged, true);
     if (found || rigid_parts) {
       R.pieces_for_rigid_weights = rigid_parts;
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);

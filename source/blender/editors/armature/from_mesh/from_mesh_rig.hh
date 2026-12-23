@@ -71,8 +71,9 @@ struct RigOptions {
   bool recognize_parts = true;
   /**
    * BFA - rigid parts (#7373): Weights is Rigid and Shape is Auto. A selection of several separate
-   * parts is then built as one bone per part (see #detect_assembly, forced), also where Auto would
-   * take it for a body. A single connected body keeps its normal rig.
+   * parts is then built as one bone per part (see #detect_assembly, `rigid_choice`), also where
+   * the parts are open or apart. A single connected body, a body with small parts and a game model
+   * of touching shells (a low-poly character or animal) keep their normal rig.
    */
   bool rigid_parts = false;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */

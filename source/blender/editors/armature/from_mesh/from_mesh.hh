@@ -592,8 +592,9 @@ struct AssemblyRig {
  * asked, only Auto asks). A model that lost many and whose parts are blocks, not sticks, is an
  * organic body made of a few touching shells and not an assembly (see the rule in the .cc).
  * BFA - `rigid_choice` (Weights Rigid with Shape Auto, #7373): two or more shells are enough, open
- * or apart; a body with small parts (one shell with most of the area, parts sunk into a core)
- * still is no assembly.
+ * or apart; a body with small parts (one shell with most of the area, parts sunk into a core) and
+ * a game model of touching shells (`patches_merged`, see the rule in the .cc) still are no
+ * assembly.
  */
 bool detect_assembly(const TriMeshRef &mesh,
                      float diagonal,

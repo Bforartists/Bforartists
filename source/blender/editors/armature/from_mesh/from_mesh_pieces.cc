@@ -998,8 +998,7 @@ bool detect_assembly(const TriMeshRef &mesh,
   as.groups = components(labels, as.touch);
   as.group = as.groups[0];
   /* BFA - rigid parts (#7373): with Weights on Rigid, any selection of two or more parts that is
-   * not a body with details (the two guards above) is an assembly, also when the parts are open or
-   * do not touch. */
+   * not a body (the guards above) is an assembly, also when the parts are open or do not touch. */
   if (forced || rigid_choice) {
     return true;
   }
