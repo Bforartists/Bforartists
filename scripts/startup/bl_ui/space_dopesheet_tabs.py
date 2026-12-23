@@ -12,11 +12,12 @@
 # Left out on purpose, to keep the Tool Shelf to the common operators:
 #   - the Select menu: BFA Tool Shelves do not carry selection operators.
 #   - Key > Insert Keyframes: the keyframe buttons in the footer of the animation editors do that.
+#   - Channel > Channel Settings (protect, mute): the toggles in the channel list do that.
 #
 # Sources of the menus:
 #   Marker  - marker_menu_generic (space_time.py), NLA_MT_marker_select (space_nla.py), DOPESHEET_MT_marker
 #   Channel - DOPESHEET_MT_channel, DOPESHEET_MT_channel_extrapolation, DOPESHEET_MT_gpencil_channel,
-#             GRAPH_MT_channel_settings_toggle, GRAPH_MT_channel_move (space_graph.py)
+#             GRAPH_MT_channel_move (space_graph.py)
 #   Key     - DOPESHEET_MT_key, DOPESHEET_MT_key_transform, DOPESHEET_MT_key_snap
 #   Action  - DOPESHEET_MT_action
 #
@@ -229,31 +230,6 @@ class DOPESHEET_PT_channeltab_group(DopesheetChannelPanel):
             CHANNELS,
             OperatorEntry("anim.channels_group", text="Group Channels", icon="NEW_GROUP"),
             OperatorEntry("anim.channels_ungroup", icon="REMOVE_FROM_ALL_GROUPS"),
-        )
-        draw_entries(self.layout, context, entries)
-
-
-class DOPESHEET_PT_channeltab_settings(DopesheetChannelCommonPanel):
-    bl_label = "Channel Settings"
-
-    def draw(self, context):
-        # GRAPH_MT_channel_settings_toggle calls anim.channels_setting_disable for the two "Enable"
-        # entries too. Here they enable, the Graph Editor menu is fixed separately.
-        entries = (
-            CHANNELS,
-            OperatorEntry("anim.channels_setting_toggle", text="Toggle Protect", icon="LOCKED",
-                          props={'type': 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_toggle", text="Toggle Mute", icon="MUTE_IPO_ON",
-                          props={'type': 'MUTE'}),
-            Separator,
-            OperatorEntry("anim.channels_setting_enable", text="Enable Protect", icon="LOCKED",
-                          props={'type': 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_disable", text="Disable Protect", icon="UNLOCKED",
-                          props={'type': 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_enable", text="Enable Mute", icon="MUTE_IPO_OFF",
-                          props={'type': 'MUTE'}),
-            OperatorEntry("anim.channels_setting_disable", text="Disable Mute", icon="MUTE_IPO_ON",
-                          props={'type': 'MUTE'}),
         )
         draw_entries(self.layout, context, entries)
 
@@ -520,7 +496,6 @@ classes = (
     DOPESHEET_PT_markertab_jump,
     DOPESHEET_PT_markertab_pose_markers,
     DOPESHEET_PT_channeltab_group,
-    DOPESHEET_PT_channeltab_settings,
     DOPESHEET_PT_channeltab_extrapolation,
     DOPESHEET_PT_channeltab_expand,
     DOPESHEET_PT_channeltab_move,

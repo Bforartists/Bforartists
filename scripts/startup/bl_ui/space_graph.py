@@ -550,7 +550,6 @@ class GRAPH_MT_channel(Menu):
         layout.operator("anim.channels_delete", icon="DELETE")
 
 
-# BFA - Also shown as Tool Shelf panels of the Dope Sheet, update space_dopesheet_tabs.py with it (#7189).
 class GRAPH_MT_channel_settings_toggle(Menu):
     bl_label = "Channel Settings"
 
