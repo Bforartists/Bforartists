@@ -9,6 +9,10 @@
  * `skeleton_voxel.py` (round 3 of the Python prototype), called with `bridge = 0` as the tool
  * does.
  *
+ * BFA - large to small Blob (#7373): the thinned line no longer makes the bones of a Blob (that is
+ * `from_mesh_blob.cc`), its ends only tell Auto how branched a shape is. The inside test below
+ * (#inside_voxel_keys) is used by both.
+ *
  * Steps (timed apart in the result):
  * - size: voxel size h from the measured thickness (inward rays from surface samples, 1st
  *   percentile / thin_div), raised if the mesh volume would need more than `budget` voxels.
@@ -1187,6 +1191,22 @@ static double voxel_size_for(const double thin,
 /** \} */
 
 }  // namespace
+
+Vector<int64_t> inside_voxel_keys(const TriMeshRef &mesh,
+                                  const double3 &origin,
+                                  const double h,
+                                  const int3 &dims)
+{
+  Vector<double3> V(mesh.positions.size());
+  for (const int i : mesh.positions.index_range()) {
+    V[i] = double3(mesh.positions[i]);
+  }
+  Vector<int3> T(mesh.tris);
+  cap_holes(V, T);
+  const ShellInfo shells = shell_info(V.size(), T);
+  const int64_t size[3] = {dims.x, dims.y, dims.z};
+  return fill_inside(V, T, shells, origin, h, size);
+}
 
 VoxelPlan plan_voxel_grid(const TriMeshRef &mesh, const VoxelSettings &settings)
 {

@@ -63,6 +63,9 @@ constexpr float W_GATHER = 0.01f;
 
 /** Auto decides the method at this Detail (the operator's default). */
 constexpr float AUTO_PICK_DETAIL = 0.6f;
+/** BFA - large to small Blob (#7373): a leaf chain shorter than this many of its mean radii is a
+ * stub. */
+constexpr float BLOB_MIN_LENGTH = 1.0f;
 /** More ends than this in the contraction graph: not a blob, voxel thinning is not run. */
 constexpr int VOXEL_MAX_ENDS = 12;
 /** Auto takes voxel thinning when it finds at most this many (or the share) more ends. */
@@ -202,6 +205,8 @@ struct CentreChoice {
   std::string method;
   float voxel_size = 0.0f;
   bool finished = true;
+  /** BFA - large to small Blob (#7373): Blob was wanted, the shape is too thin for it. */
+  bool thin = false;
   /** What the Auto pick looked at (reported in the result info; -1 = not run). */
   int ends_limbs = -1;
   int ends_voxel = -1;
@@ -267,6 +272,51 @@ static int count_ends_raw_joined(const CentreLine &line)
   return g.ends();
 }
 
+/**
+ * BFA - large to small Blob (#7373): the centre line of the method Blob (chosen, or picked by
+ * Auto). A plate is not a blob: it gets the contraction line of Limbs and Sheets.
+ */
+static CentreChoice blob_stage(const TriMeshRef &mesh,
+                               const float detail,
+                               const int variation,
+                               const float3 &turn_axis,
+                               const SharedWork *shared,
+                               ProgressFn progress)
+{
+  CentreChoice out;
+  out.method = "BLOB";
+  const VariationParams vp = variation_params(variation);
+  BlobSettings bs;
+  bs.detail = detail;
+  if (variation > 0) {
+    bs.variation = variation;
+    bs.turn_angle = vp.turn;
+    bs.turn_axis = turn_axis;
+  }
+  if (shared != nullptr && shared->plane.has_value()) {
+    bs.mirrored = true;
+    bs.mirror_normal = shared->plane->normal;
+    bs.mirror_d = shared->plane->d;
+  }
+  out.line = blob_centre_line(mesh, bs, out.thin, progress);
+  if (out.thin) {
+    ContractSettings cs;
+    cs.detail = std::max(detail, AUTO_PICK_DETAIL);
+    if (variation > 0) {
+      cs.growth_factor = vp.growth_factor;
+    }
+    out.method = "LIMBS";
+    out.line = contract_centre_line(mesh, cs, progress);
+  }
+  out.finished = out.line.finished;
+  for (const NamedValue &v : out.line.info) {
+    if (std::string(v.name) == "voxel_size") {
+      out.voxel_size = float(v.value);
+    }
+  }
+  return out;
+}
+
 static CentreChoice centre_line_stage(const TriMeshRef &mesh,
                                       const Shape shape,
                                       float detail,
@@ -276,8 +326,12 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
                                       SharedWork *shared,
                                       ProgressFn progress)
 {
+  if (shape == Shape::Blob) {
+    return blob_stage(mesh, detail, variation, turn_axis, shared, progress);
+  }
   /* The methods never prune harder than the default (0.6); Detail below it removes limbs by
-   * their size afterwards (chains). */
+   * their size afterwards (chains). BFA - large to small Blob has sizes of its own for Low. */
+  const float wanted_detail = detail;
   detail = std::max(detail, AUTO_PICK_DETAIL);
   if (shape == Shape::Auto && std::abs(detail - AUTO_PICK_DETAIL) > 1e-6f) {
     const ScaledProgress first{progress, 0.0f, 0.5f};
@@ -289,7 +343,7 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
     const ScaledProgress second{progress, 0.5f, 1.0f};
     return centre_line_stage(mesh,
                              pick.method == "BLOB" ? Shape::Blob : Shape::Limbs,
-                             detail,
+                             pick.method == "BLOB" ? wanted_detail : detail,
                              false,
                              variation,
                              turn_axis,
@@ -313,8 +367,8 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
       return out;
     }
   }
-  std::string pick = shape == Shape::Blob ? "BLOB" : "LIMBS";
-  bool run_voxel = shape == Shape::Blob;
+  std::string pick = "LIMBS";
+  bool run_voxel = false;
   int ends_limbs = 0;
   if (is_auto) {
     ends_limbs = count_ends_raw_joined(contraction);
@@ -346,9 +400,10 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
       out.finished = false;
       return out;
     }
+    float voxel_size = 0.0f;
     for (const NamedValue &v : voxel.info) {
       if (std::string(v.name) == "voxel_size") {
-        out.voxel_size = float(v.value);
+        voxel_size = float(v.value);
       }
       /* Not remembered from the default centre line (number 0): a Variation call makes it only
        * when the default is not in the cache yet, so the candidates would start on another grid
@@ -357,35 +412,39 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
       if (std::string(v.name) == "sheet_coarsened" && v.value > 0.0 && shared != nullptr &&
           variation > 0)
       {
-        shared->voxel_min_size = out.voxel_size;
+        shared->voxel_min_size = voxel_size;
       }
     }
-    if (is_auto) {
-      const int ends_voxel = count_ends_raw_joined(voxel);
-      out.ends_voxel = ends_voxel;
-      const float lim = float(ends_limbs) +
-                        std::max<float>(AUTO_END_WINDOW, AUTO_END_SHARE * float(ends_limbs));
-      /* On an OPEN mesh contraction makes fans of ends at the open rims, so "voxel thinning must
-       * find at least as many ends" is dropped there. */
-      const float low = open_mesh ? 0.0f : float(ends_limbs);
-      pick = (low <= float(ends_voxel) && float(ends_voxel) <= lim) ? "BLOB" : "LIMBS";
-      if (vp.second) {
-        pick = pick == "BLOB" ? "LIMBS" : "BLOB";
-      }
-      /* BFA - a voxel centre line without an edge is no centre line (a small convex shape that
-       * thins down to nothing: a boot, a star, a chair of 200 triangles). On an open mesh the
-       * "at least as many ends" test is off, and 0 ends passed it, so the empty line was picked
-       * and the tool refused. The contraction line is used then. */
-      if (voxel.edges.is_empty()) {
-        pick = "LIMBS";
-      }
+    const int ends_voxel = count_ends_raw_joined(voxel);
+    out.ends_voxel = ends_voxel;
+    const float lim = float(ends_limbs) +
+                      std::max<float>(AUTO_END_WINDOW, AUTO_END_SHARE * float(ends_limbs));
+    /* On an OPEN mesh contraction makes fans of ends at the open rims, so "voxel thinning must
+     * find at least as many ends" is dropped there. */
+    const float low = open_mesh ? 0.0f : float(ends_limbs);
+    pick = (low <= float(ends_voxel) && float(ends_voxel) <= lim) ? "BLOB" : "LIMBS";
+    if (vp.second) {
+      pick = pick == "BLOB" ? "LIMBS" : "BLOB";
     }
-    else {
-      pick = "BLOB";
+    /* BFA - a voxel centre line without an edge is no centre line (a small convex shape that
+     * thins down to nothing: a boot, a star, a chair of 200 triangles). On an open mesh the
+     * "at least as many ends" test is off, and 0 ends passed it, so the empty line was picked
+     * and the tool refused. The contraction line is used then. */
+    if (voxel.edges.is_empty()) {
+      pick = "LIMBS";
     }
   }
+  /* BFA - large to small Blob (#7373): the thinning only decides for Auto, a picked Blob builds
+   * its own centre line. */
+  if (pick == "BLOB") {
+    CentreChoice blob = blob_stage(
+        mesh, wanted_detail, variation, turn_axis, shared, ScaledProgress{progress, 0.8f, 1.0f});
+    blob.ends_limbs = out.ends_limbs;
+    blob.ends_voxel = out.ends_voxel;
+    return blob;
+  }
   out.method = pick;
-  out.line = pick == "BLOB" ? std::move(voxel) : std::move(contraction);
+  out.line = std::move(contraction);
   return out;
 }
 
@@ -511,6 +570,108 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&in.local_x, sizeof(in.local_x));
   mix(&in.object_origin, sizeof(in.object_origin));
   return h;
+}
+
+/**
+ * BFA - one bone along the longest direction of the shape (the axis of most spread of the
+ * vertices), the rig of last resort for a closed ordinary mesh that has no centre line (a small
+ * convex shape) or whose blob is one point. The head is the lower end. A compact shape (a cube, a
+ * bean) has no longest direction: the bone stands upright. With a mirror plane it lies on it.
+ * Empty when all vertices lie on one point.
+ */
+static RigResult single_bone_rig(const AnalysisInput &in, const std::optional<MirrorPlane> &plane)
+{
+  RigResult R;
+  R.method = "SINGLE";
+  R.symmetry_status = SymmetryStatus::Plain;
+  const Span<float3> V = in.mesh.positions;
+  if (V.is_empty()) {
+    return R;
+  }
+  double3 mean(0.0);
+  for (const float3 &p : V) {
+    mean += double3(p);
+  }
+  mean /= double(V.size());
+  double cov[3][3] = {};
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        cov[i][j] += d[i] * d[j];
+      }
+    }
+  }
+  /* Power iteration for the axis of most spread; a start that is not an axis of symmetry. */
+  double3 axis(0.577, 0.5771, 0.5769);
+  for (int it = 0; it < 64; it++) {
+    double3 next(0.0);
+    for (int i = 0; i < 3; i++) {
+      next[i] = cov[i][0] * axis[0] + cov[i][1] * axis[1] + cov[i][2] * axis[2];
+    }
+    const double len = math::length(next);
+    if (len < 1e-30) {
+      break;
+    }
+    axis = next / len;
+  }
+  /* BFA - large to small Blob (#7373): the spread along the axis against the spread across it. A
+   * shape less than 1.3 times as long as it is wide has no axis of its own. */
+  if (plane.has_value()) {
+    const double3 normal = double3(plane->normal);
+    axis -= normal * math::dot(axis, normal);
+  }
+  double along = 0.0, across = 0.0;
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    const double t = math::dot(d, axis);
+    along += t * t;
+    across += math::length_squared(d - axis * t);
+  }
+  if (math::length(axis) < 0.5 || along < 1.69 * 0.5 * across) {
+    axis = double3(0.0, 0.0, 1.0);
+  }
+  else {
+    axis = math::normalize(axis);
+  }
+  if (plane.has_value()) {
+    const double3 normal = double3(plane->normal);
+    mean -= normal * (math::dot(mean, normal) - double(plane->d));
+    R.symmetry_status = SymmetryStatus::Symmetric;
+    R.symmetric = true;
+    R.plane_normal = plane->normal;
+    R.plane_d = plane->d;
+  }
+  if (axis.z < 0.0) {
+    axis = -axis;
+  }
+  double lo = 1e300, hi = -1e300, radius = 0.0;
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    const double t = math::dot(d, axis);
+    lo = std::min(lo, t);
+    hi = std::max(hi, t);
+    radius += math::length(d - axis * t);
+  }
+  radius /= double(V.size());
+  if (!(hi - lo > 1e-9)) {
+    return R;
+  }
+  BoneSpec b;
+  /* BFA - not "root": the root bone of every rig is a handle of its own (#ensure_root_bone), this
+   * one carries the shape. */
+  b.name = "body";
+  b.head = float3(mean + axis * lo);
+  b.tail = float3(mean + axis * hi);
+  b.radius_head = b.radius_tail = b.weight_radius_head = float(radius);
+  b.parent = -1;
+  b.connect = false;
+  b.group = BoneGroup::Main;
+  b.joint_head = 0;
+  b.joint_tail = 1;
+  R.bones.append(std::move(b));
+  R.chains = 1;
+  return R;
 }
 
 /**
@@ -668,6 +829,15 @@ static RigResult analyse_once(const AnalysisInput &in,
     return R;
   }
   R.method = cc.method;
+  R.blob_thin = cc.thin;
+  /* BFA - large to small Blob (#7373): a compact blob is one point, which makes one bone. */
+  if (cc.method == "BLOB" && cc.line.positions.size() == 1) {
+    RigResult lone = single_bone_rig(in, plane);
+    if (!lone.bones.is_empty()) {
+      lone.method = "BLOB";
+      return lone;
+    }
+  }
   R.timing.append({"centre_line", now_seconds() - t0});
   R.info.append({"ends_limbs", double(cc.ends_limbs)});
   R.info.append({"ends_voxel", double(cc.ends_voxel)});
@@ -889,6 +1059,12 @@ static RigResult analyse_once(const AnalysisInput &in,
     /* Leaf chains shorter than (0.8 + 2.5 x (1 - max(detail, 0.6))) x their mean radius are stubs;
      * Detail below 0.6 prunes by limb size instead (chains). */
     cp.min_len = 2.5f * (1.0f - std::max(opts.detail, AUTO_PICK_DETAIL)) + 0.8f;
+    /* BFA - large to small Blob (#7373): its features already stick out clearly, only a chain
+     * shorter than its own radius is a stub (a knot, a bump). */
+    cp.blob = cc.method == "BLOB";
+    if (cp.blob) {
+      cp.min_len = BLOB_MIN_LENGTH;
+    }
     cp.floor_len = 0.03f * diag;
     cp.size = diag;
     cp.detail = opts.detail;
@@ -1582,79 +1758,6 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
 }
 
 /**
- * BFA - one bone along the longest direction of the shape (the axis of most spread of the
- * vertices), the rig of last resort for a closed ordinary mesh that has no centre line (a small
- * convex shape). The head is the lower end. Empty when all vertices lie on one point.
- */
-static RigResult single_bone_rig(const AnalysisInput &in)
-{
-  RigResult R;
-  R.method = "SINGLE";
-  R.symmetry_status = SymmetryStatus::Plain;
-  const Span<float3> V = in.mesh.positions;
-  if (V.is_empty()) {
-    return R;
-  }
-  double3 mean(0.0);
-  for (const float3 &p : V) {
-    mean += double3(p);
-  }
-  mean /= double(V.size());
-  double cov[3][3] = {};
-  for (const float3 &p : V) {
-    const double3 d = double3(p) - mean;
-    for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) {
-        cov[i][j] += d[i] * d[j];
-      }
-    }
-  }
-  /* Power iteration for the axis of most spread; a start that is not an axis of symmetry. */
-  double3 axis(0.577, 0.5771, 0.5769);
-  for (int it = 0; it < 64; it++) {
-    double3 next(0.0);
-    for (int i = 0; i < 3; i++) {
-      next[i] = cov[i][0] * axis[0] + cov[i][1] * axis[1] + cov[i][2] * axis[2];
-    }
-    const double len = math::length(next);
-    if (len < 1e-30) {
-      break;
-    }
-    axis = next / len;
-  }
-  if (axis.z < 0.0) {
-    axis = -axis;
-  }
-  double lo = 1e300, hi = -1e300, radius = 0.0;
-  for (const float3 &p : V) {
-    const double3 d = double3(p) - mean;
-    const double t = math::dot(d, axis);
-    lo = std::min(lo, t);
-    hi = std::max(hi, t);
-    radius += math::length(d - axis * t);
-  }
-  radius /= double(V.size());
-  if (!(hi - lo > 1e-9)) {
-    return R;
-  }
-  BoneSpec b;
-  /* BFA - not "root": the root bone of every rig is a handle of its own (#ensure_root_bone), this
-   * one carries the shape. */
-  b.name = "body";
-  b.head = float3(mean + axis * lo);
-  b.tail = float3(mean + axis * hi);
-  b.radius_head = b.radius_tail = b.weight_radius_head = float(radius);
-  b.parent = -1;
-  b.connect = false;
-  b.group = BoneGroup::Main;
-  b.joint_head = 0;
-  b.joint_tail = 1;
-  R.bones.append(std::move(b));
-  R.chains = 1;
-  return R;
-}
-
-/**
  * BFA - what is done when the chosen method ends without a bone, in this order: the other centre
  * line method, one bone per separate piece, one bone along the longest direction. The result
  * says which one made the rig (`fallback`), the operator tells the user. Meshes with usable
@@ -1687,7 +1790,7 @@ static RigResult analyse_rig_fallback(const AnalysisInput &in,
       return R;
     }
   }
-  RigResult R = single_bone_rig(in);
+  RigResult R = single_bone_rig(in, std::nullopt);
   if (!R.bones.is_empty()) {
     R.fallback = FallbackKind::SingleBone;
   }

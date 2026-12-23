@@ -1,0 +1,821 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7373): the centre line of blobby shapes, from large to small.
+ *
+ * Voxel thinning keeps every facet corner of a low-poly mesh as a branch and turns a small hollow
+ * into a net (hundreds of bones on a fox head). This works like a person rigs a blob instead:
+ *
+ * - Solid: the voxels inside any shell, enclosed hollows filled, on a grid of a fixed number of
+ *   cells along the longest side. `D` is the distance of a voxel to the outside.
+ * - A level of a region (the whole solid first): the core is what balls of radius `alpha * max D`
+ *   can reach. What is left over is a feature when it reaches far enough beyond the core and
+ *   sticks out of it (an ear, a finger, a snout, a second ball). Box corners and edges reach only
+ *   0.73 and 0.41 ball radii past the core, a ruff or the cut of a neck lies around it.
+ * - A compact core is one point (a cube, a bean, a round skull), a long one gets a chain along its
+ *   main axis. A compact feature is a level of its own, a long one gets a chain along its middle.
+ * - The pieces are joined by the cheapest segments that stay inside.
+ *
+ * Where the joints go along a chain is decided in from_mesh_chains.cc (at the narrowings).
+ *
+ * Invariants:
+ * - The grid is laid out on the box of the mesh in the frame of the mirror plane, so a moved,
+ *   turned or scaled object gives the same line. On a symmetric shape the plane is a voxel face
+ * and the solid is made symmetric.
+ * - Nothing depends on the number of threads: parallel loops write their own lines only.
+ */
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <functional>
+#include <limits>
+#include <queue>
+
+#include "BLI_disjoint_set.hh"
+#include "BLI_math_vector.hh"
+
+#include "from_mesh_intern.hh"
+#include "from_mesh_rig.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+namespace {
+
+/** Radius of the core balls, a share of the largest radius of the region. The same for every
+ * Detail: the cores and what is left over are then the same, and a higher Detail only accepts more
+ * features (with a core that changed with Detail the bone count went up and down). */
+constexpr float CORE_BALL = 0.5f;
+
+/** The settings of a level at Detail Low, Medium and High. */
+struct LevelRules {
+  /** Radius of the core balls (#CORE_BALL, changed by a Variation). */
+  float alpha;
+  /** A feature reaches this many core ball radii beyond the core ... */
+  float beta;
+  /** ... this share of the largest radius of the whole shape ... */
+  float gamma;
+  /** ... and this share of the box diagonal (thin tubes: every bump of a balloon animal's paws
+   * reaches far in radii). */
+  float reach;
+  /** A compact feature thinner than this share of the largest radius is not looked into. */
+  float floor;
+};
+constexpr LevelRules RULES_LOW = {CORE_BALL, 1.4f, 0.5f, 0.08f, 0.15f};
+constexpr LevelRules RULES_MEDIUM = {CORE_BALL, 1.0f, 0.3f, 0.05f, 0.08f};
+constexpr LevelRules RULES_HIGH = {CORE_BALL, 0.7f, 0.18f, 0.03f, 0.05f};
+
+/** Cells along the longest side of the box. One number for every Detail: with a grid that changed
+ * with Detail the bone count did not fall with Detail. */
+constexpr int CELLS = 64;
+/** Empty cells around the solid. */
+constexpr int PAD = 3;
+/** A feature sticks out: its reach is at least this share of the width of its foot. */
+constexpr float STICK_OUT = 0.6f;
+/** Distance of the nodes of a chain, in local radii: close enough to see the neck between two
+ * balls, the joints are placed there (from_mesh_chains.cc). */
+constexpr float NODE_SPACING = 0.5f;
+/** A core not longer than this many of its largest diameters is one point. */
+constexpr float BALL_EXTENT = 1.6f;
+/** A feature shorter than this many of its largest radii is compact. */
+constexpr float COMPACT_LENGTH = 2.5f;
+constexpr int DEPTH_MAX = 3;
+/** A shape whose largest radius is below this share of the box diagonal is a plate, not a blob. */
+constexpr float THIN_SHAPE = 0.05f;
+/** Share of a joining segment that must lie inside the solid. */
+constexpr float JOIN_INSIDE = 0.9f;
+/** Change of `alpha` by a Variation number. */
+constexpr float ALPHA_VARIATION = 0.1f;
+
+LevelRules level_rules(const float detail)
+{
+  const float t = std::clamp((detail - 0.3f) / 0.3f, 0.0f, 2.0f);
+  const LevelRules &a = t < 1.0f ? RULES_LOW : RULES_MEDIUM;
+  const LevelRules &b = t < 1.0f ? RULES_MEDIUM : RULES_HIGH;
+  const float f = t < 1.0f ? t : t - 1.0f;
+  return {CORE_BALL,
+          math::interpolate(a.beta, b.beta, f),
+          math::interpolate(a.gamma, b.gamma, f),
+          math::interpolate(a.reach, b.reach, f),
+          math::interpolate(a.floor, b.floor, f)};
+}
+
+using Mask = Vector<uint8_t>;
+
+/** Dense voxel grid with at least #PAD empty cells on every side. */
+struct Grid {
+  int3 dims = int3(0);
+  double3 origin = double3(0.0);
+  double h = 1.0;
+
+  int64_t size() const
+  {
+    return int64_t(dims.x) * dims.y * dims.z;
+  }
+  int64_t index(const int3 &c) const
+  {
+    return (int64_t(c.x) * dims.y + c.y) * dims.z + c.z;
+  }
+  int3 cell(const int64_t i) const
+  {
+    return int3(int(i / (int64_t(dims.y) * dims.z)), int((i / dims.z) % dims.y), int(i % dims.z));
+  }
+  bool has(const int3 &c) const
+  {
+    return c.x >= 0 && c.y >= 0 && c.z >= 0 && c.x < dims.x && c.y < dims.y && c.z < dims.z;
+  }
+  float3 centre(const int64_t i) const
+  {
+    const int3 c = this->cell(i);
+    return float3((double3(c.x, c.y, c.z) + 0.5) * h + origin);
+  }
+  int3 cell_at(const float3 &p) const
+  {
+    const double3 q = (double3(p) - origin) / h;
+    return math::clamp(int3(int(std::floor(q.x)), int(std::floor(q.y)), int(std::floor(q.z))),
+                       int3(0),
+                       dims - int3(1));
+  }
+};
+
+/** Call `fn` with every one of the 26 (or 6) neighbours of cell `i` and the length of the step. */
+template<typename Fn>
+void for_neighbours(const Grid &grid, const int64_t i, const bool faces_only, const Fn &fn)
+{
+  const int3 c = grid.cell(i);
+  for (int x = -1; x <= 1; x++) {
+    for (int y = -1; y <= 1; y++) {
+      for (int z = -1; z <= 1; z++) {
+        const int steps = std::abs(x) + std::abs(y) + std::abs(z);
+        const int3 n = c + int3(x, y, z);
+        if (steps == 0 || (faces_only && steps > 1) || !grid.has(n)) {
+          continue;
+        }
+        fn(grid.index(n), std::sqrt(float(steps)));
+      }
+    }
+  }
+}
+
+/**
+ * Exact distance, in cells, of every cell to the nearest cell of `source`: the lower envelope of
+ * parabolas, one pass per axis (Felzenszwalb and Huttenlocher).
+ */
+Vector<float> distance_to(const Grid &grid, const Mask &source)
+{
+  constexpr float FAR = 1e12f;
+  Vector<float> d(grid.size());
+  for (const int64_t i : d.index_range()) {
+    d[i] = source[i] ? 0.0f : FAR;
+  }
+  const int64_t strides[3] = {int64_t(grid.dims.y) * grid.dims.z, grid.dims.z, 1};
+  for (const int axis : {2, 1, 0}) {
+    const int n = grid.dims[axis];
+    const int u = axis == 0 ? 1 : 0;
+    const int v = axis == 2 ? 1 : 2;
+    const int64_t lines = int64_t(grid.dims[u]) * grid.dims[v];
+    threading::parallel_for(IndexRange(lines), 64, [&](const IndexRange range) {
+      Vector<float> f(n), z(n + 1);
+      Vector<int> at(n);
+      for (const int64_t line : range) {
+        const int64_t first = (line / grid.dims[v]) * strides[u] +
+                              (line % grid.dims[v]) * strides[v];
+        for (int q = 0; q < n; q++) {
+          f[q] = d[first + q * strides[axis]];
+        }
+        int k = 0;
+        at[0] = 0;
+        z[0] = -FAR;
+        z[1] = FAR;
+        for (int q = 1; q < n; q++) {
+          auto meet = [&](const int p) {
+            return ((f[q] + float(q * q)) - (f[p] + float(p * p))) / float(2 * (q - p));
+          };
+          float s = meet(at[k]);
+          while (k > 0 && s <= z[k]) {
+            k--;
+            s = meet(at[k]);
+          }
+          k++;
+          at[k] = q;
+          z[k] = s;
+          z[k + 1] = FAR;
+        }
+        k = 0;
+        for (int q = 0; q < n; q++) {
+          while (z[k + 1] < float(q)) {
+            k++;
+          }
+          d[first + q * strides[axis]] = float((q - at[k]) * (q - at[k])) + f[at[k]];
+        }
+      }
+    });
+  }
+  for (float &value : d) {
+    value = std::sqrt(value);
+  }
+  return d;
+}
+
+/** The 26-connected parts of a mask, each a list of cells, in the order of their first cell. */
+Vector<Vector<int64_t>> components(const Grid &grid, const Mask &mask)
+{
+  Vector<Vector<int64_t>> out;
+  Mask seen(grid.size(), 0);
+  for (const int64_t start : mask.index_range()) {
+    if (!mask[start] || seen[start]) {
+      continue;
+    }
+    seen[start] = 1;
+    Vector<int64_t> part = {start};
+    for (int64_t read = 0; read < part.size(); read++) {
+      for_neighbours(grid, part[read], false, [&](const int64_t n, const float /*step*/) {
+        if (mask[n] && !seen[n]) {
+          seen[n] = 1;
+          part.append(n);
+        }
+      });
+    }
+    std::sort(part.begin(), part.end());
+    out.append(std::move(part));
+  }
+  return out;
+}
+
+/** Shortest paths inside a mask from the source cells. */
+struct Paths {
+  Vector<float> distance;
+  Vector<int64_t> from;
+
+  /** The cells from a source to `end`. */
+  Vector<int64_t> to(int64_t end) const
+  {
+    Vector<int64_t> out = {end};
+    while (from[end] >= 0) {
+      end = from[end];
+      out.append(end);
+    }
+    std::reverse(out.begin(), out.end());
+    return out;
+  }
+  /** The cell of `cells` farthest from the sources. */
+  int64_t farthest(Span<int64_t> cells) const
+  {
+    int64_t best = cells[0];
+    float value = -1.0f;
+    for (const int64_t i : cells) {
+      if (distance[i] < std::numeric_limits<float>::max() && distance[i] > value) {
+        best = i;
+        value = distance[i];
+      }
+    }
+    return best;
+  }
+};
+
+/** Dijkstra over the 26 neighbours. `cost` (optional) multiplies the length of a step with the
+ * mean of its two cells. */
+Paths shortest_paths(const Grid &grid,
+                     const Mask &mask,
+                     Span<int64_t> sources,
+                     FunctionRef<float(int64_t)> cost = nullptr)
+{
+  Paths out;
+  out.distance = Vector<float>(grid.size(), std::numeric_limits<float>::max());
+  out.from = Vector<int64_t>(grid.size(), -1);
+  using Item = std::pair<float, int64_t>;
+  std::priority_queue<Item, std::vector<Item>, std::greater<Item>> queue;
+  for (const int64_t s : sources) {
+    out.distance[s] = 0.0f;
+    queue.push({0.0f, s});
+  }
+  while (!queue.empty()) {
+    const auto [d, x] = queue.top();
+    queue.pop();
+    if (d > out.distance[x]) {
+      continue;
+    }
+    const float here = cost ? cost(x) : 1.0f;
+    for_neighbours(grid, x, false, [&](const int64_t y, const float step) {
+      if (!mask[y]) {
+        return;
+      }
+      const float next = d + (cost ? step * 0.5f * (here + cost(y)) : step);
+      if (next < out.distance[y]) {
+        out.distance[y] = next;
+        out.from[y] = x;
+        queue.push({next, y});
+      }
+    });
+  }
+  return out;
+}
+
+class Builder {
+ public:
+  const Grid &grid;
+  const Mask &solid;
+  /** Distance of every inside voxel to the outside of the solid. */
+  const Vector<float> &D;
+  float largest = 0.0f;
+  float diagonal = 0.0f;
+  LevelRules rules;
+
+  Vector<float3> nodes;
+  Vector<float> radii;
+  Vector<int2> edges;
+  /** The cell of every node. */
+  Vector<int64_t> node_cell;
+
+  Builder(const Grid &grid,
+          const Mask &solid,
+          const Vector<float> &D,
+          const float diagonal,
+          const LevelRules &rules)
+      : grid(grid), solid(solid), D(D), diagonal(diagonal), rules(rules)
+  {
+    for (const float d : D) {
+      largest = std::max(largest, d);
+    }
+  }
+
+  float h() const
+  {
+    return float(grid.h);
+  }
+
+  int add(const float3 &p, const float r, const int64_t cell)
+  {
+    nodes.append(p);
+    radii.append(r);
+    node_cell.append(cell);
+    return nodes.size() - 1;
+  }
+
+  /** Nodes along a path of voxels, about one per #NODE_SPACING local radii, linked after
+   * `previous`. */
+  void chain(Span<int64_t> path, int previous, Vector<int> *r_nodes = nullptr)
+  {
+    Vector<int64_t> keep = {path[0]};
+    float walked = 0.0f;
+    for (const int i : path.index_range().drop_front(1)) {
+      walked += math::distance(grid.centre(path[i - 1]), grid.centre(path[i]));
+      if (walked >= std::max(NODE_SPACING * D[keep.last()], 2.0f * this->h()) ||
+          i == path.size() - 1)
+      {
+        keep.append(path[i]);
+        walked = 0.0f;
+      }
+    }
+    for (const int64_t cell : keep) {
+      const int node = this->add(grid.centre(cell), D[cell], cell);
+      if (previous >= 0) {
+        edges.append(int2(previous, node));
+      }
+      previous = node;
+      if (r_nodes) {
+        r_nodes->append(node);
+      }
+    }
+  }
+
+  /** The nodes of one connected part of a core: one point, or a chain along its main axis. */
+  void core_part(Span<int64_t> cells, const Mask &core, Vector<int> &r_nodes)
+  {
+    int64_t deepest = cells[0];
+    double3 mean(0.0);
+    for (const int64_t i : cells) {
+      if (D[i] > D[deepest]) {
+        deepest = i;
+      }
+      mean += double3(grid.centre(i));
+    }
+    mean /= double(cells.size());
+    /* The main axis: power iteration from a start that is no axis of symmetry. */
+    double3 axis(0.577, 0.5771, 0.5769);
+    for (int it = 0; it < 48; it++) {
+      double3 next(0.0);
+      for (const int64_t i : cells) {
+        const double3 d = double3(grid.centre(i)) - mean;
+        next += d * math::dot(d, axis);
+      }
+      if (math::length(next) < 1e-30) {
+        break;
+      }
+      axis = math::normalize(next);
+    }
+    double lo = 0.0, hi = 0.0;
+    for (const int64_t i : cells) {
+      const double t = math::dot(double3(grid.centre(i)) - mean, axis);
+      lo = std::min(lo, t);
+      hi = std::max(hi, t);
+    }
+    if (float(hi - lo) + this->h() <= BALL_EXTENT * 2.0f * D[deepest]) {
+      r_nodes.append(this->add(grid.centre(deepest), D[deepest], deepest));
+      return;
+    }
+    /* A long core: the centres of slices across the axis, one per #NODE_SPACING typical radii. */
+    Vector<float> depth;
+    for (const int64_t i : cells) {
+      depth.append(D[i]);
+    }
+    std::sort(depth.begin(), depth.end());
+    const double step = std::max(NODE_SPACING * depth[depth.size() / 2], 2.0f * this->h());
+    const int slices = int((hi - lo) / step) + 1;
+    Vector<double3> sum(slices, double3(0.0));
+    Vector<int> count(slices, 0);
+    Vector<float> radius(slices, 0.0f);
+    for (const int64_t i : cells) {
+      const double t = math::dot(double3(grid.centre(i)) - mean, axis);
+      const int s = std::clamp(int((t - lo) / step), 0, slices - 1);
+      sum[s] += double3(grid.centre(i));
+      count[s]++;
+      radius[s] = std::max(radius[s], D[i]);
+    }
+    bool bent = false;
+    Vector<std::pair<float3, float>> centres;
+    for (int s = 0; s < slices; s++) {
+      if (count[s] == 0) {
+        continue;
+      }
+      const float3 p = float3(sum[s] / double(count[s]));
+      bent |= !core[grid.index(grid.cell_at(p))];
+      centres.append({p, radius[s]});
+    }
+    if (bent || centres.size() < 2) {
+      /* A bent core: the middle path between the two cells farthest apart. */
+      Mask part(grid.size(), 0);
+      for (const int64_t i : cells) {
+        part[i] = 1;
+      }
+      const int64_t a = shortest_paths(grid, part, {deepest}).farthest(cells);
+      const int64_t b = shortest_paths(grid, part, {a}).farthest(cells);
+      const float middle = D[deepest];
+      const Paths paths = shortest_paths(grid, part, {a}, [&](const int64_t i) {
+        const float q = middle / std::max(D[i], 0.5f * this->h());
+        return q * q;
+      });
+      this->chain(paths.to(b), -1, &r_nodes);
+      return;
+    }
+    int previous = -1;
+    for (const auto &[p, r] : centres) {
+      const int node = this->add(p, r, grid.index(grid.cell_at(p)));
+      if (previous >= 0) {
+        edges.append(int2(previous, node));
+      }
+      previous = node;
+      r_nodes.append(node);
+    }
+  }
+
+  /** One level: the core of the region, then what sticks out of it. */
+  void level(const Mask &region, const int depth)
+  {
+    float region_radius = 0.0f;
+    for (const int64_t i : region.index_range()) {
+      if (region[i]) {
+        region_radius = std::max(region_radius, D[i]);
+      }
+    }
+    const float ball = rules.alpha * region_radius;
+
+    Mask centres(grid.size(), 0);
+    for (const int64_t i : region.index_range()) {
+      centres[i] = region[i] && D[i] >= ball;
+    }
+    const Vector<float> to_centres = distance_to(grid, centres);
+    Mask core(grid.size(), 0), rest(grid.size(), 0);
+    for (const int64_t i : region.index_range()) {
+      if (region[i]) {
+        core[i] = to_centres[i] * this->h() <= ball + 0.5f * this->h();
+        rest[i] = !core[i];
+      }
+    }
+
+    /* The features: what is left far enough from the core, and reaches far enough. */
+    const Vector<float> beyond = distance_to(grid, core);
+    Mask seeds(grid.size(), 0);
+    for (const int64_t i : rest.index_range()) {
+      seeds[i] = rest[i] && beyond[i] * this->h() >= 0.5f * ball;
+    }
+    struct Feature {
+      Vector<int64_t> cells;
+      float reach = 0.0f;
+    };
+    Vector<Feature> features;
+    const float need = std::max(
+        {rules.beta * ball, rules.gamma * largest, rules.reach * diagonal});
+    for (Vector<int64_t> &part : components(grid, seeds)) {
+      float reach = 0.0f;
+      for (const int64_t i : part) {
+        reach = std::max(reach, beyond[i] * this->h());
+      }
+      if (part.size() >= 2 && reach >= need) {
+        features.append({std::move(part), reach});
+      }
+    }
+    std::stable_sort(features.begin(), features.end(), [](const Feature &a, const Feature &b) {
+      return a.reach > b.reach;
+    });
+    /* Every voxel that is left goes to the nearest feature. */
+    Vector<int> label(grid.size(), -1);
+    Vector<int64_t> queue;
+    for (const int f : features.index_range()) {
+      for (const int64_t i : features[f].cells) {
+        label[i] = f;
+        queue.append(i);
+      }
+    }
+    for (int64_t read = 0; read < queue.size(); read++) {
+      const int64_t x = queue[read];
+      for_neighbours(grid, x, true, [&](const int64_t n, const float /*step*/) {
+        if (rest[n] && label[n] < 0) {
+          label[n] = label[x];
+          queue.append(n);
+        }
+      });
+    }
+
+    Vector<int> core_nodes;
+    for (const Vector<int64_t> &part : components(grid, core)) {
+      this->core_part(part, core, core_nodes);
+    }
+
+    for (const int f : features.index_range()) {
+      Mask feature(grid.size(), 0);
+      Vector<int64_t> cells, foot;
+      float radius = 0.0f;
+      for (const int64_t i : label.index_range()) {
+        if (label[i] != f) {
+          continue;
+        }
+        feature[i] = 1;
+        cells.append(i);
+        radius = std::max(radius, D[i]);
+        bool at_core = false;
+        for_neighbours(grid, i, false, [&](const int64_t n, const float /*step*/) {
+          at_core |= bool(core[n]);
+        });
+        if (at_core) {
+          foot.append(i);
+        }
+      }
+      if (foot.is_empty()) {
+        continue;
+      }
+      float3 middle(0.0f);
+      for (const int64_t i : foot) {
+        middle += grid.centre(i);
+      }
+      middle /= float(foot.size());
+      Vector<float> spread;
+      for (const int64_t i : foot) {
+        spread.append(math::distance(grid.centre(i), middle));
+      }
+      std::sort(spread.begin(), spread.end());
+      const float width = spread[(spread.size() - 1) * 9 / 10];
+      if (features[f].reach < STICK_OUT * std::max(width, this->h())) {
+        continue; /* A rim, a ruff, a cut: it lies around the core. */
+      }
+      const Paths along = shortest_paths(grid, feature, foot);
+      const int64_t tip = along.farthest(cells);
+      const float length = along.distance[tip] * this->h();
+      if (length < COMPACT_LENGTH * radius && depth < DEPTH_MAX && radius >= rules.floor * largest)
+      {
+        this->level(feature, depth + 1);
+        continue;
+      }
+      /* A long feature: its middle line, from the core node nearest to its foot to its tip. */
+      int start_node = -1;
+      for (const int n : core_nodes) {
+        if (start_node < 0 ||
+            math::distance(nodes[n], middle) < math::distance(nodes[start_node], middle))
+        {
+          start_node = n;
+        }
+      }
+      Mask both(grid.size(), 0);
+      for (const int64_t i : both.index_range()) {
+        both[i] = core[i] || feature[i];
+      }
+      const int64_t start = start_node >= 0 && both[node_cell[start_node]] ?
+                                node_cell[start_node] :
+                                foot[0];
+      const Paths paths = shortest_paths(grid, both, {start}, [&](const int64_t i) {
+        const float q = radius / std::max(D[i], 0.5f * this->h());
+        return q * q;
+      });
+      const Vector<int64_t> path = paths.to(tip);
+      int leaves = 0;
+      for (const int i : path.index_range()) {
+        if (core[path[i]]) {
+          leaves = i;
+        }
+      }
+      this->chain(path.as_span().drop_front(leaves), start_node);
+    }
+  }
+
+  /** Share of the segment inside the solid. */
+  float inside_share(const float3 &a, const float3 &b) const
+  {
+    const int samples = std::max(10, int(math::distance(a, b) / this->h()));
+    int inside = 0;
+    for (int i = 0; i <= samples; i++) {
+      const float3 p = math::interpolate(a, b, float(i) / float(samples));
+      inside += solid[grid.index(grid.cell_at(p))];
+    }
+    return float(inside) / float(samples + 1);
+  }
+
+  /** Join the pieces: the cheapest inside segments first (short against their thickness), then the
+   * nearest pairs for what is still apart. */
+  void join()
+  {
+    const int n = nodes.size();
+    if (n < 2) {
+      return;
+    }
+    DisjointSet<int> set(n);
+    for (const int2 &e : edges) {
+      set.join(e.x, e.y);
+    }
+    struct Link {
+      float cost;
+      int a, b;
+    };
+    auto joined = [&](const bool inside_only) {
+      Vector<Link> links;
+      for (int a = 0; a < n; a++) {
+        for (int b = a + 1; b < n; b++) {
+          if (!set.in_same_set(a, b)) {
+            const float d = math::distance(nodes[a], nodes[b]);
+            links.append({inside_only ? d / (radii[a] + radii[b] + 1e-12f) : d, a, b});
+          }
+        }
+      }
+      std::stable_sort(links.begin(), links.end(), [](const Link &x, const Link &y) {
+        return x.cost < y.cost;
+      });
+      for (const Link &l : links) {
+        if (!set.in_same_set(l.a, l.b) &&
+            (!inside_only || this->inside_share(nodes[l.a], nodes[l.b]) >= JOIN_INSIDE))
+        {
+          set.join(l.a, l.b);
+          edges.append(int2(l.a, l.b));
+        }
+      }
+    };
+    joined(true);
+    joined(false);
+  }
+};
+
+}  // namespace
+
+CentreLine blob_centre_line(const TriMeshRef &mesh,
+                            const BlobSettings &settings,
+                            bool &r_thin,
+                            ProgressFn progress)
+{
+  CentreLine out;
+  r_thin = false;
+  if (mesh.positions.is_empty() || mesh.tris.is_empty()) {
+    return out;
+  }
+  const double t_start = now_seconds();
+
+  /* The mesh in the frame of the mirror plane, turned about its normal by a Variation. */
+  const Frame frame(settings.mirrored ? settings.mirror_normal : float3(1.0f, 0.0f, 0.0f));
+  Vector<float3> V(mesh.positions.size());
+  for (const int i : V.index_range()) {
+    V[i] = frame.to_frame(mesh.positions[i]);
+  }
+  float3 lo = V[0], hi = V[0];
+  for (const float3 &p : V) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float3 turn_axis = settings.mirrored ? float3(1.0f, 0.0f, 0.0f) : settings.turn_axis;
+  const float3 pivot = settings.mirrored ?
+                           float3(settings.mirror_d, 0.5f * (lo.y + hi.y), 0.5f * (lo.z + hi.z)) :
+                           0.5f * (lo + hi);
+  auto turn = [&](const float3 &p, const float angle) {
+    const float3 a = math::normalize(turn_axis);
+    const float3 r = p - pivot;
+    return pivot + r * std::cos(angle) + math::cross(a, r) * std::sin(angle) +
+           a * (math::dot(a, r) * (1.0f - std::cos(angle)));
+  };
+  if (settings.turn_angle != 0.0f) {
+    for (float3 &p : V) {
+      p = turn(p, settings.turn_angle);
+    }
+    lo = hi = V[0];
+    for (const float3 &p : V) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+  }
+  const float diagonal = math::distance(lo, hi);
+  const float3 size = hi - lo;
+  Grid grid;
+  grid.h = std::max({size.x, size.y, size.z}) / double(CELLS);
+  if (!(grid.h > 0.0)) {
+    return out;
+  }
+  for (int c = 0; c < 3; c++) {
+    grid.dims[c] = int(std::ceil(size[c] / grid.h)) + 2 * PAD;
+    grid.origin[c] = lo[c] - PAD * grid.h;
+  }
+  if (settings.mirrored) {
+    /* As many cells on both sides, the plane is the face between the two halves. */
+    const float half = std::max(settings.mirror_d - lo.x, hi.x - settings.mirror_d);
+    const int cells = int(std::ceil(half / grid.h)) + PAD;
+    grid.dims.x = 2 * cells;
+    grid.origin.x = settings.mirror_d - cells * grid.h;
+  }
+
+  Mask solid(grid.size(), 0);
+  for (const int64_t key : inside_voxel_keys({V, mesh.tris}, grid.origin, grid.h, grid.dims)) {
+    solid[key] = 1;
+  }
+  if (settings.mirrored) {
+    for (const int64_t i : solid.index_range()) {
+      const int3 c = grid.cell(i);
+      const int64_t other = grid.index(int3(grid.dims.x - 1 - c.x, c.y, c.z));
+      solid[i] = solid[other] = solid[i] || solid[other];
+    }
+  }
+  if (progress && !progress(0.3f)) {
+    out.finished = false;
+    return out;
+  }
+  /* Enclosed hollows (eye sockets behind eye balls, overlapping shells) are part of the solid:
+   * only what the outside reaches stays empty. */
+  {
+    Mask outside(grid.size(), 0);
+    Vector<int64_t> queue = {0};
+    outside[0] = 1;
+    for (int64_t read = 0; read < queue.size(); read++) {
+      for_neighbours(grid, queue[read], true, [&](const int64_t n, const float /*step*/) {
+        if (!solid[n] && !outside[n]) {
+          outside[n] = 1;
+          queue.append(n);
+        }
+      });
+    }
+    for (const int64_t i : solid.index_range()) {
+      solid[i] = !outside[i];
+    }
+  }
+  Mask empty(grid.size(), 0);
+  bool any = false;
+  for (const int64_t i : solid.index_range()) {
+    empty[i] = !solid[i];
+    any |= bool(solid[i]);
+  }
+  if (!any) {
+    return out;
+  }
+  Vector<float> D = distance_to(grid, empty);
+  for (const int64_t i : D.index_range()) {
+    D[i] = solid[i] ? (D[i] - 0.5f) * float(grid.h) : 0.0f;
+  }
+
+  LevelRules rules = level_rules(settings.detail);
+  if (settings.variation > 0) {
+    rules.alpha += ALPHA_VARIATION * float(settings.variation % 3 - 1);
+  }
+  Builder builder(grid, solid, D, diagonal, rules);
+  if (builder.largest < THIN_SHAPE * diagonal) {
+    r_thin = true;
+    return out;
+  }
+  if (progress && !progress(0.5f)) {
+    out.finished = false;
+    return out;
+  }
+  builder.level(solid, 0);
+  if (progress && !progress(0.9f)) {
+    out.finished = false;
+    return out;
+  }
+  builder.join();
+
+  for (const float3 &p : builder.nodes) {
+    const float3 q = settings.turn_angle != 0.0f ? turn(p, -settings.turn_angle) : p;
+    out.positions.append(frame.to_world(q));
+  }
+  out.radii = builder.radii;
+  out.edges = builder.edges;
+  out.info.append({"voxel_size", grid.h});
+  out.timing.append({"total", now_seconds() - t_start});
+  return out;
+}
+
+}  // namespace blender::ed::armature::from_mesh

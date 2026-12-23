@@ -1974,6 +1974,10 @@ static std::string summary_method_text(const RigResult &rig)
                RPT_("Built as separate rigid pieces because Weights is set to Rigid") :
                RPT_("Built as separate rigid pieces");
   }
+  /* BFA - large to small Blob (#7373): a plate has no large shapes to start from. */
+  if (rig.blob_thin) {
+    return RPT_("Blob: the shape is thin, built as Limbs and Sheets");
+  }
   if (rig.method == "BLOB") {
     return RPT_("Built from the volume (Blob)");
   }

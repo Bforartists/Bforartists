@@ -193,6 +193,9 @@ struct RigResult {
   Vector<int> vertex_bone;
   /** BFA - rigid parts: the pieces rig was made because Weights is Rigid (summary line). */
   bool pieces_for_rigid_weights = false;
+  /** BFA - large to small Blob (#7373): Blob was wanted, the thin shape was built as Limbs and
+   * Sheets. */
+  bool blob_thin = false;
   /** "AUTO" picks are reported as the method that ran: "LIMBS", "BLOB" or "PIECES". */
   std::string method;
   bool symmetric = false;
@@ -481,6 +484,9 @@ struct ChainParams {
   float branch_snap = EVEN_BRANCH_SNAP;
   /** Variation: multiplies the bone length from the start (larger = fewer bones). */
   float bone_scale = 1.0f;
+  /** BFA - large to small Blob (#7373): joints at the narrowings of a chain, not on an even grid.
+   */
+  bool blob = false;
 };
 
 Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params);
