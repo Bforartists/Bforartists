@@ -560,17 +560,18 @@ static RigResult analyse_once(const AnalysisInput &in,
     t0 = now_seconds();
     Assembly as;
     /* BFA - Auto knows how many surface pieces the cleanup merged away (see #detect_assembly). */
-    /* BFA - rigid parts (#7373): Auto with Weights Rigid takes every selection of several separate
-     * parts for pieces (the maintainer: the Rigid rig only needs one bone per part, the Automatic
-     * one was bloated and changing Weights did not rebuild it). A single body has no second part
-     * and stays on the center line. */
-    const bool rigid_parts = opts.shape == Shape::Auto && opts.rigid_parts;
-    if (detect_assembly(mesh,
-                        diag,
-                        opts.shape == Shape::Pieces || rigid_parts,
-                        as,
-                        opts.shape == Shape::Auto && !rigid_parts ? in.patches_merged : 0))
-    {
+    /* BFA - rigid parts (#7373): Auto with Weights Rigid also takes a selection of several
+     * separate parts for pieces when the usual rules decline it (the maintainer: the Rigid rig
+     * only needs one bone per part, the Automatic one was bloated and changing Weights did not
+     * rebuild it). A single body has no second part, a body with small parts is still a body. */
+    bool found = detect_assembly(mesh,
+                                 diag,
+                                 opts.shape == Shape::Pieces,
+                                 as,
+                                 opts.shape == Shape::Auto ? in.patches_merged : 0);
+    const bool rigid_parts = !found && opts.shape == Shape::Auto && opts.rigid_parts &&
+                             detect_assembly(mesh, diag, false, as, 0, true);
+    if (found || rigid_parts) {
       R.pieces_for_rigid_weights = rigid_parts;
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
       for (const int i : rig.bones.index_range()) {

@@ -591,12 +591,16 @@ struct AssemblyRig {
  * BFA - `patches_merged`: the surface pieces the cleanup merged away along split seams (0 = not
  * asked, only Auto asks). A model that lost many and whose parts are blocks, not sticks, is an
  * organic body made of a few touching shells and not an assembly (see the rule in the .cc).
+ * BFA - `rigid_choice` (Weights Rigid with Shape Auto, #7373): two or more shells are enough, open
+ * or apart; a body with small parts (one shell with most of the area, parts sunk into a core)
+ * still is no assembly.
  */
 bool detect_assembly(const TriMeshRef &mesh,
                      float diagonal,
                      bool forced,
                      Assembly &r_assembly,
-                     int patches_merged = 0);
+                     int patches_merged = 0,
+                     bool rigid_choice = false);
 
 /** One bone per shell, joints at the contacts, the shell that stands on the ground is the root. */
 AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &assembly, float diagonal);
