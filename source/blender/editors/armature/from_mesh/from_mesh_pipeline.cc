@@ -207,6 +207,9 @@ struct CentreChoice {
   bool finished = true;
   /** BFA - large to small Blob (#7373): Blob was wanted, the shape is too thin for it. */
   bool thin = false;
+  /** BFA - the line was made from large to small (`from_mesh_blob.cc`). A `BLOB` without this is
+   * the thinned line, which Auto keeps for the shapes the other one would lose limbs of. */
+  bool large_to_small = false;
   /** What the Auto pick looked at (reported in the result info; -1 = not run). */
   int ends_limbs = -1;
   int ends_voxel = -1;
@@ -285,6 +288,7 @@ static CentreChoice blob_stage(const TriMeshRef &mesh,
 {
   CentreChoice out;
   out.method = "BLOB";
+  out.large_to_small = true;
   const VariationParams vp = variation_params(variation);
   BlobSettings bs;
   bs.detail = detail;
@@ -306,6 +310,7 @@ static CentreChoice blob_stage(const TriMeshRef &mesh,
       cs.growth_factor = vp.growth_factor;
     }
     out.method = "LIMBS";
+    out.large_to_small = false;
     out.line = contract_centre_line(mesh, cs, progress);
   }
   out.finished = out.line.finished;
@@ -315,6 +320,68 @@ static CentreChoice blob_stage(const TriMeshRef &mesh,
     }
   }
   return out;
+}
+
+/** The centre line by voxel thinning. */
+static CentreChoice thinning_stage(const TriMeshRef &mesh,
+                                   const float detail,
+                                   const int variation,
+                                   const float3 &turn_axis,
+                                   SharedWork *shared,
+                                   ProgressFn progress)
+{
+  CentreChoice out;
+  out.method = "BLOB";
+  VoxelSettings vs;
+  vs.detail = std::min(1.0f, std::max(0.0f, 0.75f + 0.625f * (detail - 0.6f)));
+  if (variation > 0) {
+    vs.turn_angle = variation_params(variation).turn;
+    vs.turn_axis = turn_axis;
+  }
+  if (shared != nullptr) {
+    vs.min_voxel_size = shared->voxel_min_size;
+  }
+  out.line = voxel_centre_line(mesh, vs, progress);
+  out.finished = out.line.finished;
+  if (!out.finished) {
+    return out;
+  }
+  for (const NamedValue &v : out.line.info) {
+    if (std::string(v.name) == "voxel_size") {
+      out.voxel_size = float(v.value);
+    }
+    /* Not remembered from the default centre line (number 0): a Variation call makes it only
+     * when the default is not in the cache yet, so the candidates would start on another grid
+     * depending on what ran before in the session, and the same number would give another rig.
+     */
+    if (std::string(v.name) == "sheet_coarsened" && v.value > 0.0 && shared != nullptr &&
+        variation > 0)
+    {
+      shared->voxel_min_size = out.voxel_size;
+    }
+  }
+  return out;
+}
+
+/**
+ * BFA - whether Auto builds its Blob from large to small. Not when that line has fewer ends than
+ * the thinned one (a tail, ears or antennae would get no bone; Auto only takes a thinned line that
+ * is not frayed, so its ends are real), and not when the core is a disc (the cap of a mushroom):
+ * the thinned line is kept then.
+ */
+static bool blob_keeps_limbs(const CentreChoice &blob, const int ends_voxel)
+{
+  if (blob.thin) {
+    return false;
+  }
+  for (const NamedValue &v : blob.line.info) {
+    if (std::string(v.name) == "flat_core") {
+      return false;
+    }
+  }
+  /* One point makes one bone, which has two ends. */
+  const int ends = blob.line.positions.size() == 1 ? 2 : count_ends_raw_joined(blob.line);
+  return ends >= ends_voxel;
 }
 
 static CentreChoice centre_line_stage(const TriMeshRef &mesh,
@@ -341,14 +408,13 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
       return pick;
     }
     const ScaledProgress second{progress, 0.5f, 1.0f};
-    return centre_line_stage(mesh,
-                             pick.method == "BLOB" ? Shape::Blob : Shape::Limbs,
-                             pick.method == "BLOB" ? wanted_detail : detail,
-                             false,
-                             variation,
-                             turn_axis,
-                             shared,
-                             second);
+    if (pick.method == "BLOB") {
+      return pick.large_to_small ?
+                 blob_stage(mesh, wanted_detail, variation, turn_axis, shared, second) :
+                 thinning_stage(mesh, detail, variation, turn_axis, shared, second);
+    }
+    return centre_line_stage(
+        mesh, Shape::Limbs, detail, false, variation, turn_axis, shared, second);
   }
   const VariationParams vp = variation_params(variation);
   CentreChoice out;
@@ -383,39 +449,15 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
     }
     pick = "LIMBS";
   }
-  CentreLine voxel;
+  CentreChoice voxel;
   if (run_voxel) {
-    VoxelSettings vs;
-    vs.detail = std::min(1.0f, std::max(0.0f, 0.75f + 0.625f * (detail - 0.6f)));
-    if (variation > 0) {
-      vs.turn_angle = vp.turn;
-      vs.turn_axis = turn_axis;
-    }
-    if (shared != nullptr) {
-      vs.min_voxel_size = shared->voxel_min_size;
-    }
-    const ScaledProgress p{progress, is_auto ? 0.5f : 0.0f, 1.0f};
-    voxel = voxel_centre_line(mesh, vs, p);
+    voxel = thinning_stage(
+        mesh, detail, variation, turn_axis, shared, ScaledProgress{progress, 0.5f, 0.9f});
     if (!voxel.finished) {
       out.finished = false;
       return out;
     }
-    float voxel_size = 0.0f;
-    for (const NamedValue &v : voxel.info) {
-      if (std::string(v.name) == "voxel_size") {
-        voxel_size = float(v.value);
-      }
-      /* Not remembered from the default centre line (number 0): a Variation call makes it only
-       * when the default is not in the cache yet, so the candidates would start on another grid
-       * depending on what ran before in the session, and the same number would give another rig.
-       */
-      if (std::string(v.name) == "sheet_coarsened" && v.value > 0.0 && shared != nullptr &&
-          variation > 0)
-      {
-        shared->voxel_min_size = voxel_size;
-      }
-    }
-    const int ends_voxel = count_ends_raw_joined(voxel);
+    const int ends_voxel = count_ends_raw_joined(voxel.line);
     out.ends_voxel = ends_voxel;
     const float lim = float(ends_limbs) +
                       std::max<float>(AUTO_END_WINDOW, AUTO_END_SHARE * float(ends_limbs));
@@ -430,18 +472,23 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
      * thins down to nothing: a boot, a star, a chair of 200 triangles). On an open mesh the
      * "at least as many ends" test is off, and 0 ends passed it, so the empty line was picked
      * and the tool refused. The contraction line is used then. */
-    if (voxel.edges.is_empty()) {
+    if (voxel.line.edges.is_empty()) {
       pick = "LIMBS";
     }
   }
-  /* BFA - large to small Blob (#7373): the thinning only decides for Auto, a picked Blob builds
-   * its own centre line. */
+  /* BFA - large to small Blob (#7373): the picked Blob is built from large to small when that
+   * keeps the limbs, see #blob_keeps_limbs. */
   if (pick == "BLOB") {
     CentreChoice blob = blob_stage(
-        mesh, wanted_detail, variation, turn_axis, shared, ScaledProgress{progress, 0.8f, 1.0f});
-    blob.ends_limbs = out.ends_limbs;
-    blob.ends_voxel = out.ends_voxel;
-    return blob;
+        mesh, wanted_detail, variation, turn_axis, shared, ScaledProgress{progress, 0.9f, 1.0f});
+    if (!blob.finished || blob_keeps_limbs(blob, out.ends_voxel)) {
+      blob.ends_limbs = out.ends_limbs;
+      blob.ends_voxel = out.ends_voxel;
+      return blob;
+    }
+    voxel.ends_limbs = out.ends_limbs;
+    voxel.ends_voxel = out.ends_voxel;
+    return voxel;
   }
   out.method = pick;
   out.line = std::move(contraction);
@@ -620,6 +667,8 @@ static RigResult single_bone_rig(const AnalysisInput &in, const std::optional<Mi
   if (plane.has_value()) {
     const double3 normal = double3(plane->normal);
     axis -= normal * math::dot(axis, normal);
+    /* Nothing left: the longest direction runs across the plane, the bone stands upright. */
+    axis = math::length(axis) < 0.5 ? double3(0.0) : math::normalize(axis);
   }
   double along = 0.0, across = 0.0;
   for (const float3 &p : V) {
@@ -630,9 +679,6 @@ static RigResult single_bone_rig(const AnalysisInput &in, const std::optional<Mi
   }
   if (math::length(axis) < 0.5 || along < 1.69 * 0.5 * across) {
     axis = double3(0.0, 0.0, 1.0);
-  }
-  else {
-    axis = math::normalize(axis);
   }
   if (plane.has_value()) {
     const double3 normal = double3(plane->normal);
@@ -829,9 +875,10 @@ static RigResult analyse_once(const AnalysisInput &in,
     return R;
   }
   R.method = cc.method;
-  R.blob_thin = cc.thin;
+  /* Said only when the user asked for Blob (Auto may pick what it wants). */
+  R.blob_thin = cc.thin && opts.shape == Shape::Blob;
   /* BFA - large to small Blob (#7373): a compact blob is one point, which makes one bone. */
-  if (cc.method == "BLOB" && cc.line.positions.size() == 1) {
+  if (cc.large_to_small && cc.line.positions.size() == 1) {
     RigResult lone = single_bone_rig(in, plane);
     if (!lone.bones.is_empty()) {
       lone.method = "BLOB";
@@ -1061,7 +1108,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     cp.min_len = 2.5f * (1.0f - std::max(opts.detail, AUTO_PICK_DETAIL)) + 0.8f;
     /* BFA - large to small Blob (#7373): its features already stick out clearly, only a chain
      * shorter than its own radius is a stub (a knot, a bump). */
-    cp.blob = cc.method == "BLOB";
+    cp.blob = cc.large_to_small;
     if (cp.blob) {
       cp.min_len = BLOB_MIN_LENGTH;
     }

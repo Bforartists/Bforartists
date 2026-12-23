@@ -26,7 +26,7 @@
  * Invariants:
  * - The grid is laid out on the box of the mesh in the frame of the mirror plane, so a moved,
  *   turned or scaled object gives the same line. On a symmetric shape the plane is a voxel face
- * and the solid is made symmetric.
+ *   and the solid is made symmetric.
  * - Nothing depends on the number of threads: parallel loops write their own lines only.
  */
 
@@ -82,6 +82,8 @@ constexpr float STICK_OUT = 0.6f;
 constexpr float NODE_SPACING = 0.5f;
 /** A core not longer than this many of its largest diameters is one point. */
 constexpr float BALL_EXTENT = 1.6f;
+/** A core at least this many times as wide as it is long is a disc and is one point too. */
+constexpr float DISC_WIDTH = 0.85f;
 /** A feature shorter than this many of its largest radii is compact. */
 constexpr float COMPACT_LENGTH = 2.5f;
 constexpr int DEPTH_MAX = 3;
@@ -340,6 +342,8 @@ class Builder {
   Vector<float3> nodes;
   Vector<float> radii;
   Vector<int2> edges;
+  /** A part of a core is a disc. */
+  bool flat = false;
   /** The cell of every node. */
   Vector<int64_t> node_cell;
 
@@ -395,8 +399,11 @@ class Builder {
     }
   }
 
-  /** The long axis of a set of voxels around their `mean`. */
-  double3 main_axis(Span<int64_t> cells, const double3 &mean) const
+  /** The long axis of a set of voxels around their `mean`; with `across` (a unit vector) the
+   * longest one at a right angle to it. */
+  double3 main_axis(Span<int64_t> cells,
+                    const double3 &mean,
+                    const double3 &across = double3(0.0)) const
   {
     /* Power iteration from a start that is no axis of symmetry. */
     double3 axis(0.577, 0.5771, 0.5769);
@@ -406,6 +413,7 @@ class Builder {
         const double3 d = double3(grid.centre(i)) - mean;
         next += d * math::dot(d, axis);
       }
+      next -= across * math::dot(next, across);
       if (math::length(next) < 1e-30) {
         break;
       }
@@ -457,13 +465,27 @@ class Builder {
     }
     mean /= double(cells.size());
     const double3 axis = this->main_axis(cells, mean);
-    double lo = 0.0, hi = 0.0;
-    for (const int64_t i : cells) {
-      const double t = math::dot(double3(grid.centre(i)) - mean, axis);
-      lo = std::min(lo, t);
-      hi = std::max(hi, t);
+    auto extent = [&](const double3 &direction) {
+      double2 range(0.0);
+      for (const int64_t i : cells) {
+        const double t = math::dot(double3(grid.centre(i)) - mean, direction);
+        range.x = std::min(range.x, t);
+        range.y = std::max(range.y, t);
+      }
+      return range;
+    };
+    const double2 range = extent(axis);
+    const double lo = range.x, hi = range.y;
+    bool point = float(hi - lo) + this->h() <= BALL_EXTENT * 2.0f * D[deepest];
+    if (!point) {
+      /* About as wide as long: a disc, a line through it would point anywhere. */
+      const double2 wide = extent(this->main_axis(cells, mean, axis));
+      if (wide.y - wide.x >= DISC_WIDTH * (hi - lo)) {
+        point = true;
+        flat = true;
+      }
     }
-    if (float(hi - lo) + this->h() <= BALL_EXTENT * 2.0f * D[deepest]) {
+    if (point) {
       r_nodes.append(this->add(grid.centre(deepest), D[deepest], deepest));
       return;
     }
@@ -655,10 +677,17 @@ class Builder {
       const int64_t start = start_node >= 0 && both[node_cell[start_node]] ?
                                 node_cell[start_node] :
                                 foot[0];
-      const Paths paths = shortest_paths(grid, both, {start}, [&](const int64_t i) {
+      auto middle_cost = [&](const int64_t i) {
         const float q = radius / std::max(D[i], 0.5f * this->h());
         return q * q;
-      });
+      };
+      Paths paths = shortest_paths(grid, both, {start}, middle_cost);
+      if (paths.distance[tip] == std::numeric_limits<float>::max()) {
+        /* The nearest core node is in another part of the core: from the foot, #join does the
+         * rest. */
+        paths = shortest_paths(grid, both, {foot[0]}, middle_cost);
+        start_node = -1;
+      }
       const Vector<int64_t> path = paths.to(tip);
       int leaves = 0;
       for (const int i : path.index_range()) {
@@ -937,6 +966,9 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   out.radii = builder.radii;
   out.edges = builder.edges;
   out.info.append({"voxel_size", grid.h});
+  if (builder.flat) {
+    out.info.append({"flat_core", 1.0});
+  }
   out.timing.append({"total", now_seconds() - t_start});
   return out;
 }
