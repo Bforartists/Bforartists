@@ -504,10 +504,12 @@ class VIEW3D_PT_utility_tab_armature(ToolsystemPanel):
     def draw(self, context):
         layout = self.layout
 
+        # BFA - the panel is already called Armature, so the entries do not repeat the word.
         entries = (
-            OperatorEntry("object.armature_from_mesh", icon='ARMATURE_DATA'),
+            OperatorEntry("object.armature_from_mesh", text="From Mesh", icon='ARMATURE_DATA'),
             # Remove works on rigs in Object Mode only (the entry is not drawn in Edit Mode)
-            OperatorEntry("object.armature_from_mesh_remove", icon='REMOVE', poll=context.mode == 'OBJECT'),
+            OperatorEntry("object.armature_from_mesh_remove", text="Remove From Mesh", icon='REMOVE',
+                          poll=context.mode == 'OBJECT'),
         )
 
         draw_entries(layout, context, entries)
