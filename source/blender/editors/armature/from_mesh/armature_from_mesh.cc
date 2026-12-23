@@ -2009,12 +2009,15 @@ static std::string summary_symmetry_text(const RigResult &rig)
 /**
  * BFA - pieces and presets (#7373): Weights Auto takes the weights that fit how the rig was built,
  * and says which and why (the stage line). Separate pieces of several objects become children of
- * their bones, pieces inside one object are weighted Rigid, a blob Smooth, limbs and sheets
- * Automatic (which still falls back to Smooth when the bone heat fails or the mesh is heavy). An
- * explicit choice is never changed.
+ * their bones, pieces inside one object are weighted Rigid, a shape the user set to Blob Smooth,
+ * everything else Automatic (which still falls back to Smooth when the bone heat fails or the mesh
+ * is heavy). An explicit choice is never changed. Shape Auto also builds hands, feet, people and
+ * animals from the volume (the Blob method); they keep the bone heat of the old default, which
+ * holds fingers and legs apart better than Smooth.
  */
 static WeightMode resolve_auto_weights(const WeightMode requested,
                                        const RigResult &rig,
+                                       const bool blob_chosen,
                                        const int64_t object_count,
                                        std::string &r_line)
 {
@@ -2032,8 +2035,12 @@ static WeightMode resolve_auto_weights(const WeightMode requested,
     return WeightMode::Rigid;
   }
   if (rig.method == "BLOB") {
-    r_line = RPT_("Weights Auto: Smooth, the shape was built as a blob");
-    return WeightMode::Smooth;
+    if (blob_chosen) {
+      r_line = RPT_("Weights Auto: Smooth, the shape was built as a blob");
+      return WeightMode::Smooth;
+    }
+    r_line = RPT_("Weights Auto: Automatic, the shape was built from the volume");
+    return WeightMode::Automatic;
   }
   r_line = RPT_("Weights Auto: Automatic, the shape was built from limbs or sheets");
   return WeightMode::Automatic;
@@ -2348,7 +2355,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * built; the heavy-mesh rule then applies to an Automatic pick as it does to an explicit one. */
   std::string auto_pick_line;
   const WeightMode weight_mode = resolve_auto_weights(
-      requested_weights, rig, meshes.size(), auto_pick_line);
+      requested_weights, rig, options.shape == Shape::Blob, meshes.size(), auto_pick_line);
   const bool heavy_smooth = weight_mode == WeightMode::Automatic && heavy_mesh;
 
   /* BFA - the weights of a Rigid body are made before the armature exists: bones that carry no
@@ -3578,8 +3585,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        ICON_AUTO,
        "Auto",
        "Pick the weights that fit how the rig was built: Parented for separate pieces that are "
-       "separate objects, Rigid for separate pieces in one object, Smooth for a blob, Automatic "
-       "for limbs and sheets"},
+       "separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, "
+       "Automatic for the rest"},
       {int(WeightMode::Automatic),
        "AUTOMATIC",
        ICON_MOD_VERTEX_WEIGHT,
