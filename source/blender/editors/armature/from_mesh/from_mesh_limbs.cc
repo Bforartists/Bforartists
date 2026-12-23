@@ -302,7 +302,12 @@ void shape_limb_joints(const PartsContext &ctx,
   /* Legs: the end bone is the one above a recognized foot, else the bone whose tail is nearest to
    * the height of the ankle. */
   const float g = ctx.ground.value_or(0.0f);
-  for (const int ci : find_biped_legs(ctx, chains, pb, HUMANOID_LEG_MIN)) {
+  for (const int ci : find_biped_legs(ctx, chains, pb, FOOT_LEG_MIN)) {
+    /* All legs on the ground are counted first (a fox has four, two of them short), only the long
+     * ones of a humanoid are re-jointed. */
+    if (chains[ci].length() < HUMANOID_LEG_MIN * ctx.diagonal) {
+      continue;
+    }
     /* A chain that carries a hand is an arm (a creature whose hands reach the ground): it is
      * re-jointed once, as an arm. */
     bool known = false;
