@@ -7,7 +7,9 @@
  *
  * BFA - Armature from Mesh, shoulders (#7373): cross sections of a mesh. Every triangle that
  * crosses the plane gives one segment between two of its edges; segments that share a mesh edge
- * are chained into outlines. An outline that does not close (an open mesh) is closed by a straight
+ * are chained into outlines. Pieces of an outline that end on the same place without a shared edge
+ * are joined (the face and the hair of a game character are often two shells or two objects that
+ * meet at a seam). An outline that still does not close (an open mesh) is closed by a straight
  * line, so it still has an area and a centroid.
  */
 
@@ -28,6 +30,79 @@ struct Segment {
   float3 p[2];
   OrderedEdge edge[2] = {{0, 0}, {0, 0}};
 };
+
+/** Ends of outline pieces nearer than this lie on one seam. The analysis runs on a mesh scaled to
+ * a box diagonal of 1. */
+constexpr float SEAM_GAP = 1e-3f;
+
+/**
+ * Join the open pieces of outlines whose ends meet, the nearest ends first. End `2 * i` is the
+ * first point of piece `i`, end `2 * i + 1` its last one.
+ */
+Vector<Vector<float3>> join_at_seams(Span<Vector<float3>> pieces)
+{
+  auto point = [&](const int end) {
+    return end % 2 ? pieces[end / 2].last() : pieces[end / 2].first();
+  };
+  const int ends = int(pieces.size()) * 2;
+  Map<int3, Vector<int, 2>> cells;
+  auto cell = [&](const float3 &p) { return int3(math::floor(p / SEAM_GAP)); };
+  struct Pair {
+    float distance;
+    int a, b;
+  };
+  Vector<Pair> pairs;
+  for (const int b : IndexRange(ends)) {
+    const float3 p = point(b);
+    const int3 c = cell(p);
+    for (int k = 0; k < 27; k++) {
+      const Vector<int, 2> *near = cells.lookup_ptr(c + int3(k / 9, (k / 3) % 3, k % 3) - 1);
+      if (near == nullptr) {
+        continue;
+      }
+      for (const int a : *near) {
+        const float distance = math::distance(point(a), p);
+        if (distance <= SEAM_GAP) {
+          pairs.append({distance, a, b});
+        }
+      }
+    }
+    cells.lookup_or_add_default(c).append(b);
+  }
+  std::stable_sort(pairs.begin(), pairs.end(), [](const Pair &x, const Pair &y) {
+    return x.distance < y.distance;
+  });
+  Vector<int> link(ends, -1);
+  for (const Pair &pair : pairs) {
+    if (link[pair.a] < 0 && link[pair.b] < 0) {
+      link[pair.a] = pair.b;
+      link[pair.b] = pair.a;
+    }
+  }
+  Vector<Vector<float3>> out;
+  Vector<bool> used(pieces.size(), false);
+  auto walk = [&](int end) {
+    Vector<float3> line;
+    while (end >= 0 && !used[end / 2]) {
+      const Vector<float3> &piece = pieces[end / 2];
+      used[end / 2] = true;
+      for (const int i : piece.index_range()) {
+        line.append(piece[end % 2 ? piece.size() - 1 - i : i]);
+      }
+      end = link[end ^ 1];
+    }
+    out.append(std::move(line));
+  };
+  /* From the free ends first, what is left are rings. */
+  for (const bool free : {true, false}) {
+    for (const int end : IndexRange(ends)) {
+      if (!used[end / 2] && (link[end] < 0 || !free)) {
+        walk(end);
+      }
+    }
+  }
+  return out;
+}
 
 /** Area (signed) and centroid of the polygon `corners`. */
 float polygon_area(Span<float2> corners, float2 &r_centroid)
@@ -132,6 +207,7 @@ Section section_mesh(Span<float3> positions,
     by_edge.lookup_or_add_default(segments[i].edge[1]).append(i);
   }
   Vector<bool> used(segments.size(), false);
+  Vector<Vector<float3>> lines, open;
   for (const int start : segments.index_range()) {
     if (used[start]) {
       continue;
@@ -156,6 +232,10 @@ Section section_mesh(Span<float3> positions,
       line.append(segments[next].p[other]);
       edge = segments[next].edge[other];
     }
+    (edge == first ? lines : open).append(std::move(line));
+  }
+  lines.extend(join_at_seams(open));
+  for (const Vector<float3> &line : lines) {
     if (line.size() < 3) {
       continue;
     }
