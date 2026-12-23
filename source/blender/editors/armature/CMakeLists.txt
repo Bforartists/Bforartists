@@ -56,6 +56,7 @@ set(SRC
   # BFA - smart parts (#7373): hands, feet and knees recognized and built from templates.
   from_mesh/from_mesh_parts.cc
   from_mesh/from_mesh_parts.hh
+  from_mesh/from_mesh_parent.hh
   from_mesh/from_mesh_patch.cc
   from_mesh/from_mesh_patch.hh
   from_mesh/from_mesh_pieces.cc

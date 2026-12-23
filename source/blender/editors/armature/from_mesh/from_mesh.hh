@@ -647,6 +647,21 @@ bool detect_assembly(const TriMeshRef &mesh,
                      bool rigid_choice = false);
 
 /** One bone per shell, joints at the contacts, the shell that stands on the ground is the root. */
+/**
+ * BFA - pieces and presets (#7373): the tree a person would build over separate parts, from the
+ * large parts to the small ones. Starting at `root`, the largest part that touches the tree is
+ * added next and hangs on the largest part of the tree it touches: the head carries the eyes,
+ * ears and snout side by side (an eye never hangs on an ear), the body carries the head and the
+ * legs. Parts of equal size (a pair of eyes, four legs) touch the same parts and so get the same
+ * parent. `comp` are the parts of one connected group, `vol` their sizes, `adj` what touches
+ * what; `r_order` is the order the parts were added in, `r_parent` their parents.
+ */
+void attach_parts(Span<int> comp,
+                  int root,
+                  Span<float> vol,
+                  Span<Vector<int>> adj,
+                  Vector<int> &r_order,
+                  MutableSpan<int> r_parent);
 AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &assembly, float diagonal);
 
 /** \} */

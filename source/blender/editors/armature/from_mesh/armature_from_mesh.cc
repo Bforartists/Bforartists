@@ -110,6 +110,7 @@
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
+#include "from_mesh_parent.hh"
 #include "from_mesh_rig.hh"
 
 namespace blender {
@@ -268,29 +269,6 @@ static void collect_bone_names(const Bone *bone, Vector<std::string> &r_names)
  * the parent inverse is computed. So a negative or zero scale, a rotation, a constraint or an
  * animated value is left alone (the matrix before the constraints is what is preserved).
  * \{ */
-
-/** The parent of a mesh object before the run: everything Remove needs to give it back. */
-struct ParentRecord {
-  Object *parent = nullptr;
-  int partype = PAROBJECT;
-  int par[3] = {0, 0, 0};
-  char bone[64] = "";
-  float parentinv[4][4];
-  float tail_factor = 1.0f;
-  /** What the old parent contributes to the mesh's matrix (identity without a parent). */
-  float4x4 parent_matrix = float4x4::identity();
-
-  ParentRecord()
-  {
-    unit_m4(parentinv);
-  }
-
-  /** The inverse as it counts in the matrix of the mesh (ignored without a parent). */
-  float4x4 inverse_matrix() const
-  {
-    return parent ? float4x4(parentinv) : float4x4::identity();
-  }
-};
 
 static bool same_parent(const ParentRecord &a, const ParentRecord &b)
 {
@@ -1049,20 +1027,18 @@ static void parent_with_empty_groups(bContext *C,
       C, op, scene, mesh_ob, armature, armature_world, old, ed::object::PAR_ARMATURE_NAME);
 }
 
-/**
- * BFA - pieces and presets (#7373): Weights Parented. The object becomes the child of one bone of
- * the rig (bone parent, no Armature modifier, no vertex groups) and keeps its place in the world:
- * the parent inverse is computed from the matrices like in #set_mesh_parent, with the matrix of
- * the bone (as the evaluated rig has it) in place of the rig's. The old parent is remembered by
- * the caller (#write_parent_props), so Remove gives it back exactly.
- */
-static void parent_to_bone(Main *bmain,
-                           Depsgraph *depsgraph,
-                           Scene *scene,
-                           Object &mesh_ob,
-                           Object &armature,
-                           const char *bone_name,
-                           const ParentRecord &old)
+}  // namespace
+
+/* BFA - declared in from_mesh_parent.hh. */
+namespace ed::armature::from_mesh {
+
+void parent_to_bone(Main *bmain,
+                    Depsgraph *depsgraph,
+                    Scene *scene,
+                    Object &mesh_ob,
+                    Object &armature,
+                    const char *bone_name,
+                    const ParentRecord &old)
 {
   mesh_ob.parent = &armature;
   mesh_ob.partype = PARBONE;
@@ -1079,6 +1055,10 @@ static void parent_to_bone(Main *bmain,
   BKE_collection_object_parented_sort_index_reset(*bmain, mesh_ob);
   DEG_id_tag_update(&mesh_ob.id, ID_RECALC_TRANSFORM);
 }
+
+}  // namespace ed::armature::from_mesh
+
+namespace {
 
 /** The Mirror modifiers that are shown in the viewport (the evaluated mesh the analysis reads). */
 static bool is_viewport_modifier(const ModifierData &md, const ModifierType type)
@@ -3159,7 +3139,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (!auto_pick_line.empty()) {
     add_lines({auto_pick_line});
   }
-  add_lines({weights_line});
+  /* BFA - leftovers (#7373): the line of Weights Auto names the weights already, a second line
+   * said the same. It stays when something else happened in the weights stage. */
+  const bool auto_said_it = !auto_pick_line.empty() && !heavy_used && fell_back == 0 &&
+                            !(weight_mode == WeightMode::Parented && parented_objects > 0);
+  if (!auto_said_it) {
+    add_lines({weights_line});
+  }
   if (parent_fell_back > 0) {
     char fell_line[192];
     BLI_snprintf_utf8(fell_line,
@@ -3290,12 +3276,20 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
                       IFACE_("The selection has %s triangles. This can take several minutes."),
                       count);
     const WeightMode weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
-    if (weights == WeightMode::Automatic || weights == WeightMode::Auto) {
-      /* BFA - the exec function does this, the user is told before it runs. */
-      BLI_snprintf_utf8(message + strlen(message),
-                        sizeof(message) - strlen(message),
-                        " %s",
-                        IFACE_("Smooth weights are used instead of automatic weights."));
+    /* BFA - the exec function does this, the user is told before it runs. */
+    const char *note = nullptr;
+    if (weights == WeightMode::Automatic) {
+      note = IFACE_("Smooth weights are used instead of automatic weights.");
+    }
+    else if (weights == WeightMode::Auto) {
+      /* BFA - leftovers (#7373): Auto is only known after the rig is built, separate pieces are
+       * parented or weighted rigid and this does not concern them. */
+      const bool pieces = Shape(RNA_enum_get(op->ptr, "shape")) == Shape::Pieces;
+      note = pieces ? nullptr :
+                      IFACE_("If Weights Auto picks automatic weights, Smooth weights are used.");
+    }
+    if (note != nullptr) {
+      BLI_snprintf_utf8(message + strlen(message), sizeof(message) - strlen(message), " %s", note);
     }
     return WM_operator_confirm_ex(C,
                                   op,

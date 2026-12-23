@@ -1216,20 +1216,12 @@ static int choose_group_root(
   return vol[ground] >= GROUND_ROOT_SHARE * vol[carrier] ? ground : carrier;
 }
 
-/**
- * BFA - pieces and presets (#7373): the tree a person would build, from the large parts to the
- * small ones. Starting at the root, the largest part that touches the tree is added next and hangs
- * on the largest part of the tree it touches: the head carries the eyes, ears and snout side by
- * side (an eye never hangs on an ear), the body carries the head and the legs, the seat carries
- * the legs and the back. A part that touches only a small part hangs on that one. Parts of equal
- * size (a pair of eyes, four legs) touch the same parts and so get the same parent.
- */
-static void attach_parts(Span<int> comp,
-                         const int root,
-                         Span<float> vol,
-                         Span<Vector<int>> adj,
-                         Vector<int> &r_order,
-                         MutableSpan<int> r_parent)
+void attach_parts(Span<int> comp,
+                  const int root,
+                  Span<float> vol,
+                  Span<Vector<int>> adj,
+                  Vector<int> &r_order,
+                  MutableSpan<int> r_parent)
 {
   Vector<int> pending;
   for (const int l : comp) {
