@@ -17,7 +17,8 @@
  *   sticks out of it (an ear, a finger, a snout, a second ball). Box corners and edges reach only
  *   0.73 and 0.41 ball radii past the core, a ruff or the cut of a neck lies around it.
  * - A compact core is one point (a cube, a bean, a round skull), a long one gets a chain along its
- *   main axis. A compact feature is a level of its own, a long one gets a chain along its middle.
+ *   main axis. A compact feature is a level of its own, a long one gets a chain along its middle,
+ *   and one more for every further slender tip (fingers that touch at their roots, legs).
  * - The pieces are joined by the cheapest segments that stay inside.
  *
  * Where the joints go along a chain is decided in from_mesh_chains.cc (at the narrowings).
@@ -84,8 +85,16 @@ constexpr float BALL_EXTENT = 1.6f;
 /** A feature shorter than this many of its largest radii is compact. */
 constexpr float COMPACT_LENGTH = 2.5f;
 constexpr int DEPTH_MAX = 3;
-/** A shape whose largest radius is below this share of the box diagonal is a plate, not a blob. */
-constexpr float THIN_SHAPE = 0.05f;
+/** Most further tips of one long feature. */
+constexpr int BRANCHES_MAX = 24;
+/** A further tip reaches this many times its own thickness beyond the surface of the line. */
+constexpr float BRANCH_SLENDER = 3.0f;
+/** ... and is thinner than this share of the largest radius of the whole shape. */
+constexpr float BRANCH_THIN = 0.5f;
+/** A shape whose largest radius is below this share of the box diagonal is a plate, not a blob.
+ * A standing person is at 0.042 and more (the span of the arms makes the box large), plates like a
+ * gingerbread figure or a manta at 0.033 and less. */
+constexpr float THIN_SHAPE = 0.035f;
 /** Share of a joining segment that must lie inside the solid. */
 constexpr float JOIN_INSIDE = 0.9f;
 /** Change of `alpha` by a Variation number. */
@@ -617,7 +626,77 @@ class Builder {
           leaves = i;
         }
       }
-      this->chain(path.as_span().drop_front(leaves), start_node);
+      Vector<int> made;
+      this->chain(path.as_span().drop_front(leaves), start_node, &made);
+      this->branches(cells, feature, paths, path, need, made);
+    }
+  }
+
+  /**
+   * More tips of a long feature: fingers that touch at their roots, or two legs, are one feature.
+   * As long as a cell lies far enough beyond the lines there are, it gets a line of its own, from
+   * the place where its way from the core leaves them.
+   */
+  void branches(Span<int64_t> cells,
+                const Mask &feature,
+                const Paths &from_core,
+                Span<int64_t> first,
+                const float need,
+                Vector<int> &made)
+  {
+    Vector<int64_t> used = first;
+    Mask on_line(grid.size(), 0);
+    for (const int64_t i : used) {
+      on_line[i] = 1;
+    }
+    for (int round = 0; round < BRANCHES_MAX && !made.is_empty(); round++) {
+      const Paths away = shortest_paths(grid, feature, used);
+      const int64_t tip = away.farthest(cells);
+      if (away.distance[tip] == std::numeric_limits<float>::max()) {
+        return;
+      }
+      /* Beyond the surface of the part that already has a line, not only beyond its middle. */
+      const float radius_there = D[away.to(tip).first()];
+      const float beyond = away.distance[tip] * this->h() - radius_there;
+      if (beyond < need || from_core.distance[tip] == std::numeric_limits<float>::max()) {
+        return;
+      }
+      const Vector<int64_t> path = from_core.to(tip);
+      int leaves = 0;
+      for (const int i : path.index_range()) {
+        if (on_line[path[i]]) {
+          leaves = i;
+        }
+      }
+      if (leaves + 1 >= path.size()) {
+        return;
+      }
+      /* A finger or a leg is long and thin where it is on its own. A corner or a tuft of a head
+       * is as thick as the head where it leaves the line, it gets nothing. */
+      float thickness = 0.0f;
+      for (const int i : path.index_range().drop_front(leaves + 1)) {
+        if (away.distance[path[i]] * this->h() > radius_there) {
+          thickness = std::max(thickness, D[path[i]]);
+        }
+      }
+      if (beyond < BRANCH_SLENDER * thickness || thickness > BRANCH_THIN * largest) {
+        on_line[tip] = 1;
+        used.append(tip);
+        continue;
+      }
+      int start = made[0];
+      for (const int n : made) {
+        if (math::distance(nodes[n], grid.centre(path[leaves])) <
+            math::distance(nodes[start], grid.centre(path[leaves])))
+        {
+          start = n;
+        }
+      }
+      this->chain(path.as_span().drop_front(leaves + 1), start, &made);
+      for (const int64_t i : path.as_span().drop_front(leaves + 1)) {
+        on_line[i] = 1;
+        used.append(i);
+      }
     }
   }
 
