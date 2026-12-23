@@ -18,6 +18,9 @@
  *      limb, turns the line by at least #BEND_ANGLE, that joint is the knee.
  *   2. Else the ratio of the human body: #KNEE_RATIO, #ELBOW_RATIO of the arc length from the hip
  *      (shoulder), on the centre line.
+ *   3. A leg with a recognized foot: the knee at least a little in front of the hip-ankle line
+ *      (#KNEE_FORWARD), so that IK bends it the right way.
+ * Legs are re-jointed only in a body with a recognized hand or foot, arms only with a hand.
  * A thickness profile of the leg was tried (the narrowest section between thigh and calf) and
  * dropped: it found the knee in none of the three reference rigs it could be checked on.
  *
@@ -73,6 +76,11 @@ constexpr float KNEE_RATIO = 0.45f, ELBOW_RATIO = 0.56f;
 /** The ankle joint of a leg without a recognized foot: share of the hip height above the ground.
  */
 constexpr float ANKLE_HEIGHT = 0.085f;
+/** The knee of a leg with a recognized foot lies at least this share of the hip-ankle distance in
+ * front of the hip-ankle line (at most half the leg's radius there): an IK constraint then bends
+ * the knee forward. On the line (a straight standing leg) the direction of the bend is left to
+ * chance, and a knee a hair behind the line bends backward. */
+constexpr float KNEE_FORWARD = 0.02f;
 /** Joint ids of the new joints: one block per limb, like the hands. */
 constexpr int JOINT_BLOCK = 8;
 
@@ -106,6 +114,8 @@ struct Limb {
   /** The twin of a mirrored pair is made from this one (-1 = none); true for the made-from-twin.
    */
   int twin_chain = -1;
+  /** A leg with a recognized foot: the horizontal direction of the foot (zero = unknown). */
+  float2 forward = float2(0.0f);
 };
 
 /** New joints of a limb: positions, radius at every one, hip to ankle. */
@@ -113,6 +123,40 @@ struct Refit {
   Vector<float3> joint;
   Vector<float> radius;
 };
+
+/** Move the knee of a straight leg forward (see #KNEE_FORWARD); the joints between it and the hip
+ * and the ankle (Detail High) move half as far. A knee that is already forward, or clearly behind
+ * the line (a bird's or a digitigrade leg bends that way), stays. */
+void knee_forward(Refit &fit, const float2 &forward, const bool detail_high)
+{
+  const int knee = detail_high ? 2 : 1;
+  if (math::length(forward) <= 0.0f || fit.joint.size() <= knee + 1) {
+    return;
+  }
+  const float3 hip = fit.joint[0], ankle = fit.joint.last();
+  const float3 line = ankle - hip;
+  const float length = math::length(line);
+  if (length <= 0.0f) {
+    return;
+  }
+  float3 dir(forward.x, forward.y, 0.0f);
+  dir -= line * (math::dot(dir, line) / (length * length));
+  if (math::length(dir) < 0.5f) {
+    return; /* the leg lies along the foot: no sensible forward across it */
+  }
+  dir = math::normalize(dir);
+  const float target = std::min(KNEE_FORWARD * length, 0.5f * fit.radius[knee]);
+  const float now = math::dot(fit.joint[knee] - hip, dir);
+  if (now >= target || now < -target) {
+    return;
+  }
+  const float3 move = dir * (target - now);
+  fit.joint[knee] += move;
+  if (detail_high) {
+    fit.joint[1] += 0.5f * move;
+    fit.joint[3] += 0.5f * move;
+  }
+}
 
 /** Where the knee (elbow) goes on the limb with the joints `J`; the arc length of it. */
 float3 pick_knee(Span<float3> J, const float ratio, float &r_arc)
@@ -300,9 +344,16 @@ void shape_limb_joints(const PartsContext &ctx,
     }
   }
   /* Legs: the end bone is the one above a recognized foot, else the bone whose tail is nearest to
-   * the height of the ankle. */
+   * the height of the ankle. Only in a body with a recognized hand or foot (review 13): two long
+   * upright chains on the ground are also a squid's tentacles, a horseshoe, a plant's stems or a
+   * dragon's wing tips, where two bones with a knee are worse than the chains. */
+  const std::string foot_name = ctx.prefix + "foot";
+  bool body = false;
+  for (const int k : pb.bones.index_range()) {
+    body |= part_of(k) || pb.bones[k].name.compare(0, foot_name.size(), foot_name) == 0;
+  }
   const float g = ctx.ground.value_or(0.0f);
-  for (const int ci : find_biped_legs(ctx, chains, pb, FOOT_LEG_MIN)) {
+  for (const int ci : body ? find_biped_legs(ctx, chains, pb, FOOT_LEG_MIN) : Vector<int>()) {
     /* All legs on the ground are counted first (a fox has four, two of them short), only the long
      * ones of a humanoid are re-jointed. */
     if (chains[ci].length() < HUMANOID_LEG_MIN * ctx.diagonal) {
@@ -318,12 +369,17 @@ void shape_limb_joints(const PartsContext &ctx,
       continue;
     }
     int end_bone = -1;
+    float2 forward(0.0f);
     for (const int k : pb.bones.index_range()) {
-      const std::string &name = pb.bones[k].name;
-      if (pb.chain[k] == ci && pb.bones[k].parent >= 0 && pb.chain[pb.bones[k].parent] == ci &&
-          name.compare(0, ctx.prefix.size() + 4, ctx.prefix + "foot") == 0)
+      const BoneSpec &b = pb.bones[k];
+      if (pb.chain[k] == ci && b.parent >= 0 && pb.chain[b.parent] == ci &&
+          b.name.compare(0, foot_name.size(), foot_name) == 0)
       {
-        end_bone = pb.bones[k].parent;
+        end_bone = b.parent;
+        forward = float2(b.tail.x - b.head.x, b.tail.y - b.head.y);
+        if (math::length(forward) > 0.0f) {
+          forward = math::normalize(forward);
+        }
       }
     }
     if (end_bone < 0) {
@@ -341,6 +397,9 @@ void shape_limb_joints(const PartsContext &ctx,
     }
     if (end_bone >= 0) {
       add_limb(ci, end_bone, false);
+      if (!limbs.is_empty() && limbs.last().chain == ci) {
+        limbs.last().forward = forward;
+      }
     }
   }
   if (limbs.is_empty()) {
@@ -383,6 +442,9 @@ void shape_limb_joints(const PartsContext &ctx,
     Vector<float> R;
     limb_joints(limbs[i], J, R);
     fits[i] = refit_limb(J, R, limbs[i].arm ? ELBOW_RATIO : KNEE_RATIO, high);
+    if (!limbs[i].arm) {
+      knee_forward(fits[i], limbs[i].forward, high);
+    }
     if (twin_of[i] >= 0) {
       Refit &t = fits[twin_of[i]];
       t = fits[i];
