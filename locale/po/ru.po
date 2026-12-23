@@ -185248,8 +185248,8 @@ msgid "Rigid Pieces"
 msgstr "Жёсткие части"
 
 # BFA - machine translated, please review
-msgid "Every separate piece follows one bone (lamps, robots)"
-msgstr "Каждая отдельная часть следует за одной костью (лампы, роботы)"
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "Каждая вершина следует за одной костью: отдельная часть движется целиком (лампы, роботы), тело движется жёсткими частями"
 
 # BFA - machine translated, please review
 msgid "No weights: only the armature"
@@ -185576,3 +185576,59 @@ msgstr "Построено как отдельные жёсткие части, 
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
 msgstr "Арматура из меша готова. Кости: %d, %.1f s. Некоторые меши пропущены, см. редактор «Информация»"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "Привязка к родителю"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Выбирает веса по тому, как построен риг: «Привязка к родителю» для отдельных частей, являющихся отдельными объектами, «Жёсткие» для отдельных частей в одном объекте, «Сглаживание», когда форма «Комок», и «Автоматически» для остального"
+
+# BFA - machine translated, please review
+msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
+msgstr "Каждый объект, состоящий из одной жёсткой части, становится дочерним для своей кости: без групп вершин и модификатора «Арматура». Объект, которому нужно больше одной кости, получает жёсткие веса"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
+msgstr "Веса Авто: Привязка к родителю, риг состоит из отдельных частей из отдельных объектов"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
+msgstr "Веса Авто: Жёсткие, риг состоит из отдельных частей в одном объекте"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Smooth, the shape was built as a blob"
+msgstr "Веса Авто: Сглаживание, форма построена как комок"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
+msgstr "Веса Авто: Автоматически, форма построена из конечностей или листов"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from the volume"
+msgstr "Веса Авто: Автоматически, форма построена из объёма"
+
+# BFA - machine translated, please review
+msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
+msgstr "Веса: Привязка к родителю, каждая часть является дочерней для своей кости (объектов: %d)"
+
+# BFA - machine translated, please review
+msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
+msgstr "Объекты, которым нужно больше одной кости, получили жёсткие веса (объектов: %d)"
+
+# BFA - machine translated, please review
+msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
+msgstr "Жёсткие веса: кости без единой вершины пропущены (костей: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "Распознано: одна стопа (две кости пальцев стопы)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "Распознано: две стопы (две кости пальцев стопы)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "Распознано стоп: %d (две кости пальцев стопы)"

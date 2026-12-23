@@ -138059,8 +138059,8 @@ msgid "Rigid Pieces"
 msgstr "Katı Parçalar"
 
 # BFA - machine translated, please review
-msgid "Every separate piece follows one bone (lamps, robots)"
-msgstr "Her ayrı parça bir kemiği izler (lambalar, robotlar)"
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "Her köşe tek bir kemiği izler: ayrı bir parça bütün olarak hareket eder (lambalar, robotlar), bir gövde katı bölümler halinde hareket eder"
 
 # BFA - machine translated, please review
 msgid "No weights: only the armature"
@@ -138387,3 +138387,59 @@ msgstr "Ağırlıklar Katı olarak ayarlandığı için ayrı katı parçalar ol
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
 msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Bazı örgüler atlandı, Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "Ebeveynli"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Rig'in nasıl oluşturulduğuna uyan ağırlıkları seçer: ayrı nesneler olan ayrı parçalar için Ebeveynli, tek nesnedeki ayrı parçalar için Katı, Şekil Küme olduğunda Pürüzsüz, geri kalanı için Otomatik"
+
+# BFA - machine translated, please review
+msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
+msgstr "Tek bir katı parça olan her nesne kendi kemiğinin alt öğesi olur: köşe grubu ve Armatür değiştiricisi yoktur. Birden fazla kemik gerektiren nesne katı ağırlıklar alır"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
+msgstr "Ağırlıklar Otomatik: Ebeveynli, rig ayrı nesnelerden gelen ayrı parçalardan oluşuyor"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
+msgstr "Ağırlıklar Otomatik: Katı, rig tek nesnedeki ayrı parçalardan oluşuyor"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Smooth, the shape was built as a blob"
+msgstr "Ağırlıklar Otomatik: Pürüzsüz, şekil küme olarak oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
+msgstr "Ağırlıklar Otomatik: Otomatik, şekil uzuvlardan veya levhalardan oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from the volume"
+msgstr "Ağırlıklar Otomatik: Otomatik, şekil hacimden oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
+msgstr "Ağırlıklar: Ebeveynli, her parça kendi kemiğinin alt öğesidir (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
+msgstr "Birden fazla kemik gerektiren nesneler katı ağırlıklar aldı (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
+msgstr "Katı ağırlıklar: hiç köşesi olmayan kemikler çıkarıldı (kemikler: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "Tanındı: bir ayak (iki ayak parmağı kemiği)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "Tanındı: iki ayak (iki ayak parmağı kemiği)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "Tanınan ayaklar: %d (iki ayak parmağı kemiği)"
