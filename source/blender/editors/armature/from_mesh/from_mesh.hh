@@ -646,7 +646,6 @@ bool detect_assembly(const TriMeshRef &mesh,
                      int patches_merged = 0,
                      bool rigid_choice = false);
 
-/** One bone per shell, joints at the contacts, the shell that stands on the ground is the root. */
 /**
  * BFA - pieces and presets (#7373): the tree a person would build over separate parts, from the
  * large parts to the small ones. Starting at `root`, the largest part that touches the tree is
@@ -662,6 +661,8 @@ void attach_parts(Span<int> comp,
                   Span<Vector<int>> adj,
                   Vector<int> &r_order,
                   MutableSpan<int> r_parent);
+
+/** One bone per shell, joints at the contacts, the shell that stands on the ground is the root. */
 AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &assembly, float diagonal);
 
 /** \} */
