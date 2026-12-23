@@ -14,7 +14,11 @@
  *   radius of the two bones at the vertex). The weights come from distances to bones only, not
  *   from mesh connectivity, so they work on loose shells, overlapping tubes and open meshes
  *   (where bone heat fails).
- * - #rigid_weights: each shell follows ONE bone, the one most of its vertices are nearest to.
+ * - #rigid_weights: a shell that belongs to one bone follows it as a whole (the bone most of its
+ *   vertices are nearest to, when that is at least #PIECE_SHARE of them); a shell that spans
+ *   several bones (a body with its limbs in one piece) gives every vertex to the bone it is
+ *   nearest to, so each bone holds a region. BFA - pieces and presets (#7373): the whole shell
+ * went to one bone before and left the rest of a body's bones without influence.
  *
  * Invariants and limits:
  * - "Nearest capsule" uses d - r (distance to the bone axis minus the inside radius at that
@@ -43,6 +47,12 @@ namespace blender::ed::armature::from_mesh {
 namespace {
 
 constexpr int MAX_JOINT_NEIGHBOURS = 8;
+/**
+ * A shell follows one bone as a whole when that bone is the nearest one for at least this share of
+ * its vertices: a part that sits on one bone moves whole, a body that spans many bones does not
+ * collapse onto one of them.
+ */
+constexpr float PIECE_SHARE = 0.8f;
 
 struct BoneArrays {
   Vector<float3> head;
@@ -206,8 +216,9 @@ VertexWeights rigid_weights(Span<float3> vertices, Span<WeightBone> bones, Span<
       count[nearest[order[k]]]++;
     }
     const int bone = int(std::max_element(count.begin(), count.end()) - count.begin());
+    const bool one_piece = float(count[bone]) >= PIECE_SHARE * float(e - s);
     for (int k = s; k < e; k++) {
-      out.bone[order[k]][0] = bone;
+      out.bone[order[k]][0] = one_piece ? bone : nearest[order[k]];
       out.weight[order[k]][0] = 1.0f;
     }
     s = e;

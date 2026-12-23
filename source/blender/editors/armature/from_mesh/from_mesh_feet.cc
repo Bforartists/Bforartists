@@ -22,7 +22,8 @@
  *      landscape in which every toe tip is a summit (the same merge tree as the fingers of a
  *      hand). Summits in the front part of the foot that stick out far enough are toes; ordered
  *      across the foot they cannot cross each other. A foot with fewer than two toes (a shoe, a
- *      cartoon foot, a paw) gets one toe bone.
+ *      cartoon foot, a paw) gets one toe bone, or two across the front at High. So does a foot
+ *      whose toes are hidden in a shoe that is a shell of its own.
  *
  * The template follows the Detail option like the hands: Low = foot and one toe bone, Medium =
  * foot, big toe and one bone for the other toes, High = foot and per toe two bones.
@@ -37,6 +38,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "BLI_math_geom_c.hh"
 #include "BLI_math_vector.hh"
 
 #include "from_mesh_intern.hh"
@@ -62,6 +64,8 @@ constexpr float RING_DEPTH = 0.05f;
 /** The far points of the sole: this share of its vertices, at least #FAR_MIN. */
 constexpr float FAR_SHARE = 0.08f;
 constexpr int FAR_MIN = 3;
+/** The two halves of a foot front without toes lie this share of the foot width off the middle. */
+constexpr float HALF_OFFSET = 0.22f;
 /** A sole needs at least this many measuring points (a low-poly shoe has a box of four). */
 constexpr int SOLE_POINTS_MIN = 4;
 /** A foot reaches this many shin radii beyond the shin, is this many times longer than the shin
@@ -82,6 +86,11 @@ constexpr float TOE_LENGTH_MIN = 0.08f;
 /** The tip joint lies this share of the foot length inside the tip of the surface. */
 constexpr float TIP_INSET = 0.03f;
 constexpr int TOES_MAX = 5;
+/** A shoe lies closer than this share of the foot length around the toes. */
+constexpr float SHOE_REACH = 0.25f;
+/** A shell whose size differs less than this share from the foot's own is a copy of the skin (an
+ * outline hull, the inner side of a Solidify modifier), not a shoe. */
+constexpr float SKIN_COPY_SHARE = 0.02f;
 /** Bones of the leg whose head is lower than this (hip heights) above the ankle are replaced. */
 constexpr float CUT_ABOVE_ANKLE = 0.06f;
 /** The leg bone that ends at the ankle must be at least this many hip heights long. */
@@ -178,7 +187,30 @@ struct FootFit {
   float hip_height = 0.0f;
   /** Toes from the inner one (big toe) outward; empty = no separate toes were found. */
   Vector<ToeFit> toes;
+  /**
+   * BFA - pieces and presets (#7373): a foot without separate toes (a shoe) at High gets the
+   * Medium template: the inner half and the outer half of the front, so the toes of the foot in
+   * the shoe can still wriggle. Inner half first; empty when the foot has separate toes.
+   */
+  Vector<ToeFit> halves;
 };
+
+/** One toe for all the toes but the big one. */
+ToeFit other_toes(Span<ToeFit> toes)
+{
+  ToeFit t;
+  t.base = t.tip = float3(0.0f);
+  float width = 0.0f;
+  for (const int i : toes.index_range().drop_front(1)) {
+    t.base += toes[i].base;
+    t.tip += toes[i].tip;
+    width = std::max(width, math::distance(toes[i].tip, toes[1].tip));
+  }
+  t.base /= float(toes.size() - 1);
+  t.tip /= float(toes.size() - 1);
+  t.radius = std::max(0.5f * width, toes[1].radius);
+  return t;
+}
 
 /** Chains that hang on `root` (directly or through other chains), `root` included. */
 Vector<char> chains_below(const Vector<Chain> &chains, const int root)
@@ -219,6 +251,38 @@ struct TipFind {
   float lateral = 0.0f;
   float along = 0.0f;
 };
+
+/**
+ * BFA - pieces and presets (#7373): the toes are hidden in a closed shoe. Close above and close in
+ * front of the tips of more than half of the toes lies another shell (`shoe`, three corners per
+ * triangle). A sandal or a strap is open in front, a toenail is not in front of the tip, a skirt
+ * is far above it.
+ */
+bool toes_in_shoe(const Patch &patch,
+                  Span<TipFind> toes,
+                  Span<float3> shoe,
+                  const float2 &fwd,
+                  const float reach)
+{
+  const float3 directions[2] = {float3(0.0f, 0.0f, 1.0f), float3(fwd.x, fwd.y, 0.0f)};
+  int covered = 0;
+  for (const TipFind &toe : toes) {
+    const float3 &tip = patch.P[toe.peak];
+    bool all = true;
+    for (const float3 &direction : directions) {
+      bool hit = false;
+      for (int i = 0; i < shoe.size() && !hit; i += 3) {
+        float distance;
+        hit = isect_ray_tri_v3(
+                  tip, direction, shoe[i], shoe[i + 1], shoe[i + 2], &distance, nullptr) &&
+              distance < reach;
+      }
+      all &= hit;
+    }
+    covered += all;
+  }
+  return 2 * covered > toes.size();
+}
 
 /**
  * Fit the foot of one leg. `capsules` are the bones of the piece, `bone_in` marks the leg's (its
@@ -511,6 +575,19 @@ bool fit_foot(const PartsContext &ctx,
     return false;
   }
   r_fit.toes.clear();
+  r_fit.halves.clear();
+  if (toes.size() < 2) {
+    const float inner_sign = math::dot(inner, side) > 0.0f ? 1.0f : -1.0f;
+    for (int half = 0; half < 2; half++) {
+      const float lateral = ball_side +
+                            (half == 0 ? inner_sign : -inner_sign) * HALF_OFFSET * foot_width;
+      ToeFit t;
+      t.base = place(ball_along, lateral, ball_z);
+      t.tip = place(e_max - TIP_INSET * foot_length, lateral, g + 0.8f * (ball_z - g));
+      t.radius = std::max(HALF_OFFSET * foot_width, 1e-6f);
+      r_fit.halves.append(t);
+    }
+  }
   if (toes.size() >= 2) {
     float gap = 0.0f;
     for (int i = 0; i + 1 < toes.size(); i++) {
@@ -524,6 +601,38 @@ bool fit_foot(const PartsContext &ctx,
           toes[i].along - TIP_INSET * foot_length, toes[i].lateral, g + 0.8f * (ball_z - g));
       t.radius = std::max(0.5f * gap * (i == 0 ? 1.3f : 1.0f), 1e-6f);
       r_fit.toes.append(t);
+    }
+    /* BFA - pieces and presets (#7373): bare toes in a shoe of its own shell. At High two bones
+     * for every toe would sit unseen in the shoe, so it gets the same two bones as at Medium: the
+     * big toe and the others together. */
+    if (hand_depth(ctx.detail) == HandDepth::High) {
+      Vector<int> label_of(ctx.positions.size(), -1);
+      for (const int i : patch_all.global.index_range()) {
+        label_of[patch_all.global[i]] = label[i];
+      }
+      Vector<float3> shoe;
+      for (const int3 &t : ctx.tris) {
+        const int s = label_of[t.x];
+        if (s < 0 || s == shell || label_of[t.y] != s || label_of[t.z] != s ||
+            std::abs(shell_size[s] - shell_size[shell]) < SKIN_COPY_SHARE * shell_size[shell])
+        {
+          continue;
+        }
+        shoe.extend({ctx.positions[t.x], ctx.positions[t.y], ctx.positions[t.z]});
+      }
+      /* A small shoe is left out of the analysis (it only follows the body). */
+      for (const int3 &t : ctx.left_out_tris) {
+        const float3 corners[3] = {
+            ctx.left_out_positions[t.x], ctx.left_out_positions[t.y], ctx.left_out_positions[t.z]};
+        if (std::min({corners[0].z, corners[1].z, corners[2].z}) <= z_cut) {
+          shoe.extend({corners[0], corners[1], corners[2]});
+        }
+      }
+      if (toes_in_shoe(patch, toes, shoe, fwd, SHOE_REACH * foot_length)) {
+        r_fit.halves.append(r_fit.toes[0]);
+        r_fit.halves.append(other_toes(r_fit.toes));
+        r_fit.toes.clear();
+      }
     }
   }
   return true;
@@ -623,6 +732,13 @@ void build_foot(const FootFit &fit,
       head_joint = tail_joint;
     }
   };
+  if (!separate && depth == HandDepth::High && fit.halves.size() == 2) {
+    /* BFA - pieces and presets (#7373): no separate toes at High: two bones across the front (the
+     * Medium template), the inner half and the rest, so the toes can wriggle in a shoe. */
+    toe_chain("toe.big", fit.halves[0].base, fit.halves[0].tip, fit.halves[0].radius, 1);
+    toe_chain("toe", fit.halves[1].base, fit.halves[1].tip, fit.halves[1].radius, 1);
+    return;
+  }
   if (!separate || depth == HandDepth::Mitten) {
     /* Low, or no separate toes: one toe bone from the ball to the front (all toes together). */
     float3 to = fit.front;
@@ -641,16 +757,8 @@ void build_foot(const FootFit &fit,
     /* The big toe, and one bone for the others when there are others. */
     toe_chain("toe.big", fit.toes[0].base, fit.toes[0].tip, fit.toes[0].radius, 1);
     if (count > 1) {
-      float3 base(0.0f), tip(0.0f);
-      float hi = 0.0f;
-      for (int i = 1; i < count; i++) {
-        base += fit.toes[i].base;
-        tip += fit.toes[i].tip;
-        hi = std::max(hi, math::distance(fit.toes[i].tip, fit.toes[1].tip));
-      }
-      base /= float(count - 1);
-      tip /= float(count - 1);
-      toe_chain("toe", base, tip, std::max(0.5f * hi, fit.toes[1].radius), 1);
+      const ToeFit others = other_toes(fit.toes);
+      toe_chain("toe", others.base, others.tip, others.radius, 1);
     }
     return;
   }
@@ -898,6 +1006,7 @@ void recognize_feet(const PartsContext &ctx,
       RecognizedFoot rf;
       rf.count = 1;
       rf.toes = toes;
+      rf.toe_bones = toes == 0 && depth == HandDepth::High && !a.fit.halves.is_empty() ? 2 : 1;
       rf.piece = ctx.piece_index;
       report.append(rf);
     }

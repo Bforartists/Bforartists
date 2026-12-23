@@ -24,6 +24,9 @@ struct PartsContext {
   /** The mesh in the frame of the bones (the mirror frame of a symmetric rig). */
   Span<float3> positions;
   Span<int3> tris;
+  /** BFA - pieces and presets (#7373): shells left out of the analysis (a shoe), same frame. */
+  Span<float3> left_out_positions;
+  Span<int3> left_out_tris;
   /** Box diagonal of the whole mesh. */
   float diagonal = 1.0f;
   /** Height of the lowest point of the shape: a limb that reaches it is a leg. */
@@ -98,5 +101,15 @@ void shape_limb_joints(const PartsContext &ctx,
                        const Vector<Chain> &chains,
                        PieceBones &pb,
                        JointIds &joints);
+
+/**
+ * BFA - pieces and presets (#7373): after the part templates are fitted, every joint of a
+ * recognized hand, foot, knee or elbow must lie inside the mesh. A joint that ray parity and the
+ * nearest face both find outside is pulled to the middle of the first stretch of mesh behind the
+ * surface point nearest to it, when that is near (see from_mesh_inside.cc). Mirrored twins stay
+ * mirrored.
+ * Returns the number of joints that were moved.
+ */
+int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, PieceBones &pb);
 
 }  // namespace blender::ed::armature::from_mesh

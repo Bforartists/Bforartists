@@ -575,6 +575,8 @@ struct PieceBone {
   int parent = -1;
   /** Shell label of the part, -1 for the root bone. */
   int shell = -1;
+  /** BFA - pieces and presets (#7373): the direction of the part's second side (the roll). */
+  float3 roll = float3(0.0f);
 };
 
 struct AssemblyRig {

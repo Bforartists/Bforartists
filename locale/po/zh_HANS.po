@@ -185247,8 +185247,8 @@ msgid "Rigid Pieces"
 msgstr "刚性部件"
 
 # BFA - machine translated, please review
-msgid "Every separate piece follows one bone (lamps, robots)"
-msgstr "每个分离部件跟随一根骨骼（灯、机器人）"
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "每个顶点跟随一根骨骼：分离部件整体移动（灯、机器人），身体按刚性分段移动"
 
 # BFA - machine translated, please review
 msgid "No weights: only the armature"
@@ -185575,3 +185575,59 @@ msgstr "因为权重设为刚性，所以生成为独立的刚性部件"
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
 msgstr "网格生成骨架完成。骨骼：%d，%.1f s。部分网格已被跳过，见信息编辑器"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "设为子级"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "按绑定的构建方式选择权重：分属不同对象的分离部件用设为子级，同一对象内的分离部件用刚性，形状为团块时用平滑，其余用自动"
+
+# BFA - machine translated, please review
+msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
+msgstr "每个仅为一个刚性部件的对象会成为其骨骼的子级：不使用顶点组，也不使用骨架修改器。需要多根骨骼的对象使用刚性权重"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
+msgstr "权重自动：设为子级，绑定由来自不同对象的分离部件组成"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
+msgstr "权重自动：刚性，绑定由同一对象内的分离部件组成"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Smooth, the shape was built as a blob"
+msgstr "权重自动：平滑，形状已按团块构建"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
+msgstr "权重自动：自动，形状已从肢体或片状构建"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from the volume"
+msgstr "权重自动：自动，形状已从体积构建"
+
+# BFA - machine translated, please review
+msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
+msgstr "权重：设为子级，每个部件是其骨骼的子级（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
+msgstr "需要多根骨骼的对象已使用刚性权重（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
+msgstr "刚性权重：已省略不含任何顶点的骨骼（骨骼：%d）"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "已识别：一只脚（两根脚趾骨骼）"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "已识别：两只脚（两根脚趾骨骼）"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "已识别的脚：%d（两根脚趾骨骼）"

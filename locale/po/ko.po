@@ -168613,8 +168613,8 @@ msgid "Rigid Pieces"
 msgstr "단단한 조각"
 
 # BFA - machine translated, please review
-msgid "Every separate piece follows one bone (lamps, robots)"
-msgstr "분리된 각 조각이 뼈대 하나를 따릅니다 (램프, 로봇)"
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "모든 버텍스가 뼈대 하나를 따릅니다: 분리된 조각은 통째로 움직이고(램프, 로봇), 몸은 단단한 부분들로 움직입니다"
 
 # BFA - machine translated, please review
 msgid "No weights: only the armature"
@@ -168941,3 +168941,59 @@ msgstr "웨이트가 단단함으로 설정되어 분리된 단단한 조각으�
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
 msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 일부 메시를 건너뛰었습니다. 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "페어런트"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "리그가 만들어진 방식에 맞는 웨이트를 고릅니다: 별개의 오브젝트인 분리된 조각은 페어런트, 한 오브젝트 안의 분리된 조각은 단단함, 셰이프가 덩어리이면 스무스, 나머지는 자동화"
+
+# BFA - machine translated, please review
+msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
+msgstr "단단한 조각 하나로 된 각 오브젝트는 해당 뼈대의 자식이 됩니다: 버텍스 그룹도 아마튜어 모디파이어도 없습니다. 뼈대가 두 개 이상 필요한 오브젝트에는 단단한 웨이트를 줍니다"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
+msgstr "웨이트 자동: 페어런트, 리그가 별개의 오브젝트에서 온 분리된 조각으로 이루어져 있습니다"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
+msgstr "웨이트 자동: 단단한, 리그가 한 오브젝트 안의 분리된 조각으로 이루어져 있습니다"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Smooth, the shape was built as a blob"
+msgstr "웨이트 자동: 스무스, 셰이프를 덩어리로 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
+msgstr "웨이트 자동: 자동화, 셰이프를 팔다리 또는 시트로 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from the volume"
+msgstr "웨이트 자동: 자동화, 셰이프를 볼륨으로 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
+msgstr "웨이트: 페어런트, 각 조각은 해당 뼈대의 자식입니다 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
+msgstr "뼈대가 두 개 이상 필요한 오브젝트에는 단단한 웨이트를 주었습니다 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
+msgstr "단단한 웨이트: 버텍스가 없는 뼈대는 제외했습니다 (뼈대: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "인식됨: 발 한 개 (발가락 뼈대 두 개)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "인식됨: 발 두 개 (발가락 뼈대 두 개)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "인식된 발: %d (발가락 뼈대 두 개)"

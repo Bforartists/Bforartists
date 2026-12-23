@@ -183782,8 +183782,8 @@ msgid "Rigid Pieces"
 msgstr "Pièces rigides"
 
 # BFA - machine translated, please review
-msgid "Every separate piece follows one bone (lamps, robots)"
-msgstr "Chaque pièce séparée suit un os (lampes, robots)"
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "Chaque sommet suit un os : une pièce séparée bouge en entier (lampes, robots), un corps bouge en parties rigides"
 
 # BFA - machine translated, please review
 msgid "No weights: only the armature"
@@ -184110,3 +184110,59 @@ msgstr "Construit en pièces rigides séparées car Poids est réglé sur Rigide
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
 msgstr "Armature depuis maillage terminée. Os : %d, %.1f s. Certains maillages ont été ignorés, voir l'éditeur Infos"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "Parenté"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Choisit les poids adaptés à la façon dont l'armature a été construite : Parenté pour des pièces séparées qui sont des objets séparés, Rigide pour des pièces séparées dans un seul objet, Adoucir quand la Forme est Masse, Automatique pour le reste"
+
+# BFA - machine translated, please review
+msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
+msgstr "Chaque objet qui forme une seule pièce rigide devient enfant de son os : pas de groupes de sommets ni de modificateur Armature. Un objet qui a besoin de plus d'un os reçoit des poids rigides"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
+msgstr "Poids Auto : Parenté, l'armature est faite de pièces séparées provenant d'objets séparés"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
+msgstr "Poids Auto : Rigide, l'armature est faite de pièces séparées dans un seul objet"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Smooth, the shape was built as a blob"
+msgstr "Poids Auto : Adoucir, la forme a été construite comme une masse"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
+msgstr "Poids Auto : Automatique, la forme a été construite à partir de membres ou de feuilles"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from the volume"
+msgstr "Poids Auto : Automatique, la forme a été construite à partir du volume"
+
+# BFA - machine translated, please review
+msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
+msgstr "Poids : Parenté, chaque pièce est enfant de son os (objets : %d)"
+
+# BFA - machine translated, please review
+msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
+msgstr "Les objets qui ont besoin de plus d'un os ont reçu des poids rigides (objets : %d)"
+
+# BFA - machine translated, please review
+msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
+msgstr "Poids rigides : les os sans aucun sommet ont été omis (os : %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "Reconnu : un pied (deux os d'orteil)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "Reconnu : deux pieds (deux os d'orteil)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "Pieds reconnus : %d (deux os d'orteil)"

@@ -185182,8 +185182,8 @@ msgid "Rigid Pieces"
 msgstr "Các Mảnh Cứng"
 
 # BFA - machine translated, please review
-msgid "Every separate piece follows one bone (lamps, robots)"
-msgstr "Mỗi mảnh tách rời đi theo một xương (đèn, robot)"
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "Mỗi đỉnh đi theo một xương: mảnh tách rời di chuyển nguyên khối (đèn, robot), thân thể di chuyển theo từng phần cứng"
 
 # BFA - machine translated, please review
 msgid "No weights: only the armature"
@@ -185510,3 +185510,59 @@ msgstr "Dựng thành các mảnh cứng riêng biệt vì Trọng Số được
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
 msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Một số khung lưới đã bị bỏ qua, xem trình biên tập Thông Tin"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "Gán Phụ Huynh"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Chọn trọng số phù hợp với cách khung rối được tạo: Gán Phụ Huynh cho các mảnh tách rời là các đối tượng riêng, Cứng cho các mảnh tách rời trong một đối tượng, Làm Mịn khi Hình Dạng là Khối, Tự Động cho phần còn lại"
+
+# BFA - machine translated, please review
+msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
+msgstr "Mỗi đối tượng là một mảnh cứng sẽ trở thành con của xương của nó: không có nhóm đỉnh, không có bộ điều chỉnh Khung Rối. Đối tượng cần nhiều hơn một xương được gán trọng số cứng"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
+msgstr "Trọng Số Tự Động: Gán Phụ Huynh, khung rối gồm các mảnh tách rời từ các đối tượng riêng"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
+msgstr "Trọng Số Tự Động: Cứng, khung rối gồm các mảnh tách rời trong một đối tượng"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Smooth, the shape was built as a blob"
+msgstr "Trọng Số Tự Động: Làm Mịn, hình dạng được tạo thành một khối"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
+msgstr "Trọng Số Tự Động: Tự Động, hình dạng được tạo từ chi hoặc tấm"
+
+# BFA - machine translated, please review
+msgid "Weights Auto: Automatic, the shape was built from the volume"
+msgstr "Trọng Số Tự Động: Tự Động, hình dạng được tạo từ thể tích"
+
+# BFA - machine translated, please review
+msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
+msgstr "Trọng Số: Gán Phụ Huynh, mỗi mảnh là con của xương của nó (đối tượng: %d)"
+
+# BFA - machine translated, please review
+msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
+msgstr "Các đối tượng cần nhiều hơn một xương đã được gán trọng số cứng (đối tượng: %d)"
+
+# BFA - machine translated, please review
+msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
+msgstr "Trọng số cứng: đã bỏ các xương không giữ đỉnh nào (xương: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "Nhận diện: một bàn chân (hai xương ngón chân)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "Nhận diện: hai bàn chân (hai xương ngón chân)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "Số bàn chân nhận diện: %d (hai xương ngón chân)"

@@ -179,7 +179,19 @@ constexpr int CLEANUP_NOTE_MIN_PARTS = 3;
 /** Detail values of the preset row (Low, Medium, High). */
 constexpr float DETAIL_LOW = 0.3f, DETAIL_MEDIUM = 0.6f, DETAIL_HIGH = 0.9f;
 
-enum class WeightMode : int { Smooth = 0, Auto = 1, Rigid = 2, None = 3 };
+/**
+ * BFA - pieces and presets (#7373): #Auto is the preset that picks the weights from how the rig
+ * was built (see #resolve_auto_weights); #Automatic is Blender's bone heat as before. The values
+ * of the old items stay, new ones are added behind them.
+ */
+enum class WeightMode : int {
+  Smooth = 0,
+  Automatic = 1,
+  Rigid = 2,
+  None = 3,
+  Auto = 4,
+  Parented = 5,
+};
 enum class DetailPreset : int { Low = 0, Medium = 1, High = 2, Custom = 3 };
 
 /* -------------------------------------------------------------------- */
@@ -1037,6 +1049,37 @@ static void parent_with_empty_groups(bContext *C,
       C, op, scene, mesh_ob, armature, armature_world, old, ed::object::PAR_ARMATURE_NAME);
 }
 
+/**
+ * BFA - pieces and presets (#7373): Weights Parented. The object becomes the child of one bone of
+ * the rig (bone parent, no Armature modifier, no vertex groups) and keeps its place in the world:
+ * the parent inverse is computed from the matrices like in #set_mesh_parent, with the matrix of
+ * the bone (as the evaluated rig has it) in place of the rig's. The old parent is remembered by
+ * the caller (#write_parent_props), so Remove gives it back exactly.
+ */
+static void parent_to_bone(Main *bmain,
+                           Depsgraph *depsgraph,
+                           Scene *scene,
+                           Object &mesh_ob,
+                           Object &armature,
+                           const char *bone_name,
+                           const ParentRecord &old)
+{
+  mesh_ob.parent = &armature;
+  mesh_ob.partype = PARBONE;
+  STRNCPY(mesh_ob.parsubstr, bone_name);
+  mesh_ob.parent_bone_head_tail_factor = 1.0f;
+  unit_m4(mesh_ob.parentinv);
+  const float4x4 bone_matrix = BKE_object_calc_parent(depsgraph, scene, &mesh_ob);
+  bool ok = false;
+  const float4x4 bone_inverse = math::invert(bone_matrix, ok);
+  if (ok) {
+    const float4x4 inverse = bone_inverse * old.parent_matrix * old.inverse_matrix();
+    copy_m4_m4(mesh_ob.parentinv, inverse.ptr());
+  }
+  BKE_collection_object_parented_sort_index_reset(*bmain, mesh_ob);
+  DEG_id_tag_update(&mesh_ob.id, ID_RECALC_TRANSFORM);
+}
+
 /** The Mirror modifiers that are shown in the viewport (the evaluated mesh the analysis reads). */
 static bool is_viewport_modifier(const ModifierData &md, const ModifierType type)
 {
@@ -1337,6 +1380,11 @@ static bool armature_in_use(Main *bmain, const Object *armature)
 {
   for (const Object &ob_ref : bmain->objects) {
     const Object *ob = &ob_ref;
+    /* BFA - pieces and presets (#7373): an object that hangs on a bone of the rig (Weights
+     * Parented) uses it without a modifier. */
+    if (ob->parent == armature && ob->partype == PARBONE && has_run_marker(*ob)) {
+      return true;
+    }
     for (const ModifierData &md_ref : ob->modifiers) {
       const ModifierData *md = &md_ref;
       if (md->type == eModifierType_Armature &&
@@ -1766,6 +1814,19 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
             line, sizeof(line), RPT_("Recognized feet: %d (toes: %d)"), f.count, f.toes);
       }
     }
+    else if (f.toe_bones == 2) {
+      /* BFA - pieces and presets (#7373): a shoe at High, two bones across the front. */
+      if (f.count == 1) {
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: one foot (two toe bones)"));
+      }
+      else if (f.count == 2) {
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: two feet (two toe bones)"));
+      }
+      else {
+        BLI_snprintf_utf8(
+            line, sizeof(line), RPT_("Recognized feet: %d (two toe bones)"), f.count);
+      }
+    }
     else if (f.count == 1) {
       BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: one foot (one toe bone)"));
     }
@@ -1946,6 +2007,120 @@ static std::string summary_symmetry_text(const RigResult &rig)
 }
 
 /**
+ * BFA - pieces and presets (#7373): Weights Auto takes the weights that fit how the rig was built,
+ * and says which and why (the stage line). Separate pieces of several objects become children of
+ * their bones, pieces inside one object are weighted Rigid, a shape the user set to Blob Smooth,
+ * everything else Automatic (which still falls back to Smooth when the bone heat fails or the mesh
+ * is heavy). An explicit choice is never changed. Shape Auto also builds hands, feet, people and
+ * animals from the volume (the Blob method); they keep the bone heat of the old default, which
+ * holds fingers and legs apart better than Smooth.
+ */
+static WeightMode resolve_auto_weights(const WeightMode requested,
+                                       const RigResult &rig,
+                                       const bool blob_chosen,
+                                       const int64_t object_count,
+                                       std::string &r_line)
+{
+  if (requested != WeightMode::Auto) {
+    return requested;
+  }
+  if (rig.method == "PIECES") {
+    if (object_count > 1) {
+      r_line = RPT_(
+          "Weights Auto: Parented, the rig is made of separate pieces from separate "
+          "objects");
+      return WeightMode::Parented;
+    }
+    r_line = RPT_("Weights Auto: Rigid, the rig is made of separate pieces in one object");
+    return WeightMode::Rigid;
+  }
+  if (rig.method == "BLOB") {
+    if (blob_chosen) {
+      r_line = RPT_("Weights Auto: Smooth, the shape was built as a blob");
+      return WeightMode::Smooth;
+    }
+    r_line = RPT_("Weights Auto: Automatic, the shape was built from the volume");
+    return WeightMode::Automatic;
+  }
+  r_line = RPT_("Weights Auto: Automatic, the shape was built from limbs or sheets");
+  return WeightMode::Automatic;
+}
+
+/** The mirrored name of a bone (.L <-> .R), empty when it has no side. */
+static std::string mirrored_bone_name(const std::string &name)
+{
+  if (name.size() > 2 &&
+      (name.compare(name.size() - 2, 2, ".L") == 0 || name.compare(name.size() - 2, 2, ".R") == 0))
+  {
+    return name.substr(0, name.size() - 1) + (name.back() == 'L' ? 'R' : 'L');
+  }
+  return "";
+}
+
+/**
+ * BFA - pieces and presets (#7373): with Rigid weights a vertex follows one bone, so a bone that
+ * holds no vertex and has no bone below it that stays is not needed (an empty tip of a tail, a
+ * toe, an ear). Those bones are dissolved. A bone that holds nothing but carries bones that stay
+ * is kept: it is the joint they turn around (the hip of a leg whose upper part the body holds, the
+ * head above the face bones, a spine bone between two others). The root handle stays, and so does
+ * a bone whose mirrored twin stays, so the .L and .R pairs stay complete. \a used has one flag per
+ * bone. Returns the old index of every bone mapped to its new one (-1 for a dissolved bone); the
+ * list is as long as the old bone list.
+ */
+static Vector<int> dissolve_unused_bones(Vector<BoneSpec> &bones, const Span<bool> used)
+{
+  const int n = bones.size();
+  Map<std::string, int> index_of;
+  for (const int i : IndexRange(n)) {
+    index_of.add(bones[i].name, i);
+  }
+  Vector<bool> keep(n, true);
+  for (const int i : IndexRange(n)) {
+    keep[i] = i == 0 || bones[i].no_deform || used[i];
+  }
+  /* A kept bone keeps every bone above it, and a twin keeps its twin; repeated until nothing
+   * changes (each pass only adds bones, so it ends). */
+  for (bool changed = true; changed;) {
+    changed = false;
+    for (const int i : IndexRange(n)) {
+      if (!keep[i]) {
+        continue;
+      }
+      const int parent = bones[i].parent;
+      if (parent >= 0 && !keep[parent]) {
+        keep[parent] = true;
+        changed = true;
+      }
+      const std::string twin = mirrored_bone_name(bones[i].name);
+      const int *t = twin.empty() ? nullptr : index_of.lookup_ptr(twin);
+      if (t != nullptr && !keep[*t]) {
+        keep[*t] = true;
+        changed = true;
+      }
+    }
+  }
+  Vector<int> remap(n, -1);
+  int next = 0;
+  for (const int i : IndexRange(n)) {
+    if (keep[i]) {
+      remap[i] = next++;
+    }
+  }
+  Vector<BoneSpec> kept;
+  for (const int i : IndexRange(n)) {
+    if (!keep[i]) {
+      continue;
+    }
+    /* The parent of a kept bone is kept (see above), so the chain and its connections stay. */
+    BoneSpec bone = std::move(bones[i]);
+    bone.parent = bone.parent >= 0 ? remap[bone.parent] : -1;
+    kept.append(std::move(bone));
+  }
+  bones = std::move(kept);
+  return remap;
+}
+
+/**
  * Triangles of the selection, counted the way the gather step reads them: the evaluated mesh (so
  * modifiers count), where a face with n corners gives n - 2 triangles, that is corners - 2 x faces
  * for the whole mesh, without triangulating anything. In Edit Mode the evaluated mesh is the edit
@@ -2032,7 +2207,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * built (see #RigOptions::rigid_parts). */
   options.rigid_parts = WeightMode(RNA_enum_get(op->ptr, "weights")) == WeightMode::Rigid;
   options.variation = RNA_int_get(op->ptr, "variation");
-  const WeightMode weight_mode = WeightMode(RNA_enum_get(op->ptr, "weights"));
+  const WeightMode requested_weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
   const bool in_front = RNA_boolean_get(op->ptr, "in_front");
   const int display_type = RNA_enum_get(op->ptr, "display_type");
@@ -2040,8 +2215,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * Smooth weights where Automatic was asked: bone heat cannot be stopped with Esc and takes many
    * minutes on it. Decided on the total of all selected meshes, so several light meshes that
    * together pass the limit are all weighted Smooth. */
-  const bool heavy_smooth = weight_mode == WeightMode::Auto &&
-                            selected_triangle_count(C, meshes) > HEAVY_MESH_TRIANGLES;
+  const bool heavy_mesh = selected_triangle_count(C, meshes) > HEAVY_MESH_TRIANGLES;
 
   /* The edits of Edit Mode are written to the mesh; the undo step of this operator returns to
    * Edit Mode with them. */
@@ -2176,6 +2350,89 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     return cancel();
   }
   make_bone_names_fit(rig.bones);
+
+  /* BFA - pieces and presets (#7373): Weights Auto becomes the weights that fit how the rig was
+   * built; the heavy-mesh rule then applies to an Automatic pick as it does to an explicit one. */
+  std::string auto_pick_line;
+  const WeightMode weight_mode = resolve_auto_weights(
+      requested_weights, rig, options.shape == Shape::Blob, meshes.size(), auto_pick_line);
+  const bool heavy_smooth = weight_mode == WeightMode::Automatic && heavy_mesh;
+
+  /* BFA - the weights of a Rigid body are made before the armature exists: bones that carry no
+   * vertex are dissolved from the rig (see #dissolve_unused_bones), so the capsules, the merged
+   * shells and the Rigid weights are prepared here, and the weights are written below. */
+  Vector<WeightBone> capsules;
+  Vector<int> deform_ids;
+  auto refresh_capsules = [&]() {
+    /* BFA - the root bone never deforms: the own weights see only the deform bones, and their
+     * results are turned back into indices of the whole bone list. */
+    const Vector<WeightBone> all_capsules = weight_bones(rig.bones);
+    capsules.clear();
+    deform_ids.clear();
+    for (const int i : rig.bones.index_range()) {
+      if (!rig.bones[i].no_deform) {
+        capsules.append(all_capsules[i]);
+        deform_ids.append(i);
+      }
+    }
+  };
+  refresh_capsules();
+  auto to_all_bones = [&](VertexWeights w) {
+    for (int4 &b : w.bone) {
+      for (int k = 0; k < 4; k++) {
+        b[k] = b[k] >= 0 ? deform_ids[b[k]] : -1;
+      }
+    }
+    return w;
+  };
+  /* BFA - cleanup: Rigid weights follow the shells of the merged copy, so a seam split of the
+   * original mesh does not send the two sides of a seam to different bones. Computed once, when
+   * needed; a mesh the modifiers changed in vertex count has no map and uses its own shells. */
+  Vector<int> analysis_shell;
+  auto merged_vertex_shells = [&](const Object &ob, const int object_index) {
+    const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
+    const int first = gathered.source_offsets[object_index];
+    if (gathered.source_offsets[object_index + 1] - first != mesh.verts_num) {
+      return original_vertex_shells(ob);
+    }
+    if (analysis_shell.is_empty()) {
+      analysis_shell = vertex_shells({gathered.positions, gathered.tris});
+    }
+    Vector<int> out(mesh.verts_num);
+    for (const int i : IndexRange(mesh.verts_num)) {
+      out[i] = analysis_shell[gathered.source_to_analysis[first + i]];
+    }
+    return out;
+  };
+  Vector<VertexWeights> rigid_of(meshes.size());
+  int dissolved_bones = 0;
+  if (weight_mode == WeightMode::Rigid && rig.method != "PIECES" && !capsules.is_empty()) {
+    Set<const Mesh *> seen;
+    Vector<bool> used(rig.bones.size(), false);
+    for (const int object_index : meshes.index_range()) {
+      Object *ob = meshes[object_index];
+      if (!seen.add(id_cast<const Mesh *>(ob->data))) {
+        continue;
+      }
+      rigid_of[object_index] = to_all_bones(
+          rigid_weights(world_vertices(*ob), capsules, merged_vertex_shells(*ob, object_index)));
+      for (const int4 &b : rigid_of[object_index].bone) {
+        if (b[0] >= 0) {
+          used[b[0]] = true;
+        }
+      }
+    }
+    const Vector<int> remap = dissolve_unused_bones(rig.bones, used);
+    dissolved_bones = remap.size() - rig.bones.size();
+    if (dissolved_bones > 0) {
+      for (VertexWeights &w : rigid_of) {
+        for (int4 &b : w.bone) {
+          b[0] = b[0] >= 0 ? remap[b[0]] : -1;
+        }
+      }
+      refresh_capsules();
+    }
+  }
 
   /* BFA - vertex groups named like a new bone (hardening, #7373). The root bone never gets a
    * group, so only the deform bones count. A group the tool made on an earlier run (the remembered
@@ -2390,44 +2647,6 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * the weights read it (see #parent_without_evaluation). */
   depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   cursor.update(ARMATURE_SHARE);
-  /* BFA - the root bone never deforms: the own weights see only the deform bones, and their
-   * results are turned back into indices of the whole bone list. */
-  const Vector<WeightBone> all_capsules = weight_bones(rig.bones);
-  Vector<WeightBone> capsules;
-  Vector<int> deform_ids;
-  for (const int i : rig.bones.index_range()) {
-    if (!rig.bones[i].no_deform) {
-      capsules.append(all_capsules[i]);
-      deform_ids.append(i);
-    }
-  }
-  auto to_all_bones = [&](VertexWeights w) {
-    for (int4 &b : w.bone) {
-      for (int k = 0; k < 4; k++) {
-        b[k] = b[k] >= 0 ? deform_ids[b[k]] : -1;
-      }
-    }
-    return w;
-  };
-  /* BFA - cleanup: Rigid weights follow the shells of the merged copy, so a seam split of the
-   * original mesh does not send the two sides of a seam to different bones. Computed once, when
-   * needed; a mesh the modifiers changed in vertex count has no map and uses its own shells. */
-  Vector<int> analysis_shell;
-  auto merged_vertex_shells = [&](const Object &ob, const int object_index) {
-    const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
-    const int first = gathered.source_offsets[object_index];
-    if (gathered.source_offsets[object_index + 1] - first != mesh.verts_num) {
-      return original_vertex_shells(ob);
-    }
-    if (analysis_shell.is_empty()) {
-      analysis_shell = vertex_shells({gathered.positions, gathered.tris});
-    }
-    Vector<int> out(mesh.verts_num);
-    for (const int i : IndexRange(mesh.verts_num)) {
-      out[i] = analysis_shell[gathered.source_to_analysis[first + i]];
-    }
-    return out;
-  };
   int fell_back = 0;
   bool heavy_used = false;
   /* The order in which the groups of this rig are made: the bones of the armature depth first. */
@@ -2614,6 +2833,40 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     write_group_list(*id_cast<Mesh *>(mesh_ob->data), made);
   };
+  /* BFA - pieces and presets (#7373): the one bone an object follows as a whole, or -1 when it
+   * needs more than one (several pieces inside it, a body) or a bone that does not deform. */
+  auto single_bone_of = [&](const int object_index) {
+    const Object &ob = *meshes[object_index];
+    const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
+    const int first = gathered.source_offsets[object_index];
+    int found = -1;
+    auto take = [&](const int bone) {
+      if (bone < 0 || rig.bones[bone].no_deform || (found >= 0 && found != bone)) {
+        return false;
+      }
+      found = bone;
+      return true;
+    };
+    if (rig.method == "PIECES" && !rig.vertex_bone.is_empty() &&
+        gathered.source_offsets[object_index + 1] - first == mesh.verts_num)
+    {
+      for (const int i : IndexRange(mesh.verts_num)) {
+        if (!take(rig.vertex_bone[gathered.source_to_analysis[first + i]])) {
+          return -1;
+        }
+      }
+      return found;
+    }
+    const Array<int> nearest = nearest_bones(world_vertices(ob), capsules);
+    for (const int k : nearest.index_range()) {
+      if (!take(deform_ids[nearest[k]])) {
+        return -1;
+      }
+    }
+    return found;
+  };
+  int parented_objects = 0;
+  int parent_fell_back = 0;
   for (const int object_index : meshes.index_range()) {
     Object *mesh_ob = meshes[object_index];
     write_parent_props(*mesh_ob, old_parents[object_index]);
@@ -2627,6 +2880,27 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       remember(mesh_ob, false);
       continue;
     }
+    /* BFA - pieces and presets (#7373): Weights Parented. An object that is one rigid piece hangs
+     * on its bone; one that needs more than one bone is weighted Rigid like the pieces of one
+     * object. */
+    WeightMode mode = weight_mode;
+    if (weight_mode == WeightMode::Parented) {
+      const int bone = single_bone_of(object_index);
+      if (bone >= 0) {
+        parent_to_bone(bmain,
+                       depsgraph,
+                       scene,
+                       *mesh_ob,
+                       *armature,
+                       rig.bones[bone].name.c_str(),
+                       old_parents[object_index]);
+        remember(mesh_ob, false);
+        parented_objects++;
+        continue;
+      }
+      mode = WeightMode::Rigid;
+      parent_fell_back++;
+    }
     const Mesh &mesh = *id_cast<const Mesh *>(mesh_ob->data);
     if (!weighted_data.add(&mesh)) {
       /* The data was weighted for an earlier object: this one only follows the same weights. */
@@ -2638,7 +2912,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     const bool pieces = rig.method == "PIECES";
     bool done = false;
-    if (pieces && (weight_mode == WeightMode::Auto || weight_mode == WeightMode::Rigid)) {
+    if (pieces && (mode == WeightMode::Automatic || mode == WeightMode::Rigid)) {
       /* An assembly of parts: every part follows its own bone with weight 1. When the original
        * mesh has another vertex count than the evaluated one (a modifier that changes it), the
        * object falls back to rigid weights by the nearest bone. */
@@ -2689,7 +2963,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       /* Smooth weights below (the fallback path of failed automatic weights). */
       heavy_used = true;
     }
-    else if (weight_mode == WeightMode::Auto) {
+    else if (mode == WeightMode::Automatic) {
       /* BFA - an object the merge changed gets the heat of its merged copy first (see
        * #merged_heat_weights); when that fails Blender's own call runs as before. */
       const int source_first = gathered.source_offsets[object_index];
@@ -2732,14 +3006,19 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     if (!done) {
       parent_without_evaluation(
           op, bmain, scene, mesh_ob, armature, armature_world, old_parents[object_index]);
-      if (weight_mode == WeightMode::Rigid) {
-        write_weights(*mesh_ob,
-                      rig.bones,
-                      to_all_bones(rigid_weights(world_vertices(*mesh_ob),
-                                                 capsules,
-                                                 merged_vertex_shells(*mesh_ob, object_index))),
-                      after_mirror[object_index],
-                      group_order);
+      if (mode == WeightMode::Rigid) {
+        /* BFA - pieces and presets (#7373): a body's Rigid weights were made before the armature
+         * (see #dissolve_unused_bones). */
+        write_weights(
+            *mesh_ob,
+            rig.bones,
+            !rigid_of[object_index].bone.is_empty() ?
+                std::move(rigid_of[object_index]) :
+                to_all_bones(rigid_weights(world_vertices(*mesh_ob),
+                                           capsules,
+                                           merged_vertex_shells(*mesh_ob, object_index))),
+            after_mirror[object_index],
+            group_order);
       }
       else {
         write_weights(*mesh_ob,
@@ -2807,15 +3086,23 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   else if (weight_mode == WeightMode::None) {
     weights_line = RPT_("Weights: none, the mesh is not weighted to the bones yet");
   }
+  else if (weight_mode == WeightMode::Parented && parented_objects > 0) {
+    BLI_snprintf_utf8(text,
+                      sizeof(text),
+                      RPT_("Weights: Parented, each piece is a child of its bone (objects: %d)"),
+                      parented_objects);
+    weights_line = text;
+  }
   else if (rig.method == "PIECES" &&
-           (weight_mode == WeightMode::Auto || weight_mode == WeightMode::Rigid))
+           (weight_mode == WeightMode::Automatic || weight_mode == WeightMode::Rigid ||
+            weight_mode == WeightMode::Parented))
   {
     weights_line = RPT_("Weights: every separate piece follows its own bone");
   }
-  else if (weight_mode == WeightMode::Auto) {
+  else if (weight_mode == WeightMode::Automatic) {
     weights_line = RPT_("Weights: Automatic, the mesh follows the bones smoothly");
   }
-  else if (weight_mode == WeightMode::Rigid) {
+  else if (weight_mode == WeightMode::Rigid || weight_mode == WeightMode::Parented) {
     weights_line = RPT_("Weights: Rigid, every vertex follows one bone");
   }
   else {
@@ -2847,7 +3134,27 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     add_lines({symmetry});
   }
   add_lines(parts_notes);
-  add_lines({bones_line, weights_line});
+  add_lines({bones_line});
+  if (!auto_pick_line.empty()) {
+    add_lines({auto_pick_line});
+  }
+  add_lines({weights_line});
+  if (parent_fell_back > 0) {
+    char fell_line[192];
+    BLI_snprintf_utf8(fell_line,
+                      sizeof(fell_line),
+                      RPT_("Objects that need more than one bone got Rigid weights (objects: %d)"),
+                      parent_fell_back);
+    add_lines({fell_line});
+  }
+  if (dissolved_bones > 0) {
+    char dissolved_line[160];
+    BLI_snprintf_utf8(dissolved_line,
+                      sizeof(dissolved_line),
+                      RPT_("Rigid weights: bones that hold no vertex were left out (bones: %d)"),
+                      dissolved_bones);
+    add_lines({dissolved_line});
+  }
   add_lines(modifier_notes);
   add_lines(data_notes);
   if (missing_weights > 0) {
@@ -2961,7 +3268,8 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
                       sizeof(message),
                       IFACE_("The selection has %s triangles. This can take several minutes."),
                       count);
-    if (WeightMode(RNA_enum_get(op->ptr, "weights")) == WeightMode::Auto) {
+    const WeightMode weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
+    if (weights == WeightMode::Automatic || weights == WeightMode::Auto) {
       /* BFA - the exec function does this, the user is told before it runs. */
       BLI_snprintf_utf8(message + strlen(message),
                         sizeof(message) - strlen(message),
@@ -3018,6 +3326,9 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
    * dropdown and the maintainer did not find the modes (#7373). The enum is unchanged. */
   {
     layout.use_property_split_set(false);
+    /* BFA - pieces and presets (#7373): the property's name above the grid (plain text, no icon)
+     * and a separator below it before the other options. */
+    layout.label(IFACE_("Shape"), ICON_NONE);
     ui::Layout &grid = layout.column(true);
     ui::Layout &top = grid.row(true);
     top.prop_enum(ptr, "shape", "AUTO", std::nullopt, ICON_AUTO);
@@ -3025,6 +3336,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     ui::Layout &bottom = grid.row(true);
     bottom.prop_enum(ptr, "shape", "BLOB", std::nullopt, ICON_META_BALL);
     bottom.prop_enum(ptr, "shape", "PIECES", std::nullopt, ICON_SEPARATE_LOOSE);
+    layout.separator();
     layout.use_property_split_set(true);
   }
   layout.prop(ptr, "detail", ui::ITEM_R_SLIDER, std::nullopt, ICON_NONE);
@@ -3229,53 +3541,77 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "Separate Pieces",
        "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"},
   };
+  /* BFA - pieces and presets (#7373): icons on the entries of Spacing, Root and Weights (existing
+   * icons, dedicated ones can replace them later). */
   static const EnumPropertyItem spacing_items[] = {
       {int(Spacing::Auto),
        "AUTO",
-       0,
+       ICON_AUTO,
        "Auto",
        "Even bones unless the chain bends in one or two places (elbow, knee)"},
       {int(Spacing::Even),
        "EVEN",
-       0,
+       ICON_SNAP_INCREMENT,
        "Even",
        "Every chain gets bones of equal length; a side branch hangs from the nearest bone"},
       {int(Spacing::Follow),
        "FOLLOW",
-       0,
+       ICON_CURVE_PATH,
        "Follow Bends",
        "Joints at the bends and at every side branch"},
   };
   static const EnumPropertyItem root_items[] = {
       {int(RootMode::Lowest),
        "LOWEST",
-       0,
+       ICON_ANCHOR_BOTTOM,
        "Lowest Point",
        "The root sits on the ground: things stand on it"},
       {int(RootMode::Thickest),
        "THICKEST",
-       0,
+       ICON_SNAP_VOLUME,
        "Thickest Point",
        "The root sits where the shape is thickest"},
-      {int(RootMode::Cursor), "CURSOR", 0, "3D Cursor", "The root sits at the 3D cursor"},
+      {int(RootMode::Cursor),
+       "CURSOR",
+       ICON_PIVOT_CURSOR,
+       "3D Cursor",
+       "The root sits at the 3D cursor"},
   };
+  /* BFA - pieces and presets (#7373): Auto first and the default. The identifier of Blender's bone
+   * heat item is AUTOMATIC now (it was AUTO); nothing in the scripts or keymaps states it. */
   static const EnumPropertyItem weight_items[] = {
-      {int(WeightMode::Smooth),
-       "SMOOTH",
-       0,
-       "Smooth",
-       "Own weights from the distance to the bones; work on loose parts and open meshes"},
       {int(WeightMode::Auto),
        "AUTO",
-       0,
+       ICON_AUTO,
+       "Auto",
+       "Pick the weights that fit how the rig was built: Parented for separate pieces that are "
+       "separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, "
+       "Automatic for the rest"},
+      {int(WeightMode::Automatic),
+       "AUTOMATIC",
+       ICON_MOD_VERTEX_WEIGHT,
        "Automatic",
        "The automatic weights (bone heat); falls back to Smooth when they fail"},
+      {int(WeightMode::Smooth),
+       "SMOOTH",
+       ICON_MOD_SMOOTH,
+       "Smooth",
+       "Own weights from the distance to the bones; work on loose parts and open meshes"},
       {int(WeightMode::Rigid),
        "RIGID",
-       0,
+       ICON_CUBE,
        "Rigid Pieces",
-       "Every separate piece follows one bone (lamps, robots)"},
-      {int(WeightMode::None), "NONE", 0, "None", "No weights: only the armature"},
+       /* BFA - pieces and presets (#7373): Rigid also weights bodies now (each vertex its nearest
+        * bone), the tooltip says so. */
+       "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves "
+       "in rigid parts"},
+      {int(WeightMode::Parented),
+       "PARENTED",
+       ICON_PARENT_BONE,
+       "Parented",
+       "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no "
+       "Armature modifier. An object that needs more than one bone gets Rigid weights"},
+      {int(WeightMode::None), "NONE", ICON_X, "None", "No weights: only the armature"},
   };
   /* BFA - the items of the armature's own Display As (Viewport Display panel), with the same
    * names and descriptions so that the existing translations apply. The armature's list is a

@@ -805,7 +805,13 @@ static bool analyse_patch(const Patch &patch,
   }
   if (mitten) {
     r_fit.block_tip = digits[root_index].joint[3];
-    r_fit.block_radius = digits[root_index].radius;
+    /* BFA - pieces and presets (#7373): a block whose ring had too few vertices has no measured
+     * radius (#RADIUS_UNSET). The marker became the hand bone's radius, so the hand's capsule
+     * covered the whole body and Smooth and Rigid gave the legs to the hands; the wrist's radius
+     * stands in. */
+    r_fit.block_radius = radius_unset(digits[root_index].radius) ?
+                             std::max(r_fit.wrist_radius, 1e-6f) :
+                             digits[root_index].radius;
   }
   /* The normal of the palm: the thin direction of the vertices between the wrist and the
    * knuckles. */

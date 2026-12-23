@@ -106,6 +106,12 @@ struct AnalysisInput {
    * separate boxes was taken for a body.
    */
   int patches_merged = 0;
+  /**
+   * BFA - pieces and presets (#7373): the triangles of the shells that were left out of `mesh`
+   * (small shells, clothes). No bone comes from them; the foot recognition asks whether the toes
+   * are hidden in a shoe.
+   */
+  TriMeshRef left_out;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).
@@ -172,6 +178,9 @@ struct RecognizedFoot {
   int count = 1;
   /** Toes found, as built at Detail High (0 = no separate toes: one toe bone). */
   int toes = 0;
+  /** BFA - pieces and presets (#7373): toe bones of a foot without separate toes (1, or 2 at
+   * High). */
+  int toe_bones = 1;
   /** The piece of the rig the feet belong to. */
   int piece = 0;
 };
