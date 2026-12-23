@@ -144,6 +144,11 @@ class VIEW3D_PT_puppet_options(Panel):
         layout.label(text="Body")
         layout.prop(props, "hands")
 
+        # BFA - measure the controls of the rig again (#7368). The scan finds out by itself when the rig
+        # changed, but not every change can be seen cheaply: this is the way out when the highlight looks wrong.
+        layout.separator()
+        layout.operator("pose.puppet_rebuild", icon='MOD_BUILD')
+
 
 class VIEW3D_PT_puppet_context_menu(Panel):
     # A popup panel (`wm.call_panel`), not a Menu: in a menu the properties are drawn as menu entries, in a panel the
@@ -167,6 +172,8 @@ class VIEW3D_PT_puppet_context_menu(Panel):
         # HOOK (slice 6): Pin Joint, Clear All Pins and the contact entries go here, each group between separators.
 
         layout.operator("pose.puppet_reset", text="Reset Pose", icon='FILE_REFRESH')
+        # BFA - measure the controls of the rig again (#7368), the same entry as in the Puppet Options popover.
+        layout.operator("pose.puppet_rebuild", icon='MOD_BUILD')
 
 
 # The tool button of Pose Mode. Hooked into the tool list of `space_toolsystem_toolbar.py` with one line.

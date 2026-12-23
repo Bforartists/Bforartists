@@ -185162,3 +185162,38 @@ msgstr "将整个角色恢复到静置姿态"
 msgctxt "Armature"
 msgid "Fine"
 msgstr "精确"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "正在构建木偶"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "木偶级别"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "将指针下的部分放大或缩小一级。超过最大部分的下一级是“全身”"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "更大 (1) 或更小 (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "停止构建木偶"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "停止构建木偶。重新选择木偶工具时会再次开始"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "重建木偶"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "重新测量骨架的控制器。修改骨架后高亮显示不正确时使用"

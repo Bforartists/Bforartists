@@ -1297,6 +1297,27 @@ keyconfig_data = \
        ],
       },
      ),
+    # BFA - Level step (#7368): Cmd (the Ctrl of the other keymaps) + wheel changes the part size, one step past the biggest is Full Body. The plain
+    # wheel stays view navigation (it is not in this keymap).
+    ("pose.puppet_level",
+     {"type": 'WHEELUPMOUSE', "value": 'PRESS', "oskey": True},
+     {"properties":
+      [("step", 1),
+       ],
+      },
+     ),
+    ("pose.puppet_level",
+     {"type": 'WHEELDOWNMOUSE', "value": 'PRESS', "oskey": True},
+     {"properties":
+      [("step", -1),
+       ],
+      },
+     ),
+    # BFA - Esc stops "Building Puppet" (#7368); the operator does not run (Esc passes on) when no scan runs.
+    ("pose.puppet_scan_stop",
+     {"type": 'ESC', "value": 'PRESS'},
+     None,
+     ),
     ],
    },
   ),

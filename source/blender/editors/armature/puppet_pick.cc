@@ -7,6 +7,11 @@
  *
  * Puppet pose tool (BFA), slice 2a (#7368): the skin table and the pick under the mouse.
  *
+ * Part 2b-1 adds to the table the hand clusters (#PuppetCluster, from the shape of the deform-bone
+ * tree) and to the pick the skin point (the vertex the control scan is read at), and starts the
+ * control scan (`puppet_scan.cc`) from the pick. The skin table is the input of the scan (which
+ * vertices belong to a hand), so the scan is only started once the table exists.
+ *
  * What a "section" is: one deforming bone that owns vertices through a vertex group of the same
  * name (Rigify: the DEF- bones). Controls, face and fingers are not mapped here: that is part 2b.
  *
@@ -30,6 +35,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
 
 #include "MEM_guardedalloc.h"
 
@@ -65,6 +71,7 @@
 #include "ED_view3d.hh"
 
 #include "puppet_pick.hh"
+#include "puppet_scan.hh"
 
 namespace blender {
 
@@ -123,12 +130,15 @@ void puppet_pick_free_all()
   PuppetStorage &s = storage();
   s.skins.clear();
   s.hover = PuppetHover();
+  /* Part 2b-1: the control scans and the cache go with the skin tables. */
+  puppet_scan_free_all();
 }
 
 void puppet_pick_exit()
 {
   MEM_delete(g_storage);
   g_storage = nullptr;
+  puppet_scan_free_all();
 }
 
 static bCallbackFuncStore puppet_cb_load_pre = {};
@@ -154,6 +164,8 @@ static void puppet_cb_clear_hover(Main * /*bmain*/,
    * checked by their fingerprint on the next pick, but the hovered section may not exist any more:
    * the next mouse move finds it again. */
   storage().hover = PuppetHover();
+  /* An undo that killed a running scan looks like the user pressing stop: let it start again. */
+  puppet_scan_clear_cancelled();
 }
 
 void puppet_pick_callbacks_register()
@@ -284,6 +296,12 @@ static uint64_t puppet_skin_fingerprint(Object *ob_arm, Span<PuppetRigMesh> mesh
       for (const bDeformGroup &dg : *groups) {
         hash_mix(h, hash_string(dg.name));
         hash_mix(h, group_is_deform_bone(arm, dg.name) ? 1 : 0);
+        /* The deform-bone tree decides the clusters (part 2b-1): the parent is part of the key. */
+        if (const Bone *bone = BKE_armature_find_bone_name(arm, dg.name)) {
+          if (bone->parent) {
+            hash_mix(h, hash_string(bone->parent->name));
+          }
+        }
       }
     }
     /* Every deform weight. */
@@ -298,6 +316,117 @@ static uint64_t puppet_skin_fingerprint(Object *ob_arm, Span<PuppetRigMesh> mesh
     }
   }
   return h;
+}
+
+/**
+ * Find the hands (see #PuppetCluster) from the shape of the deform-bone tree: a section whose
+ * nearest ancestor with a section is its parent; a cluster root has at least four child chains
+ * of at least three sections that end in a leaf, and its subtree is small (at most six levels, 40
+ * sections), so a trunk or a limb is never one. No name is read.
+ */
+static void puppet_skin_build_clusters(bArmature *arm, PuppetSkin &skin)
+{
+  const int sections_num = int(skin.section_names.size());
+  skin.clusters.clear();
+  skin.section_cluster = Vector<int>(sections_num, -1);
+  skin.section_ray = Vector<int>(sections_num, -1);
+
+  Map<std::string, int> section_of_name;
+  for (const int s : IndexRange(sections_num)) {
+    section_of_name.add(skin.section_names[s], s);
+  }
+  Array<int> parent(sections_num, -1);
+  Array<Vector<int>> children(sections_num);
+  for (const int s : IndexRange(sections_num)) {
+    const Bone *bone = BKE_armature_find_bone_name(arm, skin.section_names[s].c_str());
+    for (const Bone *p = bone ? bone->parent : nullptr; p != nullptr; p = p->parent) {
+      if (const int *ps = section_of_name.lookup_ptr(p->name)) {
+        parent[s] = *ps;
+        children[*ps].append(s);
+        break;
+      }
+    }
+  }
+
+  /* Subtree height and size, children first (the tree is small, recursion depth is the height of
+   * the skeleton). */
+  Array<int> height(sections_num, 0), size(sections_num, 0);
+  std::function<void(int)> measure = [&](const int s) {
+    height[s] = 1;
+    size[s] = 1;
+    for (const int c : children[s]) {
+      measure(c);
+      height[s] = std::max(height[s], height[c] + 1);
+      size[s] += size[c];
+    }
+  };
+  for (const int s : IndexRange(sections_num)) {
+    if (parent[s] < 0) {
+      measure(s);
+    }
+  }
+
+  /* The sections of a pure chain that ends in a leaf, empty when it branches. */
+  auto chain_of = [&](const int first, Vector<int> &r_chain) {
+    int s = first;
+    while (true) {
+      r_chain.append(s);
+      if (children[s].is_empty()) {
+        return true;
+      }
+      if (children[s].size() > 1) {
+        return false;
+      }
+      s = children[s][0];
+    }
+  };
+
+  for (const int root : IndexRange(sections_num)) {
+    if (children[root].size() < 4 || height[root] > 6 || size[root] > 40) {
+      continue;
+    }
+    PuppetCluster cl;
+    cl.root = root;
+    cl.sections.append(root);
+    int long_rays = 0;
+    for (const int child : children[root]) {
+      Vector<int> chain;
+      if (chain_of(child, chain)) {
+        long_rays += chain.size() >= 3 ? 1 : 0;
+        cl.rays.append(std::move(chain));
+      }
+      else {
+        /* A child that branches is not a finger: it belongs to the group, without a ray. */
+        std::function<void(int)> add = [&](const int s) {
+          cl.sections.append(s);
+          for (const int c : children[s]) {
+            add(c);
+          }
+        };
+        add(child);
+      }
+    }
+    if (long_rays < 4) {
+      continue;
+    }
+    for (const Vector<int> &ray : cl.rays) {
+      for (const int s : ray) {
+        cl.sections.append(s);
+      }
+    }
+    const int index = int(skin.clusters.size());
+    for (const int s : cl.sections) {
+      if (skin.section_cluster[s] < 0) {
+        skin.section_cluster[s] = index;
+      }
+    }
+    for (const int r : cl.rays.index_range()) {
+      for (const int s : cl.rays[r]) {
+        skin.section_ray[s] = r;
+      }
+    }
+    skin.clusters.append(std::move(cl));
+  }
 }
 
 static void puppet_skin_build(Object *ob_arm, Span<PuppetRigMesh> meshes, PuppetSkin &skin)
@@ -362,6 +491,7 @@ static void puppet_skin_build(Object *ob_arm, Span<PuppetRigMesh> meshes, Puppet
     sm.offsets[sm.verts_num] = sm.sections.size();
     skin.meshes.append(std::move(sm));
   }
+  puppet_skin_build_clusters(arm, skin);
 }
 
 const PuppetSkin *puppet_skin_ensure(Object *ob_arm,
@@ -463,6 +593,9 @@ bool puppet_pick(const bContext *C, ARegion *region, const int mval[2], PuppetHi
   if (skin == nullptr) {
     return false;
   }
+  /* Part 2b-1: keep the control scan of this rig up to date (cheap while nothing changed, starts
+   * the "Building Puppet" job when it is missing). */
+  puppet_scan_ensure(C, ob_arm, meshes, *skin);
 
   /* The ray of the mouse, perspective or orthographic. */
   const float mval_f[2] = {float(mval[0]), float(mval[1])};
@@ -569,6 +702,9 @@ bool puppet_pick(const bContext *C, ARegion *region, const int mval[2], PuppetHi
     r_hit.co_local = hit_local;
     r_hit.bary = bary;
     r_hit.section = best_section;
+    /* The skin point of the control scan: the corner of the triangle the hit is nearest to. */
+    r_hit.vertex = tv[bary.x >= bary.y && bary.x >= bary.z ? 0 : (bary.y >= bary.z ? 1 : 2)];
+    r_hit.mesh_uid = rm.ob_orig->id.session_uid;
     r_hit.bone = best_section >= 0 ? skin->section_names[best_section] : std::string();
     r_hit.dist = dist;
     r_hit.build_ms = build_ms;

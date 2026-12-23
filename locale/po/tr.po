@@ -137978,3 +137978,38 @@ msgstr "Tüm karakteri dinlenme pozuna geri döndürür"
 msgctxt "Armature"
 msgid "Fine"
 msgstr "Hassas"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "Kukla oluşturuluyor"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "Kukla Seviyesi"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "İmlecin altındaki parçayı bir adım büyütür veya küçültür. En büyük parçadan sonraki adım Tüm Vücut'tur"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "Daha büyük (1) veya daha küçük (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "Kukla Oluşturmayı Durdur"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "Kukla oluşturmayı durdurur. Kukla aracını yeniden seçtiğinizde tekrar başlar"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "Kuklayı Yeniden Oluştur"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "Rig'in kontrollerini yeniden ölçer. Rig'i değiştirdikten sonra vurgu yanlış görünüyorsa kullanın"

@@ -115431,3 +115431,38 @@ msgstr "精確"
 msgctxt "Operator"
 msgid "Twist"
 msgstr "扭轉"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "正在建構木偶"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "木偶層級"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "將指標下的部分放大或縮小一級。超過最大部分的下一級是「全身」"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "更大 (1) 或更小 (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "停止建構木偶"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "停止建構木偶。重新選擇木偶工具時會再次開始"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "重建木偶"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "重新測量骨架的控制器。修改骨架後醒目提示不正確時使用"

@@ -168528,3 +168528,38 @@ msgstr "캐릭터 전체를 휴식 포즈로 되돌립니다"
 msgctxt "Armature"
 msgid "Fine"
 msgstr "미세"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "퍼핏 구성 중"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "퍼핏 레벨"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "포인터 아래 부분을 한 단계 더 크게 또는 작게 만듭니다. 가장 큰 부분 다음 단계는 '전신'입니다"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "더 크게 (1) 또는 더 작게 (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "퍼핏 구성 중지"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "퍼핏 구성을 중지합니다. 퍼핏 도구를 다시 선택하면 다시 시작됩니다"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "퍼핏 다시 구성"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "리그의 컨트롤을 다시 측정합니다. 리그를 바꾼 뒤 강조 표시가 이상할 때 사용하세요"

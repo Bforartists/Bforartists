@@ -77,6 +77,21 @@ struct PuppetMeshStamp {
   }
 };
 
+/**
+ * A group of sections that hang together like a hand: a deform bone with at least four finger
+ * chains below it (part 2b-1, #7368). Found from the shape of the deform-bone tree alone, never
+ * from names, so any rig that has such a bone gets the "hand dims, finger lights" look; a rig
+ * whose hand has no deform bone with weights simply has no cluster.
+ */
+struct PuppetCluster {
+  /** The section that all rays hang on (the hand bone). */
+  int root = -1;
+  /** Every section of the cluster, the root included. */
+  Vector<int> sections;
+  /** One entry per child chain of the root (a finger, a palm bone): the sections of that chain. */
+  Vector<Vector<int>> rays;
+};
+
 /** Everything measured for one armature object. */
 struct PuppetSkin {
   /** See #puppet_skin_fingerprint: when it differs from the current one the table is rebuilt. */
@@ -90,6 +105,10 @@ struct PuppetSkin {
   Vector<PuppetMeshStamp> stamps;
   /** One entry per section = one deforming bone that owns vertices (Rigify: the DEF- bones). */
   Vector<std::string> section_names;
+  /** Clusters (see #PuppetCluster), and per section its cluster and ray (-1 for none). */
+  Vector<PuppetCluster> clusters;
+  Vector<int> section_cluster;
+  Vector<int> section_ray;
   Vector<PuppetSkinMesh> meshes;
   /** Use counter for the least recently used eviction (the cache keeps 4 armatures). */
   uint64_t last_use = 0;
@@ -119,6 +138,13 @@ struct PuppetHit {
   float3 bary = float3(0.0f);
   /** The section under the mouse (index into `PuppetSkin::section_names`), -1 for none. */
   int section = -1;
+  /**
+   * The skin point (part 2b-1): the corner of the hit triangle with the largest barycentric
+   * weight, in the evaluated mesh of the object `mesh_uid` (`session_uid` of the original). This
+   * is what the control scan is read at, like the prototype's "nearest vertex to the ray hit".
+   */
+  int vertex = -1;
+  uint mesh_uid = 0;
   std::string bone;
   /** Distance from the ray start in world space. */
   float dist = 0.0f;
@@ -154,6 +180,53 @@ const PuppetSkin *puppet_skin_find(const Object *ob_arm);
 bool puppet_pick(const bContext *C, ARegion *region, const int mval[2], PuppetHit &r_hit);
 
 /**
+ * One thing to tint (part 2b-1). Either a set of sections (one section, one finger, a hand) or
+ * the reach of one scanned control. Weights are read from the skin table / the scan, never copied
+ * here, so a layer is only a small key. `key` changes whenever the tint has to be built again.
+ */
+struct PuppetLayer {
+  enum class Kind : uint8_t { None, Sections, Control };
+  Kind kind = Kind::None;
+  /** For #Kind::Control: index into `PuppetControls::names`. */
+  int control = -1;
+  /** For #Kind::Sections: the sections, indices into `PuppetSkin::section_names`. */
+  Vector<int> sections;
+  /** Colour source: false = the theme's "object selected", true = `level_color`. */
+  bool use_level_color = false;
+  float3 level_color = float3(0.0f);
+  /** Dimmed context layer (the hand around a lit finger): grey-blue, lower opacity. */
+  bool dimmed = false;
+
+  bool operator==(const PuppetLayer &other) const
+  {
+    return kind == other.kind && control == other.control &&
+           sections.as_span() == other.sections.as_span() &&
+           use_level_color == other.use_level_color && level_color == other.level_color &&
+           dimmed == other.dimmed;
+  }
+  bool operator!=(const PuppetLayer &other) const
+  {
+    return !(*this == other);
+  }
+};
+
+/** What the pointer is over once Level is applied: up to two layers and where it sits on Level. */
+struct PuppetPart {
+  /** Drawn first, only when a finger is lit inside a hand (see #PuppetCluster). */
+  PuppetLayer context;
+  PuppetLayer main;
+  /** Position of the chosen candidate in the offered list (controls, then the body), -1 for none.
+   */
+  int pos = -1;
+  /** Length of that list (the body entry included), 0 when no control reaches this skin point. */
+  int count = 0;
+  /** Level is 100: the whole group is lit, the list is not used. */
+  bool full_body = false;
+  /** The control that was chosen last (hysteresis of the Level rule), -1 for none. */
+  int control = -1;
+};
+
+/**
  * The section the mouse is over, shared by every 3D view. Only the view (region) the mouse is in
  * draws it, see `PuppetHover::region`.
  */
@@ -161,6 +234,13 @@ struct PuppetHover {
   /** `session_uid` of the armature object, 0 for none. */
   uint arm_uid = 0;
   int section = -1;
+  /** The skin point under the mouse (see #PuppetHit::vertex), -1 for none. */
+  uint mesh_uid = 0;
+  int vertex = -1;
+  /** The result of the Level rule for this point, see #puppet_part_update. */
+  PuppetPart part;
+  /** What `part` was computed from, so it is only computed again when one of these changes. */
+  uint64_t part_key = 0;
   /**
    * The region the mouse was over when the hover was set: only that region draws the tint.
    * Used for POINTER COMPARISON ONLY. The region can be freed (view closed, Quad View toggled,

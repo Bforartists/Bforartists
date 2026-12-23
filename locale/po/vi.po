@@ -185097,3 +185097,38 @@ msgstr "Đưa toàn bộ nhân vật về tư thế nghỉ"
 msgctxt "Armature"
 msgid "Fine"
 msgstr "Chính xác"
+
+# BFA - machine translated, please review
+msgid "Building Puppet"
+msgstr "Đang dựng Con Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Level"
+msgstr "Mức Con Rối"
+
+# BFA - machine translated, please review
+msgid "Make the part under the pointer one step bigger or smaller. One step past the biggest part is Full Body"
+msgstr "Làm phần dưới con trỏ lớn hơn hoặc nhỏ hơn một bước. Bước tiếp theo sau phần lớn nhất là Toàn Thân"
+
+# BFA - machine translated, please review
+msgid "Bigger (1) or smaller (-1)"
+msgstr "Lớn hơn (1) hoặc nhỏ hơn (-1)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Stop Building Puppet"
+msgstr "Dừng Dựng Con Rối"
+
+# BFA - machine translated, please review
+msgid "Stop building the Puppet. It starts again when you choose the Puppet tool again"
+msgstr "Dừng việc dựng Con Rối. Nó sẽ bắt đầu lại khi bạn chọn lại công cụ Con Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rebuild Puppet"
+msgstr "Dựng lại Con Rối"
+
+# BFA - machine translated, please review
+msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
+msgstr "Đo lại các điều khiển của rig. Dùng khi phần tô sáng trông sai sau khi bạn thay đổi rig"

@@ -250,6 +250,10 @@ void POSE_OT_propagate(wmOperatorType *ot);
 void POSE_OT_puppet(wmOperatorType *ot);
 void POSE_OT_puppet_full_body(wmOperatorType *ot);
 void POSE_OT_puppet_reset(wmOperatorType *ot);
+/* BFA - Ctrl + wheel Level step of the Puppet tool (#7368). */
+void POSE_OT_puppet_level(wmOperatorType *ot);
+void POSE_OT_puppet_scan_stop(wmOperatorType *ot);
+void POSE_OT_puppet_rebuild(wmOperatorType *ot); /* BFA - Rebuild Puppet (#7368) */
 
 /**
  * Write the settings the Puppet operator holds back to the tool of the active area, so the header

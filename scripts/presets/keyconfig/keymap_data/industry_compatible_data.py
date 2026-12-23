@@ -3765,6 +3765,14 @@ def km_3d_view_tool_pose_puppet(params):
             ("pose.puppet", {"type": params.tool_mouse, "value": 'CLICK_DRAG', "shift": True},
              {"properties": [("mode", 'SMOOTH')]}),
             op_panel("VIEW3D_PT_puppet_context_menu", {"type": 'RIGHTMOUSE', "value": 'PRESS'}),
+            # BFA - Level step (#7368): Ctrl + wheel changes the part size, one step past the biggest is Full Body.
+            # The plain wheel stays view navigation (it is not in this keymap).
+            ("pose.puppet_level", {"type": 'WHEELUPMOUSE', "value": 'PRESS', "ctrl": True},
+             {"properties": [("step", 1)]}),
+            ("pose.puppet_level", {"type": 'WHEELDOWNMOUSE', "value": 'PRESS', "ctrl": True},
+             {"properties": [("step", -1)]}),
+            # BFA - Esc stops "Building Puppet" (#7368); the operator does not run (Esc passes on) when no scan runs.
+            ("pose.puppet_scan_stop", {"type": 'ESC', "value": 'PRESS'}, None),
         ]},
     )
 
