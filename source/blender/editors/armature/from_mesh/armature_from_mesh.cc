@@ -2981,7 +2981,19 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   layout.use_property_decorate_set(false);
   layout.use_property_split_set(true);
 
-  layout.prop(ptr, "shape", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  /* BFA - the building method as a 2 by 2 grid of icon buttons at the top: it was hidden in a
+   * dropdown and the maintainer did not find the modes (#7373). The enum is unchanged. */
+  {
+    layout.use_property_split_set(false);
+    ui::Layout &grid = layout.column(true);
+    ui::Layout &top = grid.row(true);
+    top.prop_enum(ptr, "shape", "AUTO", std::nullopt, ICON_AUTO);
+    top.prop_enum(ptr, "shape", "LIMBS", std::nullopt, ICON_BONE_DATA);
+    ui::Layout &bottom = grid.row(true);
+    bottom.prop_enum(ptr, "shape", "BLOB", std::nullopt, ICON_META_BALL);
+    bottom.prop_enum(ptr, "shape", "PIECES", std::nullopt, ICON_SEPARATE_LOOSE);
+    layout.use_property_split_set(true);
+  }
   layout.prop(ptr, "detail", ui::ITEM_R_SLIDER, std::nullopt, ICON_NONE);
   /* The preset row shows which preset the slider value matches (none when it matches none). */
   RNA_enum_set(ptr, "detail_preset", int(preset_of_detail(RNA_float_get(ptr, "detail"))));
@@ -3148,7 +3160,9 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   ot->name = "Armature from Mesh";
   ot->idname = "OBJECT_OT_armature_from_mesh";
   /* BFA - the result is a base rig to start from, not a finished rig: said in the tooltip so the
-   * expectation is right before the first click (maintainer feedback, #7373). */
+   * expectation is right before the first click (maintainer feedback, #7373). The note is a second
+   * line (the tooltip adds the final period itself, so the text ends without one); the first line
+   * no longer says "a start to adjust" again. */
   ot->description =
       "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a "
       "finished rig";
@@ -3162,13 +3176,13 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   static const EnumPropertyItem shape_items[] = {
       {int(Shape::Auto),
        "AUTO",
-       0,
+       ICON_AUTO,
        "Auto",
        "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or "
        "limbs"},
       {int(Shape::Limbs),
        "LIMBS",
-       0,
+       ICON_BONE_DATA,
        "Limbs and Sheets",
        "Mesh contraction: tubes, trees, flat parts, several objects"},
       {int(Shape::Blob),
