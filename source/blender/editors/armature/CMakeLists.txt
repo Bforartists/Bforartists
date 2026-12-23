@@ -40,6 +40,7 @@ set(SRC
   from_mesh/from_mesh_contract.cc
   from_mesh/from_mesh_gather.cc
   from_mesh/from_mesh_chains.cc
+  from_mesh/from_mesh_feet.cc
   from_mesh/from_mesh_graph.cc
   from_mesh/from_mesh_intern.hh
   from_mesh/from_mesh_limbs.cc

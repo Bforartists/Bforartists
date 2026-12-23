@@ -944,6 +944,8 @@ static RigResult analyse_once(const AnalysisInput &in,
     pc.prefix = prefix;
     if (opts.recognize_parts) {
       recognize_hands(pc, ch, pb, joints, R.hands);
+      /* BFA - feet round (#7373): the same for the end of a leg. */
+      recognize_feet(pc, ch, pb, joints, R.feet);
     }
     /* BFA - feet round (#7373): a biped's leg gets its joint at the knee (and the arm of a hand
      * its elbow). Not part of Recognize Parts: it only places the joints of chains that exist. */

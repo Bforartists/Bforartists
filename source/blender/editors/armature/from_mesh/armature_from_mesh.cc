@@ -1750,6 +1750,33 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
     }
     out.append(line);
   }
+  /* BFA - feet round (#7373): the same sentences for feet; "toes" when separate toes were found,
+   * else one toe bone. */
+  for (const RecognizedFoot &f : rig.feet) {
+    char line[160];
+    if (f.toes > 0) {
+      if (f.count == 1) {
+        BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: one foot (toes: %d)"), f.toes);
+      }
+      else if (f.count == 2) {
+        BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: two feet (toes: %d)"), f.toes);
+      }
+      else {
+        BLI_snprintf_utf8(
+            line, sizeof(line), RPT_("Recognized feet: %d (toes: %d)"), f.count, f.toes);
+      }
+    }
+    else if (f.count == 1) {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: one foot (one toe bone)"));
+    }
+    else if (f.count == 2) {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: two feet (one toe bone)"));
+    }
+    else {
+      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized feet: %d (one toe bone)"), f.count);
+    }
+    out.append(line);
+  }
   return out;
 }
 

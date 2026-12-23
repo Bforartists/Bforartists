@@ -5,8 +5,9 @@
 /** \file
  * \ingroup edarmature
  *
- * BFA - Armature from Mesh, smart parts (#7373), stage 1: hands. See `from_mesh_parts.cc` for the
- * idea. Plain data in and out, like every other file of this folder.
+ * BFA - Armature from Mesh, smart parts (#7373), stage 1: hands (`from_mesh_parts.cc`), stage 2:
+ * feet (`from_mesh_feet.cc`). See the .cc files for the idea. Plain data in and out, like every
+ * other file of this folder.
  */
 
 #pragma once
@@ -63,6 +64,18 @@ void recognize_hands(const PartsContext &ctx,
                      Vector<RecognizedHand> &report);
 
 /**
+ * Look for feet at the end of the legs of a biped and replace the bones beyond the ankle by a foot
+ * template (see `from_mesh_feet.cc`). The leg ends at the ankle. Nothing changes when no foot is
+ * recognized. Appends one entry to `report` per recognized group of feet. Call after
+ * #recognize_hands.
+ */
+void recognize_feet(const PartsContext &ctx,
+                    const Vector<Chain> &chains,
+                    PieceBones &pb,
+                    JointIds &joints,
+                    Vector<RecognizedFoot> &report);
+
+/**
  * The chains of the legs of a biped: coming down to the ground, upright, long enough, at most two.
  * Empty for a rig with more legs on the ground (an animal, a chair) or none. Used by the feet and
  * by #shape_limb_joints.
@@ -73,6 +86,8 @@ Vector<int> find_biped_legs(const PartsContext &ctx,
                             const PieceBones &pb,
                             float length_min);
 
+/** The feet look at legs of this share of the size and longer (birds, small characters). */
+constexpr float FOOT_LEG_MIN = 0.12f;
 
 /**
  * BFA - knees and elbows (#7373): re-joint the leg of a biped and the arm of a recognized hand as

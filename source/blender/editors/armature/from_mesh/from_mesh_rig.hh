@@ -157,6 +157,18 @@ struct RecognizedHand {
   int piece = 0;
 };
 
+/**
+ * BFA - smart parts (#7373): the feet that were recognized, for the summary line. One entry per
+ * group of equal feet (a mirrored pair is one entry with `count` 2).
+ */
+struct RecognizedFoot {
+  int count = 1;
+  /** Toes found, as built at Detail High (0 = no separate toes: one toe bone). */
+  int toes = 0;
+  /** The piece of the rig the feet belong to. */
+  int piece = 0;
+};
+
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
 struct RigResult {
   Vector<BoneSpec> bones;
@@ -181,6 +193,8 @@ struct RigResult {
   Vector<NamedValue> info;
   /** BFA - smart parts (#7373): the hands that were recognized. */
   Vector<RecognizedHand> hands;
+  /** BFA - smart parts (#7373): the feet that were recognized. */
+  Vector<RecognizedFoot> feet;
   /**
    * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
    * #extract_small_shells). Kept for later steps (the eyes for the head).
