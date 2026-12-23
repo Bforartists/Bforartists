@@ -1750,6 +1750,33 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
     }
     out.append(line);
   }
+  /* BFA - feet round (#7373): the same sentences for feet; "toes" when separate toes were found,
+   * else one toe bone. */
+  for (const RecognizedFoot &f : rig.feet) {
+    char line[160];
+    if (f.toes > 0) {
+      if (f.count == 1) {
+        BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: one foot (toes: %d)"), f.toes);
+      }
+      else if (f.count == 2) {
+        BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: two feet (toes: %d)"), f.toes);
+      }
+      else {
+        BLI_snprintf_utf8(
+            line, sizeof(line), RPT_("Recognized feet: %d (toes: %d)"), f.count, f.toes);
+      }
+    }
+    else if (f.count == 1) {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: one foot (one toe bone)"));
+    }
+    else if (f.count == 2) {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: two feet (one toe bone)"));
+    }
+    else {
+      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized feet: %d (one toe bone)"), f.count);
+    }
+    out.append(line);
+  }
   return out;
 }
 
@@ -1881,7 +1908,10 @@ static std::string summary_method_text(const RigResult &rig)
       break;
   }
   if (rig.method == "PIECES") {
-    return RPT_("Built as separate rigid pieces");
+    /* BFA - rigid parts (#7373): said why, so that switching Weights visibly rebuilds the rig. */
+    return rig.pieces_for_rigid_weights ?
+               RPT_("Built as separate rigid pieces because Weights is set to Rigid") :
+               RPT_("Built as separate rigid pieces");
   }
   if (rig.method == "BLOB") {
     return RPT_("Built from the volume (Blob)");
@@ -1998,6 +2028,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   options.symmetry = RNA_boolean_get(op->ptr, "symmetry");
   /* BFA - smart parts (#7373): on by default, off gives the rig the tool made before. */
   options.recognize_parts = RNA_boolean_get(op->ptr, "recognize_parts");
+  /* BFA - rigid parts (#7373): the weights choice also decides how a selection of several parts is
+   * built (see #RigOptions::rigid_parts). */
+  options.rigid_parts = WeightMode(RNA_enum_get(op->ptr, "weights")) == WeightMode::Rigid;
   options.variation = RNA_int_get(op->ptr, "variation");
   const WeightMode weight_mode = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
@@ -2802,7 +2835,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   };
   add_lines(cleanup_notes);
-  add_lines(skipped_notes);
+  /* BFA - a skipped mesh is a warning (colored in the Info editor), not a plain note: the user
+   * asked for a rig of it and did not get one (#7373). */
+  for (const std::string &line : skipped_notes) {
+    stage_lines.append({RPT_WARNING, line});
+  }
   add_lines(shadow_notes);
   add_lines(parent_notes);
   add_lines({built_as});
@@ -2874,6 +2911,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   else if (!option_notes.is_empty()) {
     final_text = RPT_(
         "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info "
+        "editor");
+    final_type = RPT_WARNING;
+  }
+  else if (!skipped_notes.is_empty()) {
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info "
         "editor");
     final_type = RPT_WARNING;
   }
@@ -2971,7 +3014,19 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   layout.use_property_decorate_set(false);
   layout.use_property_split_set(true);
 
-  layout.prop(ptr, "shape", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  /* BFA - the building method as a 2 by 2 grid of icon buttons at the top: it was hidden in a
+   * dropdown and the maintainer did not find the modes (#7373). The enum is unchanged. */
+  {
+    layout.use_property_split_set(false);
+    ui::Layout &grid = layout.column(true);
+    ui::Layout &top = grid.row(true);
+    top.prop_enum(ptr, "shape", "AUTO", std::nullopt, ICON_AUTO);
+    top.prop_enum(ptr, "shape", "LIMBS", std::nullopt, ICON_BONE_DATA);
+    ui::Layout &bottom = grid.row(true);
+    bottom.prop_enum(ptr, "shape", "BLOB", std::nullopt, ICON_META_BALL);
+    bottom.prop_enum(ptr, "shape", "PIECES", std::nullopt, ICON_SEPARATE_LOOSE);
+    layout.use_property_split_set(true);
+  }
   layout.prop(ptr, "detail", ui::ITEM_R_SLIDER, std::nullopt, ICON_NONE);
   /* The preset row shows which preset the slider value matches (none when it matches none). */
   RNA_enum_set(ptr, "detail_preset", int(preset_of_detail(RNA_float_get(ptr, "detail"))));
@@ -3138,10 +3193,12 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   ot->name = "Armature from Mesh";
   ot->idname = "OBJECT_OT_armature_from_mesh";
   /* BFA - the result is a base rig to start from, not a finished rig: said in the tooltip so the
-   * expectation is right before the first click (maintainer feedback, #7373). */
+   * expectation is right before the first click (maintainer feedback, #7373). The note is a second
+   * line (the tooltip adds the final period itself, so the text ends without one); the first line
+   * no longer says "a start to adjust" again. */
   ot->description =
-      "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a "
-      "finished rig";
+      "Make a base rig from the selected mesh objects\n"
+      "Note: These rigs are meant to be starter pose rigs. Please adjust to your needs";
 
   ot->invoke = armature_from_mesh_invoke;
   ot->exec = armature_from_mesh_exec;
@@ -3152,23 +3209,23 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   static const EnumPropertyItem shape_items[] = {
       {int(Shape::Auto),
        "AUTO",
-       0,
+       ICON_AUTO,
        "Auto",
        "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or "
        "limbs"},
       {int(Shape::Limbs),
        "LIMBS",
-       0,
+       ICON_BONE_DATA,
        "Limbs and Sheets",
        "Mesh contraction: tubes, trees, flat parts, several objects"},
       {int(Shape::Blob),
        "BLOB",
-       0,
+       ICON_META_BALL,
        "Blob",
        "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"},
       {int(Shape::Pieces),
        "PIECES",
-       0,
+       ICON_SEPARATE_LOOSE,
        "Separate Pieces",
        "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"},
   };
@@ -3331,8 +3388,9 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   srna.add_bool("recognize_parts")
       .label("Recognize Parts")
       .description(
-          "Recognize parts such as hands and build them from a simple template (palm, fingers and "
-          "thumb). What is not recognized keeps the plain result")
+          "Recognize parts such as hands and feet and build them from a simple template (palm, "
+          "fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not "
+          "recognized keeps the plain result")
       .default_value(true);
   srna.add_bool("bone_colors")
       .label("Bone Colors")

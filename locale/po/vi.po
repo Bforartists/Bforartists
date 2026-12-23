@@ -184994,8 +184994,8 @@ msgid "Armature from Mesh"
 msgstr "Khung Rối Từ Khung Lưới"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
-msgstr "Tạo một rig cơ bản từ các đối tượng lưới đã chọn. Đây là điểm khởi đầu có thể tạo dáng để tinh chỉnh, không phải rig hoàn chỉnh"
+msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Tạo một rig cơ bản từ các đối tượng lưới đã chọn\nLưu ý: Các rig này chỉ là rig tư thế khởi đầu. Hãy điều chỉnh theo nhu cầu của bạn"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -185276,8 +185276,8 @@ msgid "Recognize Parts"
 msgstr "Nhận Diện Các Phần"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
-msgstr "Nhận diện các phần như bàn tay và dựng chúng từ một mẫu đơn giản (lòng bàn tay, ngón tay và ngón cái). Phần không được nhận diện giữ kết quả đơn giản"
+msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Nhận diện các phần như bàn tay và bàn chân rồi dựng chúng từ một mẫu đơn giản (lòng bàn tay, ngón tay và ngón cái, bàn chân và ngón chân), với đầu gối và khuỷu tay ở khớp của chúng. Phần không được nhận diện giữ kết quả đơn giản"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185478,3 +185478,35 @@ msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Thiếu m
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
 msgstr "%s có bộ điều chỉnh Phản Chiếu Đối Xứng theo mặt phẳng khác với khung rối. Bản sao phản chiếu chỉ theo xương của bản gốc. Hãy áp dụng bộ điều chỉnh trước để gắn khung rối cho cả hai bên"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "Nhận diện: một bàn chân (ngón chân: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "Nhận diện: hai bàn chân (ngón chân: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "Số bàn chân nhận diện: %d (ngón chân: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "Nhận diện: một bàn chân (một xương ngón chân)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "Nhận diện: hai bàn chân (một xương ngón chân)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "Số bàn chân nhận diện: %d (một xương ngón chân)"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because Weights is set to Rigid"
+msgstr "Dựng thành các mảnh cứng riêng biệt vì Trọng Số được đặt là Cứng"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Một số khung lưới đã bị bỏ qua, xem trình biên tập Thông Tin"

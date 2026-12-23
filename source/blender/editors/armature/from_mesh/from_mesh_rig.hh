@@ -69,6 +69,13 @@ struct RigOptions {
    * bone for bone what the tool made before the parts existed.
    */
   bool recognize_parts = true;
+  /**
+   * BFA - rigid parts (#7373): Weights is Rigid and Shape is Auto. A selection of several separate
+   * parts is then built as one bone per part (see #detect_assembly, `rigid_choice`), also where
+   * the parts are open or apart. A single connected body, a body with small parts and a game model
+   * of touching shells (a low-poly character or animal) keep their normal rig.
+   */
+  bool rigid_parts = false;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
 };
@@ -157,12 +164,26 @@ struct RecognizedHand {
   int piece = 0;
 };
 
+/**
+ * BFA - smart parts (#7373): the feet that were recognized, for the summary line. One entry per
+ * group of equal feet (a mirrored pair is one entry with `count` 2).
+ */
+struct RecognizedFoot {
+  int count = 1;
+  /** Toes found, as built at Detail High (0 = no separate toes: one toe bone). */
+  int toes = 0;
+  /** The piece of the rig the feet belong to. */
+  int piece = 0;
+};
+
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
 struct RigResult {
   Vector<BoneSpec> bones;
   /** Only for assemblies of rigid parts: bone index per vertex of the gathered mesh, else empty.
    */
   Vector<int> vertex_bone;
+  /** BFA - rigid parts: the pieces rig was made because Weights is Rigid (summary line). */
+  bool pieces_for_rigid_weights = false;
   /** "AUTO" picks are reported as the method that ran: "LIMBS", "BLOB" or "PIECES". */
   std::string method;
   bool symmetric = false;
@@ -181,6 +202,8 @@ struct RigResult {
   Vector<NamedValue> info;
   /** BFA - smart parts (#7373): the hands that were recognized. */
   Vector<RecognizedHand> hands;
+  /** BFA - smart parts (#7373): the feet that were recognized. */
+  Vector<RecognizedFoot> feet;
   /**
    * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
    * #extract_small_shells). Kept for later steps (the eyes for the head).

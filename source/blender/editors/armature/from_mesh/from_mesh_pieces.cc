@@ -865,7 +865,8 @@ bool detect_assembly(const TriMeshRef &mesh,
                      const float diagonal,
                      const bool forced,
                      Assembly &r_assembly,
-                     const int patches_merged)
+                     const int patches_merged,
+                     const bool rigid_choice)
 {
   Assembly &as = r_assembly;
   as = Assembly();
@@ -873,7 +874,7 @@ bool detect_assembly(const TriMeshRef &mesh,
   Vector<int> labels(as.face_label.as_span());
   std::sort(labels.begin(), labels.end());
   labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
-  if (labels.size() > MAX_SHELLS || labels.size() < (forced ? 2 : MIN_SHELLS)) {
+  if (labels.size() > MAX_SHELLS || labels.size() < (forced || rigid_choice ? 2 : MIN_SHELLS)) {
     return false;
   }
   as.labels = labels;
@@ -996,7 +997,9 @@ bool detect_assembly(const TriMeshRef &mesh,
   }
   as.groups = components(labels, as.touch);
   as.group = as.groups[0];
-  if (forced) {
+  /* BFA - rigid parts (#7373): with Weights on Rigid, any selection of two or more parts that is
+   * not a body (the guards above) is an assembly, also when the parts are open or do not touch. */
+  if (forced || rigid_choice) {
     return true;
   }
   if (as.group.size() < MIN_SHELLS) {

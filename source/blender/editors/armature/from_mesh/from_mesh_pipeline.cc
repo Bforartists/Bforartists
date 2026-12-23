@@ -498,6 +498,7 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&o.root, sizeof(o.root));
   mix(&o.symmetry, sizeof(o.symmetry));
   mix(&o.recognize_parts, sizeof(o.recognize_parts));
+  mix(&o.rigid_parts, sizeof(o.rigid_parts));
   /* BFA - the rest of what the centre line and the mirror plane read from the input: a cached
    * candidate must never be reused after one of them changed. */
   mix(&in.has_cursor, sizeof(in.has_cursor));
@@ -559,12 +560,22 @@ static RigResult analyse_once(const AnalysisInput &in,
     t0 = now_seconds();
     Assembly as;
     /* BFA - Auto knows how many surface pieces the cleanup merged away (see #detect_assembly). */
-    if (detect_assembly(mesh,
-                        diag,
-                        opts.shape == Shape::Pieces,
-                        as,
-                        opts.shape == Shape::Auto ? in.patches_merged : 0))
-    {
+    /* BFA - rigid parts (#7373): Auto with Weights Rigid also takes a selection of several
+     * separate parts for pieces when the usual rules decline it (the maintainer: the Rigid rig
+     * only needs one bone per part, the Automatic one was bloated and changing Weights did not
+     * rebuild it). A single body has no second part, a body with small parts is still a body. */
+    bool found = detect_assembly(mesh,
+                                 diag,
+                                 opts.shape == Shape::Pieces,
+                                 as,
+                                 opts.shape == Shape::Auto ? in.patches_merged : 0);
+    /* The organic-body guard (a game model of touching shells is a body) holds here too: a
+     * low-poly character or animal with Weights Rigid keeps its limbs, knees and hands, a rig of
+     * six to twenty pieces could not be posed. */
+    const bool rigid_parts = !found && opts.shape == Shape::Auto && opts.rigid_parts &&
+                             detect_assembly(mesh, diag, false, as, in.patches_merged, true);
+    if (found || rigid_parts) {
+      R.pieces_for_rigid_weights = rigid_parts;
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
       for (const int i : rig.bones.index_range()) {
         const PieceBone &pb = rig.bones[i];
@@ -944,6 +955,13 @@ static RigResult analyse_once(const AnalysisInput &in,
       pc.multi = multi;
       pc.prefix = prefix;
       recognize_hands(pc, ch, pb, joints, R.hands);
+      /* BFA - feet round (#7373): the same for the end of a leg. */
+      recognize_feet(pc, ch, pb, joints, R.feet);
+      /* BFA - feet round (#7373): the leg of a body with a recognized hand or foot gets its joint
+       * at the knee, the arm of a hand its elbow. Part of Recognize Parts: the two bones are a
+       * template like the hand, and with the option off the rig stays the one the tool made
+       * before the parts existed. */
+      shape_limb_joints(pc, ch, pb, joints);
     }
     const int off = all_bones.size();
     for (const int i : pb.bones.index_range()) {

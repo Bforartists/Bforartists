@@ -184959,8 +184959,8 @@ msgid "Armature from Mesh"
 msgstr "Esqueleto desde malla"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
-msgstr "Crea un rig base a partir de los objetos de malla seleccionados. Es un punto de partida posable para ajustar, no un rig terminado"
+msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Crea un rig base a partir de los objetos de malla seleccionados\nNota: Estos rigs están pensados como rigs de pose inicial. Ajústalos a tus necesidades"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -185241,8 +185241,8 @@ msgid "Recognize Parts"
 msgstr "Reconocer partes"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
-msgstr "Reconoce partes como las manos y las construye a partir de una plantilla sencilla (palma, dedos y pulgar). Lo que no se reconoce conserva el resultado simple"
+msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Reconoce partes como manos y pies y las construye a partir de una plantilla sencilla (palma, dedos y pulgar, pie y dedos del pie), con la rodilla y el codo en su articulación. Lo que no se reconoce conserva el resultado simple"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185443,3 +185443,35 @@ msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Faltan algunas influenc
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
 msgstr "%s tiene un modificador Simetrizar sobre un plano distinto al del rig. La copia reflejada solo sigue los huesos del original. Aplique antes el modificador para rigear ambos lados"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "Reconocido: un pie (dedos del pie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "Reconocido: dos pies (dedos del pie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "Pies reconocidos: %d (dedos del pie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "Reconocido: un pie (un hueso de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "Reconocido: dos pies (un hueso de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "Pies reconocidos: %d (un hueso de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because Weights is set to Rigid"
+msgstr "Creado como piezas rígidas separadas porque Influencias está en Rígido"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Se omitieron algunas mallas, mira el editor Info"

@@ -160,16 +160,39 @@ static void long_axis(const Span<double3> pos, const Span<int3> tris, double &co
   }
   const double angle = 0.5 * std::atan2(2.0 * xy, xx - yy);
   double ca = std::cos(angle), sa = std::sin(angle);
-  double skew = 0;
+  double skew = 0, skew_across = 0;
   for (const int3 &t : tris) {
     double3 c;
     const double area = centroid_area(t, c);
     const double u = ca * (c.x - sx) + sa * (c.y - sy);
+    const double v = -sa * (c.x - sx) + ca * (c.y - sy);
     skew += area * u * u * u;
+    skew_across += area * v * v * v;
+  }
+  /* BFA - position dependence (#7373): a shape that is mirror symmetric about the plane across its
+   * long axis has a skew along it of exactly zero in theory and of rounding noise in practice. The
+   * sign of that noise turned the frame by a half turn, and the rig depends on the half turn (the
+   * default monkey got 12 bones at the world origin and 10 anywhere else, because the object's
+   * position changes the rounding of the sums). Below the noise level the skew across the axis
+   * decides instead: a half turn flips both, so the decision follows the shape, not the position.
+   */
+  const double scale3 = w * std::pow((xx + yy) / w, 1.5);
+  constexpr double SKEW_NOISE = 1e-4;
+  if (std::abs(skew) <= SKEW_NOISE * scale3) {
+    skew = std::abs(skew_across) > SKEW_NOISE * scale3 ? skew_across : 0.0;
   }
   if (skew < 0.0) {
     ca = -ca;
     sa = -sa;
+  }
+  /* BFA - position dependence (#7373): the angle of a shape that is symmetric about X or Y is zero
+   * (or a half turn) up to rounding noise, and the noise changed with the object's position: the
+   * vertices on the mirror plane came out at x = +1e-18 in one place and -1e-18 in another, and a
+   * test of their sign decided differently. A turn below a billionth of a radian is no turn. */
+  constexpr double ANGLE_NOISE = 1e-9;
+  if (std::abs(sa) < ANGLE_NOISE) {
+    sa = 0.0;
+    ca = ca < 0.0 ? -1.0 : 1.0;
   }
   cos_a = ca;
   sin_a = sa;

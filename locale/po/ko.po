@@ -168425,8 +168425,8 @@ msgid "Armature from Mesh"
 msgstr "메시에서 아마츄어"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
-msgstr "선택한 메시 오브젝트로 기본 리그를 만듭니다. 조정해서 쓰는 포즈 가능한 출발점이며, 완성된 리그가 아닙니다"
+msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "선택한 메시 오브젝트로 기본 리그를 만듭니다\n참고: 이 리그들은 시작 포즈용 리그입니다. 필요에 맞게 조정하세요"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -168707,8 +168707,8 @@ msgid "Recognize Parts"
 msgstr "부분 인식"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
-msgstr "손과 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지)으로 만듭니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
+msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "손과 발 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지, 발, 발가락)으로 만들고, 무릎과 팔꿈치를 관절 위치에 둡니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -168909,3 +168909,35 @@ msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 일부 웨이트�
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
 msgstr "%s에 리그와 다른 평면으로 미러하는 미러 모디파이어가 있습니다. 미러된 복사본은 원본의 뼈대만 따라갑니다. 양쪽을 리그하려면 먼저 모디파이어를 적용하세요"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "인식됨: 발 한 개 (발가락: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "인식됨: 발 두 개 (발가락: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "인식된 발: %d (발가락: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "인식됨: 발 한 개 (발가락 뼈대 한 개)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "인식됨: 발 두 개 (발가락 뼈대 한 개)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "인식된 발: %d (발가락 뼈대 한 개)"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because Weights is set to Rigid"
+msgstr "웨이트가 단단함으로 설정되어 분리된 단단한 조각으로 만들었습니다"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 일부 메시를 건너뛰었습니다. 정보 에디터를 확인하세요"

@@ -32,8 +32,11 @@
 
 namespace blender::ed::armature::from_mesh {
 
-/** Shorter bones are removed when leaving Edit Mode, which would lose their children's parent. */
-constexpr float MIN_BONE_LENGTH = 1e-3f;
+/** Shorter bones are removed when leaving Edit Mode, which would lose their children's parent. The
+ * shortest bone is a share of the size of the rig, so that the same shape at another size gets the
+ * same rig: a fixed millimeter turned the short bones of a small model upright at one size and not
+ * at twice the size (a ladybird, a wasp, a wrench). Blender itself keeps bones above 1e-6. */
+constexpr float MIN_BONE_SHARE = 5e-4f, MIN_BONE_LENGTH_FLOOR = 2e-6f;
 
 struct GroupInfo {
   const char *name;
@@ -108,6 +111,19 @@ Object *build_armature_object(Main &bmain,
 
   ED_armature_to_edit(arm);
 
+  float3 lo(1e30f), hi(-1e30f);
+  for (const BoneSpec &bone : bones) {
+    for (const float3 &p : {bone.head, bone.tail}) {
+      const float3 q = math::transform_point(world_to_object, p);
+      lo = math::min(lo, q);
+      hi = math::max(hi, q);
+    }
+  }
+  const float min_bone_length = bones.is_empty() ?
+                                    MIN_BONE_LENGTH_FLOOR :
+                                    std::max(MIN_BONE_SHARE * math::distance(lo, hi),
+                                             MIN_BONE_LENGTH_FLOOR);
+
   Array<EditBone *> edit_bones(bones.size());
   for (const int i : bones.index_range()) {
     const BoneSpec &bone = bones[i];
@@ -125,8 +141,8 @@ Object *build_armature_object(Main &bmain,
         ebone->flag |= BONE_CONNECTED;
       }
     }
-    if (math::distance(head, tail) < MIN_BONE_LENGTH) {
-      tail = head + float3(0.0f, 0.0f, MIN_BONE_LENGTH);
+    if (math::distance(head, tail) < min_bone_length) {
+      tail = head + float3(0.0f, 0.0f, min_bone_length);
     }
     copy_v3_v3(ebone->head, head);
     copy_v3_v3(ebone->tail, tail);
