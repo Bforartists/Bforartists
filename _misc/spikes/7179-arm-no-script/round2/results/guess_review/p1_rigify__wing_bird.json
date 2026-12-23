@@ -1,0 +1,93 @@
+{
+"seconds": 8.647989749908447,
+"messages": [
+"No arm or leg with a working IK/FK switch was found. The rows below say why."
+],
+"limbs": [
+{
+"kind": "leg",
+"side": "left",
+"length_m": 0.274,
+"solver_chain": [
+"MCH-thigh_ik.L",
+"MCH-shin_ik.L"
+],
+"status": "snap unreliable",
+"message": "The controls of the left leg were found, but a test snap misses by 45% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"DEF-thigh.L",
+"DEF-shin.L",
+"DEF-foot.L"
+],
+"switch_bone": "thigh_parent.L",
+"switch_prop": "IK_FK",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "foot_heel_ik.L",
+"fk_controls": [
+"thigh_fk.L",
+"shin_fk.L",
+"foot_fk.L"
+],
+"pole_role": null,
+"pole_control": null,
+"ik_extra": {},
+"result": [
+"ORG-thigh.L",
+"ORG-shin.L",
+"ORG-foot.L"
+],
+"solver_stretch": 0.1,
+"root": [
+0.07000000029802322,
+0.10000000149011612,
+0.3700000047683716
+],
+"self_check_pct": 45.34
+},
+{
+"kind": "leg",
+"side": "right",
+"length_m": 0.274,
+"solver_chain": [
+"MCH-thigh_ik.R",
+"MCH-shin_ik.R"
+],
+"status": "snap unreliable",
+"message": "The controls of the right leg were found, but a test snap misses by 45% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"DEF-thigh.R",
+"DEF-shin.R",
+"DEF-foot.R"
+],
+"switch_bone": "thigh_parent.R",
+"switch_prop": "IK_FK",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "foot_heel_ik.R",
+"fk_controls": [
+"thigh_fk.R",
+"shin_fk.R",
+"foot_fk.R"
+],
+"pole_role": null,
+"pole_control": null,
+"ik_extra": {},
+"result": [
+"ORG-thigh.R",
+"ORG-shin.R",
+"ORG-foot.R"
+],
+"solver_stretch": 0.1,
+"root": [
+-0.07000000029802322,
+0.10000000149011612,
+0.3700000047683716
+],
+"self_check_pct": 45.34
+}
+],
+"rows": []
+}

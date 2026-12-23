@@ -1,0 +1,860 @@
+{
+"seconds": 38.61568593978882,
+"messages": [
+"4 limb(s) can be switched. Please check them and confirm."
+],
+"limbs": [
+{
+"kind": "leg",
+"side": "left",
+"length_m": 0.841,
+"solver_chain": [
+"thigh_ik.L",
+"MCH-shin_ik.L"
+],
+"status": "guessed",
+"message": "Found a switchable left leg. A test snap is off by 2.8% of its length.",
+"confidence": 0.8,
+"deform": [
+"DEF-thigh.L",
+"DEF-shin.L",
+"DEF-foot.L",
+"DEF-toe.L"
+],
+"switch_bone": "thigh_parent.L",
+"switch_prop": "IK_FK",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "foot_ik.L",
+"fk_controls": [
+"thigh_fk.L",
+"shin_fk.L",
+"foot_fk.L",
+"toe_fk.L"
+],
+"pole_role": "swivel",
+"pole_control": "thigh_ik.L",
+"ik_extra": {
+"3": "toe_ik.L"
+},
+"result": [
+"ORG-thigh.L",
+"ORG-shin.L",
+"ORG-foot.L",
+"ORG-toe.L"
+],
+"solver_stretch": 0.1,
+"root": [
+0.09200000017881393,
+0.0,
+0.925000011920929
+],
+"self_check_pct": 2.78
+},
+{
+"kind": "leg",
+"side": "right",
+"length_m": 0.841,
+"solver_chain": [
+"thigh_ik.R",
+"MCH-shin_ik.R"
+],
+"status": "guessed",
+"message": "Found a switchable right leg. A test snap is off by 2.8% of its length.",
+"confidence": 0.8,
+"deform": [
+"DEF-thigh.R",
+"DEF-shin.R",
+"DEF-foot.R",
+"DEF-toe.R"
+],
+"switch_bone": "thigh_parent.R",
+"switch_prop": "IK_FK",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "foot_ik.R",
+"fk_controls": [
+"thigh_fk.R",
+"shin_fk.R",
+"foot_fk.R",
+"toe_fk.R"
+],
+"pole_role": "swivel",
+"pole_control": "thigh_ik.R",
+"ik_extra": {
+"3": "toe_ik.R"
+},
+"result": [
+"ORG-thigh.R",
+"ORG-shin.R",
+"ORG-foot.R",
+"ORG-toe.R"
+],
+"solver_stretch": 0.1,
+"root": [
+-0.09200000017881393,
+0.0,
+0.925000011920929
+],
+"self_check_pct": 2.78
+},
+{
+"kind": "arm",
+"side": "left",
+"length_m": 0.506,
+"solver_chain": [
+"upper_arm_ik.L",
+"MCH-forearm_ik.L"
+],
+"status": "guessed",
+"message": "Found a switchable left arm. A test snap is off by 2.6% of its length.",
+"confidence": 0.8,
+"deform": [
+"DEF-upper_arm.L",
+"DEF-forearm.L",
+"DEF-hand.L"
+],
+"switch_bone": "upper_arm_parent.L",
+"switch_prop": "IK_FK",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "hand_ik.L",
+"fk_controls": [
+"upper_arm_fk.L",
+"forearm_fk.L",
+"hand_fk.L"
+],
+"pole_role": "swivel",
+"pole_control": "upper_arm_ik.L",
+"ik_extra": {},
+"result": [
+"ORG-upper_arm.L",
+"ORG-forearm.L",
+"ORG-hand.L"
+],
+"solver_stretch": 0.1,
+"root": [
+0.19499999284744263,
+0.0,
+1.4149999618530273
+],
+"self_check_pct": 2.57
+},
+{
+"kind": "arm",
+"side": "right",
+"length_m": 0.506,
+"solver_chain": [
+"upper_arm_ik.R",
+"MCH-forearm_ik.R"
+],
+"status": "guessed",
+"message": "Found a switchable right arm. A test snap is off by 2.6% of its length.",
+"confidence": 0.8,
+"deform": [
+"DEF-upper_arm.R",
+"DEF-forearm.R",
+"DEF-hand.R"
+],
+"switch_bone": "upper_arm_parent.R",
+"switch_prop": "IK_FK",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "hand_ik.R",
+"fk_controls": [
+"upper_arm_fk.R",
+"forearm_fk.R",
+"hand_fk.R"
+],
+"pole_role": "swivel",
+"pole_control": "upper_arm_ik.R",
+"ik_extra": {},
+"result": [
+"ORG-upper_arm.R",
+"ORG-forearm.R",
+"ORG-hand.R"
+],
+"solver_stretch": 0.1,
+"root": [
+-0.19499999284744263,
+0.0,
+1.4149999618530273
+],
+"self_check_pct": 2.57
+}
+],
+"rows": [
+{
+"limb": "left leg",
+"kind": "fk_to_ik",
+"pose": "extreme",
+"bone_mm": 22.879,
+"pct": 2.72,
+"deg": 1.65,
+"worst": "DEF-thigh.L.001",
+"mesh_mm": 24.74,
+"said_mm": 22.879,
+"sec": 4.18,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left leg",
+"kind": "fk_to_ik",
+"pose": "straight",
+"bone_mm": 11.26,
+"pct": 1.339,
+"deg": 1.57,
+"worst": "DEF-thigh.L.001",
+"mesh_mm": 11.375,
+"said_mm": 11.26,
+"sec": 0.56,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left leg",
+"kind": "fk_to_ik",
+"pose": "locked_straight",
+"bone_mm": 17.802,
+"pct": 2.117,
+"deg": 178.88,
+"worst": "DEF-thigh.L.001",
+"mesh_mm": 136.243,
+"said_mm": 17.803,
+"sec": 0.15,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left leg",
+"kind": "fk_to_ik",
+"pose": "twist_fore",
+"bone_mm": 26.705,
+"pct": 3.175,
+"deg": 60.11,
+"worst": "DEF-thigh.L.001",
+"mesh_mm": 75.158,
+"said_mm": 26.705,
+"sec": 1.06,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left leg",
+"kind": "fk_to_ik",
+"pose": "hyper",
+"bone_mm": 17.994,
+"pct": 2.14,
+"deg": 179.94,
+"worst": "DEF-thigh.L.001",
+"mesh_mm": 138.006,
+"said_mm": 17.994,
+"sec": 2.72,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left leg",
+"kind": "fk_to_ik",
+"pose": "bend+body",
+"bone_mm": 26.676,
+"pct": 3.172,
+"deg": 3.34,
+"worst": "DEF-thigh.L.001",
+"mesh_mm": 28.65,
+"said_mm": 26.676,
+"sec": 2.63,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left leg",
+"kind": "ik_to_fk",
+"pose": "extreme",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-shin.L.001",
+"mesh_mm": 0.001,
+"said_mm": 0.001,
+"sec": 0.65,
+"other": [],
+"loc_scale": [
+"shin_fk.L.scale",
+"thigh_fk.L.scale"
+]
+},
+{
+"limb": "left leg",
+"kind": "ik_to_fk",
+"pose": "straight",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-thigh.L",
+"mesh_mm": 0.001,
+"said_mm": 0.0,
+"sec": 0.49,
+"other": [],
+"loc_scale": [
+"thigh_fk.L.scale",
+"toe_fk.L.location"
+]
+},
+{
+"limb": "left leg",
+"kind": "ik_to_fk",
+"pose": "far",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-thigh.L",
+"mesh_mm": 0.002,
+"said_mm": 0.001,
+"sec": 0.12,
+"other": [],
+"loc_scale": [
+"shin_fk.L.scale",
+"thigh_fk.L.scale",
+"toe_fk.L.location"
+]
+},
+{
+"limb": "left leg",
+"kind": "ik_to_fk",
+"pose": "poleoff",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-shin.L.001",
+"mesh_mm": 0.003,
+"said_mm": 0.002,
+"sec": 0.04,
+"other": [],
+"loc_scale": [
+"thigh_fk.L.scale"
+]
+},
+{
+"limb": "left leg",
+"kind": "ik_to_fk",
+"pose": "bend+body",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-shin.L.001",
+"mesh_mm": 0.002,
+"said_mm": 0.002,
+"sec": 0.05,
+"other": [],
+"loc_scale": [
+"shin_fk.L.scale",
+"thigh_fk.L.scale",
+"toe_fk.L.location"
+]
+},
+{
+"limb": "right leg",
+"kind": "fk_to_ik",
+"pose": "extreme",
+"bone_mm": 22.879,
+"pct": 2.721,
+"deg": 1.65,
+"worst": "DEF-thigh.R.001",
+"mesh_mm": 24.739,
+"said_mm": 22.879,
+"sec": 0.31,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right leg",
+"kind": "fk_to_ik",
+"pose": "straight",
+"bone_mm": 11.26,
+"pct": 1.339,
+"deg": 1.59,
+"worst": "DEF-thigh.R.001",
+"mesh_mm": 11.602,
+"said_mm": 11.26,
+"sec": 0.44,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right leg",
+"kind": "fk_to_ik",
+"pose": "locked_straight",
+"bone_mm": 17.802,
+"pct": 2.117,
+"deg": 178.13,
+"worst": "DEF-thigh.R.001",
+"mesh_mm": 135.596,
+"said_mm": 17.803,
+"sec": 3.07,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right leg",
+"kind": "fk_to_ik",
+"pose": "twist_fore",
+"bone_mm": 26.703,
+"pct": 3.175,
+"deg": 60.11,
+"worst": "DEF-thigh.R.001",
+"mesh_mm": 77.664,
+"said_mm": 26.704,
+"sec": 2.57,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right leg",
+"kind": "fk_to_ik",
+"pose": "hyper",
+"bone_mm": 17.994,
+"pct": 2.14,
+"deg": 179.98,
+"worst": "DEF-thigh.R.001",
+"mesh_mm": 138.024,
+"said_mm": 17.994,
+"sec": 1.79,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right leg",
+"kind": "fk_to_ik",
+"pose": "bend+body",
+"bone_mm": 26.686,
+"pct": 3.173,
+"deg": 3.35,
+"worst": "DEF-thigh.R.001",
+"mesh_mm": 28.66,
+"said_mm": 26.686,
+"sec": 2.19,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right leg",
+"kind": "ik_to_fk",
+"pose": "extreme",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-shin.R.001",
+"mesh_mm": 0.001,
+"said_mm": 0.001,
+"sec": 0.27,
+"other": [],
+"loc_scale": [
+"shin_fk.R.scale",
+"thigh_fk.R.scale"
+]
+},
+{
+"limb": "right leg",
+"kind": "ik_to_fk",
+"pose": "straight",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-toe.R",
+"mesh_mm": 0.001,
+"said_mm": 0.0,
+"sec": 0.12,
+"other": [],
+"loc_scale": [
+"thigh_fk.R.scale",
+"toe_fk.R.location"
+]
+},
+{
+"limb": "right leg",
+"kind": "ik_to_fk",
+"pose": "far",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-thigh.R",
+"mesh_mm": 0.002,
+"said_mm": 0.001,
+"sec": 0.13,
+"other": [],
+"loc_scale": [
+"shin_fk.R.scale",
+"thigh_fk.R.scale",
+"toe_fk.R.location"
+]
+},
+{
+"limb": "right leg",
+"kind": "ik_to_fk",
+"pose": "poleoff",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-shin.R.001",
+"mesh_mm": 0.003,
+"said_mm": 0.002,
+"sec": 0.17,
+"other": [],
+"loc_scale": [
+"thigh_fk.R.scale",
+"toe_fk.R.location"
+]
+},
+{
+"limb": "right leg",
+"kind": "ik_to_fk",
+"pose": "bend+body",
+"bone_mm": 0.002,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-shin.R.001",
+"mesh_mm": 0.003,
+"said_mm": 0.002,
+"sec": 0.22,
+"other": [],
+"loc_scale": [
+"shin_fk.R.scale",
+"thigh_fk.R.scale"
+]
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "extreme",
+"bone_mm": 10.918,
+"pct": 2.158,
+"deg": 1.3,
+"worst": "DEF-upper_arm.L.001",
+"mesh_mm": 11.882,
+"said_mm": 10.919,
+"sec": 1.17,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "straight",
+"bone_mm": 8.016,
+"pct": 1.584,
+"deg": 1.99,
+"worst": "DEF-upper_arm.L.001",
+"mesh_mm": 8.057,
+"said_mm": 8.016,
+"sec": 0.85,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "locked_straight",
+"bone_mm": 11.858,
+"pct": 2.343,
+"deg": 176.27,
+"worst": "DEF-upper_arm.L.001",
+"mesh_mm": 87.873,
+"said_mm": 11.858,
+"sec": 0.74,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "twist_fore",
+"bone_mm": 14.713,
+"pct": 2.908,
+"deg": 60.09,
+"worst": "DEF-upper_arm.L.001",
+"mesh_mm": 53.505,
+"said_mm": 14.713,
+"sec": 2.47,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "hyper",
+"bone_mm": 10.104,
+"pct": 1.997,
+"deg": 179.97,
+"worst": "DEF-upper_arm.L.001",
+"mesh_mm": 95.347,
+"said_mm": 10.104,
+"sec": 1.09,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "fk_to_ik",
+"pose": "bend+body",
+"bone_mm": 14.302,
+"pct": 2.827,
+"deg": 3.22,
+"worst": "DEF-upper_arm.L.001",
+"mesh_mm": 15.56,
+"said_mm": 14.303,
+"sec": 1.79,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "extreme",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-upper_arm.L",
+"mesh_mm": 0.001,
+"said_mm": 0.0,
+"sec": 0.04,
+"other": [],
+"loc_scale": [
+"forearm_fk.L.scale",
+"upper_arm_fk.L.scale"
+]
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "straight",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-hand.L",
+"mesh_mm": 0.001,
+"said_mm": 0.0,
+"sec": 0.13,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "far",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-hand.L",
+"mesh_mm": 0.001,
+"said_mm": 0.0,
+"sec": 0.11,
+"other": [],
+"loc_scale": [
+"forearm_fk.L.scale",
+"upper_arm_fk.L.scale"
+]
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "poleoff",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-forearm.L.001",
+"mesh_mm": 0.002,
+"said_mm": 0.001,
+"sec": 0.09,
+"other": [],
+"loc_scale": [
+"forearm_fk.L.scale",
+"upper_arm_fk.L.scale"
+]
+},
+{
+"limb": "left arm",
+"kind": "ik_to_fk",
+"pose": "bend+body",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-forearm.L.001",
+"mesh_mm": 0.002,
+"said_mm": 0.001,
+"sec": 0.07,
+"other": [],
+"loc_scale": [
+"forearm_fk.L.scale",
+"upper_arm_fk.L.scale"
+]
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "extreme",
+"bone_mm": 10.919,
+"pct": 2.158,
+"deg": 1.3,
+"worst": "DEF-upper_arm.R.001",
+"mesh_mm": 11.881,
+"said_mm": 10.92,
+"sec": 1.52,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "straight",
+"bone_mm": 8.014,
+"pct": 1.584,
+"deg": 1.99,
+"worst": "DEF-upper_arm.R.001",
+"mesh_mm": 8.052,
+"said_mm": 8.014,
+"sec": 1.07,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "locked_straight",
+"bone_mm": 11.861,
+"pct": 2.344,
+"deg": 176.23,
+"worst": "DEF-upper_arm.R.001",
+"mesh_mm": 87.873,
+"said_mm": 11.861,
+"sec": 1.71,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "twist_fore",
+"bone_mm": 14.712,
+"pct": 2.908,
+"deg": 60.09,
+"worst": "DEF-upper_arm.R.001",
+"mesh_mm": 52.757,
+"said_mm": 14.712,
+"sec": 1.27,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "hyper",
+"bone_mm": 10.106,
+"pct": 1.997,
+"deg": 179.92,
+"worst": "DEF-upper_arm.R.001",
+"mesh_mm": 94.743,
+"said_mm": 10.106,
+"sec": 1.17,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "fk_to_ik",
+"pose": "bend+body",
+"bone_mm": 14.558,
+"pct": 2.877,
+"deg": 3.28,
+"worst": "DEF-upper_arm.R.001",
+"mesh_mm": 15.827,
+"said_mm": 14.559,
+"sec": 1.39,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "extreme",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-hand.R",
+"mesh_mm": 0.001,
+"said_mm": 0.0,
+"sec": 0.17,
+"other": [],
+"loc_scale": [
+"forearm_fk.R.scale",
+"upper_arm_fk.R.scale"
+]
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "straight",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-forearm.R",
+"mesh_mm": 0.001,
+"said_mm": 0.001,
+"sec": 0.18,
+"other": [],
+"loc_scale": []
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "far",
+"bone_mm": 0.0,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-hand.R",
+"mesh_mm": 0.001,
+"said_mm": 0.0,
+"sec": 0.1,
+"other": [],
+"loc_scale": [
+"forearm_fk.R.scale",
+"upper_arm_fk.R.scale"
+]
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "poleoff",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-hand.R",
+"mesh_mm": 0.001,
+"said_mm": 0.001,
+"sec": 0.1,
+"other": [],
+"loc_scale": [
+"forearm_fk.R.scale",
+"upper_arm_fk.R.scale"
+]
+},
+{
+"limb": "right arm",
+"kind": "ik_to_fk",
+"pose": "bend+body",
+"bone_mm": 0.001,
+"pct": 0.0,
+"deg": 0,
+"worst": "DEF-forearm.R",
+"mesh_mm": 0.001,
+"said_mm": 0.001,
+"sec": 0.13,
+"other": [],
+"loc_scale": [
+"forearm_fk.R.scale",
+"upper_arm_fk.R.scale"
+]
+}
+]
+}

@@ -1,0 +1,87 @@
+{
+ "autokey_fcurves": 0,
+ "euler_changed": 0,
+ "posed_body": [
+  [
+   "left",
+   "leg",
+   "Ctrl_Foot_IK_Left",
+   0.0
+  ],
+  [
+   "right",
+   "leg",
+   "Ctrl_Foot_IK_Right",
+   0.0
+  ],
+  [
+   "left",
+   "arm",
+   "Ctrl_Hand_IK_Left",
+   0.0
+  ],
+  [
+   "right",
+   "arm",
+   "Ctrl_Hand_IK_Right",
+   0.0
+  ]
+ ],
+ "posed_limbs": [
+  [
+   "left",
+   "leg",
+   "Ctrl_Foot_IK_Left",
+   0.0
+  ],
+  [
+   "right",
+   "leg",
+   "Ctrl_Foot_IK_Right",
+   0.0
+  ],
+  [
+   "left",
+   "arm",
+   "Ctrl_Hand_IK_Left",
+   0.0
+  ],
+  [
+   "right",
+   "arm",
+   "Ctrl_Hand_IK_Right",
+   0.0
+  ]
+ ],
+ "object_xform": [
+  [
+   "left",
+   "leg",
+   "Ctrl_Foot_IK_Left",
+   0.0
+  ],
+  [
+   "right",
+   "leg",
+   "Ctrl_Foot_IK_Right",
+   0.0
+  ],
+  [
+   "left",
+   "arm",
+   "Ctrl_Hand_IK_Left",
+   0.0
+  ],
+  [
+   "right",
+   "arm",
+   "Ctrl_Hand_IK_Right",
+   0.0
+  ]
+ ],
+ "mods_off_after_error": 0,
+ "playback": {
+  "1": 0.0001228781230931777,
+  "20": 0.0001301187962038292
+ }
+}

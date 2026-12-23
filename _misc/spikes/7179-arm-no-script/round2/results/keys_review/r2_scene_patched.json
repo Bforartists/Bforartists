@@ -1,0 +1,1295 @@
+{
+ "two_rigs_one_slot": {
+  "slot_users": 2,
+  "result": [
+   "ERROR",
+   "Error: Nothing changed: 'Arm.001' plays the same animation and would change too: give this rig its own action first"
+  ],
+  "other_rig_changed": {
+   "mm": 0.0,
+   "deg": 0.0,
+   "at": null,
+   "frames_compared": 45
+  },
+  "curves_changed": false
+ },
+ "two_rigs_two_slots": {
+  "slot_users": 1,
+  "result": [
+   "FINISHED",
+   {
+    "op": "switch_ikfk_IK",
+    "residual_mm": 0.0009924665573445984,
+    "residual_deg": 0.0,
+    "keys": 20,
+    "frames": [
+     19,
+     20
+    ],
+    "end": null,
+    "shape_keys": 0
+   }
+  ],
+  "other_rig_changed": {
+   "mm": 0.0,
+   "deg": 0.0,
+   "at": null,
+   "frames_compared": 45
+  },
+  "curves_changed": true
+ },
+ "key_-1.005_from_F": {
+  "result": [
+   "ERROR",
+   "Error: Nothing changed: a key of pose.bones[\"ik_hand.L\"].location sits at 18.9950, a hair off frame 19: snap the keys to whole frames first"
+  ],
+  "nothing_changed": true,
+  "ik_before_after": [
+   0.0,
+   0.0
+  ]
+ },
+ "key_-0.005_from_F": {
+  "result": [
+   "ERROR",
+   "Error: Nothing changed: a key of pose.bones[\"ik_hand.L\"].location sits at 19.9950, a hair off frame 20: snap the keys to whole frames first"
+  ],
+  "nothing_changed": true,
+  "ik_before_after": [
+   0.0,
+   0.0
+  ]
+ },
+ "key_0.005_from_F": {
+  "result": [
+   "ERROR",
+   "Error: Nothing changed: a key of pose.bones[\"ik_hand.L\"].location sits at 20.0050, a hair off frame 20: snap the keys to whole frames first"
+  ],
+  "nothing_changed": true,
+  "ik_before_after": [
+   0.0,
+   0.0
+  ]
+ },
+ "key_0.3_from_F": {
+  "result": [
+   "FINISHED",
+   {
+    "op": "switch_ikfk_IK",
+    "residual_mm": 0.0005906465096483613,
+    "residual_deg": 0.0,
+    "keys": 20,
+    "frames": [
+     19,
+     20
+    ],
+    "end": null,
+    "shape_keys": 0
+   }
+  ],
+  "nothing_changed": false,
+  "ik_before_after": [
+   0.0,
+   1.0
+  ]
+ },
+ "key_-0.3_from_F": {
+  "result": [
+   "FINISHED",
+   {
+    "op": "switch_ikfk_IK",
+    "residual_mm": 0.0009830249847454216,
+    "residual_deg": 0.0,
+    "keys": 20,
+    "frames": [
+     19,
+     20
+    ],
+    "end": null,
+    "shape_keys": 0
+   }
+  ],
+  "nothing_changed": false,
+  "ik_before_after": [
+   0.0,
+   1.0
+  ]
+ },
+ "fractional_keys_everywhere": {
+  "result": "FINISHED",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.0005,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": 0.0,
+  "end": 30.5,
+  "frames": [
+   19,
+   20,
+   30.5
+  ],
+  "keys": 29
+ },
+ "rotation_XYZ": {
+  "IK20": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0087,
+   "F_deg": 19.9122,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 20
+  },
+  "FK32": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0005,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 20
+  },
+  "largest_turn_per_quarter_frame_32_40_deg": 1.83,
+  "ends": {
+   "fk_upper_arm.L": [
+    [
+     0.43,
+     -0.13,
+     0.26
+    ],
+    [
+     0.48,
+     0.11,
+     0.12
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.72,
+     0.0,
+     0.0
+    ],
+    [
+     0.48,
+     0.11,
+     0.12
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     0.31,
+     0.31,
+     0.11
+    ],
+    [
+     0.48,
+     0.11,
+     0.12
+    ]
+   ]
+  }
+ },
+ "rotation_ZYX": {
+  "IK20": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0098,
+   "F_deg": 9.088,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 20
+  },
+  "FK32": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0006,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 20
+  },
+  "largest_turn_per_quarter_frame_32_40_deg": 1.99,
+  "ends": {
+   "fk_upper_arm.L": [
+    [
+     0.23,
+     0.55,
+     0.14
+    ],
+    [
+     0.47,
+     0.16,
+     0.06
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.82,
+     0.0,
+     0.0
+    ],
+    [
+     0.47,
+     0.16,
+     0.06
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     0.18,
+     0.14,
+     -0.13
+    ],
+    [
+     0.47,
+     0.16,
+     0.06
+    ]
+   ]
+  }
+ },
+ "rotation_QUATERNION": {
+  "IK20": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.002,
+   "F_deg": 13.6848,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 22
+  },
+  "FK32": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0006,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 26
+  },
+  "largest_turn_per_quarter_frame_32_40_deg": 1.76,
+  "ends": {
+   "fk_upper_arm.L": [
+    [
+     -0.22,
+     0.0,
+     0.44,
+     0.97,
+     0.18,
+     0.11,
+     0.13
+    ],
+    [
+     0.3,
+     0.3,
+     0.0,
+     0.97,
+     0.23,
+     0.07,
+     0.05
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.83,
+     0.0,
+     0.0,
+     0.93,
+     0.37,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.97,
+     0.23,
+     0.07,
+     0.05
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     -0.32,
+     -0.17,
+     -0.08,
+     0.98,
+     0.12,
+     0.15,
+     -0.01
+    ],
+    [
+     0.2,
+     -0.4,
+     -0.3,
+     0.97,
+     0.23,
+     0.07,
+     0.05
+    ]
+   ]
+  }
+ },
+ "rotation_AXIS_ANGLE": {
+  "IK20": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0114,
+   "F_deg": 13.4124,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 22
+  },
+  "FK32": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.001,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 26
+  },
+  "largest_turn_per_quarter_frame_32_40_deg": 1.82,
+  "ends": {
+   "fk_upper_arm.L": [
+    [
+     -0.22,
+     0.0,
+     0.44,
+     0.46,
+     0.71,
+     0.45,
+     0.55
+    ],
+    [
+     0.3,
+     0.3,
+     0.0,
+     0.5,
+     1.0,
+     0.3,
+     0.2
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.83,
+     0.0,
+     0.0,
+     0.76,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.5,
+     1.0,
+     0.3,
+     0.2
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     -0.32,
+     -0.17,
+     -0.08,
+     0.36,
+     0.6,
+     0.79,
+     -0.08
+    ],
+    [
+     0.2,
+     -0.4,
+     -0.3,
+     0.5,
+     1.0,
+     0.3,
+     0.2
+    ]
+   ]
+  }
+ },
+ "rotation_big_XYZ": {
+  "IK20": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0078,
+   "F_deg": 128.46,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 20
+  },
+  "FK32": {
+   "result": "FINISHED",
+   "before": 0.0002,
+   "F-1": 0.0,
+   "F": 0.0004,
+   "F_deg": 0.0,
+   "drift": 2e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 20
+  },
+  "largest_turn_per_quarter_frame_32_40_deg": 7.28,
+  "ends": {
+   "fk_upper_arm.L": [
+    [
+     0.25,
+     -2.64,
+     0.48
+    ],
+    [
+     0.48,
+     0.11,
+     0.12
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.57,
+     0.0,
+     0.0
+    ],
+    [
+     0.48,
+     0.11,
+     0.12
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     0.56,
+     1.01,
+     0.94
+    ],
+    [
+     0.48,
+     0.11,
+     0.12
+    ]
+   ]
+  }
+ },
+ "rotation_big_QUATERNION": {
+  "IK20": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0011,
+   "F_deg": 172.5161,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 22
+  },
+  "FK32": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0005,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 26
+  },
+  "largest_turn_per_quarter_frame_32_40_deg": 12.69,
+  "ends": {
+   "fk_upper_arm.L": [
+    [
+     -0.22,
+     0.0,
+     0.44,
+     -0.33,
+     0.16,
+     -0.48,
+     0.8
+    ],
+    [
+     0.3,
+     0.3,
+     0.0,
+     0.97,
+     0.23,
+     0.07,
+     0.05
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.83,
+     0.0,
+     0.0,
+     0.7,
+     0.71,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.97,
+     0.23,
+     0.07,
+     0.05
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     -0.32,
+     -0.17,
+     -0.08,
+     0.23,
+     -0.14,
+     0.52,
+     0.81
+    ],
+    [
+     0.2,
+     -0.4,
+     -0.3,
+     0.97,
+     0.23,
+     0.07,
+     0.05
+    ]
+   ]
+  }
+ },
+ "rotation_big_AXIS_ANGLE": {
+  "IK20": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0092,
+   "F_deg": 19.8197,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 22
+  },
+  "FK32": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0006,
+   "F_deg": 0.0,
+   "drift": 2e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 26
+  },
+  "largest_turn_per_quarter_frame_32_40_deg": 5.59,
+  "ends": {
+   "fk_upper_arm.L": [
+    [
+     -0.22,
+     0.0,
+     0.44,
+     1.13,
+     0.89,
+     0.37,
+     0.26
+    ],
+    [
+     0.3,
+     0.3,
+     0.0,
+     0.5,
+     1.0,
+     0.3,
+     0.2
+    ]
+   ],
+   "fk_forearm.L": [
+    [
+     0.83,
+     0.0,
+     0.0,
+     1.01,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.5,
+     1.0,
+     0.3,
+     0.2
+    ]
+   ],
+   "fk_hand.L": [
+    [
+     -0.32,
+     -0.17,
+     -0.08,
+     1.02,
+     0.87,
+     0.49,
+     0.01
+    ],
+    [
+     0.2,
+     -0.4,
+     -0.3,
+     0.5,
+     1.0,
+     0.3,
+     0.2
+    ]
+   ]
+  }
+ },
+ "later_keys_turn_0_chest_0": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    9.4,
+    0.29
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0005,
+   "F_deg": 0.0,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_0_chest_1.5": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    3.6,
+    0.22
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0005,
+   "F": 0.0005,
+   "F_deg": 0.0,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_0_chest_3": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    0.0,
+    0.0
+   ],
+   "after": [
+    3.7,
+    0.22
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0006,
+   "F_deg": 0.0,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_300_chest_0": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    266.6,
+    2.22
+   ],
+   "after": [
+    273.8,
+    2.26
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0006,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_300_chest_1.5": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    266.6,
+    2.22
+   ],
+   "after": [
+    303.9,
+    2.86
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0001,
+   "F-1": 0.0,
+   "F": 0.0002,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_300_chest_3": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    266.6,
+    2.22
+   ],
+   "after": [
+    502.6,
+    7.85
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0005,
+   "F-1": 0.0,
+   "F": 0.0007,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_720_chest_0": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    640.0,
+    5.34
+   ],
+   "after": [
+    650.0,
+    5.31
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0005,
+   "F-1": 0.0,
+   "F": 0.0005,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_720_chest_1.5": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    640.0,
+    5.34
+   ],
+   "after": [
+    746.6,
+    6.94
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.001,
+   "F-1": 0.0,
+   "F": 0.0006,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "later_keys_turn_720_chest_3": {
+  "hand_turn_20_to_40_deg_and_max_step": {
+   "before": [
+    640.0,
+    5.34
+   ],
+   "after": [
+    802.8,
+    8.3
+   ]
+  },
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0005,
+   "F-1": 0.0,
+   "F": 0.0005,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20,
+    28.0,
+    40.0
+   ],
+   "keys": 26
+  }
+ },
+ "object_animated_scaled_parented": {
+  "IK": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 9.2328,
+   "F_deg": 24.7093,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    19,
+    20
+   ],
+   "keys": 20
+  },
+  "CHEST": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0009,
+   "F_deg": 0.0,
+   "drift": 0.0,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    24,
+    25
+   ],
+   "keys": 14
+  },
+  "FK": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 59.9064,
+   "F_deg": 32.1478,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 20
+  }
+ },
+ "negative_frames_preview_range": [
+  [
+   -10,
+   "FINISHED",
+   0.0,
+   0.0,
+   0.001,
+   -10
+  ],
+  [
+   0,
+   "FINISHED",
+   0.0,
+   0.0,
+   0.0004,
+   0
+  ],
+  [
+   30,
+   "FINISHED",
+   0.0,
+   0.0,
+   0.0005,
+   30
+  ]
+ ],
+ "pile_up": {
+  "same_frame_keys": [
+   60,
+   80,
+   98,
+   98
+  ],
+  "consecutive_frames_keys": [
+   60,
+   80,
+   432
+  ],
+  "consecutive_worst_mm": 0.0097,
+  "walking_backwards_worst_mm": 0.0097,
+  "keys_backwards": 170
+ },
+ "unkeyed_pose_elsewhere": {
+  "result": [
+   "FINISHED",
+   {
+    "op": "switch_ikfk_IK",
+    "residual_mm": 79.26818141775823,
+    "residual_deg": 28.647862435784482,
+    "keys": 20,
+    "frames": [
+     19,
+     20
+    ],
+    "end": null,
+    "shape_keys": 0
+   }
+  ],
+  "hand_moved_mm": 0.0031108828427076074,
+  "spine_x": [
+   0.6228863000869751,
+   0.1228862926363945
+  ],
+  "unrelated_object_x_was_5_now": 5.0
+ },
+ "undo_redo_three_rounds": {
+  "all_equal": true,
+  "n": 18,
+  "ik": 1.0
+ },
+ "nla_action_blend_REPLACE": {
+  "result": "FINISHED",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.001,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": null,
+  "end": null,
+  "frames": [
+   19,
+   20
+  ],
+  "keys": 20
+ },
+ "nla_action_blend_COMBINE": {
+  "result": "FINISHED",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.0057,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": null,
+  "end": null,
+  "frames": [
+   19,
+   20
+  ],
+  "keys": 22
+ },
+ "nla_action_blend_ADD": {
+  "result": "ERROR",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.0,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": null,
+  "end": null,
+  "frames": "Error: Nothing changed: the action is mixed with NLA strips in Add mode, a key would not give the pose it stores",
+  "keys": null
+ },
+ "nla_action_blend_SUBTRACT": {
+  "result": "ERROR",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.0,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": null,
+  "end": null,
+  "frames": "Error: Nothing changed: the action is mixed with NLA strips in Subtract mode, a key would not give the pose it stores",
+  "keys": null
+ },
+ "nla_action_blend_MULTIPLY": {
+  "result": "ERROR",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.0,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": null,
+  "end": null,
+  "frames": "Error: Nothing changed: the action is mixed with NLA strips in Multiply mode, a key would not give the pose it stores",
+  "keys": null
+ },
+ "sine_segment_100": {
+  "keys": [
+   18,
+   56
+  ],
+  "seconds": 0.03,
+  "operator_said": 20,
+  "on_frames": [
+   49,
+   50
+  ]
+ },
+ "sine_segment_1000": {
+  "keys": [
+   18,
+   56
+  ],
+  "seconds": 0.01,
+  "operator_said": 20,
+  "on_frames": [
+   499,
+   500
+  ]
+ },
+ "sine_segment_3000": {
+  "keys": [
+   18,
+   56
+  ],
+  "seconds": 0.01,
+  "operator_said": 20,
+  "on_frames": [
+   1499,
+   1500
+  ]
+ },
+ "dense_500_frames": {
+  "seconds": 0.07,
+  "r": "FINISHED",
+  "free": 88
+ },
+ "dense_5000_frames": {
+  "seconds": 0.91,
+  "r": "FINISHED",
+  "free": 111
+ },
+ "handles_freed": {
+  "animator_keys_that_lost_auto_handles": 11,
+  "op": {
+   "result": "FINISHED",
+   "before": 0.0,
+   "F-1": 0.0,
+   "F": 0.0007,
+   "F_deg": 0.0,
+   "drift": 1e-07,
+   "from_end": null,
+   "end": null,
+   "frames": [
+    31,
+    32
+   ],
+   "keys": 20
+  }
+ },
+ "animator_edited_hold_key": {
+  "type_after_edit": [
+   "GENERATED",
+   "GENERATED",
+   "GENERATED"
+  ],
+  "key_left_on_29": false
+ },
+ "merge_when_the_animator_owned_the_hold_key": {
+  "info": [
+   "FINISHED",
+   {
+    "op": "switch_ikfk_IK",
+    "residual_mm": 0.0009924665573445984,
+    "residual_deg": 0.0,
+    "keys": 30,
+    "frames": [
+     19,
+     20,
+     29.0
+    ],
+    "end": 30.0,
+    "shape_keys": 0
+   }
+  ],
+  "ik_27_31": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "switch_keyed_with_every_pose": {
+  "result": "FINISHED",
+  "before": 0.0,
+  "F-1": 0.0,
+  "F": 0.001,
+  "F_deg": 0.0,
+  "drift": 0.0,
+  "from_end": 0.0,
+  "end": 28.0,
+  "frames": [
+   19,
+   20,
+   28.0
+  ],
+  "keys": 29
+ },
+ "parent_drift_between_later_keys": {
+  "hand_drift_mm": {
+   "<=19": 0.0,
+   "20": 0.001,
+   "21-27": 16.858,
+   "28": 0.0,
+   "29-39": 72.31,
+   "40": 0.0,
+   "41-45": 0.0
+  }
+ }
+}

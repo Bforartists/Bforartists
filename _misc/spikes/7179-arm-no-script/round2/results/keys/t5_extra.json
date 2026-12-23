@@ -1,0 +1,208 @@
+{
+ "to_IK_then_back_on_the_same_frame_vs_original": {
+  "mm": 0.0012,
+  "deg": 0.0,
+  "at": 20.25,
+  "frames_compared": 178
+ },
+ "to_IK_then_back_subframes_19_20": {
+  "mm": 52.2833,
+  "deg": 8.047,
+  "at": 19.75,
+  "frames_compared": 3
+ },
+ "one_frame_before_an_earlier_switch": {
+  "result": "FINISHED",
+  "info": {
+   "op": "switch_ikfk_IK",
+   "residual_mm": 0.014660319461482246,
+   "residual_deg": 0.0,
+   "keys": 20,
+   "frames": [
+    28,
+    29
+   ],
+   "end": 30.0,
+   "shape_keys": 0
+  },
+  "frames": {
+   "before_F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 112
+   },
+   "F-1": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 1
+   },
+   "F": {
+    "mm": 0.0147,
+    "deg": 0.0,
+    "at": 29.0,
+    "frames_compared": 1
+   },
+   "after_F": {
+    "mm": 45.7899,
+    "deg": 7.4019,
+    "at": 29.75,
+    "frames_compared": 64
+   },
+   "whole": {
+    "mm": 45.7899,
+    "deg": 7.4019,
+    "at": 29.75,
+    "frames_compared": 181
+   },
+   "from_next_key": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "at": null,
+    "frames_compared": 61
+   }
+  },
+  "curve_drift_protected": 0.0,
+  "from_30_vs_first_switch": {
+   "mm": 0.0,
+   "deg": 0.0,
+   "at": null,
+   "frames_compared": 61
+  },
+  "prop_28_29_30": [
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "panel_at_0.0": [
+  [
+   "prop",
+   "IK/FK (1 is IK)",
+   ""
+  ],
+  [
+   "operator",
+   null,
+   {}
+  ],
+  [
+   "operator",
+   null,
+   {}
+  ],
+  [
+   "operator",
+   "Switch to FK (keep pose)",
+   {
+    "mode": "FK"
+   }
+  ],
+  [
+   "operator",
+   "Switch to IK (keep pose)",
+   {
+    "mode": "IK"
+   }
+  ],
+  [
+   "menu",
+   "Parent: World",
+   ""
+  ]
+ ],
+ "panel_at_0.5": [
+  [
+   "prop",
+   "IK/FK (1 is IK)",
+   ""
+  ],
+  [
+   "operator",
+   null,
+   {}
+  ],
+  [
+   "operator",
+   null,
+   {}
+  ],
+  [
+   "operator",
+   "Switch to FK (keep pose)",
+   {
+    "mode": "FK"
+   }
+  ],
+  [
+   "operator",
+   "Switch to IK (keep pose)",
+   {
+    "mode": "IK"
+   }
+  ],
+  [
+   "label",
+   "Half IK, half FK: the pose may jump",
+   ""
+  ],
+  [
+   "operator",
+   "Switch to FK anyway",
+   {
+    "mode": "FK",
+    "allow_jump": true
+   }
+  ],
+  [
+   "operator",
+   "Switch to IK anyway",
+   {
+    "mode": "IK",
+    "allow_jump": true
+   }
+  ],
+  [
+   "menu",
+   "Parent: World",
+   ""
+  ]
+ ],
+ "panel_at_1.0": [
+  [
+   "prop",
+   "IK/FK (1 is IK)",
+   ""
+  ],
+  [
+   "operator",
+   null,
+   {}
+  ],
+  [
+   "operator",
+   null,
+   {}
+  ],
+  [
+   "operator",
+   "Switch to FK (keep pose)",
+   {
+    "mode": "FK"
+   }
+  ],
+  [
+   "operator",
+   "Switch to IK (keep pose)",
+   {
+    "mode": "IK"
+   }
+  ],
+  [
+   "menu",
+   "Parent: World",
+   ""
+  ]
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "bezier_int_AUTO_CLAMPED": {
+  "pin": [
+   "0.000002",
+   315
+  ],
+  "set": [
+   "0.000000",
+   -1
+  ],
+  "one_before": [
+   "0.000001",
+   29
+  ],
+  "one_after_end": [
+   "0.000003",
+   119
+  ],
+  "pin_whole_frames": [
+   "0.000002",
+   315
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "bezier_int_AUTO": {
+  "pin": [
+   "0.000031",
+   70
+  ],
+  "set": [
+   "0.000000",
+   -1
+  ],
+  "one_before": [
+   "0.000031",
+   70
+  ],
+  "one_after_end": [
+   "0.000025",
+   170
+  ],
+  "pin_whole_frames": [
+   "0.000025",
+   70
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "bezier_int_VECTOR": {
+  "pin": [
+   "0.000001",
+   29
+  ],
+  "set": [
+   "0.000001",
+   70
+  ],
+  "one_before": [
+   "0.000001",
+   24
+  ],
+  "one_after_end": [
+   "0.000002",
+   119
+  ],
+  "pin_whole_frames": [
+   "0.000001",
+   29
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "bezier_int_ALIGNED": {
+  "pin": [
+   "0.588814",
+   1
+  ],
+  "set": [
+   "0.003659",
+   20
+  ],
+  "one_before": [
+   "0.551611",
+   84
+  ],
+  "one_after_end": [
+   "0.506411",
+   185
+  ],
+  "pin_whole_frames": [
+   "0.003659",
+   20
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "bezier_int_FREE": {
+  "pin": [
+   "0.588814",
+   1
+  ],
+  "set": [
+   "0.000000",
+   -1
+  ],
+  "one_before": [
+   "0.551611",
+   84
+  ],
+  "one_after_end": [
+   "0.506411",
+   185
+  ],
+  "pin_whole_frames": [
+   "0.000014",
+   132
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "bezier_int": {
+  "pin": [
+   "0.659211",
+   183
+  ],
+  "set": [
+   "0.000001",
+   95
+  ],
+  "one_before": [
+   "0.000046",
+   183
+  ],
+  "one_after_end": [
+   "0.190060",
+   331
+  ],
+  "pin_whole_frames": [
+   "0.000016",
+   93
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "bezier_frac": {
+  "pin": [
+   "0.600779",
+   71
+  ],
+  "set": [
+   "0.000001",
+   227
+  ],
+  "one_before": [
+   "0.252386",
+   299
+  ],
+  "one_after_end": [
+   "0.437315",
+   3
+  ],
+  "pin_whole_frames": [
+   "0.000252",
+   278
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "const_lin_bez_frac": {
+  "pin": [
+   "0.400885",
+   2
+  ],
+  "set": [
+   "0.000005",
+   151
+  ],
+  "one_before": [
+   "0.000122",
+   10
+  ],
+  "one_after_end": [
+   "0.000006",
+   11
+  ],
+  "pin_whole_frames": [
+   "0.000206",
+   278
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "easing_int": {
+  "pin": [
+   "0.270900",
+   57
+  ],
+  "set": [
+   "0.000000",
+   -1
+  ],
+  "one_before": [
+   "0.235300",
+   275
+  ],
+  "one_after_end": [
+   "0.692743",
+   119
+  ],
+  "pin_whole_frames": [
+   "0.000015",
+   386
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "easing_springy": {
+  "pin": [
+   "0.753954",
+   132
+  ],
+  "set": [
+   "0.000000",
+   -1
+  ],
+  "one_before": [
+   "0.405276",
+   122
+  ],
+  "one_after_end": [
+   "0.453552",
+   108
+  ],
+  "pin_whole_frames": [
+   "0.000009",
+   208
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "easing_frac": {
+  "pin": [
+   "0.015316",
+   399
+  ],
+  "set": [
+   "0.000000",
+   -1
+  ],
+  "one_before": [
+   "0.005419",
+   299
+  ],
+  "one_after_end": [
+   "0.013420",
+   262
+  ],
+  "pin_whole_frames": [
+   "0.000011",
+   297
+  ],
+  "exceptions": 0,
+  "first": null,
+  "runs": 400
+ },
+ "both_handles_0.33_of_the_segment": [
+  0.0,
+  2
+ ],
+ "both_handles_0.5_of_the_segment": [
+  0.0,
+  19
+ ],
+ "both_handles_0.6_of_the_segment": [
+  0.0,
+  17
+ ],
+ "both_handles_0.7_of_the_segment": [
+  0.0,
+  19
+ ],
+ "both_handles_0.8_of_the_segment": [
+  0.0,
+  17
+ ],
+ "both_handles_0.9_of_the_segment": [
+  0.00421,
+  16
+ ],
+ "both_handles_1_of_the_segment": [
+  0.13396,
+  19
+ ],
+ "key_near_the_frame_0.0005": "TEST EXCEPTION TypeError: bpy_prop_collection[key]: invalid key, must be a string or an int, not NoneType (bfa_rig_ops.py:362)",
+ "key_near_the_frame_0.005": "TEST EXCEPTION TypeError: bpy_prop_collection[key]: invalid key, must be a string or an int, not NoneType (bfa_rig_ops.py:362)",
+ "key_near_the_frame_0.009": "TEST EXCEPTION TypeError: bpy_prop_collection[key]: invalid key, must be a string or an int, not NoneType (bfa_rig_ops.py:362)",
+ "key_near_the_frame_0.02": {
+  "keys_before": 4,
+  "after": 5,
+  "xs": [
+   -12.0,
+   -5.0,
+   12.0,
+   19.0,
+   19.02
+  ]
+ },
+ "key_near_the_frame_-0.005": "TEST EXCEPTION TypeError: bpy_prop_collection[key]: invalid key, must be a string or an int, not NoneType (bfa_rig_ops.py:362)",
+ "easing_segment_of_100_frames_one_curve": {
+  "keys": 9,
+  "seconds": 0.0
+ },
+ "easing_segment_of_1000_frames_one_curve": {
+  "keys": 9,
+  "seconds": 0.0
+ },
+ "easing_segment_of_3000_frames_one_curve": {
+  "keys": 9,
+  "seconds": 0.0
+ }
+}

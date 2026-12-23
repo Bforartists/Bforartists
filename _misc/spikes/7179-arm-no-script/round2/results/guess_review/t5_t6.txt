@@ -1,0 +1,24 @@
+T5 skin points {'Arm mesh': 234} bones 17
+T5 before fk_to_ik extreme 0.012 mm 67.67 deg 3 ms changed [('ik_arm_pole.L', 'location'), ('ik_hand.L', 'location'), ('ik_hand.L', 'rotation_euler')]
+T5 before ik_to_fk extreme 0.000 mm 0.00 deg 1 ms changed [('fk_upper_arm.L', 'rotation_euler'), ('fk_forearm.L', 'rotation_euler'), ('fk_hand.L', 'rotation_euler')]
+T5 before fk_to_ik nearly straight 0.007 mm 4.32 deg 6 ms changed [('ik_arm_pole.L', 'location'), ('ik_hand.L', 'location'), ('ik_hand.L', 'rotation_euler')]
+T5 before ik_to_fk nearly straight 0.000 mm 0.00 deg 3 ms changed [('fk_upper_arm.L', 'rotation_euler'), ('fk_forearm.L', 'rotation_euler'), ('fk_hand.L', 'rotation_euler')]
+T5 before fk_to_ik bend 0.015 mm 13.58 deg 1 ms changed [('ik_arm_pole.L', 'location'), ('ik_hand.L', 'location'), ('ik_hand.L', 'rotation_euler')]
+T5 before ik_to_fk bend 0.000 mm 0.00 deg 1 ms changed [('fk_upper_arm.L', 'rotation_euler'), ('fk_forearm.L', 'rotation_euler'), ('fk_hand.L', 'rotation_euler')]
+T5 before pressed with switch at 0.0 | Snap FK to IK moves the shown arm 0.0 mm, FK afterwards is 0.0 mm from what was shown | Snap IK to FK moves it 0.0 mm
+T5 before pressed with switch at 0.5 | Snap FK to IK moves the shown arm 31.0 mm, FK afterwards is 6.6 mm from what was shown | Snap IK to FK moves it 61.8 mm
+T5 before pressed with switch at 1.0 | Snap FK to IK moves the shown arm 0.0 mm, FK afterwards is 0.0 mm from what was shown | Snap IK to FK moves it 123.2 mm
+T5 after fk_to_ik extreme 0.001 mm 67.67 deg 50 ms changed [('ik_arm_pole.L', 'location'), ('ik_hand.L', 'location'), ('ik_hand.L', 'rotation_euler')]
+T5 after ik_to_fk extreme 0.000 mm 0.00 deg 2 ms changed [('fk_upper_arm.L', 'rotation_euler'), ('fk_forearm.L', 'rotation_euler'), ('fk_hand.L', 'rotation_euler')]
+T5 after fk_to_ik nearly straight 0.007 mm 4.32 deg 7 ms changed [('ik_arm_pole.L', 'location'), ('ik_hand.L', 'location'), ('ik_hand.L', 'rotation_euler')]
+T5 after ik_to_fk nearly straight 0.000 mm 0.00 deg 1 ms changed [('fk_upper_arm.L', 'rotation_euler'), ('fk_forearm.L', 'rotation_euler'), ('fk_hand.L', 'rotation_euler')]
+T5 after fk_to_ik bend 0.001 mm 13.58 deg 93 ms changed [('ik_arm_pole.L', 'location'), ('ik_hand.L', 'location'), ('ik_hand.L', 'rotation_euler')]
+T5 after ik_to_fk bend 0.000 mm 0.00 deg 5 ms changed [('fk_upper_arm.L', 'rotation_euler'), ('fk_forearm.L', 'rotation_euler'), ('fk_hand.L', 'rotation_euler')]
+T5 after pressed with switch at 0.0 | Snap FK to IK moves the shown arm 123.2 mm, FK afterwards is 123.2 mm from what was shown | Snap IK to FK moves it 0.0 mm
+T5 after pressed with switch at 0.5 | Snap FK to IK moves the shown arm 61.9 mm, FK afterwards is 61.9 mm from what was shown | Snap IK to FK moves it 61.8 mm
+T5 after pressed with switch at 1.0 | Snap FK to IK moves the shown arm 0.0 mm, FK afterwards is 0.0 mm from what was shown | Snap IK to FK moves it 123.2 mm
+T6 first rig rows 4
+T6 guess on the second {'FINISHED'}
+T6 back on the first rig: rows shown [('Left leg', True), ('Right leg', True), ('Left arm', True), ('Right arm', True)] confirm possible False
+T6 confirm after a rename: error Error: Bones were renamed or removed since the guess. Please guess again | half-written keys 0 collections 0
+with the arguments the buttons pass: T5 after pressed with switch at 0.5 | Snap FK to IK moves the shown arm 31.0 mm, FK afterwards is 6.6 mm from what was shown | Snap IK to FK moves it 61.8 mm

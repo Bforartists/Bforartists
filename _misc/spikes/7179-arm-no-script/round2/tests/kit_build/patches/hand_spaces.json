@@ -1,0 +1,94 @@
+{
+ "doc": "7179: three-space parent switch for the IK hand: World (root), Chest (spine_3), Hips (spine_1). One enum property, three simple drivers; target k reads clamp(1 - abs(v - k)).",
+ "only_parts": [
+  "arm_L",
+  "arm_R"
+ ],
+ "set_bone": {
+  "ik_hand{s}": {
+   "parent": null
+  }
+ },
+ "add_constraints": [
+  {
+   "bone": "ik_hand{s}",
+   "type": "ARMATURE",
+   "name": "parent_switch",
+   "targets": [
+    {
+     "subtarget": "root",
+     "weight": 1.0
+    },
+    {
+     "subtarget": "spine_3",
+     "weight": 0.0
+    },
+    {
+     "subtarget": "spine_1",
+     "weight": 0.0
+    }
+   ]
+  }
+ ],
+ "add_props": [
+  {
+   "bone": "ik_hand{s}",
+   "name": "parent",
+   "value": 0,
+   "doc": "IK hand space: World, Chest or Hips",
+   "enum": [
+    [
+     "WORLD",
+     "World",
+     ""
+    ],
+    [
+     "CHEST",
+     "Chest",
+     ""
+    ],
+    [
+     "HIPS",
+     "Hips",
+     ""
+    ]
+   ],
+   "only": "driver"
+  }
+ ],
+ "add_drivers": [
+  {
+   "bone": "ik_hand{s}",
+   "constraint": "parent_switch",
+   "path": "targets[0].weight",
+   "prop_bone": "ik_hand{s}",
+   "prop": "parent",
+   "expression": "clamp(1 - abs(v - 0))",
+   "only": "driver"
+  },
+  {
+   "bone": "ik_hand{s}",
+   "constraint": "parent_switch",
+   "path": "targets[1].weight",
+   "prop_bone": "ik_hand{s}",
+   "prop": "parent",
+   "expression": "clamp(1 - abs(v - 1))",
+   "only": "driver"
+  },
+  {
+   "bone": "ik_hand{s}",
+   "constraint": "parent_switch",
+   "path": "targets[2].weight",
+   "prop_bone": "ik_hand{s}",
+   "prop": "parent",
+   "expression": "clamp(1 - abs(v - 2))",
+   "only": "driver"
+  }
+ ],
+ "set_description": {
+  "ik_hand{s}": {
+   "follow_path": "[\"parent\"]",
+   "follow_only": "driver"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+"seconds": 0.767756462097168,
+"messages": [
+"No arm or leg with a working IK/FK switch was found. The rows below say why."
+],
+"limbs": [
+{
+"kind": "arm",
+"side": "left",
+"length_m": 0.675,
+"solver_chain": [
+"MCH-thigh_ik.L",
+"MCH-shin_ik.L"
+],
+"status": "snap unreliable",
+"message": "The controls of the left arm were found, but a test snap misses by 39% of its length. It is not offered.",
+"confidence": 0.2,
+"deform": [
+"DEF-thigh.L",
+"DEF-shin.L",
+"DEF-foot.L"
+],
+"switch_bone": "thigh_parent.L",
+"switch_prop": "IK_FK",
+"ik_value": 0.0,
+"fk_value": 1.0,
+"ik_control": "foot_heel_ik.L",
+"fk_controls": [
+"thigh_fk.L",
+"shin_fk.L",
+"foot_fk.L"
+],
+"pole_role": null,
+"pole_control": null,
+"ik_extra": {},
+"result": [
+"ORG-thigh.L",
+"ORG-shin.L",
+"ORG-foot.L"
+],
+"solver_stretch": 0.1,
+"root": [
+0.0,
+0.0,
+0.8999999761581421
+],
+"self_check_pct": 38.6
+}
+],
+"rows": []
+}

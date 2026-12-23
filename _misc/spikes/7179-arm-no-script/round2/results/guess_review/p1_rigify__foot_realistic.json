@@ -1,0 +1,9 @@
+{
+"seconds": 0.026837587356567383,
+"messages": [
+"This rig has no IK at all, only direct (FK) controls, so there is nothing to switch.",
+"No arm or leg was found, only small chains such as fingers."
+],
+"limbs": [],
+"rows": []
+}

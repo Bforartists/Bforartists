@@ -1,0 +1,71 @@
+{
+ "rig": "ARP RIG Hand - Realistic",
+ "parts": [
+  "Rig left arm 0"
+ ],
+ "limbs": [
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.078,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.003,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "middle1.l",
+     "pose_size_mm": 84.464
+    },
+    "swung": {
+     "mm": 0.006,
+     "pct": 0.008,
+     "deg": 0.0,
+     "worst": "ring1.l",
+     "pose_size_mm": 420.635
+    },
+    "out_of_plane": {
+     "mm": 0.003,
+     "pct": 0.004,
+     "deg": 0.0,
+     "worst": "ring1.l",
+     "pose_size_mm": 79.885
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_middle3.l"
+    },
+    "reach": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_ring2.l"
+    },
+    "aimed": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_ring3.l"
+    }
+   },
+   "deform_bones_measured": 24,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_middle3.l"
+    },
+    "back_to_ik": {
+     "mm": 0.004,
+     "pct": 0.005,
+     "deg": 0.0,
+     "worst": "forearm_twist.l"
+    }
+   }
+  }
+ ]
+}

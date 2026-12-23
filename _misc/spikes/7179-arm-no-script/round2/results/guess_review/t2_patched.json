@@ -1,0 +1,517 @@
+{
+ "one property, 1 is IK": {
+  "messages": [
+   "1 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable left arm.",
+    "confidence": 0.95,
+    "self_check_pct": 0.0,
+    "ik_control": "a_IK",
+    "pole_role": "pole",
+    "pole_control": "a_POLE",
+    "fk_controls": [
+     "a_F0",
+     "a_F1",
+     "a_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "a_S0"
+    ],
+    "fk_to_ik": [
+     0.002,
+     180.0,
+     "a_S0"
+    ]
+   }
+  ]
+ },
+ "one property, 1 is FK": {
+  "messages": [
+   "1 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable left arm.",
+    "confidence": 0.95,
+    "self_check_pct": 0.0,
+    "ik_control": "a_IK",
+    "pole_role": "pole",
+    "pole_control": "a_POLE",
+    "fk_controls": [
+     "a_F0",
+     "a_F1",
+     "a_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 0.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "a_S0"
+    ],
+    "fk_to_ik": [
+     0.002,
+     180.0,
+     "a_S0"
+    ]
+   }
+  ]
+ },
+ "blended by two properties": {
+  "messages": [
+   "No arm or leg with a working IK/FK switch was found. The rows below say why."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "FK incomplete",
+    "message": "The left arm has IK and a switch, but no FK control was found for joint 1, 2, so nothing is offered.",
+    "confidence": 0.0,
+    "self_check_pct": null,
+    "ik_control": "a_IK",
+    "pole_role": null,
+    "pole_control": null,
+    "fk_controls": [
+     null,
+     null,
+     "a_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend_hand",
+    "ik_value": 1.0
+   }
+  ]
+ },
+ "no switch, FK and IK chains": {
+  "messages": [
+   "No switch between IK and FK was found on the arms of this rig, so there is nothing to switch."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "IK only",
+    "message": "The left arm has IK, but no switch between IK and FK was found, so there is nothing to switch.",
+    "confidence": 0.0,
+    "self_check_pct": null,
+    "ik_control": null,
+    "pole_role": null,
+    "pole_control": null,
+    "fk_controls": null,
+    "switch_bone": null,
+    "switch_prop": null,
+    "ik_value": null
+   }
+  ]
+ },
+ "switch on the object": {
+  "messages": [
+   "No arm or leg with a working IK/FK switch was found. The rows below say why."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "switch elsewhere",
+    "message": "The left arm has a switch, but it is not stored on a bone of this rig. The buttons cannot use it yet.",
+    "confidence": 0.0,
+    "self_check_pct": null,
+    "ik_control": null,
+    "pole_role": null,
+    "pole_control": null,
+    "fk_controls": null,
+    "switch_bone": null,
+    "switch_prop": null,
+    "ik_value": null
+   }
+  ]
+ },
+ "switch on the armature data": {
+  "messages": [
+   "No arm or leg with a working IK/FK switch was found. The rows below say why."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "switch elsewhere",
+    "message": "The left arm has a switch, but it is not stored on a bone of this rig. The buttons cannot use it yet.",
+    "confidence": 0.0,
+    "self_check_pct": null,
+    "ik_control": null,
+    "pole_role": null,
+    "pole_control": null,
+    "fk_controls": null,
+    "switch_bone": null,
+    "switch_prop": null,
+    "ik_value": null
+   }
+  ]
+ },
+ "switch on the object, now in IK": {
+  "messages": [
+   "No arm or leg with a working IK/FK switch was found. The rows below say why."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "switch elsewhere",
+    "message": "The left arm has a switch, but it is not stored on a bone of this rig. The buttons cannot use it yet.",
+    "confidence": 0.0,
+    "self_check_pct": null,
+    "ik_control": null,
+    "pole_role": null,
+    "pole_control": null,
+    "fk_controls": null,
+    "switch_bone": null,
+    "switch_prop": null,
+    "ik_value": null
+   }
+  ]
+ },
+ "percent switch 0-100": {
+  "messages": [
+   "No arm or leg with a working IK/FK switch was found. The rows below say why."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "no switch found",
+    "message": "The left arm has IK, but no property turns it on and off with the values 0 and 1.",
+    "confidence": 0.0,
+    "self_check_pct": null,
+    "ik_control": null,
+    "pole_role": null,
+    "pole_control": null,
+    "fk_controls": null,
+    "switch_bone": null,
+    "switch_prop": null,
+    "ik_value": null
+   }
+  ]
+ },
+ "IK aims at an empty": {
+  "messages": [
+   "The IK of this rig aims at objects outside the armature. The buttons cannot use that yet."
+  ],
+  "limbs": []
+ },
+ "one chain, IK influence driven": {
+  "messages": [
+   "No arm or leg with a working IK/FK switch was found. The rows below say why."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "FK incomplete",
+    "message": "The left arm has IK and a switch, but no FK control was found for joint 1, 2, 3, so nothing is offered.",
+    "confidence": 0.0,
+    "self_check_pct": null,
+    "ik_control": "a_IK",
+    "pole_role": null,
+    "pole_control": null,
+    "fk_controls": [
+     null,
+     null,
+     null
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0
+   }
+  ]
+ },
+ "both arms on one property": {
+  "messages": [
+   "2 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable left arm.",
+    "confidence": 0.4,
+    "self_check_pct": 0.0,
+    "ik_control": "a_IK",
+    "pole_role": "pole",
+    "pole_control": "a_POLE",
+    "fk_controls": [
+     "a_F0",
+     "a_F1",
+     "a_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     206.155,
+     42.504,
+     "b_S2"
+    ],
+    "fk_to_ik": [
+     0.002,
+     180.0,
+     "a_S0"
+    ]
+   },
+   {
+    "side": "right",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable right arm.",
+    "confidence": 0.4,
+    "self_check_pct": 0.0,
+    "ik_control": "b_IK",
+    "pole_role": "pole",
+    "pole_control": "b_POLE",
+    "fk_controls": [
+     "b_F0",
+     "b_F1",
+     "b_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     206.155,
+     20.074,
+     "a_S2"
+    ],
+    "fk_to_ik": [
+     0.024,
+     0,
+     "b_S1"
+    ]
+   }
+  ]
+ },
+ "names swapped left/right": {
+  "messages": [
+   "2 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "right",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable right arm.",
+    "confidence": 0.95,
+    "self_check_pct": 0.0,
+    "ik_control": "arm.R.IK",
+    "pole_role": "pole",
+    "pole_control": "arm.R.POLE",
+    "fk_controls": [
+     "arm.R.F0",
+     "arm.R.F1",
+     "arm.R.F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "FK",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "arm.R.S0"
+    ],
+    "fk_to_ik": [
+     0.002,
+     180.0,
+     "arm.R.S0"
+    ]
+   },
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable left arm.",
+    "confidence": 0.95,
+    "self_check_pct": 0.0,
+    "ik_control": "arm.L.IK",
+    "pole_role": "pole",
+    "pole_control": "arm.L.POLE",
+    "fk_controls": [
+     "arm.L.F0",
+     "arm.L.F1",
+     "arm.L.F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "FK2",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "arm.L.S0"
+    ],
+    "fk_to_ik": [
+     0.024,
+     0,
+     "arm.L.S1"
+    ]
+   }
+  ]
+ },
+ "tail with FK/IK": {
+  "messages": [
+   "1 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "middle",
+    "kind": "chain (tail, spine, neck)",
+    "status": "guessed",
+    "message": "Found a switchable chain (tail, spine, neck). A test snap is off by 2.0% of its length.",
+    "confidence": 0.45,
+    "self_check_pct": 2.02,
+    "ik_control": "a_IK",
+    "pole_role": "pole",
+    "pole_control": "a_POLE",
+    "fk_controls": [
+     "a_F0",
+     "a_F1",
+     "a_F2",
+     "a_F3"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "a_S3"
+    ],
+    "fk_to_ik": [
+     65.019,
+     157.368,
+     "a_S3"
+    ]
+   }
+  ]
+ },
+ "spine with FK/IK": {
+  "messages": [
+   "1 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "middle",
+    "kind": "chain (tail, spine, neck)",
+    "status": "guessed",
+    "message": "Found a switchable chain (tail, spine, neck).",
+    "confidence": 0.95,
+    "self_check_pct": 0.0,
+    "ik_control": "a_IK",
+    "pole_role": "pole",
+    "pole_control": "a_POLE",
+    "fk_controls": [
+     "a_F0",
+     "a_F1",
+     "a_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "a_S2"
+    ],
+    "fk_to_ik": [
+     0.0,
+     28.136,
+     "a_S1"
+    ]
+   }
+  ]
+ },
+ "integer switch": {
+  "messages": [
+   "1 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable left arm.",
+    "confidence": 0.95,
+    "self_check_pct": 0.0,
+    "ik_control": "a_IK",
+    "pole_role": "pole",
+    "pole_control": "a_POLE",
+    "fk_controls": [
+     "a_F0",
+     "a_F1",
+     "a_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "a_S0"
+    ],
+    "fk_to_ik": [
+     0.002,
+     180.0,
+     "a_S0"
+    ]
+   }
+  ]
+ },
+ "toggle switch (true/false)": {
+  "messages": [
+   "1 limb(s) can be switched. Please check them and confirm."
+  ],
+  "limbs": [
+   {
+    "side": "left",
+    "kind": "arm",
+    "status": "guessed",
+    "message": "Found a switchable left arm.",
+    "confidence": 0.95,
+    "self_check_pct": 0.0,
+    "ik_control": "a_IK",
+    "pole_role": "pole",
+    "pole_control": "a_POLE",
+    "fk_controls": [
+     "a_F0",
+     "a_F1",
+     "a_F2"
+    ],
+    "switch_bone": "props",
+    "switch_prop": "blend",
+    "ik_value": 1.0,
+    "ik_to_fk": [
+     0.0,
+     0,
+     "a_S0"
+    ],
+    "fk_to_ik": [
+     0.002,
+     180.0,
+     "a_S0"
+    ]
+   }
+  ]
+ }
+}

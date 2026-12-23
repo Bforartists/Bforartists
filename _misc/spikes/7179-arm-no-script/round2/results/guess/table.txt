@@ -1,0 +1,98 @@
+rigify 7 rigs 20 rows {'works': 0, 'off': 16, 'wrong guess': 0, 'refused': 4}
+arp 7 rigs 20 rows {'works': 16, 'off': 0, 'wrong guess': 0, 'refused': 4}
+cloudrig 7 rigs 20 rows {'works': 20, 'off': 0, 'wrong guess': 0, 'refused': 0}
+mixamo 3 rigs 12 rows {'works': 12, 'off': 0, 'wrong guess': 0, 'refused': 0}
+rigcreator 7 rigs 20 rows {'works': 0, 'off': 0, 'wrong guess': 0, 'refused': 20}
+ALL 31 rigs 92 rows {'works': 48, 'off': 16, 'wrong guess': 0, 'refused': 28}
+arp biped_heavy left leg works guessed f2i_pct=0.00 f2i_mm=0.02 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp biped_heavy right leg works guessed f2i_pct=0.00 f2i_mm=0.02 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp biped_heavy right arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp biped_heavy left arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp biped_light left leg works guessed f2i_pct=0.00 f2i_mm=0.02 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp biped_light right leg works guessed f2i_pct=0.00 f2i_mm=0.02 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp biped_light right arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp biped_light left arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp body_male_realistic left leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp body_male_realistic right leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp body_male_realistic right arm works guessed f2i_pct=0.00 f2i_mm=0.00 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp body_male_realistic left arm works guessed f2i_pct=0.00 f2i_mm=0.00 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp hand_realistic left arm works guessed f2i_pct=0.01 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp leg_digitigrade left arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+arp leg_pair left leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.03 btn_mm=0.01
+arp leg_pair right leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.03 btn_mm=0.01
+arp quad_dog right leg refused snap unreliable 
+arp quad_dog left leg refused snap unreliable 
+arp quad_dog left leg refused snap unreliable 
+arp quad_dog right leg refused snap unreliable 
+cloudrig biped_heavy left leg works guessed f2i_pct=0.00 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+cloudrig biped_heavy right leg works guessed f2i_pct=0.00 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig biped_heavy left arm works guessed f2i_pct=0.01 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig biped_heavy right arm works guessed f2i_pct=0.01 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.00
+cloudrig biped_light left leg works guessed f2i_pct=0.00 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig biped_light right leg works guessed f2i_pct=0.00 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig biped_light left arm works guessed f2i_pct=0.01 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig biped_light right arm works guessed f2i_pct=0.01 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig body_male_realistic left leg works guessed f2i_pct=0.01 f2i_mm=0.05 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+cloudrig body_male_realistic right leg works guessed f2i_pct=0.01 f2i_mm=0.05 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+cloudrig body_male_realistic left arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+cloudrig body_male_realistic right arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.00
+cloudrig hand_realistic left arm works guessed f2i_pct=0.01 f2i_mm=0.00 i2f_pct=0.01 i2f_mm=0.00 btn_mm=0.00
+cloudrig leg_digitigrade left arm works guessed f2i_pct=0.00 f2i_mm=0.00 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig leg_pair left leg works guessed f2i_pct=0.00 f2i_mm=0.03 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+cloudrig leg_pair right leg works guessed f2i_pct=0.00 f2i_mm=0.04 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+cloudrig quad_dog left leg works guessed f2i_pct=0.00 f2i_mm=0.00 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig quad_dog right leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig quad_dog left leg works guessed f2i_pct=0.01 f2i_mm=0.02 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+cloudrig quad_dog right leg works guessed f2i_pct=0.01 f2i_mm=0.02 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+mixamo biped_heavy left leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+mixamo biped_heavy right leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+mixamo biped_heavy right arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+mixamo biped_heavy left arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+mixamo biped_light left leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+mixamo biped_light right leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+mixamo biped_light left arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+mixamo biped_light right arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01
+mixamo body_male_realistic left leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+mixamo body_male_realistic right leg works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01
+mixamo body_male_realistic left arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+mixamo body_male_realistic right arm works guessed f2i_pct=0.00 f2i_mm=0.01 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00
+rigcreator biped_heavy left leg refused switch needs add-on 
+rigcreator biped_heavy right leg refused switch needs add-on 
+rigcreator biped_heavy left arm refused switch needs add-on 
+rigcreator biped_heavy right arm refused switch needs add-on 
+rigcreator biped_light left leg refused switch needs add-on 
+rigcreator biped_light right leg refused switch needs add-on 
+rigcreator biped_light left arm refused switch needs add-on 
+rigcreator biped_light right arm refused switch needs add-on 
+rigcreator body_male_realistic left leg refused switch needs add-on 
+rigcreator body_male_realistic right leg refused switch needs add-on 
+rigcreator body_male_realistic left arm refused switch needs add-on 
+rigcreator body_male_realistic right arm refused switch needs add-on 
+rigcreator hand_realistic (whole rig) refused no IK 
+rigcreator leg_digitigrade left arm refused IK only 
+rigcreator leg_pair left leg refused IK only 
+rigcreator leg_pair right leg refused IK only 
+rigcreator quad_dog left leg refused IK only 
+rigcreator quad_dog right leg refused IK only 
+rigcreator quad_dog left leg refused IK only 
+rigcreator quad_dog right leg refused IK only 
+rigify biped_heavy left leg off guessed f2i_pct=3.30 f2i_mm=27.75 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify biped_heavy right leg off guessed f2i_pct=3.30 f2i_mm=27.75 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify biped_heavy left arm off guessed f2i_pct=3.02 f2i_mm=15.30 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify biped_heavy right arm off guessed f2i_pct=3.02 f2i_mm=15.31 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify biped_light left leg off guessed f2i_pct=3.30 f2i_mm=27.75 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify biped_light right leg off guessed f2i_pct=3.30 f2i_mm=27.75 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify biped_light left arm off guessed f2i_pct=3.02 f2i_mm=15.31 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify biped_light right arm off guessed f2i_pct=3.02 f2i_mm=15.31 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify body_male_realistic left leg off guessed f2i_pct=3.96 f2i_mm=29.37 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01 ns_f2i=0.00 ns_i2f=0.00
+rigify body_male_realistic right leg off guessed f2i_pct=3.96 f2i_mm=29.37 i2f_pct=0.00 i2f_mm=0.01 btn_mm=0.01 ns_f2i=0.00 ns_i2f=0.00
+rigify body_male_realistic left arm off guessed f2i_pct=1.82 f2i_mm=9.14 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01 ns_f2i=0.00 ns_i2f=0.00
+rigify body_male_realistic right arm off guessed f2i_pct=1.82 f2i_mm=9.14 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.01 ns_f2i=0.00 ns_i2f=0.00
+rigify hand_realistic (whole rig) refused no IK 
+rigify leg_digitigrade left arm refused snap unreliable 
+rigify leg_pair left leg off guessed f2i_pct=3.30 f2i_mm=27.75 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify leg_pair right leg off guessed f2i_pct=3.30 f2i_mm=27.75 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify quad_dog left leg refused snap unreliable 
+rigify quad_dog right leg refused snap unreliable 
+rigify quad_dog left leg off guessed f2i_pct=2.38 f2i_mm=7.45 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00
+rigify quad_dog right leg off guessed f2i_pct=2.38 f2i_mm=7.45 i2f_pct=0.00 i2f_mm=0.00 btn_mm=0.00 ns_f2i=0.00 ns_i2f=0.00

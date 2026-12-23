@@ -1,0 +1,215 @@
+{
+ "rig": "RIG QUAD Dog",
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.351,
+   "solver_chain": [
+    "MCH-thigh_ik.L",
+    "MCH-shin_ik.L"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"IK_FK\" on \"thigh_parent.L\" to 0 lets \"foot_heel_ik.L\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"thigh_fk.L\", \"shin_fk.L\", \"foot_fk.L\" turns its own joint only, and does nothing while IK is on",
+    "no control was found that aims the elbow or knee",
+    "warning: the solver bones may stretch or squash (IK stretch 0.1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "snap unreliable",
+   "message": "The controls of the left back leg were found, but a test snap misses by 36% of its length. It is not offered.",
+   "confidence": 0.2,
+   "deform": [
+    "DEF-thigh.L",
+    "DEF-shin.L",
+    "DEF-foot.L"
+   ],
+   "switch_bone": "thigh_parent.L",
+   "switch_prop": "IK_FK",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "foot_heel_ik.L",
+   "fk_controls": [
+    "thigh_fk.L",
+    "shin_fk.L",
+    "foot_fk.L"
+   ],
+   "pole_role": null,
+   "pole_control": null,
+   "ik_extra": {},
+   "result": [
+    "ORG-thigh.L",
+    "ORG-shin.L",
+    "ORG-foot.L"
+   ],
+   "solver_stretch": 0.1,
+   "root": [
+    0.09200000017881393,
+    0.26499998569488525,
+    0.46000000834465027
+   ],
+   "self_check_pct": 36.42,
+   "place": "back"
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.351,
+   "solver_chain": [
+    "MCH-thigh_ik.R",
+    "MCH-shin_ik.R"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"IK_FK\" on \"thigh_parent.R\" to 0 lets \"foot_heel_ik.R\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"thigh_fk.R\", \"shin_fk.R\", \"foot_fk.R\" turns its own joint only, and does nothing while IK is on",
+    "no control was found that aims the elbow or knee",
+    "warning: the solver bones may stretch or squash (IK stretch 0.1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "snap unreliable",
+   "message": "The controls of the right back leg were found, but a test snap misses by 36% of its length. It is not offered.",
+   "confidence": 0.2,
+   "deform": [
+    "DEF-thigh.R",
+    "DEF-shin.R",
+    "DEF-foot.R"
+   ],
+   "switch_bone": "thigh_parent.R",
+   "switch_prop": "IK_FK",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "foot_heel_ik.R",
+   "fk_controls": [
+    "thigh_fk.R",
+    "shin_fk.R",
+    "foot_fk.R"
+   ],
+   "pole_role": null,
+   "pole_control": null,
+   "ik_extra": {},
+   "result": [
+    "ORG-thigh.R",
+    "ORG-shin.R",
+    "ORG-foot.R"
+   ],
+   "solver_stretch": 0.1,
+   "root": [
+    -0.09200000017881393,
+    0.26499998569488525,
+    0.46000000834465027
+   ],
+   "self_check_pct": 36.42,
+   "place": "back"
+  },
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.313,
+   "solver_chain": [
+    "MCH-front_thigh_ik.L",
+    "MCH-front_shin_ik.L"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"IK_FK\" on \"front_thigh_parent.L\" to 0 lets \"front_foot_ik.L\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"front_thigh_fk.L\", \"front_shin_fk.L\", \"front_foot_fk.L\" turns its own joint only, and does nothing while IK is on",
+    "the solver's pole is off; turning \"front_thigh_ik.L\" swings the middle joint round without moving the end",
+    "warning: the solver bones may stretch or squash (IK stretch 0.1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable left front leg. A test snap is off by 1.6% of its length.",
+   "confidence": 0.8,
+   "deform": [
+    "DEF-front_thigh.L",
+    "DEF-front_shin.L",
+    "DEF-front_foot.L"
+   ],
+   "switch_bone": "front_thigh_parent.L",
+   "switch_prop": "IK_FK",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "front_foot_ik.L",
+   "fk_controls": [
+    "front_thigh_fk.L",
+    "front_shin_fk.L",
+    "front_foot_fk.L"
+   ],
+   "pole_role": "swivel",
+   "pole_control": "front_thigh_ik.L",
+   "ik_extra": {},
+   "result": [
+    "ORG-front_thigh.L",
+    "ORG-front_shin.L",
+    "ORG-front_foot.L"
+   ],
+   "solver_stretch": 0.1,
+   "root": [
+    0.09200000017881393,
+    -0.2150000035762787,
+    0.49000000953674316
+   ],
+   "self_check_pct": 1.56,
+   "place": "front"
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.313,
+   "solver_chain": [
+    "MCH-front_thigh_ik.R",
+    "MCH-front_shin_ik.R"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"IK_FK\" on \"front_thigh_parent.R\" to 0 lets \"front_foot_ik.R\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"front_thigh_fk.R\", \"front_shin_fk.R\", \"front_foot_fk.R\" turns its own joint only, and does nothing while IK is on",
+    "the solver's pole is off; turning \"front_thigh_ik.R\" swings the middle joint round without moving the end",
+    "warning: the solver bones may stretch or squash (IK stretch 0.1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable right front leg. A test snap is off by 1.6% of its length.",
+   "confidence": 0.8,
+   "deform": [
+    "DEF-front_thigh.R",
+    "DEF-front_shin.R",
+    "DEF-front_foot.R"
+   ],
+   "switch_bone": "front_thigh_parent.R",
+   "switch_prop": "IK_FK",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "front_foot_ik.R",
+   "fk_controls": [
+    "front_thigh_fk.R",
+    "front_shin_fk.R",
+    "front_foot_fk.R"
+   ],
+   "pole_role": "swivel",
+   "pole_control": "front_thigh_ik.R",
+   "ik_extra": {},
+   "result": [
+    "ORG-front_thigh.R",
+    "ORG-front_shin.R",
+    "ORG-front_foot.R"
+   ],
+   "solver_stretch": 0.1,
+   "root": [
+    -0.09200000017881393,
+    -0.2150000035762787,
+    0.49000000953674316
+   ],
+   "self_check_pct": 1.56,
+   "place": "front"
+  }
+ ],
+ "messages": [
+  "2 limb(s) can be switched. Please check them and confirm."
+ ],
+ "seconds": 13.1,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

@@ -1,0 +1,601 @@
+{
+ "arp__biped_heavy": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "arp__biped_light": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "arp__body_male_realistic": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "arp__hand_realistic": [
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "arp__leg_digitigrade": [
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "arp__leg_pair": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "arp__quad_dog": [
+  {
+   "limb": "right leg",
+   "status": "snap unreliable",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left leg",
+   "status": "snap unreliable",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left leg",
+   "status": "snap unreliable",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "snap unreliable",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "cloudrig__biped_heavy": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "cloudrig__biped_light": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "cloudrig__body_male_realistic": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "cloudrig__hand_realistic": [
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "cloudrig__leg_digitigrade": [
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "cloudrig__leg_pair": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "cloudrig__quad_dog": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "mixamo__biped_heavy": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "mixamo__biped_light": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "mixamo__body_male_realistic": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "rigcreator__biped_heavy": [],
+ "rigcreator__biped_light": [],
+ "rigcreator__body_male_realistic": [],
+ "rigcreator__hand_realistic": [],
+ "rigcreator__leg_digitigrade": [],
+ "rigcreator__leg_pair": [],
+ "rigcreator__quad_dog": [],
+ "rigify__biped_heavy": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "rigify__biped_light": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "rigify__body_male_realistic": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "left arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right arm",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "rigify__hand_realistic": [],
+ "rigify__leg_digitigrade": [
+  {
+   "limb": "left arm",
+   "status": "snap unreliable",
+   "wrong": [
+    "ik",
+    "pole"
+   ],
+   "label_ok": true,
+   "got": [
+    [
+     "thigh_fk.L",
+     "shin_fk.L",
+     "foot_fk.L"
+    ],
+    "foot_heel_ik.L",
+    null,
+    [
+     "thigh_parent.L",
+     "IK_FK"
+    ],
+    0.0
+   ]
+  }
+ ],
+ "rigify__leg_pair": [
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ],
+ "rigify__quad_dog": [
+  {
+   "limb": "left leg",
+   "status": "snap unreliable",
+   "wrong": [
+    "ik",
+    "pole"
+   ],
+   "label_ok": true,
+   "got": [
+    [
+     "thigh_fk.L",
+     "shin_fk.L",
+     "foot_fk.L"
+    ],
+    "foot_heel_ik.L",
+    null,
+    [
+     "thigh_parent.L",
+     "IK_FK"
+    ],
+    0.0
+   ]
+  },
+  {
+   "limb": "right leg",
+   "status": "snap unreliable",
+   "wrong": [
+    "ik",
+    "pole"
+   ],
+   "label_ok": true,
+   "got": [
+    [
+     "thigh_fk.R",
+     "shin_fk.R",
+     "foot_fk.R"
+    ],
+    "foot_heel_ik.R",
+    null,
+    [
+     "thigh_parent.R",
+     "IK_FK"
+    ],
+    0.0
+   ]
+  },
+  {
+   "limb": "left leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  },
+  {
+   "limb": "right leg",
+   "status": "guessed",
+   "wrong": [],
+   "label_ok": true,
+   "got": null
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "rig": "ARP RIG Hand - Realistic",
+ "limbs": [
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.078,
+   "solver_chain": [
+    "arm_ik.l",
+    "forearm_ik.l"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"c_hand_ik.l\" to 0 lets \"c_hand_ik.l\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"c_arm_fk.l\", \"c_forearm_fk.l\", \"c_hand_fk.l\" turns its own joint only, and does nothing while IK is on",
+    "moving \"c_arms_pole.l\" (the solver's pole) bends the middle joint",
+    "warning: the solver bones may stretch or squash (IK stretch 1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable left arm.",
+   "confidence": 0.95,
+   "deform": [
+    "c_arm_twist_offset.l",
+    "forearm_stretch.l",
+    "hand.l"
+   ],
+   "switch_bone": "c_hand_ik.l",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "c_hand_ik.l",
+   "fk_controls": [
+    "c_arm_fk.l",
+    "c_forearm_fk.l",
+    "c_hand_fk.l"
+   ],
+   "pole_role": "pole",
+   "pole_control": "c_arms_pole.l",
+   "ik_extra": {},
+   "result": [
+    "arm.l",
+    "forearm.l",
+    "hand.l"
+   ],
+   "solver_stretch": 1.0,
+   "root": [
+    -0.01820692978799343,
+    -0.02623858116567135,
+    0.10596179962158203
+   ],
+   "self_check_pct": 0.01
+  }
+ ],
+ "messages": [
+  "1 limb(s) can be switched. Please check them and confirm."
+ ],
+ "seconds": 0.6,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

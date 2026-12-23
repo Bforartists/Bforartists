@@ -1,0 +1,18 @@
+{
+ "before": {
+  "fk_to_ik_bend": 0.012,
+  "ik_to_fk_bend": 0.0,
+  "fk_to_ik_swung": 0.01,
+  "ik_to_fk_swung": 0.0,
+  "fk_to_ik_out": 0.017,
+  "ik_to_fk_out": 0.001
+ },
+ "after": {
+  "fk_to_ik_bend": 0.011,
+  "ik_to_fk_bend": 0.0,
+  "fk_to_ik_swung": 0.01,
+  "ik_to_fk_swung": 0.0,
+  "fk_to_ik_out": 0.017,
+  "ik_to_fk_out": 0.001
+ }
+}

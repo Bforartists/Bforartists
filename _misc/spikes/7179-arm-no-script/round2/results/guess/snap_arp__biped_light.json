@@ -1,0 +1,263 @@
+{
+ "rig": "ARP RIG BIPED Light",
+ "parts": [
+  "Rig left leg 0",
+  "Rig right leg 1",
+  "Rig right arm 2",
+  "Rig left arm 3"
+ ],
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.841,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "leg_twist.l",
+     "pose_size_mm": 800.838
+    },
+    "swung": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "toes_01.l",
+     "pose_size_mm": 942.102
+    },
+    "out_of_plane": {
+     "mm": 0.017,
+     "pct": 0.002,
+     "deg": 0.0,
+     "worst": "thigh_stretch.l",
+     "pose_size_mm": 217.374
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "toes_01.l"
+    },
+    "reach": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "foot.l"
+    },
+    "aimed": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "toes_01.l"
+    }
+   },
+   "deform_bones_measured": 6,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "toes_01.l"
+    },
+    "back_to_ik": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "foot.l"
+    }
+   }
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.841,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "foot.r",
+     "pose_size_mm": 800.836
+    },
+    "swung": {
+     "mm": 0.004,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "thigh_stretch.r",
+     "pose_size_mm": 942.1
+    },
+    "out_of_plane": {
+     "mm": 0.018,
+     "pct": 0.002,
+     "deg": 0.0,
+     "worst": "thigh_stretch.r",
+     "pose_size_mm": 217.373
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "leg_twist.r"
+    },
+    "reach": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "thigh_stretch.r"
+    },
+    "aimed": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "foot.r"
+    }
+   },
+   "deform_bones_measured": 6,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.0,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "thigh_stretch.r"
+    },
+    "back_to_ik": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "leg_twist.r"
+    }
+   }
+  },
+  {
+   "kind": "arm",
+   "side": "right",
+   "length_m": 0.536,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_pinky3.r",
+     "pose_size_mm": 315.056
+    },
+    "swung": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "arm_stretch.r",
+     "pose_size_mm": 502.598
+    },
+    "out_of_plane": {
+     "mm": 0.011,
+     "pct": 0.002,
+     "deg": 0.0,
+     "worst": "arm_stretch.r",
+     "pose_size_mm": 524.672
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_index3.r"
+    },
+    "reach": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_index3.r"
+    },
+    "aimed": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_ring1_base.r"
+    }
+   },
+   "deform_bones_measured": 24,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_ring1_base.r"
+    },
+    "back_to_ik": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_ring3.r"
+    }
+   }
+  },
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.536,
+   "fk_to_ik": {
+    "bend": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_ring2.l",
+     "pose_size_mm": 315.055
+    },
+    "swung": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_middle3.l",
+     "pose_size_mm": 502.597
+    },
+    "out_of_plane": {
+     "mm": 0.01,
+     "pct": 0.002,
+     "deg": 0.0,
+     "worst": "arm_stretch.l",
+     "pose_size_mm": 524.672
+    }
+   },
+   "ik_to_fk": {
+    "pull": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_middle1_base.l"
+    },
+    "reach": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_index3.l"
+    },
+    "aimed": {
+     "mm": 0.002,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_index3.l"
+    }
+   },
+   "deform_bones_measured": 24,
+   "round_trip_button": {
+    "to_fk": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_thumb3.l"
+    },
+    "back_to_ik": {
+     "mm": 0.001,
+     "pct": 0.0,
+     "deg": 0.0,
+     "worst": "c_middle2.l"
+    }
+   }
+  }
+ ]
+}

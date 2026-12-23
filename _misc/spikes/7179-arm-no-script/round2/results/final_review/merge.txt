@@ -1,0 +1,24 @@
+as_joined RFM arp__biped_heavy.blend merge FK at 21 into FK at 33: FINISHED end 33.0 | before F [0.0001, 0.0] F [0.0003, 0.0] | original from 44 [0.0002, 0.0] keys 231
+as_joined RFM arp__biped_heavy.blend own FK key at 40, IK at 14: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0014, 0.0] | original from 40 [0.0, 0.0] keys 133
+as_joined RFM arp__biped_heavy.blend and FK at 24: FINISHED end 40.0 | before F [0.0001, 0.0] F [0.0005, 0.0] | original from 40 [0.0005, 0.0] keys 295
+as_joined RFM arp__biped_heavy.blend twelve switches, 5 to 38: last FINISHED | before F [0.0, 0.0] F [0.0, 0.0] | original from 44 [0.0021, 0.0] keys 854
+as_joined RFM cloudrig__wing_dragon.blend merge FK at 21 into FK at 33: FINISHED end 33.0 | before F [0.0, 0.0] F [0.0039, 0.0] | original from 44 [0.0076, 0.0] keys 184
+as_joined RFM cloudrig__wing_dragon.blend own FK key at 40, IK at 14: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0057, 0.0] | original from 40 [0.0, 0.0] keys 94
+as_joined RFM cloudrig__wing_dragon.blend and FK at 24: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0055, 0.0] | original from 40 [0.0078, 0.0] keys 228
+as_joined RFM cloudrig__wing_dragon.blend twelve switches, 5 to 38: last FINISHED | before F [0.0, 0.0] F [0.0, 0.0] | original from 44 [0.0114, 0.0] keys 652
+as_joined RFM rigify__biped_light.blend merge FK at 21 into FK at 33: FINISHED end 33.0 | before F [0.0, 0.0] F [0.0005, 0.0] | original from 44 [0.0013, 0.0] keys 291
+as_joined RFM rigify__biped_light.blend own FK key at 40, IK at 14: FINISHED end 40.0 | before F [0.0, 0.0] F [26.6175, 3.3264] | original from 40 [0.0, 0.0] keys 155
+as_joined RFM rigify__biped_light.blend and FK at 24: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0004, 0.0] | original from 40 [0.0001, 0.0] keys 369
+as_joined RFM rigify__biped_light.blend twelve switches, 5 to 38: last FINISHED | before F [0.0, 0.0] F [0.0, 0.0] | original from 44 [18.2754, 0.0] keys 1008
+patched RFM arp__biped_heavy.blend merge FK at 21 into FK at 33: FINISHED end 33.0 | before F [0.0001, 0.0] F [0.0003, 0.0] | original from 44 [0.0002, 0.0] keys 233
+patched RFM arp__biped_heavy.blend own FK key at 40, IK at 14: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0014, 0.0] | original from 40 [0.0, 0.0] keys 133
+patched RFM arp__biped_heavy.blend and FK at 24: FINISHED end 40.0 | before F [0.0001, 0.0] F [0.0005, 0.0] | original from 40 [0.0005, 0.0] keys 295
+patched RFM arp__biped_heavy.blend twelve switches, 5 to 38: last FINISHED | before F [0.0, 0.0] F [0.0, 0.0] | original from 44 [0.0022, 0.0] keys 856
+patched RFM cloudrig__wing_dragon.blend merge FK at 21 into FK at 33: FINISHED end 33.0 | before F [0.0, 0.0] F [0.0039, 0.0] | original from 44 [0.0076, 0.0] keys 192
+patched RFM cloudrig__wing_dragon.blend own FK key at 40, IK at 14: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0057, 0.0] | original from 40 [0.0, 0.0] keys 94
+patched RFM cloudrig__wing_dragon.blend and FK at 24: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0055, 0.0] | original from 40 [0.0078, 0.0] keys 228
+patched RFM cloudrig__wing_dragon.blend twelve switches, 5 to 38: last FINISHED | before F [0.0, 0.0] F [0.0, 0.0] | original from 44 [0.0081, 0.0] keys 670
+patched RFM rigify__biped_light.blend merge FK at 21 into FK at 33: FINISHED end 33.0 | before F [0.0, 0.0] F [0.0005, 0.0] | original from 44 [0.0013, 0.0] keys 303
+patched RFM rigify__biped_light.blend own FK key at 40, IK at 14: FINISHED end 40.0 | before F [0.0, 0.0] F [26.6175, 3.3264] | original from 40 [0.0, 0.0] keys 155
+patched RFM rigify__biped_light.blend and FK at 24: FINISHED end 40.0 | before F [0.0, 0.0] F [0.0004, 0.0] | original from 40 [0.0001, 0.0] keys 369
+patched RFM rigify__biped_light.blend twelve switches, 5 to 38: last FINISHED | before F [0.0, 0.0] F [0.0, 0.0] | original from 44 [0.0004, 0.0] keys 1033

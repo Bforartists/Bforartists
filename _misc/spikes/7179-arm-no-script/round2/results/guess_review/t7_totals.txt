@@ -1,0 +1,4 @@
+T7 TOTAL arp__biped_light.blend broken guesses 39 still offered 5
+T7 TOTAL cloudrig__biped_light.blend broken guesses 22 still offered 0
+T7 TOTAL mixamo__biped_light.blend broken guesses 26 still offered 5
+T7 TOTAL rigify__biped_light.blend broken guesses 30 still offered 5

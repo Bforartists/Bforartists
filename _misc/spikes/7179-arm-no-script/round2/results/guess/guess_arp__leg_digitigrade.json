@@ -1,0 +1,61 @@
+{
+ "rig": "ARP RIG LEG Digitigrade",
+ "limbs": [
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.675,
+   "solver_chain": [
+    "thigh_ik.l",
+    "leg_ik.l"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))",
+    "setting the property \"ik_fk_switch\" on \"c_foot_ik.l\" to 0 lets \"c_foot_ik.l\" carry the end of the limb; at 1 it does nothing",
+    "turning that control also turns the end skin bone by the same amount",
+    "FK: turning \"c_thigh_fk.l\", \"c_leg_fk.l\", \"c_foot_fk.l\" turns its own joint only, and does nothing while IK is on",
+    "moving \"c_leg_pole.l\" (the solver's pole) bends the middle joint",
+    "warning: the solver bones may stretch or squash (IK stretch 1), so IK may not reach an FK pose exactly"
+   ],
+   "status": "guessed",
+   "message": "Found a switchable left arm.",
+   "confidence": 0.95,
+   "deform": [
+    "thigh_twist.l",
+    "leg_stretch.l",
+    "foot.l"
+   ],
+   "switch_bone": "c_foot_ik.l",
+   "switch_prop": "ik_fk_switch",
+   "ik_value": 0.0,
+   "fk_value": 1.0,
+   "ik_control": "c_foot_ik.l",
+   "fk_controls": [
+    "c_thigh_fk.l",
+    "c_leg_fk.l",
+    "c_foot_fk.l"
+   ],
+   "pole_role": "pole",
+   "pole_control": "c_leg_pole.l",
+   "ik_extra": {},
+   "result": [
+    "thigh.l",
+    "leg.l",
+    "foot.l"
+   ],
+   "solver_stretch": 1.0,
+   "root": [
+    0.0,
+    0.0,
+    0.8999999761581421
+   ],
+   "self_check_pct": 0.0
+  }
+ ],
+ "messages": [
+  "1 limb(s) can be switched. Please check them and confirm."
+ ],
+ "seconds": 1.2,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

@@ -1,0 +1,404 @@
+{
+ "rig": "RC RIG BIPED Heavy",
+ "limbs": [
+  {
+   "kind": "leg",
+   "side": "left",
+   "length_m": 0.841,
+   "solver_chain": [
+    "ik_leg_L.001",
+    "ik_leg_L.002"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))"
+   ],
+   "status": "switch needs add-on",
+   "message": "The switch of the left leg lives in settings of an add-on that is not running, so this rig has nothing to switch here.",
+   "confidence": 0.0,
+   "deform": [
+    "def_leg_UP_L.001",
+    "def_leg_DOWN_L.001",
+    "def_feet_L.001"
+   ],
+   "dead_paths": [
+    "RGC_Armature_GrupsProps[0].leg_ik_fk_L",
+    "RGC_Armature_GrupsProps[0].leg_rot_L",
+    "RGC_Armature_GrupsProps[0].leg_stretch_to_L"
+   ],
+   "root": [
+    0.09200000017881393,
+    0.0,
+    0.925000011920929
+   ]
+  },
+  {
+   "kind": "leg",
+   "side": "right",
+   "length_m": 0.841,
+   "solver_chain": [
+    "ik_leg_R.001",
+    "ik_leg_R.002"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))"
+   ],
+   "status": "switch needs add-on",
+   "message": "The switch of the right leg lives in settings of an add-on that is not running, so this rig has nothing to switch here.",
+   "confidence": 0.0,
+   "deform": [
+    "def_leg_UP_R.001",
+    "def_leg_DOWN_R.001",
+    "def_feet_R.001"
+   ],
+   "dead_paths": [
+    "RGC_Armature_GrupsProps[0].leg_ik_fk_R",
+    "RGC_Armature_GrupsProps[0].leg_rot_R",
+    "RGC_Armature_GrupsProps[0].leg_stretch_to_R"
+   ],
+   "root": [
+    -0.09200000017881393,
+    0.0,
+    0.925000011920929
+   ]
+  },
+  {
+   "kind": "arm",
+   "side": "left",
+   "length_m": 0.506,
+   "solver_chain": [
+    "ik_arm_L.001",
+    "ik_arm_L.002"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))"
+   ],
+   "status": "switch needs add-on",
+   "message": "The switch of the left arm lives in settings of an add-on that is not running, so this rig has nothing to switch here.",
+   "confidence": 0.0,
+   "deform": [
+    "def_arm_UP_L.001",
+    "def_arm_DOWN_L.001",
+    "def_hand_L"
+   ],
+   "dead_paths": [
+    "RGC_Armature_GrupsProps[0].arm_ik_fk_L",
+    "RGC_Armature_GrupsProps[0].arm_rot_R",
+    "RGC_Armature_GrupsProps[0].arm_stretch_to_R",
+    "RGC_Armature_GrupsProps[0].thumb_fk_a_ik_L"
+   ],
+   "root": [
+    0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ]
+  },
+  {
+   "kind": "arm",
+   "side": "right",
+   "length_m": 0.506,
+   "solver_chain": [
+    "ik_arm_R.001",
+    "ik_arm_R.002"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (2 solver constraint(s))"
+   ],
+   "status": "switch needs add-on",
+   "message": "The switch of the right arm lives in settings of an add-on that is not running, so this rig has nothing to switch here.",
+   "confidence": 0.0,
+   "deform": [
+    "def_arm_UP_R.001",
+    "def_arm_DOWN_R.001",
+    "def_hand_R"
+   ],
+   "dead_paths": [
+    "RGC_Armature_GrupsProps[0].arm_ik_fk_R",
+    "RGC_Armature_GrupsProps[0].arm_rot_L",
+    "RGC_Armature_GrupsProps[0].arm_stretch_to_L",
+    "RGC_Armature_GrupsProps[0].thumb_fk_a_ik_R"
+   ],
+   "root": [
+    -0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "left",
+   "length_m": 0.249,
+   "solver_chain": [
+    "ik_leg_L.003",
+    "ik_leg_L.004"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the left small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    0.09200000017881393,
+    0.01600000075995922,
+    0.08500000089406967
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "right",
+   "length_m": 0.249,
+   "solver_chain": [
+    "ik_leg_R.003",
+    "ik_leg_R.004"
+   ],
+   "evidence": [
+    "an IK solver with 2 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the right small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    -0.09200000017881393,
+    0.01600000075995922,
+    0.08500000089406967
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "left",
+   "length_m": 0.151,
+   "solver_chain": [
+    "ik_thumb_L.001",
+    "ik_thumb_L.002",
+    "ik_thumb_L.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the left small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    0.7297500371932983,
+    -0.003000000026077032,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "right",
+   "length_m": 0.151,
+   "solver_chain": [
+    "ik_thumb_R.001",
+    "ik_thumb_R.002",
+    "ik_thumb_R.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the right small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    -0.7297500371932983,
+    -0.003000000026077032,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "left",
+   "length_m": 0.09,
+   "solver_chain": [
+    "ik_middle_finger_L.001",
+    "ik_middle_finger_L.002",
+    "ik_middle_finger_L.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the left small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    0.8050000071525574,
+    -0.009999999776482582,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "right",
+   "length_m": 0.09,
+   "solver_chain": [
+    "ik_middle_finger_R.001",
+    "ik_middle_finger_R.002",
+    "ik_middle_finger_R.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the right small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    -0.8050000071525574,
+    -0.009999999776482582,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "left",
+   "length_m": 0.082,
+   "solver_chain": [
+    "ik_ring_finger_L.001",
+    "ik_ring_finger_L.002",
+    "ik_ring_finger_L.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the left small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    0.8050000071525574,
+    0.009999999776482582,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "right",
+   "length_m": 0.082,
+   "solver_chain": [
+    "ik_ring_finger_R.001",
+    "ik_ring_finger_R.002",
+    "ik_ring_finger_R.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the right small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    -0.8050000071525574,
+    0.009999999776482582,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "left",
+   "length_m": 0.08,
+   "solver_chain": [
+    "ik_index_finger_L.001",
+    "ik_index_finger_L.002",
+    "ik_index_finger_L.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the left small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    0.8050000071525574,
+    -0.029999999329447746,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "right",
+   "length_m": 0.08,
+   "solver_chain": [
+    "ik_index_finger_R.001",
+    "ik_index_finger_R.002",
+    "ik_index_finger_R.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the right small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    -0.8050000071525574,
+    -0.029999999329447746,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "left",
+   "length_m": 0.064,
+   "solver_chain": [
+    "ik_pinky_L.001",
+    "ik_pinky_L.002",
+    "ik_pinky_L.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the left small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    0.8050000071525574,
+    0.029999999329447746,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "right",
+   "length_m": 0.064,
+   "solver_chain": [
+    "ik_pinky_R.001",
+    "ik_pinky_R.002",
+    "ik_pinky_R.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the right small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    -0.8050000071525574,
+    0.029999999329447746,
+    1.409999966621399
+   ]
+  },
+  {
+   "kind": "small chain (finger, tongue...)",
+   "side": "middle",
+   "length_m": 0.049,
+   "solver_chain": [
+    "ik_tongue.001",
+    "ik_tongue.002",
+    "ik_tongue.003"
+   ],
+   "evidence": [
+    "an IK solver with 3 bones sits here (1 solver constraint(s))"
+   ],
+   "status": "no skin",
+   "message": "The IK chain on the small chain (finger, tongue...) moves no skin bone of its own, so it was left out.",
+   "confidence": 0.0,
+   "root": [
+    -0.00012079120642738417,
+    -0.05557253584265709,
+    1.5843933820724487
+   ]
+  }
+ ],
+ "messages": [
+  "The IK/FK switches of this rig belong to an add-on that is not running. Nothing can be switched here."
+ ],
+ "seconds": 1.4,
+ "pose_left_changed_mm": 0.0,
+ "rig_keys_left": 0
+}

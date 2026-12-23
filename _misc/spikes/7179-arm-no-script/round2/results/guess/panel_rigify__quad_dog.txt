@@ -1,0 +1,27 @@
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+== Set Up IK/FK
+[ Guess IK/FK Setup ]
+2 limb(s) can be switched. Please check them and confirm.
+----
+  Left back leg
+  The controls of the left back leg were found, but a test snap misses by 36% of its length. It is not offered.
+----
+  Right back leg
+  The controls of the right back leg were found, but a test snap misses by 36% of its length. It is not offered.
+----
+  [x] Left front leg
+  IK: front_foot_ik.L, switch: IK_FK (fairly sure)
+  A test snap is off by 1.6% of the limb's length
+----
+  [x] Right front leg
+  IK: front_foot_ik.R, switch: IK_FK (fairly sure)
+  A test snap is off by 1.6% of the limb's length
+[ Confirm ]
+== Rig
+<0.0> IK/FK (0 is IK)
+[ Snap FK to IK ]
+[ Snap IK to FK ]
+[ Switch to FK (keep pose) ]
+[ Switch to IK (keep pose) ]
+snap operator: {'FINISHED'}

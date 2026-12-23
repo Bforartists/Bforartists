@@ -1,0 +1,14 @@
+{
+ "bezier_linear_constant": {
+  "trials": 400,
+  "pin_change_all_subframes": 4.887580871582031e-06,
+  "pin_change_whole_frames": 3.814697265625e-06,
+  "set_change_outside_neighbour_segments": 3.5762786865234375e-07
+ },
+ "easing": {
+  "trials": 400,
+  "pin_change_all_subframes": 0.4479067325592041,
+  "pin_change_whole_frames": 1.2278556823730469e-05,
+  "set_change_outside_neighbour_segments": 5.960464477539063e-08
+ }
+}
