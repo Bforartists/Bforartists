@@ -77,6 +77,7 @@ _modules = [
     "space_image_uv_toolbar_tabs",
     "space_node_tabs",
     "space_sequencer_tabs",
+    "space_dopesheet_tabs",  # BFA - Tool Shelf panels of the Dope Sheet (#7189)
 
     "space_clip",
     "space_console",

@@ -3465,3 +3465,51 @@ msgstr "הצגה או הסתרה של אזורי העורך (סרגל כלים, 
 msgctxt "ID"
 msgid "Data Type"
 msgstr "םינותנ גוס"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "הזזהו םש יוניש"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "םינמס תריחב"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "ץוויכ/הבחרה"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "םיצורע רוגסמ"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "הקבדהו הקתעה ,הציפק"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "תוחתפמ תייפא"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "םיצורע ץוביק"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "םיצורע תזזה"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "םיצורע תייפא"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "םיצורע תקיחמ"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "היצלופרטסקא בצמ"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "יוקינ"

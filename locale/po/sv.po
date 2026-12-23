@@ -168799,3 +168799,51 @@ msgstr "Skär i valda objekt i vinkel för att skapa fas eller avfasning"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Datatyp"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Byt namn och flytta"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Välj markörer"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Fäll ut/Fäll ihop"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Rama in kanaler"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Hoppa, kopiera och klistra in"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Baka nycklar"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Gruppera kanaler"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Flytta kanaler"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Baka kanaler"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Ta bort kanaler"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Extrapoleringsläge"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Rensa"

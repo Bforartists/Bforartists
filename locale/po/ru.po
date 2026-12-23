@@ -185054,3 +185054,51 @@ msgstr "Базовое вращение кончика кисти вокруг �
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Вращение текстуры трафарета\nГорячая клавиша в стандартной раскладке: Ctrl + перетаскивание правой кнопкой мыши\nГорячая клавиша текстуры маски в стандартной раскладке: Ctrl + Alt + перетаскивание правой кнопкой мыши"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Переименование и перемещение"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Выделить маркеры"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Развернуть/Свернуть"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Кадрировать каналы"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Переход, копирование и вставка"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Запечь ключи"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Сгруппировать каналы"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Переместить каналы"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Запечь каналы"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Удалить каналы"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Метод экстраполяции"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Очистить"

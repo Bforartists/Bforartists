@@ -166481,3 +166481,51 @@ msgstr "დახრილად გაკვეთე მონიშნულ�
 msgctxt "ID"
 msgid "Data Type"
 msgstr "მონაცემთა ტიპი"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "სახელის გადარქმევა და გადატანა"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "მარკერების მონიშვნა"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "გაშლა/აკეცვა"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "არხების კადრში მოქცევა"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "გადახტომა, კოპირება და ჩასმა"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "გასაღებების ცხობა"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "არხების დაჯგუფება"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "არხების გადაადგილება"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "არხების ცხობა"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "არხების წაშლა"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "ექსტრაპოლაციის რეჟიმი"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "გასუფთავება"

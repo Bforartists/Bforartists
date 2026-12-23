@@ -184988,3 +184988,51 @@ msgstr "Độ xoay cơ bản của đầu cọ quanh tâm của nó\nPhím tắt
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Độ xoay của kết cấu stencil\nPhím tắt trong bản đồ phím mặc định: Ctrl + kéo chuột phải\nPhím tắt kết cấu mặt nạ trong bản đồ phím mặc định: Ctrl + Alt + kéo chuột phải"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Đổi Tên và Di Chuyển"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Chọn Dấu Mốc"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Mở Rộng/Thu Lại"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Đóng Khung Kênh"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Nhảy, Sao Chép và Dán"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Nướng Điểm Điều Khiển"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Nhóm Kênh"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Di Chuyển Kênh"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Nướng các Kênh"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Xóa Kênh"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Chế Độ Ngoại Suy"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Dọn Dẹp"

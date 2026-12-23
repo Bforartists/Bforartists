@@ -137865,3 +137865,51 @@ msgstr "Fırça ucunun merkezi etrafındaki temel dönüşü\nVarsayılan tuş h
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Şablon dokusunun dönüşü\nVarsayılan tuş haritasındaki kısayol: Ctrl + sağ fare tuşuyla sürükleme\nMaske dokusunun varsayılan tuş haritasındaki kısayolu: Ctrl + Alt + sağ fare tuşuyla sürükleme"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Yeniden Adlandır ve Taşı"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "İşaretleyicileri Seç"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Genişlet/Daralt"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Kanalları Çerçevele"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Atla, Kopyala ve Yapıştır"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Anahtarları Pişir"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Kanalları Grupla"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Kanalları Taşı"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Kanalları Pişir"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Kanalları Sil"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Ekstrapolasyon Modu"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Temizle"

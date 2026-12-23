@@ -3721,3 +3721,51 @@ msgstr "Редактордун аймактарын көрсөтүү же жаш
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Маалыматтар түрү"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Атын өзгөртүү жана ташуу"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Маркерлерди тандоо"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Жайуу/жыйноо"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Каналдарды кадрга алуу"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Өтүү, көчүрүү жана коюу"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Ачкычтарды бышыруу"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Каналдарды топтоо"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Каналдарды ташуу"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Каналдарды бышыруу"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Каналдарды өчүрүү"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Экстраполяция режими"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Тазалоо"

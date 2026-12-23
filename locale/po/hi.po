@@ -6562,3 +6562,51 @@ msgstr "कील"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "सामग्री प्रकार"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "नाम बदलें और स्थानांतरित करें"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "चिन्हक चुनें"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "विस्तृत/संकुचित करें"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "सरणियों को फ्रेम करें"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "छलांग, प्रतिलिपि और चिपकाएँ"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "चाबियाँ भर्जन करें"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "सरणियों का समूह बनाएँ"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "सरणियाँ स्थानांतरित करें"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "सरणियाँ भर्जन करें"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "सरणियाँ मिटाएँ"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "बहिर्वेशन रूप"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "साफ करें"

@@ -706,3 +706,51 @@ msgstr "Ахырхага"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Ахаҿкагара регио́ны ааргәа ма аԥɣра (хеԥхьаӡара, аганахь аҡыԥ, аканалу)"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Ахьӡ аԥсахреи аиагареи"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Амаркерқәа алхра"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Аарҭбаара/Аиқәыршәара"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Аканалқәа аарԥшра"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Аиасра, акопиа ахыхреи аҭаргылареи"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Аклавишақәа рыжәра"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Аканалқәа реидкылара"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Аканалқәа реиагара"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Аканалқәа рыжәра"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Аканалқәа рыхра"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Аекстраполиациа арежим"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Арыцқьара"

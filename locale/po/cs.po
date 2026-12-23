@@ -42968,3 +42968,51 @@ msgstr "Vyříznout do vybraných položek pod úhlem a vytvořit úkos nebo zko
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Typ Dat"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Přejmenovat a přesunout"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Vybrat značky"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Rozbalit/Sbalit"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Zarámovat kanály"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Skok, kopírování a vkládání"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Zapéct klíče"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Seskupit kanály"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Přesunout kanály"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Zapéct kanály"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Odstranit kanály"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Režim extrapolace"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Vyčistit"

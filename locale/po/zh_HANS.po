@@ -185053,3 +185053,51 @@ msgstr "笔刷笔尖绕其中心的基础旋转\n默认键位映射中的快捷�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "模板纹理的旋转\n默认键位映射中的快捷键: Ctrl + 鼠标右键拖动\n遮罩纹理在默认键位映射中的快捷键: Ctrl + Alt + 鼠标右键拖动"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "重命名与移动"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "选择标记"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "展开/收起"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "框显通道"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "跳转、复制与粘贴"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "烘焙关键帧"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "通道编组"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "移动通道"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "烘焙通道"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "删除通道"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "外插模式"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "清理"

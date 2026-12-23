@@ -74859,3 +74859,51 @@ msgstr "Grunddrehung der Pinselspitze um ihren Mittelpunkt\nTastenkürzel in der
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Drehung der Schablonentextur\nTastenkürzel in der Standard-Tastenbelegung: Strg + Ziehen mit rechter Maustaste\nTastenkürzel für die Maskentextur in der Standard-Tastenbelegung: Strg + Alt + Ziehen mit rechter Maustaste"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Umbenennen und Verschieben"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Marker auswählen"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Ausklappen/Einklappen"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Kanäle einpassen"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Springen, Kopieren und Einfügen"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Schlüssel backen"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Kanäle gruppieren"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Kanäle verschieben"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Kanäle backen"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Kanäle löschen"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Extrapolationsmodus"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Aufräumen"

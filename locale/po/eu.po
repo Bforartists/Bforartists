@@ -2297,3 +2297,51 @@ msgstr "Bforartists Fitxategi Bista"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Erakutsi edo ezkutatu editorearen eskualdeak (tresna-barra, alboko barra, kanalak)"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Aldatu izena eta mugitu"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Aukeratu markatzaileak"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Zabaldu/Tolestu"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Enkoadratu kanalak"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Jauzi, kopiatu eta itsatsi"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Labetu gakoak"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Taldekatu kanalak"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Mugitu kanalak"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Labetu kanalak"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Ezabatu kanalak"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Estrapolazio modua"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Garbitu"

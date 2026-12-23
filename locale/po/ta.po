@@ -155784,3 +155784,51 @@ msgstr "பெவல் அல்லது சேம்பர் உருவா
 msgctxt "ID"
 msgid "Data Type"
 msgstr "தரவு வகை"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "மறுபெயரிட்டு நகர்த்தவும்"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "குறிப்பான்களைத் தேர்ந்தெடுக்கவும்"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "விரிவாக்கு/சுருக்கு"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "சேனல்களைச் சட்டகத்தில் காட்டு"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "தாவு, நகலெடு மற்றும் ஒட்டு"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "விசைகளைச் சுட்டுக்கொள்"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "சேனல்களைக் குழுவாக்கு"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "சேனல்களை நகர்த்தவும்"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "சேனல்களைச் சுட்டுக்கொள்"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "சேனல்களை நீக்கு"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "எக்ச்ட்ராபோலேசன் பயன்முறை"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "தூய்மை செய்"

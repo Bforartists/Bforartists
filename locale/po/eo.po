@@ -129,3 +129,51 @@ msgstr "Freŝaj"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Montri aŭ kaŝi la redaktajn regionojn (ilaro, flankobreto, kanaloj)"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Alinomi kaj movi"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Elektu markilojn"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Etendi/Faldi"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Enkadrigi kanalojn"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Salti, kopii kaj alglui"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Baki ŝlosilojn"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Grupigi kanalojn"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Movi kanalojn"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Baki kanalojn"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Forigi kanalojn"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Reĝimo de ekstrapolado"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Purigi"

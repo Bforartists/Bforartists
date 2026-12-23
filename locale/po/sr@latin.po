@@ -25411,3 +25411,51 @@ msgstr "Zakači"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Vrsta podatka"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Preimenuj i pomeri"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Izaberi markere"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Proširi/Sažmi"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Uokviri kanale"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Prebaci, kopiraj i nalepi"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Ispeci ključeve"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Grupiši kanale"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Premesti kanale"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Ispeci kanale"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Izbriši kanale"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Režim ekstrapolacije"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Očisti"

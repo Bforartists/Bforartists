@@ -36994,3 +36994,51 @@ msgstr "ﺖﺒّﺛ"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "ﺕﺎﻨﻴﺒﻟﺍ ﻉﻮﻧ"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "ﻚﻳﺮﺤﺘﻟﺍﻭ ﺔﻴﻤﺴﺘﻟﺍ ﺓﺩﺎﻋﺇ"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "ﺕﺎﻣﻼ﻿ﻌﻟﺍ ﺪﻳﺪﺤﺗ"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "ﻲﻃ/ﻊﻴﺳﻮﺗ"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "ﺕﺍﻮﻨﻘﻟﺍ ﺮﻴﻃﺄﺗ"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "ﻖﺼﻟﻭ ﺦﺴﻧﻭ ﻝﺎﻘﺘﻧﺍ"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "ﺢﻴﺗﺎﻔﻤﻟﺍ ﺰﺒﺧ"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "ﺕﺍﻮﻨﻘﻟﺍ ﻊﻴﻤﺠﺗ"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "ﺕﺍﻮﻨﻘﻟﺍ ﻚﻳﺮﺤﺗ"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "ﺕﺍﻮﻨﻘﻟﺍ ﺰﺒﺧ"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "ﺕﺍﻮﻨﻘﻟﺍ ﻑﺬﺣ"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "ﺀﺍﺮﻘﺘﺳﻻ﻿ﺍ ﻊﺿﻭ"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "ﻒﻴﻈﻨﺗ"

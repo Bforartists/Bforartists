@@ -3974,3 +3974,51 @@ msgstr "Afișează sau ascunde regiunile editorului (bara de unelte, bara latera
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Tip de date"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Redenumire și mutare"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Selectare marcatori"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Extindere/Restrângere"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Încadrare canale"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Salt, copiere și lipire"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Coacere chei"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Grupare canale"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Mutare canale"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Coacere canale"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Ștergere canale"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Mod de extrapolare"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Curățare"

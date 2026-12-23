@@ -21089,3 +21089,51 @@ msgstr "Sävy/Kylläisyys/Arvo"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Tietotyyppi"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Nimeä uudelleen ja siirrä"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Valitse merkit"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Laajenna/Kutista"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Kehystä kanavat"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Hyppää, kopioi ja liitä"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Paista avaimet"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Ryhmitä kanavat"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Siirrä kanavia"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Paista kanavat"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Poista kanavat"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Ekstrapolointitila"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Siivoa"

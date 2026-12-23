@@ -17013,3 +17013,51 @@ msgstr "Tisztítás"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Adattípus"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Átnevezés és mozgatás"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Markerek kijelölése"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Kibontás/Összecsukás"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Csatornák keretezése"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Ugrás, másolás és beillesztés"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Kulcsok sütése"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Csatornák csoportosítása"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Csatornák mozgatása"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Csatornák sütése"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Csatornák törlése"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Extrapolációs mód"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Tisztítás"

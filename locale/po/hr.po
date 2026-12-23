@@ -2706,3 +2706,51 @@ msgstr "Prikaži ili sakrij područja uređivača (alatna traka, bočna traka, k
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Počisti"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Preimenuj i pomakni"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Odaberi markere"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Proširi/Sažmi"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Uokviri kanale"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Skok, kopiranje i lijepljenje"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Zapeci ključeve"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Grupiraj kanale"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Pomakni kanale"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Zapeci kanale"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Obriši kanale"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Način ekstrapolacije"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Počisti"

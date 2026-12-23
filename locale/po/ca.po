@@ -169808,3 +169808,51 @@ msgstr "[Bevel Vertices/Edges]: Secciona els elements seleccionats fent un angle
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Tipus de dades"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Reanomenar i moure"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Seleccionar marcadors"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Expandir/Replegar"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Enquadrar canals"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Saltar, copiar i enganxar"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Precuinar fites"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Agrupar canals"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Moure canals"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Precuinar canals"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Eliminar canals"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Mode d'extrapolació"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Netejar"
