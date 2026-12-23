@@ -1818,13 +1818,23 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
     }
     out.append(line);
   }
-  /* BFA - heads (#7373): one sentence for every head. */
+  /* BFA - heads (#7373): one sentence for every head, from the bones the rig really has. */
   for (const RecognizedHead &h : rig.heads) {
-    char line[160];
-    if (h.jaw && h.ears > 0) {
-      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: head (jaw, ears: %d)"), h.ears);
+    auto has = [&](const char *name) {
+      return std::any_of(rig.bones.begin(), rig.bones.end(), [&](const BoneSpec &b) {
+        return b.name == h.prefix + name;
+      });
+    };
+    if (!has("head")) {
+      continue;
     }
-    else if (h.jaw) {
+    const bool jaw = has("jaw");
+    const int ears = int(has("ear.L")) + int(has("ear.R"));
+    char line[160];
+    if (jaw && ears > 0) {
+      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: head (jaw, ears: %d)"), ears);
+    }
+    else if (jaw) {
       BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head (jaw)"));
     }
     else {
@@ -3133,7 +3143,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     char dissolved_line[160];
     BLI_snprintf_utf8(dissolved_line,
                       sizeof(dissolved_line),
-                      RPT_("Weights: Rigid - bones that hold no vertex were left out (bones: %d)"),
+                      RPT_("Bones: %d left out - without a vertex to move"),
                       dissolved_bones);
     add_lines({dissolved_line});
   }

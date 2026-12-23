@@ -172,9 +172,9 @@ struct RecognizedHand {
 
 /** BFA - heads (#7373): a head that was recognized, see from_mesh_head.cc. */
 struct RecognizedHead {
-  bool jaw = false;
-  int ears = 0;
-  int piece = 0;
+  /** The bones are called `<prefix>head`, `<prefix>jaw`, `<prefix>ear.L`. What the summary says is
+   * read from the bones that are left at the end: Max Bones and Weights Rigid take some away. */
+  std::string prefix;
 };
 
 /**
