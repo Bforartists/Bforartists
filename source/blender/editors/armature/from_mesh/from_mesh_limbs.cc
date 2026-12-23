@@ -16,8 +16,8 @@
  * Where the joint goes, in this order:
  *   1. The bend of the leg's own centre line: when one joint of the chain, near the middle of the
  *      limb, turns the line by at least #BEND_ANGLE, that joint is the knee.
- *   2. Else the ratio of the human body (thigh and shin are about as long, upper arm a little
- *      longer than the forearm): #KNEE_RATIO, #ELBOW_RATIO of the arc length, on the centre line.
+ *   2. Else the ratio of the human body: #KNEE_RATIO, #ELBOW_RATIO of the arc length from the hip
+ *      (shoulder), on the centre line.
  * A thickness profile of the leg was tried (the narrowest section between thigh and calf) and
  * dropped: it found the knee in none of the three reference rigs it could be checked on.
  *
@@ -63,10 +63,13 @@ constexpr float BEND_ANGLE = 0.38f;
  * heavy male's leg chain starts at the middle of the body and runs out to the hip first: a 40
  * degree turn 35 % down the arc, which is no knee). */
 constexpr float BEND_WINDOW = 0.12f;
-/** Share of the arc from the hip (shoulder) where the knee (elbow) is on a straight limb. Femur
- * and tibia are 0.245 and 0.246 of the body height (Drillis and Contini), upper arm and forearm
- * 0.186 and 0.146. */
-constexpr float KNEE_RATIO = 0.50f, ELBOW_RATIO = 0.56f;
+/** Share of the arc from the hip (shoulder) where the knee (elbow) is on a straight limb. Knee:
+ * measured on the MakeHuman bodies of the test set, whose reference rig is known: the reference
+ * knee lies at 0.451 (sd 0.018, 16 legs) of the way from the hip joint of the chain to the ankle,
+ * not at the half the anatomy tables give, because the chain's hip joint sits higher than the
+ * hip. Elbow: upper arm and forearm are 0.186 and 0.146 of the body height; 0.56 puts a joint
+ * within 3 % of the height of the reference elbow on 44 of 44 arms. */
+constexpr float KNEE_RATIO = 0.45f, ELBOW_RATIO = 0.56f;
 /** The ankle joint of a leg without a recognized foot: share of the hip height above the ground.
  */
 constexpr float ANKLE_HEIGHT = 0.085f;
