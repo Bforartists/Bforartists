@@ -1028,6 +1028,7 @@ bool detect_assembly(const TriMeshRef &mesh,
  *   from the parent (up for the root), so a square beam or a cube does not get an arbitrary one.
  * - A disc (wheel, knob, round table top): the bone starts at the centre and runs along the axle,
  *   away from the parent, so rotating the bone around its own axis spins the part.
+ * - A ball has no axis: the bone runs through the centre away from the parent (a root: up).
  * - A near cube (longest side under #CUBE_RATIO times the shortest): a root part gets its bone
  * from the centre to the top of the box; a part on a parent runs from the side of the parent to
  * the far side along the picked axis, with the length of that side, never the diagonal.
@@ -1046,6 +1047,8 @@ constexpr float CUBE_RATIO = 1.4f;
 /** The picked side runs across the way to the parent when it is more than 60 degrees off it. */
 constexpr float ACROSS_COS = 0.5f;
 constexpr float ACROSS_MAX_ELONGATION = 2.0f;
+/** A side within about 3 degrees of square to the way to the parent. */
+constexpr float SQUARE_COS = 0.05f;
 /** A disc bone is at least this share of the diameter long (a thin wheel still shows a bone). */
 constexpr float DISC_BONE_SHARE = 0.3f;
 /** The contact point is the better "away" hint when it is farther than this from the box centre.
@@ -1076,6 +1079,18 @@ static float3 upward(const float3 &axis)
 static BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, const bool has_parent)
 {
   BoneFit fit;
+  if (box.ball) {
+    /* A ball has no axis of its own: the bone runs from the side of the parent through the centre
+     * away from it (a root ball: from the centre up), so it does not turn with the object. */
+    const float3 axis = has_parent && math::length_squared(away) > 0.0f ? math::normalize(away) :
+                                                                          float3(0, 0, 1);
+    const float half = 0.5f * box.extent.x;
+    fit.head = has_parent ? box.centre - axis * half : box.centre;
+    fit.tail = box.centre + axis * half;
+    fit.roll = math::normalize(
+        math::cross(axis, std::abs(axis.z) < 0.9f ? float3(0, 0, 1) : float3(0, 1, 0)));
+    return fit;
+  }
   if (box.disc) {
     const float3 axle = has_parent ? flipped_towards(box.axis[2], away) : upward(box.axis[2]);
     const float length = std::max(box.extent.z, DISC_BONE_SHARE * box.extent.x);
@@ -1107,7 +1122,11 @@ static BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, const 
   {
     pick = most_along_want(0.0f);
   }
-  const float3 axis = has_parent ? flipped_towards(box.axis[pick], away) : upward(box.axis[pick]);
+  /* A side square to the way to the parent (a visor across a face) has no side "away" from it; it
+   * points along the world like a root part, so float noise does not turn it around. */
+  const float3 axis = has_parent && std::abs(math::dot(box.axis[pick], want)) > SQUARE_COS ?
+                          flipped_towards(box.axis[pick], away) :
+                          upward(box.axis[pick]);
   const float half = 0.5f * box.extent[pick];
   const bool cube = box.extent.x < CUBE_RATIO * std::max(box.extent.z, 1e-9f);
   if (!has_parent && cube) {

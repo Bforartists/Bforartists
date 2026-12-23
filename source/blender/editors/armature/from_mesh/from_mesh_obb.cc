@@ -44,11 +44,13 @@ constexpr float FACE_COS = 0.99f;
 /** The most faces tried as the main direction (the biggest ones). */
 constexpr int FACE_TRIES = 64;
 /**
- * A disc: its shortest side is at most this share of the next side, and the outline around the
- * axle is round: the farthest surface point in every angle bin reaches at least #DISC_ROUND of the
- * farthest of all (an octagon 0.92, a square 0.71, which is not round).
+ * A disc: its shortest side is at most #DISC_FLAT of the next side, or its two longer sides are
+ * alike (#DISC_EVEN: a short cylinder, whose box can turn freely around the axle), and the outline
+ * around the axle is round: the farthest surface point in every angle bin reaches at least
+ * #DISC_ROUND of the farthest of all (an octagon 0.92, a square 0.71, which is not round).
  */
 constexpr float DISC_FLAT = 0.8f;
+constexpr float DISC_EVEN = 0.9f;
 constexpr float DISC_ROUND = 0.85f;
 constexpr int DISC_BINS = 32;
 /** Bins without a surface point at all allowed (a very low-poly outline). */
@@ -410,7 +412,13 @@ OrientedBox fit_oriented_box(const TriMeshRef &mesh, Span<int> tri_ids)
   }
   best.centre += shift;
   sort_by_extent(best);
-  best.disc = best.extent.z <= DISC_FLAT * best.extent.y && round_around_axle(mesh, tri_ids, best);
+  /* BFA - review 14: a short cylinder (a lamp shade) is a disc too; without it its bone lay on a
+   * diameter, which turned with the object. */
+  const bool round = (best.extent.z <= DISC_FLAT * best.extent.y ||
+                      best.extent.y >= DISC_EVEN * best.extent.x) &&
+                     round_around_axle(mesh, tri_ids, best);
+  best.ball = round && best.extent.z >= DISC_EVEN * best.extent.x;
+  best.disc = round && !best.ball;
   return best;
 }
 

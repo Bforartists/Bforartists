@@ -30,6 +30,11 @@ struct OrientedBox {
    * the outline around it is a circle.
    */
   bool disc = false;
+  /**
+   * BFA - review 14: a round part whose three sides are alike (a ball, the parts of a snowman): no
+   * side is its own axis, so the box axes turn with float noise.
+   */
+  bool ball = false;
 
   float volume() const
   {
