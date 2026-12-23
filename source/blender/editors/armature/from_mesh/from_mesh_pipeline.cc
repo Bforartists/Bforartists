@@ -931,20 +931,23 @@ static RigResult analyse_once(const AnalysisInput &in,
         });
     /* BFA - smart parts (#7373): hands are read from the surface and replace the bones beyond the
      * wrist; the rest of the rig stays as the chains made it. */
+    PartsContext pc;
+    pc.positions = V;
+    pc.tris = mesh.tris;
+    pc.diagonal = diag;
+    pc.ground = zmin;
+    pc.symmetric = symmetric;
+    pc.x0 = x0;
+    pc.detail = opts.detail;
+    pc.piece_index = oi;
+    pc.multi = multi;
+    pc.prefix = prefix;
     if (opts.recognize_parts) {
-      PartsContext pc;
-      pc.positions = V;
-      pc.tris = mesh.tris;
-      pc.diagonal = diag;
-      pc.ground = zmin;
-      pc.symmetric = symmetric;
-      pc.x0 = x0;
-      pc.detail = opts.detail;
-      pc.piece_index = oi;
-      pc.multi = multi;
-      pc.prefix = prefix;
       recognize_hands(pc, ch, pb, joints, R.hands);
     }
+    /* BFA - feet round (#7373): a biped's leg gets its joint at the knee (and the arm of a hand
+     * its elbow). Not part of Recognize Parts: it only places the joints of chains that exist. */
+    shape_limb_joints(pc, ch, pb, joints);
     const int off = all_bones.size();
     for (const int i : pb.bones.index_range()) {
       BoneSpec b = std::move(pb.bones[i]);
