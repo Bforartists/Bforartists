@@ -221,8 +221,12 @@ void puppet_part_compute(const PuppetSkin &skin,
 /** Redraw the 3D view region the pointer is over (a Level step changes what it shows). */
 void puppet_hover_tag_redraw(const bContext *C);
 
-/** The Level of the tool settings of the active area, false when Puppet is not the tool. */
-bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level);
+/**
+ * The Level of the tool settings of the active area, false when Puppet is not the tool.
+ * BFA - `create` false is for drawing code (#7368): it never creates the stored settings group,
+ * and returns the defaults when nothing is stored yet.
+ */
+bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level, bool create = true);
 /** Write Level and Auto back to the tool settings (the header shows them). */
 void puppet_tool_level_set(const bContext *C, int level, bool automatic);
 

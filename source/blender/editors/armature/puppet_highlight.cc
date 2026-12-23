@@ -24,14 +24,20 @@
  *   not drawn either. The hover state is kept, so it returns with the overlays.
  * - Preview while a setting is changed (#7368): the display settings sit in the Overlays popover
  *   of the view's header, and a setting can only be judged while the highlight is visible. The
- * rule, one sentence: while the pointer is on THIS view's own header or tool header (also on their
- * empty parts, where they overlap the 3D region), or a popover opened from them is open, the last
- * part that was really lit in this view is drawn, and an empty pick there does not replace it. The
- *   path to the header crosses empty background, which clears the hover on the way, so the hover
- *   alone cannot carry this: #PuppetHover::last_visible remembers the last lit part and the draw
- *   callback (or the next mouse move over the header) puts it back, if it was lit less than
- *   #PUPPET_PREVIEW_KEEP_SECONDS ago. It ends as before: on another area, another 3D view, another
- *   window or the viewport proper (hovering resumes there, empty background clears it again).
+ *   rule, one sentence: while the pointer is on THIS view's own header or tool header (also on
+ *   their empty parts, where they overlap the 3D region), or a popover opened from them is open,
+ *   the last part that was really lit in this view is drawn, and an empty pick there does not
+ *   replace it. The path to the header crosses empty background, which clears the hover on the
+ *   way, so the hover alone cannot carry this: #PuppetHover::last_visible remembers the last lit
+ *   part and the draw callback (or the next mouse move over the header) puts it back. The limit
+ *   (#PUPPET_PREVIEW_KEEP_SECONDS) is the WALK, from the part being lit to the pointer leaving the
+ *   viewport for the header; once there, the preview stays as long as the pointer stays on the
+ *   header or in a popover. A header button sends no event to this view and a popover does not
+ *   redraw it, so a small main-thread timer (#puppet_preview_timer) asks for the redraw when the
+ *   pointer arrives, and the part is visible before any setting is changed. It ends as before: on
+ *   another area, another 3D view, another window or the viewport proper (hovering resumes there,
+ *   empty background clears it again). The restored hover is display only
+ *   (#PuppetHover::preview_only): Ctrl + wheel and a press on the strip ignore it.
  * - Known limits: (1) when the mouse leaves the 3D view for another editor, no event reaches the
  *   gizmo (upstream only clears gizmo highlights, and ours never highlights, and it redraws only
  *   the headers of the area), so the tint can stay in the last view until the mouse comes back or
@@ -71,9 +77,11 @@
  *     Crisp with Tightness below 0.2.
  *  2. Tightness is hidden for Soft (the prototype greys it): the house rule is that children
  *     collapse under their parent, see `space_puppet.py`.
- *  3. The row order of the popover differs: Highlight, Style, Tightness, Highlight Sections,
- *     Tint Strength, Bone Colors, Level Pop-up (the prototype: Style, Tightness, Highlight, ...,
- *     Bone Colors, then Highlight sections and Tint strength).
+ *  3. The row order of the popover differs: Highlight, Style, Tightness, Highlight Sections (the
+ *     Tint Strength slider in the right column of that row, a disclosure triangle there while it
+ *     is off, as the Show Bone X-Ray row of the same popover), Bone Colors, Level Pop-up (the
+ *     prototype: Style, Tightness, Highlight, ..., Bone Colors, then Highlight sections and Tint
+ *     strength).
  *  4. The outline width follows #UI_SCALE_FAC (`U.scale_factor` = system DPI scale x the UI Scale
  *     preference, 1.0 at 100 % and UI Scale 1: what the text and the widgets of our own 2D drawing
  *     use), not "UI scale x native pixel size" as `look.py` `line_scale`. At 150 % Windows scaling
@@ -100,6 +108,7 @@
 #include "BLI_rect.hh" /* BFA - header test of the preview (#7368) */
 #include "BLI_set.hh"
 #include "BLI_time.hh"
+#include "BLI_timer.hh" /* BFA - preview timer (#7368) */
 #include "BLI_utildefines.hh"
 
 #include "DNA_armature_types.h"
@@ -117,6 +126,7 @@
 #include "BKE_action.hh"
 #include "BKE_context.hh"
 #include "BKE_global.hh"
+#include "BKE_main.hh" /* BFA - preview timer reads the window manager (#7368) */
 #include "BKE_object.hh"
 #include "BKE_screen.hh"
 #include "BKE_view3d_runtime.hh"
@@ -169,10 +179,11 @@ static constexpr float PUPPET_DRAW_MIN_WEIGHT = 0.02f;
  */
 static constexpr float PUPPET_LIFT_RATIO = 8.0e-4f;
 /**
- * How long a lit part stays available for the preview while the pointer is on the header of its
- * view (see #PuppetHover::last_visible): the walk from the body across empty background to a
- * header button, with time to spare. Longer than that and the part is no longer what the user was
- * pointing at, and nothing is previewed.
+ * How long the walk may take from the moment a part was lit to the moment the pointer left the
+ * viewport for the header of its view (see #PuppetHover::last_visible): across empty background to
+ * a header button, with time to spare. Longer than that and the part is no longer what the user
+ * was pointing at, and nothing is previewed. It does not count the time spent on the header
+ * itself.
  */
 static constexpr double PUPPET_PREVIEW_KEEP_SECONDS = 4.0;
 /**
@@ -429,7 +440,8 @@ static bool puppet_hover_update_part(const bContext *C, const bool write_auto)
   }
   const PuppetControls *controls = puppet_controls_find(ob_arm);
   PuppetLevel level;
-  if (!puppet_tool_level_get(C, level)) {
+  /* BFA - read only (#7368): drawing must not create the stored settings group of the tool. */
+  if (!puppet_tool_level_get(C, level, write_auto)) {
     /* The tool settings of this area are not Puppet's (the tool changed): the defaults. */
     level = PuppetLevel();
   }
@@ -676,15 +688,17 @@ static bool puppet_xy_in_own_header(const ScrArea *area, const int xy[2])
 /**
  * BFA - put the last part that was really lit back as the hover (#7368, the preview while a
  * setting is changed, see the file header). Only for `region` itself, only while nothing is lit
- * there now, and only when that part was lit less than #PUPPET_PREVIEW_KEEP_SECONDS ago and its
- * armature is still the active one. Returns true when a part is lit afterwards by this call.
+ * there now, and only when the walk from that part to the header took less than
+ * #PUPPET_PREVIEW_KEEP_SECONDS (`left - time`, not the time since it was lit: the pointer may rest
+ * on the header or in a popover as long as it likes) and its armature is still the active one.
+ * The restored hover is display only. Returns true when a part is lit afterwards by this call.
  */
 static bool puppet_hover_restore_last(const bContext *C, const ARegion *region)
 {
   PuppetHover &hover = puppet_hover();
   const PuppetHover::LastVisible &last = hover.last_visible;
   if (last.region != region || last.vertex < 0 || puppet_part_visible(hover.part) ||
-      BLI_time_now_seconds() - last.time > PUPPET_PREVIEW_KEEP_SECONDS)
+      last.left - last.time > PUPPET_PREVIEW_KEEP_SECONDS)
   {
     return false;
   }
@@ -697,6 +711,7 @@ static bool puppet_hover_restore_last(const bContext *C, const ARegion *region)
   hover.mesh_uid = last.mesh_uid;
   hover.vertex = last.vertex;
   hover.region = region;
+  hover.preview_only = true;
   hover.part_key = 0;
   /* Not from the mouse (`write_auto` false): nothing is written to the header slider. */
   puppet_hover_update_part(C, false);
@@ -877,6 +892,96 @@ static void puppet_draw_data_free(void *arg)
 /** \} */
 
 /* -------------------------------------------------------------------- */
+/** \name Preview Timer
+ *
+ * BFA (#7368). The pointer arrives on this view's header or tool header after walking across
+ * empty background (which cleared the hover): nothing tells the view. A header button sends no
+ * event to it, a popover does not redraw it, and the redraw of the first changed setting comes too
+ * late for the person who wants to see the part before touching anything. This timer, on the main
+ * thread like `bpy.app.timers`, looks ten times a second at one thing, a few pointer compares: is
+ * the active region of a window the header of a 3D view whose last lit part could be restored and
+ * is not lit now. If so it asks that view for ONE redraw per arrival, and the draw callback puts
+ * the part back (#puppet_hover_restore_last). It exists while at least one Puppet gizmo group
+ * does, and ends itself after the last one.
+ * \{ */
+
+static int g_preview_groups = 0;
+/** The header region a redraw was asked for, so one arrival asks once. Pointer compare only. */
+static const ARegion *g_preview_tagged = nullptr;
+/** Test only: how often the timer asked for a redraw. */
+static int g_preview_tags = 0;
+
+static double puppet_preview_timer(uintptr_t /*uuid*/, void * /*user_data*/)
+{
+  if (g_preview_groups <= 0) {
+    return -1.0;
+  }
+  const wmWindowManager *wm = G_MAIN ? G_MAIN->wm.first() : nullptr;
+  if (wm == nullptr) {
+    return 0.1;
+  }
+  const PuppetHover &hover = puppet_hover();
+  const PuppetHover::LastVisible &last = hover.last_visible;
+  bool header_active = false;
+  if (last.region != nullptr && last.vertex >= 0) {
+    for (const wmWindow &win : wm->windows) {
+      const bScreen *screen = WM_window_get_active_screen(&win);
+      const ARegion *active = screen ? screen->active_region : nullptr;
+      if (active == nullptr || !ELEM(active->regiontype, RGN_TYPE_HEADER, RGN_TYPE_TOOL_HEADER)) {
+        continue;
+      }
+      for (const ScrArea &area : screen->areabase) {
+        if (BLI_findindex(&area.regionbase, active) == -1) {
+          continue;
+        }
+        for (const ARegion &candidate : area.regionbase) {
+          if (&candidate != last.region) {
+            continue;
+          }
+          header_active = true;
+          const bool lit = puppet_part_visible(hover.part) && hover.region == last.region;
+          if (!lit && g_preview_tagged != active) {
+            g_preview_tagged = active;
+            g_preview_tags++;
+            if (puppet_debug_enabled()) {
+              std::printf("PUPPET_PREVIEW|tag|%d\n", g_preview_tags);
+              std::fflush(stdout);
+            }
+            ED_region_tag_redraw_no_rebuild(const_cast<ARegion *>(&candidate));
+          }
+        }
+      }
+    }
+  }
+  if (!header_active) {
+    g_preview_tagged = nullptr;
+  }
+  return 0.1;
+}
+
+static void puppet_preview_group_added()
+{
+  g_preview_groups++;
+  if (!BLI_timer_is_registered(uintptr_t(&g_preview_groups))) {
+    BLI_timer_register(
+        uintptr_t(&g_preview_groups), puppet_preview_timer, nullptr, nullptr, 0.1, false);
+  }
+}
+
+static void puppet_preview_group_removed()
+{
+  /* The timer ends itself at its next tick when the count is 0 (it may be gone already: file load
+   * and exit remove timers before the gizmo groups are freed). */
+  g_preview_groups = std::max(0, g_preview_groups - 1);
+  if (g_preview_groups == 0) {
+    BLI_timer_unregister(uintptr_t(&g_preview_groups));
+    g_preview_tagged = nullptr;
+  }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Hover Gizmo
  * \{ */
 
@@ -942,6 +1047,8 @@ static void puppet_hover_set(const bContext *C,
   hover.mesh_uid = mesh_uid;
   hover.vertex = vertex;
   hover.region = region;
+  /* A real pick: the part is the one under the pointer again. */
+  hover.preview_only = false;
 
   /* The part follows the skin point, Level and the scan: it can change while the point does not
    * (the scan finished, Level moved) and the point can change without the part changing. */
@@ -954,6 +1061,7 @@ static void puppet_hover_set(const bContext *C,
     hover.last_visible.vertex = vertex;
     hover.last_visible.region = region;
     hover.last_visible.time = BLI_time_now_seconds();
+    hover.last_visible.left = hover.last_visible.time;
   }
   if (same_point && !part_changed) {
     return;
@@ -1001,6 +1109,10 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
       screen && screen->active_region && screen->active_region != region &&
       screen->active_region->regiontype != RGN_TYPE_WINDOW)
   {
+    /* What is kept is not under the pointer: display only (#7368). */
+    if (puppet_hover().region == region) {
+      puppet_hover().preview_only = true;
+    }
     return -1;
   }
   /* BFA - the pointer on an EMPTY part of this view's header or tool header (the 3D region extends
@@ -1015,6 +1127,8 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
   {
     const int xy[2] = {region->winrct.xmin + mval[0], region->winrct.ymin + mval[1]};
     if (puppet_xy_in_own_header(CTX_wm_area(C), xy)) {
+      /* The kept hover is not under the pointer: display only, nothing acts on it (#7368). */
+      puppet_hover().preview_only = true;
       if (puppet_hover_restore_last(C, region)) {
         ED_region_tag_redraw_no_rebuild(region);
       }
@@ -1024,6 +1138,11 @@ static int gizmo_puppet_preselect_test_select(bContext *C, wmGizmo * /*gz*/, con
 
   /* BFA - where the pointer is, for a Level pop-up that a panel starts (#7368). */
   puppet_hud_note_hover(region, mval);
+  /* BFA - a pick in the viewport: the preview limit counts up to the last one before the pointer
+   * goes to the header (#7368). */
+  if (puppet_hover().last_visible.region == region) {
+    puppet_hover().last_visible.left = BLI_time_now_seconds();
+  }
 
   const bool debug = puppet_debug_enabled();
   const double t0 = debug ? BLI_time_now_seconds() : 0.0;
@@ -1104,6 +1223,8 @@ void ED_gizmotypes_puppet_preselect_3d()
 {
   WM_gizmotype_append(GIZMO_GT_puppet_preselect_3d);
   puppet_pick_callbacks_register();
+  /* BFA - the "Building Puppet" panel draws in the 3D view's region (#7368). */
+  puppet_hud_register();
 }
 
 /** \} */
@@ -1154,8 +1275,10 @@ static void WIDGETGROUP_puppet_preselect_setup(const bContext *C, wmGizmoGroup *
   dd->draw_handle = ED_region_draw_cb_activate(
       dd->art, puppet_highlight_draw, dd, REGION_DRAW_POST_VIEW);
   gzgroup->customdata = dd;
+  puppet_preview_group_added();
   gzgroup->customdata_free = [](void *arg) {
     PuppetDrawData *dd = static_cast<PuppetDrawData *>(arg);
+    puppet_preview_group_removed();
     ED_region_draw_cb_exit(dd->art, dd->draw_handle);
     puppet_draw_data_free(dd);
     /* No stale tint in the other views when the tool goes away here. Must not allocate the

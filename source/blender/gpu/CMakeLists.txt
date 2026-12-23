@@ -556,9 +556,10 @@ set(GLSL_SRC
   shaders/gpu_shader_sequencer_scope.bsl.hh
   shaders/gpu_shader_sequencer_widget.bsl.hh
   shaders/gpu_shader_sequencer_zebra.bsl.hh
-  # BFA - Puppet highlight shader (#7368): needs a screen-space outline (`fwidth`) and the Soft/Crisp
-  # curve as push constants, which no builtin shader offers. Only user: editors/armature/puppet_highlight.cc.
-  # Keep with the other three hunks (GPU_shader_builtin.hh, gpu_shader_builtin.cc, bsl_shader_linting.cc).
+  # BFA - Puppet highlight shader (#7368): needs a screen-space outline (`fwidth`) and the
+  # Soft/Crisp curve as push constants, which no builtin shader offers. Only user:
+  # editors/armature/puppet_highlight.cc. Keep with the other three hunks (GPU_shader_builtin.hh,
+  # gpu_shader_builtin.cc, bsl_shader_linting.cc).
   shaders/gpu_shader_puppet_highlight.bsl.hh
 
   shaders/gpu_shader_codegen_lib.glsl

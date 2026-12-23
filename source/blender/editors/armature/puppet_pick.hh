@@ -249,6 +249,13 @@ struct PuppetHover {
    */
   const ARegion *region = nullptr;
   /**
+   * BFA - the hover is DISPLAY ONLY (#7368): it was put back (or kept) for the highlight preview
+   * while the pointer is on this view's header, or on the strip of the 3D region under it, and is
+   * not the part under the pointer. Nothing may act on it: Ctrl + wheel (`pose.puppet_level`) and
+   * any press or drag there pick again or pass through. #puppet_hover_set (a real pick) clears it.
+   */
+  bool preview_only = false;
+  /**
    * BFA - the last hover that really lit a part ("last visible hover", #7368): where the pointer
    * was, in which region and when. The highlight preview while a display setting is changed
    * draws it again when the pointer is on the header of that view (see #puppet_highlight_draw),
@@ -263,6 +270,12 @@ struct PuppetHover {
     const ARegion *region = nullptr;
     /** `BLI_time_now_seconds()` of the last move that lit this part. */
     double time = 0.0;
+    /**
+     * `BLI_time_now_seconds()` of the last pick in this region (lit or empty): when the pointer
+     * left the viewport towards the header. The preview limit is `left - time`, the walk from the
+     * part to the header, however long the pointer then stays on the header or in a popover.
+     */
+    double left = 0.0;
   } last_visible;
 };
 PuppetHover &puppet_hover();

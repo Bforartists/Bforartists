@@ -177,12 +177,12 @@ def draw_overlay_options(context, layout, display_all=True):
     if props.highlight_style == 'CRISP':
         value_row("Tightness", indent=1).prop(props, "highlight_tightness", text="", slider=True)
 
+    # BFA - same as the Show Bone X-Ray row of the same popover (#7368): the slider of the child sits in the right column
+    # of the parent's own row while the checkbox is on, the disclosure triangle while it is off
     right = check_row("highlight_sections")
     if props.highlight_sections:
-        value_row("Tint Strength", indent=1).prop(props, "tint_strength", text="", slider=True)
+        right.prop(props, "tint_strength", text="", slider=True)
     else:
-        # BFA - the children are collapsed under the off checkbox: the disclosure triangle says so, as the Show Bone X-Ray row
-        # of the same popover does (#7368)
         right.label(icon='DISCLOSURE_TRI_RIGHT')
 
     check_row("bone_colors")

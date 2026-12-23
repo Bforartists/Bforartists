@@ -24,12 +24,19 @@ struct wmWindowManager;
 /** A scan job was started. */
 void puppet_hud_scan_started();
 /**
- * Called on every tick of the scan job (main thread). Redraws the window composites when the
- * percentage changed, at most 100 times for a whole scan, and never a 3D region.
+ * Called on every tick of the scan job (main thread). Asks the 3D views that show the Puppet tool
+ * to redraw when the whole percentage changed, at most 5 times a second (the panel is drawn by
+ * their own draw callback, so it needs no active region).
  */
 void puppet_hud_scan_tick(wmWindowManager *wm, float progress);
 /** The scan job ended (finished, stopped, failed or killed): the panel goes away at once. */
 void puppet_hud_scan_ended();
+
+/**
+ * Register the build panel's draw callback on the 3D view's main region type, once, at startup
+ * (from `ED_gizmotypes_puppet_preselect_3d`, after the space types exist).
+ */
+void puppet_hud_register();
 
 /** \} */
 
@@ -57,7 +64,7 @@ void puppet_hud_popup_end();
 
 /** \} */
 
-/** File load and exit: drop the state and the cursor overlay. Cancels nothing else. */
+/** File load and exit: drop the state, the cursor overlay and the pop-up timer. */
 void puppet_hud_free_all();
 
 }  // namespace blender

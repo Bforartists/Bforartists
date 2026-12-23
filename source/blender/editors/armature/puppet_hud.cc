@@ -12,7 +12,7 @@
  *    (the theme's tooltip colours), the title with the percentage, a progress bar and the line
  *    "Esc to stop". It is the signal that the controls are not ready yet (the hover shows body
  *    sections only until the build is done). It shows after 0.3 s, so a short build does not
- *    flash it. The status bar bar of the job stays as it was.
+ *    flash it. The status bar of the job stays as it was.
  * 2. Level pop-up: when Level, Auto or Full Body changes (Ctrl + wheel, the slider, the toggles of
  *    the header, popovers and right-click panel) a small panel shows the level as the highlight
  *    colours it: a wedge that grows and goes from blue to orange, the 40 step bar, one tick per
@@ -20,37 +20,63 @@
  *    Body", and "Auto"). Holds 1.6 s, fades in 0.4 s, restarts on every change. Never permanent.
  *    Display setting "Level Pop-up" (Overlays popover, `pose.puppet_display`), on by default.
  *
- * How it is drawn, and why this way:
- * - One WM cursor overlay (`WM_cursor_overlay_activate`, `SPACE_TYPE_ANY`, `RGN_TYPE_ANY`)
- *   registered only while a scan runs or a pop-up is alive, removed when both are over. It is
- *   called once per window after the regions were composed, for the active region whatever
- *   editor that is, and draws into EVERY visible 3D view of that window in window coordinates. A
- *   region callback would need the whole 3D region (scene, overlay engine) to redraw for every
- *   frame of the panel; here only the window is composed again (`do_draw_cursor_overlay`), the
- *   3D regions are blitted from their buffers: no change to the draw engine, no region redraw.
- * - The scan job tags a composite only when the whole percentage changes (at most 100 times for a
- *   build), never a region. The pop-up fades with a tiny wmJob (`WM_JOB_TYPE_PUPPET_HUD`) whose
- *   worker only waits: its main-thread timer tags a composite every 40 ms while the pop-up is
- *   alive and ends the job when it is over. A job and not a modal operator because the Level
- *   changes also come from RNA update callbacks, which have no context to start an operator
- *   with, and a job needs no event handling: it can never swallow or delay an event. File load
- *   and exit kill it with the other jobs.
+ * How they are drawn, and why this way:
+ * - The build panel is a POST_PIXEL draw callback of the 3D view's main region (the slot after the
+ *   region was drawn, in region pixels), registered once at startup on the shared region type
+ *   (#puppet_hud_register). It needs no active region, so it shows right after startup and file
+ *   load, with the pointer on an area edge or in another window: the upstream cursor overlay it
+ *   used before is only drawn for `screen->active_region`, which is null in those cases (review 6,
+ *   N10). The price is a redraw of the 3D regions that show the panel, asked only when the whole
+ *   percentage changed and at most 5 times a second (#puppet_hud_scan_tick), and one more when the
+ *   scan ends so that the panel goes away.
+ * - The pop-up is a WM cursor overlay (`WM_cursor_overlay_activate`, `SPACE_TYPE_ANY`,
+ *   `RGN_TYPE_ANY`) registered only while a pop-up is alive. It is called once per window after
+ * the regions were composed and draws into EVERY visible 3D view of that window in window
+ *   coordinates: only the window is composed again (`do_draw_cursor_overlay`), the 3D regions are
+ *   blitted from their buffers, so the 25 frames a second of the fade cost no region redraw. It
+ *   always has an active region (the pop-up is anchored at the pointer, or the pointer is on a
+ *   header or in a popover of the view).
+ * - The pop-up fades with a main-thread timer (`BLI_timer_register`, the one `bpy.app.timers`
+ *   uses): it tags a composite every 40 ms while the pop-up is alive and ends itself afterwards.
+ *   It is not a wmJob: a scene-owned job shows up in the status bar ("Puppet Level 0 %" instead
+ *   of the build) and disables redo while it lives (review 6, S1). The timer is not persistent
+ *   (file load removes it) and `puppet_hud_free_all` unregisters it, nothing is left at exit.
+ *   It is a timer and not a modal operator because the Level changes also come from RNA update
+ *   callbacks, which have no context to start an operator with.
+ *
+ * Deviations of the pop-up from the Python prototype (`look.py` `draw_level`), complete as of
+ * #7368 "Feedback" (the prototype is the reference, a merger should know where this differs):
+ *  1. Position: at the pointer (Ctrl + wheel) or the last hover position, flipped and clamped into
+ *     the view, not at the top centre. User requirement: it must not hide the part being judged.
+ *  2. "Full Body" is written as text at the end of the bar (the prototype shows "100 %"), "Auto"
+ *     as an orange line under the number; the pin dot (level held) is drawn as in the prototype.
+ *  3. A line "Esc to stop" under the build panel's title; the prototype has no build panel of this
+ *     kind (its scan runs in a modal with its own text).
+ *  4. The text colour is the theme's tooltip text, not fixed white (custom themes), and the
+ *     panel's width follows the measured text (translations of "Full Body" are wider than the
+ *     English one) and shrinks in a small view. At the default size and in English it is the
+ *     prototype's 310 px.
+ *  5. The wedge, bar, handle and ticks are 1:1 (sizes, colours, alphas).
  *
  * Invariants:
  * - Everything here is runtime, nothing is saved. State is plain statics (no allocation).
  * - Region pointers kept here (`popup_region`, `hover_region`) are for pointer comparison only,
- *   against the live regions of the window being drawn. They are never dereferenced stale.
+ *   against the live regions of the window being drawn, or looked up among the live regions
+ *   first (`hud_find_region`). They are never dereferenced stale. A freed region's address can be
+ *   reused by a new one (ABA): at worst a pop-up is anchored in a new view of the same window for
+ *   its 2 seconds, which is harmless.
  * - The panels only draw in a 3D view whose tool is Puppet and whose active object is a pose
  *   armature (the build panel: the one being built); the pop-up also needs the display setting.
  * - Neither panel takes input. Nothing is blocked: the panel is the signal.
- * - The overlay is removed on file load / exit (`puppet_hud_free_all`) and the job is killed by
- *   the job system, so nothing is left behind (checked with `--debug-memory`).
+ * - Drawing only reads: no settings group of the tool is created from a draw callback.
+ * - The overlay and the timer are removed on file load / exit (`puppet_hud_free_all`), nothing is
+ *   left behind (checked with `--debug-memory`).
  */
 
 #include <algorithm>
-#include <atomic>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 
 #include "MEM_guardedalloc.h"
 
@@ -60,6 +86,7 @@
 #include "BLI_rect.hh"
 #include "BLI_string.hh"
 #include "BLI_time.hh"
+#include "BLI_timer.hh"
 #include "BLI_utildefines.hh"
 
 #include "BLF_api.hh"
@@ -69,6 +96,7 @@
 #include "DNA_theme_types.h" /* BFA - UI_SCALE_FAC (#7368) */
 #include "DNA_userdef_types.h"
 #include "DNA_windowmanager_types.h"
+#include "DNA_workspace_types.h" /* BFA - bToolRef of the area (#7368) */
 
 #include "BKE_context.hh"
 #include "BKE_global.hh"
@@ -76,6 +104,7 @@
 #include "BKE_screen.hh"
 
 #include "ED_screen.hh"
+#include "ED_space_api.hh"
 
 #include "GPU_immediate.hh"
 #include "GPU_state.hh"
@@ -101,7 +130,11 @@ namespace blender {
 /** The panel shows after the build has run this long (seconds), so a short build does not flash.
  */
 static constexpr double PANEL_DELAY = 0.3;
-/** Pop-up: seconds fully visible after a change, then seconds of fade (prototype `SLIDER_HOLD`).
+/** At most this often (seconds) the 3D regions are redrawn for a new percentage: 5 a second. */
+static constexpr double PANEL_REDRAW_MIN_INTERVAL = 0.2;
+/**
+ * Pop-up: seconds fully visible after a change, then seconds of fade (prototype
+ * `SLIDER_HOLD`).
  */
 static constexpr double POPUP_HOLD = 1.6;
 static constexpr double POPUP_FADE = 0.4;
@@ -112,12 +145,14 @@ static constexpr double POPUP_TICK = 0.04;
 static const float3 HUD_ORANGE(1.0f, 0.55f, 0.0f);
 
 struct HudState {
-  /** The cursor overlay is registered. */
+  /** The cursor overlay of the pop-up is registered. */
   bool overlay = false;
-  /** A scan runs (set at its start, cleared at its end): the overlay must be there. */
-  bool scan_active = false;
-  /** Last whole percentage that was drawn, -1 before the panel was shown. */
+  /** The pop-up timer is registered (its `uuid` is the address of #g_hud). */
+  bool timer = false;
+  /** Last whole percentage that the 3D regions were redrawn for, -1 before the panel was shown. */
   int scan_percent = -1;
+  /** `BLI_time_now_seconds()` of that redraw. */
+  double scan_tag_time = 0.0;
 
   bool popup_active = false;
   double popup_start = 0.0;
@@ -135,9 +170,12 @@ struct HudState {
 };
 
 static HudState g_hud;
-/** Test numbers (`BFA_PUPPET_DEBUG` only): how often the overlay drew, how often it was tagged. */
+/** Test numbers (`BFA_PUPPET_DEBUG` only): draws of the pop-up overlay, composite tags, draws of
+ * the build panel and redraw requests of the 3D regions for it. */
 static int g_debug_draws = 0;
 static int g_debug_tags = 0;
+static int g_debug_build_draws = 0;
+static int g_debug_region_tags = 0;
 
 static void hud_debug(const char *what, const int value = 0)
 {
@@ -146,14 +184,6 @@ static void hud_debug(const char *what, const int value = 0)
     std::fflush(stdout);
   }
 }
-
-/** The job that ticks the pop-up. Owned by the job system, this is only its customdata. */
-struct HudJob {
-  std::atomic<bool> done = false;
-};
-static HudJob *g_job = nullptr;
-/** True while `hud_popup_job_ensure` replaces a job that was about to leave. */
-static bool g_job_replacing = false;
 
 static wmWindowManager *hud_wm()
 {
@@ -186,20 +216,16 @@ static void hud_tag_redraw(wmWindowManager *wm)
 static bool hud_poll(bContext * /*C*/)
 {
   /* Called on every mouse move while registered: keep it to a few compares. */
-  PuppetScanProgress sp;
-  if (puppet_scan_progress(sp) && sp.elapsed >= PANEL_DELAY) {
-    return true;
-  }
   return hud_popup_alive(BLI_time_now_seconds());
 }
 
 static void hud_draw(bContext *C, const int2 &xy, const float2 &tilt, void *customdata);
 
-/** Register the overlay when something wants it, remove it when nothing does. */
+/** Register the overlay when a pop-up is alive, remove it when not. */
 static void hud_overlay_sync()
 {
   wmWindowManager *wm = hud_wm();
-  const bool want = g_hud.scan_active || g_hud.popup_active;
+  const bool want = g_hud.popup_active;
   if (want && !g_hud.overlay && wm != nullptr) {
     /* Never twice, whatever happened to the list before (file load, radial control). */
     WM_cursor_overlay_remove_by_type(wm, hud_draw, nullptr);
@@ -275,12 +301,34 @@ static void hud_panel(const float x0,
   hud_rect(x0, y0, x0 + w, y0 + h, rad, col);
 }
 
-/** The visible part of a region (not under overlapping headers), in window coordinates. */
-static rcti hud_region_rect(ARegion &region)
+/**
+ * The visible part of a region (not under overlapping headers): in window coordinates for the
+ * cursor overlay (the pop-up), in region coordinates for the region draw callback (the build
+ * panel).
+ */
+static rcti hud_region_rect(ARegion &region, const bool window_coords)
 {
   rcti rect = *ED_region_visible_rect(&region);
-  BLI_rcti_translate(&rect, region.winrct.xmin, region.winrct.ymin);
+  if (window_coords) {
+    BLI_rcti_translate(&rect, region.winrct.xmin, region.winrct.ymin);
+  }
   return rect;
+}
+
+/** The text color of the theme's tooltip, the panel's own (never fixed white: custom themes). */
+static float3 hud_theme_text_color()
+{
+  const uiWidgetColors *wcol = &ui::theme::theme_get()->tui.wcol_tooltip;
+  float rgba[4];
+  rgba_uchar_to_float(rgba, wcol->text);
+  return float3(rgba[0], rgba[1], rgba[2]);
+}
+
+static float hud_text_width(const char *str, const float size)
+{
+  BLFStyle style = ui::fontstyle_blf(UI_FSTYLE_WIDGET);
+  style.size = size;
+  return BLF_width(style, str);
 }
 
 /** \} */
@@ -291,7 +339,8 @@ static rcti hud_region_rect(ARegion &region)
 
 static void hud_draw_build(ARegion &region, const float progress)
 {
-  const rcti vr = hud_region_rect(region);
+  /* Region coordinates: this runs in the region's draw callback. */
+  const rcti vr = hud_region_rect(region, false);
   float scale = UI_SCALE_FAC;
   const float full_w = 328.0f * scale;
   /* A small view (Quad View): shrink the panel to fit instead of cutting it. */
@@ -307,10 +356,7 @@ static void hud_draw_build(ARegion &region, const float progress)
 
   hud_panel(x0, y0, w, h, 0.75f, scale);
 
-  const uiWidgetColors *wcol = &ui::theme::theme_get()->tui.wcol_tooltip;
-  float text_rgba[4];
-  rgba_uchar_to_float(text_rgba, wcol->text);
-  const float3 text(text_rgba[0], text_rgba[1], text_rgba[2]);
+  const float3 text = hud_theme_text_color();
 
   /* The bar: a track (white, 18 %) and the orange fill. */
   const float bx0 = cx - 150.0f * scale;
@@ -387,17 +433,64 @@ static void hud_draw_wedge(const float x,
   immUnbindProgram();
 }
 
+/** Test only (`BFA_PUPPET_DEBUG` and the env var `name`): a text injected for a translation. */
+static const char *hud_test_text(const char *name, const char *text)
+{
+  if (puppet_debug_enabled()) {
+    if (const char *injected = std::getenv(name)) {
+      return injected;
+    }
+  }
+  return text;
+}
+
 static void hud_draw_popup(ARegion &region, const PuppetLevel &level, const float a)
 {
-  const float scale = UI_SCALE_FAC;
+  float scale = UI_SCALE_FAC;
   const bool body = level.level >= 100;
   const float t = std::clamp(float(level.level) / 100.0f, 0.0f, 1.0f);
-  const float rail_w = 180.0f * scale;
-  const float w = rail_w + 130.0f * scale;
+
+  /* The texts first: the panel is as wide as they need (translations of "Full Body" are wider
+   * than the English one, 92 px for the Spanish at 11 px), but never narrower than the
+   * prototype's 66 px column. */
+  char text[64];
+  if (body) {
+    SNPRINTF(text,
+             "%s",
+             hud_test_text("BFA_PUPPET_TEST_FULL_BODY",
+                           CTX_IFACE_(BLT_I18NCONTEXT_OPERATOR_DEFAULT, "Full Body")));
+  }
+  else {
+    SNPRINTF(text, "%d %%", level.level);
+  }
+  const char *auto_text = level.automatic ? hud_test_text("BFA_PUPPET_TEST_AUTO", IFACE_("Auto")) :
+                                            nullptr;
+  const float text_w = std::max(hud_text_width(text, 11.0f * scale),
+                                auto_text ? hud_text_width(auto_text, 9.0f * scale) : 0.0f);
+  float rail_w = 180.0f * scale;
+  float w = rail_w + 64.0f * scale + std::max(66.0f * scale, text_w + 16.0f * scale);
+
+  /* A small view (Quad View): shrink the whole panel to fit instead of cutting it, as the build
+   * panel does. Everything in it is linear in the scale. */
+  const rcti vr = hud_region_rect(region, true);
+  const float room = float(BLI_rcti_size_x(&vr)) - 4.0f;
+  if (room < w) {
+    const float k = std::max(room, 40.0f * scale) / w;
+    scale *= k;
+    rail_w *= k;
+    w *= k;
+  }
   const float h = 40.0f * scale;
+  if (puppet_debug_enabled()) {
+    static int last_w = -1;
+    if (int(w) != last_w) {
+      last_w = int(w);
+      hud_debug("popup_w", last_w);
+      hud_debug("popup_text_w", int(text_w));
+    }
+  }
 
   /* Position: near the pointer (not covering what is under it), or the middle of the view. */
-  const rcti vr = hud_region_rect(region);
   float x0, y0;
   if (g_hud.popup_anchor_set) {
     const float off = 24.0f * scale;
@@ -417,6 +510,7 @@ static void hud_draw_popup(ARegion &region, const PuppetLevel &level, const floa
     y0 = 0.5f * float(vr.ymin + vr.ymax) - 0.5f * h;
   }
   const float cy = y0 + 0.5f * h;
+  const float3 ink = hud_theme_text_color();
 
   hud_panel(x0, y0, w, h, 0.7f * a, scale);
   hud_draw_wedge(x0 + 14.0f * scale, cy, t, body, scale, a);
@@ -440,30 +534,23 @@ static void hud_draw_popup(ARegion &region, const PuppetLevel &level, const floa
                tx + 0.8f * scale,
                cy + 6.0f * scale,
                0.0f,
-               float4(1, 1, 1, 0.5f * a));
+               float4(ink, 0.5f * a));
     }
   }
   /* The handle, in the level colour. */
   const float hx = rx + rail_w * t;
-  hud_disc(hx, cy, 7.5f * scale, float4(1, 1, 1, a));
+  hud_disc(hx, cy, 7.5f * scale, float4(ink, a));
   hud_disc(hx, cy, 5.2f * scale, float4(body ? HUD_ORANGE : puppet_level_color_at(t), a));
 
   /* The number (or Full Body), and Auto when the level follows the part under the pointer. */
-  char text[64];
-  if (body) {
-    SNPRINTF(text, "%s", CTX_IFACE_(BLT_I18NCONTEXT_OPERATOR_DEFAULT, "Full Body"));
-  }
-  else {
-    SNPRINTF(text, "%d %%", level.level);
-  }
   hud_text(text,
            rx + rail_w + 12.0f * scale,
            cy - 4.0f * scale,
            11.0f * scale,
-           float4(1, 1, 1, 0.75f * a),
+           float4(ink, 0.75f * a),
            false);
-  if (level.automatic) {
-    hud_text(IFACE_("Auto"),
+  if (auto_text != nullptr) {
+    hud_text(auto_text,
              rx + rail_w + 12.0f * scale,
              cy + 8.0f * scale,
              9.0f * scale,
@@ -471,8 +558,15 @@ static void hud_draw_popup(ARegion &region, const PuppetLevel &level, const floa
              false);
   }
   else {
-    /* The pin dot of the prototype: the level is held (Auto is off). */
-    hud_disc(x0 + w - 12.0f * scale, cy + 9.0f * scale, 3.0f * scale, float4(HUD_ORANGE, a));
+    /* The pin dot of the prototype, with its ring: the level is held (Auto is off). */
+    const float px = x0 + w - 12.0f * scale;
+    const float py = cy + 9.0f * scale;
+    hud_disc(px, py, 3.0f * scale, float4(HUD_ORANGE, a));
+    rctf ring;
+    BLI_rctf_init(
+        &ring, px - 3.0f * scale, px + 3.0f * scale, py - 3.0f * scale, py + 3.0f * scale);
+    ui::draw_roundbox_4fv_ex(
+        &ring, nullptr, nullptr, 1.0f, float4(ink, 0.6f * a), 1.2f * scale, 3.0f * scale);
   }
 }
 
@@ -482,32 +576,68 @@ static void hud_draw_popup(ARegion &region, const PuppetLevel &level, const floa
 /** \name Draw Callback
  * \{ */
 
+/**
+ * The build panel: the POST_PIXEL callback of the 3D view's main region (region pixels). Runs for
+ * every 3D region that is drawn, so the first lines are the cheap rejects.
+ */
+static void hud_region_draw(const bContext *C, ARegion *region, void * /*arg*/)
+{
+  PuppetScanProgress sp;
+  if (!puppet_scan_progress(sp) || sp.elapsed < PANEL_DELAY) {
+    return;
+  }
+  const bToolRef *tref = WM_toolsystem_ref_from_context(C);
+  if (tref == nullptr || !STREQ(tref->idname, "builtin.puppet")) {
+    return;
+  }
+  const Object *ob_arm = puppet_active_pose_armature(C);
+  if (ob_arm == nullptr || ob_arm->id.session_uid != sp.arm_uid) {
+    return;
+  }
+  g_debug_build_draws++;
+  const GPUBlend blend_prev = GPU_blend_get();
+  GPU_blend(GPU_BLEND_ALPHA);
+  hud_draw_build(*region, sp.progress);
+  GPU_blend(blend_prev);
+}
+
+void puppet_hud_register()
+{
+  static bool done = false;
+  if (done) {
+    return;
+  }
+  const SpaceType *st = BKE_spacetype_from_id(SPACE_VIEW3D);
+  ARegionType *art = st ? BKE_regiontype_from_id(st, RGN_TYPE_WINDOW) : nullptr;
+  if (art == nullptr) {
+    return;
+  }
+  done = true;
+  /* Lives as long as the region type: freed with it at exit. */
+  ED_region_draw_cb_activate(art, hud_region_draw, nullptr, REGION_DRAW_POST_PIXEL);
+}
+
+/** The pop-up: the cursor overlay, called for the active region, draws into every 3D view. */
 static void hud_draw(bContext *C,
                      const int2 & /*xy*/,
                      const float2 & /*tilt*/,
                      void * /*customdata*/)
 {
   const double now = BLI_time_now_seconds();
-  PuppetScanProgress sp;
-  const bool build = puppet_scan_progress(sp) && sp.elapsed >= PANEL_DELAY;
-  const bool popup = hud_popup_alive(now);
-  if (!build && !popup) {
+  if (!hud_popup_alive(now)) {
     return;
   }
   g_debug_draws++;
-  if (popup) {
-    const double fade = std::clamp((now - g_hud.popup_start - POPUP_HOLD) / POPUP_FADE, 0.0, 1.0);
-    hud_debug("alpha_pct", int(std::lround(100.0 * (1.0 - fade))));
-  }
+  const double fade_raw = std::clamp(
+      (now - g_hud.popup_start - POPUP_HOLD) / POPUP_FADE, 0.0, 1.0);
+  hud_debug("alpha_pct", int(std::lround(100.0 * (1.0 - fade_raw))));
   wmWindow *win = CTX_wm_window(C);
   bScreen *screen = win ? WM_window_get_active_screen(win) : nullptr;
   if (screen == nullptr) {
     return;
   }
   /* Fade: 1 for the hold time, then down to 0. */
-  const float fade = float(
-      std::clamp((now - g_hud.popup_start - POPUP_HOLD) / POPUP_FADE, 0.0, 1.0));
-  const float alpha = popup ? 1.0f - fade : 0.0f;
+  const float alpha = 1.0f - float(fade_raw);
 
   ScrArea *area_prev = CTX_wm_area(C);
   ARegion *region_prev = CTX_wm_region(C);
@@ -517,7 +647,9 @@ static void hud_draw(bContext *C,
       continue;
     }
     for (ARegion &region : area.regionbase) {
-      if (region.regiontype != RGN_TYPE_WINDOW || !region.runtime->visible) {
+      if (region.regiontype != RGN_TYPE_WINDOW || !region.runtime->visible ||
+          &region != g_hud.popup_region)
+      {
         continue;
       }
       /* The tool and the active object are read through the context of that view. */
@@ -527,8 +659,7 @@ static void hud_draw(bContext *C,
       if (tref == nullptr || !STREQ(tref->idname, "builtin.puppet")) {
         continue;
       }
-      const Object *ob_arm = puppet_active_pose_armature(C);
-      if (ob_arm == nullptr) {
+      if (puppet_active_pose_armature(C) == nullptr || alpha <= 0.0f) {
         continue;
       }
       GPU_scissor_test(true);
@@ -536,16 +667,12 @@ static void hud_draw(bContext *C,
                   region.winrct.ymin,
                   BLI_rcti_size_x(&region.winrct) + 1,
                   BLI_rcti_size_y(&region.winrct) + 1);
-      if (build && ob_arm->id.session_uid == sp.arm_uid) {
-        hud_draw_build(region, sp.progress);
-      }
-      if (popup && alpha > 0.0f && &region == g_hud.popup_region) {
-        PuppetDisplay display;
-        puppet_tool_display_get(C, display);
-        PuppetLevel level;
-        if (display.level_popup && puppet_tool_level_get(C, level)) {
-          hud_draw_popup(region, level, alpha);
-        }
+      /* Read only: nothing is created in the tool's stored settings by drawing. */
+      PuppetDisplay display;
+      puppet_tool_display_get(C, display);
+      PuppetLevel level;
+      if (display.level_popup && puppet_tool_level_get(C, level, false)) {
+        hud_draw_popup(region, level, alpha);
       }
     }
   }
@@ -560,11 +687,46 @@ static void hud_draw(bContext *C,
 /** \name Scan Hooks
  * \{ */
 
+/**
+ * Ask the 3D regions that show the build panel to redraw. Only regions: the panel is drawn by
+ * their own draw callback. The tool of a view is read from the area (`runtime.tool`) when known,
+ * the draw callback checks it again with the full context.
+ */
+static void hud_tag_build_regions(wmWindowManager *wm)
+{
+  if (wm == nullptr) {
+    return;
+  }
+  for (wmWindow &win : wm->windows) {
+    bScreen *screen = WM_window_get_active_screen(&win);
+    if (screen == nullptr) {
+      continue;
+    }
+    for (ScrArea &area : screen->areabase) {
+      if (area.spacetype != SPACE_VIEW3D) {
+        continue;
+      }
+      if (area.runtime.is_tool_set && area.runtime.tool != nullptr &&
+          !STREQ(area.runtime.tool->idname, "builtin.puppet"))
+      {
+        continue;
+      }
+      for (ARegion &region : area.regionbase) {
+        if (region.regiontype == RGN_TYPE_WINDOW && region.runtime->visible) {
+          ED_region_tag_redraw_no_rebuild(&region);
+          g_debug_region_tags++;
+        }
+      }
+    }
+  }
+}
+
 void puppet_hud_scan_started()
 {
-  g_hud.scan_active = true;
   g_hud.scan_percent = -1;
-  hud_overlay_sync();
+  g_hud.scan_tag_time = 0.0;
+  g_debug_build_draws = 0;
+  g_debug_region_tags = 0;
 }
 
 void puppet_hud_scan_tick(wmWindowManager *wm, const float progress)
@@ -573,28 +735,34 @@ void puppet_hud_scan_tick(wmWindowManager *wm, const float progress)
   if (!puppet_scan_progress(sp) || sp.elapsed < PANEL_DELAY) {
     return;
   }
-  /* Whole percentages: a bar is not finer than that, and it caps the composites at 101. */
+  /* Whole percentages: a bar is not finer than that. At most 5 redraws a second on top of
+   * that, whatever the speed of the build. The percentage is only stored when it was drawn, so a
+   * change that came too early is picked up by a later tick. */
   const int percent = int(std::lround(100.0f * std::clamp(progress, 0.0f, 1.0f)));
-  if (percent != g_hud.scan_percent) {
+  const double now = BLI_time_now_seconds();
+  if (percent != g_hud.scan_percent &&
+      (g_hud.scan_percent < 0 || now - g_hud.scan_tag_time >= PANEL_REDRAW_MIN_INTERVAL))
+  {
     if (g_hud.scan_percent < 0) {
       hud_debug("first_panel_ms", int(sp.elapsed * 1000.0));
     }
     g_hud.scan_percent = percent;
-    hud_tag_redraw(wm);
+    g_hud.scan_tag_time = now;
+    hud_tag_build_regions(wm);
     hud_debug("pct", percent);
   }
 }
 
 void puppet_hud_scan_ended()
 {
-  if (!g_hud.scan_active) {
-    return;
-  }
-  g_hud.scan_active = false;
+  const bool panel_was_up = g_hud.scan_percent >= 0;
   g_hud.scan_percent = -1;
-  /* One more composite, so the regions' own buffers (without the panel) are shown again. */
-  hud_tag_redraw(hud_wm());
-  hud_overlay_sync();
+  if (panel_was_up) {
+    /* One more redraw, so the regions are drawn again without the panel. */
+    hud_tag_build_regions(hud_wm());
+    hud_debug("build_draws", g_debug_build_draws);
+    hud_debug("build_region_tags", g_debug_region_tags);
+  }
 }
 
 /** \} */
@@ -603,68 +771,25 @@ void puppet_hud_scan_ended()
 /** \name Level Pop-up: Triggers and Timer
  * \{ */
 
-static void hud_job_run(void *customdata, wmJobWorkerStatus *worker_status)
+/**
+ * The pop-up's timer (main thread): a composite every tick while it is alive, then it ends itself.
+ * Not a wmJob, see the file header (review 6, S1).
+ */
+static double hud_timer(uintptr_t /*uuid*/, void * /*user_data*/)
 {
-  /* Only waits: the main thread says when the pop-up is over. Killed jobs leave through `stop`. */
-  HudJob *job = static_cast<HudJob *>(customdata);
-  while (!job->done && !worker_status->stop) {
-    BLI_time_sleep_ms(10);
-  }
-}
-
-static void hud_job_timer(void *customdata)
-{
-  HudJob *job = static_cast<HudJob *>(customdata);
   wmWindowManager *wm = hud_wm();
   if (hud_popup_alive(BLI_time_now_seconds())) {
     hud_tag_redraw(wm);
-    return;
+    return POPUP_TICK;
   }
-  /* Over: one composite to remove the last frame, then the job and the overlay go. */
+  /* Over: one composite to remove the last frame, then the overlay goes. */
   g_hud.popup_active = false;
   g_hud.popup_region = nullptr;
+  g_hud.timer = false;
   hud_debug("popup_end");
-  job->done = true;
   hud_tag_redraw(wm);
   hud_overlay_sync();
-}
-
-static void hud_job_free(void *customdata)
-{
-  if (g_job == customdata) {
-    g_job = nullptr;
-  }
-  MEM_delete(static_cast<HudJob *>(customdata));
-  if (!g_job_replacing && g_hud.popup_active) {
-    /* Killed before the pop-up was over (file load, exit): it ends with its timer. The window
-     * manager is still alive here, so the overlay can go now. */
-    g_hud.popup_active = false;
-    g_hud.popup_region = nullptr;
-    hud_overlay_sync();
-  }
-}
-
-/** Start the timer job in `win` (nothing when one runs already: it ticks until the end time). */
-static void hud_popup_job_ensure(wmWindowManager *wm, wmWindow *win)
-{
-  Scene *scene = WM_window_get_active_scene(win);
-  if (g_job != nullptr && g_job->done) {
-    /* The worker is leaving (a change came in the few milliseconds before the job was reaped):
-     * it cannot be woken up, the job system waits for it and a new one takes over. */
-    g_job_replacing = true;
-    WM_jobs_kill_type(wm, nullptr, WM_JOB_TYPE_PUPPET_HUD);
-    g_job_replacing = false;
-  }
-  wmJob *wm_job = WM_jobs_get(
-      wm, win, scene, "Puppet Level", eWM_JobFlag(0), WM_JOB_TYPE_PUPPET_HUD);
-  if (WM_jobs_is_running(wm_job)) {
-    return;
-  }
-  g_job = MEM_new<HudJob>(__func__);
-  WM_jobs_customdata_set(wm_job, g_job, hud_job_free);
-  WM_jobs_timer(wm_job, POPUP_TICK, 0, 0, hud_job_timer);
-  WM_jobs_callbacks(wm_job, hud_job_run, nullptr, nullptr, nullptr);
-  WM_jobs_start(wm, wm_job);
+  return -1.0;
 }
 
 /** Find the window and the live 3D region `region` points to, null when it is gone. */
@@ -713,7 +838,6 @@ static ARegion *hud_first_region(wmWindowManager *wm, wmWindow **r_win)
 }
 
 static void hud_popup_start(wmWindowManager *wm,
-                            wmWindow *win,
                             const ARegion *region,
                             const bool anchor_set,
                             const int2 anchor,
@@ -727,7 +851,10 @@ static void hud_popup_start(wmWindowManager *wm,
   g_hud.popup_count = count;
   hud_debug("popup_start", count);
   hud_overlay_sync();
-  hud_popup_job_ensure(wm, win);
+  if (!g_hud.timer) {
+    BLI_timer_register(uintptr_t(&g_hud), hud_timer, nullptr, nullptr, POPUP_TICK, false);
+    g_hud.timer = true;
+  }
   hud_tag_redraw(wm);
 }
 
@@ -743,7 +870,7 @@ void puppet_hud_level_show_at_pointer(const bContext *C, const int count)
     puppet_hud_level_show_from_panel();
     return;
   }
-  hud_popup_start(wm, win_found, region, true, int2(win->runtime->eventstate->xy), count);
+  hud_popup_start(wm, region, true, int2(win->runtime->eventstate->xy), count);
 }
 
 void puppet_hud_level_show_from_panel()
@@ -761,7 +888,7 @@ void puppet_hud_level_show_from_panel()
   if (region == nullptr) {
     return;
   }
-  hud_popup_start(wm, win, region, anchor_set, g_hud.hover_xy, 0);
+  hud_popup_start(wm, region, anchor_set, g_hud.hover_xy, 0);
 }
 
 void puppet_hud_note_hover(const ARegion *region, const int mval[2])
@@ -776,12 +903,16 @@ void puppet_hud_popup_end()
     return;
   }
   hud_debug("popup_cut_short");
-  /* The timer sees it is over at its next tick, ends the job and removes the overlay. */
+  /* The timer sees it is over at its next tick and removes the overlay. */
   g_hud.popup_start = BLI_time_now_seconds() - (POPUP_HOLD + POPUP_FADE) - 1.0;
 }
 
 void puppet_hud_free_all()
 {
+  if (g_hud.timer) {
+    /* A no-op when the timers are gone already (exit). */
+    BLI_timer_unregister(uintptr_t(&g_hud));
+  }
   wmWindowManager *wm = hud_wm();
   if (g_hud.overlay && wm != nullptr) {
     WM_cursor_overlay_remove_by_type(wm, hud_draw, nullptr);

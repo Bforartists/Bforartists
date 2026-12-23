@@ -160,6 +160,11 @@ static wmOperatorStatus pose_puppet_invoke(bContext * /*C*/,
    * Bforartists) and box/lasso select (plain and Shift drag). Starting these from empty space
    * must keep working.
    *
+   * RULE (#7368, BFA): never act on #puppet_hover() while `preview_only` is set. That hover is
+   * only kept for the highlight preview while the pointer is on the strip of the view under its
+   * header, it is not the part under the pointer (Ctrl + wheel already ignores it). The press must
+   * pick at its own position, or pass through when that is empty.
+   *
    * Until then the event goes on, so click selection and view navigation behave as before. */
   return OPERATOR_PASS_THROUGH;
 }
@@ -306,7 +311,9 @@ void POSE_OT_puppet(wmOperatorType *ot)
  * \{ */
 
 /** The settings of the Puppet tool of the active area, false when another tool is active. */
-static bool puppet_tool_settings_get(const bContext *C, PointerRNA *r_ptr)
+static bool puppet_tool_settings_get(const bContext *C,
+                                     PointerRNA *r_ptr,
+                                     const bool create = true)
 {
   bToolRef *tref = WM_toolsystem_ref_from_context(C);
   if (tref == nullptr || !STREQ(tref->idname, "builtin.puppet")) {
@@ -315,6 +322,11 @@ static bool puppet_tool_settings_get(const bContext *C, PointerRNA *r_ptr)
   wmOperatorType *ot = WM_operatortype_find("POSE_OT_puppet", false);
   if (ot == nullptr) {
     return false;
+  }
+  if (!create) {
+    /* BFA - drawing code: read what is stored, never create the stored group (#7368). Nothing
+     * stored: false, the caller uses the defaults the struct holds (equal to the RNA defaults). */
+    return WM_toolsystem_ref_properties_get_from_operator(tref, ot, r_ptr);
   }
   WM_toolsystem_ref_properties_ensure_from_operator(tref, ot, r_ptr);
   return true;
@@ -486,10 +498,16 @@ bool puppet_tool_display_get(const bContext *C, PuppetDisplay &r_display)
 /** \name Level Access and Step (part 2b-1, #7368)
  * \{ */
 
-bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level)
+bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level, const bool create)
 {
   PointerRNA ptr;
-  if (!puppet_tool_settings_get(C, &ptr)) {
+  if (!puppet_tool_settings_get(C, &ptr, create)) {
+    r_level = PuppetLevel();
+    /* Not created and nothing stored for the Puppet tool: the defaults are the answer. */
+    if (!create) {
+      const bToolRef *tref = WM_toolsystem_ref_from_context(C);
+      return tref != nullptr && STREQ(tref->idname, "builtin.puppet");
+    }
     return false;
   }
   r_level.level = RNA_int_get(&ptr, "level");
@@ -547,6 +565,12 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
   if (!puppet_tool_level_get(C, level)) {
     return OPERATOR_PASS_THROUGH;
   }
+  /* BFA - a hover that is only kept for the highlight preview (the pointer is on the strip of the
+   * view under its header, not on the part) is not "under the pointer": the wheel goes on to the
+   * view as it would without the tool (#7368). */
+  if (puppet_hover().preview_only) {
+    return OPERATOR_PASS_THROUGH;
+  }
   /* What is on offer under the pointer: the last hover (the list is made by the highlight). */
   const PuppetPart &part = puppet_hover().part;
   const int count = part.count;
@@ -560,8 +584,8 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
 
   if (step > 0) {
     if (level.level >= 100) {
-      puppet_hud_level_show_at_pointer(C,
-                                       count); /* BFA - the pop-up shows it is the top (#7368) */
+      /* BFA - the pop-up shows it is the top (#7368) */
+      puppet_hud_level_show_at_pointer(C, count);
       return OPERATOR_FINISHED;
     }
     /* The body entry at the top of the list IS Full Body (prototype: its share is 1.0). */
