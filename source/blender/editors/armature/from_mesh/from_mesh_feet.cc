@@ -374,8 +374,9 @@ bool fit_foot(const PartsContext &ctx,
   std::stable_sort(toes.begin(), toes.end(), [](const TipFind &a, const TipFind &b) {
     return a.lateral < b.lateral;
   });
-  /* The big toe is on the side of the body: first. */
-  if (math::dot(inner, side) < 0.0f) {
+  /* The big toe is on the side of the body: first. The toes are ordered by their place along
+   * `side`, so the inner one is first unless the body lies on the positive side. */
+  if (math::dot(inner, side) > 0.0f) {
     std::reverse(toes.begin(), toes.end());
   }
 
