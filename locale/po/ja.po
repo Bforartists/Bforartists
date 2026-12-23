@@ -185910,8 +185910,8 @@ msgid "Armature from Mesh"
 msgstr "メッシュからアーマチュア"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
-msgstr "選択したメッシュオブジェクトからベースリグを作成します。調整するためのポーズ可能な出発点で、完成したリグではありません"
+msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "選択したメッシュオブジェクトからベースリグを作成します\n注: これらのリグは初期ポーズ用のリグです。必要に応じて調整してください"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -186192,8 +186192,8 @@ msgid "Recognize Parts"
 msgstr "パーツを認識"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
-msgstr "手などのパーツを認識し、シンプルなテンプレート (手のひら、指、親指) で作成します。認識されなかった部分は通常の結果のままになります"
+msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "手や足などのパーツを認識し、シンプルなテンプレート (手のひら、指、親指、足、つま先) で作成します。膝と肘は関節の位置に置かれます。認識されなかった部分は通常の結果のままになります"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -186394,3 +186394,35 @@ msgstr "メッシュからアーマチュアが完了しました。ボーン: %
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
 msgstr "%s には、リグとは別の平面でミラーするミラーモディファイアーがあります。ミラーしたコピーは元のボーンにのみ追従します。両側をリグするには、先にモディファイアーを適用してください"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "認識: 足 1 つ (つま先: %d 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "認識: 足 2 つ (つま先: %d 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "認識した足: %d (つま先: %d 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "認識: 足 1 つ (つま先ボーン 1 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "認識: 足 2 つ (つま先ボーン 1 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "認識した足: %d (つま先ボーン 1 本)"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because Weights is set to Rigid"
+msgstr "ウェイトが剛体に設定されているため、別々の剛体パーツとして作成しました"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。一部のメッシュはスキップされました。情報エディターを参照"

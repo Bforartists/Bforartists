@@ -115323,8 +115323,8 @@ msgid "Armature from Mesh"
 msgstr "網格生成骨架"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
-msgstr "用所選網格物件產生基礎綁定。它是可擺姿勢、可繼續調整的起點，不是成品綁定"
+msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "用所選網格物件產生基礎綁定\n注意：這些綁定僅作為起始姿勢的綁定。請依需求調整"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -115605,8 +115605,8 @@ msgid "Recognize Parts"
 msgstr "識別部件"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
-msgstr "識別手等部件，並用簡單範本（手掌、手指和拇指）建立。未識別的部分保持一般結果"
+msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "識別手和腳等部件，並用簡單範本（手掌、手指和拇指、腳和腳趾）建立，膝蓋和手肘位於各自的關節處。未識別的部分保持一般結果"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -115807,3 +115807,35 @@ msgstr "網格生成骨架完成。骨骼：%d，%.1f s。缺少部分權重，�
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
 msgstr "%s 有鏡像修改器，鏡像平面與綁定的不同。鏡像副本只跟隨原件的骨骼。請先套用該修改器，以便綁定兩側"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "已識別：一隻腳（腳趾：%d）"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "已識別：兩隻腳（腳趾：%d）"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "已識別的腳：%d（腳趾：%d）"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "已識別：一隻腳（一根腳趾骨骼）"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "已識別：兩隻腳（一根腳趾骨骼）"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "已識別的腳：%d（一根腳趾骨骼）"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because Weights is set to Rigid"
+msgstr "因為權重設為剛性，所以生成為獨立的剛性部件"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
+msgstr "網格生成骨架完成。骨骼：%d，%.1f s。部分網格已被略過，見資訊編輯器"

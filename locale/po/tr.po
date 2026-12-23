@@ -137871,8 +137871,8 @@ msgid "Armature from Mesh"
 msgstr "Örgüden Armatür"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
-msgstr "Seçili örgü nesnelerinden temel bir rig oluşturur. Ayarlamak için poz verilebilir bir başlangıçtır, bitmiş bir rig değildir"
+msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Seçili örgü nesnelerinden temel bir rig oluşturur\nNot: Bu rigler başlangıç pozu rigleri olarak tasarlanmıştır. Lütfen ihtiyaçlarınıza göre ayarlayın"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -138153,8 +138153,8 @@ msgid "Recognize Parts"
 msgstr "Parçaları Tanı"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
-msgstr "Eller gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak) oluşturur. Tanınmayanlar düz sonucu korur"
+msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Eller ve ayaklar gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak, ayak ve ayak parmakları) oluşturur; diz ve dirsek eklem yerlerinde olur. Tanınmayanlar düz sonucu korur"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -138355,3 +138355,35 @@ msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Bazı ağırlıkla
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
 msgstr "%s nesnesinde rig'inkinden farklı bir düzlemde yansıtan bir Yansıtma değiştiricisi var. Yansıyan kopya yalnızca orijinalin kemiklerini izler. İki tarafı da rig'lemek için önce değiştiriciyi uygulayın"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "Tanındı: bir ayak (ayak parmakları: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "Tanındı: iki ayak (ayak parmakları: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "Tanınan ayaklar: %d (ayak parmakları: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "Tanındı: bir ayak (bir ayak parmağı kemiği)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "Tanındı: iki ayak (bir ayak parmağı kemiği)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "Tanınan ayaklar: %d (bir ayak parmağı kemiği)"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because Weights is set to Rigid"
+msgstr "Ağırlıklar Katı olarak ayarlandığı için ayrı katı parçalar olarak oluşturuldu"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Bazı örgüler atlandı, Bilgi düzenleyicisine bakın"

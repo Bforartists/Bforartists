@@ -185060,8 +185060,8 @@ msgid "Armature from Mesh"
 msgstr "Арматура из меша"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a finished rig"
-msgstr "Создаёт базовый риг из выбранных объектов-мешей. Это позируемая заготовка для доработки, а не готовый риг"
+msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Создаёт базовый риг из выбранных объектов-мешей\nПримечание: эти риги задуманы как риги стартовой позы. Настройте их под свои нужды"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
@@ -185342,8 +185342,8 @@ msgid "Recognize Parts"
 msgstr "Распознавать части"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and build them from a simple template (palm, fingers and thumb). What is not recognized keeps the plain result"
-msgstr "Распознаёт части, например кисти, и строит их по простому шаблону (ладонь, пальцы и большой палец). Что не распознано, остаётся простым результатом"
+msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Распознаёт части, например кисти и стопы, и строит их по простому шаблону (ладонь, пальцы и большой палец, стопа и пальцы стопы), с коленом и локтем в их суставе. Что не распознано, остаётся простым результатом"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185544,3 +185544,35 @@ msgstr "Арматура из меша готова. Кости: %d, %.1f s. Н�
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
 msgstr "У %s есть модификатор «Зеркало» по другой плоскости, чем у рига. Отражённая копия следует только за костями оригинала. Сначала примените модификатор, чтобы создать риг для обеих сторон"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "Распознано: одна стопа (пальцев стопы: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "Распознано: две стопы (пальцев стопы: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "Распознано стоп: %d (пальцев стопы: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "Распознано: одна стопа (одна кость пальцев стопы)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "Распознано: две стопы (одна кость пальцев стопы)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "Распознано стоп: %d (одна кость пальцев стопы)"
+
+# BFA - machine translated, please review
+msgid "Built as separate rigid pieces because Weights is set to Rigid"
+msgstr "Построено как отдельные жёсткие части, так как Веса имеют значение «Жёсткие»"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Некоторые меши пропущены, см. редактор «Информация»"
