@@ -1401,8 +1401,12 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
     }
     return size;
   };
+  /* Rounded, so that equal parts keep their order and not the one of float noise. */
+  auto size_step = [&](const Vector<int> &comp) {
+    return std::llround(std::log(std::max(largest(comp), 1e-30f)) * 1000.0f);
+  };
   std::stable_sort(comps.begin(), comps.end(), [&](const Vector<int> &a, const Vector<int> &b) {
-    return largest(a) > largest(b);
+    return size_step(a) > size_step(b);
   });
   Vector<PartShape> shapes(multi ? nl : 0);
   for (const int l : shapes.index_range()) {
