@@ -16,8 +16,8 @@
  * - #build_assembly_rig: one bone per shell, on the centre line of the shell's oriented box, its
  *   head on the side of the shell it hangs on (#fit_piece_bone); the parts hang on the largest
  *   part they touch (#attach_parts) below the centre of weight of the group
- *   (#choose_group_root); groups that touch nothing of each other hang under an extra `root`
- *   bone.
+ *   (#choose_group_root). Of the groups that touch nothing of each other, only the one with the
+ *   largest part hangs on the extra `root` bone, the others on the nearest part (#nearest_part).
  *
  * Invariants and limits:
  * - A shell is a connected piece of the mesh (shared vertices). Two objects that overlap or touch
@@ -1216,6 +1216,58 @@ static int choose_group_root(
   return vol[ground] >= GROUND_ROOT_SHARE * vol[carrier] ? ground : carrier;
 }
 
+/** BFA - loose parts (#7373): about this many vertices of a part are measured against another. */
+constexpr int GAP_SAMPLES = 400;
+/** BFA - a part is clearly larger than another above this ratio of box volumes. */
+constexpr float LARGER_PART = 1.2f;
+
+/** What the distance between two parts is measured with. */
+struct PartShape {
+  Vector<float3> points;
+  float3 lo = float3(1e30f), hi = float3(-1e30f);
+  /** Null for a part without triangles. */
+  std::unique_ptr<SurfaceBVH> surface;
+};
+
+/** Smallest distance from the vertices of `from` to the surface of `to`, `best` when not nearer. */
+static float surface_gap(const PartShape &from, const PartShape &to, float best)
+{
+  const float3 apart = math::max(math::max(from.lo - to.hi, to.lo - from.hi), float3(0.0f));
+  if (!to.surface || math::length(apart) >= best) {
+    return best;
+  }
+  const int stride = std::max(1, int((from.points.size() + GAP_SAMPLES - 1) / GAP_SAMPLES));
+  for (int i = 0; i < from.points.size(); i += stride) {
+    const SurfaceBVH::Nearest hit = to.surface->nearest(from.points[i], best);
+    if (hit.tri >= 0) {
+      best = std::min(best, hit.distance);
+    }
+  }
+  return best;
+}
+
+/**
+ * BFA - loose parts (#7373): a group of parts that touches nothing else hangs on the nearest part
+ * of the rig by surface distance (a hat on the head), not on the root. Ties go to the first of
+ * `candidates`.
+ */
+static int nearest_part(Span<int> group, Span<int> candidates, Span<PartShape> shapes)
+{
+  int nearest = candidates[0];
+  float best = 1e30f;
+  for (const int c : candidates) {
+    for (const int l : group) {
+      const float gap = surface_gap(
+          shapes[c], shapes[l], surface_gap(shapes[l], shapes[c], best));
+      if (gap < best) {
+        best = gap;
+        nearest = c;
+      }
+    }
+  }
+  return nearest;
+}
+
 void attach_parts(Span<int> comp,
                   const int root,
                   Span<float> vol,
@@ -1339,8 +1391,32 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
       index_pairs.append(int2(a, b));
     }
   }
-  const Vector<Vector<int>> comps = components(index_labels, index_pairs);
+  Vector<Vector<int>> comps = components(index_labels, index_pairs);
   const bool multi = comps.size() > 1;
+  /* BFA - loose parts (#7373): the group of the largest part is the trunk, the only one on the
+   * root; the others are hung from large to small. */
+  auto largest = [&](const Vector<int> &comp) {
+    float size = 0.0f;
+    for (const int l : comp) {
+      size = std::max(size, vol[l]);
+    }
+    return size;
+  };
+  std::stable_sort(comps.begin(), comps.end(), [&](const Vector<int> &a, const Vector<int> &b) {
+    return largest(a) > largest(b);
+  });
+  Vector<PartShape> shapes(multi ? nl : 0);
+  for (const int l : shapes.index_range()) {
+    shapes[l].points = pos[l];
+    for (const float3 &p : pos[l]) {
+      shapes[l].lo = math::min(shapes[l].lo, p);
+      shapes[l].hi = math::max(shapes[l].hi, p);
+    }
+    /* An empty subset would mean every triangle of the mesh. */
+    if (!shell_tris[l].is_empty()) {
+      shapes[l].surface = std::make_unique<SurfaceBVH>(mesh.positions, mesh.tris, shell_tris[l]);
+    }
+  }
   float zmin = std::numeric_limits<float>::max();
   for (const float3 &p : mesh.positions) {
     zmin = std::min(zmin, p.z);
@@ -1355,11 +1431,23 @@ AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &as, const
     rig.bones.append({float3(c.x, c.y, zmin), float3(c.x, c.y, zmin + r0), r0, -1, -1});
   }
   Vector<int> bone_of(nl, -1);
+  Vector<int> attached;
   for (const Vector<int> &comp : comps) {
     const int root = choose_group_root(comp, zlow, vol, adj, diag);
     Vector<int> order;
     Vector<int> parent_of(nl, -1);
     attach_parts(comp, root, vol, adj, order, parent_of);
+    if (!attached.is_empty()) {
+      /* Only the trunk and clearly larger parts: a pair of eyes must not hang on each other. */
+      Vector<int> candidates;
+      for (const int l : attached) {
+        if (comps[0].contains(l) || vol[l] > LARGER_PART * largest(comp)) {
+          candidates.append(l);
+        }
+      }
+      parent_of[root] = nearest_part(comp, candidates, shapes);
+    }
+    attached.extend(order);
     for (const int l : order) {
       const Span<float3> X = pos[l];
       const int p = parent_of[l];
