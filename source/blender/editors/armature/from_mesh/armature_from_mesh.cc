@@ -2052,11 +2052,13 @@ static std::string mirrored_bone_name(const std::string &name)
 
 /**
  * BFA - pieces and presets (#7373): with Rigid weights a vertex follows one bone, so a bone that
- * holds no vertex is not needed. Those bones are dissolved: their children go to the nearest bone
- * above that stays (a child whose parent changed is no longer connected to it). The root handle
- * stays, and so does a bone whose mirrored twin holds vertices, so the .L and .R pairs stay
- * complete. \a used has one flag per bone. Returns the old index of every bone mapped to its new
- * one (-1 for a dissolved bone); the list is as long as the old bone list.
+ * holds no vertex and has no bone below it that stays is not needed (an empty tip of a tail, a
+ * toe, an ear). Those bones are dissolved. A bone that holds nothing but carries bones that stay
+ * is kept: it is the joint they turn around (the hip of a leg whose upper part the body holds, the
+ * head above the face bones, a spine bone between two others). The root handle stays, and so does
+ * a bone whose mirrored twin stays, so the .L and .R pairs stay complete. \a used has one flag per
+ * bone. Returns the old index of every bone mapped to its new one (-1 for a dissolved bone); the
+ * list is as long as the old bone list.
  */
 static Vector<int> dissolve_unused_bones(Vector<BoneSpec> &bones, const Span<bool> used)
 {
@@ -2069,11 +2071,25 @@ static Vector<int> dissolve_unused_bones(Vector<BoneSpec> &bones, const Span<boo
   for (const int i : IndexRange(n)) {
     keep[i] = i == 0 || bones[i].no_deform || used[i];
   }
-  for (const int i : IndexRange(n)) {
-    if (!keep[i]) {
+  /* A kept bone keeps every bone above it, and a twin keeps its twin; repeated until nothing
+   * changes (each pass only adds bones, so it ends). */
+  for (bool changed = true; changed;) {
+    changed = false;
+    for (const int i : IndexRange(n)) {
+      if (!keep[i]) {
+        continue;
+      }
+      const int parent = bones[i].parent;
+      if (parent >= 0 && !keep[parent]) {
+        keep[parent] = true;
+        changed = true;
+      }
       const std::string twin = mirrored_bone_name(bones[i].name);
       const int *t = twin.empty() ? nullptr : index_of.lookup_ptr(twin);
-      keep[i] = t != nullptr && (used[*t] || bones[*t].no_deform);
+      if (t != nullptr && !keep[*t]) {
+        keep[*t] = true;
+        changed = true;
+      }
     }
   }
   Vector<int> remap(n, -1);
@@ -2088,15 +2104,9 @@ static Vector<int> dissolve_unused_bones(Vector<BoneSpec> &bones, const Span<boo
     if (!keep[i]) {
       continue;
     }
+    /* The parent of a kept bone is kept (see above), so the chain and its connections stay. */
     BoneSpec bone = std::move(bones[i]);
-    int parent = bone.parent;
-    while (parent >= 0 && !keep[parent]) {
-      parent = bones[parent].parent;
-    }
-    if (parent != bone.parent) {
-      bone.connect = false;
-    }
-    bone.parent = parent >= 0 ? remap[parent] : -1;
+    bone.parent = bone.parent >= 0 ? remap[bone.parent] : -1;
     kept.append(std::move(bone));
   }
   bones = std::move(kept);
