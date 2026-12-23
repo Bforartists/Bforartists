@@ -99,4 +99,13 @@ void shape_limb_joints(const PartsContext &ctx,
                        PieceBones &pb,
                        JointIds &joints);
 
+/**
+ * BFA - pieces and presets (#7373): after the part templates are fitted, every joint of a
+ * recognized hand, foot, knee or elbow must lie inside the mesh (ray parity against the merged
+ * analysis mesh, so a shoe shell counts as inside). A joint outside is pulled to the middle of the
+ * thickest stretch of mesh behind the surface point nearest to it. Mirrored twins stay mirrored.
+ * Returns the number of joints that were moved.
+ */
+int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, PieceBones &pb);
+
 }  // namespace blender::ed::armature::from_mesh
