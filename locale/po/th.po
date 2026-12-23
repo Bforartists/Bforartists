@@ -8368,3 +8368,51 @@ msgstr "โดยน้ำหนักอัตโนมัติ"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "ชนิดข้อมูล"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "เปลี่ยนชื่อและเคลื่อนที่"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "เลือกเครื่องหมาย"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "ขยาย/ยุบ"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "จัดช่องให้พอดีมุมมอง"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "กระโดด คัดลอก และวาง"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "เบคคีย์"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "จัดกลุ่มช่อง"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "ย้ายช่อง"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "เบคช่อง"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "ลบช่อง"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "โหมดการประมาณค่านอกช่วง"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "ล้าง"

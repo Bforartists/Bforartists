@@ -4068,3 +4068,51 @@ msgstr "Vis eller skjul editorområderne (værktøjslinje, sidepanel, kanaler)"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Data Type"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Omdøb og flyt"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Vælg markører"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Udvid/Fold sammen"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Indram kanaler"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Spring, kopiér og indsæt"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Bag nøgler"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Gruppér kanaler"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Flyt kanaler"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Bag kanaler"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Slet kanaler"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Ekstrapoleringstilstand"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Ryd op"

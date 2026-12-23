@@ -134422,3 +134422,51 @@ msgstr "ﮟﯾﺩ ﭦﺎﮐ ﺮﭘ ﮧﯾﻭﺍﺯ ﻮﮐ ءﺎﯿﺷﺍ ﺐﺨ�
 msgctxt "ID"
 msgid "Data Type"
 msgstr "ﻢﺴﻗ ﯽﮐ ﺎﭩﯾﮈ"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "ﮟﯾﺮﮐ ﻞﻘﺘﻨﻣ ﺭﻭﺍ ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﻡﺎﻧ"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "ﮟﯾﺮﮐ ﺐﺨﺘﻨﻣ ﺮﮐﺭﺎﻣ"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "ﮟﯿﭩﯿﻤﺳ/ﮟﯿﺋﻼ﻿ﯿﮭﭘ"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "ﮟﯾﺮﮐ ﻢﯾﺮﻓ ﻮﮐ ﺰﻠﻨﯿﭼ"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "ﮟﯾﺮﮐ ﮞﺎﭙﺴﭼ ﺭﻭﺍ ﯽﭘﺎﮐ ،ﮓﻧﻼ﻿ﮭﭼ"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "ﮟﯿﺋﺎﮑﭘ ﮞﺎﯿﺑﺎﭼ"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "ﮟﯾﺮﮐ ﭖﻭﺮﮔ ﻮﮐ ﺰﻠﻨﯿﭼ"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "ﮟﯾﺮﮐ ﻞﻘﺘﻨﻣ ﻮﮐ ﺰﻠﻨﯿﭼ"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "ﺎﻧﺎﮑﭘ ﺰﻠﻨﯿﭼ"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "ﮟﯾﺮﮐ ﻑﺬﺣ ﻮﮐ ﺰﻠﻨﯿﭼ"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "ﮈﻮﻣ ﻦﺸﯿﻟﻮﭘ ﺍﺮﭩﺴﮑﯾﺍ"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "ﯽﺋﺎﻔﺻ"

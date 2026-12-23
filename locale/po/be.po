@@ -389,3 +389,51 @@ msgstr "Тып"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Паказаць або схаваць вобласці рэдактара (панэль інструментаў, бакавая панэль, каналы)"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Перайменаваць і перамясціць"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Выбраць маркеры"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Разгарнуць/згарнуць"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Паказаць каналы"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Пераход, капіраванне і ўстаўка"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Запячы ключы"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Згрупаваць каналы"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Перамясціць каналы"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Запячы каналы"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Выдаліць каналы"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Рэжым экстрапаляцыі"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Ачыстка"

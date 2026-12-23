@@ -115317,3 +115317,51 @@ msgstr "筆刷筆尖繞其中心的基礎旋轉\n預設按鍵對應中的快速�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "模板紋理的旋轉\n預設按鍵對應中的快速鍵：Ctrl + 滑鼠右鍵拖曳\n遮罩紋理在預設按鍵對應中的快速鍵：Ctrl + Alt + 滑鼠右鍵拖曳"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "重新命名與移動"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "選取標記"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "展開/收起"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "聚焦頻道"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "跳轉、複製與貼上"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "烘焙鍵"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "群組化頻道"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "移動頻道"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "烘焙通道"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "刪除頻道"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "外推模式"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "清理"

@@ -185904,3 +185904,51 @@ msgstr "ブラシ先端の中心を軸にした基本の回転\nデフォルト�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "ステンシルテクスチャーの回転\nデフォルトキーマップのショートカット: Ctrl + 右ボタンドラッグ\nマスクテクスチャーのデフォルトキーマップのショートカット: Ctrl + Alt + 右ボタンドラッグ"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "名前の変更と移動"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "マーカーを選択"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "展開/折りたたみ"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "チャンネルをフレームイン"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "ジャンプ、コピー、貼り付け"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "キーをベイク"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "チャンネルをグループ化"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "チャンネルを移動"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "チャンネルをベイク"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "チャンネルを削除"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "外挿モード"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "クリーンアップ"

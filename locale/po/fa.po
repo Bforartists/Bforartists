@@ -168641,3 +168641,51 @@ msgstr "ﺦﭘ ﺩﺎﺠﯾﺍ ﯼﺍﺮﺑ ﻩﺪﺷ‌ﺏﺎﺨﺘﻧﺍ ﺩ�
 msgctxt "ID"
 msgid "Data Type"
 msgstr "ﻩﺩﺍﺩ ﻉﻮﻧ"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "ﯽﯾﺎﺟ‌ﻪﺑﺎﺟ ﻭ ﻡﺎﻧ ﺮﯿﯿﻐﺗ"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "ﺎﻫﺮﮕﻧﺎﺸﻧ ﺏﺎﺨﺘﻧﺍ"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "ﻊﻤﺟ/ﻂﺴﺑ"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "ﺎﻫ‌ﻝﺎﻧﺎﮐ ﯼﺪﻨﺑ‌ﺏﺎﻗ"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "ﻥﺪﻧﺎﺒﺴﭼ ﻭ ﯽﭙﮐ ،ﻦﺘﻓﺭ"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "ﺎﻫﺪﯿﻠﮐ ﺖﺨﭘ"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "ﺎﻫ‌ﻝﺎﻧﺎﮐ ﯼﺪﻨﺑ‌ﻩﻭﺮﮔ"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "ﺎﻫ‌ﻝﺎﻧﺎﮐ ﻝﺎﻘﺘﻧﺍ"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "ﺎﻫ‌ﻝﺎﻧﺎﮐ ﺖﺨﭘ"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "ﺎﻫ‌ﻝﺎﻧﺎﮐ ﻑﺬﺣ"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "ﯽﺑﺎﯾ‌ﻥﻭﺮﺑ ﺖﻟﺎﺣ"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "ﯼﺯﺎﺳ‌ﮎﺎﭘ"

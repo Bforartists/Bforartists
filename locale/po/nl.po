@@ -12691,3 +12691,51 @@ msgstr "Prik"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Data Type"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Hernoemen en Verplaatsen"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Selecteer Markeringen"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Uitklappen/Inklappen"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Kanalen in Beeld"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Springen, Kopiëren en Plakken"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Keys Bakken"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Groepeer Kanalen"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Verplaats Kanalen"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Bak Kanalen"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Verwijder Kanalen"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Extrapolatiemodus"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Opschonen"

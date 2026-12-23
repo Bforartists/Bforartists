@@ -168419,3 +168419,51 @@ msgstr "브러시 팁의 중심을 기준으로 한 기본 회전\n기본 키맵
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "스텐실 텍스처의 회전\n기본 키맵 단축키: Ctrl + 마우스 오른쪽 버튼 드래그\n마스크 텍스처 기본 키맵 단축키: Ctrl + Alt + 마우스 오른쪽 버튼 드래그"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "이름 변경 및 이동"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "마커 선택"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "확장/축소"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "채널을 프레임에 맞춤"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "점프, 복사 및 붙여 넣기"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "키 베이크"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "채널 그룹"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "채널 이동"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "채널 베이크"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "채널 삭제"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "외삽법 모드"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "정리"

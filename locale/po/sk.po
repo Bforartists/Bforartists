@@ -170063,3 +170063,51 @@ msgstr "Oreže vybrané položky pod uhlom pre vytvorenie skosenia alebo zaoblen
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Typ údajov"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Premenovať a presunúť"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Vybrať značky"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Rozvinúť/Zvinúť"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Zarámovať kanály"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Skok, kopírovanie a prilepenie"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Zapiecť kľúče"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Zoskupiť kanály"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Presunúť kanály"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Zapiecť kanály"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Odstrániť kanály"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Režim extrapolácie"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Zmazať"

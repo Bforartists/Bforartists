@@ -3500,6 +3500,40 @@ static bool panel_add_check(const bContext *C,
   return true;
 }
 
+/* BFA - Tool Shelf panels of the Dope Sheet (#7189): put the panels of a list that shows all tabs
+ * at once in the order of the tabs. #Panel.sortorder alone does not give that: every tab numbers
+ * its panels on its own, so the tabs would follow in the order they were opened first, or mix
+ * after a panel was dragged. The order inside a tab is kept.
+ * Not for regions with instanced panels (modifier stacks), their block names use the sort order. */
+static void region_panels_sort_by_category(ARegion *region, LinkNode *panel_types_stack)
+{
+  Vector<StringRefNull> categories;
+  for (LinkNode *pt_link = panel_types_stack; pt_link; pt_link = pt_link->next) {
+    const PanelType *pt = static_cast<const PanelType *>(pt_link->link);
+    categories.append_non_duplicates(pt->category);
+  }
+
+  Vector<Panel *> panels;
+  for (Panel &panel : region->panels) {
+    if (panel.flag & PNL_SELECT) {
+      /* The panel is held by the mouse and the drag sets the order. On release the flag is
+       * cleared and the panel slides to its place, by then the order of the tabs is back. */
+      return;
+    }
+    if (panel.type != nullptr) {
+      panels.append(&panel);
+    }
+  }
+  std::stable_sort(panels.begin(), panels.end(), [&](const Panel *a, const Panel *b) {
+    const int category_a = categories.first_index_of_try(a->type->category);
+    const int category_b = categories.first_index_of_try(b->type->category);
+    return (category_a != category_b) ? category_a < category_b : a->sortorder < b->sortorder;
+  });
+  for (const int i : panels.index_range()) {
+    panels[i]->sortorder = i;
+  }
+}
+
 static const char *region_panels_collect_categories(ARegion *region,
                                                     LinkNode *panel_types_stack,
                                                     bool *use_categories)
@@ -3635,6 +3669,21 @@ void ED_region_panels_layout_ex(const bContext *C,
       use_category_tabs = false;
     }
   }
+  /* BFA - Tool Shelf panels of the Dope Sheet (#7189): with the Toolbar Tabs switched off, only
+   * the panels of the tab that was active last were shown, with no way to reach the others. The
+   * other editors show their tool list then; the Dope Sheet has none, so show the panels of all
+   * tabs in one list. The collected tabs are dropped again, so that tools which ask whether the
+   * region has tabs (collapse all other panels) see the whole list. The active tab is stored in
+   * the region and comes back when the tabs are switched on. Animation editors that get panels
+   * later join here. */
+  const bool show_all_categories = use_categories &&
+                                   (region->flag & RGN_FLAG_HIDE_CATEGORY_TABS) &&
+                                   region->regiontype == RGN_TYPE_TOOLS && area &&
+                                   area->spacetype == SPACE_ACTION;
+  if (show_all_categories) {
+    ui::panel_category_clear_all(region);
+    use_categories = false;
+  }
   if (use_category_tabs && !(region->flag & RGN_FLAG_HIDE_CATEGORY_TABS)) {
     margin_x = category_tabs_width;
   }
@@ -3716,6 +3765,11 @@ void ED_region_panels_layout_ex(const bContext *C,
                     search_filter,
                     op_context);
     }
+  }
+
+  /* BFA - one list for all tabs: keep the panels in the order of the tabs (#7189). */
+  if (show_all_categories) {
+    region_panels_sort_by_category(region, panel_types_stack);
   }
 
   /* align panels and return size */

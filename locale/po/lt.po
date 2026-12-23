@@ -4821,3 +4821,51 @@ msgstr "Mazgų grupė yra naudojama kaip geometrijos keitiklis"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Duomenų tipas"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Pervadinti ir perkelti"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Pasirinkti žymeklius"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Išskleisti/Suskleisti"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Įrėminti kanalus"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Šokti, kopijuoti ir įklijuoti"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Iškepti raktus"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Grupuoti kanalus"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Perkelti kanalus"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Iškepti kanalus"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Ištrinti kanalus"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Ekstrapoliacijos veiksena"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Išvalyti"

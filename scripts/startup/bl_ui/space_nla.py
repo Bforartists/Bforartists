@@ -305,6 +305,7 @@ class NLA_MT_marker(Menu):
         marker_menu_generic(layout, context)
 
 
+# BFA - Also shown as Tool Shelf panels of the Dope Sheet, update space_dopesheet_tabs.py with it (#7189).
 class NLA_MT_marker_select(Menu):
     bl_label = "Select"
 

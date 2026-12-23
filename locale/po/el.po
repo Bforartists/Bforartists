@@ -2671,3 +2671,51 @@ msgstr "Εμφάνιση ή απόκρυψη των περιοχών του επ
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Τύπος Δεδομένων"
+
+# BFA - machine translated, please review
+msgid "Rename and Move"
+msgstr "Μετονομασία και μετακίνηση"
+
+# BFA - machine translated, please review
+msgid "Select Markers"
+msgstr "Επιλογή δεικτών"
+
+# BFA - machine translated, please review
+msgid "Expand/Collapse"
+msgstr "Ανάπτυξη/Σύμπτυξη"
+
+# BFA - machine translated, please review
+msgid "Frame Channels"
+msgstr "Καδράρισμα καναλιών"
+
+# BFA - machine translated, please review
+msgid "Jump, Copy and Paste"
+msgstr "Μετάβαση, αντιγραφή και επικόλληση"
+
+# BFA - machine translated, please review
+msgid "Bake Keys"
+msgstr "Ψήσιμο κλειδιών"
+
+# BFA - machine translated, please review
+msgid "Group Channels"
+msgstr "Ομαδοποίηση καναλιών"
+
+# BFA - machine translated, please review
+msgid "Move Channels"
+msgstr "Μετακίνηση καναλιών"
+
+# BFA - machine translated, please review
+msgid "Bake Channels"
+msgstr "Ψήσιμο καναλιών"
+
+# BFA - machine translated, please review
+msgid "Delete Channels"
+msgstr "Διαγραφή καναλιών"
+
+# BFA - machine translated, please review
+msgid "Extrapolation Mode"
+msgstr "Λειτουργία παρεκβολής"
+
+# BFA - machine translated, please review
+msgid "Clean"
+msgstr "Καθαρισμός"
