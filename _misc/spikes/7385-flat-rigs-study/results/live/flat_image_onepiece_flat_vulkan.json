@@ -1,0 +1,112 @@
+{
+ "tag": "flat_image_onepiece_flat",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged from the shelf",
+   "ok": true,
+   "id": "parts.blend\\Object\\Part Arm"
+  },
+  {
+   "name": "the elbow handle moved in the plane",
+   "ok": true,
+   "moved_mm": 114.7,
+   "depth_change_mm": 0.001
+  },
+  {
+   "name": "Build pressed in the adjust header",
+   "ok": true,
+   "x": 596.5
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 2.95100998878479
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Part Arm": 0
+ },
+ "mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "flat",
+  "text": "flat pieces, one piece: please check",
+  "target": "arm.L",
+  "targets": [
+   "arm.L"
+  ],
+  "joints": {
+   "shoulder": [
+    0.209,
+    -0.03,
+    1.431
+   ],
+   "elbow": [
+    0.377,
+    -0.03,
+    1.17
+   ],
+   "wrist": [
+    0.5,
+    -0.03,
+    0.943
+   ],
+   "hand_tip": [
+    0.568,
+    -0.03,
+    0.808
+   ]
+  },
+  "highlighted": [
+   "arm.L",
+   "head",
+   "torso"
+  ],
+  "draw_log": [
+   [
+    "arm.L",
+    0,
+    7
+   ]
+  ]
+ },
+ "released": {
+  "adjust_open": true,
+  "kind": "drop",
+  "text": "flat pieces, one piece: please check",
+  "targets": [
+   "arm.L"
+  ],
+  "parent_option": true,
+  "skin_option": false,
+  "skin": {
+   "offered": false,
+   "default": false,
+   "warning": null,
+   "reasons": [
+    "flat target"
+   ]
+  }
+ },
+ "built": {
+  "rig": "Arm Rig",
+  "bones": 14,
+  "parents": {},
+  "layer_parents": {},
+  "modifiers": {
+   "arm.L": [
+    "ARMATURE"
+   ]
+  }
+ },
+ "elapsed_s": 39.2,
+ "all_ok": true
+}

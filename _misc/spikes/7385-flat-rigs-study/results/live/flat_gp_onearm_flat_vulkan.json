@@ -1,0 +1,110 @@
+{
+ "tag": "flat_gp_onearm_flat",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged from the shelf",
+   "ok": true,
+   "id": "parts.blend\\Object\\Part Arm"
+  },
+  {
+   "name": "the elbow handle moved in the plane",
+   "ok": true,
+   "moved_mm": 114.3,
+   "depth_change_mm": 0.002
+  },
+  {
+   "name": "Build pressed in the adjust header",
+   "ok": true,
+   "x": 596.5
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.9247121810913086
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Part Arm": 0
+ },
+ "mid_drag": {
+  "kind": "ok",
+  "reason": "",
+  "guess": "flat",
+  "text": "flat drawing, 3 pieces: please check",
+  "target": "Character GP",
+  "targets": [
+   "Character GP"
+  ],
+  "joints": {
+   "shoulder": [
+    0.211,
+    -0.03,
+    1.429
+   ],
+   "elbow": [
+    0.381,
+    -0.03,
+    1.181
+   ],
+   "wrist": [
+    0.52,
+    -0.03,
+    0.94
+   ],
+   "hand_tip": [
+    0.605,
+    -0.03,
+    0.795
+   ]
+  },
+  "highlighted": [
+   "Character GP"
+  ],
+  "draw_log": [
+   [
+    "Character GP",
+    0,
+    7
+   ]
+  ]
+ },
+ "released": {
+  "adjust_open": true,
+  "kind": "drop",
+  "text": "flat drawing, 3 pieces: please check",
+  "targets": [
+   "Character GP"
+  ],
+  "parent_option": true,
+  "skin_option": false,
+  "skin": {
+   "offered": false,
+   "default": false,
+   "warning": null,
+   "reasons": [
+    "flat target"
+   ]
+  }
+ },
+ "built": {
+  "rig": "Arm Rig",
+  "bones": 14,
+  "parents": {},
+  "layer_parents": {},
+  "modifiers": {
+   "Character GP": [
+    "GREASE_PENCIL_ARMATURE"
+   ]
+  }
+ },
+ "elapsed_s": 39.7,
+ "all_ok": true
+}

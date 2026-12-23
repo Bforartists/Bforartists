@@ -1,0 +1,65 @@
+{
+ "tag": "flat_image_today",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged from the shelf",
+   "ok": true,
+   "id": "parts.blend\\Object\\Part Spine"
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 2.95100998878479
+  }
+ },
+ "drag_wiggles": [
+  40,
+  1,
+  1,
+  40,
+  40,
+  40,
+  40,
+  40
+ ],
+ "mid_drag": {
+  "kind": "outside",
+  "reason": null,
+  "guess": null,
+  "text": null,
+  "target": null,
+  "targets": null,
+  "joints": {},
+  "highlighted": [
+   "foot.L",
+   "foot.R",
+   "forearm.L",
+   "forearm.R",
+   "hand.L",
+   "hand.R",
+   "head",
+   "shin.L",
+   "shin.R",
+   "thigh.L",
+   "thigh.R",
+   "torso",
+   "upper_arm.L",
+   "upper_arm.R"
+  ],
+  "draw_log": [
+   [
+    "upper_arm.L",
+    0,
+    3
+   ]
+  ]
+ },
+ "error": "Traceback (most recent call last):\n  File \"<work>\\flat_rigs_study\\tests\\live_lib.py\", line 127, in tick\n    r = next(gen)\n  File \"<work>\\flat_rigs_study\\tests\\live_flat.py\", line 61, in test\n    yield from L.release_and_wait()\n  File \"<work>\\flat_rigs_study\\tests\\live_lib.py\", line 456, in release_and_wait\n    send('LEFTMOUSE', 'RELEASE', *CUR[0])\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Value after * must be an iterable, not NoneType\n",
+ "elapsed_s": 75.2,
+ "all_ok": false
+}

@@ -1,0 +1,176 @@
+# Not included
+
+Left out of the published record, and why.
+
+- The trial add-on as a whole: `trial_code/` holds the new module `flat.py` and one diff of the other changed files against the add-on of #7324. The reviewer's patch is `review/code_patch_review.diff`.
+- The reviewer's copies of older tests and of the patched add-on.
+
+- brief or backup: 1 item(s)
+  - `BRIEF_FLAT.md`
+- dir __pycache__: 7 item(s)
+  - `review/hard/__pycache__`
+  - `review/reg3d/tests/__pycache__`
+  - `review/repro/tests/__pycache__`
+  - `review/repro_base/bfa_rigging/__pycache__`
+  - `review/repro_base/tests/__pycache__`
+  - `review/repro_mix/tests/__pycache__`
+  - `review/repro_patched/tests/__pycache__`
+- dir blend: 6 item(s)
+  - `blend`
+  - `review/hard/blend`
+  - `review/reg3d/blend`
+  - `review/repro/blend`
+  - `review/repro_base/blend`
+  - `review/repro_mix/blend`
+- dir logs: 6 item(s)
+  - `logs`
+  - `review/logs`
+  - `review/repro/logs`
+  - `review/repro_base/logs`
+  - `review/repro_mix/logs`
+  - `review/repro_patched/logs`
+- dir session: 1 item(s)
+  - `session`
+- dir tmp: 3 item(s)
+  - `tmp`
+  - `review/tmp`
+  - `review/reg3d/tmp`
+- dir userres: 1 item(s)
+  - `review/userres`
+- dir userres_head: 1 item(s)
+  - `userres_head`
+- dir userres_live: 1 item(s)
+  - `userres_live`
+- dir userres_live_opengl: 1 item(s)
+  - `review/userres_live_opengl`
+- dir userres_live_vulkan: 1 item(s)
+  - `review/userres_live_vulkan`
+- dir userres_plain: 1 item(s)
+  - `userres_plain`
+- dir userres_user_opengl: 1 item(s)
+  - `userres_user_opengl`
+- ext .blend: 103 item(s)
+  - `baseline/bfa_rigging/parts.blend`
+  - `bfa_rigging/parts.blend`
+  - `results/hose_dropped_gp.blend`
+  - `results/hose_dropped_mesh.blend`
+  - `results/posed_gp_layer_parent.blend`
+  - `results/posed_gp_onearm.blend`
+  - `results/posed_gp_onepiece.blend`
+  - `results/posed_gp_weights_per_layer.blend`
+  - `results/posed_image.blend`
+  - `results/posed_image_onepiece.blend`
+  - `results/posed_mesh.blend`
+  - `results/posed_mesh_onepiece.blend`
+  - `review/code_patched/bfa_rigging/parts.blend`
+  - `review/posed/alpha_soft.blend`
+  - `review/posed/backdrop.blend`
+  - `review/posed/base.blend`
+  - `review/posed/gp_base.blend`
+  - `review/posed/gp_closed_nofill.blend`
+  - `review/posed/gp_cross.blend`
+  - `review/posed/gp_details.blend`
+  - `review/posed/gp_frames.blend`
+  - `review/posed/gp_hard.blend`
+  - `review/posed/gp_layer_move.blend`
+  - `review/posed/gp_lines_fills.blend`
+  - `review/posed/gp_weighted.blend`
+  - `review/posed/ground_xy.blend`
+  - `review/posed/irregular.blend`
+  - `review/posed/overlap_barely.blend`
+  - `review/posed/pivot_both.blend`
+  - `review/posed/plane_empties.blend`
+  - `review/posed/plane_rotated.blend`
+  - `review/posed/plane_scaled.blend`
+  - `review/posed/rigged.blend`
+  - `review/posed/side_yz.blend`
+  - `review/posed/size_017.blend`
+  - `review/posed/size_17.blend`
+  - `review/posed/size_170.blend`
+  - `review/posed/sleeve.blend`
+  - `review/posed/square.blend`
+  - `review/posed/stout.blend`
+- ext .blend1: 10 item(s)
+  - `results/hose_dropped_gp.blend1`
+  - `results/hose_dropped_mesh.blend1`
+  - `results/posed_gp_layer_parent.blend1`
+  - `results/posed_gp_onearm.blend1`
+  - `results/posed_gp_onepiece.blend1`
+  - `results/posed_gp_weights_per_layer.blend1`
+  - `results/posed_image.blend1`
+  - `results/posed_image_onepiece.blend1`
+  - `results/posed_mesh.blend1`
+  - `results/posed_mesh_onepiece.blend1`
+- ext .patch: 1 item(s)
+  - `review/code_patch/review.patch`
+- ext .png: 292 item(s)
+  - `baseline/bfa_rigging/part_arm_preview.png`
+  - `baseline/bfa_rigging/part_leg_preview.png`
+  - `baseline/bfa_rigging/part_spine_preview.png`
+  - `bfa_rigging/part_arm_preview.png`
+  - `bfa_rigging/part_leg_preview.png`
+  - `bfa_rigging/part_spine_preview.png`
+  - `review/code_patched/bfa_rigging/part_arm_preview.png`
+  - `review/code_patched/bfa_rigging/part_leg_preview.png`
+  - `review/code_patched/bfa_rigging/part_spine_preview.png`
+  - `review/reg3d/bfa_rigging/part_arm_preview.png`
+  - `review/reg3d/bfa_rigging/part_leg_preview.png`
+  - `review/reg3d/bfa_rigging/part_spine_preview.png`
+  - `review/repro/bfa_rigging/part_arm_preview.png`
+  - `review/repro/bfa_rigging/part_leg_preview.png`
+  - `review/repro/bfa_rigging/part_spine_preview.png`
+  - `review/repro_base/bfa_rigging/part_arm_preview.png`
+  - `review/repro_base/bfa_rigging/part_leg_preview.png`
+  - `review/repro_base/bfa_rigging/part_spine_preview.png`
+  - `review/repro_mix/bfa_rigging/part_arm_preview.png`
+  - `review/repro_mix/bfa_rigging/part_leg_preview.png`
+  - `review/repro_mix/bfa_rigging/part_spine_preview.png`
+  - `review/repro_patched/bfa_rigging/part_arm_preview.png`
+  - `review/repro_patched/bfa_rigging/part_leg_preview.png`
+  - `review/repro_patched/bfa_rigging/part_spine_preview.png`
+  - `review/screens/live/patched_gp_details_opengl_00_ready.png`
+  - `review/screens/live/patched_gp_details_opengl_01_mid_drag.png`
+  - `review/screens/live/patched_gp_details_opengl_02_released.png`
+  - `review/screens/live/patched_gp_details_opengl_03_built.png`
+  - `review/screens/live/patched_gp_details_opengl_04_undone.png`
+  - `review/screens/live/patched_gp_details_opengl_05_posed.png`
+  - `review/screens/live/patched_gp_details_opengl_build_apply_search.png`
+  - `review/screens/live/patched_gp_hard_opengl_00_ready.png`
+  - `review/screens/live/patched_gp_hard_opengl_01_mid_drag.png`
+  - `review/screens/live/patched_gp_hard_opengl_02_released.png`
+  - `review/screens/live/patched_gp_hard_opengl_03_built.png`
+  - `review/screens/live/patched_gp_hard_opengl_04_undone.png`
+  - `review/screens/live/patched_gp_hard_opengl_05_posed.png`
+  - `review/screens/live/patched_gp_hard_opengl_build_apply_search.png`
+  - `review/screens/live/patched_gp_hard_vulkan_00_ready.png`
+  - `review/screens/live/patched_gp_hard_vulkan_01_mid_drag.png`
+- json over 60 KB: 27 item(s)
+  - `results/c_finder.json`
+  - `results/posed_image_onepiece.json`
+  - `review/posed/gp_details.json`
+  - `review/posed/gp_hard.json`
+  - `review/posed/gp_lines_fills.json`
+  - `review/posed_patched/gp_details.json`
+  - `review/posed_patched/gp_hard.json`
+  - `review/posed_patched/gp_lines_fills.json`
+  - `review/reg3d/results/m1_female_ortho.json`
+  - `review/reg3d/results/m1_female_persp.json`
+  - `review/reg3d/results/m1_heavy_ortho.json`
+  - `review/reg3d/results/m1_heavy_persp.json`
+  - `review/reg3d/results/m1_light_ortho.json`
+  - `review/reg3d/results/m1_light_persp.json`
+  - `review/reg3d/results/m1_male_ortho.json`
+  - `review/reg3d/results/m1_male_persp.json`
+  - `review/repro/results/c_finder.json`
+  - `review/repro/results/posed_image_onepiece.json`
+  - `review/repro_mix/results/c_finder.json`
+  - `review/repro_mix/results/posed_image_onepiece.json`
+  - `review/repro_patched/results/c_finder.json`
+  - `review/repro_patched/results/posed_image_onepiece.json`
+  - `review/results/ab3d_before.json`
+  - `review/results/ab3d_patched.json`
+  - `review/results/ab3d_trial.json`
+  - `review/results/hard_finder.json`
+  - `review/results/hard_finder_patched.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB, no builder briefs. The built `.blend` files are reproduced by the scripts.

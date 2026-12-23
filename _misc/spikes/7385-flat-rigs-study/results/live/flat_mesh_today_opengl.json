@@ -1,0 +1,81 @@
+{
+ "tag": "flat_mesh_today",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the Arm tile was dragged from the shelf",
+   "ok": true,
+   "id": "parts.blend\\Object\\Part Arm"
+  },
+  {
+   "name": "Build pressed in the adjust header",
+   "ok": true,
+   "x": 660.5
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.9131693840026855
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Part Arm": 0
+ },
+ "mid_drag": {
+  "kind": "doubtful",
+  "reason": "no limb here: the surface under the cursor is open or thicker than a limb",
+  "guess": null,
+  "text": null,
+  "target": "upper_arm.L",
+  "targets": null,
+  "joints": {},
+  "highlighted": [
+   "foot.L",
+   "foot.R",
+   "forearm.L",
+   "forearm.R",
+   "hand.L",
+   "hand.R",
+   "head",
+   "shin.L",
+   "shin.R",
+   "thigh.L",
+   "thigh.R",
+   "torso",
+   "upper_arm.L",
+   "upper_arm.R"
+  ],
+  "draw_log": [
+   [
+    "upper_arm.L",
+    0,
+    3
+   ]
+  ]
+ },
+ "released": {
+  "adjust_open": true,
+  "kind": "drop",
+  "text": "nothing found under the cursor: the part's default shape, please place it",
+  "targets": [],
+  "parent_option": false,
+  "skin_option": false,
+  "skin": {}
+ },
+ "built": {
+  "rig": "Arm Rig",
+  "bones": 14,
+  "parents": {},
+  "layer_parents": {},
+  "modifiers": {}
+ },
+ "elapsed_s": 36.3,
+ "all_ok": true
+}

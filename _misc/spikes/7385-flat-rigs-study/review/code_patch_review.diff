@@ -1,0 +1,327 @@
+diff -r -x __pycache__ -u repro/bfa_rigging/adjust.py code_patched/bfa_rigging/adjust.py
+--- repro/bfa_rigging/adjust.py	2026-12-23 13:44:59.883018500 -0500
++++ code_patched/bfa_rigging/adjust.py	2026-12-23 14:00:26.772455400 -0500
+@@ -840,7 +840,8 @@
+         opts = dict(skin=skin, skin_foreign_ok=bool(skin and skin_info.get("warning")), parent_objects=objs, moved=sorted(part["moved"]), flip_bend=bool(part.get("flip_bend")))
+         if st.get("flat"):          # BFA - flat rigs study
+             st["tube"]["obj"], st["tube"]["objs"] = None, []
+-            opts.update(skin=False, parent_objects=[], flat_pieces=st["flat"]["pieces"] if wm.bfa_rig_adj_parent else [])
++            opts.update(skin=False, parent_objects=[], flat_pieces=st["flat"]["pieces"] if wm.bfa_rig_adj_parent else [],
++                        flat_skip=[n for n, on in ADJ["objs"].items() if not on])          # BFA - review: a piece clicked off was attached all the same
+         rep = drop.build_from_state(context, st, defn, opts=opts)
+         text = "Built %s: %d bones%s%s" % (rep["part_collection"], len(rep["bones"]), ", skinned" if (rep.get("bind") or rep.get("bind_extra")) else ", bones only",
+                                          (", %d objects parented in %d sub-trees" % (len(rep["parented"]["assigned"]), len(rep["parented"]["units"]))) if rep.get("parented") else "")
+diff -r -x __pycache__ -u repro/bfa_rigging/drop.py code_patched/bfa_rigging/drop.py
+--- repro/bfa_rigging/drop.py	2026-12-23 13:44:59.880514500 -0500
++++ code_patched/bfa_rigging/drop.py	2026-12-23 14:03:40.086573600 -0500
+@@ -755,7 +755,7 @@
+     _highlights[name] = dict(lines=np.zeros((0, 3), np.float32), tris=tris, sig=(_hl_serial[0], len(tris)), fill=colour)
+ 
+ 
+-def _flat_state(depsgraph, scene, variant, fs, sockets, origin, direction, hits, allowed):
++def _flat_state(depsgraph, scene, variant, fs, sockets, origin, direction, hits, allowed, flip=False):
+     from . import flat
+     g = flat.guess_for(depsgraph, scene, variant, fs, limb.is_leg(variant), tube.SPECS[variant]["landmarks"], origin, direction, hits=hits, allowed=allowed)
+     if g is None:
+@@ -766,6 +766,9 @@
+         return dict(kind="doubtful", tube=t, sockets=sockets, socket_index=None, reason=g["reason"], variant=variant, ray=(Vector(origin), Vector(direction)), target=g["obj"],
+                     targets=[g["obj"]], attach=None, needs_adjust=False)
+     g["targets"] = [bpy.data.objects[n] for n in g["flat"]["fill"]]
++    if flip:          # BFA - review: F did nothing on a flat target; the pieces turn round with the joints
++        g = flip_guess(g)
++        g["flat"] = dict(g["flat"], pieces=g["flat"]["pieces"][::-1])
+     for n, tris in g["flat"]["fill"].items():
+         _flat_fill(n, tris, flat.COL_CHAIN)
+     st = _state_from_guess(g, variant, sockets, origin, direction, None)
+@@ -791,7 +794,7 @@
+     socket_under = fs["kind"] != "trunk" and nearest_socket(origin, direction, sockets, SOCKET_RADIUS, None) is not None
+     # BFA - flat rigs study: a flat piece (picture, cut mesh, Grease Pencil stroke) under the cursor is read as what is visible, before the 3D guesses, which need thickness
+     if not socket_under and fs["kind"] == "limb" and variant in tube.SPECS:
+-        st = _flat_state(depsgraph, scene, variant, fs, sockets, o, d, hits, allowed)
++        st = _flat_state(depsgraph, scene, variant, fs, sockets, o, d, hits, allowed, flip)
+         if st is not None:
+             return st
+     # 2. the object tree
+@@ -1090,13 +1093,17 @@
+         rep["parented"] = plan
+     if opts.get("flat_pieces"):          # BFA - flat rigs study: pieces to the bone of their own segment, strokes by layer parent or weights
+         from . import flat
+-        rep["flat_attach"] = flat.attach(out, rep["deform_bones"], [p for _n, p, _s in t["joints"]], opts["flat_pieces"])
++        # BFA - review: what Remove Last Part gives back: the old parent of every piece (an empty, a bone of the artist's own rig)
++        flat_before = [(n_, bpy.data.objects[n_].parent, bpy.data.objects[n_].parent_type, bpy.data.objects[n_].parent_bone, bpy.data.objects[n_].matrix_parent_inverse.copy(), bpy.data.objects[n_].matrix_basis.copy())
++                       for n_, k_ in opts["flat_pieces"] if k_ is None]
++        rep["flat_attach"] = flat.attach(out, rep["deform_bones"], [p for _n, p, _s in t["joints"]], opts["flat_pieces"], opts.get("flat_skip", ()))
+         context.view_layer.objects.active = out
+     LAST_BUILT.clear()
+     LAST_BUILT.update(dict(armature=rep["armature"], new_armature=rep["new_armature"], bones=rep["bones"], collection=rep["part_collection"],
+                            mesh=body.name if body is not None else None, deform_bones=rep["deform_bones"], weights_before=weights_before,
+                            new_objects=sorted(set(o.name for o in bpy.data.objects) - before), parent_before=parent_before, reparented=rep.get("reparented", []),
+-                           parented=parented, guess=(state.get("guess") or {}).get("kind"), extra_meshes=extras))
++                           parented=parented, guess=(state.get("guess") or {}).get("kind"), extra_meshes=extras,
++                           flat_before=flat_before if opts.get("flat_pieces") else []))
+     for o in context.view_layer.objects:
+         o.select_set(False)
+     out.select_set(True)
+@@ -1161,7 +1168,19 @@
+         return "nothing to remove"
+     for rec_ in reversed(L.get("parented", [])):          # BFA #7288: the pieces get their old parents (and places) back first
+         attach.restore_parent(rec_)
++    for n_, par_, type_, bone_, inv_, basis_ in L.get("flat_before", []):          # BFA - review
++        o_ = bpy.data.objects.get(n_)
++        if o_ is not None and o_.parent is not None and o_.parent.name == L["armature"]:
++            o_.parent, o_.parent_type, o_.parent_bone = par_, (type_ if par_ is not None else 'OBJECT'), bone_
++            o_.matrix_parent_inverse = inv_
++            o_.matrix_basis = basis_
+     rig = bpy.data.objects.get(L["armature"])
++    if rig is not None:
++        for o_ in bpy.data.objects:
++            for m_ in [m_ for m_ in o_.modifiers if m_.name.startswith("Rig kit (flat)") and m_.object == rig]:
++                o_.modifiers.remove(m_)
++                for g_ in [g_ for g_ in o_.vertex_groups if g_.name in L["deform_bones"]]:
++                    o_.vertex_groups.remove(g_)
+     for ex in L.get("extra_meshes", []):          # BFA #7288: every mesh of a group that was skinned to the part gets its modifier, groups and parent back
+         o = bpy.data.objects.get(ex["name"])
+         if o is None:
+diff -r -x __pycache__ -u repro/bfa_rigging/flat.py code_patched/bfa_rigging/flat.py
+--- repro/bfa_rigging/flat.py	2026-12-23 13:44:59.906778200 -0500
++++ code_patched/bfa_rigging/flat.py	2026-12-23 14:03:40.086573600 -0500
+@@ -16,6 +16,8 @@
+ 
+ CELL_MIN = 0.0025          # metres per grid cell
+ CELLS_MAX = 900            # cells along the longest side of one piece
++CELLS_TYPICAL = 90         # BFA - review: at least this many cells along the middle-sized piece, else a character of 5 to 20 cm is a few cells wide
++SPECK = 0.05               # BFA - review: separate islands of a picture smaller than this share of its largest one are stray pixels, not the drawing
+ ALPHA = 0.5                # a pixel counts as visible above this alpha
+ FLAT_REL = 0.005           # an object is flat when it is thinner than this share of its length (or 2 mm)
+ BODY_WIDTH = 1.7           # a neighbour this many times wider than the limb piece is the body, not the next segment
+@@ -112,12 +114,51 @@
+         if not fr:
+             continue
+         dr = max(fr, key=lambda f: f.frame_number).drawing
+-        ML = np.array(obj.matrix_world @ layer.matrix_local)
++        # BFA - review: a layer that hangs from an object or a bone is drawn there, not at its own local matrix
++        MW = obj.matrix_world
++        if layer.parent is not None:
++            par = layer.parent.evaluated_get(dg)
++            MW = (par.matrix_world @ par.pose.bones[layer.parent_bone].matrix if layer.parent_bone and par.pose else par.matrix_world) @ layer.matrix_parent_inverse
++        ML = np.array(MW @ layer.matrix_local)
+         for i, s in enumerate(dr.strokes):
+             P = np.array([tuple(p.position) for p in s.points])
+             if len(P) < 2:
+                 continue
+-            out.append((layer.name, i, P @ ML[:3, :3].T + ML[:3, 3], bool(s.cyclic)))
++            out.append((layer.name, i, P @ ML[:3, :3].T + ML[:3, 3], bool(s.cyclic) or bool(getattr(s, "fill_id", 0))))          # BFA - review: an open stroke with a fill is a solid shape on screen
++    return out
++
++
++def drop_specks(mask):
++    """BFA - review: the islands of a mask (4-connected) that hold at least SPECK of the largest island's cells; stray pixels are left out. Runs of a row joined to the runs of
++    the row above that touch them."""
++    up, runs, prev = [], [], []
++
++    def root(i):
++        while up[i] != i:
++            i = up[i]
++        return i
++    for j in range(mask.shape[0]):
++        d = np.diff(np.concatenate(([0], mask[j].astype(np.int8), [0])))
++        cur = []
++        for a, b in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]):
++            i = len(up)
++            up.append(i)
++            for a2, b2, i2 in prev:
++                if a2 < b and a < b2:
++                    up[root(i2)] = root(i)
++            cur.append((a, b, i))
++            runs.append((j, a, b, i))
++        prev = cur
++    size = {}
++    for j, a, b, i in runs:
++        size[root(i)] = size.get(root(i), 0) + int(b - a)
++    if len(size) < 2:
++        return mask
++    least = SPECK * max(size.values())
++    out = np.zeros_like(mask)
++    for j, a, b, i in runs:
++        if size[root(i)] >= least:
++            out[j, a:b] = True
+     return out
+ 
+ 
+@@ -165,7 +206,8 @@
+         pts = [d[0] for _p, _k, d in raw]
+         size = max((float(np.ptp(p @ self.u)) for p in pts), default=1.0)
+         size = max(size, max((float(np.ptp(p @ self.v)) for p in pts), default=1.0))
+-        self.cell = max(CELL_MIN, size / CELLS_MAX)
++        sides = sorted(max(float(np.ptp(p @ self.u)), float(np.ptp(p @ self.v))) for p in pts) or [1.0]
++        self.cell = max(min(CELL_MIN, sides[len(sides) // 2] / CELLS_TYPICAL), size / CELLS_MAX)          # BFA - review: relative to the drawing, not 2.5 mm for every size
+         self.pieces = []
+         for piece, kind, data in raw:
+             self._raster(piece, kind, data)
+@@ -216,6 +258,8 @@
+                     iy = np.clip((st[..., 1] * h).astype(int), 0, h - 1)
+                     inside &= am[iy, ix]
+                 mask[y0:y1, x0:x1] |= inside
++            if am is not None:
++                mask = drop_specks(mask)
+         else:
+             P, cyc = data
+             Q = self.uv2(P)
+@@ -321,7 +365,7 @@
+     E = S["ends"][end]
+     out, near = [], []
+     for q in F.pieces:
+-        if q is piece or q in taken:
++        if q is piece or q in taken or _body_between(F, piece, q):
+             continue
+         n, mid = F.overlap(piece, q)
+         Q = F.shape(q)
+@@ -343,6 +387,13 @@
+     return F.shape(piece)["half"] > BODY_WIDTH * limb_half
+ 
+ 
++def _body_between(F, a, b):
++    """BFA - review: in a side view the near arm lies in front of the body and the far arm behind it, shoulder on shoulder: two pieces with the body between them in depth are two limbs"""
++    lo, hi = sorted((a.depth, b.depth))
++    w = max(F.shape(a)["half"], F.shape(b)["half"])
++    return any(lo + 1e-5 < q.depth < hi - 1e-5 and F.shape(q)["half"] > BODY_WIDTH * w and F.overlap(q, a)[0] and F.overlap(q, b)[0] for q in F.pieces if q is not a and q is not b)
++
++
+ def chain_of(F, start):
+     """-> (pieces root first, joints between them (2D), body piece or None at the root, index of the root end of the first piece)"""
+     half = F.shape(start)["half"]
+@@ -352,6 +403,7 @@
+         cur, e, got, body = start, end, [], None
+         for _ in range(6):
+             nb = _neighbours(F, cur, e, taken)
++            half = F.shape(cur)["half"]          # BFA - review: against the piece at hand, not the first one: seen from a foot a thigh is no body
+             big = [x for x in nb if _is_body(F, x[2], half)]
+             small = [x for x in nb if not _is_body(F, x[2], half)]
+             if big:
+@@ -555,12 +607,19 @@
+     return (tuple(sig), scene.frame_current)
+ 
+ 
+-def scene_of(dg, scene, direction):
++def scene_of(dg, scene, direction, hits=()):
+     """the flat pieces seen along `direction`; the working plane faces the viewer, snapped to a world axis plane"""
+     d = np.array(Vector(direction).normalized())
+     k = int(np.argmax(np.abs(d)))
+     n = np.zeros(3)
+     n[k] = -1.0 if d[k] > 0 else 1.0
++    for h in hits:          # BFA - review: a flat mesh under the cursor says itself which way the character faces (a character on a turned plane)
++        if h["obj"] is not None and h["obj"].type == 'MESH' and len(h["obj"].data.vertices) < 20000:
++            P = _mesh_data(dg, h["obj"])[0]
++            pn, th, ln = _plane_of(P)
++            if th <= max(0.002, FLAT_REL * ln) and abs(pn @ d) > 0.5 and abs(pn @ n) < 0.9999:
++                n = np.round(pn * (-1.0 if pn @ d > 0 else 1.0), 6)
++            break
+     sig = (_signature(scene), tuple(n))
+     if _scene_cache[0] != sig:
+         _scene_cache[0], _scene_cache[1] = sig, Flat(dg, scene, n)
+@@ -575,7 +634,7 @@
+ def guess_for(dg, scene, variant, fs, leg, names, origin, direction, hits=(), allowed=None):
+     """A Guess (the shape guess.py's dicts have, plus 'flat') when the nearest visible thing on the ray is a flat piece, else None. hits: the kit's mesh ray hits (a solid,
+     non-flat mesh in front of the flat piece keeps the 3D finder)."""
+-    F = scene_of(dg, scene, direction)
++    F = scene_of(dg, scene, direction, hits)
+     if not F.pieces:
+         return None
+     hit = F.pick(origin, direction)
+@@ -637,11 +696,13 @@
+     obj.matrix_world = mw
+ 
+ 
+-def attach_pieces(rig, deform_names, joints, pieces):
++def attach_pieces(rig, deform_names, joints, pieces, skip=()):
+     """flat pieces to the bones of their own segment, by chain order (not by nearest distance: overlapping pieces are nearer to the wrong bone)"""
+     bones = _segment_bones(rig, deform_names, joints)
+     out = {}
+     for i, (name, _key) in enumerate(pieces):
++        if name in skip:          # BFA - review: switched off in the adjust mode, or not in the selection
++            continue
+         ob = bpy.data.objects[name]
+         b = bones[min(i, len(bones) - 1)]
+         if len(pieces) == 1:
+@@ -716,19 +777,56 @@
+     out = {}
+     for lname, bone in pairs:
+         layer = obj.data.layers[lname]
++        local = None
++        if layer.parent is not None:          # BFA - review: a layer that hung from something else is drawn elsewhere than its own transform says: that place goes into its transform
++            q = layer.parent
++            W = q.matrix_world @ q.pose.bones[layer.parent_bone].matrix if layer.parent_bone and q.pose else q.matrix_world
++            local = obj.matrix_world.inverted() @ W @ layer.matrix_parent_inverse @ layer.matrix_local
+         layer.parent = rig
+         layer.parent_bone = bone          # setting the bone also stores the inverse (read-only from Python), so the drawing stays where it is
++        if local is not None:
++            layer.translation, layer.rotation, layer.scale = local.to_translation(), local.to_euler(), local.to_scale()
+         out[lname] = bone
+     obj.data.update_tag()
+     bpy.context.view_layer.update()
+     return out
+ 
+ 
++def _drawing(layer):
++    """BFA - review: the drawing shown at the current frame (it was the first one: a rig built on a later drawing moved nothing)"""
++    fr = [f for f in layer.frames if f.frame_number <= bpy.context.scene.frame_current] or list(layer.frames)[:1]
++    return max(fr, key=lambda f: f.frame_number).drawing
++
++
++def strokes_on(obj, pieces):
++    """BFA - review: {(layer, stroke): index of the piece it lies on}: at least 85 % of its points inside the piece's shape (3 cells of slack); on two pieces at once, the one it covers best"""
++    F = _scene_cache[1]
++    if F is None:
++        return {}
++    by = {(p.key[0], p.key[1]): p for p in F.pieces if p.obj == obj.name and p.key}
++    limb = [by.get(tuple(k)) for _o, k in pieces]
++    if any(p is None for p in limb):
++        return {}
++    # the piece under the cursor may be only its ink line: the largest shape drawn on it (its fill) stands for the segment, so that a fold line inside it is found too
++    strokes = [(lname, si, F.uv2(P)) for lname, si, P, _c in _gp_strokes(bpy.context.evaluated_depsgraph_get(), obj)]
++    share = lambda p, Q: sum(F.at(p, q, grow=3) for q in Q) / len(Q)
++    solid = [max([p] + [by[(n, si)] for n, si, Q in strokes if (n, si) in by and share(p, Q) >= 0.85], key=lambda x: F.shape(x)["area"]) for p in limb]
++    out = {}
++    for lname, si, Q in strokes:
++        s = [(share(p, Q), -F.shape(p)["area"], -i) for i, p in enumerate(solid)]
++        best = max(s)
++        if best[0] >= 0.85:
++            out[(lname, si)] = -best[2]
++    for i, (_o, k) in enumerate(pieces):
++        out[tuple(k)] = i
++    return out
++
++
+ def gp_weights(obj, rig, strokes, joints=None, bones=None):
+     """Grease Pencil, an Armature modifier and weights per point. strokes: [(layer name, stroke index, bone or None)]; bone None: weights along the chain `bones`."""
+     used = set()
+     for lname, si, bone in strokes:
+-        dr = obj.data.layers[lname].frames[0].drawing
++        dr = _drawing(obj.data.layers[lname])
+         st = dr.strokes[si]
+         off = sum(len(dr.strokes[i].points) for i in range(si))
+         idx = list(range(off, off + len(st.points)))
+@@ -765,15 +863,20 @@
+     layers = [k[0] for _o, k in pieces]
+     if len(pieces) == 1:
+         return dict(how="weights along the chain", **gp_weights(obj, rig, [(layers[0], pieces[0][1][1], None)], joints=joints, bones=bones))
+-    per_layer = len(set(layers)) == len(layers) and all(len(obj.data.layers[n].frames[0].drawing.strokes) == 1 for n in layers)
++    # BFA - review: a drawn piece is a fill, its ink line and details. A layer whose strokes all lie on its piece hangs from the bone as a whole (every frame goes with it); else every
++    # stroke that lies on a piece gets that piece's bone, on the drawing of the current frame.
++    own = strokes_on(obj, pieces)
++    per_layer = len(set(layers)) == len(layers) and all(own.get((n, si)) == i for i, n in enumerate(layers) for si in range(len(_drawing(obj.data.layers[n]).strokes)))
++    if own and not per_layer:
++        return dict(how="weights, one bone per stroke", **gp_weights(obj, rig, [(n, si, bones[min(i, len(bones) - 1)]) for (n, si), i in sorted(own.items())]))
+     if per_layer and mode != "weights":
+         return dict(how="layer parent", layers=gp_layer_parent(obj, rig, [(n, bones[min(i, len(bones) - 1)]) for i, n in enumerate(layers)]))
+     return dict(how="weights, one bone per stroke", **gp_weights(obj, rig, [(k[0], k[1], bones[min(i, len(bones) - 1)]) for i, (_o, k) in enumerate(pieces)]))
+ 
+ 
+-def attach(rig, deform_names, joints, pieces):
++def attach(rig, deform_names, joints, pieces, skip=()):
+     """joints: world Vectors of the placed chain (root..tip); pieces: the guess's [(object, key)] in chain order"""
+     deform = [n for n in deform_names if n in rig.data.bones]
+     if pieces[0][1] is not None:
+         return attach_gp(rig, deform, joints, pieces)
+-    return attach_pieces(rig, deform, joints, pieces)
++    return attach_pieces(rig, deform, joints, pieces, skip)

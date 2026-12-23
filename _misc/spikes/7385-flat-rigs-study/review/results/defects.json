@@ -1,0 +1,365 @@
+{
+ "remove_last_base": {
+  "said": "removed",
+  "not_restored": {
+   "parents": [
+    [
+     "forearm.L",
+     [
+      null,
+      "OBJECT",
+      ""
+     ],
+     [
+      null,
+      "",
+      "DEF-forearm.L"
+     ]
+    ],
+    [
+     "hand.L",
+     [
+      null,
+      "OBJECT",
+      ""
+     ],
+     [
+      null,
+      "",
+      "DEF-hand.L"
+     ]
+    ],
+    [
+     "upper_arm.L",
+     [
+      null,
+      "OBJECT",
+      ""
+     ],
+     [
+      null,
+      "",
+      "DEF-upper_arm.L"
+     ]
+    ]
+   ]
+  },
+  "drawing_moved_mm": 0.0
+ },
+ "remove_last_rigged": {
+  "said": "removed",
+  "not_restored": {
+   "parents": [
+    [
+     "forearm.L",
+     [
+      "Old rig",
+      "BONE",
+      "old_forearm.L"
+     ],
+     [
+      null,
+      "",
+      "DEF-forearm.L"
+     ]
+    ],
+    [
+     "hand.L",
+     [
+      "Old rig",
+      "BONE",
+      "old_hand.L"
+     ],
+     [
+      null,
+      "",
+      "DEF-hand.L"
+     ]
+    ],
+    [
+     "upper_arm.L",
+     [
+      "Old rig",
+      "BONE",
+      "old_upper_arm.L"
+     ],
+     [
+      null,
+      "",
+      "DEF-upper_arm.L"
+     ]
+    ]
+   ]
+  },
+  "drawing_moved_mm": 0.0
+ },
+ "remove_last_gp_base": {
+  "said": "removed",
+  "not_restored": {},
+  "drawing_moved_mm": 0.0
+ },
+ "remove_last_gp_details": {
+  "said": "removed",
+  "not_restored": {
+   "groups": [
+    [
+     "Character GP",
+     [],
+     [
+      "DEF-upper_arm.L",
+      "DEF-forearm.L",
+      "DEF-hand.L"
+     ]
+    ]
+   ],
+   "mods": [
+    [
+     "Character GP",
+     [],
+     [
+      "Rig kit (flat)"
+     ]
+    ]
+   ]
+  },
+  "drawing_moved_mm": 0.0
+ },
+ "remove_last_one_image": {
+  "said": "removed",
+  "not_restored": {
+   "verts": [
+    [
+     "arm.L",
+     4,
+     1764
+    ]
+   ],
+   "groups": [
+    [
+     "arm.L",
+     [],
+     [
+      "DEF-upper_arm.L",
+      "DEF-forearm.L",
+      "DEF-hand.L"
+     ]
+    ]
+   ],
+   "mods": [
+    [
+     "arm.L",
+     [],
+     [
+      "Rig kit (flat)"
+     ]
+    ]
+   ]
+  },
+  "drawing_moved_mm": null
+ },
+ "cancel_adjust_base": {
+  "changed": [],
+  "moved_mm": 0.0,
+  "handlers_left": 0,
+  "highlights_left": 3
+ },
+ "cancel_adjust_gp_base": {
+  "changed": [],
+  "moved_mm": 0.0,
+  "handlers_left": 0,
+  "highlights_left": 1
+ },
+ "piece_switched_off": {
+  "hand_parent": "Arm Rig"
+ },
+ "selected_only": {
+  "selected": [
+   "upper_arm.L"
+  ],
+  "attached": [
+   "forearm.L",
+   "hand.L",
+   "upper_arm.L"
+  ]
+ },
+ "second_arm_base": {
+  "armatures": [
+   "Arm Rig",
+   "Arm Rig.001",
+   "Leg Rig"
+  ],
+  "sides": [
+   "fk_upper_arm.L",
+   "fk_upper_arm.R",
+   "fk_thigh.L"
+  ],
+  "second_error_mm": 1.6805449322612138,
+  "moved_mm": 0.0
+ },
+ "second_arm_gp_base": {
+  "armatures": [
+   "Arm Rig",
+   "Arm Rig.001",
+   "Leg Rig"
+  ],
+  "sides": [
+   "fk_upper_arm.L",
+   "fk_upper_arm.R",
+   "fk_thigh.L"
+  ],
+  "second_error_mm": 1.743853472186528,
+  "moved_mm": 0.0
+ },
+ "drop_again_on_built_arm": {
+  "pieces_offered": {
+   "upper_arm.L": false,
+   "forearm.L": false,
+   "hand.L": false
+  },
+  "parent_option": false,
+  "parents": {
+   "upper_arm.L": "Arm Rig",
+   "forearm.L": "Arm Rig",
+   "hand.L": "Arm Rig"
+  },
+  "armatures": [
+   "Arm Rig",
+   "Arm Rig.001"
+  ]
+ },
+ "hover_posed_arm_base": {
+  "guess": "flat",
+  "reason": "",
+  "wrist_tip_middle_to_hand_mm": 20
+ },
+ "hover_posed_arm_gp_base": {
+  "guess": null,
+  "reason": "the ray hits no mesh",
+  "wrist_tip_middle_to_hand_mm": null
+ },
+ "weighted_gp_new_rig": {
+  "moved_mm": 180
+ },
+ "weighted_gp_old_rig_also_moves_it": {
+  "moved_mm": 180,
+  "modifiers": [
+   "Armature"
+  ]
+ },
+ "drawing_edited_after_hover_gp": {
+  "drawing_moved_mm": 100,
+  "joints_moved_mm": null,
+  "reason": "the ray hits no mesh"
+ },
+ "picture_erased_after_hover": {
+  "still_found": true
+ },
+ "view_5 deg": {
+  "guess": "flat",
+  "pieces": [
+   "upper_arm.L",
+   "forearm.L",
+   "hand.L"
+  ],
+  "worst_mm": 2,
+  "targets": 3
+ },
+ "view_20 deg": {
+  "guess": "flat",
+  "pieces": [
+   "upper_arm.L",
+   "forearm.L",
+   "hand.L"
+  ],
+  "worst_mm": 2,
+  "targets": 3
+ },
+ "view_44 deg": {
+  "guess": "flat",
+  "pieces": [
+   "upper_arm.L",
+   "forearm.L",
+   "hand.L"
+  ],
+  "worst_mm": 2,
+  "targets": 3
+ },
+ "view_46 deg": {
+  "guess": "shape",
+  "pieces": null,
+  "worst_mm": 1013,
+  "targets": 14
+ },
+ "view_60 deg": {
+  "guess": "shape",
+  "pieces": null,
+  "worst_mm": 1013,
+  "targets": 14
+ },
+ "view_back": {
+  "guess": "flat",
+  "pieces": [
+   "upper_arm.L",
+   "forearm.L",
+   "hand.L"
+  ],
+  "worst_mm": 2,
+  "targets": 3
+ },
+ "side_names_on_YZ_plane": {
+  "got": [
+   [
+    "arm.L",
+    "L"
+   ],
+   [
+    "arm.R",
+    "L"
+   ]
+  ]
+ },
+ "spine_base": {
+  "kind": "doubtful",
+  "guess": null,
+  "reason": "no trunk here: the surface under the cursor is open, thinner or thicker than a trunk",
+  "targets": null,
+  "joints": []
+ },
+ "spine_gp_base": {
+  "kind": "doubtful",
+  "guess": null,
+  "reason": "the ray hits no mesh",
+  "targets": null,
+  "joints": []
+ },
+ "mirrored_linked_copy": {
+  "other_arm_cut_too": 1764,
+  "groups_on_shared_mesh_R": [
+   "DEF-upper_arm.L",
+   "DEF-forearm.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.R",
+   "DEF-forearm.R",
+   "DEF-hand.R"
+  ],
+  "right_moves_mm": 513,
+  "left_moves_mm": 0,
+  "right_bones": "fk_upper_arm.R"
+ },
+ "ik_base": {
+  "moved_mm": 404.5,
+  "out_of_plane_mm": 0.0
+ },
+ "ik_side_straight": {
+  "moved_mm": 450.4,
+  "out_of_plane_mm": 0.0
+ },
+ "ik_gp_base": {
+  "moved_mm": 301.9,
+  "out_of_plane_mm": 0.0
+ },
+ "ik_ground_xy": {
+  "moved_mm": 404.5,
+  "out_of_plane_mm": 0.0
+ }
+}

@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Opt-in attaching of the target objects to a built part (research prototype, #7288): rigid parenting to bones, envelopes, and the rules that decide
+the defaults. Nothing here runs by itself: the adjust header offers it, the build calls it with what the artist chose.
+
+Rules (the maintainer's, 11 December): Build makes bones and nothing else. Parenting and skinning are opt-in. A mesh that already carries weights or is
+skinned elsewhere is never touched unless the artist asks, and then only the new bones' groups are added. Pieces are parented, never merged.
+
+Why bone parenting for pieces: a robot arm is many rigid shells. Parent to the nearest deform bone with the world matrix kept: the piece stays where it
+is and follows that bone rigidly. When a whole sub-tree of objects (an empty with its children) lies near one bone, only the top of the sub-tree is
+parented, so the sub-tree keeps its own layout.
+"""
+import numpy as np
+import bpy
+from mathutils import Vector, Matrix
+
+
+# --------------------------------------------------------------------------------------------- what a target is
+def open_edge_fraction(me):
+    """share of the edges of an evaluated mesh that do not have exactly two faces (cheap, numpy)"""
+    ne = len(me.edges)
+    if ne == 0:
+        return 0.0
+    nl = len(me.loops)
+    le = np.empty(nl, np.int32)
+    me.loops.foreach_get("edge_index", le)
+    cnt = np.bincount(le, minlength=ne)
+    return float((cnt != 2).sum()) / ne
+
+
+def skin_info(obj, depsgraph, finder_ok=True):
+    """What the skinning option says about one mesh object. -> dict(offered, default, warning, reasons):
+    default on only for a simple mesh (one object, no weights, no armature modifier, a closed surface); offered but off, with a plain warning, when the mesh
+    already has weights or an armature from elsewhere, or is not a closed surface (the automatic weights of a pile of plates are messy)."""
+    reasons, warn = [], None
+    # a rig of this kit that deforms the mesh is the round 4 case (a second part built into it): its modifier and its weights are the kit's own and no warning
+    kit_rigs = [m.object for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and "bfa_rig_version" in m.object.data]
+    kit_bones = set(b.name for r in kit_rigs for b in r.data.bones)
+    arm_mods = [m.object.name for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and m.object not in kit_rigs]
+    weighted = False
+    foreign = [g for g in obj.vertex_groups if g.name not in kit_bones]
+    if foreign:
+        idx = set(g.index for g in foreign)
+        weighted = any(any(g.group in idx and g.weight > 0.0 for g in v.groups) for v in obj.data.vertices)
+    if arm_mods:
+        reasons.append("an Armature modifier from %s" % ", ".join(arm_mods))
+    if weighted:
+        reasons.append("vertex groups with weights")
+    ev = obj.evaluated_get(depsgraph)
+    me = ev.to_mesh()
+    try:
+        frac = open_edge_fraction(me)
+    finally:
+        ev.to_mesh_clear()
+    if frac > 0.005:
+        reasons.append("%.0f %% open edges (not a closed skin)" % (100 * frac))
+    if not finder_ok:
+        reasons.append("the limb was not measured on this mesh")
+    # review patch: vertex groups live on the mesh data. Data shared by several objects would change on all of them; data linked from a library (a library
+    # override's mesh) cannot keep new groups: they are gone after save and reload while the Armature modifier stays.
+    linked = obj.data.library is not None or obj.data.override_library is not None
+    shared = obj.data.users > 1 and not linked
+    if linked:
+        reasons.append("the mesh data comes from a library")
+    if shared:
+        reasons.append("the mesh data is shared by %d objects" % obj.data.users)
+    if arm_mods or weighted:
+        warn = "this mesh already has weights%s: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)" % (" from " + ", ".join(arm_mods) if arm_mods else "")
+    elif linked:
+        warn = "the mesh data comes from a library: new weights would be lost when the file is reloaded"
+    elif shared:
+        warn = "the mesh data is shared by %d objects: their vertex groups would change too" % obj.data.users
+    elif frac > 0.005:
+        warn = "this mesh is not a closed skin: automatic weights would be messy"
+    return dict(offered=not linked, default=not reasons, warning=warn, reasons=reasons, open_edges=round(frac, 4), weighted=weighted, armature_modifiers=arm_mods, kit_rigs=[r.name for r in kit_rigs])
+
+
+# --------------------------------------------------------------------------------------------- bones
+def deform_segments(rig, names):
+    """world-space (name, head, tail) of the named bones at rest"""
+    Mw = rig.matrix_world
+    out = []
+    for n in names:
+        b = rig.data.bones[n]
+        out.append((n, Mw @ b.head_local, Mw @ b.tail_local))
+    return out
+
+
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-12)))
+    return (p - (a + ab * t)).length
+
+
+def nearest_bone(rig, names, point):
+    segs = deform_segments(rig, names)
+    return min(segs, key=lambda s: _seg_dist(point, s[1], s[2]))[0]
+
+
+def piece_point(obj):
+    """where a piece is: the centre of its bounding box in world space (pivots of exported scene graphs coincide, so they say nothing)"""
+    pts = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+    return sum(pts, Vector()) / 8.0
+
+
+# --------------------------------------------------------------------------------------------- rigid parenting
+def plan_units(assign, taken):
+    """assign: {mesh object: bone name} for the taken meshes. -> [(object, bone)] the objects to parent: the top of every sub-tree whose taken meshes all go
+    to one bone; a mesh whose children go elsewhere is parented on its own (its children are visited separately)."""
+    taken = set(taken)
+
+    def bones_below(n, memo):
+        if n in memo:
+            return memo[n]
+        s = set()
+        if n in assign:
+            s.add(assign[n])
+        for c in n.children:
+            s |= bones_below(c, memo)
+        memo[n] = s
+        return s
+    memo = {}
+    units = []
+    roots = set()
+    for m in taken:
+        r = m
+        while r.parent is not None:
+            r = r.parent
+        roots.add(r)
+
+    left_memo = {}
+
+    def left_out_below(n):
+        """review patch: a mesh below n that is not taken (the artist clicked it out): its sub-tree must not be parented by its top, or the piece follows anyway"""
+        if n in left_memo:
+            return left_memo[n]
+        r = (n.type == 'MESH' and n not in taken) or any(left_out_below(c) for c in n.children)
+        left_memo[n] = r
+        return r
+
+    def visit(n):
+        bs = bones_below(n, memo)
+        if not bs:
+            return
+        if len(bs) == 1 and not left_out_below(n):
+            units.append((n, next(iter(bs))))
+            return
+        if n in assign:
+            units.append((n, assign[n]))
+        for c in n.children:
+            visit(c)
+    for r in sorted(roots, key=lambda o: o.name):
+        visit(r)
+    return units
+
+
+def bone_parent_matrix(rig, bone_name):
+    b = rig.data.bones[bone_name]
+    return rig.matrix_world @ b.matrix_local @ Matrix.Translation((0.0, b.length, 0.0))
+
+
+def parent_to_bone(obj, rig, bone_name):
+    """bone parenting with the world matrix kept; -> the record that undoes it"""
+    mw = obj.matrix_world.copy()
+    rec = dict(obj=obj.name, parent=obj.parent.name if obj.parent else None, parent_type=obj.parent_type, parent_bone=obj.parent_bone,
+               parent_inverse=[list(r) for r in obj.matrix_parent_inverse], basis=[list(r) for r in obj.matrix_basis], bone=bone_name)
+    obj.parent = rig
+    obj.parent_type = 'BONE'
+    obj.parent_bone = bone_name
+    obj.matrix_parent_inverse = bone_parent_matrix(rig, bone_name).inverted()
+    obj.matrix_basis = mw
+    return rec
+
+
+def restore_parent(rec):
+    obj = bpy.data.objects.get(rec["obj"])
+    if obj is None:
+        return False
+    mw = obj.matrix_world.copy()
+    old = bpy.data.objects.get(rec["parent"]) if rec["parent"] else None
+    obj.parent = old
+    obj.parent_type = rec["parent_type"] if old is not None else 'OBJECT'
+    obj.parent_bone = rec["parent_bone"] if old is not None else ""
+    obj.matrix_parent_inverse = Matrix(rec["parent_inverse"])
+    obj.matrix_basis = Matrix(rec["basis"])
+    return True
+
+
+def parent_objects(rig, deform_names, objs):
+    """Parent `objs` (mesh objects) to the nearest of the deform bones; sub-trees under one bone are parented by their top. -> (records, plan)"""
+    bpy.context.view_layer.update()
+    assign = {o: nearest_bone(rig, deform_names, piece_point(o)) for o in objs}
+    units = plan_units(assign, objs)
+    recs = []
+    for o, b in units:
+        recs.append(parent_to_bone(o, rig, b))
+    bpy.context.view_layer.update()
+    return recs, dict(assigned={o.name: b for o, b in assign.items()}, units=[(o.name, b) for o, b in units])
+
+
+def release_children(rig, bone_names):
+    """the objects bone-parented to one of `bone_names` (used when a part is rebuilt in place and its pieces must stay where they are) -> [(obj, bone)]"""
+    return [(o, o.parent_bone) for o in bpy.data.objects if o.parent == rig and o.parent_type == 'BONE' and o.parent_bone in bone_names]
+
+
+def reseat_children(rig, children, world_matrices):
+    """after bones moved in rest: parent again with the recorded world matrices, so a child stays where it was"""
+    for o, bn in children:
+        if bn in rig.data.bones:
+            o.parent_bone = bn
+            o.matrix_parent_inverse = bone_parent_matrix(rig, bn).inverted()
+            o.matrix_basis = world_matrices[o.name]
+
+
+# --------------------------------------------------------------------------------------------- envelopes
+ENVELOPE_FACTOR = 1.25      # the envelope distance is the limb radius times this: the zone a bone takes without reaching a neighbour's
+
+
+def set_envelopes(rig, deform_names, joint_positions, radius_of):
+    """Envelope distance and head/tail radius of each built deform bone from the measured limb radius. `radius_of(point)` gives the radius at a world point
+    (the centre line's radius, or the target's size along the bone when nothing was measured). Edit Mode on the rig for the moment."""
+    ctx = bpy.context
+    ctx.view_layer.objects.active = rig
+    mode0 = rig.mode
+    if mode0 != 'EDIT':
+        bpy.ops.object.mode_set(mode='EDIT')
+    W2L = rig.matrix_world.inverted()
+    scale = sum(rig.matrix_world.to_scale()) / 3.0
+    out = {}
+    for n in deform_names:
+        e = rig.data.edit_bones.get(n)
+        if e is None:
+            continue
+        rh = radius_of(rig.matrix_world @ e.head) / max(scale, 1e-9)
+        rt = radius_of(rig.matrix_world @ e.tail) / max(scale, 1e-9)
+        e.head_radius, e.tail_radius = rh, rt
+        e.envelope_distance = ENVELOPE_FACTOR * max(rh, rt)
+        e.envelope_weight = 1.0
+        out[n] = (round(rh, 4), round(rt, 4))
+    if mode0 != 'EDIT':
+        bpy.ops.object.mode_set(mode=mode0 if mode0 in {'OBJECT', 'POSE'} else 'OBJECT')
+    return out
+
+
+def radius_function(points, radii):
+    """radius at a world point: the radius of the nearest centre-line point"""
+    pts = [Vector(p) for p in points]
+
+    def f(p):
+        k = min(range(len(pts)), key=lambda i: (pts[i] - p).length)
+        return float(radii[min(k, len(radii) - 1)])
+    return f
