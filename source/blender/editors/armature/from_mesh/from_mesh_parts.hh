@@ -77,10 +77,9 @@ void recognize_feet(const PartsContext &ctx,
 
 /**
  * The chains of the legs of a biped: coming down to the ground, upright, long enough, at most two.
- * Empty for a rig with more legs on the ground (an animal, a chair) or none. Used by the feet and
- * by #shape_limb_joints.
+ * Empty for a rig with more legs on the ground (an animal, a chair) or none. Legs shorter than
+ * `length_min` x the size do not count. Used by the feet and by #shape_limb_joints.
  */
-/** Legs shorter than `length_min` x the size do not count. */
 Vector<int> find_biped_legs(const PartsContext &ctx,
                             const Vector<Chain> &chains,
                             const PieceBones &pb,
@@ -90,9 +89,10 @@ Vector<int> find_biped_legs(const PartsContext &ctx,
 constexpr float FOOT_LEG_MIN = 0.12f;
 
 /**
- * BFA - knees and elbows (#7373): re-joint the leg of a biped and the arm of a recognized hand as
- * an upper and a lower bone with the joint at the knee or the elbow (four bones at Detail High,
- * the knee stays a joint). Call after #recognize_hands and #recognize_feet.
+ * BFA - knees and elbows (#7373): re-joint the leg of a biped with a recognized hand or foot and
+ * the arm of a recognized hand as an upper and a lower bone with the joint at the knee or the
+ * elbow (four bones at Detail High, the knee stays a joint). Call after #recognize_hands and
+ * #recognize_feet.
  */
 void shape_limb_joints(const PartsContext &ctx,
                        const Vector<Chain> &chains,

@@ -56,10 +56,10 @@ namespace {
 constexpr float SHIN_HEIGHT = 0.26f, SOLE_HEIGHT = 0.10f, PATCH_HEIGHT = 0.34f;
 /** The patch is the vertices nearer than this (hip heights) to the shin axis. */
 constexpr float PATCH_REACH = 0.5f;
-/** The far points of the sole: this share of its vertices, at least #FAR_MIN. */
 /** The ring on top of the patch (the sources of the geodesic distance) is this deep (hip heights).
  */
 constexpr float RING_DEPTH = 0.05f;
+/** The far points of the sole: this share of its vertices, at least #FAR_MIN. */
 constexpr float FAR_SHARE = 0.08f;
 constexpr int FAR_MIN = 3;
 /** A sole needs at least this many measuring points (a low-poly shoe has a box of four). */
@@ -642,11 +642,10 @@ void build_foot(const FootFit &fit,
     toe_chain("toe.big", fit.toes[0].base, fit.toes[0].tip, fit.toes[0].radius, 1);
     if (count > 1) {
       float3 base(0.0f), tip(0.0f);
-      float lo = 1e30f, hi = -1e30f;
+      float hi = 0.0f;
       for (int i = 1; i < count; i++) {
         base += fit.toes[i].base;
         tip += fit.toes[i].tip;
-        lo = std::min(lo, math::distance(fit.toes[i].tip, fit.toes[1].tip));
         hi = std::max(hi, math::distance(fit.toes[i].tip, fit.toes[1].tip));
       }
       base /= float(count - 1);
@@ -696,7 +695,6 @@ void recognize_feet(const PartsContext &ctx,
   if (nb == 0 || chains.size() < 2 || !ctx.ground.has_value() || ctx.positions.is_empty()) {
     return;
   }
-  const float g = *ctx.ground;
   const HandDepth depth = hand_depth(ctx.detail);
 
   /* 1. The legs: chains that come down to the ground, upright, long enough. */

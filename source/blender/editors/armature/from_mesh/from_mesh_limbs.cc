@@ -111,9 +111,6 @@ struct Limb {
   int chain = -1;
   Vector<int> bones;
   bool arm = false;
-  /** The twin of a mirrored pair is made from this one (-1 = none); true for the made-from-twin.
-   */
-  int twin_chain = -1;
   /** A leg with a recognized foot: the horizontal direction of the foot (zero = unknown). */
   float2 forward = float2(0.0f);
 };
