@@ -103,6 +103,17 @@ void shape_limb_joints(const PartsContext &ctx,
                        JointIds &joints);
 
 /**
+ * BFA - shoulders (#7373): the shoulder joint of every arm of a mirrored rig (see
+ * from_mesh_shoulders.cc): the arm starts at the joint and hangs on a new clavicle bone on the
+ * spine. Call after #shape_limb_joints.
+ */
+void place_shoulders(const PartsContext &ctx,
+                     const SurfaceBVH &bvh,
+                     const Vector<Chain> &chains,
+                     PieceBones &pb,
+                     JointIds &joints);
+
+/**
  * BFA - pieces and presets (#7373): after the part templates are fitted, every joint of a
  * recognized hand, foot, knee or elbow must lie inside the mesh. A joint that ray parity and the
  * nearest face both find outside is pulled to the middle of the first stretch of mesh behind the

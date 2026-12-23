@@ -972,6 +972,9 @@ static RigResult analyse_once(const AnalysisInput &in,
        * template like the hand, and with the option off the rig stays the one the tool made
        * before the parts existed. */
       shape_limb_joints(pc, ch, pb, joints);
+      /* BFA - shoulders (#7373): the arm chain starts where it meets the body's centre line, the
+       * shoulder is measured on the surface. */
+      place_shoulders(pc, symmetric ? *bvh_f : bvh, ch, pb, joints);
       /* BFA - pieces and presets (#7373): a joint of a recognized part that lies outside the mesh
        * (an ankle of a thin foot, a finger root) is pulled inside, last, after every template. */
       pull_part_joints_inside(pc, symmetric ? *bvh_f : bvh, pb);

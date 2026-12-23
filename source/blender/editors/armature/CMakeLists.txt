@@ -57,6 +57,10 @@ set(SRC
   from_mesh/from_mesh_pieces.cc
   from_mesh/from_mesh_pipeline.cc
   from_mesh/from_mesh_rig.hh
+  # BFA - shoulders (#7373): the shoulder joint found on cross sections of the arm.
+  from_mesh/from_mesh_section.cc
+  from_mesh/from_mesh_section.hh
+  from_mesh/from_mesh_shoulders.cc
   from_mesh/from_mesh_symmetry.cc
   from_mesh/from_mesh_tree.cc
   from_mesh/from_mesh_voxel.cc
