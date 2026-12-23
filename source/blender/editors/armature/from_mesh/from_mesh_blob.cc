@@ -97,6 +97,9 @@ constexpr float BRANCH_THIN = 0.5f;
 constexpr float THIN_SHAPE = 0.035f;
 /** Share of a joining segment that must lie inside the solid. */
 constexpr float JOIN_INSIDE = 0.9f;
+/** A protrusion is straight when its middle line stays this close to its long axis, in its largest
+ * radii. */
+constexpr float STRAIGHT_OFF = 0.5f;
 /** Change of `alpha` by a Variation number. */
 constexpr float ALPHA_VARIATION = 0.1f;
 
@@ -392,19 +395,10 @@ class Builder {
     }
   }
 
-  /** The nodes of one connected part of a core: one point, or a chain along its main axis. */
-  void core_part(Span<int64_t> cells, const Mask &core, Vector<int> &r_nodes)
+  /** The long axis of a set of voxels around their `mean`. */
+  double3 main_axis(Span<int64_t> cells, const double3 &mean) const
   {
-    int64_t deepest = cells[0];
-    double3 mean(0.0);
-    for (const int64_t i : cells) {
-      if (D[i] > D[deepest]) {
-        deepest = i;
-      }
-      mean += double3(grid.centre(i));
-    }
-    mean /= double(cells.size());
-    /* The main axis: power iteration from a start that is no axis of symmetry. */
+    /* Power iteration from a start that is no axis of symmetry. */
     double3 axis(0.577, 0.5771, 0.5769);
     for (int it = 0; it < 48; it++) {
       double3 next(0.0);
@@ -417,6 +411,52 @@ class Builder {
       }
       axis = math::normalize(next);
     }
+    return axis;
+  }
+
+  /**
+   * BFA - large to small Blob (#7373): a straight protrusion gets its line on the long axis of its
+   * own voxels, as the bone of a piece lies on the axis of its box. The middle path through the
+   * voxels wobbles. A bent protrusion keeps the path.
+   */
+  void onto_axis(Span<int64_t> cells, const float radius, Span<int> line)
+  {
+    double3 mean(0.0);
+    for (const int64_t i : cells) {
+      mean += double3(grid.centre(i));
+    }
+    mean /= double(cells.size());
+    const float3 axis = float3(this->main_axis(cells, mean));
+    const float3 centre = float3(mean);
+    Vector<float3> moved;
+    for (const int n : line) {
+      const float3 p = centre + axis * math::dot(nodes[n] - centre, axis);
+      if (math::distance(p, nodes[n]) > STRAIGHT_OFF * radius ||
+          !solid[grid.index(grid.cell_at(p))])
+      {
+        return;
+      }
+      moved.append(p);
+    }
+    for (const int i : line.index_range()) {
+      nodes[line[i]] = moved[i];
+      node_cell[line[i]] = grid.index(grid.cell_at(moved[i]));
+    }
+  }
+
+  /** The nodes of one connected part of a core: one point, or a chain along its main axis. */
+  void core_part(Span<int64_t> cells, const Mask &core, Vector<int> &r_nodes)
+  {
+    int64_t deepest = cells[0];
+    double3 mean(0.0);
+    for (const int64_t i : cells) {
+      if (D[i] > D[deepest]) {
+        deepest = i;
+      }
+      mean += double3(grid.centre(i));
+    }
+    mean /= double(cells.size());
+    const double3 axis = this->main_axis(cells, mean);
     double lo = 0.0, hi = 0.0;
     for (const int64_t i : cells) {
       const double t = math::dot(double3(grid.centre(i)) - mean, axis);
@@ -628,7 +668,11 @@ class Builder {
       }
       Vector<int> made;
       this->chain(path.as_span().drop_front(leaves), start_node, &made);
+      const int line = made.size();
       this->branches(cells, feature, paths, path, need, made);
+      if (made.size() == line) {
+        this->onto_axis(cells, radius, made);
+      }
     }
   }
 
