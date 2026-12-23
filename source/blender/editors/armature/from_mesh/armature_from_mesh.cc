@@ -3164,8 +3164,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
    * line (the tooltip adds the final period itself, so the text ends without one); the first line
    * no longer says "a start to adjust" again. */
   ot->description =
-      "Make a base rig from the selected mesh objects. It is a posable start to adjust, not a "
-      "finished rig";
+      "Make a base rig from the selected mesh objects\n"
+      "Note: These rigs are meant to be starter pose rigs. Please adjust to your needs";
 
   ot->invoke = armature_from_mesh_invoke;
   ot->exec = armature_from_mesh_exec;
@@ -3187,12 +3187,12 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "Mesh contraction: tubes, trees, flat parts, several objects"},
       {int(Shape::Blob),
        "BLOB",
-       0,
+       ICON_META_BALL,
        "Blob",
        "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"},
       {int(Shape::Pieces),
        "PIECES",
-       0,
+       ICON_SEPARATE_LOOSE,
        "Separate Pieces",
        "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"},
   };
