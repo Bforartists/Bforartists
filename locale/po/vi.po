@@ -184994,16 +184994,16 @@ msgid "Armature from Mesh"
 msgstr "Khung Rối Từ Khung Lưới"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
-msgstr "Tạo một rig cơ bản từ các đối tượng lưới đã chọn\nLưu ý: Các rig này chỉ là rig tư thế khởi đầu. Hãy điều chỉnh theo nhu cầu của bạn"
+msgid "Make a base rig from the active mesh. Other selected objects follow it as clothes or props\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Tạo một rig cơ bản từ khung lưới hiện hoạt. Các đối tượng được chọn khác đi theo nó dưới dạng quần áo hoặc đạo cụ\nLưu ý: Các rig này chỉ là rig tư thế khởi đầu. Hãy điều chỉnh theo nhu cầu của bạn"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
 msgstr "Gỡ khung rối mà Khung Rối Từ Khung Lưới hoặc Khung Rối Từ Vùng Chọn đã tạo cho các đối tượng đã chọn: khung rối, các bộ điều chỉnh và nhóm điểm đỉnh của công cụ, và các đối tượng cha cũ được khôi phục"
 
 # BFA - machine translated, please review
-msgid "The selection has %s triangles. This can take several minutes."
-msgstr "Vùng chọn có %s tam giác. Việc này có thể mất vài phút."
+msgid "The mesh has %s triangles. This can take several minutes."
+msgstr "Khung lưới có %s tam giác. Việc này có thể mất vài phút."
 
 # BFA - machine translated, please review
 msgid "Build Armature"
@@ -185194,20 +185194,20 @@ msgid "Select one or more mesh objects"
 msgstr "Chọn một hoặc nhiều đối tượng khung lưới"
 
 # BFA - machine translated, please review
-msgid "The selected meshes are linked and cannot be edited"
-msgstr "Các khung lưới đã chọn được liên kết và không thể chỉnh sửa"
+msgid "The active mesh is linked and cannot be edited"
+msgstr "Khung lưới hiện hoạt được liên kết và không thể chỉnh sửa"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have no faces"
-msgstr "Các khung lưới đã chọn không có mặt"
+msgid "The active mesh has no faces"
+msgstr "Khung lưới hiện hoạt không có mặt"
 
 # BFA - machine translated, please review
 msgid "%s already has a generated armature. Remove it first."
 msgstr "%s đã có khung rối được tạo. Hãy gỡ nó trước."
 
 # BFA - machine translated, please review
-msgid "No center line found in the selected meshes"
-msgstr "Không tìm thấy đường tâm trong các khung lưới đã chọn"
+msgid "No center line found in the active mesh"
+msgstr "Không tìm thấy đường tâm trong khung lưới hiện hoạt"
 
 # BFA - machine translated, please review
 msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
@@ -185404,24 +185404,8 @@ msgid "More groups with the same names: %d"
 msgstr "Các nhóm khác trùng tên: %d"
 
 # BFA - machine translated, please review
-msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
-msgstr "Phần còn lại của khung rối trước đã được dọn trước (khung lưới: %d)"
-
-# BFA - machine translated, please review
-msgid "%s already has a generated armature and was skipped"
-msgstr "%s đã có khung rối được tạo và đã bị bỏ qua"
-
-# BFA - machine translated, please review
-msgid "More meshes skipped: %d"
-msgstr "Các khung lưới khác bị bỏ qua: %d"
-
-# BFA - machine translated, please review
-msgid "Parent: taken from %s - the selected meshes have different parents"
-msgstr "Phụ Huynh: lấy từ %s - các khung lưới đã chọn có đối tượng cha khác nhau"
-
-# BFA - machine translated, please review
-msgid "Parent: none - the selected meshes have different parents"
-msgstr "Phụ Huynh: không có - các khung lưới đã chọn có đối tượng cha khác nhau"
+msgid "Leftovers of an earlier rig were removed first (objects: %d)"
+msgstr "Phần còn lại của khung rối trước đã được dọn trước (đối tượng: %d)"
 
 # BFA - machine translated, please review
 msgid "Objects parented to the rig were unparented and stay where they are: %d"
@@ -185452,12 +185436,8 @@ msgid "%s has an Array modifier. The copies follow the bones of the original onl
 msgstr "%s có bộ điều chỉnh Mảng. Các bản sao chỉ theo xương của bản gốc. Hãy áp dụng bộ điều chỉnh trước để gắn khung rối cho các bản sao"
 
 # BFA - machine translated, please review
-msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
-msgstr "Các đối tượng dùng chung dữ liệu khung lưới dùng chung một bộ trọng số, tạo cho đối tượng đầu tiên (đối tượng: %d)"
-
-# BFA - machine translated, please review
-msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
-msgstr "%s dùng chung dữ liệu khung lưới với các đối tượng chưa chọn. Chúng nhận nhóm điểm đỉnh nhưng không có khung rối"
+msgid "%s shares its mesh data with other objects. They get the vertex groups but no armature"
+msgstr "%s dùng chung dữ liệu khung lưới với các đối tượng khác. Chúng nhận nhóm điểm đỉnh nhưng không có khung rối"
 
 # BFA - machine translated, please review
 msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
@@ -185508,24 +185488,16 @@ msgid "Shape: Separate Pieces - Weights is set to Rigid"
 msgstr "Hình Dạng: Các Mảnh Tách Rời - Trọng Số được đặt là Cứng"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Meshes: some skipped - see the Info editor"
-msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Khung lưới: một số bị bỏ qua - xem trình biên tập Thông Tin"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Objects: some need a look - see the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Đối tượng: một số cần xem lại - xem trình biên tập Thông Tin"
 
 # BFA - machine translated, please review
 msgid "Parented"
 msgstr "Gán Phụ Huynh"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Chọn trọng số phù hợp với cách khung rối được tạo: Gán Phụ Huynh cho các mảnh tách rời là các đối tượng riêng, Cứng cho các mảnh tách rời trong một đối tượng, Làm Mịn khi Hình Dạng là Khối, Tự Động cho phần còn lại"
-
-# BFA - machine translated, please review
-msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
-msgstr "Mỗi đối tượng là một mảnh cứng sẽ trở thành con của xương của nó: không có nhóm đỉnh, không có bộ điều chỉnh Khung Rối. Đối tượng cần nhiều hơn một xương được gán trọng số cứng"
-
-# BFA - machine translated, please review
-msgid "Weights: Parented - separate pieces from separate objects"
-msgstr "Trọng Số: Gán Phụ Huynh - các mảnh tách rời từ các đối tượng riêng"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Chọn trọng số phù hợp với cách khung rối được tạo: Cứng cho các mảnh tách rời, Làm Mịn khi Hình Dạng là Khối, Tự Động cho phần còn lại"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -185542,14 +185514,6 @@ msgstr "Trọng Số: Tự Động - hình dạng được tạo từ chi hoặc
 # BFA - machine translated, please review
 msgid "Weights: Automatic - the shape was built from the volume"
 msgstr "Trọng Số: Tự Động - hình dạng được tạo từ thể tích"
-
-# BFA - machine translated, please review
-msgid "Weights: Parented - each piece is a child of its bone (objects: %d)"
-msgstr "Trọng Số: Gán Phụ Huynh - mỗi mảnh là con của xương của nó (đối tượng: %d)"
-
-# BFA - machine translated, please review
-msgid "Weights: Rigid - objects that need more than one bone (objects: %d)"
-msgstr "Trọng Số: Cứng - các đối tượng cần nhiều hơn một xương (đối tượng: %d)"
 
 # BFA - machine translated, please review
 msgid "Bones: %d left out - without a vertex to move"
@@ -185834,3 +185798,119 @@ msgstr "Khung Rối Từ Vùng Chọn"
 msgctxt "Operator"
 msgid "From Selection"
 msgstr "Từ Vùng Chọn"
+
+# BFA - machine translated, please review
+msgid "How the other selected objects follow the active mesh"
+msgstr "Cách các đối tượng được chọn khác đi theo khung lưới hiện hoạt"
+
+# BFA - machine translated, please review
+msgid "Clothes for what covers skin that several bones move, Props for the rest. Cameras, lights, floors and what is far away stay as they are"
+msgstr "Quần Áo cho những gì che phần da do nhiều xương di chuyển, Tính Chất cho phần còn lại. Máy quay, đèn, sàn và những gì ở xa được giữ nguyên"
+
+# BFA - machine translated, please review
+msgid "Clothes"
+msgstr "Quần Áo"
+
+# BFA - machine translated, please review
+msgid "They bend with the active mesh: its weights are copied to them"
+msgstr "Chúng uốn cùng khung lưới hiện hoạt: trọng số của nó được sao chép sang"
+
+# BFA - machine translated, please review
+msgid "Each one stays stiff and follows the bone under it, its mesh is not touched"
+msgstr "Mỗi cái giữ cứng và đi theo xương bên dưới, khung lưới của nó không bị thay đổi"
+
+# BFA - machine translated, please review
+msgid "Group Small Parts"
+msgstr "Gộp Bộ Phận Nhỏ"
+
+# BFA - machine translated, please review
+msgid "Count tiny loose parts such as screws, spokes and bolts as one with the larger part they sit on, so that a detailed model gets one bone per real part. The mesh is not changed"
+msgstr "Tính các mảnh rời tí hon như ốc vít, nan hoa và bu lông là một với bộ phận lớn hơn mà chúng nằm trên, để mô hình chi tiết có một xương cho mỗi bộ phận thật. Khung lưới không bị thay đổi"
+
+# BFA - machine translated, please review
+msgid "The armature is built for the active mesh: %s\n%s is larger. It is not rigged, it can only follow as clothes or a prop"
+msgstr "Khung rối được tạo cho khung lưới hiện hoạt: %s\n%s lớn hơn. Nó không được tạo rig, chỉ có thể đi theo dưới dạng quần áo hoặc đạo cụ"
+
+# BFA - machine translated, please review
+msgid "The active object is not a mesh. Click the mesh to rig last"
+msgstr "Đối tượng hiện hoạt không phải khung lưới. Hãy bấm vào khung lưới cần tạo rig sau cùng"
+
+# BFA - machine translated, please review
+msgid "Click the mesh to rig last, it becomes the active one"
+msgstr "Hãy bấm vào khung lưới cần tạo rig sau cùng, nó sẽ thành hiện hoạt"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - by how they sit on the body"
+msgstr "Đối Tượng được Chọn: quần áo: %d, đạo cụ: %d - theo cách chúng nằm trên thân"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Clothes was chosen"
+msgstr "Đối Tượng được Chọn: quần áo: %d, đạo cụ: %d - đã chọn Quần Áo"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Props was chosen"
+msgstr "Đối Tượng được Chọn: quần áo: %d, đạo cụ: %d - đã chọn Tính Chất"
+
+# BFA - machine translated, please review
+msgid "Clothes: %s - they bend with the body"
+msgstr "Quần Áo: %s - uốn cùng thân"
+
+# BFA - machine translated, please review
+msgid "Props: %s - each one follows one bone"
+msgstr "Đạo cụ: %s - mỗi cái đi theo một xương"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it has no faces to bend"
+msgstr "Đạo cụ: %s - không có mặt để uốn"
+
+# BFA - machine translated, please review
+msgid "Props: %s - its mesh data is shared or linked"
+msgstr "Đạo cụ: %s - dữ liệu khung lưới được dùng chung hoặc liên kết"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it is scaled flat"
+msgstr "Đạo cụ: %s - bị tỷ lệ ép dẹt"
+
+# BFA - machine translated, please review
+msgid "Props: %s - too far from the body to take its weights"
+msgstr "Đạo cụ: %s - quá xa thân để lấy trọng số của thân"
+
+# BFA - machine translated, please review
+msgid " and %d more"
+msgstr " và %d mục khác"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - the active mesh hangs on it"
+msgstr "Không kết buộc: %s - khung lưới hiện hoạt đang treo vào nó"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a modifier of the active mesh uses it"
+msgstr "Không kết buộc: %s - một bộ điều chỉnh của khung lưới hiện hoạt đang dùng nó"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - cameras and lights stay, choose Props to bind them"
+msgstr "Không kết buộc: %s - máy quay và đèn được giữ nguyên, chọn Tính Chất để kết buộc chúng"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - too far from the active mesh, choose Props to bind it"
+msgstr "Không kết buộc: %s - quá xa khung lưới hiện hoạt, chọn Tính Chất để kết buộc nó"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it lies under the active mesh, choose Props to bind it"
+msgstr "Không kết buộc: %s - nằm dưới khung lưới hiện hoạt, chọn Tính Chất để kết buộc nó"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - much larger than the active mesh, choose Props to bind it"
+msgstr "Không kết buộc: %s - lớn hơn nhiều so với khung lưới hiện hoạt, chọn Tính Chất để kết buộc nó"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its coordinates are not valid numbers or far too large"
+msgstr "Không kết buộc: %s - tọa độ của nó không phải số hợp lệ hoặc quá lớn"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: %s is larger than the active mesh %s - the active mesh is rigged"
+msgstr "Đối Tượng được Chọn: %s lớn hơn khung lưới hiện hoạt %s - khung lưới hiện hoạt được tạo rig"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Quần áo: %d, đạo cụ: %d. Xem trình biên tập Thông Tin"

@@ -185060,16 +185060,16 @@ msgid "Armature from Mesh"
 msgstr "Арматура из меша"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
-msgstr "Создаёт базовый риг из выбранных объектов-мешей\nПримечание: эти риги задуманы как риги стартовой позы. Настройте их под свои нужды"
+msgid "Make a base rig from the active mesh. Other selected objects follow it as clothes or props\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Создаёт базовый риг из активного меша. Другие выделенные объекты следуют за ним как одежда или реквизит\nПримечание: эти риги задуманы как риги стартовой позы. Настройте их под свои нужды"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
 msgstr "Убирает арматуру, созданную «Арматурой из меша» или «Арматурой из выделения» для выбранных объектов: арматуру, модификаторы и группы вершин инструмента, а прежние родители возвращаются"
 
 # BFA - machine translated, please review
-msgid "The selection has %s triangles. This can take several minutes."
-msgstr "В выделении %s треугольников. Это может занять несколько минут."
+msgid "The mesh has %s triangles. This can take several minutes."
+msgstr "В меше %s треугольников. Это может занять несколько минут."
 
 # BFA - machine translated, please review
 msgid "Build Armature"
@@ -185260,20 +185260,20 @@ msgid "Select one or more mesh objects"
 msgstr "Выберите один или несколько меш-объектов"
 
 # BFA - machine translated, please review
-msgid "The selected meshes are linked and cannot be edited"
-msgstr "Выбранные меши связаны и не могут быть изменены"
+msgid "The active mesh is linked and cannot be edited"
+msgstr "Активный меш связан и не может быть изменён"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have no faces"
-msgstr "У выбранных мешей нет граней"
+msgid "The active mesh has no faces"
+msgstr "У активного меша нет граней"
 
 # BFA - machine translated, please review
 msgid "%s already has a generated armature. Remove it first."
 msgstr "У %s уже есть созданная арматура. Сначала уберите её."
 
 # BFA - machine translated, please review
-msgid "No center line found in the selected meshes"
-msgstr "В выбранных мешах не найдена центральная линия"
+msgid "No center line found in the active mesh"
+msgstr "В активном меше не найдена центральная линия"
 
 # BFA - machine translated, please review
 msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
@@ -185470,24 +185470,8 @@ msgid "More groups with the same names: %d"
 msgstr "Ещё групп с теми же именами: %d"
 
 # BFA - machine translated, please review
-msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
-msgstr "Остатки прежнего рига сначала удалены (мешей: %d)"
-
-# BFA - machine translated, please review
-msgid "%s already has a generated armature and was skipped"
-msgstr "У %s уже есть созданная арматура, объект пропущен"
-
-# BFA - machine translated, please review
-msgid "More meshes skipped: %d"
-msgstr "Ещё пропущено мешей: %d"
-
-# BFA - machine translated, please review
-msgid "Parent: taken from %s - the selected meshes have different parents"
-msgstr "Родитель: взят от %s - у выбранных мешей разные родители"
-
-# BFA - machine translated, please review
-msgid "Parent: none - the selected meshes have different parents"
-msgstr "Родитель: нет - у выбранных мешей разные родители"
+msgid "Leftovers of an earlier rig were removed first (objects: %d)"
+msgstr "Остатки прежнего рига сначала удалены (объектов: %d)"
 
 # BFA - machine translated, please review
 msgid "Objects parented to the rig were unparented and stay where they are: %d"
@@ -185518,12 +185502,8 @@ msgid "%s has an Array modifier. The copies follow the bones of the original onl
 msgstr "У %s есть модификатор «Массив». Копии следуют только за костями оригинала. Сначала примените модификатор, чтобы создать риг для копий"
 
 # BFA - machine translated, please review
-msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
-msgstr "Объекты с общими данными меша используют один набор весов, созданный для первого из них (объектов: %d)"
-
-# BFA - machine translated, please review
-msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
-msgstr "%s использует данные меша совместно с невыбранными объектами. Они получают группы вершин, но не арматуру"
+msgid "%s shares its mesh data with other objects. They get the vertex groups but no armature"
+msgstr "%s использует данные меша совместно с другими объектами. Они получают группы вершин, но не арматуру"
 
 # BFA - machine translated, please review
 msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
@@ -185574,24 +185554,16 @@ msgid "Shape: Separate Pieces - Weights is set to Rigid"
 msgstr "Форма: Отдельные части - Веса имеют значение «Жёсткие»"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Meshes: some skipped - see the Info editor"
-msgstr "Арматура из меша готова. Кости: %d, %.1f s. Меши: некоторые пропущены - см. редактор «Информация»"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Objects: some need a look - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Объекты: некоторые требуют внимания - см. редактор «Информация»"
 
 # BFA - machine translated, please review
 msgid "Parented"
 msgstr "Привязка к родителю"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Выбирает веса по тому, как построен риг: «Привязка к родителю» для отдельных частей, являющихся отдельными объектами, «Жёсткие» для отдельных частей в одном объекте, «Сглаживание», когда форма «Комок», и «Автоматически» для остального"
-
-# BFA - machine translated, please review
-msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
-msgstr "Каждый объект, состоящий из одной жёсткой части, становится дочерним для своей кости: без групп вершин и модификатора «Арматура». Объект, которому нужно больше одной кости, получает жёсткие веса"
-
-# BFA - machine translated, please review
-msgid "Weights: Parented - separate pieces from separate objects"
-msgstr "Веса: Привязка к родителю - отдельные части из отдельных объектов"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Выбирает веса по тому, как построен риг: «Жёсткие» для отдельных частей, «Сглаживание», когда форма «Комок», и «Автоматически» для остального"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -185608,14 +185580,6 @@ msgstr "Веса: Автоматически - форма построена и�
 # BFA - machine translated, please review
 msgid "Weights: Automatic - the shape was built from the volume"
 msgstr "Веса: Автоматически - форма построена из объёма"
-
-# BFA - machine translated, please review
-msgid "Weights: Parented - each piece is a child of its bone (objects: %d)"
-msgstr "Веса: Привязка к родителю - каждая часть является дочерней для своей кости (объектов: %d)"
-
-# BFA - machine translated, please review
-msgid "Weights: Rigid - objects that need more than one bone (objects: %d)"
-msgstr "Веса: Жёсткие - объекты, которым нужно больше одной кости (объектов: %d)"
 
 # BFA - machine translated, please review
 msgid "Bones: %d left out - without a vertex to move"
@@ -185900,3 +185864,119 @@ msgstr "Арматура из выделения"
 msgctxt "Operator"
 msgid "From Selection"
 msgstr "Из выделения"
+
+# BFA - machine translated, please review
+msgid "How the other selected objects follow the active mesh"
+msgstr "Как другие выделенные объекты следуют за активным мешем"
+
+# BFA - machine translated, please review
+msgid "Clothes for what covers skin that several bones move, Props for the rest. Cameras, lights, floors and what is far away stay as they are"
+msgstr "«Одежда» для того, что покрывает кожу, которую двигают несколько костей, «Реквизит» для остального. Камеры, источники света, полы и всё, что далеко, остаются как есть"
+
+# BFA - machine translated, please review
+msgid "Clothes"
+msgstr "Одежда"
+
+# BFA - machine translated, please review
+msgid "They bend with the active mesh: its weights are copied to them"
+msgstr "Гнутся вместе с активным мешем: его веса копируются на них"
+
+# BFA - machine translated, please review
+msgid "Each one stays stiff and follows the bone under it, its mesh is not touched"
+msgstr "Каждый остаётся жёстким и следует за костью под ним, его меш не меняется"
+
+# BFA - machine translated, please review
+msgid "Group Small Parts"
+msgstr "Группировать мелкие части"
+
+# BFA - machine translated, please review
+msgid "Count tiny loose parts such as screws, spokes and bolts as one with the larger part they sit on, so that a detailed model gets one bone per real part. The mesh is not changed"
+msgstr "Считает крошечные отдельные части, такие как винты, спицы и болты, одним целым с более крупной частью, на которой они сидят, чтобы детализированная модель получила по одной кости на настоящую часть. Меш не меняется"
+
+# BFA - machine translated, please review
+msgid "The armature is built for the active mesh: %s\n%s is larger. It is not rigged, it can only follow as clothes or a prop"
+msgstr "Арматура строится для активного меша: %s\n%s больше. Он не получает риг и может только следовать как одежда или реквизит"
+
+# BFA - machine translated, please review
+msgid "The active object is not a mesh. Click the mesh to rig last"
+msgstr "Активный объект - не меш. Щёлкните по мешу для рига последним"
+
+# BFA - machine translated, please review
+msgid "Click the mesh to rig last, it becomes the active one"
+msgstr "Щёлкните по мешу для рига последним, он станет активным"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - by how they sit on the body"
+msgstr "Выделенные объекты: одежда: %d, реквизит: %d - по тому, как они сидят на теле"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Clothes was chosen"
+msgstr "Выделенные объекты: одежда: %d, реквизит: %d - выбрано «Одежда»"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Props was chosen"
+msgstr "Выделенные объекты: одежда: %d, реквизит: %d - выбрано «Реквизит»"
+
+# BFA - machine translated, please review
+msgid "Clothes: %s - they bend with the body"
+msgstr "Одежда: %s - гнётся вместе с телом"
+
+# BFA - machine translated, please review
+msgid "Props: %s - each one follows one bone"
+msgstr "Реквизит: %s - каждый следует за одной костью"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it has no faces to bend"
+msgstr "Реквизит: %s - нет граней, чтобы гнуться"
+
+# BFA - machine translated, please review
+msgid "Props: %s - its mesh data is shared or linked"
+msgstr "Реквизит: %s - данные меша общие или связанные"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it is scaled flat"
+msgstr "Реквизит: %s - сплющен масштабом"
+
+# BFA - machine translated, please review
+msgid "Props: %s - too far from the body to take its weights"
+msgstr "Реквизит: %s - слишком далеко от тела, чтобы взять его веса"
+
+# BFA - machine translated, please review
+msgid " and %d more"
+msgstr " и ещё %d"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - the active mesh hangs on it"
+msgstr "Не привязан: %s - на нём висит активный меш"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a modifier of the active mesh uses it"
+msgstr "Не привязан: %s - его использует модификатор активного меша"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - cameras and lights stay, choose Props to bind them"
+msgstr "Не привязан: %s - камеры и свет остаются, выберите «Реквизит», чтобы привязать их"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - too far from the active mesh, choose Props to bind it"
+msgstr "Не привязан: %s - слишком далеко от активного меша, выберите «Реквизит», чтобы привязать"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it lies under the active mesh, choose Props to bind it"
+msgstr "Не привязан: %s - лежит под активным мешем, выберите «Реквизит», чтобы привязать"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - much larger than the active mesh, choose Props to bind it"
+msgstr "Не привязан: %s - намного больше активного меша, выберите «Реквизит», чтобы привязать"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its coordinates are not valid numbers or far too large"
+msgstr "Не привязан: %s - его координаты не являются допустимыми числами или слишком велики"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: %s is larger than the active mesh %s - the active mesh is rigged"
+msgstr "Выделенные объекты: %s больше активного меша %s - риг получает активный меш"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Одежда: %d, реквизит: %d. См. редактор «Информация»"
