@@ -75387,8 +75387,8 @@ msgid "Parented"
 msgstr "Untergeordnet"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Wählt die Gewichtungen passend zur Bauweise des Rigs: Starr für getrennte Teile, Weich, wenn die Form Klumpen ist, sonst Automatisch"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Wählt die Gewichtungen passend zur Bauweise des Rigs: Starr für getrennte Teile und Blöcke, Weich, wenn die Form Klumpen ist, sonst Automatisch"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -75821,3 +75821,59 @@ msgstr "Erkannt: Tierkopf (Ohren: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Erkannt: Tierkopf"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Blöcke"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Für klotzige Maschen und Maschen im Voxel-Stil: in kastenförmige Teile mit je einem Knochen, Ellbogen und Knien zerlegen. Andere Maschen werden wie mit Auto gebaut"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Form: Blöcke"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Form: Blöcke - einige geänderte Optionen gelten nicht"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Form: %s - keine Blöcke, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "ein Knochen"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Skelett aus Masche fertig. Knochen: %d, %.1f s. Form: keine Blöcke, wie mit Auto gebaut - siehe Info-Editor"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "die Masche besteht nicht aus Kästen"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "zu viele lose Teile"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "zu wenige Blöcke gefunden"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "einige Teile schweben zu weit vom Rest entfernt"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "keine Falten zwischen den Blöcken"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "die Blöcke sind keine sauberen Kästen"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Gewichtungen: Starr - jeder Block folgt seinen eigenen Knochen"

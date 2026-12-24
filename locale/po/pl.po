@@ -185460,8 +185460,8 @@ msgid "Parented"
 msgstr "Podpięte"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Dobiera wagi do sposobu zbudowania rigu: Sztywne dla oddzielnych części, Gładka, gdy Kształt to Blob, Automatyczna dla reszty"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Dobiera wagi do sposobu zbudowania rigu: Sztywne dla oddzielnych części i Bloków, Gładka, gdy Kształt to Blob, Automatyczna dla reszty"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -185894,3 +185894,59 @@ msgstr "Rozpoznano: głowa zwierzęcia (uszy: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Rozpoznano: głowa zwierzęcia"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Bloki"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Dla siatek z klocków i w stylu wokselowym: dzieli na części w kształcie pudełek, z jedną kością każda, łokciami i kolanami. Inne siatki są budowane jak przy Automatyczne"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Kształt: Bloki"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Kształt: Bloki - niektóre zmienione opcje nie mają zastosowania"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Kształt: %s - bez Bloków, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "jedna kość"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Kształt: bez Bloków, zbudowano jak Automatyczne - zobacz edytor Informacje"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "siatka nie składa się z pudełek"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "za dużo luźnych części"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "znaleziono za mało bloków"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "niektóre części unoszą się zbyt daleko od reszty"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "brak zagięć między blokami"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "bloki nie są czystymi pudełkami"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Wagi: Sztywne - każdy blok podąża za własnymi kośćmi"

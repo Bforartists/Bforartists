@@ -38,6 +38,9 @@ set(SRC
   # BFA - large to small Blob (#7373): the centre line of blobby shapes.
   from_mesh/from_mesh_animal.cc
   from_mesh/from_mesh_blob.cc
+  from_mesh/from_mesh_blocks.cc
+  from_mesh/from_mesh_blocks.hh
+  from_mesh/from_mesh_blocks_rig.cc
   from_mesh/from_mesh_build.cc
   from_mesh/from_mesh_bvh.cc
   from_mesh/from_mesh_contract.cc
@@ -50,6 +53,7 @@ set(SRC
   # BFA - heads (#7373): neck, head, jaw and ears of a standing body.
   from_mesh/from_mesh_head.cc
   from_mesh/from_mesh_graph.cc
+  from_mesh/from_mesh_grid.hh
   from_mesh/from_mesh_intern.hh
   from_mesh/from_mesh_limbs.cc
   # BFA - pieces and presets (#7373): joints of recognized parts pulled inside the mesh.

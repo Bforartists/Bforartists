@@ -54,6 +54,18 @@ constexpr float HAND_DEPTH_HIGH_FROM = 0.75f;
 HandDepth hand_depth(float detail);
 
 /**
+ * BFA - how far the knee of a straight limb (\a hip, \a knee, \a ankle) moves so that it bends
+ * toward \a forward (horizontal), at most half of \a radius. Zero when it already bends that way or
+ * clearly the other way. Also the knees and elbows of the Blocks shape (from_mesh_blocks_rig.cc),
+ * which passes the opposite direction for an elbow.
+ */
+float3 knee_forward_move(const float3 &hip,
+                         const float3 &ankle,
+                         const float3 &knee,
+                         float radius,
+                         const float2 &forward);
+
+/**
  * Look for hands in the bones of one piece and replace the bones beyond the wrist by a hand
  * template. `chains` are the chains the bones were made from (roles are set on a symmetric rig).
  * Bones of the arm chain beyond the wrist and every chain hanging on it are taken away; the arm

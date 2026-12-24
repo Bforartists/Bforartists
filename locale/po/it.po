@@ -86358,8 +86358,8 @@ msgid "Parented"
 msgstr "Imparentato"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Sceglie i pesi adatti a come è stato creato il rig: Rigido per pezzi separati, Levigato quando la Forma è Massa, Automatico per il resto"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Sceglie i pesi adatti a come è stato creato il rig: Rigido per pezzi separati e Blocchi, Levigato quando la Forma è Massa, Automatico per il resto"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -86800,3 +86800,59 @@ msgstr "Riconosciuto: testa di animale (orecchie: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Riconosciuto: testa di animale"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Blocchi"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Per mesh a blocchi e in stile voxel: tagliate in parti a forma di scatola con un osso ciascuna, gomiti e ginocchia. Le altre mesh vengono create come con Auto"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Forma: Blocchi"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Forma: Blocchi - alcune opzioni modificate non si applicano"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Forma: %s - niente Blocchi, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "un osso"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Armatura da Mesh completata. Ossa: %d, %.1f s. Forma: niente Blocchi, creata come Auto - vedi l'editor Info"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "la mesh non è fatta di scatole"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "troppe parti sciolte"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "trovati troppo pochi blocchi"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "alcune parti fluttuano troppo lontano dal resto"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "nessuna piega tra i blocchi"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "i blocchi non sono scatole pulite"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Pesi: Rigido - ogni blocco segue le proprie ossa"

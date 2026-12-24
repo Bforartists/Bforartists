@@ -105216,8 +105216,8 @@ msgid "Parented"
 msgstr "Прив'язка до батька"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Вибирає вагомості відповідно до того, як побудовано риг: «Жорсткі» для окремих частин, «Згладження», коли форма «Брила», і «Автоматично» для решти"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Вибирає вагомості відповідно до того, як побудовано риг: «Жорсткі» для окремих частин і «Блоків», «Згладження», коли форма «Брила», і «Автоматично» для решти"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -105650,3 +105650,59 @@ msgstr "Розпізнано: голова тварини (вуха: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Розпізнано: голова тварини"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Блоки"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Для блокових і воксельних сіток: розрізаються на частини у вигляді коробок, по одній кістці на кожну, з ліктями та колінами. Інші сітки будуються як у режимі «Авто»"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Форма: Блоки"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Форма: Блоки - деякі змінені параметри не діють"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Форма: %s - не Блоки, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "одна кістка"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Арматуру із сітки створено. Кістки: %d, %.1f s. Форма: не Блоки, побудовано як «Авто» - див. редактор «Інформація»"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "сітка не складається з коробок"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "забагато окремих частин"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "знайдено замало блоків"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "деякі частини висять занадто далеко від решти"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "немає складок між блоками"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "блоки не є рівними коробками"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Вагомості: Жорсткі - кожен блок іде за своїми кістками"

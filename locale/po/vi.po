@@ -185496,8 +185496,8 @@ msgid "Parented"
 msgstr "Gán Phụ Huynh"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Chọn trọng số phù hợp với cách khung rối được tạo: Cứng cho các mảnh tách rời, Làm Mịn khi Hình Dạng là Khối, Tự Động cho phần còn lại"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Chọn trọng số phù hợp với cách khung rối được tạo: Cứng cho các mảnh tách rời và Khối Hộp, Làm Mịn khi Hình Dạng là Khối, Tự Động cho phần còn lại"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -185930,3 +185930,59 @@ msgstr "Đã nhận diện: đầu động vật (tai: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Đã nhận diện: đầu động vật"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Khối Hộp"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Dành cho khung lưới dạng khối và kiểu voxel: cắt thành các phần hình hộp, mỗi phần một xương, có khuỷu tay và đầu gối. Các khung lưới khác được dựng như với Tự Động"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Hình Dạng: Khối Hộp"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Hình Dạng: Khối Hộp - một số tùy chọn đã đổi không áp dụng"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Hình Dạng: %s - không dùng được Khối Hộp, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "một xương"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Hình Dạng: không dùng được Khối Hộp, đã dựng như Tự Động - xem trình biên tập Thông Tin"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "khung lưới không được tạo từ các hộp"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "quá nhiều phần rời"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "tìm thấy quá ít khối hộp"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "một số phần lơ lửng quá xa phần còn lại"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "không có nếp gấp giữa các khối hộp"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "các khối hộp không phải là hộp gọn gàng"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Trọng Số: Cứng - mỗi khối hộp đi theo xương riêng của nó"

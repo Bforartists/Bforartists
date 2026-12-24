@@ -50,6 +50,12 @@ struct OrientedBox {
  */
 OrientedBox fit_oriented_box(const TriMeshRef &mesh, Span<int> tri_ids);
 
+/**
+ * BFA - Blocks shape (#7373): the smallest box around \a points with one side along the unit
+ * vector \a spin (the axes are not sorted by length).
+ */
+OrientedBox box_around_points(Span<float3> points, const float3 &spin);
+
 /* BFA - shared with Armature from Selection (#7381). */
 
 struct BoneFit {

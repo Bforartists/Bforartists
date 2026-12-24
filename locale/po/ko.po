@@ -168927,8 +168927,8 @@ msgid "Parented"
 msgstr "페어런트"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "리그가 만들어진 방식에 맞는 웨이트를 고릅니다: 분리된 조각은 단단함, 셰이프가 덩어리이면 스무스, 나머지는 자동화"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "리그가 만들어진 방식에 맞는 웨이트를 고릅니다: 분리된 조각과 블록은 단단함, 셰이프가 덩어리이면 스무스, 나머지는 자동화"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -169361,3 +169361,59 @@ msgstr "인식함: 동물 머리 (귀: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "인식함: 동물 머리"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "블록"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "블록 모양 및 복셀 스타일 메시용: 상자 모양의 부분으로 나누어 각각 뼈대 하나, 팔꿈치와 무릎을 만듭니다. 다른 메시는 자동과 같이 만듭니다"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "셰이프: 블록"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "셰이프: 블록 - 변경한 일부 옵션은 적용되지 않음"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "셰이프: %s - 블록 불가, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "뼈대 하나"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 셰이프: 블록 불가, 자동으로 만듦 - 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "메시가 상자로 이루어져 있지 않음"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "느슨한 부분이 너무 많음"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "찾은 블록이 너무 적음"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "일부 부분이 나머지에서 너무 멀리 떠 있음"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "블록 사이에 접힌 선이 없음"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "블록이 깔끔한 상자가 아님"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "웨이트: 단단한 - 모든 블록이 자신의 뼈대를 따름"
