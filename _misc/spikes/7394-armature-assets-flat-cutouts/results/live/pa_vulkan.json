@@ -1,0 +1,124 @@
+{
+ "tag": "pa",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "r2: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "REPLACE: Build asks before replacing parents",
+   "ok": true,
+   "questions": [
+    [
+     "hand.L",
+     "ctrl arm.L"
+    ],
+    [
+     "forearm.L",
+     "ctrl arm.L"
+    ],
+    [
+     "upper_arm.L",
+     "ctrl arm.L"
+    ]
+   ]
+  },
+  {
+   "name": "REPLACE: answer button found",
+   "ok": true,
+   "x": 830.5
+  },
+  {
+   "name": "REPLACE: built, pieces on bones",
+   "ok": true,
+   "onbone": [
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L"
+   ],
+   "bones": 14
+  },
+  {
+   "name": "REPLACE: one Ctrl+Z restores parents and places",
+   "ok": true,
+   "changed": []
+  },
+  {
+   "name": "k2: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "KEEP: Build asks before replacing parents",
+   "ok": true,
+   "questions": [
+    [
+     "hand.L",
+     "ctrl arm.L"
+    ],
+    [
+     "forearm.L",
+     "ctrl arm.L"
+    ],
+    [
+     "upper_arm.L",
+     "ctrl arm.L"
+    ]
+   ]
+  },
+  {
+   "name": "KEEP: answer button found",
+   "ok": true,
+   "x": 830.5
+  },
+  {
+   "name": "KEEP: built, parents kept",
+   "ok": true,
+   "onbone": [],
+   "bones": 14
+  },
+  {
+   "name": "KEEP: one Ctrl+Z restores parents and places",
+   "ok": true,
+   "changed": []
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.5121941566467285
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drag_state": {
+  "r1_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  },
+  "k1_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  }
+ },
+ "replace_x": 830.5,
+ "elapsed_s": 32.9,
+ "all_ok": true
+}

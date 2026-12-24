@@ -1,0 +1,43 @@
+{
+ "backdrop_3m": {
+  "first_ms": 124,
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.6%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 3.6%",
+  "beside": "refused: this is the body: drop on an arm piece",
+  "spine": [
+   "Plane"
+  ]
+ },
+ "backdrop_8m": {
+  "first_ms": 76,
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 3.6%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 4.6%",
+  "beside": "refused: this is the body: drop on an arm piece",
+  "spine": [
+   "Plane"
+  ]
+ },
+ "backdrop_20m": {
+  "first_ms": 73,
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 5.7%",
+  "leg": "[['Thigh_L'], ['Shin_L', 'Foot_L'], ['Shin_L', 'Foot_L']] ask [] worst 6.4%",
+  "beside": "refused: this is the body: drop on an arm piece",
+  "spine": [
+   "Plane"
+  ]
+ },
+ "backdrop_60m": {
+  "first_ms": 207,
+  "arm": "refused: only a short piece here, with nothing joined to it: drop on the upper arm or forearm",
+  "leg": "refused: only a short piece here, with nothing joined to it: drop on the thigh or shin",
+  "beside": "refused: only a short piece here, with nothing joined to it: drop on the upper arm or forearm",
+  "spine": [
+   "Plane"
+  ]
+ },
+ "two_characters_one_backdrop": {
+  "A_arm.L": "Character Rig/Arm.L",
+  "B_arm.L": "Character Rig/Arm.L.001",
+  "B_leg.R": "Character Rig/Leg.L"
+ }
+}

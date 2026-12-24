@@ -1,0 +1,93 @@
+{
+ "tag": "P_k_backdrop",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "spine opens the adjust mode",
+   "ok": true,
+   "chosen": [
+    "torso"
+   ]
+  },
+  {
+   "name": "02: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "spine built",
+   "ok": true,
+   "bones": 10,
+   "parents": {}
+  },
+  {
+   "name": "05: Build button found",
+   "ok": true,
+   "x": 910.5
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.9279074668884277
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drag": {
+  "01_spine": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "04_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  }
+ },
+ "chosen": [
+  "torso"
+ ],
+ "arm_hangs_from": "SOCK-shoulder.L",
+ "bones": [
+  "root",
+  "spine_hips",
+  "spine_1",
+  "spine_2",
+  "spine_chest",
+  "fk_upper_arm.L",
+  "fk_forearm.L",
+  "fk_hand.L",
+  "ik_upper_arm.L",
+  "ik_forearm.L",
+  "ik_hand_m.L",
+  "ik_arm_pole.L",
+  "ik_hand.L"
+ ],
+ "still": [
+  "torso",
+  "head",
+  "thigh.L",
+  "shin.L",
+  "foot.L",
+  "upper_arm.R",
+  "forearm.R",
+  "hand.R",
+  "thigh.R",
+  "shin.R",
+  "foot.R",
+  "bg"
+ ],
+ "elapsed_s": 24.9,
+ "all_ok": true
+}

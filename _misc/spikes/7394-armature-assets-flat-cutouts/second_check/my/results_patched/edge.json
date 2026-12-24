@@ -1,0 +1,547 @@
+{
+ "hidden_eye": {
+  "hand": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "forearm": "[['UpArm_L'], ['LoArm_L'], ['LoArm_L']] ask [2] worst 16.6%"
+ },
+ "hidden_viewport": {
+  "hand": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "forearm": "[['UpArm_L'], ['LoArm_L'], ['LoArm_L']] ask [2] worst 16.6%"
+ },
+ "hidden_collection": {
+  "hand": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "forearm": "[['UpArm_L'], ['LoArm_L'], ['LoArm_L']] ask [2] worst 16.6%"
+ },
+ "hidden_select": {
+  "hand": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%",
+  "forearm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%"
+ },
+ "linked_link": {
+  "state": "refused: Hand_L is linked from another file: make a library override first",
+  "build": "RAISES IndexError('list index out of range')",
+  "objects_left_over": 0
+ },
+ "linked_override": {
+  "state": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask []",
+  "build": "built, pieces ['Hand_L', 'LoArm_L', 'UpArm_L'], parents ['Character Rig', 'Character Rig', 'Character Rig']",
+  "objects_left_over": 1
+ },
+ "collection_instance": {
+  "state": "refused: nothing readable under the cursor: drop on a piece of the character"
+ },
+ "empty_picture": {
+  "on_it": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "next_piece": "[['LoArm_L'], ['LoArm_L'], ['Hand_L']] ask [1] worst 41.7%"
+ },
+ "empty_picture_alone": {
+  "state": "refused: nothing readable under the cursor: drop on a piece of the character"
+ },
+ "reference_empty_alone": {
+  "state": "not flat, kind doubtful/None: the ray hits no mesh"
+ },
+ "reference_with_character": {
+  "beside": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "on_arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%"
+ },
+ "bare_floor": {
+  "arm": "refused: only a short piece here, with nothing joined to it: drop on the upper arm or forearm",
+  "leg": "refused: only a short piece here, with nothing joined to it: drop on the thigh or shin",
+  "spine": "refused: one picture of a whole figure: the torso has to be a piece of its own"
+ },
+ "bare_wall": {
+  "arm": "refused: only a short piece here, with nothing joined to it: drop on the upper arm or forearm",
+  "leg": "refused: only a short piece here, with nothing joined to it: drop on the thigh or shin",
+  "spine": "refused: one picture of a whole figure: the torso has to be a piece of its own"
+ },
+ "character_with_backdrop": {
+  "beside": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 3.8%"
+ },
+ "modifier_MIRROR_arm.L": {
+  "r": "refused: a modifier adds geometry to m_UpArm_L: apply it first"
+ },
+ "modifier_MIRROR_arm.R": {
+  "r": "refused: a modifier adds geometry to m_UpArm_L: apply it first"
+ },
+ "modifier_SOLIDIFY_arm.L": {
+  "r": "not flat, kind ok/mesh: "
+ },
+ "modifier_SOLIDIFY_arm.R": {
+  "r": "not flat, kind doubtful/None: the ray hits no mesh"
+ },
+ "modifier_SUBSURF_arm.L": {
+  "r": "refused: a modifier adds geometry to m_UpArm_L: apply it first"
+ },
+ "modifier_SUBSURF_arm.R": {
+  "r": "refused: nothing readable under the cursor: drop on a piece of the character"
+ },
+ "p_none_replace": {
+  "asked": 0,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_none_keep": {
+  "asked": 0,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_chain_replace": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_chain_keep": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [
+   "Hand_L",
+   "LoArm_L",
+   "UpArm_L"
+  ],
+  "posed_mm": {
+   "UpArm_L": 0,
+   "LoArm_L": 0,
+   "Hand_L": 0
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_empty_replace": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_empty_keep": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [
+   "Hand_L",
+   "LoArm_L",
+   "UpArm_L"
+  ],
+  "posed_mm": {
+   "UpArm_L": 0,
+   "LoArm_L": 0,
+   "Hand_L": 0
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_bone_replace": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_bone_keep": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [
+   "Hand_L",
+   "LoArm_L",
+   "UpArm_L"
+  ],
+  "posed_mm": {
+   "UpArm_L": 0,
+   "LoArm_L": 0,
+   "Hand_L": 0
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_childof_replace": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_childof_keep": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [
+   "Hand_L",
+   "LoArm_L",
+   "UpArm_L"
+  ],
+  "posed_mm": {
+   "UpArm_L": 0,
+   "LoArm_L": 0,
+   "Hand_L": 0
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_childof_moved_replace": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 356,
+   "Hand_L": 448
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_childof_moved_keep": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [
+   "Hand_L",
+   "LoArm_L",
+   "UpArm_L"
+  ],
+  "posed_mm": {
+   "UpArm_L": 0,
+   "LoArm_L": 0,
+   "Hand_L": 0
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_anim_replace": {
+  "asked": 0,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_anim_keep": {
+  "asked": 0,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_scaled_replace": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 358,
+   "Hand_L": 450
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 1e-06
+ },
+ "p_scaled_keep": {
+  "asked": 3,
+  "build_moved_mm": 0.0,
+  "kept": [
+   "Hand_L",
+   "LoArm_L",
+   "UpArm_L"
+  ],
+  "posed_mm": {
+   "UpArm_L": 0,
+   "LoArm_L": 0,
+   "Hand_L": 0
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_delta_replace": {
+  "asked": 0,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_delta_keep": {
+  "asked": 0,
+  "build_moved_mm": 0.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 153,
+   "LoArm_L": 357,
+   "Hand_L": 449
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_fake_user_replace": {
+  "asked": 0,
+  "build_moved_mm": 1000000000000.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 207,
+   "LoArm_L": 648
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "p_fake_user_keep": {
+  "asked": 0,
+  "build_moved_mm": 1000000000000.0,
+  "kept": [],
+  "posed_mm": {
+   "UpArm_L": 207,
+   "LoArm_L": 648
+  },
+  "others_mm": 0.0,
+  "removed_mm": 0.0,
+  "differs": [],
+  "shear": 0.0
+ },
+ "oblique_chibi": {
+  "deg0": [
+   "4.4%",
+   "3.8%"
+  ],
+  "deg20": [
+   "4.4%",
+   "3.8%"
+  ],
+  "deg40": [
+   "4.4%",
+   "3.8%"
+  ],
+  "deg60": [
+   "4.4%",
+   "3.8%"
+  ],
+  "deg75": [
+   "refused: seen too much from the side: turn the view to the f",
+   "refused: seen too much from the side: turn the view to the f"
+  ],
+  "deg180": [
+   "4.4%",
+   "3.8%"
+  ]
+ },
+ "oblique_two_piece": {
+  "deg0": [
+   "2.9%",
+   "2.5%"
+  ],
+  "deg20": [
+   "2.9%",
+   "2.5%"
+  ],
+  "deg40": [
+   "2.9%",
+   "2.5%"
+  ],
+  "deg60": [
+   "2.9%",
+   "2.5%"
+  ],
+  "deg75": [
+   "refused: seen too much from the side: turn the view to the f",
+   "refused: seen too much from the side: turn the view to the f"
+  ],
+  "deg180": [
+   "2.9%",
+   "2.5%"
+  ]
+ },
+ "oblique_run_left": {
+  "deg0": [
+   "3.1%",
+   "1.0%"
+  ],
+  "deg20": [
+   "3.1%",
+   "1.0%"
+  ],
+  "deg40": [
+   "3.1%",
+   "1.0%"
+  ],
+  "deg60": [
+   "3.1%",
+   "1.0%"
+  ],
+  "deg75": [
+   "refused: seen too much from the side: turn the view to the f",
+   "refused: seen too much from the side: turn the view to the f"
+  ],
+  "deg180": [
+   "refused: this is the body: drop on an arm piece",
+   "1.0%"
+  ]
+ },
+ "sprite_sheet_two_piece": {
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['LoArm_L']] ask [] worst 2.9%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 2.5%",
+  "objects": 12,
+  "pieces_read": 12,
+  "lost": []
+ },
+ "sprite_sheet_face": {
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 1.2%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 2.2%",
+  "objects": 30,
+  "pieces_read": 15,
+  "lost": [
+   "Brow_L",
+   "Brow_R",
+   "Button0",
+   "Button1",
+   "Button2",
+   "Button3",
+   "Button4",
+   "Ear_L",
+   "Ear_R",
+   "Eye_L",
+   "Eye_R",
+   "Mouth",
+   "Nose",
+   "Pupil_L",
+   "Pupil_R"
+  ]
+ },
+ "two_characters_apart": {
+  "A_arm.L": "Character Rig/Arm.L",
+  "A_leg.L": "Character Rig/Leg.L",
+  "B_arm.L": "Character Rig.001/Arm.L",
+  "B_leg.L": "Character Rig.001/Leg.L",
+  "A_arm.R": "Character Rig/Arm.R",
+  "B_arm.R": "Character Rig.001/Arm.R"
+ },
+ "character_5m_to_the_side_names": {
+  "arm.L": "Arm.L",
+  "arm.R": "Arm.R",
+  "leg.L": "Leg.L",
+  "leg.R": "Leg.R"
+ },
+ "backdrop_3m": {
+  "first_ms": 57,
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 3.8%",
+  "beside": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "spine": [
+   "Torso",
+   "Head"
+  ]
+ },
+ "backdrop_8m": {
+  "first_ms": 54,
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 3.8%",
+  "beside": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "spine": [
+   "Torso",
+   "Head"
+  ]
+ },
+ "backdrop_20m": {
+  "first_ms": 56,
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 3.8%",
+  "beside": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "spine": [
+   "Torso",
+   "Head"
+  ]
+ },
+ "backdrop_60m": {
+  "first_ms": 55,
+  "arm": "[['UpArm_L'], ['LoArm_L'], ['Hand_L']] ask [] worst 4.4%",
+  "leg": "[['Thigh_L'], ['Shin_L'], ['Foot_L']] ask [] worst 3.8%",
+  "beside": "refused: nothing readable under the cursor: drop on a piece of the character",
+  "spine": [
+   "Torso",
+   "Head"
+  ]
+ },
+ "two_characters_one_backdrop": {
+  "A_arm.L": "Character Rig/Arm.L",
+  "B_arm.L": "Character Rig.001/Arm.L",
+  "B_leg.R": "Character Rig.001/Leg.R"
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "tag": "r2_quad",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "01_spine: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "body"
+   ]
+  },
+  {
+   "name": "03: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "04_leg.FL: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "foot.FL",
+    "shin.FL",
+    "thigh.FL"
+   ]
+  },
+  {
+   "name": "05_leg.FL: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "04_leg.HL: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "foot.HL",
+    "shin.HL",
+    "thigh.HL"
+   ]
+  },
+  {
+   "name": "05_leg.HL: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "04_leg.FR: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "foot.FR",
+    "shin.FR",
+    "thigh.FR"
+   ]
+  },
+  {
+   "name": "05_leg.FR: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "04_leg.HR: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "foot.HR",
+    "shin.HR",
+    "thigh.HR"
+   ]
+  },
+  {
+   "name": "05_leg.HR: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "one armature, front and hind legs by name",
+   "ok": true,
+   "rigs": 1,
+   "legs": [
+    "Leg.Front.L",
+    "Leg.Front.R",
+    "Leg.Hind.L",
+    "Leg.Hind.R"
+   ]
+  },
+  {
+   "name": "the body control takes the body down, the feet stay",
+   "ok": true,
+   "moved_m": {
+    "body": 0.12,
+    "head": 0.0,
+    "thigh.FL": 0.125,
+    "shin.FL": 0.093,
+    "foot.FL": 0.0,
+    "thigh.FR": 0.108,
+    "shin.FR": 0.086,
+    "foot.FR": 0.0,
+    "thigh.HL": 0.105,
+    "shin.HL": 0.057,
+    "foot.HL": 0.0,
+    "thigh.HR": 0.094,
+    "shin.HR": 0.048,
+    "foot.HR": 0.0
+   }
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.315524101257324
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "elapsed_s": 47.6,
+ "all_ok": true
+}

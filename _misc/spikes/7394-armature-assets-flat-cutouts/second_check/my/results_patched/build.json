@@ -1,0 +1,1197 @@
+[
+ {
+  "case": "chibi",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 1.0,
+     "shoulder_R": 1.2,
+     "hip_L": 2.0,
+     "hip_R": 2.0
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 2,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "lanky",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 0.4,
+     "shoulder_R": 0.4,
+     "hip_L": 0.5,
+     "hip_R": 0.5
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "tiny_far",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 0.5,
+     "shoulder_R": 0.1,
+     "hip_L": 0.2,
+     "hip_R": 0.1
+    },
+    "moved_mm": 42553191489361.7,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.3247
+   },
+   "arm.L": {
+    "moved_mm": 2.3425,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.3247,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 1.2332,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 1.9547,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.6493,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 1.6056,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 2.376,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.974,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 1.3093,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 1.5905,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 1.2986,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.7851,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "huge_floor",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 8.8,
+     "shoulder_R": 1.6,
+     "hip_L": 1.0,
+     "hip_R": 2.0
+    },
+    "moved_mm": 28571428571.4286,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "run_left",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 1.0,
+     "shoulder_R": 20.8,
+     "hip_L": 1.7,
+     "hip_R": 12.3
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [
+     "Hand_R"
+    ],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L.001",
+     "fk_shin.L.001"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "tpose",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 8.0,
+     "shoulder_R": 7.6,
+     "hip_L": 2.7,
+     "hip_R": 2.7
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 0.0003,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "two_piece",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 0.8,
+     "shoulder_R": 0.7,
+     "hip_L": 1.1,
+     "hip_R": 1.1
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 2,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 2,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 2,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 2,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "two_close",
+  "parts": {
+   "A_spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 0.8,
+     "shoulder_R": 0.7,
+     "hip_L": 1.1,
+     "hip_R": 1.1
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "A_arm.L": {
+    "moved_mm": 0.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "A_leg.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "A_arm.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "A_leg.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   },
+   "B_spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 0.7,
+     "shoulder_R": 0.7,
+     "hip_L": 0.9,
+     "hip_R": 0.8
+    },
+    "exception": "Traceback (most recent call last):\n  File \"<work>\\7394_flat_cutouts\\second_check\\my\\m_build.py\", line 41, in <module>\n    rep, rig = build(st, kind, True, T, limb)\n               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>\\7394_flat_cutouts\\second_check\\my\\rlib.py\", line 108, in build\n    A.apply_session(bpy.context)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"<work>/7394_flat_cutouts/second_check/my/../code_patched\\bfa_rigging\\adjust.py\", line 869, in apply_session\n    rep = drop.build_from_state(context, st, defn, opts=opts)\n  File \"<work>/7394_flat_cutouts/second_check/my/../code_patched\\bfa_rigging\\drop.py\", line 1145, in build_from_state\n    raise RuntimeError(\"nothing to build: this rig already has a spine\")\nRuntimeError: nothing to build: this rig already has a spine\n"
+   },
+   "B_arm.L": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L.001",
+     "fk_forearm.L.001"
+    ]
+   },
+   "B_leg.L": {
+    "moved_mm": 0.0002,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L.001",
+     "fk_shin.L.001"
+    ]
+   },
+   "B_arm.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L.002",
+     "fk_forearm.L.002"
+    ]
+   },
+   "B_leg.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L.002",
+     "fk_shin.L.002"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "ape",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 11.1,
+     "shoulder_R": 11.1,
+     "hip_L": 3.8,
+     "hip_R": 4.0
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 2,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ },
+ {
+  "case": "face",
+  "parts": {
+   "spine": {
+    "sockets_off_pct": {
+     "shoulder_L": 0.8,
+     "shoulder_R": 0.8,
+     "hip_L": 0.9,
+     "hip_R": 0.9
+    },
+    "moved_mm": 1000000000000.0,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 10,
+    "pieces": 1,
+    "hangs": [],
+    "off_plane_mm": 0.0
+   },
+   "arm.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.L"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0001,
+    "fk": [
+     "fk_upper_arm.L",
+     "fk_forearm.L"
+    ]
+   },
+   "leg.L": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.L",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.L",
+     "fk_shin.L"
+    ]
+   },
+   "arm.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 13,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-shoulder.R"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0001,
+    "fk": [
+     "fk_upper_arm.R",
+     "fk_forearm.R"
+    ]
+   },
+   "leg.R": {
+    "moved_mm": 0.0001,
+    "remove_mm": 0.0,
+    "remove_changed": [],
+    "rig": "Character Rig",
+    "bones": 21,
+    "pieces": 3,
+    "hangs": [
+     "SOCK-hip.R",
+     "root"
+    ],
+    "off_plane_mm": 0.0,
+    "posed_other_mm": 0.0,
+    "own_still": [],
+    "own": 3,
+    "left": [],
+    "out_of_plane_mm": 0.0,
+    "fk": [
+     "fk_thigh.R",
+     "fk_shin.R"
+    ]
+   }
+  },
+  "rigs": [
+   "Character Rig"
+  ]
+ }
+]

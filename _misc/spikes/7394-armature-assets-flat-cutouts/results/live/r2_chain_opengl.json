@@ -1,0 +1,64 @@
+{
+ "tag": "r2_chain",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "01_arm: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L"
+   ]
+  },
+  {
+   "name": "02: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "IK: no FK control is shown",
+   "ok": true,
+   "shown": [
+    "ik_arm_pole.L",
+    "ik_hand.L"
+   ]
+  },
+  {
+   "name": "FK: the FK chain is shown, the IK controls are not",
+   "ok": true,
+   "shown": [
+    "fk_forearm.L",
+    "fk_hand.L",
+    "fk_upper_arm.L"
+   ]
+  },
+  {
+   "name": "back to IK",
+   "ok": true,
+   "shown": [
+    "ik_arm_pole.L",
+    "ik_hand.L"
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "elapsed_s": 20.3,
+ "all_ok": true
+}

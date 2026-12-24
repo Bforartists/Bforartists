@@ -1,0 +1,31 @@
+{
+ "tag": "p_4096",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "hover",
+   "ok": true,
+   "first_ms": 1420,
+   "median_ms": 1.76,
+   "max_ms": 2.6
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "elapsed_s": 19.1,
+ "all_ok": true
+}

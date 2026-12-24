@@ -1,0 +1,25 @@
+{
+ "tag": "f0",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "adjust mode open",
+   "ok": true,
+   "flat": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "elapsed_s": 30.4,
+ "all_ok": true
+}

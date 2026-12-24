@@ -1,0 +1,62 @@
+{
+ "tag": "h_off",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "OBJECT, noise: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "OBJECT, changed script: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "OBJECT, on and off: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "EDIT, noise: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "EDIT, changed script: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "EDIT, on and off: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "POSE, noise: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "POSE, changed script: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  },
+  {
+   "name": "POSE, on and off: same pixels",
+   "ok": true,
+   "different": 0,
+   "box": null
+  }
+ ],
+ "elapsed_s": 25.1,
+ "all_ok": true
+}

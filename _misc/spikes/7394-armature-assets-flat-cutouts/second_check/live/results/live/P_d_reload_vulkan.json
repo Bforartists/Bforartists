@@ -1,0 +1,64 @@
+{
+ "tag": "P_d_reload",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "adjusting",
+   "ok": true
+  },
+  {
+   "name": "save in the middle keeps the mode",
+   "ok": true
+  },
+  {
+   "name": "reopen in the middle: mode gone, nothing built",
+   "ok": false,
+   "bones": [
+    1
+   ]
+  },
+  {
+   "name": "a drop works after reopening",
+   "ok": true
+  },
+  {
+   "name": "new file in the middle",
+   "ok": true
+  },
+  {
+   "name": "off and on twice in the window",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.1583309173583984
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drag": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "03_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  }
+ },
+ "elapsed_s": 30.0,
+ "all_ok": false
+}

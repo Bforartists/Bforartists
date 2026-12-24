@@ -1,0 +1,17 @@
+{
+ "512": {
+  "first_ms": 68.7,
+  "steady_median_ms": 1.6,
+  "steady_max_ms": 2.2
+ },
+ "1024": {
+  "first_ms": 189.8,
+  "steady_median_ms": 1.6,
+  "steady_max_ms": 2.4
+ },
+ "2048": {
+  "first_ms": 632.7,
+  "steady_median_ms": 1.62,
+  "steady_max_ms": 3.0
+ }
+}

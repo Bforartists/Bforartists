@@ -24,6 +24,10 @@ not renamed.
 | `attach.py` | opt-in attaching: rigid parenting to bones, the skin rules, envelopes |
 | `adjust.py` | the adjust mode: session, handles (a gizmo group), snapping, drawing, Build / Apply |
 | `adjust_ui.py` | the header block, operators, sidebar and tool shelf panels, menu entries, keymap |
+| `flat.py` | BFA #7394: flat cutouts read as what the artist sees: pieces, their visible pixels, the character's plane |
+| `flat_chain.py` | BFA #7394: which pieces make the limb, its joints, the artist's corrections, the reasons for refusing |
+| `flat_attach.py` | BFA #7394: pieces bone parented or weighted to the built bones, and taking that back |
+| `flat_ui.py` | BFA #7394: the flat drop state, clicks in the adjust mode, the area highlight |
 | `contract.py` | the part contract (#7324): what the drop, the guesses and the adjust mode read about a part; validation; the first guess from an armature |
 | `refit.py` | builder (a) of the contract: a part's own armature copied into a rig and refitted to the placed joints; rebuild in place; a part cut from a rig |
 | `partedit.py`, `partedit_ui.py` | Asset Edit Mode: session, handles (a gizmo group), drawing, Save Armature Asset, save to the library; header block, operators, panels, menus, keymap, preferences |
@@ -73,6 +77,16 @@ While the wizard or Asset Edit Mode is on the armature is shown in its rest posi
 way out and before a file is saved. A made asset dropped on a mesh the finder does not fit gets its own shape at the cursor. A target rig with a non-uniform scale is refused.
 
 The contract and the refit rule are written down in `PART_CONTRACT.md` of the research folder.
+
+## Only the chain in use is shown
+
+An arm or a leg built by the recipe has a driver on the Hide of each FK and IK control. It reads the limb's IK/FK property: at 1 the FK chain is hidden, at 0 the IK controls are, in between both show. Bone
+collections are not changed (a limb's controls are in the armature-wide FK or IK collection and in the limb's own, so hiding a collection cannot tell two limbs apart).
+
+## Flat characters: what goes together
+
+A character is what hangs from one torso: two torsos side by side are two characters and get an armature each. A Spine takes the torso and what sits on the head. A torso that lies across is a body on all
+fours: the spine runs from the hind end to the head end, both socket pairs take legs, and the legs are named Leg.Front.L, Leg.Hind.R and so on.
 
 ## Edit data and built bones
 

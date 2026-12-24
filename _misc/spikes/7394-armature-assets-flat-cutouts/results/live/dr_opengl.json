@@ -1,0 +1,80 @@
+{
+ "tag": "dr",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "dragging the elbow handle moves that joint only, in the plane",
+   "ok": true,
+   "before": [
+    0.3813,
+    -0.043,
+    1.1805
+   ],
+   "after": [
+    0.5057,
+    -0.043,
+    1.2205
+   ]
+  },
+  {
+   "name": "Ctrl+Z takes the drag back",
+   "ok": true,
+   "now": [
+    0.3813,
+    -0.043,
+    1.1805
+   ]
+  },
+  {
+   "name": "F flips the root end",
+   "ok": true,
+   "root": [
+    0.5804,
+    -0.043,
+    0.8352
+   ],
+   "was_tip": [
+    0.6051,
+    -0.043,
+    0.7931
+   ]
+  },
+  {
+   "name": "F again: back",
+   "ok": true
+  },
+  {
+   "name": "Esc leaves without building",
+   "ok": true,
+   "bones": 1
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "drag_state": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  }
+ },
+ "elapsed_s": 21.1,
+ "all_ok": true
+}

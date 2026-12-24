@@ -21,9 +21,10 @@ bl_info = {
 }
 
 import importlib
+from . import flat, flat_chain, flat_attach, flat_ui          # BFA #7394 - flat rigs
 from . import placement, tube, proxy, build, limb, guess, attach, contract, tile, refit, drop, ops, adjust, partedit, partedit_ui, adjust_ui, shelf, entry, bias, wizard
 
-_modules = (placement, tube, proxy, build, limb, guess, attach, contract, tile, refit, drop, ops, adjust, partedit, partedit_ui, adjust_ui, shelf, entry, bias, wizard)
+_modules = (flat, flat_chain, flat_attach, flat_ui, placement, tube, proxy, build, limb, guess, attach, contract, tile, refit, drop, ops, adjust, partedit, partedit_ui, adjust_ui, shelf, entry, bias, wizard)
 
 
 def register():

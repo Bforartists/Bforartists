@@ -1,0 +1,58 @@
+{
+ "tag": "r2_keep",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "01_arm: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L"
+   ]
+  },
+  {
+   "name": "02: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "Build asks",
+   "ok": true,
+   "line": "Replace 3 parents? Kept pieces will not follow"
+  },
+  {
+   "name": "the question says what Keep does",
+   "ok": true,
+   "line": "Replace 3 parents? Kept pieces will not follow"
+  },
+  {
+   "name": "03_question: button found",
+   "ok": true,
+   "x": 830.5
+  },
+  {
+   "name": "Keep: built, parents as they were",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.5121941566467285
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "elapsed_s": 20.3,
+ "all_ok": true
+}

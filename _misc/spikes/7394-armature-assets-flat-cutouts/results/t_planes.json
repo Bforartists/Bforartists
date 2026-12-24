@@ -1,0 +1,92 @@
+[
+ {
+  "case": "flat_image",
+  "limb": "arm.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 230
+ },
+ {
+  "case": "flat_image",
+  "limb": "leg.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 245
+ },
+ {
+  "case": "side_walk",
+  "limb": "arm.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 267
+ },
+ {
+  "case": "side_walk",
+  "limb": "leg.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 318
+ },
+ {
+  "case": "tilt_x30",
+  "limb": "arm.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.001,
+  "ik_out_of_plane_mm": 0.001,
+  "ik_in_plane_mm": 274
+ },
+ {
+  "case": "tilt_x30",
+  "limb": "leg.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 305
+ },
+ {
+  "case": "tilted_parented",
+  "limb": "arm.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.001,
+  "ik_out_of_plane_mm": 0.001,
+  "ik_in_plane_mm": 294
+ },
+ {
+  "case": "tilted_parented",
+  "limb": "leg.L",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 253
+ },
+ {
+  "case": "quadruped",
+  "limb": "leg.FL",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 288
+ },
+ {
+  "case": "quadruped",
+  "limb": "leg.HL",
+  "joints_off_one_plane_mm": 0.0,
+  "bend_axis_off_normal_deg": 0.0,
+  "pole_off_plane_mm": 0.0,
+  "ik_out_of_plane_mm": 0.0,
+  "ik_in_plane_mm": 210
+ }
+]

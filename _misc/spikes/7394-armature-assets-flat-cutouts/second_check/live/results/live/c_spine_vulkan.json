@@ -1,0 +1,108 @@
+{
+ "tag": "c_spine",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "spine opens the adjust mode",
+   "ok": true,
+   "chosen": [
+    "Torso"
+   ]
+  },
+  {
+   "name": "02: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "spine built",
+   "ok": true,
+   "bones": 10,
+   "parents": {}
+  },
+  {
+   "name": "05: Build button found",
+   "ok": true,
+   "x": 910.5
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.1583309173583984
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drag": {
+  "01_spine": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "04_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  }
+ },
+ "chosen": [
+  "Torso"
+ ],
+ "arm_hangs_from": "SOCK-shoulder.L",
+ "bones": [
+  "root",
+  "spine_hips",
+  "spine_1",
+  "spine_2",
+  "spine_chest",
+  "fk_upper_arm.L",
+  "fk_forearm.L",
+  "fk_hand.L",
+  "ik_upper_arm.L",
+  "ik_forearm.L",
+  "ik_hand_m.L",
+  "ik_arm_pole.L",
+  "ik_hand.L"
+ ],
+ "still": [
+  "Thigh_L",
+  "Shin_L",
+  "Foot_L",
+  "UpArm_R",
+  "LoArm_R",
+  "Hand_R",
+  "Thigh_R",
+  "Shin_R",
+  "Foot_R",
+  "Torso",
+  "Head",
+  "Fringe",
+  "Nose",
+  "Mouth",
+  "Eye_L",
+  "Pupil_L",
+  "Brow_L",
+  "Ear_L",
+  "Eye_R",
+  "Pupil_R",
+  "Brow_R",
+  "Ear_R",
+  "Button0",
+  "Button1",
+  "Button2",
+  "Button3",
+  "Button4"
+ ],
+ "elapsed_s": 24.9,
+ "all_ok": true
+}

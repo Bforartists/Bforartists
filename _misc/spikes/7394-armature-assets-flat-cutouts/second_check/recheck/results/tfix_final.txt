@@ -1,0 +1,36 @@
+RES front_clothes spine_first spine chosen ['torso', 'head'] front 0
+RES front_clothes spine_first armatures 1 colls ['Controls', 'FK', 'Sockets', 'Spine', 'Mechanism', 'IK', 'Deform', 'Arm.L', 'Leg.L', 'Arm.R', 'Leg.R']
+RES     fk_upper_arm.L hangs from SOCK-shoulder.L
+RES     fk_upper_arm.R hangs from SOCK-shoulder.R
+RES     fk_thigh.L hangs from SOCK-hip.L
+RES     fk_thigh.R hangs from SOCK-hip.R
+RES IK shown FK/IK ['foot_roll.L', 'foot_roll.R', 'ik_arm_pole.L', 'ik_arm_pole.R', 'ik_foot.L', 'ik_foot.R', 'ik_hand.L', 'ik_hand.R', 'ik_leg_pole.L', 'ik_leg_pole.R', 'ik_toe.L', 'ik_toe.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES FK shown FK/IK ['fk_foot.L', 'fk_foot.R', 'fk_forearm.L', 'fk_forearm.R', 'fk_hand.L', 'fk_hand.R', 'fk_shin.L', 'fk_shin.R', 'fk_thigh.L', 'fk_thigh.R', 'fk_toe.L', 'fk_toe.R', 'fk_upper_arm.L', 'fk_upper_arm.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES half shown 30
+RES front_clothes legs_first spine chosen ['torso', 'head'] front 0
+RES front_clothes legs_first armatures 1 colls ['Controls', 'FK', 'Mechanism', 'IK', 'Deform', 'Arm.L', 'Leg.L', 'Arm.R', 'Leg.R', 'Sockets', 'Spine']
+RES     fk_upper_arm.L hangs from SOCK-shoulder.L
+RES     fk_upper_arm.R hangs from SOCK-shoulder.R
+RES     fk_thigh.L hangs from SOCK-hip.L
+RES     fk_thigh.R hangs from SOCK-hip.R
+RES IK shown FK/IK ['foot_roll.L', 'foot_roll.R', 'ik_arm_pole.L', 'ik_arm_pole.R', 'ik_foot.L', 'ik_foot.R', 'ik_hand.L', 'ik_hand.R', 'ik_leg_pole.L', 'ik_leg_pole.R', 'ik_toe.L', 'ik_toe.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES FK shown FK/IK ['fk_foot.L', 'fk_foot.R', 'fk_forearm.L', 'fk_forearm.R', 'fk_hand.L', 'fk_hand.R', 'fk_shin.L', 'fk_shin.R', 'fk_thigh.L', 'fk_thigh.R', 'fk_toe.L', 'fk_toe.R', 'fk_upper_arm.L', 'fk_upper_arm.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES half shown 30
+RES quadruped spine_first spine chosen ['body'] front 1
+RES quadruped spine_first armatures 1 colls ['Controls', 'FK', 'Sockets', 'Spine', 'Mechanism', 'IK', 'Deform', 'Leg.Front.R', 'Leg.Front.L', 'Leg.Hind.R', 'Leg.Hind.L']
+RES     fk_thigh.Front.L hangs from SOCK-shoulder.L
+RES     fk_thigh.Front.R hangs from SOCK-shoulder.R
+RES     fk_thigh.Hind.L hangs from SOCK-hip.L
+RES     fk_thigh.Hind.R hangs from SOCK-hip.R
+RES IK shown FK/IK ['foot_roll.Front.L', 'foot_roll.Front.R', 'foot_roll.Hind.L', 'foot_roll.Hind.R', 'ik_foot.Front.L', 'ik_foot.Front.R', 'ik_foot.Hind.L', 'ik_foot.Hind.R', 'ik_leg_pole.Front.L', 'ik_leg_pole.Front.R', 'ik_leg_pole.Hind.L', 'ik_leg_pole.Hind.R', 'ik_toe.Front.L', 'ik_toe.Front.R', 'ik_toe.Hind.L', 'ik_toe.Hind.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES FK shown FK/IK ['fk_foot.Front.L', 'fk_foot.Front.R', 'fk_foot.Hind.L', 'fk_foot.Hind.R', 'fk_shin.Front.L', 'fk_shin.Front.R', 'fk_shin.Hind.L', 'fk_shin.Hind.R', 'fk_thigh.Front.L', 'fk_thigh.Front.R', 'fk_thigh.Hind.L', 'fk_thigh.Hind.R', 'fk_toe.Front.L', 'fk_toe.Front.R', 'fk_toe.Hind.L', 'fk_toe.Hind.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES half shown 36
+RES quadruped legs_first spine chosen ['body'] front 1
+RES quadruped legs_first armatures 1 colls ['Controls', 'FK', 'Mechanism', 'IK', 'Deform', 'Leg.Front.R', 'Leg.Front.L', 'Leg.Hind.R', 'Leg.Hind.L', 'Sockets', 'Spine']
+RES     fk_thigh.Front.L hangs from SOCK-shoulder.L
+RES     fk_thigh.Front.R hangs from SOCK-shoulder.R
+RES     fk_thigh.Hind.L hangs from SOCK-hip.L
+RES     fk_thigh.Hind.R hangs from SOCK-hip.R
+RES IK shown FK/IK ['foot_roll.Front.L', 'foot_roll.Front.R', 'foot_roll.Hind.L', 'foot_roll.Hind.R', 'ik_foot.Front.L', 'ik_foot.Front.R', 'ik_foot.Hind.L', 'ik_foot.Hind.R', 'ik_leg_pole.Front.L', 'ik_leg_pole.Front.R', 'ik_leg_pole.Hind.L', 'ik_leg_pole.Hind.R', 'ik_toe.Front.L', 'ik_toe.Front.R', 'ik_toe.Hind.L', 'ik_toe.Hind.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES FK shown FK/IK ['fk_foot.Front.L', 'fk_foot.Front.R', 'fk_foot.Hind.L', 'fk_foot.Hind.R', 'fk_shin.Front.L', 'fk_shin.Front.R', 'fk_shin.Hind.L', 'fk_shin.Hind.R', 'fk_thigh.Front.L', 'fk_thigh.Front.R', 'fk_thigh.Hind.L', 'fk_thigh.Hind.R', 'fk_toe.Front.L', 'fk_toe.Front.R', 'fk_toe.Hind.L', 'fk_toe.Hind.R', 'spine_1', 'spine_2', 'spine_chest', 'spine_hips']
+RES half shown 36
