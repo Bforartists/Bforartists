@@ -1055,11 +1055,8 @@ constexpr float DISC_BONE_SHARE = 0.3f;
  */
 constexpr float AWAY_MIN_SHARE = 0.05f;
 
-struct BoneFit {
-  float3 head;
-  float3 tail;
-  float3 roll;
-};
+/* BFA - BoneFit and #fit_piece_bone are declared in from_mesh_obb.hh: Armature from Selection
+ * (#7381) places its bones with them too. */
 
 static float3 flipped_towards(const float3 &axis, const float3 &want)
 {
@@ -1076,7 +1073,7 @@ static float3 upward(const float3 &axis)
   return axis[k] < 0.0f ? -axis : axis;
 }
 
-static BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, const bool has_parent)
+BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, const bool has_parent)
 {
   BoneFit fit;
   if (box.ball) {
