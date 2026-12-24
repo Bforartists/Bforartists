@@ -50,6 +50,12 @@ constexpr float MIN_LENGTH = 0.01f;
 constexpr float TWIN_VOLUME = 0.9f;
 /** Sides this close to the longest are alike. */
 constexpr float LONG_SIDE = 0.75f;
+/** A part this many times longer than wide is a stick: its bone stays on its long side. */
+constexpr float STICK = 2.0f;
+/** A child of a stick is on its way when it is within about 37 degrees of the long side. */
+constexpr float ON_THE_WAY = 0.8f;
+/** Steeper than this a child is below the trunk (30 degrees under the horizon). */
+constexpr float BELOW = -0.5f;
 constexpr int BONE_NAME_BYTES = 63;
 /** Sampled points per part for distances, and edges tested for crossing surfaces. */
 constexpr int DISTANCE_SAMPLES = 1500;
@@ -148,6 +154,15 @@ static float3 own_axis(const OrientedBox &box,
       }
     }
   }
+  /* A stocky part beside its parent (the hood in front of a cab) does not lie across the way to
+   * it when its second side points that way. Not for a part above or below: a foot lies along the
+   * foot, also a high one. The sides of the box are sorted, the longest is first. */
+  if (std::abs(want.z) < 0.7f && box.extent.x < STICK * box.extent.y &&
+      std::abs(math::dot(box.axis[pick], want)) < 0.5f &&
+      std::abs(math::dot(box.axis[1], want)) >= 0.5f)
+  {
+    pick = 1;
+  }
   return toward_sign(box.axis[pick], want);
 }
 
@@ -243,6 +258,10 @@ class Distances {
       const Part &target = pass == 0 ? b : a;
       const SurfaceBVH *tree = pass == 0 ? tree_b : tree_a;
       if (!source.has_shape()) {
+        /* A light inside its lamp shade. */
+        if (target.has_shape() && outside(target, source.pivot) == 0.0f) {
+          return 0.0f;
+        }
         best = std::min(
             best, tree ? tree->nearest(source.pivot).distance : outside(target, source.pivot));
         continue;
@@ -508,7 +527,13 @@ static void build_from_parts(Tree &tree, const Span<Part> parts, Distances &dist
   }
 
   Vector<bool> in_tree(n, false);
-  Vector<int> tree_nodes;
+  /* The nearest place in the tree for every node that is not in it yet, kept up to date as nodes
+   * join: many scattered objects would need every pair again for every group otherwise. */
+  struct Place {
+    float distance = std::numeric_limits<float>::max();
+    int target = -1;
+  };
+  Vector<Place> places(n);
   auto add_group = [&](const int root) {
     Vector<int> group = {root};
     Set<int> seen = {root};
@@ -528,31 +553,48 @@ static void build_from_parts(Tree &tree, const Span<Part> parts, Distances &dist
         tree.nodes[node].parent = parent_of[node];
       }
       in_tree[node] = true;
-      tree_nodes.append(node);
     }
-  };
-  add_group(trunk);
-  while (tree_nodes.size() < alive.size()) {
-    int best_node = -1, best_target = -1;
-    float best = std::numeric_limits<float>::max();
     for (const int i : alive) {
       if (in_tree[i]) {
         continue;
       }
-      for (const int j : tree_nodes) {
-        const float d = distance(tree.nodes[i].part, tree.nodes[j].part);
-        if (d < best - TOUCH_TIE || (d <= best + TOUCH_TIE && (volume[j] > volume[best_target] ||
-                                                               (volume[j] == volume[best_target] &&
-                                                                volume[i] > volume[best_node]))))
+      Place &place = places[i];
+      for (const int target : order) {
+        const float d = distance(tree.nodes[i].part, tree.nodes[target].part);
+        if (place.target < 0 || d < place.distance - TOUCH_TIE ||
+            (d <= place.distance + TOUCH_TIE && volume[target] > volume[place.target]))
         {
-          best = std::min(best, d);
-          best_node = i;
-          best_target = j;
+          place.distance = std::min(d, place.distance);
+          place.target = target;
         }
       }
     }
-    tree.nodes[best_node].parent = best_target;
-    add_group(best_node);
+  };
+  add_group(trunk);
+  while (true) {
+    /* Nearest first; among equally near ones the larger place, then the larger part. */
+    int pick = -1;
+    for (const int i : alive) {
+      if (in_tree[i]) {
+        continue;
+      }
+      if (pick < 0 || places[i].distance < places[pick].distance - TOUCH_TIE) {
+        pick = i;
+        continue;
+      }
+      const float place_volume = volume[places[i].target];
+      const float pick_volume = volume[places[pick].target];
+      if (places[i].distance <= places[pick].distance + TOUCH_TIE &&
+          (place_volume > pick_volume || (place_volume == pick_volume && volume[i] > volume[pick])))
+      {
+        pick = i;
+      }
+    }
+    if (pick < 0) {
+      break;
+    }
+    tree.nodes[pick].parent = places[pick].target;
+    add_group(pick);
   }
 }
 
@@ -672,25 +714,53 @@ static float3 place_tail(const Tree &tree,
   const float3 away = parent >= 0 ? head - heads[parent] : float3(0.0f);
   auto distinct = [&](const int c) { return math::distance(heads[c], head) > MIN_LENGTH; };
 
+  /* The trunk has children above and below, and none of them to point at. */
+  bool going_up = false;
+
   /* The bone points at its child, with several children at the LARGEST one. Twins (four legs,
    * two wheels) have no largest one: then the part's own long axis is used, so the bone does not
-   * point at one of them by chance. */
+   * point at one of them by chance.
+   *
+   * Two exceptions, both because the bone would look wrong to an animator:
+   * - A trunk goes up the body: a child below it (the pelvis under a chest, the car under its cab)
+   *   only counts when all children are below.
+   * - A stick keeps its bone on its long side when the child sits beside it (a chair post with
+   *   the backrest between two posts, a car body with the cab on top). */
   if (!children[i].is_empty()) {
-    int largest = children[i][0];
-    for (const int c : children[i]) {
+    Vector<int> candidates;
+    if (parent < 0) {
+      for (const int c : children[i]) {
+        const float3 way = heads[c] - head;
+        if (way.z >= BELOW * math::length(way)) {
+          candidates.append(c);
+        }
+      }
+    }
+    if (candidates.is_empty()) {
+      candidates = children[i];
+    }
+    int largest = candidates[0];
+    for (const int c : candidates) {
       if (parts[tree.nodes[c].part].volume > parts[tree.nodes[largest].part].volume) {
         largest = c;
       }
     }
     bool twin = false;
     const float volume = parts[tree.nodes[largest].part].volume;
-    for (const int c : children[i]) {
+    for (const int c : candidates) {
       twin |= c != largest && volume > 0.0f &&
               parts[tree.nodes[c].part].volume >= TWIN_VOLUME * volume;
     }
-    if (!twin && distinct(largest)) {
+    bool beside = false;
+    if (part.has_shape() && !part.box.disc && !part.box.ball && distinct(largest)) {
+      const float3 way = math::normalize(heads[largest] - head);
+      beside = part.box.extent.x >= STICK * part.box.extent.y &&
+               std::abs(math::dot(way, part.box.axis[0])) < ON_THE_WAY;
+    }
+    if (!twin && !beside && distinct(largest)) {
       return heads[largest];
     }
+    going_up = parent < 0 && candidates.size() < children[i].size();
   }
 
   if (!part.has_shape()) {
@@ -710,9 +780,14 @@ static float3 place_tail(const Tree &tree,
   const OrientedBox &box = part.box;
   if (box.disc) {
     /* A wheel has no long axis: its bone runs along the axle, away from where it hangs. */
-    const float3 side = parent >= 0 ? head - centre_of(parts[tree.nodes[parent].part]) :
-                                      float3(0.0f, 0.0f, 1.0f);
+    float3 side = parent >= 0 ? head - centre_of(parts[tree.nodes[parent].part]) :
+                                float3(0.0f, 0.0f, 1.0f);
     float3 direction = box.axis[2];
+    /* An origin at one end of the axle (a lamp shade hanging from its top): into the part. */
+    const float inward = math::dot(box.centre - head, direction);
+    if (std::abs(inward) > max_half(box) * 0.2f) {
+      side = direction * inward;
+    }
     if (math::dot(direction, side) < 0.0f) {
       direction = -direction;
     }
@@ -738,7 +813,7 @@ static float3 place_tail(const Tree &tree,
   if (math::length(offset) > max_half(box) * 0.2f) {
     aim = offset;
   }
-  else if (math::length(toward) > MIN_LENGTH) {
+  else if (!going_up && math::length(toward) > MIN_LENGTH) {
     aim = toward;
   }
   aim = math::normalize(aim);
