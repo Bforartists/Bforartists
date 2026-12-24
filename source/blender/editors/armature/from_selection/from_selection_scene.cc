@@ -57,6 +57,9 @@
 #include "DEG_depsgraph.hh"
 #include "DEG_depsgraph_build.hh"
 
+#include "RNA_access.hh"
+#include "RNA_prototypes.hh"
+
 #include "WM_api.hh"
 #include "WM_types.hh"
 
@@ -528,7 +531,7 @@ int clean_leftovers(bContext *C, ReportList *reports, Span<Object *> objects)
 /** The armatures and left over objects the selection points to. */
 static void find_targets(bContext *C, Vector<Object *> &r_rigs, Vector<Object *> &r_orphans)
 {
-  CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
+  auto take = [&](Object *ob) {
     Object *rig = nullptr;
     if (ob->type == OB_ARMATURE && property(*ob, PROP_MADE) != nullptr) {
       rig = ob;
@@ -542,8 +545,20 @@ static void find_targets(bContext *C, Vector<Object *> &r_rigs, Vector<Object *>
     if (rig != nullptr && !r_rigs.as_span().contains(rig)) {
       r_rigs.append(rig);
     }
+  };
+  CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
+    take(ob);
   }
   CTX_DATA_END;
+  if (Object *ob = remove_context_object(C)) {
+    take(ob);
+  }
+}
+
+Object *remove_context_object(const bContext *C)
+{
+  return static_cast<Object *>(
+      CTX_data_pointer_get_type(C, "bfa_remove_rig_of", RNA_Object).data);
 }
 
 bool can_remove(bContext *C)
@@ -630,7 +645,7 @@ int remove_selected(bContext *C, ReportList *reports)
   if (moved > 0) {
     BKE_reportf(reports,
                 RPT_INFO,
-                RPT_("Remove: kept in the new place - moved since the armature was made "
+                RPT_("Remove Armature: kept in the new place - moved since the armature was made "
                      "(objects: %d)"),
                 moved);
   }

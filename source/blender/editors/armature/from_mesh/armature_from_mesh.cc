@@ -4128,7 +4128,10 @@ static Vector<Object *> remove_targets(bContext *C)
   Vector<Object *> out;
   Vector<Object *> armatures;
   Set<const ID *> selected;
-  CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
+  auto take = [&](Object *ob) {
+    if (selected.contains(&ob->id)) {
+      return;
+    }
     selected.add(&ob->id);
     if (ob->type == OB_ARMATURE) {
       armatures.append(ob);
@@ -4136,8 +4139,33 @@ static Vector<Object *> remove_targets(bContext *C)
     if (ob->type == OB_MESH || has_run_marker(*ob)) {
       out.append(ob);
     }
+  };
+  CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
+    take(ob);
   }
   CTX_DATA_END;
+  if (Object *ob = ed::armature::from_selection::remove_context_object(C)) {
+    take(ob);
+  }
+  /* BFA - polish round 13 (#7373): the whole rig goes, also when only one of its meshes or a prop
+   * is selected (as Armature from Selection already did): the operator is called Remove Armature. */
+  for (const Object *ob : Vector<Object *>(out)) {
+    const Object *body = ob;
+    if (ob->id.properties != nullptr) {
+      const IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, PROP_FOLLOWS);
+      if (prop != nullptr && prop->type == IDP_ID && IDP_ID_get(prop) != nullptr &&
+          GS(IDP_ID_get(prop)->name) == ID_OB)
+      {
+        body = id_cast<const Object *>(IDP_ID_get(prop));
+      }
+    }
+    if (Object *armature = rig_to_remove_of(body)) {
+      if (!armatures.as_span().contains(armature)) {
+        armatures.append(armature);
+      }
+      selected.add(&armature->id);
+    }
+  }
   for (Object &ob_ref : bmain->objects) {
     Object *ob = &ob_ref;
     if (out.as_span().contains(ob) || !ID_IS_EDITABLE(&ob->id)) {
@@ -4650,12 +4678,12 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
 void OBJECT_OT_armature_from_mesh_remove(wmOperatorType *ot)
 {
   /* BFA - one Remove for Armature from Mesh and Armature from Selection (#7381). */
-  ot->name = "Remove Generated Armature";
+  ot->name = "Remove Armature";
   ot->idname = "OBJECT_OT_armature_from_mesh_remove";
   ot->description =
-      "Take away the armature that Armature from Mesh or Armature from Selection made for the "
-      "selected objects: armature, modifiers and vertex groups of the tool, and the old parents "
-      "come back";
+      "Delete the armature that Armature from Mesh or Armature from Selection made, with the "
+      "vertex groups and Armature modifiers it added, and give the objects the parents they had "
+      "before. Your own vertex groups and modifiers stay";
 
   ot->exec = armature_from_mesh_remove_exec;
   ot->poll = remove_poll;

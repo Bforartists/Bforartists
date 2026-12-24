@@ -212,6 +212,12 @@ int clean_leftovers(bContext *C, ReportList *reports, Span<Object *> objects);
  */
 Set<const Object *> local_space_objects(Main &bmain);
 
+/**
+ * BFA - polish round 13 (#7373): the object of the modifier panel whose Remove Armature button was
+ * pressed (it need not be selected). Null when the operator is called from elsewhere.
+ */
+Object *remove_context_object(const bContext *C);
+
 /** Is there anything of this tool that Remove could take away from the selection? */
 bool can_remove(bContext *C);
 

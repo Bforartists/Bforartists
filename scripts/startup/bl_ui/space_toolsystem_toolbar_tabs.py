@@ -510,10 +510,6 @@ class VIEW3D_PT_utility_tab_armature(ToolsystemPanel):
             # BFA - Armature from Selection (#7381), Object Mode only
             OperatorEntry("object.armature_from_selection", text="From Selection", icon='ARMATURE_DATA',
                           poll=context.mode == 'OBJECT'),
-            # Remove works on rigs in Object Mode only (the entry is not drawn in Edit Mode).
-            # BFA - one Remove for the rigs of both tools (#7381).
-            OperatorEntry("object.armature_from_mesh_remove", text="Remove Generated", icon='REMOVE',
-                          poll=context.mode == 'OBJECT'),
         )
 
         draw_entries(layout, context, entries)
