@@ -118,6 +118,7 @@
 #include "from_mesh.hh"
 #include "from_mesh_follow.hh"
 #include "from_mesh_intern.hh"
+#include "from_mesh_jaw.hh"
 #include "from_mesh_parent.hh"
 /* BFA - the shared Remove also takes away rigs of Armature from Selection (#7381). */
 #include "../from_selection/from_selection.hh"
@@ -3382,6 +3383,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         }
       }
     }
+    const bool heat_done = done;
     if (!done) {
       parent_without_evaluation(op, bmain, scene, body, armature, armature_world, old_parent);
       if (weight_mode == WeightMode::Rigid) {
@@ -3403,6 +3405,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                       after_mirror,
                       group_order);
       }
+    }
+    /* BFA - heads round 2 (#7373): the jaw moves the lower face only. Rigid weights give every
+     * vertex one bone, nothing to split. `done` here means the bone heat succeeded. */
+    if (weight_mode != WeightMode::Rigid && rig.method != "PIECES") {
+      split_jaw_weights(*body, rig, weight_mode == WeightMode::Automatic && heat_done);
     }
     remove_unused_bone_groups(*body, rig.bones, after_mirror);
     put_armature_modifier_first(op, body, armature, after_mirror);

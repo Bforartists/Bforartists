@@ -1349,6 +1349,12 @@ static RigResult analyse_once(const AnalysisInput &in,
       b.tail = frame->to_world(b.tail);
       b.roll_axis = frame->to_world(b.roll_axis);
     }
+    /* BFA - heads round 2 (#7373): the mouth line goes back with the bones. */
+    for (RecognizedHead &h : R.heads) {
+      h.mouth_hinge = frame->to_world(h.mouth_hinge);
+      h.mouth_corner = frame->to_world(h.mouth_corner);
+      h.mouth_above = frame->to_world(h.mouth_above);
+    }
     R.plane_normal = plane->normal;
     R.plane_d = plane->d;
   }
@@ -1371,6 +1377,12 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
     b.radius_head *= s;
     b.radius_tail *= s;
     b.weight_radius_head *= s;
+  }
+  /* BFA - heads round 2 (#7373): the mouth line of the jaw weight split. */
+  for (RecognizedHead &h : result.heads) {
+    h.mouth_hinge = frame.point_to_world(h.mouth_hinge);
+    h.mouth_corner = frame.point_to_world(h.mouth_corner);
+    h.mouth_above = frame.point_to_world(h.mouth_above);
   }
   /* BFA - cleanup: the record of the small shells that follow the body. */
   for (SetAsideShell &shell : result.set_aside) {
