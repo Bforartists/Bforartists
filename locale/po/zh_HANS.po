@@ -185287,20 +185287,20 @@ msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "选中的网格上没有“网格生成骨架”创建的骨架"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces"
-msgstr "已构建为分离的刚性部件"
+msgid "Shape: Separate Pieces"
+msgstr "外形：分离部件"
 
 # BFA - machine translated, please review
-msgid "Built from the volume (Blob)"
-msgstr "已从体积构建（团块）"
+msgid "Shape: Blob"
+msgstr "外形：团块"
 
 # BFA - machine translated, please review
-msgid "Built from the center line (Limbs and Sheets)"
-msgstr "已从中心线构建（肢体与片状）"
+msgid "Shape: Limbs and Sheets"
+msgstr "外形：肢体与片状"
 
 # BFA - machine translated, please review
-msgid "Not symmetric: plain rig"
-msgstr "不对称：普通绑定"
+msgid "Symmetry: plain rig - the shape is not symmetric"
+msgstr "对称：普通绑定 - 形状不对称"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185317,24 +185317,24 @@ msgid "Smooth weights are used instead of automatic weights."
 msgstr "使用平滑权重代替自动权重。"
 
 # BFA - machine translated, please review
-msgid "Smooth weights were used for this heavy mesh"
-msgstr "此高面数网格使用了平滑权重"
+msgid "Weights: Smooth - the mesh is heavy"
+msgstr "权重：平滑 - 网格面数过高"
 
 # BFA - machine translated, please review
-msgid "Built from the volume (Blob) because the center line found nothing"
-msgstr "中心线未找到任何结果，因此由体积（团块）生成"
+msgid "Shape: Blob - the center line found nothing"
+msgstr "外形：团块 - 中心线未找到任何结果"
 
 # BFA - machine translated, please review
-msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
-msgstr "体积未找到任何结果，因此由中心线（肢体与薄片）生成"
+msgid "Shape: Limbs and Sheets - the volume found nothing"
+msgstr "外形：肢体与片状 - 体积未找到任何结果"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces because no center line was found"
-msgstr "未找到中心线，因此生成为独立的刚性部件"
+msgid "Shape: Separate Pieces - no center line found"
+msgstr "外形：分离部件 - 未找到中心线"
 
 # BFA - machine translated, please review
-msgid "One bone along the longest direction because no center line was found"
-msgstr "未找到中心线，因此沿最长方向生成一根骨骼"
+msgid "Shape: one bone on the longest axis - no center line found"
+msgstr "外形：沿最长轴的一根骨骼 - 未找到中心线"
 
 # BFA - machine translated, please review
 msgid "Recognize Parts"
@@ -185377,84 +185377,84 @@ msgid "Small loose parts that follow the body: %d"
 msgstr "跟随身体的小型零散部分：%d"
 
 # BFA - machine translated, please review
-msgid "No separate pieces found, built from the volume (Blob)"
-msgstr "未找到分离部件，已从体积构建（团块）"
+msgid "Shape: Blob - no separate pieces found"
+msgstr "外形：团块 - 未找到分离部件"
 
 # BFA - machine translated, please review
-msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
-msgstr "未找到分离部件，已从中心线构建（肢体与片状）"
+msgid "Shape: Limbs and Sheets - no separate pieces found"
+msgstr "外形：肢体与片状 - 未找到分离部件"
 
 # BFA - machine translated, please review
-msgid "Changed options do not apply to separate rigid pieces"
-msgstr "更改的选项不适用于分离的刚性部件"
+msgid "Shape: Separate Pieces - some changed options do not apply"
+msgstr "外形：分离部件 - 部分更改的选项不适用"
 
 # BFA - machine translated, please review
-msgid "Changed options do not apply to a recognized hand"
-msgstr "更改的选项不适用于已识别的手"
+msgid "Recognize Parts: hand - some changed options do not apply"
+msgstr "识别部件：手 - 部分更改的选项不适用"
 
 # BFA - machine translated, please review
-msgid "No clearly different rig was found for this Variation, the closest one is shown"
-msgstr "此变体未找到明显不同的绑定，已显示最接近的一个"
+msgid "Variation: closest rig shown - no clearly different one was found"
+msgstr "变体：显示最接近的绑定 - 未找到明显不同的绑定"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed, Smooth used (objects: %d)"
-msgstr "自动权重失败，已使用平滑（对象：%d）"
+msgid "Weights: Smooth - automatic weights failed (objects: %d)"
+msgstr "权重：平滑 - 自动权重失败（对象：%d）"
 
 # BFA - machine translated, please review
-msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
-msgstr "对称形状：绑定已镜像，带有 .L 和 .R 骨骼"
+msgid "Symmetry: mirrored, with .L and .R bones - the shape is symmetric"
+msgstr "对称：已镜像，带有 .L 和 .R 骨骼 - 形状对称"
 
 # BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
-msgstr "对称性不足，无法做镜像绑定：一半与另一半不吻合。普通绑定"
+msgid "Symmetry: plain rig - one half does not fit the other"
+msgstr "对称：普通绑定 - 一半与另一半不吻合"
 
 # BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
-msgstr "对称性不足，无法做镜像绑定：中心线会断开。普通绑定"
+msgid "Symmetry: plain rig - a mirrored center line would fall apart"
+msgstr "对称：普通绑定 - 镜像的中心线会断开"
 
 # BFA - machine translated, please review
 msgid "Bones: %d. The root bone is a handle and deforms nothing"
 msgstr "骨骼：%d。根骨骼是个把手，不会使任何东西变形"
 
 # BFA - machine translated, please review
-msgid "Weights: Automatic, the mesh follows the bones smoothly"
-msgstr "权重：自动，网格平滑地跟随骨骼"
+msgid "Weights: Automatic - the mesh follows the bones smoothly"
+msgstr "权重：自动 - 网格平滑地跟随骨骼"
 
 # BFA - machine translated, please review
-msgid "Weights: Smooth, set from the distance to the bones"
-msgstr "权重：平滑，根据到骨骼的距离设置"
+msgid "Weights: Smooth - set from the distance to the bones"
+msgstr "权重：平滑 - 根据到骨骼的距离设置"
 
 # BFA - machine translated, please review
-msgid "Weights: Rigid, every vertex follows one bone"
-msgstr "权重：刚性，每个顶点跟随一根骨骼"
+msgid "Weights: Rigid - every vertex follows one bone"
+msgstr "权重：刚性 - 每个顶点跟随一根骨骼"
 
 # BFA - machine translated, please review
-msgid "Weights: every separate piece follows its own bone"
-msgstr "权重：每个分离的部件跟随自己的骨骼"
+msgid "Weights: one bone per piece - the rig is separate pieces"
+msgstr "权重：每个部件一根骨骼 - 绑定由分离部件组成"
 
 # BFA - machine translated, please review
-msgid "Weights: none, the mesh is not weighted to the bones yet"
-msgstr "权重：无，网格尚未对骨骼设置权重"
+msgid "Weights: None - the mesh is not weighted to the bones yet"
+msgstr "权重：无 - 网格尚未对骨骼设置权重"
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
 msgstr "网格生成骨架完成。骨骼：%d，%.1f s。更多信息见信息编辑器"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
-msgstr "网格生成骨架完成。骨骼：%d，%.1f s。权重已回退为平滑，见信息编辑器"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: Smooth fallback - see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。权重：已回退为平滑 - 见信息编辑器"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
-msgstr "网格生成骨架完成。骨骼：%d，%.1f s。采用了与要求不同的方式构建，见信息编辑器"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: not as asked - see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。外形：与要求不符 - 见信息编辑器"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
-msgstr "网格生成骨架完成。骨骼：%d，%.1f s。部分选项没有生效，见信息编辑器"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Options: some had no effect - see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。选项：部分没有生效 - 见信息编辑器"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
-msgstr "网格生成骨架完成。骨骼：%d，%.1f s。不对称，普通绑定，见信息编辑器"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Symmetry: plain rig - see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。对称：普通绑定 - 见信息编辑器"
 
 # BFA - machine translated, please review
 msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
@@ -185481,12 +185481,12 @@ msgid "More meshes skipped: %d"
 msgstr "另外跳过的网格：%d"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have different parents. The rig took the parent of %s"
-msgstr "所选网格的父级不同。绑定沿用了 %s 的父级"
+msgid "Parent: taken from %s - the selected meshes have different parents"
+msgstr "父级：沿用 %s 的父级 - 所选网格的父级不同"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have different parents. The rig has no parent"
-msgstr "所选网格的父级不同。绑定没有父级"
+msgid "Parent: none - the selected meshes have different parents"
+msgstr "父级：无 - 所选网格的父级不同"
 
 # BFA - machine translated, please review
 msgid "Objects parented to the rig were unparented and stay where they are: %d"
@@ -185537,8 +185537,8 @@ msgid "Some bones have no weights although their parts have vertices (bones: %d)
 msgstr "有些骨骼没有权重，而它们的部件有顶点（骨骼：%d）。这是程序错误，请报告"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
-msgstr "网格生成骨架完成。骨骼：%d，%.1f s。缺少部分权重，详见信息编辑器"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: some missing - see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。权重：部分缺失 - 见信息编辑器"
 
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
@@ -185569,12 +185569,12 @@ msgid "Recognized feet: %d (one toe bone)"
 msgstr "已识别的脚：%d（一根脚趾骨骼）"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces because Weights is set to Rigid"
-msgstr "因为权重设为刚性，所以生成为独立的刚性部件"
+msgid "Shape: Separate Pieces - Weights is set to Rigid"
+msgstr "外形：分离部件 - 权重设为刚性"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
-msgstr "网格生成骨架完成。骨骼：%d，%.1f s。部分网格已被跳过，见信息编辑器"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Meshes: some skipped - see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。网格：部分已跳过 - 见信息编辑器"
 
 # BFA - machine translated, please review
 msgid "Parented"
@@ -185589,36 +185589,36 @@ msgid "Each object that is one rigid piece becomes a child of its bone: no verte
 msgstr "每个仅为一个刚性部件的对象会成为其骨骼的子级：不使用顶点组，也不使用骨架修改器。需要多根骨骼的对象使用刚性权重"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
-msgstr "权重自动：设为子级，绑定由来自不同对象的分离部件组成"
+msgid "Weights: Parented - separate pieces from separate objects"
+msgstr "权重：设为子级 - 来自不同对象的分离部件"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
-msgstr "权重自动：刚性，绑定由同一对象内的分离部件组成"
+msgid "Weights: Rigid - separate pieces in one object"
+msgstr "权重：刚性 - 同一对象内的分离部件"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Smooth, the shape was built as a blob"
-msgstr "权重自动：平滑，形状已按团块构建"
+msgid "Weights: Smooth - the shape was built as a blob"
+msgstr "权重：平滑 - 形状已按团块构建"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
-msgstr "权重自动：自动，形状已从肢体或片状构建"
+msgid "Weights: Automatic - the shape was built from limbs or sheets"
+msgstr "权重：自动 - 形状已从肢体或片状构建"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Automatic, the shape was built from the volume"
-msgstr "权重自动：自动，形状已从体积构建"
+msgid "Weights: Automatic - the shape was built from the volume"
+msgstr "权重：自动 - 形状已从体积构建"
 
 # BFA - machine translated, please review
-msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
-msgstr "权重：设为子级，每个部件是其骨骼的子级（对象：%d）"
+msgid "Weights: Parented - each piece is a child of its bone (objects: %d)"
+msgstr "权重：设为子级 - 每个部件是其骨骼的子级（对象：%d）"
 
 # BFA - machine translated, please review
-msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
-msgstr "需要多根骨骼的对象已使用刚性权重（对象：%d）"
+msgid "Weights: Rigid - objects that need more than one bone (objects: %d)"
+msgstr "权重：刚性 - 需要多根骨骼的对象（对象：%d）"
 
 # BFA - machine translated, please review
-msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
-msgstr "刚性权重：已省略不含任何顶点的骨骼（骨骼：%d）"
+msgid "Bones: %d left out - without a vertex to move"
+msgstr "骨骼：已省略 %d 根 - 没有可移动的顶点"
 
 # BFA - machine translated, please review
 msgid "Recognized: one foot (two toe bones)"
@@ -185631,3 +185631,33 @@ msgstr "已识别：两只脚（两根脚趾骨骼）"
 # BFA - machine translated, please review
 msgid "Recognized feet: %d (two toe bones)"
 msgstr "已识别的脚：%d（两根脚趾骨骼）"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - too thin for Blob"
+msgstr "外形：肢体与片状 - 对团块而言太薄"
+
+# BFA - machine translated, please review
+msgid "Recognized: head"
+msgstr "已识别：头部"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw)"
+msgstr "已识别：头部（下颌）"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw, ears: %d)"
+msgstr "已识别：头部（下颌，耳朵：%d）"
+
+# BFA - machine translated, please review
+msgid "If Weights Auto picks automatic weights, Smooth weights are used."
+msgstr "如果权重自动选择了自动权重，则使用平滑权重。"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Mesh"
+msgstr "从网格生成"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove From Mesh"
+msgstr "移除（网格生成）"

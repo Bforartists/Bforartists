@@ -186138,20 +186138,20 @@ msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "選択したメッシュに「メッシュからアーマチュア」のアーマチュアがありません"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces"
-msgstr "分離した剛体パーツとして作成しました"
+msgid "Shape: Separate Pieces"
+msgstr "シェイプ: 分離したパーツ"
 
 # BFA - machine translated, please review
-msgid "Built from the volume (Blob)"
-msgstr "ボリュームから作成しました (塊)"
+msgid "Shape: Blob"
+msgstr "シェイプ: 塊"
 
 # BFA - machine translated, please review
-msgid "Built from the center line (Limbs and Sheets)"
-msgstr "中心線から作成しました (手足とシート)"
+msgid "Shape: Limbs and Sheets"
+msgstr "シェイプ: 手足とシート"
 
 # BFA - machine translated, please review
-msgid "Not symmetric: plain rig"
-msgstr "非対称: 単純なリグ"
+msgid "Symmetry: plain rig - the shape is not symmetric"
+msgstr "対称: 単純なリグ - 形状が対称ではありません"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -186168,24 +186168,24 @@ msgid "Smooth weights are used instead of automatic weights."
 msgstr "自動ウェイトの代わりにスムーズウェイトを使用します。"
 
 # BFA - machine translated, please review
-msgid "Smooth weights were used for this heavy mesh"
-msgstr "この重いメッシュにはスムーズウェイトを使用しました"
+msgid "Weights: Smooth - the mesh is heavy"
+msgstr "ウェイト: スムーズ - メッシュが重いためです"
 
 # BFA - machine translated, please review
-msgid "Built from the volume (Blob) because the center line found nothing"
-msgstr "中心線で何も見つからなかったため、ボリューム（ブロブ）から作成しました"
+msgid "Shape: Blob - the center line found nothing"
+msgstr "シェイプ: 塊 - 中心線で何も見つかりませんでした"
 
 # BFA - machine translated, please review
-msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
-msgstr "ボリュームで何も見つからなかったため、中心線（手足とシート）から作成しました"
+msgid "Shape: Limbs and Sheets - the volume found nothing"
+msgstr "シェイプ: 手足とシート - ボリュームで何も見つかりませんでした"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces because no center line was found"
-msgstr "中心線が見つからなかったため、別々の剛体パーツとして作成しました"
+msgid "Shape: Separate Pieces - no center line found"
+msgstr "シェイプ: 分離したパーツ - 中心線が見つかりません"
 
 # BFA - machine translated, please review
-msgid "One bone along the longest direction because no center line was found"
-msgstr "中心線が見つからなかったため、最も長い方向に沿ってボーンを1本作成しました"
+msgid "Shape: one bone on the longest axis - no center line found"
+msgstr "シェイプ: 最も長い軸にボーン1本 - 中心線が見つかりません"
 
 # BFA - machine translated, please review
 msgid "Recognize Parts"
@@ -186228,84 +186228,84 @@ msgid "Small loose parts that follow the body: %d"
 msgstr "ボディに追従する小さな分離パーツ: %d"
 
 # BFA - machine translated, please review
-msgid "No separate pieces found, built from the volume (Blob)"
-msgstr "分離したパーツが見つからなかったため、ボリュームから作成しました (塊)"
+msgid "Shape: Blob - no separate pieces found"
+msgstr "シェイプ: 塊 - 分離したパーツが見つかりません"
 
 # BFA - machine translated, please review
-msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
-msgstr "分離したパーツが見つからなかったため、中心線から作成しました (手足とシート)"
+msgid "Shape: Limbs and Sheets - no separate pieces found"
+msgstr "シェイプ: 手足とシート - 分離したパーツが見つかりません"
 
 # BFA - machine translated, please review
-msgid "Changed options do not apply to separate rigid pieces"
-msgstr "変更したオプションは分離した剛体パーツには適用されません"
+msgid "Shape: Separate Pieces - some changed options do not apply"
+msgstr "シェイプ: 分離したパーツ - 変更した一部のオプションは適用されません"
 
 # BFA - machine translated, please review
-msgid "Changed options do not apply to a recognized hand"
-msgstr "変更したオプションは認識した手には適用されません"
+msgid "Recognize Parts: hand - some changed options do not apply"
+msgstr "パーツを認識: 手 - 変更した一部のオプションは適用されません"
 
 # BFA - machine translated, please review
-msgid "No clearly different rig was found for this Variation, the closest one is shown"
-msgstr "このバリエーションでは明確に異なるリグが見つからなかったため、最も近いものを表示しています"
+msgid "Variation: closest rig shown - no clearly different one was found"
+msgstr "バリエーション: 最も近いリグを表示 - 明確に異なるものが見つかりません"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed, Smooth used (objects: %d)"
-msgstr "自動ウェイトに失敗したため、スムーズを使用しました (オブジェクト: %d)"
+msgid "Weights: Smooth - automatic weights failed (objects: %d)"
+msgstr "ウェイト: スムーズ - 自動ウェイトに失敗しました (オブジェクト: %d)"
 
 # BFA - machine translated, please review
-msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
-msgstr "対称な形状: リグはミラーされ、.L と .R のボーンが付きます"
+msgid "Symmetry: mirrored, with .L and .R bones - the shape is symmetric"
+msgstr "対称: ミラー、.L と .R のボーン付き - 形状が対称です"
 
 # BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
-msgstr "ミラーリグにするには対称性が足りません: 片側がもう片側に合っていません。単純なリグ"
+msgid "Symmetry: plain rig - one half does not fit the other"
+msgstr "対称: 単純なリグ - 片側がもう片側に合っていません"
 
 # BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
-msgstr "ミラーリグにするには対称性が足りません: 中心線がばらばらになります。単純なリグ"
+msgid "Symmetry: plain rig - a mirrored center line would fall apart"
+msgstr "対称: 単純なリグ - ミラーした中心線がばらばらになります"
 
 # BFA - machine translated, please review
 msgid "Bones: %d. The root bone is a handle and deforms nothing"
 msgstr "ボーン: %d。ルートボーンはハンドルで、何も変形しません"
 
 # BFA - machine translated, please review
-msgid "Weights: Automatic, the mesh follows the bones smoothly"
-msgstr "ウェイト: 自動、メッシュはボーンに滑らかに追従します"
+msgid "Weights: Automatic - the mesh follows the bones smoothly"
+msgstr "ウェイト: 自動 - メッシュはボーンに滑らかに追従します"
 
 # BFA - machine translated, please review
-msgid "Weights: Smooth, set from the distance to the bones"
-msgstr "ウェイト: スムーズ、ボーンからの距離で設定されます"
+msgid "Weights: Smooth - set from the distance to the bones"
+msgstr "ウェイト: スムーズ - ボーンからの距離で設定されます"
 
 # BFA - machine translated, please review
-msgid "Weights: Rigid, every vertex follows one bone"
-msgstr "ウェイト: 剛体、すべての頂点が 1 本のボーンに追従します"
+msgid "Weights: Rigid - every vertex follows one bone"
+msgstr "ウェイト: 剛体 - すべての頂点が 1 本のボーンに追従します"
 
 # BFA - machine translated, please review
-msgid "Weights: every separate piece follows its own bone"
-msgstr "ウェイト: 分離した各パーツがそれぞれのボーンに追従します"
+msgid "Weights: one bone per piece - the rig is separate pieces"
+msgstr "ウェイト: パーツごとにボーン1本 - リグは分離したパーツです"
 
 # BFA - machine translated, please review
-msgid "Weights: none, the mesh is not weighted to the bones yet"
-msgstr "ウェイト: なし、メッシュはまだボーンにウェイト付けされていません"
+msgid "Weights: None - the mesh is not weighted to the bones yet"
+msgstr "ウェイト: なし - メッシュはまだボーンにウェイト付けされていません"
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
 msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。詳細は情報エディターで確認できます"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
-msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。ウェイトはスムーズに切り替わりました。情報エディターを参照"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: Smooth fallback - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。ウェイト: スムーズに切り替えました - 情報エディターを参照"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
-msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。指定とは別の方法で作成されました。情報エディターを参照"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: not as asked - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。シェイプ: 指定どおりではありません - 情報エディターを参照"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
-msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。一部のオプションは効果がありませんでした。情報エディターを参照"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Options: some had no effect - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。オプション: 一部は効果がありません - 情報エディターを参照"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
-msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。非対称のため単純なリグです。情報エディターを参照"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Symmetry: plain rig - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。対称: 単純なリグ - 情報エディターを参照"
 
 # BFA - machine translated, please review
 msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
@@ -186332,12 +186332,12 @@ msgid "More meshes skipped: %d"
 msgstr "スキップしたほかのメッシュ: %d"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have different parents. The rig took the parent of %s"
-msgstr "選択したメッシュの親が異なります。リグは %s の親を引き継ぎました"
+msgid "Parent: taken from %s - the selected meshes have different parents"
+msgstr "親: %s から引き継ぎました - 選択したメッシュの親が異なります"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have different parents. The rig has no parent"
-msgstr "選択したメッシュの親が異なります。リグには親がありません"
+msgid "Parent: none - the selected meshes have different parents"
+msgstr "親: なし - 選択したメッシュの親が異なります"
 
 # BFA - machine translated, please review
 msgid "Objects parented to the rig were unparented and stay where they are: %d"
@@ -186388,8 +186388,8 @@ msgid "Some bones have no weights although their parts have vertices (bones: %d)
 msgstr "頂点を持つパーツなのにウェイトがないボーンがあります (ボーン: %d)。これは不具合です。報告してください"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
-msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。一部のウェイトがありません。情報エディターで確認してください"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: some missing - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。ウェイト: 一部がありません - 情報エディターを参照"
 
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
@@ -186420,12 +186420,12 @@ msgid "Recognized feet: %d (one toe bone)"
 msgstr "認識した足: %d (つま先ボーン 1 本)"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces because Weights is set to Rigid"
-msgstr "ウェイトが剛体に設定されているため、別々の剛体パーツとして作成しました"
+msgid "Shape: Separate Pieces - Weights is set to Rigid"
+msgstr "シェイプ: 分離したパーツ - ウェイトが剛体に設定されています"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
-msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。一部のメッシュはスキップされました。情報エディターを参照"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Meshes: some skipped - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。メッシュ: 一部をスキップしました - 情報エディターを参照"
 
 # BFA - machine translated, please review
 msgid "Parented"
@@ -186440,36 +186440,36 @@ msgid "Each object that is one rigid piece becomes a child of its bone: no verte
 msgstr "1 つの剛体パーツだけのオブジェクトは、そのボーンの子になります: 頂点グループもアーマチュアモディファイアーも使いません。複数のボーンが必要なオブジェクトには剛体ウェイトを設定します"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
-msgstr "ウェイト自動: ペアレント、リグは別々のオブジェクトの分離パーツで構成されています"
+msgid "Weights: Parented - separate pieces from separate objects"
+msgstr "ウェイト: ペアレント - 別々のオブジェクトの分離パーツ"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
-msgstr "ウェイト自動: 剛体、リグは 1 つのオブジェクト内の分離パーツで構成されています"
+msgid "Weights: Rigid - separate pieces in one object"
+msgstr "ウェイト: 剛体 - 1 つのオブジェクト内の分離パーツ"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Smooth, the shape was built as a blob"
-msgstr "ウェイト自動: スムーズ、シェイプは塊として作成されました"
+msgid "Weights: Smooth - the shape was built as a blob"
+msgstr "ウェイト: スムーズ - シェイプは塊として作成されました"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
-msgstr "ウェイト自動: 自動、シェイプは手足またはシートから作成されました"
+msgid "Weights: Automatic - the shape was built from limbs or sheets"
+msgstr "ウェイト: 自動 - シェイプは手足またはシートから作成されました"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Automatic, the shape was built from the volume"
-msgstr "ウェイト自動: 自動、シェイプはボリュームから作成されました"
+msgid "Weights: Automatic - the shape was built from the volume"
+msgstr "ウェイト: 自動 - シェイプはボリュームから作成されました"
 
 # BFA - machine translated, please review
-msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
-msgstr "ウェイト: ペアレント、各パーツはそれぞれのボーンの子です (オブジェクト: %d)"
+msgid "Weights: Parented - each piece is a child of its bone (objects: %d)"
+msgstr "ウェイト: ペアレント - 各パーツはそれぞれのボーンの子です (オブジェクト: %d)"
 
 # BFA - machine translated, please review
-msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
-msgstr "複数のボーンが必要なオブジェクトには剛体ウェイトを設定しました (オブジェクト: %d)"
+msgid "Weights: Rigid - objects that need more than one bone (objects: %d)"
+msgstr "ウェイト: 剛体 - 複数のボーンが必要なオブジェクト (オブジェクト: %d)"
 
 # BFA - machine translated, please review
-msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
-msgstr "剛体ウェイト: 頂点を持たないボーンは省きました (ボーン: %d)"
+msgid "Bones: %d left out - without a vertex to move"
+msgstr "ボーン: %d 本を省きました - 動かす頂点がありません"
 
 # BFA - machine translated, please review
 msgid "Recognized: one foot (two toe bones)"
@@ -186482,3 +186482,33 @@ msgstr "認識: 足 2 つ (つま先ボーン 2 本)"
 # BFA - machine translated, please review
 msgid "Recognized feet: %d (two toe bones)"
 msgstr "認識した足: %d (つま先ボーン 2 本)"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - too thin for Blob"
+msgstr "シェイプ: 手足とシート - 塊には薄すぎます"
+
+# BFA - machine translated, please review
+msgid "Recognized: head"
+msgstr "認識: 頭"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw)"
+msgstr "認識: 頭 (あご)"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw, ears: %d)"
+msgstr "認識: 頭 (あご、耳: %d)"
+
+# BFA - machine translated, please review
+msgid "If Weights Auto picks automatic weights, Smooth weights are used."
+msgstr "ウェイト自動が自動ウェイトを選んだ場合は、スムーズウェイトを使用します。"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Mesh"
+msgstr "メッシュから"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove From Mesh"
+msgstr "削除 (メッシュから)"
