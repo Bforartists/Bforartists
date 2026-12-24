@@ -86,6 +86,10 @@ constexpr float PLAIN_UPPER_SHARE = 0.55f;
 /** A chain without a shoulder belongs to the mirrored one when it passes this many arm radii near
  * it. */
 constexpr float MIRROR_REACH = 2.5f;
+/** A shoulder that gets mirrored is at least this share of the body height beside the middle.
+ * People have 0.08 to 0.16; the thumb of an upside down hand that stands on two fingers has
+ * 0.063. */
+constexpr float SHOULDER_WIDTH_MIN = 0.07f;
 /** The chest and the head (or the mirror plane) agree within this share of the body height. Upright
  * characters are off by 0.001, heads tilted by 25 degrees and bodies that lean by 0.015 to 0.12. */
 constexpr float MIRROR_OFF_MIDDLE = 0.01f;
@@ -857,6 +861,11 @@ std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
     return std::nullopt;
   }
   middle.x = *mirror_x;
+  if (math::distance(joint.xy(), middle.xy()) <
+      SHOULDER_WIDTH_MIN * (stance->top - *ctx.ground))
+  {
+    return std::nullopt;
+  }
   joint.x = 2.0f * middle.x - joint.x;
   if ((joint.x - middle.x) * (missing == 0 ? 1.0f : -1.0f) <= 0.0f || !is_in_mesh(ctx, joint)) {
     return std::nullopt;
