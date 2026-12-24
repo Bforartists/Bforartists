@@ -594,7 +594,16 @@ void place_heads(const PartsContext &piece,
                 std::min(b.head.z, b.tail.z) > shoulder.z;
       continue;
     }
-    if (above(k, head.neck_base.z) && (!plain || (on_head(b.head) && on_head(b.tail)))) {
+    /* BFA - heads round 2 (#7373): what goes on from a bone of the head (the tip of a mohawk) goes
+     * with it, and so does the side branch of the back that runs up into the head: the neck and the
+     * head bone lie there now. */
+    const bool goes_on = b.parent >= 0 && drop[b.parent] && above(k, head.joint.z);
+    const bool into_head = !trunk[k] && pb.side[k] == 0 && b.parent >= 0 && trunk[b.parent] &&
+                           on_head(b.head) && on_head(b.tail) && b.tail.z > head.joint.z &&
+                           b.head.z > shoulder.z - 2.0f * slack;
+    if (goes_on || into_head ||
+        (above(k, head.neck_base.z) && (!plain || (on_head(b.head) && on_head(b.tail)))))
+    {
       /* A mirrored chain on the head that sticks out to the side is an ear. */
       const bool outward = std::abs(b.tail.x - ctx.x0) > 0.5f * head.half_width &&
                            b.tail.z > head.joint.z;
