@@ -4129,8 +4129,14 @@ static Vector<Object *> remove_targets(bContext *C)
   Vector<Object *> out;
   Vector<Object *> armatures;
   Set<const ID *> selected;
+  /* BFA - review 20 (#7373): nothing of a linked file (or of an override of a linked mesh) can be
+   * given back, Remove said it was done and changed nothing. */
+  auto editable = [](const Object *ob) {
+    return ID_IS_EDITABLE(&ob->id) &&
+           !(ob->type == OB_MESH && ID_IS_OVERRIDE_LIBRARY(&ob->id) && !ID_IS_EDITABLE(ob->data));
+  };
   auto take = [&](Object *ob) {
-    if (selected.contains(&ob->id)) {
+    if (selected.contains(&ob->id) || !editable(ob)) {
       return;
     }
     selected.add(&ob->id);
@@ -4141,12 +4147,16 @@ static Vector<Object *> remove_targets(bContext *C)
       out.append(ob);
     }
   };
-  CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
-    take(ob);
-  }
-  CTX_DATA_END;
+  /* The button in a modifier panel is about the rig of that modifier only, also when more objects
+   * are selected. */
   if (Object *ob = ed::armature::from_selection::remove_context_object(C)) {
     take(ob);
+  }
+  else {
+    CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
+      take(ob);
+    }
+    CTX_DATA_END;
   }
   /* BFA - polish round 13 (#7373): the whole rig goes, also when only one of its meshes or a prop
    * is selected (as Armature from Selection already did): the operator is called Remove Armature. */
@@ -4169,7 +4179,7 @@ static Vector<Object *> remove_targets(bContext *C)
   }
   for (Object &ob_ref : bmain->objects) {
     Object *ob = &ob_ref;
-    if (out.as_span().contains(ob) || !ID_IS_EDITABLE(&ob->id)) {
+    if (out.as_span().contains(ob) || !editable(ob)) {
       continue;
     }
     bool uses = false;

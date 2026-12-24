@@ -528,15 +528,29 @@ int clean_leftovers(bContext *C, ReportList *reports, Span<Object *> objects)
   return cleaned;
 }
 
+/** BFA - review 20 (#7381): the rig was made in the file this override comes from. Its parents and
+ * modifiers come back with every load, only that file can remove it. */
+static bool from_library(const Object &ob)
+{
+  if (!ID_IS_OVERRIDE_LIBRARY(&ob.id) || ob.id.override_library->reference == nullptr) {
+    return false;
+  }
+  const Object &source = *id_cast<const Object *>(ob.id.override_library->reference);
+  return has_marker(source) || property(source, PROP_MADE) != nullptr;
+}
+
 /** The armatures and left over objects the selection points to. */
 static void find_targets(bContext *C, Vector<Object *> &r_rigs, Vector<Object *> &r_orphans)
 {
   auto take = [&](Object *ob) {
     Object *rig = nullptr;
+    if (!ID_IS_EDITABLE(&ob->id) || from_library(*ob)) {
+      return;
+    }
     if (ob->type == OB_ARMATURE && property(*ob, PROP_MADE) != nullptr) {
       rig = ob;
     }
-    else if (has_marker(*ob) && ID_IS_EDITABLE(&ob->id)) {
+    else if (has_marker(*ob)) {
       rig = marker_rig(*ob);
       if (rig == nullptr) {
         r_orphans.append(ob);
@@ -546,13 +560,15 @@ static void find_targets(bContext *C, Vector<Object *> &r_rigs, Vector<Object *>
       r_rigs.append(rig);
     }
   };
+  /* The button in a modifier panel is about its own rig only, see #remove_context_object. */
+  if (Object *ob = remove_context_object(C)) {
+    take(ob);
+    return;
+  }
   CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
     take(ob);
   }
   CTX_DATA_END;
-  if (Object *ob = remove_context_object(C)) {
-    take(ob);
-  }
 }
 
 Object *remove_context_object(const bContext *C)
