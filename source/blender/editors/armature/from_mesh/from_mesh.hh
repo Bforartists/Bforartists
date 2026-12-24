@@ -12,7 +12,9 @@
  * - `from_mesh_gather.cc`   selected objects -> plain triangle arrays (the only scene access).
  * - `from_mesh_bvh.cc`      #SurfaceBVH: nearest point, ray cast and overlap on plain triangles.
  * - `from_mesh_contract.cc` centre line by mesh contraction (`skeleton_contract.py`).
- * - `from_mesh_voxel.cc`    centre line by voxel thinning (`skeleton_voxel.py`).
+ * - `from_mesh_voxel.cc`    voxel inside test; voxel thinning (`skeleton_voxel.py`), Auto's
+ *                           measure of how branched a shape is.
+ * - `from_mesh_blob.cc`     centre line of blobby shapes, from large to small.
  * - `from_mesh_graph.cc`    graph type, inside radii, joining pieces, refining (`graph.py`).
  * - `from_mesh_pieces.cc`   assemblies of separate rigid parts (`pieces.py`).
  * - `from_mesh_weights.cc`  smooth and rigid vertex weights (`weights.py`).
@@ -370,9 +372,48 @@ constexpr float VOXEL_GRID_MIN_RATIO = 2.25f;
 
 VoxelPlan plan_voxel_grid(const TriMeshRef &mesh, const VoxelSettings &settings);
 
+/**
+ * BFA - large to small Blob (#7373): the solid voxels of the mesh on the grid `origin`, voxel size
+ * `h`, `dims` cells: the keys `(x * dims.y + y) * dims.z + z` of the voxels inside any shell, open
+ * shells capped, sorted. The same fill the thinning uses.
+ */
+Vector<int64_t> inside_voxel_keys(const TriMeshRef &mesh,
+                                  const double3 &origin,
+                                  double h,
+                                  const int3 &dims);
+
 CentreLine voxel_centre_line(const TriMeshRef &mesh,
                              const VoxelSettings &settings,
                              ProgressFn progress = {});
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Centre line of blobby shapes, from large to small (`from_mesh_blob.cc`)
+ * \{ */
+
+struct BlobSettings {
+  /** Detail of the operator, 0.3 Low, 0.6 Medium, 0.9 High. */
+  float detail = 0.6f;
+  /** Variation: a turned grid and a little larger or smaller core balls (0 = the default). */
+  int variation = 0;
+  float turn_angle = 0.0f;
+  float3 turn_axis = float3(0.0f, 0.0f, 1.0f);
+  /** The mirror plane `dot(normal, p) = d` of a symmetric shape: the grid is made symmetric. */
+  bool mirrored = false;
+  float3 mirror_normal = float3(1.0f, 0.0f, 0.0f);
+  float mirror_d = 0.0f;
+};
+
+/**
+ * The centre line of a blobby shape built like a person rigs it: the biggest ball first, then what
+ * sticks out of it clearly (ears, snout, fingers, a second ball), one size at a time. A shape that
+ * is too thin to be a blob (a plate) gives no line and sets `r_thin`.
+ */
+CentreLine blob_centre_line(const TriMeshRef &mesh,
+                            const BlobSettings &settings,
+                            bool &r_thin,
+                            ProgressFn progress = {});
 
 /** \} */
 
@@ -604,6 +645,22 @@ bool detect_assembly(const TriMeshRef &mesh,
                      Assembly &r_assembly,
                      int patches_merged = 0,
                      bool rigid_choice = false);
+
+/**
+ * BFA - pieces and presets (#7373): the tree a person would build over separate parts, from the
+ * large parts to the small ones. Starting at `root`, the largest part that touches the tree is
+ * added next and hangs on the largest part of the tree it touches: the head carries the eyes,
+ * ears and snout side by side (an eye never hangs on an ear), the body carries the head and the
+ * legs. Parts of equal size (a pair of eyes, four legs) touch the same parts and so get the same
+ * parent. `comp` are the parts of one connected group, `vol` their sizes, `adj` what touches
+ * what; `r_order` is the order the parts were added in, `r_parent` their parents.
+ */
+void attach_parts(Span<int> comp,
+                  int root,
+                  Span<float> vol,
+                  Span<Vector<int>> adj,
+                  Vector<int> &r_order,
+                  MutableSpan<int> r_parent);
 
 /** One bone per shell, joints at the contacts, the shell that stands on the ground is the root. */
 AssemblyRig build_assembly_rig(const TriMeshRef &mesh, const Assembly &assembly, float diagonal);

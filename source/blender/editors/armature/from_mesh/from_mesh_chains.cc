@@ -698,6 +698,75 @@ static void even_joints(Chain &ch,
   ch.even = true;
 }
 
+/** BFA - large to small Blob (#7373): a radius minimum at most this share of the larger radius on
+ * both sides is a narrowing (the neck between two balls) and gets a joint. */
+constexpr float BLOB_NARROWING = 0.85f;
+/** A piece between two such joints longer than this many of its mean radii is split, into at most
+ * #BLOB_BONES_MAX bones. */
+constexpr float BLOB_BONE_RADII = 4.0f;
+constexpr int BLOB_BONES_MAX = 3;
+
+/** BFA - large to small Blob (#7373): the joints of a blob chain are its ends and narrowings. */
+static void blob_joints(Chain &ch,
+                        Span<int> nodes,
+                        Span<float3> P,
+                        Span<float> Rn,
+                        const ChainParams &prm,
+                        const float scale)
+{
+  Vector<float> s(P.size(), 0.0f);
+  for (int i = 1; i < P.size(); i++) {
+    s[i] = s[i - 1] + math::distance(P[i], P[i - 1]);
+  }
+  Vector<int> narrow;
+  for (int i = 1; i + 1 < P.size(); i++) {
+    if (Rn[i] > Rn[i - 1] || Rn[i] > Rn[i + 1]) {
+      continue;
+    }
+    float before = 0.0f, after = 0.0f;
+    for (const int k : IndexRange(i)) {
+      before = std::max(before, Rn[k]);
+    }
+    for (const int k : IndexRange(i + 1, P.size() - i - 1)) {
+      after = std::max(after, Rn[k]);
+    }
+    const float wide = std::min(before, after);
+    /* By more than the voxel steps of the radius: a finger or a tail is not full of necks. */
+    if (Rn[i] <= BLOB_NARROWING * wide && wide - Rn[i] >= prm.noise) {
+      narrow.append(i);
+    }
+  }
+  /* The narrowest first; one joint where a neck reads as several minima: two joints of a chain are
+   * at least the radius at the new joint apart. */
+  std::stable_sort(
+      narrow.begin(), narrow.end(), [&](const int a, const int b) { return Rn[a] < Rn[b]; });
+  Vector<int> anchors = {0, int(P.size()) - 1};
+  for (const int i : narrow) {
+    if (std::all_of(anchors.begin(),
+                    anchors.end(),
+                    [&](const int a) { return std::abs(s[i] - s[a]) >= Rn[i]; }))
+    {
+      anchors.append(i);
+    }
+  }
+  std::sort(anchors.begin(), anchors.end());
+  Vector<int> counts(anchors.size() - 1, 1);
+  for (const int k : counts.index_range()) {
+    const int a = anchors[k], b = anchors[k + 1];
+    float radius = 0.0f;
+    for (int i = a; i <= b; i++) {
+      radius += Rn[i];
+    }
+    radius /= float(b - a + 1);
+    const float per_bone = (prm.bone_length > 0.0f ? prm.bone_length : BLOB_BONE_RADII) * radius *
+                           scale;
+    const int count = std::max(1, int(std::lround((s[b] - s[a]) / std::max(per_bone, 1e-9f))));
+    counts[k] = prm.bone_length > 0.0f ? count : std::min(count, BLOB_BONES_MAX);
+  }
+  place_even(P, Rn, nodes, s, anchors, counts, ch, {});
+  ch.even = true;
+}
+
 static void simplify_chain(
     Chain &ch, const Graph &g, const ChainParams &prm, const float straighten, const float scale)
 {
@@ -758,6 +827,10 @@ static void simplify_chain(
     tol[i] = std::max({straighten * Rn[i], prm.noise, floor_tol});
   }
   ch.even = false;
+  if (prm.blob) {
+    blob_joints(ch, nodes, P, Rn, prm, scale);
+    return;
+  }
   if (prm.spacing != Spacing::Follow) {
     /* Bends of the chain with the chain's own ends as the only fixed joints. */
     Vector<bool> kb(P.size(), false);

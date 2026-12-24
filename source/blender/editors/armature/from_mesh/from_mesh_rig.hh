@@ -170,6 +170,13 @@ struct RecognizedHand {
   int piece = 0;
 };
 
+/** BFA - heads (#7373): a head that was recognized, see from_mesh_head.cc. */
+struct RecognizedHead {
+  /** The bones are called `<prefix>head`, `<prefix>jaw`, `<prefix>ear.L`. What the summary says is
+   * read from the bones that are left at the end: Max Bones and Weights Rigid take some away. */
+  std::string prefix;
+};
+
 /**
  * BFA - smart parts (#7373): the feet that were recognized, for the summary line. One entry per
  * group of equal feet (a mirrored pair is one entry with `count` 2).
@@ -193,6 +200,9 @@ struct RigResult {
   Vector<int> vertex_bone;
   /** BFA - rigid parts: the pieces rig was made because Weights is Rigid (summary line). */
   bool pieces_for_rigid_weights = false;
+  /** BFA - large to small Blob (#7373): Blob was wanted, the thin shape was built as Limbs and
+   * Sheets. */
+  bool blob_thin = false;
   /** "AUTO" picks are reported as the method that ran: "LIMBS", "BLOB" or "PIECES". */
   std::string method;
   bool symmetric = false;
@@ -213,6 +223,8 @@ struct RigResult {
   Vector<RecognizedHand> hands;
   /** BFA - smart parts (#7373): the feet that were recognized. */
   Vector<RecognizedFoot> feet;
+  /** BFA - heads (#7373): the heads that got a template. */
+  Vector<RecognizedHead> heads;
   /**
    * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
    * #extract_small_shells). Kept for later steps (the eyes for the head).
@@ -481,6 +493,9 @@ struct ChainParams {
   float branch_snap = EVEN_BRANCH_SNAP;
   /** Variation: multiplies the bone length from the start (larger = fewer bones). */
   float bone_scale = 1.0f;
+  /** BFA - large to small Blob (#7373): joints at the narrowings of a chain, not on an even grid.
+   */
+  bool blob = false;
 };
 
 Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params);

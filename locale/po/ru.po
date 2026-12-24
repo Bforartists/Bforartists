@@ -185288,20 +185288,20 @@ msgid "No armature from Armature from Mesh on the selected meshes"
 msgstr "На выбранных мешах нет арматуры из «Арматуры из меша»"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces"
-msgstr "Построено как отдельные жёсткие части"
+msgid "Shape: Separate Pieces"
+msgstr "Форма: Отдельные части"
 
 # BFA - machine translated, please review
-msgid "Built from the volume (Blob)"
-msgstr "Построено из объёма (Комок)"
+msgid "Shape: Blob"
+msgstr "Форма: Комок"
 
 # BFA - machine translated, please review
-msgid "Built from the center line (Limbs and Sheets)"
-msgstr "Построено из центральной линии (Конечности и листы)"
+msgid "Shape: Limbs and Sheets"
+msgstr "Форма: Конечности и листы"
 
 # BFA - machine translated, please review
-msgid "Not symmetric: plain rig"
-msgstr "Не симметрично: простой риг"
+msgid "Symmetry: plain rig - the shape is not symmetric"
+msgstr "Симметрия: простой риг - форма не симметрична"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185318,24 +185318,24 @@ msgid "Smooth weights are used instead of automatic weights."
 msgstr "Вместо автоматических весов используются сглаженные веса."
 
 # BFA - machine translated, please review
-msgid "Smooth weights were used for this heavy mesh"
-msgstr "Для этой тяжёлой сетки использованы сглаженные веса"
+msgid "Weights: Smooth - the mesh is heavy"
+msgstr "Веса: Сглаживание - тяжёлый меш"
 
 # BFA - machine translated, please review
-msgid "Built from the volume (Blob) because the center line found nothing"
-msgstr "Построено из объёма (Blob), так как центральная линия ничего не нашла"
+msgid "Shape: Blob - the center line found nothing"
+msgstr "Форма: Комок - центральная линия ничего не нашла"
 
 # BFA - machine translated, please review
-msgid "Built from the center line (Limbs and Sheets) because the volume found nothing"
-msgstr "Построено из центральной линии (Конечности и листы), так как объём ничего не нашёл"
+msgid "Shape: Limbs and Sheets - the volume found nothing"
+msgstr "Форма: Конечности и листы - объём ничего не нашёл"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces because no center line was found"
-msgstr "Построено как отдельные жёсткие части, так как центральная линия не найдена"
+msgid "Shape: Separate Pieces - no center line found"
+msgstr "Форма: Отдельные части - центральная линия не найдена"
 
 # BFA - machine translated, please review
-msgid "One bone along the longest direction because no center line was found"
-msgstr "Одна кость вдоль самого длинного направления, так как центральная линия не найдена"
+msgid "Shape: one bone on the longest axis - no center line found"
+msgstr "Форма: одна кость по самой длинной оси - центральная линия не найдена"
 
 # BFA - machine translated, please review
 msgid "Recognize Parts"
@@ -185378,84 +185378,84 @@ msgid "Small loose parts that follow the body: %d"
 msgstr "Малых отдельных частей, следующих за телом: %d"
 
 # BFA - machine translated, please review
-msgid "No separate pieces found, built from the volume (Blob)"
-msgstr "Отдельных частей не найдено, построено из объёма (Комок)"
+msgid "Shape: Blob - no separate pieces found"
+msgstr "Форма: Комок - отдельных частей не найдено"
 
 # BFA - machine translated, please review
-msgid "No separate pieces found, built from the center line (Limbs and Sheets)"
-msgstr "Отдельных частей не найдено, построено из центральной линии (Конечности и листы)"
+msgid "Shape: Limbs and Sheets - no separate pieces found"
+msgstr "Форма: Конечности и листы - отдельных частей не найдено"
 
 # BFA - machine translated, please review
-msgid "Changed options do not apply to separate rigid pieces"
-msgstr "Изменённые параметры не действуют на отдельные жёсткие части"
+msgid "Shape: Separate Pieces - some changed options do not apply"
+msgstr "Форма: Отдельные части - некоторые изменённые параметры не действуют"
 
 # BFA - machine translated, please review
-msgid "Changed options do not apply to a recognized hand"
-msgstr "Изменённые параметры не действуют на распознанную кисть"
+msgid "Recognize Parts: hand - some changed options do not apply"
+msgstr "Распознавать части: кисть - некоторые изменённые параметры не действуют"
 
 # BFA - machine translated, please review
-msgid "No clearly different rig was found for this Variation, the closest one is shown"
-msgstr "Для этой вариации не найден заметно отличающийся риг, показан ближайший"
+msgid "Variation: closest rig shown - no clearly different one was found"
+msgstr "Вариация: показан ближайший риг - заметно отличающийся не найден"
 
 # BFA - machine translated, please review
-msgid "Automatic weights failed, Smooth used (objects: %d)"
-msgstr "Автоматические веса не удались, использовано Сглаживание (объектов: %d)"
+msgid "Weights: Smooth - automatic weights failed (objects: %d)"
+msgstr "Веса: Сглаживание - автоматические веса не удались (объектов: %d)"
 
 # BFA - machine translated, please review
-msgid "Symmetric shape: the rig is mirrored, with .L and .R bones"
-msgstr "Симметричная форма: риг отзеркален, с костями .L и .R"
+msgid "Symmetry: mirrored, with .L and .R bones - the shape is symmetric"
+msgstr "Симметрия: отзеркалено, с костями .L и .R - форма симметрична"
 
 # BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored rig: one half does not fit the other. Plain rig"
-msgstr "Недостаточно симметрично для зеркального рига: одна половина не совпадает с другой. Простой риг"
+msgid "Symmetry: plain rig - one half does not fit the other"
+msgstr "Симметрия: простой риг - одна половина не совпадает с другой"
 
 # BFA - machine translated, please review
-msgid "Not symmetric enough for a mirrored rig: the center line would fall apart. Plain rig"
-msgstr "Недостаточно симметрично для зеркального рига: центральная линия развалилась бы. Простой риг"
+msgid "Symmetry: plain rig - a mirrored center line would fall apart"
+msgstr "Симметрия: простой риг - зеркальная центральная линия развалилась бы"
 
 # BFA - machine translated, please review
 msgid "Bones: %d. The root bone is a handle and deforms nothing"
 msgstr "Кости: %d. Корневая кость — это рукоять, она ничего не деформирует"
 
 # BFA - machine translated, please review
-msgid "Weights: Automatic, the mesh follows the bones smoothly"
-msgstr "Веса: Автоматически, меш плавно следует за костями"
+msgid "Weights: Automatic - the mesh follows the bones smoothly"
+msgstr "Веса: Автоматически - меш плавно следует за костями"
 
 # BFA - machine translated, please review
-msgid "Weights: Smooth, set from the distance to the bones"
-msgstr "Веса: Сглаживание, заданы по расстоянию до костей"
+msgid "Weights: Smooth - set from the distance to the bones"
+msgstr "Веса: Сглаживание - заданы по расстоянию до костей"
 
 # BFA - machine translated, please review
-msgid "Weights: Rigid, every vertex follows one bone"
-msgstr "Веса: Жёсткие, каждая вершина следует за одной костью"
+msgid "Weights: Rigid - every vertex follows one bone"
+msgstr "Веса: Жёсткие - каждая вершина следует за одной костью"
 
 # BFA - machine translated, please review
-msgid "Weights: every separate piece follows its own bone"
-msgstr "Веса: каждая отдельная часть следует за своей костью"
+msgid "Weights: one bone per piece - the rig is separate pieces"
+msgstr "Веса: по кости на часть - риг состоит из отдельных частей"
 
 # BFA - machine translated, please review
-msgid "Weights: none, the mesh is not weighted to the bones yet"
-msgstr "Веса: нет, меш ещё не привязан к костям весами"
+msgid "Weights: None - the mesh is not weighted to the bones yet"
+msgstr "Веса: Нет - меш ещё не привязан к костям весами"
 
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
 msgstr "Арматура из меша готова. Кости: %d, %.1f s. Подробнее в редакторе «Информация»"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info editor"
-msgstr "Арматура из меша готова. Кости: %d, %.1f s. Веса переключились на Сглаживание, см. редактор «Информация»"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: Smooth fallback - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Веса: переключены на Сглаживание - см. редактор «Информация»"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info editor"
-msgstr "Арматура из меша готова. Кости: %d, %.1f s. Построено не так, как просили, см. редактор «Информация»"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: not as asked - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Форма: не так, как просили - см. редактор «Информация»"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info editor"
-msgstr "Арматура из меша готова. Кости: %d, %.1f s. Некоторые параметры не подействовали, см. редактор «Информация»"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Options: some had no effect - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Параметры: некоторые не подействовали - см. редактор «Информация»"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info editor"
-msgstr "Арматура из меша готова. Кости: %d, %.1f s. Не симметрично, простой риг, см. редактор «Информация»"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Symmetry: plain rig - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Симметрия: простой риг - см. редактор «Информация»"
 
 # BFA - machine translated, please review
 msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
@@ -185482,12 +185482,12 @@ msgid "More meshes skipped: %d"
 msgstr "Ещё пропущено мешей: %d"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have different parents. The rig took the parent of %s"
-msgstr "У выбранных мешей разные родители. Риг взял родителя от %s"
+msgid "Parent: taken from %s - the selected meshes have different parents"
+msgstr "Родитель: взят от %s - у выбранных мешей разные родители"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have different parents. The rig has no parent"
-msgstr "У выбранных мешей разные родители. У рига нет родителя"
+msgid "Parent: none - the selected meshes have different parents"
+msgstr "Родитель: нет - у выбранных мешей разные родители"
 
 # BFA - machine translated, please review
 msgid "Objects parented to the rig were unparented and stay where they are: %d"
@@ -185538,8 +185538,8 @@ msgid "Some bones have no weights although their parts have vertices (bones: %d)
 msgstr "У некоторых костей нет весов, хотя у их частей есть вершины (костей: %d). Это ошибка, сообщите о ней"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info editor"
-msgstr "Арматура из меша готова. Кости: %d, %.1f s. Некоторых весов не хватает, подробнее в редакторе «Информация»"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: some missing - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Веса: некоторых не хватает - см. редактор «Информация»"
 
 # BFA - machine translated, please review
 msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
@@ -185570,12 +185570,12 @@ msgid "Recognized feet: %d (one toe bone)"
 msgstr "Распознано стоп: %d (одна кость пальцев стопы)"
 
 # BFA - machine translated, please review
-msgid "Built as separate rigid pieces because Weights is set to Rigid"
-msgstr "Построено как отдельные жёсткие части, так как Веса имеют значение «Жёсткие»"
+msgid "Shape: Separate Pieces - Weights is set to Rigid"
+msgstr "Форма: Отдельные части - Веса имеют значение «Жёсткие»"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info editor"
-msgstr "Арматура из меша готова. Кости: %d, %.1f s. Некоторые меши пропущены, см. редактор «Информация»"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Meshes: some skipped - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Меши: некоторые пропущены - см. редактор «Информация»"
 
 # BFA - machine translated, please review
 msgid "Parented"
@@ -185590,36 +185590,36 @@ msgid "Each object that is one rigid piece becomes a child of its bone: no verte
 msgstr "Каждый объект, состоящий из одной жёсткой части, становится дочерним для своей кости: без групп вершин и модификатора «Арматура». Объект, которому нужно больше одной кости, получает жёсткие веса"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Parented, the rig is made of separate pieces from separate objects"
-msgstr "Веса Авто: Привязка к родителю, риг состоит из отдельных частей из отдельных объектов"
+msgid "Weights: Parented - separate pieces from separate objects"
+msgstr "Веса: Привязка к родителю - отдельные части из отдельных объектов"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Rigid, the rig is made of separate pieces in one object"
-msgstr "Веса Авто: Жёсткие, риг состоит из отдельных частей в одном объекте"
+msgid "Weights: Rigid - separate pieces in one object"
+msgstr "Веса: Жёсткие - отдельные части в одном объекте"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Smooth, the shape was built as a blob"
-msgstr "Веса Авто: Сглаживание, форма построена как комок"
+msgid "Weights: Smooth - the shape was built as a blob"
+msgstr "Веса: Сглаживание - форма построена как комок"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Automatic, the shape was built from limbs or sheets"
-msgstr "Веса Авто: Автоматически, форма построена из конечностей или листов"
+msgid "Weights: Automatic - the shape was built from limbs or sheets"
+msgstr "Веса: Автоматически - форма построена из конечностей или листов"
 
 # BFA - machine translated, please review
-msgid "Weights Auto: Automatic, the shape was built from the volume"
-msgstr "Веса Авто: Автоматически, форма построена из объёма"
+msgid "Weights: Automatic - the shape was built from the volume"
+msgstr "Веса: Автоматически - форма построена из объёма"
 
 # BFA - machine translated, please review
-msgid "Weights: Parented, each piece is a child of its bone (objects: %d)"
-msgstr "Веса: Привязка к родителю, каждая часть является дочерней для своей кости (объектов: %d)"
+msgid "Weights: Parented - each piece is a child of its bone (objects: %d)"
+msgstr "Веса: Привязка к родителю - каждая часть является дочерней для своей кости (объектов: %d)"
 
 # BFA - machine translated, please review
-msgid "Objects that need more than one bone got Rigid weights (objects: %d)"
-msgstr "Объекты, которым нужно больше одной кости, получили жёсткие веса (объектов: %d)"
+msgid "Weights: Rigid - objects that need more than one bone (objects: %d)"
+msgstr "Веса: Жёсткие - объекты, которым нужно больше одной кости (объектов: %d)"
 
 # BFA - machine translated, please review
-msgid "Rigid weights: bones that hold no vertex were left out (bones: %d)"
-msgstr "Жёсткие веса: кости без единой вершины пропущены (костей: %d)"
+msgid "Bones: %d left out - without a vertex to move"
+msgstr "Кости: пропущено %d - нет вершин для перемещения"
 
 # BFA - machine translated, please review
 msgid "Recognized: one foot (two toe bones)"
@@ -185632,3 +185632,33 @@ msgstr "Распознано: две стопы (две кости пальце�
 # BFA - machine translated, please review
 msgid "Recognized feet: %d (two toe bones)"
 msgstr "Распознано стоп: %d (две кости пальцев стопы)"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - too thin for Blob"
+msgstr "Форма: Конечности и листы - слишком тонко для режима «Комок»"
+
+# BFA - machine translated, please review
+msgid "Recognized: head"
+msgstr "Распознано: голова"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw)"
+msgstr "Распознано: голова (челюсть)"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw, ears: %d)"
+msgstr "Распознано: голова (челюсть, уши: %d)"
+
+# BFA - machine translated, please review
+msgid "If Weights Auto picks automatic weights, Smooth weights are used."
+msgstr "Если Веса Авто выбирают автоматические веса, используются сглаженные веса."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Mesh"
+msgstr "Из меша"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove From Mesh"
+msgstr "Убрать (из меша)"

@@ -110,6 +110,7 @@
 
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
+#include "from_mesh_parent.hh"
 #include "from_mesh_rig.hh"
 
 namespace blender {
@@ -268,29 +269,6 @@ static void collect_bone_names(const Bone *bone, Vector<std::string> &r_names)
  * the parent inverse is computed. So a negative or zero scale, a rotation, a constraint or an
  * animated value is left alone (the matrix before the constraints is what is preserved).
  * \{ */
-
-/** The parent of a mesh object before the run: everything Remove needs to give it back. */
-struct ParentRecord {
-  Object *parent = nullptr;
-  int partype = PAROBJECT;
-  int par[3] = {0, 0, 0};
-  char bone[64] = "";
-  float parentinv[4][4];
-  float tail_factor = 1.0f;
-  /** What the old parent contributes to the mesh's matrix (identity without a parent). */
-  float4x4 parent_matrix = float4x4::identity();
-
-  ParentRecord()
-  {
-    unit_m4(parentinv);
-  }
-
-  /** The inverse as it counts in the matrix of the mesh (ignored without a parent). */
-  float4x4 inverse_matrix() const
-  {
-    return parent ? float4x4(parentinv) : float4x4::identity();
-  }
-};
 
 static bool same_parent(const ParentRecord &a, const ParentRecord &b)
 {
@@ -1049,20 +1027,18 @@ static void parent_with_empty_groups(bContext *C,
       C, op, scene, mesh_ob, armature, armature_world, old, ed::object::PAR_ARMATURE_NAME);
 }
 
-/**
- * BFA - pieces and presets (#7373): Weights Parented. The object becomes the child of one bone of
- * the rig (bone parent, no Armature modifier, no vertex groups) and keeps its place in the world:
- * the parent inverse is computed from the matrices like in #set_mesh_parent, with the matrix of
- * the bone (as the evaluated rig has it) in place of the rig's. The old parent is remembered by
- * the caller (#write_parent_props), so Remove gives it back exactly.
- */
-static void parent_to_bone(Main *bmain,
-                           Depsgraph *depsgraph,
-                           Scene *scene,
-                           Object &mesh_ob,
-                           Object &armature,
-                           const char *bone_name,
-                           const ParentRecord &old)
+}  // namespace
+
+/* BFA - declared in from_mesh_parent.hh. */
+namespace ed::armature::from_mesh {
+
+void parent_to_bone(Main *bmain,
+                    Depsgraph *depsgraph,
+                    Scene *scene,
+                    Object &mesh_ob,
+                    Object &armature,
+                    const char *bone_name,
+                    const ParentRecord &old)
 {
   mesh_ob.parent = &armature;
   mesh_ob.partype = PARBONE;
@@ -1079,6 +1055,10 @@ static void parent_to_bone(Main *bmain,
   BKE_collection_object_parented_sort_index_reset(*bmain, mesh_ob);
   DEG_id_tag_update(&mesh_ob.id, ID_RECALC_TRANSFORM);
 }
+
+}  // namespace ed::armature::from_mesh
+
+namespace {
 
 /** The Mirror modifiers that are shown in the viewport (the evaluated mesh the analysis reads). */
 static bool is_viewport_modifier(const ModifierData &md, const ModifierType type)
@@ -1838,6 +1818,30 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
     }
     out.append(line);
   }
+  /* BFA - heads (#7373): one sentence for every head, from the bones the rig really has. */
+  for (const RecognizedHead &h : rig.heads) {
+    auto has = [&](const char *name) {
+      return std::any_of(rig.bones.begin(), rig.bones.end(), [&](const BoneSpec &b) {
+        return b.name == h.prefix + name;
+      });
+    };
+    if (!has("head")) {
+      continue;
+    }
+    const bool jaw = has("jaw");
+    const int ears = int(has("ear.L")) + int(has("ear.R"));
+    char line[160];
+    if (jaw && ears > 0) {
+      BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: head (jaw, ears: %d)"), ears);
+    }
+    else if (jaw) {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head (jaw)"));
+    }
+    else {
+      BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head"));
+    }
+    out.append(line);
+  }
   return out;
 }
 
@@ -1873,14 +1877,12 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
        option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
        option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
   {
-    out.append(RPT_("Changed options do not apply to separate rigid pieces"));
+    out.append(RPT_("Shape: Separate Pieces - some changed options do not apply"));
   }
   else {
     for (const NamedValue &v : rig.info) {
       if (STREQ(v.name, "variation_note_best") || STREQ(v.name, "variation_note_nearest")) {
-        out.append(
-            RPT_("No clearly different rig was found for this Variation, the closest one is "
-                 "shown"));
+        out.append(RPT_("Variation: closest rig shown - no clearly different one was found"));
         break;
       }
     }
@@ -1896,7 +1898,7 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
                     option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
                     option_changed(ptr, "bone_length")))
   {
-    out.append(RPT_("Changed options do not apply to a recognized hand"));
+    out.append(RPT_("Recognize Parts: hand - some changed options do not apply"));
   }
   return out;
 }
@@ -1949,35 +1951,33 @@ static std::string summary_method_text(const RigResult &rig)
   /* BFA - the rigs made when the chosen method found no center line say so. */
   switch (rig.fallback) {
     case FallbackKind::OtherMethod:
-      return rig.method == "BLOB" ?
-                 RPT_("Built from the volume (Blob) because the center line found nothing") :
-                 RPT_(
-                     "Built from the center line (Limbs and Sheets) because the volume found "
-                     "nothing");
+      return rig.method == "BLOB" ? RPT_("Shape: Blob - the center line found nothing") :
+                                    RPT_("Shape: Limbs and Sheets - the volume found nothing");
     case FallbackKind::Pieces:
-      return RPT_("Built as separate rigid pieces because no center line was found");
+      return RPT_("Shape: Separate Pieces - no center line found");
     case FallbackKind::SingleBone:
-      return RPT_("One bone along the longest direction because no center line was found");
+      return RPT_("Shape: one bone on the longest axis - no center line found");
     case FallbackKind::NoPieces:
       /* BFA - Separate Pieces was chosen on a selection without separate parts. */
-      return rig.method == "BLOB" ?
-                 RPT_("No separate pieces found, built from the volume (Blob)") :
-                 RPT_(
-                     "No separate pieces found, built from the center line "
-                     "(Limbs and Sheets)");
+      return rig.method == "BLOB" ? RPT_("Shape: Blob - no separate pieces found") :
+                                    RPT_("Shape: Limbs and Sheets - no separate pieces found");
     case FallbackKind::None:
       break;
   }
   if (rig.method == "PIECES") {
     /* BFA - rigid parts (#7373): said why, so that switching Weights visibly rebuilds the rig. */
     return rig.pieces_for_rigid_weights ?
-               RPT_("Built as separate rigid pieces because Weights is set to Rigid") :
-               RPT_("Built as separate rigid pieces");
+               RPT_("Shape: Separate Pieces - Weights is set to Rigid") :
+               RPT_("Shape: Separate Pieces");
+  }
+  /* BFA - large to small Blob (#7373): a plate has no large shapes to start from. */
+  if (rig.blob_thin) {
+    return RPT_("Shape: Limbs and Sheets - too thin for Blob");
   }
   if (rig.method == "BLOB") {
-    return RPT_("Built from the volume (Blob)");
+    return RPT_("Shape: Blob");
   }
-  return RPT_("Built from the center line (Limbs and Sheets)");
+  return RPT_("Shape: Limbs and Sheets");
 }
 
 /**
@@ -1991,17 +1991,13 @@ static std::string summary_symmetry_text(const RigResult &rig)
     case SymmetryStatus::Pieces:
       return "";
     case SymmetryStatus::Plain:
-      return RPT_("Not symmetric: plain rig");
+      return RPT_("Symmetry: plain rig - the shape is not symmetric");
     case SymmetryStatus::NotEnough:
       return rig.symmetry_refusal == SymmetryRefusal::HalfOutside ?
-                 RPT_(
-                     "Not symmetric enough for a mirrored rig: one half does not fit the other. "
-                     "Plain rig") :
-                 RPT_(
-                     "Not symmetric enough for a mirrored rig: the center line would fall "
-                     "apart. Plain rig");
+                 RPT_("Symmetry: plain rig - one half does not fit the other") :
+                 RPT_("Symmetry: plain rig - a mirrored center line would fall apart");
     case SymmetryStatus::Symmetric:
-      return RPT_("Symmetric shape: the rig is mirrored, with .L and .R bones");
+      return RPT_("Symmetry: mirrored, with .L and .R bones - the shape is symmetric");
   }
   return "";
 }
@@ -2026,23 +2022,21 @@ static WeightMode resolve_auto_weights(const WeightMode requested,
   }
   if (rig.method == "PIECES") {
     if (object_count > 1) {
-      r_line = RPT_(
-          "Weights Auto: Parented, the rig is made of separate pieces from separate "
-          "objects");
+      r_line = RPT_("Weights: Parented - separate pieces from separate objects");
       return WeightMode::Parented;
     }
-    r_line = RPT_("Weights Auto: Rigid, the rig is made of separate pieces in one object");
+    r_line = RPT_("Weights: Rigid - separate pieces in one object");
     return WeightMode::Rigid;
   }
   if (rig.method == "BLOB") {
     if (blob_chosen) {
-      r_line = RPT_("Weights Auto: Smooth, the shape was built as a blob");
+      r_line = RPT_("Weights: Smooth - the shape was built as a blob");
       return WeightMode::Smooth;
     }
-    r_line = RPT_("Weights Auto: Automatic, the shape was built from the volume");
+    r_line = RPT_("Weights: Automatic - the shape was built from the volume");
     return WeightMode::Automatic;
   }
-  r_line = RPT_("Weights Auto: Automatic, the shape was built from limbs or sheets");
+  r_line = RPT_("Weights: Automatic - the shape was built from limbs or sheets");
   return WeightMode::Automatic;
 }
 
@@ -2593,14 +2587,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       char line[160];
       BLI_snprintf_utf8(line,
                         sizeof(line),
-                        RPT_("The selected meshes have different parents. The rig took the "
-                             "parent of %s"),
+                        RPT_("Parent: taken from %s - the selected meshes have different parents"),
                         reference->id.name + 2);
       parent_notes.append(line);
     }
     else {
-      parent_notes.append(
-          RPT_("The selected meshes have different parents. The rig has no parent"));
+      parent_notes.append(RPT_("Parent: none - the selected meshes have different parents"));
     }
   }
 
@@ -3074,22 +3066,22 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   std::string weights_line;
   char text[192];
   if (heavy_used) {
-    weights_line = RPT_("Smooth weights were used for this heavy mesh");
+    weights_line = RPT_("Weights: Smooth - the mesh is heavy");
   }
   else if (fell_back > 0) {
     BLI_snprintf_utf8(text,
                       sizeof(text),
-                      RPT_("Automatic weights failed, Smooth used (objects: %d)"),
+                      RPT_("Weights: Smooth - automatic weights failed (objects: %d)"),
                       fell_back);
     weights_line = text;
   }
   else if (weight_mode == WeightMode::None) {
-    weights_line = RPT_("Weights: none, the mesh is not weighted to the bones yet");
+    weights_line = RPT_("Weights: None - the mesh is not weighted to the bones yet");
   }
   else if (weight_mode == WeightMode::Parented && parented_objects > 0) {
     BLI_snprintf_utf8(text,
                       sizeof(text),
-                      RPT_("Weights: Parented, each piece is a child of its bone (objects: %d)"),
+                      RPT_("Weights: Parented - each piece is a child of its bone (objects: %d)"),
                       parented_objects);
     weights_line = text;
   }
@@ -3097,16 +3089,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
            (weight_mode == WeightMode::Automatic || weight_mode == WeightMode::Rigid ||
             weight_mode == WeightMode::Parented))
   {
-    weights_line = RPT_("Weights: every separate piece follows its own bone");
+    weights_line = RPT_("Weights: one bone per piece - the rig is separate pieces");
   }
   else if (weight_mode == WeightMode::Automatic) {
-    weights_line = RPT_("Weights: Automatic, the mesh follows the bones smoothly");
+    weights_line = RPT_("Weights: Automatic - the mesh follows the bones smoothly");
   }
   else if (weight_mode == WeightMode::Rigid || weight_mode == WeightMode::Parented) {
-    weights_line = RPT_("Weights: Rigid, every vertex follows one bone");
+    weights_line = RPT_("Weights: Rigid - every vertex follows one bone");
   }
   else {
-    weights_line = RPT_("Weights: Smooth, set from the distance to the bones");
+    weights_line = RPT_("Weights: Smooth - set from the distance to the bones");
   }
   char bones_line[192];
   BLI_snprintf_utf8(bones_line,
@@ -3135,15 +3127,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   add_lines(parts_notes);
   add_lines({bones_line});
-  if (!auto_pick_line.empty()) {
-    add_lines({auto_pick_line});
-  }
-  add_lines({weights_line});
+  /* BFA - leftovers (#7373): one line for the weights. The pick of Weights Auto says why; when the
+   * weights then fell back, what really ran replaces it. */
+  const bool auto_said_it = !auto_pick_line.empty() && !heavy_used && fell_back == 0;
+  add_lines({auto_said_it ? auto_pick_line : weights_line});
   if (parent_fell_back > 0) {
     char fell_line[192];
     BLI_snprintf_utf8(fell_line,
                       sizeof(fell_line),
-                      RPT_("Objects that need more than one bone got Rigid weights (objects: %d)"),
+                      RPT_("Weights: Rigid - objects that need more than one bone (objects: %d)"),
                       parent_fell_back);
     add_lines({fell_line});
   }
@@ -3151,7 +3143,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     char dissolved_line[160];
     BLI_snprintf_utf8(dissolved_line,
                       sizeof(dissolved_line),
-                      RPT_("Rigid weights: bones that hold no vertex were left out (bones: %d)"),
+                      RPT_("Bones: %d left out - without a vertex to move"),
                       dissolved_bones);
     add_lines({dissolved_line});
   }
@@ -3199,31 +3191,31 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   eReportType final_type = RPT_INFO;
   if (missing_weights > 0) {
     final_text = RPT_(
-        "Armature from Mesh done. Bones: %d, %.1f s. Some weights are missing, see the Info "
+        "Armature from Mesh done. Bones: %d, %.1f s. Weights: some missing - see the Info "
         "editor");
     final_type = RPT_WARNING;
   }
   else if (fell_back > 0) {
     final_text = RPT_(
-        "Armature from Mesh done. Bones: %d, %.1f s. Weights fell back to Smooth, see the Info "
+        "Armature from Mesh done. Bones: %d, %.1f s. Weights: Smooth fallback - see the Info "
         "editor");
     final_type = RPT_WARNING;
   }
   else if (rig.fallback != FallbackKind::None) {
     final_text = RPT_(
-        "Armature from Mesh done. Bones: %d, %.1f s. Built another way than asked, see the Info "
+        "Armature from Mesh done. Bones: %d, %.1f s. Shape: not as asked - see the Info "
         "editor");
     final_type = RPT_WARNING;
   }
   else if (!option_notes.is_empty()) {
     final_text = RPT_(
-        "Armature from Mesh done. Bones: %d, %.1f s. Some options had no effect, see the Info "
+        "Armature from Mesh done. Bones: %d, %.1f s. Options: some had no effect - see the Info "
         "editor");
     final_type = RPT_WARNING;
   }
   else if (!skipped_notes.is_empty()) {
     final_text = RPT_(
-        "Armature from Mesh done. Bones: %d, %.1f s. Some meshes were skipped, see the Info "
+        "Armature from Mesh done. Bones: %d, %.1f s. Meshes: some skipped - see the Info "
         "editor");
     final_type = RPT_WARNING;
   }
@@ -3231,7 +3223,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
            rig.symmetry_status == SymmetryStatus::NotEnough)
   {
     final_text = RPT_(
-        "Armature from Mesh done. Bones: %d, %.1f s. Not symmetric, plain rig, see the Info "
+        "Armature from Mesh done. Bones: %d, %.1f s. Symmetry: plain rig - see the Info "
         "editor");
     /* BFA - review 10: most shapes are not symmetric (a sword, a snake, a posed character) and
      * Symmetry is on by default, so a plain rig of a shape no plane fit is the normal case and
@@ -3269,12 +3261,20 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
                       IFACE_("The selection has %s triangles. This can take several minutes."),
                       count);
     const WeightMode weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
-    if (weights == WeightMode::Automatic || weights == WeightMode::Auto) {
-      /* BFA - the exec function does this, the user is told before it runs. */
-      BLI_snprintf_utf8(message + strlen(message),
-                        sizeof(message) - strlen(message),
-                        " %s",
-                        IFACE_("Smooth weights are used instead of automatic weights."));
+    /* BFA - the exec function does this, the user is told before it runs. */
+    const char *note = nullptr;
+    if (weights == WeightMode::Automatic) {
+      note = IFACE_("Smooth weights are used instead of automatic weights.");
+    }
+    else if (weights == WeightMode::Auto) {
+      /* BFA - leftovers (#7373): Auto is only known after the rig is built, separate pieces are
+       * parented or weighted rigid and this does not concern them. */
+      const bool pieces = Shape(RNA_enum_get(op->ptr, "shape")) == Shape::Pieces;
+      note = pieces ? nullptr :
+                      IFACE_("If Weights Auto picks automatic weights, Smooth weights are used.");
+    }
+    if (note != nullptr) {
+      BLI_snprintf_utf8(message + strlen(message), sizeof(message) - strlen(message), " %s", note);
     }
     return WM_operator_confirm_ex(C,
                                   op,

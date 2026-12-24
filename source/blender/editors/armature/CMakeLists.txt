@@ -35,12 +35,16 @@ set(SRC
   # BFA - Armature from Mesh (#7301), Bforartists only.
   from_mesh/armature_from_mesh.cc
   from_mesh/from_mesh.hh
+  # BFA - large to small Blob (#7373): the centre line of blobby shapes.
+  from_mesh/from_mesh_blob.cc
   from_mesh/from_mesh_build.cc
   from_mesh/from_mesh_bvh.cc
   from_mesh/from_mesh_contract.cc
   from_mesh/from_mesh_gather.cc
   from_mesh/from_mesh_chains.cc
   from_mesh/from_mesh_feet.cc
+  # BFA - heads (#7373): neck, head, jaw and ears of a standing body.
+  from_mesh/from_mesh_head.cc
   from_mesh/from_mesh_graph.cc
   from_mesh/from_mesh_intern.hh
   from_mesh/from_mesh_limbs.cc
@@ -52,11 +56,16 @@ set(SRC
   # BFA - smart parts (#7373): hands, feet and knees recognized and built from templates.
   from_mesh/from_mesh_parts.cc
   from_mesh/from_mesh_parts.hh
+  from_mesh/from_mesh_parent.hh
   from_mesh/from_mesh_patch.cc
   from_mesh/from_mesh_patch.hh
   from_mesh/from_mesh_pieces.cc
   from_mesh/from_mesh_pipeline.cc
   from_mesh/from_mesh_rig.hh
+  # BFA - shoulders (#7373): the shoulder joint found on cross sections of the arm.
+  from_mesh/from_mesh_section.cc
+  from_mesh/from_mesh_section.hh
+  from_mesh/from_mesh_shoulders.cc
   from_mesh/from_mesh_symmetry.cc
   from_mesh/from_mesh_tree.cc
   from_mesh/from_mesh_voxel.cc

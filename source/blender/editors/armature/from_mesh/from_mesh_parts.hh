@@ -6,8 +6,8 @@
  * \ingroup edarmature
  *
  * BFA - Armature from Mesh, smart parts (#7373), stage 1: hands (`from_mesh_parts.cc`), stage 2:
- * feet (`from_mesh_feet.cc`). See the .cc files for the idea. Plain data in and out, like every
- * other file of this folder.
+ * feet (`from_mesh_feet.cc`), then shoulders and heads. See the .cc files for the idea. Plain data
+ * in and out, like every other file of this folder.
  */
 
 #pragma once
@@ -101,6 +101,28 @@ void shape_limb_joints(const PartsContext &ctx,
                        const Vector<Chain> &chains,
                        PieceBones &pb,
                        JointIds &joints);
+
+/**
+ * BFA - shoulders (#7373): the shoulder joint of every arm of a mirrored rig (see
+ * from_mesh_shoulders.cc): the arm starts at the joint and hangs on a new clavicle bone on the
+ * spine. Call after #shape_limb_joints.
+ */
+void place_shoulders(const PartsContext &ctx,
+                     const SurfaceBVH &bvh,
+                     const Vector<Chain> &chains,
+                     PieceBones &pb,
+                     JointIds &joints);
+
+/**
+ * BFA - heads (#7373): `neck`, `head`, `jaw` and ears on a mirrored body with two legs and both
+ * shoulders found (see from_mesh_head.cc), they replace the bones above the base of the neck.
+ * Appends one entry to `report` per head. Call after #place_shoulders.
+ */
+void place_heads(const PartsContext &ctx,
+                 const Vector<Chain> &chains,
+                 PieceBones &pb,
+                 JointIds &joints,
+                 Vector<RecognizedHead> &report);
 
 /**
  * BFA - pieces and presets (#7373): after the part templates are fitted, every joint of a

@@ -602,10 +602,10 @@ bool fit_foot(const PartsContext &ctx,
       t.radius = std::max(0.5f * gap * (i == 0 ? 1.3f : 1.0f), 1e-6f);
       r_fit.toes.append(t);
     }
-    /* BFA - pieces and presets (#7373): bare toes in a shoe of its own shell. At High two bones
-     * for every toe would sit unseen in the shoe, so it gets the same two bones as at Medium: the
-     * big toe and the others together. */
-    if (hand_depth(ctx.detail) == HandDepth::High) {
+    /* BFA - pieces and presets (#7373): bare toes in a shoe of its own shell. Toe bones per toe
+     * would sit unseen in the shoe, so the foot is a shoe: one toe bone, two across the front at
+     * High (the big toe and the others together). */
+    if (hand_depth(ctx.detail) != HandDepth::Mitten) {
       Vector<int> label_of(ctx.positions.size(), -1);
       for (const int i : patch_all.global.index_range()) {
         label_of[patch_all.global[i]] = label[i];

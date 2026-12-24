@@ -3642,7 +3642,8 @@ class VIEW3D_MT_armature_add(Menu):
         # Invoke, not exec like Single Bone above: invoke asks before a very heavy mesh is analysed.
         layout.separator()
         layout.operator_context = "INVOKE_REGION_WIN"
-        layout.operator("object.armature_from_mesh", icon="ARMATURE_DATA")
+        # BFA - the menu is already called Armature, so the entry does not repeat the word.
+        layout.operator("object.armature_from_mesh", text="From Mesh", icon="ARMATURE_DATA")
 
 
 class VIEW3D_MT_light_add(Menu):
