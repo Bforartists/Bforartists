@@ -104996,8 +104996,8 @@ msgid "Recognize Parts"
 msgstr "Розпізнавати частини"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Розпізнає частини, наприклад кисті та стопи, і будує їх за простим шаблоном (долоня, пальці та великий палець, стопа та пальці стопи), з коліном і ліктем у їхньому суглобі. Що не розпізнано, залишається простим результатом"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Розпізнає частини, наприклад кисті, стопи та голови, і будує їх за простим шаблоном (долоня, пальці та великий палець, стопа та пальці стопи, голова, щелепа та вуха), з коліном і ліктем у їхньому суглобі. Що не розпізнано, залишається простим результатом"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -105634,3 +105634,19 @@ msgstr "Вибрані об'єкти: %s більший за активну сі
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "Арматуру із сітки створено. Кістки: %d, %.1f s. Одяг: %d, реквізит: %d. Див. редактор «Інформація»"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Розпізнано: голова тварини (щелепа, вуха: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Розпізнано: голова тварини (щелепа)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Розпізнано: голова тварини (вуха: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Розпізнано: голова тварини"

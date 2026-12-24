@@ -174923,7 +174923,7 @@ msgstr "Chao đèn"
 
 # BFA - machine translated, please review
 msgid "Props"
-msgstr "Tính Chất"
+msgstr "Đạo Cụ"
 
 # BFA - machine translated, please review
 msgid "Display hints"
@@ -185276,8 +185276,8 @@ msgid "Recognize Parts"
 msgstr "Nhận Diện Các Phần"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Nhận diện các phần như bàn tay và bàn chân rồi dựng chúng từ một mẫu đơn giản (lòng bàn tay, ngón tay và ngón cái, bàn chân và ngón chân), với đầu gối và khuỷu tay ở khớp của chúng. Phần không được nhận diện giữ kết quả đơn giản"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Nhận diện các phần như bàn tay, bàn chân và đầu rồi dựng chúng từ một mẫu đơn giản (lòng bàn tay, ngón tay và ngón cái, bàn chân và ngón chân, đầu, hàm và tai), với đầu gối và khuỷu tay ở khớp của chúng. Phần không được nhận diện giữ kết quả đơn giản"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185805,7 +185805,7 @@ msgstr "Cách các đối tượng được chọn khác đi theo khung lưới 
 
 # BFA - machine translated, please review
 msgid "Clothes for what covers skin that several bones move, Props for the rest. Cameras, lights, floors and what is far away stay as they are"
-msgstr "Quần Áo cho những gì che phần da do nhiều xương di chuyển, Tính Chất cho phần còn lại. Máy quay, đèn, sàn và những gì ở xa được giữ nguyên"
+msgstr "Quần Áo cho những gì che phần da do nhiều xương di chuyển, Đạo Cụ cho phần còn lại. Máy quay, đèn, sàn và những gì ở xa được giữ nguyên"
 
 # BFA - machine translated, please review
 msgid "Clothes"
@@ -185849,7 +185849,7 @@ msgstr "Đối Tượng được Chọn: quần áo: %d, đạo cụ: %d - đã 
 
 # BFA - machine translated, please review
 msgid "Selected Objects: clothes: %d, props: %d - Props was chosen"
-msgstr "Đối Tượng được Chọn: quần áo: %d, đạo cụ: %d - đã chọn Tính Chất"
+msgstr "Đối Tượng được Chọn: quần áo: %d, đạo cụ: %d - đã chọn Đạo Cụ"
 
 # BFA - machine translated, please review
 msgid "Clothes: %s - they bend with the body"
@@ -185889,19 +185889,19 @@ msgstr "Không kết buộc: %s - một bộ điều chỉnh của khung lưới
 
 # BFA - machine translated, please review
 msgid "Not bound: %s - cameras and lights stay, choose Props to bind them"
-msgstr "Không kết buộc: %s - máy quay và đèn được giữ nguyên, chọn Tính Chất để kết buộc chúng"
+msgstr "Không kết buộc: %s - máy quay và đèn được giữ nguyên, chọn Đạo Cụ để kết buộc chúng"
 
 # BFA - machine translated, please review
 msgid "Not bound: %s - too far from the active mesh, choose Props to bind it"
-msgstr "Không kết buộc: %s - quá xa khung lưới hiện hoạt, chọn Tính Chất để kết buộc nó"
+msgstr "Không kết buộc: %s - quá xa khung lưới hiện hoạt, chọn Đạo Cụ để kết buộc nó"
 
 # BFA - machine translated, please review
 msgid "Not bound: %s - it lies under the active mesh, choose Props to bind it"
-msgstr "Không kết buộc: %s - nằm dưới khung lưới hiện hoạt, chọn Tính Chất để kết buộc nó"
+msgstr "Không kết buộc: %s - nằm dưới khung lưới hiện hoạt, chọn Đạo Cụ để kết buộc nó"
 
 # BFA - machine translated, please review
 msgid "Not bound: %s - much larger than the active mesh, choose Props to bind it"
-msgstr "Không kết buộc: %s - lớn hơn nhiều so với khung lưới hiện hoạt, chọn Tính Chất để kết buộc nó"
+msgstr "Không kết buộc: %s - lớn hơn nhiều so với khung lưới hiện hoạt, chọn Đạo Cụ để kết buộc nó"
 
 # BFA - machine translated, please review
 msgid "Not bound: %s - its coordinates are not valid numbers or far too large"
@@ -185914,3 +185914,19 @@ msgstr "Đối Tượng được Chọn: %s lớn hơn khung lưới hiện ho�
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "Khung Rối Từ Khung Lưới đã xong. Xương: %d, %.1f s. Quần áo: %d, đạo cụ: %d. Xem trình biên tập Thông Tin"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Đã nhận diện: đầu động vật (hàm, tai: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Đã nhận diện: đầu động vật (hàm)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Đã nhận diện: đầu động vật (tai: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Đã nhận diện: đầu động vật"

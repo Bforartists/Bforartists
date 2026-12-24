@@ -185241,8 +185241,8 @@ msgid "Recognize Parts"
 msgstr "Reconocer partes"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Reconoce partes como manos y pies y las construye a partir de una plantilla sencilla (palma, dedos y pulgar, pie y dedos del pie), con la rodilla y el codo en su articulación. Lo que no se reconoce conserva el resultado simple"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Reconoce partes como manos, pies y cabezas y las construye a partir de una plantilla sencilla (palma, dedos y pulgar, pie y dedos del pie, cabeza, mandíbula y orejas), con la rodilla y el codo en su articulación. Lo que no se reconoce conserva el resultado simple"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185879,3 +185879,19 @@ msgstr "Objetos seleccionados: %s es más grande que la malla activa %s - el rig
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Ropa: %d, accesorios: %d. Mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Reconocido: cabeza de animal (mandíbula, orejas: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Reconocido: cabeza de animal (mandíbula)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Reconocido: cabeza de animal (orejas: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Reconocido: cabeza de animal"
