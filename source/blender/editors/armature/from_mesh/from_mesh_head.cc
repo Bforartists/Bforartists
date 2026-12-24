@@ -74,6 +74,9 @@ constexpr float MOUTH_NOSE_MIN = 0.18f;
  * than the head joint. Upright and leaning bodies of the test set stay below it, a hunched zombie
  * whose center line ran into the tongue is far above. */
 constexpr float NECK_AHEAD = 0.5f;
+/** BFA - heads round 2 (#7373): on a body without sides a bone this many head half widths from the
+ * head joint (seen from above) is something held, not a part of the head. */
+constexpr float HEAD_REACH = 1.8f;
 /** Weight radii as shares of the head's half width: with a skull as thick as the head the chin was
  * as near to the skull bone as to the jaw, and the Smooth weights gave the jaw nothing. */
 constexpr float SKULL_RADIUS = 0.7f, JAW_RADIUS = 0.25f, NECK_RADIUS = 0.4f;
@@ -406,14 +409,21 @@ std::optional<HeadShape> find_head(const PartsContext &ctx,
 
 }  // namespace
 
-void place_heads(const PartsContext &ctx,
+void place_heads(const PartsContext &piece,
                  const Vector<Chain> &chains,
+                 const std::optional<PlainShoulders> &plain,
                  PieceBones &pb,
                  JointIds &joints,
                  Vector<RecognizedHead> &report)
 {
-  if (!ctx.symmetric || pb.bones.is_empty()) {
+  if ((!piece.symmetric && !plain) || pb.bones.is_empty()) {
     return;
+  }
+  /* BFA - heads round 2 (#7373): a body without sides has the middle of its head where the
+   * shoulders say. */
+  PartsContext ctx = piece;
+  if (plain) {
+    ctx.x0 = plain->x0;
   }
   int role_legs = 0;
   for (const Chain &c : chains) {
@@ -438,7 +448,14 @@ void place_heads(const PartsContext &ctx,
     const std::string_view name = base_name(b);
     if (name.starts_with("shoulder")) {
       all_shoulders.append(k);
-      if (name.ends_with(".L") &&
+      if (plain) {
+        for (const int side : IndexRange(2)) {
+          if (b.name == plain->names[side]) {
+            shoulders[side] = k;
+          }
+        }
+      }
+      else if (name.ends_with(".L") &&
           (shoulders[0] < 0 || b.tail.z > pb.bones[shoulders[0]].tail.z))
       {
         std::string twin = b.name;
@@ -455,7 +472,7 @@ void place_heads(const PartsContext &ctx,
       front_sum += b.tail.y - b.head.y;
     }
   }
-  if (shoulders[0] < 0) {
+  if (shoulders[0] < 0 || shoulders[1] < 0) {
     return;
   }
   /* BFA - heads round 2 (#7373): a body whose feet do not reach the ground (something lies lower,
@@ -472,7 +489,7 @@ void place_heads(const PartsContext &ctx,
     }
     return false;
   };
-  if (!biped && !(role_legs == 0 && has_hand(shoulders[0]) && has_hand(shoulders[1]))) {
+  if (!plain && !biped && !(role_legs == 0 && has_hand(shoulders[0]) && has_hand(shoulders[1]))) {
     return;
   }
   const float front = front_sum > 0.0f ? 1.0f : -1.0f;
@@ -493,6 +510,12 @@ void place_heads(const PartsContext &ctx,
   };
   auto above = [&](const int k, const float z) {
     return pb.bones[k].head.z > z - slack && pb.bones[k].tail.z > z - slack;
+  };
+  /* BFA - heads round 2 (#7373): without sides a weapon can be held high; only what stands where
+   * the head is belongs to it. */
+  auto on_head = [&](const float3 &p) {
+    return math::distance(float2(p.x, p.y), float2(head.joint.x, head.joint.y)) <
+           HEAD_REACH * head.half_width;
   };
   /* The spine: the main chain and what the shoulders hang on (the back can be a chain of its own,
    * see #place_shoulders). */
@@ -519,7 +542,7 @@ void place_heads(const PartsContext &ctx,
     if (part || pb.chain[k] < 0 || arm || base_name(b).starts_with("tail")) {
       continue;
     }
-    if (above(k, head.neck_base.z)) {
+    if (above(k, head.neck_base.z) && (!plain || (on_head(b.head) && on_head(b.tail)))) {
       /* A mirrored chain on the head that sticks out to the side is an ear. */
       const bool outward = std::abs(b.tail.x - ctx.x0) > 0.5f * head.half_width &&
                            b.tail.z > head.joint.z;

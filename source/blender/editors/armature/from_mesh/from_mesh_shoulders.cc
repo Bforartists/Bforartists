@@ -12,6 +12,13 @@
  * is the armpit. The shoulder joint goes one arm radius further along the upper arm, inside the
  * mesh, and a clavicle bone joins it to the spine.
  *
+ * BFA - heads round 2 (#7373): a standing body in a pose or with a weapon has no mirror plane and
+ * often no recognized hand on one side. There the arm walk also runs on arms without a hand, and a
+ * body with one shoulder found gets the other one as the mirror image about the middle of the head
+ * (the reference rigs of such characters are mirror images about it to within 0.001 of the height;
+ * the legs are not the middle of a posed body). Only for a body on exactly two legs with the
+ * shoulders well above them: tentacles and other limbs are left alone.
+ *
  * Invariants:
  * - On a mirrored rig the `.L` arm is measured and the `.R` arm gets the mirror image; a rig
  *   without a mirror plane (a weapon in one hand) gets a shoulder on every arm with a hand.
@@ -60,6 +67,24 @@ constexpr float UPPER_PER_FORE_MIN = 0.6f;
 /** An arm without a recognized hand is at least this long (share of the box diagonal), which keeps
  * ears and horns out. */
 constexpr float BARE_ARM_MIN = 0.18f;
+
+/* BFA - heads round 2 (#7373): rigs without sides, thresholds of study 10. */
+/** A leg comes down to the ground (share of the box diagonal) ... */
+constexpr float LEG_ON_GROUND = 0.06f;
+/** ... is this long, and starts this high above its lowest point. */
+constexpr float LEG_LENGTH_MIN = 0.15f, LEG_RISE_MIN = 0.1f;
+/** A shoulder stands above this share of the height, near the middle of the body front to back
+ * (share of the box diagonal) ... */
+constexpr float SHOULDER_HEIGHT_MIN = 0.45f, SHOULDER_OFF_MIDDLE = 0.1f;
+/** ... and well above the tops of the legs (share of the height): the arms of a squid start where
+ * its legs do. */
+constexpr float SPINE_MIN = 0.15f;
+/** On a mirrored rig the middle of a bare arm (60 % along it) is at least 0.6 arm lengths from the
+ * joint. A posed arm is bent more: the winged demon of the test set is at 0.57. */
+constexpr float PLAIN_UPPER_SHARE = 0.55f;
+/** A chain without a shoulder belongs to the mirrored one when it passes this many arm radii near
+ * it. */
+constexpr float MIRROR_REACH = 2.5f;
 
 /** The surface the arm is measured on: the analysed mesh and the shells left out of it (a sleeve
  * that is a shell of its own is the outside of the arm). */
@@ -312,8 +337,8 @@ Shoulder find_shoulder(const PartsContext &ctx,
   const float3 toward_tip = end - out.joint;
   const float length = math::length(toward_tip);
   /* On a mirrored rig the joint stays on its own side of the plane. */
-  if (ctx.symmetric && ((out.joint.x - ctx.x0) * (wrist.x - ctx.x0) <= 0.0f ||
-                        std::abs(out.joint.x - ctx.x0) < 0.02f * ctx.diagonal))
+  if ((ctx.symmetric || arm.hand < 0) && ((out.joint.x - ctx.x0) * (wrist.x - ctx.x0) <= 0.0f ||
+                                          std::abs(out.joint.x - ctx.x0) < 0.02f * ctx.diagonal))
   {
     return out;
   }
@@ -330,7 +355,8 @@ Shoulder find_shoulder(const PartsContext &ctx,
   if (arm.hand < 0) {
     /* Without a hand only a long limb that hangs or reaches out from above the hips is an arm. */
     if (length < BARE_ARM_MIN * ctx.diagonal || end.z > out.joint.z + 0.25f * length ||
-        out.joint.z < hips_z || math::distance(out.joint, wrist) < 0.6f * length ||
+        out.joint.z < hips_z ||
+        math::distance(out.joint, wrist) < (ctx.symmetric ? 0.6f : PLAIN_UPPER_SHARE) * length ||
         std::abs(out.joint.x - ctx.x0) >= std::abs(end.x - ctx.x0))
     {
       return out;
@@ -387,6 +413,128 @@ int spine_bone_near(const PartsContext &ctx,
     }
   }
   return best;
+}
+
+/** BFA - heads round 2 (#7373): the middle of the body above the height `z`, in the two axes of the
+ * floor: the median center of the widest outline at 8 heights up to the top, the middle of the
+ * head. */
+float3 middle_above(const PartsContext &ctx, const float z, const float top)
+{
+  Vector<float> x, y;
+  for (const int i : IndexRange(8)) {
+    const float height = z + math::interpolate(0.15f, 0.85f, i / 7.0f) * (top - z);
+    const Section section = section_mesh(
+        ctx.positions, ctx.tris, float3(0.0f, 0.0f, height), float3(0.0f, 0.0f, 1.0f));
+    const SectionLoop *widest = nullptr;
+    for (const SectionLoop &loop : section.loops) {
+      if (widest == nullptr || loop.area > widest->area) {
+        widest = &loop;
+      }
+    }
+    if (widest) {
+      x.append(widest->centroid.x);
+      y.append(widest->centroid.y);
+    }
+  }
+  if (x.is_empty()) {
+    return float3(0.0f, 0.0f, z);
+  }
+  auto median = [](Vector<float> &v) {
+    std::sort(v.begin(), v.end());
+    const int m = v.size();
+    return m % 2 ? v[m / 2] : 0.5f * (v[m / 2 - 1] + v[m / 2]);
+  };
+  return float3(median(x), median(y), z);
+}
+
+/** The bones of the chain `chain` that are no recognized part, from the body outwards. */
+Vector<int> chain_bones(const PieceBones &pb, const int chain)
+{
+  Vector<int> out;
+  for (const int k : pb.bones.index_range()) {
+    if (pb.chain[k] == chain && !(k < pb.part.size() && pb.part[k] == 1)) {
+      out.append(k);
+    }
+  }
+  return out;
+}
+
+/** A name for a clavicle: `base`, else `base.B`, `.C` and so on. */
+std::string free_name(const PieceBones &pb, const std::string &base, const std::string &suffix)
+{
+  Set<std::string> taken;
+  for (const BoneSpec &b : pb.bones) {
+    taken.add(b.name);
+  }
+  std::string name = base + suffix;
+  for (int number = 1; taken.contains(name); number++) {
+    name = base + "." + letters(number) + suffix;
+  }
+  return name;
+}
+
+/**
+ * Put a clavicle from near the middle of the body to `joint`. `first` is the bone of the arm that
+ * starts at the joint from now on (-1: none, the clavicle is the end), `drop` how many bones of
+ * `arm` before it go. `middle_x` is the middle of the body left to right, only used on a rig
+ * without sides.
+ */
+void add_clavicle(const PartsContext &ctx,
+                  PieceBones &pb,
+                  JointIds &joints,
+                  const Arm &arm,
+                  const float3 &joint,
+                  const float radius,
+                  const int drop,
+                  const char side,
+                  const std::string &name,
+                  const std::optional<float> middle_x,
+                  const int joint_key,
+                  Arm *twin);
+
+/** The hands-free arm candidates and the legs of a rig without sides. */
+struct Stance {
+  Vector<int> legs;
+  float x0 = 0.0f;
+  float hips_z = 0.0f;
+  float top = 0.0f;
+};
+
+/** Two limbs that stand on the ground, and no more: see study 10. */
+std::optional<Stance> two_legs(const PartsContext &ctx, const Vector<Chain> &chains)
+{
+  if (!ctx.ground) {
+    return std::nullopt;
+  }
+  Stance out;
+  for (const int ci : chains.index_range()) {
+    const Chain &c = chains[ci];
+    if (ci == 0 || c.pts.size() < 2) {
+      continue;
+    }
+    float length = 0.0f, low = c.pts.first().z;
+    for (const int i : c.pts.index_range().drop_front(1)) {
+      length += math::distance(c.pts[i - 1], c.pts[i]);
+      low = std::min(low, c.pts[i].z);
+    }
+    if (low - *ctx.ground < LEG_ON_GROUND * ctx.diagonal &&
+        length > LEG_LENGTH_MIN * ctx.diagonal &&
+        c.pts.first().z > low + LEG_RISE_MIN * ctx.diagonal)
+    {
+      out.legs.append(ci);
+    }
+  }
+  if (out.legs.size() != 2) {
+    return std::nullopt;
+  }
+  const float3 a = chains[out.legs[0]].pts.first(), b = chains[out.legs[1]].pts.first();
+  out.x0 = 0.5f * (a.x + b.x);
+  out.hips_z = std::max(a.z, b.z);
+  out.top = out.hips_z;
+  for (const float3 &p : ctx.positions) {
+    out.top = std::max(out.top, p.z);
+  }
+  return out;
 }
 
 }  // namespace
@@ -491,132 +639,354 @@ void place_shoulders(const PartsContext &ctx,
       if (mirrored && !ctx.symmetric) {
         break;
       }
-      Arm arm = mirrored ? right : left;
+      const Arm &arm = mirrored ? right : left;
       float3 joint = shoulder.joint;
       if (mirrored) {
         joint.x = 2.0f * ctx.x0 - joint.x;
       }
       const char side = !ctx.symmetric ? 0 : (mirrored ? 'R' : 'L');
-      const int first = arm.bones[shoulder.drop];
-      /* The clavicle starts near the middle of the body: the mirror plane, else the spine. */
-      const int arm_parent = pb.bones[arm.bones.first()].parent;
-      int parent = spine_bone_near(ctx, pb, arm_parent, joint);
-      float3 middle(ctx.x0, joint.y, joint.z);
-      if (!ctx.symmetric && parent >= 0) {
-        middle = closest_on_segment(joint, pb.bones[parent].head, pb.bones[parent].tail);
-        middle.z = joint.z;
-      }
-      const float3 across = joint - middle;
-      float3 start = middle + across * CLAVICLE_START;
-      start.z = joint.z - CLAVICLE_DROP * math::length(across);
-      if (ctx.symmetric) {
-        parent = spine_bone_near(ctx, pb, arm_parent, start);
-      }
-      if (parent < 0) {
-        parent = arm_parent;
-      }
-      if (parent < 0 || parent >= first) {
-        continue;
-      }
-
-      BoneSpec clavicle;
       /* `arm.B` gets `shoulder.B`, `hand.B` of a rig without sides too. */
-      Set<std::string> taken;
-      for (const BoneSpec &b : pb.bones) {
-        taken.add(b.name);
-      }
-      const std::string &source = ctx.symmetric ? chains[left.chain].name :
-                                                  pb.bones[arm.hand].name;
+      const std::string source = ctx.symmetric ? chains[left.chain].name :
+                                                 pb.bones[arm.hand].name;
       const std::string source_base = ctx.prefix + (ctx.symmetric ? "arm" : "hand");
       const std::string letter = source.starts_with(source_base) ?
                                      source.substr(source_base.size()) :
                                      std::string();
       const std::string suffix = side ? std::string(".") + side : std::string();
-      clavicle.name = ctx.prefix + "shoulder" + letter + suffix;
-      for (int number = 1; taken.contains(clavicle.name); number++) {
-        clavicle.name = ctx.prefix + "shoulder." + letters(number) + suffix;
-      }
-      clavicle.head = start;
-      clavicle.tail = joint;
-      clavicle.radius_head = clavicle.radius_tail = clavicle.weight_radius_head = shoulder.radius;
-      clavicle.group = pb.bones[first].group;
-      const BoneSpec &spine = pb.bones[parent];
-      clavicle.joint_head = math::distance(start, spine.head) < math::distance(start, spine.tail) ?
-                                spine.joint_head :
-                                spine.joint_tail;
-      clavicle.joint_tail = joints
-                                .emplace(std::array<int, 4>{ctx.piece_index, 9, arm.chain, 0},
-                                         int(joints.size()))
-                                .first->second;
-
-      /* The arm starts at the joint. */
-      BoneSpec &upper = pb.bones[first];
-      upper.head = joint;
-      upper.joint_head = clavicle.joint_tail;
-      upper.connect = true;
-      upper.radius_head = upper.weight_radius_head = shoulder.radius;
-      if (arm.hand >= 0 && arm.bones.size() == 4) {
-        /* Detail High: the upper arm is two bones, the middle joint goes half way. */
-        BoneSpec &lower = pb.bones[arm.bones[1]];
-        upper.tail = math::midpoint(joint, pb.bones[arm.bones[2]].head);
-        lower.head = upper.tail;
-      }
-
-      /* Rebuild the list: the clavicle before the first arm bone, the dropped bones gone and what
-       * hung on them on that bone. The names of the arm count from the start again. */
-      Vector<std::string> names;
-      for (const int k : arm.bones) {
-        names.append(pb.bones[k].name);
-      }
-      PieceBones out;
-      Vector<int> new_of(pb.bones.size(), -1);
-      Vector<int> old_parent;
-      int clavicle_at = -1;
-      auto dropped = [&](const int k) {
-        const int i = arm.bones.first_index_of_try(k);
-        return i >= 0 && i < shoulder.drop;
-      };
-      for (const int k : pb.bones.index_range()) {
-        if (dropped(k)) {
-          continue;
-        }
-        if (k == first) {
-          clavicle_at = out.bones.size();
-          out.bones.append(clavicle);
-          out.chain.append(arm.chain);
-          out.side.append(side);
-          out.part.append(0);
-          old_parent.append(parent);
-        }
-        new_of[k] = out.bones.size();
-        out.bones.append(pb.bones[k]);
-        out.chain.append(pb.chain[k]);
-        out.side.append(pb.side[k]);
-        out.part.append(part_of(k) ? 1 : 0);
-        old_parent.append(pb.bones[k].parent);
-      }
-      for (const int k : out.bones.index_range()) {
-        int p = old_parent[k];
-        if (p >= 0 && dropped(p)) {
-          p = first;
-          /* A connected bone is built from the tail of its parent: here it would move. */
-          out.bones[k].connect &= k == new_of[first];
-        }
-        out.bones[k].parent = k == new_of[first] ? clavicle_at : (p >= 0 ? new_of[p] : -1);
-      }
-      for (int i = shoulder.drop; i < arm.bones.size(); i++) {
-        out.bones[new_of[arm.bones[i]]].name = names[i - shoulder.drop];
-      }
-      /* The twin's indices are those of the old list. */
-      if (!mirrored && ctx.symmetric) {
-        for (int &k : right.bones) {
-          k = new_of[k];
-        }
-        right.hand = right.hand >= 0 ? new_of[right.hand] : -1;
-      }
-      pb = std::move(out);
+      add_clavicle(ctx,
+                   pb,
+                   joints,
+                   arm,
+                   joint,
+                   shoulder.radius,
+                   shoulder.drop,
+                   side,
+                   free_name(pb, ctx.prefix + "shoulder" + letter, suffix),
+                   std::nullopt,
+                   arm.chain,
+                   !mirrored && ctx.symmetric ? &right : nullptr);
     }
   }
 }
+
+std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
+                                                    const SurfaceBVH &bvh,
+                                                    const Vector<Chain> &chains,
+                                                    PieceBones &pb,
+                                                    JointIds &joints)
+{
+  /* BFA - heads round 2 (#7373): a standing body without sides, see the top of this file. */
+  const std::optional<Stance> stance = pb.bones.is_empty() ? std::nullopt : two_legs(ctx, chains);
+  if (!stance) {
+    return std::nullopt;
+  }
+  const Surface surface(ctx);
+  PartsContext plain_ctx = ctx;
+  plain_ctx.x0 = stance->x0;
+  auto base_of = [&](const BoneSpec &b) {
+    return std::string_view(b.name).substr(std::min(ctx.prefix.size(), b.name.size()));
+  };
+  /* The shoulders the hands gave, by side: index 0 is at larger x. Arms that have one, or a hand,
+   * are done. */
+  int found[2] = {-1, -1};
+  Set<int> taken_chains, hand_chains;
+  for (const int k : pb.bones.index_range()) {
+    if (base_of(pb.bones[k]).starts_with("shoulder")) {
+      found[pb.bones[k].tail.x > stance->x0 ? 0 : 1] = k;
+      taken_chains.add(pb.chain[k]);
+    }
+  }
+  for (const int k : pb.bones.index_range()) {
+    const int wrist = pb.bones[k].parent;
+    if (k < pb.part.size() && pb.part[k] == 1 && wrist >= 0 && pb.part[wrist] != 1) {
+      hand_chains.add(pb.chain[wrist]);
+    }
+  }
+  auto is_free = [&](const int ci) {
+    return ci > 0 && !taken_chains.contains(ci) && !stance->legs.contains(ci);
+  };
+  auto stands_as_shoulder = [&](const float3 &joint, const float3 &middle) {
+    const float height = stance->top - *ctx.ground;
+    return std::abs(joint.y - middle.y) < SHOULDER_OFF_MIDDLE * ctx.diagonal &&
+           joint.z - *ctx.ground > SHOULDER_HEIGHT_MIN * height &&
+           joint.z - stance->hips_z > SPINE_MIN * height;
+  };
+
+  /* Arms without a recognized hand: the longest one of each side without a shoulder. */
+  struct Bare {
+    Arm arm;
+    Shoulder shoulder;
+    float length = 0.0f;
+  };
+  std::optional<Bare> bare[2];
+  for (const int ci : chains.index_range()) {
+    Arm arm;
+    arm.chain = ci;
+    arm.bones = chain_bones(pb, ci);
+    if (!is_free(ci) || hand_chains.contains(ci) || arm.bones.is_empty()) {
+      continue;
+    }
+    const Shoulder shoulder = find_shoulder(
+        plain_ctx, surface, bvh, pb, arm, stance->hips_z);
+    if (!shoulder.found) {
+      continue;
+    }
+    const float3 middle = middle_above(ctx, shoulder.joint.z, stance->top);
+    const int side = shoulder.joint.x > middle.x ? 0 : 1;
+    const float length = math::distance(pb.bones[arm.bones.last()].tail, shoulder.joint);
+    if (found[side] < 0 && stands_as_shoulder(shoulder.joint, middle) &&
+        (!bare[side] || length > bare[side]->length))
+    {
+      bare[side] = {std::move(arm), shoulder, length};
+    }
+  }
+  std::string names[2];
+  float radius = 0.0f;
+  for (const int side : IndexRange(2)) {
+    if (found[side] >= 0) {
+      names[side] = pb.bones[found[side]].name;
+    }
+  }
+  /* The names of the arms are kept while the list is rebuilt. */
+  Vector<std::string> bare_names[2];
+  for (const int side : IndexRange(2)) {
+    if (bare[side]) {
+      for (const int k : bare[side]->arm.bones) {
+        bare_names[side].append(pb.bones[k].name);
+      }
+      bare_names[side].append(std::string());
+    }
+  }
+  for (const int side : IndexRange(2)) {
+    if (!bare[side]) {
+      continue;
+    }
+    const Arm arm = arm_by_name(pb, bare[side]->arm, bare_names[side]);
+    taken_chains.add(arm.chain);
+    names[side] = free_name(pb, ctx.prefix + "shoulder", "");
+    add_clavicle(ctx,
+                 pb,
+                 joints,
+                 arm,
+                 bare[side]->shoulder.joint,
+                 bare[side]->shoulder.radius,
+                 bare[side]->shoulder.drop,
+                 0,
+                 names[side],
+                 std::nullopt,
+                 arm.chain,
+                 nullptr);
+  }
+
+  /* One shoulder: the other one is its mirror image about the middle of the head. */
+  if (names[0].empty() == names[1].empty()) {
+    return names[0].empty() ?
+               std::nullopt :
+               std::optional<PlainShoulders>(PlainShoulders{
+                   middle_above(ctx, stance->hips_z, stance->top).x, {names[0], names[1]}});
+  }
+  const int have = names[0].empty() ? 1 : 0, missing = 1 - have;
+  float3 joint;
+  for (const BoneSpec &b : pb.bones) {
+    if (b.name == names[have]) {
+      joint = b.tail;
+      radius = b.radius_tail;
+    }
+  }
+  const float3 middle = middle_above(ctx, joint.z, stance->top);
+  if (!stands_as_shoulder(joint, middle)) {
+    return std::nullopt;
+  }
+  joint.x = 2.0f * middle.x - joint.x;
+  if ((joint.x - middle.x) * (missing == 0 ? 1.0f : -1.0f) <= 0.0f) {
+    return std::nullopt;
+  }
+  /* The arm that carries the weapon: a chain that passes by the joint and goes on outwards. */
+  Arm other;
+  int drop = 0;
+  float nearest = MIRROR_REACH * radius;
+  for (const int ci : chains.index_range()) {
+    const Vector<int> bones = chain_bones(pb, ci);
+    if (!is_free(ci) || bones.is_empty()) {
+      continue;
+    }
+    const float3 end = pb.bones[bones.last()].tail;
+    const float length = math::distance(end, joint);
+    if (length < BARE_ARM_MIN * ctx.diagonal ||
+        std::abs(end.x - middle.x) <= std::abs(joint.x - middle.x))
+    {
+      continue;
+    }
+    for (const int k : bones) {
+      const float d = math::distance(
+          joint, closest_on_segment(joint, pb.bones[k].head, pb.bones[k].tail));
+      if (d < nearest) {
+        nearest = d;
+        other.chain = ci;
+        other.bones = bones;
+      }
+    }
+  }
+  if (other.chain >= 0) {
+    const float3 end = pb.bones[other.bones.last()].tail;
+    const float3 along = math::normalize(end - joint);
+    while (drop + 1 < other.bones.size() &&
+           math::dot(pb.bones[other.bones[drop]].tail - joint, along) <
+               0.15f * math::distance(end, joint))
+    {
+      drop++;
+    }
+  }
+  names[missing] = free_name(pb, ctx.prefix + "shoulder", "");
+  add_clavicle(ctx,
+               pb,
+               joints,
+               other,
+               joint,
+               radius,
+               drop,
+               0,
+               names[missing],
+               middle.x,
+               int(chains.size()),
+               nullptr);
+  return PlainShoulders{middle.x, {names[0], names[1]}};
+}
+
+namespace {
+
+void add_clavicle(const PartsContext &ctx,
+                  PieceBones &pb,
+                  JointIds &joints,
+                  const Arm &arm,
+                  const float3 &joint,
+                  const float radius,
+                  const int drop,
+                  const char side,
+                  const std::string &name,
+                  const std::optional<float> middle_x,
+                  const int joint_key,
+                  Arm *twin)
+{
+  auto part_of = [&](const int k) { return k < pb.part.size() && pb.part[k] == 1; };
+  const int first = arm.bones.is_empty() ? -1 : arm.bones[drop];
+  /* The clavicle starts near the middle of the body: the mirror plane, else the spine. */
+  const int arm_parent = first < 0 ? -1 : pb.bones[arm.bones.first()].parent;
+  int parent = spine_bone_near(ctx, pb, arm_parent, joint);
+  float3 middle(middle_x.value_or(ctx.x0), joint.y, joint.z);
+  if (!ctx.symmetric && !middle_x && parent >= 0) {
+    middle = closest_on_segment(joint, pb.bones[parent].head, pb.bones[parent].tail);
+    middle.z = joint.z;
+  }
+  const float3 across = joint - middle;
+  float3 start = middle + across * CLAVICLE_START;
+  start.z = joint.z - CLAVICLE_DROP * math::length(across);
+  if (ctx.symmetric || middle_x) {
+    parent = spine_bone_near(ctx, pb, arm_parent, start);
+  }
+  if (parent < 0) {
+    parent = arm_parent;
+  }
+  if (parent < 0 || (first >= 0 && parent >= first)) {
+    return;
+  }
+
+  BoneSpec clavicle;
+  clavicle.name = name;
+  clavicle.head = start;
+  clavicle.tail = joint;
+  clavicle.radius_head = clavicle.radius_tail = clavicle.weight_radius_head = radius;
+  clavicle.group = pb.bones[first < 0 ? parent : first].group;
+  if (first < 0 && clavicle.group == BoneGroup::Root) {
+    clavicle.group = BoneGroup::Main;
+  }
+  const BoneSpec &spine = pb.bones[parent];
+  clavicle.joint_head = math::distance(start, spine.head) < math::distance(start, spine.tail) ?
+                            spine.joint_head :
+                            spine.joint_tail;
+  clavicle.joint_tail = joints
+                            .emplace(std::array<int, 4>{ctx.piece_index, 9, joint_key, 0},
+                                     int(joints.size()))
+                            .first->second;
+
+  if (first < 0) {
+    clavicle.parent = parent;
+    pb.bones.append(std::move(clavicle));
+    pb.chain.append(pb.chain[parent]);
+    pb.side.append(side);
+    pb.part.resize(pb.bones.size() - 1, 0);
+    pb.part.append(0);
+    return;
+  }
+
+  /* The arm starts at the joint. */
+  BoneSpec &upper = pb.bones[first];
+  upper.head = joint;
+  upper.joint_head = clavicle.joint_tail;
+  upper.connect = true;
+  upper.radius_head = upper.weight_radius_head = radius;
+  if (arm.hand >= 0 && arm.bones.size() == 4) {
+    /* Detail High: the upper arm is two bones, the middle joint goes half way. */
+    BoneSpec &lower = pb.bones[arm.bones[1]];
+    upper.tail = math::midpoint(joint, pb.bones[arm.bones[2]].head);
+    lower.head = upper.tail;
+  }
+
+  /* Rebuild the list: the clavicle before the first arm bone, the dropped bones gone and what
+   * hung on them on that bone. The names of the arm count from the start again. */
+  Vector<std::string> names;
+  for (const int k : arm.bones) {
+    names.append(pb.bones[k].name);
+  }
+  PieceBones out;
+  Vector<int> new_of(pb.bones.size(), -1);
+  Vector<int> old_parent;
+  int clavicle_at = -1;
+  auto dropped = [&](const int k) {
+    const int i = arm.bones.first_index_of_try(k);
+    return i >= 0 && i < drop;
+  };
+  for (const int k : pb.bones.index_range()) {
+    if (dropped(k)) {
+      continue;
+    }
+    if (k == first) {
+      clavicle_at = out.bones.size();
+      out.bones.append(clavicle);
+      out.chain.append(arm.chain);
+      out.side.append(side);
+      out.part.append(0);
+      old_parent.append(parent);
+    }
+    new_of[k] = out.bones.size();
+    out.bones.append(pb.bones[k]);
+    out.chain.append(pb.chain[k]);
+    out.side.append(pb.side[k]);
+    out.part.append(part_of(k) ? 1 : 0);
+    old_parent.append(pb.bones[k].parent);
+  }
+  for (const int k : out.bones.index_range()) {
+    int p = old_parent[k];
+    if (p >= 0 && dropped(p)) {
+      p = first;
+      /* A connected bone is built from the tail of its parent: here it would move. */
+      out.bones[k].connect &= k == new_of[first];
+    }
+    out.bones[k].parent = k == new_of[first] ? clavicle_at : (p >= 0 ? new_of[p] : -1);
+  }
+  for (int i = drop; i < arm.bones.size(); i++) {
+    out.bones[new_of[arm.bones[i]]].name = names[i - drop];
+  }
+  /* The twin's indices are those of the old list. */
+  if (twin) {
+    for (int &k : twin->bones) {
+      k = new_of[k];
+    }
+    twin->hand = twin->hand >= 0 ? new_of[twin->hand] : -1;
+  }
+  pb = std::move(out);
+}
+
+}  // namespace
 
 }  // namespace blender::ed::armature::from_mesh
