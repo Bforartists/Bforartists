@@ -1122,7 +1122,15 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     const TriMeshRef mesh_f{Vf, mesh.tris};
     SymmetryInfo sinfo;
-    if (symmetrize_graph(gf, mesh_f, *bvh_f, plane->d, sym_tol, sinfo)) {
+    /* BFA - review 20 (#7373): of two twin limbs in Blob only one has a line, its half is the one
+     * to keep (see #symmetrize_graph). */
+    int prefer_half = 0;
+    for (const NamedValue &v : cc.line.info) {
+      if (std::string(v.name) == "twin_side") {
+        prefer_half = int(v.value);
+      }
+    }
+    if (symmetrize_graph(gf, mesh_f, *bvh_f, plane->d, sym_tol, sinfo, prefer_half)) {
       g = std::move(gf);
       inside_radii(g, *bvh_f);
       finish_radii(g);

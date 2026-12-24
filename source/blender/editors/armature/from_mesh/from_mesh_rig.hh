@@ -437,7 +437,8 @@ bool symmetrize_graph(Graph &g,
                       const SurfaceBVH &bvh,
                       float x0,
                       float tol,
-                      SymmetryInfo &info);
+                      SymmetryInfo &info,
+                      int prefer_half = 0);
 
 /** \} */
 

@@ -70,6 +70,12 @@ constexpr float LEAF_REACH = 0.5f;
  * surface (within #SUPPORT_NEAR x their radius), else no symmetric centre line. */
 constexpr float SUPPORT_MIN = 0.85f;
 constexpr float SUPPORT_NEAR = 0.35f;
+/** BFA - review 20 (#7373): a node is matched by the other half when a node lies within this x its
+ * inside radius of its mirror place (a limb that is only on one side is many radii away). */
+constexpr float PREFER_NEAR = 2.0f;
+/** ... or within this x the plane tolerance (the two halves of the centre line are not exact
+ * mirrors near the body, and finger tips end in thin, uneven points). */
+constexpr float PREFER_TOL = 8.0f;
 /** A centre line with more nodes than this is not joined node by node (quadratic search). */
 constexpr int JOIN_NODES_MAX = 4000;
 /** |normal z| above this: the plane is not vertical and not used. */
@@ -803,7 +809,8 @@ bool symmetrize_graph(Graph &g,
                       const SurfaceBVH &bvh,
                       const float x0,
                       const float tol,
-                      SymmetryInfo &info)
+                      SymmetryInfo &info,
+                      const int prefer_half)
 {
   const int n = g.size();
   Vector<int> live;
@@ -956,10 +963,26 @@ bool symmetrize_graph(Graph &g,
       }
     }
   }
-  const int H_first = vol[0] / double(std::max(cnt[0], 1)) >=
+  /* BFA - review 20 (#7373): `prefer_half` (+1 or -1, 0 = none) is the half that holds the line of
+   * a Blob limb whose twin has none. It overrides the volume rule only when nothing is lost by it:
+   * every node of the other half has a node of this half, or of the middle, near its mirror place.
+   * A front leg that only the other half has keeps the volume rule. */
+  bool keeps_all = prefer_half != 0;
+  for (const int j : live) {
+    if (!keeps_all || side[j] != -prefer_half) {
+      continue;
+    }
+    const float3 image(2.0f * x0 - g.P[j].x, g.P[j].y, g.P[j].z);
+    keeps_all = std::any_of(live.begin(), live.end(), [&](const int i) {
+      return side[i] != -prefer_half &&
+             math::distance(g.P[i], image) <= std::max(PREFER_TOL * tol, PREFER_NEAR * g.Rin[j]);
+    });
+  }
+  const int H_first = keeps_all ? prefer_half :
+                      vol[0] / double(std::max(cnt[0], 1)) >=
                               vol[1] / double(std::max(cnt[1], 1)) ?
-                          1 :
-                          -1;
+                                  1 :
+                                  -1;
   /* BFA - the better half is tried first; when the mirror of it does not hold (the half support
    * test or a centre line that falls apart) the other half is tried before the shape is given up:
    * hand-modelled meshes are often clean on one side only, and the volume rule can pick the wrong

@@ -19,6 +19,9 @@
  * - A compact core is one point (a cube, a bean, a round skull), a long one gets a chain along its
  *   main axis. A compact feature is a level of its own, a long one gets a chain along its middle,
  *   and one more for every further slender tip (fingers that touch at their roots, legs).
+ * - On a symmetric shape a thick further tip can be the mirror image of a tip that has a line. It
+ *   gets no line of its own, the half with the line is noted for the symmetry step
+ *   (#Builder::is_twin).
  * - The pieces are joined by the cheapest segments that stay inside.
  * - A body that has only limbs to its sides gets a short bone of its own (#Builder::body_bone).
  *
@@ -96,6 +99,9 @@ constexpr int BRANCHES_MAX = 24;
 constexpr float BRANCH_SLENDER = 3.0f;
 /** ... and is thinner than this share of the largest radius of the whole shape. */
 constexpr float BRANCH_THIN = 0.5f;
+/** BFA - review 20 (#7373): the mirror image of a tip is found within this many cells. The solid
+ * is symmetric, the farthest cell of a flat sole is not always the same one on both sides. */
+constexpr float TWIN_CELLS = 3.0f;
 /** A shape whose largest radius is below this share of the box diagonal is a plate, not a blob.
  * A standing person is at 0.042 and more (the span of the arms makes the box large), plates like a
  * gingerbread figure or a manta at 0.033 and less. */
@@ -295,6 +301,11 @@ class Builder {
   Vector<int2> edges;
   /** A part of a core is a disc. */
   bool flat = false;
+  /** The sides of the lines #is_twin found a twin for: bit 1 = above the plane, bit 2 = below. */
+  int twin_sides = 0;
+  /** The solid and the grid are symmetric to the middle of X, the plane at `plane`. */
+  bool mirrored = false;
+  float plane = 0.0f;
   /** #body_bone added its node. */
   bool has_body_bone = false;
   /** The cell of every node. */
@@ -659,6 +670,33 @@ class Builder {
   }
 
   /**
+   * BFA - review 20 (#7373): hands-on test, standing people had no arm bones. Both arms are one
+   * feature here: the first tip always has a line, the second is too thick for one, and the
+   * symmetry step then could keep the half without the line. Invariant: true when the mirror image
+   * of `tip` is one of the tips that have a line, and the side of that line is added to
+   * #twin_sides. Never for a tip on or near the mirror plane, that one is its own image. No node
+   * is added: the symmetry step mirrors the half that has the line.
+   */
+  bool is_twin(const int64_t tip, Span<int64_t> tips)
+  {
+    if (!mirrored) {
+      return false;
+    }
+    int3 image = grid.cell(tip);
+    image.x = grid.dims.x - 1 - image.x;
+    if (std::abs(image.x - grid.cell(tip).x) <= 2.0f * TWIN_CELLS) {
+      return false;
+    }
+    for (const int64_t other : tips) {
+      if (math::distance(float3(grid.cell(other)), float3(image)) <= TWIN_CELLS) {
+        twin_sides |= grid.centre(other).x > plane ? 1 : 2;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
    * More tips of a long feature: fingers that touch at their roots, or two legs, are one feature.
    * As long as a cell lies far enough beyond the lines there are, it gets a line of its own, from
    * the place where its way from the core leaves them.
@@ -674,6 +712,11 @@ class Builder {
     Mask on_line(grid.size(), 0);
     for (const int64_t i : used) {
       on_line[i] = 1;
+    }
+    /* BFA - review 20 (#7373): the tips that have a line, for #is_twin. */
+    Vector<int64_t> tips;
+    if (!made.is_empty()) {
+      tips.append(first.last());
     }
     for (int round = 0; round < BRANCHES_MAX && !made.is_empty(); round++) {
       const Paths away = shortest_paths(grid, feature, used);
@@ -705,7 +748,13 @@ class Builder {
           thickness = std::max(thickness, D[path[i]]);
         }
       }
-      if (beyond < BRANCH_SLENDER * thickness || thickness > BRANCH_THIN * largest) {
+      /* BFA - review 20 (#7373): note on which half the line of a thick limb is, when this tip is
+       * its twin. */
+      const bool thick = thickness > BRANCH_THIN * largest;
+      if (thick && beyond >= BRANCH_SLENDER * thickness) {
+        this->is_twin(tip, tips);
+      }
+      if (beyond < BRANCH_SLENDER * thickness || thick) {
         on_line[tip] = 1;
         used.append(tip);
         continue;
@@ -719,6 +768,7 @@ class Builder {
         }
       }
       this->chain(path.as_span().drop_front(leaves + 1), start, &made);
+      tips.append(tip);
       for (const int64_t i : path.as_span().drop_front(leaves + 1)) {
         on_line[i] = 1;
         used.append(i);
@@ -970,6 +1020,8 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   rules.reach /= settings.sensitivity;
   rules.floor /= settings.sensitivity;
   Builder builder(grid, solid, D, diagonal, rules);
+  builder.mirrored = settings.mirrored;
+  builder.plane = settings.mirrored ? settings.mirror_d : 0.0f;
   if (builder.largest < THIN_SHAPE * diagonal) {
     r_thin = true;
     return out;
@@ -997,6 +1049,10 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   out.info.append({"voxel_size", grid.h});
   if (builder.flat) {
     out.info.append({"flat_core", 1.0});
+  }
+  /* BFA - review 20 (#7373): the half the twins were copied from, for #symmetrize_graph. */
+  if (ELEM(builder.twin_sides, 1, 2)) {
+    out.info.append({"twin_side", builder.twin_sides == 1 ? 1.0 : -1.0});
   }
   if (builder.has_body_bone) {
     out.info.append({"body_bone", 1.0});
