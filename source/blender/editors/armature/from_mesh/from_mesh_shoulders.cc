@@ -356,17 +356,28 @@ float3 closest_on_segment(const float3 &p, const float3 &a, const float3 &b)
   return a + ab * t;
 }
 
-/** The spine bone that carries a clavicle starting at `point`: a middle bone of the main chain
- * that is not the head, the neck or the tail. -1 when there is none. */
-int spine_bone_near(const PartsContext &ctx, const PieceBones &pb, const float3 &point)
+/** The spine bone that carries a clavicle starting at `point`: a middle bone of the main chain, or
+ * one the arm hung on so far (`arm_parent` and what is above it: in a T pose the main chain can be
+ * a stub in the hips and the back a chain of its own), that is not the head or the tail. -1 when
+ * there is none. */
+int spine_bone_near(const PartsContext &ctx,
+                    const PieceBones &pb,
+                    const int arm_parent,
+                    const float3 &point)
 {
+  Vector<bool> trunk(pb.bones.size(), false);
+  for (int k = arm_parent; k >= 0; k = pb.bones[k].parent) {
+    trunk[k] = true;
+  }
   int best = -1;
   float nearest = 0.0f;
   for (const int k : pb.bones.index_range()) {
     const BoneSpec &b = pb.bones[k];
     const std::string_view name = std::string_view(b.name).substr(
         std::min(ctx.prefix.size(), b.name.size()));
-    if (pb.chain[k] != 0 || pb.side[k] != 0 || name == "head" || name.starts_with("tail")) {
+    if ((pb.chain[k] != 0 && !trunk[k]) || pb.side[k] != 0 || b.no_deform || name == "head" ||
+        name.starts_with("tail"))
+    {
       continue;
     }
     const float d = math::distance(point, closest_on_segment(point, b.head, b.tail));
@@ -488,7 +499,8 @@ void place_shoulders(const PartsContext &ctx,
       const char side = !ctx.symmetric ? 0 : (mirrored ? 'R' : 'L');
       const int first = arm.bones[shoulder.drop];
       /* The clavicle starts near the middle of the body: the mirror plane, else the spine. */
-      int parent = spine_bone_near(ctx, pb, joint);
+      const int arm_parent = pb.bones[arm.bones.first()].parent;
+      int parent = spine_bone_near(ctx, pb, arm_parent, joint);
       float3 middle(ctx.x0, joint.y, joint.z);
       if (!ctx.symmetric && parent >= 0) {
         middle = closest_on_segment(joint, pb.bones[parent].head, pb.bones[parent].tail);
@@ -498,10 +510,10 @@ void place_shoulders(const PartsContext &ctx,
       float3 start = middle + across * CLAVICLE_START;
       start.z = joint.z - CLAVICLE_DROP * math::length(across);
       if (ctx.symmetric) {
-        parent = spine_bone_near(ctx, pb, start);
+        parent = spine_bone_near(ctx, pb, arm_parent, start);
       }
       if (parent < 0) {
-        parent = pb.bones[arm.bones.first()].parent;
+        parent = arm_parent;
       }
       if (parent < 0 || parent >= first) {
         continue;

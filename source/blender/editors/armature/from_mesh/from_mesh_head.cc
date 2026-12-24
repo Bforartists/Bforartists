@@ -397,6 +397,15 @@ void place_heads(const PartsContext &ctx,
   auto above = [&](const int k, const float z) {
     return pb.bones[k].head.z > z - slack && pb.bones[k].tail.z > z - slack;
   };
+  /* The spine: the main chain and what the shoulders hang on (the back can be a chain of its own,
+   * see #place_shoulders). */
+  Vector<bool> trunk(count, false);
+  for (int k = pb.bones[shoulders[0]].parent; k >= 0; k = pb.bones[k].parent) {
+    trunk[k] = !pb.bones[k].no_deform;
+  }
+  for (const int k : IndexRange(count)) {
+    trunk[k] = (trunk[k] || pb.chain[k] == 0) && pb.side[k] == 0;
+  }
   Vector<bool> drop(count, false), ear(count, false);
   int spine_end = -1;
   float spine_end_z = std::numeric_limits<float>::lowest();
@@ -422,7 +431,7 @@ void place_heads(const PartsContext &ctx,
         drop[k] = true;
       }
     }
-    else if (pb.chain[k] == 0 && pb.side[k] == 0 && std::max(b.head.z, b.tail.z) > spine_end_z) {
+    else if (trunk[k] && std::max(b.head.z, b.tail.z) > spine_end_z) {
       spine_end = k;
       spine_end_z = std::max(b.head.z, b.tail.z);
     }
