@@ -54,6 +54,11 @@ constexpr float LONG_SIDE = 0.75f;
 constexpr float STICK = 2.0f;
 /** A child of a stick is on its way when it is within about 37 degrees of the long side. */
 constexpr float ON_THE_WAY = 0.8f;
+/** A bone to a child that leaves the long center line of its part by more than about 20 degrees
+ * looks crooked: it runs along the center line instead. */
+constexpr float CROOKED = 0.94f;
+/** Only a part this many times longer than wide has a center line of its own to follow. */
+constexpr float LONG_PART = 1.5f;
 /** Steeper than this a child is below the trunk (30 degrees under the horizon). */
 constexpr float BELOW = -0.5f;
 constexpr int BONE_NAME_BYTES = 63;
@@ -759,7 +764,29 @@ static float3 place_tail(const Tree &tree,
                std::abs(math::dot(way, part.box.axis[0])) < ON_THE_WAY;
     }
     if (!twin && !beside && distinct(largest)) {
-      return heads[largest];
+      /* BFA - polish round 13 (#7373): hands-on test, a segmented character got bones at an angle
+       * through its parts, from the origin of one part to the joint of the next. When that leaves
+       * the long side of a long part clearly, the bone runs along the long side; the joint (the
+       * head) stays where Joints At puts it. Not the trunk (no end near a parent) and not a
+       * stocky part (a pelvis, a lamp base: their long side lies across the body). */
+      if (parent < 0 || !part.has_shape() || part.box.disc || part.box.ball ||
+          part.box.extent.x < LONG_PART * part.box.extent.y)
+      {
+        return heads[largest];
+      }
+      const float3 way = math::normalize(heads[largest] - head);
+      float3 direction = part.box.axis[0];
+      if (std::abs(math::dot(way, direction)) >= CROOKED) {
+        return heads[largest];
+      }
+      /* Into the part from a joint at one of its ends, else (a joint in the middle) to the side
+       * of the child. */
+      float sign = math::dot(part.box.centre - head, direction);
+      if (std::abs(sign) <= half(part.box, 0) * 0.2f) {
+        sign = math::dot(way, direction);
+      }
+      direction = sign < 0.0f ? -direction : direction;
+      return head + direction * std::max(reach(part, head, direction), MIN_LENGTH);
     }
     going_up = parent < 0 && candidates.size() < children[i].size();
   }
