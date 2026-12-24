@@ -20,8 +20,8 @@
  * and the neck, its region had a hard edge around it, that tore when the jaw opened or the head
  * turned. They also give the cheeks to the neck in part. So the neck and spine weights in front of
  * the hinge go to the face first, fading out toward the throat like the jaw. Bone heat has no such
- * step. All other weights stay, but for the smallest one when a
- * vertex would get more than #MAX_INFLUENCES bones.
+ * step. All other weights stay, but for the smallest one when a vertex would get more than
+ * #MAX_INFLUENCES bones.
  *
  * Measured on 10 heads (mean jaw weight above / below the mouth line, in percent): Smooth 15/67
  * before, 0/75 after; Automatic 40/91 before, 0/76 after. Below the line it is less than all on
