@@ -73,6 +73,8 @@ constexpr float CLEANER = 0.85f;
 constexpr float TRIMMED = 0.93f; /* The same for a stub cut off an arm that has a hand. */
 /** A flat plate that is cut off is at least this many voxels thick. */
 constexpr float PLATE_VOXELS = 0.6f;
+/** A triangle flatter than this many voxels is a sliver (own value): its normal is noise. */
+constexpr float SLIVER = 0.05f;
 /** Planes with normals this alike (cosine, 10 degrees) and ... */
 constexpr float SAME_PLANE_COS = 0.985f;
 /** ... an offset below this many voxels are one plane. */
@@ -387,13 +389,59 @@ OrientedBox box_of(const Solid &solid,
   return out;
 }
 
+/**
+ * Slivers get the normal of the triangle across their longest edge. A Boolean leaves triangles
+ * without a height between the corners of two blocks; their normals point anywhere and gave planes
+ * across a block, others with every tiny move of a vertex. What has no such neighbor counts as no
+ * face. Own rule.
+ */
+void repair_slivers(const TriMeshRef &mesh,
+                    Span<int4> edges,
+                    const float h,
+                    MutableSpan<Face> faces)
+{
+  /* Per sliver: the triangle across its longest edge. */
+  Map<int, int> across;
+  auto longest_edge = [&](const int f) {
+    const int3 &t = mesh.tris[f];
+    return std::max({math::distance(mesh.positions[t[0]], mesh.positions[t[1]]),
+                     math::distance(mesh.positions[t[1]], mesh.positions[t[2]]),
+                     math::distance(mesh.positions[t[2]], mesh.positions[t[0]])});
+  };
+  for (const int4 &e : edges) {
+    const float length = math::distance(mesh.positions[e.z], mesh.positions[e.w]);
+    for (const auto &[f, other] : {std::pair(e.x, e.y), std::pair(e.y, e.x)}) {
+      const float longest = longest_edge(f);
+      if (2.0f * faces[f].area < SLIVER * h * longest && length >= 0.999f * longest) {
+        across.add(f, other);
+      }
+    }
+  }
+  Vector<int> slivers;
+  for (const int f : across.keys()) {
+    slivers.append(f);
+  }
+  std::sort(slivers.begin(), slivers.end());
+  const Array<Face> old(faces.as_span());
+  for (const int f : slivers) {
+    /* A few slivers can lie side by side: walk to the first real triangle. */
+    int to = f;
+    for (int step = 0; step < 8 && across.contains(to); step++) {
+      to = across.lookup(to);
+    }
+    faces[f] = across.contains(to) ? Face{} : Face{old[to].normal, old[f].area};
+  }
+}
+
 /** The inward edges of a shell as samples along them. */
 Vector<EdgeSample> inward_edges(const TriMeshRef &mesh,
                                 const Grid &grid,
                                 Span<int> tris,
-                                Span<Face> faces)
+                                Array<Face> faces)
 {
   const float h = float(grid.h);
+  const Vector<int4> edges = manifold_edges(mesh.tris, tris);
+  repair_slivers(mesh, edges, h, faces);
   /* A shell modeled inside out has its normals turned. */
   double volume = 0.0;
   for (const int f : tris) {
@@ -408,7 +456,7 @@ Vector<EdgeSample> inward_edges(const TriMeshRef &mesh,
   };
   const float limit = std::cos(CONCAVE_DEGREES * float(M_PI) / 180.0f);
   Vector<EdgeSample> out;
-  for (const int4 &e : manifold_edges(mesh.tris, tris)) {
+  for (const int4 &e : edges) {
     const int f[2] = {e.x, e.y};
     const float3 n[2] = {faces[e.x].normal * side, faces[e.y].normal * side};
     if (faces[e.x].area <= 0.0f || faces[e.y].area <= 0.0f || math::dot(n[0], n[1]) >= limit ||
