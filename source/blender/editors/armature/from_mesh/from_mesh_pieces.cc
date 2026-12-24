@@ -957,7 +957,13 @@ bool detect_assembly(const TriMeshRef &mesh,
   Assembly &as = r_assembly;
   as = Assembly();
   as.face_label = face_shells(mesh);
+  /* BFA - "Group Small Parts" (#7373): set when grouping is what brings a mesh within
+   * #MAX_SHELLS, the case the option is for. */
+  bool grouped_down = false;
   if (group_small) {
+    Vector<int> loose(as.face_label.as_span());
+    std::sort(loose.begin(), loose.end());
+    grouped_down = std::unique(loose.begin(), loose.end()) - loose.begin() > MAX_SHELLS;
     group_small_shells(mesh, diagonal, as.face_label);
   }
   Vector<int> labels(as.face_label.as_span());
@@ -1088,7 +1094,9 @@ bool detect_assembly(const TriMeshRef &mesh,
   as.group = as.groups[0];
   /* BFA - rigid parts (#7373): with Weights on Rigid, any selection of two or more parts that is
    * not a body (the guards above) is an assembly, also when the parts are open or do not touch. */
-  if (forced || rigid_choice) {
+  /* The same for "Group Small Parts" on a detailed model: its parts are rarely all closed, and
+   * the user asked for bones per part. The guards against bodies above still hold. */
+  if (forced || rigid_choice || grouped_down) {
     return true;
   }
   if (as.group.size() < MIN_SHELLS) {
