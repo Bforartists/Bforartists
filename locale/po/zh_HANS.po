@@ -185063,8 +185063,8 @@ msgid "Make a base rig from the selected mesh objects\nNote: These rigs are mean
 msgstr "用所选网格物体生成基础绑定\n注意：这些绑定仅作为起始姿势的绑定。请按需调整"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
-msgstr "移除“网格生成骨架”为选中网格创建的骨架：骨架、修改器以及以其骨骼命名的顶点组"
+msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
+msgstr "移除“网格生成骨架”或“从所选生成骨架”为选中物体创建的骨架：骨架、工具的修改器和顶点组，并恢复原父级"
 
 # BFA - machine translated, please review
 msgid "The selection has %s triangles. This can take several minutes."
@@ -185267,8 +185267,8 @@ msgid "The selected meshes have no faces"
 msgstr "选中的网格没有面"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh. Remove it first."
-msgstr "%s 已有“网格生成骨架”创建的骨架。请先移除。"
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s 已有生成的骨架。请先移除。"
 
 # BFA - machine translated, please review
 msgid "No center line found in the selected meshes"
@@ -185283,8 +185283,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "网格生成骨架已取消"
 
 # BFA - machine translated, please review
-msgid "No armature from Armature from Mesh on the selected meshes"
-msgstr "选中的网格上没有“网格生成骨架”创建的骨架"
+msgid "No generated armature on the selected objects"
+msgstr "选中的物体上没有生成的骨架"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -185309,8 +185309,8 @@ msgstr "网格生成骨架"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Armature from Mesh"
-msgstr "移除网格生成骨架"
+msgid "Remove Generated Armature"
+msgstr "移除生成的骨架"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -185473,8 +185473,8 @@ msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
 msgstr "先前绑定的残留已先行移除（网格：%d）"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh and was skipped"
-msgstr "%s 已有“网格生成骨架”创建的骨架，已跳过"
+msgid "%s already has a generated armature and was skipped"
+msgstr "%s 已有生成的骨架，已跳过"
 
 # BFA - machine translated, please review
 msgid "More meshes skipped: %d"
@@ -185659,5 +185659,243 @@ msgstr "从网格生成"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove From Mesh"
-msgstr "移除（网格生成）"
+msgid "Remove Generated"
+msgstr "移除生成内容"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "从所选生成骨架"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "为每个选中物体创建一根骨骼，组成一个骨架，并将物体绑定到骨骼\n注意：这些绑定仅作为初步的姿态绑定。请按需要调整"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "哪根骨骼是哪根骨骼的父级"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "若物体有父子关系则使用，否则根据部件构建骨骼"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "按物体"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "骨骼沿用物体的父子关系"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "按部件"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "大部件为父级，与其接触的小部件为子级"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "关节位置"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "骨骼的起点"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
+msgstr "每根骨骼从其物体的原点开始。远离部件的原点会替换为部件的中心线"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "部件中心"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "每根骨骼位于其部件的长中心线上"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "物体跟随骨骼的方式"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "每个物体是其骨骼的子级。无修改器，无顶点组"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "刚性"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "每个网格获得一个 Armature 修改器和一个顶点组"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "仅创建骨骼"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "从所选生成骨架完成。骨骼：%d。警告：见信息编辑器"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "从所选生成骨架完成。骨骼：%d。详情见信息编辑器"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "已跳过：%s - 骨架不是部件"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "已跳过：%s - 从其他文件链接而来，无法编辑"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "已跳过：%s - 已有生成的骨架，请先移除"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "请选择一个或多个要绑定的物体"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "残留：已移除 - 其骨架已被删除（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s 的坐标或变换不是有效数字或过大。请先修正"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "未绑定：%s - 已有 Armature 修改器"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "未绑定：%s - 存在与骨骼同名的顶点组"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "未绑定：%s - 父级使其变形"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "未绑定：%s - 父级对其进行实例化"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "未绑定：%s - 约束或驱动器使用了其局部空间"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "已跳过或未绑定：更多 - 原因相同（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "层级：按部件 - 大部件带动与其接触的小部件"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "层级：按部件 - 所选物体没有父级"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "层级：按物体 - 物体之间没有父子关系，骨骼挂在根骨骼上"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "层级：按物体 - 骨骼沿用物体的父子关系"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "层级：按物体 - 所选物体有父级"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "层级：最近部件 - 无父级的物体已连接到它（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "关节位置：部件中心 - 每根骨骼位于其部件的中心线上"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "关节位置：物体原点 - 关节位于物体原点"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
+msgstr "关节位置：部件中心 - 原点远离其部件（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "关节位置：部件中心 - 用于 %s"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "空物体：已合并到子骨骼 - 同一位置（空物体：%d）"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "骨骼：%d - 根骨骼是控制柄，不使任何内容变形"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "父级：已由骨架接管 - 物体共有（%s）"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "父级：无 - 顶层物体的父级不同"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "绑定：无 - 物体尚未跟随骨骼"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "绑定：刚性 - Armature 修改器和顶点组（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "绑定：以设为子级代替刚性 - 没有可分配权重的顶点组（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "绑定：以设为子级代替刚性 - 网格数据为共享或链接（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "绑定：以设为子级代替刚性 - 缩放为零（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "绑定：刚性 - 这些物体的未选中子级不跟随姿态（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "绑定：设为子级 - 每个物体跟随其骨骼（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "约束：仍叠加在骨骼之上生效（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "动画：保留在物体上，可能使其偏离骨骼（对象：%d）"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "骨架：已保留 - 其他物体仍在使用"
+
+# BFA - machine translated, please review
+msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "移除：保留在新位置 - 创建骨架后已移动（对象：%d）"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "从所选生成骨架"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "从所选生成"

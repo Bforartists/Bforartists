@@ -185914,8 +185914,8 @@ msgid "Make a base rig from the selected mesh objects\nNote: These rigs are mean
 msgstr "選択したメッシュオブジェクトからベースリグを作成します\n注: これらのリグは初期ポーズ用のリグです。必要に応じて調整してください"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
-msgstr "選択したメッシュに対して「メッシュからアーマチュア」が作成したアーマチュアを取り除きます: アーマチュア、モディファイアー、およびそのボーン名の頂点グループ"
+msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
+msgstr "選択したオブジェクトに対して「メッシュからアーマチュア」または「選択からアーマチュア」が作成したアーマチュアを取り除きます: アーマチュア、ツールのモディファイアーと頂点グループ。以前の親に戻ります"
 
 # BFA - machine translated, please review
 msgid "The selection has %s triangles. This can take several minutes."
@@ -186118,8 +186118,8 @@ msgid "The selected meshes have no faces"
 msgstr "選択したメッシュには面がありません"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh. Remove it first."
-msgstr "%s には「メッシュからアーマチュア」で作成したアーマチュアが既にあります。先に取り除いてください。"
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s には生成されたアーマチュアが既にあります。先に取り除いてください。"
 
 # BFA - machine translated, please review
 msgid "No center line found in the selected meshes"
@@ -186134,8 +186134,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "メッシュからアーマチュアをキャンセルしました"
 
 # BFA - machine translated, please review
-msgid "No armature from Armature from Mesh on the selected meshes"
-msgstr "選択したメッシュに「メッシュからアーマチュア」のアーマチュアがありません"
+msgid "No generated armature on the selected objects"
+msgstr "選択したオブジェクトに生成されたアーマチュアがありません"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -186160,8 +186160,8 @@ msgstr "メッシュからアーマチュア"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Armature from Mesh"
-msgstr "メッシュからのアーマチュアを削除"
+msgid "Remove Generated Armature"
+msgstr "生成されたアーマチュアを削除"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -186324,8 +186324,8 @@ msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
 msgstr "以前のリグの残りを先に削除しました (メッシュ: %d)"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh and was skipped"
-msgstr "%s には「メッシュからアーマチュア」で作成したアーマチュアが既にあるため、スキップしました"
+msgid "%s already has a generated armature and was skipped"
+msgstr "%s には生成されたアーマチュアが既にあるためスキップしました"
 
 # BFA - machine translated, please review
 msgid "More meshes skipped: %d"
@@ -186510,5 +186510,243 @@ msgstr "メッシュから"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove From Mesh"
-msgstr "削除 (メッシュから)"
+msgid "Remove Generated"
+msgstr "生成物を削除"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "選択からアーマチュア"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "選択した各オブジェクトに1本ずつボーンを持つアーマチュアを作成し、オブジェクトをボーンにバインドします\n注: このリグは最初のポーズ用リグを想定しています。用途に合わせて調整してください"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "どのボーンがどのボーンの親か"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "オブジェクトの親子関係があれば使用し、なければパーツからボーンを構築します"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "オブジェクトから"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "ボーンはオブジェクトの親子関係に従います"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "パーツから"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "大きいパーツが親になり、それに触れる小さいパーツが子になります"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "関節の位置"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "ボーンの開始位置"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
+msgstr "各ボーンはオブジェクトの原点から始まります。パーツから離れた原点は、パーツの中心線に置き換えます"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "パーツの中心"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "各ボーンはパーツの長い中心線上に置かれます"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "オブジェクトがボーンに追従する方法"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "各オブジェクトはそのボーンの子になります。モディファイアーも頂点グループもありません"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "リジッド"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "各メッシュに Armature モディファイアーと頂点グループを1つ追加します"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "ボーンのみ作成します"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "選択からアーマチュアが完了しました。ボーン: %d。警告: 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "選択からアーマチュアが完了しました。ボーン: %d。詳細は情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "スキップ: %s - アーマチュアはパーツではありません"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "スキップ: %s - 別のファイルからリンクされているため編集できません"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "スキップ: %s - 生成されたアーマチュアが既にあります。先に取り除いてください"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "リグを作成するオブジェクトを1つ以上選択してください"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "残りもの: 除去しました - アーマチュアが削除されていました (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s の座標またはトランスフォームが有効な数値でないか、大きすぎます。先に修正してください"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "未バインド: %s - Armature モディファイアーが既にあります"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "未バインド: %s - ボーンと同じ名前の頂点グループがあります"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "未バインド: %s - 親が変形させています"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "未バインド: %s - 親がインスタンスを作成しています"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "未バインド: %s - コンストレイントかドライバーがローカル空間を使用しています"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "スキップまたは未バインド: ほか - 同じ理由 (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "階層: パーツから - 大きいパーツが、触れている小さいパーツを支えます"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "階層: パーツから - 選択したオブジェクトに親がありません"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "階層: オブジェクトから - オブジェクト間に親子関係がないため、ボーンはルートに接続します"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "階層: オブジェクトから - ボーンはオブジェクトの親子関係に従います"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "階層: オブジェクトから - 選択したオブジェクトには親があります"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "階層: 最寄りのパーツ - 親のないオブジェクトを接続しました (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "関節の位置: パーツの中心 - 各ボーンはパーツの中心線上にあります"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "関節の位置: オブジェクトの原点 - 関節はオブジェクトの原点にあります"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
+msgstr "関節の位置: パーツの中心 - 原点がパーツから離れています (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "関節の位置: パーツの中心 - %s に使用しました"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "エンプティ: 子ボーンに統合しました - 同じ点 (エンプティ: %d)"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "ボーン: %d - ルートは操作用で何も変形しません"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "親: アーマチュアが引き継ぎました - オブジェクトで共通 (%s)"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "親: なし - 最上位オブジェクトの親が異なります"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "バインド: なし - オブジェクトはまだボーンに追従しません"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "バインド: リジッド - Armature モディファイアーと頂点グループ (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "バインド: リジッドの代わりにペアレント - ウェイトを設定する頂点グループがありません (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "バインド: リジッドの代わりにペアレント - 共有またはリンクされたメッシュデータ (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "バインド: リジッドの代わりにペアレント - スケールがゼロ (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "バインド: リジッド - これらのオブジェクトの未選択の子はポーズに追従しません (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "バインド: ペアレント - 各オブジェクトはそのボーンに追従します (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "コンストレイント: ボーンの上から引き続き適用されます (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "アニメーション: オブジェクトに残るため、ボーンからずれることがあります (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "アーマチュア: 保持しました - 他のオブジェクトがまだ使用しています"
+
+# BFA - machine translated, please review
+msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "除去: 新しい場所のままにしました - アーマチュア作成後に移動されています (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "選択からアーマチュア"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "選択から"
