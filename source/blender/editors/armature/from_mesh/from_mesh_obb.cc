@@ -333,6 +333,11 @@ static bool round_around_axle(const TriMeshRef &mesh, Span<int> tri_ids, const O
 
 }  // namespace
 
+OrientedBox box_around_points(Span<float3> points, const float3 &spin)
+{
+  return box_around(points, spin);
+}
+
 OrientedBox fit_oriented_box(const TriMeshRef &mesh, Span<int> tri_ids)
 {
   /* The points of the part (each vertex once) and the surface moments, weighted by area. */

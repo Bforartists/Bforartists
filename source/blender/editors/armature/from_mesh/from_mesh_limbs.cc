@@ -121,33 +121,16 @@ struct Refit {
   Vector<float> radius;
 };
 
-/** Move the knee of a straight leg forward (see #KNEE_FORWARD); the joints between it and the hip
- * and the ankle (Detail High) move half as far. A knee that is already forward, or clearly behind
- * the line (a bird's or a digitigrade leg bends that way), stays. */
+/** Move the knee of a straight leg forward (see #knee_forward_move); the joints between it and the
+ * hip and the ankle (Detail High) move half as far. */
 void knee_forward(Refit &fit, const float2 &forward, const bool detail_high)
 {
   const int knee = detail_high ? 2 : 1;
-  if (math::length(forward) <= 0.0f || fit.joint.size() <= knee + 1) {
+  if (fit.joint.size() <= knee + 1) {
     return;
   }
-  const float3 hip = fit.joint[0], ankle = fit.joint.last();
-  const float3 line = ankle - hip;
-  const float length = math::length(line);
-  if (length <= 0.0f) {
-    return;
-  }
-  float3 dir(forward.x, forward.y, 0.0f);
-  dir -= line * (math::dot(dir, line) / (length * length));
-  if (math::length(dir) < 0.5f) {
-    return; /* the leg lies along the foot: no sensible forward across it */
-  }
-  dir = math::normalize(dir);
-  const float target = std::min(KNEE_FORWARD * length, 0.5f * fit.radius[knee]);
-  const float now = math::dot(fit.joint[knee] - hip, dir);
-  if (now >= target || now < -target) {
-    return;
-  }
-  const float3 move = dir * (target - now);
+  const float3 move = knee_forward_move(
+      fit.joint[0], fit.joint.last(), fit.joint[knee], fit.radius[knee], forward);
   fit.joint[knee] += move;
   if (detail_high) {
     fit.joint[1] += 0.5f * move;
@@ -226,6 +209,34 @@ Refit refit_limb(Span<float3> J, Span<float> R, const float ratio, const bool de
 }
 
 }  // namespace
+
+float3 knee_forward_move(const float3 &hip,
+                         const float3 &ankle,
+                         const float3 &knee,
+                         const float radius,
+                         const float2 &forward)
+{
+  if (math::length(forward) <= 0.0f) {
+    return float3(0.0f);
+  }
+  const float3 line = ankle - hip;
+  const float length = math::length(line);
+  if (length <= 0.0f) {
+    return float3(0.0f);
+  }
+  float3 dir(forward.x, forward.y, 0.0f);
+  dir -= line * (math::dot(dir, line) / (length * length));
+  if (math::length(dir) < 0.5f) {
+    return float3(0.0f); /* the leg lies along the foot: no sensible forward across it */
+  }
+  dir = math::normalize(dir);
+  const float target = std::min(KNEE_FORWARD * length, 0.5f * radius);
+  const float now = math::dot(knee - hip, dir);
+  if (now >= target || now < -target) {
+    return float3(0.0f);
+  }
+  return dir * (target - now);
+}
 
 Vector<int> find_biped_legs(const PartsContext &ctx,
                             const Vector<Chain> &chains,
