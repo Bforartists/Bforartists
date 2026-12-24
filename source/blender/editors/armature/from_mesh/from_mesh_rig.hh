@@ -176,6 +176,8 @@ struct RecognizedHead {
   /** The bones are called `<prefix>head`, `<prefix>jaw`, `<prefix>ear.L`. What the summary says is
    * read from the bones that are left at the end: Max Bones and Weights Rigid take some away. */
   std::string prefix;
+  /** BFA - heads round 2 (#7373): the head of a four-legged animal (from_mesh_animal.cc). */
+  bool animal = false;
   /** BFA - heads round 2 (#7373): the mouth line of a head with a jaw, for the weight split (see
    * from_mesh_jaw.cc): the hinge of the jaw, the corner of the mouth in front of it and a point
    * straight above the hinge, all in the mirror plane. */

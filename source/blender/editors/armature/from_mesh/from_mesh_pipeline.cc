@@ -1339,7 +1339,12 @@ static RigResult analyse_once(const AnalysisInput &in,
       place_shoulders(pc, symmetric ? *bvh_f : bvh, ch, pb, joints);
       /* BFA - heads (#7373): the head of a standing body stands above its shoulders. */
       if (symmetric) {
+        const int64_t heads_before = R.heads.size();
         place_heads(pc, ch, std::nullopt, pb, joints, R.heads);
+        if (R.heads.size() == heads_before) {
+          /* BFA - heads round 2 (#7373): the head of a four-legged animal. */
+          place_animal_head(pc, ch, pb, joints, R.heads);
+        }
       }
       else {
         /* BFA - heads round 2 (#7373): a posed body or one with a weapon. */

@@ -2379,9 +2379,27 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
       continue;
     }
     const bool jaw = has("jaw");
-    const int ears = int(has("ear.L")) + int(has("ear.R"));
+    int ears = int(has("ear.L")) + int(has("ear.R"));
     char line[160];
-    if (jaw && ears > 0) {
+    if (h.animal) {
+      /* BFA - heads round 2 (#7373): an animal can have a second pair, and two bones an ear. */
+      ears += int(has("ear.01.L")) + int(has("ear.01.R")) + int(has("ear.B.L")) +
+              int(has("ear.B.R")) + int(has("ear.B.01.L")) + int(has("ear.B.01.R"));
+      if (jaw && ears > 0) {
+        BLI_snprintf_utf8(
+            line, sizeof(line), RPT_("Recognized: animal head (jaw, ears: %d)"), ears);
+      }
+      else if (jaw) {
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: animal head (jaw)"));
+      }
+      else if (ears > 0) {
+        BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: animal head (ears: %d)"), ears);
+      }
+      else {
+        BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: animal head"));
+      }
+    }
+    else if (jaw && ears > 0) {
       BLI_snprintf_utf8(line, sizeof(line), RPT_("Recognized: head (jaw, ears: %d)"), ears);
     }
     else if (jaw) {
@@ -4453,9 +4471,10 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   srna.add_bool("recognize_parts")
       .label("Recognize Parts")
       .description(
-          "Recognize parts such as hands and feet and build them from a simple template (palm, "
-          "fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not "
-          "recognized keeps the plain result")
+          /* BFA - heads round 2 (#7373): heads named, people recognize them since this round. */
+          "Recognize parts such as hands, feet and heads and build them from a simple template "
+          "(palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow "
+          "at their joint. What is not recognized keeps the plain result")
       .default_value(true);
   srna.add_bool("bone_colors")
       .label("Bone Colors")

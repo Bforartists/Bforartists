@@ -147,6 +147,17 @@ void place_heads(const PartsContext &ctx,
                  Vector<RecognizedHead> &report);
 
 /**
+ * BFA - heads round 2 (#7373): `neck`, `head`, `snout`, `jaw` and ears on a mirrored body with two
+ * pairs of legs and a snout (see from_mesh_animal.cc). False and nothing changed for every other
+ * shape. Appends one entry to `report`. Call after #place_heads, when that found no head.
+ */
+bool place_animal_head(const PartsContext &ctx,
+                       const Vector<Chain> &chains,
+                       PieceBones &pb,
+                       JointIds &joints,
+                       Vector<RecognizedHead> &report);
+
+/**
  * BFA - pieces and presets (#7373): after the part templates are fitted, every joint of a
  * recognized hand, foot, knee or elbow must lie inside the mesh. A joint that ray parity and the
  * nearest face both find outside is pulled to the middle of the first stretch of mesh behind the
