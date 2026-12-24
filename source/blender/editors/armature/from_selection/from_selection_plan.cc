@@ -1,0 +1,974 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Selection (#7381): the plan of the rig, from the shapes of the objects.
+ * Pure: no context, no scene, no threads, so the same selection always gives the same rig.
+ *
+ * Words used here: a PART is one selected object, a NODE is what gets one bone (one part, or one
+ * part together with empties that sit on its pivot).
+ *
+ * Steps: merge empties into their child, build the tree of the nodes (object hierarchy, or large
+ * to small over touching parts), find wrong origins, place the heads, place the tails.
+ */
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
+#include "BLI_map.hh"
+#include "BLI_math_vector.hh"
+#include "BLI_math_vector_c.hh"
+#include "BLI_set.hh"
+#include "BLI_string_utf8.hh"
+
+#include "from_selection.hh"
+
+namespace blender::ed::armature::from_selection {
+
+using from_mesh::BoneFit;
+using from_mesh::OrientedBox;
+using from_mesh::SurfaceBVH;
+using from_mesh::TriMeshRef;
+
+namespace {
+
+/* All lengths are shares of the size of the selection (the planning frame has size 1). */
+
+/** Parts closer than this touch. */
+constexpr float TOUCH = 0.01f;
+/** Among touching parts, those within this of the nearest one count as equally real. */
+constexpr float TOUCH_TIE = TOUCH * 0.25f;
+/** Two pivots closer than this are one point. */
+constexpr float SAME_POINT = 1e-4f;
+/** Shortest bone. */
+constexpr float MIN_LENGTH = 0.01f;
+/** A largest child is only "the largest" when no other child is this close to its volume. */
+constexpr float TWIN_VOLUME = 0.9f;
+/** Sides this close to the longest are alike. */
+constexpr float LONG_SIDE = 0.75f;
+constexpr int BONE_NAME_BYTES = 63;
+/** Sampled points per part for distances, and edges tested for crossing surfaces. */
+constexpr int DISTANCE_SAMPLES = 1500;
+constexpr int CROSS_EDGES = 6000;
+
+/* -------------------------------------------------------------------- */
+/** \name Box helpers
+ * \{ */
+
+static float half(const OrientedBox &box, const int i)
+{
+  return 0.5f * box.extent[i];
+}
+
+static float max_half(const OrientedBox &box)
+{
+  return 0.5f * std::max({box.extent.x, box.extent.y, box.extent.z});
+}
+
+/** Half length of the box along \a axis. */
+static float half_along(const OrientedBox &box, const float3 &axis)
+{
+  float sum = 0.0f;
+  for (int i = 0; i < 3; i++) {
+    sum += std::abs(math::dot(axis, box.axis[i])) * half(box, i);
+  }
+  return sum;
+}
+
+/** Distance of a point from the part (its box, or its pivot without a shape). */
+static float outside(const Part &part, const float3 &point)
+{
+  if (!part.has_shape()) {
+    return math::distance(part.pivot, point);
+  }
+  const float3 offset = point - part.box.centre;
+  float sum = 0.0f;
+  for (int i = 0; i < 3; i++) {
+    const float d = std::max(0.0f,
+                             std::abs(math::dot(offset, part.box.axis[i])) - half(part.box, i));
+    sum += d * d;
+  }
+  return std::sqrt(sum);
+}
+
+static float3 centre_of(const Part &part)
+{
+  return part.has_shape() ? part.box.centre : part.pivot;
+}
+
+/** A direction without a sign of its own: up, or positive along its largest axis. */
+static float3 upward(const float3 &axis)
+{
+  if (std::abs(axis.z) >= 0.3f) {
+    return axis.z < 0.0f ? -axis : axis;
+  }
+  const int k = std::abs(axis.x) >= std::abs(axis.y) ? 0 : 1;
+  return axis[k] < 0.0f ? -axis : axis;
+}
+
+static float3 toward_sign(const float3 &axis, const float3 &want)
+{
+  const float d = math::dot(axis, want);
+  if (std::abs(d) < 0.05f) {
+    return upward(axis);
+  }
+  return d < 0.0f ? -axis : axis;
+}
+
+/**
+ * The direction of a part's own bone, pointing along \a want where it can.
+ * - A part that carries nothing: its longest side (a foot lies along the foot, never up).
+ * - A part with children: the rule of Armature from Mesh (Separate Pieces), where a stocky part
+ *   that hangs on another one (a pelvis under a chest) takes the side that points away instead of
+ *   lying across.
+ */
+static float3 own_axis(const OrientedBox &box,
+                       const float3 &want,
+                       const bool has_parent,
+                       const bool branching)
+{
+  if (branching) {
+    const BoneFit fit = from_mesh::fit_piece_bone(box, want, has_parent);
+    const float3 axis = math::normalize(fit.tail - fit.head);
+    return has_parent ? axis : toward_sign(axis, want);
+  }
+  const float longest = max_half(box);
+  int pick = 0;
+  float best = -1.0f;
+  for (int i = 0; i < 3; i++) {
+    if (half(box, i) >= longest * LONG_SIDE) {
+      const float score = std::abs(math::dot(box.axis[i], want));
+      if (score > best + 1e-4f) {
+        best = score;
+        pick = i;
+      }
+    }
+  }
+  return toward_sign(box.axis[pick], want);
+}
+
+/** How far the surface reaches from \a start along \a direction. */
+static float reach(const Part &part, const float3 &start, const float3 &direction)
+{
+  float best = 0.0f;
+  bool first = true;
+  for (const float3 &p : part.points) {
+    const float d = math::dot(p - start, direction);
+    if (first || d > best) {
+      best = d;
+      first = false;
+    }
+  }
+  return best;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Distances between parts
+ * \{ */
+
+static const SurfaceBVH *surface(Part &part)
+{
+  if (!part.bvh && !part.tris.is_empty()) {
+    part.bvh = std::make_unique<SurfaceBVH>(part.points, part.tris);
+  }
+  return part.bvh.get();
+}
+
+/** Does an edge of \a source pass through the surface of \a target? */
+static bool edges_cross(const Part &source, const SurfaceBVH &target, const Part &target_part)
+{
+  const int64_t step = std::max<int64_t>(1, source.tris.size() * 3 / CROSS_EDGES);
+  int64_t counter = 0;
+  for (const int3 &t : source.tris) {
+    for (int k = 0; k < 3; k++, counter++) {
+      if (counter % step != 0) {
+        continue;
+      }
+      const float3 &a = source.points[t[k]];
+      const float3 &b = source.points[t[(k + 1) % 3]];
+      if (math::reduce_max(math::min(a, b) - target_part.hi) > 0.0f ||
+          math::reduce_max(target_part.lo - math::max(a, b)) > 0.0f)
+      {
+        continue;
+      }
+      const float length = math::distance(a, b);
+      if (length > 1e-9f && target.ray_cast(a, (b - a) / length, length).tri >= 0) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/** Distance between two parts, 0 when they cross or one is inside the other. Far apart parts
+ * (more than #TOUCH between their bounds) give the distance of their bounds, which is cheap. */
+class Distances {
+ public:
+  Distances(MutableSpan<Part> parts) : parts_(parts) {}
+
+  float operator()(const int i, const int j)
+  {
+    const int a = std::min(i, j), b = std::max(i, j);
+    const int64_t key = int64_t(a) * parts_.size() + b;
+    return cache_.lookup_or_add_cb(key, [&]() { return this->measure(parts_[a], parts_[b]); });
+  }
+
+ private:
+  float measure(Part &a, Part &b)
+  {
+    const float3 lo_a = a.has_shape() ? a.lo : a.pivot, hi_a = a.has_shape() ? a.hi : a.pivot;
+    const float3 lo_b = b.has_shape() ? b.lo : b.pivot, hi_b = b.has_shape() ? b.hi : b.pivot;
+    const float3 gaps = math::max(math::max(lo_a - hi_b, lo_b - hi_a), float3(0.0f));
+    const float gap = math::length(gaps);
+    if (gap > TOUCH) {
+      return gap;
+    }
+    const SurfaceBVH *tree_a = surface(a);
+    const SurfaceBVH *tree_b = surface(b);
+    if (tree_a && tree_b && tree_a->overlaps(*tree_b)) {
+      /* Boxes of triangles overlap: test whether the surfaces really cross. */
+      if (edges_cross(a, *tree_b, b) || edges_cross(b, *tree_a, a)) {
+        return 0.0f;
+      }
+    }
+    float best = std::numeric_limits<float>::max();
+    for (const int pass : IndexRange(2)) {
+      const Part &source = pass == 0 ? a : b;
+      const Part &target = pass == 0 ? b : a;
+      const SurfaceBVH *tree = pass == 0 ? tree_b : tree_a;
+      if (!source.has_shape()) {
+        best = std::min(
+            best, tree ? tree->nearest(source.pivot).distance : outside(target, source.pivot));
+        continue;
+      }
+      const int64_t step = std::max<int64_t>(1, source.points.size() / DISTANCE_SAMPLES);
+      for (int64_t v = 0; v < source.points.size(); v += step) {
+        const float3 &p = source.points[v];
+        best = std::min(best, tree ? tree->nearest(p).distance : outside(target, p));
+      }
+      /* One part fully inside the other one does not cross its surface. */
+      if (target.has_shape() && outside(target, source.box.centre) == 0.0f &&
+          max_half(source.box) <= max_half(target.box))
+      {
+        return 0.0f;
+      }
+    }
+    return best;
+  }
+
+  MutableSpan<Part> parts_;
+  Map<int64_t, float> cache_;
+};
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name The tree
+ * \{ */
+
+struct Node {
+  /** The part that gives the node its shape, pivot and name. */
+  int part = -1;
+  int parent = -1;
+  bool alive = true;
+};
+
+struct Tree {
+  Vector<Node> nodes;
+  /** Node of every part. */
+  Vector<int> node_of;
+
+  Vector<Vector<int>> children() const
+  {
+    Vector<Vector<int>> result(nodes.size());
+    for (const int i : nodes.index_range()) {
+      if (nodes[i].alive && nodes[i].parent >= 0) {
+        result[nodes[i].parent].append(i);
+      }
+    }
+    return result;
+  }
+
+  /** Node \a from takes no bone of its own: its parts move to node \a into. */
+  void merge(const int from, const int into)
+  {
+    if (nodes[into].parent == from) {
+      nodes[into].parent = nodes[from].parent;
+    }
+    for (Node &node : nodes) {
+      if (node.parent == from) {
+        node.parent = into;
+      }
+    }
+    for (int &n : node_of) {
+      if (n == from) {
+        n = into;
+      }
+    }
+    nodes[from].alive = false;
+    nodes[from].parent = -1;
+  }
+};
+
+/**
+ * BFA - an empty that sits on the same point as its single child gets no bone of its own (it
+ * would lie on top of the child's bone): both objects use the child's bone. Chains of empties
+ * collapse one after the other. Returns the number of merged empties.
+ */
+static int merge_empties(Tree &tree, const Span<Part> parts)
+{
+  int merged = 0;
+  bool again = true;
+  while (again) {
+    again = false;
+    const Vector<Vector<int>> children = tree.children();
+    for (const int i : tree.nodes.index_range()) {
+      const Node &node = tree.nodes[i];
+      if (!node.alive || !parts[node.part].plain_empty || children[i].size() != 1) {
+        continue;
+      }
+      const int child = children[i][0];
+      if (math::distance(parts[node.part].pivot, parts[tree.nodes[child].part].pivot) > SAME_POINT)
+      {
+        continue;
+      }
+      tree.merge(i, child);
+      merged++;
+      again = true;
+      break;
+    }
+  }
+  return merged;
+}
+
+/** Volume of every node's subtree. */
+static float subtree_volume(const Tree &tree,
+                            const Span<Part> parts,
+                            const Span<Vector<int>> children,
+                            const int node)
+{
+  float sum = parts[tree.nodes[node].part].volume;
+  for (const int child : children[node]) {
+    sum += subtree_volume(tree, parts, children, child);
+  }
+  return sum;
+}
+
+static void subtree(const Span<Vector<int>> children, const int node, Vector<int> &r_nodes)
+{
+  r_nodes.append(node);
+  for (const int child : children[node]) {
+    subtree(children, child, r_nodes);
+  }
+}
+
+/**
+ * The trunk: the root of the object hierarchy when the selection has one (the largest, when there
+ * are several), else the largest part.
+ */
+static int find_trunk(const Tree &tree, const Span<Part> parts)
+{
+  const Vector<Vector<int>> children = tree.children();
+  int best = -1;
+  float best_volume = -1.0f;
+  for (const bool with_children : {true, false}) {
+    for (const int i : tree.nodes.index_range()) {
+      const Node &node = tree.nodes[i];
+      if (!node.alive || (with_children && (node.parent >= 0 || children[i].is_empty()))) {
+        continue;
+      }
+      const float volume = with_children ? subtree_volume(tree, parts, children, i) :
+                                           parts[node.part].volume;
+      if (volume > best_volume) {
+        best = i;
+        best_volume = volume;
+      }
+    }
+    if (best >= 0) {
+      break;
+    }
+  }
+  return best;
+}
+
+/**
+ * Hang every node of \a pending (roots of subtrees) on the nearest node of the tree. Nearest
+ * first, so a loose part next to another loose part that sits on the body joins through it. Among
+ * equally near places the larger part wins, and the larger loose part joins first.
+ */
+static void attach_nearest(Tree &tree,
+                           const Span<Part> parts,
+                           Distances &distance,
+                           Vector<int> in_tree,
+                           Vector<int> pending)
+{
+  auto volume = [&](const int node) { return parts[tree.nodes[node].part].volume; };
+  /* Best place found so far for every pending node. */
+  struct Best {
+    float distance = std::numeric_limits<float>::max();
+    int node = -1;
+  };
+  Vector<Best> best(tree.nodes.size());
+  auto offer = [&](const int loose, const int target) {
+    /* A part without a shape (an empty) is only a place when the tree has nothing else. */
+    const bool shaped = parts[tree.nodes[target].part].has_shape();
+    const float d = distance(tree.nodes[loose].part, tree.nodes[target].part) +
+                    (shaped ? 0.0f : 1e3f);
+    Best &b = best[loose];
+    if (b.node < 0 || d < b.distance - TOUCH_TIE ||
+        (d <= b.distance + TOUCH_TIE && volume(target) > volume(b.node)))
+    {
+      b.distance = b.node < 0 ? d : std::min(d, b.distance);
+      b.node = target;
+    }
+  };
+  for (const int loose : pending) {
+    for (const int target : in_tree) {
+      offer(loose, target);
+    }
+  }
+  const Vector<Vector<int>> children = tree.children();
+  while (!pending.is_empty()) {
+    float nearest = std::numeric_limits<float>::max();
+    for (const int loose : pending) {
+      nearest = std::min(nearest, best[loose].distance);
+    }
+    int pick = -1;
+    for (const int loose : pending) {
+      if (best[loose].distance <= nearest + TOUCH_TIE &&
+          (pick < 0 || volume(loose) > volume(pick)))
+      {
+        pick = loose;
+      }
+    }
+    tree.nodes[pick].parent = best[pick].node;
+    pending.remove_first_occurrence_and_reorder(pick);
+    /* Keep the order by name, it decides ties. */
+    std::sort(pending.begin(), pending.end());
+    Vector<int> joined;
+    subtree(children, pick, joined);
+    for (const int target : joined) {
+      for (const int loose : pending) {
+        offer(loose, target);
+      }
+    }
+  }
+}
+
+/**
+ * From Parts: large to small over what touches what (#from_mesh::attach_parts, as Armature from
+ * Mesh does it). Groups that touch nothing of the trunk's group hang on the nearest part.
+ */
+static void build_from_parts(Tree &tree, const Span<Part> parts, Distances &distance)
+{
+  Vector<int> alive;
+  for (const int i : tree.nodes.index_range()) {
+    if (tree.nodes[i].alive) {
+      alive.append(i);
+    }
+  }
+  const int trunk = find_trunk(tree, parts);
+  for (const int i : alive) {
+    tree.nodes[i].parent = -1;
+  }
+
+  const int n = tree.nodes.size();
+  Vector<float> volume(n, 0.0f);
+  for (const int i : alive) {
+    volume[i] = parts[tree.nodes[i].part].volume;
+  }
+  Vector<float> closest(n, std::numeric_limits<float>::max());
+  Vector<std::pair<int, int>> touching;
+  for (const int x : alive.index_range()) {
+    for (int y = x + 1; y < alive.size(); y++) {
+      const int i = alive[x], j = alive[y];
+      const float d = distance(tree.nodes[i].part, tree.nodes[j].part);
+      if (d <= TOUCH) {
+        touching.append({i, j});
+        closest[i] = std::min(closest[i], d);
+        closest[j] = std::min(closest[j], d);
+      }
+    }
+  }
+  /* Real contact counts before "almost": a forearm that hangs a little off the chest and sits on
+   * the upper arm belongs to the upper arm. */
+  Vector<Vector<int>> adjacent(n);
+  for (const auto &[i, j] : touching) {
+    const float d = distance(tree.nodes[i].part, tree.nodes[j].part);
+    if (d <= closest[i] + TOUCH_TIE || d <= closest[j] + TOUCH_TIE) {
+      adjacent[i].append(j);
+      adjacent[j].append(i);
+    }
+  }
+
+  Vector<bool> in_tree(n, false);
+  Vector<int> tree_nodes;
+  auto add_group = [&](const int root) {
+    Vector<int> group = {root};
+    Set<int> seen = {root};
+    for (int i = 0; i < group.size(); i++) {
+      for (const int other : adjacent[group[i]]) {
+        if (!in_tree[other] && seen.add(other)) {
+          group.append(other);
+        }
+      }
+    }
+    std::sort(group.begin(), group.end());
+    Vector<int> order;
+    Vector<int> parent_of(n, -1);
+    from_mesh::attach_parts(group, root, volume, adjacent, order, parent_of);
+    for (const int node : order) {
+      if (node != root) {
+        tree.nodes[node].parent = parent_of[node];
+      }
+      in_tree[node] = true;
+      tree_nodes.append(node);
+    }
+  };
+  add_group(trunk);
+  while (tree_nodes.size() < alive.size()) {
+    int best_node = -1, best_target = -1;
+    float best = std::numeric_limits<float>::max();
+    for (const int i : alive) {
+      if (in_tree[i]) {
+        continue;
+      }
+      for (const int j : tree_nodes) {
+        const float d = distance(tree.nodes[i].part, tree.nodes[j].part);
+        if (d < best - TOUCH_TIE || (d <= best + TOUCH_TIE && (volume[j] > volume[best_target] ||
+                                                               (volume[j] == volume[best_target] &&
+                                                                volume[i] > volume[best_node]))))
+        {
+          best = std::min(best, d);
+          best_node = i;
+          best_target = j;
+        }
+      }
+    }
+    tree.nodes[best_node].parent = best_target;
+    add_group(best_node);
+  }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Bone placement
+ * \{ */
+
+/** Parts whose origin cannot be the joint: far outside their own shape, or a shared point. */
+static Set<int> find_bad_origins(const Tree &tree, const Span<Part> parts)
+{
+  Set<int> bad;
+  Vector<Vector<int>> groups;
+  for (const Node &node : tree.nodes) {
+    if (!node.alive || !parts[node.part].has_shape()) {
+      continue;
+    }
+    const Part &part = parts[node.part];
+    if (outside(part, part.pivot) > max_half(part.box)) {
+      bad.add(node.part);
+    }
+    bool found = false;
+    for (Vector<int> &group : groups) {
+      if (math::distance(parts[group[0]].pivot, part.pivot) <= SAME_POINT) {
+        group.append(node.part);
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      groups.append({node.part});
+    }
+  }
+  for (const Vector<int> &group : groups) {
+    /* Three or more parts on one point is a leftover (origins at world zero). Two can be a hinge,
+     * so there only the part that does not reach the point counts. */
+    for (const int p : group) {
+      if (group.size() >= 3 ||
+          (group.size() == 2 && outside(parts[p], parts[p].pivot) > max_half(parts[p].box) * 0.2f))
+      {
+        bad.add(p);
+      }
+    }
+  }
+  return bad;
+}
+
+/** Head of a bone that lies on the centre line of its part. */
+static float3 centre_head(const Part &part, const Part *parent, const Span<float3> child_centres)
+{
+  const OrientedBox &box = part.box;
+  if (box.disc) {
+    return box.centre;
+  }
+  const float3 away = box.centre -
+                      (parent ? centre_of(*parent) : box.centre - float3(0.0f, 0.0f, 1.0f));
+  /* #own_axis gives the direction of the line, the end that is the joint is picked here: two parts
+   * side by side (an arm beside a chest) have no single contact that tells it. */
+  const float3 axis = own_axis(box, away, parent != nullptr, !child_centres.is_empty());
+  const float length = half_along(box, axis);
+  const float3 ends[2] = {box.centre - axis * length, box.centre + axis * length};
+  if (parent) {
+    const float distance[2] = {outside(*parent, ends[0]), outside(*parent, ends[1])};
+    const float nearest = std::min(distance[0], distance[1]);
+    if (std::max(distance[0], distance[1]) <= nearest + 0.02f) {
+      /* Both ends are about as near: the end away from the children is the joint. */
+      if (!child_centres.is_empty()) {
+        float3 middle(0.0f);
+        for (const float3 &c : child_centres) {
+          middle += c;
+        }
+        middle /= float(child_centres.size());
+        return math::distance(ends[0], middle) > math::distance(ends[1], middle) ? ends[0] :
+                                                                                   ends[1];
+      }
+      return math::distance(ends[0], centre_of(*parent)) <=
+                     math::distance(ends[1], centre_of(*parent)) ?
+                 ends[0] :
+                 ends[1];
+    }
+    return distance[0] <= distance[1] ? ends[0] : ends[1];
+  }
+  const float3 d = ends[0] - ends[1];
+  /* A lying root part that carries others (a hip, a car body): start in the middle when they sit
+   * about there, else at the end away from them. Starting at one end anyway would make a bone
+   * that lies across the part. */
+  if (!child_centres.is_empty() && std::abs(d.z) <= 0.5f * math::length(d)) {
+    float3 middle(0.0f);
+    for (const float3 &c : child_centres) {
+      middle += c;
+    }
+    middle /= float(child_centres.size());
+    const float along = math::dot(middle - box.centre, axis) / std::max(length, 1e-9f);
+    return std::abs(along) < 0.5f ? box.centre : (along > 0.0f ? ends[0] : ends[1]);
+  }
+  /* Any other root part starts at its lower end. */
+  if (std::abs(d.z) > 1e-5f) {
+    return d.z < 0.0f ? ends[0] : ends[1];
+  }
+  if (std::abs(d.y) > 1e-5f) {
+    return d.y < 0.0f ? ends[0] : ends[1];
+  }
+  return d.x < 0.0f ? ends[0] : ends[1];
+}
+
+/** \a children and \a heads are indexed by node. */
+static float3 place_tail(const Tree &tree,
+                         const Span<Part> parts,
+                         const Span<Vector<int>> children,
+                         const Span<float3> heads,
+                         const int i)
+{
+  const Part &part = parts[tree.nodes[i].part];
+  const float3 head = heads[i];
+  const int parent = tree.nodes[i].parent;
+  const float3 away = parent >= 0 ? head - heads[parent] : float3(0.0f);
+  auto distinct = [&](const int c) { return math::distance(heads[c], head) > MIN_LENGTH; };
+
+  /* The bone points at its child, with several children at the LARGEST one. Twins (four legs,
+   * two wheels) have no largest one: then the part's own long axis is used, so the bone does not
+   * point at one of them by chance. */
+  if (!children[i].is_empty()) {
+    int largest = children[i][0];
+    for (const int c : children[i]) {
+      if (parts[tree.nodes[c].part].volume > parts[tree.nodes[largest].part].volume) {
+        largest = c;
+      }
+    }
+    bool twin = false;
+    const float volume = parts[tree.nodes[largest].part].volume;
+    for (const int c : children[i]) {
+      twin |= c != largest && volume > 0.0f &&
+              parts[tree.nodes[c].part].volume >= TWIN_VOLUME * volume;
+    }
+    if (!twin && distinct(largest)) {
+      return heads[largest];
+    }
+  }
+
+  if (!part.has_shape()) {
+    /* An empty or light: point to the next pivot further down, else go on from the parent. */
+    Vector<int> queue(children[i].as_span());
+    for (int q = 0; q < queue.size(); q++) {
+      if (distinct(queue[q])) {
+        return head + (heads[queue[q]] - head) * 0.25f;
+      }
+      queue.extend(children[queue[q]]);
+    }
+    const float3 direction = math::length(away) > MIN_LENGTH ? math::normalize(away) :
+                                                               float3(0.0f, 0.0f, 1.0f);
+    return head + direction * 0.05f;
+  }
+
+  const OrientedBox &box = part.box;
+  if (box.disc) {
+    /* A wheel has no long axis: its bone runs along the axle, away from where it hangs. */
+    const float3 side = parent >= 0 ? head - centre_of(parts[tree.nodes[parent].part]) :
+                                      float3(0.0f, 0.0f, 1.0f);
+    float3 direction = box.axis[2];
+    if (math::dot(direction, side) < 0.0f) {
+      direction = -direction;
+    }
+    /* As long as the radius at least: a bone that hides inside the wheel cannot be grabbed. */
+    const float width = reach(part, head, direction);
+    return head + direction * std::max({width * 1.5f, max_half(box), MIN_LENGTH});
+  }
+
+  float3 toward = away;
+  float3 sum(0.0f);
+  int count = 0;
+  for (const int c : children[i]) {
+    if (distinct(c)) {
+      sum += heads[c];
+      count++;
+    }
+  }
+  if (count > 0) {
+    toward = sum / float(count) - head;
+  }
+  const float3 offset = box.centre - head;
+  float3 aim = float3(0.0f, 0.0f, 1.0f);
+  if (math::length(offset) > max_half(box) * 0.2f) {
+    aim = offset;
+  }
+  else if (math::length(toward) > MIN_LENGTH) {
+    aim = toward;
+  }
+  aim = math::normalize(aim);
+  /* A ball has no axis of its own, its box turns with float noise. */
+  float3 direction = box.ball ? aim : own_axis(box, aim, parent >= 0, !children[i].is_empty());
+  float length = reach(part, head, direction);
+  if (length < MIN_LENGTH || reach(part, head, -direction) > length * 3.0f) {
+    direction = -direction;
+    length = reach(part, head, direction);
+  }
+  return head + direction * std::max(length, MIN_LENGTH);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Names
+ * \{ */
+
+/** The side suffix of a name (".L", "_r", ...), with a trailing number like ".001". */
+static std::string side_suffix(const std::string &name)
+{
+  std::string base = name;
+  std::string number;
+  const size_t n = base.size();
+  if (n > 4 && base[n - 4] == '.' && std::isdigit(uchar(base[n - 3])) &&
+      std::isdigit(uchar(base[n - 2])) && std::isdigit(uchar(base[n - 1])))
+  {
+    number = base.substr(n - 4);
+    base = base.substr(0, n - 4);
+  }
+  if (base.size() >= 2) {
+    const std::string end = base.substr(base.size() - 2);
+    if ((end[0] == '.' || end[0] == '_') && ELEM(end[1], 'L', 'R', 'l', 'r')) {
+      return end + number;
+    }
+  }
+  return "";
+}
+
+/** Cut to a byte length without splitting a UTF-8 character. */
+static std::string cut_utf8(const std::string &text, const int bytes)
+{
+  char buffer[BONE_NAME_BYTES + 1];
+  BLI_strncpy_utf8(buffer, text.c_str(), std::min(bytes, BONE_NAME_BYTES) + 1);
+  return buffer;
+}
+
+/** Object name as bone name: 63 bytes at most, .L and .R kept at the end, clashes numbered. */
+static std::string unique_bone_name(const std::string &name, Set<std::string> &used)
+{
+  const std::string suffix = side_suffix(name);
+  const std::string stem = name.substr(0, name.size() - suffix.size());
+  std::string result = cut_utf8(stem, BONE_NAME_BYTES - int(suffix.size())) + suffix;
+  for (int number = 1; used.contains(result); number++) {
+    const std::string tail = suffix + "." + (number < 10 ? "00" : (number < 100 ? "0" : "")) +
+                             std::to_string(number);
+    result = cut_utf8(stem, BONE_NAME_BYTES - int(tail.size())) + tail;
+  }
+  used.add(result);
+  return result;
+}
+
+/** \} */
+
+}  // namespace
+
+void prepare_parts(MutableSpan<Part> parts)
+{
+  for (Part &part : parts) {
+    if (!part.has_shape()) {
+      part.lo = part.hi = part.pivot;
+      part.box = OrientedBox();
+      part.box.centre = part.pivot;
+      part.volume = 0.0f;
+      continue;
+    }
+    part.lo = part.hi = part.points[0];
+    for (const float3 &p : part.points) {
+      part.lo = math::min(part.lo, p);
+      part.hi = math::max(part.hi, p);
+    }
+    Vector<int> tri_ids(part.tris.size());
+    for (const int i : tri_ids.index_range()) {
+      tri_ids[i] = i;
+    }
+    part.box = from_mesh::fit_oriented_box(TriMeshRef{part.points, part.tris}, tri_ids);
+    /* Without faces (wire, lattice) or with degenerate ones the fit returns nothing: take the
+     * box of the object's bounds then. */
+    if (math::reduce_max(part.box.extent) <= 0.0f) {
+      const float3 size = part.hi - part.lo;
+      int order[3] = {0, 1, 2};
+      std::stable_sort(
+          order, order + 3, [&](const int a, const int b) { return size[a] > size[b]; });
+      part.box = OrientedBox();
+      part.box.centre = 0.5f * (part.lo + part.hi);
+      for (int i = 0; i < 3; i++) {
+        part.box.axis[i] = float3(0.0f);
+        part.box.axis[i][order[i]] = 1.0f;
+        part.box.extent[i] = size[order[i]];
+      }
+    }
+    const float3 sides = math::max(part.box.extent, float3(0.001f));
+    part.volume = sides.x * sides.y * sides.z;
+  }
+}
+
+Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joints)
+{
+  /* The distances build the surface trees lazily, nothing else of a part changes. */
+  MutableSpan<Part> parts(const_cast<Part *>(parts_in.data()), parts_in.size());
+  Plan plan;
+  Distances distance(parts);
+
+  Tree tree;
+  for (const int i : parts.index_range()) {
+    tree.nodes.append({i, parts[i].ancestor, true});
+    tree.node_of.append(i);
+  }
+  bool has_hierarchy = false;
+  for (const Part &part : parts) {
+    has_hierarchy |= part.ancestor >= 0;
+  }
+  plan.has_hierarchy = has_hierarchy;
+  plan.merged_empties = merge_empties(tree, parts);
+
+  int alive = 0;
+  for (const Node &node : tree.nodes) {
+    alive += node.alive;
+  }
+  const bool from_parts = hierarchy == Hierarchy::Parts ||
+                          (hierarchy == Hierarchy::Auto && !has_hierarchy && alive > 1);
+  plan.used = from_parts ? Hierarchy::Parts : Hierarchy::Objects;
+  if (from_parts) {
+    build_from_parts(tree, parts, distance);
+  }
+  else if (hierarchy == Hierarchy::Auto && has_hierarchy) {
+    /* BFA - a partly parented selection: what has no selected parent joins the nearest part
+     * instead of hanging on the root. Only the trunk hangs on the root. */
+    const Vector<Vector<int>> children = tree.children();
+    const int trunk = find_trunk(tree, parts);
+    Vector<int> in_tree, loose;
+    subtree(children, trunk, in_tree);
+    for (const int i : tree.nodes.index_range()) {
+      if (i != trunk && tree.nodes[i].alive && tree.nodes[i].parent < 0) {
+        loose.append(i);
+      }
+    }
+    plan.loose_attached = loose.size();
+    attach_nearest(tree, parts, distance, in_tree, loose);
+  }
+  plan.merged_empties += merge_empties(tree, parts);
+
+  /* Parents first, siblings by name. */
+  const Vector<Vector<int>> children = tree.children();
+  Vector<int> order;
+  for (const int i : tree.nodes.index_range()) {
+    if (tree.nodes[i].alive && tree.nodes[i].parent < 0) {
+      order.append(i);
+    }
+  }
+  for (int i = 0; i < order.size(); i++) {
+    order.extend(children[order[i]]);
+  }
+
+  Set<int> bad;
+  if (joints == Joints::Origins) {
+    bad = find_bad_origins(tree, parts);
+  }
+  Vector<float3> heads(tree.nodes.size(), float3(0.0f));
+  for (const int i : order) {
+    const Part &part = parts[tree.nodes[i].part];
+    const bool use_centre = joints == Joints::Centers || bad.contains(tree.nodes[i].part);
+    if (bad.contains(tree.nodes[i].part)) {
+      plan.bad_origins.append(tree.nodes[i].part);
+    }
+    if (!use_centre || !part.has_shape()) {
+      heads[i] = part.pivot;
+      continue;
+    }
+    const int parent = tree.nodes[i].parent;
+    Vector<float3> child_centres;
+    for (const int c : children[i]) {
+      child_centres.append(centre_of(parts[tree.nodes[c].part]));
+    }
+    heads[i] = centre_head(
+        part, parent >= 0 ? &parts[tree.nodes[parent].part] : nullptr, child_centres);
+  }
+
+  /* Bone names follow the order by name, not the tree order, so that a clash is numbered the same
+   * way for every hierarchy choice. */
+  Set<std::string> used = {"root"};
+  Vector<std::string> names(tree.nodes.size());
+  for (const int i : tree.nodes.index_range()) {
+    if (tree.nodes[i].alive) {
+      names[i] = unique_bone_name(parts[tree.nodes[i].part].name, used);
+    }
+  }
+
+  Vector<int> bone_of_node(tree.nodes.size(), -1);
+  for (const int i : order) {
+    const Part &part = parts[tree.nodes[i].part];
+    PlanBone bone;
+    bone.name = names[i];
+    bone.head = heads[i];
+    bone.tail = place_tail(tree, parts, children, heads, i);
+    if (math::distance(bone.head, bone.tail) < MIN_LENGTH) {
+      bone.tail = bone.head + float3(0.0f, 0.0f, MIN_LENGTH);
+    }
+    /* Roll from the object's own axes: the bone's Z looks to the object's front, else its top. */
+    const float3 direction = math::normalize(bone.tail - bone.head);
+    float3 front = -part.axes.y_axis();
+    if (math::length(front) < 1e-9f ||
+        std::abs(math::dot(math::normalize(front), direction)) > 0.85f)
+    {
+      front = part.axes.z_axis();
+    }
+    bone.roll = math::length(front) > 1e-9f ? math::normalize(front) : float3(0.0f);
+    /* Thickness of the two shorter sides, for the envelope and B-Bone display. */
+    const float thickness = part.has_shape() ? 0.25f * (part.box.extent.y + part.box.extent.z) :
+                                               0.01f;
+    bone.radius = std::clamp(thickness, 0.002f, 0.3f * math::distance(bone.head, bone.tail));
+    bone.parent = tree.nodes[i].parent >= 0 ? bone_of_node[tree.nodes[i].parent] : -1;
+    bone_of_node[i] = plan.bones.size();
+    plan.bones.append(bone);
+  }
+  for (const int node : tree.node_of) {
+    plan.bone_of_part.append(bone_of_node[node]);
+  }
+  return plan;
+}
+
+}  // namespace blender::ed::armature::from_selection
