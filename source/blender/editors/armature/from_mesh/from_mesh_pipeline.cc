@@ -1436,6 +1436,17 @@ static RigResult analyse_once(const AnalysisInput &in,
       b.group = bone_chain[i] == 0 ? BoneGroup::Main : BoneGroup::Limbs;
     }
   }
+  /* BFA - polish round 13 (#7373): only Low keeps very long bones. Before the Blob pass, which
+   * looks at the new joints too. */
+  if (opts.detail >= HAND_DEPTH_MEDIUM_FROM) {
+    PartsContext pc;
+    pc.positions = V;
+    pc.tris = mesh.tris;
+    pc.diagonal = diag;
+    pc.symmetric = symmetric;
+    pc.x0 = x0;
+    split_long_bones(pc, symmetric ? *bvh_f : bvh, all_bones, joints, opts.max_bones);
+  }
   /* BFA - polish round 13 (#7373): no joint of a Blob rig in the air, last, after every step that
    * moves joints (the leg ends go down to the sole, mirrored chains, loose pieces). A plate under
    * the shape Blob has its line from Limbs and Sheets and is meant too. */
