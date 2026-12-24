@@ -20,6 +20,7 @@
  *   main axis. A compact feature is a level of its own, a long one gets a chain along its middle,
  *   and one more for every further slender tip (fingers that touch at their roots, legs).
  * - The pieces are joined by the cheapest segments that stay inside.
+ * - A body that has only limbs to its sides gets a short bone of its own (#Builder::body_bone).
  *
  * Where the joints go along a chain is decided in from_mesh_chains.cc (at the narrowings).
  *
@@ -104,6 +105,9 @@ constexpr float JOIN_INSIDE = 0.9f;
 /** A protrusion is straight when its middle line stays this close to its long axis, in its largest
  * radii. */
 constexpr float STRAIGHT_OFF = 0.5f;
+/** BFA - review 20 (#7373): the bone of a round body that has only side limbs, in radii of the
+ * body. Below 1 the end stays inside the ball of the body. */
+constexpr float BODY_BONE = 0.9f;
 /** Change of `alpha` by a Variation number. */
 constexpr float ALPHA_VARIATION = 0.1f;
 
@@ -291,6 +295,8 @@ class Builder {
   Vector<int2> edges;
   /** A part of a core is a disc. */
   bool flat = false;
+  /** #body_bone added its node. */
+  bool has_body_bone = false;
   /** The cell of every node. */
   Vector<int64_t> node_cell;
 
@@ -732,6 +738,73 @@ class Builder {
     return float(inside) / float(samples + 1);
   }
 
+  /**
+   * BFA - review 20 (#7373): a round body is one point. When only limbs to the sides hang on it,
+   * the tree took one limb as the main line and the symmetry step put that one on the middle: two
+   * legs became one bone between them. Invariant: when a line has one node on the mirror plane,
+   * limbs on both sides of it and no limb along the middle (a jaw, a tail), it gets one more node
+   * on the plane, above that one and inside the body, so the main line is never one limb of a
+   * mirrored pair.
+   */
+  void body_bone(const float plane)
+  {
+    auto on_plane = [&](const int n) { return std::abs(nodes[n].x - plane) <= this->h(); };
+    int body = -1;
+    for (const int n : nodes.index_range()) {
+      if (on_plane(n)) {
+        if (body >= 0) {
+          return;
+        }
+        body = n;
+      }
+    }
+    if (body < 0) {
+      return;
+    }
+    /* Every limb at the body must leave the plane by more than its own radius somewhere, else the
+     * symmetry step takes it for a middle limb and the main line can follow it. */
+    bool left = false, right = false;
+    Vector<bool> seen(nodes.size(), false);
+    seen[body] = true;
+    for (const int2 &e : edges) {
+      if (e.x != body && e.y != body) {
+        continue;
+      }
+      Vector<int> limb = {e.x == body ? e.y : e.x};
+      if (seen[limb[0]]) {
+        continue;
+      }
+      seen[limb[0]] = true;
+      bool aside = false;
+      for (int read = 0; read < limb.size(); read++) {
+        const int n = limb[read];
+        const float x = nodes[n].x - plane;
+        if (std::abs(x) > radii[n]) {
+          aside = true;
+          left |= x > 0.0f;
+          right |= x < 0.0f;
+        }
+        for (const int2 &f : edges) {
+          const int other = f.x == n ? f.y : (f.y == n ? f.x : -1);
+          if (other >= 0 && !seen[other]) {
+            seen[other] = true;
+            limb.append(other);
+          }
+        }
+      }
+      if (!aside) {
+        return;
+      }
+    }
+    if (!left || !right) {
+      return;
+    }
+    const float3 top = nodes[body] + float3(0.0f, 0.0f, BODY_BONE * radii[body]);
+    const int node = this->add(top, 0.5f * radii[body], grid.index(grid.cell_at(top)));
+    edges.append(int2(body, node));
+    has_body_bone = true;
+  }
+
   /** Join the pieces: the cheapest inside segments first (short against their thickness), then the
    * nearest pairs for what is still apart. */
   void join()
@@ -911,6 +984,9 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
     return out;
   }
   builder.join();
+  if (settings.mirrored) {
+    builder.body_bone(settings.mirror_d);
+  }
 
   for (const float3 &p : builder.nodes) {
     const float3 q = settings.turn_angle != 0.0f ? turn(p, -settings.turn_angle) : p;
@@ -921,6 +997,9 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   out.info.append({"voxel_size", grid.h});
   if (builder.flat) {
     out.info.append({"flat_core", 1.0});
+  }
+  if (builder.has_body_bone) {
+    out.info.append({"body_bone", 1.0});
   }
   out.timing.append({"total", now_seconds() - t_start});
   return out;

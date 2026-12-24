@@ -1328,7 +1328,13 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     name_chains(ch, prefix, has_roles);
     total_chains += ch.size();
-    const bool stub = tree.children[root].size() >= 2;
+    /* BFA - review 20 (#7373): with a body bone the limbs can join the main line beside the root
+     * (ears of a head), the root keeps its bone to the ground then. */
+    bool body_bone = false;
+    for (const NamedValue &v : cc.line.info) {
+      body_bone |= std::string(v.name) == "body_bone";
+    }
+    const bool stub = tree.children[root].size() >= (body_bone ? 1 : 2);
     PieceBones pb = make_bones(
         ch,
         stub,
