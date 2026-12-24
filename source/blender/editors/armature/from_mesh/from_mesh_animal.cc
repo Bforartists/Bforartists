@@ -820,6 +820,13 @@ std::optional<AnimalHead> find_snout_head(const Body &body, const float front)
 /** \name Ears
  * \{ */
 
+struct PlacedEar {
+  float3 root, tip;
+  /** The joint between the two bones of an ear at Detail High, when it is inside the mesh. */
+  std::optional<float3> bend;
+  float radius = 0.0f;
+};
+
 struct Ear {
   float3 tip, root, middle;
   float length = 0.0f, width = 0.0f;
@@ -1085,6 +1092,100 @@ bool place_animal_head(const PartsContext &ctx,
       }
     }
   }
+  /* The ears, found before the bones they replace are chosen. */
+  Vector<PlacedEar> placed;
+  if (ctx.detail >= HAND_DEPTH_MEDIUM_FROM) {
+    const Vector<Ear> ears = find_ears(body, head, front);
+    for (const Ear &ear : ears.as_span().take_front(2)) {
+      /* The ear is only placed when it lies in the mesh on both sides. Its tip is on the surface
+       * and is pulled toward the middle first. */
+      const float3 mirror(-1.0f, 1.0f, 1.0f);
+      /* A point in the wall of this ear or of its twin whose mirror image is in the mesh too:
+       * the two sides of a thin ear are rarely the same to the last digit. */
+      auto inside_both = [&](const float3 &p) -> std::optional<float3> {
+        const float reach = 0.35f * R;
+        const std::optional<float3> here = into_wall(body, p, ear.tip - ear.root, reach);
+        const std::optional<float3> there = into_wall(
+            body, p * mirror, (ear.tip - ear.root) * mirror, reach);
+        Vector<float3> candidates;
+        if (here) {
+          candidates.append(*here);
+        }
+        if (there) {
+          candidates.append(*there * mirror);
+        }
+        if (here && there) {
+          candidates.append(math::midpoint(*here, *there * mirror));
+        }
+        /* And a hair beside them. */
+        const float hair = 0.002f * body.diagonal();
+        for (const float off : {0.0f, hair, -hair, 2.0f * hair, -2.0f * hair}) {
+          for (const int axis : IndexRange(3)) {
+            for (float3 c : candidates) {
+              c[axis] += off;
+              if (is_inside(body, c) && is_inside(body, c * mirror)) {
+                return c;
+              }
+            }
+            if (off == 0.0f) {
+              break;
+            }
+          }
+        }
+        return std::nullopt;
+      };
+      const std::optional<float3> root = inside_both(ear.root);
+      /* The farthest point from the root that is in both ears, on the way to the tip. A bone
+       * shorter than half the ear is not placed. */
+      std::optional<float3> pulled;
+      for (const float share : {0.12f, 0.2f, 0.3f, 0.4f, 0.5f, 0.65f, 0.8f, 1.0f, 1.2f, 1.4f}) {
+        if (!pulled) {
+          pulled = inside_both(share <= 1.0f ?
+                                   math::interpolate(ear.tip, ear.middle, share) :
+                                   math::interpolate(ear.middle, ear.root, share - 1.0f));
+          if (pulled && root && math::distance(*pulled, *root) < 0.5f * ear.length) {
+            pulled.reset();
+          }
+        }
+      }
+      if (!root || !pulled) {
+        continue;
+      }
+      placed.append({*root, *pulled, inside_both(ear.middle), 0.3f * ear.width});
+    }
+  }
+  /* A side chain of the body that lies in an ear is that ear: it goes. */
+  Vector<bool> in_ear(count, false);
+  for (const int k : IndexRange(count)) {
+    const BoneSpec &b = pb.bones[k];
+    if (drop[k] || pb.side[k] == 0 || role_of(k) == "leg" || base_name(b).starts_with("leg")) {
+      continue;
+    }
+    float3 middle = math::midpoint(b.head, b.tail) - shift;
+    middle.x = std::abs(middle.x);
+    for (const PlacedEar &ear : placed) {
+      float3 root = ear.root, tip = ear.tip;
+      root.x = std::abs(root.x);
+      tip.x = std::abs(tip.x);
+      float3 closest;
+      closest_to_line_segment_v3(closest, middle, root, tip);
+      in_ear[k] |= math::distance(middle, closest) <
+                   std::max(0.6f * R, 0.35f * math::distance(root, tip));
+    }
+  }
+  for (bool changed = true; changed;) {
+    changed = false;
+    for (const int k : IndexRange(count)) {
+      const int up = pb.bones[k].parent;
+      if (!drop[k] && !in_ear[k] && up >= 0 && in_ear[up]) {
+        in_ear[up] = false;
+        changed = true;
+      }
+    }
+  }
+  for (const int k : IndexRange(count)) {
+    drop[k] |= in_ear[k];
+  }
   /* The spine bone the neck starts from: the one that ends nearest to the joint. */
   int spine_end = -1;
   float nearest = std::numeric_limits<float>::max();
@@ -1225,86 +1326,27 @@ bool place_animal_head(const PartsContext &ctx,
                                float3(
                                    0.0f, 0.0f, math::distance(head.jaw->head, head.mouth_corner));
     }
-    const Vector<Ear> ears = find_ears(body, head, front);
-    int pair = 0;
-    for (const Ear &ear : ears.as_span().take_front(2)) {
-      /* The ear is only placed when it lies in the mesh on both sides. Its tip is on the surface
-       * and is pulled toward the middle first. */
-      const float3 mirror(-1.0f, 1.0f, 1.0f);
-      /* A point in the wall of this ear or of its twin whose mirror image is in the mesh too:
-       * the two sides of a thin ear are rarely the same to the last digit. */
-      auto inside_both = [&](const float3 &p) -> std::optional<float3> {
-        const float reach = 0.35f * R;
-        const std::optional<float3> here = into_wall(body, p, ear.tip - ear.root, reach);
-        const std::optional<float3> there = into_wall(
-            body, p * mirror, (ear.tip - ear.root) * mirror, reach);
-        Vector<float3> candidates;
-        if (here) {
-          candidates.append(*here);
-        }
-        if (there) {
-          candidates.append(*there * mirror);
-        }
-        if (here && there) {
-          candidates.append(math::midpoint(*here, *there * mirror));
-        }
-        /* And a hair beside them. */
-        const float hair = 0.002f * body.diagonal();
-        for (const float off : {0.0f, hair, -hair, 2.0f * hair, -2.0f * hair}) {
-          for (const int axis : IndexRange(3)) {
-            for (float3 c : candidates) {
-              c[axis] += off;
-              if (is_inside(body, c) && is_inside(body, c * mirror)) {
-                return c;
-              }
-            }
-            if (off == 0.0f) {
-              break;
-            }
-          }
-        }
-        return std::nullopt;
-      };
-      const std::optional<float3> root = inside_both(ear.root);
-      /* The farthest point from the root that is in both ears, on the way to the tip. A bone
-       * shorter than half the ear is not placed. */
-      std::optional<float3> pulled;
-      for (const float share : {0.12f, 0.2f, 0.3f, 0.4f, 0.5f, 0.65f, 0.8f, 1.0f, 1.2f, 1.4f}) {
-        if (!pulled) {
-          pulled = inside_both(share <= 1.0f ?
-                                   math::interpolate(ear.tip, ear.middle, share) :
-                                   math::interpolate(ear.middle, ear.root, share - 1.0f));
-          if (pulled && root && math::distance(*pulled, *root) < 0.5f * ear.length) {
-            pulled.reset();
-          }
-        }
-      }
-      if (!root || !pulled) {
-        continue;
-      }
-      const float3 tip = *pulled;
-      const std::string name = pair == 0 ? "ear" : "ear.B";
-      const std::optional<float3> bend = inside_both(ear.middle);
-      const bool two = ctx.detail >= HAND_DEPTH_HIGH_FROM && bend.has_value();
+    for (const int i : placed.index_range()) {
+      const PlacedEar &ear = placed[i];
+      const std::string name = i == 0 ? "ear" : "ear.B";
+      const bool two = ctx.detail >= HAND_DEPTH_HIGH_FROM && ear.bend.has_value();
       for (const char side : {'L', 'R'}) {
-        const float3 flip = side == 'L' ? float3(1.0f) : mirror;
-        const Segment whole = {*root * flip, tip * flip, 0.3f * ear.width};
+        const float3 flip = side == 'L' ? float3(1.0f) : float3(-1.0f, 1.0f, 1.0f);
+        const Segment whole = {ear.root * flip, ear.tip * flip, ear.radius};
         const std::string suffix = std::string(".") + side;
         if (!two) {
           child(name + suffix, whole, side);
           continue;
         }
-        const int lower = child(
-            name + ".01" + suffix, {whole.head, *bend * flip, whole.radius}, side);
-        BoneSpec upper = bone(
-            name + ".02" + suffix, *bend * flip + shift, whole.tip + shift, whole.radius);
+        const float3 bend = *ear.bend * flip;
+        const int lower = child(name + ".01" + suffix, {whole.head, bend, whole.radius}, side);
+        BoneSpec upper = bone(name + ".02" + suffix, bend + shift, whole.tip + shift, whole.radius);
         upper.parent = lower;
         upper.connect = true;
         upper.joint_head = out.bones[lower].joint_tail;
         upper.joint_tail = new_joint();
         append(std::move(upper), side, 0);
       }
-      pair++;
     }
   }
   report.append(std::move(recognized));
