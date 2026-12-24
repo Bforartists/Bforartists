@@ -23,8 +23,9 @@
  * step. All other weights stay, but for the smallest one when a
  * vertex would get more than #MAX_INFLUENCES bones.
  *
- * Measured on 19 heads (mean jaw weight above / below the mouth line): Smooth 15/67 before, 0/86
- * after; Automatic 40/91 before, 0/97 after.
+ * Measured on 10 heads (mean jaw weight above / below the mouth line, in percent): Smooth 15/67
+ * before, 0/75 after; Automatic 40/91 before, 0/76 after. Below the line it is less than all on
+ * purpose, the cheeks and the throat are where the skin stretches.
  *
  * Limits: the lips of a closed mouth are one skin and stretch when the jaw opens (the tool never
  * changes the mesh).

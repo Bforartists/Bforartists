@@ -12,23 +12,24 @@
  *
  * How it works, all from the geometry (study 10, `port/study10` of the development tree):
  * - Which end is the head? Votes, each limited to +-1: the higher end of the body, the end with
- * the denser mesh, the end without a thin tail, mirrored round eyes (counted twice), small raised
+ *   the denser mesh, the end without a thin tail, mirrored round eyes (counted twice), small raised
  *   shells.
  * - Walk from the nose tip back through the head, one cross section after the other. The head
- * joint is where the section has peaked and then shrunk to a neck.
+ *   joint is where the section has peaked and then shrunk to a neck.
  * - A snout head has its tip below the joint and reaches well forward of it. With an open mouth
- * (two outlines on several sections) jaw and snout run through the lower and upper outline.
+ *   (two outlines on several sections) jaw and snout run through the lower and upper outline.
  * - The ears are followed from their tips inward until the outline runs into the head.
  *
  * The gate is strict on purpose: a mirrored body on at least two pairs of legs, no shoulders, a
  * neck found behind the head, a snout, and votes of at least #SCORE_MIN. On the test set it takes
- * 11 of 17 four-legged animals, a frog and a giraffe and none of the 51 other shapes. A shape that
- * does not pass keeps the rig it had. Animals whose tail is at the head end of the votes, birds,
+ * 11 of 17 four-legged animals, a frog and a giraffe and none of the shapes that have no animal
+ * head. A shape that does not pass keeps the rig it had. Animals whose tail is at the head end of the votes, birds,
  * fish and insects stay as they are.
  *
  * Invariants: every joint placed here lies inside the mesh (the joint of a thin ear can lie up to
- * #EAR_MISS beside the wall of its twin when the two ears are not exact mirror images), the jaw points forward and down, the
- * result is the same for both facings and does not depend on the thread count.
+ * #EAR_MISS beside the wall of its twin when the two ears are not exact mirror images), the jaw
+ * points forward and down, the result is the same for both facings and does not depend on the
+ * thread count.
  */
 
 #include <algorithm>
@@ -873,11 +874,12 @@ struct Ear {
 };
 
 /** Follow a part of the head from its tip inward, toward `target`, until the outline runs into the
- * head. */
+ * head. `side` is the side of the head, 1 at +X or -1. */
 std::optional<Ear> ear_from(const Body &body,
                             const float3 &tip,
                             const float3 &target,
-                            const float head_radius)
+                            const float head_radius,
+                            const float side)
 {
   float3 direction = math::normalize(target - tip);
   const float step = 0.05f * head_radius;
@@ -905,7 +907,7 @@ std::optional<Ear> ear_from(const Body &body,
         hi = math::max(hi, c);
         const float3 q = section.point + section.axis_u * c.x + section.axis_v * c.y;
         closest = std::min(closest, math::distance(q, p));
-        low = std::min(low, q.x);
+        low = std::min(low, side * q.x);
       }
       if (closest < near && (best < 0 || math::distance(lo, hi) > width)) {
         best = k;
@@ -953,8 +955,9 @@ std::optional<Ear> ear_from(const Body &body,
   return ear;
 }
 
-/** The parts of the head that stick out up or sideways, on the +X side, longest first. */
-Vector<Ear> find_ears(const Body &body, const AnimalHead &head, const float front)
+/** The parts of the head that stick out up or sideways, on the +X side (`sign` 1) or on the other
+ * one (-1), longest first. They are given back as ears of the +X side. */
+Vector<Ear> find_ears(const Body &body, const AnimalHead &head, const float front, const float sign)
 {
   const float R = head.radius;
   float3 ahead(0.0f, head.up.z, -head.up.y);
@@ -965,7 +968,7 @@ Vector<Ear> find_ears(const Body &body, const AnimalHead &head, const float fron
   for (const float3 &p : body.samples) {
     const float3 off = p - head.joint;
     const float along = math::dot(off, ahead);
-    if (p.x > 0.25f * R && along > -1.1f * R && along < 1.1f * R && math::length(off) < 6.0f * R &&
+    if (sign * p.x > 0.25f * R && along > -1.1f * R && along < 1.1f * R && math::length(off) < 6.0f * R &&
         math::dot(off, head.up) > -0.5f * R)
     {
       around.append(p);
@@ -976,7 +979,7 @@ Vector<Ear> find_ears(const Body &body, const AnimalHead &head, const float fron
     return out;
   }
   Vector<float3> tips;
-  const float3 side(1.0f, 0.0f, 0.0f);
+  const float3 side(sign, 0.0f, 0.0f);
   for (const float3 &way :
        {head.up + side * 0.25f, side + head.up * 0.15f, head.up * 0.7f + side * 0.7f})
   {
@@ -993,7 +996,7 @@ Vector<Ear> find_ears(const Body &body, const AnimalHead &head, const float fron
       continue;
     }
     const std::optional<Ear> ear = ear_from(
-        body, *tip, head.joint + side * (0.35f * R) + head.up * (0.3f * R), R);
+        body, *tip, head.joint + side * (0.35f * R) + head.up * (0.3f * R), R, sign);
     if (!ear) {
       continue;
     }
@@ -1020,6 +1023,12 @@ Vector<Ear> find_ears(const Body &body, const AnimalHead &head, const float fron
     {
       kept.append(ear);
     }
+  }
+  const float3 mirror(sign, 1.0f, 1.0f);
+  for (Ear &ear : kept) {
+    ear.tip *= mirror;
+    ear.root *= mirror;
+    ear.middle *= mirror;
   }
   return kept;
 }
@@ -1175,12 +1184,22 @@ bool place_animal_head(const PartsContext &ctx,
   /* The ears, found before the bones they replace are chosen. */
   Vector<PlacedEar> placed;
   if (ctx.detail >= HAND_DEPTH_MEDIUM_FROM) {
-    Vector<Ear> ears = find_ears(body, head, front);
+    /* The two ears of a mesh are never the same to the last digit: when the one at +X gives nothing
+     * the other one is tried, so that a mirrored mesh gets its ears too. */
+    Vector<Ear> ears = find_ears(body, head, front, 1.0f);
+    const int first_side = std::min<int>(ears.size(), 2);
+    ears.resize(first_side);
+    ears.extend(find_ears(body, head, front, -1.0f).as_span().take_front(2));
     if (ears.is_empty()) {
       /* A pair of side limbs that stands up on the head is a pair of ears too. */
       ears = ears_from_limbs();
+      ears.resize(std::min<int>(ears.size(), 2));
     }
-    for (const Ear &ear : ears.as_span().take_front(2)) {
+    for (const int e : ears.index_range()) {
+      if (e == first_side && !placed.is_empty()) {
+        break;
+      }
+      const Ear &ear = ears[e];
       /* The ear is only placed when it lies in the mesh on both sides. Its tip is on the surface
        * and is pulled toward the middle first. */
       const float3 mirror(-1.0f, 1.0f, 1.0f);
