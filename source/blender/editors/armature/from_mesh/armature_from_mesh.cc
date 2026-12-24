@@ -111,6 +111,8 @@
 #include "from_mesh.hh"
 #include "from_mesh_intern.hh"
 #include "from_mesh_parent.hh"
+/* BFA - the shared Remove also takes away rigs of Armature from Selection (#7381). */
+#include "../from_selection/from_selection.hh"
 #include "from_mesh_rig.hh"
 
 namespace blender {
@@ -142,6 +144,10 @@ constexpr const char *PROP_PARENT = "bfa_rig_parent";
 constexpr const char *PROP_PARENT_INTS = "bfa_rig_parent_ints";
 constexpr const char *PROP_PARENT_BONE = "bfa_rig_parent_bone";
 constexpr const char *PROP_PARENT_MATRIX = "bfa_rig_parent_matrix";
+/* BFA - the names above as one set: the helpers below also serve Armature from Selection
+ * (#7381), which stores its old parents under its own names. */
+constexpr ParentKeys MESH_PARENT_KEYS = {
+    PROP_PARENTED, PROP_PARENT, PROP_PARENT_INTS, PROP_PARENT_BONE, PROP_PARENT_MATRIX};
 /** Left-overs: see the block "Left-overs" below. */
 constexpr const char *PROP_GROUPS = "bfa_rig_groups";
 constexpr const char *PROP_MODIFIER = "bfa_rig_modifier";
@@ -294,7 +300,7 @@ static ParentRecord read_parent(Depsgraph *depsgraph, Scene *scene, Object *ob)
 }
 
 /** Set the parent fields of \a ob from a record (no matrix is computed). */
-static void apply_parent_fields(Object &ob, const ParentRecord &rec)
+static void apply_record(Object &ob, const ParentRecord &rec)
 {
   ob.parent = rec.parent;
   ob.partype = eObject_Partype(rec.partype);
@@ -349,39 +355,43 @@ static void set_property(IDProperty *group,
 }
 
 /** Remember the old parent on the mesh object (see #PROP_PARENTED). */
-static void write_parent_props(Object &ob, const ParentRecord &rec)
+static void write_parent_props(Object &ob,
+                               const ParentRecord &rec,
+                               const ParentKeys &keys = MESH_PARENT_KEYS)
 {
   IDProperty *group = IDP_EnsureProperties(&ob.id);
-  set_property(group, bke::idprop::create(PROP_PARENTED, 1));
+  set_property(group, bke::idprop::create(keys.parented, 1));
   if (rec.parent != nullptr) {
-    set_property(group, bke::idprop::create(PROP_PARENT, &rec.parent->id));
+    set_property(group, bke::idprop::create(keys.parent, &rec.parent->id));
   }
-  else if (IDProperty *old = IDP_GetPropertyFromGroup(group, PROP_PARENT)) {
+  else if (IDProperty *old = IDP_GetPropertyFromGroup(group, keys.parent)) {
     IDP_FreeFromGroup(group, old);
   }
   const int ints[4] = {rec.partype, rec.par[0], rec.par[1], rec.par[2]};
-  set_property(group, bke::idprop::create(PROP_PARENT_INTS, Span<int32_t>(ints, 4)));
-  set_property(group, bke::idprop::create(PROP_PARENT_BONE, rec.bone));
+  set_property(group, bke::idprop::create(keys.ints, Span<int32_t>(ints, 4)));
+  set_property(group, bke::idprop::create(keys.bone, rec.bone));
   float matrix[17];
   memcpy(matrix, rec.parentinv, sizeof(float) * 16);
   matrix[16] = rec.tail_factor;
-  set_property(group, bke::idprop::create(PROP_PARENT_MATRIX, Span<float>(matrix, 17)));
+  set_property(group, bke::idprop::create(keys.matrix, Span<float>(matrix, 17)));
 }
 
 /** The stored parent of a mesh object; false when the run did not write one (older rigs). */
-static bool read_parent_props(const Object &ob, ParentRecord &r_rec)
+static bool read_parent_props(const Object &ob,
+                              ParentRecord &r_rec,
+                              const ParentKeys &keys = MESH_PARENT_KEYS)
 {
   const IDProperty *group = ob.id.properties;
-  if (group == nullptr || IDP_GetPropertyFromGroup(group, PROP_PARENTED) == nullptr) {
+  if (group == nullptr || IDP_GetPropertyFromGroup(group, keys.parented) == nullptr) {
     return false;
   }
-  const IDProperty *parent = IDP_GetPropertyFromGroup(group, PROP_PARENT);
+  const IDProperty *parent = IDP_GetPropertyFromGroup(group, keys.parent);
   if (parent != nullptr && parent->type == IDP_ID) {
     ID *id = IDP_ID_get(parent);
     r_rec.parent = (id != nullptr && GS(id->name) == ID_OB) ? reinterpret_cast<Object *>(id) :
                                                               nullptr;
   }
-  const IDProperty *ints = IDP_GetPropertyFromGroup(group, PROP_PARENT_INTS);
+  const IDProperty *ints = IDP_GetPropertyFromGroup(group, keys.ints);
   if (ints != nullptr && ints->type == IDP_ARRAY && ints->subtype == IDP_INT && ints->len == 4) {
     const int *values = static_cast<const int *>(ints->data.pointer);
     r_rec.partype = values[0];
@@ -389,11 +399,11 @@ static bool read_parent_props(const Object &ob, ParentRecord &r_rec)
       r_rec.par[k] = values[k + 1];
     }
   }
-  const IDProperty *bone = IDP_GetPropertyFromGroup(group, PROP_PARENT_BONE);
+  const IDProperty *bone = IDP_GetPropertyFromGroup(group, keys.bone);
   if (bone != nullptr && bone->type == IDP_STRING) {
     STRNCPY(r_rec.bone, IDP_string_get(bone));
   }
-  const IDProperty *matrix = IDP_GetPropertyFromGroup(group, PROP_PARENT_MATRIX);
+  const IDProperty *matrix = IDP_GetPropertyFromGroup(group, keys.matrix);
   if (matrix != nullptr && matrix->type == IDP_ARRAY && matrix->subtype == IDP_FLOAT &&
       matrix->len == 17)
   {
@@ -404,15 +414,13 @@ static bool read_parent_props(const Object &ob, ParentRecord &r_rec)
   return true;
 }
 
-static void remove_parent_props(Object &ob)
+static void remove_parent_props(Object &ob, const ParentKeys &keys = MESH_PARENT_KEYS)
 {
   IDProperty *group = ob.id.properties;
   if (group == nullptr) {
     return;
   }
-  for (const char *name :
-       {PROP_PARENTED, PROP_PARENT, PROP_PARENT_INTS, PROP_PARENT_BONE, PROP_PARENT_MATRIX})
-  {
+  for (const char *name : {keys.parented, keys.parent, keys.ints, keys.bone, keys.matrix}) {
     if (IDProperty *prop = IDP_GetPropertyFromGroup(group, name)) {
       IDP_FreeFromGroup(group, prop);
     }
@@ -429,7 +437,7 @@ static void remove_parent_props(Object &ob)
  */
 static float4x4 adopt_parent(Object &armature, const float4x4 &world, const ParentRecord &ref)
 {
-  apply_parent_fields(armature, ref);
+  apply_record(armature, ref);
   if (armature.partype == PARSKEL) {
     /* A rig cannot deform like a mesh does; the matrices of the two types are the same. */
     armature.partype = PAROBJECT;
@@ -526,7 +534,7 @@ static bool restore_parent(Depsgraph *depsgraph, Scene *scene, Object *ob, const
   const float4x4 basis = local_matrix(*ob);
   const float4x4 world = BKE_object_calc_parent(depsgraph, scene, ob) * float4x4(ob->parentinv) *
                          basis;
-  apply_parent_fields(*ob, old);
+  apply_record(*ob, old);
   float4x4 old_parent_matrix = float4x4::identity();
   if (ob->parent != nullptr) {
     old_parent_matrix = BKE_object_calc_parent(depsgraph, scene, ob);
@@ -566,7 +574,7 @@ static void restore_parent_without_rig(Depsgraph *depsgraph,
   old.parent = usable_old_parent(scene, ob, old.parent);
   /* Without a parent the inverse does not count, so the stored one (the one the mesh had before
    * the run, not the one the deleted rig left) comes back without moving anything. */
-  apply_parent_fields(*ob, old);
+  apply_record(*ob, old);
   if (!keep_world || ob->parent == nullptr) {
     return;
   }
@@ -577,7 +585,7 @@ static void restore_parent_without_rig(Depsgraph *depsgraph,
   }
   else {
     /* A parent that cannot be inverted (zero scale) cannot hold the mesh where it is. */
-    apply_parent_fields(*ob, ParentRecord());
+    apply_record(*ob, ParentRecord());
   }
 }
 
@@ -1169,7 +1177,7 @@ static void undo_parenting(Main *bmain,
   if (mesh_ob->parent == armature) {
     /* BFA - the old parent, type, bone and inverse come back as they were; the local transform
      * values were never touched, so the mesh is where it was. */
-    apply_parent_fields(*mesh_ob, old);
+    apply_record(*mesh_ob, old);
     DEG_id_tag_update(&mesh_ob->id, ID_RECALC_TRANSFORM);
   }
 }
@@ -3438,8 +3446,11 @@ static bool remove_poll(bContext *C)
       return true;
     }
   }
-  CTX_wm_operator_poll_msg_set(C,
-                               TIP_("No armature from Armature from Mesh on the selected meshes"));
+  /* BFA - one Remove for both tools (#7381). */
+  if (ed::armature::from_selection::can_remove(C)) {
+    return true;
+  }
+  CTX_wm_operator_poll_msg_set(C, TIP_("No generated armature on the selected objects"));
   return false;
 }
 
@@ -3458,6 +3469,9 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   Vector<Object *> armatures_touched;
   Vector<Object *> cleaned;
   Object *was_active = nullptr;
+  /* BFA - one Remove for both tools (#7381): rigs of Armature from Selection first. */
+  const int restored = ed::armature::from_selection::remove_selected(C, op->reports);
+  depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   for (Object *ob : remove_targets(C)) {
     const bool active_flag = ob->id.properties != nullptr &&
                              IDP_GetPropertyFromGroup(ob->id.properties, PROP_ACTIVE) != nullptr;
@@ -3469,9 +3483,10 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
     }
   }
   if (cleaned.is_empty()) {
-    BKE_report(op->reports,
-               RPT_WARNING,
-               RPT_("No armature from Armature from Mesh on the selected meshes"));
+    if (restored > 0) {
+      return OPERATOR_FINISHED;
+    }
+    BKE_report(op->reports, RPT_WARNING, RPT_("No generated armature on the selected objects"));
     return OPERATOR_CANCELLED;
   }
   delete_unused_rigs(bmain, scene, op->reports, armatures_touched);
@@ -3499,6 +3514,94 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
 /** \} */
 
 }  // namespace
+
+/* BFA - shared with Armature from Selection (#7381), see from_mesh_parent.hh. */
+namespace ed::armature::from_mesh {
+
+ParentRecord record_parent(Depsgraph *depsgraph, Scene *scene, Object *ob)
+{
+  return read_parent(depsgraph, scene, ob);
+}
+bool same_parent_record(const ParentRecord &a, const ParentRecord &b)
+{
+  return same_parent(a, b);
+}
+void apply_parent_fields(Object &ob, const ParentRecord &rec)
+{
+  apply_record(ob, rec);
+}
+void write_parent_record(Object &ob, const ParentRecord &rec, const ParentKeys &keys)
+{
+  write_parent_props(ob, rec, keys);
+}
+bool read_parent_record(const Object &ob, ParentRecord &r_rec, const ParentKeys &keys)
+{
+  return read_parent_props(ob, r_rec, keys);
+}
+void remove_parent_record(Object &ob, const ParentKeys &keys)
+{
+  remove_parent_props(ob, keys);
+}
+Object *usable_parent(Scene *scene, const Object *ob, Object *parent)
+{
+  return usable_old_parent(scene, ob, parent);
+}
+float4x4 adopt_rig_parent(Object &armature, const float4x4 &world, const ParentRecord &ref)
+{
+  return adopt_parent(armature, world, ref);
+}
+void set_object_parent(Object &ob,
+                       Object &armature,
+                       const float4x4 &armature_world,
+                       const ParentRecord &old)
+{
+  set_mesh_parent(ob, armature, armature_world, old);
+}
+Collection *rig_collection(Main *bmain, Scene *scene, ViewLayer *view_layer, const Object *ob)
+{
+  return collection_for_rig(bmain, scene, view_layer, ob);
+}
+bool has_mesh_rig(const Object &ob)
+{
+  return rig_to_remove_of(&ob) != nullptr;
+}
+void delete_rigs_if_unused(Main *bmain,
+                           Scene *scene,
+                           ReportList *reports,
+                           Span<Object *> armatures)
+{
+  delete_unused_rigs(bmain, scene, reports, armatures);
+}
+
+/* BFA - the items of the armature's own Display As (Viewport Display panel), with the same
+ * names and descriptions so that the existing translations apply. The armature's list is a
+ * static array inside rna_armature.cc and not exported; Armature Defined is left out (it is
+ * only for single bones). Armature from Selection (#7381) offers the same choice. */
+const EnumPropertyItem rig_display_items[] = {
+    {ARM_DRAW_TYPE_OCTA,
+     "OCTAHEDRAL",
+     0,
+     "Octahedral",
+     "Display bones as octahedral shape (default)"},
+    {ARM_DRAW_TYPE_STICK, "STICK", 0, "Stick", "Display bones as simple 2D lines with dots"},
+    {ARM_DRAW_TYPE_B_BONE,
+     "BBONE",
+     0,
+     "B-Bone",
+     "Display bones as boxes, showing subdivision and B-Splines"},
+    {ARM_DRAW_TYPE_ENVELOPE,
+     "ENVELOPE",
+     0,
+     "Envelope",
+     "Display bones as extruded spheres, showing deformation influence volume"},
+    {ARM_DRAW_TYPE_WIRE,
+     "WIRE",
+     0,
+     "Wire",
+     "Display bones as thin wires, showing subdivision and B-Splines"},
+};
+
+}  // namespace ed::armature::from_mesh
 
 void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
 {
@@ -3613,33 +3716,6 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "Armature modifier. An object that needs more than one bone gets Rigid weights"},
       {int(WeightMode::None), "NONE", ICON_X, "None", "No weights: only the armature"},
   };
-  /* BFA - the items of the armature's own Display As (Viewport Display panel), with the same
-   * names and descriptions so that the existing translations apply. The armature's list is a
-   * static array inside rna_armature.cc and not exported; Armature Defined is left out (it is
-   * only for single bones). */
-  static const EnumPropertyItem display_items[] = {
-      {ARM_DRAW_TYPE_OCTA,
-       "OCTAHEDRAL",
-       0,
-       "Octahedral",
-       "Display bones as octahedral shape (default)"},
-      {ARM_DRAW_TYPE_STICK, "STICK", 0, "Stick", "Display bones as simple 2D lines with dots"},
-      {ARM_DRAW_TYPE_B_BONE,
-       "BBONE",
-       0,
-       "B-Bone",
-       "Display bones as boxes, showing subdivision and B-Splines"},
-      {ARM_DRAW_TYPE_ENVELOPE,
-       "ENVELOPE",
-       0,
-       "Envelope",
-       "Display bones as extruded spheres, showing deformation influence volume"},
-      {ARM_DRAW_TYPE_WIRE,
-       "WIRE",
-       0,
-       "Wire",
-       "Display bones as thin wires, showing subdivision and B-Splines"},
-  };
   static const EnumPropertyItem preset_items[] = {
       {int(DetailPreset::Low),
        "LOW",
@@ -3739,7 +3815,7 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
           "How the bones of the new armature are drawn in the viewport, the same choice as the "
           "armature's Display As. The bones are the same in every mode. The choice is "
           "remembered for the next builds, so a set of pieces can be built in the same look")
-      .items(display_items)
+      .items(rig_display_items)
       .default_value(int(ARM_DRAW_TYPE_OCTA));
   srna.add_int("variation")
       .label("Variation")
@@ -3760,11 +3836,13 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
 
 void OBJECT_OT_armature_from_mesh_remove(wmOperatorType *ot)
 {
-  ot->name = "Remove Armature from Mesh";
+  /* BFA - one Remove for Armature from Mesh and Armature from Selection (#7381). */
+  ot->name = "Remove Generated Armature";
   ot->idname = "OBJECT_OT_armature_from_mesh_remove";
   ot->description =
-      "Take away the armature that Armature from Mesh made for the selected meshes: armature, "
-      "modifier and the vertex groups named after its bones";
+      "Take away the armature that Armature from Mesh or Armature from Selection made for the "
+      "selected objects: armature, modifiers and vertex groups of the tool, and the old parents "
+      "come back";
 
   ot->exec = armature_from_mesh_remove_exec;
   ot->poll = remove_poll;
