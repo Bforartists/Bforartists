@@ -4373,13 +4373,16 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .description("How the other selected objects follow the active mesh")
       .items(follow_items)
       .default_value(int(FollowMode::Auto));
+  /* BFA - skip_save: off again at every new run. Left on after a machine, it made one stiff bone
+   * of the sweater and both arms of the next character, also where the panel does not show it. */
   srna.add_bool("group_small_parts")
       .label("Group Small Parts")
       .description(
           "Count tiny loose parts such as screws, spokes and bolts as one with the larger part "
           "they sit on, so that a detailed model gets one bone per real part. The mesh is not "
           "changed")
-      .default_value(false);
+      .default_value(false)
+      .skip_save();
   /* BFA - what the last run was, for the redo panel: which options it shows. */
   for (const char *name : {"has_followers", "used_pieces", "many_parts", "lone_hand"}) {
     srna.add_bool(name).default_value(false).hidden().skip_save();
