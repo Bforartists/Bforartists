@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <map>
 
 #include "BLI_array.hh"
 #include "BLI_disjoint_set.hh"
@@ -56,6 +57,22 @@ constexpr float WAIST = 1.25f;
 constexpr float BOX_FULL = 0.93f;
 /** The smaller side of a cut has at least this share of the solid. */
 constexpr float SMALL = 0.008f;
+/* Own values, not the study's: a stub at least one width long (the ears of a dog, 0.3 %) may be
+ * smaller, else its planes cut the head instead; a limb this many widths long may get thinner
+ * toward its end (a T-pose arm with a slim forearm and a flat hand measures 1.32). */
+constexpr float STUB_REACH = 1.0f;
+constexpr float SMALL_STUB = 0.002f;
+constexpr float TAPER_REACH = 2.5f;
+constexpr float WAIST_TAPER = 2.0f;
+/** A side with more than this share of a middle part is one of its halves. */
+constexpr float HALF = 0.3f;
+/** Cuts up to this many times as large as the smallest one compete with it. */
+constexpr float SAME_AREA = 1.05f;
+/** On a second part a cut has to bring the room of the boxes down to this share. */
+constexpr float CLEANER = 0.85f;
+constexpr float TRIMMED = 0.93f; /* The same for a stub cut off an arm that has a hand. */
+/** A flat plate that is cut off is at least this many voxels thick. */
+constexpr float PLATE_VOXELS = 0.6f;
 /** Planes with normals this alike (cosine, 10 degrees) and ... */
 constexpr float SAME_PLANE_COS = 0.985f;
 /** ... an offset below this many voxels are one plane. */
@@ -66,6 +83,10 @@ constexpr float FLAT_SHELL = 0.5f;
  * counts as a middle part. Own values: the study cut both halves on their own. */
 constexpr float MIRRORED_SOLID = 0.98f;
 constexpr float MIDDLE_PART = 0.25f;
+/* Two parts that fill one box this much and touch over this share of their cross sections are one
+ * box (#join_split_boxes). Own values: whole blocks of the scripted figures measure 0.99. */
+constexpr float ONE_BOX_FILL = 0.97f;
+constexpr float ONE_BOX_CONTACT = 0.9f;
 /**
  * Above these the mesh is not a blocky model: the study's slowest unit that passed the quick test
  * was a tree of 960 loose leaves (10 s). #MAX_BLOCK_SHELLS is the #MAX_SHELLS of the assembly
@@ -593,8 +614,74 @@ int most_common(Vector<int> values)
 }
 
 /**
+ * Two parts that together are one box again are one part. The plane of a small block runs on
+ * through its neighbor (the front of a shin through the shoe below it) and can cut that one first,
+ * before the small block itself is cut off. Own rule. The contact has to cover the cross section
+ * of both parts, so blocks held together by a thin piece stay apart.
+ */
+void join_split_boxes(const Solid &solid, Span<float3> directions, const float h, Array<int> &part)
+{
+  const int n = solid.cells.size();
+  int labels = 0;
+  for (const int p : part) {
+    labels = std::max(labels, p + 1);
+  }
+  Vector<Vector<int>> members(labels);
+  for (const int i : IndexRange(n)) {
+    members[part[i]].append(i);
+  }
+  for (bool changed = true; changed;) {
+    changed = false;
+    /* Voxel faces between every two parts, per axis (ordered: the result must not vary). */
+    std::map<std::pair<int, int>, int3> faces;
+    for (const int i : IndexRange(n)) {
+      for (int d = 0; d < 3; d++) {
+        const int j = solid.up[i][d];
+        if (j >= 0 && part[i] != part[j]) {
+          const std::pair<int, int> key(std::min(part[i], part[j]), std::max(part[i], part[j]));
+          faces.try_emplace(key, int3(0)).first->second[d]++;
+        }
+      }
+    }
+    for (const auto &[key, count] : faces) {
+      const auto [a, b] = key;
+      const int d = count.x >= count.y && count.x >= count.z ? 0 : (count.y >= count.z ? 1 : 2);
+      bool covers = true;
+      for (const int p : {a, b}) {
+        float lo = std::numeric_limits<float>::max(), hi = -lo;
+        for (const int i : members[p]) {
+          lo = std::min(lo, solid.centre[i][d]);
+          hi = std::max(hi, solid.centre[i][d]);
+        }
+        const float section = float(members[p].size()) / ((hi - lo) / h + 1.0f);
+        covers = covers && float(count[d]) >= ONE_BOX_CONTACT * section;
+      }
+      if (!covers) {
+        continue;
+      }
+      Vector<int> both = members[a];
+      both.extend(members[b]);
+      for (const int i : members[b]) {
+        part[i] = a;
+      }
+      const OrientedBox box = box_of(solid, both, directions, h, part, a);
+      if (float(both.size()) * h * h * h < ONE_BOX_FILL * box.volume()) {
+        for (const int i : members[b]) {
+          part[i] = b;
+        }
+        continue;
+      }
+      std::sort(both.begin(), both.end());
+      members[a] = std::move(both);
+      members[b].clear();
+      changed = true;
+      break;
+    }
+  }
+}
+
+/**
  * Split one solid into parts at its inward edges. Returns the part label of every voxel.
- * \a total is the number of voxels of the solid.
  */
 bool split_solid(const Grid &grid,
                  const Solid &solid,
@@ -648,27 +735,57 @@ bool split_solid(const Grid &grid,
     members[0][i] = i;
   }
   Map<int, OrientedBox> boxes;
-  for (const int ci : cuts.index_range()) {
-    if (ci % 16 == 0 && progress &&
-        !progress(math::interpolate(progress_from, progress_to, float(ci) / float(cuts.size()))))
-    {
-      return true;
-    }
-    const Cut &cut = cuts[ci];
-    Vector<int> links, on;
+  auto box_of_part = [&](const int part) -> const OrientedBox & {
+    return boxes.lookup_or_add_cb(
+        part, [&]() { return box_of(solid, members[part], directions, h, r_part, part); });
+  };
+  struct Split {
+    int part = -1;
+    Vector<int> links, off, rest;
+  };
+  /* The parts a cut runs through, the one with most of it first. */
+  auto parts_of = [&](const Cut &cut) {
+    Vector<int> on;
     for (const int link : cut.links) {
       const int i = link / 3, d = link % 3;
-      const int j = solid.up[i][d];
-      if (linked(i, d) && r_part[i] == r_part[j]) {
-        links.append(link);
+      if (linked(i, d) && r_part[i] == r_part[solid.up[i][d]]) {
         on.append(r_part[i]);
       }
     }
-    if (links.is_empty()) {
-      continue;
+    Vector<int> out;
+    if (!on.is_empty()) {
+      out.append(most_common(on));
+      for (const int p : on) {
+        out.append_non_duplicates(p);
+      }
     }
-    const int part = most_common(on);
-    links.remove_if([&](const int link) { return r_part[link / 3] != part; });
+    return out;
+  };
+  /* The room the boxes of both sides take: small when the cut is where two boxes meet. */
+  auto boxes_volume = [&](const Split &split) {
+    Array<int> side(n, -1);
+    for (const int i : split.off) {
+      side[i] = 1;
+    }
+    for (const int i : split.rest) {
+      side[i] = 0;
+    }
+    return std::pair(box_of(solid, split.off, directions, h, side, 1).volume(),
+                     box_of(solid, split.rest, directions, h, side, 0).volume());
+  };
+  /* What a cut takes off a part. No part when the cut is not kept. */
+  auto split_by = [&](const Cut &cut, const int part) {
+    Split out;
+    Vector<int> links;
+    for (const int link : cut.links) {
+      const int i = link / 3, d = link % 3;
+      if (linked(i, d) && r_part[i] == part && r_part[solid.up[i][d]] == part) {
+        links.append(link);
+      }
+    }
+    if (links.is_empty()) {
+      return out;
+    }
     float area = 0.0f;
     for (const int link : links) {
       area += std::abs(cut.normal[link % 3]) * h * h;
@@ -683,20 +800,11 @@ bool split_solid(const Grid &grid,
       }
     }
     if (!inside) {
-      continue;
+      return out;
     }
     const Span<int> me = members[part];
-    const OrientedBox *cached = boxes.lookup_ptr(part);
-    OrientedBox box;
-    if (cached) {
-      box = *cached;
-    }
-    else {
-      box = box_of(solid, me, directions, h, r_part, part);
-      boxes.add(part, box);
-    }
-    if (float(me.size()) * h * h * h / std::max(box.volume(), 1e-20f) >= BOX_FULL) {
-      continue;
+    if (float(me.size()) * h * h * h / std::max(box_of_part(part).volume(), 1e-20f) >= BOX_FULL) {
+      return out;
     }
     double mx = 0.0;
     for (const int link : links) {
@@ -708,21 +816,15 @@ bool split_solid(const Grid &grid,
       lo = std::min(lo, solid.centre[i].x);
       hi = std::max(hi, solid.centre[i].x);
     }
-    /* Never cut a middle part into a left and a right half. */
-    if (std::abs(cut.normal.x) > 0.5f &&
-        std::abs(float(mx / double(links.size())) - x0) < 0.1f * (hi - lo))
-    {
-      continue;
-    }
+    const bool in_middle = std::abs(cut.normal.x) > 0.5f &&
+                           std::abs(float(mx / double(links.size())) - x0) < 0.1f * (hi - lo);
     for (const int link : links) {
       open[link / 3] &= uint8_t(~(1 << (link % 3)));
     }
-    auto restore = [&]() {
-      for (const int link : links) {
-        open[link / 3] |= uint8_t(1 << (link % 3));
-      }
-    };
     const int count = label_pieces(grid, solid, me, label, number, false, linked);
+    for (const int link : links) {
+      open[link / 3] |= uint8_t(1 << (link % 3));
+    }
     Vector<int> pa, pb;
     int same = 0;
     for (const int link : links) {
@@ -732,51 +834,119 @@ bool split_solid(const Grid &grid,
     }
     const int side_a = most_common(pa), side_b = most_common(pb);
     if (float(same) > 0.02f * float(links.size()) || side_a == side_b) {
-      restore();
-      continue;
+      return out;
     }
     Vector<int> size(count, 0);
     for (const int i : me) {
       size[label[i]]++;
     }
     const int small = size[side_b] < size[side_a] ? side_b : side_a;
-    Vector<int> off, rest;
+    /* Never cut a middle part into a left and a right half. An arm that starts near the middle of
+     * its long span (a slim body in T-pose) is no half. */
+    if (in_middle && float(size[small]) > HALF * float(me.size())) {
+      return out;
+    }
     float reach = 0.0f;
     for (const int i : me) {
       if (label[i] == small) {
-        off.append(i);
+        out.off.append(i);
         reach = std::max(reach, std::abs(math::dot(solid.centre[i], cut.normal) - cut.offset));
       }
       else {
-        rest.append(i);
+        out.rest.append(i);
       }
     }
     const float volume = float(size[small]) * h * h * h;
-    if (reach < STEP * std::sqrt(area) || float(size[small]) / float(n) < SMALL ||
-        area > WAIST * volume / std::max(reach, 1e-20f))
+    const float width = std::sqrt(area);
+    const bool plate = reach < STEP * width;
+    const float least = plate ? 0.0f : (reach >= STUB_REACH * width ? SMALL_STUB : SMALL);
+    const float waist = reach >= TAPER_REACH * width ? WAIST_TAPER : WAIST;
+    if (float(size[small]) / float(n) < least || area > waist * volume / std::max(reach, 1e-20f)) {
+      return out;
+    }
+    if (plate) {
+      /* Too flat for a limb. A plate beside the middle that is a clean box and leaves a clean box,
+       * or a much cleaner one (an arm with a hand), is cut off all the same (the stub between body
+       * and arm): its planes would cut the arm in two. */
+      const float from_middle = std::abs(float(mx / double(links.size())) - x0);
+      if (reach < PLATE_VOXELS * h || from_middle < width) {
+        return out;
+      }
+      const auto [off, rest] = boxes_volume(out);
+      const bool clean = float(out.rest.size()) * h * h * h >= BOX_FULL * rest ||
+                         off + rest <= TRIMMED * box_of_part(part).volume();
+      if (volume < BOX_FULL * off || !clean) {
+        return out;
+      }
+    }
+    out.links = std::move(links);
+    out.part = part;
+    return out;
+  };
+  for (int ci = 0; ci < cuts.size(); ci++) {
+    if (progress &&
+        !progress(math::interpolate(progress_from, progress_to, float(ci) / float(cuts.size()))))
     {
-      restore();
+      return true;
+    }
+    const Vector<int> through = parts_of(cuts[ci]);
+    if (through.is_empty()) {
       continue;
     }
-    const int added = members.size();
-    for (const int i : off) {
-      r_part[i] = added;
+    Split split = split_by(cuts[ci], through[0]);
+    /* The patch may run on through other parts (own rule: the study asked only the first one, and
+     * a slab of the chest stayed on the head of an animal whose head block overlaps the corner of
+     * the body). There it has to leave much cleaner boxes, else it only slices a block. */
+    for (int k = 1; k < through.size() && split.part < 0; k++) {
+      split = split_by(cuts[ci], through[k]);
+      if (split.part >= 0) {
+        const auto [off, rest] = boxes_volume(split);
+        if (off + rest > CLEANER * box_of_part(through[k]).volume()) {
+          split = {};
+        }
+      }
     }
-    members[part] = std::move(rest);
-    members.append(std::move(off));
-    boxes.remove(part);
+    if (split.part < 0) {
+      continue;
+    }
+    /* Cuts of the same size on the same part: the one that leaves the cleanest boxes goes first
+     * (own rule). The plane under a small shoulder stub and the plane under the head are equally
+     * large; the first one left the upper chest and the arms on the head. */
+    float best = -1.0f;
+    for (int k = ci + 1; k < cuts.size() && cuts[k].area <= SAME_AREA * cuts[ci].area; k++) {
+      Split other = split_by(cuts[k], split.part);
+      if (other.part < 0) {
+        continue;
+      }
+      if (best < 0.0f) {
+        const auto [off, rest] = boxes_volume(split);
+        best = off + rest;
+      }
+      const auto [off, rest] = boxes_volume(other);
+      if (off + rest < BOX_WIN * best) {
+        best = off + rest;
+        split = std::move(other);
+      }
+    }
+    for (const int link : split.links) {
+      open[link / 3] &= uint8_t(~(1 << (link % 3)));
+    }
+    for (const int i : split.off) {
+      r_part[i] = members.size();
+    }
+    members[split.part] = std::move(split.rest);
+    members.append(std::move(split.off));
+    boxes.remove(split.part);
+    ci--; /* asked again: another cut was taken in its place, or it runs through more parts */
   }
   return true;
 }
 
 /**
- * Is the mesh made of boxes at all? Cheap, asked before the voxels are made: the share of the
- * area whose faces stand on three directions at right angles, every shell with its own
- * directions.
- */
-/* A symmetric solid gets one cut for both halves. The planes of the two halves are merged from
+ * A symmetric solid gets one cut for both halves. The planes of the two halves are merged from
  * their edges in triangle order, so one side can find a small block (a shoulder stub two voxels
- * wide) that the other misses. The half with more parts of its own is mirrored onto the other. */
+ * wide) that the other misses. The half with more parts of its own is mirrored onto the other.
+ */
 void mirror_parts(const Grid &grid, const Solid &solid, const Span<int> number, Array<int> &part)
 {
   const int n = solid.cells.size();
@@ -816,6 +986,11 @@ void mirror_parts(const Grid &grid, const Solid &solid, const Span<int> number, 
   }
 }
 
+/**
+ * Is the mesh made of boxes at all? Cheap, asked before the voxels are made: the share of the
+ * area whose faces stand on three directions at right angles, every shell with its own
+ * directions.
+ */
 float boxy_area_share(const TriMeshRef &mesh, const Span<int> shell_of_tri)
 {
   Vector<Vector<Face>> shells;
@@ -986,7 +1161,6 @@ BlockCut cut_into_blocks(const TriMeshRef &mesh,
   const Vector<float3> directions = box_directions(faces);
   Array<int> number(grid.size(), -1);
   const float h = float(grid.h);
-  int64_t total = 0;
   for (const int si : solid_shells.index_range()) {
     const float from = float(si) / float(solid_shells.size());
     const float to = float(si + 1) / float(solid_shells.size());
@@ -1004,7 +1178,6 @@ BlockCut cut_into_blocks(const TriMeshRef &mesh,
     if (cells.size() < 8) {
       continue;
     }
-    total += cells.size();
     const Solid solid = make_solid(grid, std::move(cells), number);
     const Vector<EdgeSample> samples = inward_edges(mesh, grid, tris_of[s], faces);
     Array<int> part;
@@ -1020,6 +1193,7 @@ BlockCut cut_into_blocks(const TriMeshRef &mesh,
     if (mirrored) {
       mirror_parts(grid, solid, number, part);
     }
+    join_split_boxes(solid, directions, h, part);
     /* Every label keeps its largest face connected piece. */
     int labels = 0;
     for (const int p : part) {
@@ -1069,9 +1243,6 @@ BlockCut cut_into_blocks(const TriMeshRef &mesh,
     }
     out.shells++;
   }
-  /* Crumbs of the cut. */
-  const float crumb = std::max(8.0f, 0.5f * SMALL * float(total)) * h * h * h;
-  out.parts.remove_if([&](const BlockPart &p) { return p.volume < crumb * 0.999f; });
   double volume = 0.0, filled = 0.0;
   for (const BlockPart &p : out.parts) {
     volume += double(p.volume);
