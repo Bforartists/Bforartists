@@ -43,7 +43,7 @@ struct PartsContext {
   std::string prefix;
 };
 
-/** How many bones a finger gets: Low = mitten (no fingers), Medium = 2, High = 3 plus palm bones.
+/** How many bones a finger gets: Low = mitten (no fingers), Medium = 3, High = 3 plus palm bones.
  */
 enum class HandDepth : int { Mitten = 0, Medium = 1, High = 2 };
 

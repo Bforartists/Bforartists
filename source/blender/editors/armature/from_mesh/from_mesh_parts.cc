@@ -1187,11 +1187,6 @@ static void build_hand(const HandFit &fit,
         chain("thumb", joints, 2, hand, false, next_joint++, g.radius);
       }
     }
-    else if (depth == HandDepth::Medium) {
-      /* Two bones: the base to the knuckle, the knuckle to the tip. */
-      const float3 joints[3] = {g.joint[0], g.joint[1], g.joint[3]};
-      chain("thumb", joints, 2, hand, false, next_joint++, g.radius);
-    }
     else {
       const float3 joints[4] = {g.joint[0], g.joint[1], g.joint[2], g.joint[3]};
       chain("thumb", joints, 3, hand, false, next_joint++, g.radius);
@@ -1219,8 +1214,10 @@ static void build_hand(const HandFit &fit,
         chain(base, joints, 3, palm, true, knuckle_joint, g.radius);
       }
       else {
-        const float3 joints[3] = {g.joint[0], g.joint[1], g.joint[3]};
-        chain(base, joints, 2, hand, false, next_joint++, g.radius);
+        /* BFA - polish round 13 (#7373): the finger has its three bones at Medium too (hands-on
+         * test: the finger count should be right from the start); only the palm is for High. */
+        const float3 joints[4] = {g.joint[0], g.joint[1], g.joint[2], g.joint[3]};
+        chain(base, joints, 3, hand, false, next_joint++, g.radius);
       }
     }
   }

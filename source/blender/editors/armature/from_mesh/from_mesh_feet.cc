@@ -25,8 +25,8 @@
  *      cartoon foot, a paw) gets one toe bone, or two across the front at High. So does a foot
  *      whose toes are hidden in a shoe that is a shell of its own.
  *
- * The template follows the Detail option like the hands: Low = foot and one toe bone, Medium =
- * foot, big toe and one bone for the other toes, High = foot and per toe two bones.
+ * The template follows the Detail option like the hands: Low = foot and one toe bone, Medium and
+ * High = foot and per toe two bones. Toes hidden in a shoe: one toe bone, two at High.
  *
  * Invariants:
  * - "None of these" is an answer: when any test fails the rig stays as the chains made it.
@@ -733,8 +733,8 @@ void build_foot(const FootFit &fit,
     }
   };
   if (!separate && depth == HandDepth::High && fit.halves.size() == 2) {
-    /* BFA - pieces and presets (#7373): no separate toes at High: two bones across the front (the
-     * Medium template), the inner half and the rest, so the toes can wriggle in a shoe. */
+    /* BFA - pieces and presets (#7373): no separate toes at High: two bones across the front, the
+     * inner half and the rest, so the toes can wriggle in a shoe. */
     toe_chain("toe.big", fit.halves[0].base, fit.halves[0].tip, fit.halves[0].radius, 1);
     toe_chain("toe", fit.halves[1].base, fit.halves[1].tip, fit.halves[1].radius, 1);
     return;
@@ -753,16 +753,8 @@ void build_foot(const FootFit &fit,
     return;
   }
   const int count = fit.toes.size();
-  if (depth == HandDepth::Medium) {
-    /* The big toe, and one bone for the others when there are others. */
-    toe_chain("toe.big", fit.toes[0].base, fit.toes[0].tip, fit.toes[0].radius, 1);
-    if (count > 1) {
-      const ToeFit others = other_toes(fit.toes);
-      toe_chain("toe", others.base, others.tip, others.radius, 1);
-    }
-    return;
-  }
-  /* High: per toe two bones, each toe from its own joint along its own axis. */
+  /* Medium and High: per toe two bones, each toe from its own joint along its own axis. BFA -
+   * polish round 13 (#7373): the toe count and bones are right from Medium on, like the fingers. */
   for (const int i : fit.toes.index_range()) {
     const ToeFit &t = fit.toes[i];
     if (i == 0) {
