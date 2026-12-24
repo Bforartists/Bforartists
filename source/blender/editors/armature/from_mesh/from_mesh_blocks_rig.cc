@@ -1637,7 +1637,8 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
     placed += in_tree ? rig.vol(i) : 0.0f;
   }
   if (1.0f - placed / std::max(total, 1e-30f) > LOST) {
-    return refuse(BlocksRefusal::Apart);
+    /* A round body with loose eyes lost its limbs in the cut: the round parts are the reason. */
+    return refuse(cut.fill < FILL_ROUNDED ? BlocksRefusal::TooRound : BlocksRefusal::Apart);
   }
   if (cut.shells == 1 && cut.parts.size() < MIN_PARTS_ONE_SHELL) {
     return refuse(BlocksRefusal::Flush);
