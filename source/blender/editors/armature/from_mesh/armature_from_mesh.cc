@@ -46,11 +46,13 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <functional>
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "BLI_bounds.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
 #include "BLI_math_matrix.hh"
@@ -79,6 +81,7 @@
 #include "BKE_modifier.hh"
 #include "BKE_object.hh"
 #include "BKE_object_deform.h"
+#include "BKE_object_types.hh"
 #include "BKE_report.hh"
 #include "BKE_scene.hh"
 
@@ -864,6 +867,53 @@ static Vector<int> original_vertex_shells(const Object &ob)
 }
 
 /**
+ * BFA - bone heat near the world origin (review 17, #7373). The solver works in world space and
+ * starts its visibility rays 1e-5 of their length off the skin. A few meters from the origin that
+ * is less than one float step: the rays hit the triangle they start from and the bone counts as
+ * hidden. A dressed body (13,380 vertices) had wrong weights on 440 vertices at 3.5 m and on
+ * nearly all of them at 35 m. While this object lives the mesh and the rig have the matrices they
+ * would have with the body at the origin; only this operator reads them in that time.
+ *
+ * A body that is not farther from the origin than its own size keeps its matrices, so that it gets
+ * the same weights as from Blender's own parenting, bit for bit.
+ */
+class HeatNearOrigin {
+ public:
+  HeatNearOrigin(Object &mesh_ob, Object &armature) : objects_{&mesh_ob, &armature}
+  {
+    const Array<float3> world = world_vertices(mesh_ob);
+    const std::optional<Bounds<float3>> bounds = bounds::min_max(world.as_span());
+    if (!bounds || math::length(bounds->center()) <= math::length(bounds->size())) {
+      return;
+    }
+    offset = bounds->center();
+    for (const int i : IndexRange(2)) {
+      old_[i] = objects_[i]->runtime->object_to_world;
+      objects_[i]->runtime->object_to_world.location() -= offset;
+    }
+    moved_ = true;
+  }
+  ~HeatNearOrigin()
+  {
+    for (const int i : IndexRange(2)) {
+      if (moved_) {
+        objects_[i]->runtime->object_to_world = old_[i];
+      }
+    }
+  }
+  HeatNearOrigin(const HeatNearOrigin &) = delete;
+  HeatNearOrigin &operator=(const HeatNearOrigin &) = delete;
+
+  /** What was taken off every world position, zero for a body near the origin. */
+  float3 offset = float3(0.0f);
+
+ private:
+  std::array<Object *, 2> objects_;
+  std::array<float4x4, 2> old_;
+  bool moved_ = false;
+};
+
+/**
  * BFA - Automatic weights on the merged copy of one object (#7373). Bone heat needs a surface
  * without split seams: on a game model whose faces are cut apart along the UV seams every seam
  * is a wall the heat cannot cross, the solver fails and the object got Smooth weights (95 of 281
@@ -878,6 +928,7 @@ static Vector<int> original_vertex_shells(const Object &ob)
  * and goes on.
  */
 static bool merged_heat_weights(Object &mesh_ob,
+                                Object &armature,
                                 const GatheredMesh &gathered,
                                 const int object_index,
                                 const RigResult &rig)
@@ -929,6 +980,7 @@ static bool merged_heat_weights(Object &mesh_ob,
   temp_ob->data = &temp_mesh->id;
 
   /* The deform bones in the order of the rig, with their groups, and the world positions. */
+  const HeatNearOrigin near_origin(mesh_ob, armature);
   Vector<bDeformGroup *> groups;
   Vector<float3> roots, tips;
   for (const BoneSpec &bone : rig.bones) {
@@ -940,8 +992,8 @@ static bool merged_heat_weights(Object &mesh_ob,
       continue;
     }
     groups.append(group);
-    roots.append(bone.head);
-    tips.append(bone.tail);
+    roots.append(bone.head - near_origin.offset);
+    tips.append(bone.tail - near_origin.offset);
   }
   Array<float3> verts(merged_num);
   const float4x4 object_to_world = mesh_ob.object_to_world();
@@ -1053,6 +1105,7 @@ static void parent_to_armature(bContext *C,
         op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_NAME, false);
   }
   else if (type == ed::object::PAR_ARMATURE_AUTO) {
+    const HeatNearOrigin near_origin(*mesh_ob, *armature);
     ED_object_vgroup_calc_from_armature(
         op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_AUTO, false);
   }
@@ -1670,6 +1723,8 @@ struct Follower {
   /** The surface as evaluated before the run, in world space. */
   FollowShape shape;
   bool clothes = false;
+  /** Why the automatic choice does not bind it (a report format), else null. */
+  const char *left_alone = nullptr;
 };
 
 static int hierarchy_depth(const Object *ob)
@@ -1760,6 +1815,10 @@ static Vector<Follower> read_followers(Main &bmain,
     }
     else if (has_armature) {
       reason = RPT_("Not bound: %s - it already has an Armature modifier");
+    }
+    else if (find_invalid_input(*depsgraph, {ob}) != nullptr) {
+      /* Weights and bones cannot be measured from values that are not numbers. */
+      reason = RPT_("Not bound: %s - its coordinates are not valid numbers or far too large");
     }
     else {
       reason = ed::armature::from_selection::parent_is_needed(*ob);
@@ -1870,9 +1929,39 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
 }
 
 /**
- * Clothes or prop: what "Selected Objects" asks for, and whether the object can take weights.
- * \a clothes_data collects the mesh data of the clothes of this run.
+ * Why \a mode does not bind this object: it looks selected by accident (Select All takes the
+ * camera, the lights and the floor too). Props binds everything, Clothes also what is large.
+ * Null when it is bound.
  */
+static const char *reason_to_leave(const FollowBody &body,
+                                   const FollowMode mode,
+                                   const Follower &follower,
+                                   const float3 &origin)
+{
+  if (mode == FollowMode::Props) {
+    return nullptr;
+  }
+  if (ELEM(follower.ob->type, OB_CAMERA, OB_LAMP, OB_LIGHTPROBE, OB_SPEAKER)) {
+    return RPT_("Not bound: %s - cameras and lights stay, choose Props to bind them");
+  }
+  switch (body.place(follower.shape, origin)) {
+    case FollowPlace::Near:
+      return nullptr;
+    case FollowPlace::Far:
+      return RPT_("Not bound: %s - too far from the active mesh, choose Props to bind it");
+    case FollowPlace::Floor:
+      return mode == FollowMode::Clothes ?
+                 nullptr :
+                 RPT_("Not bound: %s - it lies under the active mesh, choose Props to bind it");
+    case FollowPlace::Huge:
+      return mode == FollowMode::Clothes ?
+                 nullptr :
+                 RPT_("Not bound: %s - much larger than the active mesh, choose Props to bind it");
+  }
+  return nullptr;
+}
+
+/** Clothes or prop: what "Selected Objects" asks for, and whether the object can take weights. */
 static void classify_follower(const Depsgraph *depsgraph,
                               const FollowBody &body,
                               const FollowMode mode,
@@ -1880,6 +1969,11 @@ static void classify_follower(const Depsgraph *depsgraph,
                               Lines &lines)
 {
   Object &ob = *follower.ob;
+  follower.left_alone = reason_to_leave(
+      body, mode, follower, DEG_get_evaluated(depsgraph, &ob)->object_to_world().location());
+  if (follower.left_alone != nullptr) {
+    return;
+  }
   const Mesh *mesh = ob.type == OB_MESH ? id_cast<const Mesh *>(ob.data) : nullptr;
   const bool wanted = mode == FollowMode::Clothes ?
                           mesh != nullptr :
@@ -3232,7 +3326,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       const int merged_num = gathered.object_offsets[1] - gathered.object_offsets[0];
       if (has_map && merged_num < mesh.verts_num) {
         parent_with_empty_groups(C, op, scene, body, armature, armature_world, old_parent);
-        if (body->parent == armature && merged_heat_weights(*body, gathered, 0, rig)) {
+        if (body->parent == armature && merged_heat_weights(*body, *armature, gathered, 0, rig)) {
           normalize_bone_weights(*body, rig.bones);
           done = true;
         }
@@ -3308,6 +3402,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       {
         riding.add(&ob);
         prop_objects.append(&ob);
+        continue;
+      }
+      if (follower.left_alone != nullptr) {
+        warn_object(follow_lines, follower.left_alone, ob);
         continue;
       }
       /* Local Space of an object is relative to its parent object. A bone parent changes that, an
@@ -3494,7 +3592,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   add_lines(modifier_notes);
   add_lines(data_notes);
   /* BFA - "Selected Objects": what was decided about them and why, then the ones left alone. */
-  if (!followers.is_empty()) {
+  if (!clothes_objects.is_empty() || !prop_objects.is_empty()) {
     const char *format =
         follow_mode == FollowMode::Clothes ?
             RPT_("Selected Objects: clothes: %d, props: %d - Clothes was chosen") :
@@ -3524,10 +3622,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                                animated)
                       .c_str());
     }
-    ed::armature::from_selection::warn_rest(follow_lines);
     stage_lines.extend(groups.lines);
-    stage_lines.extend(follow_lines.lines);
   }
+  /* Also when nothing was bound. */
+  ed::armature::from_selection::warn_rest(follow_lines);
+  stage_lines.extend(follow_lines.lines);
   /* The dialog of the invoke asks about this; scripts and the redo panel get this line. */
   if (const Object *larger = larger_selected_mesh(depsgraph, *body, others)) {
     char line[256];
@@ -3535,8 +3634,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                       sizeof(line),
                       RPT_("Selected Objects: %s is larger than the active mesh %s - the active "
                            "mesh is rigged"),
-                      larger->id.name + 2,
-                      body->id.name + 2);
+                      ed::armature::from_selection::short_name(*larger).c_str(),
+                      ed::armature::from_selection::short_name(*body).c_str());
     stage_lines.append({RPT_WARNING, line});
   }
   if (missing_weights > 0) {
@@ -3667,10 +3766,10 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
     char text[384];
     BLI_snprintf_utf8(text,
                       sizeof(text),
-                      IFACE_("The armature is built for the active mesh: %s\n%s is larger and "
-                             "will follow it as clothes or a prop"),
-                      body->id.name + 2,
-                      larger->id.name + 2);
+                      IFACE_("The armature is built for the active mesh: %s\n%s is larger. It is "
+                             "not rigged, it can only follow as clothes or a prop"),
+                      ed::armature::from_selection::short_name(*body).c_str(),
+                      ed::armature::from_selection::short_name(*larger).c_str());
     message = text;
   }
   const int64_t triangles = selected_triangle_count(C, {body});
@@ -4202,7 +4301,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "AUTO",
        ICON_AUTO,
        "Auto",
-       "Clothes for what covers skin that several bones move, Props for the rest"},
+       "Clothes for what covers skin that several bones move, Props for the rest. Cameras, "
+       "lights, floors and what is far away stay as they are"},
       {int(FollowMode::Clothes),
        "CLOTHES",
        ICON_MOD_CLOTH,

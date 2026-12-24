@@ -30,6 +30,7 @@
 #include <cstdint>
 #include <limits>
 
+#include "BLI_map.hh"
 #include "BLI_math_geom_c.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_vector.hh"
@@ -37,6 +38,7 @@
 #include "BLI_task.hh"
 
 #include "from_mesh_follow.hh"
+#include "from_mesh_obb.hh"
 
 namespace blender::ed::armature::from_mesh {
 
@@ -74,6 +76,18 @@ constexpr float ONE_BONE_SHARE = 0.5f;
 constexpr float CONTACT_DISTANCE = 0.01f;
 /** An unbranched chain at the end of the skeleton this short counts as one bone. */
 constexpr float END_CHAIN_LENGTH = 0.2f;
+/** A stiff block (a shield, a backpack): a closed piece that fills this share of its box ... */
+constexpr float BLOCK_FILL = 0.4f;
+/** ... and is this thick for its size, unlike a hanging sheet with a little thickness. */
+constexpr float BLOCK_THICKNESS = 0.025f;
+/** Left alone by the automatic choices: a gap to the skin larger than this ... */
+constexpr float FAR_DISTANCE = 0.10f;
+/** ... an object this large (diagonal) ... */
+constexpr float HUGE_SIZE = 2.0f;
+/** ... or one whose top is not above the lowest point of the body by more than this, and that is
+ * this wide in both directions (a floor or a base, not a ski or a skateboard). */
+constexpr float FLOOR_TOP = 0.02f;
+constexpr float FLOOR_WIDTH = 0.15f;
 /** At most this many vertices of an object, and of the body, are measured. */
 constexpr int OBJECT_SAMPLES = 1500;
 constexpr int BODY_SAMPLES = 3000;
@@ -107,6 +121,58 @@ static bool is_named(const std::string &name, const char *part)
   return end == name.size() || name[end] == '.';
 }
 
+/**
+ * Is most of the surface that of closed, thick, box-like pieces? \a r_outward gets +1 for a
+ * triangle whose winding points out of its closed piece, -1 for one that points in.
+ */
+static bool is_block(const Span<float3> points, const Span<int3> tris, Array<float> &r_outward)
+{
+  const Vector<int> label = vertex_shells({points, tris});
+  Map<int, Vector<int>> pieces;
+  for (const int t : tris.index_range()) {
+    pieces.lookup_or_add_default(label[tris[t].x]).append(t);
+  }
+  if (pieces.size() > MAX_PIECES) {
+    return false;
+  }
+  double block_area = 0.0, total_area = 0.0;
+  for (const Span<int> piece : pieces.values()) {
+    /* Closed: every edge has as many triangles in one direction as in the other. */
+    Map<std::pair<int, int>, int> balance;
+    double volume = 0.0, area = 0.0;
+    const double3 base(points[tris[piece[0]].x]);
+    float3 lo = points[tris[piece[0]].x], hi = lo;
+    for (const int t : piece) {
+      const int3 &tri = tris[t];
+      const double3 a = double3(points[tri.x]) - base, b = double3(points[tri.y]) - base,
+                    c = double3(points[tri.z]) - base;
+      volume += math::dot(a, math::cross(b, c)) / 6.0;
+      area += 0.5 * math::length(math::cross(b - a, c - a));
+      for (int k = 0; k < 3; k++) {
+        const int from = tri[k], to = tri[(k + 1) % 3];
+        balance.lookup_or_add({std::min(from, to), std::max(from, to)}, 0) += from < to ? 1 : -1;
+        lo = math::min(lo, points[from]);
+        hi = math::max(hi, points[from]);
+      }
+    }
+    total_area += area;
+    bool closed = true;
+    for (const int value : balance.values()) {
+      closed &= value == 0;
+    }
+    for (const int t : piece) {
+      r_outward[t] = volume < 0.0 ? -1.0f : 1.0f;
+    }
+    volume = std::abs(volume);
+    if (closed && 2.0 * volume >= BLOCK_THICKNESS * math::distance(lo, hi) * area &&
+        volume >= BLOCK_FILL * fit_oriented_box({points, tris}, piece).volume())
+    {
+      block_area += area;
+    }
+  }
+  return block_area > 0.5 * total_area;
+}
+
 }  // namespace
 
 FollowBody::FollowBody(const Span<float3> positions,
@@ -129,6 +195,7 @@ FollowBody::FollowBody(const Span<float3> positions,
   scale_ = std::max(math::distance(lo, hi), 1e-9f);
   center_ = math::midpoint(world_lo, world_hi);
   positions_ = local_points(positions);
+  lowest_ = (world_lo.z - center_.z) / scale_;
   vert_normals_ = normals_of(positions_, tris_);
   bvh_ = std::make_unique<SurfaceBVH>(positions_, tris_);
 
@@ -232,6 +299,41 @@ FollowBody::Closest FollowBody::closest(const float3 &co) const
   return out;
 }
 
+FollowPlace FollowBody::place(const FollowShape &shape, const float3 &origin) const
+{
+  Vector<float3> points = local_points(shape.points);
+  if (points.is_empty()) {
+    points.append(local(origin));
+  }
+  float3 lo = points[0], hi = points[0];
+  for (const float3 &p : points) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  if (math::distance(lo, hi) > HUGE_SIZE) {
+    return FollowPlace::Huge;
+  }
+  if (hi.z <= lowest_ + FLOOR_TOP && math::min(hi.x - lo.x, hi.y - lo.y) >= FLOOR_WIDTH) {
+    return FollowPlace::Floor;
+  }
+  for (const float3 &p : points) {
+    if (bvh_->nearest(p, FAR_DISTANCE).tri >= 0) {
+      return FollowPlace::Near;
+    }
+  }
+  /* Large faces can pass near the body with every corner far away. */
+  if (!shape.tris.is_empty()) {
+    const SurfaceBVH object_bvh(points, shape.tris);
+    const int stride = std::max(1, int(positions_.size()) / BODY_SAMPLES);
+    for (int i = 0; i < positions_.size(); i += stride) {
+      if (object_bvh.nearest(positions_[i], FAR_DISTANCE).tri >= 0) {
+        return FollowPlace::Near;
+      }
+    }
+  }
+  return FollowPlace::Far;
+}
+
 bool FollowBody::touches(const Span<float3> points) const
 {
   for (const float3 &p : points) {
@@ -322,7 +424,10 @@ bool FollowBody::is_clothes(const FollowShape &shape) const
   const SurfaceBVH object_bvh(points, shape.tris);
   const int body_stride = std::max(1, int(positions_.size()) / BODY_SAMPLES);
   const int body_samples = (positions_.size() + body_stride - 1) / body_stride;
-  Array<bool> covered(body_samples, false);
+  /* +1 where the ray leaves the object, -1 where it enters it, 0 for no hit. */
+  Array<int> covered(body_samples, 0);
+  Array<float> outward(shape.tris.size(), 1.0f);
+  const bool block = is_block(points, shape.tris, outward);
   threading::parallel_for(IndexRange(body_samples), 64, [&](const IndexRange range) {
     for (const int i : range) {
       const float3 &p = positions_[i * body_stride];
@@ -330,12 +435,23 @@ bool FollowBody::is_clothes(const FollowShape &shape) const
         continue;
       }
       const float3 &n = vert_normals_[i * body_stride];
-      covered[i] = object_bvh.ray_cast(p - n * 0.003f, n, COVER_REACH).tri >= 0;
+      const int tri = object_bvh.ray_cast(p - n * 0.003f, n, COVER_REACH).tri;
+      if (tri >= 0) {
+        const int3 &t = shape.tris[tri];
+        const float3 normal = math::cross(points[t.y] - points[t.x], points[t.z] - points[t.x]);
+        covered[i] = math::dot(normal, n) * outward[tri] < 0.0f ? -1 : 1;
+      }
     }
   });
-  int count = 0;
-  for (const bool value : covered) {
-    count += value;
+  int count = 0, entering = 0;
+  for (const int value : covered) {
+    count += value != 0;
+    entering += value < 0;
+  }
+  /* A block that lies on the skin is stiff (a shield on the back bent with the spine). Solid low
+   * poly clothes have the body inside: there the rays leave them. */
+  if (block && 2 * entering > count) {
+    return false;
   }
   const float cover = float(count) / float(body_samples);
   return cover >= COVER_SHARE ||

@@ -31,6 +31,18 @@ namespace blender::ed::armature::from_mesh {
 /** The items of the operator option "Selected Objects". */
 enum class FollowMode : int { Auto = 0, Clothes = 1, Props = 2 };
 
+/** Where an object is, for what the automatic choices leave alone (an accidental selection). */
+enum class FollowPlace : int {
+  /** On the body or near it. */
+  Near = 0,
+  /** A gap to the skin wider than anything worn or held has. */
+  Far,
+  /** A wide thing under the feet. */
+  Floor,
+  /** Much larger than the body: a room, a landscape. */
+  Huge,
+};
+
 /** The surface of one following object in world space. Objects without a surface have no points. */
 struct FollowShape {
   Vector<float3> points;
@@ -55,9 +67,12 @@ class FollowBody {
 
   /**
    * Auto: does the object bend with the body (clothes) or stay stiff on one bone (prop)? It is
-   * clothes when it covers skin that several bones move.
+   * clothes when it covers skin that several bones move and is no solid block lying on it.
    */
   bool is_clothes(const FollowShape &shape) const;
+
+  /** Where the object is. \a origin is used for an object without points. */
+  FollowPlace place(const FollowShape &shape, const float3 &origin) const;
 
   /** Is any point near enough to the skin to take weights from it? */
   bool touches(Span<float3> points) const;
@@ -92,6 +107,8 @@ class FollowBody {
 
   float3 center_;
   float scale_ = 1.0f;
+  /** The height of the lowest point. */
+  float lowest_ = 0.0f;
   Vector<float3> positions_;
   Vector<int3> tris_;
   Vector<float3> vert_normals_;
