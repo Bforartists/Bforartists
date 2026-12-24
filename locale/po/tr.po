@@ -137875,8 +137875,8 @@ msgid "Make a base rig from the selected mesh objects\nNote: These rigs are mean
 msgstr "Seçili örgü nesnelerinden temel bir rig oluşturur\nNot: Bu rigler başlangıç pozu rigleri olarak tasarlanmıştır. Lütfen ihtiyaçlarınıza göre ayarlayın"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
-msgstr "Örgüden Armatür'ün seçilen örgüler için oluşturduğu armatürü kaldırır: armatür, değiştirici ve kemiklerinin adını taşıyan vertex grupları"
+msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
+msgstr "Örgüden Armatür veya Seçimden Armatür'ün seçili nesneler için oluşturduğu armatürü kaldırır: armatür, aracın değiştiricileri ve vertex grupları; eski ebeveynler geri gelir"
 
 # BFA - machine translated, please review
 msgid "The selection has %s triangles. This can take several minutes."
@@ -138079,8 +138079,8 @@ msgid "The selected meshes have no faces"
 msgstr "Seçilen örgülerin yüzü yok"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh. Remove it first."
-msgstr "%s zaten Örgüden Armatür'den bir armatüre sahip. Önce kaldırın."
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s zaten oluşturulmuş bir armatüre sahip. Önce kaldırın."
 
 # BFA - machine translated, please review
 msgid "No center line found in the selected meshes"
@@ -138095,8 +138095,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Örgüden Armatür iptal edildi"
 
 # BFA - machine translated, please review
-msgid "No armature from Armature from Mesh on the selected meshes"
-msgstr "Seçilen örgülerde Örgüden Armatür'den bir armatür yok"
+msgid "No generated armature on the selected objects"
+msgstr "Seçili nesnelerde oluşturulmuş armatür yok"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -138121,8 +138121,8 @@ msgstr "Örgüden Armatür"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Armature from Mesh"
-msgstr "Örgüden Armatürü Kaldır"
+msgid "Remove Generated Armature"
+msgstr "Oluşturulan Armatürü Kaldır"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -138285,8 +138285,8 @@ msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
 msgstr "Önceki bir rig'in artıkları önce kaldırıldı (örgüler: %d)"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh and was skipped"
-msgstr "%s zaten Örgüden Armatür'den bir armatüre sahip ve atlandı"
+msgid "%s already has a generated armature and was skipped"
+msgstr "%s zaten oluşturulmuş bir armatüre sahip ve atlandı"
 
 # BFA - machine translated, please review
 msgid "More meshes skipped: %d"
@@ -138471,5 +138471,243 @@ msgstr "Örgüden"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove From Mesh"
-msgstr "Kaldır (Örgüden)"
+msgid "Remove Generated"
+msgstr "Oluşturulanı Kaldır"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "Seçimden Armatür"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Seçilen her nesne için bir kemik içeren tek bir armatür oluşturur ve nesneleri kemiklere bağlar\nNot: Bu rigler başlangıç poz rigleri olarak düşünülmüştür. Lütfen ihtiyaçlarınıza göre ayarlayın"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "Hangi kemiğin hangisinin üst öğesi olduğu"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "Varsa nesnelerin ebeveynlerini kullan, yoksa kemikleri parçalardan oluştur"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "Nesnelerden"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "Kemikler nesnelerin ebeveynlerini izler"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "Parçalardan"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "Büyük parçalar üst öğedir, onlara değen küçük parçalar alt öğedir"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "Eklem Yeri"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "Kemiklerin başladığı yer"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
+msgstr "Her kemik nesnesinin kökeninde başlar. Parçasından uzak olan köken, parçanın merkez çizgisiyle değiştirilir"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "Parça Merkezleri"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "Her kemik parçasının uzun merkez çizgisi üzerinde durur"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "Nesnelerin kemikleri nasıl izlediği"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "Her nesne kendi kemiğinin alt öğesidir. Değiştirici yok, vertex grubu yok"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "Sert"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "Her örgü bir Armature değiştiricisi ve bir vertex grubu alır"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "Yalnızca kemikleri oluştur"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "Seçimden Armatür tamamlandı. Kemikler: %d. Uyarılar: Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "Seçimden Armatür tamamlandı. Kemikler: %d. Ayrıntılar Bilgi düzenleyicisinde"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "Atlandı: %s - armatür bir parça değildir"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "Atlandı: %s - başka bir dosyadan bağlanmış, düzenlenemez"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "Atlandı: %s - zaten oluşturulmuş bir armatüre sahip, önce kaldırın"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "Rig yapmak için bir veya daha fazla nesne seçin"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "Kalıntılar: kaldırıldı - armatürleri silinmişti (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s geçerli sayı olmayan veya çok fazla büyük koordinatlara veya dönüşüme sahip. Önce düzeltin"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "Bağlanmadı: %s - zaten bir Armature değiştiricisi var"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "Bağlanmadı: %s - kemiklerle aynı adlı vertex grupları var"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "Bağlanmadı: %s - ebeveyni onu deforme ediyor"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "Bağlanmadı: %s - ebeveyni onun örneklerini oluşturuyor"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "Bağlanmadı: %s - bir kısıt veya sürücü Yerel Uzayını kullanıyor"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "Atlanan veya bağlanmayan: daha fazlası - aynı nedenler (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "Hiyerarşi: Parçalardan - büyük parçalar onlara değen küçük parçaları taşır"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "Hiyerarşi: Parçalardan - seçili nesnelerin ebeveyni yok"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "Hiyerarşi: Nesnelerden - nesneler arasında ebeveyn yok, kemikler köke bağlanır"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "Hiyerarşi: Nesnelerden - kemikler nesnelerin ebeveynlerini izler"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "Hiyerarşi: Nesnelerden - seçili nesnelerin ebeveynleri var"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "Hiyerarşi: en yakın parça - ebeveynsiz nesneler ona katıldı (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "Eklem Yeri: Parça Merkezleri - her kemik parçasının merkez çizgisi üzerinde durur"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "Eklem Yeri: Nesne Kökenleri - eklemler nesne kökenlerinde"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
+msgstr "Eklem Yeri: Parça Merkezleri - köken parçasından uzak (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "Eklem Yeri: Parça Merkezleri - %s için kullanıldı"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "Boş nesneler: alt kemikle birleştirildi - aynı nokta (boş nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "Kemikler: %d - kök bir tutamaçtır ve hiçbir şeyi deforme etmez"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "Üst Öge: armatür devraldı - nesneler tarafından paylaşılıyor (%s)"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "Üst Öge: yok - en üstteki nesnelerin ebeveynleri farklı"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "Bağlamak: Hiçbiri - nesneler henüz kemikleri izlemiyor"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "Bağlamak: Sert - Armature değiştiricisi ve vertex grubu (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "Bağlamak: Sert yerine Ebeveynli - ağırlık verilecek vertex grubu yok (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "Bağlamak: Sert yerine Ebeveynli - paylaşılan veya bağlı örgü verisi (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "Bağlamak: Sert yerine Ebeveynli - sıfıra ölçeklenmiş (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "Bağlamak: Sert - bu nesnelerin seçilmemiş alt öğeleri pozu izlemez (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "Bağlamak: Ebeveynli - her nesne kendi kemiğini izler (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "Kısıtlar: kemiklerin üzerine uygulanmaya devam eder (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "Animasyon: nesnelerde kalır ve onları kemiklerden ayırabilir (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "Armatür: tutuldu - başka nesneler hâlâ kullanıyor"
+
+# BFA - machine translated, please review
+msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Kaldırma: yeni yerinde bırakıldı - armatür oluşturulduktan sonra taşındı (nesneler: %d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "Seçimden Armatür"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "Seçimden"

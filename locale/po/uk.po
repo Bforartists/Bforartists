@@ -104714,8 +104714,8 @@ msgid "Make a base rig from the selected mesh objects\nNote: These rigs are mean
 msgstr "Створює базовий риг із вибраних об'єктів-сіток\nПримітка: ці риги призначені як риги стартової пози. Налаштуйте їх під свої потреби"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
-msgstr "Прибирає арматуру, створену «Арматурою із сітки» для вибраних сіток: арматуру, модифікатор і групи вершин, названі за її кістками"
+msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
+msgstr "Прибирає арматуру, створену «Арматурою із сітки» або «Арматурою із виділення» для вибраних об'єктів: арматуру, модифікатори та групи вершин інструмента, а попередні батьки повертаються"
 
 # BFA - machine translated, please review
 msgid "The selection has %s triangles. This can take several minutes."
@@ -104922,8 +104922,8 @@ msgid "The selected meshes have no faces"
 msgstr "Вибрані сітки не мають граней"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh. Remove it first."
-msgstr "%s уже має арматуру з «Арматури із сітки». Спершу приберіть її."
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s уже має створену арматуру. Спершу приберіть її."
 
 # BFA - machine translated, please review
 msgid "No center line found in the selected meshes"
@@ -104938,8 +104938,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Арматуру із сітки скасовано"
 
 # BFA - machine translated, please review
-msgid "No armature from Armature from Mesh on the selected meshes"
-msgstr "На вибраних сітках немає арматури з «Арматури із сітки»"
+msgid "No generated armature on the selected objects"
+msgstr "На вибраних об'єктах немає створеної арматури"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -104964,8 +104964,8 @@ msgstr "Арматура із сітки"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Armature from Mesh"
-msgstr "Прибрати арматуру із сітки"
+msgid "Remove Generated Armature"
+msgstr "Прибрати створену арматуру"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -105128,8 +105128,8 @@ msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
 msgstr "Залишки попереднього рига спершу видалено (сіток: %d)"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh and was skipped"
-msgstr "%s уже має арматуру з «Арматури із сітки» і був пропущений"
+msgid "%s already has a generated armature and was skipped"
+msgstr "%s уже має створену арматуру, його пропущено"
 
 # BFA - machine translated, please review
 msgid "More meshes skipped: %d"
@@ -105314,5 +105314,243 @@ msgstr "Із сітки"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove From Mesh"
-msgstr "Прибрати (із сітки)"
+msgid "Remove Generated"
+msgstr "Прибрати створене"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "Арматура із виділення"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Створює арматуру з однією кісткою на кожен вибраний об'єкт і прив'язує об'єкти до кісток\nПримітка: ці риги задумані як початкові риги для позування. Підлаштуйте їх під свої потреби"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "Яка кістка є батьком якої"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "Використовувати батьків об'єктів, якщо вони є, інакше побудувати кістки за частинами"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "З об'єктів"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "Кістки повторюють ієрархію батьків об'єктів"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "З частин"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "Великі частини є батьками, малі частини, що торкаються їх, — дочірніми"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "Суглоби в"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "Де починаються кістки"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
+msgstr "Кожна кістка починається в початку свого об'єкта. Початок, далекий від своєї частини, замінюється центральною лінією частини"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "Центрах частин"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "Кожна кістка лежить на довгій центральній лінії своєї частини"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "Як об'єкти слідують за кістками"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "Кожен об'єкт є дочірнім для своєї кістки. Без модифікаторів і груп вершин"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "Жорстка"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "Кожна сітка отримує модифікатор Armature і одну групу вершин"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "Створити лише кістки"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "Арматуру із виділення створено. Кістки: %d. Попередження: див. редактор «Інформація»"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "Арматуру із виділення створено. Кістки: %d. Докладніше в редакторі «Інформація»"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "Пропущено: %s - арматура не є частиною"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "Пропущено: %s - прив'язано з іншого файлу, його не можна редагувати"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "Пропущено: %s - уже має створену арматуру, спершу приберіть її"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "Виберіть один або кілька об'єктів для рига"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "Залишки: прибрано - їхню арматуру було видалено (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s має координати або трансформацію, що не є коректними числами або надто великі. Спершу виправте їх"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "Не прив'язано: %s - уже має модифікатор Armature"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "Не прив'язано: %s - має групи вершин, названі як кістки"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "Не прив'язано: %s - батько деформує його"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "Не прив'язано: %s - батько створює його екземпляри"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "Не прив'язано: %s - обмеження або драйвер використовує його локальний простір"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "Пропущено або не прив'язано: ще - з тих самих причин (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "Ієрархія: З частин - великі частини несуть малі частини, що торкаються їх"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "Ієрархія: З частин - вибрані об'єкти не мають батьків"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "Ієрархія: З об'єктів - серед об'єктів немає батьків, кістки кріпляться до кореня"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "Ієрархія: З об'єктів - кістки повторюють ієрархію батьків об'єктів"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "Ієрархія: З об'єктів - вибрані об'єкти мають батьків"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "Ієрархія: найближча частина - об'єкти без батька приєднано до неї (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "Суглоби в: Центрах частин - кожна кістка лежить на центральній лінії своєї частини"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "Суглоби в: Початках об'єктів - суглоби розташовані в початках об'єктів"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
+msgstr "Суглоби в: Центрах частин - початок далеко від своєї частини (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "Суглоби в: Центрах частин - використано для %s"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "Порожні об'єкти: об'єднано з дочірньою кісткою - та сама точка (порожніх: %d)"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "Кістки: %d - корінь є держаком і нічого не деформує"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "Батько: передано арматурі - спільний для об'єктів (%s)"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "Батько: немає - верхні об'єкти мають різних батьків"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "Прив'язка: Немає - об'єкти ще не слідують за кістками"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "Прив'язка: Жорстка - модифікатор Armature і група вершин (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "Прив'язка: Прив'язка до батька замість Жорсткої - немає груп вершин для вагомостей (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "Прив'язка: Прив'язка до батька замість Жорсткої - спільні або прив'язані дані сітки (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "Прив'язка: Прив'язка до батька замість Жорсткої - масштаб дорівнює нулю (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "Прив'язка: Жорстка - невибрані дочірні об'єкти не слідують за позою (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "Прив'язка: Прив'язка до батька - кожен об'єкт слідує за своєю кісткою (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "Обмеження: і далі діють поверх кісток (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "Анімація: лишається на об'єктах і може зсунути їх з кісток (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "Арматура: збережена - її ще використовують інші об'єкти"
+
+# BFA - machine translated, please review
+msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Видалення: залишено на новому місці - переміщені після створення арматури (об'єктів: %d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "Арматура із виділення"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "Із виділення"
