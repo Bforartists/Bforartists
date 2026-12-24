@@ -184963,8 +184963,8 @@ msgid "Make a base rig from the selected mesh objects\nNote: These rigs are mean
 msgstr "Crea un rig base a partir de los objetos de malla seleccionados\nNota: Estos rigs están pensados como rigs de pose inicial. Ajústalos a tus necesidades"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
-msgstr "Quita el esqueleto que Esqueleto desde malla creó para las mallas seleccionadas: esqueleto, modificador y los grupos de vértices con el nombre de sus huesos"
+msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
+msgstr "Quita el esqueleto que Esqueleto desde malla o Esqueleto desde selección creó para los objetos seleccionados: esqueleto, modificadores y grupos de vértices de la herramienta, y vuelven los superiores anteriores"
 
 # BFA - machine translated, please review
 msgid "The selection has %s triangles. This can take several minutes."
@@ -185167,8 +185167,8 @@ msgid "The selected meshes have no faces"
 msgstr "Las mallas seleccionadas no tienen caras"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh. Remove it first."
-msgstr "%s ya tiene un esqueleto de Esqueleto desde malla. Quítelo primero."
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s ya tiene un esqueleto generado. Quítelo primero."
 
 # BFA - machine translated, please review
 msgid "No center line found in the selected meshes"
@@ -185183,8 +185183,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Esqueleto desde malla cancelado"
 
 # BFA - machine translated, please review
-msgid "No armature from Armature from Mesh on the selected meshes"
-msgstr "No hay esqueleto de Esqueleto desde malla en las mallas seleccionadas"
+msgid "No generated armature on the selected objects"
+msgstr "No hay ningún esqueleto generado en los objetos seleccionados"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -185209,8 +185209,8 @@ msgstr "Esqueleto desde malla"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Armature from Mesh"
-msgstr "Quitar esqueleto desde malla"
+msgid "Remove Generated Armature"
+msgstr "Quitar esqueleto generado"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -185373,8 +185373,8 @@ msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
 msgstr "Se quitaron antes los restos de un rig anterior (mallas: %d)"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh and was skipped"
-msgstr "%s ya tiene un esqueleto de Esqueleto desde malla y se omitió"
+msgid "%s already has a generated armature and was skipped"
+msgstr "%s ya tiene un esqueleto generado y se omitió"
 
 # BFA - machine translated, please review
 msgid "More meshes skipped: %d"
@@ -185559,5 +185559,243 @@ msgstr "Desde malla"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove From Mesh"
-msgstr "Quitar (desde malla)"
+msgid "Remove Generated"
+msgstr "Quitar generado"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "Esqueleto desde selección"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Crea un esqueleto con un hueso por cada objeto seleccionado y enlaza los objetos a los huesos\nNota: estos rigs están pensados como rigs de pose iniciales. Ajústelos a sus necesidades"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "Qué hueso es el superior de cuál"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "Usa los superiores de los objetos si los hay; si no, construye los huesos a partir de las piezas"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "Desde objetos"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "Los huesos siguen a los superiores de los objetos"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "Desde piezas"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "Las piezas grandes son superiores; las piezas pequeñas que las tocan son hijas"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "Articulaciones en"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "Dónde empiezan los huesos"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
+msgstr "Cada hueso empieza en el origen de su objeto. Un origen alejado de su pieza se sustituye por la línea central de la pieza"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "Centros de piezas"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "Cada hueso queda sobre la línea central larga de su pieza"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "Cómo siguen los objetos a los huesos"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "Cada objeto es hijo de su hueso. Sin modificador ni grupos de vértices"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "Rígido"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "Cada malla recibe un modificador Armature y un grupo de vértices"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "Crear solo los huesos"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "Esqueleto desde selección listo. Huesos: %d. Advertencias: mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "Esqueleto desde selección listo. Huesos: %d. Más en el editor Info"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "Omitido: %s - un esqueleto no es una pieza"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "Omitido: %s - vinculado desde otro archivo, no se puede editar"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "Omitido: %s - ya tiene un esqueleto generado, quítelo primero"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "Seleccione uno o más objetos para riggear"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "Restos: eliminados - su esqueleto fue borrado (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s tiene coordenadas o una transformación que no son números válidos o son demasiado grandes. Corríjalas primero"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "Sin enlazar: %s - ya tiene un modificador Armature"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "Sin enlazar: %s - tiene grupos de vértices con el nombre de los huesos"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "Sin enlazar: %s - su superior lo deforma"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "Sin enlazar: %s - su superior crea instancias de él"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "Sin enlazar: %s - una restricción o un controlador usa su espacio local"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "Omitidos o sin enlazar: más - mismos motivos (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "Jerarquía: Desde piezas - las piezas grandes llevan las piezas pequeñas que las tocan"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "Jerarquía: Desde piezas - los objetos seleccionados no tienen superiores"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "Jerarquía: Desde objetos - no hay superiores entre los objetos, los huesos cuelgan de la raíz"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "Jerarquía: Desde objetos - los huesos siguen a los superiores de los objetos"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "Jerarquía: Desde objetos - los objetos seleccionados tienen superiores"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "Jerarquía: pieza más cercana - los objetos sin superior se unieron a ella (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "Articulaciones en: Centros de piezas - cada hueso queda sobre la línea central de su pieza"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "Articulaciones en: Origen de objetos - las articulaciones están en los orígenes de los objetos"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
+msgstr "Articulaciones en: Centros de piezas - origen alejado de su pieza (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "Articulaciones en: Centros de piezas - usado para %s"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "Vacíos: fusionados con el hueso hijo - mismo punto (vacíos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "Huesos: %d - la raíz es un control y no deforma nada"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "Superior: asumido por el esqueleto - compartido por los objetos (%s)"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "Superior: ninguno - los objetos superiores tienen superiores distintos"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "Enlazar: Ninguno - los objetos todavía no siguen a los huesos"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "Enlazar: Rígido - modificador Armature y grupo de vértices (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "Enlazar: Emparentado en vez de Rígido - no hay grupos de vértices que ponderar (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "Enlazar: Emparentado en vez de Rígido - datos de malla compartidos o vinculados (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "Enlazar: Emparentado en vez de Rígido - escalados a cero (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "Enlazar: Rígido - los hijos no seleccionados de estos objetos no siguen la pose (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "Enlazar: Emparentado - cada objeto sigue a su hueso (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "Restricciones: siguen aplicándose encima de los huesos (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "Animación: permanece en los objetos y puede separarlos de los huesos (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "Esqueleto: conservado - otros objetos todavía lo usan"
+
+# BFA - machine translated, please review
+msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Quitar: se dejan en el nuevo lugar - movidos desde que se creó el esqueleto (objetos: %d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "Esqueleto desde selección"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "Desde selección"

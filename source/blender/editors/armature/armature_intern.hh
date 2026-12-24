@@ -42,6 +42,8 @@ void ARMATURE_OT_bone_primitive_add(wmOperatorType *ot);
  * are `OBJECT_OT_*` (Object Mode) but registered with the armature operators of this module. */
 void OBJECT_OT_armature_from_mesh(wmOperatorType *ot);
 void OBJECT_OT_armature_from_mesh_remove(wmOperatorType *ot);
+/* BFA - Armature from Selection (#7381): in `from_selection/`, also an Object Mode operator. */
+void OBJECT_OT_armature_from_selection(wmOperatorType *ot);
 
 void ARMATURE_OT_align(wmOperatorType *ot);
 void ARMATURE_OT_calculate_roll(wmOperatorType *ot);

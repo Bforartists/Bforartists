@@ -50,4 +50,18 @@ struct OrientedBox {
  */
 OrientedBox fit_oriented_box(const TriMeshRef &mesh, Span<int> tri_ids);
 
+/* BFA - shared with Armature from Selection (#7381). */
+
+struct BoneFit {
+  float3 head;
+  float3 tail;
+  float3 roll;
+};
+
+/**
+ * Where the bone of a part lies in its box (see from_mesh_pieces.cc for the rules). \a away points
+ * from the parent to the part, \a has_parent is false for a part nothing carries.
+ */
+BoneFit fit_piece_bone(const OrientedBox &box, const float3 &away, bool has_parent);
+
 }  // namespace blender::ed::armature::from_mesh

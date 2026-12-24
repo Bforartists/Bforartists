@@ -71,6 +71,12 @@ set(SRC
   from_mesh/from_mesh_voxel.cc
   from_mesh/from_mesh_weights.cc
 
+  # BFA - Armature from Selection (#7381), Bforartists only.
+  from_selection/armature_from_selection.cc
+  from_selection/from_selection.hh
+  from_selection/from_selection_plan.cc
+  from_selection/from_selection_scene.cc
+
   armature_intern.hh
   meshlaplacian.h
 )
