@@ -168429,8 +168429,8 @@ msgid "Make a base rig from the selected mesh objects\nNote: These rigs are mean
 msgstr "선택한 메시 오브젝트로 기본 리그를 만듭니다\n참고: 이 리그들은 시작 포즈용 리그입니다. 필요에 맞게 조정하세요"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh made for the selected meshes: armature, modifier and the vertex groups named after its bones"
-msgstr "선택한 메시에 대해 메시에서 아마츄어가 만든 아마츄어를 제거합니다: 아마츄어, 모디파이어, 그리고 해당 뼈대 이름의 버텍스 그룹"
+msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
+msgstr "선택한 오브젝트에 대해 메시에서 아마츄어 또는 선택에서 아마츄어가 만든 아마츄어를 제거합니다: 아마츄어, 도구의 모디파이어와 버텍스 그룹, 그리고 이전 부모가 복원됩니다"
 
 # BFA - machine translated, please review
 msgid "The selection has %s triangles. This can take several minutes."
@@ -168633,8 +168633,8 @@ msgid "The selected meshes have no faces"
 msgstr "선택한 메시에 면이 없습니다"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh. Remove it first."
-msgstr "%s에는 이미 메시에서 아마츄어로 만든 아마츄어가 있습니다. 먼저 제거하세요."
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s에는 생성된 아마츄어가 이미 있습니다. 먼저 제거하세요."
 
 # BFA - machine translated, please review
 msgid "No center line found in the selected meshes"
@@ -168649,8 +168649,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "메시에서 아마츄어가 취소되었습니다"
 
 # BFA - machine translated, please review
-msgid "No armature from Armature from Mesh on the selected meshes"
-msgstr "선택한 메시에 메시에서 아마츄어로 만든 아마츄어가 없습니다"
+msgid "No generated armature on the selected objects"
+msgstr "선택한 오브젝트에 생성된 아마츄어가 없습니다"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -168675,8 +168675,8 @@ msgstr "메시에서 아마츄어"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Armature from Mesh"
-msgstr "메시에서 아마츄어 제거"
+msgid "Remove Generated Armature"
+msgstr "생성된 아마츄어 제거"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -168839,8 +168839,8 @@ msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
 msgstr "이전 리그의 잔여물을 먼저 제거했습니다 (메시: %d)"
 
 # BFA - machine translated, please review
-msgid "%s already has an armature from Armature from Mesh and was skipped"
-msgstr "%s에는 이미 메시에서 아마츄어로 만든 아마츄어가 있어 건너뛰었습니다"
+msgid "%s already has a generated armature and was skipped"
+msgstr "%s에는 생성된 아마츄어가 이미 있어 건너뛰었습니다"
 
 # BFA - machine translated, please review
 msgid "More meshes skipped: %d"
@@ -169025,5 +169025,243 @@ msgstr "메시에서"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove From Mesh"
-msgstr "제거 (메시에서)"
+msgid "Remove Generated"
+msgstr "생성 항목 제거"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "선택에서 아마츄어"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "선택한 오브젝트마다 뼈대 하나씩을 가진 아마츄어를 만들고 오브젝트를 뼈대에 바인딩합니다\n참고: 이 리그는 시작용 포즈 리그입니다. 필요에 맞게 조정하세요"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "어떤 뼈대가 어떤 뼈대의 부모인지"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "오브젝트의 부모 관계가 있으면 사용하고, 없으면 부품에서 뼈대를 만듭니다"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "오브젝트에서"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "뼈대가 오브젝트의 부모 관계를 따릅니다"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "부품에서"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "큰 부품은 부모, 그에 닿는 작은 부품은 자식입니다"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "관절 위치"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "뼈대가 시작하는 위치"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
+msgstr "각 뼈대는 해당 오브젝트의 오리진에서 시작합니다. 부품에서 멀리 떨어진 오리진은 부품의 중심선으로 대체합니다"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "부품 중심"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "각 뼈대는 해당 부품의 긴 중심선 위에 놓입니다"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "오브젝트가 뼈대를 따르는 방식"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "각 오브젝트는 해당 뼈대의 자식입니다. 모디파이어와 버텍스 그룹이 없습니다"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "리지드"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "각 메시에 Armature 모디파이어와 버텍스 그룹 하나를 추가합니다"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "뼈대만 만듭니다"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "선택에서 아마츄어 완료. 뼈대: %d. 경고: 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "선택에서 아마츄어 완료. 뼈대: %d. 자세한 내용은 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "건너뜀: %s - 아마츄어는 부품이 아닙니다"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "건너뜀: %s - 다른 파일에서 연결되어 편집할 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "건너뜀: %s - 생성된 아마츄어가 이미 있습니다. 먼저 제거하세요"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "리그할 오브젝트를 하나 이상 선택하세요"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "남은 항목: 제거함 - 해당 아마츄어가 삭제되었음 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s의 좌표 또는 변환이 올바른 숫자가 아니거나 너무 큽니다. 먼저 수정하세요"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "바인딩 안 함: %s - Armature 모디파이어가 이미 있음"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "바인딩 안 함: %s - 뼈대와 같은 이름의 버텍스 그룹이 있음"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "바인딩 안 함: %s - 부모가 변형함"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "바인딩 안 함: %s - 부모가 인스턴스를 만듦"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "바인딩 안 함: %s - 컨스트레인트 또는 드라이버가 로컬 공간을 사용함"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "건너뛰었거나 바인딩 안 함: 그 외 - 같은 이유 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "계층 구조: 부품에서 - 큰 부품이 닿는 작은 부품을 지지함"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "계층 구조: 부품에서 - 선택한 오브젝트에 부모가 없음"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "계층 구조: 오브젝트에서 - 오브젝트 사이에 부모가 없어 뼈대가 루트에 연결됨"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "계층 구조: 오브젝트에서 - 뼈대가 오브젝트의 부모 관계를 따름"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "계층 구조: 오브젝트에서 - 선택한 오브젝트에 부모가 있음"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "계층 구조: 가장 가까운 부품 - 부모 없는 오브젝트를 연결함 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "관절 위치: 부품 중심 - 각 뼈대가 해당 부품의 중심선 위에 있음"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "관절 위치: 오브젝트 오리진 - 관절이 오브젝트 오리진에 있음"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
+msgstr "관절 위치: 부품 중심 - 오리진이 부품에서 떨어져 있음 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "관절 위치: 부품 중심 - %s에 사용함"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "엠프티: 자식 뼈대에 병합함 - 같은 지점 (엠프티: %d)"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "뼈대: %d - 루트는 조작용이며 아무것도 변형하지 않음"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "부모: 아마츄어가 이어받음 - 오브젝트가 공유함 (%s)"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "부모: 없음 - 최상위 오브젝트의 부모가 서로 다름"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "바인딩함: None - 오브젝트가 아직 뼈대를 따르지 않음"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "바인딩함: 리지드 - Armature 모디파이어와 버텍스 그룹 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "바인딩함: 리지드 대신 페어런트 - 웨이트를 줄 버텍스 그룹이 없음 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "바인딩함: 리지드 대신 페어런트 - 공유 또는 연결된 메시 데이터 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "바인딩함: 리지드 대신 페어런트 - 크기가 0 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "바인딩함: 리지드 - 선택하지 않은 자식은 포즈를 따르지 않음 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "바인딩함: 페어런트 - 각 오브젝트가 해당 뼈대를 따름 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "컨스트레인트: 뼈대 위에 계속 적용됨 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "애니메이션: 오브젝트에 남아 뼈대에서 벗어날 수 있음 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "아마츄어: 유지함 - 다른 오브젝트가 아직 사용함"
+
+# BFA - machine translated, please review
+msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "제거: 새 위치에 둠 - 아마츄어를 만든 뒤 이동됨 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "선택에서 아마츄어"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "선택에서"
