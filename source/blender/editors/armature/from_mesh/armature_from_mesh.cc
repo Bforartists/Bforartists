@@ -2177,8 +2177,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   Vector<Object *> meshes_to_rig;
   Vector<Object *> skipped_rigged;
   for (Object *ob : selected) {
-    /* BFA - the same for a rig of Armature from Selection (#7381): neither tool takes an object out
-     * of the other one's rig. */
+    /* BFA - the same for a rig of Armature from Selection (#7381): neither tool takes an object
+     * out of the other one's rig. */
     if (rig_to_remove_of(ob) != nullptr ||
         ed::armature::from_selection::live_rig(*bmain, *ob) != nullptr)
     {

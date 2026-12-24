@@ -585,7 +585,8 @@ static void build_from_parts(Tree &tree, const Span<Part> parts, Distances &dist
       const float place_volume = volume[places[i].target];
       const float pick_volume = volume[places[pick].target];
       if (places[i].distance <= places[pick].distance + TOUCH_TIE &&
-          (place_volume > pick_volume || (place_volume == pick_volume && volume[i] > volume[pick])))
+          (place_volume > pick_volume ||
+           (place_volume == pick_volume && volume[i] > volume[pick])))
       {
         pick = i;
       }
