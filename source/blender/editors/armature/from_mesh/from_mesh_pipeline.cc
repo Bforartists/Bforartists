@@ -727,7 +727,9 @@ static RigResult single_bone_rig(const AnalysisInput &in, const std::optional<Mi
  * #build_assembly_rig). Only the longest piece and pieces clearly longer than this one can carry
  * it, so two equal pieces (a pair of eyes) never hang on each other; the longest stays on the
  * root. On a symmetric rig a piece of one side hangs on that side or on the middle, a middle
- * piece on the middle only, so that the rig stays mirrored. Only parents change, no bone moves.
+ * piece on the middle only, so that the rig stays mirrored. A piece with a wide gap to everything
+ * (the arms of a character whose torso is another object) stays on the root: hung on the nearest
+ * bone, one arm swung the other. Only parents change, no bone moves.
  *
  * \a all_bones has the root at 0, \a bone_chain is -1 for bones that do not deform, pieces come
  * longest first and \a piece_first is the first bone of each.
@@ -737,10 +739,13 @@ static void hang_loose_pieces(MutableSpan<BoneSpec> all_bones,
                               const Span<char> bone_side,
                               const Span<int> piece_first,
                               const Span<double> piece_length,
+                              const float diagonal,
                               const bool symmetric)
 {
   /* "Clearly longer", as #LARGER_PART of separate pieces does for volumes. */
   constexpr double LONGER_PIECE = 1.2;
+  /* Farther than this share of the size from every other bone and a piece hangs on nothing. */
+  constexpr float MAX_GAP = 0.15f;
   for (const int piece : piece_first.index_range().drop_front(1)) {
     const int first = piece_first[piece];
     const int end = piece + 1 < piece_first.size() ? piece_first[piece + 1] :
@@ -753,7 +758,7 @@ static void hang_loose_pieces(MutableSpan<BoneSpec> all_bones,
       }
     }
     int best = -1;
-    float best_distance = std::numeric_limits<float>::max();
+    float best_distance = math::square(MAX_GAP * diagonal);
     for (const int other : IndexRange(piece)) {
       if (other != 0 && !(piece_length[other] > LONGER_PIECE * piece_length[piece])) {
         continue;
@@ -1296,7 +1301,8 @@ static RigResult analyse_once(const AnalysisInput &in,
     piece_root_radii.append(g.Rin[root]);
   }
   if (multi && cc.method == "LIMBS") {
-    hang_loose_pieces(all_bones, bone_chain, bone_side, piece_first, piece_length, symmetric);
+    hang_loose_pieces(
+        all_bones, bone_chain, bone_side, piece_first, piece_length, diag, symmetric);
   }
   if (multi) {
     /* Under the root of the biggest piece (pieces are sorted longest first). */
