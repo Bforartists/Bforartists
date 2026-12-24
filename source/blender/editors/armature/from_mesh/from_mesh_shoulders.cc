@@ -16,7 +16,8 @@
  * often no recognized hand on one side. There the arm walk also runs on arms without a hand, and a
  * body with one shoulder found gets the other one as the mirror image about the middle of the head
  * (the reference rigs of such characters are mirror images about it to within 0.001 of the height;
- * the legs are not the middle of a posed body). Only for a body on exactly two legs with the
+ * the legs are not the middle of a posed body). A body that leans or twists gets no mirrored
+ * shoulder, see #mirror_of_torso. Only for a body on exactly two legs with the
  * shoulders well above them: tentacles and other limbs are left alone.
  *
  * Invariants:
@@ -85,6 +86,9 @@ constexpr float PLAIN_UPPER_SHARE = 0.55f;
 /** A chain without a shoulder belongs to the mirrored one when it passes this many arm radii near
  * it. */
 constexpr float MIRROR_REACH = 2.5f;
+/** The chest and the head (or the mirror plane) agree within this share of the body height. Upright
+ * characters are off by 0.001, heads tilted by 25 degrees and bodies that lean by 0.015 to 0.12. */
+constexpr float MIRROR_OFF_MIDDLE = 0.01f;
 
 /** The surface the arm is measured on: the analysed mesh and the shells left out of it (a sleeve
  * that is a shell of its own is the outside of the arm). */
@@ -447,6 +451,55 @@ float3 middle_above(const PartsContext &ctx, const float z, const float top)
   return float3(median(x), median(y), z);
 }
 
+/** True when the mesh has material around the point, in its horizontal section. */
+bool is_in_mesh(const PartsContext &ctx, const float3 &point)
+{
+  const Section section = section_mesh(
+      ctx.positions, ctx.tris, point, float3(0.0f, 0.0f, 1.0f));
+  return std::any_of(section.loops.begin(), section.loops.end(), [&](const SectionLoop &loop) {
+    return section.contains(loop, point);
+  });
+}
+
+/**
+ * The X about which one shoulder is the mirror image of the other. That is the middle of the head
+ * when the chest stands below it, else the middle of the chest when the chest is upright and
+ * stands over the mirror plane of the body (the head is only tilted). No value when neither holds:
+ * the body leans or bends sideways, a mirrored shoulder would land in the neck or in the air.
+ */
+std::optional<float> mirror_of_torso(const PartsContext &ctx,
+                                     const float shoulder_z,
+                                     const float head_x,
+                                     const float height)
+{
+  Vector<float, 3> chest;
+  for (const float up : {0.0f, 0.02f, 0.04f}) {
+    const Section section = section_mesh(ctx.positions,
+                                         ctx.tris,
+                                         float3(0.0f, 0.0f, shoulder_z + up * height),
+                                         float3(0.0f, 0.0f, 1.0f));
+    const SectionLoop *widest = nullptr;
+    for (const SectionLoop &loop : section.loops) {
+      if (widest == nullptr || loop.area > widest->area) {
+        widest = &loop;
+      }
+    }
+    if (widest == nullptr) {
+      return std::nullopt;
+    }
+    chest.append(widest->centroid.x);
+  }
+  std::sort(chest.begin(), chest.end());
+  const float limit = MIRROR_OFF_MIDDLE * height;
+  if (std::abs(chest[1] - head_x) <= limit) {
+    return head_x;
+  }
+  if (chest[2] - chest[0] <= limit && std::abs(chest[1] - ctx.x0) <= limit) {
+    return chest[1];
+  }
+  return std::nullopt;
+}
+
 /** The bones of the chain `chain` that are no recognized part, from the body outwards. */
 Vector<int> chain_bones(const PieceBones &pb, const int chain)
 {
@@ -778,7 +831,7 @@ std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
                  nullptr);
   }
 
-  /* One shoulder: the other one is its mirror image about the middle of the head. */
+  /* One shoulder: the other one is its mirror image about the middle of the body. */
   if (names[0].empty() == names[1].empty()) {
     return names[0].empty() ?
                std::nullopt :
@@ -793,12 +846,19 @@ std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
       radius = b.radius_tail;
     }
   }
-  const float3 middle = middle_above(ctx, joint.z, stance->top);
+  float3 middle = middle_above(ctx, joint.z, stance->top);
   if (!stands_as_shoulder(joint, middle)) {
     return std::nullopt;
   }
+  /* A tilted head, a bent or a twisted torso has no mirror plane through the head. */
+  const std::optional<float> mirror_x = mirror_of_torso(
+      ctx, joint.z, middle.x, stance->top - *ctx.ground);
+  if (!mirror_x) {
+    return std::nullopt;
+  }
+  middle.x = *mirror_x;
   joint.x = 2.0f * middle.x - joint.x;
-  if ((joint.x - middle.x) * (missing == 0 ? 1.0f : -1.0f) <= 0.0f) {
+  if ((joint.x - middle.x) * (missing == 0 ? 1.0f : -1.0f) <= 0.0f || !is_in_mesh(ctx, joint)) {
     return std::nullopt;
   }
   /* The arm that carries the weapon: a chain that passes by the joint and goes on outwards. */
