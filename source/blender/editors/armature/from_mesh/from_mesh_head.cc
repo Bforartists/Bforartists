@@ -68,8 +68,12 @@ constexpr float JOINT_OFF_MIDDLE = 0.5f;
 /** BFA - heads round 2 (#7373): the mouth line of the weight split (study 10): a notch of the
  * profile in this range of the height from the chin to the top, at least this deep (share of that
  * height), below the nose tip which is looked for above #MOUTH_NOSE_MIN. Without one: this high. */
-constexpr float MOUTH_LOW = 0.1f, MOUTH_HIGH = 0.32f, MOUTH_NOTCH = 0.012f, MOUTH_DEFAULT = 0.2f;
+constexpr float MOUTH_LOW = 0.1f, MOUTH_HIGH = 0.32f, MOUTH_NOTCH = 0.006f, MOUTH_DEFAULT = 0.2f;
 constexpr float MOUTH_NOSE_MIN = 0.18f;
+/** The lips meet between these shares of the way from the chin to the tip of the nose. Below is the
+ * fold over the chin, above the hollow under the nose, which is often the deeper one: with it the
+ * upper lip went down with the jaw. */
+constexpr float MOUTH_NOSE_LOW = 0.38f, MOUTH_NOSE_HIGH = 0.72f;
 /** BFA - heads round 2 (#7373): the neck starts at most this many head half widths further forward
  * than the head joint. Upright and leaning bodies of the test set stay below it, a hunched zombie
  * whose center line ran into the tongue is far above. */
@@ -186,12 +190,41 @@ struct HeadShape {
   bool neck = false;
 };
 
+/** BFA - heads round 2 (#7373): how far the face reaches in front of `middle_y` at height `z`, right
+ * beside the mirror plane. The corners of an open mouth and the cheeks do not count. */
+float profile_depth(const PartsContext &ctx,
+                    const float z,
+                    const float half_width,
+                    const float middle_y,
+                    const float front)
+{
+  /* A hair beside the plane, where many meshes have their vertices. */
+  const float x = ctx.x0 + 0.01f * half_width;
+  const Section section = section_mesh(
+      ctx.positions, ctx.tris, float3(ctx.x0, 0.0f, z), float3(0.0f, 0.0f, 1.0f));
+  float depth = std::numeric_limits<float>::lowest();
+  for (const SectionLoop &loop : section.loops) {
+    auto corner = [&](const int i) {
+      const float2 c = loop.corners[i];
+      return section.point + section.axis_u * c.x + section.axis_v * c.y;
+    };
+    for (const int i : loop.corners.index_range()) {
+      const float3 a = corner(i), b = corner((i + 1) % loop.corners.size());
+      if ((a.x < x) != (b.x < x)) {
+        const float y = math::interpolate(a.y, b.y, (x - a.x) / (b.x - a.x));
+        depth = std::max(depth, front * (y - middle_y));
+      }
+    }
+  }
+  return depth;
+}
+
 /**
  * BFA - heads round 2 (#7373): where the mouth line ends in front, for the weight split: the
  * deepest notch of the profile between #MOUTH_LOW and #MOUTH_HIGH of the height from the chin to
  * the top, when it is at least #MOUTH_NOTCH of that height deep, else #MOUTH_DEFAULT (study 10).
  * The notch is a hollow with the face reaching further both below it and above it, up to the tip of
- * the nose.
+ * the nose, where lips can be (#MOUTH_NOSE_LOW, #MOUTH_NOSE_HIGH).
  */
 float mouth_height(const PartsContext &ctx,
                    const float half_width,
@@ -200,15 +233,12 @@ float mouth_height(const PartsContext &ctx,
                    const float height,
                    const float front)
 {
-  constexpr int STEPS = 41;
-  Array<float> depth(STEPS, std::numeric_limits<float>::lowest());
+  constexpr int STEPS = 81;
+  Array<float> depth(STEPS);
   Array<float> at(STEPS);
   for (const int i : IndexRange(STEPS)) {
     at[i] = 0.5f * i / (STEPS - 1);
-    const Level level = level_at(ctx, chin_z + at[i] * height, half_width);
-    if (level.area > 0.0f) {
-      depth[i] = front * ((front < 0.0f ? level.y_min : level.y_max) - middle_y);
-    }
+    depth[i] = profile_depth(ctx, chin_z + at[i] * height, half_width, middle_y, front);
   }
   int nose = 0;
   for (const int i : IndexRange(STEPS)) {
@@ -218,16 +248,29 @@ float mouth_height(const PartsContext &ctx,
   }
   float mouth = MOUTH_DEFAULT, deepest = MOUTH_NOTCH * height;
   for (int i = 1; i < nose; i++) {
-    if (at[i] < MOUTH_LOW || at[i] > MOUTH_HIGH || depth[i] == std::numeric_limits<float>::lowest())
+    if (at[i] < std::max(MOUTH_LOW, MOUTH_NOSE_LOW * at[nose]) ||
+        at[i] > std::min(MOUTH_HIGH, MOUTH_NOSE_HIGH * at[nose]) ||
+        depth[i] == std::numeric_limits<float>::lowest())
     {
       continue;
+    }
+    if (depth[i] > depth[i - 1] || depth[i] > depth[i + 1]) {
+      continue; /* On the slope of the hollow under the nose, not the bottom of a notch. */
     }
     const float below = *std::max_element(depth.begin(), depth.begin() + i);
     const float above = *std::max_element(depth.begin() + i + 1, depth.begin() + nose + 1);
     const float notch = std::min(below, above) - depth[i];
     if (notch > deepest) {
       deepest = notch;
-      mouth = at[i];
+      /* An open mouth is a wide notch: the line runs through the middle of it. */
+      int low = i, high = i;
+      while (depth[low - 1] < depth[i] + 0.5f * notch) {
+        low--;
+      }
+      while (depth[high + 1] < depth[i] + 0.5f * notch) {
+        high++;
+      }
+      mouth = 0.5f * (at[low] + at[high]);
     }
   }
   return chin_z + mouth * height;
@@ -539,7 +582,16 @@ void place_heads(const PartsContext &piece,
     for (int up = k; up >= 0 && !arm; up = pb.bones[up].parent) {
       arm = all_shoulders.contains(up);
     }
-    if (part || pb.chain[k] < 0 || arm || base_name(b).starts_with("tail")) {
+    if (part || pb.chain[k] < 0 || arm) {
+      continue;
+    }
+    if (base_name(b).starts_with("tail")) {
+      /* BFA - heads round 2 (#7373): a tail stays, also a raised one. But with clothes in the mesh
+       * the piece of center line in the neck and face can be called `tail`: that one goes, it took
+       * the mouth away from the jaw. */
+      drop[k] = pb.side[k] == 0 && on_head(b.head) && on_head(b.tail) &&
+                std::max(b.head.z, b.tail.z) > head.joint.z &&
+                std::min(b.head.z, b.tail.z) > shoulder.z;
       continue;
     }
     if (above(k, head.neck_base.z) && (!plain || (on_head(b.head) && on_head(b.tail)))) {
