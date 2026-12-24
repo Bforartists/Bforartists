@@ -61,8 +61,16 @@ static const float3 PARITY_DIRECTIONS[3] = {float3(0.577f, 0.369f, 0.731f),
  * test units with forced Blob; shares of the box diagonal. */
 /** A joint this close to the surface counts as inside (an open sheet has no inside). */
 constexpr float BLOB_ON_SURFACE = 0.002f;
-/** The last bone of a chain with both ends this far out in the air belongs to no part. */
-constexpr float BLOB_FLOATING = 0.02f;
+/** The last bone of a chain with both ends this far out in the air belongs to no part. Nearer ones
+ * move in: with 0.02 a ray lost the outer half of its wings. */
+constexpr float BLOB_FLOATING = 0.05f;
+/** A joint goes to the middle of the part it is moved into, but at most this deep. The middle of a
+ * long tail hit from its end is far away from the joint. */
+constexpr float BLOB_DEPTH = 0.03f;
+/** A joint without an inside place of its own looks for one along its bone, up to this share of
+ * the bone, so that a wing keeps its last bone. */
+constexpr float BLOB_ALONG_MAX = 0.7f;
+constexpr float BLOB_ALONG_STEP = 0.1f;
 /** A bone that the move made shorter than this is removed. */
 constexpr float BLOB_EMPTY = 0.004f;
 
@@ -161,7 +169,7 @@ struct BlobJoint {
   /** How far out of the mesh it was, 0 inside. */
   float out = 0.0f;
   float3 target;
-  /** No inside place was found: the plane runs past the shape there. Its bones go. */
+  /** No inside place was found, also not along its bones: those bones go. */
   bool stuck = false;
 };
 
@@ -182,8 +190,12 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
   auto mirror = [&](const float3 &q) { return float3(2.0f * ctx.x0 - q.x, q.y, q.z); };
   const bool on_plane = ctx.symmetric && std::abs(p.x - ctx.x0) <= TWIN_BONE_FLOOR * ctx.diagonal;
   auto good = [&](const float3 &q) {
-    return blob_inside(ctx, bvh, q) &&
-           (!ctx.symmetric || on_plane || blob_inside(ctx, bvh, mirror(q)));
+    if (!ctx.symmetric || on_plane) {
+      return blob_inside(ctx, bvh, q);
+    }
+    /* A joint of the left side stays on the left side. */
+    return (q.x - ctx.x0) * (p.x - ctx.x0) > 0.0f && blob_inside(ctx, bvh, q) &&
+           blob_inside(ctx, bvh, mirror(q));
   };
   BlobJoint out;
   out.target = p;
@@ -216,7 +228,10 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
     }
   }
   const float step = STEP_SHARE * ctx.diagonal;
-  float best = 1e30f;
+  /* A place further away than this belongs to another part: the tip of a tail that no ray hits
+   * went to the body. The surface point is the better place then. */
+  const float reach = near.distance + BLOB_FLOATING * ctx.diagonal;
+  float best = reach;
   for (float3 direction : directions) {
     if (on_plane) {
       direction.x = 0.0f;
@@ -229,7 +244,7 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
     if (hits.size() < 2) {
       continue;
     }
-    const float along = 0.5f * (hits[0] + hits[1]);
+    const float along = std::min(0.5f * (hits[0] + hits[1]), hits[0] + BLOB_DEPTH * ctx.diagonal);
     const float3 q = p + direction * along;
     if (along < best && good(q)) {
       best = along;
@@ -248,7 +263,7 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
       }
     }
   }
-  if (best == 1e30f) {
+  if (best == reach) {
     /* A sheet has no stretch to go through: the surface point itself, of this side or the mirrored
      * one. None on both sides: the two halves of the mesh differ here. */
     Vector<float3> surface = {near.point};
@@ -274,13 +289,14 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
 
 }  // namespace
 
-void keep_blob_bones_inside(const PartsContext &ctx,
+bool keep_blob_bones_inside(const PartsContext &ctx,
                             const SurfaceBVH &bvh,
                             Vector<BoneSpec> &bones)
 {
   if (ctx.tris.is_empty()) {
-    return;
+    return true;
   }
+  const Vector<BoneSpec> before = bones;
   /* A `.R` bone follows its `.L` twin: only the middle and the `.L` bones are searched. */
   Vector<int> twin(bones.size(), -1);
   if (ctx.symmetric) {
@@ -320,6 +336,40 @@ void keep_blob_bones_inside(const PartsContext &ctx,
     }
   });
 
+  /* A joint without an inside place moves along its bone to the first place that has one. Two feet
+   * without a body between them share a joint in the empty middle: each side bone gets its own. */
+  auto on_plane = [&](const int place) {
+    return ctx.symmetric && std::abs(places[place].x - ctx.x0) <= TWIN_BONE_FLOOR * ctx.diagonal;
+  };
+  Vector<BlobJoint> found = joints;
+  for (const int i : bones.index_range()) {
+    for (const int e : IndexRange(2)) {
+      const int place = ends[i][e], other = ends[i][1 - e];
+      if (place < 0 || !joints[place].stuck || !found[place].stuck) {
+        continue;
+      }
+      const float3 from = places[place];
+      const float3 to = joints[other].stuck ? places[other] : joints[other].target;
+      for (float t = BLOB_ALONG_STEP; t <= BLOB_ALONG_MAX; t += BLOB_ALONG_STEP) {
+        BlobJoint moved = blob_joint(ctx, bvh, math::interpolate(from, to, t));
+        if (moved.stuck) {
+          continue;
+        }
+        moved.out = joints[place].out;
+        if (on_plane(place) && !on_plane(other)) {
+          ends[i][e] = places.size();
+          places.append(from);
+          joints.append(moved);
+          found.append(moved);
+        }
+        else {
+          found[place] = moved;
+        }
+        break;
+      }
+    }
+  }
+  joints = std::move(found);
   Vector<bool> gone(bones.size(), false);
   Vector<int> children(bones.size(), 0);
   for (const BoneSpec &b : bones) {
@@ -409,7 +459,8 @@ void keep_blob_bones_inside(const PartsContext &ctx,
     any |= ends[i][0] >= 0 && !gone[i];
   }
   if (!any) {
-    gone.fill(false);
+    bones = before;
+    return false;
   }
   /* The list without the removed bones: children hang on the next bone above. */
   Vector<int> new_of(bones.size(), -1);
@@ -430,6 +481,7 @@ void keep_blob_bones_inside(const PartsContext &ctx,
     out.append(std::move(b));
   }
   bones = std::move(out);
+  return true;
 }
 
 int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, PieceBones &pb)

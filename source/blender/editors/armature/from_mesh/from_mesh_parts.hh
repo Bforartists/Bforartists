@@ -194,8 +194,9 @@ void split_long_bones(const PartsContext &ctx,
  * up inside the mesh or on its surface. A joint in the air moves to the middle of the nearest part
  * of the mesh, a bone at the end of a chain that floats as a whole, or that the move makes empty,
  * is removed. With `symmetric` a joint and its mirror image across `x = x0` are treated as one.
+ * Returns false, and changes nothing, when no bone has a place inside the mesh.
  */
-void keep_blob_bones_inside(const PartsContext &ctx,
+bool keep_blob_bones_inside(const PartsContext &ctx,
                             const SurfaceBVH &bvh,
                             Vector<BoneSpec> &bones);
 

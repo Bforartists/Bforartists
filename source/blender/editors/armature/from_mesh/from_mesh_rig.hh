@@ -60,6 +60,9 @@ struct RigOptions {
    * own are divided by this, on top of Detail. 1 = as Detail alone; every other shape keeps 1.
    */
   float blob_sensitivity = 1.0f;
+  /** BFA - review 20 (#7373): set by the analysis itself, never by the user: Shape Blob found no
+   * place inside the mesh, the center line of Limbs and Sheets is used. */
+  bool blob_as_plate = false;
   /** 0 = Auto: a bone count per chain from its length. Else one bone per this many mean radii. */
   float bone_length = 0.0f;
   int max_bones = 400;

@@ -999,7 +999,9 @@ static RigResult analyse_once(const AnalysisInput &in,
   }
   else {
     cc = centre_line_stage(mesh,
-                           opts.shape == Shape::Pieces ? Shape::Auto : opts.shape,
+                           opts.shape == Shape::Pieces ? Shape::Auto :
+                           opts.blob_as_plate          ? Shape::Limbs :
+                                                         opts.shape,
                            opts.detail,
                            has_boundary_edges(mesh),
                            centre_number,
@@ -1463,7 +1465,18 @@ static RigResult analyse_once(const AnalysisInput &in,
     pc.diagonal = diag;
     pc.symmetric = symmetric;
     pc.x0 = x0;
-    keep_blob_bones_inside(pc, symmetric ? *bvh_f : bvh, all_bones);
+    if (!keep_blob_bones_inside(pc, symmetric ? *bvh_f : bvh, all_bones) && cc.method == "BLOB" &&
+        opts.shape == Shape::Blob)
+    {
+      /* BFA - review 20 (#7373): two loose arms without a body between them got a rig in the empty
+       * middle. No blob to follow there: treated like a plate. */
+      RigOptions plate = opts;
+      plate.blob_as_plate = true;
+      SharedWork own_work;
+      R = analyse_once(in, plate, centre_number, style, own_work, progress);
+      R.blob_thin = R.method == "LIMBS";
+      return R;
+    }
   }
   steps.at(s_chains, W_CHAINS, 1.0f);
   if (frame.has_value()) {
