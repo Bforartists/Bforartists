@@ -11,6 +11,8 @@
 
 #pragma once
 
+#include "BLI_set.hh"
+
 #include "from_mesh_rig.hh"
 
 namespace blender {
@@ -19,6 +21,12 @@ struct Object;
 }  // namespace blender
 
 namespace blender::ed::armature::from_mesh {
+
+/**
+ * The jaw bones (indices in `rig.bones`) that #split_jaw_weights gives their weights to. Smooth
+ * weights leave them out, the head and the neck share the whole head smoothly before the split.
+ */
+Set<int> jaws_to_split(const RigResult &rig);
 
 /**
  * Split the weights of the head, jaw and snout groups of `body` at the mouth line of every head in

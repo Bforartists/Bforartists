@@ -720,7 +720,8 @@ static void write_weights(Object &ob,
                           Span<BoneSpec> bones,
                           const VertexWeights &weights,
                           const bool keep_mirror_partners,
-                          const Span<int> creation_order)
+                          const Span<int> creation_order,
+                          const Set<int> &filled_later = {})
 {
   Mesh &mesh = *id_cast<Mesh *>(ob.data);
   /* BFA - hardening (#7373): the groups are made here, for the bones that carry a weight on this
@@ -737,6 +738,10 @@ static void write_weights(Object &ob,
         used[b] = true;
       }
     }
+  }
+  /* BFA - heads round 2 (#7373): the jaw gets its weights after this (#split_jaw_weights). */
+  for (const int b : filled_later) {
+    used[b] = true;
   }
   /* BFA - a Mirror modifier flips the groups of its copy by name (hand.L to hand.R): the group of
    * the other side of a used bone must exist, even without a weight on this mesh. */
@@ -3002,14 +3007,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   };
   refresh_capsules();
-  auto to_all_bones = [&](VertexWeights w) {
+  auto to_bones = [](VertexWeights w, const Span<int> bone_ids) {
     for (int4 &b : w.bone) {
       for (int k = 0; k < 4; k++) {
-        b[k] = b[k] >= 0 ? deform_ids[b[k]] : -1;
+        b[k] = b[k] >= 0 ? bone_ids[b[k]] : -1;
       }
     }
     return w;
   };
+  auto to_all_bones = [&](VertexWeights w) { return to_bones(std::move(w), deform_ids); };
   /* BFA - cleanup: Rigid weights follow the shells of the merged copy, so a seam split of the
    * original mesh does not send the two sides of a seam to different bones. Computed once, when
    * needed; a mesh the modifiers changed in vertex count has no map and uses its own shells. */
@@ -3417,11 +3423,25 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                       group_order);
       }
       else {
-        write_weights(*body,
-                      rig.bones,
-                      to_all_bones(smooth_weights(world_vertices(*body), capsules, 1.2f)),
-                      after_mirror,
-                      group_order);
+        /* BFA - heads round 2 (#7373): a jaw that is split off below gets no weights here. It shares
+         * no joint with the head, so its region would end in a hard edge: a torn neck when the head
+         * turns. */
+        const Set<int> split_jaws = rig.method != "PIECES" ? jaws_to_split(rig) : Set<int>();
+        Vector<WeightBone> smooth_capsules;
+        Vector<int> smooth_ids;
+        for (const int k : capsules.index_range()) {
+          if (!split_jaws.contains(deform_ids[k])) {
+            smooth_capsules.append(capsules[k]);
+            smooth_ids.append(deform_ids[k]);
+          }
+        }
+        write_weights(
+            *body,
+            rig.bones,
+            to_bones(smooth_weights(world_vertices(*body), smooth_capsules, 1.2f), smooth_ids),
+            after_mirror,
+            group_order,
+            split_jaws);
       }
     }
     /* BFA - heads round 2 (#7373): the jaw moves the lower face only. Rigid weights give every

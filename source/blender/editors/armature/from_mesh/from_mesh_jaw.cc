@@ -16,10 +16,11 @@
  * snout in the proportion they had. Below the jaw bone the share fades out toward the throat, so
  * that the skin under the chin turns with the jaw little by little instead of tearing off the neck.
  *
- * Smooth weights also give the cheeks to the neck in part, while the skin nearest to the jaw bone
- * gets no neck at all. The jaw then moved one face fully and the next one by a third. So the neck
- * and spine weights in front of the hinge go to the face first, fading out toward the throat like
- * the jaw. Bone heat has no such step. All other weights stay, but for the smallest one when a
+ * Smooth weights are made without the jaw bone (#jaws_to_split): it shares no joint with the head
+ * and the neck, its region had a hard edge around it, that tore when the jaw opened or the head
+ * turned. They also give the cheeks to the neck in part. So the neck and spine weights in front of
+ * the hinge go to the face first, fading out toward the throat like the jaw. Bone heat has no such
+ * step. All other weights stay, but for the smallest one when a
  * vertex would get more than #MAX_INFLUENCES bones.
  *
  * Measured on 19 heads (mean jaw weight above / below the mouth line): Smooth 15/67 before, 0/86
@@ -101,6 +102,24 @@ void limit_influences(MDeformVert &dvert, const Set<int> &bone_groups, const int
 }
 
 }  // namespace
+
+Set<int> jaws_to_split(const RigResult &rig)
+{
+  Set<int> jaws;
+  for (const RecognizedHead &head : rig.heads) {
+    int jaw = -1, skull = -1;
+    for (const int k : rig.bones.index_range()) {
+      jaw = rig.bones[k].name == head.prefix + "jaw" ? k : jaw;
+      skull = rig.bones[k].name == head.prefix + "head" ? k : skull;
+    }
+    if (head.has_mouth && jaw >= 0 && skull >= 0 &&
+        math::distance(head.mouth_corner, head.mouth_hinge) > 0.0f)
+    {
+      jaws.add(jaw);
+    }
+  }
+  return jaws;
+}
 
 void split_jaw_weights(Object &body, const RigResult &rig, const bool automatic)
 {
