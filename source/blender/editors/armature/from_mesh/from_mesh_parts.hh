@@ -193,7 +193,8 @@ void split_long_bones(const PartsContext &ctx,
  * BFA - polish round 13 (#7373): the last step of a Blob rig. Every joint of a deforming bone ends
  * up inside the mesh or on its surface. A joint in the air moves to the middle of the nearest part
  * of the mesh, a bone at the end of a chain that floats as a whole, or that the move makes empty,
- * is removed. With `symmetric` a joint and its mirror image across `x = x0` are treated as one.
+ * is removed. With `symmetric` a joint and its mirror image across `x = x0` are treated as one, and
+ * a removed middle bone between two legs becomes one bone in each leg.
  * Returns false, and changes nothing, when no bone has a place inside the mesh.
  */
 bool keep_blob_bones_inside(const PartsContext &ctx,

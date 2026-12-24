@@ -35,6 +35,7 @@
 #include <cstring>
 
 #include "BLI_map.hh"
+#include "BLI_math_geom.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_task.hh"
 
@@ -73,6 +74,9 @@ constexpr float BLOB_ALONG_MAX = 0.7f;
 constexpr float BLOB_ALONG_STEP = 0.1f;
 /** A bone that the move made shorter than this is removed. */
 constexpr float BLOB_EMPTY = 0.004f;
+/** Where the search for a place on the left side starts, away from the mirror plane: just enough
+ * to be no longer on it. */
+constexpr float BLOB_ASIDE = 2.0f * TWIN_BONE_FLOOR;
 
 static bool starts_like(const std::string &name, const char *prefix)
 {
@@ -287,6 +291,34 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
   return out;
 }
 
+/**
+ * A middle bone in the air between two mirrored parts (the legs of a loose skirt, two shoes): the
+ * bone for the left one. The mirror image is the bone for the right one. False when there is no
+ * part on the side, when the mesh goes through the plane there (the air beyond the tip of a tail),
+ * or when the bone would jump from one part to another (from a hand to the thigh).
+ */
+static bool blob_side_bone(const PartsContext &ctx, const SurfaceBVH &bvh, BoneSpec &bone)
+{
+  for (float3 *p : {&bone.head, &bone.tail}) {
+    const BlobJoint place = blob_joint(
+        ctx, bvh, float3(ctx.x0 + BLOB_ASIDE * ctx.diagonal, p->y, p->z));
+    if (place.stuck || blob_inside(ctx, bvh, float3(ctx.x0, place.target.y, place.target.z))) {
+      return false;
+    }
+    *p = place.target;
+  }
+  for (const float t : {0.25f, 0.5f, 0.75f}) {
+    if (!blob_inside(ctx, bvh, math::interpolate(bone.head, bone.tail, t))) {
+      return false;
+    }
+  }
+  bone.radius_head = bvh.nearest(bone.head).distance;
+  bone.radius_tail = bvh.nearest(bone.tail).distance;
+  bone.weight_radius_head = 0.0f;
+  bone.joint_head = bone.joint_tail = -1;
+  return math::distance(bone.head, bone.tail) >= BLOB_EMPTY * ctx.diagonal;
+}
+
 }  // namespace
 
 bool keep_blob_bones_inside(const PartsContext &ctx,
@@ -462,19 +494,57 @@ bool keep_blob_bones_inside(const PartsContext &ctx,
     bones = before;
     return false;
   }
-  /* The list without the removed bones: children hang on the next bone above. */
+  /* The list without the removed bones: children hang on the next bone above. A removed middle
+   * bone between two mirrored parts becomes one bone in each of them, a leg must not lose its
+   * bones. Not where the part has a bone of its own (the ears of a rabbit got a second one). */
+  auto has_bone = [&](const float3 &p) {
+    const float limit = BLOB_FLOATING * ctx.diagonal;
+    for (const auto &[head, tail] : kept) {
+      if (dist_squared_to_line_segment_v3(p, head, tail) <= limit * limit) {
+        return true;
+      }
+    }
+    return false;
+  };
   Vector<int> new_of(bones.size(), -1);
+  Vector<int> left_of(bones.size(), -1);
   Vector<BoneSpec> out;
   for (const int i : bones.index_range()) {
     if (gone[i]) {
+      BoneSpec left = before[i];
+      if (ends[i][0] < 0 || !on_plane(ends[i][0]) || !on_plane(ends[i][1]) ||
+          !blob_side_bone(ctx, bvh, left) || has_bone(math::midpoint(left.head, left.tail)))
+      {
+        continue;
+      }
+      int parent = left.parent;
+      while (parent >= 0 && gone[parent] && left_of[parent] < 0) {
+        parent = before[parent].parent;
+      }
+      const bool pair_above = parent >= 0 && gone[parent];
+      left.parent = parent < 0 ? -1 : pair_above ? left_of[parent] : new_of[parent];
+      left.connect = pair_above &&
+                     math::distance(left.head, out[left.parent].tail) <= BLOB_EMPTY * ctx.diagonal;
+      BoneSpec right = left;
+      left.name += ".L";
+      right.name += ".R";
+      right.head = mirror(left.head);
+      right.tail = mirror(left.tail);
+      right.parent += pair_above;
+      left_of[i] = out.size();
+      out.append(std::move(left));
+      out.append(std::move(right));
       continue;
     }
     BoneSpec b = bones[i];
+    const bool side = b.name.ends_with(".L") || b.name.ends_with(".R");
     int parent = b.parent;
-    while (parent >= 0 && gone[parent]) {
+    while (parent >= 0 && gone[parent] && !(side && left_of[parent] >= 0)) {
       parent = bones[parent].parent;
     }
-    b.parent = parent >= 0 ? new_of[parent] : -1;
+    b.parent = parent < 0   ? -1 :
+               gone[parent] ? left_of[parent] + int(b.name.ends_with(".R")) :
+                              new_of[parent];
     b.connect &= b.parent >= 0 &&
                  math::distance(b.head, out[b.parent].tail) <= BLOB_EMPTY * ctx.diagonal;
     new_of[i] = out.size();
