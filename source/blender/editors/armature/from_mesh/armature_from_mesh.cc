@@ -2868,6 +2868,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   RigOptions options;
   options.shape = Shape(RNA_enum_get(op->ptr, "shape"));
   options.detail = RNA_float_get(op->ptr, "detail");
+  /* BFA - polish round 13 (#7373): the slider is only shown for Shape Blob, so a value left from
+   * an earlier run changes nothing for the other shapes. */
+  options.blob_sensitivity = options.shape == Shape::Blob ?
+                                 RNA_float_get(op->ptr, "blob_sensitivity") :
+                                 1.0f;
   options.bone_length = RNA_boolean_get(op->ptr, "bone_length_auto") ?
                             0.0f :
                             RNA_float_get(op->ptr, "bone_length");
@@ -4065,6 +4070,9 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     row.prop_enum(ptr, "detail_preset", "HIGH", std::nullopt, ICON_NONE);
     layout.use_property_split_set(true);
   }
+  if (shape == Shape::Blob && !pieces && !template_only) {
+    layout.prop(ptr, "blob_sensitivity", ui::ITEM_R_SLIDER, std::nullopt, ICON_NONE);
+  }
   if (!pieces && !template_only && !blocks) {
     /* BFA - Bone Length has its place under Auto Bone Length, shown when that is off, with the
      * disclosure triangle of the Bforartists sub-sections. */
@@ -4549,6 +4557,14 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .items(preset_items)
       .default_value(int(DetailPreset::Medium))
       .update(detail_preset_update);
+  srna.add_float("blob_sensitivity", PROP_FACTOR)
+      .label("Sensitivity")
+      .description(
+          "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such "
+          "as fingers, lower keeps only the big parts")
+      .default_value(1.0f)
+      .range(0.25f, 4.0f)
+      .soft_range(0.5f, 2.0f);
   srna.add_bool("bone_length_auto")
       .label("Auto Bone Length")
       .description(

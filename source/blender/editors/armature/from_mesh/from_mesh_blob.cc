@@ -76,7 +76,8 @@ constexpr LevelRules RULES_HIGH = {CORE_BALL, 0.7f, 0.18f, 0.03f, 0.05f};
 constexpr int CELLS = 64;
 /** Empty cells around the solid. */
 constexpr int PAD = 3;
-/** A feature sticks out: its reach is at least this share of the width of its foot. */
+/** A feature sticks out: its reach is at least this share of the width of its foot. Not changed by
+ * Sensitivity: tried, and a smooth duck got 58 bones for 11. */
 constexpr float STICK_OUT = 0.6f;
 /** Distance of the nodes of a chain, in local radii: close enough to see the neck between two
  * balls, the joints are placed there (from_mesh_chains.cc). */
@@ -889,6 +890,12 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   if (settings.variation > 0) {
     rules.alpha += ALPHA_VARIATION * float(settings.variation % 3 - 1);
   }
+  /* BFA - polish round 13 (#7373): hands-on test, the finger stubs of a cartoon hand were too
+   * small for every Detail. Sensitivity lowers the sizes a feature needs; at 1 nothing changes. */
+  rules.beta /= settings.sensitivity;
+  rules.gamma /= settings.sensitivity;
+  rules.reach /= settings.sensitivity;
+  rules.floor /= settings.sensitivity;
   Builder builder(grid, solid, D, diagonal, rules);
   if (builder.largest < THIN_SHAPE * diagonal) {
     r_thin = true;

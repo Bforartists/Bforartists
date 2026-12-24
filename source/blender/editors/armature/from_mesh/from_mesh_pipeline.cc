@@ -285,7 +285,9 @@ static CentreChoice blob_stage(const TriMeshRef &mesh,
                                const int variation,
                                const float3 &turn_axis,
                                const SharedWork *shared,
-                               ProgressFn progress)
+                               ProgressFn progress,
+                               /* BFA - polish round 13 (#7373): Shape Blob chosen by the user. */
+                               const float sensitivity = 1.0f)
 {
   CentreChoice out;
   out.method = "BLOB";
@@ -293,6 +295,7 @@ static CentreChoice blob_stage(const TriMeshRef &mesh,
   const VariationParams vp = variation_params(variation);
   BlobSettings bs;
   bs.detail = detail;
+  bs.sensitivity = sensitivity;
   if (variation > 0) {
     bs.variation = variation;
     bs.turn_angle = vp.turn;
@@ -392,10 +395,11 @@ static CentreChoice centre_line_stage(const TriMeshRef &mesh,
                                       const int variation,
                                       const float3 &turn_axis,
                                       SharedWork *shared,
-                                      ProgressFn progress)
+                                      ProgressFn progress,
+                                      const float blob_sensitivity = 1.0f)
 {
   if (shape == Shape::Blob) {
-    return blob_stage(mesh, detail, variation, turn_axis, shared, progress);
+    return blob_stage(mesh, detail, variation, turn_axis, shared, progress, blob_sensitivity);
   }
   /* The methods never prune harder than the default (0.6); Detail below it removes limbs by
    * their size afterwards (chains). BFA - large to small Blob has sizes of its own for Low. */
@@ -599,6 +603,7 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(in.left_out.positions.data(), in.left_out.positions.size() * sizeof(float3));
   mix(&o.shape, sizeof(o.shape));
   mix(&o.detail, sizeof(o.detail));
+  mix(&o.blob_sensitivity, sizeof(o.blob_sensitivity));
   mix(&o.bone_length, sizeof(o.bone_length));
   mix(&o.max_bones, sizeof(o.max_bones));
   mix(&o.straighten, sizeof(o.straighten));
@@ -1000,7 +1005,8 @@ static RigResult analyse_once(const AnalysisInput &in,
                            centre_number,
                            axis,
                            &shared,
-                           ProgressFn(centre_fn));
+                           ProgressFn(centre_fn),
+                           opts.blob_sensitivity);
     if (cc.finished) {
       shared.centre_number = centre_number;
       shared.centre = cc;

@@ -395,6 +395,8 @@ CentreLine voxel_centre_line(const TriMeshRef &mesh,
 struct BlobSettings {
   /** Detail of the operator, 0.3 Low, 0.6 Medium, 0.9 High. */
   float detail = 0.6f;
+  /** BFA - polish round 13 (#7373): the operator's Sensitivity, 1 = as Detail alone. */
+  float sensitivity = 1.0f;
   /** Variation: a turned grid and a little larger or smaller core balls (0 = the default). */
   int variation = 0;
   float turn_angle = 0.0f;
