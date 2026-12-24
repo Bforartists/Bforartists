@@ -507,8 +507,12 @@ class VIEW3D_PT_utility_tab_armature(ToolsystemPanel):
         # BFA - the panel is already called Armature, so the entries do not repeat the word.
         entries = (
             OperatorEntry("object.armature_from_mesh", text="From Mesh", icon='ARMATURE_DATA'),
-            # Remove works on rigs in Object Mode only (the entry is not drawn in Edit Mode)
-            OperatorEntry("object.armature_from_mesh_remove", text="Remove From Mesh", icon='REMOVE',
+            # BFA - Armature from Selection (#7381), Object Mode only
+            OperatorEntry("object.armature_from_selection", text="From Selection", icon='ARMATURE_DATA',
+                          poll=context.mode == 'OBJECT'),
+            # Remove works on rigs in Object Mode only (the entry is not drawn in Edit Mode).
+            # BFA - one Remove for the rigs of both tools (#7381).
+            OperatorEntry("object.armature_from_mesh_remove", text="Remove Rig", icon='REMOVE',
                           poll=context.mode == 'OBJECT'),
         )
 

@@ -3644,6 +3644,8 @@ class VIEW3D_MT_armature_add(Menu):
         layout.operator_context = "INVOKE_REGION_WIN"
         # BFA - the menu is already called Armature, so the entry does not repeat the word.
         layout.operator("object.armature_from_mesh", text="From Mesh", icon="ARMATURE_DATA")
+        # BFA - Armature from Selection (#7381): one bone per selected object. The menu says Armature already.
+        layout.operator("object.armature_from_selection", text="From Selection", icon="ARMATURE_DATA")
 
 
 class VIEW3D_MT_light_add(Menu):
