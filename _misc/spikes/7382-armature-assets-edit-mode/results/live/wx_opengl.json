@@ -1,0 +1,124 @@
+{
+ "tag": "wx",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "wizard from the mode list",
+   "ok": true,
+   "step": "what"
+  },
+  {
+   "name": "Arm card",
+   "ok": true,
+   "step": "bend"
+  },
+  {
+   "name": "Enter is Next",
+   "ok": true,
+   "index": 1
+  },
+  {
+   "name": "Backspace is Back",
+   "ok": true,
+   "index": 0
+  },
+  {
+   "name": "Ctrl+Z is Back inside the wizard, the file is not undone",
+   "ok": true,
+   "index": 0
+  },
+  {
+   "name": "button 'skip' found",
+   "ok": true
+  },
+  {
+   "name": "Skip keeps the proposals and goes to Try it",
+   "ok": true,
+   "step": "try"
+  },
+  {
+   "name": "Back from Try it: the last joint",
+   "ok": true,
+   "step": "bend",
+   "index": 3
+  },
+  {
+   "name": "attach step",
+   "ok": true,
+   "step": "attach"
+  },
+  {
+   "name": "a click moves where it attaches",
+   "ok": true,
+   "plug": 1,
+   "before": 0
+  },
+  {
+   "name": "and back",
+   "ok": true,
+   "plug": 0
+  },
+  {
+   "name": "Shift+click adds a socket",
+   "ok": true,
+   "before": {
+    "2": "digit_root"
+   },
+   "after": {
+    "2": "digit_root",
+    "1": "digit_root"
+   }
+  },
+  {
+   "name": "Shift+click again takes it off",
+   "ok": true,
+   "after": {
+    "2": "digit_root"
+   }
+  },
+  {
+   "name": "Esc leaves to Asset Edit Mode with the answers filled in",
+   "ok": true,
+   "pe": true,
+   "kind": "arm",
+   "hidden": false
+  },
+  {
+   "name": "Cancel: no asset left, the armature as before",
+   "ok": true,
+   "pe": false,
+   "pose_position": "POSE"
+  },
+  {
+   "name": "wizard again",
+   "ok": true
+  },
+  {
+   "name": "Object Mode from the list ends the wizard cleanly (draft kept in Asset Edit Mode terms)",
+   "ok": true,
+   "wz": false,
+   "pe": false,
+   "mode": "OBJECT",
+   "contract": true
+  },
+  {
+   "name": "the wizard starts again from its operator",
+   "ok": true
+  },
+  {
+   "name": "left at the end",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.0509638786315918
+  }
+ },
+ "elapsed_s": 36.8,
+ "all_ok": true
+}

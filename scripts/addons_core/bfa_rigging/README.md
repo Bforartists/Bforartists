@@ -1,15 +1,22 @@
 # Rigging Kit (prototype, experimental)
 
-Drag a rig part (Arm, Leg, Spine, or a part you made yourself) from the asset shelf onto a limb, a socket or a group of objects. A confident guess builds the part at once; anything else opens the **adjust mode**, where
-the artist corrects the joints with handles while the view stays free, then confirms. **Part Edit** (issue #7324) turns an ordinary armature into such a part in the viewport: no code and no nodes. This is research code for the Bforartists animation and rigging work (issues #7178, #7288, #7324). It is
-not a finished feature and is meant to be replaced by native code (see the notes that come with it).
+An **armature asset** (an arm, a leg, a spine, or one you made yourself) is dragged from the asset shelf of Armature Edit Mode onto a limb, a socket or a group of objects. A confident guess builds it
+at once into the armature being edited; anything else opens the **adjust mode**, where the artist corrects the joints with handles and then confirms. The **Armature Asset Wizard** (issue #7382) turns an
+ordinary armature into such an asset by asking where it bends; **Asset Edit Mode** is the full editor behind it. No code and no nodes. This is research code for the Bforartists animation and
+rigging work (issues #7178, #7288, #7324, #7382). It is not a finished feature and is meant to be replaced by native code (see the notes that come with it).
+
+The interface calls these things *armature assets*. Stored property names, the asset tag `bfa_rig_part`, Python identifiers and file names still say *part*: they are data in saved files, so they were
+not renamed.
 
 ## What is in this folder
 
 | File | Role |
 |---|---|
 | `__init__.py` | registration only; nothing runs at import |
-| `shelf.py` | the part shelf, the kit switch (a header toggle), the wrap that makes the kit shelf the visible one |
+| `entry.py` | the way in: Add > Armature > Armature Assets (an armature with one starter bone, Edit Mode), Asset Edit Mode in the mode list, the Armature Asset menu, the tool settings bar, the display options popover |
+| `shelf.py` | the armature asset shelf (Armature Edit Mode only) and its sidebar panel |
+| `bias.py` | which end of a guess is the root: the socket, the armature being edited, the body, then the usual way limbs lie; for an arm the body and the mesh come before the armature |
+| `wizard.py` | the bend point wizard: five steps, drawn in the viewport, ending in the same part contract Save Armature Asset writes |
 | `drop.py` | the drop operator (preview, target highlight, release), the preview state, build from a state, remove last built part |
 | `guess.py` | guesses that are not one clean mesh: the object tree, a group of meshes, the overall shape, the default shape |
 | `limb.py`, `proxy.py`, `tube.py`, `placement.py` | the limb finder on a mesh (and its voxel proxy for dense or messy meshes), ray helpers; `tube.py` is the older ray walk, kept for planning joints |
@@ -19,7 +26,7 @@ not a finished feature and is meant to be replaced by native code (see the notes
 | `adjust_ui.py` | the header block, operators, sidebar and tool shelf panels, menu entries, keymap |
 | `contract.py` | the part contract (#7324): what the drop, the guesses and the adjust mode read about a part; validation; the first guess from an armature |
 | `refit.py` | builder (a) of the contract: a part's own armature copied into a rig and refitted to the placed joints; rebuild in place; a part cut from a rig |
-| `partedit.py`, `partedit_ui.py` | Part Edit mode: session, handles (a gizmo group), drawing, Mark as Part, save to the library; header block, operators, panels, menus, keymap, preferences |
+| `partedit.py`, `partedit_ui.py` | Asset Edit Mode: session, handles (a gizmo group), drawing, Save Armature Asset, save to the library; header block, operators, panels, menus, keymap, preferences |
 | `tile.py` | the tile picture of a part, drawn in plain Python (no GPU) |
 | `ops.py` | the snap and switch operators of #7179 |
 | `recipes/*.json` | the part recipes (bones, constraints, description, sockets, finder limits) |
@@ -28,30 +35,55 @@ not a finished feature and is meant to be replaced by native code (see the notes
 `parts.blend` and the pictures are made by `tools/make_parts.py` and `tools/make_recipes.py` (the three shipped parts carry their contract, written by `contract.recipe_contract`). Those two scripts are development tools and live **outside** this folder (next to it in
 the research work folder); run them headless to regenerate the assets after changing a recipe. They are not part of the add-on.
 
-## Making a part (Part Edit)
+## Using it
 
-1. Select an armature in Object Mode (or Pose or Armature Edit Mode) and choose **Make Part** (the Object, Pose or Armature menu, the Rig tab of the sidebar or of the tool shelf). The header shows "Part: <name>", Mark as Part, Test, Done, Cancel and a popover. A first guess puts joints on the longest deform chain, named by kind and position.
-2. A small dot sits on every bone end that is not a joint. Click one to add a joint (named from a short list for the kind, or type any name in the sidebar), drag a joint's handle onto another bone end to rebind it, **X** removes the selected joint, the sidebar's up and down buttons reorder. **Set as Plug** marks where the part attaches; **Add Socket Here** (or the Socket switch, then a click on a bone end) adds a socket ring. Ctrl+Z steps back an edit, Esc cancels, Enter is Done.
-3. **Mark as Part** checks the part (plain-word messages for what is missing), writes the contract on the armature, marks the armature as an asset with a tile picture, and the shelf shows it at once. **Test** leaves the mode and starts the drop: click a limb, a socket or a mesh. **Save to Library** (Rig tab) writes `<folder>\<name>.blend` into the folder set in the add-on preferences and never overwrites without asking.
-4. **Edit Part** (menus, Rig tab, the shelf's context menu) opens a part again: a part of this file, a part from a library file (a copy comes in), a part dropped into a rig (its bones only; Mark as Part cuts them out into a new armature), or a shipped part (read-only: Duplicate to edit builds it once as an armature part you can change).
+1. Enable the add-on in Preferences > Add-ons ("Rigging Kit (prototype)"). It is off by default.
+2. **Add > Armature > Armature Assets**: a new armature with one starter bone at the 3D cursor, in Edit Mode, with the shelf visible. Any armature in Edit Mode shows the same shelf. The starter bone is
+   removed by the first build if it is still exactly as it was made.
+3. Drag an armature asset from the shelf onto the mesh. Release builds it into the armature being edited (still in Edit Mode, the new bones selected), or opens the adjust mode. One Ctrl+Z takes the
+   whole asset out again.
+4. Drag the handles (they snap to the middle of the target under them; Ctrl moves freely, Shift moves along the limb). **Ctrl+Z** puts back the last handle move. **Build** (or Enter) confirms,
+   **Cancel** (or Esc) leaves the scene as it was; both are in the tool settings bar, and in the tool shelf's Rig tab when that bar is hidden.
+5. **Adjust Armature Asset** / **Adjust Rig** (the Armature Asset sub-menu, the Rig tab of the sidebar and of the tool shelf) show the handles of a rig the kit built. While the active bone belongs to a built asset, the tool settings bar also offers **Adjust** for that asset.
 
-While Part Edit is on the armature is shown in its rest position (the pose setting comes back at the end), so the dots and handles are on the bones you see. **Add Socket...** asks for the kind and the side. **Mark as Part** lists what points outside the part (a part cut from a rig) and asks to keep it (disabled and empty in the built rig) or remove it. In the adjust mode's options **Flip bend** turns a chain part to the other side (the arrow shows it). A made part dropped on a mesh the finder does not fit gets its own shape at the cursor, scaled to the thickness there. A target rig with a non-uniform scale is refused.
+The display options (labels, dots, lines, highlight, its opacity) are one popover next to the Overlays dropdown, shown in Armature Edit Mode and Asset Edit Mode.
+
+## Making an armature asset
+
+**Armature Asset Wizard** (the Armature Asset sub-menu, the Rig tab, or choosing **Asset Edit Mode** in the mode list on an armature that is not an asset yet). The tool settings bar holds Back, Next, Skip
+and Leave; one line in the viewport says what to do.
+
+1. **What is it?** Arm, Leg, Spine, Tail, Chain, or a proposal from the rig.
+2. One step per joint: **click where it bends**. A proposal is already lit; Next (or Enter) takes it, a click anywhere else moves it. The bones that turn at that place light up together, the rest are
+   coloured by the piece they belong to. The + and - buttons add or remove a bend.
+3. **Try it:** drag any joint and the whole rig stretches. It is a drawn preview: the armature is never changed, and release puts it back.
+4. **Where does it attach?** Already answered by the choice in step 1. Click another joint to move the attach point; Shift+click a joint, or the socket button, to let something plug in there.
+5. **Name it** and **Save Armature Asset** (or press Enter). Asset Edit Mode is then open, with **Test** to try a drop.
+
+**One limb per asset.** The whole armature is saved and stretched with the limb. When bones exist that are neither on the chain nor its controls or helpers (a torso, a second arm, an unused control),
+the wizard says how many at step 1 and at the name step, and Asset Edit Mode says it in the viewport, the sidebar and at save.
+
+To start the wizard again on an armature that has answers already, use **Armature Asset Wizard** (the Armature Asset sub-menu, or **Wizard** in the Rig tab of the tool shelf).
+
+Leaving at any step (Leave, Esc, another mode) opens Asset Edit Mode, or goes to that mode, with the answers kept. **Asset Edit Mode** adds what the wizard does not ask: several sockets, their kinds,
+names, the sides, the finder used by the drop. Its keys: Ctrl+Z steps back an edit, Esc cancels, Enter is Done, X removes the selected joint. **Save to Library** writes `<folder>\<name>.blend` into the
+folder set in the add-on preferences and never overwrites without asking.
+
+While the wizard or Asset Edit Mode is on the armature is shown in its rest position; while the wizard is on the armature object is hidden and its bones are drawn by the wizard. It comes back on every
+way out and before a file is saved. A made asset dropped on a mesh the finder does not fit gets its own shape at the cursor. A target rig with a non-uniform scale is refused.
 
 The contract and the refit rule are written down in `PART_CONTRACT.md` of the research folder.
 
-## Using it
+## Edit data and built bones
 
-1. Enable the add-on (or register it from a script) and switch the kit on (the bone icon in the 3D View header).
-2. Drag a part from the shelf onto the mesh. Release builds it, or opens the adjust mode: handles on the joints, the block in the 3D View header (after the menus, in place of the transform settings).
-3. Drag the handles (they snap to the middle of the whole target under them, first entry to last exit across its objects; Ctrl moves freely, Shift moves along the limb). Orbit, pan and zoom
-   as usual. **Ctrl+Z** puts back the last handle move (Ctrl+Shift+Z redoes it); while the mode is on it never undoes the build underneath, and with no move left it says so in the
-   status bar. **Build** (or Enter) confirms, **Cancel** (or Esc) leaves the scene as it was. A click on a piece of a many-piece target leaves it out of (or puts it back into) the parenting.
-   Pieces that an earlier part of the kit already took (bone-parented to a kit rig) are left out by default and the header says "N pieces already rigged: left out".
-4. **Adjust Part** / **Adjust Rig** (Object, Pose and Armature Edit Mode menus, the Rig tab of the sidebar and of the tool shelf) show the handles of a rig the kit built. Bones that were
-   edited by hand in Edit Mode are read back: where a bone no longer sits on the stored anchor the handle shows the bone and is marked moved, so Apply never silently reverts the edit.
-   Apply rebuilds in place only the parts whose handles moved. In Armature Edit Mode on a kit rig the header offers Adjust Rig after the usual orientation, pivot and snapping buttons.
-5. A narrow 3D View header (a split view): below about 820 px (UI-scale-free) the header's menus are collapsed while the mode is on, below 560 px the editor type button goes too,
-   and Build / Apply and Cancel stay visible (they come first); both are put back when the mode ends.
+Building needs Object and Pose data, so a drop in Edit Mode leaves Edit Mode, builds into that armature, and enters Edit Mode again with the new bones selected. Nothing is held in Edit Mode across the
+build, so edit bones and built bones cannot drift apart. The whole step is one undo step.
+
+## The interface script hooks
+
+The mode list entry, the mode button text, the display popover and keeping armature assets out of the Object Mode shelf need small hooks in `scripts/startup/bl_ui/space_view3d.py`
+(`VIEW3D_MT_object_mode.draw_hooks` and `label_hooks`, `VIEW3D_HT_header.overlay_hooks`, `VIEW3D_AST_object.hidden_tags`). They are empty, and change nothing, until the add-on fills them. In a build
+without them the add-on still registers and its menus work.
 
 Opt-in skinning (the rule): "Skin mesh" on a mesh that already has weights or another armature adds the new bones' groups and one more Armature modifier (after the existing ones); the old
 weights are not touched; the mesh keeps its parent, and only a mesh with no parent gets the new rig as parent. A mesh with shared or library data is not offered skinning.

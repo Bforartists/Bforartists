@@ -1,0 +1,176 @@
+{
+ "Arm, light biped": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 4.9,
+   "read mesh": 3.1,
+   "find limb": 6.4,
+   "bind preparation": 0.0,
+   "fit": 24.0,
+   "create bones": 0.4,
+   "pose, constraints, drivers": 1.2,
+   "mode switches": 8.2,
+   "mesh binding, weights": 25.8,
+   "rig description, other": 1.6,
+   "first evaluation": 0.1,
+   "undo push": 1.7
+  },
+  "total_ms": 82.7,
+  "total_min": 68.7,
+  "total_max": 120.9,
+  "vertices": 666,
+  "bones": 14,
+  "builder": "recipe",
+  "needs_adjust": false,
+  "bind": "around the part: 137 of 666 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ },
+ "Leg, light biped": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 3.8,
+   "read mesh": 3.2,
+   "find limb": 5.7,
+   "bind preparation": 0.0,
+   "fit": 34.0,
+   "create bones": 0.6,
+   "pose, constraints, drivers": 1.3,
+   "mode switches": 9.6,
+   "mesh binding, weights": 28.0,
+   "rig description, other": 2.4,
+   "first evaluation": 0.1,
+   "undo push": 1.9
+  },
+  "total_ms": 89.8,
+  "total_min": 83.4,
+  "total_max": 98.7,
+  "vertices": 666,
+  "bones": 22,
+  "builder": "recipe",
+  "needs_adjust": false,
+  "bind": "around the part: 190 of 666 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ },
+ "Spine, light biped": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 3.8,
+   "read mesh": 2.9,
+   "find limb": 4.5,
+   "bind preparation": 0.0,
+   "fit": 0.6,
+   "create bones": 0.3,
+   "pose, constraints, drivers": 0.1,
+   "mode switches": 3.4,
+   "mesh binding, weights": 25.4,
+   "rig description, other": 1.6,
+   "first evaluation": 0.1,
+   "undo push": 2.0
+  },
+  "total_ms": 49.0,
+  "total_min": 41.8,
+  "total_max": 54.0,
+  "vertices": 666,
+  "bones": 10,
+  "builder": "recipe",
+  "needs_adjust": false,
+  "bind": "around the part: 200 of 666 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ },
+ "Arm, dense body": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 4.2,
+   "read mesh": 50.4,
+   "find limb": 47.7,
+   "bind preparation": 0.0,
+   "fit": 26.8,
+   "create bones": 0.6,
+   "pose, constraints, drivers": 1.0,
+   "mode switches": 12.7,
+   "mesh binding, weights": 577.3,
+   "rig description, other": 8.3,
+   "first evaluation": 0.1,
+   "undo push": 2.3
+  },
+  "total_ms": 718.6,
+  "total_min": 636.2,
+  "total_max": 803.3,
+  "vertices": 12502,
+  "bones": 14,
+  "builder": "recipe",
+  "needs_adjust": false,
+  "bind": "around the part: 1752 of 12502 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ },
+ "Arm, sculpted arm": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 5.0,
+   "read mesh": 317.4,
+   "find limb": 109.0,
+   "bind preparation": 0.0,
+   "fit": 22.8,
+   "create bones": 0.4,
+   "pose, constraints, drivers": 0.9,
+   "mode switches": 29.0,
+   "mesh binding, weights": 35122.9,
+   "rig description, other": 101.5,
+   "first evaluation": 0.2,
+   "undo push": 2.5
+  },
+  "total_ms": 35654.2,
+  "total_min": 33416.6,
+  "total_max": 41169.7,
+  "vertices": 198122,
+  "bones": 14,
+  "builder": "recipe",
+  "needs_adjust": true,
+  "bind": "around the part: 198122 of 198122 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ },
+ "Wizard leg, light biped": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 5.0,
+   "read mesh": 3.2,
+   "find limb": 6.6,
+   "bind preparation": 0.0,
+   "fit": 3.0,
+   "create bones": 3.2,
+   "pose, constraints, drivers": 13.2,
+   "mode switches": 23.9,
+   "mesh binding, weights": 36.9,
+   "rig description, other": 9.4,
+   "first evaluation": 0.2,
+   "undo push": 3.5
+  },
+  "total_ms": 110.6,
+  "total_min": 103.1,
+  "total_max": 126.0,
+  "vertices": 666,
+  "bones": 48,
+  "builder": "armature",
+  "needs_adjust": false,
+  "bind": "around the part: 190 of 666 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ }
+}

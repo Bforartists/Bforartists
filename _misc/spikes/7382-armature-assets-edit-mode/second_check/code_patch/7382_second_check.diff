@@ -1,0 +1,371 @@
+diff --git a/bfa_rigging/contract.py b/bfa_rigging/contract.py
+index 0b7f280..478f254 100644
+--- a/bfa_rigging/contract.py
++++ b/bfa_rigging/contract.py
+@@ -278,6 +278,12 @@ def validate(c, arm=None):
+     ids = [j["id"] for j in js]
+     if len(set(ids)) != len(ids):
+         err.append("Two joints have the same name (%s). Rename one." % ", ".join(sorted({i for i in ids if ids.count(i) > 1})))
++    if arm is not None:          # review patch: the drop still builds with two joints on one spot, but one of them does nothing: usually a wrong click
++        at = [arm.bones[j["bone"]].head_local if j.get("end") == "head" else arm.bones[j["bone"]].tail_local for j in js if j.get("bone") in arm.bones]
++        if len(at) == len(js):
++            for i, k in [(i, k) for i in range(len(js)) for k in range(i + 1, len(js))]:
++                if (at[i] - at[k]).length < 1e-5:
++                    warn.append("%s and %s are at the same place. Put one of them on another bone end." % (js[i].get("label") or js[i]["id"], js[k].get("label") or js[k]["id"]))
+     plug = c.get("plug") or {}
+     if js and c["kind"] != "spine" and not plug.get("joint"):
+         err.append("No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one).")
+diff --git a/bfa_rigging/drop.py b/bfa_rigging/drop.py
+index 823e2a1..63207bf 100644
+--- a/bfa_rigging/drop.py
++++ b/bfa_rigging/drop.py
+@@ -1100,6 +1100,7 @@ def build_from_state(context, state, defn, opts=None):
+         # build runs as it always did, and back_to_edit() at the end enters Edit Mode again and selects the new bones. Nothing is held in Edit Mode across the build, so no edit
+         # data can be overwritten by a stale copy.
+         edit_rig.update_from_editmode()
++        edit_others = [o.name for o in context.objects_in_mode if o != edit_rig]          # review patch: multi-object Edit Mode is entered again with all of them
+         bpy.ops.object.mode_set(mode='OBJECT')
+         if rig is not edit_rig:
+             rig, bone = edit_rig, None
+@@ -1148,7 +1149,7 @@ def build_from_state(context, state, defn, opts=None):
+         _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before)
+         if edit_rig is not None:
+             from . import entry
+-            entry.back_to_edit(context, edit_rig, [])
++            entry.back_to_edit(context, edit_rig, [], others=edit_others)
+         raise
+     if rep.get("reparented"):
+         attach_text += "; %d bones of earlier assets now hang from the new sockets" % len(rep["reparented"])
+@@ -1199,7 +1200,7 @@ def build_from_state(context, state, defn, opts=None):
+         bpy.ops.object.mode_set(mode='POSE')        # review patch: back to the mode the artist dropped in
+     if edit_rig is not None:
+         from . import entry
+-        rep["starter_removed"] = entry.back_to_edit(context, edit_rig, rep["bones"], first_build=True)          # BFA #7382: Edit Mode again, new bones selected, an untouched starter bone gone
++        rep["starter_removed"] = entry.back_to_edit(context, edit_rig, rep["bones"], first_build=True, others=edit_others)          # BFA #7382: Edit Mode again, new bones selected, an untouched starter bone gone
+     return rep
+ 
+ 
+diff --git a/bfa_rigging/entry.py b/bfa_rigging/entry.py
+index ffa91d0..f55e857 100644
+--- a/bfa_rigging/entry.py
++++ b/bfa_rigging/entry.py
+@@ -126,11 +126,11 @@ def starter_untouched(arm):
+     return ((eb.head - Vector(st["head"])).length < 1e-5 and (eb.tail - Vector(st["tail"])).length < 1e-5 and abs(eb.roll - st["roll"]) < 1e-4)
+ 
+ 
+-def back_to_edit(context, rig, new_bones, first_build=False):
++def back_to_edit(context, rig, new_bones, first_build=False, others=()):
+     """Edit Mode on the rig again after a build (the builders work in Object Mode), the new bones selected and the first of them active. With first_build the starter bone is
+     removed when it is untouched, and its tag is dropped either way (a later build never removes a bone). -> names of the removed bones"""
+     for o in context.view_layer.objects:
+-        o.select_set(o == rig)
++        o.select_set(o == rig or o.name in others)          # review patch: `others` = the armatures that were in Edit Mode together with this one; they go back too
+     context.view_layer.objects.active = rig
+     if rig.mode != 'EDIT':
+         bpy.ops.object.mode_set(mode='EDIT')
+@@ -279,7 +279,7 @@ class BFA_RIG_MT_armature_asset(bpy.types.Menu):
+         lay = self.layout
+         ob = context.object
+         if W.active():
+-            lay.operator("bfa_rig.wizard_leave", icon='X')
++            W.draw_shelf(lay, context)
+             return
+         if P.active():
+             lay.operator("bfa_rig.part_mark", text="Save Armature Asset", icon='ASSET_MANAGER')
+diff --git a/bfa_rigging/partedit.py b/bfa_rigging/partedit.py
+index d28f10f..0d18807 100644
+--- a/bfa_rigging/partedit.py
++++ b/bfa_rigging/partedit.py
+@@ -999,7 +999,31 @@ def register_library(context, folder):
+     libs.new(name=name, directory=folder)
+ 
+ 
++@bpy.app.handlers.persistent
++def _before_save(_dummy):
++    """review patch: rest position and In Front are on for the session only; a file saved meanwhile must hold the armature's own settings"""
++    rig = rig_of() if PE.get("active") else None
++    if rig is not None:
++        rig.data.pose_position = PE["pose_position"]
++        rig.show_in_front = PE["show_front"]
++
++
++@bpy.app.handlers.persistent
++def _after_save(_dummy):
++    rig = rig_of() if PE.get("active") else None
++    if rig is not None:
++        rig.data.pose_position = 'REST'
++        rig.show_in_front = True
++
++
++def _handlers():
++    h = bpy.app.handlers
++    return [(h.save_pre, _before_save), (h.save_post, _after_save), (h.save_post_fail, _after_save)]
++
++
+ def register():
++    for lst, fn in _handlers():
++        lst.append(fn)
+     for c in (BFA_RIG_GT_part_handle, BFA_RIG_GGT_part):
+         bpy.utils.register_class(c)
+     wm = bpy.types.WindowManager
+@@ -1034,6 +1058,9 @@ def register_saved_library():
+ 
+ def unregister():
+     end_session(quiet=True)
++    for lst, fn in _handlers():
++        if fn in lst:
++            lst.remove(fn)
+     if bpy.app.timers.is_registered(_menus_tick):
+         bpy.app.timers.unregister(_menus_tick)
+     for c in (BFA_RIG_GGT_part, BFA_RIG_GT_part_handle):
+diff --git a/bfa_rigging/partedit_ui.py b/bfa_rigging/partedit_ui.py
+index 2299e2a..40c5fdc 100644
+--- a/bfa_rigging/partedit_ui.py
++++ b/bfa_rigging/partedit_ui.py
+@@ -195,11 +195,13 @@ class BFA_RIG_OT_part_make(bpy.types.Operator):
+     @classmethod
+     def poll(cls, context):
+         ob = context.object
+-        return ob is not None and ob.type == 'ARMATURE' and not P.active() and context.mode in {'OBJECT', 'POSE', 'EDIT_ARMATURE'}
++        from . import wizard          # review patch: not while the wizard is on (it started over and dropped the answers)
++        return ob is not None and ob.type == 'ARMATURE' and not P.active() and not wizard.active() and context.mode in {'OBJECT', 'POSE', 'EDIT_ARMATURE'}
+ 
+     def execute(self, context):
+         from . import wizard
+-        if wizard.wanted(context.object):
++        ob = context.object
++        if wizard.wanted(ob) or (C.has(ob) and not ob.data.get("bfa_rigging_kit")):          # review patch: the wizard on an asset or a draft too, that is what the entry says; Edit Armature Asset opens the editor
+             wizard.begin(context, context.object)
+             return {'FINISHED'}
+         try:
+@@ -668,7 +670,10 @@ class _ToolShelfPart(bpy.types.Panel):
+ 
+     def draw(self, context):
+         col = self.layout.column(align=True)
+-        if P.active():
++        from . import wizard
++        if wizard.active():          # review patch
++            wizard.draw_shelf(col, context)
++        elif P.active():
+             if not PE.get("readonly"):
+                 col.operator("bfa_rig.part_mark", text="Save Armature Asset", icon='ASSET_MANAGER')
+                 col.operator("bfa_rig.part_test", text="Test", icon='PLAY')
+diff --git a/bfa_rigging/wizard.py b/bfa_rigging/wizard.py
+index 2255753..edff84e 100644
+--- a/bfa_rigging/wizard.py
++++ b/bfa_rigging/wizard.py
+@@ -57,7 +57,9 @@ def rig_of():
+ 
+ def wanted(ob):
+     """True for an armature that is no asset yet and no rig the kit built: the wizard is the way in"""
+-    if ob is None or ob.type != 'ARMATURE' or ob.data.get("bfa_rigging_kit") or not len(ob.data.bones):
++    if ob is None or ob.type != 'ARMATURE' or ob.data.get("bfa_rigging_kit"):
++        return False
++    if not len(ob.data.edit_bones if ob.mode == 'EDIT' else ob.data.bones):          # review patch: bones drawn in Edit Mode are not in data.bones until Edit Mode is left
+         return False
+     try:
+         return C.read(ob) is None
+@@ -194,7 +196,7 @@ def set_template(tpl, n=None):
+         WZ["joints"] = propose(n, at)
+         WZ["names"] = joint_names(tpl, n)
+     t = TEMPLATES[tpl]
+-    WZ.update(template=tpl, label=t["label"], accepts=t["accepts"], plug=0, sock={}, clicked=False)
++    WZ.update(template=tpl, label=t["label"], accepts=t["accepts"], plug=0, sock={}, clicked=False, answered=False)
+     if t["socket"]:
+         i = t["socket_at"] % len(WZ["joints"])
+         WZ["sock"] = {i: t["socket"]}
+@@ -207,6 +209,22 @@ def set_bends(delta):
+     n = len(WZ["joints"]) + delta
+     if not 3 <= n <= 14:
+         return
++    if WZ.get("answered"):          # review patch: a joint that was clicked is an answer: + adds an empty bend after this step's joint, - takes this step's joint out, nothing else changes
++        i = max(0, min(bend_index(), len(WZ["joints"]) - 2))
++        at = i + 1 if delta > 0 else max(1, i)
++        old = list(range(len(WZ["joints"])))
++        if delta > 0:
++            old.insert(at, None)
++        else:
++            old.pop(at)
++        new_of = {o: k for k, o in enumerate(old) if o is not None}
++        WZ["joints"] = [None if o is None else WZ["joints"][o] for o in old]
++        WZ["names"] = joint_names(WZ["template"], n)
++        WZ["plug"] = new_of.get(WZ["plug"], 0)
++        WZ["sock"] = {new_of[o]: kind for o, kind in WZ["sock"].items() if o in new_of}
++        WZ["step"] = 1 + min(at, n - 1)
++        _changed()
++        return
+     k = max(0, min(bend_index(), n - 1))
+     set_template(WZ["template"], n)
+     WZ["step"] = 1 + k
+@@ -215,7 +233,7 @@ def set_bends(delta):
+ 
+ def set_joint(i, bone, end):
+     WZ["joints"][i] = dict(bone=bone, end=end)
+-    WZ["clicked"] = True
++    WZ["clicked"] = WZ["answered"] = True
+     _changed()
+ 
+ 
+@@ -350,7 +368,7 @@ def begin(context, rig):
+     from . import entry
+     if context.workspace is not None:
+         context.workspace.status_text_set("Armature Asset Wizard: Enter is Next, Backspace is Back, Esc leaves to Asset Edit Mode%s" % (
+-            "" if entry.tool_header_visible(context) else "  (the tool settings bar is hidden: show it to get the buttons)"))
++            "" if entry.tool_header_visible(context) else "  (the tool settings bar is hidden: the buttons are in the Rig tab of the tool shelf)"))
+     _redraw()
+     print("BFA_RIG wizard started: %s" % rig.name)
+ 
+@@ -667,9 +685,9 @@ def draw_header(layout, context):
+         row = layout.row(align=True)
+         for t in ORDER:
+             if w < 900 and t == "propose":
+-                row.operator("bfa_rig.wizard_template", text="From rig").template = t
++                row.operator("bfa_rig.wizard_template", text="From rig", icon='BONE_DATA').template = t
+             else:
+-                row.operator("bfa_rig.wizard_template", text=CARD_LABEL.get(t) or TEMPLATES[t]["label"]).template = t
++                row.operator("bfa_rig.wizard_template", text=CARD_LABEL.get(t) or TEMPLATES[t]["label"], icon='BONE_DATA').template = t
+     else:
+         row = layout.row(align=True)
+         row.operator("bfa_rig.wizard_step", text="Back" if w >= 640 else "", icon='TRIA_LEFT').action = 'BACK'
+@@ -693,7 +711,7 @@ def draw_header(layout, context):
+             row = layout.row(align=True)
+             yes = "yes" if at in WZ["sock"] else "no"
+             text = "Socket at %s: %s" % (WZ["names"][at].lower(), yes) if w >= 640 else "Socket: %s" % yes
+-            row.operator("bfa_rig.wizard_socket", text=text, depress=at in WZ["sock"]).index = at
++            row.operator("bfa_rig.wizard_socket", text=text, icon='CHECKBOX_HLT' if at in WZ["sock"] else 'CHECKBOX_DEHLT', depress=at in WZ["sock"]).index = at
+         if st == "name":
+             sub = layout.row()
+             sub.ui_units_x = 9 if w >= 640 else 6
+@@ -702,6 +720,25 @@ def draw_header(layout, context):
+     layout.operator("bfa_rig.wizard_leave", text="Leave" if w >= 640 else "", icon='X')
+ 
+ 
++def draw_shelf(layout, context):
++    """review patch: the wizard's buttons in the tool shelf, so that it can be finished while the tool settings bar is hidden"""
++    st = step()
++    number, _line = title()
++    layout.label(text="Wizard: %s" % number.replace("Step ", "step "))
++    if st == "what":
++        for t in ORDER:
++            layout.operator("bfa_rig.wizard_template", text="From this rig" if t == "propose" else TEMPLATES[t]["label"], icon='BONE_DATA').template = t
++    else:
++        layout.operator("bfa_rig.wizard_step", text="Back", icon='TRIA_LEFT').action = 'BACK'
++        if st == "name":
++            layout.prop(context.window_manager, "bfa_rig_wiz_name", text="", placeholder="Name")
++            layout.operator("bfa_rig.wizard_save", text="Save Armature Asset", icon='CHECKMARK')
++        else:
++            layout.operator("bfa_rig.wizard_step", text="Next", icon='TRIA_RIGHT').action = 'NEXT'
++            layout.operator("bfa_rig.wizard_step", text="Skip", icon='FORWARD').action = 'SKIP'
++    layout.operator("bfa_rig.wizard_leave", text="Leave", icon='X')
++
++
+ class BFA_RIG_OT_wizard_start(bpy.types.Operator):
+     """Make this armature an armature asset by answering where it bends"""
+     bl_idname = "bfa_rig.wizard_start"
+@@ -822,7 +859,11 @@ class BFA_RIG_OT_wizard_save(bpy.types.Operator):
+         if not ok:
+             self.report({'ERROR'}, " ".join(msgs))
+             return {'CANCELLED'}
+-        self.report({'INFO'}, "Armature asset saved: it is on the shelf in Armature Edit Mode. Test tries a drop")
++        if msgs:          # review patch: what points outside the asset, no deform bone: Asset Edit Mode says it, the wizard must too
++            P.PE["messages"] = list(msgs)
++            self.report({'WARNING'}, "Armature asset saved, but: " + " ".join(msgs))
++        else:
++            self.report({'INFO'}, "Armature asset saved: it is on the shelf in Armature Edit Mode. Test tries a drop")
+         return {'FINISHED'}
+ 
+ 
+@@ -958,9 +999,32 @@ def _accepts_get(wm):
+     return items.index(WZ.get("accepts")) if WZ.get("accepts") in items else 0
+ 
+ 
++@persistent
++def _before_load(_dummy):
++    end()          # what the wizard holds belongs to the file that goes away
++
++
+ @persistent
+ def _before_save(_dummy):
+-    end()          # the armature is hidden only for the session: a saved file must not keep it that way
++    """review patch: the armature is hidden and at rest only for the session: a saved file must not keep it that way. It is put back for the save and the wizard goes on after it
++    (_after_save); ending the wizard here threw the artist's answers away on Ctrl+S."""
++    rig = rig_of() if WZ else None
++    if rig is not None:
++        rig.data.pose_position = WZ["pose_position"]
++        rig.hide_set(WZ["was_hidden"])
++
++
++@persistent
++def _after_save(_dummy):
++    rig = rig_of() if WZ else None
++    if rig is not None:
++        rig.data.pose_position = 'REST'
++        rig.hide_set(True)
++
++
++def _handlers():
++    h = bpy.app.handlers
++    return [(h.save_pre, _before_save), (h.save_post, _after_save), (h.save_post_fail, _after_save), (h.load_pre, _before_load)]
+ 
+ 
+ def register():
+@@ -973,8 +1037,8 @@ def register():
+                                                            ("head_root", "Neck socket", ""), ("tail_root", "Tail socket", ""), ("other", "Any socket of its kind", "")],
+                                                     get=lambda wm: ["limb_root", "leg_root", "digit_root", "head_root", "tail_root", "other"].index(WZ.get("accepts") or "other"),
+                                                     set=lambda wm, i: (WZ.__setitem__("accepts", ["limb_root", "leg_root", "digit_root", "head_root", "tail_root", "other"][i]), _changed()) if WZ else None)
+-    bpy.app.handlers.save_pre.append(_before_save)
+-    bpy.app.handlers.load_pre.append(_before_save)
++    for lst, fn in _handlers():
++        lst.append(fn)
+     kc = bpy.context.window_manager.keyconfigs.addon
+     if kc:
+         km = kc.keymaps.new(name="3D View", space_type='VIEW_3D')
+@@ -1003,9 +1067,9 @@ def unregister():
+         except Exception:
+             pass
+     _keymaps.clear()
+-    for lst in (bpy.app.handlers.save_pre, bpy.app.handlers.load_pre):
+-        if _before_save in lst:
+-            lst.remove(_before_save)
++    for lst, fn in _handlers():
++        if fn in lst:
++            lst.remove(fn)
+     del bpy.types.WindowManager.bfa_rig_wiz_name
+     del bpy.types.WindowManager.bfa_rig_wiz_accepts
+     for c in reversed(classes):
+diff --git a/intree/space_view3d.py b/intree/space_view3d.py
+index ca40a8e..097496a 100644
+--- a/intree/space_view3d.py
++++ b/intree/space_view3d.py
+@@ -980,14 +980,23 @@ class VIEW3D_HT_header(Header):
+         row.separator()
+ 
+         sub = row.row(align=True)
+-        # BFA - the mode dropdown is a small menu class (VIEW3D_MT_object_mode) so an add-on can list an extra mode (the rigging kit's "Asset Edit Mode") and
+-        # relabel the button while that mode is on. Without a hook the entries and the text are exactly Blender's.
+-        mode_text, mode_icon = iface_(act_mode_item.name, act_mode_i18n_context), act_mode_item.icon
+-        for hook in VIEW3D_MT_object_mode.label_hooks:
+-            hooked = hook(context)
+-            if hooked is not None:
+-                mode_text, mode_icon = hooked
+-        sub.menu("VIEW3D_MT_object_mode", text=mode_text, icon=mode_icon)
++        # BFA - with a hook the mode dropdown is a small menu class (VIEW3D_MT_object_mode), so an add-on can list an extra mode (the rigging kit's "Asset Edit
++        # Mode") and relabel the button while that mode is on. Without a hook Blender's own call stays: layout.menu() draws a plain, narrower pulldown title in a
++        # header ("Object Mo...", no arrow, no description in the tooltip).
++        if VIEW3D_MT_object_mode.draw_hooks:
++            mode_text, mode_icon = iface_(act_mode_item.name, act_mode_i18n_context), act_mode_item.icon
++            for hook in VIEW3D_MT_object_mode.label_hooks:
++                hooked = hook(context)
++                if hooked is not None:
++                    mode_text, mode_icon = hooked
++            sub.menu("VIEW3D_MT_object_mode", text=mode_text, icon=mode_icon)
++        else:
++            sub.operator_menu_enum(
++                "object.mode_set",
++                "mode",
++                text=iface_(act_mode_item.name, act_mode_i18n_context),
++                icon=act_mode_item.icon,
++            )
+         del act_mode_item
+ 
+         layout.template_header_3D_mode()

@@ -1,0 +1,51 @@
+{
+ "tag": "p8",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "P8: Edit Part on the shipped Part Arm opens read-only with a notice",
+   "ok": true,
+   "active": true,
+   "notice": "A shipped asset: read-only. Duplicate to edit makes an editable armature from it."
+  },
+  {
+   "name": "P8: the shipped part's joints and plug are shown",
+   "ok": true,
+   "joints": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ]
+  },
+  {
+   "name": "P8: Mark as Part is refused on a shipped part",
+   "ok": true,
+   "msg": [
+    "This asset is read-only. Use Duplicate to edit first."
+   ]
+  },
+  {
+   "name": "P8: Duplicate to edit made an armature part and opened it for editing",
+   "ok": true,
+   "active": true,
+   "readonly": false
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 4.1208014488220215
+  }
+ },
+ "shipped_tile": [
+  112,
+  87.5
+ ],
+ "dup_probe": "see p8_01_readonly",
+ "elapsed_s": 12.6,
+ "all_ok": true
+}

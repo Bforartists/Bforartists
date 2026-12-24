@@ -1,0 +1,22 @@
+{
+ "tag": "rvshelf",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Save in the Rig tab, by mouse",
+   "ok": true,
+   "wizard": false
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.0509638786315918
+  }
+ },
+ "elapsed_s": 14.7,
+ "all_ok": true
+}

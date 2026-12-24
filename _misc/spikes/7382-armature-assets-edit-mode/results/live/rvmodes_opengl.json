@@ -1,0 +1,156 @@
+{
+ "tag": "rvmodes",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "bar hidden: Enter = Next twice, Backspace = Back",
+   "ok": true,
+   "got": [
+    "bend",
+    1,
+    0
+   ],
+   "tpl": "arm"
+  },
+  {
+   "name": "bar hidden: Enter reaches the name step",
+   "ok": true,
+   "step": "name"
+  },
+  {
+   "name": "bar hidden: Enter at the name step saves",
+   "ok": true,
+   "wizard": false,
+   "asset_edit": true
+  },
+  {
+   "name": "bar hidden: Enter is Done",
+   "ok": true,
+   "pe": false
+  },
+  {
+   "name": "bar hidden: Esc leaves the wizard to Asset Edit Mode",
+   "ok": true,
+   "wz": false,
+   "pe": true,
+   "hidden": false
+  },
+  {
+   "name": "a second visit opens Asset Edit Mode, not the wizard",
+   "ok": true
+  },
+  {
+   "name": "'Armature Asset Wizard' of the menu opens the wizard on a drafted armature",
+   "ok": true,
+   "wz": true,
+   "asset_edit": false
+  },
+  {
+   "name": "Ctrl+S in the wizard keeps the wizard or its answers",
+   "ok": true,
+   "wz": true,
+   "pe": false,
+   "hidden": true,
+   "pose": "REST",
+   "front": false
+  },
+  {
+   "name": "a file saved in Asset Edit Mode holds the armature's own pose setting and In Front",
+   "ok": true,
+   "saved": [
+    "POSE",
+    false
+   ],
+   "own": [
+    "POSE",
+    false
+   ]
+  },
+  {
+   "name": "load during asset edit: session gone, no error",
+   "ok": true,
+   "status_ok": true
+  },
+  {
+   "name": "load during wizard: session gone, no error",
+   "ok": true,
+   "status_ok": true
+  },
+  {
+   "name": "an armature drawn in Edit Mode and never left: the wizard opens",
+   "ok": true,
+   "wz": true,
+   "asset_edit": false
+  },
+  {
+   "name": "leave to EDIT",
+   "ok": true,
+   "mode": "EDIT"
+  },
+  {
+   "name": "leave to POSE",
+   "ok": true,
+   "mode": "POSE"
+  },
+  {
+   "name": "leave to OBJECT",
+   "ok": true,
+   "mode": "OBJECT"
+  },
+  {
+   "name": "Tab inside Asset Edit Mode does not leave a half state",
+   "ok": true,
+   "was": [
+    true,
+    false
+   ],
+   "wz": true,
+   "pe": false,
+   "mode": "OBJECT",
+   "active": "Drawn"
+  },
+  {
+   "name": "add-on off during wizard: nothing left",
+   "ok": true,
+   "hidden": false,
+   "pose": "POSE",
+   "show_front": false
+  },
+  {
+   "name": "add-on off during wizard: nothing left",
+   "ok": true,
+   "hidden": false,
+   "pose": "POSE",
+   "show_front": false
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.0509638786315918
+  }
+ },
+ "after_reload_asset edit": {
+  "wz": false,
+  "pe": false,
+  "hidden": false,
+  "pose": "POSE",
+  "front": false
+ },
+ "after_reload_wizard": {
+  "wz": false,
+  "pe": false,
+  "hidden": false,
+  "pose": "POSE",
+  "front": false
+ },
+ "pe_or_wz": [
+  true,
+  false
+ ],
+ "elapsed_s": 41.6,
+ "all_ok": true
+}

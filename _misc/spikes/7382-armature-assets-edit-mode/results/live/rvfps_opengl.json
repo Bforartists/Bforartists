@@ -1,0 +1,54 @@
+{
+ "tag": "rvfps",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the drag is on",
+   "ok": true
+  },
+  {
+   "name": "released: the joint is back",
+   "ok": true
+  },
+  {
+   "name": "20 fps or more",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.479386568069458
+  }
+ },
+ "bones": 48,
+ "A_no_wizard": {
+  "n": 60,
+  "median_ms": 17.13,
+  "p95_ms": 47.75,
+  "max_ms": 55.25,
+  "fps": 58.4
+ },
+ "A_try_drag": {
+  "n": 60,
+  "median_ms": 16.63,
+  "p95_ms": 33.14,
+  "max_ms": 33.79,
+  "fps": 60.1
+ },
+ "B_mouse_drag": {
+  "n": 217,
+  "median_ms": 17.14,
+  "p95_ms": 31.3,
+  "max_ms": 35.78,
+  "fps": 58.4,
+  "events": 218,
+  "drawn": 218,
+  "seconds": 4.01
+ },
+ "elapsed_s": 19.1,
+ "all_ok": true
+}

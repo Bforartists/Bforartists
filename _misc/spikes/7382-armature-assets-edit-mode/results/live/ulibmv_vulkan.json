@@ -1,0 +1,109 @@
+{
+ "tag": "ulibmv",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "an ordinary library is registered, not the add-on's folder",
+   "ok": true,
+   "libraries": [
+    "User Library",
+    "Rig Kit Assets",
+    "My Assets"
+   ]
+  },
+  {
+   "name": "add-on's own library, shipped Arm (library All): the drop builds",
+   "ok": true,
+   "preview": "ok",
+   "drags_started": 1,
+   "new_bones": 15,
+   "joint_miss_mm": {
+    "shoulder": 41.2,
+    "elbow": 27.5,
+    "wrist": 19.0
+   },
+   "names": [
+    "DEF-forearm.L",
+    "DEF-forearm.twist.L",
+    "DEF-hand.L",
+    "DEF-hold",
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.twist.L"
+   ]
+  },
+  {
+   "name": "add-on's own library, shipped Arm (library All): undo takes it out again",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": 1
+  },
+  {
+   "name": "User Arm with the library selector on All: the drop builds",
+   "ok": true,
+   "preview": "ok",
+   "drags_started": 1,
+   "new_bones": 17,
+   "joint_miss_mm": {
+    "shoulder": 41.2,
+    "elbow": 11.0,
+    "wrist": 75.7
+   },
+   "names": [
+    "DEF-fore.L",
+    "DEF-fore_twist.L",
+    "DEF-hand.L",
+    "DEF-hold",
+    "DEF-upper.L",
+    "SOCK-digit.L"
+   ]
+  },
+  {
+   "name": "User Arm with the library selector on All: undo takes it out again",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": 1
+  },
+  {
+   "name": "User Arm with the library selector on My Assets: the drop builds",
+   "ok": true,
+   "preview": "ok",
+   "drags_started": 1,
+   "new_bones": 17,
+   "joint_miss_mm": {
+    "shoulder": 41.2,
+    "elbow": 11.0,
+    "wrist": 75.7
+   },
+   "names": [
+    "DEF-fore.L",
+    "DEF-fore_twist.L",
+    "DEF-hand.L",
+    "DEF-hold",
+    "DEF-upper.L",
+    "SOCK-digit.L"
+   ]
+  },
+  {
+   "name": "User Arm with the library selector on My Assets: undo takes it out again",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": 1
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1
+ ],
+ "elapsed_s": 38.9,
+ "all_ok": true
+}

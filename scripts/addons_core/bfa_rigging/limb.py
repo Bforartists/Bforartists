@@ -118,7 +118,7 @@ class LimbCache:
         self.patch_cache = {}
         self._nn = None
         ext = float((self.co.max(axis=0) - self.co.min(axis=0)).max()) * self.scale
-        # review round 4: the finder's limits are metres of a 1.8 m human; a body scaled 1.3 or 0.5 gets them scaled (a dead zone of 15 % keeps ordinary bodies as they were)
+        # the finder's limits are metres of a 1.8 m human; a body scaled 1.3 or 0.5 gets them scaled (a dead zone of 15 % keeps ordinary bodies as they were)
         self.size_scale = 1.0 if 0.85 <= ext / 1.8 <= 1.15 else min(4.0, max(0.25, ext / 1.8))
         self.xmid = float(np.median(self.co[:, 0]))          # the body's midline x (local): legs stay on their side of it
         if self.is_proxy:
@@ -290,13 +290,13 @@ def grow(cache, seed_verts, limit, jump=JUMP, step_limit=STEP_LIMIT, max_visit=M
     th = cache.thickness
     Tl = cache.Tl
     zl = cache.co[:, 2].tolist() if zmax is not None else None
-    xl = cache.co[:, 0].tolist() if xlim is not None else None          # review round 4: a limb grown from a side socket stays on its side of the midline
+    xl = cache.co[:, 0].tolist() if xlim is not None else None          # a limb grown from a side socket stays on its side of the midline
     xc_, xs_ = (xlim if xlim is not None else (0.0, 1.0))
     XMARGIN = 0.02 / cache.scale           # the touching inner thighs overlap the midline by a little
     state = bytearray(nv)                  # 0 unseen, 1 queued, 2 accepted, 3 rejected (jump), 4 rejected (open or above the limit)
     if pre is not None:
         for v in np.nonzero(pre)[0].tolist():
-            state[v] = 2                   # review round 3: kept as they are, not measured again, not added to the median
+            state[v] = 2                   # kept as they are, not measured again, not added to the median
     hist = _Hist()
     ok_seed = []
     for v in seed_verts:
@@ -489,7 +489,7 @@ def centre_line(cache, acc, ring):
 
 
 def object_hint(matrix_world, hint=None):
-    """review patch: BEND_HINT is the back of a character whose own frame faces -Y; turned with the object, so a character rotated
+    """BEND_HINT is the back of a character whose own frame faces -Y; turned with the object, so a character rotated
     in the scene still bends its elbow backward (world +Y bent it forward on a body turned 180 degrees)."""
     return (matrix_world.to_3x3().normalized() @ Vector(hint if hint is not None else BEND_HINT)).normalized()
 
@@ -537,7 +537,7 @@ ARM_RADIUS = 0.12          # the radius limit the "Limb radius limit" setting is
 
 def preset_of(variant):
     """BFA #7324: what a part IS for the finder's special cases (the leg's knee and trunk rules, the spine's weights): "arm", "leg", "spine" or None. The shipped variants are named for
-    it; a part made in Part Edit says it in its contract (kind), which contract.finder_spec_of writes into the finder data as `preset`."""
+    it; a part made in Asset Edit Mode says it in its contract (kind), which contract.finder_spec_of writes into the finder data as `preset`."""
     fs = FINDERS.get(variant)
     if fs is not None and fs.get("preset"):
         return fs["preset"]
@@ -588,7 +588,7 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
     if len(sv) == 0:
         out["reason"] = "the cursor is not on a face"
         return _fin(out, cache, n0, t0)
-    max_radius = max_radius * cache.size_scale          # review round 4: size of the target
+    max_radius = max_radius * cache.size_scale          # size of the target
     rs = max_radius / ARM_RADIUS
     rmax = fs["radius_max"] * rs
     limit = 2.0 * rmax / cache.scale
@@ -613,7 +613,7 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
         acc, ring, ext = g["acc"], g["rej"], False
         cl = centre_line(cache, acc, ring)
         if cl is None or cl["length"] * cache.scale < fs.get("short_frac", 0.8) * part_len(max_radius, fs):
-            # review round 3 (hand aim): a short end piece. Continue through its junction into the parent limb; the hand becomes the tip.
+            # hand aim: a short end piece. Continue through its junction into the parent limb; the hand becomes the tip.
             acc2, ring2, ext = extend_patch(cache, acc, ring, limit, jump=fs["jump"], step_limit=fs["step_limit"], low=low, jump_down=fs["jump_down"], zmax=zmax, xlim=xlim)
             if ext:
                 cl2 = centre_line(cache, acc2, ring2)
@@ -640,11 +640,11 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
     L = arc[-1]
     out["points"], out["radii"] = pts, rad
     if L < min_length(max_radius, fs):
-        out["reason"] = "too short for the part (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached" % (L * 100)
+        out["reason"] = "too short for this asset (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached" % (L * 100)
         cache.patch_cache = {}          # a refused patch must not be reused for a later seed that lies inside it (the torso swallows the arms)
         return _fin(out, cache, n0, t0)
     if L > max_length(max_radius, fs):
-        out["reason"] = "too long for this part (%.0f cm): another part, the torso or a body" % (L * 100)
+        out["reason"] = "too long for this asset (%.0f cm): another limb, the torso or a body" % (L * 100)
         cache.patch_cache = {}
         return _fin(out, cache, n0, t0)
     if float(np.median(rad)) > rmax:
@@ -668,7 +668,7 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
     joints = [(n, tube.point_at(pts, arc, sv_), sv_) for n, sv_ in plan]
     hinted = False
     if bend_hint:
-        joints, hinted = apply_bend_hint(joints, spec["elbows"], hint=object_hint(cache.M, fs["bend_hint"]))      # review patch: the object's frame
+        joints, hinted = apply_bend_hint(joints, spec["elbows"], hint=object_hint(cache.M, fs["bend_hint"]))      # the object's frame
     out.update(ok=True, arc=arc, length=L, bends=bends, joints=joints, hinted=hinted, root_end=("flipped" if flip else cl["root_kind"]),
                tip_end="-", inside_volume=cl["root_kind"] == "body", junction=[cache.to_world(p) for p in cl["junction"]], r0=float(np.median(rad)))
     return _fin(out, cache, n0, t0)
@@ -745,7 +745,7 @@ def find_trunk(cache, seed_poly, seed_point, flip=False, max_radius=0.12, fspec=
     sh = {n: np.array(p_) for n, p_, _k, _s, _e in tr["sockets"]}
     dl = sh["shoulder_L"] - sh["shoulder_R"]
     if abs(dl[1]) > abs(dl[0]) or abs(dl[2]) > abs(dl[0]):
-        # review round 4: the kit assumes the object's own frame: Z up, shoulders along X, facing -Y. A mesh turned in its data fails here; say so instead of building a rig
+        # the kit assumes the object's own frame: Z up, shoulders along X, facing -Y. A mesh turned in its data fails here; say so instead of building a rig
         out["reason"] = "this mesh is not in the frame the kit assumes (Z up, shoulders along X, facing -Y): the shoulders are %.0f cm apart along X, %.0f cm along Y, %.0f cm along Z. Rotate the object, not its data" % (
             abs(dl[0]) * cache.scale * 100, abs(dl[1]) * cache.scale * 100, abs(dl[2]) * cache.scale * 100)
         cache.patch_cache = {}
@@ -758,7 +758,7 @@ def find_trunk(cache, seed_poly, seed_point, flip=False, max_radius=0.12, fspec=
     out["points"], out["radii"] = pts, rad
     exp = fs["length_expected"] * rs
     if L < fs["min_frac"] * exp:
-        out["reason"] = "too short for a trunk (%.0f cm, expected about %.0f cm): a part of a limb or a head%s" % (L * 100, exp * 100, FRAME_HINT)
+        out["reason"] = "too short for a trunk (%.0f cm, expected about %.0f cm): a piece of a limb or a head%s" % (L * 100, exp * 100, FRAME_HINT)
         cache.patch_cache = {}
         return _fin(out, cache, n0, t0)
     if L > fs["max_frac"] * exp:

@@ -203,7 +203,7 @@ def seam_point(a_objs, b_objs, frac=0.03):
 
 
 def _end_seams(tree, nodes_by_role, pos, p0, p1, p2, hand):
-    """BFA #7288 (review): the end joints of a chain of named nodes are not at the centre of the node's own piece but where that piece meets its neighbour. The root joint
+    """BFA #7288: the end joints of a chain of named nodes are not at the centre of the node's own piece but where that piece meets its neighbour. The root joint
     (a shoulder disc) goes to the seam between the root node's own pieces and the pieces of the first segment; the last joint (a wrist) to the seam between the last node's
     pieces and the pieces below the hand node. The joint in the middle (an elbow hinge) stays at the centre of its own piece. A seam is used only when the two sides touch
     (gap under 15 % of the chain). -> (p0, p2, notes)"""
@@ -283,7 +283,7 @@ def tree_guess(obj, variant, depsgraph=None, hit_point=None):
             conf = 0.9 if not used_fallback else 0.7
             notes["tip_from"] = below.name
     if joints is None and depsgraph is not None and NAMELESS_FALLBACK == "shape" and tree["meshes"]:
-        # BFA #7288 (review): names give fewer than three landmarks: the shape of the tree's pieces (principal axis, ends, bend) instead of proportions along the hierarchy,
+        # BFA #7288: names give fewer than three landmarks: the shape of the tree's pieces (principal axis, ends, bend) instead of proportions along the hierarchy,
         # which starts at the centre of all pieces when every node is called Empty.NNN
         g = shape_guess(depsgraph, tree["meshes"], variant, hit_point)
         if g is not None:
@@ -429,7 +429,7 @@ def group_guess(depsgraph, objs, variant, hit_point, max_radius=0.12):
 
 # --------------------------------------------------------------------------------------------- the overall shape
 def refine_middle_joint(plan, arc, rad, fs, spec):
-    """BFA #7288 (review): the elbow of the shape guess. A bend far from the part's proportions (the skeleton arm: a 60 degree bend in the middle of the humerus, 0.6 m from the
+    """BFA #7288: the elbow of the shape guess. A bend far from the part's proportions (the skeleton arm: a 60 degree bend in the middle of the humerus, 0.6 m from the
     elbow) is not taken for the elbow. The bend counts when it lies within 10 % of the root-to-wrist length of where the proportions put the elbow. Otherwise the elbow goes to
     the thick run nearest the proportion: the point of the window (30 to 80 % of root-to-wrist) where the radius is largest relative to the window's median (a joint is a bulge
     between two thin shafts), if it is 15 % above that median; else to the proportion itself. -> (plan, note)"""
@@ -450,7 +450,7 @@ def refine_middle_joint(plan, arc, rad, fs, spec):
         best = min(cands, key=lambda i: abs(arc[i] - s_prop))
         s_new, why = arc[best], "thick run (radius %.2f of the window's median) nearest the proportion" % (rad[best] / med)
     else:
-        s_new, why = s_prop, "the part's proportion (no bulge in the window)"
+        s_new, why = s_prop, "the asset's proportion (no bulge in the window)"
     return [plan[0], (plan[1][0], s_new)] + list(plan[2:]), "bend at %.2f m dropped (%.2f m from the proportion); %s" % (s_e, abs(s_e - s_prop), why)
 
 
@@ -543,12 +543,12 @@ def default_guess(variant, point, right, up, size, targets=()):
     plan, _b = tube.plan_joints(pts, arc, [0.035 * size / 0.70] * 11, tube.SPECS[variant], fs["hand_frac"], fs["elbow_frac"], use_bends=False)
     joints = [(n, tube.point_at(pts, arc, s), s) for n, s in plan]
     joints, hinted = limb.apply_bend_hint(joints, tube.SPECS[variant]["elbows"], hint=(up if not limb.is_leg(variant) else right))
-    return dict(kind="default", text="nothing found under the cursor: the part's default shape, please place it", confidence=0.1, joints=joints, points=pts,
+    return dict(kind="default", text="nothing found under the cursor: the asset's default shape, please place it", confidence=0.1, joints=joints, points=pts,
                 radii=[0.035 * size / 0.70] * 11, targets=list(targets), notes=dict(length=L), hinted=hinted, length=arc[-1], root_end="drop point")
 
 
 def made_default(variant, point, right, up, size, targets=()):
-    """BFA #7324: the default shape of a part made in Part Edit: its OWN joints (the contract's rest shape), root at `point`, going along `right` (a leg: down), bending toward `up`, scaled so
+    """BFA #7324: the default shape of a part made in Asset Edit Mode: its OWN joints (the contract's rest shape), root at `point`, going along `right` (a leg: down), bending toward `up`, scaled so
     that its length is the part's rest length times size / 0.70 (the view or the thickness under the cursor decides `size`, the part's proportions never do). None for a part with
     no stored rest shape (the shipped parts use the proportions above)."""
     from . import contract
@@ -578,5 +578,5 @@ def made_default(variant, point, right, up, size, targets=()):
     joints = [(ids[i], pts[i], arc[i]) for i in range(len(pts))]
     fs = limb.FINDERS.get(variant, limb.ARM)
     rad = 0.5 * fs["radius_max"] * k
-    return dict(kind="default", text="the part's own shape at the cursor: please place it", confidence=0.1, joints=joints, points=pts, radii=[rad] * len(pts), targets=list(targets),
+    return dict(kind="default", text="the asset's own shape at the cursor: please place it", confidence=0.1, joints=joints, points=pts, radii=[rad] * len(pts), targets=list(targets),
                 notes=dict(length=arc[-1]), hinted=False, length=arc[-1], root_end="drop point")

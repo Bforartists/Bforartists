@@ -1,0 +1,12 @@
+{
+ "tag": "pop",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode",
+   "ok": true
+  }
+ ],
+ "elapsed_s": 8.9,
+ "all_ok": true
+}

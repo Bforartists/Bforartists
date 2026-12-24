@@ -2,10 +2,9 @@
 """The adjust mode's UI (research prototype, #7288): the block in the centre of the 3D View header, the operators, the sidebar and tool shelf panels, the menu entries and
 the keymap. The session, handles and build logic are in adjust.py.
 
-Header block: the 3D View header has the editor menus on the left, a spacer, the transform settings in the middle, a spacer, the view settings on the right
-(VIEW3D_HT_header.draw, space_view3d.py). The transform settings are drawn by the static method draw_xform_template: wrapped here, so that while the adjust mode (or the
-short offer after a drop, or Edit Mode on a kit rig) is on, the centre of the header shows our block instead of the transform settings. The original comes back at
-unregister. A prototype measure: the native version would add an overlay region (NATIVE_NEEDS).
+The block (#7382): the state and the confirm buttons of the adjust mode, and the short offer after a drop, are drawn at the end of the tool settings bar (entry.draw_tool_header
+appends them to VIEW3D_HT_tool_header). Up to #7324 the block replaced the transform settings in the 3D View header by wrapping a static method of the interface script; that
+wrap is gone, the transform settings are always drawn as Bforartists draws them.
 """
 import json
 import bpy
@@ -13,7 +12,6 @@ from . import adjust as A
 from . import drop
 
 WIDE_HEADER = 1150        # a 3D View header at least this wide (px) shows the options inline, a narrower one puts them in a popover
-_orig_xform = [None]
 
 
 def kit_rig(context):
@@ -27,8 +25,9 @@ def edit_kit(context):
     return context.mode == 'EDIT_ARMATURE' and kit_rig(context) is not None
 
 
-def block_wanted(context):
-    return A.active() or A.offer_active() or edit_kit(context)
+def built_part_active(context):
+    """Edit Mode with a bone of a built armature asset active: the tool settings bar then offers Adjust"""
+    return edit_kit(context) and _part_of_active_bone(context.object) is not None
 
 
 # --------------------------------------------------------------------------------------------- the block
@@ -62,7 +61,7 @@ def draw_options(layout, context, inline=False):
         if s.get("guess_text"):
             _wrapped(layout, "Guess: " + s["guess_text"])
         if s.get("rigged"):
-            _wrapped(layout, "%d pieces already rigged by another part of the kit: left out (click a piece to take it)" % s["rigged"])
+            _wrapped(layout, "%d pieces already rigged by another armature asset of the kit: left out (click a piece to take it)" % s["rigged"])
 
 
 SHORT_GUESS = {"tree": "from the object tree", "group": "from the group", "shape": "from the shape: check", "default": "default shape: check", "mesh": "from the mesh",
@@ -78,8 +77,10 @@ def header_width(context):
 
 
 def draw_block(layout, context):
-    """the block: the adjust mode's state, how the joints were guessed (plain words), Build / Apply, Cancel and the options; or the offer; or the Edit Mode entry.
-    BFA #7288 (review): Build / Apply and Cancel are always visible. A narrow header gives up things in this order: the options inline, the guess text, the title (short
+    """the block: the adjust mode's state, how the joints were guessed (plain words), Build / Apply, Cancel and the options; or the offer; or, in Edit Mode with a bone of
+    a built asset active, Adjust. #7382: Adjust is offered here AND in the sidebar, tool shelf and menu, so that the two places can be compared by hand; one is to be
+    chosen afterwards.
+    BFA #7288: Build / Apply and Cancel are always visible. A narrow header gives up things in this order: the options inline, the guess text, the title (short
     form, then none), and the options go into one popover. Tiers by header width: 1150 and over: title, guess, Build, Cancel, checkboxes, popover; 800 to 1150: title,
     guess, Build, Cancel, Options; 640 to 800: short title, Build, Cancel, popover; under 640: Build, Cancel, popover."""
     if A.active():
@@ -92,8 +93,9 @@ def draw_block(layout, context):
         rigged_text = "%d pieces already rigged: left out" % rigged if rigged else ""
         if w >= 640:
             layout.label(text=s["title"] if w >= 800 else short_title)
+        note = s.get("bias_note") or ""
         if w >= 800:
-            layout.label(text=rigged_text or guess)
+            layout.label(text=rigged_text or note or guess)
         sub = layout.row(align=True)
         sub.scale_x = 1.25 if w >= 800 else 1.0
         sub.operator("bfa_rig.adjust_apply", text=apply_text, icon='CHECKMARK')
@@ -111,24 +113,8 @@ def draw_block(layout, context):
     elif A.offer_active():
         layout.label(text="%s built" % A.OFFER["label"])
         layout.operator("bfa_rig.adjust_offer", text="Adjust", icon='TOOL_SETTINGS')
-    elif edit_kit(context):
-        layout.label(text="Kit rig")
-        layout.operator("bfa_rig.adjust_rig", text="Adjust Rig", icon='TOOL_SETTINGS')
-
-
-def _xform_wrapper(layout, context):
-    # review patch: only the adjust mode itself replaces the transform settings. The short offer and the Edit Mode entry are drawn AFTER them, so an artist in
-    # Edit Mode on a kit rig keeps orientation, pivot and snapping for the whole Edit Mode session.
-    from . import partedit_ui          # BFA #7324: Part Edit mode takes the same place in the header
-    if partedit_ui.draw_header(layout, context):
-        return
-    if A.active():
-        draw_block(layout, context)
-        return
-    _orig_xform[0](layout, context)
-    if block_wanted(context):
-        layout.separator()
-        draw_block(layout, context)
+    elif built_part_active(context):
+        layout.operator("bfa_rig.adjust_part", text="Adjust", icon='TOOL_SETTINGS')
 
 
 class BFA_RIG_PT_adjust_options(bpy.types.Panel):
@@ -153,7 +139,7 @@ class _Active:
 
 
 class BFA_RIG_OT_adjust_apply(_Active, bpy.types.Operator):
-    """Build the part from the handles (a new part), or apply the moved handles to the rig (rebuilds the parts whose handles changed)"""
+    """Build the armature asset from the handles (a new one), or apply the moved handles to the rig (rebuilds the assets whose handles changed)"""
     bl_idname = "bfa_rig.adjust_apply"
     bl_label = "Build"
     bl_options = {'REGISTER', 'UNDO'}
@@ -188,8 +174,15 @@ class BFA_RIG_OT_adjust_cancel(_Active, bpy.types.Operator):
 
 
 def _part_of_active_bone(rig):
-    b = rig.data.bones.active
-    if b is not None and "bfa_rig_part" in b:
+    """the built asset the active bone belongs to (its collection's name), or None. In Edit Mode the active bone is the edit bone: data.bones still holds the one from
+    before Edit Mode was entered."""
+    b = rig.data.edit_bones.active if rig.mode == 'EDIT' else rig.data.bones.active
+    if b is None:
+        return None
+    for c in rig.data.collections_all:
+        if "bfa_rigging_anchors" in c and b.name in json.loads(c.get("bfa_rigging_bones", "[]")):          # every bone the build made, deform bones too
+            return c.name
+    if "bfa_rig_part" in b:
         for c in rig.data.collections_all:
             if "bfa_rig_id" in c and int(c["bfa_rig_id"]) == int(b["bfa_rig_part"]) and "bfa_rigging_anchors" in c:
                 return c.name
@@ -197,9 +190,9 @@ def _part_of_active_bone(rig):
 
 
 class BFA_RIG_OT_adjust_part(bpy.types.Operator):
-    """Show the handles of one part of the kit rig (the part of the active bone, else the first part) and adjust it"""
+    """Show the handles of one armature asset of the kit rig (that of the active bone, else the first) and adjust it"""
     bl_idname = "bfa_rig.adjust_part"
-    bl_label = "Adjust Part"
+    bl_label = "Adjust Armature Asset"
     bl_options = {'REGISTER'}
 
     @classmethod
@@ -218,7 +211,7 @@ class BFA_RIG_OT_adjust_part(bpy.types.Operator):
 
 
 class BFA_RIG_OT_adjust_rig(bpy.types.Operator):
-    """Show the handles of every part of the kit rig at once: a shared socket moves both parts; Apply rebuilds the parts that changed"""
+    """Show the handles of every armature asset of the kit rig at once: a shared socket moves both; Apply rebuilds the ones that changed"""
     bl_idname = "bfa_rig.adjust_rig"
     bl_label = "Adjust Rig"
     bl_options = {'REGISTER'}
@@ -237,7 +230,7 @@ class BFA_RIG_OT_adjust_rig(bpy.types.Operator):
 
 
 class BFA_RIG_OT_adjust_offer(bpy.types.Operator):
-    """Adjust the part that was just built"""
+    """Adjust the armature asset that was just built"""
     bl_idname = "bfa_rig.adjust_offer"
     bl_label = "Adjust"
     bl_options = {'REGISTER'}
@@ -309,7 +302,7 @@ class BFA_RIG_OT_adjust_flip(_Active, bpy.types.Operator):
 
 
 class BFA_RIG_OT_adjust_flip_bend(_Active, bpy.types.Operator):
-    """Bend the chain to the other side (the pink arrow shows the side). A part made in Part Edit turns half way round its chain; a shipped part has its middle joints put on the other side of the line from root to tip"""
+    """Bend the chain to the other side (the pink arrow shows the side). An asset made in Asset Edit Mode turns half way round its chain; a shipped asset has its middle joints put on the other side of the line from root to tip"""
     bl_idname = "bfa_rig.adjust_flip_bend"
     bl_label = "Flip Bend"
     bl_options = {'REGISTER'}
@@ -416,8 +409,8 @@ class _ToolShelfAdjust(bpy.types.Panel):
             col.operator("bfa_rig.adjust_apply", text="Build" if A.ADJ["kind"] == "drop" else "Apply", icon='CHECKMARK')
             col.operator("bfa_rig.adjust_cancel", text="Cancel", icon='X')
         else:
-            col.operator("bfa_rig.adjust_part", icon='BONE_DATA')
-            col.operator("bfa_rig.adjust_rig", icon='ARMATURE_DATA')
+            col.operator("bfa_rig.adjust_part", text="Asset", icon='BONE_DATA')          # under the "Adjust" heading; longer labels are cut off in the tool shelf
+            col.operator("bfa_rig.adjust_rig", text="Rig", icon='ARMATURE_DATA')
 
 
 class VIEW3D_PT_bfa_rig_adjust_tool_object(_ToolShelfAdjust):
@@ -435,14 +428,6 @@ class VIEW3D_PT_bfa_rig_adjust_tool_edit(_ToolShelfAdjust):
     bl_idname = "VIEW3D_PT_bfa_rig_adjust_tool_edit"
 
 
-def _menu_entries(self, context):
-    if kit_rig(context) is not None or A.active():
-        self.layout.separator()
-        self.layout.operator("bfa_rig.adjust_part", icon='BONE_DATA')
-        self.layout.operator("bfa_rig.adjust_rig", icon='ARMATURE_DATA')
-
-
-_MENUS = ("VIEW3D_MT_object", "VIEW3D_MT_pose", "VIEW3D_MT_edit_armature")
 _keymaps = []
 
 classes = (BFA_RIG_PT_adjust_options, BFA_RIG_OT_adjust_apply, BFA_RIG_OT_adjust_cancel, BFA_RIG_OT_adjust_part, BFA_RIG_OT_adjust_rig, BFA_RIG_OT_adjust_offer,
@@ -462,18 +447,6 @@ def register():
             h.append(_alive_handler)
     for c in classes:
         bpy.utils.register_class(c)
-    hdr = bpy.types.VIEW3D_HT_header
-    orig = getattr(hdr, "draw_xform_template", None)
-    if _orig_xform[0] is None and orig is not None:
-        _orig_xform[0] = orig
-        hdr.draw_xform_template = staticmethod(_xform_wrapper)
-    elif orig is None:
-        # a weekly merge may rename the method: the add-on still registers; the header block is missing, the sidebar and tool shelf panels and the menus stay
-        print("BFA_RIG: VIEW3D_HT_header.draw_xform_template is missing: no header block, use the Adjust panel of the Rig tab (sidebar mode only)")
-    for m in _MENUS:
-        cls = getattr(bpy.types, m, None)
-        if cls is not None:
-            cls.append(_menu_entries)
     wm = bpy.context.window_manager
     kc = wm.keyconfigs.addon if wm is not None and wm.keyconfigs else None
     if kc is not None:
@@ -500,16 +473,6 @@ def unregister():
         except Exception:
             pass
     _keymaps.clear()
-    for m in _MENUS:
-        cls = getattr(bpy.types, m, None)
-        if cls is not None:
-            try:
-                cls.remove(_menu_entries)
-            except Exception:
-                pass
-    if _orig_xform[0] is not None:
-        bpy.types.VIEW3D_HT_header.draw_xform_template = staticmethod(_orig_xform[0])
-        _orig_xform[0] = None
     for c in reversed(classes):
         try:
             bpy.utils.unregister_class(c)

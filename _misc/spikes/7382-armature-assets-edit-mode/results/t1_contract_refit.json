@@ -1,0 +1,269 @@
+{
+ "checks": [
+  {
+   "name": "contract version/builder Part Arm",
+   "ok": true,
+   "kind": "arm",
+   "variants": [
+    "arm",
+    "chain2",
+    "chain3"
+   ]
+  },
+  {
+   "name": "finder of arm equals the old constants",
+   "ok": true,
+   "diff": {}
+  },
+  {
+   "name": "tube spec of arm: landmarks and elbows",
+   "ok": true,
+   "old": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ],
+   "new": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ]
+  },
+  {
+   "name": "finder of chain2 equals the old constants",
+   "ok": true,
+   "diff": {}
+  },
+  {
+   "name": "tube spec of chain2: landmarks and elbows",
+   "ok": true,
+   "old": [
+    "root",
+    "e1",
+    "e2",
+    "wrist",
+    "hand_tip"
+   ],
+   "new": [
+    "root",
+    "e1",
+    "e2",
+    "wrist",
+    "hand_tip"
+   ]
+  },
+  {
+   "name": "finder of chain3 equals the old constants",
+   "ok": true,
+   "diff": {}
+  },
+  {
+   "name": "tube spec of chain3: landmarks and elbows",
+   "ok": true,
+   "old": [
+    "root",
+    "e1",
+    "e2",
+    "e3",
+    "wrist",
+    "hand_tip"
+   ],
+   "new": [
+    "root",
+    "e1",
+    "e2",
+    "e3",
+    "wrist",
+    "hand_tip"
+   ]
+  },
+  {
+   "name": "plug of Part Arm",
+   "ok": true,
+   "plug": "limb_root,digit_root"
+  },
+  {
+   "name": "contract version/builder Part Leg",
+   "ok": true,
+   "kind": "leg",
+   "variants": [
+    "leg"
+   ]
+  },
+  {
+   "name": "finder of leg equals the old constants",
+   "ok": true,
+   "diff": {}
+  },
+  {
+   "name": "tube spec of leg: landmarks and elbows",
+   "ok": true,
+   "old": [
+    "hip",
+    "knee",
+    "ankle",
+    "toe_tip"
+   ],
+   "new": [
+    "hip",
+    "knee",
+    "ankle",
+    "toe_tip"
+   ]
+  },
+  {
+   "name": "plug of Part Leg",
+   "ok": true,
+   "plug": "leg_root"
+  },
+  {
+   "name": "contract version/builder Part Spine",
+   "ok": true,
+   "kind": "spine",
+   "variants": [
+    "spine"
+   ]
+  },
+  {
+   "name": "finder of spine equals the old constants",
+   "ok": true,
+   "diff": {}
+  },
+  {
+   "name": "plug of Part Spine",
+   "ok": true,
+   "plug": ""
+  },
+  {
+   "name": "validate the made arm contract",
+   "ok": true,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "name": "new armature built",
+   "ok": true,
+   "bones": 15,
+   "expected": 15
+  },
+  {
+   "name": "bones at identity: head/tail error (mm)",
+   "ok": true,
+   "worst_mm": 4.2e-05
+  },
+  {
+   "name": "bones at identity: roll error (deg)",
+   "ok": true,
+   "worst_deg": 0.0
+  },
+  {
+   "name": "constraints copied",
+   "ok": true,
+   "src": 11,
+   "rig": 11
+  },
+  {
+   "name": "drivers copied",
+   "ok": true,
+   "src": 3,
+   "rig": 3
+  },
+  {
+   "name": "custom property with limits",
+   "ok": true,
+   "ui": {
+    "subtype": "NONE",
+    "description": "IK/FK slider, 1 = IK, 0 = FK",
+    "min": 0.0,
+    "max": 1.0,
+    "soft_min": 0.0,
+    "soft_max": 1.0,
+    "step": 1.0,
+    "precision": 3,
+    "default": 1.0
+   }
+  },
+  {
+   "name": "custom shapes and scale",
+   "ok": true
+  },
+  {
+   "name": "bone collections",
+   "ok": true,
+   "rig": [
+    "FK",
+    "MCH",
+    "IK",
+    "DEF",
+    "Hand arm.L"
+   ]
+  },
+  {
+   "name": "colours",
+   "ok": true
+  },
+  {
+   "name": "IK settings",
+   "ok": true
+  },
+  {
+   "name": "IK target and pole point at the new rig",
+   "ok": true
+  },
+  {
+   "name": "pole angle fitted: rest error < 1 mm",
+   "ok": true,
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -90.0,
+     "rest_error_mm": 0.00157
+    }
+   ]
+  },
+  {
+   "name": "description tags written",
+   "ok": true,
+   "coll": "arm"
+  },
+  {
+   "name": "kit rig tag and part data for Adjust",
+   "ok": true
+  }
+ ],
+ "identity": {
+  "worst_mm": 4.214684851089403e-05,
+  "worst_roll_deg": 0.0,
+  "report": {
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -90.0,
+     "rest_error_mm": 0.00157
+    }
+   ],
+   "stats": {
+    "external_refs": [],
+    "constraints": 11,
+    "drivers": 3,
+    "props": 61,
+    "shapes": 5,
+    "skipped_constraints": 0
+   },
+   "rescaled": [],
+   "frames": {
+    "rest_bent": true,
+    "placed_bent": true,
+    "seg_ratio": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "ms": 29.936900013126433
+  }
+ },
+ "all_ok": true
+}

@@ -1,0 +1,986 @@
+{
+ "tag": "dog",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Make Part (Object menu, clicked) opened Part Edit",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     0
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "joint_1",
+      "Joint 1",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "joint_2",
+      "Joint 2",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "joint_3",
+      "Joint 3",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [],
+    "messages": null
+   }
+  },
+  {
+   "name": "A: the first guess has five joints (hip to toe tip, the fetlock kept) and the kind leg",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     0
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "joint_1",
+      "Joint 1",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "joint_2",
+      "Joint 2",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "joint_3",
+      "Joint 3",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [],
+    "messages": null
+   }
+  },
+  {
+   "name": "A: a joint added by a click goes in chain order (the fetlock before the toe tip, not at the end)",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     3
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "joint_1",
+      "Joint 1",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "joint_2",
+      "Joint 2",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "knee",
+      "Knee",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [],
+    "messages": []
+   }
+  },
+  {
+   "name": "B: three joints renamed by typing",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     3
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "stifle",
+      "Stifle",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "hock",
+      "Hock",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "fetlock",
+      "Fetlock",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [],
+    "messages": []
+   }
+  },
+  {
+   "name": "C: a wrong joint added by a click, then removed with X",
+   "ok": true,
+   "n_after_wrong": 6,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     1
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "stifle",
+      "Stifle",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "hock",
+      "Hock",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "fetlock",
+      "Fetlock",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [],
+    "messages": []
+   }
+  },
+  {
+   "name": "D: dragging the toe tip handle rebound it to another bone end, Ctrl+Z put it back",
+   "ok": true,
+   "rebound": [
+    "toe_tip",
+    "Toe tip",
+    "foot_ik.L",
+    "tail"
+   ],
+   "back": [
+    "toe_tip",
+    "Toe tip",
+    "DEF-toe.L",
+    "tail"
+   ]
+  },
+  {
+   "name": "E: Set as Plug (clicked) on joint 1",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     0
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "stifle",
+      "Stifle",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "hock",
+      "Hock",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "fetlock",
+      "Fetlock",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [],
+    "messages": []
+   }
+  },
+  {
+   "name": "F: Add Socket... (clicked) opens a question",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     3
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "stifle",
+      "Stifle",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "hock",
+      "Hock",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "fetlock",
+      "Fetlock",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [],
+    "messages": []
+   }
+  },
+  {
+   "name": "F: the socket was added on the fetlock with the kind and side chosen in the question",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "rv_hindleg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     3
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "stifle",
+      "Stifle",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "hock",
+      "Hock",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "fetlock",
+      "Fetlock",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [
+     [
+      "digit_l",
+      "DEF-meta.L",
+      "tail",
+      "digit_root",
+      "L"
+     ]
+    ],
+    "messages": []
+   }
+  },
+  {
+   "name": "F: the sidebar rows above the socket list did not move after the add (pixel difference of the joint block)",
+   "ok": true,
+   "mean_abs_diff": 1.44
+  },
+  {
+   "name": "G: name and label typed in the sidebar",
+   "ok": true,
+   "part_name": "Hind leg",
+   "label": "Hind leg"
+  },
+  {
+   "name": "H: Mark as Part (header click) made the part",
+   "ok": true,
+   "mode": false,
+   "rig_name": "Hind leg",
+   "joints": [
+    "hip",
+    "stifle",
+    "hock",
+    "fetlock",
+    "toe_tip"
+   ],
+   "msgs": null
+  },
+  {
+   "name": "H: the tile is in the shelf at once",
+   "ok": true,
+   "before": 124,
+   "after": 161
+  },
+  {
+   "name": "I: Edit Part (Object menu, clicked) opened the part again",
+   "ok": true,
+   "st": {
+    "active": true,
+    "name": "Hind leg",
+    "kind": "leg",
+    "plug": {
+     "joint": "hip",
+     "accepts": [
+      "leg_root"
+     ]
+    },
+    "sel": [
+     "joint",
+     0
+    ],
+    "sides": {
+     "mode": "LR",
+     "author": "L",
+     "mirror": true
+    },
+    "joints": [
+     [
+      "hip",
+      "Hip",
+      "DEF-thigh.L",
+      "head"
+     ],
+     [
+      "stifle",
+      "Stifle",
+      "DEF-thigh.L",
+      "tail"
+     ],
+     [
+      "hock",
+      "Hock",
+      "DEF-shin.L",
+      "tail"
+     ],
+     [
+      "fetlock",
+      "Fetlock",
+      "DEF-meta.L",
+      "tail"
+     ],
+     [
+      "toe_tip",
+      "Toe tip",
+      "DEF-toe.L",
+      "tail"
+     ]
+    ],
+    "sockets": [
+     [
+      "digit_l",
+      "DEF-meta.L",
+      "tail",
+      "digit_root",
+      "L"
+     ]
+    ],
+    "messages": null
+   }
+  },
+  {
+   "name": "I: Test (header click) left Part Edit and started the drop",
+   "ok": true,
+   "session": 1
+  },
+  {
+   "name": "I: the test drop's preview finds the hind leg",
+   "ok": true,
+   "kind": "ok",
+   "reason": "",
+   "needs_adjust": true,
+   "guess": "default"
+  },
+  {
+   "name": "J: the five handles dragged onto the hind leg",
+   "ok": true,
+   "moved": 5,
+   "off_mm": {
+    "hip": 51.1,
+    "stifle": 56.8,
+    "hock": 92.0,
+    "fetlock": 92.0,
+    "toe_tip": 92.0
+   }
+  },
+  {
+   "name": "J: Build/Apply (header, green) built the part",
+   "ok": true,
+   "x": 849.5
+  },
+  {
+   "name": "J: a rig with the part's bones exists",
+   "ok": true,
+   "rigs": [
+    "QUAD Dog Rig"
+   ]
+  },
+  {
+   "name": "J: the built part sits at rest (deform bones vs rest)",
+   "ok": true,
+   "worst_mm": 0.0
+  },
+  {
+   "name": "J: the hind leg built nearly straight on the wrong side keeps its own bend side: the pole is in front of the leg (the dog faces -Y)",
+   "ok": true,
+   "pole_y": 0.063,
+   "hip_y": 0.297
+  },
+  {
+   "name": "J: the default shape of the made part at the drop was the part's own size (chain length under 1 m, not the dog's 4.5 m)",
+   "ok": true,
+   "chain_len_m": 0.476
+  },
+  {
+   "name": "K: Pose Mode from the mode menu",
+   "ok": true,
+   "mode": "POSE"
+  },
+  {
+   "name": "K: dragging the foot IK control (tweak) moved the toe",
+   "ok": true,
+   "moved_mm": 46.4
+  }
+ ],
+ "guess": {
+  "active": true,
+  "name": "rv_hindleg",
+  "kind": "leg",
+  "plug": {
+   "joint": "hip",
+   "accepts": [
+    "leg_root"
+   ]
+  },
+  "sel": [
+   "joint",
+   0
+  ],
+  "sides": {
+   "mode": "LR",
+   "author": "L",
+   "mirror": true
+  },
+  "joints": [
+   [
+    "hip",
+    "Hip",
+    "DEF-thigh.L",
+    "head"
+   ],
+   [
+    "joint_1",
+    "Joint 1",
+    "DEF-thigh.L",
+    "tail"
+   ],
+   [
+    "joint_2",
+    "Joint 2",
+    "DEF-shin.L",
+    "tail"
+   ],
+   [
+    "joint_3",
+    "Joint 3",
+    "DEF-meta.L",
+    "tail"
+   ],
+   [
+    "toe_tip",
+    "Toe tip",
+    "DEF-toe.L",
+    "tail"
+   ]
+  ],
+  "sockets": [],
+  "messages": null
+ },
+ "contract": {
+  "version": 1,
+  "id": "hind_leg",
+  "name": "Hind leg",
+  "label": "Hind leg",
+  "kind": "leg",
+  "plug": {
+   "joint": "hip",
+   "accepts": [
+    "leg_root"
+   ]
+  },
+  "sides": {
+   "mode": "LR",
+   "author": "L",
+   "mirror": true
+  },
+  "builder": {
+   "kind": "armature",
+   "payload": {
+    "outside": "warn",
+    "description": null
+   }
+  },
+  "tile": "hind_leg.png",
+  "description": "",
+  "variants": [
+   {
+    "id": "hind_leg",
+    "label": "Hind leg",
+    "joints": [
+     {
+      "id": "hip",
+      "label": "Hip",
+      "bone": "DEF-thigh.L",
+      "end": "head"
+     },
+     {
+      "id": "stifle",
+      "label": "Stifle",
+      "bone": "DEF-thigh.L",
+      "end": "tail"
+     },
+     {
+      "id": "hock",
+      "label": "Hock",
+      "bone": "DEF-shin.L",
+      "end": "tail"
+     },
+     {
+      "id": "fetlock",
+      "label": "Fetlock",
+      "bone": "DEF-meta.L",
+      "end": "tail"
+     },
+     {
+      "id": "toe_tip",
+      "label": "Toe tip",
+      "bone": "DEF-toe.L",
+      "end": "tail"
+     }
+    ],
+    "sockets": [
+     {
+      "id": "digit_l",
+      "bone": "DEF-meta.L",
+      "end": "tail",
+      "kind": "digit_root",
+      "side": "L",
+      "dir": null,
+      "joint": "fetlock",
+      "own": false
+     }
+    ],
+    "finder": {
+     "use": "limb",
+     "radius_min_rel": 0.0,
+     "radius_max_rel": 0.14,
+     "jump": 1.35,
+     "jump_down": 0.0,
+     "step_limit": 1.5,
+     "min_frac": 0.85,
+     "short_frac": 0.8,
+     "max_frac": 1.3,
+     "hand_frac": 0.2,
+     "elbow_frac": 0.5,
+     "bend_hint": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "side": "auto",
+     "max_patch_fraction": 0.45,
+     "length": 0.8276
+    },
+    "rest": [
+     [
+      0.15,
+      0.3,
+      0.75
+     ],
+     [
+      0.15,
+      0.22,
+      0.48
+     ],
+     [
+      0.15,
+      0.36,
+      0.22
+     ],
+     [
+      0.15,
+      0.33,
+      0.05
+     ],
+     [
+      0.15,
+      0.27,
+      0.0
+     ]
+    ],
+    "hint": [
+     0.0,
+     -0.999201,
+     0.039968
+    ]
+   }
+  ],
+  "guess": "leg"
+ },
+ "dog": {
+  "faces_minus_y": true,
+  "hind_y": 0.725,
+  "aim": [
+   11.092000007629395,
+   0.2227499932050705,
+   0.33000001311302185
+  ],
+  "n": 24
+ },
+ "frame": {
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.7728737592697144
+  }
+ },
+ "drop_preview": {
+  "kind": "ok",
+  "reason": "",
+  "needs_adjust": true,
+  "guess": "default"
+ },
+ "built_at_once": false,
+ "adjust_kind": "drop",
+ "adjust_names": [
+  "hip",
+  "stifle",
+  "hock",
+  "fetlock",
+  "toe_tip"
+ ],
+ "guess_positions": {
+  "hip": [
+   11.092,
+   0.222,
+   0.329
+  ],
+  "stifle": [
+   11.092,
+   0.182,
+   0.172
+  ],
+  "hock": [
+   11.092,
+   0.268,
+   0.025
+  ],
+  "fetlock": [
+   11.092,
+   0.255,
+   -0.073
+  ],
+  "toe_tip": [
+   11.092,
+   0.222,
+   -0.103
+  ]
+ },
+ "leg_targets": {
+  "hip": [
+   11.050999641418457,
+   0.29852133989334106,
+   0.6358134746551514
+  ],
+  "stifle": [
+   11.056770324707031,
+   0.265826940536499,
+   0.4541577994823456
+  ],
+  "hock": [
+   11.092000007629395,
+   0.2035723179578781,
+   0.27492135763168335
+  ],
+  "fetlock": [
+   11.092000007629395,
+   0.32835516333580017,
+   0.054999999701976776
+  ],
+  "toe_tip": [
+   11.092000007629395,
+   0.2909081280231476,
+   0.012000000104308128
+  ]
+ },
+ "handles_dragged": 5,
+ "placed": {
+  "hip": [
+   11.0,
+   0.2973,
+   0.6335
+  ],
+  "stifle": [
+   11.0,
+   0.2642,
+   0.4539
+  ],
+  "hock": [
+   11.0,
+   0.2028,
+   0.2742
+  ],
+  "fetlock": [
+   11.0,
+   0.328,
+   0.0544
+  ],
+  "toe_tip": [
+   11.0,
+   0.2902,
+   0.0118
+  ]
+ },
+ "built": {
+  "rig": "QUAD Dog Rig",
+  "coll": "Hind leg.L",
+  "bones": 10,
+  "namemap_sample": {
+   "ik_thigh.L": "ik_thigh.L",
+   "ik_shin.L": "ik_shin.L",
+   "ik_meta.L": "ik_meta.L",
+   "DEF-thigh.L": "DEF-thigh.L"
+  },
+  "sockets": [
+   "SOCK-digit_l"
+  ],
+  "fits": null
+ },
+ "bend": {
+  "part_stifle_off_line_mm": 109.9,
+  "part_pole_on_bend_side": 1,
+  "built_stifle_off_line_mm": 13.7,
+  "built_pole_on_bend_side": -1,
+  "built_stifle_bends_forward": false,
+  "pole_world": [
+   11.0,
+   0.06304864585399628,
+   0.4925018548965454
+  ]
+ },
+ "dog_armature_modifier": false,
+ "elapsed_s": 99.6,
+ "all_ok": true
+}

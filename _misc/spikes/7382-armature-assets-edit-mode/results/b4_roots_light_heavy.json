@@ -1,0 +1,2894 @@
+{
+ "light_arm": [
+  {
+   "aim": "L_shoulder_elbow",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "L_shoulder_elbow",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "L_elbow_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "L_elbow_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.38,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "L_wrist_hand_tip",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "L_wrist_hand_tip",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "L_at_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "L_at_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.643,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     5.377,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_shoulder_elbow",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_shoulder_elbow",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_elbow_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_elbow_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.62,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_wrist_hand_tip",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_wrist_hand_tip",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_at_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   }
+  },
+  {
+   "aim": "R_at_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 52.2,
+    "root": [
+     4.357,
+     -0.001,
+     1.41
+    ],
+    "tip": [
+     3.623,
+     -0.003,
+     1.405
+    ]
+   }
+  }
+ ],
+ "light_leg": [
+  {
+   "aim": "L_hip_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "L_hip_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "L_knee_ankle",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "L_knee_ankle",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "L_at_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "L_at_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.578,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.592,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "R_hip_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "R_hip_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "R_knee_ankle",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "R_knee_ankle",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "R_at_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   }
+  },
+  {
+   "aim": "R_at_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 30.5,
+    "root": [
+     4.422,
+     -0.0,
+     0.952
+    ],
+    "tip": [
+     4.408,
+     -0.191,
+     0.028
+    ]
+   }
+  }
+ ],
+ "light_spine": [
+  {
+   "aim": "spine_15",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_15",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_40",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_40",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_65",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_65",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_85",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_85",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  }
+ ],
+ "heavy_arm": [
+  {
+   "aim": "L_shoulder_elbow",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "L_shoulder_elbow",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "L_elbow_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "L_elbow_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "L_wrist_hand_tip",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "L_wrist_hand_tip",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "L_at_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "L_at_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.659,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     7.369,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_shoulder_elbow",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_shoulder_elbow",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_elbow_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_elbow_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_wrist_hand_tip",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 41.3,
+    "root": [
+     6.341,
+     -0.0,
+     1.394
+    ],
+    "tip": [
+     5.631,
+     -0.01,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_wrist_hand_tip",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 37.9,
+    "root": [
+     6.341,
+     -0.001,
+     1.404
+    ],
+    "tip": [
+     5.629,
+     -0.008,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 37.9,
+    "root": [
+     6.341,
+     -0.001,
+     1.404
+    ],
+    "tip": [
+     5.629,
+     -0.008,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_at_wrist",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 37.9,
+    "root": [
+     6.341,
+     -0.001,
+     1.404
+    ],
+    "tip": [
+     5.629,
+     -0.008,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 37.9,
+    "root": [
+     6.341,
+     -0.001,
+     1.404
+    ],
+    "tip": [
+     5.629,
+     -0.008,
+     1.406
+    ]
+   }
+  },
+  {
+   "aim": "R_at_wrist",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 37.9,
+    "root": [
+     6.341,
+     -0.001,
+     1.404
+    ],
+    "tip": [
+     5.629,
+     -0.008,
+     1.406
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": true,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 37.9,
+    "root": [
+     6.341,
+     -0.001,
+     1.404
+    ],
+    "tip": [
+     5.629,
+     -0.008,
+     1.406
+    ]
+   }
+  }
+ ],
+ "heavy_leg": [
+  {
+   "aim": "L_hip_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "L_hip_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "L_knee_ankle",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "L_knee_ankle",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "L_at_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "L_at_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.59,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.594,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "R_hip_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "R_hip_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "R_knee_ankle",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "R_knee_ankle",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "R_at_knee",
+   "view": "front",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   }
+  },
+  {
+   "aim": "R_at_knee",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "none",
+     "why": "",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   },
+   "after": {
+    "kind": "ok",
+    "right": true,
+    "guess": "mesh",
+    "needs_adjust": false,
+    "bias": {
+     "rule": "body",
+     "why": "root at the end by the body",
+     "turned": false
+    },
+    "root_mm": 12.6,
+    "root": [
+     6.41,
+     0.001,
+     0.913
+    ],
+    "tip": [
+     6.406,
+     -0.187,
+     0.03
+    ]
+   }
+  }
+ ],
+ "heavy_spine": [
+  {
+   "aim": "spine_15",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_15",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_40",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_40",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_65",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_65",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_85",
+   "view": "front",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  },
+  {
+   "aim": "spine_85",
+   "view": "three_q_fl",
+   "before": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   },
+   "after": {
+    "kind": "doubtful",
+    "reason": "the ray hits no mesh"
+   }
+  }
+ ]
+}

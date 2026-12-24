@@ -1,0 +1,10 @@
+{
+ "missing_before": true,
+ "register_with_missing_method": "ok",
+ "block_classes_registered": true,
+ "header_method_still_missing": true,
+ "header_restored": true,
+ "offer_timer": true,
+ "offer_timer_after_unregister": false,
+ "menus_timer_after_unregister": false
+}

@@ -1,0 +1,28 @@
+{
+ "tag": "p9a",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "P9a: the arm is a part",
+   "ok": true,
+   "msgs": []
+  },
+  {
+   "name": "P9a: the click on Save to Library wrote <folder>/<name>.blend",
+   "ok": true,
+   "path": "saved_arm.blend",
+   "size": 19766
+  },
+  {
+   "name": "P9a: a second save opened a question and wrote nothing",
+   "ok": true,
+   "mtime_same": true
+  },
+  {
+   "name": "P9a: the library folder is an asset library of this session",
+   "ok": true
+  }
+ ],
+ "elapsed_s": 12.3,
+ "all_ok": true
+}

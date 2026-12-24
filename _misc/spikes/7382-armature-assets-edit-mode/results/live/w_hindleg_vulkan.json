@@ -1,0 +1,243 @@
+{
+ "tag": "w_hindleg",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "an armature that is no asset yet: the wizard opens",
+   "ok": true
+  },
+  {
+   "name": "the picture answers What is it",
+   "ok": true,
+   "step": "bend"
+  },
+  {
+   "name": "button 'plus' found (one bend more)",
+   "ok": true
+  },
+  {
+   "name": "as many joints as the rig has",
+   "ok": true,
+   "joints": 5,
+   "want": 5
+  },
+  {
+   "name": "step for joint 1 (Hip)",
+   "ok": true,
+   "step": "bend",
+   "index": 0
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 2 (Knee)",
+   "ok": true,
+   "step": "bend",
+   "index": 1
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 3 (Ankle)",
+   "ok": true,
+   "step": "bend",
+   "index": 2
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 4 (Bend 3)",
+   "ok": true,
+   "step": "bend",
+   "index": 3
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 5 (Toe tip)",
+   "ok": true,
+   "step": "bend",
+   "index": 4
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "after the last joint: Try it",
+   "ok": true,
+   "step": "try"
+  },
+  {
+   "name": "the drag stretches the rig (preview)",
+   "ok": true,
+   "moved_bones": 6,
+   "preview_ms": 0.037
+  },
+  {
+   "name": "release puts it back and the armature was never changed",
+   "ok": true
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "Where does it attach",
+   "ok": true,
+   "step": "attach"
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "the name step",
+   "ok": true,
+   "step": "name"
+  },
+  {
+   "name": "Save button found",
+   "ok": true
+  },
+  {
+   "name": "the name is typed",
+   "ok": true,
+   "typed": "Hindleg test",
+   "step": "name"
+  },
+  {
+   "name": "button 'save' found (Save Armature Asset)",
+   "ok": true
+  },
+  {
+   "name": "saved: an armature asset with the answers, Asset Edit Mode on",
+   "ok": true,
+   "saved_name": "Hindleg test",
+   "pe": true
+  },
+  {
+   "name": "the saved joints are the rig's joints",
+   "ok": true,
+   "joints": [
+    [
+     "hip",
+     "DEF-thigh.L",
+     "head"
+    ],
+    [
+     "knee",
+     "DEF-thigh.L",
+     "tail"
+    ],
+    [
+     "ankle",
+     "DEF-shin.L",
+     "tail"
+    ],
+    [
+     "bend_3",
+     "DEF-meta.L",
+     "tail"
+    ],
+    [
+     "toe_tip",
+     "DEF-toe.L",
+     "tail"
+    ]
+   ]
+  },
+  {
+   "name": "button 'test' found (Test)",
+   "ok": true
+  },
+  {
+   "name": "Test Drop builds the asset on another model",
+   "ok": true,
+   "armatures": [
+    [
+     "BIPED Light Rig",
+     10
+    ]
+   ],
+   "drop": {
+    "kind": "ok",
+    "guess": "mesh",
+    "needs_adjust": false,
+    "reason": ""
+   },
+   "adjust": false
+  }
+ ],
+ "frame": {
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.163461446762085
+  },
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.769582748413086
+  }
+ },
+ "preview_ms": 0.037,
+ "attach_before": {
+  "plug": 0,
+  "sockets": {},
+  "accepts": "leg_root"
+ },
+ "contract": {
+  "kind": "leg",
+  "plug": {
+   "joint": "hip",
+   "accepts": [
+    "leg_root"
+   ]
+  },
+  "sockets": []
+ },
+ "drop_state": {
+  "kind": "ok",
+  "guess": "mesh",
+  "needs_adjust": false,
+  "reason": ""
+ },
+ "counts": {
+  "rig": "hindleg",
+  "clicks": 14,
+  "proposals_right": 5,
+  "joints": 5,
+  "changed": 0,
+  "click_list": [
+   "mode button",
+   "Asset Edit Mode",
+   "picture: leg",
+   "one bend more",
+   "Next",
+   "Next",
+   "Next",
+   "Next",
+   "Next",
+   "drag a joint",
+   "Next",
+   "Next",
+   "name field",
+   "Save Armature Asset"
+  ]
+ },
+ "elapsed_s": 43.4,
+ "all_ok": true
+}

@@ -1,0 +1,60 @@
+{
+ "tag": "hooks",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the add-on fills the three lists",
+   "ok": true,
+   "n": {
+    "label": 1,
+    "overlay": 1,
+    "draw": 1
+   }
+  },
+  {
+   "name": "add-on on, a raising hook first in each list: header picture unchanged",
+   "ok": true,
+   "pixels": 0
+  },
+  {
+   "name": "add-on on: mode list unchanged, the kit's entry still there",
+   "ok": true,
+   "pixels": 0
+  },
+  {
+   "name": "every raising hook was called",
+   "ok": true,
+   "calls": {
+    "label": 7,
+    "overlay": 7,
+    "draw": 2
+   }
+  },
+  {
+   "name": "only raising hooks: header and mode list are drawn",
+   "ok": true,
+   "pixels_from_addon_on": 2540
+  },
+  {
+   "name": "hooks restored: the pictures of the start",
+   "ok": true,
+   "pixels": 0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.0509638786315918
+  }
+ },
+ "calls": {
+  "label": 14,
+  "overlay": 14,
+  "draw": 4
+ },
+ "elapsed_s": 28.4,
+ "all_ok": true
+}

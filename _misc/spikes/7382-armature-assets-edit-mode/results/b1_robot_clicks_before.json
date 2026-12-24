@@ -1,0 +1,2630 @@
+{
+ "robot": [
+  {
+   "piece": "Arm_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Arm_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Arm_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Shoulder_R_ShoulderPad_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Shoulder_R_ShoulderPad_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Shoulder_R_ShoulderPad_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Elbow_Joint_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Elbow_Joint_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Elbow_Joint_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Rotator_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Rotator_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Rotator_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Hand_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Hand_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Hand_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Plate_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Plate_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Plate_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.001",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.001",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.001",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.001",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.001",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.001",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.001",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.001",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.001",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.001",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.001",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.001",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.002",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.002",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.002",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.002",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.002",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.002",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.002",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.002",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.002",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.002",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.002",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.002",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.003",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.003",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_01_Prosthetic_Mat_0.003",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.003",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.003",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.003",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.003",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.003",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.003",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.003",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.003",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.003",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.004",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.004",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Joint_02_Prosthetic_Mat_0.004",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.004",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.004",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Finger_Tip_Prosthetic_Mat_0.004",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.004",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.004",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Knuckle_Prosthetic_Mat_0.004",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Wrist_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Wrist_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Wrist_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Wrist_Bracers_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Wrist_Bracers_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Wrist_Bracers_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Shoulder_Joint_Prosthetic_Mat_0",
+   "view": "front",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Shoulder_Joint_Prosthetic_Mat_0",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  },
+  {
+   "piece": "Shoulder_Joint_Prosthetic_Mat_0",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "tree",
+   "root_end": "tree",
+   "bias": null,
+   "root": [
+    -4.5,
+    -1.0,
+    0.57
+   ],
+   "tip": [
+    -5.37,
+    -1.7,
+    -0.39
+   ],
+   "root_above_tip": 0.96
+  }
+ ],
+ "alien": [
+  {
+   "piece": "z01",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z01",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z01",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z10",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z10",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z10",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z25",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z25",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z25",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z40",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z40",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z40",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z50",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z50",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z50",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z60",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z60",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z60",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z75",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z75",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z75",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z90",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z90",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z90",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z99",
+   "view": "front",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z99",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  },
+  {
+   "piece": "z99",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "group",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -2.96,
+    -1.18,
+    0.11
+   ],
+   "tip": [
+    -3.21,
+    -3.36,
+    -0.49
+   ],
+   "root_above_tip": 0.6
+  }
+ ],
+ "bones": [
+  {
+   "piece": "z01",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z01",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z01",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z10",
+   "view": "front",
+   "kind": "ok",
+   "guess": "mesh",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -7.13,
+    0.64,
+    -0.35
+   ],
+   "tip": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "root_above_tip": 1.43
+  },
+  {
+   "piece": "z10",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "mesh",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -7.13,
+    0.64,
+    -0.35
+   ],
+   "tip": [
+    -6.69,
+    0.93,
+    -1.8
+   ],
+   "root_above_tip": 1.45
+  },
+  {
+   "piece": "z10",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "mesh",
+   "root_end": "body",
+   "bias": null,
+   "root": [
+    -7.13,
+    0.64,
+    -0.35
+   ],
+   "tip": [
+    -6.69,
+    0.93,
+    -1.8
+   ],
+   "root_above_tip": 1.45
+  },
+  {
+   "piece": "z25",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z25",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z25",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z40",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z40",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z40",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z50",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z50",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z50",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z60",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z60",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z60",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z75",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z75",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z75",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z90",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z90",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z90",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z99",
+   "view": "front",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z99",
+   "view": "left_side",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  },
+  {
+   "piece": "z99",
+   "view": "three_q_fl",
+   "kind": "ok",
+   "guess": "shape",
+   "root_end": "drop point",
+   "bias": null,
+   "root": [
+    -6.69,
+    0.93,
+    -1.78
+   ],
+   "tip": [
+    -7.81,
+    0.28,
+    1.15
+   ],
+   "root_above_tip": -2.94
+  }
+ ]
+}

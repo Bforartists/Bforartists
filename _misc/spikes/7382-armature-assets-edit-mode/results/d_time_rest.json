@@ -1,0 +1,60 @@
+{
+ "Leg, dense body": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 2.5,
+   "read mesh": 40.5,
+   "find limb": 35.7,
+   "bind preparation": 0.0,
+   "fit": 29.8,
+   "create bones": 0.5,
+   "pose, constraints, drivers": 0.8,
+   "mode switches": 6.6,
+   "mesh binding, weights": 424.8,
+   "rig description, other": 6.8,
+   "first evaluation": 0.1,
+   "undo push": 1.0
+  },
+  "total_ms": 553.9,
+  "total_min": 528.9,
+  "total_max": 602.3,
+  "vertices": 12502,
+  "bones": 22,
+  "builder": "recipe",
+  "needs_adjust": false,
+  "bind": "around the part: 4063 of 12502 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ },
+ "Spine, dense body": {
+  "runs": 5,
+  "stages_ms": {
+   "read asset file": 2.2,
+   "read mesh": 41.0,
+   "find limb": 30.4,
+   "bind preparation": 0.0,
+   "fit": 0.6,
+   "create bones": 0.3,
+   "pose, constraints, drivers": 0.1,
+   "mode switches": 3.3,
+   "mesh binding, weights": 372.0,
+   "rig description, other": 6.6,
+   "first evaluation": 0.0,
+   "undo push": 0.8
+  },
+  "total_ms": 458.6,
+  "total_min": 441.3,
+  "total_max": 482.7,
+  "vertices": 12502,
+  "bones": 10,
+  "builder": "recipe",
+  "needs_adjust": false,
+  "bind": "around the part: 5186 of 12502 vertices",
+  "undo": [
+   "FINISHED"
+  ],
+  "mode": "EDIT_ARMATURE"
+ }
+}

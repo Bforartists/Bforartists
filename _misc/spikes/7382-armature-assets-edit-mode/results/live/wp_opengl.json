@@ -1,0 +1,16 @@
+{
+ "tag": "wp",
+ "backend": "opengl",
+ "checks": [],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 0.8407708406448364
+  }
+ },
+ "elapsed_s": 11.4,
+ "all_ok": true
+}

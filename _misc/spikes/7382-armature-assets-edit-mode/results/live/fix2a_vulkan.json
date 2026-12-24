@@ -1,0 +1,38 @@
+{
+ "tag": "fix2a",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "adjust opened on the built part",
+   "ok": true
+  },
+  {
+   "name": "Flip bend (clicked in the adjust header options) flipped the part's bend side",
+   "ok": true,
+   "flip": true
+  },
+  {
+   "name": "Apply rebuilt in place with the other bend side: the pole is on the other side of the elbow (y offset m)",
+   "ok": true,
+   "before": 0.344,
+   "after": -0.342
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 4.1208014488220215
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Hand arm": 0
+ },
+ "elapsed_s": 19.6,
+ "all_ok": true
+}

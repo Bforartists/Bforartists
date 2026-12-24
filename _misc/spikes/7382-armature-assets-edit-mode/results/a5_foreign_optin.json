@@ -1,0 +1,75 @@
+{
+ "mode": "optin",
+ "state_kind": "ok",
+ "guess": "mesh",
+ "text": "measured on the mesh: please check (an Armature modifier from RIG BIPED Light; vertex groups with weights)",
+ "needs_adjust": true,
+ "target": "RGF BIPED Light",
+ "reasons": [
+  "an Armature modifier from RIG BIPED Light",
+  "vertex groups with weights"
+ ],
+ "skin_info": {
+  "offered": true,
+  "default": false,
+  "warning": "this mesh already has weights from RIG BIPED Light: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)",
+  "reasons": [
+   "an Armature modifier from RIG BIPED Light",
+   "vertex groups with weights"
+  ],
+  "open_edges": 0.0,
+  "weighted": true,
+  "armature_modifiers": [
+   "RIG BIPED Light"
+  ],
+  "kit_rigs": []
+ },
+ "rig": "RGF BIPED Light Rig",
+ "bind": "around the part: 135 of 666 vertices",
+ "groups_before": 35,
+ "groups_after": 41,
+ "modifiers_before": [
+  [
+   "Armature",
+   "ARMATURE",
+   "RIG BIPED Light"
+  ],
+  [
+   "Subdivision",
+   "SUBSURF",
+   null
+  ]
+ ],
+ "modifiers_after": [
+  [
+   "Armature",
+   "ARMATURE",
+   "RIG BIPED Light"
+  ],
+  [
+   "Subdivision",
+   "SUBSURF",
+   null
+  ],
+  [
+   "Armature.001",
+   "ARMATURE",
+   "RGF BIPED Light Rig"
+  ]
+ ],
+ "original_groups_max_weight_difference": 0.0,
+ "original_group_entries_changed": 0,
+ "new_groups": [
+  "DEF-upper_arm.L.002",
+  "DEF-upper_arm.twist.L.002",
+  "DEF-forearm.L.002",
+  "DEF-forearm.twist.L.002",
+  "DEF-hand.L.002",
+  "DEF-hold"
+ ],
+ "parent_same": true,
+ "matrix_same": true,
+ "original_modifiers_unchanged": true,
+ "vertex_group_order_same": true,
+ "rigify_rig_untouched": true
+}

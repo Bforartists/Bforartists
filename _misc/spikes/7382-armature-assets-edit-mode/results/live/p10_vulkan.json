@@ -1,0 +1,65 @@
+{
+ "tag": "p10",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "P10: all joints removed with X",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "name": "P10: Mark as Part says there are no joints (plain words)",
+   "ok": true,
+   "msgs": [
+    "The asset has no joints yet. Click the end of a bone to add one."
+   ]
+  },
+  {
+   "name": "P10: the message is drawn in the viewport (orange text pixels)",
+   "ok": true,
+   "before": 0,
+   "after": 1102
+  },
+  {
+   "name": "P10: four joints added by clicking bone ends",
+   "ok": true,
+   "joints": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ],
+   "plug": "shoulder"
+  },
+  {
+   "name": "P10: the plug joint is removed: the part has no plug",
+   "ok": true,
+   "plug": {
+    "joint": "",
+    "accepts": [
+     "limb_root"
+    ]
+   }
+  },
+  {
+   "name": "P10: Mark as Part says there is no plug (plain words)",
+   "ok": true,
+   "msgs": [
+    "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+   ]
+  },
+  {
+   "name": "P10: nothing was marked (no asset) and Cancel left the armature unchanged",
+   "ok": true,
+   "asset": false
+  }
+ ],
+ "messages_no_joints": [
+  "The asset has no joints yet. Click the end of a bone to add one."
+ ],
+ "messages_no_plug": [
+  "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+ ],
+ "elapsed_s": 31.8,
+ "all_ok": true
+}

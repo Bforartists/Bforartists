@@ -1,0 +1,204 @@
+{
+ "tag": "e1",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "object mode: the built-in object shelf is the active one",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object"
+  },
+  {
+   "name": "menu clicks: a new armature in Armature Edit Mode with one starter bone",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "the armature asset shelf is visible and active",
+   "ok": true,
+   "shelf": "VIEW3D_AST_bfa_rig_parts",
+   "regions": [
+    2,
+    52,
+    1080,
+    75
+   ]
+  },
+  {
+   "name": "mid-drag: a limb was found, still in Edit Mode",
+   "ok": true,
+   "kind": "ok",
+   "guess": "mesh",
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "built into the edited armature, back in Edit Mode, starter gone",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": 15,
+   "armatures": [
+    "Armature"
+   ]
+  },
+  {
+   "name": "the new bones are selected (only the hidden weight hold bone is not one of them)",
+   "ok": true,
+   "selected": 14,
+   "bones": 15,
+   "unselected": [
+    "DEF-hold"
+   ]
+  },
+  {
+   "name": "the offer is up in the tool settings bar",
+   "ok": true,
+   "offer": true
+  },
+  {
+   "name": "E2: one Ctrl+Z takes the whole asset out, Edit Mode intact",
+   "ok": true,
+   "before": {
+    "mode": "EDIT_ARMATURE",
+    "objects": [
+     "Armature",
+     "BIPED Light"
+    ],
+    "mods": [
+     "SUBSURF"
+    ],
+    "groups": 0,
+    "parent": null,
+    "bones": [
+     "Bone"
+    ],
+    "colls": []
+   },
+   "after": {
+    "mode": "EDIT_ARMATURE",
+    "objects": [
+     "Armature",
+     "BIPED Light"
+    ],
+    "mods": [
+     "SUBSURF"
+    ],
+    "groups": 0,
+    "parent": null,
+    "bones": [
+     "Bone"
+    ],
+    "colls": []
+   }
+  },
+  {
+   "name": "redo brings it back",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": 15,
+   "mods": [
+    "SUBSURF",
+    "ARMATURE"
+   ],
+   "groups": 6
+  },
+  {
+   "name": "posing the IK hand moves the mesh",
+   "ok": true,
+   "max_vertex_move_m": 0.32
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "regions_edit": {
+  "HEADER": [
+   2,
+   719,
+   1080,
+   26
+  ],
+  "TOOL_HEADER": [
+   2,
+   693,
+   1080,
+   26
+  ],
+  "ASSET_SHELF": [
+   2,
+   52,
+   1080,
+   75
+  ],
+  "ASSET_SHELF_HEADER": [
+   2,
+   127,
+   1080,
+   24
+  ],
+  "TOOLS": [
+   2,
+   151,
+   132,
+   542
+  ],
+  "UI": [
+   862,
+   151,
+   220,
+   542
+  ],
+  "HUD": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "WINDOW": [
+   2,
+   52,
+   1080,
+   693
+  ]
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "silhouette": [
+  [
+   "BIPED Light",
+   234,
+   0.11339999036863446
+  ]
+ ],
+ "after_build": {
+  "mods": [
+   "SUBSURF",
+   "ARMATURE"
+  ],
+  "groups": 6,
+  "parent": "Armature"
+ },
+ "after_undo": {
+  "mode": "EDIT_ARMATURE",
+  "objects": [
+   "Armature",
+   "BIPED Light"
+  ],
+  "mods": [
+   "SUBSURF"
+  ],
+  "groups": 0,
+  "parent": null,
+  "bones": [
+   "Bone"
+  ],
+  "colls": []
+ },
+ "elapsed_s": 19.5,
+ "all_ok": true
+}

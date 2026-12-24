@@ -1,0 +1,345 @@
+{
+ "checks": [
+  {
+   "name": "rebuild in place equals a fresh build at the moved joints (mm)",
+   "ok": true,
+   "worst_mm": 0.0,
+   "moved": 12
+  },
+  {
+   "name": "rebuild keeps names and ids",
+   "ok": true
+  },
+  {
+   "name": "rebuild: joints on the new handles (mm)",
+   "ok": true,
+   "err_mm": 0.0
+  },
+  {
+   "name": "rebuild: pole fitted again",
+   "ok": true,
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -90.0,
+     "rest_error_mm": 0.00028
+    }
+   ]
+  },
+  {
+   "name": "Stretch To rest length follows the bone",
+   "ok": true,
+   "rest_length": 0.29544,
+   "bone": 0.29544
+  },
+  {
+   "name": "Limit Distance follows the part's scale",
+   "ok": true,
+   "distance": 0.5463,
+   "source": 0.5423,
+   "rescaled": [
+    [
+     "clamp.L",
+     "clamp",
+     1.0002
+    ],
+    [
+     "stretch.L",
+     "stretch",
+     1.0269
+    ]
+   ]
+  },
+  {
+   "name": "Adjust Part reads the part",
+   "ok": true,
+   "joints": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ],
+   "label": "Hand arm.L"
+  },
+  {
+   "name": "tail: six bones, joints on the placed curve (mm)",
+   "ok": true,
+   "bones": 6,
+   "err_mm": 6e-05
+  },
+  {
+   "name": "tail: IK chain at rest after the refit (mm)",
+   "ok": true,
+   "jump_mm": 0.0004
+  },
+  {
+   "name": "tail: Damped Track kept",
+   "ok": true,
+   "cons": {
+    "IK": 1,
+    "DAMPED_TRACK": 1
+   }
+  },
+  {
+   "name": "tail: side C, no side suffix",
+   "ok": true
+  },
+  {
+   "name": "torso: two shoulder sockets found by the kit's socket search",
+   "ok": true,
+   "sockets": [
+    [
+     "Torso Rig:shoulder_sock.L",
+     "L",
+     [
+      0.206,
+      -0.0,
+      1.427
+     ]
+    ],
+    [
+     "Torso Rig:shoulder_sock.R",
+     "R",
+     [
+      -0.206,
+      0.0,
+      1.427
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "torso: sockets sit at the shoulders of the placed trunk",
+   "ok": true
+  },
+  {
+   "name": "torso: the part collection and kit tags",
+   "ok": true
+  },
+  {
+   "name": "leg: all bones copied",
+   "ok": true,
+   "src": 48,
+   "rig": 48
+  },
+  {
+   "name": "leg: joints on the placed leg (mm)",
+   "ok": true,
+   "err_mm": 6e-05,
+   "rest_len": 1.085,
+   "placed_len": 1.035
+  },
+  {
+   "name": "leg: constraints survive",
+   "ok": true,
+   "src": {
+    "COPY_LOCATION": 3,
+    "STRETCH_TO": 6,
+    "COPY_TRANSFORMS": 19,
+    "COPY_SCALE": 5,
+    "DAMPED_TRACK": 4,
+    "COPY_ROTATION": 5,
+    "IK": 2,
+    "ARMATURE": 2,
+    "LIMIT_ROTATION": 3,
+    "LIMIT_DISTANCE": 1
+   },
+   "rig": {
+    "COPY_LOCATION": 3,
+    "STRETCH_TO": 6,
+    "COPY_TRANSFORMS": 19,
+    "COPY_SCALE": 5,
+    "DAMPED_TRACK": 4,
+    "COPY_ROTATION": 5,
+    "IK": 2,
+    "ARMATURE": 2,
+    "LIMIT_ROTATION": 3,
+    "LIMIT_DISTANCE": 1
+   }
+  },
+  {
+   "name": "leg: drivers survive (the 10 that drive weights of Armature targets outside the cut cannot: those targets are not copied)",
+   "ok": true,
+   "src": 21,
+   "rig": 11
+  },
+  {
+   "name": "leg: custom shapes survive",
+   "ok": true,
+   "n": 17
+  },
+  {
+   "name": "leg: pole angles fitted again",
+   "ok": true,
+   "fits": []
+  },
+  {
+   "name": "leg: deform bones at rest after the refit and the cut (mm)",
+   "ok": true,
+   "jump_mm": 0.002,
+   "deform_bones": 6
+  },
+  {
+   "name": "leg at identity: the cut alone (no refit) leaves the deform bones this far from rest (mm)",
+   "ok": true,
+   "jump_mm": 0.0,
+   "worst_bone": "DEF-shin.L.001"
+  }
+ ],
+ "program": "5.4.0 Alpha",
+ "arm_rebuild": {
+  "worst_mm": 0.0,
+  "report": {
+   "fits": [
+    {
+     "bone": "ik_fore.L",
+     "pole_angle_deg": -90.0,
+     "rest_error_mm": 0.00028
+    }
+   ]
+  }
+ },
+ "tail": {
+  "err_mm": 5.9604644775390625e-05,
+  "jump_mm": 0.00036256089987148164,
+  "frames": {
+   "rest_bent": true,
+   "placed_bent": true,
+   "seg_ratio": [
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    1.5
+   ]
+  },
+  "proportions": [
+   0.0,
+   0.16667,
+   0.33333,
+   0.5,
+   0.66667,
+   0.83333,
+   1.0
+  ]
+ },
+ "torso": {
+  "sockets": [
+   [
+    "Torso Rig:shoulder_sock.L",
+    "L",
+    [
+     0.20642854273319244,
+     -1.7763568394002505e-15,
+     1.4271427392959595
+    ]
+   ],
+   [
+    "Torso Rig:shoulder_sock.R",
+    "R",
+    [
+     -0.20642854273319244,
+     1.7763568394002505e-15,
+     1.4271427392959595
+    ]
+   ]
+  ]
+ },
+ "leg": {
+  "src_bones": 48,
+  "constraints_src": {
+   "COPY_LOCATION": 3,
+   "STRETCH_TO": 6,
+   "COPY_TRANSFORMS": 19,
+   "COPY_SCALE": 5,
+   "DAMPED_TRACK": 4,
+   "COPY_ROTATION": 5,
+   "IK": 2,
+   "ARMATURE": 2,
+   "LIMIT_ROTATION": 3,
+   "LIMIT_DISTANCE": 1
+  },
+  "constraints_rig": {
+   "COPY_LOCATION": 3,
+   "STRETCH_TO": 6,
+   "COPY_TRANSFORMS": 19,
+   "COPY_SCALE": 5,
+   "DAMPED_TRACK": 4,
+   "COPY_ROTATION": 5,
+   "IK": 2,
+   "ARMATURE": 2,
+   "LIMIT_ROTATION": 3,
+   "LIMIT_DISTANCE": 1
+  },
+  "drivers": 11,
+  "shapes": 17,
+  "fits": [],
+  "joint_err_mm": 5.9611920288969795e-05,
+  "deform_jump_mm": 0.0019356396529894408,
+  "identity_jump_mm": 0.00022797437430611611,
+  "identity_worst_bone": "DEF-shin.L.001",
+  "external_refs": [
+   "MCH-thigh_parent_widget.L.Copy Scale -> root",
+   "MCH-thigh_parent.L.Copy Scale -> root",
+   "MCH-thigh_parent.L.Copy Rotation -> root",
+   "MCH-foot_ik.parent.L.SWITCH_PARENT -> root",
+   "MCH-foot_ik.parent.L.SWITCH_PARENT -> torso",
+   "MCH-foot_ik.parent.L.SWITCH_PARENT -> ORG-spine",
+   "MCH-foot_ik.parent.L.SWITCH_PARENT -> ORG-spine.003",
+   "MCH-foot_ik.parent.L.SWITCH_PARENT -> ORG-spine.006",
+   "MCH-thigh_ik_target.parent.L.SWITCH_PARENT -> root",
+   "MCH-thigh_ik_target.parent.L.SWITCH_PARENT -> torso",
+   "MCH-thigh_ik_target.parent.L.SWITCH_PARENT -> ORG-spine",
+   "MCH-thigh_ik_target.parent.L.SWITCH_PARENT -> ORG-spine.003",
+   "MCH-thigh_ik_target.parent.L.SWITCH_PARENT -> ORG-spine.006"
+  ],
+  "left_out": [
+   "ORG-spine",
+   "ORG-spine.003",
+   "ORG-spine.006",
+   "root",
+   "torso"
+  ],
+  "rescaled": [
+   [
+    "VIS_thigh_ik_pole.L",
+    "Stretch To",
+    0.9986
+   ],
+   [
+    "DEF-shin.L",
+    "Stretch To",
+    0.9978
+   ],
+   [
+    "DEF-shin.L.001",
+    "Stretch To",
+    0.9978
+   ],
+   [
+    "DEF-foot.L",
+    "Stretch To",
+    0.7989
+   ],
+   [
+    "MCH-thigh_ik_target.L",
+    "Limit Distance",
+    0.9999
+   ]
+  ],
+  "ratio": 0.954,
+  "ms": 15.3,
+  "collections": [
+   "Leg.L (IK)",
+   "Leg.L (FK)",
+   "Leg.L (Tweak)",
+   "ORG",
+   "MCH",
+   "DEF",
+   "Rigify leg.L"
+  ],
+  "props": 9
+ },
+ "all_ok": true
+}

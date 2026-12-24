@@ -1,0 +1,76 @@
+{
+ "tag": "ab_off",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the Asset Browser lists the armature asset, with its tag",
+   "ok": true,
+   "asset": "User Arm",
+   "tags": [
+    "bfa_rig_part"
+   ],
+   "catalog": "00000000-0000-0000-0000-000000000000",
+   "library": "My Assets"
+  },
+  {
+   "name": "object mode: recorded",
+   "ok": true,
+   "new_objects": [
+    "User Arm",
+    "WGT-box",
+    "WGT-circle",
+    "WGT-sphere"
+   ],
+   "armatures": {
+    "Arm FKIK": 15
+   },
+   "mode": "OBJECT",
+   "where": [
+    [
+     -2.12,
+     -3.37,
+     -1.26
+    ]
+   ],
+   "in_scene": [
+    "User Arm"
+   ],
+   "linked": [
+    [
+     "User Arm",
+     false,
+     false
+    ],
+    [
+     "WGT-box",
+     true,
+     false
+    ],
+    [
+     "WGT-circle",
+     true,
+     false
+    ],
+    [
+     "WGT-sphere",
+     true,
+     false
+    ]
+   ],
+   "import_method": "PACK"
+  },
+  {
+   "name": "armature edit mode: recorded",
+   "ok": true,
+   "new_objects": [],
+   "edit_bones_before": 1,
+   "edit_bones_after": 1,
+   "mode": "EDIT",
+   "armatures": {
+    "Armature": 1
+   }
+  }
+ ],
+ "elapsed_s": 23.0,
+ "all_ok": true
+}

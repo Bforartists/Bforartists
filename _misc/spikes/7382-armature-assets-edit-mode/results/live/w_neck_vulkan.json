@@ -1,0 +1,240 @@
+{
+ "tag": "w_neck",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "an armature that is no asset yet: the wizard opens",
+   "ok": true
+  },
+  {
+   "name": "the picture answers What is it",
+   "ok": true,
+   "step": "bend"
+  },
+  {
+   "name": "as many joints as the rig has",
+   "ok": true,
+   "joints": 4,
+   "want": 4
+  },
+  {
+   "name": "step for joint 1 (Root)",
+   "ok": true,
+   "step": "bend",
+   "index": 0
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 2 (Bend 1)",
+   "ok": true,
+   "step": "bend",
+   "index": 1
+  },
+  {
+   "name": "a click moves the joint",
+   "ok": true
+  },
+  {
+   "name": "joint 2 is where it belongs after the click",
+   "ok": true
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 3 (Bend 2)",
+   "ok": true,
+   "step": "bend",
+   "index": 2
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 4 (Tip)",
+   "ok": true,
+   "step": "bend",
+   "index": 3
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "after the last joint: Try it",
+   "ok": true,
+   "step": "try"
+  },
+  {
+   "name": "the drag stretches the rig (preview)",
+   "ok": true,
+   "moved_bones": 5,
+   "preview_ms": 0.03
+  },
+  {
+   "name": "release puts it back and the armature was never changed",
+   "ok": true
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "Where does it attach",
+   "ok": true,
+   "step": "attach"
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "the name step",
+   "ok": true,
+   "step": "name"
+  },
+  {
+   "name": "Save button found",
+   "ok": true
+  },
+  {
+   "name": "the name is typed",
+   "ok": true,
+   "typed": "Neck test",
+   "step": "name"
+  },
+  {
+   "name": "button 'save' found (Save Armature Asset)",
+   "ok": true
+  },
+  {
+   "name": "saved: an armature asset with the answers, Asset Edit Mode on",
+   "ok": true,
+   "saved_name": "Neck test",
+   "pe": true
+  },
+  {
+   "name": "the saved joints are the rig's joints",
+   "ok": true,
+   "joints": [
+    [
+     "root",
+     "DEF-neck_01",
+     "head"
+    ],
+    [
+     "bend_1",
+     "DEF-neck_01",
+     "tail"
+    ],
+    [
+     "bend_2",
+     "DEF-neck_02",
+     "tail"
+    ],
+    [
+     "tip",
+     "DEF-head",
+     "tail"
+    ]
+   ]
+  },
+  {
+   "name": "button 'test' found (Test)",
+   "ok": true
+  },
+  {
+   "name": "Test Drop builds the asset on another model",
+   "ok": true,
+   "armatures": [
+    [
+     "BIPED Light.001 Rig",
+     7
+    ]
+   ],
+   "drop": {
+    "kind": "ok",
+    "guess": "default",
+    "needs_adjust": true,
+    "reason": ""
+   },
+   "adjust": true
+  }
+ ],
+ "frame": {
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.0096155405044556
+  },
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.769582748413086
+  }
+ },
+ "preview_ms": 0.03,
+ "attach_before": {
+  "plug": 0,
+  "sockets": {
+   "3": "other"
+  },
+  "accepts": "other"
+ },
+ "contract": {
+  "kind": "chain",
+  "plug": {
+   "joint": "root",
+   "accepts": [
+    "other"
+   ]
+  },
+  "sockets": [
+   [
+    "other",
+    "tip"
+   ]
+  ]
+ },
+ "drop_state": {
+  "kind": "ok",
+  "guess": "default",
+  "needs_adjust": true,
+  "reason": ""
+ },
+ "drop_opened_adjust": true,
+ "counts": {
+  "rig": "neck",
+  "clicks": 14,
+  "proposals_right": 4,
+  "joints": 4,
+  "changed": 1,
+  "click_list": [
+   "mode button",
+   "Asset Edit Mode",
+   "picture: chain",
+   "Next",
+   "a wrong place on purpose",
+   "click the joint",
+   "Next",
+   "Next",
+   "Next",
+   "drag a joint",
+   "Next",
+   "Next",
+   "name field",
+   "Save Armature Asset"
+  ]
+ },
+ "elapsed_s": 44.4,
+ "all_ok": true
+}

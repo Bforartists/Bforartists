@@ -1,0 +1,67 @@
+{
+ "tag": "adj",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "setup: arm and leg in one armature, Edit Mode",
+   "ok": true,
+   "n": 36
+  },
+  {
+   "name": "an own bone is active: no Adjust in the bar",
+   "ok": true
+  },
+  {
+   "name": "arm bone active: the bar offers Adjust, for that asset",
+   "ok": true,
+   "bone": "DEF-upper_arm.L",
+   "part": "Arm.L"
+  },
+  {
+   "name": "arm: the adjust mode opens on that asset",
+   "ok": true,
+   "title": "Adjust: Arm.L"
+  },
+  {
+   "name": "arm: Esc ends it, Edit Mode",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "leg bone active: the bar offers Adjust, for that asset",
+   "ok": true,
+   "bone": "DEF-thigh.L",
+   "part": "Leg.L"
+  },
+  {
+   "name": "leg: the adjust mode opens on that asset",
+   "ok": true,
+   "title": "Adjust: Leg.L"
+  },
+  {
+   "name": "leg: Esc ends it, Edit Mode",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "a mouse click on Adjust in the bar opens the adjust mode on the arm",
+   "ok": true,
+   "title": "Adjust: Arm.L"
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "elapsed_s": 33.3,
+ "all_ok": true
+}

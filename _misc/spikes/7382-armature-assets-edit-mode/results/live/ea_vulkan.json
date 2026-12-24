@@ -1,0 +1,60 @@
+{
+ "tag": "ea",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the drop opens adjust, in Edit Mode",
+   "ok": true,
+   "adjust": true,
+   "mode": "EDIT_ARMATURE",
+   "guess": null
+  },
+  {
+   "name": "Esc: nothing built, Edit Mode and the starter bone stay",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": [
+    "Bone"
+   ]
+  },
+  {
+   "name": "the drop opens adjust, in Edit Mode",
+   "ok": true,
+   "adjust": true,
+   "mode": "EDIT_ARMATURE",
+   "guess": null
+  },
+  {
+   "name": "Enter: built into this armature, Edit Mode, new bones selected",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": 14,
+   "selected": 14,
+   "armatures": 1
+  },
+  {
+   "name": "one Ctrl+Z takes it out again",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "bones": [
+    "Bone"
+   ],
+   "adjust": false
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.2973434925079346
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "elapsed_s": 28.7,
+ "all_ok": true
+}

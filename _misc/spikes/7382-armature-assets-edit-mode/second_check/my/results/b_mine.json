@@ -1,0 +1,851 @@
+{
+ "hero_arm": {
+  "bones": 21,
+  "src_rest_jump_mm": [
+   0.0,
+   "DEF-upper_arm.L"
+  ],
+  "card": {
+   "template": "arm",
+   "joints": 4,
+   "want": 4,
+   "tol_mm": 18.3,
+   "offered": [
+    "DEF-clavicle.L:head",
+    "DEF-upper_arm.L:tail",
+    "DEF-forearm.L:tail",
+    "DEF-finger1_2.L:tail"
+   ],
+   "error_mm": [
+    161.2,
+    0.0,
+    0.0,
+    111.0
+   ]
+  },
+  "proposals_right": 2,
+  "joints": 4,
+  "bend_clicks": 0,
+  "wrong": [
+   [
+    "Shoulder",
+    161
+   ],
+   [
+    "Hand tip",
+    111
+   ]
+  ],
+  "fix_clicks": 2,
+  "unreachable": [],
+  "turning": [
+   [
+    "DEF-upper_arm.L",
+    "DEF-upper_twist.L"
+   ],
+   [
+    "DEF-forearm.L"
+   ],
+   [
+    "DEF-hand.L",
+    "CTRL-ik_hand.L"
+   ],
+   [
+    "DEF-finger1_0.L"
+   ]
+  ],
+  "saved": true,
+  "messages": [],
+  "hidden_after": false,
+  "saved_joint_err_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "propose": {
+   "template": "arm",
+   "joints": 5,
+   "want": 4,
+   "tol_mm": 18.3,
+   "offered": [
+    "DEF-clavicle.L:head",
+    "DEF-clavicle.L:tail",
+    "DEF-upper_arm.L:tail",
+    "DEF-forearm.L:tail",
+    "DEF-finger1_2.L:tail"
+   ],
+   "error_mm": "count differs"
+  },
+  "wizard_wanted_again": false,
+  "source_unchanged": true,
+  "drop": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   },
+   "found_vs_body_mm": {
+    "shoulder": 52,
+    "elbow": 11,
+    "wrist": 73
+   },
+   "built_vs_placed_mm": 0.0,
+   "rest_jump_mm": [
+    0.0,
+    "DEF-upper_arm.L"
+   ],
+   "bones": 22,
+   "into": true,
+   "fits": [],
+   "bind": "around the part: 145 of 666 vertices",
+   "ik": [
+    {
+     "bone": "DEF-forearm.L",
+     "target": "CTRL-ik_hand.L",
+     "gap_before_mm": 0.0,
+     "gap_after_mm": 0.03,
+     "target_moved_mm": 111,
+     "tip_moved_mm": 111
+    }
+   ],
+   "controls_that_move_a_deform_bone": "1 of 6"
+  }
+ },
+ "gap_leg": {
+  "bones": 6,
+  "src_rest_jump_mm": [
+   0.0,
+   "toe.L.003"
+  ],
+  "card": {
+   "template": "leg",
+   "joints": 4,
+   "want": 4,
+   "tol_mm": 6.9,
+   "offered": [
+    "Bip01 L Thigh:head",
+    null,
+    null,
+    "Bip01 L Thigh:tail"
+   ],
+   "error_mm": [
+    0.0,
+    null,
+    null,
+    582.6
+   ]
+  },
+  "proposals_right": 1,
+  "joints": 4,
+  "bend_clicks": 0,
+  "wrong": [
+   [
+    "Knee",
+    null
+   ],
+   [
+    "Ankle",
+    null
+   ],
+   [
+    "Toe tip",
+    583
+   ]
+  ],
+  "fix_clicks": 3,
+  "unreachable": [],
+  "turning": [
+   [
+    "Bip01 L Thigh"
+   ],
+   [
+    "unterschenkel_l"
+   ],
+   [
+    "LeftFoot",
+    "ik"
+   ],
+   [
+    "toe.L.003"
+   ]
+  ],
+  "saved": true,
+  "messages": [],
+  "hidden_after": false,
+  "saved_joint_err_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "propose": {
+   "template": "leg",
+   "joints": 3,
+   "want": 4,
+   "tol_mm": 6.9,
+   "offered": [
+    "Bip01 L Thigh:head",
+    "Bip01 L Thigh:tail",
+    null
+   ],
+   "error_mm": "count differs"
+  },
+  "wizard_wanted_again": false,
+  "source_unchanged": true,
+  "drop": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   },
+   "found_vs_body_mm": {
+    "hip": 30,
+    "knee": 37
+   },
+   "built_vs_placed_mm": 0.0,
+   "rest_jump_mm": [
+    0.0,
+    "Bip01 L Thigh"
+   ],
+   "bones": 6,
+   "into": true,
+   "fits": [],
+   "bind": "around the part: 190 of 666 vertices",
+   "ik": [],
+   "controls_that_move_a_deform_bone": "1 of 2"
+  }
+ },
+ "flat_arm": {
+  "bones": 7,
+  "src_rest_jump_mm": [
+   0.0,
+   "def_lower"
+  ],
+  "card": {
+   "template": "arm",
+   "joints": 4,
+   "want": 4,
+   "tol_mm": 5.6,
+   "offered": [
+    "def_upper:head",
+    null,
+    null,
+    "def_upper:tail"
+   ],
+   "error_mm": [
+    0.0,
+    null,
+    null,
+    361.9
+   ]
+  },
+  "proposals_right": 1,
+  "joints": 4,
+  "bend_clicks": 0,
+  "wrong": [
+   [
+    "Elbow",
+    null
+   ],
+   [
+    "Wrist",
+    null
+   ],
+   [
+    "Hand tip",
+    362
+   ]
+  ],
+  "fix_clicks": 3,
+  "unreachable": [],
+  "turning": [
+   [
+    "c_upper",
+    "def_upper"
+   ],
+   [
+    "c_lower",
+    "def_lower"
+   ],
+   [
+    "c_hand",
+    "def_hand"
+   ],
+   [
+    "c_hand",
+    "def_hand"
+   ]
+  ],
+  "saved": true,
+  "messages": [],
+  "hidden_after": false,
+  "saved_joint_err_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "propose": {
+   "template": "arm",
+   "joints": 3,
+   "want": 4,
+   "tol_mm": 5.6,
+   "offered": [
+    "def_upper:head",
+    "def_upper:tail",
+    null
+   ],
+   "error_mm": "count differs"
+  },
+  "wizard_wanted_again": false,
+  "source_unchanged": true,
+  "drop": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   },
+   "found_vs_body_mm": {
+    "shoulder": 52,
+    "elbow": 11,
+    "wrist": 73
+   },
+   "built_vs_placed_mm": 0.0,
+   "rest_jump_mm": [
+    0.0,
+    "def_lower.L"
+   ],
+   "bones": 8,
+   "into": true,
+   "fits": [],
+   "bind": "around the part: 137 of 666 vertices",
+   "ik": [],
+   "controls_that_move_a_deform_bone": "4 of 5"
+  }
+ },
+ "two_arms": {
+  "bones": 7,
+  "src_rest_jump_mm": [
+   0.0,
+   "hand.R"
+  ],
+  "card": {
+   "template": "arm",
+   "joints": 4,
+   "want": 4,
+   "tol_mm": 7.0,
+   "offered": [
+    "chest:head",
+    null,
+    null,
+    "chest:tail"
+   ],
+   "error_mm": [
+    349.9,
+    null,
+    null,
+    823.3
+   ]
+  },
+  "proposals_right": 0,
+  "joints": 4,
+  "bend_clicks": 0,
+  "wrong": [
+   [
+    "Shoulder",
+    350
+   ],
+   [
+    "Elbow",
+    null
+   ],
+   [
+    "Wrist",
+    null
+   ],
+   [
+    "Hand tip",
+    823
+   ]
+  ],
+  "fix_clicks": 4,
+  "unreachable": [],
+  "turning": [
+   [
+    "upper_arm.L"
+   ],
+   [
+    "forearm.L"
+   ],
+   [
+    "hand.L"
+   ],
+   [
+    "hand.L"
+   ]
+  ],
+  "saved": true,
+  "messages": [],
+  "hidden_after": false,
+  "saved_joint_err_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "propose": {
+   "template": "arm",
+   "joints": 3,
+   "want": 4,
+   "tol_mm": 7.0,
+   "offered": [
+    "chest:head",
+    "chest:tail",
+    null
+   ],
+   "error_mm": "count differs"
+  },
+  "wizard_wanted_again": false,
+  "source_unchanged": true,
+  "drop": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   },
+   "found_vs_body_mm": {
+    "shoulder": 52,
+    "elbow": 11,
+    "wrist": 73
+   },
+   "built_vs_placed_mm": 0.0,
+   "rest_jump_mm": [
+    0.0,
+    "forearm.R"
+   ],
+   "bones": 8,
+   "into": true,
+   "fits": [],
+   "bind": "around the part: 166 of 666 vertices",
+   "ik": [],
+   "controls_that_move_a_deform_bone": "0 of 1"
+  }
+ },
+ "cloudrig_leg": {
+  "bones": 53,
+  "src_rest_jump_mm": [
+   0.0,
+   "DEF-Thigh_2.L"
+  ],
+  "card": {
+   "template": "leg",
+   "joints": 4,
+   "want": 4,
+   "tol_mm": 21.8,
+   "offered": [
+    "DEF-Thigh_1.L:head",
+    "DEF-Thigh_2.L:tail",
+    "DEF-Knee_2.L:tail",
+    "DEF-Toes.L:tail"
+   ],
+   "error_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "proposals_right": 4,
+  "joints": 4,
+  "bend_clicks": 0,
+  "wrong": [],
+  "fix_clicks": 0,
+  "unreachable": [],
+  "turning": [
+   [
+    "ROOT-Thigh.L",
+    "Thigh.L",
+    "IK-M-Thigh.L",
+    "SCALE-Thigh.L",
+    "P-STR-Thigh_1.L",
+    "STR-Thigh_1.L"
+   ],
+   [
+    "Knee.L",
+    "IK-M-Knee.L",
+    "SCALE-Knee.L",
+    "DEF-Knee_1.L",
+    "P-STR-Knee_1.L",
+    "STR-Knee_1.L"
+   ],
+   [
+    "Foot.L",
+    "IK-Foot.L",
+    "IK-M-Foot.L",
+    "SNAP-FK-Foot.L",
+    "DEF-Foot.L",
+    "P-STR-Foot.L"
+   ],
+   [
+    "FRONT-Foot.L",
+    "RIK-Toes.L",
+    "P-STR-Toes1.L",
+    "STR-Toes1.L"
+   ]
+  ],
+  "saved": true,
+  "messages": [
+   "2 drivers read a bone's length: the value it was made with does not follow when the asset is refitted (pose.bones[\"IK-M-Foot.L\"].constraints[\"Limit Distance\"].distance).",
+   "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+  ],
+  "hidden_after": false,
+  "saved_joint_err_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "propose": {
+   "template": "leg",
+   "joints": 5,
+   "want": 4,
+   "tol_mm": 21.8,
+   "offered": [
+    "DEF-Thigh_1.L:head",
+    "DEF-Thigh_2.L:tail",
+    "DEF-Knee_2.L:tail",
+    "DEF-Foot.L:tail",
+    "DEF-Toes.L:tail"
+   ],
+   "error_mm": "count differs"
+  },
+  "wizard_wanted_again": false,
+  "source_unchanged": true,
+  "drop": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   },
+   "found_vs_body_mm": {
+    "hip": 30,
+    "knee": 40
+   },
+   "built_vs_placed_mm": 0.0,
+   "rest_jump_mm": [
+    0.0,
+    "DEF-Thigh_1.L"
+   ],
+   "bones": 53,
+   "into": true,
+   "fits": [
+    {
+     "bone": "IK-M-Knee.L",
+     "pole_angle_deg": -90.0,
+     "rest_error_mm": 0.00323
+    }
+   ],
+   "bind": "around the part: 190 of 666 vertices",
+   "ik": [
+    {
+     "bone": "IK-M-Knee.L",
+     "target": "IK-M-Foot.L",
+     "gap_before_mm": 0.0,
+     "gap_after_mm": 0.05,
+     "target_moved_mm": 156,
+     "tip_moved_mm": 156
+    }
+   ],
+   "controls_that_move_a_deform_bone": "14 of 47"
+  }
+ },
+ "arp_leg": {
+  "bones": 85,
+  "src_rest_jump_mm": [
+   0.0,
+   "leg_twist.l"
+  ],
+  "card": {
+   "template": "leg",
+   "joints": 4,
+   "want": 4,
+   "tol_mm": 8.3,
+   "offered": [
+    "leg_stretch.l:head",
+    "leg_stretch.l:tail",
+    null,
+    "leg_twist.l:tail"
+   ],
+   "error_mm": [
+    425.2,
+    208.0,
+    null,
+    244.3
+   ]
+  },
+  "proposals_right": 0,
+  "joints": 4,
+  "bend_clicks": 0,
+  "wrong": [
+   [
+    "Hip",
+    425
+   ],
+   [
+    "Knee",
+    208
+   ],
+   [
+    "Ankle",
+    null
+   ],
+   [
+    "Toe tip",
+    244
+   ]
+  ],
+  "fix_clicks": 4,
+  "unreachable": [],
+  "turning": [
+   [
+    "thigh_ik.l",
+    "c_thigh_fk.l",
+    "thigh_fk.l",
+    "thigh.l",
+    "thigh_twist.l",
+    "thigh_ik_nostr.l"
+   ],
+   [
+    "leg_stretch.l",
+    "leg_ik.l",
+    "c_leg_fk.l",
+    "leg_fk.l",
+    "c_stretch_leg.l",
+    "leg.l"
+   ],
+   [
+    "foot.l",
+    "c_foot_fk_scale_fix.l",
+    "c_foot_fk.l",
+    "foot_fk.l",
+    "c_foot_ik.l",
+    "foot_ik.l"
+   ],
+   [
+    "c_toes_end.l",
+    "c_toes_end_01.l"
+   ]
+  ],
+  "saved": true,
+  "messages": [
+   "37 driver variables read bones outside this asset: c_ikfk_arm.l (27), c_ikfk_leg.l (10).",
+   "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+  ],
+  "hidden_after": false,
+  "saved_joint_err_mm": [
+   0.0,
+   0.0,
+   0.0,
+   1.5
+  ],
+  "propose": {
+   "template": "leg",
+   "joints": 3,
+   "want": 4,
+   "tol_mm": 8.3,
+   "offered": [
+    "leg_stretch.l:head",
+    "leg_stretch.l:tail",
+    "leg_twist.l:tail"
+   ],
+   "error_mm": "count differs"
+  },
+  "wizard_wanted_again": false,
+  "source_unchanged": true,
+  "drop": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   },
+   "found_vs_body_mm": {
+    "hip": 30,
+    "knee": 40
+   },
+   "built_vs_placed_mm": 0.0,
+   "rest_jump_mm": [
+    1221.4,
+    "foot.l"
+   ],
+   "bones": 85,
+   "into": true,
+   "fits": [
+    {
+     "bone": "leg_ik_nostr.l",
+     "pole_angle_deg": -180,
+     "rest_error_mm": 2355.06636
+    }
+   ],
+   "bind": "around the part: 203 of 666 vertices",
+   "ik": [
+    {
+     "bone": "leg_ik_nostr.l",
+     "target": "foot_ik_target.l",
+     "gap_before_mm": 3825.06,
+     "gap_after_mm": 3669.3,
+     "target_moved_mm": 156,
+     "tip_moved_mm": 0
+    }
+   ],
+   "controls_that_move_a_deform_bone": "11 of 64"
+  }
+ },
+ "rigify_leg": {
+  "bones": 49,
+  "src_rest_jump_mm": [
+   0.0,
+   "DEF-foot.L"
+  ],
+  "card": {
+   "template": "leg",
+   "joints": 4,
+   "want": 4,
+   "tol_mm": 21.8,
+   "offered": [
+    "DEF-thigh.L:head",
+    "DEF-thigh.L.001:tail",
+    "DEF-shin.L.001:tail",
+    "DEF-toe.L:tail"
+   ],
+   "error_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "proposals_right": 4,
+  "joints": 4,
+  "bend_clicks": 0,
+  "wrong": [],
+  "fix_clicks": 0,
+  "unreachable": [],
+  "turning": [
+   [
+    "ORG-thigh.L",
+    "MCH-thigh_parent_widget.L",
+    "thigh_parent.L",
+    "MCH-thigh_parent.L",
+    "thigh_fk.L",
+    "MCH-thigh_ik_swing.L"
+   ],
+   [
+    "ORG-shin.L",
+    "MCH-shin_tweak.L",
+    "shin_tweak.L",
+    "shin_fk.L",
+    "MCH-shin_ik.L",
+    "VIS_thigh_ik_pole.L"
+   ],
+   [
+    "ORG-foot.L",
+    "MCH-foot_tweak.L",
+    "foot_tweak.L",
+    "MCH-foot_fk.L",
+    "foot_fk.L",
+    "DEF-foot.L"
+   ],
+   [
+    "ORG-toe.L",
+    "toe_fk.L",
+    "DEF-toe.L",
+    "toe_ik.L"
+   ]
+  ],
+  "saved": true,
+  "messages": [],
+  "hidden_after": false,
+  "saved_joint_err_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "propose": {
+   "template": "leg",
+   "joints": 5,
+   "want": 4,
+   "tol_mm": 21.8,
+   "offered": [
+    "DEF-thigh.L:head",
+    "DEF-thigh.L.001:tail",
+    "DEF-shin.L.001:tail",
+    "DEF-foot.L:tail",
+    "DEF-toe.L:tail"
+   ],
+   "error_mm": "count differs"
+  },
+  "wizard_wanted_again": false,
+  "source_unchanged": true,
+  "drop": {
+   "kind": "ok",
+   "reason": "",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   },
+   "found_vs_body_mm": {
+    "hip": 30,
+    "knee": 40
+   },
+   "built_vs_placed_mm": 0.0,
+   "rest_jump_mm": [
+    0.0,
+    "DEF-shin.L.001"
+   ],
+   "bones": 49,
+   "into": true,
+   "fits": [],
+   "bind": "around the part: 190 of 666 vertices",
+   "ik": [
+    {
+     "bone": "MCH-shin_ik.L",
+     "target": "MCH-thigh_ik_target.L",
+     "gap_before_mm": 0.0,
+     "gap_after_mm": 0.0,
+     "target_moved_mm": 0,
+     "tip_moved_mm": 0
+    }
+   ],
+   "controls_that_move_a_deform_bone": "23 of 43"
+  }
+ }
+}

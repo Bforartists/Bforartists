@@ -1,0 +1,87 @@
+{
+ "tag": "e345",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "setup: an arm is built in Edit Mode",
+   "ok": true
+  },
+  {
+   "name": "E4: the mode menu enters Asset Edit Mode",
+   "ok": true,
+   "mode": "OBJECT",
+   "label": "Asset Edit Mode"
+  },
+  {
+   "name": "E4: the button reads Asset Edit Mode",
+   "ok": true,
+   "label": "Asset Edit Mode"
+  },
+  {
+   "name": "E4: choosing Object Mode ends it, draft kept on the armature",
+   "ok": true,
+   "active": false,
+   "mode": "OBJECT",
+   "keys": [
+    "bfa_rigging_part",
+    "bfa_rigging_part_version"
+   ],
+   "label": null
+  },
+  {
+   "name": "E4: Pose Mode from the same list",
+   "ok": true,
+   "mode": "POSE"
+  },
+  {
+   "name": "E3: the pose shelf is not ours",
+   "ok": true,
+   "shelf": "VIEW3D_AST_pose_library",
+   "regions": [
+    2,
+    52,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "E4: Asset Edit Mode from Pose Mode",
+   "ok": true,
+   "mode": "OBJECT"
+  },
+  {
+   "name": "E4: Edit Mode from Asset Edit Mode",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "label": null
+  },
+  {
+   "name": "E3: object mode: the built-in object shelf",
+   "ok": true,
+   "shelf": "VIEW3D_AST_object"
+  },
+  {
+   "name": "E5: hooks empty with the add-on off",
+   "ok": true
+  },
+  {
+   "name": "E5: the mode list still switches modes",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "elapsed_s": 43.7,
+ "all_ok": true
+}

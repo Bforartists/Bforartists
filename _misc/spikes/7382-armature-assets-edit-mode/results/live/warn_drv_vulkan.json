@@ -1,0 +1,57 @@
+{
+ "tag": "warn_drv",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the wizard opens on the first try",
+   "ok": true
+  },
+  {
+   "name": "What is it: the warning as expected",
+   "ok": true,
+   "text": ""
+  },
+  {
+   "name": "Enter is Next up to the name step",
+   "ok": true,
+   "step": "name"
+  },
+  {
+   "name": "name step: the warning as expected",
+   "ok": true,
+   "text": ""
+  },
+  {
+   "name": "Enter at the name step saves",
+   "ok": true,
+   "wizard": false,
+   "asset_edit": true
+  },
+  {
+   "name": "after the save: the warning is in Asset Edit Mode's lines",
+   "ok": true,
+   "messages": [
+    "1 driver read a bone's length: the value it was made with does not follow when the asset is refitted (pose.bones[\"fk_upper.L\"][\"stretch_read\"]).",
+    "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+   ],
+   "limb": ""
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.50006103515625
+   ],
+   "distance": 0.8084338903427124
+  }
+ },
+ "warn_what": "",
+ "warn_name": "",
+ "messages": [
+  "1 driver read a bone's length: the value it was made with does not follow when the asset is refitted (pose.bones[\"fk_upper.L\"][\"stretch_read\"]).",
+  "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+ ],
+ "elapsed_s": 17.3,
+ "all_ok": true
+}

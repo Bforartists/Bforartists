@@ -1,0 +1,182 @@
+{
+ "tag": "p2",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "light: the Hand arm tile was dragged from the shelf",
+   "ok": true,
+   "tile": {
+    "Hand arm": 0
+   }
+  },
+  {
+   "name": "light: the finder of the part's contract found the limb",
+   "ok": true,
+   "kind": "ok",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "target": "BIPED Light"
+  },
+  {
+   "name": "light: the build leaves the mesh where it was at rest (max move)",
+   "ok": true,
+   "max_mm": 0.0,
+   "over_1mm": 0
+  },
+  {
+   "name": "light: built at once (confident), the offer is up",
+   "ok": true,
+   "offer": true
+  },
+  {
+   "name": "light: the offer opened the adjust mode on the built part",
+   "ok": true,
+   "kind": "part"
+  },
+  {
+   "name": "light: dragging the elbow handle moved the anchor",
+   "ok": true,
+   "moved_mm": 173.5
+  },
+  {
+   "name": "light: the header button Build/Apply ended adjust",
+   "ok": true,
+   "adjusting": false
+  },
+  {
+   "name": "light: the part's elbow joint is on the handle after Build",
+   "ok": true,
+   "mm": 0.0
+  },
+  {
+   "name": "light: bones built from the artist's armature (names, IK pole fitted)",
+   "ok": true,
+   "bones": 16
+  },
+  {
+   "name": "light: posing the IK hand moves the hand bone (the part's IK works in the target rig)",
+   "ok": true,
+   "moved_mm": 118.9
+  },
+  {
+   "name": "light: Ctrl+Z takes the part away again (2 presses)",
+   "ok": true,
+   "presses": 2
+  },
+  {
+   "name": "female: the Hand arm tile was dragged from the shelf",
+   "ok": true,
+   "tile": {
+    "Hand arm": 0
+   }
+  },
+  {
+   "name": "female: the finder of the part's contract found the limb",
+   "ok": true,
+   "kind": "ok",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "target": "GEO-body_female_stylized"
+  },
+  {
+   "name": "female: the build leaves the mesh where it was at rest (max move)",
+   "ok": true,
+   "max_mm": 0.0,
+   "over_1mm": 0
+  },
+  {
+   "name": "female: built at once (confident), the offer is up",
+   "ok": true,
+   "offer": true
+  },
+  {
+   "name": "female: the offer opened the adjust mode on the built part",
+   "ok": true,
+   "kind": "part"
+  },
+  {
+   "name": "female: dragging the elbow handle moved the anchor",
+   "ok": true,
+   "moved_mm": 169.5
+  },
+  {
+   "name": "female: the header button Build/Apply ended adjust",
+   "ok": true,
+   "adjusting": false
+  },
+  {
+   "name": "female: the part's elbow joint is on the handle after Build",
+   "ok": true,
+   "mm": 0.0
+  },
+  {
+   "name": "female: bones built from the artist's armature (names, IK pole fitted)",
+   "ok": true,
+   "bones": 16
+  },
+  {
+   "name": "female: posing the IK hand moves the hand bone (the part's IK works in the target rig)",
+   "ok": true,
+   "moved_mm": 93.6
+  },
+  {
+   "name": "female: Ctrl+Z takes the part away again (2 presses)",
+   "ok": true,
+   "presses": 2
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 4.1208014488220215
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "tile_index": {
+  "Hand arm": 0
+ },
+ "light_mid_drag": {
+  "kind": "ok",
+  "guess": "mesh",
+  "needs_adjust": false,
+  "target": "BIPED Light"
+ },
+ "light_built_at_once": true,
+ "light_anchors": [
+  "shoulder",
+  "elbow",
+  "wrist",
+  "hand_tip"
+ ],
+ "light_pose": {
+  "hand_moved_mm": 118.9,
+  "skinned": true
+ },
+ "light_undo_steps": 2,
+ "female_mid_drag": {
+  "kind": "ok",
+  "guess": "mesh",
+  "needs_adjust": false,
+  "target": "GEO-body_female_stylized"
+ },
+ "female_built_at_once": true,
+ "female_anchors": [
+  "shoulder",
+  "elbow",
+  "wrist",
+  "hand_tip"
+ ],
+ "female_pose": {
+  "hand_moved_mm": 93.6,
+  "skinned": true
+ },
+ "female_undo_steps": 2,
+ "elapsed_s": 38.8,
+ "all_ok": true
+}

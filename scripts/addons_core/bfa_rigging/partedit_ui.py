@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Part Edit mode's UI (research prototype, #7324): the block in the centre of the 3D View header, the operators, the popover, the sidebar and tool shelf panels (Rig tab), the menu
+"""Asset Edit Mode's UI (research prototype, #7324): the block in the centre of the 3D View header, the operators, the popover, the sidebar and tool shelf panels (Rig tab), the menu
 entries, the keymap and the add-on preferences. The session, the handles and the drawing are in partedit.py.
 
-Header block (replaces the transform settings while the mode is on, as the adjust mode does; adjust_ui._xform_wrapper calls draw_header): "Part: <name>", Mark as Part, Test, Done,
-Cancel and a popover with the part's settings. A narrow header gives up Mark as Part and Test first (they are in the popover and the sidebar too). Every operator button has an icon;
+Header block (replaces the transform settings while the mode is on, as the adjust mode does; adjust_ui._xform_wrapper calls draw_header): "Part: <name>", Save Armature Asset, Test, Done,
+Cancel and a popover with the part's settings. A narrow header gives up Save Armature Asset and Test first (they are in the popover and the sidebar too). Every operator button has an icon;
 labels, panel titles and sub-menu entries have none; the checkbox style of Bforartists (box before the label) is used for the props.
 """
 import json
@@ -61,14 +61,14 @@ def draw_header(layout, context):
     ro = PE.get("readonly")
     layout.popover(panel="BFA_RIG_PT_part_options", text="", icon='DOWNARROW_HLT')
     if w >= 640:
-        layout.label(text="Part: %s" % c["name"] if w >= 800 else c["name"])
+        layout.label(text="Asset: %s" % c["name"] if w >= 800 else c["name"])
     if w >= 1150 and PE.get("guessed") and not ro:
         layout.label(text="Guess: %s" % dict((k, l.lower()) for k, l, _d in C.KINDS).get(c.get("guess", c["kind"]), c["kind"]))
     if ro:
         layout.operator("bfa_rig.part_duplicate", text="Duplicate to edit" if w >= 800 else "Duplicate", icon='DUPLICATE')
     else:
         if w >= 800:
-            layout.operator("bfa_rig.part_mark", text="Mark as Part", icon='ASSET_MANAGER')
+            layout.operator("bfa_rig.part_mark", text="Save Armature Asset", icon='ASSET_MANAGER')
             layout.operator("bfa_rig.part_test", text="Test", icon='PLAY')
         sub = layout.row(align=True)
         sub.scale_x = 1.15 if w >= 800 else 1.0
@@ -80,12 +80,12 @@ def draw_header(layout, context):
 class BFA_RIG_PT_part_options(bpy.types.Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'HEADER'
-    bl_label = "Part settings"
+    bl_label = "Armature asset settings"
 
     def draw(self, context):
         self.layout.ui_units_x = 24
         if not P.active():
-            self.layout.label(text="Not editing a part")
+            self.layout.label(text="Not editing an asset")
             return
         draw_settings(self.layout, context)
 
@@ -148,7 +148,10 @@ def draw_settings(layout, context, compact=False):
         if wm.bfa_rig_pe_click == 'SOCKET':
             layout.prop(wm, "bfa_rig_pe_sock_kind", text="Kind")
             layout.prop(wm, "bfa_rig_pe_sock_side", text="Side")
-    msgs = PE.get("messages") or []
+    extra = "" if ro else P.limb_warning()
+    if extra:
+        _wrapped(layout, extra)
+    msgs = [m for m in PE.get("messages") or [] if m != extra]
     if msgs:
         layout.label(text="What is missing")
         for m in msgs:
@@ -156,7 +159,7 @@ def draw_settings(layout, context, compact=False):
     if not compact:
         row = layout.row(align=True)
         if not ro:
-            row.operator("bfa_rig.part_mark", text="Mark as Part", icon='ASSET_MANAGER')
+            row.operator("bfa_rig.part_mark", text="Save Armature Asset", icon='ASSET_MANAGER')
             row.operator("bfa_rig.part_test", text="Test", icon='PLAY')
         else:
             row.operator("bfa_rig.part_duplicate", text="Duplicate to edit", icon='DUPLICATE')
@@ -187,31 +190,37 @@ class _Editing(_Active):
 
 
 class BFA_RIG_OT_part_make(bpy.types.Operator):
-    """Turn the active armature into a rig part: the joints are guessed from its longest deform chain, then you correct them and mark the part"""
+    """Turn the active armature into an armature asset: the joints are guessed from its longest deform chain, then you correct them and save the asset"""
     bl_idname = "bfa_rig.part_make"
-    bl_label = "Make Part"
+    bl_label = "Armature Asset Wizard"
     bl_options = {'REGISTER'}
 
     @classmethod
     def poll(cls, context):
         ob = context.object
-        return ob is not None and ob.type == 'ARMATURE' and not P.active() and context.mode in {'OBJECT', 'POSE', 'EDIT_ARMATURE'}
+        from . import wizard          # not while the wizard is on (it started over and dropped the answers)
+        return ob is not None and ob.type == 'ARMATURE' and not P.active() and not wizard.active() and context.mode in {'OBJECT', 'POSE', 'EDIT_ARMATURE'}
 
     def execute(self, context):
+        from . import wizard
+        ob = context.object
+        if wizard.wanted(ob) or (C.has(ob) and not ob.data.get("bfa_rigging_kit")):          # the wizard on an asset or a draft too, that is what the entry says; Edit Armature Asset opens the editor
+            wizard.begin(context, context.object)
+            return {'FINISHED'}
         try:
             P.begin(context, context.object)
-        except ValueError as ex:          # review patch: a newer or damaged part contract is reported, not raised as a Python error
+        except ValueError as ex:          # a newer or damaged part contract is reported, not raised as a Python error
             P.end_session(context, quiet=True)
-            self.report({'ERROR'}, "Make Part: %s" % ex)
+            self.report({'ERROR'}, "Armature Asset Wizard: %s" % ex)
             return {'CANCELLED'}
-        self.report({'INFO'}, "Part Edit: click a bone end to add a joint, then Mark as Part")
+        self.report({'INFO'}, "Asset Edit Mode: click a bone end to add a joint, then Save Armature Asset")
         return {'FINISHED'}
 
 
 class BFA_RIG_OT_part_edit(bpy.types.Operator):
-    """Open a rig part in Part Edit again: a part made here, a part from a parts library file, or a part dropped into a rig (a shipped part opens read-only)"""
+    """Open an armature asset in Asset Edit Mode again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"""
     bl_idname = "bfa_rig.part_edit"
-    bl_label = "Edit Part"
+    bl_label = "Edit Armature Asset"
     bl_options = {'REGISTER'}
     asset_library_type: EnumProperty(items=[('ALL', "All", "", 2), ('LOCAL', "Local", "", 1), ('ESSENTIALS', "Essentials", "", 3), ('ONLINE_ESSENTIALS', "Online Essentials", "", 4), ('CUSTOM', "Custom", "", 100)],
                                      default='LOCAL', options={'HIDDEN', 'SKIP_SAVE'})
@@ -233,9 +242,9 @@ class BFA_RIG_OT_part_edit(bpy.types.Operator):
         if C.has(ob):
             try:
                 P.begin(context, ob)
-            except ValueError as ex:          # review patch: a newer or damaged part contract is reported, not raised as a Python error
+            except ValueError as ex:          # a newer or damaged part contract is reported, not raised as a Python error
                 P.end_session(context, quiet=True)
-                self.report({'ERROR'}, "Edit Part: %s" % ex)
+                self.report({'ERROR'}, "Edit Armature Asset: %s" % ex)
                 return {'CANCELLED'}
             return {'FINISHED'}
         if rig is not None:
@@ -247,7 +256,7 @@ class BFA_RIG_OT_part_edit(bpy.types.Operator):
                     j["bone"] = nm.get(j["bone"], j["bone"])
                 for s in v.get("sockets", []):
                     s["bone"] = nm.get(s.get("bone", ""), s.get("bone", ""))
-            P.begin(context, rig, c, subset=json.loads(coll["bfa_rigging_bones"]), coll=cname, notice="A part dropped into a rig: Mark as Part copies its bones into a new armature.")
+            P.begin(context, rig, c, subset=json.loads(coll["bfa_rigging_bones"]), coll=cname, notice="An asset dropped into a rig: Save Armature Asset copies its bones into a new armature.")
             return {'FINISHED'}
         return {'CANCELLED'}
 
@@ -255,7 +264,7 @@ class BFA_RIG_OT_part_edit(bpy.types.Operator):
         try:
             name = self.relative_asset_identifier.replace("\\", "/").split("/")[-1] if self.relative_asset_identifier else context.asset.name
         except Exception as ex:
-            self.report({'ERROR'}, "Edit Part: %s" % ex)
+            self.report({'ERROR'}, "Edit Armature Asset: %s" % ex)
             return {'CANCELLED'}
         obj = bpy.data.objects.get(name) if self.asset_library_type in ('LOCAL', 'ALL') or not self.relative_asset_identifier else None
         if obj is not None and obj.library is None and obj.type == 'ARMATURE' and C.has(obj):
@@ -269,7 +278,7 @@ class BFA_RIG_OT_part_edit(bpy.types.Operator):
         try:
             defn, nm = drop.resolve_definition(context, self.asset_library_type, self.asset_library_identifier, self.relative_asset_identifier)
         except Exception as ex:
-            self.report({'ERROR'}, "Edit Part: %s" % ex)
+            self.report({'ERROR'}, "Edit Armature Asset: %s" % ex)
             return {'CANCELLED'}
         c = defn["contract"]
         if c["builder"]["kind"] == "armature" and defn.get("path"):
@@ -278,15 +287,15 @@ class BFA_RIG_OT_part_edit(bpy.types.Operator):
             o = dst.objects[0]
             o.name = o.name + " (copy)" if o.name in bpy.data.objects and bpy.data.objects[o.name] is not o else o.name
             context.scene.collection.objects.link(o)
-            P.begin(context, o, notice="A copy of the part in %s: Mark as Part makes it a part of this file." % os.path.basename(defn["path"]))
-            PE["temp_object"] = o.name          # review patch: Cancel removes the copy again
+            P.begin(context, o, notice="A copy of the asset in %s: Save Armature Asset makes it an asset of this file." % os.path.basename(defn["path"]))
+            PE["temp_object"] = o.name          # Cancel removes the copy again
             return {'FINISHED'}
-        P.begin(context, None, c, readonly=True, notice="A shipped part: read-only. Duplicate to edit makes an armature part from it.")
+        P.begin(context, None, c, readonly=True, notice="A shipped asset: read-only. Duplicate to edit makes an editable armature from it.")
         return {'FINISHED'}
 
 
 class BFA_RIG_OT_part_duplicate(_Active, bpy.types.Operator):
-    """Make an armature part from this shipped part (it is built once at its default shape) and open that copy for editing"""
+    """Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"""
     bl_idname = "bfa_rig.part_duplicate"
     bl_label = "Duplicate to Edit"
     bl_options = {'REGISTER', 'UNDO'}
@@ -302,8 +311,8 @@ class BFA_RIG_OT_part_duplicate(_Active, bpy.types.Operator):
         rig = bpy.data.objects[rep["armature"]]
         c = armature_contract_from_built(rig, rep, c0, v)
         C.write(rig, c)
-        P.begin(context, rig, notice="A copy of the shipped part %s as an armature part: change it, then Mark as Part." % c0["name"])
-        PE["temp_object"] = rig.name          # review patch: Cancel removes the copy again
+        P.begin(context, rig, notice="A copy of the shipped asset %s as an armature: change it, then Save Armature Asset." % c0["name"])
+        PE["temp_object"] = rig.name          # Cancel removes the copy again
         return {'FINISHED'}
 
 
@@ -352,7 +361,7 @@ def armature_contract_from_built(rig, rep, c0, v):
 
 
 class BFA_RIG_OT_part_done(_Active, bpy.types.Operator):
-    """Leave Part Edit and keep the joints on the armature as a draft (Mark as Part makes it a part you can drop)"""
+    """Leave Asset Edit Mode and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"""
     bl_idname = "bfa_rig.part_done"
     bl_label = "Done"
     bl_options = {'REGISTER', 'UNDO'}
@@ -363,9 +372,9 @@ class BFA_RIG_OT_part_done(_Active, bpy.types.Operator):
 
 
 class BFA_RIG_OT_part_cancel(_Active, bpy.types.Operator):
-    """Leave Part Edit without keeping the changes made in it"""
+    """Leave Asset Edit Mode without keeping the changes made in it"""
     bl_idname = "bfa_rig.part_cancel"
-    bl_label = "Cancel Part Edit"
+    bl_label = "Cancel Asset Edit Mode"
     bl_options = {'REGISTER'}
 
     def execute(self, context):
@@ -374,18 +383,18 @@ class BFA_RIG_OT_part_cancel(_Active, bpy.types.Operator):
 
 
 class BFA_RIG_OT_part_mark(_Editing, bpy.types.Operator):
-    """Check the part, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once"""
+    """Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once"""
     bl_idname = "bfa_rig.part_mark"
-    bl_label = "Mark as Part"
+    bl_label = "Save Armature Asset"
     bl_options = {'REGISTER', 'UNDO'}
-    outside: EnumProperty(name="References outside the part", items=[("warn", "Keep and warn", "Keep them in the part, disabled and empty in the built rig, and say so"),
+    outside: EnumProperty(name="References outside the asset", items=[("warn", "Keep and warn", "Keep them in the asset, disabled and empty in the built rig, and say so"),
                                                                        ("remove", "Remove them", "Leave them out of the built rig")], default="warn")
 
     def invoke(self, context, event):
         sentences, _refs = P.outside_info()
         if sentences:
             self._sentences = sentences
-            return context.window_manager.invoke_props_dialog(self, title="This part points outside itself", confirm_text="Mark as Part")
+            return context.window_manager.invoke_props_dialog(self, title="This asset points outside itself", confirm_text="Save Armature Asset")
         return self.execute(context)
 
     def draw(self, context):
@@ -404,12 +413,13 @@ class BFA_RIG_OT_part_mark(_Editing, bpy.types.Operator):
             return {'CANCELLED'}
         name = PE["c"]["name"]
         P.end_session(context, restore=True)
-        self.report({'INFO'}, "%s is a part now: it is in the shelf" % name + ("; " + " ".join(msgs) if msgs else ""))
+        # a warning, not a footnote to the good news: bones outside the asset or outside the limb change what a drop builds
+        self.report({'WARNING'} if msgs else {'INFO'}, "%s is an armature asset now: it is in the shelf" % name + ("; " + " ".join(msgs) if msgs else ""))
         return {'FINISHED'}
 
 
 class BFA_RIG_OT_part_test(_Editing, bpy.types.Operator):
-    """Leave Part Edit and start the drop of this part: click a limb, a socket or a mesh to build it there"""
+    """Leave Asset Edit Mode and start the drop of this asset: click a limb, a socket or a mesh to build it there"""
     bl_idname = "bfa_rig.part_test"
     bl_label = "Test Drop"
     bl_options = {'REGISTER'}
@@ -428,7 +438,6 @@ class BFA_RIG_OT_part_test(_Editing, bpy.types.Operator):
         P.end_session(context, quiet=True)
         if context.object is not None and context.object.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
-        context.window_manager.bfa_rig_kit = True
         bpy.ops.bfa_rig.drop_part('INVOKE_DEFAULT', asset_library_type='LOCAL', relative_asset_identifier=name, click_start=True)
         return {'FINISHED'}
 
@@ -496,7 +505,7 @@ class BFA_RIG_OT_part_move(_Editing, bpy.types.Operator):
 
 
 class BFA_RIG_OT_part_remove(_Editing, bpy.types.Operator):
-    """Remove the selected joint or socket from the part (the bone stays)"""
+    """Remove the selected joint or socket from the asset (the bone stays)"""
     bl_idname = "bfa_rig.part_remove"
     bl_label = "Remove Joint"
     bl_options = set()
@@ -511,7 +520,7 @@ class BFA_RIG_OT_part_remove(_Editing, bpy.types.Operator):
 
 
 class BFA_RIG_OT_part_plug(_Editing, bpy.types.Operator):
-    """Make the selected joint the plug: the point where the part attaches to the rest of the rig"""
+    """Make the selected joint the plug: the point where the asset attaches to the rest of the rig"""
     bl_idname = "bfa_rig.part_plug"
     bl_label = "Set as Plug"
     bl_options = set()
@@ -571,9 +580,9 @@ class BFA_RIG_OT_part_set_name(_Editing, bpy.types.Operator):
 
 
 class BFA_RIG_OT_part_undo(_Active, bpy.types.Operator):
-    """Put back the last edit of Part Edit (it keeps its own history; the file's undo is not touched while the mode is on)"""
+    """Put back the last edit of Asset Edit Mode (it keeps its own history; the file's undo is not touched while the mode is on)"""
     bl_idname = "bfa_rig.part_undo"
-    bl_label = "Undo Part Edit Step"
+    bl_label = "Undo Asset Edit Mode Step"
     bl_options = set()
 
     def execute(self, context):
@@ -584,9 +593,9 @@ class BFA_RIG_OT_part_undo(_Active, bpy.types.Operator):
 
 
 class BFA_RIG_OT_part_redo(_Active, bpy.types.Operator):
-    """Redo the Part Edit step that Ctrl+Z put back"""
+    """Redo the Asset Edit Mode step that Ctrl+Z put back"""
     bl_idname = "bfa_rig.part_redo"
-    bl_label = "Redo Part Edit Step"
+    bl_label = "Redo Asset Edit Mode Step"
     bl_options = set()
 
     def execute(self, context):
@@ -597,7 +606,7 @@ class BFA_RIG_OT_part_redo(_Active, bpy.types.Operator):
 
 
 class BFA_RIG_OT_part_save_library(bpy.types.Operator):
-    """Write the part to your parts library folder as <name>.blend; an existing file is never overwritten without asking"""
+    """Write the asset to your asset library folder as <name>.blend; an existing file is never overwritten without asking"""
     bl_idname = "bfa_rig.part_save_library"
     bl_label = "Save to Library"
     bl_options = {'REGISTER'}
@@ -617,7 +626,7 @@ class BFA_RIG_OT_part_save_library(bpy.types.Operator):
         return self.execute(context)
 
     def draw(self, context):
-        self.layout.label(text="The file is replaced by this part.")
+        self.layout.label(text="The file is replaced by this asset.")
 
     def execute(self, context):
         ok, msg = P.save_to_library(context, overwrite=self.overwrite or getattr(self, "_asked", False))
@@ -630,7 +639,7 @@ class VIEW3D_PT_bfa_rig_partedit(bpy.types.Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_category = "Rig"
-    bl_label = "Part Edit"
+    bl_label = "Asset Edit Mode"
 
     def draw(self, context):
         lay = self.layout
@@ -647,17 +656,17 @@ class VIEW3D_PT_bfa_rig_partedit(bpy.types.Panel):
         wm = context.window_manager
         try:
             prefs = context.preferences.addons[__package__].preferences
-            lay.prop(prefs, "library_folder", text="Parts library")
+            lay.prop(prefs, "library_folder", text="Asset library")
         except Exception:
-            lay.prop(wm, "bfa_rig_library_folder", text="Parts library")
+            lay.prop(wm, "bfa_rig_library_folder", text="Asset library")
 
 
 class _ToolShelfPart(bpy.types.Panel):
-    """the Bforartists tool shelf (the toolbar tabs): a tab "Rig" with the part operators"""
+    """the Bforartists tool shelf (the toolbar tabs): a tab "Rig" with the armature asset operators"""
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'TOOLS'
     bl_category = "Rig"
-    bl_label = "Part"
+    bl_label = "Asset"
 
     @classmethod
     def poll(cls, context):
@@ -665,17 +674,20 @@ class _ToolShelfPart(bpy.types.Panel):
 
     def draw(self, context):
         col = self.layout.column(align=True)
-        if P.active():
+        from . import wizard
+        if wizard.active():
+            wizard.draw_shelf(col, context)
+        elif P.active():
             if not PE.get("readonly"):
-                col.operator("bfa_rig.part_mark", text="Mark as Part", icon='ASSET_MANAGER')
+                col.operator("bfa_rig.part_mark", text="Save", icon='ASSET_MANAGER')          # short labels: the tool shelf cuts longer ones off at its default width (the tooltips say it in full)
                 col.operator("bfa_rig.part_test", text="Test", icon='PLAY')
                 col.operator("bfa_rig.part_done", text="Done", icon='CHECKMARK')
             else:
-                col.operator("bfa_rig.part_duplicate", text="Duplicate to edit", icon='DUPLICATE')
+                col.operator("bfa_rig.part_duplicate", text="Copy", icon='DUPLICATE')
             col.operator("bfa_rig.part_cancel", text="Cancel", icon='X')
         else:
-            col.operator("bfa_rig.part_make", icon='BONE_DATA')
-            col.operator("bfa_rig.part_edit", icon='GREASEPENCIL')
+            col.operator("bfa_rig.part_make", text="Wizard", icon='BONE_DATA')
+            col.operator("bfa_rig.part_edit", text="Edit", icon='GREASEPENCIL')
 
 
 class VIEW3D_PT_bfa_rig_part_tool_object(_ToolShelfPart):
@@ -693,17 +705,9 @@ class VIEW3D_PT_bfa_rig_part_tool_edit(_ToolShelfPart):
     bl_idname = "VIEW3D_PT_bfa_rig_part_tool_edit"
 
 
-def _menu_entries(self, context):
-    ob = context.object
-    if ob is not None and ob.type == 'ARMATURE':
-        self.layout.separator()
-        self.layout.operator("bfa_rig.part_make", icon='BONE_DATA')
-        self.layout.operator("bfa_rig.part_edit", icon='GREASEPENCIL')
-
-
 def asset_context_menu(layout, context, asset):
     """entries of the part shelf's context menu (shelf.py calls this)"""
-    o = layout.operator("bfa_rig.part_edit", text="Edit Part", icon='GREASEPENCIL')
+    o = layout.operator("bfa_rig.part_edit", text="Edit Armature Asset", icon='GREASEPENCIL')
     try:
         o.asset_library_type = asset.full_library_path and 'CUSTOM' if asset.local_id is None else 'LOCAL'
     except Exception:
@@ -719,14 +723,13 @@ def asset_context_menu(layout, context, asset):
 class BFA_RIG_AP_prefs(bpy.types.AddonPreferences):
     bl_idname = __package__
 
-    library_folder: StringProperty(name="Parts library folder", subtype='DIR_PATH', default="",
-                                   description="Your own rig parts: Save to Library writes one .blend per part into this folder, and the shelf lists them")
+    library_folder: StringProperty(name="Asset library folder", subtype='DIR_PATH', default="",
+                                   description="Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them")
 
     def draw(self, context):
         self.layout.prop(self, "library_folder")
 
 
-_MENUS = ("VIEW3D_MT_object", "VIEW3D_MT_pose", "VIEW3D_MT_edit_armature")
 classes = (BFA_RIG_AP_prefs, BFA_RIG_PT_part_options, BFA_RIG_MT_part_names, BFA_RIG_OT_part_make, BFA_RIG_OT_part_edit, BFA_RIG_OT_part_duplicate, BFA_RIG_OT_part_done, BFA_RIG_OT_part_cancel,
            BFA_RIG_OT_part_mark, BFA_RIG_OT_part_test, BFA_RIG_OT_part_pick, BFA_RIG_OT_part_select, BFA_RIG_OT_part_move, BFA_RIG_OT_part_remove, BFA_RIG_OT_part_plug, BFA_RIG_OT_part_socket_here, BFA_RIG_OT_part_set_name,
            BFA_RIG_OT_part_undo, BFA_RIG_OT_part_redo, BFA_RIG_OT_part_save_library, VIEW3D_PT_bfa_rig_partedit, VIEW3D_PT_bfa_rig_part_tool_object, VIEW3D_PT_bfa_rig_part_tool_pose,
@@ -736,12 +739,12 @@ classes = (BFA_RIG_AP_prefs, BFA_RIG_PT_part_options, BFA_RIG_MT_part_names, BFA
 @bpy.app.handlers.persistent
 def _alive_handler(*_a):
     P.check_alive()
-    C.prune()          # after Ctrl+Z took a part away (Mark as Part), the kit's lists forget it
+    C.prune()          # after Ctrl+Z took a part away (Save Armature Asset), the kit's lists forget it
 
 
 @bpy.app.handlers.persistent
 def _load_handler(*_a):
-    P.end_session(quiet=True)          # a file load, a revert included, ends Part Edit: what it holds belongs to the file that is gone
+    P.end_session(quiet=True)          # a file load, a revert included, ends Asset Edit Mode: what it holds belongs to the file that is gone
     C.prune()
 
 
@@ -757,10 +760,6 @@ def register():
             bpy.utils.register_class(c)
         except Exception as ex:
             print("BFA_RIG: could not register %s: %s" % (c.__name__, ex))
-    for m in _MENUS:
-        cls = getattr(bpy.types, m, None)
-        if cls is not None:
-            cls.append(_menu_entries)
     P.register_saved_library()
     wm = bpy.context.window_manager
     kc = wm.keyconfigs.addon if wm is not None and wm.keyconfigs else None
@@ -788,13 +787,6 @@ def unregister():
         except Exception:
             pass
     _keymaps.clear()
-    for m in _MENUS:
-        cls = getattr(bpy.types, m, None)
-        if cls is not None:
-            try:
-                cls.remove(_menu_entries)
-            except Exception:
-                pass
     for c in reversed(classes):
         try:
             bpy.utils.unregister_class(c)

@@ -1,0 +1,14 @@
+{
+ "tag": "rvfirst",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "first click opened the list and the wizard",
+   "ok": true,
+   "wait": 1.0,
+   "draws": 26
+  }
+ ],
+ "elapsed_s": 6.4,
+ "all_ok": true
+}

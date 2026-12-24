@@ -1,0 +1,271 @@
+{
+ "tag": "w_insect",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "an armature that is no asset yet: the wizard opens",
+   "ok": true
+  },
+  {
+   "name": "the picture answers What is it",
+   "ok": true,
+   "step": "bend"
+  },
+  {
+   "name": "as many joints as the rig has",
+   "ok": true,
+   "joints": 7,
+   "want": 7
+  },
+  {
+   "name": "step for joint 1 (Root)",
+   "ok": true,
+   "step": "bend",
+   "index": 0
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 2 (Bend 1)",
+   "ok": true,
+   "step": "bend",
+   "index": 1
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 3 (Bend 2)",
+   "ok": true,
+   "step": "bend",
+   "index": 2
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 4 (Bend 3)",
+   "ok": true,
+   "step": "bend",
+   "index": 3
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 5 (Bend 4)",
+   "ok": true,
+   "step": "bend",
+   "index": 4
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 6 (Bend 5)",
+   "ok": true,
+   "step": "bend",
+   "index": 5
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "step for joint 7 (Tip)",
+   "ok": true,
+   "step": "bend",
+   "index": 6
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "after the last joint: Try it",
+   "ok": true,
+   "step": "try"
+  },
+  {
+   "name": "the drag stretches the rig (preview)",
+   "ok": true,
+   "moved_bones": 7,
+   "preview_ms": 0.053
+  },
+  {
+   "name": "release puts it back and the armature was never changed",
+   "ok": true
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "Where does it attach",
+   "ok": true,
+   "step": "attach"
+  },
+  {
+   "name": "button 'next' found (Next)",
+   "ok": true
+  },
+  {
+   "name": "the name step",
+   "ok": true,
+   "step": "name"
+  },
+  {
+   "name": "Save button found",
+   "ok": true
+  },
+  {
+   "name": "the name is typed",
+   "ok": true,
+   "typed": "Insect test",
+   "step": "name"
+  },
+  {
+   "name": "button 'save' found (Save Armature Asset)",
+   "ok": true
+  },
+  {
+   "name": "saved: an armature asset with the answers, Asset Edit Mode on",
+   "ok": true,
+   "saved_name": "Insect test",
+   "pe": true
+  },
+  {
+   "name": "the saved joints are the rig's joints",
+   "ok": true,
+   "joints": [
+    [
+     "root",
+     "DEF-coxa",
+     "head"
+    ],
+    [
+     "bend_1",
+     "DEF-coxa",
+     "tail"
+    ],
+    [
+     "bend_2",
+     "DEF-femur",
+     "tail"
+    ],
+    [
+     "bend_3",
+     "DEF-tibia",
+     "tail"
+    ],
+    [
+     "bend_4",
+     "DEF-tarsus_1",
+     "tail"
+    ],
+    [
+     "bend_5",
+     "DEF-tarsus_2",
+     "tail"
+    ],
+    [
+     "tip",
+     "DEF-claw",
+     "tail"
+    ]
+   ]
+  },
+  {
+   "name": "button 'test' found (Test)",
+   "ok": true
+  },
+  {
+   "name": "Test Drop builds the asset on another model",
+   "ok": true,
+   "armatures": [
+    [
+     "BIPED Light Rig",
+     15
+    ]
+   ],
+   "drop": {
+    "kind": "ok",
+    "guess": "shape",
+    "needs_adjust": true,
+    "reason": ""
+   },
+   "adjust": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.769582748413086
+  }
+ },
+ "preview_ms": 0.053,
+ "attach_before": {
+  "plug": 0,
+  "sockets": {
+   "6": "other"
+  },
+  "accepts": "other"
+ },
+ "contract": {
+  "kind": "chain",
+  "plug": {
+   "joint": "root",
+   "accepts": [
+    "other"
+   ]
+  },
+  "sockets": [
+   [
+    "other",
+    "tip"
+   ]
+  ]
+ },
+ "drop_state": {
+  "kind": "ok",
+  "guess": "shape",
+  "needs_adjust": true,
+  "reason": ""
+ },
+ "drop_opened_adjust": true,
+ "counts": {
+  "rig": "insect",
+  "clicks": 15,
+  "proposals_right": 7,
+  "joints": 7,
+  "changed": 0,
+  "click_list": [
+   "mode button",
+   "Asset Edit Mode",
+   "picture: chain",
+   "Next",
+   "Next",
+   "Next",
+   "Next",
+   "Next",
+   "Next",
+   "Next",
+   "drag a joint",
+   "Next",
+   "Next",
+   "name field",
+   "Save Armature Asset"
+  ]
+ },
+ "elapsed_s": 49.3,
+ "all_ok": true
+}
