@@ -167,8 +167,10 @@ enum class BlocksRefusal : int {
   NotBoxy,
   /** More separate shells than the cut looks at. */
   TooManyShells,
-  /** Less than three parts, or a part of the shape got no bone. */
+  /** Less than three parts. */
   TooFewParts,
+  /** Parts of the shape are too far from all others to hang on them. */
+  Apart,
   /** One surface with few parts: arms or legs are welded flush to the body. */
   Flush,
   /** The parts do not fill their boxes. */

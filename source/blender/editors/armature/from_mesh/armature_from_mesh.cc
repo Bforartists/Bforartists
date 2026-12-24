@@ -53,6 +53,7 @@
 #include <vector>
 
 #include "BLI_bounds.hh"
+#include "BLI_kdtree_new.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
 #include "BLI_math_matrix.hh"
@@ -2536,6 +2537,8 @@ static const char *blocks_refusal_text(const BlocksRefusal refusal)
       return RPT_("too many loose parts");
     case BlocksRefusal::TooFewParts:
       return RPT_("too few blocks were found");
+    case BlocksRefusal::Apart:
+      return RPT_("some parts float too far from the rest");
     case BlocksRefusal::Flush:
       return RPT_("no creases between the blocks");
     case BlocksRefusal::TooRound:
@@ -2569,7 +2572,8 @@ static std::string summary_method_text(const RigResult &rig)
                          rig.method == "BLOB"   ? RPT_("Blob") :
                          rig.method == "SINGLE" ? RPT_("one bone") :
                                                   RPT_("Limbs and Sheets");
-      char line[160];
+      /* Two translated texts in a third: languages with three bytes a letter need the room. */
+      char line[512];
       BLI_snprintf_utf8(line,
                         sizeof(line),
                         RPT_("Shape: %s - no Blocks, %s"),
@@ -3417,6 +3421,24 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
           for (const int k : orphans.index_range()) {
             w.bone[orphans[k]][0] = deform_ids[nearest[k]];
           }
+        }
+      }
+      else if (rig.method == "BLOCKS" && !rig.vertex_bone.is_empty()) {
+        /* BFA - Blocks (#7373): a modifier made another vertex count (half a figure and a Mirror
+         * modifier, a Bevel). Every original vertex takes the bone of the evaluated vertex nearest
+         * to it; the nearest bone alone gave the chin to the chest. */
+        const KDTree<float3> tree(gathered.positions.as_span().take_front(rig.vertex_bone.size()));
+        const Array<float3> world = world_vertices(*body);
+        w.bone = Array<int4>(world.size(), int4(-1));
+        w.weight = Array<float4>(world.size(), float4(0.0f));
+        for (const int i : world.index_range()) {
+          const int v = tree.find_nearest(gathered.frame.point_to_frame(world[i]));
+          int b = rig.vertex_bone[v];
+          if ((b < 0 || rig.bones[b].no_deform) && !capsules.is_empty()) {
+            b = deform_ids[nearest_bones(world.as_span().slice(i, 1), capsules)[0]];
+          }
+          w.bone[i][0] = b;
+          w.weight[i][0] = 1.0f;
         }
       }
       else {

@@ -25,6 +25,7 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdio>
 #include <limits>
@@ -62,6 +63,10 @@ constexpr float MIDDLE_BAND = 0.25f;
  * its contact it gets no bone. Parts that stand on the ground (this share above it) stay. */
 constexpr float TINY_VOLUME = 0.03f;
 constexpr float TINY_REACH = 0.08f;
+/* Own values: a block modeled on its own below this share of the volume has no bone either way,
+ * unless it is this long (a thin tail). */
+constexpr float CRUMB_VOLUME = 0.004f;
+constexpr float LONG_PART = 0.12f;
 constexpr float GROUND = 0.04f;
 /** Parts that nothing touches hang on the nearest part at most this many voxels away. */
 constexpr int GAP_VOXELS = 7;
@@ -87,15 +92,28 @@ constexpr float LEVEL_Z = 0.7f;
 constexpr float LIMB_REACH = 1.0f;
 constexpr float HAT_FLAT = 0.6f;
 constexpr float PACK_FLAT = 0.75f;
+/** A plate between body and arm, thinner than this many of its second sides on the way out, only
+ * holds the arm (not from the study). */
+constexpr float HOLDER_FLAT = 0.6f;
 /** A block at the end of an arm, this much shorter than the block above it and not longer than
  * this many of its own second sides, is a hand (not from the study). */
 constexpr float HAND_LENGTH = 0.6f;
 constexpr float HAND_STUBBY = 1.8f;
+/** The block of a vertex is looked up this many voxels away from it on every face around it. */
+constexpr float PROBE_STEP = 2.0f;
+/* What is a figure (own values, see #Builder::is_figure): a box this thin (third side over second)
+ * is a plate; a wheel is this thin (width over height) and as long as it is high within this. */
+constexpr float PLATE = 0.3f;
+constexpr float WHEEL_FLAT = 0.7f;
+constexpr float WHEEL_ROUND = 0.15f;
 /* The gate: parts fill their boxes to FILL_FULL, or FILL_ROUNDED for a clear biped whose parts
  * are not sticks (median length below STICK widths). */
 constexpr float FILL_FULL = 0.85f;
 constexpr float FILL_ROUNDED = 0.75f;
 constexpr float STICK = 4.0f;
+/* A clear biped with longer limbs needs this much (own value: turned limbs of normal length
+ * measure 0.849, the study's rule asked for 0.85). */
+constexpr float FILL_STICKS = 0.80f;
 constexpr float LOST = 0.05f;
 constexpr int MIN_PARTS = 3;
 constexpr int MIN_PARTS_ONE_SHELL = 5;
@@ -360,6 +378,24 @@ class Builder {
     return out;
   }
 
+  /** A part without a bone may be all that holds a limb (the thin stub between body and arm): its
+   * contacts go to the largest of its neighbors. */
+  void bridge(const int i)
+  {
+    const Vector<int> near = neighbours(i);
+    int hub = -1;
+    for (const int j : near) {
+      if (hub < 0 || vol(j) > vol(hub)) {
+        hub = j;
+      }
+    }
+    for (const int j : near) {
+      if (j != hub && !contact(hub, j)) {
+        contacts.emplace(std::pair(std::min(hub, j), std::max(hub, j)), *contact(i, j));
+      }
+    }
+  }
+
   /** Eyes and buttons get no bone. */
   void drop_tiny()
   {
@@ -374,8 +410,19 @@ class Builder {
       return vol(a) < vol(b);
     });
     for (const int i : by_volume) {
+      /* A crumb modeled on its own (a whisker, a grip) is carried, only a thin tail stays. */
+      const bool long_part = box(i).extent[0] >= LONG_PART * diag;
+      if (vol(i) < CRUMB_VOLUME * total && !(centre[i] && long_part)) {
+        kept[i] = false;
+        bridge(i);
+        continue;
+      }
       const Vector<int> near = neighbours(i);
       if (vol(i) >= TINY_VOLUME * total || near.size() > 1) {
+        continue;
+      }
+      /* A thin arm a hair beside the body touches nothing yet, #join_gaps hangs it on. */
+      if (near.is_empty() && long_part) {
         continue;
       }
       if (!near.is_empty()) {
@@ -406,6 +453,9 @@ class Builder {
         changed = false;
         for (const auto &item : contacts) {
           const int a = item.first.first, b = item.first.second;
+          if (!kept[a] || !kept[b]) {
+            continue; /* a part without a bone holds nothing */
+          }
           const int g = std::min(group[a], group[b]);
           changed |= group[a] != g || group[b] != g;
           group[a] = group[b] = g;
@@ -480,11 +530,14 @@ class Builder {
 
   /* -------------------------------------------------------------------- */
 
-  /** Hang every part on the neighbor with the largest contact: middle parts first. */
-  void grow_tree()
+  /** Hang every part on the neighbor with the largest contact: middle parts first. \a restart
+   * false: go on from the parts that have a place. */
+  void grow_tree(const bool restart = true)
   {
-    parent = Vector<int>(n, -2);
-    parent[root] = -1;
+    if (restart) {
+      parent = Vector<int>(n, -2);
+      parent[root] = -1;
+    }
     for (const bool middle_only : {true, false}) {
       while (true) {
         std::array<double, 3> best{-1.0, 0.0, 0.0};
@@ -521,6 +574,46 @@ class Builder {
         break;
       }
     }
+    if (sym && hang_between_sides()) {
+      grow_tree(false);
+    }
+  }
+
+  /**
+   * A middle part that only side parts hold (the back of a chair between its posts, the load of a
+   * truck on its wheels) hangs on the middle part those come from. Own rule: the study lost such
+   * parts, and the whole mesh with them. True when a part got its place.
+   */
+  bool hang_between_sides()
+  {
+    for (const int j : IndexRange(n)) {
+      if (parent[j] != -2 || !kept[j] || !centre[j]) {
+        continue;
+      }
+      for (const int i : IndexRange(n)) {
+        const Contact *c = parent[i] >= 0 && !centre[i] ? contact(i, j) : nullptr;
+        if (c == nullptr) {
+          continue;
+        }
+        int middle = i;
+        while (parent[middle] >= 0 && !centre[middle]) {
+          middle = parent[middle];
+        }
+        if (!centre[middle]) {
+          continue;
+        }
+        Contact held;
+        held.points = c->points;
+        for (const float3 &p : c->points) {
+          held.points.append(float3(2.0f * x0 - p.x, p.y, p.z));
+        }
+        contacts.insert_or_assign(std::pair(std::min(middle, j), std::max(middle, j)),
+                                  std::move(held));
+        parent[j] = middle;
+        return true;
+      }
+    }
+    return false;
   }
 
   Vector<int> children(const int i) const
@@ -765,6 +858,62 @@ class Builder {
     }
   }
 
+  /** The box of a part is a plate: the back of a chair, a shelf. */
+  bool is_plate(const int i) const
+  {
+    return box(i).extent[2] < PLATE * box(i).extent[1];
+  }
+
+  /**
+   * Is the shape a figure, whose parts are called spine, head, arm and leg? The cut takes tables,
+   * cars and lamps too; their bones get plain names, no elbows and no knees. Own rule: the study
+   * looked at figures only.
+   */
+  bool is_figure() const
+  {
+    if (!sym) {
+      return false;
+    }
+    int head = -1;
+    for (const int i : spine_line) {
+      head = !folded[i] && line[i] == Line::Head ? i : head;
+    }
+    const bool good_head = head >= 0 && !is_plate(head);
+    bool arms = false, all_wheels = leg_pairs > 0;
+    float legs_from = std::numeric_limits<float>::max(), legs_to = -legs_from;
+    for (const int i : order) {
+      if (i == root || folded[i] || centre[i] || !centre[parent[i]]) {
+        continue;
+      }
+      if (!ground(i)) {
+        arms = true;
+        continue;
+      }
+      /* A wheel: as long as it is high and thin from left to right. */
+      const float across = extent_along(i, float3(1, 0, 0));
+      const float deep = extent_along(i, float3(0, 1, 0));
+      const float high = extent_along(i, float3(0, 0, 1));
+      all_wheels = all_wheels && children(i).is_empty() && across < WHEEL_FLAT * high &&
+                   std::abs(deep - high) < WHEEL_ROUND * high;
+      legs_from = std::min(legs_from, box(i).centre.y);
+      legs_to = std::max(legs_to, box(i).centre.y);
+    }
+    if (all_wheels) {
+      return false;
+    }
+    if (leg_pairs == 1) {
+      return arms || good_head;
+    }
+    if (!good_head) {
+      return false;
+    }
+    if (arms) {
+      return true; /* a bust, a centaur */
+    }
+    /* An animal has its head before its front legs; the cabin of a car sits between the wheels. */
+    return leg_pairs >= 2 && (box(head).centre.y < legs_from || box(head).centre.y > legs_to);
+  }
+
   /* -------------------------------------------------------------------- */
 
   /** An axis a bone of the part may follow: a middle bone lies in the mirror plane, never across
@@ -809,6 +958,20 @@ class Builder {
                          axis_along(i, away);
     r_length = b.extent[pick];
     return b.axis[pick] * (math::dot(b.axis[pick], away) >= 0.0f ? 1.0f : -1.0f);
+  }
+
+  /** The block at the end of a limb called \a base is a hand or a foot. */
+  bool ends_limb(const int i, const std::string &base, const float3 &front) const
+  {
+    const int P = parent[i];
+    if (!children(i).is_empty()) {
+      return false;
+    }
+    if (base == "leg") {
+      return extent_along(i, float3(0, 0, 1)) < extent_along(i, front);
+    }
+    return base == "arm" && box(i).extent[0] < HAND_STUBBY * box(i).extent[1] &&
+           box(i).extent[0] < HAND_LENGTH * box(P).extent[0];
   }
 
   /** Where an edge loop runs around the limb near its middle, else the middle. */
@@ -867,7 +1030,7 @@ class Builder {
   {
     bones_of.resize(n);
     Vector<int> chain_of(n, -1);
-    Vector<bool> shoulder(n, false);
+    Vector<bool> shoulder(n, false), holder(n, false);
     Vector<float3> block_centre(n, float3(0.0f));
     Vector<int> segments(n, 0);
 
@@ -909,8 +1072,9 @@ class Builder {
 
     const bool medium = detail >= HAND_DEPTH_MEDIUM_FROM;
     const bool high = detail >= HAND_DEPTH_HIGH_FROM;
-    const bool biped = sym && leg_pairs == 1;
-    int spine_count = 0, main_count = 0, snout_count = 0, tail_branches = 0;
+    const bool figure = is_figure();
+    const bool biped = figure && leg_pairs == 1;
+    int spine_count = 0, snout_count = 0, tail_branches = 0;
     Vector<int> tail_branch(n, -1), tail_count;
     int snouts = 0;
     for (const int i : spine_line) {
@@ -944,8 +1108,8 @@ class Builder {
         if (sym) {
           d.head.x = d.tail.x = x0;
         }
-        d.base = sym ? "spine" : "main";
-        d.segment = sym ? ++spine_count : ++main_count;
+        d.base = figure ? "spine" : "main";
+        d.segment = ++spine_count;
         d.part = i;
         d.radius = 0.5f * w_root;
         bones_of[i].append(drafts.size());
@@ -1006,13 +1170,14 @@ class Builder {
       d.tail = q;
       d.part = i;
       d.radius = 0.5f * w;
-      d.parent = bones_of[P].last();
+      d.parent = bones_of[holder[P] ? parent[P] : P].last();
 
       if (centre[i]) {
         d.head.x = d.tail.x = x0;
-        switch (line[i]) {
+        /* Without a figure all of the middle line is "main" and what branches off it "part". */
+        switch (figure || line[i] == Line::None ? line[i] : Line::Spine) {
           case Line::Spine:
-            d.base = "spine";
+            d.base = figure ? "spine" : "main";
             d.segment = ++spine_count;
             break;
           case Line::Neck:
@@ -1026,7 +1191,7 @@ class Builder {
             d.segment = snouts > 1 ? ++snout_count : 0;
             break;
           case Line::None:
-            d.base = "tail";
+            d.base = figure ? "tail" : "part";
             if (tail_branch[P] >= 0) {
               tail_branch[i] = tail_branch[P];
             }
@@ -1045,18 +1210,18 @@ class Builder {
         continue;
       }
 
-      std::string base = sym ? (ground(i) ? "leg" : "arm") : "limb";
+      std::string base = figure ? (ground(i) ? "leg" : "arm") : "limb";
       int z = P;
       while (parent[z] >= 0 && !centre[z]) {
         z = parent[z];
       }
       /* An ear stays up at the head: a thin arm that touches the head block hangs far below it. */
-      if (sym && centre[z] && (line[z] == Line::Head || line[z] == Line::Snout) &&
+      if (figure && centre[z] && (line[z] == Line::Head || line[z] == Line::Snout) &&
           box(i).centre.z > box(z).centre.z - 0.5f * extent_along(z, float3(0, 0, 1)))
       {
         base = "ear";
       }
-      else if (sym && parent[P] >= 0 && centre[z] && line[z] == Line::None && z != root) {
+      else if (figure && parent[P] >= 0 && centre[z] && line[z] == Line::None && z != root) {
         base = "limb";
       }
       const Vector<int> kids = children(i);
@@ -1069,7 +1234,16 @@ class Builder {
       for (const int j : kids) {
         big_kid |= box(j).extent[0] > 1.4f * box(i).extent[0];
       }
-      if (sym && centre[P] && !ground(i) && big_kid && box(i).extent[0] < 1.8f * box(i).extent[2])
+      /* A thin plate between the body and the arm only holds the arm on: no bone (it would take
+       * the place of the upper arm), the block with the largest contact carries it. Own rule. */
+      if (centre[P] && big_kid && kids.size() == 1 &&
+          extent_along(i, math::normalize(away_from_parent(i))) < HOLDER_FLAT * box(i).extent[1])
+      {
+        holder[i] = true;
+        continue;
+      }
+      if (figure && centre[P] && !ground(i) && big_kid &&
+          box(i).extent[0] < 1.8f * box(i).extent[2])
       {
         shoulder[i] = true;
         block_centre[i] = cen;
@@ -1080,7 +1254,7 @@ class Builder {
         drafts.append(std::move(d));
         continue;
       }
-      if (shoulder[P]) {
+      if (shoulder[P] || holder[P]) {
         depth--;
       }
       bool long_kid = false;
@@ -1091,7 +1265,8 @@ class Builder {
         }
       }
       for (const int j : kids) {
-        long_kid |= box(j).extent[0] > 0.5f * L;
+        /* The forearm or shin is a block of its own; a hand or a shoe is not. */
+        long_kid |= box(j).extent[0] > 0.5f * L && !ends_limb(j, base, front);
       }
       /* The chain: it continues from a side part into its heaviest child. */
       const bool continues = !centre[P] && !shoulder[P] && heaviest == i && chain_of[P] >= 0;
@@ -1107,25 +1282,16 @@ class Builder {
       d.base = chain.base;
       d.chain = chain_of[i];
 
-      /* A hand or a foot: the block at the end of a limb. */
-      if (sym && continues && kids.is_empty()) {
-        const bool foot = chain.base == "leg" &&
-                          extent_along(i, float3(0, 0, 1)) < extent_along(i, front);
-        const bool hand = chain.base == "arm" &&
-                          box(i).extent[0] < HAND_STUBBY * box(i).extent[1] &&
-                          box(i).extent[0] < HAND_LENGTH * box(P).extent[0];
-        if (foot || hand) {
-          d.base = foot ? "foot" : "hand";
-          d.chain = chain_of[i];
-          d.segment = 0;
-          bones_of[i].append(drafts.size());
-          drafts.append(std::move(d));
-          continue;
-        }
+      if (continues && ends_limb(i, chain.base, front)) {
+        d.base = chain.base == "leg" ? "foot" : "hand";
+        d.segment = 0;
+        bones_of[i].append(drafts.size());
+        drafts.append(std::move(d));
+        continue;
       }
       const int segments_here = 1 + depth + (long_kid ? 1 : 0);
       const bool may_bend = (biped && medium && (chain.base == "leg" || chain.base == "arm")) ||
-                            (sym && leg_pairs >= 2 && high && chain.base == "leg");
+                            (figure && leg_pairs >= 2 && high && chain.base == "leg");
       if (may_bend && segments_here == 1 && length > SPLIT_WIDTHS * w) {
         const float at = seam(p, a, length, w);
         float3 m = p + a * at;
@@ -1232,35 +1398,22 @@ Vector<int> vertex_bones(const TriMeshRef &mesh,
     volume[rig.cut.shell_of_tri[f]] += double(
         math::dot(mesh.positions[t[0]], math::cross(mesh.positions[t[1]], mesh.positions[t[2]])));
   }
-  Vector<Vector<std::pair<int, float>>> parts_of_vertex(mesh.positions.size());
-  for (const int f : mesh.tris.index_range()) {
-    const int3 &t = mesh.tris[f];
-    const float3 cross = math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
-                                     mesh.positions[t[2]] - mesh.positions[t[0]]);
-    const float len = math::length(cross);
-    if (len <= 1e-14f) {
-      continue;
-    }
-    const int shell = rig.cut.shell_of_tri[f];
-    const float3 inward = cross / len * (volume[shell] > 0.0 ? -1.0f : 1.0f);
-    const float3 point = (mesh.positions[t[0]] + mesh.positions[t[1]] + mesh.positions[t[2]]) /
-                             3.0f +
-                         inward * (1.2f * float(grid.h));
+  /* The part at a point just under the surface: the own shell first, then any part, in growing
+   * distance. -1 when nothing is near. */
+  auto part_at = [&](const float3 &point, const int shell) {
     const int3 at = grid.cell_at(point);
-    int found = -1;
-    /* The own shell first, then any part, in growing distance. */
     for (const bool own : {true, false}) {
-      for (int radius = 0; radius <= 3 && found < 0; radius++) {
-        float best = 1e30f;
+      for (int radius = 0; radius <= 3; radius++) {
+        int found = -1;
+        int best = std::numeric_limits<int>::max();
         for (int x = -radius; x <= radius; x++) {
           for (int y = -radius; y <= radius; y++) {
             for (int z = -radius; z <= radius; z++) {
               const int3 c = at + int3(x, y, z);
-              if (std::max({std::abs(x), std::abs(y), std::abs(z)}) != radius || !grid.has(c)) {
-                continue;
-              }
-              const float d = float(x * x + y * y + z * z);
-              if (d >= best) {
+              const int d = x * x + y * y + z * z;
+              if (std::max({std::abs(x), std::abs(y), std::abs(z)}) != radius || !grid.has(c) ||
+                  d >= best)
+              {
                 continue;
               }
               for (const int i : IndexRange(rig.n)) {
@@ -1273,15 +1426,39 @@ Vector<int> vertex_bones(const TriMeshRef &mesh,
             }
           }
         }
-      }
-      if (found >= 0) {
-        break;
+        if (found >= 0) {
+          return found;
+        }
       }
     }
-    if (found < 0) {
+    return -1;
+  };
+  Vector<Vector<std::pair<int, float>>> parts_of_vertex(mesh.positions.size());
+  for (const int f : mesh.tris.index_range()) {
+    const int3 &t = mesh.tris[f];
+    const float3 cross = math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                     mesh.positions[t[2]] - mesh.positions[t[0]]);
+    const float len = math::length(cross);
+    if (len <= 1e-14f) {
       continue;
     }
+    const int shell = rig.cut.shell_of_tri[f];
+    const float h = float(grid.h);
+    const float3 inward = cross / len * (volume[shell] > 0.0 ? -1.0f : 1.0f) * (1.2f * h);
+    const float3 middle = (mesh.positions[t[0]] + mesh.positions[t[1]] + mesh.positions[t[2]]) /
+                          3.0f;
     for (int k = 0; k < 3; k++) {
+      /* Asked close to the corner, not at the middle of the face: one flat face can run over
+       * several blocks (the front of a body and its legs) and its middle says nothing about the
+       * sole of the foot. */
+      const float3 corner = mesh.positions[t[k]];
+      const float reach = math::distance(corner, middle);
+      const float3 near = math::interpolate(
+          corner, middle, std::min(1.0f, PROBE_STEP * h / std::max(reach, 1e-12f)));
+      const int found = part_at(near + inward, shell);
+      if (found < 0) {
+        continue;
+      }
       Vector<std::pair<int, float>> &list = parts_of_vertex[t[k]];
       bool known = false;
       for (std::pair<int, float> &item : list) {
@@ -1457,7 +1634,7 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
     placed += in_tree ? rig.vol(i) : 0.0f;
   }
   if (1.0f - placed / std::max(total, 1e-30f) > LOST) {
-    return refuse(BlocksRefusal::TooFewParts);
+    return refuse(BlocksRefusal::Apart);
   }
   if (cut.shells == 1 && cut.parts.size() < MIN_PARTS_ONE_SHELL) {
     return refuse(BlocksRefusal::Flush);
@@ -1496,9 +1673,8 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
       arms |= d.base.rfind("arm", 0) == 0;
       head |= d.base == "head";
     }
-    if (!(cut.fill >= FILL_ROUNDED && rig.sym && rig.leg_pairs == 1 && arms && head &&
-          stick[stick.size() / 2] < STICK))
-    {
+    const float least = stick[stick.size() / 2] < STICK ? FILL_ROUNDED : FILL_STICKS;
+    if (!(cut.fill >= least && rig.sym && rig.leg_pairs == 1 && arms && head)) {
       return refuse(BlocksRefusal::TooRound);
     }
   }
@@ -1616,6 +1792,28 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
         bones_of[i] = bones_of[best];
         depth[i] = depth[best];
         changed = true;
+      }
+    }
+  }
+  /* A small part that touches nothing (a floating eye) follows the nearest block as a whole. */
+  const Vector<Vector<int>> with_contact = bones_of;
+  for (const int i : IndexRange(rig.n)) {
+    float best = std::numeric_limits<float>::max();
+    for (const int j : IndexRange(rig.n)) {
+      if (!with_contact[i].is_empty() || with_contact[j].is_empty()) {
+        continue;
+      }
+      const OrientedBox &box = rig.box(j);
+      float3 outside;
+      for (int k = 0; k < 3; k++) {
+        outside[k] = std::max(0.0f,
+                              std::abs(math::dot(rig.box(i).centre - box.centre, box.axis[k])) -
+                                  0.5f * box.extent[k]);
+      }
+      if (math::length(outside) < best) {
+        best = math::length(outside);
+        bones_of[i] = with_contact[j];
+        depth[i] = depth[j];
       }
     }
   }
