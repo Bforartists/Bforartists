@@ -73,7 +73,8 @@ constexpr float CLEANER = 0.85f;
 constexpr float TRIMMED = 0.93f; /* The same for a stub cut off an arm that has a hand. */
 /** A flat plate that is cut off is at least this many voxels thick. */
 constexpr float PLATE_VOXELS = 0.6f;
-/** A triangle flatter than this many voxels is a sliver (own value): its normal is noise. */
+/** A triangle flatter than this share of a voxel, or of its longest edge when that is shorter, is
+ * a sliver (own value): its normal is noise. */
 constexpr float SLIVER = 0.05f;
 /** Planes with normals this alike (cosine, 10 degrees) and ... */
 constexpr float SAME_PLANE_COS = 0.985f;
@@ -412,7 +413,9 @@ void repair_slivers(const TriMeshRef &mesh,
     const float length = math::distance(mesh.positions[e.z], mesh.positions[e.w]);
     for (const auto &[f, other] : {std::pair(e.x, e.y), std::pair(e.y, e.x)}) {
       const float longest = longest_edge(f);
-      if (2.0f * faces[f].area < SLIVER * h * longest && length >= 0.999f * longest) {
+      if (2.0f * faces[f].area < SLIVER * std::min(h, longest) * longest &&
+          length >= 0.999f * longest)
+      {
         across.add(f, other);
       }
     }
@@ -433,7 +436,12 @@ void repair_slivers(const TriMeshRef &mesh,
   }
 }
 
-/** The inward edges of a shell as samples along them. */
+/**
+ * The inward edges of a shell as samples along them, one for every voxel of length. In a dense
+ * mesh (a subdivided or remeshed figure) every edge is shorter than a voxel: such edges count when
+ * they run on in one crease (own rule: the study skipped them, and dense blocks fell back to
+ * Auto).
+ */
 Vector<EdgeSample> inward_edges(const TriMeshRef &mesh,
                                 const Grid &grid,
                                 Span<int> tris,
@@ -456,36 +464,89 @@ Vector<EdgeSample> inward_edges(const TriMeshRef &mesh,
   };
   const float limit = std::cos(CONCAVE_DEGREES * float(M_PI) / 180.0f);
   Vector<EdgeSample> out;
-  for (const int4 &e : edges) {
-    const int f[2] = {e.x, e.y};
-    const float3 n[2] = {faces[e.x].normal * side, faces[e.y].normal * side};
-    if (faces[e.x].area <= 0.0f || faces[e.y].area <= 0.0f || math::dot(n[0], n[1]) >= limit ||
-        math::dot(centroid(e.y) - centroid(e.x), n[0]) <= 0.0f)
-    {
-      continue;
-    }
+  /* \a at: positions along the edge, 0 to 1. */
+  auto add_samples = [&](const int4 &e, Span<float> at) {
     const float3 a = mesh.positions[e.z], b = mesh.positions[e.w];
-    const float length = math::distance(a, b);
-    if (length <= 0.5f * h) {
-      continue;
-    }
-    const float3 d = (b - a) / length;
-    const int count = std::max(1, int(length / h));
-    const float3 first = a + (b - a) * (0.5f / float(count));
-    float3 in[2];
+    const float3 d = math::normalize(b - a);
+    const int f[2] = {e.x, e.y};
+    const float3 first = a + (b - a) * at[0];
+    float3 n[2], in[2];
     for (int k = 0; k < 2; k++) {
+      n[k] = faces[f[k]].normal * side;
       float3 r = math::cross(n[k], d);
       r *= math::dot(r, centroid(f[k]) - first) < 0.0f ? -1.0f : 1.0f;
       in[k] = (r - n[k]) * (1.5f * h);
     }
-    for (int i = 0; i < count; i++) {
-      const float3 p = a + (b - a) * ((float(i) + 0.5f) / float(count));
+    for (const float t : at) {
+      const float3 p = a + (b - a) * t;
       out.append({p,
                   {n[0], n[1]},
                   {grid.index(grid.cell_at(p + in[0])), grid.index(grid.cell_at(p + in[1]))}});
-      if (out.size() > MAX_EDGE_SAMPLES) {
-        return out;
+    }
+  };
+  Vector<int> short_edges;
+  for (const int i : edges.index_range()) {
+    const int4 &e = edges[i];
+    const float3 n = faces[e.x].normal * side;
+    if (faces[e.x].area <= 0.0f || faces[e.y].area <= 0.0f ||
+        math::dot(faces[e.x].normal, faces[e.y].normal) >= limit ||
+        math::dot(centroid(e.y) - centroid(e.x), n) <= 0.0f)
+    {
+      continue;
+    }
+    const float length = math::distance(mesh.positions[e.z], mesh.positions[e.w]);
+    if (length <= 0.5f * h) {
+      if (length > 0.0f) {
+        short_edges.append(i);
       }
+      continue;
+    }
+    const int count = std::max(1, int(length / h));
+    Vector<float> at;
+    for (int k = 0; k < count; k++) {
+      at.append((float(k) + 0.5f) / float(count));
+    }
+    add_samples(e, at);
+    if (out.size() > MAX_EDGE_SAMPLES) {
+      return out;
+    }
+  }
+  /* Creases of short edges: joined where they share a vertex and bend between the same faces. */
+  Map<int, Vector<int>> at_vertex;
+  for (const int k : short_edges.index_range()) {
+    const int4 &e = edges[short_edges[k]];
+    at_vertex.lookup_or_add(e.z, {}).append(k);
+    at_vertex.lookup_or_add(e.w, {}).append(k);
+  }
+  auto same_faces = [&](const int4 &p, const int4 &q) {
+    auto alike = [&](const int x, const int y) {
+      return math::dot(faces[x].normal, faces[y].normal) > SAME_PLANE_COS;
+    };
+    return (alike(p.x, q.x) && alike(p.y, q.y)) || (alike(p.x, q.y) && alike(p.y, q.x));
+  };
+  DisjointSet<int> crease(short_edges.size());
+  for (const Vector<int> &around : at_vertex.values()) {
+    for (const int i : around.index_range()) {
+      for (const int j : around.index_range().drop_front(i + 1)) {
+        if (same_faces(edges[short_edges[around[i]]], edges[short_edges[around[j]]])) {
+          crease.join(around[i], around[j]);
+        }
+      }
+    }
+  }
+  /* The length since the last sample of the crease; the first one comes after half a voxel. */
+  Array<float> since(short_edges.size(), 0.5f * h);
+  for (const int k : short_edges.index_range()) {
+    const int4 &e = edges[short_edges[k]];
+    float &run = since[crease.find_root(k)];
+    run += math::distance(mesh.positions[e.z], mesh.positions[e.w]);
+    if (run < h) {
+      continue;
+    }
+    run -= h;
+    add_samples(e, {0.5f});
+    if (out.size() > MAX_EDGE_SAMPLES) {
+      return out;
     }
   }
   return out;
