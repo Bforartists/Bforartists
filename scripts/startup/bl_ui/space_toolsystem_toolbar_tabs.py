@@ -512,7 +512,7 @@ class VIEW3D_PT_utility_tab_armature(ToolsystemPanel):
                           poll=context.mode == 'OBJECT'),
             # Remove works on rigs in Object Mode only (the entry is not drawn in Edit Mode).
             # BFA - one Remove for the rigs of both tools (#7381).
-            OperatorEntry("object.armature_from_mesh_remove", text="Remove Rig", icon='REMOVE',
+            OperatorEntry("object.armature_from_mesh_remove", text="Remove Generated", icon='REMOVE',
                           poll=context.mode == 'OBJECT'),
         )
 
