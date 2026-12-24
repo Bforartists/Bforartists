@@ -557,8 +557,7 @@ static void find_targets(bContext *C, Vector<Object *> &r_rigs, Vector<Object *>
 
 Object *remove_context_object(const bContext *C)
 {
-  return static_cast<Object *>(
-      CTX_data_pointer_get_type(C, "bfa_remove_rig_of", RNA_Object).data);
+  return static_cast<Object *>(CTX_data_pointer_get_type(C, "bfa_remove_rig_of", RNA_Object).data);
 }
 
 bool can_remove(bContext *C)

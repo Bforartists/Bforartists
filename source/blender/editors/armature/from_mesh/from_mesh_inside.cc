@@ -182,7 +182,8 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
   auto mirror = [&](const float3 &q) { return float3(2.0f * ctx.x0 - q.x, q.y, q.z); };
   const bool on_plane = ctx.symmetric && std::abs(p.x - ctx.x0) <= TWIN_BONE_FLOOR * ctx.diagonal;
   auto good = [&](const float3 &q) {
-    return blob_inside(ctx, bvh, q) && (!ctx.symmetric || on_plane || blob_inside(ctx, bvh, mirror(q)));
+    return blob_inside(ctx, bvh, q) &&
+           (!ctx.symmetric || on_plane || blob_inside(ctx, bvh, mirror(q)));
   };
   BlobJoint out;
   out.target = p;
@@ -206,8 +207,8 @@ static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, cons
       }
     }
   }
-  /* On the plane only rays in the plane help, every 15 degrees, and the middles of the outlines the
-   * plane cuts. */
+  /* On the plane only rays in the plane help, every 15 degrees, and the middles of the outlines
+   * the plane cuts. */
   if (on_plane) {
     for (int i = 0; i < 24; i++) {
       const float angle = float(i) * float(M_PI) / 12.0f;
@@ -381,7 +382,8 @@ void keep_blob_bones_inside(const PartsContext &ctx,
     empty |= ctx.symmetric && side &&
              std::max(std::abs(b.head.x - ctx.x0), std::abs(b.tail.x - ctx.x0)) <=
                  SYMMETRY_PLANE_BAND * ctx.diagonal;
-    /* The same measure as #symmetry_violations: a rig with a doubled bone would lose its mirror. */
+    /* The same measure as #symmetry_violations: a rig with a doubled bone would lose its mirror.
+     */
     for (const auto &[head, tail] : kept) {
       const float limit = std::max(
           TWIN_BONE_FLOOR * ctx.diagonal,
@@ -422,8 +424,8 @@ void keep_blob_bones_inside(const PartsContext &ctx,
       parent = bones[parent].parent;
     }
     b.parent = parent >= 0 ? new_of[parent] : -1;
-    b.connect &= b.parent >= 0 && math::distance(b.head, out[b.parent].tail) <=
-                                      BLOB_EMPTY * ctx.diagonal;
+    b.connect &= b.parent >= 0 &&
+                 math::distance(b.head, out[b.parent].tail) <= BLOB_EMPTY * ctx.diagonal;
     new_of[i] = out.size();
     out.append(std::move(b));
   }

@@ -754,7 +754,8 @@ void build_foot(const FootFit &fit,
   }
   const int count = fit.toes.size();
   /* Medium and High: per toe two bones, each toe from its own joint along its own axis. BFA -
-   * polish round 13 (#7373): the toe count and bones are right from Medium on, like the fingers. */
+   * polish round 13 (#7373): the toe count and bones are right from Medium on, like the fingers.
+   */
   for (const int i : fit.toes.index_range()) {
     const ToeFit &t = fit.toes[i];
     if (i == 0) {

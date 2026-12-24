@@ -11,8 +11,9 @@
  *
  * Invariants and limits:
  * - Never divided: the root, the bones of recognized parts (hands, feet, fingers, toes, jaw,
- *   clavicles, head, neck), and every bone of an arm or leg that ends in a hand or foot (those have
- *   their elbow or knee rule). Rigid pieces and Blocks have their own analysis and do not get here.
+ *   clavicles, head, neck), and every bone of an arm or leg that ends in a hand or foot (those
+ * have their elbow or knee rule). Rigid pieces and Blocks have their own analysis and do not get
+ * here.
  * - A new joint goes to the middle of the cross section of the mesh at that place when this is
  *   close by, else it stays on the straight bone.
  * - In a symmetric rig the .R bones get the mirror image of the .L joints.
@@ -39,16 +40,16 @@ constexpr float LONG_BONE_MEDIAN = 2.2f;
  * rig is 0.19 of the diagonal in the median case and 0.24 at three quarters, a shin about 0.18. */
 constexpr float LONG_BONE_SIZE = 0.2f;
 /* ... and, in a chain of three bones or more, longer than this many median bones of its chain:
- * equally long bones are a chain that is divided already (a digitigrade leg of five bones over tiny
- * toes would become ten). */
+ * equally long bones are a chain that is divided already (a digitigrade leg of five bones over
+ * tiny toes would become ten). */
 constexpr float LONG_BONE_CHAIN = 1.3f;
 /** No bone is divided into more than this many. */
 constexpr int LONG_BONE_MAX_PARTS = 4;
 /** A new joint leaves the straight line by at most this share of the diagonal (farther away the
  * cross section belongs to another part of the shape). */
 constexpr float CENTRE_MOVE_MAX = 0.05f;
-/** A joint this close to the surface counts as inside (an open sheet has no inside), as in the Blob
- * pass. */
+/** A joint this close to the surface counts as inside (an open sheet has no inside), as in the
+ * Blob pass. */
 constexpr float ON_SURFACE = 0.002f;
 
 /** A bone name taken apart: `limb.A.003.L` is base `limb.A`, number 3, side `L`. */
@@ -63,15 +64,16 @@ static NameParts name_parts(const std::string &name)
   NameParts out;
   out.base = name;
   const int64_t size = out.base.size();
-  if (size > 2 && out.base[size - 2] == '.' && (out.base.back() == 'L' || out.base.back() == 'R')) {
+  if (size > 2 && out.base[size - 2] == '.' && (out.base.back() == 'L' || out.base.back() == 'R'))
+  {
     out.side = out.base.back();
     out.base.resize(size - 2);
   }
   const size_t dot = out.base.rfind('.');
   if (dot != std::string::npos && out.base.size() - dot == 4 &&
-      std::all_of(out.base.begin() + dot + 1, out.base.end(), [](const char c) {
-        return c >= '0' && c <= '9';
-      }))
+      std::all_of(out.base.begin() + dot + 1,
+                  out.base.end(),
+                  [](const char c) { return c >= '0' && c <= '9'; }))
   {
     out.number = std::stoi(out.base.substr(dot + 1));
     out.base.resize(dot);
@@ -207,8 +209,7 @@ void split_long_bones(const PartsContext &ctx,
   for (const int i : bones.index_range()) {
     const BoneSpec &b = bones[i];
     const std::string name = without_piece_prefix(names[i].base);
-    if (b.no_deform || names[i].number == 0 || limbs.contains(key_of(i)) ||
-        is_finger_name(name) ||
+    if (b.no_deform || names[i].number == 0 || limbs.contains(key_of(i)) || is_finger_name(name) ||
         starts_with_any(name, {"hand", "foot", "jaw", "shoulder", "head", "neck", "arm", "leg"}) ||
         math::distance(b.head, b.tail) <= limit || !stands_out(i))
     {
@@ -281,9 +282,9 @@ void split_long_bones(const PartsContext &ctx,
       }
       if (k + 1 < parts[i]) {
         b.tail = points[i][k];
-        b.joint_tail =
-            joints.emplace(std::array<int, 4>{-1, 4, new_joint++, 0}, int(joints.size()))
-                .first->second;
+        b.joint_tail = joints
+                           .emplace(std::array<int, 4>{-1, 4, new_joint++, 0}, int(joints.size()))
+                           .first->second;
       }
       out.append(std::move(b));
       out_names.append(names[i]);
