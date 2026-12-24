@@ -185240,8 +185240,8 @@ msgid "Recognize Parts"
 msgstr "Rozpoznaj części"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Rozpoznaje części, takie jak dłonie i stopy, i buduje je z prostego szablonu (dłoń, palce i kciuk, stopa i palce stopy), z kolanem i łokciem w ich stawie. To, co nie zostanie rozpoznane, zachowuje zwykły wynik"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Rozpoznaje części, takie jak dłonie, stopy i głowy, i buduje je z prostego szablonu (dłoń, palce i kciuk, stopa i palce stopy, głowa, szczęka i uszy), z kolanem i łokciem w ich stawie. To, co nie zostanie rozpoznane, zachowuje zwykły wynik"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185878,3 +185878,19 @@ msgstr "Wybrane obiekty: %s jest większy od aktywnej siatki %s - rig dostaje ak
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "Armatura z siatki gotowa. Kości: %d, %.1f s. Ubrania: %d, rekwizyty: %d. Zobacz edytor Informacje"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Rozpoznano: głowa zwierzęcia (szczęka, uszy: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Rozpoznano: głowa zwierzęcia (szczęka)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Rozpoznano: głowa zwierzęcia (uszy: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Rozpoznano: głowa zwierzęcia"

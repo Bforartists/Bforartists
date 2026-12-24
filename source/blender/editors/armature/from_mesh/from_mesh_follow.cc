@@ -72,6 +72,10 @@ constexpr float NEAR_DISTANCE = 0.02f;
 constexpr float COVER_REACH = 0.08f;
 /** One bone moves this share of the skin under the object: it can stay stiff. */
 constexpr float ONE_BONE_SHARE = 0.5f;
+/** ... but a garment that covers this much of the skin still bends with this share on one bone: a
+ * shirt with sleeves has up to 0.52 on the spine, a belt has as much and covers far less. */
+constexpr float ONE_BONE_SHARE_WIDE = 0.6f;
+constexpr float COVER_SHARE_WIDE = 0.1f;
 /** A prop's vertices this near the skin touch it. */
 constexpr float CONTACT_DISTANCE = 0.01f;
 /** An unbranched chain at the end of the skeleton this short counts as one bone. */
@@ -416,7 +420,8 @@ bool FollowBody::is_clothes(const FollowShape &shape) const
       }
     }
   }
-  if (!several) {
+  const bool nearly_several = !several && total > 0.0f && largest < ONE_BONE_SHARE_WIDE * total;
+  if (!several && !nearly_several) {
     return false;
   }
 
@@ -454,6 +459,9 @@ bool FollowBody::is_clothes(const FollowShape &shape) const
     return false;
   }
   const float cover = float(count) / float(body_samples);
+  if (nearly_several) {
+    return cover >= COVER_SHARE_WIDE;
+  }
   return cover >= COVER_SHARE ||
          (float(near) >= NEAR_SHARE * float(samples) && cover >= COVER_SHARE_NEAR);
 }

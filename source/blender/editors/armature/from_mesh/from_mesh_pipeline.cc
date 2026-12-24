@@ -791,6 +791,66 @@ static void hang_loose_pieces(MutableSpan<BoneSpec> all_bones,
 }
 
 /**
+ * BFA - heads round 2 (#7373): shoulders and head of a standing body without a mirror plane. The
+ * analysis frame turns the long side of the shape to X, which says nothing about left and front:
+ * this works on a copy turned to the axes of the object, and takes it over only when the body has
+ * two shoulders, so every other rig stays exactly as it was.
+ */
+static void place_plain_body(const PartsContext &piece,
+                             const float3 &object_x,
+                             const Vector<Chain> &chains,
+                             PieceBones &pb,
+                             JointIds &joints,
+                             Vector<RecognizedHead> &report)
+{
+  if (math::length(float2(object_x.x, object_x.y)) < 0.5f) {
+    return; /* The object lies on its side: its X says nothing. */
+  }
+  const Frame turn(math::normalize(float3(object_x.x, object_x.y, 0.0f)));
+  auto turned = [&](Span<float3> points) {
+    Vector<float3> out(points.size());
+    for (const int i : points.index_range()) {
+      out[i] = turn.to_frame(points[i]);
+    }
+    return out;
+  };
+  const Vector<float3> positions = turned(piece.positions);
+  const Vector<float3> left_out = turned(piece.left_out_positions);
+  PartsContext ctx = piece;
+  ctx.positions = positions;
+  ctx.left_out_positions = left_out;
+  Vector<Chain> turned_chains = chains;
+  for (Chain &c : turned_chains) {
+    c.pts = turned(c.pts);
+  }
+  PieceBones body = pb;
+  for (BoneSpec &b : body.bones) {
+    b.head = turn.to_frame(b.head);
+    b.tail = turn.to_frame(b.tail);
+    b.roll_axis = turn.to_frame(b.roll_axis);
+  }
+  const SurfaceBVH bvh(positions, piece.tris);
+  const std::optional<PlainShoulders> shoulders = place_plain_shoulders(
+      ctx, bvh, turned_chains, body, joints);
+  if (!shoulders) {
+    return;
+  }
+  const int heads = report.size();
+  place_heads(ctx, turned_chains, shoulders, body, joints, report);
+  for (BoneSpec &b : body.bones) {
+    b.head = turn.to_world(b.head);
+    b.tail = turn.to_world(b.tail);
+    b.roll_axis = turn.to_world(b.roll_axis);
+  }
+  for (RecognizedHead &h : report.as_mutable_span().drop_front(heads)) {
+    h.mouth_hinge = turn.to_world(h.mouth_hinge);
+    h.mouth_corner = turn.to_world(h.mouth_corner);
+    h.mouth_above = turn.to_world(h.mouth_above);
+  }
+  pb = std::move(body);
+}
+
+/**
  * One complete analysis. `centre_number` is the variation number the centre line is made with (0 =
  * the default centre line); `style` changes the chain stages only; `shared` carries what does not
  * depend on the number.
@@ -1278,7 +1338,18 @@ static RigResult analyse_once(const AnalysisInput &in,
        * shoulder is measured on the surface. */
       place_shoulders(pc, symmetric ? *bvh_f : bvh, ch, pb, joints);
       /* BFA - heads (#7373): the head of a standing body stands above its shoulders. */
-      place_heads(pc, ch, pb, joints, R.heads);
+      if (symmetric) {
+        const int64_t heads_before = R.heads.size();
+        place_heads(pc, ch, std::nullopt, pb, joints, R.heads);
+        if (R.heads.size() == heads_before) {
+          /* BFA - heads round 2 (#7373): the head of a four-legged animal. */
+          place_animal_head(pc, ch, pb, joints, R.heads);
+        }
+      }
+      else {
+        /* BFA - heads round 2 (#7373): a posed body or one with a weapon. */
+        place_plain_body(pc, in.local_x, ch, pb, joints, R.heads);
+      }
       /* BFA - pieces and presets (#7373): a joint of a recognized part that lies outside the mesh
        * (an ankle of a thin foot, a finger root) is pulled inside, last, after every template. */
       pull_part_joints_inside(pc, symmetric ? *bvh_f : bvh, pb);
@@ -1349,6 +1420,12 @@ static RigResult analyse_once(const AnalysisInput &in,
       b.tail = frame->to_world(b.tail);
       b.roll_axis = frame->to_world(b.roll_axis);
     }
+    /* BFA - heads round 2 (#7373): the mouth line goes back with the bones. */
+    for (RecognizedHead &h : R.heads) {
+      h.mouth_hinge = frame->to_world(h.mouth_hinge);
+      h.mouth_corner = frame->to_world(h.mouth_corner);
+      h.mouth_above = frame->to_world(h.mouth_above);
+    }
     R.plane_normal = plane->normal;
     R.plane_d = plane->d;
   }
@@ -1371,6 +1448,12 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
     b.radius_head *= s;
     b.radius_tail *= s;
     b.weight_radius_head *= s;
+  }
+  /* BFA - heads round 2 (#7373): the mouth line of the jaw weight split. */
+  for (RecognizedHead &h : result.heads) {
+    h.mouth_hinge = frame.point_to_world(h.mouth_hinge);
+    h.mouth_corner = frame.point_to_world(h.mouth_corner);
+    h.mouth_above = frame.point_to_world(h.mouth_above);
   }
   /* BFA - cleanup: the record of the small shells that follow the body. */
   for (SetAsideShell &shell : result.set_aside) {

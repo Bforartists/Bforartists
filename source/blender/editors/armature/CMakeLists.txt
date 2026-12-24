@@ -36,6 +36,7 @@ set(SRC
   from_mesh/armature_from_mesh.cc
   from_mesh/from_mesh.hh
   # BFA - large to small Blob (#7373): the centre line of blobby shapes.
+  from_mesh/from_mesh_animal.cc
   from_mesh/from_mesh_blob.cc
   from_mesh/from_mesh_build.cc
   from_mesh/from_mesh_bvh.cc
@@ -53,6 +54,8 @@ set(SRC
   from_mesh/from_mesh_limbs.cc
   # BFA - pieces and presets (#7373): joints of recognized parts pulled inside the mesh.
   from_mesh/from_mesh_inside.cc
+  from_mesh/from_mesh_jaw.cc
+  from_mesh/from_mesh_jaw.hh
   # BFA - separate pieces (#7373): the oriented box of a part, so its bone follows the part.
   from_mesh/from_mesh_obb.cc
   from_mesh/from_mesh_obb.hh

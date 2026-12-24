@@ -138153,8 +138153,8 @@ msgid "Recognize Parts"
 msgstr "Parçaları Tanı"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Eller ve ayaklar gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak, ayak ve ayak parmakları) oluşturur; diz ve dirsek eklem yerlerinde olur. Tanınmayanlar düz sonucu korur"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Eller, ayaklar ve başlar gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak, ayak ve ayak parmakları, baş, çene ve kulaklar) oluşturur; diz ve dirsek eklem yerlerinde olur. Tanınmayanlar düz sonucu korur"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -138791,3 +138791,19 @@ msgstr "Seçili Nesneler: %s, aktif örgü %s'den daha büyük - rig aktif örg�
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Giysiler: %d, eşyalar: %d. Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Tanındı: hayvan başı (çene, kulaklar: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Tanındı: hayvan başı (çene)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Tanındı: hayvan başı (kulaklar: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Tanındı: hayvan başı"

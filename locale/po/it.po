@@ -86138,8 +86138,8 @@ msgid "Recognize Parts"
 msgstr "Riconosci parti"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Riconosce parti come mani e piedi e le costruisce da un modello semplice (palmo, dita e pollice, piede e dita del piede), con il ginocchio e il gomito nella loro articolazione. Ciò che non viene riconosciuto mantiene il risultato semplice"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Riconosce parti come mani, piedi e teste e le costruisce da un modello semplice (palmo, dita e pollice, piede e dita del piede, testa, mascella e orecchie), con il ginocchio e il gomito nella loro articolazione. Ciò che non viene riconosciuto mantiene il risultato semplice"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -86784,3 +86784,19 @@ msgstr "Oggetti Selezionati: %s è più grande della mesh attiva %s - il rig vie
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "Armatura da Mesh completata. Ossa: %d, %.1f s. Vestiti: %d, oggetti: %d. Vedi l'editor Info"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Riconosciuto: testa di animale (mascella, orecchie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Riconosciuto: testa di animale (mascella)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Riconosciuto: testa di animale (orecchie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Riconosciuto: testa di animale"

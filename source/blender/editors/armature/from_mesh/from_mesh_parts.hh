@@ -102,6 +102,14 @@ void shape_limb_joints(const PartsContext &ctx,
                        PieceBones &pb,
                        JointIds &joints);
 
+/** BFA - heads round 2 (#7373): the two shoulders of a standing body without sides. */
+struct PlainShoulders {
+  /** The middle of the body left to right, above the shoulders. */
+  float x0 = 0.0f;
+  /** The clavicles, in the order of falling x. */
+  std::string names[2];
+};
+
 /**
  * BFA - shoulders (#7373): the shoulder joint of every arm of a mirrored rig (see
  * from_mesh_shoulders.cc): the arm starts at the joint and hangs on a new clavicle bone on the
@@ -114,15 +122,40 @@ void place_shoulders(const PartsContext &ctx,
                      JointIds &joints);
 
 /**
- * BFA - heads (#7373): `neck`, `head`, `jaw` and ears on a mirrored body with two legs and both
+ * BFA - heads round 2 (#7373): on a standing body without sides, shoulders for arms without a hand
+ * and the mirror image of a lone shoulder. `ctx` and everything in `pb` and `chains` must be in the
+ * axes of the object (x left to right). Returns the pair of shoulders for #place_heads; without
+ * one `pb` may have gained a shoulder and the caller drops it. Call after #place_shoulders.
+ */
+std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
+                                                    const SurfaceBVH &bvh,
+                                                    const Vector<Chain> &chains,
+                                                    PieceBones &pb,
+                                                    JointIds &joints);
+
+/**
+ * BFA - heads (#7373): `neck`, `head`, `jaw` and ears on a standing body with two legs and both
  * shoulders found (see from_mesh_head.cc), they replace the bones above the base of the neck.
- * Appends one entry to `report` per head. Call after #place_shoulders.
+ * `plain`: the pair of a body without sides. Appends one entry to `report` per head. Call after
+ * #place_shoulders.
  */
 void place_heads(const PartsContext &ctx,
                  const Vector<Chain> &chains,
+                 const std::optional<PlainShoulders> &plain,
                  PieceBones &pb,
                  JointIds &joints,
                  Vector<RecognizedHead> &report);
+
+/**
+ * BFA - heads round 2 (#7373): `neck`, `head`, `snout`, `jaw` and ears on a mirrored body with two
+ * pairs of legs and a snout (see from_mesh_animal.cc). False and nothing changed for every other
+ * shape. Appends one entry to `report`. Call after #place_heads, when that found no head.
+ */
+bool place_animal_head(const PartsContext &ctx,
+                       const Vector<Chain> &chains,
+                       PieceBones &pb,
+                       JointIds &joints,
+                       Vector<RecognizedHead> &report);
 
 /**
  * BFA - pieces and presets (#7373): after the part templates are fitted, every joint of a

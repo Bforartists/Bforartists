@@ -115605,8 +115605,8 @@ msgid "Recognize Parts"
 msgstr "識別部件"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "識別手和腳等部件，並用簡單範本（手掌、手指和拇指、腳和腳趾）建立，膝蓋和手肘位於各自的關節處。未識別的部分保持一般結果"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "識別手、腳和頭部等部件，並用簡單範本（手掌、手指和拇指、腳和腳趾、頭、下顎和耳朵）建立，膝蓋和手肘位於各自的關節處。未識別的部分保持一般結果"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -116243,3 +116243,19 @@ msgstr "選取的物件：%s 比作用中網格 %s 大 - 綁定作用中網格"
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "網格生成骨架完成。骨骼：%d，%.1f s。服裝：%d，道具：%d。見資訊編輯器"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "已識別：動物頭部（下顎，耳朵：%d）"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "已識別：動物頭部（下顎）"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "已識別：動物頭部（耳朵：%d）"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "已識別：動物頭部"

@@ -65,6 +65,22 @@ constexpr float HINGE_HEIGHT = 0.35f, TIP_HEIGHT = 0.06f, TIP_DEPTH = 0.8f;
 /** The head joint is at most this many head radii behind or before the middle of the head (a
  * hunched body carries its head in front of the neck). */
 constexpr float JOINT_OFF_MIDDLE = 0.5f;
+/** BFA - heads round 2 (#7373): the mouth line of the weight split (study 10): a notch of the
+ * profile in this range of the height from the chin to the top, at least this deep (share of that
+ * height), below the nose tip which is looked for above #MOUTH_NOSE_MIN. Without one: this high. */
+constexpr float MOUTH_LOW = 0.1f, MOUTH_HIGH = 0.32f, MOUTH_NOTCH = 0.006f, MOUTH_DEFAULT = 0.2f;
+constexpr float MOUTH_NOSE_MIN = 0.18f;
+/** The lips meet between these shares of the way from the chin to the tip of the nose. Below is the
+ * fold over the chin, above the hollow under the nose, which is often the deeper one: with it the
+ * upper lip went down with the jaw. */
+constexpr float MOUTH_NOSE_LOW = 0.38f, MOUTH_NOSE_HIGH = 0.72f;
+/** BFA - heads round 2 (#7373): the neck starts at most this many head half widths further forward
+ * than the head joint. Upright and leaning bodies of the test set stay below it, a hunched zombie
+ * whose center line ran into the tongue is far above. */
+constexpr float NECK_AHEAD = 0.5f;
+/** BFA - heads round 2 (#7373): on a body without sides a bone this many head half widths from the
+ * head joint (seen from above) is something held, not a part of the head. */
+constexpr float HEAD_REACH = 1.8f;
 /** Weight radii as shares of the head's half width: with a skull as thick as the head the chin was
  * as near to the skull bone as to the jaw, and the Smooth weights gave the jaw nothing. */
 constexpr float SKULL_RADIUS = 0.7f, JAW_RADIUS = 0.25f, NECK_RADIUS = 0.4f;
@@ -158,29 +174,121 @@ bool is_inside(const PartsContext &ctx, const float3 &p)
   });
 }
 
+/** The jaw bone and the mouth line, see #mouth_corner. */
+struct JawLine {
+  float3 hinge, tip, mouth;
+};
+
 /** Where the head of a body is. */
 struct HeadShape {
   /** The base of the neck and the head joint (equal heights: no neck). */
   float3 neck_base, joint;
   float top = 0.0f;
   /** The jaw, when the face has a chin. */
-  std::optional<std::pair<float3, float3>> jaw;
+  std::optional<JawLine> jaw;
   float half_width = 0.0f;
   bool neck = false;
 };
+
+/** BFA - heads round 2 (#7373): how far the face reaches in front of `middle_y` at height `z`, right
+ * beside the mirror plane. The corners of an open mouth and the cheeks do not count. */
+float profile_depth(const PartsContext &ctx,
+                    const float z,
+                    const float half_width,
+                    const float middle_y,
+                    const float front)
+{
+  /* A hair beside the plane, where many meshes have their vertices. */
+  const float x = ctx.x0 + 0.01f * half_width;
+  const Section section = section_mesh(
+      ctx.positions, ctx.tris, float3(ctx.x0, 0.0f, z), float3(0.0f, 0.0f, 1.0f));
+  float depth = std::numeric_limits<float>::lowest();
+  for (const SectionLoop &loop : section.loops) {
+    auto corner = [&](const int i) {
+      const float2 c = loop.corners[i];
+      return section.point + section.axis_u * c.x + section.axis_v * c.y;
+    };
+    for (const int i : loop.corners.index_range()) {
+      const float3 a = corner(i), b = corner((i + 1) % loop.corners.size());
+      if ((a.x < x) != (b.x < x)) {
+        const float y = math::interpolate(a.y, b.y, (x - a.x) / (b.x - a.x));
+        depth = std::max(depth, front * (y - middle_y));
+      }
+    }
+  }
+  return depth;
+}
+
+/**
+ * BFA - heads round 2 (#7373): where the mouth line ends in front, for the weight split: the
+ * deepest notch of the profile between #MOUTH_LOW and #MOUTH_HIGH of the height from the chin to
+ * the top, when it is at least #MOUTH_NOTCH of that height deep, else #MOUTH_DEFAULT (study 10).
+ * The notch is a hollow with the face reaching further both below it and above it, up to the tip of
+ * the nose, where lips can be (#MOUTH_NOSE_LOW, #MOUTH_NOSE_HIGH).
+ */
+float mouth_height(const PartsContext &ctx,
+                   const float half_width,
+                   const float middle_y,
+                   const float chin_z,
+                   const float height,
+                   const float front)
+{
+  constexpr int STEPS = 81;
+  Array<float> depth(STEPS);
+  Array<float> at(STEPS);
+  for (const int i : IndexRange(STEPS)) {
+    at[i] = 0.5f * i / (STEPS - 1);
+    depth[i] = profile_depth(ctx, chin_z + at[i] * height, half_width, middle_y, front);
+  }
+  int nose = 0;
+  for (const int i : IndexRange(STEPS)) {
+    if (at[i] > MOUTH_NOSE_MIN && (at[nose] <= MOUTH_NOSE_MIN || depth[i] > depth[nose])) {
+      nose = i;
+    }
+  }
+  float mouth = MOUTH_DEFAULT, deepest = MOUTH_NOTCH * height;
+  for (int i = 1; i < nose; i++) {
+    if (at[i] < std::max(MOUTH_LOW, MOUTH_NOSE_LOW * at[nose]) ||
+        at[i] > std::min(MOUTH_HIGH, MOUTH_NOSE_HIGH * at[nose]) ||
+        depth[i] == std::numeric_limits<float>::lowest())
+    {
+      continue;
+    }
+    if (depth[i] > depth[i - 1] || depth[i] > depth[i + 1]) {
+      continue; /* On the slope of the hollow under the nose, not the bottom of a notch. */
+    }
+    const float below = *std::max_element(depth.begin(), depth.begin() + i);
+    const float above = *std::max_element(depth.begin() + i + 1, depth.begin() + nose + 1);
+    const float notch = std::min(below, above) - depth[i];
+    if (notch > deepest) {
+      deepest = notch;
+      /* An open mouth is a wide notch: the line runs through the middle of it. */
+      int low = i, high = i;
+      while (depth[low - 1] < depth[i] + 0.5f * notch) {
+        low--;
+      }
+      while (depth[high + 1] < depth[i] + 0.5f * notch) {
+        high++;
+      }
+      mouth = 0.5f * (at[low] + at[high]);
+    }
+  }
+  return chin_z + mouth * height;
+}
 
 /**
  * The hinge and the tip of the jaw, see the top of this file. `levels` are the sections from low
  * to high, `first` is the neck (or the shoulders), `widest` the one the skull is measured at,
  * `middle_y` the middle of the head there, `front` the sign of the face side in Y.
  */
-std::optional<std::pair<float3, float3>> jaw_line(const PartsContext &ctx,
-                                                  Span<Level> levels,
-                                                  const int first,
-                                                  const int widest,
-                                                  const float middle_y,
-                                                  const float top,
-                                                  const float front)
+std::optional<JawLine> jaw_line(const PartsContext &ctx,
+                                Span<Level> levels,
+                                const int first,
+                                const int widest,
+                                const float middle_y,
+                                const float top,
+                                const float front,
+                                const float half_width)
 {
   auto depth = [&](const Level &level) {
     return level.area > 0.0f ? front * ((front < 0.0f ? level.y_min : level.y_max) - middle_y) :
@@ -224,7 +332,11 @@ std::optional<std::pair<float3, float3>> jaw_line(const PartsContext &ctx,
                        chin_z +
                            (math::interpolate(HINGE_HEIGHT, TIP_HEIGHT, share) - down) * height);
       if (is_inside(ctx, tip)) {
-        return std::pair(hinge, tip);
+        /* BFA - heads round 2 (#7373): the mouth line runs from the hinge to the face. */
+        const float3 mouth(ctx.x0,
+                           middle_y + front * reach,
+                           mouth_height(ctx, half_width, middle_y, chin_z, height, front));
+        return JawLine{hinge, tip, mouth};
       }
     }
   }
@@ -329,7 +441,7 @@ std::optional<HeadShape> find_head(const PartsContext &ctx,
   joint_y = std::clamp(
       joint_y, middle_y - JOINT_OFF_MIDDLE * radius, middle_y + JOINT_OFF_MIDDLE * radius);
   head.joint = float3(ctx.x0, joint_y, joint_z);
-  head.jaw = jaw_line(ctx, levels, first, widest, middle_y, top, front);
+  head.jaw = jaw_line(ctx, levels, first, widest, middle_y, top, front, shoulder_half);
   const Level base = level_at(ctx, levels[0].z, shoulder_half);
   head.neck_base = float3(ctx.x0,
                           head.neck ? levels[neck].centre.y :
@@ -340,14 +452,21 @@ std::optional<HeadShape> find_head(const PartsContext &ctx,
 
 }  // namespace
 
-void place_heads(const PartsContext &ctx,
+void place_heads(const PartsContext &piece,
                  const Vector<Chain> &chains,
+                 const std::optional<PlainShoulders> &plain,
                  PieceBones &pb,
                  JointIds &joints,
                  Vector<RecognizedHead> &report)
 {
-  if (!ctx.symmetric || pb.bones.is_empty()) {
+  if ((!piece.symmetric && !plain) || pb.bones.is_empty()) {
     return;
+  }
+  /* BFA - heads round 2 (#7373): a body without sides has the middle of its head where the
+   * shoulders say. */
+  PartsContext ctx = piece;
+  if (plain) {
+    ctx.x0 = plain->x0;
   }
   int role_legs = 0;
   for (const Chain &c : chains) {
@@ -361,27 +480,65 @@ void place_heads(const PartsContext &ctx,
   auto base_name = [&](const BoneSpec &b) {
     return std::string_view(b.name).substr(std::min(prefix.size(), b.name.size()));
   };
+  /* BFA - heads round 2 (#7373): clothes or a backpack add a second pair of side limbs, which can
+   * take the plain name (`shoulder`, the real one is then `shoulder.B`). The arms are on the
+   * pair whose joint is highest. */
   int shoulders[2] = {-1, -1};
+  Vector<int> all_shoulders;
   float front_sum = 0.0f;
   for (const int k : pb.bones.index_range()) {
     const BoneSpec &b = pb.bones[k];
     const std::string_view name = base_name(b);
-    if (name == "shoulder.L") {
-      shoulders[0] = k;
-    }
-    else if (name == "shoulder.R") {
-      shoulders[1] = k;
+    if (name.starts_with("shoulder")) {
+      all_shoulders.append(k);
+      if (plain) {
+        for (const int side : IndexRange(2)) {
+          if (b.name == plain->names[side]) {
+            shoulders[side] = k;
+          }
+        }
+      }
+      else if (name.ends_with(".L") &&
+          (shoulders[0] < 0 || b.tail.z > pb.bones[shoulders[0]].tail.z))
+      {
+        std::string twin = b.name;
+        twin.back() = 'R';
+        for (const int other : pb.bones.index_range()) {
+          if (pb.bones[other].name == twin) {
+            shoulders[0] = k;
+            shoulders[1] = other;
+          }
+        }
+      }
     }
     else if (name.starts_with("foot")) {
       front_sum += b.tail.y - b.head.y;
     }
   }
-  if (!biped || shoulders[0] < 0 || shoulders[1] < 0) {
+  if (shoulders[0] < 0 || shoulders[1] < 0) {
     return;
   }
+  /* BFA - heads round 2 (#7373): a body whose feet do not reach the ground (something lies lower,
+   * it sits or floats) is still a body when both arms end in a recognized hand. */
+  auto has_hand = [&](const int shoulder_bone) {
+    for (const int k : pb.bones.index_range()) {
+      if (k < pb.part.size() && pb.part[k] == 1) {
+        for (int up = k; up >= 0; up = pb.bones[up].parent) {
+          if (up == shoulder_bone) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  };
+  if (!plain && !biped && !(role_legs == 0 && has_hand(shoulders[0]) && has_hand(shoulders[1]))) {
+    return;
+  }
+  const float front = front_sum > 0.0f ? 1.0f : -1.0f;
   const float3 shoulder = pb.bones[shoulders[0]].tail;
   const std::optional<HeadShape> found = find_head(
-      ctx, shoulder.z, std::abs(shoulder.x - ctx.x0), front_sum > 0.0f ? 1.0f : -1.0f);
+      ctx, shoulder.z, std::abs(shoulder.x - ctx.x0), front);
   if (!found) {
     return;
   }
@@ -397,11 +554,19 @@ void place_heads(const PartsContext &ctx,
   auto above = [&](const int k, const float z) {
     return pb.bones[k].head.z > z - slack && pb.bones[k].tail.z > z - slack;
   };
+  /* BFA - heads round 2 (#7373): without sides a weapon can be held high; only what stands where
+   * the head is belongs to it. */
+  auto on_head = [&](const float3 &p) {
+    return math::distance(float2(p.x, p.y), float2(head.joint.x, head.joint.y)) <
+           HEAD_REACH * head.half_width;
+  };
   /* The spine: the main chain and what the shoulders hang on (the back can be a chain of its own,
    * see #place_shoulders). */
   Vector<bool> trunk(count, false);
-  for (int k = pb.bones[shoulders[0]].parent; k >= 0; k = pb.bones[k].parent) {
-    trunk[k] = !pb.bones[k].no_deform;
+  for (const int s : all_shoulders) {
+    for (int k = pb.bones[s].parent; k >= 0; k = pb.bones[k].parent) {
+      trunk[k] = !pb.bones[k].no_deform;
+    }
   }
   for (const int k : IndexRange(count)) {
     trunk[k] = (trunk[k] || pb.chain[k] == 0) && pb.side[k] == 0;
@@ -415,12 +580,30 @@ void place_heads(const PartsContext &ctx,
     /* The arms are what hangs on a shoulder bone; in a T pose they are as high as the neck. */
     bool arm = role_of(k) == "leg";
     for (int up = k; up >= 0 && !arm; up = pb.bones[up].parent) {
-      arm = up == shoulders[0] || up == shoulders[1];
+      arm = all_shoulders.contains(up);
     }
-    if (part || pb.chain[k] < 0 || arm || base_name(b).starts_with("tail")) {
+    if (part || pb.chain[k] < 0 || arm) {
       continue;
     }
-    if (above(k, head.neck_base.z)) {
+    if (base_name(b).starts_with("tail")) {
+      /* BFA - heads round 2 (#7373): a tail stays, also a raised one. But with clothes in the mesh
+       * the piece of center line in the neck and face can be called `tail`: that one goes, it took
+       * the mouth away from the jaw. */
+      drop[k] = pb.side[k] == 0 && on_head(b.head) && on_head(b.tail) &&
+                std::max(b.head.z, b.tail.z) > head.joint.z &&
+                std::min(b.head.z, b.tail.z) > shoulder.z;
+      continue;
+    }
+    /* BFA - heads round 2 (#7373): what goes on from a bone of the head (the tip of a mohawk) goes
+     * with it, and so does the side branch of the back that runs up into the head: the neck and the
+     * head bone lie there now. */
+    const bool goes_on = b.parent >= 0 && drop[b.parent] && above(k, head.joint.z);
+    const bool into_head = !trunk[k] && pb.side[k] == 0 && b.parent >= 0 && trunk[b.parent] &&
+                           on_head(b.head) && on_head(b.tail) && b.tail.z > head.joint.z &&
+                           b.head.z > shoulder.z - 2.0f * slack;
+    if (goes_on || into_head ||
+        (above(k, head.neck_base.z) && (!plain || (on_head(b.head) && on_head(b.tail)))))
+    {
       /* A mirrored chain on the head that sticks out to the side is an ear. */
       const bool outward = std::abs(b.tail.x - ctx.x0) > 0.5f * head.half_width &&
                            b.tail.z > head.joint.z;
@@ -438,6 +621,22 @@ void place_heads(const PartsContext &ctx,
   }
   if (spine_end < 0) {
     return;
+  }
+  /* BFA - heads round 2 (#7373): on a hunched body the center line can run on through the head into
+   * an open mouth or a tongue, and the neck would start in front of the face and point back. Such
+   * spine bones go, the neck starts at the last one that stays behind. */
+  auto ahead = [&](const int k) { return front * (pb.bones[k].tail.y - head.joint.y); };
+  const bool hunched = ahead(spine_end) > NECK_AHEAD * head.half_width;
+  if (hunched) {
+    while (ahead(spine_end) > 0.0f) {
+      const int up = pb.bones[spine_end].parent;
+      if (up < 0 || !trunk[up] || pb.bones[up].no_deform) {
+        break;
+      }
+      drop[spine_end] = true;
+      spine_end = up;
+    }
+    drop[spine_end] = false;
   }
   /* A mirrored pair is one or none. */
   Set<std::string> ear_names;
@@ -479,7 +678,9 @@ void place_heads(const PartsContext &ctx,
   const float3 old_end = pb.bones[spine_end].tail;
   const int end_joint = pb.bones[spine_end].joint_tail;
   float3 neck_base = old_end;
-  if (old_end.z > head.neck_base.z && pb.bones[spine_end].head.z < head.neck_base.z - slack) {
+  if (!hunched && old_end.z > head.neck_base.z &&
+      pb.bones[spine_end].head.z < head.neck_base.z - slack)
+  {
     neck_base = head.neck_base;
     for (BoneSpec &b : pb.bones) {
       /* The clavicles name that joint too but start beside it: only what sits on it moves. */
@@ -543,7 +744,9 @@ void place_heads(const PartsContext &ctx,
   if (top_of_spine < 0) {
     return;
   }
-  const bool has_neck = head.joint.z - neck_base.z > slack;
+  /* A hunched neck reaches forward more than up. */
+  const bool has_neck = hunched ? math::distance(neck_base, head.joint) > slack :
+                                  head.joint.z - neck_base.z > slack;
   int last = top_of_spine;
   int last_joint = end_joint;
   if (has_neck) {
@@ -564,8 +767,13 @@ void place_heads(const PartsContext &ctx,
   skull.joint_tail = new_joint();
   const int skull_at = append(std::move(skull), 0);
 
+  RecognizedHead recognized = {prefix};
   if (ctx.detail >= HAND_DEPTH_MEDIUM_FROM && head.jaw) {
-    const auto [hinge, chin] = *head.jaw;
+    const auto [hinge, chin, mouth] = *head.jaw;
+    recognized.has_mouth = true;
+    recognized.mouth_hinge = hinge;
+    recognized.mouth_corner = mouth;
+    recognized.mouth_above = hinge + float3(0.0f, 0.0f, math::distance(hinge, mouth));
     BoneSpec jaw = bone("jaw", hinge, chin, JAW_RADIUS * head.half_width);
     jaw.parent = skull_at;
     jaw.joint_head = new_joint();
@@ -598,7 +806,7 @@ void place_heads(const PartsContext &ctx,
     b.joint_tail = new_joint();
     append(std::move(b), side);
   }
-  report.append({prefix});
+  report.append(std::move(recognized));
   pb = std::move(out);
 }
 

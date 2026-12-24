@@ -157898,8 +157898,8 @@ msgid "Recognize Parts"
 msgstr "Reconhecer partes"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Reconhece partes como mãos e pés e cria-as a partir de um modelo simples (palma, dedos e polegar, pé e dedos do pé), com o joelho e o cotovelo na sua articulação. O que não é reconhecido mantém o resultado simples"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "Reconhece partes como mãos, pés e cabeças e cria-as a partir de um modelo simples (palma, dedos e polegar, pé e dedos do pé, cabeça, maxilar e orelhas), com o joelho e o cotovelo na sua articulação. O que não é reconhecido mantém o resultado simples"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -158540,3 +158540,19 @@ msgstr "Objectos seleccionados: %s é maior do que a malha ativa %s - o rig é f
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "Armação a partir de malha concluída. Ossos: %d, %.1f s. Roupa: %d, adereços: %d. Veja a janela de informações"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Reconhecido: cabeça de animal (maxilar, orelhas: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Reconhecido: cabeça de animal (maxilar)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Reconhecido: cabeça de animal (orelhas: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Reconhecido: cabeça de animal"

@@ -168707,8 +168707,8 @@ msgid "Recognize Parts"
 msgstr "부분 인식"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands and feet and build them from a simple template (palm, fingers and thumb, foot and toes), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "손과 발 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지, 발, 발가락)으로 만들고, 무릎과 팔꿈치를 관절 위치에 둡니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
+msgstr "손, 발, 머리 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지, 발, 발가락, 머리, 턱, 귀)으로 만들고, 무릎과 팔꿈치를 관절 위치에 둡니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -169345,3 +169345,19 @@ msgstr "선택된 오브젝트: %s이(가) 활성 메시 %s보다 큼 - 활성 �
 # BFA - machine translated, please review
 msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
 msgstr "메시에서 아마츄어 완료. 뼈대: %d, %.1f s. 의상: %d, 소품: %d. 정보 에디터를 확인하세요"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "인식함: 동물 머리 (턱, 귀: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "인식함: 동물 머리 (턱)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "인식함: 동물 머리 (귀: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "인식함: 동물 머리"
