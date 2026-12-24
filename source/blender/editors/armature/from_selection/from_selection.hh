@@ -58,7 +58,7 @@ enum class Bind : int { Parented = 0, Rigid = 1, None = 2 };
 
 /**
  * The shape of one object. All coordinates are in the planning frame: world space moved to the
- * centre of the selection and divided by its size, so that every threshold of the plan is a share
+ * center of the selection and divided by its size, so that every threshold of the plan is a share
  * of the size and tiny, huge and far away selections plan the same way.
  */
 struct Part {
