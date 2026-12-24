@@ -55,7 +55,7 @@ def pick_body(depsgraph, hits, target=None):
       Then, if that object's parent is also crossed by the ray, the parent (clothes are children of the body).
       Two separate meshes in line are never mixed up: the nearer one wins.
     "largest": the object with the most evaluated vertices among those crossed. It sent 53 of 390 drops on the 3k
-      sculpt into the 198k sculpt that stands behind it (review), so it is not the default."""
+      sculpt into the 198k sculpt that stands behind it, so it is not the default."""
     objs = []
     for h in hits:
         if h["obj"] is not None and h["obj"] not in objs:

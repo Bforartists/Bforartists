@@ -1,0 +1,17 @@
+{
+ "case": "sculpt3k",
+ "mode": "auto",
+ "kind": "ok",
+ "reason": "",
+ "state_ms": 233.7,
+ "release_ms": 255.3,
+ "bind": {
+  "mode": "around the part: 2990 of 2990 vertices",
+  "ms": 66.91259998478927,
+  "vertices_without_heat_weights_fixed": 0,
+  "vertices_unweighted_beyond_mask": 0
+ },
+ "build_ms": 245.8,
+ "vertices": 2990,
+ "weighted_vertices": 2990
+}

@@ -1,0 +1,425 @@
+{
+ "arm": {
+  "template": "arm",
+  "joints": 4,
+  "proposals_right": 4,
+  "proposed_wrong": [],
+  "bones_turning": [
+   3,
+   4,
+   4,
+   4
+  ],
+  "bones": 15,
+  "fit_ms": 0.6,
+  "frame_ms": 0.05,
+  "preview_at_rest_mm": 0.0,
+  "moved_bones": 12,
+  "source_untouched": true,
+  "saved": true,
+  "messages": [],
+  "contract_joints": [
+   [
+    "shoulder",
+    "DEF-upper.L",
+    "head"
+   ],
+   [
+    "elbow",
+    "DEF-upper.L",
+    "tail"
+   ],
+   [
+    "wrist",
+    "DEF-fore.L",
+    "tail"
+   ],
+   [
+    "hand_tip",
+    "DEF-hand.L",
+    "tail"
+   ]
+  ],
+  "sockets": [
+   [
+    "digit_root",
+    "wrist"
+   ]
+  ],
+  "plug": {
+   "joint": "shoulder",
+   "accepts": [
+    "limb_root"
+   ]
+  },
+  "asset": true,
+  "in_asset_edit_mode": true,
+  "hidden": false
+ },
+ "tail": {
+  "template": "tail",
+  "joints": 7,
+  "proposals_right": 7,
+  "proposed_wrong": [],
+  "bones_turning": [
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1
+  ],
+  "bones": 8,
+  "fit_ms": 0.4,
+  "frame_ms": 0.04,
+  "preview_at_rest_mm": 0.0001,
+  "moved_bones": 3,
+  "source_untouched": true,
+  "saved": true,
+  "messages": [],
+  "contract_joints": [
+   [
+    "tail_base",
+    "tail_1",
+    "head"
+   ],
+   [
+    "bend_1",
+    "tail_1",
+    "tail"
+   ],
+   [
+    "bend_2",
+    "tail_2",
+    "tail"
+   ],
+   [
+    "bend_3",
+    "tail_3",
+    "tail"
+   ],
+   [
+    "bend_4",
+    "tail_4",
+    "tail"
+   ],
+   [
+    "bend_5",
+    "tail_5",
+    "tail"
+   ],
+   [
+    "tail_tip",
+    "tail_6",
+    "tail"
+   ]
+  ],
+  "sockets": [],
+  "plug": {
+   "joint": "tail_base",
+   "accepts": [
+    "tail_root"
+   ]
+  },
+  "asset": true,
+  "in_asset_edit_mode": true,
+  "hidden": false
+ },
+ "leg": {
+  "template": "leg",
+  "joints": 4,
+  "proposals_right": 4,
+  "proposed_wrong": [],
+  "bones_turning": [
+   10,
+   7,
+   11,
+   4
+  ],
+  "bones": 48,
+  "fit_ms": 1.6,
+  "frame_ms": 0.13,
+  "preview_at_rest_mm": 0.0001,
+  "moved_bones": 37,
+  "source_untouched": true,
+  "saved": true,
+  "messages": [
+   "5 constraints point at bones outside this asset: root (5), torso (2), ORG-spine (2), ORG-spine.003 (2), ORG-spine.006 (2).",
+   "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+  ],
+  "contract_joints": [
+   [
+    "hip",
+    "DEF-thigh.L",
+    "head"
+   ],
+   [
+    "knee",
+    "DEF-thigh.L.001",
+    "tail"
+   ],
+   [
+    "ankle",
+    "DEF-shin.L.001",
+    "tail"
+   ],
+   [
+    "toe_tip",
+    "DEF-toe.L",
+    "tail"
+   ]
+  ],
+  "sockets": [],
+  "plug": {
+   "joint": "hip",
+   "accepts": [
+    "leg_root"
+   ]
+  },
+  "asset": true,
+  "in_asset_edit_mode": true,
+  "hidden": false
+ },
+ "hindleg": {
+  "template": "leg",
+  "joints": 5,
+  "proposals_right": 5,
+  "proposed_wrong": [],
+  "bones_turning": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "bones": 9,
+  "fit_ms": 0.4,
+  "frame_ms": 0.04,
+  "preview_at_rest_mm": 0.0001,
+  "moved_bones": 6,
+  "source_untouched": true,
+  "saved": true,
+  "messages": [],
+  "contract_joints": [
+   [
+    "hip",
+    "DEF-thigh.L",
+    "head"
+   ],
+   [
+    "knee",
+    "DEF-thigh.L",
+    "tail"
+   ],
+   [
+    "ankle",
+    "DEF-shin.L",
+    "tail"
+   ],
+   [
+    "bend_3",
+    "DEF-meta.L",
+    "tail"
+   ],
+   [
+    "toe_tip",
+    "DEF-toe.L",
+    "tail"
+   ]
+  ],
+  "sockets": [],
+  "plug": {
+   "joint": "hip",
+   "accepts": [
+    "leg_root"
+   ]
+  },
+  "asset": true,
+  "in_asset_edit_mode": true,
+  "hidden": false
+ },
+ "wing": {
+  "template": "chain",
+  "joints": 3,
+  "proposals_right": 3,
+  "proposed_wrong": [],
+  "bones_turning": [
+   1,
+   1,
+   1
+  ],
+  "bones": 10,
+  "fit_ms": 0.3,
+  "frame_ms": 0.03,
+  "preview_at_rest_mm": 0.0001,
+  "moved_bones": 10,
+  "source_untouched": true,
+  "saved": true,
+  "messages": [],
+  "contract_joints": [
+   [
+    "root",
+    "DEF-wing_inner.L",
+    "head"
+   ],
+   [
+    "bend_1",
+    "DEF-wing_inner.L",
+    "tail"
+   ],
+   [
+    "tip",
+    "DEF-wing_outer.L",
+    "tail"
+   ]
+  ],
+  "sockets": [
+   [
+    "other",
+    "tip"
+   ]
+  ],
+  "plug": {
+   "joint": "root",
+   "accepts": [
+    "other"
+   ]
+  },
+  "asset": true,
+  "in_asset_edit_mode": true,
+  "hidden": false
+ },
+ "neck": {
+  "template": "chain",
+  "joints": 4,
+  "proposals_right": 4,
+  "proposed_wrong": [],
+  "bones_turning": [
+   1,
+   1,
+   2,
+   1
+  ],
+  "bones": 6,
+  "fit_ms": 0.3,
+  "frame_ms": 0.03,
+  "preview_at_rest_mm": 0.0,
+  "moved_bones": 5,
+  "source_untouched": true,
+  "saved": true,
+  "messages": [],
+  "contract_joints": [
+   [
+    "root",
+    "DEF-neck_01",
+    "head"
+   ],
+   [
+    "bend_1",
+    "DEF-neck_01",
+    "tail"
+   ],
+   [
+    "bend_2",
+    "DEF-neck_02",
+    "tail"
+   ],
+   [
+    "tip",
+    "DEF-head",
+    "tail"
+   ]
+  ],
+  "sockets": [
+   [
+    "other",
+    "tip"
+   ]
+  ],
+  "plug": {
+   "joint": "root",
+   "accepts": [
+    "other"
+   ]
+  },
+  "asset": true,
+  "in_asset_edit_mode": true,
+  "hidden": false
+ },
+ "insect": {
+  "template": "chain",
+  "joints": 7,
+  "proposals_right": 7,
+  "proposed_wrong": [],
+  "bones_turning": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "bones": 14,
+  "fit_ms": 0.7,
+  "frame_ms": 0.05,
+  "preview_at_rest_mm": 0.0001,
+  "moved_bones": 7,
+  "source_untouched": true,
+  "saved": true,
+  "messages": [],
+  "contract_joints": [
+   [
+    "root",
+    "DEF-coxa",
+    "head"
+   ],
+   [
+    "bend_1",
+    "DEF-coxa",
+    "tail"
+   ],
+   [
+    "bend_2",
+    "DEF-femur",
+    "tail"
+   ],
+   [
+    "bend_3",
+    "DEF-tibia",
+    "tail"
+   ],
+   [
+    "bend_4",
+    "DEF-tarsus_1",
+    "tail"
+   ],
+   [
+    "bend_5",
+    "DEF-tarsus_2",
+    "tail"
+   ],
+   [
+    "tip",
+    "DEF-claw",
+    "tail"
+   ]
+  ],
+  "sockets": [
+   [
+    "other",
+    "tip"
+   ]
+  ],
+  "plug": {
+   "joint": "root",
+   "accepts": [
+    "other"
+   ]
+  },
+  "asset": true,
+  "in_asset_edit_mode": true,
+  "hidden": false
+ }
+}

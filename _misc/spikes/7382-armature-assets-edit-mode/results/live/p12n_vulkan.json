@@ -1,0 +1,68 @@
+{
+ "tag": "p12n",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "narrow at UI scale 1.0: the header is 539 px (539 units) and the Done button's check mark is in it",
+   "ok": true,
+   "header": 539,
+   "green": [
+    400.0,
+    952.0
+   ]
+  },
+  {
+   "name": "narrow at UI scale 1.25: the header is 539 px (431 units) and the Done button's check mark is in it",
+   "ok": true,
+   "header": 539,
+   "green": [
+    364.0,
+    919.0
+   ]
+  },
+  {
+   "name": "narrow: Part Edit still on",
+   "ok": true
+  }
+ ],
+ "headers_start": [
+  [
+   2,
+   1080,
+   1080,
+   true
+  ]
+ ],
+ "headers": {
+  "1.0": [
+   [
+    544,
+    538,
+    538,
+    true
+   ],
+   [
+    2,
+    539,
+    539,
+    true
+   ]
+  ],
+  "1.25": [
+   [
+    544,
+    538,
+    538,
+    true
+   ],
+   [
+    2,
+    539,
+    539,
+    true
+   ]
+  ]
+ },
+ "elapsed_s": 11.7,
+ "all_ok": true
+}

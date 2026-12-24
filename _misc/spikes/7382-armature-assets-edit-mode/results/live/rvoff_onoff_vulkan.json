@@ -1,0 +1,18 @@
+{
+ "tag": "rvoff_onoff",
+ "backend": "vulkan",
+ "checks": [],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "key_E": "EDIT_MESH",
+ "ctrl_wheel": "OBJECT",
+ "elapsed_s": 63.5,
+ "all_ok": true
+}

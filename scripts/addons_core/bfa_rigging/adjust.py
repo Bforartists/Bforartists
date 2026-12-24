@@ -106,7 +106,7 @@ def _contract_variant(variant):
 
 
 def anchors_from_bones(rig, coll, rec, stored):
-    """BFA #7288 (review): free bone edits are not lost. The landmark of a recipe is the head (or tail) of the bones whose recipe expression is that landmark (fk_forearm
+    """BFA #7288: free bone edits are not lost. The landmark of a recipe is the head (or tail) of the bones whose recipe expression is that landmark (fk_forearm
     starts at `elbow`, fk_hand ends at `hand_tip`, a spine socket bone starts at `sock_shoulder_L`). Where such a bone no longer sits on the stored anchor (more than 1 mm: an
     edit in Edit Mode) the anchor is read from the bone, the one that moved most when several bones share the landmark. -> {landmark: rig-space Vector}"""
     made = json.loads(coll["bfa_rigging_bones"]) if "bfa_rigging_bones" in coll else []
@@ -265,7 +265,7 @@ def _menus_restore_all():
 
 
 def _menus_tick():
-    """BFA #7288 (review): on a split 3D View (538 px) the header's menus pushed Build and Cancel out of sight. While the mode is on, a narrow header gets its menus collapsed
+    """BFA #7288: on a split 3D View (538 px) the header's menus pushed Build and Cancel out of sight. While the mode is on, a narrow header gets its menus collapsed
     (the area's own "Show Menus" switch) and, narrower still, loses the editor type button; both are put back when the header is wide again and when the session ends."""
     if not ADJ.get("active"):
         _menus_restore_all()
@@ -333,15 +333,17 @@ def check_alive():
         return
     gone = [n for n in list(ADJ.get("objs", {})) + list(ADJ.get("snap", [])) if n not in bpy.data.objects]
     rig = bpy.data.objects.get(ADJ["rig"]) if ADJ.get("rig") else None
-    # review patch: a Ctrl+Z inside Adjust Part right after a drop undoes the build of the part; the rig stays (other parts) but the part's collection is gone
+    # a Ctrl+Z inside Adjust Armature Asset right after a drop undoes the build of the part; the rig stays (other parts) but the part's collection is gone
     if rig is not None and any(p.get("coll") and p["coll"] not in rig.data.collections_all for p in ADJ.get("parts", [])):
-        gone.append("part collection")
+        gone.append("bone collection of the asset")
     if (ADJ.get("rig") and rig is None) or gone:
         print("BFA_RIG adjust ended: its objects are gone (undo or load)")
         end_session(quiet=True)
 
 
 def _start(context, kind, parts, title, guess_text, objs, targets_taken_default, skin_info=None, rig=None):
+    from . import wizard
+    wizard.end(context)
     end_session(context, quiet=True)
     clear_offer()
     wm = context.window_manager
@@ -360,8 +362,6 @@ def _start(context, kind, parts, title, guess_text, objs, targets_taken_default,
     wm.bfa_rig_adj_skin = bool((skin_info or {}).get("default", False))
     dg = context.evaluated_depsgraph_get()
     drop.ensure_highlights(dg, list(ADJ["objs"]))
-    if not bpy.app.timers.is_registered(_menus_tick):
-        bpy.app.timers.register(_menus_tick, first_interval=0.1)
     ADJ["draw_view"] = bpy.types.SpaceView3D.draw_handler_add(_draw_view, (), 'WINDOW', 'POST_VIEW')
     ADJ["draw_px"] = bpy.types.SpaceView3D.draw_handler_add(_draw_pixels, (), 'WINDOW', 'POST_PIXEL')
     try:
@@ -369,6 +369,8 @@ def _start(context, kind, parts, title, guess_text, objs, targets_taken_default,
     except Exception as ex:
         print("BFA_RIG: gizmo group not ensured:", ex)
     _redraw()
+    from . import entry
+    entry.set_status(context, "Adjust")          # BFA #7382: Enter and Esc are named, and where the buttons are when the tool settings bar is hidden
     print("BFA_RIG adjust started: %s, %s, %d anchors, guess: %s" % (kind, title, len(ADJ["flat"]), guess_text))
 
 
@@ -409,25 +411,27 @@ def begin_drop(context, state, defn):
     ADJ["obj_name"] = t["obj"].name if t.get("obj") is not None else None
     ADJ["notes"] = g.get("notes", {})
     ADJ["guess_kind"] = g.get("kind")
+    b = state.get("bias") or {}
+    ADJ["bias_note"] = "turned over: %s" % b["why"] if b.get("turned") else ""          # BFA #7382: the header says why the ends are this way round
     return part
 
 
 def begin_rig(context, rig, only_coll=None):
-    """Adjust a built kit rig: every part (Adjust Rig), or one (Adjust Part)"""
+    """Adjust a built kit rig: every part (Adjust Rig), or one (Adjust Armature Asset)"""
     parts = []
     for c in rig.data.collections_all:
         if "bfa_rigging_anchors" in c and "bfa_rigging_recipe" in c and (only_coll is None or c.name == only_coll):
             parts.append(part_from_rig(rig, c))
     if not parts:
-        raise RuntimeError("this armature holds no part of the kit that can be adjusted")
+        raise RuntimeError("this armature holds no armature asset of the kit that can be adjusted")
     objs = [o for o in bpy.data.objects if o.parent == rig and o.parent_type == 'BONE' and o.type in ('MESH', 'EMPTY')]
     meshes = []
     for o in objs:
         meshes += [m for m in ([o] + list(o.children_recursive)) if m.type == 'MESH']
     meshes = list({m.name: m for m in meshes}.values())
-    title = "Adjust: %s" % (parts[0]["label"] if len(parts) == 1 else "%d parts" % len(parts))
+    title = "Adjust: %s" % (parts[0]["label"] if len(parts) == 1 else "%d assets" % len(parts))
     skin = dict(offered=any(p["options"]["skin"] for p in parts), default=any(p["options"]["skin"] for p in parts), warning=None, reasons=[])
-    _start(context, "part" if len(parts) == 1 else "rig", parts, title, "the part as it was built", meshes, bool(meshes), skin, rig=rig)
+    _start(context, "part" if len(parts) == 1 else "rig", parts, title, "the asset as it was built", meshes, bool(meshes), skin, rig=rig)
     context.window_manager.bfa_rig_adj_parent = any(p["options"]["parent"] for p in parts)
     return parts
 
@@ -448,6 +452,8 @@ def end_session(context=None, quiet=False):
     except Exception:
         pass
     ADJ.clear()
+    from . import entry
+    entry.clear_status()
     _menus_restore_all()
     _redraw()
     if not quiet:
@@ -635,7 +641,7 @@ def _circle_pts(c, right, up, r, n=20):
 
 
 def bend_arrow(part):
-    """polylines of the arrow at the elbow / knee: where the joint bends to (the pole direction of the IK). For a part made in Part Edit it is the bend direction of the refit's frames
+    """polylines of the arrow at the elbow / knee: where the joint bends to (the pole direction of the IK). For a part made in Asset Edit Mode it is the bend direction of the refit's frames
     (the part's own bend side, or the placed one, or the flipped one)"""
     jn = part["joint_names"]
     if part.get("rest") and len(jn) >= 3:
@@ -717,6 +723,9 @@ def _draw_view():
 def _draw_pixels():
     if not ADJ.get("active"):
         return
+    from . import entry
+    if not entry.disp("labels"):          # BFA #7382: Display popover
+        return
     import blf
     region, rv3d = bpy.context.region, bpy.context.region_data
     if rv3d is None:
@@ -729,7 +738,7 @@ def _draw_pixels():
     hot_part = flat[hot][0] if hot is not None and hot < len(flat) else None
     for i, (pi, n) in enumerate(flat):
         part = ADJ["parts"][pi]
-        # BFA #7288 (review): up to 8 handles every name is drawn; with more, only the names of the hovered handle's part and of the handles the artist moved (26 names overlapped)
+        # BFA #7288: up to 8 handles every name is drawn; with more, only the names of the hovered handle's part and of the handles the artist moved (26 names overlapped)
         if len(flat) > 8 and not (pi == hot_part or n in part["moved"]):
             continue
         p = view3d_utils.location_3d_to_region_2d(region, rv3d, part["pos"][n])
@@ -846,7 +855,7 @@ def apply_session(context):
         rep = build_part.rebuild_part(rig, coll, part["pos"])
         attach.reseat_children(rig, kids, worlds)
         if wm.bfa_rig_adj_parent and taken_objects():
-            # review patch: only objects that hang from nothing yet are parented here. Pieces already bone-parented to the rig were reseated above on their own bones;
+            # only objects that hang from nothing yet are parented here. Pieces already bone-parented to the rig were reseated above on their own bones;
             # re-planning them by nearest bone moved other parts' pieces to this part and overrode bones the artist chose.
             attach.parent_objects(rig, rep["deform_bones"], [o for o in taken_objects() if o.parent is None])
         if wm.bfa_rig_adj_skin and part.get("mesh") and part["mesh"] in bpy.data.objects:
@@ -876,7 +885,7 @@ def reskin(rig, coll, mesh, deform_bones, part):
 
 
 def _parent_changed(s, c):
-    """review patch: an RNA update callback must return None (the lambdas returned a tuple: "ValueError: the return value must be None" on every session start)"""
+    """an RNA update callback must return None (the lambdas returned a tuple: "ValueError: the return value must be None" on every session start)"""
     if s.bfa_rig_adj_parent and s.bfa_rig_adj_skin:
         s.bfa_rig_adj_skin = False
     _redraw()

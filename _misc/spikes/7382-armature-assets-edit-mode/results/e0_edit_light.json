@@ -1,0 +1,48 @@
+{
+ "subject": "light",
+ "moved_starter": false,
+ "after_add": {
+  "mode": "EDIT_ARMATURE",
+  "rig": "Armature",
+  "bones": [
+   "Bone"
+  ],
+  "starter_tag": true,
+  "deform": [
+   false
+  ]
+ },
+ "state": {
+  "kind": "ok",
+  "guess": "mesh",
+  "needs_adjust": false,
+  "reason": ""
+ },
+ "mode_after": "EDIT_ARMATURE",
+ "rig_after": "Armature",
+ "armature_objects": [
+  "Armature"
+ ],
+ "selected_new_bones": 14,
+ "all_new_selected": true,
+ "bones_total": 15,
+ "starter_present": false,
+ "starter_removed_report": [
+  "Bone"
+ ],
+ "starter_tag_left": false,
+ "bind": "around the part: 137 of 666 vertices",
+ "joint_err_mm": {
+  "shoulder": 52.2,
+  "elbow": 35.0,
+  "wrist": 23.2
+ },
+ "mesh_modifier": [
+  "SUBSURF",
+  "ARMATURE"
+ ],
+ "mesh_parent": "Armature",
+ "validate": [
+  "armature: bfa_rig_body missing (required in the note)"
+ ]
+}

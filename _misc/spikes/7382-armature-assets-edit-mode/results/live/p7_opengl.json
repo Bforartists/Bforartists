@@ -1,0 +1,109 @@
+{
+ "tag": "p7",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "P7: Edit Part from the shelf's context menu opened Part Edit on a copy of the library part",
+   "ok": true,
+   "active": true,
+   "part_name": "Hand arm"
+  },
+  {
+   "name": "P7: the joints and the socket of the part are there",
+   "ok": true,
+   "joints": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ],
+   "sockets": [
+    "digit_l"
+   ]
+  },
+  {
+   "name": "P7: dragging the last joint's handle onto another bone end rebinds it (snaps to the end)",
+   "ok": true,
+   "joint": {
+    "id": "hand_tip",
+    "label": "Hand tip",
+    "bone": "span.L",
+    "end": "tail"
+   },
+   "wanted": [
+    "span.L",
+    "tail"
+   ]
+  },
+  {
+   "name": "P7: marked again as a part under the new name",
+   "ok": true,
+   "asset_name": "Hand arm v2"
+  },
+  {
+   "name": "P7: the contract holds the moved joint",
+   "ok": true,
+   "joints": [
+    [
+     "shoulder",
+     "DEF-upper.L",
+     "head"
+    ],
+    [
+     "elbow",
+     "DEF-upper.L",
+     "tail"
+    ],
+    [
+     "wrist",
+     "DEF-fore.L",
+     "tail"
+    ],
+    [
+     "hand_tip",
+     "span.L",
+     "tail"
+    ]
+   ]
+  },
+  {
+   "name": "P7: the re-marked part is in the shelf and can be dragged",
+   "ok": true,
+   "tile": {
+    "Hand arm v2": 0
+   }
+  },
+  {
+   "name": "P7: dropped again: a rig was built from the changed part",
+   "ok": true,
+   "how": "built"
+  },
+  {
+   "name": "P7: the built part records the changed contract (hand tip bound to the moved bone end)",
+   "ok": true,
+   "bone": "span.L"
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 4.1208014488220215
+  }
+ },
+ "tile_pos": [
+  42,
+  87.5
+ ],
+ "calibrate": true,
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Hand arm v2": 0
+ },
+ "elapsed_s": 26.7,
+ "all_ok": true
+}

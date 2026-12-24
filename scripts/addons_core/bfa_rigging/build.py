@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Build one rig part into a scene (round 2 of #7178; the #7179 builder turned from a script into a function).
+"""Build one armature asset into a scene (round 2 of #7178; the #7179 builder turned from a script into a function).
 
 build_part(recipe, landmarks, ...) adds the bones of a part (recipe JSON) to an existing armature, or to a new armature at the
 mesh's frame, and writes pose settings, constraints, properties, drivers, the rig description (note anim-rig-08, version 1) and
@@ -60,7 +60,7 @@ _BINOPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
 def _ev(expr, env):
     """Recipe expressions come from a part asset's custom properties, i.e. from a file that may not be ours. They are parsed with the
     ast module and only numbers, names from `env`, + - * /, unary minus and calls of names in `env` (the vector helpers) are
-    evaluated; anything else raises. (Round 3 review: an empty __builtins__ eval is not a sandbox.)"""
+    evaluated; anything else raises. (An empty __builtins__ eval is not a sandbox.)"""
     def run(n):
         if isinstance(n, ast.Expression):
             return run(n.body)
@@ -108,7 +108,7 @@ def _used_ids(arm):
 
 
 def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, side="L", mesh=None, variant="arm", seed=None,
-               switch="driver", mask_radius=None, name=None, region=None, bind_mode="auto", proxy=None, frame=None, meta=None, avoid_names=()):
+               switch="driver", mask_radius=None, name=None, region=None, bind_mode="auto", proxy=None, frame=None, meta=None, avoid_names=(), fresh_skin=False):
     """-> report dict. landmarks: {name: world position} for the landmarks the recipe names.
     armature: an existing armature object to add to (Edit Mode on it); None = a new armature at the mesh's frame.
     socket_bone: name of the bone the root bones are parented to (the socket); None = the recipe's shared root bone.
@@ -147,7 +147,7 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     for k, expr in rec["derive"].items():
         env[k] = _ev(expr, env)
     for need in rec["landmarks"]:
-        assert need in lm, "missing landmark %s for part %s" % (need, rec["part"])
+        assert need in lm, "missing landmark %s for asset %s" % (need, rec["part"])
     first_new = len(arm.bones)
     before = set(b.name for b in arm.bones)
 
@@ -194,7 +194,7 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     for n, k, ref in deferred:
         setattr(eb[n], k, eb[ref])
     bpy.ops.object.mode_set(mode='OBJECT')
-    # round 4 review: remember which bones hang from the part's socket (or from the root bone when there is none) so a spine built later can take them over
+    # remember which bones hang from the part's socket (or from the root bone when there is none) so a spine built later can take them over
     for b in rec["bones"]:
         if b["name"] in made and (b.get("parent") or "").startswith("@") and b["name"] in arm.bones:
             arm.bones[b["name"]]["bfa_rig_attach"] = (rec.get("description") or {}).get("plug", "")
@@ -282,16 +282,19 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
 
     # --- bind the mesh ---
     deform_new = [n for n in made if arm.bones[n].use_deform]
+    # BFA #7382: fresh_skin = the mesh is skinned to this armature for the first time (a drop in Armature Edit Mode builds into an existing armature): its weights are
+    # limited around the part like those of a new armature, else the whole body follows the arm
+    new_skin = new_armature or fresh_skin
     report["bones"] = made
     report["deform_bones"] = deform_new
     report["sockets_out"] = sockets_out
     report["part_collection"] = part_collection.name if part_collection else None
     if mesh is not None and deform_new:
         if bind_mode == "proxy" and proxy is not None:
-            report["bind"] = bind_via_proxy(mesh, rig, deform_new, new_armature, mask_radius if mask_radius else 0.05, region, proxy)
+            report["bind"] = bind_via_proxy(mesh, rig, deform_new, new_skin, mask_radius if mask_radius else 0.05, region, proxy)
         else:
-            report["bind"] = bind_mesh(mesh, rig, deform_new, new_armature, mask_radius if mask_radius else 0.05, region)
-        report["weights"] = finalize_weights(mesh, rig, deform_new, new_armature, rec["part"] == "spine", (report["bind"] or {}).pop("dense", None), reach=1.6 * (mask_radius if mask_radius else 0.05))
+            report["bind"] = bind_mesh(mesh, rig, deform_new, new_skin, mask_radius if mask_radius else 0.05, region)
+        report["weights"] = finalize_weights(mesh, rig, deform_new, new_skin, rec["part"] == "spine", (report["bind"] or {}).pop("dense", None), reach=1.6 * (mask_radius if mask_radius else 0.05))
     report["ms"] = (time.perf_counter() - t_start) * 1000.0
     report["armature"] = rig.name
     return report
@@ -436,7 +439,7 @@ def rebuild_part(rig, collection, landmarks):
         h0, t0 = e.head.copy(), e.tail.copy()
         e.head, e.tail = _ev(b["head"], env), _ev(b["tail"], env)
         if (e.head - h0).length > 1e-6 or (e.tail - t0).length > 1e-6:
-            really.append(b["name"])         # review patch: the report counted every bone written, not the bones that moved
+            really.append(b["name"])         # the report counted every bone written, not the bones that moved
         y = (e.tail - e.head).normalized()
         x = env[b.get("x", "hinge")] if b.get("x", "hinge") in env else Vector((1, 0, 0))
         z = x.cross(y)
@@ -483,7 +486,7 @@ def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
         segs = [(n, Vector(rig.data.bones[n].head_local), Vector(rig.data.bones[n].tail_local)) for n in new_deform]
         Mi = rig.matrix_world.inverted() @ mesh.matrix_world
         fixed = 0
-        # review patch: only the new bones' groups count; the user's own groups (masks, pins) say nothing about the bind
+        # only the new bones' groups count; the user's own groups (masks, pins) say nothing about the bind
         bone_groups = {mesh.vertex_groups[n].index for n in new_deform if n in mesh.vertex_groups}
         for v in mesh.data.vertices:
             if any(g.weight > 0.0 and g.group in bone_groups for g in v.groups):
@@ -504,7 +507,7 @@ def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
             segs2 = [(Vector(rig.data.bones[n].head_local), Vector(rig.data.bones[n].tail_local)) for n in new_deform]
             r1, r2 = mask_radius, 1.6 * mask_radius
             unweighted = 0
-            # review patch: the falloff touches only the new bones' groups; the user's own vertex groups were removed on every far vertex
+            # the falloff touches only the new bones' groups; the user's own vertex groups were removed on every far vertex
             bone_groups = {mesh.vertex_groups[n].index for n in new_deform if n in mesh.vertex_groups}
             for v in mesh.data.vertices:
                 p = Mi2 @ v.co
@@ -525,7 +528,7 @@ def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
                 if m <= 0.0:
                     unweighted += 1
             info["vertices_unweighted_beyond_mask"] = unweighted
-            # review patch: the report said "mesh bound (whole mesh)" while only the part's neighbourhood keeps weights
+            # the report said "mesh bound (whole mesh)" while only the part's neighbourhood keeps weights
             info["mode"] = "around the part: %d of %d vertices" % (len(mesh.data.vertices) - unweighted, len(mesh.data.vertices))
         return info
     # a temporary armature with the new deform bones only, and a copy of the mesh without groups
@@ -768,7 +771,7 @@ def bind_via_proxy(mesh, rig, new_deform, new_armature, mask_radius, region, pro
     return info
 
 
-# ----------------------------------------------------------------------------------------------------------- round 4 review: weights that sum to 1
+# ----------------------------------------------------------------------------------------------------------- weights that sum to 1
 # The Armature modifier divides by the total weight of a vertex, so a vertex with 0.04 of one bone moves FULLY with it, and a vertex with no weight does not move at
 # all: both tear the mesh when a control is posed (feet 496 edges over 2x, head 51x on the female). The falloff of a part therefore only helps when what is left
 # over (1 - the part's weight) belongs to somebody. finalize_weights() makes every vertex of the bound mesh sum to 1 over the rig's deform bones:

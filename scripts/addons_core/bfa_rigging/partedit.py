@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Part Edit mode (research prototype, #7324): an ordinary armature becomes a drag-and-drop rig part, in the viewport, with no code and no nodes.
+"""Asset Edit Mode (research prototype, #7324): an ordinary armature becomes a drag-and-drop armature asset, in the viewport, with no code and no nodes.
 
 The artist sees the armature with a small dot at every bone end. A click on a dot makes it a JOINT of the part (named from a short list by kind, or free text); the joints in
 order are the chain the drop places. One joint is the PLUG (where the part attaches), sockets sit on bone ends (rings, like the drop sockets), and a first guess (the longest deform
-chain, named by kind and position) is offered when the mode opens. Mark as Part checks the contract, writes it on the armature, marks the armature as an asset with a tile picture
+chain, named by kind and position) is offered when the mode opens. Save Armature Asset checks the contract, writes it on the armature, marks the armature as an asset with a tile picture
 and the shelf shows it at once. Test leaves the mode and starts the drop of the part. Done keeps the draft on the armature; Cancel leaves it as it was.
 
-The session (PE, a dict; empty = not editing) holds a working copy of the contract (contract.py). Nothing on the armature changes before Done / Mark as Part / Test, so Cancel
+The session (PE, a dict; empty = not editing) holds a working copy of the contract (contract.py). Nothing on the armature changes before Done / Save Armature Asset / Test, so Cancel
 and Ctrl+Z (a small history of its own, as in the adjust mode) never touch the file's undo. The handles are a gizmo group (the view stays free: orbit, pan, zoom, numpad), drawn like
 the adjust mode's. Same look: yellow handles, blue when changed, white when hot, names next to the handles.
 """
@@ -39,7 +39,7 @@ COL_DOT = (0.75, 0.8, 0.9, 0.8)
 COL_LINE = (1.0, 0.95, 0.55, 0.9)
 COL_RO = (0.7, 0.7, 0.75, 1.0)
 LABEL_GAP_PX = 34            # joint labels closer than this (px) to one already drawn are left out unless selected or hot
-LAST = {}                     # numbers of the last Mark as Part / save, read by the tests
+LAST = {}                     # numbers of the last Save Armature Asset / save, read by the tests
 
 
 def active():
@@ -64,7 +64,7 @@ def view():
 
 
 def bone_names():
-    """the bones the session works on: every bone of the armature, or the bones of one part of a built rig (Edit Part on a dropped copy)"""
+    """the bones the session works on: every bone of the armature, or the bones of one part of a built rig (Edit Armature Asset on a dropped copy)"""
     rig = rig_of()
     sub = PE.get("subset")
     if rig is None:
@@ -125,23 +125,23 @@ def push_history():
 def history_undo():
     st = PE.get("undo", [])
     if not st:
-        return "Part Edit: nothing to undo (no edit left)"
+        return "Asset Edit Mode: nothing to undo (no edit left)"
     PE.setdefault("redo", []).append((snapshot(), PE.get("sel")))
     PE["c"], PE["sel"] = st.pop()
     sync_props()
     _redraw()
-    return "Part Edit: edit undone (%d left)" % len(st)
+    return "Asset Edit Mode: edit undone (%d left)" % len(st)
 
 
 def history_redo():
     rd = PE.get("redo", [])
     if not rd:
-        return "Part Edit: nothing to redo"
+        return "Asset Edit Mode: nothing to redo"
     PE.setdefault("undo", []).append((snapshot(), PE.get("sel")))
     PE["c"], PE["sel"] = rd.pop()
     sync_props()
     _redraw()
-    return "Part Edit: edit redone"
+    return "Asset Edit Mode: edit redone"
 
 
 def check_alive():
@@ -453,8 +453,10 @@ def readonly_layout(c):
 
 
 def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=None, ro_pos=None, as_view=None):
-    """Opens Part Edit on an armature object. The contract is the armature's own (an earlier Done or Mark as Part), else the first guess from its deform chain. `readonly`: a shipped
+    """Opens Asset Edit Mode on an armature object. The contract is the armature's own (an earlier Done or Save Armature Asset), else the first guess from its deform chain. `readonly`: a shipped
     part (no armature of its own to edit): the joints are shown, nothing can be changed, and Duplicate to edit makes an armature part from it."""
+    from . import wizard
+    wizard.end(context)
     end_session(context, quiet=True)
     A.end_session(context, quiet=True)
     mode_came_from = context.mode
@@ -468,7 +470,7 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
             guessed = True
         elif c["builder"]["kind"] != "armature":
             readonly = True
-            notice = notice or "This part is built from recipes: it opens read-only."
+            notice = notice or "This asset is built from recipes: it opens read-only."
     c = copy.deepcopy(c)
     wm = context.window_manager
     PE.clear()
@@ -499,8 +501,6 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
     if C.variant_of(c)["joints"]:
         PE["sel"] = ("joint", 0)
     sync_props()
-    if not bpy.app.timers.is_registered(_menus_tick):
-        bpy.app.timers.register(_menus_tick, first_interval=0.1)
     PE["draw_view"] = bpy.types.SpaceView3D.draw_handler_add(_draw_view, (), 'WINDOW', 'POST_VIEW')
     PE["draw_px"] = bpy.types.SpaceView3D.draw_handler_add(_draw_pixels, (), 'WINDOW', 'POST_PIXEL')
     try:
@@ -508,6 +508,8 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
     except Exception as ex:
         print("BFA_RIG: part gizmo group not ensured:", ex)
     _redraw()
+    from . import entry
+    entry.set_status(context, "Asset Edit Mode")
     print("BFA_RIG part edit started: %s, %d joints%s%s" % (c["name"], len(C.variant_of(c)["joints"]), ", first guess" if guessed else "", ", read-only" if readonly else ""))
     return PE
 
@@ -534,6 +536,8 @@ def end_session(context=None, quiet=False, restore=False):
     except Exception:
         pass
     PE.clear()
+    from . import entry
+    entry.clear_status()
     _menus_restore()
     if mode_back and rig is not None and rig.name in bpy.data.objects:
         try:
@@ -586,14 +590,30 @@ def validate():
     return err, warn
 
 
+def limb_warning():
+    """The sentence about bones that are neither on the asset's chain nor its controls (contract.outside_limb), "" when there are none. Read while drawing, so it is kept for
+    the joints it was made for. A cut-out copy of a built rig is left alone: only its own bones are saved."""
+    rig = rig_of() if PE.get("active") else None
+    if rig is None or PE.get("coll"):
+        return ""
+    js = view()["joints"]
+    key = (rig.name, len(rig.data.bones), tuple((j.get("bone"), j.get("end")) for j in js))
+    if PE.get("limb_key") != key:
+        PE["limb_key"], PE["limb_text"] = key, C.outside_limb_sentence(len(C.outside_limb(rig, js)))
+    return PE["limb_text"]
+
+
 def mark_as_part(context):
     """Checks the contract, writes it, marks the armature as an asset (tag bfa_rig_part) with a tile picture; the shelf shows it at once. -> (ok, [messages])"""
     rig = rig_of()
     if PE.get("readonly"):
-        return False, ["This part is read-only. Use Duplicate to edit first."]
+        return False, ["This asset is read-only. Use Duplicate to edit first."]
     c = PE["c"]
     update_finder(c, rig)
     err, warn = validate()
+    extra = limb_warning()          # one limb per asset: said at save, never a reason to refuse
+    if extra:
+        warn = warn + [extra]
     if err:
         return False, err + warn
     source_description(rig, c)
@@ -601,7 +621,7 @@ def mark_as_part(context):
         rig.name = c["name"]
         c["name"] = rig.name
         PE["rig"] = rig.name
-    c["id"] = C.unique_part_id(C.slug(c["name"]), c["name"])          # review patch: a part called "Arm" must not take the shipped Arm's variant id (the finder and joint list are keyed by it)
+    c["id"] = C.unique_part_id(C.slug(c["name"]), c["name"])          # a part called "Arm" must not take the shipped Arm's variant id (the finder and joint list are keyed by it)
     v = C.variant_of(c)
     v["id"] = c["id"]
     v["label"] = c.get("label") or c["name"]
@@ -619,7 +639,7 @@ def mark_as_part(context):
         rig.asset_mark()
     if not any(t.name == "bfa_rig_part" for t in rig.asset_data.tags):
         rig.asset_data.tags.new("bfa_rig_part")
-    rig.asset_data.description = c.get("description") or "Rig part made in Part Edit: %d joints, %s." % (len(v["joints"]), c["kind"])
+    rig.asset_data.description = c.get("description") or "Armature asset made in Asset Edit Mode: %d joints, %s." % (len(v["joints"]), c["kind"])
     with bpy.context.temp_override(id=rig):
         bpy.ops.ed.lib_id_load_custom_preview(filepath=png)
     try:
@@ -634,7 +654,7 @@ def mark_as_part(context):
 
 
 def _mark_dropped_copy(context, rig, c):
-    """a part cut out of a built rig (Edit Part on a dropped copy): its bones are copied into a new armature object, which becomes the asset"""
+    """a part cut out of a built rig (Edit Armature Asset on a dropped copy): its bones are copied into a new armature object, which becomes the asset"""
     from . import refit
     bones = json.loads(rig.data.collections_all[PE["coll"]]["bfa_rigging_bones"])
     new, stats = refit.extract_armature(rig, bones, c["name"])
@@ -655,11 +675,11 @@ def done(context):
     if not PE.get("readonly"):
         write_draft()
     end_session(context, restore=True)
-    return "Part Edit: done"
+    return "Asset Edit Mode: done"
 
 
 def cancel(context):
-    temp = PE.get("temp_object")          # review patch: a copy that Part Edit itself made (Duplicate to edit, Edit Part on a library part) goes away again on Cancel
+    temp = PE.get("temp_object")          # a copy that Asset Edit Mode itself made (Duplicate to edit, Edit Armature Asset on a library part) goes away again on Cancel
     end_session(context, restore=True)
     ob = bpy.data.objects.get(temp) if temp else None
     if ob is not None and ob.type == 'ARMATURE':
@@ -667,7 +687,7 @@ def cancel(context):
         bpy.data.objects.remove(ob)
         if arm is not None and arm.users == 0:
             bpy.data.armatures.remove(arm)
-    return "Part Edit: cancelled, nothing changed"
+    return "Asset Edit Mode: cancelled, nothing changed"
 
 
 # --------------------------------------------------------------------------------------------- the handles (a gizmo group)
@@ -773,7 +793,7 @@ class BFA_RIG_GT_part_handle(bpy.types.Gizmo):
 
 class BFA_RIG_GGT_part(bpy.types.GizmoGroup):
     bl_idname = "BFA_RIG_GGT_part"
-    bl_label = "Rig kit part handles"
+    bl_label = "Rig kit asset handles"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'WINDOW'
     bl_options = set()
@@ -844,7 +864,8 @@ def _draw_view():
         sh_l.uniform_float("lineWidth", w)
         sh_l.uniform_float("color", col)
         b.draw(sh_l)
-    if not ro:
+    from . import entry          # BFA #7382: the Display popover can hide the dots and the labels
+    if not ro and entry.disp("dots"):
         for n, e, p in candidates():                        # the dots: every bone end that could become a joint
             disc(p, DOT_PX, COL_DOT)
     v = view()
@@ -876,6 +897,9 @@ def _draw_view():
 
 def _draw_pixels():
     if not PE.get("active"):
+        return
+    from . import entry
+    if not entry.disp("labels"):          # BFA #7382: Display popover
         return
     import blf
     region, rv3d = bpy.context.region, bpy.context.region_data
@@ -914,11 +938,41 @@ def _draw_pixels():
         blf.position(font, p.x - 14 * ui, p.y + dy, 0)
         blf.draw(font, txt)
     lines = ([PE["notice"]] if PE.get("readonly") and PE.get("notice") else []) + list(PE.get("messages", []))
+    extra = "" if PE.get("readonly") else limb_warning()          # in sight before Save is pressed
+    if extra and extra not in lines:
+        lines.insert(0, extra)
     blf.size(font, int(round(15 * ui)))
-    for k, ln in enumerate(lines[:8]):
+    # the header, the tool settings bar, the tool shelf and the sidebar lie OVER the viewport: the lines start below and between them and wrap (they ran under them)
+    left, right, top = 0, region.width, region.height
+    for r in bpy.context.area.regions:
+        if r.height <= 1 or r.width <= 1:
+            continue
+        if r.type in ('HEADER', 'TOOL_HEADER') and r.y + r.height / 2 > region.y + region.height / 2:
+            top = min(top, r.y - region.y)
+        elif r.type in ('TOOLS', 'UI'):
+            if r.x + r.width / 2 < region.x + region.width / 2:
+                left = max(left, r.x + r.width - region.x)
+            else:
+                right = min(right, r.x - region.x)
+    width = max(right - left - 40 * ui, 200 * ui)
+    rows = []
+    for ln in lines:
+        row = ""
+        for word in ln.split(" "):
+            longer = row + " " + word if row else word
+            if row and blf.dimensions(font, longer)[0] > width:
+                rows.append(row)
+                row = word
+            else:
+                row = longer
+        rows.append(row)
+    blf.enable(font, blf.SHADOW)
+    blf.shadow(font, 5, 0.0, 0.0, 0.0, 0.9)
+    for k, text in enumerate(rows[:8]):
         blf.color(font, 1.0, 0.85, 0.3, 1.0)
-        blf.position(font, 20 * ui, region.height - (40 + 20 * k) * ui, 0)
-        blf.draw(font, ln)
+        blf.position(font, left + 20 * ui, top - (24 + 20 * k) * ui, 0)
+        blf.draw(font, text)
+    blf.disable(font, blf.SHADOW)
 
 
 # --------------------------------------------------------------------------------------------- the header: narrow headers give up their menus, as in the adjust mode
@@ -963,9 +1017,9 @@ def save_to_library(context, overwrite=False):
     rig = bpy.data.objects.get(PE["rig"]) if PE.get("active") else context.object
     folder = library_folder(context)
     if not folder:
-        return False, "No parts library folder is set. Choose one in the add-on preferences (or the Rig tab)."
+        return False, "No asset library folder is set. Choose one in the add-on preferences (or the Rig tab)."
     if rig is None or rig.type != 'ARMATURE' or not C.has(rig) or rig.asset_data is None:
-        return False, "Mark the armature as a part first."
+        return False, "Save the armature as an armature asset first."
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, C.slug(rig.name, "part") + ".blend")
     if os.path.exists(path) and not overwrite:
@@ -980,8 +1034,10 @@ def save_to_library(context, overwrite=False):
 
 def register_library(context, folder):
     libs = context.preferences.filepaths.asset_libraries
-    name = "Rig Kit User Parts"
+    name = "Rig Kit User Assets"
     for l in libs:
+        if l.name == "Rig Kit User Parts":          # BFA #7382: renamed in place
+            l.name = name
         if l.name == name:
             if os.path.normcase(os.path.abspath(l.path)) != os.path.normcase(os.path.abspath(folder)):
                 l.path = folder
@@ -989,27 +1045,51 @@ def register_library(context, folder):
     libs.new(name=name, directory=folder)
 
 
+@bpy.app.handlers.persistent
+def _before_save(_dummy):
+    """rest position and In Front are on for the session only; a file saved meanwhile must hold the armature's own settings"""
+    rig = rig_of() if PE.get("active") else None
+    if rig is not None:
+        rig.data.pose_position = PE["pose_position"]
+        rig.show_in_front = PE["show_front"]
+
+
+@bpy.app.handlers.persistent
+def _after_save(_dummy):
+    rig = rig_of() if PE.get("active") else None
+    if rig is not None:
+        rig.data.pose_position = 'REST'
+        rig.show_in_front = True
+
+
+def _handlers():
+    h = bpy.app.handlers
+    return [(h.save_pre, _before_save), (h.save_post, _after_save), (h.save_post_fail, _after_save)]
+
+
 def register():
+    for lst, fn in _handlers():
+        lst.append(fn)
     for c in (BFA_RIG_GT_part_handle, BFA_RIG_GGT_part):
         bpy.utils.register_class(c)
     wm = bpy.types.WindowManager
     P = bpy.props
-    wm.bfa_rig_pe_name = P.StringProperty(name="Name", description="The part's name: the asset name in the shelf", default="", update=_upd("name"), options={'SKIP_SAVE'})
-    wm.bfa_rig_pe_label = P.StringProperty(name="Label", description="The label the part gets in a rig (Arm.L, Tail)", default="", update=_upd("label"), options={'SKIP_SAVE'})
-    wm.bfa_rig_pe_kind = P.EnumProperty(name="Kind", items=C.KINDS, default="chain", update=_upd("kind"), options={'SKIP_SAVE'}, description="What the part is: the names offered for its joints and the finder it uses follow the kind")
+    wm.bfa_rig_pe_name = P.StringProperty(name="Name", description="The asset's name in the shelf", default="", update=_upd("name"), options={'SKIP_SAVE'})
+    wm.bfa_rig_pe_label = P.StringProperty(name="Label", description="The label the asset gets in a rig (Arm.L, Tail)", default="", update=_upd("label"), options={'SKIP_SAVE'})
+    wm.bfa_rig_pe_kind = P.EnumProperty(name="Kind", items=C.KINDS, default="chain", update=_upd("kind"), options={'SKIP_SAVE'}, description="What the asset is: the names offered for its joints and the finder it uses follow the kind")
     wm.bfa_rig_pe_sides = P.EnumProperty(name="Sides", items=C.SIDE_MODES, default="LR", update=_upd("sides"), options={'SKIP_SAVE'}, description="Left and right (names flip with the side) or built once on the middle")
-    wm.bfa_rig_pe_accepts = P.EnumProperty(name="Plugs into", items=[("NONE", "Nothing (root)", "The part is the root of a character")] + [(k, l, d) for k, l, d in C.SOCKET_KINDS], default="limb_root",
-                                           update=_upd("accepts"), options={'SKIP_SAVE'}, description="The kind of socket the part's plug goes into")
+    wm.bfa_rig_pe_accepts = P.EnumProperty(name="Plugs into", items=[("NONE", "Nothing (root)", "The asset is the root of a character")] + [(k, l, d) for k, l, d in C.SOCKET_KINDS], default="limb_root",
+                                           update=_upd("accepts"), options={'SKIP_SAVE'}, description="The kind of socket the asset's plug goes into")
     wm.bfa_rig_pe_use = P.EnumProperty(name="Finder", items=[("limb", "Limb", "Find a limb on a mesh by its thickness"), ("trunk", "Trunk", "Find a trunk on a mesh"),
                                                               ("chain", "Chain", "Place the joints along any chain at the proportions they were made with"), ("none", "None", "No search: sockets and the default shape only")],
-                                       default="chain", update=_upd("use"), options={'SKIP_SAVE'}, description="Which search the drop uses to place the part on a mesh")
+                                       default="chain", update=_upd("use"), options={'SKIP_SAVE'}, description="Which search the drop uses to place the asset on a mesh")
     wm.bfa_rig_pe_joint_name = P.StringProperty(name="Joint name", description="Name of the selected joint: type any text, or pick one from the list", default="", update=_upd("joint_name"), options={'SKIP_SAVE'})
     wm.bfa_rig_pe_click = P.EnumProperty(name="A click on a bone end adds", items=[("JOINT", "Joint", "A click on a bone end makes it a joint"), ("SOCKET", "Socket", "A click on a bone end makes it a socket")],
                                          default="JOINT", options={'SKIP_SAVE'})
     wm.bfa_rig_pe_sock_kind = P.EnumProperty(name="Socket kind", items=C.SOCKET_KINDS, default="limb_root", options={'SKIP_SAVE'})
     wm.bfa_rig_pe_sock_side = P.EnumProperty(name="Socket side", items=[("NONE", "None", ""), ("L", "Left", ""), ("R", "Right", ""), ("C", "Centre", "")], default="NONE", options={'SKIP_SAVE'})
-    wm.bfa_rig_library_folder = P.StringProperty(name="Parts library folder", subtype='DIR_PATH', default="", options={'SKIP_SAVE'},
-                                                 description="A folder for your own rig parts: Save to Library writes one .blend per part here (the add-on preferences hold the same setting)")
+    wm.bfa_rig_library_folder = P.StringProperty(name="Asset library folder", subtype='DIR_PATH', default="", options={'SKIP_SAVE'},
+                                                 description="A folder for your own armature assets: Save to Library writes one .blend per asset here (the add-on preferences hold the same setting)")
 
 
 def register_saved_library():
@@ -1024,6 +1104,9 @@ def register_saved_library():
 
 def unregister():
     end_session(quiet=True)
+    for lst, fn in _handlers():
+        if fn in lst:
+            lst.remove(fn)
     if bpy.app.timers.is_registered(_menus_tick):
         bpy.app.timers.unregister(_menus_tick)
     for c in (BFA_RIG_GGT_part, BFA_RIG_GT_part_handle):

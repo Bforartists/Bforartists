@@ -1,0 +1,26 @@
+{
+ "case": "sculpt3k",
+ "mode": "proxy",
+ "kind": "ok",
+ "reason": "",
+ "state_ms": 269.1,
+ "release_ms": 444.6,
+ "bind": {
+  "heat_groups": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "proxy_vertices_without_heat_weights": 0,
+  "mode": "from proxy (5844 vertices): 2990 of 2990 real vertices weighted",
+  "vertices_changed": 2990,
+  "vertices": 2990,
+  "heat_ms": 251.01109998649918,
+  "ms": 316.10909997834824
+ },
+ "build_ms": 433.7,
+ "vertices": 2990,
+ "weighted_vertices": 2990
+}

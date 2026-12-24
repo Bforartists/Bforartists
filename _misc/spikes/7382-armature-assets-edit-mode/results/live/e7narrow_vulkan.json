@@ -1,0 +1,87 @@
+{
+ "tag": "e7narrow",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "adjust on in Edit Mode",
+   "ok": true
+  },
+  {
+   "name": "Asset Edit Mode on",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.571183919906616
+  }
+ },
+ "widths": {
+  "edit_1.0": {
+   "HEADER": [
+    538,
+    539
+   ],
+   "TOOL_HEADER": [
+    538,
+    539
+   ]
+  },
+  "edit_1.25": {
+   "HEADER": [
+    538,
+    539
+   ],
+   "TOOL_HEADER": [
+    538,
+    539
+   ]
+  },
+  "adjust_1.0": {
+   "HEADER": [
+    538,
+    539
+   ],
+   "TOOL_HEADER": [
+    538,
+    539
+   ]
+  },
+  "adjust_1.25": {
+   "HEADER": [
+    538,
+    539
+   ],
+   "TOOL_HEADER": [
+    538,
+    539
+   ]
+  },
+  "asset_1.0": {
+   "HEADER": [
+    538,
+    539
+   ],
+   "TOOL_HEADER": [
+    538,
+    539
+   ]
+  },
+  "asset_1.25": {
+   "HEADER": [
+    538,
+    539
+   ],
+   "TOOL_HEADER": [
+    538,
+    539
+   ]
+  }
+ },
+ "elapsed_s": 15.9,
+ "all_ok": true
+}

@@ -1,0 +1,18 @@
+{
+ "tag": "rvoff_swap",
+ "backend": "opengl",
+ "checks": [],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "key_E": "EDIT_MESH",
+ "ctrl_wheel": "OBJECT",
+ "elapsed_s": 68.9,
+ "all_ok": true
+}

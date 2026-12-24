@@ -1,0 +1,60 @@
+{
+ "tag": "warn_two",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "the wizard opens on the first try",
+   "ok": true
+  },
+  {
+   "name": "What is it: the warning as expected",
+   "ok": true,
+   "text": "4 bones are not part of this limb and will be saved with it. One limb per asset for now."
+  },
+  {
+   "name": "Enter is Next up to the name step",
+   "ok": true,
+   "step": "name"
+  },
+  {
+   "name": "name step: the warning as expected",
+   "ok": true,
+   "text": "4 bones are not part of this limb and will be saved with it. One limb per asset for now."
+  },
+  {
+   "name": "Enter at the name step saves",
+   "ok": true,
+   "wizard": false,
+   "asset_edit": true
+  },
+  {
+   "name": "after the save: the warning is in Asset Edit Mode's lines",
+   "ok": true,
+   "messages": [
+    "4 bones are not part of this limb and will be saved with it. One limb per asset for now."
+   ],
+   "limb": "4 bones are not part of this limb and will be saved with it. One limb per asset for now."
+  },
+  {
+   "name": "Save in Asset Edit Mode saves and ends the mode",
+   "ok": true,
+   "result": "{'FINISHED'}"
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.0096155405044556
+  }
+ },
+ "warn_what": "4 bones are not part of this limb and will be saved with it. One limb per asset for now.",
+ "warn_name": "4 bones are not part of this limb and will be saved with it. One limb per asset for now.",
+ "messages": [
+  "4 bones are not part of this limb and will be saved with it. One limb per asset for now."
+ ],
+ "elapsed_s": 17.4,
+ "all_ok": true
+}

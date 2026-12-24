@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Drag a rig part from the asset shelf to a glowing target and build it on release (research prototype, #7178 rounds 3 and 4).
+"""Drag an armature asset from the asset shelf to a glowing target and build it on release (research prototype, #7178 rounds 3 and 4).
 
   BFA_RIG_OT_drop_part       modal: follows the mouse, finds the target, pre-draws what will be built, builds on release
   BFA_RIG_OT_remove_last     removes the part built last
@@ -27,6 +27,7 @@ from bpy.props import EnumProperty, StringProperty, BoolProperty, FloatProperty
 from . import placement
 from . import tube
 from . import limb
+from . import bias
 from . import guess as guesses
 from . import attach
 from . import build as build_part
@@ -40,8 +41,8 @@ COL_BONE = (0.9, 0.9, 0.95, 0.95)        # ghost bone joints
 COL_BONE_EDGE = (1.0, 0.95, 0.55, 1.0)   # ghost bone outlines: bright yellow-white so they read over a grey mesh
 COL_RING = (0.25, 1.0, 0.45, 0.55)       # rings along the limb
 COL_PATCH = (0.25, 1.0, 0.45, 0.30)      # the area of the target mesh the part will be built into
-COL_TARGET_LINE = (1.0, 1.0, 1.0, 0.55)   # round 4: the target mesh under the cursor, white (the maintainer's suggestion): its edges ...
-COL_TARGET_FILL = (1.0, 1.0, 1.0, 0.10)   # ... and a faint white skin
+COL_TARGET_LINE = (1.0, 1.0, 1.0, 0.85)   # #7382: the target under the cursor: ONE silhouette line around it (no edge wire any more) ...
+COL_TARGET_FILL = (1.0, 1.0, 1.0, 0.14)   # ... and a soft white area fill
 COL_PLANNED_SOCKET = (0.55, 0.85, 1.0, 0.9)   # the sockets the dragged part (the spine) will have: small rings where they will be
 COL_ATTACH = (1.0, 0.75, 0.3, 1.0)        # the line from a new part's root to the bone of the existing rig it will be parented to
 FINDER = "limb"                          # "limb" (round 3, view independent) or "tube" (round 2 ray walk, kept for comparison only)
@@ -212,7 +213,7 @@ def preview_geometry(state, view_axes=None):
         return out
     pts, rad = t["points"], t["radii"]
     if str(t.get("finder", "")).startswith("guess:") or t.get("finder") == "adjust":
-        # BFA #7288 (review): a guess or the adjust mode draws ONE line per bone of the chain (the octahedral outlines of the finder's preview read as a fan of lines from the
+        # BFA #7288: a guess or the adjust mode draws ONE line per bone of the chain (the octahedral outlines of the finder's preview read as a fan of lines from the
         # shoulder on a limb of many pieces) and a small ring at each joint
         for (na, pa, _sa), (nb, pb_, _sb) in zip(t["joints"], t["joints"][1:]):
             pl.append(dict(points=[pa.copy(), pb_.copy()], colour=COL_BONE_EDGE, width=3.0, role="bone:%s-%s" % (na, nb)))
@@ -245,18 +246,10 @@ def preview_geometry(state, view_axes=None):
         pl.append(dict(points=_circle(p, right, up, 0.014), colour=COL_BONE, width=3.0, role="joint:" + name))
     r_limb = sorted(rad)[len(rad) // 2]
     for (na, pa, sa), (nb, pb_, sb) in zip(joints, joints[1:]):
-        ln = (pb_ - pa).length
-        if ln < 1e-6:
+        if (pb_ - pa).length < 1e-6:
             continue
-        # review round 3: each planned bone as an octahedral bone outline (head, tail and a ring of four points 10 % of the length
-        # from the head, width 0.1 of the length capped by the limb radius): 8 edges drawn as one strip, plus a fine line along the medial line
-        ax = (pb_ - pa) / ln
-        e1, e2 = _tangent_basis(ax)
-        w = min(0.1 * ln, r_limb)
-        mid = pa + ax * (0.1 * ln)
-        r1, r2, r3, r4 = mid + e1 * w, mid + e2 * w, mid - e1 * w, mid - e2 * w
-        pl.append(dict(points=[pa.copy(), r1, pb_.copy(), r2, pa.copy(), r3, pb_.copy(), r4, pa.copy()], colour=COL_BONE_EDGE, width=2.0, role="bone:%s-%s" % (na, nb)))
-        pl.append(dict(points=[r1, r2, r3, r4, r1], colour=COL_BONE_EDGE, width=1.0, role="bone_ring:%s-%s" % (na, nb)))
+        # BFA #7382: one centre line per planned bone, no octahedral edge cage (the maintainer's rule: nothing drawn as a wireframe)
+        pl.append(dict(points=[pa.copy(), pb_.copy()], colour=COL_BONE_EDGE, width=3.0, role="bone:%s-%s" % (na, nb)))
     for name, p, _kind, _side, est in t.get("socket_points", []):          # round 4: the part's own sockets, small rings where they will be
         pl.append(dict(points=_circle(p, right, up, 0.03), colour=COL_PLANNED_SOCKET, width=3.0 if not est else 1.5, role="planned_socket:" + name))
         pl.append(dict(points=_circle(p, right, up, 0.016), colour=COL_PLANNED_SOCKET, width=2.0 if not est else 1.0, role="planned_socket:" + name))
@@ -269,9 +262,9 @@ def preview_geometry(state, view_axes=None):
 
 # --------------------------------------------------------------------------------------------- drawing (never run headless)
 _face_batches = {}      # id(tris array) -> (array, batch); cleared when the drop ends
-_hl_batches = {}        # object name -> (lines batch, tris batch, signature); the white target wire, cached per object; cleared when the drop ends (review patch)
+_hl_batches = {}        # object name -> (lines batch, tris batch, signature); the white target wire, cached per object; cleared when the drop ends
 _highlights = {}        # object name -> dict(lines (Nx3 float32, world, pairs), tris (Mx3 float32), sig); numpy data of the target highlight
-_hl_serial = [0]        # review patch: a new number per highlight built (the signature was id(cache), which a later cache can reuse: a moved mesh was drawn white where it stood)
+_hl_serial = [0]        # a new number per highlight built (the signature was id(cache), which a later cache can reuse: a moved mesh was drawn white where it stood)
 
 
 def _draw_faces(faces):
@@ -298,18 +291,66 @@ def _draw_faces(faces):
     gpu.state.blend_set('NONE')
 
 
+def silhouette_prepare(w, tri):
+    """BFA #7382: what the silhouette line needs, computed once per highlight. w = vertex positions (n, 3) in world space, tri = triangles (T, 3) as vertex indices. Every
+    undirected edge of the triangles is listed once with the one or two triangles that share it (-1 = a border edge), plus each triangle's normal and centre. A silhouette edge
+    is a border edge or an edge whose two triangles face the eye differently; that test is a few numpy operations per redraw (silhouette_edges), so no edge wire is needed."""
+    T = len(tri)
+    a, b, c = tri[:, 0].astype(np.int64), tri[:, 1].astype(np.int64), tri[:, 2].astype(np.int64)
+    e = np.concatenate([np.stack([a, b], 1), np.stack([b, c], 1), np.stack([c, a], 1)])
+    f = np.concatenate([np.arange(T), np.arange(T), np.arange(T)])
+    key = np.minimum(e[:, 0], e[:, 1]) * np.int64(len(w)) + np.maximum(e[:, 0], e[:, 1])
+    order = np.argsort(key, kind="stable")
+    ks = key[order]
+    first = np.flatnonzero(np.concatenate([[True], ks[1:] != ks[:-1]]))
+    counts = np.diff(np.concatenate([first, [len(ks)]]))
+    fo = f[order]
+    f0 = fo[first]
+    f1 = np.where(counts >= 2, fo[np.minimum(first + 1, len(ks) - 1)], -1)
+    ev = e[order][first]
+    p0, p1, p2 = w[a].astype(np.float64), w[b].astype(np.float64), w[c].astype(np.float64)
+    n = np.cross(p1 - p0, p2 - p0)
+    ln = np.linalg.norm(n, axis=1)
+    n = n / np.maximum(ln, 1e-20)[:, None]
+    return dict(ea=w[ev[:, 0]].astype(np.float32), eb=w[ev[:, 1]].astype(np.float32), f0=f0, f1=f1, fn=n, fc=(p0 + p1 + p2) / 3.0, T=T)
+
+
+def silhouette_edges(sil, eye=None, view_dir=None):
+    """the silhouette as line-segment vertices (2k, 3) float32 for an eye position (perspective) or a view direction (orthographic)"""
+    if eye is not None:
+        facing = ((np.asarray(eye, np.float64) - sil["fc"]) * sil["fn"]).sum(1) > 0.0
+    else:
+        facing = (-(sil["fn"] @ np.asarray(view_dir, np.float64))) > 0.0
+    f0, f1 = sil["f0"], sil["f1"]
+    m = (f1 < 0) | (facing[f0] != facing[np.maximum(f1, 0)])
+    out = np.empty((int(m.sum()) * 2, 3), np.float32)
+    out[0::2] = sil["ea"][m]
+    out[1::2] = sil["eb"][m]
+    return out
+
+
+SIL_MAX_TRIS = 400000          # a target with more triangles than this gets the fill only (the silhouette would cost more than a redraw can spend)
+
+
 def _draw_target(name):
-    """Round 4: the mesh under the cursor in white: its edges (a dense mesh: its proxy's edges) and a faint skin, depth tested. Drawn under the patch."""
+    """The target under the cursor: a soft white area fill (depth tested, drawn under the patch) and one silhouette line around it. BFA #7382: no white edge wire any more
+    (the maintainer's rule: highlights never use a wireframe). The Display popover can turn the highlight off and set its strength."""
+    from . import entry
+    if not entry.disp("highlight"):
+        return
     hl = _highlights.get(name)
     if hl is None:
         return
     import gpu
     from gpu_extras.batch import batch_for_shader
+    k = entry.disp("opacity")
     b = _hl_batches.get(name)
     if b is None or b[2] != hl["sig"]:
-        sh_l = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
         sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
-        b = (batch_for_shader(sh_l, 'LINES', {"pos": hl["lines"]}), batch_for_shader(sh_f, 'TRIS', {"pos": hl["tris"]}), hl["sig"])
+        sil = None
+        if hl.get("w") is not None and hl["tri_idx"].shape[0] <= SIL_MAX_TRIS:
+            sil = silhouette_prepare(hl["w"], hl["tri_idx"])
+        b = (sil, batch_for_shader(sh_f, 'TRIS', {"pos": hl["tris"]}), hl["sig"])
         _hl_batches[name] = b
     sh_l = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
     sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
@@ -317,19 +358,39 @@ def _draw_target(name):
     gpu.state.depth_test_set('LESS_EQUAL')
     gpu.state.face_culling_set('NONE')
     sh_f.bind()
-    sh_f.uniform_float("color", COL_TARGET_FILL)
+    sh_f.uniform_float("color", (COL_TARGET_FILL[0], COL_TARGET_FILL[1], COL_TARGET_FILL[2], COL_TARGET_FILL[3] * k))
     b[1].draw(sh_f)
-    vp = gpu.state.viewport_get()
-    sh_l.bind()
-    sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
-    sh_l.uniform_float("lineWidth", 1.0)
-    sh_l.uniform_float("color", COL_TARGET_LINE)
-    b[0].draw(sh_l)
+    rv3d = bpy.context.region_data
+    if b[0] is not None and rv3d is not None:
+        vi = rv3d.view_matrix.inverted()
+        t0 = time.perf_counter()
+        if rv3d.is_perspective:
+            seg = silhouette_edges(b[0], eye=vi.translation)
+        else:
+            seg = silhouette_edges(b[0], view_dir=-(vi.to_3x3() @ Vector((0, 0, 1))))
+        SIL_LOG[:] = [(name, len(seg) // 2, (time.perf_counter() - t0) * 1000.0)]
+        if len(seg):
+            vp = gpu.state.viewport_get()
+            bat = batch_for_shader(sh_l, 'LINES', {"pos": seg})
+            sh_l.bind()
+            sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
+            sh_l.uniform_float("lineWidth", 2.0)
+            sh_l.uniform_float("color", (COL_TARGET_LINE[0], COL_TARGET_LINE[1], COL_TARGET_LINE[2], min(1.0, COL_TARGET_LINE[3] * (0.4 + 0.6 * k))))
+            bat.draw(sh_l)
     gpu.state.depth_test_set('NONE')
     gpu.state.blend_set('NONE')
 
 
+SIL_LOG = []           # (target name, silhouette segments, ms) of the last draw: the live tests read it
+
+
+LINE_ROLES = ("bone:", "centre_line", "ring", "attach", "tip")          # the "Lines" display option hides these; joints, roots and sockets stay
+
+
 def _draw_polylines(polylines):
+    from . import entry
+    if not entry.disp("lines"):
+        polylines = [p for p in polylines if not str(p.get("role", "")).startswith(LINE_ROLES)]
     import gpu
     from gpu_extras.batch import batch_for_shader
     shader = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
@@ -399,7 +460,7 @@ class DropSession:
         for k in [k for k, c in _caches.items() if not c.is_proxy]:      # a real-mesh cache is cheap and rebuilt each drag; a proxy is kept (round 4), checked by signature
             del _caches[k]
         _face_batches.clear()
-        _hl_batches.clear()          # review patch: GPU batches of the white highlight live for one drag
+        _hl_batches.clear()          # GPU batches of the white highlight live for one drag
         _guess_memo.clear()          # BFA #7288: the tree / shape guesses live for one drag
 
 
@@ -444,7 +505,7 @@ def get_cache(depsgraph, obj):
         _verified.add(obj.name)
     _caches[obj.name] = c
     _highlights[obj.name] = build_highlight(c)
-    CACHE_LOG.append((obj.name, c.real_nv, c.build_ms, c.proxy_info))      # no console line per cache (review): tests read this list
+    CACHE_LOG.append((obj.name, c.real_nv, c.build_ms, c.proxy_info))      # no console line per cache: tests read this list
     return c
 
 
@@ -456,11 +517,10 @@ def build_highlight(cache):
     off = cache.co + cache.nrm * (0.0006 / cache.scale)
     w = (off @ M[:3, :3].T + M[:3, 3]).astype(np.float32)
     ed = cache.edges
-    k = max(1, int(math.ceil(len(ed) / HL_MAX_EDGES)))
-    lines = np.ascontiguousarray(w[ed[::k]].reshape(-1, 3))
     tris = np.ascontiguousarray(w[cache.tri].reshape(-1, 3))
     _hl_serial[0] += 1
-    return dict(lines=lines, tris=tris, sig=(_hl_serial[0], len(lines)), edges=len(ed), every=k, ms=(time.perf_counter() - t0) * 1000.0)
+    # BFA #7382: the highlight is an area fill and a silhouette line (drawn from `w` and `tri_idx`, see silhouette_prepare); the edge wire of round 4 is gone
+    return dict(w=np.ascontiguousarray(w, dtype=np.float32), tri_idx=np.ascontiguousarray(cache.tri), tris=tris, sig=(_hl_serial[0], len(tris)), edges=len(ed), ms=(time.perf_counter() - t0) * 1000.0)
 
 
 def light_highlight(depsgraph, obj):
@@ -490,11 +550,10 @@ def light_highlight(depsgraph, obj):
     off = c + nr.reshape(n, 3).astype(np.float64) * (0.0006 / sc)
     w = (off @ M[:3, :3].T + M[:3, 3]).astype(np.float32)
     ed = ed.reshape(ne, 2)
-    k = max(1, int(math.ceil(len(ed) / HL_MAX_EDGES)))
-    lines = np.ascontiguousarray(w[ed[::k]].reshape(-1, 3))
-    tris = np.ascontiguousarray(w[tv.reshape(nt, 3)].reshape(-1, 3))
+    ti = np.ascontiguousarray(tv.reshape(nt, 3))
+    tris = np.ascontiguousarray(w[ti].reshape(-1, 3))
     _hl_serial[0] += 1
-    return dict(lines=lines, tris=tris, sig=(_hl_serial[0], len(lines)), edges=len(ed), every=k, ms=(time.perf_counter() - t0) * 1000.0)
+    return dict(w=np.ascontiguousarray(w, dtype=np.float32), tri_idx=ti, tris=tris, sig=(_hl_serial[0], len(tris)), edges=len(ed), ms=(time.perf_counter() - t0) * 1000.0)
 
 
 def ensure_highlights(depsgraph, names):
@@ -524,7 +583,7 @@ def socket_only_tube(socket, variant, flip=False, fs=None):
     spec = tube.SPECS[variant]
     plan, bends = tube.plan_joints(pts, arc, rad, spec, fs["hand_frac"], fs["elbow_frac"])
     joints = [(n, tube.point_at(pts, arc, sv), sv) for n, sv in plan]
-    joints, hinted = limb.apply_bend_hint(joints, spec["elbows"], hint=limb.object_hint(rig.matrix_world, fs["bend_hint"]) if rig is not None else limb.BEND_HINT)   # review patch
+    joints, hinted = limb.apply_bend_hint(joints, spec["elbows"], hint=limb.object_hint(rig.matrix_world, fs["bend_hint"]) if rig is not None else limb.BEND_HINT)
     return dict(ok=True, reason="", part=variant, points=pts, radii=rad, arc=arc, length=arc[-1], bends=bends, joints=joints, hinted=hinted,
                 obj=None, c0=Vector(socket["pos"]), r0=0.035, root_end="socket", tip_end="-", finder="socket", casts=0, ms=0.0, socket=Vector(socket["pos"]))
 
@@ -600,6 +659,15 @@ def _has_part(rig, kind):
     return any(c.get("bfa_rig_kind") == kind for c in rig.data.collections_all)
 
 
+def _rooted_on(t, socket, variant, fs, max_radius):
+    """the measured limb with its root on the socket -> (tube, "" or why it is too short). With the root end flipped (F) the limb runs INTO the socket, and what was left of it
+    was a few centimetres that still counted as fine to build: the finder's own minimum length holds here too."""
+    r = tube.with_root(t, socket, variant, common=dict(hand_frac=fs["hand_frac"], elbow_frac=fs["elbow_frac"]))
+    if r["length"] < limb.min_length(max_radius, fs) and r["length"] < 0.5 * t["length"]:
+        return r, "too short from this socket (%.0f cm): the limb runs into the socket, not away from it. F turns it round" % (100 * r["length"])
+    return r, ""
+
+
 def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=False, max_radius=0.12, target=None, sockets=None, finder=None,
                      allowed=None, picked=None):
     """The preview state for a cursor ray: the limb under it (or near a socket), the sockets, the doubtful flag.
@@ -619,7 +687,7 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
     else:
         hits, body, why = picked if picked is not None else pick_target(depsgraph, o, d, allowed)
         if body is not None and any(m.type == 'MIRROR' for m in body.modifiers):
-            # review round 4: with a Mirror modifier the weights live on the base half only and the mirrored half follows the wrong hand (measured): refuse, say why
+            # with a Mirror modifier the weights live on the base half only and the mirrored half follows the wrong hand (measured): refuse, say why
             why, body_refused = "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first", body
             body = None
         if body is None:
@@ -677,7 +745,7 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         else:
             st["socket_seed_reason"] = reasons[0] if reasons else "no surface near the socket"      # why the limb that starts at the socket was not found
     if i is not None and not t["ok"] and body is not None and sockets[i]["kind"] in ("limb_root", "leg_root"):
-        # review round 4: a mesh is under the cursor and no limb was found from the socket: say so (doubtful), do not build a default limb that has nothing to do with the mesh
+        # a mesh is under the cursor and no limb was found from the socket: say so (doubtful), do not build a default limb that has nothing to do with the mesh
         st.update(kind="doubtful", socket_index=None, reason=st.get("socket_seed_reason") or t["reason"] or "no limb found from this socket")
         return st
     if i is not None and not t["ok"]:
@@ -687,13 +755,15 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         return st
     if i is not None and t["ok"]:
         st["socket_index"] = i
-        st["tube"] = tube.with_root(t, sockets[i]["pos"], variant, common=dict(hand_frac=fs["hand_frac"], elbow_frac=fs["elbow_frac"]))       # the root joint goes to the socket (with the part's own proportions)
+        st["tube"], short = _rooted_on(t, sockets[i]["pos"], variant, fs, max_radius)       # the root joint goes to the socket (with the part's own proportions)
+        if short:
+            st.update(kind="doubtful", reason=short)
     elif t["ok"] and rig is not None and fs["kind"] == "trunk":
         # a spine into a rig that has no spine yet: parented to the rig's root bone
         if _has_part(rig, "spine"):
             st.update(kind="doubtful", reason="this rig already has a spine")
         else:
-            st["attach"] = dict(kind="bone", rig=rig.name, bone="root" if "root" in rig.data.bones else rig.data.bones[0].name, point=None, dist=None, why="the rig's shared root bone; parts built before it are moved to its sockets")
+            st["attach"] = dict(kind="bone", rig=rig.name, bone="root" if "root" in rig.data.bones else rig.data.bones[0].name, point=None, dist=None, why="the rig's shared root bone; assets built before it are moved to its sockets")
     elif t["ok"] and rig is not None:
         # round 4 (point 4 of the first hands-on): a second part on a mesh the kit's armature already deforms is built INTO that armature.
         # Attach rule: the nearest socket of that rig that fits the part and lies within REACH of the found root; else the rig's nearest bone to the
@@ -704,7 +774,9 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         if near:
             k = min(near, key=lambda x: x[1])[0]
             st["socket_index"] = k
-            st["tube"] = tube.with_root(t, sockets[k]["pos"], variant, common=dict(hand_frac=fs["hand_frac"], elbow_frac=fs["elbow_frac"]))
+            st["tube"], short = _rooted_on(t, sockets[k]["pos"], variant, fs, max_radius)
+            if short:
+                st.update(kind="doubtful", reason=short)
             st["attach"] = dict(kind="socket", rig=rig.name, bone=sockets[k]["bone"], point=None, dist=min(near, key=lambda x: x[1])[1])
         else:
             nb = _nearest_bone(rig, root)
@@ -749,6 +821,58 @@ def _state_from_guess(g, variant, sockets, origin, direction, body):
 
 def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, max_radius=0.12, target=None, sockets=None, finder=None,
                allowed=None, picked=None):
+    """BFA #7382: the preview state with the world bias for the root end (bias.py) on every guess. The guess is made as it comes; when the bias says the other end is the root, the
+    same guess is made again turned over, so that the joint proportions are measured from the new root. `flip` is the artist's own switch (F, Flip Root End): it turns whatever
+    the bias decided. state["bias"] records the rule that decided, for the header, the tests and whoever wonders why an arm came in this way round."""
+    finder = finder or FINDER
+    if finder == "limb" and sockets is None:
+        sockets = find_sockets(scene, defn["plug"])
+    if finder == "limb" and picked is None:
+        picked = pick_target(depsgraph, Vector(origin), Vector(direction).normalized(), allowed)
+    kw = dict(max_radius=max_radius, target=target, sockets=sockets, finder=finder, allowed=allowed, picked=picked)
+    if finder != "limb":
+        return _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, flip=flip, **kw)
+    st = _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, flip=False, **kw)
+    t = st.get("tube") or {}
+    # a part taken from a socket has its root on the socket already
+    if st["kind"] != "ok" or st.get("socket_index") is not None or len(t.get("joints") or ()) < 2:
+        return st if not flip else _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, flip=True, **kw)
+    fs = limb.finder_spec(variant, (defn.get("finders") or {}).get(variant))
+    kind = "spine" if fs["kind"] == "trunk" else ("leg" if limb.is_leg(variant) else "arm")
+    edit = bpy.context.edit_object
+    rig = edit if edit is not None and edit.type == 'ARMATURE' else None
+    evidence = _evidence_of(st)
+    turn, rule, why = bias.decide(depsgraph, t["joints"][0][1], t["joints"][-1][1], kind, sockets, st.get("targets"), rig=rig, memo=_guess_memo, mesh_says=evidence is not None)
+    if turn != bool(flip):
+        other = _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, flip=True, **kw)
+        if other["kind"] != "ok" or not (other.get("tube") or {}).get("joints"):
+            turn, rule, why = False, "none", ""
+        else:
+            st = other
+    st["bias"] = dict(rule=rule, why=why, turned=bool(turn))
+    if turn and evidence and not flip:
+        # the mesh (or the names) said one thing and the bias another: not a confident answer, the artist looks before anything is built
+        st["needs_adjust"] = True
+        g = dict(st.get("guess") or {})
+        g.update(text="turned over: %s, %s. Please check" % (why, evidence), confident=False)
+        st["guess"] = g
+    return st
+
+
+def _evidence_of(st):
+    """BFA #7382: what in the mesh or the names said which end is the root, as words for the note. None when nothing did (the end nearest to the drop point is not evidence)."""
+    g, t = st.get("guess") or {}, st.get("tube") or {}
+    if g.get("kind") == "tree":
+        return "though the names say otherwise"
+    if t.get("root_end") == "body":
+        return "though the mesh joins the body at the other end"
+    if t.get("root_end") == "thicker end":
+        return "though the other end is thicker"
+    return None
+
+
+def _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, flip=False, max_radius=0.12, target=None, sockets=None, finder=None,
+                         allowed=None, picked=None):
     """The preview state for a cursor ray. Round 4's finder (_make_state_core) with the guesses of #7288 around it, in the brief's order:
     a socket under the cursor, the object tree, the limb measured on the mesh (the group of meshes it belongs to), the overall shape. The state says which guess
     it is (state["guess"]) and whether the adjust mode must open (state["needs_adjust"]): a confident answer builds at once."""
@@ -773,11 +897,13 @@ def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, m
             _guess_memo[key] = g if g is not None else False
         if g:
             if allowed:
-                # review patch: with a selection the drop only takes selected meshes; the tree still places the joints, but only the selected pieces are the target
+                # with a selection the drop only takes selected meshes; the tree still places the joints, but only the selected pieces are the target
                 g = dict(g, targets=[o for o in g["targets"] if o.name in allowed])
             return _state_from_guess(g, variant, sockets, origin, direction, body)
     if body is not None and not socket_under and defn.get("builder") == "armature" and fs.get("use") == "none":
         g = _made_default_guess(defn, variant, hits, body, o, d)          # finder use "none": no search at all, the part's own shape at the cursor
+        if g is not None and flip:
+            g = flip_guess(g)          # BFA #7382: F and the world bias turn a made shape over too
         if g is not None:
             return _state_from_guess(g, variant, sockets, origin, direction, body)
     st = _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=flip, max_radius=max_radius, target=target, sockets=sockets, finder=finder, allowed=allowed, picked=picked)
@@ -825,7 +951,7 @@ def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, m
 
 
 def _made_default_guess(defn, variant, hits, body, o, d):
-    """BFA #7324: the default shape of a part made in Part Edit at the drop point, scaled to the thickness of the mesh under the cursor (the part's radius against half the thickness,
+    """BFA #7324: the default shape of a part made in Asset Edit Mode at the drop point, scaled to the thickness of the mesh under the cursor (the part's radius against half the thickness,
     kept between a quarter and 1.5 times the part's own size), facing the view: the part's own joints in the part's own proportions. None when the part has no stored shape."""
     if not hits:
         return None
@@ -885,7 +1011,7 @@ def default_state(variant, defn, point, right, up, size, sockets, targets=()):
 
 
 def _bound_to(obj):
-    """review patch: name of an armature that already deforms obj, else None"""
+    """name of an armature that already deforms obj, else None"""
     for m in getattr(obj, "modifiers", ()):
         if m.type == 'ARMATURE' and m.object is not None:
             return m.object.name
@@ -977,10 +1103,22 @@ def build_from_state(context, state, defn, opts=None):
         attach_text = "socket %s" % s["label"]
     elif at is not None:
         rig, bone = bpy.data.objects.get(at["rig"]), at["bone"]
-        attach_text = "parented to bone %s of %s (%s%s)" % (bone, at["rig"], at.get("why", "nearest bone"), "" if at.get("dist") is None else ", %.0f mm from the part's root" % (1000 * at["dist"]))
+        attach_text = "parented to bone %s of %s (%s%s)" % (bone, at["rig"], at.get("why", "nearest bone"), "" if at.get("dist") is None else ", %.0f mm from the asset's root" % (1000 * at["dist"]))
     r_med = sorted(t["radii"])[len(t["radii"]) // 2]
-    mode_before = context.mode          # review patch: a drop made in Pose Mode ended in Object Mode
-    if rig is None and body is not None and _bound_to(body) and not opts.get("skin_foreign_ok"):       # review patch: never bind a bound mesh a second time (BFA #7288: unless the artist opted in)
+    mode_before = context.mode          # a drop made in Pose Mode ended in Object Mode
+    edit_rig = context.edit_object if mode_before == 'EDIT_ARMATURE' else None
+    if edit_rig is not None:
+        # BFA #7382: a drop made in Armature Edit Mode builds INTO the armature being edited. How the edit data and the built bones stay in step: the builders (build.py, refit.py)
+        # work on an armature in Object Mode and switch to Edit Mode themselves, so the edit bones are flushed to the armature (update_from_editmode, then Object Mode) first, the
+        # build runs as it always did, and back_to_edit() at the end enters Edit Mode again and selects the new bones. Nothing is held in Edit Mode across the build, so no edit
+        # data can be overwritten by a stale copy.
+        edit_rig.update_from_editmode()
+        edit_others = [o.name for o in context.objects_in_mode if o != edit_rig]          # multi-object Edit Mode is entered again with all of them
+        bpy.ops.object.mode_set(mode='OBJECT')
+        if rig is not edit_rig:
+            rig, bone = edit_rig, None
+            attach_text = "armature %s (Edit Mode)" % edit_rig.name
+    if rig is None and body is not None and _bound_to(body) and not opts.get("skin_foreign_ok"):       # never bind a bound mesh a second time (BFA #7288: unless the artist opted in)
         raise RuntimeError("nothing to build: the mesh is already bound to %s: drop on a socket" % _bound_to(body))
     if fs["kind"] == "trunk" and rig is not None and _has_part(rig, "spine"):
         raise RuntimeError("nothing to build: this rig already has a spine")
@@ -994,8 +1132,8 @@ def build_from_state(context, state, defn, opts=None):
                      [list(r) for r in body.matrix_parent_inverse] if body is not None else None)
     weights_before = None
     if rig is not None and body is not None:
-        weights_before = build_part.read_dense_weights(body)       # review round 4: any size (restored for the vertices that changed only)
-    region = prep["region"] if (body is not None and not opts.get("moved")) else None          # review round 4: the finder's patch gets full weight for every part; BFA #7288: not once an anchor was moved (the patch no longer matches the bones)
+        weights_before = build_part.read_dense_weights(body)       # any size (restored for the vertices that changed only)
+    region = prep["region"] if (body is not None and not opts.get("moved")) else None          # the finder's patch gets full weight for every part; BFA #7288: not once an anchor was moved (the patch no longer matches the bones)
     try:
         lm_ = landmarks_of(state)
         frame_obj = body if body is not None else (targets[0] if (len(targets) == 1 or multi_skin) else None)
@@ -1003,8 +1141,10 @@ def build_from_state(context, state, defn, opts=None):
                     mesh=(body.name if body is not None else ""),
                     guess=(state.get("guess") or {}).get("kind", ""), guess_text=(state.get("guess") or {}).get("text", ""),
                     envelope_radius=float(r_med))
-        bargs = dict(armature=rig, socket_bone=bone, side=side_of(state, frame_obj if frame_obj is not None else body, fs), mesh=body,
-                     mask_radius=(1.5 * r_med if rig is not None else 1.2 * max(t["radii"])),
+        # BFA #7382: a mesh not yet skinned to the edited armature gets the weight limit of a new armature (the radius below and fresh_skin), else the whole body follows the part
+        fresh_skin = bool(edit_rig is not None and body is not None and not build_part._is_bound(body, edit_rig))
+        bargs = dict(armature=rig, socket_bone=bone, side=side_of(state, frame_obj if frame_obj is not None else body, fs), mesh=body, fresh_skin=fresh_skin,
+                     mask_radius=(1.5 * r_med if (rig is not None and not fresh_skin) else 1.2 * max(t["radii"])),
                      name=((body.name if body is not None else (frame_obj.name if frame_obj is not None else ((state.get("guess") or {}).get("notes", {}).get("tree_root") or defn["kind"].title()))) + " Rig"),
                      region=region, bind_mode=prep["bind_mode"], proxy=prep["proxy"], frame=(frame_obj.matrix_world.copy() if frame_obj is not None else None), meta=meta,
                      avoid_names=(set(g.name for g in body.vertex_groups) if body is not None else ()))
@@ -1014,15 +1154,18 @@ def build_from_state(context, state, defn, opts=None):
             with contract.open_source(defn) as src:
                 rep = refit.build_armature_part(defn["contract"], variant, src, lm_, flip_bend=bool(opts.get("flip_bend")), **bargs)
         elif defn.get("builder") == "graph":
-            raise RuntimeError("nothing to build: this part's builder is a node graph, which is only a hook in this version")
+            raise RuntimeError("nothing to build: this asset's builder is a node graph, which is only a hook in this version")
         else:
             rep = build_part.build_part(rec if rec is not None else variant, lm_, variant=variant, **bargs)
     except Exception:
-        # review patch: a failed build leaves nothing behind (the operator returns CANCELLED, so no undo step would hold the remains)
+        # a failed build leaves nothing behind (the operator returns CANCELLED, so no undo step would hold the remains)
         _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before)
+        if edit_rig is not None:
+            from . import entry
+            entry.back_to_edit(context, edit_rig, [], others=edit_others)
         raise
     if rep.get("reparented"):
-        attach_text += "; %d bones of earlier parts now hang from the new sockets" % len(rep["reparented"])
+        attach_text += "; %d bones of earlier assets now hang from the new sockets" % len(rep["reparented"])
     rep["attach"] = attach_text
     if fs["kind"] == "trunk" and t.get("zc") is not None:
         # the legs of this character start below the crotch the spine found: kept on the rig's data, read by the leg finder (local frame of the mesh)
@@ -1065,14 +1208,17 @@ def build_from_state(context, state, defn, opts=None):
         o.select_set(False)
     out.select_set(True)
     context.view_layer.objects.active = out
-    out.show_in_front = True        # review round 3: the new bones lie inside the mesh and were invisible after the release
+    out.show_in_front = True        # the new bones lie inside the mesh and were invisible after the release
     if mode_before == 'POSE' and out.type == 'ARMATURE' and out.mode != 'POSE':
-        bpy.ops.object.mode_set(mode='POSE')        # review patch: back to the mode the artist dropped in
+        bpy.ops.object.mode_set(mode='POSE')        # back to the mode the artist dropped in
+    if edit_rig is not None:
+        from . import entry
+        rep["starter_removed"] = entry.back_to_edit(context, edit_rig, rep["bones"], first_build=True, others=edit_others)          # BFA #7382: Edit Mode again, new bones selected, an untouched starter bone gone
     return rep
 
 
 def _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before):
-    """review patch: undo what a build that raised has made so far: new objects and armatures, new bones, collections and groups"""
+    """undo what a build that raised has made so far: new objects and armatures, new bones, collections and groups"""
     try:
         if context.object is not None and context.object.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
@@ -1107,7 +1253,7 @@ def _clean_failed_build(context, before, before_arm, rig, bones_before, colls_be
 
 
 def last_built_valid():
-    """review round 4: after Ctrl+Z the part named in LAST_BUILT can be gone; the button must not offer to remove what is not there"""
+    """after Ctrl+Z the part named in LAST_BUILT can be gone; the button must not offer to remove what is not there"""
     L = LAST_BUILT
     if not L:
         return False
@@ -1147,7 +1293,7 @@ def remove_last_built():
             mesh.modifiers.remove(m)
         if L["new_armature"] and mesh.parent == rig:
             mw = mesh.matrix_world.copy()
-            pb_ = L.get("parent_before") or (None, None, None)      # review patch: give the mesh its old parent back (it was lost)
+            pb_ = L.get("parent_before") or (None, None, None)      # give the mesh its old parent back (it was lost)
             old = bpy.data.objects.get(pb_[0]) if pb_[0] else None
             mesh.parent = old
             if old is not None:
@@ -1201,9 +1347,9 @@ def _wm_variant(wm, defn):
 
 
 class BFA_RIG_OT_drop_part(bpy.types.Operator):
-    """Drag a rig part onto a socket or a limb: the target lights up, release builds the part there"""
+    """Drag an armature asset onto a socket or a limb: the target lights up, release builds the asset there"""
     bl_idname = "bfa_rig.drop_part"
-    bl_label = "Place Part"
+    bl_label = "Place Armature Asset"
     bl_options = {'REGISTER', 'UNDO'}
 
     # the shelf writes the C integer (eAssetLibraryType: LOCAL 1, ALL 2, ESSENTIALS 3, ONLINE_ESSENTIALS 4, CUSTOM 100) with RNA_enum_set
@@ -1213,22 +1359,30 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
     asset_library_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     relative_asset_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     release_confirm: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="Confirm when the start button is released")
-    click_start: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="BFA #7324: started from a button (Test in Part Edit), not by a drag: a later click builds")
+    click_start: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="BFA #7324: started from a button (Test in Asset Edit Mode), not by a drag: a later click builds")
 
     @classmethod
     def poll(cls, context):
-        return context.mode in {'OBJECT', 'POSE'}
+        # BFA #7382: the shelf is in Armature Edit Mode (the drop builds into the armature being edited); Object and Pose Mode stay valid so scripts and Test Drop can still start it
+        return context.mode in {'OBJECT', 'POSE', 'EDIT_ARMATURE'}
 
     def invoke(self, context, event):
         try:
             self.defn, self.asset_name = resolve_definition(context, self.asset_library_type, self.asset_library_identifier, self.relative_asset_identifier)
         except Exception as ex:
-            self.report({'ERROR'}, "Rig part: %s" % ex)
+            self.report({'ERROR'}, "Armature asset: %s" % ex)
             return {'CANCELLED'}
         wm = context.window_manager
         wm.bfa_rig_variant = _wm_variant(wm, self.defn)
-        self.flip_at_start = wm.bfa_rig_flip_root      # review patch: F during one drag must not flip the next drop too
-        self.sockets = find_sockets(context.scene, self.defn["plug"])
+        self.flip_at_start = wm.bfa_rig_flip_root      # F during one drag must not flip the next drop too
+        self.edit_rig = context.edit_object if context.mode == 'EDIT_ARMATURE' else None
+        if self.edit_rig is not None:
+            # BFA #7382: Armature Edit Mode: the bones the artist has just edited are only in the edit data; flush them to the armature's bones (still in Edit Mode) so the
+            # sockets and the build see them, and only the armature being edited counts as a place to plug into
+            self.edit_rig.update_from_editmode()
+            self.sockets = [s for s in find_sockets(context.scene, self.defn["plug"]) if s["armature"] == self.edit_rig.name]
+        else:
+            self.sockets = find_sockets(context.scene, self.defn["plug"])
         # round 4: mesh objects selected when the drag starts are the only targets; with none selected any mesh can be
         self.allowed = set(o.name for o in context.selected_objects if o.type == 'MESH')
         # drag from the shelf: the start button is still down, release builds. Click on the shelf: a later click builds.
@@ -1249,7 +1403,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             self.update(context, event, force=True)
         except Exception as ex:
             self.session.end()
-            self.report({'ERROR'}, "Rig part: %s" % ex)
+            self.report({'ERROR'}, "Armature asset: %s" % ex)
             return {'CANCELLED'}
         wm.modal_handler_add(self)
         return {'RUNNING_MODAL'}
@@ -1293,6 +1447,8 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
                 self.measuring = None
             self.state = make_state(dg, context.scene, self.defn, _wm_variant(wm, self.defn), o, d, flip=wm.bfa_rig_flip_root, max_radius=wm.bfa_rig_max_radius,
                                     sockets=self.sockets, allowed=self.allowed, picked=picked)
+            if self.edit_rig is not None:
+                self.state["attach"] = None          # BFA #7382: in Armature Edit Mode the part goes into the armature being edited, not into the rig that deforms the mesh
         ensure_highlights(context.evaluated_depsgraph_get(), self.state.get("targets"))
         _preview["state"] = self.state
         self.set_status(context)
@@ -1316,7 +1472,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         tail = "    Wheel: variant    F: flip root    Esc: cancel" if len(self.defn["variants"]) > 1 else "    F: flip root    Esc: cancel"
         flt = "  (target: selected meshes only)" if self.allowed else ""
         if st.get("reason", "").startswith("target: selected meshes only"):
-            flt = ""                 # review patch: the reason already says it
+            flt = ""                 # the reason already says it
         if st["kind"] == "measuring":
             ws.status_text_set("measuring %s...%s" % (tgt, flt))
         elif st["kind"] == "ok":
@@ -1366,7 +1522,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         except Exception as ex:
             self.session.end()
             _redraw_3d(context)
-            self.report({'ERROR'}, "Rig part: %s" % ex)
+            self.report({'ERROR'}, "Armature asset: %s" % ex)
             return {'CANCELLED'}
 
     def _modal(self, context, event):
@@ -1409,10 +1565,10 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         except Exception as ex:
             print("BFA_RIG drop failed (prepare): %s" % ex)
             self.session.end()
-            self.report({'ERROR'}, "Rig part: %s" % ex)
+            self.report({'ERROR'}, "Armature asset: %s" % ex)
             return {'CANCELLED'}
         self.session.end()
-        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # review patch: the state already holds the flipped limb
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # the state already holds the flipped limb
         if st.get("needs_adjust"):
             # BFA #7288: not a confident guess (several objects, not a simple skin, a root far from the drop, nothing found): nothing is built yet, the handles appear
             from . import adjust
@@ -1421,7 +1577,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             except Exception as ex:
                 import traceback
                 traceback.print_exc()
-                self.report({'ERROR'}, "Rig part: %s" % ex)
+                self.report({'ERROR'}, "Armature asset: %s" % ex)
                 return {'CANCELLED'}
             self.report({'INFO'}, "Adjust the handles, then Build (%s)" % (st.get("guess") or {}).get("text", ""))
             _redraw_3d(context)
@@ -1430,7 +1586,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             rep = build_from_state(context, st, self.defn)
         except Exception as ex:
             print("BFA_RIG drop failed: %s" % ex)
-            self.report({'ERROR'}, "Rig part: %s" % ex)
+            self.report({'ERROR'}, "Armature asset: %s" % ex)
             _redraw_3d(context)
             return {'CANCELLED'}
         print("BFA_RIG drop finished: built %s (%s)" % (rep["part_collection"], rep.get("attach")))
@@ -1462,19 +1618,19 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
     def cancel_drop(self, context):
         print("BFA_RIG drop cancelled")
         self.session.end()
-        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # review patch
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start
         _redraw_3d(context)
         return {'CANCELLED'}
 
     def cancel(self, context):
         self.session.end()
-        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # review patch
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start
 
 
 class BFA_RIG_OT_remove_last(bpy.types.Operator):
-    """Remove the part that was built last"""
+    """Remove the armature asset that was built last"""
     bl_idname = "bfa_rig.remove_last"
-    bl_label = "Remove Last Built Part"
+    bl_label = "Remove Last Armature Asset"
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
@@ -1497,7 +1653,7 @@ _VARIANT_ITEMS = [("arm", "Arm (two-bone IK)", "Shoulder, one elbow, wrist; the 
 
 
 def register_variant_item(vid, label, description=""):
-    """BFA #7324: a part made in Part Edit brings its own variant id; the enum behind the wheel and the sidebar takes it (the items are a callback: the list below stays alive)"""
+    """BFA #7324: a part made in Asset Edit Mode brings its own variant id; the enum behind the wheel and the sidebar takes it (the items are a callback: the list below stays alive)"""
     for i, it in enumerate(_VARIANT_ITEMS):
         if it[0] == vid:
             _VARIANT_ITEMS[i] = (vid, label, description or label)
@@ -1511,7 +1667,7 @@ def _variant_items(self, context):
 
 def register():
     wm = bpy.types.WindowManager
-    wm.bfa_rig_variant = EnumProperty(name="Variant", items=_variant_items, description="Which variant of the part the drop builds (the mouse wheel changes it while dragging)")
+    wm.bfa_rig_variant = EnumProperty(name="Variant", items=_variant_items, description="Which variant of the asset the drop builds (the mouse wheel changes it while dragging)")
     wm.bfa_rig_flip_root = BoolProperty(name="Flip root end", default=False, description="Make the other end of the limb the root (F while dragging)")
     wm.bfa_rig_max_radius = FloatProperty(name="Limb radius limit", default=0.12, min=0.02, max=2.0, unit='LENGTH',
                                           description="A mesh thicker than this under the cursor is not taken for a limb")

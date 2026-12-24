@@ -1,0 +1,84 @@
+{
+ "tag": "p5",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the Rigify leg tile was dragged from the shelf",
+   "ok": true,
+   "tile": {
+    "Rigify leg": 4
+   }
+  },
+  {
+   "name": "the contract's kind leg gives the leg finder presets (knee rule)",
+   "ok": true,
+   "preset": "leg"
+  },
+  {
+   "name": "mid-drag: the leg is found on the mesh",
+   "ok": true,
+   "kind": "ok",
+   "guess": "mesh",
+   "needs_adjust": false,
+   "reason": ""
+  },
+  {
+   "name": "leg built into a new rig: 48 bones (+ the hold bone of the weights), 50 constraints (5 kept muted: they point outside the cut), 11 drivers (the 10 that drove outside targets cannot), 17 shapes",
+   "ok": true,
+   "bones": 49,
+   "cons": 50,
+   "drivers": 11,
+   "how": "built"
+  },
+  {
+   "name": "hip and knee near the reference of the body (within 60 mm: the finder's guess)",
+   "ok": true,
+   "hip": 30.5,
+   "knee": 40.2
+  },
+  {
+   "name": "posing the cut rig's FK thigh moves the deform shin (the copied constraints and drivers work in the new rig)",
+   "ok": true,
+   "moved_mm": 244.7
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 4.1208014488220215
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "tile_index": {
+  "Rigify leg": 4
+ },
+ "mid_drag": {
+  "kind": "ok",
+  "guess": "mesh",
+  "needs_adjust": false,
+  "reason": ""
+ },
+ "hip_to_ref_mm": 30.5,
+ "knee_to_ref_mm": 40.2,
+ "switch_props": {
+  "FK_limb_follow": 0.0,
+  "IK_FK": 0.0,
+  "IK_Stretch": 1.0,
+  "pole_vector": false,
+  "IK_parent": 1,
+  "pole_parent": 3
+ },
+ "fk_pose_moved_mm": 244.7,
+ "external_refs": null,
+ "elapsed_s": 31.8,
+ "all_ok": true
+}

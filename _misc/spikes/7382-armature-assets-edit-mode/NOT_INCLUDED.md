@@ -1,0 +1,151 @@
+# Not included
+
+Left out of the published record, and why.
+
+- brief or backup: 1 item(s)
+  - `BRIEF_7382.md`
+- dir assets: 1 item(s)
+  - `userlib_A/moved/deeper/assets`
+- dir blend: 4 item(s)
+  - `blend`
+  - `review/blend`
+  - `second_check/rerun/blend`
+  - `second_check/rerun/rv/blend`
+- dir logs: 3 item(s)
+  - `logs`
+  - `second_check/rerun/logs`
+  - `second_check/rerun/rv/logs`
+- dir tmp: 1 item(s)
+  - `second_check/rerun/rv/tmp`
+- dir userres_head: 1 item(s)
+  - `second_check/rerun/rv/userres_head`
+- ext .blend: 40 item(s)
+  - `bfa_rigging/parts.blend`
+  - `library/live/hand_arm.blend`
+  - `library/live/rigify_leg.blend`
+  - `library/live/tail_six.blend`
+  - `library/live/torso_simple.blend`
+  - `library/p9/saved_arm.blend`
+  - `library/t4/hand_arm_test.blend`
+  - `second_check/code_patched/bfa_rigging/parts.blend`
+  - `second_check/my/results/m4.blend`
+  - `second_check/my/results/built/mine_arp_leg.blend`
+  - `second_check/my/results/built/mine_cloudrig_leg.blend`
+  - `second_check/my/results/built/mine_flat_arm.blend`
+  - `second_check/my/results/built/mine_gap_leg.blend`
+  - `second_check/my/results/built/mine_hero_arm.blend`
+  - `second_check/my/results/built/mine_rigify_leg.blend`
+  - `second_check/my/results/built/mine_two_arms.blend`
+  - `second_check/my/results/built/theirs_arm.blend`
+  - `second_check/my/results/built/theirs_hindleg.blend`
+  - `second_check/my/results/built/theirs_insect.blend`
+  - `second_check/my/results/built/theirs_leg.blend`
+  - `second_check/my/results/built/theirs_neck.blend`
+  - `second_check/my/results/built/theirs_tail.blend`
+  - `second_check/my/results/built/theirs_wing.blend`
+  - `second_check/my/rigs/arp_leg.blend`
+  - `second_check/my/rigs/cloudrig_leg.blend`
+  - `second_check/my/rigs/flat_arm.blend`
+  - `second_check/my/rigs/gap_leg.blend`
+  - `second_check/my/rigs/hero_arm.blend`
+  - `second_check/my/rigs/rigify_leg.blend`
+  - `second_check/my/rigs/two_arms.blend`
+  - `second_check/rerun/bfa_rigging/parts.blend`
+  - `second_check/rerun/library/live/hand_arm.blend`
+  - `second_check/rerun/library/live/rigify_leg.blend`
+  - `second_check/rerun/library/live/tail_six.blend`
+  - `second_check/rerun/library/live/torso_simple.blend`
+  - `second_check/rerun/library/p9/saved_arm.blend`
+  - `second_check/rerun/library/t4/hand_arm_test.blend`
+  - `userlib_A/plain/user_arm.blend`
+  - `userlib_A/src/user_arm.blend`
+  - `userlib_A/whole/my_arm_file.blend`
+- ext .blend1: 1 item(s)
+  - `second_check/my/results/m4.blend1`
+- ext .log: 2 item(s)
+  - `second_check/my/results/b_mine.log`
+  - `second_check/my/results/b_theirs.log`
+- ext .png: 1855 item(s)
+  - `bfa_rigging/part_arm_preview.png`
+  - `bfa_rigging/part_leg_preview.png`
+  - `bfa_rigging/part_spine_preview.png`
+  - `second_check/code_patched/bfa_rigging/part_arm_preview.png`
+  - `second_check/code_patched/bfa_rigging/part_leg_preview.png`
+  - `second_check/code_patched/bfa_rigging/part_spine_preview.png`
+  - `second_check/rerun/bfa_rigging/part_arm_preview.png`
+  - `second_check/rerun/bfa_rigging/part_leg_preview.png`
+  - `second_check/rerun/bfa_rigging/part_spine_preview.png`
+  - `second_check/rerun/screens/e1P_opengl_00_object_mode.png`
+  - `second_check/rerun/screens/e1P_opengl_01_edit_mode_shelf.png`
+  - `second_check/rerun/screens/e1P_opengl_02_mid_drag.png`
+  - `second_check/rerun/screens/e1P_opengl_03_built.png`
+  - `second_check/rerun/screens/e1P_opengl_04_undone.png`
+  - `second_check/rerun/screens/e1P_opengl_05_redone.png`
+  - `second_check/rerun/screens/e1P_opengl_06_posed.png`
+  - `second_check/rerun/screens/e1P_opengl_add_menu_armature.png`
+  - `second_check/rerun/screens/e1_opengl_00_object_mode.png`
+  - `second_check/rerun/screens/e1_opengl_01_edit_mode_shelf.png`
+  - `second_check/rerun/screens/e1_opengl_02_mid_drag.png`
+  - `second_check/rerun/screens/e1_opengl_03_built.png`
+  - `second_check/rerun/screens/e1_opengl_04_undone.png`
+  - `second_check/rerun/screens/e1_opengl_05_redone.png`
+  - `second_check/rerun/screens/e1_opengl_06_posed.png`
+  - `second_check/rerun/screens/e1_opengl_add_menu_armature.png`
+  - `second_check/rerun/screens/e1_vulkan_00_object_mode.png`
+  - `second_check/rerun/screens/e1_vulkan_01_edit_mode_shelf.png`
+  - `second_check/rerun/screens/e1_vulkan_02_mid_drag.png`
+  - `second_check/rerun/screens/e1_vulkan_03_built.png`
+  - `second_check/rerun/screens/e1_vulkan_04_undone.png`
+  - `second_check/rerun/screens/e1_vulkan_05_redone.png`
+  - `second_check/rerun/screens/e1_vulkan_06_posed.png`
+  - `second_check/rerun/screens/e1_vulkan_add_menu_armature.png`
+  - `second_check/rerun/screens/e345P_opengl_00_edit_built.png`
+  - `second_check/rerun/screens/e345P_opengl_01_menu.png`
+  - `second_check/rerun/screens/e345P_opengl_02_asset_edit_mode.png`
+  - `second_check/rerun/screens/e345P_opengl_03_menu_in_asset_mode.png`
+  - `second_check/rerun/screens/e345P_opengl_04_object_mode.png`
+  - `second_check/rerun/screens/e345P_opengl_05_pose_mode.png`
+  - `second_check/rerun/screens/e345P_opengl_06_asset_from_pose.png`
+- json over 60 KB: 53 item(s)
+  - `results/b4_roots.json`
+  - `results/m1_female_ortho.json`
+  - `results/m1_female_persp.json`
+  - `results/m1_female_persp_always.json`
+  - `results/m1_female_persp_never.json`
+  - `results/m1_heavy_ortho.json`
+  - `results/m1_heavy_persp.json`
+  - `results/m1_heavy_persp_always.json`
+  - `results/m1_heavy_persp_never.json`
+  - `results/m1_light_ortho.json`
+  - `results/m1_light_persp.json`
+  - `results/m1_light_persp_always.json`
+  - `results/m1_light_persp_never.json`
+  - `results/m1_male_ortho.json`
+  - `results/m1_male_persp.json`
+  - `results/m1_male_persp_always.json`
+  - `results/m1_male_persp_never.json`
+  - `second_check/my/results/built/mine_arp_leg.json`
+  - `second_check/rerun/results/b4_roots.json`
+  - `second_check/rerun/results/m1_female_ortho.json`
+  - `second_check/rerun/results/m1_female_persp.json`
+  - `second_check/rerun/results/m1_female_persp_always.json`
+  - `second_check/rerun/results/m1_female_persp_never.json`
+  - `second_check/rerun/results/m1_heavy_ortho.json`
+  - `second_check/rerun/results/m1_heavy_persp.json`
+  - `second_check/rerun/results/m1_heavy_persp_always.json`
+  - `second_check/rerun/results/m1_heavy_persp_never.json`
+  - `second_check/rerun/results/m1_light_ortho.json`
+  - `second_check/rerun/results/m1_light_persp.json`
+  - `second_check/rerun/results/m1_light_persp_always.json`
+  - `second_check/rerun/results/m1_light_persp_never.json`
+  - `second_check/rerun/results/m1_male_ortho.json`
+  - `second_check/rerun/results/m1_male_persp.json`
+  - `second_check/rerun/results/m1_male_persp_always.json`
+  - `second_check/rerun/results/m1_male_persp_never.json`
+  - `second_check/rerun/results_builder/b4_roots.json`
+  - `second_check/rerun/results_builder/m1_female_ortho.json`
+  - `second_check/rerun/results_builder/m1_female_persp.json`
+  - `second_check/rerun/results_builder/m1_female_persp_always.json`
+  - `second_check/rerun/results_builder/m1_female_persp_never.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB, no builder briefs. The built `.blend` files are reproduced by the scripts.

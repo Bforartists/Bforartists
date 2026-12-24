@@ -1,0 +1,52 @@
+{
+ "tag": "rvsock",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "the chest socket is found in Edit Mode",
+   "ok": true
+  },
+  {
+   "name": "snaps to the socket",
+   "ok": true,
+   "kind": "ok",
+   "sock": 0,
+   "adjust": false
+  },
+  {
+   "name": "Esc during the drag: nothing built, Edit Mode stays",
+   "ok": true
+  },
+  {
+   "name": "built on the socket in Edit Mode, hangs from spine_3",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "n": 13,
+   "parent": "spine_3",
+   "err_mm": {
+    "shoulder": 0,
+    "elbow": 7,
+    "wrist": 14
+   }
+  },
+  {
+   "name": "one Ctrl+Z",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "elapsed_s": 19.0,
+ "all_ok": true
+}

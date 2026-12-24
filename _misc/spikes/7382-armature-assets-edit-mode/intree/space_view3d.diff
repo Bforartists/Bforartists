@@ -1,0 +1,120 @@
+--- a/scripts/startup/bl_ui/space_view3d.py
++++ b/scripts/startup/bl_ui/space_view3d.py
+@@ -789,8 +789,41 @@
+     )
+ 
+ 
++# BFA - add-ons fill the hook lists of this script (VIEW3D_MT_object_mode, VIEW3D_HT_header.overlay_hooks). A hook that raises must not take the header or the mode
++# list with it, so every call goes through here: the traceback is printed once per hook (not at every redraw) and Blender's own drawing goes on.
++_bfa_failed_hooks = set()
++
++
++def _bfa_call_hook(hook, *args):
++    try:
++        return hook(*args)
++    except Exception:
++        if id(hook) not in _bfa_failed_hooks:  # by id: a hook need not be hashable
++            _bfa_failed_hooks.add(id(hook))
++            import traceback
++            traceback.print_exc()
++        return None
++
++
++class VIEW3D_MT_object_mode(Menu):
++    # BFA - the entries of the header's mode dropdown (Blender draws them with operator_menu_enum on the button). `draw_hooks` and `label_hooks` stay empty unless an
++    # add-on fills them (the rigging kit adds "Asset Edit Mode" under Edit Mode of an armature), so with no add-on this is the same list as before.
++    # A draw hook is called as hook(layout, context) and returns True when it drew the whole list; a label hook as hook(context) and returns (text, icon) or None.
++    bl_label = "Mode"
++    draw_hooks = []
++    label_hooks = []
++
++    def draw(self, context):
++        layout = self.layout
++        for hook in self.draw_hooks:
++            if _bfa_call_hook(hook, layout, context):
++                return
++        layout.operator_enum("object.mode_set", "mode")
++
++
+ class VIEW3D_HT_header(Header):
+     bl_space_type = "VIEW_3D"
++    overlay_hooks = []  # BFA - see the overlay row in draw(): add-ons append fn(layout, context)
+ 
+     @staticmethod
+     def draw_xform_template(layout, context):
+@@ -962,12 +995,23 @@
+         row.separator()
+ 
+         sub = row.row(align=True)
+-        sub.operator_menu_enum(
+-            "object.mode_set",
+-            "mode",
+-            text=iface_(act_mode_item.name, act_mode_i18n_context),
+-            icon=act_mode_item.icon,
+-        )
++        # BFA - with a hook the mode dropdown is a small menu class (VIEW3D_MT_object_mode), so an add-on can list an extra mode (the rigging kit's "Asset Edit
++        # Mode") and relabel the button while that mode is on. Without a hook Blender's own call stays: layout.menu() draws a plain, narrower pulldown title in a
++        # header ("Object Mo...", no arrow, no description in the tooltip).
++        if VIEW3D_MT_object_mode.draw_hooks:
++            mode_text, mode_icon = iface_(act_mode_item.name, act_mode_i18n_context), act_mode_item.icon
++            for hook in VIEW3D_MT_object_mode.label_hooks:
++                hooked = _bfa_call_hook(hook, context)
++                if isinstance(hooked, tuple) and len(hooked) == 2:  # anything else from a hook is ignored
++                    mode_text, mode_icon = hooked
++            sub.menu("VIEW3D_MT_object_mode", text=mode_text, icon=mode_icon)
++        else:
++            sub.operator_menu_enum(
++                "object.mode_set",
++                "mode",
++                text=iface_(act_mode_item.name, act_mode_i18n_context),
++                icon=act_mode_item.icon,
++            )
+         del act_mode_item
+ 
+         layout.template_header_3D_mode()
+@@ -1223,6 +1267,11 @@
+             sub.popover(panel="VIEW3D_PT_overlay_vertex_paint", text="", icon="VPAINT_HLT")
+         elif obj is not None and obj.type == "GREASEPENCIL":
+             sub.popover(panel="VIEW3D_PT_overlay_grease_pencil_options", text="", icon="OUTLINER_DATA_GREASEPENCIL")
++
++        # BFA - extra overlay popovers from add-ons (the rigging kit's display options, only in Armature Edit Mode and Asset Edit Mode), drawn next to Blender's own
++        # ones in the Overlays row. `overlay_hooks` is empty unless an add-on fills it.
++        for hook in VIEW3D_HT_header.overlay_hooks:
++            _bfa_call_hook(hook, sub, context)
+ 
+         # Separate from `elif` chain because it may coexist with weight-paint.
+         if has_pose_mode or (
+@@ -8589,6 +8638,10 @@
+         layout = self.layout
+ 
+         pie = layout.menu_pie()
++        # BFA - the same extra modes as the header's mode dropdown (see VIEW3D_MT_object_mode)
++        for hook in VIEW3D_MT_object_mode.draw_hooks:
++            if _bfa_call_hook(hook, pie, _context):
++                return
+         pie.operator_enum("object.mode_set", "mode")
+ 
+ 
+@@ -12572,8 +12625,14 @@
+     bl_options = {"STORE_ENABLED_CATALOGS_IN_PREFERENCES"}
+     mode = "OBJECT"
+ 
++    # BFA - asset tags an add-on keeps out of this shelf: an armature asset of the rigging kit belongs on the Armature Edit Mode shelf and is not a plain object to drop in
++    # the scene. Empty (so nothing changes) unless an add-on adds its tag.
++    hidden_tags = set()
++
+     @classmethod
+     def asset_poll(cls, asset):
++        if cls.hidden_tags and any(tag.name in cls.hidden_tags for tag in asset.metadata.tags):
++            return False
+         if asset.id_type == "NODETREE" and "Geometry Nodes" in asset.metadata.tags and "3D View" in asset.metadata.tags:
+             return True
+         return asset.id_type in {"MATERIAL", "OBJECT", "COLLECTION", "WORLD"}
+@@ -12584,6 +12643,7 @@
+ 
+ 
+ classes = (
++    VIEW3D_MT_object_mode,  # BFA - mode dropdown as a menu class, see its comment
+     VIEW3D_HT_header,
+     VIEW3D_HT_tool_header,
+     VIEW3D_MT_editor_menus,

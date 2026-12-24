@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The part contract (research prototype, #7324).
 
-A rig part has two layers. The CONTRACT is what the drop, the guesses and the adjust handles need to know: the name, the kind, the named joints in order, the plug, the
+A armature asset has two layers. The CONTRACT is what the drop, the guesses and the adjust handles need to know: the name, the kind, the named joints in order, the plug, the
 sockets, how the sides work, which finder to use and how far to trust it, which builder makes the bones, the variants and the tile picture. It is plain data (JSON on the
 armature object that is the part asset), the same for every builder. The BUILDER turns the placed joints into bones: "recipe" (the JSON recipes of rounds 2 to 4, the three
 shipped parts), "armature" (the part's own armature, copied and refitted to the joints: refit.py) or "graph" (a node graph: only a hook, nothing is built).
@@ -24,10 +24,10 @@ KINDS = [("arm", "Arm", "A limb that ends in a hand"), ("leg", "Leg", "A limb th
 BUILDERS = ("armature", "recipe", "graph")
 FINDER_USES = ("limb", "trunk", "chain", "none")
 SOCKET_KINDS = [("limb_root", "Arm root", "an arm plugs in here"), ("leg_root", "Leg root", "a leg plugs in here"), ("head_root", "Head root", "a head or neck plugs in here"),
-                ("digit_root", "Hand root", "a hand or a finger plugs in here"), ("tail_root", "Tail root", "a tail plugs in here"), ("other", "Other", "any part that accepts it")]
+                ("digit_root", "Hand root", "a hand or a finger plugs in here"), ("tail_root", "Tail root", "a tail plugs in here"), ("other", "Other", "any asset that accepts it")]
 SIDE_MODES = [("LR", "Left and right", "built on the side it is dropped on; names flip with the side"), ("C", "Centre", "built once on the middle: no side")]
 
-# joint names offered by kind (the short list of Part Edit); the first guess uses the list with as many names as there are joints
+# joint names offered by kind (the short list of Asset Edit Mode); the first guess uses the list with as many names as there are joints
 NAMES_BY_KIND = {
     "arm": ["shoulder", "elbow", "wrist", "hand_tip"],
     "leg": ["hip", "knee", "ankle", "toe_tip"],
@@ -55,11 +55,11 @@ def slug(text, fallback="part"):
     return s or fallback
 
 
-SHIPPED_IDS = ("arm", "chain2", "chain3", "leg", "spine")          # review patch: the variant ids of the three shipped parts
+SHIPPED_IDS = ("arm", "chain2", "chain3", "leg", "spine")          # the variant ids of the three shipped parts
 
 
 def unique_part_id(pid, name):
-    """review patch: limb.FINDERS, tube.SPECS, REG and the drop's variant list are keyed by the variant id, and a library part is read once and cached, so two parts with one id
+    """limb.FINDERS, tube.SPECS, REG and the drop's variant list are keyed by the variant id, and a library part is read once and cached, so two parts with one id
     take each other's finder and joint list (a part named "Arm" broke the shipped Arm's next drop). A made part gets an id that no shipped part and no other registered part has."""
     k, cand = 1, pid
     while cand in SHIPPED_IDS or (cand in REG and REG[cand]["contract"].get("name") != name):
@@ -72,8 +72,8 @@ def label_from_id(i):
     return str(i).replace("_", " ").strip().capitalize()
 
 
-def new_contract(name="Part", kind="chain"):
-    """an empty contract of one variant (an armature part): joints, sockets and the plug are filled by Part Edit"""
+def new_contract(name="Asset", kind="chain"):
+    """an empty contract of one variant (an armature part): joints, sockets and the plug are filled by Asset Edit Mode"""
     pid = slug(name)
     return dict(version=VERSION, id=pid, name=name, label=name, kind=kind, plug=dict(joint="", accepts=["limb_root"]), sides=dict(mode="LR", author="L", mirror=True),
                 builder=dict(kind="armature", payload={}), tile="", description="",
@@ -134,7 +134,7 @@ def tube_spec_of(c, v):
 
 
 def prune(local_names=None):
-    """After an undo (Ctrl+Z after Mark as Part takes the asset away): forget the parts of this file that are gone, so the kit's lists (REG, the drop's variant list, the cached library
+    """After an undo (Ctrl+Z after Save Armature Asset takes the asset away): forget the parts of this file that are gone, so the kit's lists (REG, the drop's variant list, the cached library
     definitions) do not list them. A part counts as there when an object with its name carries a contract with its id. Shipped and library parts stay."""
     import bpy
     gone = []
@@ -196,10 +196,10 @@ def read(obj):
     if PROP in obj.keys():
         try:
             c = json.loads(obj[PROP])
-        except (ValueError, TypeError):          # review patch: a plain sentence instead of the JSON parser's message
-            raise ValueError("the part data on %r is damaged and cannot be read; Make Part on a copy of the armature starts it again" % obj.name)
+        except (ValueError, TypeError):          # a plain sentence instead of the JSON parser's message
+            raise ValueError("the asset data on %r is damaged and cannot be read; Armature Asset Wizard on a copy of the armature starts it again" % obj.name)
         if int(obj.get(PROP_VERSION, 1)) > VERSION:
-            raise ValueError("this part was made by a newer version of the kit (contract version %s)" % obj.get(PROP_VERSION))
+            raise ValueError("this asset was made by a newer version of the kit (contract version %s)" % obj.get(PROP_VERSION))
         return c
     if "bfa_part_recipes" in obj.keys():
         return from_legacy(obj)
@@ -251,7 +251,7 @@ def definition(obj, origin="local"):
     """the dictionary the drop works with (what drop.definition_from_object used to read from custom properties), made from the contract; the finder data is activated"""
     c = read(obj)
     if c is None:
-        raise KeyError("%r is not a rig part (no part contract)" % getattr(obj, "name", obj))
+        raise KeyError("%r is not an armature asset (no part contract)" % getattr(obj, "name", obj))
     return definition_from_contract(c, origin)
 
 
@@ -263,28 +263,110 @@ def definition_from_contract(c, origin="local"):
                 plug=accepts_text(c), origin=origin, finders={v["id"]: finder_spec_of(c, v) for v in c["variants"]}, contract=c, builder=b["kind"])
 
 
+# --------------------------------------------------------------------------------------------- one limb per asset
+ON_LIMB = 0.08          # a bone with both ends within this share of the chain's length of the line through the joints lies on the limb (twist, deform bones under own controls)
+
+
+def outside_limb(rig, joints):
+    """Names of the bones that are neither on the chain through `joints` ([{bone, end}], root first) nor its controls or helpers. The whole armature is saved as the asset and
+    every bone is stretched with the limb, so a second limb or a torso comes along distorted: the artist has to be told. Counted as the limb: the joint bones and whatever
+    lies along the line through them, everything that hangs from those (fingers), the bones their constraints and drivers read (IK target, pole, settings), non-deform bones
+    whose constraints follow the limb, the non-deform bones those controls carry, and the non-deform parents above any of these (a root or a control group)."""
+    bones = rig.data.bones
+    js = [(bones[j["bone"]], j.get("end")) for j in joints if j.get("bone") in bones]
+    if len(js) < 2:
+        return []
+    pts = [(b.head_local if end == "head" else b.tail_local).copy() for b, end in js]
+    near = ON_LIMB * (sum((b - a).length for a, b in zip(pts, pts[1:])) or 1.0)
+
+    def on_line(p):
+        for a, b in zip(pts, pts[1:]):
+            d = b - a
+            t = max(0.0, min(1.0, (p - a).dot(d) / max(d.length_squared, 1e-12)))
+            if (p - a - d * t).length <= near:
+                return True
+        return False
+    # a first joint on a bone's TAIL names the parent side (a chest that ends at the shoulder): that bone is not part of the limb by that alone
+    limb = {b.name for i, (b, end) in enumerate(js) if not (i == 0 and end == "tail")}
+    limb |= {b.name for b in bones if on_line(b.head_local) and on_line(b.tail_local)}
+    for n in list(limb):
+        limb |= {c.name for c in bones[n].children_recursive}
+    reads, follows = {}, {}          # bone -> the bones it reads; bone -> the bones its constraints follow
+    for pb in rig.pose.bones:
+        for con in pb.constraints:
+            subs = [getattr(con, "subtarget", ""), getattr(con, "pole_subtarget", "")]
+            if con.type == 'ARMATURE':
+                subs += [t.subtarget for t in con.targets]
+            follows.setdefault(pb.name, set()).update(s for s in subs if s in bones)
+    for n, subs in follows.items():
+        reads.setdefault(n, set()).update(subs)
+    if rig.animation_data is not None:
+        for fc in rig.animation_data.drivers:
+            m = re.match(r'pose\.bones\["([^"]+)"\]', fc.data_path)
+            if m is None:
+                continue
+            for var in fc.driver.variables:
+                for t in var.targets:
+                    if t.id != rig:
+                        continue
+                    r = re.search(r'pose\.bones\["([^"]+)"\]', t.data_path or "")
+                    reads.setdefault(m.group(1), set()).update(x for x in (r.group(1) if r else "", t.bone_target) if x in bones)
+    parents = set()          # kept apart: what else hangs from a root or a control group is not the limb's
+    while True:
+        new = set()
+        for n in limb | parents:
+            new |= reads.get(n, set())
+        for b in bones:
+            if not b.use_deform and (follows.get(b.name, set()) & limb or (b.parent is not None and b.parent.name in limb)):
+                new.add(b.name)
+        up = set()
+        for n in limb | new:
+            p = bones[n].parent
+            while p is not None and not p.use_deform:
+                up.add(p.name)
+                p = p.parent
+        if new <= limb and up <= parents:
+            break
+        limb |= new
+        parents |= up
+    return sorted(set(bones.keys()) - limb - parents)
+
+
+def outside_limb_sentence(n):
+    """the plain words for `n` bones outside the limb; "" for none"""
+    if not n:
+        return ""
+    return "%d bone%s not part of this limb and will be saved with it. One limb per asset for now." % (n, " is" if n == 1 else "s are")
+
+
 # --------------------------------------------------------------------------------------------- validation
 def validate(c, arm=None):
-    """-> (errors, warnings): plain-word sentences. Errors stop Mark as Part; warnings are shown and pass. `arm` = the armature data when the bones should be checked."""
+    """-> (errors, warnings): plain-word sentences. Errors stop Save Armature Asset; warnings are shown and pass. `arm` = the armature data when the bones should be checked."""
     err, warn = [], []
     if not str(c.get("name", "")).strip():
-        err.append("The part has no name. Give it one in the Part popover.")
+        err.append("The asset has no name. Give it one in the Armature Asset popover.")
     v = variant_of(c)
     js = v["joints"]
     if not js:
-        err.append("The part has no joints yet. Click the end of a bone to add one.")
+        err.append("The asset has no joints yet. Click the end of a bone to add one.")
     elif len(js) < 3:
-        err.append("The part has %d joint%s: it needs at least three (a root, a bend and a tip) so the drop can place it." % (len(js), "" if len(js) == 1 else "s"))
+        err.append("The asset has %d joint%s: it needs at least three (a root, a bend and a tip) so the drop can place it." % (len(js), "" if len(js) == 1 else "s"))
     ids = [j["id"] for j in js]
     if len(set(ids)) != len(ids):
         err.append("Two joints have the same name (%s). Rename one." % ", ".join(sorted({i for i in ids if ids.count(i) > 1})))
+    if arm is not None:          # the drop still builds with two joints on one spot, but one of them does nothing: usually a wrong click
+        at = [arm.bones[j["bone"]].head_local if j.get("end") == "head" else arm.bones[j["bone"]].tail_local for j in js if j.get("bone") in arm.bones]
+        if len(at) == len(js):
+            for i, k in [(i, k) for i in range(len(js)) for k in range(i + 1, len(js))]:
+                if (at[i] - at[k]).length < 1e-5:
+                    warn.append("%s and %s are at the same place. Put one of them on another bone end." % (js[i].get("label") or js[i]["id"], js[k].get("label") or js[k]["id"]))
     plug = c.get("plug") or {}
     if js and c["kind"] != "spine" and not plug.get("joint"):
-        err.append("No plug: mark the joint where the part attaches to the rest of the rig (usually the first one).")
+        err.append("No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one).")
     elif plug.get("joint") and plug["joint"] not in ids:
         err.append("The plug joint %r is not one of the joints any more. Mark a plug again." % plug["joint"])
     if plug.get("joint") and not plug.get("accepts"):
-        err.append("The plug accepts no socket kind. Choose which sockets the part plugs into.")
+        err.append("The plug accepts no socket kind. Choose which sockets the asset plugs into.")
     for s in v.get("sockets", []):
         if s.get("joint") and s["joint"] not in ids:
             err.append("The socket %r sits on a joint that was removed. Remove the socket or put it on another joint." % s.get("id"))
@@ -292,7 +374,7 @@ def validate(c, arm=None):
             err.append("The socket %r has no kind." % s.get("id"))
     b = c.get("builder", {})
     if b.get("kind") not in BUILDERS:
-        err.append("The part has no builder (armature, recipe or graph).")
+        err.append("The asset has no builder (armature, recipe or graph).")
     if arm is not None and b.get("kind") == "armature":
         names = set(arm.bones.keys())
         for j in js:
@@ -301,7 +383,7 @@ def validate(c, arm=None):
             if not j.get("bone"):
                 err.append("Joint %r is not on a bone end. Click a bone end to place it." % j["id"])
         if not any(bb.use_deform for bb in arm.bones):
-            warn.append("No bone deforms: the part builds, but it cannot skin a mesh by itself.")
+            warn.append("No bone deforms: the asset builds, but it cannot skin a mesh by itself.")
         if len(arm.bones) == 0:
             err.append("The armature has no bones.")
     if b.get("kind") == "graph":
@@ -309,14 +391,14 @@ def validate(c, arm=None):
         per = pay.get("per_variant") or {}
         trees = [pay.get("node_tree")] if pay.get("node_tree") else [x.get("node_tree") for x in per.values() if isinstance(x, dict)]
         if not any(trees):
-            err.append("The graph builder names no node tree. A graph part carries its node tree with it: set the name of the tree in the builder data.")
+            err.append("The graph builder names no node tree. A graph asset carries its node tree with it: set the name of the tree in the builder data.")
         if pay.get("whole_armature_only"):
-            warn.append("This graph part builds a whole armature only: it is not offered sockets or an existing rig to build into.")
+            warn.append("This graph asset builds a whole armature only: it is not offered sockets or an existing rig to build into.")
         warn.append("The graph builder is only a hook in this version: nothing is built from it.")
     return err, warn
 
 
-# --------------------------------------------------------------------------------------------- the first guess from an armature (Part Edit)
+# --------------------------------------------------------------------------------------------- the first guess from an armature (Asset Edit Mode)
 KIND_WORDS = {"arm": ("arm", "hand", "wrist", "elbow", "shoulder", "clavicle"), "leg": ("leg", "thigh", "shin", "calf", "knee", "foot", "ankle", "toe", "hip"),
               "tail": ("tail",), "spine": ("spine", "torso", "chest", "pelvis", "hips")}
 FINDER_DEFAULTS["leg"] = dict(use="limb", radius_min_rel=0.0, radius_max_rel=0.14, jump=1.35, jump_down=0.0, step_limit=1.5, min_frac=0.85, short_frac=0.8, max_frac=1.3, hand_frac=0.2,
@@ -445,8 +527,8 @@ def guess_from_armature(src, name=None):
             ends.append((b.name, "tail"))
     keep = reduce_joints(pts, kind)
     nm = default_names(kind, len(keep))
-    c = new_contract(name or (src.name if src is not None else "Part"), kind)
-    c["label"] = dict((k, l) for k, l, _d in KINDS).get(kind, "Part") if name is None else name
+    c = new_contract(name or (src.name if src is not None else "Asset"), kind)
+    c["label"] = dict((k, l) for k, l, _d in KINDS).get(kind, "Asset") if name is None else name
     c["guess"] = kind          # what the first guess took the part for (the header says "Guess: chain" when it was not sure)
     v = c["variants"][0]
     v["joints"] = [dict(id=nm[k], label=label_from_id(nm[k]), bone=ends[i][0], end=ends[i][1]) for k, i in enumerate(keep)]
@@ -494,9 +576,9 @@ class open_source:
         else:
             self.obj = bpy.data.objects.get(d["asset"])
             if self.obj is None:
-                raise KeyError("the part %r is not in this file any more" % d["asset"])
+                raise KeyError("the asset %r is not in this file any more" % d["asset"])
         if self.obj.type != 'ARMATURE':
-            raise RuntimeError("the part %r is not an armature" % d["asset"])
+            raise RuntimeError("the asset %r is not an armature" % d["asset"])
         return self.obj
 
     def _dedupe_shapes(self, before):

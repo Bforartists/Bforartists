@@ -1,0 +1,78 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "m4_heavy.blend",
+ "texts": 0,
+ "objects": [
+  "BIPED Heavy",
+  "BIPED Heavy Hair",
+  "BIPED Heavy Rig",
+  "BIPED Heavy Shirt",
+  "BIPED Heavy Shoes",
+  "BIPED Heavy Trousers"
+ ],
+ "armatures": [
+  {
+   "name": "BIPED Heavy Rig",
+   "version": 1,
+   "parts": [
+    [
+     "Spine",
+     "spine"
+    ],
+    [
+     "Arm.L",
+     "arm"
+    ],
+    [
+     "Arm.R",
+     "arm"
+    ],
+    [
+     "Leg.L",
+     "leg"
+    ],
+    [
+     "Leg.R",
+     "leg"
+    ]
+   ],
+   "bones": 78,
+   "ids": 40,
+   "ids_unique": true,
+   "controls": 24,
+   "controls_with_known_part": 24,
+   "sockets": [
+    [
+     "SOCK-shoulder.L",
+     "limb_root"
+    ],
+    [
+     "DEF-hand.L",
+     "digit_root"
+    ],
+    [
+     "SOCK-shoulder.R",
+     "limb_root"
+    ],
+    [
+     "DEF-hand.R",
+     "digit_root"
+    ],
+    [
+     "SOCK-neck",
+     "head_root"
+    ],
+    [
+     "SOCK-hip.L",
+     "leg_root"
+    ],
+    [
+     "SOCK-hip.R",
+     "leg_root"
+    ]
+   ],
+   "constraints": 50,
+   "drivers": 14
+  }
+ ]
+}

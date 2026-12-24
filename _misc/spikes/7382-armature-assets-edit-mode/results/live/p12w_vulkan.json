@@ -1,0 +1,56 @@
+{
+ "tag": "p12w",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "wide at UI scale 1.0: the header is 1243 px (1243 units) and the Done button's check mark is in it",
+   "ok": true,
+   "header": 1243,
+   "green": [
+    1088.0,
+    1099.0
+   ]
+  },
+  {
+   "name": "wide at UI scale 1.25: the header is 1243 px (994 units) and the Done button's check mark is in it",
+   "ok": true,
+   "header": 1243,
+   "green": [
+    563.0,
+    1065.0
+   ]
+  },
+  {
+   "name": "wide: Part Edit still on",
+   "ok": true
+  }
+ ],
+ "headers_start": [
+  [
+   2,
+   1243,
+   1243,
+   true
+  ]
+ ],
+ "headers": {
+  "1.0": [
+   [
+    2,
+    1243,
+    1243,
+    true
+   ]
+  ],
+  "1.25": [
+   [
+    2,
+    1243,
+    1243,
+    true
+   ]
+  ]
+ },
+ "elapsed_s": 13.4,
+ "all_ok": true
+}

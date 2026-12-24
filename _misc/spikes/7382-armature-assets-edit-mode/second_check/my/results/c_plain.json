@@ -1,0 +1,286 @@
+{
+ "mine_arp_leg": {
+  "bones": [
+   86,
+   86
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "RV arp_leg",
+   "Armature"
+  ]
+ },
+ "mine_cloudrig_leg": {
+  "bones": [
+   54,
+   54
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 36,
+  "ik": {
+   "tip_moved_mm": 60.0,
+   "gap_mm": 0.02
+  },
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature",
+   "RV cloudrig_leg"
+  ]
+ },
+ "mine_flat_arm": {
+  "bones": [
+   9,
+   9
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "mine_gap_leg": {
+  "bones": [
+   7,
+   7
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "mine_hero_arm": {
+  "bones": [
+   23,
+   23
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": {
+   "tip_moved_mm": 59.9,
+   "gap_mm": 1.77
+  },
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "mine_rigify_leg": {
+  "bones": [
+   50,
+   50
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature",
+   "RV rigify_leg"
+  ]
+ },
+ "mine_two_arms": {
+  "bones": [
+   9,
+   9
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "theirs_arm": {
+  "bones": [
+   17,
+   17
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": {
+   "tip_moved_mm": 59.8,
+   "gap_mm": 2.57
+  },
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "theirs_hindleg": {
+  "bones": [
+   10,
+   10
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": {
+   "tip_moved_mm": 60.0,
+   "gap_mm": 0.02
+  },
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "theirs_insect": {
+  "bones": [
+   16,
+   16
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "theirs_leg": {
+  "bones": [
+   49,
+   49
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 4,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "theirs_neck": {
+  "bones": [
+   8,
+   8
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "theirs_tail": {
+  "bones": [
+   9,
+   9
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": {
+   "tip_moved_mm": 60.0,
+   "gap_mm": 0.0
+  },
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ },
+ "theirs_wing": {
+  "bones": [
+   12,
+   12
+  ],
+  "rest_mm": 0.0,
+  "matrix": 0.0,
+  "pose_mm": 0.0,
+  "invalid_constraints": 0,
+  "drivers_bad": 0,
+  "ik": null,
+  "asset": true,
+  "tag": [
+   "bfa_rig_part"
+  ],
+  "mods": [
+   "Armature"
+  ]
+ }
+}

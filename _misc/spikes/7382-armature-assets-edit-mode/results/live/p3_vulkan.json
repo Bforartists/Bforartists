@@ -1,0 +1,85 @@
+{
+ "tag": "p3",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "built: part collection and kit tag",
+   "ok": true,
+   "coll": "Hand arm.L"
+  },
+  {
+   "name": "Adjust Rig shows the handles of the dropped part",
+   "ok": true,
+   "names": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ]
+  },
+  {
+   "name": "the wrist handle moved with the mouse",
+   "ok": true,
+   "mm": 185.1
+  },
+  {
+   "name": "Apply (header) rebuilt in place and ended adjust",
+   "ok": true,
+   "x": 844.5
+  },
+  {
+   "name": "same bone names and ids after Apply",
+   "ok": true,
+   "bones": 17
+  },
+  {
+   "name": "the wrist bone moved to the handle",
+   "ok": true,
+   "to_handle_mm": 0.0,
+   "moved_mm": 185.1
+  },
+  {
+   "name": "the keyed action still resolves",
+   "ok": true,
+   "fcurves": 3,
+   "resolved": 3
+  },
+  {
+   "name": "the keyed pose plays (frame 1 differs from frame 20)",
+   "ok": true,
+   "f1": [
+    0.0,
+    0.0,
+    -0.4000000059604645
+   ],
+   "f20": [
+    0.0,
+    0.0,
+    -0.8999999761581421
+   ]
+  },
+  {
+   "name": "the part's IK still solves after the rebuild (IK hand at rest: deform bones within 1 mm of rest, frame 1 has the FK pose off)",
+   "ok": true,
+   "worst_mm_with_fk_pose": 0.0
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 4.1208014488220215
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "tile_index": {
+  "Hand arm": 0
+ },
+ "pole_fit_deg": null,
+ "elapsed_s": 21.6,
+ "all_ok": true
+}

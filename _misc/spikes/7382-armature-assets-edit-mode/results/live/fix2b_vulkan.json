@@ -1,0 +1,19 @@
+{
+ "tag": "fix2b",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Mark as Part on the cut leg opened the question about what points outside (nothing marked yet)",
+   "ok": true,
+   "active": true
+  },
+  {
+   "name": "the part was marked with the policy Remove them",
+   "ok": true,
+   "policy": "remove"
+  }
+ ],
+ "outside_lines": [],
+ "elapsed_s": 19.1,
+ "all_ok": true
+}

@@ -1,0 +1,42 @@
+{
+ "rigify_bones": 222,
+ "guess_ms": 0.93,
+ "begin_ms": 2.1,
+ "guess_joints": [
+  [
+   "hip",
+   "DEF-thigh.L"
+  ],
+  [
+   "joint_1",
+   "DEF-thigh.L.001"
+  ],
+  [
+   "joint_2",
+   "DEF-shin.L.001"
+  ],
+  [
+   "joint_3",
+   "DEF-foot.L"
+  ],
+  [
+   "toe_tip",
+   "DEF-toe.L"
+  ]
+ ],
+ "guess_kind": "leg",
+ "candidates_ms": 4.597,
+ "candidates": 156,
+ "items_ms": 0.0929,
+ "mark_as_part_ms": 161.1,
+ "definition_ms_each": 0.026,
+ "build_ms_total": 239.0,
+ "build_ms_reported": 239.0,
+ "fits": [
+  {
+   "bone": "ik_fore.L",
+   "pole_angle_deg": -90.0,
+   "rest_error_mm": 0.00157
+  }
+ ]
+}

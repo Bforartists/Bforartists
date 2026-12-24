@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The tile picture of a rig part (#7324): a small PNG drawn in plain Python, no GPU (the same look as the three shipped tiles of tools/make_parts.py: dark ground, a limb of
-bone-coloured segments with a light core, a disc at every joint, the plug in yellow, the tip in green, a ring at every socket). Works headless; Mark as Part and the tools use it."""
+"""The tile picture of an armature asset (#7324): a small PNG drawn in plain Python, no GPU (the same look as the three shipped tiles of tools/make_parts.py: dark ground, a limb of
+bone-coloured segments with a light core, a disc at every joint, the plug in yellow, the tip in green, a ring at every socket). Works headless; Save Armature Asset and the tools use it."""
 import zlib
 import struct
 

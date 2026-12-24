@@ -55,7 +55,7 @@ def skin_info(obj, depsgraph, finder_ok=True):
         reasons.append("%.0f %% open edges (not a closed skin)" % (100 * frac))
     if not finder_ok:
         reasons.append("the limb was not measured on this mesh")
-    # review patch: vertex groups live on the mesh data. Data shared by several objects would change on all of them; data linked from a library (a library
+    # vertex groups live on the mesh data. Data shared by several objects would change on all of them; data linked from a library (a library
     # override's mesh) cannot keep new groups: they are gone after save and reload while the Armature modifier stays.
     linked = obj.data.library is not None or obj.data.override_library is not None
     shared = obj.data.users > 1 and not linked
@@ -130,7 +130,7 @@ def plan_units(assign, taken):
     left_memo = {}
 
     def left_out_below(n):
-        """review patch: a mesh below n that is not taken (the artist clicked it out): its sub-tree must not be parented by its top, or the piece follows anyway"""
+        """a mesh below n that is not taken (the artist clicked it out): its sub-tree must not be parented by its top, or the piece follows anyway"""
         if n in left_memo:
             return left_memo[n]
         r = (n.type == 'MESH' and n not in taken) or any(left_out_below(c) for c in n.children)

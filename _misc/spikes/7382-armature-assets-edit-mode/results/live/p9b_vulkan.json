@@ -1,0 +1,43 @@
+{
+ "tag": "p9b",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "P9b: in a new file the saved part is in the shelf and can be dragged (tile {'Saved arm': 3})",
+   "ok": true
+  },
+  {
+   "name": "P9b: built from the library file",
+   "ok": true,
+   "how": "built",
+   "colls": [
+    "FK",
+    "MCH",
+    "IK",
+    "DEF",
+    "Saved arm.L",
+    "Mechanism"
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "tile_index": {
+  "Saved arm": 3
+ },
+ "elapsed_s": 23.8,
+ "all_ok": true
+}

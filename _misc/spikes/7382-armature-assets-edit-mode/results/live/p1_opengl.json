@@ -1,0 +1,151 @@
+{
+ "tag": "p1",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Make Part (Object menu) opened the mode with the first guess",
+   "ok": true,
+   "joints": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "hand_tip"
+   ],
+   "kind": "arm"
+  },
+  {
+   "name": "the sidebar row selected joint 2",
+   "ok": true,
+   "sel": [
+    "joint",
+    1
+   ]
+  },
+  {
+   "name": "typed a free text name: the joint is renamed",
+   "ok": true,
+   "joint": {
+    "id": "elbow_joint",
+    "label": "Elbow joint",
+    "bone": "DEF-upper.L",
+    "end": "tail"
+   }
+  },
+  {
+   "name": "a click on a handle selects the joint",
+   "ok": true,
+   "sel": [
+    "joint",
+    3
+   ]
+  },
+  {
+   "name": "X removed the joint",
+   "ok": true,
+   "n": 3
+  },
+  {
+   "name": "a click on the bone end added the joint (named from the list)",
+   "ok": true,
+   "joints": [
+    [
+     "shoulder",
+     "DEF-upper.L",
+     "head"
+    ],
+    [
+     "elbow_joint",
+     "DEF-upper.L",
+     "tail"
+    ],
+    [
+     "wrist",
+     "DEF-fore.L",
+     "tail"
+    ],
+    [
+     "hand_tip",
+     "DEF-hand.L",
+     "tail"
+    ]
+   ]
+  },
+  {
+   "name": "the plug is joint 1 (Set as Plug clicked)",
+   "ok": true
+  },
+  {
+   "name": "the socket question is open (nothing added yet)",
+   "ok": true
+  },
+  {
+   "name": "a socket sits on the hand's bone end (kind and side were asked)",
+   "ok": true,
+   "sockets": [
+    {
+     "id": "limb",
+     "bone": "DEF-hand.L",
+     "end": "tail",
+     "kind": "limb_root",
+     "side": "",
+     "dir": null,
+     "joint": "hand_tip",
+     "own": false
+    }
+   ]
+  },
+  {
+   "name": "the click on Mark as Part ended the mode and made the asset",
+   "ok": true,
+   "mode": false,
+   "asset": true,
+   "asset_name": "Hand arm"
+  },
+  {
+   "name": "the part tile is in the shelf at once (more tile pixels than before)",
+   "ok": true,
+   "before": 124,
+   "after": 160
+  },
+  {
+   "name": "contract on the armature: joints, plug, socket, version",
+   "ok": true,
+   "joints": [
+    "shoulder",
+    "elbow_joint",
+    "wrist",
+    "hand_tip"
+   ],
+   "plug": {
+    "joint": "shoulder",
+    "accepts": [
+     "limb_root"
+    ]
+   }
+  }
+ ],
+ "contract_joints": [
+  [
+   "shoulder",
+   "DEF-upper.L",
+   "head"
+  ],
+  [
+   "elbow_joint",
+   "DEF-upper.L",
+   "tail"
+  ],
+  [
+   "wrist",
+   "DEF-fore.L",
+   "tail"
+  ],
+  [
+   "hand_tip",
+   "DEF-hand.L",
+   "tail"
+  ]
+ ],
+ "elapsed_s": 26.7,
+ "all_ok": true
+}

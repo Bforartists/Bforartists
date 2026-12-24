@@ -1,0 +1,63 @@
+{
+ "subject": "male",
+ "order": "leg_spine",
+ "steps": [
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket": null,
+   "built": true,
+   "attach": "new armature",
+   "bones": 10
+  }
+ ],
+ "armatures": [
+  "GEO-body_male_stylized Rig"
+ ],
+ "weights": {
+  "vertices": 12502,
+  "no_weight": 0,
+  "sum_min": 1.0,
+  "sum_max": 1.0,
+  "partial_under_0p98": 0
+ },
+ "poses": [
+  {
+   "pose": "spine_1 turned",
+   "edges_over_2x": 62,
+   "edges_over_2x_outside_joint": 62,
+   "edges_over_4x": 0,
+   "max_stretch": 2.4,
+   "max_stretch_outside_joint": 2.4,
+   "bands_pct_height": [
+    50
+   ]
+  },
+  {
+   "pose": "chest turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.8,
+   "max_stretch_outside_joint": 1.8,
+   "bands_pct_height": []
+  },
+  {
+   "pose": "hips turned",
+   "edges_over_2x": 0,
+   "edges_over_2x_outside_joint": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.0,
+   "max_stretch_outside_joint": 1.0,
+   "bands_pct_height": []
+  }
+ ],
+ "follow": {},
+ "parents": {},
+ "worst": {
+  "over_2x_outside_joint": 62,
+  "over_4x": 0,
+  "max_stretch": 2.4
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "tag": "rvedit",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "only Armature Edit Mode has the armature asset shelf",
+   "ok": true
+  },
+  {
+   "name": "drop 1 built, Edit Mode",
+   "ok": true,
+   "n": 15
+  },
+  {
+   "name": "one Ctrl+Z: gone",
+   "ok": true,
+   "bones": [
+    "Bone"
+   ],
+   "mods": [
+    "SUBSURF"
+   ]
+  },
+  {
+   "name": "second drop after the undo builds a leg and no arm",
+   "ok": true,
+   "bones": [
+    "DEF-foot.L",
+    "DEF-hold",
+    "DEF-shin.L",
+    "DEF-shin.twist.L",
+    "DEF-thigh.L",
+    "DEF-thigh.twist.L",
+    "DEF-toe.L",
+    "fk_foot.L"
+   ],
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "arm added to the leg rig",
+   "ok": true,
+   "n": 36,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "one Ctrl+Z takes only the arm",
+   "ok": true,
+   "n": 23,
+   "want": 23,
+   "groups": [
+    12,
+    7
+   ]
+  },
+  {
+   "name": "redo brings the arm back",
+   "ok": true,
+   "n": 36
+  },
+  {
+   "name": "built into the active one of two armatures in Edit Mode; own bones and the unsaved edit kept",
+   "ok": true,
+   "active": "Mine",
+   "n": 17
+  },
+  {
+   "name": "own bones not selected after",
+   "ok": true
+  },
+  {
+   "name": "the other armature is still in Edit Mode",
+   "ok": true,
+   "before": [
+    "Mine",
+    "Other"
+   ],
+   "after": [
+    "Mine",
+    "Other"
+   ],
+   "other_mode": "EDIT"
+  },
+  {
+   "name": "the other armature got no bones",
+   "ok": true
+  },
+  {
+   "name": "Ctrl+Z after it",
+   "ok": true,
+   "modes": [
+    "Mine",
+    "Other"
+   ],
+   "n": 2
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "shelves": {
+  "OBJECT": [
+   "VIEW3D_AST_object",
+   [
+    2,
+    52,
+    1080,
+    75
+   ]
+  ],
+  "EDIT_MESH": [
+   null,
+   [
+    2,
+    52,
+    1,
+    1
+   ]
+  ],
+  "SCULPT": [
+   "VIEW3D_AST_brush_sculpt",
+   [
+    2,
+    52,
+    1080,
+    59
+   ]
+  ],
+  "PAINT_WEIGHT": [
+   "VIEW3D_AST_brush_weight_paint",
+   [
+    2,
+    52,
+    1,
+    1
+   ]
+  ],
+  "EDIT_ARMATURE": [
+   "VIEW3D_AST_bfa_rig_parts",
+   [
+    2,
+    52,
+    1080,
+    75
+   ]
+  ]
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "drops": [
+  {
+   "part": "arm",
+   "kind": "ok",
+   "adjust": false,
+   "attach": "None",
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   }
+  },
+  {
+   "part": "leg",
+   "kind": "ok",
+   "adjust": false,
+   "attach": "None",
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   }
+  },
+  {
+   "part": "arm",
+   "kind": "ok",
+   "adjust": false,
+   "attach": "None",
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   }
+  },
+  {
+   "part": "arm",
+   "kind": "ok",
+   "adjust": false,
+   "attach": "None",
+   "bias": {
+    "rule": "body",
+    "why": "root at the end by the body",
+    "turned": false
+   }
+  }
+ ],
+ "multi_before": [
+  "Mine",
+  "Other"
+ ],
+ "multi_after": [
+  "Mine",
+  "Other"
+ ],
+ "multi_undo": [
+  "Mine",
+  "Other"
+ ],
+ "elapsed_s": 41.3,
+ "all_ok": true
+}

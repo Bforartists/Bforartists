@@ -12,7 +12,7 @@ Research prototype for #7179. Lives outside the .blend file: the file holds no s
 
 What it knows about a rig: which controls belong to a part (bfa_rig_part), their joint, deform bone, index, mode, role,
 the switch bone + path of the part, the follow bone + path of a control. No bone names. Every write uses the "measured"
-method (REVIEW F6): A = M_evaluated @ M_basis^-1, basis = A^-1 @ M_wanted, so a control that is itself constrained
+method: A = M_evaluated @ M_basis^-1, basis = A^-1 @ M_wanted, so a control that is itself constrained
 (the hand with the parent switch) lands where it was asked.
 """
 import re
@@ -34,7 +34,7 @@ class Desc:
     def __init__(self, rig):
         self.rig, self.arm = rig, rig.data
         self.bone_by_id, self.part_by_id = {}, {}
-        self.duplicates = set()     # REVIEW: ids held by more than one bone (Duplicate / Symmetrize copy the custom properties)
+        self.duplicates = set()     # ids held by more than one bone (Duplicate / Symmetrize copy the custom properties)
         for b in self.arm.bones:
             if "bfa_rig_id" in b:
                 i = int(b["bfa_rig_id"])
@@ -68,12 +68,12 @@ def active_part(context):
     if not rig:
         return None, None
     d = Desc(rig)
-    if d.duplicates:                # REVIEW: a copied description would mix two limbs; refuse instead of guessing
+    if d.duplicates:                # a copied description would mix two limbs; refuse instead of guessing
         return d, None
     b = context.active_pose_bone.bone if context.active_pose_bone else None
     part = d.part_of(b) if b else None
     if part is None or "bfa_rig_switch_bone" not in part:
-        # REVIEW: also when the active bone belongs to a part without a switch (the spine): posing the torso must not hide the arm's buttons
+        # also when the active bone belongs to a part without a switch (the spine): posing the torso must not hide the arm's buttons
         sw = [c for c in d.part_by_id.values() if "bfa_rig_switch_bone" in c]
         part = sw[0] if len(sw) == 1 else part
     return d, part
@@ -198,7 +198,7 @@ def do_snap_ik_to_fk(context, d, part):
         mid = fk[pole["bfa_rig_joint"]]
         i = int(mid["bfa_rig_index"])
         P = {k: rig.pose.bones[byindex[k].name] for k in (i - 1, i, i + 1) if k in byindex}
-        hip, knee, ank = (P[k].head.copy() for k in (i - 1, i, i + 1))     # REVIEW: armature space throughout
+        hip, knee, ank = (P[k].head.copy() for k in (i - 1, i, i + 1))     # armature space throughout
         ax = (ank - hip).normalized()
         k = (knee - hip) - ax * (knee - hip).dot(ax)
         rest_vec = rig.data.bones[pole.name].head_local - rig.data.bones[mid.name].head_local
@@ -303,7 +303,7 @@ class BFA_RIG_OT_switch_ikfk(_Base, bpy.types.Operator):
     mode: EnumProperty(name="Mode", items=[('IK', "IK", "Switch to IK"), ('FK', "FK", "Switch to FK")], default='FK')
 
     @classmethod
-    def poll(cls, context):         # REVIEW: a part without a switch (spine, the no-driver file) raised a KeyError
+    def poll(cls, context):         # a part without a switch (spine, the no-driver file) raised a KeyError
         d, part = active_part(context)
         return part is not None and "bfa_rig_switch_bone" in part and context.mode == 'POSE'
 
@@ -311,7 +311,7 @@ class BFA_RIG_OT_switch_ikfk(_Base, bpy.types.Operator):
         d, part = active_part(context)
         pb, path, fk_val, ik_val = switch_info(d, part)
         if float(read_path(pb, path)) == (fk_val if self.mode == 'FK' else ik_val):
-            # REVIEW: already in that mode: a snap from the hidden mode would move the arm (437 mm measured)
+            # already in that mode: a snap from the hidden mode would move the arm (437 mm measured)
             return self.finish(context, "switch_ikfk_" + self.mode + "_already", [0.0, 0.0], [])
         snap = do_snap_fk_to_ik if self.mode == 'FK' else do_snap_ik_to_fk
         before = deform_pose(d.rig)
@@ -327,7 +327,7 @@ def _space_items(self, context):
     """the spaces of the follow property of the active control: the enum choices, else the integers 0..max"""
     _ITEMS.clear()
     rig = active_rig(context)
-    d, part, b = follow_control(context) if rig else (None, None, None)     # REVIEW: was the active bone only
+    d, part, b = follow_control(context) if rig else (None, None, None)     # was the active bone only
     if b is not None:
         pb, path = d.bone(b["bfa_rig_follow_bone"]), b["bfa_rig_follow_path"]
         m = _KEY.match(path)
@@ -396,8 +396,8 @@ class VIEW3D_PT_bfa_rig(bpy.types.Panel):
         lay = self.layout
         d, part = active_part(context)
         if part is None:
-            # REVIEW: say why when the description holds copied ids
-            lay.label(text="Bones share description ids (copied bones?)" if d and d.duplicates else "Select a bone of a rig part")
+            # say why when the description holds copied ids
+            lay.label(text="Bones share description ids (copied bones?)" if d and d.duplicates else "Select a bone of an armature asset")
             return
         if "bfa_rig_switch_bone" in part:
             pb, path, fk_val, ik_val = switch_info(d, part)

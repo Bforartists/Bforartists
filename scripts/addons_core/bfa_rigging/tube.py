@@ -265,12 +265,12 @@ def plan_joints(points, arc, radii, spec, hand_frac=None, elbow_frac=None, use_b
     names = spec["landmarks"]
     n_el = spec["elbows"]
     if spec.get("proportions") and len(spec["proportions"]) == len(names):
-        # BFA #7324: a part made in Part Edit (a tail, a chain) says where its joints lie along its length: the joints go there, whatever the bends are
+        # BFA #7324: a part made in Asset Edit Mode (a tail, a chain) says where its joints lie along its length: the joints go there, whatever the bends are
         return list(zip(names, [p * L for p in spec["proportions"]])), []
     s_w = L * (1.0 - hand_frac)
     r_med = statistics.median(radii) if radii else 0.03
     lo, hi = (0.3, 0.8) if n_el == 1 else (0.12, 0.9)      # a single elbow lies in the middle of the limb; more elbows may lie closer to the ends
-    bends = [(s, a) for s, a in _bends(points, arc, r_med) if lo * s_w <= s <= hi * s_w] if use_bends else []      # a leg's knee is not taken from a bend (review round 4: the ankle's bend was taken for it)
+    bends = [(s, a) for s, a in _bends(points, arc, r_med) if lo * s_w <= s <= hi * s_w] if use_bends else []      # a leg's knee is not taken from a bend (the ankle's bend was taken for it)
     picked = []
     for s, a in sorted(bends, key=lambda x: -x[1]):
         if a < BEND_MIN_DEG or len(picked) >= n_el:
@@ -279,7 +279,7 @@ def plan_joints(points, arc, radii, spec, hand_frac=None, elbow_frac=None, use_b
             picked.append((s, a))
     if n_el == 1 and not picked:
         elbows = [elbow_frac * s_w]
-    elif not picked:        # review patch: no bend found: N elbows evenly (bisecting the largest gap gave 1/4, 1/2 for two elbows)
+    elif not picked:        # no bend found: N elbows evenly (bisecting the largest gap gave 1/4, 1/2 for two elbows)
         elbows = [s_w * (k + 1) / (n_el + 1) for k in range(n_el)]
     else:
         elbows = sorted(q for q, _a in picked)
@@ -292,7 +292,7 @@ def plan_joints(points, arc, radii, spec, hand_frac=None, elbow_frac=None, use_b
 
 
 def refine_knee(plan, arc, rad):
-    """review round 4 (the male's knees were 111 to 120 mm too low): the knee of a leg is a local minimum of the thickness along the centre line. Within 10 % of the leg
+    """(on the male's knees were 111 to 120 mm too low): the knee of a leg is a local minimum of the thickness along the centre line. Within 10 % of the leg
     either side of the first guess (a bend, or the proportion) the point that is thinner than both of its sides (the window of 8 % of the leg on each side) by more than 8 %
     wins; no such point: the guess stays. -> (plan, found)"""
     L = arc[-1]

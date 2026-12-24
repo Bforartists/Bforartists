@@ -261,7 +261,7 @@ def joint_rest_positions(src, v):
     for j in v["joints"]:
         b = src.data.bones.get(j["bone"])
         if b is None:
-            raise RuntimeError("joint %r: the bone %r is not in the part's armature" % (j["id"], j["bone"]))
+            raise RuntimeError("joint %r: the bone %r is not in the asset's armature" % (j["id"], j["bone"]))
         out[j["id"]] = Vector(b.head_local if j.get("end", "head") == "head" else b.tail_local)
     return out
 
@@ -306,7 +306,7 @@ def ordered_bones(src, names=None):
 
 
 def describe_source(src, namemap=None):
-    """The rig description (#7179) the source armature carries, as a recipe-shaped dict with bone NAMES (as Mark as Part stores it): the collection with bfa_rig_kind and the
+    """The rig description (#7179) the source armature carries, as a recipe-shaped dict with bone NAMES (as Save Armature Asset stores it): the collection with bfa_rig_kind and the
     bones tagged with it. None when the armature carries no description. The ids of the tags are turned back into names so the builder can make new ids."""
     arm = src.data
     ids = {int(b["bfa_rig_id"]): b.name for b in arm.bones if "bfa_rig_id" in b}
@@ -386,7 +386,7 @@ def copy_idprops(src, dst, skip_prefix=("bfa_rig_",)):
 
 def outside_refs(src, names=None):
     """Everything in the part's armature that points OUTSIDE the part (a part cut from a rig): constraint targets and pole targets that are bones the part does not have, Armature
-    constraint targets, driver variables that read such bones, bones whose parent is outside, drivers that read a bone's length (that value goes stale when the part is refitted).
+    constraint targets, driver variables that read such bones, bones whose parent is outside, drivers that read a bone's length (that value goes stale when the asset is refitted).
     -> dict(constraints=[(bone, constraint, outside bone)], drivers=[(driver path, outside bone)], parents=[(bone, outside parent)], lengths=[driver path]) """
     bones = src.data.bones
     names = set(names) if names is not None else set(bones.keys())
@@ -427,7 +427,7 @@ def outside_refs(src, names=None):
 
 
 def outside_sentences(refs):
-    """the plain-word lines for Mark as Part: what points outside the part, with counts per outside bone"""
+    """the plain-word lines for Save Armature Asset: what points outside the part, with counts per outside bone"""
     out = []
 
     def count(items, key):
@@ -437,13 +437,13 @@ def outside_sentences(refs):
         return ", ".join("%s (%d)" % (k, n) for k, n in sorted(d.items(), key=lambda x: -x[1])[:6])
     if refs["constraints"]:
         n = len({(a, b) for a, b, _c in refs["constraints"]})
-        out.append("%d constraint%s point at bones outside this part: %s." % (n, "s" if n != 1 else "", count(refs["constraints"], lambda x: x[2])))
+        out.append("%d constraint%s point at bones outside this asset: %s." % (n, "s" if n != 1 else "", count(refs["constraints"], lambda x: x[2])))
     if refs["drivers"]:
-        out.append("%d driver variable%s read bones outside this part: %s." % (len(refs["drivers"]), "s" if len(refs["drivers"]) != 1 else "", count(refs["drivers"], lambda x: x[1])))
+        out.append("%d driver variable%s read bones outside this asset: %s." % (len(refs["drivers"]), "s" if len(refs["drivers"]) != 1 else "", count(refs["drivers"], lambda x: x[1])))
     if refs["parents"]:
-        out.append("%d bone%s have a parent outside this part: %s." % (len(refs["parents"]), "s" if len(refs["parents"]) != 1 else "", count(refs["parents"], lambda x: x[1])))
+        out.append("%d bone%s have a parent outside this asset: %s." % (len(refs["parents"]), "s" if len(refs["parents"]) != 1 else "", count(refs["parents"], lambda x: x[1])))
     if refs["lengths"]:
-        out.append("%d driver%s read a bone's length: the value it was made with does not follow when the part is refitted (%s)." % (len(refs["lengths"]), "s" if len(refs["lengths"]) != 1 else "", ", ".join(sorted(set(refs["lengths"]))[:2])))
+        out.append("%d driver%s read a bone's length: the value it was made with does not follow when the asset is refitted (%s)." % (len(refs["lengths"]), "s" if len(refs["lengths"]) != 1 else "", ", ".join(sorted(set(refs["lengths"]))[:2])))
     return out
 
 
@@ -757,7 +757,7 @@ def _description_from_contract(c, v, D, namemap, side, label_name):
 
 
 def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_bone=None, side="L", mesh=None, seed=None, mask_radius=None, name=None, region=None,
-                        bind_mode="auto", proxy=None, frame=None, meta=None, avoid_names=(), only=None, flip_bend=False):
+                        bind_mode="auto", proxy=None, frame=None, meta=None, avoid_names=(), only=None, flip_bend=False, fresh_skin=False):
     """Builds a part from its own armature `src` (an armature object: the asset, a local object or one loaded from a library file) into `armature` (an existing rig) or a new
     armature at the mesh's frame, refitted to `landmarks` ({joint id: world position}). The same report as build.build_part, and the same data on the part collection, so the adjust
     mode, Adjust Rig and the #7179 operators work on the result. `only`: the names of the source bones to copy (a part cut from a rig); None = every bone."""
@@ -768,7 +768,7 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
     target_m = armature.matrix_world if armature is not None else (mesh.matrix_world if mesh is not None else (Matrix(frame) if frame is not None else Matrix.Identity(4)))
     sc3 = target_m.to_scale()
     if max(sc3) > 1e-9 and (max(sc3) / max(min(sc3), 1e-9) > 1.001 or min(sc3) <= 0):
-        raise RuntimeError("the target has a non-uniform scale (%.3f, %.3f, %.3f): the part's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)." % tuple(sc3))
+        raise RuntimeError("the target has a non-uniform scale (%.3f, %.3f, %.3f): the asset's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)." % tuple(sc3))
     if new_armature:
         arm = bpy.data.armatures.new(name or "Rig")
         rig = bpy.data.objects.new(name or "Rig", arm)
@@ -845,7 +845,7 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
     n_aligned = relation_pass(place, rels)
     # --- bones in Edit Mode
     bpy.ops.object.mode_set(mode='EDIT')
-    bones = [src.data.bones[n] for n in src_names]          # review patch: fetched again after the mode switch; the Bone objects held from before were read freed (source in the scene)
+    bones = [src.data.bones[n] for n in src_names]          # fetched again after the mode switch; the Bone objects held from before were read freed (source in the scene)
     eb = arm.edit_bones
     for b in bones:
         nn = new_names[b.name]
@@ -911,7 +911,7 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
                 except Exception:
                     pass
     bpy.ops.object.mode_set(mode='OBJECT')
-    bones = [src.data.bones[n] for n in src_names]          # review patch: fetched again after the mode switch (see above)
+    bones = [src.data.bones[n] for n in src_names]          # fetched again after the mode switch (see above)
     # --- collections, custom properties of the bones
     cols = {cc.name: cc for cc in arm.collections_all}
     in_part = set(new_names.values())
@@ -987,7 +987,7 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
     for n in attach_roots:
         arm.bones[n]["bfa_rig_attach"] = (c.get("plug") or {}).get("accepts", [""])[0] if (c.get("plug") or {}).get("accepts") else ""
         arm.bones[n]["bfa_rig_attach_side"] = S
-    # --- what Adjust Part needs
+    # --- what Adjust Armature Asset needs
     stub = dict(part=c["id"], format=2, builder="armature", landmarks=ids, sockets_out=sockets_out,
                 bones=[dict(name=new_names[j["bone"]], head=(j["id"] if j.get("end", "head") == "head" else ""), tail=(j["id"] if j.get("end") == "tail" else "")) for j in v["joints"]
                        if j.get("bone") in new_names])
@@ -998,7 +998,7 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
     part_collection["bfa_rigging_builder"] = "armature"
     part_collection["bfa_rigging_fit"] = json.dumps(dict(joints=ids, rest=[list(p) for p in rest], hint=list(hint), mirror=mirror, bones=fit_store, ratios=ratios, rels=rels, srclen=src_len, flip=bool(flip_bend)))
     part_collection["bfa_rigging_contract"] = json.dumps(c, separators=(",", ":"))
-    part_collection["bfa_rigging_namemap"] = json.dumps(new_names)          # the part's own bone names -> the names in this rig: Edit Part on a dropped copy needs them
+    part_collection["bfa_rigging_namemap"] = json.dumps(new_names)          # the part's own bone names -> the names in this rig: Edit Armature Asset on a dropped copy needs them
     meta = dict(meta or {})
     aw = meta.pop("anchors_world", None)
     if aw is not None:
@@ -1016,12 +1016,13 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
     report["name_map"] = new_names
     report["frames"] = dict(rest_bent=chain_normal(rest, hint)[1], placed_bent=chain_normal(placed, None, rest[-1] - rest[0], chain_normal(rest, hint)[0], min_rel=PLACED_BEND_REL)[1],
                             seg_ratio=[round(x, 4) for x in seg_ratio])
+    new_skin = new_armature or fresh_skin          # BFA #7382: see build.build_part
     if mesh is not None and report["deform_bones"]:
         if bind_mode == "proxy" and proxy is not None:
-            report["bind"] = build_part.bind_via_proxy(mesh, rig, report["deform_bones"], new_armature, mask_radius if mask_radius else 0.05, region, proxy)
+            report["bind"] = build_part.bind_via_proxy(mesh, rig, report["deform_bones"], new_skin, mask_radius if mask_radius else 0.05, region, proxy)
         else:
-            report["bind"] = build_part.bind_mesh(mesh, rig, report["deform_bones"], new_armature, mask_radius if mask_radius else 0.05, region)
-        report["weights"] = build_part.finalize_weights(mesh, rig, report["deform_bones"], new_armature, c["kind"] == "spine", (report["bind"] or {}).pop("dense", None),
+            report["bind"] = build_part.bind_mesh(mesh, rig, report["deform_bones"], new_skin, mask_radius if mask_radius else 0.05, region)
+        report["weights"] = build_part.finalize_weights(mesh, rig, report["deform_bones"], new_skin, c["kind"] == "spine", (report["bind"] or {}).pop("dense", None),
                                                         reach=1.6 * (mask_radius if mask_radius else 0.05))
     report["ms"] = (time.perf_counter() - t0) * 1000.0
     report["armature"] = rig.name
@@ -1069,7 +1070,7 @@ def fit_poles(rig, names):
                     break
                 chain.append(b)
                 b = b.parent
-            # review patch: the bones' X axes count too (weighted by the bone's length): on a straight chain the tails do not change with the pole angle, so a fit by
+            # the bones' X axes count too (weighted by the bone's length): on a straight chain the tails do not change with the pole angle, so a fit by
             # tails alone picked any angle and the chain came out turned about itself at rest (14 to 106 degrees measured)
             rest = [(p, rig.data.bones[p.name].tail_local.copy(), Vector(rig.data.bones[p.name].matrix_local.col[0][:3]), rig.data.bones[p.name].length) for p in chain]
 
@@ -1258,7 +1259,7 @@ def extract_armature(src, names, new_name, author_side="L"):
         _copy_color(sp, dp)
         copy_idprops(sp, dp, skip_prefix=())
         for sc_ in sp.constraints:
-            copy_constraint(sc_, dp, src, rig, nm, stats, keep=True)          # a cut keeps the outside names: Mark as Part lists them and the builder decides what to do with them
+            copy_constraint(sc_, dp, src, rig, nm, stats, keep=True)          # a cut keeps the outside names: Save Armature Asset lists them and the builder decides what to do with them
             stats["constraints"] += 1
     if src.animation_data is not None:
         for sfc in src.animation_data.drivers:
