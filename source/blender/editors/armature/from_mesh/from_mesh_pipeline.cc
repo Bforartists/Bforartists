@@ -1992,7 +1992,9 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
   for (const RecognizedHand &hand : R.hands) {
     lone_hand |= hand.separate;
   }
-  const bool standing = opts.root == RootMode::Lowest && !lone_hand &&
+  /* BFA - Separate pieces have no center line to put a root on and the redo panel hides Root for
+   * them, so a value left over from another run must not move the root bone. */
+  const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES") && !lone_hand &&
                         first.head.z - lo.z > 2.0f * length;
   if (standing) {
     root.head = float3(first.head.x, first.head.y, lo.z);
