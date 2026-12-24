@@ -100,6 +100,8 @@ constexpr int REPORT_NAME_BYTES = 40;
 struct Lines {
   Vector<std::pair<eReportType, std::string>> lines;
   bool warned = false;
+  /** Lines with the same format so far. */
+  Map<std::string, int> same;
 
   void info(const char *text)
   {
@@ -131,6 +133,31 @@ static std::string format_name(const char *format, const std::string &name)
   char text[256];
   BLI_snprintf_utf8(text, sizeof(text), format, name.c_str());
   return text;
+}
+
+/** Object names listed for one reason before the rest is only counted. */
+constexpr int MAX_NAMED = 3;
+
+/** A warning about one object. After #MAX_NAMED with the same reason they are only counted. */
+static void warn_object(Lines &lines, const char *format, const Object &ob)
+{
+  if (lines.same.lookup_or_add(format, 0)++ < MAX_NAMED) {
+    lines.warning(format_name(format, short_name(ob)).c_str());
+  }
+}
+
+/** The counts of #warn_object. */
+static void warn_rest(Lines &lines)
+{
+  int rest = 0;
+  for (const int count : lines.same.values()) {
+    rest += std::max(0, count - MAX_NAMED);
+  }
+  if (rest > 0) {
+    lines.warning(
+        format_count(RPT_("Skipped or not bound: more - same reasons (objects: %d)"), rest)
+            .c_str());
+  }
 }
 
 /** The lines of the last run, so that a change in the redo panel only reports what changed. */
@@ -311,11 +338,22 @@ static void set_property(Object &ob, std::unique_ptr<IDProperty, bke::idprop::ID
   IDP_ReplaceInGroup(IDP_EnsureProperties(&ob.id), p.release());
 }
 
-static bool is_animated(const Object &ob)
+/** Why \a ob must keep its old parent: something visible comes from that parent. Else null. */
+static const char *parent_is_needed(const Object &ob)
 {
-  const AnimData *adt = ob.adt;
-  return adt != nullptr && (adt->action != nullptr || !BLI_listbase_is_empty(&adt->drivers) ||
-                            !BLI_listbase_is_empty(&adt->nla_tracks));
+  if (ob.parent == nullptr) {
+    return nullptr;
+  }
+  if (ob.partype == PARSKEL && ELEM(ob.parent->type, OB_ARMATURE, OB_CURVES_LEGACY, OB_LATTICE)) {
+    return RPT_("Not bound: %s - its parent deforms it");
+  }
+  /* Instancing on vertices or faces copies everything below the instancer. */
+  for (const Object *p = ob.parent; p != nullptr; p = p->parent) {
+    if (p->transflag & (OB_DUPLIVERTS | OB_DUPLIFACES)) {
+      return RPT_("Not bound: %s - its parent makes instances of it");
+    }
+  }
+  return nullptr;
 }
 
 /** One vertex group named after the bone, all vertices in it, and an Armature modifier. */
@@ -385,7 +423,7 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
       reason = RPT_("Skipped: %s - already has a generated armature, remove it first");
     }
     if (reason != nullptr) {
-      lines.warning(format_name(reason, short_name(*ob)).c_str());
+      warn_object(lines, reason, *ob);
       continue;
     }
     objects.append(ob);
@@ -394,26 +432,30 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
     }
   }
   if (objects.is_empty()) {
+    warn_rest(lines);
     for (const auto &[type, line] : lines.lines) {
       BKE_report(op->reports, type, line.c_str());
     }
-    BKE_report(op->reports, RPT_WARNING, RPT_("Select one or more objects to rig"));
+    if (selected.is_empty()) {
+      BKE_report(op->reports, RPT_WARNING, RPT_("Select one or more objects to rig"));
+    }
     return OPERATOR_CANCELLED;
   }
 
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   const Object *bad = from_mesh::find_invalid_input(*depsgraph, objects);
-  if (bad == nullptr && !leftovers.is_empty()) {
-    /* BFA - an armature of an earlier run was deleted by hand: take its leftovers off first, so
-     * that the objects have their old parents for this run. Nothing moves. */
-    const int cleaned = clean_leftovers(C, op->reports, leftovers);
+  if (bad == nullptr) {
+    /* BFA - an armature of an earlier run (of either tool) was deleted by hand: take its leftovers
+     * off first, so that the objects have their old parents for this run. Nothing moves. */
+    const int cleaned = clean_leftovers(C, op->reports, leftovers) +
+                        from_mesh::clean_mesh_leftovers(C, op->reports, objects);
     if (cleaned > 0) {
       lines.info(
           format_count(RPT_("Leftovers: removed - their armature was deleted (objects: %d)"),
                        cleaned)
               .c_str());
+      depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
     }
-    depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   }
   Vector<Part> parts;
   Frame frame;
@@ -526,7 +568,10 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
   for (const PlanBone &bone : plan.bones) {
     bone_names.add(bone.name);
   }
-  int parented = 0, rigid = 0, no_groups = 0, shared_data = 0, constrained = 0, animated = 0;
+  const Set<const Object *> local_space = bind == Bind::None ? Set<const Object *>() :
+                                                               local_space_objects(*bmain);
+  int parented = 0, rigid = 0, no_groups = 0, shared_data = 0, flat = 0, constrained = 0;
+  int animated = 0;
   for (const int i : objects.index_range()) {
     Object &ob = *objects[i];
     const std::string &bone = plan.bones[plan.bone_of_part[i]].name;
@@ -550,9 +595,11 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
       has_armature |= md.type == eModifierType_Armature;
     }
     if (has_armature) {
-      lines.warning(
-          format_name(RPT_("Not bound: %s - it already has an Armature modifier"), short_name(ob))
-              .c_str());
+      warn_object(lines, RPT_("Not bound: %s - it already has an Armature modifier"), ob);
+      continue;
+    }
+    if (const char *reason = parent_is_needed(ob)) {
+      warn_object(lines, reason, ob);
       continue;
     }
     bool has_groups = false;
@@ -562,9 +609,7 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
       }
     }
     if (has_groups) {
-      lines.warning(format_name(RPT_("Not bound: %s - it has vertex groups named like the bones"),
-                                short_name(ob))
-                        .c_str());
+      warn_object(lines, RPT_("Not bound: %s - it has vertex groups named like the bones"), ob);
       continue;
     }
     Bind mode = bind;
@@ -580,9 +625,26 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
         mode = Bind::Parented;
         shared_data++;
       }
+      else if (std::abs(math::determinant(float3x3(
+                   DEG_get_evaluated(depsgraph, &ob)->object_to_world()))) < 1e-12f)
+      {
+        /* The modifier works through the inverse of the object's matrix, which does not exist. */
+        mode = Bind::Parented;
+        flat++;
+      }
     }
     const ParentRecord &old = old_parents[i];
+    /* Local Space of an object is relative to its parent object. A bone parent changes that, an
+     * object parent (Rigid) only when there was no parent before. */
+    if ((mode == Bind::Parented || old.parent == nullptr) && local_space.contains(&ob)) {
+      warn_object(
+          lines, RPT_("Not bound: %s - a constraint or driver uses its Local Space"), ob);
+      continue;
+    }
     from_mesh::write_parent_record(ob, old, PARENT_KEYS);
+    const float4x4 placed = old.parent_matrix * old.inverse_matrix();
+    set_property(ob,
+                 bke::idprop::create(PROP_PLACED, Span<float>(placed.base_ptr(), 16)));
     if (mode == Bind::Parented) {
       from_mesh::parent_to_bone(bmain, depsgraph, scene, ob, *armature, bone.c_str(), old);
       parented++;
@@ -612,6 +674,7 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
   WM_event_add_notifier(C, NC_OBJECT | ND_DRAW, nullptr);
   WM_event_add_notifier(C, NC_SCENE | ND_OB_ACTIVE, scene);
 
+  warn_rest(lines);
   /* What was done and why. Skipped objects came first. */
   if (plan.used == Hierarchy::Parts) {
     lines.info(
@@ -645,7 +708,6 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
         format_count(RPT_("Joints At: Part Centers - origin away from its part (objects: %d)"),
                      plan.bad_origins.size())
             .c_str());
-    constexpr int MAX_NAMED = 5;
     for (const int i : plan.bad_origins.index_range().take_front(MAX_NAMED)) {
       lines.info(format_name(RPT_("Joints At: Part Centers - used for %s"),
                              short_name(*objects[plan.bad_origins[i]]))
@@ -685,6 +747,12 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
       lines.info(format_count(RPT_("Bind: Parented instead of Rigid - shared or linked mesh data "
                                    "(objects: %d)"),
                               shared_data)
+                     .c_str());
+    }
+    if (flat > 0) {
+      lines.info(format_count(RPT_("Bind: Parented instead of Rigid - scaled to zero "
+                                   "(objects: %d)"),
+                              flat)
                      .c_str());
     }
     /* A modifier moves the vertices, not the object: what hangs on it outside the selection

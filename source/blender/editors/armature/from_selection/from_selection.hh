@@ -31,6 +31,7 @@
 
 #include "BLI_math_matrix_types.hh"
 #include "BLI_math_vector_types.hh"
+#include "BLI_set.hh"
 #include "BLI_span.hh"
 #include "BLI_vector.hh"
 
@@ -127,6 +128,9 @@ constexpr const char *PROP_RIG = "bfa_sel_rig";           /* The armature object
 constexpr const char *PROP_GROUP = "bfa_sel_group";       /* Vertex group made by the run. */
 constexpr const char *PROP_MODIFIER = "bfa_sel_modifier"; /* Modifier made by the run. */
 constexpr const char *PROP_ACTIVE_GROUP = "bfa_sel_active_group";
+/** What the old parent added to the object's matrix at the run (16 floats): Remove sees from it
+ * whether the user moved anything since. */
+constexpr const char *PROP_PLACED = "bfa_sel_placed";
 constexpr const char *PROP_ACTIVE = "bfa_sel_active"; /* Was the active object before. */
 constexpr const char *PROP_MADE = "bfa_sel_made";     /* On the armature object. */
 
@@ -140,6 +144,9 @@ constexpr from_mesh::ParentKeys PARENT_KEYS = {"bfa_sel_parented",
 /** The object carries the marker of a run (its armature may be gone). */
 bool has_marker(const Object &ob);
 
+/** The object has an action, NLA tracks or drivers. */
+bool is_animated(const Object &ob);
+
 /** The armature of this tool the object belongs to, when it still is in a scene. */
 Object *live_rig(const Main &bmain, const Object &ob);
 
@@ -148,6 +155,13 @@ Object *live_rig(const Main &bmain, const Object &ob);
  * object moves. Returns the number of objects cleaned.
  */
 int clean_leftovers(bContext *C, ReportList *reports, Span<Object *> objects);
+
+/**
+ * Objects whose matrix relative to the parent object is read by something: a constraint of their
+ * own in Local Space, or a constraint or driver elsewhere that has them as a Local Space target.
+ * A new parent changes what is read, so binding them would make something move.
+ */
+Set<const Object *> local_space_objects(Main &bmain);
 
 /** Is there anything of this tool that Remove could take away from the selection? */
 bool can_remove(bContext *C);

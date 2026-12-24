@@ -70,6 +70,7 @@
 #include "BKE_idprop.hh"
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
+#include "BKE_library.hh"
 #include "BKE_main.hh"
 #include "BKE_mesh.h"
 #include "BKE_mesh.hh"
@@ -2176,7 +2177,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   Vector<Object *> meshes_to_rig;
   Vector<Object *> skipped_rigged;
   for (Object *ob : selected) {
-    if (rig_to_remove_of(ob) != nullptr) {
+    /* BFA - the same for a rig of Armature from Selection (#7381): neither tool takes an object out
+     * of the other one's rig. */
+    if (rig_to_remove_of(ob) != nullptr ||
+        ed::armature::from_selection::live_rig(*bmain, *ob) != nullptr)
+    {
       skipped_rigged.append(ob);
     }
     else {
@@ -2186,7 +2191,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (meshes_to_rig.is_empty()) {
     BKE_reportf(op->reports,
                 RPT_ERROR,
-                RPT_("%s already has an armature from Armature from Mesh. Remove it first."),
+                RPT_("%s already has a generated armature. Remove it first."),
                 skipped_rigged[0]->id.name + 2);
     return OPERATOR_CANCELLED;
   }
@@ -2532,7 +2537,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * seen the meshes where they are. */
   {
     Vector<Object *> no_rigs;
-    int cleaned_meshes = 0;
+    /* BFA - also what a deleted rig of Armature from Selection left (#7381). */
+    int cleaned_meshes = ed::armature::from_selection::clean_leftovers(C, op->reports, meshes);
+    if (cleaned_meshes > 0) {
+      depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
+    }
     for (Object *ob : meshes) {
       cleaned_meshes += clean_mesh(bmain, scene, depsgraph, op->reports, ob, no_rigs, true);
     }
@@ -2584,7 +2593,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       char line[192];
       BLI_snprintf_utf8(line,
                         sizeof(line),
-                        RPT_("%s already has an armature from Armature from Mesh and was skipped"),
+                        RPT_("%s already has a generated armature and was skipped"),
                         skipped_rigged[i]->id.name + 2);
       skipped_notes.append(line);
     }
@@ -3469,10 +3478,12 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   Vector<Object *> armatures_touched;
   Vector<Object *> cleaned;
   Object *was_active = nullptr;
-  /* BFA - one Remove for both tools (#7381): rigs of Armature from Selection first. */
+  /* BFA - one Remove for both tools (#7381): rigs of Armature from Selection first. The targets of
+   * this tool are read before that, it selects the objects it gives back. */
+  const Vector<Object *> targets = remove_targets(C);
   const int restored = ed::armature::from_selection::remove_selected(C, op->reports);
   depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  for (Object *ob : remove_targets(C)) {
+  for (Object *ob : targets) {
     const bool active_flag = ob->id.properties != nullptr &&
                              IDP_GetPropertyFromGroup(ob->id.properties, PROP_ACTIVE) != nullptr;
     if (clean_mesh(bmain, scene, depsgraph, op->reports, ob, armatures_touched, false)) {
@@ -3564,6 +3575,23 @@ Collection *rig_collection(Main *bmain, Scene *scene, ViewLayer *view_layer, con
 bool has_mesh_rig(const Object &ob)
 {
   return rig_to_remove_of(&ob) != nullptr;
+}
+int clean_mesh_leftovers(bContext *C, ReportList *reports, const Span<Object *> objects)
+{
+  Main *bmain = CTX_data_main(C);
+  Scene *scene = CTX_data_scene(C);
+  Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
+  Vector<Object *> no_rigs;
+  int cleaned = 0;
+  for (Object *ob : objects) {
+    if (ob->type == OB_MESH && ID_IS_EDITABLE(ob->data) && rig_to_remove_of(ob) == nullptr) {
+      cleaned += clean_mesh(bmain, scene, depsgraph, reports, ob, no_rigs, true);
+    }
+  }
+  if (cleaned > 0) {
+    DEG_relations_tag_update(bmain);
+  }
+  return cleaned;
 }
 void delete_rigs_if_unused(Main *bmain,
                            Scene *scene,
