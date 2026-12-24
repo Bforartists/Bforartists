@@ -29,11 +29,14 @@
 #include <memory>
 #include <string>
 
+#include "BLI_map.hh"
 #include "BLI_math_matrix_types.hh"
 #include "BLI_math_vector_types.hh"
 #include "BLI_set.hh"
 #include "BLI_span.hh"
 #include "BLI_vector.hh"
+
+#include "BKE_report.hh"
 
 #include "../from_mesh/from_mesh.hh"
 #include "../from_mesh/from_mesh_obb.hh"
@@ -116,6 +119,52 @@ struct Plan {
 
 /** \a parts must be sorted by name: ties are decided by this order. */
 Plan plan_rig(Span<Part> parts, Hierarchy hierarchy, Joints joints);
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Shared with Armature from Mesh (from_selection_scene.cc)
+ *
+ * BFA - its clothes and props (#7373) skip the same objects, for the same reasons and with the
+ * same report lines.
+ * \{ */
+
+/** Object names listed for one reason before the rest is only counted. */
+constexpr int MAX_NAMED = 3;
+
+/** The report lines of a run, in order. */
+struct Lines {
+  Vector<std::pair<eReportType, std::string>> lines;
+  bool warned = false;
+  /** Lines with the same format so far. */
+  Map<std::string, int> same;
+
+  void info(const char *text)
+  {
+    lines.append({RPT_INFO, text});
+  }
+  void warning(const char *text)
+  {
+    lines.append({RPT_WARNING, text});
+    warned = true;
+  }
+};
+
+/** The object name, cut so that it fits a report line. */
+std::string short_name(const Object &ob);
+/** \a format with its `%d` or `%s` filled. */
+std::string format_count(const char *format, int count);
+std::string format_name(const char *format, const std::string &name);
+/** A warning about one object. After #MAX_NAMED with the same reason they are only counted. */
+void warn_object(Lines &lines, const char *format, const Object &ob);
+/** The counts of #warn_object. */
+void warn_rest(Lines &lines);
+/** A matrix scaled to zero along some direction, whatever the size of the object. */
+bool is_flat(const float4x4 &matrix);
+/** Why \a ob must keep its old parent: something visible comes from that parent. Else null. */
+const char *parent_is_needed(const Object &ob);
+/** World space surface of an evaluated object: its mesh, else the box of its data, else nothing. */
+void read_shape(const Object &ob_eval, Vector<float3> &r_points, Vector<int3> &r_tris);
 
 /** \} */
 

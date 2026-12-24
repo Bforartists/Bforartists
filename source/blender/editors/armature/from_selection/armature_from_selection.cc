@@ -90,75 +90,10 @@ namespace {
 constexpr const char *ROOT_NAME = "root";
 /** Length of the root bone, a share of the size of the selection. */
 constexpr float ROOT_SHARE = 0.03f;
-/** Object names in report lines are cut to this many bytes. */
-constexpr int REPORT_NAME_BYTES = 40;
 
 /* -------------------------------------------------------------------- */
 /** \name Reports
  * \{ */
-
-struct Lines {
-  Vector<std::pair<eReportType, std::string>> lines;
-  bool warned = false;
-  /** Lines with the same format so far. */
-  Map<std::string, int> same;
-
-  void info(const char *text)
-  {
-    lines.append({RPT_INFO, text});
-  }
-  void warning(const char *text)
-  {
-    lines.append({RPT_WARNING, text});
-    warned = true;
-  }
-};
-
-static std::string short_name(const Object &ob)
-{
-  char buffer[REPORT_NAME_BYTES + 1];
-  BLI_strncpy_utf8(buffer, ob.id.name + 2, sizeof(buffer));
-  return buffer;
-}
-
-static std::string format_count(const char *format, const int count)
-{
-  char text[256];
-  BLI_snprintf_utf8(text, sizeof(text), format, count);
-  return text;
-}
-
-static std::string format_name(const char *format, const std::string &name)
-{
-  char text[256];
-  BLI_snprintf_utf8(text, sizeof(text), format, name.c_str());
-  return text;
-}
-
-/** Object names listed for one reason before the rest is only counted. */
-constexpr int MAX_NAMED = 3;
-
-/** A warning about one object. After #MAX_NAMED with the same reason they are only counted. */
-static void warn_object(Lines &lines, const char *format, const Object &ob)
-{
-  if (lines.same.lookup_or_add(format, 0)++ < MAX_NAMED) {
-    lines.warning(format_name(format, short_name(ob)).c_str());
-  }
-}
-
-/** The counts of #warn_object. */
-static void warn_rest(Lines &lines)
-{
-  int rest = 0;
-  for (const int count : lines.same.values()) {
-    rest += std::max(0, count - MAX_NAMED);
-  }
-  if (rest > 0) {
-    lines.warning(
-        format_count(RPT_("Skipped or not bound: more - same reasons (objects: %d)"), rest)
-            .c_str());
-  }
-}
 
 /** The lines of the last run, so that a change in the redo panel only reports what changed. */
 static std::vector<std::string> &last_lines()
@@ -202,51 +137,6 @@ static bool finite_point(const float3 &p)
   return std::abs(p.x) <= from_mesh::INPUT_COORDINATE_LIMIT &&
          std::abs(p.y) <= from_mesh::INPUT_COORDINATE_LIMIT &&
          std::abs(p.z) <= from_mesh::INPUT_COORDINATE_LIMIT;
-}
-
-/** World space surface of one object: the evaluated mesh, else the box of its data. */
-static void read_shape(const Object &ob_eval, Vector<float3> &r_points, Vector<int3> &r_tris)
-{
-  const float4x4 &matrix = ob_eval.object_to_world();
-  if (const Mesh *mesh = BKE_object_get_evaluated_mesh(&ob_eval)) {
-    for (const float3 &p : mesh->vert_positions()) {
-      r_points.append(math::transform_point(matrix, p));
-    }
-    const Span<int> corner_verts = mesh->corner_verts();
-    for (const int3 &tri : mesh->corner_tris()) {
-      r_tris.append({corner_verts[tri.x], corner_verts[tri.y], corner_verts[tri.z]});
-    }
-    return;
-  }
-  /* A light probe has a made up box, lights, cameras and empties have none. */
-  if (ELEM(ob_eval.type, OB_EMPTY, OB_LIGHTPROBE)) {
-    return;
-  }
-  const std::optional<Bounds<float3>> bounds = BKE_object_boundbox_get(&ob_eval);
-  if (!bounds) {
-    return;
-  }
-  for (const int i : IndexRange(8)) {
-    const float3 corner((i & 4) ? bounds->max.x : bounds->min.x,
-                        (i & 2) ? bounds->max.y : bounds->min.y,
-                        (i & 1) ? bounds->max.z : bounds->min.z);
-    r_points.append(math::transform_point(matrix, corner));
-  }
-  for (const int3 &tri : {int3(0, 1, 3),
-                          int3(0, 3, 2),
-                          int3(4, 6, 7),
-                          int3(4, 7, 5),
-                          int3(0, 4, 5),
-                          int3(0, 5, 1),
-                          int3(2, 3, 7),
-                          int3(2, 7, 6),
-                          int3(0, 2, 6),
-                          int3(0, 6, 4),
-                          int3(1, 5, 7),
-                          int3(1, 7, 3)})
-  {
-    r_tris.append(tri);
-  }
 }
 
 /** The frame of the plan: center and size of everything selected. */
@@ -336,32 +226,6 @@ static bool read_parts(const Depsgraph &depsgraph,
 static void set_property(Object &ob, std::unique_ptr<IDProperty, bke::idprop::IDPropertyDeleter> p)
 {
   IDP_ReplaceInGroup(IDP_EnsureProperties(&ob.id), p.release());
-}
-
-/** A matrix scaled to zero along some direction, whatever the size of the object. */
-static bool is_flat(const float4x4 &matrix)
-{
-  const double3 x(matrix.x_axis()), y(matrix.y_axis()), z(matrix.z_axis());
-  const double volume = std::abs(math::dot(math::cross(x, y), z));
-  return !(volume > 1e-6 * math::length(x) * math::length(y) * math::length(z));
-}
-
-/** Why \a ob must keep its old parent: something visible comes from that parent. Else null. */
-static const char *parent_is_needed(const Object &ob)
-{
-  if (ob.parent == nullptr) {
-    return nullptr;
-  }
-  if (ob.partype == PARSKEL && ELEM(ob.parent->type, OB_ARMATURE, OB_CURVES_LEGACY, OB_LATTICE)) {
-    return RPT_("Not bound: %s - its parent deforms it");
-  }
-  /* Instancing on vertices or faces copies everything below the instancer. */
-  for (const Object *p = ob.parent; p != nullptr; p = p->parent) {
-    if (p->transflag & (OB_DUPLIVERTS | OB_DUPLIFACES)) {
-      return RPT_("Not bound: %s - its parent makes instances of it");
-    }
-  }
-  return nullptr;
 }
 
 /** One vertex group named after the bone, all vertices in it, and an Armature modifier. */

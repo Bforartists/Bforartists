@@ -26,6 +26,7 @@
 #include "BLI_math_matrix_c.hh"
 #include "BLI_set.hh"
 #include "BLI_string.hh"
+#include "BLI_string_utf8.hh"
 
 #include "BLT_translation.hh"
 
@@ -39,6 +40,7 @@
 #include "BKE_lib_id.hh"
 #include "BKE_library.hh"
 #include "BKE_main.hh"
+#include "BKE_mesh.hh"
 #include "BKE_modifier.hh"
 #include "BKE_object.hh"
 #include "BKE_object_deform.h"
@@ -65,6 +67,120 @@
 namespace blender::ed::armature::from_selection {
 
 using from_mesh::ParentRecord;
+
+/* BFA - the next helpers also serve the clothes and props of Armature from Mesh (#7373). */
+
+/** Object names in report lines are cut to this many bytes. */
+constexpr int REPORT_NAME_BYTES = 40;
+
+std::string short_name(const Object &ob)
+{
+  char buffer[REPORT_NAME_BYTES + 1];
+  BLI_strncpy_utf8(buffer, ob.id.name + 2, sizeof(buffer));
+  return buffer;
+}
+
+std::string format_count(const char *format, const int count)
+{
+  char text[256];
+  BLI_snprintf_utf8(text, sizeof(text), format, count);
+  return text;
+}
+
+std::string format_name(const char *format, const std::string &name)
+{
+  char text[256];
+  BLI_snprintf_utf8(text, sizeof(text), format, name.c_str());
+  return text;
+}
+
+void warn_object(Lines &lines, const char *format, const Object &ob)
+{
+  if (lines.same.lookup_or_add(format, 0)++ < MAX_NAMED) {
+    lines.warning(format_name(format, short_name(ob)).c_str());
+  }
+}
+
+void warn_rest(Lines &lines)
+{
+  int rest = 0;
+  for (const int count : lines.same.values()) {
+    rest += std::max(0, count - MAX_NAMED);
+  }
+  if (rest > 0) {
+    lines.warning(
+        format_count(RPT_("Skipped or not bound: more - same reasons (objects: %d)"), rest)
+            .c_str());
+  }
+}
+
+bool is_flat(const float4x4 &matrix)
+{
+  const double3 x(matrix.x_axis()), y(matrix.y_axis()), z(matrix.z_axis());
+  const double volume = std::abs(math::dot(math::cross(x, y), z));
+  return !(volume > 1e-6 * math::length(x) * math::length(y) * math::length(z));
+}
+
+const char *parent_is_needed(const Object &ob)
+{
+  if (ob.parent == nullptr) {
+    return nullptr;
+  }
+  if (ob.partype == PARSKEL && ELEM(ob.parent->type, OB_ARMATURE, OB_CURVES_LEGACY, OB_LATTICE)) {
+    return RPT_("Not bound: %s - its parent deforms it");
+  }
+  /* Instancing on vertices or faces copies everything below the instancer. */
+  for (const Object *p = ob.parent; p != nullptr; p = p->parent) {
+    if (p->transflag & (OB_DUPLIVERTS | OB_DUPLIFACES)) {
+      return RPT_("Not bound: %s - its parent makes instances of it");
+    }
+  }
+  return nullptr;
+}
+
+void read_shape(const Object &ob_eval, Vector<float3> &r_points, Vector<int3> &r_tris)
+{
+  const float4x4 &matrix = ob_eval.object_to_world();
+  if (const Mesh *mesh = BKE_object_get_evaluated_mesh(&ob_eval)) {
+    for (const float3 &p : mesh->vert_positions()) {
+      r_points.append(math::transform_point(matrix, p));
+    }
+    const Span<int> corner_verts = mesh->corner_verts();
+    for (const int3 &tri : mesh->corner_tris()) {
+      r_tris.append({corner_verts[tri.x], corner_verts[tri.y], corner_verts[tri.z]});
+    }
+    return;
+  }
+  /* A light probe has a made up box, lights, cameras and empties have none. */
+  if (ELEM(ob_eval.type, OB_EMPTY, OB_LIGHTPROBE)) {
+    return;
+  }
+  const std::optional<Bounds<float3>> bounds = BKE_object_boundbox_get(&ob_eval);
+  if (!bounds) {
+    return;
+  }
+  for (const int i : IndexRange(8)) {
+    const float3 corner((i & 4) ? bounds->max.x : bounds->min.x,
+                        (i & 2) ? bounds->max.y : bounds->min.y,
+                        (i & 1) ? bounds->max.z : bounds->min.z);
+    r_points.append(math::transform_point(matrix, corner));
+  }
+  for (const int3 &tri : {int3(0, 1, 3),
+                          int3(0, 3, 2),
+                          int3(4, 6, 7),
+                          int3(4, 7, 5),
+                          int3(0, 4, 5),
+                          int3(0, 5, 1),
+                          int3(2, 3, 7),
+                          int3(2, 7, 6),
+                          int3(0, 2, 6),
+                          int3(0, 6, 4),
+                          int3(1, 5, 7),
+                          int3(1, 7, 3)})
+  {
+    r_tris.append(tri);
+  }
+}
 
 static const IDProperty *property(const Object &ob, const char *name)
 {
