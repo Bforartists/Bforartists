@@ -83,7 +83,7 @@ constexpr float NODE_SPACING = 0.5f;
 /** A core not longer than this many of its largest diameters is one point. */
 constexpr float BALL_EXTENT = 1.6f;
 /** A core at least this many times as wide as it is long is a disc and is one point too. */
-constexpr float DISC_WIDTH = 0.85f;
+constexpr float DISC_WIDTH = 0.97f;
 /** A feature shorter than this many of its largest radii is compact. */
 constexpr float COMPACT_LENGTH = 2.5f;
 constexpr int DEPTH_MAX = 3;
