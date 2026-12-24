@@ -73,13 +73,13 @@ constexpr float UPPER_PER_FORE_MIN = 0.6f;
 /* BFA - polish round 13 (#7373): the chain's elbow is the middle of its whole line, the way through
  * the body included, so on a long way it lies on the upper arm and the checks against it refuse a
  * good armpit. Then the joint is still taken when it stands where only a shoulder stands: at least
- * this share of the body height up (reference bodies 0.76 to 0.84, a hanging elbow 0.62) ... */
+ * this share of the body height up (MakeHuman reference bodies 0.77 to 0.82, a hanging elbow 0.64 to 0.69) ... */
 constexpr float SURE_HEIGHT = 0.7f;
-/** ... and at most this share of the height beside the middle (shoulders 0.08 to 0.13, the elbows
- * of an A or T pose from 0.18). */
+/** ... and at most this share of the height beside the middle (shoulders 0.10 to 0.11, the elbows
+ * of an A or T pose from 0.15). */
 constexpr float SURE_WIDTH = 0.15f;
 /** The elbow is then this share of the way from the shoulder to the wrist (upper arm against
- * forearm on the reference bodies: 0.49 to 0.51). */
+ * forearm on the MakeHuman reference bodies: 0.94 to 1.10). */
 constexpr float ELBOW_ALONG = 0.5f;
 /** An arm without a recognized hand is at least this long (share of the box diagonal), which keeps
  * ears and horns out. */
