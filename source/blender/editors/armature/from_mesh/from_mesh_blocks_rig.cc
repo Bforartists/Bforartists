@@ -901,6 +901,9 @@ class Builder {
     if (all_wheels) {
       return false;
     }
+    if (leg_pairs >= 2 && is_plate(root)) {
+      return false; /* a table top on its legs */
+    }
     if (leg_pairs == 1) {
       return arms || good_head;
     }

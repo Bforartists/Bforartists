@@ -3847,6 +3847,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         "editor");
     final_type = RPT_WARNING;
   }
+  else if (rig.fallback == FallbackKind::NoBlocks) {
+    /* BFA - Blocks (#7373): the Blocks button stays pressed, so say what was built instead. */
+    final_text = RPT_(
+        "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the "
+        "Info editor");
+    final_type = RPT_WARNING;
+  }
   else if (rig.fallback != FallbackKind::None) {
     final_text = RPT_(
         "Armature from Mesh done. Bones: %d, %.1f s. Shape: not as asked - see the Info "
@@ -4035,9 +4042,9 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   if (RNA_boolean_get(ptr, "has_followers")) {
     layout.prop(ptr, "selected_objects", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
-  if (shape == Shape::Pieces || (shape == Shape::Auto && (pieces || RNA_boolean_get(
-                                                                        ptr, "many_parts"))))
-  {
+  /* BFA - Blocks that fell back are built as Auto, with its options. */
+  const bool as_auto = shape == Shape::Auto || (shape == Shape::Blocks && !blocks);
+  if (shape == Shape::Pieces || (as_auto && (pieces || RNA_boolean_get(ptr, "many_parts")))) {
     layout.use_property_split_set(false);
     layout.prop(ptr, "group_small_parts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     layout.use_property_split_set(true);
