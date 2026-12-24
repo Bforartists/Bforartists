@@ -59,6 +59,14 @@ constexpr float ON_THE_WAY = 0.8f;
 constexpr float CROOKED = 0.94f;
 /** Only a part this many times longer than wide has a center line of its own to follow. */
 constexpr float LONG_PART = 1.5f;
+/** An origin within this share of the half length from the middle of a long part is in its middle
+ * ("Origin to Geometry"), not at one of its joints. */
+constexpr float IN_THE_MIDDLE = 0.2f;
+/** The same for a standing part without a parent: a torso is stockier than a limb. */
+constexpr float LONG_TORSO = 1.2f;
+/** The parent sits toward one end of a part when it is this share of the half length away from the
+ * middle (an ankle over the heel of a foot: 0.6). */
+constexpr float TOWARD_END = 0.3f;
 /** Steeper than this a child is below the trunk (30 degrees under the horizon). */
 constexpr float BELOW = -0.5f;
 constexpr int BONE_NAME_BYTES = 63;
@@ -610,17 +618,80 @@ static void build_from_parts(Tree &tree, const Span<Part> parts, Distances &dist
 /** \name Bone placement
  * \{ */
 
-/** Parts whose origin cannot be the joint: far outside their own shape, or a shared point. */
-static Set<int> find_bad_origins(const Tree &tree, const Span<Part> parts)
+/**
+ * BFA - review 20 (#7381): the origin of a long part lies in its middle, and the part turns at one
+ * of its ends. Bones from the middle of a thigh to the middle of a shin cut the corner at the
+ * knee. A part that hangs at its middle (a seesaw, a blade, an axle) keeps its origin.
+ */
+static bool origin_in_middle(const Tree &tree,
+                             const Span<Part> parts,
+                             const Span<Vector<int>> children,
+                             const int i)
+{
+  const Part &part = parts[tree.nodes[i].part];
+  const OrientedBox &box = part.box;
+  const bool standing_root = tree.nodes[i].parent < 0 && !children[i].is_empty() &&
+                             std::abs(box.axis[0].z) > -BELOW;
+  if (box.disc || box.ball ||
+      box.extent.x < (standing_root ? LONG_TORSO : LONG_PART) * box.extent.y ||
+      math::distance(part.pivot, box.centre) > IN_THE_MIDDLE * half(box, 0))
+  {
+    return false;
+  }
+  /* A torso without a parent stands on its lower end. A lying one (a car body, a hip) stays. */
+  if (standing_root) {
+    return true;
+  }
+  if (tree.nodes[i].parent >= 0) {
+    const Part &parent = parts[tree.nodes[tree.nodes[i].parent].part];
+    if (!parent.has_shape()) {
+      return false;
+    }
+    /* The point of the parent nearest to the middle of this part: in its box, for a long parent
+     * on its center line (the ankle is the end of the shin, not its front). */
+    const bool line = parent.box.extent.x >= LONG_PART * parent.box.extent.y;
+    float3 near = parent.box.centre;
+    for (int k = 0; k < (line ? 1 : 3); k++) {
+      const float along = math::dot(box.centre - parent.box.centre, parent.box.axis[k]);
+      near += parent.box.axis[k] * std::clamp(along, -half(parent.box, k), half(parent.box, k));
+    }
+    if (std::abs(math::dot(near - box.centre, box.axis[0])) > TOWARD_END * half(box, 0)) {
+      return true;
+    }
+  }
+  /* An arm that hangs beside the chest: its middle is as near as its end, but the forearm goes on
+   * from one end. All children have to sit past the same end. */
+  if (children[i].is_empty()) {
+    return false;
+  }
+  float lowest = std::numeric_limits<float>::max();
+  float highest = -lowest;
+  for (const int c : children[i]) {
+    const float along = math::dot(center_of(parts[tree.nodes[c].part]) - box.centre, box.axis[0]) /
+                        half(box, 0);
+    lowest = std::min(lowest, along);
+    highest = std::max(highest, along);
+  }
+  return lowest > 1.0f || highest < -1.0f;
+}
+
+/** Parts whose origin cannot be the joint: far outside their own shape, a shared point, or the
+ * middle of a long part that turns at its end. */
+static Set<int> find_bad_origins(const Tree &tree,
+                                 const Span<Part> parts,
+                                 const Span<Vector<int>> children)
 {
   Set<int> bad;
   Vector<Vector<int>> groups;
-  for (const Node &node : tree.nodes) {
+  for (const int i : tree.nodes.index_range()) {
+    const Node &node = tree.nodes[i];
     if (!node.alive || !parts[node.part].has_shape()) {
       continue;
     }
     const Part &part = parts[node.part];
-    if (outside(part, part.pivot) > max_half(part.box)) {
+    if (outside(part, part.pivot) > max_half(part.box) ||
+        origin_in_middle(tree, parts, children, i))
+    {
       bad.add(node.part);
     }
     bool found = false;
@@ -1009,7 +1080,7 @@ Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joint
 
   Set<int> bad;
   if (joints == Joints::Origins) {
-    bad = find_bad_origins(tree, parts);
+    bad = find_bad_origins(tree, parts, children);
   }
   Vector<float3> heads(tree.nodes.size(), float3(0.0f));
   for (const int i : order) {
