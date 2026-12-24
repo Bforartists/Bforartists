@@ -1018,6 +1018,29 @@ static RigResult analyse_once(const AnalysisInput &in,
     RigResult lone = single_bone_rig(in, plane);
     if (!lone.bones.is_empty()) {
       lone.method = "BLOB";
+      /* BFA - polish round 13 (#7373): the one bone stays inside too. Measured in the frame of the
+       * mirror plane, the bone stays on it. */
+      const Frame turned(plane.has_value() ? plane->normal : float3(1.0f, 0.0f, 0.0f));
+      Vector<float3> positions;
+      for (const float3 &p : mesh.positions) {
+        positions.append(turned.to_frame(p));
+      }
+      for (BoneSpec &b : lone.bones) {
+        b.head = turned.to_frame(b.head);
+        b.tail = turned.to_frame(b.tail);
+      }
+      const SurfaceBVH turned_bvh(positions, mesh.tris);
+      PartsContext pc;
+      pc.positions = positions;
+      pc.tris = mesh.tris;
+      pc.diagonal = diag;
+      pc.symmetric = lone.symmetric;
+      pc.x0 = lone.symmetric ? plane->d : 0.0f;
+      keep_blob_bones_inside(pc, turned_bvh, lone.bones);
+      for (BoneSpec &b : lone.bones) {
+        b.head = turned.to_world(b.head);
+        b.tail = turned.to_world(b.tail);
+      }
       return lone;
     }
   }
@@ -1412,6 +1435,18 @@ static RigResult analyse_once(const AnalysisInput &in,
     else {
       b.group = bone_chain[i] == 0 ? BoneGroup::Main : BoneGroup::Limbs;
     }
+  }
+  /* BFA - polish round 13 (#7373): no joint of a Blob rig in the air, last, after every step that
+   * moves joints (the leg ends go down to the sole, mirrored chains, loose pieces). A plate under
+   * the shape Blob has its line from Limbs and Sheets and is meant too. */
+  if (cc.method == "BLOB" || opts.shape == Shape::Blob) {
+    PartsContext pc;
+    pc.positions = V;
+    pc.tris = mesh.tris;
+    pc.diagonal = diag;
+    pc.symmetric = symmetric;
+    pc.x0 = x0;
+    keep_blob_bones_inside(pc, symmetric ? *bvh_f : bvh, all_bones);
   }
   steps.at(s_chains, W_CHAINS, 1.0f);
   if (frame.has_value()) {

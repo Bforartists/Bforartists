@@ -5,7 +5,8 @@
 /** \file
  * \ingroup edarmature
  *
- * BFA - Armature from Mesh (#7373): joints of the part templates that lie outside the mesh.
+ * BFA - Armature from Mesh (#7373): joints that lie outside the mesh: those of the part templates,
+ * and (polish round 13, #keep_blob_bones_inside) every joint of a Blob rig.
  *
  * An ankle or a finger root fitted from measurements of the sole or the palm can end up a little
  * outside the surface (a thin foot, a shoe). The joints of the hand, foot, knee and elbow bones
@@ -35,8 +36,10 @@
 
 #include "BLI_map.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_task.hh"
 
 #include "from_mesh_parts.hh"
+#include "from_mesh_section.hh"
 
 namespace blender::ed::armature::from_mesh {
 
@@ -53,6 +56,15 @@ constexpr float MAX_MOVE_SHARE = 0.05f;
 static const float3 PARITY_DIRECTIONS[3] = {float3(0.577f, 0.369f, 0.731f),
                                             float3(-0.411f, 0.835f, -0.364f),
                                             float3(0.152f, -0.489f, 0.859f)};
+
+/* BFA - polish round 13 (#7373): the rules of a Blob rig. All are own values, checked on the 281
+ * test units with forced Blob; shares of the box diagonal. */
+/** A joint this close to the surface counts as inside (an open sheet has no inside). */
+constexpr float BLOB_ON_SURFACE = 0.002f;
+/** The last bone of a chain with both ends this far out in the air belongs to no part. */
+constexpr float BLOB_FLOATING = 0.02f;
+/** A bone that the move made shorter than this is removed. */
+constexpr float BLOB_EMPTY = 0.004f;
 
 static bool starts_like(const std::string &name, const char *prefix)
 {
@@ -127,7 +139,296 @@ static bool interior_point(const SurfaceBVH &bvh, const float3 &p, const float s
   return true;
 }
 
+/** How often the mesh winds around the point: 1 inside, 0 outside, between for open meshes. */
+static float winding_number(const PartsContext &ctx, const float3 &p)
+{
+  double sum = 0.0;
+  for (const int3 &t : ctx.tris) {
+    const float3 a = ctx.positions[t[0]] - p;
+    const float3 b = ctx.positions[t[1]] - p;
+    const float3 c = ctx.positions[t[2]] - p;
+    const float la = math::length(a), lb = math::length(b), lc = math::length(c);
+    const float det = math::dot(a, math::cross(b, c));
+    const float den = la * lb * lc + math::dot(a, b) * lc + math::dot(b, c) * la +
+                      math::dot(c, a) * lb;
+    sum += std::atan2(det, den);
+  }
+  return float(std::abs(sum) / (2.0 * M_PI));
+}
+
+/** Where a joint of a Blob rig is and where it goes. */
+struct BlobJoint {
+  /** How far out of the mesh it was, 0 inside. */
+  float out = 0.0f;
+  float3 target;
+  /** No inside place was found: the plane runs past the shape there. Its bones go. */
+  bool stuck = false;
+};
+
+/** A point is inside when it is near the surface or the mesh winds around it. */
+static bool blob_inside(const PartsContext &ctx, const SurfaceBVH &bvh, const float3 &p)
+{
+  const SurfaceBVH::Nearest near = bvh.nearest(p);
+  return (near.tri >= 0 && near.distance <= BLOB_ON_SURFACE * ctx.diagonal) ||
+         winding_number(ctx, p) >= 0.5f;
+}
+
+/**
+ * The place for the joint at `p`. On a symmetric rig the point and its mirror image must both be
+ * inside (the mirrored half of a real mesh differs a little), a joint on the plane stays on it.
+ */
+static BlobJoint blob_joint(const PartsContext &ctx, const SurfaceBVH &bvh, const float3 &p)
+{
+  auto mirror = [&](const float3 &q) { return float3(2.0f * ctx.x0 - q.x, q.y, q.z); };
+  const bool on_plane = ctx.symmetric && std::abs(p.x - ctx.x0) <= TWIN_BONE_FLOOR * ctx.diagonal;
+  auto good = [&](const float3 &q) {
+    return blob_inside(ctx, bvh, q) && (!ctx.symmetric || on_plane || blob_inside(ctx, bvh, mirror(q)));
+  };
+  BlobJoint out;
+  out.target = p;
+  if (good(p)) {
+    return out;
+  }
+  const SurfaceBVH::Nearest near = bvh.nearest(p);
+  if (near.tri < 0) {
+    return out;
+  }
+  out.out = std::max(near.distance, BLOB_ON_SURFACE * ctx.diagonal);
+  /* The middles of the first stretch of mesh in a few directions, the nearest good one. The
+   * surface point itself when no ray goes through the mesh (a sheet). */
+  Vector<float3> directions = {math::normalize(near.point - p)};
+  for (const int x : {-1, 0, 1}) {
+    for (const int y : {-1, 0, 1}) {
+      for (const int z : {-1, 0, 1}) {
+        if (std::abs(x) + std::abs(y) + std::abs(z) == 1 || (x && y && z)) {
+          directions.append(math::normalize(float3(float(x), float(y), float(z))));
+        }
+      }
+    }
+  }
+  /* On the plane only rays in the plane help, every 15 degrees, and the middles of the outlines the
+   * plane cuts. */
+  if (on_plane) {
+    for (int i = 0; i < 24; i++) {
+      const float angle = float(i) * float(M_PI) / 12.0f;
+      directions.append(float3(0.0f, std::cos(angle), std::sin(angle)));
+    }
+  }
+  const float step = STEP_SHARE * ctx.diagonal;
+  float best = 1e30f;
+  for (float3 direction : directions) {
+    if (on_plane) {
+      direction.x = 0.0f;
+      if (math::length(direction) < 0.1f) {
+        continue;
+      }
+      direction = math::normalize(direction);
+    }
+    const Vector<float> hits = crossings(bvh, p, direction, step);
+    if (hits.size() < 2) {
+      continue;
+    }
+    const float along = 0.5f * (hits[0] + hits[1]);
+    const float3 q = p + direction * along;
+    if (along < best && good(q)) {
+      best = along;
+      out.target = q;
+    }
+  }
+  if (on_plane) {
+    const Section section = section_mesh(
+        ctx.positions, ctx.tris, float3(ctx.x0, p.y, p.z), float3(1.0f, 0.0f, 0.0f));
+    for (const SectionLoop &loop : section.loops) {
+      const float3 q(p.x, loop.centroid.y, loop.centroid.z);
+      const float away = math::distance(p, q);
+      if (away < best && good(q)) {
+        best = away;
+        out.target = q;
+      }
+    }
+  }
+  if (best == 1e30f) {
+    /* A sheet has no stretch to go through: the surface point itself, of this side or the mirrored
+     * one. None on both sides: the two halves of the mesh differ here. */
+    Vector<float3> surface = {near.point};
+    if (ctx.symmetric) {
+      const SurfaceBVH::Nearest other = bvh.nearest(mirror(p));
+      surface.append(mirror(other.point));
+      surface.append(math::midpoint(near.point, surface.last()));
+    }
+    out.stuck = true;
+    for (float3 q : surface) {
+      if (on_plane) {
+        q.x = p.x;
+      }
+      if (good(q)) {
+        out.target = q;
+        out.stuck = false;
+        break;
+      }
+    }
+  }
+  return out;
+}
+
 }  // namespace
+
+void keep_blob_bones_inside(const PartsContext &ctx,
+                            const SurfaceBVH &bvh,
+                            Vector<BoneSpec> &bones)
+{
+  if (ctx.tris.is_empty()) {
+    return;
+  }
+  /* A `.R` bone follows its `.L` twin: only the middle and the `.L` bones are searched. */
+  Vector<int> twin(bones.size(), -1);
+  if (ctx.symmetric) {
+    Map<std::string, int> by_name;
+    for (const int i : bones.index_range()) {
+      by_name.add(bones[i].name, i);
+    }
+    for (const int i : bones.index_range()) {
+      if (bones[i].name.ends_with(".R")) {
+        std::string name = bones[i].name;
+        name.back() = 'L';
+        twin[i] = by_name.lookup_default(name, -1);
+      }
+    }
+  }
+  auto mirror = [&](const float3 &p) { return float3(2.0f * ctx.x0 - p.x, p.y, p.z); };
+  /* Every place a deforming bone starts or ends, once. Ends that meet move together. */
+  Vector<float3> places;
+  Map<float3, int> place_of;
+  Vector<int2> ends(bones.size(), int2(-1));
+  for (const int i : bones.index_range()) {
+    if (bones[i].no_deform || twin[i] >= 0) {
+      continue;
+    }
+    for (const int e : IndexRange(2)) {
+      const float3 &p = e ? bones[i].tail : bones[i].head;
+      ends[i][e] = place_of.lookup_or_add(p, int(places.size()));
+      if (ends[i][e] == places.size()) {
+        places.append(p);
+      }
+    }
+  }
+  Vector<BlobJoint> joints(places.size());
+  threading::parallel_for(places.index_range(), 4, [&](const IndexRange range) {
+    for (const int i : range) {
+      joints[i] = blob_joint(ctx, bvh, places[i]);
+    }
+  });
+
+  Vector<bool> gone(bones.size(), false);
+  Vector<int> children(bones.size(), 0);
+  for (const BoneSpec &b : bones) {
+    if (b.parent >= 0) {
+      children[b.parent]++;
+    }
+  }
+  for (const int i : bones.index_range()) {
+    if (ends[i][0] >= 0 && (joints[ends[i][0]].stuck || joints[ends[i][1]].stuck)) {
+      gone[i] = true;
+      if (bones[i].parent >= 0) {
+        children[bones[i].parent]--;
+      }
+    }
+  }
+  /* Bones at the end of a chain that float as a whole, from the tip inwards (a bone stands after
+   * its parent). */
+  for (int i = bones.size() - 1; i >= 0; i--) {
+    if (ends[i][0] >= 0 && !gone[i] && children[i] == 0 &&
+        std::min(joints[ends[i][0]].out, joints[ends[i][1]].out) > BLOB_FLOATING * ctx.diagonal)
+    {
+      gone[i] = true;
+      if (bones[i].parent >= 0) {
+        children[bones[i].parent]--;
+      }
+    }
+  }
+  for (const int i : bones.index_range()) {
+    if (ends[i][0] >= 0) {
+      /* Only an end that was outside moves. */
+      if (joints[ends[i][0]].out > 0.0f) {
+        bones[i].head = joints[ends[i][0]].target;
+      }
+      if (joints[ends[i][1]].out > 0.0f) {
+        bones[i].tail = joints[ends[i][1]].target;
+      }
+    }
+  }
+  for (const int i : bones.index_range()) {
+    if (const int k = twin[i]; k >= 0 && ends[k][0] >= 0) {
+      if (joints[ends[k][0]].out > 0.0f) {
+        bones[i].head = mirror(bones[k].head);
+      }
+      if (joints[ends[k][1]].out > 0.0f) {
+        bones[i].tail = mirror(bones[k].tail);
+      }
+    }
+  }
+  /* Bones the move made empty: no length, a side bone that fell onto the plane, or a bone that now
+   * lies on another one. */
+  Vector<std::pair<float3, float3>> kept;
+  for (const int i : bones.index_range()) {
+    const BoneSpec &b = bones[i];
+    if (gone[i] || ends[i][0] < 0) {
+      continue;
+    }
+    const bool moved = joints[ends[i][0]].out > 0.0f || joints[ends[i][1]].out > 0.0f;
+    const bool side = b.name.size() > 2 && (b.name.ends_with(".L") || b.name.ends_with(".R"));
+    bool empty = math::distance(b.head, b.tail) < BLOB_EMPTY * ctx.diagonal;
+    empty |= ctx.symmetric && side &&
+             std::max(std::abs(b.head.x - ctx.x0), std::abs(b.tail.x - ctx.x0)) <=
+                 SYMMETRY_PLANE_BAND * ctx.diagonal;
+    /* The same measure as #symmetry_violations: a rig with a doubled bone would lose its mirror. */
+    for (const auto &[head, tail] : kept) {
+      const float limit = std::max(
+          TWIN_BONE_FLOOR * ctx.diagonal,
+          0.1f * std::min(math::distance(b.head, b.tail), math::distance(head, tail)));
+      empty |= math::distance(b.head, head) <= limit && math::distance(b.tail, tail) <= limit;
+    }
+    if (moved && empty) {
+      gone[i] = true;
+    }
+    else {
+      kept.append({b.head, b.tail});
+    }
+  }
+  /* Twins go together. */
+  for (const int i : bones.index_range()) {
+    if (const int k = twin[i]; k >= 0) {
+      gone[i] = gone[k];
+    }
+  }
+  /* A rig keeps at least one bone that deforms. */
+  bool any = false;
+  for (const int i : bones.index_range()) {
+    any |= ends[i][0] >= 0 && !gone[i];
+  }
+  if (!any) {
+    gone.fill(false);
+  }
+  /* The list without the removed bones: children hang on the next bone above. */
+  Vector<int> new_of(bones.size(), -1);
+  Vector<BoneSpec> out;
+  for (const int i : bones.index_range()) {
+    if (gone[i]) {
+      continue;
+    }
+    BoneSpec b = bones[i];
+    int parent = b.parent;
+    while (parent >= 0 && gone[parent]) {
+      parent = bones[parent].parent;
+    }
+    b.parent = parent >= 0 ? new_of[parent] : -1;
+    b.connect &= b.parent >= 0 && math::distance(b.head, out[b.parent].tail) <=
+                                      BLOB_EMPTY * ctx.diagonal;
+    new_of[i] = out.size();
+    out.append(std::move(b));
+  }
+  bones = std::move(out);
+}
 
 int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, PieceBones &pb)
 {

@@ -179,4 +179,14 @@ bool place_animal_head(const PartsContext &ctx,
  */
 int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, PieceBones &pb);
 
+/**
+ * BFA - polish round 13 (#7373): the last step of a Blob rig. Every joint of a deforming bone ends
+ * up inside the mesh or on its surface. A joint in the air moves to the middle of the nearest part
+ * of the mesh, a bone at the end of a chain that floats as a whole, or that the move makes empty,
+ * is removed. With `symmetric` a joint and its mirror image across `x = x0` are treated as one.
+ */
+void keep_blob_bones_inside(const PartsContext &ctx,
+                            const SurfaceBVH &bvh,
+                            Vector<BoneSpec> &bones);
+
 }  // namespace blender::ed::armature::from_mesh
