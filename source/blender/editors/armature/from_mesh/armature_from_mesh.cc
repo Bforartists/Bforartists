@@ -872,7 +872,8 @@ static Vector<int> original_vertex_shells(const Object &ob)
  * is less than one float step: the rays hit the triangle they start from and the bone counts as
  * hidden. A dressed body (13,380 vertices) had wrong weights on 440 vertices at 3.5 m and on
  * nearly all of them at 35 m. While this object lives the mesh and the rig have the matrices they
- * would have with the body at the origin; only this operator reads them in that time.
+ * would have with the body standing on the origin, where a character is usually modeled, so that
+ * it gets the same weights there and elsewhere. Only this operator reads them in that time.
  *
  * A body that is not farther from the origin than its own size keeps its matrices, so that it gets
  * the same weights as from Blender's own parenting, bit for bit.
@@ -886,7 +887,7 @@ class HeatNearOrigin {
     if (!bounds || math::length(bounds->center()) <= math::length(bounds->size())) {
       return;
     }
-    offset = bounds->center();
+    offset = float3(bounds->center().x, bounds->center().y, bounds->min.z);
     for (const int i : IndexRange(2)) {
       old_[i] = objects_[i]->runtime->object_to_world;
       objects_[i]->runtime->object_to_world.location() -= offset;
