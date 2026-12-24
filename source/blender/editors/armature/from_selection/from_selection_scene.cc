@@ -18,6 +18,7 @@
  * parent is at the current frame; adjusting the inverse to one frame would break the animation.
  */
 
+#include <algorithm>
 #include <cmath>
 
 #include "BLI_listbase.hh"
@@ -177,9 +178,8 @@ Set<const Object *> local_space_objects(Main &bmain)
           continue;
         }
         const DriverTarget &target = var.targets[0];
-        if (target.id != nullptr && GS(target.id->name) == ID_OB &&
-            target.pchan_name[0] == '\0' && (target.flag & DTAR_FLAG_LOCALSPACE) &&
-            (target.flag & DTAR_FLAG_LOCAL_CONSTS))
+        if (target.id != nullptr && GS(target.id->name) == ID_OB && target.pchan_name[0] == '\0' &&
+            (target.flag & DTAR_FLAG_LOCALSPACE) && (target.flag & DTAR_FLAG_LOCAL_CONSTS))
         {
           result.add(reinterpret_cast<const Object *>(target.id));
         }
@@ -477,12 +477,18 @@ int remove_selected(bContext *C, ReportList *reports)
     }
     /* The evaluated matrices must follow the restored parents before the rig goes. */
     CTX_data_ensure_evaluated_depsgraph(C);
-    from_mesh::delete_rigs_if_unused(bmain, scene, reports, {rig});
-    bool kept = false;
-    for (const Object &ob : bmain->objects) {
-      kept |= &ob == rig;
+    /* The objects can be used in several scenes: the armature may not be in the current one. */
+    auto exists = [&]() {
+      return std::any_of(bmain->objects.begin(), bmain->objects.end(), [&](const Object &ob) {
+        return &ob == rig;
+      });
+    };
+    for (Scene &holder : bmain->scenes) {
+      if (exists() && BKE_collection_has_object_recursive(holder.master_collection, rig)) {
+        from_mesh::delete_rigs_if_unused(bmain, &holder, reports, {rig});
+      }
     }
-    if (kept && in_a_scene(*bmain, rig)) {
+    if (exists() && in_a_scene(*bmain, rig)) {
       BKE_report(reports, RPT_WARNING, RPT_("Armature: kept - other objects still use it"));
     }
   }

@@ -338,6 +338,14 @@ static void set_property(Object &ob, std::unique_ptr<IDProperty, bke::idprop::ID
   IDP_ReplaceInGroup(IDP_EnsureProperties(&ob.id), p.release());
 }
 
+/** A matrix scaled to zero along some direction, whatever the size of the object. */
+static bool is_flat(const float4x4 &matrix)
+{
+  const double3 x(matrix.x_axis()), y(matrix.y_axis()), z(matrix.z_axis());
+  const double volume = std::abs(math::dot(math::cross(x, y), z));
+  return !(volume > 1e-6 * math::length(x) * math::length(y) * math::length(z));
+}
+
 /** Why \a ob must keep its old parent: something visible comes from that parent. Else null. */
 static const char *parent_is_needed(const Object &ob)
 {
@@ -625,9 +633,7 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
         mode = Bind::Parented;
         shared_data++;
       }
-      else if (std::abs(math::determinant(float3x3(
-                   DEG_get_evaluated(depsgraph, &ob)->object_to_world()))) < 1e-12f)
-      {
+      else if (is_flat(DEG_get_evaluated(depsgraph, &ob)->object_to_world())) {
         /* The modifier works through the inverse of the object's matrix, which does not exist. */
         mode = Bind::Parented;
         flat++;
@@ -637,14 +643,12 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
     /* Local Space of an object is relative to its parent object. A bone parent changes that, an
      * object parent (Rigid) only when there was no parent before. */
     if ((mode == Bind::Parented || old.parent == nullptr) && local_space.contains(&ob)) {
-      warn_object(
-          lines, RPT_("Not bound: %s - a constraint or driver uses its Local Space"), ob);
+      warn_object(lines, RPT_("Not bound: %s - a constraint or driver uses its Local Space"), ob);
       continue;
     }
     from_mesh::write_parent_record(ob, old, PARENT_KEYS);
     const float4x4 placed = old.parent_matrix * old.inverse_matrix();
-    set_property(ob,
-                 bke::idprop::create(PROP_PLACED, Span<float>(placed.base_ptr(), 16)));
+    set_property(ob, bke::idprop::create(PROP_PLACED, Span<float>(placed.base_ptr(), 16)));
     if (mode == Bind::Parented) {
       from_mesh::parent_to_bone(bmain, depsgraph, scene, ob, *armature, bone.c_str(), old);
       parented++;
