@@ -51,6 +51,10 @@ constexpr float PAIR_VOXELS = 5.0f;
 constexpr float PAIR_SIDE = 0.15f;
 /** Share of the volume that has to be paired for a symmetric rig. */
 constexpr float PAIRED_SHARE = 0.95f;
+/* Share of the way out of a block that runs left to right below which a left-right side is across
+ * it. */
+constexpr float ACROSS = 0.3f;
+
 /** A part without a twin this near to the mirror plane (share of the shape's width) is a middle
  * part, else it is carried by its parent (a tool in one hand): a symmetric rig stays symmetric. */
 constexpr float MIDDLE_BAND = 0.25f;
@@ -674,7 +678,9 @@ class Builder {
    * not take the head's place at the end of the spine line. */
   void fold_hats()
   {
-    for (const int i : order) {
+    /* From the tips down: the crown of a hat goes first, then its brim is the last block. */
+    for (int k = order.size() - 1; k >= 0; k--) {
+      const int i = order[k];
       const int P = parent[i];
       if (i == root || folded[i] || !centre[i] || P == root || !centre[P] ||
           !children(i).is_empty() || vol(i) >= vol(P) || carries_limbs(P))
@@ -794,7 +800,11 @@ class Builder {
     for (int k = first + 1; k < 3 && second < 0; k++) {
       second = usable(i, k) ? k : -1;
     }
-    const int pick = (second >= 0 && b.extent[first] >= 1.25f * b.extent[second]) ?
+    /* A longest side that runs left to right while the way out does not is not followed (a wide
+     * toe block): the bone would point sideways, to the side picked by rounding. Own rule. */
+    const bool across = std::abs(b.axis[first].x) > 0.7f &&
+                        std::abs(math::normalize(away).x) < ACROSS;
+    const int pick = (second >= 0 && !across && b.extent[first] >= 1.25f * b.extent[second]) ?
                          first :
                          axis_along(i, away);
     r_length = b.extent[pick];

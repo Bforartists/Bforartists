@@ -2449,7 +2449,7 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
   if (rig.method == "BLOCKS" &&
       (option_changed(ptr, "straighten") || option_changed(ptr, "spacing") ||
        option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
-       option_changed(ptr, "variation")))
+       option_changed(ptr, "variation") || option_changed(ptr, "recognize_parts")))
   {
     out.append(RPT_("Shape: Blocks - some changed options do not apply"));
   }
