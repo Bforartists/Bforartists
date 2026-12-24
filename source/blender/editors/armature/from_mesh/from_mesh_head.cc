@@ -70,6 +70,10 @@ constexpr float JOINT_OFF_MIDDLE = 0.5f;
  * height), below the nose tip which is looked for above #MOUTH_NOSE_MIN. Without one: this high. */
 constexpr float MOUTH_LOW = 0.1f, MOUTH_HIGH = 0.32f, MOUTH_NOTCH = 0.012f, MOUTH_DEFAULT = 0.2f;
 constexpr float MOUTH_NOSE_MIN = 0.18f;
+/** BFA - heads round 2 (#7373): the neck starts at most this many head half widths further forward
+ * than the head joint. Upright and leaning bodies of the test set stay below it, a hunched zombie
+ * whose center line ran into the tongue is far above. */
+constexpr float NECK_AHEAD = 0.5f;
 /** Weight radii as shares of the head's half width: with a skull as thick as the head the chin was
  * as near to the skull bone as to the jaw, and the Smooth weights gave the jaw nothing. */
 constexpr float SKULL_RADIUS = 0.7f, JAW_RADIUS = 0.25f, NECK_RADIUS = 0.4f;
@@ -423,27 +427,58 @@ void place_heads(const PartsContext &ctx,
   auto base_name = [&](const BoneSpec &b) {
     return std::string_view(b.name).substr(std::min(prefix.size(), b.name.size()));
   };
+  /* BFA - heads round 2 (#7373): clothes or a backpack add a second pair of side limbs, which can
+   * take the plain name (`shoulder`, the real one is then `shoulder.B`). The arms are on the
+   * pair whose joint is highest. */
   int shoulders[2] = {-1, -1};
+  Vector<int> all_shoulders;
   float front_sum = 0.0f;
   for (const int k : pb.bones.index_range()) {
     const BoneSpec &b = pb.bones[k];
     const std::string_view name = base_name(b);
-    if (name == "shoulder.L") {
-      shoulders[0] = k;
-    }
-    else if (name == "shoulder.R") {
-      shoulders[1] = k;
+    if (name.starts_with("shoulder")) {
+      all_shoulders.append(k);
+      if (name.ends_with(".L") &&
+          (shoulders[0] < 0 || b.tail.z > pb.bones[shoulders[0]].tail.z))
+      {
+        std::string twin = b.name;
+        twin.back() = 'R';
+        for (const int other : pb.bones.index_range()) {
+          if (pb.bones[other].name == twin) {
+            shoulders[0] = k;
+            shoulders[1] = other;
+          }
+        }
+      }
     }
     else if (name.starts_with("foot")) {
       front_sum += b.tail.y - b.head.y;
     }
   }
-  if (!biped || shoulders[0] < 0 || shoulders[1] < 0) {
+  if (shoulders[0] < 0) {
     return;
   }
+  /* BFA - heads round 2 (#7373): a body whose feet do not reach the ground (something lies lower,
+   * it sits or floats) is still a body when both arms end in a recognized hand. */
+  auto has_hand = [&](const int shoulder_bone) {
+    for (const int k : pb.bones.index_range()) {
+      if (k < pb.part.size() && pb.part[k] == 1) {
+        for (int up = k; up >= 0; up = pb.bones[up].parent) {
+          if (up == shoulder_bone) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  };
+  if (!biped && !(role_legs == 0 && has_hand(shoulders[0]) && has_hand(shoulders[1]))) {
+    return;
+  }
+  const float front = front_sum > 0.0f ? 1.0f : -1.0f;
   const float3 shoulder = pb.bones[shoulders[0]].tail;
   const std::optional<HeadShape> found = find_head(
-      ctx, shoulder.z, std::abs(shoulder.x - ctx.x0), front_sum > 0.0f ? 1.0f : -1.0f);
+      ctx, shoulder.z, std::abs(shoulder.x - ctx.x0), front);
   if (!found) {
     return;
   }
@@ -462,8 +497,10 @@ void place_heads(const PartsContext &ctx,
   /* The spine: the main chain and what the shoulders hang on (the back can be a chain of its own,
    * see #place_shoulders). */
   Vector<bool> trunk(count, false);
-  for (int k = pb.bones[shoulders[0]].parent; k >= 0; k = pb.bones[k].parent) {
-    trunk[k] = !pb.bones[k].no_deform;
+  for (const int s : all_shoulders) {
+    for (int k = pb.bones[s].parent; k >= 0; k = pb.bones[k].parent) {
+      trunk[k] = !pb.bones[k].no_deform;
+    }
   }
   for (const int k : IndexRange(count)) {
     trunk[k] = (trunk[k] || pb.chain[k] == 0) && pb.side[k] == 0;
@@ -477,7 +514,7 @@ void place_heads(const PartsContext &ctx,
     /* The arms are what hangs on a shoulder bone; in a T pose they are as high as the neck. */
     bool arm = role_of(k) == "leg";
     for (int up = k; up >= 0 && !arm; up = pb.bones[up].parent) {
-      arm = up == shoulders[0] || up == shoulders[1];
+      arm = all_shoulders.contains(up);
     }
     if (part || pb.chain[k] < 0 || arm || base_name(b).starts_with("tail")) {
       continue;
@@ -500,6 +537,22 @@ void place_heads(const PartsContext &ctx,
   }
   if (spine_end < 0) {
     return;
+  }
+  /* BFA - heads round 2 (#7373): on a hunched body the center line can run on through the head into
+   * an open mouth or a tongue, and the neck would start in front of the face and point back. Such
+   * spine bones go, the neck starts at the last one that stays behind. */
+  auto ahead = [&](const int k) { return front * (pb.bones[k].tail.y - head.joint.y); };
+  const bool hunched = ahead(spine_end) > NECK_AHEAD * head.half_width;
+  if (hunched) {
+    while (ahead(spine_end) > 0.0f) {
+      const int up = pb.bones[spine_end].parent;
+      if (up < 0 || !trunk[up] || pb.bones[up].no_deform) {
+        break;
+      }
+      drop[spine_end] = true;
+      spine_end = up;
+    }
+    drop[spine_end] = false;
   }
   /* A mirrored pair is one or none. */
   Set<std::string> ear_names;
@@ -541,7 +594,9 @@ void place_heads(const PartsContext &ctx,
   const float3 old_end = pb.bones[spine_end].tail;
   const int end_joint = pb.bones[spine_end].joint_tail;
   float3 neck_base = old_end;
-  if (old_end.z > head.neck_base.z && pb.bones[spine_end].head.z < head.neck_base.z - slack) {
+  if (!hunched && old_end.z > head.neck_base.z &&
+      pb.bones[spine_end].head.z < head.neck_base.z - slack)
+  {
     neck_base = head.neck_base;
     for (BoneSpec &b : pb.bones) {
       /* The clavicles name that joint too but start beside it: only what sits on it moves. */
@@ -605,7 +660,9 @@ void place_heads(const PartsContext &ctx,
   if (top_of_spine < 0) {
     return;
   }
-  const bool has_neck = head.joint.z - neck_base.z > slack;
+  /* A hunched neck reaches forward more than up. */
+  const bool has_neck = hunched ? math::distance(neck_base, head.joint) > slack :
+                                  head.joint.z - neck_base.z > slack;
   int last = top_of_spine;
   int last_joint = end_joint;
   if (has_neck) {
