@@ -528,6 +528,8 @@ bool keep_blob_bones_inside(const PartsContext &ctx,
       BoneSpec right = left;
       left.name += ".L";
       right.name += ".R";
+      left.group = BoneGroup::Left;
+      right.group = BoneGroup::Right;
       right.head = mirror(left.head);
       right.tail = mirror(left.tail);
       right.parent += pair_above;
