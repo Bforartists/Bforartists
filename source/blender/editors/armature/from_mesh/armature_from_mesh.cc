@@ -2164,10 +2164,38 @@ static Collection *collection_for_rig(Main *bmain,
  * another one gets the next free number. Everything after this (the armature, the groups, the
  * weights, Remove) uses these names, so there is no second place where a name could be cut
  * differently.
+ *
+ * Two bones with one name (the palms of both hands without Symmetry) get different ones here too,
+ * the way the armature would number them: it renamed the second one by itself, its vertex group was
+ * then not known to be the tool's, and Remove left it on the mesh.
  */
 static void make_bone_names_fit(MutableSpan<BoneSpec> bones)
 {
   constexpr int MAX_BYTES = 63;
+  {
+    Set<std::string> all, seen;
+    for (const BoneSpec &bone : bones) {
+      all.add(bone.name);
+    }
+    for (BoneSpec &bone : bones) {
+      if (seen.add(bone.name)) {
+        continue;
+      }
+      std::string base = bone.name;
+      const size_t dot = base.rfind('.');
+      if (dot != std::string::npos && dot + 1 < base.size() &&
+          base.find_first_not_of("0123456789", dot + 1) == std::string::npos)
+      {
+        base.resize(dot);
+      }
+      for (int number = 1; all.contains(bone.name) || seen.contains(bone.name); number++) {
+        char suffix[16];
+        BLI_snprintf(suffix, sizeof(suffix), ".%03d", number);
+        bone.name = base + suffix;
+      }
+      seen.add(bone.name);
+    }
+  }
   Set<std::string> used;
   for (const BoneSpec &bone : bones) {
     if (int(bone.name.size()) <= MAX_BYTES) {
