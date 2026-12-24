@@ -3517,6 +3517,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         for (const int k : capsules.index_range()) {
           if (!split_jaws.contains(deform_ids[k])) {
             smooth_capsules.append(capsules[k]);
+            smooth_capsules.last().digit = is_digit_bone(rig.bones[deform_ids[k]].name);
             smooth_ids.append(deform_ids[k]);
           }
         }
