@@ -31,6 +31,7 @@
 #include "BKE_deform.hh"
 #include "BKE_idprop.hh"
 #include "BKE_layer.hh"
+#include "BKE_lib_id.hh"
 #include "BKE_library.hh"
 #include "BKE_main.hh"
 #include "BKE_modifier.hh"
@@ -275,15 +276,37 @@ static int restore_objects(bContext *C,
   return moved;
 }
 
+/** An armature the user deleted stays in the file while objects point at it: once nothing
+ * does, it goes for good. */
+static void delete_gone_rig(Main *bmain, Object *rig)
+{
+  if (rig == nullptr || in_a_scene(*bmain, rig) || rig->id.us > 0 || !ID_IS_EDITABLE(&rig->id)) {
+    return;
+  }
+  ID *data = static_cast<ID *>(rig->data);
+  BKE_id_delete(bmain, rig);
+  if (data != nullptr && data->us == 0) {
+    BKE_id_delete(bmain, data);
+  }
+}
+
 int clean_leftovers(bContext *C, ReportList *reports, Span<Object *> objects)
 {
   Main *bmain = CTX_data_main(C);
   int cleaned = 0;
+  Set<Object *> gone;
   for (Object *ob : objects) {
     if (has_marker(*ob) && live_rig(*bmain, *ob) == nullptr) {
-      restore_objects(C, reports, {ob}, marker_rig(*ob), true);
+      Object *rig = marker_rig(*ob);
+      restore_objects(C, reports, {ob}, rig, true);
+      if (rig != nullptr) {
+        gone.add(rig);
+      }
       cleaned++;
     }
+  }
+  for (Object *rig : gone) {
+    delete_gone_rig(bmain, rig);
   }
   return cleaned;
 }
@@ -351,6 +374,7 @@ int remove_selected(bContext *C, ReportList *reports)
     }
     restore(objects, rig);
     if (!in_a_scene(*bmain, rig)) {
+      delete_gone_rig(bmain, rig);
       continue;
     }
     /* The evaluated matrices must follow the restored parents before the rig goes. */
