@@ -1057,6 +1057,12 @@ bool place_animal_head(const PartsContext &ctx,
   const float3 joint = head.joint + shift;
   const float slack = 0.02f * ctx.diagonal;
 
+  /* A bone of the back or neck that runs past the joint, into the snout or up to the top of the
+   * skull: the neck would start at its end and point back. */
+  auto runs_past = [&](const BoneSpec &b) {
+    return math::dot(joint - b.tail, b.tail - b.head) < 0.0f && b.tail.z > joint.z - R &&
+           std::abs(b.tail.y - joint.y) < 2.5f * R;
+  };
   /* What the head replaces: everything around and in front of the joint but the legs. A bone
    * that carries something that stays, stays. */
   const int count = pb.bones.size();
@@ -1069,8 +1075,9 @@ bool place_animal_head(const PartsContext &ctx,
     const float3 middle = math::midpoint(b.head, b.tail);
     drop[k] = pb.chain[k] >= 0 && !(k < pb.part.size() && pb.part[k] == 1) &&
               role_of(k) != "leg" && !base_name(b).starts_with("leg") &&
-              (middle.y - joint.y) * front > -0.2f * R && middle.z > joint.z - 2.5f * R &&
-              std::abs(middle.y - joint.y) < 3.5f * R + head.length;
+              (((middle.y - joint.y) * front > -0.2f * R && middle.z > joint.z - 2.5f * R &&
+                std::abs(middle.y - joint.y) < 3.5f * R + head.length) ||
+               (pb.side[k] == 0 && runs_past(b)));
   }
   for (bool changed = true; changed;) {
     changed = false;
@@ -1204,6 +1211,42 @@ bool place_animal_head(const PartsContext &ctx,
     return false;
   }
 
+  int joint_number = 0;
+  auto new_joint = [&]() {
+    return joints
+        .emplace(std::array<int, 4>{ctx.piece_index, 11, joint_number++, 0}, int(joints.size()))
+        .first->second;
+  };
+  /* The last bone of the back that ends less than a head radius away from the joint is made to end
+   * there, one that starts that near goes: a stub of a neck inside the skull would turn the head
+   * only. Not when something else hangs on it. */
+  auto carries_nothing = [&](const int bone) {
+    for (const int k : IndexRange(count)) {
+      if (!drop[k] && k != bone &&
+          (pb.bones[k].parent == bone || pb.bones[k].joint_head == pb.bones[bone].joint_tail))
+      {
+        return false;
+      }
+    }
+    return true;
+  };
+  auto is_back = [&](const int k) {
+    return k >= 0 && !drop[k] && pb.side[k] == 0 && pb.chain[k] >= 0 && !pb.bones[k].no_deform;
+  };
+  while (math::distance(pb.bones[spine_end].head, joint) < R && carries_nothing(spine_end) &&
+         is_back(pb.bones[spine_end].parent))
+  {
+    drop[spine_end] = true;
+    spine_end = pb.bones[spine_end].parent;
+  }
+  const bool stretched = math::distance(pb.bones[spine_end].tail, joint) < R &&
+                         carries_nothing(spine_end) && is_back(pb.bones[spine_end].parent);
+  if (stretched) {
+    pb.bones[spine_end].tail = joint;
+    pb.bones[spine_end].joint_tail = new_joint();
+  }
+  const bool neck_needed = math::distance(pb.bones[spine_end].tail, joint) > slack;
+
   /* Names that the head takes are freed: a chain of the body called `head` is a spine bone. So is
    * a neck or a part of the back that was taken for the tail. */
   Set<std::string> taken;
@@ -1223,8 +1266,7 @@ bool place_animal_head(const PartsContext &ctx,
     to_spine[k] |= base_name(pb.bones[k]).starts_with("tail");
   }
   /* Without a neck of its own the bone that ends at the joint is the neck. */
-  const bool neck_needed = math::distance(pb.bones[spine_end].tail, joint) > slack;
-  if (!neck_needed && base_name(pb.bones[spine_end]).starts_with("tail")) {
+  if (!neck_needed && (stretched || base_name(pb.bones[spine_end]).starts_with("tail"))) {
     pb.bones[spine_end].name = ctx.prefix + "neck";
     taken.add(pb.bones[spine_end].name);
     to_spine[spine_end] = false;
@@ -1241,12 +1283,6 @@ bool place_animal_head(const PartsContext &ctx,
     }
   }
 
-  int joint_number = 0;
-  auto new_joint = [&]() {
-    return joints
-        .emplace(std::array<int, 4>{ctx.piece_index, 11, joint_number++, 0}, int(joints.size()))
-        .first->second;
-  };
   auto bone =
       [&](const std::string &name, const float3 &from, const float3 &to, const float radius) {
         BoneSpec b;
