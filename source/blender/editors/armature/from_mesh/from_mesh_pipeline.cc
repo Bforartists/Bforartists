@@ -45,6 +45,7 @@
 #include <vector>
 
 #include "BLI_map.hh"
+#include "BLI_math_geom_c.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
 
@@ -606,10 +607,10 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&o.symmetry, sizeof(o.symmetry));
   mix(&o.recognize_parts, sizeof(o.recognize_parts));
   mix(&o.rigid_parts, sizeof(o.rigid_parts));
+  mix(&o.group_small_parts, sizeof(o.group_small_parts));
   /* BFA - the rest of what the centre line and the mirror plane read from the input: a cached
    * candidate must never be reused after one of them changed. */
   mix(&in.has_cursor, sizeof(in.has_cursor));
-  mix(&in.single_object, sizeof(in.single_object));
   mix(&in.world_x, sizeof(in.world_x));
   mix(&in.world_origin, sizeof(in.world_origin));
   mix(&o.symmetry_tolerance, sizeof(o.symmetry_tolerance));
@@ -721,6 +722,75 @@ static RigResult single_bone_rig(const AnalysisInput &in, const std::optional<Mi
 }
 
 /**
+ * BFA - loose pieces (#7373): a piece of the center line that touches nothing else hangs on the
+ * nearest bone instead of on the root, the rule separate pieces already follow (see
+ * #build_assembly_rig). Only the longest piece and pieces clearly longer than this one can carry
+ * it, so two equal pieces (a pair of eyes) never hang on each other; the longest stays on the
+ * root. On a symmetric rig a piece of one side hangs on that side or on the middle, a middle
+ * piece on the middle only, so that the rig stays mirrored. A piece with a wide gap to everything
+ * (the arms of a character whose torso is another object) stays on the root: hung on the nearest
+ * bone, one arm swung the other. Only parents change, no bone moves.
+ *
+ * \a all_bones has the root at 0, \a bone_chain is -1 for bones that do not deform, pieces come
+ * longest first and \a piece_first is the first bone of each.
+ */
+static void hang_loose_pieces(MutableSpan<BoneSpec> all_bones,
+                              const Span<int> bone_chain,
+                              const Span<char> bone_side,
+                              const Span<int> piece_first,
+                              const Span<double> piece_length,
+                              const float diagonal,
+                              const bool symmetric)
+{
+  /* "Clearly longer", as #LARGER_PART of separate pieces does for volumes. */
+  constexpr double LONGER_PIECE = 1.2;
+  /* Farther than this share of the size from every other bone and a piece hangs on nothing. */
+  constexpr float MAX_GAP = 0.15f;
+  for (const int piece : piece_first.index_range().drop_front(1)) {
+    const int first = piece_first[piece];
+    const int end = piece + 1 < piece_first.size() ? piece_first[piece + 1] :
+                                                     int(all_bones.size());
+    char side = 'C';
+    for (int i = first; i < end; i++) {
+      if (bone_chain[i] >= 0) {
+        side = bone_side[i];
+        break;
+      }
+    }
+    int best = -1;
+    float best_distance = math::square(MAX_GAP * diagonal);
+    for (const int other : IndexRange(piece)) {
+      if (other != 0 && !(piece_length[other] > LONGER_PIECE * piece_length[piece])) {
+        continue;
+      }
+      for (int c = piece_first[other]; c < piece_first[other + 1]; c++) {
+        if (bone_chain[c] < 0 || (symmetric && bone_side[c] != 'C' && bone_side[c] != side)) {
+          continue;
+        }
+        for (int i = first; i < end; i++) {
+          for (const float3 &point : {all_bones[i].head, all_bones[i].tail}) {
+            const float d = dist_squared_to_line_segment_v3(
+                point, all_bones[c].head, all_bones[c].tail);
+            if (d < best_distance) {
+              best_distance = d;
+              best = c;
+            }
+          }
+        }
+      }
+    }
+    if (best >= 0) {
+      for (int i = first; i < end; i++) {
+        if (all_bones[i].parent == 0) {
+          all_bones[i].parent = best;
+          all_bones[i].connect = false;
+        }
+      }
+    }
+  }
+}
+
+/**
  * One complete analysis. `centre_number` is the variation number the centre line is made with (0 =
  * the default centre line); `style` changes the chain stages only; `shared` carries what does not
  * depend on the number.
@@ -776,12 +846,20 @@ static RigResult analyse_once(const AnalysisInput &in,
                                  diag,
                                  opts.shape == Shape::Pieces,
                                  as,
-                                 opts.shape == Shape::Auto ? in.patches_merged : 0);
+                                 opts.shape == Shape::Auto ? in.patches_merged : 0,
+                                 false,
+                                 opts.group_small_parts);
     /* The organic-body guard (a game model of touching shells is a body) holds here too: a
      * low-poly character or animal with Weights Rigid keeps its limbs, knees and hands, a rig of
      * six to twenty pieces could not be posed. */
     const bool rigid_parts = !found && opts.shape == Shape::Auto && opts.rigid_parts &&
-                             detect_assembly(mesh, diag, false, as, in.patches_merged, true);
+                             detect_assembly(mesh,
+                                             diag,
+                                             false,
+                                             as,
+                                             in.patches_merged,
+                                             true,
+                                             opts.group_small_parts);
     if (found || rigid_parts) {
       R.pieces_for_rigid_weights = rigid_parts;
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
@@ -824,9 +902,7 @@ static RigResult analyse_once(const AnalysisInput &in,
   if (opts.symmetry) {
     t0 = now_seconds();
     Vector<PlaneCandidate> cands;
-    if (in.single_object) {
-      cands.append({in.local_x, in.object_origin, PlaneNormalSource::LocalX});
-    }
+    cands.append({in.local_x, in.object_origin, PlaneNormalSource::LocalX});
     cands.append({in.world_x, in.world_origin, PlaneNormalSource::WorldX});
     if (!shared.plane_done) {
       shared.planes = find_planes(mesh, bvh, diag, sym_tol_base, cands);
@@ -1036,6 +1112,9 @@ static RigResult analyse_once(const AnalysisInput &in,
   JointIds joints;
   Vector<float3> piece_roots;
   Vector<float> piece_root_radii;
+  /* First bone of every piece that was built, and the length of its centre line. */
+  Vector<int> piece_first;
+  Vector<double> piece_length;
   const float s_chains = s_sym + W_SYMMETRY;
   int total_chains = 0;
   for (const int oi : order.index_range()) {
@@ -1205,6 +1284,8 @@ static RigResult analyse_once(const AnalysisInput &in,
       pull_part_joints_inside(pc, symmetric ? *bvh_f : bvh, pb);
     }
     const int off = all_bones.size();
+    piece_first.append(off);
+    piece_length.append(lengths[order[oi]]);
     for (const int i : pb.bones.index_range()) {
       BoneSpec b = std::move(pb.bones[i]);
       b.parent = b.parent >= 0 ? b.parent + off : (multi ? 0 : -1);
@@ -1218,6 +1299,10 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     piece_roots.append(g.P[root]);
     piece_root_radii.append(g.Rin[root]);
+  }
+  if (multi && cc.method == "LIMBS") {
+    hang_loose_pieces(
+        all_bones, bone_chain, bone_side, piece_first, piece_length, diag, symmetric);
   }
   if (multi) {
     /* Under the root of the biggest piece (pieces are sorted longest first). */
@@ -1745,6 +1830,16 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
       hi = math::max(hi, p);
     }
     const float diag = math::distance(lo, hi);
+    /* BFA - "Group Small Parts" (#7373): a mesh that is an assembly once its tiny parts are
+     * grouped is built from all of them; the rules below would take them out first. */
+    Assembly grouped;
+    if (opts.group_small_parts && opts.shape == Shape::Auto &&
+        detect_assembly(in.mesh, diag, false, grouped, in.patches_merged, opts.rigid_parts, true))
+    {
+      RigResult R = analyse_rig_mesh(in, opts, progress);
+      limit_bones(R, opts.max_bones);
+      return R;
+    }
     /* BFA - cleanup (#7373): small shells that sit on a large one (buttons, eyes, teeth, hair
      * tufts, armour plates) follow its bones and are left out of the analysis, before the garment
      * rule looks at what is left. Their record goes into the result. */
@@ -1897,7 +1992,9 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
   for (const RecognizedHand &hand : R.hands) {
     lone_hand |= hand.separate;
   }
-  const bool standing = opts.root == RootMode::Lowest && !lone_hand &&
+  /* BFA - Separate pieces have no center line to put a root on and the redo panel hides Root for
+   * them, so a value left over from another run must not move the root bone. */
+  const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES") && !lone_hand &&
                         first.head.z - lo.z > 2.0f * length;
   if (standing) {
     root.head = float3(first.head.x, first.head.y, lo.z);

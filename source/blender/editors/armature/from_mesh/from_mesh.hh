@@ -638,13 +638,16 @@ struct AssemblyRig {
  * or apart; a body with small parts (one shell with most of the area, parts sunk into a core) and
  * a game model of touching shells (`patches_merged`, see the rule in the .cc) still are no
  * assembly.
+ * BFA - `group_small` ("Group Small Parts"): tiny loose parts count as one with the larger part
+ * they sit on (see #group_small_shells in the .cc).
  */
 bool detect_assembly(const TriMeshRef &mesh,
                      float diagonal,
                      bool forced,
                      Assembly &r_assembly,
                      int patches_merged = 0,
-                     bool rigid_choice = false);
+                     bool rigid_choice = false,
+                     bool group_small = false);
 
 /**
  * BFA - pieces and presets (#7373): the tree a person would build over separate parts, from the

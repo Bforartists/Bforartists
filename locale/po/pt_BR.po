@@ -83626,16 +83626,16 @@ msgid "Armature from Mesh"
 msgstr "Armação a partir de malha"
 
 # BFA - machine translated, please review
-msgid "Make a base rig from the selected mesh objects\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
-msgstr "Cria um rig base a partir dos objetos de malha selecionados\nNota: estes rigs servem como rigs de pose inicial. Ajuste-os conforme a sua necessidade"
+msgid "Make a base rig from the active mesh. Other selected objects follow it as clothes or props\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Cria um rig base a partir da malha ativa. Os outros objetos selecionados a seguem como roupas ou acessórios\nNota: estes rigs servem como rigs de pose inicial. Ajuste-os conforme a sua necessidade"
 
 # BFA - machine translated, please review
 msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
 msgstr "Remove a armação que Armação a partir de malha ou Armação a partir de seleção criou para os objetos selecionados: armação, modificadores e grupos de vértices da ferramenta, e os parentes antigos voltam"
 
 # BFA - machine translated, please review
-msgid "The selection has %s triangles. This can take several minutes."
-msgstr "A seleção tem %s triângulos. Isto pode demorar vários minutos."
+msgid "The mesh has %s triangles. This can take several minutes."
+msgstr "A malha tem %s triângulos. Isto pode demorar vários minutos."
 
 # BFA - machine translated, please review
 msgid "Build Armature"
@@ -83838,20 +83838,20 @@ msgid "Select one or more mesh objects"
 msgstr "Selecione um ou mais objetos de malha"
 
 # BFA - machine translated, please review
-msgid "The selected meshes are linked and cannot be edited"
-msgstr "As malhas selecionadas estão ligadas e não podem ser editadas"
+msgid "The active mesh is linked and cannot be edited"
+msgstr "A malha ativa está ligada e não pode ser editada"
 
 # BFA - machine translated, please review
-msgid "The selected meshes have no faces"
-msgstr "As malhas selecionadas não têm faces"
+msgid "The active mesh has no faces"
+msgstr "A malha ativa não tem faces"
 
 # BFA - machine translated, please review
 msgid "%s already has a generated armature. Remove it first."
 msgstr "%s já tem uma armação gerada. Remova-a primeiro."
 
 # BFA - machine translated, please review
-msgid "No center line found in the selected meshes"
-msgstr "Nenhuma linha central encontrada nas malhas selecionadas"
+msgid "No center line found in the active mesh"
+msgstr "Nenhuma linha central encontrada na malha ativa"
 
 # BFA - machine translated, please review
 msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
@@ -84048,24 +84048,8 @@ msgid "More groups with the same names: %d"
 msgstr "Mais grupos com o mesmo nome: %d"
 
 # BFA - machine translated, please review
-msgid "Leftovers of an earlier rig were removed first (meshes: %d)"
-msgstr "Restos de um rig anterior foram removidos primeiro (malhas: %d)"
-
-# BFA - machine translated, please review
-msgid "%s already has a generated armature and was skipped"
-msgstr "%s já tem uma armação gerada e foi ignorado"
-
-# BFA - machine translated, please review
-msgid "More meshes skipped: %d"
-msgstr "Mais malhas ignoradas: %d"
-
-# BFA - machine translated, please review
-msgid "Parent: taken from %s - the selected meshes have different parents"
-msgstr "Parentesco: obtido de %s - as malhas selecionadas têm parentes diferentes"
-
-# BFA - machine translated, please review
-msgid "Parent: none - the selected meshes have different parents"
-msgstr "Parentesco: nenhum - as malhas selecionadas têm parentes diferentes"
+msgid "Leftovers of an earlier rig were removed first (objects: %d)"
+msgstr "Restos de um rig anterior foram removidos primeiro (objetos: %d)"
 
 # BFA - machine translated, please review
 msgid "Objects parented to the rig were unparented and stay where they are: %d"
@@ -84096,12 +84080,8 @@ msgid "%s has an Array modifier. The copies follow the bones of the original onl
 msgstr "%s tem um modificador Matriz. As cópias seguem apenas os ossos do original. Aplique o modificador primeiro para fazer o rig das cópias"
 
 # BFA - machine translated, please review
-msgid "Objects that share mesh data share one set of weights, made for the first of them (objects: %d)"
-msgstr "Objetos que compartilham dados de malha compartilham um único conjunto de pesos, feito para o primeiro deles (objetos: %d)"
-
-# BFA - machine translated, please review
-msgid "%s shares its mesh data with objects that are not selected. They get the vertex groups but no armature"
-msgstr "%s compartilha os dados de malha com objetos que não estão selecionados. Eles recebem os grupos de vértices, mas não uma armação"
+msgid "%s shares its mesh data with other objects. They get the vertex groups but no armature"
+msgstr "%s compartilha os dados de malha com outros objetos. Eles recebem os grupos de vértices, mas não uma armação"
 
 # BFA - machine translated, please review
 msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
@@ -84152,24 +84132,16 @@ msgid "Shape: Separate Pieces - Weights is set to Rigid"
 msgstr "Formato: Peças separadas - Pesos de influência está definido como Rígido"
 
 # BFA - machine translated, please review
-msgid "Armature from Mesh done. Bones: %d, %.1f s. Meshes: some skipped - see the Info editor"
-msgstr "Armação a partir de malha concluída. Ossos: %d, %.1f s. Malhas: algumas ignoradas - veja a janela de informações"
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Objects: some need a look - see the Info editor"
+msgstr "Armação a partir de malha concluída. Ossos: %d, %.1f s. Objetos: alguns precisam de atenção - veja a janela de informações"
 
 # BFA - machine translated, please review
 msgid "Parented"
 msgstr "Aparentado"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Parented for separate pieces that are separate objects, Rigid for separate pieces in one object, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Escolhe os pesos adequados ao modo como o rig foi criado: Aparentado para peças separadas que são objetos separados, Rígido para peças separadas em um só objeto, Suavizar quando o Formato é Massa, Automático para o restante"
-
-# BFA - machine translated, please review
-msgid "Each object that is one rigid piece becomes a child of its bone: no vertex groups, no Armature modifier. An object that needs more than one bone gets Rigid weights"
-msgstr "Cada objeto que é uma única peça rígida se torna filho do seu osso: sem grupos de vértices nem modificador Armação. Um objeto que precisa de mais de um osso recebe pesos rígidos"
-
-# BFA - machine translated, please review
-msgid "Weights: Parented - separate pieces from separate objects"
-msgstr "Pesos: Aparentado - peças separadas de objetos separados"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Escolhe os pesos adequados ao modo como o rig foi criado: Rígido para peças separadas, Suavizar quando o Formato é Massa, Automático para o restante"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -84186,14 +84158,6 @@ msgstr "Pesos: Automático - o formato foi criado a partir de membros ou folhas"
 # BFA - machine translated, please review
 msgid "Weights: Automatic - the shape was built from the volume"
 msgstr "Pesos: Automático - o formato foi criado a partir do volume"
-
-# BFA - machine translated, please review
-msgid "Weights: Parented - each piece is a child of its bone (objects: %d)"
-msgstr "Pesos: Aparentado - cada peça é filha do seu osso (objetos: %d)"
-
-# BFA - machine translated, please review
-msgid "Weights: Rigid - objects that need more than one bone (objects: %d)"
-msgstr "Pesos: Rígido - objetos que precisam de mais de um osso (objetos: %d)"
 
 # BFA - machine translated, please review
 msgid "Bones: %d left out - without a vertex to move"
@@ -84482,3 +84446,119 @@ msgstr "A partir de seleção"
 # BFA - machine translated, please review
 msgid "Object Origins"
 msgstr "Origens dos objetos"
+
+# BFA - machine translated, please review
+msgid "How the other selected objects follow the active mesh"
+msgstr "Como os outros objetos selecionados seguem a malha ativa"
+
+# BFA - machine translated, please review
+msgid "Clothes for what covers skin that several bones move, Props for the rest. Cameras, lights, floors and what is far away stay as they are"
+msgstr "Roupas para o que cobre pele movida por vários ossos, Acessórios para o restante. Câmeras, luzes, pisos e o que está longe ficam como estão"
+
+# BFA - machine translated, please review
+msgid "Clothes"
+msgstr "Roupas"
+
+# BFA - machine translated, please review
+msgid "They bend with the active mesh: its weights are copied to them"
+msgstr "Elas se dobram com a malha ativa: os pesos dela são copiados para elas"
+
+# BFA - machine translated, please review
+msgid "Each one stays stiff and follows the bone under it, its mesh is not touched"
+msgstr "Cada um fica rígido e segue o osso abaixo dele, sua malha não é alterada"
+
+# BFA - machine translated, please review
+msgid "Group Small Parts"
+msgstr "Agrupar peças pequenas"
+
+# BFA - machine translated, please review
+msgid "Count tiny loose parts such as screws, spokes and bolts as one with the larger part they sit on, so that a detailed model gets one bone per real part. The mesh is not changed"
+msgstr "Conta peças soltas minúsculas, como parafusos, raios e pinos, como uma só com a peça maior em que estão, para que um modelo detalhado receba um osso por peça real. A malha não é alterada"
+
+# BFA - machine translated, please review
+msgid "The armature is built for the active mesh: %s\n%s is larger. It is not rigged, it can only follow as clothes or a prop"
+msgstr "A armação é criada para a malha ativa: %s\n%s é maior. Ele não recebe rig, só pode seguir como roupa ou acessório"
+
+# BFA - machine translated, please review
+msgid "The active object is not a mesh. Click the mesh to rig last"
+msgstr "O objeto ativo não é uma malha. Clique por último na malha que receberá o rig"
+
+# BFA - machine translated, please review
+msgid "Click the mesh to rig last, it becomes the active one"
+msgstr "Clique por último na malha que receberá o rig, ela se torna a ativa"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - by how they sit on the body"
+msgstr "Objetos selecionados: roupas: %d, acessórios: %d - pelo modo como ficam no corpo"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Clothes was chosen"
+msgstr "Objetos selecionados: roupas: %d, acessórios: %d - Roupas foi escolhido"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Props was chosen"
+msgstr "Objetos selecionados: roupas: %d, acessórios: %d - Acessórios foi escolhido"
+
+# BFA - machine translated, please review
+msgid "Clothes: %s - they bend with the body"
+msgstr "Roupas: %s - dobram-se com o corpo"
+
+# BFA - machine translated, please review
+msgid "Props: %s - each one follows one bone"
+msgstr "Acessórios: %s - cada um segue um osso"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it has no faces to bend"
+msgstr "Acessórios: %s - não tem faces para dobrar"
+
+# BFA - machine translated, please review
+msgid "Props: %s - its mesh data is shared or linked"
+msgstr "Acessórios: %s - os dados de malha são compartilhados ou ligados"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it is scaled flat"
+msgstr "Acessórios: %s - está achatado pela escala"
+
+# BFA - machine translated, please review
+msgid "Props: %s - too far from the body to take its weights"
+msgstr "Acessórios: %s - longe demais do corpo para receber os pesos dele"
+
+# BFA - machine translated, please review
+msgid " and %d more"
+msgstr " e mais %d"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - the active mesh hangs on it"
+msgstr "Não vinculado: %s - a malha ativa está presa a ele"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a modifier of the active mesh uses it"
+msgstr "Não vinculado: %s - um modificador da malha ativa o usa"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - cameras and lights stay, choose Props to bind them"
+msgstr "Não vinculado: %s - câmeras e luzes ficam, escolha Acessórios para vinculá-las"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - too far from the active mesh, choose Props to bind it"
+msgstr "Não vinculado: %s - longe demais da malha ativa, escolha Acessórios para vinculá-lo"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it lies under the active mesh, choose Props to bind it"
+msgstr "Não vinculado: %s - está sob a malha ativa, escolha Acessórios para vinculá-lo"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - much larger than the active mesh, choose Props to bind it"
+msgstr "Não vinculado: %s - muito maior que a malha ativa, escolha Acessórios para vinculá-lo"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its coordinates are not valid numbers or far too large"
+msgstr "Não vinculado: %s - as coordenadas não são números válidos ou são grandes demais"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: %s is larger than the active mesh %s - the active mesh is rigged"
+msgstr "Objetos selecionados: %s é maior que a malha ativa %s - o rig é feito na malha ativa"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
+msgstr "Armação a partir de malha concluída. Ossos: %d, %.1f s. Roupas: %d, acessórios: %d. Veja a janela de informações"

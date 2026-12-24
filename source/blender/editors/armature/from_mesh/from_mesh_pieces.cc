@@ -59,6 +59,14 @@ namespace {
 constexpr int MIN_SHELLS = 3;
 constexpr int MAX_SHELLS = 40;
 /**
+ * BFA - "Group Small Parts" (#7373): a loose part is tiny when its surface area is at most
+ * #GROUP_AREA_SHARE of the largest part's. Tighter than #SMALL_AREA_SHARE of the small shell
+ * rule: the wheels of a car joined to its body have 0.048 of it and must stay parts. Above
+ * #MAX_GROUPED_SHELLS loose parts nothing is grouped, the pairs to compare would take too long.
+ */
+constexpr float GROUP_AREA_SHARE = 0.02f;
+constexpr int MAX_GROUPED_SHELLS = 4000;
+/**
  * BFA - review 7: more surface pieces than this merged away by the cleanup (the same number as the
  * most shells an assembly may have) mark a game model; see #detect_assembly. The animals of the
  * test sets lose 85 to 258, the desk lamp 16.
@@ -866,16 +874,98 @@ static bool parts_are_hard_boxes(const TriMeshRef &mesh,
   return on_ground != BOXY_ANIMAL_LEGS;
 }
 
+/**
+ * BFA - "Group Small Parts" (#7373): give every tiny loose part (screws, spokes, bolts, tread
+ * blocks) the label of the larger part it sits on, so that both count as one part with one bone.
+ * Only the labels change, never the mesh. A tiny part that reaches a larger one only through
+ * other tiny ones (a hub behind spokes) joins it in a later round. One that touches nothing
+ * stays a part of its own.
+ */
+static void group_small_shells(const TriMeshRef &mesh,
+                               const float diagonal,
+                               MutableSpan<int> face_label)
+{
+  Vector<int> labels(face_label.as_span());
+  std::sort(labels.begin(), labels.end());
+  labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
+  const int n = labels.size();
+  if (n < 2 || n > MAX_GROUPED_SHELLS) {
+    return;
+  }
+  auto index_of = [&](const int label) {
+    return int(std::lower_bound(labels.begin(), labels.end(), label) - labels.begin());
+  };
+  Vector<double> area(n, 0.0);
+  for (const int f : mesh.tris.index_range()) {
+    const int3 &t = mesh.tris[f];
+    area[index_of(face_label[f])] +=
+        0.5 * double(math::length(math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
+                                              mesh.positions[t[2]] - mesh.positions[t[0]])));
+  }
+  const double largest = *std::max_element(area.begin(), area.end());
+  const Vector<float> eps(n, TOUCH_EPS * diagonal);
+  Vector<int2> pairs;
+  touching_shells(mesh, face_label, labels, eps, pairs, n);
+  Vector<Vector<int>> adjacent(n);
+  for (const int2 &pair : pairs) {
+    const int a = index_of(pair.x), b = index_of(pair.y);
+    adjacent[a].append(b);
+    adjacent[b].append(a);
+  }
+  /* The part each one belongs to, -1 while a tiny part has not reached a larger one. */
+  Vector<int> host(n, -1);
+  for (const int i : IndexRange(n)) {
+    if (area[i] > double(GROUP_AREA_SHARE) * largest) {
+      host[i] = i;
+    }
+  }
+  for (bool changed = true; changed;) {
+    changed = false;
+    /* Decided on the state of the round before, so the order of the parts does not matter. */
+    const Vector<int> before = host;
+    for (const int i : IndexRange(n)) {
+      if (before[i] >= 0) {
+        continue;
+      }
+      for (const int other : adjacent[i]) {
+        const int to = before[other];
+        if (to >= 0 && (host[i] < 0 || area[to] > area[host[i]] ||
+                        (area[to] == area[host[i]] && to < host[i])))
+        {
+          host[i] = to;
+          changed = true;
+        }
+      }
+    }
+  }
+  for (int &label : face_label) {
+    const int i = index_of(label);
+    if (host[i] >= 0) {
+      label = labels[host[i]];
+    }
+  }
+}
+
 bool detect_assembly(const TriMeshRef &mesh,
                      const float diagonal,
                      const bool forced,
                      Assembly &r_assembly,
                      const int patches_merged,
-                     const bool rigid_choice)
+                     const bool rigid_choice,
+                     const bool group_small)
 {
   Assembly &as = r_assembly;
   as = Assembly();
   as.face_label = face_shells(mesh);
+  /* BFA - "Group Small Parts" (#7373): set when grouping is what brings a mesh within
+   * #MAX_SHELLS, the case the option is for. */
+  bool grouped_down = false;
+  if (group_small) {
+    Vector<int> loose(as.face_label.as_span());
+    std::sort(loose.begin(), loose.end());
+    grouped_down = std::unique(loose.begin(), loose.end()) - loose.begin() > MAX_SHELLS;
+    group_small_shells(mesh, diagonal, as.face_label);
+  }
   Vector<int> labels(as.face_label.as_span());
   std::sort(labels.begin(), labels.end());
   labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
@@ -1004,7 +1094,9 @@ bool detect_assembly(const TriMeshRef &mesh,
   as.group = as.groups[0];
   /* BFA - rigid parts (#7373): with Weights on Rigid, any selection of two or more parts that is
    * not a body (the guards above) is an assembly, also when the parts are open or do not touch. */
-  if (forced || rigid_choice) {
+  /* The same for "Group Small Parts" on a detailed model: its parts are rarely all closed, and
+   * the user asked for bones per part. The guards against bodies above still hold. */
+  if (forced || rigid_choice || grouped_down) {
     return true;
   }
   if (as.group.size() < MIN_SHELLS) {
