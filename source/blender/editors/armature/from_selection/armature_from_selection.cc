@@ -249,19 +249,19 @@ static void read_shape(const Object &ob_eval, Vector<float3> &r_points, Vector<i
   }
 }
 
-/** The frame of the plan: centre and size of everything selected. */
+/** The frame of the plan: center and size of everything selected. */
 struct Frame {
-  double3 centre = double3(0.0);
+  double3 center = double3(0.0);
   double size = 1.0;
   double lowest = 0.0;
 
   float3 to_frame(const float3 &world) const
   {
-    return float3((double3(world) - centre) / size);
+    return float3((double3(world) - center) / size);
   }
   float3 to_world(const float3 &frame) const
   {
-    return float3(centre + double3(frame) * size);
+    return float3(center + double3(frame) * size);
   }
 };
 
@@ -312,7 +312,7 @@ static bool read_parts(const Depsgraph &depsgraph,
     }
     r_parts.append(std::move(part));
   }
-  r_frame.centre = (lo + hi) * 0.5;
+  r_frame.center = (lo + hi) * 0.5;
   r_frame.size = math::distance(lo, hi);
   if (!(r_frame.size > 1e-6)) {
     r_frame.size = 1.0;
@@ -503,7 +503,7 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
   const Object *active_at_start = CTX_data_active_object(C);
 
   /* The armature. */
-  float3 root_head = float3(frame.centre);
+  float3 root_head = float3(frame.center);
   root_head.z = float(frame.lowest);
   Vector<from_mesh::BoneSpec> bones;
   {

@@ -101,7 +101,7 @@ static float outside(const Part &part, const float3 &point)
   return std::sqrt(sum);
 }
 
-static float3 centre_of(const Part &part)
+static float3 center_of(const Part &part)
 {
   return part.has_shape() ? part.box.centre : part.pivot;
 }
@@ -644,18 +644,18 @@ static Set<int> find_bad_origins(const Tree &tree, const Span<Part> parts)
   return bad;
 }
 
-/** Head of a bone that lies on the centre line of its part. */
-static float3 centre_head(const Part &part, const Part *parent, const Span<float3> child_centres)
+/** Head of a bone that lies on the center line of its part. */
+static float3 center_head(const Part &part, const Part *parent, const Span<float3> child_centers)
 {
   const OrientedBox &box = part.box;
   if (box.disc) {
     return box.centre;
   }
   const float3 away = box.centre -
-                      (parent ? centre_of(*parent) : box.centre - float3(0.0f, 0.0f, 1.0f));
+                      (parent ? center_of(*parent) : box.centre - float3(0.0f, 0.0f, 1.0f));
   /* #own_axis gives the direction of the line, the end that is the joint is picked here: two parts
    * side by side (an arm beside a chest) have no single contact that tells it. */
-  const float3 axis = own_axis(box, away, parent != nullptr, !child_centres.is_empty());
+  const float3 axis = own_axis(box, away, parent != nullptr, !child_centers.is_empty());
   const float length = half_along(box, axis);
   const float3 ends[2] = {box.centre - axis * length, box.centre + axis * length};
   if (parent) {
@@ -663,17 +663,17 @@ static float3 centre_head(const Part &part, const Part *parent, const Span<float
     const float nearest = std::min(distance[0], distance[1]);
     if (std::max(distance[0], distance[1]) <= nearest + 0.02f) {
       /* Both ends are about as near: the end away from the children is the joint. */
-      if (!child_centres.is_empty()) {
+      if (!child_centers.is_empty()) {
         float3 middle(0.0f);
-        for (const float3 &c : child_centres) {
+        for (const float3 &c : child_centers) {
           middle += c;
         }
-        middle /= float(child_centres.size());
+        middle /= float(child_centers.size());
         return math::distance(ends[0], middle) > math::distance(ends[1], middle) ? ends[0] :
                                                                                    ends[1];
       }
-      return math::distance(ends[0], centre_of(*parent)) <=
-                     math::distance(ends[1], centre_of(*parent)) ?
+      return math::distance(ends[0], center_of(*parent)) <=
+                     math::distance(ends[1], center_of(*parent)) ?
                  ends[0] :
                  ends[1];
     }
@@ -683,12 +683,12 @@ static float3 centre_head(const Part &part, const Part *parent, const Span<float
   /* A lying root part that carries others (a hip, a car body): start in the middle when they sit
    * about there, else at the end away from them. Starting at one end anyway would make a bone
    * that lies across the part. */
-  if (!child_centres.is_empty() && std::abs(d.z) <= 0.5f * math::length(d)) {
+  if (!child_centers.is_empty() && std::abs(d.z) <= 0.5f * math::length(d)) {
     float3 middle(0.0f);
-    for (const float3 &c : child_centres) {
+    for (const float3 &c : child_centers) {
       middle += c;
     }
-    middle /= float(child_centres.size());
+    middle /= float(child_centers.size());
     const float along = math::dot(middle - box.centre, axis) / std::max(length, 1e-9f);
     return std::abs(along) < 0.5f ? box.centre : (along > 0.0f ? ends[0] : ends[1]);
   }
@@ -781,7 +781,7 @@ static float3 place_tail(const Tree &tree,
   const OrientedBox &box = part.box;
   if (box.disc) {
     /* A wheel has no long axis: its bone runs along the axle, away from where it hangs. */
-    float3 side = parent >= 0 ? head - centre_of(parts[tree.nodes[parent].part]) :
+    float3 side = parent >= 0 ? head - center_of(parts[tree.nodes[parent].part]) :
                                 float3(0.0f, 0.0f, 1.0f);
     float3 direction = box.axis[2];
     /* An origin at one end of the axle (a lamp shade hanging from its top): into the part. */
@@ -987,21 +987,21 @@ Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joint
   Vector<float3> heads(tree.nodes.size(), float3(0.0f));
   for (const int i : order) {
     const Part &part = parts[tree.nodes[i].part];
-    const bool use_centre = joints == Joints::Centers || bad.contains(tree.nodes[i].part);
+    const bool use_center = joints == Joints::Centers || bad.contains(tree.nodes[i].part);
     if (bad.contains(tree.nodes[i].part)) {
       plan.bad_origins.append(tree.nodes[i].part);
     }
-    if (!use_centre || !part.has_shape()) {
+    if (!use_center || !part.has_shape()) {
       heads[i] = part.pivot;
       continue;
     }
     const int parent = tree.nodes[i].parent;
-    Vector<float3> child_centres;
+    Vector<float3> child_centers;
     for (const int c : children[i]) {
-      child_centres.append(centre_of(parts[tree.nodes[c].part]));
+      child_centers.append(center_of(parts[tree.nodes[c].part]));
     }
-    heads[i] = centre_head(
-        part, parent >= 0 ? &parts[tree.nodes[parent].part] : nullptr, child_centres);
+    heads[i] = center_head(
+        part, parent >= 0 ? &parts[tree.nodes[parent].part] : nullptr, child_centers);
   }
 
   /* Bone names follow the order by name, not the tree order, so that a clash is numbered the same
