@@ -104714,8 +104714,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Створює базовий риг з активної сітки. Інші вибрані об'єкти слідують за нею як одяг або реквізит\nПримітка: ці риги призначені як риги стартової пози. Налаштуйте їх під свої потреби"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "Прибирає арматуру, створену «Арматурою із сітки» або «Арматурою із виділення» для вибраних об'єктів: арматуру, модифікатори та групи вершин інструмента, а попередні батьки повертаються"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Видаляє арматуру, створену «Арматурою із сітки» або «Арматурою із виділення», разом із доданими нею групами вершин і модифікаторами «Арматура» та повертає об'єктам попередніх батьків. Ваші власні групи вершин і модифікатори залишаються"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -104828,6 +104828,10 @@ msgstr "Брила"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "Вокселеве витончення: товсті форми з товстими боковими частками (гумова качечка), відкриті тканиноподібні сітки"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Наскільки малий виступ Брили ще отримує власну кістку: більше значення знаходить дрібні відростки, як-от пальці, менше залишає лише великі частини"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -104964,8 +104968,12 @@ msgstr "Арматура із сітки"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "Прибрати створену арматуру"
+msgid "Remove Armature"
+msgstr "Прибрати арматуру"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Прибрати арматуру"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -105277,11 +105285,6 @@ msgid "From Mesh"
 msgstr "Із сітки"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "Прибрати створене"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "Арматура із виділення"
 
@@ -105322,8 +105325,8 @@ msgid "Where the bones start"
 msgstr "Де починаються кістки"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "Кожна кістка починається в початку свого об'єкта. Початок, далекий від своєї частини, замінюється центральною лінією частини"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Кожна кістка починається в початку свого об'єкта. Початок, далекий від своєї частини або розташований посередині довгої частини, замінюється кінцем центральної лінії частини"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -105442,8 +105445,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "Суглоби в: Початках об'єктів - суглоби розташовані в початках об'єктів"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "Суглоби в: Центрах частин - початок далеко від своєї частини (об'єктів: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Суглоби в: Центрах частин - початок не в суглобі (об'єктів: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -105506,8 +105509,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "Арматура: збережена - її ще використовують інші об'єкти"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "Видалення: залишено на новому місці - переміщені після створення арматури (об'єктів: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Прибрати арматуру: залишено на новому місці - переміщені після створення арматури (об'єктів: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

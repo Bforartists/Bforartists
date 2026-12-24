@@ -157620,8 +157620,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Cria um rig base a partir da malha ativa. Os outros objetos selecionados seguem-na como roupa ou adereços\nNota: estes rigs servem como rigs de pose inicial. Ajuste-os às suas necessidades"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "Remove a armação que Armação a partir de malha ou Armação a partir de seleção criou para os objetos selecionados: armação, modificadores e grupos de vértices da ferramenta, e os pais anteriores regressam"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Elimina a armação criada por Armação a partir de malha ou Armação a partir de seleção, com os grupos de vértices e modificadores Armação que adicionou, e devolve aos objetos os pais que tinham antes. Os seus próprios grupos de vértices e modificadores mantêm-se"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -157730,6 +157730,10 @@ msgstr "Massa"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "Afinamento por voxels: formas gordas com lóbulos laterais grossos (um patinho de borracha), malhas abertas tipo tecido"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Quão pequena pode ser uma saliência de uma Massa para ainda ter o seu próprio osso: um valor alto encontra pequenos cotos, como dedos, um valor baixo mantém apenas as partes grandes"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -157866,8 +157870,12 @@ msgstr "Armação a partir de malha"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "Remover armação gerada"
+msgid "Remove Armature"
+msgstr "Remover armação"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Remover armação"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -158179,11 +158187,6 @@ msgid "From Mesh"
 msgstr "A partir de malha"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "Remover gerada"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "Armação a partir de seleção"
 
@@ -158224,8 +158227,8 @@ msgid "Where the bones start"
 msgstr "Onde começam os ossos"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "Cada osso começa na origem do seu objeto. Uma origem afastada da sua peça é substituída pela linha central da peça"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Cada osso começa na origem do seu objeto. Uma origem afastada da sua peça, ou no meio de uma peça comprida, é substituída pela extremidade da linha central da peça"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -158344,8 +158347,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "Articulações em: Origens de Objectos - as articulações estão nas origens dos objetos"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "Articulações em: Centros das peças - origem afastada da sua peça (objetos: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Articulações em: Centros das peças - origem fora da articulação (objetos: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -158408,8 +158411,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "Armação: mantida - outros objetos ainda a usam"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "Remover: mantidos no novo local - movidos desde que a armação foi criada (objetos: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Remover armação: mantidos no novo local - movidos desde que a armação foi criada (objetos: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

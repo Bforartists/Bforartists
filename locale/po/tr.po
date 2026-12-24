@@ -137875,8 +137875,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Aktif örgüden temel bir rig oluşturur. Seçili diğer nesneler onu giysi veya eşya olarak izler\nNot: Bu rigler başlangıç pozu rigleri olarak tasarlanmıştır. Lütfen ihtiyaçlarınıza göre ayarlayın"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "Örgüden Armatür veya Seçimden Armatür'ün seçili nesneler için oluşturduğu armatürü kaldırır: armatür, aracın değiştiricileri ve vertex grupları; eski ebeveynler geri gelir"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Örgüden Armatür veya Seçimden Armatür'ün oluşturduğu armatürü, eklediği vertex grupları ve Armatür değiştiricileriyle birlikte siler ve nesnelere önceki ebeveynlerini geri verir. Kendi vertex gruplarınız ve değiştiricileriniz kalır"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -137985,6 +137985,10 @@ msgstr "Küme"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "Voksel inceltme: kalın yan loblu kalın şekiller (bir lastik ördek), kumaş benzeri açık örgüler"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Bir Kümenin ne kadar küçük bir çıkıntısının kendi kemiğini alacağı: yüksek değer parmak gibi küçük çıkıntıları bulur, düşük değer yalnızca büyük parçaları tutar"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -138121,8 +138125,12 @@ msgstr "Örgüden Armatür"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "Oluşturulan Armatürü Kaldır"
+msgid "Remove Armature"
+msgstr "Armatürü Kaldır"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Armatürü Kaldır"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -138434,11 +138442,6 @@ msgid "From Mesh"
 msgstr "Örgüden"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "Oluşturulanı Kaldır"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "Seçimden Armatür"
 
@@ -138479,8 +138482,8 @@ msgid "Where the bones start"
 msgstr "Kemiklerin başladığı yer"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "Her kemik nesnesinin kökeninde başlar. Parçasından uzak olan köken, parçanın merkez çizgisiyle değiştirilir"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Her kemik nesnesinin kökeninde başlar. Parçasından uzak olan veya uzun bir parçanın ortasında bulunan köken, parçanın merkez çizgisinin ucuyla değiştirilir"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -138599,8 +138602,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "Eklem Yeri: Nesne Kökenleri - eklemler nesne kökenlerinde"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "Eklem Yeri: Parça Merkezleri - köken parçasından uzak (nesneler: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Eklem Yeri: Parça Merkezleri - köken eklemde değil (nesneler: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -138663,8 +138666,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "Armatür: tutuldu - başka nesneler hâlâ kullanıyor"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "Kaldırma: yeni yerinde bırakıldı - armatür oluşturulduktan sonra taşındı (nesneler: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Armatürü Kaldır: yeni yerinde bırakıldı - armatür oluşturulduktan sonra taşındı (nesneler: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

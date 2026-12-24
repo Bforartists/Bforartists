@@ -185914,8 +185914,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "アクティブなメッシュからベースリグを作成します。他の選択オブジェクトは服または小物として追従します\n注: これらのリグは初期ポーズ用のリグです。必要に応じて調整してください"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "選択したオブジェクトに対して「メッシュからアーマチュア」または「選択からアーマチュア」が作成したアーマチュアを取り除きます: アーマチュア、ツールのモディファイアーと頂点グループ。以前の親に戻ります"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "「メッシュからアーマチュア」または「選択からアーマチュア」が作成したアーマチュアを、追加された頂点グループとアーマチュアモディファイアーとともに削除し、オブジェクトの親を元に戻します。自分で作った頂点グループとモディファイアーは残ります"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -186024,6 +186024,10 @@ msgstr "塊"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "ボクセルによる細線化: 太い側面の膨らみを持つ太い形状 (ゴムのアヒル)、布のような開いたメッシュ"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "塊のどれくらい小さな膨らみまで専用のボーンを与えるかを指定します: 大きくすると指のような小さな突起も検出し、小さくすると大きな部分だけを残します"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -186160,8 +186164,12 @@ msgstr "メッシュからアーマチュア"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "生成されたアーマチュアを削除"
+msgid "Remove Armature"
+msgstr "アーマチュアを削除"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "アーマチュアを削除"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -186473,11 +186481,6 @@ msgid "From Mesh"
 msgstr "メッシュから"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "生成物を削除"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "選択からアーマチュア"
 
@@ -186518,8 +186521,8 @@ msgid "Where the bones start"
 msgstr "ボーンの開始位置"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "各ボーンはオブジェクトの原点から始まります。パーツから離れた原点は、パーツの中心線に置き換えます"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "各ボーンはオブジェクトの原点から始まります。パーツから離れた原点や、長いパーツの中ほどにある原点は、パーツの中心線の端に置き換えます"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -186638,8 +186641,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "関節の位置: オブジェクトの原点 - 関節はオブジェクトの原点にあります"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "関節の位置: パーツの中心 - 原点がパーツから離れています (オブジェクト: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "関節の位置: パーツの中心 - 原点が関節の位置にありません (オブジェクト: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -186702,8 +186705,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "アーマチュア: 保持しました - 他のオブジェクトがまだ使用しています"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "除去: 新しい場所のままにしました - アーマチュア作成後に移動されています (オブジェクト: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "アーマチュアを削除: 新しい場所のままにしました - アーマチュア作成後に移動されています (オブジェクト: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

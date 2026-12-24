@@ -184998,8 +184998,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Tạo một rig cơ bản từ khung lưới hiện hoạt. Các đối tượng được chọn khác đi theo nó dưới dạng quần áo hoặc đạo cụ\nLưu ý: Các rig này chỉ là rig tư thế khởi đầu. Hãy điều chỉnh theo nhu cầu của bạn"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "Gỡ khung rối mà Khung Rối Từ Khung Lưới hoặc Khung Rối Từ Vùng Chọn đã tạo cho các đối tượng đã chọn: khung rối, các bộ điều chỉnh và nhóm điểm đỉnh của công cụ, và các đối tượng cha cũ được khôi phục"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Xóa khung rối mà Khung Rối Từ Khung Lưới hoặc Khung Rối Từ Vùng Chọn đã tạo, cùng với các nhóm điểm đỉnh và bộ điều chỉnh Khung Rối mà nó đã thêm, và khôi phục đối tượng cha trước đó của các đối tượng. Các nhóm điểm đỉnh và bộ điều chỉnh của riêng bạn được giữ nguyên"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -185108,6 +185108,10 @@ msgstr "Khối"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "Làm mảnh bằng voxel: hình dạng to với các thùy bên dày (một con vịt cao su), khung lưới hở như vải"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Chỗ lồi của một Khối nhỏ đến mức nào vẫn được một xương riêng: giá trị cao tìm ra các mấu nhỏ như ngón tay, giá trị thấp chỉ giữ các phần lớn"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -185244,8 +185248,12 @@ msgstr "Khung Rối Từ Khung Lưới"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "Gỡ Khung Rối Đã Tạo"
+msgid "Remove Armature"
+msgstr "Gỡ Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Gỡ Khung Rối"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -185557,11 +185565,6 @@ msgid "From Mesh"
 msgstr "Từ Khung Lưới"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "Gỡ Phần Đã Tạo"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "Khung Rối Từ Vùng Chọn"
 
@@ -185602,8 +185605,8 @@ msgid "Where the bones start"
 msgstr "Nơi xương bắt đầu"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "Mỗi xương bắt đầu tại tọa độ gốc của đối tượng của nó. Tọa độ gốc ở xa bộ phận được thay bằng đường tâm của bộ phận"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Mỗi xương bắt đầu tại tọa độ gốc của đối tượng của nó. Tọa độ gốc ở xa bộ phận, hoặc ở giữa một bộ phận dài, được thay bằng đầu mút đường tâm của bộ phận"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -185722,8 +185725,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "Khớp Tại: Tọa Độ Gốc của Đối Tượng - các khớp nằm tại tọa độ gốc của đối tượng"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "Khớp Tại: Tâm Bộ Phận - tọa độ gốc ở xa bộ phận (đối tượng: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Khớp Tại: Tâm Bộ Phận - tọa độ gốc không nằm ở khớp (đối tượng: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -185786,8 +185789,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "Khung rối: giữ lại - các đối tượng khác vẫn dùng nó"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "Gỡ: giữ ở chỗ mới - đã di chuyển từ khi tạo khung rối (đối tượng: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Gỡ Khung Rối: giữ ở chỗ mới - đã di chuyển từ khi tạo khung rối (đối tượng: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
