@@ -57,6 +57,18 @@ constexpr float LOOK_PAST = 1.3f;
 constexpr float EXTEND = 1.0f;
 /** ... but at least this many radii below the place where that line leaves the mesh. */
 constexpr float BELOW_TOP = 0.8f;
+/* BFA - polish round 13 (#7373): on a lowered arm (its line rises more steeply than 25 degrees,
+ * the sine) the joint goes further, in steps, up to twice the distance, until the mesh above it is
+ * no thicker than this many upper arm radii or the upper arm is this many forearms long. Fitted on
+ * 187 posed realistic bodies with known joints: the joints stand under 1.0 to 1.5 radii of mesh,
+ * and the upper arm is 0.94 to 1.2 forearms long. */
+constexpr float LOWERED_ARM = 0.42f;
+constexpr float EXTEND_MAX = 2.0f, EXTEND_STEP = 0.1f;
+constexpr float SHOULDER_COVER = 1.25f;
+/** Under more than this many radii of mesh it is no shoulder (a blocky head on the chest; the
+ * posed bodies have at most 2.0 at one radius). */
+constexpr float SHOULDER_COVER_MAX = 2.5f;
+constexpr float UPPER_PER_FORE_MAX = 1.15f;
 constexpr int STEPS_MAX = 80;
 /** A very small outline is a seam or a gap between two shells, not the arm: below this many
  * medians when it does not hold the point of the step ... */
@@ -363,6 +375,27 @@ Shoulder find_shoulder(const PartsContext &ctx,
   const SurfaceBVH::Hit hit = bvh.ray_cast(armpit, axis);
   if (hit.tri >= 0) {
     reach = std::min(reach, std::max(hit.distance - BELOW_TOP * radius, 0.0f));
+  }
+  if (axis.z > LOWERED_ARM && reach >= EXTEND * radius) {
+    /* BFA - polish round 13 (#7373): hands-on test, on some A poses the joint stood halfway down
+     * the upper arm. A broad chest runs into the arm far below the shoulder, one radius does not
+     * get there. So the joint goes on up while there is a lot of mesh above it. */
+    const float reach_max = std::min(hit.tri >= 0 ? hit.distance - BELOW_TOP * radius : reach,
+                                     EXTEND_MAX * radius);
+    const float fore = elbow ? math::distance(*elbow, wrist) : 0.0f;
+    for (float more = reach + EXTEND_STEP * radius; more <= reach_max;
+         more += EXTEND_STEP * radius)
+    {
+      const float3 joint = armpit + axis * reach;
+      const SurfaceBVH::Hit above = bvh.ray_cast(joint, float3(0.0f, 0.0f, 1.0f));
+      if (above.tri < 0 || above.distance <= SHOULDER_COVER * radius ||
+          above.distance > SHOULDER_COVER_MAX * radius ||
+          (elbow && math::distance(joint, *elbow) >= UPPER_PER_FORE_MAX * fore))
+      {
+        break;
+      }
+      reach = more;
+    }
   }
   out.joint = armpit + axis * reach;
   out.radius = radius;
@@ -705,6 +738,100 @@ void add_unread_arms(const PartsContext &ctx,
   }
 }
 
+/** The shoulder and the clavicle of every arm of the list (`.L` arms on a mirrored rig, the twin
+ * gets the mirror image). `upper_share` is for arms without a hand, see #find_shoulder. True when
+ * at least one was placed. */
+bool place_on_arms(const PartsContext &ctx,
+                   const Surface &surface,
+                   const SurfaceBVH &bvh,
+                   const Vector<Chain> &chains,
+                   const float hips_z,
+                   const float upper_share,
+                   Vector<Arm> &arms,
+                   PieceBones &pb,
+                   JointIds &joints)
+{
+  auto part_of = [&](const int k) { return k < pb.part.size() && pb.part[k] == 1; };
+  bool placed = false;
+  /* The bone names of every arm: rebuilding the list moves the indices. */
+  Vector<Vector<std::string>> left_names;
+  for (const Arm &arm : arms) {
+    Vector<std::string> names;
+    for (const int k : arm.bones) {
+      names.append(pb.bones[k].name);
+    }
+    names.append(arm.hand >= 0 ? pb.bones[arm.hand].name : std::string());
+    left_names.append(std::move(names));
+  }
+  for (Arm &left : arms) {
+    /* Rebuilding the list for an earlier arm moved the bones: find them again. */
+    left = arm_by_name(pb, left, left_names[&left - arms.data()]);
+    /* The twin, bone for bone. */
+    Arm right = left;
+    right.chain = ctx.symmetric ? chains[left.chain].pairs : -1;
+    right.hand = -1;
+    right.bones.clear();
+    for (const int k : ctx.symmetric ? pb.bones.index_range() : IndexRange(0)) {
+      if (pb.chain[k] == right.chain && !part_of(k) && right.bones.size() < left.bones.size()) {
+        right.bones.append(k);
+      }
+      else if (left.hand >= 0 && part_of(k) && right.hand < 0 && pb.bones[k].parent >= 0 &&
+               pb.chain[pb.bones[k].parent] == right.chain && !part_of(pb.bones[k].parent))
+      {
+        right.hand = k;
+      }
+    }
+    if (ctx.symmetric &&
+        (right.bones.size() != left.bones.size() || (left.hand >= 0) != (right.hand >= 0)))
+    {
+      continue;
+    }
+    const Shoulder shoulder = find_shoulder(ctx, surface, bvh, pb, left, hips_z, upper_share);
+    if (!shoulder.found) {
+      continue;
+    }
+
+    placed = true;
+    for (const bool mirrored : {false, true}) {
+      if (mirrored && !ctx.symmetric) {
+        break;
+      }
+      const Arm &arm = mirrored ? right : left;
+      float3 joint = shoulder.joint;
+      std::optional<float3> elbow = shoulder.elbow;
+      if (mirrored) {
+        joint.x = 2.0f * ctx.x0 - joint.x;
+        if (elbow) {
+          elbow->x = 2.0f * ctx.x0 - elbow->x;
+        }
+      }
+      const char side = !ctx.symmetric ? 0 : (mirrored ? 'R' : 'L');
+      /* `arm.B` gets `shoulder.B`, `hand.B` of a rig without sides too. */
+      const std::string source = ctx.symmetric ? chains[left.chain].name :
+                                                 pb.bones[arm.hand].name;
+      const std::string source_base = ctx.prefix + (ctx.symmetric ? "arm" : "hand");
+      const std::string letter = source.starts_with(source_base) ?
+                                     source.substr(source_base.size()) :
+                                     std::string();
+      const std::string suffix = side ? std::string(".") + side : std::string();
+      add_clavicle(ctx,
+                   pb,
+                   joints,
+                   arm,
+                   joint,
+                   shoulder.radius,
+                   shoulder.drop,
+                   side,
+                   free_name(pb, ctx.prefix + "shoulder" + letter, suffix),
+                   std::nullopt,
+                   arm.chain,
+                   elbow,
+                   !mirrored && ctx.symmetric ? &right : nullptr);
+    }
+  }
+  return placed;
+}
+
 }  // namespace
 
 void place_shoulders(const PartsContext &ctx,
@@ -765,86 +892,14 @@ void place_shoulders(const PartsContext &ctx,
   }
 
   const Surface surface(ctx);
-  const bool unread = ctx.symmetric && arms.is_empty();
-  if (unread) {
-    add_unread_arms(ctx, surface, bvh, chains, pb, arms);
+  if (place_on_arms(ctx, surface, bvh, chains, hips_z, 0.6f, arms, pb, joints) || !ctx.symmetric) {
+    return;
   }
-  /* The bone names of every arm: rebuilding the list moves the indices. */
-  Vector<Vector<std::string>> left_names;
-  for (const Arm &arm : arms) {
-    Vector<std::string> names;
-    for (const int k : arm.bones) {
-      names.append(pb.bones[k].name);
-    }
-    names.append(arm.hand >= 0 ? pb.bones[arm.hand].name : std::string());
-    left_names.append(std::move(names));
-  }
-  for (Arm &left : arms) {
-    /* Rebuilding the list for an earlier arm moved the bones: find them again. */
-    left = arm_by_name(pb, left, left_names[&left - arms.data()]);
-    /* The twin, bone for bone. */
-    Arm right = left;
-    right.chain = ctx.symmetric ? chains[left.chain].pairs : -1;
-    right.hand = -1;
-    right.bones.clear();
-    for (const int k : ctx.symmetric ? pb.bones.index_range() : IndexRange(0)) {
-      if (pb.chain[k] == right.chain && !part_of(k) && right.bones.size() < left.bones.size()) {
-        right.bones.append(k);
-      }
-      else if (left.hand >= 0 && part_of(k) && right.hand < 0 && pb.bones[k].parent >= 0 &&
-               pb.chain[pb.bones[k].parent] == right.chain && !part_of(pb.bones[k].parent))
-      {
-        right.hand = k;
-      }
-    }
-    if (ctx.symmetric &&
-        (right.bones.size() != left.bones.size() || (left.hand >= 0) != (right.hand >= 0)))
-    {
-      continue;
-    }
-    const Shoulder shoulder = find_shoulder(
-        ctx, surface, bvh, pb, left, hips_z, unread ? UNREAD_UPPER_SHARE : 0.6f);
-    if (!shoulder.found) {
-      continue;
-    }
-
-    for (const bool mirrored : {false, true}) {
-      if (mirrored && !ctx.symmetric) {
-        break;
-      }
-      const Arm &arm = mirrored ? right : left;
-      float3 joint = shoulder.joint;
-      std::optional<float3> elbow = shoulder.elbow;
-      if (mirrored) {
-        joint.x = 2.0f * ctx.x0 - joint.x;
-        if (elbow) {
-          elbow->x = 2.0f * ctx.x0 - elbow->x;
-        }
-      }
-      const char side = !ctx.symmetric ? 0 : (mirrored ? 'R' : 'L');
-      /* `arm.B` gets `shoulder.B`, `hand.B` of a rig without sides too. */
-      const std::string source = ctx.symmetric ? chains[left.chain].name :
-                                                 pb.bones[arm.hand].name;
-      const std::string source_base = ctx.prefix + (ctx.symmetric ? "arm" : "hand");
-      const std::string letter = source.starts_with(source_base) ?
-                                     source.substr(source_base.size()) :
-                                     std::string();
-      const std::string suffix = side ? std::string(".") + side : std::string();
-      add_clavicle(ctx,
-                   pb,
-                   joints,
-                   arm,
-                   joint,
-                   shoulder.radius,
-                   shoulder.drop,
-                   side,
-                   free_name(pb, ctx.prefix + "shoulder" + letter, suffix),
-                   std::nullopt,
-                   arm.chain,
-                   elbow,
-                   !mirrored && ctx.symmetric ? &right : nullptr);
-    }
-  }
+  /* BFA - polish round 13 (#7373): no arm was read, or what was called an arm is not one (the
+   * cheek of a head, a chain that starts in the chest). */
+  arms.clear();
+  add_unread_arms(ctx, surface, bvh, chains, pb, arms);
+  place_on_arms(ctx, surface, bvh, chains, hips_z, UNREAD_UPPER_SHARE, arms, pb, joints);
 }
 
 std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
