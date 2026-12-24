@@ -1,0 +1,52 @@
+{
+ "tag": "p1024",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "hover measured",
+   "ok": true,
+   "first_state_ms": 118.5,
+   "moves": 183,
+   "seconds": 4.01,
+   "states": 183,
+   "state_median_ms": 2.11,
+   "state_max_ms": 2.5,
+   "redraws_per_s": 45.6,
+   "moves_per_s": 45.6,
+   "draw_median_ms": 0.29,
+   "draw_max_ms": 0.6
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "perf": {
+  "first_state_ms": 118.5,
+  "moves": 183,
+  "seconds": 4.01,
+  "states": 183,
+  "state_median_ms": 2.11,
+  "state_max_ms": 2.5,
+  "redraws_per_s": 45.6,
+  "moves_per_s": 45.6,
+  "draw_median_ms": 0.29,
+  "draw_max_ms": 0.6
+ },
+ "elapsed_s": 18.6,
+ "all_ok": true
+}

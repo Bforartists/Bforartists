@@ -1,0 +1,62 @@
+{
+ "tag": "off",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "header OBJECT: on and off is pixel identical",
+   "ok": true,
+   "different_pixels": 0,
+   "size": [
+    26,
+    1080
+   ]
+  },
+  {
+   "name": "header OBJECT: twice more is pixel identical",
+   "ok": true,
+   "different_pixels": 0,
+   "size": [
+    26,
+    1080
+   ]
+  },
+  {
+   "name": "header EDIT: on and off is pixel identical",
+   "ok": true,
+   "different_pixels": 0,
+   "size": [
+    26,
+    1080
+   ]
+  },
+  {
+   "name": "header EDIT: twice more is pixel identical",
+   "ok": true,
+   "different_pixels": 0,
+   "size": [
+    26,
+    1080
+   ]
+  },
+  {
+   "name": "header POSE: on and off is pixel identical",
+   "ok": true,
+   "different_pixels": 0,
+   "size": [
+    26,
+    1080
+   ]
+  },
+  {
+   "name": "header POSE: twice more is pixel identical",
+   "ok": true,
+   "different_pixels": 0,
+   "size": [
+    26,
+    1080
+   ]
+  }
+ ],
+ "elapsed_s": 17.2,
+ "all_ok": true
+}

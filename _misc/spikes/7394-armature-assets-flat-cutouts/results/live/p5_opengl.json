@@ -1,0 +1,52 @@
+{
+ "tag": "p5",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "hover measured",
+   "ok": true,
+   "first_state_ms": 53.3,
+   "moves": 174,
+   "seconds": 4.01,
+   "states": 174,
+   "state_median_ms": 2.0,
+   "state_max_ms": 3.4,
+   "redraws_per_s": 43.3,
+   "moves_per_s": 43.3,
+   "draw_median_ms": 0.47,
+   "draw_max_ms": 1.2
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "perf": {
+  "first_state_ms": 53.3,
+  "moves": 174,
+  "seconds": 4.01,
+  "states": 174,
+  "state_median_ms": 2.0,
+  "state_max_ms": 3.4,
+  "redraws_per_s": 43.3,
+  "moves_per_s": 43.3,
+  "draw_median_ms": 0.47,
+  "draw_max_ms": 1.2
+ },
+ "elapsed_s": 18.5,
+ "all_ok": true
+}

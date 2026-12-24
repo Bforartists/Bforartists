@@ -329,6 +329,12 @@ def silhouette_edges(sil, eye=None, view_dir=None):
     return out
 
 
+def _is_flat_name(name):
+    """BFA #7394 - is this object a flat cutout (its own highlight comes from flat_ui.py)"""
+    from . import flat
+    return flat.is_flat(bpy.data.objects.get(name))
+
+
 SIL_MAX_TRIS = 400000          # a target with more triangles than this gets the fill only (the silhouette would cost more than a redraw can spend)
 
 
@@ -339,7 +345,7 @@ def _draw_target(name):
     if not entry.disp("highlight"):
         return
     hl = _highlights.get(name)
-    if hl is None:
+    if hl is None or _is_flat_name(name):          # BFA #7394 - a flat cutout's white fill and outline would be the picture's whole rectangle
         return
     import gpu
     from gpu_extras.batch import batch_for_shader
@@ -418,6 +424,9 @@ def _draw_preview():
         m = rv3d.view_matrix.inverted().to_3x3()
         axes = (m @ Vector((1, 0, 0)), m @ Vector((0, 1, 0)))
     g = preview_geometry(_preview["state"], axes)
+    if _preview["state"].get("flat") is not None or _preview["state"].get("flat_fills"):          # BFA #7394 - area fills of the visible pieces
+        from . import flat_ui
+        flat_ui.draw_state(_preview["state"])
     DRAW_LOG[:] = [(g["target"], len(g["faces"]), len(g["polylines"]))]
     for n_ in (g["targets"] or ([g["target"]] if g["target"] else [])):          # BFA #7288: a guess can have many target objects (the pieces of a robot arm)
         _draw_target(n_)
@@ -462,6 +471,8 @@ class DropSession:
         _face_batches.clear()
         _hl_batches.clear()          # GPU batches of the white highlight live for one drag
         _guess_memo.clear()          # BFA #7288: the tree / shape guesses live for one drag
+        from . import flat_ui          # BFA #7394 - the flat reading lives for one drag too (a repainted picture is read again)
+        flat_ui._batches.clear()
 
 
 # --------------------------------------------------------------------------------------------- finding the target
@@ -829,6 +840,11 @@ def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, m
         sockets = find_sockets(scene, defn["plug"])
     if finder == "limb" and picked is None:
         picked = pick_target(depsgraph, Vector(origin), Vector(direction).normalized(), allowed)
+    if finder == "limb":          # BFA #7394 - a flat cutout under the cursor is read as what is visible (flat_ui.py): a flat state or a refusal, never the 3D guesses; None for 3D targets
+        from . import flat_ui
+        st = flat_ui.state(depsgraph, scene, defn, variant, origin, direction, picked[0], sockets, allowed=allowed, flip=flip)
+        if st is not None:
+            return st
     kw = dict(max_radius=max_radius, target=target, sockets=sockets, finder=finder, allowed=allowed, picked=picked)
     if finder != "limb":
         return _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, flip=flip, **kw)
@@ -1032,10 +1048,24 @@ def side_of(state, obj, fs=None):
     if fs is not None and fs.get("side") == "C":
         return "C"
     i = state.get("socket_index")
-    if i is not None and state["sockets"][i].get("side") in ("L", "R"):
+    lying = None
+    if state.get("flat") is not None:          # BFA #7394 - front and hind legs keep their names on a socket too (near and far come from depth, not from the socket)
+        from . import flat_chain
+        lying = flat_chain.side_of(state["flat"])
+        if not (lying or "").startswith(("Front.", "Hind.")):
+            lying = None
+    if lying is None and i is not None and state["sockets"][i].get("side") in ("L", "R"):
         return state["sockets"][i]["side"]
     root = state["tube"]["joints"][0][1]
-    if (state.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default"):
+    if state.get("flat") is not None:          # BFA #7394 - which side of its own body: a character away from the world origin had two left arms (Arm.L and Arm.L.001)
+        from . import flat_chain
+        side = flat_chain.side_of(state["flat"])
+        if side:
+            rig = bpy.data.objects.get(state["flat"].get("rig") or "")
+            if side.startswith(("Front.", "Hind.")) and rig is not None and "Leg." + side in rig.data.collections_all:
+                side = side[:-1] + ("R" if side[-1] == "L" else "L")          # BFA #7394 - both drawn on one side of the torso: the free name of the pair
+            return side
+    if (state.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default", "flat"):          # BFA #7394 - flat
         return "R" if root.x < 0 else "L"           # BFA #7288: a guess that is not on one body's frame: the character convention in world space (L is +X)
     if obj is None:          # a part built on a socket with no mesh under it and no side on the socket (the wrist socket): the socket armature's own frame
         i = state.get("socket_index")
@@ -1092,6 +1122,9 @@ def build_from_state(context, state, defn, opts=None):
     if not skin or multi_skin:
         body = None                       # bones only: nothing of the target is touched (multi_skin: the meshes are bound below)
     rec = defn["recipes"].get(variant)
+    if (state.get("flat") or {}).get("front") and state["flat"].get("spine"):          # BFA #7394 - a body on all fours: the front sockets take legs
+        from . import flat_ui
+        rec = flat_ui.lying_recipe(rec if rec is not None else build_part.load_recipe(variant))
     fs = limb.finder_spec(variant, (defn.get("finders") or {}).get(variant))
     i = state.get("socket_index")
     at = state.get("attach")
@@ -1115,7 +1148,7 @@ def build_from_state(context, state, defn, opts=None):
         edit_rig.update_from_editmode()
         edit_others = [o.name for o in context.objects_in_mode if o != edit_rig]          # multi-object Edit Mode is entered again with all of them
         bpy.ops.object.mode_set(mode='OBJECT')
-        if rig is not edit_rig:
+        if rig is not edit_rig and not (state.get("flat") or {}).get("own_rig"):          # BFA #7394 - another character than the edited armature's
             rig, bone = edit_rig, None
             attach_text = "armature %s (Edit Mode)" % edit_rig.name
     if rig is None and body is not None and _bound_to(body) and not opts.get("skin_foreign_ok"):       # never bind a bound mesh a second time (BFA #7288: unless the artist opted in)
@@ -1199,11 +1232,15 @@ def build_from_state(context, state, defn, opts=None):
     if opts.get("parent_objects"):
         parented, plan = attach.parent_objects(out, rep["deform_bones"], list(opts["parent_objects"]))
         rep["parented"] = plan
+    if opts.get("flat") is not None:          # BFA #7394 - flat pieces follow the bones of their segment (flat_attach.py)
+        from . import flat_attach
+        rep["flat_attach"] = flat_attach.attach(context, out, rep["deform_bones"], [p for _n, p, _s in t["joints"]], opts["flat"]["model"], replace=opts["flat"]["replace"])
     LAST_BUILT.clear()
     LAST_BUILT.update(dict(armature=rep["armature"], new_armature=rep["new_armature"], bones=rep["bones"], collection=rep["part_collection"],
                            mesh=body.name if body is not None else None, deform_bones=rep["deform_bones"], weights_before=weights_before,
                            new_objects=sorted(set(o.name for o in bpy.data.objects) - before), parent_before=parent_before, reparented=rep.get("reparented", []),
-                           parented=parented, guess=(state.get("guess") or {}).get("kind"), extra_meshes=extras))
+                           parented=parented, guess=(state.get("guess") or {}).get("kind"), extra_meshes=extras,
+                           flat_undo=(rep.get("flat_attach") or {}).get("undo", [])))          # BFA #7394 - what Remove Last Part gives back
     for o in context.view_layer.objects:
         o.select_set(False)
     out.select_set(True)
@@ -1213,7 +1250,8 @@ def build_from_state(context, state, defn, opts=None):
         bpy.ops.object.mode_set(mode='POSE')        # back to the mode the artist dropped in
     if edit_rig is not None:
         from . import entry
-        rep["starter_removed"] = entry.back_to_edit(context, edit_rig, rep["bones"], first_build=True, others=edit_others)          # BFA #7382: Edit Mode again, new bones selected, an untouched starter bone gone
+        here = rep["armature"] == edit_rig.name          # BFA #7394 - built into another character's armature: nothing to select here, the starter bone stays
+        rep["starter_removed"] = entry.back_to_edit(context, edit_rig, rep["bones"] if here else [], first_build=here, others=edit_others)          # BFA #7382: Edit Mode again, new bones selected, an untouched starter bone gone
     return rep
 
 
@@ -1271,6 +1309,9 @@ def remove_last_built():
         return "nothing to remove"
     for rec_ in reversed(L.get("parented", [])):          # BFA #7288: the pieces get their old parents (and places) back first
         attach.restore_parent(rec_)
+    if L.get("flat_undo"):          # BFA #7394 - flat pieces: old parents, data, groups and modifiers
+        from . import flat_attach
+        flat_attach.restore(L["flat_undo"])
     rig = bpy.data.objects.get(L["armature"])
     for ex in L.get("extra_meshes", []):          # BFA #7288: every mesh of a group that was skinned to the part gets its modifier, groups and parent back
         o = bpy.data.objects.get(ex["name"])
@@ -1394,6 +1435,8 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         print("BFA_RIG drop invoked: event type=%s value=%s context.asset=%s library=%s/%s id=%s -> %s%s" % (
             event.type, event.value, has_asset, self.asset_library_type, self.asset_library_identifier, self.relative_asset_identifier,
             "build on release" if self.release_mode else "build on click", " (targets: selected meshes %s)" % sorted(self.allowed) if self.allowed else ""))
+        from . import flat          # BFA #7394 - a new drag reads the pictures again
+        flat.clear()
         self.state = {"kind": "outside", "sockets": self.sockets, "target": None}
         self.last_xy, self.dirty, self.last_cost, self.last_end = None, False, 0.0, 0.0
         self.measuring = None          # name of a mesh whose proxy is about to be built (shown as "measuring <name>..." for one timer tick)
@@ -1479,6 +1522,9 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             t = st["tube"]
             if st.get("socket_index") is not None:
                 where = "socket %s" % st["sockets"][st["socket_index"]]["label"]
+            elif st.get("flat") is not None:          # BFA #7394
+                from . import flat_ui
+                where = flat_ui.status_text(st, "flat")
             elif (st.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default"):
                 where = "%s, %.0f cm: %s. Release to adjust" % (st["guess"]["kind"], t["length"] * 100, st["guess"]["text"])      # BFA #7288
             elif st.get("attach"):
@@ -1555,6 +1601,10 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
 
     def confirm(self, context):
         st = self.state
+        if st.get("flat_refused"):          # BFA #7394 - refuse, do not guess: no default shape on a flat character
+            self.report({'WARNING'}, "Nothing built: %s" % st["flat_refused"])
+            print("BFA_RIG flat refused: %s" % st["flat_refused"])
+            return self.cancel_drop(context)
         if st.get("kind") != "ok":
             st = self.default_for_empty(context, st)           # BFA #7288: nothing found: the adjust mode opens with the part's default shape at the drop point
             if st is None:

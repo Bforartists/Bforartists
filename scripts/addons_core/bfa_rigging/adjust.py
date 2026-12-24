@@ -35,6 +35,7 @@ OFFER_SECONDS = 6.0
 LINK_DISTANCE = 0.002 # anchors of two parts closer than this (m) at the start are one point (a shared socket)
 HANDLE_PX = 9         # handle radius on screen
 PICK_PX = 16          # a mouse this close (px) to a handle picks it
+TAP_PX = 3            # BFA #7394 - a press and release within this distance is a click, not a drag
 GROUP_SKIN_MAX = 4      # a group of at most this many meshes (the alien arm: two) may be skinned; more is a pile of pieces: parenting only
 MOVED_EPS = 0.0005    # an anchor that differs from the stored one by more than this (m) counts as changed
 
@@ -159,6 +160,8 @@ def part_from_rig(rig, coll):
     if coll.get("bfa_rigging_builder") == "armature" and "bfa_rigging_fit" in coll:
         fit = json.loads(coll["bfa_rigging_fit"])
         part["rest"], part["hint"], part["armature_builder"] = fit["rest"], fit["hint"], True
+    if "bfa_rigging_flat_plane" in coll:          # BFA #7394 - built flat: handles keep moving on that plane
+        part["flat_plane"] = list(coll["bfa_rigging_flat_plane"])
     part["view_state"] = _view_state_from(part)
     return part
 
@@ -285,11 +288,14 @@ def _menus_tick():
 
 def snapshot():
     """the state a handle move or a flip or a piece toggle changes: every anchor, the moved sets, the taken objects"""
-    return dict(pos=[{k: v.copy() for k, v in p["pos"].items()} for p in ADJ["parts"]], moved=[set(p["moved"]) for p in ADJ["parts"]], objs=dict(ADJ.get("objs", {})),
+    from . import flat_ui          # BFA #7394 - and the pieces of a flat limb
+    return dict(flat_model=flat_ui.snapshot(), pos=[{k: v.copy() for k, v in p["pos"].items()} for p in ADJ["parts"]], moved=[set(p["moved"]) for p in ADJ["parts"]], objs=dict(ADJ.get("objs", {})),
                 flip=[bool(p.get("flip_bend")) for p in ADJ["parts"]])
 
 
 def restore(snap):
+    from . import flat_ui          # BFA #7394
+    flat_ui.restore(snap.get("flat_model"))
     for p, pos, mv in zip(ADJ["parts"], snap["pos"], snap["moved"]):
         p["pos"] = {k: v.copy() for k, v in pos.items()}
         p["moved"] = set(mv)
@@ -336,6 +342,8 @@ def check_alive():
     # a Ctrl+Z inside Adjust Armature Asset right after a drop undoes the build of the part; the rig stays (other parts) but the part's collection is gone
     if rig is not None and any(p.get("coll") and p["coll"] not in rig.data.collections_all for p in ADJ.get("parts", [])):
         gone.append("bone collection of the asset")
+    if ADJ.get("flat_model") is not None:          # BFA #7394 - a flat limb names its pieces in the model, not in objs: a new file left the old character's areas on screen
+        gone += [n for n in {p.obj for p in ADJ["flat_model"]["F"].pieces} if n not in bpy.data.objects]
     if (ADJ.get("rig") and rig is None) or gone:
         print("BFA_RIG adjust ended: its objects are gone (undo or load)")
         end_session(quiet=True)
@@ -386,6 +394,9 @@ def is_rigged(obj):
 
 def begin_drop(context, state, defn):
     """The release found something that needs the artist's eye (not confident, several objects, or nothing found): nothing is built yet, the anchors appear."""
+    if state.get("flat") is not None:          # BFA #7394 - a flat character: the adjust mode shows the pieces (flat_ui.py)
+        from . import flat_ui
+        return flat_ui.begin(context, state, defn)
     part = part_from_state(state, defn)
     t = state["tube"]
     objs = [bpy.data.objects[n] for n in (state.get("targets") or []) if n in bpy.data.objects and bpy.data.objects[n].type == 'MESH']
@@ -507,10 +518,23 @@ def closest_on_line(o, d, a, u):
     return a + u * s
 
 
+def _flat_plane(part):
+    """BFA #7394 - the normal of a flat part's plane (new or built), else None"""
+    if ADJ.get("flat_model") is not None:
+        return Vector(ADJ["flat_model"]["F"].n)
+    return Vector(part["flat_plane"]) if part.get("flat_plane") else None
+
+
 def drag_position(context, region, rv3d, mouse, pi, name, alt=False, shift=False, start=None):
     part = ADJ["parts"][pi]
     cur = part["pos"][name]
     free = view3d_utils.region_2d_to_location_3d(region, rv3d, mouse, cur)
+    plane = _flat_plane(part)          # BFA #7394 - a flat part is placed on its plane: no depth to guess, nothing to snap to
+    if plane is not None:
+        o, d = drop.RegionView(region, rv3d).ray_at(mouse)
+        if abs(d.dot(plane)) > 1e-3:
+            free = o + d * ((cur - o).dot(plane) / d.dot(plane))
+            return free
     if shift:
         names = part["joint_names"]
         k = names.index(name) if name in names else -1
@@ -562,6 +586,7 @@ class BFA_RIG_GT_anchor(bpy.types.Gizmo):
         ADJ["drag"] = dict(idx=self.idx, history_len=len(ADJ["undo"]), start=ADJ["parts"][pi]["pos"][n].copy(), before={(q, m): ADJ["parts"][q]["pos"][m].copy() for (q, m) in ADJ["flat"]},
                            moved_before={i: set(p["moved"]) for i, p in enumerate(ADJ["parts"])})
         ADJ["hot"] = self.idx
+        ADJ["drag"].update(mouse=(event.mouse_region_x, event.mouse_region_y), shift=event.shift, tap=True)          # BFA #7394
         return {'RUNNING_MODAL'}
 
     def modal(self, context, event, tweak):
@@ -570,6 +595,10 @@ class BFA_RIG_GT_anchor(bpy.types.Gizmo):
         pi, n = ADJ["flat"][self.idx]
         region, rv3d = context.region, context.region_data
         mouse = (event.mouse_region_x, event.mouse_region_y)
+        if ADJ.get("flat_model") is not None and ADJ["drag"]["tap"]:          # BFA #7394 - flat: nothing moves until the mouse does (a click moved the joint to the mouse)
+            if (Vector(mouse) - Vector(ADJ["drag"]["mouse"])).length <= TAP_PX * ui_scale():
+                return {'RUNNING_MODAL'}
+            ADJ["drag"]["tap"] = False
         free = event.alt or event.ctrl            # Ctrl (or Alt, where the system lets it through) moves freely; Shift moves along the limb
         pos = drag_position(context, region, rv3d, mouse, pi, n, alt=free, shift=event.shift, start=ADJ["drag"]["start"])
         move_anchor(pi, n, pos)
@@ -590,6 +619,10 @@ class BFA_RIG_GT_anchor(bpy.types.Gizmo):
                 ADJ["parts"][i]["moved"] = s
             for p in ADJ["parts"]:
                 sync_part(p)
+        if d is not None and d["tap"] and not cancel and ADJ.get("flat_model") is not None:
+            # BFA #7394 - a click on a handle is a click on the piece under it (a hand can be covered by its two handles)
+            from . import flat_ui
+            flat_ui.click(context, *drop.RegionView(context.region, context.region_data).ray_at(d["mouse"]), shift=d["shift"])
         ADJ["hot"] = None
         if context.area:
             context.area.tag_redraw()
@@ -688,6 +721,9 @@ def _draw_view():
     for n, taken in ADJ["objs"].items():
         if taken:
             drop._draw_target(n)
+    if ADJ.get("flat_model") is not None:          # BFA #7394 - the limb's pieces as area fills, the rest of the character dim
+        from . import flat_ui
+        flat_ui.draw_adjust()
     for part in ADJ["parts"]:
         g = drop.preview_geometry(part["view_state"], (right, up))
         drop._draw_polylines(g["polylines"])
@@ -700,6 +736,7 @@ def _draw_view():
     gpu.state.blend_set('ALPHA')
     gpu.state.depth_test_set('NONE')
     hot = ADJ.get("hot")
+    asked = _asked()
     for i, (pi, n) in enumerate(ADJ["flat"]):
         part = ADJ["parts"][pi]
         c = part["pos"][n]
@@ -708,7 +745,7 @@ def _draw_view():
         fan = [c] + _circle_pts(c, right, up, r, 20)
         b = batch_for_shader(shader, 'TRI_FAN', {"pos": [tuple(v) for v in fan]})
         shader.bind()
-        shader.uniform_float("color", (col[0], col[1], col[2], 0.55))
+        shader.uniform_float("color", (col[0], col[1], col[2], 0.0 if n in asked else 0.55))          # BFA #7394 - a joint still asked for is an empty ring
         b.draw(shader)
         ring = _circle_pts(c, right, up, r * (1.5 if hot == i else 1.0), 24)
         b2 = batch_for_shader(sh_l, 'LINE_STRIP', {"pos": [tuple(v) for v in ring]})
@@ -718,6 +755,28 @@ def _draw_view():
         sh_l.uniform_float("color", COL_HOT if hot == i else col)
         b2.draw(sh_l)
     gpu.state.blend_set('NONE')
+
+
+def _asked():
+    """BFA #7394 - names of the joints of a flat limb the artist is still asked for: they must not look like a proposal"""
+    if ADJ.get("flat_model") is None:
+        return ()
+    from . import flat_ui
+    return [ADJ["flat_model"]["names"][k] for k in flat_ui.pending()]
+
+
+def _side_labels(region, rv3d):
+    """BFA #7394 - a flat limb that runs up and down: the names stand beside the handles, away from the bend arrow (above and below they ran into each other and the limb).
+    -> 1 right, -1 left, None (a limb that runs across: above and below as before)"""
+    if ADJ.get("flat_model") is None or len(ADJ["parts"]) != 1:
+        return None
+    part = ADJ["parts"][0]
+    P = [view3d_utils.location_3d_to_region_2d(region, rv3d, part["pos"][n]) for n in part["joint_names"]]
+    if None in P or abs(P[0].x - P[-1].x) > 1.5 * abs(P[0].y - P[-1].y):
+        return None
+    arrow = bend_arrow(part)
+    tip = view3d_utils.location_3d_to_region_2d(region, rv3d, arrow[0][1]) if arrow else None
+    return -1 if tip is not None and tip.x > P[1].x else 1
 
 
 def _draw_pixels():
@@ -736,6 +795,7 @@ def _draw_pixels():
     flat = ADJ["flat"]
     hot = ADJ.get("hot")
     hot_part = flat[hot][0] if hot is not None and hot < len(flat) else None
+    asked, side = _asked(), _side_labels(region, rv3d)          # BFA #7394
     for i, (pi, n) in enumerate(flat):
         part = ADJ["parts"][pi]
         # BFA #7288: up to 8 handles every name is drawn; with more, only the names of the hovered handle's part and of the handles the artist moved (26 names overlapped)
@@ -744,8 +804,11 @@ def _draw_pixels():
         p = view3d_utils.location_3d_to_region_2d(region, rv3d, part["pos"][n])
         if p is None:
             continue
-        txt = friendly(n) + (" *" if n in part["moved"] else "")
+        txt = friendly(n) + (" *" if n in part["moved"] else "") + (" ?" if n in asked else "")
         dy = (22 if i % 2 == 0 else -26) * ui          # the names of neighbouring handles alternate above and below so they do not run into each other
+        if side is not None:          # BFA #7394
+            p.x += 14 * ui + (HANDLE_PX + 7) * ui if side > 0 else 14 * ui - (HANDLE_PX + 7) * ui - blf.dimensions(font, txt)[0]
+            dy = -5 * ui
         blf.color(font, 0.0, 0.0, 0.0, 0.8)
         blf.position(font, p.x - 14 * ui + 1, p.y + dy - 1, 0)
         blf.draw(font, txt)
@@ -835,9 +898,29 @@ def apply_session(context):
         skin_info = ADJ.get("skin_info") or {}
         skin = bool(wm.bfa_rig_adj_skin and skin_info.get("offered", False))
         opts = dict(skin=skin, skin_foreign_ok=bool(skin and skin_info.get("warning")), parent_objects=objs, moved=sorted(part["moved"]), flip_bend=bool(part.get("flip_bend")))
+        flat_m = ADJ.get("flat_model")          # BFA #7394
+        if flat_m is not None:
+            from . import flat_ui
+            if flat_ui.blocked():
+                raise RuntimeError(flat_ui.blocked())
+            st["tube"]["obj"], st["tube"]["objs"] = None, []
+            opts.update(skin=False, parent_objects=[], flat=dict(model=flat_m, replace=ADJ.get("replace_parents", True)) if wm.bfa_rig_adj_parent else None)
         rep = drop.build_from_state(context, st, defn, opts=opts)
+        if flat_m is not None:
+            rig_ = bpy.data.objects[rep["armature"]]
+            coll_ = rig_.data.collections_all.get(rep["part_collection"])
+            if coll_ is not None:
+                coll_["bfa_rigging_flat_plane"] = [float(x) for x in flat_m["F"].n]
         text = "Built %s: %d bones%s%s" % (rep["part_collection"], len(rep["bones"]), ", skinned" if (rep.get("bind") or rep.get("bind_extra")) else ", bones only",
                                          (", %d objects parented in %d sub-trees" % (len(rep["parented"]["assigned"]), len(rep["parented"]["units"]))) if rep.get("parented") else "")
+        if rep.get("flat_attach") is not None:          # BFA #7394 - "bones only" alone would hide that the pieces were attached
+            fa = rep["flat_attach"]
+            text = "Built %s: %d bones, %d pieces attached%s" % (rep["part_collection"], len(rep["bones"]), len(fa["pieces"]),
+                                                                (", %d kept their parent and do not follow" % len(fa["kept"])) if fa["kept"] else "")
+            # BFA #7394 - without a spine nothing ties the limbs to one another: said once, after the first limb
+            kinds = [c.get("bfa_rig_kind") for c in rig_.data.collections_all if "bfa_rig_kind" in c]
+            if len(kinds) == 1 and kinds[0] != "spine":
+                text += ". Drop a Spine to tie the limbs to the body"
         ADJ["last_report"] = rep
         return text
     rig = bpy.data.objects[ADJ["rig"]]

@@ -1,0 +1,439 @@
+--- bfa_rigging/adjust.py
++++ bfa_rigging/adjust.py
+@@ -35,6 +35,7 @@
+ LINK_DISTANCE = 0.002 # anchors of two parts closer than this (m) at the start are one point (a shared socket)
+ HANDLE_PX = 9         # handle radius on screen
+ PICK_PX = 16          # a mouse this close (px) to a handle picks it
++TAP_PX = 3            # BFA #7394 - a press and release within this distance is a click, not a drag
+ GROUP_SKIN_MAX = 4      # a group of at most this many meshes (the alien arm: two) may be skinned; more is a pile of pieces: parenting only
+ MOVED_EPS = 0.0005    # an anchor that differs from the stored one by more than this (m) counts as changed
+ 
+@@ -341,6 +342,8 @@
+     # a Ctrl+Z inside Adjust Armature Asset right after a drop undoes the build of the part; the rig stays (other parts) but the part's collection is gone
+     if rig is not None and any(p.get("coll") and p["coll"] not in rig.data.collections_all for p in ADJ.get("parts", [])):
+         gone.append("bone collection of the asset")
++    if ADJ.get("flat_model") is not None:          # BFA #7394 - a flat limb names its pieces in the model, not in objs: a new file left the old character's areas on screen
++        gone += [n for n in {p.obj for p in ADJ["flat_model"]["F"].pieces} if n not in bpy.data.objects]
+     if (ADJ.get("rig") and rig is None) or gone:
+         print("BFA_RIG adjust ended: its objects are gone (undo or load)")
+         end_session(quiet=True)
+@@ -583,6 +586,7 @@
+         ADJ["drag"] = dict(idx=self.idx, history_len=len(ADJ["undo"]), start=ADJ["parts"][pi]["pos"][n].copy(), before={(q, m): ADJ["parts"][q]["pos"][m].copy() for (q, m) in ADJ["flat"]},
+                            moved_before={i: set(p["moved"]) for i, p in enumerate(ADJ["parts"])})
+         ADJ["hot"] = self.idx
++        ADJ["drag"].update(mouse=(event.mouse_region_x, event.mouse_region_y), shift=event.shift, tap=True)          # BFA #7394
+         return {'RUNNING_MODAL'}
+ 
+     def modal(self, context, event, tweak):
+@@ -591,6 +595,10 @@
+         pi, n = ADJ["flat"][self.idx]
+         region, rv3d = context.region, context.region_data
+         mouse = (event.mouse_region_x, event.mouse_region_y)
++        if ADJ.get("flat_model") is not None and ADJ["drag"]["tap"]:          # BFA #7394 - flat: nothing moves until the mouse does (a click moved the joint to the mouse)
++            if (Vector(mouse) - Vector(ADJ["drag"]["mouse"])).length <= TAP_PX * ui_scale():
++                return {'RUNNING_MODAL'}
++            ADJ["drag"]["tap"] = False
+         free = event.alt or event.ctrl            # Ctrl (or Alt, where the system lets it through) moves freely; Shift moves along the limb
+         pos = drag_position(context, region, rv3d, mouse, pi, n, alt=free, shift=event.shift, start=ADJ["drag"]["start"])
+         move_anchor(pi, n, pos)
+@@ -611,6 +619,10 @@
+                 ADJ["parts"][i]["moved"] = s
+             for p in ADJ["parts"]:
+                 sync_part(p)
++        if d is not None and d["tap"] and not cancel and ADJ.get("flat_model") is not None:
++            # BFA #7394 - a click on a handle is a click on the piece under it (a hand can be covered by its two handles)
++            from . import flat_ui
++            flat_ui.click(context, *drop.RegionView(context.region, context.region_data).ray_at(d["mouse"]), shift=d["shift"])
+         ADJ["hot"] = None
+         if context.area:
+             context.area.tag_redraw()
+@@ -724,6 +736,7 @@
+     gpu.state.blend_set('ALPHA')
+     gpu.state.depth_test_set('NONE')
+     hot = ADJ.get("hot")
++    asked = _asked()
+     for i, (pi, n) in enumerate(ADJ["flat"]):
+         part = ADJ["parts"][pi]
+         c = part["pos"][n]
+@@ -732,7 +745,7 @@
+         fan = [c] + _circle_pts(c, right, up, r, 20)
+         b = batch_for_shader(shader, 'TRI_FAN', {"pos": [tuple(v) for v in fan]})
+         shader.bind()
+-        shader.uniform_float("color", (col[0], col[1], col[2], 0.55))
++        shader.uniform_float("color", (col[0], col[1], col[2], 0.0 if n in asked else 0.55))          # BFA #7394 - a joint still asked for is an empty ring
+         b.draw(shader)
+         ring = _circle_pts(c, right, up, r * (1.5 if hot == i else 1.0), 24)
+         b2 = batch_for_shader(sh_l, 'LINE_STRIP', {"pos": [tuple(v) for v in ring]})
+@@ -742,6 +755,28 @@
+         sh_l.uniform_float("color", COL_HOT if hot == i else col)
+         b2.draw(sh_l)
+     gpu.state.blend_set('NONE')
++
++
++def _asked():
++    """BFA #7394 - names of the joints of a flat limb the artist is still asked for: they must not look like a proposal"""
++    if ADJ.get("flat_model") is None:
++        return ()
++    from . import flat_ui
++    return [ADJ["flat_model"]["names"][k] for k in flat_ui.pending()]
++
++
++def _side_labels(region, rv3d):
++    """BFA #7394 - a flat limb that runs up and down: the names stand beside the handles, away from the bend arrow (above and below they ran into each other and the limb).
++    -> 1 right, -1 left, None (a limb that runs across: above and below as before)"""
++    if ADJ.get("flat_model") is None or len(ADJ["parts"]) != 1:
++        return None
++    part = ADJ["parts"][0]
++    P = [view3d_utils.location_3d_to_region_2d(region, rv3d, part["pos"][n]) for n in part["joint_names"]]
++    if None in P or abs(P[0].x - P[-1].x) > 1.5 * abs(P[0].y - P[-1].y):
++        return None
++    arrow = bend_arrow(part)
++    tip = view3d_utils.location_3d_to_region_2d(region, rv3d, arrow[0][1]) if arrow else None
++    return -1 if tip is not None and tip.x > P[1].x else 1
+ 
+ 
+ def _draw_pixels():
+@@ -760,6 +795,7 @@
+     flat = ADJ["flat"]
+     hot = ADJ.get("hot")
+     hot_part = flat[hot][0] if hot is not None and hot < len(flat) else None
++    asked, side = _asked(), _side_labels(region, rv3d)          # BFA #7394
+     for i, (pi, n) in enumerate(flat):
+         part = ADJ["parts"][pi]
+         # BFA #7288: up to 8 handles every name is drawn; with more, only the names of the hovered handle's part and of the handles the artist moved (26 names overlapped)
+@@ -768,8 +804,11 @@
+         p = view3d_utils.location_3d_to_region_2d(region, rv3d, part["pos"][n])
+         if p is None:
+             continue
+-        txt = friendly(n) + (" *" if n in part["moved"] else "")
++        txt = friendly(n) + (" *" if n in part["moved"] else "") + (" ?" if n in asked else "")
+         dy = (22 if i % 2 == 0 else -26) * ui          # the names of neighbouring handles alternate above and below so they do not run into each other
++        if side is not None:          # BFA #7394
++            p.x += 14 * ui + (HANDLE_PX + 7) * ui if side > 0 else 14 * ui - (HANDLE_PX + 7) * ui - blf.dimensions(font, txt)[0]
++            dy = -5 * ui
+         blf.color(font, 0.0, 0.0, 0.0, 0.8)
+         blf.position(font, p.x - 14 * ui + 1, p.y + dy - 1, 0)
+         blf.draw(font, txt)
+--- bfa_rigging/drop.py
++++ bfa_rigging/drop.py
+@@ -1051,6 +1051,11 @@
+     if i is not None and state["sockets"][i].get("side") in ("L", "R"):
+         return state["sockets"][i]["side"]
+     root = state["tube"]["joints"][0][1]
++    if state.get("flat") is not None:          # BFA #7394 - which side of its own body: a character away from the world origin had two left arms (Arm.L and Arm.L.001)
++        from . import flat_chain
++        side = flat_chain.side_of(state["flat"])
++        if side:
++            return side
+     if (state.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default", "flat"):          # BFA #7394 - flat
+         return "R" if root.x < 0 else "L"           # BFA #7288: a guess that is not on one body's frame: the character convention in world space (L is +X)
+     if obj is None:          # a part built on a socket with no mesh under it and no side on the socket (the wrist socket): the socket armature's own frame
+--- bfa_rigging/flat.py
++++ bfa_rigging/flat.py
+@@ -27,6 +27,7 @@
+ FLAT_REL = 0.005           # flat: thinner than this share of the length (or 2 mm)
+ PARALLEL = 0.985           # a piece belongs to the plane when its normal is within about 10 degrees of the plane's
+ PARTS_MAX = 120            # a mesh with more loose parts than this is not a cutout
++REGION = 6.0               # a piece longer than this many times the middle-sized one is a background: it does not set the grid, and only its part behind the others is read
+ BIG_VERTS = 20000          # a mesh larger than this with a box that is not thin is not read at all (3D scenes stay cheap)
+ 
+ _mask_cache = {}           # image name -> (size, bool array)
+@@ -284,8 +285,14 @@
+         sides = sorted(max(float(np.ptp(P[t] @ self.u)), float(np.ptp(P[t] @ self.v))) for _p, P, t, _uv, _i in raw) or [1.0]
+         every = [P[np.unique(t)] for _p, P, t, _uv, _i in raw]
+         size = 1.0
++        self.region = None          # BFA #7394 - a large picture behind the character made the cells coarse (22 mm with a 20 m backdrop) and the reading wrong
+         if every:
+-            all_ = np.concatenate(every)
++            small = [q for q in every if max(float(np.ptp(q @ self.u)), float(np.ptp(q @ self.v))) <= REGION * sides[len(sides) // 2]]
++            all_ = np.concatenate(small)
++            if len(small) < len(every):
++                q = self.uv2(all_)
++                pad = 0.1 * float(np.ptp(q, axis=0).max())
++                self.region = (q.min(axis=0) - pad, q.max(axis=0) + pad)
+             size = max(float(np.ptp(all_ @ self.u)), float(np.ptp(all_ @ self.v)))
+         self.cell = max(min(CELL_MIN, sides[len(sides) // 2] / CELLS_TYPICAL), size / CELLS_MAX, 1e-6)
+         self.pieces = []
+@@ -312,8 +319,10 @@
+         c = self.cell
+         Q = self.uv2(P)
+         used = Q[np.unique(tri)]
+-        lo = np.floor(used.min(axis=0) / c).astype(int)
+-        hi = np.ceil(used.max(axis=0) / c).astype(int)
++        lo, hi = used.min(axis=0), used.max(axis=0)
++        if self.region is not None:
++            lo, hi = np.minimum(np.maximum(lo, self.region[0]), self.region[1]), np.maximum(np.minimum(hi, self.region[1]), self.region[0])
++        lo, hi = np.floor(lo / c).astype(int), np.ceil(hi / c).astype(int)
+         xs = (np.arange(lo[0], hi[0] + 1) + 0.5) * c
+         ys = (np.arange(lo[1], hi[1] + 1) + 0.5) * c
+         mask = np.zeros((len(ys), len(xs)), bool)
+--- bfa_rigging/flat_attach.py
++++ bfa_rigging/flat_attach.py
+@@ -34,11 +34,32 @@
+     return piece.part is not None or len(segs) > 1
+ 
+ 
++def holding(ob):
++    """BFA #7394 - the Child Of constraints that carry an object: a second parent. Kept next to a bone parent they would count twice (the piece jumps when the target has moved)"""
++    return [c for c in ob.constraints if c.type == 'CHILD_OF' and c.target is not None and not c.mute and c.influence > 0.0]
++
++
++def unusable(model):
++    """BFA #7394 - why the limb's pieces cannot be attached (said at the drop, not as an error at Build), or None"""
++    dg = bpy.context.evaluated_depsgraph_get()
++    for piece, _segs in pieces_of(model):
++        ob = bpy.data.objects.get(piece.obj)
++        if ob is None:
++            continue
++        if ob.library is not None and ob.override_library is None:
++            return "%s is linked from another file: make a library override first" % ob.name
++        if piece.part is not None and len(ob.evaluated_get(dg).data.vertices) != len(ob.data.vertices):
++            return "a modifier adds geometry to %s: apply it first" % ob.name
++    return None
++
++
+ def questions(model, rig_name=None):
+     """[(object, its parent)] of the pieces whose parent would be replaced"""
+     out = []
+     for piece, segs in pieces_of(model):
+         ob = bpy.data.objects.get(piece.obj)
++        if ob is not None and not weighted(piece, segs) and ob.parent is None and holding(ob):
++            out.append((ob.name, holding(ob)[0].target.name))
+         if ob is not None and not weighted(piece, segs) and ob.parent is not None and ob.parent.name != rig_name:
+             out.append((ob.name, ob.parent.name))
+     return out
+@@ -57,8 +78,7 @@
+     return out
+ 
+ 
+-def parent_keep(obj, rig, bone):
+-    mw = obj.matrix_world.copy()
++def parent_keep(obj, rig, bone, mw):
+     obj.parent = rig
+     obj.parent_type = 'BONE'
+     obj.parent_bone = bone
+@@ -157,18 +177,23 @@
+         if ob is None:
+             continue
+         rec = dict(name=name, parent=ob.parent.name if ob.parent else None, type=ob.parent_type, bone=ob.parent_bone, verts=list(ob.parent_vertices),
+-                   inverse=ob.matrix_parent_inverse.copy(), data=None, groups=[], modifier=None, was_parented=False)
++                   inverse=ob.matrix_parent_inverse.copy(), data=None, groups=[], modifier=None, was_parented=False, muted=[], fake=False)
+         piece, segs = items[0]
+         if not weighted(piece, segs):
+-            if ob.parent is not None and ob.parent != rig and not replace:
++            if ((ob.parent is not None and ob.parent != rig) or holding(ob)) and not replace:
+                 rep["kept"].append(piece.id)
+                 continue
+-            parent_keep(ob, rig, bones[segs[0]])
++            mw = ob.matrix_world.copy()
++            for c in holding(ob):
++                c.mute = True
++                rec["muted"].append(c.name)
++            parent_keep(ob, rig, bones[segs[0]], mw)
+             rec["was_parented"] = True
+             rep["pieces"][piece.id] = ("bone parent", [bones[segs[0]]])
+         else:
+             bend = [p.part for p, s in items if len(s) > 1]
+             if bend and (ob.data.users > 1 or len(part_vertices(ob.data, bend[0])) < 100):
++                rec["fake"] = ob.data.use_fake_user
+                 rec["data"] = ob.data.name          # the drawing is cut on a copy: the original data is kept (shared data stays untouched too)
+                 ob.data.use_fake_user = True
+                 ob.data = ob.data.copy()
+@@ -223,9 +248,12 @@
+         if rec["data"] and rec["data"] in bpy.data.meshes:
+             cut = ob.data
+             ob.data = bpy.data.meshes[rec["data"]]
+-            ob.data.use_fake_user = False
++            ob.data.use_fake_user = rec["fake"]
+             if cut.users == 0:
+                 bpy.data.meshes.remove(cut)
++        for n in rec["muted"]:
++            if n in ob.constraints:
++                ob.constraints[n].mute = False
+         if rec["was_parented"]:
+             ob.parent = bpy.data.objects.get(rec["parent"]) if rec["parent"] else None
+             ob.parent_type = rec["type"]
+--- bfa_rigging/flat_chain.py
++++ bfa_rigging/flat_chain.py
+@@ -20,8 +20,11 @@
+ import numpy as np
+ 
+ BODY_WIDTH = 1.7           # a piece this many times wider than the middle-sized piece is the body
++BODY_AREA = 0.15           # ... and at least this share of the largest piece's area
++SMALL = 0.015              # pieces under this share of the largest one's area (eyes, fingers, buttons) do not count for the middle size
+ REACH = 1.2                # an overlap is at a piece's end when it reaches within this x the end radius of the outermost point
+ END_RATIO = 2.0            # the two ends of a joint have about the same radius (a glove is wider than the wrist)
++END_RATIO_TIP = 3.5        # ... a short piece drawn over the end of a longer, thinner one may be wider still (a big shoe on a thin leg)
+ GAP = 1.0                  # pieces drawn a little short of each other still join: a gap up to this x the end radius
+ FOLD = 140.0               # degrees: the most a chain may turn at a joint
+ COVER = 0.6                # an accessory (sleeve, cuff, glove, shoe) lies with this share of its area on the piece it covers
+@@ -41,15 +44,33 @@
+ 
+ 
+ # --------------------------------------------------------------------------------------------- body, accessories
++def backdrops(F):
++    """BFA #7394 - ids of the pieces that fill most of the picture (a background behind the character): never the body, never a link between pieces"""
++    if "back" not in F.cache:
++        box = F.union(F.pieces).mask.size * F.cell ** 2 if len(F.pieces) > 1 else 0.0
++        F.cache["back"] = {p.id for p in F.pieces if F.shape(p)["area"] > 0.5 * box} if len(F.pieces) >= 4 else set()
++    return F.cache["back"]
++
++
++def largest_area(F):
++    if "big" not in F.cache:
++        F.cache["big"] = max((F.shape(p)["area"] for p in F.pieces if p.id not in backdrops(F)), default=0.0)
++    return F.cache["big"]
++
++
+ def median_half(F):
+     if "med" not in F.cache:
+-        F.cache["med"] = float(np.median([F.shape(p)["half"] for p in F.pieces]))
++        # BFA #7394 - without the small details: a face with eyes and brows made the middle-sized piece so small that a thigh was taken for the body
++        least = SMALL * largest_area(F)
++        F.cache["med"] = float(np.median([F.shape(p)["half"] for p in F.pieces if F.shape(p)["area"] >= least]))
+     return F.cache["med"]
+ 
+ 
+ def is_body(F, p):
+-    """the torso (or a head as wide): much wider than the middle-sized piece"""
+-    return len(F.pieces) >= 4 and F.shape(p)["half"] > BODY_WIDTH * median_half(F)
++    """the torso (or a head as wide): much wider than the middle-sized piece, and one of the large pieces (BFA #7394 - a big glove on a thin arm is wide too)"""
++    if len(F.pieces) < 4 or p.id in backdrops(F) or F.shape(p)["half"] <= BODY_WIDTH * median_half(F):
++        return False
++    return F.shape(p)["area"] >= BODY_AREA * largest_area(F)
+ 
+ 
+ def bodies(F):
+@@ -149,7 +170,9 @@
+             return None
+         mid = (E["tip"] + B["ends"][near]["tip"]) / 2
+     r2 = B["ends"][near]["r"]
+-    if max(r2, E["r"]) > END_RATIO * min(r2, E["r"]):
++    (s_len, s_r), (l_len, l_r) = sorted(((A["length"], E["r"]), (B["length"], r2)))
++    tip = n and s_len < 0.75 * l_len and s_r > l_r          # BFA #7394 - a hand or a foot, wider than its limb
++    if max(r2, E["r"]) > (END_RATIO_TIP if tip else END_RATIO) * min(r2, E["r"]):
+         return None
+     far = 1 - near
+     if _angle(E["c"] - A["ends"][1 - end]["c"], B["ends"][far]["c"] - mid) > FOLD:
+@@ -184,9 +207,25 @@
+     return arms[0][::-1] + [start] + arms[1]
+ 
+ 
++def is_plate(F, a, b, c):
++    """BFA #7394 - b is a round piece, much shorter than both its neighbours, that lies on the end of each of them (they nearly meet under it)"""
++    S = F.shape(b.main)
++    if S["length"] > 1.4 * 2 * S["half"] or S["length"] > 0.6 * min(F.shape(a.main)["length"], F.shape(c.main)["length"]):
++        return False
++    ends = [min(F.shape(x.main)["ends"], key=lambda e: _d(e["tip"], S["centre"])) for x in (a, c)]
++    return all(_d(e["tip"], S["centre"]) <= S["length"] / 2 for e in ends)
++
++
+ def window(F, chain, start, n_seg, leg):
+     """a chain longer than the limb (the near arm lying over the thigh, say) is cut to n_seg nodes around the one under the cursor: the lowest such run for a leg,
+     the highest for an arm"""
++    # BFA #7394 - a round plate over an elbow or a knee is no segment: it does not count for the length of the row (merge_to puts it with a neighbour)
++    plates = [nd for k, nd in enumerate(chain) if 0 < k < len(chain) - 1 and is_plate(F, chain[k - 1], nd, chain[k + 1])]
++    bare = [nd for nd in chain if nd not in plates]
++    if plates and start not in plates:
++        run = window(F, bare, start, n_seg, leg)
++        lo, hi = chain.index(run[0]), chain.index(run[-1])
++        return chain[lo:hi + 1]
+     if len(chain) <= n_seg:
+         return chain
+     i = chain.index(start)
+@@ -242,7 +281,12 @@
+     higher = 1.0 if a["c"][1] > b["c"][1] else -1.0
+     if leg:
+         return higher * 10.0
+-    return 2.0 * (body_at(F, node, end) - body_at(F, other_node, other_end)) + (1.0 if a["r"] > 1.1 * b["r"] else (-1.0 if b["r"] > 1.1 * a["r"] else 0.0)) + 0.5 * higher
++    at, other = body_at(F, node, end), body_at(F, other_node, other_end)
++    near = 0.0
++    if not at and not other and bodies(F):          # BFA #7394 - an arm that hangs beside the body without touching it: the root is the end nearer the body, whatever the radii say
++        d = [min(_d(e["c"], F.shape(q)["centre"]) for q in bodies(F)) for e in (a, b)]
++        near = 2.0 if d[0] < d[1] else -2.0
++    return near + 2.0 * (at - other) + (1.0 if a["r"] > 1.1 * b["r"] else (-1.0 if b["r"] > 1.1 * a["r"] else 0.0)) + 0.5 * higher
+ 
+ 
+ def orient(F, row, leg, flip):
+@@ -537,7 +581,7 @@
+         a = todo.pop()
+         A = F.shape(a)
+         for b in F.pieces:
+-            if b.id in seen:
++            if b.id in seen or b.id in backdrops(F):          # BFA #7394 - two characters in front of one picture are two characters
+                 continue
+             near = F.overlap(a, b)[0] > 0
+             if not near:
+@@ -549,13 +593,24 @@
+     return [p.id for p in F.pieces if p.id in seen]
+ 
+ 
++def side_of(model):
++    """BFA #7394 - L or R of the character: its left is +X (or the viewer's right where the plane has no X). None without a body, or when the root is on its middle."""
++    F = model["F"]
++    body = [q for q in bodies(F) if q.id in model["comp"]]
++    if not body or not model["joints"]:
++        return None
++    q = max(body, key=lambda q: F.shape(q)["area"])
++    off = float(model["joints"][0][0] - F.shape(q)["centre"][0]) * (-1.0 if F.u[0] < -0.1 else 1.0)
++    return None if abs(off) < 0.15 * F.shape(q)["half"] else "L" if off > 0 else "R"
++
++
+ def choose_under_cursor(F, hits, leg):
+     """the piece the artist means among those under the cursor, front first. A leg drop where a hand lies over the thigh means the thigh: a short piece in front of a
+     much longer one gives way."""
+     piece = hits[0][1]
+     if leg and not is_body(F, piece):
+         for _t, q, _x in hits[1:]:
+-            if not is_body(F, q) and F.shape(q)["length"] > 1.6 * F.shape(piece)["length"]:
++            if not is_body(F, q) and q.id not in backdrops(F) and F.shape(q)["length"] > 1.6 * F.shape(piece)["length"]:
+                 return q
+     return piece
+ 
+@@ -566,11 +621,13 @@
+ 
+     def no(reason):
+         return dict(ok=False, reason=reason, piece=piece)
++    if piece.id in backdrops(F):          # BFA #7394
++        return dict(ok=False, reason="this is the background: drop on a piece of the character", piece=None)
+     if piece.id in excluded:
+         return no("this piece already follows an armature asset: drop on another piece")
+     if is_body(F, piece):
+         return no("this is the body: drop on %s piece" % ("a leg" if leg else "an arm"))
+-    cand = [p for p in F.pieces if p.id not in excluded and not is_body(F, p) and (allowed is None or p.obj in allowed)]
++    cand = [p for p in F.pieces if p.id not in excluded and p.id not in backdrops(F) and not is_body(F, p) and (allowed is None or p.obj in allowed)]
+     if piece not in cand:
+         cand.append(piece)
+     comp = component(F, piece)
+@@ -636,6 +693,9 @@
+ # --------------------------------------------------------------------------------------------- the torso (Spine)
+ def spine(F, hits):
+     """a flat torso: hips to neck along its height, sockets where the limbs' pieces join it -> dict(ok, joints2d, sockets, piece) or dict(ok=False, reason, piece)"""
++    hits = [h for h in hits if h[1].id not in backdrops(F)]          # BFA #7394 - the largest thing under the cursor was the background
++    if not hits:
++        return dict(ok=False, reason="this is the background: drop on the torso", piece=None)
+     piece = max((h[1] for h in hits), key=lambda p: F.shape(p)["area"])
+     S = F.shape(piece)
+     if S["half"] < 1.5 * median_half(F) and len(F.pieces) > 1:
+--- bfa_rigging/flat_ui.py
++++ bfa_rigging/flat_ui.py
+@@ -116,6 +116,9 @@
+         return no(NOTHING) if _flat_only(depsgraph, scene) else None
+     n = flat.normal_for(depsgraph, mesh_hits, d)
+     if n is None:
++        # BFA #7394 - a cutout seen from the edge: no 3D guess either. Four flat pieces or more, a floor and a wall behind a 3D character are not a cutout character
++        if flat.flat_parts(depsgraph, mesh_hits[0]["obj"]) and sum(1 for ob in scene.objects if ob.type == 'MESH' and ob.visible_get() and flat.flat_parts(depsgraph, ob)) >= 4:
++            return no("seen too much from the side: turn the view to the front of the character")
+         return None
+     F = flat.scene_of(depsgraph, scene, n)
+     picks = F.pick_all(o, d)
+@@ -138,6 +141,9 @@
+     if not res["ok"]:
+         return no(res["reason"], F, res["piece"])
+     model = res["model"]
++    why = flat_attach.unusable(model)          # BFA #7394
++    if why:
++        return no(why, F, res["model"]["F"].by_id[res["model"]["picked"]])
+     model["rev"] = next(_serial)
+     pts = world_joints(model)
+     st = _state(variant, sockets, o, d, names, pts, model, [], "%d piece%s: please check" % (len(model["chosen"]), "" if len(model["chosen"]) == 1 else "s"))

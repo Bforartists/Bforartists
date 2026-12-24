@@ -1,0 +1,2810 @@
+[
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 18.9,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.9,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.3,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.9,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.1,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.L",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#4",
+   "Body#3",
+   "Body#2"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.2,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.9,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.2,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.0,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.9,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.1,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.2,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.4,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.9,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.2,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.9,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.1,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "foot": true,
+  "ms": 2.0,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "foot": true,
+  "ms": 2.2,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "foot": true,
+  "ms": 1.8,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "foot": true,
+  "ms": 1.9,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "foot": true,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.L",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "foot": true,
+  "ms": 2.3,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#7",
+   "Body#6",
+   "Body#5"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.1,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.6,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.5,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 3.9,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.1,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.3,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "arm.R",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 2.3,
+  "L": 748,
+  "err": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "good0": true,
+  "worst0": 1.7,
+  "clicks": [],
+  "worst2": 1.7,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#10",
+   "Body#9",
+   "Body#8"
+  ],
+  "err2": {
+   "shoulder": 0.5,
+   "elbow": 1.7,
+   "wrist": 0.4,
+   "hand_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 2.6,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.8,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.8,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "foot": false,
+  "ms": 1.6,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "foot": false,
+  "ms": 1.6,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "foot": true,
+  "ms": 1.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "foot": true,
+  "ms": 2.7,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "foot": true,
+  "ms": 2.0,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "foot": true,
+  "ms": 2.8,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "foot": true,
+  "ms": 2.3,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ },
+ {
+  "case": "one_mesh",
+  "limb": "leg.R",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "foot": true,
+  "ms": 1.8,
+  "L": 944,
+  "err": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  },
+  "ask": [],
+  "chosen": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "good0": true,
+  "worst0": 6.4,
+  "clicks": [],
+  "worst2": 6.4,
+  "good2": true,
+  "result": "built",
+  "after": [
+   "Body#13",
+   "Body#12",
+   "Body#11"
+  ],
+  "err2": {
+   "hip": 0.2,
+   "knee": 6.4,
+   "ankle": 2.1,
+   "toe_tip": 0.8
+  }
+ }
+]

@@ -1,0 +1,61 @@
+# Not included
+
+Left out of the published record, and why.
+
+- dir blend: 3 item(s)
+  - `fix/holdout/blend`
+  - `second_check/my/blend`
+  - `second_check/recheck/mychars/blend`
+- ext .npz: 21 item(s)
+  - `results/posed/base.npz`
+  - `results/posed/front_clothes.npz`
+  - `results/posed/one_mesh.npz`
+  - `results/posed/plane_empties.npz`
+  - `results/posed/quadruped.npz`
+  - `results/posed/rigged.npz`
+  - `results/posed/tilted_parented.npz`
+  - `second_check/my/posed/ape.npz`
+  - `second_check/my/posed/chibi.npz`
+  - `second_check/my/posed/face.npz`
+  - `second_check/my/posed/huge_floor.npz`
+  - `second_check/my/posed/lanky.npz`
+  - `second_check/my/posed/run_left.npz`
+  - `second_check/my/posed/tiny_far.npz`
+  - `second_check/my/posed/tpose.npz`
+  - `second_check/my/posed/two_close.npz`
+  - `second_check/my/posed/two_piece.npz`
+  - `second_check/recheck/results/posed/k01_knight.npz`
+  - `second_check/recheck/results/posed/k02_dog.npz`
+  - `second_check/recheck/results/posed/k03_child.npz`
+  - `second_check/recheck/results/posed/k04_monster.npz`
+- json over 60 KB: 28 item(s)
+  - `fix/check21/results/drop.json`
+  - `fix/check21/results/drop_hold.json`
+  - `fix/holdout/results/final.json`
+  - `fix/holdout/results/handed.json`
+  - `results/ab3d_base.json`
+  - `results/ab3d_new.json`
+  - `results/f_hard.json`
+  - `results/f_hard_part.json`
+  - `results/f_new.json`
+  - `results/f_simple.json`
+  - `second_check/my/results/drop.json`
+  - `second_check/my/results/drop_hold.json`
+  - `second_check/my/results_patched/drop.json`
+  - `second_check/my/results_patched/drop_hold.json`
+  - `second_check/recheck/holdout/results/final.json`
+  - `second_check/recheck/holdout/results/handed.json`
+  - `second_check/recheck/holdout/results/mine_final.json`
+  - `second_check/recheck/holdout/results/mine_handed.json`
+  - `second_check/recheck/reg3d_final_results/m1_female_ortho.json`
+  - `second_check/recheck/reg3d_final_results/m1_female_persp.json`
+  - `second_check/recheck/reg3d_final_results/m1_heavy_ortho.json`
+  - `second_check/recheck/reg3d_final_results/m1_heavy_persp.json`
+  - `second_check/recheck/reg3d_final_results/m1_light_ortho.json`
+  - `second_check/recheck/reg3d_final_results/m1_light_persp.json`
+  - `second_check/recheck/reg3d_final_results/m1_male_ortho.json`
+  - `second_check/recheck/reg3d_final_results/m1_male_persp.json`
+  - `second_check/recheck/results/hide_new.json`
+  - `second_check/recheck/results/hide_old.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB. The built `.blend` files are reproduced by the scripts.

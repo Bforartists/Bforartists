@@ -1,0 +1,336 @@
+{
+ "tag": "fi",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "the drop opens the adjust mode with the three pieces",
+   "ok": true,
+   "chosen": [
+    [
+     "forearm.L",
+     "hand.L",
+     "upper_arm.L"
+    ],
+    [
+     [
+      "upper_arm.L"
+     ],
+     [
+      "forearm.L"
+     ],
+     [
+      "hand.L"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "click on the hand: out of the limb",
+   "ok": true,
+   "chosen": [
+    [
+     "forearm.L",
+     "upper_arm.L"
+    ],
+    [
+     [
+      "upper_arm.L"
+     ],
+     [
+      "forearm.L"
+     ],
+     [
+      "forearm.L"
+     ]
+    ]
+   ],
+   "blocked": "Click where the hand starts"
+  },
+  {
+   "name": "click again: back in",
+   "ok": true,
+   "chosen": [
+    [
+     "forearm.L",
+     "hand.L",
+     "upper_arm.L"
+    ],
+    [
+     [
+      "upper_arm.L"
+     ],
+     [
+      "forearm.L"
+     ],
+     [
+      "hand.L"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Shift+click on the forearm: it moves to the next segment",
+   "ok": true,
+   "chosen": [
+    [
+     "forearm.L",
+     "hand.L",
+     "upper_arm.L"
+    ],
+    [
+     [
+      "upper_arm.L"
+     ],
+     [
+      "forearm.L",
+      "hand.L"
+     ],
+     [
+      "forearm.L",
+      "hand.L"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Ctrl+Z in the adjust mode takes the click back",
+   "ok": true,
+   "chosen": [
+    [
+     "forearm.L",
+     "hand.L",
+     "upper_arm.L"
+    ],
+    [
+     [
+      "upper_arm.L"
+     ],
+     [
+      "forearm.L"
+     ],
+     [
+      "hand.L"
+     ]
+    ]
+   ],
+   "active": true
+  },
+  {
+   "name": "05: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "Build: one armature, pieces on bones",
+   "ok": true,
+   "rigs": [
+    "Armature"
+   ],
+   "bones": 14,
+   "parented": [
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L"
+   ]
+  },
+  {
+   "name": "nothing moved by the build",
+   "ok": true
+  },
+  {
+   "name": "one Ctrl+Z: asset gone, parents as before",
+   "ok": true,
+   "bones": 1,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "redo",
+   "ok": true,
+   "bones": 14
+  },
+  {
+   "name": "leg drop opens the adjust mode",
+   "ok": true,
+   "chosen": [
+    [
+     "foot.L",
+     "shin.L",
+     "thigh.L"
+    ],
+    [
+     [
+      "thigh.L"
+     ],
+     [
+      "shin.L"
+     ],
+     [
+      "foot.L"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "10: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "still one armature, six pieces on bones",
+   "ok": true,
+   "rigs": [
+    "Armature"
+   ],
+   "bones": 35
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drag_state": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  },
+  "08_leg": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  }
+ },
+ "fills": [
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   444
+  ],
+  [
+   [
+    0.25,
+    0.5,
+    1.0
+   ],
+   444
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   768
+  ],
+  [
+   [
+    0.2,
+    0.85,
+    0.35
+   ],
+   768
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   852
+  ],
+  [
+   [
+    0.95,
+    0.45,
+    0.15
+   ],
+   852
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   654
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1884
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   300
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   300
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1218
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1218
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1290
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1290
+  ]
+ ],
+ "elapsed_s": 34.8,
+ "all_ok": true
+}

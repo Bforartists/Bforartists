@@ -1,0 +1,371 @@
+{
+ "tag": "P_a_doll",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "adjust mode, three segments",
+   "ok": true,
+   "slots": [
+    [
+     "UpArm_L",
+     "ElbowBall_L"
+    ],
+    [
+     "LoArm_L"
+    ],
+    [
+     "Hand_L",
+     "WristBall_L"
+    ]
+   ]
+  },
+  {
+   "name": "clicks on the hand move no joint",
+   "ok": true,
+   "by": {
+    "shoulder": 0,
+    "elbow": 0,
+    "wrist": 0,
+    "hand_tip": 0
+   }
+  },
+  {
+   "name": "a click on the hand takes it out",
+   "ok": true,
+   "by": {
+    "0.3": true,
+    "0.55": true,
+    "0.8": true
+   }
+  },
+  {
+   "name": "Ctrl+Z puts it back",
+   "ok": true,
+   "now": [
+    [
+     "UpArm_L",
+     "ElbowBall_L"
+    ],
+    [
+     "LoArm_L"
+    ],
+    [
+     "Hand_L",
+     "WristBall_L"
+    ]
+   ]
+  },
+  {
+   "name": "Shift+click: next segment",
+   "ok": true,
+   "slots": [
+    [
+     "UpArm_L",
+     "ElbowBall_L"
+    ],
+    [
+     "LoArm_L",
+     "Hand_L",
+     "WristBall_L"
+    ],
+    [
+     "LoArm_L",
+     "Hand_L",
+     "WristBall_L"
+    ]
+   ],
+   "legend": "upper 2  forearm 3  hand 3"
+  },
+  {
+   "name": "back",
+   "ok": true
+  },
+  {
+   "name": "elbow dragged in the plane",
+   "ok": true
+  },
+  {
+   "name": "F flips",
+   "ok": true
+  },
+  {
+   "name": "Esc leaves nothing",
+   "ok": true,
+   "bones": 1,
+   "was": 1,
+   "new": []
+  },
+  {
+   "name": "Enter builds",
+   "ok": true,
+   "bones": 14
+  },
+  {
+   "name": "one Ctrl+Z removes all",
+   "ok": true,
+   "bones": 1,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "redo",
+   "ok": true,
+   "bones": 14
+  },
+  {
+   "name": "12: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "leg built in the same armature",
+   "ok": true,
+   "rigs": [
+    "Armature"
+   ],
+   "bones": 35
+  },
+  {
+   "name": "only the arm's pieces moved",
+   "ok": true,
+   "moved": {
+    "UpArm_L": 0.804,
+    "LoArm_L": 0.462,
+    "Hand_L": 0.2,
+    "ElbowBall_L": 0.804,
+    "WristBall_L": 0.2
+   }
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.0902247428894043
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1
+ ],
+ "drag": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "07_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "09_leg_thigh": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  }
+ },
+ "fills": [
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   168
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   216
+  ],
+  [
+   [
+    0.25,
+    0.5,
+    1.0
+   ],
+   168
+  ],
+  [
+   [
+    0.95,
+    0.45,
+    0.15
+   ],
+   216
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   588
+  ],
+  [
+   [
+    0.25,
+    0.5,
+    1.0
+   ],
+   582
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   768
+  ],
+  [
+   [
+    0.2,
+    0.85,
+    0.35
+   ],
+   768
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   798
+  ],
+  [
+   [
+    0.95,
+    0.45,
+    0.15
+   ],
+   798
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   672
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   204
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   276
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   204
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   276
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1488
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   270
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   270
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1050
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1050
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1158
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1158
+  ]
+ ],
+ "hand_click": {
+  "0.3": true,
+  "0.55": true,
+  "0.8": true
+ },
+ "blocked_hand_out": null,
+ "joints_moved_by_clicks_mm": {
+  "shoulder": 0,
+  "elbow": 0,
+  "wrist": 0,
+  "hand_tip": 0
+ },
+ "fk_moved": {
+  "fk_upper_arm.L": 0.0,
+  "fk_hand.L": 0.0,
+  "ik_hand.L": 0.2062
+ },
+ "elapsed_s": 51.0,
+ "all_ok": true
+}

@@ -1,0 +1,54 @@
+{
+ "tag": "ak",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "one-piece arm: the adjust mode asks for a joint, Build waits",
+   "ok": true,
+   "blocked": "Only one piece here: click where it bends"
+  },
+  {
+   "name": "one click places it, Build enabled",
+   "ok": true,
+   "blocked": null
+  },
+  {
+   "name": "04: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "built",
+   "ok": true,
+   "bones": 14
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "drag_state": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  }
+ },
+ "elapsed_s": 20.0,
+ "all_ok": true
+}

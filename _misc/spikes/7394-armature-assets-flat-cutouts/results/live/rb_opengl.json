@@ -1,0 +1,49 @@
+{
+ "tag": "rb",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "refused with a reason",
+   "ok": true,
+   "state": {
+    "kind": "doubtful",
+    "flat": false,
+    "refused": "this is the body: drop on an arm piece",
+    "reason": "this is the body: drop on an arm piece"
+   }
+  },
+  {
+   "name": "nothing built",
+   "ok": true,
+   "bones": 1
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "drag_state": {
+  "01": {
+   "kind": "doubtful",
+   "flat": false,
+   "refused": "this is the body: drop on an arm piece",
+   "reason": "this is the body: drop on an arm piece"
+  }
+ },
+ "elapsed_s": 15.4,
+ "all_ok": true
+}

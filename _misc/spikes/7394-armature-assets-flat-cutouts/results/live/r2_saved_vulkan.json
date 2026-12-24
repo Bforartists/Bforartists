@@ -1,0 +1,106 @@
+{
+ "tag": "r2_saved",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "same1: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L"
+   ]
+  },
+  {
+   "name": "same: the session goes on after the save",
+   "ok": true
+  },
+  {
+   "name": "same: no adjust mode after loading",
+   "ok": true,
+   "adj": []
+  },
+  {
+   "name": "same: the file is as before the drop",
+   "ok": true,
+   "diff": [],
+   "was": [
+    [
+     "Armature",
+     1
+    ]
+   ],
+   "now": [
+    [
+     "Armature",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "same: header menus as the artist had them",
+   "ok": true,
+   "show_menus": true
+  },
+  {
+   "name": "new1: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L"
+   ]
+  },
+  {
+   "name": "new: the session goes on after the save",
+   "ok": true
+  },
+  {
+   "name": "new: no adjust mode after loading",
+   "ok": true,
+   "adj": []
+  },
+  {
+   "name": "new: the file is as before the drop",
+   "ok": true,
+   "diff": [],
+   "was": [
+    [
+     "Armature",
+     1
+    ]
+   ],
+   "now": [
+    [
+     "Armature",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "new: header menus as the artist had them",
+   "ok": true,
+   "show_menus": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "elapsed_s": 28.6,
+ "all_ok": true
+}

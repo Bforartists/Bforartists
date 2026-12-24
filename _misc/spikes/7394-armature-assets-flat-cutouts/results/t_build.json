@@ -1,0 +1,2293 @@
+[
+ {
+  "case": "flat_image",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 229,
+     "hand.L": 725,
+     "forearm.L": 565
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 823,
+     "thigh.L": 287,
+     "shin.L": 777
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 229,
+     "forearm.R": 561,
+     "hand.R": 722
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 287,
+     "foot.R": 839,
+     "shin.R": 768
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "flat_image_bent",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 229,
+     "hand.L": 510,
+     "forearm.L": 431
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 823,
+     "thigh.L": 287,
+     "shin.L": 777
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 229,
+     "forearm.R": 561,
+     "hand.R": 722
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 287,
+     "foot.R": 839,
+     "shin.R": 768
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "flat_image_onepiece",
+  "limbs": {
+   "arm.L": {
+    "asked": [
+     1
+    ],
+    "pieces": {
+     "arm.L": "weights"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": "cut",
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "arm.L": 670
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 823,
+     "thigh.L": 287,
+     "shin.L": 777
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 229,
+     "forearm.R": 561,
+     "hand.R": 722
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 287,
+     "foot.R": 839,
+     "shin.R": 768
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "flat_mesh",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 209,
+     "hand.L": 689,
+     "forearm.L": 535
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 805,
+     "thigh.L": 274,
+     "shin.L": 754
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 209,
+     "forearm.R": 529,
+     "hand.R": 683
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 274,
+     "foot.R": 814,
+     "shin.R": 746
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "flat_mesh_onepiece",
+  "limbs": {
+   "arm.L": {
+    "asked": [
+     1
+    ],
+    "pieces": {
+     "arm.L": "weights"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "arm.L": 634
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 805,
+     "thigh.L": 274,
+     "shin.L": 754
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 209,
+     "forearm.R": 529,
+     "hand.R": 683
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 274,
+     "foot.R": 814,
+     "shin.R": 746
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "flat_image_across",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 214,
+     "hand.L": 667,
+     "forearm.L": 530
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 823,
+     "thigh.L": 287,
+     "shin.L": 777
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 229,
+     "forearm.R": 561,
+     "hand.R": 722
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 287,
+     "foot.R": 839,
+     "shin.R": 768
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "base",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 280,
+     "hand.L": 804,
+     "forearm.L": 647
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 878,
+     "thigh.L": 351,
+     "shin.L": 861
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 280,
+     "forearm.R": 646,
+     "hand.R": 801
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shin.R": 856
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "sleeve",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "cuff.L": "bone parent",
+     "upper_arm.L": "bone parent",
+     "sleeve.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "cuff.L": 600,
+     "upper_arm.L": 280,
+     "forearm.L": 647,
+     "sleeve.L": 222,
+     "hand.L": 804
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 878,
+     "thigh.L": 351,
+     "shin.L": 861
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "cuff.R": "bone parent",
+     "upper_arm.R": "bone parent",
+     "sleeve.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "hand.R": 801,
+     "cuff.R": 600,
+     "sleeve.R": 222,
+     "upper_arm.R": 280,
+     "forearm.R": 646
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shin.R": 856
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "side_view",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 257,
+     "hand.L": 736,
+     "forearm.L": 597
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 891,
+     "thigh.L": 353,
+     "shin.L": 871
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.L.001",
+     "fk_forearm.L.001",
+     "fk_hand.L.001"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 259,
+     "forearm.R": 592,
+     "hand.R": 741
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 354,
+     "foot.R": 898,
+     "shin.R": 853
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "plane_empties",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 230,
+     "hand.L": 730,
+     "forearm.L": 577
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0003,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 869,
+     "thigh.L": 298,
+     "shin.L": 796
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 230,
+     "forearm.R": 574,
+     "hand.R": 726
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 298,
+     "foot.R": 880,
+     "shin.R": 790
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "rigged",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 280,
+     "hand.L": 804,
+     "forearm.L": 647
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 878,
+     "thigh.L": 351,
+     "shin.L": 861
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 280,
+     "forearm.R": 646,
+     "hand.R": 801
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shin.R": 856
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "image_hard",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 257,
+     "hand.L": 742,
+     "forearm.L": 620
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 943,
+     "thigh.L": 336,
+     "shin.L": 865
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L.001",
+     "fk_forearm.L.001",
+     "fk_hand.L.001"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 256,
+     "forearm.R": 608,
+     "hand.R": 732
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 337,
+     "foot.R": 914,
+     "shin.R": 839
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "size_17",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 281,
+     "hand.L": 804,
+     "forearm.L": 647
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 878,
+     "thigh.L": 351,
+     "shin.L": 861
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 281,
+     "forearm.R": 646,
+     "hand.R": 801
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shin.R": 857
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "tilt_x30",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 280,
+     "hand.L": 804,
+     "forearm.L": 647
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 878,
+     "thigh.L": 351,
+     "shin.L": 861
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 280,
+     "forearm.R": 646,
+     "hand.R": 801
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shin.R": 856
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "alpha_wash",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 280,
+     "hand.L": 803,
+     "forearm.L": 646
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 878,
+     "thigh.L": 351,
+     "shin.L": 862
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0003,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 280,
+     "forearm.R": 645,
+     "hand.R": 800
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shin.R": 857
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "square",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 281,
+     "hand.L": 804,
+     "forearm.L": 648
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 879,
+     "thigh.L": 351,
+     "shin.L": 862
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 281,
+     "forearm.R": 647,
+     "hand.R": 802
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shin.R": 857
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "front_clothes",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "glove.L": "bone parent",
+     "forearm.L": "bone parent",
+     "cuff.L": "bone parent",
+     "upper_arm.L": "bone parent",
+     "sleeve.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "cuff.L": 600,
+     "upper_arm.L": 280,
+     "forearm.L": 647,
+     "sleeve.L": 222,
+     "glove.L": 811,
+     "hand.L": 804
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shoe.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 878,
+     "thigh.L": 351,
+     "shoe.L": 886,
+     "shin.L": 861
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "glove.R": "bone parent",
+     "forearm.R": "bone parent",
+     "cuff.R": "bone parent",
+     "upper_arm.R": "bone parent",
+     "sleeve.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "hand.R": 801,
+     "cuff.R": 600,
+     "sleeve.R": 222,
+     "glove.R": 809,
+     "upper_arm.R": 280,
+     "forearm.R": 646
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shoe.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "shin.R": 856,
+     "thigh.R": 351,
+     "foot.R": 904,
+     "shoe.R": 912
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "side_walk",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 254,
+     "hand.L": 738,
+     "forearm.L": 591
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0004,
+    "fk_controls": [
+     "fk_upper_arm.L.001",
+     "fk_forearm.L.001",
+     "fk_hand.L.001"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 262,
+     "forearm.R": 608,
+     "hand.R": 753
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 910,
+     "thigh.L": 352,
+     "shin.L": 862
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L.001",
+     "fk_shin.L.001",
+     "fk_foot.L.001",
+     "fk_toe.L.001"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 353,
+     "foot.R": 882,
+     "shin.R": 847
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "three_quarter",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0003,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 270,
+     "hand.L": 764,
+     "forearm.L": 621
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 241,
+     "forearm.R": 560,
+     "hand.R": 698
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 877,
+     "thigh.L": 353,
+     "shin.L": 857
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 324,
+     "foot.R": 828,
+     "shin.R": 804
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "one_mesh",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "Body#4": "weights",
+     "Body#3": "weights",
+     "Body#2": "weights"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0007,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "Body": 690
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "Body#7": "weights",
+     "Body#6": "weights",
+     "Body#5": "weights"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "Body": 805
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "Body#10": "weights",
+     "Body#9": "weights",
+     "Body#8": "weights"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0006,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "Body": 684
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "Body#13": "weights",
+     "Body#12": "weights",
+     "Body#11": "weights"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0003,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "Body": 815
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "quadruped",
+  "limbs": {
+   "leg.FL": {
+    "asked": [],
+    "pieces": {
+     "foot.FL": "bone parent",
+     "shin.FL": "bone parent",
+     "thigh.FL": "bone parent"
+    },
+    "kept": [],
+    "bones": 22,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.Front.R",
+     "fk_shin.Front.R",
+     "fk_foot.Front.R",
+     "fk_toe.Front.R"
+    ],
+    "posed_own_mm": {
+     "thigh.FL": 277,
+     "foot.FL": 695,
+     "shin.FL": 656
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.FR": {
+    "asked": [],
+    "pieces": {
+     "foot.FR": "bone parent",
+     "shin.FR": "bone parent",
+     "thigh.FR": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.Front.L",
+     "fk_shin.Front.L",
+     "fk_foot.Front.L",
+     "fk_toe.Front.L"
+    ],
+    "posed_own_mm": {
+     "shin.FR": 660,
+     "foot.FR": 725,
+     "thigh.FR": 287
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.HL": {
+    "asked": [],
+    "pieces": {
+     "foot.HL": "bone parent",
+     "shin.HL": "bone parent",
+     "thigh.HL": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.Hind.R",
+     "fk_shin.Hind.R",
+     "fk_foot.Hind.R",
+     "fk_toe.Hind.R"
+    ],
+    "posed_own_mm": {
+     "thigh.HL": 281,
+     "shin.HL": 694,
+     "foot.HL": 786
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.HR": {
+    "asked": [],
+    "pieces": {
+     "foot.HR": "bone parent",
+     "shin.HR": "bone parent",
+     "thigh.HR": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.Hind.L",
+     "fk_shin.Hind.L",
+     "fk_foot.Hind.L",
+     "fk_toe.Hind.L"
+    ],
+    "posed_own_mm": {
+     "thigh.HR": 306,
+     "shin.HR": 674,
+     "foot.HR": 770
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "watercolour",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0003,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 309,
+     "hand.L": 857,
+     "forearm.L": 699
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 924,
+     "thigh.L": 376,
+     "shin.L": 906
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 308,
+     "forearm.R": 700,
+     "hand.R": 855
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 377,
+     "foot.R": 956,
+     "shin.R": 906
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ },
+ {
+  "case": "tilted_parented",
+  "limbs": {
+   "arm.L": {
+    "asked": [],
+    "pieces": {
+     "hand.L": "bone parent",
+     "forearm.L": "bone parent",
+     "upper_arm.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 14,
+    "build_moved_mm": 0.0003,
+    "fk_controls": [
+     "fk_upper_arm.L",
+     "fk_forearm.L",
+     "fk_hand.L"
+    ],
+    "posed_own_mm": {
+     "upper_arm.L": 274,
+     "hand.L": 751,
+     "forearm.L": 609
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.L": {
+    "asked": [],
+    "pieces": {
+     "foot.L": "bone parent",
+     "shin.L": "bone parent",
+     "thigh.L": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0002,
+    "fk_controls": [
+     "fk_thigh.L",
+     "fk_shin.L",
+     "fk_foot.L",
+     "fk_toe.L"
+    ],
+    "posed_own_mm": {
+     "foot.L": 670,
+     "thigh.L": 260,
+     "shin.L": 631
+    },
+    "posed_other_mm": 0.0
+   },
+   "arm.R": {
+    "asked": [],
+    "pieces": {
+     "hand.R": "bone parent",
+     "forearm.R": "bone parent",
+     "upper_arm.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 13,
+    "build_moved_mm": 0.0003,
+    "fk_controls": [
+     "fk_upper_arm.R",
+     "fk_forearm.R",
+     "fk_hand.R"
+    ],
+    "posed_own_mm": {
+     "upper_arm.R": 275,
+     "forearm.R": 609,
+     "hand.R": 749
+    },
+    "posed_other_mm": 0.0
+   },
+   "leg.R": {
+    "asked": [],
+    "pieces": {
+     "foot.R": "bone parent",
+     "shin.R": "bone parent",
+     "thigh.R": "bone parent"
+    },
+    "kept": [],
+    "bones": 21,
+    "build_moved_mm": 0.0001,
+    "fk_controls": [
+     "fk_thigh.R",
+     "fk_shin.R",
+     "fk_foot.R",
+     "fk_toe.R"
+    ],
+    "posed_own_mm": {
+     "thigh.R": 260,
+     "foot.R": 703,
+     "shin.R": 633
+    },
+    "posed_other_mm": 0.0
+   }
+  },
+  "armatures": [
+   "Character Rig"
+  ],
+  "n_armature_objects": 1
+ }
+]

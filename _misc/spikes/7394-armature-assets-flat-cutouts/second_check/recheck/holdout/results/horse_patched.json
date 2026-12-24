@@ -1,0 +1,2953 @@
+[
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.9,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "result": "refused",
+  "reason": "this is the body: drop on a leg piece",
+  "good": false,
+  "good2": false
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.FF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 2.8,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HN",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.2,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.3,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.3,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": true,
+  "worst": 3.3,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": true,
+  "worst": 3.3,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "limb": "leg.HF",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 44.3,
+  "extra": [
+   "HN_foot"
+  ],
+  "missing": [
+   "HF_thigh"
+  ],
+  "good2": true,
+  "used": [
+   "toggle",
+   "toggle"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h07_horse",
+  "kind": "spine",
+  "fx": 0.35,
+  "fz": 0.3,
+  "result": "ok",
+  "good": false,
+  "good2": true,
+  "missing": [
+   "mane"
+  ],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h07_horse",
+  "kind": "spine",
+  "fx": 0.35,
+  "fz": 0.5,
+  "result": "ok",
+  "good": false,
+  "good2": true,
+  "missing": [
+   "mane"
+  ],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h07_horse",
+  "kind": "spine",
+  "fx": 0.35,
+  "fz": 0.7,
+  "result": "ok",
+  "good": false,
+  "good2": true,
+  "missing": [
+   "mane"
+  ],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h07_horse",
+  "kind": "spine",
+  "fx": 0.5,
+  "fz": 0.3,
+  "result": "ok",
+  "good": false,
+  "good2": true,
+  "missing": [
+   "mane"
+  ],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h07_horse",
+  "kind": "spine",
+  "fx": 0.5,
+  "fz": 0.5,
+  "result": "ok",
+  "good": false,
+  "good2": true,
+  "missing": [
+   "mane"
+  ],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h07_horse",
+  "kind": "spine",
+  "fx": 0.5,
+  "fz": 0.7,
+  "result": "ok",
+  "good": false,
+  "good2": true,
+  "missing": [
+   "mane"
+  ],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 190.3,
+  "extra": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing": [
+   "L_forearm",
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "toggle",
+   "drag"
+  ],
+  "extra2": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "L_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 190.3,
+  "extra": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing": [
+   "L_forearm",
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "toggle",
+   "drag"
+  ],
+  "extra2": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "L_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 190.3,
+  "extra": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing": [
+   "L_forearm",
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "toggle",
+   "drag"
+  ],
+  "extra2": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "L_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 190.3,
+  "extra": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing": [
+   "L_forearm",
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "toggle",
+   "drag"
+  ],
+  "extra2": [
+   "R_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "L_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 60.4,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "L_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 5.1,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 5.1,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 5.1,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 5.1,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 5.1,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.L",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 5.1,
+  "extra": [],
+  "missing": [],
+  "good2": true,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 119.2,
+  "extra": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing": [
+   "R_forearm",
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "R_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 119.2,
+  "extra": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing": [
+   "R_forearm",
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "R_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 119.2,
+  "extra": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing": [
+   "R_forearm",
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "R_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 119.2,
+  "extra": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing": [
+   "R_forearm",
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "L_uparm",
+   "beard"
+  ],
+  "missing2": [
+   "R_forearm"
+  ]
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 5.5,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 5.5,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 61.1,
+  "extra": [
+   "beard"
+  ],
+  "missing": [
+   "R_hand"
+  ],
+  "good2": false,
+  "used": [
+   "drag",
+   "toggle"
+  ],
+  "extra2": [
+   "beard"
+  ],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 5.5,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "arm.R",
+  "kind": "arm",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 5.5,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.L",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 6.8,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 0,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 1,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.3,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.5,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 0,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "limb": "leg.R",
+  "kind": "leg",
+  "seg": 2,
+  "f": 0.7,
+  "aside": 1,
+  "result": "ok",
+  "good": false,
+  "worst": 7.0,
+  "extra": [],
+  "missing": [],
+  "good2": false,
+  "used": [
+   "drag"
+  ],
+  "extra2": [],
+  "missing2": []
+ },
+ {
+  "case": "h01_dwarf",
+  "kind": "spine",
+  "fx": 0.35,
+  "fz": 0.3,
+  "result": "ok",
+  "good": true,
+  "good2": true,
+  "missing": [],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h01_dwarf",
+  "kind": "spine",
+  "fx": 0.35,
+  "fz": 0.5,
+  "result": "ok",
+  "good": true,
+  "good2": true,
+  "missing": [],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h01_dwarf",
+  "kind": "spine",
+  "fx": 0.35,
+  "fz": 0.7,
+  "result": "ok",
+  "good": true,
+  "good2": true,
+  "missing": [],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h01_dwarf",
+  "kind": "spine",
+  "fx": 0.5,
+  "fz": 0.3,
+  "result": "ok",
+  "good": true,
+  "good2": true,
+  "missing": [],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h01_dwarf",
+  "kind": "spine",
+  "fx": 0.5,
+  "fz": 0.5,
+  "result": "ok",
+  "good": true,
+  "good2": true,
+  "missing": [],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ },
+ {
+  "case": "h01_dwarf",
+  "kind": "spine",
+  "fx": 0.5,
+  "fz": 0.7,
+  "result": "ok",
+  "good": true,
+  "good2": true,
+  "missing": [],
+  "extra": [],
+  "axis": true,
+  "torso_ok": true
+ }
+]

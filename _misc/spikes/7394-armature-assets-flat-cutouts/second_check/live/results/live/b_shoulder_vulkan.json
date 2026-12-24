@@ -1,0 +1,88 @@
+{
+ "tag": "b_shoulder",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "one drag of the shoulder handle puts every joint within 5 %",
+   "ok": true,
+   "before": {
+    "shoulder": 73.2,
+    "elbow": 13.1,
+    "wrist": 1.9,
+    "hand_tip": 5.2
+   },
+   "after": {
+    "shoulder": 3.2,
+    "elbow": 13.1,
+    "wrist": 1.9,
+    "hand_tip": 5.2
+   }
+  },
+  {
+   "name": "04: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "built",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.0378987789154053
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "drag": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  }
+ },
+ "before_mm": {
+  "shoulder": 73.2,
+  "elbow": 13.1,
+  "wrist": 1.9,
+  "hand_tip": 5.2
+ },
+ "limit_mm": 35.7,
+ "a_click_on_the_upper_arm": [
+  [
+   [
+    "LoArm_L"
+   ],
+   [
+    "LoArm_L"
+   ],
+   [
+    "Hand_L"
+   ]
+  ],
+  {
+   "shoulder": 315.6,
+   "elbow": 147.4,
+   "wrist": 1.9,
+   "hand_tip": 5.2
+  }
+ ],
+ "after_one_drag_mm": {
+  "shoulder": 3.2,
+  "elbow": 13.1,
+  "wrist": 1.9,
+  "hand_tip": 5.2
+ },
+ "elapsed_s": 22.0,
+ "all_ok": true
+}

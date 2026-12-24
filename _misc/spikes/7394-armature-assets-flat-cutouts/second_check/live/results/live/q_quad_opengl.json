@@ -1,0 +1,114 @@
+{
+ "tag": "q_quad",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "leg.FL built",
+   "ok": true,
+   "bones": 22,
+   "rigs": [
+    "Armature"
+   ]
+  },
+  {
+   "name": "leg.FR built",
+   "ok": true,
+   "bones": 43,
+   "rigs": [
+    "Armature"
+   ]
+  },
+  {
+   "name": "leg.HL built",
+   "ok": true,
+   "bones": 64,
+   "rigs": [
+    "Armature"
+   ]
+  },
+  {
+   "name": "leg.HR built",
+   "ok": true,
+   "bones": 85,
+   "rigs": [
+    "Armature"
+   ]
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 2.315524101257324
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "drag": {
+  "01_legFL": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "02_legFR": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "03_legHL": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "04_legHR": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  }
+ },
+ "hangs": {
+  "fk_thigh.L": "root",
+  "ik_foot_m.L": "ik_shin.L",
+  "ik_foot.L": "root",
+  "fk_thigh.L.001": "root",
+  "ik_foot_m.L.001": "ik_shin.L.001",
+  "ik_foot.L.001": "root",
+  "fk_thigh.R": "root",
+  "ik_foot_m.R": "ik_shin.R",
+  "ik_foot.R": "root",
+  "fk_thigh.R.001": "root",
+  "ik_foot_m.R.001": "ik_shin.R.001",
+  "ik_foot.R.001": "root"
+ },
+ "top": [
+  "root"
+ ],
+ "root_moved_pieces": {
+  "body": 0.0,
+  "head": 0.0,
+  "thigh.FL": 0.212,
+  "shin.FL": 0.212,
+  "foot.FL": 0.212,
+  "thigh.FR": 0.212,
+  "shin.FR": 0.212,
+  "foot.FR": 0.212,
+  "thigh.HL": 0.212,
+  "shin.HL": 0.212,
+  "foot.HL": 0.212,
+  "thigh.HR": 0.212,
+  "shin.HR": 0.212,
+  "foot.HR": 0.212
+ },
+ "elapsed_s": 36.6,
+ "all_ok": true
+}

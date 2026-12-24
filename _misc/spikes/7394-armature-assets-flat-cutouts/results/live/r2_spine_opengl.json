@@ -1,0 +1,69 @@
+{
+ "tag": "r2_spine",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "01_spine: adjust mode open",
+   "ok": true,
+   "chosen": [
+    "torso",
+    "head"
+   ]
+  },
+  {
+   "name": "the head is in the spine",
+   "ok": true,
+   "chosen": [
+    "torso",
+    "head"
+   ]
+  },
+  {
+   "name": "a click on the head takes it out",
+   "ok": true,
+   "chosen": [
+    "torso"
+   ]
+  },
+  {
+   "name": "a click puts it back",
+   "ok": true,
+   "chosen": [
+    "torso",
+    "head"
+   ]
+  },
+  {
+   "name": "03: button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "the head goes with the bent torso",
+   "ok": true,
+   "moved_m": {
+    "head": 0.356,
+    "torso": 0.083
+   }
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1568944454193115
+  }
+ },
+ "drag_wiggles": [
+  1
+ ],
+ "elapsed_s": 20.7,
+ "all_ok": true
+}

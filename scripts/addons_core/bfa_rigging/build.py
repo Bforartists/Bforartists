@@ -138,6 +138,8 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     rig.select_set(True)
     W2L = rig.matrix_world.inverted()
     s0, S0 = {"L": (".L", "L"), "R": (".R", "R"), "C": ("", "C")}.get(side, (".L", "L"))
+    if side.startswith(("Front.", "Hind.")):          # BFA #7394 - the legs of a body on all fours: Leg.Front.L, thigh.Hind.R (the .L / .R stays last, so mirroring knows them)
+        s0, S0 = "." + side, side
     s, S = _unique_suffix(arm, rec, s0, S0, avoid_names)
     rec_raw = copy.deepcopy(rec)         # BFA #7288: kept on the part so it can be rebuilt in place (the substitution below is not reversible)
     rec = _sub(rec, {"s": s, "S": S})
@@ -255,10 +257,16 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
             var.name, var.type = "v", 'SINGLE_PROP'
             var.targets[0].id = rig
             var.targets[0].data_path = 'pose.bones["%s"]["%s"]' % (d["prop_bone"], d["prop"])
+    sw = (rec.get("description") or {}).get("switch")
+    if switch == "driver" and sw:
+        show_chain_in_use(rig, rec["bones"], sw, made)
     ctx.view_layer.update()
 
     # --- the rig description (anim-rig-08 version 1) and the part's own sockets: build.write_description (BFA #7324: shared with the armature builder)
     part_collection, sockets_out = write_description(arm, rec, switch, seed)
+
+    if part_collection is not None and side.startswith(("Front.", "Hind.")):
+        part_collection["bfa_rig_side"] = side[-1]          # BFA #7394 - the description knows L, R and C only
 
     # BFA #7288: what the adjust mode needs to adjust this part again: the recipe as given, the suffixes, and (meta) the anchors, the options used, the guess
     if part_collection is not None:
@@ -298,6 +306,24 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     report["ms"] = (time.perf_counter() - t_start) * 1000.0
     report["armature"] = rig.name
     return report
+
+
+def show_chain_in_use(rig, bones, sw, made):
+    """BFA #7394 - of an IK/FK limb only the chain in use is shown: the other one stayed on the rest pose as a grey chain and read as broken. A driver on each control's
+    own Hide reads the switch property, so it follows the slider, the switch operators and keys, also without the add-on. Both chains show in between (a blend uses both).
+    Collections are left as they are: a limb's controls are in the armature-wide FK or IK collection and in the limb's own, hiding a collection cannot tell limbs apart."""
+    ik = sw["reset"] if sw["reset"] != sw["fk"] else 1.0 - sw["fk"]
+    for b in bones:
+        coll = b.get("coll", "Controls")
+        if b["name"] not in made or coll not in ('FK', 'IK'):
+            continue
+        fc = rig.driver_add('pose.bones["%s"].hide' % b["name"])
+        drv = fc.driver
+        drv.type, drv.expression = 'SCRIPTED', "abs(v - %g) < 0.001" % (ik if coll == 'FK' else sw["fk"])          # a simple expression: runs without script permission
+        var = drv.variables.new()
+        var.name, var.type = "v", 'SINGLE_PROP'
+        var.targets[0].id = rig
+        var.targets[0].data_path = 'pose.bones["%s"]%s' % (sw["bone"], sw["path"])
 
 
 def write_description(arm, rec, switch="driver", seed=None):
@@ -1053,6 +1079,8 @@ def adopt_attached_parts(rig, sockets_out):
     for b in arm.bones:
         if "bfa_rig_attach" in b and (b.parent is None or not b.parent.name.startswith("SOCK-")):
             kind, side = b["bfa_rig_attach"], b.get("bfa_rig_attach_side", "")
+            if side.startswith(("Front.", "Hind.")):          # BFA #7394 - on all fours: the socket of that side, front or hind by position
+                side = side.split(".")[1]
             cands = [(n, nb) for n, nb in new if nb.get("bfa_rig_socket") == kind and (not side or nb.get("bfa_rig_socket_side", "") in (side, ""))]
             if side in ("L", "R"):
                 cands = [x for x in cands if x[1].get("bfa_rig_socket_side") == side] or cands

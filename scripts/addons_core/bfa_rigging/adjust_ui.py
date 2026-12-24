@@ -41,6 +41,9 @@ def _wrapped(layout, text, width=46):
 def draw_options(layout, context, inline=False):
     wm = context.window_manager
     s = A.ADJ
+    if s.get("flat_model") is not None:          # BFA #7394 - a flat limb has its own options
+        draw_flat_options(layout, context, inline)
+        return
     sk = s.get("skin_info") or {}
     multi = len(s.get("objs", {})) >= 2
     if multi:
@@ -64,6 +67,63 @@ def draw_options(layout, context, inline=False):
             _wrapped(layout, "%d pieces already rigged by another armature asset of the kit: left out (click a piece to take it)" % s["rigged"])
 
 
+# BFA #7394 - flat limbs: the pieces per segment, the question, how to correct, and the question about existing parents
+def draw_flat_options(layout, context, inline=False):
+    from . import flat_ui
+    wm = context.window_manager
+    layout.prop(wm, "bfa_rig_adj_parent", text="Attach pieces" if inline else "Attach pieces to bones")
+    layout.operator("bfa_rig.adjust_flip", text="" if inline else "Flip root end", icon='ARROW_LEFTRIGHT')
+    layout.operator("bfa_rig.adjust_flip_bend", text="" if inline else "Flip bend", icon='UV_SYNC_SELECT')
+    if not inline:
+        layout.label(text=flat_ui.legend())
+        _wrapped(layout, "Click a piece: in or out. Shift+click: next segment. Drag a handle to move a joint. F: flip root end.")
+
+
+def draw_confirm(layout, context, apply_text="Build"):
+    """Build and Cancel; while the question about old parents is open, Replace, Keep and Cancel"""
+    if A.ADJ.get("ask_parent"):
+        layout.operator("bfa_rig.adjust_apply", text="Replace", icon='CHECKMARK').parents = 'REPLACE'
+        layout.operator("bfa_rig.adjust_apply", text="Keep", icon='PINNED').parents = 'KEEP'
+    else:
+        sub = layout.column() if layout.direction == 'VERTICAL' else layout.row()
+        if A.ADJ.get("flat_model") is not None:
+            from . import flat_ui
+            sub.enabled = flat_ui.blocked() is None
+        sub.operator("bfa_rig.adjust_apply", text=apply_text, icon='CHECKMARK').parents = 'ASK'
+    layout.operator("bfa_rig.adjust_cancel", text="Cancel", icon='X')
+
+
+def parent_line():
+    """the question about old parents, with what Keep does to the limb (said before Build, not after)"""
+    from . import flat_ui
+    q = flat_ui.parent_questions()
+    if not q:
+        return "Replace the parents? Kept pieces will not follow"
+    return "Replace %d parent%s? Kept pieces will not follow" % (len(q), "" if len(q) == 1 else "s")
+
+
+def draw_flat_block(layout, context):
+    from . import flat_ui
+    w = header_width(context)
+    s = A.ADJ
+    if s.get("ask_parent"):
+        layout.label(text=parent_line(), icon='QUESTION')
+    else:
+        why = flat_ui.blocked()
+        if why:
+            layout.label(text=why, icon='QUESTION')
+        else:
+            if w >= 800:
+                layout.label(text=s["title"].replace("Adjust: ", "") + ":  " + flat_ui.legend())
+            else:
+                layout.label(text=flat_ui.legend())
+    draw_confirm(layout, context)
+    if w >= 1150:
+        row = layout.row(align=True)
+        draw_flat_options(row, context, inline=True)
+    layout.popover(panel="BFA_RIG_PT_adjust_options", text="", icon='DOWNARROW_HLT')
+
+
 SHORT_GUESS = {"tree": "from the object tree", "group": "from the group", "shape": "from the shape: check", "default": "default shape: check", "mesh": "from the mesh",
                "socket": "from a socket", "built": "as built"}
 
@@ -83,7 +143,9 @@ def draw_block(layout, context):
     BFA #7288: Build / Apply and Cancel are always visible. A narrow header gives up things in this order: the options inline, the guess text, the title (short
     form, then none), and the options go into one popover. Tiers by header width: 1150 and over: title, guess, Build, Cancel, checkboxes, popover; 800 to 1150: title,
     guess, Build, Cancel, Options; 640 to 800: short title, Build, Cancel, popover; under 640: Build, Cancel, popover."""
-    if A.active():
+    if A.active() and A.ADJ.get("flat_model") is not None:          # BFA #7394
+        draw_flat_block(layout, context)
+    elif A.active():
         s = A.ADJ
         w = header_width(context)
         apply_text = "Build" if s["kind"] == "drop" else "Apply"
@@ -143,8 +205,22 @@ class BFA_RIG_OT_adjust_apply(_Active, bpy.types.Operator):
     bl_idname = "bfa_rig.adjust_apply"
     bl_label = "Build"
     bl_options = {'REGISTER', 'UNDO'}
+    # BFA #7394 - flat pieces that have a parent already: asked once per build
+    parents: bpy.props.EnumProperty(items=[('ASK', "Ask", ""), ('REPLACE', "Replace", ""), ('KEEP', "Keep", "")], default='ASK', options={'HIDDEN', 'SKIP_SAVE'})
 
     def execute(self, context):
+        if A.ADJ.get("flat_model") is not None:          # BFA #7394
+            from . import flat_ui
+            why = flat_ui.blocked()
+            if why:
+                self.report({'WARNING'}, why)
+                return {'CANCELLED'}
+            if self.parents == 'ASK' and flat_ui.parent_questions():
+                A.ADJ["ask_parent"] = True
+                A._redraw()
+                self.report({'INFO'}, parent_line() + ": Replace, Keep or Cancel")
+                return {'CANCELLED'}
+            A.ADJ["replace_parents"] = self.parents != 'KEEP'
         try:
             text = A.apply_session(context)
         except Exception as ex:
@@ -288,6 +364,10 @@ class BFA_RIG_OT_adjust_flip(_Active, bpy.types.Operator):
     bl_options = {'REGISTER'}
 
     def execute(self, context):
+        if A.ADJ.get("flat_model") is not None:          # BFA #7394 - the pieces turn round with the joints
+            from . import flat_ui
+            flat_ui.flip()
+            return {'FINISHED'}
         A.push_history()
         for p in A.ADJ["parts"]:
             names = p["joint_names"]
@@ -340,7 +420,7 @@ class BFA_RIG_OT_adjust_toggle_object(_Active, bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return A.active() and bool(A.ADJ.get("objs")) and context.area is not None and context.area.type == 'VIEW_3D'
+        return A.active() and bool(A.ADJ.get("objs") or A.ADJ.get("flat_model")) and context.area is not None and context.area.type == 'VIEW_3D'          # BFA #7394
 
     def invoke(self, context, event):
         win = context.window
@@ -349,6 +429,13 @@ class BFA_RIG_OT_adjust_toggle_object(_Active, bpy.types.Operator):
             return {'PASS_THROUGH'}
         area, region, rv3d = hit
         o, d = drop.RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
+        if A.ADJ.get("flat_model") is not None:          # BFA #7394 - flat: in or out of the limb, next segment (Shift), or the place of an unclear joint
+            from . import flat_ui
+            if flat_ui.click(context, o, d, shift=event.shift) is None:
+                return {'PASS_THROUGH'}
+            self.released = False
+            context.window_manager.modal_handler_add(self)
+            return {'RUNNING_MODAL'}
         hits = A.placement_hits(context.evaluated_depsgraph_get(), o, d, list(A.ADJ["objs"]))
         if not hits:
             return {'PASS_THROUGH'}
@@ -381,8 +468,12 @@ class VIEW3D_PT_bfa_rig_adjust(bpy.types.Panel):
         lay = self.layout
         if A.active():
             lay.label(text=A.ADJ["title"])
-            lay.operator("bfa_rig.adjust_apply", text="Build" if A.ADJ["kind"] == "drop" else "Apply", icon='CHECKMARK')
-            lay.operator("bfa_rig.adjust_cancel", text="Cancel", icon='X')
+            if A.ADJ.get("flat_model") is not None:          # BFA #7394
+                from . import flat_ui
+                why = parent_line() if A.ADJ.get("ask_parent") else flat_ui.blocked()
+                if why:
+                    _wrapped(lay, why)
+            draw_confirm(lay.column(), context, "Build" if A.ADJ["kind"] == "drop" else "Apply")          # BFA #7394
             draw_options(lay, context)
         else:
             col = lay.column(align=True)
@@ -406,8 +497,7 @@ class _ToolShelfAdjust(bpy.types.Panel):
     def draw(self, context):
         col = self.layout.column(align=True)
         if A.active():
-            col.operator("bfa_rig.adjust_apply", text="Build" if A.ADJ["kind"] == "drop" else "Apply", icon='CHECKMARK')
-            col.operator("bfa_rig.adjust_cancel", text="Cancel", icon='X')
+            draw_confirm(col, context, "Build" if A.ADJ["kind"] == "drop" else "Apply")          # BFA #7394
         else:
             col.operator("bfa_rig.adjust_part", text="Asset", icon='BONE_DATA')          # under the "Adjust" heading; longer labels are cut off in the tool shelf
             col.operator("bfa_rig.adjust_rig", text="Rig", icon='ARMATURE_DATA')
@@ -440,11 +530,26 @@ def _alive_handler(*_a):
     A.check_alive()
 
 
+@bpy.app.handlers.persistent
+def _leave_handler(*_a):
+    """BFA #7394 - another file is opened, or this one again: the session belongs to the data that is going away (objects of the same names kept it on screen)"""
+    A.end_session(quiet=True)
+
+
+@bpy.app.handlers.persistent
+def _save_handler(*_a):
+    """BFA #7394 - the header menus the session collapsed are the artist's setting and are saved with the file: put them back for the save (the timer collapses them again)"""
+    A._menus_restore_all()
+
+
 def register():
     A.register()
     for h in (bpy.app.handlers.undo_post, bpy.app.handlers.redo_post, bpy.app.handlers.load_post):
         if _alive_handler not in h:
             h.append(_alive_handler)
+    for h, fn in ((bpy.app.handlers.load_pre, _leave_handler), (bpy.app.handlers.save_pre, _save_handler)):          # BFA #7394
+        if fn not in h:
+            h.append(fn)
     for c in classes:
         bpy.utils.register_class(c)
     wm = bpy.context.window_manager
@@ -452,6 +557,10 @@ def register():
     if kc is not None:
         km = kc.keymaps.new(name="3D View", space_type='VIEW_3D')
         kmi = km.keymap_items.new("bfa_rig.adjust_toggle_object", 'LEFTMOUSE', 'PRESS')
+        _keymaps.append((km, kmi))
+        kmi = km.keymap_items.new("bfa_rig.adjust_toggle_object", 'LEFTMOUSE', 'PRESS', shift=True)          # BFA #7394 - next segment
+        _keymaps.append((km, kmi))
+        kmi = km.keymap_items.new("bfa_rig.adjust_flip", 'F', 'PRESS')          # BFA #7394 - flip the root end (only while adjusting)
         _keymaps.append((km, kmi))
         kmi = km.keymap_items.new("bfa_rig.adjust_cancel", 'ESC', 'PRESS')
         _keymaps.append((km, kmi))
@@ -467,6 +576,9 @@ def unregister():
     for h in (bpy.app.handlers.undo_post, bpy.app.handlers.redo_post, bpy.app.handlers.load_post):
         if _alive_handler in h:
             h.remove(_alive_handler)
+    for h, fn in ((bpy.app.handlers.load_pre, _leave_handler), (bpy.app.handlers.save_pre, _save_handler)):          # BFA #7394
+        if fn in h:
+            h.remove(fn)
     for km, kmi in _keymaps:
         try:
             km.keymap_items.remove(kmi)

@@ -1,0 +1,426 @@
+{
+ "tag": "P_a_face",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true
+  },
+  {
+   "name": "adjust mode, three segments",
+   "ok": true,
+   "slots": [
+    [
+     "UpArm_L"
+    ],
+    [
+     "LoArm_L"
+    ],
+    [
+     "Hand_L"
+    ]
+   ]
+  },
+  {
+   "name": "clicks on the hand move no joint",
+   "ok": true,
+   "by": {
+    "shoulder": 0,
+    "elbow": 0,
+    "wrist": 0,
+    "hand_tip": 0
+   }
+  },
+  {
+   "name": "a click on the hand takes it out",
+   "ok": true,
+   "by": {
+    "0.3": true,
+    "0.55": true,
+    "0.8": true
+   }
+  },
+  {
+   "name": "Ctrl+Z puts it back",
+   "ok": true,
+   "now": [
+    [
+     "UpArm_L"
+    ],
+    [
+     "LoArm_L"
+    ],
+    [
+     "Hand_L"
+    ]
+   ]
+  },
+  {
+   "name": "Shift+click: next segment",
+   "ok": true,
+   "slots": [
+    [
+     "UpArm_L"
+    ],
+    [
+     "LoArm_L",
+     "Hand_L"
+    ],
+    [
+     "LoArm_L",
+     "Hand_L"
+    ]
+   ],
+   "legend": "upper 1  forearm 2  hand 2"
+  },
+  {
+   "name": "back",
+   "ok": true
+  },
+  {
+   "name": "elbow dragged in the plane",
+   "ok": true
+  },
+  {
+   "name": "F flips",
+   "ok": true
+  },
+  {
+   "name": "Esc leaves nothing",
+   "ok": true,
+   "bones": 1,
+   "was": 1,
+   "new": []
+  },
+  {
+   "name": "Enter builds",
+   "ok": true,
+   "bones": 14
+  },
+  {
+   "name": "one Ctrl+Z removes all",
+   "ok": true,
+   "bones": 1,
+   "mode": "EDIT_ARMATURE"
+  },
+  {
+   "name": "redo",
+   "ok": true,
+   "bones": 14
+  },
+  {
+   "name": "12: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "leg built in the same armature",
+   "ok": true,
+   "rigs": [
+    "Armature"
+   ],
+   "bones": 35
+  },
+  {
+   "name": "only the arm's pieces moved",
+   "ok": true,
+   "moved": {
+    "UpArm_L": 0.839,
+    "LoArm_L": 0.407,
+    "Hand_L": 0.2
+   }
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.1583309173583984
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1,
+  1
+ ],
+ "drag": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "07_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  },
+  "09_leg_thigh": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null
+  }
+ },
+ "fills": [
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   576
+  ],
+  [
+   [
+    0.25,
+    0.5,
+    1.0
+   ],
+   570
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   732
+  ],
+  [
+   [
+    0.2,
+    0.85,
+    0.35
+   ],
+   732
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   66
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   66
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   42
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   138
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   42
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   138
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   60
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   96
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   252
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   822
+  ],
+  [
+   [
+    0.95,
+    0.45,
+    0.15
+   ],
+   822
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   738
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   162
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   162
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   66
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   60
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   66
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   66
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   60
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1470
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   342
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   342
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1158
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1158
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1260
+  ],
+  [
+   [
+    0.02,
+    0.02,
+    0.02
+   ],
+   1260
+  ]
+ ],
+ "hand_click": {
+  "0.3": true,
+  "0.55": true,
+  "0.8": true
+ },
+ "blocked_hand_out": "Click where the hand starts",
+ "joints_moved_by_clicks_mm": {
+  "shoulder": 0,
+  "elbow": 0,
+  "wrist": 0,
+  "hand_tip": 0
+ },
+ "fk_moved": {
+  "fk_upper_arm.L": 0.0,
+  "fk_hand.L": 0.0,
+  "ik_hand.L": 0.2062
+ },
+ "elapsed_s": 51.1,
+ "all_ok": true
+}

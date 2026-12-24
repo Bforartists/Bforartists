@@ -1,0 +1,103 @@
+{
+ "tag": "sv",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "Armature Edit Mode with the shelf",
+   "ok": true,
+   "mode": "EDIT_ARMATURE",
+   "shelf": "VIEW3D_AST_bfa_rig_parts"
+  },
+  {
+   "name": "side view, near arm: only its own pieces",
+   "ok": true,
+   "chosen": [
+    [
+     "forearm.L",
+     "hand.L",
+     "upper_arm.L"
+    ],
+    [
+     [
+      "upper_arm.L"
+     ],
+     [
+      "forearm.L"
+     ],
+     [
+      "hand.L"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "03: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "side view, near leg: only its own pieces",
+   "ok": true,
+   "chosen": [
+    [
+     "foot.L",
+     "shin.L",
+     "thigh.L"
+    ],
+    [
+     [
+      "thigh.L"
+     ],
+     [
+      "shin.L"
+     ],
+     [
+      "foot.L"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "06: Build button found",
+   "ok": true,
+   "x": 910.5
+  },
+  {
+   "name": "one armature",
+   "ok": true,
+   "rigs": [
+    "Armature"
+   ],
+   "bones": 35
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.4999694824219
+   ],
+   "distance": 3.505814552307129
+  }
+ },
+ "drag_wiggles": [
+  1,
+  1
+ ],
+ "drag_state": {
+  "01_arm": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  },
+  "04_leg": {
+   "kind": "ok",
+   "flat": true,
+   "refused": null,
+   "reason": ""
+  }
+ },
+ "elapsed_s": 25.8,
+ "all_ok": true
+}
