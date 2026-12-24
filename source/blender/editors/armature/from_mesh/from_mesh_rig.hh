@@ -76,24 +76,25 @@ struct RigOptions {
    * of touching shells (a low-poly character or animal) keep their normal rig.
    */
   bool rigid_parts = false;
+  /**
+   * BFA - "Group Small Parts" (#7373): tiny loose parts (screws, spokes) count as one with the
+   * larger part they sit on when separate pieces are looked for (see #detect_assembly).
+   */
+  bool group_small_parts = false;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
 };
 
-/** What the analysis needs to know about the selected objects. */
+/** What the analysis needs to know about the rigged mesh. */
 struct AnalysisInput {
   TriMeshRef mesh;
   /** First vertex of every object and the total at the end, and the object names (piece bones). */
   Span<int> object_offsets;
   Span<std::string> object_names;
-  /** Only when exactly one mesh object is selected: its local X axis and origin (plane candidate),
-   * in the analysis frame.
-   */
-  bool single_object = false;
+  /** The object's local X axis and origin (plane candidate), in the analysis frame. */
   float3 local_x = float3(1.0f, 0.0f, 0.0f);
   float3 object_origin = float3(0.0f);
-  /** The world X axis and the world origin, as plane candidate when several objects are selected.
-   */
+  /** The world X axis (of the object's rotation) and the world origin, a second candidate. */
   float3 world_x = float3(1.0f, 0.0f, 0.0f);
   float3 world_origin = float3(0.0f);
   bool has_cursor = false;
