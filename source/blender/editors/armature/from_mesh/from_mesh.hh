@@ -543,6 +543,8 @@ struct WeightBone {
   /** Bones with the same joint id at head or tail share that joint (they blend there). */
   int joint_head = -1;
   int joint_tail = -1;
+  /** BFA - review 20 (#7373): a finger or toe bone, #smooth_weights never leaves it empty. */
+  bool digit = false;
 };
 
 /** Result of #detect_assembly: which shells are separate rigid parts that touch. */
@@ -690,6 +692,9 @@ struct VertexWeights {
  * falloff length.
  */
 VertexWeights smooth_weights(Span<float3> vertices, Span<WeightBone> bones, float blend = 0.5f);
+
+/** A palm, finger, thumb or toe bone, by its name in the rig (also `A.toe.01.L` of a piece). */
+bool is_digit_bone(const std::string &name);
 
 /** Each shell (label per vertex) follows the one bone most of its vertices are nearest to. */
 VertexWeights rigid_weights(Span<float3> vertices, Span<WeightBone> bones, Span<int> vertex_label);

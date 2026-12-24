@@ -12,8 +12,8 @@
  * Invariants and limits:
  * - Never divided: the root, the bones of recognized parts (hands, feet, fingers, toes, jaw,
  *   clavicles, head, neck), and every bone of an arm or leg that ends in a hand or foot (those
- * have their elbow or knee rule). Rigid pieces and Blocks have their own analysis and do not get
- * here.
+ *   have their elbow or knee rule), recognized or not: see #limbs_without_part. Rigid pieces and
+ *   Blocks have their own analysis and do not get here.
  * - A new joint goes to the middle of the cross section of the mesh at that place when this is
  *   close by, else it stays on the straight bone.
  * - In a symmetric rig the .R bones get the mirror image of the .L joints.
@@ -26,6 +26,7 @@
 
 #include "BLI_map.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_set.hh"
 
 #include "from_mesh_parts.hh"
 #include "from_mesh_section.hh"
@@ -45,6 +46,18 @@ constexpr float LONG_BONE_SIZE = 0.2f;
 constexpr float LONG_BONE_CHAIN = 1.3f;
 /** No bone is divided into more than this many. */
 constexpr int LONG_BONE_MAX_PARTS = 4;
+/* An arm or a leg whose hand or foot was not recognized: thigh and shin, upper arm and forearm
+ * stay whole. Own values, checked on the test units. */
+/** This many chains leave the end of the limb: fingers or toes ... */
+constexpr int FINGERS_MIN = 3;
+/** ... from its last part (share of its length), each shorter than this share of the limb. */
+constexpr float FINGERS_FROM = 0.7f, FINGER_LENGTH_MAX = 0.8f;
+/** A limb of this many bones and more has its elbow. */
+constexpr int JOINTED_ARM = 3;
+/** Two chains that both come down to the lowest point of the mesh (within this share of the
+ * diagonal) from at least this high are a pair of legs, when the higher one is at most this many
+ * times as high as the other. */
+constexpr float LEG_ON_GROUND = 0.06f, LEG_RISE_MIN = 0.3f, LEG_PAIR = 1.4f;
 /** A new joint leaves the straight line by at most this share of the diagonal (farther away the
  * cross section belongs to another part of the shape). */
 constexpr float CENTRE_MOVE_MAX = 0.05f;
@@ -103,7 +116,86 @@ static bool is_finger_name(const std::string &name)
   return starts_with_any(name, {"palm", "thumb", "f_", "toe"});
 }
 
+/** One named chain of the rig, its bones in order. */
+struct ChainInfo {
+  Vector<int> bones;
+  float length = 0.0f;
+};
+
+/**
+ * The chains that are an arm or a leg although no hand or foot was recognized at their end:
+ * fingers or toes leave the end, or two of them stand on the ground.
+ */
+static Set<std::string> limbs_without_part(const PartsContext &ctx,
+                                           const Vector<BoneSpec> &bones,
+                                           const Map<std::string, ChainInfo> &chains,
+                                           Span<std::string> key)
+{
+  Set<std::string> out;
+  /* A chain in the middle of a symmetric shape is a neck, a back or a tail, also when ears, eyes
+   * and a jaw leave its end. */
+  auto in_the_middle = [&](const std::string &chain) {
+    return ctx.symmetric && chain.back() == '|';
+  };
+  /* How far along its chain every bone ends. */
+  Vector<float> along(bones.size(), 0.0f);
+  for (const ChainInfo &chain : chains.values()) {
+    float sum = 0.0f;
+    for (const int i : chain.bones) {
+      sum += math::distance(bones[i].head, bones[i].tail);
+      along[i] = sum;
+    }
+  }
+  Map<std::string, int> fingers;
+  for (const ChainInfo &chain : chains.values()) {
+    const int parent = bones[chain.bones.first()].parent;
+    if (parent < 0) {
+      continue;
+    }
+    const ChainInfo *limb = chains.lookup_ptr(key[parent]);
+    if (limb && along[parent] >= FINGERS_FROM * limb->length &&
+        chain.length <= FINGER_LENGTH_MAX * limb->length)
+    {
+      fingers.lookup_or_add(key[parent], 0)++;
+    }
+  }
+  for (const auto item : fingers.items()) {
+    if (item.value >= FINGERS_MIN && !in_the_middle(item.key) &&
+        chains.lookup(item.key).bones.size() >= JOINTED_ARM)
+    {
+      out.add(item.key);
+    }
+  }
+
+  float ground = ctx.positions.is_empty() ? 0.0f : ctx.positions[0].z;
+  for (const float3 &p : ctx.positions) {
+    ground = std::min(ground, p.z);
+  }
+  Vector<std::pair<float, std::string>> legs;
+  for (const auto item : chains.items()) {
+    const float top = bones[item.value.bones.first()].head.z - ground;
+    const float end = bones[item.value.bones.last()].tail.z - ground;
+    if (item.value.bones.size() > 1 && !in_the_middle(item.key) &&
+        end < LEG_ON_GROUND * ctx.diagonal && top > LEG_RISE_MIN * ctx.diagonal)
+    {
+      legs.append({top, item.key});
+    }
+  }
+  if (legs.size() == 2 &&
+      std::max(legs[0].first, legs[1].first) <= LEG_PAIR * std::min(legs[0].first, legs[1].first))
+  {
+    out.add(legs[0].second);
+    out.add(legs[1].second);
+  }
+  return out;
+}
+
 }  // namespace
+
+bool is_digit_bone(const std::string &name)
+{
+  return is_finger_name(without_piece_prefix(name));
+}
 
 void split_long_bones(const PartsContext &ctx,
                       const SurfaceBVH &bvh,
@@ -129,7 +221,9 @@ void split_long_bones(const PartsContext &ctx,
   const float limit = std::max(LONG_BONE_MEDIAN * median, LONG_BONE_SIZE * ctx.diagonal);
 
   /* The arms and legs: every bone of the chain that carries a hand or a foot. */
-  auto key_of = [&](const int i) { return names[i].base + "|" + names[i].side; };
+  auto key_of = [&](const int i) {
+    return names[i].side ? names[i].base + "|" + names[i].side : names[i].base + "|";
+  };
   Map<std::string, int> limbs;
   for (const int i : bones.index_range()) {
     const int p = bones[i].parent;
@@ -150,13 +244,24 @@ void split_long_bones(const PartsContext &ctx,
     return index_of_name.lookup_default(name, -1);
   };
 
-  Map<std::string, Vector<float>> chain_lengths;
+  /* Arms and legs that have no recognized hand or foot. */
+  Vector<std::string> keys;
+  Map<std::string, ChainInfo> chains;
   for (const int i : bones.index_range()) {
-    chain_lengths.lookup_or_add_default(key_of(i)).append(
-        math::distance(bones[i].head, bones[i].tail));
+    keys.append(key_of(i));
+    if (!bones[i].no_deform) {
+      ChainInfo &chain = chains.lookup_or_add_default(keys[i]);
+      chain.bones.append(i);
+      chain.length += math::distance(bones[i].head, bones[i].tail);
+    }
   }
+  const Set<std::string> plain_limbs = limbs_without_part(ctx, bones, chains, keys);
+
   auto stands_out = [&](const int i) {
-    Vector<float> chain = chain_lengths.lookup(key_of(i));
+    Vector<float> chain;
+    for (const int k : chains.lookup(keys[i]).bones) {
+      chain.append(math::distance(bones[k].head, bones[k].tail));
+    }
     if (chain.size() < 3) {
       return true;
     }
@@ -209,7 +314,8 @@ void split_long_bones(const PartsContext &ctx,
   for (const int i : bones.index_range()) {
     const BoneSpec &b = bones[i];
     const std::string name = without_piece_prefix(names[i].base);
-    if (b.no_deform || names[i].number == 0 || limbs.contains(key_of(i)) || is_finger_name(name) ||
+    if (b.no_deform || names[i].number == 0 || limbs.contains(keys[i]) ||
+        plain_limbs.contains(keys[i]) || is_finger_name(name) ||
         starts_with_any(name, {"hand", "foot", "jaw", "shoulder", "head", "neck", "arm", "leg"}) ||
         math::distance(b.head, b.tail) <= limit || !stands_out(i))
     {
