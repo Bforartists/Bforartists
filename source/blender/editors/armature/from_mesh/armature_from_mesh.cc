@@ -2445,7 +2445,15 @@ static bool option_changed(PointerRNA *ptr, const char *name)
 static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult &rig)
 {
   Vector<std::string> out;
-  if (rig.method == "PIECES" &&
+  /* BFA - Blocks (#7373): the bones come from the boxes, not from a center line. */
+  if (rig.method == "BLOCKS" &&
+      (option_changed(ptr, "straighten") || option_changed(ptr, "spacing") ||
+       option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
+       option_changed(ptr, "variation")))
+  {
+    out.append(RPT_("Shape: Blocks - some changed options do not apply"));
+  }
+  else if (rig.method == "PIECES" &&
       (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
        option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
        option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
@@ -2518,6 +2526,26 @@ static std::vector<std::string> &last_stage_lines()
   return lines;
 }
 
+/** BFA - why Blocks did not take the mesh (#7373), for the end of a summary line. */
+static const char *blocks_refusal_text(const BlocksRefusal refusal)
+{
+  switch (refusal) {
+    case BlocksRefusal::NotBoxy:
+      return RPT_("the mesh is not made of boxes");
+    case BlocksRefusal::TooManyShells:
+      return RPT_("too many loose parts");
+    case BlocksRefusal::TooFewParts:
+      return RPT_("too few blocks were found");
+    case BlocksRefusal::Flush:
+      return RPT_("no creases between the blocks");
+    case BlocksRefusal::TooRound:
+      return RPT_("the blocks are not clean boxes");
+    case BlocksRefusal::None:
+      break;
+  }
+  return "";
+}
+
 /** The method that ran, in the words of the Shape option. */
 static std::string summary_method_text(const RigResult &rig)
 {
@@ -2534,6 +2562,21 @@ static std::string summary_method_text(const RigResult &rig)
       /* BFA - Separate Pieces was chosen on a selection without separate parts. */
       return rig.method == "BLOB" ? RPT_("Shape: Blob - no separate pieces found") :
                                     RPT_("Shape: Limbs and Sheets - no separate pieces found");
+    case FallbackKind::NoBlocks: {
+      /* BFA - Blocks (#7373) was chosen on a mesh that is not made of blocks: the rig Auto makes,
+       * with what it used and why. */
+      const char *used = rig.method == "PIECES" ? RPT_("Separate Pieces") :
+                         rig.method == "BLOB"   ? RPT_("Blob") :
+                         rig.method == "SINGLE" ? RPT_("one bone") :
+                                                  RPT_("Limbs and Sheets");
+      char line[160];
+      BLI_snprintf_utf8(line,
+                        sizeof(line),
+                        RPT_("Shape: %s - no Blocks, %s"),
+                        used,
+                        blocks_refusal_text(rig.blocks_refusal));
+      return line;
+    }
     case FallbackKind::None:
       break;
   }
@@ -2549,6 +2592,9 @@ static std::string summary_method_text(const RigResult &rig)
   }
   if (rig.method == "BLOB") {
     return RPT_("Shape: Blob");
+  }
+  if (rig.method == "BLOCKS") {
+    return RPT_("Shape: Blocks");
   }
   return RPT_("Shape: Limbs and Sheets");
 }
@@ -2593,6 +2639,11 @@ static WeightMode resolve_auto_weights(const WeightMode requested,
   }
   if (rig.method == "PIECES") {
     r_line = RPT_("Weights: Rigid - separate pieces in one object");
+    return WeightMode::Rigid;
+  }
+  /* BFA - Blocks (#7373): a block moves as a whole, see #RigResult::vertex_bone. */
+  if (rig.method == "BLOCKS") {
+    r_line = RPT_("Weights: Rigid - every block follows its own bones");
     return WeightMode::Rigid;
   }
   if (rig.method == "BLOB") {
@@ -2966,6 +3017,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   make_bone_names_fit(rig.bones);
   RNA_boolean_set(op->ptr, "used_pieces", rig.method == "PIECES");
+  RNA_boolean_set(op->ptr, "used_blocks", rig.method == "BLOCKS");
   bool lone_hand = false;
   for (const RecognizedHand &hand : rig.hands) {
     lone_hand |= hand.separate;
@@ -3037,7 +3089,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   };
   VertexWeights rigid_of_body;
   int dissolved_bones = 0;
-  if (weight_mode == WeightMode::Rigid && rig.method != "PIECES" && !capsules.is_empty()) {
+  /* BFA - Blocks (#7373) has the bone of every vertex, and its bones are all used. */
+  if (weight_mode == WeightMode::Rigid && rig.method != "PIECES" && rig.method != "BLOCKS" &&
+      !capsules.is_empty())
+  {
     rigid_of_body = to_all_bones(
         rigid_weights(world_vertices(*body), capsules, merged_vertex_shells(*body, 0)));
     Vector<bool> used(rig.bones.size(), false);
@@ -3320,8 +3375,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     const Mesh &mesh = *id_cast<const Mesh *>(body->data);
     bool done = false;
-    if (rig.method == "PIECES" &&
-        (weight_mode == WeightMode::Automatic || weight_mode == WeightMode::Rigid))
+    /* BFA - Blocks (#7373): Rigid gives every vertex the bone of its block; Automatic is the
+     * bone heat like for every other shape. */
+    if ((rig.method == "PIECES" &&
+         (weight_mode == WeightMode::Automatic || weight_mode == WeightMode::Rigid)) ||
+        (rig.method == "BLOCKS" && weight_mode == WeightMode::Rigid))
     {
       /* An assembly of parts: every part follows its own bone with weight 1. When the original
        * mesh has another vertex count than the evaluated one (a modifier that changes it), the
@@ -3620,6 +3678,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
            (weight_mode == WeightMode::Automatic || weight_mode == WeightMode::Rigid))
   {
     weights_line = RPT_("Weights: one bone per piece - the rig is separate pieces");
+  }
+  else if (rig.method == "BLOCKS" && weight_mode == WeightMode::Rigid) {
+    weights_line = RPT_("Weights: Rigid - every block follows its own bones");
   }
   else if (weight_mode == WeightMode::Automatic) {
     weights_line = RPT_("Weights: Automatic - the mesh follows the bones smoothly");
@@ -3921,8 +3982,9 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   layout.use_property_decorate_set(false);
   layout.use_property_split_set(true);
 
-  /* BFA - the building method as a 2 by 2 grid of icon buttons at the top: it was hidden in a
-   * dropdown and the maintainer did not find the modes (#7373). The enum is unchanged. */
+  /* BFA - the building method as a grid of icon buttons at the top: it was hidden in a
+   * dropdown and the maintainer did not find the modes (#7373). Auto on a row of its own, the
+   * four ways to build below it in two rows of two. */
   {
     layout.use_property_split_set(false);
     /* BFA - pieces and presets (#7373): the property's name above the grid (plain text, no icon)
@@ -3931,10 +3993,12 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     ui::Layout &grid = layout.column(true);
     ui::Layout &top = grid.row(true);
     top.prop_enum(ptr, "shape", "AUTO", std::nullopt, ICON_AUTO);
-    top.prop_enum(ptr, "shape", "LIMBS", std::nullopt, ICON_BONE_DATA);
+    ui::Layout &middle = grid.row(true);
+    middle.prop_enum(ptr, "shape", "LIMBS", std::nullopt, ICON_BONE_DATA);
+    middle.prop_enum(ptr, "shape", "BLOB", std::nullopt, ICON_META_BALL);
     ui::Layout &bottom = grid.row(true);
-    bottom.prop_enum(ptr, "shape", "BLOB", std::nullopt, ICON_META_BALL);
     bottom.prop_enum(ptr, "shape", "PIECES", std::nullopt, ICON_SEPARATE_LOOSE);
+    bottom.prop_enum(ptr, "shape", "BLOCKS", std::nullopt, ICON_MESH_CUBE);
     layout.separator();
     layout.use_property_split_set(true);
   }
@@ -3944,6 +4008,8 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   const bool pieces = RNA_boolean_get(ptr, "used_pieces");
   const bool template_only = RNA_boolean_get(ptr, "lone_hand");
   const Shape shape = Shape(RNA_enum_get(ptr, "shape"));
+  /* BFA - Blocks (#7373): no center line, no parts templates (not after a fallback to Auto). */
+  const bool blocks = RNA_boolean_get(ptr, "used_blocks");
   if (RNA_boolean_get(ptr, "has_followers")) {
     layout.prop(ptr, "selected_objects", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
@@ -3970,7 +4036,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     row.prop_enum(ptr, "detail_preset", "HIGH", std::nullopt, ICON_NONE);
     layout.use_property_split_set(true);
   }
-  if (!pieces && !template_only) {
+  if (!pieces && !template_only && !blocks) {
     /* BFA - Bone Length has its place under Auto Bone Length, shown when that is off, with the
      * disclosure triangle of the Bforartists sub-sections. */
     const bool automatic = RNA_boolean_get(ptr, "bone_length_auto");
@@ -3985,7 +4051,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     }
   }
   layout.prop(ptr, "max_bones", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-  if (!pieces && !template_only) {
+  if (!pieces && !template_only && !blocks) {
     layout.prop(ptr, "straighten", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     layout.prop(ptr, "spacing", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     layout.prop(ptr, "root", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -3995,12 +4061,14 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   if (!pieces) {
     layout.prop(ptr, "symmetry", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     /* BFA - smart parts (#7373): checkbox before its label, like the others. */
-    layout.prop(ptr, "recognize_parts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    if (!blocks) {
+      layout.prop(ptr, "recognize_parts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    }
   }
   layout.prop(ptr, "bone_colors", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(true);
   layout.prop(ptr, "display_type", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-  if (!pieces) {
+  if (!pieces && !blocks) {
     layout.prop(ptr, "variation", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
   layout.use_property_split_set(false);
@@ -4303,6 +4371,12 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        ICON_SEPARATE_LOOSE,
        "Separate Pieces",
        "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"},
+      {int(Shape::Blocks),
+       "BLOCKS",
+       ICON_MESH_CUBE,
+       "Blocks",
+       "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and "
+       "knees. Other meshes are built as with Auto"},
   };
   /* BFA - pieces and presets (#7373): icons on the entries of Spacing, Root and Weights (existing
    * icons, dedicated ones can replace them later). */
@@ -4347,8 +4421,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "AUTO",
        ICON_AUTO,
        "Auto",
-       "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when "
-       "the Shape is Blob, Automatic for the rest"},
+       "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, "
+       "Smooth when the Shape is Blob, Automatic for the rest"},
       {int(WeightMode::Automatic),
        "AUTOMATIC",
        ICON_MOD_VERTEX_WEIGHT,
@@ -4429,7 +4503,9 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .default_value(false)
       .skip_save();
   /* BFA - what the last run was, for the redo panel: which options it shows. */
-  for (const char *name : {"has_followers", "used_pieces", "many_parts", "lone_hand"}) {
+  for (const char *name :
+       {"has_followers", "used_pieces", "used_blocks", "many_parts", "lone_hand"})
+  {
     srna.add_bool(name).default_value(false).hidden().skip_save();
   }
   srna.add_float("detail", PROP_FACTOR)

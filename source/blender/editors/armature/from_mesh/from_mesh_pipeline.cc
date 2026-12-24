@@ -2076,8 +2076,10 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
     lone_hand |= hand.separate;
   }
   /* BFA - Separate pieces have no center line to put a root on and the redo panel hides Root for
-   * them, so a value left over from another run must not move the root bone. */
-  const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES") && !lone_hand &&
+   * them, so a value left over from another run must not move the root bone. Blocks the same. */
+  const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES" ||
+                         R.method == "BLOCKS") &&
+                        !lone_hand &&
                         first.head.z - lo.z > 2.0f * length;
   if (standing) {
     root.head = float3(first.head.x, first.head.y, lo.z);
@@ -2106,7 +2108,25 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
 
 RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
 {
-  RigResult R = analyse_rig_first(in, opts, progress);
+  /* BFA - Blocks (#7373) makes its own bones from the box-like parts of the mesh. A mesh that is
+   * not made of blocks gets exactly the rig Shape Auto makes, and the summary says why. */
+  RigResult R;
+  if (opts.shape == Shape::Blocks && !in.mesh.positions.is_empty()) {
+    R = build_blocks_rig(in, opts, progress);
+    if (R.finished && R.bones.is_empty()) {
+      const BlocksRefusal refusal = R.blocks_refusal;
+      RigOptions automatic = opts;
+      automatic.shape = Shape::Auto;
+      R = analyse_rig(in, automatic, progress);
+      R.fallback = FallbackKind::NoBlocks;
+      R.blocks_refusal = refusal;
+      return R;
+    }
+    limit_bones(R, opts.max_bones);
+  }
+  else {
+    R = analyse_rig_first(in, opts, progress);
+  }
   if (R.finished && R.bones.is_empty() && !in.mesh.positions.is_empty()) {
     R = analyse_rig_fallback(in, opts, R.method, progress);
     limit_bones(R, opts.max_bones);

@@ -39,7 +39,8 @@ namespace blender::ed::armature::from_mesh {
 /** \name Options and result of the whole analysis
  * \{ */
 
-enum class Shape : int { Auto = 0, Limbs = 1, Blob = 2, Pieces = 3 };
+/* BFA - Blocks (#7373): box-like parts cut from one mesh, see from_mesh_blocks.cc. */
+enum class Shape : int { Auto = 0, Limbs = 1, Blob = 2, Pieces = 3, Blocks = 4 };
 enum class Spacing : int { Auto = 0, Even = 1, Follow = 2 };
 enum class RootMode : int { Lowest = 0, Thickest = 1, Cursor = 2 };
 
@@ -152,6 +153,26 @@ enum class FallbackKind : int {
    * centre line made the rig and the user is told (#7373, option report).
    */
   NoPieces,
+  /**
+   * BFA - Blocks was chosen and the mesh is not made of blocks (see #BlocksRefusal): the rig is
+   * the one Auto makes.
+   */
+  NoBlocks,
+};
+
+/** BFA - why the Blocks shape did not take the mesh (#7373). */
+enum class BlocksRefusal : int {
+  None,
+  /** Its faces do not stand square on three directions. */
+  NotBoxy,
+  /** More separate shells than the cut looks at. */
+  TooManyShells,
+  /** Less than three parts, or a part of the shape got no bone. */
+  TooFewParts,
+  /** One surface with few parts: arms or legs are welded flush to the body. */
+  Flush,
+  /** The parts do not fill their boxes. */
+  TooRound,
 };
 
 /**
@@ -225,6 +246,8 @@ struct RigResult {
   int chains = 0;
   /** Set when no method found a centre line and the next best rig was made. */
   FallbackKind fallback = FallbackKind::None;
+  /** BFA - why Blocks was not used (with #FallbackKind::NoBlocks). */
+  BlocksRefusal blocks_refusal = BlocksRefusal::None;
   /** False when the progress callback stopped the run. */
   bool finished = true;
   Vector<NamedValue> timing;
@@ -247,6 +270,15 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame);
 
 /** Boundary edges exist: an open mesh (trousers, a boot). */
 bool has_boundary_edges(const TriMeshRef &mesh);
+
+/**
+ * BFA - the Blocks shape (#7373, from_mesh_blocks_rig.cc): the rig of a mesh made of box-like
+ * parts, method "BLOCKS", with one bone per vertex in RigResult::vertex_bone. No root bone yet.
+ * No bones and RigResult::blocks_refusal set when the mesh is not made of blocks.
+ */
+RigResult build_blocks_rig(const AnalysisInput &input,
+                           const RigOptions &options,
+                           ProgressFn progress);
 
 /**
  * The whole analysis: assembly check, mirror plane, centre line (Auto picks the method), graph
