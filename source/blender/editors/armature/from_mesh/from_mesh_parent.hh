@@ -23,6 +23,7 @@
 
 namespace blender {
 
+struct bContext;
 struct Collection;
 struct Depsgraph;
 struct Main;
@@ -104,6 +105,11 @@ void set_object_parent(Object &ob,
 Collection *rig_collection(Main *bmain, Scene *scene, ViewLayer *view_layer, const Object *ob);
 /** \a ob has a live rig made by Armature from Mesh. */
 bool has_mesh_rig(const Object &ob);
+/**
+ * Take what a deleted rig of Armature from Mesh left behind off the objects, before the other tool
+ * runs. Objects with a live rig are not touched, nothing moves. Returns the number cleaned.
+ */
+int clean_mesh_leftovers(bContext *C, ReportList *reports, Span<Object *> objects);
 /** Delete generated armatures nothing uses any more; other children keep their place. */
 void delete_rigs_if_unused(Main *bmain,
                            Scene *scene,

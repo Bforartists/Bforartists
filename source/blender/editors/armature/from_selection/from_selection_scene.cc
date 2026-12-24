@@ -13,7 +13,9 @@
  * (parent matrix * parent inverse) is the same after Remove as before it, so no object moves.
  * When that is what the old parent gives with its old inverse, the old fields come back exactly.
  * When something was moved since, only the parent inverse is adjusted and the object's own
- * location, rotation and scale stay untouched.
+ * location, rotation and scale stay untouched. One exception: an old parent that moves by itself
+ * (animation, constraints). The object left on it as it was before the run belongs where that
+ * parent is at the current frame; adjusting the inverse to one frame would break the animation.
  */
 
 #include <cmath>
@@ -26,7 +28,9 @@
 
 #include "BLT_translation.hh"
 
+#include "BKE_anim_data.hh"
 #include "BKE_collection.hh"
+#include "BKE_constraint.h"
 #include "BKE_context.hh"
 #include "BKE_deform.hh"
 #include "BKE_idprop.hh"
@@ -39,6 +43,9 @@
 #include "BKE_object_deform.h"
 #include "BKE_report.hh"
 
+#include "DNA_action_types.h"
+#include "DNA_anim_types.h"
+#include "DNA_constraint_types.h"
 #include "DNA_mesh_types.h"
 #include "DNA_modifier_types.h"
 #include "DNA_object_types.h"
@@ -110,6 +117,78 @@ struct Restore {
   float4x4 before = float4x4::identity();
 };
 
+bool is_animated(const Object &ob)
+{
+  const AnimData *adt = ob.adt;
+  return adt != nullptr && (adt->action != nullptr || !BLI_listbase_is_empty(&adt->drivers) ||
+                            !BLI_listbase_is_empty(&adt->nla_tracks));
+}
+
+/** \a ob or something above it moves without the user. */
+static bool moves_by_itself(const Object *ob)
+{
+  for (; ob != nullptr; ob = ob->parent) {
+    if (is_animated(*ob) || !BLI_listbase_is_empty(&ob->constraints)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+Set<const Object *> local_space_objects(Main &bmain)
+{
+  Set<const Object *> result;
+  auto read_constraints = [&](const Object *owner, ListBaseT<bConstraint> &constraints) {
+    for (bConstraint &con : constraints) {
+      if (con.flag & CONSTRAINT_OFF) {
+        continue;
+      }
+      if (owner != nullptr && con.ownspace == CONSTRAINT_SPACE_LOCAL) {
+        result.add(owner);
+      }
+      ListBaseT<bConstraintTarget> targets = {nullptr, nullptr};
+      if (BKE_constraint_targets_get(&con, &targets)) {
+        for (const bConstraintTarget &target : targets) {
+          if (target.tar != nullptr && target.subtarget[0] == '\0' &&
+              target.space == CONSTRAINT_SPACE_LOCAL)
+          {
+            result.add(target.tar);
+          }
+        }
+        BKE_constraint_targets_flush(&con, &targets, true);
+      }
+    }
+  };
+  for (Object &ob : bmain.objects) {
+    read_constraints(&ob, ob.constraints);
+    if (ob.pose != nullptr) {
+      for (bPoseChannel &pchan : ob.pose->chanbase) {
+        read_constraints(nullptr, pchan.constraints);
+      }
+    }
+  }
+  BKE_animdata_main_cb(&bmain, [&](ID * /*id*/, AnimData *adt) {
+    for (const FCurve &fcurve : adt->drivers) {
+      if (fcurve.driver == nullptr) {
+        continue;
+      }
+      for (const DriverVar &var : fcurve.driver->variables) {
+        if (var.type != DVAR_TYPE_TRANSFORM_CHAN) {
+          continue;
+        }
+        const DriverTarget &target = var.targets[0];
+        if (target.id != nullptr && GS(target.id->name) == ID_OB &&
+            target.pchan_name[0] == '\0' && (target.flag & DTAR_FLAG_LOCALSPACE) &&
+            (target.flag & DTAR_FLAG_LOCAL_CONSTS))
+        {
+          result.add(reinterpret_cast<const Object *>(target.id));
+        }
+      }
+    }
+  });
+  return result;
+}
+
 static float4x4 contribution(Depsgraph *depsgraph, Scene *scene, Object *ob)
 {
   if (ob->parent == nullptr) {
@@ -128,6 +207,17 @@ static bool nearly_equal(const float4x4 &a, const float4x4 &b)
     }
   }
   return worst <= 1e-5f * scale;
+}
+
+/** Is the object where the run left it: nobody posed the armature or moved it since? */
+static bool still_placed(const Object &ob, const float4x4 &current)
+{
+  const IDProperty *prop = property(ob, PROP_PLACED);
+  if (prop == nullptr || prop->type != IDP_ARRAY || prop->subtype != IDP_FLOAT || prop->len != 16)
+  {
+    return false;
+  }
+  return nearly_equal(float4x4(static_cast<const float *>(prop->data.pointer)), current);
 }
 
 static Restore read_restore(Depsgraph *depsgraph, Scene *scene, Object *ob, const Object *rig)
@@ -149,6 +239,12 @@ static Restore read_restore(Depsgraph *depsgraph, Scene *scene, Object *ob, cons
     from_mesh::apply_parent_fields(*ob, plan.old);
     plan.before = contribution(depsgraph, scene, ob);
     from_mesh::apply_parent_fields(*ob, now);
+    if (plan.old.parent != nullptr && still_placed(*ob, plan.current) &&
+        moves_by_itself(plan.old.parent))
+    {
+      /* The old fields come back exactly, whatever the parent does at this frame. */
+      plan.current = plan.before;
+    }
   }
   return plan;
 }
@@ -233,7 +329,9 @@ static void strip_object(
     BKE_object_defgroup_active_index_set(ob, IDP_int_get(prop));
   }
   from_mesh::remove_parent_record(*ob, PARENT_KEYS);
-  for (const char *name : {PROP_RIG, PROP_GROUP, PROP_MODIFIER, PROP_ACTIVE_GROUP, PROP_ACTIVE}) {
+  for (const char *name :
+       {PROP_RIG, PROP_GROUP, PROP_MODIFIER, PROP_ACTIVE_GROUP, PROP_PLACED, PROP_ACTIVE})
+  {
     if (IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, name)) {
       IDP_FreeFromGroup(ob->id.properties, prop);
     }
