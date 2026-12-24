@@ -660,7 +660,7 @@ def _nearest_bone(rig, pos):
         return min((closest(b) for b in spine), key=lambda x: x[2]) + ("nearest bone of the spine",)
     if "root" in rig.data.bones:
         return closest(rig.data.bones["root"]) + ("the rig's root bone (it has no spine)",)
-    cand = [b for b in rig.data.bones if not b.name.startswith("SOCK-") and (b.use_deform or any(c.name in ("FK", "IK", "Controls") for c in b.collections))]
+    cand = [b for b in rig.data.bones if not b.name.startswith("SOCK-") and (b.use_deform or any(c.name in ("FK", "IK", "Controls") or c.name.endswith((" FK", " IK")) for c in b.collections))]          # BFA #7394 - per-limb FK and IK collections
     if not cand:
         return None
     return min((closest(b) for b in cand), key=lambda x: x[2]) + ("nearest bone",)
@@ -1236,6 +1236,7 @@ def build_from_state(context, state, defn, opts=None):
         from . import flat_attach
         rep["flat_attach"] = flat_attach.attach(context, out, rep["deform_bones"], [p for _n, p, _s in t["joints"]], opts["flat"]["model"], replace=opts["flat"]["replace"])
     LAST_BUILT.clear()
+    BUILT_EARLIER.clear()          # BFA #7394
     LAST_BUILT.update(dict(armature=rep["armature"], new_armature=rep["new_armature"], bones=rep["bones"], collection=rep["part_collection"],
                            mesh=body.name if body is not None else None, deform_bones=rep["deform_bones"], weights_before=weights_before,
                            new_objects=sorted(set(o.name for o in bpy.data.objects) - before), parent_before=parent_before, reparented=rep.get("reparented", []),
@@ -1279,7 +1280,7 @@ def _clean_failed_build(context, before, before_arm, rig, bones_before, colls_be
         for n in set(rig.data.collections_all.keys()) - colls_before:
             c = rig.data.collections_all.get(n)
             if c is not None:
-                rig.data.collections.remove(c)
+                build_part.remove_part_collection(rig.data, c)          # BFA #7394
         if rig.animation_data and new_bones:
             for fc in [f for f in rig.animation_data.drivers if any(('"%s"' % n) in f.data_path for n in new_bones)]:
                 rig.animation_data.drivers.remove(fc)
@@ -1299,6 +1300,9 @@ def last_built_valid():
     if rig is None or (L["new_armature"] is False and L["bones"] and L["bones"][0] not in rig.data.bones):
         return False
     return True
+
+
+BUILT_EARLIER = []          # BFA #7394 - the limbs built before the last one in the same Build (several drops): Remove Last gives them back in turn
 
 
 def remove_last_built():
@@ -1366,11 +1370,13 @@ def remove_last_built():
         bpy.ops.object.mode_set(mode='OBJECT')
         col = rig.data.collections_all.get(L["collection"]) if L.get("collection") else None
         if col is not None:
-            rig.data.collections.remove(col)
+            build_part.remove_part_collection(rig.data, col)          # BFA #7394
         if rig.animation_data:
             for fc in [f for f in rig.animation_data.drivers if any(('"%s"' % n) in f.data_path for n in L["bones"])]:
                 rig.animation_data.drivers.remove(fc)
     L.clear()
+    if BUILT_EARLIER:
+        L.update(BUILT_EARLIER.pop())
     return "removed"
 
 
@@ -1604,6 +1610,10 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         if st.get("flat_refused"):          # BFA #7394 - refuse, do not guess: no default shape on a flat character
             self.report({'WARNING'}, "Nothing built: %s" % st["flat_refused"])
             print("BFA_RIG flat refused: %s" % st["flat_refused"])
+            return self.cancel_drop(context)
+        from . import adjust as A_
+        if A_.active() and A_.ADJ.get("flat_model") is not None and st.get("flat") is None:          # BFA #7394 - flat limbs wait: nothing else may replace or join them
+            self.report({'WARNING'}, "Nothing built: Build or Cancel the flat limbs first")
             return self.cancel_drop(context)
         if st.get("kind") != "ok":
             st = self.default_for_empty(context, st)           # BFA #7288: nothing found: the adjust mode opens with the part's default shape at the drop point
