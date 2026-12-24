@@ -185561,8 +185561,8 @@ msgid "Parented"
 msgstr "设为子级"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "按绑定的构建方式选择权重：分离部件用刚性，形状为团块时用平滑，其余用自动"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "按绑定的构建方式选择权重：分离部件和方块用刚性，形状为团块时用平滑，其余用自动"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -185995,3 +185995,59 @@ msgstr "已识别：动物头部（耳朵：%d）"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "已识别：动物头部"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "方块"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "用于方块状和体素风格的网格：切分为盒状部件，每个部件一根骨骼，并带肘部和膝盖。其他网格按自动方式构建"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "外形：方块"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "外形：方块 - 部分更改的选项不适用"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "外形：%s - 无法使用方块，%s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "单根骨骼"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "网格生成骨架完成。骨骼：%d，%.1f s。外形：无法使用方块，已按自动方式构建 - 见信息编辑器"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "网格不是由盒子组成的"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "松散部件过多"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "找到的方块过少"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "部分部件悬浮得离其余部分太远"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "方块之间没有折痕"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "方块不是规整的盒子"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "权重：刚性 - 每个方块跟随自己的骨骼"

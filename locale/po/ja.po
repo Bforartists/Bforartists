@@ -186412,8 +186412,8 @@ msgid "Parented"
 msgstr "ペアレント"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "リグの作られ方に合ったウェイトを選びます: 分離パーツは剛体、シェイプが塊の場合はスムーズ、それ以外は自動"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "リグの作られ方に合ったウェイトを選びます: 分離パーツとブロックは剛体、シェイプが塊の場合はスムーズ、それ以外は自動"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -186846,3 +186846,59 @@ msgstr "認識: 動物の頭 (耳: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "認識: 動物の頭"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "ブロック"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "ブロック状やボクセル調のメッシュ向け: 箱状のパーツに分割し、それぞれに 1 本のボーン、肘と膝を作ります。その他のメッシュは自動と同じ方法で作成します"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "シェイプ: ブロック"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "シェイプ: ブロック - 変更した一部のオプションは適用されません"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "シェイプ: %s - ブロックは不可、%s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "ボーン 1 本"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。シェイプ: ブロックは不可、自動で作成しました - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "メッシュが箱でできていません"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "分離したパーツが多すぎます"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "見つかったブロックが少なすぎます"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "一部のパーツが他から離れすぎて浮いています"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "ブロックの間に折り目がありません"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "ブロックがきれいな箱ではありません"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "ウェイト: 剛体 - 各ブロックはそれぞれのボーンに追従します"

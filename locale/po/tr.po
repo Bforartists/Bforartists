@@ -138373,8 +138373,8 @@ msgid "Parented"
 msgstr "Ebeveynli"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Rig'in nasıl oluşturulduğuna uyan ağırlıkları seçer: ayrı parçalar için Katı, Şekil Küme olduğunda Pürüzsüz, geri kalanı için Otomatik"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Rig'in nasıl oluşturulduğuna uyan ağırlıkları seçer: ayrı parçalar ve Bloklar için Katı, Şekil Küme olduğunda Pürüzsüz, geri kalanı için Otomatik"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -138807,3 +138807,59 @@ msgstr "Tanındı: hayvan başı (kulaklar: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Tanındı: hayvan başı"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Bloklar"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Bloklu ve voksel tarzı örgüler için: her biri tek kemikli, dirsekli ve dizli kutu biçiminde parçalara bölünür. Diğer örgüler Otomatik ile olduğu gibi oluşturulur"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Şekil: Bloklar"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Şekil: Bloklar - değiştirilen bazı seçenekler uygulanmaz"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Şekil: %s - Bloklar yok, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "tek kemik"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Örgüden Armatür tamamlandı. Kemikler: %d, %.1f s. Şekil: Bloklar yok, Otomatik olarak oluşturuldu - Bilgi düzenleyicisine bakın"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "örgü kutulardan oluşmuyor"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "çok fazla gevşek parça var"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "çok az blok bulundu"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "bazı parçalar diğerlerinden çok uzakta duruyor"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "bloklar arasında kıvrım yok"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "bloklar düzgün kutu değil"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Ağırlıklar: Katı - her blok kendi kemiklerini izler"

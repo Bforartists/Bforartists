@@ -185562,8 +185562,8 @@ msgid "Parented"
 msgstr "Привязка к родителю"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Выбирает веса по тому, как построен риг: «Жёсткие» для отдельных частей, «Сглаживание», когда форма «Комок», и «Автоматически» для остального"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Выбирает веса по тому, как построен риг: «Жёсткие» для отдельных частей и «Блоков», «Сглаживание», когда форма «Комок», и «Автоматически» для остального"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -185996,3 +185996,59 @@ msgstr "Распознано: голова животного (уши: %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Распознано: голова животного"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Блоки"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Для блочных и воксельных мешей: разрезаются на части в виде коробок, по одной кости на каждую, с локтями и коленями. Остальные меши строятся как в режиме «Авто»"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Форма: Блоки"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Форма: Блоки - некоторые изменённые параметры не действуют"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Форма: %s - не Блоки, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "одна кость"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Арматура из меша готова. Кости: %d, %.1f s. Форма: не Блоки, построено как «Авто» - см. редактор «Информация»"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "меш не состоит из коробок"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "слишком много отдельных кусков"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "найдено слишком мало блоков"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "некоторые части висят слишком далеко от остальных"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "нет складок между блоками"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "блоки не являются ровными коробками"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Веса: Жёсткие - каждый блок следует за своими костями"

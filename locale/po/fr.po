@@ -184096,8 +184096,8 @@ msgid "Parented"
 msgstr "Parenté"
 
 # BFA - machine translated, please review
-msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces, Smooth when the Shape is Blob, Automatic for the rest"
-msgstr "Choisit les poids adaptés à la façon dont l'armature a été construite : Rigide pour des pièces séparées, Adoucir quand la Forme est Masse, Automatique pour le reste"
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Choisit les poids adaptés à la façon dont l'armature a été construite : Rigide pour des pièces séparées et Blocs, Adoucir quand la Forme est Masse, Automatique pour le reste"
 
 # BFA - machine translated, please review
 msgid "Weights: Rigid - separate pieces in one object"
@@ -184530,3 +184530,59 @@ msgstr "Reconnu : tête d'animal (oreilles : %d)"
 # BFA - machine translated, please review
 msgid "Recognized: animal head"
 msgstr "Reconnu : tête d'animal"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Blocs"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Pour les maillages en blocs et de style voxel : découpés en parties en forme de boîte avec un os chacune, coudes et genoux. Les autres maillages sont construits comme avec Auto"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Forme : Blocs"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Forme : Blocs - certaines options modifiées ne s'appliquent pas"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Forme : %s - pas de Blocs, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "un seul os"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Armature depuis maillage terminée. Os : %d, %.1f s. Forme : pas de Blocs, construit comme Auto - voir l'éditeur Infos"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "le maillage n'est pas fait de boîtes"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "trop de parties détachées"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "trop peu de blocs trouvés"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "certaines parties flottent trop loin du reste"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "aucun pli entre les blocs"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "les blocs ne sont pas des boîtes nettes"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Poids : Rigide - chaque bloc suit ses propres os"
