@@ -6,8 +6,8 @@ proposal is lit up; Next takes it), try it (drag a joint, the whole rig stretche
 plug into it, and a name. The result is an ordinary part contract (contract.py): leaving at any step opens Asset Edit Mode with the answers filled in, and Save Armature
 Asset is the same function Asset Edit Mode uses.
 
-While the wizard is on the armature object is hidden and every bone is drawn here (in the rest pose), so that only what belongs to the step is bright. The object comes back
-on every way out, and before a file is saved.
+BFA #7405: the wizard runs in Armature Edit Mode with the Armature Asset tool; the tool has Blender's bone drawing off and every bone is drawn here (in the rest pose), so that
+only what belongs to the step is bright. Its keys are the tool's keys, its step text is in the hint at the top (hint.py). With `subset` it works on the selected bones only.
 """
 import itertools
 import math
@@ -80,12 +80,19 @@ def bend_index():
 
 
 # --------------------------------------------------------------------------------------------- the places of the rig
+def arm_bones(arm=None):
+    """the bones the wizard is about: all, or the ones that were selected for Make Asset from Selected Bones"""
+    arm = arm or rig_of().data
+    sub = WZ.get("subset")
+    return [b for b in arm.bones if not sub or b.name in sub]
+
+
 def places():
     """every place a joint can be: [(bone, end, rest position in the armature's space)], one per spot, a deform bone preferred, then a head (what turns there)"""
     arm = rig_of().data
     out = []
     tol = WZ["tol"]
-    for b in sorted(arm.bones, key=lambda b: not b.use_deform):
+    for b in sorted(arm_bones(arm), key=lambda b: not b.use_deform):
         for end in ("head", "tail"):
             p = Vector(b.head_local if end == "head" else b.tail_local)
             if not any((p - o[2]).length < tol for o in out):
@@ -108,7 +115,7 @@ def chain_points(bones):
 
 def long_chain(arm):
     """the longest connected chain of deform bones, however sharply it turns: an insect leg zigzags and contract.longest_chain takes a sharp turn for a side branch"""
-    pool = {b.name for b in arm.bones if b.use_deform} or set(arm.bones.keys())
+    pool = {b.name for b in arm_bones(arm) if b.use_deform} or {b.name for b in arm_bones(arm)}
     memo = {}
 
     def down(b):
@@ -129,7 +136,7 @@ def propose(n, at):
     """n joints on the rig's main chain: the ends, and the points that fit the template's shares of the length best, a bend counting for and the inside of a split bone
     (thigh, thigh.001) against. -> [dict(bone, end) or None]"""
     arm = rig_of().data
-    bones = C.longest_chain(arm)
+    bones = C.longest_chain(arm) if not WZ.get("subset") else long_chain(arm)
     if len(bones) + 1 < n:
         bones = long_chain(arm) or bones
     if not bones:
@@ -178,6 +185,8 @@ def joint_names(tpl, n):
 def set_template(tpl, n=None):
     """the answer to "What is it?": the joints of the template, each with its proposal"""
     guess = WZ["guess"]
+    if tpl == "propose" and WZ.get("subset"):
+        tpl = "chain"
     if tpl == "propose":
         v = guess["variants"][0]
         tpl = guess["kind"] if guess["kind"] in TEMPLATES else "chain"
@@ -190,7 +199,7 @@ def set_template(tpl, n=None):
         if n is None:
             n = len(t["joints"])
             if tpl in ("tail", "chain", "spine"):          # as many as the rig's chain has places, at least three
-                chain = long_chain(rig_of().data) if tpl == "chain" else C.longest_chain(rig_of().data)
+                chain = long_chain(rig_of().data) if tpl == "chain" or WZ.get("subset") else C.longest_chain(rig_of().data)
                 n = max(3, min(len(chain) + 1, 8 if tpl != "spine" else 5))
         at = t["at"] if t["at"] and len(t["at"]) == n else None
         WZ["joints"] = propose(n, at)
@@ -348,7 +357,7 @@ def preview_bones():
 def placed_chain(arm):
     """the longest run of deform bones that lie end to start, whoever their parent is. long_chain() follows parents, which is wrong for a warning before the joints are known:
     on a generator's leg the thigh and the shin are not parent and child (the run was the shin alone), and under a chest it is the chest alone."""
-    pool = [b for b in arm.bones if b.use_deform] or list(arm.bones)
+    pool = [b for b in arm_bones(arm) if b.use_deform] or arm_bones(arm)
     memo, open_ = {}, set()
 
     def down(b):
@@ -387,53 +396,28 @@ def limb_warning():
 
 
 # --------------------------------------------------------------------------------------------- the session
-def begin(context, rig):
+def begin(context, rig, subset=None):
     end(context)
     P.end_session(context, quiet=True)
+    from . import tool          # BFA #7405
+    tool.ensure(context, rig)
     A.end_session(context, quiet=True)
-    mode_came_from = context.mode
-    if rig.mode != 'OBJECT':
-        bpy.ops.object.mode_set(mode='OBJECT')
+    rig.update_from_editmode()
     guess = C.guess_from_armature(rig)
+    WZ.update(rig=rig.name, subset=set(subset) if subset else None)
     chain = long_chain(rig.data)
     length = sum(b.length for b in chain) or max(rig.dimensions) or 1.0
-    WZ.update(rig=rig.name, guess=guess, step=0, joints=[None] * 3, names=["", "", ""], tol=TOGETHER * length, name="", sock={}, plug=0, drag=None, hover=None,
-              mode_back={"EDIT_ARMATURE": "EDIT", "POSE": "POSE"}.get(mode_came_from), pose_position=rig.data.pose_position, was_hidden=rig.hide_get())
-    rig.data.pose_position = 'REST'
-    for o in context.view_layer.objects:
-        o.select_set(o == rig)
-    context.view_layer.objects.active = rig
-    rig.hide_set(True)
+    WZ.update(guess=guess, step=0, joints=[None] * 3, names=["", "", ""], tol=TOGETHER * length, name="", sock={}, plug=0, drag=None, hover=None)
     context.window_manager.bfa_rig_wiz_name = ""
-    WZ["draw"] = bpy.types.SpaceView3D.draw_handler_add(_draw, (), 'WINDOW', 'POST_PIXEL')
-    from . import entry
-    if context.workspace is not None:
-        context.workspace.status_text_set("Armature Asset Wizard: Enter is Next (on the name step: Save), Backspace is Back, Esc leaves to Asset Edit Mode%s" % (
-            "" if entry.tool_header_visible(context) else "  (the tool settings bar is hidden: the buttons are in the Rig tab of the tool shelf)"))
     _redraw()
-    print("BFA_RIG wizard started: %s" % rig.name)
+    print("BFA_RIG wizard started: %s%s" % (rig.name, " (%d selected bones)" % len(subset) if subset else ""))
 
 
 def end(context=None):
-    """takes the wizard down and gives the armature back; writes nothing"""
+    """takes the wizard down; writes nothing"""
     if not WZ:
         return
-    h = WZ.get("draw")
-    if h is not None:
-        try:
-            bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')
-        except Exception:
-            pass
-    rig = rig_of()
-    if rig is not None:
-        rig.data.pose_position = WZ["pose_position"]
-        try:
-            rig.hide_set(WZ["was_hidden"])
-        except RuntimeError:
-            pass
     WZ.clear()
-    from . import entry
-    entry.clear_status()
     _redraw()
 
 
@@ -447,13 +431,9 @@ def leave(context):
         return None
     answered = "template" in WZ
     c = contract()
-    mode_back = WZ["mode_back"]
+    subset = WZ.get("subset")
     end(context)
-    for o in context.view_layer.objects:
-        o.select_set(o == rig)
-    context.view_layer.objects.active = rig
-    P.begin(context, rig, c)
-    P.PE["mode_back"] = mode_back
+    P.begin(context, rig, c, subset=sorted(subset) if subset else None)
     if not answered:
         P.PE["guessed"] = True
     return rig
@@ -555,7 +535,7 @@ def cards(area, region):
     cols = next((n for n in (6, 3) if free >= n * w + (n - 1) * g), 2)
     rows = (len(ORDER) + cols - 1) // cols
     x0 = left + (free - cols * w - (cols - 1) * g) / 2
-    y0 = bottom(area, region) + 40 * s + (rows - 1) * (h + g)
+    y0 = bottom(area, region) + 16 * s + (rows - 1) * (h + g)
     return [(t, x0 + (k % cols) * (w + g), y0 - (k // cols) * (h + g), w, h) for k, t in enumerate(ORDER)]
 
 
@@ -603,6 +583,7 @@ def _text(x, y, text, size, col=(1.0, 1.0, 1.0, 1.0), centre=False):
     blf.shadow(0, 5, 0.0, 0.0, 0.0, 0.9)
     blf.draw(0, text)
     blf.disable(0, blf.SHADOW)
+    gpu.state.blend_set('ALPHA')          # BFA #7405: drawing text leaves blending off
 
 
 def screen(region, rv3d, p):
@@ -611,8 +592,21 @@ def screen(region, rv3d, p):
     return None if q is None else (q.x, q.y)
 
 
-def _draw():
-    context = bpy.context
+def covered(context):
+    """BFA #7405: what of the view the step's bones cover: the strip keeps clear of it"""
+    region, rv3d = context.region, context.region_data
+    if not WZ or rig_of() is None or rv3d is None or step() == "what":
+        return ()
+    out = []
+    for head, tail in preview_bones().values():
+        for p in (head, tail):
+            q = screen(region, rv3d, p)
+            if q:
+                out.append((q[0] - 12, q[1] - 12, q[0] + 12, q[1] + 12))
+    return out
+
+
+def draw(context):
     region, rv3d = context.region, context.region_data
     if not WZ or rig_of() is None or rv3d is None:
         return
@@ -631,101 +625,81 @@ def _draw():
             seg_of = {n: v[2] for n, v in f["store"].items()}
     if st == "bend" and WZ["joints"][bend_index()] is not None:
         here = set(turning_here(place_pos(WZ["joints"][bend_index()])))
-    groups = {}
+    # BFA #7405: the look of the handle editor: capsules for the bones, its handles for the joints, its name tags, placed so that none lies on another
+    from . import overlay as O
+    sub = WZ.get("subset")
+    drawn = []          # (order, a, b, radius, colour, alpha): bright ones last
     for name, (head, tail) in bones.items():
         a, b = screen(region, rv3d, head), screen(region, rv3d, tail)
         if a is None or b is None:
             continue
-        if name in here:
-            col, width = COL_HERE, 4.0
+        r = max(3.0 * s, min(11.0 * s, 0.11 * math.hypot(b[0] - a[0], b[1] - a[1])))
+        if sub and name not in sub:          # bones that stay out of the asset
+            drawn.append((0, a, b, r * 0.7, (0.5, 0.5, 0.52), 0.10))
+        elif name in here:
+            drawn.append((3, a, b, r, COL_HERE[:3], 0.55))
         elif seg_of and st != "what":
-            c = SEG_COLOURS[seg_of.get(name, 0) % len(SEG_COLOURS)]
-            col, width = (c[0], c[1], c[2], 0.55 if st == "bend" else 0.9), 2.0
+            drawn.append((2, a, b, r, SEG_COLOURS[seg_of.get(name, 0) % len(SEG_COLOURS)][:3], 0.16 if st == "bend" else 0.34))
         else:
-            col, width = (0.8, 0.82, 0.86, 0.6), 2.0
-        groups.setdefault((col, width), []).extend([a, b])
-    for (col, width), pairs in sorted(groups.items(), key=lambda kv: kv[0][1]):
-        _lines(pairs, col, width * s)
-    shader.bind()
-    for name in here:          # where each of the group starts turning: a dot at the head, a smaller one at the tail, so bones on top of each other can be counted
-        q = screen(region, rv3d, bones[name][1])
-        if q:
-            _dot(shader, q, 3 * s, COL_HERE)
+            drawn.append((1, a, b, r, (0.8, 0.82, 0.86), 0.18))
+    for _order, a, b, r, col, alpha in sorted(drawn, key=lambda d: d[0]):
+        O.capsule(a, b, r, (col[0], col[1], col[2], alpha), (col[0], col[1], col[2], min(1.0, alpha * 2.2)), 1.2 * s)
     pts = []
     for i, j in enumerate(WZ["joints"]):
         p = None
         if j is not None and j["bone"] in bones and "template" in WZ:
             p = bones[j["bone"]][0 if j["end"] == "head" else 1]
         pts.append(screen(region, rv3d, p) if p is not None else None)
-    seen = [q for q in pts if q]
-    if st in ("try", "attach", "name") and len(seen) > 1:
-        _lines([p for a, b in zip(seen, seen[1:]) for p in (a, b)], (COL_JOINT[0], COL_JOINT[1], COL_JOINT[2], 0.6), 2.0 * s)
+    taken = [O.around(q, O.HANDLE_PX * s * 2.0) for q in pts if q]
+    rect = O.HINT.get(region.as_pointer(), {}).get("rect")
+    if rect:
+        taken.append(rect)
+    labels = []          # (point, words, colour)
     for i, q in enumerate(pts):
         if q is None:
             continue
         cur = st == "bend" and i == bend_index()
         dim = st == "bend" and not cur
-        shader.bind()
-        _dot(shader, q, (7 if cur else 5) * s, (COL_JOINT[0], COL_JOINT[1], COL_JOINT[2], 0.35 if dim else 1.0))
-        if cur:
-            _ring(q, 13 * s, COL_HERE, 2.5 * s)
-        if st in ("attach", "name") and i == WZ["plug"] and WZ["template"] != "spine":
-            _ring(q, 13 * s, (1.0, 0.5, 0.1, 1.0), 3.0 * s)
-            _text(q[0] + 16 * s, q[1] - 16 * s, "attaches here", 12 * s)
-        if st in ("attach", "name") and i in WZ["sock"]:
-            _ring(q, 10 * s, (0.45, 0.85, 1.0, 1.0), 2.5 * s)
-            _text(q[0] + 16 * s, q[1] + 18 * s, "%s plugs in here" % SOCKET_WORDS.get(WZ["sock"][i], "something"), 12 * s, (0.6, 0.9, 1.0, 1.0))
-        if not dim:
-            _text(q[0] + 16 * s, q[1] + 2 * s, WZ["names"][i], 13 * s)
+        kind = 'joint'
+        plug = st in ("attach", "name") and i == WZ["plug"] and WZ["template"] != "spine"
+        sock = st in ("attach", "name") and i in WZ["sock"]
+        if plug:
+            kind = 'plug'
+        elif sock:
+            kind = 'socket'
+        elif cur and not WZ.get("clicked"):
+            kind = 'proposed'
+        O.draw_handle(q, kind, O.HANDLE_PX * s * (0.65 if dim else 1.0), 0.45 if dim else 1.0, selected=cur)
+        words = None if dim else WZ["names"][i]
+        if plug:
+            words += ": attaches here"
+        if sock:
+            words = "%s: %s plugs in here" % (words, SOCKET_WORDS.get(WZ["sock"][i], "something"))
+        if words:
+            labels.append((q, words, O.KINDS[kind][1]))
+    placed = []
+    for q, words, col in labels:
+        w, h = O.tag_size(words, 11 * s)
+        x, y, box = O.place(O.spots_around(O.around(q, O.HANDLE_PX * s * 2.0), w, h, 1), w, h, taken, region)
+        taken.append(box)
+        placed.append(box)
+        O.tag(x, y, words, 11 * s, col)
+    O.LABELS[region.as_pointer()] = placed
     if WZ.get("hover") is not None and st == "bend":
         q = screen(region, rv3d, WZ["hover"])
         if q:
-            _ring(q, 8 * s, (1.0, 1.0, 1.0, 0.9), 1.5 * s)
+            O.ring(q, 10 * s, (1.0, 1.0, 1.0, 0.9), 2.0 * s)
     if st == "what":
         for tpl, x, y, w, h in cards(context.area, region):
-            shader.bind()
-            _tris(shader, [(x, y), (x + w, y), (x + w, y + h), (x, y), (x + w, y + h), (x, y + h)], (0.12, 0.13, 0.15, 0.93))
+            gpu.state.blend_set('ALPHA')
+            O.rounded(x, y, x + w, y + h, 8 * s, (0.05, 0.05, 0.06, 0.92))
             pic = [(x + 0.08 * w + u * 0.84 * w, y + 0.26 * h + v * 0.68 * h) for u, v in PICTURES[tpl]]
-            _lines([p for a, b in zip(pic, pic[1:]) for p in (a, b)], (0.75, 0.8, 0.9, 1.0), 4.0 * s)
-            shader.bind()
+            for a, b in zip(pic, pic[1:]):
+                O.capsule(a, b, 4.5 * s, (0.75, 0.82, 0.95, 0.30), (0.75, 0.82, 0.95, 0.75), 1.2 * s)
             for k, q in enumerate(pic):
-                _dot(shader, q, 4.5 * s, COL_JOINT if k else (1.0, 0.5, 0.1, 1.0))
+                O.draw_handle(q, 'joint' if k else 'plug', 3.6 * s)
             label = TEMPLATES[tpl]["label"] if tpl in TEMPLATES else "From this rig"
             _text(x + w / 2, y + 8 * s, label, 12 * s, centre=True)
-    number, line = title()
-    left, free = free_span(context.area, region)
-    size = 13 * s if free < 600 * s else 15 * s          # BFA #7382: a narrow view wraps the line instead of cutting it off at both ends
-    blf.size(0, size)
-    rows = [""]
-    for word in (number + "   " + line).split(" "):
-        longer = (rows[-1] + " " + word) if rows[-1] else word
-        if rows[-1] and blf.dimensions(0, longer)[0] > free - 16:
-            rows.append(word)
-        else:
-            rows[-1] = longer
-    low = bottom(context.area, region) + 12 * s
-    warn = limb_warning()
-    if warn:          # above the step's line (on step 1: above the pictures), in the colour of Asset Edit Mode's messages
-        words, wrows = warn.split(" "), [""]
-        for word in words:
-            longer = (wrows[-1] + " " + word) if wrows[-1] else word
-            if wrows[-1] and blf.dimensions(0, longer)[0] > free - 16:
-                wrows.append(word)
-            else:
-                wrows[-1] = longer
-        if st == "what":
-            y0 = max(c[2] + c[4] for c in cards(context.area, region)) + 10 * s + (len(rows) if len(rows) > 1 else 0) * size * 1.35
-        else:
-            y0 = low + len(rows) * size * 1.35
-        for k, text in enumerate(wrows):
-            _text(left + free / 2, y0 + (len(wrows) - 1 - k) * size * 1.35, text, size, (1.0, 0.85, 0.3, 1.0), centre=True)
-    for k, text in enumerate(rows):
-        y = low + (len(rows) - 1 - k) * size * 1.35
-        if st != "what":
-            _text(left + free / 2, y, text, size, centre=True)
-        else:          # under the pictures there is room for one row only: further rows go above them
-            top = max(c[2] + c[4] for c in cards(context.area, region))
-            _text(left + free / 2, top + 10 * s + (len(rows) - 1 - k) * size * 1.35 if len(rows) > 1 else y, text, size, centre=True)
     gpu.state.blend_set('NONE')
 
 
@@ -733,19 +707,20 @@ def _draw():
 def draw_header(layout, context):
     st = step()
     w = context.region.width / max(0.5, context.preferences.view.ui_scale)
+    group = lambda: layout.row(align=True)
     wm = context.window_manager
     number, _line = title()
     if w >= 900:
         layout.label(text="Wizard: %s" % number.replace("Step ", "step "))
     if st == "what":
-        row = layout.row(align=True)
+        row = group()
         for t in ORDER:
             if w < 900 and t == "propose":
                 row.operator("bfa_rig.wizard_template", text="From rig", icon='BONE_DATA').template = t
             else:
                 row.operator("bfa_rig.wizard_template", text=CARD_LABEL.get(t) or TEMPLATES[t]["label"], icon='BONE_DATA').template = t
     else:
-        row = layout.row(align=True)
+        row = group()
         row.operator("bfa_rig.wizard_step", text="Back" if w >= 640 else "", icon='TRIA_LEFT').action = 'BACK'
         if st != "name":
             row.operator("bfa_rig.wizard_step", text="Next", icon='TRIA_RIGHT').action = 'NEXT'
@@ -764,7 +739,7 @@ def draw_header(layout, context):
                 if w < 500:          # BFA #7382: a split view at a large UI scale: a short dropdown keeps the Leave button on screen
                     sub.ui_units_x = 4
                 sub.prop(wm, "bfa_rig_wiz_accepts", text="")
-            row = layout.row(align=True)
+            row = group()
             yes = "yes" if at in WZ["sock"] else "no"
             text = "Socket at %s: %s" % (WZ["names"][at].lower(), yes) if w >= 640 else "Socket: %s" % yes
             row.operator("bfa_rig.wizard_socket", text=text, icon='CHECKBOX_HLT' if at in WZ["sock"] else 'CHECKBOX_DEHLT', depress=at in WZ["sock"]).index = at
@@ -776,23 +751,24 @@ def draw_header(layout, context):
     layout.operator("bfa_rig.wizard_leave", text="Leave" if w >= 640 else "", icon='X')
 
 
-def draw_shelf(layout, context):
-    """the wizard's buttons in the tool shelf, so that it can be finished while the tool settings bar is hidden"""
+def draw_sidebar(layout, context):
+    """BFA #7405: the sidebar keeps what is set, not the step buttons: they are in the guide strip (not in a very narrow view), the tool settings and the tool
+    shelf"""
     st = step()
-    number, _line = title()
-    layout.label(text=number.replace(" of ", "/"))          # short: the tool shelf is narrow
+    wm = context.window_manager
+    layout.label(text="Wizard: %s" % title()[0].replace("Step ", "step "))
     if st == "what":
-        for t in ORDER:
-            layout.operator("bfa_rig.wizard_template", text="From Rig" if t == "propose" else TEMPLATES[t]["label"], icon='BONE_DATA').template = t
-    else:
-        layout.operator("bfa_rig.wizard_step", text="Back", icon='TRIA_LEFT').action = 'BACK'
-        if st == "name":
-            layout.prop(context.window_manager, "bfa_rig_wiz_name", text="", placeholder="Name")
-            layout.operator("bfa_rig.wizard_save", text="Save", icon='CHECKMARK')
-        else:
-            layout.operator("bfa_rig.wizard_step", text="Next", icon='TRIA_RIGHT').action = 'NEXT'
-            layout.operator("bfa_rig.wizard_step", text="Skip", icon='FORWARD').action = 'SKIP'
-    layout.operator("bfa_rig.wizard_leave", text="Leave", icon='X')
+        layout.label(text="Click a picture in the view")
+    elif st == "bend":
+        layout.label(text="%d bends" % (len(WZ["joints"]) - 2))
+    elif st == "attach":
+        t = TEMPLATES[WZ["template"]]
+        at = next(iter(WZ["sock"]), t["socket_at"] % len(WZ["joints"]))
+        if WZ["template"] != "spine":
+            layout.prop(wm, "bfa_rig_wiz_accepts", text="")
+        layout.operator("bfa_rig.wizard_socket", text="Socket at %s" % WZ["names"][at].lower(), icon='CHECKBOX_HLT' if at in WZ["sock"] else 'CHECKBOX_DEHLT', emboss=False).index = at
+    elif st == "name":
+        layout.prop(wm, "bfa_rig_wiz_name", text="", placeholder="Name")
 
 
 class BFA_RIG_OT_wizard_start(bpy.types.Operator):
@@ -807,6 +783,7 @@ class BFA_RIG_OT_wizard_start(bpy.types.Operator):
         return ob is not None and ob.type == 'ARMATURE' and context.mode in {'OBJECT', 'POSE', 'EDIT_ARMATURE'} and not WZ and not P.active()
 
     def execute(self, context):
+        context.object.update_from_editmode()
         if not len(context.object.data.bones) and context.mode != 'EDIT_ARMATURE':
             self.report({'ERROR'}, "Armature Asset Wizard: the armature has no bones")
             return {'CANCELLED'}
@@ -1045,7 +1022,6 @@ class BFA_RIG_OT_wizard_hover(bpy.types.Operator):
 
 classes = (BFA_RIG_OT_wizard_start, BFA_RIG_OT_wizard_template, BFA_RIG_OT_wizard_step, BFA_RIG_OT_wizard_bends, BFA_RIG_OT_wizard_socket, BFA_RIG_OT_wizard_save,
            BFA_RIG_OT_wizard_leave, BFA_RIG_OT_wizard_pick, BFA_RIG_OT_wizard_hover)
-_keymaps = []
 
 
 def _name_changed(wm, _context):
@@ -1058,32 +1034,8 @@ def _accepts_get(wm):
     return items.index(WZ.get("accepts")) if WZ.get("accepts") in items else 0
 
 
-@persistent
-def _before_load(_dummy):
-    end()          # what the wizard holds belongs to the file that goes away
-
-
-@persistent
-def _before_save(_dummy):
-    """the armature is hidden and at rest only for the session: a saved file must not keep it that way. It is put back for the save and the wizard goes on after it
-    (_after_save); ending the wizard here threw the artist's answers away on Ctrl+S."""
-    rig = rig_of() if WZ else None
-    if rig is not None:
-        rig.data.pose_position = WZ["pose_position"]
-        rig.hide_set(WZ["was_hidden"])
-
-
-@persistent
-def _after_save(_dummy):
-    rig = rig_of() if WZ else None
-    if rig is not None:
-        rig.data.pose_position = 'REST'
-        rig.hide_set(True)
-
-
 def _handlers():
-    h = bpy.app.handlers
-    return [(h.save_pre, _before_save), (h.save_post, _after_save), (h.save_post_fail, _after_save), (h.load_pre, _before_load)]
+    return []          # BFA #7405: the armature is not hidden or posed for the session; a file load ends the wizard in tool.py
 
 
 def register():
@@ -1098,34 +1050,10 @@ def register():
                                                     set=lambda wm, i: (WZ.__setitem__("accepts", ["limb_root", "leg_root", "digit_root", "head_root", "tail_root", "other"][i]), _changed()) if WZ else None)
     for lst, fn in _handlers():
         lst.append(fn)
-    kc = bpy.context.window_manager.keyconfigs.addon
-    if kc:
-        km = kc.keymaps.new(name="3D View", space_type='VIEW_3D')
-
-        def add(idname, key, value='PRESS', **kw):
-            kmi = km.keymap_items.new(idname, key, value, **kw)
-            _keymaps.append((km, kmi))
-            return kmi
-        add("bfa_rig.wizard_pick", 'LEFTMOUSE')
-        add("bfa_rig.wizard_pick", 'LEFTMOUSE', shift=True).properties.socket = True
-        add("bfa_rig.wizard_hover", 'MOUSEMOVE', 'ANY')
-        add("bfa_rig.wizard_step", 'RET').properties.action = 'NEXT'
-        add("bfa_rig.wizard_step", 'BACK_SPACE').properties.action = 'BACK'
-        add("bfa_rig.wizard_leave", 'ESC')
-        for kmap in (km, kc.keymaps.new(name="Screen", space_type='EMPTY')):          # Ctrl+Z goes a step back; it must not undo the file underneath
-            kmi = kmap.keymap_items.new("bfa_rig.wizard_step", 'Z', 'PRESS', ctrl=True)
-            kmi.properties.action = 'BACK'
-            _keymaps.append((kmap, kmi))
 
 
 def unregister():
     end()
-    for km, kmi in _keymaps:
-        try:
-            km.keymap_items.remove(kmi)
-        except Exception:
-            pass
-    _keymaps.clear()
     for lst, fn in _handlers():
         if fn in lst:
             lst.remove(fn)

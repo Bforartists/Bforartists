@@ -1,0 +1,4 @@
+done fin_1: 16 characters
+done fin_0: 16 characters
+done fin_2: 16 characters
+2003 results/sweep_fin.jsonl

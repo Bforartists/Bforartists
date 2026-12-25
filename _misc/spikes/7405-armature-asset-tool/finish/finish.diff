@@ -1,0 +1,436 @@
+diff -ru bfa_rigging_before/README.md bfa_rigging/README.md
+--- bfa_rigging_before/README.md	2026-12-24 20:32:47.646036700 -0500
++++ bfa_rigging/README.md	2026-12-24 20:35:14.734179700 -0500
+@@ -10,7 +10,8 @@
+ 
+ 1. Enable "Rigging Kit (prototype)" in Preferences > Add-ons. It is off by default.
+ 2. **Add > Armature > Armature Assets**, or the button beside the mode dropdown, or the tool in the tool shelf of Armature Edit Mode. The asset shelf opens, and the sidebar opens on its Rig tab.
+-3. Drag an asset onto the model. It **waits**: capsules show the bones it will get, handles show the joints. Drop as many as you like. With the armature's **X-Axis Mirror** on, a limb gets its other side.
++3. Drag an asset onto the model. It **waits**: capsules show the bones it will get, handles show the joints. Drop as many as you like. With the armature's **X-Axis Mirror** on (the stock button in the tool settings), a limb gets its
++   other side.
+ 4. Drag handles (Shift: fine, Ctrl: snap, G: move the selected ones, drag over empty space: box select). A **double-click** on another asset switches to it. F flips the root end, X removes the asset.
+ 5. **Build** (or Enter) makes all waiting assets in one undo step. The mesh is bound by default; not where it already follows another armature or is shared or linked data. Where no limb was found on
+    the mesh, the guide says so and Build makes bones only unless **Bind** is ticked.
+@@ -20,7 +21,7 @@
+ is a button and asks when more than one asset waits. Ctrl+Z of a Build brings the waiting assets back with their handles.
+ 
+ The guide at the top of the view is one row (what to do, and the buttons); put the mouse on it for the keys and the legend. It moves aside when it would cover the asset you work on. Display options
+-(labels, dots, lines, highlight) are one popover next to the Overlays dropdown. The armature's bones are drawn by Blender as usual, under a light veil; no Overlays setting is changed.
++(labels, dots, lines, highlight) are at the end of the Overlays popover. The armature's bones are drawn by Blender as usual, under a light veil; no Overlays setting is changed.
+ 
+ ## Making an asset of your own
+ 
+@@ -54,8 +55,8 @@
+ ## The interface script hooks
+ 
+ Small hooks in `scripts/startup/bl_ui/space_view3d.py`, all empty and without effect until the add-on fills them: `VIEW3D_HT_header.mode_hooks` (the button beside the mode dropdown),
+-`VIEW3D_AST_object.hidden_tags` (armature assets stay out of the Object Mode shelf) and `VIEW3D_HT_tool_header.tools_with_own_mirror` (the stock armature mirror toggle steps aside for the tool's own).
+-In a build without them the add-on still works, without those three things.
++`VIEW3D_AST_object.hidden_tags` (armature assets stay out of the Object Mode shelf).
++In a build without them the add-on still works, without those two things.
+ 
+ ## Data written into files
+ 
+diff -ru bfa_rigging_before/adjust.py bfa_rigging/adjust.py
+--- bfa_rigging_before/adjust.py	2026-12-24 20:32:47.627827400 -0500
++++ bfa_rigging/adjust.py	2026-12-24 20:35:14.672942700 -0500
+@@ -28,7 +28,6 @@
+ from . import limb
+ 
+ ADJ = {}              # the session
+-OFFER = {}            # kept for scripts that drop in Object Mode (no tool there)
+ GROUP_SKIN_MAX = 4      # a group of at most this many meshes (a creature arm: two) may be skinned; more is a pile of pieces: parenting only
+ MOVED_EPS = 0.0005    # an anchor that differs from the stored one by more than this (m) counts as changed
+ LINK_DISTANCE = 0.002 # anchors of two parts closer than this (m) at the start are one point (a shared socket)
+@@ -172,10 +171,6 @@
+         t["socket_points"] = [(sp[0], Vector(part["pos"].get("sock_" + sp[0], sp[1])), sp[2], sp[3], False if "sock_" + sp[0] in part["moved"] else sp[4]) for sp in t.get("socket_points", [])]
+ 
+ 
+-def flat_anchors():
+-    return [(pi, n) for pi, p in enumerate(ADJ["parts"]) for n in p["joint_names"] + p["sock_names"]]
+-
+-
+ def snap_to_middle(context, region, rv3d, mouse, names, depth_limit=None):
+     """The middle of the target along the view ray through the mouse: from the first entry to the last exit across ALL the target objects that lie within `depth_limit` of the
+     first entry (a limb of many pieces: the middle of the whole limb, not of the front piece; the limit keeps a torso behind an arm out). With a single surface inside the limit
+@@ -348,11 +343,6 @@
+     _redraw()
+ 
+ 
+-def flat_anchors():
+-    """[(part index, anchor name)] of every handle"""
+-    return [(pi, n) for pi, p in enumerate(parts()) for n in p["joint_names"] + p["sock_names"]]
+-
+-
+ def compute_links():
+     """anchors of different assets that start on the same point are one: moving the shared shoulder socket moves the arm's shoulder too"""
+     flat = [(p["uid"], n, p["pos0"][n]) for p in parts() for n in p["joint_names"] + p["sock_names"]]
+diff -ru bfa_rigging_before/adjust_ui.py bfa_rigging/adjust_ui.py
+--- bfa_rigging_before/adjust_ui.py	2026-12-24 20:32:47.628827200 -0500
++++ bfa_rigging/adjust_ui.py	2026-12-24 20:35:14.660864300 -0500
+@@ -504,7 +504,7 @@
+             row = layout.row(align=True)
+             continue
+         idname, text, icon, kwargs = e
+-        if idname == "bfa_rig.asset_mirror":          # BFA #7405: one mirror control in the bar, the X Mirror toggle; the operator is in the tool shelf, the menu and the sidebar
++        if idname == "bfa_rig.asset_mirror":          # BFA #7405: one mirror control in the bar, the stock X-Axis Mirror button; the operator is in the tool shelf, the menu and the sidebar
+             continue
+         # a narrow bar keeps the answers in words and the rest as icons
+         label = text if (w >= 1500 or idname in ("bfa_rig.adjust_apply", "bfa_rig.adjust_cancel") or idname.startswith("bfa_rig.wizard_step")) else ""
+@@ -512,9 +512,7 @@
+         put(row, idname, label, icon, kwargs)
+     if editor_active() or context.edit_object is None:
+         return
+-    rig = context.edit_object
+-    row = layout.row(align=True)
+-    row.prop(rig.data, "use_mirror_x", text="X Mirror" if w >= 900 else "", icon='MOD_MIRROR', toggle=True)
++    # BFA #7405: X-Axis Mirror is the armature's own setting: the stock button of the tool header (and the stock Tool tab) shows it, the tool draws none
+     if w >= 1100:
+         layout.row(align=True).prop(wm, "bfa_rig_adj_mode", expand=True)
+         layout.prop(wm, "bfa_rig_adj_gizmo", text="Gizmo")
+@@ -553,9 +551,7 @@
+ 
+ def draw_tool_properties(layout, context):
+     wm = context.window_manager
+-    rig = context.edit_object
+     col = layout.column()
+-    col.prop(rig.data, "use_mirror_x", text="X-Axis Mirror")
+     col.prop(wm, "bfa_rig_adj_snap")
+     col.prop(wm, "bfa_rig_adj_gizmo")
+     col.row(align=True).prop(wm, "bfa_rig_adj_mode", expand=True)
+@@ -606,7 +602,7 @@
+         if wizard.active():
+             if wizard.step() == "name":
+                 picture.draw(lay, context)
+-            wizard.draw_header(lay.column(), context, words=True)
++            wizard.draw_sidebar(lay.column(), context)          # BFA #7405: properties only: the buttons are in the guide strip and the tool settings
+             return
+         if partedit.active():
+             picture.draw(lay, context)
+diff -ru bfa_rigging_before/attach.py bfa_rigging/attach.py
+--- bfa_rigging_before/attach.py	2026-12-24 20:32:47.628827200 -0500
++++ bfa_rigging/attach.py	2026-12-24 20:35:14.696275900 -0500
+@@ -2,8 +2,8 @@
+ """Opt-in attaching of the target objects to a built part (research prototype, #7288): rigid parenting to bones, envelopes, and the rules that decide
+ the defaults. Nothing here runs by itself: the adjust header offers it, the build calls it with what the artist chose.
+ 
+-Rules (the hands-on, 11 December): Build makes bones and nothing else. Parenting and skinning are opt-in. A mesh that already carries weights or is
+-skinned elsewhere is never touched unless the artist asks, and then only the new bones' groups are added. Pieces are parented, never merged.
++Rules (BFA #7405): a limb found on a mesh is bound by Build, unless the mesh already follows another armature or is shared or linked data; where no limb was found the artist
++decides with the Bind box. Parenting of pieces is the artist's choice. Only the new bones' groups are added to a mesh's weights and pieces are parented, never merged.
+ 
+ Why bone parenting for pieces: a robot arm is many rigid shells. Parent to the nearest deform bone with the world matrix kept: the piece stays where it
+ is and follows that bone rigidly. When a whole sub-tree of objects (an empty with its children) lies near one bone, only the top of the sub-tree is
+diff -ru bfa_rigging_before/build.py bfa_rigging/build.py
+--- bfa_rigging_before/build.py	2026-12-24 20:32:47.630827300 -0500
++++ bfa_rigging/build.py	2026-12-24 20:35:14.688674800 -0500
+@@ -205,6 +205,7 @@
+     for n, cname in coll_of.items():
+         if cname not in cols:
+             cols[cname] = arm.collections.new(cname)
++            cols[cname][MADE] = 1
+             if cname in ("Deform", "Mechanism", "Sockets"):          # round 4: the spine's socket bones are not controls: hidden like Deform and Mechanism
+                 cols[cname].is_visible = False
+         cols[cname].assign(arm.bones[n])
+@@ -351,6 +352,18 @@
+     arm.collections.remove(coll)
+ 
+ 
++MADE = "bfa_rigging_made"          # BFA #7405: on a bone collection the kit created for an asset's bones
++SHARED = ("Controls", "FK", "IK", "Sockets", "Mechanism", "Deform")          # the shipped assets' names: files of earlier versions have no MADE mark
++
++
++def remove_emptied(arm, names, keep=()):
++    """BFA #7405: after an asset's bones are gone: of the collections `names` they were in, the kit's own that are empty now go too. `keep` = the armature's own from before"""
++    for name in names:
++        c = arm.collections_all.get(name)
++        if c is not None and name not in keep and (MADE in c or name in SHARED) and not len(c.bones) and not len(c.children):
++            arm.collections.remove(c)
++
++
+ def write_description(arm, rec, switch="driver", seed=None):
+     """The rig description (note anim-rig-08, version 1) and the part's own sockets, written from a recipe-shaped dict: rec["description"] (the part collection, the control
+     tags, the switch) and rec["sockets_out"]. Names in `rec` are final bone names (the caller has substituted {s} / {S}). Moved out of build_part in #7324 so the armature
+diff -ru bfa_rigging_before/editor.py bfa_rigging/editor.py
+--- bfa_rigging_before/editor.py	2026-12-24 20:32:47.632331700 -0500
++++ bfa_rigging/editor.py	2026-12-24 20:35:14.724157100 -0500
+@@ -190,6 +190,16 @@
+     return ('asset', a) if a is not None else None
+ 
+ 
++def _hovered(context, h):
++    """BFA #7405: what is under the mouse, and in which view: with several 3D Views only that one opens its guide"""
++    key = context.region.as_pointer()
++    if h != STATE["hover"] or key != STATE.get("hover_region"):
++        if key != STATE.get("hover_region"):
++            A._redraw()          # the view the mouse left folds its guide again
++        STATE["hover"], STATE["hover_region"] = h, key
++        context.region.tag_redraw()
++
++
+ class BFA_RIG_OT_tool_hover(bpy.types.Operator):
+     """Shows what a click here would do"""
+     bl_idname = "bfa_rig.tool_hover"
+@@ -204,14 +214,9 @@
+                 bpy.ops.bfa_rig.wizard_hover('INVOKE_DEFAULT')
+             hit = overlay.hit(context.region, (event.mouse_region_x, event.mouse_region_y))          # BFA #7405: the strip opens under the mouse
+             h = None if hit is None else ('button', hit[0])
+-            if h != STATE["hover"]:
+-                STATE["hover"] = h
+-                context.region.tag_redraw()
++            _hovered(context, h)
+             return {'PASS_THROUGH'}
+-        h = hover_of(context, (event.mouse_region_x, event.mouse_region_y))
+-        if h != STATE["hover"]:
+-            STATE["hover"] = h
+-            context.region.tag_redraw()
++        _hovered(context, hover_of(context, (event.mouse_region_x, event.mouse_region_y)))
+         return {'PASS_THROUGH'}
+ 
+ 
+diff -ru bfa_rigging_before/entry.py bfa_rigging/entry.py
+--- bfa_rigging_before/entry.py	2026-12-24 20:32:47.633336700 -0500
++++ bfa_rigging/entry.py	2026-12-24 20:35:14.666377800 -0500
+@@ -229,15 +229,9 @@
+             cls.append(_armature_menu_entry)
+     bpy.types.VIEW3D_MT_armature_add.append(_add_menu_entry)
+     bpy.types.VIEW3D_PT_overlay.append(draw_display)          # BFA #7394
+-    import bl_ui.space_view3d as sv          # BFA #7405: one mirror control in the bar; without the hook the stock one shows as well
+-    from .tool import TOOL_ID
+-    getattr(getattr(sv, "VIEW3D_HT_tool_header", None), "tools_with_own_mirror", set()).add(TOOL_ID)
+ 
+ 
+ def unregister():
+-    import bl_ui.space_view3d as sv
+-    from .tool import TOOL_ID
+-    getattr(getattr(sv, "VIEW3D_HT_tool_header", None), "tools_with_own_mirror", set()).discard(TOOL_ID)          # BFA #7405
+     for lst, fn in _hooked:
+         if fn in lst:
+             lst.remove(fn)
+diff -ru bfa_rigging_before/flat_ui.py bfa_rigging/flat_ui.py
+--- bfa_rigging_before/flat_ui.py	2026-12-24 20:32:47.634841700 -0500
++++ bfa_rigging/flat_ui.py	2026-12-24 20:35:14.672942700 -0500
+@@ -126,7 +126,7 @@
+     if n is None:
+         # BFA #7394 - a cutout seen from the edge: no 3D guess either. Four flat pieces or more, a floor and a wall behind a 3D character are not a cutout character
+         if flat.flat_parts(depsgraph, mesh_hits[0]["obj"]) and sum(1 for ob in scene.objects if ob.type == 'MESH' and ob.visible_get() and flat.flat_parts(depsgraph, ob)) >= 4:
+-            return no("seen too much from the side: turn the view to the front of the character")
++            return no("this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does")
+         return None
+     F = flat.scene_of(depsgraph, scene, n)
+     picks = F.pick_all(o, d)
+diff -ru bfa_rigging_before/mirror.py bfa_rigging/mirror.py
+--- bfa_rigging_before/mirror.py	2026-12-24 20:32:47.639015300 -0500
++++ bfa_rigging/mirror.py	2026-12-24 20:35:14.680351300 -0500
+@@ -299,6 +299,7 @@
+             continue
+         bones = [b for b in json.loads(coll.get("bfa_rigging_bones", "[]")) if b in rig.data.bones]
+         deform = [b for b in bones if rig.data.bones[b].use_deform]
++        held = {c.name for b in bones for c in rig.data.bones[b].collections}          # BFA #7405: the collections this asset filled
+         restore.give_back(rig, coll)          # BFA #7405 (second check)
+         for o, _b in attach.release_children(rig, bones):
+             mw = o.matrix_world.copy()
+@@ -328,7 +329,12 @@
+             for fc in [f for f in rig.animation_data.drivers if any(('"%s"' % n) in f.data_path for n in bones)]:
+                 rig.animation_data.drivers.remove(fc)
+         build_part.remove_part_collection(rig.data, coll)
++        build_part.remove_emptied(rig.data, held, json.loads(rig.data.get(restore.BASE, "{}")).get("colls", ()))
+         done.append(name)
++    if done and not A.asset_colls(rig) and restore.BASE not in rig.data and rig.data.get("bfa_rig_prov") == "kit":          # BFA #7405: built by an earlier version, so there is no
++        for k in ("bfa_rig_version", "bfa_rig_prov", "bfa_rig_source", "bfa_rig_body", "bfa_rigging_kit"):              # record to go back to: the kit's tags go with the last asset
++            if k in rig.data:
++                del rig.data[k]
+     drop.LAST_BUILT.clear()
+     drop.BUILT_EARLIER[:] = []
+     if edit:
+diff -ru bfa_rigging_before/overlay.py bfa_rigging/overlay.py
+--- bfa_rigging_before/overlay.py	2026-12-24 20:32:47.641014100 -0500
++++ bfa_rigging/overlay.py	2026-12-24 20:35:27.521439600 -0500
+@@ -554,7 +554,7 @@
+ 
+ 
+ # --------------------------------------------------------------------------------------------- the hint strip
+-def free_span(area, region):
++def free_span(area, region, whole=True):
+     """(left, width) of the part of the viewport that the tool shelf and the sidebar do not lie over, in region pixels"""
+     left, right = 0, region.width
+     for r in area.regions:
+@@ -563,7 +563,9 @@
+                 left = max(left, r.x + r.width - region.x)
+             else:
+                 right = min(right, r.x - region.x)
+-    return (left, right - left) if right - left > 100 else (0, region.width)
++    if right - left > 100 or not whole:          # BFA #7405: the strip asks with whole=False: what lies under the sidebar cannot be read
++        return (left, max(0, right - left))
++    return (0, region.width)
+ 
+ 
+ def top_of(area, region):
+@@ -594,11 +596,16 @@
+         HINT.pop(key, None)
+         return
+     s = ui()
+-    left, free = free_span(context.area, region)
++    left, free = free_span(context.area, region, whole=False)
+     big, small = 13 * s, 11 * s
+     pad = 10 * s
+     cx = left + free / 2
+     limit = min(free - 16 * s, 820 * s)
++    # BFA #7405: a free span narrower than the widest button or legend entry: no strip rather than half a one (the tool shelf and tool settings keep the buttons)
++    if limit < max([width_of(b["text"], small) + 20 * s for b in c.get("buttons", ())] + [width_of(KINDS[k][0], small) + 26 * s for k in c.get("legend", ())] + [80 * s]) + 2 * pad:
++        HIT.pop(key, None)
++        HINT.pop(key, None)
++        return
+     sp = context.space_data
+     below = 0.0
+     if sp.show_gizmo and sp.show_gizmo_navigate:          # the navigation gizmo and its buttons take the top right corner of what is free
+@@ -607,10 +614,10 @@
+             limit = min(limit, room)
+         else:
+             below = 100 * s          # too narrow to stand beside them: under the navigation gizmo
+-    inner = max(120 * s, limit - 2 * pad)
++    inner = limit - 2 * pad
+     bh, gap, apart = 22 * s, 6 * s, 20 * s
+     lh, sh = big * 1.4, small * 1.6
+-    hover = (editor.STATE.get("hover") or (None,))[0]
++    hover = (editor.STATE.get("hover") or (None,))[0] if editor.STATE.get("hover_region") == key else None          # BFA #7405: only the view under the mouse opens
+     # BFA #7405: one row (the step or question, and the buttons). The rest shows while the mouse is on the strip or a question waits; the first row never moves with it
+     over_strip = hover == 'button'
+     expanded = over_strip or bool(c.get("question"))
+diff -ru bfa_rigging_before/refit.py bfa_rigging/refit.py
+--- bfa_rigging_before/refit.py	2026-12-24 20:32:47.648036000 -0500
++++ bfa_rigging/refit.py	2026-12-24 20:35:20.392566900 -0500
+@@ -923,11 +923,13 @@
+             cols[sc.name] = arm.collections.new(sc.name)
+             cols[sc.name].is_visible = sc.is_visible
+             copy_idprops(sc, cols[sc.name])
++            cols[sc.name][build_part.MADE] = 1          # BFA #7405: Remove may take it away again when it is empty
+         for m in members:
+             cols[sc.name].assign(arm.bones[m])
+     if sock_made:
+         if "Sockets" not in cols:
+             cols["Sockets"] = arm.collections.new("Sockets")
++            cols["Sockets"][build_part.MADE] = 1
+             cols["Sockets"].is_visible = False
+         for sn, _s in sock_made:
+             cols["Sockets"].assign(arm.bones[sn])
+diff -ru bfa_rigging_before/tool.py bfa_rigging/tool.py
+--- bfa_rigging_before/tool.py	2026-12-24 20:32:47.658585300 -0500
++++ bfa_rigging/tool.py	2026-12-24 20:47:37.685425600 -0500
+@@ -74,12 +74,24 @@
+             if text != "Back" or W.active():
+                 lay.label(text=text, icon=icon)
+         return
+-    for icon, text in (('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"), ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap"),
+-                       ('EVENT_G', "Move selected"), ('EVENT_X', "Remove asset"), ('EVENT_F', "Flip root end"), ('EVENT_RETURN', "Build / Apply"),
+-                       ('EVENT_ESC', "Cancel drag"), ('MOUSE_MMB', "Rotate view")):
++    p = A.current()
++    keys = [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"), ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap"), ('EVENT_G', "Move selected")]
++    if p is not None:          # BFA #7405: a key is named only while it does something
++        keys.append(('EVENT_X', "Remove asset"))
++        if p["kind"] == "new" and len(p["joint_names"]) > 1:
++            keys.append(('EVENT_F', "Flip root end"))
++    if waiting():
++        keys.append(('EVENT_RETURN', "Build" if A.pending_new() else "Apply"))
++    for icon, text in keys + [('EVENT_ESC', "Cancel drag"), ('MOUSE_MMB', "Rotate view")]:
+         lay.label(text=text, icon=icon)
+ 
+ 
++def _status_words():
++    """what the words of the status bar depend on"""
++    p = A.current()
++    return (W.active(), P.active(), p is not None and (p["kind"], len(p["joint_names"]) > 1), bool(A.ADJ and A.pending()), bool(A.ADJ and A.pending_new()))
++
++
+ def status(workspace, on=None):
+     """our hints while the tool is on, else Blender's own"""
+     if workspace is None:
+@@ -146,9 +158,10 @@
+     if rig is None:
+         if STATE["on"]:
+             flush()
+-            STATE["on"] = False
++            STATE["on"], STATE["words"] = False, None
+             for w in bpy.context.window_manager.windows:
+-                status(w.workspace, False)
++                with bpy.context.temp_override(window=w):
++                    status(w.workspace, False)
+             n = waiting()
+             if n:
+                 _say("%d armature asset%s kept, not built: pick the Armature Asset tool to go on" % (n, "" if n == 1 else "s"))
+@@ -162,9 +175,16 @@
+     if not bpy.app.background:
+         from . import drop
+         if not drop._session_handles:          # a drag from the shelf writes its own words there
++            words = _status_words()
+             for w in bpy.context.window_manager.windows:
+-                if _tool_idname(w.workspace) == TOOL_ID:
++                if _tool_idname(w.workspace) != TOOL_ID:
++                    continue
++                if words == STATE.get("words"):
+                     status(w.workspace, True)
++                else:          # BFA #7405: a timer has no window, so setting the text tags no redraw: given one when the words change
++                    with bpy.context.temp_override(window=w):
++                        status(w.workspace, True)
++            STATE["words"] = words
+         _open_sidebar()
+     for editor_, data in ((W, W.WZ), (P, P.PE)):          # BFA #7394 (recheck fix): the armature of the wizard or the asset details is gone: nothing to come back to
+         if editor_.active() and data.get("rig") and data["rig"] not in bpy.data.objects:
+diff -ru bfa_rigging_before/wizard.py bfa_rigging/wizard.py
+--- bfa_rigging_before/wizard.py	2026-12-24 20:32:47.660590200 -0500
++++ bfa_rigging/wizard.py	2026-12-24 20:35:14.697779300 -0500
+@@ -704,11 +704,10 @@
+ 
+ 
+ # --------------------------------------------------------------------------------------------- the tool settings bar
+-def draw_header(layout, context, words=False):
+-    """`words`: in the sidebar (BFA #7405): one button under the other, each with its words"""
++def draw_header(layout, context):
+     st = step()
+-    w = 1000 if words else context.region.width / max(0.5, context.preferences.view.ui_scale)
+-    group = (lambda: layout.column(align=True)) if words else (lambda: layout.row(align=True))
++    w = context.region.width / max(0.5, context.preferences.view.ui_scale)
++    group = lambda: layout.row(align=True)
+     wm = context.window_manager
+     number, _line = title()
+     if w >= 900:
+@@ -752,23 +751,24 @@
+     layout.operator("bfa_rig.wizard_leave", text="Leave" if w >= 640 else "", icon='X')
+ 
+ 
+-def draw_shelf(layout, context):
+-    """the wizard's buttons in the tool shelf, so that it can be finished while the tool settings bar is hidden"""
++def draw_sidebar(layout, context):
++    """BFA #7405: the sidebar keeps what is set, not the step buttons: they are in the guide strip (always there with the tool) and the tool settings, so they stay reachable
++    with either hidden"""
+     st = step()
+-    number, _line = title()
+-    layout.label(text=number.replace(" of ", "/"))          # short: the tool shelf is narrow
++    wm = context.window_manager
++    layout.label(text="Wizard: %s" % title()[0].replace("Step ", "step "))
+     if st == "what":
+-        for t in ORDER:
+-            layout.operator("bfa_rig.wizard_template", text="From Rig" if t == "propose" else TEMPLATES[t]["label"], icon='BONE_DATA').template = t
+-    else:
+-        layout.operator("bfa_rig.wizard_step", text="Back", icon='TRIA_LEFT').action = 'BACK'
+-        if st == "name":
+-            layout.prop(context.window_manager, "bfa_rig_wiz_name", text="", placeholder="Name")
+-            layout.operator("bfa_rig.wizard_save", text="Save", icon='CHECKMARK')
+-        else:
+-            layout.operator("bfa_rig.wizard_step", text="Next", icon='TRIA_RIGHT').action = 'NEXT'
+-            layout.operator("bfa_rig.wizard_step", text="Skip", icon='FORWARD').action = 'SKIP'
+-    layout.operator("bfa_rig.wizard_leave", text="Leave", icon='X')
++        layout.label(text="Click a picture in the view")
++    elif st == "bend":
++        layout.label(text="%d bends" % (len(WZ["joints"]) - 2))
++    elif st == "attach":
++        t = TEMPLATES[WZ["template"]]
++        at = next(iter(WZ["sock"]), t["socket_at"] % len(WZ["joints"]))
++        if WZ["template"] != "spine":
++            layout.prop(wm, "bfa_rig_wiz_accepts", text="")
++        layout.operator("bfa_rig.wizard_socket", text="Socket at %s" % WZ["names"][at].lower(), icon='CHECKBOX_HLT' if at in WZ["sock"] else 'CHECKBOX_DEHLT', emboss=False).index = at
++    elif st == "name":
++        layout.prop(wm, "bfa_rig_wiz_name", text="", placeholder="Name")
+ 
+ 
+ class BFA_RIG_OT_wizard_start(bpy.types.Operator):

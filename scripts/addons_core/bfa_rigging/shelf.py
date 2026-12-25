@@ -60,29 +60,7 @@ def unregister_library():
             break
 
 
-class VIEW3D_PT_bfa_rig_kit(bpy.types.Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
-    bl_category = "Rig"
-    bl_label = "Armature Assets"
-
-    def draw(self, context):
-        from . import drop
-        layout = self.layout
-        wm = context.window_manager
-        layout.prop(wm, "bfa_rig_variant", text="Variant")
-        layout.prop(wm, "bfa_rig_flip_root", text="Flip root end")
-        layout.prop(wm, "bfa_rig_max_radius", text="Limb radius limit")
-        socks = drop.find_sockets(context.scene, "limb_root,digit_root,leg_root,head_root")      # hip and neck sockets too
-        layout.label(text="Sockets in the scene")
-        if not socks:
-            layout.label(text="None")
-        for s in socks:
-            layout.label(text="%s (%s)" % (s["label"], s["kind"]))
-        layout.operator("bfa_rig.remove_last", icon='TRASH')
-
-
-classes = (VIEW3D_AST_bfa_rig_parts, VIEW3D_PT_bfa_rig_kit)
+classes = (VIEW3D_AST_bfa_rig_parts,)
 
 
 def register():

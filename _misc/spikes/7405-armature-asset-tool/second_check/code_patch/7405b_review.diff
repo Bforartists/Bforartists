@@ -1,0 +1,534 @@
+--- bfa_rigging/adjust.py	2026-12-24 23:33:17.379839300 +0000
++++ bfa_rigging/adjust.py	2026-12-25 00:38:57.610309000 +0000
+@@ -595,7 +595,11 @@
+     if len(objs) == 1:
+         skin = attach.skin_info(objs[0], context.evaluated_depsgraph_get(), found, own=context.edit_object if context.mode == 'EDIT_ARMATURE' else None)
+     elif 1 < len(objs) <= GROUP_SKIN_MAX:
+-        skin = dict(offered=True, default=found, warning="several objects: each is skinned on its own, weights are not shared across them", reasons=["several objects"])
++        # BFA #7405 (second check): off by default where binding would touch somebody else's work, the same rule as for one mesh
++        each = [attach.skin_info(o, context.evaluated_depsgraph_get(), found, own=context.edit_object if context.mode == 'EDIT_ARMATURE' else None) for o in objs]
++        why = next((i["warning"] for i in each if not i["default"] and i["warning"]), None) if found else None
++        skin = dict(offered=all(i["offered"] for i in each), default=found and why is None, reasons=["several objects"],
++                    warning=why or "several objects: each is skinned on its own, weights are not shared across them")
+     elif len(objs) > 1:
+         skin = dict(offered=False, default=False, warning="skinning is not offered for a pile of pieces: they are parented rigidly instead", reasons=["several objects"])
+     p["skin_info"] = skin or {}
+@@ -723,7 +727,7 @@
+ 
+ def _build_new(context, rig):
+     """builds every waiting asset, the spine first so that limbs find its sockets. All or nothing. -> (words, reports)"""
+-    from . import flat_ui
++    from . import flat_ui, restore
+     why = flat_ui.blocked()
+     if why:
+         raise RuntimeError(why)
+@@ -758,6 +762,7 @@
+                 taken = [o for o in taken_objects(p) if not _skinned_to_a_kit_rig(o) and not is_rigged(o)] if p.get("parent") and not skin else []          # nor one an earlier asset took; a skinned object is not parented to a bone as well (it would move twice)
+                 opts = dict(skin=skin, skin_foreign_ok=bool(skin and info.get("foreign")), parent_objects=taken,
+                             moved=sorted(p["moved"]), flip_bend=bool(p.get("flip_bend")))
++            had = {o.name: restore.rig_weights(rig, o) for o in restore.skinned_to(rig)} if rig is not None else {}          # BFA #7405 (second check): what Remove gives back
+             rep = drop.build_from_state(context, st, defn, opts=opts)
+             if m is None and p["kind"] == "new" and len(p.get("objs", {})) > GROUP_SKIN_MAX:          # BFA #7405: a pile of pieces: pieces inside bigger objects follow too
+                 left = [bpy.data.objects[n] for n in p["objs"] if n in bpy.data.objects and n not in p.get("out", ())]
+@@ -766,6 +771,8 @@
+             reps.append(rep)
+             out = bpy.data.objects[rep["armature"]]
+             coll = out.data.collections_all.get(rep["part_collection"])
++            if had and out == rig and coll is not None:
++                restore.note_taken(rig, coll, had)
+             if m is not None:
+                 made.append((set(m["comp"]), rep["armature"]))
+                 if coll is not None:
+@@ -819,7 +826,10 @@
+                 if meshes:
+                     attach.parent_objects(rig, rep["deform_bones"], meshes)
+             if p["options"]["skin"] and p.get("mesh") and p["mesh"] in bpy.data.objects:
++                from . import restore
++                had = {p["mesh"]: restore.rig_weights(rig, bpy.data.objects[p["mesh"]])}
+                 rep["reskin"] = reskin(rig, coll, bpy.data.objects[p["mesh"]], rep["deform_bones"], p)
++                restore.note_taken(rig, coll, had)          # BFA #7405 (second check)
+             W2L = rig.matrix_world.inverted()
+             coll["bfa_rigging_anchors"] = json.dumps({k: list(W2L @ v) for k, v in p["pos"].items()})
+             coll["bfa_rigging_moved"] = json.dumps(sorted(p["moved"]))
+@@ -845,8 +855,9 @@
+     try:
+         with restore.holding():
+             if rig is not None:
++                restore.absorb(rig)          # BFA #7405 (second check)
+                 restore.baseline(context, rig)          # before the first asset: what Remove of the last one gives back (after the snapshot: a failure takes it away again)
+-            words = _apply(context, rig)
++            words = _apply(context, rig, snap.objects)
+     except Exception:
+         for p, flip0, pos0 in was:          # the handles still count as moved: Build can be pressed again
+             p["flip0"], p["pos0"] = flip0, pos0
+@@ -856,7 +867,7 @@
+     return words
+ 
+ 
+-def _apply(context, rig):
++def _apply(context, rig, before):
+     from . import keep
+     todo = [p for p in parts() if changed(p)]
+     words = []
+@@ -872,7 +883,8 @@
+         ADJ["last_reports"] = reps
+     if rig is not None:
+         from . import restore
+-        restore.note_made(rig)          # BFA #7405: which groups this Build added, for Remove
++        restore.note_left(rig)
++        restore.note_made(rig, before)          # BFA #7405: which groups this Build added, for Remove
+     keep_ = {k: ADJ[k] for k in ("last_report", "last_reports", "snap") if k in ADJ}
+     ADJ.clear()
+     if rig is not None:
+--- bfa_rigging/adjust_ui.py	2026-12-24 23:20:39.842446400 +0000
++++ bfa_rigging/adjust_ui.py	2026-12-25 00:51:13.204952100 +0000
+@@ -528,7 +528,7 @@
+     wm = context.window_manager
+     col = layout.column()
+     col.label(text=p["label"])
+-    col.label(text="Kind: %s   Side: %s" % (p["variant"].replace("_", " ").title(), dict(L="Left", R="Right", C="Middle").get(p["side"], p["side"] or "None")))
++    col.label(text="Kind: %s   Side: %s" % (p["variant"].replace("_", " ").title(), dict(L="Left", R="Right", C="Middle").get(p["side"].split(".")[0], p["side"] or "None")))          # BFA #7405 (second check): "L.001" is a left one too
+     if p["kind"] == "new":
+         col.operator("bfa_rig.adjust_flip", icon='ARROW_LEFTRIGHT')
+     if len(p["joint_names"]) >= 3:
+--- bfa_rigging/attach.py	2026-12-24 23:27:40.431836000 +0000
++++ bfa_rigging/attach.py	2026-12-25 00:37:28.323366900 +0000
+@@ -34,7 +34,8 @@
+     reasons, warn = [], None
+     # a rig of this kit that deforms the mesh is the round 4 case (a second part built into it): its modifier and its weights are the kit's own and no warning
+     # BFA #7405 - so is the armature being built into (own): a hand-made armature that skins the mesh already is no foreign one
+-    kit_rigs = [m.object for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and ("bfa_rig_version" in m.object.data or m.object == own)]
++    # BFA #7405 (second check) - while an armature is being edited only that one: a character the kit rigged with ANOTHER armature got a second Armature modifier by default
++    kit_rigs = [m.object for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and (m.object == own if own is not None else "bfa_rig_version" in m.object.data)]
+     kit_bones = set(b.name for r in kit_rigs for b in r.data.bones)
+     arm_mods = [m.object.name for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and m.object not in kit_rigs]
+     weighted = False
+@@ -125,6 +126,16 @@
+     return list(out.values())
+ 
+ 
++def _nearer_to_others(rig, me, comp, pts, segs, theirs):
++    """BFA #7405 (second check): the piece has weights on other bones of this armature that lie nearer to it than the new ones: it stays theirs"""
++    has = {g.group for i in comp for g in me.vertices[i].groups if g.group in theirs and g.weight > 0.0}
++    if not has:
++        return False
++    M = rig.matrix_world
++    old = [(M @ theirs[k].head_local, M @ theirs[k].tail_local) for k in has]
++    return sum(min(_seg_dist(q, a, b) for a, b in old) for q in pts) < sum(min(_seg_dist(q, a, b) for _n, a, b in segs) for q in pts)
++
++
+ def follow_pieces(rig, deform_names, objs):
+     """BFA #7405: a character of many pieces in a few big objects: an object that is not the limb's as a whole can still hold pieces of it (a sleeve in the body's mesh),
+     and those stayed behind when the limb was posed. A loose piece that lies along the new bones, and is no bigger than the limb, gets weights on the nearest of them
+@@ -137,6 +148,9 @@
+     for o in objs:
+         if o.parent == rig and o.parent_type == 'BONE' or o.data.users > 1 or o.data.library is not None:
+             continue
++        if any(m.type == 'ARMATURE' and m.object not in (None, rig) for m in o.modifiers):          # BFA #7405 (second check): skinned to another armature: somebody else's work
++            continue
++        theirs = {g.index: rig.data.bones[g.name] for g in o.vertex_groups if g.name in rig.data.bones and rig.data.bones[g.name].use_deform and g.name not in deform_names}
+         M, me = o.matrix_world, o.data
+         P = [M @ v.co for v in me.vertices]
+         mine = []
+@@ -146,12 +160,14 @@
+             if size > length:
+                 continue
+             near = sum(min(_seg_dist(q, a, b) for _n, a, b in segs) < 0.14 * length for q in pts)
+-            if near > 0.7 * len(pts):
++            if near > 0.7 * len(pts) and not _nearer_to_others(rig, me, comp, pts, segs, theirs):
+                 mine.append(comp)
+         if not mine:
+             continue
+         groups = {}
+         for comp in mine:
++            for k in theirs:          # BFA #7405 (second check): one owner: a piece an earlier limb took followed both limbs by half
++                o.vertex_groups[k].remove(comp)
+             for i in comp:
+                 n = min(segs, key=lambda s: _seg_dist(P[i], s[1], s[2]))[0]
+                 groups.setdefault(n, []).append(i)
+--- bfa_rigging/drop.py	2026-12-24 23:25:55.872421700 +0000
++++ bfa_rigging/drop.py	2026-12-25 00:37:28.303784100 +0000
+@@ -1160,7 +1160,22 @@
+         obj = bpy.data.objects.get(state["sockets"][i]["armature"]) if i is not None else None
+     if obj is None:
+         return "L"
+-    return "R" if (obj.matrix_world.inverted() @ root).x < 0 else "L"
++    inv = obj.matrix_world.inverted()
++    return "R" if (inv @ root).x < _middle_x(obj, inv, state["tube"]["joints"]) else "L"
++
++
++def _middle_x(obj, inv, joints):
++    """BFA #7405 (second check): the X between left and right in the object's own space: its origin, or the middle of the mesh when the origin is clearly beside that (a character
++    imported with its origin elsewhere: a right arm was named Arm.L). A mesh that is one limb and no more says nothing about sides: its origin counts"""
++    if obj.type != 'MESH':
++        return 0.0
++    box = [Vector(c) for c in obj.bound_box]
++    size = [max(c[k] for c in box) - min(c[k] for c in box) for k in range(3)]
++    middle = (max(c[0] for c in box) + min(c[0] for c in box)) / 2
++    pts = [inv @ Vector(j[1]) for j in joints]
++    if abs(middle) <= 0.1 * size[0] or max((a - b).length for a in pts for b in pts) > 0.7 * max(size):
++        return 0.0
++    return middle
+ 
+ 
+ FORCE_BIND = None        # tests: "proxy" binds from a proxy whatever the size, "auto" never does; None = by size (build.BIND_PROXY_MIN_VERTS)
+@@ -1308,8 +1323,9 @@
+         for o in targets:
+             ex = dict(name=o.name, groups=sorted(o.vertex_groups.keys()), parent=(o.parent.name if o.parent else None, o.parent_type, [list(r) for r in o.matrix_parent_inverse], o.parent_bone),
+                       modifiers=[m.name for m in o.modifiers])
+-            ex["bind"] = build_part.bind_mesh(o, out, rep["deform_bones"], True, mr, None).get("mode")
+-            ex["weights"] = build_part.finalize_weights(o, out, rep["deform_bones"], True, False, None, reach=1.6 * mr)
++            fresh = not build_part._is_bound(o, out)          # BFA #7405 (second check): bound already: only around the new bones, else the weights of the whole mesh were made anew
++            ex["bind"] = build_part.bind_mesh(o, out, rep["deform_bones"], fresh, mr, None).get("mode")
++            ex["weights"] = build_part.finalize_weights(o, out, rep["deform_bones"], fresh, False, None, reach=1.6 * mr)
+             extras.append(ex)
+         rep["bind_extra"] = [(e["name"], e["bind"]) for e in extras]
+     if opts.get("envelopes", True) and rep["deform_bones"]:
+--- bfa_rigging/keep.py	2026-12-24 22:55:54.689066700 +0000
++++ bfa_rigging/keep.py	2026-12-25 01:03:30.259345800 +0000
+@@ -45,7 +45,10 @@
+     if isinstance(x, np.ndarray):
+         return {"__": "np", "t": x.dtype.str, "s": list(x.shape), "v": base64.b64encode(zlib.compress(np.ascontiguousarray(x).tobytes())).decode("ascii")}
+     if isinstance(x, bpy.types.Object):
+-        return {"__": "obj", "v": x.name}
++        try:
++            return {"__": "obj", "v": x.name}
++        except ReferenceError:          # BFA #7405 (second check): the mesh was deleted while the asset waits: saving and Build stopped on it
++            return None
+     if isinstance(x, list):
+         return [_enc(v, model) for v in x]
+     if isinstance(x, tuple):
+@@ -194,6 +197,36 @@
+         return None
+ 
+ 
++# BFA #7405 (second check): after Ctrl+Z of a Build the session is read from the record, without the handle steps: the next Ctrl+Z went past all of them and every waiting asset was gone.
++# The steps are remembered here (this run of the program only) for the record they led to, and given back with it. Names and positions only, never an object: undo makes new ones
++_STEPS = {}
++
++
++def remember_steps(rig):
++    """before a Build, the record is written"""
++    from . import adjust as A
++    if rig is None or not A.ADJ.get("undo") or not isinstance(rig.get(KEY), str):
++        return
++    _STEPS.pop(rig[KEY], None)
++    _STEPS[rig[KEY]] = [dict({k: v for k, v in s.items() if k != "parts"}, uids=[p["uid"] if p["kind"] == "new" else p["coll"] for p in s["parts"]]) for s in A.ADJ["undo"]]
++    while len(_STEPS) > 8:
++        del _STEPS[next(iter(_STEPS))]
++
++
++def _steps_back(rig, uid_of):
++    """the steps with the assets as they are called now; a step with an asset that is not there any more ends the way back"""
++    from . import adjust as A
++    here = {p["coll"]: p for p in A.parts() if p["kind"] == "built"}
++    here.update({old: A.part(new) for old, new in uid_of.items()})
++    out = []
++    for s in reversed(_STEPS.get(rig.get(KEY), ())):
++        if any(u not in here for u in s["uids"]):
++            break
++        out.append(dict(parts=[here[u] for u in s["uids"]], sel=uid_of.get(s["sel"]), selected={(uid_of[k[0]], *k[1:]) for k in s["selected"] if k[0] in uid_of},
++                        flat_model={uid_of[u]: m for u, m in (s["flat_model"] or {}).items() if u in uid_of}, data=[(*d[:-1], uid_of.get(d[-1])) for d in s["data"]]))
++    return out[::-1]
++
++
+ def load(context, rig):
+     """the armature's record into the (freshly opened) session. -> how many came back, and words for the ones that could not"""
+     from . import adjust as A
+@@ -226,6 +259,7 @@
+     A.ADJ["parts"] = [p for p in A.parts() if p["kind"] == "built"] + new
+     A.ADJ["snap"] = data.get("snap", [])
+     A.compute_links()
++    A.ADJ["undo"] = _steps_back(rig, uid_of)          # BFA #7405 (second check)
+     if new:
+         i = data.get("sel")
+         A.select(new[i if i is not None and i < len(new) else -1]["uid"])
+--- bfa_rigging/mirror.py	2026-12-24 22:55:55.126877700 +0000
++++ bfa_rigging/mirror.py	2026-12-25 00:38:57.611308500 +0000
+@@ -264,7 +264,10 @@
+     snap = restore.Snapshot(context, dict(attach=dict(rig=rig.name), tube=dict(objs=meshes)), {})
+     try:
+         with restore.holding():
++            restore.absorb(rig)          # BFA #7405 (second check)
+             done = _remove_built(context, rig, coll_names)
++            if A.asset_colls(rig):
++                restore.note_left(rig)
+             if done and not A.asset_colls(rig):
+                 edit = context.mode == 'EDIT_ARMATURE'
+                 others = [o.name for o in context.objects_in_mode if o != rig] if edit else []
+@@ -282,6 +285,7 @@
+ def _remove_built(context, rig, coll_names):
+     """takes built assets out of the armature: their bones, collections, drivers and vertex groups; objects parented to those bones let go and stay where they are.
+     Bones of other assets that hung from them hang from the next bone up. -> labels removed. The caller's operator makes it one undo step."""
++    from . import restore
+     edit = context.mode == 'EDIT_ARMATURE'
+     others = [o.name for o in context.objects_in_mode if o != rig] if edit else []
+     if rig.mode == 'EDIT':
+@@ -295,6 +299,7 @@
+             continue
+         bones = [b for b in json.loads(coll.get("bfa_rigging_bones", "[]")) if b in rig.data.bones]
+         deform = [b for b in bones if rig.data.bones[b].use_deform]
++        restore.give_back(rig, coll)          # BFA #7405 (second check)
+         for o, _b in attach.release_children(rig, bones):
+             mw = o.matrix_world.copy()
+             o.parent, o.parent_type = None, 'OBJECT'
+--- bfa_rigging/overlay.py	2026-12-24 23:57:33.819655300 +0000
++++ bfa_rigging/overlay.py	2026-12-25 00:51:13.204952100 +0000
+@@ -683,6 +683,10 @@
+         if at_top:
+             return (m_ - head_box / 2, top - d - head_h, m_ + head_box / 2, top - d)
+         return (m_ - head_box / 2, bottom + d, m_ + head_box / 2, bottom + d + head_h)
++    # BFA #7405 (second check): the view's own text at the top left (view name, statistics): two texts on top of each other cannot be read
++    rather_clear = list(rather_clear)
++    if sp.overlay.show_overlays and (sp.overlay.show_text or sp.overlay.show_stats):
++        rather_clear.append((left, top_of(context.area, region) - (150 if sp.overlay.show_stats else 70) * s, left + 130 * s, top_of(context.area, region)))
+     # the row that is always there counts first, the active asset before the others' handles; what opening it would cover counts less (handles under it stay usable)
+     costs = [sum(100.0 * overlap(closed(sp_), k) + 10.0 * overlap(box(sp_), k) for k in keep_clear)
+              + sum(20.0 * overlap(closed(sp_), k) + overlap(box(sp_), k) for k in rather_clear) for sp_ in spots]
+--- bfa_rigging/restore.py	2026-12-24 23:33:13.138070700 +0000
++++ bfa_rigging/restore.py	2026-12-25 00:38:57.603211300 +0000
+@@ -226,6 +226,120 @@
+                 r["backup"] = None
+ 
+ 
++# --------------------------------------------------------------------------------------------- what one asset took from the weights of the others (Remove)
++# BFA #7405 (second check): a bind scales the weights around the new bones down. Nothing gave them back when an asset was removed while others stayed (the arm stood still when the
++# spine moved), and the last Remove put the weights of the first day back over what the artist had painted since. Now every asset remembers the difference it made
++TOOK = "bfa_rig_took"          # on the asset's collection
++
++
++def rig_weights(rig, o, skip=()):
++    """{bone name: weight per vertex} of the armature's deforming bones"""
++    bones = rig.data.bones
++    names = {g.index: g.name for g in o.vertex_groups if g.name in bones and bones[g.name].use_deform and g.name not in skip}
++    out = {k: np.zeros(len(o.data.vertices), np.float32) for k in names.values()}
++    for v in o.data.vertices:
++        for g in v.groups:
++            if g.group in names:
++                out[names[g.group]][v.index] = g.weight
++    return out
++
++
++def skinned_to(rig):
++    return [o for o in bpy.data.objects if o.type == 'MESH' and any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers)]
++
++
++def _bones_of(coll):
++    return set(json.loads(coll.get("bfa_rigging_bones", "[]")))
++
++
++def _took(coll):
++    """{mesh: {bone: difference per vertex}}"""
++    out = {}
++    for name, rec in json.loads(coll.get(TOOK, "{}")).items():
++        out[name] = {}
++        for bone, (at, d) in rec["d"].items():
++            a = np.zeros(rec["n"], np.float32)
++            a[_unpack(at).astype(np.int64)] = _unpack(d)
++            out[name][bone] = a
++    return out
++
++
++def _store(coll, took):
++    rec = {}
++    for name, d in took.items():
++        d = {b: (np.nonzero(np.abs(a) > 1e-5)[0], a) for b, a in d.items()}
++        if any(len(at) for at, _a in d.values()):
++            rec[name] = dict(n=len(next(iter(d.values()))[1]), d={b: (_pack(at), _pack(a[at])) for b, (at, a) in d.items() if len(at)})          # float32 holds an index exactly up to 16 million
++    if rec:
++        coll[TOOK] = json.dumps(rec, separators=(",", ":"))
++    elif TOOK in coll:
++        del coll[TOOK]
++
++
++def note_taken(rig, coll, before):
++    """after a bind: before = {mesh name: rig_weights before it}"""
++    own, took = _bones_of(coll) | {"DEF-hold"}, _took(coll)
++    for name, was in before.items():
++        o = bpy.data.objects.get(name)
++        now = rig_weights(rig, o, own)
++        rec = took.setdefault(name, {})
++        for b in (set(was) | set(now)) - own:
++            zero = np.zeros(len(o.data.vertices), np.float32)
++            rec[b] = rec.get(b, zero) + was.get(b, zero) - now.get(b, zero)
++    _store(coll, took)
++
++
++def give_back(rig, coll):
++    """before an asset goes: the weights it took go back to the bones they came from. What another asset holds at a vertex stays with it, and is owed from then on by that one"""
++    from . import build
++    own, took = _bones_of(coll), _took(coll)
++    others = [c for c in rig.data.collections_all if c != coll and "bfa_rigging_anchors" in c and "bfa_rigging_bones" in c]
++    owed = {c.name: _took(c) for c in others}
++    base = json.loads(rig.data.get(BASE, "{}")).get("meshes", {})
++    for o in skinned_to(rig):
++        n, now = len(o.data.vertices), rig_weights(rig, o)
++        was_whole = sum(now.values(), np.zeros(n)) > 0.99
++        rest = {b: a for b, a in now.items() if b not in own and b != "DEF-hold"}
++        new = {b: a.copy() for b, a in rest.items()}
++        back = {b: d for b, d in took.get(o.name, {}).items() if len(d) == n and b not in own and b in rig.data.bones}
++        for b, d in back.items():
++            new[b] = np.maximum(new.get(b, np.zeros(n, np.float32)) + np.minimum(d, 0.0), 0.0)
++        theirs = {c.name: sum((a for b, a in rest.items() if b in _bones_of(c)), np.zeros(n)) for c in others}
++        held = sum(theirs.values(), np.zeros(n))
++        gain = sum((np.maximum(d, 0.0) for d in back.values()), np.zeros(n))
++        room = np.where(held > 1e-4, np.clip(1.0 - sum(new.values(), np.zeros(n)), 0.0, None), np.inf)
++        share = np.minimum(1.0, room / np.maximum(gain, 1e-9))
++        for b, d in back.items():
++            new[b] = new[b] + np.maximum(d, 0.0) * share
++            left = np.maximum(d, 0.0) * (1.0 - share)
++            for c in others:
++                here = (theirs[c.name] > 1e-4) & (left > 1e-5)
++                rec = owed[c.name].setdefault(o.name, {})
++                rec[b] = rec.get(b, np.zeros(n, np.float32)) + np.where(here, left, 0.0)
++                left = np.where(here, 0.0, left)
++        # what still is short on a mesh the artist skinned (an asset had moved weight onto the bones that go) goes to the armature's own bones, as they had it
++        skin = {b: np.maximum(_unpack(w), 0.0) for b, w in base.get(o.name, {}).get("weights", {}).items() if b in rig.data.bones}
++        if skin and all(len(w) == n for w in skin.values()):
++            short = np.clip(np.minimum(sum(now.values(), np.zeros(n)), 1.0) - sum(new.values(), np.zeros(n)), 0.0, None)
++            whole = np.maximum(sum(skin.values(), np.zeros(n)), 1e-9)
++            for b, w in skin.items():
++                new[b] = new.get(b, np.zeros(n)) + short * w / whole
++        for b, a in new.items():
++            at = np.nonzero(np.abs(a - rest.get(b, np.zeros(n))) > 1e-6)[0]
++            if len(at):
++                build._write_group(o, b, at, a[at])
++        if others and not base.get(o.name, {}).get("weights"):          # only the kit skins this mesh: what nobody holds now stands still, as after a first Build
++            free = np.clip(1.0 - sum(new.values(), np.zeros(n)), 0.0, 1.0)
++            at = np.nonzero(was_whole & (np.abs(free - now.get("DEF-hold", np.zeros(n))) > 1e-4))[0]
++            if len(at):
++                build._write_group(o, build.ensure_hold(rig), at, free[at])
++    for c in others:
++        for rec in owed[c.name].values():
++            for b in own & set(rec):
++                del rec[b]
++        _store(c, owed[c.name])
++
++
+ # --------------------------------------------------------------------------------------------- the state before the first asset (Remove)
+ def _pack(a):
+     return base64.b64encode(zlib.compress(np.asarray(a, np.float32).tobytes())).decode("ascii")
+@@ -264,9 +378,41 @@
+                                 in_front=rig.show_in_front, starter=arm.get("bfa_rigging_starter"), meshes=meshes), separators=(",", ":"))
+ 
+ 
+-def note_made(rig):
++def absorb(rig):
++    """BFA #7405 (second check): before a Build or a Remove: a weight on the armature's own bones that is not the one the kit left there was painted by the artist since: it goes into
++    the record, so that the last Remove does not put the old one back over it"""
++    arm = rig.data
++    base = json.loads(arm.get(BASE, "{}"))
++    for name, rec in base.get("meshes", {}).items():
++        o, left = bpy.data.objects.get(name), rec.pop("left", None)
++        if o is None or not left:
++            continue
++        now = rig_weights(rig, o)
++        for g, packed in rec["weights"].items():
++            w = _unpack(packed)
++            if g in left and g in now and len(w) == len(now[g]):
++                rec["weights"][g] = _pack(np.where(np.abs(now[g] - _unpack(left[g])) > 0.01, now[g], w))
++    if base:
++        arm[BASE] = json.dumps(base, separators=(",", ":"))
++
++
++def note_left(rig):
++    """BFA #7405 (second check): after a Build or a Remove: the weights the kit leaves on the armature's own bones (see absorb)"""
++    arm = rig.data
++    base = json.loads(arm.get(BASE, "{}"))
++    for name, rec in base.get("meshes", {}).items():
++        o = bpy.data.objects.get(name)
++        if o is not None and rec.get("weights"):
++            now = rig_weights(rig, o)
++            rec["left"] = {g: _pack(now[g]) for g in rec["weights"] if g in now}
++    if base:
++        arm[BASE] = json.dumps(base, separators=(",", ":"))
++
++
++def note_made(rig, before):
+     """BFA #7405: after a Build: which vertex groups the builds have added to each mesh since the baseline (a bind also makes one for a bone that was there before, such as a
+-    hand-made one), so that the last Remove takes exactly those"""
++    hand-made one), so that the last Remove takes exactly those.
++    BFA #7405 (second check): and which parent, mesh data and muted constraints are the Build's own doing (before = Snapshot.objects): Remove took the artist's later ones back too"""
+     arm = rig.data
+     if BASE not in arm:
+         return
+@@ -274,7 +420,14 @@
+     for name, rec in base["meshes"].items():
+         o = bpy.data.objects.get(name)
+         if o is not None:
+-            rec["made"] = sorted(set(rec.get("made", [])) | {g.name for g in o.vertex_groups if g.name not in rec["groups"]})
++            rec["made"] = sorted(set(rec.get("made", [])) | {g.name for g in o.vertex_groups if g.name not in rec["groups"] and g.name not in before.get(name, rec)["groups"]})
++            was = before.get(name)
++            if was is not None:
++                if (o.parent.name if o.parent else None, o.parent_bone) != (was["parent"], was["parent_bone"]):
++                    rec["kit_parent"] = [o.parent.name if o.parent else None, o.parent_bone]
++                if o.data.name != was["data"]:
++                    rec["kit_data"] = o.data.name
++                rec["kit_muted"] = sorted(set(rec.get("kit_muted", [])) | {c.name for c in o.constraints if c.mute != was["muted"].get(c.name, c.mute)})
+     arm[BASE] = json.dumps(base, separators=(",", ":"))
+ 
+ 
+@@ -304,10 +457,12 @@
+         o = bpy.data.objects.get(name)
+         if o is None:
+             continue
+-        _give_back_own(o, rec)
++        _give_back_own(o, dict(data=rec.get("data") if rec.get("kit_data") == o.data.name else None, fake=rec.get("fake", False),
++                               muted={k: v for k, v in rec.get("muted", {}).items() if k in rec.get("kit_muted", ())}))
+         for m in [m for m in o.modifiers if m.type == 'ARMATURE' and m.object == rig and m.name not in rec["modifiers"]]:
+             o.modifiers.remove(m)
+-        if o.parent == rig and rec["parent"] != rig.name:
++        ours = rec.get("kit_parent")          # let go already when its bone was removed: then it has no parent now
++        if ours is not None and rec["parent"] != (o.parent.name if o.parent else None) and (o.parent is None or [o.parent.name, o.parent_bone] == ours):
+             world = o.matrix_world.copy()
+             old = bpy.data.objects.get(rec["parent"]) if rec["parent"] else None
+             o.parent = old
+@@ -318,13 +473,19 @@
+         for g in [g for g in o.vertex_groups if g.name not in rec["groups"] and (g.name.startswith("DEF-") or g.name in rec.get("made", ()))]:
+             o.vertex_groups.remove(g)
+         for gname, packed in rec.get("weights", {}).items():
+-            g = o.vertex_groups.get(gname) or o.vertex_groups.new(name=gname)
+-            w = _unpack(packed)
+-            if len(w) != len(o.data.vertices):
++            g, w = o.vertex_groups.get(gname), _unpack(packed)
++            if g is None or len(w) != len(o.data.vertices):
+                 continue
+-            g.remove(range(len(w)))
+-            for i in np.nonzero(w >= 0.0)[0].tolist():
+-                g.add([i], float(w[i]), 'REPLACE')
++            now = np.full(len(w), -1.0, np.float32)
++            for v in o.data.vertices:
++                for e in v.groups:
++                    if e.group == g.index:
++                        now[v.index] = e.weight
++            for i in np.nonzero(now != w)[0].tolist():          # what the artist painted since is in the record (absorb)
++                if w[i] >= 0.0:
++                    g.add([i], float(w[i]), 'REPLACE')
++                else:
++                    g.remove([i])
+     for c in [c for c in arm.collections_all if c.name not in base["colls"]][::-1]:
+         if not len(c.bones) and not len(c.children):
+             arm.collections.remove(c)
+--- bfa_rigging/tool.py	2026-12-24 22:58:25.192093900 +0000
++++ bfa_rigging/tool.py	2026-12-25 01:03:30.259345800 +0000
+@@ -68,6 +68,12 @@
+ def _status_hints(header, context):
+     """the status bar while the tool is on: the tool's keys, not the armature's stock ones"""
+     lay = header.layout
++    if W.active() or P.active():          # BFA #7405 (second check): the guided steps and the asset details have other keys
++        done = "Next" if W.active() else "Done"
++        for icon, text in (('MOUSE_LMB', "Pick a joint"), ('EVENT_RETURN', done), ('EVENT_BACKSPACE', "Back"), ('EVENT_ESC', "Leave"), ('MOUSE_MMB', "Rotate view")):
++            if text != "Back" or W.active():
++                lay.label(text=text, icon=icon)
++        return
+     for icon, text in (('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"), ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap"),
+                        ('EVENT_G', "Move selected"), ('EVENT_X', "Remove asset"), ('EVENT_F', "Flip root end"), ('EVENT_RETURN', "Build / Apply"),
+                        ('EVENT_ESC', "Cancel drag"), ('MOUSE_MMB', "Rotate view")):
+@@ -258,6 +264,7 @@
+     rig = context.edit_object if context.mode == 'EDIT_ARMATURE' else None
+     if rig is not None:
+         flush()
++        keep.remember_steps(rig)          # BFA #7405 (second check)
+         _global_step(context, rig, "Before " + message)
+     done = message
+     try:

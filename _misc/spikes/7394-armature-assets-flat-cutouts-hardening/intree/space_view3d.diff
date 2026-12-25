@@ -1,0 +1,60 @@
+--- intree_base/space_view3d.py	2026-12-24 10:49:12.313038000 -0500
++++ intree/space_view3d.py	2026-12-24 13:39:04.833308300 -0500
+@@ -791,6 +791,10 @@
+ 
+ class VIEW3D_HT_header(Header):
+     bl_space_type = "VIEW_3D"
++    mode_hooks = []  # BFA - add-ons append fn(layout, context): a small button joined to the mode dropdown (the rigging kit's Asset Edit Mode), empty = no change
++    # BFA - the operator behind the mode dropdown and the mode pie. An add-on with a mode of its own (Asset Edit Mode) puts its own here while that mode is on, so that
++    # picking a mode leaves it first: picking "Object Mode" in Object Mode changes nothing an add-on could notice
++    mode_operator = "object.mode_set"
+ 
+     @staticmethod
+     def draw_xform_template(layout, context):
+@@ -963,13 +967,21 @@
+ 
+         sub = row.row(align=True)
+         sub.operator_menu_enum(
+-            "object.mode_set",
++            VIEW3D_HT_header.mode_operator,  # BFA - see mode_operator above
+             "mode",
+             text=iface_(act_mode_item.name, act_mode_i18n_context),
+             icon=act_mode_item.icon,
+         )
+         del act_mode_item
+ 
++        # BFA - buttons of add-ons beside the mode dropdown, in its row so they are joined to it. A hook that raises prints its traceback and the header goes on
++        for hook in VIEW3D_HT_header.mode_hooks:
++            try:
++                hook(sub, context)
++            except Exception:
++                import traceback
++                traceback.print_exc()
++
+         layout.template_header_3D_mode()
+ 
+         # Contains buttons like Mode, Pivot, Layer, Mesh Select Mode...
+@@ -8589,7 +8601,7 @@
+         layout = self.layout
+ 
+         pie = layout.menu_pie()
+-        pie.operator_enum("object.mode_set", "mode")
++        pie.operator_enum(VIEW3D_HT_header.mode_operator, "mode")  # BFA - see VIEW3D_HT_header.mode_operator
+ 
+ 
+ class VIEW3D_MT_view_pie(Menu):
+@@ -12572,8 +12584,14 @@
+     bl_options = {"STORE_ENABLED_CATALOGS_IN_PREFERENCES"}
+     mode = "OBJECT"
+ 
++    # BFA - asset tags an add-on keeps out of this shelf: an armature asset of the rigging kit belongs on the Armature Edit Mode shelf and is not a plain object to drop in
++    # the scene. Empty (so nothing changes) unless an add-on adds its tag.
++    hidden_tags = set()
++
+     @classmethod
+     def asset_poll(cls, asset):
++        if cls.hidden_tags and any(tag.name in cls.hidden_tags for tag in asset.metadata.tags):
++            return False
+         if asset.id_type == "NODETREE" and "Geometry Nodes" in asset.metadata.tags and "3D View" in asset.metadata.tags:
+             return True
+         return asset.id_type in {"MATERIAL", "OBJECT", "COLLECTION", "WORLD"}
