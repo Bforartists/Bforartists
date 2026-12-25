@@ -115327,8 +115327,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "用作用中網格產生基礎綁定。其他選取的物件作為服裝或道具跟隨它\n注意：這些綁定僅作為起始姿勢的綁定。請依需求調整"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "移除「網格生成骨架」或「從所選生成骨架」為選取物體建立的骨架：骨架、工具的修改器和頂點群組，並恢復原父級"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "刪除「網格生成骨架」或「從所選生成骨架」建立的骨架，以及它加入的頂點群組和骨架修改器，並讓物體恢復之前的父級。你自己的頂點群組和修改器會保留"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -115419,8 +115419,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "在網格前面繪製骨骼"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "檢視網格並選擇：分離的剛性部件、類似布料的開放網格、粗大的團塊或肢體"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "檢視網格並選擇：方塊狀角色、分離的剛性部件、類似布料的開放網格、粗大的團塊或肢體"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -115437,6 +115437,10 @@ msgstr "團塊"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "體素細化：帶粗大側葉的粗胖形狀（橡皮鴨）、類似布料的開放網格"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "團塊上多小的凸起仍可獲得自己的骨骼：值越高越能找出手指之類的小突起，值越低則只保留大的部分"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -115573,8 +115577,12 @@ msgstr "網格生成骨架"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "移除生成的骨架"
+msgid "Remove Armature"
+msgstr "移除骨架"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "移除骨架"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -115605,8 +115613,8 @@ msgid "Recognize Parts"
 msgstr "識別部件"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "識別手、腳和頭部等部件，並用簡單範本（手掌、手指和拇指、腳和腳趾、頭、下顎和耳朵）建立，膝蓋和手肘位於各自的關節處。未識別的部分保持一般結果"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "識別手、腳和頭部等部件，並用簡單範本（手掌、手指和拇指、腳和腳趾、頭、下顎和耳朵）建立，膝蓋和手肘位於各自的關節處。細節為高時，頭部還會產生鼻子、眉毛和眼睛。未識別的部分保持一般結果"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -115886,11 +115894,6 @@ msgid "From Mesh"
 msgstr "從網格生成"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "移除生成內容"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "從所選生成骨架"
 
@@ -115931,8 +115934,8 @@ msgid "Where the bones start"
 msgstr "骨骼的起點"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "每根骨骼從其物體的原點開始。遠離部件的原點會改用部件的中心線"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "每根骨骼從其物體的原點開始。遠離部件或位於長部件中間的原點會改用部件中心線的末端"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -116051,8 +116054,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "關節位置：物體原點 - 關節位於物體原點"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "關節位置：部件中心 - 原點遠離其部件（物件：%d）"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "關節位置：部件中心 - 原點不在關節處（物件：%d）"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -116115,8 +116118,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "骨架：已保留 - 其他物體仍在使用"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "移除：保留在新位置 - 建立骨架後已移動（物件：%d）"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "移除骨架：保留在新位置 - 建立骨架後已移動（物件：%d）"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -116261,6 +116264,26 @@ msgid "Recognized: animal head"
 msgstr "已識別：動物頭部"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "已識別：臉部（鼻子，眼睛，眉毛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "已識別：臉部（鼻子，眼睛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "已識別：臉部（眼睛，眉毛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "已識別：臉部（眼睛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "已識別：臉部（鼻子）"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "方塊"
 
@@ -116271,6 +116294,10 @@ msgstr "用於方塊狀和體素風格的網格：切分為盒狀部件，每個
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "外形：方塊"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "外形：方塊 - 網格由盒子組成"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

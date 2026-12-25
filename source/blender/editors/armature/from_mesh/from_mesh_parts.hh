@@ -43,7 +43,7 @@ struct PartsContext {
   std::string prefix;
 };
 
-/** How many bones a finger gets: Low = mitten (no fingers), Medium = 2, High = 3 plus palm bones.
+/** How many bones a finger gets: Low = mitten (no fingers), Medium = 3, High = 3 plus palm bones.
  */
 enum class HandDepth : int { Mitten = 0, Medium = 1, High = 2 };
 
@@ -178,5 +178,27 @@ bool place_animal_head(const PartsContext &ctx,
  * Returns the number of joints that were moved.
  */
 int pull_part_joints_inside(const PartsContext &ctx, const SurfaceBVH &bvh, PieceBones &pb);
+
+/**
+ * BFA - polish round 13 (#7373): divide the bones that are much longer than the others of the rig
+ * (from_mesh_split.cc). Never goes over `max_bones`.
+ */
+void split_long_bones(const PartsContext &ctx,
+                      const SurfaceBVH &bvh,
+                      Vector<BoneSpec> &bones,
+                      JointIds &joints,
+                      int max_bones);
+
+/**
+ * BFA - polish round 13 (#7373): the last step of a Blob rig. Every joint of a deforming bone ends
+ * up inside the mesh or on its surface. A joint in the air moves to the middle of the nearest part
+ * of the mesh, a bone at the end of a chain that floats as a whole, or that the move makes empty,
+ * is removed. With `symmetric` a joint and its mirror image across `x = x0` are treated as one, and
+ * a removed middle bone between two legs becomes one bone in each leg.
+ * Returns false, and changes nothing, when no bone has a place inside the mesh.
+ */
+bool keep_blob_bones_inside(const PartsContext &ctx,
+                            const SurfaceBVH &bvh,
+                            Vector<BoneSpec> &bones);
 
 }  // namespace blender::ed::armature::from_mesh

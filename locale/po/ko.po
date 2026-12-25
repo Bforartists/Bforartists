@@ -168429,8 +168429,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "활성 메시로 기본 리그를 만듭니다. 선택한 다른 오브젝트는 의상이나 소품으로 따라갑니다\n참고: 이 리그들은 시작 포즈용 리그입니다. 필요에 맞게 조정하세요"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "선택한 오브젝트에 대해 메시에서 아마츄어 또는 선택에서 아마츄어가 만든 아마츄어를 제거합니다: 아마츄어, 도구의 모디파이어와 버텍스 그룹, 그리고 이전 부모가 복원됩니다"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "메시에서 아마츄어 또는 선택에서 아마츄어가 만든 아마츄어를 추가된 버텍스 그룹 및 아마츄어 모디파이어와 함께 삭제하고, 오브젝트의 이전 부모를 되돌립니다. 직접 만든 버텍스 그룹과 모디파이어는 남습니다"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -168521,8 +168521,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "뼈대를 메시 앞에 그립니다"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "메시를 살펴보고 선택합니다: 분리된 단단한 부품, 천 같은 열린 메시, 두꺼운 덩어리 또는 팔다리"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "메시를 살펴보고 선택합니다: 블록 모양의 캐릭터, 분리된 단단한 부품, 천 같은 열린 메시, 두꺼운 덩어리 또는 팔다리"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -168539,6 +168539,10 @@ msgstr "덩어리"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "복셀 세선화: 두꺼운 옆 돌출부가 있는 굵은 모양 (고무 오리), 천 같은 열린 메시"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "덩어리의 얼마나 작은 돌기까지 자체 뼈대를 갖는지 정합니다: 높이면 손가락 같은 작은 돌출부를 찾고, 낮추면 큰 부분만 남깁니다"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -168675,8 +168679,12 @@ msgstr "메시에서 아마츄어"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "생성된 아마츄어 제거"
+msgid "Remove Armature"
+msgstr "아마츄어 제거"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "아마츄어 제거"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -168707,8 +168715,8 @@ msgid "Recognize Parts"
 msgstr "부분 인식"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "손, 발, 머리 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지, 발, 발가락, 머리, 턱, 귀)으로 만들고, 무릎과 팔꿈치를 관절 위치에 둡니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "손, 발, 머리 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지, 발, 발가락, 머리, 턱, 귀)으로 만들고, 무릎과 팔꿈치를 관절 위치에 둡니다. 디테일이 높음이면 머리에 코, 눈썹, 눈도 만듭니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -168988,11 +168996,6 @@ msgid "From Mesh"
 msgstr "메시에서"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "생성 항목 제거"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "선택에서 아마츄어"
 
@@ -169033,8 +169036,8 @@ msgid "Where the bones start"
 msgstr "뼈대가 시작하는 위치"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "각 뼈대는 해당 오브젝트의 오리진에서 시작합니다. 부품에서 멀리 떨어진 오리진은 부품의 중심선으로 대체합니다"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "각 뼈대는 해당 오브젝트의 오리진에서 시작합니다. 부품에서 멀리 떨어져 있거나 긴 부품의 중간에 있는 오리진은 부품 중심선의 끝으로 대체합니다"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -169153,8 +169156,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "관절 위치: 오브젝트 오리진 - 관절이 오브젝트 오리진에 있음"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "관절 위치: 부품 중심 - 오리진이 부품에서 떨어져 있음 (오브젝트: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "관절 위치: 부품 중심 - 오리진이 관절에 있지 않음 (오브젝트: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -169217,8 +169220,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "아마츄어: 유지함 - 다른 오브젝트가 아직 사용함"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "제거: 새 위치에 둠 - 아마츄어를 만든 뒤 이동됨 (오브젝트: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "아마츄어 제거: 새 위치에 둠 - 아마츄어를 만든 뒤 이동됨 (오브젝트: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -169363,6 +169366,26 @@ msgid "Recognized: animal head"
 msgstr "인식함: 동물 머리"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "인식함: 얼굴 (코, 눈, 눈썹)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "인식함: 얼굴 (코, 눈)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "인식함: 얼굴 (눈, 눈썹)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "인식함: 얼굴 (눈)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "인식함: 얼굴 (코)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "블록"
 
@@ -169373,6 +169396,10 @@ msgstr "블록 모양 및 복셀 스타일 메시용: 상자 모양의 부분으
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "셰이프: 블록"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "셰이프: 블록 - 메시가 상자로 이루어져 있음"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

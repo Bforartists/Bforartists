@@ -185064,8 +185064,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Создаёт базовый риг из активного меша. Другие выделенные объекты следуют за ним как одежда или реквизит\nПримечание: эти риги задуманы как риги стартовой позы. Настройте их под свои нужды"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "Убирает арматуру, созданную «Арматурой из меша» или «Арматурой из выделения» для выбранных объектов: арматуру, модификаторы и группы вершин инструмента, а прежние родители возвращаются"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Удаляет арматуру, созданную «Арматурой из меша» или «Арматурой из выделения», вместе с добавленными ею группами вершин и модификаторами «Арматура» и возвращает объектам прежних родителей. Ваши собственные группы вершин и модификаторы остаются"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -185156,8 +185156,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "Рисует кости перед мешем"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "Смотрит на меш и выбирает: отдельные жёсткие части, открытый тканеподобный меш, толстый комок или конечности"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "Смотрит на меш и выбирает: блочную фигуру, отдельные жёсткие части, открытый тканеподобный меш, толстый комок или конечности"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -185174,6 +185174,10 @@ msgstr "Комок"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "Вокселное утончение: толстые формы с толстыми боковыми долями (резиновая уточка), открытые тканеподобные меши"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Насколько маленький выступ Комка ещё получает собственную кость: при большем значении находятся мелкие отростки, такие как пальцы, при меньшем остаются только крупные части"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -185310,8 +185314,12 @@ msgstr "Арматура из меша"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "Убрать созданную арматуру"
+msgid "Remove Armature"
+msgstr "Убрать арматуру"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Убрать арматуру"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -185342,8 +185350,8 @@ msgid "Recognize Parts"
 msgstr "Распознавать части"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Распознаёт части, например кисти, стопы и головы, и строит их по простому шаблону (ладонь, пальцы и большой палец, стопа и пальцы стопы, голова, челюсть и уши), с коленом и локтем в их суставе. Что не распознано, остаётся простым результатом"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "Распознаёт части, например кисти, стопы и головы, и строит их по простому шаблону (ладонь, пальцы и большой палец, стопа и пальцы стопы, голова, челюсть и уши), с коленом и локтем в их суставе. При значении Детальность «Высокое» голова получает также нос, брови и глаза. Что не распознано, остаётся простым результатом"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185623,11 +185631,6 @@ msgid "From Mesh"
 msgstr "Из меша"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "Убрать созданное"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "Арматура из выделения"
 
@@ -185668,8 +185671,8 @@ msgid "Where the bones start"
 msgstr "Где начинаются кости"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "Каждая кость начинается в ориджине своего объекта. Ориджин, далёкий от своей части, заменяется центральной линией части"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Каждая кость начинается в ориджине своего объекта. Ориджин, далёкий от своей части или расположенный в середине длинной части, заменяется концом центральной линии части"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -185788,8 +185791,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "Суставы в: Ориджинах объектов - суставы находятся в ориджинах объектов"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "Суставы в: Центрах частей - ориджин далеко от своей части (объектов: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Суставы в: Центрах частей - ориджин не в суставе (объектов: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -185852,8 +185855,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "Арматура: сохранена - её ещё используют другие объекты"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "Удаление: оставлены на новом месте - перемещены после создания арматуры (объектов: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Убрать арматуру: оставлены на новом месте - перемещены после создания арматуры (объектов: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185998,6 +186001,26 @@ msgid "Recognized: animal head"
 msgstr "Распознано: голова животного"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "Распознано: лицо (нос, глаза, брови)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "Распознано: лицо (нос, глаза)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "Распознано: лицо (глаза, брови)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "Распознано: лицо (глаза)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "Распознано: лицо (нос)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "Блоки"
 
@@ -186008,6 +186031,10 @@ msgstr "Для блочных и воксельных мешей: разреза
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "Форма: Блоки"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "Форма: Блоки - меш состоит из коробок"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

@@ -552,9 +552,13 @@ int through_child(Tree &T, const int j)
     }
     std::stable_sort(
         top.begin(), top.end(), [&](const int a, const int b) { return vol[a] > vol[b]; });
-    if (top.size() >= 2 && vol[top[1]] >= MIRROR_TWIN_RATIO * vol[top[0]]) {
+    /* BFA - review 21 (#7373): the twin of the largest limb is not always the second largest. Four
+     * short legs on one round body are about the same size, front and back leg became one chain
+     * and that chain went to the middle. Only for a Blob with added legs (#Tree::leg_pairs). */
+    const int last = T.leg_pairs ? top.size() - 1 : std::min<int>(top.size() - 1, 1);
+    for (int k = 1; k <= last && vol[top[k]] >= MIRROR_TWIN_RATIO * vol[top[0]]; k++) {
       const float3 fa = g.P[walk_forward_plain(T, ch[top[0]], 3.0f * rj).last()];
-      const float3 fb = g.P[walk_forward_plain(T, ch[top[1]], 3.0f * rj).last()];
+      const float3 fb = g.P[walk_forward_plain(T, ch[top[k]], 3.0f * rj).last()];
       const float dx0 = fa.x - T.mirror, dx1 = fb.x - T.mirror;
       const float3 mir(2.0f * T.mirror - fa.x, fa.y, fa.z);
       if (dx0 * dx1 < 0.0f && std::min(std::abs(dx0), std::abs(dx1)) > 0.35f * rj &&
@@ -737,6 +741,11 @@ int place_junctions(Tree &T)
     }
     const int t = through_child(T, j);
     const float rj = std::max(g.Rin[j], 1e-9f);
+    /* BFA - review 21 (#7373): the main line of a round body is only its short bone upward. The
+     * legs below stay on the body node: extended back along their direction they reached the end
+     * of that bone, one leg became the main line and its pair was lost. */
+    const bool body_only = T.leg_pairs && T.parent[j] < 0 && t >= 0 && g.is_on_plane(t) &&
+                           T.children[t].is_empty();
     Vector<int> todo;
     for (const int c : T.children[j]) {
       if (c != t && !is_placed(c)) {
@@ -803,7 +812,9 @@ int place_junctions(Tree &T)
         ahead = prevp;
       }
       const float3 dvec = unit(ahead - q);
-      if (math::length(dvec) > 0.5f) {
+      if (math::length(dvec) > 0.5f &&
+          !(body_only && math::dot(dvec, g.P[line.last()] - g.P[line[0]]) < 0.0f))
+      {
         NearestOnLine best;
         for (int ks = 0; ks < 40; ks++) {
           const float ts = float(ks) * 0.1f * rj;

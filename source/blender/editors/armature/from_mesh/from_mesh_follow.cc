@@ -207,7 +207,8 @@ FollowBody::FollowBody(const Span<float3> positions,
   Vector<int> children(n, 0);
   for (const BoneSpec &b : bones) {
     segments_.append({local(b.head), local(b.tail)});
-    deforms_.append(!b.no_deform);
+    /* BFA - face extras (#7373): nothing hangs on a face bone by itself. */
+    deforms_.append(!b.no_deform && !b.face);
     holds_.append(is_named(b.name, "head") || is_named(b.name, "hand"));
     if (b.parent >= 0) {
       children[b.parent]++;
@@ -276,8 +277,8 @@ FollowBody::Closest FollowBody::closest(const float3 &co) const
   const int3 &t = tris_[hit.tri];
   out.distance = hit.distance;
   out.point = hit.point;
-  out.normal = math::normalize(math::cross(positions_[t.y] - positions_[t.x],
-                                           positions_[t.z] - positions_[t.x]));
+  out.normal = math::normalize(
+      math::cross(positions_[t.y] - positions_[t.x], positions_[t.z] - positions_[t.x]));
   float3 bary;
   interp_weights_tri_v3(bary, positions_[t.x], positions_[t.y], positions_[t.z], hit.point);
   for (int c = 0; c < 3; c++) {
@@ -473,7 +474,8 @@ int FollowBody::prop_bone(const FollowShape &shape, const float3 &origin) const
     float best_distance = std::numeric_limits<float>::max();
     for (const int i : segments_.index_range()) {
       if (deforms_[i]) {
-        const float d = dist_squared_to_line_segment_v3(p, segments_[i].first, segments_[i].second);
+        const float d = dist_squared_to_line_segment_v3(
+            p, segments_[i].first, segments_[i].second);
         if (d < best_distance) {
           best_distance = d;
           best = i;

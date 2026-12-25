@@ -184963,8 +184963,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Crea un rig base a partir de la malla activa. Los demás objetos seleccionados la siguen como ropa o accesorios\nNota: Estos rigs están pensados como rigs de pose inicial. Ajústalos a tus necesidades"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "Quita el esqueleto que Esqueleto desde malla o Esqueleto desde selección creó para los objetos seleccionados: esqueleto, modificadores y grupos de vértices de la herramienta, y vuelven los superiores anteriores"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Elimina el esqueleto creado por Esqueleto desde malla o Esqueleto desde selección, con los grupos de vértices y modificadores Esqueleto que añadió, y devuelve a los objetos los superiores que tenían antes. Sus propios grupos de vértices y modificadores se conservan"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -185055,8 +185055,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "Dibuja los huesos delante de la malla"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "Mira la malla y elige: piezas rígidas separadas, una malla abierta como tela, una masa gruesa o extremidades"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "Mira la malla y elige: una figura de bloques, piezas rígidas separadas, una malla abierta como tela, una masa gruesa o extremidades"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -185073,6 +185073,10 @@ msgstr "Masa"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "Adelgazamiento por vóxeles: formas gruesas con lóbulos laterales gruesos (un patito de goma), mallas abiertas como tela"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Lo pequeño que puede ser un bulto de una Masa para tener aún su propio hueso: un valor alto encuentra pequeños salientes como dedos, uno bajo conserva solo las partes grandes"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -185209,8 +185213,12 @@ msgstr "Esqueleto desde malla"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "Quitar esqueleto generado"
+msgid "Remove Armature"
+msgstr "Quitar esqueleto"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Quitar esqueleto"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -185241,8 +185249,8 @@ msgid "Recognize Parts"
 msgstr "Reconocer partes"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Reconoce partes como manos, pies y cabezas y las construye a partir de una plantilla sencilla (palma, dedos y pulgar, pie y dedos del pie, cabeza, mandíbula y orejas), con la rodilla y el codo en su articulación. Lo que no se reconoce conserva el resultado simple"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "Reconoce partes como manos, pies y cabezas y las construye a partir de una plantilla sencilla (palma, dedos y pulgar, pie y dedos del pie, cabeza, mandíbula y orejas), con la rodilla y el codo en su articulación. Con Detalle en Alta, una cabeza recibe además nariz, cejas y ojos. Lo que no se reconoce conserva el resultado simple"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185522,11 +185530,6 @@ msgid "From Mesh"
 msgstr "Desde malla"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "Quitar generado"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "Esqueleto desde selección"
 
@@ -185567,8 +185570,8 @@ msgid "Where the bones start"
 msgstr "Dónde empiezan los huesos"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "Cada hueso empieza en el origen de su objeto. Un origen alejado de su pieza se sustituye por la línea central de la pieza"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Cada hueso empieza en el origen de su objeto. Un origen alejado de su pieza, o en el medio de una pieza larga, se sustituye por el extremo de la línea central de la pieza"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -185687,8 +185690,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "Articulaciones en: Origen de objetos - las articulaciones están en los orígenes de los objetos"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "Articulaciones en: Centros de piezas - origen alejado de su pieza (objetos: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Articulaciones en: Centros de piezas - origen fuera de la articulación (objetos: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -185751,8 +185754,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "Esqueleto: conservado - otros objetos todavía lo usan"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "Quitar: se dejan en el nuevo lugar - movidos desde que se creó el esqueleto (objetos: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Quitar esqueleto: se dejan en el nuevo lugar - movidos desde que se creó el esqueleto (objetos: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185897,6 +185900,26 @@ msgid "Recognized: animal head"
 msgstr "Reconocido: cabeza de animal"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "Reconocido: cara (nariz, ojos, cejas)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "Reconocido: cara (nariz, ojos)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "Reconocido: cara (ojos, cejas)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "Reconocido: cara (ojos)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "Reconocido: cara (nariz)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "Bloques"
 
@@ -185907,6 +185930,10 @@ msgstr "Para mallas de bloques y de estilo vóxel: se cortan en partes con forma
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "Forma: Bloques"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "Forma: Bloques - la malla está hecha de cajas"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

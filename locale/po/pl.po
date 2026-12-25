@@ -184962,8 +184962,8 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Tworzy podstawowy rig z aktywnej siatki. Pozostałe zaznaczone obiekty podążają za nią jako ubrania lub rekwizyty\nUwaga: te rigi mają być rigami pozy początkowej. Dostosuj je do swoich potrzeb"
 
 # BFA - machine translated, please review
-msgid "Take away the armature that Armature from Mesh or Armature from Selection made for the selected objects: armature, modifiers and vertex groups of the tool, and the old parents come back"
-msgstr "Usuwa armaturę utworzoną przez Armaturę z siatki lub Armaturę z zaznaczenia dla zaznaczonych obiektów: armaturę, modyfikatory i grupy wierzchołków narzędzia, a dawne obiekty nadrzędne wracają"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Usuwa armaturę utworzoną przez Armaturę z siatki lub Armaturę z zaznaczenia, wraz z dodanymi grupami wierzchołków i modyfikatorami Armatura, i przywraca obiektom dawne obiekty nadrzędne. Własne grupy wierzchołków i modyfikatory pozostają"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -185054,8 +185054,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "Rysuje kości przed siatką"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "Patrzy na siatkę i wybiera: oddzielne sztywne części, otwartą siatkę podobną do tkaniny, gruby blob lub kończyny"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "Patrzy na siatkę i wybiera: postać z klocków, oddzielne sztywne części, otwartą siatkę podobną do tkaniny, gruby blob lub kończyny"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -185072,6 +185072,10 @@ msgstr "Blob"
 # BFA - machine translated, please review
 msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
 msgstr "Przerzedzanie wokseli: grube kształty z grubymi bocznymi płatami (gumowa kaczka), otwarte siatki podobne do tkaniny"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Jak małe wybrzuszenie Bloba dostaje jeszcze własną kość: wyższe wartości znajdują małe kikuty, takie jak palce, niższe zachowują tylko duże części"
 
 # BFA - machine translated, please review
 msgid "Separate Pieces"
@@ -185208,8 +185212,12 @@ msgstr "Armatura z siatki"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Remove Generated Armature"
-msgstr "Usuń wygenerowaną armaturę"
+msgid "Remove Armature"
+msgstr "Usuń armaturę"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Usuń armaturę"
 
 # BFA - machine translated, please review
 msgid "Smooth weights are used instead of automatic weights."
@@ -185240,8 +185248,8 @@ msgid "Recognize Parts"
 msgstr "Rozpoznaj części"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Rozpoznaje części, takie jak dłonie, stopy i głowy, i buduje je z prostego szablonu (dłoń, palce i kciuk, stopa i palce stopy, głowa, szczęka i uszy), z kolanem i łokciem w ich stawie. To, co nie zostanie rozpoznane, zachowuje zwykły wynik"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "Rozpoznaje części, takie jak dłonie, stopy i głowy, i buduje je z prostego szablonu (dłoń, palce i kciuk, stopa i palce stopy, głowa, szczęka i uszy), z kolanem i łokciem w ich stawie. Przy ustawieniu Szczegóły: Wysoka głowa dostaje także nos, brwi i oczy. To, co nie zostanie rozpoznane, zachowuje zwykły wynik"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -185521,11 +185529,6 @@ msgid "From Mesh"
 msgstr "Z siatki"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Remove Generated"
-msgstr "Usuń wygenerowane"
-
-# BFA - machine translated, please review
 msgid "Armature from Selection"
 msgstr "Armatura z zaznaczenia"
 
@@ -185566,8 +185569,8 @@ msgid "Where the bones start"
 msgstr "Gdzie zaczynają się kości"
 
 # BFA - machine translated, please review
-msgid "Each bone starts at the origin of its object. An origin that is far from its part is replaced by the part's center line"
-msgstr "Każda kość zaczyna się w punkcie pochodzenia swojego obiektu. Punkt pochodzenia daleki od swojej części jest zastępowany linią środkową części"
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Każda kość zaczyna się w punkcie pochodzenia swojego obiektu. Punkt pochodzenia daleki od swojej części lub leżący pośrodku długiej części jest zastępowany końcem linii środkowej części"
 
 # BFA - machine translated, please review
 msgid "Part Centers"
@@ -185686,8 +185689,8 @@ msgid "Joints At: Object Origins - the joints are at the object origins"
 msgstr "Stawy w: Pochodzeniach obiektów - stawy są w punktach pochodzenia obiektów"
 
 # BFA - machine translated, please review
-msgid "Joints At: Part Centers - origin away from its part (objects: %d)"
-msgstr "Stawy w: Środkach części - punkt pochodzenia z dala od części (obiekty: %d)"
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Stawy w: Środkach części - punkt pochodzenia poza stawem (obiekty: %d)"
 
 # BFA - machine translated, please review
 msgid "Joints At: Part Centers - used for %s"
@@ -185750,8 +185753,8 @@ msgid "Armature: kept - other objects still use it"
 msgstr "Armatura: zachowana - inne obiekty nadal jej używają"
 
 # BFA - machine translated, please review
-msgid "Remove: kept in the new place - moved since the armature was made (objects: %d)"
-msgstr "Usuwanie: pozostawione w nowym miejscu - przesunięte od utworzenia armatury (obiekty: %d)"
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Usuń armaturę: pozostawione w nowym miejscu - przesunięte od utworzenia armatury (obiekty: %d)"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185896,6 +185899,26 @@ msgid "Recognized: animal head"
 msgstr "Rozpoznano: głowa zwierzęcia"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "Rozpoznano: twarz (nos, oczy, brwi)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "Rozpoznano: twarz (nos, oczy)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "Rozpoznano: twarz (oczy, brwi)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "Rozpoznano: twarz (oczy)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "Rozpoznano: twarz (nos)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "Bloki"
 
@@ -185906,6 +185929,10 @@ msgstr "Dla siatek z klocków i w stylu wokselowym: dzieli na części w kształ
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "Kształt: Bloki"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "Kształt: Bloki - siatka składa się z pudełek"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

@@ -14,7 +14,8 @@
  * head, jaw and snout together stays the same and is only shared out again: the jaw gets what lies
  * in front of its hinge and below the line from the hinge to the mouth, the rest goes to head and
  * snout in the proportion they had. Below the jaw bone the share fades out toward the throat, so
- * that the skin under the chin turns with the jaw little by little instead of tearing off the neck.
+ * that the skin under the chin turns with the jaw little by little instead of tearing off the
+ * neck.
  *
  * Smooth weights are made without the jaw bone (#jaws_to_split): it shares no joint with the head
  * and the neck, its region had a hard edge around it, that tore when the jaw opened or the head
@@ -173,7 +174,8 @@ void split_jaw_weights(Object &body, const RigResult &rig, const bool automatic)
       const auto *skull = std::find_if(rig.bones.begin(), rig.bones.end(), [&](const BoneSpec &b) {
         return b.name == head.prefix + "head";
       });
-      for (int k = skull == rig.bones.end() ? -1 : skull->parent; k >= 0; k = rig.bones[k].parent) {
+      for (int k = skull == rig.bones.end() ? -1 : skull->parent; k >= 0; k = rig.bones[k].parent)
+      {
         const int group = rig.bones[k].no_deform ? -1 : group_of_name(rig.bones[k].name);
         if (group >= 0) {
           trunk_groups.append(group);
@@ -195,11 +197,10 @@ void split_jaw_weights(Object &body, const RigResult &rig, const bool automatic)
       const float forward = math::dot(p, ahead), above = math::dot(p, up);
       const float slope = -above / std::max(forward, 0.05f * length);
       const float aside = std::abs(math::dot(p, beside));
-      const float band = length *
-                         math::interpolate(
-                             BAND,
-                             CHEEK_BAND,
-                             ramp((aside - CHEEK_FROM * length) / (CHEEK_RISE * length)));
+      const float band = length * math::interpolate(
+                                      BAND,
+                                      CHEEK_BAND,
+                                      ramp((aside - CHEEK_FROM * length) / (CHEEK_RISE * length)));
       /* 1 in front of the hinge, 0 behind it and down the throat. */
       const float face = ramp((forward + BACK * length) / (RISE * length)) *
                          (1.0f - ramp((slope - THROAT_FROM * bone_slope) / THROAT_FADE));

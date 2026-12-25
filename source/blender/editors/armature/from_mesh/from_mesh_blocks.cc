@@ -1189,6 +1189,11 @@ float boxy_area_share(const TriMeshRef &mesh, const Span<int> shell_of_tri)
 
 }  // namespace
 
+bool looks_boxy(const TriMeshRef &mesh)
+{
+  return boxy_area_share(mesh, shells_of(mesh)) >= BOXY_SHARE_MIN;
+}
+
 BlockCut cut_into_blocks(const TriMeshRef &mesh,
                          const float grid_x0,
                          const bool mirrored,

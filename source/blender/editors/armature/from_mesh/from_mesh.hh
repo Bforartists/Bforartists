@@ -395,6 +395,8 @@ CentreLine voxel_centre_line(const TriMeshRef &mesh,
 struct BlobSettings {
   /** Detail of the operator, 0.3 Low, 0.6 Medium, 0.9 High. */
   float detail = 0.6f;
+  /** BFA - polish round 13 (#7373): the operator's Sensitivity, 1 = as Detail alone. */
+  float sensitivity = 1.0f;
   /** Variation: a turned grid and a little larger or smaller core balls (0 = the default). */
   int variation = 0;
   float turn_angle = 0.0f;
@@ -541,6 +543,8 @@ struct WeightBone {
   /** Bones with the same joint id at head or tail share that joint (they blend there). */
   int joint_head = -1;
   int joint_tail = -1;
+  /** BFA - review 20 (#7373): a finger or toe bone, #smooth_weights never leaves it empty. */
+  bool digit = false;
 };
 
 /** Result of #detect_assembly: which shells are separate rigid parts that touch. */
@@ -689,6 +693,9 @@ struct VertexWeights {
  */
 VertexWeights smooth_weights(Span<float3> vertices, Span<WeightBone> bones, float blend = 0.5f);
 
+/** A palm, finger, thumb or toe bone, by its name in the rig (also `A.toe.01.L` of a piece). */
+bool is_digit_bone(const std::string &name);
+
 /** Each shell (label per vertex) follows the one bone most of its vertices are nearest to. */
 VertexWeights rigid_weights(Span<float3> vertices, Span<WeightBone> bones, Span<int> vertex_label);
 
@@ -752,6 +759,11 @@ struct BoneSpec {
    * every weight path.
    */
   bool no_deform = false;
+  /**
+   * BFA - face extras (#7373): a nose, brow or eye bone. It deforms, but takes no part in any
+   * weighting; it gets its weights last (see #apply_face_weights).
+   */
+  bool face = false;
 };
 
 struct BuildParams {

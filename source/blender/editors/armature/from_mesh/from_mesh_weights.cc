@@ -14,6 +14,9 @@
  *   radius of the two bones at the vertex). The weights come from distances to bones only, not
  *   from mesh connectivity, so they work on loose shells, overlapping tubes and open meshes
  *   (where bone heat fails).
+ *   BFA - review 20 (#7373): the tip bone of a small toe could lose every vertex to the thicker
+ *   bone beside it. A finger or toe bone without any vertex then gets those whose nearest bone
+ *   axis (without the radius) is its own. Rigs without such a bone keep the same weights.
  * - #rigid_weights: a shell that belongs to one bone follows it as a whole (the bone most of its
  *   vertices are nearest to, when that is at least #PIECE_SHARE of them); a shell that spans
  *   several bones (a body with its limbs in one piece) gives every vertex to the bone it is
@@ -36,6 +39,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utility>
 
 #include "BLI_math_vector.hh"
 
@@ -108,6 +112,82 @@ Array<int> nearest_bones(Span<float3> vertices, Span<WeightBone> bones)
     }
   });
   return out;
+}
+
+/** Give every digit bone without vertices the ones that lie nearest to its axis. */
+static void fill_empty_digits(const Span<float3> vertices,
+                              const Span<WeightBone> bones,
+                              const BoneArrays &a,
+                              const Span<Vector<int>> neighbours,
+                              const float blend,
+                              VertexWeights &weights)
+{
+  Vector<int> used(bones.size(), 0);
+  auto count = [&](const int4 &slots, const int step) {
+    for (const int k : IndexRange(MAX_INFLUENCES)) {
+      if (slots[k] >= 0) {
+        used[slots[k]] += step;
+      }
+    }
+  };
+  for (const int4 &slots : weights.bone) {
+    count(slots, 1);
+  }
+  for (const int e : bones.index_range()) {
+    if (!bones[e].digit || used[e] > 0) {
+      continue;
+    }
+    for (const int i : vertices.index_range()) {
+      auto axis_distance = [&](const int b) {
+        float radius;
+        const float gap = capsule_gap(a, b, vertices[i], radius);
+        return gap + radius;
+      };
+      const float own = axis_distance(e);
+      /* Cheap test first: only the vertices on the digit itself are close to its axis. */
+      if (own > axis_distance(weights.bone[i][0])) {
+        continue;
+      }
+      bool nearest = true;
+      for (const int b : bones.index_range()) {
+        nearest &= b == e || own < axis_distance(b);
+      }
+      /* The vertex must not be the last one of another digit bone. */
+      for (const int k : IndexRange(MAX_INFLUENCES)) {
+        const int b = weights.bone[i][k];
+        nearest &= b < 0 || !bones[b].digit || used[b] > 1;
+      }
+      if (!nearest) {
+        continue;
+      }
+      /* The same blend over the joints as everywhere else, from the distances to the axes. */
+      count(weights.bone[i], -1);
+      Vector<std::pair<float, int>> cand = {{1.0f, e}};
+      for (const int c : neighbours[e]) {
+        const float tau = blend * std::max(std::min(a.rh[e], a.rh[c]), 1e-9f);
+        cand.append({std::exp(-(axis_distance(c) - own) / tau), c});
+      }
+      std::stable_sort(cand.begin(), cand.end(), [](const auto &p, const auto &q) {
+        return p.first > q.first;
+      });
+      const int keep = std::min<int>(MAX_INFLUENCES, cand.size());
+      float sum = 0.0f;
+      for (const int k : IndexRange(keep)) {
+        sum += cand[k].first > 1e-3f ? cand[k].first : 0.0f;
+      }
+      weights.bone[i] = int4(-1);
+      weights.weight[i] = float4(0.0f);
+      int slot = 0;
+      for (const int k : IndexRange(keep)) {
+        if (cand[k].first > 1e-3f) {
+          weights.bone[i][slot] = cand[k].second;
+          weights.weight[i][slot] = cand[k].first / sum;
+          slot++;
+        }
+      }
+      count(weights.bone[i], 1);
+    }
+  }
 }
 
 VertexWeights smooth_weights(Span<float3> vertices, Span<WeightBone> bones, const float blend)
@@ -186,6 +266,7 @@ VertexWeights smooth_weights(Span<float3> vertices, Span<WeightBone> bones, cons
       }
     }
   });
+  fill_empty_digits(vertices, bones, a, neighbours, blend, out);
   return out;
 }
 

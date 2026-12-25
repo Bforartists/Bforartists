@@ -19,7 +19,13 @@
  * - A compact core is one point (a cube, a bean, a round skull), a long one gets a chain along its
  *   main axis. A compact feature is a level of its own, a long one gets a chain along its middle,
  *   and one more for every further slender tip (fingers that touch at their roots, legs).
+ * - On a symmetric shape a thick further tip can be the mirror image of a tip that has a line. It
+ *   gets no line of its own, the half with the line is noted for the symmetry step
+ *   (#Builder::note_twin).
+ * - Legs that stand on the ground and got no line are found from the ground up, whatever their
+ *   size, on a symmetric shape in pairs (#Builder::ground_legs).
  * - The pieces are joined by the cheapest segments that stay inside.
+ * - A body that has only limbs to its sides gets a short bone of its own (#Builder::body_bone).
  *
  * Where the joints go along a chain is decided in from_mesh_chains.cc (at the narrowings).
  *
@@ -76,7 +82,8 @@ constexpr LevelRules RULES_HIGH = {CORE_BALL, 0.7f, 0.18f, 0.03f, 0.05f};
 constexpr int CELLS = 64;
 /** Empty cells around the solid. */
 constexpr int PAD = 3;
-/** A feature sticks out: its reach is at least this share of the width of its foot. */
+/** A feature sticks out: its reach is at least this share of the width of its foot. Not changed by
+ * Sensitivity: tried, and a smooth duck got 58 bones for 11. */
 constexpr float STICK_OUT = 0.6f;
 /** Distance of the nodes of a chain, in local radii: close enough to see the neck between two
  * balls, the joints are placed there (from_mesh_chains.cc). */
@@ -94,6 +101,9 @@ constexpr int BRANCHES_MAX = 24;
 constexpr float BRANCH_SLENDER = 3.0f;
 /** ... and is thinner than this share of the largest radius of the whole shape. */
 constexpr float BRANCH_THIN = 0.5f;
+/** BFA - review 20 (#7373): the mirror image of a tip is found within this many cells. The solid
+ * is symmetric, the farthest cell of a flat sole is not always the same one on both sides. */
+constexpr float TWIN_CELLS = 3.0f;
 /** A shape whose largest radius is below this share of the box diagonal is a plate, not a blob.
  * A standing person is at 0.042 and more (the span of the arms makes the box large), plates like a
  * gingerbread figure or a manta at 0.033 and less. */
@@ -103,6 +113,35 @@ constexpr float JOIN_INSIDE = 0.9f;
 /** A protrusion is straight when its middle line stays this close to its long axis, in its largest
  * radii. */
 constexpr float STRAIGHT_OFF = 0.5f;
+/** BFA - review 20 (#7373): the bone of a round body that has only side limbs, in radii of the
+ * body. Below 1 the end stays inside the ball of the body. */
+constexpr float BODY_BONE = 0.9f;
+/* BFA - review 20 (#7373): hands-on test, the short legs of cartoon characters got no bone. The
+ * rules above compare a feature with the body, a stub leg loses that on a big body. All are own
+ * values, checked on 80 synthetic bodies and the public test sets. */
+/** A leg starts within this share of the height above the lowest point (a raised foot). */
+constexpr float LEG_GROUND = 0.06f;
+/** ... stands on its own for at least this many of its own widths (the stubs of a round pet) ...
+ */
+constexpr float LEG_SLENDER = 0.3f;
+/** ... or this many without a mirror plane: no twin proves that it is a leg ... */
+constexpr float LEG_SLENDER_ALONE = 0.8f;
+/** ... and ends where its outline grows by this factor (into the body). */
+constexpr float LEG_JUMP = 2.2f;
+/** ... and its outline is at most this share of the widest outline of the shape. */
+constexpr float LEG_SHARE = 0.5f;
+/** Legs come in numbers: one is a stem, more are a fringe. */
+constexpr int LEGS_MIN = 2;
+constexpr int LEGS_MAX = 8;
+/** ... and without a mirror plane its body node is within this many of the radii of that node. */
+constexpr float LEG_REACH = 4.5f;
+/** The hips above a pair of legs are at least this many leg radii thick ... */
+constexpr float HIPS_THICK = 0.75f;
+/** ... and at least this share of the way from the body to them is inside (a belt or a loincloth
+ * makes a fold). */
+constexpr float HIPS_INSIDE = 0.8f;
+/** ... and only a node at least this share of the largest radius of the shape is a body. */
+constexpr float BODY_LARGEST = 0.7f;
 /** Change of `alpha` by a Variation number. */
 constexpr float ALPHA_VARIATION = 0.1f;
 
@@ -290,6 +329,20 @@ class Builder {
   Vector<int2> edges;
   /** A part of a core is a disc. */
   bool flat = false;
+  /** The sides of the lines #note_twin found a twin for: bit 1 = above the plane, bit 2 = below.
+   */
+  int twin_sides = 0;
+  /** The solid and the grid are symmetric to the middle of X, the plane at `plane`. */
+  bool mirrored = false;
+  float plane = 0.0f;
+  /** Up of the shape in the grid. Variation turns the grid about X. */
+  float3 up = float3(0.0f, 0.0f, 1.0f);
+  /** #body_bone added its node. */
+  bool has_body_bone = false;
+  /** Ends of the centre line that #ground_legs added. */
+  int leg_ends = 0;
+  /** The nodes on the mirror plane that #ground_legs added above a pair of legs. */
+  Vector<int> hips;
   /** The cell of every node. */
   Vector<int64_t> node_cell;
 
@@ -652,6 +705,32 @@ class Builder {
   }
 
   /**
+   * BFA - review 20 (#7373): hands-on test, standing people had no arm bones. Both arms are one
+   * feature here: the first tip always has a line, the second is too thick for one, and the
+   * symmetry step then could keep the half without the line. Invariant: when the mirror image of
+   * `tip` is one of the tips that have a line, the side of that line is added to #twin_sides.
+   * Never for a tip on or near the mirror plane, that one is its own image. No node is added: the
+   * symmetry step mirrors the half that has the line.
+   */
+  void note_twin(const int64_t tip, Span<int64_t> tips)
+  {
+    if (!mirrored) {
+      return;
+    }
+    int3 image = grid.cell(tip);
+    image.x = grid.dims.x - 1 - image.x;
+    if (std::abs(image.x - grid.cell(tip).x) <= 2.0f * TWIN_CELLS) {
+      return;
+    }
+    for (const int64_t other : tips) {
+      if (math::distance(float3(grid.cell(other)), float3(image)) <= TWIN_CELLS) {
+        twin_sides |= grid.centre(other).x > plane ? 1 : 2;
+        return;
+      }
+    }
+  }
+
+  /**
    * More tips of a long feature: fingers that touch at their roots, or two legs, are one feature.
    * As long as a cell lies far enough beyond the lines there are, it gets a line of its own, from
    * the place where its way from the core leaves them.
@@ -667,6 +746,11 @@ class Builder {
     Mask on_line(grid.size(), 0);
     for (const int64_t i : used) {
       on_line[i] = 1;
+    }
+    /* BFA - review 20 (#7373): the tips that have a line, for #note_twin. */
+    Vector<int64_t> tips;
+    if (!made.is_empty()) {
+      tips.append(first.last());
     }
     for (int round = 0; round < BRANCHES_MAX && !made.is_empty(); round++) {
       const Paths away = shortest_paths(grid, feature, used);
@@ -698,7 +782,13 @@ class Builder {
           thickness = std::max(thickness, D[path[i]]);
         }
       }
-      if (beyond < BRANCH_SLENDER * thickness || thickness > BRANCH_THIN * largest) {
+      /* BFA - review 20 (#7373): note on which half the line of a thick limb is, when this tip is
+       * its twin. */
+      const bool thick = thickness > BRANCH_THIN * largest;
+      if (thick && beyond >= BRANCH_SLENDER * thickness) {
+        this->note_twin(tip, tips);
+      }
+      if (beyond < BRANCH_SLENDER * thickness || thick) {
         on_line[tip] = 1;
         used.append(tip);
         continue;
@@ -712,6 +802,7 @@ class Builder {
         }
       }
       this->chain(path.as_span().drop_front(leaves + 1), start, &made);
+      tips.append(tip);
       for (const int64_t i : path.as_span().drop_front(leaves + 1)) {
         on_line[i] = 1;
         used.append(i);
@@ -729,6 +820,447 @@ class Builder {
       inside += solid[grid.index(grid.cell_at(p))];
     }
     return float(inside) / float(samples + 1);
+  }
+
+  /** The cells of a leg, one list per layer of the grid from the ground up. */
+  struct Leg {
+    Vector<Vector<int64_t>> layers;
+
+    /** The middle size of its outlines, in cells. */
+    int area() const
+    {
+      Vector<int> count;
+      for (const Vector<int64_t> &layer : layers) {
+        count.append(layer.size());
+      }
+      std::sort(count.begin(), count.end());
+      return count[count.size() / 2];
+    }
+    /** It stands on its own long enough. */
+    bool slender(const float least) const
+    {
+      const float width = 2.0f * std::sqrt(float(this->area()) / float(M_PI));
+      return layers.size() >= 3 && float(layers.size()) >= least * width;
+    }
+  };
+
+  /** The connected outlines of one layer (Z is up in the grid, see #Frame), their cells and a
+   * label per cell of the layer (0 = empty). */
+  Vector<Vector<int64_t>> outlines(const int z, Vector<int> &r_label) const
+  {
+    const int2 size(grid.dims.x, grid.dims.y);
+    r_label = Vector<int>(int64_t(size.x) * size.y, 0);
+    Vector<Vector<int64_t>> out;
+    for (const int64_t start : r_label.index_range()) {
+      const int3 first(int(start / size.y), int(start % size.y), z);
+      if (r_label[start] || !solid[grid.index(first)]) {
+        continue;
+      }
+      out.append({grid.index(first)});
+      r_label[start] = out.size();
+      for (int64_t read = 0; read < out.last().size(); read++) {
+        const int3 c = grid.cell(out.last()[read]);
+        for (const int2 step : {int2(-1, 0), int2(1, 0), int2(0, -1), int2(0, 1)}) {
+          const int3 n(c.x + step.x, c.y + step.y, z);
+          if (grid.has(n) && solid[grid.index(n)] && !r_label[int64_t(n.x) * size.y + n.y]) {
+            r_label[int64_t(n.x) * size.y + n.y] = out.size();
+            out.last().append(grid.index(n));
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Outlines that stand apart on the ground and grow upward until they meet the body or each
+   * other. Invariant: #LEGS_MIN to #LEGS_MAX slender ones, small against the widest outline, or
+   * none (the corners of a box are no legs, its lowest outline is one piece).
+   */
+  Vector<Leg> find_legs() const
+  {
+    int2 height(grid.dims.z, -1);
+    for (const int64_t i : solid.index_range()) {
+      if (solid[i]) {
+        const int z = grid.cell(i).z;
+        height = int2(std::min(height.x, z), std::max(height.y, z));
+      }
+    }
+    const int ground = height.x + int(LEG_GROUND * float(height.y - height.x));
+    Vector<Leg> growing, legs;
+    int widest = 0;
+    for (int z = height.x; z <= height.y; z++) {
+      Vector<int> label;
+      Vector<Vector<int64_t>> layer = this->outlines(z, label);
+      for (const Vector<int64_t> &outline : layer) {
+        widest = std::max<int>(widest, outline.size());
+      }
+      /* The outline above every leg: the one that covers most of it. Without one it was a loose
+       * shoe, no leg. */
+      Vector<Vector<int>> below(layer.size());
+      for (const int l : growing.index_range()) {
+        Vector<int> cover(layer.size(), 0);
+        for (const int64_t i : growing[l].layers.last()) {
+          const int3 c = grid.cell(i);
+          if (const int id = label[int64_t(c.x) * grid.dims.y + c.y]) {
+            cover[id - 1]++;
+          }
+        }
+        const auto most = std::max_element(cover.begin(), cover.end());
+        if (most != cover.end() && *most > 0) {
+          below[most - cover.begin()].append(l);
+        }
+      }
+      Vector<Leg> next;
+      for (const int k : layer.index_range()) {
+        if (below[k].is_empty()) {
+          bool on_ground = z <= ground;
+          for (const int64_t i : layer[k]) {
+            on_ground &= z == 0 || !solid[i - 1];
+          }
+          if (on_ground) {
+            next.append({{std::move(layer[k])}});
+          }
+          continue;
+        }
+        /* Short ones that meet are the heel and the toes of one foot: they go on as one. */
+        bool stands = false;
+        for (const int l : below[k]) {
+          if (growing[l].slender(mirrored ? LEG_SLENDER : LEG_SLENDER_ALONE) &&
+              (below[k].size() > 1 || layer[k].size() > LEG_JUMP * growing[l].area()))
+          {
+            legs.append(growing[l]);
+            stands = true;
+          }
+        }
+        if (!stands) {
+          Leg &tallest = growing[*std::max_element(
+              below[k].begin(), below[k].end(), [&](const int a, const int b) {
+                return growing[a].layers.size() < growing[b].layers.size();
+              })];
+          if (below[k].size() > 1) {
+            tallest.layers = {};
+          }
+          tallest.layers.append(std::move(layer[k]));
+          next.append(std::move(tallest));
+        }
+      }
+      growing = std::move(next);
+    }
+    legs.remove_if([&](const Leg &leg) { return leg.area() > LEG_SHARE * widest; });
+    if (legs.size() < LEGS_MIN || legs.size() > LEGS_MAX) {
+      return {};
+    }
+    return legs;
+  }
+
+  /**
+   * BFA - review 20 (#7373): a short leg under a big round body is smaller than every feature the
+   * balls find. Invariant: a line is added only for legs without a node with a bone in their lower
+   * half, on a symmetric shape only for a mirrored pair where neither has one, and the leg below
+   * the plane is the mirror image of the one above. A leg hangs on the end of its own line when
+   * that one stops in its upper half, else on a node of the body, never on another limb. On a
+   * symmetric shape that is a node whose ball reaches the mirror plane, with a node for the hips
+   * (#hips) in between when the body ends well above the legs. Without a plane it is a thick node
+   * close to the leg.
+   */
+  void ground_legs()
+  {
+    const Vector<Leg> legs = this->find_legs();
+    auto centre = [&](const Span<int64_t> cells) {
+      double3 sum(0.0);
+      for (const int64_t i : cells) {
+        sum += double3(grid.centre(i));
+      }
+      return float3(sum / double(cells.size()));
+    };
+    auto image = [&](float3 p) {
+      p.x = 2.0f * plane - p.x;
+      return p;
+    };
+    auto image_cell = [&](const int64_t i) {
+      int3 c = grid.cell(i);
+      c.x = grid.dims.x - 1 - c.x;
+      return grid.index(c);
+    };
+    Vector<bool> linked(nodes.size(), false);
+    for (const int2 &e : edges) {
+      linked[e.x] = linked[e.y] = true;
+    }
+    const int old = nodes.size();
+    Mask covered(grid.size(), 0);
+    Mask in_legs(grid.size(), 0);
+    for (const Leg &leg : legs) {
+      for (const Vector<int64_t> &layer : leg.layers) {
+        for (const int64_t i : layer) {
+          in_legs[i] = 1;
+        }
+      }
+    }
+    for (const Leg &leg : legs) {
+      const float3 foot = centre(leg.layers[0]);
+      if (!mirrored) {
+        /* One leg at a time: a walking pose has no pairs. */
+      }
+      else if (foot.x - plane <= this->h() ||
+               std::none_of(legs.begin(),
+                            legs.end(),
+                            [&](const Leg &other) {
+                              return math::distance(centre(other.layers[0]), image(foot)) <=
+                                     TWIN_CELLS * this->h();
+                            }))
+      {
+        continue;
+      }
+      Mask inside(grid.size(), 0);
+      for (const Vector<int64_t> &layer : leg.layers) {
+        for (const int64_t i : layer) {
+          inside[i] = 1;
+        }
+      }
+      const int middle = grid.cell(leg.layers[leg.layers.size() / 2][0]).z;
+      bool above_line = false, below_line = false;
+      for (const int n : IndexRange(old)) {
+        const int64_t c = node_cell[n];
+        if (linked[n] && grid.cell(c).z <= middle) {
+          above_line |= bool(inside[c]);
+          below_line |= mirrored && inside[image_cell(c)];
+        }
+      }
+      if (mirrored && above_line != below_line) {
+        /* Only one leg of the pair has a line: the symmetry step should keep that half. */
+        twin_sides |= above_line ? 1 : 2;
+      }
+      if (above_line || below_line) {
+        continue;
+      }
+      /* From the top: the middle of every layer, about one point per #NODE_SPACING radii. */
+      Vector<float3> points;
+      Vector<int64_t> cells;
+      for (int k = leg.layers.size() - 1; k >= 0; k--) {
+        int64_t cell = leg.layers[k][0];
+        for (const int64_t i : leg.layers[k]) {
+          cell = D[i] > D[cell] ? i : cell;
+        }
+        float3 p = centre(leg.layers[k]);
+        const int64_t at = grid.index(grid.cell_at(p));
+        if (inside[at]) {
+          cell = at;
+        }
+        else {
+          p = grid.centre(cell);
+        }
+        if (points.is_empty() || k == 0 ||
+            math::distance(p, points.last()) >=
+                std::max(NODE_SPACING * D[cells.last()], 2.0f * this->h()))
+        {
+          points.append(p);
+          cells.append(cell);
+        }
+      }
+      const float radius = D[cells[0]];
+      /* Its own line that stops at the top of the leg, else the body. */
+      int target = -1;
+      float best = std::numeric_limits<float>::max();
+      for (const int n : IndexRange(old)) {
+        if (linked[n] && inside[node_cell[n]] && math::distance(nodes[n], points[0]) < best) {
+          target = n;
+          best = math::distance(nodes[n], points[0]);
+        }
+      }
+      const bool own = target >= 0;
+      for (const int n : IndexRange(own ? 0 : old)) {
+        const float way = math::distance(nodes[n], points[0]);
+        const float cost = way / (radii[n] + radius);
+        /* Without a plane the body is a thick node close by: a farther one gave a bone from the
+         * foot to the head. */
+        const bool body = mirrored ?
+                              std::abs(nodes[n].x - plane) <= std::max(this->h(), radii[n]) :
+                              radii[n] >= BRANCH_THIN * largest && way <= LEG_REACH * radii[n];
+        if (body && !in_legs[node_cell[n]] && radii[n] >= radius && cost < best &&
+            this->inside_share(nodes[n], points[0]) >= (mirrored ? JOIN_INSIDE : HIPS_INSIDE))
+        {
+          target = n;
+          best = cost;
+        }
+      }
+      if (target < 0) {
+        continue;
+      }
+      /* The other leg hangs at the mirror place; a body node without one serves both. */
+      int other = own && mirrored ? -1 : target;
+      float near = TWIN_CELLS * this->h();
+      for (const int n : IndexRange(mirrored ? old : 0)) {
+        const float d = math::distance(nodes[n], image(nodes[target]));
+        if ((linked[n] || !own) && d <= near) {
+          other = n;
+          near = d;
+        }
+      }
+      if (other < 0) {
+        continue;
+      }
+      const float3 from(plane, points[0].y, points[0].z + radius);
+      bool reached = own || !mirrored;
+      for (const int n : IndexRange(old)) {
+        reached |= !in_legs[node_cell[n]] && math::distance(nodes[n], from) <= radii[n] + radius;
+      }
+      if (!reached) {
+        /* The body can end well above the legs (a chest), the thighs would start in it. The hips
+         * then get a node: the lowest place above the legs, on the way to the body, that is about
+         * as thick as a leg. */
+        const float way = math::distance(from, nodes[target]) - radii[target];
+        for (float d = 0.0f; d < way; d += this->h()) {
+          const float3 p = from + math::normalize(nodes[target] - from) * d;
+          const int3 at = grid.cell_at(p);
+          if (grid.has(at) && D[grid.index(at)] >= HIPS_THICK * radius) {
+            if (this->inside_share(nodes[target], p) >= HIPS_INSIDE &&
+                this->inside_share(p, points[0]) >= JOIN_INSIDE)
+            {
+              const int node = this->add(p, D[grid.index(at)], grid.index(at));
+              edges.append(int2(target, node));
+              target = other = node;
+              hips.append(node);
+            }
+            break;
+          }
+        }
+      }
+      int above = target, below = other;
+      for (const int k : points.index_range()) {
+        const float r = D[cells[k]];
+        const int a = this->add(points[k], r, cells[k]);
+        edges.append(int2(above, a));
+        above = a;
+        if (mirrored) {
+          const int b = this->add(image(points[k]), r, image_cell(cells[k]));
+          edges.append(int2(below, b));
+          below = b;
+        }
+      }
+      leg_ends += mirrored ? 2 : 1;
+      for (const int64_t i : inside.index_range()) {
+        if (inside[i]) {
+          covered[i] = 1;
+          if (mirrored) {
+            covered[image_cell(i)] = 1;
+          }
+        }
+      }
+    }
+    this->remove_points(covered, old);
+  }
+
+  /** Remove the nodes without an edge inside `region` that are older than `end`: the point of a
+   * compact feature that got a line now. */
+  void remove_points(const Mask &region, const int end)
+  {
+    Vector<bool> linked(nodes.size(), false);
+    for (const int2 &e : edges) {
+      linked[e.x] = linked[e.y] = true;
+    }
+    Vector<int> new_of(nodes.size(), -1);
+    int count = 0;
+    for (const int n : nodes.index_range()) {
+      if (n >= end || linked[n] || !region[node_cell[n]]) {
+        nodes[count] = nodes[n];
+        radii[count] = radii[n];
+        node_cell[count] = node_cell[n];
+        new_of[n] = count++;
+      }
+    }
+    nodes.resize(count);
+    radii.resize(count);
+    node_cell.resize(count);
+    for (int2 &e : edges) {
+      e = int2(new_of[e.x], new_of[e.y]);
+    }
+    for (int &n : hips) {
+      n = new_of[n];
+    }
+  }
+
+  /**
+   * BFA - review 20 (#7373): a round body is one point. When only limbs to the sides hang on it,
+   * the tree took one limb as the main line and the symmetry step put that one on the middle: two
+   * legs became one bone between them. Invariant: when a line has one node on the mirror plane,
+   * limbs on both sides of it and no limb along the middle (a jaw, a tail), it gets one more node
+   * on the plane, above that one and inside the body, so the main line is never one limb of a
+   * mirrored pair.
+   */
+  void body_bone(const float plane)
+  {
+    auto on_plane = [&](const int n) { return std::abs(nodes[n].x - plane) <= this->h(); };
+    int body = -1;
+    for (const int n : nodes.index_range()) {
+      if (on_plane(n) && !hips.contains(n)) {
+        if (body >= 0) {
+          return;
+        }
+        body = n;
+      }
+    }
+    /* A thin node is no body (the hips of a pair of trousers would get a bone of a few mm, the
+     * chest under a bigger head a stub). */
+    if (body < 0 || radii[body] < BODY_LARGEST * largest) {
+      return;
+    }
+    /* Every limb at the body must leave the plane by more than its own radius somewhere, else the
+     * symmetry step takes it for a middle limb and the main line can follow it. */
+    bool left = false, right = false;
+    Vector<bool> seen(nodes.size(), false);
+    seen[body] = true;
+    for (const int2 &e : edges) {
+      if (e.x != body && e.y != body) {
+        continue;
+      }
+      Vector<int> limb = {e.x == body ? e.y : e.x};
+      if (seen[limb[0]] || hips.contains(limb[0])) {
+        /* The hips carry a mirrored pair of legs. */
+        continue;
+      }
+      seen[limb[0]] = true;
+      bool aside = false;
+      for (int read = 0; read < limb.size(); read++) {
+        const int n = limb[read];
+        const float x = nodes[n].x - plane;
+        if (std::abs(x) > radii[n]) {
+          aside = true;
+          left |= x > 0.0f;
+          right |= x < 0.0f;
+        }
+        for (const int2 &f : edges) {
+          const int other = f.x == n ? f.y : (f.y == n ? f.x : -1);
+          if (other >= 0 && !seen[other]) {
+            seen[other] = true;
+            limb.append(other);
+          }
+        }
+      }
+      /* ... and the shape must be the same on both sides there: the mirror place of its farthest
+       * node holds a node too (else the symmetry step is refused and the bone is only a stub). */
+      int tip = limb[0];
+      for (const int n : limb) {
+        if (math::distance(nodes[n], nodes[body]) > math::distance(nodes[tip], nodes[body])) {
+          tip = n;
+        }
+      }
+      float3 image = nodes[tip];
+      image.x = 2.0f * plane - image.x;
+      const bool paired = std::any_of(nodes.begin(), nodes.end(), [&](const float3 &p) {
+        return math::distance(p, image) <= TWIN_CELLS * this->h();
+      });
+      if (!aside || !paired) {
+        return;
+      }
+    }
+    if (!left || !right) {
+      return;
+    }
+    const float3 top = nodes[body] + up * (BODY_BONE * radii[body]);
+    const int node = this->add(top, 0.5f * radii[body], grid.index(grid.cell_at(top)));
+    edges.append(int2(body, node));
+    has_body_bone = true;
   }
 
   /** Join the pieces: the cheapest inside segments first (short against their thickness), then the
@@ -889,7 +1421,18 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   if (settings.variation > 0) {
     rules.alpha += ALPHA_VARIATION * float(settings.variation % 3 - 1);
   }
+  /* BFA - polish round 13 (#7373): hands-on test, the finger stubs of a cartoon hand were too
+   * small for every Detail. Sensitivity lowers the sizes a feature needs; at 1 nothing changes. */
+  rules.beta /= settings.sensitivity;
+  rules.gamma /= settings.sensitivity;
+  rules.reach /= settings.sensitivity;
+  rules.floor /= settings.sensitivity;
   Builder builder(grid, solid, D, diagonal, rules);
+  builder.mirrored = settings.mirrored;
+  builder.plane = settings.mirrored ? settings.mirror_d : 0.0f;
+  if (settings.turn_angle != 0.0f) {
+    builder.up = turn(pivot + float3(0.0f, 0.0f, 1.0f), settings.turn_angle) - pivot;
+  }
   if (builder.largest < THIN_SHAPE * diagonal) {
     r_thin = true;
     return out;
@@ -903,7 +1446,11 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
     out.finished = false;
     return out;
   }
+  builder.ground_legs();
   builder.join();
+  if (builder.mirrored) {
+    builder.body_bone(settings.mirror_d);
+  }
 
   for (const float3 &p : builder.nodes) {
     const float3 q = settings.turn_angle != 0.0f ? turn(p, -settings.turn_angle) : p;
@@ -914,6 +1461,16 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   out.info.append({"voxel_size", grid.h});
   if (builder.flat) {
     out.info.append({"flat_core", 1.0});
+  }
+  /* BFA - review 20 (#7373): the half the twins were copied from, for #symmetrize_graph. */
+  if (ELEM(builder.twin_sides, 1, 2)) {
+    out.info.append({"twin_side", builder.twin_sides == 1 ? 1.0 : -1.0});
+  }
+  if (builder.has_body_bone) {
+    out.info.append({"body_bone", 1.0});
+  }
+  if (builder.leg_ends > 0 || builder.has_body_bone) {
+    out.info.append({"added_ends", double(builder.leg_ends + int(builder.has_body_bone))});
   }
   out.timing.append({"total", now_seconds() - t_start});
   return out;

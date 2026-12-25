@@ -573,7 +573,7 @@ static wmOperatorStatus armature_from_selection_exec(bContext *C, wmOperator *op
   }
   else {
     lines.info(
-        format_count(RPT_("Joints At: Part Centers - origin away from its part (objects: %d)"),
+        format_count(RPT_("Joints At: Part Centers - origin not at the joint (objects: %d)"),
                      plan.bad_origins.size())
             .c_str());
     for (const int i : plan.bad_origins.index_range().take_front(MAX_NAMED)) {
@@ -731,8 +731,8 @@ void OBJECT_OT_armature_from_selection(wmOperatorType *ot)
        "ORIGINS",
        0,
        "Object Origins",
-       "Each bone starts at the origin of its object. An origin that is far from its part is "
-       "replaced by the part's center line"},
+       "Each bone starts at the origin of its object. An origin that is far from its part, or in "
+       "the middle of a long part, is replaced by the end of the part's center line"},
       {int(Joints::Centers),
        "CENTERS",
        0,
