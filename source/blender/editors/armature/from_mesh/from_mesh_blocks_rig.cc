@@ -85,6 +85,9 @@ constexpr float NECK_SHARE = 0.5f;
  * the block on it has at least this share of its volume. */
 constexpr float NECK_LONG = 1.5f;
 constexpr float NECK_HOLDS = 0.3f;
+/** Own value: side parts of an upper block with less than this share of the volume of the arms
+ * below are ears or a tuft of hair, no arms. */
+constexpr float EARS_SHARE = 0.35f;
 /*
  * The next three are not from the study: its report names the snout taken for the head.
  * A smaller last part of the spine line that sticks out level from a part without limbs is a
@@ -767,6 +770,16 @@ class Builder {
     return false;
   }
 
+  /** The volume of the side parts that do not reach the ground, with all that hangs on them. */
+  float arms_volume(const int i) const
+  {
+    float sum = 0.0f;
+    for (const int j : children(i)) {
+      sum += centre[j] || folded[j] || ground(j) ? 0.0f : heavy(j);
+    }
+    return sum;
+  }
+
   /** The direction from the contact with the parent into the part. */
   float3 away_from_parent(const int i) const
   {
@@ -855,11 +868,17 @@ class Builder {
     }
     /* BFA - Auto picks Blocks (#7373): the head is the first block past the one with the arms or
      * front legs that is no neck. The end of the line may be a tuft, a crown or a bun of hair: the
-     * bone called head turned that alone and the face stayed. Without arms and front legs nothing
+     * bone called head turned that alone and the face stayed. Ears and locks of hair do not make
+     * a block a body: they are small next to the arms below. Without arms and front legs nothing
      * tells a belly from a head, then it is the end of the line. */
     int body_end = -1;
+    float most_arms = arms_volume(root);
     for (const int k : IndexRange(std::max(head_at + 1, 0))) {
-      body_end = carries_limbs(spine_line[k]) ? k : body_end;
+      const int i = spine_line[k];
+      const float arms = arms_volume(i);
+      const bool has_limbs = carries_limbs(i) || (leg_pairs < 2 && arms > 0.0f);
+      body_end = has_limbs && arms >= EARS_SHARE * most_arms ? k : body_end;
+      most_arms = std::max(most_arms, arms);
     }
     if (leg_pairs >= 2 || body_end >= 0 || has_arms(root)) {
       for (int k = body_end + 1; k < head_at; k++) {
