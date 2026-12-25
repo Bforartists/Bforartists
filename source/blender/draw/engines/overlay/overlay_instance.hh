@@ -73,7 +73,7 @@ class Instance : public DrawEngine {
   Origins origins = {selection_type_};
   Outline outline;
   MotionPath motion_paths;
-  /* BFA - Motion View: live motion paths read from the motion cache. */
+  /* BFA - Motion View: live motion paths and onion skins read from the motion cache. */
   MotionView motion_view;
   Cursor cursor;
 

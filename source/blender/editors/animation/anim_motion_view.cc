@@ -5,12 +5,20 @@
 /** \file
  * \ingroup edanimation
  *
- * BFA - Motion View: the runtime of the live motion paths. BFA-only, see ED_anim_motion_view.hh.
+ * BFA - Motion View: the runtime of the live motion paths and onion skins. BFA-only, see
+ * ED_anim_motion_view.hh.
  *
  * What it does, once per timer step: collect the subjects from the selection, ask the motion cache
- * for their poses over the frame range (#motion_cache::sync and #motion_cache::advance_all), and
- * when something changed build a new #Snapshot and tag the 3D views for a redraw. When nothing
- * changed, nothing is redrawn.
+ * for their poses over the frame range and for their meshes at the ghost frames only
+ * (#motion_cache::sync and #motion_cache::advance_all), advance the hover and the fades, and when
+ * something visible changed publish a new #Snapshot and tag the 3D views for a redraw. When
+ * nothing changed, nothing is redrawn.
+ *
+ * Calm hover: the path point under the mouse lights up at once. Once the mouse has rested on it
+ * (#Settings::dwell) its frame becomes the "section": the onion skins move there and one hover
+ * ghost fades in. The section holds while the mouse travels to other points, until it rests on one
+ * of them, and is dropped once the mouse has left the path (#Settings::grace). Mouse events only
+ * record what is under the mouse; all the timing is done by the timer step.
  *
  * Why there is no modal operator: `wm_autosave_timer` postpones saving for as long as any window
  * has a modal operator handler, so an operator that stays on would stop autosave for good. The
@@ -50,13 +58,17 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <map>
 #include <mutex>
 #include <string>
+#include <tuple>
 
 #include "BLI_fileops.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_rect.hh"
+#include "BLI_set.hh"
 #include "BLI_string.hh"
 #include "BLI_time.hh"
 #include "BLI_vector.hh"
@@ -67,6 +79,8 @@
 #include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
+#include "DNA_userdef_types.h"
+#include "DNA_view3d_types.h"
 #include "DNA_windowmanager_types.h"
 
 #include "BKE_action.hh"
@@ -95,6 +109,7 @@
 #include "ED_anim_motion_cache.hh"
 #include "ED_anim_motion_view.hh"
 #include "ED_screen.hh"
+#include "ED_view3d.hh"
 
 namespace blender {
 namespace ed::motion_view {
@@ -120,6 +135,8 @@ struct Subject {
   /** Pose mode: paths of bones, else one path of the object. */
   bool pose_mode = false;
   Vector<std::string> bones;
+  /** The active object (or posed armature): its onion skins show while nothing is hovered. */
+  bool active = false;
 };
 
 struct SubjectState {
@@ -127,6 +144,104 @@ struct SubjectState {
   Map<std::string, KeyInfo> keys;
   bool keys_valid = false;
   uint64_t revision_seen = 0;
+  /* What the cache was last asked for. Asking again with the same values is not free: the cache
+   * then forgets that its byte budget is full and tries to fill the refused meshes again. */
+  Vector<int> wanted_meshes;
+  bool wanted_meshes_set = false;
+  int64_t mesh_budget = -1;
+};
+
+/** The frame of one subject, as found under the mouse or as shown. */
+struct HoverFrame {
+  bool valid = false;
+  uint64_t subject_id = 0;
+  int frame = 0;
+  /** The path of the point, its colour tints the hover ghost. */
+  std::string label;
+
+  bool same_frame(const HoverFrame &o) const
+  {
+    return valid == o.valid && (!valid || (subject_id == o.subject_id && frame == o.frame));
+  }
+};
+
+/** A ghost that is wanted or still fading out. */
+struct GhostKey {
+  /** Onion skin and hover ghost of one frame are separate ghosts with their own fades. */
+  bool hover = false;
+  uint64_t subject_id = 0;
+  int frame = 0;
+
+  bool operator<(const GhostKey &o) const
+  {
+    return std::tie(hover, subject_id, frame) < std::tie(o.hover, o.subject_id, o.frame);
+  }
+  bool operator==(const GhostKey &o) const
+  {
+    return hover == o.hover && subject_id == o.subject_id && frame == o.frame;
+  }
+};
+
+/** A fade from the alpha #from towards 0 or 1. */
+struct Fade {
+  bool on = false;
+  float from = 0.0f;
+  double start = 0.0;
+  float duration = 0.0f;
+
+  float alpha(const double now) const
+  {
+    const float p = duration > 0.0f ? std::clamp(float((now - start) / duration), 0.0f, 1.0f) :
+                                      1.0f;
+    const float to = on ? 1.0f : 0.0f;
+    return from + (to - from) * p * p * (3.0f - 2.0f * p);
+  }
+  bool busy(const double now) const
+  {
+    return now < start + duration;
+  }
+};
+
+struct Ghost {
+  /** The block shown. Kept while the cache refills the frame, so an edit does not blink. */
+  mc::MeshPtr meshes;
+  uint32_t object_uid = 0;
+  Fade fade;
+  bool wanted = false;
+  /** Frames to the centre of the onion skins, and on which side of it. */
+  int distance = 0;
+  int side = 0;
+  /** Opacity before the fade. */
+  float base = 0.0f;
+  /** Since when the cache does not have the frame, -1 while it does. */
+  double lost_since = -1.0;
+};
+
+struct Hover {
+  /* What the mouse events saw last. */
+
+  /** A point is picked: the mouse is on it, or left it less than the grace time ago. */
+  bool picked = false;
+  HoverFrame pick;
+  /** Since when the mouse misses the picked point, -1 while it is on it. */
+  double miss_since = -1.0;
+  float2 mouse = float2(0.0f);
+  double mouse_time = 0.0;
+  /** Smoothed, in pixels per second. */
+  float mouse_speed = 0.0f;
+
+  /* What the timer made of it. */
+
+  HoverFrame candidate;
+  double candidate_since = 0.0;
+  /** The frame the section and the hover ghost show: a candidate the mouse has rested on. */
+  HoverFrame shown;
+  double shown_since = 0.0;
+  /* At most one hover ghost that fades in or holds, and one that fades out. */
+  bool has_current = false;
+  GhostKey current;
+  bool has_leaving = false;
+  GhostKey leaving;
 };
 
 /** Counters for tests. */
@@ -134,6 +249,7 @@ struct Counters {
   int64_t ticks = 0;
   int64_t publishes = 0;
   int64_t redraw_tags = 0;
+  int64_t picks = 0;
   double tick_ms_max = 0.0;
 };
 
@@ -155,6 +271,10 @@ struct Runtime {
   uint64_t signature = 0;
   /** Keyed by #motion_cache::Handle::id. */
   Map<uint64_t, SubjectState> subjects;
+  /** All paths of the subjects, also those that are not published (#Settings::paths off). */
+  Vector<std::shared_ptr<const PathData>> paths;
+  Hover hover;
+  std::map<GhostKey, Ghost> ghosts;
   Counters counters;
 };
 
@@ -220,10 +340,13 @@ bool object_can_move(const Object &ob)
 /**
  * The subject rules:
  * - Pose Mode (also while weight painting with a posed armature): the selected, visible pose bones
- *   of every armature that is in Pose Mode.
+ *   of every armature that is in Pose Mode. With ghosts on, the active armature is a subject also
+ *   without a selected bone (onion skins, no paths).
  * - Object Mode: the selected objects. Those that cannot move (#object_can_move) are left out
  *   early, so they take no place under the limit.
  * - Every other mode: nothing.
+ * The "active" subject, whose onion skins show, is the active object, or while weight painting the
+ * first posed armature.
  * What moves a subject does not matter (own animation, parent, constraints, drivers). Whether it
  * moves at all is only known from the cached points, a path that stays in one place is not
  * published (#build_path). At most #Settings::max_objects objects are subjects.
@@ -239,18 +362,20 @@ void collect_subjects(Main *bmain,
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
   Object *active = BKE_view_layer_active_object_get(view_layer);
   const int limit = std::max(runtime().settings.max_objects, 1);
+  const bool ghosts = runtime().settings.ghosts;
 
   auto add = [&](Object *ob, const bool pose_mode) {
     Subject s;
     s.ob = ob;
     s.pose_mode = pose_mode;
+    s.active = ob == active;
     if (pose_mode) {
       for (bPoseChannel &pchan : ob->pose->chanbase) {
         if (animrig::bone_is_selected(*ob, &pchan)) {
           s.bones.append(pchan.name);
         }
       }
-      if (s.bones.is_empty()) {
+      if (s.bones.is_empty() && !(ghosts && s.active)) {
         return;
       }
     }
@@ -274,6 +399,12 @@ void collect_subjects(Main *bmain,
       if (ob->type == OB_ARMATURE && ob->pose) {
         add(ob, true);
       }
+    }
+    if (!r_subjects.is_empty() && std::none_of(r_subjects.begin(),
+                                               r_subjects.end(),
+                                               [](const Subject &s) { return s.active; }))
+    {
+      r_subjects.first().active = true;
     }
   }
   else if (!active || active->mode == OB_MODE_OBJECT) {
@@ -393,6 +524,7 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   const Settings &settings = runtime().settings;
   auto path = std::make_shared<PathData>();
   path->object_uid = subject.ob->id.session_uid;
+  path->subject_id = subject.handle.id;
   path->label = std::move(label);
   path->use_head = use_head;
   path->frame_start = start;
@@ -478,6 +610,7 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
     }
   }
   const float scale = ramp_scale(sorted, settings.speed_scale);
+  path->speed_scale = scale;
   /* #ramp_scale sorted the values. With an even speed and an automatic scale every value equals
    * the scale, which would paint a calm move in the hottest colour. */
   const bool even_speed = !by_evenness && settings.speed_scale <= 0.0f && !sorted.is_empty() &&
@@ -601,6 +734,561 @@ void free_unused(const Span<Subject> subjects)
 /** \} */
 
 /* -------------------------------------------------------------------- */
+/** \name Ghosts and hover
+ * \{ */
+
+double time_now()
+{
+  return BLI_time_now_seconds();
+}
+
+float duration_of(const float seconds)
+{
+  return (U.uiflag & USER_REDUCE_MOTION) ? 0.0f : std::max(seconds, 0.0f);
+}
+
+/** Turn the ghost towards visible or hidden, from the alpha it has now. */
+void fade_to(Ghost &ghost, const bool on, const float seconds)
+{
+  if (ghost.fade.on == on) {
+    return;
+  }
+  const double now = time_now();
+  ghost.fade = {on, ghost.fade.alpha(now), now, duration_of(seconds)};
+}
+
+/** Move the current hover ghost to "fading out". At most one fades out: an older one is cut. */
+void hover_ghost_leave()
+{
+  Runtime &r = runtime();
+  Hover &h = r.hover;
+  if (!h.has_current) {
+    return;
+  }
+  if (h.has_leaving && !(h.leaving == h.current)) {
+    r.ghosts.erase(h.leaving);
+  }
+  h.has_leaving = true;
+  h.leaving = h.current;
+  h.has_current = false;
+  if (const auto it = r.ghosts.find(h.leaving); it != r.ghosts.end()) {
+    fade_to(it->second, false, r.settings.hover_fade_out);
+  }
+}
+
+/** The calm part of hover: candidate, rest time, shown frame, hover ghost. */
+void hover_step(const Span<Subject> subjects)
+{
+  Runtime &r = runtime();
+  Hover &h = r.hover;
+  const Settings &settings = r.settings;
+  const double now = time_now();
+
+  auto alive = [&](const uint64_t subject_id) {
+    return std::any_of(subjects.begin(), subjects.end(), [&](const Subject &s) {
+      return s.handle.id == subject_id;
+    });
+  };
+
+  if (h.picked && (!settings.hover_ghost || !settings.paths || !alive(h.pick.subject_id) ||
+                   (h.miss_since >= 0.0 && now - h.miss_since > settings.grace)))
+  {
+    h.picked = false;
+  }
+  HoverFrame candidate;
+  if (h.picked) {
+    candidate = h.pick;
+  }
+  if (!candidate.same_frame(h.candidate)) {
+    h.candidate_since = now;
+  }
+  h.candidate = candidate;
+
+  /* The shown frame only changes when the mouse rests on another one (on it: a mouse that just
+   * crossed a path is in its grace time and shows nothing), or when the mouse has left the path.
+   * In between, while it travels, the shown frame holds. */
+  HoverFrame shown = h.shown;
+  if (!candidate.valid || !settings.ghosts) {
+    shown = {};
+  }
+  else if (h.miss_since < 0.0 && now - h.candidate_since >= settings.dwell) {
+    shown = candidate;
+  }
+  if (shown.valid && !alive(shown.subject_id)) {
+    shown = {};
+  }
+  if (!shown.same_frame(h.shown)) {
+    h.shown_since = now;
+  }
+  h.shown = shown;
+
+  if (!shown.valid) {
+    hover_ghost_leave();
+    return;
+  }
+
+  const GhostKey next{true, shown.subject_id, shown.frame};
+  const bool matches = h.has_current && h.current == next;
+  if (!matches) {
+    /* Promote once the meshes of the frame are there. */
+    const mc::FrameData data = mc::frame_data(mc::Handle{shown.subject_id}, shown.frame);
+    if (data.meshes) {
+      /* A mouse that comes back to the ghost that is fading out makes it the current one again,
+       * from its present alpha. */
+      const bool was_leaving = h.has_leaving && h.leaving == next;
+      if (was_leaving) {
+        h.has_leaving = false;
+      }
+      hover_ghost_leave();
+      h.has_current = true;
+      h.current = next;
+      Ghost &ghost = r.ghosts[next];
+      ghost.meshes = data.meshes;
+      ghost.lost_since = -1.0;
+      fade_to(ghost, true, settings.hover_fade_in);
+      return;
+    }
+    /* Not cached yet: hold the previous one for a short time. */
+    if (h.has_current && now - h.shown_since >= settings.keep_previous) {
+      hover_ghost_leave();
+    }
+  }
+}
+
+/** The frames of the onion skins around \a center, without the current frame. */
+void onion_frames(const Settings &settings,
+                  const int center,
+                  const int cfra,
+                  const int start,
+                  const int end,
+                  Vector<int> &r_frames)
+{
+  auto add = [&](const int frame) {
+    if (frame >= start && frame <= end && frame != cfra) {
+      r_frames.append(frame);
+    }
+  };
+  const int step = std::max(settings.ghost_step, 1);
+  if (settings.show_all) {
+    const int length = end - start + 1;
+    const int limit = std::max(settings.show_all_max, 1);
+    for (int f = start; f <= end; f += std::max(step, (length + limit - 1) / limit)) {
+      add(f);
+    }
+    return;
+  }
+  for (int k = 1; k <= settings.ghosts_before; k++) {
+    add(center - k * step);
+  }
+  for (int k = 1; k <= settings.ghosts_after; k++) {
+    add(center + k * step);
+  }
+}
+
+/**
+ * Ask the cache for the meshes of the ghost frames, and update which ghosts are wanted. The hover
+ * ghost has its own frame; the onion skins leave that frame out.
+ */
+void update_ghosts(const Span<Subject> subjects, const int cfra, const int start, const int end)
+{
+  Runtime &r = runtime();
+  Hover &h = r.hover;
+  const Settings &settings = r.settings;
+  const double now = time_now();
+
+  /* A ghost of a subject that is gone (selection, mode, undo) is dropped at once. */
+  for (auto it = r.ghosts.begin(); it != r.ghosts.end();) {
+    const bool found = std::any_of(subjects.begin(), subjects.end(), [&](const Subject &s) {
+      return s.handle.id == it->first.subject_id;
+    });
+    it = found ? std::next(it) : r.ghosts.erase(it);
+  }
+  h.has_current = h.has_current && r.ghosts.count(h.current);
+  h.has_leaving = h.has_leaving && r.ghosts.count(h.leaving);
+
+  for (auto &item : r.ghosts) {
+    item.second.wanted = false;
+  }
+
+  for (const Subject &s : subjects) {
+    SubjectState &state = r.subjects.lookup_or_add_default(s.handle.id);
+    const bool shown_here = h.shown.valid && h.shown.subject_id == s.handle.id;
+    /* The section: the onion skins belong to the hovered subject while there is one. */
+    const bool onion = settings.ghosts && (h.shown.valid ? shown_here : s.active);
+    const int center = shown_here ? h.shown.frame : cfra;
+
+    Vector<int> frames;
+    if (onion) {
+      onion_frames(settings, center, cfra, start, end, frames);
+    }
+    if (h.has_current && h.current.subject_id == s.handle.id) {
+      frames.remove_if([&](const int f) { return f == h.current.frame; });
+    }
+    for (const int frame : frames) {
+      Ghost &ghost = r.ghosts[GhostKey{false, s.handle.id, frame}];
+      ghost.wanted = true;
+      ghost.object_uid = s.ob->id.session_uid;
+      ghost.distance = std::abs(frame - center);
+      ghost.side = frame < center ? -1 : 1;
+    }
+
+    Vector<int> meshes = frames;
+    if (settings.ghosts) {
+      if (shown_here) {
+        meshes.append_non_duplicates(h.shown.frame);
+      }
+      /* Ask for the frame under the mouse a little early, so it is there when it is shown. */
+      if (h.candidate.valid && h.candidate.subject_id == s.handle.id &&
+          now - h.candidate_since >= 0.5f * settings.dwell)
+      {
+        meshes.append_non_duplicates(h.candidate.frame);
+      }
+      if (h.has_current && h.current.subject_id == s.handle.id) {
+        meshes.append_non_duplicates(h.current.frame);
+      }
+    }
+    std::sort(meshes.begin(), meshes.end());
+    mc::set_center(s.handle, center);
+    mc::set_mesh_subdiv_cap(s.handle, settings.ghost_subdiv_cap);
+    const int64_t budget = int64_t(std::max(settings.mesh_budget_mb, 0)) * 1024 * 1024;
+    if (state.mesh_budget != budget) {
+      state.mesh_budget = budget;
+      mc::set_mesh_budget(s.handle, budget);
+    }
+    if (!state.wanted_meshes_set || state.wanted_meshes.as_span() != meshes.as_span()) {
+      state.wanted_meshes_set = true;
+      mc::set_wanted_meshes(s.handle, meshes, false);
+      state.wanted_meshes = std::move(meshes);
+    }
+  }
+
+  for (auto &item : r.ghosts) {
+    if (item.first.hover) {
+      /* Wanted while it is one of the two the hover keeps. */
+      item.second.wanted = (h.has_current && item.first == h.current) ||
+                           (h.has_leaving && item.first == h.leaving);
+      for (const Subject &s : subjects) {
+        if (s.handle.id == item.first.subject_id) {
+          item.second.object_uid = s.ob->id.session_uid;
+        }
+      }
+    }
+  }
+}
+
+/** After the fill: take new blocks, start and finish fades, weaker onion skins with distance. */
+void step_ghosts()
+{
+  Runtime &r = runtime();
+  Hover &h = r.hover;
+  const Settings &settings = r.settings;
+  const double now = time_now();
+
+  int max_distance = 1;
+  for (auto &[key, ghost] : r.ghosts) {
+    if (ghost.wanted) {
+      const mc::FrameData data = mc::frame_data(mc::Handle{key.subject_id}, key.frame);
+      if (data.meshes) {
+        ghost.meshes = data.meshes;
+        ghost.lost_since = -1.0;
+      }
+      else if (ghost.meshes && ghost.lost_since < 0.0) {
+        ghost.lost_since = now;
+      }
+      if (!key.hover) {
+        max_distance = std::max(max_distance, ghost.distance);
+      }
+    }
+    if (!key.hover) {
+      const bool on = ghost.wanted && ghost.meshes &&
+                      (ghost.lost_since < 0.0 || now - ghost.lost_since < settings.keep_previous);
+      fade_to(ghost, on, settings.onion_fade);
+    }
+  }
+  for (auto &[key, ghost] : r.ghosts) {
+    if (key.hover) {
+      ghost.base = std::min(1.0f, settings.ghost_opacity * 1.6f + 0.15f);
+    }
+    else if (ghost.wanted) {
+      ghost.base = settings.ghost_opacity;
+      if (settings.ghost_fade && max_distance > 1) {
+        ghost.base *= 1.0f - settings.ghost_falloff * float(std::max(ghost.distance - 1, 0)) /
+                                 float(max_distance - 1);
+      }
+    }
+  }
+  /* Forget what has faded out. */
+  for (auto it = r.ghosts.begin(); it != r.ghosts.end();) {
+    const bool current = h.has_current && it->first == h.current;
+    const bool gone = !it->second.fade.on && !it->second.fade.busy(now);
+    if (gone && !current && !(it->second.wanted && !it->first.hover)) {
+      if (h.has_leaving && it->first == h.leaving) {
+        h.has_leaving = false;
+      }
+      it = r.ghosts.erase(it);
+    }
+    else {
+      ++it;
+    }
+  }
+}
+
+/** The ghosts to draw: far in time first, the hover ghost last. */
+void snapshot_ghosts(const int cfra, Snapshot &snapshot)
+{
+  Runtime &r = runtime();
+  const Settings &settings = r.settings;
+  const double now = time_now();
+
+  Vector<std::pair<int, const std::pair<const GhostKey, Ghost> *>> order;
+  for (const auto &item : r.ghosts) {
+    const int rank = item.first.hover ? 1 : -std::abs(item.first.frame - cfra);
+    order.append({rank, &item});
+  }
+  std::stable_sort(
+      order.begin(), order.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
+
+  for (const auto &entry : order) {
+    const GhostKey &key = entry.second->first;
+    const Ghost &ghost = entry.second->second;
+    const float alpha = ghost.base * ghost.fade.alpha(now);
+    if (!ghost.meshes || alpha <= 0.002f) {
+      continue;
+    }
+    GhostEntry g;
+    g.subject_id = key.subject_id;
+    g.object_uid = ghost.object_uid;
+    g.frame = key.frame;
+    g.side = key.hover ? 0 : ghost.side;
+    g.alpha = alpha;
+    g.meshes = ghost.meshes;
+    if (settings.heat_ghosts) {
+      /* The path of the hovered point, else of the active bone (first in the list), else the
+       * first one of the subject. */
+      const PathData *path = nullptr;
+      for (const std::shared_ptr<const PathData> &p : r.paths) {
+        if (p->subject_id != key.subject_id) {
+          continue;
+        }
+        const bool hovered = key.hover && r.hover.shown.label == p->label;
+        if (!path || hovered) {
+          path = p.get();
+        }
+        if (hovered) {
+          break;
+        }
+      }
+      if (path) {
+        const int i = std::clamp(
+            key.frame - path->frame_start, 0, int(path->positions.size()) - 1);
+        g.use_heat = true;
+        g.heat = settings.path_color == PATH_COLOR_EVENNESS ?
+                     path->colors[i] :
+                     ramp_color(ramp_speed, path->speed[i] / path->speed_scale);
+      }
+    }
+    snapshot.ghosts.append(std::move(g));
+  }
+}
+
+/** The meshes of the subjects, also those without a ghost: nothing may be drawn over them. */
+Vector<std::string> mask_names_of(const Span<Subject> subjects)
+{
+  Set<std::string> names;
+  Vector<std::string> result;
+  for (const Subject &s : subjects) {
+    for (std::string &name : mc::mesh_target_names(s.handle)) {
+      if (names.add(name)) {
+        result.append(std::move(name));
+      }
+    }
+    for (mc::Exclusion &exclusion : mc::exclusions(s.handle)) {
+      if (names.add(exclusion.object)) {
+        result.append(std::move(exclusion.object));
+      }
+    }
+  }
+  return result;
+}
+
+/** "Motion cache: filling n/m" (poses of the range and wanted meshes) or "ready". */
+std::string status_text(const Span<Subject> subjects, const int start, const int end)
+{
+  const Runtime &r = runtime();
+  int have = 0, want = 0;
+  for (const Subject &s : subjects) {
+    if (!mc::is_cacheable(s.handle)) {
+      continue;
+    }
+    want += end - start + 1;
+    for (const int frame : mc::cached_frames(s.handle, mc::Level::Poses)) {
+      have += frame >= start && frame <= end;
+    }
+    const SubjectState *state = r.subjects.lookup_ptr(s.handle.id);
+    /* Meshes the byte budget refused are not waited for. */
+    if (state && !state->wanted_meshes.is_empty()) {
+      const mc::Stats stats = mc::stats(s.handle);
+      const bool full = stats.mesh_budget_bytes > 0 && stats.mesh_frames > 0 &&
+                        stats.mesh_bytes + stats.mesh_bytes / stats.mesh_frames >
+                            stats.mesh_budget_bytes;
+      for (const int frame : state->wanted_meshes) {
+        const bool ready = mc::frame_ready(s.handle, mc::Level::PosesAndMeshes, frame);
+        have += ready;
+        want += ready || !full;
+      }
+    }
+  }
+  if (want == 0) {
+    return "";
+  }
+  if (have >= want) {
+    return "Motion cache: ready";
+  }
+  return "Motion cache: filling " + std::to_string(have) + "/" + std::to_string(want);
+}
+
+/** True when both would draw the same. Paths are compared by identity, they are immutable. */
+bool snapshots_equal(const Snapshot &a, const Snapshot &b)
+{
+  if (a.scene_uid != b.scene_uid || a.paths != b.paths || a.mask_names != b.mask_names ||
+      a.hover_subject != b.hover_subject || a.hover_label != b.hover_label ||
+      a.hover_frame != b.hover_frame || a.status != b.status ||
+      a.status_position != b.status_position || a.ghosts.size() != b.ghosts.size())
+  {
+    return false;
+  }
+  for (const int i : a.ghosts.index_range()) {
+    const GhostEntry &x = a.ghosts[i];
+    const GhostEntry &y = b.ghosts[i];
+    if (x.subject_id != y.subject_id || x.frame != y.frame || x.side != y.side ||
+        x.alpha != y.alpha || x.use_heat != y.use_heat || x.heat != y.heat || x.meshes != y.meshes)
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
+void clear_ghosts()
+{
+  Runtime &r = runtime();
+  r.ghosts.clear();
+  r.hover = {};
+  r.paths.clear();
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Pick
+ * \{ */
+
+/** Record the path point under the mouse. Runs on mouse moves and changes nothing on screen by
+ * itself: the next timer step does. */
+void pick_update(bContext *C, ARegion *region, const View3D *v3d, const float2 mval)
+{
+  Runtime &r = runtime();
+  Hover &h = r.hover;
+  const Settings &settings = r.settings;
+  const double now = time_now();
+  r.counters.picks++;
+
+  if (h.mouse_time > 0.0 && now > h.mouse_time) {
+    const float speed = math::distance(mval, h.mouse) / float(now - h.mouse_time);
+    h.mouse_speed = 0.5f * h.mouse_speed + 0.5f * speed;
+  }
+  h.mouse = mval;
+  h.mouse_time = now;
+
+  const std::shared_ptr<const Snapshot> plan = snapshot_get();
+  if (!plan) {
+    return;
+  }
+
+  /* Paths of objects this view hides (local view, collections) are not drawn, nor picked. */
+  Set<uint32_t> visible;
+  Scene *scene = WM_window_get_active_scene(r.host);
+  ViewLayer *view_layer = WM_window_get_active_view_layer(r.host);
+  if (Main *bmain = CTX_data_main(C)) {
+    BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+    for (Base &base : *BKE_view_layer_object_bases_get(view_layer)) {
+      if (BASE_VISIBLE(v3d, &base)) {
+        visible.add(base.object->id.session_uid);
+      }
+    }
+  }
+
+  float radius = settings.pick_radius * U.pixelsize;
+  if (h.mouse_speed > settings.pick_fast_speed) {
+    radius *= settings.pick_fast_factor;
+  }
+  float best = radius;
+  int best_path = -1, best_point = -1;
+  for (const int pi : plan->paths.index_range()) {
+    const PathData &pd = *plan->paths[pi];
+    if (!visible.contains(pd.object_uid)) {
+      continue;
+    }
+    for (const int i : pd.positions.index_range()) {
+      if (!(pd.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD))) {
+        continue;
+      }
+      float co[2];
+      if (ED_view3d_project_float_global(region, pd.positions[i], co, V3D_PROJ_TEST_CLIP_NEAR) !=
+          V3D_PROJ_RET_OK)
+      {
+        continue;
+      }
+      const float d = math::distance(float2(co[0], co[1]), mval);
+      if (d < best) {
+        best = d;
+        best_path = pi;
+        best_point = i;
+      }
+    }
+  }
+  if (best_path >= 0) {
+    const PathData &pd = *plan->paths[best_path];
+    h.picked = true;
+    h.miss_since = -1.0;
+    h.pick = {true, pd.subject_id, pd.frame_start + best_point, pd.label};
+  }
+  /* No hit: the old pick stays until the grace time is over (#hover_step drops it). The mouse
+   * resting on a point sends no events, so the pick only ages once the mouse misses. */
+  if (best_path < 0 && h.picked && h.miss_since < 0.0) {
+    h.miss_since = now;
+  }
+}
+
+/** A mouse move in the host window: pick in the 3D view under it, else the mouse has left. */
+void mouse_moved(bContext *C, const int xy[2])
+{
+  Runtime &r = runtime();
+  if (!r.settings.hover_ghost || !r.settings.paths) {
+    return;
+  }
+  const bScreen *screen = r.host ? WM_window_get_active_screen(r.host) : nullptr;
+  ScrArea *area = screen ? BKE_screen_find_area_xy(screen, SPACE_VIEW3D, xy) : nullptr;
+  /* The region seen under the mouse: a sidebar or toolbar may lie over the view. */
+  ARegion *region = area ? ED_area_find_region_xy_visual(area, RGN_TYPE_ANY, xy) : nullptr;
+  if (region && region->regiontype == RGN_TYPE_WINDOW && region->regiondata) {
+    const View3D *v3d = area->spacedata.first_as<View3D>();
+    /* The same switches that hide the paths. */
+    if (!(v3d->flag2 & V3D_HIDE_OVERLAYS) && !(v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS))
+    {
+      const float2 mval(float(xy[0] - region->winrct.xmin), float(xy[1] - region->winrct.ymin));
+      pick_update(C, region, v3d, mval);
+      return;
+    }
+  }
+  if (r.hover.picked && r.hover.miss_since < 0.0) {
+    r.hover.miss_since = time_now();
+  }
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Tick
  * \{ */
 
@@ -635,7 +1323,6 @@ void tick(bContext *C)
   for (const int i : subjects.index_range()) {
     Subject &s = subjects[i];
     mc::set_range(s.handle, start, end);
-    mc::set_center(s.handle, scene->r.cfra);
     /* Sync every step, before #advance_all does it internally: only this report tells that the
      * keys changed. */
     const mc::SyncReport report = mc::sync(s.handle);
@@ -649,6 +1336,7 @@ void tick(bContext *C)
     }
     signature = hash_mix(signature, s.handle.id);
     signature = hash_mix(signature, uint64_t(s.pose_mode));
+    signature = hash_mix(signature, uint64_t(s.active));
     for (const std::string &bone : s.bones) {
       signature = hash_mix(signature, get_default_hash(bone));
     }
@@ -657,7 +1345,11 @@ void tick(bContext *C)
     subjects.remove(dead[i]);
   }
 
+  hover_step(subjects);
+  update_ghosts(subjects, scene->r.cfra, start, end);
+
   mc::advance_all(FILL_BUDGET_MS);
+  step_ghosts();
 
   bool changed = r.dirty || signature != r.signature;
   for (const Subject &s : subjects) {
@@ -669,22 +1361,55 @@ void tick(bContext *C)
     }
   }
 
+  const std::shared_ptr<const Snapshot> previous = snapshot_get();
+  auto snapshot = std::make_shared<Snapshot>();
+  snapshot->scene_uid = scene->id.session_uid;
+  snapshot->settings = r.settings;
+
+  /* The paths are only built again when their data changed. */
   if (changed) {
-    r.dirty = false;
     r.signature = signature;
-    const std::shared_ptr<const Snapshot> previous = snapshot_get();
-    auto snapshot = std::make_shared<Snapshot>();
-    snapshot->scene_uid = scene->id.session_uid;
-    snapshot->settings = r.settings;
-    if (r.settings.paths) {
-      for (const Subject &s : subjects) {
-        SubjectState &state = r.subjects.lookup(s.handle.id);
-        if (!state.keys_valid) {
-          scan_keys(*s.ob, state);
+    Snapshot held;
+    held.paths = r.paths;
+    r.paths.clear();
+    for (const Subject &s : subjects) {
+      SubjectState &state = r.subjects.lookup(s.handle.id);
+      if (!state.keys_valid) {
+        scan_keys(*s.ob, state);
+      }
+      build_paths(s, state, start, end, &held, r.paths);
+    }
+  }
+  if (r.settings.paths) {
+    snapshot->paths = r.paths;
+  }
+  snapshot_ghosts(scene->r.cfra, *snapshot);
+  if (r.hover.picked && r.settings.paths) {
+    snapshot->hover_subject = r.hover.pick.subject_id;
+    snapshot->hover_label = r.hover.pick.label;
+    snapshot->hover_frame = r.hover.pick.frame;
+  }
+  if (!snapshot->ghosts.is_empty()) {
+    snapshot->mask_names = mask_names_of(subjects);
+  }
+  if (r.settings.status_text && !subjects.is_empty()) {
+    /* What the cache holds only changes with its revision. */
+    snapshot->status = (changed || !previous) ? status_text(subjects, start, end) :
+                                                previous->status;
+    for (const Subject &s : subjects) {
+      if (s.active) {
+        if (const mc::PosePtr pose = mc::frame_data(s.handle, scene->r.cfra).poses) {
+          snapshot->status_position = pose->object_to_world.location();
         }
-        build_paths(s, state, start, end, previous.get(), snapshot->paths);
+        else if (previous) {
+          snapshot->status_position = previous->status_position;
+        }
       }
     }
+  }
+
+  if (r.dirty || !previous || !snapshots_equal(*previous, *snapshot)) {
+    r.dirty = false;
     publish(std::move(snapshot));
     r.counters.publishes++;
     tag_view3d_regions(wm);
@@ -754,6 +1479,7 @@ void stop(wmWindowManager *wm)
   r.running = false;
   detach(wm);
   free_unused({});
+  clear_ghosts();
   r.signature = 0;
   r.dirty = true;
   publish(nullptr);
@@ -772,6 +1498,7 @@ void release_memory(void * /*user_data*/)
   Runtime &r = runtime();
   r.running = false;
   r.subjects = {};
+  clear_ghosts();
   publish(nullptr);
 }
 
@@ -807,6 +1534,7 @@ void handler_removed(bContext *C, void *user_data)
     r.timer = nullptr;
     r.host = nullptr;
     r.running = false;
+    clear_ghosts();
     publish(nullptr);
     return;
   }
@@ -835,16 +1563,20 @@ void handler_removed(bContext *C, void *user_data)
     r.timer = nullptr;
   }
   r.dirty = true;
+  r.hover = {};
   attach(wm, next);
 }
 
 int handle_event(bContext *C, const wmEvent *event, void *user_data)
 {
   Runtime &r = runtime();
-  if (r.running && reinterpret_cast<uintptr_t>(user_data) == r.generation &&
-      event->type == TIMER2 && event->customdata == r.timer)
-  {
-    tick(C);
+  if (r.running && reinterpret_cast<uintptr_t>(user_data) == r.generation) {
+    if (event->type == TIMER2 && event->customdata == r.timer) {
+      tick(C);
+    }
+    else if (event->type == MOUSEMOVE && CTX_wm_window(C) == r.host) {
+      mouse_moved(C, event->xy);
+    }
   }
   /* Never BREAK: every event goes on. */
   return WM_UI_HANDLER_CONTINUE;
@@ -943,7 +1675,50 @@ std::string json_state()
       s += "]}";
     }
   }
-  return s + "]}";
+  s += "]";
+  const Hover &h = r.hover;
+  SNPRINTF(buf,
+           ",\"time\":%.4f,\"picks\":%lld,\"picked\":%s,\"pick_frame\":%d,\"missing\":%s,"
+           "\"shown_frame\":%d,\"tracked\":%d,\"ghosts\":[",
+           time_now(),
+           (long long)r.counters.picks,
+           h.picked ? "true" : "false",
+           h.picked ? h.pick.frame : -100000,
+           (h.picked && h.miss_since >= 0.0) ? "true" : "false",
+           h.shown.valid ? h.shown.frame : -100000,
+           int(r.ghosts.size()));
+  s += buf;
+  if (snapshot) {
+    for (const int i : snapshot->ghosts.index_range()) {
+      const GhostEntry &g = snapshot->ghosts[i];
+      SNPRINTF(buf,
+               "%s[%d,%d,%.4f,%d,%.3f,%.3f,%.3f]",
+               i ? "," : "",
+               g.frame,
+               g.side,
+               g.alpha,
+               int(g.use_heat),
+               g.heat.x,
+               g.heat.y,
+               g.heat.z);
+      s += buf;
+    }
+    s += "],\"status\":\"" + snapshot->status + "\",\"mask\":[";
+    for (const int i : snapshot->mask_names.index_range()) {
+      s += (i ? ",\"" : "\"") + snapshot->mask_names[i] + "\"";
+    }
+  }
+  int64_t mesh_bytes = 0, mesh_frames = 0;
+  for (const uint64_t id : r.subjects.keys()) {
+    const mc::Stats stats = mc::stats(mc::Handle{id});
+    mesh_bytes += stats.mesh_bytes;
+    mesh_frames += stats.mesh_frames;
+  }
+  SNPRINTF(buf,
+           "],\"mesh_bytes\":%lld,\"mesh_frames\":%lld}",
+           (long long)mesh_bytes,
+           (long long)mesh_frames);
+  return s + buf;
 }
 
 #endif /* WITH_BFA_MOTION_VIEW_TESTS */
@@ -956,16 +1731,45 @@ wmOperatorStatus set_exec(bContext *C, wmOperator *op)
   RNA_string_get(op->ptr, "name", name);
   const float value = RNA_float_get(op->ptr, "value");
 
-  const std::pair<const char *, bool *> bools[] = {{"paths", &settings.paths},
-                                                   {"dots", &settings.dots},
-                                                   {"ticks", &settings.ticks},
-                                                   {"keys", &settings.keys}};
+  const std::pair<const char *, bool *> bools[] = {
+      {"paths", &settings.paths},
+      {"dots", &settings.dots},
+      {"ticks", &settings.ticks},
+      {"keys", &settings.keys},
+      {"ghosts", &settings.ghosts},
+      {"hover_ghost", &settings.hover_ghost},
+      {"show_all", &settings.show_all},
+      {"ghost_fade", &settings.ghost_fade},
+      {"heat_ghosts", &settings.heat_ghosts},
+      {"ghost_custom_colors", &settings.ghost_custom_colors},
+      {"status_text", &settings.status_text}};
   const std::pair<const char *, int *> ints[] = {{"path_color", &settings.path_color},
                                                  {"path_window", &settings.path_window},
-                                                 {"max_objects", &settings.max_objects}};
+                                                 {"max_objects", &settings.max_objects},
+                                                 {"ghosts_before", &settings.ghosts_before},
+                                                 {"ghosts_after", &settings.ghosts_after},
+                                                 {"ghost_step", &settings.ghost_step},
+                                                 {"show_all_max", &settings.show_all_max},
+                                                 {"ghost_subdiv_cap", &settings.ghost_subdiv_cap},
+                                                 {"mesh_budget_mb", &settings.mesh_budget_mb}};
   const std::pair<const char *, float *> floats[] = {{"path_alpha", &settings.path_alpha},
                                                      {"path_thickness", &settings.path_thickness},
-                                                     {"speed_scale", &settings.speed_scale}};
+                                                     {"speed_scale", &settings.speed_scale},
+                                                     {"ghost_opacity", &settings.ghost_opacity},
+                                                     {"ghost_falloff", &settings.ghost_falloff},
+                                                     {"ghost_before_r", &settings.ghost_before.x},
+                                                     {"ghost_before_g", &settings.ghost_before.y},
+                                                     {"ghost_before_b", &settings.ghost_before.z},
+                                                     {"ghost_after_r", &settings.ghost_after.x},
+                                                     {"ghost_after_g", &settings.ghost_after.y},
+                                                     {"ghost_after_b", &settings.ghost_after.z},
+                                                     {"dwell", &settings.dwell},
+                                                     {"hover_fade_in", &settings.hover_fade_in},
+                                                     {"hover_fade_out", &settings.hover_fade_out},
+                                                     {"onion_fade", &settings.onion_fade},
+                                                     {"grace", &settings.grace},
+                                                     {"keep_previous", &settings.keep_previous},
+                                                     {"pick_radius", &settings.pick_radius}};
   bool found = false;
   for (const auto &item : bools) {
     if (STREQ(name, item.first)) {

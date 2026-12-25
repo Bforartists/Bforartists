@@ -994,6 +994,10 @@ void Instance::draw_v3d(Manager &manager, View &view)
      * render pass and do a framebuffer switch. This also only fix the issue for non-infront
      * objects.
      * We need to figure a way to merge the outline with correct depth awareness (see #130751). */
+    /* BFA - Motion View: the ghosts need the final scene depth, and every overlay line and bone
+     * is to be drawn over them. */
+    motion_view.draw_ghosts(resources, state, manager, view);
+
     regular.facing.draw(resources.overlay_fb, manager, view);
 
     /* Line only pass. */

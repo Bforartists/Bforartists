@@ -477,10 +477,11 @@ class ShaderModule {
   StaticShader mesh_vert_normal = shader_clippable("overlay_edit_mesh_normals_vert");
   StaticShader motion_path_line = shader_clippable("overlay_motion_path_line");
   StaticShader motion_path_vert = shader_clippable("overlay_motion_path_point");
-  /* BFA - Motion View: line, spacing ticks and points of the live motion paths. */
+  /* BFA - Motion View: line, spacing ticks and points of the live motion paths, and the ghosts. */
   StaticShader motion_view_line = shader_clippable("overlay_motion_view_line");
   StaticShader motion_view_point = shader_clippable("overlay_motion_view_point");
   StaticShader motion_view_tick = shader_clippable("overlay_motion_view_tick");
+  StaticShader motion_view_ghost = shader_clippable("overlay_motion_view_ghost");
   StaticShader outline_detect = {"overlay_outline_detect"};
   StaticShader outline_prepass_curves = shader_clippable("overlay_outline_prepass_curves");
   StaticShader outline_prepass_gpencil = shader_clippable("overlay_outline_prepass_gpencil");

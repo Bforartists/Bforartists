@@ -5,11 +5,19 @@
 /** \file
  * \ingroup edanimation
  *
- * BFA - Motion View: live motion paths in the 3D view, public API. BFA-only.
+ * BFA - Motion View: live motion paths and onion skins in the 3D view, public API. BFA-only.
  *
- * What it is: the editor side of the paths. It decides what is drawn (subjects, frame range,
- * colours, key frames) from the motion cache (#ED_anim_motion_cache.hh) and publishes it as an
- * immutable #Snapshot. The 3D view overlay (`overlay_motion_view.hh`) only reads that snapshot.
+ * What it is: the editor side. It decides what is drawn (subjects, frame range, colours, key
+ * frames, ghost frames, hover and fades) from the motion cache (#ED_anim_motion_cache.hh) and
+ * publishes it as an immutable #Snapshot. The 3D view overlay (`overlay_motion_view.hh`) only
+ * reads that snapshot.
+ *
+ * Words used here:
+ * - Ghost: the meshes of a subject as they are at another frame, drawn see-through.
+ * - Onion skins: ghosts before and after a centre frame, at a fixed step.
+ * - Section: the onion skins around the frame of the hovered path point instead of the current
+ * one.
+ * - Hover ghost: the one highlighted ghost at the hovered frame.
  * It is the live counterpart of Blender's motion path overlay (`overlay_motion_path.hh`): same
  * switches (Overlays and its Motion Paths option), but nothing is baked.
  *
@@ -19,8 +27,11 @@
  * Invariants:
  * - The cache is only synced and filled from the window timer of this module (or the test
  *   action), never from drawing.
- * - The snapshot holds plain values only: no ID or depsgraph pointers. Objects and scenes are
- *   named by their `ID::session_uid`, so a snapshot stays safe after undo or file load.
+ * - The snapshot holds plain values and immutable shared frame blocks of the cache only: no ID or
+ *   depsgraph pointers. Objects and scenes are named by their `ID::session_uid`, so a snapshot
+ *   stays safe after undo or file load.
+ * - Fades are computed by the timer and baked into the snapshot (#GhostEntry::alpha). A new
+ *   snapshot is published only when something visible changed, so an idle view is not redrawn.
  * - Nothing is saved: the settings are a runtime struct.
  *
  * Known limits
@@ -31,6 +42,10 @@
  * - Keys on subframes get no dot.
  * - NLA strips outside tweak mode give no key dots.
  * - A file that fails to open still turns Motion View off.
+ * - Hover works in the window Motion View was started in (the host window).
+ * - In X-ray and wireframe shading other objects do not hide ghosts (there is no reliable scene
+ *   depth). The meshes of the subjects still do.
+ * - Meshes the cache excludes (simulated, hair bodies) have no ghost.
  */
 
 #pragma once
@@ -42,6 +57,8 @@
 #include "BLI_array.hh"
 #include "BLI_math_vector_types.hh"
 #include "BLI_vector.hh"
+
+#include "ED_anim_motion_cache.hh"
 
 namespace blender {
 
@@ -72,6 +89,56 @@ struct Settings {
   float speed_scale = 0.0f;
   /** Upper number of objects whose paths are followed (each has a cache of its own). */
   int max_objects = 32;
+
+  /* Ghosts. */
+
+  /** Onion skins and the hover ghost. */
+  bool ghosts = true;
+  /** Resting on a path point shows the ghost of its frame and the section around it. */
+  bool hover_ghost = true;
+  /** Ghosts along the whole path instead of the section around one frame. */
+  bool show_all = false;
+  /** Onion skins before and after the centre frame, and the frames between two of them. */
+  int ghosts_before = 3;
+  int ghosts_after = 3;
+  int ghost_step = 4;
+  /** Upper number of ghosts of #show_all, the step grows when the range needs more. */
+  int show_all_max = 40;
+  float ghost_opacity = 0.45f;
+  /** Ghosts get weaker with their distance in time, by up to this share. */
+  bool ghost_fade = true;
+  float ghost_falloff = 0.6f;
+  /** Tint every ghost with the path colour of its frame (the speed, or the evenness when the paths
+   * show that). The rim keeps the before and after colour. */
+  bool heat_ghosts = false;
+  /** Use #ghost_before and #ghost_after instead of the theme's frame colours. */
+  bool ghost_custom_colors = false;
+  /** Display (sRGB) colours. */
+  float3 ghost_before = float3(0.25f, 0.55f, 1.0f);
+  float3 ghost_after = float3(1.0f, 0.55f, 0.15f);
+  /** Highest viewport subdivision level of the ghost meshes, -1: as in the scene. */
+  int ghost_subdiv_cap = -1;
+  /** Byte budget of the cached ghost meshes of one subject, 0: no limit. */
+  int mesh_budget_mb = 256;
+  /** The "Motion cache: filling / ready" text under the subject. */
+  bool status_text = true;
+
+  /* Calm hover, times in seconds. All fades are zero with Reduce Motion. */
+
+  /** The mouse rests this long on a point before its ghost appears. */
+  float dwell = 0.08f;
+  float hover_fade_in = 0.15f;
+  float hover_fade_out = 0.25f;
+  float onion_fade = 0.15f;
+  /** A point stays picked this long after the mouse left it. */
+  float grace = 0.15f;
+  /** How long a ghost stays while its replacement is not cached yet. */
+  float keep_previous = 0.5f;
+  /** Pick radius in pixels at UI scale 1, and its factor while the mouse moves faster than
+   * #pick_fast_speed pixels per second. */
+  float pick_radius = 14.0f;
+  float pick_fast_factor = 2.0f;
+  float pick_fast_speed = 500.0f;
 };
 
 /** Bits of #PathData::flags. */
@@ -89,6 +156,8 @@ enum PathFrameFlag : uint8_t {
 struct PathData {
   /** `ID::session_uid` of the original object. */
   uint32_t object_uid = 0;
+  /** #motion_cache::Handle::id of the subject, names it for hover and ghosts. */
+  uint64_t subject_id = 0;
   /** Object name, or `object:bone`. */
   std::string label;
   /** True when the point is the bone head (see the rule in anim_motion_view.cc). */
@@ -101,6 +170,25 @@ struct PathData {
   Array<uint8_t> flags;
   /** Distance per frame, the value the speed colour is made of. */
   Array<float> speed;
+  /** The distance per frame of the hot end of the speed colours. */
+  float speed_scale = 1.0f;
+};
+
+/** One ghost: all meshes of one subject at one frame. */
+struct GhostEntry {
+  uint64_t subject_id = 0;
+  /** `ID::session_uid` of the subject, views that do not show it draw no ghost. */
+  uint32_t object_uid = 0;
+  int frame = 0;
+  /** -1 before the centre frame, 1 after it, 0 for the hover ghost. */
+  int side = 0;
+  /** Final opacity, the fade is in it. */
+  float alpha = 0.0f;
+  bool use_heat = false;
+  /** Display (sRGB) colour. */
+  float3 heat = float3(1.0f);
+  /** Immutable block of the cache, kept alive by the snapshot. */
+  motion_cache::MeshPtr meshes;
 };
 
 /** Everything the overlay draws. */
@@ -109,6 +197,17 @@ struct Snapshot {
   uint32_t scene_uid = 0;
   Settings settings;
   Vector<std::shared_ptr<const PathData>> paths;
+  /** In draw order: far in time first, the hover ghost last. */
+  Vector<GhostEntry> ghosts;
+  /** Names of the meshes of the subjects, cached or excluded: ghosts never draw over them. */
+  Vector<std::string> mask_names;
+  /** The point under the mouse, subject 0 for none. */
+  uint64_t hover_subject = 0;
+  std::string hover_label;
+  int hover_frame = 0;
+  /** Cache state text and its world position, empty for none. */
+  std::string status;
+  float3 status_position = float3(0.0f);
 };
 
 /** The current snapshot, null while Motion View is off. Safe to call from drawing. */
