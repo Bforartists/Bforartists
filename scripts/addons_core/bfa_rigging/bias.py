@@ -89,8 +89,11 @@ def rig_points(rig):
     if raw:          # the starter bone says nothing about where the body is
         import json
         skip = json.loads(raw).get("name")
+    # BFA #7382: only the bones that deform say where the rig's body is. An arm asset brings a root bone on the floor and a hold bone at the origin, both by the foot: a Leg dropped
+    # after an Arm came in upside down, hip at the foot. A rig without any deform bone counts whole.
+    bones = [b for b in rig.data.bones if b.use_deform and b.name != "DEF-hold"] or rig.data.bones
     M = rig.matrix_world
-    return [M @ p for b in rig.data.bones if b.name != skip for p in (b.head_local, b.tail_local)]
+    return [M @ p for b in bones if b.name != skip for p in (b.head_local, b.tail_local)]
 
 
 def decide(depsgraph, root, tip, kind, sockets, targets, rig=None, memo=None, mesh_says=False):

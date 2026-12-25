@@ -205,6 +205,7 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     for n, cname in coll_of.items():
         if cname not in cols:
             cols[cname] = arm.collections.new(cname)
+            cols[cname][MADE] = 1
             if cname in ("Deform", "Mechanism", "Sockets"):          # round 4: the spine's socket bones are not controls: hidden like Deform and Mechanism
                 cols[cname].is_visible = False
         cols[cname].assign(arm.bones[n])
@@ -325,11 +326,12 @@ def show_chain_in_use(rig, part_collection, sw, made=()):
         if not mine:
             continue
         child = arm.collections.new("%s %s" % (part_collection.name, kind), parent=part_collection)
+        child[MADE] = 1
         for b in mine:
             child.assign(b)
             part_collection.unassign(b)
             shared.unassign(b)
-        if not len(shared.bones) and not len(shared.children):
+        if MADE in shared and not len(shared.bones) and not len(shared.children):          # BFA #7405: an artist's own collection of that name stays
             arm.collections.remove(shared)
         fc = arm.driver_add('collections_all["%s"].is_visible' % bpy.utils.escape_identifier(child.name))
         drv = fc.driver
@@ -343,12 +345,32 @@ def show_chain_in_use(rig, part_collection, sw, made=()):
 def remove_part_collection(arm, coll):
     """BFA #7394 - a limb's collection goes with its FK and IK collections and their visibility drivers (which sit on the armature data)"""
     for child in list(coll.children):
+        if MADE not in child and not child.name.endswith((" FK", " IK")):          # BFA #7405: the artist's own, put in here: it moves up a level
+            continue
         if arm.animation_data:
             path = 'collections_all["%s"].is_visible' % bpy.utils.escape_identifier(child.name)
             for fc in [f for f in arm.animation_data.drivers if f.data_path == path]:
                 arm.animation_data.drivers.remove(fc)
         arm.collections.remove(child)
     arm.collections.remove(coll)
+
+
+MADE = "bfa_rigging_made"          # BFA #7405: on a bone collection the kit created for an asset's bones
+SHARED = ("Controls", "FK", "IK", "Sockets", "Mechanism", "Deform")          # the shipped assets' names: files of earlier versions have no MADE mark
+
+
+def made_by_kit(arm, c):
+    """BFA #7405: the mark decides. The name only counts on a rig of an earlier version (no baseline record): elsewhere it is a collection the artist named like that"""
+    from . import restore
+    return MADE in c or (c.name in SHARED and restore.BASE not in arm)
+
+
+def remove_emptied(arm, names, keep=()):
+    """BFA #7405: after an asset's bones are gone: of the collections `names` they were in, the kit's own that are empty now go too. `keep` = the armature's own from before"""
+    for name in names:
+        c = arm.collections_all.get(name)
+        if c is not None and name not in keep and made_by_kit(arm, c) and not len(c.bones) and not len(c.children):
+            arm.collections.remove(c)
 
 
 def write_description(arm, rec, switch="driver", seed=None):
@@ -424,6 +446,21 @@ def write_description(arm, rec, switch="driver", seed=None):
 
 
 def fit_poles(rec, rig, env):
+    """_fit_poles with the meshes the rig deforms hidden, and shown again whatever happens"""
+    # BFA #7382: the search updates the scene some 170 times. A dense mesh the rig already deforms (a Multires body getting its second limb) was evaluated
+    # again every time, 30 seconds for one drop. The pose bones do not depend on the meshes, so those sit the search out, hidden (a disabled modifier was not enough).
+    # try/finally: an error in the search left the character hidden.
+    held = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_viewport and any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers)] if rec.get("fit") else []
+    try:
+        for o in held:
+            o.hide_viewport = True
+        return _fit_poles(rec, rig, env)
+    finally:
+        for o in held:
+            o.hide_viewport = False
+
+
+def _fit_poles(rec, rig, env):
     """the pole angle of each IK constraint the recipe asks to fit: the angle at which the IK chain's joints land on the recipe's landmarks (rest error in mm)"""
     ctx = bpy.context
     pb = rig.pose.bones
@@ -515,6 +552,16 @@ def _is_bound(mesh, rig):
     return any(m.type == 'ARMATURE' and m.object == rig for m in mesh.modifiers)
 
 
+def _keep_place(mesh, rig):
+    """BFA #7382: the bind operator swaps the mesh's parent without keeping its place: a character under a moved, turned or scaled parent (an import with an empty on top)
+    jumped away, by 160 m under a parent scaled 0.01. Taken out of the old parent first, where it stands."""
+    if mesh.parent is not None and mesh.parent != rig:
+        world = mesh.matrix_world.copy()
+        mesh.parent = None
+        mesh.matrix_world = world
+        bpy.context.view_layer.update()
+
+
 def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
     """7178v2: a new armature: automatic weights for the whole mesh. An armature the mesh is bound to: automatic weights computed
     for the new deform bones alone (on a temporary copy), blended into the mesh within mask_radius of the new bones (full inside,
@@ -529,6 +576,7 @@ def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
         rig.select_set(True)
         ctx.view_layer.objects.active = rig
         t = time.perf_counter()
+        _keep_place(mesh, rig)
         with ctx.temp_override(active_object=rig, object=rig, selected_objects=[mesh, rig], selected_editable_objects=[mesh, rig]):
             bpy.ops.object.parent_set(type='ARMATURE_AUTO')
         info.update(mode="whole mesh", ms=(time.perf_counter() - t) * 1000.0)
@@ -793,6 +841,7 @@ def bind_via_proxy(mesh, rig, new_deform, new_armature, mask_radius, region, pro
         mesh.select_set(True)
         rig.select_set(True)
         ctx.view_layer.objects.active = rig
+        _keep_place(mesh, rig)
         with ctx.temp_override(active_object=rig, object=rig, selected_objects=[mesh, rig], selected_editable_objects=[mesh, rig]):
             bpy.ops.object.parent_set(type='ARMATURE_NAME')        # the Armature modifier, the parent and empty groups: the weights come from below
         bound_before = False
@@ -845,7 +894,10 @@ def ensure_hold(rig):
     e.head, e.tail = Vector((0, 0, 0)), Vector((0, 0.05, 0))
     e.use_deform = True
     bpy.ops.object.mode_set(mode='OBJECT')
-    col = arm.collections_all.get("Mechanism") or arm.collections.new("Mechanism")
+    col = arm.collections_all.get("Mechanism")
+    if col is None:
+        col = arm.collections.new("Mechanism")
+        col[MADE] = 1          # BFA #7405
     col.is_visible = False
     col.assign(arm.bones[HOLD])
     return HOLD
@@ -1138,6 +1190,8 @@ def read_dense_weights(mesh):
 def restore_dense_weights(mesh, snap):
     """put the weights of a snapshot (names, matrix) back, for the vertices that differ from it only (groups that no longer exist are skipped). -> number of vertices restored"""
     names, W0 = snap
+    if not names:          # BFA #7405: a mesh that had no vertex group: nothing to put back (the roll back of a failed Build raised here and hid why it failed)
+        return 0
     names1, W1 = read_dense_weights(mesh)
     col = {nm: k for k, nm in enumerate(names1)}
     cur = np.zeros_like(W0)

@@ -1,0 +1,256 @@
+--- bfa_rigging/adjust.py
++++ bfa_rigging/adjust.py
+@@ -325,7 +325,7 @@
+     if ADJ.get("rig") == (rig.name if rig is not None else None) and "parts" in ADJ:
+         return
+     ADJ.clear()
+-    ADJ.update(rig=rig.name if rig is not None else None, parts=[], sel=None, selected=set(), undo=[], redo=[], snap=[], hot=None, hover=None, started=time.perf_counter())
++    ADJ.update(rig=rig.name if rig is not None else None, rig_uid=rig.session_uid if rig is not None else None, parts=[], sel=None, selected=set(), undo=[], redo=[], snap=[], hot=None, hover=None, started=time.perf_counter())
+ 
+ 
+ def end_session(context=None, quiet=False):
+@@ -527,7 +527,29 @@
+     if state.get("flat") is not None:          # BFA #7394 (recheck fix): two limbs of one kind that read as the same side are a pair, one L and one R
+         from . import flat_ui
+         flat_ui.settle_pair(state["flat"])
+-    return _record(context, state, defn)
++        return _record(context, state, defn)
++    p = _record(context, state, defn)
++    _settle_mesh_pair(p)
++    return p
++
++
++def _settle_mesh_pair(p):
++    """BFA #7405 (second check): the side is read from the mesh object's own origin, so on a model away from it a left and a right arm dropped one by one were Arm.L and Arm.L.001. When an
++    asset of the same kind and side is there on the same mesh and the middle of the mesh lies between the two, the outer one keeps its true side: L is +X, as everywhere"""
++    ob = bpy.data.objects.get(p.get("obj_name") or "")
++    if ob is None or p["side"] not in ("L", "R"):
++        return
++    inv = ob.matrix_world.inverted()
++    mid = sum(c[0] for c in ob.bound_box) / 8.0
++    x = lambda q: (inv @ q["pos"][q["joint_names"][0]]).x - mid
++    for q in parts():
++        same = (q.get("obj_name") or q.get("mesh")) == ob.name
++        if same and q["variant"] == p["variant"] and q["side"] == p["side"] and x(p) * x(q) < 0.0:
++            for r in (p, q):
++                side = "L" if x(r) > 0.0 else "R"
++                if side != r["side"] and r["kind"] == "new":          # a built one keeps its name
++                    r["side"], r["side_set"], r["label"] = side, True, part_label(r["variant"], side)
++            return
+ 
+ 
+ def _record(context, state, defn):
+@@ -693,7 +715,7 @@
+         for p in order:
+             sync_part(p)
+             st, defn, m = p["state"], p["defn"], p.get("model")
+-            if p.get("twin") is not None:          # BFA #7405: a mirrored pair is built under the two names it was shown with
++            if p.get("twin") is not None or p.get("side_set"):          # BFA #7405: a mirrored pair is built under the two names it was shown with
+                 st["force_side"] = p["side"]
+             if m is not None:          # BFA #7394 - flat: the pieces follow the bones
+                 st["tube"]["obj"], st["tube"]["objs"] = None, []
+--- bfa_rigging/hint.py
++++ bfa_rigging/hint.py
+@@ -155,7 +155,7 @@
+     if not tool.session_here(context):
+         other = A.ADJ.get("rig")
+         if other and A.pending():
+-            return dict(title="%d asset%s wait for Build on %s: select it to go on" % (len(A.pending()), "" if len(A.pending()) == 1 else "s", other), lines=[], buttons=[], legend=[])
++            return dict(title="%d asset%s for Build on %s: edit that armature to go on" % (len(A.pending()), " waits" if len(A.pending()) == 1 else "s wait", other), lines=[], buttons=[], legend=[])
+         return dict(title="Drag an armature asset from the shelf onto your model", lines=[], buttons=[], legend=[])
+     if W.active():
+         return _wizard(context)
+--- bfa_rigging/overlay.py
++++ bfa_rigging/overlay.py
+@@ -37,6 +37,7 @@
+ NEW_COLOUR = (0.80, 0.92, 1.00)
+ HANDLE_PX = 8
+ HIT = {}          # region pointer -> [(x0, y0, x1, y1, operator, kwargs, enabled)], the whole strip as the last entry with operator None
++FOLD = {}         # BFA #7405 (second check): region pointer -> the strip is folded to one row because handles lie where the whole one would be
+ HINT = {}         # region pointer -> what the strip said last (tests read it)
+ 
+ 
+@@ -133,6 +134,7 @@
+         blf.shadow(0, 5, 0.0, 0.0, 0.0, 0.9)
+     blf.draw(0, s)
+     blf.disable(0, blf.SHADOW)
++    gpu.state.blend_set('ALPHA')          # BFA #7405 (second check): drawing text leaves blending off: every area drawn after the first name came out solid
+ 
+ 
+ def width_of(s, size):
+@@ -422,7 +424,8 @@
+         pass          # the joint editor draws itself (partedit.py)
+     else:
+         if rig is not None and rig.type == 'ARMATURE':
+-            _draw_bones(region, rv3d, rig)
++            for ob in context.objects_in_mode_unique_data:          # BFA #7405 (second check): the other armatures in Edit Mode too, Blender's own bone drawing is off for them as well
++                _draw_bones(region, rv3d, ob)
+         if tool.session_here(context):
+             _draw_assets(region, rv3d, rig)
+         _draw_strip(context, region, key)          # the handles come after it: one that lies under the strip stays visible and can be dragged
+@@ -439,6 +442,7 @@
+             outline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], (1.0, 1.0, 1.0, 0.8), 1.0 * ui())
+         gpu.state.blend_set('NONE')
+         return
++    gpu.state.blend_set('ALPHA')          # BFA #7405 (second check): the wizard's drawing leaves blending off
+     _draw_strip(context, region, key)
+     gpu.state.blend_set('NONE')
+ 
+@@ -563,10 +567,46 @@
+     top = top_of(context.area, region) - 6 * s - below
+     x0, x1 = cx - width / 2, cx + width / 2
+     y1, y0 = top, top - height
++    if not editor.busy():          # not while a handle is dragged through it
++        FOLD[key] = any(x0 - 12 * s < q[0] < x1 + 12 * s and y0 - 12 * s < q[1] < y1 for _u, _n, q in handle_points(region, context.region_data))
++    if FOLD.get(key) and inner >= 380 * s:          # BFA #7405 (second check): it hid the limb and its words ran under the handles: title and buttons in one row, the line for what is under the cursor below
++        over = (editor.STATE.get("hover") or (None,))[0]
++        rows = [[(t, part, width_of(part, small))] for t, line in c.get("lines", ()) if t is not None and t == over for part in wrap(line, small, inner)]
++        foot = []
++        tw = width_of(c["title"], big)
++        row = [(b, width_of(b["text"], small) + 20 * s) for b in c.get("buttons", ())]
++        folded = tw + 14 * s + sum(w + gap for _b, w in row)
++        if folded <= inner:
++            title_rows = []
++            width = min(limit, max([folded] + [r[0][2] for r in rows]) + 2 * pad)
++            height = bh + pad + len(rows) * sh
++            x0, x1, y0 = cx - width / 2, cx + width / 2, y1 - height
++        else:
++            FOLD[key], rows, foot = False, [r for r in rows], [[(b, w, True) for b, w in row]]
++            height = len(title_rows) * lh + len(rows) * sh + len(foot) * (bh + 4 * s) + 1.4 * pad
++            y0 = y1 - height
++    else:
++        folded = 0.0
+     under = any(x0 < q[0] < x1 and y0 < q[1] < y1 for _u, _n, q in handle_points(region, context.region_data))          # it lets the handles under it be seen
+-    rounded(x0, y0, x1, y1, 9 * s, (0.05, 0.05, 0.06, 0.52 if under else 0.76))
++    rounded(x0, y0, x1, y1, 9 * s, (0.05, 0.05, 0.06, 0.70 if under else 0.86))          # BFA #7405 (second check): the view's own text (statistics) shone through the words
+     hover = (editor.STATE.get("hover") or (None,))[0]
+     y = y1 - pad * 0.6
++    hits = []
++
++    def draw_button(x, y, w, it):
++        en = it.get("enabled", True)
++        col = (0.22, 0.45, 0.75, 0.95) if it.get("primary") and en else (0.25, 0.25, 0.28, 0.95 if en else 0.45)
++        rounded(x, y, x + w, y + bh, 5 * s, col)
++        text(x + w / 2, y + bh * 0.5 - small * 0.36, it["text"], small, (1.0, 1.0, 1.0, 1.0 if en else 0.4), centre=True, shadow=False)
++        hits.append((x, y, x + w, y + bh, it["op"], it.get("kwargs", {}), en))
++    if FOLD.get(key) and not title_rows:
++        y = y1 - pad / 2 - bh
++        x = cx - folded / 2
++        text(x, y + bh * 0.5 - big * 0.36, c["title"], big, (1.0, 0.85, 0.35, 1.0) if c.get("question") else (1.0, 1.0, 1.0, 1.0), shadow=False)
++        x += tw + 14 * s
++        for it, w in row:
++            draw_button(x, y, w, it)
++            x += w + gap
+     for r in title_rows:
+         y -= lh
+         text(cx, y + lh * 0.3, r, big, (1.0, 0.85, 0.35, 1.0) if c.get("question") else (1.0, 1.0, 1.0, 1.0), centre=True, shadow=False)
+@@ -579,17 +619,12 @@
+                 rounded(x - 5 * s, y, x + w + 5 * s, y + sh, 4 * s, (0.30, 0.55, 0.85, 0.65))
+             text(x, y + sh * 0.3, part, small, (1.0, 1.0, 1.0, 1.0) if lit else (0.78, 0.80, 0.84, 1.0), shadow=False)
+             x += w + apart
+-    hits = []
+     for r in foot:
+         y -= bh + 4 * s
+         x = cx - (sum(v[1] for v in r) + gap * (len(r) - 1)) / 2
+         for it, w, is_button in r:
+             if is_button:
+-                en = it.get("enabled", True)
+-                col = (0.22, 0.45, 0.75, 0.95) if it.get("primary") and en else (0.25, 0.25, 0.28, 0.95 if en else 0.45)
+-                rounded(x, y + 2 * s, x + w, y + 2 * s + bh, 5 * s, col)
+-                text(x + w / 2, y + 2 * s + bh * 0.5 - small * 0.36, it["text"], small, (1.0, 1.0, 1.0, 1.0 if en else 0.4), centre=True, shadow=False)
+-                hits.append((x, y + 2 * s, x + w, y + 2 * s + bh, it["op"], it.get("kwargs", {}), en))
++                draw_button(x, y + 2 * s, w, it)
+             else:
+                 draw_handle((x + 9 * s, y + 2 * s + bh * 0.5), it, 4.5 * s)
+                 text(x + 19 * s, y + 2 * s + bh * 0.5 - small * 0.36, KINDS[it][0], small, (0.70, 0.72, 0.76, 1.0), shadow=False)
+--- bfa_rigging/picture.py
++++ bfa_rigging/picture.py
+@@ -65,8 +65,11 @@
+         keep = (r.resolution_x, r.resolution_y, r.resolution_percentage, r.filepath, r.image_settings.file_format, space.overlay.show_overlays, space.show_gizmo)
+         clear()
+         path = os.path.join(tempfile.gettempdir(), "bfa_rig_picture_%d.png" % os.getpid())
++        media = getattr(r.image_settings, "media_type", None)          # BFA #7405 (second check): a scene that renders video has no PNG to choose: the capture stopped with an error
+         try:
+             r.resolution_x, r.resolution_y, r.resolution_percentage = SIZE, SIZE, 100
++            if media is not None:
++                r.image_settings.media_type = 'IMAGE'
+             r.image_settings.file_format = 'PNG'
+             r.filepath = path
+             space.overlay.show_overlays, space.show_gizmo = False, False
+@@ -74,6 +77,8 @@
+                 bpy.ops.render.opengl(write_still=True, view_context=True)
+         finally:
+             r.resolution_x, r.resolution_y, r.resolution_percentage, r.filepath = keep[:4]
++            if media is not None:
++                r.image_settings.media_type = media
+             r.image_settings.file_format = keep[4]
+             space.overlay.show_overlays, space.show_gizmo = keep[5], keep[6]
+         _set(path)
+--- bfa_rigging/tool.py
++++ bfa_rigging/tool.py
+@@ -71,20 +71,36 @@
+                 yield a.spaces.active
+ 
+ 
++def _all_views():
++    """BFA #7405 (second check): the 3D Views of every screen, not only the ones on show: another workspace's view kept its bones hidden for good"""
++    for s in bpy.data.screens:
++        for a in s.areas:
++            for sp in a.spaces:
++                if sp.type == 'VIEW_3D':
++                    yield sp
++
++
+ def _hide_bones():
++    seen = STATE["views"]
++    if not seen:          # BFA #7405 (second check): the views whose bones the artist has off are remembered as such
++        seen.update({sp.as_pointer(): sp.overlay.show_bones for sp in _all_views()})
+     for sp in _views():
+         k = sp.as_pointer()
+         if sp.overlay.show_bones:
+-            STATE["views"][k] = True
++            seen[k] = True
+             sp.overlay.show_bones = False
++        elif k not in seen:          # BFA #7405 (second check): a view made meanwhile by a split is a copy of one switched off here
++            seen[k] = any(seen.values())
+ 
+ 
+ def restore_views():
+-    if STATE["views"]:
+-        for sp in _views():
+-            if STATE["views"].get(sp.as_pointer()):
++    seen = STATE["views"]
++    if seen:
++        copy = any(seen.values())
++        for sp in _all_views():
++            if seen.get(sp.as_pointer(), copy):
+                 sp.overlay.show_bones = True
+-        STATE["views"].clear()
++        seen.clear()
+ 
+ 
+ def _edited_rig():
+@@ -139,6 +155,13 @@
+             print("BFA_RIG: closed, the armature is gone")
+     if W.active() or P.active():
+         return
++    if A.ADJ.get("rig") != rig.name and A.ADJ.get("rig", "") not in bpy.data.objects:          # BFA #7405 (second check): renamed: the same armature under a new name; deleted: nothing to wait for
++        if A.ADJ.get("rig_uid") == rig.session_uid:
++            A.ADJ["rig"] = rig.name
++        elif not any(o.session_uid == A.ADJ.get("rig_uid") for o in bpy.data.objects):
++            if waiting():
++                _say("%d armature assets were not built, their armature is gone" % waiting())
++            A.ADJ.clear()
+     if A.ADJ.get("rig") != rig.name:
+         if waiting():
+             return          # another armature's assets wait: they are not thrown away, the hint says where they are
+--- bfa_rigging/wizard.py
++++ bfa_rigging/wizard.py
+@@ -583,6 +583,7 @@
+     blf.shadow(0, 5, 0.0, 0.0, 0.0, 0.9)
+     blf.draw(0, text)
+     blf.disable(0, blf.SHADOW)
++    gpu.state.blend_set('ALPHA')          # BFA #7405 (second check): drawing text leaves blending off
+ 
+ 
+ def screen(region, rv3d, p):

@@ -1,0 +1,151 @@
+diff -ru a/README.md b/README.md
+--- a/README.md	2026-12-24 21:29:58.925319700 -0500
++++ b/README.md	2026-12-24 21:29:58.975276900 -0500
+@@ -20,7 +20,7 @@
+ **Nothing waiting is lost quietly.** Waiting assets are part of the file: the file counts as changed, they are saved with it and are there after opening it. Esc only cancels a running drag. **Cancel All**
+ is a button and asks when more than one asset waits. Ctrl+Z of a Build brings the waiting assets back with their handles.
+ 
+-The guide at the top of the view is one row (what to do, and the buttons); put the mouse on it for the keys and the legend. It moves aside when it would cover the asset you work on. Display options
++The guide at the top of the view is one row (what to do, and the buttons); put the mouse on it for the keys and the legend. It moves aside when it would cover the asset you work on; a very narrow view shows none, its buttons are in the tool settings and the tool shelf. Display options
+ (labels, dots, lines, highlight) are at the end of the Overlays popover. The armature's bones are drawn by Blender as usual, under a light veil; no Overlays setting is changed.
+ 
+ ## Making an asset of your own
+diff -ru a/build.py b/build.py
+--- a/build.py	2026-12-24 21:29:58.914079000 -0500
++++ b/build.py	2026-12-24 21:29:58.966575400 -0500
+@@ -326,11 +326,12 @@
+         if not mine:
+             continue
+         child = arm.collections.new("%s %s" % (part_collection.name, kind), parent=part_collection)
++        child[MADE] = 1
+         for b in mine:
+             child.assign(b)
+             part_collection.unassign(b)
+             shared.unassign(b)
+-        if not len(shared.bones) and not len(shared.children):
++        if MADE in shared and not len(shared.bones) and not len(shared.children):          # BFA #7405: an artist's own collection of that name stays
+             arm.collections.remove(shared)
+         fc = arm.driver_add('collections_all["%s"].is_visible' % bpy.utils.escape_identifier(child.name))
+         drv = fc.driver
+@@ -344,6 +345,8 @@
+ def remove_part_collection(arm, coll):
+     """BFA #7394 - a limb's collection goes with its FK and IK collections and their visibility drivers (which sit on the armature data)"""
+     for child in list(coll.children):
++        if MADE not in child and not child.name.endswith((" FK", " IK")):          # BFA #7405: the artist's own, put in here: it moves up a level
++            continue
+         if arm.animation_data:
+             path = 'collections_all["%s"].is_visible' % bpy.utils.escape_identifier(child.name)
+             for fc in [f for f in arm.animation_data.drivers if f.data_path == path]:
+@@ -356,11 +359,17 @@
+ SHARED = ("Controls", "FK", "IK", "Sockets", "Mechanism", "Deform")          # the shipped assets' names: files of earlier versions have no MADE mark
+ 
+ 
++def made_by_kit(arm, c):
++    """BFA #7405: the mark decides. The name only counts on a rig of an earlier version (no baseline record): elsewhere it is a collection the artist named like that"""
++    from . import restore
++    return MADE in c or (c.name in SHARED and restore.BASE not in arm)
++
++
+ def remove_emptied(arm, names, keep=()):
+     """BFA #7405: after an asset's bones are gone: of the collections `names` they were in, the kit's own that are empty now go too. `keep` = the armature's own from before"""
+     for name in names:
+         c = arm.collections_all.get(name)
+-        if c is not None and name not in keep and (MADE in c or name in SHARED) and not len(c.bones) and not len(c.children):
++        if c is not None and name not in keep and made_by_kit(arm, c) and not len(c.bones) and not len(c.children):
+             arm.collections.remove(c)
+ 
+ 
+@@ -885,7 +894,10 @@
+     e.head, e.tail = Vector((0, 0, 0)), Vector((0, 0.05, 0))
+     e.use_deform = True
+     bpy.ops.object.mode_set(mode='OBJECT')
+-    col = arm.collections_all.get("Mechanism") or arm.collections.new("Mechanism")
++    col = arm.collections_all.get("Mechanism")
++    if col is None:
++        col = arm.collections.new("Mechanism")
++        col[MADE] = 1          # BFA #7405
+     col.is_visible = False
+     col.assign(arm.bones[HOLD])
+     return HOLD
+diff -ru a/restore.py b/restore.py
+--- a/restore.py	2026-12-24 21:29:58.925854500 -0500
++++ b/restore.py	2026-12-24 21:29:58.975276900 -0500
+@@ -437,6 +437,7 @@
+     arm = rig.data
+     if BASE not in arm:
+         return False
++    from . import build as build_part
+     base = json.loads(arm[BASE])
+     if context.object is not None and context.object.mode != 'OBJECT':
+         bpy.ops.object.mode_set(mode='OBJECT')
+@@ -487,7 +488,7 @@
+                 else:
+                     g.remove([i])
+     for c in [c for c in arm.collections_all if c.name not in base["colls"]][::-1]:
+-        if not len(c.bones) and not len(c.children):
++        if build_part.made_by_kit(arm, c) and not len(c.bones) and not len(c.children):          # BFA #7405: the artist's own empty ones stay
+             arm.collections.remove(c)
+     for k in [k for k in arm.keys() if k.startswith("bfa_rig") and k not in base["props"] and k != BASE]:
+         del arm[k]
+diff -ru a/tool.py b/tool.py
+--- a/tool.py	2026-12-24 21:29:58.930364600 -0500
++++ b/tool.py	2026-12-24 21:29:58.976276200 -0500
+@@ -175,16 +175,14 @@
+     if not bpy.app.background:
+         from . import drop
+         if not drop._session_handles:          # a drag from the shelf writes its own words there
++            from bl_ui.space_statusbar import STATUSBAR_HT_header
+             words = _status_words()
+-            for w in bpy.context.window_manager.windows:
+-                if _tool_idname(w.workspace) != TOOL_ID:
+-                    continue
+-                if words == STATE.get("words"):
+-                    status(w.workspace, True)
+-                else:          # BFA #7405: a timer has no window, so setting the text tags no redraw: given one when the words change
+-                    with bpy.context.temp_override(window=w):
+-                        status(w.workspace, True)
+-            STATE["words"] = words
++            if words != STATE.get("words") or STATUSBAR_HT_header.draw is not _status_hints:          # BFA #7405: only then: setting it on every tick redrew the bar 7 times a second
++                for w in bpy.context.window_manager.windows:
++                    if _tool_idname(w.workspace) == TOOL_ID:
++                        with bpy.context.temp_override(window=w):          # a timer has no window of its own: given one, so that the bar is redrawn
++                            status(w.workspace, True)
++                STATE["words"] = words
+         _open_sidebar()
+     for editor_, data in ((W, W.WZ), (P, P.PE)):          # BFA #7394 (recheck fix): the armature of the wizard or the asset details is gone: nothing to come back to
+         if editor_.active() and data.get("rig") and data["rig"] not in bpy.data.objects:
+@@ -322,7 +320,10 @@
+ 
+ @persistent
+ def _load_pre(*_a):
+-    STATE["on"], STATE["sig"] = False, None
++    if STATE["on"]:          # BFA #7405: else the tool's keys stay in the status bar of the next file, whatever its mode
++        for w in bpy.context.window_manager.windows:
++            status(w.workspace, False)
++    STATE["on"], STATE["sig"], STATE["words"] = False, None, None
+     W.end()
+     P.end_session(quiet=True)
+     A.end_session(quiet=True)
+@@ -416,7 +417,7 @@
+             bpy.app.timers.unregister(fn)
+     for w in bpy.context.window_manager.windows:
+         status(w.workspace, False)
+-    STATE["on"], STATE["sig"], STATE["tab_done"] = False, None, False
++    STATE["on"], STATE["sig"], STATE["tab_done"], STATE["words"] = False, None, False, None
+     for h in _handles:
+         bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')
+     _handles.clear()
+diff -ru a/wizard.py b/wizard.py
+--- a/wizard.py	2026-12-24 21:29:58.931868500 -0500
++++ b/wizard.py	2026-12-24 21:29:58.977276200 -0500
+@@ -752,8 +752,8 @@
+ 
+ 
+ def draw_sidebar(layout, context):
+-    """BFA #7405: the sidebar keeps what is set, not the step buttons: they are in the guide strip (always there with the tool) and the tool settings, so they stay reachable
+-    with either hidden"""
++    """BFA #7405: the sidebar keeps what is set, not the step buttons: they are in the guide strip (not in a very narrow view), the tool settings and the tool
++    shelf"""
+     st = step()
+     wm = context.window_manager
+     layout.label(text="Wizard: %s" % title()[0].replace("Step ", "step "))

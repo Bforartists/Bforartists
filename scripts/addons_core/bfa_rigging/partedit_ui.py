@@ -13,18 +13,9 @@ from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 
 from . import partedit as P
 from . import contract as C
-from . import adjust as A
 from . import drop
 
 PE = P.PE
-_keymaps = []
-
-
-def header_width(context):
-    try:
-        return context.region.width / max(0.5, context.preferences.view.ui_scale)
-    except Exception:
-        return 1000.0
 
 
 def kit_part_rig(context):
@@ -48,46 +39,6 @@ def kit_part_rig(context):
             if "bfa_rig_id" in c and int(c["bfa_rig_id"]) == int(b["bfa_rig_part"]):
                 return ob, c.name
     return ob, colls[0].name
-
-
-# --------------------------------------------------------------------------------------------- the header block
-def draw_header(layout, context):
-    """the block, when the mode is on; True when it drew (the caller then leaves the transform settings out). The settings arrow comes first, so its place does not depend on the
-    length of the part's name."""
-    if not P.active():
-        return False
-    w = header_width(context)
-    c = PE["c"]
-    ro = PE.get("readonly")
-    layout.popover(panel="BFA_RIG_PT_part_options", text="", icon='DOWNARROW_HLT')
-    if w >= 640:
-        layout.label(text="Asset: %s" % c["name"] if w >= 800 else c["name"])
-    if w >= 1150 and PE.get("guessed") and not ro:
-        layout.label(text="Guess: %s" % dict((k, l.lower()) for k, l, _d in C.KINDS).get(c.get("guess", c["kind"]), c["kind"]))
-    if ro:
-        layout.operator("bfa_rig.part_duplicate", text="Duplicate to edit" if w >= 800 else "Duplicate", icon='DUPLICATE')
-    else:
-        if w >= 800:
-            layout.operator("bfa_rig.part_mark", text="Save Armature Asset", icon='ASSET_MANAGER')
-            layout.operator("bfa_rig.part_test", text="Test", icon='PLAY')
-        sub = layout.row(align=True)
-        sub.scale_x = 1.15 if w >= 800 else 1.0
-        sub.operator("bfa_rig.part_done", text="Done", icon='CHECKMARK')
-    layout.operator("bfa_rig.part_cancel", text="Cancel" if not ro else "Close", icon='X')
-    return True
-
-
-class BFA_RIG_PT_part_options(bpy.types.Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Armature asset settings"
-
-    def draw(self, context):
-        self.layout.ui_units_x = 24
-        if not P.active():
-            self.layout.label(text="Not editing an asset")
-            return
-        draw_settings(self.layout, context)
 
 
 def _wrapped(layout, text, width=52):
@@ -307,6 +258,8 @@ class BFA_RIG_OT_part_duplicate(_Active, bpy.types.Operator):
         rec = c0["builder"]["payload"]["recipes"][v["id"]]
         lm = {k: Vector3(p) for k, p in pos.items() if not k.startswith("sock:")}
         P.end_session(context, quiet=True)
+        if context.object is not None and context.object.mode != 'OBJECT':          # BFA #7405: the builder works in Object Mode, begin() goes back to Edit Mode
+            bpy.ops.object.mode_set(mode='OBJECT')
         rep = B.build_part(rec, lm, side="L" if c0["sides"]["mode"] != "C" else "C", variant=v["id"], name=c0["name"] + " copy")
         rig = bpy.data.objects[rep["armature"]]
         c = armature_contract_from_built(rig, rep, c0, v)
@@ -436,8 +389,6 @@ class BFA_RIG_OT_part_test(_Editing, bpy.types.Operator):
         P.write_draft()
         name = rig.name
         P.end_session(context, quiet=True)
-        if context.object is not None and context.object.mode != 'OBJECT':
-            bpy.ops.object.mode_set(mode='OBJECT')
         bpy.ops.bfa_rig.drop_part('INVOKE_DEFAULT', asset_library_type='LOCAL', relative_asset_identifier=name, click_start=True)
         return {'FINISHED'}
 
@@ -634,77 +585,6 @@ class BFA_RIG_OT_part_save_library(bpy.types.Operator):
         return {'FINISHED'} if ok else {'CANCELLED'}
 
 
-# --------------------------------------------------------------------------------------------- panels and menus
-class VIEW3D_PT_bfa_rig_partedit(bpy.types.Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
-    bl_category = "Rig"
-    bl_label = "Asset Edit Mode"
-
-    def draw(self, context):
-        lay = self.layout
-        if P.active():
-            draw_settings(lay, context)
-            row = lay.row(align=True)
-            row.operator("bfa_rig.part_done", text="Done", icon='CHECKMARK')
-            row.operator("bfa_rig.part_cancel", text="Cancel", icon='X')
-            return
-        col = lay.column(align=True)
-        col.operator("bfa_rig.part_make", icon='BONE_DATA')
-        col.operator("bfa_rig.part_edit", icon='GREASEPENCIL')
-        col.operator("bfa_rig.part_save_library", icon='EXPORT')
-        wm = context.window_manager
-        try:
-            prefs = context.preferences.addons[__package__].preferences
-            lay.prop(prefs, "library_folder", text="Asset library")
-        except Exception:
-            lay.prop(wm, "bfa_rig_library_folder", text="Asset library")
-
-
-class _ToolShelfPart(bpy.types.Panel):
-    """the Bforartists tool shelf (the toolbar tabs): a tab "Rig" with the armature asset operators"""
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'TOOLS'
-    bl_category = "Rig"
-    bl_label = "Asset"
-
-    @classmethod
-    def poll(cls, context):
-        return bool(getattr(context.space_data, "show_toolshelf_tabs", False))
-
-    def draw(self, context):
-        col = self.layout.column(align=True)
-        from . import wizard
-        if wizard.active():
-            wizard.draw_shelf(col, context)
-        elif P.active():
-            if not PE.get("readonly"):
-                col.operator("bfa_rig.part_mark", text="Save", icon='ASSET_MANAGER')          # short labels: the tool shelf cuts longer ones off at its default width (the tooltips say it in full)
-                col.operator("bfa_rig.part_test", text="Test", icon='PLAY')
-                col.operator("bfa_rig.part_done", text="Done", icon='CHECKMARK')
-            else:
-                col.operator("bfa_rig.part_duplicate", text="Copy", icon='DUPLICATE')
-            col.operator("bfa_rig.part_cancel", text="Cancel", icon='X')
-        else:
-            col.operator("bfa_rig.part_make", text="Wizard", icon='BONE_DATA')
-            col.operator("bfa_rig.part_edit", text="Edit", icon='GREASEPENCIL')
-
-
-class VIEW3D_PT_bfa_rig_part_tool_object(_ToolShelfPart):
-    bl_context = "objectmode"
-    bl_idname = "VIEW3D_PT_bfa_rig_part_tool_object"
-
-
-class VIEW3D_PT_bfa_rig_part_tool_pose(_ToolShelfPart):
-    bl_context = "posemode"
-    bl_idname = "VIEW3D_PT_bfa_rig_part_tool_pose"
-
-
-class VIEW3D_PT_bfa_rig_part_tool_edit(_ToolShelfPart):
-    bl_context = "armature_edit"
-    bl_idname = "VIEW3D_PT_bfa_rig_part_tool_edit"
-
-
 def asset_context_menu(layout, context, asset):
     """entries of the part shelf's context menu (shelf.py calls this)"""
     o = layout.operator("bfa_rig.part_edit", text="Edit Armature Asset", icon='GREASEPENCIL')
@@ -730,10 +610,9 @@ class BFA_RIG_AP_prefs(bpy.types.AddonPreferences):
         self.layout.prop(self, "library_folder")
 
 
-classes = (BFA_RIG_AP_prefs, BFA_RIG_PT_part_options, BFA_RIG_MT_part_names, BFA_RIG_OT_part_make, BFA_RIG_OT_part_edit, BFA_RIG_OT_part_duplicate, BFA_RIG_OT_part_done, BFA_RIG_OT_part_cancel,
+classes = (BFA_RIG_AP_prefs, BFA_RIG_MT_part_names, BFA_RIG_OT_part_make, BFA_RIG_OT_part_edit, BFA_RIG_OT_part_duplicate, BFA_RIG_OT_part_done, BFA_RIG_OT_part_cancel,
            BFA_RIG_OT_part_mark, BFA_RIG_OT_part_test, BFA_RIG_OT_part_pick, BFA_RIG_OT_part_select, BFA_RIG_OT_part_move, BFA_RIG_OT_part_remove, BFA_RIG_OT_part_plug, BFA_RIG_OT_part_socket_here, BFA_RIG_OT_part_set_name,
-           BFA_RIG_OT_part_undo, BFA_RIG_OT_part_redo, BFA_RIG_OT_part_save_library, VIEW3D_PT_bfa_rig_partedit, VIEW3D_PT_bfa_rig_part_tool_object, VIEW3D_PT_bfa_rig_part_tool_pose,
-           VIEW3D_PT_bfa_rig_part_tool_edit)
+           BFA_RIG_OT_part_undo, BFA_RIG_OT_part_redo, BFA_RIG_OT_part_save_library)
 
 
 @bpy.app.handlers.persistent
@@ -761,18 +640,6 @@ def register():
         except Exception as ex:
             print("BFA_RIG: could not register %s: %s" % (c.__name__, ex))
     P.register_saved_library()
-    wm = bpy.context.window_manager
-    kc = wm.keyconfigs.addon if wm is not None and wm.keyconfigs else None
-    if kc is not None:
-        km = kc.keymaps.new(name="3D View", space_type='VIEW_3D')
-        _keymaps.append((km, km.keymap_items.new("bfa_rig.part_pick", 'LEFTMOUSE', 'PRESS')))
-        _keymaps.append((km, km.keymap_items.new("bfa_rig.part_cancel", 'ESC', 'PRESS')))
-        _keymaps.append((km, km.keymap_items.new("bfa_rig.part_done", 'RET', 'PRESS')))
-        _keymaps.append((km, km.keymap_items.new("bfa_rig.part_remove", 'X', 'PRESS')))
-        _keymaps.append((km, km.keymap_items.new("bfa_rig.part_remove", 'DEL', 'PRESS')))
-        for kmap in (km, kc.keymaps.new(name="Screen", space_type='EMPTY')):
-            _keymaps.append((kmap, kmap.keymap_items.new("bfa_rig.part_undo", 'Z', 'PRESS', ctrl=True)))
-            _keymaps.append((kmap, kmap.keymap_items.new("bfa_rig.part_redo", 'Z', 'PRESS', ctrl=True, shift=True)))
 
 
 def unregister():
@@ -781,12 +648,6 @@ def unregister():
             h.remove(_alive_handler)
     if _load_handler in bpy.app.handlers.load_post:
         bpy.app.handlers.load_post.remove(_load_handler)
-    for km, kmi in _keymaps:
-        try:
-            km.keymap_items.remove(kmi)
-        except Exception:
-            pass
-    _keymaps.clear()
     for c in reversed(classes):
         try:
             bpy.utils.unregister_class(c)

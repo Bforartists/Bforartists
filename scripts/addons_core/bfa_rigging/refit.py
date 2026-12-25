@@ -923,11 +923,13 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
             cols[sc.name] = arm.collections.new(sc.name)
             cols[sc.name].is_visible = sc.is_visible
             copy_idprops(sc, cols[sc.name])
+            cols[sc.name][build_part.MADE] = 1          # BFA #7405: Remove may take it away again when it is empty
         for m in members:
             cols[sc.name].assign(arm.bones[m])
     if sock_made:
         if "Sockets" not in cols:
             cols["Sockets"] = arm.collections.new("Sockets")
+            cols["Sockets"][build_part.MADE] = 1
             cols["Sockets"].is_visible = False
         for sn, _s in sock_made:
             cols["Sockets"].assign(arm.bones[sn])

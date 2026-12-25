@@ -2,8 +2,8 @@
 """Opt-in attaching of the target objects to a built part (research prototype, #7288): rigid parenting to bones, envelopes, and the rules that decide
 the defaults. Nothing here runs by itself: the adjust header offers it, the build calls it with what the artist chose.
 
-Rules (the maintainer's, 11 December): Build makes bones and nothing else. Parenting and skinning are opt-in. A mesh that already carries weights or is
-skinned elsewhere is never touched unless the artist asks, and then only the new bones' groups are added. Pieces are parented, never merged.
+Rules (BFA #7405): a limb found on a mesh is bound by Build, unless the mesh already follows another armature or is shared or linked data; where no limb was found the artist
+decides with the Bind box. Parenting of pieces is the artist's choice. Only the new bones' groups are added to a mesh's weights and pieces are parented, never merged.
 
 Why bone parenting for pieces: a robot arm is many rigid shells. Parent to the nearest deform bone with the world matrix kept: the piece stays where it
 is and follows that bone rigidly. When a whole sub-tree of objects (an empty with its children) lies near one bone, only the top of the sub-tree is
@@ -27,13 +27,15 @@ def open_edge_fraction(me):
     return float((cnt != 2).sum()) / ne
 
 
-def skin_info(obj, depsgraph, finder_ok=True):
+def skin_info(obj, depsgraph, finder_ok=True, own=None):
     """What the skinning option says about one mesh object. -> dict(offered, default, warning, reasons):
     default on only for a simple mesh (one object, no weights, no armature modifier, a closed surface); offered but off, with a plain warning, when the mesh
     already has weights or an armature from elsewhere, or is not a closed surface (the automatic weights of a pile of plates are messy)."""
     reasons, warn = [], None
     # a rig of this kit that deforms the mesh is the round 4 case (a second part built into it): its modifier and its weights are the kit's own and no warning
-    kit_rigs = [m.object for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and "bfa_rig_version" in m.object.data]
+    # BFA #7405 - so is the armature being built into (own): a hand-made armature that skins the mesh already is no foreign one
+    # BFA #7405 - while an armature is being edited only that one: a character the kit rigged with ANOTHER armature got a second Armature modifier by default
+    kit_rigs = [m.object for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and (m.object == own if own is not None else "bfa_rig_version" in m.object.data)]
     kit_bones = set(b.name for r in kit_rigs for b in r.data.bones)
     arm_mods = [m.object.name for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and m.object not in kit_rigs]
     weighted = False
@@ -71,7 +73,10 @@ def skin_info(obj, depsgraph, finder_ok=True):
         warn = "the mesh data is shared by %d objects: their vertex groups would change too" % obj.data.users
     elif frac > 0.005:
         warn = "this mesh is not a closed skin: automatic weights would be messy"
-    return dict(offered=not linked, default=not reasons, warning=warn, reasons=reasons, open_edges=round(frac, 4), weighted=weighted, armature_modifiers=arm_mods, kit_rigs=[r.name for r in kit_rigs])
+    # BFA #7405 - a limb measured on the mesh is bound by default (else Build looked as if it failed): open edges only warn. Off only where binding would
+    # touch somebody else's work (another armature, shared or linked data) or where no limb was measured
+    off = bool(arm_mods) or linked or shared or not finder_ok
+    return dict(offered=not linked, default=not off, warning=warn, reasons=reasons, open_edges=round(frac, 4), weighted=weighted, foreign=bool(arm_mods or weighted), armature_modifiers=arm_mods, kit_rigs=[r.name for r in kit_rigs])
 
 
 # --------------------------------------------------------------------------------------------- bones
@@ -102,6 +107,80 @@ def piece_point(obj):
     return sum(pts, Vector()) / 8.0
 
 
+# --------------------------------------------------------------------------------------------- loose pieces of bigger objects
+def _loose_pieces(me):
+    parent = list(range(len(me.vertices)))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for e in me.edges:
+        a, b = find(e.vertices[0]), find(e.vertices[1])
+        if a != b:
+            parent[a] = b
+    out = {}
+    for i in range(len(parent)):
+        out.setdefault(find(i), []).append(i)
+    return list(out.values())
+
+
+def _nearer_to_others(rig, me, comp, pts, segs, theirs):
+    """BFA #7405: the piece has weights on other bones of this armature that lie nearer to it than the new ones: it stays theirs"""
+    has = {g.group for i in comp for g in me.vertices[i].groups if g.group in theirs and g.weight > 0.0}
+    if not has:
+        return False
+    M = rig.matrix_world
+    old = [(M @ theirs[k].head_local, M @ theirs[k].tail_local) for k in has]
+    return sum(min(_seg_dist(q, a, b) for a, b in old) for q in pts) < sum(min(_seg_dist(q, a, b) for _n, a, b in segs) for q in pts)
+
+
+def follow_pieces(rig, deform_names, objs):
+    """BFA #7405: a character of many pieces in a few big objects: an object that is not the limb's as a whole can still hold pieces of it (a sleeve in the body's mesh),
+    and those stayed behind when the limb was posed. A loose piece that lies along the new bones, and is no bigger than the limb, gets weights on the nearest of them
+    and the object an Armature modifier. -> (pieces, objects)"""
+    segs = deform_segments(rig, deform_names)
+    if not segs:
+        return 0, 0
+    length = sum((b - a).length for _n, a, b in segs)
+    pieces = touched = 0
+    for o in objs:
+        if o.parent == rig and o.parent_type == 'BONE' or o.data.users > 1 or o.data.library is not None:
+            continue
+        if any(m.type == 'ARMATURE' and m.object not in (None, rig) for m in o.modifiers):          # BFA #7405: skinned to another armature: somebody else's work
+            continue
+        theirs = {g.index: rig.data.bones[g.name] for g in o.vertex_groups if g.name in rig.data.bones and rig.data.bones[g.name].use_deform and g.name not in deform_names}
+        M, me = o.matrix_world, o.data
+        P = [M @ v.co for v in me.vertices]
+        mine = []
+        for comp in _loose_pieces(me):
+            pts = [P[i] for i in comp]
+            size = max((max(q[k] for q in pts) - min(q[k] for q in pts)) for k in range(3))
+            if size > length:
+                continue
+            near = sum(min(_seg_dist(q, a, b) for _n, a, b in segs) < 0.14 * length for q in pts)
+            if near > 0.7 * len(pts) and not _nearer_to_others(rig, me, comp, pts, segs, theirs):
+                mine.append(comp)
+        if not mine:
+            continue
+        groups = {}
+        for comp in mine:
+            for k in theirs:          # BFA #7405: one owner: a piece an earlier limb took followed both limbs by half
+                o.vertex_groups[k].remove(comp)
+            for i in comp:
+                n = min(segs, key=lambda s: _seg_dist(P[i], s[1], s[2]))[0]
+                groups.setdefault(n, []).append(i)
+        for n, idx in groups.items():
+            g = o.vertex_groups.get(n) or o.vertex_groups.new(name=n)
+            g.add(idx, 1.0, 'REPLACE')
+        if not any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers):
+            m = o.modifiers.new("Armature", 'ARMATURE')
+            m.object = rig
+        pieces, touched = pieces + len(mine), touched + 1
+    return pieces, touched
+
+
 # --------------------------------------------------------------------------------------------- rigid parenting
 def plan_units(assign, taken):
     """assign: {mesh object: bone name} for the taken meshes. -> [(object, bone)] the objects to parent: the top of every sub-tree whose taken meshes all go
@@ -123,7 +202,7 @@ def plan_units(assign, taken):
     roots = set()
     for m in taken:
         r = m
-        while r.parent is not None:
+        while r.parent is not None and r.parent.type != 'ARMATURE':          # BFA #7405: a mesh already under a rig: the rig is no piece (it was parented to itself)
             r = r.parent
         roots.add(r)
 

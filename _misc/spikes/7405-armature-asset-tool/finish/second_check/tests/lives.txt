@@ -1,0 +1,26 @@
+== rv1 vulkan pass 11 fail 0
+== rv2 vulkan pass 19 fail 0
+== rv3 vulkan pass 8 fail 0
+== rv4 vulkan pass 1 fail 0
+== rv5 vulkan pass 7 fail 0
+== hdr vulkan pass 14 fail 0
+== n vulkan pass 17 fail 0
+== hdr opengl pass 14 fail 0
+== n opengl pass 17 fail 0
+PATCHED
+== t opengl pass 26 fail 0
+== fl opengl pass 18 fail 0
+== r opengl pass 25 fail 0
+== j opengl pass 19 fail 0
+== n opengl pass 17 fail 0
+== hdr opengl pass 14 fail 0
+== rv1 opengl pass 11 fail 0
+== rv2 opengl pass 19 fail 0
+== rv3 opengl pass 8 fail 0
+== rv4 opengl pass 1 fail 0
+== rv5 opengl pass 7 fail 0
+== t vulkan pass 26 fail 0
+== fl vulkan pass 18 fail 0
+== r vulkan pass 25 fail 0
+== j vulkan pass 19 fail 0
+== n vulkan pass 17 fail 0
