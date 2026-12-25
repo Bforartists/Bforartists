@@ -2275,11 +2275,12 @@ static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
 
 /**
  * BFA - Auto picks Blocks (#7373): "if it fits, it fits". Shape Auto takes the Blocks rig only
- * when the Blocks gate accepts the mesh AND the rig has a `head` bone, which only a figure gets
- * (see the figure test of from_mesh_blocks_rig.cc). On the CC0 study set this rule accepted no
- * look-alike. Everything else is built as before and nothing is said, the user did not ask for
- * Blocks. Returns false and leaves `R` alone when Blocks is not taken; true with `R` unfinished
- * when the user stopped the run. Group Small Parts asks for separate pieces, no try then.
+ * when the Blocks gate accepts the mesh AND the blocks are clearly a figure (a head, and legs with
+ * arms or a second pair of legs, see from_mesh_blocks_rig.cc): a house, a tank or a clock on two
+ * feet is made of blocks too and keeps the rig it had. Everything else is built as before and
+ * nothing is said, the user did not ask for Blocks. Returns false and leaves `R` alone when Blocks
+ * is not taken; true with `R` unfinished when the user stopped the run. Group Small Parts asks for
+ * separate pieces, no try then.
  */
 static bool try_blocks_for_auto(const AnalysisInput &in,
                                 const RigOptions &opts,
@@ -2294,11 +2295,7 @@ static bool try_blocks_for_auto(const AnalysisInput &in,
   /* The try only listens for Esc, the progress bar belongs to the run that makes the rig. */
   auto esc_only = [&](const float /*f*/) { return !progress || progress(0.0f); };
   RigResult blocks = build_blocks_rig(in, opts, esc_only);
-  const bool has_head = std::any_of(
-      blocks.bones.begin(), blocks.bones.end(), [](const BoneSpec &b) {
-        return b.name == "head" || b.name.rfind("head.", 0) == 0;
-      });
-  if (blocks.finished && !has_head) {
+  if (blocks.finished && !blocks.clear_figure) {
     return false;
   }
   /* Only Separate Pieces gives such a pair its own bones cleanly. A plain rig from centre lines is

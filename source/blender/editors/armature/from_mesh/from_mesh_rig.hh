@@ -287,6 +287,9 @@ struct RigResult {
   /** BFA - Auto picks Blocks (#7373): Shape was Auto and the Blocks rig was taken (summary line).
    */
   bool blocks_by_auto = false;
+  /** BFA - Auto picks Blocks (#7373): the blocks are a figure beyond doubt, with a head and legs
+   * (#build_blocks_rig). */
+  bool clear_figure = false;
   /** BFA - why Blocks was not used (with #FallbackKind::NoBlocks). */
   BlocksRefusal blocks_refusal = BlocksRefusal::None;
   /** False when the progress callback stopped the run. */
