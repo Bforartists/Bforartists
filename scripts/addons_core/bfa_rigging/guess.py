@@ -373,13 +373,24 @@ def world_points(depsgraph, objs, cap=60000):
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 
-def group_guess(depsgraph, objs, variant, hit_point, max_radius=0.12):
+def group_guess(depsgraph, objs, variant, hit_point, max_radius=0.12, fused=None):
     """The limb measured on a fused proxy of the group (limb.find_limb on a voxel proxy of all the meshes joined in world space) -> Guess or None.
-    The joined copy is a temporary object, removed before returning."""
-    import bmesh
-    from . import tube as _t
+    The joined copy is a temporary object, removed before returning.
+    fused: a dict that keeps the measured copy per group for the length of a drag (BFA #7382: the limb depends on the point, the copy does not)."""
     if variant not in limb.FINDERS or limb.FINDERS[variant]["kind"] != "limb" or len(objs) < 2:
         return None
+    names = ("fused", tuple(sorted(o.name for o in objs)))
+    cache = fused.get(names) if fused is not None else None
+    if cache is None:
+        cache = _fused_cache(depsgraph, objs)
+        if fused is not None:
+            fused[names] = cache
+    return _find_in_fused(cache, objs, variant, hit_point, max_radius)
+
+
+def _fused_cache(depsgraph, objs):
+    """limb.LimbCache of a voxel proxy of all the meshes joined in world space"""
+    import bmesh
     scene = bpy.context.scene
     me = bpy.data.meshes.new("bfa_group_tmp")
     bm = bmesh.new()
@@ -395,36 +406,32 @@ def group_guess(depsgraph, objs, variant, hit_point, max_radius=0.12):
         bm.free()
     ob = bpy.data.objects.new("bfa_group_tmp", me)
     scene.collection.objects.link(ob)
-    result = None
     try:
         bpy.context.view_layer.update()
-        dg = bpy.context.evaluated_depsgraph_get()
-        cache = limb.LimbCache(dg, ob, proxy="always")
-        fs = limb.finder_spec(variant)
-        sf, sl = cache.seed_near(hit_point)
-        tried = []
-        ext = float((cache.co.max(axis=0) - cache.co.min(axis=0)).max())
-        for mr in (max_radius, 0.3, 0.6, 1.2):
-            t = limb.find_limb(cache, sf, sl, part=variant, max_radius=mr, fspec=fs)
-            tried.append((mr, t.get("ok"), t.get("reason")))
-            if t.get("ok"):
-                result = t
-                break
-        if result is not None:
-            pts = [Vector(p) for p in result["points"]]
-            rad = list(result["radii"])
-            result = dict(kind="group", text="guessed from the group of %d meshes (a fused copy measured)" % len(objs), confidence=0.6, joints=list(result["joints"]),
-                          points=pts, radii=rad, targets=list(objs), notes=dict(meshes=[o.name for o in objs], proxy=cache.proxy_info and dict(verts=cache.proxy_info["verts"], voxel=cache.proxy_info["voxel"]),
-                                                                           radius_limit=mr, tried=tried, extent=ext),
-                          hinted=result.get("hinted", False), length=result["length"], root_end=result.get("root_end", ""))
-        else:
-            result = dict(failed=True, tried=tried)
+        return limb.LimbCache(bpy.context.evaluated_depsgraph_get(), ob, proxy="always")
     finally:
         scene.collection.objects.unlink(ob)
         bpy.data.objects.remove(ob)
         bpy.data.meshes.remove(me)
         bpy.context.view_layer.update()
-    return None if result.get("failed") else result
+
+
+def _find_in_fused(cache, objs, variant, hit_point, max_radius):
+    """the limb under hit_point on the fused copy -> Guess or None"""
+    fs = limb.finder_spec(variant)
+    sf, sl = cache.seed_near(hit_point)
+    tried = []
+    ext = float((cache.co.max(axis=0) - cache.co.min(axis=0)).max())
+    for mr in (max_radius, 0.3, 0.6, 1.2):
+        t = limb.find_limb(cache, sf, sl, part=variant, max_radius=mr, fspec=fs)
+        tried.append((mr, t.get("ok"), t.get("reason")))
+        if t.get("ok"):
+            return dict(kind="group", text="guessed from the group of %d meshes (a fused copy measured)" % len(objs), confidence=0.6, joints=list(t["joints"]),
+                        points=[Vector(p) for p in t["points"]], radii=list(t["radii"]), targets=list(objs),
+                        notes=dict(meshes=[o.name for o in objs], proxy=cache.proxy_info and dict(verts=cache.proxy_info["verts"], voxel=cache.proxy_info["voxel"]),
+                                   radius_limit=mr, tried=tried, extent=ext),
+                        hinted=t.get("hinted", False), length=t["length"], root_end=t.get("root_end", ""))
+    return None
 
 
 # --------------------------------------------------------------------------------------------- the overall shape
@@ -520,7 +527,8 @@ def shape_guess(depsgraph, objs, variant, hit_point=None, flip=False):
     joints = [(n, tube.point_at(pts, arc, s), s) for n, s in plan]
     joints, hinted = limb.apply_bend_hint(joints, spec["elbows"], hint=Vector(fs["bend_hint"]))
     lo_b, hi_b = P.min(axis=0), P.max(axis=0)
-    notes = dict(middle_joint=elbow_note, axis=[round(float(x), 3) for x in ax], length=round(L, 3), root=why, bends=bends, objects=[o.name for o in objs], extent=[round(float(x), 3) for x in (hi_b - lo_b)])
+    spread = float(_s[1] / max(_s[0], 1e-9))          # BFA #7382: drop.py needs to know whether the target is long and thin at all
+    notes = dict(spread=round(spread, 3), middle_joint=elbow_note, axis=[round(float(x), 3) for x in ax], length=round(L, 3), root=why, bends=bends, objects=[o.name for o in objs], extent=[round(float(x), 3) for x in (hi_b - lo_b)])
     return dict(kind="shape", text="guessed from the shape: please check", confidence=0.4, joints=joints, points=pts, radii=[max(r, 0.004) for r in rad], targets=list(objs),
                 notes=notes, hinted=hinted, length=arc[-1], root_end="thicker end" if "thicker" in why else "drop point")
 

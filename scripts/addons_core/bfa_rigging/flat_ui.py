@@ -126,7 +126,7 @@ def state(depsgraph, scene, defn, variant, origin, direction, hits, sockets, all
     if n is None:
         # BFA #7394 - a cutout seen from the edge: no 3D guess either. Four flat pieces or more, a floor and a wall behind a 3D character are not a cutout character
         if flat.flat_parts(depsgraph, mesh_hits[0]["obj"]) and sum(1 for ob in scene.objects if ob.type == 'MESH' and ob.visible_get() and flat.flat_parts(depsgraph, ob)) >= 4:
-            return no("seen too much from the side: turn the view to the front of the character")
+            return no("this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does")
         return None
     F = flat.scene_of(depsgraph, scene, n)
     picks = F.pick_all(o, d)
@@ -347,7 +347,7 @@ def status_text(st, label):
 def limbs():
     """the limbs of the open flat session, in drop order (empty when there is none)"""
     from . import adjust as A
-    return [p for p in A.ADJ.get("parts", ()) if "model" in p] if A.ADJ.get("active") else []
+    return [p for p in A.pending_new() if p.get("model") is not None]
 
 
 def held():
@@ -377,81 +377,23 @@ def settle_pair(model):
     same[0]["side"], same[0]["label"] = other["side"], A.part_label(same[0]["variant"], other["side"])
 
 
-def _new_part(context, st, defn):
+def select(uid):
+    """make this limb the one under work: the clicks, F and the words in the hint are its own"""
     from . import adjust as A
-    model = st["flat"]
-    settle_pair(model)
-    part = A.part_from_state(st, defn)
-    used = {p["label"] for p in limbs()}
-    base, k = part["label"], 2
-    while part["label"] in used:
-        part["label"] = "%s %d" % (base, k)
-        k += 1
-    part["model"] = model
-    model["rev"] = next(_serial)
-    return part
+    A.select(uid)
 
 
-def select(k):
-    """make limb k the one under work: the clicks, F and the words in the bar are its own"""
+def remove_limb():
+    """take the active limb (and its mirrored twin) out of the session; its pieces are free again. Ctrl+Z brings it back"""
     from . import adjust as A
-    s = A.ADJ
-    s["sel"] = k
-    part = s["parts"][k]
-    s["flat_model"] = part["model"]
-    s["title"] = "Adjust: %s" % part["label"]
-    A._redraw()
-
-
-def _anchors_changed():
-    from . import adjust as A
-    A.ADJ["flat"] = A.flat_anchors()
-    A.ADJ["hot"] = None
-    A.ADJ.pop("drag", None)
-    A.ADJ["links"] = []          # flat limbs share no handle: two limbs that start near each other stay two
-
-
-def begin(context, st, defn):
-    from . import adjust as A
-    if A.active() and A.ADJ.get("kind") == "drop" and A.ADJ.get("flat_model") is not None:          # a further drop: one more limb
-        A.push_history()
-        part = _new_part(context, st, defn)
-        A.ADJ["parts"].append(part)
-        _anchors_changed()
-        select(len(A.ADJ["parts"]) - 1)
-        A.ADJ["ask_parent"] = False
-        print("BFA_RIG flat limb added: %s (%d limbs)" % (part["label"], len(A.ADJ["parts"])))
-        return part
-    model = st["flat"]
-    part = A.part_from_state(st, defn)
-    part["model"] = model
-    A._start(context, "drop", [part], "Adjust: %s" % part["label"], st["guess"]["text"], [], False,
-             dict(offered=False, default=False, warning=None, reasons=["flat target"]))
-    A.ADJ["flat_model"], A.ADJ["sel"] = model, 0
-    A.ADJ["guess_kind"] = "flat"
-    context.window_manager.bfa_rig_adj_parent = True
-    A.ADJ["ask_parent"] = False
-    A.ADJ["obj_name"] = None
-    model["rev"] = next(_serial)
-    A._redraw()
-    return part
-
-
-def remove_limb(k=None):
-    """take one limb (default: the active one) out of the session; its pieces are free again. Ctrl+Z brings it back"""
-    from . import adjust as A
-    k = A.ADJ["sel"] if k is None else k
-    A.push_history()
-    part = A.ADJ["parts"].pop(k)
-    _anchors_changed()
-    select(min(k, len(A.ADJ["parts"]) - 1))
-    A.ADJ["ask_parent"] = False
-    return part["label"]
+    return A.remove_new(A.ADJ["sel"])
 
 
 def model():
+    """the active limb's model, None when the active asset is not a flat one waiting for Build"""
     from . import adjust as A
-    return A.ADJ.get("flat_model") if A.ADJ.get("active") else None
+    p = A.current()
+    return p.get("model") if p is not None and p["kind"] == "new" else None
 
 
 def pending(part=None):
@@ -460,21 +402,24 @@ def pending(part=None):
     if part is None:
         if model() is None:
             return []
-        part = A.ADJ["parts"][A.ADJ["sel"]]
+        part = A.current()
     m = part["model"]
     return [k for k in m["ask"] if m["names"][k] not in part["moved"]]
 
 
-def update_part(k=None):
+def update_part(uid=None):
     """the handles follow the model (a handle the artist dragged stays)"""
     from . import adjust as A
-    part = A.ADJ["parts"][A.ADJ["sel"] if k is None else k]
+    part = A.current() if uid is None else A.part(uid)
     m = part["model"]
     for name, p in zip(m["names"], world_joints(m)):
         if name not in part["moved"]:
             part["pos"][name] = p
             part["pos0"][name] = p.copy()
     A.sync_part(part)
+    from . import mirror
+    for name in part["moved"]:          # BFA #7405: a placed joint is placed on the other side too
+        mirror.follow(part, name)
     m["rev"] = next(_serial)
     A.ADJ["ask_parent"] = False
     A._redraw()
@@ -491,12 +436,14 @@ def _set_piece(m, pid, inside):
         flat_chain.toggle(m, pid)
 
 
-def click(context, origin, direction, shift=False):
-    """a click in the viewport while adjusting. -> a short message, or None when nothing drawn was hit (the click is not ours).
-    A click on a piece of another limb makes that limb the active one (and answers its question when it has one); Shift+click there moves the piece to the active limb."""
+def _hit(origin, direction, shift):
+    """what a click along the ray lands on, for the active limb -> None, or (limbs, index of the active one, piece, point, index of the limb that holds the piece or None,
+    True when the click answers the active limb's question, True when the piece is another limb's)"""
     from . import adjust as A
-    sel = A.ADJ["sel"]
-    parts = A.ADJ["parts"]
+    parts = limbs()
+    sel = next((k for k, p in enumerate(parts) if p["uid"] == A.ADJ["sel"]), None)
+    if sel is None:
+        return None
     m = parts[sel]["model"]
     F = m["F"]
     picks = F.pick_all(origin, direction)
@@ -504,37 +451,43 @@ def click(context, origin, direction, shift=False):
         return None
     _t, piece, hit = picks[0]
     owner = next((k for k, p in enumerate(parts) if piece.id in p["model"]["chosen"]), None)
-    other = owner is not None and owner != sel and piece.id not in m["chosen"]
     q = F.q_of(hit)
     # BFA #7394 - the answer to "click where ...": on the limb, also where the body lies over it (a hidden joint is asked too)
     answer = bool(pending()) and not shift and (piece.id in m["chosen"] or (flat_chain.is_body(F, piece) and any(F.at(F.by_id[i], q) for i in m["chosen"] if i in F.by_id)))
+    other = not answer and owner is not None and owner != sel and piece.id not in m["chosen"]
+    return parts, sel, piece, hit, owner, answer, other
+
+
+def other_limb(origin, direction, shift=False):
+    """BFA #7405: the uid of the waiting limb whose piece lies under the ray when a click there is not the active limb's: a single click then does nothing"""
+    found = _hit(origin, direction, shift)
+    if found is None or not found[6]:
+        return None
+    return found[0][found[4]]["uid"]
+
+
+def click(context, origin, direction, shift=False):
+    """a click in the viewport while adjusting. -> a short message, or None when nothing of the active limb was hit (the click is not ours).
+    BFA #7405: a single click works on the active limb only; a piece of another limb is left alone (a double click switches limbs, editor.py)."""
+    from . import adjust as A
+    found = _hit(origin, direction, shift)
+    if found is None or found[6]:
+        return None
+    parts, sel, piece, hit, owner, answer, _other = found
+    m = parts[sel]["model"]
+    F = m["F"]
+    q = F.q_of(hit)
     if answer:
         A.push_history()
         flat_chain.click_joint(m, pending()[0], q)
         update_part()
         print("BFA_RIG flat click: joint placed on %s" % piece.id)
         return "joint placed"
-    if other and not shift and not pending(parts[owner]):
-        select(owner)
-        print("BFA_RIG flat click: %s is the active limb" % parts[owner]["label"])
-        return "%s is the active limb" % parts[owner]["label"]
     A.push_history()
-    if other and not shift:          # the click answers the question of the limb that holds the piece
-        select(owner)
-        sel, m = owner, parts[owner]["model"]
     want = pending()
     if want and piece.id in m["chosen"] and not shift:
         flat_chain.click_joint(m, want[0], m["F"].q_of(hit))
         msg = "joint placed on %s" % piece.id
-    elif other and shift:
-        there = parts[owner]["model"]
-        if there.get("spine") and piece.id == there["torso"]:
-            msg = "the torso stays with the spine"
-        else:
-            _set_piece(there, piece.id, False)
-            _set_piece(m, piece.id, True)
-            update_part(owner)
-            msg = "%s moved from %s to %s" % (piece.id, parts[owner]["label"], parts[sel]["label"])
     elif m.get("spine") and piece.id in m.get("apart", ()):          # BFA #7394 - the head drawn apart comes and goes as a whole
         inside = piece.id not in m["chosen"]
         for i in m["apart"]:
@@ -566,24 +519,20 @@ def flip():
     m["flip"] = not m["flip"]
     m["clicked"] = {}
     flat_chain.recompute(m)
-    A.ADJ["parts"][A.ADJ["sel"]]["moved"] = set()
+    A.current()["moved"] = set()
     update_part()
 
 
 def snapshot():
-    """the limbs of the session and what the artist did to each (the handles are in adjust.snapshot)"""
-    from . import adjust as A
-    if model() is None:
-        return None
-    return dict(parts=list(A.ADJ["parts"]), sel=A.ADJ["sel"], states=[flat_chain.copy_of(p["model"]) for p in A.ADJ["parts"]])
+    """what the artist did to the pieces of each limb (the handles are in adjust.snapshot)"""
+    return {p["uid"]: flat_chain.copy_of(p["model"]) for p in limbs()}
 
 
 def restore(snap):
-    from . import adjust as A
-    if model() is None or snap is None:
-        return
-    A.ADJ["parts"] = list(snap["parts"])
-    for p, state_ in zip(A.ADJ["parts"], snap["states"]):
+    for p in limbs():
+        state_ = (snap or {}).get(p["uid"])
+        if state_ is None:
+            continue
         m = p["model"]
         if m.get("spine"):
             m["chosen"] = list(state_["chosen"])
@@ -591,17 +540,14 @@ def restore(snap):
         else:
             flat_chain.set_from(m, state_)
         m["rev"] = next(_serial)
-    _anchors_changed()
-    select(snap["sel"])
 
 
 def parent_questions():
     """asked once for all limbs: the answer (Replace or Keep) is one choice for the whole Build"""
-    from . import adjust as A
-    if model() is None or not bpy.context.window_manager.bfa_rig_adj_parent:
-        return []
     out = []
-    for p in A.ADJ["parts"]:
+    for p in limbs():
+        if not p.get("parent"):
+            continue
         m = p["model"]
         rig = (p["state"].get("attach") or {}).get("rig") or m.get("rig")
         out += [q for q in flat_attach.questions(m, rig) if q not in out]
@@ -611,12 +557,9 @@ def parent_questions():
 def blocked_limb():
     """(index, why) of the first limb Build has to wait for, else None"""
     from . import adjust as A
-    if model() is None:
-        return None
-    many = len(A.ADJ["parts"]) > 1
-    order = sorted(range(len(A.ADJ["parts"])), key=lambda k: k != A.ADJ["sel"])          # the active limb's question first
-    for k in order:
-        p = A.ADJ["parts"][k]
+    parts = limbs()
+    many = len(parts) > 1
+    for p in sorted(parts, key=lambda p: p["uid"] != A.ADJ.get("sel")):          # the active limb's question first
         m = p["model"]
         why = None
         if not m["chosen"]:
@@ -625,9 +568,13 @@ def blocked_limb():
             want = pending(p)
             if want:
                 q = flat_chain.question(m, want[0])
-                why = ("Only one piece here: " + q) if len(m["chosen"]) == 1 else q[0].upper() + q[1:]
+                if len(m["chosen"]) == 1:          # BFA #7405: a click on the ring keeps the joint where it was read; say so
+                    thing = m["names"][want[0]].replace("_", " ")
+                    why = "Click the ring to keep the %s, or %s" % (thing, q)
+                else:
+                    why = "%s (or click the ring to keep it)" % (q[0].upper() + q[1:])
         if why:
-            return k, ("%s: %s" % (p["label"], why)) if many else why
+            return p["uid"], ("%s: %s" % (p["label"], why)) if many else why
     return None
 
 
@@ -683,7 +630,8 @@ def fills(m, colours=None, alpha=None, dim=True):
 def session_fills():
     """the fills of every limb of the session: the active one strong, the others in their own colours, weaker; the rest of the character dim"""
     from . import adjust as A
-    parts, sel = A.ADJ["parts"], A.ADJ["sel"]
+    parts = limbs()
+    sel = next((k for k, p in enumerate(parts) if p["uid"] == A.ADJ.get("sel")), 0)
     key = (sel, tuple((id(p["model"]), p["model"].get("rev", 0)) for p in parts))
     if _batches.get("fills_key") == key:
         return _batches["fills"]
@@ -745,8 +693,7 @@ def draw_state(st):
 
 def draw_adjust():
     from . import entry
-    m = model()
-    if m is not None and entry.disp("highlight"):
+    if limbs() and entry.disp("highlight"):
         draw_fills(session_fills())
 
 

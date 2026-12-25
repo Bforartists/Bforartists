@@ -203,7 +203,9 @@ def flat_parts(dg, obj):
     dim = np.ptp(box, axis=0) * np.abs(np.array(obj.matrix_world.to_scale()))
     if not (len(obj.data.vertices) > BIG_VERTS and dim.min() > 0.02 * dim.max()):
         P, tri, uv = mesh_data(dg, obj)
-        if len(P) >= 3 and len(tri):
+        # BFA #7382: the evaluated mesh counts too. A Multires body of 10 000 vertices has 677 000 of them, and naming its loose parts took 17 seconds, at the start of every drag
+        solid = len(P) > BIG_VERTS and dim.min() > 0.02 * dim.max()
+        if len(P) >= 3 and len(tri) and not solid:
             lab = loose_labels(len(P), tri)
             roots = np.unique(lab[tri[:, 0]])
             if len(roots) <= PARTS_MAX:

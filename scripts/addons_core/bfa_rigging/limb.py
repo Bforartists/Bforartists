@@ -33,6 +33,7 @@ MAX_PATCH_FRACTION = 0.7   # a patch of more than this share of the mesh is the 
 EPS_FRAC = 2e-4            # inward ray starts this x the mesh bounding-box diagonal under the surface
 BEND_HINT = (0.0, 1.0, 0.0)   # the elbow points to the character's back; test files all face -Y (stated in FINDINGS)
 BEND_OFFSET = 0.025        # of the limb length: how far the hinted elbow sits off the shoulder-wrist line
+KEEPS_VERTEX_ORDER = {'SUBSURF', 'MULTIRES', 'ARMATURE'}          # BFA #7382: the data's vertices come first in the evaluated mesh, in their order
 ROOT_MODE = "first_bin"    # where the root joint goes: "ring" (centroid of the junction ring), "axis_ring" (that centroid projected on the axis), "first_bin" (the first medial bin, set back half a bin)
 STRAIGHT_DEG = 15.0        # below this turning angle at the elbow the limb counts as straight: the hint decides the plane
 
@@ -85,6 +86,10 @@ class LimbCache:
             real_bvh = BVHTree.FromObject(obj, depsgraph)
             pr = P.build(depsgraph, obj, real_bvh=real_bvh)
             co, tri = pr["co"], pr["tris"]
+            if not len(co) or not len(tri):
+                # BFA #7382: the voxel remesh of a thin open sheet (a wing, a cape) can leave nothing; measure the mesh itself then
+                self.__init__(depsgraph, obj, proxy="never")
+                return
             nt = len(tri)
             tp = np.arange(nt, dtype=np.int32)                 # every proxy triangle is its own "polygon": a face index from nearest_face
             nrm = _vertex_normals(co, tri)
@@ -119,7 +124,8 @@ class LimbCache:
         self._nn = None
         ext = float((self.co.max(axis=0) - self.co.min(axis=0)).max()) * self.scale
         # the finder's limits are metres of a 1.8 m human; a body scaled 1.3 or 0.5 gets them scaled (a dead zone of 15 % keeps ordinary bodies as they were)
-        self.size_scale = 1.0 if 0.85 <= ext / 1.8 <= 1.15 else min(4.0, max(0.25, ext / 1.8))
+        # BFA #7405: no tighter bound than 2 % to 50 times a human: the old one (a quarter to four times) left a body scaled 0.1 or 10 without any limb
+        self.size_scale = 1.0 if 0.85 <= ext / 1.8 <= 1.15 else min(50.0, max(0.02, ext / 1.8))
         self.xmid = float(np.median(self.co[:, 0]))          # the body's midline x (local): legs stay on their side of it
         if self.is_proxy:
             self.precompute()
@@ -140,14 +146,22 @@ class LimbCache:
         return int(idx), self.M @ Vector(loc)
 
     def real_to_proxy(self, depsgraph):
-        """for every REAL mesh vertex the index of the nearest proxy vertex (int array), cached. Used to bind a dense or messy mesh from
-        the proxy: weights and the patch are read at that vertex. Without a proxy it is the identity."""
-        if not self.is_proxy:
-            return np.arange(self.real_nv)
-        if self._nn is not None:
+        """for every vertex of the mesh DATA (the one the weights are written to) the index of the nearest vertex of this cache (the proxy's, or the
+        evaluated mesh's), int array, cached."""
+        # BFA #7382: this counted the vertices of the EVALUATED mesh. With a Subdivision Surface or Multires modifier there are far more of those (10582
+        # in the data, 677442 evaluated on the body the drop failed on), and every mask made from them was the wrong length for the vertex groups.
+        n_data = len(self.obj.data.vertices)
+        if self._nn is not None and len(self._nn) == n_data:
+            return self._nn
+        if not self.is_proxy and self.real_nv == n_data:
+            self._nn = np.arange(n_data)
+            return self._nn
+        t0 = time.perf_counter()
+        ordered = self.real_nv > n_data and all(m.type in KEEPS_VERTEX_ORDER for m in self.obj.modifiers if m.show_viewport)
+        if not self.is_proxy and ordered:          # this cache IS the evaluated mesh, and its first vertices are the data's
+            self._nn = np.arange(n_data)
             return self._nn
         from mathutils.kdtree import KDTree
-        t0 = time.perf_counter()
         kd = KDTree(self.nv)
         for i, p in enumerate(self.co.tolist()):
             kd.insert(p, i)
@@ -160,15 +174,24 @@ class LimbCache:
             me.vertices.foreach_get("co", c)
         finally:
             ev.to_mesh_clear()
-        cl = c.reshape(n, 3).tolist()
+        if n == n_data:
+            cl = c.reshape(n, 3).tolist()          # the same vertices, moved (a pose, a shape key): where they are now
+        elif ordered:
+            cl = c.reshape(n, 3)[:n_data].tolist()
+        else:                                      # vertices added or removed in no known order: where the data's vertices are
+            c = np.empty(n_data * 3, np.float32)
+            self.obj.data.vertices.foreach_get("co", c)
+            cl = c.reshape(n_data, 3).tolist()
         find = kd.find
-        self._nn = np.fromiter((find(q)[1] for q in cl), dtype=np.int64, count=n)
+        self._nn = np.fromiter((find(q)[1] for q in cl), dtype=np.int64, count=n_data)
         self.nn_ms = (time.perf_counter() - t0) * 1000.0
         return self._nn
 
     def real_region(self, depsgraph, acc):
-        """bool mask over the REAL mesh vertices: True where the nearest proxy vertex belongs to the patch `acc`. Without a proxy `acc` is already per real vertex."""
-        return acc if not self.is_proxy else acc[self.real_to_proxy(depsgraph)]
+        """bool mask over the vertices of the mesh data: True where the matching vertex of this cache belongs to the patch `acc`."""
+        if not self.is_proxy and len(acc) == len(self.obj.data.vertices):
+            return acc
+        return acc[self.real_to_proxy(depsgraph)]          # BFA #7382: also without a proxy, when modifiers change the vertex count
 
     def reset(self):
         """forget every thickness (tests use it to time a cold search)"""
@@ -292,7 +315,7 @@ def grow(cache, seed_verts, limit, jump=JUMP, step_limit=STEP_LIMIT, max_visit=M
     zl = cache.co[:, 2].tolist() if zmax is not None else None
     xl = cache.co[:, 0].tolist() if xlim is not None else None          # a limb grown from a side socket stays on its side of the midline
     xc_, xs_ = (xlim if xlim is not None else (0.0, 1.0))
-    XMARGIN = 0.02 / cache.scale           # the touching inner thighs overlap the midline by a little
+    XMARGIN = 0.02 * cache.size_scale / cache.scale           # the touching inner thighs overlap the midline by a little
     state = bytearray(nv)                  # 0 unseen, 1 queued, 2 accepted, 3 rejected (jump), 4 rejected (open or above the limit)
     if pre is not None:
         for v in np.nonzero(pre)[0].tolist():
