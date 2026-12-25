@@ -3745,6 +3745,195 @@ class _defs_sequencer_select:
             draw_cursor=draw_cursor,
         )
 
+class _defs_anim_select:
+    @staticmethod
+    def _mode_row(layout, props):
+        row = layout.row()
+        row.use_property_split = False
+        row.prop(props, "mode", text="", expand=True, icon_only=True)
+
+    @staticmethod
+    def select():
+        @ToolDef.from_fn
+        def fn():
+            return dict(
+                idname="builtin.select",
+                label="Tweak",
+                icon="ops.generic.select",
+                widget=None,
+                keymap=(),
+            )
+        return fn
+
+    @staticmethod
+    def box(operator):
+        @ToolDef.from_fn
+        def fn():
+            def draw_settings(_context, layout, tool):
+                _defs_anim_select._mode_row(layout, tool.operator_properties(operator))
+            return dict(
+                idname="bultin.select_box",
+                label="Select Box",
+                icon="ops.generic.select_box",
+                widget=None,
+                keymap=(),
+                draw_settings=draw_settings,
+            )
+        return fn
+
+
+class _defs_graph_transform:
+    @ToolDef.from_fn
+    def translate():
+        return dict(
+            idname="builtin.move",
+            label="Move",
+            icon="ops.transform.translate",
+            widget="GRAPH_GGT_gizmo2d_translate",
+            operator="transform.translate",
+            keymap="Graph Editor Tool: Move",
+        )
+
+    @ToolDef.from_fn
+    def rotate():
+        return dict(
+            idname="builtin.rotate",
+            label="Rotate",
+            icon="ops.transform.rotate",
+            widget="GRAPH_GGT_gizmo2d_rotate",
+            operator="transform.rotate",
+            keymap="Graph Editor Tool: Rotate",
+        )
+
+    @ToolDef.from_fn
+    def scale():
+        return dict(
+            idname="builtin.scale",
+            label="Scale",
+            icon="ops.transform.resize",
+            widget="GRAPH_GGT_gizmo2d_resize",
+            operator="transform.resize",
+            keymap="Graph Editor Tool: Scale",
+        )
+
+    @ToolDef.from_fn
+    def transform():
+        return dict(
+            idname="builtin.transform",
+            label="Transform",
+            description="Supports any combination of grab, rotate, and scale at once",
+            icon="ops.transform.transform",
+            widget="GRAPH_GGT_gizmo2d",
+            # No keymap default action, only for gizmo!
+        )
+
+
+class _defs_action_select:
+    @staticmethod
+    def _mode_row(layout, props):
+        row = layout.row()
+        row.use_property_split = False
+        row.prop(props, "mode", text="", expand=True, icon_only=True)
+
+    @staticmethod
+    def select():
+        @ToolDef.from_fn
+        def fn():
+            return dict(
+                idname="builtin.select",
+                label="Tweak",
+                icon="ops.generic.select",
+                widget=None,
+                keymap=(),
+            )
+        return fn
+
+    @staticmethod
+    def box(operator):
+        @ToolDef.from_fn
+        def fn():
+            def draw_settings(_context, layout, tool):
+                _defs_action_select._mode_row(layout, tool.operator_properties(operator))
+            return dict(
+                idname="builtin.select_box",
+                label="Select Box",
+                icon="ops.generic.select_box",
+                widget=None,
+                keymap="Dopesheet Editor Tool: Select Box",
+                draw_settings=draw_settings,
+            )
+        return fn
+
+
+class _defs_action_transform:
+    @ToolDef.from_fn
+    def translate():
+        return dict(
+            idname="builtin.move",
+            label="Move",
+            icon="ops.transform.translate",
+            widget="ACTION_GGT_gizmo2d_translate",
+            operator="transform.translate",
+            keymap="Dope Sheet Tool: Move",
+        )
+
+    @ToolDef.from_fn
+    def scale():
+        return dict(
+            idname="builtin.scale",
+            label="Scale",
+            icon="ops.transform.resize",
+            widget="ACTION_GGT_gizmo2d_resize",
+            operator="transform.resize",
+            keymap="Dope Sheet Tool: Scale",
+        )
+
+    @ToolDef.from_fn
+    def transform():
+        return dict(
+            idname="builtin.transform",
+            label="Transform",
+            description="Supports any combination of grab, rotate, and scale at once",
+            icon="ops.transform.transform",
+            widget="ACTION_GGT_gizmo2d",
+        )
+
+class _defs_nla_select:
+    @staticmethod
+    def _mode_row(layout, props):
+        row = layout.row()
+        row.use_property_split = False
+        row.prop(props, "mode", text="", expand=True, icon_only=True)
+
+    @staticmethod
+    def select():
+        @ToolDef.from_fn
+        def fn():
+            return dict(
+                idname="builtin.select",
+                label="Tweak",
+                icon="ops.generic.select",
+                widget=None,
+                keymap=(),
+            )
+        return fn
+
+    @staticmethod
+    def box(operator):
+        @ToolDef.from_fn
+        def fn():
+            def draw_settings(_context, layout, tool):
+                _defs_action_select._mode_row(layout, tool.operator_properties(operator))
+            return dict(
+                idname="builtin.select_box",
+                label="Select Box",
+                icon="ops.generic.select_box",
+                widget=None,
+                keymap=(),
+                draw_settings=draw_settings,
+            )
+        return fn
+
 
 
 class _defs_anim_select:

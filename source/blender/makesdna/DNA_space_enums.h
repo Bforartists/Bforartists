@@ -340,6 +340,8 @@ enum eGraphEdit_Flag : int {
   /* show markers region */
   SIPO_SHOW_MARKERS = (1 << 16),
   SIPO_NO_DRAW_EXTRAPOLATION = (1 << 17),
+  SIPO_GIZMO_HIDE = (1 << 19),
+  SIPO_GIZMO_NO_HANDLES = (1 << 20),
 };
 ENUM_OPERATORS(eGraphEdit_Flag)
 
@@ -388,6 +390,8 @@ enum eSpaceNla_Flag : short {
   SNLA_NOLOCALMARKERS = (1 << 7),
   /* show markers region */
   SNLA_SHOW_MARKERS = (1 << 8),
+  SNLA_SHOW_TOOLSHELF_TABS = (1 << 9), /* BFA - toolshelf tabs toggle flag */
+  SNLA_GIZMO_HIDE = (1 << 10),
 };
 ENUM_OPERATORS(eSpaceNla_Flag)
 
