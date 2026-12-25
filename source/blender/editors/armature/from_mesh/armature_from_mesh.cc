@@ -18,7 +18,8 @@
  *   was: modifier, the vertex groups the tool made (a list remembered on the mesh data, never the
  *   groups of the user), the parent of the mesh with its type, bone and inverse, the selection,
  * the armature object and data. What is written and restored is described at the blocks "Parents"
- *   and "Left-overs" and at #armature_from_mesh_remove_exec.
+ *   and "Left-overs" and at #remove_tool_rigs. Any other armature (hand-made, imported) is only
+ *   unbound from the objects and is kept, see the block "Unbind any armature".
  *
  * Rules the operator keeps (as the Python prototype, and the hardening round of #7373):
  * - Nothing in the scene changes before the analysis has finished; a failure cancels with a
@@ -4235,6 +4236,14 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
 /** \name Operator: Remove Armature from Mesh
  * \{ */
 
+/** BFA - review 20 (#7373): nothing of a linked file (or of an override of a linked mesh) can be
+ * given back, Remove said it was done and changed nothing. */
+static bool can_give_back(const Object *ob)
+{
+  return ID_IS_EDITABLE(&ob->id) &&
+         !(ob->type == OB_MESH && ID_IS_OVERRIDE_LIBRARY(&ob->id) && !ID_IS_EDITABLE(ob->data));
+}
+
 /**
  * The selected objects the tool can have touched (meshes, and followers of any type), the
  * followers of the selected meshes, and what uses or hangs on a selected armature.
@@ -4245,14 +4254,8 @@ static Vector<Object *> remove_targets(bContext *C)
   Vector<Object *> out;
   Vector<Object *> armatures;
   Set<const ID *> selected;
-  /* BFA - review 20 (#7373): nothing of a linked file (or of an override of a linked mesh) can be
-   * given back, Remove said it was done and changed nothing. */
-  auto editable = [](const Object *ob) {
-    return ID_IS_EDITABLE(&ob->id) &&
-           !(ob->type == OB_MESH && ID_IS_OVERRIDE_LIBRARY(&ob->id) && !ID_IS_EDITABLE(ob->data));
-  };
   auto take = [&](Object *ob) {
-    if (selected.contains(&ob->id) || !editable(ob)) {
+    if (selected.contains(&ob->id) || !can_give_back(ob)) {
       return;
     }
     selected.add(&ob->id);
@@ -4296,7 +4299,7 @@ static Vector<Object *> remove_targets(bContext *C)
   }
   for (Object &ob_ref : bmain->objects) {
     Object *ob = &ob_ref;
-    if (out.as_span().contains(ob) || !editable(ob)) {
+    if (out.as_span().contains(ob) || !can_give_back(ob)) {
       continue;
     }
     bool uses = false;
@@ -4320,18 +4323,272 @@ static Vector<Object *> remove_targets(bContext *C)
   return out;
 }
 
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Unbind any armature (BFA, #7373)
+ *
+ * Remove Armature also works on armatures the two tools did not make. Such an armature is not
+ * deleted: the objects lose the Armature modifiers that point to it, the vertex groups named like
+ * its bones (option) and the parent link to it. Geometry and world transforms are not changed.
+ *
+ * Invariant: whatever the tools made goes through #remove_tool_rigs exactly as before; the unbind
+ * only takes what that path does not handle. When a selection has both, a binding the user added
+ * to a generated armature stays ("your own modifiers stay").
+ * \{ */
+
+/** The armatures that deform \a ob: through a modifier, or through an armature deform parent. */
+static Vector<Object *> bound_armatures(const Object &ob)
+{
+  Vector<Object *> armatures;
+  for (const ModifierData &md : ob.modifiers) {
+    if (md.type != eModifierType_Armature) {
+      continue;
+    }
+    Object *armature = reinterpret_cast<const ArmatureModifierData *>(&md)->object;
+    if (armature != nullptr && armature->type == OB_ARMATURE && !armatures.contains(armature)) {
+      armatures.append(armature);
+    }
+  }
+  if (ob.parent != nullptr && ob.parent->type == OB_ARMATURE &&
+      (ob.partype & PARTYPE) == PARSKEL && !armatures.contains(ob.parent))
+  {
+    armatures.append(ob.parent);
+  }
+  return armatures;
+}
+
+/** Made by Armature from Mesh, or by Armature from Selection (its property name). */
+static bool is_tool_armature(const Object *armature)
+{
+  return is_rig_object(armature) ||
+         (armature->id.properties != nullptr &&
+          IDP_GetPropertyFromGroup(armature->id.properties, "bfa_sel_made") != nullptr);
+}
+
+/** Does Remove of the two tools have something to do on this object? */
+static bool tool_has_work(Main *bmain, const Object *ob)
+{
+  if (!can_give_back(ob)) {
+    return false;
+  }
+  return has_leftovers(bmain, ob) ||
+         (ed::armature::from_selection::has_marker(*ob) && !ID_IS_OVERRIDE_LIBRARY(&ob->id));
+}
+
+/** Linked and library override objects come back from their file at the next load. */
+static bool is_library_data(const Object &ob)
+{
+  const ID *data = static_cast<const ID *>(ob.data);
+  return !ID_IS_EDITABLE(&ob.id) || ID_IS_OVERRIDE_LIBRARY(&ob.id) ||
+         (data != nullptr && (!ID_IS_EDITABLE(data) || ID_IS_OVERRIDE_LIBRARY(data)));
+}
+
+struct Unbind {
+  Object *object;
+  Vector<Object *> armatures;
+};
+
+struct RemovePlan {
+  Vector<Unbind> unbind;
+  /* Objects that would be unbound but cannot be edited. */
+  Vector<Object *> refused;
+  /* False when the button of a modifier asks for an armature the tools did not make: then nothing
+   * of the tools is touched, also when the object has a generated armature too. */
+  bool tools = true;
+};
+
 /**
- * Available whenever a selected mesh (or a mesh of a selected rig) still carries something of the
- * tool: its rig, its modifier, its vertex groups or its properties. Not only while the rig lives:
- * a user who deleted the rig by hand needs Remove to clean the rest.
+ * Who is unbound from what. The modifier button states its object (context, and by name for the
+ * redo panel, which has no context) and its armature; without them it is the selection.
+ * Must run before anything changes.
+ */
+static RemovePlan remove_plan(bContext *C,
+                              const StringRefNull object_name,
+                              const StringRefNull armature_name,
+                              const Span<Object *> targets)
+{
+  Main *bmain = CTX_data_main(C);
+  RemovePlan plan;
+  auto take = [&](Object *ob, const Span<Object *> armatures) {
+    if (armatures.is_empty()) {
+      return;
+    }
+    if (is_library_data(*ob)) {
+      plan.refused.append(ob);
+    }
+    else {
+      plan.unbind.append({ob, Vector<Object *>(armatures)});
+    }
+  };
+
+  Object *button_object = ed::armature::from_selection::remove_context_object(C);
+  Object *named = button_object;
+  if (named == nullptr && !object_name.is_empty()) {
+    named = id_cast<Object *>(BKE_libblock_find_name(bmain, ID_OB, object_name.c_str()));
+  }
+  if (named != nullptr && !armature_name.is_empty()) {
+    for (Object *armature : bound_armatures(*named)) {
+      if (armature_name == StringRef(armature->id.name + 2)) {
+        if (!(is_tool_armature(armature) && tool_has_work(bmain, named))) {
+          plan.tools = false;
+          take(named, {armature});
+        }
+        return plan;
+      }
+    }
+    /* Not bound any more (Repeat Last after the button): the selection, as from the menu. */
+  }
+
+  Vector<Object *> objects;
+  if (button_object != nullptr) {
+    objects.append(button_object);
+  }
+  else {
+    CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
+      objects.append(ob);
+    }
+    CTX_DATA_END;
+  }
+  bool tools_at_work = ed::armature::from_selection::can_remove(C);
+  for (const Object *ob : targets) {
+    tools_at_work |= tool_has_work(bmain, ob);
+  }
+  for (Object *ob : objects) {
+    if (tool_has_work(bmain, ob)) {
+      continue;
+    }
+    Vector<Object *> armatures;
+    for (Object *armature : bound_armatures(*ob)) {
+      if (!(tools_at_work && is_tool_armature(armature))) {
+        armatures.append(armature);
+      }
+    }
+    take(ob, armatures);
+  }
+  return plan;
+}
+
+static bool has_bone(const Span<Object *> armatures, const char *name)
+{
+  for (const Object *armature : armatures) {
+    bArmature *arm = id_cast<bArmature *>(armature->data);
+    if (BKE_armature_find_bone_name(arm, name) != nullptr) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Take the armatures of \a jobs off their objects. The armatures themselves are not touched. */
+static void unbind_armatures(bContext *C,
+                             ReportList *reports,
+                             const Span<Unbind> jobs,
+                             const bool remove_groups)
+{
+  Main *bmain = CTX_data_main(C);
+  Scene *scene = CTX_data_scene(C);
+  /* Clearing the parent with Keep Transform reads the evaluated world matrices. */
+  CTX_data_ensure_evaluated_depsgraph(C);
+  for (const Unbind &job : jobs) {
+    Object *ob = job.object;
+    Vector<ModifierData *> mods;
+    for (ModifierData &md : ob->modifiers) {
+      if (md.type == eModifierType_Armature &&
+          job.armatures.contains(reinterpret_cast<ArmatureModifierData *>(&md)->object))
+      {
+        mods.append(&md);
+      }
+    }
+    for (ModifierData *md : mods) {
+      ed::object::modifier_remove(reports, bmain, scene, ob, md);
+    }
+    if (ob->parent != nullptr && job.armatures.contains(ob->parent)) {
+      ed::object::parent_clear(bmain, ob, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
+    }
+    DEG_id_tag_update(&ob->id, ID_RECALC_GEOMETRY | ID_RECALC_TRANSFORM);
+  }
+
+  /* Groups last: every binding that is left now is one that stays. */
+  for (const Unbind &job : jobs) {
+    Object *ob = job.object;
+    if (!remove_groups || !BKE_object_supports_vertex_groups(ob)) {
+      continue;
+    }
+    /* Groups live on the object data: another binding on this data (the same object, or one that
+     * shares the mesh) still needs the groups named like its bones. */
+    Vector<Object *> staying;
+    for (const Object &other : bmain->objects) {
+      if (other.data == ob->data) {
+        staying.extend(bound_armatures(other));
+      }
+    }
+    Vector<bDeformGroup *> groups;
+    int kept = 0;
+    for (bDeformGroup &dg : *BKE_object_defgroup_list_mutable(ob)) {
+      if (!has_bone(job.armatures, dg.name)) {
+        continue;
+      }
+      if (has_bone(staying, dg.name)) {
+        kept++;
+      }
+      else {
+        groups.append(&dg);
+      }
+    }
+    for (bDeformGroup *dg : groups) {
+      BKE_object_defgroup_remove(ob, dg);
+    }
+    if (kept > 0) {
+      BKE_reportf(
+          reports,
+          RPT_INFO,
+          RPT_("Vertex Groups: kept on %s - another armature still uses them (groups: %d)"),
+          ob->id.name + 2,
+          kept);
+    }
+    DEG_id_tag_update(static_cast<ID *>(ob->data), ID_RECALC_GEOMETRY);
+  }
+
+  BKE_reportf(reports,
+              RPT_INFO,
+              RPT_("Armature: kept - only the objects were unbound (objects: %d)"),
+              int(jobs.size()));
+  DEG_relations_tag_update(bmain);
+  WM_event_add_notifier(C, NC_OBJECT | ND_MODIFIER, nullptr);
+  WM_event_add_notifier(C, NC_OBJECT | ND_PARENT, nullptr);
+  WM_event_add_notifier(C, NC_OBJECT | ND_DRAW, nullptr);
+  WM_event_add_notifier(C, NC_GEOM | ND_VERTEX_GROUP, nullptr);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Remove Armature: poll, exec, redo panel
+ * \{ */
+
+/**
+ * Available when a selected mesh (or a mesh of a selected rig) still carries something of the
+ * tools: its rig, its modifier, its vertex groups or its properties (not only while the rig
+ * lives: a user who deleted the rig by hand needs Remove to clean the rest), and when a selected
+ * object is bound to any armature.
  */
 static bool remove_poll(bContext *C)
 {
   if (CTX_data_mode_enum(C) != CTX_MODE_OBJECT) {
     return false;
   }
+  /* The redo panel checks the poll in the state after the operator, where nothing is bound any
+   * more, and refuses to repeat when it fails: the Vertex Groups checkbox would do nothing. */
+  const wmOperator *last = WM_operator_last_redo(C);
+  if (last != nullptr && STREQ(last->type->idname, "OBJECT_OT_armature_from_mesh_remove") &&
+      RNA_boolean_get(last->ptr, "has_unbind"))
+  {
+    return true;
+  }
   Main *bmain = CTX_data_main(C);
-  for (Object *ob : remove_targets(C)) {
+  const Vector<Object *> targets = remove_targets(C);
+  for (Object *ob : targets) {
     if (has_leftovers(bmain, ob)) {
       return true;
     }
@@ -4340,17 +4597,23 @@ static bool remove_poll(bContext *C)
   if (ed::armature::from_selection::can_remove(C)) {
     return true;
   }
-  CTX_wm_operator_poll_msg_set(C, TIP_("No generated armature on the selected objects"));
+  const RemovePlan plan = remove_plan(C, "", "", targets);
+  if (!plan.unbind.is_empty() || !plan.refused.is_empty()) {
+    return true;
+  }
+  CTX_wm_operator_poll_msg_set(C, TIP_("No armature to remove from the selected objects"));
   return false;
 }
 
 /**
- * Remove: what is stored and restored (see the blocks "Parents" and "Left-overs"): the Armature
- * modifier, the vertex groups the tool made (the remembered list, never a group of the user), the
- * parent of the mesh with its type, bone and inverse, the selection (the meshes are selected and
- * the one that was active is active again), and the armature object when nothing uses it.
+ * Remove what the two tools made: what is stored and restored (see the blocks "Parents" and
+ * "Left-overs"): the Armature modifier, the vertex groups the tool made (the remembered list,
+ * never a group of the user), the parent of the mesh with its type, bone and inverse, the
+ * selection (the meshes are selected and the one that was active is active again), and the
+ * armature object when nothing uses it. Returns false when there was nothing to remove.
+ * \a targets come from #remove_targets, read before anything changes.
  */
-static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *op)
+static bool remove_tool_rigs(bContext *C, wmOperator *op, const Span<Object *> targets)
 {
   Main *bmain = CTX_data_main(C);
   Scene *scene = CTX_data_scene(C);
@@ -4361,7 +4624,6 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   Object *was_active = nullptr;
   /* BFA - one Remove for both tools (#7381): rigs of Armature from Selection first. The targets of
    * this tool are read before that, it selects the objects it gives back. */
-  const Vector<Object *> targets = remove_targets(C);
   const int restored = ed::armature::from_selection::remove_selected(C, op->reports);
   depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   /* Read before the first one is cleaned (see #restore_parent). */
@@ -4383,11 +4645,7 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
     }
   }
   if (cleaned.is_empty()) {
-    if (restored > 0) {
-      return OPERATOR_FINISHED;
-    }
-    BKE_report(op->reports, RPT_WARNING, RPT_("No generated armature on the selected objects"));
-    return OPERATOR_CANCELLED;
+    return restored > 0;
   }
   delete_unused_rigs(bmain, scene, op->reports, armatures_touched);
 
@@ -4408,7 +4666,47 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   DEG_id_tag_update(&scene->id, ID_RECALC_SELECT);
   WM_event_add_notifier(C, NC_OBJECT | ND_DRAW, nullptr);
   WM_event_add_notifier(C, NC_SCENE | ND_OB_ACTIVE, scene);
-  return OPERATOR_FINISHED;
+  return true;
+}
+
+static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *op)
+{
+  const std::string object_name = RNA_string_get(op->ptr, "object_name");
+  const std::string armature_name = RNA_string_get(op->ptr, "armature_name");
+  /* Both are read before the tool path, which changes the selection. */
+  const Vector<Object *> targets = remove_targets(C);
+  const RemovePlan plan = remove_plan(C, object_name, armature_name, targets);
+  RNA_boolean_set(op->ptr, "has_unbind", !plan.unbind.is_empty());
+
+  const bool removed = plan.tools && remove_tool_rigs(C, op, targets);
+  if (!plan.unbind.is_empty()) {
+    unbind_armatures(C, op->reports, plan.unbind, RNA_boolean_get(op->ptr, "vertex_groups"));
+  }
+  for (const Object *ob : plan.refused) {
+    BKE_reportf(op->reports,
+                RPT_WARNING,
+                RPT_("Remove Armature: skipped %s - linked or library override data, it cannot be "
+                     "edited"),
+                ob->id.name + 2);
+  }
+  if (removed || !plan.unbind.is_empty()) {
+    return OPERATOR_FINISHED;
+  }
+  if (plan.refused.is_empty()) {
+    BKE_report(op->reports, RPT_WARNING, RPT_("No armature to remove from the selected objects"));
+  }
+  return OPERATOR_CANCELLED;
+}
+
+/** The redo panel: the only option is about armatures the tools did not make. */
+static void armature_from_mesh_remove_ui(bContext * /*C*/, wmOperator *op)
+{
+  if (RNA_boolean_get(op->ptr, "has_unbind")) {
+    ui::Layout &layout = *op->layout;
+    layout.use_property_decorate_set(false);
+    layout.use_property_split_set(false);
+    layout.prop(op->ptr, "vertex_groups", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  }
 }
 
 /** \} */
@@ -4813,11 +5111,29 @@ void OBJECT_OT_armature_from_mesh_remove(wmOperatorType *ot)
   ot->description =
       "Delete the armature that Armature from Mesh or Armature from Selection made, with the "
       "vertex groups and Armature modifiers it added, and give the objects the parents they had "
-      "before. Your own vertex groups and modifiers stay";
+      "before. Your own vertex groups and modifiers stay. For any other armature, remove its "
+      "Armature modifier and vertex groups from the mesh and keep the armature";
 
   ot->exec = armature_from_mesh_remove_exec;
   ot->poll = remove_poll;
+  ot->ui = armature_from_mesh_remove_ui;
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+
+  rna::StructBuilder srna = ot->srna;
+  /* BFA - skip_save: on again at every new use, groups are not left behind by an old choice. */
+  srna.add_bool("vertex_groups")
+      .label("Vertex Groups")
+      .description(
+          "Also remove the vertex groups named like the bones, for an armature that the armature "
+          "tools did not make")
+      .default_value(true)
+      .skip_save();
+  /* What the modifier button was pressed on, kept for the redo panel. */
+  for (const char *name : {"object_name", "armature_name"}) {
+    srna.add_string(name).maxlength(MAX_ID_NAME - 2).hidden().skip_save();
+  }
+  /* For the redo panel and the poll of a redo. */
+  srna.add_bool("has_unbind").default_value(false).hidden().skip_save();
 }
 
 }  // namespace blender
