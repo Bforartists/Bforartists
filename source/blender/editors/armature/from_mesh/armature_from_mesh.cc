@@ -18,8 +18,8 @@
  *   was: modifier, the vertex groups the tool made (a list remembered on the mesh data, never the
  *   groups of the user), the parent of the mesh with its type, bone and inverse, the selection,
  * the armature object and data. What is written and restored is described at the blocks "Parents"
- *   and "Left-overs" and at #remove_tool_rigs. Any other armature (hand-made, imported) is only
- *   unbound from the objects and is kept, see the block "Unbind any armature".
+ *   and "Left-overs" and at #remove_tool_rigs. What the user attached to an armature
+ *   (hand-made, imported or generated) is only unbound, see the block "Unbind any armature".
  *
  * Rules the operator keeps (as the Python prototype, and the hardening round of #7373):
  * - Nothing in the scene changes before the analysis has finished; a failure cancels with a
@@ -4245,8 +4245,25 @@ static bool can_give_back(const Object *ob)
 }
 
 /**
+ * The user bound this object to a generated rig: it uses the rig, but a run left no marker on it
+ * (nor its list of groups on the mesh data). Remove called on it only unbinds it, the rig stays
+ * with the meshes it was made for. A mesh of the first version of the tool has no marker either:
+ * it is unbound too, its rig goes when the rig is selected.
+ */
+static bool bound_by_hand(Main *bmain, const Object *ob)
+{
+  if (rig_of(ob) == nullptr || has_run_marker(*ob)) {
+    return false;
+  }
+  Vector<std::string> list;
+  return !(ob->type == OB_MESH && read_group_list(*id_cast<const Mesh *>(ob->data), list) &&
+           !shares_data_with_live_rig(bmain, ob));
+}
+
+/**
  * The selected objects the tool can have touched (meshes, and followers of any type), the
- * followers of the selected meshes, and what uses or hangs on a selected armature.
+ * followers of the selected meshes, and what uses or hangs on a selected armature. A mesh the user
+ * bound to a rig is only among them when that rig goes for another reason.
  */
 static Vector<Object *> remove_targets(bContext *C)
 {
@@ -4262,7 +4279,7 @@ static Vector<Object *> remove_targets(bContext *C)
     if (ob->type == OB_ARMATURE) {
       armatures.append(ob);
     }
-    if (ob->type == OB_MESH || has_run_marker(*ob)) {
+    if ((ob->type == OB_MESH || has_run_marker(*ob)) && !bound_by_hand(bmain, ob)) {
       out.append(ob);
     }
   };
@@ -4328,24 +4345,37 @@ static Vector<Object *> remove_targets(bContext *C)
 /* -------------------------------------------------------------------- */
 /** \name Unbind any armature (BFA, #7373)
  *
- * Remove Armature also works on armatures the two tools did not make. Such an armature is not
- * deleted: the objects lose the Armature modifiers that point to it, the vertex groups named like
- * its bones (option) and the parent link to it. Geometry and world transforms are not changed.
+ * Remove Armature also works on what the two tools did not attach: an object the user bound or
+ * parented to any armature, hand-made or generated. The object goes back to before it was
+ * attached: it loses the Armature modifiers that point to the armature, the vertex groups named
+ * like its bones (option) and the parent link to it. The armature is not deleted. Geometry and
+ * world transforms are not changed.
  *
  * Invariant: whatever the tools made goes through #remove_tool_rigs exactly as before; the unbind
- * only takes what that path does not handle. When a selection has both, a binding the user added
- * to a generated armature stays ("your own modifiers stay").
+ * only takes what that path does not handle, and never keeps an armature that path deletes.
  * \{ */
+
+/**
+ * The object an armature modifier points to, null for every other modifier. Grease Pencil has an
+ * armature modifier type of its own: without it here its groups were taken while it stayed bound.
+ */
+static Object *modifier_armature(const ModifierData &md)
+{
+  if (md.type == eModifierType_Armature) {
+    return reinterpret_cast<const ArmatureModifierData *>(&md)->object;
+  }
+  if (md.type == eModifierType_GreasePencilArmature) {
+    return reinterpret_cast<const GreasePencilArmatureModifierData *>(&md)->object;
+  }
+  return nullptr;
+}
 
 /** The armatures that deform \a ob: through a modifier, or through an armature deform parent. */
 static Vector<Object *> bound_armatures(const Object &ob)
 {
   Vector<Object *> armatures;
   for (const ModifierData &md : ob.modifiers) {
-    if (md.type != eModifierType_Armature) {
-      continue;
-    }
-    Object *armature = reinterpret_cast<const ArmatureModifierData *>(&md)->object;
+    Object *armature = modifier_armature(md);
     if (armature != nullptr && armature->type == OB_ARMATURE && !armatures.contains(armature)) {
       armatures.append(armature);
     }
@@ -4358,22 +4388,37 @@ static Vector<Object *> bound_armatures(const Object &ob)
   return armatures;
 }
 
-/** Made by Armature from Mesh, or by Armature from Selection (its property name). */
-static bool is_tool_armature(const Object *armature)
+/**
+ * The armatures \a ob is attached to: those that deform it, and one it only hangs on (object or
+ * bone parent). An armature that hangs on another armature is not taken: it is selected together
+ * with its meshes, and would lose its place in the hierarchy of rigs.
+ */
+static Vector<Object *> attached_armatures(const Object &ob)
 {
-  return is_rig_object(armature) ||
-         (armature->id.properties != nullptr &&
-          IDP_GetPropertyFromGroup(armature->id.properties, "bfa_sel_made") != nullptr);
+  Vector<Object *> armatures = bound_armatures(ob);
+  if (ob.type != OB_ARMATURE && ob.parent != nullptr && ob.parent->type == OB_ARMATURE &&
+      !armatures.contains(ob.parent))
+  {
+    armatures.append(ob.parent);
+  }
+  return armatures;
 }
 
-/** Does Remove of the two tools have something to do on this object? */
-static bool tool_has_work(Main *bmain, const Object *ob)
+/** Armature from Selection attached \a ob, and Remove can give it back. */
+static bool selection_tool_has_work(const Object *ob)
 {
-  if (!can_give_back(ob)) {
-    return false;
+  return can_give_back(ob) && ed::armature::from_selection::has_marker(*ob) &&
+         !ID_IS_OVERRIDE_LIBRARY(&ob->id);
+}
+
+/** One of the two tools attached \a ob to \a armature, it was not the user. */
+static bool attached_by_tool(Main *bmain, const Object *ob, const Object *armature)
+{
+  if (is_rig_object(armature)) {
+    return can_give_back(ob) && !bound_by_hand(bmain, ob) && rig_to_remove_of(ob) == armature;
   }
-  return has_leftovers(bmain, ob) ||
-         (ed::armature::from_selection::has_marker(*ob) && !ID_IS_OVERRIDE_LIBRARY(&ob->id));
+  return selection_tool_has_work(ob) &&
+         ed::armature::from_selection::live_rig(*bmain, *ob) == armature;
 }
 
 /** Linked and library override objects come back from their file at the next load. */
@@ -4387,14 +4432,17 @@ static bool is_library_data(const Object &ob)
 struct Unbind {
   Object *object;
   Vector<Object *> armatures;
+  /* Those of them that deform the object. Only their bones count for the vertex groups: a group on
+   * an object that only hangs on an armature never belonged to it. */
+  Vector<Object *> deforming;
 };
 
 struct RemovePlan {
   Vector<Unbind> unbind;
   /* Objects that would be unbound but cannot be edited. */
   Vector<Object *> refused;
-  /* False when the button of a modifier asks for an armature the tools did not make: then nothing
-   * of the tools is touched, also when the object has a generated armature too. */
+  /* False when the button of a modifier asks for an armature the user attached: then nothing of
+   * the tools is touched, also when the object has a generated armature too. */
   bool tools = true;
 };
 
@@ -4418,19 +4466,26 @@ static RemovePlan remove_plan(bContext *C,
       plan.refused.append(ob);
     }
     else {
-      plan.unbind.append({ob, Vector<Object *>(armatures)});
+      Vector<Object *> deforming;
+      for (Object *armature : bound_armatures(*ob)) {
+        if (armatures.contains(armature)) {
+          deforming.append(armature);
+        }
+      }
+      plan.unbind.append({ob, Vector<Object *>(armatures), std::move(deforming)});
     }
   };
 
   Object *button_object = ed::armature::from_selection::remove_context_object(C);
   Object *named = button_object;
   if (named == nullptr && !object_name.is_empty()) {
-    named = id_cast<Object *>(BKE_libblock_find_name(bmain, ID_OB, object_name.c_str()));
+    /* Local only: nothing of a linked object was unbound, it can have the same name. */
+    named = id_cast<Object *>(BKE_libblock_find_name(bmain, ID_OB, object_name.c_str(), nullptr));
   }
   if (named != nullptr && !armature_name.is_empty()) {
     for (Object *armature : bound_armatures(*named)) {
       if (armature_name == StringRef(armature->id.name + 2)) {
-        if (!(is_tool_armature(armature) && tool_has_work(bmain, named))) {
+        if (!attached_by_tool(bmain, named, armature)) {
           plan.tools = false;
           take(named, {armature});
         }
@@ -4450,17 +4505,32 @@ static RemovePlan remove_plan(bContext *C,
     }
     CTX_DATA_END;
   }
-  bool tools_at_work = ed::armature::from_selection::can_remove(C);
+  /* The generated armatures the tool path deletes, or keeps for their other users. It deals with
+   * what hangs on them itself, and the pointers are not valid afterwards. */
+  Set<const Object *> handled;
   for (const Object *ob : targets) {
-    tools_at_work |= tool_has_work(bmain, ob);
+    if (const Object *armature = rig_to_remove_of(ob)) {
+      handled.add(armature);
+    }
+  }
+  for (const Object &ob : bmain->objects) {
+    if (!selection_tool_has_work(&ob)) {
+      continue;
+    }
+    Object *armature = ed::armature::from_selection::live_rig(*bmain, ob);
+    if (armature != nullptr &&
+        (objects.contains(const_cast<Object *>(&ob)) || objects.contains(armature)))
+    {
+      handled.add(armature);
+    }
   }
   for (Object *ob : objects) {
-    if (tool_has_work(bmain, ob)) {
+    if ((targets.contains(ob) && has_leftovers(bmain, ob)) || selection_tool_has_work(ob)) {
       continue;
     }
     Vector<Object *> armatures;
-    for (Object *armature : bound_armatures(*ob)) {
-      if (!(tools_at_work && is_tool_armature(armature))) {
+    for (Object *armature : attached_armatures(*ob)) {
+      if (!handled.contains(armature)) {
         armatures.append(armature);
       }
     }
@@ -4480,8 +4550,31 @@ static bool has_bone(const Span<Object *> armatures, const char *name)
   return false;
 }
 
-/** Take the armatures of \a jobs off their objects. The armatures themselves are not touched. */
-static void unbind_armatures(bContext *C,
+/**
+ * The world matrix of an object the dependency graph does not evaluate (disabled in viewports, in
+ * an excluded collection) is old, or identity after loading a file: with Keep Transform the object
+ * jumped to it. The modifier button reaches such objects, they can be active or pinned.
+ * Without constraints: they stay on the object and act again on the kept transform.
+ */
+static void ensure_world_matrix(Depsgraph *depsgraph, Scene *scene, Object *ob)
+{
+  if (DEG_get_evaluated(depsgraph, ob) != ob) {
+    return;
+  }
+  float4x4 world = local_matrix(*ob);
+  if (ob->parent != nullptr) {
+    ensure_world_matrix(depsgraph, scene, ob->parent);
+    world = BKE_object_calc_parent(depsgraph, scene, ob) * float4x4(ob->parentinv) * world;
+  }
+  copy_m4_m4(ob->runtime->object_to_world.ptr(), world.ptr());
+}
+
+/**
+ * Take the armatures of \a jobs off their objects. The armatures themselves are not touched.
+ * Returns whether there are vertex groups to remove, also when \a remove_groups is off: the redo
+ * panel shows the option only then.
+ */
+static bool unbind_armatures(bContext *C,
                              ReportList *reports,
                              const Span<Unbind> jobs,
                              const bool remove_groups)
@@ -4489,14 +4582,13 @@ static void unbind_armatures(bContext *C,
   Main *bmain = CTX_data_main(C);
   Scene *scene = CTX_data_scene(C);
   /* Clearing the parent with Keep Transform reads the evaluated world matrices. */
-  CTX_data_ensure_evaluated_depsgraph(C);
+  Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   for (const Unbind &job : jobs) {
     Object *ob = job.object;
     Vector<ModifierData *> mods;
     for (ModifierData &md : ob->modifiers) {
-      if (md.type == eModifierType_Armature &&
-          job.armatures.contains(reinterpret_cast<ArmatureModifierData *>(&md)->object))
-      {
+      Object *armature = modifier_armature(md);
+      if (armature != nullptr && job.armatures.contains(armature)) {
         mods.append(&md);
       }
     }
@@ -4504,15 +4596,17 @@ static void unbind_armatures(bContext *C,
       ed::object::modifier_remove(reports, bmain, scene, ob, md);
     }
     if (ob->parent != nullptr && job.armatures.contains(ob->parent)) {
+      ensure_world_matrix(depsgraph, scene, ob);
       ed::object::parent_clear(bmain, ob, ed::object::CLEAR_PARENT_KEEP_TRANSFORM);
     }
     DEG_id_tag_update(&ob->id, ID_RECALC_GEOMETRY | ID_RECALC_TRANSFORM);
   }
 
   /* Groups last: every binding that is left now is one that stays. */
+  bool has_groups = false;
   for (const Unbind &job : jobs) {
     Object *ob = job.object;
-    if (!remove_groups || !BKE_object_supports_vertex_groups(ob)) {
+    if (job.deforming.is_empty() || !BKE_object_supports_vertex_groups(ob)) {
       continue;
     }
     /* Groups live on the object data: another binding on this data (the same object, or one that
@@ -4526,7 +4620,7 @@ static void unbind_armatures(bContext *C,
     Vector<bDeformGroup *> groups;
     int kept = 0;
     for (bDeformGroup &dg : *BKE_object_defgroup_list_mutable(ob)) {
-      if (!has_bone(job.armatures, dg.name)) {
+      if (!has_bone(job.deforming, dg.name)) {
         continue;
       }
       if (has_bone(staying, dg.name)) {
@@ -4535,6 +4629,10 @@ static void unbind_armatures(bContext *C,
       else {
         groups.append(&dg);
       }
+    }
+    has_groups |= !groups.is_empty();
+    if (!remove_groups) {
+      continue;
     }
     for (bDeformGroup *dg : groups) {
       BKE_object_defgroup_remove(ob, dg);
@@ -4559,6 +4657,7 @@ static void unbind_armatures(bContext *C,
   WM_event_add_notifier(C, NC_OBJECT | ND_PARENT, nullptr);
   WM_event_add_notifier(C, NC_OBJECT | ND_DRAW, nullptr);
   WM_event_add_notifier(C, NC_GEOM | ND_VERTEX_GROUP, nullptr);
+  return has_groups;
 }
 
 /** \} */
@@ -4571,7 +4670,7 @@ static void unbind_armatures(bContext *C,
  * Available when a selected mesh (or a mesh of a selected rig) still carries something of the
  * tools: its rig, its modifier, its vertex groups or its properties (not only while the rig
  * lives: a user who deleted the rig by hand needs Remove to clean the rest), and when a selected
- * object is bound to any armature.
+ * object is attached to any armature.
  */
 static bool remove_poll(bContext *C)
 {
@@ -4677,10 +4776,13 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   const Vector<Object *> targets = remove_targets(C);
   const RemovePlan plan = remove_plan(C, object_name, armature_name, targets);
   RNA_boolean_set(op->ptr, "has_unbind", !plan.unbind.is_empty());
+  RNA_boolean_set(op->ptr, "has_groups", false);
 
   const bool removed = plan.tools && remove_tool_rigs(C, op, targets);
   if (!plan.unbind.is_empty()) {
-    unbind_armatures(C, op->reports, plan.unbind, RNA_boolean_get(op->ptr, "vertex_groups"));
+    const bool has_groups = unbind_armatures(
+        C, op->reports, plan.unbind, RNA_boolean_get(op->ptr, "vertex_groups"));
+    RNA_boolean_set(op->ptr, "has_groups", has_groups);
   }
   for (const Object *ob : plan.refused) {
     BKE_reportf(op->reports,
@@ -4698,10 +4800,10 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   return OPERATOR_CANCELLED;
 }
 
-/** The redo panel: the only option is about armatures the tools did not make. */
+/** The redo panel: the only option is about groups of objects the user attached. */
 static void armature_from_mesh_remove_ui(bContext * /*C*/, wmOperator *op)
 {
-  if (RNA_boolean_get(op->ptr, "has_unbind")) {
+  if (RNA_boolean_get(op->ptr, "has_groups")) {
     ui::Layout &layout = *op->layout;
     layout.use_property_decorate_set(false);
     layout.use_property_split_set(false);
@@ -5111,8 +5213,9 @@ void OBJECT_OT_armature_from_mesh_remove(wmOperatorType *ot)
   ot->description =
       "Delete the armature that Armature from Mesh or Armature from Selection made, with the "
       "vertex groups and Armature modifiers it added, and give the objects the parents they had "
-      "before. Your own vertex groups and modifiers stay. For any other armature, remove its "
-      "Armature modifier and vertex groups from the mesh and keep the armature";
+      "before. Your own vertex groups and modifiers stay. An object you attached to an "
+      "armature yourself is only taken off it, with its Armature modifier, vertex groups and "
+      "parent, and the armature stays";
 
   ot->exec = armature_from_mesh_remove_exec;
   ot->poll = remove_poll;
@@ -5124,16 +5227,18 @@ void OBJECT_OT_armature_from_mesh_remove(wmOperatorType *ot)
   srna.add_bool("vertex_groups")
       .label("Vertex Groups")
       .description(
-          "Also remove the vertex groups named like the bones, for an armature that the armature "
-          "tools did not make")
+          "Also remove the vertex groups named like the bones from the objects you attached to an "
+          "armature yourself")
       .default_value(true)
       .skip_save();
   /* What the modifier button was pressed on, kept for the redo panel. */
   for (const char *name : {"object_name", "armature_name"}) {
     srna.add_string(name).maxlength(MAX_ID_NAME - 2).hidden().skip_save();
   }
-  /* For the redo panel and the poll of a redo. */
-  srna.add_bool("has_unbind").default_value(false).hidden().skip_save();
+  /* For the poll of a redo, and for the redo panel. */
+  for (const char *name : {"has_unbind", "has_groups"}) {
+    srna.add_bool(name).default_value(false).hidden().skip_save();
+  }
 }
 
 }  // namespace blender

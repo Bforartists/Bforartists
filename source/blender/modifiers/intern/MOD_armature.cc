@@ -267,9 +267,10 @@ static void panel_draw(const bContext * /*C*/, Panel *panel)
   modifier_error_message_draw(layout, ptr);
 
   /* BFA - Remove Armature at the end of the panel (#7373): the way to take an armature off the
-   * mesh, shown where the two are linked. For every armature (generated ones are deleted, others
-   * only unbound); only in Object Mode, where the operator works. The object and the armature of
-   * this modifier are stated, an object can have more than one. */
+   * mesh, shown where the two are linked. For every armature (a generated one is deleted when
+   * called on a mesh it was made for, else the object is only unbound); only in Object Mode, where
+   * the operator works. The object and the armature of this modifier are stated, an object can
+   * have more than one. */
   const ArmatureModifierData *amd = static_cast<const ArmatureModifierData *>(ptr->data);
   const Object *ob = static_cast<const Object *>(ob_ptr.data);
   if (amd->object != nullptr && amd->object->type == OB_ARMATURE && ob->mode == OB_MODE_OBJECT) {
