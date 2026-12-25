@@ -162,6 +162,16 @@ build_tar() {
   ok "Created ${out_file}"
 }
 
+# BFA - the icons folder also holds the Blender-named blender.svg / blender-symbolic.svg. Installing
+# those next to a Blender package fails with "Attempt to overwrite .../blender.svg" (#6767),
+# so the packages get exactly the Bforartists-named icons.
+install_bfa_icons() {
+  local dest="$1"
+  mkdir -p "${dest}/scalable/apps" "${dest}/symbolic/apps"
+  cp "${FREEDESKTOP_DIR}/icons/scalable/apps/bforartists.svg" "${dest}/scalable/apps/"
+  cp "${FREEDESKTOP_DIR}/icons/symbolic/apps/bforartists-symbolic.svg" "${dest}/symbolic/apps/"
+}
+
 # ---------------- .deb ---------------- #
 
 build_deb() {
@@ -185,7 +195,9 @@ build_deb() {
     "${OUTPUT_DIR}/deb"
 
   cp -r "${BIN_DIR}/." "${pkg}/opt/bforartists"
-  cp -r "${FREEDESKTOP_DIR}/icons/." "${pkg}/usr/share/icons/hicolor/"
+  # BFA - copy only the Bforartists icons: the Blender-named blender.svg and blender-symbolic.svg in
+  # that folder collided with the files of the Debian blender-data package (#6767).
+  install_bfa_icons "${pkg}/usr/share/icons/hicolor"
   cp "${FREEDESKTOP_DIR}/bforartists.desktop" "${pkg}/usr/share/applications/"
   cp "${FREEDESKTOP_DIR}/de.bforartists.Bforartists.metainfo.xml" "${pkg}/usr/share/metainfo/"
 
@@ -255,7 +267,8 @@ Download from: https://github.com/AppImage/appimagetool/releases"
 
   cp -r "${BIN_DIR}/."     "${appdir}/usr/bin/"
   cp -r "${BIN_DIR}/lib/." "${appdir}/usr/lib/"
-  cp -r "${FREEDESKTOP_DIR}/icons/." "${appdir}/usr/share/icons/hicolor/"
+  # BFA - same as the .deb, ship only the Bforartists icons (#6767).
+  install_bfa_icons "${appdir}/usr/share/icons/hicolor"
   cp "${FREEDESKTOP_DIR}/icons/scalable/apps/bforartists.svg" "${appdir}/bforartists.png"
   cp "${FREEDESKTOP_DIR}/de.bforartists.Bforartists.metainfo.xml" "${appdir}/usr/share/metainfo/"
   cp "${FREEDESKTOP_DIR}/bforartists.desktop" "${appdir}/usr/share/applications/bforartists.desktop"
