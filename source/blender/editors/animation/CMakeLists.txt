@@ -44,6 +44,8 @@ set(SRC
   anim_motion_cache_intern.hh
   anim_motion_cache_test.cc
   anim_motion_paths.cc
+  # BFA - Motion View: runtime of the live motion paths.
+  anim_motion_view.cc
   anim_ops.cc
   drivers.cc
   fmodifier_ui.cc

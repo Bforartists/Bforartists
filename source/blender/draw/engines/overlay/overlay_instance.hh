@@ -35,6 +35,7 @@
 #include "overlay_metaball.hh"
 #include "overlay_mode_transfer.hh"
 #include "overlay_motion_path.hh"
+#include "overlay_motion_view.hh" /* BFA - Motion View: live motion paths. */
 #include "overlay_name.hh"
 #include "overlay_origin.hh"
 #include "overlay_outline.hh"
@@ -72,6 +73,8 @@ class Instance : public DrawEngine {
   Origins origins = {selection_type_};
   Outline outline;
   MotionPath motion_paths;
+  /* BFA - Motion View: live motion paths read from the motion cache. */
+  MotionView motion_view;
   Cursor cursor;
 
   struct OverlayLayer {

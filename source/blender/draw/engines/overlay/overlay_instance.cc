@@ -500,6 +500,8 @@ void Instance::begin_sync()
   cursor.begin_sync(resources, state);
   image_prepass.begin_sync(resources, state);
   motion_paths.begin_sync(resources, state);
+  /* BFA - Motion View: next to the motion paths, it follows the same switches. */
+  motion_view.begin_sync(resources, state);
   origins.begin_sync(resources, state);
   outline.begin_sync(resources, state);
 
@@ -709,6 +711,8 @@ void Instance::object_sync(ObjectRef &ob_ref, Manager &manager)
     layer.names.object_sync(manager, ob_ref, resources, state);
 
     motion_paths.object_sync(manager, ob_ref, resources, state);
+    /* BFA - Motion View: paths are added with their object, so they follow its visibility. */
+    motion_view.object_sync(manager, ob_ref, resources, state);
     origins.object_sync(manager, ob_ref, resources, state);
 
     if (object_is_selected(ob_ref) && !in_edit_paint_mode) {
@@ -1014,6 +1018,8 @@ void Instance::draw_v3d(Manager &manager, View &view)
   {
     /* Color only pass. */
     motion_paths.draw_color_only(resources.overlay_color_only_fb, manager, view);
+    /* BFA - Motion View: the same colour-only pass as Blender's motion paths, on top. */
+    motion_view.draw_color_only(resources.overlay_color_only_fb, manager, view);
     xray_fade.draw_color_only(resources.overlay_color_only_fb, manager, view);
 
     regular.meshes.draw_line(resources.overlay_line_fb, manager, view);

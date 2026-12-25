@@ -279,6 +279,7 @@ set(SRC
   engines/overlay/overlay_metaball.hh
   engines/overlay/overlay_mode_transfer.hh
   engines/overlay/overlay_motion_path.hh
+  engines/overlay/overlay_motion_view.hh  # BFA - Motion View: live motion paths.
   engines/overlay/overlay_name.hh
   engines/overlay/overlay_origin.hh
   engines/overlay/overlay_outline.hh
@@ -568,6 +569,7 @@ set(SHADER_SRC_OVERLAY
   engines/overlay/shaders/overlay_lightprobe_grid.bsl.hh
   engines/overlay/shaders/overlay_line_packing.bsl.hh
   engines/overlay/shaders/overlay_motion_path.bsl.hh
+  engines/overlay/shaders/overlay_motion_view.bsl.hh  # BFA - Motion View: path shaders.
   engines/overlay/shaders/overlay_outline_detect.bsl.hh
   engines/overlay/shaders/overlay_outline_prepass.bsl.hh
   engines/overlay/shaders/overlay_paint.bsl.hh

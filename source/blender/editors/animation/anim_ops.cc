@@ -49,6 +49,7 @@
 #include "WM_types.hh"
 
 #include "ED_anim_api.hh"
+#include "ED_anim_motion_view.hh" /* BFA - Motion View: registers its operators. */
 #include "ED_anim_transformable.hh"
 #include "ED_keyframes_keylist.hh"
 #include "ED_markers.hh"
@@ -1878,6 +1879,9 @@ void ED_operatortypes_anim()
   /* BFA - Motion View: test operator of the motion cache, not part of release builds. */
   WM_operatortype_append(ANIM_OT_bfa_motion_cache_test);
 #endif
+  /* BFA - Motion View: start/stop and settings of the live motion paths. */
+  WM_operatortype_append(ANIM_OT_bfa_motion_view_run);
+  WM_operatortype_append(ANIM_OT_bfa_motion_view_set);
 
 #ifndef NDEBUG
   WM_operatortype_append(ANIM_OT_debug_channel_list);
