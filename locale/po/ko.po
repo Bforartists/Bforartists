@@ -168767,6 +168767,10 @@ msgid "Not possible in NLA tweak mode yet"
 msgstr "NLA 조정 모드에서는 아직 불가능합니다"
 
 # BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "액션이 NLA 스트립과 혼합되어 있습니다"
+
+# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "채널이 잠겨 있습니다"
 

@@ -35,6 +35,7 @@
 #include "DNA_windowmanager_types.h"
 
 #include "BKE_context.hh"
+#include "BKE_lib_id.hh"
 #include "BKE_report.hh"
 #include "BKE_wm_runtime.hh"
 
@@ -128,7 +129,14 @@ PickHit pick_at(bContext *C, const float2 &mval, KeyRef &r_ref)
     return {};
   }
   const PickHit hit = pick_path_point(C, region, *snapshot, mval);
-  pick_to_ref(*snapshot, hit, r_ref);
+  if (pick_to_ref(*snapshot, hit, r_ref)) {
+    /* A linked object can have the name of a local one, and references are names: without a match
+     * there is no reference, or the keys of the wrong object would be edited. */
+    const ID *ob = BKE_libblock_find_name(CTX_data_main(C), ID_OB, r_ref.object.c_str());
+    if (!ob || ob->session_uid != snapshot->paths[hit.path]->object_uid) {
+      r_ref.object.clear();
+    }
+  }
   return hit;
 }
 
@@ -166,9 +174,11 @@ wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event
       return OPERATOR_PASS_THROUGH;
     }
     const bool menu = RNA_boolean_get(op->ptr, "menu");
-    /* A click on a frame dot selects nothing. */
+    /* A frame dot has nothing to select, it only reacts to a drag. A plain click goes on to the
+     * normal selection, or objects and bones behind a path could not be clicked: a path has a dot
+     * on every frame. Key points keep the click. */
     if (hit.kind == PickKind::Dot && !menu) {
-      return OPERATOR_CANCELLED;
+      return OPERATOR_PASS_THROUGH;
     }
     ref_set(op, ref);
     if (hit.kind == PickKind::Dot) {
@@ -273,8 +283,7 @@ struct Drag {
   float2 press = float2(0.0f);
   /** World position of the pressed point or handle. */
   float3 start = float3(0.0f);
-  float2 start_screen = float2(0.0f);
-  float depth_point_offset = 0.0f;
+  /** The button that ends the drag when it is released: the keymap can use another one. */
   int launch_event = LEFTMOUSE;
 };
 
@@ -285,6 +294,14 @@ const EnumPropertyItem edit_kind_items[] = {
     {int(EditKind::Handle), "HANDLE", 0, "Handle", "Move a tangent handle"},
     {int(EditKind::Spacing), "SPACING", 0, "Spacing", "Bunch or spread the frames"},
 };
+
+/** The 3D view the drag started in is still there: a script, a handler or another window can close
+ * the area or show another editor in it while the button is held. */
+bool drag_view_valid(const bContext *C)
+{
+  const ARegion *region = CTX_wm_region(C);
+  return CTX_wm_view3d(C) && region && region->regiontype == RGN_TYPE_WINDOW && region->regiondata;
+}
 
 /** The guide frame nearest the mouse, on the polyline on screen. */
 bool nearest_guide_frame(const ARegion *region,
@@ -479,6 +496,7 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   drag->ref = ref;
   drag->press = float2(press);
   drag->start = start;
+  drag->launch_event = event->type;
   op->customdata = drag;
   edit_hold_set(ref, "");
   WM_event_add_modal_handler(C, op);
@@ -494,7 +512,8 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
 wmOperatorStatus edit_modal(bContext *C, wmOperator *op, const wmEvent *event)
 {
   Drag &drag = *static_cast<Drag *>(op->customdata);
-  if (ELEM(event->type, EVT_ESCKEY, RIGHTMOUSE) && event->val == KM_PRESS) {
+  if ((ELEM(event->type, EVT_ESCKEY, RIGHTMOUSE) && event->val == KM_PRESS) || !drag_view_valid(C))
+  {
     edit_cancel(C, *drag.session);
     drag_end(C, op);
     return OPERATOR_CANCELLED;
@@ -603,33 +622,9 @@ wmOperatorStatus handle_type_exec(bContext *C, wmOperator *op)
 
 wmKeyMap *path_keymap_ensure(wmKeyConfig *keyconf)
 {
-  wmKeyMap *keymap = WM_keymap_ensure(
-      keyconf, "3D View Motion Path", SPACE_VIEW3D, RGN_TYPE_WINDOW);
-  /* The Bforartists presets have the same items, for the other presets they are made here. */
-  if (!keymap->items.is_empty()) {
-    return keymap;
-  }
-  auto add = [&](const char *idname, const int type, const int value, const int modifier) {
-    KeyMapItem_Params params{};
-    params.type = int16_t(type);
-    params.value = int8_t(value);
-    params.modifier = int16_t(modifier);
-    params.direction = KM_ANY;
-    return WM_keymap_add_item(keymap, idname, &params);
-  };
-  add("ANIM_OT_motion_path_select", LEFTMOUSE, KM_CLICK, 0);
-  wmKeyMapItem *kmi = add("ANIM_OT_motion_path_select", LEFTMOUSE, KM_CLICK, KM_SHIFT);
-  RNA_boolean_set(kmi->ptr, "toggle", true);
-  add("ANIM_OT_motion_path_key_insert", LEFTMOUSE, KM_CLICK, KM_CTRL);
-  /* Plain, Shift and Ctrl drags. Alt stays with navigation. */
-  add("ANIM_OT_motion_path_edit",
-      LEFTMOUSE,
-      KM_PRESS_DRAG,
-      KMI_PARAMS_MOD_TO_ANY(KM_SHIFT | KM_CTRL));
-  kmi = add("ANIM_OT_motion_path_select", RIGHTMOUSE, KM_CLICK, 0);
-  RNA_boolean_set(kmi->ptr, "menu", true);
-  add("ANIM_OT_motion_path_select_box", EVT_BKEY, KM_PRESS, 0);
-  return keymap;
+  /* The items are in the keymap presets, all of them have this keymap. Items added here would be
+   * lost when the presets are loaded. */
+  return WM_keymap_ensure(keyconf, "3D View Motion Path", SPACE_VIEW3D, RGN_TYPE_WINDOW);
 }
 
 }  // namespace ed::motion_view

@@ -7059,6 +7059,27 @@ def km_generic_gizmo_click_drag(_params):
     return keymap
 
 
+def km_3d_view_motion_path(_params):
+    # BFA - Motion View: the items of the path gizmo, they only get events while the mouse is on a path point.
+    # The same items as in our own presets, without them the paths could not be edited with this one.
+    return (
+        "3D View Motion Path",
+        {"space_type": 'VIEW_3D', "region_type": 'WINDOW'},
+        {"items": [
+            ("anim.motion_path_select", {"type": 'LEFTMOUSE', "value": 'CLICK'}, None),
+            ("anim.motion_path_select", {"type": 'LEFTMOUSE', "value": 'CLICK', "shift": True},
+             {"properties": [("toggle", True)]}),
+            ("anim.motion_path_key_insert", {"type": 'LEFTMOUSE', "value": 'CLICK', "ctrl": True}, None),
+            # Plain, Shift and Ctrl drags. Alt stays with navigation.
+            ("anim.motion_path_edit",
+             {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": -1, "ctrl": -1, "direction": 'ANY'}, None),
+            ("anim.motion_path_select", {"type": 'RIGHTMOUSE', "value": 'CLICK'},
+             {"properties": [("menu", True)]}),
+            ("anim.motion_path_select_box", {"type": 'B', "value": 'PRESS'}, None),
+        ]},
+    )
+
+
 def km_generic_gizmo_maybe_drag(params):
     keymap = (
         "Generic Gizmo Maybe Drag",
@@ -9304,6 +9325,7 @@ def generate_keymaps(params=None):
         km_generic_gizmo(params),
         km_generic_gizmo_drag(params),
         km_generic_gizmo_maybe_drag(params),
+        km_3d_view_motion_path(params),  # BFA - Motion View
         km_generic_gizmo_click_drag(params),
         km_generic_gizmo_select(params),
         km_generic_gizmo_tweak_modal_map(params),

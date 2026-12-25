@@ -105056,6 +105056,10 @@ msgid "Not possible in NLA tweak mode yet"
 msgstr "Поки неможливо в режимі підлаштування NLA"
 
 # BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "Дію змішано зі смугами NLA"
+
+# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Канал заблоковано"
 

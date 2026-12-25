@@ -75200,7 +75200,7 @@ msgstr "Der Knochen ist noch nicht im Bewegungs-Cache"
 
 # BFA - machine translated, please review
 msgid "There are no keys to edit"
-msgstr "Es gibt keine Schlüsselbilder zum Bearbeiten"
+msgstr "Es gibt keine Keyframes zum Bearbeiten"
 
 # BFA - machine translated, please review
 msgid "The data is linked from another file"
@@ -75209,6 +75209,10 @@ msgstr "Die Daten sind aus einer anderen Datei verknüpft"
 # BFA - machine translated, please review
 msgid "Not possible in NLA tweak mode yet"
 msgstr "Im NLA-Anpassungsmodus noch nicht möglich"
+
+# BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "Die Aktion ist mit NLA-Streifen gemischt"
 
 # BFA - machine translated, please review
 msgid "A channel is locked"
@@ -75244,7 +75248,7 @@ msgstr "Wird durch IK bewegt. Stattdessen den IK-Regler bearbeiten"
 
 # BFA - machine translated, please review
 msgid "A segment with easing can't take a key without changing its shape"
-msgstr "Ein Segment mit Beschleunigung kann keinen Schlüssel erhalten, ohne seine Form zu ändern"
+msgstr "Ein Segment mit Beschleunigung kann keinen Keyframe erhalten, ohne seine Form zu ändern"
 
 # BFA - machine translated, please review
 msgid "Nothing to edit"
@@ -75252,11 +75256,11 @@ msgstr "Nichts zu bearbeiten"
 
 # BFA - machine translated, please review
 msgid "There is a key at this frame already"
-msgstr "An diesem Einzelbild gibt es schon einen Schlüssel"
+msgstr "An diesem Einzelbild gibt es schon einen Keyframe"
 
 # BFA - machine translated, please review
 msgid "No key is selected"
-msgstr "Kein Schlüssel ausgewählt"
+msgstr "Kein Keyframe ausgewählt"
 
 # BFA - machine translated, please review
 msgid "This rig can't be cached, its points can't be edited"
@@ -75268,7 +75272,7 @@ msgstr "Mit Zeitdehnung nicht möglich"
 
 # BFA - machine translated, please review
 msgid "The channels are keyed on different frames"
-msgstr "Die Kanäle haben Schlüssel an unterschiedlichen Einzelbildern"
+msgstr "Die Kanäle haben Keyframes an unterschiedlichen Einzelbildern"
 
 # BFA - machine translated, please review
 msgid "A constant segment has no spacing"
@@ -75276,11 +75280,11 @@ msgstr "Ein konstantes Segment hat keine Abstände"
 
 # BFA - machine translated, please review
 msgid "There is no arc to follow with a single key"
-msgstr "Mit nur einem Schlüssel gibt es keinen Bogen"
+msgstr "Mit nur einem Keyframe gibt es keinen Bogen"
 
 # BFA - machine translated, please review
 msgid "Spacing needs a key before and after"
-msgstr "Für die Abstände sind Schlüssel davor und danach nötig"
+msgstr "Für die Abstände sind Keyframes davor und danach nötig"
 
 # BFA - machine translated, please review
 msgid "Parent moves: the path shifts slightly"
@@ -75288,7 +75292,7 @@ msgstr "Übergeordnetes Element bewegt sich: der Pfad verschiebt sich leicht"
 
 # BFA - machine translated, please review
 msgid "Move key"
-msgstr "Schlüssel verschieben"
+msgstr "Keyframe verschieben"
 
 # BFA - machine translated, please review
 msgid "Frame {}"
@@ -75316,7 +75320,7 @@ msgstr "(Grenze)"
 
 # BFA - machine translated, please review
 msgid ", {} keys"
-msgstr ", {} Schlüssel"
+msgstr ", {} Keyframes"
 
 # BFA - machine translated, please review
 msgid ", {} can't be edited"
@@ -75340,7 +75344,7 @@ msgstr "Einzelbild des Pfadpunkts"
 
 # BFA - machine translated, please review
 msgid "Move the pose of the key"
-msgstr "Die Pose des Schlüssels verschieben"
+msgstr "Die Pose des Keyframes verschieben"
 
 # BFA - machine translated, please review
 msgid "Slip Time"
@@ -75348,11 +75352,11 @@ msgstr "Zeit verschieben"
 
 # BFA - machine translated, please review
 msgid "Move the key in time along the path"
-msgstr "Den Schlüssel zeitlich am Pfad entlang verschieben"
+msgstr "Den Keyframe zeitlich am Pfad entlang verschieben"
 
 # BFA - machine translated, please review
 msgid "Pose the key further along the path"
-msgstr "Die Pose des Schlüssels weiter am Pfad entlang setzen"
+msgstr "Die Pose des Keyframes weiter am Pfad entlang setzen"
 
 # BFA - machine translated, please review
 msgid "Move a tangent handle"
@@ -75372,7 +75376,7 @@ msgstr "Loslassen zum Bestätigen, Esc oder rechte Maustaste zum Abbrechen"
 
 # BFA - machine translated, please review
 msgid "Keys are written also with Auto Key off"
-msgstr "Schlüssel werden auch bei ausgeschaltetem Auto-Keying geschrieben"
+msgstr "Keyframes werden auch bei ausgeschaltetem Auto-Keying geschrieben"
 
 # BFA - machine translated, please review
 msgid "Click a path point first"
@@ -75384,7 +75388,7 @@ msgstr "3D-Ansicht Bewegungspfad"
 
 # BFA - machine translated, please review
 msgid "Add the key to the selection or remove it"
-msgstr "Den Schlüssel zur Auswahl hinzufügen oder entfernen"
+msgstr "Den Keyframe zur Auswahl hinzufügen oder entfernen"
 
 # BFA - machine translated, please review
 msgid "Open the menu of the path point"
@@ -75392,19 +75396,19 @@ msgstr "Das Menü des Pfadpunkts öffnen"
 
 # BFA - machine translated, please review
 msgid "Select the key of a motion path point, also in the animation editors"
-msgstr "Den Schlüssel eines Bewegungspfadpunkts auswählen, auch in den Animationseditoren"
+msgstr "Den Keyframe eines Bewegungspfadpunkts auswählen, auch in den Animationseditoren"
 
 # BFA - machine translated, please review
 msgid "Select or deselect the keys of all shown motion paths"
-msgstr "Die Schlüssel aller sichtbaren Bewegungspfade aus- oder abwählen"
+msgstr "Die Keyframes aller sichtbaren Bewegungspfade aus- oder abwählen"
 
 # BFA - machine translated, please review
 msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
-msgstr "Die Schlüsselpunkte der Bewegungspfade in einem Rahmen auswählen, Umschalt fügt hinzu, Strg entfernt"
+msgstr "Die Keyframe-Punkte der Bewegungspfade in einem Rahmen auswählen, Umschalt fügt hinzu, Strg entfernt"
 
 # BFA - machine translated, please review
 msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "Einen Pfadpunkt ziehen: Schlüssel verschieben, mit Umschalt in der Zeit, mit Strg am Pfad entlang"
+msgstr "Einen Pfadpunkt ziehen: Keyframe verschieben, mit Umschalt in der Zeit, mit Strg am Pfad entlang"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -75420,7 +75424,7 @@ msgstr "Bewegung des Pfadpunkts"
 
 # BFA - machine translated, please review
 msgid "Frames the key moves in time"
-msgstr "Einzelbilder, um die der Schlüssel zeitlich wandert"
+msgstr "Einzelbilder, um die der Keyframe zeitlich wandert"
 
 # BFA - machine translated, please review
 msgid "Along"
@@ -75436,15 +75440,15 @@ msgstr "Wohin der Griff gesetzt wird"
 
 # BFA - machine translated, please review
 msgid "Insert a key on the motion path without changing the motion"
-msgstr "Einen Schlüssel auf dem Bewegungspfad einfügen, ohne die Bewegung zu ändern"
+msgstr "Einen Keyframe auf dem Bewegungspfad einfügen, ohne die Bewegung zu ändern"
 
 # BFA - machine translated, please review
 msgid "Delete all keys of the bone or object at the selected path points"
-msgstr "Alle Schlüssel des Knochens oder Objekts an den gewählten Pfadpunkten löschen"
+msgstr "Alle Keyframes des Knochens oder Objekts an den gewählten Pfadpunkten löschen"
 
 # BFA - machine translated, please review
 msgid "Set the handle type of the selected keys of the motion paths"
-msgstr "Den Grifftyp der gewählten Schlüssel der Bewegungspfade festlegen"
+msgstr "Den Grifftyp der gewählten Keyframes der Bewegungspfade festlegen"
 
 # BFA - machine translated, please review
 msgid "Path Point"
@@ -75452,7 +75456,7 @@ msgstr "Pfadpunkt"
 
 # BFA - machine translated, please review
 msgid "Motion Path Keys"
-msgstr "Bewegungspfad-Schlüssel"
+msgstr "Bewegungspfad-Keyframes"
 
 # BFA - machine translated, please review
 msgid "Edit Paths"
@@ -75460,26 +75464,26 @@ msgstr "Pfade bearbeiten"
 
 # BFA - machine translated, please review
 msgid "Click and drag the keyframe points of the paths to change the animation"
-msgstr "Die Schlüsselbildpunkte der Pfade anklicken und ziehen, um die Animation zu ändern"
+msgstr "Die Keyframe-Punkte der Pfade anklicken und ziehen, um die Animation zu ändern"
 
 # BFA - machine translated, please review
 msgid "Tangent handles of the selected keyframe points"
-msgstr "Tangentengriffe der gewählten Schlüsselbildpunkte"
+msgstr "Tangentengriffe der gewählten Keyframe-Punkte"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Select Path Key"
-msgstr "Pfadschlüssel auswählen"
+msgstr "Pfad-Keyframe auswählen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Select All Path Keys"
-msgstr "Alle Pfadschlüssel auswählen"
+msgstr "Alle Pfad-Keyframes auswählen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Box Select Path Keys"
-msgstr "Pfadschlüssel mit Rahmen auswählen"
+msgstr "Pfad-Keyframes mit Rahmen auswählen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -75489,12 +75493,12 @@ msgstr "Bewegungspfad bearbeiten"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Insert Path Key"
-msgstr "Pfadschlüssel einfügen"
+msgstr "Pfad-Keyframe einfügen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Delete Path Keys"
-msgstr "Pfadschlüssel löschen"
+msgstr "Pfad-Keyframes löschen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -75504,7 +75508,7 @@ msgstr "Grifftyp des Pfads festlegen"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Insert Key Here"
-msgstr "Schlüssel hier einfügen"
+msgstr "Keyframe hier einfügen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

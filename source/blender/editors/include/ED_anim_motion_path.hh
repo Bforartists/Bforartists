@@ -32,6 +32,7 @@
 #include <string>
 
 #include "BLI_math_vector_types.hh"
+#include "BLI_set.hh"
 #include "BLI_vector.hh"
 
 namespace blender {
@@ -76,6 +77,11 @@ struct PickHit {
   int side = 0;
   float distance = 0.0f;
 };
+
+/** `ID::session_uid` of the objects the 3D view of \a C shows. The paths of other objects (hidden,
+ * local view, hidden collection or object type) are not drawn by the overlay: whatever else draws
+ * or picks on them has to leave them out too. */
+Set<uint32_t> view_visible_objects(const bContext *C);
 
 /**
  * The point of the snapshot under \a mval in the region, the single pick of the gizmo, the

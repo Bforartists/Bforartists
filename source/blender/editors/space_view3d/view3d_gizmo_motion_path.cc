@@ -20,6 +20,7 @@
  * arc. It only reads the immutable snapshot, on the main thread.
  */
 
+#include "BLI_listbase.hh"
 #include "BLI_math_vector.hh"
 
 #include "DNA_curve_types.h"
@@ -28,6 +29,7 @@
 #include "DNA_view3d_types.h"
 
 #include "BKE_context.hh"
+#include "BKE_screen.hh"
 
 #include "GPU_immediate.hh"
 #include "GPU_matrix.hh"
@@ -40,6 +42,7 @@
 
 #include "ED_anim_motion_path.hh"
 #include "ED_anim_motion_view.hh"
+#include "ED_view3d.hh"
 
 #include "view3d_intern.hh" /* own include */
 
@@ -53,6 +56,38 @@ struct MotionPathGizmo {
   ed::motion_view::PickHit hit;
 };
 
+/**
+ * True when the mouse is within the transform gizmo of the view. A path goes through the object it
+ * belongs to, so its frame dots lie on the centre and often along an arrow of that gizmo: without
+ * this the arrow could not be grabbed and the drag would change the timing instead.
+ */
+bool transform_gizmo_near(const bContext *C, const ARegion *region, const float2 &mval)
+{
+  wmGizmoMap *gzmap = region->runtime->gizmo_map;
+  if (!gzmap) {
+    return false;
+  }
+  /* Arrows and rings reach a little further than the gizmo size. */
+  const float reach = 1.25f * float(U.gizmo_size) * UI_SCALE_FAC;
+  for (const char *idname : {"VIEW3D_GGT_xform_gizmo", "VIEW3D_GGT_xform_gizmo_context"}) {
+    const wmGizmoGroup *group = WM_gizmomap_group_find(gzmap, idname);
+    if (!group || !WM_gizmo_group_type_poll(C, group->type)) {
+      continue;
+    }
+    for (const wmGizmo &gz : group->gizmos) {
+      float screen[2];
+      if (!(gz.flag & WM_GIZMO_HIDDEN) &&
+          ED_view3d_project_float_global(
+              region, gz.matrix_basis[3], screen, V3D_PROJ_TEST_CLIP_NEAR) == V3D_PROJ_RET_OK &&
+          math::distance(float2(screen), mval) < reach)
+      {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
 {
   using namespace ed::motion_view;
@@ -63,7 +98,10 @@ int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
   }
   const PickHit hit = pick_path_point(
       C, CTX_wm_region(C), *snapshot, float2(float(mval[0]), float(mval[1])));
-  if (hit.kind == PickKind::None) {
+  if (hit.kind == PickKind::None ||
+      (hit.kind == PickKind::Dot &&
+       transform_gizmo_near(C, CTX_wm_region(C), float2(float(mval[0]), float(mval[1])))))
+  {
     return -1;
   }
   self.hit = hit;
@@ -148,14 +186,21 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   GPU_program_point_size(true);
   float color[4];
 
-  /* The guide: the arc from before the edit. */
+  /* The guide: the arc from before the edit. In a time slip or a spacing edit the path keeps its
+   * shape, so the guide lies right on it: a band wider than the path line in the highlight colour,
+   * see-through so the frame dots, which show the timing, stay readable under it. */
   if (feedback && feedback->guide.size() > 1 && feedback->kind != EditKind::Move) {
-    ui::theme::get_color_4fv(TH_GIZMO_SECONDARY, color);
-    color[3] = 0.55f;
-    draw_lines(feedback->guide, 2.0f * scale, color, true);
+    ui::theme::get_color_4fv(TH_GIZMO_HI, color);
+    color[3] = 0.3f;
+    draw_lines(feedback->guide, 9.0f * scale, color, true);
   }
 
+  /* The overlay draws the paths of shown objects only, handles without a path must not stay. */
+  const Set<uint32_t> visible = view_visible_objects(C);
   for (const std::shared_ptr<const PathData> &path : snapshot->paths) {
+    if (path->handles.is_empty() || !visible.contains(path->object_uid)) {
+      continue;
+    }
     for (const PathHandle &handle : path->handles) {
       for (const int side : IndexRange(2)) {
         if (!handle.has[side]) {
@@ -214,7 +259,6 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   GPU_program_point_size(false);
   GPU_depth_test(depth);
   GPU_blend(GPU_BLEND_NONE);
-  UNUSED_VARS(C);
 }
 
 bool motion_path_group_poll(const bContext *C, wmGizmoGroupType * /*gzgt*/)

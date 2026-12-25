@@ -187,8 +187,12 @@ struct SubjectState {
   /** Keys per owner: "" is the object, else a bone name. */
   Map<std::string, KeyInfo> keys;
   bool keys_valid = false;
+  /** #column_editable per owner, asked once per #keys: it walks all curves of the slot, and the
+   * paths are built with every step while the cache fills. */
+  Map<std::string, bool> editable;
   uint64_t revision_seen = 0;
   uint64_t selection_seen = 0;
+  uint64_t locks_seen = 0;
   /* What the cache was last asked for. Asking again with the same values is not free: the cache
    * then forgets that its byte budget is full and tries to fill the refused meshes again. */
   Vector<int> wanted_meshes;
@@ -506,6 +510,7 @@ void collect_subjects(Main *bmain,
 void scan_keys(const Object &ob, SubjectState &state)
 {
   state.keys.clear();
+  state.editable.clear();
   state.keys_valid = true;
   AnimData *adt = BKE_animdata_from_id(&ob.id);
   if (!adt || !adt->action) {
@@ -608,6 +613,7 @@ bool path_is_static(const PathData &path)
 
 /** \a bone_index is -1 for the object origin. Null when the point does not move over the range. */
 std::shared_ptr<const PathData> build_path(const Subject &subject,
+                                           SubjectState &state,
                                            const int bone_index,
                                            const bool use_head,
                                            std::string label,
@@ -728,15 +734,20 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   }
 
   if (settings.path_edit) {
-    std::string reason;
-    /* Editability does not change during a drag, and asking walks all curves. */
-    path->editable = held ? previous->editable : column_editable(*subject.ob, path->bone, reason);
+    /* Editability does not change during a drag. */
+    path->editable = held ? previous->editable :
+                            state.editable.lookup_or_add_cb(path->bone, [&]() {
+                              std::string reason;
+                              return column_editable(*subject.ob, path->bone, reason);
+                            });
   }
   return path;
 }
 
 /** The handles of the selected keys of the editable paths. */
-void build_handles(const Subject &subject, Main &bmain, std::shared_ptr<const PathData> &path)
+void build_handles(const Subject &subject,
+                   const Span<std::string> bone_names,
+                   std::shared_ptr<const PathData> &path)
 {
   Vector<int> frames;
   for (const int i : path->flags.index_range()) {
@@ -748,13 +759,7 @@ void build_handles(const Subject &subject, Main &bmain, std::shared_ptr<const Pa
     return;
   }
   auto result = std::make_shared<PathData>(*path);
-  for (const int frame : frames) {
-    if (std::optional<PathHandle> handle = column_handles(
-            bmain, *subject.ob, path->bone, frame, subject.handle))
-    {
-      result->handles.append(*handle);
-    }
-  }
+  result->handles = column_handles(*subject.ob, path->bone, frames, subject.handle, bone_names);
   path = std::move(result);
 }
 
@@ -763,9 +768,10 @@ void build_paths(const Subject &subject,
                  const int start,
                  const int end,
                  const Snapshot *previous,
-                 Main &bmain,
                  Vector<std::shared_ptr<const PathData>> &r_paths)
 {
+  const Vector<std::string> cache_bones = subject.pose_mode ? mc::bone_names(subject.handle) :
+                                                              Vector<std::string>();
   auto find_previous = [&](const StringRef label, const bool use_head) -> const PathData * {
     /* Nothing is held for a subject that can't be cached, its points would never be replaced. */
     if (previous && mc::is_cacheable(subject.handle)) {
@@ -783,13 +789,14 @@ void build_paths(const Subject &subject,
   auto add = [&](std::shared_ptr<const PathData> path) {
     if (path) {
       if (runtime().settings.path_edit && runtime().settings.path_handles) {
-        build_handles(subject, bmain, path);
+        build_handles(subject, cache_bones, path);
       }
       r_paths.append(std::move(path));
     }
   };
   if (!subject.pose_mode) {
     add(build_path(subject,
+                   state,
                    -1,
                    false,
                    name,
@@ -799,7 +806,6 @@ void build_paths(const Subject &subject,
                    end));
     return;
   }
-  const Vector<std::string> cache_bones = mc::bone_names(subject.handle);
   for (const std::string &bone : subject.bones) {
     const int bone_index = int(cache_bones.first_index_of_try(bone));
     if (bone_index < 0) {
@@ -815,8 +821,15 @@ void build_paths(const Subject &subject,
       use_head = data_bone && !(data_bone->flag & BONE_CONNECTED);
     }
     const std::string label = name + ":" + bone;
-    add(build_path(
-        subject, bone_index, use_head, label, keys, find_previous(label, use_head), start, end));
+    add(build_path(subject,
+                   state,
+                   bone_index,
+                   use_head,
+                   label,
+                   keys,
+                   find_previous(label, use_head),
+                   start,
+                   end));
   }
 }
 
@@ -1489,7 +1502,7 @@ void clear_ghosts()
  * \{ */
 
 /** `ID::session_uid` of the objects the view shows. */
-Set<uint32_t> visible_uids(bContext *C, const wmWindow *win, const View3D *v3d)
+Set<uint32_t> visible_uids(const bContext *C, const wmWindow *win, const View3D *v3d)
 {
   Set<uint32_t> visible;
   Scene *scene = WM_window_get_active_scene(win);
@@ -1623,6 +1636,11 @@ bool bone_near(const ARegion *region,
       continue;
     }
     for (const bPoseChannel &pchan : ob->pose->chanbase) {
+      /* A hidden bone can't be clicked. */
+      const Bone *bone = pchan.bone_get(*ob);
+      if (!bone || !animrig::bone_is_visible(id_cast<const bArmature *>(ob->data), bone)) {
+        continue;
+      }
       float2 a, b;
       if (!project_point(
               region, math::transform_point(ob->object_to_world(), float3(pchan.pose_head)), a) ||
@@ -1932,11 +1950,13 @@ void tick(bContext *C)
       r.subjects.lookup_or_add_default(s.handle.id).keys_valid = false;
       r.dirty = true;
     }
-    /* Selecting keys changes no key and tags nothing the cache sees. */
+    /* Selecting keys and locking channels changes no key and tags nothing the cache sees. */
     SubjectState &state = r.subjects.lookup_or_add_default(s.handle.id);
     const uint64_t selection = slot_selection_hash(*s.ob);
-    if (selection != state.selection_seen) {
+    const uint64_t locks = r.settings.path_edit ? object_lock_hash(*s.ob) : 0;
+    if (selection != state.selection_seen || locks != state.locks_seen) {
       state.selection_seen = selection;
+      state.locks_seen = locks;
       state.keys_valid = false;
       r.dirty = true;
     }
@@ -2006,7 +2026,7 @@ void tick(bContext *C)
       if (!state.keys_valid) {
         scan_keys(*s.ob, state);
       }
-      build_paths(s, state, path_start, path_end, &held, *CTX_data_main(C), r.paths);
+      build_paths(s, state, path_start, path_end, &held, r.paths);
     }
   }
   if (r.settings.paths) {
@@ -2699,6 +2719,13 @@ wmOperatorStatus set_exec(bContext *C, wmOperator *op)
 /** \} */
 
 }  // namespace
+
+Set<uint32_t> view_visible_objects(const bContext *C)
+{
+  const wmWindow *win = CTX_wm_window(C);
+  const View3D *v3d = CTX_wm_view3d(C);
+  return win && v3d ? visible_uids(C, win, v3d) : Set<uint32_t>();
+}
 
 PickHit pick_path_point(bContext *C, ARegion *region, const Snapshot &snapshot, const float2 &mval)
 {
