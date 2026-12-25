@@ -121,8 +121,11 @@ constexpr float BODY_BONE = 0.9f;
  * values, checked on 80 synthetic bodies and the public test sets. */
 /** A leg starts within this share of the height above the lowest point (a raised foot). */
 constexpr float LEG_GROUND = 0.06f;
-/** ... stands on its own for at least this many of its own widths ... */
-constexpr float LEG_SLENDER = 0.8f;
+/** ... stands on its own for at least this many of its own widths (the stubs of a round pet) ...
+ */
+constexpr float LEG_SLENDER = 0.3f;
+/** ... or this many without a mirror plane: no twin proves that it is a leg ... */
+constexpr float LEG_SLENDER_ALONE = 0.8f;
 /** ... and ends where its outline grows by this factor (into the body). */
 constexpr float LEG_JUMP = 2.2f;
 /** ... and its outline is at most this share of the widest outline of the shape. */
@@ -130,6 +133,8 @@ constexpr float LEG_SHARE = 0.5f;
 /** Legs come in numbers: one is a stem, more are a fringe. */
 constexpr int LEGS_MIN = 2;
 constexpr int LEGS_MAX = 8;
+/** ... and without a mirror plane its body node is within this many of the radii of that node. */
+constexpr float LEG_REACH = 4.5f;
 /** The hips above a pair of legs are at least this many leg radii thick ... */
 constexpr float HIPS_THICK = 0.75f;
 /** ... and at least this share of the way from the body to them is inside (a belt or a loincloth
@@ -334,6 +339,8 @@ class Builder {
   bool has_body_bone = false;
   /** Ends of the centre line that #ground_legs added. */
   int leg_ends = 0;
+  /** The nodes on the mirror plane that #ground_legs added above a pair of legs. */
+  Vector<int> hips;
   /** The cell of every node. */
   Vector<int64_t> node_cell;
 
@@ -828,10 +835,10 @@ class Builder {
       return count[count.size() / 2];
     }
     /** It stands on its own long enough. */
-    bool slender() const
+    bool slender(const float least) const
     {
       const float width = 2.0f * std::sqrt(float(this->area()) / float(M_PI));
-      return layers.size() >= 3 && float(layers.size()) >= LEG_SLENDER * width;
+      return layers.size() >= 3 && float(layers.size()) >= least * width;
     }
   };
 
@@ -917,7 +924,7 @@ class Builder {
         /* Short ones that meet are the heel and the toes of one foot: they go on as one. */
         bool stands = false;
         for (const int l : below[k]) {
-          if (growing[l].slender() &&
+          if (growing[l].slender(mirrored ? LEG_SLENDER : LEG_SLENDER_ALONE) &&
               (below[k].size() > 1 || layer[k].size() > LEG_JUMP * growing[l].area()))
           {
             legs.append(growing[l]);
@@ -954,9 +961,6 @@ class Builder {
    */
   void ground_legs()
   {
-    if (!mirrored) {
-      return;
-    }
     const Vector<Leg> legs = this->find_legs();
     auto centre = [&](const Span<int64_t> cells) {
       double3 sum(0.0);
@@ -980,15 +984,26 @@ class Builder {
     }
     const int old = nodes.size();
     Mask covered(grid.size(), 0);
+    Mask in_legs(grid.size(), 0);
+    for (const Leg &leg : legs) {
+      for (const Vector<int64_t> &layer : leg.layers) {
+        for (const int64_t i : layer) {
+          in_legs[i] = 1;
+        }
+      }
+    }
     for (const Leg &leg : legs) {
       const float3 foot = centre(leg.layers[0]);
-      if (foot.x - plane <= this->h() ||
-          std::none_of(legs.begin(),
-                       legs.end(),
-                       [&](const Leg &other) {
-                         return math::distance(centre(other.layers[0]), image(foot)) <=
-                                TWIN_CELLS * this->h();
-                       }))
+      if (!mirrored) {
+        /* One leg at a time: a walking pose has no pairs. */
+      }
+      else if (foot.x - plane <= this->h() ||
+               std::none_of(legs.begin(),
+                            legs.end(),
+                            [&](const Leg &other) {
+                              return math::distance(centre(other.layers[0]), image(foot)) <=
+                                     TWIN_CELLS * this->h();
+                            }))
       {
         continue;
       }
@@ -1004,10 +1019,10 @@ class Builder {
         const int64_t c = node_cell[n];
         if (linked[n] && grid.cell(c).z <= middle) {
           above_line |= bool(inside[c]);
-          below_line |= bool(inside[image_cell(c)]);
+          below_line |= mirrored && inside[image_cell(c)];
         }
       }
-      if (above_line != below_line) {
+      if (mirrored && above_line != below_line) {
         /* Only one leg of the pair has a line: the symmetry step should keep that half. */
         twin_sides |= above_line ? 1 : 2;
       }
@@ -1050,10 +1065,15 @@ class Builder {
       }
       const bool own = target >= 0;
       for (const int n : IndexRange(own ? 0 : old)) {
-        const float cost = math::distance(nodes[n], points[0]) / (radii[n] + radius);
-        if (std::abs(nodes[n].x - plane) <= std::max(this->h(), radii[n]) &&
-            !inside[node_cell[n]] && radii[n] >= radius && cost < best &&
-            this->inside_share(nodes[n], points[0]) >= JOIN_INSIDE)
+        const float way = math::distance(nodes[n], points[0]);
+        const float cost = way / (radii[n] + radius);
+        /* Without a plane the body is a thick node close by: a farther one gave a bone from the
+         * foot to the head. */
+        const bool body = mirrored ?
+                              std::abs(nodes[n].x - plane) <= std::max(this->h(), radii[n]) :
+                              radii[n] >= BRANCH_THIN * largest && way <= LEG_REACH * radii[n];
+        if (body && !in_legs[node_cell[n]] && radii[n] >= radius && cost < best &&
+            this->inside_share(nodes[n], points[0]) >= (mirrored ? JOIN_INSIDE : HIPS_INSIDE))
         {
           target = n;
           best = cost;
@@ -1063,9 +1083,9 @@ class Builder {
         continue;
       }
       /* The other leg hangs at the mirror place; a body node without one serves both. */
-      int other = own ? -1 : target;
+      int other = own && mirrored ? -1 : target;
       float near = TWIN_CELLS * this->h();
-      for (const int n : IndexRange(old)) {
+      for (const int n : IndexRange(mirrored ? old : 0)) {
         const float d = math::distance(nodes[n], image(nodes[target]));
         if ((linked[n] || !own) && d <= near) {
           other = n;
@@ -1075,11 +1095,15 @@ class Builder {
       if (other < 0) {
         continue;
       }
-      if (!own) {
+      const float3 from(plane, points[0].y, points[0].z + radius);
+      bool reached = own || !mirrored;
+      for (const int n : IndexRange(old)) {
+        reached |= !in_legs[node_cell[n]] && math::distance(nodes[n], from) <= radii[n] + radius;
+      }
+      if (!reached) {
         /* The body can end well above the legs (a chest), the thighs would start in it. The hips
          * then get a node: the lowest place above the legs, on the way to the body, that is about
          * as thick as a leg. */
-        const float3 from(plane, points[0].y, points[0].z + radius);
         const float way = math::distance(from, nodes[target]) - radii[target];
         for (float d = 0.0f; d < way; d += this->h()) {
           const float3 p = from + math::normalize(nodes[target] - from) * d;
@@ -1088,9 +1112,10 @@ class Builder {
             if (this->inside_share(nodes[target], p) >= HIPS_INSIDE &&
                 this->inside_share(p, points[0]) >= JOIN_INSIDE)
             {
-              const int hips = this->add(p, D[grid.index(at)], grid.index(at));
-              edges.append(int2(target, hips));
-              target = other = hips;
+              const int node = this->add(p, D[grid.index(at)], grid.index(at));
+              edges.append(int2(target, node));
+              target = other = node;
+              hips.append(node);
             }
             break;
           }
@@ -1101,15 +1126,20 @@ class Builder {
         const float r = D[cells[k]];
         const int a = this->add(points[k], r, cells[k]);
         edges.append(int2(above, a));
-        const int b = this->add(image(points[k]), r, image_cell(cells[k]));
-        edges.append(int2(below, b));
         above = a;
-        below = b;
+        if (mirrored) {
+          const int b = this->add(image(points[k]), r, image_cell(cells[k]));
+          edges.append(int2(below, b));
+          below = b;
+        }
       }
-      leg_ends += 2;
+      leg_ends += mirrored ? 2 : 1;
       for (const int64_t i : inside.index_range()) {
         if (inside[i]) {
-          covered[i] = covered[image_cell(i)] = 1;
+          covered[i] = 1;
+          if (mirrored) {
+            covered[image_cell(i)] = 1;
+          }
         }
       }
     }
@@ -1140,6 +1170,9 @@ class Builder {
     for (int2 &e : edges) {
       e = int2(new_of[e.x], new_of[e.y]);
     }
+    for (int &n : hips) {
+      n = new_of[n];
+    }
   }
 
   /**
@@ -1155,7 +1188,7 @@ class Builder {
     auto on_plane = [&](const int n) { return std::abs(nodes[n].x - plane) <= this->h(); };
     int body = -1;
     for (const int n : nodes.index_range()) {
-      if (on_plane(n)) {
+      if (on_plane(n) && !hips.contains(n)) {
         if (body >= 0) {
           return;
         }
@@ -1177,7 +1210,8 @@ class Builder {
         continue;
       }
       Vector<int> limb = {e.x == body ? e.y : e.x};
-      if (seen[limb[0]]) {
+      if (seen[limb[0]] || hips.contains(limb[0])) {
+        /* The hips carry a mirrored pair of legs. */
         continue;
       }
       seen[limb[0]] = true;

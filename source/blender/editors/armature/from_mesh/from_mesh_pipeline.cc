@@ -1106,6 +1106,8 @@ static RigResult analyse_once(const AnalysisInput &in,
   Vector<float3> pre_roots;
   float3 cursor = in.cursor;
   bool symmetric = false;
+  /* BFA - review 21 (#7373): the Blob rules for side limbs added legs or a body bone. */
+  bool leg_pairs = false;
   float x0 = 0.0f;
   if (opts.symmetry && plane.has_value()) {
     frame = Frame(plane->normal);
@@ -1136,8 +1138,9 @@ static RigResult analyse_once(const AnalysisInput &in,
       if (std::string(v.name) == "twin_side") {
         prefer_half = int(v.value);
       }
+      leg_pairs |= std::string(v.name) == "added_ends";
     }
-    if (symmetrize_graph(gf, mesh_f, *bvh_f, plane->d, sym_tol, sinfo, prefer_half)) {
+    if (symmetrize_graph(gf, mesh_f, *bvh_f, plane->d, sym_tol, sinfo, prefer_half, leg_pairs)) {
       g = std::move(gf);
       inside_radii(g, *bvh_f);
       finish_radii(g);
@@ -1275,6 +1278,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     if (symmetric) {
       tree.has_mirror = true;
       tree.mirror = x0;
+      tree.leg_pairs = leg_pairs;
     }
     place_junctions(tree);
     ChainParams cp;

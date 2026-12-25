@@ -810,7 +810,8 @@ bool symmetrize_graph(Graph &g,
                       const float x0,
                       const float tol,
                       SymmetryInfo &info,
-                      const int prefer_half)
+                      const int prefer_half,
+                      const bool leg_pairs)
 {
   const int n = g.size();
   Vector<int> live;
@@ -850,6 +851,19 @@ bool symmetrize_graph(Graph &g,
       prev = cur;
       cur = next;
       path.append(cur);
+    }
+    /* BFA - review 21 (#7373): thin legs close together under a big round body are near the plane
+     * too, both were put on it. A tip with its mirror image on the other side is one of a pair.
+     * Only for a Blob with added legs (`leg_pairs`), the other shapes keep their middle line. */
+    const float3 image(2.0f * x0 - g.P[e].x, g.P[e].y, g.P[e].z);
+    if (leg_pairs && std::any_of(live.begin(),
+                                 live.end(),
+                                 [&](const int i) {
+                                   return g.adj[i].size() == 1 && sd[i] * sd[e] < 0.0f &&
+                                          math::distance(g.P[i], image) <= tol;
+                                 }))
+    {
+      continue;
     }
     if (junc >= 0 && std::abs(sd[e]) <= LEAF_REACH * g.Rin[junc] &&
         segment_inside(mesh, bvh, g.P[e], x0) >= LEAF_INSIDE)

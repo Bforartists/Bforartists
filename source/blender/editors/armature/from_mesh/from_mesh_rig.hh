@@ -438,7 +438,8 @@ bool symmetrize_graph(Graph &g,
                       float x0,
                       float tol,
                       SymmetryInfo &info,
-                      int prefer_half = 0);
+                      int prefer_half = 0,
+                      bool leg_pairs = false);
 
 /** \} */
 
@@ -478,6 +479,9 @@ struct Tree {
   Vector<bool> stops;
   bool has_mirror = false;
   float mirror = 0.0f;
+  /** BFA - review 21 (#7373): several pairs of limbs can hang on one node (the Blob rules for side
+   * limbs added some), a fork looks for the twin of a limb among all of them. */
+  bool leg_pairs = false;
   /** Set after #place_junctions: from here on the fold-back rule applies. */
   bool final = false;
 
