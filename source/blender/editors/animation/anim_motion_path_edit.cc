@@ -754,6 +754,30 @@ uint64_t slot_selection_hash(const Object &ob)
   return hash;
 }
 
+uint64_t object_lock_hash(const Object &ob)
+{
+  uint64_t hash = 1469598103934665603ull;
+  auto mix = [&](const uint64_t v) { hash = (hash ^ v) * 1099511628211ull; };
+  animrig::slot_handle_t slot;
+  if (animrig::Action *action = object_action(ob, slot)) {
+    for (const FCurve *fcu : animrig::fcurves_for_action_slot(*action, slot)) {
+      mix(uint64_t(fcu->flag & (FCURVE_PROTECTED | FCURVE_MUTED)) << 32 |
+          uint64_t(fcu->grp ? fcu->grp->flag & (AGRP_PROTECTED | AGRP_MUTED) : 0));
+    }
+  }
+  if (const AnimData *adt = BKE_animdata_from_id(&ob.id)) {
+    mix(uint64_t(adt->flag & ADT_NLA_EDIT_ON) << 32 | uint64_t(adt->act_blendmode) << 1 |
+        uint64_t(adt->act_influence < 1.0f));
+  }
+  mix(uint64_t(ob.protectflag));
+  if (ob.pose) {
+    for (const bPoseChannel &pchan : ob.pose->chanbase) {
+      mix(uint64_t(pchan.protectflag));
+    }
+  }
+  return hash;
+}
+
 bool column_editable(Object &ob, const std::string &bone, std::string &r_reason)
 {
   const PointMode mode = column_point_mode(ob, bone);
@@ -772,6 +796,16 @@ bool column_editable(Object &ob, const std::string &bone, std::string &r_reason)
   }
   if (!choice::ALLOW_NLA_TWEAK && (adt->flag & ADT_NLA_EDIT_ON)) {
     return refuse(TIP_("Not possible in NLA tweak mode yet"));
+  }
+  /* The keys have only a part in the pose then: the point would not land where it is dragged. The
+   * modes that add to the strips below are fine while those add nothing, else #model_build finds
+   * that the values don't give the point. It can't tell for an object with a parent. */
+  if (!BLI_listbase_is_empty(&adt->nla_tracks) &&
+      (adt->act_influence < 1.0f ||
+       ELEM(adt->act_blendmode, NLASTRIP_MODE_SUBTRACT, NLASTRIP_MODE_MULTIPLY) ||
+       (bone.empty() && ob.parent && adt->act_blendmode != NLASTRIP_MODE_REPLACE)))
+  {
+    return refuse(TIP_("The Action is mixed with NLA strips"));
   }
   const Vector<FCurve *> curves = column_curves(ob, bone);
   if (frames_of(curves).is_empty()) {
@@ -866,23 +900,25 @@ mc::PosePtr pose_at(const mc::Handle handle, const int frame)
 
 }  // namespace
 
-std::optional<PathHandle> column_handles(
-    Main & /*bmain*/, Object &ob, const std::string &bone, const int frame, const mc::Handle cache)
+namespace {
+
+/** False when the key has no handle. \param curves: of the column. */
+bool key_handles(Object &ob,
+                 const std::string &bone,
+                 const PointMode mode,
+                 const eRotationModes rotmode,
+                 const Span<FCurve *> curves,
+                 const Span<std::string> bone_names,
+                 const mc::PoseFrame &pose,
+                 const int frame,
+                 PathHandle &result)
 {
-  const mc::PosePtr pose = mc::frame_data(cache, frame).poses;
-  std::string reason;
-  if (!pose || !column_editable(ob, bone, reason)) {
-    return std::nullopt;
-  }
-  const PointMode mode = column_point_mode(ob, bone);
-  const Vector<FCurve *> curves = column_curves(ob, bone);
-  const eRotationModes rotmode = column_rotmode(ob, bone);
   const Channels values = channels_at(ob, bone, curves, float(frame));
   Model model;
-  if (!model_build(ob, bone, mode, *pose, mc::bone_names(cache), values, model, reason)) {
-    return std::nullopt;
+  std::string reason;
+  if (!model_build(ob, bone, mode, pose, bone_names, values, model, reason)) {
+    return false;
   }
-  PathHandle result;
   result.frame = frame;
   result.key = model.point(values);
   for (const int side : IndexRange(2)) {
@@ -921,8 +957,27 @@ std::optional<PathHandle> column_handles(
     result.has[side] = found;
     result.pos[side] = found ? model.point(handle_values) : result.key;
   }
-  if (!result.has[0] && !result.has[1]) {
-    return std::nullopt;
+  return result.has[0] || result.has[1];
+}
+
+}  // namespace
+
+Vector<PathHandle> column_handles(Object &ob,
+                                  const std::string &bone,
+                                  const Span<int> frames,
+                                  const mc::Handle cache,
+                                  const Span<std::string> bone_names)
+{
+  const PointMode mode = column_point_mode(ob, bone);
+  const eRotationModes rotmode = column_rotmode(ob, bone);
+  const Vector<FCurve *> curves = column_curves(ob, bone);
+  Vector<PathHandle> result;
+  for (const int frame : frames) {
+    const mc::PosePtr pose = mc::frame_data(cache, frame).poses;
+    PathHandle handle;
+    if (pose && key_handles(ob, bone, mode, rotmode, curves, bone_names, *pose, frame, handle)) {
+      result.append(handle);
+    }
   }
   return result;
 }
@@ -1073,12 +1128,21 @@ void tag_keys(bContext *C, Object &ob, const float lo, const float hi)
 {
   Main *bmain = CTX_data_main(C);
   const Scene *scene = CTX_data_scene(C);
-  const AnimData *adt = BKE_animdata_from_id(&ob.id);
-  if (adt && adt->action) {
-    DEG_id_tag_update_ex(bmain, &adt->action->id, ID_RECALC_SYNC_TO_EVAL);
+  animrig::slot_handle_t slot_handle;
+  animrig::Action *action = object_action(ob, slot_handle);
+  if (action) {
+    DEG_id_tag_update_ex(bmain, &action->id, ID_RECALC_SYNC_TO_EVAL);
   }
   if (float(scene->r.cfra) >= lo && float(scene->r.cfra) <= hi) {
     DEG_id_tag_update_ex(bmain, &ob.id, ID_RECALC_ANIMATION);
+    /* Others that use the same keys. */
+    if (const animrig::Slot *slot = action ? action->slot_for_handle(slot_handle) : nullptr) {
+      for (ID *user : slot->users(*bmain)) {
+        if (user != &ob.id) {
+          DEG_id_tag_update_ex(bmain, user, ID_RECALC_ANIMATION);
+        }
+      }
+    }
   }
   WM_event_add_notifier(C, NC_ANIMATION | ND_KEYFRAME | NA_EDITED, nullptr);
   WM_event_add_notifier(C, NC_OBJECT | ND_TRANSFORM, &ob);
@@ -1173,34 +1237,68 @@ bool select_columns(bContext *C, const Vector<KeyRef> &refs, const int select_op
 
 namespace {
 
+/** The key before the gap between two keys that \a frame is in, -1 before the first and after the
+ * last key. */
+int find_segment(const FCurve &fcu, const int frame)
+{
+  for (int i = 0; i + 1 < int(fcu.totvert); i++) {
+    if (fcu.bezt[i].vec[1][0] < float(frame) && float(frame) < fcu.bezt[i + 1].vec[1][0]) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/** False with the reason when no key can be added at \a frame without another motion. */
+bool can_insert_key(const FCurve &fcu, const int frame, std::string &r_reason)
+{
+  if (!fcu.bezt || fcu.totvert == 0 || find_key(fcu, frame) >= 0) {
+    return true;
+  }
+  const int segment = find_segment(fcu, frame);
+  if (segment >= 0) {
+    if (!ELEM(fcu.bezt[segment].ipo, BEZT_IPO_CONST, BEZT_IPO_LIN, BEZT_IPO_BEZ)) {
+      r_reason = RPT_("A segment with easing can't take a key without changing its shape");
+      return false;
+    }
+    return true;
+  }
+  /* A key outside the keys of a repeated curve makes the cycle longer. */
+  for (const FModifier &fcm : fcu.modifiers) {
+    if (fcm.type == FMODIFIER_TYPE_CYCLES &&
+        !(fcm.flag & (FMODIFIER_FLAG_MUTED | FMODIFIER_FLAG_DISABLED)))
+    {
+      r_reason = RPT_("A curve is baked or changed by modifiers");
+      return false;
+    }
+  }
+  return true;
+}
+
 /** A key on the curve at \a frame that leaves its shape as it is. */
 bool insert_key_on_curve(FCurve &fcu, const int frame, std::string &r_reason)
 {
   if (find_key(fcu, frame) >= 0) {
     return false;
   }
-  if (BKE_fcurve_is_protected(fcu) || fcu.fpt || !BKE_fcurve_are_keyframes_usable(fcu)) {
+  if (BKE_fcurve_is_protected(fcu) || fcu.fpt || !BKE_fcurve_are_keyframes_usable(fcu) ||
+      !can_insert_key(fcu, frame, r_reason))
+  {
     return false;
   }
   const float x = float(frame);
-  int segment = -1;
-  for (int i = 0; i + 1 < int(fcu.totvert); i++) {
-    if (fcu.bezt[i].vec[1][0] < x && x < fcu.bezt[i + 1].vec[1][0]) {
-      segment = i;
-      break;
-    }
-  }
+  const int segment = find_segment(fcu, frame);
+  /* Before the first or after the last key: that key gets a neighbour. */
+  const bool outside = segment < 0 && fcu.totvert > 0;
+  const bool after = outside && x > fcu.bezt[0].vec[1][0];
   const float value = evaluate_fcurve_only_curve(&fcu, x);
+  const Vector<BezTriple> old(Span<BezTriple>(fcu.bezt, fcu.totvert));
   BezTriple prev = {}, next = {};
   float left[2] = {0.0f, 0.0f}, mid_l[2], mid[2], mid_r[2], right[2];
   bool split = false;
   if (segment >= 0) {
     prev = fcu.bezt[segment];
     next = fcu.bezt[segment + 1];
-    if (!ELEM(prev.ipo, BEZT_IPO_CONST, BEZT_IPO_LIN, BEZT_IPO_BEZ)) {
-      r_reason = RPT_("A segment with easing can't take a key without changing its shape");
-      return false;
-    }
     if (prev.ipo == BEZT_IPO_BEZ) {
       float v1[2], v2[2], v3[2], v4[2];
       copy_v2_v2(v1, prev.vec[1]);
@@ -1238,16 +1336,38 @@ bool insert_key_on_curve(FCurve &fcu, const int frame, std::string &r_reason)
     return false;
   }
   const int index = find_key(fcu, frame);
-  if (index < 0 || segment < 0) {
-    return index >= 0;
+  if (index < 0) {
+    return false;
   }
-  /* The insertion may have recalculated handles: put the neighbours back, and freeze their
-   * automatic handles, which would else follow the new neighbour and change the shape. */
+  /* The insertion recalculates the whole curve, and automatic handles look further than their
+   * neighbours: put all old keys back. */
+  for (const int i : old.index_range()) {
+    fcu.bezt[i < index ? i : i + 1] = old[i];
+  }
+  if (outside) {
+    /* The curve goes on in a straight line there (flat or with linear extrapolation): make the new
+     * segment that line, and keep the end key from curving towards its new neighbour. */
+    BezTriple &key = fcu.bezt[index];
+    BezTriple &old_end = fcu.bezt[after ? index - 1 : index + 1];
+    old_end.h1 = old_end.h2 = key.h1 = key.h2 = HD_FREE;
+    float third[2];
+    sub_v2_v2v2(third, key.vec[1], old_end.vec[1]);
+    mul_v2_fl(third, 1.0f / 3.0f);
+    /* The handles between the two keys, and the outer handle of the new one on the same line. */
+    add_v2_v2v2(old_end.vec[after ? 2 : 0], old_end.vec[1], third);
+    sub_v2_v2v2(key.vec[after ? 0 : 2], key.vec[1], third);
+    add_v2_v2v2(key.vec[after ? 2 : 0], key.vec[1], third);
+    (after ? old_end : key).ipo = BEZT_IPO_BEZ;
+    return true;
+  }
+  if (segment < 0) {
+    return true;
+  }
+  /* Freeze the automatic handles of the neighbours, which would else follow the new key and change
+   * the shape. */
   BezTriple &p = fcu.bezt[index - 1];
   BezTriple &key = fcu.bezt[index];
   BezTriple &n = fcu.bezt[index + 1];
-  p = prev;
-  n = next;
   for (BezTriple *bezt : {&p, &n}) {
     for (eBezTriple_Handle *handle : {&bezt->h1, &bezt->h2}) {
       if (ELEM(*handle, HD_AUTO, HD_AUTO_ANIM)) {
@@ -1381,8 +1501,10 @@ bool set_handle_type_selected(bContext *C, const int handle_type, ReportList *re
 
 namespace {
 
+/** Which curve: the slot too, several objects can share one action and have the same paths. */
 struct CurveId {
   uint32_t action_uid = 0;
+  animrig::slot_handle_t slot = 0;
   std::string path;
   int index = 0;
 };
@@ -1408,6 +1530,8 @@ struct Target {
   PointMode mode = PointMode::Loc;
   eRotationModes rotmode = ROT_MODE_QUAT;
   bool pressed = false;
+  /** The pressed point follows a parent that is moved too, its own keys stay. */
+  bool follows = false;
   mc::PosePtr pose;
   Vector<std::string> bone_names;
   Model model;
@@ -1426,7 +1550,7 @@ class EditSession {
   bool prepared = false;
   bool changed = false;
   bool limit = false;
-  /** Keys selected by the edit, a cancel puts the selection back. */
+  /** Selected keys that can't be edited, for the status bar. */
   int skipped = 0;
   /** Slip: the allowed range and what is applied. */
   int delta_min = 0, delta_max = 0, delta = 0;
@@ -1459,13 +1583,12 @@ FCurve *curve_find(Main *bmain, const CurveId &id, animrig::Action **r_action = 
   if (r_action) {
     *r_action = &action;
   }
-  FCurve *found = nullptr;
-  animrig::foreach_fcurve_in_action(action, [&](FCurve &fcu) {
-    if (!found && fcu.array_index == id.index && fcu.rna_path_ptr && id.path == fcu.rna_path_ptr) {
-      found = &fcu;
+  for (FCurve *fcu : animrig::fcurves_for_action_slot(action, id.slot)) {
+    if (fcu->array_index == id.index && fcu->rna_path_ptr && id.path == fcu->rna_path_ptr) {
+      return fcu;
     }
-  });
-  return found;
+  }
+  return nullptr;
 }
 
 Vector<BezTriple> keys_of(const FCurve &fcu)
@@ -1511,7 +1634,7 @@ Vector<CurveState> snapshot_curves(bContext *C, const Object &pressed)
         continue;
       }
       CurveState state;
-      state.id = {action->id.session_uid, fcu->rna_path_ptr, fcu->array_index};
+      state.id = {action->id.session_uid, slot, fcu->rna_path_ptr, fcu->array_index};
       state.orig = keys_of(*fcu);
       state.orig_active = fcu->active_keyframe_index;
       result.append(std::move(state));
@@ -1543,10 +1666,17 @@ void restore_start(Main *bmain, const EditSession &session)
   }
 }
 
-const Vector<BezTriple> *start_keys(const EditSession &session, const FCurve &fcu)
+/** \param ob: the owner of the curve. Other objects have curves with the same path. */
+const Vector<BezTriple> *start_keys(const EditSession &session,
+                                    const Object &ob,
+                                    const FCurve &fcu)
 {
+  animrig::slot_handle_t slot;
+  const animrig::Action *action = object_action(ob, slot);
   for (const CurveState &state : session.curves) {
-    if (state.id.index == fcu.array_index && state.id.path == fcu.rna_path_ptr) {
+    if (action && state.id.action_uid == action->id.session_uid && state.id.slot == slot &&
+        state.id.index == fcu.array_index && state.id.path == fcu.rna_path_ptr)
+    {
       return &state.start;
     }
   }
@@ -1580,9 +1710,32 @@ bool build_target(bContext *C, Target &target, std::string &r_error)
                      r_error);
 }
 
-/** True when \a bone has \a ancestor above it. */
-bool is_below(const Object &ob, const std::string &bone, const std::string &ancestor)
+/** Both read the same curves: two objects can share an Action slot. */
+bool same_curves(const Object &a, const Object &b)
 {
+  animrig::slot_handle_t slot_a, slot_b;
+  const animrig::Action *action_a = object_action(a, slot_a);
+  const animrig::Action *action_b = object_action(b, slot_b);
+  return action_a && action_a == action_b && slot_a == slot_b;
+}
+
+/** True when the bone or object has the other one above it. */
+bool is_below(const Object &ob,
+              const std::string &bone,
+              const Object &ancestor_ob,
+              const std::string &ancestor)
+{
+  if (bone.empty()) {
+    for (const Object *parent = ob.parent; parent; parent = parent->parent) {
+      if (parent == &ancestor_ob) {
+        return true;
+      }
+    }
+    return false;
+  }
+  if (&ob != &ancestor_ob) {
+    return false;
+  }
   const bPoseChannel *pchan = BKE_pose_channel_find_name(ob.pose, bone.c_str());
   for (pchan = pchan ? pchan->parent : nullptr; pchan; pchan = pchan->parent) {
     if (ancestor == pchan->name) {
@@ -1605,7 +1758,7 @@ void prepare_keys(bContext *C, EditSession &session)
     Object *ob = target_object(bmain, target);
     animrig::slot_handle_t slot;
     animrig::Action *action = ob ? object_action(*ob, slot) : nullptr;
-    if (!action) {
+    if (!action || target.follows) {
       continue;
     }
     const char *prop = target.mode == PointMode::Loc ? "location" :
@@ -1636,7 +1789,7 @@ void prepare_keys(bContext *C, EditSession &session)
           key_select_set(bezt, selected.contains(int(std::lround(bezt.vec[1][0]))));
         }
         CurveState state;
-        state.id = {action->id.session_uid, path, index};
+        state.id = {action->id.session_uid, slot, path, index};
         state.created = true;
         session.curves.append(std::move(state));
       }
@@ -1667,14 +1820,18 @@ Vector<std::pair<FCurve *, int>> driving_keys(Object &ob, const Target &target)
   return result;
 }
 
+/** A curve with the keys an update moved: key index to value change. */
+struct MovedKeys {
+  const Object *ob = nullptr;
+  Map<int, float> deltas;
+};
+
 /** Recalculate automatic handles after a value edit. Key times never change, and handles that are
- * set by hand keep their shape: they only move with their key. */
-void recalc_after_value(const EditSession &session,
-                        FCurve &fcu,
-                        const int moved,
-                        const float delta)
+ * set by hand keep their shape: they only move with their key. Once per curve, after all of its
+ * keys are written: the keys that did not move are put back from the start. */
+void recalc_after_value(const EditSession &session, FCurve &fcu, const MovedKeys &moved)
 {
-  const Vector<BezTriple> *start = start_keys(session, fcu);
+  const Vector<BezTriple> *start = start_keys(session, *moved.ob, fcu);
   BKE_fcurve_handles_recalc(fcu);
   if (!start || start->size() != int(fcu.totvert)) {
     return;
@@ -1685,7 +1842,7 @@ void recalc_after_value(const EditSession &session,
     if (ELEM(old.h1, HD_FREE, HD_ALIGN) && ELEM(old.h2, HD_FREE, HD_ALIGN)) {
       for (const int j : IndexRange(3)) {
         bezt.vec[j][0] = old.vec[j][0];
-        bezt.vec[j][1] = old.vec[j][1] + (i == moved ? delta : 0.0f);
+        bezt.vec[j][1] = old.vec[j][1] + moved.deltas.lookup_default(i, 0.0f);
       }
     }
     else {
@@ -1696,14 +1853,27 @@ void recalc_after_value(const EditSession &session,
   }
 }
 
-void write_key_values(EditSession &session, Object &ob, const Target &target, const Channels &c)
+void write_key_values(EditSession &session,
+                      Object &ob,
+                      const Target &target,
+                      const Channels &c,
+                      Map<FCurve *, MovedKeys> &r_moved)
 {
   for (const auto &[fcu, i] : driving_keys(ob, target)) {
     const float value = channel_value(c, target.mode, fcu->array_index);
     const float delta = value - fcu->bezt[i].vec[1][1];
     BKE_fcurve_keyframe_move_value_with_handles(&fcu->bezt[i], value);
-    recalc_after_value(session, *fcu, i, delta);
+    MovedKeys &moved = r_moved.lookup_or_add_default(fcu);
+    moved.ob = &ob;
+    moved.deltas.add(i, delta);
     session.changed |= std::abs(delta) > 0.0f;
+  }
+}
+
+void recalc_moved(const EditSession &session, const Map<FCurve *, MovedKeys> &moved)
+{
+  for (const auto &item : moved.items()) {
+    recalc_after_value(session, *item.key, item.value);
   }
 }
 
@@ -1848,6 +2018,9 @@ void slip_curve(FCurve &fcu, const Set<int> &selected, const int delta)
     if (old[i].ipo == BEZT_IPO_BEZ) {
       BKE_fcurve_correct_bezpart(v1, v2, v3, v4);
     }
+    if (v4[0] - v1[0] < 1e-4f) {
+      continue; /* Two keys on one time have no segment to stretch. */
+    }
     const float t0 = fcu.bezt[i].vec[1][0], t1 = fcu.bezt[i + 1].vec[1][0];
     const float scale = (t1 - t0) / (v4[0] - v1[0]);
     fcu.bezt[i].vec[2][0] = t0 + (v2[0] - v1[0]) * scale;
@@ -1988,8 +2161,14 @@ EditSessionPtr edit_begin(
         other.object = column.ob->id.name + 2;
         other.bone = column.bone;
         other.frame = frame;
-        if (other.object_uid == pressed.object_uid && other.bone == pressed.bone &&
-            frame == pressed.frame)
+        /* Also keys of a shared Action that are in the edit already: the pressed point has to land
+         * under the mouse, and a second slip would move the keys twice. */
+        if (std::any_of(session->targets.begin(),
+                        session->targets.end(),
+                        [&](const Target &target) {
+                          return target.frame == frame && target.bone == column.bone &&
+                                 same_curves(*target_object(bmain, target), *column.ob);
+                        }))
         {
           continue;
         }
@@ -2013,17 +2192,38 @@ EditSessionPtr edit_begin(
     }
   }
   if (kind == EditKind::Move) {
-    /* A bone follows its parent: of two selected keys on one chain at one frame only the upper
-     * one is moved. */
+    /* A curve without a key at the frame gets one. Where that would change the motion the edit
+     * can't be made: without that channel the point would go somewhere else. */
+    auto can_prepare = [&](const Target &target, std::string &r_reason) {
+      const Object &owner = *target_object(bmain, target);
+      for (const FCurve *fcu : column_curves(owner, target.bone)) {
+        if (curve_is_driving(*fcu, target.bone, target.mode, target.rotmode) &&
+            !can_insert_key(*fcu, target.frame, r_reason))
+        {
+          return false;
+        }
+      }
+      return true;
+    };
+    if (!can_prepare(session->targets.first(), r_error)) {
+      edit_cancel(C, *session);
+      return nullptr;
+    }
+    std::string reason;
+    session->skipped += int(session->targets.remove_if(
+        [&](const Target &target) { return !target.pressed && !can_prepare(target, reason); }));
+    /* A bone or object follows its parent: of two selected keys on one chain at one frame only the
+     * upper one is moved, or the lower one would move twice. */
     Vector<Target> roots;
-    for (const Target &target : session->targets) {
+    for (Target &target : session->targets) {
       const Object *owner = target_object(bmain, target);
       const bool covered = std::any_of(
           session->targets.begin(), session->targets.end(), [&](const Target &other) {
-            return !target.bone.empty() && other.object_uid == target.object_uid &&
-                   other.frame == target.frame && is_below(*owner, target.bone, other.bone);
+            return other.frame == target.frame && other.bone.empty() == target.bone.empty() &&
+                   is_below(*owner, target.bone, *target_object(bmain, other), other.bone);
           });
       if (!covered || target.pressed) {
+        target.follows = covered;
         roots.append(target);
       }
     }
@@ -2194,14 +2394,18 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
 
   switch (session.kind) {
     case EditKind::Move: {
+      Map<FCurve *, MovedKeys> moved;
       for (const Target &target : session.targets) {
-        if (Object *owner = target_object(bmain, target)) {
+        Object *owner = target_object(bmain, target);
+        if (owner && !target.follows) {
           write_key_values(session,
                            *owner,
                            target,
-                           target.model.solve(target.values, target.model.point0 + input.delta));
+                           target.model.solve(target.values, target.model.point0 + input.delta),
+                           moved);
         }
       }
+      recalc_moved(session, moved);
       break;
     }
     case EditKind::Slip: {
@@ -2240,7 +2444,9 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
       const float3 target = arc_point(session, g);
       const Channels solved = pressed.model.solve(along, target);
       session.error = math::distance(pressed.model.point(solved), target);
-      write_key_values(session, *ob, pressed, solved);
+      Map<FCurve *, MovedKeys> moved;
+      write_key_values(session, *ob, pressed, solved, moved);
+      recalc_moved(session, moved);
       break;
     }
     case EditKind::Handle: {

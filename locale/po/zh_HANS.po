@@ -185401,6 +185401,10 @@ msgid "Not possible in NLA tweak mode yet"
 msgstr "暂时无法在 NLA 调整模式下进行"
 
 # BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "动作与 NLA 片段混合"
+
+# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "有通道被锁定"
 

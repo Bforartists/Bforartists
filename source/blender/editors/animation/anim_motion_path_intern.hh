@@ -14,11 +14,11 @@
 
 #pragma once
 
-#include <optional>
 #include <string>
 
 #include "BLI_math_vector_types.hh"
 #include "BLI_set.hh"
+#include "BLI_span.hh"
 #include "BLI_vector.hh"
 
 #include "ED_anim_motion_path.hh"
@@ -61,9 +61,18 @@ uint64_t slot_selection_hash(const Object &ob);
 /** False with the reason: this path can never be edited in the current state. */
 bool column_editable(Object &ob, const std::string &bone, std::string &r_reason);
 
-/** The handles of a selected key, for drawing and picking. Nothing when it has none. */
-std::optional<PathHandle> column_handles(
-    Main &bmain, Object &ob, const std::string &bone, int frame, const motion_cache::Handle cache);
+/** A hash of what the user can lock or mute without changing the motion: tells the runtime to ask
+ * #column_editable again. */
+uint64_t object_lock_hash(const Object &ob);
+
+/** The handles of the selected keys at \a frames of an editable column, for drawing and picking.
+ * Keys without one are left out. For all frames at once: finding the curves of a column walks the
+ * whole slot. \param bone_names: of \a cache. */
+Vector<PathHandle> column_handles(Object &ob,
+                                  const std::string &bone,
+                                  Span<int> frames,
+                                  motion_cache::Handle cache,
+                                  Span<std::string> bone_names);
 
 /* Selection and key operations of the operators. All return false when nothing changed. */
 

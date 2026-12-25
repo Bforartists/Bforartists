@@ -185301,6 +185301,10 @@ msgid "Not possible in NLA tweak mode yet"
 msgstr "Aún no es posible en el modo de ajuste NLA"
 
 # BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "La acción está mezclada con tiras NLA"
+
+# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Hay un canal bloqueado"
 

@@ -185336,6 +185336,10 @@ msgid "Not possible in NLA tweak mode yet"
 msgstr "Chưa thể thực hiện trong chế độ tinh chỉnh NLA"
 
 # BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "Hành động được trộn với các dải NLA"
+
+# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Một kênh đang bị khóa"
 

@@ -138217,6 +138217,10 @@ msgid "Not possible in NLA tweak mode yet"
 msgstr "NLA ince ayar modunda henüz mümkün değil"
 
 # BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "Eylem NLA şeritleriyle karıştırılmış"
+
+# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Bir kanal kilitli"
 
