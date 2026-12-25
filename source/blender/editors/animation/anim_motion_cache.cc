@@ -1628,12 +1628,19 @@ static std::string hex(const uint v)
  * The original ID of a flagged graph ID, or nullptr. Found by name in Main and accepted only if it
  * is the very pointer the graph holds, so a deleted ID (whose pointer the graph still holds) is
  * never dereferenced.
+ *
+ * An ID the graph has not evaluated yet (a mesh that was hidden and shown again, before the next
+ * fill) has an empty copy: no type and no name, so there is nothing to look up. The callers then
+ * assume a change.
  */
 static const ID *find_original(Cache &c,
                                const short type,
                                const std::string &name_with_code,
                                const ID *held)
 {
+  if (name_with_code.size() <= 2) {
+    return nullptr;
+  }
   const ID *id = BKE_libblock_find_name(c.bmain, type, name_with_code.c_str() + 2);
   return (id == held) ? id : nullptr;
 }
