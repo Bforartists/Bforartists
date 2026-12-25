@@ -709,48 +709,53 @@ void OBJECT_OT_armature_from_selection(wmOperatorType *ot)
   ot->ui = armature_from_selection_ui;
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 
+  /* BFA - existing icons (#7381): Auto as in Armature from Mesh, Parent > Object, and Separate
+   * Pieces of Armature from Mesh for the parts. */
   static const EnumPropertyItem hierarchy_items[] = {
       {int(Hierarchy::Auto),
        "AUTO",
-       0,
+       ICON_AUTO,
        "Auto",
        "Use the object parents when there are any, else build the bones from the parts"},
       {int(Hierarchy::Objects),
        "OBJECTS",
-       0,
+       ICON_PARENT_OBJECT,
        "From Objects",
        "The bones follow the parents of the objects"},
       {int(Hierarchy::Parts),
        "PARTS",
-       0,
+       ICON_SEPARATE_LOOSE,
        "From Parts",
        "Large parts are parents, small parts that touch them are children"},
   };
+  /* BFA - as snap to Origin and the Bounding Box Center pivot (#7381). */
   static const EnumPropertyItem joint_items[] = {
       {int(Joints::Origins),
        "ORIGINS",
-       0,
+       ICON_OBJECT_ORIGIN,
        "Object Origins",
        "Each bone starts at the origin of its object. An origin that is far from its part, or in "
        "the middle of a long part, is replaced by the end of the part's center line"},
       {int(Joints::Centers),
        "CENTERS",
-       0,
+       ICON_PIVOT_BOUNDBOX,
        "Part Centers",
        "Each bone lies on the long center line of its part"},
   };
+  /* BFA - as Parent > Bone, the Armature modifier that Rigid adds, and the None of the Weights
+   * of Armature from Mesh (#7381). */
   static const EnumPropertyItem bind_items[] = {
       {int(Bind::Parented),
        "PARENTED",
-       0,
+       ICON_PARENT_BONE,
        "Parented",
        "Each object is a child of its bone. No modifier, no vertex groups"},
       {int(Bind::Rigid),
        "RIGID",
-       0,
+       ICON_MOD_ARMATURE,
        "Rigid",
        "Each mesh gets an Armature modifier and one vertex group"},
-      {int(Bind::None), "NONE", 0, "None", "Make the bones only"},
+      {int(Bind::None), "NONE", ICON_X, "None", "Make the bones only"},
   };
 
   rna::StructBuilder srna = ot->srna;
