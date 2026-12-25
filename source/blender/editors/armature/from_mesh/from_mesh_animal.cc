@@ -1130,6 +1130,11 @@ bool place_animal_head(const PartsContext &ctx,
                 std::abs(middle.y - joint.y) < 3.5f * R + head.length) ||
                (pb.side[k] == 0 && runs_past(b)));
   }
+  /* BFA - a bone that was given back because something on it stays is never dropped again. Without
+   * this memory an ear bone with a kept bone on it, on a dropped bone, was dropped and given back
+   * for ever: the program stopped responding, and Esc is not read in here. Now every step drops a
+   * bone or marks one that stays, each at most once, so it ends. */
+  Vector<bool> stays(count, false);
   for (bool changed = true; changed;) {
     changed = false;
     for (const int k : IndexRange(count)) {
@@ -1140,11 +1145,12 @@ bool place_animal_head(const PartsContext &ctx,
         const float3 tip = pb.bones[k].tail;
         on_head &= tip.z > joint.z - R && std::abs(tip.y - joint.y) < 3.0f * R + head.length &&
                    role_of(k) != "leg" && !base_name(pb.bones[k]).starts_with("leg");
-        if (on_head) {
+        if (on_head && !stays[k]) {
           drop[k] = true;
         }
         else {
           drop[up] = false;
+          stays[up] = true;
         }
         changed = true;
       }
