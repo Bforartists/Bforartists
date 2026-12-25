@@ -403,6 +403,12 @@ Tree make_tree(Graph &g, const int root)
   par[root] = -1;
   heap.push({0.0f, root});
   const bool use_primary = !g.primary.is_empty();
+  /* BFA - a root on the mirrored half (a piece without a node on the plane) grows nothing: its
+   * twin on the primary half makes both sides. #place_junctions of an earlier piece can link such
+   * a root to the plane (seen with a low Max Bones and a Variation). Growing from it, the
+   * mirroring below gave the root a parent of its own, and #Tree::order went round in that loop
+   * until the memory was used up. */
+  const bool mirrored_root = use_primary && !g.is_primary(root);
   while (!heap.empty()) {
     const auto [d, u] = heap.top();
     heap.pop();
@@ -410,7 +416,7 @@ Tree make_tree(Graph &g, const int root)
       continue;
     }
     for (const int v : g.adj[u]) {
-      if (use_primary && !g.is_primary(v)) {
+      if (mirrored_root || (use_primary && !g.is_primary(v))) {
         continue;
       }
       const float nd = d + math::distance(g.P[u], g.P[v]);
