@@ -52,6 +52,8 @@ void action_operatortypes()
   WM_operatortype_append(ACTION_OT_bake_keys);
   WM_operatortype_append(ACTION_OT_clean);
   WM_operatortype_append(ACTION_OT_delete);
+  WM_operatortype_append(ACTION_OT_insert_gap);
+  WM_operatortype_append(ACTION_OT_remove_gap);
   WM_operatortype_append(ACTION_OT_duplicate);
   WM_operatortype_append(ACTION_OT_keyframe_insert);
   WM_operatortype_append(ACTION_OT_copy);

@@ -421,6 +421,21 @@ class DOPESHEET_PT_keytab_duplicate(DopesheetKeyPanel):
         draw_entries(self.layout, context, entries)
 
 
+class DOPESHEET_PT_keytab_time_gap(DopesheetKeyPanel):
+    bl_label = "Time Gap"
+
+    @classmethod
+    def poll(cls, context):
+        return super().poll(context) and context.space_data.mode in {'DOPESHEET_EDITOR', 'ACTION', 'SHAPEKEY'}
+
+    def draw(self, context):
+        entries = (
+            OperatorEntry("action.insert_gap", icon="KEYFRAMES_INSERT"),
+            OperatorEntry("action.remove_gap", icon="KEYFRAMES_REMOVE"),
+        )
+        draw_entries(self.layout, context, entries)
+
+
 class DOPESHEET_PT_keytab_clean(DopesheetKeyPanel):
     bl_label = "Clean"
 
@@ -509,6 +524,7 @@ classes = (
     DOPESHEET_PT_keytab_mirror,
     DOPESHEET_PT_keytab_copy_paste,
     DOPESHEET_PT_keytab_duplicate,
+    DOPESHEET_PT_keytab_time_gap,
     DOPESHEET_PT_keytab_clean,
     DOPESHEET_PT_keytab_bake,
     DOPESHEET_PT_keytab_breakdown,
