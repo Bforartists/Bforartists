@@ -185054,3 +185054,323 @@ msgstr "Базовое вращение кончика кисти вокруг �
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Вращение текстуры трафарета\nГорячая клавиша в стандартной раскладке: Ctrl + перетаскивание правой кнопкой мыши\nГорячая клавиша текстуры маски в стандартной раскладке: Ctrl + Alt + перетаскивание правой кнопкой мыши"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "Медленно — холодный цвет, быстро — тёплый"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "Равномерность"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "Равномерно — зелёный, рывками — красный"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "Один цвет для всей траектории"
+
+# BFA - machine translated, please review
+msgid "Scene / Preview Range"
+msgstr "Диапазон сцены / предпросмотра"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "Весь диапазон воспроизведения"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "Только кадры рядом с текущим"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "Как в сцене"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "Использовать подразделение модификаторов для вида"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "Обзор движения"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "Настройки траекторий в реальном времени и кальки"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "Показывать траектории и кальку выделенных костей или объектов в реальном времени"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "Траектории выделенных костей или объектов, обновляемые по мере правки"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Цвет по"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "Что показывает цвет траектории"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "Какие кадры охватывают траектории"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "Кадры траектории до текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "Кадры траектории после текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "Непрозрачность траекторий"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "Толщина линии траектории"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "Точки кадров"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "Точка на каждом кадре"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "Метки интервалов"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "Короткая метка поперёк траектории на каждом кадре, чтобы по интервалам читался тайминг"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "Точки, где стоят ключевые кадры"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "Шкала скорости"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Расстояние за кадр, получающее самый тёплый цвет, 0 — автоматически"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "Полупрозрачные копии персонажа в других кадрах"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts before the current frame"
+msgstr "Количество призраков до текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts after the current frame"
+msgstr "Количество призраков после текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Frames between two ghosts"
+msgstr "Кадров между двумя призраками"
+
+# BFA - machine translated, please review
+msgid "Ghosts along the whole range instead of around one frame"
+msgstr "Призраки по всему диапазону, а не вокруг одного кадра"
+
+# BFA - machine translated, please review
+msgid "Ghost Limit"
+msgstr "Лимит призраков"
+
+# BFA - machine translated, please review
+msgid "Most ghosts of Show All, the step grows when the range needs more"
+msgstr "Максимум призраков при «Показать все», шаг растёт, если диапазону нужно больше"
+
+# BFA - machine translated, please review
+msgid "Hover Ghost"
+msgstr "Призрак при наведении"
+
+# BFA - machine translated, please review
+msgid "Show the ghost of the frame under the mouse on a path"
+msgstr "Показывать призрак кадра под курсором на траектории"
+
+# BFA - machine translated, please review
+msgid "Opacity of the ghosts"
+msgstr "Непрозрачность призраков"
+
+# BFA - machine translated, please review
+msgid "Ghosts get weaker the further they are in time"
+msgstr "Чем дальше по времени, тем слабее призраки"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest ghost is"
+msgstr "Насколько слабее самый дальний призрак"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "Тепловая карта"
+
+# BFA - machine translated, please review
+msgid "Tint ghosts with the path color of their frame"
+msgstr "Окрашивать призраки цветом траектории их кадра"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Использовать свои цвета вместо цветов кадров темы"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts before the current frame"
+msgstr "Цвет призраков до текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts after the current frame"
+msgstr "Цвет призраков после текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "Показывать при воспроизведении"
+
+# BFA - machine translated, please review
+msgid "Keep the ghosts visible while the animation plays"
+msgstr "Оставлять призраки видимыми во время воспроизведения анимации"
+
+# BFA - machine translated, please review
+msgid "Ghost Detail"
+msgstr "Детализация призраков"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the ghost meshes, lower is faster"
+msgstr "Наибольший уровень подразделения мешей призраков, чем ниже, тем быстрее"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "Память (МБ)"
+
+# BFA - machine translated, please review
+msgid "Memory for the ghost meshes of one character, 0 is no limit"
+msgstr "Память для мешей призраков одного персонажа, 0 — без ограничения"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "Макс. объектов"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "Наибольшее число объектов с траекториями одновременно"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "Состояние кэша"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "Показывать во вьюпорте заполнение кэша движения"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "Радиус выбора"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "Насколько близко должен быть курсор к точке траектории, чтобы выбрать её"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "симуляция ткани"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "симуляция мягкого тела"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "волосы или частицы"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "физика твёрдых тел"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "симуляция жидкости"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "динамическая краска"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "запечённый океан"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "запечённая симуляция"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "модификатор «Построение»"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "геометрические ноды, использующие время сцены"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "симуляция геометрических нодов"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "симуляция IK"
+
+# BFA - machine translated, please review
+msgid "No ghost for {}: {}"
+msgstr "Нет призрака для {}: {}"
+
+# BFA - machine translated, please review
+msgid "No path or ghost for {}: {}"
+msgstr "Нет траектории и призрака для {}: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "Обзор движения работает в режиме объекта и режиме позы"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "Для обзора движения нужно окно"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "Сначала включите обзор движения"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "Нет траекторий в реальном времени для запекания"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "Траекториям нужен диапазон из двух или более кадров"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "Показать или скрыть траектории в реальном времени и кальку в 3D-видах"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "Запечь в старые траектории"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames"
+msgstr "Сохранить траектории реального времени как траектории Blender по тем же кадрам"
+
+# BFA - machine translated, please review
+msgid "Housekeeping"
+msgstr "Обслуживание"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "Старая траектория"

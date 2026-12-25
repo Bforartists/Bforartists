@@ -168419,3 +168419,323 @@ msgstr "브러시 팁의 중심을 기준으로 한 기본 회전\n기본 키맵
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "스텐실 텍스처의 회전\n기본 키맵 단축키: Ctrl + 마우스 오른쪽 버튼 드래그\n마스크 텍스처 기본 키맵 단축키: Ctrl + Alt + 마우스 오른쪽 버튼 드래그"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "느리면 차가운 색, 빠르면 따뜻한 색"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "균일도"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "균일하면 녹색, 튀면 빨간색"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "경로 전체를 한 색으로"
+
+# BFA - machine translated, please review
+msgid "Scene / Preview Range"
+msgstr "씬 / 미리보기 범위"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "전체 재생 범위"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "현재 프레임 근처의 프레임만"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "씬 설정 따름"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "모디파이어의 뷰포트 섭디비전 사용"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "모션 뷰"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "실시간 모션 경로와 어니언 스킨 설정"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "선택한 본이나 오브젝트의 실시간 모션 경로와 어니언 스킨 표시"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "선택한 본이나 오브젝트의 실시간 모션 경로, 편집하는 대로 갱신됨"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "색상 기준"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "경로 색상이 나타내는 것"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "경로가 포함하는 프레임"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "현재 프레임 이전의 경로 프레임"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "현재 프레임 이후의 경로 프레임"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "경로의 불투명도"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "경로 선의 두께"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "프레임 점"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "모든 프레임에 점 표시"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "간격 눈금"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "모든 프레임에서 경로를 가로지르는 짧은 표시, 간격이 타이밍으로 읽힘"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "키프레임이 있는 점"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "속도 스케일"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "가장 따뜻한 색이 되는 프레임당 거리, 0은 자동"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "다른 프레임의 캐릭터를 반투명하게 복사해 표시"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts before the current frame"
+msgstr "현재 프레임 이전의 고스트 수"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts after the current frame"
+msgstr "현재 프레임 이후의 고스트 수"
+
+# BFA - machine translated, please review
+msgid "Frames between two ghosts"
+msgstr "두 고스트 사이의 프레임 수"
+
+# BFA - machine translated, please review
+msgid "Ghosts along the whole range instead of around one frame"
+msgstr "한 프레임 주변이 아닌 전체 범위에 고스트 표시"
+
+# BFA - machine translated, please review
+msgid "Ghost Limit"
+msgstr "고스트 제한"
+
+# BFA - machine translated, please review
+msgid "Most ghosts of Show All, the step grows when the range needs more"
+msgstr "\"모두 표시\"의 최대 고스트 수, 범위에 더 필요하면 간격이 늘어남"
+
+# BFA - machine translated, please review
+msgid "Hover Ghost"
+msgstr "호버 고스트"
+
+# BFA - machine translated, please review
+msgid "Show the ghost of the frame under the mouse on a path"
+msgstr "경로에서 마우스 아래 프레임의 고스트 표시"
+
+# BFA - machine translated, please review
+msgid "Opacity of the ghosts"
+msgstr "고스트의 불투명도"
+
+# BFA - machine translated, please review
+msgid "Ghosts get weaker the further they are in time"
+msgstr "시간상 멀수록 고스트가 옅어짐"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest ghost is"
+msgstr "가장 먼 고스트가 얼마나 옅은지"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "히트 맵"
+
+# BFA - machine translated, please review
+msgid "Tint ghosts with the path color of their frame"
+msgstr "고스트를 해당 프레임의 경로 색상으로 물들임"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "테마의 프레임 색상 대신 직접 정한 색상 사용"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts before the current frame"
+msgstr "현재 프레임 이전 고스트의 색상"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts after the current frame"
+msgstr "현재 프레임 이후 고스트의 색상"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "재생 중 표시"
+
+# BFA - machine translated, please review
+msgid "Keep the ghosts visible while the animation plays"
+msgstr "애니메이션 재생 중에도 고스트 표시"
+
+# BFA - machine translated, please review
+msgid "Ghost Detail"
+msgstr "고스트 디테일"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the ghost meshes, lower is faster"
+msgstr "고스트 메시의 최대 섭디비전 단계, 낮을수록 빠름"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "메모리 (MB)"
+
+# BFA - machine translated, please review
+msgid "Memory for the ghost meshes of one character, 0 is no limit"
+msgstr "캐릭터 하나의 고스트 메시에 쓰는 메모리, 0은 무제한"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "최대 오브젝트 수"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "동시에 경로를 표시하는 최대 오브젝트 수"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "캐시 상태"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "모션 캐시가 채워진 정도를 뷰포트에 표시"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "선택 반경"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "경로 점을 선택하려면 마우스가 얼마나 가까워야 하는지"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "천 시뮬레이션"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "소프트 바디 시뮬레이션"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "헤어 또는 파티클"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "리지드 바디 물리"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "유체 시뮬레이션"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "다이내믹 페인트"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "베이크된 바다"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "베이크된 시뮬레이션"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "빌드 모디파이어"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "씬 시간을 사용하는 지오메트리 노드"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "지오메트리 노드 시뮬레이션"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "IK 시뮬레이션"
+
+# BFA - machine translated, please review
+msgid "No ghost for {}: {}"
+msgstr "{}의 고스트 없음: {}"
+
+# BFA - machine translated, please review
+msgid "No path or ghost for {}: {}"
+msgstr "{}의 경로와 고스트 없음: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "모션 뷰는 오브젝트 모드와 포즈 모드에서 작동합니다"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "모션 뷰에는 창이 필요합니다"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "먼저 모션 뷰를 켜세요"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "베이크할 실시간 모션 경로가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "모션 경로에는 두 프레임 이상의 범위가 필요합니다"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "3D 뷰에서 실시간 모션 경로와 어니언 스킨을 표시하거나 숨김"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "레거시 모션 경로로 베이크"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames"
+msgstr "실시간 모션 경로를 같은 프레임 범위의 블렌더 모션 경로로 저장"
+
+# BFA - machine translated, please review
+msgid "Housekeeping"
+msgstr "관리"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "레거시 모션 경로"

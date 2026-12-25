@@ -185904,3 +185904,323 @@ msgstr "ブラシ先端の中心を軸にした基本の回転\nデフォルト�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "ステンシルテクスチャーの回転\nデフォルトキーマップのショートカット: Ctrl + 右ボタンドラッグ\nマスクテクスチャーのデフォルトキーマップのショートカット: Ctrl + Alt + 右ボタンドラッグ"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "遅いほど寒色、速いほど暖色"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "均一性"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "均一は緑、ガタつきは赤"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "パス全体を1色で表示"
+
+# BFA - machine translated, please review
+msgid "Scene / Preview Range"
+msgstr "シーン/プレビュー範囲"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "再生範囲全体"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "現在のフレーム付近のみ"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "シーンに従う"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "モディファイアーのビューポート細分化を使用する"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "モーションビュー"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "リアルタイムのモーションパスとオニオンスキンの設定"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "選択中のボーンやオブジェクトのリアルタイムのモーションパスとオニオンスキンを表示する"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "選択中のボーンやオブジェクトのリアルタイムのモーションパス。編集に合わせて更新されます"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "色の基準"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "パスの色が示すもの"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "パスが対象とするフレーム"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "現在のフレームより前のパスのフレーム"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "現在のフレームより後のパスのフレーム"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "パスの不透明度"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "パスの線の太さ"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "フレームの点"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "各フレームに点を表示"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "間隔の目盛り"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "各フレームでパスを横切る短い印。間隔からタイミングが読み取れます"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "キーフレームの位置の点"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "速度スケール"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "最も暖かい色になる1フレームあたりの距離。0は自動"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "他のフレームのキャラクターを半透明で表示"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts before the current frame"
+msgstr "現在のフレームより前のゴーストの数"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts after the current frame"
+msgstr "現在のフレームより後のゴーストの数"
+
+# BFA - machine translated, please review
+msgid "Frames between two ghosts"
+msgstr "ゴースト間のフレーム数"
+
+# BFA - machine translated, please review
+msgid "Ghosts along the whole range instead of around one frame"
+msgstr "1つのフレームの周囲ではなく範囲全体にゴーストを表示"
+
+# BFA - machine translated, please review
+msgid "Ghost Limit"
+msgstr "ゴースト上限"
+
+# BFA - machine translated, please review
+msgid "Most ghosts of Show All, the step grows when the range needs more"
+msgstr "「すべて表示」の最大ゴースト数。範囲に対して足りない場合は間隔が広がります"
+
+# BFA - machine translated, please review
+msgid "Hover Ghost"
+msgstr "ホバーゴースト"
+
+# BFA - machine translated, please review
+msgid "Show the ghost of the frame under the mouse on a path"
+msgstr "パス上でマウスの下にあるフレームのゴーストを表示"
+
+# BFA - machine translated, please review
+msgid "Opacity of the ghosts"
+msgstr "ゴーストの不透明度"
+
+# BFA - machine translated, please review
+msgid "Ghosts get weaker the further they are in time"
+msgstr "時間的に離れたゴーストほど薄くなります"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest ghost is"
+msgstr "最も遠いゴーストをどれだけ薄くするか"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "ヒートマップ"
+
+# BFA - machine translated, please review
+msgid "Tint ghosts with the path color of their frame"
+msgstr "ゴーストをそのフレームのパスの色で着色する"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "テーマのフレーム色の代わりに独自の色を使用する"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts before the current frame"
+msgstr "現在のフレームより前のゴーストの色"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts after the current frame"
+msgstr "現在のフレームより後のゴーストの色"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "再生中も表示"
+
+# BFA - machine translated, please review
+msgid "Keep the ghosts visible while the animation plays"
+msgstr "アニメーションの再生中もゴーストを表示したままにする"
+
+# BFA - machine translated, please review
+msgid "Ghost Detail"
+msgstr "ゴーストの詳細度"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the ghost meshes, lower is faster"
+msgstr "ゴーストメッシュの最大細分化レベル。低いほど高速"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "メモリ (MB)"
+
+# BFA - machine translated, please review
+msgid "Memory for the ghost meshes of one character, 0 is no limit"
+msgstr "キャラクター1体分のゴーストメッシュ用メモリ。0は無制限"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "最大オブジェクト数"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "同時にパスを表示するオブジェクトの最大数"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "キャッシュ状況"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "モーションキャッシュの充填状況をビューポートに表示"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "選択半径"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "パスの点を選ぶのに必要なマウスの近さ"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "クロスシミュレーション"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "ソフトボディシミュレーション"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "ヘアーまたはパーティクル"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "リジッドボディ物理"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "流体シミュレーション"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "ダイナミックペイント"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "ベイク済みの海洋"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "ベイク済みのシミュレーション"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "ビルドモディファイアー"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "シーン時間を使うジオメトリノード"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "ジオメトリノードのシミュレーション"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "IKシミュレーション"
+
+# BFA - machine translated, please review
+msgid "No ghost for {}: {}"
+msgstr "{} のゴーストはありません: {}"
+
+# BFA - machine translated, please review
+msgid "No path or ghost for {}: {}"
+msgstr "{} のパスとゴーストはありません: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "モーションビューはオブジェクトモードとポーズモードで使えます"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "モーションビューにはウィンドウが必要です"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "先にモーションビューをオンにしてください"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "ベイクできるリアルタイムのモーションパスがありません"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "モーションパスには2フレーム以上の範囲が必要です"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "3Dビューのリアルタイムのモーションパスとオニオンスキンを表示/非表示"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "従来のモーションパスにベイク"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames"
+msgstr "リアルタイムのモーションパスを同じフレーム範囲でBlenderのモーションパスとして保存する"
+
+# BFA - machine translated, please review
+msgid "Housekeeping"
+msgstr "管理"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "従来のモーションパス"

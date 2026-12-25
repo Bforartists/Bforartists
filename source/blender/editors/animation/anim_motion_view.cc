@@ -48,6 +48,13 @@
  * - While the interface is locked (bake, locked render) the window manager calls no UI handler,
  *   so nothing ticks.
  *
+ * On and off:
+ * - The switch is a scene setting (anim_motion_view_settings.cc). The runtime follows it: the
+ *   operator and the RNA property start and stop, and so do the callbacks after a file load and
+ *   undo (#sync_runtime). A host window that changes to a scene with the switch off leaves the
+ *   timer running with nothing published, so changing back shows the paths again.
+ * - Background mode never starts on its own, there is no view.
+ *
  * Ends of life:
  * - Toggled off: timer removed, handlers flagged, our caches freed, snapshot cleared.
  * - The host window closes: moved to another window that shows the same scene, else off.
@@ -65,6 +72,8 @@
 #include <mutex>
 #include <string>
 #include <tuple>
+
+#include <fmt/format.h>
 
 #include "BLI_fileops.hh"
 #include "BLI_listbase.hh"
@@ -88,16 +97,21 @@
 
 #include "BKE_action.hh"
 #include "BKE_anim_data.hh"
+#include "BKE_anim_visualization.h"
 #include "BKE_blender.hh"
 #include "BKE_callbacks.hh"
 #include "BKE_context.hh"
+#include "BKE_global.hh"
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
+#include "BKE_library.hh"
 #include "BKE_main.hh"
 #include "BKE_nla.hh"
 #include "BKE_object.hh"
 #include "BKE_report.hh"
 #include "BKE_screen.hh"
+
+#include "BLT_translation.hh"
 
 #include "ANIM_action.hh"
 #include "ANIM_action_iterators.hh"
@@ -110,8 +124,11 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "ED_anim_api.hh"
 #include "ED_anim_motion_cache.hh"
 #include "ED_anim_motion_view.hh"
+#include "ED_armature.hh"
+#include "ED_object.hh"
 #include "ED_screen.hh"
 #include "ED_view3d.hh"
 
@@ -304,6 +321,8 @@ struct Runtime {
   int cfra = 0;
   /** The current frame changed in this step while nothing is hovered. */
   bool frame_changed = false;
+  /** See #notices_get. */
+  std::string notices;
   Counters counters;
 };
 
@@ -515,10 +534,10 @@ void path_frame_range(const Scene &scene, const Settings &settings, int &r_start
   const bool preview = (scene.r.flag & SCER_PRV_RANGE) != 0;
   r_start = preview ? scene.r.psfra : scene.r.sfra;
   r_end = std::max(preview ? scene.r.pefra : scene.r.efra, r_start);
-  if (settings.path_window > 0) {
+  if (settings.path_range == PATH_RANGE_AROUND) {
     /* Around the current frame, inside the range. The current frame may be outside of it. */
-    r_start = std::max(r_start, scene.r.cfra - settings.path_window);
-    r_end = std::max(std::min(r_end, scene.r.cfra + settings.path_window), r_start);
+    r_start = std::max(r_start, scene.r.cfra - settings.path_before);
+    r_end = std::max(std::min(r_end, scene.r.cfra + settings.path_after), r_start);
   }
 }
 
@@ -1199,6 +1218,82 @@ std::string status_text(const Span<Subject> subjects, const int start, const int
   return "Motion cache: filling " + std::to_string(have) + "/" + std::to_string(want);
 }
 
+const char *exclusion_reason_text(const mc::ExclusionReason reason)
+{
+  switch (reason) {
+    case mc::ExclusionReason::Cloth:
+      return IFACE_("cloth simulation");
+    case mc::ExclusionReason::SoftBody:
+      return IFACE_("soft body simulation");
+    case mc::ExclusionReason::Particles:
+      return IFACE_("hair or particles");
+    case mc::ExclusionReason::RigidBody:
+      return IFACE_("rigid body physics");
+    case mc::ExclusionReason::Fluid:
+      return IFACE_("fluid simulation");
+    case mc::ExclusionReason::DynamicPaint:
+      return IFACE_("dynamic paint");
+    case mc::ExclusionReason::OceanCache:
+      return IFACE_("baked ocean");
+    case mc::ExclusionReason::PointCache:
+      return IFACE_("baked simulation");
+    case mc::ExclusionReason::BuildModifier:
+      return IFACE_("Build modifier");
+    case mc::ExclusionReason::SceneTime:
+      return IFACE_("geometry nodes that use the scene time");
+    case mc::ExclusionReason::SimulationNodes:
+      return IFACE_("geometry nodes simulation");
+    case mc::ExclusionReason::IkSimulation:
+      return IFACE_("IK simulation");
+  }
+  return "";
+}
+
+/** One line per object that has no ghost, or no path at all, with the reason. */
+std::string notices_text(const Span<Subject> subjects)
+{
+  constexpr int MAX_LINES = 6;
+  const Settings &settings = runtime().settings;
+  Vector<std::string> lines;
+  for (const Subject &s : subjects) {
+    const bool cacheable = mc::is_cacheable(s.handle);
+    if (cacheable && !settings.ghosts) {
+      continue;
+    }
+    for (const mc::Exclusion &exclusion : mc::exclusions(s.handle)) {
+      /* When the pose can't be cached there is nothing at all, name the character then. */
+      const std::string name = cacheable ? exclusion.object : std::string(s.ob->id.name + 2);
+      const char *format = cacheable ? IFACE_("No ghost for {}: {}") :
+                                       IFACE_("No path or ghost for {}: {}");
+      lines.append_non_duplicates(
+          fmt::format(fmt::runtime(format), name, exclusion_reason_text(exclusion.reason)));
+    }
+  }
+  std::string text;
+  for (const int i : lines.index_range().take_front(MAX_LINES)) {
+    text += (i ? "\n" : "") + lines[i];
+  }
+  return text;
+}
+
+void tag_view3d_areas(wmWindowManager *wm)
+{
+  if (!wm) {
+    return;
+  }
+  for (wmWindow &win : wm->windows) {
+    bScreen *screen = WM_window_get_active_screen(&win);
+    if (!screen) {
+      continue;
+    }
+    for (ScrArea &area : screen->areabase) {
+      if (area.spacetype == SPACE_VIEW3D) {
+        ED_area_tag_redraw(&area);
+      }
+    }
+  }
+}
+
 /** True when both would draw the same. Paths are compared by identity, they are immutable. */
 bool snapshots_equal(const Snapshot &a, const Snapshot &b)
 {
@@ -1532,9 +1627,28 @@ void tick(bContext *C)
   if (!scene || (wm && wm->runtime->is_interface_locked)) {
     return;
   }
+  r.scene_uid = scene->id.session_uid;
+  if (!enabled_get(*scene)) {
+    /* The window changed to a scene that has Motion View off: keep the timer, show nothing. */
+    if (snapshot_get() || !r.subjects.is_empty()) {
+      free_unused({});
+      clear_ghosts();
+      r.notices.clear();
+      r.dirty = true;
+      publish(nullptr);
+      tag_view3d_areas(wm);
+    }
+    return;
+  }
+  /* Read again every step: undo, Python and other scenes change them without telling. */
+  Settings settings = r.settings;
+  settings_read(*scene, settings);
+  if (!(settings == r.settings)) {
+    r.settings = settings;
+    r.dirty = true;
+  }
   const double t0 = BLI_time_now_seconds();
   r.counters.ticks++;
-  r.scene_uid = scene->id.session_uid;
   /* Windows opened or switched to this scene since the last step. */
   attach_handlers(wm);
   const bool hidden = !r.settings.ghosts_playback && animation_playing(wm, r.scene_uid);
@@ -1602,6 +1716,11 @@ void tick(bContext *C)
 
   mc::advance_all(FILL_BUDGET_MS);
   step_ghosts();
+  /* After the fill: what is left out is only known once the private graph is built. */
+  if (std::string notices = notices_text(subjects); notices != r.notices) {
+    r.notices = std::move(notices);
+    tag_view3d_areas(wm);
+  }
 
   bool changed = r.dirty || signature != r.signature;
   for (const Subject &s : subjects) {
@@ -1723,10 +1842,82 @@ void stop(wmWindowManager *wm)
   detach(wm);
   free_unused({});
   clear_ghosts();
+  r.notices.clear();
   r.signature = 0;
   r.dirty = true;
   publish(nullptr);
-  tag_view3d_regions(wm);
+  tag_view3d_areas(wm);
+}
+
+/** Switch on with \a win as host. The timer does the first step. */
+void start(wmWindowManager *wm, wmWindow *win)
+{
+  Runtime &r = runtime();
+  r.running = true;
+  r.generation++;
+  r.dirty = true;
+  r.signature = 0;
+  r.counters = {};
+  r.ghosts_hidden = false;
+  r.ghosts_hidden_time = 0.0;
+  /* The hover and pick read these before the first step. */
+  if (const Scene *scene = WM_window_get_active_scene(win)) {
+    settings_read(*scene, r.settings);
+  }
+  attach(wm, win);
+}
+
+/** A window that shows a scene with Motion View switched on, \a preferred first. */
+wmWindow *find_enabled_window(wmWindowManager *wm, wmWindow *preferred)
+{
+  auto wanted = [](const wmWindow &win) {
+    const Scene *scene = WM_window_get_active_scene(&win);
+    return scene && enabled_get(*scene);
+  };
+  if (preferred && wanted(*preferred)) {
+    return preferred;
+  }
+  for (wmWindow &win : wm->windows) {
+    if (wanted(win)) {
+      return &win;
+    }
+  }
+  return nullptr;
+}
+
+/** Start or stop so that the runtime matches the switch of the scenes that are shown. */
+void sync_runtime(wmWindowManager *wm, wmWindow *preferred)
+{
+  Runtime &r = runtime();
+  if (!wm) {
+    return;
+  }
+  if (r.running) {
+    const Scene *scene = window_is_open(*wm, r.host) ? WM_window_get_active_scene(r.host) :
+                                                       nullptr;
+    if (scene && enabled_get(*scene)) {
+      r.dirty = true;
+      return;
+    }
+    stop(wm);
+  }
+  /* Background mode has no view to draw in: nothing starts on its own there. */
+  if (G.background) {
+    return;
+  }
+  if (wmWindow *win = find_enabled_window(wm, preferred)) {
+    start(wm, win);
+  }
+}
+
+/** `load_post`, `load_post_fail`, `undo_post` and `redo_post`. */
+void on_data_new(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
+{
+  wmWindowManager *wm = bmain ? static_cast<wmWindowManager *>(bmain->wm.first()) : nullptr;
+  if (wm) {
+    sync_runtime(wm, nullptr);
+    tag_view3d_areas(wm);
+  }
 }
 
 /** `load_pre` and `exit_pre`: the data goes away, the paths go first. */
@@ -1744,25 +1935,6 @@ void release_memory(void * /*user_data*/)
   r.subjects = {};
   clear_ghosts();
   publish(nullptr);
-}
-
-/* Registered at the first start, so no startup code is touched. */
-void ensure_callbacks()
-{
-  static bCallbackFuncStore stores[2];
-  static const eCbEvent events[2] = {BKE_CB_EVT_LOAD_PRE, BKE_CB_EVT_EXIT_PRE};
-  static bool registered = false;
-  if (registered) {
-    return;
-  }
-  registered = true;
-  for (int i = 0; i < 2; i++) {
-    stores[i].alloc = false;
-    stores[i].func = on_data_end;
-    stores[i].arg = nullptr;
-    BKE_callback_add(&stores[i], events[i]);
-  }
-  BKE_blender_atexit_register(release_memory, nullptr);
 }
 
 /** The window manager frees the handlers of a window: it closes (or, with a file load or exit, the
@@ -1843,33 +2015,139 @@ int handle_event(bContext *C, const wmEvent *event, void *user_data)
   return WM_UI_HANDLER_CONTINUE;
 }
 
+bool run_poll(bContext *C)
+{
+  if (!CTX_wm_window(C) || !CTX_data_scene(C)) {
+    return false;
+  }
+  /* It can always be switched off. */
+  if (runtime().running) {
+    return true;
+  }
+  Object *ob = CTX_data_active_object(C);
+  if (ob && ob->mode != OB_MODE_OBJECT && !BKE_object_pose_armature_get(ob)) {
+    CTX_wm_operator_poll_msg_set(C, "Motion View works in Object Mode and Pose Mode");
+    return false;
+  }
+  return true;
+}
+
 wmOperatorStatus run_exec(bContext *C, wmOperator *op)
 {
   Runtime &r = runtime();
   wmWindowManager *wm = CTX_wm_manager(C);
   wmWindow *win = CTX_wm_window(C);
-  if (r.running) {
-    const bool alive = wm && window_is_open(*wm, r.host);
-    stop(wm);
-    if (alive) {
-      return OPERATOR_FINISHED;
-    }
-  }
-  if (!wm || !win) {
+  Scene *scene = CTX_data_scene(C);
+  if (!wm || !win || !scene) {
     BKE_report(op->reports, RPT_ERROR, "Motion View needs a window");
     return OPERATOR_CANCELLED;
   }
-  ensure_callbacks();
-  r.running = true;
-  r.generation++;
-  r.dirty = true;
-  r.signature = 0;
-  r.counters = {};
-  r.ghosts_hidden = false;
-  r.ghosts_hidden_time = 0.0;
-  attach(wm, win);
-  tick(C);
+  const bool on = r.running && window_is_open(*wm, r.host) && enabled_get(*scene);
+  stop(wm);
+  enabled_store(*scene, !on);
+  if (!on) {
+    start(wm, win);
+    tick(C);
+  }
+  else {
+    /* Another window may show a scene that has it on. */
+    sync_runtime(wm, nullptr);
+  }
+  tag_view3d_areas(wm);
   /* Finished at once: nothing stays modal. */
+  return OPERATOR_FINISHED;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Bake to Blender's motion paths
+ * \{ */
+
+bool bake_poll(bContext *C)
+{
+  if (!runtime().running) {
+    CTX_wm_operator_poll_msg_set(C, "Switch Motion View on first");
+    return false;
+  }
+  if (runtime().paths.is_empty()) {
+    CTX_wm_operator_poll_msg_set(C, "No live motion path to bake");
+    return false;
+  }
+  return true;
+}
+
+/** Blender bakes into its own settings, so give them the range of the live paths. */
+void bake_range_set(bAnimVizSettings &avs, const int start, const int end)
+{
+  avs.path_type = MOTIONPATH_TYPE_RANGE;
+  avs.path_range = MOTIONPATH_RANGE_MANUAL;
+  avs.path_sf = start;
+  avs.path_ef = end;
+}
+
+/**
+ * The steps of Blender's two "Calculate Motion Paths" operators, for the subjects of the live
+ * paths instead of the active object. Blender has one head or tip switch per armature, the live
+ * paths choose per bone, so the flag is set on each path.
+ */
+wmOperatorStatus bake_exec(bContext *C, wmOperator *op)
+{
+  Runtime &r = runtime();
+  Main *bmain = CTX_data_main(C);
+  Scene *scene = CTX_data_scene(C);
+  if (!scene) {
+    return OPERATOR_CANCELLED;
+  }
+  int start, end;
+  path_frame_range(*scene, r.settings, start, end);
+  /* Blender has no motion path of one frame. */
+  if (end <= start) {
+    BKE_report(op->reports, RPT_ERROR, "Motion paths need a range of two frames or more");
+    return OPERATOR_CANCELLED;
+  }
+
+  Vector<Object *> armatures;
+  Vector<Object *> objects;
+  for (const std::shared_ptr<const PathData> &path : r.paths) {
+    Object *ob = id_cast<Object *>(BKE_libblock_find_session_uid(bmain, ID_OB, path->object_uid));
+    if (!ob || !ID_IS_EDITABLE(&ob->id)) {
+      continue;
+    }
+    const StringRef name = ob->id.name + 2;
+    if (path->label.size() > name.size() && path->label[name.size()] == ':' && ob->pose) {
+      bPoseChannel *pchan = BKE_pose_channel_find_name(ob->pose,
+                                                       path->label.c_str() + name.size() + 1);
+      if (!pchan) {
+        continue;
+      }
+      bake_range_set(ob->pose->avs, start, end);
+      if (bke::motionpath::ensure(op->reports, scene, ob, pchan)) {
+        SET_FLAG_FROM_TEST(pchan->mpath->flag, path->use_head, MOTIONPATH_FLAG_BHEAD);
+        ed::motionpath::tag_for_recalc(*pchan->mpath);
+        armatures.append_non_duplicates(ob);
+      }
+    }
+    else {
+      bake_range_set(ob->avs, start, end);
+      if (bke::motionpath::ensure(op->reports, scene, ob, nullptr)) {
+        ed::motionpath::tag_for_recalc(*ob->mpath);
+        objects.append_non_duplicates(ob);
+      }
+    }
+  }
+  if (armatures.is_empty() && objects.is_empty()) {
+    BKE_report(op->reports, RPT_ERROR, "No live motion path to bake");
+    return OPERATOR_CANCELLED;
+  }
+  for (Object *ob : armatures) {
+    ED_pose_recalculate_paths(C, scene, ob);
+    WM_event_add_notifier(C, NC_OBJECT | ND_DRAW_ANIMVIZ, ob);
+  }
+  if (!objects.is_empty()) {
+    ed::object::motion_paths_recalc(C, scene, objects);
+  }
+  WM_event_add_notifier(C, NC_OBJECT | ND_DRAW_ANIMVIZ, nullptr);
   return OPERATOR_FINISHED;
 }
 
@@ -1986,8 +2264,6 @@ std::string json_state(Main &bmain)
   return s + buf;
 }
 
-#endif /* WITH_BFA_MOTION_VIEW_TESTS */
-
 wmOperatorStatus set_exec(bContext *C, wmOperator *op)
 {
   Runtime &r = runtime();
@@ -1995,73 +2271,51 @@ wmOperatorStatus set_exec(bContext *C, wmOperator *op)
   char name[64];
   RNA_string_get(op->ptr, "name", name);
   const float value = RNA_float_get(op->ptr, "value");
+  Scene *scene = CTX_data_scene(C);
 
-  const std::pair<const char *, bool *> bools[] = {
-      {"paths", &settings.paths},
-      {"dots", &settings.dots},
-      {"ticks", &settings.ticks},
-      {"keys", &settings.keys},
-      {"ghosts", &settings.ghosts},
-      {"hover_ghost", &settings.hover_ghost},
-      {"show_all", &settings.show_all},
-      {"ghosts_playback", &settings.ghosts_playback},
-      {"ghost_fade", &settings.ghost_fade},
-      {"heat_ghosts", &settings.heat_ghosts},
-      {"ghost_custom_colors", &settings.ghost_custom_colors},
-      {"status_text", &settings.status_text}};
-  const std::pair<const char *, int *> ints[] = {{"path_color", &settings.path_color},
-                                                 {"path_window", &settings.path_window},
-                                                 {"max_objects", &settings.max_objects},
-                                                 {"ghosts_before", &settings.ghosts_before},
-                                                 {"ghosts_after", &settings.ghosts_after},
-                                                 {"ghost_step", &settings.ghost_step},
-                                                 {"show_all_max", &settings.show_all_max},
-                                                 {"ghost_subdiv_cap", &settings.ghost_subdiv_cap},
-                                                 {"mesh_budget_mb", &settings.mesh_budget_mb}};
+  /* Settings stored in the scene, by their RNA identifiers. */
+  if (scene && setting_store(*scene, STREQ(name, "keys") ? "keyframes" : name, value)) {
+    r.dirty = true;
+    return OPERATOR_FINISHED;
+  }
+  /* Short forms the tests use. */
+  if (scene && STREQ(name, "path_window")) {
+    setting_store(*scene, "path_range", value > 0.0f ? PATH_RANGE_AROUND : PATH_RANGE_SCENE);
+    if (value > 0.0f) {
+      setting_store(*scene, "path_before", value);
+      setting_store(*scene, "path_after", value);
+    }
+    r.dirty = true;
+    return OPERATOR_FINISHED;
+  }
+  const StringRef name_ref = name;
+  if (scene && (name_ref.startswith("ghost_before_") || name_ref.startswith("ghost_after_"))) {
+    const bool before = name_ref.startswith("ghost_before_");
+    const char channel = name[strlen(name) - 1];
+    Settings stored = settings;
+    settings_read(*scene, stored);
+    float3 color = before ? stored.ghost_before : stored.ghost_after;
+    color[channel == 'r' ? 0 : (channel == 'g' ? 1 : 2)] = value;
+    setting_store_color(*scene, before ? "ghost_color_before" : "ghost_color_after", color);
+    r.dirty = true;
+    return OPERATOR_FINISHED;
+  }
+  /* Timing of the hover and fades, not stored. */
   const std::pair<const char *, float *> floats[] = {
-      {"path_alpha", &settings.path_alpha},
-      {"path_thickness", &settings.path_thickness},
-      {"speed_scale", &settings.speed_scale},
-      {"ghost_opacity", &settings.ghost_opacity},
-      {"ghost_falloff", &settings.ghost_falloff},
-      {"ghost_before_r", &settings.ghost_before.x},
-      {"ghost_before_g", &settings.ghost_before.y},
-      {"ghost_before_b", &settings.ghost_before.z},
-      {"ghost_after_r", &settings.ghost_after.x},
-      {"ghost_after_g", &settings.ghost_after.y},
-      {"ghost_after_b", &settings.ghost_after.z},
       {"dwell", &settings.dwell},
       {"hover_fade_in", &settings.hover_fade_in},
       {"hover_fade_out", &settings.hover_fade_out},
       {"onion_fade", &settings.onion_fade},
       {"grace", &settings.grace},
       {"keep_previous", &settings.keep_previous},
-      {"pick_radius", &settings.pick_radius},
       {"pick_fast_factor", &settings.pick_fast_factor}};
-  bool found = false;
-  for (const auto &item : bools) {
-    if (STREQ(name, item.first)) {
-      *item.second = value != 0.0f;
-      found = true;
-    }
-  }
-  for (const auto &item : ints) {
-    if (STREQ(name, item.first)) {
-      *item.second = int(std::lround(value));
-      found = true;
-    }
-  }
   for (const auto &item : floats) {
     if (STREQ(name, item.first)) {
       *item.second = value;
-      found = true;
+      r.dirty = true;
+      return OPERATOR_FINISHED;
     }
   }
-  if (found) {
-    r.dirty = true;
-    return OPERATOR_FINISHED;
-  }
-#ifdef WITH_BFA_MOTION_VIEW_TESTS
   /* Test actions: background mode runs no timers, and tests need to read the result. */
   if (STREQ(name, "tick")) {
     if (r.running) {
@@ -2077,12 +2331,11 @@ wmOperatorStatus set_exec(bContext *C, wmOperator *op)
     write_text(filepath, json_state(*CTX_data_main(C)));
     return OPERATOR_FINISHED;
   }
-#else
-  UNUSED_VARS(C);
-#endif
   BKE_reportf(op->reports, RPT_ERROR, "Unknown Motion View setting '%s'", name);
   return OPERATOR_CANCELLED;
 }
+
+#endif /* WITH_BFA_MOTION_VIEW_TESTS */
 
 /** \} */
 
@@ -2095,19 +2348,71 @@ std::shared_ptr<const Snapshot> snapshot_get()
   return r.snapshot;
 }
 
+void settings_changed(bContext *C, Scene &scene)
+{
+  wmWindowManager *wm = CTX_wm_manager(C);
+  if (!wm) {
+    return;
+  }
+  wmWindow *win = CTX_wm_window(C);
+  sync_runtime(wm, (win && WM_window_get_active_scene(win) == &scene) ? win : nullptr);
+  tag_view3d_areas(wm);
+}
+
+std::string notices_get(const Scene &scene)
+{
+  const Runtime &r = runtime();
+  return (r.running && r.scene_uid == scene.id.session_uid) ? r.notices : std::string();
+}
+
+void register_callbacks()
+{
+  static bCallbackFuncStore stores[6];
+  static const std::pair<eCbEvent, bool> events[6] = {{BKE_CB_EVT_LOAD_PRE, false},
+                                                      {BKE_CB_EVT_EXIT_PRE, false},
+                                                      {BKE_CB_EVT_LOAD_POST, true},
+                                                      {BKE_CB_EVT_LOAD_POST_FAIL, true},
+                                                      {BKE_CB_EVT_UNDO_POST, true},
+                                                      {BKE_CB_EVT_REDO_POST, true}};
+  static bool registered = false;
+  if (registered) {
+    return;
+  }
+  registered = true;
+  for (int i = 0; i < 6; i++) {
+    stores[i].alloc = false;
+    stores[i].func = events[i].second ? on_data_new : on_data_end;
+    stores[i].arg = nullptr;
+    BKE_callback_add(&stores[i], events[i].first);
+  }
+  BKE_blender_atexit_register(release_memory, nullptr);
+}
+
 }  // namespace ed::motion_view
 
 void ANIM_OT_bfa_motion_view_run(wmOperatorType *ot)
 {
   ot->name = "Motion View";
   ot->idname = "ANIM_OT_bfa_motion_view_run";
-  ot->description =
-      "Show live motion paths of the selected bones or objects in the 3D views. Run again to hide "
-      "them";
+  ot->description = "Show or hide live motion paths and onion skins in the 3D views";
   ot->exec = ed::motion_view::run_exec;
-  ot->flag = OPTYPE_INTERNAL;
+  ot->poll = ed::motion_view::run_poll;
+  /* The switch is stored in the scene: its own undo step, or undoing a later edit would take it
+   * back as well. */
+  ot->flag = OPTYPE_UNDO;
 }
 
+void ANIM_OT_bfa_motion_view_bake(wmOperatorType *ot)
+{
+  ot->name = "Bake to Legacy Motion Paths";
+  ot->idname = "ANIM_OT_bfa_motion_view_bake";
+  ot->description = "Store the live motion paths as Blender's motion paths, over the same frames";
+  ot->exec = ed::motion_view::bake_exec;
+  ot->poll = ed::motion_view::bake_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+}
+
+#ifdef WITH_BFA_MOTION_VIEW_TESTS
 void ANIM_OT_bfa_motion_view_set(wmOperatorType *ot)
 {
   ot->name = "Motion View Setting";
@@ -2123,9 +2428,8 @@ void ANIM_OT_bfa_motion_view_set(wmOperatorType *ot)
       .description("Value of the setting")
       .range(-1e9f, 1e9f)
       .default_value(0.0f);
-#ifdef WITH_BFA_MOTION_VIEW_TESTS
   srna.add_string("text").label("Text").description("File path of a test action").maxlength(1024);
-#endif
 }
+#endif
 
 }  // namespace blender
