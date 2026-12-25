@@ -439,6 +439,8 @@ struct Resources {
   /* Fill colour (rgb, linear) and opacity (a). */
   [[push_constant]] float4 fill_color;
   [[push_constant]] float4 rim_color;
+  /* Rim: facing where it starts, facing where it is complete, opacity gain, colour share. */
+  [[push_constant]] float4 rim_params;
   /* Perspective: camera position. Orthographic: direction towards the camera. */
   [[push_constant]] float3 camera;
   [[push_constant]] float scene_tolerance;
@@ -517,10 +519,10 @@ void frag_main([[resource_table]] const Resources &srt,
   /* Behind other scene geometry: hidden. The test compares distances from the view, with a
    * tolerance that is a fraction of the distance, so feet stay on the floor. */
   if (srt.use_scene_test) {
-    const ViewMatrices view = views.get(0);
+    const ViewMatrices scene_view = views.get(0);
     const float scene_z = texelFetch(srt.scene_depth_tx, texel, 0).r;
-    const float d_ghost = -view.depth_screen_to_view(frag_co.z);
-    const float d_scene = -view.depth_screen_to_view(scene_z);
+    const float d_ghost = -scene_view.depth_screen_to_view(frag_co.z);
+    const float d_scene = -scene_view.depth_screen_to_view(scene_z);
     if (d_ghost > d_scene + srt.scene_tolerance * (0.5f + max(d_scene, 0.0f))) {
       gpu_discard_fragment();
       return;
@@ -530,15 +532,23 @@ void frag_main([[resource_table]] const Resources &srt,
     return;
   }
 
-  /* Flat normal from screen space derivatives, the meshes come without normals. */
-  const float3 n = normalize(cross(gpu_dfdx(v_in.P), gpu_dfdy(v_in.P)) + 1e-12f);
+  /* Flat normal from screen space derivatives, the meshes come without normals. Turned towards
+   * the viewer, its sign differs between GPU backends. */
+  const ViewMatrices view = views.get(0);
   const float3 V = srt.is_persp ? normalize(srt.camera - v_in.P) : srt.camera;
-  const float facing = abs(dot(n, V));
-  /* Facing term inside, rim where the surface turns away. */
-  const float rim = pow(1.0f - facing, 2.5f);
-  const float3 rgb = mix(
-      srt.fill_color.rgb * mix(0.55f, 1.0f, facing), srt.rim_color.rgb, rim * 0.85f);
-  const float alpha = min(srt.fill_color.a * mix(1.0f, 1.7f, rim), 1.0f);
+  float3 n = normalize(cross(gpu_dfdx(v_in.P), gpu_dfdy(v_in.P)) + 1e-12f);
+  if (dot(n, V) < 0.0f) {
+    n = -n;
+  }
+  const float facing = saturate(dot(n, V));
+  /* A light fixed to the view, from the upper left: one side of every limb is darker than the
+   * other, so an arm in front of the body reads against it. Facing alone shades both alike. */
+  const float3 L = normalize(view.forward() * 0.6f + view.up() * 0.55f - view.right() * 0.6f);
+  const float shade = 0.3f + 0.5f * saturate(dot(n, L)) + 0.2f * facing;
+  /* Rim where the surface turns away, it draws the outline of each part. */
+  const float rim = 1.0f - smoothstep(srt.rim_params.y, srt.rim_params.x, facing);
+  const float3 rgb = mix(srt.fill_color.rgb * shade, srt.rim_color.rgb, rim * srt.rim_params.w);
+  const float alpha = min(srt.fill_color.a * mix(1.0f, srt.rim_params.z, rim), 1.0f);
   frag_out.color = float4(rgb * alpha, alpha);
 }
 

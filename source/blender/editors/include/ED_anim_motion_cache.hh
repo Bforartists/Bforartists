@@ -414,6 +414,12 @@ Vector<std::string> bone_names(Handle handle);
 /** Targets (mesh objects) in the order of MeshFrames::meshes. Names only, no pointers. */
 Vector<std::string> mesh_target_names(Handle handle);
 /**
+ * `ID::session_uid` of the subject and of every object that depends on it: props, eyes, hair, also
+ * those that are hidden, excluded or no mesh. Collected with the mesh targets, so empty until the
+ * meshes were asked for.
+ */
+Vector<uint32_t> part_uids(Handle handle);
+/**
  * The topology (triangles, weights) of mesh target \a mesh_index with the id stored in a mesh
  * frame. Null when no stored frame uses it any more. A frame's MeshFrame::topology holds it
  * directly, this accessor is for readers that only kept the id.
