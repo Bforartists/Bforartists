@@ -554,6 +554,7 @@ enum eSAction_Flag : short {
   SACTION_SHOW_EXTREMES = (1 << 13),
   /* show markers region */
   SACTION_SHOW_MARKERS = (1 << 14),
+  SACTION_GIZMO_HIDE = (1 << 15), // bfa tools tranform box NOTE: might bump up the flag?
 };
 ENUM_OPERATORS(eSAction_Flag);
 
@@ -1256,7 +1257,7 @@ struct SpaceAction {
   DNA_DEPRECATED char autosnap = 0;
   char _pad1 = {};
   eTimeline_Cache_Flag cache_display = {};
-  char _pad2[4] = {};
+  char _pad2[2] = {};
 
   SpaceActionOverlays overlays;
 
