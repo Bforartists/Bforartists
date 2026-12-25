@@ -2598,7 +2598,9 @@ static std::string summary_method_text(const RigResult &rig)
     return RPT_("Shape: Blob");
   }
   if (rig.method == "BLOCKS") {
-    return RPT_("Shape: Blocks");
+    /* BFA - Auto picks Blocks (#7373): say why, the user chose Auto. */
+    return rig.blocks_by_auto ? RPT_("Shape: Blocks - the mesh is made of boxes") :
+                                RPT_("Shape: Blocks");
   }
   return RPT_("Shape: Limbs and Sheets");
 }
@@ -4430,8 +4432,9 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "AUTO",
        ICON_AUTO,
        "Auto",
-       "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or "
-       "limbs"},
+       /* BFA - Auto picks Blocks (#7373): blocky figures named. */
+       "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, "
+       "a fat blob or limbs"},
       {int(Shape::Limbs),
        "LIMBS",
        ICON_BONE_DATA,

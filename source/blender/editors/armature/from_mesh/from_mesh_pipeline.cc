@@ -49,6 +49,7 @@
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
 
+#include "from_mesh_blocks.hh"
 #include "from_mesh_intern.hh"
 #include "from_mesh_parts.hh"
 #include "from_mesh_rig.hh"
@@ -2205,6 +2206,39 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
   }
 }
 
+/**
+ * BFA - Auto picks Blocks (#7373): "if it fits, it fits". Shape Auto takes the Blocks rig only
+ * when the Blocks gate accepts the mesh AND the rig has a `head` bone, which only a figure gets
+ * (see the figure test of from_mesh_blocks_rig.cc). On the CC0 study set this rule accepted no
+ * look-alike. Everything else is built as before and nothing is said, the user did not ask for
+ * Blocks. Returns false and leaves `R` alone when Blocks is not taken; true with `R` unfinished
+ * when the user stopped the run. Group Small Parts asks for separate pieces, no try then.
+ */
+static bool try_blocks_for_auto(const AnalysisInput &in,
+                                const RigOptions &opts,
+                                ProgressFn progress,
+                                RigResult &R)
+{
+  if (opts.shape != Shape::Auto || !opts.auto_blocks || opts.group_small_parts ||
+      in.mesh.positions.is_empty() || !looks_boxy(in.mesh))
+  {
+    return false;
+  }
+  /* The try only listens for Esc, the progress bar belongs to the run that makes the rig. */
+  auto esc_only = [&](const float /*f*/) { return !progress || progress(0.0f); };
+  RigResult blocks = build_blocks_rig(in, opts, esc_only);
+  const bool has_head = std::any_of(
+      blocks.bones.begin(), blocks.bones.end(), [](const BoneSpec &b) {
+        return b.name == "head" || b.name.rfind("head.", 0) == 0;
+      });
+  if (blocks.finished && !has_head) {
+    return false;
+  }
+  R = std::move(blocks);
+  R.blocks_by_auto = true;
+  return true;
+}
+
 RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
 {
   /* BFA - Blocks (#7373) makes its own bones from the box-like parts of the mesh. A mesh that is
@@ -2216,11 +2250,16 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       const BlocksRefusal refusal = R.blocks_refusal;
       RigOptions automatic = opts;
       automatic.shape = Shape::Auto;
+      /* BFA - Blocks was just refused, Auto need not try it again. */
+      automatic.auto_blocks = false;
       R = analyse_rig(in, automatic, progress);
       R.fallback = FallbackKind::NoBlocks;
       R.blocks_refusal = refusal;
       return R;
     }
+    limit_bones(R, opts.max_bones);
+  }
+  else if (try_blocks_for_auto(in, opts, progress, R)) {
     limit_bones(R, opts.max_bones);
   }
   else {
@@ -2257,6 +2296,13 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       hi = math::max(hi, p);
     }
     const SymmetryViolations v = symmetry_violations(R, math::distance(lo, hi));
+    if (v.total() > 0 && R.blocks_by_auto) {
+      /* BFA - Auto picks Blocks (#7373): a Blocks rig that breaks a mirror rule does not fit,
+       * Auto builds what it built before. */
+      RigOptions without = opts;
+      without.auto_blocks = false;
+      return analyse_rig(in, without, progress);
+    }
     if (v.total() > 0) {
       RigOptions plain = opts;
       plain.symmetry = false;
