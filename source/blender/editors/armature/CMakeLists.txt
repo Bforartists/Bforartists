@@ -46,6 +46,8 @@ set(SRC
   from_mesh/from_mesh_contract.cc
   from_mesh/from_mesh_gather.cc
   from_mesh/from_mesh_chains.cc
+  from_mesh/from_mesh_face.cc
+  from_mesh/from_mesh_face.hh
   from_mesh/from_mesh_feet.cc
   # BFA - clothes and props (#7373): what the other selected objects do on the rigged mesh.
   from_mesh/from_mesh_follow.cc

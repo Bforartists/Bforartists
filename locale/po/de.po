@@ -74969,8 +74969,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "Zeichnet die Knochen vor der Masche"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "Betrachtet die Masche und wählt: getrennte starre Teile, eine offene stoffartige Masche, einen dicken Klumpen oder Glieder"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "Betrachtet die Masche und wählt: eine klotzige Figur, getrennte starre Teile, eine offene stoffartige Masche, einen dicken Klumpen oder Glieder"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -75175,8 +75175,8 @@ msgid "Recognize Parts"
 msgstr "Teile erkennen"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Erkennt Teile wie Hände, Füße und Köpfe und baut sie aus einer einfachen Vorlage (Handfläche, Finger und Daumen, Fuß und Zehen, Kopf, Kiefer und Ohren), mit Knie und Ellbogen an ihrem Gelenk. Was nicht erkannt wird, behält das einfache Ergebnis"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "Erkennt Teile wie Hände, Füße und Köpfe und baut sie aus einer einfachen Vorlage (Handfläche, Finger und Daumen, Fuß und Zehen, Kopf, Kiefer und Ohren), mit Knie und Ellbogen an ihrem Gelenk. Bei Detail Hoch bekommt ein Kopf zusätzlich Nase, Brauen und Augen. Was nicht erkannt wird, behält das einfache Ergebnis"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -75826,6 +75826,26 @@ msgid "Recognized: animal head"
 msgstr "Erkannt: Tierkopf"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "Erkannt: Gesicht (Nase, Augen, Brauen)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "Erkannt: Gesicht (Nase, Augen)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "Erkannt: Gesicht (Augen, Brauen)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "Erkannt: Gesicht (Augen)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "Erkannt: Gesicht (Nase)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "Blöcke"
 
@@ -75836,6 +75856,10 @@ msgstr "Für klotzige Maschen und Maschen im Voxel-Stil: in kastenförmige Teile
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "Form: Blöcke"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "Form: Blöcke - die Masche besteht aus Kästen"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
