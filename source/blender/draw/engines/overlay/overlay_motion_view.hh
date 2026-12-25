@@ -15,8 +15,9 @@
  *
  * Ghosts are drawn between the scene and the overlays (#draw_ghosts) and lie behind the real
  * geometry:
- * - A mask holds the depth of the real meshes of the subjects. No ghost is drawn there, so a ghost
- *   never covers the character at its current frame, also in X-ray and wireframe.
+ * - A mask holds the depth of everything that belongs to the subjects: meshes, hair, curves,
+ *   Grease Pencil, points and what they instance. No ghost is drawn there, so a ghost never covers
+ *   the character at its current frame, also in X-ray and wireframe.
  * - Every ghost gets a private depth buffer (cleared, depth pass, colour pass), so only its front
  *   layer is blended and there is no depth test between ghosts that could flicker.
  * - A fragment behind the scene depth is dropped (not in X-ray and wireframe, which have no
@@ -46,15 +47,22 @@
 #include "GPU_index_buffer.hh"
 #include "GPU_vertex_buffer.hh"
 
+#include "BKE_main.hh"
+
+#include "DNA_particle_types.h"
+
 #include "DEG_depsgraph_query.hh"
 
 #include "draw_cache.hh"
+#include "draw_common.hh"
+#include "draw_common_c.hh"
 #include "draw_manager_text.hh"
 #include "draw_meshlet.hh"
 
 #include "ED_anim_motion_view.hh"
 
 #include "overlay_base.hh"
+#include "overlay_grease_pencil.hh"
 
 namespace blender::draw::overlay {
 
@@ -75,14 +83,20 @@ class MotionView : Overlay {
 
   /* Ghosts. */
 
-  PassSimple mask_ps_ = {"MotionView.Mask"};
+  /* Not a simple pass: the Grease Pencil draw function only takes this sub-pass type. */
+  PassMain mask_ps_ = {"MotionView.Mask"};
+  PassMain::Sub *mask_mesh_ps_ = nullptr;
+  PassMain::Sub *mask_curves_ps_ = nullptr;
+  PassMain::Sub *mask_points_ps_ = nullptr;
+  PassMain::Sub *mask_gpencil_ps_ = nullptr;
   PassSimple ghost_ps_ = {"MotionView.Ghosts"};
   TextureFromPool ghost_depth_tx_ = {"motion_view_ghost_depth_tx"};
   TextureFromPool mask_tx_ = {"motion_view_mask_depth_tx"};
   Framebuffer ghost_fb_ = {"motion_view.ghost_fb"};
   Framebuffer mask_fb_ = {"motion_view.mask_fb"};
   bool ghosts_enabled_ = false;
-  Set<std::string> mask_names_;
+  /** The evaluated objects of #Snapshot::mask_uids in this view's depsgraph, for this redraw. */
+  Vector<const Object *> mask_objects_;
   /** `ID::session_uid` of the objects of this view: only their ghosts are drawn. */
   Set<uint32_t> synced_;
   /** Non-owning wrappers of the cached ghost batches, valid until the frame is drawn. */
@@ -121,13 +135,14 @@ class MotionView : Overlay {
   std::map<TopologyKey, TopologyGpu> topologies_;
   int64_t gpu_bytes_ = 0;
   uint64_t sync_counter_ = 0;
-  int builds_this_draw_ = 0;
+  int64_t built_bytes_ = 0;
   bool pending_builds_ = false;
 
   /** Bytes of the GPU cache of one view above which the least recently used batches go. */
   static constexpr int64_t GPU_BUDGET = int64_t(192) * 1024 * 1024;
-  /** Batches built per redraw, more follow with the next one so no redraw takes long. */
-  static constexpr int BUILDS_PER_DRAW = 6;
+  /** Bytes of batches built per redraw, more follow with the next one so no redraw takes long.
+   * Bytes and not a number of batches: a character of many small meshes would appear in pieces. */
+  static constexpr int64_t BUILD_BYTES_PER_DRAW = int64_t(16) * 1024 * 1024;
 
  public:
   ~MotionView()
@@ -140,7 +155,7 @@ class MotionView : Overlay {
     snapshot_ = ed::motion_view::snapshot_get();
     batches_.clear();
     ghost_wrappers_.clear();
-    mask_names_.clear();
+    mask_objects_.clear();
     synced_.clear();
     paths_ps_.init();
     mask_ps_.init();
@@ -190,18 +205,19 @@ class MotionView : Overlay {
 
   void object_sync(Manager &manager,
                    const ObjectRef &ob_ref,
-                   Resources & /*res*/,
+                   Resources &res,
                    const State &state) final
   {
     if (!enabled_) {
       return;
     }
-    if (ghosts_enabled_ && ob_ref.object->type == OB_MESH &&
-        mask_names_.contains_as(StringRef(ob_ref.object->id.name + 2)))
+    /* An instance belongs to what makes it (#ObjectRef::is_active looks at the instancer), so a
+     * prop instanced on a bone is masked and an instance of the character elsewhere is not. */
+    if (ghosts_enabled_ && std::any_of(mask_objects_.begin(),
+                                       mask_objects_.end(),
+                                       [&](const Object *ob) { return ob_ref.is_active(ob); }))
     {
-      if (Batch *geometry = DRW_cache_object_surface_get(const_cast<Object *>(ob_ref.object))) {
-        mask_ps_.draw(geometry, manager.unique_handle(ob_ref));
-      }
+      mask_object_sync(manager, ob_ref, res, state);
     }
     if (ob_ref.is_dupli()) {
       return;
@@ -373,17 +389,76 @@ class MotionView : Overlay {
   /** The mask pass is filled by #object_sync. */
   void mask_sync(Resources &res, const State &state)
   {
-    for (const std::string &name : snapshot_->mask_names) {
-      mask_names_.add(name);
+    Set<uint32_t> uids;
+    uids.add_multiple(snapshot_->mask_uids);
+    for (Object &ob : DEG_get_bmain(state.depsgraph)->objects) {
+      if (uids.contains(ob.id.session_uid)) {
+        mask_objects_.append(DEG_get_evaluated(state.depsgraph, &ob));
+      }
     }
-    PassSimple &pass = mask_ps_;
+    PassMain &pass = mask_ps_;
     pass.framebuffer_set(&mask_fb_);
     pass.clear_depth(1.0f);
     pass.bind_ubo(OVERLAY_GLOBALS_SLOT, &res.globals_buf);
     pass.bind_ubo(DRW_CLIPPING_UBO_SLOT, &res.clip_planes_buf);
     pass.state_set(DRW_STATE_WRITE_DEPTH | DRW_STATE_DEPTH_LESS_EQUAL, state.clipping_plane_count);
     res.select_bind(pass);
-    pass.shader_set(res.shaders->depth_mesh.get());
+    mask_mesh_ps_ = &pass.sub("Mesh");
+    mask_mesh_ps_->shader_set(res.shaders->depth_mesh.get());
+    mask_curves_ps_ = &pass.sub("Curves");
+    mask_curves_ps_->shader_set(res.shaders->depth_curves.get());
+    mask_points_ps_ = &pass.sub("Points");
+    mask_points_ps_->shader_set(res.shaders->depth_pointcloud.get());
+    mask_gpencil_ps_ = &pass.sub("GreasePencil");
+    mask_gpencil_ps_->shader_set(res.shaders->depth_grease_pencil.get());
+  }
+
+  /** The same draws as the depth prepass (`overlay_prepass.hh`), which does not run in X-ray and
+   * can't be limited to some objects. */
+  void mask_object_sync(Manager &manager,
+                        const ObjectRef &ob_ref,
+                        Resources &res,
+                        const State &state)
+  {
+    Object *ob = ob_ref.object;
+    if (!state.skip_particles && !ob_ref.is_range()) {
+      for (ParticleSystem &psys : ob->particlesystem) {
+        const ParticleSettings *part = psys.part;
+        const int draw_as = (part->draw_as == PART_DRAW_REND) ? part->ren_as : part->draw_as;
+        if (draw_as == PART_DRAW_PATH && DRW_object_is_visible_psys_in_active_context(ob, &psys)) {
+          const ResourceHandleRange handle = manager.resource_handle_for_psys(
+              ob_ref, ob_ref.particles_matrix());
+          mask_mesh_ps_->draw(DRW_cache_particles_get_hair(ob, &psys, nullptr), handle);
+        }
+      }
+    }
+    switch (ob->type) {
+      case OB_MESH:
+        if (Batch *geometry = DRW_cache_object_surface_get(ob)) {
+          mask_mesh_ps_->draw(geometry, manager.unique_handle(ob_ref));
+        }
+        break;
+      case OB_CURVES: {
+        const char *error = nullptr;
+        if (Batch *geometry = curves_sub_pass_setup(*mask_curves_ps_, state.scene, ob, error)) {
+          mask_curves_ps_->draw(geometry, manager.unique_handle(ob_ref));
+        }
+        break;
+      }
+      case OB_POINTCLOUD: {
+        const ResourceHandleRange handle = manager.unique_handle(ob_ref);
+        if (Batch *geometry = pointcloud_sub_pass_setup(*mask_points_ps_, ob_ref, handle)) {
+          mask_points_ps_->draw(geometry, handle);
+        }
+        break;
+      }
+      case OB_GREASE_PENCIL:
+        GreasePencil::draw_grease_pencil(
+            res, *mask_gpencil_ps_, state.scene, ob, manager.unique_handle(ob_ref));
+        break;
+      default:
+        break;
+    }
   }
 
   /** The theme's before and after frame colour, unless it is too dark to read as a ghost (the
@@ -402,7 +477,7 @@ class MotionView : Overlay {
 
   void ghost_sync(Resources &res, const State &state, const View &view)
   {
-    builds_this_draw_ = 0;
+    built_bytes_ = 0;
     pending_builds_ = false;
 
     PassSimple &pass = ghost_ps_;
@@ -420,7 +495,7 @@ class MotionView : Overlay {
      * distance and show ghosts through objects in front of them. */
     pass.push_constant("scene_tolerance", 0.002f);
     pass.push_constant("use_scene_test", !(state.xray_enabled || state.is_wireframe_mode));
-    pass.push_constant("use_mask", !snapshot_->mask_names.is_empty());
+    pass.push_constant("use_mask", !mask_objects_.is_empty());
     /* Edges of the wireframe shading are lines of about two UI pixels centred on the edge. */
     pass.push_constant("mask_radius",
                        state.is_wireframe_mode ? 1 + int(std::ceil(U.pixelsize)) : 1);
@@ -429,6 +504,9 @@ class MotionView : Overlay {
     const float4 before = side_color(TH_FRAME_BEFORE, settings.ghost_before);
     const float4 after = side_color(TH_FRAME_AFTER, settings.ghost_after);
     const float4 highlight = theme_linear(TH_GIZMO_HI);
+    /* The rim of the hover ghost is brighter than the highlight colour, to stand out around its
+     * see-through fill. */
+    const float4 highlight_rim = math::interpolate(highlight, float4(1.0f), 0.5f);
 
     for (const ed::motion_view::GhostEntry &g : snapshot_->ghosts) {
       if (!synced_.contains(g.object_uid)) {
@@ -443,13 +521,25 @@ class MotionView : Overlay {
       if (draws.is_empty()) {
         continue;
       }
-      const float4 rim = g.side == 0 ? highlight : (g.side < 0 ? before : after);
-      float4 fill = rim;
+      const float4 rim = g.side == 0 ? highlight_rim : (g.side < 0 ? before : after);
+      /* The hover ghost has a darker fill than its rim: it stands out by its outline, not by
+       * outshining the character. */
+      float4 fill = g.side == 0 ? highlight * 0.5f : rim;
       if (g.use_heat) {
         fill = float4(g.heat.x, g.heat.y, g.heat.z, 1.0f);
         srgb_to_linearrgb_v4(fill, fill);
       }
       fill.w = g.alpha;
+      /* Where the rim of the shader starts and is complete (cosine between surface and view), how
+       * much more opaque than the fill it is, and how much of the rim colour it takes. With heat
+       * colours only the rim tells before from after, so it is much wider there. */
+      float4 rim_params(0.5f, 0.15f, 1.8f, 0.9f);
+      if (g.side == 0) {
+        rim_params = float4(0.6f, 0.2f, 1.75f, 1.0f);
+      }
+      else if (g.use_heat) {
+        rim_params = float4(0.8f, 0.45f, 1.8f, 1.0f);
+      }
 
       auto draw_all = [&](const bool depth_pass) {
         for (const auto &[batch, matrix] : draws) {
@@ -457,6 +547,7 @@ class MotionView : Overlay {
           pass.push_constant("obmat", matrix);
           pass.push_constant("fill_color", fill);
           pass.push_constant("rim_color", rim);
+          pass.push_constant("rim_params", rim_params);
           ghost_wrappers_.append(make_batch_borrowed(batch));
           pass.draw(ghost_wrappers_.last().get());
         }
@@ -583,13 +674,13 @@ class MotionView : Overlay {
         return m.batch;
       }
     }
-    if (builds_this_draw_ >= BUILDS_PER_DRAW) {
+    if (built_bytes_ >= BUILD_BYTES_PER_DRAW) {
       pending_builds_ = true;
       /* Keep showing the older batch while the new one waits. */
       return (it != meshes_.end() && it->second.topology == mesh.topology->id) ? it->second.batch :
                                                                                  nullptr;
     }
-    builds_this_draw_++;
+    built_bytes_ += int64_t(mesh.positions.size()) * sizeof(float3);
     if (it != meshes_.end()) {
       GPU_BATCH_DISCARD_SAFE(it->second.batch);
       gpu_bytes_ -= it->second.bytes;

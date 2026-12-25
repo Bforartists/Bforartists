@@ -42,9 +42,10 @@
  * - Keys on subframes get no dot.
  * - NLA strips outside tweak mode give no key dots.
  * - A file that fails to open still turns Motion View off.
- * - Hover works in the window Motion View was started in (the host window).
- * - In X-ray and wireframe shading other objects do not hide ghosts (there is no reliable scene
- *   depth). The meshes of the subjects still do.
+ * - In X-ray and wireframe shading other objects do not hide ghosts: those modes have no depth of
+ *   other objects (bones behave the same). The subjects themselves still do.
+ * - The floor grid draws over ghosts.
+ * - The GPU memory cap of the ghost batches is per 3D view.
  * - Meshes the cache excludes (simulated, hair bodies) have no ghost.
  */
 
@@ -104,6 +105,9 @@ struct Settings {
   int ghost_step = 4;
   /** Upper number of ghosts of #show_all, the step grows when the range needs more. */
   int show_all_max = 40;
+  /** Draw ghosts while an animation plays. Off like Grease Pencil onion skins, paths stay. */
+  bool ghosts_playback = false;
+  /** Opacity of an onion skin, lowered when many are drawn. The hover ghost has a little more. */
   float ghost_opacity = 0.45f;
   /** Ghosts get weaker with their distance in time, by up to this share. */
   bool ghost_fade = true;
@@ -199,8 +203,9 @@ struct Snapshot {
   Vector<std::shared_ptr<const PathData>> paths;
   /** In draw order: far in time first, the hover ghost last. */
   Vector<GhostEntry> ghosts;
-  /** Names of the meshes of the subjects, cached or excluded: ghosts never draw over them. */
-  Vector<std::string> mask_names;
+  /** `ID::session_uid` of all objects that belong to the subjects, of any type, with or without a
+   * ghost: ghosts never draw over them. */
+  Vector<uint32_t> mask_uids;
   /** The point under the mouse, subject 0 for none. */
   uint64_t hover_subject = 0;
   std::string hover_label;

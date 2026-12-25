@@ -272,6 +272,8 @@ struct Cache {
   Vector<MeshTarget> targets;
   Vector<Candidate> candidates;
   bool targets_collected = false;
+  /** Session uids of the subject and of every object that depends on it, of any type. */
+  Vector<uint32_t> part_uids;
   /** Meshes left out of #targets and why. */
   Vector<Exclusion> excluded;
   Vector<std::string> bone_names;
@@ -883,6 +885,10 @@ static void collect_targets(Cache &c)
     deps.append(c.subject);
   }
   find_dependent_objects(c.bmain, c.subject, deps);
+  c.part_uids = {c.subject->id.session_uid};
+  for (const Object *ob : deps) {
+    c.part_uids.append_non_duplicates(ob->id.session_uid);
+  }
   for (Object *ob : deps) {
     if (ob->type != OB_MESH) {
       continue;
@@ -2927,6 +2933,12 @@ Vector<std::string> mesh_target_names(const Handle handle)
     }
   }
   return names;
+}
+
+Vector<uint32_t> part_uids(const Handle handle)
+{
+  const Cache *c = lookup(handle);
+  return c ? c->part_uids : Vector<uint32_t>();
 }
 
 TopologyPtr triangles(const Handle handle, const int mesh_index, const uint32_t topo_id)
