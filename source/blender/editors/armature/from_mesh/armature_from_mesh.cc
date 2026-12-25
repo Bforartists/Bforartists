@@ -49,6 +49,7 @@
 #include <array>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -1976,6 +1977,37 @@ static const char *reason_to_leave(const FollowBody &body,
   return nullptr;
 }
 
+/**
+ * BFA - Auto picks Blocks (#7373): the bone that carries an object on top of a body of blocks
+ * without a head: that object is the head. By the skin under it it would hang on one of the arms,
+ * or its lower half would bend with both. -1 when it is something else.
+ */
+static int bone_under_head(const RigResult &rig, const Object &body, const Object &ob)
+{
+  if (!rig.head_apart || ob.type != OB_MESH) {
+    return -1;
+  }
+  int top = -1;
+  for (const int i : rig.bones.index_range()) {
+    const BoneSpec &b = rig.bones[i];
+    if (!b.no_deform && b.group == BoneGroup::Center && StringRef(b.name).startswith("spine") &&
+        (top < 0 || b.tail.z > rig.bones[top].tail.z))
+    {
+      top = i;
+    }
+  }
+  const std::optional<Bounds<float3>> below = bounds::min_max(world_vertices(body).as_span());
+  const std::optional<Bounds<float3>> above = bounds::min_max(world_vertices(ob).as_span());
+  if (top < 0 || !below || !above) {
+    return -1;
+  }
+  const float height = below->max.z - below->min.z;
+  const float3 off = math::midpoint(above->min, above->max) - rig.bones[top].tail;
+  const bool on_top = above->min.z > below->max.z - 0.15f * height &&
+                      math::length(float2(off.x, off.y)) < 0.15f * height;
+  return on_top ? top : -1;
+}
+
 /** Clothes or prop: what "Selected Objects" asks for, and whether the object can take weights. */
 static void classify_follower(const Depsgraph *depsgraph,
                               const FollowBody &body,
@@ -3687,6 +3719,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         follower.clothes = weight_mode != WeightMode::None && ID_IS_EDITABLE(&eye_mesh.id) &&
                            ID_REAL_USERS(&eye_mesh.id) == 1;
       }
+      const int head_carrier = follow_mode == FollowMode::Clothes ?
+                                   -1 :
+                                   bone_under_head(rig, *body, ob);
+      follower.clothes = follower.clothes && head_carrier < 0;
       if (follower.clothes) {
         const bool weighted = weight_mode != WeightMode::None;
         const bool mirrored_weights = weighted && check_modifiers(ob, rig, modifier_notes);
@@ -3721,6 +3757,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         for (const int i : rig.bones.index_range()) {
           bone = eyes == 1 && rig.bones[i].name == eye_bone ? i : bone;
         }
+        bone = head_carrier >= 0 ? head_carrier : bone;
         parent_to_bone(
             bmain, depsgraph, scene, ob, *armature, rig.bones[bone].name.c_str(), follower.old);
         if (ob.type == OB_MESH) {

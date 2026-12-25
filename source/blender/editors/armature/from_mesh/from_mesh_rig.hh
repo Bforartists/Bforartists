@@ -290,6 +290,9 @@ struct RigResult {
   /** BFA - Auto picks Blocks (#7373): the blocks are a figure beyond doubt, with a head and legs
    * (#build_blocks_rig). */
   bool clear_figure = false;
+  /** BFA - Auto picks Blocks (#7373): a figure made of blocks whose head is no part of the mesh.
+   * An object that sits on top of it is the head. */
+  bool head_apart = false;
   /** BFA - why Blocks was not used (with #FallbackKind::NoBlocks). */
   BlocksRefusal blocks_refusal = BlocksRefusal::None;
   /** False when the progress callback stopped the run. */

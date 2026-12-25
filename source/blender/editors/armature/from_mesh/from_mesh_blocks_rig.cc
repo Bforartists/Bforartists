@@ -1218,7 +1218,9 @@ class Builder {
         float3 a;
         const int main = spine_line.is_empty() ? -1 : spine_line[0];
         if (main >= 0 && !folded[main]) {
-          const float3 away = contact(i, main)->centre() - box(i).centre;
+          /* A body whose head is an object of its own points up at it, not down at the belt. */
+          const float3 away = head_apart ? float3(0.0f, 0.0f, 1.0f) :
+                                           contact(i, main)->centre() - box(i).centre;
           const float3 axis = box(i).axis[axis_along(i, away)];
           a = axis * (math::dot(axis, away) >= 0.0f ? 1.0f : -1.0f);
         }
@@ -1511,6 +1513,50 @@ float segment_distance(const float3 &p, const float3 &a, const float3 &b)
   const float t = std::clamp(
       math::dot(p - a, ab) / std::max(math::length_squared(ab), 1e-20f), 0.0f, 1.0f);
   return math::distance(p, a + ab * t);
+}
+
+/** A bone at the end of a chain that got no vertices (its block lies inside another one) would do
+ * nothing: it goes, on both sides or not at all. */
+void drop_idle_ends(Vector<BoneSpec> &bones, MutableSpan<int> vertex_bone)
+{
+  while (true) {
+    Set<std::string> needed;
+    for (const int b : vertex_bone) {
+      if (b >= 0) {
+        needed.add(bones[b].name);
+      }
+    }
+    for (const BoneSpec &b : bones) {
+      if (b.parent >= 0) {
+        needed.add(bones[b.parent].name);
+      }
+    }
+    auto idle = [&](const BoneSpec &b) {
+      std::string twin = b.name;
+      if (b.group == BoneGroup::Left || b.group == BoneGroup::Right) {
+        twin.back() = b.group == BoneGroup::Left ? 'R' : 'L';
+      }
+      return !needed.contains(b.name) && !needed.contains(twin);
+    };
+    Vector<int> place(bones.size(), -1);
+    Vector<BoneSpec> kept;
+    for (const int i : bones.index_range()) {
+      if (!idle(bones[i])) {
+        place[i] = kept.size();
+        kept.append(bones[i]);
+      }
+    }
+    if (kept.size() == bones.size() || kept.is_empty()) {
+      return;
+    }
+    for (BoneSpec &b : kept) {
+      b.parent = b.parent >= 0 ? place[b.parent] : -1;
+    }
+    for (int &b : vertex_bone) {
+      b = b >= 0 ? place[b] : -1;
+    }
+    bones = std::move(kept);
+  }
 }
 
 /**
@@ -1957,6 +2003,7 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
     }
   }
   R.vertex_bone = vertex_bones(turned, rig, bones_of, depth, bones);
+  drop_idle_ends(bones, R.vertex_bone);
 
   for (BoneSpec &b : bones) {
     b.head = frame.to_world(b.head);
@@ -1964,6 +2011,7 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
   }
   R.bones = std::move(bones);
   R.clear_figure = rig.is_clear_figure();
+  R.head_apart = rig.head_apart;
   R.chains = rig.chains.size();
   R.symmetric = rig.sym;
   if (!opts.symmetry) {
