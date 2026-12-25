@@ -44,6 +44,7 @@
 #include <queue>
 #include <vector>
 
+#include "BLI_bounds_types.hh"
 #include "BLI_map.hh"
 #include "BLI_math_geom_c.hh"
 #include "BLI_math_vector.hh"
@@ -2212,6 +2213,67 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
 }
 
 /**
+ * BFA - Auto Blocks (#7373): Blocks hands tiny blocks to the block that holds them. True when a
+ * mirrored pair of small separate shells that are the highest points of a symmetric figure (ears,
+ * horns) has no bone inside: two bones Separate Pieces would give it.
+ */
+static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
+{
+  if (rig.symmetry_status != SymmetryStatus::Symmetric) {
+    return false;
+  }
+  const Vector<int> shell_of = vertex_shells(mesh);
+  Map<int, Bounds<float3>> boxes;
+  Vector<int> order;
+  float bottom = mesh.positions[0].z, top = bottom;
+  for (const int3 &t : mesh.tris) {
+    for (const int k : IndexRange(3)) {
+      const float3 p = mesh.positions[t[k]];
+      bottom = std::min(bottom, p.z);
+      top = std::max(top, p.z);
+      boxes.add_or_modify(
+          shell_of[t.x],
+          [&](Bounds<float3> *box) {
+            *box = {p, p};
+            order.append(shell_of[t.x]);
+          },
+          [&](Bounds<float3> *box) { math::min_max(p, box->min, box->max); });
+    }
+  }
+  const float height = top - bottom;
+  const float3 normal = math::normalize(rig.plane_normal);
+  Vector<Bounds<float3>> tips;
+  for (const int shell : order) {
+    const Bounds<float3> box = boxes.lookup(shell);
+    const float size = math::reduce_max(box.max - box.min);
+    if (box.max.z >= top - 0.02f * height && size < 0.2f * height &&
+        std::abs(math::dot(normal, (0.5f * (box.min + box.max))) - rig.plane_d) > 0.5f * size)
+    {
+      tips.append(box);
+    }
+  }
+  auto has_bone = [&](const Bounds<float3> &box) {
+    return std::any_of(rig.bones.begin(), rig.bones.end(), [&](const BoneSpec &b) {
+      const float3 m = 0.5f * (b.head + b.tail);
+      return math::reduce_min(m - box.min) >= 0.0f && math::reduce_min(box.max - m) >= 0.0f;
+    });
+  };
+  for (const Bounds<float3> &left : tips) {
+    for (const Bounds<float3> &right : tips) {
+      const float3 c = 0.5f * (left.min + left.max);
+      const float3 mirrored = c - normal * (2.0f * (math::dot(normal, c) - rig.plane_d));
+      if (&left != &right &&
+          math::distance(mirrored, 0.5f * (right.min + right.max)) < 0.25f * height * 0.2f &&
+          !has_bone(left) && !has_bone(right))
+      {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
  * BFA - Auto picks Blocks (#7373): "if it fits, it fits". Shape Auto takes the Blocks rig only
  * when the Blocks gate accepts the mesh AND the rig has a `head` bone, which only a figure gets
  * (see the figure test of from_mesh_blocks_rig.cc). On the CC0 study set this rule accepted no
@@ -2237,6 +2299,13 @@ static bool try_blocks_for_auto(const AnalysisInput &in,
         return b.name == "head" || b.name.rfind("head.", 0) == 0;
       });
   if (blocks.finished && !has_head) {
+    return false;
+  }
+  /* Only Separate Pieces gives such a pair its own bones cleanly. A plain rig from centre lines is
+   * far worse than Blocks with the ears on the head, so ask which one the plain rig would be. */
+  if (blocks.finished && leaves_top_pair_bare(in.mesh, blocks) &&
+      analyse_rig_first(in, opts, progress).method == "PIECES")
+  {
     return false;
   }
   R = std::move(blocks);
