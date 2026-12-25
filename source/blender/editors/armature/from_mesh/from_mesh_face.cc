@@ -23,8 +23,8 @@
  *
  * Invariants: the bones of one side are the mirror image of the other; a face bone takes no part
  * in any other weighting (#BoneSpec::face), so the weights of all other bones are those of a rig
- * without it, but for the share it takes from the head bone near it (#apply_face_weights) and,
- * where that would give a vertex a fifth bone, the smallest one it had.
+ * without it, but for the share it takes from the head bone near it (#apply_face_weights). A bone
+ * is only made when it moves some vertices (#moves_enough).
  */
 
 #include <algorithm>
@@ -50,7 +50,6 @@
 
 #include "from_mesh.hh"
 #include "from_mesh_face.hh"
-#include "from_mesh_jaw.hh"
 #include "from_mesh_parts.hh"
 
 namespace blender::ed::armature::from_mesh {
@@ -73,6 +72,9 @@ constexpr float EYE_SIDE_MIN = 0.07f, EYE_SIDE_MAX = 1.0f, EYE_HIGH = 0.75f;
 /** Eyes without an eyeball: an opening or socket this deep against what surrounds it, with that
  * within this reach on all four sides. */
 constexpr float SOCKET_DEPTH = 0.07f, SOCKET_REACH = 0.2f;
+/** A soft face bone holds at least this many vertices of the skin by half or more: a coarse
+ * cartoon face has none on its brow and the bone would do nothing. */
+constexpr int VERTS_MIN = 4;
 constexpr int SAMPLES = 60;
 
 float ramp(const float x)
@@ -167,6 +169,22 @@ std::optional<float2> find_nose(const Face &face)
     }
   }
   return float2(f, h_of(tip));
+}
+
+/** Is there enough skin under a nose, a brow or an eye without a ball, on both sides? */
+bool moves_enough(const Face &face,
+                  const Span<float3> positions,
+                  const Span<int> skin_verts,
+                  const FaceFeature &feature)
+{
+  const float reach = 0.5f * (feature.inner + feature.outer);
+  int count[2] = {0, 0};
+  for (const int v : skin_verts) {
+    const float3 mirrored = positions[v] - face.side * (2.0f * face.local(positions[v]).x);
+    count[0] += dist_to_segment(positions[v], feature.from, feature.to) < reach;
+    count[1] += dist_to_segment(mirrored, feature.from, feature.to) < reach;
+  }
+  return std::min(count[0], count[1]) >= VERTS_MIN;
 }
 
 /** A shell in the frame of a face. */
@@ -442,8 +460,33 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
       }
     }
     const SurfaceBVH skin(in.mesh.positions, in.mesh.tris, skin_tris);
+    Set<int> seen;
+    Vector<int> skin_verts;
+    for (const int t : skin_tris) {
+      for (const int k : IndexRange(3)) {
+        if (seen.add(in.mesh.tris[t][k])) {
+          skin_verts.append(in.mesh.tris[t][k]);
+        }
+      }
+    }
     face.skin = &skin;
     const float H = face.height;
+
+    /* A bone of the head that is there already (the lids of big cartoon eyes are made like ears)
+     * holds the skin around it, a second one beside it would get nothing. */
+    auto is_free = [&](const FaceFeature &feature) {
+      for (const BoneSpec &b : R.bones) {
+        for (const float t : {0.0f, 0.5f, 1.0f}) {
+          if (b.parent == skull && b.name != head.prefix + "jaw" &&
+              dist_to_segment(math::interpolate(b.head, b.tail, t), feature.from, feature.to) <
+                  2.0f * feature.outer)
+          {
+            return false;
+          }
+        }
+      }
+      return moves_enough(face, in.mesh.positions, skin_verts, feature);
+    };
 
     Vector<FaceFeature> features;
     const std::optional<float2> nose = find_nose(face);
@@ -457,7 +500,7 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
       feature.inner = 0.05f * H;
       feature.outer = 0.16f * H;
       feature.strength = 0.85f;
-      if (face.inside(feature.head) && face.inside(feature.tail)) {
+      if (face.inside(feature.head) && face.inside(feature.tail) && is_free(feature)) {
         features.append(feature);
       }
     }
@@ -489,8 +532,8 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
         feature.outer = 0.09f * H;
         feature.strength = 0.6f;
       }
-      features.append(feature);
-      {
+      if (eye->radius > 0.0f || is_free(feature)) {
+        features.append(feature);
         /* The brow: the ridge above the eye, or the skin a little above it. */
         const float top = c.z + (eye->radius > 0.0f ? eye->radius : 0.07f * H);
         float brow_h = 0.0f, brow_f = std::numeric_limits<float>::lowest();
@@ -516,9 +559,10 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
           brow.from = brow.head;
           brow.to = brow.tail;
           brow.inner = 0.025f * H;
-          brow.outer = 0.09f * H;
+          /* Wide enough that a raised brow pushes the forehead and does not fold over it. */
+          brow.outer = 0.13f * H;
           brow.strength = 0.75f;
-          if (face.inside(brow.head) && face.inside(brow.tail)) {
+          if (face.inside(brow.head) && face.inside(brow.tail) && is_free(brow)) {
             features.append(brow);
           }
         }
@@ -698,8 +742,9 @@ void apply_face_weights(Object &ob,
       if (!(total > 1e-4f)) {
         continue;
       }
-      const int most_bones = std::max(MAX_INFLUENCES, count_influences(dvert, bone_groups));
-      /* Where two features meet they divide, together never more than the strongest. */
+      /* Where two features meet they divide, together never more than the strongest. No other bone
+       * is taken away for them, also where the vertex then has more than four: the neck lost its
+       * share beside the nose while the next vertex kept it, a crease when the head turned. */
       const float scale = most / sum;
       for (const int k : soft.index_range()) {
         const float w = total * shares[k] * scale;
@@ -708,7 +753,6 @@ void apply_face_weights(Object &ob,
         }
       }
       BKE_defvert_ensure_index(&dvert, skull)->weight = total * (1.0f - most);
-      limit_influences(dvert, bone_groups, most_bones);
       changed = true;
     }
   }

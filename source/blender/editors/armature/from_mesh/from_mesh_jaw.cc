@@ -71,8 +71,6 @@ float ramp(const float x)
   return t * t * (3.0f - 2.0f * t);
 }
 
-}  // namespace
-
 int count_influences(const MDeformVert &dvert, const Set<int> &bone_groups)
 {
   int count = 0;
@@ -104,6 +102,8 @@ void limit_influences(MDeformVert &dvert, const Set<int> &bone_groups, const int
     }
   }
 }
+
+}  // namespace
 
 Set<int> jaws_to_split(const RigResult &rig)
 {
