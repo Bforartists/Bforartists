@@ -1077,9 +1077,7 @@ class Builder {
       }
       if (!own) {
         /* The body can end well above the legs (a chest), the thighs would start in it. The hips
-
-         * * then get a node: the lowest place above the legs, on the way to the body, that is
-         * about
+         * then get a node: the lowest place above the legs, on the way to the body, that is about
          * as thick as a leg. */
         const float3 from(plane, points[0].y, points[0].z + radius);
         const float way = math::distance(from, nodes[target]) - radii[target];
