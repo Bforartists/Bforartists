@@ -411,6 +411,7 @@ def begin(context, rig):
         context.workspace.status_text_set("Armature Asset Wizard: Enter is Next (on the name step: Save), Backspace is Back, Esc leaves to Asset Edit Mode%s" % (
             "" if entry.tool_header_visible(context) else "  (the tool settings bar is hidden: the buttons are in the Rig tab of the tool shelf)"))
     _redraw()
+    entry.watch_mode()          # BFA #7394
     print("BFA_RIG wizard started: %s" % rig.name)
 
 

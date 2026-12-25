@@ -15,6 +15,9 @@ Invariants:
   * a chain never folds back on itself (more than FOLD degrees at a joint), so a hand lying on a thigh does not start a leg;
   * the end segment holds the hand or foot;
   * a "character" is what hangs from one torso: two torsos side by side are two characters, even when their pieces touch.
+  * head, face, hair, beard and scarf pieces are no part of an arm or a leg unless the drop is on one of them;
+  * round joint pieces, separate fingers and a garment's skin ride with the piece they sit on: they are no segment of their own;
+  * strips, rings and outlines are no segment at all.
 """
 import itertools
 import math
@@ -22,6 +25,18 @@ import numpy as np
 
 BODY_WIDTH = 1.7           # a piece this many times wider than the middle-sized piece is the body
 BODY_AREA = 0.15           # ... and at least this share of the largest piece's area
+BODY_LONG = 3.0            # a piece this many times longer than wide ...
+BODY_THIN = 0.5            # ... and thinner than this share of the widest piece is a limb, however many small details the character has
+BALL_ROUND = 1.4           # a round piece: no longer than this x its width
+BALL_OFF = 0.6             # ... drawn over a joint when its centre is within this x its half width of a long piece's end
+FINGER_HALF = 0.4          # a finger: this much thinner than the hand it sits on, shorter than it, and far smaller
+FINGER_AREA = 0.35
+HUB = 4                    # a piece this many long pieces join, itself the longest of them, is the torso however thin it is drawn
+LAYER_SHARE = 0.4          # skin under a garment: two pieces of about one length lying this much on each other, end by end, are one segment
+CAP_LONG = 0.85            # a shoulder cap: shorter than the piece it sits on by this factor, on the body as well
+STRIP = 3.0                # a piece whose end is this many times wider than the piece on average is not a segment
+LYING_HEAD = 0.3           # on all fours, what rides this far back from the head end (and above the middle) belongs to the head: muzzle, ears, mane
+HEAD_GAP = 0.15            # a head drawn floating: the gap above the torso, as a share of the torso's height
 TWIN_AREA = 0.4            # a second torso is at least this share of the first one's area ...
 TWIN_SHARED = 0.12         # ... overlaps it by less than this share (chest and hips of one body lie on each other) ...
 TWIN_LEVEL = 0.35          # ... and stands level with it: centres apart in height by less than this share of the taller one
@@ -36,7 +51,15 @@ COVER = 0.6                # an accessory (sleeve, cuff, glove, shoe) lies with 
 BEND = 25.0                # degrees: a clear bend of a one-piece drawing
 BEND_STRAIGHT = 10.0       # degrees: below this the limb counts as straight and the joint is nudged in the plane so the IK has a side
 REACH_OUT = 0.5
+HAND_SHORT = 0.7           # a hand: an end piece shorter than this share of the piece at the other end of the arm
 BEND_NUDGE = 0.02          # ... by this share of the limb length
+TOE_ASK = 30.0             # degrees: a foot read out of a drawing that goes on the way the shin goes shows no ankle: asked
+HIDDEN = 0.5               # a limb with less than this share of its pieces in sight: its covered joints are asked
+TRUNK_WIDE = 0.45          # a further piece of the trunk (hips, belly, belt): at least this share of the torso's width ...
+TRUNK_ASIDE = 0.25         # ... its centre within this share of the width from the torso's middle ...
+TRUNK_LOW = 0.75           # ... and reaching no more than this share of the torso's height below it (a pelvis under a chest piece reaches 0.6; trousers with legs further)
+TRUNK_THIN = 0.35          # BFA #7394 - hips, belly and belt are thick pieces next to a hand hanging over them
+SIDE_DEAD = 0.1            # BFA #7394 - a limb root this close to the torso's middle (share of its half width) does not say left or right by itself
 
 
 def _d(a, b):
@@ -63,6 +86,12 @@ def largest_area(F):
     return F.cache["big"]
 
 
+def widest_half(F):
+    if "wide" not in F.cache:
+        F.cache["wide"] = max((F.shape(p)["half"] for p in F.pieces if p.id not in backdrops(F)), default=0.0)
+    return F.cache["wide"]
+
+
 def median_half(F):
     if "med" not in F.cache:
         # BFA #7394 - without the small details: a face with eyes and brows made the middle-sized piece so small that a thigh was taken for the body
@@ -72,25 +101,72 @@ def median_half(F):
 
 
 def is_body(F, p):
+    """a wide body piece, or the hub the limbs hang from"""
+    if _wide_body(F, p):
+        return True
+    return any(q is p for q in bodies(F))
+
+
+def _wide_body(F, p):
     """the torso (or a head as wide): much wider than the middle-sized piece, and one of the large pieces (BFA #7394 - a big glove on a thin arm is wide too)"""
     if len(F.pieces) < 4 or p.id in backdrops(F) or F.shape(p)["half"] <= BODY_WIDTH * median_half(F):
         return False
-    return F.shape(p)["area"] >= BODY_AREA * largest_area(F)
+    S = F.shape(p)
+    if S["area"] < BODY_AREA * largest_area(F):
+        return False
+    if S["length"] > BODY_LONG * 2 * S["half"] and S["half"] < BODY_THIN * widest_half(F):
+        return False          # BFA #7394 - a thigh on a character with many small details was "the body"
+    return True
 
 
 def bodies(F):
     if "bodies" not in F.cache:
-        F.cache["bodies"] = [p for p in F.pieces if is_body(F, p)]
+        wide = [p for p in F.pieces if _wide_body(F, p)]
+        # BFA #7394 - a torso drawn as thin as the limbs (a stick figure) was taken into an arm: what the limbs hang from is the body
+        F.cache["bodies"] = wide + [p for p in F.pieces if p not in wide and is_hub(F, p)]
     return F.cache["bodies"]
+
+
+def is_hub(F, p):
+    if len(F.pieces) < 5 or p.id in backdrops(F):
+        return False
+    mine = F.shape(p)["length"]
+    S = F.shape(p)
+    at = []          # where along the piece each long neighbour lies on it, 0 to 1
+    head = False
+    for q in F.pieces:
+        if q is p or q.id in backdrops(F) or F.shape(q)["length"] < 0.3 * mine:
+            continue
+        n, pts = F.overlap(p, q)
+        if n:
+            if F.shape(q)["length"] >= mine:
+                return False
+            at.append((float(((pts - S["centre"]) @ S["axis"]).mean()) - S["t0"]) / max(mine, 1e-9))
+            head = head or (_wide_body(F, q) and F.shape(q)["length"] < 1.6 * 2 * F.shape(q)["half"] and not 0.2 <= at[-1] <= 0.8)
+    # two at each end: a torso has arms at one and legs at the other, a long thigh has them at its top only
+    low, high = sum(a < 0.35 for a in at), sum(a > 0.65 for a in at)
+    return len(at) >= HUB and (low >= 2 and high >= 2 or head and low >= 1 and high >= 1)          # ... or a head on one end of it
 
 
 def between(F, a, b):
     """a body piece lies between a and b in depth and under both: near limb and far limb"""
     lo, hi = sorted((a.depth, b.depth))
+    # BFA #7394 - on all fours the far foot was joined to the near one (the torso lies between them in depth only, not under them)
+    for q in bodies(F):
+        if q is not a and q is not b and lo + 1e-5 < q.depth < hi - 1e-5 and lying(F, q):
+            return True
     for q in bodies(F):
         if q is not a and q is not b and lo + 1e-5 < q.depth < hi - 1e-5 and F.overlap(q, a)[0] and F.overlap(q, b)[0]:
             return True
     return False
+
+
+def lying(F, torso):
+    """a large torso that lies across, with a head end (cached: asked for every pair)"""
+    kept = F.cache.setdefault("lying", {})
+    if torso.id not in kept:
+        kept[torso.id] = F.shape(torso)["area"] >= 0.6 * largest_area(F) and bool(facing(F, torso))
+    return kept[torso.id]
 
 
 def covers(F, a, b):
@@ -116,6 +192,67 @@ def covers(F, a, b):
     return outside <= 0.05 * S["length"] or (min(mid, B["length"] - mid) >= 0.15 * B["length"] and outside <= 0.3 * S["length"])
 
 
+def ball_of(F, a, pieces):
+    """a round piece drawn over a joint (elbow, knee, shoulder ball): the long piece it goes with, else None. It has to sit on the ends of two pieces, or on one end
+    and on the body; a round hand or foot sits beyond the end."""
+    A = F.shape(a)
+    if is_body(F, a) or A["length"] > BALL_ROUND * 2 * A["half"]:
+        return None
+    ends = []
+    for b in pieces:
+        if b is a or is_body(F, b):
+            continue
+        B = F.shape(b)
+        if A["length"] > 0.6 * B["length"]:
+            continue
+        n = F.overlap(a, b)[0]
+        if n and any(_d(e["c"], A["centre"]) <= BALL_OFF * A["half"] and A["half"] <= 2.0 * e["r"] for e in B["ends"]):
+            ends.append((n, b.id, b))
+    if not ends or (len(ends) < 2 and not any(F.overlap(a, q)[0] for q in bodies(F))):
+        return None
+    return max(ends, key=lambda x: x[:2])[2]
+
+
+def finger_of(F, a, pieces):
+    """a small thin piece on a hand or a paw (a finger, a thumb, a claw): the piece it sits on, else None"""
+    A = F.shape(a)
+    if is_body(F, a) or any(F.overlap(a, q)[0] for q in bodies(F)):
+        return None
+    on = []
+    for b in pieces:
+        if b is a or is_body(F, b):
+            continue
+        B = F.shape(b)
+        if A["half"] <= FINGER_HALF * B["half"] and A["area"] <= FINGER_AREA * B["area"] and A["length"] <= 0.85 * B["length"]:
+            n = F.overlap(a, b)[0]
+            if n:
+                on.append((n, b.id, b))
+    return max(on, key=lambda x: x[:2])[2] if on else None
+
+
+def layer_of(F, a, pieces):
+    """skin under a garment (a thigh under a trouser leg drawn a little aside): the other piece, else None"""
+    A = F.shape(a)
+    if is_body(F, a):
+        return None
+    for b in pieces:
+        if b is a or is_body(F, b):
+            continue
+        B = F.shape(b)
+        if min(A["length"], B["length"]) < 0.75 * max(A["length"], B["length"]):
+            continue
+        # a garment is wider than what it dresses; two pieces of one width are the near and the far limb of a side view
+        if max(A["half"], B["half"]) < 1.2 * min(A["half"], B["half"]):
+            continue
+        if F.overlap(a, b)[0] < LAYER_SHARE * min(a.mask.sum(), b.mask.sum()):
+            continue
+        near = 0.35 * min(A["length"], B["length"])
+        ends = [(_d(A["ends"][0]["c"], B["ends"][i]["c"]), _d(A["ends"][1]["c"], B["ends"][1 - i]["c"])) for i in (0, 1)]
+        if any(x <= near and y <= near for x, y in ends):
+            return b
+    return None
+
+
 def groups(F, pieces):
     """pieces joined with their accessories: [[piece]]"""
     up = {p.id: p.id for p in pieces}
@@ -128,6 +265,10 @@ def groups(F, pieces):
         for b in pieces[i + 1:]:
             if F.overlap(a, b)[0] and root(a.id) != root(b.id) and covers(F, a, b):
                 up[root(a.id)] = root(b.id)
+    for a in pieces:          # BFA #7394 - round joint pieces and separate fingers were left behind, or counted as a segment of their own
+        b = ball_of(F, a, pieces) or finger_of(F, a, pieces) or layer_of(F, a, pieces)
+        if b is not None and root(a.id) != root(b.id):
+            up[root(a.id)] = root(b.id)
     out = {}
     for p in pieces:
         out.setdefault(root(p.id), []).append(p)
@@ -138,7 +279,10 @@ class Node:
     """a group of pieces as one segment candidate: main = the longest piece (joints are read from it: a sleeve can cover more area than the arm under it), all = the union mask"""
     def __init__(self, F, pieces):
         self.pieces = sorted(pieces, key=lambda p: -F.shape(p)["length"])
-        self.main = self.pieces[0]
+        # BFA #7394 - of pieces of about one length the thinnest is the limb itself, the others are its clothes
+        longest = F.shape(self.pieces[0])["length"]
+        self.main = min((p for p in self.pieces if F.shape(p)["length"] >= 0.85 * longest), key=lambda p: F.shape(p)["half"])
+        self.cap = False
         self.all = F.union(self.pieces)
         self.depth = max(p.depth for p in self.pieces)
         self.ids = [p.id for p in self.pieces]
@@ -221,11 +365,20 @@ def is_plate(F, a, b, c):
     return all(_d(e["tip"], S["centre"]) <= S["length"] / 2 for e in ends)
 
 
+def is_cap(F, a, b):
+    """a shorter piece on the root of b that lies on the body too"""
+    return F.shape(a.main)["length"] <= CAP_LONG * F.shape(b.main)["length"] and any(F.overlap(a.main, q)[0] for q in bodies(F))
+
+
 def window(F, chain, start, n_seg, leg):
     """a chain longer than the limb (the near arm lying over the thigh, say) is cut to n_seg nodes around the one under the cursor: the lowest such run for a leg,
     the highest for an arm"""
     # BFA #7394 - a round plate over an elbow or a knee is no segment: it does not count for the length of the row (merge_to puts it with a neighbour)
     plates = [nd for k, nd in enumerate(chain) if 0 < k < len(chain) - 1 and is_plate(F, chain[k - 1], nd, chain[k + 1])]
+    # BFA #7394 - a shoulder cap is no segment either: counted as one, it pushed the hand out of the arm
+    if len(chain) - len(plates) > n_seg:
+        caps = [chain[k] for k, other in ((0, 1), (len(chain) - 1, len(chain) - 2)) if chain[k] is not start and is_cap(F, chain[k], chain[other])]
+        plates += sorted(caps, key=lambda nd: -F.shape(nd.all)["centre"][1])[:1]          # the upper one: a hand resting on the hips is no cap
     bare = [nd for nd in chain if nd not in plates]
     if plates and start not in plates:
         run = window(F, bare, start, n_seg, leg)
@@ -288,9 +441,17 @@ def _root_score(F, node, end, other_node, other_end, leg):
         return higher * 10.0
     at, other = body_at(F, node, end), body_at(F, other_node, other_end)
     near = 0.0
+    # BFA #7394 - a hand resting on the hip lies on the body too and is wider than the shoulder: the arm was turned round without a word, its root in the hand. A much
+    # shorter end piece that is also the lower end is the hand. (Only downwards: a shoulder cap is a short end piece too, and it is the upper end.)
+    la, lb = F.shape(node.main)["length"], F.shape(other_node.main)["length"]
+    if node is not other_node:
+        if la < HAND_SHORT * lb and higher < 0:
+            near -= 4.0
+        elif lb < HAND_SHORT * la and higher > 0:
+            near += 4.0
     if not at and not other and bodies(F):          # BFA #7394 - an arm that hangs beside the body without touching it: the root is the end nearer the body, whatever the radii say
         d = [min(_d(e["c"], F.shape(q)["centre"]) for q in bodies(F)) for e in (a, b)]
-        near = 2.0 if d[0] < d[1] else -2.0
+        near += 2.0 if d[0] < d[1] else -2.0
     return near + 2.0 * (at - other) + (1.0 if a["r"] > 1.1 * b["r"] else (-1.0 if b["r"] > 1.1 * a["r"] else 0.0)) + 0.5 * higher
 
 
@@ -322,6 +483,15 @@ def merge_to(F, row, n_seg):
 # --------------------------------------------------------------------------------------------- the centre line of one drawing
 def centre_line(F, piece, root_end):
     """walks the mask from one end -> (points (2D), half widths, arc lengths, distance field)"""
+    # BFA #7394 - kept per drawing: on a character of many pieces the walk was made again at every mouse move (about 100 ms per move)
+    key = (piece.id, root_end)
+    kept = F.cache.setdefault("centre", {})
+    if key not in kept:
+        kept[key] = _centre_line(F, piece, root_end)
+    return kept[key]
+
+
+def _centre_line(F, piece, root_end):
     S = F.shape(piece)
     step_ = max(1, int(math.ceil(max(piece.mask.shape) / 400.0)))          # a coarser walk for big masks
     mask = piece.mask[::step_, ::step_]
@@ -336,11 +506,13 @@ def centre_line(F, piece, root_end):
     d = np.full(m.shape, np.inf)
     d[j[start] + 1, i[start] + 1] = 0.0
     shifts = [(dy, dx, math.hypot(dy, dx) * cell) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
+    outside = ~m[1:-1, 1:-1]
     for _ in range(3000):
         new = d.copy()
+        mid = new[1:-1, 1:-1]          # BFA #7394 - views of the padded field instead of np.roll: several times faster
         for dy, dx, w in shifts:
-            np.minimum(new, np.roll(d, (dy, dx), (0, 1)) + w, out=new)
-        new[~m] = np.inf
+            np.minimum(mid, d[1 - dy:d.shape[0] - 1 - dy, 1 - dx:d.shape[1] - 1 - dx] + w, out=mid)
+        mid[outside] = np.inf
         if np.array_equal(new, d):
             break
         d = new
@@ -359,9 +531,15 @@ def centre_line(F, piece, root_end):
         half.append(float(sel.sum()) * cell ** 2 / (L / nb) / 2)
     keep = [(p, h) for p, h in zip(pts, half) if (p - E["c"]) @ a > 0.3 * E["r"] or _d(p, E["c"]) > E["r"]]
     far = S["ends"][1 - root_end]
-    keep = [(p, h) for p, h in keep if _d(p, far["tip"]) > 0.6 * far["r"]]
-    pts = [E["c"]] + [p for p, _h in keep] + [far["tip"]]
-    half = [E["r"]] + [h for _p, h in keep] + [far["r"]]
+    # BFA #7394 - a leg drawn as one piece with its foot: the walk ends at the toe, while the far end of the long axis is at the heel. The line then ran to the toe and
+    # back, and the knee was read at the ankle. The end of such a drawing is where the walk ends.
+    end = P[ok][int(np.argmax(dv[ok]))]
+    tip, r = far["tip"], far["r"]
+    if half and _d(end, far["tip"]) > 2.0 * float(np.median(half)):
+        tip, r = end, float(half[-1])
+    keep = [(p, h) for p, h in keep if _d(p, tip) > 0.6 * r]
+    pts = [E["c"]] + [p for p, _h in keep] + [tip]
+    half = [E["r"]] + [h for _p, h in keep] + [r]
     arc = [0.0]
     for p, q in zip(pts, pts[1:]):
         arc.append(arc[-1] + _d(p, q))
@@ -483,7 +661,32 @@ def question(model, k):
         return "click where the foot starts" if model["leg"] else "click where the hand starts"
     if model["leg"] and k == 1:
         return "click where the knee is"
+    if k == 0:
+        return "click where the %s starts" % ("leg" if model["leg"] else "arm")
     return "click where it bends"
+
+
+def visible_share(F, chosen):
+    """BFA #7394 - the share of the limb's pieces that nothing outside the limb lies over (a far limb is mostly behind the body)"""
+    seen = total = 0
+    for p in chosen:
+        cover = np.zeros_like(p.mask)
+        for q in F.pieces:
+            if q in chosen or q.id in backdrops(F) or q.depth <= p.depth:
+                continue
+            x0, x1 = max(p.i0, q.i0), min(p.i0 + p.mask.shape[1], q.i0 + q.mask.shape[1])
+            y0, y1 = max(p.j0, q.j0), min(p.j0 + p.mask.shape[0], q.j0 + q.mask.shape[0])
+            if x1 > x0 and y1 > y0:
+                cover[y0 - p.j0:y1 - p.j0, x0 - p.i0:x1 - p.i0] |= q.mask[y0 - q.j0:y1 - q.j0, x0 - q.i0:x1 - q.i0]
+        seen += int((p.mask & ~cover).sum())
+        total += int(p.mask.sum())
+    return seen / max(total, 1)
+
+
+def covered(F, q, chosen):
+    """a piece outside the limb lies over this place"""
+    front = max(p.depth for p in chosen)
+    return any(p.depth > front and p not in chosen and p.id not in backdrops(F) and F.at(p, q) for p in F.pieces)
 
 
 def recompute(model):
@@ -532,6 +735,7 @@ def recompute(model):
     J = [F.shape(first.main)["ends"][e0]["c"]]
     s = 0
     unknown = {}
+    bends, placed, ankle = set(), set(), False
     for k, (node, e) in enumerate(row):
         if spans[k] > 1:
             kinds = []
@@ -540,10 +744,15 @@ def recompute(model):
             found = split_joints(F, node, e, kinds) if (n_seg == 3 and len(kinds) <= 2) else [None] * len(kinds)
             for i, q in enumerate(found):
                 jk = s + i + 1
+                placed.add(jk)
                 if jk in model["clicked"]:
                     q = on_centre_line(F, node, e, np.array(model["clicked"][jk]))
-                if q is None:
+                elif q is None:
                     unknown[jk] = (node, e, (i + 1.0) / spans[k])
+                elif kinds[i] == "bend":
+                    bends.add(jk)          # BFA #7394 - an elbow or knee inside one drawing is never placed without asking: the handle stands where it was read
+                else:
+                    ankle = model["leg"] and jk == n_seg - 1
                 J.append(q)
         s += spans[k]
         if k + 1 < m:
@@ -557,7 +766,30 @@ def recompute(model):
     ref = J[-1] if len(row) > 1 and spans[-1] == 1 else F.shape(last.main)["ends"][e]["c"]
     end = max((0, 1), key=lambda i: _d(S["ends"][i]["c"], ref))
     J.append(S["ends"][end]["tip"])
-    model["ask"] = sorted(unknown)
+    if spans[-1] == 1 and not model["leg"] and len(row) > 1 and len(J) > 2 and J[-2] is not None and J[-3] is not None:
+        # BFA #7394 - a hand spread sideways (mitten, fingers, thumb) ended at its thumb: the tip is the furthest the hand reaches the way the forearm points
+        d = J[-2] - J[-3]
+        if np.linalg.norm(d) > 1e-9:
+            d = d / np.linalg.norm(d)
+            Q = np.concatenate([F.cells(p) for p in last.pieces])
+            t = (Q - J[-2]) @ d
+            if t.max() > 0:
+                tip = Q[t >= t.max() - 0.25 * S["ends"][end]["r"]].mean(axis=0)
+                if _angle(tip - J[-2], J[-1] - J[-2]) > 25.0:
+                    J[-1] = tip
+    if spans[-1] > 1:          # BFA #7394 - the last joint was split out of one drawing: it ends where its centre line ends
+        J[-1] = centre_line(F, last.all, e)[0][-1]
+    asked = set(unknown) | bends
+    # BFA #7394 - doubtful by the reading's own measures, so asked instead of placed: an ankle with no foot that turns away from the shin (it lands at the toes), and
+    # the covered joints of a limb that is mostly out of sight
+    if ankle and len(J) == 4 and J[1] is not None and J[2] is not None and _angle(J[2] - J[1], J[3] - J[2]) < TOE_ASK:
+        asked.add(2)
+    if visible_share(F, chosen) < HIDDEN:
+        asked |= {jk for jk in range(1, len(J) - 1) if J[jk] is not None and covered(F, J[jk], chosen)}
+    for jk, q in model["clicked"].items():          # the joints between two pieces (the ones inside a drawing are on its centre line already)
+        if jk not in placed and jk < len(J):
+            J[jk] = np.array(q)
+    model["ask"] = sorted(asked - set(model["clicked"]))
     for jk, (node, e, share) in unknown.items():          # a place to show the handle until the artist says: not a proposal, Build waits
         pts, _h, arc, _f = centre_line(F, node.all, e)
         J[jk] = _at_arc(pts, arc, share * arc[-1])
@@ -581,10 +813,13 @@ def recompute(model):
 # --------------------------------------------------------------------------------------------- the finder
 def touches(F, a, b):
     """overlap, or two ends a small gap apart"""
-    if F.overlap(a, b)[0]:
-        return True
-    A, B = F.shape(a), F.shape(b)
-    return any(_d(x["tip"], y["tip"]) <= GAP * min(x["r"], y["r"]) for x in A["ends"] for y in B["ends"])
+    kept = F.cache.setdefault("touch", {})          # BFA #7394 - asked for every pair at every mouse move
+    hit = kept.get((a.id, b.id))
+    if hit is None:
+        A, B = F.shape(a), F.shape(b)
+        hit = bool(F.overlap(a, b)[0]) or any(_d(x["tip"], y["tip"]) <= GAP * min(x["r"], y["r"]) for x in A["ends"] for y in B["ends"])
+        kept[(a.id, b.id)] = kept[(b.id, a.id)] = hit
+    return hit
 
 
 def span(F, p):
@@ -688,9 +923,79 @@ def facing(F, torso):
     if any(q is not torso and q.id not in backdrops(F) and F.shape(q)["centre"][1] > top and abs(F.shape(q)["centre"][0] - cu) < 0.25 * wide and touches(F, torso, q) for q in F.pieces):
         return 0
     heads = [q for q in F.pieces if q is not torso and q.id not in backdrops(F) and F.shape(q)["centre"][1] > cv and abs(F.shape(q)["centre"][0] - cu) > 0.3 * wide and F.overlap(torso, q)[0]]
+    if not heads:          # BFA #7394 - a head drawn apart still says which way the animal looks
+        heads = [q for q in F.pieces if q is not torso and q.id not in backdrops(F) and F.shape(q)["centre"][1] > cv and 0.3 * wide < abs(F.shape(q)["centre"][0] - cu) < 0.85 * wide]
     if not heads:
         return 1
     return 1 if F.shape(max(heads, key=lambda q: F.shape(q)["area"]))["centre"][0] > cu else -1
+
+
+def layers_of(F, torso, ids, taken):
+    """a torso drawn in two layers (skin under a shirt): the other layers, large pieces lying almost wholly on the torso or it on them"""
+    out = []
+    A = F.shape(torso)["area"]
+    for i in ids:
+        q = F.by_id[i]
+        if q is torso or i in taken or i in backdrops(F) or F.shape(q)["area"] < 0.35 * A:
+            continue
+        if F.overlap(torso, q)[0] >= 0.7 * min(torso.mask.sum(), q.mask.sum()):
+            out.append(i)
+    return out
+
+
+def trunk_of(F, torso, ids, chosen, taken):
+    """BFA #7394 - the further pieces of an upright trunk (hips or pelvis under a chest piece, a belly, a belt): pieces in the middle of the body that lie on what the
+    spine has already, down to the hips. They stayed behind without a word. A limb is off the middle, thin, or reaches far below."""
+    T = F.cells(torso)
+    lo, hi = float(T[:, 1].min()), float(T[:, 1].max())
+    cu = F.shape(torso)["centre"][0]
+    wide, _high = span(F, torso)
+    have, out = list(chosen), []
+    grown = True
+    while grown:
+        grown = False
+        for i in ids:
+            q = F.by_id[i]
+            if i in have or i in taken or i in backdrops(F):
+                continue
+            S, Q = F.shape(q), F.cells(q)
+            w, h = span(F, q)
+            if abs(S["centre"][0] - cu) > TRUNK_ASIDE * wide or w < TRUNK_WIDE * wide:
+                continue
+            if float(Q[:, 1].min()) < lo - TRUNK_LOW * (hi - lo) or float(Q[:, 1].max()) > hi + 0.1 * (hi - lo):
+                continue
+            if w < 1.6 * h and S["length"] > 2.6 * 2 * S["half"]:
+                continue
+            if S["half"] < TRUNK_THIN * F.shape(torso)["half"]:          # a thin small piece lying over the hips is a hand hanging there
+                continue
+            if not any(F.overlap(q, F.by_id[c])[0] for c in have):
+                continue
+            have.append(i)
+            out.append(i)
+            grown = True
+    return out
+
+
+def apart_head(F, torso, ids, front, taken):
+    """BFA #7394 - on all fours: a head drawn apart from the body, ahead of its front end and above its middle, with what hangs on it. It is offered, never taken: the
+    spine does not know whether it belongs to this body."""
+    T = F.cells(torso)
+    t = T[:, 0] * front
+    lo, hi = float(t.min()), float(t.max())
+    cv = F.shape(torso)["centre"][1]
+    near = []
+    for q in F.pieces:
+        if q.id in ids or q.id in taken or q.id in backdrops(F) or F.shape(q)["area"] < 0.05 * F.shape(torso)["area"]:
+            continue
+        a = F.cells(q)[:, 0] * front
+        if hi - 0.25 * (hi - lo) <= float(a.min()) <= hi + 0.35 * (hi - lo) and F.shape(q)["centre"][1] > cv:
+            near.append(q)
+    if not near:
+        return []
+    group = [i for i in hanging(F, max(near, key=lambda q: F.shape(q)["area"])) if i not in ids and i not in taken]
+    if any(F.shape(F.by_id[i])["area"] >= 0.6 * F.shape(torso)["area"] for i in group):
+        return []          # that is another character
+    return group
 
 
 def head_of(F, torso, ids, front, taken):
@@ -707,8 +1012,18 @@ def head_of(F, torso, ids, front, taken):
     head = []
     for q in free:
         c = F.shape(q)["centre"]
-        if along(q) > hi - 0.1 * (hi - lo) and touches(F, torso, q) and (c[1] > cv if front else abs(c[0] - cu) < 0.3 * wide):
+        if along(q) > hi - (LYING_HEAD if front else 0.1) * (hi - lo) and touches(F, torso, q) and (c[1] > cv if front else abs(c[0] - cu) < 0.3 * wide):
             head.append(q)
+    if not head and not front:          # BFA #7394 - a head drawn floating above the torso stayed behind
+        gap = HEAD_GAP * (hi - lo)
+        for q in F.pieces:
+            if q.id == torso.id or q.id in taken or q.id in backdrops(F):
+                continue
+            Q = F.cells(q)
+            if hi - 0.1 * (hi - lo) < float(Q[:, 1].min()) <= hi + gap and abs(F.shape(q)["centre"][0] - cu) < 0.3 * wide:
+                head.append(q)
+                if q not in free:
+                    free += [p for p in F.pieces if p.id in hanging(F, q) and p not in free and p.id != torso.id and p.id not in taken]
     grown = True
     while grown:
         grown = False
@@ -724,8 +1039,47 @@ def head_of(F, torso, ids, front, taken):
     return [q.id for q in F.pieces if q in head]
 
 
-def side_of(model):
-    """BFA #7394 - L or R of the character: its left is +X (or the viewer's right where the plane has no X). None without a body, or when the root is on its middle."""
+def head_pieces(F, comp, taken):
+    """_head_pieces, kept per character: asked at every mouse move"""
+    key = (tuple(comp), tuple(sorted(taken)))
+    kept = F.cache.setdefault("head", {})
+    if key not in kept:
+        kept[key] = _head_pieces(F, comp, taken)
+    return kept[key]
+
+
+def _head_pieces(F, comp, taken):
+    """ids of the pieces of the head of this character, for keeping them out of arms and legs. A long piece off to one side is a raised arm, not hair."""
+    torso = torso_of(F, comp)
+    body = [q for q in bodies(F) if q.id in comp]
+    if body:          # the chest, not a skirt that is larger still: the head sits on the higher of the large body pieces
+        most = max(F.shape(q)["area"] for q in body)
+        torso = max((q for q in body if F.shape(q)["area"] >= 0.6 * most), key=lambda q: F.shape(q)["centre"][1])
+    if torso is None or facing(F, torso):
+        return set()
+    cu = F.shape(torso)["centre"][0]
+    wide, high = span(F, torso)
+    top = float(F.cells(torso)[:, 1].max())
+    out = set()
+    for i in head_of(F, torso, comp, 0, taken):
+        S = F.shape(F.by_id[i])
+        # only what sits up at the neck: head_of also follows what overlaps a hair lock down into an upper arm
+        if S["centre"][1] > top - 0.25 * high and not (S["length"] > 2.5 * 2 * S["half"] and abs(S["centre"][0] - cu) > 0.5 * wide):
+            out.add(i)
+    for i in comp:          # a hair lock beside the face: up at the neck and lying on the head
+        q = F.by_id[i]
+        c = F.shape(q)["centre"]
+        if i not in out and i != torso.id and c[1] > top - 0.1 * high and abs(c[0] - cu) <= 0.5 * wide and any(F.overlap(q, F.by_id[h])[0] for h in out):
+            out.add(i)
+    return out
+
+
+def side_of(model, sure=False):
+    """BFA #7394 - L or R of the character: its left is +X (or the viewer's right where the plane has no X). The root is compared with the torso's middle; dead on it (a
+    side view) the draw order decides; without a torso, the middle of all the character's pieces (a left leg near the middle was "Leg.R 2" until a spine existed).
+    sure: None instead of a side that only the draw order says. `side` in the model is what a pair of limbs settled (flat_ui.settle_pair)."""
+    if model.get("side"):
+        return model["side"]
     F = model["F"]
     torso = torso_of(F, model["comp"])
     front = facing(F, torso)
@@ -737,11 +1091,32 @@ def side_of(model):
         near = max(F.by_id[i].depth for i in model["chosen"]) > torso.depth
         return end + (".L" if near == left_is_near else ".R")
     body = [q for q in bodies(F) if q.id in model["comp"]]
-    if not body or not model["joints"]:
+    if not model["joints"]:
         return None
-    q = max(body, key=lambda q: F.shape(q)["area"])
-    off = float(model["joints"][0][0] - F.shape(q)["centre"][0]) * (-1.0 if F.u[0] < -0.1 else 1.0)
-    return None if abs(off) < 0.15 * F.shape(q)["half"] else "L" if off > 0 else "R"
+    sign = -1.0 if F.u[0] < -0.1 else 1.0
+    root = float(model["joints"][0][0])
+    if body:
+        q = max(body, key=lambda q: F.shape(q)["area"])
+        off = (root - float(F.shape(q)["centre"][0])) * sign
+        # a hip or shoulder clearly off the torso's middle says which side it is (an existing spine was needed to say it before)
+        if abs(off) >= SIDE_DEAD * F.shape(q)["half"]:
+            return "L" if off > 0 else "R"
+        if sure:
+            return None
+        # BFA #7394 - dead on the middle: a side view. The limb drawn over the body is the near one and called L, the one behind it R
+        depths = [F.by_id[i].depth for i in model["chosen"] if i in F.by_id and i != q.id]
+        if depths and max(depths) != q.depth:
+            return "L" if max(depths) > q.depth else "R"
+    cells = [F.cells(F.by_id[i])[:, 0] for i in model["comp"] if i in F.by_id and i not in backdrops(F)]
+    if not cells:
+        return None
+    mid = (min(float(c.min()) for c in cells) + max(float(c.max()) for c in cells)) / 2
+    return "L" if (root - mid) * sign >= 0 else "R"
+
+
+def solid(F, p):
+    S = F.shape(p)
+    return STRIP * S["half"] >= max(e["r"] for e in S["ends"])
 
 
 def choose_under_cursor(F, hits, leg):
@@ -750,9 +1125,32 @@ def choose_under_cursor(F, hits, leg):
     piece = hits[0][1]
     if leg and not is_body(F, piece):
         for _t, q, _x in hits[1:]:
-            if not is_body(F, q) and q.id not in backdrops(F) and F.shape(q)["length"] > 1.6 * F.shape(piece)["length"]:
+            if not is_body(F, q) and q.id not in backdrops(F) and solid(F, q) and F.shape(q)["length"] > 1.6 * F.shape(piece)["length"]:
                 return q
     return piece
+
+
+LEGS_ONE = "both legs are one piece: cut them apart into two pieces, then drop a Leg on each"
+
+
+def _runs(row, least):
+    """lengths of the unbroken stretches of a mask row that are at least `least` cells long"""
+    d = np.diff(np.concatenate(([0], row.astype(np.int8), [0])))
+    return [int(n) for n in np.nonzero(d == -1)[0] - np.nonzero(d == 1)[0] if n >= least]
+
+
+def two_legs(F, piece, point):
+    """BFA #7394 - the drop is low on a piece that is joined at the top and forks into two prongs of like width below: trousers or a skirt drawn with both legs. Such a
+    piece was refused as "this is the body" although the artist had dropped on a leg."""
+    m = piece.mask
+    h, w = m.shape
+    if h < 10 or F.q_of(point)[1] > (piece.j0 + 0.85 * h) * F.cell:
+        return False
+    least = max(2, int(0.08 * w))
+    low = [_runs(r, least) for r in m[:int(0.35 * h)]]
+    top = [_runs(r, least) for r in m[int(0.9 * h):]]
+    forked = sum(len(r) == 2 and min(r) >= 0.4 * max(r) for r in low)
+    return forked >= 0.6 * len(low) and sum(len(r) == 1 for r in top) >= 0.5 * len(top)
 
 
 def find(F, hits, variant, names, leg, flip=False, excluded=(), allowed=None):
@@ -765,12 +1163,20 @@ def find(F, hits, variant, names, leg, flip=False, excluded=(), allowed=None):
         return dict(ok=False, reason="this is the background: drop on a piece of the character", piece=None)
     if piece.id in excluded:
         return no("this piece already follows an armature asset: drop on another piece")
+    point = next(x for _t, q, x in hits if q is piece)
+    if leg and len(F.pieces) > 1 and two_legs(F, piece, point):          # BFA #7394 - say what is the matter
+        return no(LEGS_ONE)
     if is_body(F, piece):
         return no("this is the body: drop on %s piece" % ("a leg" if leg else "an arm"))
     cand = [p for p in F.pieces if p.id not in excluded and p.id not in backdrops(F) and not is_body(F, p) and (allowed is None or p.obj in allowed)]
+    # BFA #7394 - a strip, a ring or an outline drawn as one piece is no segment of a limb (a belly patch was taken into a leg)
+    cand = [p for p in cand if solid(F, p)]
     if piece not in cand:
         cand.append(piece)
     comp = component(F, piece)
+    head = head_pieces(F, comp, excluded)
+    if piece.id not in head:          # BFA #7394 - a beard, a scarf or a hair lock bridged one arm to the other
+        cand = [p for p in cand if p.id not in head]
     nodes = [Node(F, g) for g in groups(F, [p for p in cand if p.id in comp])]
     start = next(nd for nd in nodes if piece.id in nd.ids)
     chain = window(F, walk(F, nodes, start), start, len(names) - 1, leg)
@@ -838,7 +1244,7 @@ def spine(F, hits):
         return dict(ok=False, reason="this is the background: drop on the torso", piece=None)
     piece = max((h[1] for h in hits), key=lambda p: F.shape(p)["area"])
     S = F.shape(piece)
-    if S["half"] < 1.5 * median_half(F) and len(F.pieces) > 1:
+    if S["half"] < 1.5 * median_half(F) and len(F.pieces) > 1 and not is_hub(F, piece):
         return dict(ok=False, reason="drop the spine on the torso piece", piece=piece)
     if len(F.pieces) == 1:
         return dict(ok=False, reason="one picture of a whole figure: the torso has to be a piece of its own", piece=piece)

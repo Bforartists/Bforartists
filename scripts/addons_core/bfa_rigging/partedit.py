@@ -510,6 +510,7 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
     _redraw()
     from . import entry
     entry.set_status(context, "Asset Edit Mode")
+    entry.watch_mode()          # BFA #7394 - every way into the mode is watched, not only the header button's
     print("BFA_RIG part edit started: %s, %d joints%s%s" % (c["name"], len(C.variant_of(c)["joints"]), ", first guess" if guessed else "", ", read-only" if readonly else ""))
     return PE
 
