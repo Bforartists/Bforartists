@@ -14,14 +14,22 @@
  *
  * Why there is no modal operator: `wm_autosave_timer` postpones saving for as long as any window
  * has a modal operator handler, so an operator that stays on would stop autosave for good. The
- * runtime hangs on a window UI handler (#WM_HANDLER_TYPE_UI in `win->modalhandlers`) and a 60 Hz
- * window timer instead.
+ * runtime hangs on a window UI handler (#WM_HANDLER_TYPE_UI in `win->handlers`) and a 60 Hz window
+ * timer instead. Timer events always pass, so they reach that list also while a modal operator
+ * (transform) or a menu runs. It must not be `win->modalhandlers`: any UI handler there stops
+ * drags to other windows (`wm_event_cursor_other_windows`) and hides priority operators from the
+ * order of the modal operators (`wm_handler_operator_insert`).
+ *
+ * The timer sends #TIMER2, not #TIMER: every modal operator of the window gets the event, and some
+ * (paint strokes, text selection, tree view scrolling, many add-ons) act on any #TIMER.
  *
  * Invariants:
  * - Main thread only. The only cross reader is #snapshot_get(), guarded by a mutex.
  * - The handler never returns BREAK: every event goes on. #WM_HANDLER_KEEP_UI_WHEEL keeps it
  *   from turning off the wheel for later UI handlers.
- * - The handler stores no area or region (it is added without a context).
+ * - The handler stores no area or region (it is added without a context), and a step reads the
+ *   scene and selection from the host window, never from the context: the context has the editor
+ *   under the cursor, whose local view would change what is selected.
  * - Exactly one handler and one timer are live while running, both on the "host" window. The host
  *   decides the scene and view layer the paths belong to. The handler's user data is the
  *   generation number of the start: a handler of an earlier start that is not freed yet is
@@ -38,6 +46,7 @@
  */
 
 #include <algorithm>
+#include <cfloat>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -65,7 +74,9 @@
 #include "BKE_blender.hh"
 #include "BKE_callbacks.hh"
 #include "BKE_context.hh"
+#include "BKE_layer.hh"
 #include "BKE_main.hh"
+#include "BKE_nla.hh"
 #include "BKE_object.hh"
 #include "BKE_report.hh"
 #include "BKE_screen.hh"
@@ -171,6 +182,9 @@ float3 ramp_color(const float3 (&stops)[4], float t)
   return math::interpolate(stops[i], stops[i + 1], t - float(i));
 }
 
+/** A path whose speeds differ by less than this share of its highest speed moves evenly. */
+constexpr float EVEN_SPEED_RANGE = 0.04f;
+
 /** The value that maps to the end of the ramp: the 95th percentile, so one jump does not turn the
  * rest of the path into one colour. */
 float ramp_scale(Vector<float> &values, const float fixed)
@@ -195,42 +209,38 @@ float ramp_scale(Vector<float> &values, const float fixed)
 /** \name Subjects and keys
  * \{ */
 
-bool object_is_animated(const Object &ob)
+/** True when something can move the origin of the object over time. An object without any of
+ * these has one and the same point on every frame, so it needs no cache. */
+bool object_can_move(const Object &ob)
 {
-  const AnimData *adt = BKE_animdata_from_id(&ob.id);
-  return adt && (adt->action || !BLI_listbase_is_empty(&adt->nla_tracks) ||
-                 !BLI_listbase_is_empty(&adt->drivers));
+  return BKE_animdata_from_id(&ob.id) || ob.parent || !BLI_listbase_is_empty(&ob.constraints) ||
+         ob.rigidbody_object;
 }
 
 /**
  * The subject rules:
  * - Pose Mode (also while weight painting with a posed armature): the selected, visible pose bones
- *   of the active armature.
- * - Object Mode: the selected objects.
+ *   of every armature that is in Pose Mode.
+ * - Object Mode: the selected objects. Those that cannot move (#object_can_move) are left out
+ *   early, so they take no place under the limit.
  * - Every other mode: nothing.
- * Only animated objects (action, NLA or drivers) are subjects.
+ * What moves a subject does not matter (own animation, parent, constraints, drivers). Whether it
+ * moves at all is only known from the cached points, a path that stays in one place is not
+ * published (#build_path). At most #Settings::max_objects objects are subjects.
  */
-void collect_subjects(bContext *C, Vector<Subject> &r_subjects)
+void collect_subjects(Main *bmain,
+                      Scene *scene,
+                      ViewLayer *view_layer,
+                      Vector<Subject> &r_subjects)
 {
-  Main *bmain = CTX_data_main(C);
-  Scene *scene = CTX_data_scene(C);
-  ViewLayer *view_layer = CTX_data_view_layer(C);
   if (!bmain || !scene || !view_layer) {
     return;
   }
-  Object *active = CTX_data_active_object(C);
-  Object *pose_ob = nullptr;
-  if (active && (active->mode & OB_MODE_POSE)) {
-    pose_ob = active;
-  }
-  else if (active && (active->mode & OB_MODE_WEIGHT_PAINT)) {
-    pose_ob = BKE_object_pose_armature_get(active);
-  }
+  BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+  Object *active = BKE_view_layer_active_object_get(view_layer);
+  const int limit = std::max(runtime().settings.max_objects, 1);
 
   auto add = [&](Object *ob, const bool pose_mode) {
-    if (!object_is_animated(*ob)) {
-      return;
-    }
     Subject s;
     s.ob = ob;
     s.pose_mode = pose_mode;
@@ -250,17 +260,33 @@ void collect_subjects(bContext *C, Vector<Subject> &r_subjects)
     }
   };
 
-  if (pose_ob && pose_ob->type == OB_ARMATURE && pose_ob->pose) {
-    add(pose_ob, true);
+  /* No 3D view: the paths are for all views, each one hides those of its hidden objects. The
+   * result is empty unless the active object is posed or weight painted with a posed armature. */
+  Vector<Object *> posed;
+  if (active) {
+    posed = BKE_object_pose_array_get(*bmain, scene, view_layer, nullptr);
   }
-  else if (!active || active->mode == OB_MODE_OBJECT) {
-    const int limit = std::max(runtime().settings.max_objects, 1);
-    CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
-      if (r_subjects.size() < limit) {
-        add(ob, false);
+  if (!posed.is_empty()) {
+    for (Object *ob : posed) {
+      if (r_subjects.size() >= limit) {
+        break;
+      }
+      if (ob->type == OB_ARMATURE && ob->pose) {
+        add(ob, true);
       }
     }
-    CTX_DATA_END;
+  }
+  else if (!active || active->mode == OB_MODE_OBJECT) {
+    for (Base &base : *BKE_view_layer_object_bases_get(view_layer)) {
+      if (r_subjects.size() >= limit) {
+        break;
+      }
+      if (BASE_SELECTED(static_cast<const View3D *>(nullptr), &base) &&
+          object_can_move(*base.object))
+      {
+        add(base.object, false);
+      }
+    }
   }
 }
 
@@ -269,7 +295,7 @@ void scan_keys(const Object &ob, SubjectState &state)
 {
   state.keys.clear();
   state.keys_valid = true;
-  const AnimData *adt = BKE_animdata_from_id(&ob.id);
+  AnimData *adt = BKE_animdata_from_id(&ob.id);
   if (!adt || !adt->action) {
     return;
   }
@@ -281,7 +307,10 @@ void scan_keys(const Object &ob, SubjectState &state)
     bool location = false;
     int start = 0, end = 0;
     if (BLI_str_quoted_substr_range(fcu.rna_path_ptr, "pose.bones[", &start, &end)) {
-      owner.assign(fcu.rna_path_ptr + start, size_t(end - start));
+      /* Quotes and backslashes of the name are escaped in the path. */
+      char name[MAXBONENAME * 2];
+      const size_t len = std::min(size_t(end - start), sizeof(name) - 1);
+      owner.assign(name, BLI_str_unescape(name, fcu.rna_path_ptr + start, len));
       location = strstr(fcu.rna_path_ptr + end, "].location") != nullptr;
     }
     else {
@@ -302,7 +331,8 @@ void scan_keys(const Object &ob, SubjectState &state)
     KeyInfo &info = state.keys.lookup_or_add_default_as(owner);
     info.moves_location |= location;
     for (int i = 0; i < fcu.totvert; i++) {
-      const float frame = fcu.bezt[i].vec[1][0];
+      /* In NLA tweak mode the keys are in the time of the strip. */
+      const float frame = BKE_nla_tweakedit_remap(adt, fcu.bezt[i].vec[1][0], NLATIME_CONVERT_MAP);
       if (std::abs(frame - std::round(frame)) < 1e-3f) {
         info.frames.append(int(std::round(frame)));
       }
@@ -332,12 +362,31 @@ void path_frame_range(const Scene &scene, const Settings &settings, int &r_start
   }
 }
 
-/** \a bone_index is -1 for the object origin. */
+/** True when no two cached or held points are apart: there is no motion to show. The tolerance
+ * grows with the distance from the world origin, like the rounding noise of the coordinates. */
+bool path_is_static(const PathData &path)
+{
+  float3 lo(FLT_MAX), hi(-FLT_MAX);
+  for (const int i : path.positions.index_range()) {
+    if (path.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD)) {
+      lo = math::min(lo, path.positions[i]);
+      hi = math::max(hi, path.positions[i]);
+    }
+  }
+  if (lo.x > hi.x) {
+    return true; /* No point at all. */
+  }
+  const float reach = std::max(math::reduce_max(math::abs(lo)), math::reduce_max(math::abs(hi)));
+  return math::reduce_max(hi - lo) <= std::max(1e-6f, 5e-7f * reach);
+}
+
+/** \a bone_index is -1 for the object origin. Null when the point does not move over the range. */
 std::shared_ptr<const PathData> build_path(const Subject &subject,
                                            const int bone_index,
                                            const bool use_head,
                                            std::string label,
                                            const KeyInfo *keys,
+                                           const PathData *previous,
                                            const int start,
                                            const int end)
 {
@@ -356,6 +405,15 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   for (int i = 0; i < n; i++) {
     const mc::PosePtr pose = mc::frame_data(subject.handle, start + i).poses;
     if (!pose) {
+      /* Dropped by an edit and not filled again yet: keep the last known point, or the path would
+       * blink with every step of a drag. */
+      const int64_t old = previous ? start + i - previous->frame_start : -1;
+      if (old >= 0 && old < previous->positions.size() &&
+          (previous->flags[old] & (PATH_FRAME_CACHED | PATH_FRAME_HELD)))
+      {
+        path->positions[i] = previous->positions[old];
+        path->flags[i] = PATH_FRAME_HELD;
+      }
       continue;
     }
     if (bone_index >= 0) {
@@ -377,10 +435,15 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
     }
   }
 
+  if (path_is_static(*path)) {
+    /* Held points keep a moving path here while it is refilled, so this does not blink. */
+    return nullptr;
+  }
+
   /* Speed: the mean length of the two segments that meet at a frame. Evenness: the change of the
    * step from one segment to the next. Frames that are not cached yet take no part. */
   auto cached = [&](const int i) {
-    return i >= 0 && i < n && (path->flags[i] & PATH_FRAME_CACHED);
+    return i >= 0 && i < n && (path->flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD));
   };
   Array<float> evenness(n, 0.0f);
   for (int i = 0; i < n; i++) {
@@ -415,12 +478,17 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
     }
   }
   const float scale = ramp_scale(sorted, settings.speed_scale);
+  /* #ramp_scale sorted the values. With an even speed and an automatic scale every value equals
+   * the scale, which would paint a calm move in the hottest colour. */
+  const bool even_speed = !by_evenness && settings.speed_scale <= 0.0f && !sorted.is_empty() &&
+                          sorted.last() - sorted.first() <= EVEN_SPEED_RANGE * sorted.last();
   for (int i = 0; i < n; i++) {
     if (settings.path_color == PATH_COLOR_PLAIN) {
       path->colors[i] = use_head ? float3(0.85f, 0.85f, 0.9f) : float3(0.7f, 0.9f, 0.7f);
     }
     else {
-      path->colors[i] = ramp_color(by_evenness ? ramp_evenness : ramp_speed, values[i] / scale);
+      path->colors[i] = ramp_color(by_evenness ? ramp_evenness : ramp_speed,
+                                   even_speed ? 0.5f : values[i] / scale);
     }
   }
   return path;
@@ -430,11 +498,37 @@ void build_paths(const Subject &subject,
                  SubjectState &state,
                  const int start,
                  const int end,
+                 const Snapshot *previous,
                  Vector<std::shared_ptr<const PathData>> &r_paths)
 {
+  auto find_previous = [&](const StringRef label, const bool use_head) -> const PathData * {
+    /* Nothing is held for a subject that can't be cached, its points would never be replaced. */
+    if (previous && mc::is_cacheable(subject.handle)) {
+      for (const std::shared_ptr<const PathData> &path : previous->paths) {
+        if (path->object_uid == subject.ob->id.session_uid && path->use_head == use_head &&
+            path->label == label)
+        {
+          return path.get();
+        }
+      }
+    }
+    return nullptr;
+  };
   const std::string name = subject.ob->id.name + 2;
+  auto add = [&](std::shared_ptr<const PathData> path) {
+    if (path) {
+      r_paths.append(std::move(path));
+    }
+  };
   if (!subject.pose_mode) {
-    r_paths.append(build_path(subject, -1, false, name, state.keys.lookup_ptr_as(""), start, end));
+    add(build_path(subject,
+                   -1,
+                   false,
+                   name,
+                   state.keys.lookup_ptr_as(""),
+                   find_previous(name, false),
+                   start,
+                   end));
     return;
   }
   const Vector<std::string> cache_bones = mc::bone_names(subject.handle);
@@ -452,7 +546,9 @@ void build_paths(const Subject &subject,
       const Bone *data_bone = pchan ? pchan->bone_get(*subject.ob) : nullptr;
       use_head = data_bone && !(data_bone->flag & BONE_CONNECTED);
     }
-    r_paths.append(build_path(subject, bone_index, use_head, name + ":" + bone, keys, start, end));
+    const std::string label = name + ":" + bone;
+    add(build_path(
+        subject, bone_index, use_head, label, keys, find_previous(label, use_head), start, end));
   }
 }
 
@@ -518,7 +614,7 @@ void tick(bContext *C)
 {
   Runtime &r = runtime();
   wmWindowManager *wm = CTX_wm_manager(C);
-  Scene *scene = CTX_data_scene(C);
+  Scene *scene = r.host ? WM_window_get_active_scene(r.host) : nullptr;
   if (!scene || (wm && wm->runtime->is_interface_locked)) {
     return;
   }
@@ -530,7 +626,7 @@ void tick(bContext *C)
   path_frame_range(*scene, r.settings, start, end);
 
   Vector<Subject> subjects;
-  collect_subjects(C, subjects);
+  collect_subjects(CTX_data_main(C), scene, WM_window_get_active_view_layer(r.host), subjects);
   free_unused(subjects);
 
   uint64_t signature = hash_mix(scene->id.session_uid, uint64_t(uint32_t(start)));
@@ -576,6 +672,7 @@ void tick(bContext *C)
   if (changed) {
     r.dirty = false;
     r.signature = signature;
+    const std::shared_ptr<const Snapshot> previous = snapshot_get();
     auto snapshot = std::make_shared<Snapshot>();
     snapshot->scene_uid = scene->id.session_uid;
     snapshot->settings = r.settings;
@@ -585,7 +682,7 @@ void tick(bContext *C)
         if (!state.keys_valid) {
           scan_keys(*s.ob, state);
         }
-        build_paths(s, state, start, end, snapshot->paths);
+        build_paths(s, state, start, end, previous.get(), snapshot->paths);
       }
     }
     publish(std::move(snapshot));
@@ -618,9 +715,9 @@ void attach(wmWindowManager *wm, wmWindow *win)
 {
   Runtime &r = runtime();
   r.host = win;
-  r.timer = WM_event_timer_add(wm, win, TIMER, TIMER_STEP);
+  r.timer = WM_event_timer_add(wm, win, TIMER2, TIMER_STEP);
   WM_event_add_ui_handler(nullptr,
-                          &win->runtime->modalhandlers,
+                          &win->runtime->handlers,
                           handle_event,
                           handler_removed,
                           reinterpret_cast<void *>(r.generation),
@@ -637,7 +734,7 @@ void detach(wmWindowManager *wm)
       WM_event_timer_remove(wm, nullptr, r.timer);
     }
     for (wmWindow &win : wm->windows) {
-      WM_event_remove_ui_handler(&win.runtime->modalhandlers,
+      WM_event_remove_ui_handler(&win.runtime->handlers,
                                  handle_event,
                                  handler_removed,
                                  reinterpret_cast<void *>(r.generation),
@@ -745,7 +842,7 @@ int handle_event(bContext *C, const wmEvent *event, void *user_data)
 {
   Runtime &r = runtime();
   if (r.running && reinterpret_cast<uintptr_t>(user_data) == r.generation &&
-      event->type == TIMER && event->customdata == r.timer)
+      event->type == TIMER2 && event->customdata == r.timer)
   {
     tick(C);
   }
@@ -954,7 +1051,9 @@ void ANIM_OT_bfa_motion_view_set(wmOperatorType *ot)
       .description("Value of the setting")
       .range(-1e9f, 1e9f)
       .default_value(0.0f);
+#ifdef WITH_BFA_MOTION_VIEW_TESTS
   srna.add_string("text").label("Text").description("File path of a test action").maxlength(1024);
+#endif
 }
 
 }  // namespace blender

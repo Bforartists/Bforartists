@@ -135,7 +135,8 @@ class MotionView : Overlay {
     Array<float4> colors(n);
     Array<int> flags(n);
     for (const int i : IndexRange(n)) {
-      const bool cached = path.flags[i] & ed::motion_view::PATH_FRAME_CACHED;
+      const bool cached = path.flags[i] &
+                          (ed::motion_view::PATH_FRAME_CACHED | ed::motion_view::PATH_FRAME_HELD);
       float4 color(path.colors[i].x, path.colors[i].y, path.colors[i].z, 1.0f);
       srgb_to_linearrgb_v4(color, color);
       /* Alpha 0 marks a frame that is not cached yet. */

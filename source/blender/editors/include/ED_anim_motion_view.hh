@@ -22,6 +22,15 @@
  * - The snapshot holds plain values only: no ID or depsgraph pointers. Objects and scenes are
  *   named by their `ID::session_uid`, so a snapshot stays safe after undo or file load.
  * - Nothing is saved: the settings are a runtime struct.
+ *
+ * Known limits
+ * ------------
+ * - During a transform drag, the path of a keyed channel updates on release only: Blender writes
+ *   the key when the transform ends. A live preview during the drag is planned together with path
+ *   editing (#7415).
+ * - Keys on subframes get no dot.
+ * - NLA strips outside tweak mode give no key dots.
+ * - A file that fails to open still turns Motion View off.
  */
 
 #pragma once
@@ -61,7 +70,7 @@ struct Settings {
   float path_thickness = 2.0f;
   /** Distance per frame that gets the hottest colour. 0: the 95th percentile of the path. */
   float speed_scale = 0.0f;
-  /** Upper number of selected objects that get a path (each has a cache of its own). */
+  /** Upper number of objects whose paths are followed (each has a cache of its own). */
   int max_objects = 32;
 };
 
@@ -70,9 +79,13 @@ enum PathFrameFlag : uint8_t {
   /** The frame is cached: the position and colour are valid. */
   PATH_FRAME_CACHED = 1 << 0,
   PATH_FRAME_KEY = 1 << 1,
+  /** An edit dropped the frame and it is not filled again yet: the position is the last known one.
+   * Drawn like a cached frame, never set together with #PATH_FRAME_CACHED. */
+  PATH_FRAME_HELD = 1 << 2,
 };
 
-/** The path of one bone point or object. Immutable after publication. */
+/** The path of one bone point or object. Only points that move have one. Immutable after
+ * publication. */
 struct PathData {
   /** `ID::session_uid` of the original object. */
   uint32_t object_uid = 0;
