@@ -222,7 +222,7 @@ wmOperatorStatus box_exec(bContext *C, wmOperator *op)
       }
     }
   }
-  return select_columns(C, refs, RNA_enum_get(op->ptr, "mode")) ? OPERATOR_FINISHED :
+  return select_columns(C, refs, RNA_enum_get(op->ptr, "action")) ? OPERATOR_FINISHED :
                                                                   OPERATOR_CANCELLED;
 }
 
@@ -255,7 +255,7 @@ wmOperatorStatus box_modal(bContext *C, wmOperator *op, const wmEvent *event)
     const int mode = (event->modifier & KM_CTRL)  ? SEL_OP_SUB :
                      (event->modifier & KM_SHIFT) ? SEL_OP_ADD :
                                                     SEL_OP_SET;
-    RNA_enum_set(op->ptr, "mode", mode);
+    RNA_enum_set(op->ptr, "action", mode);
     mapped.val = GESTURE_MODAL_SELECT;
   }
   return WM_gesture_box_modal(C, op, &mapped);
@@ -679,7 +679,19 @@ void ANIM_OT_motion_path_select_box(wmOperatorType *ot)
   ot->poll = path_poll;
   ot->flag = OPTYPE_UNDO;
   WM_operator_properties_gesture_box(ot);
-  WM_operator_properties_select_operation_simple(ot);
+  /* Not the usual "mode" property: the gesture code overwrites that one with "Extend" or
+   * "Subtract" at the end of every box, and this box sets the selection unless a key is held. */
+  static const EnumPropertyItem action_items[] = {
+      {SEL_OP_SET, "SET", 0, "Set", "Set a new selection"},
+      {SEL_OP_ADD, "ADD", 0, "Extend", "Extend existing selection"},
+      {SEL_OP_SUB, "SUB", 0, "Subtract", "Subtract existing selection"},
+  };
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("action")
+      .label("Mode")
+      .items(action_items)
+      .default_value(SEL_OP_SET)
+      .skip_save();
 }
 
 void ANIM_OT_motion_path_edit(wmOperatorType *ot)
