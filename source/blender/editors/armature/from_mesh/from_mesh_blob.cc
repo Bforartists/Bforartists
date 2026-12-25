@@ -130,6 +130,8 @@ constexpr float LEG_SHARE = 0.5f;
 /** Legs come in numbers: one is a stem, more are a fringe. */
 constexpr int LEGS_MIN = 2;
 constexpr int LEGS_MAX = 8;
+/** ... and only a node at least this share of the largest radius of the shape is a body. */
+constexpr float BODY_LARGEST = 0.7f;
 /** Change of `alpha` by a Variation number. */
 constexpr float ALPHA_VARIATION = 0.1f;
 
@@ -324,6 +326,8 @@ class Builder {
   float plane = 0.0f;
   /** #body_bone added its node. */
   bool has_body_bone = false;
+  /** Ends of the centre line that #ground_legs added. */
+  int leg_ends = 0;
   /** The cell of every node. */
   Vector<int64_t> node_cell;
 
@@ -1069,6 +1073,7 @@ class Builder {
         above = a;
         below = b;
       }
+      leg_ends += 2;
       for (const int64_t i : inside.index_range()) {
         if (inside[i]) {
           covered[i] = covered[image_cell(i)] = 1;
@@ -1124,7 +1129,9 @@ class Builder {
         body = n;
       }
     }
-    if (body < 0) {
+    /* A thin node is no body (the hips of a pair of trousers would get a bone of a few mm, the
+     * chest under a bigger head a stub). */
+    if (body < 0 || radii[body] < BODY_LARGEST * largest) {
       return;
     }
     /* Every limb at the body must leave the plane by more than its own radius somewhere, else the
@@ -1158,7 +1165,20 @@ class Builder {
           }
         }
       }
-      if (!aside) {
+      /* ... and the shape must be the same on both sides there: the mirror place of its farthest
+       * node holds a node too (else the symmetry step is refused and the bone is only a stub). */
+      int tip = limb[0];
+      for (const int n : limb) {
+        if (math::distance(nodes[n], nodes[body]) > math::distance(nodes[tip], nodes[body])) {
+          tip = n;
+        }
+      }
+      float3 image = nodes[tip];
+      image.x = 2.0f * plane - image.x;
+      const bool paired = std::any_of(nodes.begin(), nodes.end(), [&](const float3 &p) {
+        return math::distance(p, image) <= TWIN_CELLS * this->h();
+      });
+      if (!aside || !paired) {
         return;
       }
     }
@@ -1336,7 +1356,7 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   rules.reach /= settings.sensitivity;
   rules.floor /= settings.sensitivity;
   Builder builder(grid, solid, D, diagonal, rules);
-  builder.mirrored = settings.mirrored;
+  builder.mirrored = settings.mirrored && settings.side_limbs;
   builder.plane = settings.mirrored ? settings.mirror_d : 0.0f;
   if (builder.largest < THIN_SHAPE * diagonal) {
     r_thin = true;
@@ -1353,7 +1373,7 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   }
   builder.ground_legs();
   builder.join();
-  if (settings.mirrored) {
+  if (builder.mirrored) {
     builder.body_bone(settings.mirror_d);
   }
 
@@ -1373,6 +1393,9 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   }
   if (builder.has_body_bone) {
     out.info.append({"body_bone", 1.0});
+  }
+  if (builder.leg_ends > 0 || builder.has_body_bone) {
+    out.info.append({"added_ends", double(builder.leg_ends + int(builder.has_body_bone))});
   }
   out.timing.append({"total", now_seconds() - t_start});
   return out;

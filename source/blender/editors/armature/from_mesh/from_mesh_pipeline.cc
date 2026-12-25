@@ -234,6 +234,8 @@ struct ScaledProgress {
 struct SharedWork {
   /** -1 = not decided yet. */
   int voxel_viable = -1;
+  /** BFA - review 20 (#7373): see #BlobSettings::side_limbs. */
+  bool side_limbs = true;
   float thin_ratio = 0.0f;
   /** Mirror plane: asked once (`plane_done`). `planes`: every plane the shape qualifies for (X
    * class first), `plane` the one in use (#choose_plane decides it from the rigs). */
@@ -306,6 +308,7 @@ static CentreChoice blob_stage(const TriMeshRef &mesh,
     bs.mirror_normal = shared->plane->normal;
     bs.mirror_d = shared->plane->d;
   }
+  bs.side_limbs = shared == nullptr || shared->side_limbs;
   out.line = blob_centre_line(mesh, bs, out.thin, progress);
   if (out.thin) {
     ContractSettings cs;
@@ -384,7 +387,14 @@ static bool blob_keeps_limbs(const CentreChoice &blob, const int ends_voxel)
     }
   }
   /* One point makes one bone, which has two ends. */
-  const int ends = blob.line.positions.size() == 1 ? 2 : count_ends_raw_joined(blob.line);
+  int ends = blob.line.positions.size() == 1 ? 2 : count_ends_raw_joined(blob.line);
+  /* BFA - review 20 (#7373): the ends the rules for side limbs added do not count. A fly got two
+   * pairs of legs from the ground up, was built from large to small and lost its third pair. */
+  for (const NamedValue &v : blob.line.info) {
+    if (std::string(v.name) == "added_ends") {
+      ends -= int(v.value);
+    }
+  }
   return ends >= ends_voxel;
 }
 
@@ -998,6 +1008,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     cc = shared.centre;
   }
   else {
+    shared.side_limbs = opts.side_limbs && opts.shape != Shape::Pieces;
     cc = centre_line_stage(mesh,
                            opts.shape == Shape::Pieces ? Shape::Auto :
                            opts.blob_as_plate          ? Shape::Limbs :
@@ -2196,6 +2207,7 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       const BlocksRefusal refusal = R.blocks_refusal;
       RigOptions automatic = opts;
       automatic.shape = Shape::Auto;
+      automatic.side_limbs = false;
       R = analyse_rig(in, automatic, progress);
       R.fallback = FallbackKind::NoBlocks;
       R.blocks_refusal = refusal;
