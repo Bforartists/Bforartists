@@ -254,6 +254,8 @@ void POSE_OT_puppet_reset(wmOperatorType *ot);
 void POSE_OT_puppet_level(wmOperatorType *ot);
 void POSE_OT_puppet_scan_stop(wmOperatorType *ot);
 void POSE_OT_puppet_rebuild(wmOperatorType *ot); /* BFA - Rebuild Puppet (#7368) */
+/* BFA - holder of the Puppet display settings, drawn in the Overlays popover (#7368). */
+void POSE_OT_puppet_display(wmOperatorType *ot);
 
 /**
  * Write the settings the Puppet operator holds back to the tool of the active area, so the header

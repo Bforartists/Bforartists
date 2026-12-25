@@ -20,6 +20,9 @@
 #include "gpu_shader_sequencer_scope.bsl.hh"                 /* IWYU pragma: export */
 #include "gpu_shader_sequencer_widget.bsl.hh"                /* IWYU pragma: export */
 #include "gpu_shader_sequencer_zebra.bsl.hh"                 /* IWYU pragma: export */
+/* BFA - Puppet highlight shader (#7368): lints the shader like the upstream ones, see
+ * GPU_shader_builtin.hh for why it exists. Keep it on a merge conflict. */
+#include "gpu_shader_puppet_highlight.bsl.hh"                /* IWYU pragma: export */
 #include "gpu_shader_simple.bsl.hh"                          /* IWYU pragma: export */
 #include "gpu_shader_text.bsl.hh"                            /* IWYU pragma: export */
 #include "gpu_shader_update_mipmaps.bsl.hh"                  /* IWYU pragma: export */

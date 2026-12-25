@@ -115466,3 +115466,76 @@ msgstr "重建木偶"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "重新測量骨架的控制器。修改骨架後醒目提示不正確時使用"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "木偶顯示"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "木偶高亮的外觀 (顯示在疊加層彈出面板中)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "高亮樣式"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "指標下方部分的高亮外觀"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "漸層：控制器使蒙皮移動越多的地方越強"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "清晰"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "相同的漸層，邊緣更緊實圓潤並帶輪廓線 (用緊緻度設定)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "緊緻度"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "清晰樣式：高亮邊緣的緊實程度 (0 = 與柔和相同，1 = 幾乎硬但平滑的邊緣)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "高亮的強度"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "高亮分區"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "為指標下方的身體部位著色，在邊緣處漸隱"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "著色強度"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "身體部位著色的繪製強度"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
+msgstr "用控制器骨骼自身的顏色取代從藍到橙的層級顏色。預設顏色的骨骼保持層級顏色"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "層級彈出提示"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "層級改變時 (Ctrl + 滾輪、滑桿、自動、全身)，在 3D 視圖中短暫顯示一個帶有層級的小面板"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "按 Esc 停止"

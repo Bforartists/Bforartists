@@ -168563,3 +168563,76 @@ msgstr "퍼핏 다시 구성"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "리그의 컨트롤을 다시 측정합니다. 리그를 바꾼 뒤 강조 표시가 이상할 때 사용하세요"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "퍼펫 표시"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "퍼펫 하이라이트의 모양 (오버레이 팝오버에 표시)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "하이라이트 스타일"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "포인터 아래 부분의 하이라이트 모양"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "그라데이션: 컨트롤이 피부를 더 많이 움직이는 곳일수록 강해집니다"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "선명하게"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "더 단단하고 둥근 가장자리와 윤곽선이 있는 같은 그라데이션 (선명도로 설정)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "선명도"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "선명 스타일: 하이라이트 가장자리의 단단함 (0 = 부드럽게와 같음, 1 = 거의 단단하지만 매끄러운 가장자리)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "하이라이트의 세기"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "섹션 하이라이트"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "포인터 아래의 몸 부분에 색을 입히고 경계에서 사라집니다"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "색조 세기"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "몸 부분의 색조를 그리는 세기"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
+msgstr "파랑에서 주황까지의 레벨 색상 대신 컨트롤을 해당 본의 색으로 표시합니다. 기본 색의 본은 레벨 색상을 유지합니다"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "레벨 팝업"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "레벨이 바뀔 때 (Ctrl + 휠, 슬라이더, 자동, 전신) 3D 뷰에 레벨을 보여 주는 작은 패널을 잠시 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc로 중지"

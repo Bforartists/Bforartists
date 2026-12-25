@@ -185096,3 +185096,76 @@ msgstr "Przebuduj marionetkę"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "Mierzy ponownie elementy sterujące rigu. Użyj, gdy podświetlenie wygląda źle po zmianie rigu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "Wyświetlanie pacynki"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "Wygląd podświetlenia pacynki (pokazany w oknie Nakładek)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "Styl podświetlenia"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "Wygląd podświetlenia części pod wskaźnikiem"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "Gradient: mocniejszy tam, gdzie kontrolka bardziej porusza skórę"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "Wyraźny"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "Ten sam gradient z twardszą, zaokrągloną krawędzią i konturem (ustawiany Ostrością)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "Ostrość"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "Styl wyraźny: jak twarda jest krawędź podświetlenia (0 = jak Miękki, 1 = prawie twarda, ale gładka krawędź)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "Siła podświetlenia"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "Podświetlaj sekcje"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "Barwi część ciała pod wskaźnikiem, zanikając na jej brzegach"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "Siła barwienia"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "Jak mocno rysowane jest barwienie części ciała"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
+msgstr "Podświetla kontrolkę kolorem jej kości zamiast koloru poziomu od niebieskiego do pomarańczowego. Kości z kolorem domyślnym zachowują kolor poziomu"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "Okienko poziomu"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "Na chwilę pokazuje w widoku 3D mały panel z poziomem, gdy poziom się zmienia (Ctrl + kółko, suwak, Auto, Całe ciało)"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc, aby zatrzymać"

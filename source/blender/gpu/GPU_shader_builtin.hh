@@ -94,6 +94,12 @@ enum GPUBuiltinShader {
   GPU_SHADER_SEQUENCER_SCOPE_RESOLVE,
   /** Draw sequencer zebra pattern (overexposed regions). */
   GPU_SHADER_SEQUENCER_ZEBRA,
+  /* BFA - Puppet highlight shader (#7368): needs a screen-space outline (`fwidth`) and the
+   * Soft/Crisp curve as push constants, which no builtin shader offers. The only gpu addition of
+   * the Puppet tool; its code lives in editors/armature/puppet_highlight.cc. On a merge conflict
+   * keep upstream's new entries and this one (the enum order only has to match the name mapping
+   * in gpu_shader_builtin.cc). */
+  GPU_SHADER_PUPPET_HIGHLIGHT,
 
   /** Compute shaders to generate mipmaps. */
   GPU_SHADER_2D_UPDATE_MIPMAPS_UNORM_8,

@@ -185132,3 +185132,76 @@ msgstr "Dựng lại Con Rối"
 # BFA - machine translated, please review
 msgid "Measure the controls of the rig again. Use it when the highlight looks wrong after you changed the rig"
 msgstr "Đo lại các điều khiển của rig. Dùng khi phần tô sáng trông sai sau khi bạn thay đổi rig"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Puppet Display"
+msgstr "Hiển thị con rối"
+
+# BFA - machine translated, please review
+msgid "How the Puppet highlight looks (shown in the Overlays popover)"
+msgstr "Cách vùng sáng của con rối trông như thế nào (hiển thị trong cửa sổ Lớp phủ)"
+
+# BFA - machine translated, please review
+msgid "Highlight Style"
+msgstr "Kiểu vùng sáng"
+
+# BFA - machine translated, please review
+msgid "How the highlight of the part under the pointer looks"
+msgstr "Cách vùng sáng của phần dưới con trỏ trông như thế nào"
+
+# BFA - machine translated, please review
+msgid "A gradient: stronger where the control moves the skin more"
+msgstr "Một dải chuyển màu: mạnh hơn ở nơi bộ điều khiển làm da di chuyển nhiều hơn"
+
+# BFA - machine translated, please review
+msgid "Crisp"
+msgstr "Sắc nét"
+
+# BFA - machine translated, please review
+msgid "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"
+msgstr "Cùng dải chuyển màu với viền chắc, bo tròn và đường viền (đặt bằng Độ sắc)"
+
+# BFA - machine translated, please review
+msgid "Tightness"
+msgstr "Độ sắc"
+
+# BFA - machine translated, please review
+msgid "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an almost hard but smooth edge)"
+msgstr "Kiểu sắc nét: viền của vùng sáng chắc đến đâu (0 = như Mềm, 1 = viền gần như cứng nhưng mượt)"
+
+# BFA - machine translated, please review
+msgid "Strength of the highlight"
+msgstr "Độ mạnh của vùng sáng"
+
+# BFA - machine translated, please review
+msgid "Highlight Sections"
+msgstr "Làm sáng các phần"
+
+# BFA - machine translated, please review
+msgid "Tint the part of the body under the pointer, fading at its borders"
+msgstr "Tô màu phần cơ thể dưới con trỏ, mờ dần ở các cạnh"
+
+# BFA - machine translated, please review
+msgid "Tint Strength"
+msgstr "Độ mạnh sắc thái"
+
+# BFA - machine translated, please review
+msgid "How strong the tint of a body part is drawn"
+msgstr "Sắc thái của một phần cơ thể được vẽ mạnh đến đâu"
+
+# BFA - machine translated, please review
+msgid "Light a control in its bone's own color instead of the blue to orange level color. Bones with the default color keep the level color"
+msgstr "Làm sáng bộ điều khiển bằng màu của xương thay vì màu cấp độ từ xanh dương đến cam. Xương có màu mặc định giữ màu cấp độ"
+
+# BFA - machine translated, please review
+msgid "Level Pop-up"
+msgstr "Cửa sổ nhỏ cấp độ"
+
+# BFA - machine translated, please review
+msgid "Show a small panel with the Level in the 3D view for a moment when the Level changes (Ctrl + wheel, the slider, Auto, Full Body)"
+msgstr "Hiển thị trong giây lát một bảng nhỏ với cấp độ trong chế độ xem 3D khi cấp độ thay đổi (Ctrl + con lăn, thanh trượt, Tự động, Toàn Thân)"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Nhấn Esc để dừng"

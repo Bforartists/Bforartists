@@ -10692,6 +10692,11 @@ class VIEW3D_PT_overlay_bones(Panel):
             else:
                 row.label(icon="DISCLOSURE_TRI_RIGHT")
 
+            # BFA - the display settings of the Puppet tool (how its highlight looks), only while that tool is active (#7368)
+            from bl_ui.space_puppet import draw_overlay_options
+
+            draw_overlay_options(context, layout, display_all)
+
         elif mode == "PAINT_WEIGHT":
             row = col.row()
             row.separator()

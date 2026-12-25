@@ -59,6 +59,7 @@
 #include "UI_resources.hh"
 
 #include "armature_intern.hh"
+#include "puppet_hud.hh"  /* BFA - Level pop-up (#7368) */
 #include "puppet_pick.hh" /* BFA - Level step reads the hover (#7368) */
 #include "puppet_scan.hh" /* BFA - Level rule and tool settings access (#7368) */
 
@@ -81,7 +82,8 @@ enum ePuppetMode {
   PUPPET_MODE_SMOOTH = 5,
 };
 
-/** Who moves the hands: the puppet solver, or the rig's own hand controls (stored, never renumber). */
+/** Who moves the hands: the puppet solver, or the rig's own hand controls (stored, never
+ * renumber). */
 enum ePuppetHands {
   PUPPET_HANDS_PUPPET = 0,
   PUPPET_HANDS_CONTROLS = 1,
@@ -103,17 +105,9 @@ static const EnumPropertyItem prop_puppet_mode_items[] = {
      ICON_TRANSFORM_SCALE,
      "Scale",
      "Make the part under the pointer bigger or smaller"},
-    {PUPPET_MODE_BEND,
-     "BEND",
-     ICON_BEND,
-     "Bend",
-     "Bend a bendy part, like a tail or a spine"},
+    {PUPPET_MODE_BEND, "BEND", ICON_BEND, "Bend", "Bend a bendy part, like a tail or a spine"},
     /* The yellow screw icon, the one the prototype used for Twist. */
-    {PUPPET_MODE_TWIST,
-     "TWIST",
-     ICON_MOD_SCREW,
-     "Twist",
-     "Twist the part along its own length"},
+    {PUPPET_MODE_TWIST, "TWIST", ICON_MOD_SCREW, "Twist", "Twist the part along its own length"},
     {PUPPET_MODE_SMOOTH,
      "SMOOTH",
      ICON_MOD_SMOOTH,
@@ -166,6 +160,11 @@ static wmOperatorStatus pose_puppet_invoke(bContext * /*C*/,
    * Bforartists) and box/lasso select (plain and Shift drag). Starting these from empty space
    * must keep working.
    *
+   * RULE (#7368, BFA): never act on #puppet_hover() while `preview_only` is set. That hover is
+   * only kept for the highlight preview while the pointer is on the strip of the view under its
+   * header, it is not the part under the pointer (Ctrl + wheel already ignores it). The press must
+   * pick at its own position, or pass through when that is empty.
+   *
    * Until then the event goes on, so click selection and view navigation behave as before. */
   return OPERATOR_PASS_THROUGH;
 }
@@ -213,6 +212,9 @@ static void pose_puppet_level_update(Main * /*bmain*/, Scene * /*scene*/, Pointe
   RNA_boolean_set(ptr, "auto_level", false);
   /* Part 2b-1 (#7368): the highlight depends on Level, so the 3D views draw again. */
   WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  /* BFA - the slider moved: show the Level pop-up in the 3D view, the tool settings can be hidden
+   * (#7368). */
+  puppet_hud_level_show_from_panel();
 }
 
 static void pose_puppet_auto_level_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
@@ -223,6 +225,7 @@ static void pose_puppet_auto_level_update(Main * /*bmain*/, Scene * /*scene*/, P
   }
   /* Part 2b-1 (#7368): the highlight depends on Auto, so the 3D views draw again. */
   WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  puppet_hud_level_show_from_panel(); /* BFA - Level pop-up (#7368) */
 }
 
 static void pose_puppet_hands_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA * /*ptr*/)
@@ -264,8 +267,9 @@ void POSE_OT_puppet(wmOperatorType *ot)
   srna.add_bool("fine")
       .label("Fine")
       .translation_context(BLT_I18NCONTEXT_ID_ARMATURE)
-      .description("Move a quarter as far as the mouse does, for small precise changes (hold Shift "
-                   "to do the same)")
+      .description(
+          "Move a quarter as far as the mouse does, for small precise changes (hold Shift "
+          "to do the same)")
       .default_value(false);
 
   /* An integer percentage on purpose: a slider nudges a float by a fixed 0.01 on Ctrl+wheel (the
@@ -273,8 +277,9 @@ void POSE_OT_puppet(wmOperatorType *ot)
    * hundredth of a percent per notch and still switched Auto off. An integer moves one percent. */
   srna.add_int("level", PROP_PERCENTAGE)
       .label("Level")
-      .description("How much of the body takes part: low moves only the part you grab, high moves "
-                   "more of the body, 100% moves the whole body")
+      .description(
+          "How much of the body takes part: low moves only the part you grab, high moves "
+          "more of the body, 100% moves the whole body")
       .range(0, 100)
       .default_value(50)
       .update(pose_puppet_level_update);
@@ -306,7 +311,9 @@ void POSE_OT_puppet(wmOperatorType *ot)
  * \{ */
 
 /** The settings of the Puppet tool of the active area, false when another tool is active. */
-static bool puppet_tool_settings_get(const bContext *C, PointerRNA *r_ptr)
+static bool puppet_tool_settings_get(const bContext *C,
+                                     PointerRNA *r_ptr,
+                                     const bool create = true)
 {
   bToolRef *tref = WM_toolsystem_ref_from_context(C);
   if (tref == nullptr || !STREQ(tref->idname, "builtin.puppet")) {
@@ -315,6 +322,11 @@ static bool puppet_tool_settings_get(const bContext *C, PointerRNA *r_ptr)
   wmOperatorType *ot = WM_operatortype_find("POSE_OT_puppet", false);
   if (ot == nullptr) {
     return false;
+  }
+  if (!create) {
+    /* BFA - drawing code: read what is stored, never create the stored group (#7368). Nothing
+     * stored: false, the caller uses the defaults the struct holds (equal to the RNA defaults). */
+    return WM_toolsystem_ref_properties_get_from_operator(tref, ot, r_ptr);
   }
   WM_toolsystem_ref_properties_ensure_from_operator(tref, ot, r_ptr);
   return true;
@@ -340,13 +352,162 @@ void pose_puppet_tool_settings_store(bContext *C, wmOperator *op)
 /** \} */
 
 /* -------------------------------------------------------------------- */
+/** \name Display Settings (part 2b-2, #7368)
+ *
+ * How the highlight looks (Soft or Crisp, Highlight opacity, ...) is stored as the properties of a
+ * second, hidden operator type held in the tool of the workspace, next to `pose.puppet`: the same
+ * mechanism as the tool settings (saved in the file, per workspace and mode, no DNA, no change to
+ * the overlay data), and the Overlays popover draws them (`space_puppet.py`, #7368). It is a
+ * property holder only: its poll never passes, so it cannot be run or appear in any menu. Why not
+ * more properties on `pose.puppet`: keymap items and the operator the solver reads (slice 3) would
+ * carry settings that are not theirs.
+ * \{ */
+
+enum ePuppetHighlightStyle {
+  PUPPET_STYLE_SOFT = 0,
+  PUPPET_STYLE_CRISP = 1,
+};
+
+static const EnumPropertyItem prop_puppet_style_items[] = {
+    {PUPPET_STYLE_SOFT,
+     "SOFT",
+     0,
+     "Soft",
+     "A gradient: stronger where the control moves the skin more"},
+    {PUPPET_STYLE_CRISP,
+     "CRISP",
+     0,
+     "Crisp",
+     "The same gradient with a firmer, rounded edge and an outline (set with Tightness)"},
+};
+
+/** The highlight is drawn in every 3D view, so a change redraws them all. */
+static void pose_puppet_display_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA * /*ptr*/)
+{
+  WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+}
+
+static bool pose_puppet_display_poll(bContext * /*C*/)
+{
+  /* A property holder, never run. */
+  return false;
+}
+
+void POSE_OT_puppet_display(wmOperatorType *ot)
+{
+  /* Identifiers. */
+  ot->name = "Puppet Display";
+  ot->idname = "POSE_OT_puppet_display";
+  ot->description = "How the Puppet highlight looks (shown in the Overlays popover)";
+
+  /* Callbacks. */
+  ot->poll = pose_puppet_display_poll;
+
+  /* Flags. Holds settings only. */
+  ot->flag = OPTYPE_INTERNAL;
+
+  /* Properties: the display settings. Names are the prototype's, the defaults are the shared
+   * constants of #PuppetDisplay (puppet_scan.hh) so this and the draw code cannot drift apart.
+   * They are stored in files: never rename or renumber. */
+  rna::StructBuilder srna = ot->srna;
+
+  srna.add_enum("highlight_style")
+      .label("Highlight Style")
+      .description("How the highlight of the part under the pointer looks")
+      .items(prop_puppet_style_items)
+      .default_value(PUPPET_DISPLAY_DEFAULT_CRISP ? PUPPET_STYLE_CRISP : PUPPET_STYLE_SOFT)
+      .update(pose_puppet_display_update);
+
+  srna.add_float("highlight_tightness", PROP_FACTOR)
+      .label("Tightness")
+      .description(
+          "Crisp style: how firm the edge of the highlight is (0 = like Soft, 1 = an "
+          "almost hard but smooth edge)")
+      .range(0.0f, 1.0f)
+      .default_value(PUPPET_DISPLAY_DEFAULT_TIGHTNESS)
+      .update(pose_puppet_display_update);
+
+  srna.add_float("highlight_opacity")
+      .label("Highlight")
+      .description("Strength of the highlight")
+      .range(0.0f, 2.0f)
+      .default_value(PUPPET_DISPLAY_DEFAULT_OPACITY)
+      .update(pose_puppet_display_update);
+
+  srna.add_bool("highlight_sections")
+      .label("Highlight Sections")
+      .description("Tint the part of the body under the pointer, fading at its borders")
+      .default_value(PUPPET_DISPLAY_DEFAULT_SECTIONS)
+      .update(pose_puppet_display_update);
+
+  srna.add_float("tint_strength", PROP_FACTOR)
+      .label("Tint Strength")
+      .description("How strong the tint of a body part is drawn")
+      .range(0.0f, 1.0f)
+      .default_value(PUPPET_DISPLAY_DEFAULT_TINT_STRENGTH)
+      .update(pose_puppet_display_update);
+
+  srna.add_bool("level_popup")
+      .label("Level Pop-up")
+      .description(
+          "Show a small panel with the Level in the 3D view for a moment when the Level changes "
+          "(Ctrl + wheel, the slider, Auto, Full Body)")
+      .default_value(PUPPET_DISPLAY_DEFAULT_LEVEL_POPUP)
+      .update(pose_puppet_display_update);
+
+  srna.add_bool("bone_colors")
+      .label("Bone Colors")
+      .description(
+          "Light a control in its bone's own color instead of the blue to orange level "
+          "color. Bones with the default color keep the level color")
+      .default_value(PUPPET_DISPLAY_DEFAULT_BONE_COLORS)
+      .update(pose_puppet_display_update);
+}
+
+bool puppet_tool_display_get(const bContext *C, PuppetDisplay &r_display)
+{
+  r_display = PuppetDisplay();
+  bToolRef *tref = WM_toolsystem_ref_from_context(C);
+  if (tref == nullptr || !STREQ(tref->idname, "builtin.puppet")) {
+    return false;
+  }
+  wmOperatorType *ot = WM_operatortype_find("POSE_OT_puppet_display", false);
+  if (ot == nullptr) {
+    return false;
+  }
+  /* "get", not "ensure": drawing must not create the stored group (the file would differ after a
+   * mere hover). Nothing stored means the defaults, which the struct holds. */
+  PointerRNA ptr;
+  if (!WM_toolsystem_ref_properties_get_from_operator(tref, ot, &ptr)) {
+    return false;
+  }
+  r_display.crisp = RNA_enum_get(&ptr, "highlight_style") == PUPPET_STYLE_CRISP;
+  r_display.tightness = RNA_float_get(&ptr, "highlight_tightness");
+  r_display.opacity = RNA_float_get(&ptr, "highlight_opacity");
+  r_display.highlight_sections = RNA_boolean_get(&ptr, "highlight_sections");
+  r_display.tint_strength = RNA_float_get(&ptr, "tint_strength");
+  r_display.bone_colors = RNA_boolean_get(&ptr, "bone_colors");
+  /* A file saved before this setting existed has no stored value: RNA returns the default (on). */
+  r_display.level_popup = RNA_boolean_get(&ptr, "level_popup");
+  return true;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Level Access and Step (part 2b-1, #7368)
  * \{ */
 
-bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level)
+bool puppet_tool_level_get(const bContext *C, PuppetLevel &r_level, const bool create)
 {
   PointerRNA ptr;
-  if (!puppet_tool_settings_get(C, &ptr)) {
+  if (!puppet_tool_settings_get(C, &ptr, create)) {
+    r_level = PuppetLevel();
+    /* Not created and nothing stored for the Puppet tool: the defaults are the answer. */
+    if (!create) {
+      const bToolRef *tref = WM_toolsystem_ref_from_context(C);
+      return tref != nullptr && STREQ(tref->idname, "builtin.puppet");
+    }
     return false;
   }
   r_level.level = RNA_int_get(&ptr, "level");
@@ -404,6 +565,12 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
   if (!puppet_tool_level_get(C, level)) {
     return OPERATOR_PASS_THROUGH;
   }
+  /* BFA - a hover that is only kept for the highlight preview (the pointer is on the strip of the
+   * view under its header, not on the part) is not "under the pointer": the wheel goes on to the
+   * view as it would without the tool (#7368). */
+  if (puppet_hover().preview_only) {
+    return OPERATOR_PASS_THROUGH;
+  }
   /* What is on offer under the pointer: the last hover (the list is made by the highlight). */
   const PuppetPart &part = puppet_hover().part;
   const int count = part.count;
@@ -417,6 +584,8 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
 
   if (step > 0) {
     if (level.level >= 100) {
+      /* BFA - the pop-up shows it is the top (#7368) */
+      puppet_hud_level_show_at_pointer(C, count);
       return OPERATOR_FINISHED;
     }
     /* The body entry at the top of the list IS Full Body (prototype: its share is 1.0). */
@@ -451,6 +620,8 @@ static wmOperatorStatus pose_puppet_level_exec(bContext *C, wmOperator *op)
   puppet_tool_level_set(C, new_level, false);
   /* The view under the pointer shows the new part. */
   puppet_hover_tag_redraw(C);
+  /* BFA - and a small pop-up near the pointer shows the level, for a moment (#7368). */
+  puppet_hud_level_show_at_pointer(C, count);
   return OPERATOR_FINISHED;
 }
 
@@ -576,6 +747,7 @@ static wmOperatorStatus pose_puppet_full_body_exec(bContext *C, wmOperator * /*o
   /* The tool settings can show in several windows: a main notifier reaches all of them (a
    * notifier with the current window only redraws that one). */
   WM_main_add_notifier(NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  puppet_hud_level_show_from_panel(); /* BFA - Level pop-up (#7368) */
   return OPERATOR_FINISHED;
 }
 
