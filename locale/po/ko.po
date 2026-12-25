@@ -168437,7 +168437,7 @@ msgid "One color for the whole path"
 msgstr "경로 전체를 한 색으로"
 
 # BFA - machine translated, please review
-msgid "Scene / Preview Range"
+msgid "Scene Range"
 msgstr "씬 / 미리보기 범위"
 
 # BFA - machine translated, please review
@@ -168533,92 +168533,84 @@ msgid "See-through copies of the character at other frames"
 msgstr "다른 프레임의 캐릭터를 반투명하게 복사해 표시"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts before the current frame"
-msgstr "현재 프레임 이전의 고스트 수"
+msgid "Number of onion skins before the current frame"
+msgstr "현재 프레임 이전의 어니언 스킨 수"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts after the current frame"
-msgstr "현재 프레임 이후의 고스트 수"
+msgid "Number of onion skins after the current frame"
+msgstr "현재 프레임 이후의 어니언 스킨 수"
 
 # BFA - machine translated, please review
-msgid "Frames between two ghosts"
-msgstr "두 고스트 사이의 프레임 수"
+msgid "Frames between two onion skins"
+msgstr "두 어니언 스킨 사이의 프레임 수"
 
 # BFA - machine translated, please review
-msgid "Ghosts along the whole range instead of around one frame"
-msgstr "한 프레임 주변이 아닌 전체 범위에 고스트 표시"
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "한 프레임 주변이 아닌 전체 범위에 어니언 스킨 표시"
 
 # BFA - machine translated, please review
-msgid "Ghost Limit"
-msgstr "고스트 제한"
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "한 번에 표시하는 최대 어니언 스킨 수. 범위가 길면 간격이 늘어남"
 
 # BFA - machine translated, please review
-msgid "Most ghosts of Show All, the step grows when the range needs more"
-msgstr "\"모두 표시\"의 최대 고스트 수, 범위에 더 필요하면 간격이 늘어남"
+msgid "Show on Hover"
+msgstr "마우스를 올리면 표시"
 
 # BFA - machine translated, please review
-msgid "Hover Ghost"
-msgstr "호버 고스트"
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "경로에서 마우스 아래 프레임의 어니언 스킨 표시"
 
 # BFA - machine translated, please review
-msgid "Show the ghost of the frame under the mouse on a path"
-msgstr "경로에서 마우스 아래 프레임의 고스트 표시"
+msgid "Opacity of the onion skins"
+msgstr "어니언 스킨의 불투명도"
 
 # BFA - machine translated, please review
-msgid "Opacity of the ghosts"
-msgstr "고스트의 불투명도"
+msgid "Onion skins fade the further they are in time"
+msgstr "시간상 멀수록 어니언 스킨이 옅어짐"
 
 # BFA - machine translated, please review
-msgid "Ghosts get weaker the further they are in time"
-msgstr "시간상 멀수록 고스트가 옅어짐"
-
-# BFA - machine translated, please review
-msgid "How much weaker the farthest ghost is"
-msgstr "가장 먼 고스트가 얼마나 옅은지"
+msgid "How much weaker the farthest onion skin is"
+msgstr "가장 먼 어니언 스킨이 얼마나 옅은지"
 
 # BFA - machine translated, please review
 msgid "Heat Map"
 msgstr "히트 맵"
 
 # BFA - machine translated, please review
-msgid "Tint ghosts with the path color of their frame"
-msgstr "고스트를 해당 프레임의 경로 색상으로 물들임"
+msgid "Tint onion skins with the path color of their frame"
+msgstr "어니언 스킨을 해당 프레임의 경로 색상으로 물들임"
 
 # BFA - machine translated, please review
 msgid "Use your own colors instead of the frame colors of the theme"
 msgstr "테마의 프레임 색상 대신 직접 정한 색상 사용"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts before the current frame"
-msgstr "현재 프레임 이전 고스트의 색상"
+msgid "Color of the onion skins before the current frame"
+msgstr "현재 프레임 이전 어니언 스킨의 색상"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts after the current frame"
-msgstr "현재 프레임 이후 고스트의 색상"
+msgid "Color of the onion skins after the current frame"
+msgstr "현재 프레임 이후 어니언 스킨의 색상"
 
 # BFA - machine translated, please review
 msgid "Show During Playback"
 msgstr "재생 중 표시"
 
 # BFA - machine translated, please review
-msgid "Keep the ghosts visible while the animation plays"
-msgstr "애니메이션 재생 중에도 고스트 표시"
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "애니메이션 재생 중에도 어니언 스킨 표시"
 
 # BFA - machine translated, please review
-msgid "Ghost Detail"
-msgstr "고스트 디테일"
-
-# BFA - machine translated, please review
-msgid "Highest subdivision level of the ghost meshes, lower is faster"
-msgstr "고스트 메시의 최대 섭디비전 단계, 낮을수록 빠름"
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "어니언 스킨의 최대 섭디비전 단계, 낮을수록 빠름"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
 msgstr "메모리 (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the ghost meshes of one character, 0 is no limit"
-msgstr "캐릭터 하나의 고스트 메시에 쓰는 메모리, 0은 무제한"
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "캐릭터 하나의 어니언 스킨에 쓰는 메모리, 0은 무제한"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -168693,12 +168685,12 @@ msgid "IK simulation"
 msgstr "IK 시뮬레이션"
 
 # BFA - machine translated, please review
-msgid "No ghost for {}: {}"
-msgstr "{}의 고스트 없음: {}"
+msgid "No onion skin for {}: {}"
+msgstr "{}의 어니언 스킨 없음: {}"
 
 # BFA - machine translated, please review
-msgid "No path or ghost for {}: {}"
-msgstr "{}의 경로와 고스트 없음: {}"
+msgid "No path or onion skin for {}: {}"
+msgstr "{}의 경로와 어니언 스킨 없음: {}"
 
 # BFA - machine translated, please review
 msgid "Motion View works in Object Mode and Pose Mode"
@@ -168729,13 +168721,23 @@ msgid "Bake to Legacy Motion Paths"
 msgstr "레거시 모션 경로로 베이크"
 
 # BFA - machine translated, please review
-msgid "Store the live motion paths as Blender's motion paths, over the same frames"
-msgstr "실시간 모션 경로를 같은 프레임 범위의 블렌더 모션 경로로 저장"
-
-# BFA - machine translated, please review
-msgid "Housekeeping"
-msgstr "관리"
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "실시간 모션 경로를 같은 프레임 범위의 블렌더 모션 경로로 저장. \"활성 카메라에 베이크\"를 따름: 이 경로는 카메라 공간에 있어 실시간 경로와 다름"
 
 # BFA - reworded, Blender: "Motion Paths"
 msgid "Legacy Motion Path"
 msgstr "레거시 모션 경로"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "모션 뷰"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "레거시 모션 경로로 베이크"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "모션 캐시: 채우는 중 {}/{}"

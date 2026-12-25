@@ -51,13 +51,16 @@
  * On and off:
  * - The switch is a scene setting (anim_motion_view_settings.cc). The runtime follows it: the
  *   operator and the RNA property start and stop, and so do the callbacks after a file load and
- *   undo (#sync_runtime). A host window that changes to a scene with the switch off leaves the
- *   timer running with nothing published, so changing back shows the paths again.
+ *   undo (#sync_runtime), and when a window changes to a scene that has it on (#on_scene_shown).
+ * - There is one runtime for all windows. It follows the window in use: when that one shows
+ *   another scene that has the switch on, it becomes the host (#follow_window). A host window that
+ *   changes to a scene with the switch off leaves the timer running with nothing published.
  * - Background mode never starts on its own, there is no view.
  *
  * Ends of life:
  * - Toggled off: timer removed, handlers flagged, our caches freed, snapshot cleared.
- * - The host window closes: moved to another window that shows the same scene, else off.
+ * - The host window closes: moved to another window that shows the same scene, else to one whose
+ *   scene has the switch on, else off.
  * - A file is opened (also new, revert): off before the old data goes away (`load_pre`).
  * - Exit: off (`exit_pre`), and the memory is released before the allocator checks for leaks.
  * - Undo keeps windows and handlers. The cache frees itself then, the next step makes new ones.
@@ -82,6 +85,7 @@
 #include "BLI_rect.hh"
 #include "BLI_set.hh"
 #include "BLI_string.hh"
+#include "BLI_threads.hh"
 #include "BLI_time.hh"
 #include "BLI_vector.hh"
 
@@ -110,6 +114,7 @@
 #include "BKE_object.hh"
 #include "BKE_report.hh"
 #include "BKE_screen.hh"
+#include "BKE_wm_runtime.hh"
 
 #include "BLT_translation.hh"
 
@@ -297,6 +302,9 @@ struct Runtime {
   /* Main thread only from here on. */
   Settings settings;
   bool running = false;
+  /** Between `load_pre` and `load_post`: a handler of an add-on must not start us on data that is
+   * about to be freed. */
+  bool loading = false;
   /** Number of the current start, part of the user data of its handlers. */
   uint32_t generation = 0;
   wmWindow *host = nullptr;
@@ -1182,7 +1190,7 @@ Vector<uint32_t> mask_uids_of(const Span<Subject> subjects)
   return result;
 }
 
-/** "Motion cache: filling n/m" (poses of the range and wanted meshes) or "ready". */
+/** "Motion cache: filling n/m" (poses of the range and wanted meshes), empty once all is there. */
 std::string status_text(const Span<Subject> subjects, const int start, const int end)
 {
   const Runtime &r = runtime();
@@ -1209,13 +1217,10 @@ std::string status_text(const Span<Subject> subjects, const int start, const int
       }
     }
   }
-  if (want == 0) {
+  if (have >= want) {
     return "";
   }
-  if (have >= want) {
-    return "Motion cache: ready";
-  }
-  return "Motion cache: filling " + std::to_string(have) + "/" + std::to_string(want);
+  return fmt::format(fmt::runtime(IFACE_("Motion cache: filling {}/{}")), have, want);
 }
 
 const char *exclusion_reason_text(const mc::ExclusionReason reason)
@@ -1263,8 +1268,8 @@ std::string notices_text(const Span<Subject> subjects)
     for (const mc::Exclusion &exclusion : mc::exclusions(s.handle)) {
       /* When the pose can't be cached there is nothing at all, name the character then. */
       const std::string name = cacheable ? exclusion.object : std::string(s.ob->id.name + 2);
-      const char *format = cacheable ? IFACE_("No ghost for {}: {}") :
-                                       IFACE_("No path or ghost for {}: {}");
+      const char *format = cacheable ? IFACE_("No onion skin for {}: {}") :
+                                       IFACE_("No path or onion skin for {}: {}");
       lines.append_non_duplicates(
           fmt::format(fmt::runtime(format), name, exclusion_reason_text(exclusion.reason)));
     }
@@ -1618,11 +1623,16 @@ void attach_handlers(wmWindowManager *wm)
   }
 }
 
+void follow_window(wmWindowManager *wm);
+
 /** One step: sync and fill the caches, publish and redraw when something changed. */
 void tick(bContext *C)
 {
   Runtime &r = runtime();
   wmWindowManager *wm = CTX_wm_manager(C);
+  if (wm && !wm->runtime->is_interface_locked) {
+    follow_window(wm);
+  }
   Scene *scene = r.host ? WM_window_get_active_scene(r.host) : nullptr;
   if (!scene || (wm && wm->runtime->is_interface_locked)) {
     return;
@@ -1813,6 +1823,21 @@ void attach(wmWindowManager *wm, wmWindow *win)
   attach_handler(*win);
 }
 
+/** Make \a win the host instead of the present one. */
+void move_host(wmWindowManager *wm, wmWindow *win)
+{
+  Runtime &r = runtime();
+  if (r.timer) {
+    WM_event_timer_remove(wm, nullptr, r.timer);
+    r.timer = nullptr;
+  }
+  r.dirty = true;
+  /* Fade the hover ghost out first: forgotten by the reset, it would stay for good. */
+  hover_ghost_leave();
+  r.hover = {};
+  attach(wm, win);
+}
+
 /** Remove the timer and flag the handlers. Flagged handlers are freed by the event loop later,
  * without calling #handler_removed, so this is safe from inside a handler and from callbacks. */
 void detach(wmWindowManager *wm)
@@ -1854,6 +1879,7 @@ void start(wmWindowManager *wm, wmWindow *win)
 {
   Runtime &r = runtime();
   r.running = true;
+  r.loading = false;
   r.generation++;
   r.dirty = true;
   r.signature = 0;
@@ -1885,11 +1911,31 @@ wmWindow *find_enabled_window(wmWindowManager *wm, wmWindow *preferred)
   return nullptr;
 }
 
+/** The host is the window in use when that one shows another scene with the switch on. When the
+ * host's own scene has it off, any window whose scene has it on. */
+void follow_window(wmWindowManager *wm)
+{
+  auto scene_on = [](const wmWindow *win) -> const Scene * {
+    const Scene *scene = win ? WM_window_get_active_scene(win) : nullptr;
+    return scene && enabled_get(*scene) ? scene : nullptr;
+  };
+  wmWindow *active = wm->runtime->winactive;
+  const Scene *active_scene = active && !WM_window_is_temp_screen(active) ? scene_on(active) :
+                                                                            nullptr;
+  const Scene *host_scene = scene_on(runtime().host);
+  if (host_scene && (!active_scene || active_scene == host_scene)) {
+    return;
+  }
+  if (wmWindow *win = active_scene ? active : find_enabled_window(wm, nullptr)) {
+    move_host(wm, win);
+  }
+}
+
 /** Start or stop so that the runtime matches the switch of the scenes that are shown. */
 void sync_runtime(wmWindowManager *wm, wmWindow *preferred)
 {
   Runtime &r = runtime();
-  if (!wm) {
+  if (!wm || r.loading) {
     return;
   }
   if (r.running) {
@@ -1910,9 +1956,18 @@ void sync_runtime(wmWindowManager *wm, wmWindow *preferred)
   }
 }
 
-/** `load_post`, `load_post_fail`, `undo_post` and `redo_post`. */
+/** `undo_pre` and `redo_pre`. */
+void on_undo_pre(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
+{
+  if (bmain) {
+    settings_undo_pre(*bmain);
+  }
+}
+
+/** `load_post` and `load_post_fail`. */
 void on_data_new(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
 {
+  runtime().loading = false;
   wmWindowManager *wm = bmain ? static_cast<wmWindowManager *>(bmain->wm.first()) : nullptr;
   if (wm) {
     sync_runtime(wm, nullptr);
@@ -1920,10 +1975,30 @@ void on_data_new(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, voi
   }
 }
 
+/** `undo_post` and `redo_post`. */
+void on_undo_post(Main *bmain, PointerRNA **pointers, const int num, void *arg)
+{
+  if (bmain) {
+    settings_undo_post(*bmain);
+  }
+  on_data_new(bmain, pointers, num, arg);
+}
+
+/** `frame_change_post`, which every change of the scene of a window sends: a scene that has the
+ * switch on may be shown now. Also called by render threads, and by every frame of a playback. */
+void on_scene_shown(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
+{
+  if (!BLI_thread_is_main() || runtime().running) {
+    return;
+  }
+  sync_runtime(bmain ? static_cast<wmWindowManager *>(bmain->wm.first()) : nullptr, nullptr);
+}
+
 /** `load_pre` and `exit_pre`: the data goes away, the paths go first. */
 void on_data_end(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
 {
   stop(bmain ? static_cast<wmWindowManager *>(bmain->wm.first()) : nullptr);
+  runtime().loading = true;
 }
 
 /** Containers of the runtime use the guarded allocator, release them before its leak check. */
@@ -1935,11 +2010,12 @@ void release_memory(void * /*user_data*/)
   r.subjects = {};
   clear_ghosts();
   publish(nullptr);
+  settings_undo_clear();
 }
 
 /** The window manager frees the handlers of a window: it closes (or, with a file load or exit, the
- * callbacks have stopped us already). For the host: move to a window that shows the same scene, or
- * stop. */
+ * callbacks have stopped us already). For the host: move to a window that shows the same scene,
+ * else to one whose scene has Motion View on, or stop. */
 void handler_removed(bContext *C, void *user_data)
 {
   Runtime &r = runtime();
@@ -1968,32 +2044,25 @@ void handler_removed(bContext *C, void *user_data)
   }
   /* The closing window may still be in the list. */
   wmWindow *next = nullptr;
+  int next_rank = -1;
   for (wmWindow &win : wm->windows) {
-    if (win.winid == winid) {
-      continue;
-    }
     const Scene *scene = WM_window_get_active_scene(&win);
-    if (!scene || scene->id.session_uid != r.scene_uid) {
+    if (win.winid == winid || !scene || !enabled_get(*scene)) {
       continue;
     }
     /* A main window is better than a temporary one (preferences, render). */
-    if (!next || (WM_window_is_temp_screen(next) && !WM_window_is_temp_screen(&win))) {
+    const int rank = (scene->id.session_uid == r.scene_uid ? 2 : 0) +
+                     (WM_window_is_temp_screen(&win) ? 0 : 1);
+    if (rank > next_rank) {
       next = &win;
+      next_rank = rank;
     }
   }
   if (!next) {
     stop(wm);
     return;
   }
-  if (r.timer) {
-    WM_event_timer_remove(wm, nullptr, r.timer);
-    r.timer = nullptr;
-  }
-  r.dirty = true;
-  /* Fade the hover ghost out first: forgotten by the reset, it would stay for good. */
-  hover_ghost_leave();
-  r.hover = {};
-  attach(wm, next);
+  move_host(wm, next);
 }
 
 int handle_event(bContext *C, const wmEvent *event, void *user_data)
@@ -2023,6 +2092,11 @@ bool run_poll(bContext *C)
   /* It can always be switched off. */
   if (runtime().running) {
     return true;
+  }
+  /* The switch is stored in the scene. */
+  if (!ID_IS_EDITABLE(&CTX_data_scene(C)->id)) {
+    CTX_wm_operator_poll_msg_set(C, "Cannot edit external library data");
+    return false;
   }
   Object *ob = CTX_data_active_object(C);
   if (ob && ob->mode != OB_MODE_OBJECT && !BKE_object_pose_armature_get(ob)) {
@@ -2054,6 +2128,8 @@ wmOperatorStatus run_exec(bContext *C, wmOperator *op)
     sync_runtime(wm, nullptr);
   }
   tag_view3d_areas(wm);
+  /* No undo step does this for us: the switch is saved in the file. */
+  WM_file_tag_modified();
   /* Finished at once: nothing stays modal. */
   return OPERATOR_FINISHED;
 }
@@ -2070,7 +2146,11 @@ bool bake_poll(bContext *C)
     CTX_wm_operator_poll_msg_set(C, "Switch Motion View on first");
     return false;
   }
-  if (runtime().paths.is_empty()) {
+  /* The live paths of another window can be those of another scene. */
+  const Scene *scene = CTX_data_scene(C);
+  if (runtime().paths.is_empty() || !runtime().settings.paths || !scene ||
+      scene->id.session_uid != runtime().scene_uid)
+  {
     CTX_wm_operator_poll_msg_set(C, "No live motion path to bake");
     return false;
   }
@@ -2357,6 +2437,8 @@ void settings_changed(bContext *C, Scene &scene)
   wmWindow *win = CTX_wm_window(C);
   sync_runtime(wm, (win && WM_window_get_active_scene(win) == &scene) ? win : nullptr);
   tag_view3d_areas(wm);
+  /* No undo step does this for us: ask before the settings are lost, and autosave them. */
+  WM_file_tag_modified();
 }
 
 std::string notices_get(const Scene &scene)
@@ -2367,21 +2449,27 @@ std::string notices_get(const Scene &scene)
 
 void register_callbacks()
 {
-  static bCallbackFuncStore stores[6];
-  static const std::pair<eCbEvent, bool> events[6] = {{BKE_CB_EVT_LOAD_PRE, false},
-                                                      {BKE_CB_EVT_EXIT_PRE, false},
-                                                      {BKE_CB_EVT_LOAD_POST, true},
-                                                      {BKE_CB_EVT_LOAD_POST_FAIL, true},
-                                                      {BKE_CB_EVT_UNDO_POST, true},
-                                                      {BKE_CB_EVT_REDO_POST, true}};
+  using CallbackFn = void (*)(Main *, PointerRNA **, int, void *);
+  static const std::pair<eCbEvent, CallbackFn> events[] = {
+      {BKE_CB_EVT_LOAD_PRE, on_data_end},
+      {BKE_CB_EVT_EXIT_PRE, on_data_end},
+      {BKE_CB_EVT_LOAD_POST, on_data_new},
+      {BKE_CB_EVT_LOAD_POST_FAIL, on_data_new},
+      {BKE_CB_EVT_UNDO_PRE, on_undo_pre},
+      {BKE_CB_EVT_REDO_PRE, on_undo_pre},
+      {BKE_CB_EVT_UNDO_POST, on_undo_post},
+      {BKE_CB_EVT_REDO_POST, on_undo_post},
+      {BKE_CB_EVT_FRAME_CHANGE_POST, on_scene_shown},
+  };
+  static bCallbackFuncStore stores[ARRAY_SIZE(events)];
   static bool registered = false;
   if (registered) {
     return;
   }
   registered = true;
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < ARRAY_SIZE(events); i++) {
     stores[i].alloc = false;
-    stores[i].func = events[i].second ? on_data_new : on_data_end;
+    stores[i].func = events[i].second;
     stores[i].arg = nullptr;
     BKE_callback_add(&stores[i], events[i].first);
   }
@@ -2397,16 +2485,18 @@ void ANIM_OT_bfa_motion_view_run(wmOperatorType *ot)
   ot->description = "Show or hide live motion paths and onion skins in the 3D views";
   ot->exec = ed::motion_view::run_exec;
   ot->poll = ed::motion_view::run_poll;
-  /* The switch is stored in the scene: its own undo step, or undoing a later edit would take it
-   * back as well. */
-  ot->flag = OPTYPE_UNDO;
+  /* No undo step: a view setting, kept over undo (#settings_undo_pre). */
+  ot->flag = 0;
 }
 
 void ANIM_OT_bfa_motion_view_bake(wmOperatorType *ot)
 {
   ot->name = "Bake to Legacy Motion Paths";
   ot->idname = "ANIM_OT_bfa_motion_view_bake";
-  ot->description = "Store the live motion paths as Blender's motion paths, over the same frames";
+  ot->description =
+      "Store the live motion paths as Blender's motion paths, over the same frames. Bake to "
+      "Active "
+      "Camera is followed: that path is in camera space and differs from the live one";
   ot->exec = ed::motion_view::bake_exec;
   ot->poll = ed::motion_view::bake_poll;
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;

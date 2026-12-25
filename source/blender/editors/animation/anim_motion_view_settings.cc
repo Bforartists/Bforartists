@@ -15,7 +15,11 @@
  * Python and the UI see them as `Scene.bfa_motion_view` (rna_scene_bfa_motion_view.hh), whose
  * callbacks come here. A plain RNA struct was chosen over runtime properties on the window
  * manager: the value lives in one place, so saving, linking scenes and undo need no code of their
- * own. A change is undoable like any scene property.
+ * own.
+ *
+ * They are view settings: like the overlays and the tool settings they are no undo steps, and undo
+ * leaves them alone. #settings_undo_pre and #settings_undo_post carry them over an undo, which
+ * would else bring back the group as it was in the older scene.
  *
  * A file can hold anything: a value of another type is ignored and a number out of range is
  * clamped when read.
@@ -29,8 +33,10 @@
 #include "DNA_scene_types.h"
 
 #include "BLI_listbase.hh"
+#include "BLI_map.hh"
 
 #include "BKE_idprop.hh"
+#include "BKE_main.hh"
 
 #include "ED_anim_motion_view.hh"
 
@@ -127,6 +133,12 @@ void store(Scene &scene, std::unique_ptr<IDProperty, idprop::IDPropertyDeleter> 
     IDP_AddToGroup(root, group);
   }
   if (IDProperty *old = IDP_GetPropertyFromGroup(group, value->name)) {
+    /* A render or bake job may copy the scene right now: a plain number is changed in place, as
+     * for any other setting of a scene, instead of being freed. */
+    if (old->type == value->type && ELEM(old->type, IDP_BOOLEAN, IDP_INT, IDP_FLOAT)) {
+      old->data.val = value->data.val;
+      return;
+    }
     IDP_FreeFromGroup(group, old);
   }
   IDP_AddToGroup(group, value.release());
@@ -241,6 +253,59 @@ bool setting_store_color(Scene &scene, const StringRef name, const float3 &value
     }
   }
   return false;
+}
+
+/** The groups of all scenes by #ID::session_uid, null for a scene without one. Only filled between
+ * the two callbacks of an undo. */
+static Map<uint32_t, IDProperty *> &undo_kept()
+{
+  static Map<uint32_t, IDProperty *> kept;
+  return kept;
+}
+
+void settings_undo_clear()
+{
+  for (IDProperty *group : undo_kept().values()) {
+    if (group) {
+      IDP_FreeProperty(group);
+    }
+  }
+  undo_kept() = {};
+}
+
+void settings_undo_pre(Main &bmain)
+{
+  settings_undo_clear();
+  for (Scene &scene : bmain.scenes) {
+    if (!ID_IS_LINKED(&scene.id)) {
+      const IDProperty *group = stored_group(scene);
+      undo_kept().add(scene.id.session_uid, group ? IDP_CopyProperty(group) : nullptr);
+    }
+  }
+}
+
+void settings_undo_post(Main &bmain)
+{
+  for (Scene &scene : bmain.scenes) {
+    IDProperty **kept = undo_kept().lookup_ptr(scene.id.session_uid);
+    /* A scene that the undo brings back has the settings it was removed with. */
+    if (!kept) {
+      continue;
+    }
+    IDProperty *root = *kept ? IDP_ID_system_properties_ensure(&scene.id) :
+                               IDP_ID_system_properties_get(&scene.id);
+    if (!group_is_sound(root)) {
+      continue;
+    }
+    if (IDProperty *old = IDP_GetPropertyFromGroup(root, SETTINGS_KEY)) {
+      IDP_FreeFromGroup(root, old);
+    }
+    if (*kept) {
+      IDP_AddToGroup(root, *kept);
+      *kept = nullptr;
+    }
+  }
+  settings_undo_clear();
 }
 
 }  // namespace blender::ed::motion_view

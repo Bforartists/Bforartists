@@ -184971,7 +184971,7 @@ msgid "One color for the whole path"
 msgstr "Un color para toda la trayectoria"
 
 # BFA - machine translated, please review
-msgid "Scene / Preview Range"
+msgid "Scene Range"
 msgstr "Rango de escena / previsualización"
 
 # BFA - machine translated, please review
@@ -185067,92 +185067,84 @@ msgid "See-through copies of the character at other frames"
 msgstr "Copias translúcidas del personaje en otros fotogramas"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts before the current frame"
-msgstr "Número de fantasmas antes del fotograma actual"
+msgid "Number of onion skins before the current frame"
+msgstr "Número de pieles de cebolla antes del fotograma actual"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts after the current frame"
-msgstr "Número de fantasmas después del fotograma actual"
+msgid "Number of onion skins after the current frame"
+msgstr "Número de pieles de cebolla después del fotograma actual"
 
 # BFA - machine translated, please review
-msgid "Frames between two ghosts"
-msgstr "Fotogramas entre dos fantasmas"
+msgid "Frames between two onion skins"
+msgstr "Fotogramas entre dos pieles de cebolla"
 
 # BFA - machine translated, please review
-msgid "Ghosts along the whole range instead of around one frame"
-msgstr "Fantasmas en todo el rango en lugar de alrededor de un fotograma"
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "Pieles de cebolla en todo el rango en lugar de alrededor de un fotograma"
 
 # BFA - machine translated, please review
-msgid "Ghost Limit"
-msgstr "Límite de fantasmas"
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "Máximo de pieles de cebolla mostradas a la vez. Un rango más largo usa pasos mayores"
 
 # BFA - machine translated, please review
-msgid "Most ghosts of Show All, the step grows when the range needs more"
-msgstr "Máximo de fantasmas de «Mostrar todo», el paso crece cuando el rango necesita más"
+msgid "Show on Hover"
+msgstr "Mostrar al pasar"
 
 # BFA - machine translated, please review
-msgid "Hover Ghost"
-msgstr "Fantasma al pasar"
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "Mostrar la piel de cebolla del fotograma bajo el ratón en una trayectoria"
 
 # BFA - machine translated, please review
-msgid "Show the ghost of the frame under the mouse on a path"
-msgstr "Mostrar el fantasma del fotograma bajo el ratón en una trayectoria"
+msgid "Opacity of the onion skins"
+msgstr "Opacidad de las pieles de cebolla"
 
 # BFA - machine translated, please review
-msgid "Opacity of the ghosts"
-msgstr "Opacidad de los fantasmas"
+msgid "Onion skins fade the further they are in time"
+msgstr "Las pieles de cebolla se desvanecen cuanto más lejos están en el tiempo"
 
 # BFA - machine translated, please review
-msgid "Ghosts get weaker the further they are in time"
-msgstr "Los fantasmas se debilitan cuanto más lejos están en el tiempo"
-
-# BFA - machine translated, please review
-msgid "How much weaker the farthest ghost is"
-msgstr "Cuánto más débil es el fantasma más lejano"
+msgid "How much weaker the farthest onion skin is"
+msgstr "Cuánto más débil es la piel de cebolla más lejana"
 
 # BFA - machine translated, please review
 msgid "Heat Map"
 msgstr "Mapa de calor"
 
 # BFA - machine translated, please review
-msgid "Tint ghosts with the path color of their frame"
-msgstr "Teñir los fantasmas con el color de la trayectoria de su fotograma"
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Teñir las pieles de cebolla con el color de la trayectoria de su fotograma"
 
 # BFA - machine translated, please review
 msgid "Use your own colors instead of the frame colors of the theme"
 msgstr "Usar sus propios colores en lugar de los colores de fotograma del tema"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts before the current frame"
-msgstr "Color de los fantasmas antes del fotograma actual"
+msgid "Color of the onion skins before the current frame"
+msgstr "Color de las pieles de cebolla antes del fotograma actual"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts after the current frame"
-msgstr "Color de los fantasmas después del fotograma actual"
+msgid "Color of the onion skins after the current frame"
+msgstr "Color de las pieles de cebolla después del fotograma actual"
 
 # BFA - machine translated, please review
 msgid "Show During Playback"
 msgstr "Mostrar durante la reproducción"
 
 # BFA - machine translated, please review
-msgid "Keep the ghosts visible while the animation plays"
-msgstr "Mantener visibles los fantasmas mientras se reproduce la animación"
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "Mantener visibles las pieles de cebolla mientras se reproduce la animación"
 
 # BFA - machine translated, please review
-msgid "Ghost Detail"
-msgstr "Detalle de fantasmas"
-
-# BFA - machine translated, please review
-msgid "Highest subdivision level of the ghost meshes, lower is faster"
-msgstr "Nivel máximo de subdivisión de las mallas fantasma, menor es más rápido"
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "Nivel máximo de subdivisión de las pieles de cebolla, menor es más rápido"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
 msgstr "Memoria (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the ghost meshes of one character, 0 is no limit"
-msgstr "Memoria para las mallas fantasma de un personaje, 0 es sin límite"
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "Memoria para las pieles de cebolla de un personaje, 0 es sin límite"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -185227,12 +185219,12 @@ msgid "IK simulation"
 msgstr "simulación IK"
 
 # BFA - machine translated, please review
-msgid "No ghost for {}: {}"
-msgstr "Sin fantasma para {}: {}"
+msgid "No onion skin for {}: {}"
+msgstr "Sin piel de cebolla para {}: {}"
 
 # BFA - machine translated, please review
-msgid "No path or ghost for {}: {}"
-msgstr "Sin trayectoria ni fantasma para {}: {}"
+msgid "No path or onion skin for {}: {}"
+msgstr "Sin trayectoria ni piel de cebolla para {}: {}"
 
 # BFA - machine translated, please review
 msgid "Motion View works in Object Mode and Pose Mode"
@@ -185263,13 +185255,23 @@ msgid "Bake to Legacy Motion Paths"
 msgstr "Precalcular a trayectorias antiguas"
 
 # BFA - machine translated, please review
-msgid "Store the live motion paths as Blender's motion paths, over the same frames"
-msgstr "Guardar las trayectorias en vivo como trayectorias de Blender, sobre los mismos fotogramas"
-
-# BFA - machine translated, please review
-msgid "Housekeeping"
-msgstr "Mantenimiento"
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "Guardar las trayectorias en vivo como trayectorias de Blender, sobre los mismos fotogramas. Se respeta «Calcular para cámara activa»: esa trayectoria está en el espacio de la cámara y difiere de la trayectoria en vivo"
 
 # BFA - reworded, Blender: "Motion Paths"
 msgid "Legacy Motion Path"
 msgstr "Trayectoria antigua"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "Vista de movimiento"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "Precalcular a trayectorias antiguas"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "Caché de movimiento: llenando {}/{}"

@@ -209,7 +209,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
       {2, "PLAIN", 0, "Plain", "One color for the whole path"},
   };
   static const EnumPropertyItem path_range_items[] = {
-      {0, "SCENE", 0, "Scene / Preview Range", "The whole playback range"},
+      {0, "SCENE", 0, "Scene Range", "The whole playback range"},
       {1, "AROUND", 0, "Around Frame", "Only frames near the current frame"},
   };
   static const EnumPropertyItem subdiv_items[] = {
@@ -225,7 +225,9 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   rna::StructBuilder srna = rna::add_struct(brna, "BFAMotionView");
   srna.label("Motion View")
       .description("Settings of the live motion paths and onion skins")
-      .path_func("rna_BFAMotionView_path");
+      .path_func("rna_BFAMotionView_path")
+      /* View settings are no undo steps, see anim_motion_view_settings.cc. */
+      .undo(false);
 
   BFA_MV_BOOL(enabled,
               false,
@@ -271,23 +273,34 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                "Distance per frame that gets the warmest color, 0 is automatic");
 
   BFA_MV_BOOL(ghosts, true, "Onion Skin", "See-through copies of the character at other frames");
-  BFA_MV_INT(ghosts_before, 3, 0, 50, 12, "Before", "Number of ghosts before the current frame");
-  BFA_MV_INT(ghosts_after, 3, 0, 50, 12, "After", "Number of ghosts after the current frame");
-  BFA_MV_INT(ghost_step, 4, 1, 100, 24, "Frame Step", "Frames between two ghosts");
-  BFA_MV_BOOL(
-      show_all, false, "Show All", "Ghosts along the whole range instead of around one frame");
+  BFA_MV_INT(
+      ghosts_before, 3, 0, 50, 12, "Before", "Number of onion skins before the current frame");
+  BFA_MV_INT(ghosts_after, 3, 0, 50, 12, "After", "Number of onion skins after the current frame");
+  BFA_MV_INT(ghost_step, 4, 1, 100, 24, "Frame Step", "Frames between two onion skins");
+  BFA_MV_BOOL(show_all,
+              false,
+              "Show All",
+              "Onion skins along the whole range instead of around one frame");
   BFA_MV_INT(show_all_max,
              40,
              2,
              200,
              100,
-             "Ghost Limit",
-             "Most ghosts of Show All, the step grows when the range needs more");
-  BFA_MV_BOOL(
-      hover_ghost, true, "Hover Ghost", "Show the ghost of the frame under the mouse on a path");
-  BFA_MV_FLOAT(
-      ghost_opacity, PROP_FACTOR, 0.45f, 0.02f, 1.0f, 1.0f, "Opacity", "Opacity of the ghosts");
-  BFA_MV_BOOL(ghost_fade, true, "Fade", "Ghosts get weaker the further they are in time");
+             "Limit",
+             "Most onion skins shown at once. A longer range gets bigger steps");
+  BFA_MV_BOOL(hover_ghost,
+              true,
+              "Show on Hover",
+              "Show the onion skin of the frame under the mouse on a path");
+  BFA_MV_FLOAT(ghost_opacity,
+               PROP_FACTOR,
+               0.45f,
+               0.02f,
+               1.0f,
+               1.0f,
+               "Opacity",
+               "Opacity of the onion skins");
+  BFA_MV_BOOL(ghost_fade, true, "Fade", "Onion skins fade the further they are in time");
   BFA_MV_FLOAT(ghost_falloff,
                PROP_FACTOR,
                0.6f,
@@ -295,24 +308,25 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                0.95f,
                0.95f,
                "Falloff",
-               "How much weaker the farthest ghost is");
-  BFA_MV_BOOL(heat_ghosts, false, "Heat Map", "Tint ghosts with the path color of their frame");
+               "How much weaker the farthest onion skin is");
+  BFA_MV_BOOL(
+      heat_ghosts, false, "Heat Map", "Tint onion skins with the path color of their frame");
   BFA_MV_BOOL(ghost_custom_colors,
               false,
               "Custom Colors",
               "Use your own colors instead of the frame colors of the theme");
   BFA_MV_COLOR_PROP(
-      ghost_color_before, before, "Before", "Color of the ghosts before the current frame");
+      ghost_color_before, before, "Before", "Color of the onion skins before the current frame");
   BFA_MV_COLOR_PROP(
-      ghost_color_after, after, "After", "Color of the ghosts after the current frame");
+      ghost_color_after, after, "After", "Color of the onion skins after the current frame");
   BFA_MV_BOOL(ghosts_playback,
               false,
               "Show During Playback",
-              "Keep the ghosts visible while the animation plays");
+              "Keep the onion skins visible while the animation plays");
   BFA_MV_PROP(add_enum,
               ghost_subdiv_cap,
-              "Ghost Detail",
-              "Highest subdivision level of the ghost meshes, lower is faster")
+              "Detail",
+              "Highest subdivision level of the onion skins, lower is faster")
       .items(subdiv_items)
       .default_value(-1);
   BFA_MV_INT(mesh_budget_mb,
@@ -321,7 +335,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
              65536,
              4096,
              "Memory (MB)",
-             "Memory for the ghost meshes of one character, 0 is no limit");
+             "Memory for the onion skins of one character, 0 is no limit");
   BFA_MV_INT(max_objects, 32, 1, 256, 256, "Max Objects", "Most objects that get paths at once");
   BFA_MV_BOOL(status_text,
               true,
