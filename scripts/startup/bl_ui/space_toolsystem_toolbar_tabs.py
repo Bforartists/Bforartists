@@ -445,7 +445,7 @@ class VIEW3D_PT_object_tab_snap(ToolsystemPanel):
 
 # BFA - Motion View: live motion paths and onion skins, Pose Mode has them in its Motion Paths panel
 class VIEW3D_PT_object_tab_motion_paths(ToolsystemPanel):
-    bl_label = "Motion Paths"
+    bl_label = "Motion View"
     bl_category = "Object"
     bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
 
@@ -459,7 +459,7 @@ class VIEW3D_PT_object_tab_motion_paths(ToolsystemPanel):
 
         entries = (
             OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
-            OperatorEntry("anim.bfa_motion_view_bake", icon='MOTIONPATHS_CALCULATE'),
+            OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
         )
 
         draw_entries(layout, context, entries)
@@ -2095,7 +2095,7 @@ class VIEW3D_PT_pose_tab_motion_paths(ToolsystemPanel):
         entries = (
             # BFA - Motion View: live motion paths and onion skins
             OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
-            OperatorEntry("anim.bfa_motion_view_bake", icon='MOTIONPATHS_CALCULATE'),
+            OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
             Separator,
             OperatorEntry("pose.paths_calculate", text="Calculate", icon='MOTIONPATHS_CALCULATE'),
             OperatorEntry("pose.paths_clear", text="Clear", icon='MOTIONPATHS_CLEAR'),

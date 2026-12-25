@@ -137883,7 +137883,7 @@ msgid "One color for the whole path"
 msgstr "Tüm yol için tek renk"
 
 # BFA - machine translated, please review
-msgid "Scene / Preview Range"
+msgid "Scene Range"
 msgstr "Sahne / Önizleme Aralığı"
 
 # BFA - machine translated, please review
@@ -137979,96 +137979,88 @@ msgid "See-through copies of the character at other frames"
 msgstr "Karakterin diğer karelerdeki yarı saydam kopyaları"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts before the current frame"
-msgstr "Geçerli kareden önceki hayalet sayısı"
+msgid "Number of onion skins before the current frame"
+msgstr "Geçerli kareden önceki soğan zarı sayısı"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts after the current frame"
-msgstr "Geçerli kareden sonraki hayalet sayısı"
+msgid "Number of onion skins after the current frame"
+msgstr "Geçerli kareden sonraki soğan zarı sayısı"
 
 # BFA - machine translated, please review
-msgid "Frames between two ghosts"
-msgstr "İki hayalet arasındaki kare sayısı"
+msgid "Frames between two onion skins"
+msgstr "İki soğan zarı arasındaki kare sayısı"
 
 # BFA - machine translated, please review
 msgid "Show All"
 msgstr "Tümünü Göster"
 
 # BFA - machine translated, please review
-msgid "Ghosts along the whole range instead of around one frame"
-msgstr "Bir karenin çevresi yerine tüm aralık boyunca hayaletler"
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "Bir karenin çevresi yerine tüm aralık boyunca soğan zarları"
 
 # BFA - machine translated, please review
-msgid "Ghost Limit"
-msgstr "Hayalet Sınırı"
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "Aynı anda gösterilen en fazla soğan zarı sayısı. Daha uzun aralıkta adımlar büyür"
 
 # BFA - machine translated, please review
-msgid "Most ghosts of Show All, the step grows when the range needs more"
-msgstr "Tümünü Göster'deki en fazla hayalet sayısı, aralık daha fazlasını gerektirirse adım büyür"
+msgid "Show on Hover"
+msgstr "Üzerine Gelince Göster"
 
 # BFA - machine translated, please review
-msgid "Hover Ghost"
-msgstr "İmleç Hayaleti"
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "Yol üzerinde farenin altındaki karenin soğan zarını göster"
 
 # BFA - machine translated, please review
-msgid "Show the ghost of the frame under the mouse on a path"
-msgstr "Yol üzerinde farenin altındaki karenin hayaletini göster"
+msgid "Opacity of the onion skins"
+msgstr "Soğan zarlarının saydamlığı"
 
 # BFA - machine translated, please review
-msgid "Opacity of the ghosts"
-msgstr "Hayaletlerin saydamlığı"
+msgid "Onion skins fade the further they are in time"
+msgstr "Soğan zarları zamanda uzaklaştıkça solar"
 
 # BFA - machine translated, please review
-msgid "Ghosts get weaker the further they are in time"
-msgstr "Hayaletler zamanda uzaklaştıkça zayıflar"
-
-# BFA - machine translated, please review
-msgid "How much weaker the farthest ghost is"
-msgstr "En uzak hayaletin ne kadar zayıf olduğu"
+msgid "How much weaker the farthest onion skin is"
+msgstr "En uzak soğan zarının ne kadar soluk olduğu"
 
 # BFA - machine translated, please review
 msgid "Heat Map"
 msgstr "Isı Haritası"
 
 # BFA - machine translated, please review
-msgid "Tint ghosts with the path color of their frame"
-msgstr "Hayaletleri karelerinin yol rengiyle boya"
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Soğan zarlarını karelerinin yol rengiyle boya"
 
 # BFA - machine translated, please review
 msgid "Use your own colors instead of the frame colors of the theme"
 msgstr "Temanın kare renkleri yerine kendi renklerinizi kullanın"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts before the current frame"
-msgstr "Geçerli kareden önceki hayaletlerin rengi"
+msgid "Color of the onion skins before the current frame"
+msgstr "Geçerli kareden önceki soğan zarlarının rengi"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts after the current frame"
-msgstr "Geçerli kareden sonraki hayaletlerin rengi"
+msgid "Color of the onion skins after the current frame"
+msgstr "Geçerli kareden sonraki soğan zarlarının rengi"
 
 # BFA - machine translated, please review
 msgid "Show During Playback"
 msgstr "Oynatırken Göster"
 
 # BFA - machine translated, please review
-msgid "Keep the ghosts visible while the animation plays"
-msgstr "Animasyon oynarken hayaletleri görünür tut"
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "Animasyon oynarken soğan zarlarını görünür tut"
 
 # BFA - machine translated, please review
-msgid "Ghost Detail"
-msgstr "Hayalet Ayrıntısı"
-
-# BFA - machine translated, please review
-msgid "Highest subdivision level of the ghost meshes, lower is faster"
-msgstr "Hayalet örgülerinin en yüksek alt bölümleme düzeyi, düşük olan daha hızlıdır"
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "Soğan zarlarının en yüksek alt bölümleme düzeyi, düşük olan daha hızlıdır"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
 msgstr "Bellek (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the ghost meshes of one character, 0 is no limit"
-msgstr "Bir karakterin hayalet örgüleri için bellek, 0 sınırsız"
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "Bir karakterin soğan zarları için bellek, 0 sınırsız"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -138143,12 +138135,12 @@ msgid "IK simulation"
 msgstr "IK benzetimi"
 
 # BFA - machine translated, please review
-msgid "No ghost for {}: {}"
-msgstr "{} için hayalet yok: {}"
+msgid "No onion skin for {}: {}"
+msgstr "{} için soğan zarı yok: {}"
 
 # BFA - machine translated, please review
-msgid "No path or ghost for {}: {}"
-msgstr "{} için yol veya hayalet yok: {}"
+msgid "No path or onion skin for {}: {}"
+msgstr "{} için yol veya soğan zarı yok: {}"
 
 # BFA - machine translated, please review
 msgid "Motion View works in Object Mode and Pose Mode"
@@ -138179,13 +138171,23 @@ msgid "Bake to Legacy Motion Paths"
 msgstr "Eski Hareket Yollarına Pişir"
 
 # BFA - machine translated, please review
-msgid "Store the live motion paths as Blender's motion paths, over the same frames"
-msgstr "Canlı hareket yollarını aynı kareler için Blender hareket yolları olarak sakla"
-
-# BFA - machine translated, please review
-msgid "Housekeeping"
-msgstr "Bakım"
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "Canlı hareket yollarını aynı kareler için Blender hareket yolları olarak sakla. “Aktif Kameraya Fırınla” uygulanır: o yol kamera uzayındadır ve canlı yoldan farklıdır"
 
 # BFA - reworded, Blender: "Motion Paths"
 msgid "Legacy Motion Path"
 msgstr "Eski Hareket Yolu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "Hareket Görünümü"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "Eski Hareket Yollarına Pişir"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "Hareket önbelleği: dolduruluyor {}/{}"

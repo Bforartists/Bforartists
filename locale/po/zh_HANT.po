@@ -115335,7 +115335,7 @@ msgid "One color for the whole path"
 msgstr "整條路徑使用一種顏色"
 
 # BFA - machine translated, please review
-msgid "Scene / Preview Range"
+msgid "Scene Range"
 msgstr "場景/預覽範圍"
 
 # BFA - machine translated, please review
@@ -115431,92 +115431,84 @@ msgid "See-through copies of the character at other frames"
 msgstr "角色在其他影格的半透明副本"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts before the current frame"
-msgstr "目前影格之前的殘影數量"
+msgid "Number of onion skins before the current frame"
+msgstr "目前影格之前的洋蔥皮數量"
 
 # BFA - machine translated, please review
-msgid "Number of ghosts after the current frame"
-msgstr "目前影格之後的殘影數量"
+msgid "Number of onion skins after the current frame"
+msgstr "目前影格之後的洋蔥皮數量"
 
 # BFA - machine translated, please review
-msgid "Frames between two ghosts"
-msgstr "兩個殘影之間的影格數"
+msgid "Frames between two onion skins"
+msgstr "兩個洋蔥皮之間的影格數"
 
 # BFA - machine translated, please review
-msgid "Ghosts along the whole range instead of around one frame"
-msgstr "在整個範圍內顯示殘影，而非圍繞某一影格"
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "在整個範圍內顯示洋蔥皮，而非圍繞某一影格"
 
 # BFA - machine translated, please review
-msgid "Ghost Limit"
-msgstr "殘影上限"
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "同時顯示的最大洋蔥皮數。範圍更長時步長會增大"
 
 # BFA - machine translated, please review
-msgid "Most ghosts of Show All, the step grows when the range needs more"
-msgstr "「全部顯示」的最大殘影數，範圍需要更多時步長會增大"
+msgid "Show on Hover"
+msgstr "懸停時顯示"
 
 # BFA - machine translated, please review
-msgid "Hover Ghost"
-msgstr "懸停殘影"
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "顯示路徑上滑鼠所指影格的洋蔥皮"
 
 # BFA - machine translated, please review
-msgid "Show the ghost of the frame under the mouse on a path"
-msgstr "顯示路徑上滑鼠所指影格的殘影"
+msgid "Opacity of the onion skins"
+msgstr "洋蔥皮的不透明度"
 
 # BFA - machine translated, please review
-msgid "Opacity of the ghosts"
-msgstr "殘影的不透明度"
+msgid "Onion skins fade the further they are in time"
+msgstr "時間上越遠的洋蔥皮越淡"
 
 # BFA - machine translated, please review
-msgid "Ghosts get weaker the further they are in time"
-msgstr "時間上越遠的殘影越淡"
-
-# BFA - machine translated, please review
-msgid "How much weaker the farthest ghost is"
-msgstr "最遠的殘影減淡多少"
+msgid "How much weaker the farthest onion skin is"
+msgstr "最遠的洋蔥皮減淡多少"
 
 # BFA - machine translated, please review
 msgid "Heat Map"
 msgstr "熱度圖"
 
 # BFA - machine translated, please review
-msgid "Tint ghosts with the path color of their frame"
-msgstr "以殘影所在影格的路徑顏色為其著色"
+msgid "Tint onion skins with the path color of their frame"
+msgstr "以洋蔥皮所在影格的路徑顏色為其著色"
 
 # BFA - machine translated, please review
 msgid "Use your own colors instead of the frame colors of the theme"
 msgstr "使用自訂顏色取代佈景主題的影格顏色"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts before the current frame"
-msgstr "目前影格之前殘影的顏色"
+msgid "Color of the onion skins before the current frame"
+msgstr "目前影格之前洋蔥皮的顏色"
 
 # BFA - machine translated, please review
-msgid "Color of the ghosts after the current frame"
-msgstr "目前影格之後殘影的顏色"
+msgid "Color of the onion skins after the current frame"
+msgstr "目前影格之後洋蔥皮的顏色"
 
 # BFA - machine translated, please review
 msgid "Show During Playback"
 msgstr "播放時顯示"
 
 # BFA - machine translated, please review
-msgid "Keep the ghosts visible while the animation plays"
-msgstr "播放動畫時保持殘影可見"
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "播放動畫時保持洋蔥皮可見"
 
 # BFA - machine translated, please review
-msgid "Ghost Detail"
-msgstr "殘影細節"
-
-# BFA - machine translated, please review
-msgid "Highest subdivision level of the ghost meshes, lower is faster"
-msgstr "殘影網格的最高細分層級，越低越快"
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "洋蔥皮的最高細分層級，越低越快"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
 msgstr "記憶體 (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the ghost meshes of one character, 0 is no limit"
-msgstr "單一角色殘影網格使用的記憶體，0 為不限制"
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "單一角色洋蔥皮使用的記憶體，0 為不限制"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -115591,12 +115583,12 @@ msgid "IK simulation"
 msgstr "IK 模擬"
 
 # BFA - machine translated, please review
-msgid "No ghost for {}: {}"
-msgstr "{} 沒有殘影：{}"
+msgid "No onion skin for {}: {}"
+msgstr "{} 沒有洋蔥皮：{}"
 
 # BFA - machine translated, please review
-msgid "No path or ghost for {}: {}"
-msgstr "{} 沒有路徑和殘影：{}"
+msgid "No path or onion skin for {}: {}"
+msgstr "{} 沒有路徑和洋蔥皮：{}"
 
 # BFA - machine translated, please review
 msgid "Motion View works in Object Mode and Pose Mode"
@@ -115627,13 +115619,27 @@ msgid "Bake to Legacy Motion Paths"
 msgstr "烘焙為舊版運動路徑"
 
 # BFA - machine translated, please review
-msgid "Store the live motion paths as Blender's motion paths, over the same frames"
-msgstr "將即時運動路徑依相同影格範圍存為 Blender 運動路徑"
-
-# BFA - machine translated, please review
-msgid "Housekeeping"
-msgstr "維護"
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "將即時運動路徑依相同影格範圍存為 Blender 運動路徑。依照「烘焙到作用中攝影機」：該路徑位於攝影機空間，與即時路徑不同"
 
 # BFA - reworded, Blender: "Motion Paths"
 msgid "Legacy Motion Path"
 msgstr "舊版運動路徑"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "運動檢視"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "烘焙為舊版運動路徑"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "運動快取：正在填充 {}/{}"
+
+# BFA - machine translated, please review
+msgid "Cannot edit external library data"
+msgstr "無法編輯外部資料庫的資料"

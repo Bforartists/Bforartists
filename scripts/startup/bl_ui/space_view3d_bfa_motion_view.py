@@ -27,7 +27,9 @@ def draw_header_button(row, context):
         return
     settings = context.scene.bfa_motion_view
     sub = row.row(align=True)
-    sub.active = context.space_data.overlay.show_overlays
+    # Both switches hide it: Overlays, and the Motion Paths checkbox in the Overlays drop-down.
+    overlay = context.space_data.overlay
+    sub.active = overlay.show_overlays and overlay.show_motion_paths
     sub.prop(settings, "enabled", text="", icon='ONIONSKIN_ON', toggle=True)
     arrow = sub.row(align=True)
     arrow.active = settings.enabled
@@ -36,7 +38,7 @@ def draw_header_button(row, context):
 
 def draw_menu_entries(layout):
     layout.operator("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON')
-    layout.operator("anim.bfa_motion_view_bake", icon='MOTIONPATHS_CALCULATE')
+    layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
 
 
 def _switch(col, data, prop, value=None):
@@ -55,7 +57,7 @@ def _switch(col, data, prop, value=None):
 
 def _choice(col, data, prop, text):
     """A labelled drop-down, the label keeps its share of the row in a narrow sidebar."""
-    split = col.row().split(factor=0.45)
+    split = col.row().split(factor=0.38)
     split.label(text=text)
     split.prop(data, prop, text="")
 
@@ -73,7 +75,8 @@ def draw_paths_settings(col, settings, full):
         return
     sub = _children(col)
     _choice(sub, settings, "path_color", "Color By")
-    _choice(sub, settings, "path_range", "Range")
+    # Without a label: its values tell what it is, and need the whole row in a narrow sidebar.
+    sub.prop(settings, "path_range", text="")
     if settings.path_range == 'AROUND':
         sub.prop(settings, "path_before")
         sub.prop(settings, "path_after")
@@ -81,8 +84,8 @@ def draw_paths_settings(col, settings, full):
         sub.prop(settings, "path_thickness")
         if settings.path_color != 'PLAIN':
             sub.prop(settings, "speed_scale")
-    sub.prop(settings, "dots")
     if full:
+        sub.prop(settings, "dots")
         sub.prop(settings, "ticks")
     sub.prop(settings, "keyframes")
 
@@ -107,13 +110,15 @@ def draw_onion_settings(col, settings, full):
     if not full:
         return
     sub.prop(settings, "hover_ghost")
+    if settings.hover_ghost:
+        sub.prop(settings, "pick_radius")
     _switch(sub, settings, "ghost_fade", "ghost_falloff")
     _switch(sub, settings, "ghost_custom_colors")
     if settings.ghost_custom_colors:
         colors = _children(sub)
         colors.prop(settings, "ghost_color_before")
         colors.prop(settings, "ghost_color_after")
-    _choice(sub, settings, "ghost_subdiv_cap", "Ghost Detail")
+    _choice(sub, settings, "ghost_subdiv_cap", "Detail")
 
 
 class VIEW3D_PT_bfa_motion_view_popover(Panel):
@@ -177,8 +182,8 @@ class VIEW3D_PT_bfa_motion_view(SidebarPanel, Panel):
         draw_onion_settings(col, settings, True)
 
 
-class VIEW3D_PT_bfa_motion_view_housekeeping(SidebarPanel, Panel):
-    bl_label = "Housekeeping"
+class VIEW3D_PT_bfa_motion_view_performance(SidebarPanel, Panel):
+    bl_label = "Performance"
     bl_parent_id = "VIEW3D_PT_bfa_motion_view"
     bl_options = {'DEFAULT_CLOSED'}
 
@@ -187,7 +192,6 @@ class VIEW3D_PT_bfa_motion_view_housekeeping(SidebarPanel, Panel):
         col = self.layout.column()
         col.prop(settings, "max_objects")
         col.prop(settings, "mesh_budget_mb")
-        col.prop(settings, "pick_radius")
         col.prop(settings, "status_text")
 
 
@@ -200,7 +204,7 @@ class VIEW3D_PT_bfa_motion_view_legacy(SidebarPanel, MotionPathButtonsPanel, Pan
     def draw(self, context):
         layout = self.layout
         ob = context.active_object
-        layout.operator("anim.bfa_motion_view_bake", icon='MOTIONPATHS_CALCULATE')
+        layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
         if ob is None:
             return
         if context.pose_object:
@@ -215,7 +219,7 @@ class VIEW3D_PT_bfa_motion_view_legacy(SidebarPanel, MotionPathButtonsPanel, Pan
 classes = (
     VIEW3D_PT_bfa_motion_view_popover,
     VIEW3D_PT_bfa_motion_view,
-    VIEW3D_PT_bfa_motion_view_housekeeping,
+    VIEW3D_PT_bfa_motion_view_performance,
     VIEW3D_PT_bfa_motion_view_legacy,
 )
 

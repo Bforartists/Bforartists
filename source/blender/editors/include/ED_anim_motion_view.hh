@@ -64,6 +64,7 @@
 
 namespace blender {
 
+struct Main;
 struct Scene;
 struct bContext;
 struct wmOperatorType;
@@ -138,7 +139,7 @@ struct Settings {
   int ghost_subdiv_cap = -1;
   /** Byte budget of the cached ghost meshes of one subject, 0: no limit. */
   int mesh_budget_mb = 256;
-  /** The "Motion cache: filling / ready" text under the subject. */
+  /** The "Motion cache: filling" text under the subject, shown while the cache fills. */
   bool status_text = true;
 
   /* Calm hover, times in seconds. All fades are zero with Reduce Motion. */
@@ -245,6 +246,10 @@ void settings_read(const Scene &scene, Settings &r_settings);
 /** Store one setting by its RNA identifier. False when there is no stored setting of that name. */
 bool setting_store(Scene &scene, StringRef name, float value);
 bool setting_store_color(Scene &scene, StringRef name, const float3 &value);
+/** Keep the settings of all scenes over an undo or redo: call before and after it. */
+void settings_undo_pre(Main &bmain);
+void settings_undo_post(Main &bmain);
+void settings_undo_clear();
 
 /* Runtime, anim_motion_view.cc. */
 
