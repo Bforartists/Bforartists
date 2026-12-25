@@ -42,6 +42,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 #include "BLI_map.hh"
 #include "BLI_math_vector.hh"
@@ -70,6 +71,12 @@ constexpr float LEAF_REACH = 0.5f;
  * surface (within #SUPPORT_NEAR x their radius), else no symmetric centre line. */
 constexpr float SUPPORT_MIN = 0.85f;
 constexpr float SUPPORT_NEAR = 0.35f;
+/** BFA - review 20 (#7373): a node is matched by the other half when a node lies within this x its
+ * inside radius of its mirror place (a limb that is only on one side is many radii away). */
+constexpr float PREFER_NEAR = 2.0f;
+/** ... or within this x the plane tolerance (the two halves of the centre line are not exact
+ * mirrors near the body, and finger tips end in thin, uneven points). */
+constexpr float PREFER_TOL = 8.0f;
 /** A centre line with more nodes than this is not joined node by node (quadratic search). */
 constexpr int JOIN_NODES_MAX = 4000;
 /** |normal z| above this: the plane is not vertical and not used. */
@@ -581,6 +588,7 @@ static bool mirror_half(Graph &g,
                         Span<int> side,
                         const int H,
                         const int pieces_before,
+                        const bool no_loops,
                         Vector<int> &unsupported_mid,
                         SymmetryInfo &info)
 {
@@ -615,10 +623,79 @@ static bool mirror_half(Graph &g,
       mir_id[i] = new_id[i];
     }
   }
+  /* BFA - review 21 (#7373): a line made from large to small (`no_loops`) was joined to a tree,
+   * and its mirror image can close a loop. The second leg of a standing person often hangs on the
+   * first thigh, or the head on a shoulder: the legs were cut loose from the hips and named arms,
+   * their toes became hands, the rig was refused and lost an arm. Invariant: a limb of the kept
+   * half in `one_way` has exactly one way to the middle line. An edge to the dropped half is not
+   * needed for it, and of several edges to the middle line only the one to the thickest node
+   * stays, the other middle nodes are joined to it on the plane. When such a joint would leave the
+   * mesh, nothing changes for the whole limb. */
+  Vector<bool> one_way(n, false);
+  Vector<int2> cut, middle_links;
+  Vector<bool> seen(n, !no_loops);
+  for (const int s : kept) {
+    if (side[s] != H || seen[s]) {
+      continue;
+    }
+    Vector<int2> touches;
+    Vector<int> limb = {s};
+    seen[s] = true;
+    for (int read = 0; read < limb.size(); read++) {
+      const int a = limb[read];
+      for (const int b : g.adj[a]) {
+        if (side[b] == 0) {
+          touches.append(int2(a, b));
+        }
+        else if (side[b] == H && !seen[b]) {
+          seen[b] = true;
+          limb.append(b);
+        }
+      }
+    }
+    if (touches.is_empty()) {
+      continue;
+    }
+    /* The thickest middle node first, then always the one nearest to those (chest, neck, head). */
+    std::iter_swap(
+        touches.begin(),
+        std::max_element(touches.begin(), touches.end(), [&](const int2 &a, const int2 &b) {
+          return g.Rin[a.y] < g.Rin[b.y];
+        }));
+    Vector<int2> joints;
+    bool inside = true;
+    for (int done = 1; done < touches.size() && inside; done++) {
+      float best = std::numeric_limits<float>::max();
+      int2 joint(0, done);
+      for (const int from : IndexRange(done)) {
+        for (const int to : touches.index_range().drop_front(done)) {
+          const float d = math::distance(P[new_id[touches[from].y]], P[new_id[touches[to].y]]);
+          if (d < best) {
+            best = d;
+            joint = int2(from, to);
+          }
+        }
+      }
+      joints.append(int2(touches[joint.x].y, touches[joint.y].y));
+      std::swap(touches[done], touches[joint.y]);
+      inside = segment_inside_share(
+                   mesh, bvh, P[new_id[joints.last().x]], P[new_id[joints.last().y]]) >=
+               LEAF_INSIDE;
+    }
+    if (!inside) {
+      continue;
+    }
+    for (const int i : limb) {
+      one_way[i] = true;
+    }
+    cut.extend(touches.as_span().drop_front(1));
+    middle_links.extend(joints);
+  }
   /* BFA - a crossbar: an edge from the kept half to the dropped half (a chair's back bar, an axle,
    * the rim of a wheel) would be cut and its mirror image would leave the two halves apart (the
    * centre line "falls apart"). It becomes a node ON the plane where the edge crosses it, joined
-   * to the kept end and to its mirror image: the bar stays, now symmetric. */
+   * to the kept end and to its mirror image: the bar stays, now symmetric.
+   * BFA - review 21 (#7373): not for a limb in `one_way`. */
   struct Bar {
     int node;  /* Kept end (index in the new graph). */
     int plane; /* The new plane node. */
@@ -626,7 +703,7 @@ static bool mirror_half(Graph &g,
   Vector<Bar> bars;
   for (const int a : live) {
     for (const int b : g.adj[a]) {
-      if (side[a] == H && side[b] == -H) {
+      if (side[a] == H && side[b] == -H && !one_way[a]) {
         const float dx = g.P[b].x - g.P[a].x;
         const float t = std::min(std::max(dx != 0.0f ? (x0 - g.P[a].x) / dx : 0.5f, 0.0f), 1.0f);
         P.append(float3(
@@ -644,12 +721,17 @@ static bool mirror_half(Graph &g,
   };
   for (const int a : kept) {
     for (const int b : g.adj[a]) {
-      if (new_id[b] >= 0 && a < b) {
+      if (new_id[b] >= 0 && a < b && !cut.contains(int2(a, b)) && !cut.contains(int2(b, a))) {
         link(new_id[a], new_id[b]);
         if (mir_id[a] != new_id[a] || mir_id[b] != new_id[b]) {
           link(mir_id[a], mir_id[b]);
         }
       }
+    }
+  }
+  for (const int2 &e : middle_links) {
+    if (e.x != e.y) {
+      link(new_id[e.x], new_id[e.y]);
     }
   }
   for (const Bar &bar : bars) {
@@ -803,7 +885,10 @@ bool symmetrize_graph(Graph &g,
                       const SurfaceBVH &bvh,
                       const float x0,
                       const float tol,
-                      SymmetryInfo &info)
+                      SymmetryInfo &info,
+                      const int prefer_half,
+                      const bool leg_pairs,
+                      const bool no_loops)
 {
   const int n = g.size();
   Vector<int> live;
@@ -843,6 +928,19 @@ bool symmetrize_graph(Graph &g,
       prev = cur;
       cur = next;
       path.append(cur);
+    }
+    /* BFA - review 21 (#7373): thin legs close together under a big round body are near the plane
+     * too, both were put on it. A tip with its mirror image on the other side is one of a pair.
+     * Only for a Blob with added legs (`leg_pairs`), the other shapes keep their middle line. */
+    const float3 image(2.0f * x0 - g.P[e].x, g.P[e].y, g.P[e].z);
+    if (leg_pairs && std::any_of(live.begin(),
+                                 live.end(),
+                                 [&](const int i) {
+                                   return g.adj[i].size() == 1 && sd[i] * sd[e] < 0.0f &&
+                                          math::distance(g.P[i], image) <= tol;
+                                 }))
+    {
+      continue;
     }
     if (junc >= 0 && std::abs(sd[e]) <= LEAF_REACH * g.Rin[junc] &&
         segment_inside(mesh, bvh, g.P[e], x0) >= LEAF_INSIDE)
@@ -956,10 +1054,26 @@ bool symmetrize_graph(Graph &g,
       }
     }
   }
-  const int H_first = vol[0] / double(std::max(cnt[0], 1)) >=
+  /* BFA - review 20 (#7373): `prefer_half` (+1 or -1, 0 = none) is the half that holds the line of
+   * a Blob limb whose twin has none. It overrides the volume rule only when nothing is lost by it:
+   * every node of the other half has a node of this half, or of the middle, near its mirror place.
+   * A front leg that only the other half has keeps the volume rule. */
+  bool keeps_all = prefer_half != 0;
+  for (const int j : live) {
+    if (!keeps_all || side[j] != -prefer_half) {
+      continue;
+    }
+    const float3 image(2.0f * x0 - g.P[j].x, g.P[j].y, g.P[j].z);
+    keeps_all = std::any_of(live.begin(), live.end(), [&](const int i) {
+      return side[i] != -prefer_half &&
+             math::distance(g.P[i], image) <= std::max(PREFER_TOL * tol, PREFER_NEAR * g.Rin[j]);
+    });
+  }
+  const int H_first = keeps_all ? prefer_half :
+                      vol[0] / double(std::max(cnt[0], 1)) >=
                               vol[1] / double(std::max(cnt[1], 1)) ?
-                          1 :
-                          -1;
+                                  1 :
+                                  -1;
   /* BFA - the better half is tried first; when the mirror of it does not hold (the half support
    * test or a centre line that falls apart) the other half is tried before the shape is given up:
    * hand-modelled meshes are often clean on one side only, and the volume rule can pick the wrong
@@ -974,7 +1088,9 @@ bool symmetrize_graph(Graph &g,
     for (const int H : {H_first, -H_first}) {
       SymmetryInfo attempt;
       Vector<int> unsupported;
-      if (mirror_half(g, mesh, bvh, x0, live, sd, side, H, pieces_before, unsupported, attempt)) {
+      if (mirror_half(
+              g, mesh, bvh, x0, live, sd, side, H, pieces_before, no_loops, unsupported, attempt))
+      {
         return true;
       }
       if (H == H_first && round == 0) {

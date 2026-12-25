@@ -90,6 +90,10 @@ struct RigOptions {
    * larger part they sit on when separate pieces are looked for (see #detect_assembly).
    */
   bool group_small_parts = false;
+  /** BFA - Auto picks Blocks (#7373): with Shape Auto, try Blocks first (see
+   * #try_blocks_for_auto). Off when that rig was rejected after all and the run is repeated
+   * without it. */
+  bool auto_blocks = true;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
 };
@@ -122,6 +126,12 @@ struct AnalysisInput {
    * are hidden in a shoe.
    */
   TriMeshRef left_out;
+  /**
+   * BFA - face extras (#7373): the triangles of the other selected meshes, empty below Detail
+   * High. No bone of the body comes from them; eyes that are objects of their own are looked for
+   * here.
+   */
+  TriMeshRef others;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).
@@ -202,6 +212,22 @@ struct RecognizedHand {
   int piece = 0;
 };
 
+/**
+ * BFA - face extras (#7373): the bone of a nose, brow or eye and where it has its weight, see
+ * from_mesh_face.cc.
+ */
+struct FaceFeature {
+  /** The full bone name. */
+  std::string name;
+  float3 head = float3(0.0f), tail = float3(0.0f);
+  /** A share of the head weight: full up to `inner` from the segment `from` - `to`, none beyond
+   * `outer`, at most `strength` (0: none). */
+  float3 from = float3(0.0f), to = float3(0.0f);
+  float inner = 0.0f, outer = 0.0f, strength = 0.0f;
+  /** An eyeball: shells wholly within this radius about `from` follow the bone alone (0: none). */
+  float eyeball = 0.0f;
+};
+
 /** BFA - heads (#7373): a head that was recognized, see from_mesh_head.cc. */
 struct RecognizedHead {
   /** The bones are called `<prefix>head`, `<prefix>jaw`, `<prefix>ear.L`. What the summary says is
@@ -216,6 +242,8 @@ struct RecognizedHead {
   float3 mouth_hinge = float3(0.0f), mouth_corner = float3(0.0f), mouth_above = float3(0.0f);
   /** An open mouth: bone heat already keeps the two jaws apart. */
   bool open_mouth = false;
+  /** BFA - face extras (#7373): the nose, brow and eye bones of this head (Detail High). */
+  Vector<FaceFeature> face;
 };
 
 /**
@@ -256,6 +284,15 @@ struct RigResult {
   int chains = 0;
   /** Set when no method found a centre line and the next best rig was made. */
   FallbackKind fallback = FallbackKind::None;
+  /** BFA - Auto picks Blocks (#7373): Shape was Auto and the Blocks rig was taken (summary line).
+   */
+  bool blocks_by_auto = false;
+  /** BFA - Auto picks Blocks (#7373): the blocks are a figure beyond doubt, with a head and legs
+   * (#build_blocks_rig). */
+  bool clear_figure = false;
+  /** BFA - Auto picks Blocks (#7373): a figure made of blocks whose head is no part of the mesh.
+   * An object that sits on top of it is the head. */
+  bool head_apart = false;
   /** BFA - why Blocks was not used (with #FallbackKind::NoBlocks). */
   BlocksRefusal blocks_refusal = BlocksRefusal::None;
   /** False when the progress callback stopped the run. */
@@ -297,6 +334,13 @@ RigResult build_blocks_rig(const AnalysisInput &input,
  * Does not touch the scene.
  */
 RigResult analyse_rig(const AnalysisInput &input, const RigOptions &options, ProgressFn progress);
+
+/**
+ * BFA - face extras (#7373, from_mesh_face.cc): at Detail High, add `nose`, `brow.L/R` and
+ * `eye.L/R` to the recognized human heads of a finished rig, only those that are found in the
+ * mesh and only as far as Max Bones allows. Appends bones and nothing else.
+ */
+void add_face_bones(RigResult &R, const AnalysisInput &input, const RigOptions &options);
 
 /** \} */
 
@@ -431,13 +475,18 @@ SymmetryViolations symmetry_violations(const RigResult &rig, float size);
  * Make the centre line exactly symmetric about the plane `x = x0` (graph in the frame). Replaces
  * the graph in place and fills Graph::partner / primary / on_plane; returns false (graph
  * untouched) when the mesh does not support the mirrored half.
+ * BFA - #7373, for a Blob only: `prefer_half` is the half to keep (0 = by volume), `leg_pairs`
+ * keeps thin legs off the plane, `no_loops` keeps the tree a tree (one way per limb).
  */
 bool symmetrize_graph(Graph &g,
                       const TriMeshRef &mesh,
                       const SurfaceBVH &bvh,
                       float x0,
                       float tol,
-                      SymmetryInfo &info);
+                      SymmetryInfo &info,
+                      int prefer_half = 0,
+                      bool leg_pairs = false,
+                      bool no_loops = false);
 
 /** \} */
 
@@ -477,6 +526,9 @@ struct Tree {
   Vector<bool> stops;
   bool has_mirror = false;
   float mirror = 0.0f;
+  /** BFA - review 21 (#7373): several pairs of limbs can hang on one node (the Blob rules for side
+   * limbs added some), a fork looks for the twin of a limb among all of them. */
+  bool leg_pairs = false;
   /** Set after #place_junctions: from here on the fold-back rule applies. */
   bool final = false;
 

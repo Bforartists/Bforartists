@@ -47,6 +47,12 @@ struct BlockCut {
 };
 
 /**
+ * BFA - Auto picks Blocks (#7373): the first, cheap test of #cut_into_blocks on its own, so that
+ * Shape Auto does not pay for the mirror plane search on a mesh that is refused anyway.
+ */
+bool looks_boxy(const TriMeshRef &mesh);
+
+/**
  * Cut the mesh into box-like parts: the voxel solid of every shell is split by the planes of its
  * inward creases, the smallest cut first. \a grid_x0 is the X of a voxel face (the mirror plane
  * of a symmetric shape, so both halves are cut alike). A mesh that is not made of boxes at all is

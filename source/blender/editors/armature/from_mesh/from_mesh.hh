@@ -759,6 +759,11 @@ struct BoneSpec {
    * every weight path.
    */
   bool no_deform = false;
+  /**
+   * BFA - face extras (#7373): a nose, brow or eye bone. It deforms, but takes no part in any
+   * weighting; it gets its weights last (see #apply_face_weights).
+   */
+  bool face = false;
 };
 
 struct BuildParams {

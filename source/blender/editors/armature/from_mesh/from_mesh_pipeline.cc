@@ -44,11 +44,13 @@
 #include <queue>
 #include <vector>
 
+#include "BLI_bounds_types.hh"
 #include "BLI_map.hh"
 #include "BLI_math_geom_c.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
 
+#include "from_mesh_blocks.hh"
 #include "from_mesh_intern.hh"
 #include "from_mesh_parts.hh"
 #include "from_mesh_rig.hh"
@@ -384,7 +386,14 @@ static bool blob_keeps_limbs(const CentreChoice &blob, const int ends_voxel)
     }
   }
   /* One point makes one bone, which has two ends. */
-  const int ends = blob.line.positions.size() == 1 ? 2 : count_ends_raw_joined(blob.line);
+  int ends = blob.line.positions.size() == 1 ? 2 : count_ends_raw_joined(blob.line);
+  /* BFA - review 20 (#7373): the ends the rules for side limbs added do not count. A fly got two
+   * pairs of legs from the ground up, was built from large to small and lost its third pair. */
+  for (const NamedValue &v : blob.line.info) {
+    if (std::string(v.name) == "added_ends") {
+      ends -= int(v.value);
+    }
+  }
   return ends >= ends_voxel;
 }
 
@@ -917,14 +926,9 @@ static RigResult analyse_once(const AnalysisInput &in,
     /* The organic-body guard (a game model of touching shells is a body) holds here too: a
      * low-poly character or animal with Weights Rigid keeps its limbs, knees and hands, a rig of
      * six to twenty pieces could not be posed. */
-    const bool rigid_parts = !found && opts.shape == Shape::Auto && opts.rigid_parts &&
-                             detect_assembly(mesh,
-                                             diag,
-                                             false,
-                                             as,
-                                             in.patches_merged,
-                                             true,
-                                             opts.group_small_parts);
+    const bool rigid_parts =
+        !found && opts.shape == Shape::Auto && opts.rigid_parts &&
+        detect_assembly(mesh, diag, false, as, in.patches_merged, true, opts.group_small_parts);
     if (found || rigid_parts) {
       R.pieces_for_rigid_weights = rigid_parts;
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
@@ -1099,6 +1103,8 @@ static RigResult analyse_once(const AnalysisInput &in,
   Vector<float3> pre_roots;
   float3 cursor = in.cursor;
   bool symmetric = false;
+  /* BFA - review 21 (#7373): the Blob rules for side limbs added legs or a body bone. */
+  bool leg_pairs = false;
   float x0 = 0.0f;
   if (opts.symmetry && plane.has_value()) {
     frame = Frame(plane->normal);
@@ -1122,7 +1128,25 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     const TriMeshRef mesh_f{Vf, mesh.tris};
     SymmetryInfo sinfo;
-    if (symmetrize_graph(gf, mesh_f, *bvh_f, plane->d, sym_tol, sinfo)) {
+    /* BFA - review 20 (#7373): of two twin limbs in Blob only one has a line, its half is the one
+     * to keep (see #symmetrize_graph). */
+    int prefer_half = 0;
+    for (const NamedValue &v : cc.line.info) {
+      if (std::string(v.name) == "twin_side") {
+        prefer_half = int(v.value);
+      }
+      leg_pairs |= std::string(v.name) == "added_ends";
+    }
+    if (symmetrize_graph(gf,
+                         mesh_f,
+                         *bvh_f,
+                         plane->d,
+                         sym_tol,
+                         sinfo,
+                         prefer_half,
+                         leg_pairs,
+                         cc.large_to_small))
+    {
       g = std::move(gf);
       inside_radii(g, *bvh_f);
       finish_radii(g);
@@ -1260,6 +1284,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     if (symmetric) {
       tree.has_mirror = true;
       tree.mirror = x0;
+      tree.leg_pairs = leg_pairs;
     }
     place_junctions(tree);
     ChainParams cp;
@@ -1328,7 +1353,13 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     name_chains(ch, prefix, has_roles);
     total_chains += ch.size();
-    const bool stub = tree.children[root].size() >= 2;
+    /* BFA - review 20 (#7373): with a body bone the limbs can join the main line beside the root
+     * (ears of a head), the root keeps its bone to the ground then. */
+    bool body_bone = false;
+    for (const NamedValue &v : cc.line.info) {
+      body_bone |= std::string(v.name) == "body_bone";
+    }
+    const bool stub = tree.children[root].size() >= (body_bone ? 1 : 2);
     PieceBones pb = make_bones(
         ch,
         stub,
@@ -1519,6 +1550,17 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
     h.mouth_hinge = frame.point_to_world(h.mouth_hinge);
     h.mouth_corner = frame.point_to_world(h.mouth_corner);
     h.mouth_above = frame.point_to_world(h.mouth_above);
+    /* BFA - face extras (#7373). */
+    for (FaceFeature &f : h.face) {
+      const float s = float(frame.scale);
+      f.head = frame.point_to_world(f.head);
+      f.tail = frame.point_to_world(f.tail);
+      f.from = frame.point_to_world(f.from);
+      f.to = frame.point_to_world(f.to);
+      f.inner *= s;
+      f.outer *= s;
+      f.eyeball *= s;
+    }
   }
   /* BFA - cleanup: the record of the small shells that follow the body. */
   for (SetAsideShell &shell : result.set_aside) {
@@ -2144,8 +2186,7 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
    * them, so a value left over from another run must not move the root bone. Blocks the same. */
   const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES" ||
                          R.method == "BLOCKS") &&
-                        !lone_hand &&
-                        first.head.z - lo.z > 2.0f * length;
+                        !lone_hand && first.head.z - lo.z > 2.0f * length;
   if (standing) {
     root.head = float3(first.head.x, first.head.y, lo.z);
     root.tail = root.head + float3(0.0f, 0.0f, length);
@@ -2171,6 +2212,104 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
   }
 }
 
+/**
+ * BFA - Auto Blocks (#7373): Blocks hands tiny blocks to the block that holds them. True when a
+ * mirrored pair of small separate shells that are the highest points of a symmetric figure (ears,
+ * horns) has no bone inside: two bones Separate Pieces would give it.
+ */
+static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
+{
+  if (rig.symmetry_status != SymmetryStatus::Symmetric) {
+    return false;
+  }
+  const Vector<int> shell_of = vertex_shells(mesh);
+  Map<int, Bounds<float3>> boxes;
+  Vector<int> order;
+  float bottom = mesh.positions[0].z, top = bottom;
+  for (const int3 &t : mesh.tris) {
+    for (const int k : IndexRange(3)) {
+      const float3 p = mesh.positions[t[k]];
+      bottom = std::min(bottom, p.z);
+      top = std::max(top, p.z);
+      boxes.add_or_modify(
+          shell_of[t.x],
+          [&](Bounds<float3> *box) {
+            *box = {p, p};
+            order.append(shell_of[t.x]);
+          },
+          [&](Bounds<float3> *box) { math::min_max(p, box->min, box->max); });
+    }
+  }
+  const float height = top - bottom;
+  const float3 normal = math::normalize(rig.plane_normal);
+  Vector<Bounds<float3>> tips;
+  for (const int shell : order) {
+    const Bounds<float3> box = boxes.lookup(shell);
+    const float size = math::reduce_max(box.max - box.min);
+    if (box.max.z >= top - 0.02f * height && size < 0.2f * height &&
+        std::abs(math::dot(normal, (0.5f * (box.min + box.max))) - rig.plane_d) > 0.5f * size)
+    {
+      tips.append(box);
+    }
+  }
+  auto has_bone = [&](const Bounds<float3> &box) {
+    return std::any_of(rig.bones.begin(), rig.bones.end(), [&](const BoneSpec &b) {
+      const float3 m = 0.5f * (b.head + b.tail);
+      return math::reduce_min(m - box.min) >= 0.0f && math::reduce_min(box.max - m) >= 0.0f;
+    });
+  };
+  for (const Bounds<float3> &left : tips) {
+    for (const Bounds<float3> &right : tips) {
+      const float3 c = 0.5f * (left.min + left.max);
+      const float3 mirrored = c - normal * (2.0f * (math::dot(normal, c) - rig.plane_d));
+      if (&left != &right &&
+          math::distance(mirrored, 0.5f * (right.min + right.max)) < 0.25f * height * 0.2f &&
+          !has_bone(left) && !has_bone(right))
+      {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * BFA - Auto picks Blocks (#7373): "if it fits, it fits". Shape Auto takes the Blocks rig only
+ * when the Blocks gate accepts the mesh AND the blocks are clearly a figure (a head, and legs with
+ * arms or a second pair of legs, see from_mesh_blocks_rig.cc): a house, a tank or a clock on two
+ * feet is made of blocks too and keeps the rig it had. Everything else is built as before and
+ * nothing is said, the user did not ask for Blocks. Returns false and leaves `R` alone when Blocks
+ * is not taken; true with `R` unfinished when the user stopped the run. Group Small Parts asks for
+ * separate pieces, no try then.
+ */
+static bool try_blocks_for_auto(const AnalysisInput &in,
+                                const RigOptions &opts,
+                                ProgressFn progress,
+                                RigResult &R)
+{
+  if (opts.shape != Shape::Auto || !opts.auto_blocks || opts.group_small_parts ||
+      in.mesh.positions.is_empty() || !looks_boxy(in.mesh))
+  {
+    return false;
+  }
+  /* The try only listens for Esc, the progress bar belongs to the run that makes the rig. */
+  auto esc_only = [&](const float /*f*/) { return !progress || progress(0.0f); };
+  RigResult blocks = build_blocks_rig(in, opts, esc_only);
+  if (blocks.finished && !blocks.clear_figure) {
+    return false;
+  }
+  /* Only Separate Pieces gives such a pair its own bones cleanly. A plain rig from centre lines is
+   * far worse than Blocks with the ears on the head, so ask which one the plain rig would be. */
+  if (blocks.finished && leaves_top_pair_bare(in.mesh, blocks) &&
+      analyse_rig_first(in, opts, progress).method == "PIECES")
+  {
+    return false;
+  }
+  R = std::move(blocks);
+  R.blocks_by_auto = true;
+  return true;
+}
+
 RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
 {
   /* BFA - Blocks (#7373) makes its own bones from the box-like parts of the mesh. A mesh that is
@@ -2182,11 +2321,16 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       const BlocksRefusal refusal = R.blocks_refusal;
       RigOptions automatic = opts;
       automatic.shape = Shape::Auto;
+      /* BFA - Blocks was just refused, Auto need not try it again. */
+      automatic.auto_blocks = false;
       R = analyse_rig(in, automatic, progress);
       R.fallback = FallbackKind::NoBlocks;
       R.blocks_refusal = refusal;
       return R;
     }
+    limit_bones(R, opts.max_bones);
+  }
+  else if (try_blocks_for_auto(in, opts, progress, R)) {
     limit_bones(R, opts.max_bones);
   }
   else {
@@ -2223,6 +2367,13 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       hi = math::max(hi, p);
     }
     const SymmetryViolations v = symmetry_violations(R, math::distance(lo, hi));
+    if (v.total() > 0 && R.blocks_by_auto) {
+      /* BFA - Auto picks Blocks (#7373): a Blocks rig that breaks a mirror rule does not fit,
+       * Auto builds what it built before. */
+      RigOptions without = opts;
+      without.auto_blocks = false;
+      return analyse_rig(in, without, progress);
+    }
     if (v.total() > 0) {
       RigOptions plain = opts;
       plain.symmetry = false;
@@ -2231,6 +2382,10 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       P.symmetry_refusal = SymmetryRefusal::HalfOutside;
       return P;
     }
+  }
+  if (R.finished && !R.bones.is_empty()) {
+    /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
+    add_face_bones(R, in, opts);
   }
   return R;
 }

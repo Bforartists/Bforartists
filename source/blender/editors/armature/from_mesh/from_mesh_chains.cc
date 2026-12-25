@@ -338,19 +338,36 @@ static float limb_share_threshold(const float detail)
                                    std::pow(1.0f - AUTO_PICK_DETAIL, DETAIL_POWER)));
 }
 
+/** BFA - review 21 (#7373): a ball of a Blob on the mirror plane with this share of the largest
+ * radius is a head, a smaller one is a bump. */
+constexpr float BLOB_HEAD = 0.5f;
+
 /** Leaf chains whose share of the piece is below theta (sqrt(volume share x length share)). */
-static void prune_small_limbs(Tree &T, const float theta, const int passes = 6)
+static void prune_small_limbs(Tree &T, const float theta, const bool blob, const int passes = 6)
 {
   if (theta <= 0.0f) {
     return;
   }
   const Graph &g = *T.g;
+  Vector<Chain> chains = extract_chains(T);
+  float widest = 0.0f;
+  for (const Chain &c : chains) {
+    for (const int i : c.nodes) {
+      widest = std::max(widest, g.Rin[i]);
+    }
+  }
   auto own = [&](const Chain &ch) {
     Vector<int> ns;
     for (int k = ch.parent >= 0 ? 1 : 0; k < ch.nodes.size(); k++) {
       ns.append(ch.nodes[k]);
     }
     double v = 0.0, L = 0.0;
+    if (blob && ns.size() == 1 && g.is_on_plane(ns[0]) && g.Rin[ns[0]] >= BLOB_HEAD * widest) {
+      /* BFA - review 21 (#7373): a round head is one ball in a Blob made from large to small. Its
+       * size was 0 here and Detail Low always cut it off, it counts with its own diameter. */
+      const double r = g.Rin[ns[0]];
+      return std::pair<double, double>(2.0 * r * r * r, 2.0 * r);
+    }
     if (ns.size() < 2) {
       return std::pair<double, double>(0.0, 0.0);
     }
@@ -362,7 +379,6 @@ static void prune_small_limbs(Tree &T, const float theta, const int passes = 6)
     }
     return std::pair<double, double>(v, L);
   };
-  Vector<Chain> chains = extract_chains(T);
   double tv = 0.0, tl = 0.0;
   for (const Chain &c : chains) {
     const auto [v, L] = own(c);
@@ -951,7 +967,7 @@ Vector<Chain> build_piece_chains(Tree &T, const ChainParams &params)
   if (params.min_len > 0.0f) {
     prune_short_chains(T, params.min_len);
   }
-  prune_small_limbs(T, limb_share_threshold(params.detail));
+  prune_small_limbs(T, limb_share_threshold(params.detail), params.blob);
   const Graph &g = *T.g;
   ChainParams prm = params;
   float scale = params.bone_scale;

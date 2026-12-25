@@ -300,6 +300,9 @@ if(WITH_BLENDER)
       area
       area_swap
       armature_data
+      # BFA - own icons for Armature from Mesh and from Selection (#7373).
+      armature_from_mesh
+      armature_from_selection
       arrow_leftright
       asset_manager
       assign

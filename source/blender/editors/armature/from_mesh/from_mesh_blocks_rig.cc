@@ -15,7 +15,8 @@
  * - On a symmetric shape the parts are paired by their mirrored box; bones are made for the middle
  *   and the left side and the right side is their mirror image.
  * - Side parts that reach the ground are legs, side parts of the head ears, the others arms. The
- *   heaviest middle branch is the spine line, its last part the head.
+ *   heaviest middle branch is the spine line, its first part past the arms or front legs that is
+ * no neck is the head (#Builder::find_line).
  * - A limb of one long block gets an elbow or knee.
  * - The gate at the end refuses shapes that are not made of blocks: the caller then makes the rig
  *   that Shape Auto makes.
@@ -80,6 +81,13 @@ constexpr float SEAM_FROM = 0.3f, SEAM_TO = 0.7f;
 /** The last part of the spine line under this share of the one before it is a neck (the one
  * before). */
 constexpr float NECK_SHARE = 0.5f;
+/** Own values: a block of the spine line this much longer than wide is a neck too (a horse), when
+ * the block on it has at least this share of its volume. */
+constexpr float NECK_LONG = 1.5f;
+constexpr float NECK_HOLDS = 0.3f;
+/** Own value: side parts of an upper block with less than this share of the volume of the arms
+ * below are ears or a tuft of hair, no arms. */
+constexpr float EARS_SHARE = 0.35f;
 /*
  * The next three are not from the study: its report names the snout taken for the head.
  * A smaller last part of the spine line that sticks out level from a part without limbs is a
@@ -106,6 +114,8 @@ constexpr float PROBE_STEP = 2.0f;
 constexpr float PLATE = 0.3f;
 constexpr float WHEEL_FLAT = 0.7f;
 constexpr float WHEEL_ROUND = 0.15f;
+/** A body this much longer than high lies, see #Builder::is_clear_figure. */
+constexpr float LYING = 1.5f;
 /* The gate: parts fill their boxes to FILL_FULL, or FILL_ROUNDED for a clear biped whose parts
  * are not sticks (median length below STICK widths). */
 constexpr float FILL_FULL = 0.85f;
@@ -118,7 +128,8 @@ constexpr float LOST = 0.05f;
 constexpr int MIN_PARTS = 3;
 constexpr int MIN_PARTS_ONE_SHELL = 5;
 
-enum class Line : int8_t { None, Spine, Neck, Head, Snout };
+/** `Top`: what sits on the head at the end of the spine line, a tuft, a crown, a bun of hair. */
+enum class Line : int8_t { None, Spine, Neck, Head, Top, Snout };
 
 struct Contact {
   Vector<float3> points;
@@ -176,6 +187,8 @@ class Builder {
   Vector<int> spine_line;
   int root = -1;
   int leg_pairs = 0;
+  /** Not a head but a belt at the end of the line: the figure ends at the neck (#find_line). */
+  bool head_apart = false;
   Vector<int> order;
 
   Builder(const BlockCut &cut, const Span<float3> V) : cut(cut), V(V), h(float(cut.grid.h))
@@ -746,6 +759,27 @@ class Builder {
     return false;
   }
 
+  /** A side part that does not reach the ground hangs on the part. */
+  bool has_arms(const int i) const
+  {
+    for (const int j : children(i)) {
+      if (!centre[j] && !folded[j] && !ground(j)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** The volume of the side parts that do not reach the ground, with all that hangs on them. */
+  float arms_volume(const int i) const
+  {
+    float sum = 0.0f;
+    for (const int j : children(i)) {
+      sum += centre[j] || folded[j] || ground(j) ? 0.0f : heavy(j);
+    }
+    return sum;
+  }
+
   /** The direction from the contact with the parent into the part. */
   float3 away_from_parent(const int i) const
   {
@@ -832,9 +866,50 @@ class Builder {
       line[last] = Line::Snout;
       head_at--;
     }
+    /* BFA - Auto picks Blocks (#7373): the head is the first block past the one with the arms or
+     * front legs that is no neck. The end of the line may be a tuft, a crown or a bun of hair: the
+     * bone called head turned that alone and the face stayed. Ears and locks of hair do not make
+     * a block a body: they are small next to the arms below. Without arms and front legs nothing
+     * tells a belly from a head, then it is the end of the line. */
+    int body_end = -1;
+    float most_arms = arms_volume(root);
+    for (const int k : IndexRange(std::max(head_at + 1, 0))) {
+      const int i = spine_line[k];
+      const float arms = arms_volume(i);
+      const bool has_limbs = carries_limbs(i) || (leg_pairs < 2 && arms > 0.0f);
+      body_end = has_limbs && arms >= EARS_SHARE * most_arms ? k : body_end;
+      most_arms = std::max(most_arms, arms);
+    }
+    if (leg_pairs >= 2 || body_end >= 0 || has_arms(root)) {
+      for (int k = body_end + 1; k < head_at; k++) {
+        const int i = spine_line[k], next = spine_line[k + 1];
+        const float share = vol(next) / vol(i);
+        const bool neck = share > 1.0f / NECK_SHARE ||
+                          (box(i).extent[0] > NECK_LONG * box(i).extent[1] && share > NECK_HOLDS);
+        if (neck) {
+          continue;
+        }
+        for (int above = k + 1; above <= head_at; above++) {
+          line[spine_line[above]] = Line::Top;
+        }
+        head_at = k;
+        break;
+      }
+    }
+    /* A belt or a skirt on a body without a head (the head is an object of its own) is no head. */
+    if (head_at >= 0 && leg_pairs == 1 && box(spine_line[head_at]).centre.z <= box(root).centre.z)
+    {
+      for (const int i : spine_line) {
+        line[i] = Line::None;
+      }
+      head_apart = true;
+      head_at = -1;
+    }
     if (head_at >= 0) {
       line[spine_line[head_at]] = Line::Head;
-      if (head_at >= 1 && vol(spine_line[head_at - 1]) < NECK_SHARE * vol(spine_line[head_at])) {
+      if (head_at >= 1 && vol(spine_line[head_at - 1]) < NECK_SHARE * vol(spine_line[head_at]) &&
+          !has_arms(spine_line[head_at - 1]))
+      {
         line[spine_line[head_at - 1]] = Line::Neck;
       }
     }
@@ -856,6 +931,15 @@ class Builder {
         fold_tree(i);
       }
     }
+  }
+
+  /** The part belongs to the head, or hangs on a middle part that does. */
+  bool on_head(int i) const
+  {
+    while (i >= 0 && line[i] == Line::None) {
+      i = parent[i];
+    }
+    return i >= 0 && (line[i] == Line::Head || line[i] == Line::Top || line[i] == Line::Snout);
   }
 
   /** The box of a part is a plate: the back of a chair, a shelf. */
@@ -915,6 +999,47 @@ class Builder {
     }
     /* An animal has its head before its front legs; the cabin of a car sits between the wheels. */
     return leg_pairs >= 2 && (box(head).centre.y < legs_from || box(head).centre.y > legs_to);
+  }
+
+  /**
+   * BFA - Auto picks Blocks (#7373): stricter than #is_figure, for Shape Auto, where nobody said
+   * that the mesh is a figure. A gate, a clock on two feet, a tank and a grave cross pass that
+   * test. Here a head has to be there (or a body with a belt, whose head is an object of its own),
+   * and with one pair of legs also arms on the body below it; without legs it is no figure.
+   */
+  bool is_clear_figure() const
+  {
+    if (!is_figure() || leg_pairs == 0) {
+      return false;
+    }
+    int head = -1;
+    for (const int i : spine_line) {
+      head = !folded[i] && line[i] == Line::Head ? i : head;
+    }
+    if (head >= 0 ? is_plate(head) : !head_apart) {
+      return false;
+    }
+    if (leg_pairs >= 2) {
+      return true; /* #is_figure looked at the place of the head. */
+    }
+    /* A lying body with wings out to the sides is an airplane on its landing gear. */
+    const float3 x(1, 0, 0), y(0, 1, 0), z(0, 0, 1);
+    bool arms = false;
+    for (const int i : order) {
+      if (i == root || folded[i] || centre[i] || ground(i)) {
+        continue;
+      }
+      const int P = parent[i];
+      if (!centre[P] || (P != root && line[P] != Line::Spine)) {
+        continue;
+      }
+      const bool lying = extent_along(P, y) > LYING * extent_along(P, z);
+      if (lying && extent_along(i, x) > std::max(extent_along(i, y), extent_along(i, z))) {
+        return false;
+      }
+      arms = true;
+    }
+    return arms;
   }
 
   /* -------------------------------------------------------------------- */
@@ -1077,7 +1202,7 @@ class Builder {
     const bool high = detail >= HAND_DEPTH_HIGH_FROM;
     const bool figure = is_figure();
     const bool biped = figure && leg_pairs == 1;
-    int spine_count = 0, snout_count = 0, tail_branches = 0;
+    int spine_count = 0, snout_count = 0, head_parts = 0, tail_branches = 0;
     Vector<int> tail_branch(n, -1), tail_count;
     int snouts = 0;
     for (const int i : spine_line) {
@@ -1093,7 +1218,9 @@ class Builder {
         float3 a;
         const int main = spine_line.is_empty() ? -1 : spine_line[0];
         if (main >= 0 && !folded[main]) {
-          const float3 away = contact(i, main)->centre() - box(i).centre;
+          /* A body whose head is an object of its own points up at it, not down at the belt. */
+          const float3 away = head_apart ? float3(0.0f, 0.0f, 1.0f) :
+                                           contact(i, main)->centre() - box(i).centre;
           const float3 axis = box(i).axis[axis_along(i, away)];
           a = axis * (math::dot(axis, away) >= 0.0f ? 1.0f : -1.0f);
         }
@@ -1189,11 +1316,20 @@ class Builder {
           case Line::Head:
             d.base = "head";
             break;
+          case Line::Top:
+            d.base = "part";
+            d.segment = ++head_parts;
+            break;
           case Line::Snout:
             d.base = "snout";
             d.segment = snouts > 1 ? ++snout_count : 0;
             break;
           case Line::None:
+            if (figure && on_head(P)) {
+              d.base = "part"; /* A face plate, a brim. */
+              d.segment = ++head_parts;
+              break;
+            }
             d.base = figure ? "tail" : "part";
             if (tail_branch[P] >= 0) {
               tail_branch[i] = tail_branch[P];
@@ -1219,7 +1355,7 @@ class Builder {
         z = parent[z];
       }
       /* An ear stays up at the head: a thin arm that touches the head block hangs far below it. */
-      if (figure && centre[z] && (line[z] == Line::Head || line[z] == Line::Snout) &&
+      if (figure && centre[z] && on_head(z) &&
           box(i).centre.z > box(z).centre.z - 0.5f * extent_along(z, float3(0, 0, 1)))
       {
         base = "ear";
@@ -1377,6 +1513,50 @@ float segment_distance(const float3 &p, const float3 &a, const float3 &b)
   const float t = std::clamp(
       math::dot(p - a, ab) / std::max(math::length_squared(ab), 1e-20f), 0.0f, 1.0f);
   return math::distance(p, a + ab * t);
+}
+
+/** A bone at the end of a chain that got no vertices (its block lies inside another one) would do
+ * nothing: it goes, on both sides or not at all. */
+void drop_idle_ends(Vector<BoneSpec> &bones, MutableSpan<int> vertex_bone)
+{
+  while (true) {
+    Set<std::string> needed;
+    for (const int b : vertex_bone) {
+      if (b >= 0) {
+        needed.add(bones[b].name);
+      }
+    }
+    for (const BoneSpec &b : bones) {
+      if (b.parent >= 0) {
+        needed.add(bones[b.parent].name);
+      }
+    }
+    auto idle = [&](const BoneSpec &b) {
+      std::string twin = b.name;
+      if (b.group == BoneGroup::Left || b.group == BoneGroup::Right) {
+        twin.back() = b.group == BoneGroup::Left ? 'R' : 'L';
+      }
+      return !needed.contains(b.name) && !needed.contains(twin);
+    };
+    Vector<int> place(bones.size(), -1);
+    Vector<BoneSpec> kept;
+    for (const int i : bones.index_range()) {
+      if (!idle(bones[i])) {
+        place[i] = kept.size();
+        kept.append(bones[i]);
+      }
+    }
+    if (kept.size() == bones.size() || kept.is_empty()) {
+      return;
+    }
+    for (BoneSpec &b : kept) {
+      b.parent = b.parent >= 0 ? place[b.parent] : -1;
+    }
+    for (int &b : vertex_bone) {
+      b = b >= 0 ? place[b] : -1;
+    }
+    bones = std::move(kept);
+  }
 }
 
 /**
@@ -1678,7 +1858,8 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
       head |= d.base == "head";
     }
     const float least = stick[stick.size() / 2] < STICK ? FILL_ROUNDED : FILL_STICKS;
-    if (!(cut.fill >= least && rig.sym && rig.leg_pairs == 1 && arms && head)) {
+    if (!(cut.fill >= least && rig.sym && rig.leg_pairs == 1 && arms && (head || rig.head_apart)))
+    {
       return refuse(BlocksRefusal::TooRound);
     }
   }
@@ -1822,12 +2003,15 @@ RigResult build_blocks_rig(const AnalysisInput &in, const RigOptions &opts, Prog
     }
   }
   R.vertex_bone = vertex_bones(turned, rig, bones_of, depth, bones);
+  drop_idle_ends(bones, R.vertex_bone);
 
   for (BoneSpec &b : bones) {
     b.head = frame.to_world(b.head);
     b.tail = frame.to_world(b.tail);
   }
   R.bones = std::move(bones);
+  R.clear_figure = rig.is_clear_figure();
+  R.head_apart = rig.head_apart;
   R.chains = rig.chains.size();
   R.symmetric = rig.sym;
   if (!opts.symmetry) {

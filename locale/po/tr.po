@@ -137967,8 +137967,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "Kemikleri örgünün önüne çizer"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "Örgüye bakar ve seçer: ayrı katı parçalar, kumaş benzeri açık bir örgü, kalın bir küme veya uzuvlar"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "Örgüye bakar ve seçer: bloklu bir figür, ayrı katı parçalar, kumaş benzeri açık bir örgü, kalın bir küme veya uzuvlar"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -138161,8 +138161,8 @@ msgid "Recognize Parts"
 msgstr "Parçaları Tanı"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "Eller, ayaklar ve başlar gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak, ayak ve ayak parmakları, baş, çene ve kulaklar) oluşturur; diz ve dirsek eklem yerlerinde olur. Tanınmayanlar düz sonucu korur"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "Eller, ayaklar ve başlar gibi parçaları tanır ve basit bir şablondan (avuç, parmaklar ve başparmak, ayak ve ayak parmakları, baş, çene ve kulaklar) oluşturur; diz ve dirsek eklem yerlerinde olur. Detay Yüksek olduğunda başa burun, kaşlar ve gözler de eklenir. Tanınmayanlar düz sonucu korur"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -138812,6 +138812,26 @@ msgid "Recognized: animal head"
 msgstr "Tanındı: hayvan başı"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "Tanındı: yüz (burun, gözler, kaşlar)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "Tanındı: yüz (burun, gözler)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "Tanındı: yüz (gözler, kaşlar)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "Tanındı: yüz (gözler)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "Tanındı: yüz (burun)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "Bloklar"
 
@@ -138822,6 +138842,10 @@ msgstr "Bloklu ve voksel tarzı örgüler için: her biri tek kemikli, dirsekli 
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "Şekil: Bloklar"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "Şekil: Bloklar - örgü kutulardan oluşuyor"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

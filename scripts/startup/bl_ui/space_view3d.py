@@ -3643,9 +3643,11 @@ class VIEW3D_MT_armature_add(Menu):
         layout.separator()
         layout.operator_context = "INVOKE_REGION_WIN"
         # BFA - the menu is already called Armature, so the entry does not repeat the word.
-        layout.operator("object.armature_from_mesh", text="From Mesh", icon="ARMATURE_DATA")
+        # BFA - own icon, tells the two generators apart from the armature data icon (#7373).
+        layout.operator("object.armature_from_mesh", text="From Mesh", icon="ARMATURE_FROM_MESH")
         # BFA - Armature from Selection (#7381): one bone per selected object. The menu says Armature already.
-        layout.operator("object.armature_from_selection", text="From Selection", icon="ARMATURE_DATA")
+        # BFA - own icon (#7373).
+        layout.operator("object.armature_from_selection", text="From Selection", icon="ARMATURE_FROM_SELECTION")
 
 
 class VIEW3D_MT_light_add(Menu):
@@ -4867,7 +4869,8 @@ class VIEW3D_MT_object_parent(Menu):
         # BFA - Armature from Mesh (#7301): next to the parenting entries, the rig it makes is parented to the mesh
         layout.separator()
 
-        layout.operator("object.armature_from_mesh", icon="ARMATURE_DATA")
+        # BFA - own icon (#7373).
+        layout.operator("object.armature_from_mesh", icon="ARMATURE_FROM_MESH")
         layout.operator("object.armature_from_mesh_remove", icon="REMOVE")
 
 
@@ -6617,7 +6620,8 @@ class VIEW3D_MT_edit_mesh(Menu):
         # BFA - Armature from Mesh (#7301): runs on the whole mesh and ends in Object Mode with the new armature
         layout.separator()
 
-        layout.operator("object.armature_from_mesh", icon="ARMATURE_DATA")
+        # BFA - own icon (#7373).
+        layout.operator("object.armature_from_mesh", icon="ARMATURE_FROM_MESH")
 
 
 # bfa menu

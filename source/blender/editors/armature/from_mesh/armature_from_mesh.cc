@@ -49,6 +49,7 @@
 #include <array>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -117,10 +118,12 @@
 #include "../meshlaplacian.h"
 
 #include "from_mesh.hh"
+#include "from_mesh_face.hh"
 #include "from_mesh_follow.hh"
 #include "from_mesh_intern.hh"
 #include "from_mesh_jaw.hh"
 #include "from_mesh_parent.hh"
+#include "from_mesh_parts.hh"
 /* BFA - the shared Remove also takes away rigs of Armature from Selection (#7381). */
 #include "../from_selection/from_selection.hh"
 #include "from_mesh_rig.hh"
@@ -539,9 +542,9 @@ static Object *usable_old_parent(Scene *scene, const Object *ob, Object *parent)
  * and the values are re-derived from it (the old behavior). Returns false for a rig of an older
  * version that did not store the parent.
  *
- * BFA - "Selected Objects" (#7373): \a restoring holds the objects this Remove gives back. When the
- * old parent is one of them it is not where it was yet, so the stored values are not compared. A
- * prop hangs on a bone: it is compared with the bone at REST, a posed rig leaves nothing posed.
+ * BFA - "Selected Objects" (#7373): \a restoring holds the objects this Remove gives back. When
+ * the old parent is one of them it is not where it was yet, so the stored values are not compared.
+ * A prop hangs on a bone: it is compared with the bone at REST, a posed rig leaves nothing posed.
  */
 static bool restore_parent(Depsgraph *depsgraph,
                            Scene *scene,
@@ -1467,9 +1470,7 @@ static Vector<std::string> deform_bone_names(const Object &armature)
 static bool in_any_scene(const Main *bmain, const Object *ob)
 {
   for (Scene &scene : bmain->scenes) {
-    if (BKE_collection_has_object_recursive(scene.master_collection,
-                                            const_cast<Object *>(ob)))
-    {
+    if (BKE_collection_has_object_recursive(scene.master_collection, const_cast<Object *>(ob))) {
       return true;
     }
   }
@@ -1534,8 +1535,7 @@ static bool clean_mesh(Main *bmain,
   /* BFA - a prop has the marker but no modifier: its data was never written, also when it shares
    * the data of a mesh that was. */
   Mesh *mesh = ob->type == OB_MESH && ID_IS_EDITABLE(ob->data) &&
-                       (!modifier_name.empty() || !has_run_marker(*ob) ||
-                        rig_of(ob) != nullptr) ?
+                       (!modifier_name.empty() || !has_run_marker(*ob) || rig_of(ob) != nullptr) ?
                    id_cast<Mesh *>(ob->data) :
                    nullptr;
 
@@ -1839,8 +1839,7 @@ static Vector<Follower> read_followers(Main &bmain,
     follower.ob = ob;
     follower.old = read_parent(depsgraph, scene, ob);
     const Object *ob_eval = DEG_get_evaluated(depsgraph, ob);
-    ed::armature::from_selection::read_shape(
-        *ob_eval, follower.shape.points, follower.shape.tris);
+    ed::armature::from_selection::read_shape(*ob_eval, follower.shape.points, follower.shape.tris);
     if (math::determinant(float3x3(ob_eval->object_to_world())) < 0.0f) {
       for (int3 &tri : follower.shape.tris) {
         std::swap(tri.y, tri.z);
@@ -1880,7 +1879,9 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
   Map<StringRef, int> bone_of_name;
   for (const int i : bones.index_range()) {
     if (!bones[i].no_deform) {
-      bone_of_name.add(bones[i].name, i);
+      /* BFA - face extras (#7373): clothes and props take the face of the body as head, a hat or
+       * glasses do not move with a brow. */
+      bone_of_name.add(bones[i].name, bones[i].face ? bones[i].parent : i);
     }
   }
   Vector<int> bone_of_group;
@@ -1906,6 +1907,16 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
       unweighted.append(i);
       continue;
     }
+    /* BFA - face extras (#7373): head and face groups of one vertex are one head weight. */
+    for (int a = int(influences.size()) - 1; a > 0; a--) {
+      for (int b = 0; b < a; b++) {
+        if (influences[a].second == influences[b].second) {
+          influences[b].first += influences[a].first;
+          influences.remove(a);
+          break;
+        }
+      }
+    }
     std::sort(influences.begin(), influences.end());
     const int count = std::min<int>(influences.size(), MAX_INFLUENCES);
     float sum = 0.0f;
@@ -1929,11 +1940,8 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
       weights.weight[unweighted[k]][0] = 1.0f;
     }
   }
-  return std::make_unique<FollowBody>(positions,
-                                      tris,
-                                      std::move(weights),
-                                      bones,
-                                      object_rotation(matrix));
+  return std::make_unique<FollowBody>(
+      positions, tris, std::move(weights), bones, object_rotation(matrix));
 }
 
 /**
@@ -1967,6 +1975,37 @@ static const char *reason_to_leave(const FollowBody &body,
                  RPT_("Not bound: %s - much larger than the active mesh, choose Props to bind it");
   }
   return nullptr;
+}
+
+/**
+ * BFA - Auto picks Blocks (#7373): the bone that carries an object on top of a body of blocks
+ * without a head: that object is the head. By the skin under it it would hang on one of the arms,
+ * or its lower half would bend with both. -1 when it is something else.
+ */
+static int bone_under_head(const RigResult &rig, const Object &body, const Object &ob)
+{
+  if (!rig.head_apart || ob.type != OB_MESH) {
+    return -1;
+  }
+  int top = -1;
+  for (const int i : rig.bones.index_range()) {
+    const BoneSpec &b = rig.bones[i];
+    if (!b.no_deform && b.group == BoneGroup::Center && StringRef(b.name).startswith("spine") &&
+        (top < 0 || b.tail.z > rig.bones[top].tail.z))
+    {
+      top = i;
+    }
+  }
+  const std::optional<Bounds<float3>> below = bounds::min_max(world_vertices(body).as_span());
+  const std::optional<Bounds<float3>> above = bounds::min_max(world_vertices(ob).as_span());
+  if (top < 0 || !below || !above) {
+    return -1;
+  }
+  const float height = below->max.z - below->min.z;
+  const float3 off = math::midpoint(above->min, above->max) - rig.bones[top].tail;
+  const bool on_top = above->min.z > below->max.z - 0.15f * height &&
+                      math::length(float2(off.x, off.y)) < 0.15f * height;
+  return on_top ? top : -1;
 }
 
 /** Clothes or prop: what "Selected Objects" asks for, and whether the object can take weights. */
@@ -2110,7 +2149,6 @@ static bool check_modifiers(const Object &ob,
   return after_mirror;
 }
 
-
 /** Selected editable mesh objects (a linked library object is not editable). */
 static Vector<Object *> selected_editable_meshes(bContext *C)
 {
@@ -2173,8 +2211,8 @@ static Collection *collection_for_rig(Main *bmain,
  * differently.
  *
  * Two bones with one name (the palms of both hands without Symmetry) get different ones here too,
- * the way the armature would number them: it renamed the second one by itself, its vertex group was
- * then not known to be the tool's, and Remove left it on the mesh.
+ * the way the armature would number them: it renamed the second one by itself, its vertex group
+ * was then not known to be the tool's, and Remove left it on the mesh.
  */
 static void make_bone_names_fit(MutableSpan<BoneSpec> bones)
 {
@@ -2415,6 +2453,19 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
       BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head"));
     }
     out.append(line);
+    /* BFA - face extras (#7373): what was added to the face, from the bones the rig really has.
+     * Brows only come with eyes. */
+    const bool nose = has("nose"), eyes = has("eye.L"), brows = has("brow.L");
+    if (nose && eyes) {
+      out.append(brows ? RPT_("Recognized: face (nose, eyes, brows)") :
+                         RPT_("Recognized: face (nose, eyes)"));
+    }
+    else if (eyes) {
+      out.append(brows ? RPT_("Recognized: face (eyes, brows)") : RPT_("Recognized: face (eyes)"));
+    }
+    else if (nose) {
+      out.append(RPT_("Recognized: face (nose)"));
+    }
   }
   return out;
 }
@@ -2455,9 +2506,9 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
     out.append(RPT_("Shape: Blocks - some changed options do not apply"));
   }
   else if (rig.method == "PIECES" &&
-      (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
-       option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
-       option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
+           (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
+            option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
+            option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
   {
     out.append(RPT_("Shape: Separate Pieces - some changed options do not apply"));
   }
@@ -2598,7 +2649,9 @@ static std::string summary_method_text(const RigResult &rig)
     return RPT_("Shape: Blob");
   }
   if (rig.method == "BLOCKS") {
-    return RPT_("Shape: Blocks");
+    /* BFA - Auto picks Blocks (#7373): say why, the user chose Auto. */
+    return rig.blocks_by_auto ? RPT_("Shape: Blocks - the mesh is made of boxes") :
+                                RPT_("Shape: Blocks");
   }
   return RPT_("Shape: Limbs and Sheets");
 }
@@ -2988,6 +3041,29 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                      std::isfinite(cursor_world.z);
   input.cursor = input.has_cursor ? gathered.frame.point_to_frame(cursor_world) : float3(0.0f);
 
+  /* BFA - face extras (#7373): eyes are often objects of their own among the selected ones. Only
+   * Detail High looks for them. */
+  Vector<float3> other_positions;
+  Vector<int3> other_tris;
+  if (options.detail >= HAND_DEPTH_HIGH_FROM && options.recognize_parts) {
+    for (Object *ob : others) {
+      if (ob->type != OB_MESH || find_invalid_input(*depsgraph, {ob}) != nullptr) {
+        continue;
+      }
+      const Mesh &mesh = *id_cast<const Mesh *>(ob->data);
+      const int first = int(other_positions.size());
+      for (const float3 &p : world_vertices(*ob)) {
+        other_positions.append(gathered.frame.point_to_frame(p));
+      }
+      const Span<int> corner_verts = mesh.corner_verts();
+      for (const int3 &tri : mesh.corner_tris()) {
+        other_tris.append(int3(corner_verts[tri.x], corner_verts[tri.y], corner_verts[tri.z]) +
+                          int3(first));
+      }
+    }
+  }
+  input.others = {other_positions, other_tris};
+
   /* Esc: the analysis runs inside this callback and never returns to the main loop, so the
    * window system's events are read from the progress callback (at most every EscPoll interval).
    * Nothing is changed in the scene before the analysis has finished, so stopping here leaves no
@@ -3061,7 +3137,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     capsules.clear();
     deform_ids.clear();
     for (const int i : rig.bones.index_range()) {
-      if (!rig.bones[i].no_deform) {
+      /* BFA - face extras (#7373): weighted last, by #apply_face_weights. */
+      if (!rig.bones[i].no_deform && !rig.bones[i].face) {
         capsules.append(all_capsules[i]);
         deform_ids.append(i);
       }
@@ -3108,6 +3185,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     for (const int4 &b : rigid_of_body.bone) {
       if (b[0] >= 0) {
         used[b[0]] = true;
+      }
+    }
+    /* BFA - face extras (#7373): an eye bone whose eyeball is there holds it. The nose, brows and
+     * eyes without a ball move nothing with Rigid weights and are dissolved. */
+    for (const RecognizedHead &head : rig.heads) {
+      for (const FaceFeature &feature : head.face) {
+        for (const int i : rig.bones.index_range()) {
+          used[i] = used[i] || (feature.eyeball > 0.0f && rig.bones[i].name == feature.name);
+        }
       }
     }
     const Vector<int> remap = dissolve_unused_bones(rig.bones, used);
@@ -3283,6 +3369,21 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   BKE_collection_object_move(
       bmain, scene, collection_for_rig(bmain, scene, view_layer, body), nullptr, armature);
+
+  /* BFA - face extras (#7373): the bone heat must not see the face bones, the weights of all other
+   * bones are the ones of a rig without them. Blender's bone heat reads the flag of the armature.
+   */
+  auto set_face_deform = [&](const bool deform) {
+    bArmature &arm = *id_cast<bArmature *>(armature->data);
+    for (const BoneSpec &b : rig.bones) {
+      Bone *bone = b.face ? BKE_armature_find_bone_name(&arm, b.name.c_str()) : nullptr;
+      if (bone != nullptr) {
+        SET_FLAG_FROM_TEST(bone->flag, !deform, BONE_NO_DEFORM);
+        DEG_id_tag_update(&arm.id, ID_RECALC_SYNC_TO_EVAL);
+      }
+    }
+  };
+  set_face_deform(false);
 
   /* Weights. The depsgraph is evaluated once here: the rig's matrix must be in the object before
    * the weights read it (see #parent_without_evaluation). */
@@ -3508,9 +3609,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                       group_order);
       }
       else {
-        /* BFA - heads round 2 (#7373): a jaw that is split off below gets no weights here. It shares
-         * no joint with the head, so its region would end in a hard edge: a torn neck when the head
-         * turns. */
+        /* BFA - heads round 2 (#7373): a jaw that is split off below gets no weights here. It
+         * shares no joint with the head, so its region would end in a hard edge: a torn neck when
+         * the head turns. */
         const Set<int> split_jaws = rig.method != "PIECES" ? jaws_to_split(rig) : Set<int>();
         Vector<WeightBone> smooth_capsules;
         Vector<int> smooth_ids;
@@ -3535,11 +3636,18 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     if (weight_mode != WeightMode::Rigid && rig.method != "PIECES") {
       split_jaw_weights(*body, rig, weight_mode == WeightMode::Automatic && heat_done);
     }
+    /* BFA - face extras (#7373): after every other weight. Separate pieces and Blocks have no
+     * face bones. */
+    if (rig.method != "PIECES") {
+      apply_face_weights(
+          *body, rig, merged_vertex_shells(*body, 0), weight_mode != WeightMode::Rigid);
+    }
     remove_unused_bone_groups(*body, rig.bones, after_mirror);
     put_armature_modifier_first(op, body, armature, after_mirror);
     remember(body, true);
   };
   bind_body();
+  set_face_deform(true);
 
   /* BFA - "Selected Objects": decide about all of them first, then bind. */
   const FollowMode follow_mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
@@ -3571,9 +3679,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       /* Local Space of an object is relative to its parent object. A bone parent changes that, an
        * object parent (clothes) only when there was no parent before. */
       if ((!follower.clothes || follower.old.parent == nullptr) && local_space.contains(&ob)) {
-        warn_object(follow_lines,
-                    RPT_("Not bound: %s - a constraint or driver uses its Local Space"),
-                    ob);
+        warn_object(
+            follow_lines, RPT_("Not bound: %s - a constraint or driver uses its Local Space"), ob);
         continue;
       }
       if (follower.clothes) {
@@ -3585,9 +3692,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                    std::find(own.begin(), own.end(), std::string(dg.name)) == own.end();
         }
         if (clash && weight_mode != WeightMode::None) {
-          warn_object(follow_lines,
-                      RPT_("Not bound: %s - it has vertex groups named like the bones"),
-                      ob);
+          warn_object(
+              follow_lines, RPT_("Not bound: %s - it has vertex groups named like the bones"), ob);
           continue;
         }
       }
@@ -3600,13 +3706,29 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       animated += ed::armature::from_selection::is_animated(ob);
       write_parent_props(ob, follower.old);
       set_property(IDP_EnsureProperties(&ob.id), bke::idprop::create(PROP_FOLLOWS, &body->id));
+      /* BFA - face extras (#7373): eyeballs that are an object of their own follow their eye
+       * bones, whatever the object was taken for: one eye by a bone parent, two in one object by
+       * weights (not with Weights None or shared mesh data, then it stays on the head). */
+      std::string eye_bone;
+      const int eyes = ob.type == OB_MESH ? eyes_holding(rig, world_vertices(ob), eye_bone) : 0;
+      if (eyes == 1) {
+        follower.clothes = false;
+      }
+      else if (eyes > 1) {
+        const Mesh &eye_mesh = *id_cast<const Mesh *>(ob.data);
+        follower.clothes = weight_mode != WeightMode::None && ID_IS_EDITABLE(&eye_mesh.id) &&
+                           ID_REAL_USERS(&eye_mesh.id) == 1;
+      }
+      const int head_carrier = follow_mode == FollowMode::Clothes ?
+                                   -1 :
+                                   bone_under_head(rig, *body, ob);
+      follower.clothes = follower.clothes && head_carrier < 0;
       if (follower.clothes) {
         const bool weighted = weight_mode != WeightMode::None;
         const bool mirrored_weights = weighted && check_modifiers(ob, rig, modifier_notes);
         FollowShape original;
         original.points = Vector<float3>(world_vertices(ob).as_span());
-        parent_without_evaluation(
-            op, bmain, scene, &ob, armature, armature_world, follower.old);
+        parent_without_evaluation(op, bmain, scene, &ob, armature, armature_world, follower.old);
         if (weighted) {
           const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
           const bool mirrored = math::determinant(float3x3(ob.object_to_world())) < 0.0f;
@@ -3615,12 +3737,14 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
             const int a = corner_verts[tri.x], b = corner_verts[tri.y], c = corner_verts[tri.z];
             original.tris.append(mirrored ? int3(a, c, b) : int3(a, b, c));
           }
-          write_weights(ob,
-                        rig.bones,
-                        follow->clothes_weights(
-                            original, mesh.edges(), weight_mode == WeightMode::Rigid),
-                        mirrored_weights,
-                        group_order);
+          write_weights(
+              ob,
+              rig.bones,
+              follow->clothes_weights(original, mesh.edges(), weight_mode == WeightMode::Rigid),
+              mirrored_weights,
+              group_order);
+          /* BFA - face extras (#7373): two eyeballs in one object, each follows its own. */
+          apply_face_weights(ob, rig, original_vertex_shells(ob), false);
           remove_unused_bone_groups(ob, rig.bones, mirrored_weights);
         }
         put_armature_modifier_first(op, &ob, armature, mirrored_weights);
@@ -3628,16 +3752,14 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         clothes_objects.append(&ob);
       }
       else {
-        const float3 location =
-            DEG_get_evaluated(depsgraph, &ob)->object_to_world().location();
-        const int bone = follow->prop_bone(follower.shape, location);
-        parent_to_bone(bmain,
-                       depsgraph,
-                       scene,
-                       ob,
-                       *armature,
-                       rig.bones[bone].name.c_str(),
-                       follower.old);
+        const float3 location = DEG_get_evaluated(depsgraph, &ob)->object_to_world().location();
+        int bone = follow->prop_bone(follower.shape, location);
+        for (const int i : rig.bones.index_range()) {
+          bone = eyes == 1 && rig.bones[i].name == eye_bone ? i : bone;
+        }
+        bone = head_carrier >= 0 ? head_carrier : bone;
+        parent_to_bone(
+            bmain, depsgraph, scene, ob, *armature, rig.bones[bone].name.c_str(), follower.old);
         if (ob.type == OB_MESH) {
           riding.add(&ob);
         }
@@ -3763,21 +3885,17 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
             RPT_("Selected Objects: clothes: %d, props: %d - Props was chosen") :
             RPT_("Selected Objects: clothes: %d, props: %d - by how they sit on the body");
     char line[192];
-    BLI_snprintf_utf8(line,
-                      sizeof(line),
-                      format,
-                      int(clothes_objects.size()),
-                      int(prop_objects.size()));
+    BLI_snprintf_utf8(
+        line, sizeof(line), format, int(clothes_objects.size()), int(prop_objects.size()));
     add_lines({line});
     Lines groups;
     add_group_line(groups, RPT_("Clothes: %s - they bend with the body"), clothes_objects);
     add_group_line(groups, RPT_("Props: %s - each one follows one bone"), prop_objects);
     using ed::armature::from_selection::format_count;
     if (constrained > 0) {
-      groups.info(
-          format_count(RPT_("Constraints: still apply on top of the bones (objects: %d)"),
-                       constrained)
-              .c_str());
+      groups.info(format_count(RPT_("Constraints: still apply on top of the bones (objects: %d)"),
+                               constrained)
+                      .c_str());
     }
     if (animated > 0) {
       groups.info(format_count(RPT_("Animation: stays on the objects and can move them off the "
@@ -3930,9 +4048,7 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
   }
   std::string message;
   const Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  if (const Object *larger = larger_selected_mesh(
-          depsgraph, *body, selected_followers(C, body)))
-  {
+  if (const Object *larger = larger_selected_mesh(depsgraph, *body, selected_followers(C, body))) {
     char text[384];
     BLI_snprintf_utf8(text,
                       sizeof(text),
@@ -4159,7 +4275,8 @@ static Vector<Object *> remove_targets(bContext *C)
     CTX_DATA_END;
   }
   /* BFA - polish round 13 (#7373): the whole rig goes, also when only one of its meshes or a prop
-   * is selected (as Armature from Selection already did): the operator is called Remove Armature. */
+   * is selected (as Armature from Selection already did): the operator is called Remove Armature.
+   */
   for (const Object *ob : Vector<Object *>(out)) {
     const Object *body = ob;
     if (ob->id.properties != nullptr) {
@@ -4257,8 +4374,7 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   for (Object *ob : targets) {
     const bool active_flag = ob->id.properties != nullptr &&
                              IDP_GetPropertyFromGroup(ob->id.properties, PROP_ACTIVE) != nullptr;
-    if (clean_mesh(
-            bmain, scene, depsgraph, op->reports, ob, armatures_touched, false, &restoring))
+    if (clean_mesh(bmain, scene, depsgraph, op->reports, ob, armatures_touched, false, &restoring))
     {
       cleaned.append(ob);
       if (active_flag) {
@@ -4430,8 +4546,9 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "AUTO",
        ICON_AUTO,
        "Auto",
-       "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or "
-       "limbs"},
+       /* BFA - Auto picks Blocks (#7373): blocky figures named. */
+       "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like "
+       "mesh, a fat blob or limbs"},
       {int(Shape::Limbs),
        "LIMBS",
        ICON_BONE_DATA,
@@ -4652,9 +4769,11 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .label("Recognize Parts")
       .description(
           /* BFA - heads round 2 (#7373): heads named, people recognize them since this round. */
+          /* BFA - face extras (#7373): nose, brows and eyes named, with their Detail. */
           "Recognize parts such as hands, feet and heads and build them from a simple template "
           "(palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow "
-          "at their joint. What is not recognized keeps the plain result")
+          "at their joint. At Detail High a head also gets nose, brows and eyes. What is not "
+          "recognized keeps the plain result")
       .default_value(true);
   srna.add_bool("bone_colors")
       .label("Bone Colors")
