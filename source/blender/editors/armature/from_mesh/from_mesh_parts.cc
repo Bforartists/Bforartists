@@ -218,8 +218,15 @@ constexpr float MITTEN_SUMMIT_HEIGHT = 0.6f;
 /** The palm is at least this much thicker than the wrist. An oven glove, a foam finger or a block
  * has no narrowing and stays as it is. */
 constexpr float MITTEN_NECK = 1.12f;
-/** The thumb is at most this thick against the palm. */
-constexpr float MITTEN_THUMB_THICKNESS = 0.75f;
+/** ... and at most this many times as thick: a wider body on a thin stalk is no palm (the legs of
+ * `ns_stegosaurus` 3.6 and `qt_dino_biped` 6.6, the mittens 1.3 to 2.1). */
+constexpr float MITTEN_NECK_MAX = 2.5f;
+/** The thumb is at most this thick against the palm (the mittens 0.14 to 0.46; a false thumb on
+ * `head_qt_zombie_mouth` 0.7). */
+constexpr float MITTEN_THUMB_THICKNESS = 0.6f;
+/** The thumb owns at least this share of the hand's vertices: a corner, a nose tip or a toe does
+ * not (the mittens 0.06 to 0.21; the false ones on a head, a paw and a body 0.01 and 0.02). */
+constexpr float MITTEN_THUMB_VERTEX_SHARE = 0.04f;
 /** The thumb tip lies this far along the hand (wrist 0, end of the lump 1) ... */
 constexpr float MITTEN_TIP_MIN = 0.15f, MITTEN_TIP_MAX = 0.95f;
 /** ... seen from the wrist at this angle to the hand (radians, about 12 to 75 degrees) ... */
@@ -230,6 +237,14 @@ constexpr float MITTEN_THUMB_OUT = 1.1f;
 constexpr float MITTEN_LENGTH_PER_RADIUS = 8.0f;
 /** A lone mitten is at most this share of the whole mesh: the rest is the forearm. */
 constexpr float MITTEN_LONE_SHARE_MAX = 0.8f;
+/* A lone mesh has no body to say where its hand is, so two tests more. The margins are small: a
+ * head or an animal can have the shape of a mitten. */
+/** The lone hand is at least this many palm radii long (the mittens 2.9 to 6.7; the head of a
+ * rattlesnake 2.7 and `ns_turkey` 2.6). */
+constexpr float MITTEN_LONE_LENGTH_MIN = 2.8f;
+/** Behind its wrist a forearm goes on, this thick against the palm at least (the mittens 0.63 to
+ * 0.95; `ns_turkey` 0.38, a head with its neck 0). */
+constexpr float MITTEN_LONE_FOREARM = 0.55f;
 /** The thumb's bones together are at least this share of the hand. */
 constexpr float MITTEN_THUMB_BONES_MIN = 0.3f;
 /** A mesh with a mirrored pair of limbs longer than this share of its diagonal is a body, not a
@@ -1301,6 +1316,14 @@ static bool analyse_mitten(const Patch &patch,
   thumb_radius /= float(mid_count);
   const float3 thumb_tip = patch.P[thumb_branch.peak];
 
+  int hand_vertices = 0, thumb_vertices = 0;
+  for (const int v : tree.by_height) {
+    if (d[v] >= d_wrist) {
+      hand_vertices++;
+      thumb_vertices += is_thumb[v];
+    }
+  }
+
   /* Is it a mitten? */
   const float3 to_thumb = thumb_tip - wrist;
   const float tip_along = math::dot(to_thumb, axis) / length;
@@ -1318,6 +1341,8 @@ static bool analyse_mitten(const Patch &patch,
     }
   }
   if (!(palm_radius >= MITTEN_NECK * wrist_ring.radius) ||
+      palm_radius > MITTEN_NECK_MAX * wrist_ring.radius ||
+      float(thumb_vertices) < MITTEN_THUMB_VERTEX_SHARE * float(hand_vertices) ||
       !(thumb_radius <= MITTEN_THUMB_THICKNESS * palm_radius) || tip_along < MITTEN_TIP_MIN ||
       tip_along > MITTEN_TIP_MAX || angle < MITTEN_ANGLE_MIN || angle > MITTEN_ANGLE_MAX ||
       out < MITTEN_THUMB_OUT * quantile(palm_side, 0.9f) ||
@@ -1330,8 +1355,22 @@ static bool analyse_mitten(const Patch &patch,
       return false;
     }
   }
-  else if (length < LONE_HAND_SHARE * 0.6f * dmax || length > MITTEN_LONE_SHARE_MAX * dmax) {
-    return false;
+  else {
+    if (length < LONE_HAND_SHARE * 0.6f * dmax || length > MITTEN_LONE_SHARE_MAX * dmax ||
+        length < MITTEN_LONE_LENGTH_MIN * palm_radius)
+    {
+      return false;
+    }
+    float forearm = 0.0f;
+    for (const float back : {0.3f, 0.6f, 1.0f}) {
+      const float level = d_wrist - back * (tip_branch.birth - d_wrist);
+      if (level > 0.0f) {
+        forearm = std::max(forearm, ring_at(patch, tree, d, level - band, level + band).radius);
+      }
+    }
+    if (forearm < MITTEN_LONE_FOREARM * palm_radius) {
+      return false;
+    }
   }
 
   HandFit fit;
