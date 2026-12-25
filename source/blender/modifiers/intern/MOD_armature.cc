@@ -22,7 +22,6 @@
 #include "BKE_armature.hh"
 #include "BKE_deform.hh"
 #include "BKE_editmesh.hh"
-#include "BKE_idprop.hh" /* BFA - Remove Armature button. */
 #include "BKE_lib_query.hh"
 #include "BKE_mesh.hh"
 #include "BKE_modifier.hh"
@@ -30,6 +29,7 @@
 #include "UI_interface_layout.hh"
 #include "UI_resources.hh"
 
+#include "RNA_access.hh" /* BFA - Remove Armature button. */
 #include "RNA_prototypes.hh"
 #include "RNA_types.hh"
 
@@ -208,27 +208,6 @@ static void deform_matrices(ModifierData *md,
                                        mesh);
 }
 
-/* BFA - polish round 13 (#7373): whether Armature from Mesh or Armature from Selection made this
- * armature, from the custom properties they set (see editors/armature/from_mesh and
- * from_selection; the property names are theirs). */
-static bool made_by_rig_tools(const Object *arm_ob)
-{
-  if (arm_ob == nullptr || arm_ob->type != OB_ARMATURE || arm_ob->data == nullptr) {
-    return false;
-  }
-  if (arm_ob->id.properties != nullptr &&
-      IDP_GetPropertyFromGroup(arm_ob->id.properties, "bfa_sel_made") != nullptr)
-  {
-    return true;
-  }
-  const ID *data = static_cast<const ID *>(arm_ob->data);
-  const IDProperty *origin = data->properties != nullptr ?
-                                 IDP_GetPropertyFromGroup(data->properties, "bfa_rig_origin") :
-                                 nullptr;
-  return origin != nullptr && origin->type == IDP_STRING &&
-         STREQ(IDP_string_get(origin), "quick_rig");
-}
-
 static void panel_draw(const bContext * /*C*/, Panel *panel)
 {
   ui::Layout &layout = *panel->layout;
@@ -239,16 +218,6 @@ static void panel_draw(const bContext * /*C*/, Panel *panel)
   layout.use_property_split_set(true);
 
   layout.prop(ptr, "object", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-  /* BFA - polish round 13 (#7373): the way back from a generated rig, where its link to the mesh
-   * is shown. Only for rigs of the two tools and only in Object Mode, where the operator works. */
-  const ArmatureModifierData *amd = static_cast<const ArmatureModifierData *>(ptr->data);
-  if (made_by_rig_tools(amd->object) &&
-      static_cast<const Object *>(ob_ptr.data)->mode == OB_MODE_OBJECT)
-  {
-    ui::Layout &remove_row = layout.row(false);
-    remove_row.context_ptr_set("bfa_remove_rig_of", &ob_ptr);
-    remove_row.op("OBJECT_OT_armature_from_mesh_remove", IFACE_("Remove Armature"), ICON_REMOVE);
-  }
   modifier_vgroup_ui(layout, ptr, &ob_ptr, "vertex_group", "invert_vertex_group", std::nullopt);
 
   ui::Layout *col = &layout.column(true);
@@ -296,6 +265,23 @@ static void panel_draw(const bContext * /*C*/, Panel *panel)
             ICON_NONE);                         /* bfa - Create the property */
   row->decorator(ptr, "use_bone_envelopes", 0); /* bfa - Add the decorator */
   modifier_error_message_draw(layout, ptr);
+
+  /* BFA - Remove Armature at the end of the panel (#7373): the way to take an armature off the
+   * mesh, shown where the two are linked. For every armature (a generated one is deleted when
+   * called on a mesh it was made for, else the object is only unbound); only in Object Mode, where
+   * the operator works. The object and the armature of this modifier are stated, an object can
+   * have more than one. */
+  const ArmatureModifierData *amd = static_cast<const ArmatureModifierData *>(ptr->data);
+  const Object *ob = static_cast<const Object *>(ob_ptr.data);
+  if (amd->object != nullptr && amd->object->type == OB_ARMATURE && ob->mode == OB_MODE_OBJECT) {
+    ui::Layout &remove_row = layout.row(false);
+    remove_row.use_property_split_set(false);
+    remove_row.context_ptr_set("bfa_remove_rig_of", &ob_ptr);
+    PointerRNA op_ptr = remove_row.op(
+        "OBJECT_OT_armature_from_mesh_remove", IFACE_("Remove Armature"), ICON_REMOVE);
+    RNA_string_set(&op_ptr, "object_name", ob->id.name + 2);
+    RNA_string_set(&op_ptr, "armature_name", amd->object->id.name + 2);
+  }
 }
 
 static void panel_register(ARegionType *region_type)

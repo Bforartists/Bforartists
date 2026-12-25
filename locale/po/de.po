@@ -74869,8 +74869,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Erstellt aus der aktiven Masche ein Basis-Rig. Andere gewählte Objekte folgen ihr als Kleidung oder Requisiten\nHinweis: Diese Rigs sind als Rigs für eine Startpose gedacht. Bitte passen Sie sie an Ihre Bedürfnisse an"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "Löscht das Skelett, das „Skelett aus Masche“ oder „Skelett aus Auswahl“ erstellt hat, samt den hinzugefügten Punktgruppen und Skelett-Modifikatoren, und gibt den Objekten ihre vorherigen Elternteile zurück. Eigene Punktgruppen und Modifikatoren bleiben erhalten"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "Löscht das Skelett, das „Skelett aus Masche“ oder „Skelett aus Auswahl“ erstellt hat, samt den hinzugefügten Punktgruppen und Skelett-Modifikatoren, und gibt den Objekten ihre vorherigen Elternteile zurück. Eigene Punktgruppen und Modifikatoren bleiben erhalten. Ein Objekt, das Sie selbst an ein Skelett gebunden haben, wird nur davon gelöst, samt Skelett-Modifikator, Punktgruppen und Elternteil, und das Skelett bleibt erhalten"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "Entfernt auch die wie die Knochen benannten Punktgruppen von den Objekten, die Sie selbst an ein Skelett gebunden haben"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -75113,8 +75117,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Skelett aus Masche abgebrochen"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "Kein erzeugtes Skelett an den gewählten Objekten"
+msgid "No armature to remove from the selected objects"
+msgstr "Kein Skelett, das von den gewählten Objekten entfernt werden kann"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -75678,6 +75682,18 @@ msgstr "Animation: bleibt auf den Objekten und kann sie von den Knochen wegbeweg
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "Skelett: behalten - andere Objekte verwenden es noch"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "Punktgruppen: auf %s behalten - ein anderes Skelett verwendet sie noch (Gruppen: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "Skelett: behalten - nur die Objekte wurden gelöst (Objekte: %d)"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "Skelett entfernen: %s übersprungen - verknüpfte Daten oder Bibliotheküberschreibung, kann nicht bearbeitet werden"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"

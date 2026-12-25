@@ -185914,8 +185914,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "アクティブなメッシュからベースリグを作成します。他の選択オブジェクトは服または小物として追従します\n注: これらのリグは初期ポーズ用のリグです。必要に応じて調整してください"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "「メッシュからアーマチュア」または「選択からアーマチュア」が作成したアーマチュアを、追加された頂点グループとアーマチュアモディファイアーとともに削除し、オブジェクトの親を元に戻します。自分で作った頂点グループとモディファイアーは残ります"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "「メッシュからアーマチュア」または「選択からアーマチュア」が作成したアーマチュアを、追加された頂点グループとアーマチュアモディファイアーとともに削除し、オブジェクトの親を元に戻します。自分で作った頂点グループとモディファイアーは残ります。自分でアーマチュアに接続したオブジェクトは、アーマチュアモディファイアー、頂点グループ、親を外して切り離すだけで、アーマチュアは残ります"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "自分でアーマチュアに接続したオブジェクトから、ボーンと同じ名前の頂点グループも削除します"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -186138,8 +186142,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "メッシュからアーマチュアをキャンセルしました"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "選択したオブジェクトに生成されたアーマチュアがありません"
+msgid "No armature to remove from the selected objects"
+msgstr "選択したオブジェクトに取り除くアーマチュアがありません"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -186703,6 +186707,18 @@ msgstr "アニメーション: オブジェクトに残るため、ボーンか�
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "アーマチュア: 保持しました - 他のオブジェクトがまだ使用しています"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "頂点グループ: %s で保持しました - 別のアーマチュアがまだ使用しています (グループ: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "アーマチュア: 保持しました - オブジェクトのバインド解除のみ行いました (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "アーマチュアを削除: %s をスキップしました - リンクまたはライブラリオーバーライドのデータは編集できません"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"

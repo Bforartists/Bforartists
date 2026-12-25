@@ -184998,8 +184998,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Tạo một rig cơ bản từ khung lưới hiện hoạt. Các đối tượng được chọn khác đi theo nó dưới dạng quần áo hoặc đạo cụ\nLưu ý: Các rig này chỉ là rig tư thế khởi đầu. Hãy điều chỉnh theo nhu cầu của bạn"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "Xóa khung rối mà Khung Rối Từ Khung Lưới hoặc Khung Rối Từ Vùng Chọn đã tạo, cùng với các nhóm điểm đỉnh và bộ điều chỉnh Khung Rối mà nó đã thêm, và khôi phục đối tượng cha trước đó của các đối tượng. Các nhóm điểm đỉnh và bộ điều chỉnh của riêng bạn được giữ nguyên"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "Xóa khung rối mà Khung Rối Từ Khung Lưới hoặc Khung Rối Từ Vùng Chọn đã tạo, cùng với các nhóm điểm đỉnh và bộ điều chỉnh Khung Rối mà nó đã thêm, và khôi phục đối tượng cha trước đó của các đối tượng. Các nhóm điểm đỉnh và bộ điều chỉnh của riêng bạn được giữ nguyên. Đối tượng mà bạn đã tự gắn vào khung rối chỉ được tách khỏi nó, cùng với bộ điều chỉnh Khung Rối, các nhóm điểm đỉnh và đối tượng cha, còn khung rối được giữ nguyên"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "Gỡ cả các nhóm điểm đỉnh đặt tên giống xương khỏi những đối tượng mà bạn đã tự gắn vào khung rối"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -185222,8 +185226,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Đã hủy Khung Rối Từ Khung Lưới"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "Không có khung rối được tạo trên các đối tượng đã chọn"
+msgid "No armature to remove from the selected objects"
+msgstr "Không có khung rối nào để gỡ khỏi các đối tượng đã chọn"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -185787,6 +185791,18 @@ msgstr "Hoạt ảnh: vẫn nằm trên đối tượng và có thể đẩy ch�
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "Khung rối: giữ lại - các đối tượng khác vẫn dùng nó"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "Nhóm Điểm Đỉnh: giữ lại trên %s - một khung rối khác vẫn dùng chúng (nhóm: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "Khung rối: giữ lại - chỉ bỏ kết buộc các đối tượng (đối tượng: %d)"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "Gỡ Khung Rối: bỏ qua %s - dữ liệu liên kết hoặc vượt quyền thư viện, không thể chỉnh sửa"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
