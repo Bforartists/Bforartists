@@ -33,6 +33,11 @@
  *      The wrist is the narrowest ring about one palm length below the knuckles. Bones from the
  *      wrist on are replaced; the arm chain ends at the wrist.
  *
+ * A mitten (a thumb and one lump for the other fingers) has no row of fingertips to measure, so
+ * when the tests above do not take it, #analyse_mitten reads it from the shape: two summits, a
+ * narrowing at the wrist, a thumb that sticks out sideways. Both ways end in the same bones: hand
+ * bone to the knuckles, the lump as one finger chain, the thumb.
+ *
  * Invariants:
  * - "None of these" is an answer: when any test fails nothing is changed, the rig is the one the
  *   chains made.
@@ -47,7 +52,9 @@
 #include <functional>
 #include <queue>
 
+#include "BLI_map.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_ordered_edge.hh"
 
 #include "from_mesh_intern.hh"
 #include "from_mesh_parts.hh"
@@ -192,6 +199,67 @@ constexpr float MITTEN_THUMB_ASPECT_MIN = 3.5f, MITTEN_THUMB_ASPECT_MAX = 8.0f;
 constexpr float MITTEN_RADIUS_RATIO = 2.4f, MITTEN_THUMB_LENGTH_SHARE = 0.9f;
 constexpr float MITTEN_BLOCK_SHARE = 0.55f;
 
+/* BFA - mitten hands (#7373): the cartoon mittens the rules above miss (short thick thumbs, very
+ * low poly, a mitten that is a mesh of its own). They are read by #analyse_mitten, which only runs
+ * where the other recognition found no hand, so it cannot change a hand with fingers. */
+
+/** The knuckle line of a mitten: this share of the way from the wrist to the end of the lump (a
+ * human palm is a little over half of the hand). The hand bone ends here, the lump bones start. */
+constexpr float MITTEN_KNUCKLE = 0.52f;
+/** The patch gets at least about this many vertices, evenly spread: a low poly mitten of 100
+ * vertices has too few to measure a ring at the wrist. An edge is halved every round, the caps
+ * only stop a mesh with a few extremely long triangles. */
+constexpr int MITTEN_DENSE_VERTICES = 2500;
+constexpr int MITTEN_DENSE_ROUNDS = 10;
+constexpr int MITTEN_DENSE_TRIS_MAX = 200000;
+/** A second summit is the thumb when it sticks out this share of the longest distance. */
+constexpr float MITTEN_SUMMIT_SHARE = 0.025f;
+/** ... and lies at least this share of the longest distance away from the body end (an elbow or a
+ * cuff bump does not). */
+constexpr float MITTEN_SUMMIT_HEIGHT = 0.6f;
+/* The limits below were measured on the 281 units of the test sets, 84 low poly and block
+ * characters and 69 meshes made for this (review 24), on evenly spread vertices (#dense_patch).
+ * In brackets: the mittens, and the nearest shape that is none. Nearly every shape that is no
+ * mitten fails two of them or more. */
+/** The hand is at least this many times as wide as the wrist (the mittens 1.35 to 3.3; hands that
+ * are only a bump on the arm 0.95 to 1.17). Its width, not its thickness: a flat hand on a round
+ * wrist is wider but no thicker. A block without a narrowing stays as it is. */
+constexpr float MITTEN_NECK_WIDTH = 1.25f;
+/** ... and its mean radius is at most this many times the wrist's: a wider body on a thin stalk
+ * is no palm (the mittens up to 2.3; an axe 3.8, a fish 4.1, a cow's leg 5.8). */
+constexpr float MITTEN_NECK_MAX = 2.5f;
+/** The thumb is at most this thick against the palm (the mittens 0.22 to 0.48; the two claws of
+ * `ns_trex` 0.64). */
+constexpr float MITTEN_THUMB_THICKNESS = 0.6f;
+/** The share of the hand's surface that is thumb: less is a corner, a nose tip or a toe (the
+ * mittens 0.021 to 0.114; a finger joint 0.007), more is a second limb of the same kind, a snout
+ * or a body (a voxel arm 0.18, a head on its neck 0.32). */
+constexpr float MITTEN_THUMB_SHARE_MIN = 0.015f, MITTEN_THUMB_SHARE_MAX = 0.16f;
+/** The thumb tip lies this far along the hand (wrist 0, end of the lump 1) ... */
+constexpr float MITTEN_TIP_MIN = 0.15f, MITTEN_TIP_MAX = 0.95f;
+/** ... seen from the wrist at this angle to the hand (radians, about 12 to 75 degrees) ... */
+constexpr float MITTEN_ANGLE_MIN = 0.21f, MITTEN_ANGLE_MAX = 1.31f;
+/** ... and outside the palm, but not far off it: this many times as far from the axis as the
+ * palm's own surface (the mittens 1.2 to 3.1; `ns_trex` 3.8, a head 4.8, a squid 19). */
+constexpr float MITTEN_THUMB_OUT_MIN = 1.1f, MITTEN_THUMB_OUT_MAX = 3.5f;
+/** The hand is at most this many palm radii long, a longer part is a limb (the mittens 3.1 to
+ * 7.1; a voxel arm 7.9, a cactus 8.2). */
+constexpr float MITTEN_LENGTH_PER_RADIUS = 7.5f;
+/** ... and at least this many (the mittens 3.1 to 7.1; the head of a rattlesnake 2.7, the shield
+ * of `neg_kaykit_knight_joined` 2.4, a paw 2.4, heads 2.0). */
+constexpr float MITTEN_LENGTH_MIN = 2.9f;
+/** A lone mitten is this share of the whole mesh, the rest is the forearm (0.35 to 0.62) or the
+ * whole arm (0.23; the head of a guitar on its neck 0.17). */
+constexpr float MITTEN_LONE_SHARE_MIN = 0.2f, MITTEN_LONE_SHARE_MAX = 0.8f;
+/** A lone mesh has no body to say where its hand is: behind the wrist a forearm goes on, this
+ * thick against the palm at least (the mittens 0.66 to 1.05; a hammer or an axe 0.3, a jug 0). */
+constexpr float MITTEN_LONE_FOREARM = 0.55f;
+/** The thumb's bones together are at least this share of the hand. */
+constexpr float MITTEN_THUMB_BONES_MIN = 0.3f;
+/** A mesh with a mirrored pair of limbs longer than this share of its diagonal is a body, not a
+ * lone mitten (the bumps of a hand can pair, its chains stay short). */
+constexpr float MITTEN_LONE_PAIR_MAX = 0.2f;
+
 /** \} */
 
 /* -------------------------------------------------------------------- */
@@ -231,6 +299,12 @@ struct HandFit {
   bool has_thumb = false;
   Digit thumb;
   bool mitten = false;
+  /** The digit tests found a block and a thumb (not a curled hand): #analyse_mitten may read it
+   * again. */
+  bool two_tips = false;
+  /** A mitten by its shape (#analyse_mitten): the block beyond the knuckles gets bones of its
+   * own. */
+  bool lump = false;
   /** Mitten: the end of the hand block. */
   float3 block_tip = float3(0.0f);
   float block_radius = 0.0f;
@@ -766,6 +840,7 @@ static bool analyse_patch(const Patch &patch,
   r_fit.wrist_radius = wrist_ring.radius;
   r_fit.has_thumb = has_thumb;
   r_fit.mitten = mitten;
+  r_fit.two_tips = mitten;
   float3 sum_base(0.0f);
   int nbase = 0;
   for (const int i : digits.index_range()) {
@@ -1014,6 +1089,480 @@ static bool analyse_patch(const Patch &patch,
 /** \} */
 
 /* -------------------------------------------------------------------- */
+/** \name Mitten hands
+ * \{ */
+
+/**
+ * The kept part of the mesh with its long edges split until the vertices lie about evenly on the
+ * surface, #MITTEN_DENSE_VERTICES of them or more. Even matters as much as many: the tests below
+ * average and count vertices, and a low poly hand has its vertices at the thumb and the edges (its
+ * wrist joint landed beside the thumb, at the skin, when every triangle was split the same way).
+ */
+static Patch dense_patch(Span<float3> V, Span<int3> tris, Span<char> keep)
+{
+  Vector<float3> P(V);
+  Vector<int3> T;
+  double area = 0.0;
+  for (const int3 &t : tris) {
+    if (keep[t.x] && keep[t.y] && keep[t.z]) {
+      T.append(t);
+      area += 0.5 * double(math::length(math::cross(P[t.y] - P[t.x], P[t.z] - P[t.x])));
+    }
+  }
+  /* The edge of an even triangle when that many vertices share the surface. Only the length of an
+   * edge decides, so the two triangles at an edge agree and the surface stays closed. */
+  const float edge = float(std::sqrt(area / (0.866 * double(MITTEN_DENSE_VERTICES))));
+  const float limit = 1.4f * edge;
+  for (int round = 0; round < MITTEN_DENSE_ROUNDS && T.size() < MITTEN_DENSE_TRIS_MAX; round++) {
+    Map<OrderedEdge, int> middle;
+    auto split = [&](const int a, const int b) {
+      if (math::distance(P[a], P[b]) <= limit) {
+        return -1;
+      }
+      return middle.lookup_or_add_cb(OrderedEdge(a, b), [&]() {
+        const float3 m = math::midpoint(P[a], P[b]);
+        P.append(m);
+        return int(P.size()) - 1;
+      });
+    };
+    Vector<int3> next;
+    next.reserve(T.size() * 2);
+    for (const int3 &t : T) {
+      int c[3] = {t.x, t.y, t.z};
+      int m[3] = {split(c[0], c[1]), split(c[1], c[2]), split(c[2], c[0])};
+      const int cuts = (m[0] >= 0) + (m[1] >= 0) + (m[2] >= 0);
+      if (cuts == 0) {
+        next.append(t);
+        continue;
+      }
+      if (cuts == 3) {
+        next.append(int3(c[0], m[0], m[2]));
+        next.append(int3(m[0], c[1], m[1]));
+        next.append(int3(m[2], m[1], c[2]));
+        next.append(int3(m[0], m[1], m[2]));
+        continue;
+      }
+      /* Turn the triangle: one cut lies on its first edge, two cuts leave its last edge whole. */
+      while (cuts == 1 ? m[0] < 0 : m[2] >= 0) {
+        std::rotate(c, c + 1, c + 3);
+        std::rotate(m, m + 1, m + 3);
+      }
+      if (cuts == 1) {
+        next.append(int3(c[0], m[0], c[2]));
+        next.append(int3(m[0], c[1], c[2]));
+      }
+      else {
+        next.append(int3(m[0], c[1], m[1]));
+        next.append(int3(c[0], m[0], m[1]));
+        next.append(int3(c[0], m[1], c[2]));
+      }
+    }
+    T = std::move(next);
+    if (middle.is_empty()) {
+      break;
+    }
+  }
+  Vector<char> all(P.size(), 0);
+  for (const int3 &t : T) {
+    all[t.x] = all[t.y] = all[t.z] = 1;
+  }
+  return make_patch(P, T, all);
+}
+
+/** The value below which the share `q` of the values lies (`v` is sorted here). */
+static float quantile(Vector<float> &v, const float q)
+{
+  if (v.is_empty()) {
+    return 0.0f;
+  }
+  std::sort(v.begin(), v.end());
+  return v[int(q * float(v.size() - 1))];
+}
+
+/** Half the widest extent of the points across `axis` (a flat hand is as wide as this, whatever
+ * its thickness; the mean radius of a flat ring says little about its width). */
+static float half_width(Span<float3> points, const float3 &axis)
+{
+  const float3 u = math::normalize(math::orthogonal(axis));
+  const float3 w = math::cross(axis, u);
+  constexpr int DIRECTIONS = 12;
+  float widest = 0.0f;
+  for (int i = 0; i < DIRECTIONS; i++) {
+    const float a = float(M_PI) * float(i) / float(DIRECTIONS);
+    const float3 dir = u * std::cos(a) + w * std::sin(a);
+    float lo = 1e30f, hi = -1e30f;
+    for (const float3 &q : points) {
+      const float t = math::dot(q, dir);
+      lo = std::min(lo, t);
+      hi = std::max(hi, t);
+    }
+    widest = std::max(widest, 0.5f * (hi - lo));
+  }
+  return widest;
+}
+
+/**
+ * Is this limb (or lone mesh) an arm that ends in a mitten? `sources` are the vertices at the body
+ * end. `shoulder` is null for a lone mesh. Returns false and leaves `r_fit` alone otherwise.
+ */
+static bool analyse_mitten(const Patch &patch,
+                           Span<int> sources,
+                           const float3 *shoulder,
+                           HandFit &r_fit)
+{
+  if (patch.P.size() < 30 || sources.is_empty()) {
+    return false;
+  }
+  const Vector<float> d = geodesic(patch, sources);
+  float dmax = 0.0f;
+  for (const float x : d) {
+    dmax = std::max(dmax, x);
+  }
+  if (!(dmax > 0.0f)) {
+    return false;
+  }
+  const MergeTree tree = merge_tree(patch, d);
+  int root = -1;
+  for (const int b : tree.branches.index_range()) {
+    if (tree.branches[b].parent < 0 &&
+        (root < 0 || tree.branches[b].birth > tree.branches[root].birth))
+    {
+      root = b;
+    }
+  }
+  if (root < 0) {
+    return false;
+  }
+  /* Exactly two tips: the end of the lump (the highest) and the thumb. More are fingers, fewer is
+   * no thumb. */
+  int thumb = -1;
+  for (const int b : tree.branches.index_range()) {
+    const Branch &br = tree.branches[b];
+    if (b != root && br.parent >= 0 && br.birth - br.death >= MITTEN_SUMMIT_SHARE * dmax &&
+        br.birth >= MITTEN_SUMMIT_HEIGHT * dmax)
+    {
+      if (thumb >= 0) {
+        return false;
+      }
+      thumb = b;
+    }
+  }
+  if (thumb < 0) {
+    return false;
+  }
+  const Branch &tip_branch = tree.branches[root];
+  const Branch &thumb_branch = tree.branches[thumb];
+  /* The vertices of the thumb: its branch and every bump that merged into it. */
+  auto in_thumb = [&](const int v) {
+    for (int b = tree.owner[v]; b >= 0; b = tree.branches[b].parent) {
+      if (b == thumb) {
+        return true;
+      }
+    }
+    return false;
+  };
+  Vector<char> is_thumb(patch.P.size(), 0);
+  for (const int v : tree.by_height) {
+    is_thumb[v] = in_thumb(v);
+  }
+  const float web = thumb_branch.death;
+  const float thumb_length = thumb_branch.birth - web;
+  const float scale = std::max(tip_branch.birth - web, thumb_length);
+
+  /* The wrist: the narrowest ring below the web of the thumb. */
+  const float band = 1.5f * patch.mean_edge;
+  constexpr int STEPS = 30;
+  float best = 1e30f, d_wrist = -1.0f;
+  Ring wrist_ring;
+  for (int i = 0; i <= STEPS; i++) {
+    const float level = web - scale * (2.5f - 2.4f * float(i) / float(STEPS));
+    if (level < 0.05f * dmax) {
+      continue;
+    }
+    const Ring r = ring_at(patch, tree, d, level - band, level + band);
+    if (r.count < 6) {
+      continue;
+    }
+    const float score = r.radius * (1.0f + 0.15f * std::abs(level - (web - 0.9f * scale)) / scale);
+    if (score < best) {
+      best = score;
+      d_wrist = level;
+      wrist_ring = r;
+    }
+  }
+  if (d_wrist < 0.0f) {
+    return false;
+  }
+  const float3 wrist = wrist_ring.centre;
+
+  /* The axis of the hand points at the middle of the end of the lump. */
+  const float cap = tip_branch.birth - 0.25f * (tip_branch.birth - d_wrist);
+  double3 sum(0.0);
+  int count = 0;
+  for (const int v : tree.by_height) {
+    if (!is_thumb[v] && d[v] >= cap) {
+      sum += double3(patch.P[v]);
+      count++;
+    }
+  }
+  if (count == 0) {
+    return false;
+  }
+  float3 axis = float3(sum / double(count)) - wrist;
+  if (!(math::length(axis) > 1e-9f)) {
+    return false;
+  }
+  axis = math::normalize(axis);
+  auto away = [&](const float3 &p) {
+    const float3 q = p - wrist;
+    return q - axis * math::dot(q, axis);
+  };
+  float length = 0.0f;
+  for (const int v : tree.by_height) {
+    if (!is_thumb[v] && d[v] >= d_wrist) {
+      length = std::max(length, math::dot(patch.P[v] - wrist, axis));
+    }
+  }
+  if (!(length > 0.0f)) {
+    return false;
+  }
+
+  /* The thickest ring of the palm and the lump. */
+  float palm_radius = 0.0f, palm_width = 0.0f;
+  for (int i = 1; i <= 8; i++) {
+    const float level = d_wrist + (tip_branch.birth - d_wrist) * float(i) / 10.0f;
+    double3 centre(0.0);
+    Vector<float3> ring;
+    const float width = std::max(band, 0.05f * (tip_branch.birth - d_wrist));
+    for (const int v : tree.by_height) {
+      if (!is_thumb[v] && d[v] >= level - width && d[v] <= level + width) {
+        ring.append(patch.P[v]);
+        centre += double3(patch.P[v]);
+      }
+    }
+    if (ring.size() < 6) {
+      continue;
+    }
+    const float3 c = float3(centre / double(ring.size()));
+    float r = 0.0f;
+    for (const float3 &p : ring) {
+      r += math::distance(p, c);
+    }
+    palm_radius = std::max(palm_radius, r / float(ring.size()));
+    palm_width = std::max(palm_width, half_width(ring, axis));
+  }
+  Vector<float3> wrist_points;
+  for (const int v : tree.by_height) {
+    if (!is_thumb[v] && d[v] >= d_wrist - band && d[v] <= d_wrist + band) {
+      wrist_points.append(patch.P[v]);
+    }
+  }
+  const float wrist_width = half_width(wrist_points, axis);
+
+  /* The thumb: its middle, its tip, its web. */
+  double3 mid_sum(0.0), web_sum(0.0);
+  int mid_count = 0, web_count = 0;
+  for (const int v : tree.by_height) {
+    if (!is_thumb[v]) {
+      continue;
+    }
+    const float h = (d[v] - web) / std::max(thumb_length, 1e-9f);
+    if (h >= 0.3f && h <= 0.7f) {
+      mid_sum += double3(patch.P[v]);
+      mid_count++;
+    }
+    if (h <= 0.25f) {
+      web_sum += double3(patch.P[v]);
+      web_count++;
+    }
+  }
+  if (mid_count < 3 || web_count < 3) {
+    return false;
+  }
+  const float3 mid = float3(mid_sum / double(mid_count));
+  const float3 web_centre = float3(web_sum / double(web_count));
+  float thumb_radius = 0.0f;
+  for (const int v : tree.by_height) {
+    const float h = (d[v] - web) / std::max(thumb_length, 1e-9f);
+    if (is_thumb[v] && h >= 0.3f && h <= 0.7f) {
+      thumb_radius += math::distance(patch.P[v], mid);
+    }
+  }
+  thumb_radius /= float(mid_count);
+  const float3 thumb_tip = patch.P[thumb_branch.peak];
+
+  int hand_vertices = 0, thumb_vertices = 0;
+  for (const int v : tree.by_height) {
+    if (d[v] >= d_wrist) {
+      hand_vertices++;
+      thumb_vertices += is_thumb[v];
+    }
+  }
+
+  /* Is it a mitten? */
+  const float3 to_thumb = thumb_tip - wrist;
+  const float tip_along = math::dot(to_thumb, axis) / length;
+  const float3 side = away(thumb_tip);
+  const float out = math::length(side);
+  const float angle = std::atan2(out, math::dot(to_thumb, axis));
+  /* The palm's own surface around the height of the thumb tip, on the thumb's side. */
+  const float3 side_dir = math::normalize(side);
+  Vector<float> palm_side;
+  for (const int v : tree.by_height) {
+    if (!is_thumb[v] && d[v] >= d_wrist &&
+        std::abs(math::dot(patch.P[v] - wrist, axis) / length - tip_along) < 0.15f)
+    {
+      palm_side.append(std::max(math::dot(away(patch.P[v]), side_dir), 0.0f));
+    }
+  }
+  const float share = float(thumb_vertices) / float(hand_vertices);
+  const float palm_out = quantile(palm_side, 0.9f);
+  if (!(palm_width >= MITTEN_NECK_WIDTH * wrist_width) ||
+      palm_radius > MITTEN_NECK_MAX * wrist_ring.radius || share < MITTEN_THUMB_SHARE_MIN ||
+      share > MITTEN_THUMB_SHARE_MAX || !(thumb_radius <= MITTEN_THUMB_THICKNESS * palm_radius) ||
+      tip_along < MITTEN_TIP_MIN || tip_along > MITTEN_TIP_MAX || angle < MITTEN_ANGLE_MIN ||
+      angle > MITTEN_ANGLE_MAX || out < MITTEN_THUMB_OUT_MIN * palm_out ||
+      out > MITTEN_THUMB_OUT_MAX * palm_out || length > MITTEN_LENGTH_PER_RADIUS * palm_radius ||
+      length < MITTEN_LENGTH_MIN * palm_radius)
+  {
+    return false;
+  }
+  if (shoulder != nullptr) {
+    /* As long as the hand in a straight line, and along the surface: a hand whose patch hardly
+     * goes on behind the wrist hangs on something else than an arm (a sword, a shield). */
+    if (std::min(math::distance(*shoulder, wrist), d_wrist) < ARM_PER_HAND * length) {
+      return false;
+    }
+  }
+  else {
+    if (length < MITTEN_LONE_SHARE_MIN * dmax || length > MITTEN_LONE_SHARE_MAX * dmax) {
+      return false;
+    }
+    float forearm = 0.0f;
+    for (const float back : {0.3f, 0.6f, 1.0f}) {
+      const float level = d_wrist - back * (tip_branch.birth - d_wrist);
+      if (level > 0.0f) {
+        forearm = std::max(forearm, ring_at(patch, tree, d, level - band, level + band).radius);
+      }
+    }
+    if (forearm < MITTEN_LONE_FOREARM * palm_radius) {
+      return false;
+    }
+  }
+
+  HandFit fit;
+  fit.wrist = wrist;
+  fit.wrist_radius = wrist_ring.radius;
+  fit.axis = axis;
+  fit.mitten = true;
+  fit.lump = true;
+  fit.has_thumb = true;
+  fit.hand_length = length;
+  fit.palm_length = MITTEN_KNUCKLE * length;
+  fit.palm_end = wrist + axis * fit.palm_length;
+  fit.palm_radius = palm_radius;
+  /* The end joint stays inside: a little short of the surface. */
+  fit.block_tip = wrist + axis * (0.92f * length);
+  fit.block_radius = palm_radius;
+  /* The thumb's base: on the line of the thumb, continued past its web to where it comes nearest
+   * to the first part of the hand's axis. */
+  const float3 thumb_dir = math::normalize(thumb_tip - web_centre);
+  const float reach = math::distance(thumb_tip, web_centre);
+  float3 base = web_centre;
+  float gap = 1e30f;
+  for (int i = 0; i <= 30; i++) {
+    const float3 p = web_centre - thumb_dir * ((1.5f * reach + palm_radius) * float(i) / 30.0f);
+    const float t = std::clamp(math::dot(p - wrist, axis), 0.1f * length, 0.4f * length);
+    const float g = math::distance(p, wrist + axis * t);
+    if (g < gap) {
+      gap = g;
+      base = p;
+    }
+  }
+  const float3 anchor = wrist + axis * (0.2f * length);
+  base = math::interpolate(base, anchor, 0.25f);
+  const float3 end = thumb_tip - thumb_dir * (0.5f * thumb_radius);
+  /* A short thumb barely sticks out: its bones still reach back into the palm, where it turns. */
+  const float shortest = MITTEN_THUMB_BONES_MIN * length;
+  if (math::distance(base, end) < shortest) {
+    base = math::interpolate(
+        end, anchor, std::min(shortest / std::max(math::distance(end, anchor), 1e-9f), 1.0f));
+  }
+  fit.thumb.joint[0] = base;
+  fit.thumb.joint[1] = math::interpolate(base, end, 1.0f / 3.0f);
+  fit.thumb.joint[2] = math::interpolate(base, end, 2.0f / 3.0f);
+  fit.thumb.joint[3] = end;
+  fit.thumb.radius = thumb_radius;
+  fit.normal = math::cross(axis, side_dir);
+  const float front = math::dot(fit.normal, float3(0.0f, -1.0f, 0.0f));
+  if (std::abs(front) > 0.2f ? front < 0.0f : fit.normal.z < 0.0f) {
+    fit.normal = -fit.normal;
+  }
+  r_fit = std::move(fit);
+  return true;
+}
+
+/**
+ * A lone mitten with its forearm (or cut at the wrist). The forearm end is one of the two ends of
+ * the longest direction of the mesh; both are tried, the one that reads as a mitten wins.
+ */
+static bool analyse_lone_mitten(const Patch &patch, HandFit &r_fit)
+{
+  const int n = patch.P.size();
+  if (n < 60) {
+    return false;
+  }
+  double3 mean(0.0);
+  for (const float3 &q : patch.P) {
+    mean += double3(q);
+  }
+  mean /= double(n);
+  double c[3][3] = {};
+  for (const float3 &q : patch.P) {
+    const double3 e = double3(q) - mean;
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        c[i][j] -= e[i] * e[j];
+      }
+    }
+  }
+  /* The smallest axis of the negated spread is the longest one. */
+  const float3 longest = math::normalize(smallest_axis(c));
+  float lo = 1e30f, hi = -1e30f;
+  for (const float3 &q : patch.P) {
+    const float t = math::dot(q, longest);
+    lo = std::min(lo, t);
+    hi = std::max(hi, t);
+  }
+  float best = 0.0f;
+  for (const bool upper : {false, true}) {
+    Vector<int> cut;
+    float3 cut_sum(0.0f);
+    for (int i = 0; i < n; i++) {
+      const float t = math::dot(patch.P[i], longest);
+      if (upper ? t >= hi - 0.05f * (hi - lo) : t <= lo + 0.05f * (hi - lo)) {
+        cut.append(i);
+        cut_sum += patch.P[i];
+      }
+    }
+    HandFit fit;
+    if (cut.is_empty() || !analyse_mitten(patch, cut, nullptr, fit)) {
+      continue;
+    }
+    fit.stump = cut_sum / float(cut.size());
+    /* Both ends can pass on an odd shape: the clearer narrowing at the wrist wins. */
+    const float neck = fit.block_radius / std::max(fit.wrist_radius, 1e-9f);
+    if (neck > best) {
+      best = neck;
+      r_fit = std::move(fit);
+    }
+  }
+  return best > 0.0f;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Bones of the template
  * \{ */
 
@@ -1115,7 +1664,12 @@ static void build_hand(const HandFit &fit,
   /* The hand bone runs from the wrist to the knuckles; a mitten to the end of the block. */
   float3 hand_tail = fit.palm_end;
   float hand_tail_radius = std::max(fit.palm_radius, 1e-6f) * 1.3f;
-  if (fit.mitten) {
+  if (fit.lump) {
+    /* A true mitten: the hand bone ends at the knuckles, the lump has bones of its own. */
+    hand_tail = math::interpolate(fit.wrist, fit.block_tip, MITTEN_KNUCKLE);
+    hand_tail_radius = fit.block_radius;
+  }
+  else if (fit.mitten) {
     hand_tail = fit.block_tip;
     hand_tail_radius = fit.block_radius;
   }
@@ -1190,6 +1744,18 @@ static void build_hand(const HandFit &fit,
     else {
       const float3 joints[4] = {g.joint[0], g.joint[1], g.joint[2], g.joint[3]};
       chain("thumb", joints, 3, hand, false, next_joint++, g.radius);
+    }
+  }
+  if (fit.lump) {
+    /* The lump is one finger (the name a single finger gets), one bone at Low, two above. */
+    const std::string base = finger_name(1, 0);
+    if (depth == HandDepth::Mitten) {
+      const float3 one[2] = {hand_tail, fit.block_tip};
+      chain(base, one, 1, hand, true, hand_tail_joint, fit.block_radius * 0.8f);
+    }
+    else {
+      const float3 two[3] = {hand_tail, math::midpoint(hand_tail, fit.block_tip), fit.block_tip};
+      chain(base, two, 2, hand, true, hand_tail_joint, fit.block_radius * 0.8f);
     }
   }
   if (!mitten_only) {
@@ -1281,6 +1847,26 @@ static Vector<int> patch_shells(const Patch &p)
     next++;
   }
   return label;
+}
+
+/** The shells of #patch_shells, biggest first, and the vertex count of each. */
+static Vector<int> shells_by_size(Span<int> shell, Vector<int> &r_size)
+{
+  int shells = 0;
+  for (const int sh : shell) {
+    shells = std::max(shells, sh + 1);
+  }
+  r_size = Vector<int>(shells, 0);
+  for (const int sh : shell) {
+    r_size[sh]++;
+  }
+  Vector<int> order(shells);
+  for (int i = 0; i < shells; i++) {
+    order[i] = i;
+  }
+  std::stable_sort(
+      order.begin(), order.end(), [&](const int x, const int y) { return r_size[x] > r_size[y]; });
+  return order;
 }
 
 /** A plain rig tries at most this many limb chains (every try builds a patch). */
@@ -1433,6 +2019,131 @@ static bool analyse_lone(const Patch &patch, HandFit &r_fit, int &r_reason)
   return true;
 }
 
+/**
+ * Give the arm its hand back: a low poly lump that hangs beside a thick leg has its end vertices
+ * nearer to the leg, so the patch of the arm lost the end of the hand. What the arm cuts off from
+ * the rest of the mesh, beyond the middle of the arm, and that is smaller than the arm itself, can
+ * only be a part of the arm.
+ */
+static void take_cut_off_ends(Span<float3> positions,
+                              Span<int3> tris,
+                              const float3 &shoulder,
+                              const float reach,
+                              Vector<char> &keep)
+{
+  /* The pieces that stay connected when the arm is taken away (union by the lowest vertex). */
+  Array<int> up(positions.size());
+  for (const int i : up.index_range()) {
+    up[i] = i;
+  }
+  auto find = [&](int x) {
+    while (up[x] != x) {
+      up[x] = up[up[x]];
+      x = up[x];
+    }
+    return x;
+  };
+  const auto edges = [&](const int3 &t, const auto &fn) {
+    fn(t.x, t.y);
+    fn(t.y, t.z);
+    fn(t.z, t.x);
+  };
+  for (const int3 &t : tris) {
+    edges(t, [&](const int a, const int b) {
+      if (!keep[a] && !keep[b]) {
+        const int ra = find(a), rb = find(b);
+        up[std::max(ra, rb)] = std::min(ra, rb);
+      }
+    });
+  }
+  Array<int> size(positions.size(), 0);
+  int arm_size = 0;
+  for (const int v : positions.index_range()) {
+    keep[v] ? arm_size++ : size[find(v)]++;
+  }
+  /* 1: touches the arm in its outer half only, 2: touches it nearer to the shoulder too. */
+  Array<char> touch(positions.size(), 0);
+  for (const int3 &t : tris) {
+    edges(t, [&](const int a, const int b) {
+      if (bool(keep[a]) != bool(keep[b])) {
+        const int arm = keep[a] ? a : b, other = keep[a] ? b : a;
+        const bool outer = math::distance(positions[arm], shoulder) > 0.5f * reach;
+        char &state = touch[find(other)];
+        state = std::max(state, char(outer ? 1 : 2));
+      }
+    });
+  }
+  Vector<int> taken;
+  for (const int v : positions.index_range()) {
+    if (!keep[v] && touch[find(v)] == 1 && size[find(v)] < arm_size) {
+      taken.append(v);
+    }
+  }
+  for (const int v : taken) {
+    keep[v] = 1;
+  }
+}
+
+/**
+ * #analyse_mitten for a limb: the vertices with `keep`, seen from the first joint of the arm.
+ * Shell by shell, biggest first: a piece of the body may lie nearer to the shoulder than an arm
+ * that is a shell of its own.
+ */
+static bool analyse_mitten_arm(Span<float3> positions,
+                               Span<int3> tris,
+                               Span<char> keep,
+                               const float3 &shoulder,
+                               HandFit &r_fit)
+{
+  const Patch dense = dense_patch(positions, tris, keep);
+  const Vector<int> shell = patch_shells(dense);
+  Vector<int> size;
+  for (const int sh : shells_by_size(shell, size)) {
+    if (size[sh] < PARTS_MIN_SHELL) {
+      break;
+    }
+    int src = -1;
+    float best = 1e30f;
+    for (const int i : dense.P.index_range()) {
+      const float dist = math::distance_squared(dense.P[i], shoulder);
+      if (shell[i] == sh && dist < best) {
+        best = dist;
+        src = i;
+      }
+    }
+    const Vector<int> sources = {src};
+    if (src >= 0 && analyse_mitten(dense, sources, &shoulder, r_fit)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * The mean of a mitten and its twin (already mirrored to the same side). The rig is an exact
+ * mirror image, a hand-modelled character is not: measured on one hand only, the bones of the
+ * other one lay outside its thin palm. The mean shares the difference between the two.
+ */
+static void average_mittens(HandFit &fit, const HandFit &twin)
+{
+  fit.wrist = math::midpoint(fit.wrist, twin.wrist);
+  fit.block_tip = math::midpoint(fit.block_tip, twin.block_tip);
+  for (int i = 0; i < 4; i++) {
+    fit.thumb.joint[i] = math::midpoint(fit.thumb.joint[i], twin.thumb.joint[i]);
+  }
+  fit.wrist_radius = 0.5f * (fit.wrist_radius + twin.wrist_radius);
+  fit.palm_radius = 0.5f * (fit.palm_radius + twin.palm_radius);
+  fit.block_radius = 0.5f * (fit.block_radius + twin.block_radius);
+  fit.thumb.radius = 0.5f * (fit.thumb.radius + twin.thumb.radius);
+  fit.hand_length = 0.5f * (fit.hand_length + twin.hand_length);
+  fit.palm_length = MITTEN_KNUCKLE * fit.hand_length;
+  fit.axis = math::normalize(fit.block_tip - fit.wrist);
+  fit.palm_end = fit.wrist + fit.axis * fit.palm_length;
+  if (math::dot(fit.normal, twin.normal) > 0.0f) {
+    fit.normal = math::normalize(fit.normal + twin.normal);
+  }
+}
+
 /** What a recognized hand does to the bones: which go, where the arm ends. */
 struct Attachment {
   int arm_chain = -1;
@@ -1449,18 +2160,21 @@ struct Attachment {
 /** The forearm stub of a lone hand is made when the cut lies at least this many palms away. */
 constexpr float LONE_FOREARM_MIN = 0.25f;
 
-/** The selection is one hand (cut at the forearm): the rig is a forearm stub and the template. */
+/** The selection is one hand (cut at the forearm): the rig is a forearm stub and the template.
+ * `mitten`: look for a mitten (#analyse_lone_mitten), tried when no hand with fingers is found. */
 static bool recognize_lone_hand(const PartsContext &ctx,
+                                const bool mitten,
                                 const HandDepth depth,
                                 PieceBones &pb,
                                 JointIds &joints,
                                 Vector<RecognizedHand> &report)
 {
   const Vector<char> all(ctx.positions.size(), 1);
-  const Patch patch = make_patch(ctx.positions, ctx.tris, all);
   HandFit fit;
   int reason = 0;
-  if (!analyse_lone(patch, fit, reason)) {
+  if (mitten ? !analyse_lone_mitten(dense_patch(ctx.positions, ctx.tris, all), fit) :
+               !analyse_lone(make_patch(ctx.positions, ctx.tris, all), fit, reason))
+  {
     return false;
   }
   constexpr int JOINT_BLOCK = 64;
@@ -1521,14 +2235,28 @@ void recognize_hands(const PartsContext &ctx,
                      Vector<RecognizedHand> &report)
 {
   const int nb = pb.bones.size();
-  if (nb == 0 || chains.size() < 2 || ctx.positions.is_empty()) {
+  if (nb == 0 || ctx.positions.is_empty()) {
     return;
   }
   const HandDepth depth = hand_depth(ctx.detail);
   Vector<Attachment> found;
   /* A plain rig of a single piece may be a hand and nothing else: tried first, because the chains
    * of a hand (its fingers) would be taken for limbs below. */
-  if (!ctx.symmetric && !ctx.multi && recognize_lone_hand(ctx, depth, pb, joints, report)) {
+  if (chains.size() >= 2 && !ctx.symmetric && !ctx.multi &&
+      recognize_lone_hand(ctx, false, depth, pb, joints, report))
+  {
+    return;
+  }
+  /* BFA - mitten hands (#7373): a lone mitten may be a single chain (a short thumb makes none of
+   * its own), and seen along the thumb it is mirror symmetric without having a pair of limbs. */
+  bool paired = false;
+  for (const Chain &c : chains) {
+    paired |= c.pairs >= 0 && c.length() > MITTEN_LONE_PAIR_MAX * ctx.diagonal;
+  }
+  if (!paired && !ctx.multi && recognize_lone_hand(ctx, true, depth, pb, joints, report)) {
+    return;
+  }
+  if (chains.size() < 2) {
     return;
   }
 
@@ -1642,21 +2370,8 @@ void recognize_hands(const PartsContext &ctx,
     /* The source: the patch vertex nearest to the first joint of the arm. A limb made of several
      * shells (a hand that is a mesh of its own) is tried shell by shell, biggest first. */
     const Vector<int> shell = patch_shells(patch);
-    int shells = 0;
-    for (const int sh : shell) {
-      shells = std::max(shells, sh + 1);
-    }
-    Vector<int> shell_size(shells, 0);
-    for (const int sh : shell) {
-      shell_size[sh]++;
-    }
-    Vector<int> shell_order(shells);
-    for (int i = 0; i < shells; i++) {
-      shell_order[i] = i;
-    }
-    std::stable_sort(shell_order.begin(), shell_order.end(), [&](const int x, const int y) {
-      return shell_size[x] > shell_size[y];
-    });
+    Vector<int> shell_size;
+    const Vector<int> shell_order = shells_by_size(shell, shell_size);
     Attachment a;
     a.arm_chain = ci;
     a.side = c.side;
@@ -1690,6 +2405,44 @@ void recognize_hands(const PartsContext &ctx,
         break;
       }
     }
+    if ((!ok || a.fit.two_tips) && !(wing_role && patch_is_sheet(patch))) {
+      /* BFA - mitten hands (#7373): no hand with fingers, is it a mitten? A mitten the digit tests
+       * took is read again from its shape, which places the thumb better and gives the lump bones;
+       * their result stays as it was when the shape tests say no (parts of a voxel head pass the
+       * digit tests). */
+      take_cut_off_ends(ctx.positions, ctx.tris, c.pts[0], reach, keep);
+      if (analyse_mitten_arm(ctx.positions, ctx.tris, keep, c.pts[0], a.fit)) {
+        ok = true;
+        if (ctx.symmetric && c.pairs >= 0) {
+          /* The other hand of the pair, read as the mirror image of this one. */
+          Vector<float3> mirrored;
+          Vector<int> twin_cand;
+          Vector<float3> twin_pos;
+          for (const int v : ctx.positions.index_range()) {
+            const float3 q = mirror_point(ctx.positions[v], ctx.x0);
+            mirrored.append(q);
+            if (q.x >= lo.x && q.x <= hi.x && q.y >= lo.y && q.y <= hi.y && q.z >= lo.z &&
+                q.z <= hi.z)
+            {
+              twin_cand.append(v);
+              twin_pos.append(q);
+            }
+          }
+          const Array<int> twin_nearest = nearest_bones(twin_pos, capsules);
+          Vector<char> twin_keep(ctx.positions.size(), 0);
+          for (const int i : twin_cand.index_range()) {
+            twin_keep[twin_cand[i]] = bone_in[twin_nearest[i]];
+          }
+          take_cut_off_ends(mirrored, ctx.tris, c.pts[0], reach, twin_keep);
+          HandFit twin;
+          if (analyse_mitten_arm(mirrored, ctx.tris, twin_keep, c.pts[0], twin) &&
+              math::distance(twin.wrist, a.fit.wrist) < 0.5f * a.fit.hand_length)
+          {
+            average_mittens(a.fit, twin);
+          }
+        }
+      }
+    }
     if (!ok) {
       continue;
     }
@@ -1713,8 +2466,10 @@ void recognize_hands(const PartsContext &ctx,
         Attachment &b = found[j];
         if (a.partner >= 0 || b.partner >= 0 || a.side == b.side ||
             a.fit.fingers.size() != b.fit.fingers.size() || a.fit.has_thumb != b.fit.has_thumb ||
+            /* A mitten's wrist is read from the shape and its palm is short: the whole hand
+             * measures how far apart the two may be. */
             math::distance(mirror_point(a.fit.wrist, ctx.x0), b.fit.wrist) >
-                0.5f * a.fit.palm_length)
+                0.5f * (a.fit.lump ? a.fit.hand_length : a.fit.palm_length))
         {
           continue;
         }
@@ -1753,7 +2508,12 @@ void recognize_hands(const PartsContext &ctx,
     }
   }
   Vector<char> removed(nb, 0);
+  /* The stray chains of the last hand that is not a mirror image. */
+  Vector<int> left_strays;
   for (Attachment &a : applied) {
+    if (!a.mirror) {
+      left_strays.clear();
+    }
     const HandFit &f = a.fit;
     const float3 wrist = a.mirror ? mirror_point(f.wrist, ctx.x0) : f.wrist;
     const float3 axis = a.mirror ? mirror_dir(f.axis) : f.axis;
@@ -1858,7 +2618,24 @@ void recognize_hands(const PartsContext &ctx,
         if (stray[c] && any[c] && chains[c].parent >= 0 && !in_arm[chains[c].parent] &&
             touches_hand(c))
         {
+          /* BFA - mitten hands (#7373): the two chains of a pair go together, or the rig is no
+           * longer a mirror image and the plain rig replaces it (the dress beside a mitten: one
+           * side just passed #STRAY_HAND_SHARE, the other did not). The mirrored mitten follows
+           * what was decided on the other side. */
+          if (a.mirror && a.fit.lump && chains[c].pairs >= 0) {
+            continue;
+          }
           chain_goes[c] = 1;
+          if (!a.mirror) {
+            left_strays.append(c);
+          }
+        }
+      }
+      if (a.mirror && a.fit.lump) {
+        for (const int c : left_strays) {
+          if (chains[c].pairs >= 0) {
+            chain_goes[chains[c].pairs] = 1;
+          }
         }
       }
     }
