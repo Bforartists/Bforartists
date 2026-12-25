@@ -4511,8 +4511,7 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "Auto",
        /* BFA - Auto picks Blocks (#7373): blocky figures named. */
        "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like "
-       "mesh, "
-       "a fat blob or limbs"},
+       "mesh, a fat blob or limbs"},
       {int(Shape::Limbs),
        "LIMBS",
        ICON_BONE_DATA,
