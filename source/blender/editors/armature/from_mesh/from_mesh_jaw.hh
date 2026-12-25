@@ -16,11 +16,19 @@
 #include "from_mesh_rig.hh"
 
 namespace blender {
+struct MDeformVert;
 struct Mesh;
 struct Object;
 }  // namespace blender
 
 namespace blender::ed::armature::from_mesh {
+
+/** The groups of `bone_groups` that have a weight on the vertex. */
+int count_influences(const MDeformVert &dvert, const Set<int> &bone_groups);
+
+/** Take the smallest weights of `bone_groups` away until `most` are left, the others keep the sum.
+ * (BFA - face extras, #7373: shared with from_mesh_face.cc.) */
+void limit_influences(MDeformVert &dvert, const Set<int> &bone_groups, int most);
 
 /**
  * The jaw bones (indices in `rig.bones`) that #split_jaw_weights gives their weights to. Smooth

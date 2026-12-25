@@ -207,7 +207,8 @@ FollowBody::FollowBody(const Span<float3> positions,
   Vector<int> children(n, 0);
   for (const BoneSpec &b : bones) {
     segments_.append({local(b.head), local(b.tail)});
-    deforms_.append(!b.no_deform);
+    /* BFA - face extras (#7373): nothing hangs on a face bone by itself. */
+    deforms_.append(!b.no_deform && !b.face);
     holds_.append(is_named(b.name, "head") || is_named(b.name, "hand"));
     if (b.parent >= 0) {
       children[b.parent]++;

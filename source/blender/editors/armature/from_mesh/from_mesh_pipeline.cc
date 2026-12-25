@@ -1549,6 +1549,17 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
     h.mouth_hinge = frame.point_to_world(h.mouth_hinge);
     h.mouth_corner = frame.point_to_world(h.mouth_corner);
     h.mouth_above = frame.point_to_world(h.mouth_above);
+    /* BFA - face extras (#7373). */
+    for (FaceFeature &f : h.face) {
+      const float s = float(frame.scale);
+      f.head = frame.point_to_world(f.head);
+      f.tail = frame.point_to_world(f.tail);
+      f.from = frame.point_to_world(f.from);
+      f.to = frame.point_to_world(f.to);
+      f.inner *= s;
+      f.outer *= s;
+      f.eyeball *= s;
+    }
   }
   /* BFA - cleanup: the record of the small shells that follow the body. */
   for (SetAsideShell &shell : result.set_aside) {
@@ -2305,6 +2316,10 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       P.symmetry_refusal = SymmetryRefusal::HalfOutside;
       return P;
     }
+  }
+  if (R.finished && !R.bones.is_empty()) {
+    /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
+    add_face_bones(R, in, opts);
   }
   return R;
 }

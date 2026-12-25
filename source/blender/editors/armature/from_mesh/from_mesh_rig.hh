@@ -126,6 +126,12 @@ struct AnalysisInput {
    * are hidden in a shoe.
    */
   TriMeshRef left_out;
+  /**
+   * BFA - face extras (#7373): the triangles of the other selected meshes, empty below Detail
+   * High. No bone of the body comes from them; eyes that are objects of their own are looked for
+   * here.
+   */
+  TriMeshRef others;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).
@@ -206,6 +212,22 @@ struct RecognizedHand {
   int piece = 0;
 };
 
+/**
+ * BFA - face extras (#7373): the bone of a nose, brow or eye and where it has its weight, see
+ * from_mesh_face.cc.
+ */
+struct FaceFeature {
+  /** The full bone name. */
+  std::string name;
+  float3 head = float3(0.0f), tail = float3(0.0f);
+  /** A share of the head weight: full up to `inner` from the segment `from` - `to`, none beyond
+   * `outer`, at most `strength` (0: none). */
+  float3 from = float3(0.0f), to = float3(0.0f);
+  float inner = 0.0f, outer = 0.0f, strength = 0.0f;
+  /** An eyeball: shells wholly within this radius about `from` follow the bone alone (0: none). */
+  float eyeball = 0.0f;
+};
+
 /** BFA - heads (#7373): a head that was recognized, see from_mesh_head.cc. */
 struct RecognizedHead {
   /** The bones are called `<prefix>head`, `<prefix>jaw`, `<prefix>ear.L`. What the summary says is
@@ -220,6 +242,8 @@ struct RecognizedHead {
   float3 mouth_hinge = float3(0.0f), mouth_corner = float3(0.0f), mouth_above = float3(0.0f);
   /** An open mouth: bone heat already keeps the two jaws apart. */
   bool open_mouth = false;
+  /** BFA - face extras (#7373): the nose, brow and eye bones of this head (Detail High). */
+  Vector<FaceFeature> face;
 };
 
 /**
@@ -304,6 +328,13 @@ RigResult build_blocks_rig(const AnalysisInput &input,
  * Does not touch the scene.
  */
 RigResult analyse_rig(const AnalysisInput &input, const RigOptions &options, ProgressFn progress);
+
+/**
+ * BFA - face extras (#7373, from_mesh_face.cc): at Detail High, add `nose`, `brow.L/R` and
+ * `eye.L/R` to the recognized human heads of a finished rig, only those that are found in the
+ * mesh and only as far as Max Bones allows. Appends bones and nothing else.
+ */
+void add_face_bones(RigResult &R, const AnalysisInput &input, const RigOptions &options);
 
 /** \} */
 

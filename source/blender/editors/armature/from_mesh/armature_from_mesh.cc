@@ -117,10 +117,12 @@
 #include "../meshlaplacian.h"
 
 #include "from_mesh.hh"
+#include "from_mesh_face.hh"
 #include "from_mesh_follow.hh"
 #include "from_mesh_intern.hh"
 #include "from_mesh_jaw.hh"
 #include "from_mesh_parent.hh"
+#include "from_mesh_parts.hh"
 /* BFA - the shared Remove also takes away rigs of Armature from Selection (#7381). */
 #include "../from_selection/from_selection.hh"
 #include "from_mesh_rig.hh"
@@ -1876,7 +1878,9 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
   Map<StringRef, int> bone_of_name;
   for (const int i : bones.index_range()) {
     if (!bones[i].no_deform) {
-      bone_of_name.add(bones[i].name, i);
+      /* BFA - face extras (#7373): clothes and props take the face of the body as head, a hat or
+       * glasses do not move with a brow. */
+      bone_of_name.add(bones[i].name, bones[i].face ? bones[i].parent : i);
     }
   }
   Vector<int> bone_of_group;
@@ -1901,6 +1905,16 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
     if (influences.is_empty()) {
       unweighted.append(i);
       continue;
+    }
+    /* BFA - face extras (#7373): head and face groups of one vertex are one head weight. */
+    for (int a = int(influences.size()) - 1; a > 0; a--) {
+      for (int b = 0; b < a; b++) {
+        if (influences[a].second == influences[b].second) {
+          influences[b].first += influences[a].first;
+          influences.remove(a);
+          break;
+        }
+      }
     }
     std::sort(influences.begin(), influences.end());
     const int count = std::min<int>(influences.size(), MAX_INFLUENCES);
@@ -2407,6 +2421,19 @@ static Vector<std::string> summary_parts_text(const RigResult &rig)
       BLI_snprintf_utf8(line, sizeof(line), "%s", RPT_("Recognized: head"));
     }
     out.append(line);
+    /* BFA - face extras (#7373): what was added to the face, from the bones the rig really has.
+     * Brows only come with eyes. */
+    const bool nose = has("nose"), eyes = has("eye.L"), brows = has("brow.L");
+    if (nose && eyes) {
+      out.append(brows ? RPT_("Recognized: face (nose, eyes, brows)") :
+                         RPT_("Recognized: face (nose, eyes)"));
+    }
+    else if (eyes) {
+      out.append(brows ? RPT_("Recognized: face (eyes, brows)") : RPT_("Recognized: face (eyes)"));
+    }
+    else if (nose) {
+      out.append(RPT_("Recognized: face (nose)"));
+    }
   }
   return out;
 }
@@ -2982,6 +3009,29 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                      std::isfinite(cursor_world.z);
   input.cursor = input.has_cursor ? gathered.frame.point_to_frame(cursor_world) : float3(0.0f);
 
+  /* BFA - face extras (#7373): eyes are often objects of their own among the selected ones. Only
+   * Detail High looks for them. */
+  Vector<float3> other_positions;
+  Vector<int3> other_tris;
+  if (options.detail >= HAND_DEPTH_HIGH_FROM && options.recognize_parts) {
+    for (Object *ob : others) {
+      if (ob->type != OB_MESH || find_invalid_input(*depsgraph, {ob}) != nullptr) {
+        continue;
+      }
+      const Mesh &mesh = *id_cast<const Mesh *>(ob->data);
+      const int first = int(other_positions.size());
+      for (const float3 &p : world_vertices(*ob)) {
+        other_positions.append(gathered.frame.point_to_frame(p));
+      }
+      const Span<int> corner_verts = mesh.corner_verts();
+      for (const int3 &tri : mesh.corner_tris()) {
+        other_tris.append(int3(corner_verts[tri.x], corner_verts[tri.y], corner_verts[tri.z]) +
+                          int3(first));
+      }
+    }
+  }
+  input.others = {other_positions, other_tris};
+
   /* Esc: the analysis runs inside this callback and never returns to the main loop, so the
    * window system's events are read from the progress callback (at most every EscPoll interval).
    * Nothing is changed in the scene before the analysis has finished, so stopping here leaves no
@@ -3055,7 +3105,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     capsules.clear();
     deform_ids.clear();
     for (const int i : rig.bones.index_range()) {
-      if (!rig.bones[i].no_deform) {
+      /* BFA - face extras (#7373): weighted last, by #apply_face_weights. */
+      if (!rig.bones[i].no_deform && !rig.bones[i].face) {
         capsules.append(all_capsules[i]);
         deform_ids.append(i);
       }
@@ -3102,6 +3153,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     for (const int4 &b : rigid_of_body.bone) {
       if (b[0] >= 0) {
         used[b[0]] = true;
+      }
+    }
+    /* BFA - face extras (#7373): an eye bone whose eyeball is there holds it. The nose, brows and
+     * eyes without a ball move nothing with Rigid weights and are dissolved. */
+    for (const RecognizedHead &head : rig.heads) {
+      for (const FaceFeature &feature : head.face) {
+        for (const int i : rig.bones.index_range()) {
+          used[i] = used[i] || (feature.eyeball > 0.0f && rig.bones[i].name == feature.name);
+        }
       }
     }
     const Vector<int> remap = dissolve_unused_bones(rig.bones, used);
@@ -3277,6 +3337,21 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   BKE_collection_object_move(
       bmain, scene, collection_for_rig(bmain, scene, view_layer, body), nullptr, armature);
+
+  /* BFA - face extras (#7373): the bone heat must not see the face bones, the weights of all other
+   * bones are the ones of a rig without them. Blender's bone heat reads the flag of the armature.
+   */
+  auto set_face_deform = [&](const bool deform) {
+    bArmature &arm = *id_cast<bArmature *>(armature->data);
+    for (const BoneSpec &b : rig.bones) {
+      Bone *bone = b.face ? BKE_armature_find_bone_name(&arm, b.name.c_str()) : nullptr;
+      if (bone != nullptr) {
+        SET_FLAG_FROM_TEST(bone->flag, !deform, BONE_NO_DEFORM);
+        DEG_id_tag_update(&arm.id, ID_RECALC_SYNC_TO_EVAL);
+      }
+    }
+  };
+  set_face_deform(false);
 
   /* Weights. The depsgraph is evaluated once here: the rig's matrix must be in the object before
    * the weights read it (see #parent_without_evaluation). */
@@ -3529,11 +3604,18 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     if (weight_mode != WeightMode::Rigid && rig.method != "PIECES") {
       split_jaw_weights(*body, rig, weight_mode == WeightMode::Automatic && heat_done);
     }
+    /* BFA - face extras (#7373): after every other weight. Separate pieces and Blocks have no
+     * face bones. */
+    if (rig.method != "PIECES") {
+      apply_face_weights(
+          *body, rig, merged_vertex_shells(*body, 0), weight_mode != WeightMode::Rigid);
+    }
     remove_unused_bone_groups(*body, rig.bones, after_mirror);
     put_armature_modifier_first(op, body, armature, after_mirror);
     remember(body, true);
   };
   bind_body();
+  set_face_deform(true);
 
   /* BFA - "Selected Objects": decide about all of them first, then bind. */
   const FollowMode follow_mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
@@ -3592,6 +3674,19 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       animated += ed::armature::from_selection::is_animated(ob);
       write_parent_props(ob, follower.old);
       set_property(IDP_EnsureProperties(&ob.id), bke::idprop::create(PROP_FOLLOWS, &body->id));
+      /* BFA - face extras (#7373): eyeballs that are an object of their own follow their eye
+       * bones, whatever the object was taken for: one eye by a bone parent, two in one object by
+       * weights (not with Weights None or shared mesh data, then it stays on the head). */
+      std::string eye_bone;
+      const int eyes = ob.type == OB_MESH ? eyes_holding(rig, world_vertices(ob), eye_bone) : 0;
+      if (eyes == 1) {
+        follower.clothes = false;
+      }
+      else if (eyes > 1) {
+        const Mesh &eye_mesh = *id_cast<const Mesh *>(ob.data);
+        follower.clothes = weight_mode != WeightMode::None && ID_IS_EDITABLE(&eye_mesh.id) &&
+                           ID_REAL_USERS(&eye_mesh.id) == 1;
+      }
       if (follower.clothes) {
         const bool weighted = weight_mode != WeightMode::None;
         const bool mirrored_weights = weighted && check_modifiers(ob, rig, modifier_notes);
@@ -3612,6 +3707,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
               follow->clothes_weights(original, mesh.edges(), weight_mode == WeightMode::Rigid),
               mirrored_weights,
               group_order);
+          /* BFA - face extras (#7373): two eyeballs in one object, each follows its own. */
+          apply_face_weights(ob, rig, original_vertex_shells(ob), false);
           remove_unused_bone_groups(ob, rig.bones, mirrored_weights);
         }
         put_armature_modifier_first(op, &ob, armature, mirrored_weights);
@@ -3620,7 +3717,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       }
       else {
         const float3 location = DEG_get_evaluated(depsgraph, &ob)->object_to_world().location();
-        const int bone = follow->prop_bone(follower.shape, location);
+        int bone = follow->prop_bone(follower.shape, location);
+        for (const int i : rig.bones.index_range()) {
+          bone = eyes == 1 && rig.bones[i].name == eye_bone ? i : bone;
+        }
         parent_to_bone(
             bmain, depsgraph, scene, ob, *armature, rig.bones[bone].name.c_str(), follower.old);
         if (ob.type == OB_MESH) {
@@ -4633,9 +4733,11 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .label("Recognize Parts")
       .description(
           /* BFA - heads round 2 (#7373): heads named, people recognize them since this round. */
+          /* BFA - face extras (#7373): nose, brows and eyes named, with their Detail. */
           "Recognize parts such as hands, feet and heads and build them from a simple template "
           "(palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow "
-          "at their joint. What is not recognized keeps the plain result")
+          "at their joint. At Detail High a head also gets nose, brows and eyes. What is not "
+          "recognized keeps the plain result")
       .default_value(true);
   srna.add_bool("bone_colors")
       .label("Bone Colors")
