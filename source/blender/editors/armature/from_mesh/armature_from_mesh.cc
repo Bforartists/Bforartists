@@ -4895,27 +4895,33 @@ void delete_rigs_if_unused(Main *bmain,
 /* BFA - the items of the armature's own Display As (Viewport Display panel), with the same
  * names and descriptions so that the existing translations apply. The armature's list is a
  * static array inside rna_armature.cc and not exported; Armature Defined is left out (it is
- * only for single bones). Armature from Selection (#7381) offers the same choice. */
+ * only for single bones). Armature from Selection (#7381) offers the same choice.
+ * The armature's list has no icons, these are existing ones that show each shape: the bone, a
+ * line, boxes, the Envelope modifier and wire shading. */
 const EnumPropertyItem rig_display_items[] = {
     {ARM_DRAW_TYPE_OCTA,
      "OCTAHEDRAL",
-     0,
+     ICON_BONE_DATA,
      "Octahedral",
      "Display bones as octahedral shape (default)"},
-    {ARM_DRAW_TYPE_STICK, "STICK", 0, "Stick", "Display bones as simple 2D lines with dots"},
+    {ARM_DRAW_TYPE_STICK,
+     "STICK",
+     ICON_MESH_LINE,
+     "Stick",
+     "Display bones as simple 2D lines with dots"},
     {ARM_DRAW_TYPE_B_BONE,
      "BBONE",
-     0,
+     ICON_MESH_CUBE,
      "B-Bone",
      "Display bones as boxes, showing subdivision and B-Splines"},
     {ARM_DRAW_TYPE_ENVELOPE,
      "ENVELOPE",
-     0,
+     ICON_MOD_ENVELOPE,
      "Envelope",
      "Display bones as extruded spheres, showing deformation influence volume"},
     {ARM_DRAW_TYPE_WIRE,
      "WIRE",
-     0,
+     ICON_SHADING_WIRE,
      "Wire",
      "Display bones as thin wires, showing subdivision and B-Splines"},
 };
@@ -5055,6 +5061,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "Props",
        "Each one stays stiff and follows the bone under it, its mesh is not touched"},
   };
+  /* BFA - no icons (#7373): these are only drawn as three buttons under the Detail slider, too
+   * narrow for icon and text ("Medium" gets cut off). */
   static const EnumPropertyItem preset_items[] = {
       {int(DetailPreset::Low),
        "LOW",
