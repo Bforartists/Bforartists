@@ -405,9 +405,6 @@ struct BlobSettings {
   bool mirrored = false;
   float3 mirror_normal = float3(1.0f, 0.0f, 0.0f);
   float mirror_d = 0.0f;
-  /** BFA - review 20 (#7373): the rules for limbs to the sides of a symmetric shape (the bone of
-   * the body, thick twin limbs, short legs). Off where the rig must stay as without them. */
-  bool side_limbs = true;
 };
 
 /**

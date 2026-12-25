@@ -23,7 +23,7 @@
  *   gets no line of its own, the half with the line is noted for the symmetry step
  *   (#Builder::is_twin).
  * - On a symmetric shape, pairs of legs that stand on the ground and got no line are found from
- * the ground up, whatever their size (#Builder::ground_legs).
+ *   the ground up, whatever their size (#Builder::ground_legs).
  * - The pieces are joined by the cheapest segments that stay inside.
  * - A body that has only limbs to its sides gets a short bone of its own (#Builder::body_bone).
  *
@@ -1356,7 +1356,7 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   rules.reach /= settings.sensitivity;
   rules.floor /= settings.sensitivity;
   Builder builder(grid, solid, D, diagonal, rules);
-  builder.mirrored = settings.mirrored && settings.side_limbs;
+  builder.mirrored = settings.mirrored;
   builder.plane = settings.mirrored ? settings.mirror_d : 0.0f;
   if (builder.largest < THIN_SHAPE * diagonal) {
     r_thin = true;

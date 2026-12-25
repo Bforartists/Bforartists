@@ -53,9 +53,6 @@ enum class RootMode : int { Lowest = 0, Thickest = 1, Cursor = 2 };
 constexpr float EVEN_BRANCH_SNAP = 0.25f;
 
 struct RigOptions {
-  /** BFA - review 20 (#7373): see #BlobSettings::side_limbs. Cleared for Blocks that fall back:
-   * only Shape Auto and Blob have these rules. */
-  bool side_limbs = true;
   Shape shape = Shape::Auto;
   float detail = 0.6f;
   /**
