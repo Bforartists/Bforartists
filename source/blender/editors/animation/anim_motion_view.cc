@@ -1247,6 +1247,57 @@ void pick_update(bContext *C, ARegion *region, const View3D *v3d, const float2 m
       }
     }
   }
+  /* Preserve an existing point hover while crossing either adjacent visible segment.
+   * This is retention only: clicking or entering from off path still needs a point hit. */
+  if (best_path < 0 && h.picked) {
+    const float retain_radius = settings.pick_radius * U.pixelsize;
+    for (const int pi : plan->paths.index_range()) {
+      const PathData &pd = *plan->paths[pi];
+      if (pd.subject_id != h.pick.subject_id || pd.label != h.pick.label) {
+        continue;
+      }
+      const int i = h.pick.frame - pd.frame_start;
+      if (i < 0 || i >= pd.positions.size() ||
+          !(pd.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD)))
+      {
+        continue;
+      }
+      float a[2];
+      if (ED_view3d_project_float_global(region, pd.positions[i], a, V3D_PROJ_TEST_CLIP_NEAR) !=
+          V3D_PROJ_RET_OK)
+      {
+        continue;
+      }
+      for (const int j : {i - 1, i + 1}) {
+        if (j < 0 || j >= pd.positions.size() ||
+            !(pd.flags[j] & (PATH_FRAME_CACHED | PATH_FRAME_HELD)))
+        {
+          continue;
+        }
+        float b[2];
+        if (ED_view3d_project_float_global(region, pd.positions[j], b, V3D_PROJ_TEST_CLIP_NEAR) !=
+            V3D_PROJ_RET_OK)
+        {
+          continue;
+        }
+        const float2 origin(a[0], a[1]);
+        const float2 segment = float2(b[0], b[1]) - origin;
+        const float length_sq = math::dot(segment, segment);
+        if (length_sq <= 0.0f) {
+          continue;
+        }
+        const float u = math::dot(mval - origin, segment) / length_sq;
+        if (u > 0.0f && u < 1.0f && math::distance(origin + u * segment, mval) < retain_radius) {
+          best_path = pi;
+          best_point = i;
+          break;
+        }
+      }
+      if (best_path >= 0) {
+        break;
+      }
+    }
+  }
   if (best_path >= 0) {
     const PathData &pd = *plan->paths[best_path];
     h.picked = true;
