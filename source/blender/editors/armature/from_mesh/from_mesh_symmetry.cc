@@ -42,6 +42,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 #include "BLI_map.hh"
 #include "BLI_math_vector.hh"
@@ -628,8 +629,8 @@ static bool mirror_half(Graph &g,
    * their toes became hands, the rig was refused and lost an arm. Invariant: a limb of the kept
    * half in `one_way` has exactly one way to the middle line. An edge to the dropped half is not
    * needed for it, and of several edges to the middle line only the one to the thickest node
-   * stays, the other middle nodes are joined to that node on the plane. When such a joint would
-   * leave the mesh, nothing changes for the whole limb. */
+   * stays, the other middle nodes are joined to it on the plane. When such a joint would leave the
+   * mesh, nothing changes for the whole limb. */
   Vector<bool> one_way(n, false);
   Vector<int2> cut, middle_links;
   Vector<bool> seen(n, !no_loops);
@@ -655,29 +656,40 @@ static bool mirror_half(Graph &g,
     if (touches.is_empty()) {
       continue;
     }
-    const int middle =
+    /* The thickest middle node first, then always the one nearest to those (chest, neck, head). */
+    std::iter_swap(
+        touches.begin(),
         std::max_element(touches.begin(), touches.end(), [&](const int2 &a, const int2 &b) {
           return g.Rin[a.y] < g.Rin[b.y];
-        })->y;
-    if (std::any_of(touches.begin(),
-                    touches.end(),
-                    [&](const int2 &t) {
-                      return t.y != middle &&
-                             segment_inside_share(mesh, bvh, P[new_id[middle]], P[new_id[t.y]]) <
-                                 LEAF_INSIDE;
-                    }))
-    {
+        }));
+    Vector<int2> joints;
+    bool inside = true;
+    for (int done = 1; done < touches.size() && inside; done++) {
+      float best = std::numeric_limits<float>::max();
+      int2 joint(0, done);
+      for (const int from : IndexRange(done)) {
+        for (const int to : touches.index_range().drop_front(done)) {
+          const float d = math::distance(P[new_id[touches[from].y]], P[new_id[touches[to].y]]);
+          if (d < best) {
+            best = d;
+            joint = int2(from, to);
+          }
+        }
+      }
+      joints.append(int2(touches[joint.x].y, touches[joint.y].y));
+      std::swap(touches[done], touches[joint.y]);
+      inside = segment_inside_share(
+                   mesh, bvh, P[new_id[joints.last().x]], P[new_id[joints.last().y]]) >=
+               LEAF_INSIDE;
+    }
+    if (!inside) {
       continue;
     }
     for (const int i : limb) {
       one_way[i] = true;
     }
-    for (const int2 &t : touches) {
-      if (t.y != middle) {
-        cut.append(t);
-        middle_links.append(int2(middle, t.y));
-      }
-    }
+    cut.extend(touches.as_span().drop_front(1));
+    middle_links.extend(joints);
   }
   /* BFA - a crossbar: an edge from the kept half to the dropped half (a chair's back bar, an axle,
    * the rim of a wheel) would be cut and its mirror image would leave the two halves apart (the
@@ -718,7 +730,9 @@ static bool mirror_half(Graph &g,
     }
   }
   for (const int2 &e : middle_links) {
-    link(new_id[e.x], new_id[e.y]);
+    if (e.x != e.y) {
+      link(new_id[e.x], new_id[e.y]);
+    }
   }
   for (const Bar &bar : bars) {
     int mirror = -1;
