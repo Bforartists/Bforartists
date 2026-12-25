@@ -168521,8 +168521,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "뼈대를 메시 앞에 그립니다"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "메시를 살펴보고 선택합니다: 분리된 단단한 부품, 천 같은 열린 메시, 두꺼운 덩어리 또는 팔다리"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "메시를 살펴보고 선택합니다: 블록 모양의 캐릭터, 분리된 단단한 부품, 천 같은 열린 메시, 두꺼운 덩어리 또는 팔다리"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -168715,8 +168715,8 @@ msgid "Recognize Parts"
 msgstr "부분 인식"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "손, 발, 머리 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지, 발, 발가락, 머리, 턱, 귀)으로 만들고, 무릎과 팔꿈치를 관절 위치에 둡니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "손, 발, 머리 같은 부분을 인식하여 간단한 템플릿(손바닥, 손가락, 엄지, 발, 발가락, 머리, 턱, 귀)으로 만들고, 무릎과 팔꿈치를 관절 위치에 둡니다. 디테일이 높음이면 머리에 코, 눈썹, 눈도 만듭니다. 인식되지 않은 부분은 기본 결과를 유지합니다"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -169366,6 +169366,26 @@ msgid "Recognized: animal head"
 msgstr "인식함: 동물 머리"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "인식함: 얼굴 (코, 눈, 눈썹)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "인식함: 얼굴 (코, 눈)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "인식함: 얼굴 (눈, 눈썹)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "인식함: 얼굴 (눈)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "인식함: 얼굴 (코)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "블록"
 
@@ -169376,6 +169396,10 @@ msgstr "블록 모양 및 복셀 스타일 메시용: 상자 모양의 부분으
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "셰이프: 블록"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "셰이프: 블록 - 메시가 상자로 이루어져 있음"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

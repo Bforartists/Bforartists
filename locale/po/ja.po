@@ -186006,8 +186006,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "ボーンをメッシュの手前に描画します"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "メッシュを調べて選びます: 分離した剛体パーツ、布のような開いたメッシュ、太い塊、または手足"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "メッシュを調べて選びます: ブロック状のキャラクター、分離した剛体パーツ、布のような開いたメッシュ、太い塊、または手足"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -186200,8 +186200,8 @@ msgid "Recognize Parts"
 msgstr "パーツを認識"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "手、足、頭などのパーツを認識し、シンプルなテンプレート (手のひら、指、親指、足、つま先、頭、あご、耳) で作成します。膝と肘は関節の位置に置かれます。認識されなかった部分は通常の結果のままになります"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "手、足、頭などのパーツを認識し、シンプルなテンプレート (手のひら、指、親指、足、つま先、頭、あご、耳) で作成します。膝と肘は関節の位置に置かれます。細かさが高の場合、頭には鼻、眉、目も作成されます。認識されなかった部分は通常の結果のままになります"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -186851,6 +186851,26 @@ msgid "Recognized: animal head"
 msgstr "認識: 動物の頭"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "認識: 顔 (鼻、目、眉)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "認識: 顔 (鼻、目)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "認識: 顔 (目、眉)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "認識: 顔 (目)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "認識: 顔 (鼻)"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "ブロック"
 
@@ -186861,6 +186881,10 @@ msgstr "ブロック状やボクセル調のメッシュ向け: 箱状のパー�
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "シェイプ: ブロック"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "シェイプ: ブロック - メッシュが箱でできています"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"

@@ -185155,8 +185155,8 @@ msgid "Draw the bones in front of the mesh"
 msgstr "在网格前面绘制骨骼"
 
 # BFA - machine translated, please review
-msgid "Look at the mesh and pick: separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
-msgstr "查看网格并选择：分离的刚性部件、类似布料的开放网格、粗大的团块或肢体"
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "查看网格并选择：方块状角色、分离的刚性部件、类似布料的开放网格、粗大的团块或肢体"
 
 # BFA - machine translated, please review
 msgid "Limbs and Sheets"
@@ -185349,8 +185349,8 @@ msgid "Recognize Parts"
 msgstr "识别部件"
 
 # BFA - machine translated, please review
-msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. What is not recognized keeps the plain result"
-msgstr "识别手、脚和头部等部件，并用简单模板（手掌、手指和拇指、脚和脚趾、头、下颌和耳朵）构建，膝盖和肘部位于各自的关节处。未识别的部分保持普通结果"
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "识别手、脚和头部等部件，并用简单模板（手掌、手指和拇指、脚和脚趾、头、下颌和耳朵）构建，膝盖和肘部位于各自的关节处。细节为高时，头部还会生成鼻子、眉毛和眼睛。未识别的部分保持普通结果"
 
 # BFA - machine translated, please review
 msgid "Recognized: one hand (fingers: %d, thumb)"
@@ -186000,6 +186000,26 @@ msgid "Recognized: animal head"
 msgstr "已识别：动物头部"
 
 # BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "已识别：面部（鼻子，眼睛，眉毛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "已识别：面部（鼻子，眼睛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "已识别：面部（眼睛，眉毛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "已识别：面部（眼睛）"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "已识别：面部（鼻子）"
+
+# BFA - machine translated, please review
 msgid "Blocks"
 msgstr "方块"
 
@@ -186010,6 +186030,10 @@ msgstr "用于方块状和体素风格的网格：切分为盒状部件，每个
 # BFA - machine translated, please review
 msgid "Shape: Blocks"
 msgstr "外形：方块"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "外形：方块 - 网格由盒子组成"
 
 # BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
