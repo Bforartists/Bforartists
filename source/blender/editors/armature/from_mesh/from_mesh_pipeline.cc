@@ -1140,7 +1140,16 @@ static RigResult analyse_once(const AnalysisInput &in,
       }
       leg_pairs |= std::string(v.name) == "added_ends";
     }
-    if (symmetrize_graph(gf, mesh_f, *bvh_f, plane->d, sym_tol, sinfo, prefer_half, leg_pairs)) {
+    if (symmetrize_graph(gf,
+                         mesh_f,
+                         *bvh_f,
+                         plane->d,
+                         sym_tol,
+                         sinfo,
+                         prefer_half,
+                         leg_pairs,
+                         cc.large_to_small))
+    {
       g = std::move(gf);
       inside_radii(g, *bvh_f);
       finish_radii(g);

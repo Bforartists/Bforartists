@@ -587,6 +587,7 @@ static bool mirror_half(Graph &g,
                         Span<int> side,
                         const int H,
                         const int pieces_before,
+                        const bool no_loops,
                         Vector<int> &unsupported_mid,
                         SymmetryInfo &info)
 {
@@ -621,10 +622,68 @@ static bool mirror_half(Graph &g,
       mir_id[i] = new_id[i];
     }
   }
+  /* BFA - review 21 (#7373): a line made from large to small (`no_loops`) was joined to a tree,
+   * and its mirror image can close a loop. The second leg of a standing person often hangs on the
+   * first thigh, or the head on a shoulder: the legs were cut loose from the hips and named arms,
+   * their toes became hands, the rig was refused and lost an arm. Invariant: a limb of the kept
+   * half in `one_way` has exactly one way to the middle line. An edge to the dropped half is not
+   * needed for it, and of several edges to the middle line only the one to the thickest node
+   * stays, the other middle nodes are joined to that node on the plane. When such a joint would
+   * leave the mesh, nothing changes for the whole limb. */
+  Vector<bool> one_way(n, false);
+  Vector<int2> cut, middle_links;
+  Vector<bool> seen(n, !no_loops);
+  for (const int s : kept) {
+    if (side[s] != H || seen[s]) {
+      continue;
+    }
+    Vector<int2> touches;
+    Vector<int> limb = {s};
+    seen[s] = true;
+    for (int read = 0; read < limb.size(); read++) {
+      const int a = limb[read];
+      for (const int b : g.adj[a]) {
+        if (side[b] == 0) {
+          touches.append(int2(a, b));
+        }
+        else if (side[b] == H && !seen[b]) {
+          seen[b] = true;
+          limb.append(b);
+        }
+      }
+    }
+    if (touches.is_empty()) {
+      continue;
+    }
+    const int middle =
+        std::max_element(touches.begin(), touches.end(), [&](const int2 &a, const int2 &b) {
+          return g.Rin[a.y] < g.Rin[b.y];
+        })->y;
+    if (std::any_of(touches.begin(),
+                    touches.end(),
+                    [&](const int2 &t) {
+                      return t.y != middle &&
+                             segment_inside_share(mesh, bvh, P[new_id[middle]], P[new_id[t.y]]) <
+                                 LEAF_INSIDE;
+                    }))
+    {
+      continue;
+    }
+    for (const int i : limb) {
+      one_way[i] = true;
+    }
+    for (const int2 &t : touches) {
+      if (t.y != middle) {
+        cut.append(t);
+        middle_links.append(int2(middle, t.y));
+      }
+    }
+  }
   /* BFA - a crossbar: an edge from the kept half to the dropped half (a chair's back bar, an axle,
    * the rim of a wheel) would be cut and its mirror image would leave the two halves apart (the
    * centre line "falls apart"). It becomes a node ON the plane where the edge crosses it, joined
-   * to the kept end and to its mirror image: the bar stays, now symmetric. */
+   * to the kept end and to its mirror image: the bar stays, now symmetric.
+   * BFA - review 21 (#7373): not for a limb in `one_way`. */
   struct Bar {
     int node;  /* Kept end (index in the new graph). */
     int plane; /* The new plane node. */
@@ -632,7 +691,7 @@ static bool mirror_half(Graph &g,
   Vector<Bar> bars;
   for (const int a : live) {
     for (const int b : g.adj[a]) {
-      if (side[a] == H && side[b] == -H) {
+      if (side[a] == H && side[b] == -H && !one_way[a]) {
         const float dx = g.P[b].x - g.P[a].x;
         const float t = std::min(std::max(dx != 0.0f ? (x0 - g.P[a].x) / dx : 0.5f, 0.0f), 1.0f);
         P.append(float3(
@@ -650,13 +709,16 @@ static bool mirror_half(Graph &g,
   };
   for (const int a : kept) {
     for (const int b : g.adj[a]) {
-      if (new_id[b] >= 0 && a < b) {
+      if (new_id[b] >= 0 && a < b && !cut.contains(int2(a, b)) && !cut.contains(int2(b, a))) {
         link(new_id[a], new_id[b]);
         if (mir_id[a] != new_id[a] || mir_id[b] != new_id[b]) {
           link(mir_id[a], mir_id[b]);
         }
       }
     }
+  }
+  for (const int2 &e : middle_links) {
+    link(new_id[e.x], new_id[e.y]);
   }
   for (const Bar &bar : bars) {
     int mirror = -1;
@@ -811,7 +873,8 @@ bool symmetrize_graph(Graph &g,
                       const float tol,
                       SymmetryInfo &info,
                       const int prefer_half,
-                      const bool leg_pairs)
+                      const bool leg_pairs,
+                      const bool no_loops)
 {
   const int n = g.size();
   Vector<int> live;
@@ -1011,7 +1074,9 @@ bool symmetrize_graph(Graph &g,
     for (const int H : {H_first, -H_first}) {
       SymmetryInfo attempt;
       Vector<int> unsupported;
-      if (mirror_half(g, mesh, bvh, x0, live, sd, side, H, pieces_before, unsupported, attempt)) {
+      if (mirror_half(
+              g, mesh, bvh, x0, live, sd, side, H, pieces_before, no_loops, unsupported, attempt))
+      {
         return true;
       }
       if (H == H_first && round == 0) {

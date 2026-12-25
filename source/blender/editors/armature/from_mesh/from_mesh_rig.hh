@@ -431,6 +431,8 @@ SymmetryViolations symmetry_violations(const RigResult &rig, float size);
  * Make the centre line exactly symmetric about the plane `x = x0` (graph in the frame). Replaces
  * the graph in place and fills Graph::partner / primary / on_plane; returns false (graph
  * untouched) when the mesh does not support the mirrored half.
+ * BFA - #7373, for a Blob only: `prefer_half` is the half to keep (0 = by volume), `leg_pairs`
+ * keeps thin legs off the plane, `no_loops` keeps the tree a tree (one way per limb).
  */
 bool symmetrize_graph(Graph &g,
                       const TriMeshRef &mesh,
@@ -439,7 +441,8 @@ bool symmetrize_graph(Graph &g,
                       float tol,
                       SymmetryInfo &info,
                       int prefer_half = 0,
-                      bool leg_pairs = false);
+                      bool leg_pairs = false,
+                      bool no_loops = false);
 
 /** \} */
 
