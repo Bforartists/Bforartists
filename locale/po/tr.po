@@ -138191,3 +138191,324 @@ msgstr "Eski Hareket Yollarına Pişir"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "Hareket önbelleği: dolduruluyor {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "Bir kısıtlama veya sürücü tarafından hareket ettiriliyor"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "Üst öğelerden birinin ölçeği sıfır"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "Kemik henüz hareket önbelleğinde değil"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "Düzenlenecek anahtar yok"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "Veri başka bir dosyadan bağlantılı"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "NLA ince ayar modunda henüz mümkün değil"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "Bir kanal kilitli"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "Bir kanal susturulmuş"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "Bir eğri pişirilmiş veya değiştiricilerle değiştirilmiş"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "Bir dönüşüm kanalı kilitli"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "Bir dönüşüm kanalında sürücü var"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "Bir kemiğe veya köşeye bağlı"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "Kemik artık yok"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "IK ile hareket ediyor. Bunun yerine IK kontrolünü düzenleyin"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "Yumuşatmalı bir bölüme şeklini değiştirmeden anahtar eklenemez"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "Düzenlenecek bir şey yok"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "Bu karede zaten bir anahtar var"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "Seçili anahtar yok"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "Bu rig önbelleğe alınamıyor, noktaları düzenlenemez"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "Zaman esnetme ile mümkün değil"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "Kanalların anahtarları farklı karelerde"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "Sabit bir bölümün aralığı yoktur"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "Tek anahtarla izlenecek bir yay yok"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "Aralık için önce ve sonra birer anahtar gerekir"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "Üst öğe hareket ediyor: yol biraz kayar"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "Anahtarı taşı"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "Kare {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "Yol boyunca kaydır"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr ", yoldan {:.3f} m uzakta"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "Tutamacı taşı"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "Aralığı değiştir"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "(sınır)"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr ", {} anahtar"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr ", {} düzenlenemiyor"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "Yollar Nesne Modunda ve Poz Modunda düzenlenebilir"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "Yolun nesnesi"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "Varsa yolun kemiği"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "Yol noktasının karesi"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "Anahtarın pozunu taşı"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "Zamanda kaydır"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "Anahtarı yol boyunca zamanda taşı"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "Anahtarın pozunu yol üzerinde ileriye ayarla"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "Bir teğet tutamacını taşı"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "Kareleri sıklaştır veya seyrelt"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "Onaylamak için bırakın, iptal için Esc veya sağ tık"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "Otomatik anahtar kapalıyken de anahtarlar yazılır"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "Önce bir yol noktasına tıklayın"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "3D Görünüm Hareket Yolu"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "Anahtarı seçime ekle veya çıkar"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "Yol noktasının menüsünü aç"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "Bir hareket yolu noktasının anahtarını animasyon düzenleyicilerinde de seç"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "Gösterilen tüm hareket yollarının anahtarlarını seç veya seçimi kaldır"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "Hareket yollarının anahtar noktalarını kutuyla seç, Shift ekler, Ctrl çıkarır"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "Bir yol noktasını sürükleyin: anahtarı taşır, Shift ile zamanda, Ctrl ile yol boyunca"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "Sürüklemenin neyi değiştirdiği"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "Sol veya sağ tutamaç"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "Yol noktasının hareketi"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "Anahtarın zamanda kaydığı kare sayısı"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "Boyunca"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "Hedeflenen yol karesi"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "Tutamacın gideceği yer"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "Hareketi değiştirmeden hareket yoluna anahtar ekle"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "Seçili yol noktalarındaki kemiğin veya nesnenin tüm anahtarlarını sil"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "Hareket yollarının seçili anahtarlarının tutamaç türünü ayarla"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "Yol Noktası"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "Hareket Yolu Anahtarları"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "Yolları Düzenle"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "Animasyonu değiştirmek için yolların anahtar noktalarını tıklayıp sürükleyin"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "Seçili anahtar noktaların teğet tutamaçları"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "Yol Anahtarını Seç"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "Tüm Yol Anahtarlarını Seç"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "Yol Anahtarlarını Kutuyla Seç"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "Hareket Yolunu Düzenle"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "Yol Anahtarı Ekle"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "Yol Anahtarlarını Sil"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "Yol Tutamaç Türünü Ayarla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "Buraya Anahtar Ekle"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "Hiçbirini Seçme"

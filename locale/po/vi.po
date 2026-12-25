@@ -185310,3 +185310,324 @@ msgstr "Nướng thành Đường Chuyển Động Cũ"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "Bộ đệm chuyển động: đang nạp {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "Bị di chuyển bởi ràng buộc hoặc trình điều khiển"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "Một đối tượng cha có tỷ lệ bằng không"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "Xương chưa có trong bộ đệm chuyển động"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "Không có khóa nào để sửa"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "Dữ liệu được liên kết từ tệp khác"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "Chưa thể thực hiện trong chế độ tinh chỉnh NLA"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "Một kênh đang bị khóa"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "Một kênh đang bị tắt tiếng"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "Một đường cong đã được nướng hoặc bị bộ sửa đổi thay đổi"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "Một kênh biến đổi đang bị khóa"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "Một kênh biến đổi có trình điều khiển"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "Đang làm con của xương hoặc đỉnh"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "Xương không còn nữa"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "Bị IK di chuyển. Hãy sửa bộ điều khiển IK"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "Đoạn có giảm chấn không thể thêm khóa mà giữ nguyên hình dạng"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "Không có gì để sửa"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "Khung hình này đã có khóa"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "Chưa chọn khóa nào"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "Không thể lưu đệm rig này nên không sửa được các điểm"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "Không thể thực hiện khi co giãn thời gian"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "Các kênh đặt khóa ở những khung hình khác nhau"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "Đoạn không đổi không có khoảng cách"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "Chỉ có một khóa nên không có cung để đi theo"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "Chỉnh khoảng cách cần có khóa trước và sau"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "Đối tượng cha di chuyển: đường đi hơi lệch"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "Di chuyển khóa"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "Khung hình {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "Trượt dọc đường đi"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr ", lệch đường đi {:.3f} m"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "Di chuyển tay cầm"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "Đổi khoảng cách"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "(giới hạn)"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr ", {} khóa"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr ", {} không sửa được"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "Có thể sửa đường đi trong Chế độ Đối tượng và Chế độ Tư thế"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "Đối tượng của đường đi"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "Xương của đường đi, nếu có"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "Khung hình của điểm đường đi"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "Di chuyển tư thế của khóa"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "Trượt thời gian"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "Di chuyển khóa theo thời gian dọc đường đi"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "Đặt tư thế của khóa xa hơn trên đường đi"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "Di chuyển một tay cầm tiếp tuyến"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "Dồn hoặc giãn các khung hình"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "Thả để xác nhận, Esc hoặc chuột phải để hủy"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "Khóa vẫn được ghi khi tắt tự động đặt khóa"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "Hãy bấm vào một điểm đường đi trước"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "Khung nhìn 3D: đường chuyển động"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "Thêm khóa vào vùng chọn hoặc bỏ ra"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "Mở trình đơn của điểm đường đi"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "Chọn khóa của một điểm đường đi, cả trong các trình sửa hoạt ảnh"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "Chọn hoặc bỏ chọn khóa của mọi đường đi đang hiển thị"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "Chọn các điểm khóa của đường đi bằng khung, Shift để thêm, Ctrl để bớt"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "Kéo một điểm đường đi: di chuyển khóa, giữ Shift theo thời gian, giữ Ctrl dọc đường đi"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "Thao tác kéo thay đổi gì"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "Tay cầm trái hoặc phải"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "Độ dịch chuyển của điểm đường đi"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "Số khung hình khóa dịch theo thời gian"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "Dọc theo"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "Khung hình đang nhắm tới trên đường đi"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "Vị trí đặt tay cầm"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "Chèn khóa lên đường chuyển động mà không đổi chuyển động"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "Xóa mọi khóa của xương hoặc đối tượng tại các điểm đã chọn"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "Đặt kiểu tay cầm cho các khóa đã chọn của đường đi"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "Điểm đường đi"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "Khóa đường chuyển động"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "Sửa đường đi"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "Bấm và kéo các điểm khóa trên đường đi để đổi hoạt ảnh"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "Tay cầm tiếp tuyến của các điểm khóa đã chọn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "Chọn khóa đường đi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "Chọn mọi khóa đường đi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "Chọn khung khóa đường đi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "Sửa đường chuyển động"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "Chèn khóa đường đi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "Xóa khóa đường đi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "Đặt kiểu tay cầm đường đi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "Chèn khóa tại đây"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "Bỏ chọn hết"

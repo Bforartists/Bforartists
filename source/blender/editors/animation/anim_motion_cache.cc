@@ -2568,8 +2568,10 @@ static void ensure_hooks()
 Handle find(Main *bmain, const Scene *scene, const ViewLayer *view_layer, const Object *subject)
 {
   for (std::unique_ptr<Cache> &c : registry()) {
+    /* The session uid too: a new object can get the address of a deleted one before the cache of
+     * the old one is purged. */
     if (c->bmain == bmain && c->scene == scene && c->view_layer == view_layer &&
-        c->subject == subject)
+        c->subject == subject && (!subject || c->subject_uid == subject->id.session_uid))
     {
       return Handle{c->handle_id};
     }

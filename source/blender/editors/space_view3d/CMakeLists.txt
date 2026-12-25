@@ -33,6 +33,8 @@ set(SRC
   view3d_gizmo_forcefield.cc
   view3d_gizmo_geometry_nodes.cc
   view3d_gizmo_light.cc
+  # BFA - Motion View: the gizmo of the editable motion paths.
+  view3d_gizmo_motion_path.cc
   view3d_gizmo_navigate.cc
   view3d_gizmo_navigate_type.cc
   view3d_gizmo_preselect.cc
