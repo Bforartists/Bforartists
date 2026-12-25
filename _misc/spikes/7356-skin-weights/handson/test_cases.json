@@ -1,0 +1,14 @@
+[
+ {"case": "biped_light", "label": "Clean biped (light)"},
+ {"case": "body_male_realistic", "label": "Detailed body (slow with new method)"},
+ {"case": "hand_realistic", "label": "Hand"},
+ {"case": "hand_closed", "label": "Closed hand (fingers touching)"},
+ {"case": "biped_light_arm_on_torso", "label": "Arms near the torso (light)"},
+ {"case": "heavy_arm_touch", "label": "Arms pressed on the torso (heavy)"},
+ {"case": "biped_heavy_dressed", "label": "Dressed body (hair, shirt, shoes, trousers)"},
+ {"case": "quad_dog", "label": "Dog"},
+ {"case": "biped_light_tiny", "label": "Tiny biped (about 2 cm)"},
+ {"case": "biped_light_far8", "label": "Biped 8 m away from the origin"},
+ {"case": "biped_light_far100", "label": "Biped 100 m away from the origin"},
+ {"case": "hand_off5", "label": "Hand 5 m away from the origin"}
+]

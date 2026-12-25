@@ -2,12 +2,56 @@
 
 Draft 1, 17 December 2026. Status: proposal, nothing built yet. Task: #7356, under the Tier 0 parent #7166.
 
+> 🗓️ **Update, 23 December 2026:** the research round is done, as Python prototypes only; nothing was built in C++. Read the [decisions](#-decisions-19-december-2026) and the [research outcome](#-research-outcome-december-2026) first. The text below is draft 1, with dated notes where the research says otherwise.
+
 Companion documents:
 
 - `anim-rig-02-rigging-addon.md`: skinning in the rig builder (3.7), which this document works out.
 - `anim-rig-07-addon-survey.md`: what existing weight tools offer (sections 8 and 18).
 - `anim-rig-08-rig-description.md`: how a rig says which bone belongs to which part.
 - The measured comparison of #7180, in `_misc/spikes/7180-addon-comparison/FINDINGS.md`.
+
+## ✅ Decisions, 19 December 2026
+
+| Question | Decision |
+|---|---|
+| Name in the menu | **"With Volume Weights"** |
+| Joint ring | It **reads and writes the envelope radius** of the bone (option A) |
+| Repair of today's automatic weights | Ships as **an own fix**, and stays a Bforartists change |
+| Clothes | **One body** with the skin by default, plus an option to copy from the skin below |
+
+## 🔬 Research outcome, December 2026
+
+**In one paragraph.** 🧪 Today's automatic weights depend on where the character stands, and to a lesser degree on how big it is; the position fault is the same in plain Blender. They can fail outright far from the origin, when tiny or on a very dense mesh, and they leave hidden pieces without weights. **The repair of today's method is a go:** it keeps the test bench's decision rule in 48 of 48 cases against today and solves 3 of today's 4 failures, with "centre" all 4 and 46 of 48. **"With Volume Weights" is a stop as a shipped option and stays research:** it keeps the rule in only 22 of 48 cases. A hybrid of both was tried and closed (not independently reviewed). Full record: [go or stop](spikes/7356-skin-weights/RESULT.md).
+
+### 🎨 For artists
+
+| | What you can expect |
+|---|---|
+| 🩹 **Repair** (go) | Today's look, or very close to it, where today works. No more "failed to find solution", tiny and very dense meshes get weights. To be built in C++ |
+| 🧊 **With Volume Weights** (research only) | A little less weight on the next finger. But skins modelled into each other and thick clothes come out wrong, and the clothes give no warning |
+| ⭕ **Joint ring** | Works at an elbow, knee or finger. Not where three or more bones meet |
+| 🔀 **Hybrid** (closed) | Took about half of the forearm's weight off a loose sleeve |
+
+### 🔧 Technical details
+
+| | Repair | With Volume Weights |
+|---|---|---|
+| Decision rule against today | 48 of 48 (with "centre" 46 of 48) | 22 of 48 (23 of 48 with measured rings) |
+| Today's 4 failed cases | 3 solved (with "centre" all 4) | all 4 give weights |
+| Time, detailed bodies and head | under 5 s | 18 to 115 s |
+| Time, 540,000 points (not rerun by a review) | about 2 minutes | 34 s |
+| State | Python wrapper around today's operator | Python and numpy prototype |
+
+Open for the maintainer, not decided:
+
+1. **How a ring drag is stored:** the bone's envelope radius as decided on 19 December, or a marked factor on the bone as the last review proposes (many rigs carry radii of their own).
+2. **What a ring means where three or more bones meet.**
+3. **Loose clothes with no bone inside:** whether "one body", as decided on 19 December, stays the default for thick ones too.
+4. **Skipping the triangles of a ray's own point:** whether that fix goes in. It changes characters at the origin too.
+5. **A reference:** no hand-weighted character exists to compare with.
+
+The hands-on test by the maintainer is **pending**.
 
 ## 🌍 At a glance
 
@@ -27,6 +71,8 @@ a cut, not by repainting. The result is ordinary vertex groups.
 | 🔒 | **Hand painting is safe.** A protected area is never overwritten |
 | 📄 | **A plain file.** Vertex groups only, the same in Blender |
 
+> 🗓️ **Note, 23 December 2026:** the table above is the goal of draft 1. The prototype gave every point a weight. It kept separate skins apart, but not skins that cross, and its ring works at simple joints only.
+
 ## 🎨 For artists
 
 ### Why weights are tedious today
@@ -45,6 +91,8 @@ line. If something is in the way, it finds none.
 The heat no longer travels along the skin. It travels through the inside, as if the character were
 solid. Sleeve, arm and button become one body, so all of them get warm. The cubes exist only during
 the calculation. They are a cage that builds itself, and the artist never sees or edits it.
+
+> 🗓️ **Note, 23 December 2026:** a thick sleeve joined at one end does not get warm from the bone inside it: in the prototype its lower part got no weight from the forearm. Single-sheet clothes follow the skin.
 
 A solid body has one weakness: fingers that touch become one lump. That is where the bones help.
 
@@ -84,6 +132,8 @@ blends from one bone to the next.
 Why A is safe: the Armature modifier made by the parent operators deforms by vertex groups and ignores
 envelopes. Changing a radius does not move such a mesh. The exception is a modifier with Bone Envelopes
 switched on, so the tool checks for one and, if it finds it, does not write radii.
+
+> 🗓️ **Note, 23 December 2026:** the radius alone cannot tell a ring the artist dragged from one a rig builder, a rescale or a moved joint wrote, and the first run overwrites a rig's own radii. How a drag is stored is open again. The faults found on other rigs are in how our method reads radii, not in those rigs.
 
 Points to respect:
 
@@ -125,6 +175,8 @@ Decided by the maintainer on 17 December 2026: no new licences in the repository
 6. **Read back.** Each vertex reads the cubes around it, then small influences are removed, the number
    of bones is limited and the sum is set to 1. A vertex no cube reached takes the value of the nearest one that has heat.
 
+> 🗓️ **Note, 23 December 2026:** what worked in the prototype differs in two points: a cube counts as solid when its **centre** is inside, and each bone is held in a **core** half as thick as the limb. A bone as a thin line gave blends about 2.7 times wider than today's.
+
 **Why this form.** Held at 1 and 0, the results for all bones add up to 1 in every cube that is linked
 to a bone, and stay between 0 and 1. Cubes without a link to any bone are found before solving, so an isolated piece cannot make the whole solve fail.
 
@@ -143,6 +195,8 @@ This is the riskiest part, because a wall in the wrong place makes a hard crease
 | **Rig distance.** The bones are close in space but far apart along the rig | Arm against the body, left and right leg | Where exactly the wall starts |
 | **Spheres.** The body narrows between two rows of spheres | Webbing between fingers | Flat parts such as palms and fins |
 
+> 🗓️ **Note, 23 December 2026:** of the three signals, the skin itself works: two skins with air between them are found reliably. It fails as soon as skins cross by about 0.2 mm on an adult body. Walls from spheres and the skeleton harmed real joints and are off. Skins fused or pushed together are not solved.
+
 A wall always ends before the place where the parts grow together. The drawn cut is the fallback.
 
 ### 3. Repair of today's automatic weights
@@ -152,6 +206,8 @@ Independent of the new method, and useful by itself. From #7180, all in `meshlap
 1. Bring mesh and bones to a unit size, because a fixed tolerance drops small triangles.
 2. Solve each connected piece alone. Today the first bone that fails ends the loop.
 3. Fill points without heat from the nearest weighted surface.
+
+> 🗓️ **Note, 23 December 2026:** there is a fourth cause. A ray can be stopped by the triangles of the very point it starts from, so results depend on where the character stands. Fixing that changes characters at the origin too, and the size repair slightly changes realistic bodies that have tiny triangles. So "only where the old method fails" does not hold for those two. The decision of 19 December: the repair stays a Bforartists change.
 
 This changes results only where the old method fails or drops small triangles. That has to be proven on clean meshes before it ships. It
 could also be offered to Blender.
@@ -179,6 +235,8 @@ which uses the weights to know which part is under the mouse.
 - **Good weights do not cure the collapse** of a strongly twisted joint. That belongs to the deformation, not the weights.
 - **Flat rigs** such as cutouts are one cube thick. To be tested, not assumed.
 
+> 🗓️ **Note, 23 December 2026:** two more limits were measured: thick clothes joined at one end, and skins that cross. The clothes fail without a warning.
+
 ## 🗺️ Steps and measurements
 
 | Step | What | Ends with |
@@ -194,7 +252,7 @@ Numbers to beat, all from earlier rounds:
 
 | Measured | Today's automatic weights | Target, or best seen so far |
 |---|---|---|
-| Points without weights, Mixamo character at its own size (#7180) | 18,705 of 18,705 | None |
+| Points without weights, a character from a commercial library at its own size (#7180) | 18,705 of 18,705 | None |
 | Average pose error, same character scaled up (#7180) | 0.66 % of its height | 0.14 % with gaps filled, 0.06 % with the tool compared |
 | Limb follows its bone, test shapes (#7301) | 0.94 | At least the same |
 | Worst stretched edge, middle value (#7301) | 2.1 times | At least the same |
@@ -207,7 +265,11 @@ idea, were worse than today's method (0.85 and 7.2 times). So the spheres guide 
 clearly better, and the time on the heavy character is acceptable. **Stop** when walls cannot be found
 reliably. The repair of step 2 and the joint ring stay useful in that case.
 
+> 🗓️ **Note, 23 December 2026:** steps 1 to 5 were done as prototypes (step 2 as a wrapper, no C++; step 5 without a gizmo, and the try by hand is pending). Step 6: **go** for the repair, **stop** for Volume Weights as a shipped option. The stop came from joints, borders, crossing skins and clothes rather than from walls alone.
+
 ## ❓ Open questions for the maintainer
+
+> 🗓️ **Note, 23 December 2026:** all four were answered on 19 December 2026, see [decisions](#-decisions-19-december-2026). New open points are in the [research outcome](#-research-outcome-december-2026).
 
 1. **Name in the menu.** "With Smart Weights", "With Volume Weights", or another?
 2. **Joint ring writes the envelope radius.** Agreed as proposed in option A?
