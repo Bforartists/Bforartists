@@ -22,8 +22,8 @@
  * - On a symmetric shape a thick further tip can be the mirror image of a tip that has a line. It
  *   gets no line of its own, the half with the line is noted for the symmetry step
  *   (#Builder::note_twin).
- * - On a symmetric shape, pairs of legs that stand on the ground and got no line are found from
- *   the ground up, whatever their size (#Builder::ground_legs).
+ * - Legs that stand on the ground and got no line are found from the ground up, whatever their
+ *   size, on a symmetric shape in pairs (#Builder::ground_legs).
  * - The pieces are joined by the cheapest segments that stay inside.
  * - A body that has only limbs to its sides gets a short bone of its own (#Builder::body_bone).
  *
@@ -335,6 +335,8 @@ class Builder {
   /** The solid and the grid are symmetric to the middle of X, the plane at `plane`. */
   bool mirrored = false;
   float plane = 0.0f;
+  /** Up of the shape in the grid. Variation turns the grid about X. */
+  float3 up = float3(0.0f, 0.0f, 1.0f);
   /** #body_bone added its node. */
   bool has_body_bone = false;
   /** Ends of the centre line that #ground_legs added. */
@@ -954,10 +956,13 @@ class Builder {
 
   /**
    * BFA - review 20 (#7373): a short leg under a big round body is smaller than every feature the
-   * balls find. Invariant: a line is added only for a mirrored pair of legs that have no node with
-   * a bone in their lower half. A leg hangs on the end of its own line when that one stops in its
-   * upper half, else on a node of the body whose ball reaches the mirror plane, never on another
-   * limb. The leg below the plane is the mirror image of the one above.
+   * balls find. Invariant: a line is added only for legs without a node with a bone in their lower
+   * half, on a symmetric shape only for a mirrored pair where neither has one, and the leg below
+   * the plane is the mirror image of the one above. A leg hangs on the end of its own line when
+   * that one stops in its upper half, else on a node of the body, never on another limb. On a
+   * symmetric shape that is a node whose ball reaches the mirror plane, with a node for the hips
+   * (#hips) in between when the body ends well above the legs. Without a plane it is a thick node
+   * close to the leg.
    */
   void ground_legs()
   {
@@ -1252,7 +1257,7 @@ class Builder {
     if (!left || !right) {
       return;
     }
-    const float3 top = nodes[body] + float3(0.0f, 0.0f, BODY_BONE * radii[body]);
+    const float3 top = nodes[body] + up * (BODY_BONE * radii[body]);
     const int node = this->add(top, 0.5f * radii[body], grid.index(grid.cell_at(top)));
     edges.append(int2(body, node));
     has_body_bone = true;
@@ -1425,6 +1430,9 @@ CentreLine blob_centre_line(const TriMeshRef &mesh,
   Builder builder(grid, solid, D, diagonal, rules);
   builder.mirrored = settings.mirrored;
   builder.plane = settings.mirrored ? settings.mirror_d : 0.0f;
+  if (settings.turn_angle != 0.0f) {
+    builder.up = turn(pivot + float3(0.0f, 0.0f, 1.0f), settings.turn_angle) - pivot;
+  }
   if (builder.largest < THIN_SHAPE * diagonal) {
     r_thin = true;
     return out;
