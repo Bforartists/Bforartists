@@ -21,7 +21,7 @@
  *   and one more for every further slender tip (fingers that touch at their roots, legs).
  * - On a symmetric shape a thick further tip can be the mirror image of a tip that has a line. It
  *   gets no line of its own, the half with the line is noted for the symmetry step
- *   (#Builder::is_twin).
+ *   (#Builder::note_twin).
  * - On a symmetric shape, pairs of legs that stand on the ground and got no line are found from
  *   the ground up, whatever their size (#Builder::ground_legs).
  * - The pieces are joined by the cheapest segments that stay inside.
@@ -130,6 +130,11 @@ constexpr float LEG_SHARE = 0.5f;
 /** Legs come in numbers: one is a stem, more are a fringe. */
 constexpr int LEGS_MIN = 2;
 constexpr int LEGS_MAX = 8;
+/** The hips above a pair of legs are at least this many leg radii thick ... */
+constexpr float HIPS_THICK = 0.75f;
+/** ... and at least this share of the way from the body to them is inside (a belt or a loincloth
+ * makes a fold). */
+constexpr float HIPS_INSIDE = 0.8f;
 /** ... and only a node at least this share of the largest radius of the shape is a body. */
 constexpr float BODY_LARGEST = 0.7f;
 /** Change of `alpha` by a Variation number. */
@@ -319,7 +324,8 @@ class Builder {
   Vector<int2> edges;
   /** A part of a core is a disc. */
   bool flat = false;
-  /** The sides of the lines #is_twin found a twin for: bit 1 = above the plane, bit 2 = below. */
+  /** The sides of the lines #note_twin found a twin for: bit 1 = above the plane, bit 2 = below.
+   */
   int twin_sides = 0;
   /** The solid and the grid are symmetric to the middle of X, the plane at `plane`. */
   bool mirrored = false;
@@ -692,28 +698,27 @@ class Builder {
   /**
    * BFA - review 20 (#7373): hands-on test, standing people had no arm bones. Both arms are one
    * feature here: the first tip always has a line, the second is too thick for one, and the
-   * symmetry step then could keep the half without the line. Invariant: true when the mirror image
-   * of `tip` is one of the tips that have a line, and the side of that line is added to
-   * #twin_sides. Never for a tip on or near the mirror plane, that one is its own image. No node
-   * is added: the symmetry step mirrors the half that has the line.
+   * symmetry step then could keep the half without the line. Invariant: when the mirror image of
+   * `tip` is one of the tips that have a line, the side of that line is added to #twin_sides.
+   * Never for a tip on or near the mirror plane, that one is its own image. No node is added: the
+   * symmetry step mirrors the half that has the line.
    */
-  bool is_twin(const int64_t tip, Span<int64_t> tips)
+  void note_twin(const int64_t tip, Span<int64_t> tips)
   {
     if (!mirrored) {
-      return false;
+      return;
     }
     int3 image = grid.cell(tip);
     image.x = grid.dims.x - 1 - image.x;
     if (std::abs(image.x - grid.cell(tip).x) <= 2.0f * TWIN_CELLS) {
-      return false;
+      return;
     }
     for (const int64_t other : tips) {
       if (math::distance(float3(grid.cell(other)), float3(image)) <= TWIN_CELLS) {
         twin_sides |= grid.centre(other).x > plane ? 1 : 2;
-        return true;
+        return;
       }
     }
-    return false;
   }
 
   /**
@@ -733,7 +738,7 @@ class Builder {
     for (const int64_t i : used) {
       on_line[i] = 1;
     }
-    /* BFA - review 20 (#7373): the tips that have a line, for #is_twin. */
+    /* BFA - review 20 (#7373): the tips that have a line, for #note_twin. */
     Vector<int64_t> tips;
     if (!made.is_empty()) {
       tips.append(first.last());
@@ -772,7 +777,7 @@ class Builder {
        * its twin. */
       const bool thick = thickness > BRANCH_THIN * largest;
       if (thick && beyond >= BRANCH_SLENDER * thickness) {
-        this->is_twin(tip, tips);
+        this->note_twin(tip, tips);
       }
       if (beyond < BRANCH_SLENDER * thickness || thick) {
         on_line[tip] = 1;
@@ -994,12 +999,19 @@ class Builder {
         }
       }
       const int middle = grid.cell(leg.layers[leg.layers.size() / 2][0]).z;
-      bool has_line = false;
+      bool above_line = false, below_line = false;
       for (const int n : IndexRange(old)) {
         const int64_t c = node_cell[n];
-        has_line |= linked[n] && grid.cell(c).z <= middle && (inside[c] || inside[image_cell(c)]);
+        if (linked[n] && grid.cell(c).z <= middle) {
+          above_line |= bool(inside[c]);
+          below_line |= bool(inside[image_cell(c)]);
+        }
       }
-      if (has_line) {
+      if (above_line != below_line) {
+        /* Only one leg of the pair has a line: the symmetry step should keep that half. */
+        twin_sides |= above_line ? 1 : 2;
+      }
+      if (above_line || below_line) {
         continue;
       }
       /* From the top: the middle of every layer, about one point per #NODE_SPACING radii. */
@@ -1062,6 +1074,29 @@ class Builder {
       }
       if (other < 0) {
         continue;
+      }
+      if (!own) {
+        /* The body can end well above the legs (a chest), the thighs would start in it. The hips
+
+         * * then get a node: the lowest place above the legs, on the way to the body, that is
+         * about
+         * as thick as a leg. */
+        const float3 from(plane, points[0].y, points[0].z + radius);
+        const float way = math::distance(from, nodes[target]) - radii[target];
+        for (float d = 0.0f; d < way; d += this->h()) {
+          const float3 p = from + math::normalize(nodes[target] - from) * d;
+          const int3 at = grid.cell_at(p);
+          if (grid.has(at) && D[grid.index(at)] >= HIPS_THICK * radius) {
+            if (this->inside_share(nodes[target], p) >= HIPS_INSIDE &&
+                this->inside_share(p, points[0]) >= JOIN_INSIDE)
+            {
+              const int hips = this->add(p, D[grid.index(at)], grid.index(at));
+              edges.append(int2(target, hips));
+              target = other = hips;
+            }
+            break;
+          }
+        }
       }
       int above = target, below = other;
       for (const int k : points.index_range()) {
