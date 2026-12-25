@@ -186226,3 +186226,324 @@ msgstr "従来のモーションパスにベイク"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "モーションキャッシュ: 読み込み中 {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "コンストレイントまたはドライバーで動いています"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "親のスケールがゼロです"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "ボーンはまだモーションキャッシュにありません"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "編集できるキーがありません"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "データは別のファイルからリンクされています"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "NLA 微調整モードではまだできません"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "チャンネルがロックされています"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "チャンネルがミュートされています"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "カーブがベイク済みか、モディファイアーで変化しています"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "トランスフォームのチャンネルがロックされています"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "トランスフォームのチャンネルにドライバーがあります"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "ボーンまたは頂点にペアレントされています"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "ボーンがなくなりました"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "IK で動いています。IK コントロールを編集してください"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "イージングのある区間は、形を変えずにキーを追加できません"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "編集するものがありません"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "このフレームにはすでにキーがあります"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "キーが選択されていません"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "このリグはキャッシュできないため、ポイントを編集できません"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "タイムストレッチ中はできません"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "チャンネルのキーのフレームが一致していません"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "一定の区間には間隔の変化がありません"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "キーがひとつでは、たどる弧がありません"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "間隔の調整には前後のキーが必要です"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "親が動くため、パスが少しずれます"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "キーを移動"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "フレーム {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "パスに沿ってスライド"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr "、パスから {:.3f} m"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "ハンドルを移動"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "間隔を変更"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "（限界）"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr "、{} キー"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr "、{} 個は編集できません"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "パスはオブジェクトモードとポーズモードで編集できます"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "パスのオブジェクト"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "パスのボーン（ある場合）"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "パスのポイントのフレーム"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "キーのポーズを移動します"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "時間をずらす"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "パスに沿ってキーを時間移動します"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "キーのポーズをパスの先に合わせます"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "接線ハンドルを移動します"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "フレームを詰めるか広げます"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "放すと確定、Esc か右クリックでキャンセル"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "自動キー挿入がオフでもキーは書き込まれます"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "先にパスのポイントをクリックしてください"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "3D ビュー モーションパス"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "キーを選択に追加または除外します"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "パスのポイントのメニューを開きます"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "モーションパスのポイントのキーを、アニメーションエディターでも選択します"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "表示中のすべてのモーションパスのキーを選択または選択解除します"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "矩形内のモーションパスのキーポイントを選択します。Shift で追加、Ctrl で除外"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "パスのポイントをドラッグ：キーを移動。Shift で時間移動、Ctrl でパスに沿って移動"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "ドラッグで変更する内容"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "左または右のハンドル"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "パスのポイントの移動量"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "キーを時間移動するフレーム数"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "沿った位置"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "狙っているパスのフレーム"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "ハンドルの移動先"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "動きを変えずにモーションパス上にキーを挿入します"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "選択したパスのポイントにある、ボーンやオブジェクトの全キーを削除します"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "モーションパスの選択キーのハンドルタイプを設定します"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "パスのポイント"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "モーションパスのキー"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "パスを編集"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "パスのキーフレームのポイントをクリックやドラッグしてアニメーションを変更します"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "選択したキーフレームのポイントの接線ハンドル"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "パスのキーを選択"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "すべてのパスのキーを選択"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "パスのキーをボックス選択"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "モーションパスを編集"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "パスのキーを挿入"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "パスのキーを削除"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "パスのハンドルタイプを設定"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "ここにキーを挿入"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "すべて選択解除"

@@ -115643,3 +115643,324 @@ msgstr "運動快取：正在填充 {}/{}"
 # BFA - machine translated, please review
 msgid "Cannot edit external library data"
 msgstr "無法編輯外部資料庫的資料"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "由約束或驅動器移動"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "某個父級的縮放為零"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "骨骼尚未進入運動快取"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "沒有可編輯的關鍵影格"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "資料連結自另一個檔案"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "暫時無法在 NLA 調整模式下進行"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "有通道已鎖定"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "有通道已靜音"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "有曲線已烘焙或被修改器改變"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "有變換通道已鎖定"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "有變換通道帶有驅動器"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "父級為骨骼或頂點"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "骨骼已不存在"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "由 IK 移動。請改為編輯 IK 控制器"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "帶緩動的區段插入關鍵影格會改變形狀"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "沒有可編輯的內容"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "此影格已有關鍵影格"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "未選取關鍵影格"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "無法快取此綁定，其路徑點不可編輯"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "啟用時間拉伸時無法操作"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "各通道的關鍵影格位於不同影格"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "恆定區段沒有間距"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "只有一個關鍵影格時沒有可沿用的弧線"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "調整間距需要前後都有關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "父級在運動：路徑會略有偏移"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "移動關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "影格 {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "沿路徑滑動"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr "，偏離路徑 {:.3f} 公尺"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "移動控制柄"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "變更間距"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "（已到極限）"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr "，{} 個關鍵影格"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr "，{} 個無法編輯"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "路徑可在物體模式和姿態模式下編輯"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "路徑所屬物體"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "路徑所屬骨骼（如有）"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "路徑點的影格"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "移動關鍵影格的姿態"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "時間偏移"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "沿路徑在時間上移動關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "將關鍵影格姿態設到路徑更前方"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "移動切線控制柄"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "使影格更密或更疏"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "放開確認，按 Esc 或滑鼠右鍵取消"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "即使關閉自動插幀也會寫入關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "請先點擊一個路徑點"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "3D 視圖運動路徑"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "將關鍵影格加入或移出選取"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "開啟路徑點選單"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "選取運動路徑點的關鍵影格，動畫編輯器中同步"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "選取或取消選取所有顯示路徑的關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "框選運動路徑的關鍵點，Shift 新增，Ctrl 移除"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "拖動路徑點：移動關鍵影格，按住 Shift 調整時間，按住 Ctrl 沿路徑移動"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "拖動所變更的內容"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "左側或右側控制柄"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "路徑點的移動量"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "關鍵影格在時間上移動的影格數"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "沿路徑"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "瞄準的路徑影格"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "控制柄的目標位置"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "在運動路徑上插入關鍵影格而不改變運動"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "刪除所選路徑點處骨骼或物體的所有關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "設定運動路徑所選關鍵影格的控制柄類型"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "路徑點"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "運動路徑關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "編輯路徑"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "點擊並拖動路徑上的關鍵影格點以修改動畫"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "所選關鍵影格點的切線控制柄"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "選取路徑關鍵影格"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "選取所有路徑關鍵影格"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "框選路徑關鍵影格"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "編輯運動路徑"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "插入路徑關鍵影格"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "刪除路徑關鍵影格"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "設定路徑控制柄類型"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "在此插入關鍵影格"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "全不選"

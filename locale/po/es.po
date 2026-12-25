@@ -185275,3 +185275,324 @@ msgstr "Precalcular a trayectorias antiguas"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "Caché de movimiento: llenando {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "Lo mueve una restricción o un controlador"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "Un superior tiene escala cero"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "El hueso aún no está en la caché de movimiento"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "No hay fotogramas clave que editar"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "Los datos están vinculados desde otro archivo"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "Aún no es posible en el modo de ajuste NLA"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "Hay un canal bloqueado"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "Hay un canal silenciado"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "Una curva está horneada o modificada por modificadores"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "Hay un canal de transformación bloqueado"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "Un canal de transformación tiene un controlador"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "Emparentado a un hueso o vértice"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "El hueso ya no existe"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "Lo mueve la IK. Edita el control IK"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "Un segmento con suavizado no admite un fotograma clave sin cambiar su forma"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "Nada que editar"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "Ya hay un fotograma clave en este fotograma"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "No hay ningún fotograma clave seleccionado"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "Este rig no se puede guardar en caché, sus puntos no se pueden editar"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "No es posible con estiramiento de tiempo"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "Los canales tienen claves en fotogramas distintos"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "Un segmento constante no tiene espaciado"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "Con una sola clave no hay arco que seguir"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "El espaciado necesita una clave antes y después"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "El superior se mueve: la trayectoria se desplaza un poco"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "Mover clave"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "Fotograma {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "Deslizar por la trayectoria"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr ", a {:.3f} m de la trayectoria"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "Mover manija"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "Cambiar espaciado"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "(límite)"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr ", {} claves"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr ", {} no se pueden editar"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "Las trayectorias se editan en los modos Objeto y Pose"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "Objeto de la trayectoria"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "Hueso de la trayectoria, si lo hay"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "Fotograma del punto de la trayectoria"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "Mover la pose de la clave"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "Desplazar en el tiempo"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "Mover la clave en el tiempo por la trayectoria"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "Posar la clave más adelante en la trayectoria"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "Mover una manija tangente"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "Agrupar o separar los fotogramas"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "Suelta para confirmar, Esc o botón derecho para cancelar"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "Las claves se escriben aunque Auto Key esté desactivado"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "Primero haz clic en un punto de la trayectoria"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "Vista 3D: trayectoria de movimiento"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "Añadir la clave a la selección o quitarla"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "Abrir el menú del punto de la trayectoria"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "Seleccionar la clave de un punto de la trayectoria, también en los editores de animación"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "Seleccionar o deseleccionar las claves de todas las trayectorias mostradas"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "Seleccionar con un cuadro los puntos clave de las trayectorias, Mayús añade, Ctrl quita"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "Arrastrar un punto de la trayectoria: mover la clave, con Mayús en el tiempo, con Ctrl por la trayectoria"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "Qué cambia el arrastre"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "Manija izquierda o derecha"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "Movimiento del punto de la trayectoria"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "Fotogramas que la clave se mueve en el tiempo"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "A lo largo"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "Fotograma de la trayectoria al que se apunta"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "Adónde va la manija"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "Insertar una clave en la trayectoria sin cambiar el movimiento"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "Eliminar todas las claves del hueso u objeto en los puntos seleccionados"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "Definir el tipo de manija de las claves seleccionadas de las trayectorias"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "Punto de trayectoria"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "Claves de trayectoria"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "Editar trayectorias"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "Haz clic y arrastra los puntos clave de las trayectorias para cambiar la animación"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "Manijas tangentes de los puntos clave seleccionados"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "Seleccionar clave de trayectoria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "Seleccionar todas las claves de trayectoria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "Selección por cuadro de claves de trayectoria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "Editar trayectoria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "Insertar clave de trayectoria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "Eliminar claves de trayectoria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "Definir tipo de manija de trayectoria"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "Insertar clave aquí"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "No seleccionar nada"

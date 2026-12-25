@@ -90,6 +90,8 @@ BFA_MV_VALUE(paths, paths, bool)
 BFA_MV_VALUE(dots, dots, bool)
 BFA_MV_VALUE(ticks, ticks, bool)
 BFA_MV_VALUE(keyframes, keys, bool)
+BFA_MV_VALUE(path_edit, path_edit, bool)
+BFA_MV_VALUE(path_handles, path_handles, bool)
 BFA_MV_VALUE(path_color, path_color, int)
 BFA_MV_VALUE(path_range, path_range, int)
 BFA_MV_VALUE(path_before, path_before, int)
@@ -263,6 +265,11 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
               "Spacing Ticks",
               "A short mark across the path at every frame, so the spacing reads as timing");
   BFA_MV_BOOL(keyframes, true, "Keyframes", "Points where the keyframes are");
+  BFA_MV_BOOL(path_edit,
+              true,
+              "Edit Paths",
+              "Click and drag the keyframe points of the paths to change the animation");
+  BFA_MV_BOOL(path_handles, true, "Handles", "Tangent handles of the selected keyframe points");
   BFA_MV_FLOAT(speed_scale,
                PROP_NONE,
                0.0f,

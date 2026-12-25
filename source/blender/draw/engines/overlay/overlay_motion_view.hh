@@ -310,6 +310,12 @@ class MotionView : Overlay {
       if (i == current) {
         flag |= 4;
       }
+      if (settings.keys && (path.flags[i] & ed::motion_view::PATH_FRAME_SELECTED)) {
+        flag |= 16;
+      }
+      if (settings.path_edit && path.editable) {
+        flag |= 32;
+      }
       if (path.subject_id == snapshot_->hover_subject && path.label == snapshot_->hover_label &&
           path.frame_start + i == snapshot_->hover_frame)
       {
@@ -354,7 +360,8 @@ class MotionView : Overlay {
     float4 hover_color = theme_linear(TH_GIZMO_HI);
     hover_color.w = 1.0f;
     point_ps_->push_constant("hover_color", hover_color);
-    point_ps_->push_constant("key_color", theme_linear(TH_VERTEX_SELECT));
+    point_ps_->push_constant("key_color", theme_linear(TH_VERTEX));
+    point_ps_->push_constant("selected_color", theme_linear(TH_VERTEX_SELECT));
     point_ps_->push_constant("current_color", theme_linear(TH_CFRAME));
     point_ps_->push_constant("path_alpha", settings.path_alpha);
     point_ps_->push_constant("show_dots", settings.dots);
@@ -367,6 +374,23 @@ class MotionView : Overlay {
    * at the subject and pushed below it. */
   void status_sync(const State &state)
   {
+    /* The frame of a running path edit, above its point. */
+    const std::string &label = snapshot_->edit_label;
+    if (!label.empty() && state.show_text) {
+      uchar4 text_color;
+      ui::theme::get_color_3ubv(TH_TEXT_HI, text_color);
+      text_color.w = 255;
+      DRW_text_cache_add(state.dt,
+                         snapshot_->edit_label_position,
+                         label.c_str(),
+                         label.size(),
+                         0,
+                         short(14.0f * UI_SCALE_FAC),
+                         DRW_TEXT_CACHE_GLOBALSPACE,
+                         text_color,
+                         true,
+                         true);
+    }
     const std::string &status = snapshot_->status;
     if (status.empty() || !state.show_text) {
       return;

@@ -64,6 +64,8 @@ const Field fields[] = {
     {"dots", &Settings::dots},
     {"ticks", &Settings::ticks},
     {"keyframes", &Settings::keys},
+    {"path_edit", &Settings::path_edit},
+    {"path_handles", &Settings::path_handles},
     {"path_color", &Settings::path_color, PATH_COLOR_SPEED, PATH_COLOR_PLAIN},
     {"path_range", &Settings::path_range, PATH_RANGE_SCENE, PATH_RANGE_AROUND},
     {"path_before", &Settings::path_before, 0, 10000},

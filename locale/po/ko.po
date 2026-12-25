@@ -168741,3 +168741,324 @@ msgstr "레거시 모션 경로로 베이크"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "모션 캐시: 채우는 중 {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "컨스트레인트나 드라이버로 움직입니다"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "부모의 스케일이 0입니다"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "본이 아직 모션 캐시에 없습니다"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "편집할 키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "데이터가 다른 파일에서 링크되어 있습니다"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "NLA 조정 모드에서는 아직 불가능합니다"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "채널이 잠겨 있습니다"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "채널이 음소거되어 있습니다"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "커브가 베이크되었거나 모디파이어로 변경되었습니다"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "트랜스폼 채널이 잠겨 있습니다"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "트랜스폼 채널에 드라이버가 있습니다"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "본 또는 버텍스에 페어런트되어 있습니다"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "본이 없어졌습니다"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "IK로 움직입니다. 대신 IK 컨트롤을 편집하세요"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "이징이 있는 구간은 모양을 바꾸지 않고 키를 넣을 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "편집할 것이 없습니다"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "이 프레임에는 이미 키가 있습니다"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "선택한 키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "이 리그는 캐시할 수 없어 점을 편집할 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "시간 늘이기를 사용하면 불가능합니다"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "채널마다 키 프레임이 다릅니다"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "일정 구간에는 간격이 없습니다"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "키가 하나면 따라갈 호가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "간격 조절에는 앞뒤의 키가 필요합니다"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "부모가 움직여 경로가 조금 이동합니다"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "키 이동"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "프레임 {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "경로를 따라 밀기"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr ", 경로에서 {:.3f} m 벗어남"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "핸들 이동"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "간격 변경"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "(한계)"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr ", 키 {}개"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr ", {}개는 편집 불가"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "경로는 오브젝트 모드와 포즈 모드에서 편집할 수 있습니다"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "경로의 오브젝트"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "경로의 본(있는 경우)"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "경로 점의 프레임"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "키의 포즈를 이동합니다"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "시간 밀기"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "경로를 따라 키를 시간상으로 이동합니다"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "키의 포즈를 경로상의 다른 지점으로 옮깁니다"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "접선 핸들을 이동합니다"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "프레임을 모으거나 벌립니다"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "놓으면 확정, Esc나 우클릭으로 취소"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "자동 키가 꺼져 있어도 키가 기록됩니다"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "먼저 경로 점을 클릭하세요"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "3D 뷰 모션 경로"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "키를 선택에 추가하거나 제거합니다"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "경로 점의 메뉴를 엽니다"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "모션 경로 점의 키를 애니메이션 에디터에서도 선택합니다"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "표시된 모든 모션 경로의 키를 선택하거나 해제합니다"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "상자 안 모션 경로의 키 점을 선택합니다. Shift는 추가, Ctrl은 제거"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "경로 점 드래그: 키 이동, Shift는 시간, Ctrl은 경로를 따라"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "드래그로 바꾸는 항목"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "왼쪽 또는 오른쪽 핸들"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "경로 점의 이동량"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "키가 시간상 이동하는 프레임 수"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "따라"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "가리키는 경로의 프레임"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "핸들이 놓일 위치"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "움직임을 바꾸지 않고 모션 경로에 키를 삽입합니다"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "선택한 경로 점에 있는 본이나 오브젝트의 모든 키를 삭제합니다"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "모션 경로에서 선택한 키의 핸들 유형을 설정합니다"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "경로 점"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "모션 경로 키"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "경로 편집"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "경로의 키프레임 점을 클릭하고 드래그해 애니메이션을 바꿉니다"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "선택한 키프레임 점의 접선 핸들"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "경로 키 선택"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "모든 경로 키 선택"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "경로 키 상자 선택"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "모션 경로 편집"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "경로 키 삽입"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "경로 키 삭제"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "경로 핸들 유형 설정"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "여기에 키 삽입"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "선택 해제"

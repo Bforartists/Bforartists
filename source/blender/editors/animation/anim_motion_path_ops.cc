@@ -1,0 +1,782 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edanimation
+ *
+ * BFA - Motion View: the operators of path editing. BFA-only, see ED_anim_motion_path.hh.
+ *
+ * They are called by the keymap of the path gizmo (#path_keymap_ensure), so they only get events
+ * while the mouse is on a path point, and they can be called with explicit properties (Adjust Last
+ * Operation, scripts, tests). Only a running drag or box is modal: an operator that stays on
+ * would stop autosave.
+ *
+ * Threading: main thread only. Undo: one step for a finished edit, none for a cancelled one or a
+ * click that changes nothing.
+ */
+
+#include <algorithm>
+#include <cfloat>
+#include <cmath>
+#include <string>
+
+#include <fmt/format.h>
+
+#include "BLI_math_vector.hh"
+#include "BLI_rect.hh"
+
+#include "DNA_curve_types.h"
+#include "DNA_object_types.h"
+#include "DNA_scene_types.h"
+#include "DNA_screen_types.h"
+#include "DNA_userdef_types.h"
+#include "DNA_view3d_types.h"
+#include "DNA_windowmanager_types.h"
+
+#include "BKE_context.hh"
+#include "BKE_report.hh"
+#include "BKE_wm_runtime.hh"
+
+#include "BLT_translation.hh"
+
+#include "RNA_access.hh"
+#include "RNA_builder.hh"
+#include "RNA_define.hh"
+
+#include "WM_api.hh"
+#include "WM_keymap.hh"
+#include "WM_types.hh"
+
+#include "ED_screen.hh"
+#include "ED_select_utils.hh"
+#include "ED_view3d.hh"
+
+#include "UI_resources.hh"
+
+#include "anim_motion_path_intern.hh"
+
+namespace blender {
+namespace ed::motion_view {
+
+namespace {
+
+/** The point a context menu was opened on: the menu entries have no mouse position of their own.
+ */
+KeyRef &menu_point()
+{
+  static KeyRef ref;
+  return ref;
+}
+
+bool path_poll(bContext *C)
+{
+  const Scene *scene = CTX_data_scene(C);
+  if (!scene || !enabled_get(*scene)) {
+    CTX_wm_operator_poll_msg_set(C, "Switch Motion View on first");
+    return false;
+  }
+  const Object *ob = CTX_data_active_object(C);
+  if (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)) {
+    CTX_wm_operator_poll_msg_set(C, "Paths can be edited in Object Mode and Pose Mode");
+    return false;
+  }
+  return true;
+}
+
+void ref_properties(wmOperatorType *ot)
+{
+  rna::StructBuilder srna = ot->srna;
+  srna.add_string("object")
+      .label("Object")
+      .description("Object of the path")
+      .maxlength(MAX_ID_NAME - 2)
+      .skip_save();
+  srna.add_string("bone")
+      .label("Bone")
+      .description("Bone of the path, if any")
+      .maxlength(256)
+      .skip_save();
+  srna.add_int("frame")
+      .label("Frame")
+      .description("Frame of the path point")
+      .range(INT_MIN, INT_MAX)
+      .skip_save();
+}
+
+bool ref_get(wmOperator *op, KeyRef &r_ref)
+{
+  r_ref.object = RNA_string_get(op->ptr, "object");
+  r_ref.bone = RNA_string_get(op->ptr, "bone");
+  r_ref.frame = RNA_int_get(op->ptr, "frame");
+  return !r_ref.object.empty();
+}
+
+void ref_set(wmOperator *op, const KeyRef &ref)
+{
+  RNA_string_set(op->ptr, "object", ref.object.c_str());
+  RNA_string_set(op->ptr, "bone", ref.bone.c_str());
+  RNA_int_set(op->ptr, "frame", ref.frame);
+}
+
+/** The path point at region position \a mval. */
+PickHit pick_at(bContext *C, const float2 &mval, KeyRef &r_ref)
+{
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  ARegion *region = CTX_wm_region(C);
+  if (!snapshot || !region) {
+    return {};
+  }
+  const PickHit hit = pick_path_point(C, region, *snapshot, mval);
+  pick_to_ref(*snapshot, hit, r_ref);
+  return hit;
+}
+
+float2 event_mval(const wmEvent *event)
+{
+  return float2(float(event->mval[0]), float(event->mval[1]));
+}
+
+/* -------------------------------------------------------------------- */
+/** \name Select
+ * \{ */
+
+wmOperatorStatus select_exec(bContext *C, wmOperator *op)
+{
+  KeyRef ref;
+  if (!ref_get(op, ref)) {
+    return OPERATOR_CANCELLED;
+  }
+  const bool menu = RNA_boolean_get(op->ptr, "menu");
+  /* Opening the menu on a key that is selected keeps the selection, it acts on all of it. */
+  const bool changed = select_column(C, ref, RNA_boolean_get(op->ptr, "toggle"), menu);
+  if (menu) {
+    menu_point() = ref;
+    WM_menu_name_call(C, "VIEW3D_MT_motion_path_point", wm::OpCallContext::InvokeRegionWin);
+  }
+  return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
+wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  if (!RNA_struct_property_is_set(op->ptr, "object")) {
+    KeyRef ref;
+    const PickHit hit = pick_at(C, event_mval(event), ref);
+    if (hit.kind == PickKind::None) {
+      return OPERATOR_PASS_THROUGH;
+    }
+    const bool menu = RNA_boolean_get(op->ptr, "menu");
+    /* A click on a frame dot selects nothing. */
+    if (hit.kind == PickKind::Dot && !menu) {
+      return OPERATOR_CANCELLED;
+    }
+    ref_set(op, ref);
+    if (hit.kind == PickKind::Dot) {
+      menu_point() = ref;
+      WM_menu_name_call(C, "VIEW3D_MT_motion_path_point", wm::OpCallContext::InvokeRegionWin);
+      return OPERATOR_CANCELLED;
+    }
+  }
+  return select_exec(C, op);
+}
+
+wmOperatorStatus select_all_exec(bContext *C, wmOperator *op)
+{
+  return select_all_columns(C, RNA_enum_get(op->ptr, "action")) ? OPERATOR_FINISHED :
+                                                                  OPERATOR_CANCELLED;
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Box select
+ * \{ */
+
+wmOperatorStatus box_exec(bContext *C, wmOperator *op)
+{
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  ARegion *region = CTX_wm_region(C);
+  if (!snapshot || !region) {
+    return OPERATOR_CANCELLED;
+  }
+  rcti rect;
+  WM_operator_properties_border_to_rcti(op, &rect);
+  Vector<KeyRef> refs;
+  for (const int pi : snapshot->paths.index_range()) {
+    const PathData &path = *snapshot->paths[pi];
+    if (!path.editable) {
+      continue;
+    }
+    for (const int i : path.positions.index_range()) {
+      float screen[2];
+      if (!(path.flags[i] & PATH_FRAME_KEY) ||
+          ED_view3d_project_float_global(
+              region, path.positions[i], screen, V3D_PROJ_TEST_CLIP_DEFAULT) != V3D_PROJ_RET_OK ||
+          !BLI_rcti_isect_pt(&rect, int(screen[0]), int(screen[1])))
+      {
+        continue;
+      }
+      KeyRef ref;
+      if (pick_to_ref(*snapshot, {PickKind::Key, pi, i}, ref)) {
+        refs.append(ref);
+      }
+    }
+  }
+  return select_columns(C, refs, RNA_enum_get(op->ptr, "mode")) ? OPERATOR_FINISHED :
+                                                                  OPERATOR_CANCELLED;
+}
+
+wmOperatorStatus box_invoke(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  /* The box gesture only works with its modal keymap. The window manager lists the operators of
+   * that keymap itself, this one is added from here, at the first use: the keymap does not exist
+   * yet when the operators and gizmo keymaps are registered. */
+  if (!op->type->modalkeymap) {
+    wmKeyConfig *keyconf = CTX_wm_manager(C)->runtime->defaultconf;
+    if (wmKeyMap *modal = WM_modalkeymap_find(keyconf, "Gesture Box")) {
+      WM_modalkeymap_assign(modal, op->type->idname);
+    }
+  }
+  return WM_gesture_box_invoke(C, op, event);
+}
+
+wmOperatorStatus box_modal(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  wmEvent mapped = *event;
+  /* The gesture keymap knows Shift as "deselect" and starts no box with Ctrl. Here Shift adds and
+   * Ctrl takes away, as in the edit modes. */
+  if (event->type == LEFTMOUSE && event->val == KM_PRESS && (event->modifier & KM_CTRL)) {
+    mapped.type = EVT_MODAL_MAP;
+    mapped.val = GESTURE_MODAL_BEGIN;
+  }
+  if (mapped.type == EVT_MODAL_MAP &&
+      ELEM(mapped.val, GESTURE_MODAL_SELECT, GESTURE_MODAL_DESELECT))
+  {
+    const int mode = (event->modifier & KM_CTRL)  ? SEL_OP_SUB :
+                     (event->modifier & KM_SHIFT) ? SEL_OP_ADD :
+                                                    SEL_OP_SET;
+    RNA_enum_set(op->ptr, "mode", mode);
+    mapped.val = GESTURE_MODAL_SELECT;
+  }
+  return WM_gesture_box_modal(C, op, &mapped);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Edit drag
+ * \{ */
+
+struct Drag {
+  EditSessionPtr session;
+  KeyRef ref;
+  float2 press = float2(0.0f);
+  /** World position of the pressed point or handle. */
+  float3 start = float3(0.0f);
+  float2 start_screen = float2(0.0f);
+  float depth_point_offset = 0.0f;
+  int launch_event = LEFTMOUSE;
+};
+
+const EnumPropertyItem edit_kind_items[] = {
+    {int(EditKind::Move), "MOVE", 0, "Move", "Move the pose of the key"},
+    {int(EditKind::Slip), "SLIP", 0, "Slip Time", "Move the key in time along the path"},
+    {int(EditKind::Slide), "SLIDE", 0, "Slide", "Pose the key further along the path"},
+    {int(EditKind::Handle), "HANDLE", 0, "Handle", "Move a tangent handle"},
+    {int(EditKind::Spacing), "SPACING", 0, "Spacing", "Bunch or spread the frames"},
+};
+
+/** The guide frame nearest the mouse, on the polyline on screen. */
+bool nearest_guide_frame(const ARegion *region,
+                         const EditFeedback &feedback,
+                         const float2 &mval,
+                         const bool whole,
+                         float &r_frame,
+                         float &r_extent)
+{
+  Vector<std::pair<float2, float>> points;
+  for (const int i : feedback.guide.index_range()) {
+    float screen[2];
+    if (ED_view3d_project_float_global(
+            region, feedback.guide[i], screen, V3D_PROJ_TEST_CLIP_NEAR) == V3D_PROJ_RET_OK)
+    {
+      points.append(
+          {float2(screen[0], screen[1]), feedback.frame_first + float(i) * feedback.frame_step});
+    }
+  }
+  if (points.is_empty()) {
+    return false;
+  }
+  float best = FLT_MAX;
+  r_extent = 0.0f;
+  for (const int i : points.index_range()) {
+    r_extent = std::max(r_extent, math::distance(points[i].first, points.first().first));
+    const float2 a = points[i].first;
+    const float2 b = points[std::min(i + 1, int(points.size()) - 1)].first;
+    const float2 segment = b - a;
+    const float length_sq = math::dot(segment, segment);
+    float u = length_sq > 0.0f ? std::clamp(math::dot(mval - a, segment) / length_sq, 0.0f, 1.0f) :
+                                 0.0f;
+    if (whole) {
+      u = u < 0.5f ? 0.0f : 1.0f;
+    }
+    const float d = math::distance(a + segment * u, mval);
+    if (d < best - 1e-4f) {
+      best = d;
+      const float next = points[std::min(i + 1, int(points.size()) - 1)].second;
+      r_frame = points[i].second + u * (next - points[i].second);
+    }
+  }
+  return true;
+}
+
+EditInput drag_input(bContext *C, const Drag &drag, const wmEvent *event)
+{
+  const ARegion *region = CTX_wm_region(C);
+  const View3D *v3d = CTX_wm_view3d(C);
+  const float2 mval(float(event->xy[0] - region->winrct.xmin),
+                    float(event->xy[1] - region->winrct.ymin));
+  EditInput input;
+  input.frame_at = float(drag.ref.frame);
+  input.position = drag.start;
+  const EditFeedback *feedback = edit_feedback_get();
+  if (!feedback) {
+    return input;
+  }
+  if (ELEM(feedback->kind, EditKind::Move, EditKind::Handle)) {
+    /* The movement of the mouse in the plane that faces the view through the start point. */
+    float from[3], to[3];
+    ED_view3d_win_to_3d(v3d, region, drag.start, drag.press, from);
+    ED_view3d_win_to_3d(v3d, region, drag.start, mval, to);
+    input.delta = float3(to) - float3(from);
+    input.position = drag.start + input.delta;
+    return input;
+  }
+  float frame = float(drag.ref.frame), extent = 0.0f;
+  const bool found = nearest_guide_frame(
+      region, *feedback, mval, feedback->kind == EditKind::Slip, frame, extent);
+  if (feedback->kind != EditKind::Slip) {
+    input.frame_at = frame;
+    return input;
+  }
+  const float per_frame = choice::SLIP_PIXELS_PER_FRAME * UI_SCALE_FAC;
+  const int by_pixels = int(std::lround((mval.x - drag.press.x) / per_frame));
+  const bool before = feedback->frame_prev < feedback->frame;
+  const bool after = feedback->frame_next > feedback->frame;
+  if (!found || extent < 4.0f * UI_SCALE_FAC) {
+    /* A single key or a hold: there is no arc to follow. */
+    input.frame_delta = by_pixels;
+    return input;
+  }
+  input.frame_delta = int(std::lround(frame)) - feedback->frame;
+  /* A first or last key has no arc on its free side. */
+  if (input.frame_delta == 0 && ((!before && by_pixels < 0) || (!after && by_pixels > 0))) {
+    input.frame_delta = by_pixels;
+  }
+  return input;
+}
+
+void drag_end(bContext *C, wmOperator *op)
+{
+  Drag *drag = static_cast<Drag *>(op->customdata);
+  MEM_delete(drag);
+  op->customdata = nullptr;
+  edit_hold_clear();
+  ED_workspace_status_text(C, nullptr);
+  refresh_now(C);
+  ED_region_tag_redraw(CTX_wm_region(C));
+}
+
+void drag_status(bContext *C, const Drag &drag)
+{
+  const std::string text = fmt::format("{}  |  {}  |  {}",
+                                       edit_status(*drag.session),
+                                       IFACE_("Release to confirm, Esc or right mouse to cancel"),
+                                       IFACE_("Keys are written also with Auto Key off"));
+  ED_workspace_status_text(C, text.c_str());
+}
+
+wmOperatorStatus edit_exec(bContext *C, wmOperator *op)
+{
+  KeyRef ref;
+  if (!ref_get(op, ref)) {
+    return OPERATOR_CANCELLED;
+  }
+  std::string error;
+  EditSessionPtr session = edit_begin(
+      C, EditKind(RNA_enum_get(op->ptr, "kind")), ref, RNA_int_get(op->ptr, "side"), error);
+  if (!session) {
+    BKE_report(op->reports, RPT_ERROR, error.c_str());
+    return OPERATOR_CANCELLED;
+  }
+  EditInput input;
+  RNA_float_get_array(op->ptr, "delta", input.delta);
+  RNA_float_get_array(op->ptr, "position", input.position);
+  input.frame_delta = RNA_int_get(op->ptr, "frame_delta");
+  input.frame_at = RNA_struct_property_is_set(op->ptr, "frame_at") ?
+                       RNA_float_get(op->ptr, "frame_at") :
+                       float(ref.frame);
+  edit_update(C, *session, input);
+  const bool changed = edit_finish(C, *session);
+  refresh_now(C);
+  return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
+wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  if (RNA_struct_property_is_set(op->ptr, "object")) {
+    return edit_exec(C, op);
+  }
+  ARegion *region = CTX_wm_region(C);
+  const View3D *v3d = CTX_wm_view3d(C);
+  if (!region || !v3d) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  /* The point under the press, a fast mouse is far from it when the drag is noticed. */
+  float press[2];
+  WM_event_drag_start_mval_fl(event, region, press);
+  KeyRef ref;
+  const PickHit hit = pick_at(C, float2(press), ref);
+  const bool shift = event->modifier & KM_SHIFT;
+  const bool ctrl = event->modifier & KM_CTRL;
+  EditKind kind;
+  if (hit.kind == PickKind::Key) {
+    kind = shift ? EditKind::Slip : (ctrl ? EditKind::Slide : EditKind::Move);
+  }
+  else if (hit.kind == PickKind::Handle) {
+    kind = EditKind::Handle;
+  }
+  else if (hit.kind == PickKind::Dot && !shift && !ctrl) {
+    kind = EditKind::Spacing;
+  }
+  else {
+    return OPERATOR_PASS_THROUGH;
+  }
+  ref_set(op, ref);
+  RNA_enum_set(op->ptr, "kind", int(kind));
+  RNA_int_set(op->ptr, "side", hit.side);
+
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  const PathData &path = *snapshot->paths[hit.path];
+  float3 start = path.positions[hit.point];
+  if (kind == EditKind::Handle) {
+    for (const PathHandle &handle : path.handles) {
+      if (handle.frame == ref.frame) {
+        start = handle.pos[hit.side];
+      }
+    }
+  }
+
+  std::string error;
+  EditSessionPtr session = edit_begin(C, kind, ref, hit.side, error);
+  if (!session) {
+    /* The drag is swallowed: it was meant for the path. */
+    BKE_report(op->reports, RPT_WARNING, error.c_str());
+    return OPERATOR_CANCELLED;
+  }
+  Drag *drag = MEM_new<Drag>(__func__);
+  drag->session = std::move(session);
+  drag->ref = ref;
+  drag->press = float2(press);
+  drag->start = start;
+  op->customdata = drag;
+  edit_hold_set(ref, "");
+  WM_event_add_modal_handler(C, op);
+  drag_status(C, *drag);
+  refresh_now(C);
+  /* The mouse has moved by the drag threshold already. */
+  const EditInput input = drag_input(C, *drag, event);
+  edit_update(C, *drag->session, input);
+  refresh_now(C);
+  return OPERATOR_RUNNING_MODAL;
+}
+
+wmOperatorStatus edit_modal(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  Drag &drag = *static_cast<Drag *>(op->customdata);
+  if (ELEM(event->type, EVT_ESCKEY, RIGHTMOUSE) && event->val == KM_PRESS) {
+    edit_cancel(C, *drag.session);
+    drag_end(C, op);
+    return OPERATOR_CANCELLED;
+  }
+  if (event->type == drag.launch_event && event->val == KM_RELEASE) {
+    /* Keep the values of the drag for Adjust Last Operation. */
+    const EditInput input = drag_input(C, drag, event);
+    edit_update(C, *drag.session, input);
+    RNA_float_set_array(op->ptr, "delta", input.delta);
+    RNA_float_set_array(op->ptr, "position", input.position);
+    RNA_int_set(op->ptr, "frame_delta", input.frame_delta);
+    RNA_float_set(op->ptr, "frame_at", input.frame_at);
+    const bool changed = edit_finish(C, *drag.session);
+    drag_end(C, op);
+    return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+  }
+  if (event->type == MOUSEMOVE) {
+    const EditInput input = drag_input(C, drag, event);
+    edit_update(C, *drag.session, input);
+    const EditFeedback *feedback = edit_feedback_get();
+    KeyRef held = drag.ref;
+    std::string label;
+    if (feedback && feedback->kind == EditKind::Slip) {
+      held.frame = edit_frame(*drag.session);
+      label = fmt::format(fmt::runtime(IFACE_("Frame {}")), held.frame);
+    }
+    edit_hold_set(held, label);
+    drag_status(C, drag);
+    refresh_now(C);
+    ED_region_tag_redraw(CTX_wm_region(C));
+    return OPERATOR_RUNNING_MODAL;
+  }
+  if (ISTIMER(event->type)) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  return OPERATOR_RUNNING_MODAL;
+}
+
+void edit_cancel_op(bContext *C, wmOperator *op)
+{
+  Drag &drag = *static_cast<Drag *>(op->customdata);
+  edit_cancel(C, *drag.session);
+  drag_end(C, op);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Keys
+ * \{ */
+
+wmOperatorStatus insert_exec(bContext *C, wmOperator *op)
+{
+  KeyRef ref;
+  if (!ref_get(op, ref)) {
+    ref = menu_point();
+    if (ref.object.empty()) {
+      BKE_report(op->reports, RPT_ERROR, "Click a path point first");
+      return OPERATOR_CANCELLED;
+    }
+    ref_set(op, ref);
+  }
+  return insert_key_column(C, ref, op->reports) ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
+wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  /* From the keymap: the point under the mouse. From a menu: the point it was opened on. */
+  if (!RNA_struct_property_is_set(op->ptr, "object") && event->type == LEFTMOUSE &&
+      (event->modifier & KM_CTRL))
+  {
+    KeyRef ref;
+    const PickHit hit = pick_at(C, event_mval(event), ref);
+    if (hit.kind == PickKind::None) {
+      return OPERATOR_PASS_THROUGH;
+    }
+    if (hit.kind != PickKind::Dot) {
+      return OPERATOR_CANCELLED;
+    }
+    ref_set(op, ref);
+  }
+  const wmOperatorStatus status = insert_exec(C, op);
+  refresh_now(C);
+  return status;
+}
+
+wmOperatorStatus delete_exec(bContext *C, wmOperator *op)
+{
+  KeyRef ref;
+  const bool one = ref_get(op, ref);
+  const bool changed = delete_key_columns(C, one ? &ref : nullptr, op->reports);
+  refresh_now(C);
+  return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
+wmOperatorStatus handle_type_exec(bContext *C, wmOperator *op)
+{
+  const bool changed = set_handle_type_selected(C, RNA_enum_get(op->ptr, "type"), op->reports);
+  refresh_now(C);
+  return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
+/** \} */
+
+}  // namespace
+
+wmKeyMap *path_keymap_ensure(wmKeyConfig *keyconf)
+{
+  wmKeyMap *keymap = WM_keymap_ensure(
+      keyconf, "3D View Motion Path", SPACE_VIEW3D, RGN_TYPE_WINDOW);
+  /* The Bforartists presets have the same items, for the other presets they are made here. */
+  if (!keymap->items.is_empty()) {
+    return keymap;
+  }
+  auto add = [&](const char *idname, const int type, const int value, const int modifier) {
+    KeyMapItem_Params params{};
+    params.type = int16_t(type);
+    params.value = int8_t(value);
+    params.modifier = int16_t(modifier);
+    params.direction = KM_ANY;
+    return WM_keymap_add_item(keymap, idname, &params);
+  };
+  add("ANIM_OT_motion_path_select", LEFTMOUSE, KM_CLICK, 0);
+  wmKeyMapItem *kmi = add("ANIM_OT_motion_path_select", LEFTMOUSE, KM_CLICK, KM_SHIFT);
+  RNA_boolean_set(kmi->ptr, "toggle", true);
+  add("ANIM_OT_motion_path_key_insert", LEFTMOUSE, KM_CLICK, KM_CTRL);
+  /* Plain, Shift and Ctrl drags. Alt stays with navigation. */
+  add("ANIM_OT_motion_path_edit",
+      LEFTMOUSE,
+      KM_PRESS_DRAG,
+      KMI_PARAMS_MOD_TO_ANY(KM_SHIFT | KM_CTRL));
+  kmi = add("ANIM_OT_motion_path_select", RIGHTMOUSE, KM_CLICK, 0);
+  RNA_boolean_set(kmi->ptr, "menu", true);
+  add("ANIM_OT_motion_path_select_box", EVT_BKEY, KM_PRESS, 0);
+  return keymap;
+}
+
+}  // namespace ed::motion_view
+
+void ANIM_OT_motion_path_select(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  ot->name = "Select Path Key";
+  ot->idname = "ANIM_OT_motion_path_select";
+  ot->description = "Select the key of a motion path point, also in the animation editors";
+  ot->exec = select_exec;
+  ot->invoke = select_invoke;
+  ot->poll = path_poll;
+  ot->flag = OPTYPE_UNDO;
+  ref_properties(ot);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("toggle")
+      .label("Toggle")
+      .description("Add the key to the selection or remove it")
+      .skip_save();
+  srna.add_bool("menu").label("Menu").description("Open the menu of the path point").skip_save();
+}
+
+void ANIM_OT_motion_path_select_all(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  ot->name = "Select All Path Keys";
+  ot->idname = "ANIM_OT_motion_path_select_all";
+  ot->description = "Select or deselect the keys of all shown motion paths";
+  ot->exec = select_all_exec;
+  ot->poll = path_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+  WM_operator_properties_select_all(ot);
+}
+
+void ANIM_OT_motion_path_select_box(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  ot->name = "Box Select Path Keys";
+  ot->idname = "ANIM_OT_motion_path_select_box";
+  ot->description =
+      "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away";
+  ot->invoke = box_invoke;
+  ot->modal = box_modal;
+  ot->exec = box_exec;
+  ot->cancel = WM_gesture_box_cancel;
+  ot->poll = path_poll;
+  ot->flag = OPTYPE_UNDO;
+  WM_operator_properties_gesture_box(ot);
+  WM_operator_properties_select_operation_simple(ot);
+}
+
+void ANIM_OT_motion_path_edit(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  ot->name = "Edit Motion Path";
+  ot->idname = "ANIM_OT_motion_path_edit";
+  ot->description =
+      "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path";
+  ot->exec = edit_exec;
+  ot->invoke = edit_invoke;
+  ot->modal = edit_modal;
+  ot->cancel = edit_cancel_op;
+  ot->poll = path_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO | OPTYPE_BLOCKING;
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("kind")
+      .label("Edit")
+      .description("What the drag changes")
+      .items(edit_kind_items)
+      .default_value(int(EditKind::Move))
+      .skip_save();
+  ref_properties(ot);
+  srna.add_int("side").label("Side").description("Left or right handle").range(0, 1).skip_save();
+  srna.add_float_array("delta", 3, PROP_TRANSLATION)
+      .label("Move")
+      .description("Movement of the path point")
+      .range(-FLT_MAX, FLT_MAX)
+      .soft_range(-100.0f, 100.0f)
+      .skip_save();
+  srna.add_int("frame_delta")
+      .label("Frames")
+      .description("Frames the key moves in time")
+      .range(INT_MIN, INT_MAX)
+      .soft_range(-1000, 1000)
+      .skip_save();
+  srna.add_float("frame_at")
+      .label("Along")
+      .description("Frame of the path that is aimed at")
+      .range(-FLT_MAX, FLT_MAX)
+      .soft_range(-10000.0f, 10000.0f)
+      .skip_save();
+  srna.add_float_array("position", 3, PROP_TRANSLATION)
+      .label("Handle")
+      .description("Where the handle goes")
+      .range(-FLT_MAX, FLT_MAX)
+      .soft_range(-100.0f, 100.0f)
+      .skip_save();
+}
+
+void ANIM_OT_motion_path_key_insert(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  ot->name = "Insert Path Key";
+  ot->idname = "ANIM_OT_motion_path_key_insert";
+  ot->description = "Insert a key on the motion path without changing the motion";
+  ot->exec = insert_exec;
+  ot->invoke = insert_invoke;
+  ot->poll = path_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+  ref_properties(ot);
+}
+
+void ANIM_OT_motion_path_key_delete(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  ot->name = "Delete Path Keys";
+  ot->idname = "ANIM_OT_motion_path_key_delete";
+  ot->description = "Delete all keys of the bone or object at the selected path points";
+  ot->exec = delete_exec;
+  ot->poll = path_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+  ref_properties(ot);
+}
+
+void ANIM_OT_motion_path_handle_type(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  static const EnumPropertyItem items[] = {
+      {HD_FREE, "FREE", ICON_HANDLE_FREE, "Free", ""},
+      {HD_ALIGN, "ALIGNED", ICON_HANDLE_ALIGNED, "Aligned", ""},
+      {HD_VECT, "VECTOR", ICON_HANDLE_VECTOR, "Vector", ""},
+      {HD_AUTO, "AUTO", ICON_HANDLE_AUTO, "Automatic", ""},
+      {HD_AUTO_ANIM, "AUTO_CLAMPED", ICON_HANDLE_AUTOCLAMPED, "Auto Clamped", ""},
+  };
+  ot->name = "Set Path Handle Type";
+  ot->idname = "ANIM_OT_motion_path_handle_type";
+  ot->description = "Set the handle type of the selected keys of the motion paths";
+  ot->exec = handle_type_exec;
+  ot->poll = path_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("type")
+      .label("Type")
+      .description("Handle type")
+      .items(items)
+      .default_value(HD_ALIGN);
+}
+
+}  // namespace blender

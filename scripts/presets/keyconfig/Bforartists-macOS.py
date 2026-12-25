@@ -3371,6 +3371,24 @@ keyconfig_data = \
     ],
    },
   ),
+ # BFA - Motion View: the items of the path gizmo, they only get events while the mouse is on a path point.
+ ("3D View Motion Path",
+  {"space_type": 'VIEW_3D', "region_type": 'WINDOW'},
+  {"items":
+   [
+    ("anim.motion_path_select", {"type": 'LEFTMOUSE', "value": 'CLICK'}, None),
+    ("anim.motion_path_select", {"type": 'LEFTMOUSE', "value": 'CLICK', "shift": True},
+     {"properties": [("toggle", True)]}),
+    ("anim.motion_path_key_insert", {"type": 'LEFTMOUSE', "value": 'CLICK', "ctrl": True}, None),
+    # Plain, Shift and Ctrl drags. Alt stays with navigation.
+    ("anim.motion_path_edit",
+     {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": -1, "ctrl": -1, "direction": 'ANY'}, None),
+    ("anim.motion_path_select", {"type": 'RIGHTMOUSE', "value": 'CLICK'},
+     {"properties": [("menu", True)]}),
+    ("anim.motion_path_select_box", {"type": 'B', "value": 'PRESS'}, None),
+   ],
+   },
+  ),
  ("Generic Gizmo Maybe Drag",
   {"space_type": 'EMPTY', "region_type": 'WINDOW'},
   {"items":

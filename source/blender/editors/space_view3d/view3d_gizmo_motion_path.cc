@@ -1,0 +1,262 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup spview3d
+ *
+ * BFA - Motion View: the gizmo of the editable motion paths. BFA-only, see
+ * ED_anim_motion_path.hh.
+ *
+ * One gizmo per 3D view covers all points of all paths: it hit-tests them itself and the gizmo
+ * system gives it its own keymap while the mouse is on one. Everywhere else every click, drag and
+ * key goes on as without it. One gizmo per point would be far too many.
+ *
+ * The group is linked before the transform gizmo group (`space_view3d.cc`), so a key under the
+ * current frame can be grabbed where the transform gizmo sits.
+ *
+ * Drawing: the paths and key points are drawn by the overlay, this draws what belongs to the
+ * interaction on top: handles of selected keys, the highlight, the dragged point and the guide
+ * arc. It only reads the immutable snapshot, on the main thread.
+ */
+
+#include "BLI_math_vector.hh"
+
+#include "DNA_curve_types.h"
+#include "DNA_scene_types.h"
+#include "DNA_userdef_types.h"
+#include "DNA_view3d_types.h"
+
+#include "BKE_context.hh"
+
+#include "GPU_immediate.hh"
+#include "GPU_matrix.hh"
+#include "GPU_state.hh"
+
+#include "UI_resources.hh"
+
+#include "WM_api.hh"
+#include "WM_types.hh"
+
+#include "ED_anim_motion_path.hh"
+#include "ED_anim_motion_view.hh"
+
+#include "view3d_intern.hh" /* own include */
+
+namespace blender {
+
+namespace {
+
+struct MotionPathGizmo {
+  wmGizmo gizmo;
+  /** The point under the mouse, of the last test. */
+  ed::motion_view::PickHit hit;
+};
+
+int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
+{
+  using namespace ed::motion_view;
+  MotionPathGizmo &self = *reinterpret_cast<MotionPathGizmo *>(gz);
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  if (!snapshot) {
+    return -1;
+  }
+  const PickHit hit = pick_path_point(
+      C, CTX_wm_region(C), *snapshot, float2(float(mval[0]), float(mval[1])));
+  if (hit.kind == PickKind::None) {
+    return -1;
+  }
+  self.hit = hit;
+  /* The number only has to differ between points, a change redraws. */
+  return (hit.path % 1024) * 65536 * 8 + (hit.point % 65536) * 8 + int(hit.kind) * 2 + hit.side;
+}
+
+void draw_points(const Span<float3> points, const float size, const float color[4])
+{
+  if (points.is_empty()) {
+    return;
+  }
+  GPUVertFormat *format = immVertexFormat();
+  const uint pos = GPU_vertformat_attr_add(format, "pos", gpu::VertAttrType::SFLOAT_32_32_32);
+  immBindBuiltinProgram(GPU_SHADER_3D_POINT_UNIFORM_COLOR);
+  immUniform1f("size", size);
+  immUniformColor4fv(color);
+  immBegin(GPU_PRIM_POINTS, uint(points.size()));
+  for (const float3 &point : points) {
+    immVertex3fv(pos, point);
+  }
+  immEnd();
+  immUnbindProgram();
+}
+
+void draw_lines(const Span<float3> pairs,
+                const float width,
+                const float color[4],
+                const bool strip)
+{
+  if (pairs.size() < 2) {
+    return;
+  }
+  GPUVertFormat *format = immVertexFormat();
+  const uint pos = GPU_vertformat_attr_add(format, "pos", gpu::VertAttrType::SFLOAT_32_32_32);
+  immBindBuiltinProgram(GPU_SHADER_3D_POLYLINE_UNIFORM_COLOR);
+  float viewport[4];
+  GPU_viewport_size_get_f(viewport);
+  immUniform2fv("viewportSize", &viewport[2]);
+  immUniform1f("lineWidth", width);
+  immUniformColor4fv(color);
+  immBegin(strip ? GPU_PRIM_LINE_STRIP : GPU_PRIM_LINES, uint(pairs.size()));
+  for (const float3 &point : pairs) {
+    immVertex3fv(pos, point);
+  }
+  immEnd();
+  immUnbindProgram();
+}
+
+/** Theme colour of a handle of the type, selected keys use the selection colours. */
+int handle_color(const int type)
+{
+  switch (type) {
+    case HD_FREE:
+      return TH_HANDLE_SEL_FREE;
+    case HD_AUTO:
+      return TH_HANDLE_SEL_AUTO;
+    case HD_VECT:
+      return TH_HANDLE_SEL_VECT;
+    case HD_AUTO_ANIM:
+      return TH_HANDLE_SEL_AUTOCLAMP;
+    default:
+      return TH_HANDLE_SEL_ALIGN;
+  }
+}
+
+void motion_path_draw(const bContext *C, wmGizmo *gz)
+{
+  using namespace ed::motion_view;
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  if (!snapshot) {
+    return;
+  }
+  const MotionPathGizmo &self = *reinterpret_cast<MotionPathGizmo *>(gz);
+  const float scale = UI_SCALE_FAC;
+  const float vertex = std::max(ui::theme::get_value_f(TH_VERTEX_SIZE), 3.0f) * scale;
+  const EditFeedback *feedback = edit_feedback_get();
+
+  GPU_blend(GPU_BLEND_ALPHA);
+  const GPUDepthTest depth = GPU_depth_test_get();
+  GPU_depth_test(GPU_DEPTH_NONE);
+  GPU_program_point_size(true);
+  float color[4];
+
+  /* The guide: the arc from before the edit. */
+  if (feedback && feedback->guide.size() > 1 && feedback->kind != EditKind::Move) {
+    ui::theme::get_color_4fv(TH_GIZMO_SECONDARY, color);
+    color[3] = 0.55f;
+    draw_lines(feedback->guide, 2.0f * scale, color, true);
+  }
+
+  for (const std::shared_ptr<const PathData> &path : snapshot->paths) {
+    for (const PathHandle &handle : path->handles) {
+      for (const int side : IndexRange(2)) {
+        if (!handle.has[side]) {
+          continue;
+        }
+        ui::theme::get_color_4fv(handle_color(handle.type[side]), color);
+        color[3] = 1.0f;
+        const float3 line[2] = {handle.key, handle.pos[side]};
+        draw_lines(Span(line, 2), 1.5f * scale, color, false);
+        draw_points(Span(&handle.pos[side], 1), vertex * 2.0f, color);
+      }
+    }
+  }
+
+  /* The dragged point, else the point under the mouse. */
+  float3 point;
+  bool have = false;
+  int color_id = TH_GIZMO_HI;
+  if (feedback) {
+    for (const std::shared_ptr<const PathData> &path : snapshot->paths) {
+      const int i = snapshot->hover_frame - path->frame_start;
+      if (path->subject_id == snapshot->hover_subject && path->label == snapshot->hover_label &&
+          i >= 0 && i < path->positions.size())
+      {
+        point = path->positions[i];
+        have = true;
+        color_id = feedback->kind == EditKind::Spacing ? TH_GIZMO_SECONDARY : TH_GIZMO_PRIMARY;
+      }
+    }
+  }
+  else if ((gz->state & WM_GIZMO_STATE_HIGHLIGHT) && self.hit.path >= 0 &&
+           self.hit.path < snapshot->paths.size())
+  {
+    const PathData &path = *snapshot->paths[self.hit.path];
+    if (self.hit.point >= 0 && self.hit.point < path.positions.size()) {
+      if (self.hit.kind == PickKind::Handle) {
+        for (const PathHandle &handle : path.handles) {
+          if (handle.frame == path.frame_start + self.hit.point) {
+            point = handle.pos[self.hit.side];
+            have = true;
+          }
+        }
+      }
+      else {
+        point = path.positions[self.hit.point];
+        have = true;
+      }
+    }
+  }
+  if (have) {
+    ui::theme::get_color_4fv(color_id, color);
+    color[3] = 1.0f;
+    draw_points(Span(&point, 1), vertex * 3.0f, color);
+  }
+
+  GPU_program_point_size(false);
+  GPU_depth_test(depth);
+  GPU_blend(GPU_BLEND_NONE);
+  UNUSED_VARS(C);
+}
+
+bool motion_path_group_poll(const bContext *C, wmGizmoGroupType * /*gzgt*/)
+{
+  const View3D *v3d = CTX_wm_view3d(C);
+  return v3d && !(v3d->flag2 & V3D_HIDE_OVERLAYS) &&
+         !(v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS) &&
+         !(v3d->gizmo_flag & V3D_GIZMO_HIDE) && ed::motion_view::path_edit_available(C);
+}
+
+void motion_path_group_setup(const bContext * /*C*/, wmGizmoGroup *gzgroup)
+{
+  wmGizmo *gz = WM_gizmo_new("VIEW3D_GT_motion_path", gzgroup, nullptr);
+  WM_gizmo_set_flag(gz, WM_GIZMO_NO_TOOLTIP, true);
+}
+
+wmKeyMap *motion_path_setup_keymap(const wmGizmoGroupType * /*gzgt*/, wmKeyConfig *kc)
+{
+  return ed::motion_view::path_keymap_ensure(kc);
+}
+
+}  // namespace
+
+void VIEW3D_GT_motion_path(wmGizmoType *gzt)
+{
+  gzt->idname = "VIEW3D_GT_motion_path";
+  gzt->test_select = motion_path_test_select;
+  gzt->draw = motion_path_draw;
+  gzt->struct_size = sizeof(MotionPathGizmo);
+}
+
+void VIEW3D_GGT_motion_path(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Motion Path";
+  gzgt->idname = "VIEW3D_GGT_motion_path";
+  gzgt->flag = WM_GIZMOGROUPTYPE_3D | WM_GIZMOGROUPTYPE_PERSISTENT |
+               WM_GIZMOGROUPTYPE_DRAW_MODAL_ALL;
+  gzgt->gzmap_params.spaceid = SPACE_VIEW3D;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+  gzgt->poll = motion_path_group_poll;
+  gzgt->setup = motion_path_group_setup;
+  gzgt->setup_keymap = motion_path_setup_keymap;
+}
+
+}  // namespace blender

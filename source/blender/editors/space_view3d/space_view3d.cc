@@ -479,6 +479,10 @@ static void view3d_widgets()
   wmGizmoMapType_Params params{SPACE_VIEW3D, RGN_TYPE_WINDOW};
   wmGizmoMapType *gzmap_type = WM_gizmomaptype_ensure(&params);
 
+  /* BFA - Motion View: editable motion paths. Before the transform gizmo, so a key under the
+   * current frame can be grabbed where the gizmo sits. */
+  WM_gizmotype_append(VIEW3D_GT_motion_path);
+  WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_motion_path);
   WM_gizmogrouptype_append_and_link(gzmap_type, ed::transform::VIEW3D_GGT_xform_gizmo_context);
   WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_light_spot);
   WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_light_point);

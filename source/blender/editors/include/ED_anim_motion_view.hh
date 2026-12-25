@@ -38,8 +38,7 @@
  * Known limits
  * ------------
  * - During a transform drag, the path of a keyed channel updates on release only: Blender writes
- *   the key when the transform ends. A live preview during the drag is planned together with path
- *   editing (#7415).
+ *   the key when the transform ends. Drags on the path itself (ED_anim_motion_path.hh) are live.
  * - Keys on subframes get no dot.
  * - NLA strips outside tweak mode give no key dots.
  * - In X-ray and wireframe shading other objects do not hide ghosts: those modes have no depth of
@@ -95,6 +94,10 @@ struct Settings {
   /** A short mark across the path at every frame, so the spacing reads as timing. */
   bool ticks = true;
   bool keys = true;
+  /** Key points and handles can be clicked and dragged. */
+  bool path_edit = true;
+  /** Tangent handles of the selected keys. */
+  bool path_handles = true;
   int path_color = PATH_COLOR_SPEED;
   int path_range = PATH_RANGE_SCENE;
   int path_before = 24;
@@ -170,6 +173,19 @@ enum PathFrameFlag : uint8_t {
   /** An edit dropped the frame and it is not filled again yet: the position is the last known one.
    * Drawn like a cached frame, never set together with #PATH_FRAME_CACHED. */
   PATH_FRAME_HELD = 1 << 2,
+  /** The key of the frame is selected. */
+  PATH_FRAME_SELECTED = 1 << 3,
+};
+
+/** The tangent handles of one selected key, as points in the world. */
+struct PathHandle {
+  int frame = 0;
+  float3 key = float3(0.0f);
+  /** Left and right. */
+  float3 pos[2] = {float3(0.0f), float3(0.0f)};
+  bool has[2] = {false, false};
+  /** #eBezTriple_Handle. */
+  uint8_t type[2] = {0, 0};
 };
 
 /** The path of one bone point or object. Only points that move have one. Immutable after
@@ -183,6 +199,11 @@ struct PathData {
   std::string label;
   /** True when the point is the bone head (see the rule in anim_motion_view.cc). */
   bool use_head = false;
+  /** Bone name, empty for the path of an object. */
+  std::string bone;
+  /** The keys of this path can be edited in the view (see ED_anim_motion_path.hh). */
+  bool editable = false;
+  Vector<PathHandle> handles;
   int frame_start = 0;
   /* One entry per frame from #frame_start on. */
   Array<float3> positions;
@@ -227,6 +248,9 @@ struct Snapshot {
   uint64_t hover_subject = 0;
   std::string hover_label;
   int hover_frame = 0;
+  /** Text of a running path edit at its point, empty for none. */
+  std::string edit_label;
+  float3 edit_label_position = float3(0.0f);
   /** Cache state text and its world position, empty for none. */
   std::string status;
   float3 status_position = float3(0.0f);
