@@ -72,8 +72,9 @@ constexpr float EYE_SIDE_MIN = 0.07f, EYE_SIDE_MAX = 1.0f, EYE_HIGH = 0.75f;
 /** Eyes without an eyeball: an opening or socket this deep against what surrounds it, with that
  * within this reach on all four sides. */
 constexpr float SOCKET_DEPTH = 0.07f, SOCKET_REACH = 0.2f;
-/** A soft face bone holds at least this many vertices of the skin by half or more: a coarse
- * cartoon face has none on its brow and the bone would do nothing. */
+/** A nose or brow holds at least this many vertices of the skin by half or more, an eye without a
+ * ball has as many lid vertices in its reach: a coarse cartoon face has none on its brow and the
+ * bone would do nothing. */
 constexpr int VERTS_MIN = 4;
 constexpr int SAMPLES = 60;
 
@@ -175,9 +176,9 @@ std::optional<float2> find_nose(const Face &face)
 bool moves_enough(const Face &face,
                   const Span<float3> positions,
                   const Span<int> skin_verts,
-                  const FaceFeature &feature)
+                  const FaceFeature &feature,
+                  const float reach)
 {
-  const float reach = 0.5f * (feature.inner + feature.outer);
   int count[2] = {0, 0};
   for (const int v : skin_verts) {
     const float3 mirrored = positions[v] - face.side * (2.0f * face.local(positions[v]).x);
@@ -474,7 +475,7 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
 
     /* A bone of the head that is there already (the lids of big cartoon eyes are made like ears)
      * holds the skin around it, a second one beside it would get nothing. */
-    auto is_free = [&](const FaceFeature &feature) {
+    auto is_free = [&](const FaceFeature &feature, const float reach) {
       for (const BoneSpec &b : R.bones) {
         for (const float t : {0.0f, 0.5f, 1.0f}) {
           if (b.parent == skull && b.name != head.prefix + "jaw" &&
@@ -485,7 +486,7 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
           }
         }
       }
-      return moves_enough(face, in.mesh.positions, skin_verts, feature);
+      return moves_enough(face, in.mesh.positions, skin_verts, feature, reach);
     };
 
     Vector<FaceFeature> features;
@@ -500,7 +501,7 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
       feature.inner = 0.05f * H;
       feature.outer = 0.16f * H;
       feature.strength = 0.85f;
-      if (face.inside(feature.head) && face.inside(feature.tail) && is_free(feature)) {
+      if (face.inside(feature.head) && face.inside(feature.tail) && is_free(feature, 0.1f * H)) {
         features.append(feature);
       }
     }
@@ -532,7 +533,7 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
         feature.outer = 0.09f * H;
         feature.strength = 0.6f;
       }
-      if (eye->radius > 0.0f || is_free(feature)) {
+      if (eye->radius > 0.0f || is_free(feature, feature.outer)) {
         features.append(feature);
         /* The brow: the ridge above the eye, or the skin a little above it. */
         const float top = c.z + (eye->radius > 0.0f ? eye->radius : 0.07f * H);
@@ -562,7 +563,7 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
           /* Wide enough that a raised brow pushes the forehead and does not fold over it. */
           brow.outer = 0.13f * H;
           brow.strength = 0.75f;
-          if (face.inside(brow.head) && face.inside(brow.tail) && is_free(brow)) {
+          if (face.inside(brow.head) && face.inside(brow.tail) && is_free(brow, 0.08f * H)) {
             features.append(brow);
           }
         }
