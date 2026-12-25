@@ -168429,8 +168429,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "활성 메시로 기본 리그를 만듭니다. 선택한 다른 오브젝트는 의상이나 소품으로 따라갑니다\n참고: 이 리그들은 시작 포즈용 리그입니다. 필요에 맞게 조정하세요"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "메시에서 아마츄어 또는 선택에서 아마츄어가 만든 아마츄어를 추가된 버텍스 그룹 및 아마츄어 모디파이어와 함께 삭제하고, 오브젝트의 이전 부모를 되돌립니다. 직접 만든 버텍스 그룹과 모디파이어는 남습니다"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "메시에서 아마츄어 또는 선택에서 아마츄어가 만든 아마츄어를 추가된 버텍스 그룹 및 아마츄어 모디파이어와 함께 삭제하고, 오브젝트의 이전 부모를 되돌립니다. 직접 만든 버텍스 그룹과 모디파이어는 남습니다. 직접 아마츄어에 연결한 오브젝트는 아마츄어 모디파이어, 버텍스 그룹, 부모와 함께 분리만 하고, 아마츄어는 남습니다"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "직접 아마츄어에 연결한 오브젝트에서도 뼈대와 같은 이름의 버텍스 그룹을 제거합니다"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -168653,8 +168657,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "메시에서 아마츄어가 취소되었습니다"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "선택한 오브젝트에 생성된 아마츄어가 없습니다"
+msgid "No armature to remove from the selected objects"
+msgstr "선택한 오브젝트에서 제거할 아마츄어가 없습니다"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -169218,6 +169222,18 @@ msgstr "애니메이션: 오브젝트에 남아 뼈대에서 벗어날 수 있�
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "아마츄어: 유지함 - 다른 오브젝트가 아직 사용함"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "버텍스 그룹: %s에 유지함 - 다른 아마츄어가 아직 사용함 (그룹: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "아마츄어: 유지함 - 오브젝트의 바인딩만 해제함 (오브젝트: %d)"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "아마츄어 제거: %s 건너뜀 - 링크 또는 라이브러리 오버라이드 데이터라 편집할 수 없습니다"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
