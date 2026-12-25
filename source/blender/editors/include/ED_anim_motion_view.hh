@@ -32,7 +32,8 @@
  *   stays safe after undo or file load.
  * - Fades are computed by the timer and baked into the snapshot (#GhostEntry::alpha). A new
  *   snapshot is published only when something visible changed, so an idle view is not redrawn.
- * - Nothing is saved: the settings are a runtime struct.
+ * - The settings live on the scene as system properties (see anim_motion_view_settings.cc), the
+ *   runtime only holds a copy that the timer step reads again every time.
  *
  * Known limits
  * ------------
@@ -41,7 +42,6 @@
  *   editing (#7415).
  * - Keys on subframes get no dot.
  * - NLA strips outside tweak mode give no key dots.
- * - A file that fails to open still turns Motion View off.
  * - In X-ray and wireframe shading other objects do not hide ghosts: those modes have no depth of
  *   other objects (bones behave the same). The subjects themselves still do.
  * - The floor grid draws over ghosts.
@@ -57,12 +57,15 @@
 
 #include "BLI_array.hh"
 #include "BLI_math_vector_types.hh"
+#include "BLI_string_ref.hh"
 #include "BLI_vector.hh"
 
 #include "ED_anim_motion_cache.hh"
 
 namespace blender {
 
+struct Scene;
+struct bContext;
 struct wmOperatorType;
 
 namespace ed::motion_view {
@@ -73,7 +76,17 @@ enum PathColor : int {
   PATH_COLOR_PLAIN = 2,
 };
 
-/** Runtime settings, shared by all windows. Not saved. */
+enum PathRange : int {
+  /** The scene (or preview) range. */
+  PATH_RANGE_SCENE = 0,
+  /** #Settings::path_before and #Settings::path_after frames around the current frame. */
+  PATH_RANGE_AROUND = 1,
+};
+
+/**
+ * The settings in use. Those with an RNA property (`Scene.bfa_motion_view`) are stored per scene,
+ * see #settings_read. The others (timing of the hover and fades) are fixed.
+ */
 struct Settings {
   bool paths = true;
   /** A dot at every frame. Key points and the current frame are drawn without it too. */
@@ -82,8 +95,9 @@ struct Settings {
   bool ticks = true;
   bool keys = true;
   int path_color = PATH_COLOR_SPEED;
-  /** 0: the scene (or preview) range, else this many frames each side of the current frame. */
-  int path_window = 0;
+  int path_range = PATH_RANGE_SCENE;
+  int path_before = 24;
+  int path_after = 24;
   float path_alpha = 1.0f;
   float path_thickness = 2.0f;
   /** Distance per frame that gets the hottest colour. 0: the 95th percentile of the path. */
@@ -143,6 +157,8 @@ struct Settings {
   float pick_radius = 14.0f;
   float pick_fast_factor = 2.0f;
   float pick_fast_speed = 500.0f;
+
+  bool operator==(const Settings &other) const = default;
 };
 
 /** Bits of #PathData::flags. */
@@ -218,9 +234,34 @@ struct Snapshot {
 /** The current snapshot, null while Motion View is off. Safe to call from drawing. */
 std::shared_ptr<const Snapshot> snapshot_get();
 
+/* Settings stored in the scene, anim_motion_view_settings.cc. */
+
+/** True when Motion View is switched on in the scene. */
+bool enabled_get(const Scene &scene);
+void enabled_store(Scene &scene, bool value);
+/** Copy the stored settings of \a scene into \a r_settings. A setting that is not stored gets its
+ * default, members without storage are left alone. */
+void settings_read(const Scene &scene, Settings &r_settings);
+/** Store one setting by its RNA identifier. False when there is no stored setting of that name. */
+bool setting_store(Scene &scene, StringRef name, float value);
+bool setting_store_color(Scene &scene, StringRef name, const float3 &value);
+
+/* Runtime, anim_motion_view.cc. */
+
+/** A setting was changed from the UI or Python: start or stop with the switch, and redraw. */
+void settings_changed(bContext *C, Scene &scene);
+/** Why meshes or paths of the current subjects of \a scene are missing, one line each, translated.
+ * Empty when nothing is missing or Motion View does not run. */
+std::string notices_get(const Scene &scene);
+/** Start Motion View again after loading a file or undo. Called once at startup. */
+void register_callbacks();
+
 }  // namespace ed::motion_view
 
 void ANIM_OT_bfa_motion_view_run(wmOperatorType *ot);
+void ANIM_OT_bfa_motion_view_bake(wmOperatorType *ot);
+#ifdef WITH_BFA_MOTION_VIEW_TESTS
 void ANIM_OT_bfa_motion_view_set(wmOperatorType *ot);
+#endif
 
 }  // namespace blender

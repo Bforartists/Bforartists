@@ -85846,3 +85846,327 @@ msgstr "Rotazione di base della punta del pennello attorno al suo centro\nScorci
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotazione della texture stencil\nScorciatoia nella mappa dei tasti predefinita: Ctrl + trascina con il tasto destro\nScorciatoia della texture maschera nella mappa dei tasti predefinita: Ctrl + Alt + trascina con il tasto destro"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "Lento è freddo, veloce è caldo"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "Uniformità"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "Uniforme è verde, a scatti è rosso"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "Un solo colore per tutta la traiettoria"
+
+# BFA - machine translated, please review
+msgid "Scene / Preview Range"
+msgstr "Intervallo scena / anteprima"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "L'intero intervallo di riproduzione"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "Solo i fotogrammi vicini a quello corrente"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "Come nella scena"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "Usa la suddivisione in vista dei modificatori"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "Vista movimento"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "Impostazioni delle traiettorie in tempo reale e delle onion skin"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "Mostra traiettorie in tempo reale e onion skin delle ossa o degli oggetti selezionati"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "Traiettorie in tempo reale delle ossa o degli oggetti selezionati, aggiornate mentre si modifica"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Colora per"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "Cosa mostra il colore di una traiettoria"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "Quali fotogrammi coprono le traiettorie"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "Fotogrammi della traiettoria prima di quello corrente"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "Fotogrammi della traiettoria dopo quello corrente"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "Opacità delle traiettorie"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "Spessore della linea di traiettoria"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "Punti fotogramma"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "Un punto a ogni fotogramma"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "Tacche di spaziatura"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "Un breve segno attraverso la traiettoria a ogni fotogramma, così la spaziatura si legge come timing"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "Punti in cui si trovano i fotogrammi chiave"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "Scala velocità"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Distanza per fotogramma che riceve il colore più caldo, 0 è automatico"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "Copie trasparenti del personaggio in altri fotogrammi"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts before the current frame"
+msgstr "Numero di fantasmi prima del fotogramma corrente"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts after the current frame"
+msgstr "Numero di fantasmi dopo il fotogramma corrente"
+
+# BFA - machine translated, please review
+msgid "Frames between two ghosts"
+msgstr "Fotogrammi tra due fantasmi"
+
+# BFA - machine translated, please review
+msgid "Show All"
+msgstr "Mostra tutto"
+
+# BFA - machine translated, please review
+msgid "Ghosts along the whole range instead of around one frame"
+msgstr "Fantasmi lungo tutto l'intervallo invece che attorno a un fotogramma"
+
+# BFA - machine translated, please review
+msgid "Ghost Limit"
+msgstr "Limite fantasmi"
+
+# BFA - machine translated, please review
+msgid "Most ghosts of Show All, the step grows when the range needs more"
+msgstr "Numero massimo di fantasmi di «Mostra tutto», il passo cresce quando l'intervallo ne richiede di più"
+
+# BFA - machine translated, please review
+msgid "Hover Ghost"
+msgstr "Fantasma al passaggio"
+
+# BFA - machine translated, please review
+msgid "Show the ghost of the frame under the mouse on a path"
+msgstr "Mostra il fantasma del fotogramma sotto il mouse su una traiettoria"
+
+# BFA - machine translated, please review
+msgid "Opacity of the ghosts"
+msgstr "Opacità dei fantasmi"
+
+# BFA - machine translated, please review
+msgid "Ghosts get weaker the further they are in time"
+msgstr "I fantasmi si attenuano più sono lontani nel tempo"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest ghost is"
+msgstr "Quanto è più debole il fantasma più lontano"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "Mappa di calore"
+
+# BFA - machine translated, please review
+msgid "Tint ghosts with the path color of their frame"
+msgstr "Tinge i fantasmi con il colore della traiettoria nel loro fotogramma"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Usa i propri colori invece dei colori dei fotogrammi del tema"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts before the current frame"
+msgstr "Colore dei fantasmi prima del fotogramma corrente"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts after the current frame"
+msgstr "Colore dei fantasmi dopo il fotogramma corrente"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "Mostra durante la riproduzione"
+
+# BFA - machine translated, please review
+msgid "Keep the ghosts visible while the animation plays"
+msgstr "Mantiene visibili i fantasmi durante la riproduzione dell'animazione"
+
+# BFA - machine translated, please review
+msgid "Ghost Detail"
+msgstr "Dettaglio fantasmi"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the ghost meshes, lower is faster"
+msgstr "Livello massimo di suddivisione delle mesh fantasma, più basso è più veloce"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "Memoria (MB)"
+
+# BFA - machine translated, please review
+msgid "Memory for the ghost meshes of one character, 0 is no limit"
+msgstr "Memoria per le mesh fantasma di un personaggio, 0 è senza limite"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "Oggetti max"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "Numero massimo di oggetti con traiettorie contemporaneamente"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "Stato cache"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "Mostra nella vista quanto è piena la cache del movimento"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "Raggio di selezione"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "Quanto il mouse deve essere vicino a un punto della traiettoria per selezionarlo"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "simulazione di tessuto"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "simulazione di corpo morbido"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "capelli o particelle"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "fisica dei corpi rigidi"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "simulazione di fluidi"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "pittura dinamica"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "oceano precalcolato"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "simulazione precalcolata"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "modificatore Costruisci"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "nodi geometria che usano il tempo della scena"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "simulazione dei nodi geometria"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "simulazione IK"
+
+# BFA - machine translated, please review
+msgid "No ghost for {}: {}"
+msgstr "Nessun fantasma per {}: {}"
+
+# BFA - machine translated, please review
+msgid "No path or ghost for {}: {}"
+msgstr "Nessuna traiettoria o fantasma per {}: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "La vista movimento funziona in modalità Oggetto e Posa"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "La vista movimento richiede una finestra"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "Attivare prima la vista movimento"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "Nessuna traiettoria in tempo reale da precalcolare"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "Le traiettorie richiedono un intervallo di almeno due fotogrammi"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "Mostra o nasconde traiettorie in tempo reale e onion skin nelle viste 3D"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "Precalcola in traiettorie classiche"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames"
+msgstr "Salva le traiettorie in tempo reale come traiettorie di Blender, sugli stessi fotogrammi"
+
+# BFA - machine translated, please review
+msgid "Housekeeping"
+msgstr "Manutenzione"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "Traiettoria classica"

@@ -185053,3 +185053,323 @@ msgstr "笔刷笔尖绕其中心的基础旋转\n默认键位映射中的快捷�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "模板纹理的旋转\n默认键位映射中的快捷键: Ctrl + 鼠标右键拖动\n遮罩纹理在默认键位映射中的快捷键: Ctrl + Alt + 鼠标右键拖动"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "慢为冷色，快为暖色"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "均匀度"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "均匀为绿色，跳动为红色"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "整条路径使用一种颜色"
+
+# BFA - machine translated, please review
+msgid "Scene / Preview Range"
+msgstr "场景/预览范围"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "整个播放范围"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "仅当前帧附近的帧"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "跟随场景"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "使用修改器的视图细分级别"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "运动视图"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "实时运动路径和洋葱皮的设置"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "显示所选骨骼或物体的实时运动路径和洋葱皮"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "所选骨骼或物体的实时运动路径，编辑时随时更新"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "着色依据"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "路径颜色表示的内容"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "路径涵盖哪些帧"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "当前帧之前的路径帧数"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "当前帧之后的路径帧数"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "路径的不透明度"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "路径线的粗细"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "帧点"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "在每一帧显示一个点"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "间距刻度"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "每一帧在路径上画一条短线，从间距即可看出节奏"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "关键帧所在的点"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "速度比例"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "每帧移动多少距离时使用最暖的颜色，0 为自动"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "角色在其他帧的半透明副本"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts before the current frame"
+msgstr "当前帧之前的虚影数量"
+
+# BFA - machine translated, please review
+msgid "Number of ghosts after the current frame"
+msgstr "当前帧之后的虚影数量"
+
+# BFA - machine translated, please review
+msgid "Frames between two ghosts"
+msgstr "两个虚影之间的帧数"
+
+# BFA - machine translated, please review
+msgid "Ghosts along the whole range instead of around one frame"
+msgstr "在整个范围内显示虚影，而不是围绕某一帧"
+
+# BFA - machine translated, please review
+msgid "Ghost Limit"
+msgstr "虚影上限"
+
+# BFA - machine translated, please review
+msgid "Most ghosts of Show All, the step grows when the range needs more"
+msgstr "“全部显示”的最大虚影数，范围需要更多时步长会增大"
+
+# BFA - machine translated, please review
+msgid "Hover Ghost"
+msgstr "悬停虚影"
+
+# BFA - machine translated, please review
+msgid "Show the ghost of the frame under the mouse on a path"
+msgstr "显示路径上鼠标所指帧的虚影"
+
+# BFA - machine translated, please review
+msgid "Opacity of the ghosts"
+msgstr "虚影的不透明度"
+
+# BFA - machine translated, please review
+msgid "Ghosts get weaker the further they are in time"
+msgstr "时间上越远的虚影越淡"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest ghost is"
+msgstr "最远的虚影减淡多少"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "热度图"
+
+# BFA - machine translated, please review
+msgid "Tint ghosts with the path color of their frame"
+msgstr "用虚影所在帧的路径颜色为其着色"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "使用自定义颜色代替主题的帧颜色"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts before the current frame"
+msgstr "当前帧之前虚影的颜色"
+
+# BFA - machine translated, please review
+msgid "Color of the ghosts after the current frame"
+msgstr "当前帧之后虚影的颜色"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "播放时显示"
+
+# BFA - machine translated, please review
+msgid "Keep the ghosts visible while the animation plays"
+msgstr "播放动画时保持虚影可见"
+
+# BFA - machine translated, please review
+msgid "Ghost Detail"
+msgstr "虚影细节"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the ghost meshes, lower is faster"
+msgstr "虚影网格的最高细分级别，越低越快"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "内存 (MB)"
+
+# BFA - machine translated, please review
+msgid "Memory for the ghost meshes of one character, 0 is no limit"
+msgstr "单个角色虚影网格占用的内存，0 为不限制"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "最大物体数"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "同时显示路径的物体数量上限"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "缓存状态"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "在视图中显示运动缓存的填充进度"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "拾取半径"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "鼠标距路径点多近才能拾取"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "布料模拟"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "软体模拟"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "毛发或粒子"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "刚体物理"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "流体模拟"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "动态绘画"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "已烘焙的洋面"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "已烘焙的模拟"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "建形修改器"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "使用场景时间的几何节点"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "几何节点模拟"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "IK 模拟"
+
+# BFA - machine translated, please review
+msgid "No ghost for {}: {}"
+msgstr "{} 没有虚影：{}"
+
+# BFA - machine translated, please review
+msgid "No path or ghost for {}: {}"
+msgstr "{} 没有路径和虚影：{}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "运动视图在物体模式和姿态模式下可用"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "运动视图需要一个窗口"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "请先开启运动视图"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "没有可烘焙的实时运动路径"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "运动路径需要两帧或以上的范围"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "在 3D 视图中显示或隐藏实时运动路径和洋葱皮"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "烘焙为旧版运动路径"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames"
+msgstr "将实时运动路径按相同帧范围存为 Blender 运动路径"
+
+# BFA - machine translated, please review
+msgid "Housekeeping"
+msgstr "维护"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "旧版运动路径"

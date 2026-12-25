@@ -12,7 +12,8 @@
 class MotionPathButtonsPanel:
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
-    bl_label = "Motion Paths"
+    # BFA - Blender's baked paths, told apart from the live paths of Motion View
+    bl_label = "Legacy Motion Path"
     # bl_options = {'DEFAULT_CLOSED'}
 
     def draw_settings(self, _context, avs, mpath, bones=False):

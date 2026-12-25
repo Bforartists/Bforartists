@@ -46,6 +46,8 @@
 
 #include "BLI_threads.hh"
 
+#include "rna_scene_bfa_motion_view.hh" /* BFA - Motion View: its settings on the scene. */
+
 namespace blender {
 
 static const EnumPropertyItem rna_enum_exr_codec_items_data[] = {
@@ -10103,6 +10105,8 @@ void RNA_def_scene(BlenderRNA *brna)
   rna_def_compositor_effect(brna);
   rna_def_scene_render_data(brna);
   rna_def_scene_render_view(brna);
+
+  rna_def_bfa_motion_view(brna, srna); /* BFA - Motion View: settings on the scene. */
 
   /* Scene API */
   RNA_api_scene(srna);
