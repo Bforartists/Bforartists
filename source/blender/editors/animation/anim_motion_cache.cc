@@ -169,6 +169,7 @@
 #include "BKE_mesh_wrapper.hh"
 #include "BKE_object.hh"
 #include "BKE_scene.hh"
+#include "BKE_wm_runtime.hh"
 
 #include "ANIM_action.hh"
 #include "ANIM_action_iterators.hh"
@@ -231,6 +232,8 @@ struct Slot {
   double build_ms = 0.0;
   /** Why this graph must not be evaluated (empty: it may). Set by #inspect_slot. */
   Vector<Exclusion> blocked;
+  /** The graph needs a build without scene cameras but a job ran: build again when idle. */
+  bool camera_hide_pending = false;
 };
 
 /** The IDs and links the graph holds, see compute_signature(). */
@@ -306,10 +309,15 @@ struct Cache {
    * (Action constraint, NLA strip). Only the first kind may invalidate by frame span. */
   Set<uintptr_t> scene_time_actions;
   Set<uintptr_t> other_time_actions;
+  /** IDs (original addresses, keys only) a driver in the graphs reads: they count whatever their
+   * type, a driver can turn a collection property or a speaker volume into a pose. */
+  Set<uintptr_t> driver_sources;
   Signature sig;
   Vector<std::pair<short, uint>> closure_ids; /* Type and session uid of the IDs in sig. */
   /** scene->r.framelen (time remapping) the frames were evaluated with (-1: none yet). */
   float framelen_seen = -1.0f;
+  /** Frame rate the frames were evaluated with, see sync_cache(). */
+  float fps_seen = -1.0f;
 
   int starved_calls[2] = {0, 0};
   /* The first frame evaluated after a (re)build includes the first evaluation of the graph, which
@@ -516,6 +524,17 @@ static void diff_actions(bAction &old_action,
       Interval iv;
       iv.a = i > 0 ? key_x(k, i - 1) : -INF;
       iv.b = i + 1 < count ? key_x(k, i + 1) : INF;
+      /* Linear extrapolation from an end key with linear interpolation takes its slope from the
+       * neighbor key (see fcurve_eval_keyframes_extrapolate()): the neighbor reaches past the
+       * end. */
+      if (n.extend == FCURVE_EXTRAPOLATE_LINEAR) {
+        if (i == 1 && k[0].ipo == BEZT_IPO_LIN) {
+          iv.a = -INF;
+        }
+        if (i == count - 2 && k[count - 1].ipo == BEZT_IPO_LIN) {
+          iv.b = INF;
+        }
+      }
       r_spans.append(iv);
     };
     int64_t i = 0, j = 0;
@@ -902,8 +921,10 @@ static void collect_targets(Cache &c)
 }
 
 /* A deny list, not an allow list: textures, cache files, movie clips, fonts and types added later
- * can all move a vertex. Only types that cannot move a bone or a vertex are left out. The scene is
- * handled in sync() (only when a driver reads it). */
+ * can all move a vertex. Left out are UI, shading, sound and collection types: an edit of one of
+ * these moves nothing by itself. A driver can still turn any of them into a pose, so an ID a
+ * driver reads counts whatever its type (#Cache::driver_sources). The scene is handled in sync()
+ * (only when a driver reads it). */
 static bool id_type_matters(const short type)
 {
   return !ELEM(type,
@@ -1022,6 +1043,9 @@ static void take_baseline(Cache &c)
   c.graph_has_nla = false;
   c.scene_time_actions.clear();
   c.other_time_actions.clear();
+  c.driver_sources.clear();
+  c.inputs.driver_reads[0].clear();
+  c.inputs.driver_reads[1].clear();
   /* An Action constraint evaluates its action at a time given by a bone or object transform, and
    * the graph has no relation from that action to the constraint (the action is not even an
    * ancestor of the subject). So its keys are not scene frames. */
@@ -1052,6 +1076,26 @@ static void take_baseline(Cache &c)
         c.adt_sigs.add_overwrite(uintptr_t(id), adt_signature(id, c.graph_has_nla));
         if (adt->action) {
           c.scene_time_actions.add(uintptr_t(&adt->action->id));
+        }
+        for (const FCurve &fcu : adt->drivers) {
+          if (!fcu.driver) {
+            continue;
+          }
+          for (const DriverVar &dvar : fcu.driver->variables) {
+            for (int t = 0; t < int(dvar.num_targets); t++) {
+              c.driver_sources.add(uintptr_t(dvar.targets[t].id));
+            }
+            /* Only this variable type reads a property by path, the others read transforms. */
+            const DriverTarget &target = dvar.targets[0];
+            if (dvar.type == DVAR_TYPE_SINGLE_PROP && target.id && target.rna_path) {
+              if (target.id == &c.subject->id) {
+                c.inputs.driver_reads[0].add(target.rna_path);
+              }
+              else if (c.subject_is_armature && target.id == c.subject->data) {
+                c.inputs.driver_reads[1].add(target.rna_path);
+              }
+            }
+          }
         }
         for (const NlaTrack &track : adt->nla_tracks) {
           for (const NlaStrip &strip : track.strips) {
@@ -1116,25 +1160,23 @@ static bool apply_cap(Cache &c, Slot &s)
     scene_eval->r.mode &= ~R_SIMPLIFY;
   }
   /* The meshes were evaluated with the other setting: ask for a re-evaluation. This tag source
-   * does not write to the original ID and does not touch the point cache. */
-  for (const MeshTarget &t : c.targets) {
-    if (t.ob) {
-      DEG_id_tag_update_for_side_effect_request(s.graph, &t.ob->id, ID_RECALC_GEOMETRY);
+   * does not write to the original ID and does not touch the point cache. Every mesh object of the
+   * graph, not only the targets: a target may read another subdivided mesh (Shrinkwrap, Boolean)
+   * that is not evaluated again by a frame change and would keep the other level. */
+  DEG_foreach_ID(s.graph, [&](ID *id) {
+    if (GS(id->name) == ID_OB && reinterpret_cast<const Object *>(id)->type == OB_MESH) {
+      DEG_id_tag_update_for_side_effect_request(s.graph, id, ID_RECALC_GEOMETRY);
     }
-  }
+  });
   return true;
 }
 
 /**
- * False while a render or another job of the scene runs and the scene has a rigid body world:
- * building hides the world from the builder (see #RigidBodyWorldHidden), which must not happen
- * while another thread may read the scene.
+ * False while a render or another job of the scene runs. Then nothing of the scene may be hidden
+ * from the graph builder (#RigidBodyWorldHidden, #SceneCamerasHidden): another thread may read it.
  */
-static bool can_build_graphs(const Cache &c)
+static bool scene_is_idle(const Cache &c)
 {
-  if (!scene_has_rigid_body_world(*c.scene)) {
-    return true;
-  }
   if (G.is_rendering) {
     return false;
   }
@@ -1148,6 +1190,51 @@ static bool can_build_graphs(const Cache &c)
     }
   }
   return true;
+}
+
+/** False when a build would have to hide the rigid body world and that is not allowed now. */
+static bool can_build_graphs(const Cache &c)
+{
+  return !scene_has_rigid_body_world(*c.scene) || scene_is_idle(c);
+}
+
+/** The IDs the subject, and in the meshes graph its targets, depend on (and themselves). */
+static Set<const ID *> needed_ids(const Cache &c, const Slot &s)
+{
+  Set<const ID *> set;
+  auto add = [&](const ID *id) {
+    set.add(id);
+    DEG_foreach_ancestor_ID(s.graph, id, [&](ID *anc) { set.add(anc); });
+  };
+  add(&c.subject->id);
+  if (s.with_meshes) {
+    for (const MeshTarget &t : c.targets) {
+      if (t.ob) {
+        add(&t.ob->id);
+      }
+    }
+  }
+  return set;
+}
+
+/**
+ * The scene cameras to hide for another build of this graph: empty unless the graph holds objects
+ * that must not be evaluated and nothing the cache evaluates depends on any of them. A camera that
+ * something depends on is never hidden.
+ */
+static Vector<Object **> cameras_to_hide(const Cache &c, const Slot &s)
+{
+  const Vector<Offender> offenders = graph_offenders(s.graph, *c.scene);
+  if (offenders.is_empty()) {
+    return {};
+  }
+  const Set<const ID *> needed = needed_ids(c, s);
+  for (const Offender &offender : offenders) {
+    if (needed.contains(offender.id)) {
+      return {};
+    }
+  }
+  return scene_cameras_not_in(*c.scene, needed);
 }
 
 /**
@@ -1203,10 +1290,12 @@ static bool inspect_slot(Cache &c, Slot &s)
   const Vector<Offender> offenders = graph_offenders(s.graph, *c.scene);
   c.inspections++;
   s.blocked.clear();
-  for (const Offender &offender : offenders) {
-    s.blocked.append({c.subject->id.name + 2, offender.name, offender.reason});
-  }
-  if (!s.blocked.is_empty()) {
+  if (!offenders.is_empty()) {
+    const Set<const ID *> needed = needed_ids(c, s);
+    for (const Offender &offender : offenders) {
+      s.blocked.append(
+          {c.subject->id.name + 2, offender.name, offender.reason, !needed.contains(offender.id)});
+    }
     clear_frames(c, false);
   }
   c.inspect_ms += now_ms() - t0;
@@ -1244,12 +1333,31 @@ static double build_slot(Cache &c, const int index, const bool in_place)
     was_evaluated = !s.never_evaluated;
     s.rebuilds++;
   }
-  do {
+  s.camera_hide_pending = false;
+  Vector<Object **> cameras; /* Hidden from the builder, normally none. */
+  while (true) {
     Vector<ID *> ids;
     slot_ids(c, s.with_meshes, ids);
-    const RigidBodyWorldHidden hidden(*c.scene);
-    DEG_graph_build_from_ids(s.graph, ids);
-  } while (s.with_meshes && leave_out_targets(c, s));
+    {
+      const RigidBodyWorldHidden hidden(*c.scene);
+      const SceneCamerasHidden cameras_hidden(cameras);
+      DEG_graph_build_from_ids(s.graph, ids);
+    }
+    if (s.with_meshes && leave_out_targets(c, s)) {
+      continue;
+    }
+    if (cameras.is_empty()) {
+      /* The scene camera can bring in something unrelated to the rig: build once more. */
+      cameras = cameras_to_hide(c, s);
+      if (!cameras.is_empty()) {
+        if (scene_is_idle(c)) {
+          continue;
+        }
+        s.camera_hide_pending = true;
+      }
+    }
+    break;
+  }
   s.never_evaluated = !was_evaluated;
   if (was_evaluated) {
     /* The user's tags were consumed by sync() before; these are the ones the rebuild set (copies
@@ -1564,7 +1672,10 @@ static void analyze_tags(Cache &c, SyncReport &rep, Decision &d)
       if (!cow || cow == id_orig) {
         return; /* Not copied on evaluation: no per graph flags (images, ...). */
       }
-      if (cow->recalc == 0 || !id_type_matters(GS(cow->name))) {
+      if (cow->recalc == 0) {
+        return;
+      }
+      if (!id_type_matters(GS(cow->name)) && !c.driver_sources.contains(uintptr_t(id_orig))) {
         return;
       }
       Flagged &f = flagged.lookup_or_add_default(uintptr_t(id_orig));
@@ -1604,6 +1715,13 @@ static void analyze_tags(Cache &c, SyncReport &rep, Decision &d)
 
   for (const Flagged &f : flagged.values()) {
     const uint rf = f.flags & ~BENIGN_FLAGS;
+    /* A property a driver reads can be one that only sends a benign flag (object color is a
+     * shading tag): then every tag on the subject asks for the input compare. */
+    if ((f.id_orig == &c.subject->id && !c.inputs.driver_reads[0].is_empty()) ||
+        (subject_data && f.id_orig == subject_data && !c.inputs.driver_reads[1].is_empty()))
+    {
+      subject_tagged = true;
+    }
     if (rf == 0) {
       continue;
     }
@@ -1619,8 +1737,15 @@ static void analyze_tags(Cache &c, SyncReport &rep, Decision &d)
         if (!s.graph || s.never_evaluated) {
           continue;
         }
+        /* Read from the evaluated copies: the original may be freed (a deleted material or image
+         * is not in #Cache::closure_ids). */
+        const ID *scene_cow = DEG_get_evaluated_id(s.graph, f.id_orig);
         DEG_foreach_ID(s.graph, [&](ID *owner) {
-          const AnimData *adt = BKE_animdata_from_id(owner);
+          const ID *owner_cow = DEG_get_evaluated_id(s.graph, owner);
+          if (!owner_cow || owner_cow == owner) {
+            return;
+          }
+          const AnimData *adt = BKE_animdata_from_id(owner_cow);
           if (!adt) {
             return;
           }
@@ -1632,7 +1757,7 @@ static void analyze_tags(Cache &c, SyncReport &rep, Decision &d)
               /* A context property variable reads the active scene without a target ID. */
               bool reads = (dvar.type == DVAR_TYPE_CONTEXT_PROP);
               for (int t = 0; t < int(dvar.num_targets); t++) {
-                reads |= (dvar.targets[t].id == f.id_orig);
+                reads |= (dvar.targets[t].id == scene_cow);
               }
               if (reads) {
                 (is_pose_id(owner) ? read_by_pose_driver : read_by_mesh_driver) = true;
@@ -1686,13 +1811,11 @@ static void analyze_tags(Cache &c, SyncReport &rep, Decision &d)
       continue;
     }
     DEG_foreach_ID(s.graph, [&](ID *id_orig) {
-      if (GS(id_orig->name) != ID_AC) {
-        return;
-      }
+      /* The type comes from the copy, the original may be freed already. */
       const ID *cow = DEG_get_evaluated_id(s.graph, id_orig);
       /* Any flag counts for an action: inserting a key tags it with ID_RECALC_SYNC_TO_EVAL only
        * (animation without flush), which is benign for every other ID type. */
-      if (!cow || cow == id_orig || cow->recalc == 0) {
+      if (!cow || cow == id_orig || GS(cow->name) != ID_AC || cow->recalc == 0) {
         return;
       }
       const std::string name = cow->name;
@@ -1872,6 +1995,15 @@ static SyncReport sync_cache(Cache &c)
     rep.dead = true;
     return rep;
   }
+  /* A locked interface means a job thread (physics or geometry nodes bake, render with a locked
+   * interface) evaluates and changes the same scene. The window manager updates no graph then,
+   * and evaluating a private one reads the same original data. The tags stay for a later sync. */
+  if (const wmWindowManager *wm = static_cast<const wmWindowManager *>(c.bmain->wm.first());
+      wm && wm->runtime && wm->runtime->is_interface_locked)
+  {
+    rep.deferred = true;
+    return rep;
+  }
   /* Base lookups below need a synced view layer (asserts otherwise, stale bases in a release
    * build) and a fill can run before the window manager resynced it. */
   BKE_view_layer_synced_ensure(*c.bmain, c.scene, c.view_layer);
@@ -1885,6 +2017,16 @@ static SyncReport sync_cache(Cache &c)
     c.invalidations_all++;
   }
   c.framelen_seen = c.scene->r.framelen;
+  /* The frame rate moves everything read from a file by time (Mesh Cache, Alembic and USD through
+   * the Mesh Sequence Cache and Transform Cache) and no driver has to read the scene for that. */
+  const float fps = float(c.scene->frames_per_second());
+  if (c.fps_seen >= 0.0f && fps != c.fps_seen) {
+    clear_frames(c, false);
+    rep.all_frames = true;
+    rep.detail += "frame_rate_changed;";
+    c.invalidations_all++;
+  }
+  c.fps_seen = fps;
 
   /* Does the graph need a rebuild? Relations changed, a target mesh is gone, or the visibility
    * of a mesh that depends on the subject changed (a ghost target appears or disappears). */
@@ -2125,13 +2267,17 @@ static FillResult fill_cache(Cache &c,
 
   const int slot_index = (level == Level::PosesAndMeshes) ? 1 : 0;
   Slot &s = c.slots[slot_index];
-  if (!s.graph) {
-    if (!can_build_graphs(c)) {
+  if (!s.graph || s.camera_hide_pending) {
+    if (!can_build_graphs(c) || (s.camera_hide_pending && !scene_is_idle(c))) {
       res.deferred = true;
       return res;
     }
-    res.build_ms = build_slot(c, slot_index, false);
+    res.build_ms = build_slot(c, slot_index, s.graph != nullptr);
     take_baseline(c);
+    if (s.camera_hide_pending) {
+      res.deferred = true;
+      return res;
+    }
   }
 
   Vector<int> order;

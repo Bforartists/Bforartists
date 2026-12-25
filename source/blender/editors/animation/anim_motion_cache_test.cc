@@ -287,12 +287,14 @@ static void stats_json(Json &j, const Handle h, const Level)
                                     "point_cache",
                                     "build_modifier",
                                     "scene_time",
-                                    "simulation_nodes"};
+                                    "simulation_nodes",
+                                    "ik_simulation"};
     std::string list = "[";
     const Vector<Exclusion> excluded = exclusions(h);
     for (const int64_t i : excluded.index_range()) {
       list += (i ? "," : "") + std::string("[\"") + excluded[i].object + "\",\"" +
-              reasons[int(excluded[i].reason)] + "\",\"" + excluded[i].cause + "\"]";
+              reasons[int(excluded[i].reason)] + "\",\"" + excluded[i].cause + "\"" +
+              (excluded[i].through_scene ? ",\"through_scene\"]" : "]");
     }
     j.raw("exclusions", list + "]");
   }

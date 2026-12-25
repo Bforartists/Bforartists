@@ -45,12 +45,17 @@
  * constraint and the point array of Spline IK. A new constraint type with data behind a
  * pointer must be added there.
  *
+ * Properties that drivers read from the subject or its armature data (object color, a bone's
+ * custom shape scale, any path) are hashed by value as well, unless animation or a driver writes
+ * them. Matrices are left out: they are results of the last evaluation at the user's frame.
+ *
  * Custom properties are keyed per array element. A curve without keys does not count as keyed:
  * the evaluation skips it.
  *
  * Invariants: reads original data only, never writes it. Main thread only.
  */
 
+#include <algorithm>
 #include <cstring>
 
 #include "BLI_listbase.hh"
@@ -70,6 +75,9 @@
 
 #include "ANIM_action.hh"
 #include "ANIM_action_iterators.hh"
+
+#include "RNA_access.hh"
+#include "RNA_path.hh"
 
 #include "anim_motion_cache_intern.hh"
 
@@ -245,10 +253,41 @@ static bool curve_applies(const FCurve &fcu)
   return true;
 }
 
+/** Collect what animation and drivers write on an ID, for #EvalInputs::animated. */
+static void add_animated(const ID &id, Set<std::string> &r_paths)
+{
+  const AnimData *adt = BKE_animdata_from_id(&id);
+  if (!adt) {
+    return;
+  }
+  auto add = [&](const FCurve &fcu) {
+    r_paths.add(std::string(fcu.rna_path().c_str()) + "#" + std::to_string(fcu.array_index));
+  };
+  if (adt->action) {
+    animrig::foreach_fcurve_in_action_slot(
+        adt->action->wrap(), adt->slot_handle, [&](FCurve &fcu) {
+          if (curve_applies(fcu) && !BKE_fcurve_is_empty(&fcu)) {
+            add(fcu);
+          }
+        });
+  }
+  for (const FCurve &fcu : adt->drivers) {
+    if (fcu.driver && !(fcu.driver->flag & DRIVER_FLAG_INVALID) && curve_applies(fcu)) {
+      add(fcu);
+    }
+  }
+}
+
 void eval_inputs_refresh_keyed(const Object &ob, EvalInputs &in)
 {
   in.keyed.clear();
   in.use_keyed = true;
+  in.animated[0].clear();
+  in.animated[1].clear();
+  add_animated(ob.id, in.animated[0]);
+  if (ob.type == OB_ARMATURE && ob.data) {
+    add_animated(*ob.data, in.animated[1]);
+  }
   const AnimData *adt = BKE_animdata_from_id(&ob.id);
   if (!adt) {
     return;
@@ -602,6 +641,64 @@ static void hash_pose_channel(Hasher &H, const bPoseChannel &pchan, const EvalIn
   H.keyed = nullptr;
 }
 
+/** Hash the current value of one property a driver reads, see #EvalInputs::driver_reads. */
+static void hash_driver_read(Hasher &H,
+                             const ID &id,
+                             const std::string &path,
+                             const Set<std::string> &animated)
+{
+  PointerRNA id_ptr = RNA_id_pointer_create(const_cast<ID *>(&id));
+  PointerRNA ptr;
+  PropertyRNA *prop = nullptr;
+  int index = -1;
+  if (!RNA_path_resolve_full(&id_ptr, path.c_str(), &ptr, &prop, &index) || !prop) {
+    return;
+  }
+  /* Read-only values and matrices are derived from the last evaluation, not inputs. */
+  if (!(RNA_property_flag(prop) & PROP_EDITABLE) || RNA_property_subtype(prop) == PROP_MATRIX) {
+    return;
+  }
+  const PropertyType type = RNA_property_type(prop);
+  if (!ELEM(type, PROP_BOOLEAN, PROP_INT, PROP_FLOAT, PROP_ENUM)) {
+    return;
+  }
+  const bool is_array = RNA_property_array_check(prop);
+  const int length = is_array ? RNA_property_array_length(&ptr, prop) : 1;
+  if (length > 32 || index >= length) {
+    return;
+  }
+  /* Curves name the property without the element, the driver path may end in `[index]`. */
+  std::string base = path;
+  if (is_array && index >= 0 && !base.empty() && base.back() == ']') {
+    base.erase(base.rfind('['));
+  }
+  H.str(path.c_str());
+  for (int i = (is_array && index >= 0) ? index : 0; i < length; i++) {
+    if (!animated.contains(base + "#" + std::to_string(i))) {
+      switch (type) {
+        case PROP_BOOLEAN:
+          H.value(int(is_array ? RNA_property_boolean_get_index(&ptr, prop, i) :
+                                 RNA_property_boolean_get(&ptr, prop)));
+          break;
+        case PROP_INT:
+          H.value(is_array ? RNA_property_int_get_index(&ptr, prop, i) :
+                             RNA_property_int_get(&ptr, prop));
+          break;
+        case PROP_FLOAT:
+          H.value(is_array ? RNA_property_float_get_index(&ptr, prop, i) :
+                             RNA_property_float_get(&ptr, prop));
+          break;
+        default:
+          H.value(RNA_property_enum_get(&ptr, prop));
+          break;
+      }
+    }
+    if (index >= 0) {
+      break;
+    }
+  }
+}
+
 uint64_t eval_inputs_hash(const Object &ob, const EvalInputs &in)
 {
   Hasher H;
@@ -665,6 +762,22 @@ uint64_t eval_inputs_hash(const Object &ob, const EvalInputs &in)
     hash_bone_tree(H, arm.bonebase);
     if (arm.edbo) {
       hash_edit_bones(H, *arm.edbo);
+    }
+  }
+
+  /* What drivers read by path. Sorted: the order of a set is not stable between two builds. */
+  const ID *ids[2] = {&ob.id, ob.type == OB_ARMATURE ? ob.data : nullptr};
+  for (int i = 0; i < 2; i++) {
+    if (!ids[i] || in.driver_reads[i].is_empty()) {
+      continue;
+    }
+    Vector<std::string> paths;
+    for (const std::string &path : in.driver_reads[i]) {
+      paths.append(path);
+    }
+    std::sort(paths.begin(), paths.end());
+    for (const std::string &path : paths) {
+      hash_driver_read(H, *ids[i], path, in.animated[i]);
     }
   }
   return H.finish();

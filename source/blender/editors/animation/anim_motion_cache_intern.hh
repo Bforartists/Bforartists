@@ -17,6 +17,7 @@
 
 #include "BLI_map.hh"
 #include "BLI_set.hh"
+#include "BLI_span.hh"
 #include "BLI_vector.hh"
 
 #include "ED_anim_motion_cache.hh"
@@ -67,6 +68,16 @@ struct EvalInputs {
   Map<std::string, OwnerKeyed> keyed;
   /** False when the object has NLA tracks: then every channel is hashed. */
   bool use_keyed = true;
+  /**
+   * RNA paths that driver variables read from the subject object (first) or its armature data
+   * (second). A driver can read any property (object color, a custom shape scale), not only the
+   * channels hashed by name, so their current values are hashed too. Filled by take_baseline()
+   * from the drivers of every ID in the graphs; a changed variable path rebuilds the graph.
+   */
+  Set<std::string> driver_reads[2];
+  /** `path#index` of the properties of those two IDs that animation or drivers write: their
+   * original value is not an input. Filled by eval_inputs_refresh_keyed(). */
+  Set<std::string> animated[2];
   uint64_t hash = 0;
   bool valid = false;
 };
@@ -120,6 +131,29 @@ class RigidBodyWorldHidden {
 
  private:
   Vector<std::pair<Scene *, RigidBodyWorld *>> hidden_;
+};
+
+/**
+ * The camera pointers of the scene and its background scenes (scene camera and marker cameras)
+ * whose camera is not in \a needed. These are what pulls objects into a graph that nothing the
+ * cache evaluates depends on.
+ */
+Vector<Object **> scene_cameras_not_in(Scene &scene, const Set<const ID *> &needed);
+
+/**
+ * While alive, the given camera pointers are null, so that a depsgraph built meanwhile does not
+ * get those cameras from the scene. Same rules as #RigidBodyWorldHidden: main thread, one graph
+ * build, and no job of the scene running (the caller checks).
+ */
+class SceneCamerasHidden {
+ public:
+  explicit SceneCamerasHidden(Span<Object **> cameras);
+  ~SceneCamerasHidden();
+  SceneCamerasHidden(const SceneCamerasHidden &) = delete;
+  SceneCamerasHidden &operator=(const SceneCamerasHidden &) = delete;
+
+ private:
+  Vector<std::pair<Object **, Object *>> hidden_;
 };
 
 /** True when the scene or a background scene has a rigid body world. */

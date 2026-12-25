@@ -32,6 +32,11 @@
  * duration of the build (#RigidBodyWorldHidden). Objects that are part of it are still classified,
  * so one the subject depends on still makes it not cacheable.
  *
+ * The scene also adds its camera and the marker cameras to every graph. If one of them brings in
+ * an object that must not be evaluated, and nothing the cache evaluates depends on the camera, the
+ * graph is built again with that camera hidden in the same way (#SceneCamerasHidden). This is only
+ * done when needed: a graph without such an object is built with the scene as it is.
+ *
  * Known limits (not detected)
  * ---------------------------
  * - Python drivers or frame change handlers that read `bpy.context.scene.frame_current`.
@@ -47,6 +52,8 @@
 
 #include "BLI_listbase.hh"
 
+#include "DNA_action_types.h"
+#include "DNA_constraint_types.h"
 #include "DNA_layer_types.h"
 #include "DNA_modifier_types.h"
 #include "DNA_node_tree_interface_types.h"
@@ -63,6 +70,8 @@
 #include "NOD_node_declaration.hh"
 
 #include "DEG_depsgraph_query.hh"
+
+#include "SEQ_prefetch.hh"
 
 #include "anim_motion_cache_intern.hh"
 
@@ -161,6 +170,19 @@ static bool object_reason(Scene &scene, Object &ob, NodeTreeMemo &memo, Exclusio
   if (ob.soft) {
     return found(ExclusionReason::SoftBody);
   }
+  /* The simulation mode of iTaSC continues from the last evaluated frame, and the cache evaluates
+   * frames nearest to the center first. */
+  if (ob.pose && ob.pose->iksolver == IKSOLVER_ITASC && ob.pose->ikparam &&
+      (static_cast<const bItasc *>(ob.pose->ikparam)->flag & ITASC_SIMULATION))
+  {
+    for (const bPoseChannel &pchan : ob.pose->chanbase) {
+      for (const bConstraint &con : pchan.constraints) {
+        if (con.type == CONSTRAINT_TYPE_KINEMATIC) {
+          return found(ExclusionReason::IkSimulation);
+        }
+      }
+    }
+  }
   if (!BLI_listbase_is_empty(&ob.particlesystem)) {
     return found(ExclusionReason::Particles);
   }
@@ -251,6 +273,11 @@ RigidBodyWorldHidden::RigidBodyWorldHidden(Scene &scene)
   if (test_switch("BFA_MC_EXCLUSION_OFF")) {
     return;
   }
+  /* The sequencer prefetch is a thread of its own, not a window manager job, and copies original
+   * scenes when it evaluates its graph: it must not run while the pointer is null. */
+  if (scene_has_rigid_body_world(scene)) {
+    seq::prefetch_stop_all();
+  }
   for (Scene *sce = &scene; sce; sce = sce->set) {
     if (sce->rigidbody_world) {
       hidden_.append({sce, sce->rigidbody_world});
@@ -263,6 +290,42 @@ RigidBodyWorldHidden::~RigidBodyWorldHidden()
 {
   for (const std::pair<Scene *, RigidBodyWorld *> &item : hidden_) {
     item.first->rigidbody_world = item.second;
+  }
+}
+
+Vector<Object **> scene_cameras_not_in(Scene &scene, const Set<const ID *> &needed)
+{
+  Vector<Object **> cameras;
+  auto add = [&](Object *&camera) {
+    if (camera && !needed.contains(&camera->id)) {
+      cameras.append(&camera);
+    }
+  };
+  for (Scene *sce = &scene; sce; sce = sce->set) {
+    add(sce->camera);
+    for (TimeMarker &marker : sce->markers) {
+      add(marker.camera);
+    }
+  }
+  return cameras;
+}
+
+SceneCamerasHidden::SceneCamerasHidden(const Span<Object **> cameras)
+{
+  /* The prefetch thread copies original scenes, see #RigidBodyWorldHidden. */
+  if (!cameras.is_empty()) {
+    seq::prefetch_stop_all();
+  }
+  for (Object **camera : cameras) {
+    hidden_.append({camera, *camera});
+    *camera = nullptr;
+  }
+}
+
+SceneCamerasHidden::~SceneCamerasHidden()
+{
+  for (const std::pair<Object **, Object *> &item : hidden_) {
+    *item.first = item.second;
   }
 }
 

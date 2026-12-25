@@ -83,10 +83,9 @@ if(WITH_PYTHON)
   add_definitions(-DWITH_PYTHON)
 endif()
 
-# BFA - Motion View: the test operator and the BFA_MC_* environment switches (which turn safeties
-# off for negative controls). For the development branch only: switch off before the feature goes
-# to the main branch.
-option(WITH_BFA_MOTION_VIEW_TESTS "Motion View test operator and test switches (test builds only)" ON)
+# BFA - Motion View: the development-only test operator and the BFA_MC_* environment switches
+# (which turn safeties off for negative controls). Off by default, switch on to run the tests.
+option(WITH_BFA_MOTION_VIEW_TESTS "Motion View test operator and test switches (test builds only)" OFF)
 mark_as_advanced(WITH_BFA_MOTION_VIEW_TESTS)
 if(WITH_BFA_MOTION_VIEW_TESTS)
   add_definitions(-DWITH_BFA_MOTION_VIEW_TESTS)

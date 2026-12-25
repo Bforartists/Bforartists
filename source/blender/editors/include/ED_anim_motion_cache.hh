@@ -43,6 +43,19 @@
  * depends on it the subject is not cacheable. See #exclusions() and #is_cacheable(), which are
  * known after the graph of the level was built (#build() or #fill()).
  *
+ * The scene itself brings objects into every graph, its camera and the cameras bound to markers,
+ * and with them whatever those cameras depend on (a camera tracking a cloth prop). When such an
+ * object is the only problem, and neither the subject nor a mesh depends on it or on the camera,
+ * the graph is built again without those cameras. A subject is only refused because of such an
+ * object when this did not get rid of it, and then #Exclusion::through_scene is set.
+ *
+ * Known limits
+ * ------------
+ * - Python drivers or frame change handlers that read the scene frame are not detected: their
+ *   frames are wrong.
+ * - Particle hair on a body leaves that body out of the meshes (ghosts).
+ * - Simulation modifiers count even when they are disabled.
+ *
  * The rules are documented in anim_motion_cache.cc (ownership, lifetime, invalidation) and in
  * anim_motion_cache_exclude.cc (what is refused). There is no drawing and no UI in this module.
  */
@@ -113,6 +126,8 @@ enum class ExclusionReason : int8_t {
   SceneTime = 9,
   /** Geometry nodes simulation zone or bake node. */
   SimulationNodes = 10,
+  /** Armature with the iTaSC solver in simulation mode: every frame depends on the one before. */
+  IkSimulation = 11,
 };
 
 /** One object the cache leaves out, or one that makes the subject not cacheable. */
@@ -122,6 +137,9 @@ struct Exclusion {
   /** Name of the object that has the property: equal to #object, or one it depends on. */
   std::string cause;
   ExclusionReason reason = ExclusionReason::PointCache;
+  /** Neither the subject nor a mesh depends on the cause: the scene brought it into the graph
+   * (its camera or another scene level user), not the rig. */
+  bool through_scene = false;
 };
 
 /** Up to four strongest bone influences of one vertex (indices into the cache's bone order). */
