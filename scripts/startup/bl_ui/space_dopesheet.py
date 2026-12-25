@@ -903,6 +903,11 @@ class DOPESHEET_MT_key(Menu):
         layout.separator()
         layout.operator("action.duplicate_move", icon="DUPLICATE")
 
+        if context.space_data.mode in {'DOPESHEET_EDITOR', 'ACTION', 'SHAPEKEY'}:
+            layout.separator()
+            layout.operator("action.insert_gap", icon="KEYFRAMES_INSERT")
+            layout.operator("action.remove_gap", icon="KEYFRAMES_REMOVE")
+
         layout.separator()
 
         layout.operator("action.clean", icon="CLEAN_KEYS").channels = False

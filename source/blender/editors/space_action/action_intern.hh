@@ -97,6 +97,8 @@ void ACTION_OT_paste(wmOperatorType *ot);
 void ACTION_OT_keyframe_insert(wmOperatorType *ot);
 void ACTION_OT_duplicate(wmOperatorType *ot);
 void ACTION_OT_delete(wmOperatorType *ot);
+void ACTION_OT_insert_gap(wmOperatorType *ot);
+void ACTION_OT_remove_gap(wmOperatorType *ot);
 void ACTION_OT_clean(wmOperatorType *ot);
 void ACTION_OT_bake_keys(wmOperatorType *ot);
 

@@ -1414,6 +1414,175 @@ void ACTION_OT_delete(wmOperatorType *ot)
 /** \} */
 
 /* -------------------------------------------------------------------- */
+/* -------------------------------------------------------------------- */
+/** \name Keyframes: Insert and Remove Gap
+ * \{ */
+
+static bool gap_destination_valid(const double frame, const double playhead, const int delta)
+{
+  const double destination = frame + delta;
+  return std::isfinite(destination) && destination > playhead && destination <= MAXFRAME;
+}
+
+static wmOperatorStatus actkeys_gap_exec(bContext *C, wmOperator *op, const bool insert)
+{
+  bAnimContext ac;
+  if (!ANIM_animdata_get_context(C, &ac) ||
+      !ELEM(ac.datatype, ANIMCONT_DOPESHEET, ANIMCONT_ACTION, ANIMCONT_SHAPEKEY))
+  {
+    return OPERATOR_CANCELLED;
+  }
+
+  const int frames = RNA_int_get(op->ptr, "frames");
+  const int delta = insert ? frames : -frames;
+  const double playhead = ac.scene->r.cfra;
+  const bool move_markers = RNA_boolean_get(op->ptr, "move_markers") && ac.markers;
+  const eAnimFilter_Flags visible = ANIMFILTER_DATA_VISIBLE | ANIMFILTER_LIST_VISIBLE |
+                                    ANIMFILTER_FCURVESONLY | ANIMFILTER_NODUPLIS;
+
+  /* Detect selection before dropping protected curves. A locked selected channel must not
+   * cause the unselected curves to become targets. */
+  ListBaseT<bAnimListElem> anim_data = {nullptr, nullptr};
+  const bool has_selection = ANIM_animdata_filter(
+      &ac, &anim_data, visible | ANIMFILTER_SEL, ac.data, ac.datatype) != 0;
+  ANIM_animdata_freelist(&anim_data);
+  eAnimFilter_Flags filter = visible | ANIMFILTER_FOREDIT;
+  if (has_selection) {
+    filter |= ANIMFILTER_SEL;
+  }
+  ANIM_animdata_filter(&ac, &anim_data, filter, ac.data, ac.datatype);
+
+  /* Preflight every destination before modifying any channel or marker. Remove Gap only
+   * collapses empty time, so it never deletes a key or stacks one onto the playhead. */
+  const char *error = nullptr;
+  bool has_later_keys = false;
+  for (bAnimListElem &ale : anim_data) {
+    const FCurve *fcu = static_cast<const FCurve *>(ale.key_data);
+    if (!fcu || fcu->driver || !fcu->bezt) {
+      continue;
+    }
+    if (ale.adt && (ale.adt->flag & ADT_NLA_EDIT_ON)) {
+      error = N_("Exit NLA Tweak Mode before changing a gap");
+      break;
+    }
+    for (int i = 0; i < fcu->totvert; i++) {
+      const float time = fcu->bezt[i].vec[1][0];
+      if (time > playhead) {
+        has_later_keys = true;
+        if (!gap_destination_valid(time, playhead, delta)) {
+          error = N_("The requested gap would move a keyframe past the frame limit or onto the playhead");
+          break;
+        }
+      }
+    }
+    if (error) {
+      break;
+    }
+  }
+
+  if (!error && has_later_keys && move_markers) {
+    if (ac.scene->toolsettings->lock_markers) {
+      error = N_("Unlock markers or disable Move Markers");
+    }
+    else {
+      for (const TimeMarker &marker : *ac.markers) {
+        if (marker.frame > playhead && !gap_destination_valid(marker.frame, playhead, delta)) {
+          error = N_("The requested gap would move a marker past the frame limit or onto the playhead");
+          break;
+        }
+      }
+    }
+  }
+  if (error || !has_later_keys) {
+    ANIM_animdata_freelist(&anim_data);
+    BKE_report(op->reports,
+               RPT_WARNING,
+               error ? IFACE_(error) : IFACE_("No editable keyframes after the playhead"));
+    return OPERATOR_CANCELLED;
+  }
+
+  for (bAnimListElem &ale : anim_data) {
+    FCurve *fcu = static_cast<FCurve *>(ale.key_data);
+    if (!fcu || fcu->driver || !fcu->bezt) {
+      continue;
+    }
+    for (int i = 0; i < fcu->totvert; i++) {
+      BezTriple &key = fcu->bezt[i];
+      if (key.vec[1][0] > playhead) {
+        BKE_fcurve_keyframe_move_time_with_handles(&key, key.vec[1][0] + delta);
+        ale.update |= ANIM_UPDATE_DEFAULT;
+      }
+    }
+  }
+  if (move_markers) {
+    for (TimeMarker &marker : *ac.markers) {
+      if (marker.frame > playhead) {
+        marker.frame += delta;
+      }
+    }
+    WM_event_add_notifier(C, NC_SCENE | ND_MARKERS, nullptr);
+    WM_event_add_notifier(C, NC_ANIMATION | ND_MARKERS, nullptr);
+  }
+  ANIM_animdata_update(&ac, &anim_data);
+  ANIM_animdata_freelist(&anim_data);
+  WM_event_add_notifier(C, NC_ANIMATION | ND_KEYFRAME | NA_EDITED, nullptr);
+  return OPERATOR_FINISHED;
+}
+
+static wmOperatorStatus actkeys_gap_invoke(bContext *C, wmOperator *op, const wmEvent * /*event*/)
+{
+  return WM_operator_props_dialog_popup(C, op, 320);
+}
+
+static wmOperatorStatus actkeys_insert_gap_exec(bContext *C, wmOperator *op)
+{
+  return actkeys_gap_exec(C, op, true);
+}
+
+static wmOperatorStatus actkeys_remove_gap_exec(bContext *C, wmOperator *op)
+{
+  return actkeys_gap_exec(C, op, false);
+}
+
+static void actkeys_gap_props(wmOperatorType *ot)
+{
+  ot->invoke = actkeys_gap_invoke;
+  ot->poll = ED_operator_action_active;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+  rna::StructBuilder srna = ot->srna;
+  srna.add_int("frames")
+      .label("Frames")
+      .description("Size of the gap")
+      .default_value(1)
+      .range(1, MAXFRAME)
+      .soft_range(1, 250);
+  srna.add_bool("move_markers")
+      .label("Move Markers")
+      .description("Shift the markers shown in this editor that are after the playhead")
+      .default_value(false);
+}
+
+void ACTION_OT_insert_gap(wmOperatorType *ot)
+{
+  ot->name = "Insert Gap";
+  ot->idname = "ACTION_OT_insert_gap";
+  ot->description = "Move keyframes after the playhead later, opening a gap";
+  ot->exec = actkeys_insert_gap_exec;
+  actkeys_gap_props(ot);
+}
+
+void ACTION_OT_remove_gap(wmOperatorType *ot)
+{
+  ot->name = "Remove Gap";
+  ot->idname = "ACTION_OT_remove_gap";
+  ot->description = "Move keyframes after the playhead earlier without deleting keys";
+  ot->exec = actkeys_remove_gap_exec;
+  actkeys_gap_props(ot);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Keyframes: Clean Operator
  * \{ */
 
