@@ -539,9 +539,9 @@ static Object *usable_old_parent(Scene *scene, const Object *ob, Object *parent)
  * and the values are re-derived from it (the old behavior). Returns false for a rig of an older
  * version that did not store the parent.
  *
- * BFA - "Selected Objects" (#7373): \a restoring holds the objects this Remove gives back. When the
- * old parent is one of them it is not where it was yet, so the stored values are not compared. A
- * prop hangs on a bone: it is compared with the bone at REST, a posed rig leaves nothing posed.
+ * BFA - "Selected Objects" (#7373): \a restoring holds the objects this Remove gives back. When
+ * the old parent is one of them it is not where it was yet, so the stored values are not compared.
+ * A prop hangs on a bone: it is compared with the bone at REST, a posed rig leaves nothing posed.
  */
 static bool restore_parent(Depsgraph *depsgraph,
                            Scene *scene,
@@ -1467,9 +1467,7 @@ static Vector<std::string> deform_bone_names(const Object &armature)
 static bool in_any_scene(const Main *bmain, const Object *ob)
 {
   for (Scene &scene : bmain->scenes) {
-    if (BKE_collection_has_object_recursive(scene.master_collection,
-                                            const_cast<Object *>(ob)))
-    {
+    if (BKE_collection_has_object_recursive(scene.master_collection, const_cast<Object *>(ob))) {
       return true;
     }
   }
@@ -1534,8 +1532,7 @@ static bool clean_mesh(Main *bmain,
   /* BFA - a prop has the marker but no modifier: its data was never written, also when it shares
    * the data of a mesh that was. */
   Mesh *mesh = ob->type == OB_MESH && ID_IS_EDITABLE(ob->data) &&
-                       (!modifier_name.empty() || !has_run_marker(*ob) ||
-                        rig_of(ob) != nullptr) ?
+                       (!modifier_name.empty() || !has_run_marker(*ob) || rig_of(ob) != nullptr) ?
                    id_cast<Mesh *>(ob->data) :
                    nullptr;
 
@@ -1839,8 +1836,7 @@ static Vector<Follower> read_followers(Main &bmain,
     follower.ob = ob;
     follower.old = read_parent(depsgraph, scene, ob);
     const Object *ob_eval = DEG_get_evaluated(depsgraph, ob);
-    ed::armature::from_selection::read_shape(
-        *ob_eval, follower.shape.points, follower.shape.tris);
+    ed::armature::from_selection::read_shape(*ob_eval, follower.shape.points, follower.shape.tris);
     if (math::determinant(float3x3(ob_eval->object_to_world())) < 0.0f) {
       for (int3 &tri : follower.shape.tris) {
         std::swap(tri.y, tri.z);
@@ -1929,11 +1925,8 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
       weights.weight[unweighted[k]][0] = 1.0f;
     }
   }
-  return std::make_unique<FollowBody>(positions,
-                                      tris,
-                                      std::move(weights),
-                                      bones,
-                                      object_rotation(matrix));
+  return std::make_unique<FollowBody>(
+      positions, tris, std::move(weights), bones, object_rotation(matrix));
 }
 
 /**
@@ -2110,7 +2103,6 @@ static bool check_modifiers(const Object &ob,
   return after_mirror;
 }
 
-
 /** Selected editable mesh objects (a linked library object is not editable). */
 static Vector<Object *> selected_editable_meshes(bContext *C)
 {
@@ -2173,8 +2165,8 @@ static Collection *collection_for_rig(Main *bmain,
  * differently.
  *
  * Two bones with one name (the palms of both hands without Symmetry) get different ones here too,
- * the way the armature would number them: it renamed the second one by itself, its vertex group was
- * then not known to be the tool's, and Remove left it on the mesh.
+ * the way the armature would number them: it renamed the second one by itself, its vertex group
+ * was then not known to be the tool's, and Remove left it on the mesh.
  */
 static void make_bone_names_fit(MutableSpan<BoneSpec> bones)
 {
@@ -2455,9 +2447,9 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
     out.append(RPT_("Shape: Blocks - some changed options do not apply"));
   }
   else if (rig.method == "PIECES" &&
-      (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
-       option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
-       option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
+           (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
+            option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
+            option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
   {
     out.append(RPT_("Shape: Separate Pieces - some changed options do not apply"));
   }
@@ -3510,9 +3502,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                       group_order);
       }
       else {
-        /* BFA - heads round 2 (#7373): a jaw that is split off below gets no weights here. It shares
-         * no joint with the head, so its region would end in a hard edge: a torn neck when the head
-         * turns. */
+        /* BFA - heads round 2 (#7373): a jaw that is split off below gets no weights here. It
+         * shares no joint with the head, so its region would end in a hard edge: a torn neck when
+         * the head turns. */
         const Set<int> split_jaws = rig.method != "PIECES" ? jaws_to_split(rig) : Set<int>();
         Vector<WeightBone> smooth_capsules;
         Vector<int> smooth_ids;
@@ -3573,9 +3565,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       /* Local Space of an object is relative to its parent object. A bone parent changes that, an
        * object parent (clothes) only when there was no parent before. */
       if ((!follower.clothes || follower.old.parent == nullptr) && local_space.contains(&ob)) {
-        warn_object(follow_lines,
-                    RPT_("Not bound: %s - a constraint or driver uses its Local Space"),
-                    ob);
+        warn_object(
+            follow_lines, RPT_("Not bound: %s - a constraint or driver uses its Local Space"), ob);
         continue;
       }
       if (follower.clothes) {
@@ -3587,9 +3578,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                    std::find(own.begin(), own.end(), std::string(dg.name)) == own.end();
         }
         if (clash && weight_mode != WeightMode::None) {
-          warn_object(follow_lines,
-                      RPT_("Not bound: %s - it has vertex groups named like the bones"),
-                      ob);
+          warn_object(
+              follow_lines, RPT_("Not bound: %s - it has vertex groups named like the bones"), ob);
           continue;
         }
       }
@@ -3607,8 +3597,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         const bool mirrored_weights = weighted && check_modifiers(ob, rig, modifier_notes);
         FollowShape original;
         original.points = Vector<float3>(world_vertices(ob).as_span());
-        parent_without_evaluation(
-            op, bmain, scene, &ob, armature, armature_world, follower.old);
+        parent_without_evaluation(op, bmain, scene, &ob, armature, armature_world, follower.old);
         if (weighted) {
           const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
           const bool mirrored = math::determinant(float3x3(ob.object_to_world())) < 0.0f;
@@ -3617,12 +3606,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
             const int a = corner_verts[tri.x], b = corner_verts[tri.y], c = corner_verts[tri.z];
             original.tris.append(mirrored ? int3(a, c, b) : int3(a, b, c));
           }
-          write_weights(ob,
-                        rig.bones,
-                        follow->clothes_weights(
-                            original, mesh.edges(), weight_mode == WeightMode::Rigid),
-                        mirrored_weights,
-                        group_order);
+          write_weights(
+              ob,
+              rig.bones,
+              follow->clothes_weights(original, mesh.edges(), weight_mode == WeightMode::Rigid),
+              mirrored_weights,
+              group_order);
           remove_unused_bone_groups(ob, rig.bones, mirrored_weights);
         }
         put_armature_modifier_first(op, &ob, armature, mirrored_weights);
@@ -3630,16 +3619,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         clothes_objects.append(&ob);
       }
       else {
-        const float3 location =
-            DEG_get_evaluated(depsgraph, &ob)->object_to_world().location();
+        const float3 location = DEG_get_evaluated(depsgraph, &ob)->object_to_world().location();
         const int bone = follow->prop_bone(follower.shape, location);
-        parent_to_bone(bmain,
-                       depsgraph,
-                       scene,
-                       ob,
-                       *armature,
-                       rig.bones[bone].name.c_str(),
-                       follower.old);
+        parent_to_bone(
+            bmain, depsgraph, scene, ob, *armature, rig.bones[bone].name.c_str(), follower.old);
         if (ob.type == OB_MESH) {
           riding.add(&ob);
         }
@@ -3765,21 +3748,17 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
             RPT_("Selected Objects: clothes: %d, props: %d - Props was chosen") :
             RPT_("Selected Objects: clothes: %d, props: %d - by how they sit on the body");
     char line[192];
-    BLI_snprintf_utf8(line,
-                      sizeof(line),
-                      format,
-                      int(clothes_objects.size()),
-                      int(prop_objects.size()));
+    BLI_snprintf_utf8(
+        line, sizeof(line), format, int(clothes_objects.size()), int(prop_objects.size()));
     add_lines({line});
     Lines groups;
     add_group_line(groups, RPT_("Clothes: %s - they bend with the body"), clothes_objects);
     add_group_line(groups, RPT_("Props: %s - each one follows one bone"), prop_objects);
     using ed::armature::from_selection::format_count;
     if (constrained > 0) {
-      groups.info(
-          format_count(RPT_("Constraints: still apply on top of the bones (objects: %d)"),
-                       constrained)
-              .c_str());
+      groups.info(format_count(RPT_("Constraints: still apply on top of the bones (objects: %d)"),
+                               constrained)
+                      .c_str());
     }
     if (animated > 0) {
       groups.info(format_count(RPT_("Animation: stays on the objects and can move them off the "
@@ -3932,9 +3911,7 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
   }
   std::string message;
   const Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  if (const Object *larger = larger_selected_mesh(
-          depsgraph, *body, selected_followers(C, body)))
-  {
+  if (const Object *larger = larger_selected_mesh(depsgraph, *body, selected_followers(C, body))) {
     char text[384];
     BLI_snprintf_utf8(text,
                       sizeof(text),
@@ -4161,7 +4138,8 @@ static Vector<Object *> remove_targets(bContext *C)
     CTX_DATA_END;
   }
   /* BFA - polish round 13 (#7373): the whole rig goes, also when only one of its meshes or a prop
-   * is selected (as Armature from Selection already did): the operator is called Remove Armature. */
+   * is selected (as Armature from Selection already did): the operator is called Remove Armature.
+   */
   for (const Object *ob : Vector<Object *>(out)) {
     const Object *body = ob;
     if (ob->id.properties != nullptr) {
@@ -4259,8 +4237,7 @@ static wmOperatorStatus armature_from_mesh_remove_exec(bContext *C, wmOperator *
   for (Object *ob : targets) {
     const bool active_flag = ob->id.properties != nullptr &&
                              IDP_GetPropertyFromGroup(ob->id.properties, PROP_ACTIVE) != nullptr;
-    if (clean_mesh(
-            bmain, scene, depsgraph, op->reports, ob, armatures_touched, false, &restoring))
+    if (clean_mesh(bmain, scene, depsgraph, op->reports, ob, armatures_touched, false, &restoring))
     {
       cleaned.append(ob);
       if (active_flag) {
@@ -4433,7 +4410,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        ICON_AUTO,
        "Auto",
        /* BFA - Auto picks Blocks (#7373): blocky figures named. */
-       "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, "
+       "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like "
+       "mesh, "
        "a fat blob or limbs"},
       {int(Shape::Limbs),
        "LIMBS",

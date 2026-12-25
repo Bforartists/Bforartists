@@ -925,14 +925,9 @@ static RigResult analyse_once(const AnalysisInput &in,
     /* The organic-body guard (a game model of touching shells is a body) holds here too: a
      * low-poly character or animal with Weights Rigid keeps its limbs, knees and hands, a rig of
      * six to twenty pieces could not be posed. */
-    const bool rigid_parts = !found && opts.shape == Shape::Auto && opts.rigid_parts &&
-                             detect_assembly(mesh,
-                                             diag,
-                                             false,
-                                             as,
-                                             in.patches_merged,
-                                             true,
-                                             opts.group_small_parts);
+    const bool rigid_parts =
+        !found && opts.shape == Shape::Auto && opts.rigid_parts &&
+        detect_assembly(mesh, diag, false, as, in.patches_merged, true, opts.group_small_parts);
     if (found || rigid_parts) {
       R.pieces_for_rigid_weights = rigid_parts;
       const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
@@ -2179,8 +2174,7 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
    * them, so a value left over from another run must not move the root bone. Blocks the same. */
   const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES" ||
                          R.method == "BLOCKS") &&
-                        !lone_hand &&
-                        first.head.z - lo.z > 2.0f * length;
+                        !lone_hand && first.head.z - lo.z > 2.0f * length;
   if (standing) {
     root.head = float3(first.head.x, first.head.y, lo.z);
     root.tail = root.head + float3(0.0f, 0.0f, length);

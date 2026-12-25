@@ -90,8 +90,9 @@ struct RigOptions {
    * larger part they sit on when separate pieces are looked for (see #detect_assembly).
    */
   bool group_small_parts = false;
-  /** BFA - Auto picks Blocks (#7373): with Shape Auto, try Blocks first (see #try_blocks_for_auto).
-   * Off when that rig was rejected after all and the run is repeated without it. */
+  /** BFA - Auto picks Blocks (#7373): with Shape Auto, try Blocks first (see
+   * #try_blocks_for_auto). Off when that rig was rejected after all and the run is repeated
+   * without it. */
   bool auto_blocks = true;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
@@ -259,7 +260,8 @@ struct RigResult {
   int chains = 0;
   /** Set when no method found a centre line and the next best rig was made. */
   FallbackKind fallback = FallbackKind::None;
-  /** BFA - Auto picks Blocks (#7373): Shape was Auto and the Blocks rig was taken (summary line). */
+  /** BFA - Auto picks Blocks (#7373): Shape was Auto and the Blocks rig was taken (summary line).
+   */
   bool blocks_by_auto = false;
   /** BFA - why Blocks was not used (with #FallbackKind::NoBlocks). */
   BlocksRefusal blocks_refusal = BlocksRefusal::None;
