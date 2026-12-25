@@ -8,6 +8,8 @@ set(INC
   ../space_graph
   ../../asset_system
   ../../makesrna
+  # BFA - Motion View: node declarations for the exclusion check.
+  ../../nodes
   # RNA_prototypes.hh
   ${CMAKE_BINARY_DIR}/source/blender/makesrna
 )
@@ -35,6 +37,12 @@ set(SRC
   anim_filter_tree_view.cc
   anim_ipo_utils.cc
   anim_markers.cc
+  # BFA - Motion View: cache of poses and meshes for a frame range.
+  anim_motion_cache.cc
+  anim_motion_cache_exclude.cc
+  anim_motion_cache_inputs.cc
+  anim_motion_cache_intern.hh
+  anim_motion_cache_test.cc
   anim_motion_paths.cc
   anim_ops.cc
   drivers.cc
@@ -73,6 +81,15 @@ set(LIB
 
 if(WITH_PYTHON)
   add_definitions(-DWITH_PYTHON)
+endif()
+
+# BFA - Motion View: the test operator and the BFA_MC_* environment switches (which turn safeties
+# off for negative controls). For the development branch only: switch off before the feature goes
+# to the main branch.
+option(WITH_BFA_MOTION_VIEW_TESTS "Motion View test operator and test switches (test builds only)" ON)
+mark_as_advanced(WITH_BFA_MOTION_VIEW_TESTS)
+if(WITH_BFA_MOTION_VIEW_TESTS)
+  add_definitions(-DWITH_BFA_MOTION_VIEW_TESTS)
 endif()
 
 blender_add_lib(bf_editor_animation "${SRC}" "${INC}" "${INC_SYS}" "${LIB}")

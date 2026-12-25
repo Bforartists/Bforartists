@@ -34,6 +34,7 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "ED_anim_motion_cache.hh" /* BFA - Motion View: freed before a memfile step. */
 #include "ED_render.hh"
 #include "ED_undo.hh"
 #include "ED_util.hh"
@@ -171,6 +172,12 @@ static void memfile_undosys_step_decode(
       }
     }
   }
+
+  /* BFA - Motion View: its caches keep private depsgraphs that point into Main. A memfile step
+   * replaces the changed IDs, so they must go before it is decoded. Other undo types keep Main and
+   * reach the caches as update tags, which is why this is here and not in the generic undo/redo
+   * callbacks (those run for every undo type). */
+  ed::motion_cache::free_all();
 
   /* Extract depsgraphs from current bmain (which may be freed during undo step reading),
    * and store them for re-use. */
