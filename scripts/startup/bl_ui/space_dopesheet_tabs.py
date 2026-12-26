@@ -52,7 +52,7 @@ class DopesheetKeyToolsystemPanel(DopesheetToolsystemPanel, Panel):
     bl_category = "Keys"
 
 
-# -------------------------------------------------------------------- Channels
+# -------------------------------- Channels ------------------------------------ 
 
 class DOPESHEET_PT_Group(DopesheetChannelsToolsystemPanel):
     bl_label = "Group"
@@ -66,32 +66,6 @@ class DOPESHEET_PT_Group(DopesheetChannelsToolsystemPanel):
             OperatorEntry("anim.channels_group", text="Group Channels", icon="NEW_GROUP"),
             OperatorEntry("anim.channels_ungroup", icon="REMOVE_FROM_ALL_GROUPS"),
         ]
-
-        draw_entries(layout, context, entries)
-
-
-class DOPESHEET_PT_ChannelSettings(DopesheetSharedChannelsToolsystemPanel):
-    bl_label = "Settings"
-    bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
-
-    def draw(self, context):
-        layout = self.layout
-        layout.operator_context = 'INVOKE_REGION_CHANNELS'
-
-        entries = [
-            OperatorEntry("anim.channels_setting_toggle", text="Toggle Protect", icon="LOCKED", props={"type": 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_toggle", text="Toggle Mute", icon="MUTE_IPO_ON", props={"type": 'MUTE'}),
-            Separator,
-            OperatorEntry("anim.channels_setting_disable", text="Enable Protect", icon="LOCKED", props={"type": 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_disable", text="Disable Protect", icon="UNLOCKED", props={"type": 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_disable", text="Enable Mute", icon="MUTE_IPO_OFF", props={"type": 'MUTE'}),
-            OperatorEntry("anim.channels_setting_disable", text="Disable Mute", icon="MUTE_IPO_ON", props={"type": 'MUTE'}),
-        ]
-        if context.space_data.mode != 'GPENCIL':
-            entries += [
-                Separator,
-                OperatorEntry("anim.channels_fcurves_enable", icon="UNLOCKED"),
-            ]
 
         draw_entries(layout, context, entries)
 
@@ -171,7 +145,7 @@ class DOPESHEET_PT_ChannelCleanup(DopesheetSharedChannelsToolsystemPanel):
         draw_entries(layout, context, entries)
 
 
-# -------------------------------------------------------------------- Keys
+# -------------------------------- Keys ------------------------------------ 
 
 class DOPESHEET_PT_Transform(DopesheetKeyToolsystemPanel):
     bl_label = "Transform"
@@ -221,8 +195,6 @@ class DOPESHEET_PT_Keyframes(DopesheetKeyToolsystemPanel):
         layout = self.layout
         layout.operator_context = 'INVOKE_REGION_WIN'
 
-        layout.operator_menu_enum("action.keyframe_insert", "type")
-
         entries = [
             OperatorEntry("action.copy", icon="COPYDOWN"),
             OperatorEntry("action.paste", icon="PASTEDOWN"),
@@ -267,7 +239,6 @@ class DOPESHEET_PT_ActionTools(DopesheetKeyToolsystemPanel):
     bl_label = "Action"
     bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
 
-    # Same condition as the Action menu in the header.
     @classmethod
     def poll(cls, context):
         return (
@@ -295,7 +266,6 @@ class DOPESHEET_PT_ActionTools(DopesheetKeyToolsystemPanel):
 classes = (
     # Channels
     DOPESHEET_PT_Group,
-    DOPESHEET_PT_ChannelSettings,
     DOPESHEET_PT_Extrapolation,
     DOPESHEET_PT_Visibility,
     DOPESHEET_PT_Move,
