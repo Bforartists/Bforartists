@@ -99,6 +99,13 @@ static SpaceLink *graph_create(const ScrArea * /*area*/, const Scene *scene)
   region->alignment = (U.uiflag & USER_HEADER_BOTTOM) ? RGN_ALIGN_TOP : RGN_ALIGN_BOTTOM;
   region->flag = RGN_FLAG_HIDDEN;
 
+  /* BFA - Tool Shelf */
+  region = BKE_area_region_new();
+  BLI_addtail(&saction->regionbase, region);
+  region->regiontype = RGN_TYPE_TOOLS;
+  region->alignment = RGN_ALIGN_LEFT;
+  region->flag = RGN_FLAG_HIDDEN;
+
   /* channels */
   region = BKE_area_region_new();
 
@@ -562,6 +569,23 @@ static void graph_buttons_region_init(wmWindowManager *wm, ARegion *region)
 }
 
 static void graph_buttons_region_draw(const bContext *C, ARegion *region)
+{
+  ED_region_panels(C, region);
+}
+
+/* BFA - Tool Shelf  */
+static void graph_tools_region_init(wmWindowManager *wm, ARegion *region)
+{
+  wmKeyMap *keymap;
+
+  ED_region_panels_init(wm, region);
+
+  keymap = WM_keymap_ensure(
+      wm->runtime->defaultconf, "Graph Generic", SPACE_GRAPH, RGN_TYPE_WINDOW);
+  WM_event_add_keymap_handler(&region->runtime->handlers, keymap);
+}
+
+static void graph_tools_region_draw(const bContext *C, ARegion *region)
 {
   ED_region_panels(C, region);
 }
@@ -1180,6 +1204,20 @@ void ED_spacetype_ipo()
   BLI_addhead(&st->regiontypes, art);
 
   graph_buttons_register(art);
+
+  /* BFA - regions: tool shelf */
+  art = MEM_new_zeroed<ARegionType>("spacetype graph tools region");
+  art->regionid = RGN_TYPE_TOOLS;
+  art->flag = ARegionTypeFlag::UsePanelCategoryTabs;
+  art->prefsizex = int(UI_TOOLBAR_WIDTH_SINGLE);
+  art->prefsizey = 50;
+  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES;
+  art->listener = graph_region_listener;
+  art->message_subscribe = ED_region_generic_tools_region_message_subscribe;
+  art->snap_size = ED_region_generic_tools_region_snap_size;
+  art->init = graph_tools_region_init;
+  art->draw = graph_tools_region_draw;
+  BLI_addhead(&st->regiontypes, art);
 
   art = ui::ED_area_type_hud(st->spaceid);
   BLI_addhead(&st->regiontypes, art);
