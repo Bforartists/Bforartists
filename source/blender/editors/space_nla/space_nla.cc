@@ -81,7 +81,7 @@ static SpaceLink *nla_create(const ScrArea *area, const Scene *scene)
 
   /* BFA - Tool Shelf */
   region = BKE_area_region_new();
-  BLI_addtail(&saction->regionbase, region);
+  BLI_addtail(&snla->regionbase, region);
   region->regiontype = RGN_TYPE_TOOLS;
   region->alignment = RGN_ALIGN_LEFT;
   region->flag = RGN_FLAG_HIDDEN;
