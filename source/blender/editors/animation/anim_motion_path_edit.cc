@@ -1953,13 +1953,46 @@ void changed_span(Object &ob, const std::string &bone, const int frame, float &r
   }
 }
 
+/**
+ * The span of frames whose motion the smooth brush reaches from the key at \a frame. It makes the
+ * handles automatic, and the automatic handles of the neighbour keys follow the value, so the
+ * motion changes up to two keys out. With Continuous Acceleration (the handle smoothing of a
+ * curve) the handles are solved over the whole curve: all frames then.
+ */
+void smooth_span(Object &ob, const std::string &bone, const int frame, float &r_lo, float &r_hi)
+{
+  r_lo = -FLT_MAX;
+  r_hi = FLT_MAX;
+  const Vector<FCurve *> curves = column_curves(ob, bone);
+  for (const FCurve *fcu : curves) {
+    if (fcu->auto_smoothing != FCURVE_SMOOTH_NONE) {
+      return;
+    }
+  }
+  /* In ascending order. */
+  const Vector<int> keys = frames_of(curves);
+  const int64_t i = std::lower_bound(keys.begin(), keys.end(), frame) - keys.begin();
+  if (i >= 2) {
+    r_lo = float(keys[i - 2]);
+  }
+  if (i + 2 < keys.size()) {
+    r_hi = float(keys[i + 2]);
+  }
+}
+
 void tag_targets(bContext *C, const EditSession &session)
 {
   Main *bmain = CTX_data_main(C);
   for (const Target &target : session.targets) {
     if (Object *ob = target_object(bmain, target)) {
       float lo, hi;
-      changed_span(*ob, target.bone, target.frame + session.delta, lo, hi);
+      if (session.kind == EditKind::Smooth) {
+        /* Cancel and confirm must reach as far as the dabs did (#smooth_apply). */
+        smooth_span(*ob, target.bone, target.frame, lo, hi);
+      }
+      else {
+        changed_span(*ob, target.bone, target.frame + session.delta, lo, hi);
+      }
       tag_keys(C, *ob, lo, hi);
     }
   }
@@ -2868,9 +2901,9 @@ void smooth_apply(bContext *C, EditSession &session)
       for (const auto &[fcu, index] : driving) {
         moved.lookup(fcu).automatic.add(index);
       }
-      /* Automatic handles reach two keys far. */
-      const float lo = i >= 2 ? float(column.keys[i - 2].frame) : -FLT_MAX;
-      const float hi = i + 2 < column.keys.size() ? float(column.keys[i + 2].frame) : FLT_MAX;
+      /* The object is evaluated again when the current frame is within the reach of the key. */
+      float lo, hi;
+      smooth_span(*ob, column.bone, key.frame, lo, hi);
       Changed &item = changed.lookup_or_add(column.object_uid, {ob, lo, hi});
       item.lo = std::min(item.lo, lo);
       item.hi = std::max(item.hi, hi);

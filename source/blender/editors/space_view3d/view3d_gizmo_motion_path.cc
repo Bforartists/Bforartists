@@ -119,7 +119,7 @@ int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
       !(state->modifier & (KM_CTRL | KM_ALT | KM_OSKEY)) &&
       !transform_gizmo_near(C, CTX_wm_region(C), co))
   {
-    hit = pick_path_segment(C, CTX_wm_region(C), *snapshot, co, false);
+    hit = pick_path_segment(C, CTX_wm_region(C), *snapshot, co);
   }
   if (hit.kind == PickKind::None) {
     return -1;

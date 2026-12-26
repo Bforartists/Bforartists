@@ -94,15 +94,13 @@ PickHit pick_path_point(bContext *C,
                         const Snapshot &snapshot,
                         const float2 &mval);
 /**
- * The frame dot of a path whose line is under \a mval, between two points too: the
- * nearer end of the segment. Only editable paths unless \a editable_only is false. Kind
- * #PickKind::Dot, or #PickKind::Key when that end has a key.
+ * The frame dot of an editable path whose line is under \a mval, between two points too: the
+ * nearer end of the segment. Kind #PickKind::Dot, or #PickKind::Key when that end has a key.
  */
 PickHit pick_path_segment(bContext *C,
                           ARegion *region,
                           const Snapshot &snapshot,
-                          const float2 &mval,
-                          bool editable_only = true);
+                          const float2 &mval);
 /** The hit as a name reference, false for no hit. */
 bool pick_to_ref(const Snapshot &snapshot, const PickHit &hit, KeyRef &r_ref);
 

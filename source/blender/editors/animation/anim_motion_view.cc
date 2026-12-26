@@ -698,10 +698,40 @@ Vector<float3> object_tracer_points(const Object &ob, const int count)
 }
 
 /**
+ * True when the first vertices of the evaluated mesh are those of the mesh data, in their order:
+ * nothing but deforming and normal modifiers, or subdivision surfaces, which keep the vertices of
+ * the cage in front.
+ */
+bool keeps_vertex_order(const Object &ob)
+{
+  VirtualModifierData virtual_data;
+  for (const ModifierData *md = BKE_modifiers_get_virtual_modifierlist(&ob, &virtual_data); md;
+       md = md->next)
+  {
+    const ModifierTypeInfo *info = BKE_modifier_get_info(ModifierType(md->type));
+    if (info && (md->mode & eModifierMode_Realtime) &&
+        !ELEM(info->type, ModifierTypeType::OnlyDeform, ModifierTypeType::NonGeometrical) &&
+        !ELEM(md->type,
+              eModifierType_Subsurf,
+              eModifierType_Multires,
+              eModifierType_NormalEdit,
+              eModifierType_WeightedNormal))
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
  * Tracers of a mesh that deforms or is generated: points of the meshes the cache holds anyway
- * (those of the onion skins), nothing is evaluated for them. The vertices are picked once, on the
- * first cached frame, and followed by their index. None when the vertex count is not the same on
- * all cached frames: an index means another point then.
+ * (those of the onion skins), nothing is evaluated for them. The vertices are picked once and
+ * followed by their index. They stay picked when the cache is filled again, else they would jump
+ * to other points with the frame the refill starts on. They are picked on the mesh data where its
+ * indices still hold (#keeps_vertex_order), so no frame has a say: Motion View switched off and
+ * on again elsewhere traces the same points. Other generated meshes pick on the first cached
+ * frame. None when the vertex count is not the same on all cached frames: an index means another
+ * point then.
  */
 void mesh_tracers(const Subject &subject, SubjectState &state, PathData &path)
 {
@@ -735,7 +765,14 @@ void mesh_tracers(const Subject &subject, SubjectState &state, PathData &path)
     return;
   }
   if (state.mesh_tracer_verts_num != verts_num || state.mesh_tracer_count != count) {
-    state.mesh_tracer_verts = spread_vertices(blocks.first()->meshes[target].positions, count);
+    Span<float3> from = blocks.first()->meshes[target].positions;
+    const Mesh *mesh = id_cast<const Mesh *>(subject.ob->data);
+    if (mesh && mesh->verts_num > 0 && mesh->verts_num <= verts_num &&
+        keeps_vertex_order(*subject.ob))
+    {
+      from = mesh->vert_positions();
+    }
+    state.mesh_tracer_verts = spread_vertices(from, count);
     state.mesh_tracer_verts_num = verts_num;
     state.mesh_tracer_count = count;
   }
@@ -2244,7 +2281,6 @@ void tick(bContext *C)
       if (report.all_frames) {
         /* Not for a changed key: every step of a drag would read the whole mesh again. */
         changed_state.tracer_points_count = 0;
-        changed_state.mesh_tracer_verts_num = 0;
       }
       r.dirty = true;
     }
@@ -3093,8 +3129,7 @@ PickHit pick_path_point(bContext *C, ARegion *region, const Snapshot &snapshot, 
 PickHit pick_path_segment(bContext *C,
                           ARegion *region,
                           const Snapshot &snapshot,
-                          const float2 &mval,
-                          const bool editable_only)
+                          const float2 &mval)
 {
   const Set<uint32_t> visible = view_visible_objects(C);
   const float reach = snapshot.settings.pick_radius * PICK_DOT_RATIO * UI_SCALE_FAC;
@@ -3102,7 +3137,7 @@ PickHit pick_path_segment(bContext *C,
   float best = reach;
   for (const int pi : snapshot.paths.index_range()) {
     const PathData &path = *snapshot.paths[pi];
-    if ((editable_only && !path.editable) || !visible.contains(path.object_uid)) {
+    if (!path.editable || !visible.contains(path.object_uid)) {
       continue;
     }
     const uint8_t have = PATH_FRAME_CACHED | PATH_FRAME_HELD;

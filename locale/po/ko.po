@@ -168601,8 +168601,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "애니메이션 재생 중에도 어니언 스킨 표시"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "어니언 스킨의 최대 섭디비전 레벨. 낮을수록 빠릅니다. 씬과 오브젝트는 변경되지 않습니다"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "어니언 스킨에서 섭디비전 서피스 및 다중 해상도 모디파이어의 최대 레벨. 낮을수록 빠릅니다. 씬과 오브젝트는 변경되지 않습니다"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -169136,8 +169136,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "스무스 브러시를 한 번 지나갈 때 키를 고르게 하는 정도"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "섭디비전 서피스 없음"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "섭디비전 서피스 및 다중 해상도 레벨 없음"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"

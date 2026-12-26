@@ -86032,8 +86032,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Mantiene visibili le onion skin durante la riproduzione dell'animazione"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "Livello di suddivisione massimo delle bucce di cipolla, più basso è più veloce. La scena e i suoi oggetti non vengono modificati"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Livello massimo dei modificatori Superficie di suddivisione e Multirisoluzione nelle bucce di cipolla, più basso è più veloce. La scena e i suoi oggetti non vengono modificati"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -86587,8 +86587,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "Quanto una passata del pennello di levigatura uniforma le chiavi"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "Nessuna superficie di suddivisione"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Nessun livello di Superficie di suddivisione o Multirisoluzione"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"

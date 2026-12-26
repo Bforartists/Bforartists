@@ -185170,8 +185170,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Giữ vỏ hành hiển thị khi hoạt ảnh đang phát"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "Mức chia nhỏ cao nhất của lớp vỏ hành, thấp hơn thì nhanh hơn. Cảnh và các đối tượng của nó không bị thay đổi"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Mức cao nhất của các bộ điều chỉnh Bề Mặt Chia Nhỏ và Đa Độ Phân Giải trong lớp vỏ hành, thấp hơn thì nhanh hơn. Cảnh và các đối tượng của nó không bị thay đổi"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -185705,8 +185705,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "Mức độ một lượt cọ làm mượt san đều các khóa"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "Không dùng bề mặt chia nhỏ"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Không dùng mức của Bề Mặt Chia Nhỏ hay Đa Độ Phân Giải"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"

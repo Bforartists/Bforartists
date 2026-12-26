@@ -115499,8 +115499,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "播放動畫時保持洋蔥皮可見"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "洋蔥皮的最高細分層級，越低越快。不會修改場景及其物體"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "洋蔥皮中細分表面和多重解析度修改器的最高層級，越低越快。不會修改場景及其物體"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -116038,8 +116038,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "平滑筆刷劃過一次對關鍵影格的撫平程度"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "不使用細分表面"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "不使用細分表面和多重解析度的層級"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"
