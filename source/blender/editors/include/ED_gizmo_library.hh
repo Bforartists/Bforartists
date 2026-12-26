@@ -111,6 +111,8 @@ enum {
   ED_GIZMO_CAGE_XFORM_FLAG_SCALE = (1 << 2),         /* Scales */
   ED_GIZMO_CAGE_XFORM_FLAG_SCALE_UNIFORM = (1 << 3), /* Scales uniformly */
   ED_GIZMO_CAGE_XFORM_FLAG_SCALE_SIGNED = (1 << 4),  /* Negative scale allowed */
+  ED_GIZMO_CAGE_XFORM_FLAG_SCALE_X = (1 << 5),
+  ED_GIZMO_CAGE_XFORM_FLAG_SCALE_Y = (1 << 6),
 };
 
 /* draw_style */
