@@ -1482,6 +1482,47 @@ static Array<BoneInfluences4> capture_influences(Cache &c, const Mesh &mesh)
   return out;
 }
 
+/** After this many frames with new sharp parts the mesh is split at every corner, that fits all.
+ */
+constexpr int SPLIT_GROW_MAX = 3;
+
+/** The flags as a plain array, empty when the mesh has none set. */
+static Array<bool> sharp_flags(const Mesh &mesh, const char *name, const bke::AttrDomain domain)
+{
+  const VArraySpan<bool> sharp = *mesh.attributes().lookup<bool>(name, domain);
+  return sharp.contains(true) ? Array<bool>(sharp) : Array<bool>();
+}
+
+/** Free custom normals (the Set Mesh Normal node) follow no sharp flags. */
+static bool has_free_normals(const Mesh &mesh)
+{
+  const std::optional<bke::AttributeMetaData> meta = mesh.attributes().lookup_meta_data(
+      "custom_normal");
+  return meta && meta->data_type == bke::AttrType::Float3;
+}
+
+/** True when \a topo is split at every sharp part of \a mesh. */
+static bool split_covers(const MeshTopology &topo, const Mesh &mesh)
+{
+  if (topo.split_all) {
+    return true;
+  }
+  if (has_free_normals(mesh)) {
+    return false;
+  }
+  auto covers = [&](const Span<bool> split, const char *name, const bke::AttrDomain domain) {
+    const VArraySpan<bool> sharp = *mesh.attributes().lookup<bool>(name, domain);
+    for (const int64_t i : sharp.index_range()) {
+      if (sharp[i] && (split.is_empty() || !split[i])) {
+        return false;
+      }
+    }
+    return true;
+  };
+  return covers(topo.split_sharp_edges, "sharp_edge", bke::AttrDomain::Edge) &&
+         covers(topo.split_sharp_faces, "sharp_face", bke::AttrDomain::Face);
+}
+
 /** A unit normal as three signed 10 bit numbers, x in the low bits. */
 static uint32_t pack_normal(const float3 &n)
 {
@@ -1495,18 +1536,45 @@ static uint32_t pack_normal(const float3 &n)
  * The drawn vertices of a mesh with sharp parts (#MeshTopology::split_verts). Corners of a vertex
  * belong to one fan when their faces are joined by a smooth edge: two smooth faces and an edge not
  * marked sharp. The rule reads the shading flags and not the normals, so it gives the same result
- * in every pose. Custom normals that differ inside a fan are drawn as one of them.
+ * in every pose. Free custom normals can differ inside a fan, every corner is a vertex then.
+ *
+ * \a previous: the topology of the same mesh when it had other sharp parts, they are added to the
+ * new ones. So a mesh whose sharp parts change with the pose has a few topologies, not one per
+ * frame.
  */
-static void split_topology(const Mesh &mesh, MeshTopology &topo)
+static void split_topology(const Mesh &mesh, const MeshTopology *previous, MeshTopology &topo)
 {
   const OffsetIndices<int> faces = mesh.faces();
   const Span<int> corner_verts = mesh.corner_verts();
   const Span<int> corner_edges = mesh.corner_edges();
-  const bke::AttributeAccessor attributes = mesh.attributes();
-  const VArraySpan<bool> sharp_edge = *attributes.lookup<bool>("sharp_edge",
-                                                               bke::AttrDomain::Edge);
-  const VArraySpan<bool> sharp_face = *attributes.lookup<bool>("sharp_face",
-                                                               bke::AttrDomain::Face);
+  Array<bool> sharp_edge = sharp_flags(mesh, "sharp_edge", bke::AttrDomain::Edge);
+  Array<bool> sharp_face = sharp_flags(mesh, "sharp_face", bke::AttrDomain::Face);
+  if (previous) {
+    auto add = [](Array<bool> &flags, const Span<bool> old) {
+      if (flags.is_empty()) {
+        flags = Array<bool>(old);
+        return;
+      }
+      for (const int64_t i : old.index_range()) {
+        flags[i] |= old[i];
+      }
+    };
+    add(sharp_edge, previous->split_sharp_edges);
+    add(sharp_face, previous->split_sharp_faces);
+    topo.split_grown = previous->split_grown + 1;
+  }
+  topo.split_all = topo.split_grown > SPLIT_GROW_MAX || has_free_normals(mesh);
+  if (topo.split_all) {
+    topo.split_verts = Array<int>(corner_verts);
+    topo.split_corners = Array<int>(corner_verts.size());
+    threading::parallel_for(corner_verts.index_range(), 8192, [&](const IndexRange range) {
+      for (const int64_t i : range) {
+        topo.split_corners[i] = int(i);
+      }
+    });
+    topo.split_triangles = Array<int3>(mesh.corner_tris());
+    return;
+  }
 
   Array<int> parent(corner_verts.size());
   for (const int64_t i : parent.index_range()) {
@@ -1572,6 +1640,8 @@ static void split_topology(const Mesh &mesh, MeshTopology &topo)
     topo.split_triangles[k] = int3(
         drawn[corner_tris[k].x], drawn[corner_tris[k].y], drawn[corner_tris[k].z]);
   }
+  topo.split_sharp_edges = std::move(sharp_edge);
+  topo.split_sharp_faces = std::move(sharp_face);
 }
 
 static MeshPtr extract_meshes(Cache &c, Slot &s)
@@ -1613,74 +1683,75 @@ static MeshPtr extract_meshes(Cache &c, Slot &s)
     uint64_t key = hash_value(14695981039346656037ull, counts);
     key = hash_bytes(key, corner_verts.data(), size_t(corner_verts.size()) * sizeof(int));
     key = hash_bytes(key, face_offsets.data(), size_t(face_offsets.size()) * sizeof(int));
-    /* The shading flags are part of the key: they decide which vertices are split. */
     const bke::MeshNormalDomain domain = mesh->normals_domain();
     key = hash_value(key, int(domain));
     if (domain == bke::MeshNormalDomain::Corner) {
-      const bke::AttributeAccessor attributes = mesh->attributes();
-      for (const char *name : {"sharp_edge", "sharp_face"}) {
-        const VArraySpan<bool> sharp = *attributes.lookup<bool>(name);
-        key = hash_bytes(key, sharp.data(), size_t(sharp.size()) * sizeof(bool));
-      }
+      /* The split goes by edges. Which of them are sharp is not in the key, see #split_covers. */
+      const Span<int> corner_edges = mesh->corner_edges();
+      key = hash_value(key, mesh->edges_num);
+      key = hash_bytes(key, corner_edges.data(), size_t(corner_edges.size()) * sizeof(int));
     }
+    TopologyPtr found;
     if (t.last && t.last_key == key) {
-      m.topology = t.last;
+      found = t.last;
     }
-    else {
-      TopologyPtr found;
-      if (const std::weak_ptr<const MeshTopology> *w = t.topo_by_key.lookup_ptr(key)) {
-        found = w->lock();
-      }
-      if (!found) {
-        std::shared_ptr<MeshTopology> topo = std::make_shared<MeshTopology>();
-        topo->id = c.next_topology_id++;
-        topo->counts = counts;
-        const Span<int3> corner_tris = mesh->corner_tris();
-        topo->triangles = Array<int3>(corner_tris.size());
-        for (const int64_t k : corner_tris.index_range()) {
-          topo->triangles[k] = int3(corner_verts[corner_tris[k].x],
-                                    corner_verts[corner_tris[k].y],
-                                    corner_verts[corner_tris[k].z]);
-        }
-        if (domain == bke::MeshNormalDomain::Corner) {
-          split_topology(*mesh, *topo);
-        }
-        if (c.capture_weights) {
-          const double tw = now_ms();
-          topo->influences = capture_influences(c, *mesh);
-          c.weight_capture_ms += now_ms() - tw;
-          c.weight_captures++;
-        }
-        c.topologies_created++;
-        /* Drop registry entries whose topology no stored frame uses any more. */
-        if (t.topo_by_key.size() > 16) {
-          Vector<uint64_t> dead_keys;
-          for (auto item : t.topo_by_key.items()) {
-            if (item.value.expired()) {
-              dead_keys.append(item.key);
-            }
-          }
-          for (const uint64_t k : dead_keys) {
-            t.topo_by_key.remove(k);
-          }
-          Vector<uint32_t> dead_ids;
-          for (auto item : t.topo_by_id.items()) {
-            if (item.value.expired()) {
-              dead_ids.append(item.key);
-            }
-          }
-          for (const uint32_t k : dead_ids) {
-            t.topo_by_id.remove(k);
-          }
-        }
-        t.topo_by_key.add_overwrite(key, topo);
-        t.topo_by_id.add_overwrite(topo->id, topo);
-        found = topo;
-      }
-      t.last = found;
-      t.last_key = key;
-      m.topology = found;
+    else if (const std::weak_ptr<const MeshTopology> *w = t.topo_by_key.lookup_ptr(key)) {
+      found = w->lock();
     }
+    TopologyPtr outgrown;
+    if (found && domain == bke::MeshNormalDomain::Corner && !split_covers(*found, *mesh)) {
+      outgrown = std::move(found);
+      found = nullptr;
+    }
+    if (!found) {
+      std::shared_ptr<MeshTopology> topo = std::make_shared<MeshTopology>();
+      topo->id = c.next_topology_id++;
+      topo->counts = counts;
+      const Span<int3> corner_tris = mesh->corner_tris();
+      topo->triangles = Array<int3>(corner_tris.size());
+      for (const int64_t k : corner_tris.index_range()) {
+        topo->triangles[k] = int3(corner_verts[corner_tris[k].x],
+                                  corner_verts[corner_tris[k].y],
+                                  corner_verts[corner_tris[k].z]);
+      }
+      if (domain == bke::MeshNormalDomain::Corner) {
+        split_topology(*mesh, outgrown.get(), *topo);
+      }
+      if (c.capture_weights) {
+        const double tw = now_ms();
+        topo->influences = capture_influences(c, *mesh);
+        c.weight_capture_ms += now_ms() - tw;
+        c.weight_captures++;
+      }
+      c.topologies_created++;
+      /* Drop registry entries whose topology no stored frame uses any more. */
+      if (t.topo_by_key.size() > 16) {
+        Vector<uint64_t> dead_keys;
+        for (auto item : t.topo_by_key.items()) {
+          if (item.value.expired()) {
+            dead_keys.append(item.key);
+          }
+        }
+        for (const uint64_t k : dead_keys) {
+          t.topo_by_key.remove(k);
+        }
+        Vector<uint32_t> dead_ids;
+        for (auto item : t.topo_by_id.items()) {
+          if (item.value.expired()) {
+            dead_ids.append(item.key);
+          }
+        }
+        for (const uint32_t k : dead_ids) {
+          t.topo_by_id.remove(k);
+        }
+      }
+      t.topo_by_key.add_overwrite(key, topo);
+      t.topo_by_id.add_overwrite(topo->id, topo);
+      found = topo;
+    }
+    t.last = found;
+    t.last_key = key;
+    m.topology = found;
     /* The mesh's own normals, so ghosts shade as the mesh does. */
     if (domain == bke::MeshNormalDomain::Point) {
       const Span<float3> normals = mesh->vert_normals();
@@ -3114,7 +3185,9 @@ Stats stats(const Handle handle)
       for (const MeshFrame &m : fs.meshes->meshes) {
         if (m.topology && topos.add(m.topology.get())) {
           st.topology_bytes += int64_t(m.topology->split_triangles.size() * sizeof(int3) +
-                                       m.topology->split_verts.size() * 2 * sizeof(int));
+                                       m.topology->split_verts.size() * 2 * sizeof(int) +
+                                       m.topology->split_sharp_edges.size() +
+                                       m.topology->split_sharp_faces.size());
           st.topology_bytes += int64_t(m.topology->triangles.size() * sizeof(int3) +
                                        m.topology->influences.size() * sizeof(BoneInfluences4));
         }

@@ -314,7 +314,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                1.0f,
                "Opacity",
                "Opacity of the onion skins");
-  BFA_MV_BOOL(ghost_fade, true, "Fade", "Onion skins fade the further they are in time");
+  BFA_MV_BOOL(ghost_fade, true, "Fade Far Frames", "Onion skins fade the further they are in time");
   BFA_MV_FLOAT(ghost_falloff,
                PROP_FACTOR,
                0.6f,
@@ -380,14 +380,16 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_BOOL(tracers,
               false,
               "Tracers",
-              "Extra paths of points on the bone or object, so that a turn shows as an arc");
+              "Extra paths of points on the object or bone, so that a turn shows as an arc. "
+              "Objects with a deforming mesh show none yet");
   BFA_MV_INT(tracer_count,
              3,
              1,
              8,
              8,
              "Tracer Points",
-             "Number of traced points on a mesh object, a bone has two");
+             "Number of traced points on a mesh object. A bone has one, or two when its path "
+             "follows its head");
   BFA_MV_FLOAT(hover_fade_in,
                PROP_TIME_ABSOLUTE,
                0.35f,
@@ -410,7 +412,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                0.0f,
                2.0f,
                2.0f,
-               "Onion Skin Fade",
+               "Transition Time",
                "Seconds onion skins take to appear and go away");
 
   srna.add_string("notices")

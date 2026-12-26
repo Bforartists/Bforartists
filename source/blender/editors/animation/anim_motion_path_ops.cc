@@ -27,7 +27,9 @@
 #include "BLI_math_vector.hh"
 #include "BLI_rect.hh"
 
+#include "DNA_action_types.h"
 #include "DNA_curve_types.h"
+#include "DNA_layer_types.h"
 #include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
@@ -35,12 +37,16 @@
 #include "DNA_view3d_types.h"
 #include "DNA_windowmanager_types.h"
 
+#include "BKE_action.hh"
 #include "BKE_context.hh"
+#include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
 #include "BKE_report.hh"
 #include "BKE_wm_runtime.hh"
 
 #include "BLT_translation.hh"
+
+#include "DEG_depsgraph.hh"
 
 #include "RNA_access.hh"
 #include "RNA_builder.hh"
@@ -51,6 +57,9 @@
 #include "WM_toolsystem.hh"
 #include "WM_types.hh"
 
+#include "ED_armature.hh"
+#include "ED_object.hh"
+#include "ED_outliner.hh"
 #include "ED_screen.hh"
 #include "ED_select_utils.hh"
 #include "ED_view3d.hh"
@@ -170,7 +179,13 @@ wmOperatorStatus select_exec(bContext *C, wmOperator *op)
 bool select_tool_active(bContext *C)
 {
   const bToolRef *tool = WM_toolsystem_ref_from_context(C);
-  return tool && StringRef(tool->idname).startswith("builtin.select");
+  if (!tool) {
+    return false;
+  }
+  const StringRef name = tool->idname;
+  /* A click selects with the transform tools too. */
+  return name.startswith("builtin.select") || name.startswith("builtin.scale") ||
+         ELEM(name, "builtin.move", "builtin.rotate", "builtin.transform");
 }
 
 /**
@@ -186,9 +201,11 @@ wmOperatorStatus select_behind(bContext *C, const wmEvent *event)
   }
   PointerRNA props = WM_operator_properties_create_ptr(ot);
   RNA_boolean_set(&props, "deselect_all", false);
-  WM_operator_name_call_ptr(C, ot, wm::OpCallContext::InvokeRegionWin, &props, event);
+  const wmOperatorStatus status = WM_operator_name_call_ptr(
+      C, ot, wm::OpCallContext::InvokeRegionWin, &props, event);
   WM_operator_properties_free(&props);
-  return OPERATOR_CANCELLED;
+  /* A nested operator pushes no undo step, the caller has to do it for a changed selection. */
+  return (status & OPERATOR_FINISHED) ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
 }
 
 wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event)
@@ -608,6 +625,57 @@ wmOperatorStatus insert_exec(bContext *C, wmOperator *op)
   return insert_key_column(C, ref, op->reports) ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
 }
 
+/** The frame dot of \a snapshot at \a mval, also between two points of a path. */
+bool dot_at(bContext *C, const Snapshot &snapshot, const float2 &mval, KeyRef &r_ref)
+{
+  ARegion *region = CTX_wm_region(C);
+  PickHit hit = pick_path_point(C, region, snapshot, mval);
+  if (hit.kind == PickKind::None) {
+    hit = pick_path_segment(C, region, snapshot, mval);
+  }
+  if (hit.kind != PickKind::Dot || !pick_to_ref(snapshot, hit, r_ref)) {
+    return false;
+  }
+  /* See #pick_at about names. */
+  const ID *ob = BKE_libblock_find_name(CTX_data_main(C), ID_OB, r_ref.object.c_str());
+  return ob && ob->session_uid == snapshot.paths[hit.path]->object_uid;
+}
+
+/** Select and activate the object or bone of the path when it is not selected (any more): the
+ * first click of a double click selects what is behind the path, or nothing. */
+void select_owner(bContext *C, const KeyRef &ref)
+{
+  Main *bmain = CTX_data_main(C);
+  Object *ob = id_cast<Object *>(BKE_libblock_find_name(bmain, ID_OB, ref.object.c_str()));
+  if (!ob) {
+    return;
+  }
+  if (!ref.bone.empty()) {
+    bPoseChannel *pchan = BKE_pose_channel_find_name(ob->pose, ref.bone.c_str());
+    if ((ob->mode & OB_MODE_POSE) && pchan && !(pchan->flag & POSE_SELECTED)) {
+      ED_pose_deselect_all_multi(C, SEL_DESELECT, false);
+      ED_pose_bone_select(ob, pchan, true, true);
+      ED_outliner_select_sync_from_pose_bone_tag(C);
+    }
+    return;
+  }
+  Scene *scene = CTX_data_scene(C);
+  ViewLayer *view_layer = CTX_data_view_layer(C);
+  BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+  Base *base = BKE_view_layer_base_find(view_layer, ob);
+  if (!base || (base->flag & BASE_SELECTED) || ob->mode != OB_MODE_OBJECT) {
+    return;
+  }
+  object::base_deselect_all(*bmain, scene, view_layer, CTX_wm_view3d(C), SEL_DESELECT);
+  object::base_select(base, object::BA_SELECT);
+  if (BKE_view_layer_active_base_get(view_layer) != base) {
+    object::base_activate(C, base);
+  }
+  DEG_id_tag_update(&scene->id, ID_RECALC_SELECT);
+  WM_event_add_notifier(C, NC_SCENE | ND_OB_SELECT, scene);
+  ED_outliner_select_sync_from_object_tag(C);
+}
+
 /**
  * The frame dot under a double click, also between two points of a path. Every other double click
  * goes on: away from the paths, on a key point or a handle (they do what a click does), and while
@@ -619,26 +687,23 @@ bool double_click_point(bContext *C, const wmEvent *event, KeyRef &r_ref)
   ARegion *region = CTX_wm_region(C);
   if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW ||
       (v3d->flag2 & V3D_HIDE_OVERLAYS) || (v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS) ||
-      (v3d->gizmo_flag & V3D_GIZMO_HIDE) || !path_edit_available(C))
+      (v3d->gizmo_flag & V3D_GIZMO_HIDE))
   {
     return false;
   }
-  PickHit hit = pick_at(C, event_mval(event), r_ref);
-  if (hit.kind == PickKind::None) {
-    const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
-    if (!snapshot) {
-      return false;
-    }
-    hit = pick_path_segment(C, region, *snapshot, event_mval(event));
-    if (!pick_to_ref(*snapshot, hit, r_ref)) {
-      return false;
-    }
-    const ID *ob = BKE_libblock_find_name(CTX_data_main(C), ID_OB, r_ref.object.c_str());
-    if (!ob || ob->session_uid != snapshot->paths[hit.path]->object_uid) {
-      return false;
+  const float2 mval = event_mval(event);
+  /* The first click may have changed the selection, and with it the paths: what counts is the path
+   * that was there when the user aimed. */
+  if (const std::shared_ptr<const Snapshot> before = snapshot_before_click()) {
+    const Scene *scene = CTX_data_scene(C);
+    if (scene && scene->id.session_uid == before->scene_uid && before->settings.paths &&
+        before->settings.path_edit)
+    {
+      return dot_at(C, *before, mval, r_ref);
     }
   }
-  return hit.kind == PickKind::Dot && !r_ref.object.empty();
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  return snapshot && path_edit_available(C) && dot_at(C, *snapshot, mval, r_ref);
 }
 
 wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event)
@@ -652,6 +717,9 @@ wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event
     }
     ref_set(op, ref);
     const wmOperatorStatus status = insert_exec(C, op);
+    if (status == OPERATOR_FINISHED) {
+      select_owner(C, ref);
+    }
     refresh_now(C);
     return status;
   }

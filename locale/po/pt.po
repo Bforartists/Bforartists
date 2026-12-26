@@ -158287,8 +158287,12 @@ msgid "Hover Fade Out"
 msgstr "Desaparecer ao Passar o Cursor"
 
 # BFA - machine translated, please review
-msgid "Onion Skin Fade"
-msgstr "Transição dos Fotogramas Fantasma"
+msgid "Transition Time"
+msgstr "Tempo de transição"
+
+# BFA - machine translated, please review
+msgid "Fade Far Frames"
+msgstr "Esbater fotogramas distantes"
 
 # BFA - machine translated, please review
 msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
@@ -158299,12 +158303,12 @@ msgid "Length of the rotation axes"
 msgstr "Comprimento dos eixos de rotação"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the bone or object, so that a turn shows as an arc"
-msgstr "Trajetórias adicionais de pontos do osso ou objeto, para que uma rotação apareça como um arco"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
+msgstr "Trajetórias adicionais de pontos no objeto ou osso, para que uma rotação apareça como um arco. Objetos com uma malha deformada ainda não mostram nenhuma"
 
 # BFA - machine translated, please review
-msgid "Number of traced points on a mesh object, a bone has two"
-msgstr "Número de pontos traçados num objeto de malha, um osso tem dois"
+msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
+msgstr "Número de pontos seguidos num objeto de malha. Um osso tem um, ou dois quando a sua trajetória segue a cabeça"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"

@@ -167,10 +167,19 @@ struct MeshTopology {
    * corners around it, so it is drawn once per fan. #split_verts maps a drawn vertex to its mesh
    * vertex, #split_corners to one corner of its fan, #split_triangles are #triangles in drawn
    * vertices. All empty for other meshes, their drawn vertices are the mesh vertices.
+   * Which parts are sharp can change with every frame (Smooth by Angle after an Armature
+   * modifier), and a topology per frame would cost far more memory than the frames themselves.
    */
   Array<int> split_verts;
   Array<int> split_corners;
   Array<int3> split_triangles;
+  /** The sharp edges and faces the split was made for. Frames with fewer sharp parts use it too, a
+   * finer split only repeats vertices. Empty with #split_all, where every corner is a vertex. */
+  Array<bool> split_sharp_edges;
+  Array<bool> split_sharp_faces;
+  bool split_all = false;
+  /** How often sharp parts were added by a later frame, see #split_topology. */
+  int split_grown = 0;
 };
 using TopologyPtr = std::shared_ptr<const MeshTopology>;
 

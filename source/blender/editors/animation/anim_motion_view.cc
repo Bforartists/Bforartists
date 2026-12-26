@@ -94,6 +94,7 @@
 #include "DNA_anim_types.h"
 #include "DNA_armature_types.h"
 #include "DNA_mesh_types.h"
+#include "DNA_modifier_types.h"
 #include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
@@ -113,6 +114,7 @@
 #include "BKE_library.hh"
 #include "BKE_main.hh"
 #include "BKE_mesh.hh"
+#include "BKE_modifier.hh"
 #include "BKE_nla.hh"
 #include "BKE_object.hh"
 #include "BKE_report.hh"
@@ -334,6 +336,10 @@ struct Runtime {
   std::shared_ptr<const Snapshot> snapshot;
 
   /* Main thread only from here on. */
+
+  /** See #snapshot_before_click. */
+  std::shared_ptr<const Snapshot> before_click;
+  double before_click_time = 0.0;
   Settings settings;
   bool running = false;
   /** Between `load_pre` and `load_post`: a handler of an add-on must not start us on data that is
@@ -620,14 +626,26 @@ bool path_is_static(const PathData &path)
 /**
  * The traced points of a mesh object, in object space: vertices far from the origin and from each
  * other (farthest point sampling, the first of equal ones wins, so the same mesh gives the same
- * points). Vertices of the mesh data, without modifiers and shape keys: they only follow the
- * object. Empty for other types.
+ * points). Vertices of the mesh data, they only follow the object. So a mesh that a modifier,
+ * shape keys or a parent armature deforms has none: they would float beside the shown surface, for
+ * a character by the whole pose. Empty for other types.
  */
 Vector<float3> object_tracer_points(const Object &ob, const int count)
 {
   Vector<float3> result;
   if (ob.type != OB_MESH || !ob.data) {
     return result;
+  }
+  /* The virtual modifiers are the shape keys and the deforming parents. */
+  VirtualModifierData virtual_data;
+  for (const ModifierData *md = BKE_modifiers_get_virtual_modifierlist(&ob, &virtual_data); md;
+       md = md->next)
+  {
+    const ModifierTypeInfo *info = BKE_modifier_get_info(ModifierType(md->type));
+    if (info && info->type == ModifierTypeType::OnlyDeform && (md->mode & eModifierMode_Realtime))
+    {
+      return result;
+    }
   }
   const Span<float3> verts = id_cast<const Mesh *>(ob.data)->vert_positions();
   Array<float> nearest(verts.size());
@@ -2097,7 +2115,10 @@ void tick(bContext *C)
     if (report.animation_changed || report.all_frames) {
       SubjectState &changed_state = r.subjects.lookup_or_add_default(s.handle.id);
       changed_state.keys_valid = false;
-      changed_state.tracer_points_count = 0;
+      if (report.all_frames) {
+        /* Not for a changed key: every step of a drag would read the whole mesh again. */
+        changed_state.tracer_points_count = 0;
+      }
       r.dirty = true;
     }
     /* Selecting keys and locking channels changes no key and tags nothing the cache sees. */
@@ -2164,6 +2185,19 @@ void tick(bContext *C)
   auto snapshot = std::make_shared<Snapshot>();
   snapshot->scene_uid = scene->id.session_uid;
   snapshot->settings = r.settings;
+
+  if (signature != r.signature && previous && !previous->paths.is_empty()) {
+    /* Without the ghosts, they would keep their meshes in memory. */
+    auto before = std::make_shared<Snapshot>();
+    before->scene_uid = previous->scene_uid;
+    before->settings = previous->settings;
+    before->paths = previous->paths;
+    r.before_click = std::move(before);
+    r.before_click_time = time_now();
+  }
+  else if (r.before_click && !snapshot_before_click()) {
+    r.before_click.reset();
+  }
 
   /* The paths are only built again when their data changed. */
   if (changed) {
@@ -2293,6 +2327,7 @@ void stop(wmWindowManager *wm)
     return;
   }
   r.running = false;
+  r.before_click.reset();
   detach(wm);
   free_unused({});
   clear_ghosts();
@@ -3000,6 +3035,13 @@ std::shared_ptr<const Snapshot> snapshot_get()
   Runtime &r = runtime();
   std::lock_guard<std::mutex> lock(r.mutex);
   return r.snapshot;
+}
+
+std::shared_ptr<const Snapshot> snapshot_before_click()
+{
+  const Runtime &r = runtime();
+  const double age = time_now() - r.before_click_time;
+  return (r.running && age < U.dbl_click_time / 1000.0 + 0.1) ? r.before_click : nullptr;
 }
 
 void settings_changed(bContext *C, Scene &scene)

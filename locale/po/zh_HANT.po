@@ -115994,8 +115994,12 @@ msgid "Hover Fade Out"
 msgstr "懸停淡出"
 
 # BFA - machine translated, please review
-msgid "Onion Skin Fade"
-msgstr "洋蔥皮漸變"
+msgid "Transition Time"
+msgstr "轉場時間"
+
+# BFA - machine translated, please review
+msgid "Fade Far Frames"
+msgstr "淡化遠處影格"
 
 # BFA - machine translated, please review
 msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
@@ -116006,12 +116010,12 @@ msgid "Length of the rotation axes"
 msgstr "旋轉軸的長度"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the bone or object, so that a turn shows as an arc"
-msgstr "為骨骼或物體上的點繪製額外軌跡，使轉動呈現為弧線"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
+msgstr "物件或骨骼上各點的額外路徑，讓旋轉顯示為弧線。網格發生變形的物件暫時不顯示"
 
 # BFA - machine translated, please review
-msgid "Number of traced points on a mesh object, a bone has two"
-msgstr "網格物體上追蹤的點數，骨骼為兩個"
+msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
+msgstr "網格物件上追蹤點的數量。骨骼有一個，當其路徑跟隨頭部時有兩個"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"

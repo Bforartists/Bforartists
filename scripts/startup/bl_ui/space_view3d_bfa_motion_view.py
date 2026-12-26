@@ -165,7 +165,7 @@ def draw_onion_settings(col, settings):
         # Short labels, the checkbox above says what fades: the full names do not fit the sidebar.
         sub.prop(settings, "hover_fade_in", text="Fade In")
         sub.prop(settings, "hover_fade_out", text="Fade Out")
-    col.prop(settings, "onion_fade", text="Fade Time")
+    col.prop(settings, "onion_fade")
     _switch(col, settings, "ghost_fade", "ghost_falloff")
     colors = col.column()
     # The heat map replaces the before and after colors.
@@ -210,11 +210,11 @@ def draw_legacy_settings(layout, context):
         MotionPathButtonsPanel.draw_settings(panel, context, ob.animation_visualization, ob.motion_path)
 
 
-def _draw_notices(col, context, lines):
-    """Why something has no ghost or path. A label does not wrap: a sidebar too narrow for the line
-    gets the reason below the name."""
+def _draw_notices(col, width, lines):
+    """Why something has no ghost or path. A label does not wrap: a panel too narrow for the line
+    gets the reason below the name. The width is in pixels at UI scale 1."""
     # Roughly what fits, in characters of the default font.
-    fit = (context.region.width / context.preferences.system.ui_scale - 70) / 6
+    fit = (width - 70) / 6
     for line in lines:
         name, colon, reason = line.partition(": ")
         if len(line) <= fit or not colon:
@@ -224,13 +224,13 @@ def _draw_notices(col, context, lines):
             col.label(text=reason, icon='BLANK1', translate=False)
 
 
-def draw_all_settings(layout, context):
+def draw_all_settings(layout, context, width):
     """Every option of Motion View, the same in the header drop-down and in the sidebar."""
     settings = context.scene.bfa_motion_view
 
     notices = settings.notices
     if notices:
-        _draw_notices(layout.column(align=True), context, notices.split("\n"))
+        _draw_notices(layout.column(align=True), width, notices.split("\n"))
 
     top = layout.column()
     top.active = settings.enabled
@@ -242,6 +242,8 @@ def draw_all_settings(layout, context):
         draw_onion_settings(col, settings)
     col = _section(top, "rotation", default_closed=True, text="Rotation")
     if col:
+        # The axes and tracers belong to the paths.
+        col.active = settings.paths
         draw_rotation_settings(col, settings)
     col = _section(layout, "performance", default_closed=True, text="Performance")
     if col:
@@ -259,7 +261,8 @@ class VIEW3D_PT_bfa_motion_view_popover(Panel):
 
     def draw(self, context):
         self.layout.label(text="Motion View")
-        draw_all_settings(self.layout, context)
+        # Its region is not the drop-down but what it was opened from.
+        draw_all_settings(self.layout, context, self.bl_ui_units_x * 20)
 
 
 class VIEW3D_PT_bfa_motion_view(Panel):
@@ -276,7 +279,7 @@ class VIEW3D_PT_bfa_motion_view(Panel):
         self.layout.prop(context.scene.bfa_motion_view, "enabled", text="")
 
     def draw(self, context):
-        draw_all_settings(self.layout, context)
+        draw_all_settings(self.layout, context, context.region.width / context.preferences.system.ui_scale)
 
 
 classes = (

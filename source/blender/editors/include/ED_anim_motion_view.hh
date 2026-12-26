@@ -278,6 +278,9 @@ struct Snapshot {
 
 /** The current snapshot, null while Motion View is off. Safe to call from drawing. */
 std::shared_ptr<const Snapshot> snapshot_get();
+/** The paths as they were before the selection changed (paths and settings only), null when that
+ * is longer ago than a double click takes: the first click may take the clicked path away. */
+std::shared_ptr<const Snapshot> snapshot_before_click();
 
 /* Settings stored in the scene, anim_motion_view_settings.cc. */
 

@@ -75540,8 +75540,12 @@ msgid "Hover Fade Out"
 msgstr "Ausblenden beim Überfahren"
 
 # BFA - machine translated, please review
-msgid "Onion Skin Fade"
-msgstr "Überblendung der Zwiebelhaut"
+msgid "Transition Time"
+msgstr "Übergangszeit"
+
+# BFA - machine translated, please review
+msgid "Fade Far Frames"
+msgstr "Ferne Frames ausblenden"
 
 # BFA - machine translated, please review
 msgid "Fade In"
@@ -75564,12 +75568,12 @@ msgid "Length of the rotation axes"
 msgstr "Länge der Rotationsachsen"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the bone or object, so that a turn shows as an arc"
-msgstr "Zusätzliche Pfade von Punkten am Knochen oder Objekt, sodass eine Drehung als Bogen erscheint"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
+msgstr "Zusätzliche Pfade von Punkten auf dem Objekt oder Knochen, damit eine Drehung als Bogen erscheint. Objekte mit verformtem Mesh zeigen noch keine"
 
 # BFA - machine translated, please review
-msgid "Number of traced points on a mesh object, a bone has two"
-msgstr "Anzahl der verfolgten Punkte an einem Mesh-Objekt, ein Knochen hat zwei"
+msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
+msgstr "Anzahl der verfolgten Punkte auf einem Mesh-Objekt. Ein Knochen hat einen, oder zwei, wenn sein Pfad dem Kopf folgt"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
