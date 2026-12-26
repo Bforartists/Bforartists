@@ -71,6 +71,7 @@
 #include "ANIM_animdata.hh"
 
 #include "anim_intern.hh"
+#include "anim_motion_cache_intern.hh" /* BFA - Motion View: registers its test operator. */
 
 namespace blender {
 
@@ -1872,6 +1873,11 @@ void ED_operatortypes_anim()
   WM_operatortype_append(ANIM_OT_previewrange_clear);
 
   WM_operatortype_append(ANIM_OT_scene_range_frame);
+
+#ifdef WITH_BFA_MOTION_VIEW_TESTS
+  /* BFA - Motion View: test operator of the motion cache, not part of release builds. */
+  WM_operatortype_append(ANIM_OT_bfa_motion_cache_test);
+#endif
 
 #ifndef NDEBUG
   WM_operatortype_append(ANIM_OT_debug_channel_list);
