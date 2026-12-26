@@ -92,6 +92,8 @@ BFA_MV_VALUE(ticks, ticks, bool)
 BFA_MV_VALUE(keyframes, keys, bool)
 BFA_MV_VALUE(path_edit, path_edit, bool)
 BFA_MV_VALUE(path_handles, path_handles, bool)
+BFA_MV_VALUE(smooth_radius, smooth_radius, float)
+BFA_MV_VALUE(smooth_strength, smooth_strength, float)
 BFA_MV_VALUE(path_color, path_color, int)
 BFA_MV_VALUE(path_range, path_range, int)
 BFA_MV_VALUE(path_before, path_before, int)
@@ -116,6 +118,7 @@ BFA_MV_VALUE(ghost_custom_colors, ghost_custom_colors, bool)
 BFA_MV_COLOR(ghost_color_before, ghost_before)
 BFA_MV_COLOR(ghost_color_after, ghost_after)
 BFA_MV_VALUE(ghost_subdiv_cap, ghost_subdiv_cap, int)
+BFA_MV_VALUE(ghost_shading, ghost_shading, int)
 BFA_MV_VALUE(mesh_budget_mb, mesh_budget_mb, int)
 BFA_MV_VALUE(status_text, status_text, bool)
 BFA_MV_VALUE(pick_radius, pick_radius, float)
@@ -123,6 +126,8 @@ BFA_MV_VALUE(rotation_axes, rotation_axes, bool)
 BFA_MV_VALUE(rotation_axes_size, rotation_axes_size, float)
 BFA_MV_VALUE(tracers, tracers, bool)
 BFA_MV_VALUE(tracer_count, tracer_count, int)
+BFA_MV_VALUE(axis_tracers, axis_tracers, bool)
+BFA_MV_VALUE(axis_tracers_size, axis_tracers_size, float)
 BFA_MV_VALUE(hover_fade_in, hover_fade_in, float)
 BFA_MV_VALUE(hover_fade_out, hover_fade_out, float)
 BFA_MV_VALUE(onion_fade, onion_fade, float)
@@ -223,10 +228,14 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   };
   static const EnumPropertyItem subdiv_items[] = {
       {-1, "SCENE", 0, "As in Scene", "Use the viewport subdivision of the modifiers"},
-      {0, "0", 0, "None", ""},
+      {0, "0", 0, "Off", "No subdivision surfaces"},
       {1, "1", 0, "1", ""},
       {2, "2", 0, "2", ""},
       {3, "3", 0, "3", ""},
+  };
+  static const EnumPropertyItem shading_items[] = {
+      {0, "SMOOTH", 0, "Smooth", "Shade with the normals of the mesh"},
+      {1, "FLAT", 0, "Flat", "Show the faces, uses less memory and fills the cache faster"},
   };
   const float before[3] = {0.25f, 0.55f, 1.0f};
   const float after[3] = {1.0f, 0.55f, 0.15f};
@@ -277,6 +286,22 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
               "Edit Paths",
               "Click and drag the keyframe points of the paths to change the animation");
   BFA_MV_BOOL(path_handles, true, "Handles", "Tangent handles of the selected keyframe points");
+  BFA_MV_FLOAT(smooth_radius,
+               PROP_PIXEL,
+               40.0f,
+               5.0f,
+               500.0f,
+               200.0f,
+               "Brush Radius",
+               "Size of the smooth brush, Shift-drag on a path");
+  BFA_MV_FLOAT(smooth_strength,
+               PROP_FACTOR,
+               0.5f,
+               0.0f,
+               1.0f,
+               1.0f,
+               "Strength",
+               "How much one pass of the smooth brush evens out the keys");
   BFA_MV_FLOAT(speed_scale,
                PROP_NONE,
                0.0f,
@@ -314,7 +339,8 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                1.0f,
                "Opacity",
                "Opacity of the onion skins");
-  BFA_MV_BOOL(ghost_fade, true, "Fade Far Frames", "Onion skins fade the further they are in time");
+  BFA_MV_BOOL(
+      ghost_fade, true, "Fade Far Frames", "Onion skins fade the further they are in time");
   BFA_MV_FLOAT(ghost_falloff,
                PROP_FACTOR,
                0.6f,
@@ -339,10 +365,14 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
               "Keep the onion skins visible while the animation plays");
   BFA_MV_PROP(add_enum,
               ghost_subdiv_cap,
-              "Detail",
-              "Highest subdivision level of the onion skins, lower is faster")
+              "Subdivision",
+              "Highest subdivision level of the onion skins, lower is faster. The scene and its "
+              "objects are not changed")
       .items(subdiv_items)
       .default_value(-1);
+  BFA_MV_PROP(add_enum, ghost_shading, "Shading", "How the onion skins are shaded")
+      .items(shading_items)
+      .default_value(0);
   BFA_MV_INT(mesh_budget_mb,
              256,
              0,
@@ -354,7 +384,8 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_BOOL(status_text,
               true,
               "Cache Status",
-              "Show in the viewport how far the motion cache is filled");
+              "Show at the top left of the viewport how far the motion cache is filled and why "
+              "something has no path or onion skin");
   BFA_MV_FLOAT(pick_radius,
                PROP_PIXEL,
                14.0f,
@@ -380,8 +411,8 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_BOOL(tracers,
               false,
               "Tracers",
-              "Extra paths of points on the object or bone, so that a turn shows as an arc. "
-              "Objects with a deforming mesh show none yet");
+              "Extra paths of points on the object or bone, so that a turn shows as an arc. On a "
+              "deforming mesh they join the frames that have an onion skin");
   BFA_MV_INT(tracer_count,
              3,
              1,
@@ -390,6 +421,21 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
              "Tracer Points",
              "Number of traced points on a mesh object. A bone has one, or two when its path "
              "follows its head");
+  BFA_MV_BOOL(
+      axis_tracers,
+      false,
+      "Axis Tracers",
+      "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, "
+      "so that a turn shows as colored arcs");
+  BFA_MV_FLOAT(axis_tracers_size,
+               PROP_FACTOR,
+               1.0f,
+               0.1f,
+               10.0f,
+               3.0f,
+               "Tracer Length",
+               "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes "
+               "take the same length while they are shown");
   BFA_MV_FLOAT(hover_fade_in,
                PROP_TIME_ABSOLUTE,
                0.35f,

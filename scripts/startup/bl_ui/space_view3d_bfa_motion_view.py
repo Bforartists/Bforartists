@@ -14,11 +14,12 @@ from bl_ui.properties_animviz import MotionPathButtonsPanel
 
 
 def is_supported(context):
-    """Motion View draws in Object Mode, Pose Mode and weight painting with a posed armature."""
+    """Motion View draws in Object Mode, Pose Mode, weight painting with a posed armature and the Grease
+    Pencil modes."""
     ob = context.active_object
-    # Grease Pencil objects have an onion skin drop-down of their own at the same place.
+    # Grease Pencil objects have paths in all their modes, strokes keep their own onion skinning.
     if ob is not None and ob.type == 'GREASEPENCIL':
-        return False
+        return True
     mode = context.mode
     return mode in {'OBJECT', 'POSE'} or (mode == 'PAINT_WEIGHT' and context.pose_object is not None)
 
@@ -144,7 +145,10 @@ def draw_paths_settings(col, settings):
     col.prop(settings, "keyframes")
     _switch(col, settings, "path_edit")
     if settings.path_edit:
-        _children(col).prop(settings, "path_handles")
+        sub = _children(col)
+        sub.prop(settings, "path_handles")
+        sub.prop(settings, "smooth_radius")
+        sub.prop(settings, "smooth_strength", slider=True)
 
 
 def draw_onion_settings(col, settings):
@@ -175,7 +179,6 @@ def draw_onion_settings(col, settings):
         sub = _children(colors)
         sub.prop(settings, "ghost_color_before")
         sub.prop(settings, "ghost_color_after")
-    _choice(col, settings, "ghost_subdiv_cap", "Detail")
 
 
 def draw_rotation_settings(col, settings):
@@ -185,9 +188,14 @@ def draw_rotation_settings(col, settings):
     _switch(col, settings, "tracers")
     if settings.tracers:
         _children(col).prop(settings, "tracer_count")
+    _switch(col, settings, "axis_tracers")
+    if settings.axis_tracers:
+        _children(col).prop(settings, "axis_tracers_size")
 
 
 def draw_performance_settings(col, settings):
+    _choice(col, settings, "ghost_shading", "Shading")
+    _choice(col, settings, "ghost_subdiv_cap", "Subdivision")
     col.prop(settings, "max_objects")
     col.prop(settings, "mesh_budget_mb")
     col.prop(settings, "status_text")

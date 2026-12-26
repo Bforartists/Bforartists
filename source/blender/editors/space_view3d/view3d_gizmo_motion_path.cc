@@ -19,6 +19,9 @@
  * interaction on top: handles of selected keys, the highlight, the dragged point and the guide
  * arc. It only reads the immutable snapshot, on the main thread.
  *
+ * Also here, as the other view drawing of Motion View: the cache state and notices as text at the
+ * top left of the view (#draw_view_status).
+ *
  * Handles look like those of curve Edit Mode: the theme's handle colour of their type, its vertex
  * colours and Vertex Size for the end points, its Edge Width for the lines. Like the overlays
  * they are smoothed with the Overlay Smooth Wires preference only.
@@ -26,6 +29,7 @@
 
 #include "BLI_listbase.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_string.hh"
 
 #include "DNA_curve_types.h"
 #include "DNA_scene_types.h"
@@ -34,6 +38,9 @@
 
 #include "BKE_context.hh"
 #include "BKE_screen.hh"
+#include "BKE_wm_runtime.hh"
+
+#include "BLF_api.hh"
 
 #include "GPU_immediate.hh"
 #include "GPU_matrix.hh"
@@ -100,12 +107,21 @@ int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
   if (!snapshot) {
     return -1;
   }
-  const PickHit hit = pick_path_point(
-      C, CTX_wm_region(C), *snapshot, float2(float(mval[0]), float(mval[1])));
-  if (hit.kind == PickKind::None ||
-      (hit.kind == PickKind::Dot &&
-       transform_gizmo_near(C, CTX_wm_region(C), float2(float(mval[0]), float(mval[1])))))
+  const float2 co{float(mval[0]), float(mval[1])};
+  PickHit hit = pick_path_point(C, CTX_wm_region(C), *snapshot, co);
+  if (hit.kind == PickKind::Dot && transform_gizmo_near(C, CTX_wm_region(C), co)) {
+    hit = {};
+  }
+  /* With Shift the whole line is a target, between its points too: the smooth brush starts there.
+   * This is tested again when the modifier changes, without a mouse move. */
+  const wmEvent *state = CTX_wm_window(C)->runtime->eventstate;
+  if (hit.kind == PickKind::None && state && (state->modifier & KM_SHIFT) &&
+      !(state->modifier & (KM_CTRL | KM_ALT | KM_OSKEY)) &&
+      !transform_gizmo_near(C, CTX_wm_region(C), co))
   {
+    hit = pick_path_segment(C, CTX_wm_region(C), *snapshot, co, false);
+  }
+  if (hit.kind == PickKind::None) {
     return -1;
   }
   self.hit = hit;
@@ -223,11 +239,11 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   if (feedback && feedback->guide.size() > 1 && feedback->kind != EditKind::Move) {
     ui::theme::get_color_4fv(TH_GIZMO_HI, color);
     color[3] = 0.45f;
-    draw_lines(feedback->guide, 4.0f * scale, color, true);
+    draw_lines(feedback->guide, 4.0f * line_scale(), color, true);
   }
 
   /* The sizes of curve Edit Mode, as the overlay engine computes them. */
-  const float handle_width = std::max(1.0f, ui::theme::get_value_f(TH_EDGE_WIDTH)) * U.pixelsize;
+  const float handle_width = std::max(1.0f, ui::theme::get_value_f(TH_EDGE_WIDTH)) * line_scale();
   const float handle_size = 2.0f * U.pixelsize *
                             std::max(1.0f,
                                      ui::theme::get_value_f(TH_VERTEX_SIZE) * float(M_SQRT2) *
@@ -260,10 +276,11 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   bool have = false;
   int color_id = TH_GIZMO_HI;
   if (feedback) {
+    /* The brush has its circle at the cursor, no point of its own. */
     for (const std::shared_ptr<const PathData> &path : snapshot->paths) {
       const int i = snapshot->hover_frame - path->frame_start;
-      if (path->subject_id == snapshot->hover_subject && path->label == snapshot->hover_label &&
-          i >= 0 && i < path->positions.size())
+      if (feedback->kind != EditKind::Smooth && path->subject_id == snapshot->hover_subject &&
+          path->label == snapshot->hover_label && i >= 0 && i < path->positions.size())
       {
         point = path->positions[i];
         have = true;
@@ -322,6 +339,49 @@ wmKeyMap *motion_path_setup_keymap(const wmGizmoGroupType * /*gzgt*/, wmKeyConfi
 }
 
 }  // namespace
+
+namespace ed::motion_view {
+
+void draw_view_status(const bContext *C,
+                      const BLFStyle &font_style,
+                      const BLFDrawParams &params,
+                      const int xoffset,
+                      int *yoffset,
+                      const int line_height)
+{
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  const View3D *v3d = CTX_wm_view3d(C);
+  const Scene *scene = CTX_data_scene(C);
+  const ARegion *region = CTX_wm_region(C);
+  if (!snapshot || !v3d || !scene || !region || snapshot->scene_uid != scene->id.session_uid ||
+      !snapshot->settings.status_text || (v3d->overlay.flag & V3D_OVERLAY_HIDE_TEXT) ||
+      (v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS))
+  {
+    return;
+  }
+  /* Quad view: in the top left quarter only, like the statistics. */
+  if (region->alignment == RGN_ALIGN_QSPLIT &&
+      region->runtime->quadview_index != bke::ARegionQuadviewIndex::TopLeft)
+  {
+    return;
+  }
+  std::string text = snapshot->status;
+  if (const std::string notices = notices_get(*scene); !notices.empty()) {
+    text += (text.empty() ? "" : "\n") + notices;
+  }
+  BLFDrawParams line_params = params;
+  StringRef rest = text;
+  while (!rest.is_empty()) {
+    const int64_t end = rest.find('\n');
+    const StringRef line = end == StringRef::not_found ? rest : rest.substr(0, end);
+    rest = end == StringRef::not_found ? StringRef() : rest.drop_prefix(end + 1);
+    *yoffset -= line_height;
+    line_params.position = float3(xoffset, *yoffset, 0.0f);
+    BLF_draw(font_style, line_params, line);
+  }
+}
+
+}  // namespace ed::motion_view
 
 void VIEW3D_GT_motion_path(wmGizmoType *gzt)
 {

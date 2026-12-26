@@ -55,6 +55,7 @@
 #include "DRW_engine.hh"
 #include "DRW_select_buffer.hh"
 
+#include "ED_anim_motion_view.hh" /* BFA - Motion View status text */
 #include "ED_gpencil_legacy.hh"
 #include "ED_info.hh"
 #include "ED_scene.hh"
@@ -1672,6 +1673,13 @@ void view3d_draw_region_info(const bContext *C, ARegion *region)
                          xoffset,
                          &yoffset,
                          VIEW3D_OVERLAY_LINEHEIGHT);
+    }
+
+    /* BFA - Motion View: its cache state as the last lines of this text, so it sits below the view
+     * name and statistics whatever of them is shown, and over the motion paths. */
+    if (region_ok) {
+      ed::motion_view::draw_view_status(
+          C, font_style, params, xoffset, &yoffset, VIEW3D_OVERLAY_LINEHEIGHT);
     }
   }
 

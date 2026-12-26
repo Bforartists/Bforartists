@@ -168601,8 +168601,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "애니메이션 재생 중에도 어니언 스킨 표시"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster"
-msgstr "어니언 스킨의 최대 섭디비전 단계, 낮을수록 빠름"
+msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "어니언 스킨의 최대 섭디비전 레벨. 낮을수록 빠릅니다. 씬과 오브젝트는 변경되지 않습니다"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -168625,8 +168625,8 @@ msgid "Cache Status"
 msgstr "캐시 상태"
 
 # BFA - machine translated, please review
-msgid "Show in the viewport how far the motion cache is filled"
-msgstr "모션 캐시가 채워진 정도를 뷰포트에 표시"
+msgid "Show at the top left of the viewport how far the motion cache is filled and why something has no path or onion skin"
+msgstr "모션 캐시가 얼마나 채워졌는지, 경로나 어니언 스킨이 없는 이유를 뷰포트 왼쪽 위에 표시합니다"
 
 # BFA - machine translated, please review
 msgid "Pick Radius"
@@ -168959,8 +168959,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "상자 안 모션 경로의 키 점을 선택합니다. Shift는 추가, Ctrl은 제거"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "경로 점 드래그: 키 이동, Shift는 시간, Ctrl은 경로를 따라"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
+msgstr "모션 경로의 점 드래그: 키 이동, Ctrl은 시간 방향, Ctrl+Shift는 이웃 키 사이 이동"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -169108,8 +169108,8 @@ msgid "Length of the rotation axes"
 msgstr "회전 축의 길이"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
-msgstr "오브젝트 또는 본의 점들이 그리는 추가 경로로, 회전이 호로 보입니다. 메시가 변형되는 오브젝트에는 아직 표시되지 않습니다"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
+msgstr "회전이 호로 보이도록 오브젝트나 본 위의 점들의 추가 경로를 표시합니다. 변형되는 메시에서는 어니언 스킨이 있는 프레임을 잇습니다"
 
 # BFA - machine translated, please review
 msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
@@ -169126,3 +169126,56 @@ msgstr "강조된 어니언 스킨이 사라지는 데 걸리는 초"
 # BFA - machine translated, please review
 msgid "Seconds onion skins take to appear and go away"
 msgstr "어니언 스킨이 나타나고 사라지는 데 걸리는 초"
+
+# BFA - machine translated, please review
+msgid "Size of the smooth brush, Shift-drag on a path"
+msgstr "스무스 브러시의 크기. 경로 위에서 Shift+드래그합니다"
+
+# BFA - machine translated, please review
+msgid "How much one pass of the smooth brush evens out the keys"
+msgstr "스무스 브러시를 한 번 지나갈 때 키를 고르게 하는 정도"
+
+# BFA - machine translated, please review
+msgid "No subdivision surfaces"
+msgstr "섭디비전 서피스 없음"
+
+# BFA - machine translated, please review
+msgid "How the onion skins are shaded"
+msgstr "어니언 스킨의 음영 방식"
+
+# BFA - machine translated, please review
+msgid "Shade with the normals of the mesh"
+msgstr "메시의 노멀로 음영을 넣습니다"
+
+# BFA - machine translated, please review
+msgid "Show the faces, uses less memory and fills the cache faster"
+msgstr "면을 보여 줍니다. 메모리를 덜 쓰고 캐시를 더 빨리 채웁니다"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Smooth Motion Path"
+msgstr "모션 경로 스무스"
+
+# BFA - machine translated, please review
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
+msgstr "모션 경로를 브러시로 문질러 키를 고르게 합니다. 오래 문지를수록 부드러워집니다"
+
+# BFA - machine translated, please review
+msgid "Smooth path"
+msgstr "경로 스무스"
+
+# BFA - machine translated, please review
+msgid "Axis Tracers"
+msgstr "축 궤적"
+
+# BFA - machine translated, please review
+msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
+msgstr "본이나 오브젝트의 X, Y, Z축 끝의 경로를 축 색상으로 표시해 회전이 색 있는 호로 보이게 합니다"
+
+# BFA - machine translated, please review
+msgid "Tracer Length"
+msgstr "궤적 길이"
+
+# BFA - machine translated, please review
+msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
+msgstr "축 궤적의 길이. 1은 본이나 오브젝트의 절반입니다. 회전 축이 표시되는 동안에는 같은 길이를 씁니다"

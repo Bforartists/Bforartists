@@ -185134,8 +185134,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Pozostaw warstwy cebuli widoczne podczas odtwarzania animacji"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster"
-msgstr "Najwyższy poziom podpodziału warstw cebuli, niższy jest szybszy"
+msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Najwyższy poziom podziału skórek cebulowych, niższy jest szybszy. Scena i jej obiekty nie są zmieniane"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -185158,8 +185158,8 @@ msgid "Cache Status"
 msgstr "Stan pamięci podręcznej"
 
 # BFA - machine translated, please review
-msgid "Show in the viewport how far the motion cache is filled"
-msgstr "Pokazuj w widoku, jak zapełniona jest pamięć podręczna ruchu"
+msgid "Show at the top left of the viewport how far the motion cache is filled and why something has no path or onion skin"
+msgstr "Pokazuj w lewym górnym rogu widoku, jak bardzo wypełniona jest pamięć podręczna ruchu i dlaczego coś nie ma ścieżki ani skórki cebulowej"
 
 # BFA - machine translated, please review
 msgid "Pick Radius"
@@ -185492,8 +185492,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "Zaznacza w ramce punkty kluczowe ścieżek ruchu, Shift dodaje, Ctrl odejmuje"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "Przeciągnij punkt ścieżki: przesuwa klucz, z Shift w czasie, z Ctrl wzdłuż ścieżki"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
+msgstr "Przeciągnij punkt ścieżki: przesuń klucz, z Ctrl w czasie, z Ctrl i Shift między sąsiadami"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -185641,8 +185641,8 @@ msgid "Length of the rotation axes"
 msgstr "Długość osi obrotu"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
-msgstr "Dodatkowe ścieżki punktów na obiekcie lub kości, dzięki czemu obrót widać jako łuk. Obiekty z deformowaną siatką jeszcze ich nie pokazują"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
+msgstr "Dodatkowe ścieżki punktów na obiekcie lub kości, aby obrót był widoczny jako łuk. Na deformowanej siatce łączą klatki, które mają skórkę cebulową"
 
 # BFA - machine translated, please review
 msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
@@ -185659,3 +185659,56 @@ msgstr "Sekundy, po których znika wyróżniona skórka cebuli"
 # BFA - machine translated, please review
 msgid "Seconds onion skins take to appear and go away"
 msgstr "Sekundy pojawiania się i znikania skórek cebuli"
+
+# BFA - machine translated, please review
+msgid "Size of the smooth brush, Shift-drag on a path"
+msgstr "Rozmiar pędzla wygładzającego, Shift-przeciągnij po ścieżce"
+
+# BFA - machine translated, please review
+msgid "How much one pass of the smooth brush evens out the keys"
+msgstr "Jak mocno jedno przejście pędzla wygładzającego wyrównuje klucze"
+
+# BFA - machine translated, please review
+msgid "No subdivision surfaces"
+msgstr "Bez powierzchni podziału"
+
+# BFA - machine translated, please review
+msgid "How the onion skins are shaded"
+msgstr "Jak cieniowane są skórki cebulowe"
+
+# BFA - machine translated, please review
+msgid "Shade with the normals of the mesh"
+msgstr "Cieniuj normalnymi siatki"
+
+# BFA - machine translated, please review
+msgid "Show the faces, uses less memory and fills the cache faster"
+msgstr "Pokazuj ściany, zużywa mniej pamięci i szybciej wypełnia pamięć podręczną"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Smooth Motion Path"
+msgstr "Wygładź ścieżkę ruchu"
+
+# BFA - machine translated, please review
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
+msgstr "Przeciągaj pędzlem po ścieżkach ruchu, aby wyrównać ich klucze, im dłuższe pociągnięcie, tym gładziej"
+
+# BFA - machine translated, please review
+msgid "Smooth path"
+msgstr "Wygładzanie ścieżki"
+
+# BFA - machine translated, please review
+msgid "Axis Tracers"
+msgstr "Ślady osi"
+
+# BFA - machine translated, please review
+msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
+msgstr "Ścieżki końców osi X, Y i Z kości lub obiektu w kolorach osi, aby obrót był widoczny jako kolorowe łuki"
+
+# BFA - machine translated, please review
+msgid "Tracer Length"
+msgstr "Długość śladów"
+
+# BFA - machine translated, please review
+msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
+msgstr "Długość śladów osi, 1 to połowa kości lub obiektu. Osie obrotu mają tę samą długość, gdy są pokazane"
