@@ -764,7 +764,7 @@ void ED_spacetype_nla()
   nla_buttons_register(art);
 
   /* BFA - regions: tool shelf */
-  art = MEM_new_zeroed<ARegionType>("spacetype action tools region");
+  art = MEM_new_zeroed<ARegionType>("spacetype nla tools region");
   art->regionid = RGN_TYPE_TOOLS;
   art->flag = ARegionTypeFlag::UsePanelCategoryTabs;
   art->prefsizex = int(UI_TOOLBAR_WIDTH_SINGLE);
