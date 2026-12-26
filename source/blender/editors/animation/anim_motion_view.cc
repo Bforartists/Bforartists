@@ -627,8 +627,9 @@ bool path_is_static(const PathData &path)
  * The traced points of a mesh object, in object space: vertices far from the origin and from each
  * other (farthest point sampling, the first of equal ones wins, so the same mesh gives the same
  * points). Vertices of the mesh data, they only follow the object. So a mesh that a modifier,
- * shape keys or a parent armature deforms has none: they would float beside the shown surface, for
- * a character by the whole pose. Empty for other types.
+ * shape keys or a parent armature deforms, or whose geometry a modifier generates anew, has none:
+ * they would float beside the shown surface, for a character by the whole pose. Empty for other
+ * types.
  */
 Vector<float3> object_tracer_points(const Object &ob, const int count)
 {
@@ -642,7 +643,10 @@ Vector<float3> object_tracer_points(const Object &ob, const int count)
        md = md->next)
   {
     const ModifierTypeInfo *info = BKE_modifier_get_info(ModifierType(md->type));
-    if (info && info->type == ModifierTypeType::OnlyDeform && (md->mode & eModifierMode_Realtime))
+    /* The two that only write normals are typed as constructive, the surface stays. */
+    if (info && info->type != ModifierTypeType::NonGeometrical &&
+        !ELEM(md->type, eModifierType_NormalEdit, eModifierType_WeightedNormal) &&
+        (md->mode & eModifierMode_Realtime))
     {
       return result;
     }
