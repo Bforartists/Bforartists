@@ -958,7 +958,7 @@ void do_versions_after_setup(Main *new_bmain,
          * Bforartists have no tools region. Add it closed, directly before the channel list in
          * the region list so it ends up on its left. Blender drops the unknown region on load,
          * so no version is needed. A list without channels is left alone. */
-        if (space.spacetype == SPACE_ACTION) {
+        if (ELEM(space.spacetype, SPACE_ACTION, SPACE_NLA)) {
           ListBaseT<ARegion> *regionbase = (&space == area.spacedata.first_) ? &area.regionbase :
                                                                                &space.regionbase;
           ARegion *channels = BKE_region_find_in_listbase_by_type(regionbase, RGN_TYPE_CHANNELS);
