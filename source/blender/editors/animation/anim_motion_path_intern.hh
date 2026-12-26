@@ -46,6 +46,11 @@ constexpr bool ALLOW_NLA_TWEAK = false;
 constexpr int SLIP_REACH = 1000;
 /** Without an arc to follow (single key, hold) a slip takes this many pixels per frame. */
 constexpr float SLIP_PIXELS_PER_FRAME = 8.0f;
+/** Smooth brush: share of the way to the arc of its neighbours that a key goes per dab at full
+ * strength in the brush centre. Above 0.375 a zigzag would overshoot and grow. */
+constexpr float SMOOTH_STEP = 0.25f;
+/** Smooth brush: mouse travel between two dabs, as a share of the radius. */
+constexpr float SMOOTH_SPACING = 0.25f;
 }  // namespace choice
 
 /** True when the location curves of a bone really move it (more than noise, handles included):

@@ -104890,8 +104890,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Залишати кальку видимою під час відтворення анімації"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster"
-msgstr "Найвищий рівень поділу кальки, нижче — швидше"
+msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Найвищий рівень підрозділу цибулевої шкірки, нижчий — швидше. Сцена та її об'єкти не змінюються"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -104914,8 +104914,8 @@ msgid "Cache Status"
 msgstr "Стан кешу"
 
 # BFA - machine translated, please review
-msgid "Show in the viewport how far the motion cache is filled"
-msgstr "Показувати у вікні огляду заповнення кешу руху"
+msgid "Show at the top left of the viewport how far the motion cache is filled and why something has no path or onion skin"
+msgstr "Показувати вгорі ліворуч у вікні перегляду, наскільки заповнений кеш руху і чому щось не має траєкторії чи цибулевої шкірки"
 
 # BFA - machine translated, please review
 msgid "Pick Radius"
@@ -105248,8 +105248,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "Вибрати рамкою ключові точки шляхів, Shift додає, Ctrl прибирає"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "Тягніть точку шляху: переміщує ключ, із Shift у часі, із Ctrl вздовж шляху"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
+msgstr "Перетягніть точку траєкторії: перемістити ключ, з Ctrl — у часі, з Ctrl і Shift — між сусідніми ключами"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -105397,8 +105397,8 @@ msgid "Length of the rotation axes"
 msgstr "Довжина осей обертання"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
-msgstr "Додаткові траєкторії точок на об’єкті або кістці, щоб поворот було видно як дугу. Об’єкти з деформованим мешем їх поки не показують"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
+msgstr "Додаткові траєкторії точок на об'єкті чи кістці, щоб поворот було видно як дугу. На деформованій сітці вони з'єднують кадри, що мають цибулеву шкірку"
 
 # BFA - machine translated, please review
 msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
@@ -105415,3 +105415,56 @@ msgstr "Секунди, за які зникає підсвічена кальк
 # BFA - machine translated, please review
 msgid "Seconds onion skins take to appear and go away"
 msgstr "Секунди, за які кальки з’являються та зникають"
+
+# BFA - machine translated, please review
+msgid "Size of the smooth brush, Shift-drag on a path"
+msgstr "Розмір пензля згладжування, Shift-перетягування по траєкторії"
+
+# BFA - machine translated, please review
+msgid "How much one pass of the smooth brush evens out the keys"
+msgstr "Наскільки один прохід пензля згладжування вирівнює ключі"
+
+# BFA - machine translated, please review
+msgid "No subdivision surfaces"
+msgstr "Без поверхонь підрозділу"
+
+# BFA - machine translated, please review
+msgid "How the onion skins are shaded"
+msgstr "Як затінюється цибулева шкірка"
+
+# BFA - machine translated, please review
+msgid "Shade with the normals of the mesh"
+msgstr "Затіняти за нормалями сітки"
+
+# BFA - machine translated, please review
+msgid "Show the faces, uses less memory and fills the cache faster"
+msgstr "Показувати грані, потребує менше пам'яті та швидше заповнює кеш"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Smooth Motion Path"
+msgstr "Згладити траєкторію руху"
+
+# BFA - machine translated, please review
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
+msgstr "Проводьте пензлем по траєкторіях, щоб вирівняти їхні ключі: що довший мазок, то гладше"
+
+# BFA - machine translated, please review
+msgid "Smooth path"
+msgstr "Згладжування траєкторії"
+
+# BFA - machine translated, please review
+msgid "Axis Tracers"
+msgstr "Сліди осей"
+
+# BFA - machine translated, please review
+msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
+msgstr "Траєкторії кінців осей X, Y та Z кістки чи об'єкта кольорами осей, щоб поворот було видно як кольорові дуги"
+
+# BFA - machine translated, please review
+msgid "Tracer Length"
+msgstr "Довжина слідів"
+
+# BFA - machine translated, please review
+msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
+msgstr "Довжина слідів осей, 1 — половина кістки чи об'єкта. Осі обертання мають ту саму довжину, доки їх показано"

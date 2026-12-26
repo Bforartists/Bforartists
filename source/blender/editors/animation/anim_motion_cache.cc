@@ -288,6 +288,8 @@ struct Cache {
   bool has_wanted_meshes = false;
   bool wanted_neighbors = false;
   Vector<int> wanted_meshes;
+  /** #set_mesh_normals. */
+  bool mesh_normals = true;
   int mesh_subdiv_cap = -1;
   int64_t mesh_budget = 0;
   bool capture_weights = false;
@@ -1683,7 +1685,9 @@ static MeshPtr extract_meshes(Cache &c, Slot &s)
     uint64_t key = hash_value(14695981039346656037ull, counts);
     key = hash_bytes(key, corner_verts.data(), size_t(corner_verts.size()) * sizeof(int));
     key = hash_bytes(key, face_offsets.data(), size_t(face_offsets.size()) * sizeof(int));
-    const bke::MeshNormalDomain domain = mesh->normals_domain();
+    /* Without normals a mesh is taken as flat shaded: no split, no normals computed. */
+    const bke::MeshNormalDomain domain = c.mesh_normals ? mesh->normals_domain() :
+                                                          bke::MeshNormalDomain::Face;
     key = hash_value(key, int(domain));
     if (domain == bke::MeshNormalDomain::Corner) {
       /* The split goes by edges. Which of them are sharp is not in the key, see #split_covers. */
@@ -2883,6 +2887,25 @@ void set_mesh_subdiv_cap(const Handle handle, const int cap)
     return;
   }
   c->mesh_subdiv_cap = cap;
+  drop_all_meshes(*c);
+}
+
+void set_mesh_normals(const Handle handle, const bool enable)
+{
+  Cache *c = lookup(handle);
+  if (!c || c->mesh_normals == enable) {
+    return;
+  }
+  c->mesh_normals = enable;
+  /* The topologies are split for the normals, those of the other choice must not be reused. */
+  for (MeshTarget &t : c->targets) {
+    t.topo_by_key.clear();
+    t.topo_by_id.clear();
+    t.last.reset();
+  }
+  /* The frames are smaller or larger now. */
+  c->mesh_frame_bytes_est = 0;
+  c->mesh_full = false;
   drop_all_meshes(*c);
 }
 

@@ -29,6 +29,13 @@
  * and tracers (as it does the other overlay wires), Viewport Anti-Aliasing (anything but none)
  * the edges of the ghosts.
  *
+ * Line widths follow Preferences > Interface > Line Width and the UI scale
+ * (#ed::motion_view::line_scale). The line shader multiplies by the pixel size itself, so it gets
+ * the widths times #width_factor_.
+ *
+ * The cache state text is not drawn here: it is a line of the view's text at the top left
+ * (#ed::motion_view::draw_view_status).
+ *
  * Invariants:
  * - Main thread only, never for selection or depth-only drawing, only in views of the scene the
  *   snapshot belongs to.
@@ -89,6 +96,8 @@ class MotionView : Overlay {
   Vector<bool> added_;
   /** The Overlay Smooth Wires preference. */
   bool smooth_wire_ = false;
+  /** #ed::motion_view::line_scale without the pixel size the shaders apply. */
+  float width_factor_ = 1.0f;
 
   /* Ghosts. */
 
@@ -200,7 +209,8 @@ class MotionView : Overlay {
     }
     added_ = Vector<bool>(snapshot_->paths.size(), false);
     smooth_wire_ = (U.gpu_flag & USER_GPU_FLAG_OVERLAY_SMOOTH_WIRE) != 0;
-    status_sync(state);
+    width_factor_ = ed::motion_view::line_scale() / std::max(U.pixelsize, 1e-3f);
+    edit_label_sync(state);
     ghosts_enabled_ = !snapshot_->ghosts.is_empty();
     if (ghosts_enabled_) {
       mask_sync(res, state);
@@ -336,7 +346,7 @@ class MotionView : Overlay {
     if (points < 2) {
       return;
     }
-    line_ps_->push_constant("line_thickness", thickness);
+    line_ps_->push_constant("line_thickness", thickness * width_factor_);
     line_ps_->push_constant("path_alpha", alpha);
     line_ps_->push_constant("smooth_wire", smooth_wire_);
     line_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(points - 1), 0);
@@ -385,11 +395,11 @@ class MotionView : Overlay {
     Batch *batch = points_batch(path.positions, colors, flags);
 
     if (settings.ticks) {
-      /* 5 px to each side and 1.2 px wide at UI scale 1. #UI_SCALE_FAC and not the pixel size,
-       * which only grows in whole steps. */
+      /* 5 px to each side and 1.2 px wide at UI scale 1. The length is a size and follows the UI
+       * scale, the width is a line width. */
       tick_ps_->push_constant("count", n);
       tick_ps_->push_constant("half_length", 5.0f * UI_SCALE_FAC);
-      tick_ps_->push_constant("thickness", 1.2f * UI_SCALE_FAC);
+      tick_ps_->push_constant("thickness", 1.2f * ed::motion_view::line_scale());
       tick_ps_->push_constant("path_alpha", settings.path_alpha);
       tick_ps_->push_constant("smooth_wire", smooth_wire_);
       tick_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(n), 0);
@@ -410,6 +420,10 @@ class MotionView : Overlay {
 
     /* Tracers: thinner and see-through, with a dot where the traced point is now. */
     for (const Array<float3> &tracer : path.tracers) {
+      if (!path.tracer_frames.is_empty()) {
+        sampled_tracer_sync(path, tracer, colors, flags, sizes);
+        continue;
+      }
       if (tracer.size() != n) {
         continue;
       }
@@ -422,7 +436,72 @@ class MotionView : Overlay {
       points_draw(trace, n, float4(dot, key, key, key), settings.path_alpha, false);
     }
 
+    axis_tracers_sync(path, flags, sizes);
     axes_sync(state, path, hovered);
+  }
+
+  /** The traced axis tips (#PathData::axis_length): one thin line per axis in the theme's axis
+   * colour, with a dot where the tip is now. Every frame has an entry, like the path. */
+  void axis_tracers_sync(const ed::motion_view::PathData &path,
+                         const Span<int> flags,
+                         const float4 &sizes)
+  {
+    const int n = int(path.positions.size());
+    if (path.axis_length <= 0.0f || path.axes.size() != n) {
+      return;
+    }
+    const float4 axis_colors[3] = {
+        theme_linear(TH_AXIS_X), theme_linear(TH_AXIS_Y), theme_linear(TH_AXIS_Z)};
+    for (const int axis : IndexRange(3)) {
+      float4 color = axis_colors[axis];
+      color.w = 1.0f;
+      Array<float3> tracer(n);
+      Array<int> tracer_flags(n);
+      for (const int i : IndexRange(n)) {
+        tracer[i] = path.positions[i] + path.axes[i][axis] * path.axis_length;
+        tracer_flags[i] = flags[i] & (1 | 4);
+      }
+      const Array<float4> colors(n, color);
+      Batch *batch = points_batch(tracer, colors, tracer_flags);
+      line_draw(batch, n, 1.0f, snapshot_->settings.path_alpha * 0.85f);
+      points_draw(batch,
+                  n,
+                  float4(sizes.x, sizes.y, sizes.y, sizes.y),
+                  snapshot_->settings.path_alpha,
+                  false);
+    }
+  }
+
+  /** The tracer of a deforming mesh: it only has the frames whose mesh is cached, joined by
+   * straight lines, with a dot on each. */
+  void sampled_tracer_sync(const ed::motion_view::PathData &path,
+                           const Span<float3> tracer,
+                           const Span<float4> colors,
+                           const Span<int> flags,
+                           const float4 &sizes)
+  {
+    if (tracer.size() != path.tracer_frames.size()) {
+      return;
+    }
+    Array<float4> sample_colors(tracer.size());
+    Array<int> sample_flags(tracer.size());
+    for (const int i : tracer.index_range()) {
+      const int index = path.tracer_frames[i] - path.frame_start;
+      if (index < 0 || index >= colors.size()) {
+        return;
+      }
+      sample_colors[i] = colors[index];
+      /* The mesh is there also while the pose of the frame is not. */
+      sample_colors[i].w = 1.0f;
+      sample_flags[i] = (flags[index] & 4) | 1;
+    }
+    Batch *batch = points_batch(tracer, sample_colors, sample_flags);
+    line_draw(batch, int(tracer.size()), 1.0f, snapshot_->settings.path_alpha * 0.65f);
+    points_draw(batch,
+                int(tracer.size()),
+                float4(sizes.x * 0.8f, sizes.y, sizes.y, sizes.y),
+                snapshot_->settings.path_alpha,
+                true);
   }
 
   void points_draw(
@@ -443,14 +522,17 @@ class MotionView : Overlay {
 
   /**
    * The rotation axes at the key points and at the hovered frame: three lines in the theme's axis
-   * colours, #Settings::rotation_axes_size pixels long at their point. Built for this view, the
+   * colours, #Settings::rotation_axes_size pixels long at their point (with axis tracers their
+   * world length). Built for this view, the
    * length of a pixel differs between views. They share the line shader: a third point without
    * alpha after each axis ends its segment.
    */
   void axes_sync(const State &state, const ed::motion_view::PathData &path, const int hovered)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
-    if (path.axes.size() != path.positions.size() || !state.rv3d || !state.region) {
+    if (!settings.rotation_axes || path.axes.size() != path.positions.size() || !state.rv3d ||
+        !state.region)
+    {
       return;
     }
     const float4x4 persmat(state.rv3d->persmat);
@@ -472,7 +554,8 @@ class MotionView : Overlay {
       if (w <= 0.0f) {
         continue;
       }
-      const float length = pixels * w * per_pixel;
+      /* With axis tracers on the tips lie on them. */
+      const float length = path.axis_length > 0.0f ? path.axis_length : pixels * w * per_pixel;
       for (const int axis : IndexRange(3)) {
         float4 color = axis_colors[axis];
         color.w = 1.0f;
@@ -491,11 +574,9 @@ class MotionView : Overlay {
 
   /* -------------------------------------------------------------------- */
 
-  /** The "Motion cache" text. The 3D view text cache has no screen space mode, so it is anchored
-   * at the subject and pushed below it. */
-  void status_sync(const State &state)
+  /** The frame of a running path edit, above its point. */
+  void edit_label_sync(const State &state)
   {
-    /* The frame of a running path edit, above its point. */
     const std::string &label = snapshot_->edit_label;
     if (!label.empty() && state.show_text) {
       uchar4 text_color;
@@ -512,23 +593,6 @@ class MotionView : Overlay {
                          true,
                          true);
     }
-    const std::string &status = snapshot_->status;
-    if (status.empty() || !state.show_text) {
-      return;
-    }
-    uchar4 color;
-    ui::theme::get_color_3ubv(TH_TEXT_HI, color);
-    color.w = 255;
-    DRW_text_cache_add(state.dt,
-                       snapshot_->status_position,
-                       status.c_str(),
-                       status.size(),
-                       0,
-                       short(-26.0f * UI_SCALE_FAC),
-                       DRW_TEXT_CACHE_GLOBALSPACE,
-                       color,
-                       true,
-                       true);
   }
 
   /** The mask pass is filled by #object_sync. */

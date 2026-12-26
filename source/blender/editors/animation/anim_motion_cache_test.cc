@@ -549,6 +549,9 @@ static wmOperatorStatus test_exec(bContext *C, wmOperator *op)
   if (mesh_budget_kib >= 0) {
     set_mesh_budget(h, int64_t(mesh_budget_kib) * 1024);
   }
+  if (const int normals = RNA_int_get(op->ptr, "normals"); normals >= 0) {
+    set_mesh_normals(h, normals != 0);
+  }
   if (capture_weights >= 0) {
     set_capture_weights(h, capture_weights != 0);
   }
@@ -765,6 +768,11 @@ void ANIM_OT_bfa_motion_cache_test(wmOperatorType *ot)
       .description("Use this handle (a reader that kept it) instead of the subject, 0: by subject")
       .range(0, 2000000000)
       .default_value(0);
+  srna.add_int("normals")
+      .label("Normals")
+      .description("0: cache meshes without normals, 1: with them, -1: leave as is")
+      .range(-1, 1)
+      .default_value(-1);
   srna.add_bool("meshes_only")
       .label("Meshes Only")
       .description("INVALIDATE: keep the poses")

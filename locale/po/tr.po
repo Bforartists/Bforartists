@@ -138051,8 +138051,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Animasyon oynarken soğan zarlarını görünür tut"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster"
-msgstr "Soğan zarlarının en yüksek alt bölümleme düzeyi, düşük olan daha hızlıdır"
+msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Soğan zarlarının en yüksek alt bölümleme düzeyi, düşük olan daha hızlıdır. Sahne ve nesneleri değiştirilmez"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -138075,8 +138075,8 @@ msgid "Cache Status"
 msgstr "Önbellek Durumu"
 
 # BFA - machine translated, please review
-msgid "Show in the viewport how far the motion cache is filled"
-msgstr "Hareket önbelleğinin doluluğunu görünümde göster"
+msgid "Show at the top left of the viewport how far the motion cache is filled and why something has no path or onion skin"
+msgstr "Hareket önbelleğinin ne kadar dolduğunu ve bir şeyin neden yolu veya soğan zarı olmadığını görünümün sol üstünde göster"
 
 # BFA - machine translated, please review
 msgid "Pick Radius"
@@ -138409,8 +138409,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "Hareket yollarının anahtar noktalarını kutuyla seç, Shift ekler, Ctrl çıkarır"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "Bir yol noktasını sürükleyin: anahtarı taşır, Shift ile zamanda, Ctrl ile yol boyunca"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
+msgstr "Hareket yolu noktasını sürükle: anahtarı taşı, Ctrl ile zamanda, Ctrl ve Shift ile komşuları arasında"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -138558,8 +138558,8 @@ msgid "Length of the rotation axes"
 msgstr "Döndürme eksenlerinin uzunluğu"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
-msgstr "Nesne veya kemik üzerindeki noktaların ek yolları; böylece dönüş bir yay olarak görünür. Deforme olan mesh'e sahip nesneler henüz hiçbirini göstermez"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
+msgstr "Dönüşün bir yay olarak görünmesi için nesne veya kemik üzerindeki noktaların ek yolları. Biçimi bozulan bir örgüde, soğan zarı olan kareleri birleştirirler"
 
 # BFA - machine translated, please review
 msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
@@ -138576,3 +138576,56 @@ msgstr "Vurgulanan soğan kabuğunun kaybolma süresi (saniye)"
 # BFA - machine translated, please review
 msgid "Seconds onion skins take to appear and go away"
 msgstr "Soğan kabuklarının belirme ve kaybolma süresi (saniye)"
+
+# BFA - machine translated, please review
+msgid "Size of the smooth brush, Shift-drag on a path"
+msgstr "Yumuşatma fırçasının boyutu, bir yol üzerinde Shift ile sürükleyin"
+
+# BFA - machine translated, please review
+msgid "How much one pass of the smooth brush evens out the keys"
+msgstr "Yumuşatma fırçasının bir geçişinin anahtarları ne kadar düzelttiği"
+
+# BFA - machine translated, please review
+msgid "No subdivision surfaces"
+msgstr "Alt bölümleme yüzeyi yok"
+
+# BFA - machine translated, please review
+msgid "How the onion skins are shaded"
+msgstr "Soğan zarlarının nasıl gölgelendirileceği"
+
+# BFA - machine translated, please review
+msgid "Shade with the normals of the mesh"
+msgstr "Örgünün normalleriyle gölgelendir"
+
+# BFA - machine translated, please review
+msgid "Show the faces, uses less memory and fills the cache faster"
+msgstr "Yüzleri gösterir, daha az bellek kullanır ve önbelleği daha hızlı doldurur"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Smooth Motion Path"
+msgstr "Hareket Yolunu Yumuşat"
+
+# BFA - machine translated, please review
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
+msgstr "Anahtarlarını düzeltmek için hareket yolları üzerinde fırça gezdirin, darbe uzadıkça daha yumuşak olur"
+
+# BFA - machine translated, please review
+msgid "Smooth path"
+msgstr "Yolu yumuşat"
+
+# BFA - machine translated, please review
+msgid "Axis Tracers"
+msgstr "Eksen İzleri"
+
+# BFA - machine translated, please review
+msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
+msgstr "Kemiğin veya nesnenin X, Y ve Z eksen uçlarının eksen renklerindeki yolları, böylece dönüş renkli yaylar olarak görünür"
+
+# BFA - machine translated, please review
+msgid "Tracer Length"
+msgstr "İz Uzunluğu"
+
+# BFA - machine translated, please review
+msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
+msgstr "Eksen izlerinin uzunluğu, 1 yarım kemik veya yarım nesnedir. Döndürme eksenleri gösterildiği sürece aynı uzunluğu alır"

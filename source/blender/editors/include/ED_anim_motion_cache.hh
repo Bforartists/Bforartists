@@ -191,6 +191,7 @@ struct MeshFrame {
    * signed 10 bit per axis (#gpu::VertAttrType::SNORM_10_10_10_2). Empty for a mesh that is flat
    * shaded everywhere, its faces are its normals. */
   Array<uint32_t> normals;
+  /* Also empty with #set_mesh_normals off. */
   /** World space bounds of the positions (valid when positions is not empty). */
   float3 bounds_min = float3(0.0f);
   float3 bounds_max = float3(0.0f);
@@ -379,6 +380,12 @@ void set_mesh_budget(Handle handle, int64_t bytes);
  * or a scene change is evaluated twice (once without the cap).
  */
 void set_mesh_subdiv_cap(Handle handle, int cap);
+/**
+ * Keep the normals of the meshes (#MeshFrame::normals), on by default. Without them a reader has
+ * the faces only, frames take less memory and are stored sooner. Changing it drops the cached
+ * meshes.
+ */
+void set_mesh_normals(Handle handle, bool enable);
 /**
  * Capture the evaluated deform weights (up to four strongest bone influences per vertex) once per
  * topology. Off by default and free when off. Changing it drops the cached meshes.

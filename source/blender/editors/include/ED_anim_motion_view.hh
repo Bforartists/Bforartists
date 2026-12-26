@@ -50,6 +50,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -59,16 +60,40 @@
 #include "BLI_string_ref.hh"
 #include "BLI_vector.hh"
 
+#include "DNA_userdef_types.h"
+
 #include "ED_anim_motion_cache.hh"
 
 namespace blender {
 
+struct BLFDrawParams;
+struct BLFStyle;
 struct Main;
 struct Scene;
 struct bContext;
 struct wmOperatorType;
 
 namespace ed::motion_view {
+
+/**
+ * The width of a one pixel line of Motion View in this UI: Preferences > Interface > Line Width as
+ * other overlays and gizmos follow it (`U.pixelsize`), on top of the UI scale. `U.pixelsize` holds
+ * the UI scale in whole steps only, the rest of it is added here, so at whole scales a line is as
+ * wide as Blender's own lines. Every Motion View line takes its width from this.
+ */
+inline float line_scale()
+{
+  const float whole = float(std::max(1, int(U.dpi) / 64));
+  return U.pixelsize * std::max(1.0f, U.scale_factor / whole);
+}
+
+/** Ghost shading (#Settings::ghost_shading). */
+enum GhostShading : int {
+  /** The mesh's own normals. */
+  GHOST_SHADING_SMOOTH = 0,
+  /** No normals are kept: less memory and fill time, faces show. */
+  GHOST_SHADING_FLAT = 1,
+};
 
 enum PathColor : int {
   PATH_COLOR_SPEED = 0,
@@ -98,6 +123,9 @@ struct Settings {
   bool path_edit = true;
   /** Tangent handles of the selected keys. */
   bool path_handles = true;
+  /** The smooth brush (Shift-drag on a path): radius in pixels at UI scale 1, and strength. */
+  float smooth_radius = 40.0f;
+  float smooth_strength = 0.5f;
   int path_color = PATH_COLOR_SPEED;
   int path_range = PATH_RANGE_SCENE;
   int path_before = 24;
@@ -119,6 +147,11 @@ struct Settings {
   bool tracers = false;
   /** Traced points of a mesh object. A bone has its tip and one point beside it. */
   int tracer_count = 3;
+  /** The tips of the local X, Y and Z axis traced through the frames, in the theme's axis
+   * colours (#PathData::axis_length). Needs no mesh. */
+  bool axis_tracers = false;
+  /** Multiplier of their length: half a bone, or half of the largest side of an object. */
+  float axis_tracers_size = 1.0f;
 
   /* Ghosts. */
 
@@ -151,9 +184,12 @@ struct Settings {
   float3 ghost_after = float3(1.0f, 0.55f, 0.15f);
   /** Highest viewport subdivision level of the ghost meshes, -1: as in the scene. */
   int ghost_subdiv_cap = -1;
+  /** #GhostShading. */
+  int ghost_shading = GHOST_SHADING_SMOOTH;
   /** Byte budget of the cached ghost meshes of one subject, 0: no limit. */
   int mesh_budget_mb = 256;
-  /** The "Motion cache: filling" text under the subject, shown while the cache fills. */
+  /** The cache state and why something has no path or onion skin, as text at the top left of the
+   * 3D view. */
   bool status_text = true;
 
   /* Calm hover, times in seconds. All fades are zero with Reduce Motion, and they ease in and
@@ -227,11 +263,19 @@ struct PathData {
   /** Distance per frame, the value the speed colour is made of. */
   Array<float> speed;
   /** The world directions of the X, Y and Z axis of the bone or object at every frame, unit
-   * length (zero where scaled to nothing). Empty unless #Settings::rotation_axes. */
+   * length (zero where scaled to nothing). Empty unless #Settings::rotation_axes or
+   * #Settings::axis_tracers. */
   Array<float3x3> axes;
+  /** World length of the axis tracers, 0: none. The tracer of an axis is
+   * `positions[i] + axes[i][axis] * axis_length`, and the rotation axes are drawn with the same
+   * length then, so that their tips lie on the tracers. */
+  float axis_length = 0.0f;
   /** World positions of points fixed on the subject, one array per point and one entry per frame.
    * They show turns as arcs. Display only. Empty unless #Settings::tracers. */
   Vector<Array<float3>> tracers;
+  /** Empty: every tracer has one entry per frame, like #positions. Else they have one per frame
+   * listed here (sorted): the tracers of a deforming mesh, only known where its mesh is cached. */
+  Vector<int> tracer_frames;
   /** The distance per frame of the hot end of the speed colours. */
   float speed_scale = 1.0f;
 };
@@ -271,9 +315,8 @@ struct Snapshot {
   /** Text of a running path edit at its point, empty for none. */
   std::string edit_label;
   float3 edit_label_position = float3(0.0f);
-  /** Cache state text and its world position, empty for none. */
+  /** Cache state text, empty for none. */
   std::string status;
-  float3 status_position = float3(0.0f);
 };
 
 /** The current snapshot, null while Motion View is off. Safe to call from drawing. */
@@ -305,6 +348,18 @@ void settings_changed(bContext *C, Scene &scene);
 /** Why meshes or paths of the current subjects of \a scene are missing, one line each, translated.
  * Empty when nothing is missing or Motion View does not run. */
 std::string notices_get(const Scene &scene);
+/**
+ * The cache state and the notices (#notices_get) as lines of the 3D view's text at the top left,
+ * below the view name and statistics, drawn over the paths. Called once, by a hook in
+ * `view3d_draw_region_info`, implemented in `view3d_gizmo_motion_path.cc`. Draws nothing in views
+ * of other scenes, with text or motion paths hidden, or with the Cache Status setting off.
+ */
+void draw_view_status(const bContext *C,
+                      const BLFStyle &font_style,
+                      const BLFDrawParams &params,
+                      int xoffset,
+                      int *yoffset,
+                      int line_height);
 /** Start Motion View again after loading a file or undo. Called once at startup. */
 void register_callbacks();
 
