@@ -460,6 +460,8 @@ class VIEW3D_PT_object_tab_motion_paths(ToolsystemPanel):
         entries = (
             OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
             OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
+            OperatorEntry("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE'),
+            MenuEntry("VIEW3D_MT_motion_path_handle_type", icon='HANDLE_AUTO'),
         )
 
         draw_entries(layout, context, entries)
@@ -2096,6 +2098,8 @@ class VIEW3D_PT_pose_tab_motion_paths(ToolsystemPanel):
             # BFA - Motion View: live motion paths and onion skins
             OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
             OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
+            OperatorEntry("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE'),
+            MenuEntry("VIEW3D_MT_motion_path_handle_type", icon='HANDLE_AUTO'),
             Separator,
             OperatorEntry("pose.paths_calculate", text="Calculate", icon='MOTIONPATHS_CALCULATE'),
             OperatorEntry("pose.paths_clear", text="Clear", icon='MOTIONPATHS_CLEAR'),

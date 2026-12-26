@@ -183910,3 +183910,328 @@ msgstr "Précalculer en anciennes trajectoires"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "Cache de mouvement : remplissage {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "Déplacé par une contrainte ou un pilote"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "Un parent a une échelle nulle"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "L’os n’est pas encore dans le cache de mouvement"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "Aucune image clé à modifier"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "Les données sont liées depuis un autre fichier"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "Pas encore possible en mode d’ajustement NLA"
+
+# BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "L’action est mélangée avec des bandes NLA"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "Un canal est verrouillé"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "Un canal est en sourdine"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "Une courbe est bakée ou changée par des modificateurs"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "Un canal de transformation est verrouillé"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "Un canal de transformation a un pilote"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "Apparenté à un os ou un sommet"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "L’os n’existe plus"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "Déplacé par l’IK. Modifiez plutôt le contrôle IK"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "Un segment avec lissage ne peut pas recevoir de clé sans changer de forme"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "Rien à modifier"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "Il y a déjà une clé à cette image"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "Aucune clé sélectionnée"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "Ce rig ne peut pas être mis en cache, ses points ne sont pas modifiables"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "Impossible avec l’étirement du temps"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "Les canaux ont des clés à des images différentes"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "Un segment constant n’a pas d’espacement"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "Avec une seule clé, il n’y a pas d’arc à suivre"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "L’espacement nécessite une clé avant et après"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "Le parent bouge : la trajectoire se décale légèrement"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "Déplacer la clé"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "Image {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "Glisser le long de la trajectoire"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr ", à {:.3f} m de la trajectoire"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "Déplacer la poignée"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "Modifier l’espacement"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "(limite)"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr ", {} clés"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr ", {} non modifiables"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "Les trajectoires se modifient en mode Objet et en mode Pose"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "Objet de la trajectoire"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "Os de la trajectoire, le cas échéant"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "Image du point de trajectoire"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "Déplacer la pose de la clé"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "Décaler dans le temps"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "Déplacer la clé dans le temps le long de la trajectoire"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "Poser la clé plus loin sur la trajectoire"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "Déplacer une poignée de tangente"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "Resserrer ou écarter les images"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "Relâchez pour confirmer, Échap ou clic droit pour annuler"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "Les clés sont écrites même sans insertion auto"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "Cliquez d’abord sur un point de trajectoire"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "Vue 3D : trajectoire"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "Ajouter la clé à la sélection ou l’en retirer"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "Ouvrir le menu du point de trajectoire"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "Sélectionner la clé d’un point de trajectoire, aussi dans les éditeurs d’animation"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "Sélectionner ou désélectionner les clés de toutes les trajectoires affichées"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "Sélectionner les points clés des trajectoires dans un rectangle, Maj ajoute, Ctrl retire"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "Glisser un point de trajectoire : déplacer la clé, avec Maj dans le temps, avec Ctrl le long de la trajectoire"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "Ce que le glissement modifie"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "Poignée gauche ou droite"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "Déplacement du point de trajectoire"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "Nombre d’images dont la clé se décale"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "Le long"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "Image de la trajectoire visée"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "Où va la poignée"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "Insérer une clé sur la trajectoire sans changer le mouvement"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "Supprimer toutes les clés de l’os ou de l’objet aux points sélectionnés"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "Définir le type de poignée des clés sélectionnées des trajectoires"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "Point de trajectoire"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "Clés de trajectoire"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "Modifier les trajectoires"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "Cliquer-glisser les points clés des trajectoires pour modifier l’animation"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "Poignées de tangente des points clés sélectionnés"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "Sélectionner une clé de trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "Sélectionner toutes les clés de trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "Sélection rectangulaire des clés de trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "Modifier la trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "Insérer une clé de trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "Supprimer les clés de trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "Définir le type de poignée de trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "Insérer une clé ici"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "Ne rien sélectionner"

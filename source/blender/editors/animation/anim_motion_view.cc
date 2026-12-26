@@ -81,6 +81,7 @@
 #include "BLI_fileops.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
+#include "BLI_math_matrix.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rect.hh"
 #include "BLI_set.hh"
@@ -131,11 +132,14 @@
 
 #include "ED_anim_api.hh"
 #include "ED_anim_motion_cache.hh"
+#include "ED_anim_motion_path.hh"
 #include "ED_anim_motion_view.hh"
 #include "ED_armature.hh"
 #include "ED_object.hh"
 #include "ED_screen.hh"
 #include "ED_view3d.hh"
+
+#include "anim_motion_path_intern.hh"
 
 namespace blender {
 namespace ed::motion_view {
@@ -144,8 +148,11 @@ namespace mc = motion_cache;
 
 namespace {
 
-/** Time the cache may spend filling frames in one timer step. */
+/** Time the cache may spend filling frames in one timer step, and while a path is dragged. */
 constexpr double FILL_BUDGET_MS = 4.0;
+constexpr double FILL_BUDGET_EDIT_MS = 8.0;
+/** Selected keys that get handles at most. */
+constexpr int MAX_HANDLES = 32;
 constexpr double TIMER_STEP = 1.0 / 60.0;
 
 struct KeyInfo {
@@ -153,6 +160,15 @@ struct KeyInfo {
   Vector<int> frames;
   /** A location curve of the owner really moves it. */
   bool moves_location = false;
+  /** Keys of the location and the rotation channels and of any channel: frame to selected. */
+  Map<int, bool> location, rotation, any;
+
+  /** The frame counts as selected: by the channels that move the point, else by any. */
+  bool selected(const int frame, const bool use_location) const
+  {
+    const Map<int, bool> &driving = use_location ? location : rotation;
+    return driving.lookup_default(frame, any.lookup_default(frame, false));
+  }
 };
 
 struct Subject {
@@ -171,7 +187,12 @@ struct SubjectState {
   /** Keys per owner: "" is the object, else a bone name. */
   Map<std::string, KeyInfo> keys;
   bool keys_valid = false;
+  /** #column_editable per owner, asked once per #keys: it walks all curves of the slot, and the
+   * paths are built with every step while the cache fills. */
+  Map<std::string, bool> editable;
   uint64_t revision_seen = 0;
+  uint64_t selection_seen = 0;
+  uint64_t locks_seen = 0;
   /* What the cache was last asked for. Asking again with the same values is not free: the cache
    * then forgets that its byte budget is full and tries to fill the refused meshes again. */
   Vector<int> wanted_meshes;
@@ -294,6 +315,13 @@ struct Counters {
   double tick_ms_max = 0.0;
 };
 
+/** A path drag holds the highlight and the onion skins at its point. */
+struct Hold {
+  bool active = false;
+  KeyRef ref;
+  std::string label;
+};
+
 struct Runtime {
   std::mutex mutex;
   /** Guarded by the mutex. */
@@ -324,6 +352,7 @@ struct Runtime {
   /** All paths of the subjects, also those that are not published (#Settings::paths off). */
   Vector<std::shared_ptr<const PathData>> paths;
   Hover hover;
+  Hold hold;
   std::map<GhostKey, Ghost> ghosts;
   /** The current frame of the last step. */
   int cfra = 0;
@@ -481,6 +510,7 @@ void collect_subjects(Main *bmain,
 void scan_keys(const Object &ob, SubjectState &state)
 {
   state.keys.clear();
+  state.editable.clear();
   state.keys_valid = true;
   AnimData *adt = BKE_animdata_from_id(&ob.id);
   if (!adt || !adt->action) {
@@ -492,6 +522,7 @@ void scan_keys(const Object &ob, SubjectState &state)
     }
     std::string owner;
     bool location = false;
+    bool is_location = false, is_rotation = false;
     int start = 0, end = 0;
     if (BLI_str_quoted_substr_range(fcu.rna_path_ptr, "pose.bones[", &start, &end)) {
       /* Quotes and backslashes of the name are escaped in the path. */
@@ -499,10 +530,13 @@ void scan_keys(const Object &ob, SubjectState &state)
       const size_t len = std::min(size_t(end - start), sizeof(name) - 1);
       owner.assign(name, BLI_str_unescape(name, fcu.rna_path_ptr + start, len));
       location = strstr(fcu.rna_path_ptr + end, "].location") != nullptr;
+      is_rotation = strstr(fcu.rna_path_ptr + end, "].rotation_") != nullptr;
     }
     else {
       location = STRPREFIX(fcu.rna_path_ptr, "location");
+      is_rotation = STRPREFIX(fcu.rna_path_ptr, "rotation_");
     }
+    is_location = location;
     if (location) {
       /* Only a curve that moves counts. Keying sets and imported files put constant location
        * keys on every bone, and those limbs must keep the path of their tip. */
@@ -521,7 +555,17 @@ void scan_keys(const Object &ob, SubjectState &state)
       /* In NLA tweak mode the keys are in the time of the strip. */
       const float frame = BKE_nla_tweakedit_remap(adt, fcu.bezt[i].vec[1][0], NLATIME_CONVERT_MAP);
       if (std::abs(frame - std::round(frame)) < 1e-3f) {
-        info.frames.append(int(std::round(frame)));
+        const int whole = int(std::round(frame));
+        info.frames.append(whole);
+        const BezTriple &bezt = fcu.bezt[i];
+        const bool selected = (bezt.f1 | bezt.f2 | bezt.f3) & SELECT;
+        info.any.lookup_or_add(whole, false) |= selected;
+        if (is_location) {
+          info.location.lookup_or_add(whole, false) |= selected;
+        }
+        if (is_rotation) {
+          info.rotation.lookup_or_add(whole, false) |= selected;
+        }
       }
     }
   });
@@ -569,6 +613,7 @@ bool path_is_static(const PathData &path)
 
 /** \a bone_index is -1 for the object origin. Null when the point does not move over the range. */
 std::shared_ptr<const PathData> build_path(const Subject &subject,
+                                           SubjectState &state,
                                            const int bone_index,
                                            const bool use_head,
                                            std::string label,
@@ -583,6 +628,7 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   path->subject_id = subject.handle.id;
   path->label = std::move(label);
   path->use_head = use_head;
+  path->bone = bone_index >= 0 ? path->label.substr(strlen(subject.ob->id.name + 2) + 1) : "";
   path->frame_start = start;
   const int n = end - start + 1;
   path->positions = Array<float3>(n, float3(0.0f));
@@ -619,11 +665,17 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
     for (const int frame : keys->frames) {
       if (frame >= start && frame <= end) {
         path->flags[frame - start] |= PATH_FRAME_KEY;
+        if (keys->selected(frame, bone_index < 0 || use_head)) {
+          path->flags[frame - start] |= PATH_FRAME_SELECTED;
+        }
       }
     }
   }
 
-  if (path_is_static(*path)) {
+  /* While a path of the object is dragged none of its paths may vanish. */
+  const bool held = runtime().hold.active && previous &&
+                    runtime().hold.ref.object == subject.ob->id.name + 2;
+  if (!held && path_is_static(*path)) {
     /* Held points keep a moving path here while it is refilled, so this does not blink. */
     return nullptr;
   }
@@ -680,7 +732,35 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
                                    even_speed ? 0.5f : values[i] / scale);
     }
   }
+
+  if (settings.path_edit) {
+    /* Editability does not change during a drag. */
+    path->editable = held ? previous->editable :
+                            state.editable.lookup_or_add_cb(path->bone, [&]() {
+                              std::string reason;
+                              return column_editable(*subject.ob, path->bone, reason);
+                            });
+  }
   return path;
+}
+
+/** The handles of the selected keys of the editable paths. */
+void build_handles(const Subject &subject,
+                   const Span<std::string> bone_names,
+                   std::shared_ptr<const PathData> &path)
+{
+  Vector<int> frames;
+  for (const int i : path->flags.index_range()) {
+    if (path->flags[i] & PATH_FRAME_SELECTED) {
+      frames.append(path->frame_start + i);
+    }
+  }
+  if (!path->editable || frames.is_empty() || frames.size() > MAX_HANDLES) {
+    return;
+  }
+  auto result = std::make_shared<PathData>(*path);
+  result->handles = column_handles(*subject.ob, path->bone, frames, subject.handle, bone_names);
+  path = std::move(result);
 }
 
 void build_paths(const Subject &subject,
@@ -690,6 +770,8 @@ void build_paths(const Subject &subject,
                  const Snapshot *previous,
                  Vector<std::shared_ptr<const PathData>> &r_paths)
 {
+  const Vector<std::string> cache_bones = subject.pose_mode ? mc::bone_names(subject.handle) :
+                                                              Vector<std::string>();
   auto find_previous = [&](const StringRef label, const bool use_head) -> const PathData * {
     /* Nothing is held for a subject that can't be cached, its points would never be replaced. */
     if (previous && mc::is_cacheable(subject.handle)) {
@@ -706,11 +788,15 @@ void build_paths(const Subject &subject,
   const std::string name = subject.ob->id.name + 2;
   auto add = [&](std::shared_ptr<const PathData> path) {
     if (path) {
+      if (runtime().settings.path_edit && runtime().settings.path_handles) {
+        build_handles(subject, cache_bones, path);
+      }
       r_paths.append(std::move(path));
     }
   };
   if (!subject.pose_mode) {
     add(build_path(subject,
+                   state,
                    -1,
                    false,
                    name,
@@ -720,7 +806,6 @@ void build_paths(const Subject &subject,
                    end));
     return;
   }
-  const Vector<std::string> cache_bones = mc::bone_names(subject.handle);
   for (const std::string &bone : subject.bones) {
     const int bone_index = int(cache_bones.first_index_of_try(bone));
     if (bone_index < 0) {
@@ -736,8 +821,15 @@ void build_paths(const Subject &subject,
       use_head = data_bone && !(data_bone->flag & BONE_CONNECTED);
     }
     const std::string label = name + ":" + bone;
-    add(build_path(
-        subject, bone_index, use_head, label, keys, find_previous(label, use_head), start, end));
+    add(build_path(subject,
+                   state,
+                   bone_index,
+                   use_head,
+                   label,
+                   keys,
+                   find_previous(label, use_head),
+                   start,
+                   end));
   }
 }
 
@@ -841,8 +933,25 @@ void hover_step(const Span<Subject> subjects)
     });
   };
 
-  if (h.picked && (!settings.hover_ghost || !settings.paths || !alive(h.pick.subject_id) ||
-                   (h.miss_since >= 0.0 && now - h.miss_since > settings.grace)))
+  /* A path drag: its point is the picked and the shown one, without a rest time. */
+  if (r.hold.active) {
+    for (const Subject &s : subjects) {
+      if (r.hold.ref.object == s.ob->id.name + 2) {
+        const std::string label = r.hold.ref.bone.empty() ?
+                                      r.hold.ref.object :
+                                      r.hold.ref.object + ":" + r.hold.ref.bone;
+        h.picked = true;
+        h.miss_since = -1.0;
+        h.pick = {true, s.handle.id, r.hold.ref.frame, label};
+        h.candidate = h.pick;
+        h.candidate_since = now - settings.dwell;
+      }
+    }
+  }
+
+  if (h.picked && !r.hold.active &&
+      (!settings.hover_ghost || !settings.paths || !alive(h.pick.subject_id) ||
+       (h.miss_since >= 0.0 && now - h.miss_since > settings.grace)))
   {
     h.picked = false;
   }
@@ -1048,8 +1157,10 @@ void step_ghosts()
       }
     }
     if (!key.hover) {
+      /* During a path drag every step drops the frames again: keep what is there. */
       const bool on = ghost.wanted && ghost.meshes &&
-                      (ghost.lost_since < 0.0 || now - ghost.lost_since < settings.keep_previous);
+                      (ghost.lost_since < 0.0 || r.hold.active ||
+                       now - ghost.lost_since < settings.keep_previous);
       fade_to(ghost, on, settings.onion_fade);
     }
   }
@@ -1305,7 +1416,8 @@ bool snapshots_equal(const Snapshot &a, const Snapshot &b)
   if (a.scene_uid != b.scene_uid || a.paths != b.paths || a.mask_uids != b.mask_uids ||
       a.hover_subject != b.hover_subject || a.hover_label != b.hover_label ||
       a.hover_frame != b.hover_frame || a.status != b.status ||
-      a.status_position != b.status_position || a.ghosts.size() != b.ghosts.size())
+      a.status_position != b.status_position || a.edit_label != b.edit_label ||
+      a.edit_label_position != b.edit_label_position || a.ghosts.size() != b.ghosts.size())
   {
     return false;
   }
@@ -1389,6 +1501,167 @@ void clear_ghosts()
 /** \name Pick
  * \{ */
 
+/** `ID::session_uid` of the objects the view shows. */
+Set<uint32_t> visible_uids(const bContext *C, const wmWindow *win, const View3D *v3d)
+{
+  Set<uint32_t> visible;
+  Scene *scene = WM_window_get_active_scene(win);
+  ViewLayer *view_layer = WM_window_get_active_view_layer(win);
+  if (Main *bmain = CTX_data_main(C)) {
+    BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+    for (Base &base : *BKE_view_layer_object_bases_get(view_layer)) {
+      if (BASE_VISIBLE(v3d, &base)) {
+        visible.add(base.object->id.session_uid);
+      }
+    }
+  }
+  return visible;
+}
+
+/** Points that the clipping region of the view (Alt+B) cuts away are not drawn, nor picked. */
+bool project_point(const ARegion *region, const float3 &co, float2 &r_screen)
+{
+  float screen[2];
+  if (ED_view3d_project_float_global(
+          region, co, screen, eV3DProjTest(V3D_PROJ_TEST_CLIP_NEAR | V3D_PROJ_TEST_CLIP_BB)) !=
+      V3D_PROJ_RET_OK)
+  {
+    return false;
+  }
+  r_screen = float2(screen[0], screen[1]);
+  return true;
+}
+
+/**
+ * The point nearest the mouse within reach, the one pick of hover and editing. A key wins over the
+ * frame dots around it unless the dot is clearly nearer, and of two points on one spot the one
+ * nearer to the current frame wins.
+ *
+ * \param radius: reach of a key, in pixels.
+ * \param edit: for a click: handles are targets and dots and handles have less reach, and paths
+ * that can't be edited have their keys only, behind every other target: a drag on one has to be
+ * refused with a reason and not move whatever the active tool would move.
+ */
+PickHit pick_in(const ARegion *region,
+                const Snapshot &snapshot,
+                const Set<uint32_t> &visible,
+                const float2 &mval,
+                const float radius,
+                const bool edit,
+                const int cfra)
+{
+  const Settings &settings = snapshot.settings;
+  PickHit key, dot, handle;
+  float key_score = FLT_MAX, dot_score = FLT_MAX, handle_score = FLT_MAX;
+  const float dot_radius = edit ? radius * PICK_DOT_RATIO : radius;
+  const float handle_radius = radius * PICK_HANDLE_RATIO;
+
+  for (const int pi : snapshot.paths.index_range()) {
+    const PathData &path = *snapshot.paths[pi];
+    if (!visible.contains(path.object_uid)) {
+      continue;
+    }
+    for (const int i : path.positions.index_range()) {
+      if (!(path.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD))) {
+        continue;
+      }
+      const bool is_key = settings.keys && (path.flags[i] & PATH_FRAME_KEY);
+      /* Hidden dots and keys are no targets. */
+      if (edit && !is_key && (!settings.dots || !path.editable)) {
+        continue;
+      }
+      float2 screen;
+      if (!project_point(region, path.positions[i], screen)) {
+        continue;
+      }
+      const float d = math::distance(screen, mval);
+      if (d >= (is_key ? radius : dot_radius)) {
+        continue;
+      }
+      const float score = d + 0.05f * float(std::abs(path.frame_start + i - cfra)) -
+                          (is_key ? 2.0f : 0.0f) + (edit && !path.editable ? radius : 0.0f);
+      if (is_key ? score < key_score : score < dot_score) {
+        (is_key ? key_score : dot_score) = score;
+        (is_key ? key : dot) = {is_key ? PickKind::Key : PickKind::Dot, pi, i, 0, d};
+      }
+    }
+    if (!edit) {
+      continue;
+    }
+    for (const PathHandle &h : path.handles) {
+      for (const int side : IndexRange(2)) {
+        float2 screen;
+        if (!h.has[side] || !project_point(region, h.pos[side], screen)) {
+          continue;
+        }
+        const float d = math::distance(screen, mval);
+        if (d < handle_radius && d - 1.0f < handle_score) {
+          handle_score = d - 1.0f;
+          handle = {PickKind::Handle, pi, h.frame - path.frame_start, side, d};
+        }
+      }
+    }
+  }
+
+  PickHit result = dot;
+  float score = dot_score;
+  if (key.kind != PickKind::None) {
+    const float margin = std::max(2.0f * UI_SCALE_FAC, 4.0f * U.pixelsize + 1.0f);
+    if (dot.kind == PickKind::None || key.distance <= dot.distance + margin) {
+      result = key;
+      score = key_score;
+    }
+  }
+  if (handle.kind != PickKind::None && handle_score < score) {
+    result = handle;
+  }
+  return result;
+}
+
+/** True when a bone of a posed armature is drawn within \a reach of the mouse. */
+bool bone_near(const ARegion *region,
+               const Snapshot &snapshot,
+               Main &bmain,
+               const float2 &mval,
+               const float reach)
+{
+  Set<uint32_t> done;
+  for (const std::shared_ptr<const PathData> &path : snapshot.paths) {
+    if (path->bone.empty() || !done.add(path->object_uid)) {
+      continue;
+    }
+    const Object *ob = id_cast<Object *>(
+        BKE_libblock_find_session_uid(&bmain, ID_OB, path->object_uid));
+    if (!ob || !ob->pose) {
+      continue;
+    }
+    for (const bPoseChannel &pchan : ob->pose->chanbase) {
+      /* A hidden bone can't be clicked. */
+      const Bone *bone = pchan.bone_get(*ob);
+      if (!bone || !animrig::bone_is_visible(id_cast<const bArmature *>(ob->data), bone)) {
+        continue;
+      }
+      float2 a, b;
+      if (!project_point(
+              region, math::transform_point(ob->object_to_world(), float3(pchan.pose_head)), a) ||
+          !project_point(
+              region, math::transform_point(ob->object_to_world(), float3(pchan.pose_tail)), b))
+      {
+        continue;
+      }
+      const float2 segment = b - a;
+      const float length_sq = math::dot(segment, segment);
+      const float u = length_sq > 0.0f ?
+                          std::clamp(math::dot(mval - a, segment) / length_sq, 0.0f, 1.0f) :
+                          0.0f;
+      if (math::distance(a + u * segment, mval) < reach) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 /** Record the path point under the mouse in \a region of window \a win. Runs on mouse moves and
  * changes nothing on screen by itself: the next timer step does. */
 void pick_update(
@@ -1413,49 +1686,16 @@ void pick_update(
   }
 
   /* Paths of objects this view hides (local view, collections) are not drawn, nor picked. */
-  Set<uint32_t> visible;
-  Scene *scene = WM_window_get_active_scene(win);
-  ViewLayer *view_layer = WM_window_get_active_view_layer(win);
-  if (Main *bmain = CTX_data_main(C)) {
-    BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
-    for (Base &base : *BKE_view_layer_object_bases_get(view_layer)) {
-      if (BASE_VISIBLE(v3d, &base)) {
-        visible.add(base.object->id.session_uid);
-      }
-    }
-  }
-
-  /* Points that the clipping region of the view (Alt+B) cuts away are not drawn, nor picked. */
-  const eV3DProjTest project_flag = eV3DProjTest(V3D_PROJ_TEST_CLIP_NEAR | V3D_PROJ_TEST_CLIP_BB);
+  const Set<uint32_t> visible = visible_uids(C, win, v3d);
   float radius = settings.pick_radius * UI_SCALE_FAC;
   if (h.mouse_speed > settings.pick_fast_speed) {
     radius *= settings.pick_fast_factor;
   }
-  float best = radius;
-  int best_path = -1, best_point = -1;
-  for (const int pi : plan->paths.index_range()) {
-    const PathData &pd = *plan->paths[pi];
-    if (!visible.contains(pd.object_uid)) {
-      continue;
-    }
-    for (const int i : pd.positions.index_range()) {
-      if (!(pd.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD))) {
-        continue;
-      }
-      float co[2];
-      if (ED_view3d_project_float_global(region, pd.positions[i], co, project_flag) !=
-          V3D_PROJ_RET_OK)
-      {
-        continue;
-      }
-      const float d = math::distance(float2(co[0], co[1]), mval);
-      if (d < best) {
-        best = d;
-        best_path = pi;
-        best_point = i;
-      }
-    }
-  }
+  const Scene *active_scene = WM_window_get_active_scene(win);
+  const PickHit hit = pick_in(
+      region, *plan, visible, mval, radius, false, active_scene ? active_scene->r.cfra : 0);
+  int best_path = hit.path, best_point = hit.point;
+  const eV3DProjTest project_flag = eV3DProjTest(V3D_PROJ_TEST_CLIP_NEAR | V3D_PROJ_TEST_CLIP_BB);
   /* Preserve an existing point hover while crossing either adjacent visible segment.
    * This is retention only: clicking or entering from off path still needs a point hit. */
   if (best_path < 0 && h.picked) {
@@ -1675,12 +1915,30 @@ void tick(bContext *C)
   follow_subjects(subjects);
   free_unused(subjects);
 
-  uint64_t signature = hash_mix(scene->id.session_uid, uint64_t(uint32_t(start)));
-  signature = hash_mix(signature, uint64_t(uint32_t(end)));
+  /* The paths also reach keys outside the scene range, so that the first and last key can be
+   * grabbed. Onion skins keep to the range, and so does a preview range: that one is chosen. */
+  int path_start = start, path_end = end;
+  if (r.settings.path_edit && r.settings.path_range == PATH_RANGE_SCENE &&
+      !(scene->r.flag & SCER_PRV_RANGE))
+  {
+    for (const SubjectState &state : r.subjects.values()) {
+      for (const auto &item : state.keys.items()) {
+        if (!item.value.frames.is_empty()) {
+          path_start = std::min(path_start,
+                                std::max(item.value.frames.first(), start - choice::SLIP_REACH));
+          path_end = std::max(path_end,
+                              std::min(item.value.frames.last(), end + choice::SLIP_REACH));
+        }
+      }
+    }
+  }
+
+  uint64_t signature = hash_mix(scene->id.session_uid, uint64_t(uint32_t(path_start)));
+  signature = hash_mix(signature, uint64_t(uint32_t(path_end)));
   Vector<int> dead;
   for (const int i : subjects.index_range()) {
     Subject &s = subjects[i];
-    mc::set_range(s.handle, start, end);
+    mc::set_range(s.handle, path_start, path_end);
     /* Sync every step, before #advance_all does it internally: only this report tells that the
      * keys changed. */
     const mc::SyncReport report = mc::sync(s.handle);
@@ -1690,6 +1948,16 @@ void tick(bContext *C)
     }
     if (report.animation_changed || report.all_frames) {
       r.subjects.lookup_or_add_default(s.handle.id).keys_valid = false;
+      r.dirty = true;
+    }
+    /* Selecting keys and locking channels changes no key and tags nothing the cache sees. */
+    SubjectState &state = r.subjects.lookup_or_add_default(s.handle.id);
+    const uint64_t selection = slot_selection_hash(*s.ob);
+    const uint64_t locks = r.settings.path_edit ? object_lock_hash(*s.ob) : 0;
+    if (selection != state.selection_seen || locks != state.locks_seen) {
+      state.selection_seen = selection;
+      state.locks_seen = locks;
+      state.keys_valid = false;
       r.dirty = true;
     }
     signature = hash_mix(signature, s.handle.id);
@@ -1705,7 +1973,7 @@ void tick(bContext *C)
 
   /* A modal operator or a menu keeps the mouse moves for itself: the mouse is not on the point any
    * more, or it does something else there. The same when its window is gone. */
-  if (r.hover.picked && wm) {
+  if (r.hover.picked && !r.hold.active && wm) {
     bool moved_away = true;
     for (const wmWindow &win : wm->windows) {
       if (win.winid == r.hover.winid) {
@@ -1724,7 +1992,7 @@ void tick(bContext *C)
   r.cfra = scene->r.cfra;
   update_ghosts(subjects, scene->r.cfra, start, end);
 
-  mc::advance_all(FILL_BUDGET_MS);
+  mc::advance_all(r.hold.active ? FILL_BUDGET_EDIT_MS : FILL_BUDGET_MS);
   step_ghosts();
   /* After the fill: what is left out is only known once the private graph is built. */
   if (std::string notices = notices_text(subjects); notices != r.notices) {
@@ -1758,7 +2026,7 @@ void tick(bContext *C)
       if (!state.keys_valid) {
         scan_keys(*s.ob, state);
       }
-      build_paths(s, state, start, end, &held, r.paths);
+      build_paths(s, state, path_start, path_end, &held, r.paths);
     }
   }
   if (r.settings.paths) {
@@ -1770,12 +2038,23 @@ void tick(bContext *C)
     snapshot->hover_label = r.hover.pick.label;
     snapshot->hover_frame = r.hover.pick.frame;
   }
+  if (r.hold.active && !r.hold.label.empty()) {
+    for (const std::shared_ptr<const PathData> &path : r.paths) {
+      const int i = r.hold.ref.frame - path->frame_start;
+      if (path->bone == r.hold.ref.bone && i >= 0 && i < path->positions.size() &&
+          StringRef(path->label).startswith(r.hold.ref.object))
+      {
+        snapshot->edit_label = r.hold.label;
+        snapshot->edit_label_position = path->positions[i];
+      }
+    }
+  }
   if (!snapshot->ghosts.is_empty()) {
     snapshot->mask_uids = mask_uids_of(subjects);
   }
   if (r.settings.status_text && !subjects.is_empty()) {
     /* What the cache holds only changes with its revision. */
-    snapshot->status = (changed || !previous) ? status_text(subjects, start, end) :
+    snapshot->status = (changed || !previous) ? status_text(subjects, path_start, path_end) :
                                                 previous->status;
     for (const Subject &s : subjects) {
       if (s.active) {
@@ -2294,10 +2573,30 @@ std::string json_state(Main &bmain)
                  col.z);
         s += buf;
       }
+      s += "],\"editable\":";
+      s += path.editable ? "true" : "false";
+      s += ",\"handles\":[";
+      for (const int i : path.handles.index_range()) {
+        const PathHandle &h = path.handles[i];
+        SNPRINTF(buf,
+                 "%s[%d,%d,%.6f,%.6f,%.6f,%d,%.6f,%.6f,%.6f]",
+                 i ? "," : "",
+                 h.frame,
+                 int(h.has[0]),
+                 h.pos[0].x,
+                 h.pos[0].y,
+                 h.pos[0].z,
+                 int(h.has[1]),
+                 h.pos[1].x,
+                 h.pos[1].y,
+                 h.pos[1].z);
+        s += buf;
+      }
       s += "]}";
     }
   }
   s += "]";
+  s += ",\"edit_label\":\"" + (snapshot ? snapshot->edit_label : std::string()) + "\"";
   const Hover &h = r.hover;
   SNPRINTF(buf,
            ",\"time\":%.4f,\"picks\":%lld,\"picked\":%s,\"pick_frame\":%d,\"missing\":%s,"
@@ -2420,6 +2719,94 @@ wmOperatorStatus set_exec(bContext *C, wmOperator *op)
 /** \} */
 
 }  // namespace
+
+Set<uint32_t> view_visible_objects(const bContext *C)
+{
+  const wmWindow *win = CTX_wm_window(C);
+  const View3D *v3d = CTX_wm_view3d(C);
+  return win && v3d ? visible_uids(C, win, v3d) : Set<uint32_t>();
+}
+
+PickHit pick_path_point(bContext *C, ARegion *region, const Snapshot &snapshot, const float2 &mval)
+{
+  const wmWindow *win = CTX_wm_window(C);
+  const View3D *v3d = CTX_wm_view3d(C);
+  const Scene *scene = CTX_data_scene(C);
+  if (!win || !v3d || !region || !scene || snapshot.scene_uid != scene->id.session_uid) {
+    return {};
+  }
+  const Settings &settings = snapshot.settings;
+  const float gizmo = 0.75f + 0.25f * float(U.gizmo_size) / 75.0f;
+  /* Never less than what is drawn and a little more. */
+  const float radius = std::max(settings.pick_radius * UI_SCALE_FAC * gizmo,
+                                4.0f * U.pixelsize + 3.0f);
+  const Set<uint32_t> visible = visible_uids(C, win, v3d);
+  PickHit hit = pick_in(region, snapshot, visible, mval, radius, true, scene->r.cfra);
+  /* A frame dot gives way to a bone beside it, a click there is for the bone. */
+  if (hit.kind == PickKind::Dot && hit.distance > 2.0f * U.pixelsize + 2.0f &&
+      bone_near(region, snapshot, *CTX_data_main(C), mval, PICK_BONE_WINS * UI_SCALE_FAC))
+  {
+    return {};
+  }
+  return hit;
+}
+
+bool pick_to_ref(const Snapshot &snapshot, const PickHit &hit, KeyRef &r_ref)
+{
+  if (hit.kind == PickKind::None) {
+    return false;
+  }
+  const PathData &path = *snapshot.paths[hit.path];
+  r_ref.bone = path.bone;
+  r_ref.object = path.bone.empty() ?
+                     path.label :
+                     path.label.substr(0, path.label.size() - path.bone.size() - 1);
+  r_ref.frame = path.frame_start + hit.point;
+  return true;
+}
+
+void edit_hold_set(const KeyRef &ref, const std::string &label)
+{
+  Runtime &r = runtime();
+  r.hold = {true, ref, label};
+  r.dirty = true;
+}
+
+void edit_hold_clear()
+{
+  Runtime &r = runtime();
+  r.hold = {};
+  /* The mouse left the point long ago as far as the hover knows. */
+  r.hover.picked = false;
+  r.dirty = true;
+}
+
+void refresh_now(bContext *C)
+{
+  if (runtime().running) {
+    tick(C);
+  }
+}
+
+bool path_edit_available(const bContext *C)
+{
+  const Runtime &r = runtime();
+  const Object *ob = CTX_data_active_object(C);
+  const Scene *scene = CTX_data_scene(C);
+  if (!scene || scene->id.session_uid != r.scene_uid) {
+    return false;
+  }
+  const bool pose = ob && ob->mode == OB_MODE_POSE;
+  if (!r.running || (ob && !pose && ob->mode != OB_MODE_OBJECT)) {
+    return false;
+  }
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  /* Paths that can't be edited count too, the refusal is part of the editing. */
+  return snapshot && snapshot->settings.paths && snapshot->settings.path_edit &&
+         std::any_of(snapshot->paths.begin(), snapshot->paths.end(), [&](const auto &path) {
+           return path->bone.empty() != pose;
+         });
+}
 
 std::shared_ptr<const Snapshot> snapshot_get()
 {

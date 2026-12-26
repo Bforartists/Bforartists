@@ -185376,3 +185376,328 @@ msgstr "Запечь в старые траектории"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "Кэш движения: заполнение {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "Перемещается ограничителем или драйвером"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "У родителя нулевой масштаб"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "Кость ещё не в кэше движения"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "Нет ключей для редактирования"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "Данные связаны из другого файла"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "Пока невозможно в режиме подстройки NLA"
+
+# BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "Действие смешано с полосами NLA"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "Канал заблокирован"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "Канал отключён"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "Кривая запечена или изменена модификаторами"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "Канал трансформации заблокирован"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "У канала трансформации есть драйвер"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "Привязано к кости или вершине"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "Кости больше нет"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "Перемещается IK. Редактируйте контроллер IK"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "В отрезок со смягчением нельзя добавить ключ без изменения формы"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "Нечего редактировать"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "В этом кадре уже есть ключ"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "Ключ не выбран"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "Этот риг нельзя кэшировать, его точки не редактируются"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "Невозможно при растяжении времени"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "Ключи каналов стоят в разных кадрах"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "У постоянного отрезка нет интервалов"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "С одним ключом нет дуги, по которой двигаться"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "Для интервалов нужны ключи до и после"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "Родитель движется: путь немного смещается"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "Перемещение ключа"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "Кадр {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "Скольжение вдоль пути"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr ", отклонение от пути {:.3f} м"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "Перемещение рукоятки"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "Изменение интервалов"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "(предел)"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr ", ключей: {}"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr ", нельзя изменить: {}"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "Пути редактируются в режимах объекта и позы"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "Объект пути"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "Кость пути, если есть"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "Кадр точки пути"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "Переместить позу ключа"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "Сдвиг по времени"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "Переместить ключ во времени вдоль пути"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "Задать позу ключа дальше по пути"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "Переместить касательную рукоятку"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "Сгустить или разредить кадры"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "Отпустите для подтверждения, Esc или правая кнопка — отмена"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "Ключи записываются и при выключенном автоключе"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "Сначала щёлкните по точке пути"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "3D-вид: путь движения"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "Добавить ключ к выделению или убрать"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "Открыть меню точки пути"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "Выделить ключ точки пути, также в редакторах анимации"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "Выделить или снять выделение ключей всех показанных путей"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "Выделить рамкой ключевые точки путей, Shift добавляет, Ctrl убирает"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "Тяните точку пути: перемещает ключ, с Shift во времени, с Ctrl вдоль пути"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "Что меняет перетаскивание"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "Левая или правая рукоятка"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "Смещение точки пути"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "На сколько кадров смещается ключ"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "Вдоль"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "Целевой кадр пути"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "Куда ставится рукоятка"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "Вставить ключ на пути, не меняя движения"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "Удалить все ключи кости или объекта в выбранных точках пути"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "Задать тип рукояток выбранных ключей путей"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "Точка пути"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "Ключи пути движения"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "Редактировать пути"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "Щёлкайте и тяните ключевые точки путей, чтобы менять анимацию"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "Касательные рукоятки выбранных ключевых точек"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "Выделить ключ пути"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "Выделить все ключи путей"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "Выделение ключей путей рамкой"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "Редактировать путь движения"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "Вставить ключ пути"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "Удалить ключи пути"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "Задать тип рукоятки пути"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "Вставить ключ здесь"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "Снять выделение"

@@ -49,6 +49,7 @@
 #include "WM_types.hh"
 
 #include "ED_anim_api.hh"
+#include "ED_anim_motion_path.hh" /* BFA - Motion View: path editing operators. */
 #include "ED_anim_motion_view.hh" /* BFA - Motion View: registers its operators. */
 #include "ED_anim_transformable.hh"
 #include "ED_keyframes_keylist.hh"
@@ -1886,6 +1887,14 @@ void ED_operatortypes_anim()
 #ifdef WITH_BFA_MOTION_VIEW_TESTS
   WM_operatortype_append(ANIM_OT_bfa_motion_view_set);
 #endif
+  /* BFA - Motion View: path editing. */
+  WM_operatortype_append(ANIM_OT_motion_path_select);
+  WM_operatortype_append(ANIM_OT_motion_path_select_all);
+  WM_operatortype_append(ANIM_OT_motion_path_select_box);
+  WM_operatortype_append(ANIM_OT_motion_path_edit);
+  WM_operatortype_append(ANIM_OT_motion_path_key_insert);
+  WM_operatortype_append(ANIM_OT_motion_path_key_delete);
+  WM_operatortype_append(ANIM_OT_motion_path_handle_type);
   ed::motion_view::register_callbacks();
 
 #ifndef NDEBUG

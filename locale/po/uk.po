@@ -105030,3 +105030,328 @@ msgstr "Запекти в застарілі траєкторії"
 # BFA - machine translated, please review
 msgid "Motion cache: filling {}/{}"
 msgstr "Кеш руху: заповнення {}/{}"
+
+# BFA - machine translated, please review
+msgid "Moved by a constraint or driver"
+msgstr "Переміщується обмеженням або драйвером"
+
+# BFA - machine translated, please review
+msgid "A parent has a scale of zero"
+msgstr "У батьківського елемента нульовий масштаб"
+
+# BFA - machine translated, please review
+msgid "The bone is not in the motion cache yet"
+msgstr "Кістка ще не в кеші руху"
+
+# BFA - machine translated, please review
+msgid "There are no keys to edit"
+msgstr "Немає ключів для редагування"
+
+# BFA - machine translated, please review
+msgid "The data is linked from another file"
+msgstr "Дані пов’язано з іншого файлу"
+
+# BFA - machine translated, please review
+msgid "Not possible in NLA tweak mode yet"
+msgstr "Поки неможливо в режимі підлаштування NLA"
+
+# BFA - machine translated, please review
+msgid "The Action is mixed with NLA strips"
+msgstr "Дію змішано зі смугами NLA"
+
+# BFA - machine translated, please review
+msgid "A channel is locked"
+msgstr "Канал заблоковано"
+
+# BFA - machine translated, please review
+msgid "A channel is muted"
+msgstr "Канал вимкнено"
+
+# BFA - machine translated, please review
+msgid "A curve is baked or changed by modifiers"
+msgstr "Криву запечено або змінено модифікаторами"
+
+# BFA - machine translated, please review
+msgid "A transform channel is locked"
+msgstr "Канал трансформації заблоковано"
+
+# BFA - machine translated, please review
+msgid "A transform channel has a driver"
+msgstr "Канал трансформації має драйвер"
+
+# BFA - machine translated, please review
+msgid "Parented to a bone or vertex"
+msgstr "Прив’язано до кістки або вершини"
+
+# BFA - machine translated, please review
+msgid "The bone is gone"
+msgstr "Кістки більше немає"
+
+# BFA - machine translated, please review
+msgid "Moved by IK. Edit the IK control instead"
+msgstr "Переміщується через IK. Редагуйте натомість контролер IK"
+
+# BFA - machine translated, please review
+msgid "A segment with easing can't take a key without changing its shape"
+msgstr "У відрізок зі згладжуванням не можна додати ключ без зміни форми"
+
+# BFA - machine translated, please review
+msgid "Nothing to edit"
+msgstr "Нічого редагувати"
+
+# BFA - machine translated, please review
+msgid "There is a key at this frame already"
+msgstr "У цьому кадрі вже є ключ"
+
+# BFA - machine translated, please review
+msgid "No key is selected"
+msgstr "Жодного ключа не вибрано"
+
+# BFA - machine translated, please review
+msgid "This rig can't be cached, its points can't be edited"
+msgstr "Цей риг не можна кешувати, його точки не редагуються"
+
+# BFA - machine translated, please review
+msgid "Not possible with time stretching"
+msgstr "Неможливо з розтягуванням часу"
+
+# BFA - machine translated, please review
+msgid "The channels are keyed on different frames"
+msgstr "Канали мають ключі в різних кадрах"
+
+# BFA - machine translated, please review
+msgid "A constant segment has no spacing"
+msgstr "Сталий відрізок не має інтервалів"
+
+# BFA - machine translated, please review
+msgid "There is no arc to follow with a single key"
+msgstr "З одним ключем немає дуги для руху"
+
+# BFA - machine translated, please review
+msgid "Spacing needs a key before and after"
+msgstr "Для інтервалів потрібні ключі до і після"
+
+# BFA - machine translated, please review
+msgid "Parent moves: the path shifts slightly"
+msgstr "Батьківський елемент рухається: шлях трохи зміщується"
+
+# BFA - machine translated, please review
+msgid "Move key"
+msgstr "Переміщення ключа"
+
+# BFA - machine translated, please review
+msgid "Frame {}"
+msgstr "Кадр {}"
+
+# BFA - machine translated, please review
+msgid "Slide along the path"
+msgstr "Ковзання вздовж шляху"
+
+# BFA - machine translated, please review
+msgid ", off the path by {:.3f} m"
+msgstr ", відхилення від шляху {:.3f} м"
+
+# BFA - machine translated, please review
+msgid "Move handle"
+msgstr "Переміщення держака"
+
+# BFA - machine translated, please review
+msgid "Change spacing"
+msgstr "Зміна інтервалів"
+
+# BFA - machine translated, please review
+msgid "(limit)"
+msgstr "(межа)"
+
+# BFA - machine translated, please review
+msgid ", {} keys"
+msgstr ", ключів: {}"
+
+# BFA - machine translated, please review
+msgid ", {} can't be edited"
+msgstr ", не можна редагувати: {}"
+
+# BFA - machine translated, please review
+msgid "Paths can be edited in Object Mode and Pose Mode"
+msgstr "Шляхи редагуються в режимах об’єкта та пози"
+
+# BFA - machine translated, please review
+msgid "Object of the path"
+msgstr "Об’єкт шляху"
+
+# BFA - machine translated, please review
+msgid "Bone of the path, if any"
+msgstr "Кістка шляху, якщо є"
+
+# BFA - machine translated, please review
+msgid "Frame of the path point"
+msgstr "Кадр точки шляху"
+
+# BFA - machine translated, please review
+msgid "Move the pose of the key"
+msgstr "Перемістити позу ключа"
+
+# BFA - machine translated, please review
+msgid "Slip Time"
+msgstr "Зсув у часі"
+
+# BFA - machine translated, please review
+msgid "Move the key in time along the path"
+msgstr "Перемістити ключ у часі вздовж шляху"
+
+# BFA - machine translated, please review
+msgid "Pose the key further along the path"
+msgstr "Задати позу ключа далі вздовж шляху"
+
+# BFA - machine translated, please review
+msgid "Move a tangent handle"
+msgstr "Перемістити дотичний держак"
+
+# BFA - machine translated, please review
+msgid "Bunch or spread the frames"
+msgstr "Згустити або розрідити кадри"
+
+# BFA - machine translated, please review
+msgid "Release to confirm, Esc or right mouse to cancel"
+msgstr "Відпустіть, щоб підтвердити; Esc або права кнопка — скасувати"
+
+# BFA - machine translated, please review
+msgid "Keys are written also with Auto Key off"
+msgstr "Ключі записуються й з вимкненим автоключем"
+
+# BFA - machine translated, please review
+msgid "Click a path point first"
+msgstr "Спочатку клацніть точку шляху"
+
+# BFA - machine translated, please review
+msgid "3D View Motion Path"
+msgstr "3D-вигляд: шлях руху"
+
+# BFA - machine translated, please review
+msgid "Add the key to the selection or remove it"
+msgstr "Додати ключ до вибраного або прибрати"
+
+# BFA - machine translated, please review
+msgid "Open the menu of the path point"
+msgstr "Відкрити меню точки шляху"
+
+# BFA - machine translated, please review
+msgid "Select the key of a motion path point, also in the animation editors"
+msgstr "Вибрати ключ точки шляху, також у редакторах анімації"
+
+# BFA - machine translated, please review
+msgid "Select or deselect the keys of all shown motion paths"
+msgstr "Вибрати або зняти вибір ключів усіх показаних шляхів"
+
+# BFA - machine translated, please review
+msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl takes away"
+msgstr "Вибрати рамкою ключові точки шляхів, Shift додає, Ctrl прибирає"
+
+# BFA - machine translated, please review
+msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
+msgstr "Тягніть точку шляху: переміщує ключ, із Shift у часі, із Ctrl вздовж шляху"
+
+# BFA - machine translated, please review
+msgid "What the drag changes"
+msgstr "Що змінює перетягування"
+
+# BFA - machine translated, please review
+msgid "Left or right handle"
+msgstr "Лівий або правий держак"
+
+# BFA - machine translated, please review
+msgid "Movement of the path point"
+msgstr "Зміщення точки шляху"
+
+# BFA - machine translated, please review
+msgid "Frames the key moves in time"
+msgstr "На скільки кадрів зміщується ключ"
+
+# BFA - machine translated, please review
+msgid "Along"
+msgstr "Уздовж"
+
+# BFA - machine translated, please review
+msgid "Frame of the path that is aimed at"
+msgstr "Цільовий кадр шляху"
+
+# BFA - machine translated, please review
+msgid "Where the handle goes"
+msgstr "Куди ставиться держак"
+
+# BFA - machine translated, please review
+msgid "Insert a key on the motion path without changing the motion"
+msgstr "Вставити ключ на шляху, не змінюючи руху"
+
+# BFA - machine translated, please review
+msgid "Delete all keys of the bone or object at the selected path points"
+msgstr "Видалити всі ключі кістки або об’єкта у вибраних точках шляху"
+
+# BFA - machine translated, please review
+msgid "Set the handle type of the selected keys of the motion paths"
+msgstr "Задати тип держаків вибраних ключів шляхів"
+
+# BFA - machine translated, please review
+msgid "Path Point"
+msgstr "Точка шляху"
+
+# BFA - machine translated, please review
+msgid "Motion Path Keys"
+msgstr "Ключі шляху руху"
+
+# BFA - machine translated, please review
+msgid "Edit Paths"
+msgstr "Редагувати шляхи"
+
+# BFA - machine translated, please review
+msgid "Click and drag the keyframe points of the paths to change the animation"
+msgstr "Клацайте й тягніть ключові точки шляхів, щоб змінювати анімацію"
+
+# BFA - machine translated, please review
+msgid "Tangent handles of the selected keyframe points"
+msgstr "Дотичні держаки вибраних ключових точок"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Path Key"
+msgstr "Вибрати ключ шляху"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select All Path Keys"
+msgstr "Вибрати всі ключі шляхів"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Box Select Path Keys"
+msgstr "Вибір ключів шляхів рамкою"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Motion Path"
+msgstr "Редагувати шлях руху"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Path Key"
+msgstr "Вставити ключ шляху"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Path Keys"
+msgstr "Видалити ключі шляху"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Path Handle Type"
+msgstr "Задати тип держака шляху"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Insert Key Here"
+msgstr "Вставити ключ тут"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select None"
+msgstr "Зняти вибір"

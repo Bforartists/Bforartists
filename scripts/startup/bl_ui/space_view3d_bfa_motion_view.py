@@ -2,11 +2,11 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-# BFA - Motion View (live motion paths and onion skins): the header drop-down, the sidebar panels and
+# BFA - Motion View (live motion paths, path editing and onion skins): the header drop-down, the sidebar panels and
 # the menu entries. BFA-only, kept apart so upstream files only gain a call. The settings are
 # `Scene.bfa_motion_view`, saved in the file.
 
-from bpy.types import Panel
+from bpy.types import Menu, Panel
 
 from bl_ui.properties_animviz import MotionPathButtonsPanel
 
@@ -39,6 +39,50 @@ def draw_header_button(row, context):
 def draw_menu_entries(layout):
     layout.operator("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON')
     layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
+    layout.menu("VIEW3D_MT_motion_path_keys")
+
+
+# Right click on a path point. The path operators open it by this name.
+class VIEW3D_MT_motion_path_point(Menu):
+    bl_label = "Path Point"
+
+    def draw(self, _context):
+        layout = self.layout
+        layout.operator_context = 'INVOKE_REGION_WIN'
+        layout.operator_menu_enum("anim.motion_path_handle_type", "type", text="Handle Type")
+        layout.separator()
+        layout.operator("anim.motion_path_key_insert", text="Insert Key Here", icon='KEYFRAMES_INSERT')
+        layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
+        layout.separator()
+        _draw_path_select(layout)
+
+
+class VIEW3D_MT_motion_path_keys(Menu):
+    bl_label = "Motion Path Keys"
+
+    def draw(self, _context):
+        layout = self.layout
+        layout.operator_context = 'INVOKE_REGION_WIN'
+        _draw_path_select(layout)
+        layout.separator()
+        layout.operator_menu_enum("anim.motion_path_handle_type", "type", text="Handle Type")
+        layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
+
+
+# For the Tool Shelf, which has no enum entries.
+class VIEW3D_MT_motion_path_handle_type(Menu):
+    """Set the handle type of the selected keys of the motion paths"""
+
+    bl_label = "Handle Type"
+
+    def draw(self, _context):
+        self.layout.operator_enum("anim.motion_path_handle_type", "type")
+
+
+def _draw_path_select(layout):
+    layout.operator("anim.motion_path_select_box", icon='BORDER_RECT')
+    layout.operator("anim.motion_path_select_all", text="Select All", icon='SELECT_ALL').action = 'SELECT'
+    layout.operator("anim.motion_path_select_all", text="Select None", icon='SELECT_NONE').action = 'DESELECT'
 
 
 def _switch(col, data, prop, value=None):
@@ -88,6 +132,9 @@ def draw_paths_settings(col, settings, full):
         sub.prop(settings, "dots")
         sub.prop(settings, "ticks")
     sub.prop(settings, "keyframes")
+    _switch(sub, settings, "path_edit")
+    if settings.path_edit:
+        _children(sub).prop(settings, "path_handles")
 
 
 def draw_onion_settings(col, settings, full):
@@ -217,6 +264,9 @@ class VIEW3D_PT_bfa_motion_view_legacy(SidebarPanel, MotionPathButtonsPanel, Pan
 
 
 classes = (
+    VIEW3D_MT_motion_path_point,
+    VIEW3D_MT_motion_path_keys,
+    VIEW3D_MT_motion_path_handle_type,
     VIEW3D_PT_bfa_motion_view_popover,
     VIEW3D_PT_bfa_motion_view,
     VIEW3D_PT_bfa_motion_view_performance,

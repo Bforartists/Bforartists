@@ -352,6 +352,9 @@ static constexpr int FLAG_HAVE = 1;
 static constexpr int FLAG_KEY = 2;
 static constexpr int FLAG_CURRENT = 4;
 static constexpr int FLAG_HOVER = 8;
+static constexpr int FLAG_SELECTED = 16;
+/* The key can be edited: it shows whether it is selected. */
+static constexpr int FLAG_EDITABLE = 32;
 
 struct VertIn {
   [[attribute(0)]] float3 pos;
@@ -364,6 +367,7 @@ struct Points {
   [[push_constant]] float4 sizes;
   /* Theme colours (linear). */
   [[push_constant]] float4 key_color;
+  [[push_constant]] float4 selected_color;
   [[push_constant]] float4 current_color;
   [[push_constant]] float4 hover_color;
   [[push_constant]] float path_alpha;
@@ -398,7 +402,9 @@ void vert_main([[resource_table]] const Points &srt,
   const bool shown = srt.show_dots || key || current || hover;
   if (key) {
     size = srt.sizes.y;
-    color = srt.key_color;
+    /* A path that is only shown keeps the bright points. */
+    const bool plain = (flag & FLAG_EDITABLE) != 0 && (flag & FLAG_SELECTED) == 0;
+    color = plain ? srt.key_color : srt.selected_color;
   }
   if (current) {
     size = srt.sizes.z;

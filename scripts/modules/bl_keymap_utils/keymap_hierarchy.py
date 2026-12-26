@@ -132,6 +132,8 @@ _km_hierarchy = [
         ('View3D VR Location Scouting Capture Review Modal', 'EMPTY', 'WINDOW', []),
 
         # toolbar and properties
+        # BFA - Motion View: the items of the path gizmo.
+        ('3D View Motion Path', 'VIEW_3D', 'WINDOW', []),
         ('3D View Generic', 'VIEW_3D', 'WINDOW', [
             _km_expand_from_toolsystem('VIEW_3D', None),
         ]),
