@@ -7973,7 +7973,18 @@ static void rna_def_space_graph(BlenderRNA *brna)
 
   rna_def_space_generic_show_region_toggles(srna,
                                             (1 << RGN_TYPE_FOOTER) | (1 << RGN_TYPE_UI) |
-                                                (1 << RGN_TYPE_HUD) | (1 << RGN_TYPE_CHANNELS));
+                                                (1 << RGN_TYPE_HUD) | (1 << RGN_TYPE_CHANNELS) |
+                                                /* BFA - Tool Shelf toggle */
+                                                (1 << RGN_TYPE_TOOLS));
+
+
+  /*bfa - the toolshelf tabs */
+  srna.add_bool("show_toolshelf_tabs")
+      .context_update()
+      .funcs("rna_Space_show_toolshelf_tabs_get", "rna_Space_show_toolshelf_tabs_set")
+      .label("Toolbar Tabs")
+      .description("Show category tabs on the toolbar")
+      .update(0, "rna_Space_show_toolshelf_tabs_update");
 
   /* mode */
   srna.add_enum("mode")
