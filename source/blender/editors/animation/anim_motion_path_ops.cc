@@ -28,6 +28,7 @@
 
 #include <fmt/format.h>
 
+#include "BLI_listbase_iterator.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rect.hh"
 
@@ -213,6 +214,50 @@ wmOperatorStatus select_behind(bContext *C, const wmEvent *event)
   WM_operator_properties_free(&props);
   /* A nested operator pushes no undo step, the caller has to do it for a changed selection. */
   return (status & OPERATOR_FINISHED) ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
+/**
+ * Give a drag that began on a path point to the active tool when it starts on the press, like
+ * Select Circle. While the pointer is on a point the gizmo keeps the press to itself, to tell a
+ * click (Ctrl inserts a key on a frame dot) from a drag, so the tool never sees it. Tools that
+ * start on the drag get it anyway. Returns pass-through when the tool has nothing on this press.
+ */
+wmOperatorStatus tool_press(bContext *C, const wmEvent *event)
+{
+  const bToolRef *tool = WM_toolsystem_ref_from_context(C);
+  if (!tool || !tool->runtime || !tool->runtime->keymap[0]) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  wmKeyMap *keymap = WM_keymap_find_all(
+      CTX_wm_manager(C), tool->runtime->keymap, SPACE_VIEW3D, RGN_TYPE_WINDOW);
+  if (!keymap) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  /* A modifier item matches when it is any, or says what the event has. */
+  auto matches = [&](const int item, const int flag) {
+    return item == KM_ANY || (item != 0) == ((event->modifier & flag) != 0);
+  };
+  for (const wmKeyMapItem &kmi : keymap->items) {
+    if ((kmi.flag & KMI_INACTIVE) || kmi.type != event->type || kmi.val != KM_PRESS ||
+        kmi.keymodifier != 0 || !matches(kmi.shift, KM_SHIFT) || !matches(kmi.ctrl, KM_CTRL) ||
+        !matches(kmi.alt, KM_ALT) || !matches(kmi.oskey, KM_OSKEY))
+    {
+      continue;
+    }
+    wmOperatorType *ot = WM_operatortype_find(kmi.idname, true);
+    if (!ot || !WM_operator_poll_context(C, ot, wm::OpCallContext::InvokeRegionWin)) {
+      continue;
+    }
+    /* The drag event carries where the press was, gestures start there. */
+    const wmOperatorStatus status = WM_operator_name_call_ptr(
+        C, ot, wm::OpCallContext::InvokeRegionWin, kmi.ptr, event);
+    if (status & OPERATOR_PASS_THROUGH) {
+      continue;
+    }
+    /* The tool runs on its own, the event is used up. */
+    return OPERATOR_CANCELLED;
+  }
+  return OPERATOR_PASS_THROUGH;
 }
 
 wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event)
@@ -509,9 +554,10 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   const PickHit hit = pick_at(C, float2(press), ref);
   const bool shift = event->modifier & KM_SHIFT;
   const bool ctrl = event->modifier & KM_CTRL;
-  /* Shift alone is the smooth brush (#ANIM_OT_motion_path_smooth), never a drag of the point. */
+  /* Shift alone is the smooth brush (#ANIM_OT_motion_path_smooth), never a drag of the point.
+   * Its item comes first, so a Shift-drag arriving here was not for a path that can be edited. */
   if (shift && !ctrl) {
-    return OPERATOR_PASS_THROUGH;
+    return hit.kind == PickKind::None ? OPERATOR_PASS_THROUGH : tool_press(C, event);
   }
   EditKind kind;
   if (hit.kind == PickKind::Key) {
@@ -524,7 +570,8 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
     kind = EditKind::Spacing;
   }
   else {
-    return OPERATOR_PASS_THROUGH;
+    /* Ctrl and Ctrl+Shift act on key points only: on a frame dot the drag is the tool's. */
+    return hit.kind == PickKind::None ? OPERATOR_PASS_THROUGH : tool_press(C, event);
   }
   ref_set(op, ref);
   RNA_enum_set(op->ptr, "kind", int(kind));
@@ -753,10 +800,11 @@ wmOperatorStatus smooth_invoke(bContext *C, wmOperator *op, const wmEvent *event
   }
   float press[2];
   WM_event_drag_start_mval_fl(event, region, press);
-  /* On or near a path: anywhere else the drag belongs to the tool. */
+  /* On or near a path that can be edited: anywhere else the drag belongs to the tool. */
   KeyRef ref;
-  if (pick_at(C, float2(press), ref).kind == PickKind::None &&
-      pick_path_segment(C, region, *snapshot, float2(press), false).kind == PickKind::None)
+  const PickHit hit = pick_at(C, float2(press), ref);
+  if ((hit.kind == PickKind::None || !snapshot->paths[hit.path]->editable) &&
+      pick_path_segment(C, region, *snapshot, float2(press)).kind == PickKind::None)
   {
     return OPERATOR_PASS_THROUGH;
   }

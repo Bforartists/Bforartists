@@ -228,7 +228,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   };
   static const EnumPropertyItem subdiv_items[] = {
       {-1, "SCENE", 0, "As in Scene", "Use the viewport subdivision of the modifiers"},
-      {0, "0", 0, "Off", "No subdivision surfaces"},
+      {0, "0", 0, "Off", "No Subdivision Surface or Multires levels"},
       {1, "1", 0, "1", ""},
       {2, "2", 0, "2", ""},
       {3, "3", 0, "3", ""},
@@ -366,8 +366,8 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_PROP(add_enum,
               ghost_subdiv_cap,
               "Subdivision",
-              "Highest subdivision level of the onion skins, lower is faster. The scene and its "
-              "objects are not changed")
+              "Highest level of Subdivision Surface and Multires modifiers in the onion skins, "
+              "lower is faster. The scene and its objects are not changed")
       .items(subdiv_items)
       .default_value(-1);
   BFA_MV_PROP(add_enum, ghost_shading, "Shading", "How the onion skins are shaded")

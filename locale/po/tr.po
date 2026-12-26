@@ -138051,8 +138051,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Animasyon oynarken soğan zarlarını görünür tut"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "Soğan zarlarının en yüksek alt bölümleme düzeyi, düşük olan daha hızlıdır. Sahne ve nesneleri değiştirilmez"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Soğan zarlarında Alt Bölümleme Yüzeyi ve Çoklu Çözünürlük değiştiricilerinin en yüksek düzeyi, düşük olan daha hızlıdır. Sahne ve nesneleri değiştirilmez"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -138586,8 +138586,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "Yumuşatma fırçasının bir geçişinin anahtarları ne kadar düzelttiği"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "Alt bölümleme yüzeyi yok"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Alt Bölümleme Yüzeyi veya Çoklu Çözünürlük düzeyi yok"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"

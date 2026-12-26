@@ -183770,8 +183770,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Garder les pelures d'oignon visibles pendant la lecture de l'animation"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "Niveau de subdivision maximal des pelures d'oignon, plus bas est plus rapide. La scène et ses objets ne sont pas modifiés"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Niveau maximal des modificateurs Surface de subdivision et Multirésolution dans les pelures d'oignon, plus bas est plus rapide. La scène et ses objets ne sont pas modifiés"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -184305,8 +184305,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "À quel point un passage de la brosse de lissage égalise les clés"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "Aucune surface subdivisée"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Aucun niveau de Surface de subdivision ni de Multirésolution"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"

@@ -83806,8 +83806,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Manter as cascas de cebola visíveis enquanto a animação é reproduzida"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "Nível máximo de subdivisão das peles de cebola, mais baixo é mais rápido. A cena e seus objetos não são alterados"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Nível máximo dos modificadores Superfície de subdivisão e Multirresolução nas peles de cebola, mais baixo é mais rápido. A cena e seus objetos não são alterados"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -84365,8 +84365,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "Quanto uma passada do pincel de suavização iguala as chaves"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "Sem superfícies de subdivisão"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Sem níveis de Superfície de subdivisão ou Multirresolução"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"

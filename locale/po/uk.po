@@ -104890,8 +104890,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Залишати кальку видимою під час відтворення анімації"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "Найвищий рівень підрозділу цибулевої шкірки, нижчий — швидше. Сцена та її об'єкти не змінюються"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Найвищий рівень модифікаторів «Поверхня підрозділу» та «Мультироздільність» у цибулевій шкірці, нижчий — швидше. Сцена та її об'єкти не змінюються"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -105425,8 +105425,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "Наскільки один прохід пензля згладжування вирівнює ключі"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "Без поверхонь підрозділу"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Без рівнів поверхні підрозділу та мультироздільності"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"

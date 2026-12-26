@@ -75045,8 +75045,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Die Zwiebelhäute während der Animationswiedergabe sichtbar lassen"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster. The scene and its objects are not changed"
-msgstr "Höchste Unterteilungsstufe der Zwiebelhäute, niedriger ist schneller. Die Szene und ihre Objekte werden nicht geändert"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Höchste Stufe der Unterteilungsflächen- und Multires-Modifikatoren in den Zwiebelhäuten, niedriger ist schneller. Die Szene und ihre Objekte werden nicht geändert"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -75600,8 +75600,8 @@ msgid "How much one pass of the smooth brush evens out the keys"
 msgstr "Wie stark ein Durchgang des Glättpinsels die Keyframes ausgleicht"
 
 # BFA - machine translated, please review
-msgid "No subdivision surfaces"
-msgstr "Keine Unterteilungsflächen"
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Keine Stufen von Unterteilungsflächen oder Multires"
 
 # BFA - machine translated, please review
 msgid "How the onion skins are shaded"
