@@ -1852,6 +1852,7 @@ static void analyze_tags(Cache &c, SyncReport &rep, Decision &d)
       }
       any_action_change = true;
       keyed_dirty = true;
+      rep.animation_changed = true;
       /* Spans are scene frames only for an action assigned directly and used nowhere
        * else in another time; otherwise every pose (the Action constraint has no relation that
        * would make the action a pose input, so is_pose_id() cannot be trusted here). */
@@ -1884,6 +1885,7 @@ static void analyze_tags(Cache &c, SyncReport &rep, Decision &d)
       changed = !old_sig || *old_sig != sig;
       if (changed) {
         keyed_dirty = true;
+        rep.animation_changed = true;
       }
       c.adt_sigs.add_overwrite(uintptr_t(f->id_orig), std::move(sig));
     }

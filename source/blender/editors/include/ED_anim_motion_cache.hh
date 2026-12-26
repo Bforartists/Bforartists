@@ -210,6 +210,9 @@ struct SyncReport {
   bool dead = false;
   /** A rebuild is needed but a render or another job runs: nothing was consumed, try later. */
   bool deferred = false;
+  /** Keys, curves or the assigned animation of an ID in the graphs changed (readers that show
+   * keys reread them, also when no stored frame was dropped). */
+  bool animation_changed = false;
   /** The private graphs were rebuilt (relations changed). */
   bool rebuilt = false;
   /** A rebuild kept the stored frames because the dependency closure did not change. */
