@@ -27,6 +27,7 @@
 
 #include "BKE_context.hh"
 #include "BKE_fcurve.hh"
+#include "BKE_global.hh"
 #include "BKE_lib_query.hh"
 #include "BKE_lib_remap.hh"
 #include "BKE_screen.hh"
@@ -41,6 +42,7 @@
 #include "ED_space_api.hh"
 #include "ED_space_graph.hh"
 #include "ED_time_scrub_ui.hh"
+#include "ED_transform.hh"
 
 #include "GPU_immediate.hh"
 #include "GPU_state.hh"
@@ -368,6 +370,10 @@ static void graph_main_region_draw(const bContext *C, ARegion *region)
   /* reset view matrix */
   ui::view2d_view_restore(C);
 
+  /* gizmos */
+  WM_gizmomap_draw(region->runtime->gizmo_map, C, WM_GIZMOMAP_DRAWSTEP_2D_UI);
+  WM_gizmomap_draw(region->runtime->gizmo_map, C, WM_GIZMOMAP_DRAWSTEP_2D_TOOLS);
+
   if (sipo->local_view_bit) {
     const float margin = 25 * UI_SCALE_FAC;
     const float x = margin;
@@ -693,12 +699,44 @@ static void graph_region_message_subscribe(const wmRegionMessageSubscribeParams 
   }
 }
 
+static void graph_gizmos_tag_refresh(ScrArea *area, const wmNotifier *wmn)
+{
+  if (G.moving) {
+    return;
+  }
+  bool tag = false;
+  switch (wmn->category) {
+    case NC_ANIMATION:
+      tag = ELEM(wmn->data, ND_KEYFRAME, ND_ANIMCHAN) &&
+            ELEM(wmn->action, NA_SELECTED, NA_EDITED, NA_ADDED, NA_REMOVED);
+      break;
+    case NC_SPACE:
+      tag = (wmn->data == ND_SPACE_GRAPH);
+      break;
+    case NC_SCENE:
+      tag = ELEM(wmn->data, ND_OB_ACTIVE, ND_OB_SELECT);
+      break;
+    case NC_OBJECT:
+      tag = ELEM(wmn->data, ND_BONE_SELECT, ND_BONE_ACTIVE);
+      break;
+  }
+  if (!tag) {
+    return;
+  }
+  for (ARegion &region : area->regionbase) {
+    if (region.regiontype == RGN_TYPE_WINDOW && region.runtime->gizmo_map) {
+      WM_gizmomap_tag_refresh(region.runtime->gizmo_map);
+    }
+  }
+}
+
 /* editor level listener */
 static void graph_listener(const wmSpaceTypeListenerParams *params)
 {
   ScrArea *area = params->area;
   const wmNotifier *wmn = params->notifier;
   SpaceGraph *sipo = area->spacedata.first_as<SpaceGraph>();
+  graph_gizmos_tag_refresh(area, wmn);
 
   /* context changes */
   switch (wmn->category) {
@@ -953,6 +991,73 @@ static void graph_refresh(const bContext *C, ScrArea *area)
   local_view_exit_if_unused(C, sipo);
 }
 
+static void GRAPH_GGT_gizmo2d(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Graph Transform Gizmo";
+  gzgt->idname = "GRAPH_GGT_gizmo2d";
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK | WM_GIZMOGROUPTYPE_2D_TOOL);
+  gzgt->gzmap_params.spaceid = SPACE_GRAPH;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+  ed::transform::ED_widgetgroup_gizmo2d_xform_callbacks_set(gzgt);
+}
+
+static void GRAPH_GGT_gizmo2d_translate(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Graph Translate Gizmo";
+  gzgt->idname = "GRAPH_GGT_gizmo2d_translate";
+
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK |
+                 WM_GIZMOGROUPTYPE_2D_TOOL);  // bfa node minimap rename with _TOOL
+
+  gzgt->gzmap_params.spaceid = SPACE_GRAPH;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+
+  ed::transform::ED_widgetgroup_gizmo2d_xform_no_cage_callbacks_set(gzgt);
+}
+
+static void GRAPH_GGT_gizmo2d_resize(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Graph Gizmo Resize";
+  gzgt->idname = "GRAPH_GGT_gizmo2d_resize";
+
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK |
+                 WM_GIZMOGROUPTYPE_2D_TOOL);  // bfa node minimap rename with _TOOL
+
+  gzgt->gzmap_params.spaceid = SPACE_GRAPH;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+
+  ed::transform::ED_widgetgroup_gizmo2d_resize_callbacks_set(gzgt);
+}
+
+static void GRAPH_GGT_gizmo2d_rotate(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "UV Transform Gizmo Rotate";
+  gzgt->idname = "GRAPH_GGT_gizmo2d_rotate";
+
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK |
+                 WM_GIZMOGROUPTYPE_2D_TOOL);  // bfa node minimap rename with _TOOL
+
+  gzgt->gzmap_params.spaceid = SPACE_GRAPH;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+
+  ed::transform::ED_widgetgroup_gizmo2d_rotate_callbacks_set(gzgt);
+}
+
+static void graph_gizmos()
+{
+  const wmGizmoMapType_Params params{SPACE_GRAPH, RGN_TYPE_WINDOW};
+  wmGizmoMapType *gzmap_type = WM_gizmomaptype_ensure(&params);
+
+  WM_gizmogrouptype_append(GRAPH_GGT_gizmo2d);
+  WM_gizmogrouptype_append(GRAPH_GGT_gizmo2d_translate);
+  WM_gizmogrouptype_append(GRAPH_GGT_gizmo2d_resize);
+  WM_gizmogrouptype_append(GRAPH_GGT_gizmo2d_rotate);
+}
+
 static void graph_id_remap(ScrArea * /*area*/,
                            SpaceLink *slink,
                            const bke::id::IDRemapper &mappings)
@@ -1107,6 +1212,7 @@ void ED_spacetype_ipo()
   st->keymap = graphedit_keymap;
   st->listener = graph_listener;
   st->refresh = graph_refresh;
+  st->gizmos = graph_gizmos;
   st->draw_pre = graph_draw_pre;
   st->on_show = graph_on_show;
   st->id_remap = graph_id_remap;
@@ -1128,7 +1234,8 @@ void ED_spacetype_ipo()
   art->draw_overlay = graph_main_region_draw_overlay;
   art->listener = graph_region_listener;
   art->message_subscribe = graph_region_message_subscribe;
-  art->keymapflag = ED_KEYMAP_VIEW2D | ED_KEYMAP_ANIMATION | ED_KEYMAP_FRAMES;
+  art->keymapflag = ED_KEYMAP_VIEW2D | ED_KEYMAP_ANIMATION | ED_KEYMAP_FRAMES | 
+                    ED_KEYMAP_TOOL | ED_KEYMAP_GIZMO; /* BFA */
 
   BLI_addhead(&st->regiontypes, art);
 
