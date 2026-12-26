@@ -1336,10 +1336,40 @@ static void region_azone_edge(const ScrArea *area, AZone *az, const ARegion *reg
   BLI_rcti_init(&az->rect, az->x1, az->x2, az->y1, az->y2);
 }
 
+/* BFA - Used by the tab stack index below, defined further down (#7185). */
+static bool region_azone_edge_poll(const ScrArea *area,
+                                   const ARegion *region,
+                                   const bool is_fullscreen);
+
+/* BFA - Tool Shelf for the Dope Sheet (#7185): closed regions that collapse onto the same edge
+ * (Tool Shelf and channel list in the Timeline) got their reopen tabs on top of each other, and
+ * only the outer one could be clicked. Count the closed regions that follow on the same spot, so
+ * the outer tab moves along the edge and the inner region keeps its place. Only regions that
+ * draw a tab of their own count, see #region_azones_add and #region_azone_edge_poll. */
+static int region_azone_tab_plus_stack_index(const ScrArea *area, const ARegion *region)
+{
+  const int alignment = RGN_ALIGN_ENUM_FROM_MASK(region->alignment);
+  int index = 0;
+  for (const ARegion *other = region->next; other; other = other->next) {
+    if (!(other->flag & (RGN_FLAG_HIDDEN | RGN_FLAG_TOO_SMALL)) ||
+        other->regiontype == RGN_TYPE_TOOL_HEADER ||
+        RGN_ALIGN_ENUM_FROM_MASK(other->alignment) != alignment ||
+        !region_azone_edge_poll(area, other, false))
+    {
+      continue;
+    }
+    if (BLI_rcti_compare(&other->winrct, &region->winrct)) {
+      index++;
+    }
+  }
+  return index;
+}
+
 /* region already made zero sized, in shape of edge */
 static void region_azone_tab_plus(ScrArea *area, AZone *az, ARegion *region)
 {
-  float edge_offset = 1.0f;
+  /* BFA - one tab further along the edge per closed region stacked on the same spot (#7185). */
+  const float edge_offset = 1.0f + float(region_azone_tab_plus_stack_index(area, region));
   const float tab_size_x = 1.0f * U.widget_unit;
   const float tab_size_y = 0.5f * U.widget_unit;
 
