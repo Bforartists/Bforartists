@@ -183,7 +183,7 @@ class NLA_MT_view(Menu):
         layout.prop(st, "show_region_channels")  # bfa - channels
         layout.prop(st, "show_region_ui")
         layout.prop(st, "show_region_hud")
-        layout.prop(st, "show_toolshelf_tabs")  # BFA - Tool Shelf tabs toggle (#7185)
+        layout.prop(st, "show_toolshelf_tabs")  # BFA - Tool Shelf tabs toggle
         layout.prop(st, "show_region_footer", text="Playback Controls")
         layout.separator()
 
