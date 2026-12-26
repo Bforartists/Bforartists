@@ -13,11 +13,17 @@
 #include "MEM_guardedalloc.h"
 
 #include "BLI_bounds.hh"
+#include "BLI_listbase.hh"
 #include "BLI_math_matrix_c.hh"
 #include "BLI_math_rotation_c.hh"
 #include "BLI_math_vector_c.hh"
 #include "BLI_math_vector_types.hh"
+#include "BLI_rect.hh"
+#include "BLI_set.hh"
 
+#include "DNA_action_types.h"
+#include "DNA_anim_types.h"
+#include "DNA_curve_types.h"
 #include "DNA_object_types.h"
 #include "DNA_screen_types.h"
 #include "DNA_sequence_types.h"
@@ -27,6 +33,7 @@
 #include "BKE_context.hh"
 #include "BKE_global.hh"
 #include "BKE_layer.hh"
+#include "BKE_nla.hh"
 
 #include "RNA_access.hh"
 
@@ -37,11 +44,13 @@
 #include "WM_message.hh"
 #include "WM_types.hh"
 
+#include "ED_anim_api.hh"
 #include "ED_gizmo_library.hh"
 #include "ED_gizmo_utils.hh"
 #include "ED_image.hh"
 #include "ED_mask.hh"
 #include "ED_screen.hh"
+#include "ED_space_graph.hh"
 #include "ED_uvedit.hh"
 
 #include "SEQ_channels.hh"
@@ -103,6 +112,14 @@ static bool gizmo2d_generic_poll(const bContext *C, wmGizmoGroupType *gzgt)
       }
       break;
     }
+    case SPACE_GRAPH: {
+      const SpaceGraph *sipo = area->spacedata.first_as<SpaceGraph>();
+      return (sipo->flag & SIPO_GIZMO_HIDE) == 0;
+    }
+    case SPACE_ACTION: {
+      const SpaceAction *saction = area->spacedata.first_as<SpaceAction>();
+      return saction->mode != SACTCONT_TIMELINE && (saction->flag & SACTION_GIZMO_HIDE) == 0;
+    }
   }
 
   return true;
@@ -144,6 +161,182 @@ static void gizmo2d_pivot_point_message_subscribe(const bContext *C,
 
 /** \} */
 
+static bool anim_gizmo2d_graph_has_selection(bAnimContext *ac, const bool include_handles)
+{
+  ListBaseT<bAnimListElem> anim_data = {nullptr, nullptr};
+  const eAnimFilter_Flags filter = (ANIMFILTER_DATA_VISIBLE | ANIMFILTER_CURVE_VISIBLE |
+                                    ANIMFILTER_FCURVESONLY | ANIMFILTER_NODUPLIS);
+  ANIM_animdata_filter(ac, &anim_data, filter, ac->data, eAnimCont_Types(ac->datatype));
+
+  bool found = false;
+  for (bAnimListElem &ale : anim_data) {
+    const FCurve *fcu = static_cast<const FCurve *>(ale.key_data);
+    if (fcu == nullptr || fcu->bezt == nullptr) {
+      continue;
+    }
+    for (int i = 0; i < fcu->totvert && !found; i++) {
+      const BezTriple *bezt = &fcu->bezt[i];
+      found = include_handles ? BEZT_ISSEL_ANY(bezt) : (bezt->f2 & SELECT) != 0;
+    }
+    if (found) {
+      break;
+    }
+  }
+  ANIM_animdata_freelist(&anim_data);
+  return found;
+}
+
+/* -------------------------------------------------------------------- */
+/** \name Animation Editor Bounds (Graph Editor / Dope Sheet)
+ * \{ */
+
+static bool anim_gizmo2d_graph_bounds(const bContext *C, rctf *r_bounds)
+{
+  bAnimContext ac;
+  if (!ANIM_animdata_get_context(C, &ac)) {
+    return false;
+  }
+  const SpaceGraph *sipo = CTX_wm_space_graph(C);
+  const bool include_handles = sipo && (sipo->flag & SIPO_NOHANDLES) == 0 &&
+                               (sipo->flag & SIPO_GIZMO_NO_HANDLES) == 0;
+
+  if (!anim_gizmo2d_graph_has_selection(&ac, include_handles)) {
+    return false;
+  }
+
+  float xmin = FLT_MAX, xmax = -FLT_MAX, ymin = FLT_MAX, ymax = -FLT_MAX;
+  get_graph_keyframe_extents(&ac, &xmin, &xmax, &ymin, &ymax, true, include_handles);
+  if (xmin > xmax || ymin > ymax) {
+    return false;
+  }
+  BLI_rctf_init(r_bounds, xmin, xmax, ymin, ymax);
+  return true;
+}
+
+/** True when this channel row displays at least one selected key. */
+static bool anim_gizmo2d_row_has_selected_keys(const bAnimListElem &ale,
+                                               const Set<const FCurve *> &curves,
+                                               const Set<const ID *> &ids)
+{
+  switch (ale.type) {
+    case ANIMTYPE_FCURVE:
+      return curves.contains(static_cast<const FCurve *>(ale.key_data));
+    case ANIMTYPE_GROUP: {
+      const bActionGroup *agrp = static_cast<const bActionGroup *>(ale.data);
+      for (const FCurve *fcu = agrp->channels.first(); fcu && fcu->grp == agrp; fcu = fcu->next) {
+        if (curves.contains(fcu)) {
+          return true;
+        }
+      }
+      return false;
+    }
+    case ANIMTYPE_SUMMARY:
+      return !curves.is_empty();
+    default:
+      return ale.id && ids.contains(ale.id);
+  }
+}
+
+/** Frame range of the selected keys, and the channel rows that show them. */
+static bool anim_gizmo2d_action_bounds(const bContext *C, rctf *r_bounds)
+{
+  ARegion *region = CTX_wm_region(C);
+  bAnimContext ac;
+  if (region == nullptr || !ANIM_animdata_get_context(C, &ac)) {
+    return false;
+  }
+
+  Set<const FCurve *> selected_curves;
+  Set<const ID *> selected_ids;
+  float xmin = FLT_MAX;
+  float xmax = -FLT_MAX;
+  {
+    ListBaseT<bAnimListElem> anim_data = {nullptr, nullptr};
+    const eAnimFilter_Flags filter = (ANIMFILTER_DATA_VISIBLE | ANIMFILTER_NODUPLIS |
+                                      ANIMFILTER_FCURVESONLY);
+    ANIM_animdata_filter(&ac, &anim_data, filter, ac.data, eAnimCont_Types(ac.datatype));
+
+    for (bAnimListElem &ale : anim_data) {
+      const FCurve *fcu = static_cast<const FCurve *>(ale.key_data);
+      if (fcu == nullptr || fcu->bezt == nullptr) {
+        continue;
+      }
+      bool has_selected = false;
+      for (int i = 0; i < fcu->totvert; i++) {
+        const BezTriple *bezt = &fcu->bezt[i];
+        if ((bezt->f2 & SELECT) == 0) {
+          continue;
+        }
+        float frame = bezt->vec[1][0];
+        if (ale.adt) { /* NOTE: `ale.data` is the F-Curve, the animation data is `ale.adt`. */
+          frame = BKE_nla_tweakedit_remap(ale.adt, frame, NLATIME_CONVERT_MAP);
+        }
+        xmin = min_ff(xmin, frame);
+        xmax = max_ff(xmax, frame);
+        has_selected = true;
+      }
+      if (has_selected) {
+        selected_curves.add(fcu);
+        if (ale.id) {
+          selected_ids.add(ale.id);
+        }
+      }
+    }
+    ANIM_animdata_freelist(&anim_data);
+  }
+  if (xmin > xmax) {
+    return false;
+  }
+
+  float ymin = FLT_MAX;
+  float ymax = -FLT_MAX;
+  {
+    ListBaseT<bAnimListElem> rows = {nullptr, nullptr};
+    const eAnimFilter_Flags filter = (ANIMFILTER_DATA_VISIBLE | ANIMFILTER_LIST_VISIBLE |
+                                      ANIMFILTER_LIST_CHANNELS);
+    ANIM_animdata_filter(&ac, &rows, filter, ac.data, eAnimCont_Types(ac.datatype));
+
+    float row_top = ANIM_UI_get_first_channel_top(&region->v2d);
+    const float row_step = ANIM_UI_get_channel_step();
+    const float row_height = ANIM_UI_get_channel_height();
+
+    for (bAnimListElem &ale : rows) {
+      if (anim_gizmo2d_row_has_selected_keys(ale, selected_curves, selected_ids)) {
+        ymax = max_ff(ymax, row_top);
+        ymin = min_ff(ymin, row_top - row_height);
+      }
+      row_top -= row_step;
+    }
+    ANIM_animdata_freelist(&rows);
+  }
+  if (ymin > ymax) {
+    return false;
+  }
+
+  BLI_rctf_init(r_bounds, xmin, xmax, ymin, ymax);
+  return true;
+}
+
+static bool anim_gizmo2d_calc_bounds(const bContext *C,
+                                     const int spacetype,
+                                     float r_min[2],
+                                     float r_max[2])
+{
+  rctf bounds;
+  const bool ok = (spacetype == SPACE_GRAPH) ? anim_gizmo2d_graph_bounds(C, &bounds) :
+                                               anim_gizmo2d_action_bounds(C, &bounds);
+  if (!ok) {
+    return false;
+  }
+  r_min[0] = bounds.xmin;
+  r_min[1] = bounds.ymin;
+  r_max[0] = bounds.xmax;
+  r_max[1] = bounds.ymax;
+  return true;
+}
+
+/** \} */
+
 /* -------------------------------------------------------------------- */
 /** \name Arrow / Cage Gizmo Group Defines
  * \{ */
@@ -167,6 +360,7 @@ struct GizmoGroup2D {
   float rotation;
 
   bool no_cage;
+  bool time_only; /* Dope Sheet */
 };
 
 /** \} */
@@ -201,7 +395,7 @@ static void gizmo2d_get_axis_color(const int axis_idx, float *r_col, float *r_co
   r_col_hi[3] *= alpha_hi;
 }
 
-static GizmoGroup2D *gizmogroup2d_init(wmGizmoGroup *gzgroup)
+static GizmoGroup2D *gizmogroup2d_init(const bContext *C, wmGizmoGroup *gzgroup)
 {
   const wmGizmoType *gzt_arrow = WM_gizmotype_find("GIZMO_GT_arrow_3d", true);
   const wmGizmoType *gzt_cage = WM_gizmotype_find("GIZMO_GT_cage_2d", true);
@@ -214,14 +408,20 @@ static GizmoGroup2D *gizmogroup2d_init(wmGizmoGroup *gzgroup)
   ggd->translate_xy[2] = WM_gizmo_new_ptr(gzt_button, gzgroup, nullptr);
   ggd->cage = WM_gizmo_new_ptr(gzt_cage, gzgroup, nullptr);
 
+  ggd->time_only = (CTX_wm_area(C)->spacetype == SPACE_ACTION);
+
   RNA_enum_set(ggd->cage->ptr,
                "transform",
-               ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_SCALE |
-                   ED_GIZMO_CAGE_XFORM_FLAG_ROTATE);
+               ggd->time_only ?
+                   (ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_SCALE_X |
+                    ED_GIZMO_CAGE_XFORM_FLAG_SCALE_Y) :
+                   (ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_SCALE |
+                    ED_GIZMO_CAGE_XFORM_FLAG_ROTATE));
   RNA_enum_set(ggd->cage->ptr,
                "draw_options",
-               ED_GIZMO_CAGE_DRAW_FLAG_XFORM_CENTER_HANDLE |
-                   ED_GIZMO_CAGE_DRAW_FLAG_CORNER_HANDLES);
+               ggd->time_only ? 0 :
+                                (ED_GIZMO_CAGE_DRAW_FLAG_XFORM_CENTER_HANDLE |
+                                 ED_GIZMO_CAGE_DRAW_FLAG_CORNER_HANDLES));
 
   return ggd;
 }
@@ -332,6 +532,9 @@ static bool gizmo2d_calc_bounds(const bContext *C, float *r_center, float *r_min
       return has_select;
     }
   }
+  else if (ELEM(area->spacetype, SPACE_GRAPH, SPACE_ACTION)) {
+    has_select = anim_gizmo2d_calc_bounds(C, area->spacetype, r_min, r_max);
+  }
 
   if (has_select == false) {
     zero_v2(r_min);
@@ -437,6 +640,20 @@ static bool gizmo2d_calc_transform_pivot(const bContext *C,
       has_select = seq_get_strip_pivot_median(scene, r_pivot);
     }
   }
+  else if (ELEM(area->spacetype, SPACE_GRAPH, SPACE_ACTION)) {
+    /* Bounds center of the selected keys (the Dope Sheet has no pivot setting). */
+    has_select = gizmo2d_calc_bounds(C, r_pivot, nullptr, nullptr);
+
+    if (has_select && area->spacetype == SPACE_GRAPH) {
+      const SpaceGraph *sipo = area->spacedata.first_as<SpaceGraph>();
+      if (sipo->around == V3D_AROUND_CURSOR) {
+        /* Same cursor the transform itself pivots on (see transform's Graph Editor center). */
+        const Scene *scene = CTX_data_scene(C);
+        r_pivot[0] = (sipo->mode == SIPO_MODE_DRIVERS) ? sipo->cursorTime : float(scene->r.cfra);
+        r_pivot[1] = sipo->cursorVal;
+      }
+    }
+  }
   else {
     BLI_assert_msg(0, "Unhandled space type!");
   }
@@ -460,6 +677,10 @@ static wmOperatorStatus gizmo2d_modal(bContext *C,
                                       eWM_GizmoFlagTweak /*tweak_flag*/)
 {
   ARegion *region = CTX_wm_region(C);
+  ScrArea *area = CTX_wm_area(C);
+  if (ELEM(area->spacetype, SPACE_GRAPH, SPACE_ACTION)) {
+    return OPERATOR_RUNNING_MODAL;
+  }
   float origin[3];
 
   gizmo2d_calc_transform_pivot(C, false, origin);
@@ -482,10 +703,10 @@ static wmOperatorStatus gizmo2d_modal(bContext *C,
  * - #ED_widgetgroup_gizmo2d_xform_no_cage_callbacks_set
  * \{ */
 
-static void gizmo2d_xform_setup(const bContext * /*C*/, wmGizmoGroup *gzgroup)
+static void gizmo2d_xform_setup(const bContext *C, wmGizmoGroup *gzgroup)
 {
   wmOperatorType *ot_translate = WM_operatortype_find("TRANSFORM_OT_translate", true);
-  GizmoGroup2D *ggd = gizmogroup2d_init(gzgroup);
+  GizmoGroup2D *ggd = gizmogroup2d_init(C, gzgroup);
   gzgroup->customdata = ggd;
 
   for (int i = 0; i < ARRAY_SIZE(ggd->translate_xy); i++) {
@@ -553,6 +774,21 @@ static void gizmo2d_xform_setup(const bContext * /*C*/, wmGizmoGroup *gzgroup)
     PointerRNA *ptr;
 
     /* Assign operator. */
+    if (ggd->time_only) {
+      wmOperatorType *ot_transform = WM_operatortype_find("TRANSFORM_OT_transform", true);
+      const auto assign = [&](const int part, const int mode) {
+        PointerRNA *ptr = WM_gizmo_operator_set(ggd->cage, part, ot_transform, nullptr);
+        RNA_enum_set(ptr, "mode", mode);
+        RNA_boolean_set(ptr, "release_confirm", true);
+      };
+      assign(ED_GIZMO_CAGE2D_PART_TRANSLATE, TFM_TIME_TRANSLATE);
+      assign(ED_GIZMO_CAGE2D_PART_SCALE_MIN_Y, TFM_TIME_TRANSLATE); /* south = move */
+      assign(ED_GIZMO_CAGE2D_PART_SCALE_MAX_Y, TFM_TIME_TRANSLATE); /* north = move */
+      assign(ED_GIZMO_CAGE2D_PART_SCALE_MIN_X, TFM_TIME_SCALE);
+      assign(ED_GIZMO_CAGE2D_PART_SCALE_MAX_X, TFM_TIME_SCALE);
+      return;
+    }
+
     ptr = WM_gizmo_operator_set(ggd->cage, 0, ot_translate, nullptr);
     RNA_boolean_set(ptr, "release_confirm", true);
 
@@ -612,7 +848,7 @@ static void gizmo2d_xform_refresh(const bContext *C, wmGizmoGroup *gzgroup)
     ggd->rotation = gizmo2d_calc_rotation(C);
   }
 
-  bool show_cage = !ggd->no_cage && !equals_v2v2(ggd->min, ggd->max);
+  bool show_cage = !ggd->no_cage && (ggd->time_only || !equals_v2v2(ggd->min, ggd->max));
 
   if (has_select == false) {
     /* Nothing selected. Disable gizmo drawing and return. */
@@ -639,12 +875,16 @@ static void gizmo2d_xform_refresh(const bContext *C, wmGizmoGroup *gzgroup)
   }
 }
 
+/* Height of the Dope Sheet cage strip, docked under the time scrub area. */
+#define BFA_ANIM_CAGE_STRIP_PX 28.0f
+
 static void gizmo2d_xform_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
 {
   ARegion *region = CTX_wm_region(C);
+  ScrArea *area = CTX_wm_area(C);
   GizmoGroup2D *ggd = static_cast<GizmoGroup2D *>(gzgroup->customdata);
-  float origin[3] = {UNPACK2(ggd->origin), 0.0f};
 
+  float origin[3] = {UNPACK2(ggd->origin), 0.0f};
   gizmo2d_origin_to_region(region, origin);
 
   for (int i = 0; i < ARRAY_SIZE(ggd->translate_xy); i++) {
@@ -655,13 +895,23 @@ static void gizmo2d_xform_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
   ui::view2d_view_to_region_m4(&region->v2d, ggd->cage->matrix_space);
   /* Define the bounding box of the gizmo in the offset transform matrix. */
   unit_m4(ggd->cage->matrix_offset);
-  const float min_gizmo_pixel_size = 0.001f; /* Draw Gizmo larger than this many pixels. */
-  const float min_scale_axis_x = min_gizmo_pixel_size / ggd->cage->matrix_space[0][0];
-  const float min_scale_axis_y = min_gizmo_pixel_size / ggd->cage->matrix_space[1][1];
-  ggd->cage->matrix_offset[0][0] = max_ff(min_scale_axis_x, ggd->max[0] - ggd->min[0]);
-  ggd->cage->matrix_offset[1][1] = max_ff(min_scale_axis_y, ggd->max[1] - ggd->min[1]);
 
-  ScrArea *area = CTX_wm_area(C);
+  /* Animation editors can have degenerate bounds (a single key, keys on one frame),
+   * so keep the cage grabbable there. */
+  const bool is_anim = ELEM(area->spacetype, SPACE_GRAPH, SPACE_ACTION);
+  const float min_gizmo_pixel_size = is_anim ? 24.0f * UI_SCALE_FAC : 0.001f;
+  const float min_scale_axis_x = min_gizmo_pixel_size / ggd->cage->matrix_space[0][0];
+  const float min_scale_axis_y = (ggd->time_only ? 0.001f : min_gizmo_pixel_size) /
+                                 ggd->cage->matrix_space[1][1];
+
+  /* Outset the drawn cage so the edge handles sit just outside the keys instead of on top of
+   * them. Only the cage grows, the transform pivots keep using the real bounds. */
+  const float pad_px = is_anim ? 6.0f * UI_SCALE_FAC : 0.0f;
+  const float pad_x = pad_px / ggd->cage->matrix_space[0][0];
+  const float pad_y = pad_px / ggd->cage->matrix_space[1][1];
+
+  ggd->cage->matrix_offset[0][0] = max_ff(min_scale_axis_x, ggd->max[0] - ggd->min[0] + 2.0f * pad_x);
+  ggd->cage->matrix_offset[1][1] = max_ff(min_scale_axis_y, ggd->max[1] - ggd->min[1] + 2.0f * pad_y);
 
   if (area->spacetype == SPACE_SEQ) {
     Scene *scene = CTX_data_sequencer_scene(C);
@@ -692,6 +942,21 @@ static void gizmo2d_xform_invoke_prepare(const bContext *C,
 {
   GizmoGroup2D *ggd = static_cast<GizmoGroup2D *>(gzgroup->customdata);
   wmGizmoOpElem *gzop;
+  if (ggd->time_only) {
+    const float e[3] = {ggd->max[0], ggd->origin[1], 0.0f};
+    const float w[3] = {ggd->min[0], ggd->origin[1], 0.0f};
+    const struct {
+      int part;
+      const float *pivot;
+    } parts[] = {{ED_GIZMO_CAGE2D_PART_SCALE_MIN_X, e}, {ED_GIZMO_CAGE2D_PART_SCALE_MAX_X, w}};
+    for (const auto &p : parts) {
+      gzop = WM_gizmo_operator_get(ggd->cage, p.part);
+      if (PropertyRNA *prop = RNA_struct_find_property(&gzop->ptr, "center_override")) {
+        RNA_property_float_set_array(&gzop->ptr, prop, p.pivot);
+      }
+    }
+    return;
+  }
   const float *mid = ggd->origin;
   const float *min = ggd->min;
   const float *max = ggd->max;

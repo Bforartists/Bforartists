@@ -107,18 +107,7 @@ enum eGraphKeys_ColumnSelect_Mode {
 /* ***************************************** */
 /* `graph_edit.cc` */
 
-/**
- * Get the keyframe bounds, with added padding, to ensure that the bounds always have a size > 0.
- * \note it should return total bound-box, filter for selection only can be argument.
- */
-void get_graph_keyframe_extents(bAnimContext *ac,
-                                float *xmin,
-                                float *xmax,
-                                float *ymin,
-                                float *ymax,
-                                bool do_sel_only,
-                                bool include_handles) ATTR_NONNULL(2, 3);
-
+/* BFA moved get_graph_keyframe_extents to ED_spac_graph */
 void GRAPH_OT_previewrange_set(wmOperatorType *ot);
 void GRAPH_OT_view_all(wmOperatorType *ot);
 void GRAPH_OT_view_selected(wmOperatorType *ot);
