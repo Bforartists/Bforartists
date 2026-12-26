@@ -139,6 +139,7 @@
 #include "BLI_math_vector_types.hh"
 #include "BLI_set.hh"
 #include "BLI_string.hh"
+#include "BLI_task.hh"
 #include "BLI_time.hh"
 #include "BLI_vector.hh"
 
@@ -156,6 +157,7 @@
 #include "DNA_windowmanager_types.h"
 
 #include "BKE_anim_data.hh"
+#include "BKE_attribute.hh"
 #include "BKE_blender.hh"
 #include "BKE_callbacks.hh"
 #include "BKE_deform.hh"
@@ -194,7 +196,8 @@ constexpr double INF = 1e30;
 /** The change log keeps this many entries; older revisions answer "everything changed". */
 constexpr int LOG_MAX = 256;
 /** A call that filled nothing only because of the time estimate counts as starved; after this
- * many in a row the next call evaluates one frame anyway. */
+ * many in a row the next call evaluates one frame anyway. Fewer for a frame only a little over the
+ * budget, see fill_cache(). */
 constexpr int STARVED_BEFORE_FORCE = 3;
 
 struct Interval {
@@ -1479,6 +1482,98 @@ static Array<BoneInfluences4> capture_influences(Cache &c, const Mesh &mesh)
   return out;
 }
 
+/** A unit normal as three signed 10 bit numbers, x in the low bits. */
+static uint32_t pack_normal(const float3 &n)
+{
+  auto axis = [](const float v) {
+    return uint32_t(int(std::lround(std::clamp(v, -1.0f, 1.0f) * 511.0f))) & 0x3ffu;
+  };
+  return axis(n.x) | (axis(n.y) << 10) | (axis(n.z) << 20);
+}
+
+/**
+ * The drawn vertices of a mesh with sharp parts (#MeshTopology::split_verts). Corners of a vertex
+ * belong to one fan when their faces are joined by a smooth edge: two smooth faces and an edge not
+ * marked sharp. The rule reads the shading flags and not the normals, so it gives the same result
+ * in every pose. Custom normals that differ inside a fan are drawn as one of them.
+ */
+static void split_topology(const Mesh &mesh, MeshTopology &topo)
+{
+  const OffsetIndices<int> faces = mesh.faces();
+  const Span<int> corner_verts = mesh.corner_verts();
+  const Span<int> corner_edges = mesh.corner_edges();
+  const bke::AttributeAccessor attributes = mesh.attributes();
+  const VArraySpan<bool> sharp_edge = *attributes.lookup<bool>("sharp_edge",
+                                                               bke::AttrDomain::Edge);
+  const VArraySpan<bool> sharp_face = *attributes.lookup<bool>("sharp_face",
+                                                               bke::AttrDomain::Face);
+
+  Array<int> parent(corner_verts.size());
+  for (const int64_t i : parent.index_range()) {
+    parent[i] = int(i);
+  }
+  auto root = [&](int i) {
+    while (parent[i] != i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  /* The two sides of every edge: the corner at the start of the edge in each face. */
+  Array<int2> sides(mesh.edges_num, int2(-1));
+  Array<int> uses(mesh.edges_num, 0);
+  Array<int> corner_face(corner_verts.size());
+  for (const int f : faces.index_range()) {
+    for (const int corner : faces[f]) {
+      corner_face[corner] = f;
+      const int e = corner_edges[corner];
+      if (uses[e] < 2) {
+        sides[e][uses[e]] = corner;
+      }
+      uses[e]++;
+    }
+  }
+  auto next = [&](const int corner) {
+    const IndexRange face = faces[corner_face[corner]];
+    return corner == int(face.last()) ? int(face.first()) : corner + 1;
+  };
+  for (const int e : IndexRange(mesh.edges_num)) {
+    if (uses[e] != 2 || (!sharp_edge.is_empty() && sharp_edge[e])) {
+      continue;
+    }
+    const int a = sides[e][0], b = sides[e][1];
+    if (!sharp_face.is_empty() && (sharp_face[corner_face[a]] || sharp_face[corner_face[b]])) {
+      continue;
+    }
+    for (const int corner_a : {a, next(a)}) {
+      for (const int corner_b : {b, next(b)}) {
+        if (corner_verts[corner_a] == corner_verts[corner_b]) {
+          parent[root(corner_a)] = root(corner_b);
+        }
+      }
+    }
+  }
+  Array<int> drawn(corner_verts.size(), -1);
+  Vector<int> verts, corners;
+  for (const int64_t i : corner_verts.index_range()) {
+    const int r = root(int(i));
+    if (drawn[r] < 0) {
+      drawn[r] = int(verts.size());
+      verts.append(corner_verts[i]);
+      corners.append(int(i));
+    }
+    drawn[i] = drawn[r];
+  }
+  topo.split_verts = verts.as_span();
+  topo.split_corners = corners.as_span();
+  const Span<int3> corner_tris = mesh.corner_tris();
+  topo.split_triangles = Array<int3>(corner_tris.size());
+  for (const int64_t k : corner_tris.index_range()) {
+    topo.split_triangles[k] = int3(
+        drawn[corner_tris[k].x], drawn[corner_tris[k].y], drawn[corner_tris[k].z]);
+  }
+}
+
 static MeshPtr extract_meshes(Cache &c, Slot &s)
 {
   std::shared_ptr<MeshFrames> mf = std::make_shared<MeshFrames>();
@@ -1518,6 +1613,16 @@ static MeshPtr extract_meshes(Cache &c, Slot &s)
     uint64_t key = hash_value(14695981039346656037ull, counts);
     key = hash_bytes(key, corner_verts.data(), size_t(corner_verts.size()) * sizeof(int));
     key = hash_bytes(key, face_offsets.data(), size_t(face_offsets.size()) * sizeof(int));
+    /* The shading flags are part of the key: they decide which vertices are split. */
+    const bke::MeshNormalDomain domain = mesh->normals_domain();
+    key = hash_value(key, int(domain));
+    if (domain == bke::MeshNormalDomain::Corner) {
+      const bke::AttributeAccessor attributes = mesh->attributes();
+      for (const char *name : {"sharp_edge", "sharp_face"}) {
+        const VArraySpan<bool> sharp = *attributes.lookup<bool>(name);
+        key = hash_bytes(key, sharp.data(), size_t(sharp.size()) * sizeof(bool));
+      }
+    }
     if (t.last && t.last_key == key) {
       m.topology = t.last;
     }
@@ -1536,6 +1641,9 @@ static MeshPtr extract_meshes(Cache &c, Slot &s)
           topo->triangles[k] = int3(corner_verts[corner_tris[k].x],
                                     corner_verts[corner_tris[k].y],
                                     corner_verts[corner_tris[k].z]);
+        }
+        if (domain == bke::MeshNormalDomain::Corner) {
+          split_topology(*mesh, *topo);
         }
         if (c.capture_weights) {
           const double tw = now_ms();
@@ -1573,7 +1681,28 @@ static MeshPtr extract_meshes(Cache &c, Slot &s)
       t.last_key = key;
       m.topology = found;
     }
-    bytes += sizeof(MeshFrame) + m.positions.size() * sizeof(float3);
+    /* The mesh's own normals, so ghosts shade as the mesh does. */
+    if (domain == bke::MeshNormalDomain::Point) {
+      const Span<float3> normals = mesh->vert_normals();
+      m.normals.reinitialize(normals.size());
+      threading::parallel_for(normals.index_range(), 4096, [&](const IndexRange range) {
+        for (const int64_t k : range) {
+          m.normals[k] = pack_normal(normals[k]);
+        }
+      });
+    }
+    else if (domain == bke::MeshNormalDomain::Corner) {
+      const Span<float3> normals = mesh->corner_normals();
+      const Span<int> corners = m.topology->split_corners;
+      m.normals.reinitialize(corners.size());
+      threading::parallel_for(corners.index_range(), 4096, [&](const IndexRange range) {
+        for (const int64_t k : range) {
+          m.normals[k] = pack_normal(normals[corners[k]]);
+        }
+      });
+    }
+    bytes += sizeof(MeshFrame) + m.positions.size() * sizeof(float3) +
+             m.normals.size() * sizeof(uint32_t);
   }
   mf->bytes = bytes;
   return mf;
@@ -2334,7 +2463,10 @@ static FillResult fill_cache(Cache &c,
      * estimate (0: not known yet, the first frame is then evaluated to learn it). */
     const double est = (res.frames_filled > 0) ? last_dt : c.ema_frame_ms[slot_index];
     if (budget_ms > 0.0 && est > 0.0 && elapsed + est > budget_ms) {
-      if (res.frames_filled == 0 && c.starved_calls[slot_index] >= STARVED_BEFORE_FORCE) {
+      /* Wait in proportion to the cost: a frame a little over the budget (a heavy mesh with its
+       * normals) every second call, not every fourth, which would fill several times slower. */
+      const int wait = int(std::clamp(est / budget_ms, 1.0, double(STARVED_BEFORE_FORCE)));
+      if (res.frames_filled == 0 && c.starved_calls[slot_index] >= wait) {
         res.forced_progress = true; /* Evaluate one anyway. */
       }
       else {
@@ -2981,6 +3113,8 @@ Stats stats(const Handle handle)
     if (fs.meshes) {
       for (const MeshFrame &m : fs.meshes->meshes) {
         if (m.topology && topos.add(m.topology.get())) {
+          st.topology_bytes += int64_t(m.topology->split_triangles.size() * sizeof(int3) +
+                                       m.topology->split_verts.size() * 2 * sizeof(int));
           st.topology_bytes += int64_t(m.topology->triangles.size() * sizeof(int3) +
                                        m.topology->influences.size() * sizeof(BoneInfluences4));
         }

@@ -119,6 +119,13 @@ BFA_MV_VALUE(ghost_subdiv_cap, ghost_subdiv_cap, int)
 BFA_MV_VALUE(mesh_budget_mb, mesh_budget_mb, int)
 BFA_MV_VALUE(status_text, status_text, bool)
 BFA_MV_VALUE(pick_radius, pick_radius, float)
+BFA_MV_VALUE(rotation_axes, rotation_axes, bool)
+BFA_MV_VALUE(rotation_axes_size, rotation_axes_size, float)
+BFA_MV_VALUE(tracers, tracers, bool)
+BFA_MV_VALUE(tracer_count, tracer_count, int)
+BFA_MV_VALUE(hover_fade_in, hover_fade_in, float)
+BFA_MV_VALUE(hover_fade_out, hover_fade_out, float)
+BFA_MV_VALUE(onion_fade, onion_fade, float)
 
 #  undef BFA_MV_VALUE
 #  undef BFA_MV_COLOR
@@ -356,6 +363,55 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                64.0f,
                "Pick Radius",
                "How close the mouse must be to a path point to pick it");
+
+  BFA_MV_BOOL(rotation_axes,
+              false,
+              "Rotation Axes",
+              "Show how the bone or object is turned: axes at the keyframe points and at the "
+              "frame under the mouse");
+  BFA_MV_FLOAT(rotation_axes_size,
+               PROP_PIXEL,
+               20.0f,
+               4.0f,
+               128.0f,
+               64.0f,
+               "Axis Size",
+               "Length of the rotation axes");
+  BFA_MV_BOOL(tracers,
+              false,
+              "Tracers",
+              "Extra paths of points on the bone or object, so that a turn shows as an arc");
+  BFA_MV_INT(tracer_count,
+             3,
+             1,
+             8,
+             8,
+             "Tracer Points",
+             "Number of traced points on a mesh object, a bone has two");
+  BFA_MV_FLOAT(hover_fade_in,
+               PROP_TIME_ABSOLUTE,
+               0.35f,
+               0.0f,
+               2.0f,
+               2.0f,
+               "Hover Fade In",
+               "Seconds the highlighted onion skin takes to appear");
+  BFA_MV_FLOAT(hover_fade_out,
+               PROP_TIME_ABSOLUTE,
+               0.5f,
+               0.0f,
+               2.0f,
+               2.0f,
+               "Hover Fade Out",
+               "Seconds the highlighted onion skin takes to go away");
+  BFA_MV_FLOAT(onion_fade,
+               PROP_TIME_ABSOLUTE,
+               0.3f,
+               0.0f,
+               2.0f,
+               2.0f,
+               "Onion Skin Fade",
+               "Seconds onion skins take to appear and go away");
 
   srna.add_string("notices")
       .funcs("rna_BFAMotionView_notices_get", "rna_BFAMotionView_notices_length", nullptr)

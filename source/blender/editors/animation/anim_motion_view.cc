@@ -93,6 +93,7 @@
 #include "DNA_action_types.h"
 #include "DNA_anim_types.h"
 #include "DNA_armature_types.h"
+#include "DNA_mesh_types.h"
 #include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
@@ -111,6 +112,7 @@
 #include "BKE_lib_id.hh"
 #include "BKE_library.hh"
 #include "BKE_main.hh"
+#include "BKE_mesh.hh"
 #include "BKE_nla.hh"
 #include "BKE_object.hh"
 #include "BKE_report.hh"
@@ -193,6 +195,9 @@ struct SubjectState {
   uint64_t revision_seen = 0;
   uint64_t selection_seen = 0;
   uint64_t locks_seen = 0;
+  /** The traced points of an object in its own space, picked once (#object_tracer_points). */
+  Vector<float3> tracer_points;
+  int tracer_points_count = 0;
   /* What the cache was last asked for. Asking again with the same values is not free: the cache
    * then forgets that its byte budget is full and tries to fill the refused meshes again. */
   Vector<int> wanted_meshes;
@@ -247,7 +252,8 @@ struct Fade {
     const float p = duration > 0.0f ? std::clamp(float((now - start) / duration), 0.0f, 1.0f) :
                                       1.0f;
     const float to = on ? 1.0f : 0.0f;
-    return from + (to - from) * p * p * (3.0f - 2.0f * p);
+    /* Smootherstep: starts and ends without a jolt. */
+    return from + (to - from) * p * p * p * (p * (p * 6.0f - 15.0f) + 10.0f);
   }
   bool busy(const double now) const
   {
@@ -611,7 +617,143 @@ bool path_is_static(const PathData &path)
   return math::reduce_max(hi - lo) <= std::max(1e-6f, 5e-7f * reach);
 }
 
-/** \a bone_index is -1 for the object origin. Null when the point does not move over the range. */
+/**
+ * The traced points of a mesh object, in object space: vertices far from the origin and from each
+ * other (farthest point sampling, the first of equal ones wins, so the same mesh gives the same
+ * points). Vertices of the mesh data, without modifiers and shape keys: they only follow the
+ * object. Empty for other types.
+ */
+Vector<float3> object_tracer_points(const Object &ob, const int count)
+{
+  Vector<float3> result;
+  if (ob.type != OB_MESH || !ob.data) {
+    return result;
+  }
+  const Span<float3> verts = id_cast<const Mesh *>(ob.data)->vert_positions();
+  Array<float> nearest(verts.size());
+  for (const int64_t i : verts.index_range()) {
+    nearest[i] = math::length_squared(verts[i]);
+  }
+  while (result.size() < count) {
+    int64_t best = -1;
+    float distance = 1e-12f;
+    for (const int64_t i : verts.index_range()) {
+      if (nearest[i] > distance) {
+        distance = nearest[i];
+        best = i;
+      }
+    }
+    if (best < 0) {
+      break;
+    }
+    result.append(verts[best]);
+    for (const int64_t i : verts.index_range()) {
+      nearest[i] = std::min(nearest[i], math::distance_squared(verts[i], verts[best]));
+    }
+  }
+  return result;
+}
+
+/** The orientation and the traced points of every frame, from the cached poses. */
+void build_rotation(const Subject &subject,
+                    SubjectState &state,
+                    const int bone_index,
+                    const bool use_head,
+                    const PathData *previous,
+                    PathData &path)
+{
+  const Settings &settings = runtime().settings;
+  const int n = int(path.positions.size());
+  /* Points in the space of the bone or object. */
+  Vector<float3> points;
+  if (settings.tracers) {
+    if (bone_index >= 0) {
+      const bPoseChannel *pchan = BKE_pose_channel_find_name(subject.ob->pose, path.bone.c_str());
+      if (const Bone *bone = pchan ? pchan->bone_get(*subject.ob) : nullptr) {
+        /* The tip, unless the path already follows it, and a point beside the tip: that one also
+         * turns when the bone rolls around itself. */
+        if (use_head) {
+          points.append(float3(0.0f, bone->length, 0.0f));
+        }
+        points.append(float3(0.5f * bone->length, bone->length, 0.0f));
+      }
+    }
+    else {
+      if (state.tracer_points_count != settings.tracer_count) {
+        state.tracer_points = object_tracer_points(*subject.ob, settings.tracer_count);
+        state.tracer_points_count = settings.tracer_count;
+      }
+      points = state.tracer_points;
+    }
+    for (int i = 0; i < points.size(); i++) {
+      path.tracers.append(Array<float3>(n, float3(0.0f)));
+    }
+  }
+  if (settings.rotation_axes) {
+    path.axes = Array<float3x3>(n, float3x3::zero());
+  }
+  for (int i = 0; i < n; i++) {
+    if (path.flags[i] & PATH_FRAME_HELD) {
+      /* Like the position: the last known one until the frame is filled again. */
+      const int64_t old = path.frame_start + i - previous->frame_start;
+      if (!path.axes.is_empty() && old < previous->axes.size()) {
+        path.axes[i] = previous->axes[old];
+      }
+      for (const int k : path.tracers.index_range()) {
+        const bool have = k < previous->tracers.size() && old < previous->tracers[k].size();
+        path.tracers[k][i] = have ? previous->tracers[k][old] : path.positions[i];
+      }
+      continue;
+    }
+    if (!(path.flags[i] & PATH_FRAME_CACHED)) {
+      continue;
+    }
+    const mc::PosePtr pose = mc::frame_data(subject.handle, path.frame_start + i).poses;
+    float4x4 matrix = pose->object_to_world;
+    if (bone_index >= 0) {
+      matrix = matrix * pose->pose_mats[bone_index];
+    }
+    if (!path.axes.is_empty()) {
+      for (const int axis : IndexRange(3)) {
+        path.axes[i][axis] = math::normalize(float3(matrix[axis]));
+      }
+    }
+    for (const int k : path.tracers.index_range()) {
+      path.tracers[k][i] = math::transform_point(matrix, points[k]);
+    }
+  }
+}
+
+/** True when the shown rotation differs between two frames: an object or bone that turns on the
+ * spot has a path to show although its point never moves. */
+bool rotation_changes(const PathData &path)
+{
+  int first = -1;
+  for (const int i : path.flags.index_range()) {
+    if (!(path.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD))) {
+      continue;
+    }
+    if (first < 0) {
+      first = i;
+      continue;
+    }
+    for (const Array<float3> &tracer : path.tracers) {
+      if (math::distance_squared(tracer[i], tracer[first]) > 1e-10f) {
+        return true;
+      }
+    }
+    if (!path.axes.is_empty()) {
+      for (const int axis : IndexRange(3)) {
+        if (math::distance_squared(path.axes[i][axis], path.axes[first][axis]) > 1e-8f) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/** \a bone_index is -1 for the object origin. Null when nothing of it moves over the range. */
 std::shared_ptr<const PathData> build_path(const Subject &subject,
                                            SubjectState &state,
                                            const int bone_index,
@@ -675,7 +817,10 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   /* While a path of the object is dragged none of its paths may vanish. */
   const bool held = runtime().hold.active && previous &&
                     runtime().hold.ref.object == subject.ob->id.name + 2;
-  if (!held && path_is_static(*path)) {
+  if (settings.rotation_axes || settings.tracers) {
+    build_rotation(subject, state, bone_index, use_head, previous, *path);
+  }
+  if (!held && path_is_static(*path) && !rotation_changes(*path)) {
     /* Held points keep a moving path here while it is refilled, so this does not blink. */
     return nullptr;
   }
@@ -1278,10 +1423,13 @@ void snapshot_ghosts(const int cfra, Snapshot &snapshot)
           break;
         }
       }
+      /* The heat map replaces the before and after colours, also for a subject without a path
+       * (nothing selected to take the speed from): it is grey then. */
+      g.use_heat = true;
+      g.heat = float3(0.6f);
       if (path) {
         const int i = std::clamp(
             key.frame - path->frame_start, 0, int(path->positions.size()) - 1);
-        g.use_heat = true;
         g.heat = settings.path_color == PATH_COLOR_EVENNESS ?
                      path->colors[i] :
                      ramp_color(ramp_speed, path->speed[i] / path->speed_scale);
@@ -1947,7 +2095,9 @@ void tick(bContext *C)
       continue;
     }
     if (report.animation_changed || report.all_frames) {
-      r.subjects.lookup_or_add_default(s.handle.id).keys_valid = false;
+      SubjectState &changed_state = r.subjects.lookup_or_add_default(s.handle.id);
+      changed_state.keys_valid = false;
+      changed_state.tracer_points_count = 0;
       r.dirty = true;
     }
     /* Selecting keys and locking channels changes no key and tags nothing the cache sees. */
@@ -2679,12 +2829,9 @@ wmOperatorStatus set_exec(bContext *C, wmOperator *op)
     r.dirty = true;
     return OPERATOR_FINISHED;
   }
-  /* Timing of the hover and fades, not stored. */
+  /* Timing of the hover, not stored. */
   const std::pair<const char *, float *> floats[] = {
       {"dwell", &settings.dwell},
-      {"hover_fade_in", &settings.hover_fade_in},
-      {"hover_fade_out", &settings.hover_fade_out},
-      {"onion_fade", &settings.onion_fade},
       {"grace", &settings.grace},
       {"keep_previous", &settings.keep_previous},
       {"pick_fast_factor", &settings.pick_fast_factor}};
@@ -2749,6 +2896,46 @@ PickHit pick_path_point(bContext *C, ARegion *region, const Snapshot &snapshot, 
     return {};
   }
   return hit;
+}
+
+PickHit pick_path_segment(bContext *C,
+                          ARegion *region,
+                          const Snapshot &snapshot,
+                          const float2 &mval)
+{
+  const Set<uint32_t> visible = view_visible_objects(C);
+  const float reach = snapshot.settings.pick_radius * PICK_DOT_RATIO * UI_SCALE_FAC;
+  PickHit result;
+  float best = reach;
+  for (const int pi : snapshot.paths.index_range()) {
+    const PathData &path = *snapshot.paths[pi];
+    if (!path.editable || !visible.contains(path.object_uid)) {
+      continue;
+    }
+    const uint8_t have = PATH_FRAME_CACHED | PATH_FRAME_HELD;
+    for (const int i : path.positions.index_range().drop_back(1)) {
+      float2 a, b;
+      if (!(path.flags[i] & have) || !(path.flags[i + 1] & have) ||
+          !project_point(region, path.positions[i], a) ||
+          !project_point(region, path.positions[i + 1], b))
+      {
+        continue;
+      }
+      const float2 segment = b - a;
+      const float length_sq = math::dot(segment, segment);
+      const float u = length_sq > 0.0f ?
+                          std::clamp(math::dot(mval - a, segment) / length_sq, 0.0f, 1.0f) :
+                          0.0f;
+      const float d = math::distance(a + u * segment, mval);
+      if (d < best) {
+        best = d;
+        const int point = u < 0.5f ? i : i + 1;
+        const bool key = snapshot.settings.keys && (path.flags[point] & PATH_FRAME_KEY);
+        result = {key ? PickKind::Key : PickKind::Dot, pi, point, 0, d};
+      }
+    }
+  }
+  return result;
 }
 
 bool pick_to_ref(const Snapshot &snapshot, const PickHit &hit, KeyRef &r_ref)

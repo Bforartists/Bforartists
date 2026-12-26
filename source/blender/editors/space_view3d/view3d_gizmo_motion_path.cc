@@ -18,6 +18,10 @@
  * Drawing: the paths and key points are drawn by the overlay, this draws what belongs to the
  * interaction on top: handles of selected keys, the highlight, the dragged point and the guide
  * arc. It only reads the immutable snapshot, on the main thread.
+ *
+ * Handles look like those of curve Edit Mode: the theme's handle colour of their type, its vertex
+ * colours and Vertex Size for the end points, its Edge Width for the lines. Like the overlays
+ * they are smoothed with the Overlay Smooth Wires preference only.
  */
 
 #include "BLI_listbase.hh"
@@ -151,6 +155,31 @@ void draw_lines(const Span<float3> pairs,
   immUnbindProgram();
 }
 
+/** Round points with a smooth edge or a hard one, as the Overlay Smooth Wires preference says. */
+void draw_handle_point(const float3 &point, const float size, const float color[4])
+{
+  GPUVertFormat *format = immVertexFormat();
+  const uint pos = GPU_vertformat_attr_add(format, "pos", gpu::VertAttrType::SFLOAT_32_32_32);
+  if (U.gpu_flag & USER_GPU_FLAG_OVERLAY_SMOOTH_WIRE) {
+    immBindBuiltinProgram(GPU_SHADER_3D_POINT_UNIFORM_SIZE_UNIFORM_COLOR_AA);
+    immUniform1f("size", size);
+    immUniformColor4fv(color);
+    immBegin(GPU_PRIM_POINTS, 1);
+  }
+  else {
+    const uint col = GPU_vertformat_attr_add(
+        format, "color", gpu::VertAttrType::SFLOAT_32_32_32_32);
+    const uint siz = GPU_vertformat_attr_add(format, "size", gpu::VertAttrType::SFLOAT_32);
+    immBindBuiltinProgram(GPU_SHADER_3D_POINT_VARYING_SIZE_VARYING_COLOR);
+    immBegin(GPU_PRIM_POINTS, 1);
+    immAttr4fv(col, color);
+    immAttr1f(siz, size);
+  }
+  immVertex3fv(pos, point);
+  immEnd();
+  immUnbindProgram();
+}
+
 /** Theme colour of a handle of the type, selected keys use the selection colours. */
 int handle_color(const int type)
 {
@@ -184,6 +213,8 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   const GPUDepthTest depth = GPU_depth_test_get();
   GPU_depth_test(GPU_DEPTH_NONE);
   GPU_program_point_size(true);
+  const bool line_smooth = GPU_line_smooth_get();
+  GPU_line_smooth((U.gpu_flag & USER_GPU_FLAG_OVERLAY_SMOOTH_WIRE) != 0);
   float color[4];
 
   /* The guide: the arc from before the edit. In a time slip or a spacing edit the path keeps its
@@ -191,9 +222,16 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
    * see-through so the frame dots, which show the timing, stay readable under it. */
   if (feedback && feedback->guide.size() > 1 && feedback->kind != EditKind::Move) {
     ui::theme::get_color_4fv(TH_GIZMO_HI, color);
-    color[3] = 0.3f;
-    draw_lines(feedback->guide, 9.0f * scale, color, true);
+    color[3] = 0.45f;
+    draw_lines(feedback->guide, 4.0f * scale, color, true);
   }
+
+  /* The sizes of curve Edit Mode, as the overlay engine computes them. */
+  const float handle_width = std::max(1.0f, ui::theme::get_value_f(TH_EDGE_WIDTH)) * U.pixelsize;
+  const float handle_size = 2.0f * U.pixelsize *
+                            std::max(1.0f,
+                                     ui::theme::get_value_f(TH_VERTEX_SIZE) * float(M_SQRT2) *
+                                         0.5f);
 
   /* The overlay draws the paths of shown objects only, handles without a path must not stay. */
   const Set<uint32_t> visible = view_visible_objects(C);
@@ -209,8 +247,10 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
         ui::theme::get_color_4fv(handle_color(handle.type[side]), color);
         color[3] = 1.0f;
         const float3 line[2] = {handle.key, handle.pos[side]};
-        draw_lines(Span(line, 2), 1.5f * scale, color, false);
-        draw_points(Span(&handle.pos[side], 1), vertex * 2.0f, color);
+        draw_lines(Span(line, 2), handle_width, color, false);
+        ui::theme::get_color_4fv(handle.selected[side] ? TH_VERTEX_SELECT : TH_VERTEX, color);
+        color[3] = 1.0f;
+        draw_handle_point(handle.pos[side], handle_size, color);
       }
     }
   }
@@ -256,6 +296,7 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
     draw_points(Span(&point, 1), vertex * 3.0f, color);
   }
 
+  GPU_line_smooth(line_smooth);
   GPU_program_point_size(false);
   GPU_depth_test(depth);
   GPU_blend(GPU_BLEND_NONE);

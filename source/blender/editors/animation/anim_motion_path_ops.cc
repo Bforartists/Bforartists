@@ -8,9 +8,10 @@
  * BFA - Motion View: the operators of path editing. BFA-only, see ED_anim_motion_path.hh.
  *
  * They are called by the keymap of the path gizmo (#path_keymap_ensure), so they only get events
- * while the mouse is on a path point, and they can be called with explicit properties (Adjust Last
- * Operation, scripts, tests). Only a running drag or box is modal: an operator that stays on
- * would stop autosave.
+ * while the mouse is on a path point (the double click that inserts a key is in the "3D View"
+ * keymap, it also works between two points and passes on everywhere else), and they can be called
+ * with explicit properties (Adjust Last Operation, scripts, tests). Only a running drag or box is
+ * modal: an operator that stays on would stop autosave.
  *
  * Threading: main thread only. Undo: one step for a finished edit, none for a cancelled one or a
  * click that changes nothing.
@@ -47,6 +48,7 @@
 
 #include "WM_api.hh"
 #include "WM_keymap.hh"
+#include "WM_toolsystem.hh"
 #include "WM_types.hh"
 
 #include "ED_screen.hh"
@@ -165,6 +167,30 @@ wmOperatorStatus select_exec(bContext *C, wmOperator *op)
   return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
 }
 
+bool select_tool_active(bContext *C)
+{
+  const bToolRef *tool = WM_toolsystem_ref_from_context(C);
+  return tool && StringRef(tool->idname).startswith("builtin.select");
+}
+
+/**
+ * Select what is behind a frame dot, as a click with a selection tool does, but keep the selection
+ * when there is nothing: deselecting would take away the path under the mouse, and with it the
+ * second click of a double click.
+ */
+wmOperatorStatus select_behind(bContext *C, const wmEvent *event)
+{
+  wmOperatorType *ot = WM_operatortype_find("VIEW3D_OT_select", true);
+  if (!ot) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  PointerRNA props = WM_operator_properties_create_ptr(ot);
+  RNA_boolean_set(&props, "deselect_all", false);
+  WM_operator_name_call_ptr(C, ot, wm::OpCallContext::InvokeRegionWin, &props, event);
+  WM_operator_properties_free(&props);
+  return OPERATOR_CANCELLED;
+}
+
 wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event)
 {
   if (!RNA_struct_property_is_set(op->ptr, "object")) {
@@ -178,6 +204,9 @@ wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event
      * normal selection, or objects and bones behind a path could not be clicked: a path has a dot
      * on every frame. Key points keep the click. */
     if (hit.kind == PickKind::Dot && !menu) {
+      if (!RNA_boolean_get(op->ptr, "toggle") && select_tool_active(C)) {
+        return select_behind(C, event);
+      }
       return OPERATOR_PASS_THROUGH;
     }
     ref_set(op, ref);
@@ -233,7 +262,7 @@ wmOperatorStatus box_exec(bContext *C, wmOperator *op)
     }
   }
   return select_columns(C, refs, RNA_enum_get(op->ptr, "action")) ? OPERATOR_FINISHED :
-                                                                  OPERATOR_CANCELLED;
+                                                                    OPERATOR_CANCELLED;
 }
 
 wmOperatorStatus box_invoke(bContext *C, wmOperator *op, const wmEvent *event)
@@ -579,8 +608,53 @@ wmOperatorStatus insert_exec(bContext *C, wmOperator *op)
   return insert_key_column(C, ref, op->reports) ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
 }
 
+/**
+ * The frame dot under a double click, also between two points of a path. Every other double click
+ * goes on: away from the paths, on a key point or a handle (they do what a click does), and while
+ * the paths can't be clicked.
+ */
+bool double_click_point(bContext *C, const wmEvent *event, KeyRef &r_ref)
+{
+  const View3D *v3d = CTX_wm_view3d(C);
+  ARegion *region = CTX_wm_region(C);
+  if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW ||
+      (v3d->flag2 & V3D_HIDE_OVERLAYS) || (v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS) ||
+      (v3d->gizmo_flag & V3D_GIZMO_HIDE) || !path_edit_available(C))
+  {
+    return false;
+  }
+  PickHit hit = pick_at(C, event_mval(event), r_ref);
+  if (hit.kind == PickKind::None) {
+    const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+    if (!snapshot) {
+      return false;
+    }
+    hit = pick_path_segment(C, region, *snapshot, event_mval(event));
+    if (!pick_to_ref(*snapshot, hit, r_ref)) {
+      return false;
+    }
+    const ID *ob = BKE_libblock_find_name(CTX_data_main(C), ID_OB, r_ref.object.c_str());
+    if (!ob || ob->session_uid != snapshot->paths[hit.path]->object_uid) {
+      return false;
+    }
+  }
+  return hit.kind == PickKind::Dot && !r_ref.object.empty();
+}
+
 wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event)
 {
+  if (!RNA_struct_property_is_set(op->ptr, "object") && event->type == LEFTMOUSE &&
+      event->val == KM_DBL_CLICK)
+  {
+    KeyRef ref;
+    if (!double_click_point(C, event, ref)) {
+      return OPERATOR_PASS_THROUGH;
+    }
+    ref_set(op, ref);
+    const wmOperatorStatus status = insert_exec(C, op);
+    refresh_now(C);
+    return status;
+  }
   /* From the keymap: the point under the mouse. From a menu: the point it was opened on. */
   if (!RNA_struct_property_is_set(op->ptr, "object") && event->type == LEFTMOUSE &&
       (event->modifier & KM_CTRL))
@@ -682,11 +756,7 @@ void ANIM_OT_motion_path_select_box(wmOperatorType *ot)
       {SEL_OP_SUB, "SUB", 0, "Subtract", "Subtract existing selection"},
   };
   rna::StructBuilder srna = ot->srna;
-  srna.add_enum("action")
-      .label("Mode")
-      .items(action_items)
-      .default_value(SEL_OP_SET)
-      .skip_save();
+  srna.add_enum("action").label("Mode").items(action_items).default_value(SEL_OP_SET).skip_save();
 }
 
 void ANIM_OT_motion_path_edit(wmOperatorType *ot)
