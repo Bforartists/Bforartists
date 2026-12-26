@@ -83620,3 +83620,341 @@ msgstr "Rotação base da ponta do pincel em torno do seu centro\nAtalho no mapa
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotação da textura de estêncil\nAtalho no mapa de teclas padrão: Ctrl + arrastar com o botão direito\nAtalho da textura de máscara no mapa de teclas padrão: Ctrl + Alt + arrastar com o botão direito"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "Lento é frio, rápido é quente"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "Uniformidade"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "Uniforme é verde, brusco é vermelho"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "Uma cor para o caminho inteiro"
+
+# BFA - machine translated, please review
+msgid "Scene Range"
+msgstr "Intervalo da cena / pré-visualização"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "O intervalo de reprodução inteiro"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "Apenas quadros próximos ao quadro atual"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "Como na cena"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "Usar a subdivisão de visualização dos modificadores"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "Visão de movimento"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "Configurações dos caminhos em tempo real e das cascas de cebola"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "Mostrar caminhos em tempo real e cascas de cebola dos ossos ou objetos selecionados"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "Caminhos em tempo real dos ossos ou objetos selecionados, atualizados conforme você edita"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Colorir por"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "O que a cor de um caminho mostra"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "Quais quadros os caminhos abrangem"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "Quadros do caminho antes do quadro atual"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "Quadros do caminho depois do quadro atual"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "Opacidade dos caminhos"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "Espessura da linha do caminho"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "Pontos de quadro"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "Um ponto em cada quadro"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "Marcas de espaçamento"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "Uma marca curta cruzando o caminho em cada quadro, para o espaçamento ser lido como timing"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "Pontos onde estão os quadros-chave"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "Escala de velocidade"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Distância por quadro que recebe a cor mais quente, 0 é automático"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "Cópias translúcidas do personagem em outros quadros"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins before the current frame"
+msgstr "Número de cascas de cebola antes do quadro atual"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins after the current frame"
+msgstr "Número de cascas de cebola depois do quadro atual"
+
+# BFA - machine translated, please review
+msgid "Frames between two onion skins"
+msgstr "Quadros entre duas cascas de cebola"
+
+# BFA - machine translated, please review
+msgid "Show All"
+msgstr "Mostrar tudo"
+
+# BFA - machine translated, please review
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "Cascas de cebola ao longo de todo o intervalo em vez de ao redor de um quadro"
+
+# BFA - machine translated, please review
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "Máximo de cascas de cebola mostradas de uma vez. Um intervalo mais longo usa passos maiores"
+
+# BFA - machine translated, please review
+msgid "Show on Hover"
+msgstr "Mostrar ao passar"
+
+# BFA - machine translated, please review
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "Mostrar a casca de cebola do quadro sob o mouse em um caminho"
+
+# BFA - machine translated, please review
+msgid "Opacity of the onion skins"
+msgstr "Opacidade das cascas de cebola"
+
+# BFA - machine translated, please review
+msgid "Onion skins fade the further they are in time"
+msgstr "As cascas de cebola ficam mais fracas quanto mais distantes no tempo"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest onion skin is"
+msgstr "Quanto mais fraca é a casca de cebola mais distante"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "Mapa de calor"
+
+# BFA - machine translated, please review
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Tingir as cascas de cebola com a cor do caminho em seu quadro"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Usar suas próprias cores em vez das cores de quadro do tema"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins before the current frame"
+msgstr "Cor das cascas de cebola antes do quadro atual"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins after the current frame"
+msgstr "Cor das cascas de cebola depois do quadro atual"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "Mostrar durante a reprodução"
+
+# BFA - machine translated, please review
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "Manter as cascas de cebola visíveis enquanto a animação é reproduzida"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "Nível máximo de subdivisão das cascas de cebola, menor é mais rápido"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "Memória (MB)"
+
+# BFA - machine translated, please review
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "Memória para as cascas de cebola de um personagem, 0 é sem limite"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "Máx. de objetos"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "Máximo de objetos com caminhos ao mesmo tempo"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "Estado do cache"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "Mostrar na visualização o quanto o cache de movimento está preenchido"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "Raio de seleção"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "Quão perto o mouse precisa estar de um ponto do caminho para selecioná-lo"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "simulação de tecido"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "simulação de corpo macio"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "cabelo ou partículas"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "física de corpo rígido"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "simulação de fluido"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "pintura dinâmica"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "oceano pré-calculado"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "simulação pré-calculada"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "modificador Construir"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "nós de geometria que usam o tempo da cena"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "simulação de nós de geometria"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "simulação de IK"
+
+# BFA - machine translated, please review
+msgid "No onion skin for {}: {}"
+msgstr "Sem casca de cebola para {}: {}"
+
+# BFA - machine translated, please review
+msgid "No path or onion skin for {}: {}"
+msgstr "Sem caminho nem casca de cebola para {}: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "A visão de movimento funciona no modo Objeto e no modo Pose"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "A visão de movimento precisa de uma janela"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "Ative a visão de movimento primeiro"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "Nenhum caminho em tempo real para pré-calcular"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "Os caminhos precisam de um intervalo de dois quadros ou mais"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "Mostrar ou ocultar caminhos em tempo real e cascas de cebola nas visualizações 3D"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "Pré-calcular em caminhos legados"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "Guardar os caminhos em tempo real como caminhos do Blender, nos mesmos quadros. “Gravar à Câmera Ativa” é respeitado: esse caminho fica no espaço da câmera e difere do caminho em tempo real"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "Caminho legado"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "Visão de movimento"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "Pré-calcular em caminhos legados"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "Cache de movimento: preenchendo {}/{}"
+
+# BFA - machine translated, please review
+msgid "Onion Skin"
+msgstr "Cascas de Cebola"
+
+# BFA - machine translated, please review
+msgid "Custom Colors"
+msgstr "Cores Personalizadas"
+
+# BFA - machine translated, please review
+msgid "Cannot edit external library data"
+msgstr "Não é possível editar dados de uma biblioteca externa"

@@ -99,6 +99,7 @@ _modules = [
     "space_userpref",
     "space_view3d",
     "space_view3d_sidebar",
+    "space_view3d_bfa_motion_view",  # BFA - Motion View drop-down and panels
     "space_view3d_toolbar",
 
     # bfa - toolbar

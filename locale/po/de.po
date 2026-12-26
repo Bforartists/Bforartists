@@ -74859,3 +74859,329 @@ msgstr "Grunddrehung der Pinselspitze um ihren Mittelpunkt\nTastenkürzel in der
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Drehung der Schablonentextur\nTastenkürzel in der Standard-Tastenbelegung: Strg + Ziehen mit rechter Maustaste\nTastenkürzel für die Maskentextur in der Standard-Tastenbelegung: Strg + Alt + Ziehen mit rechter Maustaste"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "Langsam ist kühl, schnell ist warm"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "Gleichmäßigkeit"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "Gleichmäßig ist grün, ruckartig ist rot"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "Eine Farbe für den ganzen Pfad"
+
+# BFA - machine translated, please review
+msgid "Scene Range"
+msgstr "Szenen-/Vorschaubereich"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "Der gesamte Wiedergabebereich"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "Nur Einzelbilder nahe dem aktuellen Einzelbild"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "Wie in der Szene"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "Die Unterteilung der Modifikatoren für die Ansicht verwenden"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "Bewegungsansicht"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "Einstellungen der Live-Bewegungspfade und Zwiebelhäute"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "Live-Bewegungspfade und Zwiebelhäute der ausgewählten Knochen oder Objekte anzeigen"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "Live-Bewegungspfade der ausgewählten Knochen oder Objekte, beim Bearbeiten aktualisiert"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Färben nach"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "Was die Farbe eines Pfads anzeigt"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "Welche Einzelbilder die Pfade umfassen"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "Einzelbilder des Pfads vor dem aktuellen Einzelbild"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "Einzelbilder des Pfads nach dem aktuellen Einzelbild"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "Deckkraft der Pfade"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "Dicke der Pfadlinie"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "Einzelbildpunkte"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "Ein Punkt an jedem Einzelbild"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "Abstandsmarken"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "Eine kurze Marke quer zum Pfad an jedem Einzelbild, damit die Abstände das Timing zeigen"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "Punkte, an denen die Schlüsselbilder liegen"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "Geschwindigkeitsskala"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Strecke pro Einzelbild, die die wärmste Farbe erhält, 0 ist automatisch"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "Durchsichtige Kopien der Figur an anderen Einzelbildern"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins before the current frame"
+msgstr "Anzahl der Zwiebelhäute vor dem aktuellen Einzelbild"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins after the current frame"
+msgstr "Anzahl der Zwiebelhäute nach dem aktuellen Einzelbild"
+
+# BFA - machine translated, please review
+msgid "Frames between two onion skins"
+msgstr "Einzelbilder zwischen zwei Zwiebelhäuten"
+
+# BFA - machine translated, please review
+msgid "Show All"
+msgstr "Alle anzeigen"
+
+# BFA - machine translated, please review
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "Zwiebelhäute über den ganzen Bereich statt um ein Einzelbild herum"
+
+# BFA - machine translated, please review
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "Höchstzahl gleichzeitig gezeigter Zwiebelhäute. Ein längerer Bereich bekommt größere Schritte"
+
+# BFA - machine translated, please review
+msgid "Show on Hover"
+msgstr "Beim Überfahren zeigen"
+
+# BFA - machine translated, please review
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "Die Zwiebelhaut des Einzelbilds unter der Maus auf einem Pfad anzeigen"
+
+# BFA - machine translated, please review
+msgid "Opacity of the onion skins"
+msgstr "Deckkraft der Zwiebelhäute"
+
+# BFA - machine translated, please review
+msgid "Onion skins fade the further they are in time"
+msgstr "Zwiebelhäute verblassen, je weiter sie zeitlich entfernt sind"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest onion skin is"
+msgstr "Wie viel schwächer die entfernteste Zwiebelhaut ist"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "Heatmap"
+
+# BFA - machine translated, please review
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Zwiebelhäute mit der Pfadfarbe ihres Einzelbilds einfärben"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Eigene Farben anstelle der Einzelbildfarben des Themas verwenden"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins before the current frame"
+msgstr "Farbe der Zwiebelhäute vor dem aktuellen Einzelbild"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins after the current frame"
+msgstr "Farbe der Zwiebelhäute nach dem aktuellen Einzelbild"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "Während der Wiedergabe anzeigen"
+
+# BFA - machine translated, please review
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "Die Zwiebelhäute während der Animationswiedergabe sichtbar lassen"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "Höchste Unterteilungsstufe der Zwiebelhäute, niedriger ist schneller"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "Speicher (MB)"
+
+# BFA - machine translated, please review
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "Speicher für die Zwiebelhäute einer Figur, 0 ist unbegrenzt"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "Max. Objekte"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "Höchstzahl der Objekte, die gleichzeitig Pfade erhalten"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "Cache-Status"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "In der Ansicht anzeigen, wie weit der Bewegungscache gefüllt ist"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "Auswahlradius"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "Wie nah die Maus an einem Pfadpunkt sein muss, um ihn zu treffen"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "Stoffsimulation"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "Weichkörpersimulation"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "Haare oder Partikel"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "Starrkörperphysik"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "Flüssigkeitssimulation"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "Dynamische Farbe"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "Gebackener Ozean"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "Gebackene Simulation"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "Build-Modifikator"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "Geometry Nodes, die die Szenenzeit verwenden"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "Geometry-Nodes-Simulation"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "IK-Simulation"
+
+# BFA - machine translated, please review
+msgid "No onion skin for {}: {}"
+msgstr "Keine Zwiebelhaut für {}: {}"
+
+# BFA - machine translated, please review
+msgid "No path or onion skin for {}: {}"
+msgstr "Kein Pfad und keine Zwiebelhaut für {}: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "Die Bewegungsansicht funktioniert im Objektmodus und im Posemodus"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "Die Bewegungsansicht benötigt ein Fenster"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "Zuerst die Bewegungsansicht einschalten"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "Kein Live-Bewegungspfad zum Backen"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "Bewegungspfade benötigen einen Bereich von mindestens zwei Einzelbildern"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "Live-Bewegungspfade und Zwiebelhäute in den 3D-Ansichten ein- oder ausblenden"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "In alte Bewegungspfade backen"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "Die Live-Bewegungspfade als Blender-Bewegungspfade über dieselben Einzelbilder speichern. „Auf aktive Kamera backen“ wird befolgt: Dieser Pfad liegt im Kameraraum und weicht vom Live-Pfad ab"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "Alter Bewegungspfad"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "Bewegungsansicht"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "In alte Bewegungspfade backen"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "Bewegungs-Cache: wird gefüllt {}/{}"

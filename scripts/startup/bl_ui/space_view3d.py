@@ -29,6 +29,7 @@ from bl_ui.properties_grease_pencil_common import (
 from bl_ui.space_toolsystem_common import (
     ToolActivePanelHelper,
 )
+from bl_ui import space_view3d_bfa_motion_view  # BFA - Motion View header button and menu entries
 from bpy.app.translations import (
     pgettext_iface as iface_,
     pgettext_rpt as rpt_,
@@ -1229,6 +1230,8 @@ class VIEW3D_HT_header(Header):
             object_mode in {"EDIT_ARMATURE", "OBJECT"} and VIEW3D_PT_overlay_bones.is_using_wireframe(context)
         ):
             sub.popover(panel="VIEW3D_PT_overlay_bones", text="", icon="POSE_HLT")
+
+        space_view3d_bfa_motion_view.draw_header_button(row, context)  # BFA - Motion View
 
         row = layout.row()
         row.active = (object_mode == "EDIT") or (shading.type in {"WIREFRAME", "SOLID"})
@@ -4206,6 +4209,10 @@ class VIEW3D_MT_object_animation(Menu):
         layout.separator()
 
         layout.operator("anim.rotation_mode_convert", icon="CONVERT_ROTATION_MODE")  # BFA - Icon Added
+
+        # BFA - Motion View: live motion paths and onion skins
+        layout.separator()
+        space_view3d_bfa_motion_view.draw_menu_entries(layout)
 
 
 class VIEW3D_MT_object_rigid_body(Menu):

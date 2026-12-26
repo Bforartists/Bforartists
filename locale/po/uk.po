@@ -104704,3 +104704,329 @@ msgstr "Базовий поворот кінчика пензля навколо
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Поворот текстури трафарету\nГаряча клавіша в типовій розкладці: Ctrl + перетягування правою кнопкою миші\nГаряча клавіша текстури маски в типовій розкладці: Ctrl + Alt + перетягування правою кнопкою миші"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "Повільно — холодний колір, швидко — теплий"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "Рівномірність"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "Рівномірно — зелений, ривками — червоний"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "Один колір для всієї траєкторії"
+
+# BFA - machine translated, please review
+msgid "Scene Range"
+msgstr "Діапазон сцени / перегляду"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "Увесь діапазон відтворення"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "Лише кадри поблизу поточного"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "Як у сцені"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "Використовувати поділ модифікаторів для огляду"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "Огляд руху"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "Налаштування траєкторій наживо та кальки"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "Показувати траєкторії наживо та кальку вибраних кісток або об'єктів"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "Траєкторії вибраних кісток або об'єктів наживо, оновлюються під час редагування"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Колір за"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "Що показує колір траєкторії"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "Які кадри охоплюють траєкторії"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "Кадри траєкторії до поточного кадру"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "Кадри траєкторії після поточного кадру"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "Непрозорість траєкторій"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "Товщина лінії траєкторії"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "Точки кадрів"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "Точка на кожному кадрі"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "Позначки інтервалів"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "Коротка позначка впоперек траєкторії на кожному кадрі, щоб за інтервалами читався таймінг"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "Точки, де стоять ключові кадри"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "Шкала швидкості"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Відстань за кадр, що отримує найтепліший колір, 0 — автоматично"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "Напівпрозорі копії персонажа в інших кадрах"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins before the current frame"
+msgstr "Кількість шарів кальки до поточного кадру"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins after the current frame"
+msgstr "Кількість шарів кальки після поточного кадру"
+
+# BFA - machine translated, please review
+msgid "Frames between two onion skins"
+msgstr "Кадрів між двома шарами кальки"
+
+# BFA - machine translated, please review
+msgid "Show All"
+msgstr "Показати всі"
+
+# BFA - machine translated, please review
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "Калька по всьому діапазону, а не навколо одного кадру"
+
+# BFA - machine translated, please review
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "Найбільше шарів кальки, показаних одразу. Для довшого діапазону крок збільшується"
+
+# BFA - machine translated, please review
+msgid "Show on Hover"
+msgstr "Показувати при наведенні"
+
+# BFA - machine translated, please review
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "Показувати кальку кадру під мишею на траєкторії"
+
+# BFA - machine translated, please review
+msgid "Opacity of the onion skins"
+msgstr "Непрозорість кальки"
+
+# BFA - machine translated, please review
+msgid "Onion skins fade the further they are in time"
+msgstr "Що далі в часі, то блідіша калька"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest onion skin is"
+msgstr "Наскільки блідіший найдальший шар кальки"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "Теплова карта"
+
+# BFA - machine translated, please review
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Забарвлювати кальку кольором траєкторії її кадру"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Використовувати власні кольори замість кольорів кадрів теми"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins before the current frame"
+msgstr "Колір кальки до поточного кадру"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins after the current frame"
+msgstr "Колір кальки після поточного кадру"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "Показувати під час відтворення"
+
+# BFA - machine translated, please review
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "Залишати кальку видимою під час відтворення анімації"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "Найвищий рівень поділу кальки, нижче — швидше"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "Пам'ять (МБ)"
+
+# BFA - machine translated, please review
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "Пам'ять для кальки одного персонажа, 0 — без обмеження"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "Макс. об'єктів"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "Найбільша кількість об'єктів із траєкторіями водночас"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "Стан кешу"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "Показувати у вікні огляду заповнення кешу руху"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "Радіус вибору"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "Наскільки близько має бути миша до точки траєкторії, щоб вибрати її"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "симуляція тканини"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "симуляція м'якого тіла"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "волосся або частинки"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "фізика твердих тіл"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "симуляція рідини"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "динамічна фарба"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "запечений океан"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "запечена симуляція"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "модифікатор «Побудова»"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "геометричні вузли, що використовують час сцени"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "симуляція геометричних вузлів"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "симуляція IK"
+
+# BFA - machine translated, please review
+msgid "No onion skin for {}: {}"
+msgstr "Немає кальки для {}: {}"
+
+# BFA - machine translated, please review
+msgid "No path or onion skin for {}: {}"
+msgstr "Немає траєкторії та кальки для {}: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "Огляд руху працює в режимі об'єкта та режимі пози"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "Для огляду руху потрібне вікно"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "Спочатку ввімкніть огляд руху"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "Немає траєкторій наживо для запікання"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "Траєкторіям потрібен діапазон із двох або більше кадрів"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "Показати або сховати траєкторії наживо та кальку в 3D-оглядах"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "Запекти в застарілі траєкторії"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "Зберегти траєкторії наживо як траєкторії Blender по тих самих кадрах. Параметр «Запікати в активну камеру» враховується: така траєкторія лежить у просторі камери й відрізняється від траєкторії наживо"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "Застаріла траєкторія"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "Огляд руху"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "Запекти в застарілі траєкторії"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "Кеш руху: заповнення {}/{}"

@@ -154713,3 +154713,35 @@ msgstr "Cut into selected items at an angle to create bevel or chamfer"
 msgctxt "ID"
 msgid "Data Type"
 msgstr "Data Type"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "One colour for the whole path"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Colour By"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "What the colour of a path shows"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Distance per frame that gets the warmest colour, 0 is automatic"
+
+# BFA - machine translated, please review
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Tint onion skins with the path colour of their frame"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Use your own colours instead of the frame colours of the theme"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins before the current frame"
+msgstr "Colour of the onion skins before the current frame"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins after the current frame"
+msgstr "Colour of the onion skins after the current frame"

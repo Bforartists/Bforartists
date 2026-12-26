@@ -443,6 +443,28 @@ class VIEW3D_PT_object_tab_snap(ToolsystemPanel):
         draw_entries(layout, context, entries)
 
 
+# BFA - Motion View: live motion paths and onion skins, Pose Mode has them in its Motion Paths panel
+class VIEW3D_PT_object_tab_motion_paths(ToolsystemPanel):
+    bl_label = "Motion View"
+    bl_category = "Object"
+    bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
+
+    @classmethod
+    def poll(cls, context):
+        view = context.space_data
+        return view.show_toolshelf_tabs == True and context.mode == 'OBJECT'
+
+    def draw(self, context):
+        layout = self.layout
+
+        entries = (
+            OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
+            OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
+        )
+
+        draw_entries(layout, context, entries)
+
+
 class VIEW3D_PT_object_tab_shading(ToolsystemPanel):
     bl_label = "Shading"
     bl_category = "Object"
@@ -2071,6 +2093,10 @@ class VIEW3D_PT_pose_tab_motion_paths(ToolsystemPanel):
         layout = self.layout
 
         entries = (
+            # BFA - Motion View: live motion paths and onion skins
+            OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
+            OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
+            Separator,
             OperatorEntry("pose.paths_calculate", text="Calculate", icon='MOTIONPATHS_CALCULATE'),
             OperatorEntry("pose.paths_clear", text="Clear", icon='MOTIONPATHS_CLEAR'),
             OperatorEntry("pose.paths_update", text="Update Armature Motion Paths", icon='MOTIONPATHS_UPDATE'),
@@ -2147,6 +2173,7 @@ classes = (
     VIEW3D_PT_object_tab_apply_delta,
     VIEW3D_PT_object_tab_snap,
     VIEW3D_PT_object_tab_shading,
+    VIEW3D_PT_object_tab_motion_paths,  # BFA - Motion View
 
     # Utility
     VIEW3D_PT_utility_tab_parent,

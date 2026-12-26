@@ -183588,3 +183588,325 @@ msgstr "Rotation de base de la pointe du pinceau autour de son centre\nRaccourci
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotation de la texture de pochoir\nRaccourci dans l’ensemble de raccourcis par défaut : Ctrl + glisser avec le bouton droit\nRaccourci de la texture de masque dans l’ensemble de raccourcis par défaut : Ctrl + Alt + glisser avec le bouton droit"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "Lent en froid, rapide en chaud"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "Régularité"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "Régulier en vert, saccadé en rouge"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "Une couleur pour toute la trajectoire"
+
+# BFA - machine translated, please review
+msgid "Scene Range"
+msgstr "Intervalle de la scène / de prévisualisation"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "Tout l'intervalle de lecture"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "Uniquement les images proches de l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "Comme dans la scène"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "Utiliser la subdivision de vue des modificateurs"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "Vue du mouvement"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "Réglages des trajectoires en direct et des pelures d'oignon"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "Afficher les trajectoires en direct et les pelures d'oignon des os ou objets sélectionnés"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "Trajectoires en direct des os ou objets sélectionnés, mises à jour pendant l'édition"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Colorer selon"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "Ce que montre la couleur d'une trajectoire"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "Les images couvertes par les trajectoires"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "Images de la trajectoire avant l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "Images de la trajectoire après l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "Opacité des trajectoires"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "Épaisseur de la ligne de trajectoire"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "Points d'images"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "Un point à chaque image"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "Repères d'espacement"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "Un petit trait en travers de la trajectoire à chaque image, pour lire le timing dans l'espacement"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "Points où se trouvent les images clés"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "Échelle de vitesse"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Distance par image qui reçoit la couleur la plus chaude, 0 pour automatique"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "Copies transparentes du personnage à d'autres images"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins before the current frame"
+msgstr "Nombre de pelures d'oignon avant l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins after the current frame"
+msgstr "Nombre de pelures d'oignon après l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "Frames between two onion skins"
+msgstr "Images entre deux pelures d'oignon"
+
+# BFA - machine translated, please review
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "Pelures d'oignon sur tout l'intervalle plutôt qu'autour d'une image"
+
+# BFA - machine translated, please review
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "Nombre maximal de pelures d'oignon affichées à la fois. Un intervalle plus long utilise des pas plus grands"
+
+# BFA - machine translated, please review
+msgid "Show on Hover"
+msgstr "Afficher au survol"
+
+# BFA - machine translated, please review
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "Afficher la pelure d'oignon de l'image située sous la souris sur une trajectoire"
+
+# BFA - machine translated, please review
+msgid "Opacity of the onion skins"
+msgstr "Opacité des pelures d'oignon"
+
+# BFA - machine translated, please review
+msgid "Onion skins fade the further they are in time"
+msgstr "Les pelures d'oignon s'estompent à mesure qu'elles s'éloignent dans le temps"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest onion skin is"
+msgstr "Atténuation de la pelure d'oignon la plus éloignée"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "Carte de chaleur"
+
+# BFA - machine translated, please review
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Teinter les pelures d'oignon avec la couleur de la trajectoire à leur image"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Utiliser vos couleurs au lieu des couleurs d'images du thème"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins before the current frame"
+msgstr "Couleur des pelures d'oignon avant l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins after the current frame"
+msgstr "Couleur des pelures d'oignon après l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "Afficher pendant la lecture"
+
+# BFA - machine translated, please review
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "Garder les pelures d'oignon visibles pendant la lecture de l'animation"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "Niveau de subdivision maximal des pelures d'oignon, plus bas est plus rapide"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "Mémoire (Mo)"
+
+# BFA - machine translated, please review
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "Mémoire pour les pelures d'oignon d'un personnage, 0 pour illimitée"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "Objets max."
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "Nombre maximal d'objets ayant des trajectoires en même temps"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "État du cache"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "Afficher dans la vue le remplissage du cache de mouvement"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "Rayon de sélection"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "Distance maximale entre la souris et un point de trajectoire pour le saisir"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "simulation de tissu"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "simulation de corps mou"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "cheveux ou particules"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "physique de corps rigides"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "simulation de fluide"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "peinture dynamique"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "océan précalculé"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "simulation précalculée"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "modificateur Construction"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "nœuds de géométrie utilisant le temps de la scène"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "simulation de nœuds de géométrie"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "simulation IK"
+
+# BFA - machine translated, please review
+msgid "No onion skin for {}: {}"
+msgstr "Pas de pelure d'oignon pour {} : {}"
+
+# BFA - machine translated, please review
+msgid "No path or onion skin for {}: {}"
+msgstr "Ni trajectoire ni pelure d'oignon pour {} : {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "La vue du mouvement fonctionne en mode Objet et en mode Pose"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "La vue du mouvement nécessite une fenêtre"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "Activez d'abord la vue du mouvement"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "Aucune trajectoire en direct à précalculer"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "Les trajectoires demandent un intervalle d'au moins deux images"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "Afficher ou masquer les trajectoires en direct et les pelures d'oignon dans les vues 3D"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "Précalculer en anciennes trajectoires"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "Enregistrer les trajectoires en direct en tant que trajectoires Blender, sur les mêmes images. « Précalculer dans la caméra active » est respecté : cette trajectoire est dans l'espace de la caméra et diffère de la trajectoire en direct"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "Ancienne trajectoire"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "Vue du mouvement"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "Précalculer en anciennes trajectoires"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "Cache de mouvement : remplissage {}/{}"

@@ -1879,9 +1879,14 @@ void ED_operatortypes_anim()
   /* BFA - Motion View: test operator of the motion cache, not part of release builds. */
   WM_operatortype_append(ANIM_OT_bfa_motion_cache_test);
 #endif
-  /* BFA - Motion View: start/stop and settings of the live motion paths. */
+  /* BFA - Motion View: start/stop and bake of the live motion paths, and the callbacks that
+   * start it again with a file that has it switched on. */
   WM_operatortype_append(ANIM_OT_bfa_motion_view_run);
+  WM_operatortype_append(ANIM_OT_bfa_motion_view_bake);
+#ifdef WITH_BFA_MOTION_VIEW_TESTS
   WM_operatortype_append(ANIM_OT_bfa_motion_view_set);
+#endif
+  ed::motion_view::register_callbacks();
 
 #ifndef NDEBUG
   WM_operatortype_append(ANIM_OT_debug_channel_list);

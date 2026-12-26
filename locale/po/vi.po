@@ -184988,3 +184988,325 @@ msgstr "Độ xoay cơ bản của đầu cọ quanh tâm của nó\nPhím tắt
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Độ xoay của kết cấu stencil\nPhím tắt trong bản đồ phím mặc định: Ctrl + kéo chuột phải\nPhím tắt kết cấu mặt nạ trong bản đồ phím mặc định: Ctrl + Alt + kéo chuột phải"
+
+# BFA - machine translated, please review
+msgid "Slow is cool, fast is warm"
+msgstr "Chậm là màu lạnh, nhanh là màu ấm"
+
+# BFA - machine translated, please review
+msgid "Evenness"
+msgstr "Độ đều"
+
+# BFA - machine translated, please review
+msgid "Smooth is green, jumpy is red"
+msgstr "Đều là xanh lá, giật là đỏ"
+
+# BFA - machine translated, please review
+msgid "One color for the whole path"
+msgstr "Một màu cho cả đường"
+
+# BFA - machine translated, please review
+msgid "Scene Range"
+msgstr "Phạm vi cảnh / xem trước"
+
+# BFA - machine translated, please review
+msgid "The whole playback range"
+msgstr "Toàn bộ phạm vi phát"
+
+# BFA - machine translated, please review
+msgid "Only frames near the current frame"
+msgstr "Chỉ các khung hình gần khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "As in Scene"
+msgstr "Theo cảnh"
+
+# BFA - machine translated, please review
+msgid "Use the viewport subdivision of the modifiers"
+msgstr "Dùng phân chia khung nhìn của các bộ sửa đổi"
+
+# BFA - machine translated, please review
+msgid "Motion View"
+msgstr "Khung Xem Chuyển Động"
+
+# BFA - machine translated, please review
+msgid "Settings of the live motion paths and onion skins"
+msgstr "Thiết lập đường chuyển động trực tiếp và vỏ hành"
+
+# BFA - machine translated, please review
+msgid "Show live motion paths and onion skins of the selected bones or objects"
+msgstr "Hiện đường chuyển động trực tiếp và vỏ hành của xương hoặc vật thể được chọn"
+
+# BFA - machine translated, please review
+msgid "Live motion paths of the selected bones or objects, updated as you edit"
+msgstr "Đường chuyển động trực tiếp của xương hoặc vật thể được chọn, cập nhật khi chỉnh sửa"
+
+# BFA - machine translated, please review
+msgid "Color By"
+msgstr "Tô màu theo"
+
+# BFA - machine translated, please review
+msgid "What the color of a path shows"
+msgstr "Màu của đường thể hiện điều gì"
+
+# BFA - machine translated, please review
+msgid "Which frames the paths cover"
+msgstr "Các khung hình mà đường bao gồm"
+
+# BFA - machine translated, please review
+msgid "Frames of the path before the current frame"
+msgstr "Khung hình của đường trước khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Frames of the path after the current frame"
+msgstr "Khung hình của đường sau khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Opacity of the paths"
+msgstr "Độ đục của các đường"
+
+# BFA - machine translated, please review
+msgid "Thickness of the path line"
+msgstr "Độ dày của nét đường"
+
+# BFA - machine translated, please review
+msgid "Frame Dots"
+msgstr "Chấm khung hình"
+
+# BFA - machine translated, please review
+msgid "A dot at every frame"
+msgstr "Một chấm ở mỗi khung hình"
+
+# BFA - machine translated, please review
+msgid "Spacing Ticks"
+msgstr "Vạch khoảng cách"
+
+# BFA - machine translated, please review
+msgid "A short mark across the path at every frame, so the spacing reads as timing"
+msgstr "Một vạch ngắn cắt ngang đường ở mỗi khung hình, nhờ khoảng cách mà thấy được nhịp"
+
+# BFA - machine translated, please review
+msgid "Points where the keyframes are"
+msgstr "Các điểm có khung khóa"
+
+# BFA - machine translated, please review
+msgid "Speed Scale"
+msgstr "Tỷ lệ tốc độ"
+
+# BFA - machine translated, please review
+msgid "Distance per frame that gets the warmest color, 0 is automatic"
+msgstr "Quãng đường mỗi khung nhận màu ấm nhất, 0 là tự động"
+
+# BFA - machine translated, please review
+msgid "See-through copies of the character at other frames"
+msgstr "Bản sao trong suốt của nhân vật ở các khung khác"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins before the current frame"
+msgstr "Số vỏ hành trước khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Number of onion skins after the current frame"
+msgstr "Số vỏ hành sau khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Frames between two onion skins"
+msgstr "Số khung giữa hai vỏ hành"
+
+# BFA - machine translated, please review
+msgid "Onion skins along the whole range instead of around one frame"
+msgstr "Vỏ hành dọc toàn bộ phạm vi thay vì quanh một khung"
+
+# BFA - machine translated, please review
+msgid "Most onion skins shown at once. A longer range gets bigger steps"
+msgstr "Số vỏ hành tối đa hiện cùng lúc. Phạm vi dài hơn dùng bước lớn hơn"
+
+# BFA - machine translated, please review
+msgid "Show on Hover"
+msgstr "Hiện khi trỏ"
+
+# BFA - machine translated, please review
+msgid "Show the onion skin of the frame under the mouse on a path"
+msgstr "Hiện vỏ hành của khung dưới con trỏ trên đường"
+
+# BFA - machine translated, please review
+msgid "Opacity of the onion skins"
+msgstr "Độ đục của vỏ hành"
+
+# BFA - machine translated, please review
+msgid "Onion skins fade the further they are in time"
+msgstr "Vỏ hành càng xa về thời gian càng mờ"
+
+# BFA - machine translated, please review
+msgid "How much weaker the farthest onion skin is"
+msgstr "Vỏ hành xa nhất mờ đi bao nhiêu"
+
+# BFA - machine translated, please review
+msgid "Heat Map"
+msgstr "Bản đồ nhiệt"
+
+# BFA - machine translated, please review
+msgid "Tint onion skins with the path color of their frame"
+msgstr "Nhuộm vỏ hành theo màu đường ở khung của nó"
+
+# BFA - machine translated, please review
+msgid "Use your own colors instead of the frame colors of the theme"
+msgstr "Dùng màu riêng thay cho màu khung hình của chủ đề"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins before the current frame"
+msgstr "Màu vỏ hành trước khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Color of the onion skins after the current frame"
+msgstr "Màu vỏ hành sau khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Show During Playback"
+msgstr "Hiện khi đang phát"
+
+# BFA - machine translated, please review
+msgid "Keep the onion skins visible while the animation plays"
+msgstr "Giữ vỏ hành hiển thị khi hoạt ảnh đang phát"
+
+# BFA - machine translated, please review
+msgid "Highest subdivision level of the onion skins, lower is faster"
+msgstr "Mức phân chia cao nhất của vỏ hành, thấp hơn thì nhanh hơn"
+
+# BFA - machine translated, please review
+msgid "Memory (MB)"
+msgstr "Bộ nhớ (MB)"
+
+# BFA - machine translated, please review
+msgid "Memory for the onion skins of one character, 0 is no limit"
+msgstr "Bộ nhớ cho vỏ hành của một nhân vật, 0 là không giới hạn"
+
+# BFA - machine translated, please review
+msgid "Max Objects"
+msgstr "Số vật thể tối đa"
+
+# BFA - machine translated, please review
+msgid "Most objects that get paths at once"
+msgstr "Số vật thể tối đa có đường cùng lúc"
+
+# BFA - machine translated, please review
+msgid "Cache Status"
+msgstr "Trạng thái bộ đệm"
+
+# BFA - machine translated, please review
+msgid "Show in the viewport how far the motion cache is filled"
+msgstr "Hiện trong khung nhìn mức đầy của bộ đệm chuyển động"
+
+# BFA - machine translated, please review
+msgid "Pick Radius"
+msgstr "Bán kính chọn"
+
+# BFA - machine translated, please review
+msgid "How close the mouse must be to a path point to pick it"
+msgstr "Con trỏ phải gần điểm trên đường bao nhiêu để chọn được"
+
+# BFA - machine translated, please review
+msgid "cloth simulation"
+msgstr "mô phỏng vải"
+
+# BFA - machine translated, please review
+msgid "soft body simulation"
+msgstr "mô phỏng vật thể mềm"
+
+# BFA - machine translated, please review
+msgid "hair or particles"
+msgstr "tóc hoặc hạt"
+
+# BFA - machine translated, please review
+msgid "rigid body physics"
+msgstr "vật lý vật rắn"
+
+# BFA - machine translated, please review
+msgid "fluid simulation"
+msgstr "mô phỏng chất lỏng"
+
+# BFA - machine translated, please review
+msgid "dynamic paint"
+msgstr "sơn động"
+
+# BFA - machine translated, please review
+msgid "baked ocean"
+msgstr "đại dương đã nướng"
+
+# BFA - machine translated, please review
+msgid "baked simulation"
+msgstr "mô phỏng đã nướng"
+
+# BFA - machine translated, please review
+msgid "Build modifier"
+msgstr "bộ sửa đổi Dựng dần"
+
+# BFA - machine translated, please review
+msgid "geometry nodes that use the scene time"
+msgstr "nút hình học dùng thời gian của cảnh"
+
+# BFA - machine translated, please review
+msgid "geometry nodes simulation"
+msgstr "mô phỏng nút hình học"
+
+# BFA - machine translated, please review
+msgid "IK simulation"
+msgstr "mô phỏng IK"
+
+# BFA - machine translated, please review
+msgid "No onion skin for {}: {}"
+msgstr "Không có vỏ hành cho {}: {}"
+
+# BFA - machine translated, please review
+msgid "No path or onion skin for {}: {}"
+msgstr "Không có đường hay vỏ hành cho {}: {}"
+
+# BFA - machine translated, please review
+msgid "Motion View works in Object Mode and Pose Mode"
+msgstr "Khung Xem Chuyển Động hoạt động ở Chế độ Vật thể và Chế độ Tư thế"
+
+# BFA - machine translated, please review
+msgid "Motion View needs a window"
+msgstr "Khung Xem Chuyển Động cần một cửa sổ"
+
+# BFA - machine translated, please review
+msgid "Switch Motion View on first"
+msgstr "Hãy bật Khung Xem Chuyển Động trước"
+
+# BFA - machine translated, please review
+msgid "No live motion path to bake"
+msgstr "Không có đường chuyển động trực tiếp để nướng"
+
+# BFA - machine translated, please review
+msgid "Motion paths need a range of two frames or more"
+msgstr "Đường chuyển động cần phạm vi từ hai khung hình trở lên"
+
+# BFA - machine translated, please review
+msgid "Show or hide live motion paths and onion skins in the 3D views"
+msgstr "Hiện hoặc ẩn đường chuyển động trực tiếp và vỏ hành trong khung nhìn 3D"
+
+# BFA - machine translated, please review
+msgid "Bake to Legacy Motion Paths"
+msgstr "Nướng thành Đường Chuyển Động Cũ"
+
+# BFA - machine translated, please review
+msgid "Store the live motion paths as Blender's motion paths, over the same frames. Bake to Active Camera is followed: that path is in camera space and differs from the live one"
+msgstr "Lưu đường chuyển động trực tiếp thành đường chuyển động của Blender, trên cùng các khung. Tuân theo \"Nướng cho Máy Quay Phim đang hoạt động\": đường đó nằm trong không gian máy quay và khác với đường trực tiếp"
+
+# BFA - reworded, Blender: "Motion Paths"
+msgid "Legacy Motion Path"
+msgstr "Đường Chuyển Động Cũ"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Motion View"
+msgstr "Khung Xem Chuyển Động"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bake to Legacy Motion Paths"
+msgstr "Nướng thành Đường Chuyển Động Cũ"
+
+# BFA - machine translated, please review
+msgid "Motion cache: filling {}/{}"
+msgstr "Bộ đệm chuyển động: đang nạp {}/{}"
