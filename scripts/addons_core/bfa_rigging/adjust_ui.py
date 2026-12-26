@@ -74,9 +74,13 @@ def draw_flat_options(layout, context, inline=False):
     layout.prop(wm, "bfa_rig_adj_parent", text="Attach pieces" if inline else "Attach pieces to bones")
     layout.operator("bfa_rig.adjust_flip", text="" if inline else "Flip root end", icon='ARROW_LEFTRIGHT')
     layout.operator("bfa_rig.adjust_flip_bend", text="" if inline else "Flip bend", icon='UV_SYNC_SELECT')
+    many = len(A.ADJ["parts"]) > 1
+    if many:
+        layout.operator("bfa_rig.adjust_remove_limb", text="" if inline else "Remove %s" % A.ADJ["parts"][A.ADJ["sel"]]["label"], icon='REMOVE')
     if not inline:
         layout.label(text=flat_ui.legend())
         _wrapped(layout, "Click a piece: in or out. Shift+click: next segment. Drag a handle to move a joint. F: flip root end.")
+        _wrapped(layout, "Drag another asset to add a limb; one Build builds all." + (" Click a limb to work on it. Shift+click takes a piece of another limb. X: remove." if many else ""))
 
 
 def draw_confirm(layout, context, apply_text="Build"):
@@ -89,8 +93,10 @@ def draw_confirm(layout, context, apply_text="Build"):
         if A.ADJ.get("flat_model") is not None:
             from . import flat_ui
             sub.enabled = flat_ui.blocked() is None
+            if len(A.ADJ["parts"]) > 1:
+                apply_text = "Build %d" % len(A.ADJ["parts"])          # BFA #7394
         sub.operator("bfa_rig.adjust_apply", text=apply_text, icon='CHECKMARK').parents = 'ASK'
-    layout.operator("bfa_rig.adjust_cancel", text="Cancel", icon='X')
+    layout.operator("bfa_rig.adjust_cancel", text="Cancel", icon='X')          # with several flat limbs: drops them all
 
 
 def parent_line():
@@ -106,17 +112,22 @@ def draw_flat_block(layout, context):
     from . import flat_ui
     w = header_width(context)
     s = A.ADJ
+    n, name = len(s["parts"]), s["title"].replace("Adjust: ", "")
+    which = "%s (%d of %d)" % (name, s["sel"] + 1, n) if n > 1 else name          # BFA #7394 - the bar names the active limb
     if s.get("ask_parent"):
         layout.label(text=parent_line(), icon='QUESTION')
     else:
         why = flat_ui.blocked()
+        m = flat_ui.model()
         if why:
             layout.label(text=why, icon='QUESTION')
+        elif m.get("apart") and not set(m["apart"]) & set(m["chosen"]):          # BFA #7394 - said, not left out silently
+            layout.label(text=flat_ui.APART[0].upper() + flat_ui.APART[1:], icon='INFO')
         else:
             if w >= 800:
-                layout.label(text=s["title"].replace("Adjust: ", "") + ":  " + flat_ui.legend())
+                layout.label(text=which + ":  " + flat_ui.legend())
             else:
-                layout.label(text=flat_ui.legend())
+                layout.label(text=which if n > 1 and w >= 500 else flat_ui.legend())
     draw_confirm(layout, context)
     if w >= 1150:
         row = layout.row(align=True)
@@ -265,6 +276,22 @@ def _part_of_active_bone(rig):
     return None
 
 
+class BFA_RIG_OT_adjust_remove_limb(bpy.types.Operator):
+    """Take the active limb out of the adjust mode; its pieces are free again. The other limbs stay (Ctrl+Z brings it back)"""
+    bl_idname = "bfa_rig.adjust_remove_limb"
+    bl_label = "Remove Limb"
+    bl_options = {'REGISTER'}
+
+    @classmethod
+    def poll(cls, context):
+        return A.active() and A.ADJ.get("flat_model") is not None and len(A.ADJ["parts"]) > 1
+
+    def execute(self, context):
+        from . import flat_ui
+        self.report({'INFO'}, "%s removed from this Build" % flat_ui.remove_limb())
+        return {'FINISHED'}
+
+
 class BFA_RIG_OT_adjust_part(bpy.types.Operator):
     """Show the handles of one armature asset of the kit rig (that of the active bone, else the first) and adjust it"""
     bl_idname = "bfa_rig.adjust_part"
@@ -389,7 +416,8 @@ class BFA_RIG_OT_adjust_flip_bend(_Active, bpy.types.Operator):
 
     def execute(self, context):
         A.push_history()
-        for p in A.ADJ["parts"]:
+        flat = A.ADJ.get("flat_model") is not None          # BFA #7394 - several flat limbs: the active one
+        for p in ([A.ADJ["parts"][A.ADJ["sel"]]] if flat else A.ADJ["parts"]):
             names = p["joint_names"]
             if len(names) < 3:
                 continue
@@ -521,7 +549,7 @@ class VIEW3D_PT_bfa_rig_adjust_tool_edit(_ToolShelfAdjust):
 _keymaps = []
 
 classes = (BFA_RIG_PT_adjust_options, BFA_RIG_OT_adjust_apply, BFA_RIG_OT_adjust_cancel, BFA_RIG_OT_adjust_part, BFA_RIG_OT_adjust_rig, BFA_RIG_OT_adjust_offer,
-           BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_flip_bend, BFA_RIG_OT_adjust_undo, BFA_RIG_OT_adjust_redo, BFA_RIG_OT_adjust_toggle_object, VIEW3D_PT_bfa_rig_adjust, VIEW3D_PT_bfa_rig_adjust_tool_object, VIEW3D_PT_bfa_rig_adjust_tool_pose,
+           BFA_RIG_OT_adjust_remove_limb, BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_flip_bend, BFA_RIG_OT_adjust_undo, BFA_RIG_OT_adjust_redo, BFA_RIG_OT_adjust_toggle_object, VIEW3D_PT_bfa_rig_adjust, VIEW3D_PT_bfa_rig_adjust_tool_object, VIEW3D_PT_bfa_rig_adjust_tool_pose,
            VIEW3D_PT_bfa_rig_adjust_tool_edit)
 
 
@@ -561,6 +589,8 @@ def register():
         kmi = km.keymap_items.new("bfa_rig.adjust_toggle_object", 'LEFTMOUSE', 'PRESS', shift=True)          # BFA #7394 - next segment
         _keymaps.append((km, kmi))
         kmi = km.keymap_items.new("bfa_rig.adjust_flip", 'F', 'PRESS')          # BFA #7394 - flip the root end (only while adjusting)
+        _keymaps.append((km, kmi))
+        kmi = km.keymap_items.new("bfa_rig.adjust_remove_limb", 'X', 'PRESS')          # BFA #7394 - only with several flat limbs, else X goes on to Blender
         _keymaps.append((km, kmi))
         kmi = km.keymap_items.new("bfa_rig.adjust_cancel", 'ESC', 'PRESS')
         _keymaps.append((km, kmi))

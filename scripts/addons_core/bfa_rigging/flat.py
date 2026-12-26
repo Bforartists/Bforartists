@@ -249,7 +249,7 @@ class Piece:
         self.obj, self.part, self.depth = obj, part, depth
         self.i0 = self.j0 = 0
         self.mask = None
-        self._shape = None
+        self._shape = self._cells = self._tri = None
 
     @property
     def id(self):
@@ -377,8 +377,10 @@ class Flat:
         return sorted(out, key=lambda h: h[0])
 
     def cells(self, piece):
-        j, i = np.nonzero(piece.mask)
-        return np.stack([(i + piece.i0 + 0.5) * self.cell, (j + piece.j0 + 0.5) * self.cell], axis=1)
+        if piece._cells is None:          # BFA #7394 - asked many times per mouse move on a character of many pieces
+            j, i = np.nonzero(piece.mask)
+            piece._cells = np.stack([(i + piece.i0 + 0.5) * self.cell, (j + piece.j0 + 0.5) * self.cell], axis=1)
+        return piece._cells
 
     def union(self, pieces):
         """one mask of several pieces (a segment)"""
@@ -444,6 +446,8 @@ class Flat:
 
     def triangles(self, piece, lift=0.0006):
         """the visible shape as triangles (two per run of cells in a row), a hair toward the viewer. No outline and no wire."""
+        if piece._tri is not None and piece._tri[0] == lift:
+            return piece._tri[1]
         c = self.cell
         m = np.pad(piece.mask, ((0, 0), (1, 1))).astype(np.int8)
         d = np.diff(m, axis=1)
@@ -453,7 +457,8 @@ class Flat:
         y0, y1 = (j + piece.j0) * c, (j + piece.j0 + 1) * c
         quad = np.stack([np.stack([x0, y0], 1), np.stack([x1, y0], 1), np.stack([x1, y1], 1), np.stack([x0, y0], 1), np.stack([x1, y1], 1), np.stack([x0, y1], 1)], 1).reshape(-1, 2)
         w = quad[:, :1] * self.u + quad[:, 1:] * self.v + self.n * (piece.depth + lift)
-        return w.astype(np.float32)
+        piece._tri = (lift, w.astype(np.float32))
+        return piece._tri[1]
 
 
 # --------------------------------------------------------------------------------------------- the cached scene

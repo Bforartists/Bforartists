@@ -1,0 +1,87 @@
+--- bfa_rigging/entry.py	2026-12-24 14:05:21.930415600 -0500
++++ bfa_rigging/entry.py	2026-12-24 15:45:06.391111700 -0500
+@@ -279,8 +279,11 @@
+         _mode_keys(False)
+         return None
+     rig = W.rig_of() if W.active() else P.rig_of()
++    if rig is None:          # BFA #7394 - the armature is gone (deleted, undone): nothing to come back to, and the mode dropdown must be the stock one again
++        leave_to(bpy.context, keep_active=True)
++        return None
+     active = bpy.context.view_layer.objects.active
+-    if rig is not None and active is not None and active != rig:
++    if active is not None and active != rig:
+         name = active.name
+         leave_to(bpy.context, keep_active=True)
+         _say("Asset Edit Mode closed because %s is the active object now; your draft is kept" % name)
+--- bfa_rigging/flat_chain.py	2026-12-24 14:50:05.713385400 -0500
++++ bfa_rigging/flat_chain.py	2026-12-24 15:45:06.391111700 -0500
+@@ -1074,9 +1074,12 @@
+     return out
+ 
+ 
+-def side_of(model):
++def side_of(model, sure=False):
+     """BFA #7394 - L or R of the character: its left is +X (or the viewer's right where the plane has no X). The root is compared with the torso's middle; dead on it (a
+-    side view) the draw order decides; without a torso, the middle of all the character's pieces (a left leg near the middle was "Leg.R 2" until a spine existed)."""
++    side view) the draw order decides; without a torso, the middle of all the character's pieces (a left leg near the middle was "Leg.R 2" until a spine existed).
++    sure: None instead of a side that only the draw order says. `side` in the model is what a pair of limbs settled (flat_ui.settle_pair)."""
++    if model.get("side"):
++        return model["side"]
+     F = model["F"]
+     torso = torso_of(F, model["comp"])
+     front = facing(F, torso)
+@@ -1098,6 +1101,8 @@
+         # a hip or shoulder clearly off the torso's middle says which side it is (an existing spine was needed to say it before)
+         if abs(off) >= SIDE_DEAD * F.shape(q)["half"]:
+             return "L" if off > 0 else "R"
++        if sure:
++            return None
+         # BFA #7394 - dead on the middle: a side view. The limb drawn over the body is the near one and called L, the one behind it R
+         depths = [F.by_id[i].depth for i in model["chosen"] if i in F.by_id and i != q.id]
+         if depths and max(depths) != q.depth:
+--- bfa_rigging/flat_ui.py	2026-12-24 13:39:04.797075800 -0500
++++ bfa_rigging/flat_ui.py	2026-12-24 15:45:47.213268000 -0500
+@@ -224,9 +224,13 @@
+     near = [(k, (Vector(s["pos"]) - pts[0]).length) for k, s in enumerate(st["sockets"]) if s["armature"] == name and s["kind"] == kind]
+     F = model["F"]
+     letter = (flat_chain.side_of(model) or "")[-1:]
++    sure = (flat_chain.side_of(model, sure=True) or "")[-1:]
+     # BFA #7394 - a broad arm starts well outside its shoulder and hung from the root: a socket of its own side still takes it
+     near = [x for x in near if x[1] <= 0.3 * length] or [x for x in near if letter and st["sockets"][x[0]].get("side") == letter and x[1] <= 0.8 * length]
+-    near = [x for x in near if st["sockets"][x[0]].get("side") == letter] or near          # BFA #7394 - two sockets at one place: the one of the limb's side
++    mine = [x for x in near if st["sockets"][x[0]].get("side") == letter]          # BFA #7394 - two sockets at one place: the one of the limb's side
++    # BFA #7394 - a side read from the draw order only does not send a limb past a clearly nearer socket (a turned figure got two right legs)
++    if mine and (sure or min(x[1] for x in mine) <= min(x[1] for x in near) + 0.05 * length):
++        near = mine
+     if not near and model["leg"] and flat_chain.facing(F, flat_chain.torso_of(F, model["comp"])):
+         # BFA #7394 - a leg of a body on all fours that starts away from every socket still hangs from the spine, not from the root
+         from . import drop
+@@ -355,9 +359,28 @@
+     return "this piece is in %s already: click it out there, or Remove that limb (X)" % label
+ 
+ 
++def settle_pair(model):
++    """BFA #7394 - two limbs of one kind on one character that read as the same side are a pair: the one further to the character's left is L, the other R (on a figure
++    turned a little both legs were built as right legs). Legs of a body on all fours have their own rule and stay."""
++    from . import adjust as A
++    side = flat_chain.side_of(model)
++    if model.get("spine") or side not in ("L", "R") or not model["joints"]:
++        return
++    same = [p for p in limbs() if not p["model"].get("spine") and p["model"]["leg"] == model["leg"] and abs(float(p["model"]["F"].n @ model["F"].n)) > 0.99 and (
++        set(p["model"]["comp"]) & set(model["comp"]) or any(flat_chain.torso_of(m["F"], m["comp"]) is None for m in (model, p["model"])))]          # or one of them touches no body
++    if len(same) != 1 or flat_chain.side_of(same[0]["model"]) != side:
++        return
++    other = same[0]["model"]
++    sign = -1.0 if model["F"].u[0] < -0.1 else 1.0
++    left = (float(model["joints"][0][0]) - float(other["joints"][0][0])) * sign >= 0
++    model["side"], other["side"] = ("L", "R") if left else ("R", "L")
++    same[0]["side"], same[0]["label"] = other["side"], A.part_label(same[0]["variant"], other["side"])
++
++
+ def _new_part(context, st, defn):
+     from . import adjust as A
+     model = st["flat"]
++    settle_pair(model)
+     part = A.part_from_state(st, defn)
+     used = {p["label"] for p in limbs()}
+     base, k = part["label"], 2

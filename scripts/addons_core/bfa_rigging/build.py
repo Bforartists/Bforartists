@@ -257,13 +257,14 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
             var.name, var.type = "v", 'SINGLE_PROP'
             var.targets[0].id = rig
             var.targets[0].data_path = 'pose.bones["%s"]["%s"]' % (d["prop_bone"], d["prop"])
-    sw = (rec.get("description") or {}).get("switch")
-    if switch == "driver" and sw:
-        show_chain_in_use(rig, rec["bones"], sw, made)
     ctx.view_layer.update()
 
     # --- the rig description (anim-rig-08 version 1) and the part's own sockets: build.write_description (BFA #7324: shared with the armature builder)
     part_collection, sockets_out = write_description(arm, rec, switch, seed)
+    sw = (rec.get("description") or {}).get("switch")
+    if switch == "driver" and sw and part_collection is not None:          # BFA #7394 - after the description: the controls are in the limb's collection now
+        show_chain_in_use(rig, part_collection, sw, made)
+        ctx.view_layer.update()
 
     if part_collection is not None and side.startswith(("Front.", "Hind.")):
         part_collection["bfa_rig_side"] = side[-1]          # BFA #7394 - the description knows L, R and C only
@@ -308,22 +309,46 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     return report
 
 
-def show_chain_in_use(rig, bones, sw, made):
-    """BFA #7394 - of an IK/FK limb only the chain in use is shown: the other one stayed on the rest pose as a grey chain and read as broken. A driver on each control's
-    own Hide reads the switch property, so it follows the slider, the switch operators and keys, also without the add-on. Both chains show in between (a blend uses both).
-    Collections are left as they are: a limb's controls are in the armature-wide FK or IK collection and in the limb's own, hiding a collection cannot tell limbs apart."""
+def show_chain_in_use(rig, part_collection, sw, made=()):
+    """BFA #7394 - of an IK/FK limb only the chain in use is shown: the other one stayed on the rest pose as a grey chain and read as broken. The limb's FK and IK controls go
+    into two bone collections of its own, inside the limb's collection (a bone shows while ANY of its collections does, so the armature-wide FK and IK collections cannot
+    tell limbs apart), and one driver on each collection's visibility reads the switch property: it follows the slider, the switch operators and keys, also without the
+    add-on, and H on a single control stays in force. Both chains show in between (a blend uses both)."""
+    arm = rig.data
     ik = sw["reset"] if sw["reset"] != sw["fk"] else 1.0 - sw["fk"]
-    for b in bones:
-        coll = b.get("coll", "Controls")
-        if b["name"] not in made or coll not in ('FK', 'IK'):
+    for kind, hidden_at in (("FK", ik), ("IK", sw["fk"])):
+        shared = arm.collections_all.get(kind)
+        if shared is None:
             continue
-        fc = rig.driver_add('pose.bones["%s"].hide' % b["name"])
+        # every control this build made, not only the tagged ones in the limb's collection: the toe and the foot roll of a leg stayed on screen with the wrong chain
+        mine = [b for b in shared.bones if b.name in made or any(c == part_collection for c in b.collections)]
+        if not mine:
+            continue
+        child = arm.collections.new("%s %s" % (part_collection.name, kind), parent=part_collection)
+        for b in mine:
+            child.assign(b)
+            part_collection.unassign(b)
+            shared.unassign(b)
+        if not len(shared.bones) and not len(shared.children):
+            arm.collections.remove(shared)
+        fc = arm.driver_add('collections_all["%s"].is_visible' % bpy.utils.escape_identifier(child.name))
         drv = fc.driver
-        drv.type, drv.expression = 'SCRIPTED', "abs(v - %g) < 0.001" % (ik if coll == 'FK' else sw["fk"])          # a simple expression: runs without script permission
+        drv.type, drv.expression = 'SCRIPTED', "abs(v - %g) >= 0.001" % hidden_at          # a simple expression: runs without script permission
         var = drv.variables.new()
         var.name, var.type = "v", 'SINGLE_PROP'
         var.targets[0].id = rig
         var.targets[0].data_path = 'pose.bones["%s"]%s' % (sw["bone"], sw["path"])
+
+
+def remove_part_collection(arm, coll):
+    """BFA #7394 - a limb's collection goes with its FK and IK collections and their visibility drivers (which sit on the armature data)"""
+    for child in list(coll.children):
+        if arm.animation_data:
+            path = 'collections_all["%s"].is_visible' % bpy.utils.escape_identifier(child.name)
+            for fc in [f for f in arm.animation_data.drivers if f.data_path == path]:
+                arm.animation_data.drivers.remove(fc)
+        arm.collections.remove(child)
+    arm.collections.remove(coll)
 
 
 def write_description(arm, rec, switch="driver", seed=None):

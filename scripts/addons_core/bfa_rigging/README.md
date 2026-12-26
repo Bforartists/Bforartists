@@ -13,7 +13,7 @@ not renamed.
 | File | Role |
 |---|---|
 | `__init__.py` | registration only; nothing runs at import |
-| `entry.py` | the way in: Add > Armature > Armature Assets (an armature with one starter bone, Edit Mode), Asset Edit Mode in the mode list, the Armature Asset menu, the tool settings bar, the display options popover |
+| `entry.py` | the way in: Add > Armature > Armature Assets (an armature with one starter bone, Edit Mode), the Asset Edit Mode button beside the mode dropdown, the Armature Asset menu, the tool settings bar, the display options in Overlays |
 | `shelf.py` | the armature asset shelf (Armature Edit Mode only) and its sidebar panel |
 | `bias.py` | which end of a guess is the root: the socket, the armature being edited, the body, then the usual way limbs lie; for an arm the body and the mesh come before the armature |
 | `wizard.py` | the bend point wizard: five steps, drawn in the viewport, ending in the same part contract Save Armature Asset writes |
@@ -54,7 +54,7 @@ The display options (labels, dots, lines, highlight, its opacity) are one popove
 
 ## Making an armature asset
 
-**Armature Asset Wizard** (the Armature Asset sub-menu, the Rig tab, or choosing **Asset Edit Mode** in the mode list on an armature that is not an asset yet). The tool settings bar holds Back, Next, Skip
+**Armature Asset Wizard** (the Armature Asset sub-menu, the Rig tab, or pressing the **Asset Edit Mode** button beside the mode dropdown on an armature that is not an asset yet). The tool settings bar holds Back, Next, Skip
 and Leave; one line in the viewport says what to do.
 
 1. **What is it?** Arm, Leg, Spine, Tail, Chain, or a proposal from the rig.
@@ -95,9 +95,9 @@ build, so edit bones and built bones cannot drift apart. The whole step is one u
 
 ## The interface script hooks
 
-The mode list entry, the mode button text, the display popover and keeping armature assets out of the Object Mode shelf need small hooks in `scripts/startup/bl_ui/space_view3d.py`
-(`VIEW3D_MT_object_mode.draw_hooks` and `label_hooks`, `VIEW3D_HT_header.overlay_hooks`, `VIEW3D_AST_object.hidden_tags`). They are empty, and change nothing, until the add-on fills them. In a build
-without them the add-on still registers and its menus work.
+Two small hooks in `scripts/startup/bl_ui/space_view3d.py`: `VIEW3D_HT_header.mode_hooks` (a button joined to the right of the mode dropdown; the dropdown itself is stock) and
+`VIEW3D_AST_object.hidden_tags` (armature assets stay out of the Object Mode shelf). Both are empty, and change nothing, until the add-on fills them. In a build without them the
+add-on still registers and works, without the button: Asset Edit Mode is also in the mode pie menu. The display options sit in the Overlays popover and need no hook.
 
 Opt-in skinning (the rule): "Skin mesh" on a mesh that already has weights or another armature adds the new bones' groups and one more Armature modifier (after the existing ones); the old
 weights are not touched; the mesh keeps its parent, and only a mesh with no parent gets the new rig as parent. A mesh with shared or library data is not offered skinning.
